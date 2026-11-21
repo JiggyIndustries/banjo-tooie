@@ -19,8 +19,8 @@ typedef struct {
     u8 tinted;
 } local_type;
 extern local_type *freelist_next(void *, s32 *);
-extern void func_800EFD4C();
-extern f32 func_800F0E00(f32, f32);
+extern void ml_vec3s_clear();
+extern f32 ml_max_f(f32, f32);
 typedef struct {
     u8 pad[0x70];
     u32 pad0 : 29;
@@ -34,7 +34,7 @@ typedef struct {
     u32 pad5 : 1;
 } Flags104780;
 extern void func_800AAD28(f32 *);
-extern void func_800EE940();
+extern void ml_vec3f_to_vec3s();
 typedef struct {
     u8 pad_0[4];
     s16 verts[3][3];
@@ -42,20 +42,20 @@ typedef struct {
     u8 colors[3][4];
     u32 flags;
 } LocalRecord;
-extern void func_800EFA88(s32 *, s32, s32, s32);
-extern void func_800EE830(s32 *, s32 *);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EE88C();
+extern void ml_vec3i_assign_value(s32 *, s32, s32, s32);
+extern void ml_vec3i_copy(s32 *, s32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3s_to_vec3f();
 extern s32 func_800F36D4(s32 *, s32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EE97C(f32 *, f32 *, f32 *);
-extern f32 func_800EEAA4(f32 *, f32 *);
-extern f32 func_800EEF94(f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_cross_product(f32 *, f32 *, f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern u8 *func_800BEF00(f32 *, f32 *, f32 *, s32);
 extern s32 func_800F1B78(f32 *, f32 *, f32, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern void func_800C696C(s32, f32, f32, s32, s32);
-extern void func_800EFA4C(s32, float, float, float);
+extern void ml_vec3f_assign_value(s32, float, float, float);
 typedef struct {
     s32 pad;
     f32 pos[3];
@@ -67,7 +67,7 @@ extern f32 D_80124420[];
 extern f32 D_8012442C[];
 extern s32 func_800D3948(void);
 extern void func_8010D640(f32 *);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern s32 func_80101E14(Actor105230 *, f32);
 extern s32 _fxstep_entrypoint_15(s32, s32, s32 *, s32 *, f32 *);
 extern void func_800C4B64(f32);
@@ -143,7 +143,7 @@ void func_80104460(u8 *param_0)
     record->flags = 0;
     record->tinted = 0;
     for (i = 0; i < 3; i++) {
-        func_800EFD4C(record->verts[i]);
+        ml_vec3s_clear(record->verts[i]);
         for (j = 0; j < 4; j++) {
             record->colors[i][j] = 0xFF;
         }
@@ -217,9 +217,9 @@ s32 func_80104668(s32 param_0, u8 *param_1, u8 *param_2, u8 *param_3, f32 *param
     if (*(s32 *) ((s8 *) record + 0x24) & 0x8000) {
         return 0;
     }
-    func_800EE7F8(param_2, param_1);
+    ml_vec3f_copy(param_2, param_1);
     *(f32 *) ((s8 *) param_2 + 4) = (f32) *(s16 *) ((s8 *) record + 0x16);
-    *param_4 = func_800F0E00(0.0f, *(f32 *) ((s8 *) param_1 + 4) - *(f32 *) ((s8 *) param_2 + 4));
+    *param_4 = ml_max_f(0.0f, *(f32 *) ((s8 *) param_1 + 4) - *(f32 *) ((s8 *) param_2 + 4));
     func_801048E4(record, normal);
     func_800F1988(normal, param_3, param_3 + 4);
     *(f32 *) ((s8 *) param_3 + 8) = 0.0f;
@@ -289,7 +289,7 @@ void func_80104958(record) void *record;
     func_800AAD28(&verts[0][0]);
     dst = (s16 *) ((u8 *) record + 4);
     for (i = 0; i < 3; i++) {
-        func_800EE940(dst, verts[i]);
+        ml_vec3f_to_vec3s(dst, verts[i]);
         dst += 3;
     }
 }
@@ -320,43 +320,43 @@ s32 *out_color;
     // Matching: unused local needed for the match.
     s32 unk_0;
     if ((record->flags & 0x200000)) {
-        func_800EFA88(out_color, 255, 255, 255);
+        ml_vec3i_assign_value(out_color, 255, 255, 255);
         return;
     }
-    func_800EE7F8(pos_copy, pos);
+    ml_vec3f_copy(pos_copy, pos);
     for (i = 0; i < 3; i++) {
-        func_800EE88C(vert[i], record->verts[i]);
+        ml_vec3s_to_vec3f(vert[i], record->verts[i]);
         for (j = 0; j < 3; j++) {
             vert_col[i][j] = record->colors[i][j];
         }
     }
     // All three vertex colours equal: no interpolation needed.
     if (func_800F36D4(vert_col[0], vert_col[1]) && func_800F36D4(vert_col[0], vert_col[2])) {
-        func_800EE830(out_color, vert_col[0]);
+        ml_vec3i_copy(out_color, vert_col[0]);
         return;
     }
-    func_800EFB24(v0_to_pos, pos_copy, vert[0]);
-    func_800EFB24(v1_to_v0, vert[0], vert[1]);
-    func_800EFB24(v0_to_v1, vert[1], vert[0]);
-    func_800EFB24(v0_to_v2, vert[2], vert[0]);
-    func_800EFB24(v1_to_v2, vert[2], vert[1]);
-    func_800EE97C(normal, v0_to_v1, v0_to_v2);
-    func_800EE97C(perp, v1_to_v2, normal);
-    denom = func_800EEAA4(v0_to_pos, perp);
+    ml_getdiff_vec3f(v0_to_pos, pos_copy, vert[0]);
+    ml_getdiff_vec3f(v1_to_v0, vert[0], vert[1]);
+    ml_getdiff_vec3f(v0_to_v1, vert[1], vert[0]);
+    ml_getdiff_vec3f(v0_to_v2, vert[2], vert[0]);
+    ml_getdiff_vec3f(v1_to_v2, vert[2], vert[1]);
+    ml_vec3f_cross_product(normal, v0_to_v1, v0_to_v2);
+    ml_vec3f_cross_product(perp, v1_to_v2, normal);
+    denom = ml_vec3f_dot_product(v0_to_pos, perp);
     if (denom == 0.0f)
         denom = 0.1f;
-    t = -func_800EEAA4(v1_to_v0, perp) / denom;
-    func_800EFA4C(edge_pt, vert[0][0] + v0_to_pos[0] * t, 0,
+    t = -ml_vec3f_dot_product(v1_to_v0, perp) / denom;
+    ml_vec3f_assign_value(edge_pt, vert[0][0] + v0_to_pos[0] * t, 0,
                   vert[0][2] + v0_to_pos[2] * t);
-    func_800EFB24(seg, edge_pt, vert[1]);
-    t = func_800EEF94(seg);
-    ratio = t / (func_800EEF94(perp) + 0.01f);
+    ml_getdiff_vec3f(seg, edge_pt, vert[1]);
+    t = ml_vec3f_magnitude(seg);
+    ratio = t / (ml_vec3f_magnitude(perp) + 0.01f);
     for (i = 0; i < 3; i++)
         out_color[i] =
             vert_col[1][i] + (vert_col[2][i] - vert_col[1][i]) * ratio;
-    func_800EFB24(seg, edge_pt, vert[0]);
-    t = func_800EEF94(v0_to_pos);
-    ratio = 1.0f - t / (func_800EEF94(seg) + 0.01f);
+    ml_getdiff_vec3f(seg, edge_pt, vert[0]);
+    t = ml_vec3f_magnitude(v0_to_pos);
+    ratio = 1.0f - t / (ml_vec3f_magnitude(seg) + 0.01f);
     for (i = 0; i != 3; i++)
         out_color[i] =
             out_color[i] + (vert_col[0][i] - out_color[i]) * ratio;
@@ -405,8 +405,8 @@ s32 func_80104E78(u8 *param_0)
     f32 ray_start[3];
     f32 normal[3];
     u8 *hit;
-    func_800EE7F8(hit_pos, (f32 *) (param_0 + 4));
-    func_800EE7F8(ray_start, (f32 *) (param_0 + 4));
+    ml_vec3f_copy(hit_pos, (f32 *) (param_0 + 4));
+    ml_vec3f_copy(ray_start, (f32 *) (param_0 + 4));
     hit_pos[1] -= 300.0f;
     ray_start[1] += 100.0f;
     hit = func_800BEF00(ray_start, hit_pos, normal, *(s32 *) (param_0 + 0x14));
@@ -428,8 +428,8 @@ void func_80104F2C(u8 *param_0, s32 update_tint, s32 snap_to_floor)
     u8 *hit;
     f32 unk_0[3];
     if (update_tint || snap_to_floor) {
-        func_800EE7F8(hit_pos, (f32 *) (param_0 + 4));
-        func_800EE7F8(ray_start, (f32 *) (param_0 + 4));
+        ml_vec3f_copy(hit_pos, (f32 *) (param_0 + 4));
+        ml_vec3f_copy(ray_start, (f32 *) (param_0 + 4));
         hit_pos[1] -= 300.0f;
         ray_start[1] += 100.0f;
         hit = func_800BEF00(ray_start, hit_pos, normal, *(s32 *) (param_0 + 0x14));
@@ -460,10 +460,10 @@ s32 func_80105010(u8 *param_0)
     s32 raw_tint[3];
     s32 tint[3];
     record = func_80104410();
-    func_800EE7F8(front, (f32 *) (param_0 + 4));
-    func_800EE7F8(back, (f32 *) (param_0 + 4));
-    func_800EF1B8(front, *(f32 *) (param_0 + 0x48), 80.0f);
-    func_800EF1B8(back, *(f32 *) (param_0 + 0x48), -80.0f);
+    ml_vec3f_copy(front, (f32 *) (param_0 + 4));
+    ml_vec3f_copy(back, (f32 *) (param_0 + 4));
+    ml_translateAngleDist(front, *(f32 *) (param_0 + 0x48), 80.0f);
+    ml_translateAngleDist(back, *(f32 *) (param_0 + 0x48), -80.0f);
     hit = func_800BEF00(front, back, normal, *(s32 *) (param_0 + 0x14));
     if (hit) {
         func_80104958(record);
@@ -509,7 +509,7 @@ ALLink *actor;
 int func_801051C8(s32 param_0, s32 param_1)
 {
     if (!func_80104544()) {
-        func_800EFA4C(param_1, 0.0f, 1.0f, 0.0f);
+        ml_vec3f_assign_value(param_1, 0.0f, 1.0f, 0.0f);
         return 0;
     }
     func_801048E4(func_801043D8(param_0), param_1);
@@ -535,7 +535,7 @@ s32 func_80105230(Actor105230 *actor, f32 *frames)
         return 0;
     func_8010D640(player_pos);
     actor_pos[0] = actor->pos;
-    if (2.25e+06f <= func_800EEB40(player_pos, actor_pos[0]))
+    if (2.25e+06f <= ml_vec3f_distance_sq(player_pos, actor_pos[0]))
         return 0;
     frame = frames ? frames : D_80124420;
     for (; *frame != -1.0f; frame++, index++) {

@@ -23,7 +23,7 @@ extern void baphysics_set_target_yaw(PlayerState *, f32);
 extern void baphysics_set_horizontal_velocity(PlayerState *, f32, f32);
 extern void _batimer_set(PlayerState *, s32, f32);
 extern f32 _batimer_get(PlayerState *, s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_80013970(f32);
 extern s32 baanim_isAt(PlayerState *, f32);
 
@@ -60,7 +60,7 @@ void baspin_entrypoint_2(PlayerState *player, s32 anim_id, f32 anim_duration, s3
     if (func_800A32EC(player) != 3) {
         func_8009D9D4(player);
     }
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_800A32C4(player, other_pos);
     func_800F1E6C(other_pos, pos, &knock_yaw);
     yaw_setIdeal(player, knock_yaw);
@@ -92,7 +92,7 @@ s32 baspin_entrypoint_3(PlayerState *player)
     f32 model_yaw;
     f32 angle;
 
-    angle = func_800F10B4(_batimer_get(player, 11), 0.0f, 1.5f, 1.0f, 0) * 90.0f;
+    angle = ml_map_f(_batimer_get(player, 11), 0.0f, 1.5f, 1.0f, 0) * 90.0f;
     model_yaw = func_80013970(angle) * total_yaw;
     func_8009328C(player, model_yaw);
     if ((*(u8 **) ((u8 *) player + 0x118))[1] == 1 && _bafpctrl_entrypoint_4(player) == 3) {

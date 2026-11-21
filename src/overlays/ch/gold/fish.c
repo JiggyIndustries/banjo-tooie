@@ -10,11 +10,11 @@ extern f32 func_800BED50(void);
 extern s32 _fxsplash_entrypoint_2(f32 *, f32);
 extern s32 _fxairbub_entrypoint_1(f32 *, f32, f32, f32);
 extern void func_800BA930(s32, s32, s32, s32, s32, s32, s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 extern f32 func_80013970(f32);
 extern f32 func_800F1FF0(f32, f32, f32, f32, f32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern int D_80800D94_chgoldfish[];
 typedef struct {
     u8 pad_0[0x72];
@@ -22,15 +22,15 @@ typedef struct {
     u16 rest : 10;
 } GoldfishState;
 extern u8 D_80800D20_chgoldfish[];
-extern f32 func_800F1214(f32, f32, f32);
-extern f32 func_800DC178(f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800CD08C(s32, u32 *);
 extern f32 func_80090010(void);
 extern f32 func_80103EF4(Actor *);
 extern f32 func_8010CD28(Actor *);
 extern void func_800EFCD8(f32 *, f32, f32);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF04C();
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_add();
 extern void *func_800BEF00(f32 *, f32 *, f32 *, s32);
 s32 func_80800BA8_chgoldfish();
 void func_808005F0_chgoldfish();
@@ -39,14 +39,14 @@ extern void func_80101870(), func_80105834(), func_80107C2C(), func_80108ED0(),
 
 void func_80800000_chgoldfish(actor) ALCSPlayer *actor;
 {
-    if (func_800DA298(0x1BF) != 0) {
+    if (flag_getValue(0x1BF) != 0) {
         func_800FFA88(*(void **) ((char *) actor + 0x0));
         return;
     }
 
-    if (func_800DA298(0x1DA) != 0) {
+    if (flag_getValue(0x1DA) != 0) {
         func_808005F0_chgoldfish(actor, 6);
-    } else if (func_800DA298(0x51E) != 0) {
+    } else if (flag_getValue(0x51E) != 0) {
         func_808005F0_chgoldfish(actor, 3);
     }
     *(f32 *) ((char *) actor + 0x24) = *(f32 *) ((char *) actor + 0x38);
@@ -83,7 +83,7 @@ void func_8080009C_chgoldfish(Actor *actor)
     }
     switch (((GoldfishState *) actor)->st) {
         case 1:
-            if (func_800DA298(0x51E)) {
+            if (flag_getValue(0x51E)) {
                 func_808005F0_chgoldfish(actor, 2);
                 return;
             }
@@ -92,18 +92,18 @@ void func_8080009C_chgoldfish(Actor *actor)
             return;
 
         case 2:
-            if (!func_800DA298(0x1DA)) {
-                func_800DA544(0x1DA);
+            if (!flag_getValue(0x1DA)) {
+                flag_setValueTrue(0x1DA);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x15BF, 0xE, actor->position, 0x67);
             }
 
             return;
 
         case 3:
-            if (func_800D90A4(&actor->unk58)) {
-                actor->unk54 = func_800DC178(0.0f, 360.0f);
+            if (timer_reachedZero_dupe(&actor->unk58)) {
+                actor->unk54 = rand_fBounded(0.0f, 360.0f);
                 actor->unk50 = actor->rotation[2] == 90.0f ? 270.0f : 90.0f;
-                func_800EE7F8((f32 *) &actor->actorData[4], actor->position);
+                ml_vec3f_copy((f32 *) &actor->actorData[4], actor->position);
                 func_800CD08C((*(u32 *) ((u8 *) actor + 0x70) >> 25) - 1, actor->actorData);
                 if (func_80800BA8_chgoldfish(actor, actor->actorData)) {
                     func_808005F0_chgoldfish(actor, 4);
@@ -134,16 +134,16 @@ void func_8080009C_chgoldfish(Actor *actor)
             func_80800924_chgoldfish(actor);
             return;
         case 6:
-            func_8008FE68(actor->position);
+            activePlayer_getCoords(actor->position);
             actor->position[1] += 200.0f;
 
-            if (func_800D90A4(&actor->unk58)) {
+            if (timer_reachedZero_dupe(&actor->unk58)) {
                 actor->unk58 = 40.0f;
-                _subaddiedialog_entrypoint_11(actor->unk0, func_800DC128(0x15C2, 0x15C5), 0xE,
+                _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0x15C2, 0x15C5), 0xE,
                                               actor->position, 0x67);
             }
 
-            if (func_800F71D4(func_800F54E4())) {
+            if (func_800F71D4(character_getActiveIndex())) {
                 func_808005F0_chgoldfish(actor, 7);
             }
 
@@ -152,9 +152,9 @@ void func_8080009C_chgoldfish(Actor *actor)
             prev_y = actor->position[1];
             progress = func_80800AB4_chgoldfish(actor, &actor->actorData[4], actor->actorData,
                                                actor->position, 1.0f, 200.0f);
-            actor->rotation[0] = func_80013970(func_800F1214(progress, 270.0f, 540.0f)) * 70.0f;
+            actor->rotation[0] = func_80013970(ml_mapNormal_f(progress, 270.0f, 540.0f)) * 70.0f;
 
-            if (func_800D90A4(&actor->unk58)) {
+            if (timer_reachedZero_dupe(&actor->unk58)) {
                 func_808005F0_chgoldfish(actor, 8);
             }
 
@@ -189,13 +189,13 @@ s32 msg_data;
                     func_808005F0_chgoldfish(actor, 3);
                     break;
                 case 0x15C0:
-                    func_800C7074(0x30, !func_800DA298(0x648));
+                    func_800C7074(0x30, !flag_getValue(0x648));
                     func_808005F0_chgoldfish(actor, 10);
             }
 
             return 1;
         case 0x2F:
-            if (*(s16 *) &msg_data == 0x15C0 && ((s16 *) &msg_data)[1] == 1 && func_800DA298(0x649))
+            if (*(s16 *) &msg_data == 0x15C0 && ((s16 *) &msg_data)[1] == 1 && flag_getValue(0x649))
                 func_800CF700();
             return 1;
         case 0x52:
@@ -203,7 +203,7 @@ s32 msg_data;
             return 1;
         case 0x3E:
             if ((actor->unk70_10 == 3 || actor->unk70_10 == 4) &&
-                func_800F64A4(func_800F54E4(), 1))
+                character_includedInTransformMask(character_getActiveIndex(), 1))
                 func_808005F0_chgoldfish(actor, 5);
             return 1;
         default:
@@ -231,7 +231,7 @@ s32 state;
         case 5:
             func_800FC6B0(0xE);
             func_8008FE94(1, actor->actorData);
-            func_800EE7F8((f32 *) &actor->actorData[4], actor->position);
+            ml_vec3f_copy((f32 *) &actor->actorData[4], actor->position);
             actor->unk58 = 1.0f;
             actor->unk54 = func_80090010();
             actor->unk50 = 0;
@@ -249,8 +249,8 @@ s32 state;
             actor->unk54 = func_80090010();
             for (attempt = 0; attempt != 4; attempt++) {
                 func_800EFCD8(((f32 *) actor->actorData), actor->unk54, 300.0f);
-                func_800EF04C(((f32 *) actor->actorData), ((f32 *) &actor->actorData[4]));
-                func_800EE7F8(ray_start.f, ((f32 *) actor->actorData));
+                ml_vec3f_add(((f32 *) actor->actorData), ((f32 *) &actor->actorData[4]));
+                ml_vec3f_copy(ray_start.f, ((f32 *) actor->actorData));
                 ray_start.pos.y = ((f32 *) actor->actorData)[5] + 500.0f;
                 actor->rotation[2] = 0.0f;
                 actor->unk50 = 0.0f;
@@ -260,7 +260,7 @@ s32 state;
                 if (hit) {
                     if (func_800C84B0(*(s32 *) (hit + 8)) == 4) {
                         ((f32 *) actor->actorData)[7] = ((f32 *) actor->actorData)[1];
-                        func_800EE7F8(ray_start.f, (f32 *) actor->actorData);
+                        ml_vec3f_copy(ray_start.f, (f32 *) actor->actorData);
                         ((f32 *) actor->actorData)[1] -= 3.0f * func_80103EF4(actor);
                         if (func_800BEF00(ray_start.f, (f32 *) actor->actorData, hit_normal.f, 0) ==
                             NULL) {
@@ -276,7 +276,7 @@ s32 state;
         case 8:
             func_800FC6B0(0xE);
             actor->unk54 = func_8010CD28(actor);
-            func_800F8300(func_800F54E4(), 1, actor->position);
+            func_800F8300(character_getActiveIndex(), 1, actor->position);
             func_80102424(actor, 8);
             return;
         case 9:
@@ -284,7 +284,7 @@ s32 state;
             func_80102424(actor, 9);
             return;
         case 10:
-            func_800F82D4(func_800F54E4(), 0);
+            func_800F82D4(character_getActiveIndex(), 0);
             _subaddiefade_entrypoint_3(actor);
             func_80102424(actor, 10);
             return;
@@ -327,8 +327,8 @@ f32 func_80800AB4_chgoldfish(Actor *actor, f32 *start, f32 *end, f32 *out_pos, f
 {
     f32 t;
 
-    func_800D90A4(&actor->unk58);
-    t = func_800F10B4(actor->unk58, duration, 0.0f, 0.0f, 1.0f);
+    timer_reachedZero_dupe(&actor->unk58);
+    t = ml_map_f(actor->unk58, duration, 0.0f, 0.0f, 1.0f);
     func_800EFE50(out_pos, start, end, t);
     out_pos[1] += func_80013970(t * 180.0f) * height;
     actor->rotation[1] = func_800F1FF0(actor->rotation[1], actor->unk54, 0.5f, 0.1f, 10.0f);
@@ -342,7 +342,7 @@ f32 *pos;
 {
     f32 ray_start[3];
     f32 hit_normal[3];
-    func_800EFA4C(ray_start, pos[0], pos[1] + 300.0f, pos[2]);
+    ml_vec3f_assign_value(ray_start, pos[0], pos[1] + 300.0f, pos[2]);
     pos[1] -= 300.0f;
     if (func_800BEF00(ray_start, pos, hit_normal, 0)) {
         pos[1] += 20.0f;

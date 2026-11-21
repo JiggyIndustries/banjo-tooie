@@ -4,7 +4,7 @@
 // TU-NOTE: the .data tables at the end are defined in this file because IDO's assembler
 // schedules the functions they point to differently otherwise. Values come from the ROM.
 
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 typedef struct SparkRoomColor {
     f32 rgb[3];
 } SparkRoomColor;
@@ -19,8 +19,8 @@ typedef struct {
     u8 pad_8[0x14];
     s32 light;
 } FactorySpark;
-extern f32 func_800DC178(f32, f32);
-extern s32 func_800DC090(void);
+extern f32 rand_fBounded(f32, f32);
+extern s32 rand_i(void);
 extern void *func_800D7520(void *);
 extern void func_800C7A68(void *, f32, f32 *);
 extern s32 func_800C8A98(void);
@@ -78,18 +78,18 @@ extern SparkVec D_8080107C_chfactorysparkroom;
 extern SparkVec D_80801088_chfactorysparkroom;
 extern f32 D_80801060_chfactorysparkroom[];
 extern f32 D_80801070_chfactorysparkroom[];
-extern s32 func_800D90A4(f32 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern s32 func_800F54E4(void);
-extern void func_800F5A00(s32, f32 *);
+extern s32 timer_reachedZero_dupe(f32 *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern s32 character_getActiveIndex(void);
+extern void character_getCoords(s32, f32 *);
 extern f32 func_800EFC7C(f32 *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
-extern f32 func_800DC0C0(void);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern f32 rand_f(void);
 extern void func_800F3214(f32 *, SparkVec *, SparkVec *, f32);
 extern u8 _subaddieaudioloop_entrypoint_7();
 extern s32 func_800F581C(s32);
 extern s32 func_800F55FC(s32);
-extern s32 func_800F6C5C(s32);
+extern s32 character_isStable(s32);
 extern void func_800F796C(s32, s32);
 extern void _chelectricfence_entrypoint_1(Actor *, f32 *);
 extern void func_80018820(s32, f32, f32);
@@ -111,9 +111,9 @@ typedef struct {
 } SparkDraw241;
 extern s32 func_800F1E6C(f32 *, f32 *, f32 *);
 extern f32 func_800F1828(f32 *, f32 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern f32 func_80013970(f32);
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 extern s32 func_800DE498(void *, f32 *, f32 *, f32, f32 *, void *);
 void func_80800DC8_chfactorysparkroom();
 void func_808006D0_chfactorysparkroom(Actor *actor, f32 param_1);
@@ -130,7 +130,7 @@ void func_80800000_chfactorysparkroom(actor) Actor *actor;
     u8 *sparks;
     u8 *spark;
 
-    sparks = func_80100094(actor, 0);
+    sparks = actor_getAdditionalMem(actor, 0);
     actor->unk6C_0 = _gccubesearch_entrypoint_9(0x299, wires, 0x10);
     i = 0;
     wire = wires;
@@ -175,27 +175,27 @@ void func_8080013C_chfactorysparkroom(actor) Actor *actor;
     Spark *data;
 
     min_dist = 10000000.0f;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     for (i = 0, spark = data; i < actor->unk6C_0; i++, spark++) {
         if (spark->unk4 == 0.0f) {
-            if (func_800D90A4(&spark->unk0) && (s32) actor->actorData[7] < 4) {
+            if (timer_reachedZero_dupe(&spark->unk0) && (s32) actor->actorData[7] < 4) {
                 func_80800BE0_chfactorysparkroom(actor, i);
             }
-        } else if (func_800D90A4(&spark->unk4)) {
+        } else if (timer_reachedZero_dupe(&spark->unk4)) {
             func_80800B60_chfactorysparkroom(actor, i);
         } else {
             t =
-                func_800F10B4(spark->unk4, spark->unk0, 0.0f, spark->unk8, spark->unkC);
+                ml_map_f(spark->unk4, spark->unk0, 0.0f, spark->unk8, spark->unkC);
             color_a = D_8080107C_chfactorysparkroom;
             color_b = D_80801088_chfactorysparkroom;
-            func_800F5A00(func_800F54E4(), player_pos);
+            character_getCoords(character_getActiveIndex(), player_pos);
             func_800C7A68(func_800D7520(spark->unk18), t, spark_pos);
             if ((dist = func_800EFC7C(player_pos, spark_pos)) < min_dist) {
                 min_dist = dist;
-                func_800EE7F8(loud_pos, spark_pos);
+                ml_vec3f_copy(loud_pos, spark_pos);
             }
             spark_pos[1] += 50.0f;
-            func_800F3214(color, &color_a, &color_b, func_800DC0C0() * 0.2f + 0.8f);
+            func_800F3214(color, &color_a, &color_b, rand_f() * 0.2f + 0.8f);
             func_800C8E84(spark->unk1C, color);
             func_800C8CB8(spark->unk1C, spark_pos);
         }
@@ -210,20 +210,20 @@ void func_8080013C_chfactorysparkroom(actor) Actor *actor;
                                                                   ((SparkBits *) actor)->unk70_0);
     }
     if (actor->unk54 == 0.0f) {
-        if ((func_800F581C(func_800F54E4()) & 0x8000000) ||
-            (func_800F55FC(func_800F54E4()) & 0x8000000)) {
-            if (func_800F6C5C(func_800F54E4())) {
-                func_800F5A00(func_800F54E4(), actor->position);
-                func_800F796C(func_800F54E4(), 3);
+        if ((func_800F581C(character_getActiveIndex()) & 0x8000000) ||
+            (func_800F55FC(character_getActiveIndex()) & 0x8000000)) {
+            if (character_isStable(character_getActiveIndex())) {
+                character_getCoords(character_getActiveIndex(), actor->position);
+                func_800F796C(character_getActiveIndex(), 3);
                 _chelectricfence_entrypoint_1(actor, actor->position);
                 func_80018820(0, 5.0f, actor->unk74_7 / 10.0f);
                 actor->unk54 = actor->unk74_7 / 10.0f;
-                func_800EE7F8(flash_pos, actor->position);
+                ml_vec3f_copy(flash_pos, actor->position);
                 flash_pos[1] += 500.0f;
                 func_808005E0_chfactorysparkroom(actor, flash_pos);
             }
         }
-    } else if (func_800D90A4(&actor->unk54)) {
+    } else if (timer_reachedZero_dupe(&actor->unk54)) {
         func_808007E0_chfactorysparkroom(actor);
         _subaddieaudioloop_entrypoint_2(actor);
     } else {
@@ -232,7 +232,7 @@ void func_8080013C_chfactorysparkroom(actor) Actor *actor;
         if (actor->unk54 < actor->unk74_7 / 10.0f * 0.3f) {
             func_808006D0_chfactorysparkroom(
                 actor,
-                func_800F10B4(actor->unk54, 0.0f, actor->unk74_7 / 10.0f * 0.3f, 0.0f, 1.0f));
+                ml_map_f(actor->unk54, 0.0f, actor->unk74_7 / 10.0f * 0.3f, 0.0f, 1.0f));
         }
     }
 }
@@ -244,8 +244,8 @@ void func_808005E0_chfactorysparkroom(Actor *actor, f32 *center)
     SparkRoomColor color = D_80801094_chfactorysparkroom;
     u8 *data;
 
-    data = func_80100094(actor, 0);
-    func_800EE7F8(D_808010D8_chfactorysparkroom, center);
+    data = actor_getAdditionalMem(actor, 0);
+    ml_vec3f_copy(D_808010D8_chfactorysparkroom, center);
     for (i = 0; i < 4; i++) {
         *(s32 *) (data + 0x200 + i * 4) = func_800C8A98();
         func_800C8CB8(*(s32 *) (data + 0x200 + i * 4),
@@ -265,9 +265,9 @@ void func_808006D0_chfactorysparkroom(Actor *actor, f32 blend)
     u8 *data;
     SparkRoomBlendColor blended;
     s32 i;
-    data = (u8 *) func_80100094(actor, 0);
+    data = (u8 *) actor_getAdditionalMem(actor, 0);
     if (blend > 0.5f)
-        blend = func_800DC0C0() * 0.2f + 0.8f;
+        blend = rand_f() * 0.2f + 0.8f;
     else
         blend += blend;
     func_800F3214(&blended, &color_off, &color_on, blend);
@@ -279,7 +279,7 @@ void func_808006D0_chfactorysparkroom(Actor *actor, f32 blend)
 // Frees the four room lights.
 void func_808007E0_chfactorysparkroom(s32 actor)
 {
-    u8 *data = func_80100094(actor, 0);
+    u8 *data = actor_getAdditionalMem(actor, 0);
     s32 i;
     for (i = 0; i < 4; i++) {
         func_800C8B84(((s32 *) (data + 0x200))[i]);
@@ -302,17 +302,17 @@ void *param_1;
     u32 player;
     f32 scale;
 
-    sparks = func_80100094(actor, 0);
+    sparks = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < actor->unk6C_0; i++) {
         if (sparks[i].time_left > 0.0f) {
-            t = func_800F10B4(sparks[i].time_left, sparks[i].total_time, 0.0f,
+            t = ml_map_f(sparks[i].time_left, sparks[i].total_time, 0.0f,
                                     sparks[i].t_from, sparks[i].t_to);
             func_800C7A68(func_800D7520(sparks[i].spline), t, spark_pos.f);
             func_800E3980(spark_rot.f);
             func_800F1E6C(spark_pos.f, spark_rot.f, &actor->rotation[1]);
             actor->scale = func_80013970(t * 180.0f);
             if (actor->scale > 0.5f) {
-                actor->scale = func_800DC0C0() * 0.2f + 0.8f;
+                actor->scale = rand_f() * 0.2f + 0.8f;
             } else {
                 actor->scale += actor->scale;
             }
@@ -320,23 +320,23 @@ void *param_1;
             spark_rot.pos.y = actor->rotation[1] - 90.0f;
             spark_rot.pos.z = 0.0f;
             func_800DF830(1);
-            func_800DF744(1, func_800DC128(1, 5));
+            func_800DF744(1, rand_iBounded(1, 5));
             func_800DE498(param_1, spark_pos.f, spark_rot.f, actor->scale, NULL,
                           func_8010347C(actor->unk0));
         }
     }
     if ((actor->unk74_7 / 10.0f) * 0.3f < actor->unk54) {
-        arc_model = func_800D674C(0x6B9);
+        arc_model = asset_load(0x6B9);
         for (i = 0; i < 10; i++) {
-            player = func_800F54E4();
+            player = character_getActiveIndex();
             func_800F5A2C(player, i, bone_pos.f);
             func_800F1E6C(actor->position, bone_pos.f, &bone_rot.pos.y);
             bone_rot.pos.x = func_800F1828(bone_pos.f, actor->position);
             bone_rot.pos.z = 0.0f;
             bone_rot.pos.y -= 90.0f;
-            scale = func_800EEAD4(actor->position, bone_pos.f) / 100.0f;
+            scale = ml_vec3f_distance(actor->position, bone_pos.f) / 100.0f;
             func_800DF830(1);
-            func_800DF744(1, func_800DC128(1, 5));
+            func_800DF744(1, rand_iBounded(1, 5));
             func_800DE498(param_1, actor->position, bone_rot.f, scale, NULL, arc_model);
         }
     }
@@ -346,8 +346,8 @@ void *param_1;
 void func_80800B60_chfactorysparkroom(Actor *actor, s32 index)
 {
     FactorySpark *sparks;
-    sparks = func_80100094(actor, 0);
-    sparks[index].idle_timer = func_800DC178(1.0f, 3.0f);
+    sparks = actor_getAdditionalMem(actor, 0);
+    sparks[index].idle_timer = rand_fBounded(1.0f, 3.0f);
     sparks[index].active_timer = 0.0f;
     func_800C8B84(sparks[index].light);
     sparks[index].light = 0;
@@ -362,10 +362,10 @@ void func_80800BE0_chfactorysparkroom(u8 *actor, s32 index)
     FsrRec *obj;
 
     color = D_808010FC_chfactorysparkroom;
-    obj = func_80100094(actor, 0);
-    obj[index].f4 = func_800DC178(4.0f, 5.0f);
+    obj = actor_getAdditionalMem(actor, 0);
+    obj[index].f4 = rand_fBounded(4.0f, 5.0f);
     obj[index].f0 = obj[index].f4;
-    if (func_800DC090() & 1) {
+    if (rand_i() & 1) {
         obj[index].f8 = 0.0f;
         obj[index].fC = 1.0f;
     } else {
@@ -420,12 +420,12 @@ void func_80800DC8_chfactorysparkroom(actor) Actor *actor;
     FactorySparkPool *pool;
     u32 i;
 
-    pool = func_80100094(actor, 0);
+    pool = actor_getAdditionalMem(actor, 0);
     actor->actorData[7] = 0;
     actor->unk54 = 0.0f;
     for (i = 0; i < actor->unk6C_0; i++) {
         pool->sparks[i].light = 0;
-        pool->sparks[i].idle_timer = func_800DC178(0.0f, 3.0f);
+        pool->sparks[i].idle_timer = rand_fBounded(0.0f, 3.0f);
         pool->sparks[i].active_timer = 0.0f;
 
 }
@@ -453,20 +453,20 @@ s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2)
     Vec3f spawn_pos;
     switch (event) {
         case 7:
-            if (func_800DA298(0x1BD)) {
-                if (!func_800DA298(0x1BC)) {
-                    func_800DA544(0xA04);
+            if (flag_getValue(0x1BD)) {
+                if (!flag_getValue(0x1BC)) {
+                    flag_setValueTrue(0xA04);
                     _glcutDll_entrypoint_6(0x10D, 0x41);
                     return 1;
                 }
                 _chmrtannoy_entrypoint_0();
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1365, 7, actor->position, 0xA3);
-                func_800DA524(0x1BD);
+                flag_setValueFalse(0x1BD);
                 func_80108B04(actor, 0);
                 return 1;
             }
 
-if (!func_800DA298(0x1BD) && !actor->unk74_30) {
+if (!flag_getValue(0x1BD) && !actor->unk74_30) {
     actor->unk74_30 = 1;
     _chmrtannoy_entrypoint_0();
     _subaddiedialog_entrypoint_11(actor->unk0, 0x133C, 7, actor->position, 0xA3);

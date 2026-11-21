@@ -6,7 +6,7 @@
 extern u8 *_gccubesearch_entrypoint_14(s32, s32);
 extern f32 func_800EFC7C(f32 *, f32 *);
 extern f32 func_800F1DF4(f32 *, f32 *);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 
 // Locks control of every live player; forces state if nonzero.
 int subaddiemulti_entrypoint_0(s32 state)
@@ -56,11 +56,11 @@ void subaddiemulti_entrypoint_3(s32 marker_index)
     f32 pos[3];
     f32 rot[3];
 
-    func_800EFD24(rot);
+    ml_vec3f_clear(rot);
     for (player = 0; player < 8; player++) {
         if (func_800F6438(player)) {
             marker = _gccubesearch_entrypoint_14(marker_index, 0);
-            func_800EE88C(pos, marker);
+            ml_vec3s_to_vec3f(pos, marker);
             rot[1] = (f32) (*(u32 *) (marker + 12) >> 23);
             func_800F8294(player, pos);
             func_800F832C(player, rot);
@@ -100,7 +100,7 @@ u32 subaddiemulti_entrypoint_5(u8 *obj)
                 0xFFFFFFFFu) >>
                5;
     }
-    return func_800F54E4(obj);
+    return character_getActiveIndex(obj);
 }
 
 // Pushes every live player out of the radius (given squared) around center.
@@ -113,12 +113,12 @@ void subaddiemulti_entrypoint_6(f32 *center, f32 radius_sq)
 
     for (player = 0; player < 8; player++) {
         if (func_800F6438(player)) {
-            func_800F5A00(player, pos);
+            character_getCoords(player, pos);
             if (radius_sq < func_800EFC7C(center, pos)) {
                 height = pos[1];
                 angle = func_800F1DF4(center, pos);
-                func_800EEB9C(pos, angle, sqrtf(radius_sq));
-                func_800EF04C(pos, center);
+                ml_vec3f_getVecFromYaw(pos, angle, sqrtf(radius_sq));
+                ml_vec3f_add(pos, center);
                 pos[1] = height;
                 func_800F8418(player, pos);
             }

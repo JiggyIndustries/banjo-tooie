@@ -14,7 +14,7 @@ extern u16 D_80132DCE;
 extern int D_80132DD8[];
 extern int D_80132E78[];
 extern u8 D_80132DD0[];
-extern void func_800EE7F8(s32 *, s32);
+extern void ml_vec3f_copy(s32 *, s32);
 typedef struct {
     f32 position[3];
     void *marker;
@@ -27,7 +27,7 @@ typedef struct {
     LocalDraw entries[8];
 } LocalState;
 extern void *func_80103C94(Actor *);
-extern void func_800F5A00(s32, f32 *);
+extern void character_getCoords(s32, f32 *);
 extern void func_800D8B80(s32, s32, void *, void *, f32, s32, s32, void *, void *);
 extern void func_800F8418(s32, f32 *);
 extern s32 func_800D89C8(s16, s32, f32 *, f32 *, f32, f32 *, void *, f32 *, f32 *);
@@ -80,7 +80,7 @@ extern void *func_800B2840(void *);
 extern s32 func_800AD1AC(void *, void *, f32 *, f32 *, f32, f32 *, f32, f32 *, s32);
 extern ActorEA_800EA628 *func_80106790();
 extern void func_80103508(ActorEA_800EA628 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void *func_80103AA0(MarkerEA *);
 extern void *func_80103CDC(ActorEA_800EA628 *, void *);
 extern void func_800D62E4(u16);
@@ -157,7 +157,7 @@ extern s32 D_80132DC0;
 int func_800E9F20(s32 param_0, s32 param_1)
 {
     u32 gfx;
-    gfx = func_800A7180();
+    gfx = graphics_getGraphicsBuffer();
     if (D_80132DCC == 0) {
         func_800E44FC(gfx);
         return;
@@ -192,7 +192,7 @@ int func_800E9F20(s32 param_0, s32 param_1)
 
 // Group: map id and section queries, gsworld DLL wrappers, per-frame update, update/draw flags.
 // Get World Section
-MapId func_800EA05C(void)
+MapId map_getCurrent(void)
 {
     return D_80132DC2;
 }
@@ -351,13 +351,13 @@ void func_800EA3A0()
     int *marker_slot;
     int *pos;
     marker_slot = &((int *) D_80132DD0)[0];
-    do { pos = &D_80132DD8[0]; marker_slot = &((int *) D_80132DD0)[0]; do { func_800EFD24(pos); pos += 5; marker_slot += 5; marker_slot[0] = 0; marker_slot[1] = 0; } while (pos != &D_80132E78[0]); } while (0);
+    do { pos = &D_80132DD8[0]; marker_slot = &((int *) D_80132DD0)[0]; do { ml_vec3f_clear(pos); pos += 5; marker_slot += 5; marker_slot[0] = 0; marker_slot[1] = 0; } while (pos != &D_80132E78[0]); } while (0);
 }
 
 // Store the carrying marker in a player's carry slot.
 void func_800EA400(s32 slot, s32 marker, s32 pos, s32 argument)
 {
-    func_800EE7F8(((u8 *) &D_80132DD0 + (slot * 0x14)) + 8, pos);
+    ml_vec3f_copy(((u8 *) &D_80132DD0 + (slot * 0x14)) + 8, pos);
     *(s32 *) (((u8 *) &D_80132DD0 + (slot * 0x14)) + 0x14) = marker;
     *(s32 *) (((u8 *) &D_80132DD0 + (slot * 0x14)) + 0x18) = argument;
 }
@@ -373,7 +373,7 @@ void func_800EA45C(void)
         if ((*(LocalState *) D_80132DD0).entries[i].marker) {
             entry = &(*(LocalState *) D_80132DD0).entries[i];
             actor = func_80106790((*(LocalState *) D_80132DD0).entries[i].marker);
-            func_800F5A00(i, player_pos);
+            character_getCoords(i, player_pos);
             func_800D8B80(*(s16 *) ((u8 *) actor + 0x80), i, actor->position,
                           actor->rotation, actor->scale, 0,
                           (*(LocalState *) D_80132DD0).entries[i].argument,
@@ -395,7 +395,7 @@ void func_800EA51C(void)
     do {
         if (*(s32 *) ((u8 *) slot + 0x14) != 0) {
             actor = func_80106790(*(s32 *) ((u8 *) slot + 0x14));
-            func_800F5A00(i, player_pos);
+            character_getCoords(i, player_pos);
             if (func_800D89C8(*(s16 *) ((u8 *) actor + 0x80), i, actor + 4, actor + 0x44,
                               *(f32 *) ((u8 *) actor + 0x38), 0, func_80103C94(actor), player_pos,
                               player_pos) != 0) {
@@ -601,7 +601,7 @@ s32 func_800EAA2C(void *cube, f32 *param_1, f32 *param_2, f32 radius, f32 *param
             } else {
                 func_80103328(actor);
                 if ((u32) actor->radius * actor->scale <=
-                    func_800EEAD4(param_2, actor->position) - radius)
+                    ml_vec3f_distance(param_2, actor->position) - radius)
                     continue;
                 if (func_800CB854(0) == 1)
                     func_80103508(actor);
@@ -676,7 +676,7 @@ s32 func_800EADFC(void *cube, f32 *center, f32 radius, f32 *param_3, s32 param_4
                             } else {
                                 func_80103328(actor);
                                 if ((u32) actor->radius * actor->scale <=
-                                    func_800EEAD4(center, actor->position) - radius)
+                                    ml_vec3f_distance(center, actor->position) - radius)
                                     continue;
                                 if (func_800CB854(0) == 1)
                                     func_80103508(actor);
@@ -712,7 +712,7 @@ s32 func_800EB15C(u8 *marker)
     if (((u32) *(u32 *) ((s8 *) marker + 0x24) >> 0x16) == 0) {
         return 1;
     }
-    if ((func_800D3948() == 0) && (func_800F6774(func_800F54E4()) == 0)) {
+    if ((func_800D3948() == 0) && (func_800F6774(character_getActiveIndex()) == 0)) {
         if (((u16) *(u16 *) ((s8 *) marker + 0x18) & 1) &&
             (func_80102F74(func_80106790(marker), 0x88000000) != 0)) {
             return 1;

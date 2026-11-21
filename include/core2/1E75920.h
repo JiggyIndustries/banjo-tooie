@@ -5,7 +5,7 @@
 
 #include "overlays/ba/playerstate.h"
 
-f32 func_8009C150(PlayerState *);
-void func_8009C128(PlayerState *, f32[3]);
+f32 player_getCoordVertical(PlayerState *);
+void player_getCoords(PlayerState *, f32[3]);
 
 #endif // __CORE2_1E75920_H__

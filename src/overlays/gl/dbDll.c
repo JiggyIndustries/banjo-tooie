@@ -75,7 +75,7 @@ void *gldbDll_entrypoint_0(s32 asset_id, s32 *out_size)
 }
 
 // Periodically write anti-tamper result bits into game flags.
-// Passes each byte of the eeprom and reflight tamper values, plus 0x9C4, to func_800DA544.
+// Passes each byte of the eeprom and reflight tamper values, plus 0x9C4, to flag_setValueTrue.
 int gldbDll_entrypoint_1()
 {
     int i;
@@ -83,12 +83,12 @@ int gldbDll_entrypoint_1()
     // Matching: the shift temporary is needed for the match.
     for (i = 0; i < 4; i++) {
         shift = i * 8;
-        func_800DA544(((int) (_gleeprom_entrypoint_0() & (0xFF << shift)) >> shift) + 0x9C4);
+        flag_setValueTrue(((int) (_gleeprom_entrypoint_0() & (0xFF << shift)) >> shift) + 0x9C4);
     }
 
     for (i = 0; i < 4; i++) {
         shift = i * 8;
-        func_800DA544(((int) (_glreflight_entrypoint_0() & (0xFF << shift)) >> shift) + 0x9C4);
+        flag_setValueTrue(((int) (_glreflight_entrypoint_0() & (0xFF << shift)) >> shift) + 0x9C4);
     }
 }
 
@@ -103,16 +103,16 @@ void gldbDll_entrypoint_2(void)
     eeprom = _gleeprom_entrypoint_0();
     tamper = (*(u32 *) (D_80079D70 + 0x1EC) | _glreflight_entrypoint_0()) | eeprom;
     for (bit = 0; bit < 8; bit++) {
-        func_800DA3B8(bit + 0x648, ((1 << bit) & tamper) >> bit);
+        flag_setValue(bit + 0x648, ((1 << bit) & tamper) >> bit);
     }
     for (bit = 8; bit < 16; bit++) {
-        func_800DA3B8(bit + 0x658, ((1 << bit) & tamper) >> bit);
+        flag_setValue(bit + 0x658, ((1 << bit) & tamper) >> bit);
     }
     for (bit = 16; bit < 24; bit++) {
-        func_800DA3B8(bit + 0x670, ((1 << bit) & tamper) >> bit);
+        flag_setValue(bit + 0x670, ((1 << bit) & tamper) >> bit);
     }
     for (bit = 24; bit < 32; bit++) {
-        func_800DA3B8(bit + 0x680, ((1 << bit) & tamper) >> bit);
+        flag_setValue(bit + 0x680, ((1 << bit) & tamper) >> bit);
     }
 }
 

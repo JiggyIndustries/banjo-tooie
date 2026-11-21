@@ -8,7 +8,7 @@ typedef struct {
     s16 values[15];
 } BoilerSettings29;
 extern BoilerSettings29 D_80800D00_chboilerid[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void _mlwave_entrypoint_0(void *, f32, f32);
 extern s32 D_80800DA4_chboilerid[];
 extern s32 D_80800DB0_chboilerid[];
@@ -17,8 +17,8 @@ extern void _chboilerid_entrypoint_1(void);
 extern void _chboilerid_entrypoint_2(void);
 extern void _chboilerid_entrypoint_3(void);
 extern void _chboilerid_entrypoint_4(void);
-extern f32 func_800D8FF8(void);
-extern s32 func_800D9078();
+extern f32 time_getDelta(void);
+extern s32 timer_reachedZero();
 extern void func_800BBCB8(f32 *, s32, f32, s32, void *);
 extern Actor *func_80106790(Unk80132ED0 *);
 typedef struct {
@@ -28,7 +28,7 @@ typedef struct {
     u8 pad_28[0x32];
     s16 unk_5A;
 } BoilerMotion1312;
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 func_800136D0(f32);
 extern f32 func_800138BC(f32);
 typedef struct {
@@ -62,8 +62,8 @@ void func_8080000C_chboilerid(Actor *actor)
 {
     u8 *data;
     s32 cfg;
-    data = func_80100094(actor, 0);
-    *(s16 *) (data + 0x5E) = func_800EA05C();
+    data = actor_getAdditionalMem(actor, 0);
+    *(s16 *) (data + 0x5E) = map_getCurrent();
     _subaddielink_entrypoint_0(data + 0x60);
     func_80800C48_chboilerid(actor);
     *(f32 *) (data + 0x1C) = 0.0f;
@@ -74,7 +74,7 @@ void func_8080000C_chboilerid(Actor *actor)
     *(s16 *) (data + 0x58) = D_80800D00_chboilerid[cfg].values[13];
     *(s16 *) (data + 0x5A) = D_80800D00_chboilerid[cfg].values[12];
     *(s16 *) (data + 0x5C) = D_80800D00_chboilerid[cfg].values[14];
-    func_800DA524(0x66F);
+    flag_setValueFalse(0x66F);
 }
 
 void func_80800998_chboilerid();
@@ -87,8 +87,8 @@ void func_80800128_chboilerid(Actor *actor)
     f32 dt;
     s32 active;
     s32 unk_0;
-    data = func_80100094(actor, 0);
-    dt = func_800D8FF8();
+    data = actor_getAdditionalMem(actor, 0);
+    dt = time_getDelta();
     func_8010D254(pos);
     active = actor->unk70_10 != 1;
     if (active || (!active && actor->unk5F)) {
@@ -103,21 +103,21 @@ void func_80800128_chboilerid(Actor *actor)
             }
             break;
         case 3:
-            unk_0 = func_800F54E4();
-            if (func_800D9078(&actor->unk58)) {
+            unk_0 = character_getActiveIndex();
+            if (timer_reachedZero(&actor->unk58)) {
                 chboilerid_entrypoint_5(actor);
             }
-            if (func_800F6C5C(unk_0) && func_800F6478(unk_0) && func_800F64A4(unk_0, 0x601) &&
+            if (character_isStable(unk_0) && func_800F6478(unk_0) && character_includedInTransformMask(unk_0, 0x601) &&
                 (func_800F55FC(unk_0) & 0x08000000) && func_800F7B9C(unk_0, 0x51) == 2) {
                 func_800BBCB8(pos, 0, 1.0f, 1, &D_80800DB0_chboilerid);
                 func_800C4AF0(pos, &D_80800DE8_chboilerid);
             }
             break;
         case 4:
-            if (func_800D9078((f32 *) (data + 0x1C))) {
+            if (timer_reachedZero((f32 *) (data + 0x1C))) {
                 *(f32 *) (data + 0x1C) = 0.0f;
                 func_80101FDC(actor, 1);
-                func_800DA3B8(0x66F, 0);
+                flag_setValue(0x66F, 0);
                 func_800CF494();
             }
     }
@@ -134,7 +134,7 @@ void func_80800128_chboilerid(Actor *actor)
 int func_808003AC_chboilerid(s32 actor, s32 param_1, s32 param_2)
 {
     if (param_1 == 0x95) {
-        _subaddielink_entrypoint_3((s32) func_80100094(actor, 0) + 0x60);
+        _subaddielink_entrypoint_3((s32) actor_getAdditionalMem(actor, 0) + 0x60);
         return 1;
     }
     return 0;
@@ -142,25 +142,25 @@ int func_808003AC_chboilerid(s32 actor, s32 param_1, s32 param_2)
 
 s32 func_808003EC_chboilerid(s32 actor)
 {
-    func_800DA524(0x66F);
+    flag_setValueFalse(0x66F);
     func_800CF494();
 }
 
 void func_80800418_chboilerid(actor) s32 actor;
 {
-    _mlwave_entrypoint_1(func_80100094(actor, 0));
+    _mlwave_entrypoint_1(actor_getAdditionalMem(actor, 0));
 }
 
 s32 func_80800440_chboilerid(actor)
 s32 actor;
 {
-    _mlwave_entrypoint_1((s32) func_80100094(actor, 0) + 0x20);
+    _mlwave_entrypoint_1((s32) actor_getAdditionalMem(actor, 0) + 0x20);
 }
 
 s32 func_80800468_chboilerid(actor)
 s32 actor;
 {
-    _mlwave_entrypoint_1((s32) func_80100094(actor, 0) + 0x3C);
+    _mlwave_entrypoint_1((s32) actor_getAdditionalMem(actor, 0) + 0x3C);
 }
 
 void chboilerid_entrypoint_1(s32 param_0, Vtx *src, Vtx *dst, s32 count,
@@ -169,7 +169,7 @@ void chboilerid_entrypoint_1(s32 param_0, Vtx *src, Vtx *dst, s32 count,
     void *data;
     Vtx *end;
 
-    data = func_80100094(func_80106790(param_4), 0);
+    data = actor_getAdditionalMem(func_80106790(param_4), 0);
     for (end = dst + count; dst < end; dst++, src++) {
         func_80800700_chboilerid(src, dst, data);
     }
@@ -180,7 +180,7 @@ void chboilerid_entrypoint_2(s32 param_0, Vtx *src, Vtx *dst, s32 count,
 {
     void *data;
     Vtx *end;
-    data = func_80100094(func_80106790(param_4), 0);
+    data = actor_getAdditionalMem(func_80106790(param_4), 0);
     end = dst + count;
     for (; dst < end; dst++, src++) {
         func_80800700_chboilerid(src, dst, data);
@@ -194,7 +194,7 @@ void chboilerid_entrypoint_3(s32 param_0, Vtx *src, Vtx *dst, s32 count,
     void *data;
     Vtx *end;
 
-    data = func_80100094(func_80106790(param_4), 0);
+    data = actor_getAdditionalMem(func_80106790(param_4), 0);
     for (end = dst + count; dst < end; dst++, src++) {
         func_8080079C_chboilerid(src, dst, data);
     }
@@ -206,7 +206,7 @@ void chboilerid_entrypoint_4(s32 param_0, Vtx *src, Vtx *dst, s32 count,
     void *data;
     Vtx *end;
 
-    data = func_80100094(func_80106790(param_4), 0);
+    data = actor_getAdditionalMem(func_80106790(param_4), 0);
     end = count + dst;
     for (; dst < end; dst++, src++) {
         func_80800700_chboilerid(src, dst, data);
@@ -224,8 +224,8 @@ u8 *data;
     u32 color;
     f32 pulse;
 
-    func_800EE88C(pos, src);
-    pulse = _mlwave_entrypoint_4(data, func_800EEF94(pos), 0.6f, 1.0f);
+    ml_vec3s_to_vec3f(pos, src);
+    pulse = _mlwave_entrypoint_4(data, ml_vec3f_magnitude(pos), 0.6f, 1.0f);
     func_800F3320(&color, (u8 *) src + 0xC, D_80800DFC_chboilerid,
                   *(f32 *) (data + 0x1C) * 0.6666667f);
     func_800F2FD0((u8 *) dst + 0xC, &color, pulse);
@@ -254,8 +254,8 @@ f32 *offset;
     f32 pos[3];
     f32 scale;
 
-    func_800EE88C(pos, src);
-    dist = func_800EEF94(pos);
+    ml_vec3s_to_vec3f(pos, src);
+    dist = ml_vec3f_magnitude(pos);
     ripple = func_800138BC(func_800136D0(data->unk_24 * (dist - data->unk_20))) *
               data->unk_5A * data->unk_24;
     if (dist != 0.0f) {
@@ -276,8 +276,8 @@ BoilerWave1472 *data;
     f32 dist;
     f32 height;
 
-    func_800EE88C(pos, src->v.ob);
-    dist = func_800EEF94(pos);
+    ml_vec3s_to_vec3f(pos, src->v.ob);
+    dist = ml_vec3f_magnitude(pos);
     height = _mlwave_entrypoint_4(data->wave, dist, 0.0f, data->amp);
     dst->v.ob[1] = src->v.ob[1] + (s16) (s32) height;
 }
@@ -290,7 +290,7 @@ void chboilerid_entrypoint_5(actor) Actor *actor;
     u8 *data;
     s32 cfg;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (actor->unk70_10 != 1 && actor->unk70_10 != 4) {
         cfg = func_80800CB0_chboilerid(data);
         _mlwave_entrypoint_3(data, D_80800D00_chboilerid[cfg].values[0],
@@ -309,7 +309,7 @@ void chboilerid_entrypoint_5(actor) Actor *actor;
 // Switches to the raging state; duration is how long it lasts.
 void chboilerid_entrypoint_6(Actor *actor, f32 duration)
 {
-    u8 *data = func_80100094(actor, 0);
+    u8 *data = actor_getAdditionalMem(actor, 0);
     s32 cfg;
 
     actor->unk58 = duration;
@@ -325,7 +325,7 @@ void chboilerid_entrypoint_6(Actor *actor, f32 duration)
         *(s16 *) (data + 0x5A) = D_80800D00_chboilerid[cfg].values[12];
         *(s16 *) (data + 0x5C) = D_80800D00_chboilerid[cfg].values[14];
         func_80101FDC(actor, 2);
-        func_800DA3B8(0x66F, 1);
+        flag_setValue(0x66F, 1);
         func_800CF2D4(3);
     }
 }
@@ -336,7 +336,7 @@ s32 actor;
     s32 data;
     Actor *found;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     found = _subaddiefind_entrypoint_0(actor + 4, 0x118, -1, 0);
     if (found != NULL) {
         _subaddielink_entrypoint_1(data + 0x60, found->unk0);

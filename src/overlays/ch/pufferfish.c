@@ -15,8 +15,8 @@ extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
 extern void func_80101CDC(Actor *, f32);
 extern int func_80107070(void *, s32);
 extern void func_80101EE4(Actor *, f32);
-extern f32 func_800DC178(f32, f32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 _fxairbub_entrypoint_1(f32 *, f32, f32, f32);
 extern void func_800BA994(s32, s32, s32, s32, s32, s32, s32);
 typedef struct {
@@ -32,10 +32,10 @@ typedef struct {
 } PF64;
 extern u8 D_80801298_chpufferfish[];
 extern f32 func_80101F24(Actor *);
-extern f32 func_800DC0C0(void);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 rand_f(void);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern s32 func_80101E14(Actor *, f32);
-extern s32 func_800D90A4(f32 *);
+extern s32 timer_reachedZero_dupe(f32 *);
 extern void _subaddieaudioloop_entrypoint_0(Actor *, f32);
 typedef struct {
     u8 pad0[0x70];
@@ -58,11 +58,11 @@ extern PufferArea *func_800CC63C(s32, s32);
 extern void func_80102950(Actor *, f32);
 extern void func_8010CE28(Actor *, f32 *);
 extern void func_80102924(Actor *, f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern s32 _subaddieDll_entrypoint_11(Actor *, s32, s32);
 extern f32 func_80102D78(Actor *, PufferArea *);
 extern f32 func_800F1DCC(f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_80102BAC(Actor *, f32, f32, f32);
 extern void func_80102C58(Actor *, f32, f32, f32);
 extern f32 func_800F1FF0(f32, f32, f32, f32, f32);
@@ -78,7 +78,7 @@ void func_80800F30_chpufferfish();
 void func_80800000_chpufferfish(u8 *actor)
 {
     if (_subaddieDll_entrypoint_1() == 0) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
     *(f32 *) ((s8 *) actor + 0x34) = (f32) *(f32 *) ((s8 *) actor + 0x38);
@@ -141,7 +141,7 @@ void func_80800274_chpufferfish(Actor *actor, s32 state)
         case 3:
             func_8080086C_chpufferfish(actor, 2);
             func_80101CDC(actor, 0.5f);
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             break;
         case 4:
             // Explode into particles.
@@ -152,7 +152,7 @@ void func_80800274_chpufferfish(Actor *actor, s32 state)
             func_800BBCB8(pos, pos, actor->scale, 16, D_808011D0_chpufferfish);
             func_800BBCB8(pos, pos, actor->scale, 6, D_80801204_chpufferfish);
             if (!func_80107070(actor, 3))
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
     }
     actor->unk79_4 = state;
 }
@@ -205,21 +205,21 @@ void func_80800518_chpufferfish(actor) Actor *actor;
     switch (actor->unk70_10) {
         case 1:
             if (func_80101F24(actor) > 0.1f && func_80101F24(actor) < 0.7f &&
-                func_800DC0C0() < 0.5f) {
+                rand_f() < 0.5f) {
                 func_8080093C_chpufferfish(actor, 1);
             }
             if (((PF64 *) ((u8 *) actor + 0x64))->stick_mode) {
-                if (func_800D90A4((f32 *) &actor->actorData[5]) &&
+                if (timer_reachedZero_dupe((f32 *) &actor->actorData[5]) &&
                     _subaddiejoy_entrypoint_6(actor, 1)) {
                     func_8080086C_chpufferfish(actor, 2);
                 }
-            } else if (func_800D90A4(&actor->unk58) && func_8010C9B0(actor->position, 500)) {
+            } else if (timer_reachedZero_dupe(&actor->unk58) && func_8010C9B0(actor->position, 500)) {
                 func_8080086C_chpufferfish(actor, 2);
             }
             break;
         case 3:
             if (func_80101F24(actor) > 0.1f && func_80101F24(actor) < 0.7f &&
-                func_800DC0C0() < 0.5f) {
+                rand_f() < 0.5f) {
                 func_8080093C_chpufferfish(actor, 1);
             }
             if (((PF64 *) ((u8 *) actor + 0x64))->stick_mode) {
@@ -234,7 +234,7 @@ void func_80800518_chpufferfish(actor) Actor *actor;
             // Inflating to twice the size.
             inflate_t =func_80101F24(actor);
             actor->scale =
-                func_800F1214(inflate_t, *(f32 *) &actor->actorData[7],
+                ml_mapNormal_f(inflate_t, *(f32 *) &actor->actorData[7],
                               *(f32 *) &actor->actorData[7] + *(f32 *) &actor->actorData[7]);
             if (func_80101DDC(actor)) {
                 _subaddieaudioloop_entrypoint_2(actor);
@@ -246,14 +246,14 @@ void func_80800518_chpufferfish(actor) Actor *actor;
             } else {
                 _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                                 D_80801298_chpufferfish);
-                _subaddieaudioloop_entrypoint_0(actor, func_800F1214(inflate_t, 0.8f, 1.4f));
+                _subaddieaudioloop_entrypoint_0(actor, ml_mapNormal_f(inflate_t, 0.8f, 1.4f));
             }
             break;
         case 4:
             // Deflating back to normal size.
             deflate_t =func_80101F24(actor);
             actor->scale =
-                func_800F1214(deflate_t, *(f32 *) &actor->actorData[7],
+                ml_mapNormal_f(deflate_t, *(f32 *) &actor->actorData[7],
                               *(f32 *) &actor->actorData[7] + *(f32 *) &actor->actorData[7]);
             if (func_80101E14(actor, 0.1f)) {
                 _subaddieaudioloop_entrypoint_2(actor);
@@ -261,7 +261,7 @@ void func_80800518_chpufferfish(actor) Actor *actor;
             } else {
                 _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                                 D_80801298_chpufferfish);
-                _subaddieaudioloop_entrypoint_0(actor, func_800F1214(deflate_t, 0.8f, 1.4f));
+                _subaddieaudioloop_entrypoint_0(actor, ml_mapNormal_f(deflate_t, 0.8f, 1.4f));
             }
             func_8080093C_chpufferfish(actor, 1);
     }
@@ -302,11 +302,11 @@ void func_8080093C_chpufferfish(Actor *actor, s32 arg)
     f32 jitter_y[1];
     f32 jitter_x[1];
     if (_subaddieskeleton_entrypoint_2(actor->unk0, 4, bone_pos)) {
-        jitter_x[0] = func_800DC178(-20.0f, 20.0f);
-        jitter_y[0] = func_800DC178(-20.0f, 20.0f);
+        jitter_x[0] = rand_fBounded(-20.0f, 20.0f);
+        jitter_y[0] = rand_fBounded(-20.0f, 20.0f);
 
-        func_800EFA4C(bone_pos, bone_pos[0] + jitter_x[0], bone_pos[1] + jitter_y[0],
-                      bone_pos[2] + func_800DC178(-20.0f, 20.0f));
+        ml_vec3f_assign_value(bone_pos, bone_pos[0] + jitter_x[0], bone_pos[1] + jitter_y[0],
+                      bone_pos[2] + rand_fBounded(-20.0f, 20.0f));
         bubble = _fxairbub_entrypoint_1(bone_pos, 1.0f, bone_pos[1] + 1000.0f, actor->scale);
         func_800BA994(bubble, (s16) (s32) actor->rotation[0],
                       (s16) (s32) (actor->rotation[1] - 35.0f),
@@ -339,9 +339,9 @@ void func_80800AB0_chpufferfish(Actor *actor, s32 mode, f32 speed_min, f32 speed
         if (mode & 2) {
             func_80102924(actor, angles[1]);
         } else {
-            func_80102924(actor, func_800136E4(angles[1] - 180.0f));
+            func_80102924(actor, ml_normalizeAngle_f(angles[1] - 180.0f));
         }
-        angles[0] = func_800136E4(-angles[0]);
+        angles[0] = ml_normalizeAngle_f(-angles[0]);
         if (25.0f < angles[0] && angles[0] < 180.0f) {
             angles[0] = 25.0f;
         } else if (angles[0] < 335.0f && 180.0f < angles[0]) {
@@ -349,15 +349,15 @@ void func_80800AB0_chpufferfish(Actor *actor, s32 mode, f32 speed_min, f32 speed
         }
         func_80102950(actor, angles[0]);
     }
-    if (func_800D90A4((f32 *) &actor->actorData[2])) {
+    if (timer_reachedZero_dupe((f32 *) &actor->actorData[2])) {
         ((f32 *) actor->actorData)[2] = ((f32 *) actor->actorData)[4] =
-            func_800DC178(2.0f, 4.0f);
-        ((f32 *) actor->actorData)[0] = func_800DC178(speed_min, speed_max);
+            rand_fBounded(2.0f, 4.0f);
+        ((f32 *) actor->actorData)[0] = rand_fBounded(speed_min, speed_max);
         if (!at_limit) {
-            func_80102950(actor, func_800DC178(-8.333333f, 8.333333f));
+            func_80102950(actor, rand_fBounded(-8.333333f, 8.333333f));
         }
         if (mode & 5) {
-            func_80102924(actor, func_800DC178(-35.0f, 35.0f) + actor->rotation[1]);
+            func_80102924(actor, rand_fBounded(-35.0f, 35.0f) + actor->rotation[1]);
         }
     }
     if (!_subaddieDll_entrypoint_11(actor, actor->unk54,
@@ -365,9 +365,9 @@ void func_80800AB0_chpufferfish(Actor *actor, s32 mode, f32 speed_min, f32 speed
                                         ((PufferData *) actor->actorData)->unkC)) {
         func_80102924(actor, func_80102D78(actor, area));
         ((f32 *) actor->actorData)[2] = ((f32 *) actor->actorData)[4] =
-            func_800DC178(2.0f, 4.0f);
+            rand_fBounded(2.0f, 4.0f);
     }
-    ((f32 *) actor->actorData)[1] = func_800136E4(func_800F10B4(
+    ((f32 *) actor->actorData)[1] = ml_normalizeAngle_f(ml_map_f(
         func_800F1DCC(actor->rotation[1], actor->unk54), -180.0f, 180.0f, -15.0f, 15.0f));
     func_80102BAC(actor, 0.05f, 0.05f, 4.0f);
     func_80102C58(actor, 0.05f, 0.01f, 0.5f);
@@ -379,15 +379,15 @@ void func_80800E20_chpufferfish(actor) Actor *actor;
 {
     f32 t;
     f32 target_speed;
-    t = func_800F10B4(((f32 *) actor->actorData)[2], ((f32 *) actor->actorData)[4], 0.0f,
+    t = ml_map_f(((f32 *) actor->actorData)[2], ((f32 *) actor->actorData)[4], 0.0f,
                             0.0f, 1.0f);
     if (t < 0.2f) {
-        target_speed = func_800F10B4(t, 0.0f, 0.2f, 0.0f, ((f32 *) actor->actorData)[0]);
+        target_speed = ml_map_f(t, 0.0f, 0.2f, 0.0f, ((f32 *) actor->actorData)[0]);
     } else if (t < 0.5f) {
-        target_speed = func_800F10B4(t, 0.2f, 0.5f, ((f32 *) actor->actorData)[0],
+        target_speed = ml_map_f(t, 0.2f, 0.5f, ((f32 *) actor->actorData)[0],
                                 ((f32 *) actor->actorData)[0] * 0.75f);
     } else {
-        target_speed = func_800F10B4(t, 0.5f, 1.0f, ((f32 *) actor->actorData)[0] * 0.75f, 0.0f);
+        target_speed = ml_map_f(t, 0.5f, 1.0f, ((f32 *) actor->actorData)[0] * 0.75f, 0.0f);
     }
     ((f32 *) actor->actorData)[3] = func_800F15F8(((f32 *) actor->actorData)[3], target_speed, 4.0f);
 }
@@ -412,7 +412,7 @@ void func_80800F30_chpufferfish(actor) Actor *actor;
             ((f32 *) actor->actorData)[3] = 0.0f;
     }
     ((f32 *) actor->actorData)[0] = ((f32 *) actor->actorData)[3];
-    ((f32 *) actor->actorData)[1] = func_800136E4(func_800F10B4(
+    ((f32 *) actor->actorData)[1] = ml_normalizeAngle_f(ml_map_f(
         func_800F1DCC(actor->rotation[1], actor->unk54), -180.0f, 180.0f, -15.0f, 15.0f));
     func_80102BAC(actor, 0.5f, 0.5, 5.0f);
     func_80102C58(actor, 0.5f, 0.5, 5.0f);

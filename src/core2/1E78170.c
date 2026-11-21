@@ -64,7 +64,7 @@ void func_8009E8D4(void)
     *(f32 *) (u8 *) &D_80127068 = 0.0f;
     *(f32 *) ((u8 *) &D_80127068 + 4) = 0.0f;
     *(f32 *) ((u8 *) &D_80127068 + 8) = 0.0f;
-    func_800DA524(0x3EC);
+    flag_setValueFalse(0x3EC);
     func_8009EAE8(0);
 }
 
@@ -147,9 +147,9 @@ u8 func_8009EA20()
 }
 
 // Returns the Dragon Kazooie ability flag.
-s32 func_8009EA2C()
+s32 bs_getDragonKazooieState()
 {
-    return func_800DA298(FLAG_3EC_ABILITY_DRAGON_KAZOOIE);
+    return flag_getValue(FLAG_3EC_ABILITY_DRAGON_KAZOOIE);
 }
 
 s32 func_8009EA4C(void)
@@ -193,10 +193,10 @@ void func_8009EAA0(int unk_0)
 }
 
 // Sets the Dragon Kazooie ability flag.
-int func_8009EAAC(s32 value)
+int bs_setDragonKazooieState(s32 value)
 {
     // Matching: | 0 is needed for the match.
-    func_800DA3B8(0x3EC, value | 0);
+    flag_setValue(0x3EC, value | 0);
 }
 
 void func_8009EAD0(int unk_0)

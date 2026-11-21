@@ -13,7 +13,7 @@ int func_80800000_chperspexbox(s32 *actor, s32 msg, s32 payload)
         func_800BABB8(0, actor + 1, actor + 1, actor[0x0E], &D_80800090_chperspexbox);
         _subaddieaudioquick_entrypoint_2(actor, actor + 1, &D_80800124_chperspexbox);
         func_800FC6B0(0x18);
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return 1;
     }
     return 0;

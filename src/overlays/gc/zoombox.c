@@ -112,7 +112,7 @@ typedef struct {
     u32 pad_0 : 5;
 } GcZoombox;
 extern s32 func_800A819C(void);
-extern s32 func_800DA298(s32);
+extern s32 flag_getValue(s32);
 typedef struct {
     u8 pad0[0x1DC];
     f32 unk1DC;
@@ -132,7 +132,7 @@ typedef struct {
     u8 unused1D0;
     u8 count;
 } ZoomBoxAssetState;
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 typedef struct {
     u8 pad0[0x144];
     s8 unk144[5];
@@ -207,7 +207,7 @@ typedef struct {
     u8 unk1D1;
     u8 unk1D2;
 } ZoomBoxMouth;
-extern f32 func_800DC1AC(void);
+extern f32 rand2_f(void);
 typedef struct {
     u8 pad0[0x130];
     s32 unk130;
@@ -233,10 +233,10 @@ extern s32 func_800FCCD4();
 extern void func_800FC6B0();
 extern s32 func_800C3D78();
 extern void func_800C3CE8();
-extern s32 func_800DC214(s32, s32);
+extern s32 rand2_iBounded(s32, s32);
 extern f32 func_80027170(s32);
 extern void func_800C31DC(u8, f32);
-extern f32 func_800DC264(f32, f32);
+extern f32 rand2_fBounded(f32, f32);
 extern f32 _suexpression_entrypoint_0(u8);
 extern void func_800C3058();
 extern void func_800C3BDC();
@@ -293,7 +293,7 @@ extern s32 func_800A8184(void);
 extern void func_800B7B2C(s32);
 extern void func_800B798C(s32, s32, u8 *);
 extern f32 _glintrosyncDll_entrypoint_5(void);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 typedef union {
     u32 local_0;
     u8 local_1[4];
@@ -577,7 +577,7 @@ f32 func_80800364_gczoombox(ZoomBoxProgress *zoombox)
     if (zoombox->local_1) {
         delta = _glintrosyncDll_entrypoint_5();
     } else {
-        delta = func_800D8FF8();
+        delta = time_getDelta();
     }
     delta /= zoombox->local_4;
     if (!zoombox->local_0) {
@@ -646,7 +646,7 @@ int func_808005F0_gczoombox(u8 ch, u8 mode)
 
 int gczoombox_entrypoint_1()
 {
-    func_800E7188();
+    string_length();
 }
 
 int func_808006B4_gczoombox(u16 *entry, u32 id)
@@ -674,8 +674,8 @@ void func_808006E0_gczoombox(ZoomBoxMouth *this, s32 count)
     len = 0;
     for (i = 0; i < count && len < 0x20; i++) {
         if (len) {
-            if (func_800DC1AC() < 0.5f) {
-                if (func_800DC1AC() < 0.8f) {
+            if (rand2_f() < 0.5f) {
+                if (rand2_f() < 0.8f) {
                     D_80803E80_gczoombox[len] = 1;
                 } else {
                     D_80803E80_gczoombox[len] = 0;
@@ -693,13 +693,13 @@ void func_808006E0_gczoombox(ZoomBoxMouth *this, s32 count)
         if (D_80803E80_gczoombox[k] == 1) {
             if (D_80803E80_gczoombox[k + 1] == 1) {
                 if (D_80803E80_gczoombox[k + 2] == 1) {
-                    if (func_800DC1AC() < 0.3f) {
+                    if (rand2_f() < 0.3f) {
                         this->unkF0[i] = 1;
                     } else {
                         this->unkF0[i] = 2;
                     }
                 } else {
-                    if (func_800DC1AC() < 0.5f) {
+                    if (rand2_f() < 0.5f) {
                         this->unkF0[i] = 2;
                     } else {
                         this->unkF0[i] = (this->unk1D1 - 4) / 2;
@@ -787,7 +787,7 @@ void func_808009E4_gczoombox(Zoombox_808009E4_gczoombox *zoombox, s32 unk_0)
     }
     if (zoombox->count != 1) {
         do {
-            voice = func_800DC214(0, zoombox->count);
+            voice = rand2_iBounded(0, zoombox->count);
         } while (voice == zoombox->last || zoombox->vol[voice] == 0);
     }
     zoombox->last = voice;
@@ -796,7 +796,7 @@ void func_808009E4_gczoombox(Zoombox_808009E4_gczoombox *zoombox, s32 unk_0)
     hi_delta = 0.0f;
     if ((base_pitch = zoombox->pitch[voice]) < -1.0f) {
         do {
-            lo = func_800DC214(-12, 0);
+            lo = rand2_iBounded(-12, 0);
         } while (lo == -11.0f || lo == -9.0f || lo == -7.0f || lo == -6.0f || lo == -4.0f ||
                  lo == -2.0f || lo == -1.0f);
         base_pitch = zoombox->pitch[voice];
@@ -809,7 +809,7 @@ void func_808009E4_gczoombox(Zoombox_808009E4_gczoombox *zoombox, s32 unk_0)
         lo = (lo >= 2.0f) ? 1.99f : lo;
         hi = (base_pitch - hi_delta < 2.0f) ? base_pitch - hi_delta : 2.0f;
         hi = (0.1f < hi) ? hi : 0.1f;
-        func_800C31DC(zoombox->sfx[voice], func_800DC264(lo, hi));
+        func_800C31DC(zoombox->sfx[voice], rand2_fBounded(lo, hi));
     }
     if (zoombox->unk172 == zoombox->unk13A) {
         if (func_808006B4_gczoombox(zoombox->unk130, zoombox->unk13C)) {
@@ -820,11 +820,11 @@ void func_808009E4_gczoombox(Zoombox_808009E4_gczoombox *zoombox, s32 unk_0)
         unk_1[1] = zoombox->unk134[1];
         unk_1[2] = zoombox->unk134[2];
         func_800C3058(zoombox->sfx[voice],
-                      func_800DC214((zoombox->vol[voice] - 6000 < 0) ? 0 : zoombox->vol[voice] - 6000,
+                      rand2_iBounded((zoombox->vol[voice] - 6000 < 0) ? 0 : zoombox->vol[voice] - 6000,
                                     (zoombox->vol[voice] - vol_cut < 0) ? 0 : zoombox->vol[voice] - vol_cut));
     } else {
         func_800C3058(zoombox->sfx[voice],
-                      func_800DC214((zoombox->vol[voice] - 6000 < 0) ? 0 : zoombox->vol[voice] - 6000,
+                      rand2_iBounded((zoombox->vol[voice] - 6000 < 0) ? 0 : zoombox->vol[voice] - 6000,
                                     (zoombox->vol[voice] - vol_cut < 0) ? 0 : zoombox->vol[voice] - vol_cut));
     }
     func_800C3BDC(zoombox->sfx[voice]);
@@ -921,7 +921,7 @@ void func_80800FE0_gczoombox(zoombox) Zoombox_80800FE0_gczoombox *zoombox;
     step_dir = zoombox->dir ? 1.0f : -1.0f; if (zoombox->b1) {
         dt = _glintrosyncDll_entrypoint_5();
     } else {
-        dt = func_800D8FF8();
+        dt = time_getDelta();
     }
     zoombox->unk1E8 += dt * 10.0f * step_dir;
     if (4.0f <= zoombox->unk1E8) {
@@ -1020,7 +1020,7 @@ s32 input_enabled;
                     if (zoombox->local_5 >= zoombox->local_7) {
                         zoombox->local_5 = 0;
                         zoombox->local_8.local_2.local_0 = 0;
-                        if (func_800DC1AC() < 0.4f) {
+                        if (rand2_f() < 0.4f) {
                             zoombox->local_8.local_2.local_1 = 1;
                             zoombox->local_4 = zoombox->local_6 - 4;
                         }
@@ -1036,7 +1036,7 @@ s32 input_enabled;
         } else if (!zoombox->local_8.local_2.local_1) {
             if (zoombox->local_4 > 0) {
                 zoombox->local_4--;
-            } else if (func_800DC1AC() < 0.01f) {
+            } else if (rand2_f() < 0.01f) {
                 zoombox->local_8.local_2.local_1 = 1;
                 zoombox->local_4 = zoombox->local_6 - 4;
             }
@@ -1061,7 +1061,7 @@ void gczoombox_entrypoint_2(GcZoombox *this, s32 gfx)
         }
         func_80800FE0_gczoombox(this);
         func_80801424_gczoombox(this, gfx);
-        if (this->unk176 == 2 || (!func_800A819C() && !func_800DA298(0x650))) {
+        if (this->unk176 == 2 || (!func_800A819C() && !flag_getValue(0x650))) {
             func_8080156C_gczoombox(this, 0);
         } else {
             func_8080156C_gczoombox(this, this->b23);
@@ -1192,7 +1192,7 @@ void gczoombox_entrypoint_4(ZoomBoxUpdate *zoombox)
         if (zoombox->unk1E4_1) {
             dt = _glintrosyncDll_entrypoint_5();
         } else {
-            dt = func_800D8FF8();
+            dt = time_getDelta();
         }
     } else {
         func_80015ECC(0, unk_0);
@@ -1478,7 +1478,7 @@ void func_80802B94_gczoombox(ZoomBoxAssetState *box, s32 portrait_id)
 {
     if (portrait_id != 0x44) {
         box->asset = _gczoomboxdata_entrypoint_1(portrait_id);
-        box->count = func_800AF5A0(func_800D674C(box->asset));
+        box->count = func_800AF5A0(asset_load(box->asset));
         box->counter = 0;
     } else {
         box->asset = 0;
@@ -1532,7 +1532,7 @@ void func_80802C80_gczoombox(ZoomBox *box, s32 portrait_id)
                     box->unk178++;
                 }
             }
-            box->unk1D3 = func_800DC214(0, box->unk178);
+            box->unk1D3 = rand2_iBounded(0, box->unk178);
         }
     }
     func_80802BF4_gczoombox(box);

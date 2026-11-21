@@ -3,16 +3,16 @@
 #include "core2/1E6A730.h"
 
 extern s32 D_80117DB0[];
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_8009DF94(s32, s32, f32, s32);
-extern s32 func_8008FD48();
+extern s32 activePlayer_getTransformation();
 extern void func_80092E5C();
 extern void func_80092DE4();
 extern void func_800BABB8(s32, s32, s32, s32, s32 *);
-int func_800DC128(int, int);
-extern f32 func_800D8FF8(void);
-extern void func_800D9078(void *);
-extern f32 func_800DC0C0(void);
+int rand_iBounded(int, int);
+extern f32 time_getDelta(void);
+extern void timer_reachedZero(void *);
+extern f32 rand_f(void);
 extern s32 func_800F40EC(void *);
 typedef struct {
     u8 pad_0[0x10];
@@ -22,7 +22,7 @@ typedef struct {
     u8 pad_0[0x30];
     ParticleTimers91290 *timers;
 } Player91290;
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_80092C90(PlayerState *, f32 *, s32);
 extern void *func_8009FBB0(PlayerState *, f32 *, f32);
 extern void func_800BA930(void *, s32, s32, s32, s32, s32, s32);
@@ -45,7 +45,7 @@ void func_80090E48(u8 *player)
     s32 mouth_pos;
     u8 *emitter;
     if ((*(u8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x30) + 0xD) == 0) ||
-        (func_8008FD48(player) != 1)) {
+        (activePlayer_getTransformation(player) != 1)) {
         func_80092E5C(player, &mouth_pos);
     } else {
         func_80092DE4(player, &mouth_pos);
@@ -56,7 +56,7 @@ void func_80090E48(u8 *player)
     emitter = *(u8 **) ((s8 *) player + 0x30);
     if ((*(u8 *) ((s8 *) emitter + 0xF) != 0) && (*(f32 *) ((s8 *) emitter + 0) == 0.0f)) {
         *(f32 *) ((s8 *) emitter + 0) = 0.12f;
-        func_8009DF94(player, 0x3ED, func_800DC178(0.5, 0.7f), 0x1770);
+        func_8009DF94(player, 0x3ED, rand_fBounded(0.5, 0.7f), 0x1770);
     }
 }
 
@@ -66,19 +66,19 @@ void func_80090F38(u8 *player)
     f32 roll;
 
     *(f32 *) (*(u8 **) (player + 0x30) + 8) = 0.0f;
-    roll = func_800DC0C0();
+    roll = rand_f();
     if (roll < 0.5f) {
-        *(f32 *) (*(u8 **) (player + 0x30) + 4) = func_800DC178(0.6f, 0.7f);
+        *(f32 *) (*(u8 **) (player + 0x30) + 4) = rand_fBounded(0.6f, 0.7f);
         *(s8 *) (*(u8 **) (player + 0x30) + 0xC) = 1;
         return;
     }
     if (roll < 0.7f) {
-        *(f32 *) (*(u8 **) (player + 0x30) + 4) = func_800DC178(0.7, 1.0f);
-        *(s8 *) (*(u8 **) (player + 0x30) + 0xC) = func_800DC128(1, 4);
+        *(f32 *) (*(u8 **) (player + 0x30) + 4) = rand_fBounded(0.7, 1.0f);
+        *(s8 *) (*(u8 **) (player + 0x30) + 0xC) = rand_iBounded(1, 4);
         return;
     }
-    *(f32 *) (*(u8 **) (player + 0x30) + 4) = func_800DC178(2.3f, 2.6f);
-    *(s8 *) (*(u8 **) (player + 0x30) + 0xC) = func_800DC128(6, 0xF);
+    *(f32 *) (*(u8 **) (player + 0x30) + 4) = rand_fBounded(2.3f, 2.6f);
+    *(s8 *) (*(u8 **) (player + 0x30) + 0xC) = rand_iBounded(6, 0xF);
 }
 
 void func_80091030(u8 *player)
@@ -132,10 +132,10 @@ void func_80091110(u8 *player)
     u8 *emitter_b;
     u8 *emitter_c;
     s8 *player_bytes;
-    func_800D9078(*(u8 **) ((s8 *) player + 0x30));
+    timer_reachedZero(*(u8 **) ((s8 *) player + 0x30));
     if ((func_800F40EC(player) == 2) &&
         (*(u8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x30) + 0xE) != 4)) {
-        delta = func_800D8FF8();
+        delta = time_getDelta();
         // Matching: the copies of player and delta are needed for the match.
         player_bytes = (s8 *) player;
         delta_copy = delta;
@@ -145,7 +145,7 @@ void func_80091110(u8 *player)
                 (f32) (*(f32 *) ((s8 *) *(u8 **) (player_bytes + 0x30) + 8) - delta);
             if (*(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x30) + 8) < 0.0f) {
                 *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x30) + 8) =
-                    func_800DC178(0.066f, 0.1f);
+                    rand_fBounded(0.066f, 0.1f);
                 emitter_b = *(u8 **) ((s8 *) player + 0x30);
                 *(u8 *) ((s8 *) emitter_b + 0xC) = (u8) (*(u8 *) ((s8 *) emitter_b + 0xC) - 1);
                 func_80090E48(player);
@@ -164,7 +164,7 @@ void func_80091110(u8 *player)
                 *(s8 *) ((s8 *) emitter_c + 0xD) = 1;
                 return;
             }
-            if (func_800DC0C0() >= 0.5f) {
+            if (rand_f() >= 0.5f) {
                 *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x30) + 0xD) = 0;
                 return;
             }
@@ -181,9 +181,9 @@ void func_80091290(PlayerState *player, f32 speed, s32 unk_0, s32 bone)
     void *particles;
     s32 count;
     f32 unk_1;
-    scale = func_800F10B4(speed, 5.0f, 20.0f, 4.0f, 0.7f);
+    scale = ml_map_f(speed, 5.0f, 20.0f, 4.0f, 0.7f);
     func_80092C90(player, pos, bone);
-    ((Player91290 *) player)->timers->bubble_accum += speed * func_800D8FF8();
+    ((Player91290 *) player)->timers->bubble_accum += speed * time_getDelta();
     count = (s32) ((Player91290 *) player)->timers->bubble_accum;
     ((Player91290 *) player)->timers->bubble_accum -= count;
     particles = func_8009FBB0(player, pos, 40.0f);
@@ -203,8 +203,8 @@ void func_80091290(PlayerState *player, f32 speed, s32 unk_0, s32 bone)
     for (bone = 0; bone < count; bone++)
         func_800BA22C(particles, 1);
     if (speed > 3.0f)
-        speed = func_800F10B4(speed, 3.0f, 60.0f, 3.0f, 8.0f);
-    ((Player91290 *) player)->timers->unk_14 += speed * func_800D8FF8();
+        speed = ml_map_f(speed, 3.0f, 60.0f, 3.0f, 8.0f);
+    ((Player91290 *) player)->timers->unk_14 += speed * time_getDelta();
     count = (s32) ((Player91290 *) player)->timers->unk_14;
     ((Player91290 *) player)->timers->unk_14 -= count;
 }

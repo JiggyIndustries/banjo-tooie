@@ -2,11 +2,11 @@
 // drawbridge switches have fired and sets the drawbridge-open flag.
 #include "ch/cauldronentrydoor.h"
 
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern int D_80800550_chcauldronentrydoor[];
 extern u8 D_80800520_chcauldronentrydoor[];
-extern s32 func_800D9078(f32 *);
-extern s32 func_800DC298(f32);
+extern s32 timer_reachedZero(f32 *);
+extern s32 rand_percentChance(f32);
 typedef union {
     s32 word;
     void *pointer;
@@ -24,7 +24,7 @@ void func_80800000_chcauldronentrydoor(s32 actor)
 {
     u8 *door_data;
 
-    door_data = func_80100094(actor, 1);
+    door_data = actor_getAdditionalMem(actor, 1);
     if (_chdoormake_entrypoint_4(actor, 1, 0x58E) != 0) {
         _chdoormake_entrypoint_5(actor, 0x3F800000);
         _chdoormake_entrypoint_6(actor, 0x40000000);
@@ -35,7 +35,7 @@ void func_80800000_chcauldronentrydoor(s32 actor)
     func_80104004(actor, door_data, door_data + 0xC);
     *(f32 *) ((s8 *) door_data + 0x14) = (f32) (*(f32 *) ((s8 *) door_data + 8) + 40.0f);
     if (_glcutDll_entrypoint_19(0x5B) != 0) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     }
 }
 
@@ -44,10 +44,10 @@ void func_808000C8_chcauldronentrydoor(Actor *actor)
 {
     u8 *door_data;
     _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80800520_chcauldronentrydoor);
-    if (func_800D9078((f32 *) &actor->actorData[4]))
-        func_8010A590(actor);
-    if (actor->unk7C_12 && func_800DA298(0x436) && func_800DC298(0.2f)) {
-        door_data = func_80100094(actor, 1);
+    if (timer_reachedZero((f32 *) &actor->actorData[4]))
+        actor_enableCollision(actor);
+    if (actor->unk7C_12 && flag_getValue(0x436) && rand_percentChance(0.2f)) {
+        door_data = actor_getAdditionalMem(actor, 1);
         _chelectricfence_entrypoint_2(actor, door_data, door_data + 0xC);
     }
     _chdoor_entrypoint_0(actor);
@@ -65,7 +65,7 @@ s32 func_80800168_chcauldronentrydoor(Actor *actor, s32 msg, CauldronEntryDoorPa
             raw = data.word;
             func_800EC75C(raw, shock_pos);
             _chelectricfence_entrypoint_1(actor, shock_pos);
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             *(f32 *) (actor->actorData + 4) = 0.2f;
             return 1;
         default:
@@ -78,7 +78,7 @@ void func_808001FC_chcauldronentrydoor(Actor *actor)
 {
     *(u16 *) ((char *) actor + 0x6E) = *(u16 *) ((char *) actor + 0x6E) & 0xFE00;
     *(f32 *) ((char *) actor + 0x18) = 0.0f;
-    if (func_800DA298(0x436, actor) != 0) {
+    if (flag_getValue(0x436, actor) != 0) {
         *(f32 *) ((char *) actor + 0x1C) = 360.0f;
     } else {
         *(f32 *) ((char *) actor + 0x1C) = 270.0f;
@@ -97,7 +97,7 @@ s32 func_80800274_chcauldronentrydoor(Actor *actor, s32 msg, s32 data)
         actor->rotation[0] = *(f32 *) &actor->actorData[1];
         return 1;
     }
-    if (func_800DA298(0x436)) {
+    if (flag_getValue(0x436)) {
         return 0;
     }
     if (msg >= 0x68 && msg < 0x6C) {
@@ -105,7 +105,7 @@ s32 func_80800274_chcauldronentrydoor(Actor *actor, s32 msg, s32 data)
         mask = state & 2 ? 2 : 1;
         actor->unk6C_0 = (actor->unk6C_0 & (3 - mask)) + ((state & 1) * mask);
         if (actor->unk6C_0 == 3) {
-            func_800DA544(0x436);
+            flag_setValueTrue(0x436);
             _capod_entrypoint_13(actor->unk0, 0, 4, 16);
             func_800FC6B0(14);
         }

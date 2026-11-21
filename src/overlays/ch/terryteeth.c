@@ -12,12 +12,12 @@ extern u32 D_808001A4_chterryteeth[];
 void func_80800000_chterryteeth(Actor *actor)
 {
     if (_sujiggy_entrypoint_20(4U) != 0) {
-        func_800DA544(FLAG_396_PROGRESS_OPENED_WORLD_TDL);
-        func_800FFAB0(actor);
+        flag_setValueTrue(FLAG_396_PROGRESS_OPENED_WORLD_TDL);
+        actor_mark_delete(actor);
         return;
     }
-    if ((func_800D3E40(0xB) != 0) && (_glcutDll_entrypoint_19(0x7EU) == 0)) {
-        func_800FFAB0(actor);
+    if ((cheat_isActive(0xB) != 0) && (_glcutDll_entrypoint_19(0x7EU) == 0)) {
+        actor_mark_delete(actor);
     }
 }
 
@@ -36,7 +36,7 @@ s32 func_8080006C_chterryteeth(Actor *actor, s32 msg, s32 unk_2)
             _chexploder_entrypoint_15(exploder, 2U, 1.0f);
             func_800BABB8(0, actor->position, actor->position, actor->scale, &D_80800150_chterryteeth);
             func_800C4AF0(actor->position, &D_80800190_chterryteeth);
-            func_800DA544(FLAG_396_PROGRESS_OPENED_WORLD_TDL);
+            flag_setValueTrue(FLAG_396_PROGRESS_OPENED_WORLD_TDL);
             break;
         default:
             return 0;

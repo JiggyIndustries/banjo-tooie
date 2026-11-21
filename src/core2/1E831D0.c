@@ -15,7 +15,7 @@ typedef struct {
     s16 map_id;
     s16 exit_id;
 } Struct_80127760;
-extern s32 func_800EA05C();
+extern s32 map_getCurrent();
 extern s32 func_800EA090(void);
 extern unsigned char D_80127760;
 extern u8 D_8011A470[];
@@ -167,7 +167,7 @@ void func_800A9BFC(s32 kind, s32 map_id, s32 exit_id)
     volatile s32 unk_0;
     s32 ret_map_id;
     func_800A9B84();
-    ret_map_id = func_800EA05C();
+    ret_map_id = map_getCurrent();
     func_800A9B8C(ret_map_id, func_800EA090());
     func_800A9BA0(kind, map_id, exit_id);
 

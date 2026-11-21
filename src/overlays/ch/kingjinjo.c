@@ -15,13 +15,13 @@ typedef struct {
     u8 f2 : 1;
     u8 p3 : 1;
 } KJFlags;
-extern void *func_80100094();
-extern f32 func_800DC178(f32, f32);
+extern void *actor_getAdditionalMem();
+extern f32 rand_fBounded(f32, f32);
 extern int D_808012A0_chkingjinjo[];
 extern int D_808012B0_chkingjinjo[];
 extern int _gcdialogcamera_entrypoint_0(int, int);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern u8 D_808012C0_chkingjinjo[];
 extern u8 D_808012E8_chkingjinjo[];
 extern u8 D_808012D0_chkingjinjo[];
@@ -54,11 +54,11 @@ extern int func_8010CD88(u8 *, f32, f32);
 extern void func_8010D5DC();
 extern void func_80102424(Actor *, s32);
 extern s32 *_subaddiefind_entrypoint_2(s32, s32);
-extern s32 func_800DA298(s32);
+extern s32 flag_getValue(s32);
 extern void func_801032B0(Actor *, s32, s32);
 extern void _subaddierouteDll_entrypoint_1(Actor *);
 extern s32 _glcutDll_entrypoint_20(void);
-extern s32 func_800F54E4(void);
+extern s32 character_getActiveIndex(void);
 extern void _subaddiemarker_entrypoint_1(Actor *, s32, s32, f32 *, s32);
 extern void func_800F497C(s32);
 extern void func_800F49A8(s32, s32);
@@ -94,31 +94,31 @@ void func_80800018_chkingjinjo(actor) Actor *actor;
     f32 *pos;
     s32 pad_v[2];
     f32 marker_pos[3];
-    route = func_80100094(actor, 0);
+    route = actor_getAdditionalMem(actor, 0);
     if (_glcutDll_entrypoint_20()) {
         func_80102424(actor, 0xB);
         ((KJFlags *) actor)->f10 = 0;
         return;
     }
-    if (func_800DA298(0x360)) {
+    if (flag_getValue(0x360)) {
         _subaddiemarker_entrypoint_1(actor, 0x154, 0x32, marker_pos, 1);
         pos = actor->position;
-        func_800EE7F8(pos, marker_pos);
-        actor->rotation[1] = func_800DC178(0.0f, 360.0f);
+        ml_vec3f_copy(pos, marker_pos);
+        actor->rotation[1] = rand_fBounded(0.0f, 360.0f);
         _subaddieDll_entrypoint_1(actor);
         _subaddierouteDll_entrypoint_3(actor, route, pos);
         func_80102424(actor, 6);
-        func_8010A590(actor);
+        actor_enableCollision(actor);
         func_80104E78(actor);
         ((KJFlags *) actor)->f10 = 1;
-        *(f32 *) ((u8 *) actor + 0x58) = func_800DC178(8.0f, 12.0f);
-        *(f32 *) (route + 0xC) = func_800DC178(4.0f, 6.0f);
+        *(f32 *) ((u8 *) actor + 0x58) = rand_fBounded(8.0f, 12.0f);
+        *(f32 *) (route + 0xC) = rand_fBounded(4.0f, 6.0f);
         ((KJFlags *) actor)->f2 = 1;
         return;
     }
-    if (func_800DA298(0x3B)) {
-        if (!func_800DA298(0x43)) {
-            func_800FFAB0(actor);
+    if (flag_getValue(0x3B)) {
+        if (!flag_getValue(0x43)) {
+            actor_mark_delete(actor);
             return;
         }
         func_80102424(actor, 9);
@@ -134,35 +134,35 @@ void func_80800194_chkingjinjo(Actor *actor)
     f32 pos[3];
     u8 sfx;
 
-    route = func_80100094(actor, 0);
+    route = actor_getAdditionalMem(actor, 0);
     switch (((KJState *) actor)->st) {
         case 3:
             func_80800AE4_chkingjinjo(actor, D_80801238_chkingjinjo);
             break;
         case 5:
-            if (func_800D9078(&actor->unk58)) {
-                func_800F5A00(func_800F54E4(), pos);
+            if (timer_reachedZero(&actor->unk58)) {
+                character_getCoords(character_getActiveIndex(), pos);
                 pos[1] += 200.0f;
-                func_800D1000(0x5A, 1, pos, 1, 0);
+                collectable_spawnItem(0x5A, 1, pos, 1, 0);
                 func_80102424(actor, 4);
             }
             break;
         case 6:
-            if (func_800D9078(route + 0xC)) {
+            if (timer_reachedZero(route + 0xC)) {
                 sfx = actor->unk5F;
                 if (sfx == 0) {
                     actor->unk5F = _subaddieaudioquick_entrypoint_1(actor, actor->position);
                     sfx = actor->unk5F;
                 }
                 actor->unk5F = func_800C4350(sfx, actor->position, D_80801254_chkingjinjo);
-                *(f32 *) (route + 0xC) = func_800DC178(4.0f, 6.0f);
+                *(f32 *) (route + 0xC) = rand_fBounded(4.0f, 6.0f);
             }
             if (!func_800C0638()) {
                 if (func_8010CAC0(actor->position, 1000)) {
-                    if (func_800D90A4(&actor->unk58)) {
-                        _subaddiedialog_entrypoint_11(actor->unk0, func_800DC128(0, 6) + 0x152F,
+                    if (timer_reachedZero_dupe(&actor->unk58)) {
+                        _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0, 6) + 0x152F,
                                                       0x44, actor->position, 0xA5);
-                        actor->unk58 = func_800DC178(8.0f, 12.0f);
+                        actor->unk58 = rand_fBounded(8.0f, 12.0f);
                     }
                 }
             }
@@ -218,8 +218,8 @@ void func_80800194_chkingjinjo(Actor *actor)
         case 9:
             func_80800AE4_chkingjinjo(actor, D_80801284_chkingjinjo);
     }
-    if (func_800DA298(0x360)) {
-        func_800F4EC8(func_800F54E4(), actor->position, actor->scale * 300.0f, 0,
+    if (flag_getValue(0x360)) {
+        func_800F4EC8(character_getActiveIndex(), actor->position, actor->scale * 300.0f, 0,
                       actor->scale * 90.0f);
     } else {
         if (func_801022E4(actor) == 0x3A9 && func_80102320(actor, 0.55f, 0.95f)) {
@@ -267,12 +267,12 @@ s32 arg;
             } else {
                 actor->unk3C = 0;
             }
-            if (func_800DA298(0x360)) {
+            if (flag_getValue(0x360)) {
                 func_801032B0(actor, 0x897, ((u16 *) actor->unk0)[0xB]);
                 _subaddierouteDll_entrypoint_1(actor);
             } else {
-                if (!func_800DA298(0x1A5) && !func_800DA298(0x3B) && !_glcutDll_entrypoint_20()) {
-                    player = func_800F54E4();
+                if (!flag_getValue(0x1A5) && !flag_getValue(0x3B) && !_glcutDll_entrypoint_20()) {
+                    player = character_getActiveIndex();
                     _subaddiemarker_entrypoint_1(actor, 0x154, 0x33, cam_pos, 1);
                     func_800F497C(player);
                     func_800F49A8(player, 1);
@@ -285,7 +285,7 @@ s32 arg;
             }
             if (actor->unk70_10 == 2) {
                 callback = func_8010D5DC;
-                player2 = func_800F54E4();
+                player2 = character_getActiveIndex();
                 _subaddiemarker_entrypoint_1(actor, 0x154, 0x34, cam_pos2, 1);
                 func_800F497C(player2);
                 func_800F49A8(player2, 1);
@@ -293,7 +293,7 @@ s32 arg;
                 func_800F4A58(player2, cam_pos2, 300.0f);
                 func_80800CFC_chkingjinjo(actor, 0x17, 0x2020);
             }
-            if (func_800DA298(0x360)) {
+            if (flag_getValue(0x360)) {
                 speaker_id = 0xA5;
             } else {
                 speaker_id = 0xAE;
@@ -348,7 +348,7 @@ s32 unused;
 
 switch (dialog_id) {
     case 0x14FD:
-        func_800DA544(0x1A5);
+        flag_setValueTrue(0x1A5);
         func_80800CFC_chkingjinjo(actor, 1, 0x30);
         func_80102424(actor, 5);
         *(f32 *) ((s8 *) actor + 0x58) = 0.4f;
@@ -359,11 +359,11 @@ switch (dialog_id) {
         _glcutDll_entrypoint_6(0x143, 0x65);
         return;
     default:
-        if (func_800DA298(0x360) == 0) {
+        if (flag_getValue(0x360) == 0) {
             if (*(s32 *) ((s8 *) actor + 0x6C) & 0x1FF) {
                 func_80800C18_chkingjinjo(actor);
             }
-            if (func_800DA298(0x3B) != 0) {
+            if (flag_getValue(0x3B) != 0) {
                 next_state = 9;
             } else {
                 next_state = 3;
@@ -390,8 +390,8 @@ int func_80800B28_chkingjinjo(s32 actor)
     f32 cam_pos[3];
 
 if (func_801022E4() == 0x3A9) {
-    func_800EE7F8(&cam_pos, actor + 4);
-    func_800EF1B8(&cam_pos, *(s32 **) (actor + 0x48), 0xC2480000);
+    ml_vec3f_copy(&cam_pos, actor + 4);
+    ml_translateAngleDist(&cam_pos, *(s32 **) (actor + 0x48), 0xC2480000);
     _gcdialogcamera_entrypoint_3(&D_808012A0_chkingjinjo, *(s32 **) (actor + 0x38));
     _gcdialogcamera_entrypoint_4(&cam_pos);
     _gcdialogcamera_entrypoint_5(actor + 0x44);
@@ -481,12 +481,12 @@ void func_80800D80_chkingjinjo(Actor *actor)
         return;
     }
 
-if ((func_800DA298(0x3B) != 0) && (func_800DA298(0x43) == 0)) {
+if ((flag_getValue(0x3B) != 0) && (flag_getValue(0x43) == 0)) {
     actor->unk6C_0 = 1;
     return;
 }
 
-if (func_800DA298(0x360) != 0) {
+if (flag_getValue(0x360) != 0) {
     func_80102424(actor, 2);
     actor->unk64_19 = 0;
     actor->unk6C_0 = 2;
@@ -511,12 +511,12 @@ if (actor->unk70_10 == 1 && actor->unk64_19) {
                                      D_80801304_chkingjinjo);
 }
 
-func_800EFA4C(box_min, -280.0f, 0.0f, -250.0f);
-func_800EFA4C(box_max, 170.0f, 400.0f, 80.0f);
-func_800EF334(box_min, actor->scale);
-func_800EF334(box_max, actor->scale);
-func_800EF04C(box_min, actor->position);
-func_800EF04C(box_max, actor->position);
+ml_vec3f_assign_value(box_min, -280.0f, 0.0f, -250.0f);
+ml_vec3f_assign_value(box_max, 170.0f, 400.0f, 80.0f);
+ml_vec3f_apply_scale(box_min, actor->scale);
+ml_vec3f_apply_scale(box_max, actor->scale);
+ml_vec3f_add(box_min, actor->position);
+ml_vec3f_add(box_max, actor->position);
 _sudeflect_entrypoint_2(box_min, box_max, 0xA);
 }
 

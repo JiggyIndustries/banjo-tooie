@@ -6,7 +6,7 @@ typedef struct {
     u8 pad_0[0xE];
     s16 unk_E;
 } CoasterPlayerTarget;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern f32 func_80107C00(void);
 extern f32 func_800F15F8(f32, f32, f32);
 extern f32 func_800F2094(f32, f32);
@@ -34,14 +34,14 @@ s32 sucoasterplayer_entrypoint_2(Actor *actor, f32 rate);
 
 extern void _sucoaster_entrypoint_11(Actor *, f32);
 extern void _subaddiefade_entrypoint_3();
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 
 // Per-state update while a controller drives the baddie.
 void sucoasterplayer_entrypoint_0(Actor *actor)
 {
     CoasterPlayerState441 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 2:
             if (!func_8080076C_sucoasterplayer(actor, state)) {
@@ -144,7 +144,7 @@ void sucoasterplayer_entrypoint_1(Actor *actor)
             return;
         if (_subaddieDll_entrypoint_3()) {
             if (actor->unk70_10 == 2)
-                _sucoaster_entrypoint_9(actor, func_800DC298(0.5f) ? 2 : 3, 7);
+                _sucoaster_entrypoint_9(actor, rand_percentChance(0.5f) ? 2 : 3, 7);
         } else if (!func_80107070(actor, 1)) {
             _subaddiefade_entrypoint_3(actor);
             _sucoaster_entrypoint_10(actor, 14);
@@ -171,7 +171,7 @@ s32 sucoasterplayer_entrypoint_2(Actor *actor, f32 rate)
     CoasterPlayerTarget *data;
     f32 unk_1;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     *(f32 *) &actor->actorData[3] =
         func_800F15F8(*(f32 *) &actor->actorData[3], data->unk_E, func_80107C00() * rate);
     _sucoaster_entrypoint_18(actor);
@@ -187,7 +187,7 @@ int sucoasterplayer_entrypoint_3(Actor *actor)
 {
     u32 *state;
     f32 stick;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     stick = _subaddiejoy_entrypoint_9(actor, &actor->unk54, 1);
     _sucoaster_entrypoint_6(actor, _sucoasterdata_entrypoint_4(state[6] >> 28) * stick);
     return stick != 0.0f;

@@ -11,7 +11,7 @@ void func_800DBEB0(s32 buffer)
     end = buffer + 0x118;
     if (point < end) {
         do {
-            func_800EFD24(point);
+            ml_vec3f_clear(point);
             point += 0xC;
         } while (point < end);
     }
@@ -22,14 +22,14 @@ void func_800DBEFC(s32 buffer, s32 index, s32 out)
 {
     s32 base = buffer;
     s32 offset = index * 12;
-    func_800EE7F8(out, base + offset + 4);
+    ml_vec3f_copy(out, base + offset + 4);
 }
 
 void func_800DBF38(s32 buffer, s32 index, s32 out)
 {
     s32 base = buffer;
     s32 offset = index * 12;
-    func_800EE904(out, base + offset + 4);
+    ml_vec3f_to_vec3i(out, base + offset + 4);
 }
 
 // Outputs the normalized difference of two points.
@@ -39,8 +39,8 @@ void func_800DBF74(s32 buffer, s32 *index_b, s32 index_a, s32 out)
     s32 offset_a = index_a * 12;
     // Matching: the "^ 0" is needed for the match.
     s32 offset_b = ((s32) index_b ^ 0) * 12;
-    func_800EFB24(out, (base + offset_a) + 4, (base + offset_b) + 4);
-    func_800EF2A0(out);
+    ml_getdiff_vec3f(out, (base + offset_a) + 4, (base + offset_b) + 4);
+    ml_vec3f_normalizeMagnitude(out);
 }
 
 void func_800DBFD8(void *arg0)
@@ -62,7 +62,7 @@ int func_800DBFF8()
 void func_800DC028(s32 buffer, s32 index, s32 point)
 {
     // Matching: needed for the match.
-    func_800EE7F8((buffer + (index * (0xC & 0xFFu))) + 4, point);
+    ml_vec3f_copy((buffer + (index * (0xC & 0xFFu))) + 4, point);
 }
 
 s32 func_800DC060(s32 buffer)

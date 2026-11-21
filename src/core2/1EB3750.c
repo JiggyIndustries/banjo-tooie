@@ -74,7 +74,7 @@ void func_800D9FFC(void)
     s32 flags[1];
     flags[0] = D_8011B994;
     for (i = 0; i < ARRLEN(flags); i++) {
-        func_800DA524(flags[i]);
+        flag_setValueFalse(flags[i]);
     }
 }
 
@@ -159,7 +159,7 @@ void func_800DA268(void)
 }
 
 // Get flag value.
-s32 func_800DA298(GameFlag index)
+s32 flag_getValue(GameFlag index)
 {
     if ((index >= 0) && (index < 0x20)) {
         return ((1 << index) & D_8011B990) ? 1 : 0;
@@ -183,7 +183,7 @@ s32 func_800DA298(GameFlag index)
 }
 
 // Set flag value.
-void func_800DA3B8(GameFlag index, s32 set)
+void flag_setValue(GameFlag index, s32 set)
 {
     if ((index >= 0) && (index < 0x20)) {
         if (set != 0) {
@@ -199,7 +199,7 @@ void func_800DA3B8(GameFlag index, s32 set)
         bitfield_set_bit(D_8012C770[2], index - 0x9C4, set);
     } else if ((index > 0xBB8) && (index < 0xC16)) {
         if (bitfield_get_bit(D_8012C780, index - 0xBB8) != set) {
-            func_800DA544(FLAG5_D54_IF_GLOBALFLAGS_CHANGED);
+            flag_setValueTrue(FLAG5_D54_IF_GLOBALFLAGS_CHANGED);
         }
         bitfield_set_bit(D_8012C780, index - 0xBB8, set);
     } else if ((index > 0xD48) && (index < 0xD75)) {
@@ -208,19 +208,19 @@ void func_800DA3B8(GameFlag index, s32 set)
 }
 
 // Clear flag.
-void func_800DA524(GameFlag index)
+void flag_setValueFalse(GameFlag index)
 {
-    func_800DA3B8(index, 0);
+    flag_setValue(index, 0);
 }
 
 // Set flag.
-void func_800DA544(GameFlag index)
+void flag_setValueTrue(GameFlag index)
 {
-    func_800DA3B8(index, 1);
+    flag_setValue(index, 1);
 }
 
 // Get length flag bits starting at start_index as an integer.
-s32 func_800DA564(GameFlag start_index, s32 length)
+s32 flag_getMultipleValue(GameFlag start_index, s32 length)
 {
     if ((start_index >= 0) && (start_index < 0x20)) {
         s32 ret = 0;
@@ -246,13 +246,13 @@ s32 func_800DA564(GameFlag start_index, s32 length)
 }
 
 // Set length flag bits starting at start_index from set.
-void func_800DA7A8(GameFlag start_index, s32 set, s32 length)
+void flag_setMultipleValue(GameFlag start_index, s32 set, s32 length)
 {
     if ((start_index >= 0) && (start_index < 0x20)) {
         s32 i = 0;
         // Matching: no-op init expression in the for loop.
         for (0; i < length; i++) {
-            func_800DA3B8(start_index + i, (1 << i) & set);
+            flag_setValue(start_index + i, (1 << i) & set);
         }
     } else if ((start_index > 0x28) && (start_index < 0x5A5)) {
         bitfield_set_n_bits(D_8012C770[0], start_index - 0x28, set, length);
@@ -262,7 +262,7 @@ void func_800DA7A8(GameFlag start_index, s32 set, s32 length)
         bitfield_set_n_bits(D_8012C770[2], start_index - 0x9C4, set, length);
     } else if ((start_index > 0xBB8) && (start_index < 0xC16)) {
         if (bitfield_get_n_bits(D_8012C780, start_index - 0xBB8, length) != set) {
-            func_800DA544(FLAG5_D54_IF_GLOBALFLAGS_CHANGED);
+            flag_setValueTrue(FLAG5_D54_IF_GLOBALFLAGS_CHANGED);
         }
         bitfield_set_n_bits(D_8012C780, start_index - 0xBB8, set, length);
     } else if ((start_index > 0xD48) && (start_index < 0xD75)) {
@@ -273,8 +273,8 @@ void func_800DA7A8(GameFlag start_index, s32 set, s32 length)
 // Increment the length-bit value at start_index; returns the new value.
 s32 func_800DA944(GameFlag start_index, s32 length)
 {
-    s32 ret = func_800DA564(start_index, length) + 1;
-    func_800DA7A8(start_index, ret, length);
+    s32 ret = flag_getMultipleValue(start_index, length) + 1;
+    flag_setMultipleValue(start_index, ret, length);
     return ret;
 }
 
@@ -285,7 +285,7 @@ s32 func_800DA980(GameFlag start_index, s32 length)
     s32 i;
 
     for (i = 0; i < length; i++) {
-        ret += func_800DA298(i + start_index);
+        ret += flag_getValue(i + start_index);
     }
 
     return ret;
@@ -294,8 +294,8 @@ s32 func_800DA980(GameFlag start_index, s32 length)
 // Returns the previous flag value and sets the new one.
 s32 func_800DA9E4(GameFlag index, s32 set)
 {
-    s32 ret = func_800DA298(index);
-    func_800DA3B8(index, set);
+    s32 ret = flag_getValue(index);
+    flag_setValue(index, set);
     return ret;
 }
 

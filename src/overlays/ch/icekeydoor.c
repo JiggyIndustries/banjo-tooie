@@ -4,15 +4,15 @@
 #include "common.h"
 
 extern Actor *func_80106790(Unk80132ED0 *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern int D_80800930_chicekeydoor[];
 extern u8 D_80800920_chicekeydoor[];
 extern void func_8010D5DC(void);
 extern void func_8008F990(f32 *, f32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
-extern void func_800F5A00(s32, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
+extern void character_getCoords(s32, f32 *);
 extern void func_800F8300(s32, s32, f32 *);
 extern Prop *_gccubesearch_entrypoint_0(u32, Actor *);
 extern void _gspropctrl_entrypoint_11(Prop *, f32 *);
@@ -20,7 +20,7 @@ extern s32 _glsplinefind_entrypoint_3(f32 *);
 extern void *func_800D7520();
 extern void func_800C7A68(void *, f32, f32 *);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_80013970(f32);
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
 extern u8 D_80800978_chicekeydoor[];
@@ -48,18 +48,18 @@ void func_80800000_chicekeydoor(Actor *door)
             }
             break;
         case 3:
-            func_800D1824(0x53);
+            inventory_showValue(0x53);
             break;
         case 4:
-            if (func_800D90A4(&door->unk58)) {
+            if (timer_reachedZero_dupe(&door->unk58)) {
                 func_80108B04(door, 0);
                 door->unk58 = 5.0f;
                 _capod_entrypoint_13(door->unk0, door->unk0, 0x1F, 0x10);
                 func_800FC660(0xE);
-                func_800D1804(0x53);
+                inventory_decrementValue(0x53);
                 func_80101FDC(door, 5);
             }
-            func_800D1824(0x53);
+            inventory_showValue(0x53);
             break;
         case 5:
             if (door->unk3C != NULL &&
@@ -68,14 +68,14 @@ void func_80800000_chicekeydoor(Actor *door)
                 door->unk58 = 1.0f;
                 func_80101FDC(door, 6);
             }
-            func_800D1824(0x53);
+            inventory_showValue(0x53);
             break;
         case 6:
             if (door->unk3C != NULL) {
                 key = func_80106790(door->unk3C);
-                if (func_800D90A4(&door->unk58)) {
+                if (timer_reachedZero_dupe(&door->unk58)) {
                     door_pos = door->position;
-                    func_800EFB24((f32 *) &key->actorData[4], key->position,
+                    ml_getdiff_vec3f((f32 *) &key->actorData[4], key->position,
                                   door->position);
                     door->unk58 = 4.0f;
                     key->rotation[0] = 90.0f;
@@ -85,13 +85,13 @@ void func_80800000_chicekeydoor(Actor *door)
                     key->rotation[0] = func_800F12D4(door->unk58, 1.0f, 0.0f, 0.0f, 90.0f);
                 }
             }
-            func_800D1824(0x53);
+            inventory_showValue(0x53);
             break;
         case 7:
-            if (func_800D90A4(&door->unk58)) {
+            if (timer_reachedZero_dupe(&door->unk58)) {
                 door->rotation[1] = -90.0f;
-                func_800F82D4(func_800F54E4(), 0);
-                func_800DA544(0x3E2);
+                func_800F82D4(character_getActiveIndex(), 0);
+                flag_setValueTrue(0x3E2);
                 _subaddieaudioloop_entrypoint_2(door);
                 func_800C4140(0x7FFB5CC7, door->position, 0x04B000FA);
                 _subaddieDll_entrypoint_4(door, 0);
@@ -102,7 +102,7 @@ void func_80800000_chicekeydoor(Actor *door)
                                                 D_80800920_chicekeydoor);
                 door->rotation[1] = t * -90.0f;
             }
-            func_800D1824(0x53);
+            inventory_showValue(0x53);
     }
 }
 
@@ -116,19 +116,19 @@ s32 func_80800318_chicekeydoor(Actor *door, s32 msg_id, s32 msg_arg)
 
     switch (msg_id) {
         case 0x32:
-            func_800F5A00(func_800F54E4(), player_pos);
-            func_800EF1B8(player_pos, ((f32 *) door->actorData)[3], 200.0f);
-            func_800F8300(func_800F54E4(), 2, player_pos);
+            character_getCoords(character_getActiveIndex(), player_pos);
+            ml_translateAngleDist(player_pos, ((f32 *) door->actorData)[3], 200.0f);
+            func_800F8300(character_getActiveIndex(), 2, player_pos);
             func_80101FDC(door, 4);
             door->unk58 = 1.0f;
             _subaddieDll_entrypoint_4(door, 1);
             break;
         case 0x95:
-            if (func_800DA298(0x3E2)) {
+            if (flag_getValue(0x3E2)) {
                 door->rotation[1] = -90.0f;
                 func_80108B04(door, 1);
                 func_80101FDC(door, 8);
-            } else if (func_800D1A04(0x53)) {
+            } else if (inventory_getValue(0x53)) {
                 lock_prop = _gccubesearch_entrypoint_0(0x299, door);
                 _gspropctrl_entrypoint_11(lock_prop, (f32 *) door->actorData);
                 ((f32 *) door->actorData)[3] = (f32) _gspropctrl_entrypoint_12(lock_prop);
@@ -153,7 +153,7 @@ s32 func_80800318_chicekeydoor(Actor *door, s32 msg_id, s32 msg_arg)
                 case 1:
                     key->scale = 1.0f;
             }
-            func_8010A570(key);
+            actor_disableCollision(key);
             key->unk64_16 = 0;
             return 1;
     }
@@ -170,7 +170,7 @@ void func_8080057C_chicekeydoor(Actor *door, s32 gfx)
         key->unk64_16 = 1;
         if ((s32) door->unk70_10 >= 6) {
             _subaddieskeleton_entrypoint_1(door, 4, key->position);
-            key->rotation[1] = func_800136E4(door->rotation[1] - 180.0f);
+            key->rotation[1] = ml_normalizeAngle_f(door->rotation[1] - 180.0f);
         }
         func_80101870(key, gfx);
         key->unk64_16 = 0;
@@ -192,13 +192,13 @@ Actor *key;
     s32 done;
 
     prev_yaw = key->rotation[1];
-    done = func_800D90A4(&door->unk58);
-    t = func_800F10B4(door->unk58, 5.0f, 0.0f, 0.0f, 1.0f);
+    done = timer_reachedZero_dupe(&door->unk58);
+    t = ml_map_f(door->unk58, 5.0f, 0.0f, 0.0f, 1.0f);
     func_800C7A68(func_800D7520((s32) ((f32 *) door->actorData)[7]), t, key->position);
     key->rotation[0] = 0.0f;
     if (t < 0.9f) {
         func_800BBCB8(key->position, key->position, 1.0f, 1, D_80800978_chicekeydoor);
-        key->rotation[1] = func_800136E4(func_800F12D4(t, 0.0f, 0.9f, 0.0f, 1260.0f));
+        key->rotation[1] = ml_normalizeAngle_f(func_800F12D4(t, 0.0f, 0.9f, 0.0f, 1260.0f));
     } else {
         key->rotation[1] = 180.0f;
     }

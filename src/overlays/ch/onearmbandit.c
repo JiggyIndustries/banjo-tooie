@@ -1,7 +1,7 @@
 // Most likely the One-Armed Bandit, a Witchyworld slot-machine baddie: it hops after the player and
 // fires a spinning projectile (actor 0x35B). On death it explodes and drops a collectible.
 #include "common.h"
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 
 extern int D_808012BC_chonearmbandit[];
 extern int D_80801304_chonearmbandit[];
@@ -30,13 +30,13 @@ typedef struct {
 } BanditActor;
 extern f32 _subaddiejoy_entrypoint_9(Actor *, f32 *, s32);
 extern void func_80102BF8(Actor *, f32, f32, f32);
-extern f32 func_800D8FF8(void);
-extern s32 func_800F54E4(void);
+extern f32 time_getDelta(void);
+extern s32 character_getActiveIndex(void);
 extern void func_8010D09C(s32, f32 *, f32);
 extern s32 _subaddierouteDll_entrypoint_4(Actor *);
 extern f32 func_80102D78(Actor *, f32 *);
-extern f32 func_800136E4(f32);
-extern void *func_80100094(Actor *, s32);
+extern f32 ml_normalizeAngle_f(f32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern void _subaddierouteDll_entrypoint_7(Actor *, void *, f32, f32, f32, s32);
 extern f32 func_800F1FF0(f32, f32, f32, f32, f32);
 extern f32 func_800F1DCC(f32, f32);
@@ -52,19 +52,19 @@ typedef struct {
     u32 local_2 : 1;
     u32 local_3 : 29;
 } BanditFlags49;
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 extern void func_80102FDC(Actor *, f32);
 extern f32 func_800F1DF4(f32 *, f32 *);
 extern s32 func_800F20BC(f32, f32, f32);
 extern f32 func_800F1828(f32 *, f32 *);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern u8 func_801015D0[];
-extern void func_800EFA4C(f32 *, void *, void *, f32);
+extern void ml_vec3f_assign_value(f32 *, void *, void *, f32);
 extern void func_800BBCB8();
 extern void func_800C4AF0(void *, void *);
-extern void func_800FFAB0(void *);
-extern void func_8010A570(void *);
+extern void actor_mark_delete(void *);
+extern void actor_disableCollision(void *);
 extern void *D_808013A4_chonearmbandit;
 extern void *D_808013DC_chonearmbandit;
 extern int D_808013E8_chonearmbandit[];
@@ -138,7 +138,7 @@ int func_80800040_chonearmbandit(actor)
 s32 actor;
 {
     s32 data;
-    data = func_80100094(actor, 1);
+    data = actor_getAdditionalMem(actor, 1);
     _subaddierouteDll_entrypoint_3(actor, data | 0, actor + 4);
     _subaddierouteDll_entrypoint_1(actor);
 }
@@ -232,7 +232,7 @@ void func_8080007C_chonearmbandit(Actor *actor)
                 func_80108B04(actor, 0);
             }
             if (func_80101DDC(actor)) {
-                actor->unk58 -= func_800D8FF8();
+                actor->unk58 -= time_getDelta();
                 if (actor->unk58 < 0.0f) {
                     if (((BanditBits *) actor)->unk64_29) {
                         func_80800680_chonearmbandit(actor, 2);
@@ -335,27 +335,27 @@ void func_80800740_chonearmbandit(Actor *actor, f32 angle_offset)
         func_80102BF8(actor, 0.2f, 6.0f, 220.0f);
         return;
     }
-    dt = func_800D8FF8();
-    func_8010D09C(func_800F54E4(), target_pos, 0.8f);
+    dt = time_getDelta();
+    func_8010D09C(character_getActiveIndex(), target_pos, 0.8f);
     switch (actor->unk70_10) {
         case 2:
         case 3:
         case 6:
             if (_subaddierouteDll_entrypoint_4(actor)) {
-                actor->unk54 = func_800136E4(func_80102D78(actor, target_pos) + angle_offset);
-                _subaddierouteDll_entrypoint_7(actor, func_80100094(actor, 1),
+                actor->unk54 = ml_normalizeAngle_f(func_80102D78(actor, target_pos) + angle_offset);
+                _subaddierouteDll_entrypoint_7(actor, actor_getAdditionalMem(actor, 1),
                                                actor->rotation[1], actor->unk54, 200.0f,
                                                0x4000);
             }
             break;
         default:
-            actor->unk54 = func_800136E4(func_80102D78(actor, target_pos) + angle_offset);
+            actor->unk54 = ml_normalizeAngle_f(func_80102D78(actor, target_pos) + angle_offset);
     }
     turn = func_800F1DCC(func_800F1FF0(actor->rotation[1], actor->unk54, 0.15f,
                                           dt * 4.0f, dt * 120.0f),
                             actor->rotation[1]);
     turn *= func_800F3780(func_80101F24(actor), (u8 *) D_808011FC_chonearmbandit, 3);
-    actor->rotation[1] = func_800136E4(actor->rotation[1] + turn);
+    actor->rotation[1] = ml_normalizeAngle_f(actor->rotation[1] + turn);
 }
 
 s32 func_808008E0_chonearmbandit(Actor *actor, f32 angle_offset)
@@ -412,15 +412,15 @@ Actor *actor;
     Actor *shot;
     f32 yaw;
     if (!_subaddieskeleton_entrypoint_2(actor->unk0, 4, spawn_pos)) {
-        func_800EE7F8(spawn_pos, actor->position);
+        ml_vec3f_copy(spawn_pos, actor->position);
         spawn_pos[1] += actor->scale * 60.0f;
     }
     shot = func_80108528(0x35B, spawn_pos, (s32) actor->rotation[1], &actor);
     func_80102FDC(shot, actor->scale);
-    func_8010D09C(func_800F54E4(), target, 0.8f);
+    func_8010D09C(character_getActiveIndex(), target, 0.8f);
     target[1] += 60.0f;
     if (((BanditFlags49 *) actor)->local_2) {
-        yaw = func_800136E4(func_800F1DF4(shot->position, target));
+        yaw = ml_normalizeAngle_f(func_800F1DF4(shot->position, target));
         if (func_800F20BC(yaw, actor->rotation[1], 8.0f)) {
             shot->rotation[1] = yaw;
         } else {
@@ -428,7 +428,7 @@ Actor *actor;
         }
     } else {
         s32 pad0;
-        shot->rotation[1] = func_800136E4(func_800F1DF4(shot->position, target));
+        shot->rotation[1] = ml_normalizeAngle_f(func_800F1DF4(shot->position, target));
         yaw = func_800F1DCC(shot->rotation[1], actor->rotation[1]);
         if (yaw < -60.0f) {
             shot->rotation[1] = actor->rotation[1] - 60.0f;
@@ -436,7 +436,7 @@ Actor *actor;
             shot->rotation[1] = actor->rotation[1] + 60.0f;
         }
     }
-    shot->rotation[0] = func_800136E4(func_800F1828(shot->position, target));
+    shot->rotation[0] = ml_normalizeAngle_f(func_800F1828(shot->position, target));
     if (shot->rotation[0] > 180.0f) {
         if (shot->rotation[0] < 350.0f) {
             shot->rotation[0] = 350.0f;
@@ -468,10 +468,10 @@ int func_80800D00_chonearmbandit(Actor *actor)
     *((u8 *) actor + 0x64) &= ~1;
     slot = func_80800E78_chonearmbandit(actor);
     if (slot)
-        func_800D1000(slot, 8, actor->position, 1, 0);
+        collectable_spawnItem(slot, 8, actor->position, 1, 0);
     else if (func_8010A430(actor)) {
-        drop_angle.as_f32 = func_800DC178(0.0f, 359.0f);
-        if (func_800DC298(0.5f))
+        drop_angle.as_f32 = rand_fBounded(0.0f, 359.0f);
+        if (rand_percentChance(0.5f))
             drop_id = 0x18;
         else
             drop_id = 0x19;
@@ -480,7 +480,7 @@ int func_80800D00_chonearmbandit(Actor *actor)
                                     drop_pos.as_s32[1], drop_pos.as_s32[2], drop_angle.as_s32);
     }
     if (!func_80107070(actor, 3))
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
 }
 
 s32 func_80800E78_chonearmbandit(s32 actor)
@@ -488,7 +488,7 @@ s32 func_80800E78_chonearmbandit(s32 actor)
     s32 marker_idx;
 
     marker_idx = ((u32) *(u16 *) ((char *) actor + 0x76) >> 7) - 0x31;
-    if (func_800D0A9C(marker_idx, 8) != 0) {
+    if (collectable_isSpawned(marker_idx, 8) != 0) {
         return 0;
     }
     return marker_idx;
@@ -498,9 +498,9 @@ void func_80800EBC_chonearmbandit(Actor *actor)
 {
     f32 dt;
 
-    dt = func_800D8FF8();
-    if (func_800D90A4(&actor->unk58) && !actor->unk7C_12 && !actor->unk64_20) {
-        func_8010A570(actor);
+    dt = time_getDelta();
+    if (timer_reachedZero_dupe(&actor->unk58) && !actor->unk7C_12 && !actor->unk64_20) {
+        actor_disableCollision(actor);
         _subaddiefade_entrypoint_3(actor);
         actor->unk64_20 = 1;
     }
@@ -515,8 +515,8 @@ void func_80800F80_chonearmbandit(Actor *actor)
 {
     f32 sign;
 
-    sign = func_800DC298(0.5f) ? -1.0f : 1.0f;
-    ((f32 *) actor->actorData)[4] = func_800DC178(600.0f, 800.0f) * sign;
+    sign = rand_percentChance(0.5f) ? -1.0f : 1.0f;
+    ((f32 *) actor->actorData)[4] = rand_fBounded(600.0f, 800.0f) * sign;
     actor->unk58 = 4.0f;
     ((f32 *) actor->actorData)[3] = 1000.0f;
 }
@@ -538,7 +538,7 @@ void func_80801040_chonearmbandit(ALSeqPlayer *actor, s32 unk_1)
 {
     f32 vec[3];
     void *anim;
-    func_800EFA4C(vec, *(ALSeqMarker ***) ((char *) actor + 0x50),
+    ml_vec3f_assign_value(vec, *(ALSeqMarker ***) ((char *) actor + 0x50),
                   *(ALSeqMarker ***) ((char *) actor + 0x54), 0);
     func_800DF47C(&func_801015D0, actor);
     anim = func_8010347C(*(ALSeqMarker ***) actor);
@@ -552,8 +552,8 @@ void *unused;
     func_800BBCB8((char *) actor + 4, (char *) actor + 4, *(void **) ((char *) actor + 0x38),
                   6, &D_808013A4_chonearmbandit);
     func_800C4AF0((char *) actor + 4, &D_808013DC_chonearmbandit);
-    func_8010A570(actor);
-    func_800FFAB0(actor);
+    actor_disableCollision(actor);
+    actor_mark_delete(actor);
 }
 
 void func_80801114_chonearmbandit(actor) u8 *actor;

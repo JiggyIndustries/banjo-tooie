@@ -6,21 +6,21 @@
 
 extern int D_80801124_chbilldrillplate[];
 extern int D_8080116C_chbilldrillplate[];
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 typedef union {
     s32 word;
     Unk80132ED0 *marker;
 } BillDrillPlateEventPayload;
 extern void _subaddiefade_entrypoint_14(void *arg);
 extern void _subaddielink_entrypoint_0(void *param_0);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern Actor *_subaddiefind_entrypoint_0();
 extern Actor *_subaddielink_entrypoint_4(void *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 extern u8 D_80801220_chbilldrillplate[];
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern u32 D_808010DC_chbilldrillplate[];
 typedef struct {
     u16 unk0;
@@ -28,7 +28,7 @@ typedef struct {
     u8 pad[16];
 } BilldrillPlateEntry;
 extern BilldrillPlateEntry D_808010A0_chbilldrillplate[];
-extern s32 func_800EA05C(void);
+extern s32 map_getCurrent(void);
 typedef struct {
     u8 pad_0[0x78];
     u32 pad_1 : 28;
@@ -39,15 +39,15 @@ extern void _chbounce_entrypoint_5();
 extern void _subaddiefade_entrypoint_3();
 extern void func_80101FDC();
 extern s32 D_808011B4_chbilldrillplate[];
-extern f32 func_800D8FF8(void);
-extern f32 func_800136E4(f32);
+extern f32 time_getDelta(void);
+extern f32 ml_normalizeAngle_f(f32);
 extern void _chbounce_entrypoint_3(f32);
 extern u8 D_808011C4_chbilldrillplate[];
 extern u8 D_808011D4_chbilldrillplate[];
 extern u8 D_808011E0_chbilldrillplate[];
 extern u8 D_808011F0_chbilldrillplate[];
-extern f32 func_800DC178(f32, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern void func_800E15CC(s32, f32, f32);
 extern void func_80018820(s32, f32, f32);
@@ -78,11 +78,11 @@ int chbilldrillplate_entrypoint_2()
 void func_80800024_chbilldrillplate(Actor *actor)
 {
     f32 sign;
-    if (func_800DA298(*(u16 *) ((u8 *) func_80800FCC_chbilldrillplate(actor) + 0xC))) {
-        func_800FFAB0(actor);
+    if (flag_getValue(*(u16 *) ((u8 *) func_80800FCC_chbilldrillplate(actor) + 0xC))) {
+        actor_mark_delete(actor);
     } else {
         _subaddiefade_entrypoint_14(actor);
-        sign = func_800DC298(0.5f) ? -1.0f : 1.0f;
+        sign = rand_percentChance(0.5f) ? -1.0f : 1.0f;
         ((f32 *) actor->actorData)[4] = sign * 200.0f;
     }
 }
@@ -93,19 +93,19 @@ void func_808000B0_chbilldrillplate(Actor *actor)
 {
     switch (actor->unk70_10) {
         case 2:
-            if (func_800D90A4((f32 *) ((u8 *) actor + 0x2C))) {
+            if (timer_reachedZero_dupe((f32 *) ((u8 *) actor + 0x2C))) {
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  &D_808011B4_chbilldrillplate);
                 *(f32 *) ((u8 *) actor + 0x2C) = 0.4f;
             }
-            actor->rotation[1] = func_800136E4(actor->rotation[1] + func_800D8FF8() * 600.0f);
-            actor->position[1] += func_800D8FF8() * 50.0f;
+            actor->rotation[1] = ml_normalizeAngle_f(actor->rotation[1] + time_getDelta() * 600.0f);
+            actor->position[1] += time_getDelta() * 50.0f;
             if (_subaddieDll_entrypoint_6(actor, 0xB)) {
                 _chbounce_entrypoint_3(actor->rotation[1]);
                 _chbounce_entrypoint_5(0x1B, actor);
                 func_80101FDC(actor, 3);
                 func_8010A624(actor);
-                func_8010A570(actor);
+                actor_disableCollision(actor);
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  &D_808011B4_chbilldrillplate);
                 *(f32 *) ((u8 *) actor + 0x30) = 1.2f;
@@ -113,9 +113,9 @@ void func_808000B0_chbilldrillplate(Actor *actor)
         case 1:
             break;
         case 3:
-            actor->rotation[0] = func_800136E4(
-                actor->rotation[0] + func_800D8FF8() * *(f32 *) ((u8 *) actor + 0x28));
-            if (func_800D9078((f32 *) ((u8 *) actor + 0x30))) {
+            actor->rotation[0] = ml_normalizeAngle_f(
+                actor->rotation[0] + time_getDelta() * *(f32 *) ((u8 *) actor + 0x28));
+            if (timer_reachedZero((f32 *) ((u8 *) actor + 0x30))) {
                 func_808002A0_chbilldrillplate(actor);
             }
             if (!((ChBDP *) actor)->bit) {
@@ -160,7 +160,7 @@ void func_808002A0_chbilldrillplate(Actor *actor)
     if (remaining == 3 || remaining == 0) {
         entry = func_80800FCC_chbilldrillplate();
         if (remaining == 0) {
-            func_800DA544(entry[6]);
+            flag_setValueTrue(entry[6]);
         }
         _glcutDll_entrypoint_6(entry[1], entry[7]);
     }
@@ -176,7 +176,7 @@ void func_80800358_chbilldrillplate(Actor *actor)
     float lift;
     // Matching: the comma expression is needed for the match.
     entry = (0, func_80801020_chbilldrillplate());
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     link = data;
     *(float *) ((char *) actor + 0x34) = 600.0f;
     base_y = *(float *) ((char *) actor + 0x8);
@@ -206,7 +206,7 @@ void func_80800408_chbilldrillplate(Actor *actor)
     s32 particle_type;
     Actor *linked;
 
-    link = func_80100094(actor, 0);
+    link = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 1:
             break;
@@ -220,7 +220,7 @@ void func_80800408_chbilldrillplate(Actor *actor)
             if (_subaddielink_entrypoint_2(link)) {
                 _subaddieDll_entrypoint_7(_subaddielink_entrypoint_4(link), 8);
             }
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80800B9C_chbilldrillplate(actor);
                 func_80101FDC(actor, 4);
             }
@@ -231,7 +231,7 @@ void func_80800408_chbilldrillplate(Actor *actor)
                                                  D_808011C4_chbilldrillplate);
                 actor->unk64_20 = 1;
             }
-            if (func_800D9078((f32 *) &actor->actorData[6])) {
+            if (timer_reachedZero((f32 *) &actor->actorData[6])) {
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_808011D4_chbilldrillplate);
             }
@@ -239,13 +239,13 @@ void func_80800408_chbilldrillplate(Actor *actor)
             if (_subaddielink_entrypoint_2(link)) {
                 _subaddieDll_entrypoint_7(_subaddielink_entrypoint_4(link), 8);
             }
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80101FDC(actor, 1);
                 func_80103110(actor, 0);
             }
             break;
         case 4:
-            dt = func_800D8FF8();
+            dt = time_getDelta();
             actor->position[1] -= *(f32 *) &actor->actorData[7] * dt;
             *(f32 *) &actor->actorData[7] += 2500.0f * dt;
             func_80800C98_chbilldrillplate(actor, &floor_y,
@@ -257,8 +257,8 @@ void func_80800408_chbilldrillplate(Actor *actor)
                                                  D_808011E0_chbilldrillplate);
                 particle_type = func_800B53A4(8);
                 for (i = 0; i != 8; i++) {
-                    func_800EE7F8(pos.f, actor->position);
-                    func_800EF1B8(pos.f, (f32) i * 45.0f, func_800DC178(100.0f, 120.0f));
+                    ml_vec3f_copy(pos.f, actor->position);
+                    ml_translateAngleDist(pos.f, (f32) i * 45.0f, rand_fBounded(100.0f, 120.0f));
                     func_800BABB8(particle_type, pos.f, actor->position, 1.5f,
                                   D_808011F0_chbilldrillplate);
                 }
@@ -287,7 +287,7 @@ s32 func_80800738_chbilldrillplate(Actor *actor, s32 event, s32 arg)
         entry = func_80801020_chbilldrillplate();
         if (arg == *(u16 *) (entry + 0xE)) {
             func_80103110(actor, 1);
-            if (func_800DA298(*(u16 *) (entry + 0xC))) {
+            if (flag_getValue(*(u16 *) (entry + 0xC))) {
                 func_80101FDC(actor, 2);
                 actor->unk58 = 1.0f;
                 func_800FC660(16);
@@ -305,7 +305,7 @@ s32 func_80800738_chbilldrillplate(Actor *actor, s32 event, s32 arg)
         }
     }
     if (event == 0x95) {
-        link = func_80100094(actor, 0);
+        link = actor_getAdditionalMem(actor, 0);
         init_entry = func_80801020_chbilldrillplate();
         if (init_entry[0x12]) {
             _subaddieDll_entrypoint_0(actor);
@@ -320,7 +320,7 @@ s32 func_80800738_chbilldrillplate(Actor *actor, s32 event, s32 arg)
             }
         }
         if (!_glcutDll_entrypoint_19(*(u16 *) (init_entry + 0xE))) {
-            if (func_800DA298(*(u16 *) (init_entry + 0xC))) {
+            if (flag_getValue(*(u16 *) (init_entry + 0xC))) {
                 actor->actorData[5] = 0;
                 actor->position[1] = ((f32 *) actor->actorData)[4];
             } else {
@@ -355,33 +355,33 @@ Actor *actor;
     Vec3f hall_pos;
     Vec3f chamber_pos;
 
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0x101:
-            func_800EFA4C(hall_pos.f, 180.0f, 480.0f, 180.0f);
-            func_800EF04C(hall_pos.f, actor->position);
+            ml_vec3f_assign_value(hall_pos.f, 180.0f, 480.0f, 180.0f);
+            ml_vec3f_add(hall_pos.f, actor->position);
             func_80108528(0x473, hall_pos.f, 0, &actor);
-            func_800EFA4C(hall_pos.f, -180.0f, 480.0f, 180.0f);
-            func_800EF04C(hall_pos.f, actor->position);
+            ml_vec3f_assign_value(hall_pos.f, -180.0f, 480.0f, 180.0f);
+            ml_vec3f_add(hall_pos.f, actor->position);
             func_80108528(0x473, hall_pos.f, 0, &actor);
-            func_800EFA4C(hall_pos.f, 180.0f, 480.0f, -180.0f);
-            func_800EF04C(hall_pos.f, actor->position);
+            ml_vec3f_assign_value(hall_pos.f, 180.0f, 480.0f, -180.0f);
+            ml_vec3f_add(hall_pos.f, actor->position);
             func_80108528(0x473, hall_pos.f, 0, &actor);
-            func_800EFA4C(hall_pos.f, -180.0f, 480.0f, -180.0f);
-            func_800EF04C(hall_pos.f, actor->position);
+            ml_vec3f_assign_value(hall_pos.f, -180.0f, 480.0f, -180.0f);
+            ml_vec3f_add(hall_pos.f, actor->position);
             func_80108528(0x473, hall_pos.f, 0, &actor);
             break;
         case 0x107:
-            func_800EFA4C(chamber_pos.f, 130.0f, 20.0f, 130.0f);
-            func_800EF04C(chamber_pos.f, actor->position);
+            ml_vec3f_assign_value(chamber_pos.f, 130.0f, 20.0f, 130.0f);
+            ml_vec3f_add(chamber_pos.f, actor->position);
             func_80108528(0x473, chamber_pos.f, 0, &actor);
-            func_800EFA4C(chamber_pos.f, -130.0f, 20.0f, 130.0f);
-            func_800EF04C(chamber_pos.f, actor->position);
+            ml_vec3f_assign_value(chamber_pos.f, -130.0f, 20.0f, 130.0f);
+            ml_vec3f_add(chamber_pos.f, actor->position);
             func_80108528(0x473, chamber_pos.f, 0, &actor);
-            func_800EFA4C(chamber_pos.f, 130.0f, 20.0f, -130.0f);
-            func_800EF04C(chamber_pos.f, actor->position);
+            ml_vec3f_assign_value(chamber_pos.f, 130.0f, 20.0f, -130.0f);
+            ml_vec3f_add(chamber_pos.f, actor->position);
             func_80108528(0x473, chamber_pos.f, 0, &actor);
-            func_800EFA4C(chamber_pos.f, -130.0f, 20.0f, -130.0f);
-            func_800EF04C(chamber_pos.f, actor->position);
+            ml_vec3f_assign_value(chamber_pos.f, -130.0f, 20.0f, -130.0f);
+            ml_vec3f_add(chamber_pos.f, actor->position);
             func_80108528(0x473, chamber_pos.f, 0, &actor);
     }
     return actor;
@@ -392,19 +392,19 @@ void func_80800B9C_chbilldrillplate(Actor *actor)
     f32 hall_pos[3];
     f32 chamber_pos[3];
 
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0x101:
-            func_800EFA4C(hall_pos, 180.0f, 680.0f, 180.0f);
-            func_800EF04C(hall_pos, actor->position);
+            ml_vec3f_assign_value(hall_pos, 180.0f, 680.0f, 180.0f);
+            ml_vec3f_add(hall_pos, actor->position);
             func_80101010(hall_pos);
-            func_80101180(0x473, 5, 0);
+            event_sendToActorsOfType(0x473, 5, 0);
             _subaddieaudioquick_entrypoint_2(actor, hall_pos, D_80801220_chbilldrillplate);
             break;
         case 0x107:
-            func_800EFA4C(chamber_pos, 130.0f, 220.0f, 130.0f);
-            func_800EF04C(chamber_pos, actor->position);
+            ml_vec3f_assign_value(chamber_pos, 130.0f, 220.0f, 130.0f);
+            ml_vec3f_add(chamber_pos, actor->position);
             func_80101010(chamber_pos);
-            func_80101180(0x473, 5, 0);
+            event_sendToActorsOfType(0x473, 5, 0);
             _subaddieaudioquick_entrypoint_2(actor, chamber_pos, D_80801220_chbilldrillplate);
     }
 }
@@ -416,8 +416,8 @@ s32 func_80800C98_chbilldrillplate(Actor *actor, f32 *out_y, f32 extra_height)
     f32 hit_pos[3];
     s32 found;
 
-    func_800EE7F8(top, actor->position);
-    func_800EE7F8(bottom, actor->position);
+    ml_vec3f_copy(top, actor->position);
+    ml_vec3f_copy(bottom, actor->position);
     top[1] += 20.0f + extra_height;
     bottom[1] -= 20.0f;
     func_8010A624(actor);
@@ -433,8 +433,8 @@ s32 func_80800C98_chbilldrillplate(Actor *actor, f32 *out_y, f32 extra_height)
 
 int func_80800D5C_chbilldrillplate(s32 actor)
 {
-    if (func_800DA298(*(u16 *) (func_80800FCC_chbilldrillplate() + 0xC))) {
-        func_800FFAB0(actor);
+    if (flag_getValue(*(u16 *) (func_80800FCC_chbilldrillplate() + 0xC))) {
+        actor_mark_delete(actor);
         return;
     }
     _subaddiefade_entrypoint_14(actor);
@@ -446,14 +446,14 @@ void func_80800DA4_chbilldrillplate(Actor *actor)
     f32 pos[3];
     s32 particle_type;
     s32 i;
-    if (actor->unk70_10 == 2 && func_800D9078((u8 *) actor + 0x58)) {
-        func_800EE7F8(origin, actor->position);
+    if (actor->unk70_10 == 2 && timer_reachedZero((u8 *) actor + 0x58)) {
+        ml_vec3f_copy(origin, actor->position);
         origin[1] -= 150.0f;
         _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80801234_chbilldrillplate);
         particle_type = func_800B53A4(5);
         for (i = 0; i != 5; i++) {
-            func_800EE7F8(pos, actor->position);
-            func_800EF1B8(pos, i * 72.0f, func_800DC178(100.0f, 120.0f));
+            ml_vec3f_copy(pos, actor->position);
+            ml_translateAngleDist(pos, i * 72.0f, rand_fBounded(100.0f, 120.0f));
             func_800BABB8(particle_type, pos, origin, 1.4f, &D_80801244_chbilldrillplate);
         }
         _chexploder_entrypoint_3(actor, origin, 8);
@@ -464,7 +464,7 @@ s32 func_80800F24_chbilldrillplate(Actor *actor, s32 event, s32 arg)
 {
     switch (event) {
         case 0x95:
-            if (func_800DA298(*(u16 *) ((u8 *) func_80800FCC_chbilldrillplate() + 0xC))) {
+            if (flag_getValue(*(u16 *) ((u8 *) func_80800FCC_chbilldrillplate() + 0xC))) {
                 func_80101FDC(actor, 2);
                 actor->unk58 = 0.16f;
                 func_80103110(actor, 1);
@@ -484,7 +484,7 @@ u8 *func_80800FCC_chbilldrillplate(void)
 {
     s32 map_id;
     u8 *entry;
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     entry = (u8 *) (u8 *) D_808010A0_chbilldrillplate; loop_1: if (map_id == *(u16 *) entry) { return entry;
     }
 
@@ -500,7 +500,7 @@ BilldrillPlateEntry *func_80801020_chbilldrillplate(void)
 {
     s32 map_id;
     s32 i;
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     for (i = 0; i < 3; i++) {
         if (D_808010A0_chbilldrillplate[i].unk2 == map_id) {
             return &D_808010A0_chbilldrillplate[i];

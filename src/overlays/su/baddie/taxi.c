@@ -8,10 +8,10 @@ extern f32 func_80090010(void);
 extern f32 func_800F1DCC(f32, f32);
 extern f32 mlAbsF(f32);
 extern f32 func_800CB45C(s32, f32 *, s32 *, s32 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern u8 D_80800D5C_subaddietaxi[];
 extern void func_800DFF64();
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 typedef union {
     f32 as_f32;
     s32 as_s32;
@@ -30,7 +30,7 @@ typedef struct {
     u32 flag : 1;
     u32 unk_64_15 : 17;
 } TaxiS;
-extern s32 func_800EA05C(void);
+extern s32 map_getCurrent(void);
 extern void func_800CB6B4();
 extern void _subaddieaudioquick_entrypoint_2(s32, s32, void *);
 extern void func_800BBCB8(s32, s32, f32, s32, void *);
@@ -43,11 +43,11 @@ typedef struct {
     f32 pos[3];
 } TaxiSpawn62;
 extern Actor *func_80108474(s32, f32 *, s32);
-extern void func_8010108C(Actor *, s32, s32);
+extern void event_sendToActor(Actor *, s32, s32);
 extern s16 D_80800DB4_subaddietaxi[];
 extern void *func_8010410C();
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 extern f32 func_8001395C(f32);
 extern f32 func_800CB3FC(s32, f32 *, s32 *);
@@ -68,8 +68,8 @@ void subaddietaxi_entrypoint_0(u8 *actor, s32 unk_1, u8 *target, s32 unk_3)
     if (unk_3 >= 0) {
         func_80102424(actor, unk_3);
     }
-    func_800EE7F8(flight, actor + 4);
-    func_800EE7F8(flight + 0xC, target);
+    ml_vec3f_copy(flight, actor + 4);
+    ml_vec3f_copy(flight + 0xC, target);
     *(f32 *) ((char *) flight + 0x18) = *(f32 *) ((char *) actor + 0x38);
     *(f32 *) ((char *) actor + 0x38) = 0.05f;
     *(f32 *) ((char *) flight + 0x1C) = 0.5f;
@@ -92,16 +92,16 @@ s32 subaddietaxi_entrypoint_1(Actor *actor, s32 slot)
     if (events & 1) {
         _fxsparkle_entrypoint_1(actor->position, 0xB);
     }
-    func_800D9078(flight + 7);
-    t = func_800F10B4(flight[7], 0.0f, 0.5f, 0, 1.0f);
-    actor->scale = func_800F1214(t, flight[6], 0.05f);
+    timer_reachedZero(flight + 7);
+    t = ml_map_f(flight[7], 0.0f, 0.5f, 0, 1.0f);
+    actor->scale = ml_mapNormal_f(t, flight[6], 0.05f);
     func_800EFE50(actor->position, flight + 3, flight, t);
     actor->position[1] += func_8001395C(t * 3.1415927f) * 200.0f;
     func_80104580(actor);
     if (flight[7] == 0.0f) {
         flight[6] = flight[7];
-        func_800EFD24(flight);
-        func_800EFD24(flight + 3);
+        ml_vec3f_clear(flight);
+        ml_vec3f_clear(flight + 3);
         if (events & 4) {
             func_800E1610(0, 20.0f, 0.9f, actor->position);
         }
@@ -156,7 +156,7 @@ void subaddietaxi_entrypoint_4(void)
     s32 slot;
     s32 stored_map;
 
-    map = func_800EA05C();
+    map = map_getCurrent();
     for (slot = 1; slot != 16; slot++) {
         switch (func_800CB3E0(slot)) {
             case 0:
@@ -200,15 +200,15 @@ s32 subaddietaxi_entrypoint_5(Actor *actor, s32 slot)
 
     placed = 0;
     rotation = func_800CB45C(slot, pos, &stored_map, &unk_1);
-    if (func_800EA05C() == stored_map) {
+    if (map_getCurrent() == stored_map) {
         actor->rotation[1] = rotation;
-        func_800EE7F8(actor->position, pos);
+        ml_vec3f_copy(actor->position, pos);
         actor->unk74_7 = unk_1;
         placed = 1;
         _subaddiefade_entrypoint_2(actor);
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800D5C_subaddietaxi);
     } else
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     func_800CB698(slot, 1);
     func_800CB70C(slot);
     return placed;
@@ -220,7 +220,7 @@ void subaddietaxi_entrypoint_6(Actor *actor, TaxiCallbackFloatWord1001 scale)
     // Matching: empty block needed for the match.
     if (1) {
     }
-    func_800EFA4C(vec, scale.as_f32, scale.as_f32, scale.as_f32);
+    ml_vec3f_assign_value(vec, scale.as_f32, scale.as_f32, scale.as_f32);
     func_800DFF64(actor, 0x12, vec);
 }
 
@@ -233,7 +233,7 @@ void subaddietaxi_entrypoint_7(Unk80132ED0 *ref)
     actor = func_80106790(ref);
     flight = func_8010410C();
     anctrl = func_80104248(actor);
-    func_800EE7F8(flight, actor->position);
+    ml_vec3f_copy(flight, actor->position);
     flight[6] = actor->scale;
     func_8008AEE4(anctrl, _subaddietaxi_entrypoint_6);
     scale.as_f32 = 1.0f;
@@ -255,11 +255,11 @@ void subaddietaxi_entrypoint_8(Unk80132ED0 *ref, f32 *target, f32 t, f32 progres
         _fxsparkle_entrypoint_1(actor->position, 11);
     }
     func_800EFE50(actor->position, target, flight, t);
-    actor->scale = func_800F10B4(progress, 0.0f, 1.0f, 0.01f, flight[6]);
+    actor->scale = ml_map_f(progress, 0.0f, 1.0f, 0.01f, flight[6]);
     if (0.45f < progress) {
         scale.as_f32 = 1 / progress;
     } else {
-        scale.as_f32 = func_800F10B4(progress, 0.0f, 0.45f, 0.01f, 1.0f / progress);
+        scale.as_f32 = ml_map_f(progress, 0.0f, 0.45f, 0.01f, 1.0f / progress);
     }
     func_8008AF04(func_80104248(actor), scale.as_s32);
 }
@@ -268,7 +268,7 @@ void subaddietaxi_entrypoint_8(Unk80132ED0 *ref, f32 *target, f32 t, f32 progres
 void subaddietaxi_entrypoint_9(TaxiS *actor, s32 slot)
 {
     if (!actor->flag) {
-        func_800CB6B4(slot, (u8 *) actor + 4, actor->unk_48, func_800EA05C());
+        func_800CB6B4(slot, (u8 *) actor + 4, actor->unk_48, map_getCurrent());
     }
 }
 
@@ -281,7 +281,7 @@ int subaddietaxi_entrypoint_10(s32 actor, s32 unk_1, s32 unk_2)
         func_80102424(actor | 0, unk_2);
     }
     *(f32 *) ((char *) actor + 0x34) = -6800.0f;
-    func_800EEB9C((f32 *) ((char *) actor + 0x28), *(s32 *) ((char *) actor + 0x48),
+    ml_vec3f_getVecFromYaw((f32 *) ((char *) actor + 0x28), *(s32 *) ((char *) actor + 0x48),
                   0x43960000);
     *(f32 *) ((char *) actor + 0x2C) = 1800.0f;
     *(f32 *) ((char *) actor + 0x18) = 8.0f;
@@ -306,7 +306,7 @@ s32 subaddietaxi_entrypoint_11(Actor *actor, s32 slot)
 
     data = func_8010410C();
     func_800CB698(slot, 5);
-    func_800D9078(actor->actorData);
+    timer_reachedZero(actor->actorData);
     if (((f32 *) actor->actorData)[7] != 0.0f) {
         events = func_800CB518(slot);
         if (events & 1) {
@@ -327,7 +327,7 @@ s32 subaddietaxi_entrypoint_11(Actor *actor, s32 slot)
             }
             if (landed) {
                 pos = actor->position;
-                func_800EFD24(&actor->actorData[4]);
+                ml_vec3f_clear(&actor->actorData[4]);
                 ((f32 *) actor->actorData)[7] = 0.0f;
                 if (func_800C696C(pos, 50.0f, -50.0f, actor->unk14, &floor_y) &&
                     actor->position[1] < floor_y) {
@@ -344,8 +344,8 @@ s32 subaddietaxi_entrypoint_11(Actor *actor, s32 slot)
     }
     alpha = _subaddiefade_entrypoint_0(actor);
     _subaddiefade_entrypoint_1(
-        actor, (s32) func_800F10B4(((f32 *) actor->actorData)[0], 0, 1.0f, 0.0f, 255.0f));
-    actor->scale = func_800F10B4(((f32 *) actor->actorData)[0], 7.7f, 8.0f,
+        actor, (s32) ml_map_f(((f32 *) actor->actorData)[0], 0, 1.0f, 0.0f, 255.0f));
+    actor->scale = ml_map_f(((f32 *) actor->actorData)[0], 7.7f, 8.0f,
                                  ((f32 *) actor->actorData)[1], 0.05f);
     if (alpha == 255 && _subaddiefade_entrypoint_0(actor) != 255) {
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800D68_subaddietaxi);
@@ -374,7 +374,7 @@ int subaddietaxi_entrypoint_13(s32 *actor, s32 slot, s32 unk_2, s32 unk_3)
     // Matching: the `| 0` operands are needed for the match.
     claimed = func_800CB4D0(slot | 0, unk_2 | 0, unk_3 | 0);
     if (claimed != 0) {
-        map = func_800EA05C();
+        map = map_getCurrent();
         stored = func_800CB764(slot, actor + 1, *(s32 *) ((char *) actor + 0x48), map,
                                (u32) (u16) *(s32 *) ((char *) actor + 0x74) >> 7);
         func_800CB70C(slot);
@@ -423,7 +423,7 @@ void subaddietaxi_entrypoint_16(s32 passenger_id, s32 pos_x, s32 pos_y, s32 pos_
     actor = func_80108474(func_80800CF0_subaddietaxi(spawn.passenger_id), spawn.pos,
                           (s32) spawn.unk_8);
     actor->unk74_7 = spawn.unk_0;
-    func_8010108C(actor, 0x44, spawn.passenger_id);
+    event_sendToActor(actor, 0x44, spawn.passenger_id);
 }
 
 s32 func_80800CF0_subaddietaxi(index)

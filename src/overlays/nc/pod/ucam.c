@@ -4,7 +4,7 @@
 extern void _susplinet_entrypoint_11(void *, f32);
 
 extern s32 func_8001B754(s16);
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 typedef struct {
     s16 spline_handle;
     s16 pad_2;
@@ -28,7 +28,7 @@ typedef struct {
     u8 use_intro_sync;
 } PodUCamSplineState;
 extern f32 _glintrosyncDll_entrypoint_5(void);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 _susplinet_entrypoint_9(void *);
 extern void _susplinet_entrypoint_16(void *, f32, f32);
 extern f32 _susplinet_entrypoint_8(s32, s32);
@@ -74,7 +74,7 @@ extern Actor *_subaddiefind_entrypoint_12(s32);
 extern f32 func_800F1DCC(f32, f32);
 extern f32 func_800F1828(f32 *, f32 *);
 extern f32 func_800F1DF4(f32 *, f32 *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void func_800EF6A8(f32 *, f32 *, f32, f32, f32);
 extern void func_800EF5A0(f32 *, f32 *, f32, f32, f32);
 s32 ncpoducam_entrypoint_1();
@@ -84,10 +84,10 @@ void func_8080145C_ncpoducam();
 // Resets the vectors and sets the default FOV (40).
 void func_80800000_ncpoducam(u8 *cam)
 {
-    func_800EFD24(cam + 4);
-    func_800EFD24(cam + 0x10);
-    func_800EFD24(cam + 0x24);
-    func_800EFD24(cam + 0x30);
+    ml_vec3f_clear(cam + 4);
+    ml_vec3f_clear(cam + 0x10);
+    ml_vec3f_clear(cam + 0x24);
+    ml_vec3f_clear(cam + 0x30);
     *(s8 *) ((s8 *) cam + 0x63) = 0;
     *(f32 *) ((s8 *) cam + 0x50) = 40.0f;
     *(f32 *) ((s8 *) cam + 0x54) = 1.0f;
@@ -104,9 +104,9 @@ s16 ncpoducam_entrypoint_0(void)
     *(s32 *) ((s8 *) cam + 0x1C) = 0;
     *(s16 *) ((s8 *) cam + 0) = 0;
     *(s16 *) ((s8 *) cam + 2) = 0;
-    func_800EFD24(cam + 0x3C);
-    func_800EFD24(cam + 4);
-    func_800EFD24(cam + 0x10);
+    ml_vec3f_clear(cam + 0x3C);
+    ml_vec3f_clear(cam + 4);
+    ml_vec3f_clear(cam + 0x10);
     *(s16 *) ((s8 *) cam + 0x48) = 0;
     *(s32 *) ((s8 *) cam + 0x4C) = 0;
     *(s16 *) ((s8 *) cam + 0x58) = -1;
@@ -200,31 +200,31 @@ int func_8080021C_ncpoducam(u8 *cam)
         if (func_808001F0_ncpoducam(*(s32 *) (cam + 0x1C), *(s32 *) (cam + 0x20))) {
             func_80103DFC(func_80106790(*(s32 *) (cam + 0x1C)), pos);
             if ((*(s16 *) (cam + 0x48) & 0x400) && cam[0x63]) {
-                func_800EFB24(delta_actor, pos, (f32 *) (cam + 0x3C));
-                func_800EF334(delta_actor, 0.3f);
-                func_800EF04C((f32 *) (cam + 0x3C), delta_actor);
+                ml_getdiff_vec3f(delta_actor, pos, (f32 *) (cam + 0x3C));
+                ml_vec3f_apply_scale(delta_actor, 0.3f);
+                ml_vec3f_add((f32 *) (cam + 0x3C), delta_actor);
                 return 1;
             }
-            func_800EE7F8(cam + 0x3C, pos);
+            ml_vec3f_copy(cam + 0x3C, pos);
             cam[0x63] = 1;
         }
 
 return 1;
 }
 if (flags & 0x40) {
-    func_800F5BC4(func_800F54E4(), unk_0);
-    func_800F5A00(func_800F54E4(), pos);
-    func_800EF04C(pos, unk_0);
+    func_800F5BC4(character_getActiveIndex(), unk_0);
+    character_getCoords(character_getActiveIndex(), pos);
+    ml_vec3f_add(pos, unk_0);
 
 if ((*(s16 *) (cam + 0x48) & 0x400) && cam[0x63]) {
-    func_800EFB24(delta_player, pos, (f32 *) (cam + 0x3C));
-    func_800EF334(delta_player, 0.3f);
-    func_800EF04C((f32 *) (cam + 0x3C), delta_player);
+    ml_getdiff_vec3f(delta_player, pos, (f32 *) (cam + 0x3C));
+    ml_vec3f_apply_scale(delta_player, 0.3f);
+    ml_vec3f_add((f32 *) (cam + 0x3C), delta_player);
     return 1;
 }
 
 cam[0x63] = 1;
-func_800EE7F8(cam + 0x3C, pos);
+ml_vec3f_copy(cam + 0x3C, pos);
 return 1;
 }
 if (flags & 0x80) {
@@ -267,8 +267,8 @@ actor = _subaddiefind_entrypoint_12(actor_id);
 }
 if (actor) {
     if (!(*(s16 *) (cam + 0x48) & 0x400) || !cam[0x63]) {
-        func_800EE7F8((f32 *) (cam + 0x30), actor->rotation);
-        func_800EE7F8((f32 *) (cam + 0x24), actor->position);
+        ml_vec3f_copy((f32 *) (cam + 0x30), actor->rotation);
+        ml_vec3f_copy((f32 *) (cam + 0x24), actor->position);
         cam[0x63] = 1;
     } else {
 
@@ -280,22 +280,22 @@ if (actor) {
 *(f32 *) (cam + 0x2C) += (actor->position[2] - *(f32 *) (cam + 0x2C)) * 0.1f;
 }
 }
-func_800EE7F8((f32 *) (cam + 4), unk_4);
+ml_vec3f_copy((f32 *) (cam + 4), unk_4);
 func_800EF6A8((f32 *) (cam + 4), (f32 *) (cam + 0x30), *(f32 *) (cam + 4),
               *(f32 *) (cam + 8), *(f32 *) (cam + 0xC));
-func_800EF04C((f32 *) (cam + 4), (f32 *) (cam + 0x24));
+ml_vec3f_add((f32 *) (cam + 4), (f32 *) (cam + 0x24));
 if (!(*(s16 *) (cam + 0x48) & 1)) {
-    func_800EE7F8(unk_0, unk_3);
+    ml_vec3f_copy(unk_0, unk_3);
     func_800EF6A8(unk_0, (f32 *) (cam + 0x30), unk_0[0], unk_0[1], unk_0[2]);
-    func_800EF04C(unk_0, (f32 *) (cam + 0x24));
-    func_800EE7F8(unk_1, unk_3);
+    ml_vec3f_add(unk_0, (f32 *) (cam + 0x24));
+    ml_vec3f_copy(unk_1, unk_3);
     func_800EF5A0(unk_2, unk_5, 100.0f, 0.0f, 0.0f);
-    func_800EF04C(unk_1, unk_2);
+    ml_vec3f_add(unk_1, unk_2);
     func_800EF6A8(unk_1, (f32 *) (cam + 0x30), unk_1[0], unk_1[1], unk_1[2]);
-    func_800EF04C(unk_1, (f32 *) (cam + 0x24));
-    *(f32 *) (cam + 0x18) = func_800136E4(-func_800F1828(unk_0, unk_1));
-    *(f32 *) (cam + 0x10) = -func_800136E4(func_800F1828(unk_0, (f32 *) (cam + 4)));
-    *(f32 *) (cam + 0x14) = func_800136E4(func_800F1DF4(unk_0, (f32 *) (cam + 4)));
+    ml_vec3f_add(unk_1, (f32 *) (cam + 0x24));
+    *(f32 *) (cam + 0x18) = ml_normalizeAngle_f(-func_800F1828(unk_0, unk_1));
+    *(f32 *) (cam + 0x10) = -ml_normalizeAngle_f(func_800F1828(unk_0, (f32 *) (cam + 4)));
+    *(f32 *) (cam + 0x14) = ml_normalizeAngle_f(func_800F1DF4(unk_0, (f32 *) (cam + 4)));
 }
 if (func_8080021C_ncpoducam(cam)) {
     func_800F18FC((f32 *) (cam + 0x3C), (f32 *) (cam + 4), (f32 *) (cam + 0x10));
@@ -384,7 +384,7 @@ void func_80800944_ncpoducam(PodUCamSplineState *state)
     if (state->use_intro_sync)
         dt = _glintrosyncDll_entrypoint_5();
     else
-        dt = func_800D8FF8();
+        dt = time_getDelta();
     switch (state->kind) {
         case 8:
             splinet = func_8001B798(state->splinet_handle);
@@ -589,9 +589,9 @@ void func_80800F64_ncpoducam(u8 *cam)
     for (i = 0; i < count; i++) {
         prev = *val_out[3];
         *val_out[3] = vec_out[1][2];
-        func_800EE7F8(vec_out[2], vec_out[1]);
+        ml_vec3f_copy(vec_out[2], vec_out[1]);
         func_800EF4E4(vec_out[2], vec_out[2][0], vec_out[2][1], 0.0f, 0.0f, -prev);
-        func_800EF04C(vec_out[2], vec_out[0]);
+        ml_vec3f_add(vec_out[2], vec_out[0]);
         vec_out[0] += 3;
         vec_out[1] += 3;
         vec_out[2] += 3;
@@ -755,5 +755,5 @@ case 3:
 
     int ncpoducam_entrypoint_11(s32 cam[3])
     {
-        func_800EE7F8(&cam[15]);
+        ml_vec3f_copy(&cam[15]);
     }

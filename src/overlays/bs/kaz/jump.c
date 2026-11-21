@@ -74,7 +74,7 @@ void bskazjump_entrypoint_1(PlayerState *self)
     }
     func_8009BB24(self, &unk_1);
     if (((bakey_released(self, BUTTON_A) != 0) && (unk_0 > 0.0f) && (self->unk164.word == 0)) ||
-        (func_8008D544(self) == 0)) {
+        (player_canFullJump(self) == 0)) {
         baphysics_reset_gravity(self);
     }
     switch (self->unk15C.word) {
@@ -133,7 +133,7 @@ void bskazjump_entrypoint_1(PlayerState *self)
 
 void bskazjump_entrypoint_2(PlayerState *self)
 {
-    if (func_800C6E38(0xA) != 0) {
+    if (ability_getValue(0xA) != 0) {
         func_800C6DA0(0x3C);
     }
     baphysics_reset_gravity(self);

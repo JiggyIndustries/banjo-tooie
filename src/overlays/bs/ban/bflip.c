@@ -26,7 +26,7 @@ void func_80800000_bsbanbflip(PlayerState *self)
         baphysics_set_target_horizontal_velocity(self, 0.0f);
     } else {
         baphysics_set_target_horizontal_velocity(self,
-                                                 func_800F1214(stick_position, 80.0f, 200.0f));
+                                                 ml_mapNormal_f(stick_position, 80.0f, 200.0f));
     }
 }
 
@@ -92,7 +92,7 @@ void __bsbanbflip_set_substate(PlayerState *self, BanjoStateId next_state)
             anctrl_start(anctrl);
             baphysics_set_type(self, BA_PHYSICS_3_LOCKED_ROTATION);
             baphysics_set_target_horizontal_velocity(self, 0.0f);
-            func_800EFD24(vec);
+            ml_vec3f_clear(vec);
             func_8009BA9C(self, vec);
             func_8009FE58(self);
             func_800A0CF4(self, 0);
@@ -132,7 +132,7 @@ void bsbanbflip_update(PlayerState *self)
             if (anctrl_isStopped(anctrl)) {
                 next_state = BS_STATE_2F_FALL;
             }
-            if (func_8008DA24(self)) {
+            if (player_canGripGrab(self)) {
                 next_state = BS_STATE_A8;
             }
             break;

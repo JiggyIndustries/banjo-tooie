@@ -46,7 +46,7 @@ typedef struct {
     f32 time;
     f32 duration;
 } StateED7F8;
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800EF9A8(f32 *, f32 *, f32);
 typedef struct LocalEffect LocalEffect;
 struct LocalEffect {
@@ -65,11 +65,11 @@ struct LocalEffect {
     f32 color_time, color_duration;
 };
 
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800C395C(u8);
 extern s32 func_800C3920(u8);
-extern f32 func_800DC264(f32, f32);
-extern s32 func_800DC214(s32, s32);
+extern f32 rand2_fBounded(f32, f32);
+extern s32 rand2_iBounded(s32, s32);
 extern void func_800C31DC(u8, f32);
 extern void func_800C3058(u8, s32);
 extern void func_800C2FDC(u8);
@@ -89,7 +89,7 @@ void func_800EC898(u8 *state, s32 param_1, s32 model, s32 mesh_id)
     s16 period;
     s32 flags;
     s32 world_section;
-    world_section = func_800EA05C();
+    world_section = map_getCurrent();
     entry = D_80123580;
     while (entry[0] != 0) {
         if ((world_section == entry[0]) && (mesh_id == entry[1])) {
@@ -283,7 +283,7 @@ void func_800ED7F8(s32 param_0, VertexECEEC *src, VertexECEEC *dst, s32 count,
     center[1] = (state->bbox[1] + state->bbox[4]) * 0.5f;
     center[2] = 0.0f;
     for (src_end = src + count; src < src_end; src++, dst++) {
-        func_800EFA4C(rel, src->pos[0] - center[0], src->pos[1] - center[1],
+        ml_vec3f_assign_value(rel, src->pos[0] - center[0], src->pos[1] - center[1],
                       0.0f);
         func_800EF9A8(rel, rel, scale);
         dst->pos[0] = (s32) (center[0] + rel[0]);
@@ -609,7 +609,7 @@ void func_800EE108(LocalEffect *effect, s32 model, s32 mesh_id)
     f32 pitch;
     s32 volume;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (effect->fade_duration > 0.0f) {
         effect->fade_time += dt;
         if (effect->fade_duration <= effect->fade_time) {
@@ -662,10 +662,10 @@ void func_800EE108(LocalEffect *effect, s32 model, s32 mesh_id)
             progress = effect->time / effect->duration;
             pitch = func_800C395C(effect->sound);
             volume = func_800C3920(effect->sound);
-            pitch += func_800DC264(-1.0f, 1.0f) * dt;
+            pitch += rand2_fBounded(-1.0f, 1.0f) * dt;
             pitch = effect->pitch_min > pitch ? effect->pitch_min : pitch;
             pitch = effect->pitch_max < pitch ? effect->pitch_max : pitch;
-            volume += func_800DC214(-15, 15);
+            volume += rand2_iBounded(-15, 15);
             volume = 0x7FFF < volume ? 0x7FFF : volume;
             volume = 0x7918 > volume ? 0x7918 : volume;
             if (progress >= 0.85f) {

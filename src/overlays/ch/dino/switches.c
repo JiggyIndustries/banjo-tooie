@@ -72,15 +72,15 @@ void func_80800030_chdinoswitches(u8 *actor)
 
     row = func_80800108_chdinoswitches();
     *(s32 *) ((char *) actor + 0x18) = row;
-    if ((row == 4) && ((func_800DA298(0x676U) != 0) || (func_800D0B68(0x18, 0) != 0))) {
-        func_800DA544(0xA10);
+    if ((row == 4) && ((flag_getValue(0x676U) != 0) || (collectable_isCollected(0x18, 0) != 0))) {
+        flag_setValueTrue(0xA10);
     }
     _chswitch_entrypoint_7(actor,
                            *(u16 *) ((char *) ((row * 0x14) + D_80800B20_chdinoswitches) + 2));
     _chswitch_entrypoint_8(actor,
                            *(s32 *) ((char *) ((row * 0x14) + D_80800B20_chdinoswitches) + 4));
     if (*(s32 *) ((char *) actor + 0x18) == 4) {
-        if (func_800DA298(*(u16 *) ((char *) ((row * 0x14) + D_80800B20_chdinoswitches) + 2)) !=
+        if (flag_getValue(*(u16 *) ((char *) ((row * 0x14) + D_80800B20_chdinoswitches) + 2)) !=
             0) {
             func_80103110(actor, 0);
         }
@@ -96,7 +96,7 @@ ALCSPlayer *actor;
     s32 map_id;
     s32 slot;
     u16 *entry;
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     if ((map_id == *(u16 *) D_80800B44_chdinoswitches) &&
         (((u32) (u16) *(u16 *) ((char *) actor + 0x76) >> 7) ==
          *(u16 *) D_80800B34_chdinoswitches)) {
@@ -196,7 +196,7 @@ s32 func_808003E8_chdinoswitches(Actor *actor, s32 msg, s32 arg)
 
     switch (msg) {
         case 7:
-            if (!func_800D0B68(0x18, 0)) {
+            if (!collectable_isCollected(0x18, 0)) {
                 func_80103110(actor, 0);
                 func_8010114C(actor->unk3C, 7, 0);
                 func_800CE8D8(0, 35.0f, 0x23);
@@ -205,7 +205,7 @@ s32 func_808003E8_chdinoswitches(Actor *actor, s32 msg, s32 arg)
             }
             break;
         case 0x91:
-            if (func_800F64A4(arg, 0x40000) && func_800CEAA8(0) &&
+            if (character_includedInTransformMask(arg, 0x40000) && func_800CEAA8(0) &&
                 func_800CE95C(0) == _chdinoswitches_entrypoint_4) {
                 func_800CE8D8(0, 35.0f, 0x23);
                 func_800CE928(0, _chdinoswitches_entrypoint_4, 0);
@@ -232,7 +232,7 @@ s32 func_808003E8_chdinoswitches(Actor *actor, s32 msg, s32 arg)
         case 0x95:
             _subaddiefind_entrypoint_10(actor, 0x364, actor->unk74_7);
             _chswitch_entrypoint_10(actor, msg, arg);
-            if (func_800DA298(
+            if (flag_getValue(
                     *(u16 *) ((u8 *) D_80800B22_chdinoswitches + actor->actorData[0] * 20)))
                 func_80103110(actor, 0);
             break;
@@ -246,30 +246,30 @@ int chdinoswitches_entrypoint_4(s32 param_0, s32 param_1)
 {
     s32 actor_364;
     s32 actor_433;
-    if (func_800EA05C() == 0x112) {
+    if (map_getCurrent() == 0x112) {
         actor_364 = _subaddiefind_entrypoint_11(0x364, 0x35);
         actor_433 = _subaddiefind_entrypoint_11(0x433, 0x35);
-        func_80101180(0x433, 8, 0);
-        func_8010108C(actor_364, 8, 0);
+        event_sendToActorsOfType(0x433, 8, 0);
+        event_sendToActor(actor_364, 8, 0);
         func_80103110(actor_433, 1);
         return;
     }
-    if (func_800DA298(0xA3A) == 0) {
+    if (flag_getValue(0xA3A) == 0) {
         _glcutDll_entrypoint_6(0x112, 0x37);
         return;
     }
-    func_800DA524(0xA10);
-    func_800DA524(0x676);
+    flag_setValueFalse(0xA10);
+    flag_setValueFalse(0x676);
 }
 
 void func_80800714_chdinoswitches(Actor *actor)
 {
     s32 *row_ptr = (s32 *) ((char *) actor + 0x18);
     *(s32 *) ((char *) actor + 0x18) = func_80800108_chdinoswitches();
-    if (func_800DA298(D_80800B22_chdinoswitches[*(s32 *) ((char *) actor + 0x18)].field)) {
+    if (flag_getValue(D_80800B22_chdinoswitches[*(s32 *) ((char *) actor + 0x18)].field)) {
         func_80102424(actor, 3);
         func_80101EE4(actor, 0.3f);
-        func_8010A570(actor);
+        actor_disableCollision(actor);
     }
     if (*row_ptr == 3) {
         func_80109EEC(actor, 0x44);
@@ -279,7 +279,7 @@ void func_80800714_chdinoswitches(Actor *actor)
 void func_808007A0_chdinoswitches(Actor *actor)
 {
     if (actor->unk70_10 == 2 && func_80101E14(actor, 0.3f)) {
-        func_800DA544(((DinoSwitchFlag *) D_80800B22_chdinoswitches)[actor->actorData[0]].flag);
+        flag_setValueTrue(((DinoSwitchFlag *) D_80800B22_chdinoswitches)[actor->actorData[0]].flag);
         func_80102424(actor, 3);
         func_80101EE4(actor, 0.3f);
         func_80103110(actor, 0);
@@ -294,7 +294,7 @@ int func_80800848_chdinoswitches(Actor *actor, s32 msg, u8 arg)
         case 0x40:
             _gcaudiolist_entrypoint_0(0);
             func_80102424(actor, 2);
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             func_80103110(actor, 1);
             goto block_6;
         case 0x95:
@@ -317,8 +317,8 @@ void func_808008F0_chdinoswitches(Actor *actor)
 
     actor->actorData[0] = row;
     entry = D_80800B20_chdinoswitches + row * 20;
-    if (row == 4 && func_800D0B68(0x18, 0))
-        func_800DA544(*(u16 *) (entry + 18));
+    if (row == 4 && collectable_isCollected(0x18, 0))
+        flag_setValueTrue(*(u16 *) (entry + 18));
     if (_chdoormake_entrypoint_3(actor, 0.0f, 90.0f, actor->scale * 350.0f,
                                  *(u16 *) (entry + 14), *(u16 *) (entry + 18))) {
         _chdoormake_entrypoint_5(actor, 2.75f);

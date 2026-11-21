@@ -6,7 +6,7 @@
 extern int D_808006B0_chstarspinnerstar[];
 extern Actor *_subaddiefind_entrypoint_0(f32 *, s32, s32, s32);
 extern s32 _chstarspinnerctrl_entrypoint_3(Actor *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 typedef union {
     s32 word;
     Unk80132ED0 *marker;
@@ -15,9 +15,9 @@ typedef struct {
     f32 f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15;
 } ADF_;
 extern u8 D_808006F8_chstarspinnerstar[];
-extern f32 func_800D8FF8(void);
-extern f32 func_800136E4(f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_normalizeAngle_f(f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800C4B64(f32);
 extern void _subaddieaudioloop_entrypoint_0(Actor *, f32);
 extern void func_80101FDC();
@@ -40,8 +40,8 @@ void func_8080000C_chstarspinnerstar(Actor *actor)
     s32 active;
     f32 pitch;
 
-    dt = func_800D8FF8();
-    powered = func_800DA298(0xEA) || _glcutDll_entrypoint_20();
+    dt = time_getDelta();
+    powered = flag_getValue(0xEA) || _glcutDll_entrypoint_20();
     actor->actorData[6] = _chstarspinnerctrl_entrypoint_4(
         actor, func_80800660_chstarspinnerstar(actor), actor->actorData[6]);
     switch (actor->unk70_10) {
@@ -53,9 +53,9 @@ void func_8080000C_chstarspinnerstar(Actor *actor)
             break;
         case 2:
             ((ADF_ *) actor->actorData)->f7 =
-                (func_800DA298(0x679) ? 30 : 80) * ((ADF_ *) actor->actorData)->f4;
+                (flag_getValue(0x679) ? 30 : 80) * ((ADF_ *) actor->actorData)->f4;
             actor->rotation[1] =
-                func_800136E4(actor->rotation[1] + dt * ((ADF_ *) actor->actorData)->f7);
+                ml_normalizeAngle_f(actor->rotation[1] + dt * ((ADF_ *) actor->actorData)->f7);
             func_80800454_chstarspinnerstar(actor, dt);
             if (!actor->unk64_20 || !powered) {
                 actor->unk58 -= dt;
@@ -71,9 +71,9 @@ void func_8080000C_chstarspinnerstar(Actor *actor)
             break;
         case 3:
             ((ADF_ *) actor->actorData)->f7 =
-                (func_800DA298(0x679) ? 30 : 80) * ((ADF_ *) actor->actorData)->f4;
+                (flag_getValue(0x679) ? 30 : 80) * ((ADF_ *) actor->actorData)->f4;
             actor->rotation[1] =
-                func_800136E4(actor->rotation[1] + dt * ((ADF_ *) actor->actorData)->f7);
+                ml_normalizeAngle_f(actor->rotation[1] + dt * ((ADF_ *) actor->actorData)->f7);
             if (func_80800454_chstarspinnerstar(actor, dt)) {
                 actor->position[1] = ((ADF_ *) actor->actorData)->f1;
                 func_80101FDC(actor, 1);
@@ -87,7 +87,7 @@ void func_8080000C_chstarspinnerstar(Actor *actor)
     actor->unk64_20 = 0;
     active = powered && (s32) actor->unk70_10 >= 2;
     if (active || (!active && actor->unk5F)) {
-        pitch = func_800F10B4(actor->position[1] - ((ADF_ *) actor->actorData)->f1, 0,
+        pitch = ml_map_f(actor->position[1] - ((ADF_ *) actor->actorData)->f1, 0,
                                 1900.0f, 0.8f, 1.2f);
         func_800C4B64(pitch);
         _subaddieaudioloop_entrypoint_4(actor, actor->position, active,
@@ -102,7 +102,7 @@ void func_80800320_chstarspinnerstar(actor) Actor *actor;
     actor->actorData[6] =
         _chstarspinnerctrl_entrypoint_3(actor, func_80800660_chstarspinnerstar(actor));
     actor->unk54 = actor->rotation[1];
-    func_800EE7F8((f32 *) actor->actorData, actor->position);
+    ml_vec3f_copy((f32 *) actor->actorData, actor->position);
     if (actor->rotation[1] == 1.0f) {
         *(f32 *) ((u8 *) actor + 0x28) = -1.0f;
     } else {
@@ -110,7 +110,7 @@ void func_80800320_chstarspinnerstar(actor) Actor *actor;
     }
     actor->rotation[1] = 0.0f;
     *(f32 *) ((u8 *) actor + 0x2C) = 1.0;
-    if (func_800EA05C() != 0xE6) {
+    if (map_getCurrent() != 0xE6) {
         func_8010A624(actor);
     }
 }
@@ -143,7 +143,7 @@ int func_80800454_chstarspinnerstar(Actor *actor, f32 dt)
          actor->position[1]) *
         0.05f;
     dist = mlAbsF(step);
-    slow = func_800DA298(0x679);
+    slow = flag_getValue(0x679);
     max_step = ((f32 *) actor->actorData)[5] * (slow ? 400 : 1000) * dt;
     if (dist < 4.0f) {
         step = step < 0.0f ? -4.0f : 4.0f;
@@ -171,7 +171,7 @@ s32 param_1;
     func_801015D0();
     temp_v0 = func_800D731C(*(u16 *) ((s8 *) *param_0 + 0x14));
     sp1F = temp_v0;
-    if (((temp_v0 != 0) && (func_800DA298(0xEA) == 0)) && (_glcutDll_entrypoint_20() == 0)) {
+    if (((temp_v0 != 0) && (flag_getValue(0xEA) == 0)) && (_glcutDll_entrypoint_20() == 0)) {
         func_800DBE60(sp1F, 0, 0);
     }
 }
@@ -181,7 +181,7 @@ u8 B_80800710_chstarspinnerstar[16];
 f32 *func_80800660_chstarspinnerstar(actor_addr)
 s32 actor_addr;
 {
-    func_800EE7F8(B_80800710_chstarspinnerstar, (f32 *) (actor_addr + 4));
+    ml_vec3f_copy(B_80800710_chstarspinnerstar, (f32 *) (actor_addr + 4));
     ((f32 *) B_80800710_chstarspinnerstar)[1] = ((f32 *) B_80800710_chstarspinnerstar)[1];
     return (f32 *) B_80800710_chstarspinnerstar;
 }

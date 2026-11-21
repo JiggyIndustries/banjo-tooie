@@ -6,15 +6,15 @@ extern void func_80101FDC();
 extern u8 D_8080061C_chcanarymarycage[];
 extern u8 D_80800610_chcanarymarycage[];
 extern void func_8010D5DC(void);
-extern s32 func_800EFFB4(f32 *, f32, void *);
+extern s32 position_isWithinRangeOf(f32 *, f32, void *);
 extern void func_800F4AC0(s32, void *, f32);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern void func_8008FB10(f32 *, f32, f32, f32);
 extern void func_8008FAC8(f32 *, f32, f32, f32);
 extern s16 D_80800668_chcanarymarycage[];
 extern u8 D_80800628_chcanarymarycage[];
 extern void func_800BBCB8(f32 *, s32, f32, s32, void *);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void *func_80101080(void);
 extern void *func_80106790(void *);
 extern void *_subaddielink_entrypoint_4();
@@ -34,8 +34,8 @@ void func_80800000_chcanarymarycage(Actor *actor, s32 state)
         case 3:
             for (state = 0, player_count = 8; state != player_count; state++) {
                 if (func_800F6438(state)) {
-                    func_800F5A00(state, pos);
-                    if (func_800EFFB4(pos, 420.0f, D_80800610_chcanarymarycage)) {
+                    character_getCoords(state, pos);
+                    if (position_isWithinRangeOf(pos, 420.0f, D_80800610_chcanarymarycage)) {
                         func_800F497C(state);
                         func_800F49A8(state, 1);
                         func_800F4A00(state, 1);
@@ -49,8 +49,8 @@ void func_80800000_chcanarymarycage(Actor *actor, s32 state)
                 func_80800000_chcanarymarycage(actor, 4);
             break;
         case 4:
-            func_800DA3B8(0, 1);
-            func_8010A570(actor);
+            flag_setValue(0, 1);
+            actor_disableCollision(actor);
     }
 }
 
@@ -58,11 +58,11 @@ void func_8080018C_chcanarymarycage(actor) Actor *actor;
 {
     switch (actor->unk70_10) {
         case 1:
-            func_800EEB9C((f32 *) ((u8 *) actor + 0x18), actor->rotation[1] + 180.0f, 60.0f);
-            func_800EF04C((f32 *) ((u8 *) actor + 0x18), actor->position);
+            ml_vec3f_getVecFromYaw((f32 *) ((u8 *) actor + 0x18), actor->rotation[1] + 180.0f, 60.0f);
+            ml_vec3f_add((f32 *) ((u8 *) actor + 0x18), actor->position);
             func_8008FB10((f32 *) ((u8 *) actor + 0x18), 440.0f, 0.0f, 280.0f);
-            func_800EEB9C((f32 *) ((u8 *) actor + 0x18), actor->rotation[1], 145.0f);
-            func_800EF04C((f32 *) ((u8 *) actor + 0x18), actor->position);
+            ml_vec3f_getVecFromYaw((f32 *) ((u8 *) actor + 0x18), actor->rotation[1], 145.0f);
+            ml_vec3f_add((f32 *) ((u8 *) actor + 0x18), actor->position);
             ((f32 *) ((u8 *) actor + 0x18))[1] += 150.0f;
             func_8008FAC8((f32 *) ((u8 *) actor + 0x18), 150.0f, 300.0f, 50.0f);
             break;
@@ -77,9 +77,9 @@ void func_80800284_chcanarymarycage(actor) s32 actor;
 {
     s32 sp1C;
 
-    sp1C = func_80100094(actor, 0);
+    sp1C = actor_getAdditionalMem(actor, 0);
 
-    if ((func_800DA298(0x66) != 0) || (_glcutDll_entrypoint_20() != 0)) {
+    if ((flag_getValue(0x66) != 0) || (_glcutDll_entrypoint_20() != 0)) {
         func_80800000_chcanarymarycage(actor, 4);
     }
 
@@ -90,9 +90,9 @@ int func_808002E0_chcanarymarycage(actor)
 Actor *actor;
 {
     if (!func_800DB9B0()) {
-        if (func_800DA298(1) && !func_800DA298(0x507)) {
-            func_800DA544(0x66);
-            func_800DA544(0x507);
+        if (flag_getValue(1) && !flag_getValue(0x507)) {
+            flag_setValueTrue(0x66);
+            flag_setValueTrue(0x507);
         }
     }
 }
@@ -101,13 +101,13 @@ Actor *actor;
 void func_80800338_chcanarymarycage(Actor *actor, Actor **hit_by)
 {
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800668_chcanarymarycage);
-    func_800EEB9C((f32 *) actor->actorData, actor->rotation[1] - 100.0f, 300.0f);
+    ml_vec3f_getVecFromYaw((f32 *) actor->actorData, actor->rotation[1] - 100.0f, 300.0f);
     ((f32 *) actor->actorData)[1] = 180.0f;
-    func_800EF04C(actor->actorData, actor->position);
+    ml_vec3f_add(actor->actorData, actor->position);
     func_800BBCB8((f32 *) actor->actorData, 0, 1.0f, 10, D_80800628_chcanarymarycage);
     _chexploder_entrypoint_4(actor, (*hit_by)->position, 0x44);
     actor->unk64_16 = 1;
-    func_800DA544(1);
+    flag_setValueTrue(1);
     func_80800000_chcanarymarycage(actor, 2);
 }
 
@@ -118,7 +118,7 @@ s32 func_80800410_chcanarymarycage(Actor *actor, s32 msg, Actor **data)
     void *linked;
     void *info;
 
-    link = func_80100094(actor, 0);
+    link = actor_getAdditionalMem(actor, 0);
 
     switch (msg) {
         case 0x90:

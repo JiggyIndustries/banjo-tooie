@@ -4,20 +4,20 @@
 
 // Camera pitch component. State slot at camera+0x3C, size 0x38.
 #define STATE(p) (*(LocalState **) ((u8 *) (p) + 0x3C))
-extern f32 func_80013728(f32);
+extern f32 ml_absNormalizeAngle_f(f32);
 extern f32 func_80013A7C(f32);
-extern f32 func_800EEAA4(f32 *, f32 *);
-extern void func_800EF2A0(f32 *);
-extern void func_800EF3DC(f32 *, f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
+extern void ml_vec3f_normalizeMagnitude(f32 *);
+extern void ml_vec3f_subtract(f32 *, f32 *);
 extern f32 func_800F1DCC(f32, f32);
 extern void func_800F5680(s32, f32 *);
-extern s32 func_800F6C5C(s32);
+extern s32 character_isStable(s32);
 extern void func_801107B0();
 extern void func_801107F0();
 extern s32 func_80110840();
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F1344(f32, f32, f32, u32, f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern f32 mlAbsF(f32);
 extern void func_801160DC(void *, f32);
 typedef struct {
@@ -60,16 +60,16 @@ void func_80115618(u8 *camera, f32 pitch, f32 offset)
     f32 unk_1[3];
 
     player = func_80110840(camera);
-    if (func_800F6C5C(player) != 0) {
+    if (character_isStable(player) != 0) {
         func_800F5680(player, floor_normal);
         if (0.6f < floor_normal[1]) {
             func_801107B0(camera, unk_0);
             func_801107F0(camera, unk_1);
-            func_800EF3DC(unk_0, unk_1);
-            func_800EF2A0(unk_0);
-            slope_angle = func_80013A7C(func_800EEAA4(unk_0, floor_normal));
+            ml_vec3f_subtract(unk_0, unk_1);
+            ml_vec3f_normalizeMagnitude(unk_0);
+            slope_angle = func_80013A7C(ml_vec3f_dot_product(unk_0, floor_normal));
             slope_diff = func_800F1DCC(90.0f, slope_angle);
-            limit = func_80013728(pitch + slope_diff + offset);
+            limit = ml_absNormalizeAngle_f(pitch + slope_diff + offset);
             if (*(u8 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0x11) != 0) {
                 if (*(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0) < limit) {
                     *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0) = limit;
@@ -166,7 +166,7 @@ void func_801158EC(f32 target, f32 *current, f32 *velocity, f32 accel, f32 max_s
         *velocity = 0.0f;
         return;
     }
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     diff = func_800F1DCC(target, *current);
     if (mlAbsF(diff) < slow_range) {
         *velocity = func_800F1344(diff, 0.0f, slow_range, 0x41200000, max_speed);
@@ -192,7 +192,7 @@ void func_801158EC(f32 target, f32 *current, f32 *velocity, f32 accel, f32 max_s
         step = 0.0f;
         *current = *current_src;
     }
-    *current = func_800136E4(*current + step);
+    *current = ml_normalizeAngle_f(*current + step);
 }
 
 void func_80115A9C(void *camera)
@@ -212,10 +212,10 @@ void func_80115A9C(void *camera)
             break;
     }
     if (STATE(camera)->active) {
-        STATE(camera)->elapsed += func_800D8FF8();
+        STATE(camera)->elapsed += time_getDelta();
         func_801158CC(camera, unk_0);
         func_801107F0(camera, unk_1);
-        func_800EFB24(delta, unk_1, unk_0);
+        ml_getdiff_vec3f(delta, unk_1, unk_0);
         func_800F1A88(delta, angles);
         if (STATE(camera)->duration < STATE(camera)->elapsed)
             angles[0] = STATE(camera)->target;
@@ -278,7 +278,7 @@ void func_80115D08(void *camera, s32 unk_1, f32 distance, f32 height, f32 range)
         low = angle + range;
         high = angle - range;
     }
-    func_801158B0(camera, func_800136E4(low), func_800136E4(high));
+    func_801158B0(camera, ml_normalizeAngle_f(low), ml_normalizeAngle_f(high));
 }
 
 // Matching: no return statement, needed for the match.
@@ -290,7 +290,7 @@ int func_80115D88(Actor *camera)
 
     func_801107F0(camera, unk_0);
     func_801158CC(camera, unk_1);
-    func_800EFB24(delta, unk_0, unk_1);
+    ml_getdiff_vec3f(delta, unk_0, unk_1);
     func_800F1884(delta, *(u8 **) ((u8 *) camera + 0x3c) + 0x24);
     *(f32 *) (*(u8 **) ((u8 *) camera + 0x3c) + 0x28) = 0.0f;
 }

@@ -8,7 +8,7 @@ extern f32 D_801270B0[];
 extern f32 D_801270C0[];
 extern f32 D_801270D0[];
 extern f32 D_801270E0[];
-extern void func_800EFA4C(f32 *a0, f32 a1, f32 a2, f32 a3);
+extern void ml_vec3f_assign_value(f32 *a0, f32 a1, f32 a2, f32 a3);
 extern void func_800EF8BC(f32 *a0, f32 *a1, f32 a2);
 
 // Frustum edge direction precompute.
@@ -20,9 +20,9 @@ void func_800A5320(void)
     f32 edge[3];
     f32 center[3];
 
-    func_800EFA4C(down, 0.0f, -1.0f, 0.0f);
+    ml_vec3f_assign_value(down, 0.0f, -1.0f, 0.0f);
     func_800EF8BC(center, down, 68.0f);
-    func_800EFA4C(edge, *(f32 *) D_801255C0 * center[1], 0.0f, center[2]);
+    ml_vec3f_assign_value(edge, *(f32 *) D_801255C0 * center[1], 0.0f, center[2]);
 
     D_801270E0[0] = center[0];
     D_801270E0[1] = center[1];
@@ -45,12 +45,12 @@ void func_800A5320(void)
 void func_800A5430(s32 angles[2], volatile s32 unk_0, f32 distance, unsigned int unk_1)
 {
     extern void func_800EF4E4(void *, s32, s32, f32, f32, f32);
-    extern void func_800EE780(s32, void *, s32);
+    extern void ml_vec3f_sum(s32, void *, s32);
     s8 offset[12];
     // Matching: reusing ptr as the second argument is needed for the match.
     s32 *ptr = angles;
     func_800EF4E4(offset, ptr[0], ptr[1], 0.0f, 0.0f, -distance);
-    func_800EE780(unk_1, ptr = (s32 *) offset, unk_0);
+    ml_vec3f_sum(unk_1, ptr = (s32 *) offset, unk_0);
 }
 
 // Current-player camera wrapper.

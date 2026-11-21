@@ -7,17 +7,17 @@ extern s32 func_800A89A0();
 extern f32 func_800A8AD4(s32);
 extern s32 func_800A8984();
 extern void func_800CA7E4(s32, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern void *func_800CA7AC(s32);
 extern void func_800F23D0(void *, f32 *, f32 *);
 extern void func_800A8A04(s32, s32 *, s32 *, s32 *, s32 *);
 extern f32 func_800CA79C(s32);
 extern f32 func_800CA6FC(s32);
 extern f32 func_800F214C(f32, f32);
-extern void func_800EFD24(f32 *);
+extern void ml_vec3f_clear(f32 *);
 extern f32 func_800CA7B4(s32);
 extern void *func_800CA7A4(s32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern f32 func_800139F8(f32);
 extern f32 func_80013B7C(f32, f32);
 extern void func_800A8A88(s32, f32);
@@ -91,7 +91,7 @@ s32 func_800C4C34(s32 view_index, f32 *world_pos, f32 *screen_pos, s32 *in_front
     s32 view;
     view = func_800A8984(view_index);
     func_800CA7E4(view, cam_pos);
-    func_800EFB24(rel, world_pos, cam_pos);
+    ml_getdiff_vec3f(rel, world_pos, cam_pos);
     func_800F23D0(func_800CA7AC(view), rel, rel);
     *in_front = rel[2] < (-1e-05f);
     if (!*in_front) {
@@ -127,7 +127,7 @@ void func_800C4E58(s32 view_index, f32 *screen_pos, f32 *world_pos)
     func_800A8A04(view_index, &x, &y, &width, &height);
     focal = func_800CA79C(view) * height * 0.5f;
     if (func_800F214C(focal, 1e-05f) == 0.0f) {
-        func_800EFD24(world_pos);
+        ml_vec3f_clear(world_pos);
         return;
     }
     inv_focal = 1.0f / focal;
@@ -137,7 +137,7 @@ void func_800C4E58(s32 view_index, f32 *screen_pos, f32 *world_pos)
     world_pos[0] = -(screen_pos[0] - width * 0.5f) * world_pos[2] * inv_focal / aspect;
     func_800F23D0(func_800CA7A4(view), world_pos, world_pos);
     func_800CA7E4(view, cam_pos);
-    func_800EF04C(world_pos, cam_pos);
+    ml_vec3f_add(world_pos, cam_pos);
 }
 
 // Scales a position from 304x228 screen units to the viewport size.

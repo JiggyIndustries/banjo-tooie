@@ -108,7 +108,7 @@ u32 gcnewpause_entrypoint_2(PauseState *pause_state)
                 }
             }
             if (*(u8 *) (raw + 0xE) != 0) {
-                if (func_800D9078(raw + 8)) {
+                if (timer_reachedZero(raw + 8)) {
                     func_80801E08_gcnewpause(pause_state, raw + 0x30);
                 }
             }
@@ -118,7 +118,7 @@ u32 gcnewpause_entrypoint_2(PauseState *pause_state)
 
         case 3:
             func_80016068(*(u8 *) (raw + 0xC), &stick);
-            func_800D9078(raw + 8);
+            timer_reachedZero(raw + 8);
             if (*(u8 *) (raw + 0xF) != 0) {
                 if (--*(u8 *) (raw + 0xF) == 0) {
                     _gcaudiolist_entrypoint_1(2, 0x4650);
@@ -174,7 +174,7 @@ u32 gcnewpause_entrypoint_2(PauseState *pause_state)
 
         case 5:
             func_80801CDC_gcnewpause(pause_state);
-            if (func_800D9078(raw + 8)) {
+            if (timer_reachedZero(raw + 8)) {
                 *(s16 *) (raw + 0x2C) = 0;
                 func_800FCAE0(0x12, 0, 0xC8);
                 func_800FCA90(0x12);
@@ -485,7 +485,7 @@ u32 gcnewpause_entrypoint_2(0)
         s32 sp20;
         s32 temp_v0;
         sp24 = func_8080105C_gcnewpause(0U, 0xCU, arg1, 1U);
-        temp_v0 = func_800D1A04(0x54);
+        temp_v0 = inventory_getValue(0x54);
         sp20 = temp_v0;
         if ((temp_v0 != 0) &&
             (func_8080190C_gcnewpause((u32) sp20, 0x2F, func_800D27A4(func_800D1C5C(0x54)), 5U,
@@ -520,7 +520,7 @@ u32 gcnewpause_entrypoint_2(0)
         for (index = 0; index != 9; index++) {
             if (1) {
             }
-            temp_v0 = func_800D1338(index);
+            temp_v0 = collectable_getNumJinjoCollectedColor(index);
             if (temp_v0 != 0) {
                 temp_s2 = func_800D27A4(index + 0xE1);
                 if (func_80801844_gcnewpause(temp_v0, func_800D129C(index), index + 0x11, temp_s2,
@@ -545,10 +545,10 @@ u32 gcnewpause_entrypoint_2(0)
 
         for (index = a0; index < (a0 + a1); index++) {
             if ((D_808020D8_gcnewpause[index].AbilityID != 0x3C) &&
-                (func_800C6E38(D_808020D8_gcnewpause[index].AbilityID) == 0)) {
+                (ability_getValue(D_808020D8_gcnewpause[index].AbilityID) == 0)) {
                 continue;
             }
-            new_var = func_800D1A04(D_808020D8_gcnewpause[index].ItemID);
+            new_var = inventory_getValue(D_808020D8_gcnewpause[index].ItemID);
             if (a3 != 0) {
                 if (new_var == 0) {
                     continue;
@@ -578,7 +578,7 @@ u32 gcnewpause_entrypoint_2(0)
         s32 var_a0;
         u32 var_a1;
 
-        temp_v0 = func_800EA05C();
+        temp_v0 = map_getCurrent();
         if ((temp_v0 == MAP_D0_CHUFFYS_CAB) || (temp_v0 == MAP_121_INSIDE_CHUFFY_WAGON)) {
             var_a1 = _chchuffycont_entrypoint_3();
         } else {
@@ -618,7 +618,7 @@ u32 gcnewpause_entrypoint_2(0)
     {
         if (pauseMenu->DrawPageHeader != 0) {
             _fxkern_entrypoint_2();
-            func_800B8CE0(0xC28);
+            graphics_setTextPattern(0xC28);
             _fxkern_entrypoint_1(
                 a1, pauseMenu->pageTitleOffset + 0x20,
                 _gldbstring_entrypoint_1((u32 *) pauseMenu->textPointer, pauseMenu->SubPage));
@@ -665,24 +665,24 @@ u32 gcnewpause_entrypoint_2(0)
         if (pauseMenu->ShowBButton != 0) {
             sp30.x = 0x260;
             sp30.y = (-pauseMenu->B_Button_Pos * 4) + 0x340;
-            imageData = func_800D674C(0xB59);
+            imageData = asset_load(0xB59);
 
             sp28 = func_800E8C58(pauseMenu->ShowBButton);
-            func_800E30E0(arg1, imageData, sp28, &sp30);
+            draw_2D_Image(arg1, imageData, sp28, &sp30);
         }
 
         if (pauseMenu->JoystickIndicator != 0) {
-            imageData = func_800D674C(0xB57);
+            imageData = asset_load(0xB57);
             sp28 = func_800E8C58(pauseMenu->JoystickIndicator);
 
             sp30.x = 0x78;
             sp30.y = (-pauseMenu->LeftJoystickPos * 4) + 0x340;
             func_800E2568(imageData->unk8 * -4, imageData->unkA * 4);
-            func_800E30E0(arg1, imageData, sp28, &sp30);
+            draw_2D_Image(arg1, imageData, sp28, &sp30);
 
             sp30.x = 0x448;
             sp30.y = (-pauseMenu->RightJoystickPos * 4) + 0x340;
-            func_800E30E0(arg1, imageData, sp28, &sp30);
+            draw_2D_Image(arg1, imageData, sp28, &sp30);
         }
     }
 
@@ -837,8 +837,8 @@ u32 gcnewpause_entrypoint_2(0)
 
         var_s5 = 0;
         while (D_80802130_gcnewpause[index].itemType != -1) {
-            temp_s1 = func_800D0018(D_80802130_gcnewpause[index].itemType, arg0);
-            temp_a1 = func_800CFC8C(D_80802130_gcnewpause[index].itemType, arg0);
+            temp_s1 = collectable_getCollectedInLevel(D_80802130_gcnewpause[index].itemType, arg0);
+            temp_a1 = collectable_getTotalInLevel(D_80802130_gcnewpause[index].itemType, arg0);
             if (((arg1 != 1) || (temp_s1 != 0)) &&
                 (func_80801844_gcnewpause(temp_s1, temp_a1, D_80802130_gcnewpause[index].uiPosition,
                                           D_80802130_gcnewpause[index].itemIcon, 6, arg1) != 0)) {
@@ -907,7 +907,7 @@ u32 gcnewpause_entrypoint_2(0)
         u32 index = 0;
         while (D_8080215C_gcnewpause[index].SubPageToShow != -1) {
             if (a0 == 0x0 || D_8080215C_gcnewpause[index].SubPageToShow == a0) {
-                if (func_800C6E38(D_8080215C_gcnewpause[index].AbilityId)) {
+                if (ability_getValue(D_8080215C_gcnewpause[index].AbilityId)) {
                     MoveCount++;
                 }
             }
@@ -924,7 +924,7 @@ u32 gcnewpause_entrypoint_2(0)
 
     void func_80801CDC_gcnewpause(PauseState * pauseMenu)
     {
-        f32 speed = func_800D8FF8();
+        f32 speed = time_getDelta();
         s16 temp_v0;
         if (pauseMenu->GameOverFadingIn != 0) {
             temp_v0 = pauseMenu->GameOverTransparency;
@@ -954,7 +954,7 @@ u32 gcnewpause_entrypoint_2(0)
         coord[1] = 171.0f;
 
         func_800DF410(pauseMenu->GameOverTransparency);
-        func_800DF944(a1, coord, 0.0f, 0.25f, 0, 1, func_800D674C(0x640));
+        func_800DF944(a1, coord, 0.0f, 0.25f, 0, 1, asset_load(0x640));
     }
 
     void func_80801E08_gcnewpause(PauseState * pauseMenu, OptionState * a1)
@@ -973,7 +973,7 @@ u32 gcnewpause_entrypoint_2(0)
     {
         s32 s0 = 0;
         for (s0 = a0; s0 < a0 + a1; s0++) {
-            if (func_800D1A04(D_808020D8_gcnewpause[s0].ItemID) != 0) {
+            if (inventory_getValue(D_808020D8_gcnewpause[s0].ItemID) != 0) {
                 return 0x1;
             }
         }
@@ -989,7 +989,7 @@ u32 gcnewpause_entrypoint_2(0)
     {
         u32 s0;
         for (s0 = 0; s0 < 9; s0++) {
-            if (func_800D1338(s0) != 0) {
+            if (collectable_getNumJinjoCollectedColor(s0) != 0) {
                 return 0x1;
             }
         }

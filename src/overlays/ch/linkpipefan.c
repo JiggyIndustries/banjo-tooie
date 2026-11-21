@@ -6,8 +6,8 @@ extern s32 D_8080091C_chlinkpipefan[];
 extern s32 D_80800960_chlinkpipefan[];
 extern s32 D_80800994_chlinkpipefan[];
 extern s32 D_808009A0_chlinkpipefan[];
-extern f32 func_800F13C4(f32, f32);
-extern void func_800DA544(s32);
+extern f32 ml_remainder_f(f32, f32);
+extern void flag_setValueTrue(s32);
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
 extern void _chskeletonexplode_entrypoint_7(Actor *, f32 *);
@@ -15,7 +15,7 @@ extern Actor *func_80106790(Unk80132ED0 *);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern s32 D_808009AC_chlinkpipefan[];
 extern s32 D_808009B8_chlinkpipefan[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 typedef union {
     Unk80132ED0 *marker;
     s32 word;
@@ -24,11 +24,11 @@ extern int D_808009C8_chlinkpipefan[];
 extern u8 D_80800910_chlinkpipefan[];
 extern void _chlinkpipefan_entrypoint_0(void);
 extern f32 func_800F1FF0(f32, f32, f32, f32, f32);
-extern f32 func_800D8FF8(void);
-extern f32 func_800136E4(f32);
-extern f32 func_800DC178(f32, f32);
-extern s32 func_800D91EC(f32 *, f32);
-extern s32 func_800D90F8(f32 *, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_normalizeAngle_f(f32);
+extern f32 rand_fBounded(f32, f32);
+extern s32 timer_reachedValueInc(f32 *, f32);
+extern s32 timer_reachedValueDec(f32 *, f32);
 extern void func_800C4208(s32, f32, s32, f32 *, f32, f32);
 extern void _subaddieaudioloop_entrypoint_0(Actor *, f32);
 
@@ -47,7 +47,7 @@ void func_80800000_chlinkpipefan(u8 *actor)
         }
         variant_idx = (u32) *(u16 *) ((u8 *) actor + 0x76) >> shift;
     }
-    if (func_800DA298(variant_idx + 0x15C) != 0) {
+    if (flag_getValue(variant_idx + 0x15C) != 0) {
         func_800FFA88(*(s32 *) ((u8 *) actor + 0));
     }
     *(f32 *) ((u8 *) actor + 0x34) = 1.5f;
@@ -69,39 +69,39 @@ void func_80800080_chlinkpipefan(Actor *fan)
         fan->rotation[2] = func_800F1FF0(fan->rotation[2], 0.0f, 0.1f, 0.1f, 3.0f);
         break;
         case 2:
-        if (func_800D91EC((f32 *)&fan->actorData[7], 1.5f)) {
+        if (timer_reachedValueInc((f32 *)&fan->actorData[7], 1.5f)) {
             fan->unk54 = 450.0f;
         } else {
-            fan->unk54 = func_800F10B4(*(f32 *)&fan->actorData[7], 1.5f, 0, 450.0f, 0);
+            fan->unk54 = ml_map_f(*(f32 *)&fan->actorData[7], 1.5f, 0, 450.0f, 0);
         }
         break;
         case 3:
-        if (func_800D90F8((f32 *)&fan->actorData[7], 0.75f)) {
-            if (func_800D90A4(&fan->unk58)) {
+        if (timer_reachedValueDec((f32 *)&fan->actorData[7], 0.75f)) {
+            if (timer_reachedZero_dupe(&fan->unk58)) {
                 func_808003B4_chlinkpipefan(fan, 2);
             }
         } else {
-            fan->unk54 = func_800F10B4(*(f32 *)&fan->actorData[7], 1.5f, 0, 450.0f, 0);
+            fan->unk54 = ml_map_f(*(f32 *)&fan->actorData[7], 1.5f, 0, 450.0f, 0);
         }
         break;
         case 4:
-        if (func_800D90A4((f32 *)&fan->actorData[7])) {
+        if (timer_reachedZero_dupe((f32 *)&fan->actorData[7])) {
             fan->unk54 = 0.0f;
-            if (func_800D90A4(&fan->unk58)) {
+            if (timer_reachedZero_dupe(&fan->unk58)) {
                 func_808003B4_chlinkpipefan(fan, 2);
             }
         } else {
-            fan->unk54 = func_800F10B4(*(f32 *)&fan->actorData[7], 1.5f, 0, 450.0f, 0);
+            fan->unk54 = ml_map_f(*(f32 *)&fan->actorData[7], 1.5f, 0, 450.0f, 0);
         }
     }
     ((f32 *)fan->actorData)[3] = fan->rotation[2];
-    fan->rotation[2] = func_800136E4(fan->rotation[2] + func_800D8FF8() * fan->unk54);
-    prev_phase = func_800F13C4(((f32 *)fan->actorData)[3], 90.0f); if (func_800F13C4(fan->rotation[2], 90.0f) < prev_phase && fan->unk54 > 225.0f) {
-        pitch = func_800F10B4(fan->unk54, 225.0f, 450.0f, 0.3f, 0.6f); func_800C4208(0x3FF, func_800DC178(-0.05f, 0.05f) + pitch, 0x4A38, fan->position, 200.0f, 1500.0f);
+    fan->rotation[2] = ml_normalizeAngle_f(fan->rotation[2] + time_getDelta() * fan->unk54);
+    prev_phase = ml_remainder_f(((f32 *)fan->actorData)[3], 90.0f); if (ml_remainder_f(fan->rotation[2], 90.0f) < prev_phase && fan->unk54 > 225.0f) {
+        pitch = ml_map_f(fan->unk54, 225.0f, 450.0f, 0.3f, 0.6f); func_800C4208(0x3FF, rand_fBounded(-0.05f, 0.05f) + pitch, 0x4A38, fan->position, 200.0f, 1500.0f);
     }
     if (fan->unk54 != 0.0f) {
         _subaddieaudioloop_entrypoint_4(fan, fan->position, 1, D_80800910_chlinkpipefan);
-        _subaddieaudioloop_entrypoint_0(fan, func_800F10B4(fan->unk54, 225.0f, 450.0f, 0.4f, 0.8f));
+        _subaddieaudioloop_entrypoint_0(fan, ml_map_f(fan->unk54, 225.0f, 450.0f, 0.4f, 0.8f));
     }
     if (fan->unk6C_0) {
         fan->unk6C_0--;
@@ -119,10 +119,10 @@ void func_808003B4_chlinkpipefan(Actor *fan, u32 state)
 
     switch (state) {
         case 1:
-            fan->rotation[2] = func_800F13C4(fan->rotation[2], 90.0f);
+            fan->rotation[2] = ml_remainder_f(fan->rotation[2], 90.0f);
             if (fan->rotation[2] > 45.0f)
                 fan->rotation[2] = 90.0f - fan->rotation[2];
-            func_800DA544(fan->unk74_7 + 0x15C);
+            flag_setValueTrue(fan->unk74_7 + 0x15C);
             pos = fan->position;
             func_800BBCB8(pos, pos, 1.0f, 4, &D_8080091C_chlinkpipefan);
             func_800BBCB8(pos, pos, 1.0f, 10, &D_80800960_chlinkpipefan);
@@ -177,9 +177,9 @@ s32 func_80800638_chlinkpipefan(Actor *fan, s32 msg_id, Mass63FanEvent msg)
             if (fan->unk70_10 != 4) {
                 contact_type = (*(u32 *) ((u8 *) fan->unk0 + 0x18) << 11) >> 28;
                 if (k == contact_type) {
-                    func_800F79DC(func_800F54E4(), 6, fan->unk0);
+                    func_800F79DC(character_getActiveIndex(), 6, fan->unk0);
                 } else if (contact_type == 1) {
-                    func_800F79DC(func_800F54E4(), 3, fan->unk0);
+                    func_800F79DC(character_getActiveIndex(), 3, fan->unk0);
                 }
             }
             return 1;
@@ -208,7 +208,7 @@ s32 func_80800638_chlinkpipefan(Actor *fan, s32 msg_id, Mass63FanEvent msg)
             return 1;
         case 0x1F:
             func_801015D0(fan);
-            func_800DF6BC((s32) func_800F10B4(fan->unk54, 0.0f, 225.0f, 255.0f, 0.0f), 255);
+            func_800DF6BC((s32) ml_map_f(fan->unk54, 0.0f, 225.0f, 255.0f, 0.0f), 255);
             func_800DF744(1, 1);
             return 1;
         case 0xF:
@@ -216,7 +216,7 @@ s32 func_80800638_chlinkpipefan(Actor *fan, s32 msg_id, Mass63FanEvent msg)
             _chskeletonexplode_entrypoint_3(target, 1, 0);
             _chskeletonexplode_entrypoint_4(target, 7);
             _chskeletonexplode_entrypoint_5(
-                target, (s32) func_800F10B4(fan->unk54, 0.0f, 225.0f, 255.0f, 0.0f));
+                target, (s32) ml_map_f(fan->unk54, 0.0f, 225.0f, 255.0f, 0.0f));
             func_800FFA88(fan->unk0);
             return 1;
         default:

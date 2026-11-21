@@ -4,16 +4,16 @@
 
 // Actor data slots: 3 move timer, 4 ground height, 5 rider, 6 bob timer, 7 spline index.
 #define OD(n) (((f32 *) param_0->actorData)[n])
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern s32 func_800BEF00(f32 *, f32 *, f32 *, s32);
 extern int func_800E8714(s32);
 extern void func_800E8870(u8, f32);
 extern void func_800E8830();
-extern f32 func_800F13C4(f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_remainder_f(f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800C7A68(s32, f32, f32 *);
-extern s32 func_800EEDE8(f32 *, f32 *, f32);
-extern f32 func_800DC0C0(void);
+extern s32 ml_vec3f_is_within_range(f32 *, f32 *, f32);
+extern f32 rand_f(void);
 extern void func_80101EE4(Actor *, f32);
 typedef struct {
     u32 pad : 12;
@@ -30,10 +30,10 @@ extern s32 func_80015184(void);
 extern void func_80015178(s32);
 extern s32 func_800F5C94(s32);
 extern void func_800F79DC(s32, s32, Unk80132ED0 *);
-extern s32 func_800F54E4(void);
-extern void func_800F5A00(s32, f32 *);
-extern void func_800EF3DC(f32 *, f32 *);
-extern s32 func_800D90A4(f32 *);
+extern s32 character_getActiveIndex(void);
+extern void character_getCoords(s32, f32 *);
+extern void ml_vec3f_subtract(f32 *, f32 *);
+extern s32 timer_reachedZero_dupe(f32 *);
 extern s32 func_800D7520(s32);
 extern f32 func_800F1DF4(f32 *, f32 *);
 extern void func_80102BAC(Actor *, f32, f32, f32);
@@ -41,10 +41,10 @@ extern f32 func_80013970(f32);
 extern void func_800F5B38(s32, f32 *);
 extern void func_800F832C(s32, f32 *);
 extern void func_800EF934(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void func_800F8418(s32, f32 *);
 extern u8 D_80800748_chfantasyonion[];
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800DE498(s32, f32 *, void *, f32, s32, s32);
 extern int D_80800754_chfantasyonion[];
 
@@ -55,8 +55,8 @@ f32 func_80800000_chfantasyonion(Actor *actor)
     Vec3f ground;
     Vec3f unk_0;
 
-    func_800EE7F8(ground.f, actor->position);
-    func_800EE7F8(probe_start.f, actor->position);
+    ml_vec3f_copy(ground.f, actor->position);
+    ml_vec3f_copy(probe_start.f, actor->position);
     probe_start.f[1] += 250.0f;
     ground.f[1] -= 1400.0f;
     func_800BEF00(probe_start.f, ground.f, unk_0.f, 0);
@@ -82,12 +82,12 @@ void func_808000BC_chfantasyonion(Actor *actor)
             actor->unk64_20 = 0;
         }
         *(f32 *) ((u8 *) actor + 0x24) =
-            func_800F10B4(func_800F13C4(actor->rotation[1], 100.0f), 0.0f, 99.0f, 0.0f,
+            ml_map_f(ml_remainder_f(actor->rotation[1], 100.0f), 0.0f, 99.0f, 0.0f,
                           (f32) ((s32) actor->unk74_7 / 10));
         *(f32 *) ((u8 *) actor + 0x34) = _glsplinefind_entrypoint_3(actor->position);
         func_800C7A68(func_800D7520((s32) *(f32 *) ((u8 *) actor + 0x34)), 0.0f, spline_start);
         func_800C7A68(func_800D7520((s32) *(f32 *) ((u8 *) actor + 0x34)), 1.0f, spline_end);
-        if (func_800EEDE8(spline_start, spline_end, 200.0f)) {
+        if (ml_vec3f_is_within_range(spline_start, spline_end, 200.0f)) {
             ((BitTest12 *) ((u8 *) actor + 0x64))->flag = 1;
             func_800D8648((s32) *(f32 *) ((u8 *) actor + 0x34), spline_end);
         } else {
@@ -96,7 +96,7 @@ void func_808000BC_chfantasyonion(Actor *actor)
         func_80101FDC(actor, 2);
     }
     *(f32 *) ((u8 *) actor + 0x28) = func_80800000_chfantasyonion(actor);
-    func_80101EE4(actor, func_800DC0C0());
+    func_80101EE4(actor, rand_f());
 }
 
 // Moves along the spline, carries the player, bobs when landed on.
@@ -123,8 +123,8 @@ void func_80800254_chfantasyonion(Actor *param_0)
             rider = -1;
         }
         if (rider != -1) {
-            func_800F5A00(func_800F54E4(), rider_pos);
-            func_800EF3DC(rider_pos, param_0->position);
+            character_getCoords(character_getActiveIndex(), rider_pos);
+            ml_vec3f_subtract(rider_pos, param_0->position);
             yaw = param_0->rotation[1];
         }
     } else if (OD(5) != -1.0f) {
@@ -135,17 +135,17 @@ void func_80800254_chfantasyonion(Actor *param_0)
             break;
         case 2:
             prev_dir = param_0->unk64_20;
-            func_800EE7F8(prev_pos, param_0->position);
-            if (func_800D90A4(&OD(3))) {
+            ml_vec3f_copy(prev_pos, param_0->position);
+            if (timer_reachedZero_dupe(&OD(3))) {
                 if (!param_0->unk64_19) {
                     param_0->unk64_20 = !param_0->unk64_20;
                 }
                 OD(3) = (s32) param_0->unk74_7 / 10;
             }
             if (param_0->unk64_20) {
-                spline_t = func_800F10B4(OD(3), 0.0f, (s32) param_0->unk74_7 / 10, 0.0f, 1.0f);
+                spline_t = ml_map_f(OD(3), 0.0f, (s32) param_0->unk74_7 / 10, 0.0f, 1.0f);
             } else {
-                spline_t = func_800F10B4(OD(3), 0.0f, (s32) param_0->unk74_7 / 10, 1.0f, 0.0f);
+                spline_t = ml_map_f(OD(3), 0.0f, (s32) param_0->unk74_7 / 10, 1.0f, 0.0f);
             }
             func_800C7A68(func_800D7520(OD(7)), spline_t, param_0->position);
             if (prev_dir) {
@@ -155,18 +155,18 @@ void func_80800254_chfantasyonion(Actor *param_0)
             }
             func_80102BAC(param_0, 0.05f, 0.01f, 4.0f);
     }
-    if (!func_800D90A4(&OD(6))) {
-        bob_t = func_800F10B4(OD(6), 3.0f, 0.0f, 1.0f, 0.0f);
+    if (!timer_reachedZero_dupe(&OD(6))) {
+        bob_t = ml_map_f(OD(6), 3.0f, 0.0f, 1.0f, 0.0f);
         param_0->position[1] += func_80013970(bob_t * 2160.0f) * (20.0f * bob_t);
     }
     if (rider != -1) {
         yaw -= param_0->rotation[1];
-        func_800F5B38(func_800F54E4(), rider_rot);
+        func_800F5B38(character_getActiveIndex(), rider_rot);
         rider_rot[1] -= yaw;
-        func_800F832C(func_800F54E4(), rider_rot);
+        func_800F832C(character_getActiveIndex(), rider_rot);
         func_800EF934(rider_pos, rider_pos, -yaw);
-        func_800EF04C(rider_pos, param_0->position);
-        func_800F8418(func_800F54E4(), rider_pos);
+        ml_vec3f_add(rider_pos, param_0->position);
+        func_800F8418(character_getActiveIndex(), rider_pos);
     }
     OD(5) = rider;
     OD(4) = func_80800000_chfantasyonion(param_0);
@@ -179,11 +179,11 @@ void func_80800624_chfantasyonion(Actor *actor, s32 gfx)
     f32 ground_y;
     if (func_800E88E4((u8) actor->actorData[0])) {
         ground_y = *(f32 *) &actor->actorData[4];
-        func_800EFA4C(shadow_pos, actor->position[0], ground_y, actor->position[2]);
+        ml_vec3f_assign_value(shadow_pos, actor->position[0], ground_y, actor->position[2]);
         func_800DF830(0);
         func_800DE498(gfx, shadow_pos, D_80800748_chfantasyonion,
-                      func_800F10B4(actor->position[1] - ground_y, 1400.0f, 0.0f, 0.25f, 1.0f), 0,
-                      func_800D674C(0x637));
+                      ml_map_f(actor->position[1] - ground_y, 1400.0f, 0.0f, 0.25f, 1.0f), 0,
+                      asset_load(0x637));
     }
     func_80101870(actor, gfx);
 }

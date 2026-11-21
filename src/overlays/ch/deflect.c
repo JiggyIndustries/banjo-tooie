@@ -8,8 +8,8 @@ extern int D_80800090_chdeflect[];
 // Remove self once the Grip Grab move is learned
 s32 func_80800000_chdeflect(s32 actor)
 {
-    if (func_800C6E38(0x14) != 0) {
-        func_800FFAB0(actor);
+    if (ability_getValue(0x14) != 0) {
+        actor_mark_delete(actor);
     }
 }
 

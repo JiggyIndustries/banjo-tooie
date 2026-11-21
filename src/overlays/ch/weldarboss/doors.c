@@ -72,11 +72,11 @@ void func_80800194_chweldarbossdoors(Actor *door)
 {
     s32 close_door;
 
-    close_door = func_800DA298(0x174) != 0;
+    close_door = flag_getValue(0x174) != 0;
     if (close_door) {
-        close_door = func_800DA298(0x18C) == 0;
+        close_door = flag_getValue(0x18C) == 0;
         if (close_door)
-            close_door = func_800F64A4(func_800F54E4(), 1) != 0;
+            close_door = character_includedInTransformMask(character_getActiveIndex(), 1) != 0;
     }
     if (close_door || _glcutDll_entrypoint_20())
         func_80101FDC(door, 1);

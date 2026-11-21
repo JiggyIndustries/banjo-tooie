@@ -2,7 +2,7 @@
 // get/set entrypoints, returning 0 when the node kind lacks the field.
 #include "common.h"
 
-extern void func_800EE7F8(s32, s32);
+extern void ml_vec3f_copy(s32, s32);
 
 // Camera node fields. Each func_*_cadbfunc resolver returns the field address in the
 // current node (kind from func_800A587C, data from func_800A586C), or 0 when the kind
@@ -37,7 +37,7 @@ s32 cadbfunc_entrypoint_0(s32 out)
     if (field == 0) {
         return 0;
     }
-    func_800EE7F8(out, field);
+    ml_vec3f_copy(out, field);
     return 1;
 }
 
@@ -48,7 +48,7 @@ int cadbfunc_entrypoint_1(s32 value)
     if (!field)
         return 0;
     // Matching: the `| 0` is needed for the match.
-    func_800EE7F8(field | 0, value);
+    ml_vec3f_copy(field | 0, value);
     return 1;
 }
 
@@ -77,7 +77,7 @@ int cadbfunc_entrypoint_2(Actor *out)
     }
     // Matching: the extra block is needed for the match.
     {
-        func_800EE7F8(out, field);
+        ml_vec3f_copy(out, field);
         return 1;
     }
 }
@@ -90,7 +90,7 @@ s32 cadbfunc_entrypoint_3(s32 value)
     if (field == 0) {
         return 0;
     }
-    func_800EE7F8(field, value);
+    ml_vec3f_copy(field, value);
     return 1;
 }
 
@@ -115,7 +115,7 @@ s32 cadbfunc_entrypoint_4(s32 out)
         return 0;
     }
     // Matching: the `| 0` is needed for the match.
-    func_800EE7F8(out, field | 0);
+    ml_vec3f_copy(out, field | 0);
     return 1;
 }
 
@@ -127,7 +127,7 @@ int cadbfunc_entrypoint_5(s32 value)
         return 0;
     }
     // Matching: the `| 0` is needed for the match.
-    func_800EE7F8(field | 0, value);
+    ml_vec3f_copy(field | 0, value);
     return 1;
 }
 

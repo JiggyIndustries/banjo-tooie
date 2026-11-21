@@ -2,7 +2,7 @@
 // and triggers the family cutscene once its family is complete. Also has map/colour lookups.
 #include "common.h"
 
-extern void func_800FFAB0(Actor *);
+extern void actor_mark_delete(Actor *);
 extern int func_800D0CC8(int);
 extern s16 D_80801368_chjinjo[];
 extern void func_800FC74C(s32);
@@ -26,17 +26,17 @@ extern u16 D_80801390_chjinjo[];
 extern s32 func_800C05B8();
 extern int D_808013A4_chjinjo[];
 extern int D_808013EC_chjinjo[];
-extern f32 func_800D8FF8(void);
-extern f32 func_800DC0C0(void);
-extern f32 func_800DC178(f32, f32);
-extern void *func_80100094(Actor *, u32);
+extern f32 time_getDelta(void);
+extern f32 rand_f(void);
+extern f32 rand_fBounded(f32, f32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern f32 func_800F1DCC(f32, f32);
 extern s32 func_800901CC(f32 *, f32);
 extern f32 func_80101F24(Actor *);
 extern void func_80102424(Actor *, s32);
 extern void _suexpression_entrypoint_12(void *, f32, f32);
-extern void func_800EF334(f32 *, f32);
-extern void func_800EF214(f32 *, f32, f32, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
 extern void func_800C4244(s32, f32, s32, f32 *, f32, f32);
 typedef struct {
     u8 pad_0[0x70];
@@ -63,8 +63,8 @@ void func_80800000_chjinjo(Actor *actor)
     s32 config;
     s32 family;
     *(u8 *) ((u8 *) actor + 0x79) = (u8) ((*(u8 *) ((u8 *) actor + 0x79) & 0xFF0F) | 0x10);
-    if (func_800DA298(0x653) != 0)
-        func_800FFAB0(actor);
+    if (flag_getValue(0x653) != 0)
+        actor_mark_delete(actor);
     config = *(s32 *) ((u8 *) actor + 0x6C);
     // 0x48F: variant placed in the Jinjo houses.
     if (((u32) (config << 11) >> 20) == 0x48F) {
@@ -73,8 +73,8 @@ void func_80800000_chjinjo(Actor *actor)
         family = func_800D0CC8(config & 0x1FF);
     }
     if ((((u32) (*(s32 *) ((u8 *) actor + 0x6C) << 11) >> 20) == 0x48F) &&
-        ((f32) func_800D1338(family) <= *(f32 *) ((u8 *) actor + 0x48))) {
-        func_800FFAB0(actor);
+        ((f32) collectable_getNumJinjoCollectedColor(family) <= *(f32 *) ((u8 *) actor + 0x48))) {
+        actor_mark_delete(actor);
     }
     if (actor->unk64_20)
         func_800FC660(0x10);
@@ -122,7 +122,7 @@ s32 map_id;
     s32 i;
 
 if (map_id == -1) {
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
 }
 
 if (map_id == D_80801300_chjinjo[0]) {
@@ -169,11 +169,11 @@ void func_808002E0_chjinjo(Actor *actor)
     s32 fade;
     s32 family;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (!((JinjoActorFlags *) actor)->active) {
         return;
     }
-    _suexpression_entrypoint_10(func_80100094(actor, 1), actor->unk0, 0);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
     if (actor->unk74_29) {
         func_800E3980(player_pos);
     } else {
@@ -188,7 +188,7 @@ yaw_diff = func_800F1DCC(actor->rotation[1], target_yaw);
 
 switch (actor->unk70_10) {
     case 1:
-        if (func_800DC0C0() < 0.015f) {
+        if (rand_f() < 0.015f) {
             if (func_800901CC(actor->position, 55.0f)) {
                 func_80102424(actor, 3);
             } else {
@@ -246,21 +246,21 @@ case 6:
     break;
 case 7:
 case 8:
-    _suexpression_entrypoint_12(func_80100094(actor, 1), 0, 0);
+    _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 0, 0);
     is_state_7 = actor->unk70_10 == 7;
     if (!is_state_7 || func_80101F24(actor) > 0.1f) {
         func_8008FFBC(to_player);
-        func_800EF334(to_player, dt * 6.0f);
-        func_800EF04C(to_player, player_pos);
-        func_800EF3DC(to_player, actor->position);
-        func_800EF334(to_player, dt * 3.0f);
-        func_800EF04C(actor->position, to_player);
+        ml_vec3f_apply_scale(to_player, dt * 6.0f);
+        ml_vec3f_add(to_player, player_pos);
+        ml_vec3f_subtract(to_player, actor->position);
+        ml_vec3f_apply_scale(to_player, dt * 3.0f);
+        ml_vec3f_add(actor->position, to_player);
         if (is_state_7 || func_80101F24(actor) < 0.8f) {
             for (i = 0; i < 4; i++) {
 
-if (func_800DC0C0() < 0.3f) {
+if (rand_f() < 0.3f) {
     _subaddieskeleton_entrypoint_0(actor, 3, twinkle_pos);
-    func_800EF214(twinkle_pos, func_800DC178(0.0f, 360.0f), func_800DC178(0.0f, 360.0f), 15.0f);
+    ml_translateAngleDist_3D(twinkle_pos, rand_fBounded(0.0f, 360.0f), rand_fBounded(0.0f, 360.0f), 15.0f);
     _fxtwinkle_entrypoint_0(twinkle_pos);
 }
 
@@ -334,7 +334,7 @@ case 9:
         // Family complete: play the Jinjo Village cutscene.
         if (actor->unk64_19) {
             func_800F82D4(actor->actorData[4], 0);
-            func_800DA7A8(0x6D0, family, 4);
+            flag_setMultipleValue(0x6D0, family, 4);
             _glcutDll_entrypoint_6(0x142, 0x84);
         } else {
             func_8080102C_chjinjo(actor, 0);
@@ -342,7 +342,7 @@ case 9:
         actor->unk74_30 = 0;
         actor->unk64_19 = 0;
     }
-    func_800FFAB0(actor);
+    actor_mark_delete(actor);
     }
     if ((s32) actor->unk70_10 < 4 && (yaw_diff > 45.0f || yaw_diff < -45.0f)) {
         func_80102424(actor, 4);
@@ -379,13 +379,13 @@ case 9:
                                                          D_80801324_chjinjo);
                         func_80102424(actor, 6);
                         _subaddieDll_entrypoint_4(actor, 1);
-                        func_8010A570(actor);
+                        actor_disableCollision(actor);
                         if (!func_800DA9E4(0x35, 1)) {
                             func_800C05B8(0xCDA, 0xC, 0, 0, _chjinjo_entrypoint_4, 0,
                                           func_808000DC_chjinjo(actor));
                         }
-                        func_800D0BD4(actor->unk6C_0, 0);
-                        family_size = func_800D1338(family);
+                        collectable_collectItem(actor->unk6C_0, 0);
+                        family_size = collectable_getNumJinjoCollectedColor(family);
                         func_800D24E8(family + 0xE1, family_size, func_800D129C(family));
                         func_80801098_chjinjo(actor,
                                               (u32) *(u16 *) ((u8 *) hit + 0x1A) >> 5);
@@ -480,12 +480,12 @@ int func_80801098_chjinjo(Actor *actor, u32 unk_1)
         actor->unk74_30 = 0;
         actor->actorData[4] = unk_1;
 
-        all_collected = func_800D1338(family) == func_800D129C(family);
+        all_collected = collectable_getNumJinjoCollectedColor(family) == func_800D129C(family);
         if (func_800D035C(0) == 1) {
-            func_800DA7A8(0x6D0, func_800D0CC8(actor->unk6C_0), 4);
+            flag_setMultipleValue(0x6D0, func_800D0CC8(actor->unk6C_0), 4);
         } else if (all_collected) {
             actor->unk74_30 = 1;
-            if (!func_800DA298(0x43D)) {
+            if (!flag_getValue(0x43D)) {
                 actor->unk64_19 = 1;
                 func_800F82D4(actor->actorData[4], 2);
             } else

@@ -13,12 +13,12 @@ extern int D_80800564_chfactorymaindoor[];
 extern f32 func_80103EF4(Actor *);
 extern u8 D_808004CC_chfactorymaindoor[];
 extern u8 D_808004C0_chfactorymaindoor[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 
 // Main door init: starts raised if flag 0x1AB (entrance open) is set.
 void func_80800000_chfactorymaindoor(Actor *actor)
 {
-    if (func_800DA298(0x1AB)) {
+    if (flag_getValue(0x1AB)) {
         func_80101FDC(actor, 3);
         actor->position[1] += func_80103EF4(actor) * 0.8f;
     } else {
@@ -34,14 +34,14 @@ void func_80800078_chfactorymaindoor(Actor *actor)
     f32 height_scale;
     switch (actor->unk70_10) {
         case 1:
-            if (func_800DA298(0xA00) && func_800DA298(0xA01)) {
+            if (flag_getValue(0xA00) && flag_getValue(0xA01)) {
                 func_8009EC88(0x102, 2, 0x100, 9);
                 func_80101FDC(actor, 2);
                 _capod_entrypoint_13(actor->unk0, actor->unk0, 4, 0x830);
             }
             return;
         case 2:
-            if (func_800D90A4((u8 *) actor + 0x58)) {
+            if (timer_reachedZero_dupe((u8 *) actor + 0x58)) {
                 func_80101FDC(actor, 3);
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  &D_808004CC_chfactorymaindoor);
@@ -54,12 +54,12 @@ void func_80800078_chfactorymaindoor(Actor *actor)
                 height_scale = func_80103EF4(actor);
                 actor->position[1] =
                     *(f32 *) ((u8 *) actor + 0x34) +
-                    func_800F10B4(*(f32 *) ((u8 *) actor + 0x58), 8.0f, 0.0f, 0.0f, 0.8f) *
+                    ml_map_f(*(f32 *) ((u8 *) actor + 0x58), 8.0f, 0.0f, 0.0f, 0.8f) *
                         height_scale;
             }
             return;
         case 3:
-            func_800DA544(0x1AB);
+            flag_setValueTrue(0x1AB);
             func_80103110(actor, 0);
     }
 }
@@ -71,20 +71,20 @@ s32 func_808001F0_chfactorymaindoor(Actor *actor, s32 msg, s32 arg)
         case 0x49:
             if (arg == 0x43) {
                 func_80101FDC(actor, 2);
-                actor->unk58 = func_800F10B4(0.4f, 0.0f, 1.0f, 8.0f, 0.0f);
+                actor->unk58 = ml_map_f(0.4f, 0.0f, 1.0f, 8.0f, 0.0f);
                 _capod_entrypoint_13(actor->unk0, actor->unk0, 3, 0x2910);
                 return 1;
             }
             return 0;
         case 0x95:
-            if (func_800EA05C() == 0x101 && actor->unk70_10 == 2) {
+            if (map_getCurrent() == 0x101 && actor->unk70_10 == 2) {
                 func_80101FDC(actor, 2);
-                actor->unk58 = func_800F10B4(0.66f, 0.0f, 1.0f, 8.0f, 0.0f);
+                actor->unk58 = ml_map_f(0.66f, 0.0f, 1.0f, 8.0f, 0.0f);
                 _capod_entrypoint_13(actor->unk0, actor->unk0, 29, 0x2810);
             }
             return 1;
         case 11:
-            if (arg == 4 && func_800EA05C() == 0x101) {
+            if (arg == 4 && map_getCurrent() == 0x101) {
                 _glcutDll_entrypoint_6(0x100, 0x43);
                 return 3;
             }

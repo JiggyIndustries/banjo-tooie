@@ -47,7 +47,7 @@ void func_80800000_bsdronegoto(Actor *player, s32 new_mode)
 int func_8080009C_bsdronegoto()
 {
     s32 transformation;
-    transformation = func_800A3274();
+    transformation = player_getTransformation();
     return transformation != 0x12;
 }
 

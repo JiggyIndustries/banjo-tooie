@@ -6,8 +6,8 @@
 s32 func_800F274C();
 
 #define F2984_DIR(x) ((x) * 128.0f < 127.0f ? (x) * 128.0f : 127.0f)
-extern void func_800EF2A0(f32 *);
-extern f32 func_800137F4(f32);
+extern void ml_vec3f_normalizeMagnitude(f32 *);
+extern f32 ml_sin2f(f32);
 extern f32 func_80013788(void);
 typedef struct {
     f32 v[4];
@@ -18,10 +18,10 @@ typedef struct {
     s8 dir[3];
     u8 pad_B[5];
 } LightF2984;
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EF368(f32 *, f32);
-extern void func_800EE97C(f32 *, f32 *, f32 *);
-extern f32 func_800EEAA4(f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_set_length(f32 *, f32);
+extern void ml_vec3f_cross_product(f32 *, f32 *, f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
 extern f32 mlAbsF(f32 param_0);
 extern f32 func_80013AAC(f32);
 extern f32 func_800138D0(f32);
@@ -34,7 +34,7 @@ void func_800F23D0(f32 *mtx, f32 *out, s32 in)
     s32 i;
     f32 vec[3];
 
-    func_800EE7F8(vec, in);
+    ml_vec3f_copy(vec, in);
     for (i = 0; i < 3; i++) {
         out[i] = vec[0] * mtx[i] + vec[1] * mtx[i + 4] +
                  vec[2] * mtx[i + 8] + mtx[i + 12];
@@ -48,7 +48,7 @@ void func_800F2454(u8 *mtx, u8 *out, s32 in)
     f32 vec[3];
     u8 *out_ptr;
     u8 *col_ptr;
-    func_800EE7F8(vec, in);
+    ml_vec3f_copy(vec, in);
     i = 0;
     out_ptr = out;
     col_ptr = mtx;
@@ -69,7 +69,7 @@ void func_800F24D0(u8 *mtx, u8 *out, s32 in)
     f32 vec[3];
     u8 *out_ptr;
     u8 *row_ptr;
-    func_800EE7F8(vec, in);
+    ml_vec3f_copy(vec, in);
     // Matching: routing out through row_ptr first is needed for the match.
     row_ptr = out;
     i = 0;
@@ -89,8 +89,8 @@ void func_800F254C(f32 mtx[4][4], f32 *axis, f32 angle)
 {
     f32 sin_a, cos_a, xy, yz, zx;
     f32 one_minus_cos, sq;
-    func_800EF2A0(axis);
-    sin_a = func_800137F4(angle);
+    ml_vec3f_normalizeMagnitude(axis);
+    sin_a = ml_sin2f(angle);
     cos_a = func_80013788();
     one_minus_cos = 1.0f - cos_a;
     xy = axis[0] * axis[1] * one_minus_cos;
@@ -182,21 +182,21 @@ void func_800F2984(f32 mtx[4][4], LightF2984 *lights, f32 *eye, f32 *at, f32 *up
 {
     s32 i;
     f32 z_axis[3], x_axis[3];
-    func_800EFB24(z_axis, at, eye);
-    func_800EF368(z_axis, -1.0f);
-    func_800EE97C(x_axis, up, z_axis);
-    func_800EF2A0(x_axis);
-    func_800EE97C(up, z_axis, x_axis);
-    func_800EF2A0(up);
+    ml_getdiff_vec3f(z_axis, at, eye);
+    ml_vec3f_set_length(z_axis, -1.0f);
+    ml_vec3f_cross_product(x_axis, up, z_axis);
+    ml_vec3f_normalizeMagnitude(x_axis);
+    ml_vec3f_cross_product(up, z_axis, x_axis);
+    ml_vec3f_normalizeMagnitude(up);
     func_800F274C(mtx);
     for (i = 0; i < 3; i++) {
         mtx[i][0] = x_axis[i];
         mtx[i][1] = up[i];
         mtx[i][2] = z_axis[i];
     }
-    mtx[3][0] = -func_800EEAA4(eye, x_axis);
-    mtx[3][1] = -func_800EEAA4(eye, up);
-    mtx[3][2] = -func_800EEAA4(eye, z_axis);
+    mtx[3][0] = -ml_vec3f_dot_product(eye, x_axis);
+    mtx[3][1] = -ml_vec3f_dot_product(eye, up);
+    mtx[3][2] = -ml_vec3f_dot_product(eye, z_axis);
     lights[0].dir[0] = (s32) F2984_DIR(x_axis[0]) & 0xFF;
     lights[0].dir[1] = (s32) F2984_DIR(x_axis[1]) & 0xFF;
     lights[0].dir[2] = (s32) F2984_DIR(x_axis[2]) & 0xFF;
@@ -270,14 +270,14 @@ void func_800F2D34(MtxF *mat, f32 out[4], f32 in[4])
              in_copy[3] * mat->m[3][3];
 }
 
-void func_800F2E60(s32 arg0[3], s32 arg1[3])
+void ml_vec3i_copy_dupe(s32 arg0[3], s32 arg1[3])
 {
     arg0[0] = arg1[0];
     arg0[1] = arg1[1];
     arg0[2] = arg1[2];
 }
 
-void func_800F2E7C(s32 arg0[4], s32 arg1[4])
+void ml_vec4i_copy(s32 arg0[4], s32 arg1[4])
 {
     arg0[0] = arg1[0];
     arg0[1] = arg1[1];
@@ -511,7 +511,7 @@ int func_800F36D4(s32 *a, s32 *b)
 }
 
 // Equality of two int RGBA vectors.
-int func_800F371C(u32 a[4], u32 b[4])
+int ml_vec4i_isEqual(u32 a[4], u32 b[4])
 {
     return a[0] == b[0] && a[1] == b[1] && a[2] == b[2] && a[3] == b[3];
 }

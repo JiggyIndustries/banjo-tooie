@@ -22,7 +22,7 @@ extern s32 D_80137064[3];
 extern s32 func_800B3784(void *);
 extern void func_800B37A4(void *, LocalLight **, LocalLight **);
 extern void func_800192FC(f32 *, f32 *);
-extern void func_800EF368(f32 *, f32);
+extern void ml_vec3f_set_length(f32 *, f32);
 extern void func_800B37B8(void *, s32 *);
 extern void func_800B388C(s32, s32);
 extern void func_800B237C(s32, f32 *, f32 *);
@@ -79,7 +79,7 @@ void func_8010E070(void)
     if (!D_80137060.transformed) {
         for (light = D_80137060.begin; light < D_80137060.end; light++) {
             func_800192FC(light->dir, light->dir);
-            func_800EF368(light->dir, 256.0f);
+            ml_vec3f_set_length(light->dir, 256.0f);
         }
     }
     if (D_80137060.count >= 2) {

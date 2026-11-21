@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern int D_80800330_chcheatopage[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 typedef union {
     s32 word;
     void *ptr;
@@ -20,7 +20,7 @@ int chcheatopage_entrypoint_0()
 void func_8080000C_chcheatopage(Actor *actor)
 {
     func_80103110(actor, 0);
-    func_8010A5B0(actor, !func_800DA298(0x666));
+    actor_setCollision(actor, !flag_getValue(0x666));
     if (actor->unk64_20) {
         func_800FC660(0x77);
         actor->unk64_20 = 0;
@@ -32,13 +32,13 @@ void func_80800070_chcheatopage(Actor *actor)
     // 1: spin, 2: fly to player then delete
     switch (actor->unk70_10) {
         case 1:
-            actor->rotation[1] += 186.0f * func_800D8FF8();
+            actor->rotation[1] += 186.0f * time_getDelta();
             func_80103110(actor, 0);
             break;
         case 2:
-            if (func_800D9078(&actor->unk58)) {
-                func_800F82D4(func_800F54E4(), 0);
-                func_800FFAB0(actor);
+            if (timer_reachedZero(&actor->unk58)) {
+                func_800F82D4(character_getActiveIndex(), 0);
+                actor_mark_delete(actor);
                 _glcutDll_entrypoint_6(0xAD, 1);
             }
     }
@@ -68,8 +68,8 @@ s32 info;
     if (func_8010A6B0(actor, (u32) *(u16 *) (info + 0x1A) >> 5)) {
         // collect: sparkle, add Cheato page (item 0x4A), mark registry entry
         _fxsparkle_entrypoint_1(actor->position, 0x14);
-        func_800D1844(0x4A);
-        func_800D0BD4(*(s32 *) &actor->unk50, 4);
+        inventory_incrementValue(0x4A);
+        collectable_collectItem(*(s32 *) &actor->unk50, 4);
         func_800FC660(0x72);
         // 5th page counted: first-pages dialog
         if (func_800D035C(4) == 5) {
@@ -77,15 +77,15 @@ s32 info;
         }
         // first-time tutorial: fly to the player in a short cutscene
         if (!func_808002F0_chcheatopage(actor) && !func_800DA9E4(0x67, 1)) {
-            func_800F82D4(func_800F54E4(), 2);
-            func_8010A570(actor);
+            func_800F82D4(character_getActiveIndex(), 2);
+            actor_disableCollision(actor);
             func_80101FDC(actor, 2);
             actor->unk58 = 0.75f;
             func_80103110(actor, 1);
             actor->unk64_16 = 0;
             *((u8 *) actor + 0x75) &= ~0x10;
         } else {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
         }
     }
 }

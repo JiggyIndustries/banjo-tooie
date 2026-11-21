@@ -31,11 +31,11 @@ extern u8 D_80800E04_chnutsnbolts[];
 extern u8 D_80800E10_chnutsnbolts[];
 extern void _chbaddiesetup_entrypoint_10();
 extern void _chbaddiesetup_entrypoint_5(void *, s32, s32, s32, s32, s32);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern Actor *_subaddiefind_entrypoint_2(s32, s32 *);
 extern Actor *_subaddiefind_entrypoint_3(s32, s32 *);
-extern f32 func_800DC178(f32, f32);
-extern void func_800EF368(f32 *, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_vec3f_set_length(f32 *, f32);
 extern s32 D_80800CC0_chnutsnbolts[];
 extern s32 D_80800F3C_chnutsnbolts[];
 extern s32 D_80800F2C_chnutsnbolts[];
@@ -69,14 +69,14 @@ extern void func_8010D254(f32 *);
 extern s32 func_801072A8(Actor *);
 extern s32 func_801072E4(Actor *);
 extern void func_8010D690(Actor *);
-extern s32 func_800D90A4(f32 *);
-extern f32 func_800D8FF8(void);
+extern s32 timer_reachedZero_dupe(f32 *);
+extern f32 time_getDelta(void);
 extern s32 func_8010B990(Actor *, s32);
 extern s32 func_800BFA1C(f32 *);
-extern void func_800FFAB0(Actor *);
+extern void actor_mark_delete(Actor *);
 extern void func_8010AA54(f32 *);
 extern void func_800EFDE8(f32 *, f32 *, f32 *);
-extern f32 func_800EEFFC(f32 *);
+extern f32 ml_vec2f_magnitude(f32 *);
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, f32 *);
 extern s32 func_80101DDC(Actor *);
 extern f32 _subaddiejoy_entrypoint_9(Actor *, f32 *, s32);
@@ -89,13 +89,13 @@ extern f32 func_80102D78(Actor *, f32 *);
 extern void _subaddierouteDll_entrypoint_7(Actor *, u8 *, f32, f32, f32, s32);
 extern void _subaddierouteDll_entrypoint_5(Actor *, u8 *, s32, f32, f32, f32);
 extern f32 func_800F15F8(f32, f32, f32);
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern s32 func_8010C9B0(f32 *, s32);
 extern s32 func_8010C500(Actor *);
-extern s32 func_800F54E4(void);
+extern s32 character_getActiveIndex(void);
 extern s32 func_800F6478(s32);
 extern void _subaddiefx_entrypoint_0(Actor *, s32, NutsData *);
-extern s32 func_800D9078(f32 *);
+extern s32 timer_reachedZero(f32 *);
 extern void _subaddiefx_entrypoint_1(Actor *, NutsData *);
 typedef struct {
     u8 pad_0[0x64];
@@ -141,7 +141,7 @@ int *chnutsnbolts_entrypoint_2()
 
 void func_80800024_chnutsnbolts(actor) u8 *actor;
 {
-    u8 *data = func_80100094(actor, 0);
+    u8 *data = actor_getAdditionalMem(actor, 0);
     _subaddierouteDll_entrypoint_3(actor, data + 8, actor + 4);
     func_8080092C_chnutsnbolts(actor, 2);
     *(f32 *) (data + 0x1C) = 0.0f;
@@ -158,7 +158,7 @@ void func_80800080_chnutsnbolts(actor) Actor *actor;
     f32 normal[3];
     f32 stick_speed;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
 
 if (((NutsBits *) actor)->unk78_2) {
     return;
@@ -170,14 +170,14 @@ if (!func_801072A8(actor) || func_801072E4(actor)) {
     func_8010D690(actor);
 }
 
-timer_done = func_800D90A4(&actor->unk58);
+timer_done = timer_reachedZero_dupe(&actor->unk58);
 
 switch (actor->unk70_10) {
     case 1:
-        ((f32 *) actor->actorData)[5] -= func_800D8FF8() * 1000.0f;
+        ((f32 *) actor->actorData)[5] -= time_getDelta() * 1000.0f;
         hit_flags = func_8010B990(actor, 0x400027);
         if (!func_800BFA1C(actor->position)) {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return;
         }
         if (hit_flags & 0x20) {
@@ -186,7 +186,7 @@ switch (actor->unk70_10) {
             ((f32 *) actor->actorData)[4] *= 0.8f;
             ((f32 *) actor->actorData)[5] *= 0.4f;
             ((f32 *) actor->actorData)[6] *= 0.8f;
-            if (func_800EEFFC((f32 *) &actor->actorData[4]) < 50.0f) {
+            if (ml_vec2f_magnitude((f32 *) &actor->actorData[4]) < 50.0f) {
                 func_8010B990(actor, 0x1000);
                 func_8080092C_chnutsnbolts(actor, 3);
                 return;
@@ -230,15 +230,15 @@ switch (actor->unk70_10) {
                 func_80102BF8(actor, 0.15f, 8.0f, 2e+02f);
             }
             ((f32 *) actor->actorData)[3] = func_800F15F8(
-                ((f32 *) actor->actorData)[3], data->unk1C, func_800D8FF8() * 400.0f);
+                ((f32 *) actor->actorData)[3], data->unk1C, time_getDelta() * 400.0f);
             func_8010C3A8(actor, 0x305425,
                           func_800F3780(func_80101F24(actor), D_80800F14_chnutsnbolts, 3));
             if (!data->unk16) {
-                if (_subaddierouteDll_entrypoint_4(actor) && func_800DC298(0.2f) &&
+                if (_subaddierouteDll_entrypoint_4(actor) && rand_percentChance(0.2f) &&
                     (!func_8010C9B0(actor->position, 1500) || !func_8010C500(actor))) {
                     func_8080092C_chnutsnbolts(actor, 6);
                 }
-            } else if (!func_800F6478(func_800F54E4())) {
+            } else if (!func_800F6478(character_getActiveIndex())) {
                 func_8080092C_chnutsnbolts(actor, 5);
             }
         }
@@ -246,7 +246,7 @@ switch (actor->unk70_10) {
         break;
     case 5:
         func_80800BD4_chnutsnbolts(actor);
-        if (func_800F6478(func_800F54E4()) && !func_80800A88_chnutsnbolts(actor, 1, 4)) {
+        if (func_800F6478(character_getActiveIndex()) && !func_80800A88_chnutsnbolts(actor, 1, 4)) {
             func_8080092C_chnutsnbolts(actor, 6);
         }
         break;
@@ -254,14 +254,14 @@ switch (actor->unk70_10) {
         func_80800C04_chnutsnbolts(actor);
         if (func_80101DDC(actor)) {
             func_8080092C_chnutsnbolts(actor, 2);
-            actor->unk58 = func_800DC178(1.5f, 2.0f);
+            actor->unk58 = rand_fBounded(1.5f, 2.0f);
         }
         break;
     case 7:
         if (!data->unk16) {
             _subaddiefx_entrypoint_0(actor, 4, data);
         }
-        if (func_800D9078(&data->unk18)) {
+        if (timer_reachedZero(&data->unk18)) {
             _subaddiefx_entrypoint_1(actor, data);
             if (!func_80800A88_chnutsnbolts(actor, 1, 4)) {
                 func_8080092C_chnutsnbolts(actor, 6);
@@ -287,7 +287,7 @@ s32 func_808005D0_chnutsnbolts(Actor *actor, s32 msg, s32 param_2)
     f32 dir[3];
     s32 unk_0;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
 
 switch (msg) {
     case 0x3E:
@@ -340,8 +340,8 @@ switch (msg) {
         break;
     case 0x8E: // fired out from a point
         func_80101038(dir);
-        func_800EFB24(&actor->actorData[4], dir, actor->position);
-        func_800EF368(&actor->actorData[4], func_800DC178(1800.0f, 2000.0f));
+        ml_getdiff_vec3f(&actor->actorData[4], dir, actor->position);
+        ml_vec3f_set_length(&actor->actorData[4], rand_fBounded(1800.0f, 2000.0f));
         func_8080092C_chnutsnbolts(actor, 1);
         _subaddieDll_entrypoint_4(actor, 1);
         data[0x16] = 1;
@@ -366,14 +366,14 @@ return 1;
 
 s32 func_808008FC_chnutsnbolts(enum asset_e actor)
 {
-    s32 data = func_80100094(actor, 0);
+    s32 data = actor_getAdditionalMem(actor, 0);
     _subaddiefx_entrypoint_1(actor, data);
 }
 
 void func_8080092C_chnutsnbolts(actor, state) Actor *actor;
 s32 state;
 {
-    u8 *data = func_80100094(actor, 0);
+    u8 *data = actor_getAdditionalMem(actor, 0);
 
     func_80102424(actor, state);
 
@@ -385,11 +385,11 @@ switch (state) {
         ((NutsFlags37 *) actor)->local_8 = 1;
         break;
     case 4:
-        *(f32 *) (data + 0x1C) = func_800DC178(700.0f, 800.0f);
+        *(f32 *) (data + 0x1C) = rand_fBounded(700.0f, 800.0f);
         *(f32 *) &actor->actorData[3] = 0.0f;
         break;
     case 7:
-        *(f32 *) (data + 0x18) = func_800DC178(3.0f, 4.0f);
+        *(f32 *) (data + 0x18) = rand_fBounded(3.0f, 4.0f);
         break;
     case 8:
         ((NutsFlags37 *) actor)->local_0 = ((NutsFlags37 *) actor)->local_5 = 0;
@@ -397,7 +397,7 @@ switch (state) {
         ((NutsFlags37 *) actor)->local_8 = ((NutsFlags37 *) actor)->local_7 =
             (s32) ((NutsFlags37 *) actor)->local_3;
         if (!func_80107070(actor, 2)) {
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             _subaddiefade_entrypoint_3(actor);
         }
 }
@@ -411,7 +411,7 @@ f32 *state;
 {
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
 
 if (((NutsAndBoltsFlags *) actor)->local_0) {
     func_8080092C_chnutsnbolts(actor, state);
@@ -427,7 +427,7 @@ if (data[0x16]) {
     return 1;
 }
 
-if ((force || (_subaddierouteDll_entrypoint_4(actor) && func_800DC298(0.2f))) &&
+if ((force || (_subaddierouteDll_entrypoint_4(actor) && rand_percentChance(0.2f))) &&
     func_8010C9B0(actor->position, 1500) && func_8010C500(actor)) {
     func_8080092C_chnutsnbolts(actor, state);
     return 1;

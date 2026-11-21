@@ -15,12 +15,12 @@ extern void *D_8080051C_chelectricfence;
 extern void *D_8080058C_chelectricfence;
 extern void *D_80800598_chelectricfence;
 extern u8 D_808005A4_chelectricfence[];
-extern s32 func_800DC298(f32);
-extern f32 func_800DC178(f32, f32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern s32 rand_percentChance(f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800EF934(f32 *, f32 *, f32);
-extern void func_800EF368(f32 *, f32);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern void ml_vec3f_set_length(f32 *, f32);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void func_800BABB8(s32, void *, s32, f32, void *);
 extern void func_800BA8F8(s32, f32, f32);
 extern u8 D_80800508_chelectricfence[];
@@ -35,9 +35,9 @@ int *chelectricfence_entrypoint_0()
 // Switches the fence off at the Saucer of Peril map (0x124).
 int func_8080000C_chelectricfence(s32 actor)
 {
-    if (func_800EA05C() == 0x124) {
+    if (map_getCurrent() == 0x124) {
         func_8010A624(actor);
-        func_8010A570(actor);
+        actor_disableCollision(actor);
     }
     func_80104004(actor, actor + 0x18, actor + 0x28);
 }
@@ -46,11 +46,11 @@ void chelectricfence_entrypoint_2();
 
 void func_80800060_chelectricfence(Actor *actor)
 {
-    if (func_800D9078(&actor->unk58))
-        func_8010A590(actor);
+    if (timer_reachedZero(&actor->unk58))
+        actor_enableCollision(actor);
     _subaddieaudioloop_entrypoint_5(actor, actor->position, actor->unk70_10 == 1, -1,
                                     D_80800508_chelectricfence);
-    if (actor->unk70_10 == 1 && actor->unk7C_12 && func_800DC298(0.2f)) {
+    if (actor->unk70_10 == 1 && actor->unk7C_12 && rand_percentChance(0.2f)) {
         chelectricfence_entrypoint_2(actor, (f32 *) &actor->actorData[0],
                                      (f32 *) &actor->actorData[4]);
     }
@@ -69,13 +69,13 @@ s32 func_8080010C_chelectricfence(Actor *actor, s32 message, u32 *data)
             func_800EC75C(hit, hit_pos);
             chelectricfence_entrypoint_1((s32) actor, (s32) hit_pos);
             actor->unk58 = 0.2f;
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             if (hit[0x24 / 4] >> 22 == 0) {
             }
             break;
         case 0x95:
-            func_8010A5B0(actor, func_800F6438(func_800F54E4()) &&
-                                       !func_800F64A4(func_800F54E4(), 0x8000));
+            actor_setCollision(actor, func_800F6438(character_getActiveIndex()) &&
+                                       !character_includedInTransformMask(character_getActiveIndex(), 0x8000));
             break;
         default:
             return 0;
@@ -111,18 +111,18 @@ void chelectricfence_entrypoint_2(Actor *actor, f32 *box_min, f32 *box_max)
     s32 emitter;
     f32 scale;
 
-    z = func_800DC298(0.5f) ? box_min[2] : box_max[2];
-    func_800EFA4C(from, func_800DC178(box_min[0], box_max[0]),
-                  func_800DC178(box_min[1], box_max[1]), z);
-    func_800EFA4C(to, func_800DC178(box_min[0], box_max[0]),
-                  func_800DC178(box_min[1], box_max[1]), z);
+    z = rand_percentChance(0.5f) ? box_min[2] : box_max[2];
+    ml_vec3f_assign_value(from, rand_fBounded(box_min[0], box_max[0]),
+                  rand_fBounded(box_min[1], box_max[1]), z);
+    ml_vec3f_assign_value(to, rand_fBounded(box_min[0], box_max[0]),
+                  rand_fBounded(box_min[1], box_max[1]), z);
     func_800EF934(from, from, actor->rotation[1]);
-    func_800EF04C(from, actor->position);
+    ml_vec3f_add(from, actor->position);
     func_800EF934(to, to, actor->rotation[1]);
-    func_800EF04C(to, actor->position);
-    func_800EFB24(dir, to, from);
-    func_800EF368(dir, 400.0f);
-    scale = func_800EEAD4(to, from) / 500.0f;
+    ml_vec3f_add(to, actor->position);
+    ml_getdiff_vec3f(dir, to, from);
+    ml_vec3f_set_length(dir, 400.0f);
+    scale = ml_vec3f_distance(to, from) / 500.0f;
     emitter = func_800B5BE4(0x12);
     func_800BABB8(emitter, from, 0, 1.8f, D_808005A4_chelectricfence);
     func_800BA930(emitter, (s16) dir[0], (s16) dir[1], (s16) dir[2], (s16) dir[0],

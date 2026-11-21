@@ -175,12 +175,12 @@ typedef struct {
     DialogExecPending local_6[4];
 } DialogExecQueue;
 extern s32 func_800C0638(void);
-extern s32 func_800F54E4(void);
+extern s32 character_getActiveIndex(void);
 extern void func_800F8300(s32, s32, f32 *);
 extern void func_800FEC60(s32);
 extern void func_800C0658(void);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EFD24(f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_clear(f32 *);
 extern s32 func_800F5B0C(s32);
 typedef struct {
     s16 unk0;
@@ -211,7 +211,7 @@ typedef struct {
     u8 pad180[4];
     DialogQueueEntry queue[4];
 } DialogExecQueueState;
-extern s32 func_800EEEA8(f32 *);
+extern s32 ml_vec3f_is_zero(f32 *);
 typedef struct DialogCnt {
     u32 pad : 30;
     u32 cnt : 2;
@@ -307,7 +307,7 @@ typedef struct DlgExec_80802020_gcdialogexec {
     s32 (*unk178)(DlgObj_80802020_gcdialogexec *, s16, s32);
 } DlgExec_80802020_gcdialogexec;
 extern s32 _gldialog_entrypoint_1(s32);
-extern void func_800E6DD8();
+extern void string_IToAPrefix();
 extern s32 _subaddiedialog_entrypoint_14();
 extern u8 D_80802EA0_gcdialogexec[];
 extern void func_800C0890();
@@ -631,7 +631,7 @@ void func_8080052C_gcdialogexec(u8 *dialog)
 {
     f32 scale;
     if (*(s8 *) (dialog + 0x158) >= 0) {
-        func_800E715C(dialog + 0x130, _gldbstring_entrypoint_1(_gldbstring_entrypoint_0(0, 0x1865),
+        string_copy(dialog + 0x130, _gldbstring_entrypoint_1(_gldbstring_entrypoint_0(0, 0x1865),
                                                                 *(s8 *) (dialog + 0x158)));
         _gldbstring_entrypoint_2(0x1865);
         *(void **) (dialog + 0x12C) = _gczoombox_entrypoint_5(0x72, 0x44, 2, 0, func_800C0890);
@@ -1032,7 +1032,7 @@ s32 gcdialogexec_entrypoint_0(DialogExecQueue *dialog, s32 text_id, s32 flags, f
     s32 slot;
 
     if (!func_800C0638()) {
-        dialog->local_5 = func_800F54E4();
+        dialog->local_5 = character_getActiveIndex();
         func_80801268_gcdialogexec(dialog, text_id, flags, caller, param_5, event_callback, value_callback,
                                    param_8);
         if (flags & 8) {
@@ -1063,9 +1063,9 @@ s32 gcdialogexec_entrypoint_0(DialogExecQueue *dialog, s32 text_id, s32 flags, f
         dialog->local_6[slot].local_0 = text_id;
         dialog->local_6[slot].local_1 = flags;
         if (pos != NULL) {
-            func_800EE7F8(dialog->local_6[slot].local_2.f, pos);
+            ml_vec3f_copy(dialog->local_6[slot].local_2.f, pos);
         } else {
-            func_800EFD24(dialog->local_6[slot].local_2.f);
+            ml_vec3f_clear(dialog->local_6[slot].local_2.f);
         }
         dialog->local_6[slot].local_3 = caller;
         dialog->local_6[slot].local_4 = param_8;
@@ -1077,7 +1077,7 @@ s32 gcdialogexec_entrypoint_0(DialogExecQueue *dialog, s32 text_id, s32 flags, f
         dialog->local_6[slot].local_6 = param_5;
         dialog->local_6[slot].local_7 = event_callback;
         dialog->local_6[slot].local_8 = value_callback;
-        dialog->local_6[slot].local_9 = func_800F54E4();
+        dialog->local_6[slot].local_9 = character_getActiveIndex();
         dialog->local_3++;
         if (flags & 8) {
             if (!func_800A9C98() || !dialog->local_2) {
@@ -1113,7 +1113,7 @@ void gcdialogexec_entrypoint_1(DialogExecQueueState *dialog)
         if (func_800F6438(dialog->unk17C)) {
             func_800F82D4(dialog->unk17C, 0);
         }
-        if (func_800EEEA8(entry->unk4)) {
+        if (ml_vec3f_is_zero(entry->unk4)) {
             if (func_800F6438(dialog->unk17C)) {
                 func_800F82D4(dialog->unk17C, (dialog->unk11A < 0) ? 1 : 3);
             }
@@ -1297,7 +1297,7 @@ s32 func_80802020_gcdialogexec(DlgExec_80802020_gcdialogexec *dialog)
             } else if (func_80800000_gcdialogexec(dialog->unk168, dialog->unk16C)) {
                 value = dialog->unk178(dialog->unk168, dialog->unk162, dialog->cnt++);
             }
-            func_800E6DD8(buf + buf_pos, value, 0, use_alt);
+            string_IToAPrefix(buf + buf_pos, value, 0, use_alt);
             while (buf[buf_pos] != 0) {
                 buf_pos++;
             }
@@ -1310,7 +1310,7 @@ s32 func_80802020_gcdialogexec(DlgExec_80802020_gcdialogexec *dialog)
             buf[0] = 0;
             buf_pos = 0;
             for (j = 0; j < marker_count; j++) {
-                func_800E6DD8(
+                string_IToAPrefix(
                     buf + buf_pos,
                     _subaddiedialog_entrypoint_14(dialog->unk168, dialog->unk162, dialog->cnt++),
                     0, use_alt);

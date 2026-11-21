@@ -21,12 +21,12 @@ typedef struct {
     u8 pad_2[6];
     f32 unk_8;
 } PowerHutSetup;
-extern void *func_80100094(Actor *, u32);
-extern void func_800EE88C();
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern void ml_vec3s_to_vec3f();
 extern s32 func_800D9058(f32);
 extern u8 D_80800970_chpowerhut[];
 extern f32 D_80800988_chpowerhut[3];
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 extern void func_800DE448(f32 *, f32 *, f32, s32, void *);
 extern u8 D_80800950_chpowerhut[];
 extern u8 D_80800964_chpowerhut[];
@@ -45,9 +45,9 @@ extern int D_808009C0_chpowerhut[];
 extern f32 _sumumbofx_entrypoint_22(void *);
 extern u8 D_808009A0_chpowerhut[];
 extern u8 D_808009B4_chpowerhut[];
-extern int func_800D9078();
-extern f32 func_800DC178(f32, f32);
-extern s32 func_800DC298(f32);
+extern int timer_reachedZero();
+extern f32 rand_fBounded(f32, f32);
+extern s32 rand_percentChance(f32);
 extern void func_80018820(s32, f32, f32);
 extern void func_800E15CC(s32, f32, f32);
 void func_80800400_chpowerhut();
@@ -59,14 +59,14 @@ s32 chpowerhut_entrypoint_0(Actor *actor, PowerHutSetup *config)
 {
     PowerHutState *state;
 
-    state = func_80100094(actor, 0);
-    func_800EE88C((f32 *) &actor->actorData[0], _gccubesearch_entrypoint_0(0x154, actor));
+    state = actor_getAdditionalMem(actor, 0);
+    ml_vec3s_to_vec3f((f32 *) &actor->actorData[0], _gccubesearch_entrypoint_0(0x154, actor));
     state->unk_4 = config->unk_8;
     state->delay = func_800D9058(1.5f);
     state->phase = 1;
     state->hum_loop = 0;
     state->light_level = 0.0f;
-    if (func_800DA298(config->flag) || _glcutDll_entrypoint_20()) {
+    if (flag_getValue(config->flag) || _glcutDll_entrypoint_20()) {
         func_80101FDC(actor, 5);
         state->phase = 4;
         state->light_level = 1.0f;
@@ -78,7 +78,7 @@ s32 chpowerhut_entrypoint_0(Actor *actor, PowerHutSetup *config)
 s32 chpowerhut_entrypoint_1(Actor *actor, u16 *config)
 {
     _subaddieaudioloop_entrypoint_5(actor, actor->position,
-                                    func_800DA298(config[0]) != 0 ||
+                                    flag_getValue(config[0]) != 0 ||
                                         _glcutDll_entrypoint_20() != 0,
                                     0x708, D_80800970_chpowerhut);
     switch (actor->unk70_10) {
@@ -105,18 +105,18 @@ void chpowerhut_entrypoint_2(Actor *actor, s32 param_1)
     s32 lit_index;
     s32 i;
 
-    state = func_80100094(actor, 0);
-    if (func_80100094(actor, 1) != NULL) {
-        _sumumbofx_entrypoint_8(func_80100094(actor, 1), param_1);
+    state = actor_getAdditionalMem(actor, 0);
+    if (actor_getAdditionalMem(actor, 1) != NULL) {
+        _sumumbofx_entrypoint_8(actor_getAdditionalMem(actor, 1), param_1);
     }
     if (*(s16 *) (state + 0xC) == 3) {
-        lit_index = func_800DC128(0, 4);
+        lit_index = rand_iBounded(0, 4);
         for (i = 0; i < 4; i++) {
             func_800DF744(i + 1, lit_index == i ? 1 : 0);
         }
         func_800DF830(2);
         func_800DE448((f32 *) ((u8 *) actor + 0x18), D_80800988_chpowerhut, 2.5f, 0,
-                      func_800D674C(0x742));
+                      asset_load(0x742));
     }
 }
 
@@ -129,7 +129,7 @@ int chpowerhut_entrypoint_3(Image *param_0, s32 param_1, u8 param_2, OSIoMesgHdr
     actor = param_0;
     switch (param_1) {
         case 0xA:
-            if ((func_800DA298(*(u16 *) ((char *) param_3 + 0x0)) != 0) ||
+            if ((flag_getValue(*(u16 *) ((char *) param_3 + 0x0)) != 0) ||
                 (_glcutDll_entrypoint_20() != 0)) {
                 return 0;
             }
@@ -142,19 +142,19 @@ int chpowerhut_entrypoint_3(Image *param_0, s32 param_1, u8 param_2, OSIoMesgHdr
                                  *(u16 *) ((char *) param_3 + 0x4));
             goto block_13;
         case 0x95:
-            *(u8 *) ((char *) func_80100094(actor, 0) + 0xE) = 0;
+            *(u8 *) ((char *) actor_getAdditionalMem(actor, 0) + 0xE) = 0;
             light = func_800C8A98();
             *(s32 *) ((char *) actor + 0x28) = light;
             func_800C8D4C(light, D_80800950_chpowerhut);
             func_800C8CB8(*(s32 *) ((char *) actor + 0x28), (u8 *) actor + 0x18);
-            if ((func_800DA298(*(u16 *) ((char *) param_3 + 0x0)) != 0) ||
+            if ((flag_getValue(*(u16 *) ((char *) param_3 + 0x0)) != 0) ||
                 (_glcutDll_entrypoint_20() != 0)) {
                 color = D_80800964_chpowerhut;
             } else {
                 color = D_80800958_chpowerhut;
             }
             func_800C8E84(*(s32 *) ((char *) actor + 0x28), color);
-            func_80103110(actor, func_800DA298(*(u16 *) ((char *) param_3 + 0x0)));
+            func_80103110(actor, flag_getValue(*(u16 *) ((char *) param_3 + 0x0)));
             goto block_13;
         default:
             return 0;
@@ -168,7 +168,7 @@ void func_80800400_chpowerhut(param_0) Actor *param_0;
 {
     void *beam;
     _sumumbofx_entrypoint_0(param_0, 1, 20, (s16) _chmumbopad_entrypoint_0(3));
-    beam = func_80100094(param_0, 1);
+    beam = actor_getAdditionalMem(param_0, 1);
     _sumumbofx_entrypoint_2(beam);
     _sumumbofx_entrypoint_24(beam, 2.25f);
     _sumumbofx_entrypoint_15(beam, 3.0f);
@@ -182,10 +182,10 @@ u8 *param_1;
     f32 origin[3];
     void *beam;
     u8 *state;
-    beam = func_80100094(param_0, 1);
-    state = func_80100094(param_0, 0);
-    func_800EFD24(origin);
-    if (func_800DA298(0x9DE)) {
+    beam = actor_getAdditionalMem(param_0, 1);
+    state = actor_getAdditionalMem(param_0, 0);
+    ml_vec3f_clear(origin);
+    if (flag_getValue(0x9DE)) {
         _sumumbofx_entrypoint_6(beam, 500.0f, (f32) (u32) *(u16 *) (param_1 + 6), 0, 20,
                                 origin, param_0->position, &D_80800994_chpowerhut);
         switch (param_0->unk70_10) {
@@ -198,7 +198,7 @@ u8 *param_1;
                 break;
             case 3:
                 *(f32 *) (state + 8) = *(f32 *) (param_1 + 8) - *(f32 *) (state + 4);
-                if (func_800D9078(state + 4)) {
+                if (timer_reachedZero(state + 4)) {
                     _chglowbo_entrypoint_6();
                     _sumumbofx_entrypoint_16(beam, 1.5f);
                     func_80101FDC(param_0, 4);
@@ -212,16 +212,16 @@ s32 func_808005F4_chpowerhut(param_0)
 Actor *param_0;
 {
     u16 *delay;
-    if (_sumumbofx_entrypoint_22(func_80100094(param_0, 1)) < 0.05f) {
-        delay = func_80100094(param_0, 0);
+    if (_sumumbofx_entrypoint_22(actor_getAdditionalMem(param_0, 1)) < 0.05f) {
+        delay = actor_getAdditionalMem(param_0, 0);
         if (*delay) {
             *delay = *delay - 1;
             return 0;
         } else {
             _sumumbofx_entrypoint_1(param_0, 1);
             func_80101FDC(param_0, 5);
-            func_800DA524(0x9DE);
-            func_800DA544(0x9DF);
+            flag_setValueFalse(0x9DE);
+            flag_setValueTrue(0x9DF);
             return 1;
         }
     }
@@ -235,7 +235,7 @@ u8 *param_1;
     u8 *state;
     s32 done;
 
-    state = func_80100094(param_0, 0);
+    state = actor_getAdditionalMem(param_0, 0);
     state[0xE] = _subaddieaudioloop_entrypoint_7(
         state[0xE], (f32 *) param_0->actorData, *(s16 *) (state + 0xC) == 3,
         D_808009A0_chpowerhut, *(u32 *) ((u8 *) param_0 + 0x70) & 1);
@@ -253,15 +253,15 @@ u8 *param_1;
             func_800C8E84(param_0->actorData[4], D_80800964_chpowerhut);
             func_80018820(0, 2.0f, 1.0f);
             func_800E15CC(0, 20.0f, 0.9f);
-            func_800DA544(*(u16 *) param_1);
-            func_80101180(0x33D, 0xA, 0);
+            flag_setValueTrue(*(u16 *) param_1);
+            event_sendToActorsOfType(0x33D, 0xA, 0);
             break;
         case 3:
-            done = func_800D9078((f32 *) (state + 0x10));
+            done = timer_reachedZero((f32 *) (state + 0x10));
             *(f32 *) (state + 0x14) = 1.0f;
             // Random flicker of the light level.
-            if (func_800DC298(0.8f) && *(f32 *) (state + 0x10) > 0.15f) {
-                *(f32 *) (state + 0x14) *= func_800DC178(0.25f, 0.5f);
+            if (rand_percentChance(0.8f) && *(f32 *) (state + 0x10) > 0.15f) {
+                *(f32 *) (state + 0x14) *= rand_fBounded(0.25f, 0.5f);
             }
             if (done) {
                 *(s16 *) (state + 0xC) = 4;
@@ -288,7 +288,7 @@ int chpowerhut_entrypoint_4(Actor *actor, f32 param_1, f32 *param_2)
 {
     f32 *state;
     f32 limit;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     limit = param_2[2] - state[1];
     return param_1 < limit && state[2] <= param_1;
 }

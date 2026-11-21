@@ -4,9 +4,9 @@
 
 extern u8 D_80800290_chdoubloon[];
 extern int D_808002A0_chdoubloon[];
-extern f32 func_800D8FF8(void);
-extern f32 func_800DC0C0(void);
-extern f32 func_800DC178(f32, f32);
+extern f32 time_getDelta(void);
+extern f32 rand_f(void);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800EEC30(f32 *, f32, f32, f32);
 void chdoubloon_entrypoint_1();
 
@@ -37,15 +37,15 @@ void chdoubloon_entrypoint_1(actor) Actor *actor;
     f32 unk_1[2];
     f32 unk_2[3];
 
-    actor->rotation[1] += func_800D8FF8() * 300.0f;
+    actor->rotation[1] += time_getDelta() * 300.0f;
     if (actor->unk7C_12) {
         func_800E3980(unk_2);
         func_800F18FC(actor->position, unk_2, unk_1);
         for (i = 0; i != 4; i++) {
-            if (func_800DC0C0() < 0.015f) {
-                func_800EEC30(twinkle_pos, unk_1[0] + func_800DC178(-90.0f, 90.0f),
-                              unk_1[1] + func_800DC178(-90.0f, 90.0f), 30.0f);
-                func_800EF04C(twinkle_pos, actor->position);
+            if (rand_f() < 0.015f) {
+                func_800EEC30(twinkle_pos, unk_1[0] + rand_fBounded(-90.0f, 90.0f),
+                              unk_1[1] + rand_fBounded(-90.0f, 90.0f), 30.0f);
+                ml_vec3f_add(twinkle_pos, actor->position);
                 twinkle_pos[1] += 30.0f;
                 _fxtwinkle_entrypoint_1(twinkle_pos, 0x9E2);
             }
@@ -59,11 +59,11 @@ s32 func_808001D4_chdoubloon(Actor *actor, s32 msg, s32 data)
     switch (msg) {
         case 0x3E:
             _sudialog_entrypoint_0(0x165, 4);
-            func_800D0BD4(*(s32 *) &actor->unk54, 7);
-            func_800D1844(0x4E);
+            collectable_collectItem(*(s32 *) &actor->unk54, 7);
+            inventory_incrementValue(0x4E);
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800290_chdoubloon);
             _fxsparkle_entrypoint_1(actor->position, 0x13);
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return 1;
         case 0x13:
             *(s32 *) &actor->unk54 = data;

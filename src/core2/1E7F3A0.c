@@ -15,7 +15,7 @@ typedef struct {
 extern local_type D_8011A1B0[];
 extern local_table D_8011A1BC[];
 extern u8 D_8012762C;
-extern s32 func_800EA05C(s32);
+extern s32 map_getCurrent(s32);
 extern u8 *D_80127100;
 
 // Select the current level's table (default D_8011A1B0) and cache the entry for the current map.
@@ -32,7 +32,7 @@ void func_800A5AB0(void)
         if (level == D_8011A1BC[i].level)
             maps = D_8011A1BC[i].maps;
     }
-    map_id = func_800EA05C(level);
+    map_id = map_getCurrent(level);
     for (i = 0; maps[i].map_id; i++) {
         if (map_id == maps[i].map_id)
             break;

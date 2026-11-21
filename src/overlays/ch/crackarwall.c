@@ -17,12 +17,12 @@ s32 func_80800000_chcrackarchwall(Actor *actor, s32 msg, CrackWallEventValue val
     switch (msg) {
         case 0x95:
             // Already broken at load: remove self
-            if (func_800DA298((u32) *(u16 *) ((u8 *) actor + 0x76) >> 7))
-                func_800FFAB0(actor);
+            if (flag_getValue((u32) *(u16 *) ((u8 *) actor + 0x76) >> 7))
+                actor_mark_delete(actor);
             break;
         case 0x40:
             // Broken: set the flag and explode
-            func_800DA544((u32) *(u16 *) ((u8 *) actor + 0x76) >> 7);
+            flag_setValueTrue((u32) *(u16 *) ((u8 *) actor + 0x76) >> 7);
             _chexploder_entrypoint_3(actor, actor->position, 12);
             break;
         case 0x90:

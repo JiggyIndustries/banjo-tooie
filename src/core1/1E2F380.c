@@ -25,12 +25,12 @@ typedef struct { s32 local_0[33]; } Struct80017FC0;
 extern OSMesgQueue *D_8007AF0C;
 typedef struct { s32 unk0; s32 unk4; s32 unk8; f32 unkC; f32 unk10; f32 unk14; f32 unk18; u8 pad1C[0x68]; } Struct8001817C;
 extern s32 func_800A9CAC(void);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern OSMesgQueue D_8007AEF0;
 typedef struct { s32 local_0; u8 pad4[8]; f32 local_C; f32 local_10; u8 pad14[0x70]; } Struct80018444Sub;
 typedef struct { Struct80018444Sub local_0; Struct80018444Sub local_84; } Struct80018444;
 extern Struct80018444 D_8007B4E0[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern u8 D_8007B0C0[];
 extern u8 D_8007AF08[];
 extern u8 D_8007B2EC[];
@@ -331,7 +331,7 @@ s32 func_8001817C(OSMesg param_0)
         local_2 = local_1->unk8;
         if ((&D_8007B2D0[local_0].local_1817C)->unk10 != (&D_8007B2D0[local_0].local_1817C)->unkC)
         {
-          local_3 = func_800F10B4(local_1->unk10, 0.0f, local_1->unkC, local_1->unk14, local_1->unk18);
+          local_3 = ml_map_f(local_1->unk10, 0.0f, local_1->unkC, local_1->unk14, local_1->unk18);
           local_4 = (s32) (((1.0f - local_3) * 8.0f) + 1.f);
           if (local_4 < 2)
           {
@@ -382,7 +382,7 @@ void func_80018444(void)
   f32 local_3;
   Struct80018444 *local_2;
   Struct80018444 *local_4;
-  local_0 = func_800D8FF8();
+  local_0 = time_getDelta();
   local_4 = D_8007B4E0;
  local_2 = ((Struct80018444 *) D_8007B2D0); local_loop: { if (local_2->local_0.local_0 != 0) {
       local_1 = local_2->local_0.local_C;

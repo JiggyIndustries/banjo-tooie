@@ -23,8 +23,8 @@ typedef struct {
     s32 owner;
 } MultiScoreCardRow;
 extern s32 D_808014B0_sumultiscore[];
-extern f32 func_800D8FF8(void);
-extern s32 func_800F1418(s32 param_0, s32 param_1);
+extern f32 time_getDelta(void);
+extern s32 ml_min_i(s32 param_0, s32 param_1);
 typedef struct {
     u8 pad[8];
     s16 f8;
@@ -63,9 +63,9 @@ typedef struct {
     ScorePlayer players[4];
     s32 unk518;
 } MultiScore;
-extern void func_800B8C50(void);
-extern void func_800B8C98();
-extern void func_800B8CBC(s32, s32, s32);
+extern void graphics_resetTextParams(void);
+extern void graphics_setTextFont();
+extern void graphics_setTextColors(s32, s32, s32);
 extern void func_800B7F14(s32);
 extern void func_800B811C(s32);
 typedef struct {
@@ -91,7 +91,7 @@ extern f32 func_800138D0(f32);
 typedef struct {
     u8 pad[0x13C];
 } E13C;
-extern int func_800F1574(f32 *, f32);
+extern int ml_timer_update(f32 *, f32);
 extern f32 func_80013970(f32);
 typedef struct {
     s16 pad_0, sound;
@@ -331,7 +331,7 @@ void sumultiscore_entrypoint_5(u8 *board, s32 player, s32 kind, s32 selection)
     if (kind == 3) {
         dst->icon = D_808014B0_sumultiscore[selection];
         dst->visible = 0;
-        dst->score = _badeathmatch_entrypoint_9(func_800F53D0(player), selection);
+        dst->score = _badeathmatch_entrypoint_9(character_getPlayerState(player), selection);
         dst->finished = 0;
         dst->progress = 1.0f;
     }
@@ -365,7 +365,7 @@ void sumultiscore_entrypoint_6(u8 *board)
                     raw = (u8 *) ((s32) player_row + (slot << 5));
                     card = raw + 0x18;
                     if (*(f32 *) (raw + 0x30) != 0.0f) {
-                        func_800F1574((f32 *) (card + 0x18), func_800D8FF8());
+                        ml_timer_update((f32 *) (card + 0x18), time_getDelta());
                         phase = *(f32 *) (card + 0x18);
                         phase = phase - (f32) (s32) phase;
                         *(u8 *) (card + 5) =
@@ -411,9 +411,9 @@ u8 *card;
         player_row = (u8 *) &((E13C *) board)[player];
         if (*(s32 *) (player_row + 0x160) == 3) {
             selection = *(s32 *) (card + 0x1C);
-            *(s16 *) (card + 8) = _badeathmatch_entrypoint_9(func_800F53D0(player), selection);
+            *(s16 *) (card + 8) = _badeathmatch_entrypoint_9(character_getPlayerState(player), selection);
         }
-        if (func_800F1574((f32 *) (card + 0x14), func_800D8FF8())) {
+        if (ml_timer_update((f32 *) (card + 0x14), time_getDelta())) {
             u8 *dst = player_row + ((s32 *) board)[*(s32 *) (player_row + 0x160) + 1] * 0x20 + 0x40;
             dst[6] = card[6];
             *(s32 *) (player_row + 0x160) = 0;
@@ -430,7 +430,7 @@ int func_80800D24_sumultiscore(s32 board, s32 player, s16 *card)
 {
     s32 score;
     // Matching: "| 0" is needed for the match.
-    score = func_800F5578(player | 0);
+    score = character_getCurrentHealth(player | 0);
     card[4] = score;
 }
 
@@ -442,9 +442,9 @@ void func_80800D64_sumultiscore(s32 board, s32 player, u8 *card)
 {
     s32 selection;
 
-    selection = _badeathmatch_entrypoint_6(func_800F53D0(player));
+    selection = _badeathmatch_entrypoint_6(character_getPlayerState(player));
     ((s16 *) card)[1] = D_808014B0_sumultiscore[selection];
-    ((s16 *) card)[4] = _badeathmatch_entrypoint_9(func_800F53D0(player), selection);
+    ((s16 *) card)[4] = _badeathmatch_entrypoint_9(character_getPlayerState(player), selection);
 }
 
 void func_80800DD0_sumultiscore(s32 board, s32 player, u8 *card)
@@ -452,13 +452,13 @@ void func_80800DD0_sumultiscore(s32 board, s32 player, u8 *card)
     u8 alpha;
 
     if (*(f32 *) ((u8 *) card + 0x14) != 0.0f) {
-        func_800F1574(card + 0x14, func_800D8FF8());
+        ml_timer_update(card + 0x14, time_getDelta());
         if (*(u8 *) ((u8 *) card + 6) == 0) {
             *(u8 *) ((u8 *) card + 6) = 1U;
             *(u8 *) ((u8 *) card + 5) = 0U;
             return;
         }
-        *(u8 *) ((u8 *) card + 5) = func_800F1418(*(u8 *) ((u8 *) card + 5) + 0x20, 0xFF);
+        *(u8 *) ((u8 *) card + 5) = ml_min_i(*(u8 *) ((u8 *) card + 5) + 0x20, 0xFF);
         return;
     }
     if (*(u8 *) ((u8 *) card + 6) != 0) {
@@ -542,9 +542,9 @@ void sumultiscore_entrypoint_12(MultiScore *board, s32 gfx, s32 value)
             }
         }
     }
-    func_800B8C50();
-    func_800B8C98(3);
-    func_800B8CBC(0xFF, 0xFF, 0xFF);
+    graphics_resetTextParams();
+    graphics_setTextFont(3);
+    graphics_setTextColors(0xFF, 0xFF, 0xFF);
     func_800B7F14(gfx);
     for (i = 0; i < board->unk518; i++) {
         player_row = &board->players[i];
@@ -586,15 +586,15 @@ s32 gfx;
 
     if (card[0] == 5) {
         alpha = card[7] && func_8001210C(8) ? card[5] : card[5] >> 1;
-        func_800B8C98(0, alpha);
-        func_800B8C8C(alpha);
+        graphics_setTextFont(0, alpha);
+        graphics_setTextAlpha(alpha);
         func_800B80D0(gfx);
         sprintf(text, "PLAYER %d", player + 1);
         func_800B8E28(gfx, x - 32, y - 12, text);
     }
     alpha = (s32) ((f32) (u32) card[5] * 0.667f);
-    func_800B8C98(3, alpha);
-    func_800B8C8C(alpha);
+    graphics_setTextFont(3, alpha);
+    graphics_setTextAlpha(alpha);
     func_800B80D0(gfx);
     sprintf(text, "%d", *(s16 *) (card + 8));
     func_800B8E28(gfx, x, y, text);

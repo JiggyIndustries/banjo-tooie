@@ -5,8 +5,8 @@
 extern int D_80800400_chklungoforcefield[];
 extern u8 D_80800460_chklungoforcefield[];
 extern u8 D_80800448_chklungoforcefield[];
-extern s32 func_800DC298(f32);
-extern f32 func_800DC178(f32, f32);
+extern s32 rand_percentChance(f32);
+extern f32 rand_fBounded(f32, f32);
 extern u8 func_800E8B74(s32);
 extern void func_800E8DB0(u8, s32);
 extern void func_800E8D28(u8, f32);
@@ -18,12 +18,12 @@ typedef struct {
 } ForceS;
 extern void func_800C8B84(s32);
 extern void func_800E8C08(u8);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_801015D0(void);
 extern void func_800DE448(f32 *, f32 *, f32, s32, void *);
 extern void *func_8010347C(Unk80132ED0 *);
 extern f32 D_8080046C_chklungoforcefield[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern void func_800C8E54(s32, f32, f32);
 
@@ -40,8 +40,8 @@ void func_8080000C_chklungoforcefield(Actor *actor)
     s32 light;
     u8 sprite;
 
-    spin_dir = func_800DC298(0.5f) ? 1.0f : -1.0f;
-    *(f32 *) ((u8 *) actor + 0x20) = func_800DC178(30.0f, 45.0f) * spin_dir;
+    spin_dir = rand_percentChance(0.5f) ? 1.0f : -1.0f;
+    *(f32 *) ((u8 *) actor + 0x20) = rand_fBounded(30.0f, 45.0f) * spin_dir;
     light = func_800C8A98();
     *(s32 *) ((u8 *) actor + 0x18) = light;
     func_800C8CB8(light, actor->position);
@@ -59,7 +59,7 @@ void func_808000F0_chklungoforcefield(Actor *actor)
 {
     f32 radius;
 
-    *(f32 *) ((u8 *) actor + 0x1C) += *(f32 *) ((u8 *) actor + 0x20) * func_800D8FF8();
+    *(f32 *) ((u8 *) actor + 0x1C) += *(f32 *) ((u8 *) actor + 0x20) * time_getDelta();
     _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_8080046C_chklungoforcefield);
     _subaddieaudioloop_entrypoint_1(
         actor,
@@ -108,7 +108,7 @@ void func_80800288_chklungoforcefield(Actor *actor, s32 unused)
 
     alpha = *((u8 *) actor + 0x9B);
     sprite_scale =
-        func_800F10B4((f32) func_800E8C58(*((u8 *) actor + 0x24)), 0.0f, 255.0f, 0.6f, 1.0f);
+        ml_map_f((f32) func_800E8C58(*((u8 *) actor + 0x24)), 0.0f, 255.0f, 0.6f, 1.0f);
     func_800E3A58(unk_0);
     func_80101970(actor);
     unk_0[2] += *(f32 *) &actor->actorData[1];

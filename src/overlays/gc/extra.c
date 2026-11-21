@@ -5,7 +5,7 @@
 // Extra health pieces are stored as a 3-bit field at game flag 0x4EA.
 s32 gcextra_entrypoint_0(void)
 {
-    func_800DA564(0x4EA, 3);
+    flag_getMultipleValue(0x4EA, 3);
 }
 
 // Maximum number of extra health pieces.
@@ -25,8 +25,8 @@ void gcextra_entrypoint_2(s32 amount)
     if (max_pieces < total) {
         total = max_pieces;
     }
-    func_800DA7A8(0x4EA, total, 3);
-    func_800D517C();
+    flag_setMultipleValue(0x4EA, total, 3);
+    transformation_setAllMaxHealth();
 }
 
 // TU-NOTE: the .data of this overlay (formerly asm/data/overlays/gc/extra.data.s) is defined

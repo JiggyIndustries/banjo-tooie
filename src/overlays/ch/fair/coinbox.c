@@ -8,14 +8,14 @@ typedef struct {
     u16 pad76 : 7;
 } CoinBoxState;
 extern s16 func_80800424_chfaircoinbox[];
-extern void func_800DA544(s32);
+extern void flag_setValueTrue(s32);
 extern s32 func_808002E4_chfaircoinbox[];
 typedef struct {
     s32 a;
     s32 b;
 } CoinEnt;
 extern CoinEnt D_80800470_chfaircoinbox[];
-extern s32 func_800DA298(s32);
+extern s32 flag_getValue(s32);
 extern s32 func_8008FB10(f32 *, f32, f32, f32);
 extern u16 D_80800490_chfaircoinbox[];
 extern s16 D_80800494_chfaircoinbox;
@@ -36,7 +36,7 @@ CoinBoxState *param_0;
 
 void func_8080001C_chfaircoinbox(u8 *param_0)
 {
-    func_800DA544(*(s32 *) ((char *) func_808002E4_chfaircoinbox +
+    flag_setValueTrue(*(s32 *) ((char *) func_808002E4_chfaircoinbox +
                             ((u32) ((u16) *(u16 *) (param_0 + 0x76)) >> 7) * 8));
 }
 
@@ -44,8 +44,8 @@ s32 func_80800050_chfaircoinbox(CoinBoxState *param_0)
 {
     s32 local_1 = param_0->f76 - 0x32;
 
-if (func_800DA298(D_80800470_chfaircoinbox[local_1].b)) {
-    func_800DA544(D_80800470_chfaircoinbox[local_1].a);
+if (flag_getValue(D_80800470_chfaircoinbox[local_1].b)) {
+    flag_setValueTrue(D_80800470_chfaircoinbox[local_1].a);
 }
 
 return D_80800470_chfaircoinbox[local_1].a;
@@ -66,10 +66,10 @@ switch (param_0->unk70_10) {
         func_800FC660(0x10);
         switch (param_0->unk74_7 - 0x32) {
             case 0:
-                func_80101180(0x340, 10, 0);
+                event_sendToActorsOfType(0x340, 10, 0);
                 break;
             case 1:
-                func_80101180(0x307, 10, 0);
+                event_sendToActorsOfType(0x307, 10, 0);
         }
 }
 
@@ -82,7 +82,7 @@ int func_80800174_chfaircoinbox(s32 param_0)
 {
     func_8010A63C();
 
-if (func_800DA298(func_80800050_chfaircoinbox(param_0)) != 0) {
+if (flag_getValue(func_80800050_chfaircoinbox(param_0)) != 0) {
     func_808000A4_chfaircoinbox(param_0, 4);
     return;
 }
@@ -96,7 +96,7 @@ void func_808001C8_chfaircoinbox(Actor *param_0)
 
 switch (param_0->unk70_10) {
     case 1:
-        if (func_800DA298(func_80800050_chfaircoinbox(param_0))) {
+        if (flag_getValue(func_80800050_chfaircoinbox(param_0))) {
             func_808000A4_chfaircoinbox(param_0, 3);
             break;
         }
@@ -136,7 +136,7 @@ void func_808002CC_chfaircoinbox(param_0) Actor *param_0;
     dialog_id = func_80800000_chfaircoinbox();
     D_80800490_chfaircoinbox[0] = dialog_id;
 
-if (func_800DA298((u16) dialog_id)) {
+if (flag_getValue((u16) dialog_id)) {
     return;
 }
 
@@ -158,7 +158,7 @@ if (dialog_id != 0) {
 
 s32 chfaircoinbox_entrypoint_0(s32 param_0, s32 param_1)
 {
-    func_800EE7F8(param_1, func_80106790(param_0) + 4);
+    ml_vec3f_copy(param_1, func_80106790(param_0) + 4);
     return 1;
 }
 

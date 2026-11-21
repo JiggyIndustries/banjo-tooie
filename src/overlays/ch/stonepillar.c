@@ -1,11 +1,11 @@
 // Probably the Mayahem Temple stone pillar puzzle: pillars must be hit in order, a wrong order
 // resets it, and completing it starts a cutscene into the Prison Compound.
 #include "common.h"
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 
 extern int D_808013F0_chstonepillar[];
 extern int D_80801438_chstonepillar[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 typedef union {
     s32 value;
     Actor *other;
@@ -24,15 +24,15 @@ typedef struct {
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, s32);
 extern s32 D_80801498_chstonepillar[];
 extern f32 D_808014B8_chstonepillar[];
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 typedef struct {
     u8 pad_0[0x2C];
     s16 index;
 } PillarActivation;
 extern void func_800CE8D8(s32, f32, s32);
-extern s32 func_800DA564(s32, s32);
-extern f32 func_800D8FF8(void);
-extern f32 func_800DC178(f32, f32);
+extern s32 flag_getMultipleValue(s32, s32);
+extern f32 time_getDelta(void);
+extern f32 rand_fBounded(f32, f32);
 typedef struct {
     u8 pad[0x5F];
     u8 f5F;
@@ -102,29 +102,29 @@ void func_80800018_chstonepillar(Actor *actor)
     s32 prev_anim;
     s32 cam_id;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     prev_anim = actor->unk70_10;
     func_80800FE0_chstonepillar(actor);
-    if (*(s16 *) (state + 0x2C) == 4 || func_800D0B68(8, 1)) {
+    if (*(s16 *) (state + 0x2C) == 4 || collectable_isCollected(8, 1)) {
         if (_glcutDll_entrypoint_19(0xB) && prev_anim == 3) {
             func_80800ADC_chstonepillar(actor, 0);
         }
-    } else if (func_800DA298(0x9D7) || func_8080112C_chstonepillar(actor)) {
+    } else if (flag_getValue(0x9D7) || func_8080112C_chstonepillar(actor)) {
         func_80801374_chstonepillar(actor, 2);
         switch (actor->unk70_10) {
             case 1:
-                if (func_800DA298(0x9D7) && *(s16 *) (state + 0x2C) == 0) {
+                if (flag_getValue(0x9D7) && *(s16 *) (state + 0x2C) == 0) {
                     func_80801174_chstonepillar(actor);
                     func_80800B58_chstonepillar(actor);
                     *(f32 *) (state + 0x24) = 0.5f;
-                    func_800DA524(0x9D7);
-                    if (!func_800DA298(0x9D9)) {
+                    flag_setValueFalse(0x9D7);
+                    if (!flag_getValue(0x9D9)) {
                         cam_id = 0x810;
                         if (_glcutDll_entrypoint_19(0xB)) {
                             cam_id = 0x910;
                         }
                         _capod_entrypoint_13(actor->unk0, 0, 0xC, cam_id);
-                        func_800DA544(0x9D9);
+                        flag_setValueTrue(0x9D9);
                     }
                 } else if (func_80800474_chstonepillar(actor)) {
                     func_808011CC_chstonepillar(actor, 2, 1.0f, 1.0f);
@@ -153,16 +153,16 @@ void func_80800224_chstonepillar(u8 *actor)
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     func_80800FE0_chstonepillar(actor);
     func_80801374_chstonepillar(actor, 2);
     if ((((u32) *(u16 *) ((s8 *) actor + 0x72) >> 0xA) == 2) &&
         (func_80800C10_chstonepillar(actor + 4), (func_80801238_chstonepillar(actor) == 0)) &&
-        (func_80101FDC(actor, 1), (func_800D0B68(8, 1) == 0))) {
-        if ((func_800DA298(0x9D8) == 0) && (*(s16 *) ((s8 *) state + 0x2C) == 0)) {
-            func_800DA544(0x9D8);
+        (func_80101FDC(actor, 1), (collectable_isCollected(8, 1) == 0))) {
+        if ((flag_getValue(0x9D8) == 0) && (*(s16 *) ((s8 *) state + 0x2C) == 0)) {
+            flag_setValueTrue(0x9D8);
         }
-        if (func_800DA298(0x9D8) != 0) {
+        if (flag_getValue(0x9D8) != 0) {
             if ((func_8080112C_chstonepillar(actor) != 0) &&
                 (*(s16 *) ((s8 *) state + 0x2C) != 4)) {
                 func_80800E30_chstonepillar(actor);
@@ -179,7 +179,7 @@ s32 func_8080031C_chstonepillar(Actor *actor, s32 msg, s32 msg_data)
 
     switch (msg) {
         case 0x95:
-            state = func_80100094(actor, 0);
+            state = actor_getAdditionalMem(actor, 0);
             func_80800704_chstonepillar(actor);
             if (_glcutDll_entrypoint_19(11) && !*(s16 *) (state + 0x2C)) {
                 func_808006AC_chstonepillar(actor);
@@ -218,7 +218,7 @@ u8 unk_1;
         func_800DF744(next, 0);
         i = next;
     } while (next != 5);
-    func_800DF744(*(u8 *) ((char *) func_80100094(actor, 0) + 0x2E) + 1, 1);
+    func_800DF744(*(u8 *) ((char *) actor_getAdditionalMem(actor, 0) + 0x2E) + 1, 1);
     func_80101808(actor, &func_801015D0);
 }
 
@@ -228,8 +228,8 @@ Actor *actor;
     StonePillarMotion *motion;
     f32 dist;
 
-    motion = func_80100094(actor, 0);
-    if (!func_8080112C_chstonepillar(actor) || !func_800DA298(0x9D5)) {
+    motion = actor_getAdditionalMem(actor, 0);
+    if (!func_8080112C_chstonepillar(actor) || !flag_getValue(0x9D5)) {
         return 0;
     }
     dist = func_800EFB8C(actor->position, motion->position);
@@ -245,7 +245,7 @@ int func_80800520_chstonepillar(Actor *actor)
     Actor *state;
     s32 index;
     func_80800EE0_chstonepillar();
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     index = func_808005B4_chstonepillar(actor, *(s32 *) ((char *) state + 0x28), state) | 0;
     // Matching: empty block steers IDO's register allocation.
     if ((actor && actor) && actor) {
@@ -269,15 +269,15 @@ f32 *out_pos;
     base_y = func_80103EF4(actor);
     for (pillar = _subaddiefind_entrypoint_2(0x12E, &count); pillar != NULL;
          pillar = _subaddiefind_entrypoint_3(0x12E, &count)) {
-        pillar_state = func_80100094(pillar, 0);
+        pillar_state = actor_getAdditionalMem(pillar, 0);
         if (index == *(s16 *) (pillar_state + 0x2C)) {
-            func_800EE7F8(out_pos, (f32 *) (pillar_state + 0x18));
+            ml_vec3f_copy(out_pos, (f32 *) (pillar_state + 0x18));
             out_pos[1] += base_y - index * 200.0f;
             return;
         }
     }
-    pillar_state = func_80100094(actor, 0);
-    func_800EE7F8(out_pos, (f32 *) (pillar_state + 0x18));
+    pillar_state = actor_getAdditionalMem(actor, 0);
+    ml_vec3f_copy(out_pos, (f32 *) (pillar_state + 0x18));
     out_pos[1] += base_y - index * 200.0f;
 }
 
@@ -287,8 +287,8 @@ void func_808006AC_chstonepillar(actor) s32 *actor;
     u16 *entry_u16;
     u8 *entry;
     short cam_param;
-    if (func_800DA298(0x9D5) != 0) {
-        entry = &D_80801480_chstonepillar[func_800DA564(0x9CD, 3) * 2];
+    if (flag_getValue(0x9D5) != 0) {
+        entry = &D_80801480_chstonepillar[flag_getMultipleValue(0x9CD, 3) * 2];
         target = *actor;
         entry_u16 = (u16 *) entry;
         cam_param = *entry_u16;
@@ -301,18 +301,18 @@ void func_80800704_chstonepillar(actor) Actor *actor;
     StonePillarState *state;
     f32 pos[3];
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     state->bounced = 0;
     func_808007C8_chstonepillar(actor);
     func_80101FDC(actor, 1);
-    if (func_800D0B68(8, 1)) {
+    if (collectable_isCollected(8, 1)) {
         state->index = -1;
     } else if (!state->index) {
-        func_808005B4_chstonepillar(actor, func_800DA564(0x9CD, 3), pos);
+        func_808005B4_chstonepillar(actor, flag_getMultipleValue(0x9CD, 3), pos);
         func_800D1254(8, 1, pos);
-        if (func_800DA298(0x9D7)) {
+        if (flag_getValue(0x9D7)) {
             func_80801174_chstonepillar(actor);
-            func_800DA544(0x9D7);
+            flag_setValueTrue(0x9D7);
         }
     }
 }
@@ -324,13 +324,13 @@ void func_808007C8_chstonepillar(actor) Actor *actor;
     Actor *other;
     s32 count;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     other = _subaddiefind_entrypoint_2(actor->unk6C_9, &count);
     while (other) {
         if (other != actor) {
-            other_state = func_80100094(other, 0);
+            other_state = actor_getAdditionalMem(other, 0);
             if (state->index + 1 == other_state->index) {
-                func_800EE7F8((f32 *) ((u8 *) state + 0xC), other_state);
+                ml_vec3f_copy((f32 *) ((u8 *) state + 0xC), other_state);
             }
         }
         other = _subaddiefind_entrypoint_3(actor->unk6C_9, &count);
@@ -344,8 +344,8 @@ Actor *actor;
     f32 dt;
     f32 item_pos[3];
     u8 *state;
-    dt = func_800D8FF8();
-    state = func_80100094(actor, 0);
+    dt = time_getDelta();
+    state = actor_getAdditionalMem(actor, 0);
     func_800D1218(8, 1, item_pos);
     _fxsparkle_entrypoint_1(item_pos, 0x12);
     if (!state[0x2F]) {
@@ -364,11 +364,11 @@ Actor *actor;
         if (prev_vy >= 0.0f && *(f32 *) (state + 0x38) < 0.0f) {
             *(f32 *) (state + 0x30) = func_800F1DF4(item_pos, (f32 *) (state + 0xC));
         }
-        func_800EF1B8(item_pos, *(f32 *) (state + 0x30), *(f32 *) (state + 0x34) * dt);
+        ml_translateAngleDist(item_pos, *(f32 *) (state + 0x30), *(f32 *) (state + 0x34) * dt);
     } else {
         *(f32 *) (state + 0x38) -= 1200.0f * dt;
         item_pos[1] += *(f32 *) (state + 0x38) * dt;
-        func_800EF1B8(item_pos, *(f32 *) (state + 0x30), *(f32 *) (state + 0x34) * dt);
+        ml_translateAngleDist(item_pos, *(f32 *) (state + 0x30), *(f32 *) (state + 0x34) * dt);
         if (*(f32 *) (state + 0x38) < 0.0f && item_pos[1] < *(f32 *) (state + 0x10)) {
             item_pos[1] = *(f32 *) (state + 0x10);
             *(f32 *) (state + 0x38) *= -0.6f;
@@ -388,11 +388,11 @@ s32 advance;
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
-    func_800DA524(0x9D5);
+    state = actor_getAdditionalMem(actor, 0);
+    flag_setValueFalse(0x9D5);
 
 if (advance != 0) {
-    func_800DA7A8(0x9CD, *(s16 *) ((s8 *) state + 0x2C) + 1, 3);
+    flag_setMultipleValue(0x9CD, *(s16 *) ((s8 *) state + 0x2C) + 1, 3);
 }
 
 func_80101FDC(actor, 1);
@@ -409,7 +409,7 @@ Actor *actor;
     f32 pos[3];
     void *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     func_800D1218(8, 1, pos);
     func_800BBCB8(pos, pos, 1.0f, 0xE, _fxgenlist_entrypoint_0());
     pos[1] += 40.0f;
@@ -432,30 +432,30 @@ void func_80800C44_chstonepillar(actor) Actor *actor;
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
-    actor->rotation[1] = func_800136E4((3 - *(s16 *) (state + 0x2C)) * 72.0f);
+    state = actor_getAdditionalMem(actor, 0);
+    actor->rotation[1] = ml_normalizeAngle_f((3 - *(s16 *) (state + 0x2C)) * 72.0f);
 
-if (func_800D0B68(8, 1)) {
+if (collectable_isCollected(8, 1)) {
     *(s16 *) (state + 0x2C) = -1;
 }
 
-func_800EE7F8(actor->position, actor->actorData);
+ml_vec3f_copy(actor->position, actor->actorData);
 }
 
 void func_80800CC8_chstonepillar(actor, unk_1) Actor *actor;
 s32 unk_1;
 {
     PillarActivation *state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
 
 if (actor->unk70_10 != 2) {
-    if (!state->index && !func_800DA298(0x9D6) && !func_800D0B68(8, 1)) {
+    if (!state->index && !flag_getValue(0x9D6) && !collectable_isCollected(8, 1)) {
         func_800CE8D8(0, 45.0f, 45);
         func_800CE88C(0, 1);
-        func_800DA544(0x9D6);
+        flag_setValueTrue(0x9D6);
     }
     if (func_80800DD8_chstonepillar(actor))
-        func_800F7F98(func_800F54E4(), 1);
+        func_800F7F98(character_getActiveIndex(), 1);
     func_800C3F48(0x7FF57C16);
     func_808011CC_chstonepillar(actor, 2, 1.0f, 1.0f);
 }
@@ -465,8 +465,8 @@ if (actor->unk70_10 != 2) {
 int func_80800DA4_chstonepillar(actor)
 s32 actor;
 {
-    if (!func_800DA298(0x9D8)) {
-        func_800DA544(0x9D8);
+    if (!flag_getValue(0x9D8)) {
+        flag_setValueTrue(0x9D8);
     }
 
 }
@@ -474,28 +474,28 @@ s32 actor;
 int func_80800DD8_chstonepillar(actor)
 s32 actor;
 {
-    u8 *state = func_80100094(actor, 0);
-    return func_800DA564(0x9CD, 3) == *(s16 *) (state + 0x2C) &&
-           func_800DA298(*(s16 *) (state + 0x2C) + 0x65C) == 0;
+    u8 *state = actor_getAdditionalMem(actor, 0);
+    return flag_getMultipleValue(0x9CD, 3) == *(s16 *) (state + 0x2C) &&
+           flag_getValue(*(s16 *) (state + 0x2C) + 0x65C) == 0;
 }
 
 void func_80800E30_chstonepillar(actor) s32 actor;
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
 
 if (func_80800DD8_chstonepillar(actor) == 0) {
-    func_800DA524(0x9D5);
-    func_800DA7A8(0x9CD, *(s16 *) ((char *) state + 0x2C) + 1, 3);
+    flag_setValueFalse(0x9D5);
+    flag_setMultipleValue(0x9CD, *(s16 *) ((char *) state + 0x2C) + 1, 3);
     return;
 }
 
-func_800F7F98(func_800F54E4(), 0);
+func_800F7F98(character_getActiveIndex(), 0);
 
-if (func_800F6CC8(func_800F54E4()) == 0) {
-    func_800DA544(0x9D5);
-    func_800DA544(*(s16 *) ((char *) state + 0x2C) + 0x65C);
+if (func_800F6CC8(character_getActiveIndex()) == 0) {
+    flag_setValueTrue(0x9D5);
+    flag_setValueTrue(*(s16 *) ((char *) state + 0x2C) + 0x65C);
     _glcutDll_entrypoint_6(0xB9, 0xB);
 }
 
@@ -505,7 +505,7 @@ void func_80800EE0_chstonepillar(actor) Actor *actor;
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     *(s16 *) (state + 0x2C) = (s32) actor->rotation[1] - 1;
     *(f32 *) (state + 0x24) = 0.0f;
     state[0x2F] = 0;
@@ -513,14 +513,14 @@ void func_80800EE0_chstonepillar(actor) Actor *actor;
     state[0x2E] = (s32) actor->rotation[1] - 1;
 
 if ((*(u32 *) ((u8 *) actor->unk0 + 0x24) >> 22) == 0x19F) {
-    actor->rotation[1] = func_800136E4(actor->rotation[1] - *(s16 *) (state + 0x2C) * 18.0f);
+    actor->rotation[1] = ml_normalizeAngle_f(actor->rotation[1] - *(s16 *) (state + 0x2C) * 18.0f);
 } else {
 
 actor->rotation[1] = 0.0f;
 }
-func_800EE7F8((f32 *) actor->actorData, actor->position);
-func_800EE7F8((f32 *) (state + 0x18), actor->position);
-if (func_800D0B68(8, 1)) {
+ml_vec3f_copy((f32 *) actor->actorData, actor->position);
+ml_vec3f_copy((f32 *) (state + 0x18), actor->position);
+if (collectable_isCollected(8, 1)) {
     *(s16 *) (state + 0x2C) = -1;
 
 }
@@ -528,23 +528,23 @@ if (func_800D0B68(8, 1)) {
 
 void func_80800FE0_chstonepillar(actor) u8 **actor;
 {
-    if ((func_800DA298(0x9D6) != 0) && (func_800DA298(0x9D7) == 0) &&
+    if ((flag_getValue(0x9D6) != 0) && (flag_getValue(0x9D7) == 0) &&
         (func_8080112C_chstonepillar(actor) != 0) &&
-        ((func_800CEAD0(0) != 0) || (func_800D0B68(8, 1) != 0))) {
+        ((func_800CEAD0(0) != 0) || (collectable_isCollected(8, 1) != 0))) {
         if (func_800CEAA8(0) != 0) {
             func_800CE88C(0, 0);
         }
 
-func_800DA544(0x9D7);
+flag_setValueTrue(0x9D7);
 
-if (func_800DA298(0x9D9) != 0) {
+if (flag_getValue(0x9D9) != 0) {
     func_80801174_chstonepillar(actor);
     if (((u32) *(u32 *) ((s8 *) *actor + 0x24) >> 0x16) != 0x19F) {
-        func_800DA524(0x9D7);
+        flag_setValueFalse(0x9D7);
     }
 }
 
-if (func_800D0B68(8, 1) == 0) {
+if (collectable_isCollected(8, 1) == 0) {
     func_808010CC_chstonepillar(actor);
     func_800FC660(0x17);
 }
@@ -555,9 +555,9 @@ if (func_800D0B68(8, 1) == 0) {
 int func_808010CC_chstonepillar(actor)
 Actor *actor;
 {
-    if (!func_800DA298(0x9D9)) {
-        if (func_800EA05C() != 0xB9) {
-            if (func_800F6CC8(func_800F54E4()) == 0) {
+    if (!flag_getValue(0x9D9)) {
+        if (map_getCurrent() != 0xB9) {
+            if (func_800F6CC8(character_getActiveIndex()) == 0) {
                 _glcutDll_entrypoint_6(0xB9, 0xB);
             }
         }
@@ -569,8 +569,8 @@ int func_8080112C_chstonepillar(actor)
 s32 actor;
 {
     Actor *state;
-    state = func_80100094(actor, 0);
-    if (func_800DA564(0x9CD, 3) == (*(s16 *) ((char *) (state) + 0x2C))) {
+    state = actor_getAdditionalMem(actor, 0);
+    if (flag_getMultipleValue(0x9CD, 3) == (*(s16 *) ((char *) (state) + 0x2C))) {
         return 1;
     }
     return 0;
@@ -579,10 +579,10 @@ s32 actor;
 s32 func_80801174_chstonepillar(actor)
 s32 actor;
 {
-    func_800DA7A8(0x9CD, 0, 3);
-    func_800DA7A8(0x9CD, 0, 3);
-    func_800DA524(0x9D6);
-    func_800DA524(0x9D5);
+    flag_setMultipleValue(0x9CD, 0, 3);
+    flag_setMultipleValue(0x9CD, 0, 3);
+    flag_setValueFalse(0x9D6);
+    flag_setValueFalse(0x9D5);
     func_80101FDC(actor, 1);
 }
 
@@ -590,7 +590,7 @@ void func_808011CC_chstonepillar(Actor *actor, s32 new_state, f32 shake, f32 rum
 {
     if (new_state != actor->unk70_10) {
         func_80101FDC(actor, new_state);
-        *(f32 *) ((u8 *) func_80100094(actor, 0) + 0x24) = shake;
+        *(f32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x24) = shake;
         actor->unk58 = 0.3f;
         func_80018820(0, 3.0f, rumble);
     }
@@ -602,21 +602,21 @@ Actor *actor;
     f32 shake_pos[3];
     u8 *state;
 
-    state = func_80100094(actor, 0);
-    if (func_800D9078(&actor->unk58) && actor->unk0->unk24 >> 22 != 0x19F &&
-        !func_800D0B68(8, 1) && *(s16 *) (state + 0x2C) != 4 &&
+    state = actor_getAdditionalMem(actor, 0);
+    if (timer_reachedZero(&actor->unk58) && actor->unk0->unk24 >> 22 != 0x19F &&
+        !collectable_isCollected(8, 1) && *(s16 *) (state + 0x2C) != 4 &&
         func_8080112C_chstonepillar(actor)) {
         func_800FC660(0xE);
     }
     if (*(f32 *) (state + 0x24) > 0.0f) {
-        *(f32 *) (state + 0x24) -= func_800D8FF8();
-        func_800EE7F8(shake_pos, actor->actorData);
-        shake_pos[0] += func_800DC178(-7.5f, 7.5f);
-        shake_pos[2] += func_800DC178(-7.5f, 7.5f);
-        func_800EE7F8(actor->position, shake_pos);
+        *(f32 *) (state + 0x24) -= time_getDelta();
+        ml_vec3f_copy(shake_pos, actor->actorData);
+        shake_pos[0] += rand_fBounded(-7.5f, 7.5f);
+        shake_pos[2] += rand_fBounded(-7.5f, 7.5f);
+        ml_vec3f_copy(actor->position, shake_pos);
         return 1;
     }
-    func_800EE7F8(actor->position, actor->actorData);
+    ml_vec3f_copy(actor->position, actor->actorData);
     return 0;
 }
 

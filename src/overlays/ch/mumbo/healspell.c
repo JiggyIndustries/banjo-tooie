@@ -8,7 +8,7 @@ typedef struct {
 extern HealingParticleColor D_808008DC_chmumbohealspell;
 extern HealingParticleColor D_808008E8_chmumbohealspell;
 extern HealingParticleColor D_808008F4_chmumbohealspell;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void _sumumbofx_entrypoint_6(void *, f32, f32, s32, s32, HealingParticleColor *,
                                     HealingParticleColor *, HealingParticleColor *);
 extern int D_80800900_chmumbohealspell[];
@@ -29,9 +29,9 @@ void func_80800450_chmumbohealspell();
 
 void func_80800000_chmumbohealspell(Actor *actor)
 {
-    if (func_800DA298(0x15E) && func_800EA05C() == 0x155) {
+    if (flag_getValue(0x15E) && map_getCurrent() == 0x155) {
         func_800FFA88(actor->unk0);
-    } else if (!func_800DA298(0x189)) {
+    } else if (!flag_getValue(0x189)) {
         func_800FFA88(actor->unk0);
     }
     func_80103110(actor, 0);
@@ -50,36 +50,36 @@ void func_80800074_chmumbohealspell(Actor *actor)
         case 1:
             break;
         case 2:
-            if (func_800DA298(0x9DE)) {
+            if (flag_getValue(0x9DE)) {
                 func_80800450_chmumbohealspell(actor, 3);
             }
             break;
         case 3:
             func_80800740_chmumbohealspell(actor);
-            _sumumbofx_entrypoint_14(func_80100094(actor, 0));
-            if (_sumumbofx_entrypoint_21(func_80100094(actor, 0)) <= 0.0f) {
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 0));
+            if (_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 0)) <= 0.0f) {
                 func_80800450_chmumbohealspell(actor, 4);
             }
             break;
         case 4:
             func_80800740_chmumbohealspell(actor);
-            _sumumbofx_entrypoint_14(func_80100094(actor, 0));
-            _sumumbofx_entrypoint_5(func_80100094(actor, 0), 4.0f);
-            if (_sumumbofx_entrypoint_21(func_80100094(actor, 0)) <= 0.0f) {
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 0));
+            _sumumbofx_entrypoint_5(actor_getAdditionalMem(actor, 0), 4.0f);
+            if (_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 0)) <= 0.0f) {
                 func_80800450_chmumbohealspell(actor, 5);
             }
             break;
         case 5:
             func_80800740_chmumbohealspell(actor);
-            _sumumbofx_entrypoint_14(func_80100094(actor, 0));
-            if (_sumumbofx_entrypoint_21(func_80100094(actor, 0)) <= 0.0f) {
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 0));
+            if (_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 0)) <= 0.0f) {
                 func_80800450_chmumbohealspell(actor, 6);
             }
             break;
         case 6:
             func_80800740_chmumbohealspell(actor);
-            _sumumbofx_entrypoint_14(func_80100094(actor, 0));
-            if (_sumumbofx_entrypoint_21(func_80100094(actor, 0)) <= 0.0f) {
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 0));
+            if (_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 0)) <= 0.0f) {
                 func_80800450_chmumbohealspell(actor, 8);
             }
             break;
@@ -89,22 +89,22 @@ void func_80800074_chmumbohealspell(Actor *actor)
         case 9:
             dino = _subaddiefind_entrypoint_2(0x52D, 0);
             if (dino) {
-                fx = func_80100094(actor, 0);
+                fx = actor_getAdditionalMem(actor, 0);
                 _sumumbofx_entrypoint_7(fx, func_80103EAC(dino), 0, 60, dino->position,
                                         NULL, 0);
             }
-            _sumumbofx_entrypoint_14(func_80100094(actor, 0));
-            if (_sumumbofx_entrypoint_21(func_80100094(actor, 0)) <= 0.0f) {
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 0));
+            if (_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 0)) <= 0.0f) {
                 func_80800450_chmumbohealspell(actor, 10);
             }
             break;
         case 10:
             dino_2 = _subaddiefind_entrypoint_2(0x52D, 0);
-            fx = func_80100094(actor, 0);
+            fx = actor_getAdditionalMem(actor, 0);
             _sumumbofx_entrypoint_7(fx, func_80103EAC(dino_2), 0, 60, dino_2->position, NULL,
                                     0);
-            _sumumbofx_entrypoint_14(func_80100094(actor, 0));
-            if (_sumumbofx_entrypoint_21(func_80100094(actor, 0)) <= 0.0f) {
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 0));
+            if (_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 0)) <= 0.0f) {
                 func_80800450_chmumbohealspell(actor, 11);
             }
         case 11:
@@ -155,22 +155,22 @@ s32 state;
             color[1] = 0;
             color[2] = 0;
             _sumumbofx_entrypoint_0(actor, 0, 0x3C, (s16) _chmumbopad_entrypoint_0(0x10));
-            _sumumbofx_entrypoint_2(func_80100094(actor, 0));
-            _sumumbofx_entrypoint_25(func_80100094(actor, 0), 0x7D, color);
-            _sumumbofx_entrypoint_24(func_80100094(actor, 0), 0.65f);
-            _sumumbofx_entrypoint_15(func_80100094(actor, 0), 3.0f);
+            _sumumbofx_entrypoint_2(actor_getAdditionalMem(actor, 0));
+            _sumumbofx_entrypoint_25(actor_getAdditionalMem(actor, 0), 0x7D, color);
+            _sumumbofx_entrypoint_24(actor_getAdditionalMem(actor, 0), 0.65f);
+            _sumumbofx_entrypoint_15(actor_getAdditionalMem(actor, 0), 3.0f);
             _capod_entrypoint_13(actor->unk0, actor->unk0, 0x10, 0x800);
             func_8010A800(actor, 2);
             break;
         case 4:
-            _sumumbofx_entrypoint_18(func_80100094(actor, 0), 4.0f);
+            _sumumbofx_entrypoint_18(actor_getAdditionalMem(actor, 0), 4.0f);
             _chglowbo_entrypoint_6();
             break;
         case 5:
-            _sumumbofx_entrypoint_17(func_80100094(actor, 0), 3.0f);
+            _sumumbofx_entrypoint_17(actor_getAdditionalMem(actor, 0), 3.0f);
             break;
         case 6:
-            _sumumbofx_entrypoint_16(func_80100094(actor, 0), 3.0f);
+            _sumumbofx_entrypoint_16(actor_getAdditionalMem(actor, 0), 3.0f);
             break;
         case 7:
             _glcutDll_entrypoint_6(0x121, 0x71);
@@ -181,24 +181,24 @@ s32 state;
         case 9:
             func_80103110(actor, 1);
             _sumumbofx_entrypoint_0(actor, 0, 0x3C, (s16) _chmumbopad_entrypoint_0(0x10));
-            _sumumbofx_entrypoint_2(func_80100094(actor, 0));
-            _sumumbofx_entrypoint_25(func_80100094(actor, 0), 0x7D, D_808008D0_chmumbohealspell);
-            _sumumbofx_entrypoint_24(func_80100094(actor, 0), 0.65f);
-            _sumumbofx_entrypoint_17(func_80100094(actor, 0), 3.0f);
-            _sumumbofx_entrypoint_3(func_80100094(actor, 0), 375.0f);
-            _sumumbofx_entrypoint_4(func_80100094(actor, 0));
+            _sumumbofx_entrypoint_2(actor_getAdditionalMem(actor, 0));
+            _sumumbofx_entrypoint_25(actor_getAdditionalMem(actor, 0), 0x7D, D_808008D0_chmumbohealspell);
+            _sumumbofx_entrypoint_24(actor_getAdditionalMem(actor, 0), 0.65f);
+            _sumumbofx_entrypoint_17(actor_getAdditionalMem(actor, 0), 3.0f);
+            _sumumbofx_entrypoint_3(actor_getAdditionalMem(actor, 0), 375.0f);
+            _sumumbofx_entrypoint_4(actor_getAdditionalMem(actor, 0));
             _capod_entrypoint_13(actor->unk0, actor->unk0, 0, 0x2900);
             break;
         case 10:
-            _sumumbofx_entrypoint_16(func_80100094(actor, 0), 3.0f);
-            func_80101180(0x52D, 0x33, 0);
+            _sumumbofx_entrypoint_16(actor_getAdditionalMem(actor, 0), 3.0f);
+            event_sendToActorsOfType(0x52D, 0x33, 0);
             break;
         case 11:
             // Cast done: clear 0x9DE, set 0x9DF and 0x15E.
             _sumumbofx_entrypoint_1(actor, 0);
-            func_800DA524(0x9DE);
-            func_800DA544(0x9DF);
-            func_800DA544(0x15E);
+            flag_setValueFalse(0x9DE);
+            flag_setValueTrue(0x9DF);
+            flag_setValueTrue(0x15E);
     }
     func_80102424(actor, state);
 }
@@ -209,15 +209,15 @@ void func_80800740_chmumbohealspell(Actor *actor)
     HealingParticleColor color_b = D_808008E8_chmumbohealspell;
     HealingParticleColor color_c = D_808008F4_chmumbohealspell;
 
-    _sumumbofx_entrypoint_6(func_80100094(actor, 0), 1400.0f, 500.0f, 0, 60, &color_b, &color_c,
+    _sumumbofx_entrypoint_6(actor_getAdditionalMem(actor, 0), 1400.0f, 500.0f, 0, 60, &color_b, &color_c,
                             &color_a);
 }
 
 s32 func_80800800_chmumbohealspell(Actor *this, f32 vec[3])
 {
-    if (func_80100094(this, 0) != 0) {
-        _sumumbofx_entrypoint_9(func_80100094(this, 0), vec);
-        _sumumbofx_entrypoint_8(func_80100094(this, 0), vec);
+    if (actor_getAdditionalMem(this, 0) != 0) {
+        _sumumbofx_entrypoint_9(actor_getAdditionalMem(this, 0), vec);
+        _sumumbofx_entrypoint_8(actor_getAdditionalMem(this, 0), vec);
     }
 }
 

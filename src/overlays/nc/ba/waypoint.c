@@ -31,10 +31,10 @@ typedef struct {
     u8 pad_0[0x5C];
     CameraWaypointList62 *list;
 } CameraWaypointOwner62;
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void aligned4_memcpy(void *, void *, s32);
-extern f32 func_800EEAA4(f32 *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 
 s32 ncbawaypoint_entrypoint_0()
 {
@@ -57,8 +57,8 @@ s32 ncbawaypoint_entrypoint_2(CameraWaypointOwner61 *owner, f32 *point, f32 *nor
         return 0;
     }
     entry = &owner->list->entries[owner->list->count];
-    func_800EE7F8(entry->point, point);
-    func_800EE7F8(entry->normal, normal);
+    ml_vec3f_copy(entry->point, point);
+    ml_vec3f_copy(entry->normal, normal);
     entry->offset = offset;
     owner->list->count++;
     return 1;
@@ -80,7 +80,7 @@ f32 ncbawaypoint_entrypoint_3(CameraWaypointOwner62 *owner, f32 *pos, f32 *targe
     if (owner->list->count != 0) {
         end = &owner->list->entries[owner->list->count];
         for (p = owner->list->entries; p < end; p++) {
-            p->key = func_800EEAD4(p->point, pos);
+            p->key = ml_vec3f_distance(p->point, pos);
         }
         // Insertion sort by key.
         for (p = owner->list->entries + 1; p < end; p++) {
@@ -93,13 +93,13 @@ f32 ncbawaypoint_entrypoint_3(CameraWaypointOwner62 *owner, f32 *pos, f32 *targe
             aligned4_memcpy(q + 1, &tmp, sizeof(CameraWaypoint62));
         }
         for (p = owner->list->entries; p < end; p++) {
-            d1 = func_800EEAA4(target, p->normal) - p->offset;
-            d2 = func_800EEAA4(pos, p->normal) - p->offset;
+            d1 = ml_vec3f_dot_product(target, p->normal) - p->offset;
+            d2 = ml_vec3f_dot_product(pos, p->normal) - p->offset;
             if ((d2 <= 0.0f && d1 <= 0.0f) || (0.0f <= d2 && 0.0f <= d1)) {
                 continue;
             }
-            sum += func_800EEAD4(pos, p->point);
-            func_800EE7F8(pos, p->point);
+            sum += ml_vec3f_distance(pos, p->point);
+            ml_vec3f_copy(pos, p->point);
         }
     }
     return sum;

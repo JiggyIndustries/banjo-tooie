@@ -11,7 +11,7 @@ typedef struct {
     u8 pad0[0x7C];
     P_95588 *fall;
 } S_95588;
-extern void func_8009C128(PlayerState *param_0, s32 param_1);
+extern void player_getCoords(PlayerState *param_0, s32 param_1);
 
 s32 func_80095380(void)
 {
@@ -51,7 +51,7 @@ s32 func_800953E0(s32 player, s32 *out_type, s32 fall_height)
     if (fall_height < 0) {
         return 0;
     }
-    transform = func_800A3274(player);
+    transform = player_getTransformation(player);
     switch (transform) {
         case 10:
             if (func_8009E71C(player, 0x13) != 0) {
@@ -72,7 +72,7 @@ void func_80095490(Actor *player)
     char *fall_bytes;
     f32 pos_y;
     f32 pos_x;
-    func_8009C128(player, &pos_x);
+    player_getCoords(player, &pos_x);
     {
         u8 *fall_state = *(u8 **) ((char *) player + 0x7C);
         fall_bytes = (char *) fall_state;
@@ -81,10 +81,10 @@ void func_80095490(Actor *player)
     }
 }
 
-// Returns the fall damage; the type is zeroed when func_800D3E40(3) is set.
+// Returns the fall damage; the type is zeroed when cheat_isActive(3) is set.
 s32 func_800954E8(u8 *player, s32 *out_type)
 {
-    if (func_800D3E40(0x3) != 0) {
+    if (cheat_isActive(0x3) != 0) {
         *out_type = 0;
     } else {
         *out_type = *(*(s32 **) (player + 0x7C) + 4);
@@ -99,7 +99,7 @@ f32 func_80095534(void *player)
         s32 unk_0;
         f32 y;
     } pos;
-    func_8009C128(player, &pos);
+    player_getCoords(player, &pos);
     fall_height = (s32) (*(f32 *) (*(s32 *) ((char *) player + 0x7C) + 4) - pos.y);
     return (f32) fall_height;
 }
@@ -131,7 +131,7 @@ void func_80095588(S_95588 *player, s32 value)
 
 void func_800955CC(Actor *player)
 {
-    func_8009C128(player, *(u32 **) ((u8 *) player + 0x7c));
+    player_getCoords(player, *(u32 **) ((u8 *) player + 0x7c));
     *(*(u8 **) ((u8 *) player + 0x7c) + 0xc) = 0;
     func_80095588(player, 1);
     *(*(u32 **) ((u8 *) player + 0x7c) + 4) = 0;
@@ -157,7 +157,7 @@ void func_8009561C(s32 player)
 
 void func_800956B8(player) PlayerState *player;
 {
-    func_8009C128(player, *(s32 *) ((char *) player + 0x7c));
+    player_getCoords(player, *(s32 *) ((char *) player + 0x7c));
 }
 
 // TU-NOTE: the .data of this file (formerly asm/data/core2/1E6EC70.data.s) is defined here in C;

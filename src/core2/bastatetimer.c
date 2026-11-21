@@ -86,7 +86,7 @@ void bastatetimerlist_init(0)
         f32 delta;
 
         controllable = !func_800F424C(self);
-        delta = func_800D8FF8();
+        delta = time_getDelta();
         for (i = 0; i < BA_STATE_TIMER_COUNT; i++) {
             self->state_timer->timer[i].prev = self->state_timer->timer[i].now;
             if (0.0f != self->state_timer->timer[i].now &&

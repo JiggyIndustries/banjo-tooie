@@ -52,7 +52,7 @@ void func_80800014_chcheatomenu(void *actor)
             return;
 
         case 4:
-            _gcnewoption_entrypoint_0(func_80100094(actor, 0));
+            _gcnewoption_entrypoint_0(actor_getAdditionalMem(actor, 0));
             return;
 
         case 5:
@@ -83,7 +83,7 @@ s32 func_808000D4_chcheatomenu(Actor *actor, s32 msg, s32 msg_data)
 s32 func_80800150_chcheatomenu(s32 param_0, s32 param_1)
 {
     if ((u32) ((u16 *) param_0)[0x39] >> 0xA == 4) {
-        _gcnewoption_entrypoint_1(func_80100094(param_0, 0), param_1);
+        _gcnewoption_entrypoint_1(actor_getAdditionalMem(param_0, 0), param_1);
     }
 }
 
@@ -135,7 +135,7 @@ void *menu;
     s32 visible_rows;
     s32 i;
 
-    visible_rows = func_800F1418(5, func_80800800_chcheatomenu());
+    visible_rows = ml_min_i(5, func_80800800_chcheatomenu());
     _gcnewoption_entrypoint_14(menu, 0, 1, 3, 4.0f);
     _gcnewoption_entrypoint_40(menu, 0x41, 0x22, 0x20, 0.8f, 1.0f);
     _gcnewoption_entrypoint_32(menu, 0x37);
@@ -157,7 +157,7 @@ s32 menu;
         text_id = (text_id << 16) >> 16;
         _gcnewoption_entrypoint_31(menu, row, text_id);
         if (func_800D3E14(cheat_id) != 0) {
-            if (func_800D3E40(cheat_id) != 0) {
+            if (cheat_isActive(cheat_id) != 0) {
                 _gcnewoption_entrypoint_21(menu, row);
             } else {
                 _gcnewoption_entrypoint_22(menu, row);
@@ -204,14 +204,14 @@ void func_8080058C_chcheatomenu(actor) s32 *actor;
 {
     s32 dialog_done;
 
-if (func_80090178(0xFFFEFFFF) != 0) {
-    if (func_800DA298(0xD3) == 0) {
+if (activePlayer_includedInTransformMask(0xFFFEFFFF) != 0) {
+    if (flag_getValue(0xD3) == 0) {
         dialog_done = _subaddiedialog_entrypoint_2(actor + 1, 0xC8, 0x32, 0);
     } else {
         dialog_done = _subaddiedialog_entrypoint_5(actor + 1, 0xC8, 0x32, 0);
     }
     if (dialog_done != 0) {
-        func_800DA544(0xD3);
+        flag_setValueTrue(0xD3);
         if (func_80800800_chcheatomenu() == 0) {
             _subaddiedialog_entrypoint_11(*actor, 0x1149, 0xF, actor + 1, 0x37);
             func_80101FDC(actor, 2);
@@ -234,8 +234,8 @@ s32 actor;
     cheat_count = func_80800800_chcheatomenu();
     _gcnewoption_entrypoint_4(actor, 0, &_gcnewoption_entrypoint_15, &_gcnewoption_entrypoint_35,
                               0x1848);
-    menu = func_80100094(actor, 0);
-    _gcnewoption_entrypoint_8(menu, func_800F1418(5, cheat_count));
+    menu = actor_getAdditionalMem(actor, 0);
+    _gcnewoption_entrypoint_8(menu, ml_min_i(5, cheat_count));
     _gcnewoption_entrypoint_9(menu, cheat_count);
     _gcnewoption_entrypoint_10(menu, 1);
     func_80800364_chcheatomenu(actor, menu);

@@ -2,11 +2,11 @@
 // and fades out when told to stop.
 #include "common.h"
 
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800DE448(f32 *, f32 *, f32, s32, s32);
 extern void func_800F5A2C(Unk80132ED0 *, s32, f32 *);
-extern s32 func_800D9078();
+extern s32 timer_reachedZero();
 extern Actor *func_80108474(s32, f32 *, s32);
 extern s32 D_80800410_chwandglow[];
 
@@ -22,13 +22,13 @@ void func_80800000_chwandglow(Actor *actor, s32 param_1)
     f32 rotation[3];
     f32 tip_pos[3];
 
-    func_800F5A00(actor->unk6C_0, player_pos);
+    character_getCoords(actor->unk6C_0, player_pos);
     func_800F5A2C((Unk80132ED0 *) actor->unk6C_0, 6, tip_pos);
-    if (!func_800EECE0(player_pos, tip_pos)) {
-        func_800EE7F8(actor->position, tip_pos);
+    if (!ml_vec3f_is_equal(player_pos, tip_pos)) {
+        ml_vec3f_copy(actor->position, tip_pos);
     }
-    func_800EFA4C(rotation, 0.0f, 0.0f, 0.0f);
-    func_800DF410((s32) func_800F10B4(*(f32 *) ((u8 *) actor + 0x2C), 0.0f, 1.0f, 0.0f, 255.0f));
+    ml_vec3f_assign_value(rotation, 0.0f, 0.0f, 0.0f);
+    func_800DF410((s32) ml_map_f(*(f32 *) ((u8 *) actor + 0x2C), 0.0f, 1.0f, 0.0f, 255.0f));
     func_800DF830(2);
     func_800DE448(actor->position, rotation, actor->scale, 0, func_801039E4(actor->unk0));
 }
@@ -64,7 +64,7 @@ s32 state_id;
         case 4:
             actor->scale = 1.0f;
             ((f32 *) actor->actorData)[4] =
-                func_800F10B4(((f32 *) actor->actorData)[5], 0.0f, 1.0f, 0.0f, 0.3f);
+                ml_map_f(((f32 *) actor->actorData)[5], 0.0f, 1.0f, 0.0f, 0.3f);
             if (((f32 *) actor->actorData)[4] == 0.0f)
                 ((f32 *) actor->actorData)[4] += 0.01f;
             break;
@@ -80,8 +80,8 @@ void func_80800218_chwandglow(Actor *actor)
     switch (actor->unk70_10) {
         case 2:
             *(f32 *) ((u8 *) actor + 0x2C) =
-                func_800F10B4(*(f32 *) ((u8 *) actor + 0x28), 0.0f, 0.4f, 1, 0.0f);
-            if (func_800D9078((f32 *) ((u8 *) actor + 0x28)))
+                ml_map_f(*(f32 *) ((u8 *) actor + 0x28), 0.0f, 0.4f, 1, 0.0f);
+            if (timer_reachedZero((f32 *) ((u8 *) actor + 0x28)))
                 func_8080011C_chwandglow(actor, 3);
             break;
         case 3:
@@ -92,8 +92,8 @@ void func_80800218_chwandglow(Actor *actor)
             break;
         case 4:
             *(f32 *) ((u8 *) actor + 0x2C) =
-                func_800F10B4(*(f32 *) ((u8 *) actor + 0x28), 0.0f, 0.3f, 0.0f, 1);
-            if (func_800D9078((f32 *) ((u8 *) actor + 0x28)))
+                ml_map_f(*(f32 *) ((u8 *) actor + 0x28), 0.0f, 0.3f, 0.0f, 1);
+            if (timer_reachedZero((f32 *) ((u8 *) actor + 0x28)))
                 func_8080011C_chwandglow(actor, 5);
             break;
         case 5:

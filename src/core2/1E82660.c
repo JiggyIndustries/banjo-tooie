@@ -36,7 +36,7 @@ extern void func_80110164();
 extern s32 D_80127728[];
 extern s32 D_80127708[];
 extern s32 D_801276E8[];
-extern f32 func_800EEB40(s32 *param_0, s32 param_1);
+extern f32 ml_vec3f_distance_sq(s32 *param_0, s32 param_1);
 extern s32 func_800A88C4();
 extern s32 func_800A8984(s32 param_0);
 extern s32 func_800CA384(s32 param_0);
@@ -320,10 +320,10 @@ void func_800A9514(s32 out_pos, s32 point) {
         view = *(s32 *)(slot + 0x38);
         if (view != 0) {
             func_800CA7E4(view, &pos);
-            dist = func_800EEB40(&pos, point);
+            dist = ml_vec3f_distance_sq(&pos, point);
             if (dist < min_dist) {
                 min_dist = dist;
-                func_800EE7F8(out_pos, &pos);
+                ml_vec3f_copy(out_pos, &pos);
             }
         }
         slot += 4;

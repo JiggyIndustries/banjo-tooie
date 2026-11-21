@@ -5,13 +5,13 @@
 extern int D_80800300_chicywind[];
 extern s32 D_80800348_chicywind[];
 extern s32 D_80800358_chicywind[];
-extern f32 func_800DC178(f32, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern f32 func_800F1DF4(f32 *, f32 *);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 void func_808001AC_chicywind();
 
 int chicywind_entrypoint_0()
@@ -22,8 +22,8 @@ int chicywind_entrypoint_0()
 // Despawns once Jinjo #33 is collected.
 s32 func_8080000C_chicywind(Actor *this)
 {
-    if (func_800D0B68(0x21, 0) != 0) {
-        func_800FFAB0(this);
+    if (collectable_isCollected(0x21, 0) != 0) {
+        actor_mark_delete(this);
     }
 }
 
@@ -37,23 +37,23 @@ void func_80800044_chicywind(Actor *actor)
     if (is_gusting || (!is_gusting && *((u8 *) actor + 0x5F))) {
         _subaddieaudioloop_entrypoint_4(actor, actor->position, is_gusting, &D_80800348_chicywind);
     }
-    if (func_800D0B68(0x21, 0)) {
-        func_800FFAB0(actor);
+    if (collectable_isCollected(0x21, 0)) {
+        actor_mark_delete(actor);
         return;
     }
     switch (actor->unk70_10) {
         case 1:
             if (func_8010C9B0(actor->position, 1000)) {
                 func_80101FDC(actor, 2);
-                actor->unk58 = func_800DC178(0.15f, 0.2f);
+                actor->unk58 = rand_fBounded(0.15f, 0.2f);
             }
             break;
         case 2:
-            if (func_800D9078(&actor->unk58)) {
-                func_800EE7F8(gust_end, actor->position);
-                func_800EF1B8(gust_end, *(f32 *) ((u8 *) actor + 0x48), -200.0f);
+            if (timer_reachedZero(&actor->unk58)) {
+                ml_vec3f_copy(gust_end, actor->position);
+                ml_translateAngleDist(gust_end, *(f32 *) ((u8 *) actor + 0x48), -200.0f);
                 func_800BBCB8(actor->position, gust_end, 1.0f, 1, &D_80800358_chicywind);
-                actor->unk58 = func_800DC178(0.15f, 0.2f);
+                actor->unk58 = rand_fBounded(0.15f, 0.2f);
             }
             func_808001AC_chicywind(actor);
             if (!func_8010C9B0(actor->position, 1800))
@@ -71,8 +71,8 @@ void func_808001AC_chicywind(actor) Actor *actor;
     f32 resistance;
     s32 player;
 
-    player = func_800F54E4();
-    switch (func_800F5410(player)) {
+    player = character_getActiveIndex();
+    switch (character_getTransform(player)) {
         default:
             resistance = 0.85f;
             break;
@@ -82,12 +82,12 @@ void func_808001AC_chicywind(actor) Actor *actor;
             break;
         case 2:
             resistance =
-                func_800F10B4(func_800F5578(player), 1.0f, func_800F55A4(player), 0.6f, 1.0f);
+                ml_map_f(character_getCurrentHealth(player), 1.0f, character_getMaxHealth(player), 0.6f, 1.0f);
     }
-    func_800F5A00(player, player_pos);
-    distance = func_800EEAD4(player_pos, actor->position);
-    strength = func_800F10B4(distance, 1000.0f, 1800.0f, 1200.0f, 300.0f) * (1.0f / resistance);
-    func_800EEB9C(push, func_800F1DF4(actor->position, player_pos), strength);
+    character_getCoords(player, player_pos);
+    distance = ml_vec3f_distance(player_pos, actor->position);
+    strength = ml_map_f(distance, 1000.0f, 1800.0f, 1200.0f, 300.0f) * (1.0f / resistance);
+    ml_vec3f_getVecFromYaw(push, func_800F1DF4(actor->position, player_pos), strength);
     func_800F48BC(player, push);
 }
 

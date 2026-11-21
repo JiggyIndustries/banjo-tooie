@@ -8,8 +8,8 @@ extern void _subaddieaudioloop_entrypoint_5();
 extern void func_80102424();
 extern f32 D_808008D4_choctopus;
 extern s32 D_8080093C_choctopus[];
-extern void *func_80100094();
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern void *actor_getAdditionalMem();
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_80101CDC(Actor *, f32);
 extern s32 D_80800950_choctopus[][3];
 extern s32 D_80800980_choctopus[];
@@ -30,7 +30,7 @@ extern f32 func_800F1DF4(f32 *, f32 *);
 extern f32 func_800F1DCC(f32, f32);
 extern f32 mlAbsF(f32);
 extern f32 func_800EFC7C(f32 *, f32 *);
-extern s32 func_800EFFB4(f32 *, f32, f32 *);
+extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
 extern s32 _subaddiecustomhits_entrypoint_3(Actor *, f32 *, f32);
 extern s32 func_800B1F8C(void *, f32 *, f32 *, f32, s32, s32, f32 *, f32, s32, s32);
 
@@ -50,7 +50,7 @@ void func_80800054_choctopus(Actor *actor)
 {
     void *expression;
     f32 *pos;
-    expression = func_80100094(actor, 1);
+    expression = actor_getAdditionalMem(actor, 1);
     _subaddiesect_entrypoint_0(actor, actor->actorData[6], 2);
     if (expression) {
         _suexpression_entrypoint_10(expression, actor->unk0, 0);
@@ -63,14 +63,14 @@ void func_80800054_choctopus(Actor *actor)
             break;
         case 2:
             func_80101CDC(actor,
-                          func_800F10B4(actor->unk58, 0.0f, 1.25f, 30.0f, D_808008D4_choctopus));
-            if (func_800D9078(&actor->unk58)) {
+                          ml_map_f(actor->unk58, 0.0f, 1.25f, 30.0f, D_808008D4_choctopus));
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80102424(actor, 3);
                 actor->unk58 = 8.0f;
             }
             break;
         case 3:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 _subaddieaudioquick_entrypoint_2(actor, pos, (s32 *) D_808008C0_choctopus);
                 func_80102424(actor, 4);
                 func_80101CDC(actor, 30.0f);
@@ -79,8 +79,8 @@ void func_80800054_choctopus(Actor *actor)
             break;
         case 4:
             func_80101CDC(actor,
-                          func_800F10B4(actor->unk58, 0.0f, 3.75f, D_808008D4_choctopus, 30.0f));
-            if (func_800D9078(&actor->unk58)) {
+                          ml_map_f(actor->unk58, 0.0f, 3.75f, D_808008D4_choctopus, 30.0f));
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80102424(actor, 1);
                 if (expression) {
                     _suexpression_entrypoint_18(expression, 0);
@@ -105,13 +105,13 @@ void func_80800230_choctopus(Actor *actor, s32 unk_1)
     func_801015D0(actor);
     switch (actor->unk70_10) {
         case 2:
-            fade = (s32) func_800F10B4(actor->unk58, 0.0f, 1.25f, 255.0f, 0);
+            fade = (s32) ml_map_f(actor->unk58, 0.0f, 1.25f, 255.0f, 0);
             break;
         case 3:
             fade = 255;
             break;
         case 4:
-            fade = (s32) func_800F10B4(actor->unk58, 0.0f, 3.75f, 0, 255.0f);
+            fade = (s32) ml_map_f(actor->unk58, 0.0f, 3.75f, 0, 255.0f);
             break;
         default:
             fade = 0;
@@ -163,7 +163,7 @@ void func_80800428_choctopus(Actor *actor, s32 unk_1)
     is_variant_1 = (*(s32 *) ((char *) actor + 0x6C) & 0x1FF) == 1;
     is_mode_5 = func_800CB854(0) == 5;
     if ((is_variant_1 != 0) || (is_mode_5 != 0)) {
-        expression = func_80100094(actor, 1);
+        expression = actor_getAdditionalMem(actor, 1);
         switch ((u32) *(u16 *) ((char *) actor + 0x72) >> 0xA) {
             case 1:
                 func_80102424(actor, 2, expression);
@@ -205,10 +205,10 @@ s32 func_80800540_choctopus(Unk80132ED0 *hit, f32 *hit_pos, f32 radius, s32 unk_
     switch (func_800CB854(&unk_0)) {
         case 2:
             value = func_80103F38(actor, box_a) * 0.8f;
-            return func_800EFFB4(box_a, radius + value, hit_pos);
+            return position_isWithinRangeOf(box_a, radius + value, hit_pos);
         case 5:
             value = func_80103F38(actor, box_b) * 0.8f;
-            result = func_800EFFB4(box_b, radius + value, hit_pos);
+            result = position_isWithinRangeOf(box_b, radius + value, hit_pos);
             break;
         default:
             unk_4 = (void *) func_80103D98(hit);
@@ -243,15 +243,15 @@ int choctopus_entrypoint_1()
 
 void func_80800790_choctopus(Actor *actor)
 {
-    if (!func_80100094(actor, 1)) {
+    if (!actor_getAdditionalMem(actor, 1)) {
         _suexpression_entrypoint_7(actor, 1, 0xB6);
-        _suexpression_entrypoint_12(func_80100094(actor, 1), 0x42A00000, 0x41F00000);
+        _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 0x42A00000, 0x41F00000);
     }
 }
 
 s32 func_808007E4_choctopus(s32 actor)
 {
-    if (func_80100094(actor, 1)) {
+    if (actor_getAdditionalMem(actor, 1)) {
         _suexpression_entrypoint_8(actor, 1);
     }
 }

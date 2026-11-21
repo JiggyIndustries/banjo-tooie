@@ -24,7 +24,7 @@ s32 func_8009CC18(PlayerState *player, f32 *pos)
         return 0;
     }
     dst = pos;
-    func_800EE7F8(dst, entry - pos_offset);
+    ml_vec3f_copy(dst, entry - pos_offset);
     return 1;
 }
 
@@ -79,7 +79,7 @@ void func_8009CCFC(u8 *player, unsigned int type)
     *(s8 *) ((lock_stack + (*(u8 *) (lock_stack + 0x80) * 0x10)) + 1) = 0;
     lock_stack = *(u8 **) (player + 0xF0);
     count_ptr = (u8 *) (lock_stack + 0x80);
-    func_800EFD24((lock_stack + (*count_ptr * 0x10)) + (pos_offset = 4));
+    ml_vec3f_clear((lock_stack + (*count_ptr * 0x10)) + (pos_offset = 4));
     lock_stack = *(u8 **) (player + 0xF0);
     *(u8 *) (lock_stack + 0x80) = *(u8 *) (lock_stack + 0x80) + 1;
 }
@@ -94,11 +94,11 @@ void func_8009CD70(u8 *player, s32 unk_0)
     *(s8 *) (((char *) lock_stack + (*(u8 *) ((char *) lock_stack + 0x80) * 0x10)) - 0xF) = 1;
     if (unk_0 != 0) {
         lock_stack_2 = *(u8 **) ((char *) player + 0xF0);
-        func_800EE7F8(((char *) lock_stack_2 + (*(u8 *) ((char *) lock_stack_2 + 0x80) * 0x10)) -
+        ml_vec3f_copy(((char *) lock_stack_2 + (*(u8 *) ((char *) lock_stack_2 + 0x80) * 0x10)) -
                       (0, 0xC));
     } else {
         lock_stack_3 = *(u8 **) ((char *) player + 0xF0);
-        func_800EFD24(((char *) lock_stack_3 + (*(u8 *) ((char *) lock_stack_3 + 0x80) * 0x10)) -
+        ml_vec3f_clear(((char *) lock_stack_3 + (*(u8 *) ((char *) lock_stack_3 + 0x80) * 0x10)) -
                       (0, 0xC));
     }
 }

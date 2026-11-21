@@ -7,9 +7,9 @@
 extern f32 func_8009BB18(PlayerState *);
 extern void _batimer_set(PlayerState *, s32, f32);
 extern s32 func_80096544(void);
-extern f32 func_800964DC(void *);
-extern f32 func_8009C150(void *);
-extern f32 func_8009BB5C(void *);
+extern f32 player_getWaterHeight(void *);
+extern f32 player_getCoordVertical(void *);
+extern f32 baphysics_get_horizontal_velocity(void *);
 extern s32 _fxdlsmoke_entrypoint_0(f32 *);
 extern void func_800BA7C4(s32, f32, f32);
 extern void func_800BA7FC(s32, f32, f32);
@@ -24,15 +24,15 @@ typedef struct {
     u8 pad_0[0x5C];
     DustState *dust;
 } DustPlayer;
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern void func_800EFCD8(f32 *, f32, f32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern f32 yaw_get(PlayerState *);
-extern f32 func_800DC178(f32, f32);
-extern f32 func_800DC0C0(void);
-extern f32 func_800136E4(f32);
-extern void func_800EF334(f32 *, f32);
-extern int func_800EF04C(f32 *, f32 *);
+extern f32 rand_fBounded(f32, f32);
+extern f32 rand_f(void);
+extern f32 ml_normalizeAngle_f(f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern int ml_vec3f_add(f32 *, f32 *);
 void badust_entrypoint_12();
 void badust_entrypoint_4(PlayerState *player, f32 yaw, f32 dist);
 
@@ -70,14 +70,14 @@ void badust_entrypoint_1(void *player)
     f32 unk_0;
     u8 *dust;
     if ((func_80096544() == 0) ||
-        (unk_0 = func_800964DC(player), !(func_8009C150(player) < unk_0))) {
+        (unk_0 = player_getWaterHeight(player), !(player_getCoordVertical(player) < unk_0))) {
         dust = *(u8 **) ((u8 *) player + 0x5C);
         if (*(s32 *) ((u8 *) dust + 4) != 0) {
             *(s32 *) ((u8 *) dust + 4) = 0;
         } else {
             *(s32 *) ((u8 *) dust + 4) = 1;
         }
-        if (func_8009BB5C(player) > 100.0f) {
+        if (baphysics_get_horizontal_velocity(player) > 100.0f) {
             if (*(s32 *) ((u8 *) *(u8 **) ((u8 *) player + 0x5C) + 4) != 0) {
                 badust_entrypoint_4(player, func_8009BB18(player) - 20.0f, 20.0f);
                 return;
@@ -114,7 +114,7 @@ void badust_entrypoint_3(PlayerState *player, f32 yaw, f32 speed)
     f32 pos[3];
 
     speed *= 0.51f;
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     pos[1] += 12.0f;
     func_800EFCD8(velocity, yaw, speed);
     velocity[1] = 50.0f;
@@ -129,11 +129,11 @@ void badust_entrypoint_4(PlayerState *player, f32 yaw, f32 dist)
     f32 velocity[3];
     s32 emitter;
 
-    func_800EFA4C(velocity, 0.0f, 40.0f, 0.0f);
-    func_8009C128(player, pos);
+    ml_vec3f_assign_value(velocity, 0.0f, 40.0f, 0.0f);
+    player_getCoords(player, pos);
     func_800EFCD8(offset, yaw, dist);
     offset[1] = 15.0f;
-    func_800EF04C(pos, offset);
+    ml_vec3f_add(pos, offset);
     emitter = _fxdlsmoke_entrypoint_0(pos);
     func_800BA930(emitter, (s16) velocity[0], (s16) velocity[1], (s16) velocity[2], (s16) velocity[0],
                   (s16) velocity[1], (s16) velocity[2]);
@@ -151,7 +151,7 @@ void badust_entrypoint_5(PlayerState *player, f32 yaw, f32 speed)
     f32 pos[3];
 
     speed *= 0.51f;
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     pos[1] += 2.0f;
     func_800EFCD8(velocity, yaw, speed);
     velocity[1] = 50.0f;
@@ -163,7 +163,7 @@ void badust_entrypoint_6(PlayerState *player, f32 y_offset, f32 yaw, f32 speed, 
     f32 velocity[3];
     f32 pos[3];
     speed *= 0.51f;
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     pos[1] += 12.0f + y_offset;
     func_800EFCD8(velocity, yaw, speed);
     velocity[1] = velocity_y;
@@ -176,31 +176,31 @@ void badust_entrypoint_7(PlayerState *player)
     f32 pos[3];
     f32 offset[3];
     f32 side_yaw;
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     pos[1] += 20.0f;
     ((u8 *) *(void **) ((u8 *) player + 0x5C))[8]++;
     if (((u8 *) *(void **) ((u8 *) player + 0x5C))[8] > 2)
         ((u8 *) *(void **) ((u8 *) player + 0x5C))[8] = 0;
     if (((u8 *) *(void **) ((u8 *) player + 0x5C))[8]) {
-        side_yaw = func_800136E4(yaw_get(player) + func_800DC178(70.0f, 90.0f));
-        func_800EFCD8(offset, side_yaw, func_800DC0C0() * 15.0f + 20.0f);
+        side_yaw = ml_normalizeAngle_f(yaw_get(player) + rand_fBounded(70.0f, 90.0f));
+        func_800EFCD8(offset, side_yaw, rand_f() * 15.0f + 20.0f);
         offset[1] = 0.0f;
     }
     switch (((u8 *) *(void **) ((u8 *) player + 0x5C))[8]) {
         case 0:
             break;
         case 1:
-            func_800EF334(offset, -1.0f);
-            func_800EF04C(pos, offset);
+            ml_vec3f_apply_scale(offset, -1.0f);
+            ml_vec3f_add(pos, offset);
             break;
         case 2:
-            func_800EF04C(pos, offset);
+            ml_vec3f_add(pos, offset);
             break;
     }
     func_800EFCD8(velocity, yaw_get(player), 40.0f);
-    velocity[1] = func_800DC178(50.0f, 90.0f);
-    badust_entrypoint_2(player, pos, velocity, func_800DC178(0.4f, 0.5f),
-                        func_800DC178(0.7f, 0.9f), func_800DC178(0.8f, 1.3f));
+    velocity[1] = rand_fBounded(50.0f, 90.0f);
+    badust_entrypoint_2(player, pos, velocity, rand_fBounded(0.4f, 0.5f),
+                        rand_fBounded(0.7f, 0.9f), rand_fBounded(0.8f, 1.3f));
 }
 
 void badust_entrypoint_8(s32 player)
@@ -237,7 +237,7 @@ void badust_entrypoint_10(PlayerState *player, f32 y_offset)
     for (angle = 0.0f; angle < 359.0f; angle += 60.0f)
         badust_entrypoint_6(player, y_offset, angle, 730.0f, 100.0f);
     for (angle = 0.0f; angle < 359.0f; angle += 60.0f)
-        badust_entrypoint_6(player, y_offset, func_800136E4(angle + 30.0f), 430.0f, 40.0f);
+        badust_entrypoint_6(player, y_offset, ml_normalizeAngle_f(angle + 30.0f), 430.0f, 40.0f);
 }
 
 void badust_entrypoint_11(u8 *player)

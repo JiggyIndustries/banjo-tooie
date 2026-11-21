@@ -35,7 +35,7 @@ s32 func_80800050_chicestationbits(Actor *actor, s32 msg, s32 msg_data)
             _glcutDll_entrypoint_6(0x12A, 0x48);
             break;
         case 0x91:
-            if (!func_800F6B94(func_800F54E4())) {
+            if (!func_800F6B94(character_getActiveIndex())) {
                 return 0;
             }
         default:
@@ -53,7 +53,7 @@ void func_808000D4_chicestationbits(Actor *actor)
     if (actor->unk74_7 == 0x32) {
         yaw += 180.0f;
     }
-    func_800EFD24(actor->position);
+    ml_vec3f_clear(actor->position);
     func_80103014(actor);
     if (_chdoormake_entrypoint_3(actor, yaw, 0.0f, 600.0f, 0x20, 0x1CF)) {
         _chdoormake_entrypoint_5(actor, 3.5f);
@@ -64,8 +64,8 @@ void func_808000D4_chicestationbits(Actor *actor)
             _chdoormake_entrypoint_9(actor, 0, 0, 0x900);
         }
     }
-    if (func_800DA298(0x1CF) && !_glcutDll_entrypoint_19(0x48)) {
-        func_800FFAB0(actor);
+    if (flag_getValue(0x1CF) && !_glcutDll_entrypoint_19(0x48)) {
+        actor_mark_delete(actor);
     }
 }
 
@@ -79,7 +79,7 @@ s32 func_808001E0_chicestationbits(Actor *actor, s32 msg, s32 msg_data)
             func_80103140(actor, model_id, actor->unk0->unk16);
             break;
         case 0x9D:
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
     return _chdoor_entrypoint_1(actor, msg, msg_data);
 }

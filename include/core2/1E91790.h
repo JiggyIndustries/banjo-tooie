@@ -4,13 +4,13 @@
 #include "common.h"
 #include "gc/newoption.h"
 
-void func_800B8C50(void);
-void func_800B8C8C(s32 Transparency);
-void func_800B8C98(s32 Font);
-void func_800B8CA4(s32 shakiness);
+void graphics_resetTextParams(void);
+void graphics_setTextAlpha(s32 Transparency);
+void graphics_setTextFont(s32 Font);
+void graphics_setTextShaky(s32 shakiness);
 
-void func_800B8CE0(s32 color);
-void func_800B8CF0(f32 size);
+void graphics_setTextPattern(s32 color);
+void graphics_setTextScale(f32 size);
 extern struct {
 	u8 data[0x14];  // D_801282C0
 	f32 value;

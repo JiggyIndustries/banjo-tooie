@@ -11,10 +11,10 @@ typedef struct {
     f32 velocity[3];
     f32 gravity;
 } SubaddieBounceState;
-extern f32 func_800D8FF8(void);
-extern void func_800EFA20(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
-extern void func_800EF334(f32 *, f32);
+extern f32 time_getDelta(void);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 
 // Simulate the jump in 1/60 s steps to get the flight time, then set the velocity to reach the target.
 void subaddiebounce_entrypoint_0(Actor *actor)
@@ -34,9 +34,9 @@ void subaddiebounce_entrypoint_0(Actor *actor)
         vel_y += ((f32 *) actor->actorData)[7] * 0.01666666754f;
     }
     velocity = (f32 *) &actor->actorData[4];
-    func_800EFB24(velocity, actor->actorData, actor->position);
+    ml_getdiff_vec3f(velocity, actor->actorData, actor->position);
     inv_time = 1.0f / flight_time;
-    func_800EF334(velocity, inv_time);
+    ml_vec3f_apply_scale(velocity, inv_time);
     ((f32 *) actor->actorData)[5] = ((f32 *) actor->actorData)[3];
 }
 
@@ -46,10 +46,10 @@ s32 subaddiebounce_entrypoint_1(SubaddieBounceState *state)
     f32 dt;
     f32 delta[3];
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (state->floor_y < state->pos[1] || state->velocity[1] > 0.0f) {
-        func_800EFA20(delta, state->velocity, dt);
-        func_800EF04C(state->pos, delta);
+        ml_getScaledVec3f(delta, state->velocity, dt);
+        ml_vec3f_add(state->pos, delta);
         if (state->pos[1] < state->floor_y) {
             state->pos[1] = state->floor_y;
             state->velocity[0] = 0.0f;
@@ -68,7 +68,7 @@ int subaddiebounce_entrypoint_2(Actor *actor)
 {
     f32 dt;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (((f32 *) actor->actorData)[1] < actor->position[1] ||
         ((f32 *) actor->actorData)[5] > 0.0f) {
         actor->position[1] += ((f32 *) actor->actorData)[5] * dt;

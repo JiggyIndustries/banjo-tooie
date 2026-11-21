@@ -13,9 +13,9 @@ typedef struct {
     u8 start[3];
     u8 active;
 } StateC57F0;
-extern f32 func_800D8FF8(void);
-extern f32 func_800F0E00(f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_max_f(f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 // Heights: -18000 means no floor, -19000 means no water.
 typedef struct {
     s32 unk_0;
@@ -35,10 +35,10 @@ typedef struct {
     u8 fixed_water;
     u8 pad_9D[3];
 } GroundState;
-extern void func_800EE7F8();
+extern void ml_vec3f_copy();
 extern s32 func_8001210C(s32);
-extern void func_800EFD24(f32 *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_clear(f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 typedef struct CollisionC5 CollisionC5;
 typedef struct HitC5 HitC5;
 extern f32 mlAbsF(f32);
@@ -80,7 +80,7 @@ typedef struct {
     u8 pad_0[8];
     s32 flags;
 } TriangleC6060;
-extern s32 func_800DA298(s32);
+extern s32 flag_getValue(s32);
 // Result buffer filled by func_800C5BE4.
 typedef struct {
     f32 normal[3];
@@ -122,9 +122,9 @@ void func_800C57F0(void)
     s32 i;
     if ((*(StateC57F0 *) D_8012AA20).active) {
         (*(StateC57F0 *) D_8012AA20).time_left =
-            func_800F0E00(0.0f, (*(StateC57F0 *) D_8012AA20).time_left - func_800D8FF8());
+            ml_max_f(0.0f, (*(StateC57F0 *) D_8012AA20).time_left - time_getDelta());
         for (i = 0; i < 3; i++) {
-            (*(StateC57F0 *) D_8012AA20).color[i] = (u32) func_800F10B4(
+            (*(StateC57F0 *) D_8012AA20).color[i] = (u32) ml_map_f(
                 (*(StateC57F0 *) D_8012AA20).time_left, (*(StateC57F0 *) D_8012AA20).duration, 0.0f,
                 (f32) (u32) (*(StateC57F0 *) D_8012AA20).start[i],
                 (f32) (u32) (*(StateC57F0 *) D_8012AA20).target[i]);
@@ -181,10 +181,10 @@ GroundState *func_800C5A38(void)
     GroundState *ground;
     s32 i, j;
     ground = heap_alloc(sizeof(GroundState));
-    func_800EFD24(ground->pos);
-    func_800EFD24(ground->prev_pos);
+    ml_vec3f_clear(ground->pos);
+    ml_vec3f_clear(ground->prev_pos);
     for (i = 0; i < 3; i++)
-        func_800EFD24(ground->unk_1C[i]);
+        ml_vec3f_clear(ground->unk_1C[i]);
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 4; j++) {
             ground->unk_40[i][j] = 255;
@@ -197,7 +197,7 @@ GroundState *func_800C5A38(void)
     ground->unk_A = ground->unk_16 = 0;
     ground->unk_18 = 0;
     ground->unk_C = 0;
-    func_800EFA4C(ground->floor_normal, 0.0f, 1.0f, 0.0f);
+    ml_vec3f_assign_value(ground->floor_normal, 0.0f, 1.0f, 0.0f);
     ground->floor_height = (-1.8e+04f); // no floor
     ground->floor_flags = 0;
     ground->unk_8C = 0;
@@ -239,9 +239,9 @@ int func_800C5BE4(s32 pos, f32 y_start, f32 y_end, s32 filter, Actor *hit)
     f32 from[3];
     f32 to[3];
     s32 tri;
-    func_800EE7F8(from, pos);
+    ml_vec3f_copy(from, pos);
     from[1] += y_start;
-    func_800EE7F8(to, pos);
+    ml_vec3f_copy(to, pos);
     to[1] += y_end;
     if (filter == 0x1F00) {
         tri = func_800BEF00(from, to, hit, filter);
@@ -330,7 +330,7 @@ void func_800C5EB8(u8 *ground, f32 height, s32 flags, s32 unk_0, s32 normal, s32
     *(s16 *) ((s8 *) ground + 0x8C) = (s16) unk_0;
     *(f32 *) ((s8 *) ground + 0x70) = height;
     *(s32 *) ((s8 *) ground + 0) = unk_1;
-    func_800EE7F8(ground + 0x64, normal);
+    ml_vec3f_copy(ground + 0x64, normal);
 }
 
 // Stores the floor hit from the hit buffer.
@@ -378,12 +378,12 @@ void func_800C6060(ground) StateC6060 *ground;
     f32 pos[3];
     TriangleC6060 *tri;
     s32 found_water = 0;
-    func_800EE7F8(pos, ground->pos);
+    ml_vec3f_copy(pos, ground->pos);
     y_offset = ground->ray_top;
 
-if (func_800DA298(0x6B5)) {
+if (flag_getValue(0x6B5)) {
     tri = func_800C5CC0(pos,
-                            func_800F0E00(ground->prev_y - ground->pos[1], 150.0f) + 10.0f,
+                            ml_max_f(ground->prev_y - ground->pos[1], 150.0f) + 10.0f,
                             -5.0f, ground->water_filter, hit);
     if (tri || ground->fixed_water) {
         func_800C5FCC(ground, hit[3], tri);
@@ -438,7 +438,7 @@ void func_800C6320(GroundState *ground)
     f32 water_y;
     f32 pos[3];
     void *tri;
-    func_800EE7F8(pos, ground->pos);
+    ml_vec3f_copy(pos, ground->pos);
     tri =
         func_800C5CC0(pos, ground->ray_top, -1300.0f, ground->floor_filter | 0x20020, hit);
     if (tri && hit[1] >= 0.0f)
@@ -462,7 +462,7 @@ void func_800C6420(ground) GroundState *ground;
     f32 water_y;
     f32 pos[3];
     void *tri;
-    func_800EE7F8(pos, ground->pos);
+    ml_vec3f_copy(pos, ground->pos);
     above_floor = (ground->pos[1] - ground->floor_height > 120.0f) ? 1 : 0;
     unk_0 = func_8001210C(1);
     if (!above_floor || unk_0) {
@@ -533,7 +533,7 @@ void func_800C65E0(GroundState *ground)
             func_800C6420(ground);
             break;
     }
-    func_800EE7F8(ground->prev_pos, ground->pos);
+    ml_vec3f_copy(ground->prev_pos, ground->pos);
 }
 
 func_800C6704(u8 *ground)
@@ -574,7 +574,7 @@ func_800C6754(u8 *ground)
 // Copies the floor normal to out.
 void func_800C675C(s32 ground, s32 out)
 {
-    func_800EE7F8(out, ground + 0x64);
+    ml_vec3f_copy(out, ground + 0x64);
 }
 
 // Floor height; with unk_95 set it is at least 15 below the water surface.
@@ -643,7 +643,7 @@ void func_800C6840(s32 ground, s32 out)
     dst = out;
     src = ground + 0x1C;
     do {
-        func_800EE7F8(dst, src);
+        ml_vec3f_copy(dst, src);
         offset += 0xC;
         dst += 0xC;
         src += 0xC;
@@ -660,7 +660,7 @@ int func_800C68A0(f32 *ground, f32 ray_top)
 
 int func_800C68AC(s32 ground)
 {
-    func_800EE7F8(ground + 0x4C);
+    ml_vec3f_copy(ground + 0x4C);
 }
 
 func_800C68CC(s32 ground, s32 filter)

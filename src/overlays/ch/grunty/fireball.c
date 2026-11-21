@@ -10,11 +10,11 @@ extern void func_800E15CC(s32, f32, f32);
 extern void func_8010D09C(s32, f32 *, f32);
 extern s32 D_808004F8_chgruntyfireball[];
 extern s32 D_8080050C_chgruntyfireball[];
-extern void func_800EF368(f32 *, f32);
+extern void ml_vec3f_set_length(f32 *, f32);
 extern s32 D_80800514_chgruntyfireball[];
 extern s32 D_80800524_chgruntyfireball[];
-extern f32 func_800DC178(f32, f32);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern s32 _chlightfader_entrypoint_1(s32, f32, s32);
 extern int D_80800588_chgruntyfireball[];
@@ -63,12 +63,12 @@ s32 func_80800130_chgruntyfireball(Actor *actor, s32 msg, s32 arg)
 
     switch (msg) {
         case 0xA:
-            func_8010A590(actor);
+            actor_enableCollision(actor);
             func_80101FDC(actor, 2);
             func_8010D09C((u16) (arg >> 16), target_pos, 0.0f);
             target_pos[1] += 50.0f;
-            func_800EFB24(&actor->actorData[4], target_pos, actor->position);
-            func_800EF368((f32 *) &actor->actorData[4], arg & 0xFFFF);
+            ml_getdiff_vec3f(&actor->actorData[4], target_pos, actor->position);
+            ml_vec3f_set_length((f32 *) &actor->actorData[4], arg & 0xFFFF);
             _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                              D_808004F8_chgruntyfireball);
             break;
@@ -94,30 +94,30 @@ Actor *actor;
     f32 ring_vel[3];
     s32 emitter;
     s32 i;
-    func_8010A570(actor);
+    actor_disableCollision(actor);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80800514_chgruntyfireball);
-    func_800EE7F8(pos, actor->position);
+    ml_vec3f_copy(pos, actor->position);
     pos[1] += -10.0f;
     emitter = func_800B53A4(10);
     for (i = 0; i < 10; i++) {
-        func_800EEB9C(ring_vel, i * 36.0f, func_800DC178(60.0f, 80.0f));
-        func_800EF04C(ring_vel, actor->position);
+        ml_vec3f_getVecFromYaw(ring_vel, i * 36.0f, rand_fBounded(60.0f, 80.0f));
+        ml_vec3f_add(ring_vel, actor->position);
         func_800BABB8(emitter, ring_vel, pos, 1.0f, &D_80800524_chgruntyfireball);
     }
     if (*(s32 *) ((u8 *) actor + 0x24))
         *(s32 *) ((u8 *) actor + 0x24) =
             _chlightfader_entrypoint_1(*(s32 *) ((u8 *) actor + 0x24), 1.5f, 2);
-    func_800FFAB0(actor);
+    actor_mark_delete(actor);
 }
 
 void func_808003D8_chgruntyfireball(actor) s32 actor;
 {
     f32 dir[3];
     func_800BBCB8(actor + 4, actor + 4, 0x3F800000, 1, &D_80800588_chgruntyfireball);
-    func_800EE7F8(dir, actor + 0x28);
-    func_800EF368(dir, 1e+02f);
-    func_800EF334(dir, 0xBF800000);
-    func_800EF04C(dir, actor + 4);
+    ml_vec3f_copy(dir, actor + 0x28);
+    ml_vec3f_set_length(dir, 1e+02f);
+    ml_vec3f_apply_scale(dir, 0xBF800000);
+    ml_vec3f_add(dir, actor + 4);
     func_800BBCB8(dir, actor + 4, 0x3F4CCCCD, 1, &D_80800554_chgruntyfireball);
 }
 

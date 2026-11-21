@@ -5,9 +5,9 @@
 extern u8 D_8080079C_chwallsnakebaddy[];
 extern u8 D_808007A8_chwallsnakebaddy[];
 extern void _chbaddiesetup_entrypoint_10(void);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern void _chbaddiesetup_entrypoint_5(void (*)(void), s32, s32, s32, s32, s32);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 typedef union {
     s32 value;
     void *ptr;
@@ -21,8 +21,8 @@ typedef struct {
 extern u8 D_808006F4_chwallsnakebaddy[];
 extern u8 D_80800700_chwallsnakebaddy[];
 extern u8 D_80800710_chwallsnakebaddy[];
-extern f32 func_800D8FF8(void);
-extern u32 func_800F54E4(void);
+extern f32 time_getDelta(void);
+extern u32 character_getActiveIndex(void);
 extern s32 func_80101DDC(Actor *);
 extern s32 func_80101E14(Actor *, f32);
 extern f32 func_80101F24(Actor *);
@@ -52,9 +52,9 @@ void func_80800000_chwallsnakebaddy(Actor *actor)
     switch (actor->unk70_10) {
         case 1:
             if (0.0f < actor->unk58) {
-                actor->unk58 -= func_800D8FF8();
+                actor->unk58 -= time_getDelta();
             } else {
-                player_y = func_800F5F7C(func_800F54E4());
+                player_y = func_800F5F7C(character_getActiveIndex());
                 if ((((ActorFlags64 *) (&actor->pad60 + 1))->unk64_29 &&
                      _subaddiejoy_entrypoint_6(actor, 1) == 1) ||
                     (!((ActorFlags64 *) (&actor->pad60 + 1))->unk64_29 &&
@@ -148,13 +148,13 @@ void func_808004FC_chwallsnakebaddy(Actor *actor, s32 unk_0)
 {
     f32 spawn_pos[3];
     actor->unk64_20 = 1;
-    func_8010A570(actor);
+    actor_disableCollision(actor);
     func_80102424(actor, actor->unk70_10 == 2 ? 4 : 5);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_8080079C_chwallsnakebaddy);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_808007A8_chwallsnakebaddy);
     if (func_8010A430(actor)) {
-        func_800EE7F8(spawn_pos, actor->position);
-        func_800EF1B8(spawn_pos, actor->rotation[1], 60.0f);
+        ml_vec3f_copy(spawn_pos, actor->position);
+        ml_translateAngleDist(spawn_pos, actor->rotation[1], 60.0f);
         _chbaddiesetup_entrypoint_5(_chbaddiesetup_entrypoint_10, 3, *(s32 *) &spawn_pos[0],
                                     *(s32 *) &spawn_pos[1], *(s32 *) &spawn_pos[2],
                                     *(s32 *) &actor->rotation[1]);
@@ -171,7 +171,7 @@ s32 func_808005D8_chwallsnakebaddy(Actor *actor, s32 msg, WallSnakeEvent event)
             func_808004FC_chwallsnakebaddy(actor, event.value);
             break;
         case 0x97:
-            func_800EEB9C(forward, actor->rotation[1], 150.0f);
+            ml_vec3f_getVecFromYaw(forward, actor->rotation[1], 150.0f);
             func_80101010(forward);
             break;
         default:

@@ -36,7 +36,7 @@ void func_800C6DA0(s32 ability_id)
     if (play_music) {
         func_800FC6B0(0xE);
     }
-    func_800C70D0(ability_id, 1);
+    ability_offsetSetValue(ability_id, 1);
     if (debug)
         debug_call(1, 2, 3, 4, 5, 6, 7, 8);
 }
@@ -45,13 +45,13 @@ void func_800C6DA0(s32 ability_id)
 s32 func_800C6E18(ability_id)
 s32 ability_id;
 {
-    func_800DA298(ability_id + 0xEE);
+    flag_getValue(ability_id + 0xEE);
 }
 
 // Has the ability been learned.
-s32 func_800C6E38(s32 ability_id)
+s32 ability_getValue(s32 ability_id)
 {
-    return func_800DA298(ability_id + FLAG_0ED_ABILITY_BK_BEAK_BARGE);
+    return flag_getValue(ability_id + FLAG_0ED_ABILITY_BK_BEAK_BARGE);
 }
 
 void func_800C6E58(void)
@@ -60,40 +60,40 @@ void func_800C6E58(void)
 
 void func_800C6E60(void)
 {
-    func_800C70B0(0, 1);
-    func_800C70B0(1, 1);
-    func_800C70B0(2, 1);
-    func_800C70B0(3, 1);
-    func_800C70B0(4, 1);
-    func_800C70B0(5, 1);
-    func_800C70B0(6, 1);
-    func_800C70B0(7, 1);
-    func_800C70B0(8, 1);
-    func_800C70B0(9, 1);
-    func_800C70B0(0xA, 1);
-    func_800C70B0(0xB, 1);
-    func_800C70B0(0xC, 1);
-    func_800C70B0(0xD, 1);
-    func_800C70B0(0xE, 1);
-    func_800C70B0(0xF, 1);
-    func_800C70B0(0x10, 1);
-    func_800C70B0(0x11, 1);
-    func_800C70B0(0x12, 1);
-    func_800C70B0(0x13, 1);
-    func_800C70B0(0x31, 1);
-    func_800C70D0(0x3C, 1);
-    func_800C70D0(0x3D, 1);
-    func_800C70D0(0x3E, 1);
-    func_800C70D0(0x3F, 1);
-    func_800C70D0(0x40, 1);
-    func_800C70D0(0x41, 1);
-    func_800C70D0(0x42, 1);
-    func_800C70D0(0x43, 1);
-    func_800C70D0(0x44, 1);
-    func_800C70D0(0x45, 1);
-    func_800C70D0(0x46, 1);
-    func_800C70D0(0x47, 1);
-    func_800C70D0(0x48, 1);
+    ability_setValue(0, 1);
+    ability_setValue(1, 1);
+    ability_setValue(2, 1);
+    ability_setValue(3, 1);
+    ability_setValue(4, 1);
+    ability_setValue(5, 1);
+    ability_setValue(6, 1);
+    ability_setValue(7, 1);
+    ability_setValue(8, 1);
+    ability_setValue(9, 1);
+    ability_setValue(0xA, 1);
+    ability_setValue(0xB, 1);
+    ability_setValue(0xC, 1);
+    ability_setValue(0xD, 1);
+    ability_setValue(0xE, 1);
+    ability_setValue(0xF, 1);
+    ability_setValue(0x10, 1);
+    ability_setValue(0x11, 1);
+    ability_setValue(0x12, 1);
+    ability_setValue(0x13, 1);
+    ability_setValue(0x31, 1);
+    ability_offsetSetValue(0x3C, 1);
+    ability_offsetSetValue(0x3D, 1);
+    ability_offsetSetValue(0x3E, 1);
+    ability_offsetSetValue(0x3F, 1);
+    ability_offsetSetValue(0x40, 1);
+    ability_offsetSetValue(0x41, 1);
+    ability_offsetSetValue(0x42, 1);
+    ability_offsetSetValue(0x43, 1);
+    ability_offsetSetValue(0x44, 1);
+    ability_offsetSetValue(0x45, 1);
+    ability_offsetSetValue(0x46, 1);
+    ability_offsetSetValue(0x47, 1);
+    ability_offsetSetValue(0x48, 1);
 }
 
 // Give all abilities.
@@ -102,14 +102,14 @@ void func_800C7010(void)
     s32 id = 0;
 
 while (id < 0x3C) {
-    func_800C70B0(id, 1);
+    ability_setValue(id, 1);
     id++;
 }
 
 id = 0x3C;
 
 while (id < 0x50) {
-    func_800C70D0(id, 1);
+    ability_offsetSetValue(id, 1);
     id += 1;
 }
 
@@ -117,7 +117,7 @@ while (id < 0x50) {
 
 void func_800C7074(s32 ability_id, s32 set)
 {
-    func_800C70B0(ability_id, set);
+    ability_setValue(ability_id, set);
 
 if (set != 0) {
     func_80101238(0x1A, ability_id);
@@ -126,15 +126,15 @@ if (set != 0) {
 }
 
 // Set the ability-learned flag.
-void func_800C70B0(s32 ability_id, s32 set)
+void ability_setValue(s32 ability_id, s32 set)
 {
-    func_800DA3B8(ability_id + FLAG_0ED_ABILITY_BK_BEAK_BARGE, set);
+    flag_setValue(ability_id + FLAG_0ED_ABILITY_BK_BEAK_BARGE, set);
 }
 
 // Set the ability-used flag.
-void func_800C70D0(s32 ability_id, s32 set)
+void ability_offsetSetValue(s32 ability_id, s32 set)
 {
-    func_800DA3B8(ability_id + FLAG_0EE_ABILITY_BK_BEAK_BOMB, set);
+    flag_setValue(ability_id + FLAG_0EE_ABILITY_BK_BEAK_BOMB, set);
 }
 
 // 4-slot frame-count throttle.

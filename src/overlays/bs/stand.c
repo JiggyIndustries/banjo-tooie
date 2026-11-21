@@ -69,15 +69,15 @@ s32 default_state;
         next_state = 7;
     }
     if (bakey_pressed(player, 9) != 0) {
-        next_state = func_800A055C(player, next_state);
+        next_state = bs_getTypeOfGroundedAttack(player, next_state);
     }
     if (bakey_pressed(player, 8) != 0) {
         next_state = bs_getTypeOfJump(player);
-        if (func_8008D714(player) != 0) {
+        if (player_canSplitUp(player) != 0) {
             next_state = 0xB8;
             goto block_18;
         }
-        if (func_8008D790(player) != 0) {
+        if (player_canSwap(player) != 0) {
             _baduo_entrypoint_12(player);
             // Matching: empty block steers IDO's register allocation.
             if ((!player && !player) && 0) {
@@ -121,7 +121,7 @@ void bsstand_entrypoint_0(u8 *player)
     // Matching: the masked zero is needed for the match.
     baphysics_set_target_horizontal_velocity(player, 0 & 0xFFFFFFFFFFFFFFFFu);
     func_800909CC(player);
-    if (func_8008E23C(player) != 0) {
+    if (player_isSplitUp(player) != 0) {
         *(s32 *) ((s8 *) player + 0x160) = 0;
         *(s32 *) ((s8 *) player + 0x164) = 6;
     } else {

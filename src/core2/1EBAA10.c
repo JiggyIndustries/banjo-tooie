@@ -3,10 +3,10 @@
 #include "common.h"
 #include "types.h"
 
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800EF8BC(f32 *, f32 *, f32);
 extern void func_800EF934(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern float D_8012CFB8[12];
 extern u8 D_8012D004[1124];
 extern float D_8012CFAC[16];
@@ -21,7 +21,7 @@ typedef union {
     LocalEffect fx[1];
 } Union_D_8012CF90;
 extern Union_D_8012CF90 D_8012CF90;
-extern s32 func_800DC128(s32, s32);
+extern s32 rand_iBounded(s32, s32);
 // One shake slot is 0x7C bytes; the structs below are partial views of it.
 typedef struct {
     u8 pad0[0x18];
@@ -48,11 +48,11 @@ typedef struct {
     f32 curve[16];
     u8 state, axis, unk_76, phase, curve_count, pad[3];
 } EffectE1804;
-extern f32 func_800D8FF8(void);
-extern f32 func_800F0E00(f32, f32);
-extern f32 func_800F13F0(f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_max_f(f32, f32);
+extern f32 ml_min_f(f32, f32);
 extern f32 mlAbsF(f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_800F3780(f32, f32 *, s32);
 typedef struct {
     f32 pos[3], near_dist, far_dist, min_scale;
@@ -61,8 +61,8 @@ typedef struct {
     u8 pad1[0x44];
     u8 state, axis, has_pos, pad2[5];
 } EntryE1A58;
-extern void func_800EE7F8(f32 *, f32 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 void func_800E13F0(s32 param_0, f32 param_1);
 void func_800E144C(s32 param_0, f32 param_1);
 void func_800E146C(s32 param_0, f32 param_1);
@@ -72,30 +72,30 @@ void func_800E148C(s32 param_0, f32 param_1, f32 param_2);
 void func_800E1120(f32 *out, f32 *rot, f32 amount)
 {
     f32 vec[3];
-    func_800EFA4C(vec, 0.0f, amount, 0.0f);
+    ml_vec3f_assign_value(vec, 0.0f, amount, 0.0f);
     func_800EF8BC(vec, vec, rot[0]);
     func_800EF934(vec, vec, rot[1]);
-    func_800EF04C(out, vec);
+    ml_vec3f_add(out, vec);
 }
 
 // Shake offset along the rotated Z axis.
 void func_800E119C(f32 *out, f32 *rot, f32 amount)
 {
     f32 vec[3];
-    func_800EFA4C(vec, 0.0f, 0.0f, amount);
+    ml_vec3f_assign_value(vec, 0.0f, 0.0f, amount);
     func_800EF8BC(vec, vec, rot[0]);
     func_800EF934(vec, vec, rot[1]);
-    func_800EF04C(out, vec);
+    ml_vec3f_add(out, vec);
 }
 
 // Shake offset along the rotated X axis.
 void func_800E1218(f32 *out, f32 *rot, f32 amount)
 {
     f32 vec[3];
-    func_800EFA4C(vec, amount, 0.0f, 0.0f);
+    ml_vec3f_assign_value(vec, amount, 0.0f, 0.0f);
     func_800EF8BC(vec, vec, rot[0]);
     func_800EF934(vec, vec, rot[1]);
-    func_800EF04C(out, vec);
+    ml_vec3f_add(out, vec);
 }
 
 void func_800E1294(s32 axis, f32 *out, f32 *rot, f32 amount)
@@ -178,7 +178,7 @@ void func_800E148C(s32 slot, f32 near_dist, f32 far_dist)
 
 void func_800E14B8(s32 slot, f32 *pos)
 {
-    func_800EE7F8((f32 *) &D_8012CF90.raw[slot * 124], pos);
+    ml_vec3f_copy((f32 *) &D_8012CF90.raw[slot * 124], pos);
     D_8012CF90.raw[slot * 124 + 0x76] = 1;
 }
 
@@ -200,7 +200,7 @@ s32 func_800E1540(s32 axis)
             break;
     }
     if (i == 10) {
-        i = func_800DC128(0, 10);
+        i = rand_iBounded(0, 10);
     }
     entry = &D_8012CF90.fx[i];
     entry->type = axis;
@@ -278,7 +278,7 @@ void func_800E1788(void)
         *(s8 *) ((s8 *) entry + 0x74) = 1;
         *(f32 *) ((s8 *) entry + 0x30) = 0.0f;
         *(s8 *) ((s8 *) entry + 0x76) = 0;
-        func_800EFD24(entry);
+        ml_vec3f_clear(entry);
         func_800E1378(i);
         i += 1;
         entry += 0x7C;
@@ -291,7 +291,7 @@ void func_800E1804(void)
     EffectE1804 *entry;
     s32 i;
     f32 dt;
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     for (i = 0; i < 10; i++) {
         entry = &((EffectE1804 *) D_8012CF90.raw)[i];
         switch (entry->state) {
@@ -305,9 +305,9 @@ void func_800E1804(void)
                 break;
             case 3:
                 if (entry->timer != 0.0f) {
-                    entry->timer = func_800F0E00(0.0f, entry->timer - dt);
+                    entry->timer = ml_max_f(0.0f, entry->timer - dt);
                     if (entry->phase)
-                        entry->amplitude = func_800F10B4(entry->timer, entry->duration, 0.0f,
+                        entry->amplitude = ml_map_f(entry->timer, entry->duration, 0.0f,
                                                          entry->amp_end, entry->peak);
                 } else if (entry->phase) {
                     entry->amplitude *= entry->decay * entry->decay;
@@ -319,7 +319,7 @@ void func_800E1804(void)
                 break;
             case 4:
                 if (entry->timer < entry->duration) {
-                    entry->timer = func_800F13F0(entry->duration, entry->timer + dt);
+                    entry->timer = ml_min_f(entry->duration, entry->timer + dt);
                     entry->amplitude = func_800F3780(entry->timer / entry->duration,
                                                      entry->curve, entry->curve_count) *
                                        entry->peak;
@@ -336,15 +336,15 @@ void func_800E1A58(f32 *pos, f32 *rot)
     f32 scale;
     f32 cam_pos[3];
     s32 i;
-    func_800EE7F8(cam_pos, pos);
+    ml_vec3f_copy(cam_pos, pos);
     for (i = 0; i < 10; i++) {
         scale = 1;
         if (((EntryE1A58 *) D_8012CF90.raw)[i].state == 1)
             continue;
         if (((EntryE1A58 *) D_8012CF90.raw)[i].has_pos) {
-            scale = func_800F0E00(
-                func_800F10B4(
-                    func_800EEAD4(cam_pos, ((EntryE1A58 *) D_8012CF90.raw)[i].pos),
+            scale = ml_max_f(
+                ml_map_f(
+                    ml_vec3f_distance(cam_pos, ((EntryE1A58 *) D_8012CF90.raw)[i].pos),
                     ((EntryE1A58 *) D_8012CF90.raw)[i].near_dist,
                     ((EntryE1A58 *) D_8012CF90.raw)[i].far_dist, 1.0f, 0.0f),
                 ((EntryE1A58 *) D_8012CF90.raw)[i].min_scale);

@@ -2,7 +2,7 @@
 // hide animations with expressions and sounds, and hands state changes back to the hill.
 #include "common.h"
 
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern Actor *func_80106790(Unk80132ED0 *);
 extern u8 D_80800BD0_chmoley[];
 extern void _gcdialogcamera_entrypoint_3(void *, f32);
@@ -41,7 +41,7 @@ extern s32 func_80101E4C(Actor *, f32 *);
 extern f32 func_80101F24(Actor *);
 extern s32 func_801022E4(Actor *);
 extern s32 func_80104248();
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern void _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, f32 *, s32);
 extern s32 _subaddieaudioloop_entrypoint_4(Actor *, f32 *, u32, u32 *);
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
@@ -124,7 +124,7 @@ void func_80800274_chmoley(Actor *actor)
     MoleyAnimationTriggers times_1;
     MoleyAnimationTriggers times_2;
 
-    _suexpression_entrypoint_10(func_80100094(actor, 1), actor->unk0, 0);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
     switch (actor->unk79_4) {
         case 2:
             if (func_80800190_chmoley(actor)) {
@@ -173,7 +173,7 @@ void func_80800274_chmoley(Actor *actor)
             if (func_80101E14(actor, 0.0f)) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xDBD, 4, actor->position, 0x6F);
             } else if (func_80101DDC(actor)) {
-                if (func_800DC298(0.09999084473f)) {
+                if (rand_percentChance(0.09999084473f)) {
                     _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 11);
                 } else {
                     _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 3);
@@ -194,7 +194,7 @@ void func_80800274_chmoley(Actor *actor)
             }
             break;
         case 10:
-            if (func_80101E14(actor, 0.999f) && func_800DC298(0.25f)) {
+            if (func_80101E14(actor, 0.999f) && rand_percentChance(0.25f)) {
                 _chmolehill_entrypoint_2(func_80106790(actor->unk3C), 4);
             }
             break;
@@ -258,7 +258,7 @@ void func_80800274_chmoley(Actor *actor)
 
 void func_8080088C_chmoley(Actor *actor)
 {
-    if (func_80100094(actor, 1) != 0) {
+    if (actor_getAdditionalMem(actor, 1) != 0) {
         _suexpression_entrypoint_8(actor, 1);
     }
 }
@@ -267,7 +267,7 @@ void func_808008C0_chmoley(u8 *actor)
 {
     *(f32 *) (actor + 0x38) = 0.5f;
     _suexpression_entrypoint_7(actor, 1, 0x6F);
-    _suexpression_entrypoint_12(func_80100094(actor, 1), 0.0f, 0.0f);
+    _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 0.0f, 0.0f);
 }
 
 void chmoley_entrypoint_0(MoleyState *moley, s32 mode)

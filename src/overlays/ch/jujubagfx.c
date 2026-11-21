@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern void *D_80800470_chjujubagfx;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void _sumumbofx_entrypoint_24(void *, f32);
 extern void _sumumbofx_entrypoint_3(void *, f32);
 extern void _sumumbofx_entrypoint_15(void *, f32);
@@ -32,7 +32,7 @@ void func_8080000C_chjujubagfx(Actor *actor, s32 state)
     switch (state) {
         case 2:
             _sumumbofx_entrypoint_0(actor, 1, 10, 0x9E4);
-            fx = func_80100094(actor, 1);
+            fx = actor_getAdditionalMem(actor, 1);
             _sumumbofx_entrypoint_2(fx);
             _sumumbofx_entrypoint_24(fx, 0.15f);
             _sumumbofx_entrypoint_4(fx);
@@ -42,8 +42,8 @@ void func_8080000C_chjujubagfx(Actor *actor, s32 state)
             _sumumbofx_entrypoint_19(fx, 0);
             break;
         case 4:
-            func_800DA524(0x9F3);
-            _sumumbofx_entrypoint_16(func_80100094(actor, 1), 0.5f);
+            flag_setValueFalse(0x9F3);
+            _sumumbofx_entrypoint_16(actor_getAdditionalMem(actor, 1), 0.5f);
             actor->unk64_20 = 1;
     }
 }
@@ -66,7 +66,7 @@ int func_80800100_chjujubagfx(Actor *actor)
 
 s32 func_80800174_chjujubagfx(Actor *actor)
 {
-    if (func_80100094(actor, 1) != 0) {
+    if (actor_getAdditionalMem(actor, 1) != 0) {
         _sumumbofx_entrypoint_1(actor, 1);
     }
 }
@@ -80,9 +80,9 @@ void func_808001A8_chjujubagfx(Actor *actor)
 
     unk_0 = D_808004B8_chjujubagfx;
     offset = D_808004C4_chjujubagfx;
-    fx = func_80100094(actor, 1);
+    fx = actor_getAdditionalMem(actor, 1);
     // Cast cue: start fading out.
-    if (func_800DA298(0x9F3)) {
+    if (flag_getValue(0x9F3)) {
         func_8080000C_chjujubagfx(actor, 4);
     }
     // Follow the player (when Mumbo) or the NPC Mumbo.
@@ -115,14 +115,14 @@ void func_808001A8_chjujubagfx(Actor *actor)
             _sumumbofx_entrypoint_14(fx);
             _sumumbofx_entrypoint_7(fx, 28.0f, 0, 10, pos, offset.f, unk_0.f);
             if (_sumumbofx_entrypoint_22(fx) < 0.05f) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
     }
 }
 
 s32 func_808003D4_chjujubagfx(s32 actor, s32 gfx)
 {
-    _sumumbofx_entrypoint_8(func_80100094(actor, 1), gfx);
+    _sumumbofx_entrypoint_8(actor_getAdditionalMem(actor, 1), gfx);
 }
 
 // Spawns actor 0x2F9 at the player.

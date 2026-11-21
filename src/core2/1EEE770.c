@@ -27,7 +27,7 @@ typedef struct {
 extern LocalEntry D_80124A50[];
 extern void func_800B99CC(s32, s32, s32 *);
 extern s16 D_80124A58[];
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 func_800BEF00(f32 *, f32 *, f32 *, s32);
 typedef struct {
     s32 camera;
@@ -112,13 +112,13 @@ u8 *func_80115118(s32 camera)
 
     state = heap_alloc(0x14);
     *(s32 *) ((s8 *) state + 0) = camera;
-    cur_map = func_800EA05C();
+    cur_map = map_getCurrent();
     *(s32 *) ((s8 *) state + 4) = func_80114E80(cur_map);
     *(s8 *) ((s8 *) state + 0xC) = 0;
     *(s8 *) ((s8 *) state + 0xD) = 0;
     *(s8 *) ((s8 *) state + 0xE) = 1;
     *(f32 *) ((s8 *) state + 0x10) = 0.0f;
-    cur_map = func_800EA05C();
+    cur_map = map_getCurrent();
     map_id = (s16) cur_map;
     excluded = (s16 *) D_80124A58;
     while (*excluded != 0) {
@@ -144,7 +144,7 @@ void func_801151C4(State1151C4 *state)
     cam = func_8010FF80(state->camera);
     func_800CA7E4(cam, cam_pos);
     if (!func_800BEAAC(cam_pos, &water_y)) {
-        func_800EFA4C(ray_end, cam_pos[0], cam_pos[1] + 1e+04f, cam_pos[2]);
+        ml_vec3f_assign_value(ray_end, cam_pos[0], cam_pos[1] + 1e+04f, cam_pos[2]);
         hit = func_800BEF00(cam_pos, ray_end, hit_pos, 0x1F00);
         if (hit) {
             hit = (*(u32 *) (hit + 8) & 0x20000) ? 1 : 0;

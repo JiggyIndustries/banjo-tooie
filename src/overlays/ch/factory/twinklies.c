@@ -7,7 +7,7 @@ extern int D_80802260_chfactorytwinklies[];
 extern int D_808022A8_chfactorytwinklies[];
 extern int D_80802338_chfactorytwinklies[];
 extern int D_80802380_chfactorytwinklies[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern u32 func_800FDC28(u32);
 extern Actor *_subaddiefind_entrypoint_2(s32, s32);
 extern s32 func_800D211C(s32);
@@ -63,13 +63,13 @@ extern u8 D_80802468_chfactorytwinklies[];
 extern Actor *func_80106790(Unk80132ED0 *);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
 extern void func_800BA22C(s32, s32);
-extern f32 func_800DC178(f32, f32);
-extern s32 func_800D9078();
+extern f32 rand_fBounded(f32, f32);
+extern s32 timer_reachedZero();
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern s32 func_800D9154(f32 *, f32);
 extern void func_800F7ECC(s32, s32, f32);
-extern s32 func_800F54E4(void);
+extern s32 character_getActiveIndex(void);
 extern void func_800F82D4(s32, s32);
 extern void _susubgame_entrypoint_4(Actor *, void *);
 extern s32 _susubgame_entrypoint_10(Actor *, s32, s32, s32);
@@ -85,7 +85,7 @@ typedef struct {
     u8 pad_0[0x40];
     s32 local_0[4][3];
 } TwinkliesCounterState;
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800F849C(s32, f32);
 typedef struct {
     u8 pad_0[0x28];
@@ -128,10 +128,10 @@ typedef struct {
 extern u8 D_808021C0_chfactorytwinklies[];
 extern u8 D_80802414_chfactorytwinklies[];
 extern u8 D_80802428_chfactorytwinklies[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 func_800CEAD0(s32);
 extern void *_chlightfader_entrypoint_1();
-extern void func_8010A570(void *);
+extern void actor_disableCollision(void *);
 extern void func_80101FDC(void *, s32);
 extern void _subaddiefade_entrypoint_3(void *);
 extern f32 func_80101F24(void *);
@@ -146,7 +146,7 @@ extern s32 _subaddierouteDll_entrypoint_4(void *);
 extern void _subaddierouteDll_entrypoint_7(void *, void *, s32, s32, f32, s32);
 extern void _subaddierouteDll_entrypoint_6(void *, void *, s32, s32, f32, s32, s32);
 extern void _subaddierouteDll_entrypoint_5(void *, void *, s32, s32, f32, f32);
-extern void func_800FFAB0(void *);
+extern void actor_mark_delete(void *);
 extern void func_80103DFC(void *, f32 *);
 extern void func_800C8CB8(void *, f32 *);
 extern f32 func_80013970(f32);
@@ -190,9 +190,9 @@ int chfactorytwinklies_entrypoint_5()
 
 void func_80800048_chfactorytwinklies(Actor *actor)
 {
-    u8 *state = (u8 *) func_80100094(actor, 0);
+    u8 *state = (u8 *) actor_getAdditionalMem(actor, 0);
     s32 i;
-    s32 player = func_800F54E4();
+    s32 player = character_getActiveIndex();
 
     for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
         ((s32 *) state)[i] = 0;
@@ -200,11 +200,11 @@ void func_80800048_chfactorytwinklies(Actor *actor)
         ((s32(*)[3])(state + 0x40))[i][1] = 0;
         ((s32(*)[3])(state + 0x40))[i][2] = 0;
     }
-    func_800946C4(func_800F53D0(player), 1);
+    func_800946C4(character_getPlayerState(player), 1);
     _susubgame_entrypoint_0(actor, state + 0xAC, 0);
     _susubgame_entrypoint_11(0);
     func_800A16BC(1);
-    switch (func_800F5410(player)) {
+    switch (character_getTransform(player)) {
         case 10:
             func_800D2748(0xEF, 0x57);
             break;
@@ -234,10 +234,10 @@ void func_808001A0_chfactorytwinklies(Actor *actor)
     s32 i;
     s32 *row;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 3:
-            player = func_800F54E4();
+            player = character_getActiveIndex();
             func_800D2498(0xEF, ((s32 *) state)[player], 0);
             row = (s32 *) ((u8 *) state + player * 12);
             for (i = 0; i < 3; i++) {
@@ -248,14 +248,14 @@ void func_808001A0_chfactorytwinklies(Actor *actor)
             if (func_800CEAD0(0)) {
                 *(s32 *) (state + 0xA4) =
                     func_80800B80_chfactorytwinklies(actor, state + 0xA8);
-                func_800F7ECC(func_800F54E4(), 3, 0.0f);
-                func_800F8300(func_800F54E4(), 2, 0);
+                func_800F7ECC(character_getActiveIndex(), 3, 0.0f);
+                func_800F8300(character_getActiveIndex(), 2, 0);
                 func_80101FDC(actor, 4);
                 return;
             }
             // Pick a random colour for the next twinkly.
-            if (func_800D9154(&actor->unk58, func_800DC178(1.0f, 1.199996948f))) {
-                roll = func_800DC0C0();
+            if (func_800D9154(&actor->unk58, rand_fBounded(1.0f, 1.199996948f))) {
+                roll = rand_f();
                 if (roll < 0.1666f)
                     colour = 0;
                 else if (roll < 0.5f)
@@ -275,8 +275,8 @@ void func_808001A0_chfactorytwinklies(Actor *actor)
             }
             break;
         case 7:
-            if (func_800D0B68(0x3B, 1)) {
-                func_800F8300(func_800F54E4(), 2, 0);
+            if (collectable_isCollected(0x3B, 1)) {
+                func_800F8300(character_getActiveIndex(), 2, 0);
                 // Matching: empty block steers IDO's register allocation.
                 if (1) {
                 }
@@ -297,7 +297,7 @@ s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (event) {
         case 0x2E:
             func_80800748_chfactorytwinklies(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
@@ -310,7 +310,7 @@ s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
             return 1;
         case 0xB:
             if (arg == 0x15) {
-                func_800F82D4(func_800F54E4(), 0);
+                func_800F82D4(character_getActiveIndex(), 0);
                 func_80101FDC(actor, 7);
                 _susubgame_entrypoint_4(actor, state + 0xAC);
                 return 4;
@@ -325,7 +325,7 @@ s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
             _chmrtannoy_entrypoint_0();
             _susubgame_entrypoint_5(actor, state + 0xAC, 5, 1, 0);
             _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, actor->position, 0xA3);
-            func_800F82D4(func_800F54E4(), 2);
+            func_800F82D4(character_getActiveIndex(), 2);
             return 1;
         case 0x57:
             return _susubgame_entrypoint_3(actor, state + 0xAC, arg & 0xFFFF,
@@ -334,7 +334,7 @@ s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
             _chmrtannoy_entrypoint_0();
             _subaddiedialog_entrypoint_11(actor->unk0, func_800D395C() ? 0x1385 : 0x1344, 0x46,
                                           actor->position, 0xA3);
-            func_800F82D4(func_800F54E4(), 2);
+            func_800F82D4(character_getActiveIndex(), 2);
             break;
         default:
             return 0;
@@ -346,7 +346,7 @@ void func_8080064C_chfactorytwinklies(actor) Actor *actor;
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     func_800A16BC(0);
     if (func_800CEAA8(0)) {
         func_800CE88C(0, 0);
@@ -365,7 +365,7 @@ void func_808006C0_chfactorytwinklies(actor) Actor *actor;
     func_800CE8D8(0, duration, (s32) duration);
     func_800CE88C(0, 1);
     actor->unk58 = 0.01f;
-    if (func_800DA298(0x6A7))
+    if (flag_getValue(0x6A7))
         _subaddiemulti_entrypoint_4(0x17);
     func_800FDC28(12);
 }
@@ -375,7 +375,7 @@ void func_80800748_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
     u8 *state;
     Actor *found;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
         case 0x1344:
         case 0x1385:
@@ -394,7 +394,7 @@ void func_80800748_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
             _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0xA3);
             return;
         case 0xCEB:
-            func_800F82D4(func_800F54E4(), 0);
+            func_800F82D4(character_getActiveIndex(), 0);
             func_80101FDC(actor, 6);
             if (func_800D395C() != 0) {
                 if (choice > 0) {
@@ -411,7 +411,7 @@ void func_80800748_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
             found = _subaddiefind_entrypoint_2(0x21A, 0);
             if (found != 0) {
                 _subaddiefade_entrypoint_3(found);
-                func_8010A570(found);
+                actor_disableCollision(found);
             }
             _susubgame_entrypoint_4(actor, state + 0xAC);
             return;
@@ -421,7 +421,7 @@ void func_80800748_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
             return;
         case 0x1346:
             _susubgame_entrypoint_6(actor, state + 0xAC, 0x15, 0x10, 0);
-            func_800D1000(0x3B, 1, 0, 1, 0);
+            collectable_spawnItem(0x3B, 1, 0, 1, 0);
             return;
         case 0x1347:
         case 0x1374:
@@ -434,10 +434,10 @@ void func_80800748_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 choice)
 s32 func_808009EC_chfactorytwinklies(Actor *actor, s32 dialog_id, s32 unused)
 {
     s32 *scores;
-    scores = func_80100094(actor, 0);
+    scores = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
         case 0x1347:
-            return scores[func_800F54E4()];
+            return scores[character_getActiveIndex()];
         case 0x1345:
             return 0x28;
         case 0x1375:
@@ -459,14 +459,14 @@ void func_80800A84_chfactorytwinklies(Actor *actor, s32 colour)
         case 0:
         case 1:
         case 2:
-            state = func_80100094(actor, 0);
+            state = actor_getAdditionalMem(actor, 0);
             if (_susubgame_entrypoint_2(actor, state + 0xAC)) {
-                func_800EE7F8(pos, actor->position);
+                ml_vec3f_copy(pos, actor->position);
             } else {
                 func_800CD08C(((TwinklieNodeIndex *) actor)->local_0 - 1, pos);
             }
             pos[1] = 0.0f;
-            angle = func_800DC128(0, 359);
+            angle = rand_iBounded(0, 359);
             twinkly = func_80108528(colour + 0x443, pos, angle, &actor);
             twinkly->unk3C = actor->unk0;
             twinkly->actorData[5] = colour;
@@ -487,9 +487,9 @@ s32 func_80800B80_chfactorytwinklies(Actor *actor, s32 *dialog_arg)
     s32 is_replay;
     s32 record_result;
 
-    scores = func_80100094(actor, 0);
-    score = scores[func_800F54E4()];
-    has_jiggy = func_800D0A9C(0x3B, 1);
+    scores = actor_getAdditionalMem(actor, 0);
+    score = scores[character_getActiveIndex()];
+    has_jiggy = collectable_isSpawned(0x3B, 1);
     is_replay = func_800D395C();
     record_result = func_800D2054(0, 0x83, score);
     beat_record = record_result == 1 && (has_jiggy || is_replay);
@@ -524,11 +524,11 @@ void func_80800D00_chfactorytwinklies(actor) Actor *actor;
     s32 i;
     s32 total;
 
-    state = (TwinkliesCounterState *) func_80100094(actor, 0);
+    state = (TwinkliesCounterState *) actor_getAdditionalMem(actor, 0);
     for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
         total = state->local_0[i][0] + state->local_0[i][1] +
                   state->local_0[i][2];
-        func_800F849C(i, func_800F10B4((f32) total, 0.0f, 10.0f, 1.0f, 0.6f));
+        func_800F849C(i, ml_map_f((f32) total, 0.0f, 10.0f, 1.0f, 0.6f));
     }
 }
 
@@ -536,14 +536,14 @@ void func_80800DE0_chfactorytwinklies(actor) Actor *actor;
 {
     TwinkliesPlayers *state;
     s32 i;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     func_800A16BC(1);
     for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
         state->local_0[i] = 0;
         state->local_1[i][0] = 0;
         state->local_1[i][1] = 0;
         state->local_1[i][2] = 0;
-        func_800946C4(func_800F53D0(i), 1);
+        func_800946C4(character_getPlayerState(i), 1);
         func_800D2748(i + 0xC3, i + 0x5B);
     }
     _subaddiemulti_entrypoint_3(10);
@@ -564,7 +564,7 @@ void func_80800E9C_chfactorytwinklies(Actor *actor)
     phase = actor->unk70_10;
     switch (phase) {
         case 1:
-            if (!func_800C954C() && !func_800DA298(0x6AD)) {
+            if (!func_800C954C() && !flag_getValue(0x6AD)) {
                 _chmrtannoy_entrypoint_0();
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0xA3);
                 func_80101FDC(actor, 2);
@@ -580,9 +580,9 @@ void func_80800E9C_chfactorytwinklies(Actor *actor)
             alive_444 = _subaddiefind_entrypoint_9(0x444);
             phase = _subaddiefind_entrypoint_9(0x443);
             if (_subaddiefind_entrypoint_9(0x445) + phase + alive_444 < 4) {
-                delay = func_800DC178(1.0f, 1.199997f);
+                delay = rand_fBounded(1.0f, 1.199997f);
                 if (func_800D9154(&actor->unk58, delay / _gcstatusDll_entrypoint_11())) {
-                    roll = func_800DC0C0();
+                    roll = rand_f();
                     if (roll < 0.25f)
                         colour = 0;
                     else if (roll < 0.6f)
@@ -647,7 +647,7 @@ s32 dialog_id;
 s32 choice;
 {
     if (dialog_id == 0x1348) {
-        return *(s32 *) ((u8 *) func_80100094(actor, 0) + 0xA0) + 1;
+        return *(s32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0xA0) + 1;
     }
     return 0;
 }
@@ -663,7 +663,7 @@ void func_808011B0_chfactorytwinklies(Actor *actor)
     s32 dialog_id;
     s32 k;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     best = -1;
     for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
         sorted[i] = state->local_0[i];
@@ -702,7 +702,7 @@ void func_808013BC_chfactorytwinklies(Actor *actor, s32 show_winner)
 {
     s32 *scores;
     s32 i;
-    scores = func_80100094(actor, 0);
+    scores = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
         func_800D24E8(i + 0xC3, scores[i], 0);
         if (show_winner && scores[i + 8])
@@ -738,11 +738,11 @@ void func_808014B0_chfactorytwinklies(Actor *actor)
     s32 n;
     s32 pos;
     s32 i;
-    data = func_80100094(func_80106790(actor->unk3C), 0);
+    data = actor_getAdditionalMem(func_80106790(actor->unk3C), 0);
 
     if (func_800CEAA8(0) && !func_800CEAD0(0)) {
         for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
-            if (func_800F6C5C(i) && (func_800F55FC(i) & actor->actorData[4])) {
+            if (character_isStable(i) && (func_800F55FC(i) & actor->actorData[4])) {
                 n = data->cnt[i][actor->actorData[5]];
                 if (n > 0) {
                     pts = (3 - actor->actorData[5]) * n;
@@ -772,15 +772,15 @@ s32 arg;
         case 0x3D:
             func_800F5A2C(arg, 5, pos);
             twinkly = func_80108528(*(s32 *) ((u8 *) actor + 0x2C) + 0x443, pos,
-                                    func_800DC128(0, 0x167), &actor);
-            twinkly_data = (u8 *) func_80100094(twinkly, 0);
-            func_800EE7F8((f32 *) (twinkly_data + 0x1C), actor->position);
-            func_800EE7F8((f32 *) (twinkly_data + 0x10), pos);
+                                    rand_iBounded(0, 0x167), &actor);
+            twinkly_data = (u8 *) actor_getAdditionalMem(twinkly, 0);
+            ml_vec3f_copy((f32 *) (twinkly_data + 0x1C), actor->position);
+            ml_vec3f_copy((f32 *) (twinkly_data + 0x10), pos);
             func_80101FDC(twinkly, 5);
             func_80102FDC(twinkly, 0.2f);
             break;
         case 0x95:
-            if (func_800EA05C() == 0x17D)
+            if (map_getCurrent() == 0x17D)
                 owner = _subaddiefind_entrypoint_2(0x44D, 0);
             else
                 owner = _subaddiefind_entrypoint_2(0x442, 0);
@@ -800,7 +800,7 @@ f32 func_80801ED0_chfactorytwinklies();
 void func_8080171C_chfactorytwinklies(actor) Actor *actor;
 {
     u8 *route;
-    route = (u8 *) func_80100094(actor, 0);
+    route = (u8 *) actor_getAdditionalMem(actor, 0);
     func_8010A3E8(actor, 0.3f);
 
     if (actor->unk70_10 == 1) {
@@ -825,7 +825,7 @@ void func_8080171C_chfactorytwinklies(actor) Actor *actor;
     } else {
         func_8010D930(4, *(u32 *) ((u8 *) actor + 0x70) & 1, actor->position,
                       D_80802400_chfactorytwinklies);
-        func_8010A570(actor);
+        actor_disableCollision(actor);
         *(f32 *) ((u8 *) actor + 0x58) = 1.2f;
         ((u8 *) actor)[0x64] &= ~1;
     }
@@ -847,15 +847,15 @@ void func_808018A0_chfactorytwinklies(u8 *twinkly)
     s32 done;
     f32 blend;
     f32 pos[3];
-    route = func_80100094(twinkly, 0);
-    dt = func_800D8FF8();
+    route = actor_getAdditionalMem(twinkly, 0);
+    dt = time_getDelta();
     if ((u32) *(u16 *) (twinkly + 0x72) >> 10 != 4) {
         if (func_800CEAD0(0) != 0 && !((TwA *) *(u8 **) twinkly)->b13) {
             if (*(void **) (twinkly + 0x50) != NULL) {
                 *(void **) (twinkly + 0x50) =
                     _chlightfader_entrypoint_1(*(void **) (twinkly + 0x50), 0x3F266666, 2);
             }
-            func_8010A570(twinkly);
+            actor_disableCollision(twinkly);
             func_80101FDC(twinkly, 4);
             _subaddiefade_entrypoint_3(twinkly);
         }
@@ -900,7 +900,7 @@ void func_808018A0_chfactorytwinklies(u8 *twinkly)
                     func_8010C3A8(twinkly, 0x1325, unk_0);
                 }
             }
-            if (func_800D9078(twinkly + 0x58) != 0) {
+            if (timer_reachedZero(twinkly + 0x58) != 0) {
                 if (*(void **) (twinkly + 0x50) != NULL) {
                     *(void **) (twinkly + 0x50) =
                         _chlightfader_entrypoint_1(*(void **) (twinkly + 0x50), 0x3F800000, 2);
@@ -914,7 +914,7 @@ void func_808018A0_chfactorytwinklies(u8 *twinkly)
 
         case 3:
             if (!(((TwB *) twinkly)->b19)) {
-                tmp = func_800F10B4(*((f32 *) (twinkly + 0x28)), 0.0f, 0.6f, 1.0f, 0.0f);
+                tmp = ml_map_f(*((f32 *) (twinkly + 0x28)), 0.0f, 0.6f, 1.0f, 0.0f);
 
                 if (0.3f < tmp) {
                     twinkly[0x75] = twinkly[0x75] & ~0x10;
@@ -924,24 +924,24 @@ void func_808018A0_chfactorytwinklies(u8 *twinkly)
                 }
             }
             if (func_8080207C_chfactorytwinklies(twinkly) != 0) {
-                func_800FFAB0(twinkly);
+                actor_mark_delete(twinkly);
             }
 
         case 4:
             break;
 
         case 5:
-            done = func_800D9078(twinkly + 0x58);
+            done = timer_reachedZero(twinkly + 0x58);
             blend = func_800F12D4(*((f32 *) (twinkly + 0x58)), 0.0f, 1.2f, 1.0f, 0.0f);
-            *((f32 *) (twinkly + 0x44)) += func_800D8FF8() * 100.0f;
-            *((f32 *) (twinkly + 0x48)) += func_800D8FF8() * 60.0f;
-            tmp = func_800D8FF8();
+            *((f32 *) (twinkly + 0x44)) += time_getDelta() * 100.0f;
+            *((f32 *) (twinkly + 0x48)) += time_getDelta() * 60.0f;
+            tmp = time_getDelta();
             *((f32 *) (twinkly + 0x38)) =
                 func_800F15F8(*((f32 *) (twinkly + 0x38)), 1.0f, tmp + tmp);
             func_800EFE50(twinkly + 4, (u8 *) route + 0x10, (u8 *) route + 0x1C, blend);
             *((f32 *) (twinkly + 8)) += 80.0f * func_80013970(blend * 180.0f);
             if (done != 0) {
-                func_800FFAB0(twinkly);
+                actor_mark_delete(twinkly);
             }
     }
     if (*((void **) (twinkly + 0x50)) != NULL) {
@@ -990,7 +990,7 @@ s32 player;
     f32 pos[3];
 
     owner = func_80106790(actor->unk3C);
-    owner_data = func_80100094(owner, 0);
+    owner_data = actor_getAdditionalMem(owner, 0);
     sfx = func_800B53A4(12);
     func_80103DFC(actor, pos);
     func_800BABB8(sfx, pos, pos, 1.0f, D_8080243C_chfactorytwinklies);
@@ -999,18 +999,18 @@ s32 player;
     (*(s32(*)[3])(owner_data + 0x40 + player * 12))[actor->actorData[5]]++;
     func_8010D930(1, *(u32 *) ((u8 *) actor + 0x70) & 1, actor->position,
                   D_80802468_chfactorytwinklies);
-    func_800FFAB0(actor);
+    actor_mark_delete(actor);
 }
 
 f32 func_80801ED0_chfactorytwinklies(Actor *actor)
 {
     switch (*(s32 *) &actor->actorData[5]) {
         case 0:
-            return func_800DC178(800.0f, 900.0f);
+            return rand_fBounded(800.0f, 900.0f);
         case 1:
-            return func_800DC178(600.0f, 700.0f);
+            return rand_fBounded(600.0f, 700.0f);
         default:
-            return func_800DC178(400.0f, 500.0f);
+            return rand_fBounded(400.0f, 500.0f);
     }
 }
 
@@ -1033,24 +1033,24 @@ f32 func_80801FAC_chfactorytwinklies(Actor *actor)
 {
     switch (*(s32 *) &actor->actorData[5]) {
         case 0:
-            return func_800DC178(4.0f, 4.0f);
+            return rand_fBounded(4.0f, 4.0f);
         case 1:
-            return func_800DC178(4.0f, 4.0f);
+            return rand_fBounded(4.0f, 4.0f);
         default:
-            return func_800DC178(4.0f, 4.0f);
+            return rand_fBounded(4.0f, 4.0f);
     }
 }
 
 s32 func_80802020_chfactorytwinklies(u8 *twinkly)
 {
-    s32 done = func_800D9078(twinkly + 0x28);
+    s32 done = timer_reachedZero(twinkly + 0x28);
     *(f32 *) (twinkly + 8) = func_800F12D4(*(f32 *) (twinkly + 0x28), 0.0f, 0.6f, 0.0f, -250.0f);
     return done;
 }
 
 s32 func_8080207C_chfactorytwinklies(u8 *twinkly)
 {
-    s32 done = func_800D9078(twinkly + 0x28);
+    s32 done = timer_reachedZero(twinkly + 0x28);
     *(f32 *) (twinkly + 8) = func_800F12D4(*(f32 *) (twinkly + 0x28), 0.0f, 0.6f, -250.0f, 0.0f);
     return done;
 }

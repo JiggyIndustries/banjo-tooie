@@ -3,19 +3,19 @@
 #include "common.h"
 
 extern void *D_808007D0_chbanjocurrent;
-extern void func_800EE88C(f32 *, void *);
+extern void ml_vec3s_to_vec3f(f32 *, void *);
 extern int D_80800818_chbanjocurrent[];
-extern s32 func_800F54E4(void);
+extern s32 character_getActiveIndex(void);
 extern f32 func_800F5E7C(u32);
 extern f32 func_800F5F7C(u32);
 extern f32 func_80013A7C(f32);
-extern f32 func_800D8FF8(void);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EF3DC(f32 *, f32 *);
-extern void func_800EE97C(f32 *, f32 *, f32 *);
-extern void func_800EF334(f32 *, f32);
-extern void func_800EF174(f32 *, f32 *, f32);
-extern f32 func_800EEF94(f32 *);
+extern f32 time_getDelta(void);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_subtract(f32 *, f32 *);
+extern void ml_vec3f_cross_product(f32 *, f32 *, f32 *);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern void ml_vec3f_translate_scale(f32 *, f32 *, f32);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 func_800136D0(f32);
 extern f32 func_800137D4(f32);
 extern f32 func_80013788(void);
@@ -26,7 +26,7 @@ extern void func_80102EC0(), func_80107C2C(), func_8010A730();
 // Matching: the missing return leaves the call's result in v0.
 int func_80800000_chbanjocurrent()
 {
-    func_800F4C24(func_800F54E4());
+    func_800F4C24(character_getActiveIndex());
 }
 
 int chbanjocurrent_entrypoint_0()
@@ -57,7 +57,7 @@ void func_80800050_chbanjocurrent(u16 *vert_idx, f32 (*pos)[3], f32 (*uv)[2], s3
     verts = (u8 *) func_800B2840(model) + 0x18;
     for (i = 0; i != 3; i++) {
         vert = verts + vert_idx[i] * 0x10;
-        func_800EE88C(pos[i], vert);
+        ml_vec3s_to_vec3f(pos[i], vert);
         uv[i][0] = *(s16 *) (vert + 8);
         uv[i][1] = *(s16 *) (vert + 10);
         order[i] = i;
@@ -90,7 +90,7 @@ void func_808001D0_chbanjocurrent(Actor *actor)
     f32 move[3];
     if (!func_80800000_chbanjocurrent(actor))
         return;
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     state = func_8008FF94();
     if (!state)
         return;
@@ -111,27 +111,27 @@ void func_808001D0_chbanjocurrent(Actor *actor)
     if (actor->rotation[1] != 0.0f && actor->rotation[1] != (t = state))
         return;
     func_80800050_chbanjocurrent(tri, verts, uvs, order);
-    func_800EFB24(edge, verts[order[2]], verts[order[1]]);
+    ml_getdiff_vec3f(edge, verts[order[2]], verts[order[1]]);
     du = uvs[order[2]][0] - uvs[order[1]][0];
     if (du != 0.0f) {
         t = (uvs[order[0]][0] - uvs[order[1]][0]) / du;
         for (i = 0; i < 3; i++) {
             point[i] = verts[order[1]][i] + (edge[i] * t);
         }
-        func_800EFB24(dir, point, verts[order[0]]);
-        func_800EF2A0(dir);
+        ml_getdiff_vec3f(dir, point, verts[order[0]]);
+        ml_vec3f_normalizeMagnitude(dir);
     } else {
-        func_800EFD24(dir);
+        ml_vec3f_clear(dir);
     }
     // Matching: vert1 is an s32 holding the pointer; needed for the match.
     vert1 =verts[1];
-    func_800EF3DC(vert1, verts[0]);
-    func_800EF3DC(verts[2], verts[0]);
-    func_800EE97C(normal, verts[1], verts[2]);
-    func_800EF2A0(normal);
-    func_800EF334(dir, func_80013A7C(normal[1]) * 0.05f + 1.0f);
+    ml_vec3f_subtract(vert1, verts[0]);
+    ml_vec3f_subtract(verts[2], verts[0]);
+    ml_vec3f_cross_product(normal, verts[1], verts[2]);
+    ml_vec3f_normalizeMagnitude(normal);
+    ml_vec3f_apply_scale(dir, func_80013A7C(normal[1]) * 0.05f + 1.0f);
     func_80090794(move);
-    func_800EF174(move, dir, func_800D8FF8() * (u32) actor->unk74_7 * fade);
+    ml_vec3f_translate_scale(move, dir, time_getDelta() * (u32) actor->unk74_7 * fade);
     if (actor->rotation[1] != 0.0f) {
         func_800907C0(move);
     }
@@ -150,7 +150,7 @@ f32 func_80800514_chbanjocurrent(f32 *offset, f32 *out_xz, f32 phase)
     f32 speed;
     f32 scale;
 
-    dist = func_800EEF94(offset);
+    dist = ml_vec3f_magnitude(offset);
     wave = func_800137D4(func_800136D0((dist - phase) * 0.015707964f)) * 20.0f;
     speed = func_80013788() * 20.0f * 0.015707964f;
     if (dist != 0.0f) {
@@ -177,8 +177,8 @@ void func_808005F4_chbanjocurrent(Actor *actor)
     f32 push[2];
     if (!func_80800000_chbanjocurrent())
         return;
-    player = func_800F54E4();
-    actor->unk58 += (func_800D8FF8() * (f32) actor->unk74_7) * 4.0f;
+    player = character_getActiveIndex();
+    actor->unk58 += (time_getDelta() * (f32) actor->unk74_7) * 4.0f;
     state = func_8008FF94();
     if (!state)
         return;

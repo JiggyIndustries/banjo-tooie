@@ -4,9 +4,9 @@
 
 extern int D_80800130_chcamwaypoint[];
 extern void func_800EEBF0(f32 *, f32 *, f32);
-extern f32 func_800EEAA4(f32 *, f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
 extern void *func_80110014(s32);
-extern s32 func_800EFFB4(f32 *, f32, f32 *);
+extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
 extern void _ncbawaypoint_entrypoint_2(void *, f32 *, f32 *, f32);
 
 int chcamwaypoint_entrypoint_0()
@@ -17,7 +17,7 @@ int chcamwaypoint_entrypoint_0()
 void func_8080000C_chcamwaypoint(Actor *actor)
 {
     func_800EEBF0((f32 *) actor->actorData, actor->rotation, 1.0f);
-    *(f32 *) &actor->actorData[3] = func_800EEAA4(actor->position, (f32 *) actor->actorData);
+    *(f32 *) &actor->actorData[3] = ml_vec3f_dot_product(actor->position, (f32 *) actor->actorData);
 }
 
 // Feeds position and direction to the waypoint camera mode when the player is in range and the camera is in mode 2.
@@ -32,10 +32,10 @@ void func_8080005C_chcamwaypoint(Actor *actor)
     if (func_8010FAE4(player) == 2) {
         cam = func_80110014(player);
         radius = (f32) ((s32) actor->unk74_7 * 10);
-        func_8008FE68(player_pos);
-        if (!func_800EFFB4(actor->position, radius, player_pos)) {
+        activePlayer_getCoords(player_pos);
+        if (!position_isWithinRangeOf(actor->position, radius, player_pos)) {
             func_801107F0(cam, player_pos);
-            if (!func_800EFFB4(actor->position, radius, player_pos))
+            if (!position_isWithinRangeOf(actor->position, radius, player_pos))
                 return;
         }
         _ncbawaypoint_entrypoint_2(cam, actor->position, (f32 *) actor->actorData,

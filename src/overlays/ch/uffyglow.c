@@ -4,7 +4,7 @@
 
 extern u8 D_80800550_chchuffyglow[];
 extern u8 D_8080055C_chchuffyglow[];
-extern void *func_80100094();
+extern void *actor_getAdditionalMem();
 extern void func_800DE448(f32 *, f32 *, f32, s32, s32);
 typedef struct {
     f32 v[3];
@@ -16,10 +16,10 @@ typedef struct {
 } ChuffyGlowVertices;
 extern ChuffyGlowVertices D_80800568_chchuffyglow;
 extern Vec3f D_808005A4_chchuffyglow;
-extern f32 func_800D8FF8(void);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF334(f32 *, f32);
-extern void func_800EF3DC(f32 *, f32 *);
+extern f32 time_getDelta(void);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern void ml_vec3f_subtract(f32 *, f32 *);
 extern void func_800EF4E4(f32 *, f32, f32, f32, f32, f32);
 extern void func_800F18FC(f32 *, f32 *, f32 *);
 extern void func_80105834(), func_80107C2C(), func_80800484_chchuffyglow(),
@@ -42,7 +42,7 @@ s32 param_1;
     unk_0 = *(ChuffyVector40 *) D_80800550_chchuffyglow;
     unk_1 = *(ChuffyVector40 *) D_8080055C_chchuffyglow;
     anim_ctrl = func_80104248(actor);
-    bones = func_80100094(actor, 0);
+    bones = actor_getAdditionalMem(actor, 0);
     func_80102780(actor, unk_1.v);
     func_8008B304(anim_ctrl);
     anim_data = func_8008B4D4(anim_ctrl);
@@ -72,7 +72,7 @@ void func_80800180_chchuffyglow(Actor *actor)
     f32 *bone_rot;
     Vec3f *vertex;
 
-    base = func_80100094(actor, 0);
+    base = actor_getAdditionalMem(actor, 0);
     _chchuffy_entrypoint_1(actor->unk3C, (f32 *) actor->actorData,
                            (f32 *) &actor->actorData[4]);
     switch (actor->unk70_10) {
@@ -84,7 +84,7 @@ void func_80800180_chchuffyglow(Actor *actor)
                     actor->unk70_10 = 2;
                 }
             } else {
-                actor->unk58 -= func_800D8FF8();
+                actor->unk58 -= time_getDelta();
             }
             break;
         case 2:
@@ -96,15 +96,15 @@ void func_80800180_chchuffyglow(Actor *actor)
             if (_subaddiefade_entrypoint_0(actor) >= 7) {
                 _subaddiefade_entrypoint_1(actor, _subaddiefade_entrypoint_0(actor) - 7);
             } else {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
             break;
     }
     actor->unk64_20 = _chchuffy_entrypoint_1(actor->unk3C, (f32 *) actor->actorData,
                                                (f32 *) &actor->actorData[4]);
-    func_800EE7F8(base, (f32 *) actor->actorData);
-    func_800EF334(base, 0.006666666828f);
-    func_800EF3DC(base, offset.f);
+    ml_vec3f_copy(base, (f32 *) actor->actorData);
+    ml_vec3f_apply_scale(base, 0.006666666828f);
+    ml_vec3f_subtract(base, offset.f);
     func_800E3980(unk_0.f);
     bone_pos = base + 3;
     bone_rot = base + 18;
@@ -116,8 +116,8 @@ void func_80800180_chchuffyglow(Actor *actor)
         base[19 + i * 4] += 90.0f;
         base[20 + i * 4] = 180.0f - base[18 + i * 4];
         base[18 + i * 4] = 0.0f;
-        func_800EF334(bone_pos, 0.006666666828f);
-        func_800EF3DC(bone_pos, vertex->f);
+        ml_vec3f_apply_scale(bone_pos, 0.006666666828f);
+        ml_vec3f_subtract(bone_pos, vertex->f);
     }
 }
 

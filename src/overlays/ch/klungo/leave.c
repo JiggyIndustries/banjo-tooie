@@ -35,7 +35,7 @@ s32 func_80800060_chklungoleave(Actor *actor, s32 msg, s32 unused)
                 _capod_entrypoint_13(actor->unk0, 0, 6, 0x2911);
                 break;
             }
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             break;
         default:
             return 0;

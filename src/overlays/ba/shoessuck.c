@@ -3,21 +3,21 @@
 #include "common.h"
 #include "playerstate.h"
 
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 
 extern void func_8009BF5C(s32, f32);
 extern void baroll_setIdeal(s32, f32);
 extern f32 D_80800740_bashoessuck[];
 extern u32 D_80800800_bashoessuck[];
-extern void func_8009C128();
+extern void player_getCoords();
 extern s32 func_800C6A7C(f32 *, f32 *, f32 *, s32);
-extern void func_800EE7F8(void *, f32 *);
+extern void ml_vec3f_copy(void *, f32 *);
 extern f32 yaw_get(PlayerState *);
 extern f32 func_800F1DCC(f32, f32);
 extern f32 mlAbsF(f32);
 extern void _bamovespline_entrypoint_9(PlayerState *, f32);
-extern f32 func_800EEFD4(f32 *);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_magnitude_sq(f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern f32 func_800EFB8C(f32 *, f32 *);
 extern f32 func_800C82CC(void *, f32 *);
 extern void *func_800D7520(void *);
@@ -37,7 +37,7 @@ s32 bashoessuck_entrypoint_0(void *player, void *normal_out)
     s32 j;
     s32 i;
 
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     for (j = 0; j < 8; j++) {
         for (i = 0; i < 3; i++) {
             start[i] = pos[i] + D_80800740_bashoessuck[j * 6 + i];
@@ -47,19 +47,19 @@ s32 bashoessuck_entrypoint_0(void *player, void *normal_out)
         }
         if (func_800C6A7C(start, end, normal, 0x20020) != 0) {
             if (normal[1] < 0.8f) {
-                func_800EE7F8(normal_out, normal);
+                ml_vec3f_copy(normal_out, normal);
                 return 1;
             }
         }
     }
-    func_800EFA4C(normal_out, 0.0f, 1.0f, 0.0f);
+    ml_vec3f_assign_value(normal_out, 0.0f, 1.0f, 0.0f);
     return 0;
 }
 
 s32 bashoessuck_entrypoint_1(s32 player, s32 pos)
 {
     s32 prop;
-    func_8009C128(player);
+    player_getCoords(player);
     prop = _gccubesearch_entrypoint_1(0x16D, pos);
     if (prop) {
         _gspropctrl_entrypoint_11(prop, pos);
@@ -82,10 +82,10 @@ void bashoessuck_entrypoint_3(s32 player)
 void bashoessuck_entrypoint_4(s32 player)
 {
     extern f32 func_8009BB18(s32);
-    extern f32 func_800EEAA4(f32 *, f32 *);
+    extern f32 ml_vec3f_dot_product(f32 *, f32 *);
     extern f32 func_800F1C98(f32 *, f32 *);
     extern f32 func_80013AAC(f32);
-    extern void func_800EFA20(f32 *, f32 *, f32);
+    extern void ml_getScaledVec3f(f32 *, f32 *, f32);
     extern void func_800EF934(f32 *, f32 *, f32);
     extern void _bashoes_entrypoint_10(s32, f32);
     extern void func_800932BC(s32, f32);
@@ -109,7 +109,7 @@ void bashoessuck_entrypoint_4(s32 player)
     unk_1 = func_80092BC4();
     func_800932CC(player, 0);
     if (!_bamovespline_entrypoint_4(player)) {
-        func_800EFA4C(yaw_vec, 0.0f, func_8009BB18(player), 0.0f);
+        ml_vec3f_assign_value(yaw_vec, 0.0f, func_8009BB18(player), 0.0f);
         yaw_setIdeal(player, yaw_vec[1]);
         return;
     }
@@ -118,19 +118,19 @@ void bashoessuck_entrypoint_4(s32 player)
         func_800932CC(player, 1);
         _bashoes_entrypoint_10(player, 1.0f);
         axis_ptr = axis;
-        func_800EFA20(along_normal, normal, func_800EEAA4(pos, normal));
-        func_800EFB24(offset, pos, along_normal);
-        func_800EFA4C(up, 0.0f, 1.0f, 0.0f);
+        ml_getScaledVec3f(along_normal, normal, ml_vec3f_dot_product(pos, normal));
+        ml_getdiff_vec3f(offset, pos, along_normal);
+        ml_vec3f_assign_value(up, 0.0f, 1.0f, 0.0f);
         unk_0_ptr = &unk_0;
         if (normal[1] > 0.99f) {
             unk_0 = 0.0f;
             pitch = 0.0f;
             yaw = 0.0f;
         } else {
-            func_800EFA4C(flat_normal, normal[0], 0.0f, normal[2]);
+            ml_vec3f_assign_value(flat_normal, normal[0], 0.0f, normal[2]);
             func_800F1EA4(flat_normal, unk_0_ptr);
             pitch = func_80013AAC(func_800F1C98(up, normal));
-            func_800EE97C(axis, up, flat_normal);
+            ml_vec3f_cross_product(axis, up, flat_normal);
             yaw = (func_80013AAC(func_800F1C98(offset, axis_ptr)) - 90.0f) + 180.0f;
             if (offset[1] < 0.0f) {
                 yaw = 180.0f - yaw;
@@ -174,7 +174,7 @@ s32 bashoessuck_entrypoint_5(PlayerState *player, f32 *pos)
         return 0;
     func_8009BB24(player, velocity);
     velocity[1] = 0.0f;
-    if (func_800EEFD4(velocity) < 1.0f)
+    if (ml_vec3f_magnitude_sq(velocity) < 1.0f)
         return 0;
     yaw = yaw_get(player);
     marker = _gccubesearch_entrypoint_5((void **) D_80800800_bashoessuck, pos);
@@ -194,11 +194,11 @@ s32 bashoessuck_entrypoint_5(PlayerState *player, f32 *pos)
             _bashoes_entrypoint_11(player, 2);
             break;
     }
-    func_8009C128(player, player_pos);
+    player_getCoords(player, player_pos);
     spline_data = func_800D7520(spline);
     spline_t = func_800C82CC(spline_data, player_pos);
     func_800C7A68(spline_data, spline_t, spline_pos);
-    if (func_800EEB40(player_pos, spline_pos) < 1764.0f) {
+    if (ml_vec3f_distance_sq(player_pos, spline_pos) < 1764.0f) {
         baphysics_set_type(player, 0x12);
         _bamovespline_entrypoint_7(player, spline);
         _bamovespline_entrypoint_9(player, spline_t);

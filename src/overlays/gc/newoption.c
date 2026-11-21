@@ -21,7 +21,7 @@ typedef struct {
     s16 local_7;
 } NewOptionDrawState;
 extern void func_80100074();
-extern s32 func_80100094();
+extern s32 actor_getAdditionalMem();
 typedef struct {
     s16 local_0;
     u8 pad_0[0xA];
@@ -145,7 +145,7 @@ typedef struct {
     u8 pad_3[0x208];
     void *local_7;
 } NewOptionScroll27;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void _gczoombox_entrypoint_41(void *, f32);
 typedef struct NewOptionMainState {
     s16 local_s;
@@ -461,7 +461,7 @@ void gcnewoption_entrypoint_0(NewOptionMainState *menu)
                     }
                 }
             } else if (0.0f < menu->local_1) {
-                menu->local_1 -= func_800D8FF8();
+                menu->local_1 -= time_getDelta();
             }
             break;
         case 6:
@@ -608,7 +608,7 @@ s32 callback;
 s32 strings_id;
 {
     func_80100074(owner, storage_slot, 0x260);
-    gcnewoption_entrypoint_5(func_80100094(owner, storage_slot), unk_2, callback, strings_id,
+    gcnewoption_entrypoint_5(actor_getAdditionalMem(owner, storage_slot), unk_2, callback, strings_id,
                              owner[0]);
 }
 
@@ -658,7 +658,7 @@ s32 callback_arg;
 void gcnewoption_entrypoint_6(owner, storage_slot) s32 owner;
 s16 storage_slot;
 {
-    gcnewoption_entrypoint_7(func_80100094(owner, storage_slot));
+    gcnewoption_entrypoint_7(actor_getAdditionalMem(owner, storage_slot));
     func_80100074(owner, storage_slot, 0);
 
 }
@@ -1032,7 +1032,7 @@ void gcnewoption_entrypoint_30(u8 *menu, s16 *exclude)
     for (i = 0; i < *(s16 *) (menu + 4); i++) {
         unique = 0;
         do {
-            candidate = func_800DC128(12, 210);
+            candidate = rand_iBounded(12, 210);
             if (_gczoomboxdata_entrypoint_6(candidate)) {
                 key = _gczoomboxdata_entrypoint_5(candidate);
                 if (_gczoomboxdata_entrypoint_5(*(s16 *) (menu + 0x236)) != key) {
@@ -1243,7 +1243,7 @@ s32 func_80801E68_gcnewoption(u8 *menu)
                             (_gczoombox_entrypoint_3(*(s32 *) ((s8 *) menu + 0x20)) == 1) ||
                             (_gczoombox_entrypoint_3(*(s32 *) ((s8 *) menu + 0x20)) == 2) ||
                             (_gczoombox_entrypoint_3(*(s32 *) ((s8 *) menu + 0x20)) == 3) ||
-                            (func_800D9078(menu + 0x38) != 0)) {
+                            (timer_reachedZero(menu + 0x38) != 0)) {
                             _gczoombox_entrypoint_9(*(s32 *) ((s8 *) box_cursor + 0x3C));
                             if (*(f32 *) ((s8 *) box_cursor + 0x9C) == 0.0f) {
                                 *(f32 *) ((s8 *) box_cursor + 0x9C) =
@@ -1255,7 +1255,7 @@ s32 func_80801E68_gcnewoption(u8 *menu)
 else if ((_gczoombox_entrypoint_3((*(s32 *) ((s8 *) (box_cursor) + (0x38)))) == 1) ||
          (_gczoombox_entrypoint_3((*(s32 *) ((s8 *) (box_cursor) + (0x38)))) == 2) ||
          (_gczoombox_entrypoint_3((*(s32 *) ((s8 *) (box_cursor) + (0x38)))) == 3) ||
-         (func_800D9078(box_cursor + 0x98) != 0))
+         (timer_reachedZero(box_cursor + 0x98) != 0))
 {
     _gczoombox_entrypoint_9((*(s32 *) ((s8 *) (box_cursor) + (0x3C))));
 
@@ -1595,7 +1595,7 @@ case 3:
                 menu->local_2 = next_index;
                 menu->local_6 = menu->local_5;
             } else if (_gczoombox_entrypoint_3(menu->local_1) == 3) {
-                menu->local_6 -= func_800D8FF8();
+                menu->local_6 -= time_getDelta();
             }
         }
     }

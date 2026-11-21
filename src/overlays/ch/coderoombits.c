@@ -6,7 +6,7 @@ typedef union {
     s32 local_0;
     s16 local_1[2];
 } CodeRoomMessage;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 typedef struct {
     u8 *local_0;
     u8 local_1[6];
@@ -20,7 +20,7 @@ typedef struct {
     s16 local_3[1];
 } CodeProgress49;
 extern void _subaddiedialog_entrypoint_11();
-extern void func_800DA544();
+extern void flag_setValueTrue();
 extern void func_800FC660();
 typedef struct {
     s32 local_0;
@@ -32,7 +32,7 @@ typedef struct {
 } Broad42CodeEntry;
 extern void _gcfrontend_entrypoint_9();
 extern void func_800D3F2C();
-extern int func_800F54E4();
+extern int character_getActiveIndex();
 typedef struct {
     s32 f0;
     u8 pad[6];
@@ -58,7 +58,7 @@ typedef struct {
 extern Actor *func_80106790(Unk80132ED0 *);
 extern s32 func_800F3320(u8 *, u8 *, u8 *, f32);
 extern void func_800F2EA0();
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern s32 func_800F4A8C(s32, f32 *, f32);
 extern void func_8010D5DC(void);
 typedef struct {
@@ -74,8 +74,8 @@ typedef struct {
     s32 local_3;
 } Broad42CodeAnimation;
 extern u8 _chcoderoombits_entrypoint_2[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern int func_800D91EC(f32 *, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern int timer_reachedValueInc(f32 *, f32);
 typedef struct {
     f32 local_0;
     f32 local_1;
@@ -223,27 +223,27 @@ void func_80800058_chcoderoombits(Actor *actor)
     s32 player;
     s32 dialog_id;
 
-    state = func_80100094(actor, 0);
-    player = func_800F54E4();
-    func_800F5A00(player, player_pos);
+    state = actor_getAdditionalMem(actor, 0);
+    player = character_getActiveIndex();
+    character_getCoords(player, player_pos);
     switch (actor->unk70_10) {
         case 1:
-            if (!func_800DA298(0x6A)) {
-                if (func_8010C9B0(actor->position, 350) && func_800F64A4(player, 0x201)) {
-                    if (func_800C6E38(0x16))
+            if (!flag_getValue(0x6A)) {
+                if (func_8010C9B0(actor->position, 350) && character_includedInTransformMask(player, 0x201)) {
+                    if (ability_getValue(0x16))
                         dialog_id = 0x1140;
                     else
                         dialog_id = 0x115C;
                     _susubgame_entrypoint_5(actor, state, 4, 0, 0);
                     _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xE, actor->position,
                                                   0);
-                    func_800DA544(0x6A);
+                    flag_setValueTrue(0x6A);
                 }
-            } else if (func_800C6E38(0x16) && func_800F6478(player)) {
-                if (func_800EEAD4(actor->position, player_pos) > 100.0f) {
+            } else if (ability_getValue(0x16) && func_800F6478(player)) {
+                if (ml_vec3f_distance(actor->position, player_pos) > 100.0f) {
                     state[0x18] = 0;
-                } else if (!state[0x18] && func_800F6C5C(player) &&
-                           func_800F64A4(player, 0x201) && func_800F52B8(player, 0) != 6) {
+                } else if (!state[0x18] && character_isStable(player) &&
+                           character_includedInTransformMask(player, 0x201) && func_800F52B8(player, 0) != 6) {
                     func_800F497C(player);
                     func_800F49D4(player, func_8010D5DC, actor->unk0);
                     func_800F4A8C(player, actor->position, 0.6f);
@@ -257,9 +257,9 @@ void func_80800058_chcoderoombits(Actor *actor)
             break;
         case 2:
             if (func_800F5C94(player) == 4) {
-                if (!func_800DA298(0x6B)) {
+                if (!flag_getValue(0x6B)) {
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x1141, 6, 0, 0);
-                    func_800DA544(0x6B);
+                    flag_setValueTrue(0x6B);
                     func_80101FDC(actor, 3);
                 } else {
                     func_80101FDC(actor, 4);
@@ -271,7 +271,7 @@ void func_80800058_chcoderoombits(Actor *actor)
         case 4:
             if (func_800F5C94(player) != 4) {
                 func_80101FDC(actor, 1);
-                func_800946C4(func_800F53D0(player), 0);
+                func_800946C4(character_getPlayerState(player), 0);
             }
             break;
         case 5:
@@ -291,8 +291,8 @@ s32 func_8080033C_chcoderoombits(Actor *actor, s32 msg, CodeRoomMessage msg_data
             break;
         case 0x32:
             func_800DBEFC(func_800BEC10(), 4, pos);
-            func_800F7CF4(func_800F54E4(), 0x39, pos);
-            func_800946C4(func_800F53D0(func_800F54E4()), 1);
+            func_800F7CF4(character_getActiveIndex(), 0x39, pos);
+            func_800946C4(character_getPlayerState(character_getActiveIndex()), 1);
             break;
         case 0x95:
             func_808004B8_chcoderoombits(actor);
@@ -311,15 +311,15 @@ s32 unused;
     switch (dialog_id) {
         case 0x1140:
         case 0x115C:
-            _susubgame_entrypoint_4(actor, func_80100094(actor, 0));
+            _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));
             break;
         case 0x1141:
-            func_800F7F98(func_800F54E4(), 0);
+            func_800F7F98(character_getActiveIndex(), 0);
             func_80101FDC(actor, 4);
         case 0x115B:
             break;
         default:
-            func_800F7F98(func_800F54E4(), 0);
+            func_800F7F98(character_getActiveIndex(), 0);
             func_80101FDC(actor, 4);
     }
 }
@@ -331,8 +331,8 @@ Actor *actor;
     s16 *progress;
     s32 *seq;
 
-    state = func_80100094(actor, 0);
-    progress = (s16 *) ((u8 *) func_80100094(actor, 0) + 0x154);
+    state = actor_getAdditionalMem(actor, 0);
+    progress = (s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x154);
     seq = &D_808011F4_chcoderoombits;
     if (seq[0]) {
         do {
@@ -356,11 +356,11 @@ int func_8080052C_chcoderoombits(Actor *actor, u8 *cell)
     s32 glow_started;
     s32 alt_mode;
     s32 idx;
-    step = ((CodeProgress49 *) func_80100094(actor, 0))->local_3;
+    step = ((CodeProgress49 *) actor_getAdditionalMem(actor, 0))->local_3;
     plain_match = 0;
     alt_match = 0;
     glow_started = 0;
-    progress = func_80100094(actor, 0);
+    progress = actor_getAdditionalMem(actor, 0);
     for (seq = (CodeSequence49 *) &D_808011F4_chcoderoombits; seq->local_0;
          seq++, step++) {
         if (func_80800B40_chcoderoombits(actor, seq))
@@ -406,10 +406,10 @@ int func_8080052C_chcoderoombits(Actor *actor, u8 *cell)
         func_808004B8_chcoderoombits(actor);
         if (!alt_mode) {
             func_800FC660(0xF);
-            if (!func_800DA298(0x668)) {
-                func_800DA544(0x668);
+            if (!flag_getValue(0x668)) {
+                flag_setValueTrue(0x668);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x115A, 6, 0, 0);
-                func_800F7F98(func_800F54E4(), 1);
+                func_800F7F98(character_getActiveIndex(), 1);
                 return 1;
             }
         }
@@ -425,7 +425,7 @@ Broad42CodeEntry *entry;
     u8 *state;
     s32 i;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (entry == (Broad42CodeEntry *) &D_808011F4_chcoderoombits) {
         func_800FC660(0xE);
         state[0x19] = 1;
@@ -449,17 +449,17 @@ Broad42CodeEntry *entry;
             for (i = 0x80; i != 0x86; i++) {
                 _gcfrontend_entrypoint_9(i);
             }
-            func_800DA544(0xC08);
-            func_800DA544(0xC09);
-            func_800DA544(0xC0A);
-            func_800DA544(0xC0C);
+            flag_setValueTrue(0xC08);
+            flag_setValueTrue(0xC09);
+            flag_setValueTrue(0xC0A);
+            flag_setValueTrue(0xC0C);
     }
     if (entry->local_3) {
         if (func_80800FDC_chcoderoombits() == 1 && entry->local_4 == 0) {
             _subaddiedialog_entrypoint_11(actor->unk0, 0x115B, 6, 0, 0);
         }
         _subaddiedialog_entrypoint_11(actor->unk0, entry->local_3, 6, 0, 0);
-        func_800F7F98(func_800F54E4(), 1);
+        func_800F7F98(character_getActiveIndex(), 1);
     }
     return 1;
 }
@@ -470,9 +470,9 @@ void func_8080091C_chcoderoombits(actor) Actor *actor;
     s16 *progress;
     s32 *seq;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     progress = (s16 *) (state + 0x154);
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     *progress = 0;
     state[0x19] = 0;
     seq = &D_808011F4_chcoderoombits;
@@ -487,7 +487,7 @@ void func_8080091C_chcoderoombits(actor) Actor *actor;
 
 void func_80800998_chcoderoombits(actor) s32 actor;
 {
-    s16 *progress = (s16 *) ((u8 *) func_80100094(actor, 0) + 0x154);
+    s16 *progress = (s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x154);
     CodeEnt *seq;
     for (seq = ((CodeEnt *) &D_808011F4_chcoderoombits); seq->f0 != 0;
          seq++, progress++) {
@@ -555,7 +555,7 @@ case 2:
     }
     break;
 case 3:
-    if (func_800DA298(0xC0C)) {
+    if (flag_getValue(0xC0C)) {
         return 1;
     }
     }
@@ -571,7 +571,7 @@ case 3:
         s32 glid;
         s32 actor_id;
 
-        state = func_80100094(actor, 0);
+        state = actor_getAdditionalMem(actor, 0);
         actor_id = (s32) actor->unk0;
         glid = func_800BEA88(0);
         for (i = 0, cell = (Broad42CodeAnimation *) state; i != 0x1A;
@@ -582,22 +582,22 @@ case 3:
                     break;
 
 case 1:
-    if (func_800D91EC(&cell->local_2, 0.2f)) {
+    if (timer_reachedValueInc(&cell->local_2, 0.2f)) {
         cell->local_3 = 2;
     }
 
-cell->local_1 = func_800F10B4(cell->local_2, 0.0f, 0.2f, 0.0f, 1.0f);
+cell->local_1 = ml_map_f(cell->local_2, 0.0f, 0.2f, 0.0f, 1.0f);
 break;
 case 2:
     cell->local_1 = 1.0f;
     break;
 
 case 3:
-    if (func_800D91EC(&cell->local_2, 0.6f)) {
+    if (timer_reachedValueInc(&cell->local_2, 0.6f)) {
         cell->local_3 = 0;
     }
 
-cell->local_1 = func_800F10B4(cell->local_2, 0.0f, 0.6f, 1.0f, 0.0f);
+cell->local_1 = ml_map_f(cell->local_2, 0.0f, 0.6f, 1.0f, 0.0f);
 }
 if (glid) {
     _glid_entrypoint_0(glid, i + 1, _chcoderoombits_entrypoint_2, actor_id);
@@ -612,7 +612,7 @@ s32 index;
     s32 state;
     f32 q;
     int t;
-    entry = (u8 *) func_80100094(actor, 0) + index * 12;
+    entry = (u8 *) actor_getAdditionalMem(actor, 0) + index * 12;
     state = *((s32 *) (entry + 0x24));
     switch (state) {
         case 3:
@@ -639,7 +639,7 @@ void func_80800E28_chcoderoombits(actor) Actor *actor;
     s32 i;
     f32 progress;
 
-    cells = (CodeRoomCells *) func_80100094(actor, 0);
+    cells = (CodeRoomCells *) actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 26; i++) {
         switch (cells->local_0[i].local_2) {
             case 0:
@@ -665,7 +665,7 @@ void chcoderoombits_entrypoint_2(s32 index, Vtx *src, Vtx *dst, s32 count,
     u8 color[4];
 
     actor = func_80106790(glid_ctx);
-    colors = func_80100094(actor, 0);
+    colors = actor_getAdditionalMem(actor, 0);
     func_800F3320(color, src->v.cn, D_80801318_chcoderoombits,
                   colors->local_0[index].local_0);
     end = count + src;

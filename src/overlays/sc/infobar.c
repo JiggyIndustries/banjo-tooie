@@ -47,7 +47,7 @@ typedef struct {
     f32 slide;
     f32 slide_speed;
 } InfobarTransition;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern int D_80800D5C_scinfobar[];
 typedef struct {
     u8 pad_0[8];
@@ -197,7 +197,7 @@ void scinfobar_entrypoint_1(u8 *bar)
 void scinfobar_entrypoint_2(InfobarTransition *bar)
 {
     f32 dt;
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     switch (bar->state) {
         case 0x64:
         case 0x66:

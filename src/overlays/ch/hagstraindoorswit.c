@@ -8,7 +8,7 @@ extern int D_80800080_chhagstraindoorswitch[];
 s32 func_80800000_chhagstraindoorswitch(void *this, s32 msg)
 {
     if (msg == 7) {
-        func_80101180(0x38C, 7, 0);
+        event_sendToActorsOfType(0x38C, 7, 0);
         return 1;
     }
     _chswitch_entrypoint_10(this, msg);

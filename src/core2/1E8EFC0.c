@@ -39,7 +39,7 @@ typedef struct {
 } S_B58D4;
 extern void func_800B5450();
 extern u32 D_80128144[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern int func_800BA28C(u32);
 extern u8 D_80127F20[];
 extern s32 func_800B5548(s32);
@@ -117,7 +117,7 @@ void func_800B592C(void)
 {
     u32 *entry;
     u32 *end;
-    f32 delta = func_800D8FF8();
+    f32 delta = time_getDelta();
     entry = &((u32 *) D_80127F34)[0]; end = &D_80128144[0];
     do {
         if ((entry[2] >> 31) && entry[1]) {

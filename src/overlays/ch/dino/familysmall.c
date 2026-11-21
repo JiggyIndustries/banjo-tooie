@@ -2,7 +2,7 @@
 // charge, wobbling and bouncing growth, camera-shaking landing), then sets its "grown" flags.
 #include "common.h"
 
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 typedef union {
     s32 word;
     void *pointer;
@@ -12,11 +12,11 @@ extern u16 D_80800E94_chdinofamilysmall[][4];
 extern void _gcdialogcamera_entrypoint_3(void *, f32);
 extern s32 _capod_entrypoint_14(void);
 extern f32 B_80800F94_chdinofamilysmall[];
-extern void *func_80100094(Actor *, u32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void func_800DF500(f32, f32, f32);
 extern void func_800DE498(s32, f32 *, f32 *, f32, s32, void *);
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 extern void *D_80800F20_chdinofamilysmall;
 extern f32 func_80103EAC(Actor *);
 extern f32 _sumumbofx_entrypoint_21(void *);
@@ -24,7 +24,7 @@ extern f32 _sumumbofx_entrypoint_26(void *);
 extern void _sumumbofx_entrypoint_7(void *, f32, s32, s32, f32 *, s32, s32);
 extern void _sumumbofx_entrypoint_5(void *, f32);
 extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern f32 func_800138D0(f32);
 extern f32 func_80013970(f32);
@@ -43,12 +43,12 @@ void func_80800000_chdinofamilysmall(Actor *actor)
 {
     if (_glcutDll_entrypoint_20())
         func_808008B4_chdinofamilysmall(actor, 10);
-    else if (!func_800DA298(0x15F))
+    else if (!flag_getValue(0x15F))
         func_808008B4_chdinofamilysmall(actor, 1);
     else
         func_808008B4_chdinofamilysmall(actor, 9);
     ((f32 *) actor->actorData)[7] = actor->position[1];
-    func_800EFA4C((f32 *) &actor->actorData[4], 1.0f, 1.0f, 1.0f);
+    ml_vec3f_assign_value((f32 *) &actor->actorData[4], 1.0f, 1.0f, 1.0f);
 }
 
 // Update: runs the Mumbo enlarge spell sequence (states 3-8).
@@ -74,66 +74,66 @@ void func_80800090_chdinofamilysmall(Actor *actor)
             _chdinofamilyfx_entrypoint_0(actor);
             break;
         case 2:
-            if (func_800DA298(0x9DE)) {
+            if (flag_getValue(0x9DE)) {
                 func_808008B4_chdinofamilysmall(actor, 3);
             }
             _chdinofamilyfx_entrypoint_0(actor);
             break;
         case 3:
             func_80103DFC(actor, pos_3);
-            _sumumbofx_entrypoint_7(func_80100094(actor, 1), func_80103EAC(actor), 0, 0x28,
+            _sumumbofx_entrypoint_7(actor_getAdditionalMem(actor, 1), func_80103EAC(actor), 0, 0x28,
                                     pos_3, 0, 0);
-            _sumumbofx_entrypoint_14(func_80100094(actor, 1));
-            if (_sumumbofx_entrypoint_27(func_80100094(actor, 1))) {
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 1));
+            if (_sumumbofx_entrypoint_27(actor_getAdditionalMem(actor, 1))) {
                 func_808008B4_chdinofamilysmall(actor, 4);
             }
             _chdinofamilyfx_entrypoint_0(actor);
             break;
         case 4:
             func_80103DFC(actor, pos_4);
-            _sumumbofx_entrypoint_7(func_80100094(actor, 1), func_80103EAC(actor), 0, 0x28,
+            _sumumbofx_entrypoint_7(actor_getAdditionalMem(actor, 1), func_80103EAC(actor), 0, 0x28,
                                     pos_4, 0, 0);
-            _sumumbofx_entrypoint_14(func_80100094(actor, 1));
-            _sumumbofx_entrypoint_5(func_80100094(actor, 1), 2.0f);
-            if (_sumumbofx_entrypoint_27(func_80100094(actor, 1))) {
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 1));
+            _sumumbofx_entrypoint_5(actor_getAdditionalMem(actor, 1), 2.0f);
+            if (_sumumbofx_entrypoint_27(actor_getAdditionalMem(actor, 1))) {
                 func_808008B4_chdinofamilysmall(actor, 5);
             }
             break;
         case 5:
             func_80103DFC(actor, pos_5);
-            _sumumbofx_entrypoint_7(func_80100094(actor, 1), func_80103EAC(actor), 0, 0x28,
+            _sumumbofx_entrypoint_7(actor_getAdditionalMem(actor, 1), func_80103EAC(actor), 0, 0x28,
                                     pos_5, 0, 0);
-            _sumumbofx_entrypoint_14(func_80100094(actor, 1));
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 1));
             actor->position[1] = func_800F12D4(
-                _sumumbofx_entrypoint_26(func_80100094(actor, 1)), 0.0f, 1.0f, 0.0f, 800.0f);
+                _sumumbofx_entrypoint_26(actor_getAdditionalMem(actor, 1)), 0.0f, 1.0f, 0.0f, 800.0f);
             actor->position[1] += *(f32 *) ((u8 *) actor + 0x34);
-            if (_sumumbofx_entrypoint_27(func_80100094(actor, 1))) {
+            if (_sumumbofx_entrypoint_27(actor_getAdditionalMem(actor, 1))) {
                 func_808008B4_chdinofamilysmall(actor, 6);
             }
             break;
         case 6:
             func_80103DFC(actor, pos_6);
-            if (_sumumbofx_entrypoint_21(func_80100094(actor, 1)) > 2.0f) {
+            if (_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1)) > 2.0f) {
                 if (!actor->unk64_20) {
                     _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                      D_80800EE8_chdinofamilysmall);
                     actor->unk64_20 = 1;
                 }
-                actor->scale = func_800F12D4(_sumumbofx_entrypoint_21(func_80100094(actor, 1)),
+                actor->scale = func_800F12D4(_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1)),
                                                4.0f, 2.0f, 0.5f, 0.50f);
                 *(f32 *) ((u8 *) actor + 0x30) = *(f32 *) ((u8 *) actor + 0x2C) =
                     *(f32 *) ((u8 *) actor + 0x28) =
-                        func_800F12D4(_sumumbofx_entrypoint_21(func_80100094(actor, 1)), 4.0f,
+                        func_800F12D4(_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1)), 4.0f,
                                       2.0f, 1.0f, 2.0f);
             } else {
-                ease = func_800F10B4(_sumumbofx_entrypoint_21(func_80100094(actor, 1)), 2.0f,
+                ease = ml_map_f(_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1)), 2.0f,
                                         0.0f, 1.0f, 0.0f);
                 if (!actor->unk64_19) {
                     _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                      D_80800EFC_chdinofamilysmall);
                     actor->unk64_19 = 1;
                 }
-                actor->scale = func_800F12D4(_sumumbofx_entrypoint_21(func_80100094(actor, 1)),
+                actor->scale = func_800F12D4(_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1)),
                                                2.0f, 0.0f, 0.50f, 1.0f);
                 *(f32 *) ((u8 *) actor + 0x28) =
                     func_800138D0(ease * 3.0f * 360.0f) * ease + 1.0f;
@@ -143,26 +143,26 @@ void func_80800090_chdinofamilysmall(Actor *actor)
                     func_800138D0(ease * 4.0f * 360.0f) * ease + 1.0f;
             }
             _sumumbofx_entrypoint_7(
-                func_80100094(actor, 1),
+                actor_getAdditionalMem(actor, 1),
                 func_80103EAC(actor) *
-                    (func_80013970(_sumumbofx_entrypoint_26(func_80100094(actor, 1)) * 180.0f) *
+                    (func_80013970(_sumumbofx_entrypoint_26(actor_getAdditionalMem(actor, 1)) * 180.0f) *
                          2.0f +
                      1.0f),
                 0, 0x28, pos_6, 0, 0);
-            _sumumbofx_entrypoint_14(func_80100094(actor, 1));
-            if (_sumumbofx_entrypoint_27(func_80100094(actor, 1))) {
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 1));
+            if (_sumumbofx_entrypoint_27(actor_getAdditionalMem(actor, 1))) {
                 func_808008B4_chdinofamilysmall(actor, 7);
             }
             break;
         case 7:
             func_80103DFC(actor, pos_7);
-            _sumumbofx_entrypoint_7(func_80100094(actor, 1), func_80103EAC(actor), 0, 0x28,
+            _sumumbofx_entrypoint_7(actor_getAdditionalMem(actor, 1), func_80103EAC(actor), 0, 0x28,
                                     pos_7, 0, 0);
-            _sumumbofx_entrypoint_14(func_80100094(actor, 1));
-            spell_time = _sumumbofx_entrypoint_21(func_80100094(actor, 1));
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 1));
+            spell_time = _sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1));
             if (spell_time <= (0.55f * 3.0f) && spell_time >= 1.05f) {
                 actor->position[1] =
-                    func_800138D0(func_800F10B4(spell_time, (0.55f * 3.0f), 1.05f, 0.0f, 90.0f)) *
+                    func_800138D0(ml_map_f(spell_time, (0.55f * 3.0f), 1.05f, 0.0f, 90.0f)) *
                     800.0f;
                 actor->position[1] += *(f32 *) ((u8 *) actor + 0x34);
             } else if (spell_time < 1.05f) {
@@ -207,29 +207,29 @@ s32 state;
             *(s32 *) &vec[2] = 0;
             *(s32 *) &vec[3] = 0;
             _sumumbofx_entrypoint_0(actor, 1, 0x28, _chmumbopad_entrypoint_0(7));
-            _sumumbofx_entrypoint_2(func_80100094(actor, 1));
-            _sumumbofx_entrypoint_25(func_80100094(actor, 1), 0x7D, &vec[1]);
-            _sumumbofx_entrypoint_24(func_80100094(actor, 1), 0.2f);
-            _sumumbofx_entrypoint_15(func_80100094(actor, 1), 3.0f);
+            _sumumbofx_entrypoint_2(actor_getAdditionalMem(actor, 1));
+            _sumumbofx_entrypoint_25(actor_getAdditionalMem(actor, 1), 0x7D, &vec[1]);
+            _sumumbofx_entrypoint_24(actor_getAdditionalMem(actor, 1), 0.2f);
+            _sumumbofx_entrypoint_15(actor_getAdditionalMem(actor, 1), 3.0f);
             _capod_entrypoint_13(actor->unk0, 0, 0x15, 0x210);
             func_8010A800(actor, 2);
             break;
         case 4:
-            _sumumbofx_entrypoint_18(func_80100094(actor, 1), 2.0f);
+            _sumumbofx_entrypoint_18(actor_getAdditionalMem(actor, 1), 2.0f);
             _chglowbo_entrypoint_6();
             break;
         case 5:
-            _sumumbofx_entrypoint_17(func_80100094(actor, 1), 3.0f);
+            _sumumbofx_entrypoint_17(actor_getAdditionalMem(actor, 1), 3.0f);
             break;
         case 6:
             actor->unk64_19 = 0;
             actor->unk64_20 = 0;
-            _sumumbofx_entrypoint_20(func_80100094(actor, 1), 4.0f);
+            _sumumbofx_entrypoint_20(actor_getAdditionalMem(actor, 1), 4.0f);
             actor->position[1] = *(f32 *) &actor->actorData[7] + 800.0f;
             break;
         case 7:
             actor->unk74_30 = 0;
-            _sumumbofx_entrypoint_16(func_80100094(actor, 1), 3.0f);
+            _sumumbofx_entrypoint_16(actor_getAdditionalMem(actor, 1), 3.0f);
             *((u8 *) actor + 0x77) &= ~0xF;
             actor->scale = 1.0f;
             break;
@@ -237,9 +237,9 @@ s32 state;
             _sumumbofx_entrypoint_1(actor, 1);
             func_8010A800(actor, 0);
             actor->position[1] = *(f32 *) &actor->actorData[7];
-            func_800DA524(0x9DE);
-            func_800DA544(0x9DF);
-            func_800DA544(0x15F);
+            flag_setValueFalse(0x9DE);
+            flag_setValueTrue(0x9DF);
+            flag_setValueTrue(0x15F);
             break;
         case 9:
         case 10:
@@ -253,7 +253,7 @@ s32 func_80800AF4_chdinofamilysmall(Actor *actor, s32 msg, DinoMessage30 arg)
     switch (msg) {
         case 0xB:
             _capod_entrypoint_14();
-            func_80101180(0x290, 0x33, 1);
+            event_sendToActorsOfType(0x290, 0x33, 1);
             return 4;
         case 0x4B:
             func_80101FDC(actor, 2);
@@ -286,25 +286,25 @@ void func_80800C10_chdinofamilysmall(Actor *actor, s32 gfx)
     f32 *unk_1;
     s32 i;
 
-    if (func_80100094(actor, 1)) {
-        _sumumbofx_entrypoint_9(func_80100094(actor, 1), gfx);
+    if (actor_getAdditionalMem(actor, 1)) {
+        _sumumbofx_entrypoint_9(actor_getAdditionalMem(actor, 1), gfx);
     }
     if (actor->unk70_10 == 6) {
         func_801015D0(actor);
         for (i = 4, unk_0 = B_80800FA0_chdinofamilysmall,
             unk_1 = B_80800F94_chdinofamilysmall;
              i != 0; i--, unk_0 -= 3, unk_1 -= 3) {
-            func_800EE7F8(unk_0, unk_1);
+            ml_vec3f_copy(unk_0, unk_1);
             if (unk_0[0] != 0.0f && unk_0[1] != 0.0f && unk_0[2] != 0.0f) {
                 func_800DF744(3, 1);
                 func_800DF500(unk_0[0], unk_0[1], unk_0[2]);
                 func_800DF410(160 - i * 30);
                 func_800DF830(2);
                 func_800DE498(gfx, actor->position, actor->rotation, actor->scale, 0,
-                              func_800D674C(actor->unk0->unk14));
+                              asset_load(actor->unk0->unk14));
             }
         }
-        func_800EE7F8(B_80800F70_chdinofamilysmall, (f32 *) &actor->actorData[4]);
+        ml_vec3f_copy(B_80800F70_chdinofamilysmall, (f32 *) &actor->actorData[4]);
         if (((f32 *) actor->actorData)[4] != 0.0f && ((f32 *) actor->actorData)[5] != 0.0f &&
             ((f32 *) actor->actorData)[6] != 0.0f) {
             func_800DF500(((f32 *) actor->actorData)[4], ((f32 *) actor->actorData)[5],
@@ -312,8 +312,8 @@ void func_80800C10_chdinofamilysmall(Actor *actor, s32 gfx)
         }
     }
     func_801018A4(actor, gfx);
-    if (func_80100094(actor, 1)) {
-        _sumumbofx_entrypoint_8(func_80100094(actor, 1), gfx);
+    if (actor_getAdditionalMem(actor, 1)) {
+        _sumumbofx_entrypoint_8(actor_getAdditionalMem(actor, 1), gfx);
     }
 }
 

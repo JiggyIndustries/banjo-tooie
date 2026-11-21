@@ -94,17 +94,17 @@ void babounce_entrypoint_4(PlayerState *self, s32 mode)
     self->bounce->unk0 = 1.2f;
     self->bounce->unk4 = 1.4f;
     func_800A32C4(self, target);
-    func_8009C128(self, pos);
+    player_getCoords(self, pos);
     func_800F1E6C(target, pos, aim);
     // Reaction kinds 0xE and 0x10 launch the player on a ballistic arc toward a point.
     if ((reaction_kind == 0xE) || (reaction_kind == 0x10)) {
         func_80800008_babounce(self, 3);
         func_8009FFD8(self, 1, 1, 2, 1);
-        yaw_setIdeal(self, func_800136E4(aim[0]));
+        yaw_setIdeal(self, ml_normalizeAngle_f(aim[0]));
         self->bounce->unk1C = func_80099A40(self);
         flight_time = func_8009F3BC(self, pos[1], target[1], (aim[1] = func_80099A34(self)),
                              self->bounce->unk1C);
-        func_800EFB24(velocity, target, pos);
+        ml_getdiff_vec3f(velocity, target, pos);
         velocity[0] = velocity[0] / flight_time;
         velocity[2] = velocity[2] / flight_time;
         velocity[1] = aim[1];
@@ -114,7 +114,7 @@ void babounce_entrypoint_4(PlayerState *self, s32 mode)
     } else {
         // Otherwise knock back away from the attacker with the reaction speeds.
         func_80800008_babounce(self, 2);
-        yaw_setIdeal(self, func_800136E4(aim[0] + 180.0f));
+        yaw_setIdeal(self, ml_normalizeAngle_f(aim[0] + 180.0f));
         baphysics_set_target_horizontal_velocity(self, _bareact_entrypoint_4(self));
         baphysics_set_target_yaw(self, aim[0]);
         baphysics_set_horizontal_velocity(self, aim[0],

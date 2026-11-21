@@ -10,7 +10,7 @@ typedef struct {
 extern void _gcnewoption_entrypoint_1(void *, s32);
 extern void _gcnewoption_entrypoint_32(void *, s16);
 extern void _gcnewoption_entrypoint_31(void *, s32, s16);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void _chmole_training_entrypoint_0(void);
 extern void _gcnewoption_entrypoint_14(void *, s32, s32, s32, f32);
 extern int D_80800F30_chmole_training[];
@@ -37,7 +37,7 @@ void func_80800BA8_chmole_training();
 
 s32 func_80800000_chmole_training(Actor *actor)
 {
-    if (func_80100094(actor, 0)) {
+    if (actor_getAdditionalMem(actor, 0)) {
         _gcnewoption_entrypoint_6(actor, 0);
     }
 }
@@ -46,7 +46,7 @@ void func_80800034_chmole_training(MoleS *actor, s32 unk_1)
 {
     u32 state = actor->f72;
     if (state == 5 || state == 7 || state == 6) {
-        _gcnewoption_entrypoint_1(func_80100094(actor, 0), unk_1);
+        _gcnewoption_entrypoint_1(actor_getAdditionalMem(actor, 0), unk_1);
     }
 }
 
@@ -72,12 +72,12 @@ void func_80800088_chmole_training(Actor *actor)
                 func_80800A48_chmole_training(actor);
                 break;
             case 5:
-                _gcnewoption_entrypoint_0(func_80100094(actor, 0));
+                _gcnewoption_entrypoint_0(actor_getAdditionalMem(actor, 0));
                 break;
             case 7:
                 _gcnewoption_entrypoint_6(actor, 0);
                 ability = *(s8 *) (D_80800E34_chmole_training + (s32) actor->unk54 * 8);
-                if (ability != -1 && !func_800C6E38(ability)) {
+                if (ability != -1 && !ability_getValue(ability)) {
                     func_80101FDC(actor, 8);
                     return;
                 }
@@ -115,10 +115,10 @@ void func_80800270_chmole_training(actor) Actor *actor;
 {
     switch ((u32) actor->unk54) {
         case 6:
-            if (!func_800DA298(0x53)) {
+            if (!flag_getValue(0x53)) {
                 if (_sumole_entrypoint_6(actor, -1, 350.0f))
                     func_80101FDC(actor, 2);
-            } else if ((func_8008FD70() & 0x701) && _sumole_entrypoint_1(actor, -1, 0, 0)) {
+            } else if ((activePlayer_getTransformationBit() & 0x701) && _sumole_entrypoint_1(actor, -1, 0, 0)) {
                 func_80101FDC(actor, 2);
             }
             break;
@@ -129,7 +129,7 @@ void func_80800270_chmole_training(actor) Actor *actor;
         case 4:
         case 5:
         case 7:
-            if ((func_8008FD70() & 0x701) && _sumole_entrypoint_1(actor, -1, 0, 0))
+            if ((activePlayer_getTransformationBit() & 0x701) && _sumole_entrypoint_1(actor, -1, 0, 0))
                 func_80101FDC(actor, 2);
     }
 }
@@ -138,8 +138,8 @@ void func_808003D4_chmole_training(actor) Actor *actor;
 {
     switch ((u32) actor->unk54) {
         case 6:
-            if (!func_800DA298(0x53)) {
-                func_800DA3B8(0x53, 1);
+            if (!flag_getValue(0x53)) {
+                flag_setValue(0x53, 1);
             }
             break;
         case 0:
@@ -242,7 +242,7 @@ void chmole_training_entrypoint_0(Unk80132ED0 *menu, s32 unk_1, s32 index, s32 e
 void func_808008E4_chmole_training(Actor *actor, void *menu, s32 count)
 {
     s32 i;
-    _gcnewoption_entrypoint_32(menu, func_800DA298(0x578) ? 0xF : 0x9E);
+    _gcnewoption_entrypoint_32(menu, flag_getValue(0x578) ? 0xF : 0x9E);
     for (i = 0; i < count; i++) {
         _gcnewoption_entrypoint_31(menu, i, (i & 1) ? 0xD : 0xC);
     }
@@ -254,7 +254,7 @@ void func_80800988_chmole_training(Actor *actor, s32 unk_1, s32 count)
     void *menu;
 
     _gcnewoption_entrypoint_4(actor, 0, _chmole_training_entrypoint_0, 0, 0x184A);
-    menu = func_80100094(actor, 0);
+    menu = actor_getAdditionalMem(actor, 0);
     _gcnewoption_entrypoint_8(menu, unk_1);
     _gcnewoption_entrypoint_9(menu, count);
     _gcnewoption_entrypoint_10(menu, 0);

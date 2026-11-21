@@ -47,7 +47,7 @@ typedef struct {
     f32 elapsed;
     f32 speed;
 } LightState30;
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 typedef struct {
     u8 pad_0[4];
     s32 start[3];
@@ -72,8 +72,8 @@ typedef struct {
     void (*on_finish)(LightUpdate27 *);
 } LightCallbacks27;
 extern LightCallbacks27 D_80800A00_sulights[];
-extern f32 func_800D8FF8(void);
-extern void func_800EE830(s32 *, s32 *);
+extern f32 time_getDelta(void);
+extern void ml_vec3i_copy(s32 *, s32 *);
 
 typedef struct {
     u32 header;
@@ -146,7 +146,7 @@ void func_8080021C_sulights(LightState30 *state)
     s32 i;
     s32 color[3];
     f32 sign;
-    sign = func_800DC0C0() > 0.5f ? 1.0f : -1.0f;
+    sign = rand_f() > 0.5f ? 1.0f : -1.0f;
     func_800C8900(state->light, color);
     for (i = 0; i < 3; i++) {
         color[i] += sign * (state->speed * state->range[i] * state->elapsed);
@@ -194,7 +194,7 @@ void sulights_entrypoint_0(s32 light, s32 *from, s32 *to, f32 duration)
     } else {
         tween->duration = duration;
     }
-    func_800EE830(tween->start, from);
+    ml_vec3i_copy(tween->start, from);
     for (i = 0; i != 3; i++) {
         tween->delta[i] = to[i] - from[i];
     }
@@ -329,7 +329,7 @@ void sulights_entrypoint_9(void)
     LightUpdate27 *end;
     f32 dt;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     end = vector_end(D_80127EF0);
     for (slot = vector_begin(D_80127EF0); slot < end; slot++) {
         if (slot->kind) {

@@ -35,7 +35,7 @@ void func_80800064_bskazstilt(PlayerState *self)
         baphysics_set_target_horizontal_velocity(self, 0.0f);
         return;
     }
-    baphysics_set_target_horizontal_velocity(self, func_800F1214(stick_pos, 80.0f, 500.0f));
+    baphysics_set_target_horizontal_velocity(self, ml_mapNormal_f(stick_pos, 80.0f, 500.0f));
 }
 
 // Ticks the long-leg alarm and plays a sound when the timer runs out.
@@ -340,7 +340,7 @@ void bskazstilt_entrypoint_17(PlayerState *self)
     if ((bakey_released(self, BUTTON_A) != 0) && (vel_y > 0.0f)) {
         baphysics_reset_gravity(self);
     }
-    height_delta = func_8009C150(self) - func_80096364(self);
+    height_delta = player_getCoordVertical(self) - player_getGroundHeight(self);
     switch (self->unk15C.word) {
         case 0:
             if ((vel_y < 100.0f) || (height_delta < 10.0f)) {
@@ -362,7 +362,7 @@ void bskazstilt_entrypoint_17(PlayerState *self)
             }
             break;
         case 2:
-            func_8008B10C(anim_ctrl, func_800F10B4(height_delta, self->unk170, 1, self->unk16C, 0.6703f));
+            func_8008B10C(anim_ctrl, ml_map_f(height_delta, self->unk170, 1, self->unk16C, 0.6703f));
             func_8009D2F0(self, 1, 0.5f);
             if (player_isStable(self) != 0) {
                 func_8009FE58(self);
@@ -443,7 +443,7 @@ void bskazstilt_entrypoint_21(PlayerState *self)
         func_800F1EA4(&stick_vec, &target_yaw);
         func_8009D2F0(self, 1, 0.5f);
         baphysics_set_target_horizontal_velocity(
-            self, func_800F10B4(func_8009BFD8(self), 20.0f, 60, 550, 700.0f));
+            self, ml_map_f(func_8009BFD8(self), 20.0f, 60, 550, 700.0f));
         baphysics_set_target_yaw(self, target_yaw);
         _badust_entrypoint_1(self);
     } else {

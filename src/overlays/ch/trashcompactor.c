@@ -5,9 +5,9 @@
 extern int D_80800918_chtrashcompactor[];
 extern int D_80800960_chtrashcompactor[];
 extern int D_808009A8_chtrashcompactor[];
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void func_800C87DC(f32 *);
-extern void func_80101180(s32, s32, s32);
+extern void event_sendToActorsOfType(s32, s32, s32);
 extern Actor *func_801084B0(s32, Actor **);
 extern s32 _capod_entrypoint_14(void);
 extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
@@ -18,14 +18,14 @@ extern f32 _subaddieaudioloop_entrypoint_8(Actor *, void *, s32, f32);
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
 extern void _capod_entrypoint_13(Unk80132ED0 *, s32, s32, s32);
 extern void _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, f32 *, s32);
-extern s32 func_800D9078(f32 *);
+extern s32 timer_reachedZero(f32 *);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 extern void func_800E15CC(s32, f32, f32);
 extern void func_800187B4(s32, f32, f32, f32);
 extern Actor *func_80106790(Unk80132ED0 *);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void func_80104004(Actor *, f32 *, f32 *);
 
 int chtrashcompactor_entrypoint_0(void)
@@ -53,8 +53,8 @@ void func_80800030_chtrashcompactor(u8 *actor)
 {
     f32 unk_0[3];
 
-    func_800EE7F8(actor + 0x18, actor + 4);
-    func_800EE7F8(actor + 0x28, actor + 4);
+    ml_vec3f_copy(actor + 0x18, actor + 4);
+    ml_vec3f_copy(actor + 0x28, actor + 4);
     *(f32 *) ((s8 *) actor + 0x2C) = 0.0f;
     if (((u32) (u16) *(u16 *) ((s8 *) actor + 0x76) >> 7) == 0x32) {
         *(s32 *) ((s8 *) actor + 0x50) = 0x08000000;
@@ -73,19 +73,19 @@ void func_808000BC_chtrashcompactor(Actor *actor)
     s32 has_deflect;
     f32 player_pos[3];
 
-    player = func_800F54E4();
-    unk_1 = func_800F64A4(player, 0x10000);
+    player = character_getActiveIndex();
+    unk_1 = character_includedInTransformMask(player, 0x10000);
     has_deflect = 0;
-    if (!unk_1 && !func_800DA298(0x1A0)) {
+    if (!unk_1 && !flag_getValue(0x1A0)) {
         if (func_800F6438(player) && func_800F6478(player) && actor->unk74_7 == 0x33) {
-            func_800F5A00(player, player_pos);
+            character_getCoords(player, player_pos);
             if (player_pos[0] > -2500.0f && player_pos[2] > -800.0f) {
                 actor->unk64_19 = 1;
                 _capod_entrypoint_13(actor->unk0, 0, 8, 0x10);
-                func_80101180(0x3A7, 10, 1);
+                event_sendToActorsOfType(0x3A7, 10, 1);
                 _chmrtannoy_entrypoint_0();
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1334, 0x44, actor->position, 0xA3);
-                func_800DA544(0x1A0);
+                flag_setValueTrue(0x1A0);
                 func_80101FDC(actor, 2);
                 actor->unk58 = 8.0f;
             }
@@ -108,7 +108,7 @@ void func_808000BC_chtrashcompactor(Actor *actor)
             }
             break;
         case 2:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 actor->unk64_20 = 1;
                 func_80101FDC(actor, 3);
                 actor->unk58 = 0.45f;
@@ -117,7 +117,7 @@ void func_808000BC_chtrashcompactor(Actor *actor)
         case 3: {
             s32 done;
             f32 blend;
-            done = func_800D9078(&actor->unk58);
+            done = timer_reachedZero(&actor->unk58);
             blend = func_800F12D4(actor->unk58, 0.0f, 0.45f, 1.0f, 0.0f);
             func_800EFE50(actor->position, (f32 *) &actor->actorData[0],
                           (f32 *) &actor->actorData[4], blend);
@@ -139,8 +139,8 @@ void func_808000BC_chtrashcompactor(Actor *actor)
         case 4: {
             s32 done;
             f32 height;
-            done = func_800D9078(&actor->unk58);
-            height = func_800F10B4(actor->unk58, 0.0f, 0.85f, 400.0f, 800.0f);
+            done = timer_reachedZero(&actor->unk58);
+            height = ml_map_f(actor->unk58, 0.0f, 0.85f, 400.0f, 800.0f);
             *(f32 *) &actor->actorData[7] = height;
             if (done) {
                 func_80101FDC(actor, 5);
@@ -149,16 +149,16 @@ void func_808000BC_chtrashcompactor(Actor *actor)
             break;
         }
         case 5:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80101FDC(actor, 6);
                 actor->unk58 = 0.15f;
             }
             break;
         case 6: {
             s32 done;
-            done = func_800D9078(&actor->unk58);
+            done = timer_reachedZero(&actor->unk58);
             *(f32 *) &actor->actorData[7] =
-                func_800F10B4(actor->unk58, 0.0f, 0.15f, 800.0f, 400.0f);
+                ml_map_f(actor->unk58, 0.0f, 0.15f, 800.0f, 400.0f);
             if (done) {
                 if (!actor->unk64_20) {
                     func_80090708(0);
@@ -173,7 +173,7 @@ void func_808000BC_chtrashcompactor(Actor *actor)
         case 7: {
             s32 done;
             f32 blend;
-            done = func_800D9078(&actor->unk58);
+            done = timer_reachedZero(&actor->unk58);
             blend = func_800F12D4(actor->unk58, 0.0f, 0.45f, 0.0f, 1.0f);
             func_800EFE50(actor->position, (f32 *) &actor->actorData[0],
                           (f32 *) &actor->actorData[4], blend);
@@ -193,7 +193,7 @@ void func_808000BC_chtrashcompactor(Actor *actor)
         }
         case 8:
             has_deflect = 1;
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80101FDC(actor, 1);
             }
     }
@@ -201,15 +201,15 @@ void func_808000BC_chtrashcompactor(Actor *actor)
     if (actor->unk3C) {
         Actor *linked;
         linked = func_80106790(actor->unk3C);
-        func_800EE7F8(linked->position, actor->position);
+        ml_vec3f_copy(linked->position, actor->position);
         linked->position[1] += *(f32 *) &actor->actorData[7];
     }
     if (has_deflect) {
         f32 corner_a[3];
         f32 corner_b[3];
         func_80104004(actor, corner_a, corner_b);
-        func_800EF04C(corner_a, actor->position);
-        func_800EF04C(corner_b, actor->position);
+        ml_vec3f_add(corner_a, actor->position);
+        ml_vec3f_add(corner_b, actor->position);
         _sudeflect_entrypoint_2(corner_a, corner_b, 10);
     }
 }
@@ -229,8 +229,8 @@ s32 func_80800684_chtrashcompactor(Actor *actor, s32 event, s32 value)
         case 0x95:
             actor->unk3C = 0;
             func_80108B04(actor, 0);
-            if (!func_800DA298(0x1A0))
-                func_80101180(0x3A7, 10, 0);
+            if (!flag_getValue(0x1A0))
+                event_sendToActorsOfType(0x3A7, 10, 0);
             break;
         case 0xB:
             if (value == 8)
@@ -258,7 +258,7 @@ s32 func_808007A4_chtrashcompactor(s32 actor)
 s32 func_808007DC_chtrashcompactor(void *this, s32 next_state)
 {
     if (next_state == 7) {
-        func_80101180(0x3B7, 7, 0);
+        event_sendToActorsOfType(0x3B7, 7, 0);
     } else {
         _chswitch_entrypoint_10(this, next_state);
     }

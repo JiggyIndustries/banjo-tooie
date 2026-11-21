@@ -14,7 +14,7 @@ typedef union {
     s32 word;
     Unk80132ED0 *marker;
 } TntBoxEventPayload;
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 extern void *func_801027F4(Actor *);
 extern void func_800DE448(f32 *, void *, f32, s32, void *);
 extern int D_80800A80_chtntbox[];
@@ -28,7 +28,7 @@ typedef struct {
     u32 steering : 1;
     u32 pad_2 : 29;
 } TntBoxSteering29;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 func_80101E14(Actor *, f32);
 extern s32 D_808008D0_chtntbox[];
 extern s32 D_808008F4_chtntbox[];
@@ -37,14 +37,14 @@ extern s32 D_80800938_chtntbox[];
 extern void func_800BBCB8(f32 *, void *, f32, s32, void *);
 extern void func_800E1610(s32, f32, f32, f32 *);
 extern void func_80018820(s32, f32, f32);
-extern f32 func_800DC178(f32, f32);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
 extern u8 D_80800A3C_chtntbox[];
 extern Actor *func_801084B0(s32, Actor **);
 extern f32 func_80103EAC(Actor *);
 extern f32 func_800EFB8C(f32 *, f32 *);
-extern f32 func_800F0E00(f32, f32);
+extern f32 ml_max_f(f32, f32);
 extern f32 func_80102D78(Actor *, f32 *);
 extern void func_800EEC30(f32 *, f32, f32, f32);
 extern u8 D_80800A78_chtntbox[];
@@ -74,7 +74,7 @@ void func_80800044_chtntbox(Actor *actor)
     switch (actor->unk70_10) {
         case 1:
             if (actor->unk58 > 0.0f) {
-                actor->unk58 -= func_800D8FF8();
+                actor->unk58 -= time_getDelta();
             } else {
                 if (((TntBoxSteering29 *) actor)->steering)
                     triggered = _subaddiejoy_entrypoint_6(actor, 1) == 1;
@@ -100,7 +100,7 @@ void func_8080015C_chtntbox(actor, unk_0) Actor *actor;
 s32 unk_0;
 {
     f32 pos[3];
-    func_800EE7F8(pos, actor->position);
+    ml_vec3f_copy(pos, actor->position);
     pos[1] += 80.0f;
     func_800BBCB8(pos, 0, actor->scale * 1.2f, 4, &D_808008D0_chtntbox);
     func_800BBCB8(pos, pos, actor->scale * 1.2f, 0x10, &D_808008F4_chtntbox);
@@ -111,10 +111,10 @@ s32 unk_0;
     func_800E1610(0, 20.0f, 0.9f, pos);
     func_80018820(0, 2.0f, 0.25f);
     if (func_8010CEF8(actor, (s32) (actor->scale * 300.0f))) {
-        func_800F7A7C(func_800F54E4(), -1, 2, 5, actor->position);
+        func_800F7A7C(character_getActiveIndex(), -1, 2, 5, actor->position);
     }
     if (!func_80107070(actor, 3)) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     }
 }
 
@@ -141,7 +141,7 @@ void func_80800358_chtntbox(Actor *actor)
         func_800DF830(3);
         func_800DF410(_subaddiefade_entrypoint_0(actor));
         func_800DE448(actor->position, func_801027F4(actor), actor->scale * 0.25f, 0,
-                      func_800D674C(0x6AC));
+                      asset_load(0x6AC));
     }
 }
 
@@ -154,8 +154,8 @@ f32 *center;
 
     emitter = func_800B53A4(8);
     for (i = 0; i < 8; i++) {
-        func_800EEB9C(offset, i * 45.0f, func_800DC178(60.0f, 80.0f));
-        func_800EF04C(offset, center);
+        ml_vec3f_getVecFromYaw(offset, i * 45.0f, rand_fBounded(60.0f, 80.0f));
+        ml_vec3f_add(offset, center);
         func_800BABB8(emitter, offset, center, 0.6f, D_80800A3C_chtntbox);
     }
 }
@@ -174,7 +174,7 @@ void func_808004F8_chtntbox(actor) Actor *actor;
     func_8010D254(tnt->actorData);
     tnt->position[1] += 180.0f;
     unk_0 = func_80103EAC(actor);
-    range = func_800F0E00(unk_0, func_800EFB8C(tnt->position, (f32 *) tnt->actorData));
+    range = ml_max_f(unk_0, func_800EFB8C(tnt->position, (f32 *) tnt->actorData));
     height = tnt->position[1] - *(f32 *) &tnt->actorData[1];
     if (height <= -range) {
         height = range - 10.0f;
@@ -195,12 +195,12 @@ void func_80800624_chtntbox(Actor *actor)
 {
     f32 dt;
     f32 pos[3];
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     actor->rotation[0] += 750.0f * dt;
     actor->rotation[2] += 40.0f * dt;
     func_808007B0_chtntbox(actor);
     if (func_8010B990(actor, 0x400007) & 0x20) {
-        func_800EE7F8(pos, actor->position);
+        ml_vec3f_copy(pos, actor->position);
         pos[1] += 80.0f;
         func_800BBCB8(pos, 0, actor->scale, 4, &D_808008D0_chtntbox);
         func_800BBCB8(pos, pos, actor->scale, 0x10, &D_808008F4_chtntbox);
@@ -211,11 +211,11 @@ void func_80800624_chtntbox(Actor *actor)
         if (func_8010CEF8(actor, 0xA0)) {
             func_80090494(5, actor->position);
         }
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
     if (!func_800BFA1C(actor->position)) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
     *(f32 *) ((u8 *) actor + 0x2C) += -3800.0f * dt;

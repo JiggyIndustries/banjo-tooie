@@ -44,7 +44,7 @@ u8 *gsmaker_entrypoint_1(s32 asset_id)
     *(s32 *) ((s8 *) stream + 0x18) = -1;
     *(s32 *) ((s8 *) stream + 0x1C) = -1;
     *(s16 *) ((s8 *) stream + 0x20) = (s16) asset_id;
-    data = func_800D674C(*(s16 *) ((s8 *) stream + 0x20));
+    data = asset_load(*(s16 *) ((s8 *) stream + 0x20));
     *(s32 *) ((s8 *) stream + 0) = data;
     *(s32 *) ((s8 *) stream + 4) = data;
     func_800D70D0(1);

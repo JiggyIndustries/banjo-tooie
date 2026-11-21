@@ -39,11 +39,11 @@ extern void func_8009E830(void *, int);
 extern void *baanim_getAnimCtrlPtr(PlayerState *);
 extern void _chflysaucer_entrypoint_0(s32, f32);
 extern s32 D_80800A90_bsride[];
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
-extern f32 func_800EEF94(f32 *);
-extern f32 func_800D8FF8(void);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
+extern f32 time_getDelta(void);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 
 // Find the ridden vehicle and lock the player to it.
 // Matching: the extra pointer temporary is needed for the match.
@@ -95,7 +95,7 @@ int func_8080018C_bsride(Actor *player)
 {
     func_80800000_bsride();
     baanim_playForDuration_loopSmooth(player, 0x256, 0x3F666666);
-    func_8009C128(player, (Actor *) ((char *) player + 0x16C));
+    player_getCoords(player, (Actor *) ((char *) player + 0x16C));
 }
 
 // Scale the ride animation duration by the vehicle's speed.
@@ -108,11 +108,11 @@ void func_808001CC_bsride(PlayerState *player)
     f32 pos[3];
 
     next_state = 0;
-    func_8009C128(player, pos);
-    func_800EFB24(delta, pos, &player->unk16C);
-    func_800EE7F8(&player->unk16C, pos);
-    dist = func_800EEF94(delta);
-    duration = func_800F10B4(dist / func_800D8FF8(), 0.0f, 2000.0f, 0.9f, 0.22f);
+    player_getCoords(player, pos);
+    ml_getdiff_vec3f(delta, pos, &player->unk16C);
+    ml_vec3f_copy(&player->unk16C, pos);
+    dist = ml_vec3f_magnitude(delta);
+    duration = ml_map_f(dist / time_getDelta(), 0.0f, 2000.0f, 0.9f, 0.22f);
     anctrl_setDuration(baanim_getAnimCtrlPtr(player), duration);
     if (!player->unk15C.word)
         next_state = 0x2F;

@@ -3,10 +3,10 @@
 #include "common.h"
 
 extern int D_80800610_chdrips[];
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern u8 D_80800658_chdrips[];
 extern void func_800BABB8(s32, void *, void *, f32, void *);
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern u8 D_80800698_chdrips[];
 extern void _chdrips_entrypoint_1(void);
 extern void _chdrips_entrypoint_2(void);
@@ -21,9 +21,9 @@ typedef struct {
     u8 in_water;
     u8 pad_11[3];
 } DripPoint49;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void *func_800CC63C(s32, s32);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern s32 _subaddie3d_entrypoint_0(f32 *, f32, f32, f32 *);
 extern s32 _subaddie3d_entrypoint_1(f32 *, f32, f32, f32 *);
 extern void func_80105834(), func_80107C2C(), func_8010A730(), func_80800260_chdrips(),
@@ -38,7 +38,7 @@ void chdrips_entrypoint_1(Actor *actor, f32 *pos)
 {
     u16 pitch;
 
-    pitch = (u32) (func_800DC178(1.0f, 1.4f) * 1023.0f);
+    pitch = (u32) (rand_fBounded(1.0f, 1.4f) * 1023.0f);
     func_800C4140((pitch << 21) + 0xBBD53, pos, 0x5DC012C);
     _fxripple_entrypoint_0(0, pos);
 }
@@ -51,7 +51,7 @@ void chdrips_entrypoint_2(s32 unk_0, f32 *pos)
     func_800BA6B0(emitter, -50, 0, -50, 50, 0, 50);
     func_800BA4D0(emitter, (s16) (s32) pos[1]);
     func_800BABB8(emitter, pos, 0, 1.0f, D_80800658_chdrips);
-    pitch = (u32) (func_800DC178(1.0f, 1.4f) * 1023.0f);
+    pitch = (u32) (rand_fBounded(1.0f, 1.4f) * 1023.0f);
     func_800C4140((pitch << 21) + 0xBBD52, pos, 0x5DC012C);
 }
 
@@ -63,8 +63,8 @@ void func_80800260_chdrips(actor) Actor *actor;
     s32 emitter;
 
     chance = (actor->rotation[1] * 0.333f) * 0.0027777778f;
-    if (func_800DC298(chance)) {
-        point = func_80100094(actor, 0);
+    if (rand_percentChance(chance)) {
+        point = actor_getAdditionalMem(actor, 0);
         emitter = func_800B53A4(1);
         point += actor->unk6C_0 * 0x14;
         if (point[0x10]) {
@@ -75,7 +75,7 @@ void func_80800260_chdrips(actor) Actor *actor;
         func_800BA4D0(emitter, (s16) (s32) *(f32 *) (point + 0xC));
         func_800BABB8(emitter, point, 0, 1.0f, D_80800698_chdrips);
         func_800BA22C(emitter, 1);
-        actor->unk6C_0 = func_800DC128(0, actor->unk74_7);
+        actor->unk6C_0 = rand_iBounded(0, actor->unk74_7);
     }
 }
 
@@ -96,14 +96,14 @@ void func_80800394_chdrips(Actor *actor)
         ((DripActorCount *) actor)->count = 60;
     ((DripActorCount *) actor)->count -= 50;
     func_80100074(actor, 0, ((DripActorCount *) actor)->count * sizeof(DripPoint49));
-    point = func_80100094(actor, 0);
+    point = actor_getAdditionalMem(actor, 0);
     node_count = func_800CC5F4((*(u32 *) ((u8 *) actor + 0x70) >> 25) - 1);
     for (i = 0; i < (s32) ((DripActorCount *) actor)->count; i++, point++) {
         node =
-            func_800CC63C((*(u32 *) ((u8 *) actor + 0x70) >> 25) - 1, func_800DC128(0, node_count));
-        angle = func_800DC178(0.0f, 359.0f);
-        func_800EEB9C(point->pos, angle, func_800DC178(0.0f, (f32) node[6]));
-        func_800EF04C(point->pos, node);
+            func_800CC63C((*(u32 *) ((u8 *) actor + 0x70) >> 25) - 1, rand_iBounded(0, node_count));
+        angle = rand_fBounded(0.0f, 359.0f);
+        ml_vec3f_getVecFromYaw(point->pos, angle, rand_fBounded(0.0f, (f32) node[6]));
+        ml_vec3f_add(point->pos, node);
         if (!_subaddie3d_entrypoint_0(point->pos, 0.0f, -5000.0f, &point->land_y))
             point->land_y = *(f32 *) ((u8 *) node + 4);
         if (!_subaddie3d_entrypoint_1(point->pos, 0.0f, -5000.0f, &water_y))

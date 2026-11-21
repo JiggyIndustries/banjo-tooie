@@ -15,9 +15,9 @@ void func_80800000_chwitchyentrygates(Actor *actor)
     f32 swing_angle;
     s32 flag;
     if (_sujiggy_entrypoint_20(2U) != 0) {
-        func_800DA544(FLAG_394_PROGRESS_OPENED_WORLD_WW);
+        flag_setValueTrue(FLAG_394_PROGRESS_OPENED_WORLD_WW);
     }
-    if ((func_800D3E40(0xB) != 0) && (_glcutDll_entrypoint_19(0x7CU) == 0)) {
+    if ((cheat_isActive(0xB) != 0) && (_glcutDll_entrypoint_19(0x7CU) == 0)) {
         flag = -1;
         func_80101FDC(actor, 4);
     } else {
@@ -44,7 +44,7 @@ void func_808000B8_chwitchyentrygates(Actor *actor)
             func_800C3F48(0x66509D6D);
             door->unk64_20 = 1;
             *(f32 *) ((u8 *) door + 0x34) = 1.5f;
-        } else if (func_800D90A4((u8 *) door + 0x34) != 0) {
+        } else if (timer_reachedZero_dupe((u8 *) door + 0x34) != 0) {
             func_800C3F48(0x66509CA1);
             *(f32 *) ((u8 *) door + 0x34) = 1.0f;
         }

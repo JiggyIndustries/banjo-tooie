@@ -13,10 +13,10 @@ typedef struct {
     u8 pad_0[0x50];
     void *unk_50;
 } SwitchPlayerOwner;
-extern void *func_800F5410(s32);
+extern void *character_getTransform(s32);
 extern s32 func_80101E14(Actor *, f32);
 extern void func_80101EE4(Actor *, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800F7F98(s32, s32);
 extern Unk80132ED0 *func_800F55D0(s32);
 int func_8080093C_chswitch();
@@ -79,7 +79,7 @@ int chswitch_entrypoint_3(void *actor, s32 flag)
 {
     s32 is_set;
     // Matching: the "| 0" and the empty "if" are needed for the match.
-    is_set = func_800DA298(flag | 0);
+    is_set = flag_getValue(flag | 0);
     *(s32 *) ((char *) actor + 0x34) = flag;
     func_80103110(actor, 0);
     if (!actor) {
@@ -95,13 +95,13 @@ int chswitch_entrypoint_3(void *actor, s32 flag)
 void chswitch_entrypoint_4(Actor *actor)
 {
     if (actor->unk70_10 == 2 && func_80101DDC() && !actor->unk64_20 &&
-        func_800D9078(&actor->unk54)) {
+        timer_reachedZero(&actor->unk54)) {
         actor->unk64_20 = 1;
         func_80102424(actor, 3);
         func_80103110(actor, 0);
         func_800F7F98(actor->actorData[4], 0);
-        func_800DA544(actor->actorData[7]);
-        func_8010108C(actor, 7, 0);
+        flag_setValueTrue(actor->actorData[7]);
+        event_sendToActor(actor, 7, 0);
     }
 }
 
@@ -121,7 +121,7 @@ void func_808002B4_chswitch(s32 handle, u8 *contact)
         owner_slot = (char *) actor + 0x28;
         func_80102424(actor, 2);
         actor_copy = actor;
-        func_8010A570(actor_copy);
+        actor_disableCollision(actor_copy);
         func_80103110(actor, 1);
         *(u32 *) owner_slot = (player = (u32) (raw_player = *(u16 *) contact_field ^ 0) >> 5);
         func_800F7F98(player, 1);
@@ -137,7 +137,7 @@ s32 chswitch_entrypoint_5(Actor *actor, s32 msg, s32 arg)
             if (actor->unk70_10 == 1) {
                 _gcaudiolist_entrypoint_0(0);
                 func_80102424(actor, 2);
-                func_8010A570(actor);
+                actor_disableCollision(actor);
                 func_80103110(actor, 1);
                 actor->actorData[4] = arg;
                 func_800F7F98(arg, 1);
@@ -145,10 +145,10 @@ s32 chswitch_entrypoint_5(Actor *actor, s32 msg, s32 arg)
             }
             return 0;
         case 0x95:
-            if (func_800DA298(actor->actorData[7])) {
+            if (flag_getValue(actor->actorData[7])) {
                 func_80102424(actor, 3);
                 actor->unk64_20 = 1;
-                func_8010A570(actor);
+                actor_disableCollision(actor);
             } else {
                 func_80102424(actor, 1);
             }
@@ -170,18 +170,18 @@ void chswitch_entrypoint_6(Actor *actor)
                 func_80102424(actor, 3);
             break;
         case 3:
-            player = _plsu_entrypoint_1(*(s32 *) &actor->unk50);
+            player = _character_findCharOfTransform(*(s32 *) &actor->unk50);
             if (!actor->unk64_20 && (player + 1)) {
-                if (func_800D9078(&actor->unk54)) {
+                if (timer_reachedZero(&actor->unk54)) {
                     func_800F7F98(player, 0);
-                    func_800DA544(actor->actorData[7]);
+                    flag_setValueTrue(actor->actorData[7]);
                     actor->unk64_20 = 1;
                     if (actor->actorData[6])
                         func_80103110(actor, 0);
-                    func_8010108C(actor, 7, 0);
+                    event_sendToActor(actor, 7, 0);
                 }
             } else if (!actor->unk6C_0 || !(player + 1)) {
-                if (func_800D90A4(&actor->unk58)) {
+                if (timer_reachedZero_dupe(&actor->unk58)) {
                     _gcaudiolist_entrypoint_0(0);
                     func_80102424(actor, 4);
                     actor->unk64_20 = 0;
@@ -194,9 +194,9 @@ void chswitch_entrypoint_6(Actor *actor)
             if (func_80101DDC(actor)) {
                 func_80103110(actor, 0);
                 func_80102424(actor, 1);
-                func_800DA524(actor->actorData[7]);
+                flag_setValueFalse(actor->actorData[7]);
                 *(s32 *) &actor->unk50 = 0;
-                func_8010108C(actor, 8, 0);
+                event_sendToActor(actor, 8, 0);
             }
     }
     actor->unk6C_0 = 0;
@@ -206,7 +206,7 @@ s32 chswitch_entrypoint_7(s32 actor, s32 flag)
 {
     s32 is_set;
 
-    is_set = func_800DA298(flag);
+    is_set = flag_getValue(flag);
     *(s32 *) ((char *) actor + 0x34) = flag;
     if (is_set != 0) {
         *(f32 *) ((char *) actor + 0x54) = 0.0f;
@@ -251,18 +251,18 @@ void func_80800694_chswitch(Actor *actor)
     s32 player;
     s32 unk_0;
 
-    if (func_800DA298(actor->actorData[7])) {
+    if (flag_getValue(actor->actorData[7])) {
         player = _plsu_entrypoint_0(player_pos, actor->position);
         func_80103110(actor, actor->actorData[6] == 0);
         if (!actor->unk6C_0) {
             func_80102424(actor, 3);
             if (actor->actorData[6] == 0 && player != -1) {
                 actor->unk64_20 = 1;
-                ((SwitchPlayerOwner *) actor)->unk_50 = func_800F5410(player);
+                ((SwitchPlayerOwner *) actor)->unk_50 = character_getTransform(player);
                 actor->unk6C_0 = 1;
             }
         } else {
-            ((SwitchPlayerOwner *) actor)->unk_50 = func_800F5410(player);
+            ((SwitchPlayerOwner *) actor)->unk_50 = character_getTransform(player);
         }
     }
 }
@@ -278,7 +278,7 @@ s32 chswitch_entrypoint_10(Actor *actor, s32 msg, s32 arg)
         case 0x29:
             return func_8080093C_chswitch(actor);
         case 0x32:
-            *(s32 *) &actor->unk50 = func_800F5410(arg);
+            *(s32 *) &actor->unk50 = character_getTransform(arg);
             actor->unk58 = 0.15f;
             _gcaudiolist_entrypoint_0(0);
             actor->unk54 = 0.375f;
@@ -288,15 +288,15 @@ s32 chswitch_entrypoint_10(Actor *actor, s32 msg, s32 arg)
             break;
         case 0x91:
             unk_1 = func_800F55FC(arg) & 0x08000000;
-            actor->unk6C_0 = func_800DA298(0x9D4);
-            *(s32 *) &actor->unk50 = func_800F5410(arg);
+            actor->unk6C_0 = flag_getValue(0x9D4);
+            *(s32 *) &actor->unk50 = character_getTransform(arg);
             if (!unk_1 && actor->unk70_10 == 1 &&
-                func_800F64A4(arg, actor->actorData[5]) && func_800DA298(0x9D4)) {
-                if (func_800F54E4() == arg) {
+                character_includedInTransformMask(arg, actor->actorData[5]) && flag_getValue(0x9D4)) {
+                if (character_getActiveIndex() == arg) {
                     other_on_pad = 0;
                     for (i = 0; i != 8; i++) {
                         if (func_800F6438(i) && i != arg &&
-                            func_800F6C5C(i) && func_800F55D0(i) == actor->unk0) {
+                            character_isStable(i) && func_800F55D0(i) == actor->unk0) {
                             other_on_pad = 1;
                             break;
                         }
@@ -322,7 +322,7 @@ Actor *actor;
     s32 unk_0;
     if (func_800CB854(&unk_0) == 1) {
         func_80100120(actor);
-        if (!actor->unk64_17 && func_800DA298(actor->actorData[7])) {
+        if (!actor->unk64_17 && flag_getValue(actor->actorData[7])) {
             func_80102424(actor, 3);
             func_80102204(actor);
             actor->unk64_20 = 1;
@@ -340,25 +340,25 @@ void chswitch_entrypoint_11(u8 *actor)
     switch (state) {
         case 2:
             if (func_80101DDC(actor) != 0) {
-                func_800DA544(*(s32 *) ((s8 *) actor + 0x34));
+                flag_setValueTrue(*(s32 *) ((s8 *) actor + 0x34));
                 func_80102424(actor, 3);
                 func_800F7F98(*(s32 *) ((s8 *) actor + 0x28), 0);
-                func_8010108C(actor, 7, 0);
+                event_sendToActor(actor, 7, 0);
             }
         case 1:
             return;
         case 3:
-            if (func_800DA298(*(s32 *) ((s8 *) actor + 0x2C)) != 0) {
-                func_800DA524(*(s32 *) ((s8 *) actor + 0x2C));
+            if (flag_getValue(*(s32 *) ((s8 *) actor + 0x2C)) != 0) {
+                flag_setValueFalse(*(s32 *) ((s8 *) actor + 0x2C));
                 _gcaudiolist_entrypoint_0(0);
                 func_80102424(actor, 4);
             }
             break;
         case 4:
             if (func_80101DDC(actor) != 0) {
-                func_800DA524(*(s32 *) ((s8 *) actor + 0x34));
+                flag_setValueFalse(*(s32 *) ((s8 *) actor + 0x34));
                 func_80102424(actor, 1);
-                func_8010108C(actor, 8, 0);
+                event_sendToActor(actor, 8, 0);
             }
     }
 }
@@ -366,11 +366,11 @@ void chswitch_entrypoint_11(u8 *actor)
 void chswitch_entrypoint_12(Actor *actor, s32 flag, s32 reset_flag)
 {
     s32 is_set;
-    is_set = func_800DA298(flag);
+    is_set = flag_getValue(flag);
     *(s32 *) ((u8 *) actor + 0x34) = flag;
     *(s32 *) ((u8 *) actor + 0x2C) = reset_flag;
     if (reset_flag != -1) {
-        func_800DA524(reset_flag);
+        flag_setValueFalse(reset_flag);
     }
     func_80102424(actor, is_set ? 3 : 1);
     func_80102E08(actor);
@@ -379,7 +379,7 @@ void chswitch_entrypoint_12(Actor *actor, s32 flag, s32 reset_flag)
 // Timed switch: resets itself when the timer runs out.
 void chswitch_entrypoint_13(Actor *actor)
 {
-    f32 delta_time = func_800D8FF8();
+    f32 delta_time = time_getDelta();
     switch (actor->unk70_10) {
         case 1:
             if (actor->unk64_20) {
@@ -396,9 +396,9 @@ void chswitch_entrypoint_13(Actor *actor)
             if (func_80101E14(actor, 0.5f)) {
                 func_80102424(actor, 3);
                 func_80101EE4(actor, 0.5f);
-                if (!func_800F6CC8(func_800F54E4())) {
-                    func_800DA544(actor->actorData[7]);
-                    func_8010108C(actor, 7, 0);
+                if (!func_800F6CC8(character_getActiveIndex())) {
+                    flag_setValueTrue(actor->actorData[7]);
+                    event_sendToActor(actor, 7, 0);
                 }
             }
             break;
@@ -415,9 +415,9 @@ void chswitch_entrypoint_13(Actor *actor)
             break;
         case 4:
             if (func_80101DDC(actor)) {
-                func_800DA524(actor->actorData[7]);
+                flag_setValueFalse(actor->actorData[7]);
                 func_80102424(actor, 1);
-                func_8010108C(actor, 8, 0);
+                event_sendToActor(actor, 8, 0);
             }
     }
 }
@@ -425,7 +425,7 @@ void chswitch_entrypoint_13(Actor *actor)
 s32 chswitch_entrypoint_14(Actor *actor, s32 flag)
 {
     s32 is_set;
-    is_set = func_800DA298(flag);
+    is_set = flag_getValue(flag);
     actor->actorData[7] = flag;
     if (is_set) {
         func_80102424(actor, 3);

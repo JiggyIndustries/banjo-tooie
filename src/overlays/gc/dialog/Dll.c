@@ -70,7 +70,7 @@ typedef struct {
     u8 pad_181[3];
     DialogInitRecord pending[4];
 } DialogInitState;
-extern void func_800EFD24(f32 *);
+extern void ml_vec3f_clear(f32 *);
 
 // Resets the global dialog state block (called via core2/1E99980).
 void gcdialogDll_entrypoint_0(DialogInitState *dialog)
@@ -99,7 +99,7 @@ void gcdialogDll_entrypoint_0(DialogInitState *dialog)
         dialog->pending[i].unk_1C = 0;
         dialog->pending[i].unk_20 = 0;
         dialog->pending[i].unk_24 = 0;
-        func_800EFD24(dialog->pending[i].unk_4);
+        ml_vec3f_clear(dialog->pending[i].unk_4);
     }
     dialog->status.state = 0;
     dialog->flags = dialog->status.unk_15E_5 = 0;

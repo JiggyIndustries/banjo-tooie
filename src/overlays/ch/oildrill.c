@@ -6,13 +6,13 @@ extern s32 D_80801404_choildrill[];
 extern void _choildrill_entrypoint_0();
 extern f32 func_800C6920(f32 *, f32, f32, s32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
-extern s32 func_800D90A4(f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
-extern f32 func_800DC0C0(void);
+extern s32 timer_reachedZero_dupe(f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern f32 rand_f(void);
 extern u8 D_8080149C_choildrill[];
 extern u8 D_80801490_choildrill[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800DC178(f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern f32 func_80013970(f32);
 extern void func_800EEC30(f32 *, f32, f32, f32);
 extern void func_800EFE50(f32 *, void *, void *, f32);
@@ -26,7 +26,7 @@ typedef struct {
 extern void _chswitch_entrypoint_7(DrillS *, s32);
 extern void _chswitch_entrypoint_9(DrillS *);
 extern int D_808014F0_choildrill[];
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 typedef struct {
     f32 v[3];
 } OilVector;
@@ -60,10 +60,10 @@ typedef struct {
 } OilActor;
 extern OilVector D_80801300_choildrill;
 extern OilKey D_8080130C_choildrill[];
-extern f32 func_800D8FF8(void);
-extern f32 func_800136E4(f32);
-extern s32 func_800D91EC(f32 *, f32);
-extern void func_800EF214(f32 *, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_normalizeAngle_f(f32);
+extern s32 timer_reachedValueInc(f32 *, f32);
+extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
 extern void func_800E0AFC(void *, s32, f32, f32, f32, f32);
 extern void *func_8010262C(void *, s32);
 extern s32 func_800BBCB8(f32 *, f32 *, f32, s32, s32 *);
@@ -84,21 +84,21 @@ void func_80800000_choildrill(Actor *actor)
     f32 bone_pos[3];
     f32 unk_0[3];
 
-    if (func_800EA05C() == 0x111) {
-        if (func_800D0B68(0x42, 1)) {
-            func_800FFAB0(actor);
-        } else if (func_800D0A9C(0x42, 1)) {
+    if (map_getCurrent() == 0x111) {
+        if (collectable_isCollected(0x42, 1)) {
+            actor_mark_delete(actor);
+        } else if (collectable_isSpawned(0x42, 1)) {
             func_808009F8_choildrill(actor, 8);
         } else {
             func_808009F8_choildrill(actor, 1);
         }
     } else {
         func_808009F8_choildrill(actor, 2);
-        if (func_800DA298(0x351)) {
+        if (flag_getValue(0x351)) {
             func_80103110(actor, 0);
         } else {
             _subaddieskeleton_entrypoint_0(actor, 0x2B, bone_pos);
-            func_800EFA4C((f32 *) actor->actorData, bone_pos[0], bone_pos[1] - 5000.0f, bone_pos[2]);
+            ml_vec3f_assign_value((f32 *) actor->actorData, bone_pos[0], bone_pos[1] - 5000.0f, bone_pos[2]);
             func_800BEF00(bone_pos, (f32 *) actor->actorData, unk_0, 0);
         }
     }
@@ -127,18 +127,18 @@ void func_80800104_choildrill(OilActor *drill)
 
     switch (drill->state) {
         case 1:
-        func_800FFAB0(drill);
+        actor_mark_delete(drill);
         break;
         case 4:
-        key_reached = func_800D91EC(&drill->timer, D_8080130C_choildrill[drill->key].time);
-        drill->speed = func_800F10B4(drill->timer,
+        key_reached = timer_reachedValueInc(&drill->timer, D_8080130C_choildrill[drill->key].time);
+        drill->speed = ml_map_f(drill->timer,
         D_8080130C_choildrill[drill->key - 1].time,
         D_8080130C_choildrill[drill->key].time,
         D_8080130C_choildrill[drill->key - 1].speed,
         D_8080130C_choildrill[drill->key].speed) * 180.0f;
         if (drill->timer > 3.0f) {
             func_808007DC_choildrill(drill,
-            func_800F10B4(drill->speed, 0.0f, 180.0f, 0.2f, 0.5f), 1);
+            ml_map_f(drill->speed, 0.0f, 180.0f, 0.2f, 0.5f), 1);
         }
         if (key_reached) {
             if (D_8080130C_choildrill[drill->key].event) {
@@ -152,21 +152,21 @@ void func_80800104_choildrill(OilActor *drill)
         }
         break;
         case 5:
-        if (func_800D90A4(&drill->soundTimer)) {
+        if (timer_reachedZero_dupe(&drill->soundTimer)) {
             func_800C3F48(0x8CBB5BE9);
-            drill->soundTimer = drill->soundPeriod = func_800DC178(0.4f, 0.5f);
+            drill->soundTimer = drill->soundPeriod = rand_fBounded(0.4f, 0.5f);
         }
-        func_800D90A4(&drill->timer);
+        timer_reachedZero_dupe(&drill->timer);
         func_808007DC_choildrill(drill, 0.5f, 1);
         break;
         case 6:
         bounce_dir = D_80801300_choildrill;
-        if (func_800D90A4(&drill->timer)) {
+        if (timer_reachedZero_dupe(&drill->timer)) {
             drill->bounces--;
             if (drill->bounces == 0) {
                 func_800C3F48(0x7FFFFC09);
                 func_808009F8_choildrill(drill, 7);
-                func_800EE7F8(drill->position, drill->origin);
+                ml_vec3f_copy(drill->position, drill->origin);
             } else {
                 func_800C3F48(0x7FFFFC0A);
                 drill->timer = 0.75f;
@@ -174,10 +174,10 @@ void func_80800104_choildrill(OilActor *drill)
             func_808008AC_choildrill(drill->position);
         }
         if (drill->bounces) {
-            blend = func_800F10B4(drill->timer, 0.75f, 0.0f, 0.25f, 0.0f);
+            blend = ml_map_f(drill->timer, 0.75f, 0.0f, 0.25f, 0.0f);
             func_800EFE50(drill->position, drill->origin, bounce_dir.v,
-            func_800F10B4((f32)drill->bounces - 1, 3.0f, 0.0f, 1.0f, 0.0f) + blend);
-            value = func_800F10B4(drill->timer, 0.75f, 0.0f, 0.0f, 180.0f);
+            ml_map_f((f32)drill->bounces - 1, 3.0f, 0.0f, 1.0f, 0.0f) + blend);
+            value = ml_map_f(drill->timer, 0.75f, 0.0f, 0.0f, 180.0f);
             drill->position[1] += func_80013970(value) * drill->bounces * 50.0f;
         }
         break;
@@ -188,42 +188,42 @@ void func_80800104_choildrill(OilActor *drill)
         func_8080097C_choildrill(drill);
         break;
         case 9:
-        drill->speed = func_800F10B4(drill->timer, 4.0f, 0.0f, 180.0f, 0.0f);
-        if (func_800D90A4(&drill->timer)) {
+        drill->speed = ml_map_f(drill->timer, 4.0f, 0.0f, 180.0f, 0.0f);
+        if (timer_reachedZero_dupe(&drill->timer)) {
             func_808009F8_choildrill(drill, 2);
             func_80103110(drill, 0);
         }
     }
     if (*(u16 *)((u8 *)drill->marker + 0x14) == 0x91F) {
-        value = func_800D8FF8();
+        value = time_getDelta();
         drill->phase += drill->speed * value;
         if (drill->phase >= 360.0f) drill->phase -= 360.0f;
         event_9 = (drill->phase > 272.0f && drill->previousPhase < 272.0f) ? 9 : 0;         event_5 = (drill->phase > 92.0f && drill->previousPhase < 92.0f) ? 5 : 0;         event_2 = (drill->phase > 180.0f && drill->phase < 270.0f) ? 2 : 0;         func_80800CF0_choildrill(drill, event_2 | event_5 | event_9,
-        func_800F10B4(drill->speed, 0.0f, 180.0f, 0.8f, 1.1f));
+        ml_map_f(drill->speed, 0.0f, 180.0f, 0.8f, 1.1f));
         drill->previousPhase = drill->phase;
         model = func_8010262C(drill->marker, 2);
         if (model) {
             value = func_80013970(drill->phase);
-            rock_a = func_800136E4(value * 20.0f);
-            rock_b = func_800136E4(-rock_a);
+            rock_a = ml_normalizeAngle_f(value * 20.0f);
+            rock_b = ml_normalizeAngle_f(-rock_a);
             func_800E0AFC(model, 0x2A, -1.0f, rock_a, 0.0f, 0.0f);
             func_800E0AFC(model, 0x2B, -1.0f, rock_b, 0.0f, 0.0f);
         }
     } else {
         if (drill->sparkle) {
             for (i = 0; i != 4; i++) {
-                if (func_800DC0C0() < 0.015f) {
+                if (rand_f() < 0.015f) {
                     func_80103DFC(drill, sparkle_pos);
-                    rand_angle = func_800DC178(0.0f, 360.0f);
-                    func_800EF214(sparkle_pos, rand_angle,
-                    func_800DC178(0.0f, 360.0f), 40.0f);
+                    rand_angle = rand_fBounded(0.0f, 360.0f);
+                    ml_translateAngleDist_3D(sparkle_pos, rand_angle,
+                    rand_fBounded(0.0f, 360.0f), 40.0f);
                     _fxtwinkle_entrypoint_2(sparkle_pos, 0x9E2);
                 }
             }
         }
-        value = func_800D8FF8();
+        value = time_getDelta();
         drill->angle += value * 230.0f;
-        drill->angle = func_800136E4(drill->angle);
+        drill->angle = ml_normalizeAngle_f(drill->angle);
     }
 }
 
@@ -232,7 +232,7 @@ void func_808007DC_choildrill(Actor *actor, f32 unk_1, s32 active)
     if (active) {
         _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_8080138C_choildrill);
         _subaddieaudioloop_entrypoint_0(actor, unk_1);
-        if (func_800DC0C0() < 0.4f)
+        if (rand_f() < 0.4f)
             func_800BBCB8(D_808013D0_choildrill, 0, 1.0f, 1, D_80801398_choildrill);
     } else
         _subaddieaudioloop_entrypoint_2(actor);
@@ -264,11 +264,11 @@ void func_8080097C_choildrill(Actor *actor)
 {
     f32 pos[3];
     f32 delay;
-    if (func_800D90A4(&actor->unk58)) {
-        func_800EE7F8(pos, actor->position);
+    if (timer_reachedZero_dupe(&actor->unk58)) {
+        ml_vec3f_copy(pos, actor->position);
         pos[1] = func_800C6920(pos, 200.0f, -200.0f, 0) + 5.0f;
         choildrill_entrypoint_0(0, pos);
-        delay = func_800DC0C0();
+        delay = rand_f();
         actor->unk58 = delay + delay;
     }
 }
@@ -300,23 +300,23 @@ s32 state;
         case 5:
             func_800FC6B0(0x18);
             *(f32 *) ((u8 *) actor + 0x34) = 180.0f;
-            period = func_800DC178(0.4f, 0.5f);
+            period = rand_fBounded(0.4f, 0.5f);
             *(f32 *) ((u8 *) actor + 0x2C) = period;
             *(f32 *) ((u8 *) actor + 0x24) = period;
             actor->unk58 = 5.0f;
             break;
         case 6:
-            func_800EE7F8(actor->actorData, actor->position);
+            ml_vec3f_copy(actor->actorData, actor->position);
             func_80800B90_choildrill(actor);
             actor->unk79_4 = 4;
             actor->unk58 = 0.75f;
             break;
         case 7:
-            actor->unk58 = 2.0f * func_800DC0C0();
+            actor->unk58 = 2.0f * rand_f();
             break;
         case 8:
             func_80800B90_choildrill(actor);
-            actor->unk58 = 2.0f * func_800DC0C0();
+            actor->unk58 = 2.0f * rand_f();
             break;
         case 9:
             *(f32 *) ((u8 *) actor + 0x34) = 180.0f;
@@ -329,7 +329,7 @@ s32 state;
 void func_80800B90_choildrill(u8 **actor)
 {
     func_8010A624();
-    func_8010A590(actor);
+    actor_enableCollision(actor);
     func_80103140(actor, 0x610, *(u16 *) ((s8 *) *actor + 0x16));
 }
 
@@ -340,7 +340,7 @@ s32 func_80800BCC_choildrill(s32 *actor, s32 message, s32 source)
         case 0xB:
             if (source == 0x54) {
                 func_808009F8_choildrill(actor, 9);
-                func_800D1000(0x42, 1, actor + 1, 3, 0);
+                collectable_spawnItem(0x42, 1, actor + 1, 3, 0);
                 _glcutDll_entrypoint_6(0x111, 0x85);
             }
             return 3;
@@ -353,11 +353,11 @@ s32 func_80800BCC_choildrill(s32 *actor, s32 message, s32 source)
             return 0;
         case 0x3D:
             _chjigsawcollect_entrypoint_1(&actor, 0x42, 0);
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return 1;
         case 0x3E:
             func_80108B04(actor, 0);
-            func_800D0BD4(0x42, 1);
+            collectable_collectItem(0x42, 1);
             return 1;
         case 0xA:
             func_808009F8_choildrill(actor, 4);
@@ -394,20 +394,20 @@ void func_80800F08_choildrill(Actor *actor, void *unk_1)
     f32 unk_2;
     func_80101870();
     if (actor->unk70_10 == 5) {
-        model = func_800D674C(0x610);
-        progress = func_800F10B4(actor->unk58, 5.0f, 0.0f, 0.0f, 1.0f);
+        model = asset_load(0x610);
+        progress = ml_map_f(actor->unk58, 5.0f, 0.0f, 0.0f, 1.0f);
         func_800EFE50(pos, D_80801490_choildrill, D_8080149C_choildrill, progress);
         rot[2] = 0.0f;
         rot[0] = rot[2];
         rot[1] = progress * 360.0f;
-        progress = func_800F10B4(((f32 *) actor->actorData)[3], ((f32 *) actor->actorData)[5],
+        progress = ml_map_f(((f32 *) actor->actorData)[3], ((f32 *) actor->actorData)[5],
                                 0.0f, 0.0f, 1.0f);
-        unk_2 = func_800F10B4(((f32 *) actor->actorData)[5], 0.5f, 0.4f, 300.0f, 200.0f);
+        unk_2 = ml_map_f(((f32 *) actor->actorData)[5], 0.5f, 0.4f, 300.0f, 200.0f);
         pos[1] += func_80013970(180.0f * progress) * unk_2;
-        unk_2 = func_800DC178(0.0f, 360.0f);
-        unk_0 = func_800DC178(0.0f, 360.0f);
+        unk_2 = rand_fBounded(0.0f, 360.0f);
+        unk_0 = rand_fBounded(0.0f, 360.0f);
         func_800EEC30(sparkle_pos, unk_2, unk_0, 40.0f);
-        func_800EF04C(sparkle_pos, pos);
+        ml_vec3f_add(sparkle_pos, pos);
         _fxtwinkle_entrypoint_0(sparkle_pos);
         func_800DF830(1);
         func_800DE498(unk_1, pos, rot, 1.0f, 0, model);
@@ -426,7 +426,7 @@ void func_808010C0_choildrill(DrillS *switch_actor)
 {
     _chswitch_entrypoint_7(switch_actor, 0x351);
     _chswitch_entrypoint_9(switch_actor);
-    switch_actor->flag = func_800DA298(0x351);
+    switch_actor->flag = flag_getValue(0x351);
 }
 
 // Switch messages with the two hint dialogs.
@@ -434,21 +434,21 @@ s32 func_80801110_choildrill(Actor *actor, s32 message, s32 source)
 {
     if (message != 7) {
         if (message == 0x91) {
-            if (func_800F6B94(func_800F54E4()) != 0) {
-                if (!actor->unk74_29 && (func_800DA298(0x351) == 0)) {
+            if (func_800F6B94(character_getActiveIndex()) != 0) {
+                if (!actor->unk74_29 && (flag_getValue(0x351) == 0)) {
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x12BE, 0xC, (u8 *) actor + 4,
                                                   0x6F);
                     actor->unk74_29 = 1;
                     return _chswitch_entrypoint_10(actor, message, source);
                 }
-            } else if (!actor->unk74_30 && (func_800DA298(0x351) == 0)) {
+            } else if (!actor->unk74_30 && (flag_getValue(0x351) == 0)) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x12BD, 4, (u8 *) actor + 4, 0x6F);
                 actor->unk74_30 = 1;
             }
             return 0;
         }
     } else {
-        func_80101180(0x484, 0xA, 0);
+        event_sendToActorsOfType(0x484, 0xA, 0);
     }
     return _chswitch_entrypoint_10(actor, message, source);
 }

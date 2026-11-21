@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-extern s32 _plsu_entrypoint_1(s32);
+extern s32 _character_findCharOfTransform(s32);
 s32 _plsu_entrypoint_3(Unk80132ED0*);
 
 #endif // __PL_SU_H__

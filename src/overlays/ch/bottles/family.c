@@ -22,8 +22,8 @@ extern void _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
 extern void _subaddieaudioquick_entrypoint_4(Actor *, f32 *, void *, void *);
 extern void *_suexpression_entrypoint_20(Actor *);
 extern void _suexpression_entrypoint_10(void *, Unk80132ED0 *, s32);
-extern void *func_80100094(Actor *, u32);
-extern f32 func_800DC178(f32, f32);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern f32 rand_fBounded(f32, f32);
 extern void _subaddierouteDll_entrypoint_1(void *);
 extern s16 D_80800F08_chbottlesfamily[];
 extern int D_80800F04_chbottlesfamily;
@@ -41,7 +41,7 @@ extern int func_80101E4C(Actor *, f32 *);
 extern int _subaddieaudioquick_entrypoint_1(Actor *, f32 *);
 extern void func_800C4350(s32, f32 *, void *);
 extern void _suexpression_entrypoint_12(s32, f32, f32);
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern void func_800FC6B0(s32);
 extern void _glcutDll_entrypoint_6(s32, s32);
 extern u8 D_80800F88_chbottlesfamily[];
@@ -49,11 +49,11 @@ extern u8 D_80800F98_chbottlesfamily[];
 extern u8 D_80800FA8_chbottlesfamily[];
 extern void _gcdialogcamera_entrypoint_3(void *, f32);
 extern f32 func_8010CD28(Actor *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern int _gcdialogcamera_entrypoint_0(int, int);
 extern void _capod_entrypoint_3(int, void *);
 extern void func_80102BF8(Actor *, f32, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F15F8(f32, f32, f32);
 extern void _subaddierouteDll_entrypoint_6(Actor *, void *, s32, s32, f32, s32, s32);
 extern void _subaddierouteDll_entrypoint_5(Actor *, void *, s32, f32, f32, f32);
@@ -61,7 +61,7 @@ extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
 extern u8 D_80800EF8_chbottlesfamily[];
 extern void func_8010B990(Actor *, s32);
 extern s32 func_80102CF4(Actor *, f32);
-extern s32 func_800D90A4(f32 *);
+extern s32 timer_reachedZero_dupe(f32 *);
 s32 func_80800720_chbottlesfamily();
 void func_8080088C_chbottlesfamily();
 s32 func_8080099C_chbottlesfamily();
@@ -110,10 +110,10 @@ void func_80800080_chbottlesfamily(Actor *actor)
 void func_80800124_chbottlesfamily(Actor *actor)
 {
     f32 *route;
-    route = func_80100094(actor, 0);
+    route = actor_getAdditionalMem(actor, 0);
     _subaddierouteDll_entrypoint_3(actor, route, actor->position);
-    route[3] = func_800DC178(2.5f, 5.0f);
-    actor->unk58 = func_800DC178(5.0f, 10.0f);
+    route[3] = rand_fBounded(2.5f, 5.0f);
+    actor->unk58 = rand_fBounded(5.0f, 10.0f);
     if (_glcutDll_entrypoint_20())
         func_80102424(actor, 5);
 }
@@ -126,14 +126,14 @@ void func_808001B0_chbottlesfamily(Actor *actor)
 {
     u8 *route;
 
-    route = func_80100094(actor, 0);
+    route = actor_getAdditionalMem(actor, 0);
     _sudeflect_entrypoint_0(actor->position, (actor->scale * 50.0f), (actor->scale * 50.0f),
                             0xA);
     _suexpression_entrypoint_10(_suexpression_entrypoint_20(actor), actor->unk0, 0);
     switch (actor->unk70_10) {
         case 1:
             func_808005D0_chbottlesfamily(actor);
-            if (!func_808004B4_chbottlesfamily(actor) && func_800D90A4(&actor->unk58))
+            if (!func_808004B4_chbottlesfamily(actor) && timer_reachedZero_dupe(&actor->unk58))
                 func_80800520_chbottlesfamily(actor);
             break;
         case 2:
@@ -141,10 +141,10 @@ void func_808001B0_chbottlesfamily(Actor *actor)
             func_80102BF8(actor, 0.1f, 4.0f, 120.0f);
             break;
         case 3:
-            if (func_800D9078((f32 *) (route + 0xC))) {
+            if (timer_reachedZero((f32 *) (route + 0xC))) {
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_80800EF8_chbottlesfamily);
-                *(f32 *) (route + 0xC) = func_800DC178(2.5f, 5.0f);
+                *(f32 *) (route + 0xC) = rand_fBounded(2.5f, 5.0f);
             }
             func_80105230(actor, 0);
             _subaddierouteDll_entrypoint_7(actor, route, actor->rotation[1], actor->unk54,
@@ -154,11 +154,11 @@ void func_808001B0_chbottlesfamily(Actor *actor)
             _subaddierouteDll_entrypoint_5(actor, route, *(u16 *) (route + 6), 0.1f, 4.0f,
                                            120.0f);
             ((f32 *) actor->actorData)[3] =
-                func_800F15F8(((f32 *) actor->actorData)[3], 200.0f, func_800D8FF8() * 300.0f);
+                func_800F15F8(((f32 *) actor->actorData)[3], 200.0f, time_getDelta() * 300.0f);
             func_8010B990(actor, 0x1305);
-            if (!func_808004B4_chbottlesfamily(actor) && func_800D90A4(&actor->unk58)) {
+            if (!func_808004B4_chbottlesfamily(actor) && timer_reachedZero_dupe(&actor->unk58)) {
                 func_80102424(actor, 1);
-                actor->unk58 = func_800DC178(5.0f, 10.0f);
+                actor->unk58 = rand_fBounded(5.0f, 10.0f);
             }
             break;
         case 4:
@@ -186,10 +186,10 @@ s32 func_8080046C_chbottlesfamily(void *actor, s32 param_1)
 // Starts Bottles' family dialog unless the Tower of Tragedy is finished (flag 0x3B).
 int func_808004B4_chbottlesfamily(Actor *actor)
 {
-    if (func_800DA298(0x3B)) {
+    if (flag_getValue(0x3B)) {
         return 0;
     }
-    if (func_800DA298(0x1A5)) {
+    if (flag_getValue(0x1A5)) {
         D_80800F08_chbottlesfamily[0] = 0x1539;
     } else {
         D_80800F08_chbottlesfamily[0] = 0x1501;
@@ -202,7 +202,7 @@ void func_80800520_chbottlesfamily(void *actor)
     f32 rot_y;
     s32 route;
 
-    route = func_80100094(actor, 0);
+    route = actor_getAdditionalMem(actor, 0);
     rot_y = *(f32 *) ((char *) actor + 0x48);
     *(f32 *) ((char *) actor + 0x54) = rot_y;
     if (_subaddierouteDll_entrypoint_7(actor, route, rot_y, rot_y + 180.0f, 200.0f,
@@ -211,7 +211,7 @@ void func_80800520_chbottlesfamily(void *actor)
     } else {
         func_80102424(actor, 4);
     }
-    *(f32 *) ((char *) actor + 0x58) = func_800DC178(5.0f, 10.0f);
+    *(f32 *) ((char *) actor + 0x58) = rand_fBounded(5.0f, 10.0f);
     *(f32 *) ((char *) actor + 0x24) = 0.0f;
 }
 
@@ -307,11 +307,11 @@ s32 param_2;
                 func_80800BC0_chbottlesfamily(actor);
     }
     if (actor->unk6C_9 == 0x43C) {
-        if (func_800DC298(0.5f))
+        if (rand_percentChance(0.5f))
             func_80800520_chbottlesfamily(actor);
         else {
             func_80101FDC(actor, 1);
-            actor->unk58 = func_800DC178(5.0f, 10.0f) * 0.5f;
+            actor->unk58 = rand_fBounded(5.0f, 10.0f) * 0.5f;
         }
     } else {
         func_80101FDC(actor, 1);
@@ -374,7 +374,7 @@ switch (actor->unk6C_9) {
         _gcdialogcamera_entrypoint_5(actor->rotation);
         break;
     case 0x43C:
-        func_800EFA4C(rot, 0.0f, func_8010CD28(actor), 0.0f);
+        ml_vec3f_assign_value(rot, 0.0f, func_8010CD28(actor), 0.0f);
         _gcdialogcamera_entrypoint_3(D_80800F98_chbottlesfamily, actor->scale);
         _gcdialogcamera_entrypoint_5(rot);
         break;

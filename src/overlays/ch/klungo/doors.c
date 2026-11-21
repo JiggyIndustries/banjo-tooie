@@ -25,7 +25,7 @@ typedef struct {
 } KlungoDoorFlag;
 extern KlungoDoorFlag D_8080049E_chklungodoors[];
 extern u8 D_80800550_chklungodoors[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void _subaddieaudioloop_entrypoint_0(Actor *, f32);
 typedef struct {
     u16 unk_0;
@@ -45,7 +45,7 @@ typedef struct {
     u8 pad_1[15];
 } KlungoFlag;
 extern void func_80103140();
-extern void func_8010A570(Actor *);
+extern void actor_disableCollision(Actor *);
 extern void func_800EC75C(s32, f32 *);
 extern void _chelectricfence_entrypoint_1(Actor *, f32 *);
 extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
@@ -70,7 +70,7 @@ void func_80800018_chklungodoors(Actor *actor)
 
     settings = NULL;
     for (i = 0, entry = D_80800490_chklungodoors; i < 3; i++, entry++) {
-        if (func_800EA05C() == entry->map_id) {
+        if (map_getCurrent() == entry->map_id) {
             settings = entry;
             actor->actorData[4] = i;
             break;
@@ -108,7 +108,7 @@ void func_80800018_chklungodoors(Actor *actor)
     if (settings->locked) {
         *(u16 *) &actor->unk0->unk24 = (*(u16 *) &actor->unk0->unk24 & 0x3F) | 0xCC40;
         func_80103110(actor, 1);
-        func_8010A5B0(actor, made == 1);
+        actor_setCollision(actor, made == 1);
     }
 }
 
@@ -122,9 +122,9 @@ void func_80800234_chklungodoors(Actor *actor)
         _subaddieaudioloop_entrypoint_4(actor, actor->position, fade > 0,
                                         D_80800550_chklungodoors);
         _subaddieaudioloop_entrypoint_0(actor,
-                                        func_800F10B4((f32) fade, 0.0f, 255.0f, 0.7f, 1.4f));
-        if (actor->unk70_10 == 1 && func_800D9078((f32 *) &actor->actorData[5]))
-            func_8010A590(actor);
+                                        ml_map_f((f32) fade, 0.0f, 255.0f, 0.7f, 1.4f));
+        if (actor->unk70_10 == 1 && timer_reachedZero((f32 *) &actor->actorData[5]))
+            actor_enableCollision(actor);
     }
 }
 
@@ -147,12 +147,12 @@ s32 func_80800300_chklungodoors(Actor *actor, s32 msg, s32 arg)
             break;
         case 7:
             if (((KlungoFlag *) D_8080049E_chklungodoors)[actor->actorData[4]].locked) {
-                func_8010A570(actor);
+                actor_disableCollision(actor);
             }
             break;
         case 8:
             if (((KlungoFlag *) D_8080049E_chklungodoors)[actor->actorData[4]].locked) {
-                func_8010A570(actor);
+                actor_disableCollision(actor);
             }
             break;
         case 0x3F:
@@ -161,7 +161,7 @@ s32 func_80800300_chklungodoors(Actor *actor, s32 msg, s32 arg)
             func_800EC75C(arg_copy[0], pos);
             _chelectricfence_entrypoint_1(actor, pos);
             *(f32 *) &actor->actorData[5] = 0.2f;
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             return 1;
     }
     return _chdoor_entrypoint_1(actor, msg, arg);

@@ -29,7 +29,7 @@ void func_80800068_bskazcrouch(PlayerState *self)
 
 void func_808000B4_bskazcrouch(AnimCtrl *anim_ctrl, f32 turn_diff)
 {
-    anctrl_setDuration(anim_ctrl, func_800F10B4(turn_diff, 0, 180, 0.5, 0.2));
+    anctrl_setDuration(anim_ctrl, ml_map_f(turn_diff, 0, 180, 0.5, 0.2));
 }
 
 void func_808000FC_bskazcrouch(PlayerState *self, s32 unk_0)
@@ -47,7 +47,7 @@ BanjoStateId bskazcrouch_entrypoint_0(PlayerState *self, BanjoStateId next_state
             next_state = _bskaz_entrypoint_3(self);
         }
     } else {
-        if ((bakey_pressed(self, BUTTON_B) != 0) && (func_800C6E38(0x28) != 0)) {
+        if ((bakey_pressed(self, BUTTON_B) != 0) && (ability_getValue(0x28) != 0)) {
             next_state = BS_STATE_C5;
         }
         if (bakey_pressed(self, BUTTON_A) != 0) {
@@ -122,7 +122,7 @@ void bskazcrouch_entrypoint_2(PlayerState *self)
     anim_ctrl = baanim_getAnimCtrlPtr(self);
     _batimer_decrement(self, 0);
     _batimer_decrement(self, 1);
-    speed = func_800F10B4(_batimer_get(self, 0), 0.0f, 0.3f, 0.0f, self->unk16C);
+    speed = ml_map_f(_batimer_get(self, 0), 0.0f, 0.3f, 0.0f, self->unk16C);
     baphysics_set_target_horizontal_velocity(self, speed);
     if (speed > 220.0f) {
         _badust_entrypoint_9(self);

@@ -3,11 +3,11 @@
 #include "common.h"
 
 extern u32 D_80800B20_charmouredcaveman[];
-extern int func_800D0B68(int, int);
-extern void func_800D1000(int, int, void *, int, int);
-extern int func_800DA298(int);
-extern int func_800DA564(int, int);
-extern void func_800FFAB0(void *);
+extern int collectable_isCollected(int, int);
+extern void collectable_spawnItem(int, int, void *, int, int);
+extern int flag_getValue(int);
+extern int flag_getMultipleValue(int, int);
+extern void actor_mark_delete(void *);
 extern void func_80102424(void *, int);
 extern void func_8010B990(void *, int);
 extern int _glcutDll_entrypoint_20(void);
@@ -21,13 +21,13 @@ extern u8 D_80800BBC_charmouredcaveman[];
 extern u8 D_80800BB0_charmouredcaveman[];
 extern u8 D_80800B78_charmouredcaveman[];
 extern int _subaddieaudioquick_entrypoint_3(Actor *, f32 *, void *, f32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
 extern s32 D_80800C08_charmouredcaveman[];
 extern s32 D_80800C14_charmouredcaveman[];
 extern s32 D_80800C20_charmouredcaveman[];
 extern void _subaddiedialog_entrypoint_11(void *, int, int, void *, int);
-extern void func_8010A570(void *);
+extern void actor_disableCollision(void *);
 typedef struct {
     u8 pad[0x65];
     u8 pad65 : 4;
@@ -72,7 +72,7 @@ extern CavemanFloats61 D_80800BDC_charmouredcaveman;
 extern s32 D_80800BEC_charmouredcaveman[];
 extern s32 D_80800BF4_charmouredcaveman[];
 extern u8 D_80800BFC_charmouredcaveman[];
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800C31DC(u8, f32);
 extern s32 func_80101E14(Actor *, f32);
 int func_8080072C_charmouredcaveman();
@@ -98,16 +98,16 @@ void func_8080000C_charmouredcaveman(actor) CharmouredCavemanActor *actor;
         func_80102424(actor, 7);
         goto block_9;
     }
-    if (func_800DA298(0x5D) != 0) {
-        if ((func_800DA564(0x17A, 5) == *(s32 *) ((char *) actor + 44)) &&
-            (func_800D0B68(0x31, 1) == 0)) {
-            func_800D1000(0x31, 1, &actor->unk28, 3, 0);
+    if (flag_getValue(0x5D) != 0) {
+        if ((flag_getMultipleValue(0x17A, 5) == *(s32 *) ((char *) actor + 44)) &&
+            (collectable_isCollected(0x31, 1) == 0)) {
+            collectable_spawnItem(0x31, 1, &actor->unk28, 3, 0);
         }
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
-    if (func_800DA298(*(s32 *) ((char *) actor + 40)) != 0) {
-        func_800FFAB0(actor);
+    if (flag_getValue(*(s32 *) ((char *) actor + 40)) != 0) {
+        actor_mark_delete(actor);
         return;
     }
 block_9:
@@ -212,22 +212,22 @@ s32 func_80800370_charmouredcaveman(Actor *actor, s32 msg_type, s32 msg)
                     actor_pos = actor->position;
                     if (func_800F2094(func_800F1DF4(actor_pos, egg_pos), actor->rotation[1]) > 100.0f) {
                         func_80109600(actor, egg);
-                        func_8010A570(actor);
+                        actor_disableCollision(actor);
                         func_80102424(actor, 5);
                         _subaddieDll_entrypoint_4(actor, 1);
                         func_80103DFC(actor, spawn_pos);
                         _chbaddiesetup_entrypoint_5(&_chbaddiesetup_entrypoint_10, 4, spawn_pos[0],
                                                     spawn_pos[1], spawn_pos[2],
                                                     *(s32 *) ((s8 *) actor + 0x48));
-                        first_defeat = func_800DA564(0x17A, 5) == 0;
-                        func_800DA544(*(s32 *) ((s8 *) actor + 0x28));
+                        first_defeat = flag_getMultipleValue(0x17A, 5) == 0;
+                        flag_setValueTrue(*(s32 *) ((s8 *) actor + 0x28));
                         if (first_defeat != 0) {
                             dialog = 0x17E3;
-                        } else if (func_800DA564(0x17A, 5) == 0x1F) {
+                        } else if (flag_getMultipleValue(0x17A, 5) == 0x1F) {
                             dialog = 0x1806;
-                            func_800DA544(0x5D);
-                            func_800DA7A8(0x17A, *(s32 *) ((s8 *) actor + 0x2C), 5);
-                            func_800D1000(0x31, 1, actor_pos, 1, 0);
+                            flag_setValueTrue(0x5D);
+                            flag_setMultipleValue(0x17A, *(s32 *) ((s8 *) actor + 0x2C), 5);
+                            collectable_spawnItem(0x31, 1, actor_pos, 1, 0);
                         } else {
                             dialog = 0x17E4;
                         }
@@ -242,7 +242,7 @@ s32 func_80800370_charmouredcaveman(Actor *actor, s32 msg_type, s32 msg)
         case 0x3E:
         case 0x3F:
             if ((((CaveMsg *) *(s32 *) &msg)->kind == 0) &&
-                (func_800F64A4(((CaveMsg *) *(s32 *) &msg)->id, 0x10000) != 0)) {
+                (character_includedInTransformMask(((CaveMsg *) *(s32 *) &msg)->id, 0x10000) != 0)) {
                 return 0;
             }
             func_808009D4_charmouredcaveman(actor);
@@ -255,12 +255,12 @@ s32 func_80800370_charmouredcaveman(Actor *actor, s32 msg_type, s32 msg)
         case 0x2E:
             dialog_id = *(s16 *) &msg;
             if (dialog_id == 0x17E2) {
-                func_800DA544(0x66C);
+                flag_setValueTrue(0x66C);
                 *(u8 *) ((s8 *) actor + 0x65) = (u8) (*(u8 *) ((s8 *) actor + 0x65) & 0xFFEF);
-                func_8010A590(actor);
+                actor_enableCollision(actor);
                 func_80102424(actor, 1);
             } else {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
             break;
 
@@ -286,9 +286,9 @@ void func_80800640_charmouredcaveman(Actor *actor)
     _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80800BB0_charmouredcaveman,
                                      0.83f);
     if (stepped && actor->unk7C_12) {
-        func_800EE7F8(ray_start, actor->position);
+        ml_vec3f_copy(ray_start, actor->position);
         ray_start[1] += actor->scale * 180.0f;
-        func_800EE7F8(ray_end, ray_start);
+        ml_vec3f_copy(ray_end, ray_start);
         ray_end[1] -= actor->scale * 10.0f;
         func_800BBCB8(ray_start, ray_end, 1.0f, 8, D_80800B78_charmouredcaveman);
     }
@@ -311,7 +311,7 @@ Actor *actor;
     for (i = 0; i < 4; i++) {
         if (func_80101E14(actor, delays.local_0[i])) {
             func_800C301C(actor->unk5F, sfx_ids.local_0[i]);
-            func_800C31DC(actor->unk5F, pitches.local_0[i] + func_800DC178(-0.02f, 0.02f));
+            func_800C31DC(actor->unk5F, pitches.local_0[i] + rand_fBounded(-0.02f, 0.02f));
             func_800C3058(actor->unk5F, volumes.local_0[i]);
             func_800C3BDC(actor->unk5F);
             break;
@@ -347,13 +347,13 @@ void func_8080095C_charmouredcaveman(u8 *actor)
     int unk_0;
     // Matching: extra temporary and redundant tests for the match.
     actor[0x65] &= 0xFFF7;
-    if (func_800DA298(0x66C) == 0) {
+    if (flag_getValue(0x66C) == 0) {
         unk_0 = !actor;
         _subaddiedialog_entrypoint_11(*(s32 *) actor, 0x17E2, 0xE, 4 + actor, 0xA6);
         if ((unk_0 && !actor) && !actor) {
         }
         actor[0x65] |= 0x10;
-        func_8010A570(actor);
+        actor_disableCollision(actor);
     }
     func_80102424(actor, 3);
 }

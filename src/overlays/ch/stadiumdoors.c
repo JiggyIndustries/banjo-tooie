@@ -16,21 +16,21 @@ void func_80800000_chstadiumdoors(Actor *door)
 {
     switch (door->unk74_7) {
         case 0x33:
-            if (func_800DA298(0x576)) {
+            if (flag_getValue(0x576)) {
                 ((StadiumDoorState *) door)->unk_72 = 3;
                 door->rotation[1] = -85.0f;
                 _gcfrontend_entrypoint_9(0x60);
             }
             break;
         case 0x34:
-            if (func_800DA298(0x5E)) {
+            if (flag_getValue(0x5E)) {
                 ((StadiumDoorState *) door)->unk_72 = 3;
                 door->rotation[1] = -85.0f;
                 _gcfrontend_entrypoint_9(0x61);
             }
             break;
         case 0x35:
-            if (func_800DA298(0x5F)) {
+            if (flag_getValue(0x5F)) {
                 ((StadiumDoorState *) door)->unk_72 = 3;
                 door->rotation[1] = -85.0f;
                 _gcfrontend_entrypoint_9(0x62);
@@ -44,7 +44,7 @@ void func_808000FC_chstadiumdoors(u8 *door)
         case 1:
             switch ((u32) (u16) *(u16 *) ((s8 *) door + 0x76) >> 7) {
                 case 0x33:
-                    if (func_800DA298(0x576) != 0) {
+                    if (flag_getValue(0x576) != 0) {
                         *(u8 *) ((s8 *) door + 0x72) =
                             (s8) (((u8) *((s8 *) door + 0x72) & 0xFF03) | 8);
                         *(f32 *) ((s8 *) door + 0x54) = -85.0f;
@@ -52,7 +52,7 @@ void func_808000FC_chstadiumdoors(u8 *door)
                     return;
 
                 case 0x34:
-                    if (func_800DA298(0x5E) != 0) {
+                    if (flag_getValue(0x5E) != 0) {
                         *(u8 *) ((s8 *) door + 0x72) =
                             (s8) (((u8) *(u8 *) ((s8 *) door + 0x72) & 0xFF03) | 8);
                         *(f32 *) ((s8 *) door + 0x54) = -85.0f;
@@ -60,7 +60,7 @@ void func_808000FC_chstadiumdoors(u8 *door)
                     break;
 
                 case 0x35:
-                    if (func_800DA298(0x5F) != 0) {
+                    if (flag_getValue(0x5F) != 0) {
                         *(u8 *) ((s8 *) door + 0x72) =
                             (s8) (((u8) *(u8 *) ((s8 *) door + 0x72) & 0xFF03) | 8);
                         *(f32 *) ((s8 *) door + 0x54) = -85.0f;

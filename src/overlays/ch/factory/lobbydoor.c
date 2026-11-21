@@ -9,7 +9,7 @@ typedef union {
     s32 word;
     s16 half[2];
 } DoorEventData;
-extern void func_8010108C(Actor *, s32, s32);
+extern void event_sendToActor(Actor *, s32, s32);
 extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 int chfactorylobbydoor_entrypoint_0()
@@ -20,7 +20,7 @@ int chfactorylobbydoor_entrypoint_0()
 // Init: keeps the door shut on entry under some conditions, then builds the door.
 void func_8080000C_chfactorylobbydoor(s32 door)
 {
-    if ((func_800EA090() == 1) && ((func_800D0A9C(0x35, 1) == 0) || (func_8009E958() != 1))) {
+    if ((func_800EA090() == 1) && ((collectable_isSpawned(0x35, 1) == 0) || (func_8009E958() != 1))) {
         func_80101FDC(door, 1);
     }
     if (_chdoormake_entrypoint_3(door, 0, 0x42B40000, 0x43480000, 8, -1) != 0) {
@@ -50,7 +50,7 @@ s32 func_80800108_chfactorylobbydoor(Actor *actor, s32 msg, DoorEventData data)
 {
     if (msg == 0x2E) {
         if (data.half[0] == 0x1370) {
-            func_8010108C(actor, 7, 0);
+            event_sendToActor(actor, 7, 0);
         }
         return 1;
     }

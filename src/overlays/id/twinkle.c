@@ -57,7 +57,7 @@ typedef struct {
 } TwinkleState31;
 extern void _idtwinkle_entrypoint_1();
 extern void _idtwinkle_entrypoint_0();
-extern f32 func_800DC264(f32, f32);
+extern f32 rand2_fBounded(f32, f32);
 typedef struct Mass43TwinkleItem {
     f32 fade;
     f32 delay;
@@ -74,7 +74,7 @@ typedef struct Mass43TwinkleObject {
     u8 pad_2[2];
     Mass43TwinkleItem *points;
 } Mass43TwinkleObject;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void _idtwinkle_entrypoint_2();
 
 // Vertex callback: collects up to 10 distinct vertices within the radius of the centre.
@@ -152,10 +152,10 @@ void func_80800478_idtwinkle(TwinkleState31 *twinkle, s32 unk_1, s32 unk_2)
     s32 radius;
     s32 i;
 
-    twinkle->center_index = func_800DC214(0, twinkle->vertex_count);
+    twinkle->center_index = rand2_iBounded(0, twinkle->vertex_count);
     twinkle->counter = 0;
     _glid_entrypoint_2(unk_1, unk_2, _idtwinkle_entrypoint_1, twinkle);
-    radius = func_800DC214(twinkle->min_radius, twinkle->max_radius);
+    radius = rand2_iBounded(twinkle->min_radius, twinkle->max_radius);
     twinkle->radius_sq = radius * radius;
     twinkle->count = 0;
     _glid_entrypoint_2(unk_1, unk_2, _idtwinkle_entrypoint_0, twinkle);
@@ -163,7 +163,7 @@ void func_80800478_idtwinkle(TwinkleState31 *twinkle, s32 unk_1, s32 unk_2)
         twinkle->points[i].fade = 0.0f;
         twinkle->points[i].rate = 10;
         twinkle->points[i].done = 0;
-        twinkle->points[i].delay = func_800DC264(0.0f, 1.0f);
+        twinkle->points[i].delay = rand2_fBounded(0.0f, 1.0f);
     }
 }
 
@@ -190,7 +190,7 @@ void idtwinkle_entrypoint_4(u8 *state, s32 mesh_param, s32 model, s32 mesh_id)
     *(s16 *) (state + 0x1A) = (s32) sqrtf((f32) size_sq) * 0.25f;
     *(s16 *) (state + 0x18) = *(s16 *) (state + 0x1A) * 0.5f;
     *(f32 *) (state + 0x20) = mesh_param * 0.1f + 1.0f;
-    *(f32 *) (state + 0x1C) = func_800DC264(0.0f, *(f32 *) (state + 0x20));
+    *(f32 *) (state + 0x1C) = rand2_fBounded(0.0f, *(f32 *) (state + 0x20));
     *(void **) (state + 0x2C) = heap_alloc(0xA0);
     *(s16 *) (state + 0x28) = 0;
 }
@@ -199,7 +199,7 @@ void idtwinkle_entrypoint_4(u8 *state, s32 mesh_param, s32 model, s32 mesh_id)
 void idtwinkle_entrypoint_5(Mass43TwinkleObject *twinkle, s32 unk_1, s32 unk_2)
 {
     s32 pad[1]; // Matching: unused local, needed for the match.
-    f32 dt = func_800D8FF8();
+    f32 dt = time_getDelta();
     s32 finished = 0;
     s32 i;
     if (twinkle->timer > 0.0f) {
@@ -224,7 +224,7 @@ void idtwinkle_entrypoint_5(Mass43TwinkleObject *twinkle, s32 unk_1, s32 unk_2)
         }
         _glid_entrypoint_0(unk_1, unk_2, _idtwinkle_entrypoint_2);
         if (finished == twinkle->count)
-            twinkle->timer = func_800DC264(0.0f, twinkle->max_delay);
+            twinkle->timer = rand2_fBounded(0.0f, twinkle->max_delay);
     }
 }
 

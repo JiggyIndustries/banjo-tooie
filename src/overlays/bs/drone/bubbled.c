@@ -21,14 +21,14 @@ typedef struct {
     u8 pad_0[0x54];
     BubbledDroneAir *block;
 } BubbledDronePlayer;
-extern f32 func_800F13F0(f32, f32);
+extern f32 ml_min_f(f32, f32);
 typedef struct {
     u8 pad_0[0x54];
     BubbledAnimationState *block;
 } DroneBubblePlayer1482;
-extern f32 func_800D8FF8(void);
-extern s32 func_800F1574(f32 *, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 time_getDelta(void);
+extern s32 ml_timer_update(f32 *, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void *baanim_getAnimCtrlPtr(PlayerState *);
 extern void anctrl_setDuration(void *, f32);
 
@@ -74,7 +74,7 @@ void bsdronebubbled_entrypoint_2(PlayerState *player)
             break;
         case 0x7B:
             ((BubbledDronePlayer *) player)->block->struggle =
-                func_800F13F0(1.0f, ((BubbledDronePlayer *) player)->block->struggle + 0.2f);
+                ml_min_f(1.0f, ((BubbledDronePlayer *) player)->block->struggle + 0.2f);
             break;
         default:
             func_80099B94(player);
@@ -90,7 +90,7 @@ void bsdronebubbled_entrypoint_3(PlayerState *player)
     void *anim_ctrl;
 
     base_duration = ((DroneBubblePlayer1482 *)player)->block->base_duration;
-    func_800F1574(&((DroneBubblePlayer1482 *)player)->block->struggle, func_800D8FF8() * 0.8333333135f); anim_ctrl = baanim_getAnimCtrlPtr(player); duration = func_800F1214(((DroneBubblePlayer1482 *)player)->block->struggle, base_duration, base_duration * 0.3333333433f);
+    ml_timer_update(&((DroneBubblePlayer1482 *)player)->block->struggle, time_getDelta() * 0.8333333135f); anim_ctrl = baanim_getAnimCtrlPtr(player); duration = ml_mapNormal_f(((DroneBubblePlayer1482 *)player)->block->struggle, base_duration, base_duration * 0.3333333433f);
     anctrl_setDuration(anim_ctrl, duration);
 }
 

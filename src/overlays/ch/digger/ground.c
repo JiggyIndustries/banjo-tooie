@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern int D_80800408_chdiggerground[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 typedef struct {
     u8 pad[0x64];
     u32 pad64 : 11;
@@ -18,12 +18,12 @@ extern void func_8010A3E8(DigS *, f32);
 extern void func_80101870(Actor *, s32);
 extern void _sucoaster_entrypoint_20(Actor *, s32);
 extern s32 D_80800450_chdiggerground[];
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
-extern void func_800EEB9C(f32 *, f32, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern s32 func_800D9058(f32);
 void func_80800214_chdiggerground();
 void func_808000C4_chdiggerground();
@@ -36,9 +36,9 @@ int chdiggerground_entrypoint_0()
 void func_8080000C_chdiggerground(Actor *actor)
 {
     if (actor->unk64_20) {
-        if (func_80100094(actor, 0) == NULL) {
+        if (actor_getAdditionalMem(actor, 0) == NULL) {
             func_808000C4_chdiggerground(actor);
-            func_8010108C(actor, 0x95, 0);
+            event_sendToActor(actor, 0x95, 0);
         }
         _sucoaster_entrypoint_2(actor);
     }
@@ -59,17 +59,17 @@ void func_808000C4_chdiggerground(actor) Actor *actor;
 {
     _subaddieDll_entrypoint_1(actor);
     if (_sucoaster_entrypoint_0(actor, 0)) {
-        _sucoaster_entrypoint_10(actor, func_800DC298(0.65f) ? 3 : 2);
+        _sucoaster_entrypoint_10(actor, rand_percentChance(0.65f) ? 3 : 2);
         if (actor->pad6C_21 == 0)
             actor->unk6C_0 = func_800D9058(1.5f);
         actor->unk64_24 = 1;
-        func_8010A590(actor);
+        actor_enableCollision(actor);
     }
 }
 
 int func_80800168_chdiggerground(s32 actor, s32 msg, s32 data)
 {
-    if (!func_80100094(actor, 0)) {
+    if (!actor_getAdditionalMem(actor, 0)) {
         return 0;
     }
     {
@@ -82,7 +82,7 @@ int func_80800168_chdiggerground(s32 actor, s32 msg, s32 data)
 
 void func_808001C8_chdiggerground(Actor *actor, s32 arg)
 {
-    if (func_80100094(actor, 0) == NULL) {
+    if (actor_getAdditionalMem(actor, 0) == NULL) {
         func_80101870(actor, arg);
     } else {
         _sucoaster_entrypoint_20(actor, arg);
@@ -97,14 +97,14 @@ void func_80800214_chdiggerground(actor) Actor *actor;
     Vec3f center;
     Vec3f spread;
     s32 i;
-    func_800EE7F8(center.f, actor->position);
-    func_800EF1B8(center.f, actor->rotation[1], actor->scale * 80.0f);
-    func_800EE7F8(spread.f, center.f);
+    ml_vec3f_copy(center.f, actor->position);
+    ml_translateAngleDist(center.f, actor->rotation[1], actor->scale * 80.0f);
+    ml_vec3f_copy(spread.f, center.f);
     spread.f[1] -= 10.0f;
     particle_type = func_800B53A4(8);
     for (i = 0; i != 8; i++) {
-        func_800EEB9C(offset.f, i * 45.0f, 20.0f);
-        func_800EF04C(offset.f, center.f);
+        ml_vec3f_getVecFromYaw(offset.f, i * 45.0f, 20.0f);
+        ml_vec3f_add(offset.f, center.f);
         func_800BABB8(particle_type, offset.f, spread.f, 1.0f, D_80800450_chdiggerground);
     }
 }

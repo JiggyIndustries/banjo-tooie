@@ -4,8 +4,8 @@
 
 extern int D_80800298_chfactorygoblin[];
 extern u8 D_808002E0_chfactorygoblin[];
-extern void func_800EF1B8(f32 *, f32, f32);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
 void func_8080007C_chfactorygoblin();
 
@@ -37,15 +37,15 @@ void func_8080007C_chfactorygoblin(actor) Actor *actor;
     s32 emitter;
     s32 count;
     s32 i;
-    count = func_800DC128(6, 8);
-    func_800EE7F8(center, actor->position);
-    func_800EF1B8(center, actor->rotation[1], actor->scale * 200.0f);
-    func_800EE7F8(target, center);
+    count = rand_iBounded(6, 8);
+    ml_vec3f_copy(center, actor->position);
+    ml_translateAngleDist(center, actor->rotation[1], actor->scale * 200.0f);
+    ml_vec3f_copy(target, center);
     target[1] -= 5.0f;
     emitter = func_800B53A4(count);
     for (i = 0; i < count; i++) {
-        func_800EEB9C(offset, i * (360.0f / count), 20.0f);
-        func_800EF04C(offset, center);
+        ml_vec3f_getVecFromYaw(offset, i * (360.0f / count), 20.0f);
+        ml_vec3f_add(offset, center);
         func_800BABB8(emitter, offset, target, actor->scale * 0.5f,
                       &D_808002E0_chfactorygoblin);
     }

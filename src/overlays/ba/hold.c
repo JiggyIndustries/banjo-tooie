@@ -25,7 +25,7 @@ typedef struct {
 } HoldData;
 extern void func_8008FF40(f32 *);
 extern void func_80092D44(PlayerState *, f32 *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 void bahold_entrypoint_7(Actor *player, f32 y_offset, f32 unk_4);
 
 s32 bahold_entrypoint_0()
@@ -71,7 +71,7 @@ void func_808000E0_bahold(player) PlayerState *player;
     f32 rot[3];
     func_8008FF40(rot);
     func_80092D44(player, bone_pos);
-    rot[1] = func_800136E4(rot[1] + ((HoldData *) player->unk9C)->unk_4);
+    rot[1] = ml_normalizeAngle_f(rot[1] + ((HoldData *) player->unk9C)->unk_4);
     bone_pos[1] += ((HoldData *) player->unk9C)->y_offset;
     func_80800088_bahold(((HoldData *) player->unk9C)->held_actor, bone_pos, rot);
 }

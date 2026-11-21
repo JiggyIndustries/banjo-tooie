@@ -33,11 +33,11 @@ typedef struct {
     u8 pad_0[0x10];
     s16 unk_10;
 } ShovelState1274;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern s32 D_80801064_chnewshovel[];
 extern void func_800C4B7C(s32);
 extern void _subaddieaudioquick_entrypoint_2();
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern u8 D_80801074_chnewshovel[];
 extern void *func_800B53A4(s32);
 extern void *func_800BABB8(void *, f32 *, f32 *, f32, void *);
@@ -50,12 +50,12 @@ typedef struct {
 } Mass64NewShovelFlags;
 extern u8 D_80800FFC_chnewshovel[];
 extern void _suexpression_entrypoint_14(void *, f32, f32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern f32 func_80101F24(Actor *);
 extern f32 func_800F3780(f32, void *, s32);
 extern u8 D_80801034_chnewshovel[];
 extern u8 D_8080104C_chnewshovel[];
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 void func_80800CC4_chnewshovel();
 void func_80800D18_chnewshovel();
 int func_808006B0_chnewshovel();
@@ -74,7 +74,7 @@ int chnewshovel_entrypoint_0()
 s32 func_8080000C_chnewshovel(actor)
 s32 actor;
 {
-    s32 state = func_80100094(actor, 0);
+    s32 state = actor_getAdditionalMem(actor, 0);
     _subaddierouteDll_entrypoint_3(actor, state, actor + 4);
     func_808007F8_chnewshovel(actor, 0);
 }
@@ -91,7 +91,7 @@ void func_8080004C_chnewshovel(actor) Actor *actor;
     s32 move_flags;
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
 
 if (!((Mass64NewShovelFlags *) actor)->unk_78) {
     _suexpression_entrypoint_10(_suexpression_entrypoint_20(actor), actor->unk0, 0);
@@ -111,7 +111,7 @@ if (!((Mass64NewShovelFlags *) actor)->unk_78) {
         case 3:
             func_80800BC0_chnewshovel(actor);
             if (func_80800610_chnewshovel(actor)) {
-                func_800F5A00(func_8010D290(0x10000), (f32 *) actor->actorData);
+                character_getCoords(func_8010D290(0x10000), (f32 *) actor->actorData);
                 if (*(s16 *) (state + 0xC) == 2) {
                     func_808006B0_chnewshovel(actor, func_80800C58_chnewshovel(actor) ? 4 : 3);
                 }
@@ -121,7 +121,7 @@ if (!((Mass64NewShovelFlags *) actor)->unk_78) {
             break;
         case 4:
             if (func_80800610_chnewshovel(actor)) {
-                func_800F5A00(func_8010D290(0x10000), (f32 *) actor->actorData);
+                character_getCoords(func_8010D290(0x10000), (f32 *) actor->actorData);
             }
             if (move_flags & 8) {
                 ((f32 *) actor->actorData)[3] = 0.0f;
@@ -182,7 +182,7 @@ switch (msg) {
     case 0x40:
         unk_0 = *(s32 **) &msg_data;
         _chskeletonexplode_entrypoint_8(actor, *unk_0 + 4);
-        func_8010A570(actor);
+        actor_disableCollision(actor);
         _subaddieaudioquick_entrypoint_2(actor, (u8 *) actor + 4, D_80800FFC_chnewshovel);
         _subaddiejoy_entrypoint_10(actor, 0x3F800000, 0x3E800000);
         ((u8 *) actor)[0x64] &= ~1;
@@ -190,7 +190,7 @@ switch (msg) {
     case 0xF:
         _chskeletonexplode_entrypoint_3(func_80106790(func_80101080()), 3, 2);
         if (!func_80107070(actor, 3)) {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
         }
         break;
     case 0x8F:
@@ -214,7 +214,7 @@ switch (msg) {
         if (actor == 0) {
             return 0;
         }
-        func_800EFD24(&unk_2);
+        ml_vec3f_clear(&unk_2);
         _suexpression_entrypoint_13(actor, &unk_1, &unk_2);
         func_80101010(&unk_2);
         break;
@@ -273,7 +273,7 @@ int func_808006B0_chnewshovel(actor, state)
 Actor *actor;
 s32 state;
 {
-    *(s16 *) ((u8 *) func_80100094(actor, 0) + 0x10) = 0;
+    *(s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x10) = 0;
 
 switch (state) {
     case 1:
@@ -288,7 +288,7 @@ switch (state) {
         func_808007F8_chnewshovel(actor, 1);
         break;
     case 4:
-        func_800F5A00(func_8010D290(0x10000), (u8 *) actor + 0x18);
+        character_getCoords(func_8010D290(0x10000), (u8 *) actor + 0x18);
         func_80102424(actor, state);
         func_808007F8_chnewshovel(actor, 3);
         break;
@@ -316,7 +316,7 @@ s32 phase;
     u8 *state;
     f32 speed;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
 
 switch (phase) {
     case 0:
@@ -326,7 +326,7 @@ switch (phase) {
         break;
     case 1:
         speed = actor->scale * 450.0f;
-        func_800EFA4C((f32 *) ((u8 *) actor + 0x28), 0.0f, speed, 0.0f);
+        ml_vec3f_assign_value((f32 *) ((u8 *) actor + 0x28), 0.0f, speed, 0.0f);
         *(f32 *) ((u8 *) actor + 0x34) = (-speed - speed) / 0.6f;
         break;
     case 2:
@@ -338,7 +338,7 @@ switch (phase) {
         break;
     case 3:
         speed = actor->scale * 550.0f;
-        func_800EFA4C((f32 *) ((u8 *) actor + 0x28), 0.0f, speed, 0.0f);
+        ml_vec3f_assign_value((f32 *) ((u8 *) actor + 0x28), 0.0f, speed, 0.0f);
         *(f32 *) ((u8 *) actor + 0x34) = (-speed - speed) / 0.765f;
 }
 
@@ -353,7 +353,7 @@ Actor *actor;
 {
     u8 *state;
     s32 move_flags;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     move_flags = 0;
 
 switch (*(s16 *) (state + 0xC)) {
@@ -383,7 +383,7 @@ s32 func_80800A50_chnewshovel(Actor *actor)
     s32 move_flags;
     void *state;
     f32 speed;
-    state = (void *) func_80100094(actor, 0);
+    state = (void *) actor_getAdditionalMem(actor, 0);
 
 if (((ShovelActorFlags *) actor)->joy_controlled) {
     speed = _subaddiejoy_entrypoint_9(actor, &actor->unk54, 3);
@@ -409,7 +409,7 @@ Actor *actor;
     f32 home[3];
 
     if (func_80107B70(actor, home)) {
-        return func_800EEB40(actor->position, home) < 10000.0f;
+        return ml_vec3f_distance_sq(actor->position, home) < 10000.0f;
     }
     return 0;
 }
@@ -418,7 +418,7 @@ s32 func_80800BC0_chnewshovel(Actor *actor)
 {
     ShovelState1274 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (!((ShovelFlags1274 *) actor)->joy_controlled)
         return 0;
     if (_subaddiejoy_entrypoint_6(actor, 0) == 1 || _subaddiejoy_entrypoint_6(actor, 1) == 1 ||
@@ -434,7 +434,7 @@ Actor *actor;
     if (((ShovelActorFlags *) actor)->joy_controlled) {
         return func_80800BC0_chnewshovel(actor);
     } else {
-        if (func_800EEB40(actor->position, target) > 40000.0f)
+        if (ml_vec3f_distance_sq(actor->position, target) > 40000.0f)
             return 0;
         return 1;
     }
@@ -443,7 +443,7 @@ Actor *actor;
 // Landing thud.
 void func_80800CC4_chnewshovel(actor) u8 *actor;
 {
-    func_800C4B7C(func_800DC298(0.5f) ? 0x517 : 0x518);
+    func_800C4B7C(rand_percentChance(0.5f) ? 0x517 : 0x518);
     _subaddieaudioquick_entrypoint_2(actor, actor + 4, &D_80801064_chnewshovel);
 }
 
@@ -457,7 +457,7 @@ void func_80800D18_chnewshovel(actor) Actor *actor;
     if (actor->unk7C_12) {
         func_800F2EA0(color, &actor->pad98, actor);
         color[3] = 0xFF;
-        func_800EE7F8(pos, actor->position);
+        ml_vec3f_copy(pos, actor->position);
         pos[1] -= 20.0f;
         emitter = func_800B53A4(3);
         func_800BABB8(emitter, actor->position, pos, 0.8f, D_80801074_chnewshovel);

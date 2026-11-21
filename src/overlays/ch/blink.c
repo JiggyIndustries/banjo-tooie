@@ -2,8 +2,8 @@
 // delays and writes the interpolated values as eye texture frames before drawing.
 #include "common.h"
 
-extern f32 func_800DC178(f32, f32);
-extern u8 func_800DC128(s32, s32);
+extern f32 rand_fBounded(f32, f32);
+extern u8 rand_iBounded(s32, s32);
 typedef struct {
     f32 cur[2];
     f32 target[2];
@@ -25,7 +25,7 @@ typedef struct {
     f32 timer;
     s32 index;
 } BlinkSequence;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 mlAbsF(f32);
 typedef struct {
     f32 cur[2];
@@ -35,14 +35,14 @@ typedef struct {
 extern f32 D_80800430_chblink[];
 extern void func_8001B754();
 extern s32 D_80800580_chblink[][3];
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 
 // Reset the blink state: set mode and pick a random initial delay and step.
 void chblink_entrypoint_0(u8 *blink, s32 unk_0)
 {
     *(s32 *) (blink + 0x28) = unk_0;
-    *(f32 *) (blink + 0x18) = func_800DC178(0.0f, 5.0f);
-    *(s32 *) (blink + 0x1C) = func_800DC128(0, 0x14);
+    *(f32 *) (blink + 0x18) = rand_fBounded(0.0f, 5.0f);
+    *(s32 *) (blink + 0x1C) = rand_iBounded(0, 0x14);
 }
 
 // Allocate a blink handle; eye_set selects the texture frame row.
@@ -79,7 +79,7 @@ void func_80800118_chblink(BlinkSequence *seq, BlinkStep *steps, s32 loop)
 {
     f32 dt;
     BlinkStep *step;
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     while (dt > 0.0f) {
         seq->timer -= dt;
         if (seq->timer > 0.0f)
@@ -109,7 +109,7 @@ void chblink_entrypoint_2(handle) s16 handle;
     s32 i;
 
     state = func_8001B798(handle);
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     func_80800118_chblink(state, &D_80800430_chblink, 1);
     for (i = 0; i < 2; i++) {
         if (state->target[i] != state->cur[i]) {
@@ -139,7 +139,7 @@ void chblink_entrypoint_4(handle) s16 handle;
         model_part = D_80800580_chblink[*(s32 *) (blink + 0x24)][i];
 
 if (model_part != -1) {
-    func_800DF744(model_part, (s32) func_800F1214(*(f32 *) blink, 1.0f,
+    func_800DF744(model_part, (s32) ml_mapNormal_f(*(f32 *) blink, 1.0f,
                                                D_80800580_chblink[*(s32 *) (blink + 0x24)][2]));
 }
 

@@ -4,7 +4,7 @@
 
 extern int D_80800CB0_sucoasterhit[];
 extern u8 *func_80106790(void *);
-extern u8 *func_80100094(u8 *, s32);
+extern u8 *actor_getAdditionalMem(u8 *, s32);
 extern s32 func_800D9058(f32);
 extern void _subaddierouteDll_entrypoint_6(Actor *, void *, s32, s32, f32, s32, s32);
 typedef struct {
@@ -43,21 +43,21 @@ typedef struct {
     u32 kind : 10;
     u32 rest : 22;
 } CoasterHitMsg;
-extern s32 func_800F0E28();
+extern s32 ml_max_i();
 extern s32 D_80800CC4_sucoasterhit[];
 extern s32 _chbaddiesetup_entrypoint_10;
 extern s32 func_80108EF4;
-extern f32 func_800136E4(f32);
-extern f32 func_800DC178(f32, f32);
+extern f32 ml_normalizeAngle_f(f32);
+extern f32 rand_fBounded(f32, f32);
 extern f32 func_800F5F24(s32);
-extern f32 func_800EEFD4(f32 *);
+extern f32 ml_vec3f_magnitude_sq(f32 *);
 extern f32 func_800F1DF4(f32 *, u8 *);
 extern f32 func_800EC708(void *);
 extern void _chbounce_entrypoint_3(f32);
 extern void _chbounce_entrypoint_2(f32);
 extern void _chbounce_entrypoint_5(s32, u8 *);
 extern void _chbaddiesetup_entrypoint_5(s32 *, s32, s32, f32, s32, s32);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern void _subaddiejoy_entrypoint_10(u8 *, f32, f32);
 typedef struct {
     u8 pad[0x19];
@@ -100,7 +100,7 @@ void func_8080000C_sucoasterhit(Unk80132ED0 *collider, u8 *other)
     u8 *state;
 
     actor = func_80106790(collider);
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (!((CoasterHitFlags27 *) actor)->unk_78 && !(*((u8 *) actor + 0x74) & 1)) {
         actor->unk6C_0 = func_800D9058(2.0f);
         if (actor->unk70_10 != 2 && actor->unk70_10 != 9 && actor->unk70_10 != 0xE &&
@@ -120,7 +120,7 @@ void func_80800114_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
 
     actor = func_80106790(collider);
     if (!((CoasterHitActor *) actor)->unk_78) {
-        state = func_80100094(actor, 0);
+        state = actor_getAdditionalMem(actor, 0);
         if (other->unk24 >> 22 == 0x27D) {
             if (actor->unk70_10 != 0xF)
                 _sucoaster_entrypoint_9(actor, 0xF, 4);
@@ -152,7 +152,7 @@ s32 func_80800208_sucoasterhit(s32 actor, CoasterHitMsg *other, s32 unk_2, s32 *
     }
     if (*unk_4 == 0) {
         if (*damage != 0 || unk_1) {
-            *damage = func_800F0E28(1, *damage, unk_1);
+            *damage = ml_max_i(1, *damage, unk_1);
         } else {
             *damage = 0;
         }
@@ -190,7 +190,7 @@ void func_80800294_sucoasterhit(void *collider, u8 *other, s32 hit)
     damage = _glhittableDll_entrypoint_9(hit);
     hit_type = _glhittableDll_entrypoint_6(hit);
     unk_9 = (*(u32 *) (other + 0x24) >> 22) == 0;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (unk_9 == 0 ||
         ((unk_11 = (u32) *(u16 *) (other + 0x1A) >> 5, func_800F70EC(unk_11) != 0) &&
          func_800F6C1C(unk_11) != 0) ||
@@ -204,7 +204,7 @@ void func_80800294_sucoasterhit(void *collider, u8 *other, s32 hit)
                 health_loss = damage;
             else
                 health_loss = 100 / damage;
-            *(u8 *) (actor + hit_type + 0x5C) = func_800F0E28(0, *(u8 *) (actor + hit_type + 0x5C) - health_loss);
+            *(u8 *) (actor + hit_type + 0x5C) = ml_max_i(0, *(u8 *) (actor + hit_type + 0x5C) - health_loss);
             entry = actor + hit_type;
             if (entry[0x5C] != 0 && !(flags & 1) && damage >= 2) {
                 knockback = knockback / 2;
@@ -221,24 +221,24 @@ void func_80800294_sucoasterhit(void *collider, u8 *other, s32 hit)
                 } else if (unk_9 != 0) {
                     func_800F57F0((u32) *(u16 *) (other + 0x1A) >> 5, src_pos);
                     func_800F5D70((u32) *(u16 *) (other + 0x1A) >> 5, src_vel);
-                    if (func_800EEFD4(src_vel) < 100.0f) {
-                        func_800EEB9C(src_vel, func_800F5F24((u32) *(u16 *) (other + 0x1A) >> 5),
+                    if (ml_vec3f_magnitude_sq(src_vel) < 100.0f) {
+                        ml_vec3f_getVecFromYaw(src_vel, func_800F5F24((u32) *(u16 *) (other + 0x1A) >> 5),
                                       200.0f);
                     }
                 } else {
                     func_800EC398(other, src_pos);
-                    func_800EFD24(src_vel);
+                    ml_vec3f_clear(src_vel);
                 }
                 pos_angle = func_800F1DF4(src_pos, actor + 4);
                 if (func_800F1EA4(src_vel, &vel_angle) == 0) {
                     vel_angle = pos_angle;
                 }
-                vel_angle += func_800DC178(-30.0f, 30.0f);
-                knock_angle = func_800136E4(vel_angle);
+                vel_angle += rand_fBounded(-30.0f, 30.0f);
+                knock_angle = ml_normalizeAngle_f(vel_angle);
                 _chbounce_entrypoint_3(knock_angle);
                 _chbounce_entrypoint_2(knock_angle);
                 _chbounce_entrypoint_5(knockback + 0xF, actor);
-                *(f32 *) (actor + 0x54) = func_800136E4(knock_angle + 180.0f);
+                *(f32 *) (actor + 0x54) = ml_normalizeAngle_f(knock_angle + 180.0f);
                 *(f32 *) (actor + 0x48) = *(f32 *) (actor + 0x54);
             }
             // Matching: entry is set early, before unk_7.
@@ -281,7 +281,7 @@ void func_80800294_sucoasterhit(void *collider, u8 *other, s32 hit)
                     entry[0x5C] = 0x63;
                 }
                 if (hit_type == 2 && unk_1 != 0 && func_8010A430(actor) != 0) {
-                    spawn[1] = func_800F5F24(func_800F54E4());
+                    spawn[1] = func_800F5F24(character_getActiveIndex());
                     func_800EB860(&func_80108EF4, actor);
                     spawn[0] = *(f32 *) (actor + 8) + func_800EC708(collider);
                     _chbaddiesetup_entrypoint_5(&_chbaddiesetup_entrypoint_10, unk_1 + 2,
@@ -319,7 +319,7 @@ void func_80800870_sucoasterhit(Actor *actor, u32 *state, s32 sound_idx, s32 pla
             if (!actor->unk5F) {
                 actor->unk5F =
                     func_800C4350(actor->unk5F, actor->position, D_80800CDC_sucoasterhit);
-                pitch = func_800DC178(-0.05f, 0.05f);
+                pitch = rand_fBounded(-0.05f, 0.05f);
                 pitch += (f32) table->entries[sound_idx].pitch * 0.00390625f;
                 func_800C301C(actor->unk5F, table->entries[sound_idx].sound);
                 func_800C3058(actor->unk5F, table->entries[sound_idx].volume);
@@ -346,7 +346,7 @@ s32 sucoasterhit_entrypoint_1(Actor *actor)
     s32 stunned_copy;
     s32 dizzy;
     u32 stun_bit;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     stun_bit = (*(u32 *) (state + 0x18) << 4) >> 31;
     stunned = stun_bit != 0;
     // Matching: extra copies of the flag needed for the match.
@@ -399,13 +399,13 @@ s32 func_80800AEC_sucoasterhit(Actor *actor, u8 *state)
 void sucoasterhit_entrypoint_2(s32 actor)
 {
     if (*(s32 *) ((s8 *) _sucoasterdata_entrypoint_1(
-                      (u32) *(u32 *) ((s8 *) func_80100094(actor, 0) + 0x18) >> 0x1C) +
+                      (u32) *(u32 *) ((s8 *) actor_getAdditionalMem(actor, 0) + 0x18) >> 0x1C) +
                   0x44) &
         2) {
         func_800E1610(0, 0x41400000, 0x3F59999A, actor + 4);
         func_80018820(0, 0x3FC00000, 0x3ECCCCCD);
         _subaddiejoy_entrypoint_10(actor, 1.5f, 0.6f);
-        func_8010108C(actor, 0xB6, 0);
+        event_sendToActor(actor, 0xB6, 0);
     }
 }
 

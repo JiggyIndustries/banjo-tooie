@@ -3,7 +3,7 @@
 // spawns the actor unless collected, tracks movable jiggies and shuffles Jinjo families.
 #include "core2/1EA9160.h"
 extern s32 func_80106790(s32);
-void func_800DA544(s32);
+void flag_setValueTrue(s32);
 
 extern s16 D_8011AE64[];
 extern s16 D_8011AE6C[];
@@ -16,7 +16,7 @@ extern struct {
 typedef struct {
     u8 field_0, field_1, field_2;
 } LocalRecord;
-extern void func_800DC324(s32);
+extern void rand_setSeed(s32);
 void _subaddieDll_entrypoint_4(Actor *, s32);
 extern u8 D_8011AB40[];
 extern u8 D_8011ABC8[];
@@ -36,7 +36,7 @@ extern LocalTwo D_8011AC7A[];
 extern LocalTwo D_8011ACAE[];
 extern LocalTwo D_8011ACD2[];
 extern s32 _chnests_entrypoint_13(s32);
-extern s32 func_800EA05C(void);
+extern s32 map_getCurrent(void);
 extern u8 D_8012B190[];
 struct D_8012B18C_struct {
     int a;
@@ -57,9 +57,9 @@ extern u8 D_8011AE5B[];
 extern s32 D_8011AF28[];
 extern s32 D_8011AF04[];
 extern s32 func_800D395C(void);
-extern s32 func_800DA298(u32);
+extern s32 flag_getValue(u32);
 extern s32 _glcutDll_entrypoint_20(void);
-extern void func_800DA524(s32);
+extern void flag_setValueFalse(s32);
 extern void func_800FC660(u32);
 extern u8 D_8011AB3E[];
 
@@ -78,7 +78,7 @@ s32 func_800CF87C()
 
 // Checks (index, category) against a small pair table; 1 if found.
 // Matching: the line breaks in this function are needed for the match.
-s32 func_800CF888(s32 index, s32 category)
+s32 collectable_isMrPatchOrSSLUMBERJiggy(s32 index, s32 category)
 {
     s16 *entry;
     do { entry = D_8011AE64; loop_1: if ((index == entry[0]) && (category == entry[1])) { return 1; } entry += (0, 2); if (entry == D_8011AE6C) { return entry[0] * 0; } } while (0);
@@ -87,7 +87,7 @@ s32 func_800CF888(s32 index, s32 category)
 
 // Checks (index, category) against a small pair table; 1 if found.
 // Matching: the line breaks in this function are needed for the match.
-s32 func_800CF8D0(s32 index, s32 category)
+s32 collectable_isKingCoalOrMingyJongoReward(s32 index, s32 category)
 {
     s16 *entry;
     do { entry = D_8011AE6C; loop_1: if ((index == entry[0]) && (category == entry[1])) { return 1; } entry += (0, 2); if (entry == D_8011AE74) { return entry[0] * 0; } } while (0);
@@ -95,7 +95,7 @@ s32 func_800CF8D0(s32 index, s32 category)
 }
 
 // Entry number (0-8) of (index, category) in the table at D_8011AE74, -1 if absent.
-s32 func_800CF918(index, category)
+s32 collectable_getSpecialColorIdx(index, category)
 s32 index;
 s32 category;
 {
@@ -137,7 +137,7 @@ void func_800CF9E4(s32 index, s32 category, s32 target)
     u8 *entry;
     s32 unk_0[3];
     s32 entry_idx;
-    entry_idx = func_800CF918(index, category);
+    entry_idx = collectable_getSpecialColorIdx(index, category);
     for (index = 0; index < 3; index++)
         unk_0[index] = ((u8 *) D_8011AE74)[entry_idx * 16 + 12 + index];
     entry = (u8 *) D_8011AE74 + entry_idx * 16;
@@ -147,14 +147,14 @@ void func_800CF9E4(s32 index, s32 category, s32 target)
 }
 
 // Matching: the argument-less call is needed for the match.
-void func_800CFA70()
+void collectable_getSpecialColorIdx_DUPE()
 {
-    func_800CF918();
+    collectable_getSpecialColorIdx();
 }
 
 // Assigns each of the 45 Jinjos a family 0-8; family f gets f + 1 members.
 // The RNG is seeded from a saved value.
-s32 func_800CFA90(void)
+s32 collectable_setJinjoPattern(void)
 {
     s32 family_count[9];
     s32 seed;
@@ -164,46 +164,46 @@ s32 func_800CFA90(void)
     if (func_800DA9E4(0x6A0, 1)) {
         return 0;
     }
-    if (!func_800DA298(0x379)) {
-        seed = func_800DC128(0, 0x21);
-        func_800DA7A8(0x37A, seed, 5);
-        func_800DA544(0x379);
+    if (!flag_getValue(0x379)) {
+        seed = rand_iBounded(0, 0x21);
+        flag_setMultipleValue(0x37A, seed, 5);
+        flag_setValueTrue(0x379);
     } else {
-        seed = func_800DA564(0x37A, 5);
+        seed = flag_getMultipleValue(0x37A, 5);
     }
-    func_800DC330();
-    func_800DC324(seed);
+    rand_saveCurrentSeed();
+    rand_setSeed(seed);
     for (i = 0; i < 9; i++) {
         family_count[i] = 0;
     }
     for (i = 0; i < 45; i++) {
-        family = func_800DC128(0, 9);
+        family = rand_iBounded(0, 9);
         while (family < family_count[family]) {
-            family = func_800DC128(0, 9);
+            family = rand_iBounded(0, 9);
         }
         family_count[family]++;
         ((LocalRecord *) D_8011AB40)[i].field_1 = family;
     }
-    func_800DC354();
+    rand_restoreCurrentSeed();
     return 1;
 }
 
 void func_800CFBC8(Actor *actor, u32 index, s32 category, s32 unk_0)
 {
-    func_8010108C(actor, 0x13, index);
-    if (func_800CF888(index, category)) {
+    event_sendToActor(actor, 0x13, index);
+    if (collectable_isMrPatchOrSSLUMBERJiggy(index, category)) {
         _subaddieDll_entrypoint_4(actor, 1);
     }
-    if (func_800CF8D0(index, category)) {
-        func_8010108C(actor, 0x12, 1);
+    if (collectable_isKingCoalOrMingyJongoReward(index, category)) {
+        event_sendToActor(actor, 0x12, 1);
     }
-    if (func_800CF918(index, category) != -1) {
-        func_8010108C(actor, 0x55, 1);
+    if (collectable_getSpecialColorIdx(index, category) != -1) {
+        event_sendToActor(actor, 0x55, 1);
     }
 }
 
 // Movable-jiggy slot (0-9) for a jiggy index, -1 if out of range.
-s32 func_800CFC5C(s32 index)
+s32 collectable_getJiggyLevelIdx(s32 index)
 {
     index -= D_8011AE60;
     if (-1 < index && index < 0xA) {
@@ -213,7 +213,7 @@ s32 func_800CFC5C(s32 index)
 }
 
 // Counts the items of a category located in a world (note nests weighted by value).
-u32 func_800CFC8C(s32 category, s32 world)
+u32 collectable_getTotalInLevel(s32 category, s32 world)
 {
     s32 nest_id;
     s32 last;
@@ -224,8 +224,8 @@ u32 func_800CFC8C(s32 category, s32 world)
     count = 0;
     switch (category) {
         case 0:
-            i = func_800D0820(category);
-            if (func_800D0894(category) >= i) {
+            i = collectable_getStartIdx(category);
+            if (collectable_getTotalCount(category) >= i) {
                 entry = D_8011AB40 + (i * 3);
                 do {
                     entry_world = *(u8 *) ((s8 *) entry + -3);
@@ -234,13 +234,13 @@ u32 func_800CFC8C(s32 category, s32 world)
                     if (world == (entry_world & 0xFF)) {
                         count += 1;
                     }
-                } while (func_800D0894(category) >= i);
+                } while (collectable_getTotalCount(category) >= i);
             }
             return count;
 
         case 1:
-            i = func_800D0820(category);
-            if (func_800D0894(category) >= i) {
+            i = collectable_getStartIdx(category);
+            if (collectable_getTotalCount(category) >= i) {
                 entry = D_8011ABC8 + (i * 2);
                 do {
                     if (world == entry[-2]) {
@@ -249,13 +249,13 @@ u32 func_800CFC8C(s32 category, s32 world)
                     i += 1;
                     entry += 2;
 
-                } while (func_800D0894(category) >= i);
+                } while (collectable_getTotalCount(category) >= i);
             }
             return count;
 
         case 2:
-            i = func_800D0820(category);
-            if (func_800D0894(category) >= i) {
+            i = collectable_getStartIdx(category);
+            if (collectable_getTotalCount(category) >= i) {
                 entry = D_8011AC7C + (i * 2);
                 do {
                     if (world == entry[-2]) {
@@ -264,13 +264,13 @@ u32 func_800CFC8C(s32 category, s32 world)
                     i += 1;
                     entry += 2;
 
-                } while (func_800D0894(category) >= i);
+                } while (collectable_getTotalCount(category) >= i);
             }
             return count;
 
         case 3:
-            i = func_800D0820(category);
-            if (func_800D0894(category) >= i) {
+            i = collectable_getStartIdx(category);
+            if (collectable_getTotalCount(category) >= i) {
                 entry = D_8011ACB0 + (i * 2);
                 do {
                     if (world == entry[-2]) {
@@ -278,13 +278,13 @@ u32 func_800CFC8C(s32 category, s32 world)
                     }
                     i += 1;
                     entry += 2;
-                } while (func_800D0894(category) >= i);
+                } while (collectable_getTotalCount(category) >= i);
             }
             return count;
 
         case 4:
-            i = func_800D0820(category);
-            if (func_800D0894(category) >= i) {
+            i = collectable_getStartIdx(category);
+            if (collectable_getTotalCount(category) >= i) {
                 entry = D_8011ACD4 + (i * 2);
                 do {
                     if (world == entry[-2]) {
@@ -292,17 +292,17 @@ u32 func_800CFC8C(s32 category, s32 world)
                     }
                     i += 1;
                     entry += 2;
-                } while (func_800D0894(category) >= i);
+                } while (collectable_getTotalCount(category) >= i);
             }
             return count;
 
         case 5:
-            last = func_800D0894(category);
-            return (last - func_800D0820(category)) + 1;
+            last = collectable_getTotalCount(category);
+            return (last - collectable_getStartIdx(category)) + 1;
 
         case 6:
-            i = func_800D0820(category);
-            if (func_800D0894(category) >= i) {
+            i = collectable_getStartIdx(category);
+            if (collectable_getTotalCount(category) >= i) {
                 entry = D_8011AD08 + (i * 2);
                 do {
                     if (world == *(u8 *) ((s8 *) entry + -2)) {
@@ -315,17 +315,17 @@ u32 func_800CFC8C(s32 category, s32 world)
                     }
                     i += 1;
                     entry += 2;
-                } while (func_800D0894(category) >= i);
+                } while (collectable_getTotalCount(category) >= i);
             }
             return count;
 
         case 7:
-            last = func_800D0894(category);
-            return (last - func_800D0820(category)) + 1;
+            last = collectable_getTotalCount(category);
+            return (last - collectable_getStartIdx(category)) + 1;
 
         case 8:
-            last = func_800D0894(category);
-            return (last - func_800D0820(category)) + 1;
+            last = collectable_getTotalCount(category);
+            return (last - collectable_getStartIdx(category)) + 1;
 
         default:
             return -1;
@@ -337,8 +337,8 @@ s32 func_800CFFBC(index, category)
 s32 category;
 {
     s32 last;
-    if (index >= func_800D0820(category | 0)) {
-        last = func_800D0894(category);
+    if (index >= collectable_getStartIdx(category | 0)) {
+        last = collectable_getTotalCount(category);
         if (!(last < index)) {
             return 1;
         }
@@ -348,52 +348,52 @@ s32 category;
 
 // TU-NOTE: the header prototype takes the category as s32, not s16 (also push core2/1EA9160.h).
 // Counts the collected items of a category in a world.
-s32 func_800D0018(s32 category, s32 world)
+s32 collectable_getCollectedInLevel(s32 category, s32 world)
 {
     s32 i;
     s32 count = 0;
     switch (category) {
         case 0:
-            for (i = func_800D0820(category); i <= func_800D0894(category); i++) {
-                if (func_800D0B68(i, category) && world == D_8011AB3D[i].field0)
+            for (i = collectable_getStartIdx(category); i <= collectable_getTotalCount(category); i++) {
+                if (collectable_isCollected(i, category) && world == D_8011AB3D[i].field0)
                     count++;
             }
             return count;
         case 1:
-            for (i = func_800D0820(category); i <= func_800D0894(category); i++) {
-                if (func_800D0B68(i, category) && world == D_8011ABC6[i].field0)
+            for (i = collectable_getStartIdx(category); i <= collectable_getTotalCount(category); i++) {
+                if (collectable_isCollected(i, category) && world == D_8011ABC6[i].field0)
                     count++;
             }
             return count;
         case 2:
-            for (i = func_800D0820(category); i <= func_800D0894(category); i++) {
-                if (func_800D0B68(i, category) && world == D_8011AC7A[i].field0)
+            for (i = collectable_getStartIdx(category); i <= collectable_getTotalCount(category); i++) {
+                if (collectable_isCollected(i, category) && world == D_8011AC7A[i].field0)
                     count++;
             }
             return count;
         case 3:
-            for (i = func_800D0820(category); i <= func_800D0894(category); i++) {
-                if (func_800D0B68(i, category) && world == D_8011ACAE[i].field0)
+            for (i = collectable_getStartIdx(category); i <= collectable_getTotalCount(category); i++) {
+                if (collectable_isCollected(i, category) && world == D_8011ACAE[i].field0)
                     count++;
             }
             return count;
         case 4:
-            for (i = func_800D0820(category); i <= func_800D0894(category); i++) {
-                if (func_800D0B68(i, category) && world == D_8011ACD2[i].field0)
+            for (i = collectable_getStartIdx(category); i <= collectable_getTotalCount(category); i++) {
+                if (collectable_isCollected(i, category) && world == D_8011ACD2[i].field0)
                     count++;
             }
             return count;
         case 6:
-            for (i = func_800D0820(category); i <= func_800D0894(category); i++) {
-                if (func_800D0B68(i, category) &&
+            for (i = collectable_getStartIdx(category); i <= collectable_getTotalCount(category); i++) {
+                if (collectable_isCollected(i, category) &&
                     world == ((LocalTwo *) D_8011AD08)[i - 1].field0)
                     count += _chnests_entrypoint_13(
                         ((LocalTwo *) D_8011AD08)[i - 1].field1 ? 0x1DA : 0x1D9);
             }
             return count;
         default:
-            for (i = func_800D0820(category); i <= func_800D0894(category); i++) {
-                if (func_800D0B68(i, category))
+            for (i = collectable_getStartIdx(category); i <= collectable_getTotalCount(category); i++) {
+                if (collectable_isCollected(i, category))
                     count++;
             }
             return count;
@@ -406,14 +406,14 @@ s32 func_800D035C(s32 category)
     s32 i;
     s32 count = 0;
     if (category == 6) {
-        for (i = func_800D0820(category); i <= func_800D0894(category); i++) {
-            if (func_800D0B68(i, category)) {
+        for (i = collectable_getStartIdx(category); i <= collectable_getTotalCount(category); i++) {
+            if (collectable_isCollected(i, category)) {
                 count += _chnests_entrypoint_13(D_8011AD08[i * 2 - 1] ? 0x1DA : 0x1D9);
             }
         }
     } else {
-        for (i = func_800D0820(category); i <= func_800D0894(category); i++) {
-            if (func_800D0B68(i, category))
+        for (i = collectable_getStartIdx(category); i <= collectable_getTotalCount(category); i++) {
+            if (collectable_isCollected(i, category))
                 count++;
         }
     }
@@ -424,7 +424,7 @@ s32 func_800D035C(s32 category)
 int func_800D046C(s32 unk_0, s32 index, s32 category)
 {
     s32 flag;
-    flag = func_800D0A80(index | 0, category | 0);
+    flag = collectable_getCollectedFlag(index | 0, category | 0);
     func_800DAC78(unk_0, flag | 0);
 }
 
@@ -440,15 +440,15 @@ int func_800D04A0(s32 unk_0, s32 category)
     unk_1 = unk_0;
     cat = category;
     count = 0;
-    i = func_800D0820(cat | cat);
-    last = func_800D0894(cat | cat);
+    i = collectable_getStartIdx(cat | cat);
+    last = collectable_getTotalCount(cat | cat);
     if (last >= i) {
         do {
             if (func_800D046C(unk_1, i, cat) == 1) {
                 count++;
             }
             i++;
-            last = func_800D0894(cat | cat);
+            last = collectable_getTotalCount(cat | cat);
         } while (last >= i);
     }
 
@@ -460,9 +460,9 @@ void func_800D053C(u32 index, u32 category)
 {
     s32 slot;
     if (category == 1) {
-        slot = func_800CFC5C(index);
+        slot = collectable_getJiggyLevelIdx(index);
         if (slot != -1) {
-            *(u16 *) &D_8012B190[slot * 20] = (u16) (short) func_800EA05C();
+            *(u16 *) &D_8012B190[slot * 20] = (u16) (short) map_getCurrent();
         }
     }
 }
@@ -471,7 +471,7 @@ void func_800D0594(s32 index, s32 category, short marker)
 {
     s32 slot;
     if (category == 1) {
-        slot = func_800CFC5C(index);
+        slot = collectable_getJiggyLevelIdx(index);
         if (slot != -1) {
             *(s16 *) ((char *) &D_8012B190 + (slot * 20)) = marker;
         }
@@ -481,7 +481,7 @@ void func_800D0594(s32 index, s32 category, short marker)
 void func_800D05E4(s32 index, long category, s32 actor)
 {
     if (category == 1) {
-        s32 slot = func_800CFC5C(index);
+        s32 slot = collectable_getJiggyLevelIdx(index);
         if (slot != -1) {
             D_8012B18C[slot].a = actor;
         }
@@ -495,7 +495,7 @@ s32 func_800D0634(u32 index, u32 category)
     int word_index;
     s32 slot;
     if (category == 1) {
-        slot = func_800CFC5C(index);
+        slot = collectable_getJiggyLevelIdx(index);
         if (slot != -1) {
             word_index = (((((((slot * 5) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) &
                           0xFFFFFFFFFFFFFFFF) &
@@ -516,7 +516,7 @@ s32 func_800D0684(s32 index, s32 category)
 {
     s32 slot;
     if (category == 1) {
-        slot = func_800CFC5C(index);
+        slot = collectable_getJiggyLevelIdx(index);
         if (slot != -1) {
             return *(s16 *) ((char *) (s16 *) D_8012B190 + slot * 20);
         }
@@ -560,28 +560,28 @@ void func_800D0778(s32 index, s32 category, s32 *pos)
     s32 slot;
 
     if (category == 1) {
-        slot = func_800CFC5C(index);
+        slot = collectable_getJiggyLevelIdx(index);
         if (slot != -1) {
-            func_800EE7F8((f32 *) ((u8 *) &D_8012B180 + slot * 0x14), pos);
+            ml_vec3f_copy((f32 *) ((u8 *) &D_8012B180 + slot * 0x14), pos);
         }
     }
 }
 
 // Reads the slot position into pos.
-void func_800D07CC(s32 index, s32 category, s32 *pos)
+void collectable_getJiggyCoords(s32 index, s32 category, s32 *pos)
 {
     s32 slot;
 
     if (category == 1) {
-        slot = func_800CFC5C(index);
+        slot = collectable_getJiggyLevelIdx(index);
         if (slot != -1) {
-            func_800EE7F8(pos, (u8 *) D_8012B180 + slot * 0x14);
+            ml_vec3f_copy(pos, (u8 *) D_8012B180 + slot * 0x14);
         }
     }
 }
 
 // First index of a category (1-based).
-s32 func_800D0820(category)
+s32 collectable_getStartIdx(category)
 s32 category;
 {
     switch (category) {
@@ -618,7 +618,7 @@ s32 category;
 }
 
 // Last index of a category, i.e. its item count.
-s32 func_800D0894(category)
+s32 collectable_getTotalCount(category)
 s32 category;
 {
 
@@ -648,7 +648,7 @@ return -1;
 
 // Game flag for an item taken from the per-item table byte, 0 if none.
 // Matching: the per-category offset temporaries are needed for the match.
-s32 func_800D0908(index, category)
+s32 collectable_getSpawnFlag(index, category)
 s32 index;
 s32 category;
 {
@@ -710,65 +710,65 @@ return 0;
 }
 
 // Collected game flag for an item.
-s32 func_800D0A80(index, category)
+s32 collectable_getCollectedFlag(index, category)
 s32 index;
 s32 category;
 {
     return D_8011AF04[category] + index - 1;
 }
 
-s32 func_800D0A9C(u32 index, u32 category)
+s32 collectable_isSpawned(u32 index, u32 category)
 {
     s32 flag;
-    flag = func_800D0908(index, category);
+    flag = collectable_getSpawnFlag(index, category);
     if (flag == 0)
         return 1;
-    return (func_800DA298(flag) || _glcutDll_entrypoint_20() || func_800D395C()) ? 1 : 0;
+    return (flag_getValue(flag) || _glcutDll_entrypoint_20() || func_800D395C()) ? 1 : 0;
 }
 
-// Matching: the argument-less call to func_800D0908 is needed for the match.
-int func_800D0B08()
+// Matching: the argument-less call to collectable_getSpawnFlag is needed for the match.
+int collectable_setSpawnedTrue()
 {
     s32 flag;
-    extern s32 func_800D0908();
-    flag = func_800D0908();
+    extern s32 collectable_getSpawnFlag();
+    flag = collectable_getSpawnFlag();
 
 if (flag != 0) {
-    func_800DA544(flag);
+    flag_setValueTrue(flag);
 }
 
 }
 
-void func_800D0B38(s32 index, s32 category)
+void collectable_setSpawnedFalse(s32 index, s32 category)
 {
-    s32 flag = func_800D0908(index, category);
+    s32 flag = collectable_getSpawnFlag(index, category);
 
 if (flag != 0) {
-    func_800DA524(flag);
+    flag_setValueFalse(flag);
 }
 
 }
 
 // 1 if the item is collected, 0 if not, -1 if it has no flag.
-s32 func_800D0B68(index, category)
+s32 collectable_isCollected(index, category)
 u32 index;
 u32 category;
 {
     s32 flag;
-    flag = func_800D0A80(index, category);
+    flag = collectable_getCollectedFlag(index, category);
     if (flag == 0)
         return -1;
-    return (func_800DA298(flag) || _glcutDll_entrypoint_20() || func_800D395C()) ? 1 : 0;
+    return (flag_getValue(flag) || _glcutDll_entrypoint_20() || func_800D395C()) ? 1 : 0;
 }
 
 // Sets the collected flag, updates the HUD count and notifies 0xB7.
-void func_800D0BD4(s32 index, u32 category)
+void collectable_collectItem(s32 index, u32 category)
 {
     s32 flag;
-    flag = func_800D0A80(index, category);
+    flag = collectable_getCollectedFlag(index, category);
 
 if (flag != 0) {
-    func_800DA544(flag);
+    flag_setValueTrue(flag);
     if (category != 0) {
         if (category != 1) {
             if (category == 6) {
@@ -789,8 +789,8 @@ if (flag != 0) {
 void func_800D0C78(u32 index, u32 category, u32 unk_0)
 {
     if (category == 1) {
-        func_800D0B08();
-        func_800D0BD4(index, category);
+        collectable_setSpawnedTrue();
+        collectable_collectItem(index, category);
         if (!unk_0) {
             func_800FC660(5);
         }
@@ -805,7 +805,7 @@ int func_800D0CC8(s32 index)
 }
 
 // Spawns the actor with the given id; spawn_mode picks the spawn function.
-int func_800D0CE0(s32 actor_id, s32 pos, u32 spawn_mode, s32 *out_flag)
+int collectable_itemSpawnMovement(s32 actor_id, s32 pos, u32 spawn_mode, s32 *out_flag)
 {
     *out_flag = 0;
 
@@ -837,7 +837,7 @@ switch (spawn_mode) {
 }
 
 // Spawns the collectible actor for a packed (index << 16 | category) id.
-s32 func_800D0DAC(s32 packed_id, s32 *pos, u32 spawn_mode, u8 *parent)
+s32 collectable_itemSetup(s32 packed_id, s32 *pos, u32 spawn_mode, u8 *parent)
 {
     u16 category;
     s32 index;
@@ -849,35 +849,35 @@ s32 func_800D0DAC(s32 packed_id, s32 *pos, u32 spawn_mode, u8 *parent)
 
 switch (category) {
     case 1:
-        actor = func_800D0CE0(0x21F, pos, spawn_mode, &out_flag);
+        actor = collectable_itemSpawnMovement(0x21F, pos, spawn_mode, &out_flag);
         if (out_flag == 0) {
-            func_8010108C(actor, 0x14, 1);
+            event_sendToActor(actor, 0x14, 1);
         }
         func_800D05E4(index, category, *actor);
         break;
     case 0:
-        actor = func_800D0CE0(0x1F4, pos, spawn_mode, &out_flag);
+        actor = collectable_itemSpawnMovement(0x1F4, pos, spawn_mode, &out_flag);
         if (out_flag == 0) {
-            func_8010108C(actor, 0x14, 1);
+            event_sendToActor(actor, 0x14, 1);
         }
         break;
     case 4:
-        actor = func_800D0CE0(0x136, pos, spawn_mode, &out_flag);
+        actor = collectable_itemSpawnMovement(0x136, pos, spawn_mode, &out_flag);
         if (out_flag == 0) {
-            func_8010108C(actor, 0x14, 1);
+            event_sendToActor(actor, 0x14, 1);
         }
         break;
     case 2:
-        actor = func_800D0CE0(0x220, pos, spawn_mode, &out_flag);
+        actor = collectable_itemSpawnMovement(0x220, pos, spawn_mode, &out_flag);
         break;
     case 3:
-        actor = func_800D0CE0(0x21B, pos, spawn_mode, &out_flag);
+        actor = collectable_itemSpawnMovement(0x21B, pos, spawn_mode, &out_flag);
         break;
     case 7:
-        actor = func_800D0CE0(0x4E5, pos, spawn_mode, &out_flag);
+        actor = collectable_itemSpawnMovement(0x4E5, pos, spawn_mode, &out_flag);
         break;
     case 8:
-        actor = func_800D0CE0(0x3C6, pos, spawn_mode, &out_flag);
+        actor = collectable_itemSpawnMovement(0x3C6, pos, spawn_mode, &out_flag);
         break;
     default:
         break;
@@ -893,33 +893,33 @@ if (parent != NULL && (*(u16 *) (parent + 0x18) & 1)) {
 return *actor;
 }
 
-void func_800D0F9C(s32 packed_id, s32 x, s32 y, s32 z, s32 spawn_mode, s32 parent)
+void collectable_itemInit(s32 packed_id, s32 x, s32 y, s32 z, s32 spawn_mode, s32 parent)
 {
     f32 unk_0;
     f32 pos[3];
     pos[0] = (f32) x;
     pos[1] = (f32) y;
     pos[2] = (f32) z;
-    func_800D0DAC(packed_id, pos, spawn_mode, parent);
+    collectable_itemSetup(packed_id, pos, spawn_mode, parent);
 }
 
-// Spawns an unflagged, uncollected item through the baddie setup (callback func_800D0F9C).
-void func_800D1000(u32 index, u32 category, f32 *pos, u32 spawn_mode, Unk80132ED0 *parent)
+// Spawns an unflagged, uncollected item through the baddie setup (callback collectable_itemInit).
+void collectable_spawnItem(u32 index, u32 category, f32 *pos, u32 spawn_mode, Unk80132ED0 *parent)
 {
     s32 pos_i[3];
     s32 unk_0;
     f32 slot_pos[3];
 
-if ((func_800D0A9C(index, category) == 0) && (func_800D0B68(index, category) == 0)) {
-    func_800D0B08(index, category);
+if ((collectable_isSpawned(index, category) == 0) && (collectable_isCollected(index, category) == 0)) {
+    collectable_setSpawnedTrue(index, category);
     func_800D053C(index, category);
     if (pos != NULL) {
-        func_800EE904(pos_i, pos);
+        ml_vec3f_to_vec3i(pos_i, pos);
     } else {
-        func_800D07CC(index, category, slot_pos);
-        func_800EE904(pos_i, slot_pos);
+        collectable_getJiggyCoords(index, category, slot_pos);
+        ml_vec3f_to_vec3i(pos_i, slot_pos);
     }
-    _chbaddiesetup_entrypoint_6(&func_800D0F9C, (index << 0x10) | (category & 0xFFFF), pos_i[0], pos_i[1],
+    _chbaddiesetup_entrypoint_6(&collectable_itemInit, (index << 0x10) | (category & 0xFFFF), pos_i[0], pos_i[1],
                                 pos_i[2], spawn_mode, parent);
 }
 
@@ -930,34 +930,34 @@ s32 func_800D10D4(s32 index, s32 category, s32 *pos, s32 spawn_mode, s32 parent)
 {
     s32 slot_pos[4];
 
-if (func_800D0A9C(index, category) != 0) {
+if (collectable_isSpawned(index, category) != 0) {
     return 0;
 }
 
-if (func_800D0B68(index, category) != 0) {
+if (collectable_isCollected(index, category) != 0) {
     return 0;
 }
 
-func_800D0B08(index, category);
+collectable_setSpawnedTrue(index, category);
 func_800D053C(index, category);
 
 if (pos != NULL) {
-    return func_800D0DAC((index << 0x10) | (category & 0xFFFF), pos, spawn_mode, parent);
+    return collectable_itemSetup((index << 0x10) | (category & 0xFFFF), pos, spawn_mode, parent);
 }
 
-func_800D07CC(index, category, slot_pos);
-return func_800D0DAC((index << 0x10) | (category & 0xFFFF), slot_pos, spawn_mode, parent);
+collectable_getJiggyCoords(index, category, slot_pos);
+return collectable_itemSetup((index << 0x10) | (category & 0xFFFF), slot_pos, spawn_mode, parent);
 
 }
 
 void func_800D119C(s32 index, s32 category)
 {
-    if (func_800D0B68(index, category) == 0 && func_800D0A9C(index, category) != 0) {
+    if (collectable_isCollected(index, category) == 0 && collectable_isSpawned(index, category) != 0) {
         if (category == 1) {
             func_800FFA88(func_800D0634(index, 1));
             func_800D05E4(index, 1, 0);
         }
-        func_800D0B38(index, category);
+        collectable_setSpawnedFalse(index, category);
     }
 
 }
@@ -970,7 +970,7 @@ void func_800D1218(s32 index, s32 category, s32 pos)
 
 if (handle != 0) {
     handle = func_80106790(handle);
-    func_800EE7F8(pos, handle + 4);
+    ml_vec3f_copy(pos, handle + 4);
 }
 
 }
@@ -984,7 +984,7 @@ void func_800D1254(s32 index, s32 category, s32 pos)
 
 if (handle != 0) {
     actor = func_80106790(handle);
-    func_800EE7F8(actor + 4, pos);
+    ml_vec3f_copy(actor + 4, pos);
     func_80103014(actor);
 }
 
@@ -997,10 +997,10 @@ s32 func_800D129C(u32 family)
     s32 count;
     s32 i;
     count = 0;
-    first = func_800D0820(0);
+    first = collectable_getStartIdx(0);
     i = first;
 
-while (i <= func_800D0894(0)) {
+while (i <= collectable_getTotalCount(0)) {
     if (D_8011AB40[i * 3 - 2] == family) {
         count++;
     }
@@ -1011,16 +1011,16 @@ return count;
 }
 
 // Counts the collected Jinjos of a family.
-u32 func_800D1338(u32 family)
+u32 collectable_getNumJinjoCollectedColor(u32 family)
 {
     s32 i;
     s32 count;
     count = 0;
-    i = func_800D0820(0);
+    i = collectable_getStartIdx(0);
 
-while (func_800D0894(0) >= i) {
+while (collectable_getTotalCount(0) >= i) {
     if (family == D_8011AB40[i * 3 - 2]) {
-        if (func_800D0B68(i, 0) != 0) {
+        if (collectable_isCollected(i, 0) != 0) {
             count++;
         }
     }
@@ -1036,8 +1036,8 @@ s32 func_800D13E8(s32 category, s32 world)
     s32 i;
 
 if (category == 6) {
-    i = func_800D0820(category);
-    while (func_800D0894(category) >= i) {
+    i = collectable_getStartIdx(category);
+    while (collectable_getTotalCount(category) >= i) {
         if (((u8 *) D_8011AD08)[(i * 2) - 2] == world) {
             i--;
             return i;

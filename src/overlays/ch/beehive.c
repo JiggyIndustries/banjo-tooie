@@ -2,7 +2,7 @@
 // notifies its parent and drops honeycomb.
 #include "common.h"
 
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 typedef struct {
     u8 pad_0[0x18];
     s32 section_id;
@@ -29,7 +29,7 @@ void func_80800180_chbeehive();
 void func_80800000_chbeehive(Actor *actor)
 {
     s32 section;
-    func_800EE7F8((f32 *) &actor->actorData[4], actor->position);
+    ml_vec3f_copy((f32 *) &actor->actorData[4], actor->position);
     actor->unk50 = actor->rotation[1];
     section = _subaddiesect_entrypoint_1(actor);
     actor->actorData[0] = section;
@@ -59,7 +59,7 @@ void func_808000CC_chbeehive(Actor *actor, Actor **attacker)
     func_800BBCB8(actor->position, 0, actor->scale, 1, D_80800320_chbeehive);
     if (actor->unk3C)
         func_8010114C(actor->unk3C, 0x53, 0);
-    func_800EE88C(drop_pos, (*attacker)->position);
+    ml_vec3s_to_vec3f(drop_pos, (*attacker)->position);
     drop_pos[1] = actor->position[1];
     _chexploder_entrypoint_3(actor, drop_pos, 0x2C);
 }

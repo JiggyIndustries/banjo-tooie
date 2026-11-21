@@ -31,7 +31,7 @@ void func_80800018_chghostdoor(Actor *actor)
         mirrored = 1;
         yaw += 180.0f;
     }
-    func_800EFD24(actor->position);
+    ml_vec3f_clear(actor->position);
     func_80103014(actor);
     if (_chdoormake_entrypoint_3(actor, yaw, 0.0f, 650.0f, 0x20, 0x96)) {
         _chdoormake_entrypoint_5(actor, 3.5f);
@@ -39,8 +39,8 @@ void func_80800018_chghostdoor(Actor *actor)
         if (mirrored)
             _chdoormake_entrypoint_8(actor, 15);
     }
-    if (func_800DA298(0x96))
-        func_800FFAB0(actor);
+    if (flag_getValue(0x96))
+        actor_mark_delete(actor);
 }
 
 s32 func_808000F4_chghostdoor(Actor *actor, s32 msg, s32 payload)
@@ -52,7 +52,7 @@ s32 func_808000F4_chghostdoor(Actor *actor, s32 msg, s32 payload)
             func_80103140(actor, model_id, *(u16 *) ((u8 *) actor->unk0 + 0x16));
             break;
         case 0x9D:
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return 1;
     }
     return _chdoor_entrypoint_1(actor, msg, payload);
@@ -71,7 +71,7 @@ s32 func_808001BC_chghostdoor(Actor *actor, s32 msg, s32 payload)
     switch (msg) {
         case 7:
             _capod_entrypoint_13(actor->unk0, NULL, 5, 0x10);
-            func_80101180(0x344, 7, 0);
+            event_sendToActorsOfType(0x344, 7, 0);
             break;
         default:
             return _chswitch_entrypoint_10(actor, msg, payload);

@@ -4,7 +4,7 @@
 #include "freelist.h"
 
 extern s16 D_80123DE0[];
-extern void func_800DA544(s32);
+extern void flag_setValueTrue(s32);
 extern void func_800FED70(s32);
 typedef struct {
     u8 pad_0[0x38];
@@ -62,8 +62,8 @@ typedef struct {
     u8 flag_30, stop_at_zero, pad_32[2], muted, pad_35[0x1B];
 } LocalTrack;
 extern u8 D_801359B1;
-extern f32 func_800D8FF8(void);
-extern f32 func_800F13F0(f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_min_f(f32, f32);
 extern s32 func_80090200(void);
 extern s32 func_800A5490(void);
 extern s32 func_80017778(s32);
@@ -174,7 +174,7 @@ int func_800FB540(s32 *track)
         *(u8 *) ((char *) track + 0x33) = 1;
         for (i = 0; i < 0x30; i++) {
             if (*(s16 *) ((char *) track + 0x28) == D_80123DE0[i]) {
-                func_800DA544(i + 0x53E);
+                flag_setValueTrue(i + 0x53E);
                 break;
             }
         }
@@ -325,7 +325,7 @@ void func_800FB968(void)
     s32 unk_2;
     u32 unk_3;
 
-    local_2 = func_800D8FF8();
+    local_2 = time_getDelta();
     paused = D_801359B1;
     if (func_80090200()) {
         paused = func_800A5490();
@@ -335,7 +335,7 @@ void func_800FB968(void)
          track++) {
         if (track->track < 0)
             continue;
-        track->elapsed = func_800F13F0(track->elapsed + local_2, 600.0f);
+        track->elapsed = ml_min_f(track->elapsed + local_2, 600.0f);
 
 if (track->elapsed > 1.0f && func_80017778(track - (LocalTrack *) D_801357D0)) {
     func_800FB774(track);
@@ -389,7 +389,7 @@ for (track = ((LocalTrack *) D_801357D0); track < ((LocalTrack *) D_801357D0) + 
         continue;
     if (track->step) {
         if (track->delay > 0.0f) {
-            track->delay -= func_800D8FF8();
+            track->delay -= time_getDelta();
             ((u8 *) D_801359B0)[0] = 1;
             continue;
         }
@@ -1001,7 +1001,7 @@ int func_800FCF50(int track_id)
     {
         if (track_id == ((s16 *) D_80123DE0)[i])
         {
-            return func_800DA298(i + 0x53E);
+            return flag_getValue(i + 0x53E);
         }
     }
 

@@ -23,7 +23,7 @@ struct UnkStruct {
     s32 unk_50;
 };
 extern s32 func_800C5BA4(s32);
-extern f32 func_800F13F0(f32, f32);
+extern f32 ml_min_f(f32, f32);
 typedef struct {
     void *floor;
     f32 radius, height;
@@ -45,19 +45,19 @@ typedef struct {
 } LocalCollision;
 extern s32 func_80091E80(PlayerState *, s32);
 extern s32 func_8008E454(PlayerState *);
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern void func_8009C15C(PlayerState *, f32 *);
-extern void func_8009C0F8(PlayerState *, f32 *);
+extern void player_setCoords(PlayerState *, f32 *);
 extern s32 func_800BEAAC(f32 *, f32 *);
 extern void func_800C68E8(void *, s32, f32);
 extern void func_800CB840(s32, s32);
 extern void func_800CB870(void);
 extern s32 func_800C670C(void *);
 extern f32 func_800A0E58(PlayerState *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern void func_800D4584(LocalCollision *, f32 *, f32 *, f32 *);
 extern void _bahitspline_entrypoint_2(PlayerState *);
-extern s32 func_800F1418(s32, s32);
+extern s32 ml_min_i(s32, s32);
 extern void func_800FB508(void *, void *);
 extern void func_8010114C(Actor *, s32, s32);
 extern void baphysics_set_vertical_velocity(PlayerState *, f32);
@@ -66,10 +66,10 @@ extern void baflag_clear(PlayerState *, s32);
 extern s32 player_isStable(PlayerState *);
 extern void _bahitspline_entrypoint_0(void);
 extern void _bahitspline_entrypoint_1(PlayerState *, s32);
-f32 func_8009C150(void);
+f32 player_getCoordVertical(void);
 f32 func_800C6784(s32);
 f32 func_800C67D8(s32);
-f32 func_800F0E00(f32, f32);
+f32 ml_max_f(f32, f32);
 extern void func_800C675C(s32, f32 *);
 extern void func_80013A7C(f32);
 struct unk_struct_94 {
@@ -78,7 +78,7 @@ struct unk_struct_94 {
     u8 pad_54[0x40];
     struct unk_struct_94 *unk_94;
 };
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void *func_800C6C94(f32 *, f32, f32 *, u32);
 void func_80095A08();
 int func_80096254();
@@ -138,7 +138,7 @@ int func_800958A4(Actor *player, f32 y_offset, f32 unk_0)
     f32 pos[4];
     f32 out[3];
     s32 result;
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     pos[1] += y_offset;
     if (func_800C6C94(pos, unk_0, out, (*(s32 **) ((u8 *) player + 0x94))[5]) != 0) {
         result = 1;
@@ -219,7 +219,7 @@ int func_80095A6C(s32 actor, s32 *collision)
 
 void func_80095A74(s32 player, s32 enable)
 {
-    if (func_800EA05C() == 0xB8) {
+    if (map_getCurrent() == 0xB8) {
         if (enable != 0) {
             func_80095A08(player, 8, 1);
         }
@@ -245,10 +245,10 @@ void func_80095AD0(u8 *player)
     *(u8 *) (*(u8 **) (player + 0x94) + 0xa0) = zero;
     func_800959FC(player, 0x400005);
     *(s32 *) (*(u8 **) (player + 0x94)) = func_800C5A38();
-    func_800EFD24(*(u8 **) (player + 0x94) + 0x90);
-    func_800EFD24(*(u8 **) (player + 0x94) + 0x78);
-    func_800EFD24(*(u8 **) (player + 0x94) + 0x84);
-    func_800EFD24(*(u8 **) (player + 0x94) + 0x44);
+    ml_vec3f_clear(*(u8 **) (player + 0x94) + 0x90);
+    ml_vec3f_clear(*(u8 **) (player + 0x94) + 0x78);
+    ml_vec3f_clear(*(u8 **) (player + 0x94) + 0x84);
+    ml_vec3f_clear(*(u8 **) (player + 0x94) + 0x44);
     *(s32 *) (*(u8 **) (player + 0x94) + 0x1c) = 0;
     *(u8 *) (*(u8 **) (player + 0x94) + 0xa2) = 0;
     func_80095A40(player);
@@ -274,9 +274,9 @@ s32 func_80095C10(s32 player)
 f32 func_80095C34(f32 target, f32 current, f32 step)
 {
     if (current < target)
-        current = func_800F13F0(target, current + step);
+        current = ml_min_f(target, current + step);
     else if (target < current)
-        current = func_800F0E00(target, current - step);
+        current = ml_max_f(target, current - step);
     return current;
 }
 
@@ -296,7 +296,7 @@ void func_80095C94(PlayerState *player)
     if (!func_8008E454(player))
         return;
 
-    func_8009C128(player, saved_pos);
+    player_getCoords(player, saved_pos);
     if (func_800BEAAC(saved_pos, &unk_0)) {
         func_800C68E8(LOCAL_COLLISION(player)->floor, 1, unk_0);
     } else {
@@ -320,7 +320,7 @@ void func_80095C94(PlayerState *player)
         case 3:
         case 4:
         case 9:
-            func_8009C128(player, LOCAL_COLLISION(player)->position);
+            player_getCoords(player, LOCAL_COLLISION(player)->position);
             func_8009C15C(player, LOCAL_COLLISION(player)->prev_position);
 
             if (LOCAL_COLLISION(player)->mode == 3) {
@@ -336,22 +336,22 @@ void func_80095C94(PlayerState *player)
                 }
             }
 
-            func_800EFB24(LOCAL_COLLISION(player)->sweep_delta, LOCAL_COLLISION(player)->position,
+            ml_getdiff_vec3f(LOCAL_COLLISION(player)->sweep_delta, LOCAL_COLLISION(player)->position,
                           LOCAL_COLLISION(player)->prev_position);
             func_800D4584(LOCAL_COLLISION(player), LOCAL_COLLISION(player)->prev_position,
                           LOCAL_COLLISION(player)->position, LOCAL_COLLISION(player)->sweep_delta);
-            func_8009C0F8(player, LOCAL_COLLISION(player)->position);
+            player_setCoords(player, LOCAL_COLLISION(player)->position);
             break;
         // Climbing clamp.
         case 5:
-            func_8009C128(player, LOCAL_COLLISION(player)->position);
+            player_getCoords(player, LOCAL_COLLISION(player)->position);
             func_8009C15C(player, LOCAL_COLLISION(player)->prev_position);
-            func_800EFB24(LOCAL_COLLISION(player)->sweep_delta, LOCAL_COLLISION(player)->position,
+            ml_getdiff_vec3f(LOCAL_COLLISION(player)->sweep_delta, LOCAL_COLLISION(player)->position,
                           LOCAL_COLLISION(player)->prev_position);
             func_800D4584(LOCAL_COLLISION(player), LOCAL_COLLISION(player)->prev_position,
                           LOCAL_COLLISION(player)->position, LOCAL_COLLISION(player)->sweep_delta);
             func_80095798(player);
-            func_8009C0F8(player, LOCAL_COLLISION(player)->position);
+            player_setCoords(player, LOCAL_COLLISION(player)->position);
             break;
         // Ledge.
         case 7:
@@ -397,16 +397,16 @@ void func_80095C94(PlayerState *player)
         func_80096254(player, 1);
     }
     if (LOCAL_COLLISION(player)->restore)
-        func_8009C0F8(player, saved_pos);
+        player_setCoords(player, saved_pos);
     func_800CB870();
     if (LOCAL_COLLISION(player)->hit) {
-        LOCAL_COLLISION(player)->hit_count = func_800F1418(LOCAL_COLLISION(player)->hit_count + 1, 3);
+        LOCAL_COLLISION(player)->hit_count = ml_min_i(LOCAL_COLLISION(player)->hit_count + 1, 3);
     } else {
         LOCAL_COLLISION(player)->hit_count = 0;
     }
     func_8009C15C(player, prev_pos);
-    func_8009C128(player, pos);
-    func_800EFB24(LOCAL_COLLISION(player)->frame_delta, pos, prev_pos);
+    player_getCoords(player, pos);
+    ml_getdiff_vec3f(LOCAL_COLLISION(player)->frame_delta, pos, prev_pos);
     if (LOCAL_COLLISION(player)->triangle) {
         func_800FB508(LOCAL_COLLISION(player)->triangle_copy, LOCAL_COLLISION(player)->triangle);
         LOCAL_COLLISION(player)->triangle = LOCAL_COLLISION(player)->triangle_copy;
@@ -480,7 +480,7 @@ void func_800962B0(PlayerState *player, s32 unk_0)
 f32 func_800962D4(void *player)
 {
     f32 player_y;
-    player_y = func_8009C150();
+    player_y = player_getCoordVertical();
     return player_y - func_800C6784(*(*(s32 **) ((s8 *) player + 0x94)));
 }
 
@@ -490,15 +490,15 @@ f32 func_8009630C(PlayerState *player)
     f32 player_y;
     f32 floor_y;
     f32 y;
-    y = func_8009C150();
+    y = player_getCoordVertical();
     if (y) {
     }
     player_y = y;
     floor_y = func_800C6784(*(*((s32 **) (((char *) player) + 0x94))));
-    return player_y - func_800F0E00(floor_y, func_800C67D8(*(*((s32 **) (((char *) player) + 0x94)))));
+    return player_y - ml_max_f(floor_y, func_800C67D8(*(*((s32 **) (((char *) player) + 0x94)))));
 }
 
-f32 func_80096364(PlayerState *player)
+f32 player_getGroundHeight(PlayerState *player)
 {
     return func_800C6784(*(s32 *) (*(s32 **) ((u8 *) player + 0x94)));
 }
@@ -510,7 +510,7 @@ s32 func_80096388(PlayerState *player)
 
 void func_80096394(u8 *player, s32 out)
 {
-    func_800EE7F8(out, *(u32 *) (player + 0x94) + 0x90);
+    ml_vec3f_copy(out, *(u32 *) (player + 0x94) + 0x90);
 }
 
 void func_800963C0(PlayerState *player, f32 out[3])
@@ -545,7 +545,7 @@ s32 func_80096434(PlayerState *player)
 
 void func_80096440(PlayerState *player, f32 *out)
 {
-    func_800EE7F8(out, *(s32 *) ((char *) player + 0x94) + 0x44);
+    ml_vec3f_copy(out, *(s32 *) ((char *) player + 0x94) + 0x44);
 }
 
 void func_8009646C(s32 *player, s32 out)
@@ -556,7 +556,7 @@ void func_8009646C(s32 *player, s32 out)
     offset = 0;
     dst = out;
     do {
-        func_800EE7F8(dst, player[37] + offset + 0x20);
+        ml_vec3f_copy(dst, player[37] + offset + 0x20);
         offset += 0xC;
         dst += 0xC;
     } while (offset != 0x24);
@@ -568,12 +568,12 @@ s32 func_800964D0(void *player)
     return ((s32 *) *(void **) ((char *) player + 0x94))[42];
 }
 
-f32 func_800964DC(PlayerState *player)
+f32 player_getWaterHeight(PlayerState *player)
 {
     return func_800C67D8(*(s32 *) *(s32 **) ((u8 *) player + 0x94));
 }
 
-s32 func_80096500(PlayerState *player)
+s32 player_atWaterSurface(PlayerState *player)
 {
     return *((char *) *(s32 *) ((char *) player + 0x94) + 0xA1);
 }
@@ -588,7 +588,7 @@ s32 func_80096518(void *player)
     return ((u8 *) *(void **) ((char *) player + 0x94))[86];
 }
 
-u8 func_80096524(u8 *player)
+u8 player_touchingWater(u8 *player)
 {
     return ((u8 **) player)[37][0xA0];
 }
@@ -717,7 +717,7 @@ int func_80096768(player)
 Actor *player;
 {
     f32 pos[3];
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_800D4D5C(pos, *(s32 *) ((char *) player + 0x94));
 }
 

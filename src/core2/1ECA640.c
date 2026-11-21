@@ -7,13 +7,13 @@ extern f32 func_800138D0(f32);
 extern f32 func_800F2108(void);
 extern f32 func_8001395C(f32);
 extern f32 func_800F1DCC(f32, f32);
-f32 func_800F13C4(f32 param_0, f32 param_1);
+f32 ml_remainder_f(f32 param_0, f32 param_1);
 f32 func_800F1434(f32 param_0);
 void func_800F14AC(f32 param_0);
 
 // Clamp/min/max, angle wrapping, remap/lerp/ease/smoothstep, fmod, pow, approach.
 // Clamp value to [min, max].
-f32 func_800F0D50(f32 value, f32 min, f32 max)
+f32 ml_clamp_f(f32 value, f32 min, f32 max)
 {
     if (value < min) {
         return min;
@@ -25,7 +25,7 @@ f32 func_800F0D50(f32 value, f32 min, f32 max)
 }
 
 // Clamp value to [min, max] (integer).
-func_800F0D90(s32 value, s32 min, s32 max)
+ml_clamp_i(s32 value, s32 min, s32 max)
 {
     if (value < min)
         return min;
@@ -50,7 +50,7 @@ f32 func_800F0DC0(f32 value, f32 limit)
 }
 
 // Float max.
-f32 func_800F0E00(f32 a, f32 b)
+f32 ml_max_f(f32 a, f32 b)
 {
     f32 second;
     int is_less;
@@ -69,13 +69,13 @@ f32 func_800F0E00(f32 a, f32 b)
 }
 
 // Integer max.
-func_800F0E28(s32 a, s32 b)
+ml_max_i(s32 a, s32 b)
 {
     return (b < a) ? a : b;
 }
 
 // Wraps an angle in degrees into [0, 360).
-func_800F0E44(angle)
+ml_normalizeAngle_i(angle)
 {
     while (angle < 0) {
         angle += 0x168;
@@ -137,30 +137,30 @@ void func_800F0EF0(s32 count, f32 *angles)
 f32 func_800F0F9C(f32 time, f32 period)
 {
     f32 rem;
-    rem = func_800F13C4(time, period);
+    rem = ml_remainder_f(time, period);
     return rem / period;
 }
 
 // Periodic wave over the period, scaled to 0..1.
 f32 func_800F0FC4(f32 time, f32 period)
 {
-    return (func_80013970(func_800F13C4(time, period) / period * 360.0f) + 1.0f) * 0.5f;
+    return (func_80013970(ml_remainder_f(time, period) / period * 360.0f) + 1.0f) * 0.5f;
 }
 
 // Periodic wave over the period, scaled to 0..1.
 f32 func_800F101C(f32 time, f32 period)
 {
-    return (func_800138D0(func_800F13C4(time, period) / period * 360.0f) + 1.0f) * 0.5f;
+    return (func_800138D0(ml_remainder_f(time, period) / period * 360.0f) + 1.0f) * 0.5f;
 }
 
 // Periodic wave over the period.
 f32 func_800F1074(f32 time, f32 period)
 {
-    return func_80013970(func_800F13C4(time, period) / period * 360.0f);
+    return func_80013970(ml_remainder_f(time, period) / period * 360.0f);
 }
 
 // Linear remap from [in_min, in_max] to [out_min, out_max], clamped to the output range.
-f32 func_800F10B4(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
+f32 ml_map_f(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
 {
     f32 result;
     if (in_max != in_min) {
@@ -185,7 +185,7 @@ f32 func_800F10B4(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
 }
 
 // Linear remap without clamping.
-f32 func_800F1198(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
+f32 ml_mapRange_f(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
 {
     if (in_max != in_min) {
         return (((value - in_min) / (in_max - in_min)) * (out_max - out_min)) + out_min;
@@ -194,7 +194,7 @@ f32 func_800F1198(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
 }
 
 // Linear remap without clamping or the zero-range check.
-f32 func_800F11E4(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
+f32 ml_mapRangeUnsafe_f(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
 {
     f32 offset;
     f32 range;
@@ -205,7 +205,7 @@ f32 func_800F11E4(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
 }
 
 // Lerp from min to max by t.
-f32 func_800F1214(f32 t, f32 min, f32 max)
+f32 ml_mapNormal_f(f32 t, f32 min, f32 max)
 {
     return ((max - min) * t) + min;
 }
@@ -221,9 +221,9 @@ f32 func_800F122C(f32 param_0, f32 param_1, f32 param_2)
 // Remaps value to 0..1, applies the easing function, then maps the result to [out_min, out_max].
 f32 func_800F1274(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max, f32 (*ease)(f32))
 {
-    f32 t = func_800F10B4(value, in_min, in_max, 0.0f, 1.0f);
+    f32 t = ml_map_f(value, in_min, in_max, 0.0f, 1.0f);
     t = ease(t);
-    func_800F10B4(t, 0.0f, 1.0f, out_min, out_max);
+    ml_map_f(t, 0.0f, 1.0f, out_min, out_max);
 }
 
 // Remap with cosine easing.
@@ -242,14 +242,14 @@ f32 func_800F130C(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
 void func_800F1344(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
 {
     if (value < 0.0f) {
-        func_800F10B4(value, -in_min, -in_max, -out_min, -out_max);
+        ml_map_f(value, -in_min, -in_max, -out_min, -out_max);
     } else {
-        func_800F10B4(value, in_min, in_max, out_min, out_max);
+        ml_map_f(value, in_min, in_max, out_min, out_max);
     }
 }
 
 // fmod
-f32 func_800F13C4(f32 value, f32 divisor)
+f32 ml_remainder_f(f32 value, f32 divisor)
 {
     f32 quotient;
 
@@ -258,7 +258,7 @@ f32 func_800F13C4(f32 value, f32 divisor)
 }
 
 // Float min.
-f32 func_800F13F0(f32 a, f32 b)
+f32 ml_min_f(f32 a, f32 b)
 {
     f32 result;
     if (a < b)
@@ -270,7 +270,7 @@ f32 func_800F13F0(f32 a, f32 b)
 }
 
 // Integer min.
-s32 func_800F1418(s32 a, s32 b)
+s32 ml_min_i(s32 a, s32 b)
 {
     return a < b ? a : b;
 }
@@ -321,7 +321,7 @@ f32 func_800F14FC(f32 edge_min, f32 edge_max, f32 x)
 
 // Generic countdown.
 // Counts the timer down by delta; returns TRUE once it reaches zero.
-int func_800F1574(f32 *timer, f32 delta)
+int ml_timer_update(f32 *timer, f32 delta)
 {
     if (*timer > 0) {
         *timer -= delta;
@@ -355,10 +355,10 @@ f32 func_800F15C4(f32 base, u32 power)
 f32 func_800F15F8(f32 value, f32 target, f32 step)
 {
     if (value < target) {
-        return func_800F13F0(value + step, target);
+        return ml_min_f(value + step, target);
     }
     if (target < value) {
-        return func_800F0E00(value - step, target);
+        return ml_max_f(value - step, target);
     }
     return value;
 }

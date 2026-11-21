@@ -3,9 +3,9 @@
 #include "common.h"
 
 extern void *D_808002A0_chfloater;
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern f32 _mlwave_entrypoint_5(void *, f32, f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 typedef struct {
     u8 pad_0[8];
     u32 pad_8 : 26;
@@ -27,14 +27,14 @@ void func_8080000C_chfloater(Actor *actor)
 {
     u8 *waves;
 
-    waves = func_80100094(actor, 0);
+    waves = actor_getAdditionalMem(actor, 0);
     _mlwave_entrypoint_1(waves);
     _mlwave_entrypoint_1(waves + 0x1C);
     _mlwave_entrypoint_1(waves + 0x38);
-    actor->rotation[2] = func_800136E4(((f32 *) actor->actorData)[4] +
+    actor->rotation[2] = ml_normalizeAngle_f(((f32 *) actor->actorData)[4] +
                                          _mlwave_entrypoint_5(waves + 0x1C, -7.5f, 7.5f));
     actor->rotation[0] =
-        func_800136E4(((f32 *) actor->actorData)[5] + _mlwave_entrypoint_5(waves, -3.0f, 3.0f));
+        ml_normalizeAngle_f(((f32 *) actor->actorData)[5] + _mlwave_entrypoint_5(waves, -3.0f, 3.0f));
     actor->position[1] =
         ((f32 *) actor->actorData)[6] + _mlwave_entrypoint_5(waves + 0x38, -20.0f, 20.0f);
 }
@@ -47,15 +47,15 @@ void func_808000C0_chfloater(Actor *actor)
     u8 *found;
     s32 pos[3];
     u8 *prop;
-    waves = func_80100094(actor, 0);
-    func_800EE904(pos, actor->position);
+    waves = actor_getAdditionalMem(actor, 0);
+    ml_vec3f_to_vec3i(pos, actor->position);
     if (_gccubesearch_entrypoint_16(pos, &unk_0, &found, 2, 500)) {
         prop = found;
         ((FloaterNodeFlags *) prop)->unk_8 = 1;
         ((FloaterNodeFlags *) prop)->unk_8_1 = 0;
-        func_800EE88C(actor->position, prop + 4);
-        actor->rotation[1] = func_800136E4(2.0f * (f32) (u32) prop[2]);
-        actor->rotation[0] = func_800136E4(2.0f * (f32) (u32) prop[3]);
+        ml_vec3s_to_vec3f(actor->position, prop + 4);
+        actor->rotation[1] = ml_normalizeAngle_f(2.0f * (f32) (u32) prop[2]);
+        actor->rotation[0] = ml_normalizeAngle_f(2.0f * (f32) (u32) prop[3]);
         ((f32 *) actor->actorData)[5] = actor->rotation[0];
         ((f32 *) actor->actorData)[4] = 0.0f;
         ((f32 *) actor->actorData)[6] = actor->position[1];

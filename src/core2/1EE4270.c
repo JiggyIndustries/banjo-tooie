@@ -29,18 +29,18 @@ typedef struct {
 } ActorAAC0;
 extern f32 D_80136F30[3];
 extern void func_8010A624(Actor *);
-extern f32 func_800EEAA4(f32 *, f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
 extern void func_800D4584(CollisionAAC0 *, f32 *, f32 *, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EE7F8();
-extern void func_800EF410(f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_copy();
+extern void ml_vec3f_getNormalized(f32 *, f32 *);
 extern f32 func_800EC708(s32);
 extern f32 func_8010A40C();
 extern s32 func_800BF340(void *, void *, void *, s32, f32);
 extern s32 func_800BF0E0(f32 *, f32 *, f32, f32 *, s32, s32);
 extern s32 func_800CC6CC(s32, s32);
-void func_800EF214(f32 *, f32, f32, f32);
-void func_800EF1B8(f32 *, f32, f32, ...);
+void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
+void ml_translateAngleDist(f32 *, f32, f32, ...);
 f32 func_8010C4AC();
 typedef struct {
     s32 pad_0;
@@ -57,8 +57,8 @@ typedef struct {
     s32 unk_8;
 } Hit10B1F4;
 extern f32 D_80136F40[3];
-extern f32 func_800D8FF8(void);
-extern f32 func_800F13F0(f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_min_f(f32, f32);
 extern Hit10B1F4 *func_800BEF00(f32 *, f32 *, f32 *, s32);
 typedef struct {
     void *marker;
@@ -110,15 +110,15 @@ typedef struct {
     f32 velocity[3];
     f32 accel_y;
 } S_10B8A4;
-extern void func_800EFA20(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
-void func_800EF174(s32, s32, f32);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
+void ml_vec3f_translate_scale(s32, s32, f32);
 typedef s32 (*LocalCallback)(Actor *, f32 *, s32, s32);
 extern LocalCallback *D_80124714[6];
 extern void func_80104580(void);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern f32 func_800DC0C0(void);
-extern void func_800EF368(f32 *, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern f32 rand_f(void);
+extern void ml_vec3f_set_length(f32 *, f32);
 typedef struct {
     u8 pad_0[4];
     f32 position[3];
@@ -153,8 +153,8 @@ void func_80102844(f32 *param_0, f32 param_1, s32 param_2, s32 param_3);
 extern s32 func_800F1EA4(f32 *, f32 *);
 extern f32 func_800F1DF4(f32 *, f32 *);
 extern f32 func_800F1DCC(f32, f32);
-extern f32 func_800136E4(f32);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_normalizeAngle_f(f32);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 func_800138D0(f32);
 typedef struct {
     u8 pad_0[0x18];
@@ -177,10 +177,10 @@ extern f32 func_80103F38(Actor10C100 *, f32 *);
 extern void **func_800BE3F8(f32 *);
 extern Entry10C100 *func_800E9E88(void *);
 extern Entry10C100 *func_800E9EB4(void *);
-extern f32 func_800EEFD4(s32 *);
+extern f32 ml_vec3f_magnitude_sq(s32 *);
 f32 func_800BECCC(void);
-s32 func_8010108C();
-void func_800FFAB0();
+s32 event_sendToActor();
+void actor_mark_delete();
 s32 func_8010C2D8(s32 param_0, s32 param_1, f32 param_2, Actor10C100 *param_3);
 s32 func_8010C3E8();
 f32 func_8010C460();
@@ -202,7 +202,7 @@ int func_8010A980(void *actor, f32 *prev_pos, u32 move_word, s32 result_mask)
     to_pos[2] = *(f32 *) ((char *) actor + 12);
     hit =
         func_800C6A7C(from_pos, to_pos, (u8 *) D_80136F30, *(u32 *) ((char *) actor + 0x14));
-    func_800EE7F8(&D_80136F20, to_pos);
+    ml_vec3f_copy(&D_80136F20, to_pos);
     func_8010A654(actor, saved_state);
     return (hit != 0) ? 1 : 0;
 }
@@ -210,17 +210,17 @@ int func_8010A980(void *actor, f32 *prev_pos, u32 move_word, s32 result_mask)
 // Copy the last collision results (D_80136F30, D_80136F20, D_80136F40) to dst.
 void func_8010AA54(s32 dst)
 {
-    func_800EE7F8(dst, (u8 *) D_80136F30);
+    ml_vec3f_copy(dst, (u8 *) D_80136F30);
 }
 
 void func_8010AA78(s32 dst)
 {
-    func_800EE7F8(dst, &D_80136F20);
+    ml_vec3f_copy(dst, &D_80136F20);
 }
 
 void func_8010AA9C(s32 dst)
 {
-    func_800EE7F8(dst, (u8 *) D_80136F40);
+    ml_vec3f_copy(dst, (u8 *) D_80136F40);
 }
 
 // Sphere sweep from the previous to the current position against level geometry.
@@ -267,15 +267,15 @@ s32 func_8010AAC0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     query.unk_54 = 0;
     query.collided = 0;
     query.unk_56 = 0;
-    func_800EFB24(move_delta, ((ActorAAC0 *) actor)->position, prev_pos);
+    ml_getdiff_vec3f(move_delta, ((ActorAAC0 *) actor)->position, prev_pos);
     func_800D4584(&query, prev_pos, ((ActorAAC0 *) actor)->position, move_delta);
     hit = query.collided;
     if (hit) {
-        func_800EE7F8(D_80136F30, query.normal);
+        ml_vec3f_copy(D_80136F30, query.normal);
         if (!query.unk_54) {
-            func_800EF410(move_dir, move_delta);
+            ml_vec3f_getNormalized(move_dir, move_delta);
             // Ignore hits whose normal does not face against the movement (cos 20 deg).
-            if (func_800EEAA4(query.normal, move_dir) > -0.9396926f)
+            if (ml_vec3f_dot_product(query.normal, move_dir) > -0.9396926f)
                 hit = 0;
         }
     }
@@ -314,7 +314,7 @@ s32 func_8010AD4C(u8 *actor, u8 *prev_pos, s32 move_word, s32 result_mask)
     *(f32 *) (actor + 8) += lift;
     hit =
         func_800BF340(prev_pos, actor + 4, (s32 *) D_80136F30, *(s32 *) (actor + 0x14), lift);
-    func_800EE7F8((s32 *) D_80136F20, actor + 4);
+    ml_vec3f_copy((s32 *) D_80136F20, actor + 4);
     *(f32 *) (prev_pos + 4) -= lift;
     *(f32 *) (actor + 8) -= lift;
     return hit ? 1 : 0;
@@ -348,7 +348,7 @@ s32 func_8010AE9C(u8 *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     *(f32 *) (actor + 8) += lift;
     hit = func_800BF0E0(prev_pos, (f32 *) (actor + 4), lift, D_80136F30, 3,
                             *(s32 *) (actor + 0x14));
-    func_800EE7F8((f32 *) D_80136F20, (f32 *) (actor + 4));
+    ml_vec3f_copy((f32 *) D_80136F20, (f32 *) (actor + 4));
     prev_pos[1] -= lift;
     *(f32 *) (actor + 8) -= lift;
     return hit ? 1 : 0;
@@ -374,18 +374,18 @@ int func_8010AF8C(s32 *actor, s32 prev_pos, s32 move_word, s32 result_mask)
 }
 
 // Movement steps: advance the position by the actor speed (func_8010C4AC).
-// Some scale the speed by the frame delta time (func_800D8FF8), some negate the angle at +0x44.
+// Some scale the speed by the frame delta time (time_getDelta), some negate the angle at +0x44.
 s32 func_8010AFF8(u8 *actor, s32 prev_pos, s32 move_word, f32 speed)
 {
     speed = func_8010C4AC();
-    func_800EF214((f32 *) (actor + 4), *(f32 *) ((char *) actor + 0x44),
+    ml_translateAngleDist_3D((f32 *) (actor + 4), *(f32 *) ((char *) actor + 0x44),
                   *(f32 *) ((char *) actor + 0x48), speed);
     return 0;
 }
 
 s32 func_8010B040(u8 *actor, s32 prev_pos, s32 move_word, s32 result_mask)
 {
-    func_800EF1B8((f32 *) (actor + 4), *(f32 *) (actor + 0x48), func_8010C4AC(), actor);
+    ml_translateAngleDist((f32 *) (actor + 4), *(f32 *) (actor + 0x48), func_8010C4AC(), actor);
     return 0;
 }
 
@@ -396,21 +396,21 @@ s32 func_8010B088(u8 *actor, s32 prev_pos, s32 move_word, s32 result_mask)
     speed = func_8010C4AC();
     // Matching: the extra copy of speed is needed for the match.
     speed_copy = speed;
-    func_800EF1B8((f32 *) (actor + 4), *(f32 *) ((s8 *) actor + 0x48), func_800D8FF8() * speed_copy);
+    ml_translateAngleDist((f32 *) (actor + 4), *(f32 *) ((s8 *) actor + 0x48), time_getDelta() * speed_copy);
     return 0;
 }
 
 s32 func_8010B0E0(u8 *actor, s32 prev_pos, s32 move_word, s32 result_mask)
 {
-    func_800EF214((f32 *) (actor + 4), *(f32 *) (actor + 0x44), *(f32 *) (actor + 0x48),
-                  func_8010C4AC() * func_800D8FF8());
+    ml_translateAngleDist_3D((f32 *) (actor + 4), *(f32 *) (actor + 0x44), *(f32 *) (actor + 0x48),
+                  func_8010C4AC() * time_getDelta());
     return 0;
 }
 
 s32 func_8010B13C(f32 *actor, f32 prev_pos, f32 move_word, f32 result_mask)
 {
     f32 speed = func_8010C4AC(actor);
-    func_800EF214(actor + 1, -actor[17], actor[18], speed);
+    ml_translateAngleDist_3D(actor + 1, -actor[17], actor[18], speed);
     return 0;
 }
 
@@ -420,8 +420,8 @@ s32 func_8010B190(void *actor, s32 prev_pos, s32 move_word, s32 result_mask)
     f32 speed;
 
     speed = func_8010C4AC(actor);
-    delta_time = func_800D8FF8();
-    func_800EF214((f32 *) ((char *) actor + 4), -((f32 *) actor)[0x11], ((f32 *) actor)[0x12],
+    delta_time = time_getDelta();
+    ml_translateAngleDist_3D((f32 *) ((char *) actor + 4), -((f32 *) actor)[0x11], ((f32 *) actor)[0x12],
                   delta_time * speed);
     return 0;
 }
@@ -436,15 +436,15 @@ s32 func_8010B1F4(Actor10B1F4 *actor, s32 prev_pos, s32 move_word, s32 result_ma
     f32 delta_time;
     Hit10B1F4 *hit;
     probe_height = func_8010C460();
-    delta_time = func_800D8FF8();
-    func_800EE7F8(ray_start, actor->position);
+    delta_time = time_getDelta();
+    ml_vec3f_copy(ray_start, actor->position);
     ray_start[1] += probe_height;
-    func_800EE7F8(ray_end, actor->position);
-    ray_end[1] += func_800F13F0(actor->vertical * delta_time, -200.0f);
+    ml_vec3f_copy(ray_end, actor->position);
+    ray_end[1] += ml_min_f(actor->vertical * delta_time, -200.0f);
     hit = func_800BEF00(ray_start, ray_end, D_80136F40, actor->flags);
     if (hit) {
         actor->vertical = 0.0f;
-        func_800EE7F8(actor->position, ray_end);
+        ml_vec3f_copy(actor->position, ray_end);
         if (actor->collision)
             func_801045AC(actor, D_80136F40, ray_end, hit->unk_8);
         return 1;
@@ -465,14 +465,14 @@ s32 func_8010B330(LocalActor_8010B330 *actor, s32 prev_pos, f32 *move_word, s32 
     f32 probe_height;
     s32 *hit;
     probe_height = func_8010C460(actor);
-    func_800EE7F8(ray_start, actor->position);
+    ml_vec3f_copy(ray_start, actor->position);
     ray_start[1] += probe_height;
-    func_800EE7F8(ray_end, actor->position);
+    ml_vec3f_copy(ray_end, actor->position);
     ray_end[1] -= 100.0f;
     hit = func_800C6A7C(ray_start, ray_end, D_80136F40, actor->flags);
     if (hit) {
         actor->vertical = 0.0f;
-        func_800EE7F8(actor->position, ray_end);
+        ml_vec3f_copy(actor->position, ray_end);
         if (actor->collision)
             func_801045AC(actor, D_80136F40, ray_end, hit[2]);
         return 1;
@@ -488,9 +488,9 @@ s32 func_8010B410(LocalActor_8010B410 *actor, s32 prev_pos, f32 *move_word, s32 
     f32 probe_height;
     s32 *hit;
     probe_height = func_8010C460(actor);
-    func_800EE7F8(ray_start, actor->position);
+    ml_vec3f_copy(ray_start, actor->position);
     ray_start[1] += probe_height;
-    func_800EE7F8(ray_end, actor->position);
+    ml_vec3f_copy(ray_end, actor->position);
     ray_end[1] -= 200.0f;
     hit = (s32 *) func_800BEF00(ray_start, ray_end, D_80136F40, actor->flags);
     if (hit) {
@@ -515,11 +515,11 @@ s32 func_8010B514(State10B514 *actor, s32 prev_pos, s32 move_word, s32 result_ma
     f32 delta_time;
     s32 hit;
     probe_height = func_8010C460(actor);
-    delta_time = func_800D8FF8();
-    func_800EE7F8(ray_start, actor->position);
+    delta_time = time_getDelta();
+    ml_vec3f_copy(ray_start, actor->position);
     ray_start[1] += probe_height;
-    func_800EE7F8(ray_end, actor->position);
-    ray_end[1] += func_800F13F0(actor->vertical * delta_time, -200.0f);
+    ml_vec3f_copy(ray_end, actor->position);
+    ray_end[1] += ml_min_f(actor->vertical * delta_time, -200.0f);
     actor->vertical -= 300.0f * delta_time;
     hit = func_800BEF00(ray_start, ray_end, D_80136F40, actor->flags);
     if (hit) {
@@ -564,7 +564,7 @@ int func_8010B71C(u8 *actor, s32 prev_pos, s32 move_word, s32 result_mask)
     f32 delta_time;
     u8 *hit;
     probe_height = func_8010C460(actor);
-    delta_time = func_800D8FF8();
+    delta_time = time_getDelta();
     ray_start[0] = *(f32 *) (actor + 4);
     ray_start[1] = *(f32 *) (actor + 8) + probe_height;
     ray_start[2] = *(f32 *) (actor + 12);
@@ -588,7 +588,7 @@ int func_8010B800(local_type *actor, f32 *prev_pos, s32 move_word, s32 result_ma
     if (actor->spline_id) {
         next_node = func_800CC338(actor->position, actor->spline_id - 1, actor->spline_node - 1);
         if (next_node == -1) {
-            func_800EE7F8(actor->position, prev_pos);
+            ml_vec3f_copy(actor->position, prev_pos);
             return 1;
         }
         actor->spline_node = next_node + 1;
@@ -602,10 +602,10 @@ s32 func_8010B8A4(S_10B8A4 *actor, s32 prev_pos, s32 move_word, s32 result_mask)
 {
     f32 delta_time;
     f32 step[3];
-    delta_time = func_800D8FF8();
+    delta_time = time_getDelta();
     actor->velocity[1] = actor->velocity[1] + (actor->accel_y * delta_time);
-    func_800EFA20(step, actor->velocity, delta_time);
-    func_800EF04C(actor->position, step);
+    ml_getScaledVec3f(step, actor->velocity, delta_time);
+    ml_vec3f_add(actor->position, step);
     return 0;
 }
 
@@ -623,14 +623,14 @@ int func_8010B910(s32 actor, s32 prev_pos, s32 move_word, s32 result_mask)
     pos_copy = pos;
     offset = scratch;
     scratch = 0 & 0xFFFFFFFFFFFFFFFFu;
-    func_800EF04C(pos_copy, (actor + offset) + scratch);
+    ml_vec3f_add(pos_copy, (actor + offset) + scratch);
     return (((scratch & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & (0xFFFFFFFFFFFFFFFFu ^ 0)) &
            0xFFFFFFFFFFFFFFFFu;
 }
 
 s32 func_8010B94C(s32 actor, s32 prev_pos, s32 move_word, s32 result_mask)
 {
-    func_800EF174(actor + 4, actor + 0x28, func_800D8FF8());
+    ml_vec3f_translate_scale(actor + 4, actor + 0x28, time_getDelta());
     return 0;
 }
 
@@ -646,7 +646,7 @@ s32 func_8010B990(Actor *actor, s32 move_word)
     s32 result;
     result_mask = 0;
     func_80104580();
-    func_800EE7F8(start_pos, actor->position);
+    ml_vec3f_copy(start_pos, actor->position);
     for (i = 0; i < 6; i++) {
         selector = ((u32) move_word >> (i << 2)) & 0xF;
         if (selector) {
@@ -668,13 +668,13 @@ s32 func_8010BA80(s32 actor, s32 move_word, s32 mask)
     s32 result_copy;
     s32 saved_pos;
 
-    func_800EE7F8(&saved_pos, actor + 4);
+    ml_vec3f_copy(&saved_pos, actor + 4);
     result = func_8010B990(actor, move_word);
     ret = result;
     if (result & mask) {
         // Matching: the extra copy of the result is needed for the match.
         result_copy = result;
-        func_800EE7F8(actor + 4, &saved_pos);
+        ml_vec3f_copy(actor + 4, &saved_pos);
         ret = result_copy;
     }
     return ret;
@@ -687,7 +687,7 @@ s32 func_8010BAEC(s32 actor, s32 move_word, s32 mask)
     s32 masked;
     s32 unk_0;
     s32 saved_pos;
-    func_800EE7F8(&saved_pos, actor + 4);
+    ml_vec3f_copy(&saved_pos, actor + 4);
     ret = func_8010B990(actor, move_word);
     // Matching: the do/while (0) blocks are needed for the match.
     do {
@@ -695,7 +695,7 @@ s32 func_8010BAEC(s32 actor, s32 move_word, s32 mask)
         do {
         } while (0);
         if (masked != mask) {
-            func_800EE7F8(actor + 4, &saved_pos);
+            ml_vec3f_copy(actor + 4, &saved_pos);
         }
         return ret;
     } while (0);
@@ -713,18 +713,18 @@ s32 func_8010BB5C(s32 actor, f32 *pos, f32 *base, f32 height, f32 margin, f32 ra
         return 0;
     if (base[1] + height < pos[1])
         return 0;
-    func_800EFA4C(offset, pos[0] - base[0], 0.0f, pos[2] - base[2]);
+    ml_vec3f_assign_value(offset, pos[0] - base[0], 0.0f, pos[2] - base[2]);
     dist = offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2];
     if (radius * radius < dist)
         return 0;
     dist = sqrtf(dist);
-    push = func_800F13F0(func_800D8FF8() * 400.0f, radius - dist);
+    push = ml_min_f(time_getDelta() * 400.0f, radius - dist);
     if (dist == 0.0f) {
-        dist = func_800DC0C0();
-        func_800EFA4C(offset, dist, 0.0f, func_800DC0C0());
+        dist = rand_f();
+        ml_vec3f_assign_value(offset, dist, 0.0f, rand_f());
     }
-    func_800EF368(offset, push);
-    func_800EF04C(pos, offset);
+    ml_vec3f_set_length(offset, push);
+    ml_vec3f_add(pos, offset);
     return 1;
 }
 
@@ -736,7 +736,7 @@ s32 func_8010BCC8(LocalBoundsActor *actor, f32 *pos, LocalBoundsActor *other)
     f32 radius;
     if (!other->radius)
         return 0;
-    func_800EE7F8(base, other->position);
+    ml_vec3f_copy(base, other->position);
     base[1] += other->scale * actor->bottom;
     height = (actor->top - actor->bottom) * other->scale;
     radius = func_8010A40C(actor);
@@ -802,22 +802,22 @@ s32 func_8010BFA4(f32 *pos, f32 *prev_pos, f32 *obstacle, f32 radius)
     f32 saved_y;
     f32 heading_diff;
     f32 move_len;
-    func_800EFB24(move_delta, pos, prev_pos);
+    ml_getdiff_vec3f(move_delta, pos, prev_pos);
     if (!func_800F1EA4(move_delta, &heading)) {
-        func_800EE7F8(pos, prev_pos);
+        ml_vec3f_copy(pos, prev_pos);
         return 0;
     }
     saved_y = prev_pos[1];
     yaw = func_800F1DF4(prev_pos, obstacle);
     side_diff = func_800F1DCC(heading, yaw);
-    func_800EE7F8(pos, obstacle);
-    func_800EF1B8(pos, yaw + 180.0f, radius + 2.0f);
+    ml_vec3f_copy(pos, obstacle);
+    ml_translateAngleDist(pos, yaw + 180.0f, radius + 2.0f);
     turn = side_diff > 0.0f ? 90.0f : -90.0f;
-    yaw = func_800136E4(yaw + turn);
-    move_len = func_800EEF94(move_delta);
+    yaw = ml_normalizeAngle_f(yaw + turn);
+    move_len = ml_vec3f_magnitude(move_delta);
     heading_diff = func_800F1DCC(heading, yaw);
     turn = func_800138D0(heading_diff);
-    func_800EF1B8(pos, yaw, turn * move_len);
+    ml_translateAngleDist(pos, yaw, turn * move_len);
     pos[1] = saved_y;
     return 1;
 }
@@ -869,11 +869,11 @@ s32 func_8010C2D8(s32 actor, s32 center, f32 radius, Actor10C100 *other)
     f32 dist_sq;
 
     other_radius = func_80103F38(other, other_center) * func_8010A40C(other);
-    func_800EFB24(offset, (f32 *) center, other_center);
-    dist_sq = func_800EEFD4((s32 *) offset);
+    ml_getdiff_vec3f(offset, (f32 *) center, other_center);
+    dist_sq = ml_vec3f_magnitude_sq((s32 *) offset);
     if (dist_sq < ((other_radius + radius) * (other_radius + radius))) {
-        func_800EF368(offset, ((other_radius + radius) + 4.0f) - sqrtf(dist_sq));
-        func_800EF04C((f32 *) (actor + 4), offset);
+        ml_vec3f_set_length(offset, ((other_radius + radius) + 4.0f) - sqrtf(dist_sq));
+        ml_vec3f_add((f32 *) (actor + 4), offset);
         return 1;
     }
     return 0;
@@ -900,10 +900,10 @@ u8 *actor;
 
 if (*(f32 *) (actor + 8) < limit) {
     *(f32 *) (actor + 8) = limit;
-    if (func_8010108C(actor, 0x4D, 1) > 0) {
+    if (event_sendToActor(actor, 0x4D, 1) > 0) {
         return 0;
     }
-    func_800FFAB0(actor);
+    actor_mark_delete(actor);
     return 1;
 }
 
@@ -926,11 +926,11 @@ s32 actor;
 
 }
 
-// Actor speed (+0x24), times 1.5 while func_800D3E40(8) is nonzero.
+// Actor speed (+0x24), times 1.5 while cheat_isActive(8) is nonzero.
 f32 func_8010C4AC(actor)
 u8 *actor;
 {
-    if (func_800D3E40(8) != 0) {
+    if (cheat_isActive(8) != 0) {
         return *(f32 *) ((s8 *) actor + 0x24) * 1.5f;
     }
 

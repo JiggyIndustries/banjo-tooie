@@ -18,20 +18,20 @@ typedef struct {
     u32 unk74_0 : 4;
 } ActorFlags74;
 extern u8 D_80800F68_chdinofamilysick[];
-extern s32 func_800EA05C();
+extern s32 map_getCurrent();
 extern s32 _glcutDll_entrypoint_19(s32);
 extern void func_80102424(Actor *, s32);
 extern void _capod_entrypoint_13(Unk80132ED0 *, s32, s32, s32);
 extern s32 func_80105494(Actor *);
-extern s32 func_800DA298(s32);
-extern void func_800FFAB0(Actor *);
+extern s32 flag_getValue(s32);
+extern void actor_mark_delete(Actor *);
 extern s32 func_800C8A98(void);
 extern f32 func_80103EAC(Actor *);
 extern void func_800C8E54(s32, f32, f32);
 extern void func_800C8FB0(s32, s32, s32, s32);
 extern void func_800C8F64(s32, s32);
 extern void func_800EEC30(f32 *, f32, f32, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void func_800C8CB8(s32, f32 *);
 extern void func_801015D0(Actor *);
 extern s32 func_801022E4(Actor *);
@@ -81,7 +81,7 @@ void func_8080000C_chdinofamilysick(Actor *actor)
 
         case 3:
             if (_subaddietaxi_entrypoint_1(actor, 2)) {
-                func_800DA544(0x189);
+                flag_setValueTrue(0x189);
                 func_80102424(actor, 5);
             }
             break;
@@ -151,7 +151,7 @@ void func_8080030C_chdinofamilysick(s32 param_0[3], s32 param_1[3], s32 param_2,
 
 s32 func_80800368_chdinofamilysick(s32 param_0, s32 param_1, s32 param_2)
 {
-    if (func_800EA05C(param_0) == 0x121) {
+    if (map_getCurrent(param_0) == 0x121) {
         func_808001FC_chdinofamilysick(param_0, param_2);
         return 2;
     }
@@ -165,7 +165,7 @@ s32 func_808003B0_chdinofamilysick(Actor *actor, s32 msg, s32 arg)
         case 0x3E:
             state = actor->unk70_10;
             if (state == 1 || state == 2 || state == 4) {
-                if (func_800DA298(0x15D) && _subaddietaxi_entrypoint_2(actor, 2))
+                if (flag_getValue(0x15D) && _subaddietaxi_entrypoint_2(actor, 2))
                     func_80102424(actor, 2);
                 return 1;
             }
@@ -188,19 +188,19 @@ s32 func_808003B0_chdinofamilysick(Actor *actor, s32 msg, s32 arg)
             return 1;
         case 0x95:
             if (_glcutDll_entrypoint_20()) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
                 return 1;
             }
             if (((DinoSickFlags49 *) actor)->local_2) {
-                if (func_800DA298(0x189) || func_800DA298(0x15E)) {
-                    func_800FFAB0(actor);
+                if (flag_getValue(0x189) || flag_getValue(0x15E)) {
+                    actor_mark_delete(actor);
                     return 1;
                 }
                 if (!_subaddietaxi_entrypoint_13(actor, 2, &_chdinofamilysick_entrypoint_0, 7)) {
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                 }
-            } else if (func_800CB3E0(2) == 6 || func_800DA298(0x189) || func_800DA298(0x15E)) {
-                func_800FFAB0(actor);
+            } else if (func_800CB3E0(2) == 6 || flag_getValue(0x189) || flag_getValue(0x15E)) {
+                actor_mark_delete(actor);
             }
             return 1;
         case 0x52:
@@ -222,7 +222,7 @@ void func_808005F8_chdinofamilysick(s32 *actor)
 {
     s32 map_id;
 
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     switch (map_id) {
         case 0x114:
             if (_glcutDll_entrypoint_19(0x38) == 0) {
@@ -232,7 +232,7 @@ void func_808005F8_chdinofamilysick(s32 *actor)
         case 0x118:
             if (_glcutDll_entrypoint_20() != 0) {
                 if (func_80105494(actor) != 0) {
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                     return;
                 }
                 func_80102424(actor, 7);
@@ -240,19 +240,19 @@ void func_808005F8_chdinofamilysick(s32 *actor)
             }
             if (_glcutDll_entrypoint_19(0x38) == 0) {
                 if (func_80105494(actor) == 0) {
-                    if ((func_800DA298(0x189) == 0) && (func_800DA298(0x15E) != 0)) {
+                    if ((flag_getValue(0x189) == 0) && (flag_getValue(0x15E) != 0)) {
                         func_80102424(actor, 6);
                         return;
                     }
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                     return;
                 }
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
             break;
         case 0x121:
-            if (func_800DA298(0x189) != 0) {
-                if (func_800DA298(0x15E) != 0) {
+            if (flag_getValue(0x189) != 0) {
+                if (flag_getValue(0x15E) != 0) {
                     func_80102424(actor, 3);
                     return;
                 }
@@ -308,8 +308,8 @@ void func_80800768_chdinofamilysick(Actor *actor)
             break;
         case 5:
             if (func_80105A5C(actor)) {
-                func_800DA524(0x189);
-                func_80101180(0x290, 0x33, 0);
+                flag_setValueFalse(0x189);
+                event_sendToActorsOfType(0x290, 0x33, 0);
                 func_80102424(actor, 6);
                 *((u8 *) actor + 0x77) &= ~0xF;
             } else {
@@ -347,7 +347,7 @@ s32 func_80800AB0_chdinofamilysick(Actor *this, s32 msg, s32 arg)
 
     switch (msg) {
         case 0x49:
-            switch (func_800EA05C()) {
+            switch (map_getCurrent()) {
                 case 0x114:
                     if (_glcutDll_entrypoint_19(0x38)) {
                         func_80102424(this, 4);
@@ -362,12 +362,12 @@ s32 func_80800AB0_chdinofamilysick(Actor *this, s32 msg, s32 arg)
                             func_80102424(this, 5);
                             _capod_entrypoint_13(
                                 this->unk0, 0, 0xC,
-                                ((func_800DA298(0x8A) && func_800DA298(0x15F)) ? 0 : 0x100) |
+                                ((flag_getValue(0x8A) && flag_getValue(0x15F)) ? 0 : 0x100) |
                                     0x2831);
                             F74->unk74_0 = 0;
                             return 1;
                         }
-                        func_800FFAB0(this);
+                        actor_mark_delete(this);
                     }
                     break;
                 case 0x121:
@@ -377,7 +377,7 @@ s32 func_80800AB0_chdinofamilysick(Actor *this, s32 msg, s32 arg)
                         func_800C8FB0(SFX, 0, 0xFF, 0);
                         func_800C8F64(SFX, 3);
                         func_800EEC30(vec, 45.0f, this->rotation[1], func_80103EAC(this) * 2.0f);
-                        func_800EF04C(vec, this->position);
+                        ml_vec3f_add(vec, this->position);
                         func_800C8CB8(SFX, vec);
                         func_80102424(this, 2);
                         return 1;

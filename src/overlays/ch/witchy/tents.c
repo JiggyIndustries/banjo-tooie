@@ -9,7 +9,7 @@ extern int D_80800098_chwitchytents[];
 // Saucer of Peril: clear the marker collidable bit.
 s32 func_80800000_chwitchytents(s32 actor)
 {
-    if (func_800EA05C() == 0x124) {
+    if (map_getCurrent() == 0x124) {
         func_8010A624(actor);
     }
 }

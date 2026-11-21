@@ -15,7 +15,7 @@ extern u8 func_80099AA8[];
 extern f32 bastick_getZonePosition(PlayerState *);
 extern s32 bastick_getZone(PlayerState *);
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern int func_8009E77C(PlayerState *, s32);
 extern void func_800A0CD0(PlayerState *, s32);
 extern void bastick_setZoneMax(PlayerState *, s32, f32);
@@ -51,8 +51,8 @@ extern f32 func_80092BE8(BansackStruct *);
 extern f32 func_800F1DCC(f32, f32);
 extern void _batimer_set(BansackStruct *, int, u32);
 extern f32 _batimer_get(PlayerState *, s32);
-extern f32 func_800D8FF8(void);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_80013970(f32);
 extern s32 D_80801E50_bsbansack[];
 extern s32 D_80801E60_bsbansack[];
@@ -63,12 +63,12 @@ extern void bs_setState();
 extern s32 D_80801E90_bsbansack[];
 extern s32 D_80801EA0_bsbansack[];
 extern void func_8009DBF0(PlayerState *, s32, f32);
-extern f32 func_800964DC(PlayerState *);
-extern f32 func_80096364(PlayerState *);
-extern f32 func_800DC178(f32, f32);
+extern f32 player_getWaterHeight(PlayerState *);
+extern f32 player_getGroundHeight(PlayerState *);
+extern f32 rand_fBounded(f32, f32);
 extern f32 bastick_distance(PlayerState *);
 extern f32 bastick_getAngleRelativeToBanjo(PlayerState *);
-extern f32 func_8009BB5C(PlayerState *);
+extern f32 baphysics_get_horizontal_velocity(PlayerState *);
 extern void baphysics_set_target_yaw(PlayerState *, f32);
 extern void baphysics_set_horizontal_velocity(PlayerState *, f32, f32);
 extern void baroll_setIdeal(PlayerState *, f32);
@@ -151,7 +151,7 @@ void func_808001D4_bsbansack(PlayerState *player)
     if (bastick_getZone(player) == 0) {
         baphysics_set_target_horizontal_velocity(player, 0.0f);
     } else {
-        baphysics_set_target_horizontal_velocity(player, func_800F1214(zone_pos, 100.0f, 500.0f));
+        baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(zone_pos, 100.0f, 500.0f));
     }
 }
 
@@ -363,8 +363,8 @@ void func_80800810_bsbansack(PlayerState *player)
         next_state = 4;
     }
     if (anctrl_getAnimTimer(anim_ctrl) > 0.95f && player_inWater(player)) {
-        unk_1 = func_800964DC(player);
-        unk_0 = func_80096364(player);
+        unk_1 = player_getWaterHeight(player);
+        unk_0 = player_getGroundHeight(player);
         if (unk_1 - unk_0 > 80.0f) {
             next_state = 0x4C;
         }
@@ -412,13 +412,13 @@ s32 state;
         case 1:
             anim_ctrl = baanim_getAnimCtrlPtr(player);
             func_80800A78_bsbansack(player);
-            func_8009DB04(player, 0x3F0, func_800DC178(0.96f, 1.04f), 10000);
+            func_8009DB04(player, 0x3F0, rand_fBounded(0.96f, 1.04f), 10000);
             func_8009FFD8(player, 1, 1, 1, 2);
             baphysics_set_gravity(player, -1350.0f);
             if (bastick_distance(player) != 0.0f) {
                 yaw_setIdeal(player, bastick_getAngleRelativeToBanjo(player));
             }
-            velocity = func_8009BB5C(player);
+            velocity = baphysics_get_horizontal_velocity(player);
             baphysics_set_target_horizontal_velocity(player, velocity);
             baphysics_set_target_yaw(player, yaw_getIdeal(player));
             baphysics_set_horizontal_velocity(player, yaw_getIdeal(player), velocity);
@@ -590,11 +590,11 @@ int func_8080119C_bsbansack(PlayerState *player)
     f32 unk_0;
 
     unk_0 = func_80092BE8(player);
-    delta_time = func_800D8FF8();
+    delta_time = time_getDelta();
     _batimer_decrement(player, 0);
     switch (*((u8 *) player + 0x15C)) {
         case 1:
-            rate = func_800F10B4(_batimer_get(player, 0), 0.0f, 1.2f, 700.0f, 1400.0f);
+            rate = ml_map_f(_batimer_get(player, 0), 0.0f, 1.2f, 700.0f, 1400.0f);
             unk_0 += rate * delta_time;
             func_8009328C(player, unk_0);
             if (func_8008DF8C(player, 1)) {
@@ -603,7 +603,7 @@ int func_8080119C_bsbansack(PlayerState *player)
             }
             return 0;
         case 2:
-            blend = func_800F10B4(_batimer_get(player, 0), 0.0f, 0.5f, 1.0f, 0.0f);
+            blend = ml_map_f(_batimer_get(player, 0), 0.0f, 0.5f, 1.0f, 0.0f);
             range = player->unk174 - player->unk170;
             unk_0 = func_80013970(blend * 90.0f) * range + player->unk170;
             func_8009328C(player, unk_0);
@@ -768,7 +768,7 @@ s32 state;
             in_water = player_inWater(player);
             do_jump = player_isStable(player) || in_water;
             func_80800A78_bsbansack(player);
-            func_8009DB04(player, 0x3F0, func_800DC178(0.96f, 1.04f), 10000);
+            func_8009DB04(player, 0x3F0, rand_fBounded(0.96f, 1.04f), 10000);
             func_800A2EEC(player, 4);
             func_8009FFD8(player, 1, 1, 1, 2);
             if (bastick_distance(player) != 0.0f) {
@@ -777,11 +777,11 @@ s32 state;
             func_808001D4_bsbansack(player);
             velocity = baphysics_get_target_horizontal_velocity(player);
             if (in_water) {
-                duration = func_800F10B4(velocity, 100.0f, 500.0f, 0.35f, 0.7f * 0.6f);
-                jump_velocity = func_800F10B4(velocity, 100.0f, 500.0f, 346.75f, 693.5f * 0.6f);
+                duration = ml_map_f(velocity, 100.0f, 500.0f, 0.35f, 0.7f * 0.6f);
+                jump_velocity = ml_map_f(velocity, 100.0f, 500.0f, 346.75f, 693.5f * 0.6f);
             } else {
-                duration = func_800F10B4(velocity, 100.0f, 500.0f, 0.35f, 0.7f);
-                jump_velocity = func_800F10B4(velocity, 100.0f, 500.0f, 346.75f, 693.5f);
+                duration = ml_map_f(velocity, 100.0f, 500.0f, 0.35f, 0.7f);
+                jump_velocity = ml_map_f(velocity, 100.0f, 500.0f, 346.75f, 693.5f);
             }
             baphysics_set_target_yaw(player, yaw_getIdeal(player));
             baphysics_set_horizontal_velocity(player, yaw_getIdeal(player), velocity);
@@ -806,7 +806,7 @@ s32 state;
             break;
         case 4:
             duration_scale = 1.0f;
-            player->unk16C = func_8009BB5C(player) * 0.25f;
+            player->unk16C = baphysics_get_horizontal_velocity(player) * 0.25f;
             func_8009D2D8(player, 3);
             baphysics_set_target_horizontal_velocity(player, player->unk16C);
             func_800A2FCC(player, 0);

@@ -10,19 +10,19 @@ typedef union {
 } DiggerBossShellEventPayload;
 extern int D_808005F0_chdiggerbossshell[];
 extern u32 D_80800600_chdiggerbossshell[];
-extern s32 func_800D9078(f32 *);
+extern s32 timer_reachedZero(f32 *);
 extern s32 D_8080060C_chdiggerbossshell[];
 extern f32 func_800EFB8C(f32 *, f32 *);
 extern f32 func_80102D78(Actor *, f32 *);
 extern void func_800EEC30(f32 *, f32, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void _fxegg_entrypoint_5(f32 *, f32 *, f32);
-extern void func_800EF174(f32 *, f32 *, f32);
+extern void ml_vec3f_translate_scale(f32 *, f32 *, f32);
 extern void func_800F1A88(f32 *, f32 *);
 extern f32 func_8010CD28(void);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 extern void func_80102FDC(Actor *, f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 void func_808001EC_chdiggerbossshell();
 int func_808002CC_chdiggerbossshell();
 void func_80800504_chdiggerbossshell();
@@ -63,9 +63,9 @@ void func_808000B4_chdiggerbossshell(Actor *actor)
     f32 dt;
 
     if (actor->unk70_10 == 1) {
-        dt = func_800D8FF8();
+        dt = time_getDelta();
         _fxegg_entrypoint_5(actor->position, (f32 *) &actor->actorData[4], 1.0f);
-        func_800EF174(actor->position, (f32 *) &actor->actorData[4], func_800D8FF8());
+        ml_vec3f_translate_scale(actor->position, (f32 *) &actor->actorData[4], time_getDelta());
         if (actor->position[1] < ((f32 *) actor->actorData)[1]) {
             actor->position[1] = ((f32 *) actor->actorData)[1];
             func_808001EC_chdiggerbossshell(actor);
@@ -84,7 +84,7 @@ s32 func_80800188_chdiggerbossshell(Actor *actor, s32 msg,
             func_808001EC_chdiggerbossshell(actor);
             break;
         case 0x3D:
-            func_800FFAB0(func_80800330_chdiggerbossshell(actor));
+            actor_mark_delete(func_80800330_chdiggerbossshell(actor));
             break;
         default:
             return 0;
@@ -96,7 +96,7 @@ s32 func_80800188_chdiggerbossshell(Actor *actor, s32 msg,
 void func_808001EC_chdiggerbossshell(actor) s32 actor;
 {
     f32 pos[3];
-    func_800EE7F8(pos, actor + 4);
+    ml_vec3f_copy(pos, actor + 4);
     pos[1] += 50.0f;
     func_800BBCB8(pos, 0, 0x3FB33333, 1, _fxgenlist_entrypoint_2());
     _subaddieaudioquick_entrypoint_2(actor, pos, &D_808005F0_chdiggerbossshell);
@@ -104,7 +104,7 @@ void func_808001EC_chdiggerbossshell(actor) s32 actor;
     func_80018820(0, 0x40000000, 0x3E800000);
     pos[1] += 50.0f;
     func_808002CC_chdiggerbossshell(pos);
-    func_8010A570(actor);
+    actor_disableCollision(actor);
     func_80101FDC(actor, 2);
     func_80108B04(actor, 0);
 }
@@ -129,7 +129,7 @@ Actor *actor;
     Actor *bomblet;
     f32 pos[3];
     yaw = func_8010CD28() + actor->unk54;
-    func_800EE7F8(pos, actor->position);
+    ml_vec3f_copy(pos, actor->position);
     if (pos[1] < 7500.0f)
         pos[1] = 7500.0f;
     pos[1] += 60.0f;
@@ -138,7 +138,7 @@ Actor *actor;
         func_80102FDC(bomblet, actor->scale);
         func_80103140(bomblet, (u16) (i + 0x905), 0);
         *(f32 *) ((u8 *) bomblet + 0x24) = *(f32 *) ((u8 *) actor + 0x24);
-        yaw = func_800136E4(yaw + 90.0f);
+        yaw = ml_normalizeAngle_f(yaw + 90.0f);
     }
     return actor;
 }
@@ -155,7 +155,7 @@ void func_8080045C_chdiggerbossshell(Actor *actor)
         if (func_8010B990(actor, 0x400005) & 0x20) {
             func_80800504_chdiggerbossshell(actor);
         }
-        if (func_800D9078(&actor->unk58)) {
+        if (timer_reachedZero(&actor->unk58)) {
             _subaddiefade_entrypoint_3(actor);
         }
     }
@@ -177,8 +177,8 @@ void func_80800504_chdiggerbossshell(actor) s32 actor;
 
     pos = actor + 4;
     func_800BBCB8(pos, pos, 0x3F800000, 3, &D_8080060C_chdiggerbossshell);
-    func_8010A570(actor);
-    func_800FFAB0(actor);
+    actor_disableCollision(actor);
+    actor_mark_delete(actor);
 }
 
 extern void func_80102EC0();

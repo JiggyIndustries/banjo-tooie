@@ -2,11 +2,11 @@
 // toward it each frame, instantly or limited by a turn rate.
 #include "common.h"
 
-extern f32 func_800EEF94();
-extern void func_800EF368(f32 *, f32);
-extern f32 func_800D8FF8(void);
-extern void func_800EF04C(f32 *, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern f32 ml_vec3f_magnitude();
+extern void ml_vec3f_set_length(f32 *, f32);
+extern f32 time_getDelta(void);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 // Homing state of a projectile. The layout is shared with MissileS.
 typedef struct {
     u8 pad_0;
@@ -99,9 +99,9 @@ void sumissilehome_entrypoint_5(s32 projectile, u8 *homing, s32 unk_2, s32 unk_3
 // Turns the velocity toward the target at once, keeping its speed.
 void func_80800178_sumissilehome(u8 *projectile, s32 target_pos)
 {
-    f32 speed = func_800EEF94((f32 *) (projectile + 0x28));
-    func_800EFB24((f32 *) (projectile + 0x28), target_pos, projectile + 4);
-    func_800EF368((f32 *) (projectile + 0x28), speed);
+    f32 speed = ml_vec3f_magnitude((f32 *) (projectile + 0x28));
+    ml_getdiff_vec3f((f32 *) (projectile + 0x28), target_pos, projectile + 4);
+    ml_vec3f_set_length((f32 *) (projectile + 0x28), speed);
 }
 
 // Turns the velocity toward the target by at most turn_rate per frame, keeping its speed.
@@ -109,11 +109,11 @@ void func_808001C8_sumissilehome(Actor *projectile, f32 *target_pos, f32 turn_ra
 {
     f32 steer[3];
     f32 speed;
-    speed = func_800EEF94((f32 *) &projectile->actorData[4]);
-    func_800EFB24(steer, target_pos, projectile->position);
-    func_800EF368(steer, func_800D8FF8() * turn_rate);
-    func_800EF04C((f32 *) &projectile->actorData[4], steer);
-    func_800EF368((f32 *) &projectile->actorData[4], speed);
+    speed = ml_vec3f_magnitude((f32 *) &projectile->actorData[4]);
+    ml_getdiff_vec3f(steer, target_pos, projectile->position);
+    ml_vec3f_set_length(steer, time_getDelta() * turn_rate);
+    ml_vec3f_add((f32 *) &projectile->actorData[4], steer);
+    ml_vec3f_set_length((f32 *) &projectile->actorData[4], speed);
 }
 
 // Steers the projectile toward its target, instantly or turn-rate limited.
@@ -132,7 +132,7 @@ void sumissilehome_entrypoint_6(Actor *projectile, MissileHomeTarget *homing)
     } else {
         if (!homing->track_player || homing->target_player < 0)
             return;
-        func_800F5A00(homing->target_player, target_pos);
+        character_getCoords(homing->target_player, target_pos);
         target_pos[1] += 60.0f;
     }
     if (homing->turn_mode == 1)

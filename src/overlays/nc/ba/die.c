@@ -2,7 +2,7 @@
 // height value that every dying or timeout state sets.
 #include "nc/ba/die.h"
 
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 func_80115358(Actor *, f32);
 extern f32 func_80013AAC(f32);
 extern void func_80115828(Actor *, f32, f32);
@@ -60,8 +60,8 @@ void ncbadie_entrypoint_4(Actor *camera)
 
     func_80800048_ncbadie(camera, target);
     func_801107F0(camera, cam_pos);
-    func_800EFB24(offset, cam_pos, target);
-    distance = func_800EEF94(offset);
+    ml_getdiff_vec3f(offset, cam_pos, target);
+    distance = ml_vec3f_magnitude(offset);
     func_800F1A88(offset, angles);
     distance = func_80115358(camera, distance);
     if (distance > 220.0f)
@@ -71,7 +71,7 @@ void ncbadie_entrypoint_4(Actor *camera)
     angles[0] = func_80115750(camera, angles[0]);
     angles[1] = func_80112C3C(camera, angles[1]);
     func_800EEBF0(offset, angles, distance);
-    func_800EE780(cam_pos, target, offset);
+    ml_vec3f_sum(cam_pos, target, offset);
     if (func_80111CC8(camera, cam_pos) && func_801138A0(camera) && func_801138F4(camera))
         func_80110F44(camera);
     func_80800008_ncbadie(camera, target);

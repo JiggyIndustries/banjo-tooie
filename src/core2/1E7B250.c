@@ -3,17 +3,17 @@
 #include "core2/1E7B250.h"
 
 extern s32 func_80091E80(PlayerState *, s32);
-extern void func_8009C128(PlayerState *, f32 *);
-extern f32 func_80096364(PlayerState *);
+extern void player_getCoords(PlayerState *, f32 *);
+extern f32 player_getGroundHeight(PlayerState *);
 extern s32 func_80096628(PlayerState *);
 extern void func_80096604(PlayerState *, f32 (*)[3]);
 extern void func_800965E0();
 extern s32 func_800F36D4(s32 *, s32 *);
-extern void func_800EE84C(f32 *, s32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern f32 func_800EEAA4(f32 *, f32 *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern f32 func_800EEF94(f32 *);
+extern void ml_vec3i_to_vec3f(f32 *, s32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 func_800962D4(PlayerState *);
 extern Unk80132ED0 *func_800965D4(PlayerState *);
 extern Actor *func_80106790(Unk80132ED0 *);
@@ -42,7 +42,7 @@ typedef struct {
     u8 pad_0[0x108];
     StateA2060 *tint;
 } ActorA2060;
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern s32 func_800965C8(ActorA2060 *);
 
 s32 func_800A1960()
@@ -76,8 +76,8 @@ void func_800A1968(PlayerState *player, f32 *color)
     color[0] = color[1] = color[2] = 255.0f;
     if (!func_80091E80(player, 4))
         return;
-    func_8009C128(player, player_pos);
-    if (player_pos[1] - func_80096364(player) > 1000.0f)
+    player_getCoords(player, player_pos);
+    if (player_pos[1] - player_getGroundHeight(player) > 1000.0f)
         return;
     floor_flags = func_80096628(player);
     if (floor_flags & 0x200000)
@@ -91,32 +91,32 @@ void func_800A1968(PlayerState *player, f32 *color)
         }
     }
     if (func_800F36D4(vertex_rgb[0], vertex_rgb[1]) && func_800F36D4(vertex_rgb[0], vertex_rgb[2])) {
-        func_800EE84C(color, vertex_rgb[0]);
+        ml_vec3i_to_vec3f(color, vertex_rgb[0]);
     } else {
         player_pos[1] = 0.0f;
-        func_800EFB24(to_v0, player_pos, tri_verts[0]);
+        ml_getdiff_vec3f(to_v0, player_pos, tri_verts[0]);
         to_v0[1] = 0.0f;
-        func_800EFB24(edge01, tri_verts[0], tri_verts[1]);
+        ml_getdiff_vec3f(edge01, tri_verts[0], tri_verts[1]);
         edge01[1] = 0.0f;
-        func_800EFB24(edge_perp, tri_verts[2], tri_verts[1]);
+        ml_getdiff_vec3f(edge_perp, tri_verts[2], tri_verts[1]);
         edge_perp[1] = 0.0f;
         swap = edge_perp[0];
         edge_perp[0] = -edge_perp[2];
         edge_perp[2] = swap;
-        denom = func_800EEAA4(to_v0, edge_perp);
+        denom = ml_vec3f_dot_product(to_v0, edge_perp);
         if (denom == 0.0f)
             denom = 0.1f;
-        dist = -func_800EEAA4(edge01, edge_perp) / denom;
-        func_800EFA4C(hit_pos, tri_verts[0][0] + to_v0[0] * dist, 0,
+        dist = -ml_vec3f_dot_product(edge01, edge_perp) / denom;
+        ml_vec3f_assign_value(hit_pos, tri_verts[0][0] + to_v0[0] * dist, 0,
                       tri_verts[0][2] + to_v0[2] * dist);
-        func_800EFB24(tmp_vec, hit_pos, tri_verts[1]);
-        blend = func_800EEF94(tmp_vec) / (func_800EEF94(edge_perp) + 0.01f);
+        ml_getdiff_vec3f(tmp_vec, hit_pos, tri_verts[1]);
+        blend = ml_vec3f_magnitude(tmp_vec) / (ml_vec3f_magnitude(edge_perp) + 0.01f);
         for (i = 0; i < 3; i++) {
             color[i] =
                 vertex_rgb[1][i] + (vertex_rgb[2][i] - vertex_rgb[1][i]) * blend;
         }
-        func_800EFB24(tmp_vec, hit_pos, tri_verts[0]);
-        blend = 1.0f - func_800EEF94(to_v0) / (func_800EEF94(tmp_vec) + 0.01f);
+        ml_getdiff_vec3f(tmp_vec, hit_pos, tri_verts[0]);
+        blend = 1.0f - ml_vec3f_magnitude(to_v0) / (ml_vec3f_magnitude(tmp_vec) + 0.01f);
         for (i = 0; i < 3; i++) {
             color[i] =
                 color[i] + (vertex_rgb[0][i] - color[i]) * blend;
@@ -170,7 +170,7 @@ void func_800A1F0C(u8 *player, s32 unk_0)
 {
     u8 *state;
     state = *(u8 **) ((s8 *) player + 0x108);
-    func_800EFA88(unk_0, (s32) (*(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x108) + 4) + 0.5f),
+    ml_vec3i_assign_value(unk_0, (s32) (*(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x108) + 4) + 0.5f),
                   (s32) (*(f32 *) ((s8 *) state + 8) + 0.5f),
                   (s32) (*(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x108) + 0xC) + 0.5f));
 }
@@ -181,7 +181,7 @@ void func_800A1F78(Obj1F78 *player)
     s32 i;
     s32 map;
 
-    map = func_800EA05C();
+    map = map_getCurrent();
     player->sub->r = 255.0f;
     player->sub->g = 255.0f;
     player->sub->b = 255.0f;
@@ -226,16 +226,16 @@ void func_800A2060(ActorA2060 *actor)
     f32 target_color[3];
     switch (actor->tint->mode) {
         case 0:
-            func_800EFA4C(target_color, 255.0f, 255.0f, 255.0f);
+            ml_vec3f_assign_value(target_color, 255.0f, 255.0f, 255.0f);
             break;
         case 3:
-            func_800EE7F8(target_color, actor->tint->color);
+            ml_vec3f_copy(target_color, actor->tint->color);
             break;
         default:
             if (func_800965C8(actor))
                 func_800A1968(actor, target_color);
             else
-                func_800EE7F8(target_color, actor->tint->color);
+                ml_vec3f_copy(target_color, actor->tint->color);
     }
     for (i = 0; i < 3; i++) {
         if (actor->tint->color[i] < target_color[i]) {

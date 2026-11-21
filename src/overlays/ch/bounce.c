@@ -49,10 +49,10 @@ typedef struct {
     u16 flags;
 } BB;
 extern f32 D_808014A8_chbounce;
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800EF934(f32 *, f32 *, f32);
-extern void func_800EEB9C(f32 *, f32, f32);
-extern void func_800EE7F8(void *, void *);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern void ml_vec3f_copy(void *, void *);
 extern u8 *func_80108474(s32, s32, s32);
 extern u8 *func_80106790(s32);
 extern void func_80100074();
@@ -67,13 +67,13 @@ typedef struct {
     u8 pad_04[0x20];
 } BounceEntry_chbounce_entrypoint_5;
 extern BounceEntry_chbounce_entrypoint_5 D_80801000_chbounce[];
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 typedef struct {
     s16 type;
     u8 pad_02[34];
 } BounceRecord32;
 extern BounceRecord32 D_80800FE2_chbounce[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern f32 func_800EC708(Unk80132ED0 *);
 extern s32 func_800BF0E0(f32 *, f32 *, f32, f32 *, s32, u32);
 extern s32 func_800C6B78(f32 *, f32 *, f32, f32 *, s32, u32);
@@ -113,18 +113,18 @@ typedef struct BounceLocal {
 } BounceLocal;
 extern BounceEntry_chbounce_entrypoint_8 D_80800FE0_chbounce[];
 extern u8 D_808014AC_chbounce[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_80104580(void);
-extern void func_800EFA20(void *, void *, f32);
-extern void func_800EF04C(void *, void *);
-extern void func_800EF334(void *, f32);
-extern f32 func_800EEAA4(void *, void *);
-extern void func_800EFB24(void *, void *, void *);
-extern void func_800EFA4C(void *, f32, f32, f32);
-extern f32 func_800EEF94(void *);
-extern void func_800EF368(void *, f32);
+extern void ml_getScaledVec3f(void *, void *, f32);
+extern void ml_vec3f_add(void *, void *);
+extern void ml_vec3f_apply_scale(void *, f32);
+extern f32 ml_vec3f_dot_product(void *, void *);
+extern void ml_getdiff_vec3f(void *, void *, void *);
+extern void ml_vec3f_assign_value(void *, f32, f32, f32);
+extern f32 ml_vec3f_magnitude(void *);
+extern void ml_vec3f_set_length(void *, f32);
 extern void func_8010D930(s32, s32, void *, void *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800C4B64(f32);
 extern void func_800C4B70();
 extern void func_800C4B7C(s32);
@@ -132,8 +132,8 @@ extern void func_8010A63C(void *);
 extern u8 *func_80105494(void *);
 extern f32 mlAbsF(f32);
 extern f32 func_800BECCC(void);
-extern s32 func_8010108C(void *, s32, s32);
-extern void func_800FFAB0(void *);
+extern s32 event_sendToActor(void *, s32, s32);
+extern void actor_mark_delete(void *);
 void chbounce_entrypoint_6();
 
 void func_80800F74_chbounce(u8 *param_0);
@@ -164,7 +164,7 @@ s32 chbounce_entrypoint_4(Actor *this)
 {
     f32 vec[3];
 
-    func_800EE84C(vec);
+    ml_vec3i_to_vec3f(vec);
     chbounce_entrypoint_6(this, vec);
 }
 
@@ -174,10 +174,10 @@ int func_80800078_chbounce()
     f32 roll;
     s32 ability_10;
     s32 ability_12;
-    roll = func_800DC0C0();
+    roll = rand_f();
     ability_10 = _gclevel_entrypoint_3(0x10);
     ability_12 = _gclevel_entrypoint_3(0x12);
-    if (func_800D3E40(9))
+    if (cheat_isActive(9))
         return 0x229;
     if (func_800EA068(0x8000))
         return 0x229;
@@ -244,7 +244,7 @@ u8 *func_80800190_chbounce(s32 type_idx, s32 pos, s32 *parent)
             }
             if (actor != 0) {
                 func_80100074(actor, 2, 0x34);
-                bounce = (BB *) func_80100094(actor, 2);
+                bounce = (BB *) actor_getAdditionalMem(actor, 2);
                 ((AX *) actor)->f8 = 1;
                 bounce->index = type_idx;
                 bounce->state = 1;
@@ -252,26 +252,26 @@ u8 *func_80800190_chbounce(s32 type_idx, s32 pos, s32 *parent)
                 bounce->sfx_id = entry->sfx_id;
                 bounce->unk_2C = entry->unk_8;
                 bounce->unk_2A = entry->unk_C;
-                func_800EE7F8(bounce, actor + 4);
-                func_800EE7F8(actor + 4, bounce);
+                ml_vec3f_copy(bounce, actor + 4);
+                ml_vec3f_copy(actor + 4, bounce);
                 if (((f32 *) &D_80127188)[1] != 1.0f) {
                     vel = bounce->velocity;
-                    func_800EFA4C(vel,
+                    ml_vec3f_assign_value(vel,
                                   ((f32 *) &D_80127188)[1] * (f32) *(s16 *) ((u8 *) entry + 0xE),
-                                  func_800DC178(0.0f, (f32) entry->y_range) + (f32) entry->y_base,
+                                  rand_fBounded(0.0f, (f32) entry->y_range) + (f32) entry->y_base,
                                   ((f32 *) &D_80127188)[1] * (f32) *(s16 *) ((u8 *) entry + 0x16));
                     ((f32 *) &D_80127188)[1] = 1.0f;
                 } else {
                     vel = bounce->velocity;
-                    rand_x = func_800DC178(0.0f, (f32) entry->x_range);
-                    value = func_800DC178(0.0f, (f32) entry->y_range);
-                    func_800EFA4C(vel, (f32) rand_x + entry->x_base, (f32) value + entry->y_base,
-                                  func_800DC178(0.0f, (f32) entry->z_range) + (f32) entry->z_base);
+                    rand_x = rand_fBounded(0.0f, (f32) entry->x_range);
+                    value = rand_fBounded(0.0f, (f32) entry->y_range);
+                    ml_vec3f_assign_value(vel, (f32) rand_x + entry->x_base, (f32) value + entry->y_base,
+                                  rand_fBounded(0.0f, (f32) entry->z_range) + (f32) entry->z_base);
                 }
                 if (entry->flags & 0x400) {
-                    x_val = func_800DC178(0.0f, (f32) entry->x_range) + (f32) entry->x_base;
-                    func_800EEB9C(vel, ((f32 *) &D_80127188)[2], x_val);
-                    bounce->velocity[1] = func_800DC178(0.0f, (f32) entry->y_range) + (f32) entry->y_base;
+                    x_val = rand_fBounded(0.0f, (f32) entry->x_range) + (f32) entry->x_base;
+                    ml_vec3f_getVecFromYaw(vel, ((f32 *) &D_80127188)[2], x_val);
+                    bounce->velocity[1] = rand_fBounded(0.0f, (f32) entry->y_range) + (f32) entry->y_base;
                 } else {
                     spin = D_808014A8_chbounce;
                     spin = spin * -1.0f;
@@ -280,7 +280,7 @@ u8 *func_80800190_chbounce(s32 type_idx, s32 pos, s32 *parent)
                     if (entry->flags & 0x20) {
                         value = entry->angle;
                     } else {
-                        value = func_800DC178(0.0f, 360.0f);
+                        value = rand_fBounded(0.0f, 360.0f);
                     }
                     bounce->yaw = value;
                     *(f32 *) (actor + 0x48) = value;
@@ -322,7 +322,7 @@ s32 chbounce_entrypoint_7(s32 type_idx, s32 pos, s32 actor_id)
 
     D_80800FE2_chbounce[type_idx].type = actor_id;
     actor = func_80800190_chbounce(type_idx, pos, 0);
-    bounce = (u8 *) func_80100094(actor, 2);
+    bounce = (u8 *) actor_getAdditionalMem(actor, 2);
     switch (actor_id) {
         case 0x1C9:
         case 0x1CA:
@@ -363,15 +363,15 @@ s32 func_808007B8_chbounce(Actor *actor, f32 *prev_pos, f32 *pos, f32 *normal, s
     s32 saved_state;
     s32 zone;
 
-    if (*(u16 *) ((u8 *) func_80100094(actor, 2) + 0x32) & 0x80) {
+    if (*(u16 *) ((u8 *) actor_getAdditionalMem(actor, 2) + 0x32) & 0x80) {
         actor_bits = *(u32 *) ((u8 *) actor + 0x70);
         unk_0 = actor_bits >> 25;
         if (unk_0 != 0) {
             zone = func_800CC338(pos, unk_0 - 1, ((actor_bits << 22) >> 26) - 1);
             if (zone == -1) {
-                func_800EFB24(normal, pos, prev_pos);
-                func_800EF2A0(normal);
-                func_800EE7F8(pos, prev_pos);
+                ml_getdiff_vec3f(normal, pos, prev_pos);
+                ml_vec3f_normalizeMagnitude(normal);
+                ml_vec3f_copy(pos, prev_pos);
                 return 1;
             }
             ((F72 *) actor)->f = zone + 1;
@@ -385,7 +385,7 @@ s32 func_808007B8_chbounce(Actor *actor, f32 *prev_pos, f32 *pos, f32 *normal, s
         if (!hit) {
             hit = func_800BEF00(prev_pos, pos, normal, actor->unk14);
             if (hit) {
-                func_800EF04C(pos, normal);
+                ml_vec3f_add(pos, normal);
             }
         }
     } else {
@@ -396,7 +396,7 @@ s32 func_808007B8_chbounce(Actor *actor, f32 *prev_pos, f32 *pos, f32 *normal, s
         if (!hit) {
             hit = func_800C6A7C(prev_pos, pos, normal, actor->unk14);
             if (hit) {
-                func_800EF04C(pos, normal);
+                ml_vec3f_add(pos, normal);
             }
         }
     }
@@ -420,17 +420,17 @@ void chbounce_entrypoint_8(u8 *actor)
     u8 *extra;
 
     func_80104580();
-    tick = func_800D8FF8();
-    bounce = func_80100094(actor, 2);
+    tick = time_getDelta();
+    bounce = actor_getAdditionalMem(actor, 2);
     entry = &D_80800FE0_chbounce[bounce->index];
 
     switch (bounce->state) {
         case 1:
             bounce->age = bounce->age + tick;
-            func_800EE7F8(prev, bounce);
+            ml_vec3f_copy(prev, bounce);
             vel = bounce->velocity;
-            func_800EFA20(step, vel, tick);
-            func_800EF04C(bounce, step);
+            ml_getScaledVec3f(step, vel, tick);
+            ml_vec3f_add(bounce, step);
             if (1.2f < bounce->age) {
                 bounce->flag80 = 1;
             }
@@ -438,26 +438,26 @@ void chbounce_entrypoint_8(u8 *actor)
                 (func_808007B8_chbounce(actor, prev, bounce, normal, entry->flags & 8) ||
                  ((entry->flags & 0x200) && (bounce->velocity[1] < -((entry->y_range / 2) + entry->y_base))))) {
                 if (entry->flags & 0x204) {
-                    func_800EFA4C(normal, 0.0f, 1.0f, 0.0f);
+                    ml_vec3f_assign_value(normal, 0.0f, 1.0f, 0.0f);
                 }
-                func_800EF334(vel, -1.0f);
-                speed = func_800EEAA4(vel, normal);
-                func_800EF334(normal, speed + speed);
-                func_800EFB24(vel, normal, vel);
+                ml_vec3f_apply_scale(vel, -1.0f);
+                speed = ml_vec3f_dot_product(vel, normal);
+                ml_vec3f_apply_scale(normal, speed + speed);
+                ml_getdiff_vec3f(vel, normal, vel);
                 bounce->bounce_count += 1;
                 if (bounce->sfx_id != 0) {
-                    vol = (bounce->flags & 0x2000) ? func_800F10B4((f32) bounce->bounce_count, 1.0f, 4.0f, 1, 0.65f)
+                    vol = (bounce->flags & 0x2000) ? ml_map_f((f32) bounce->bounce_count, 1.0f, 4.0f, 1, 0.65f)
                                             : 1.0f;
                     func_800C4B64(bounce->unk_2C * vol);
                     func_800C4B70((s32) ((f32) bounce->unk_2A * vol));
                     func_800C4B7C(bounce->sfx_id);
                     func_8010D930(3, *(s32 *) (actor + 0x70) & 1, bounce, D_808014AC_chbounce);
                 }
-                func_800EF334(vel, entry->damping);
-                speed = func_800EEF94(vel);
+                ml_vec3f_apply_scale(vel, entry->damping);
+                speed = ml_vec3f_magnitude(vel);
                 if (800.0f < speed) {
                     speed = 800.0f;
-                    func_800EF368(vel, speed);
+                    ml_vec3f_set_length(vel, speed);
                 }
                 if ((speed < 200.0f && normal[1] > 0.75f) || speed < 10.0f) {
                     bounce->state = 2;
@@ -481,7 +481,7 @@ void chbounce_entrypoint_8(u8 *actor)
                     bounce->velocity[1] -= 1500.0f * tick;
                 }
             }
-            func_800EE7F8(actor + 4, bounce);
+            ml_vec3f_copy(actor + 4, bounce);
             break;
 
         case 2:
@@ -500,22 +500,22 @@ void chbounce_entrypoint_8(u8 *actor)
             }
     }
     if (*(f32 *) (actor + 8) < func_800BECCC() - 1000.0f) {
-        if (func_8010108C(actor, 0x4D, 0) > 0) {
+        if (event_sendToActor(actor, 0x4D, 0) > 0) {
             func_80800F74_chbounce(actor);
         } else {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
         }
     }
 }
 
 int chbounce_entrypoint_9(s32 actor)
 {
-    return (u8 *) func_80100094(actor, 2) + 0xC;
+    return (u8 *) actor_getAdditionalMem(actor, 2) + 0xC;
 }
 
 s32 chbounce_entrypoint_10(s32 actor)
 {
-    return ((u32) *(u32 *) ((s8 *) func_80100094(actor, 2) + 0x24) >> 0x1F) == 0;
+    return ((u32) *(u32 *) ((s8 *) actor_getAdditionalMem(actor, 2) + 0x24) >> 0x1F) == 0;
 }
 
 void func_80800F74_chbounce(u8 *actor)

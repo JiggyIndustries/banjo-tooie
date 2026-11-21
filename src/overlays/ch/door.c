@@ -8,7 +8,7 @@ typedef struct {
     s16 unk_30;
     s16 unk_32;
 } DoorLoopSound;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void func_800C4B64(f32);
 extern u8 D_808015B0_chdoor[];
 extern void func_800C4B7C(s32);
@@ -54,15 +54,15 @@ typedef struct {
     s16 flag_id;
 } DoorFlagState;
 extern f32 mlAbsF(f32);
-extern void func_800F5A00(s32, f32 *);
-extern f32 func_800137AC(f32);
+extern void character_getCoords(s32, f32 *);
+extern f32 ml_cosf(f32);
 extern f32 func_800137C4(void);
 extern f32 func_800F5F24(s32);
-extern void func_800EEB9C(f32 *, f32, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern s32 func_800F0AA4(f32 *, f32 *, f32 *, f32 *);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern void func_800EE88C();
+extern void ml_vec3s_to_vec3f();
 extern f32 func_800F1DCC(f32, f32);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 extern void _sudeflect_entrypoint_3(f32 *, f32 *, f32 *, f32 *, s32);
@@ -89,7 +89,7 @@ extern void func_80018820(s32, f32, f32);
 extern void func_800FC660(s32);
 extern void func_8010A624(Actor *);
 extern void func_8010A63C(Actor *);
-extern void func_800FFAB0(Actor *);
+extern void actor_mark_delete(Actor *);
 s32 func_808013C0_chdoor();
 void func_8080032C_chdoor(Actor *param_0, f32 param_1);
 void func_80800754_chdoor();
@@ -117,12 +117,12 @@ void func_80800028_chdoor(Actor *actor)
     f32 close_prev;
     s32 close_done;
 
-    door = func_80100094(actor, 0);
+    door = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 1:
             // closed: start opening once the flag or cutscene triggers
             if (*(s32 *) door & 4) {
-                if (func_800DA298(*(s16 *) (door + 4))) {
+                if (flag_getValue(*(s16 *) (door + 4))) {
                     func_80800754_chdoor(actor);
                 }
             } else {
@@ -133,14 +133,14 @@ void func_80800028_chdoor(Actor *actor)
             }
             break;
         case 2:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80800B14_chdoor(actor, 3);
             }
             break;
         case 3:
             // opening: message 0x9D when done
             open_prev = actor->unk58;
-            open_done = func_800D9078(&actor->unk58);
+            open_done = timer_reachedZero(&actor->unk58);
             func_8080032C_chdoor(actor,
                                  func_800F12D4(actor->unk58, 0.0f,
                                                *(s16 *) (door + 0xA) * 0.00390625f, 1.0f, 0.0f));
@@ -149,14 +149,14 @@ void func_80800028_chdoor(Actor *actor)
             }
             if (open_done) {
                 func_80800B14_chdoor(actor, 4);
-                func_8010108C(actor, 0x9D, 0);
+                event_sendToActor(actor, 0x9D, 0);
             }
             break;
         case 4:
             // open: start closing on flag, cutscene or flag bit 0x400
             if (*(s32 *) door & 2) {
                 if (*(s32 *) door & 4) {
-                    if (!func_800DA298(*(s16 *) (door + 4))) {
+                    if (!flag_getValue(*(s16 *) (door + 4))) {
                         func_808008A0_chdoor(actor);
                     }
                 } else {
@@ -171,14 +171,14 @@ void func_80800028_chdoor(Actor *actor)
             }
             break;
         case 5:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80800B14_chdoor(actor, 6);
             }
             break;
         case 6:
             // closing: message 0x9E when done
             close_prev = actor->unk58;
-            close_done = func_800D9078(&actor->unk58);
+            close_done = timer_reachedZero(&actor->unk58);
             func_8080032C_chdoor(actor,
                                  func_800F12D4(actor->unk58, 0.0f,
                                                *(s16 *) (door + 0xA) * 0.00390625f, 0.0f, 1.0f));
@@ -187,7 +187,7 @@ void func_80800028_chdoor(Actor *actor)
             }
             if (close_done) {
                 func_80800B14_chdoor(actor, 1);
-                func_8010108C(actor, 0x9E, 0);
+                event_sendToActor(actor, 0x9E, 0);
             }
     }
 }
@@ -205,7 +205,7 @@ void func_8080032C_chdoor(Actor *actor, f32 open_amount)
     f32 deflect_a[3];
     f32 deflect_b[3];
 
-    door = func_80100094(actor, 0);
+    door = actor_getAdditionalMem(actor, 0);
     switch (*(u32 *) (door + 8) >> 26) {
         case 1:
             actor->rotation[1] =
@@ -213,8 +213,8 @@ void func_8080032C_chdoor(Actor *actor, f32 open_amount)
                 func_800F1DCC(*(s16 *) (door + 0x10), *(s16 *) (door + 0x12)) * open_amount;
             break;
         case 2:
-            func_800EE88C(closed_pos, (s16 *) (door + 0x10));
-            func_800EE88C(open_pos, (s16 *) (door + 0x16));
+            ml_vec3s_to_vec3f(closed_pos, (s16 *) (door + 0x10));
+            ml_vec3s_to_vec3f(open_pos, (s16 *) (door + 0x16));
             func_800EFE50(actor->position, closed_pos, open_pos, open_amount);
             break;
         case 3:
@@ -223,8 +223,8 @@ void func_8080032C_chdoor(Actor *actor, f32 open_amount)
                 func_800F1DCC(*(s16 *) (door + 0x10), *(s16 *) (door + 0x12)) * open_amount;
             break;
         case 4:
-            func_800EE88C(roll_closed_pos, (s16 *) (door + 0x10));
-            func_800EE88C(roll_open_pos, (s16 *) (door + 0x16));
+            ml_vec3s_to_vec3f(roll_closed_pos, (s16 *) (door + 0x10));
+            ml_vec3s_to_vec3f(roll_open_pos, (s16 *) (door + 0x16));
             func_800EFE50(actor->position, roll_closed_pos, roll_open_pos, open_amount);
             actor->rotation[2] = *(s16 *) (door + 0x1C) * 0.00390625f * open_amount;
             break;
@@ -245,7 +245,7 @@ void func_8080050C_chdoor(Actor *actor)
     DoorLoopSound *sound;
 
     moving = 0;
-    sound = func_80100094(actor, 0);
+    sound = actor_getAdditionalMem(actor, 0);
     if (actor->unk70_10 == 3 || actor->unk70_10 == 6)
         moving = 1;
     if (sound->unk_2E && (moving || (!moving && actor->unk5F))) {
@@ -262,7 +262,7 @@ void func_808005E4_chdoor(Actor *actor, s32 opening)
 {
     s16 *door;
 
-    door = func_80100094(actor, 0);
+    door = actor_getAdditionalMem(actor, 0);
     if (door[28] != 0 &&
         ((opening != 0 && door[26] != 0) || (opening == 0 && door[27] != 0))) {
         func_800C4B7C(door[28]);
@@ -277,7 +277,7 @@ void func_8080069C_chdoor(Actor *actor, s32 opening)
 {
     s16 *door;
 
-    door = func_80100094(actor, 0);
+    door = actor_getAdditionalMem(actor, 0);
     if (door[33] != 0 &&
         ((opening != 0 && door[31] != 0) || (opening == 0 && door[32] != 0))) {
         func_800C4B7C(door[33]);
@@ -292,15 +292,15 @@ void func_80800754_chdoor(actor) Actor *actor;
 {
     u8 *door;
     s32 state;
-    door = func_80100094(actor, 0);
+    door = actor_getAdditionalMem(actor, 0);
     if (*(s16 *) (door + 12))
         state = 2;
     else
         state = 3;
-    if (func_800DA298(0x9CC, state)) {
+    if (flag_getValue(0x9CC, state)) {
         if ((*(u32 *) door & 0x4000) &&
             (!(*(u32 *) door & 0x80) ||
-             !func_800DA298(*(u16 *) (door + 0x22) & 0x7FFF, state)))
+             !flag_getValue(*(u16 *) (door + 0x22) & 0x7FFF, state)))
             state = 7;
         func_80800B14_chdoor(actor, state);
         switch (*(u32 *) (door + 8) >> 26) {
@@ -308,13 +308,13 @@ void func_80800754_chdoor(actor) Actor *actor;
                 actor->rotation[1] = *(s16 *) (door + 0x12);
                 break;
             case 2:
-                func_800EE88C(actor->position, (s16 *) (door + 0x10));
+                ml_vec3s_to_vec3f(actor->position, (s16 *) (door + 0x10));
                 break;
             case 3:
                 actor->rotation[0] = *(s16 *) (door + 0x12);
                 break;
             case 4:
-                func_800EE88C(actor->position, (s16 *) (door + 0x10));
+                ml_vec3s_to_vec3f(actor->position, (s16 *) (door + 0x10));
                 actor->rotation[2] = 0.0f;
                 break;
             case 5:
@@ -328,11 +328,11 @@ void func_80800754_chdoor(actor) Actor *actor;
 // Starts closing (state 5 or 6, 8 when locked) and snaps the door to its open pose.
 void func_808008A0_chdoor(actor) Actor *actor;
 {
-    u8 *door = func_80100094(actor, 0);
+    u8 *door = actor_getAdditionalMem(actor, 0);
     s32 state = *(s16 *) (door + 14) ? 5 : 6;
 
     if ((*(u32 *) door & 0x4000) &&
-        (!(*(u32 *) door & 0x80) || !func_800DA298(*(u16 *) (door + 0x2A) & 0x7FFF))) {
+        (!(*(u32 *) door & 0x80) || !flag_getValue(*(u16 *) (door + 0x2A) & 0x7FFF))) {
         state = 8;
     }
     func_80800B14_chdoor(actor, state);
@@ -341,13 +341,13 @@ void func_808008A0_chdoor(actor) Actor *actor;
             actor->rotation[1] = *(s16 *) (door + 0x10);
             break;
         case 2:
-            func_800EE88C(actor->position, door + 0x16);
+            ml_vec3s_to_vec3f(actor->position, door + 0x16);
             break;
         case 3:
             actor->rotation[0] = *(s16 *) (door + 0x10);
             break;
         case 4:
-            func_800EE88C(actor->position, door + 0x16);
+            ml_vec3s_to_vec3f(actor->position, door + 0x16);
             actor->rotation[2] = *(s16 *) (door + 0x1C) * 0.00390625f;
             break;
         case 5:
@@ -362,7 +362,7 @@ void func_808009F4_chdoor(actor) Actor *actor;
     u8 *door;
     f32 remaining;
     s16 saved_delay;
-    door = func_80100094(actor, 0);
+    door = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 1:
         case 2:
@@ -405,7 +405,7 @@ s32 new_state;
     s32 flag_4;
     s32 flag_8;
 
-    door = func_80100094(actor, 0);
+    door = actor_getAdditionalMem(actor, 0);
     old_state = actor->unk70_10;
     flag_4 = (door->flags & 4) ? 1 : 0;
     flag_8 = (door->flags & 8) ? 1 : 0;
@@ -464,7 +464,7 @@ s32 new_state;
                 actor->unk64_16 = 0;
             }
             if (door->flags & 1) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
             break;
         case 5:
@@ -504,7 +504,7 @@ void func_80800FC0_chdoor(Actor *actor, s32 index)
 {
     DoorState *door;
 
-    door = func_80100094(actor, 0);
+    door = actor_getAdditionalMem(actor, 0);
     if (door->ents[index].active) {
         if ((door->flags & 0x80) && door->ents[index].flag_id) {
             if (!func_800DA9E4(door->ents[index].flag_id, 1)) {
@@ -525,7 +525,7 @@ s32 chdoor_entrypoint_1(Actor *actor, s32 msg, s32 arg)
     s32 open_id;
     s32 close_id;
 
-    door = func_80100094(actor, 0);
+    door = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 7:
             if (arg != 0 && door->move_time * 0.00390625f == 0.0f) {
@@ -593,13 +593,13 @@ void func_80801330_chdoor(Actor *actor, s32 set)
 {
     DoorFlagState *door;
     s32 value;
-    door = func_80100094(actor, 0);
+    door = actor_getAdditionalMem(actor, 0);
     if (door->flag_id != -1 && !(door->flags & 0x20)) {
         value = set ? 1 : 0;
         if (door->flags & 0x10)
-            func_800DA3B8(door->flag_id, value ? 0 : 1);
+            flag_setValue(door->flag_id, value ? 0 : 1);
         else
-            func_800DA3B8(door->flag_id, value);
+            flag_setValue(door->flag_id, value);
     }
 }
 
@@ -616,22 +616,22 @@ s32 player;
     f32 unk_0[3];
     f32 dx;
     f32 dz;
-    door = func_80100094(actor, 0);
-    func_800F5A00(player, player_pos);
+    door = actor_getAdditionalMem(actor, 0);
+    character_getCoords(player, player_pos);
     if (*(u32 *) (door + 8) >> 26 == 2)
         door_y = *(s16 *) (door + 0x12);
     else
         door_y = actor->position[1];
     if (mlAbsF(player_pos[1] - door_y) > 100.0f)
         return 0;
-    dx = func_800137AC(actor->rotation[1]) * 100.0f;
+    dx = ml_cosf(actor->rotation[1]) * 100.0f;
     dz = func_800137C4() * 100.0f;
     segment_a[0] = actor->position[0] - dx;
     segment_a[2] = actor->position[2] - dz;
     segment_b[0] = actor->position[0] + dx;
     segment_b[2] = actor->position[2] + dz;
-    func_800EEB9C(unk_0, func_800F5F24(player), 200.0f);
-    func_800EF04C(unk_0, player_pos);
+    ml_vec3f_getVecFromYaw(unk_0, func_800F5F24(player), 200.0f);
+    ml_vec3f_add(unk_0, player_pos);
     if (!func_800F0AA4(segment_a, segment_b, player_pos, unk_0))
         return 0;
     func_808009F4_chdoor(actor);

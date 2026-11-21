@@ -33,15 +33,15 @@ void bskaz_entrypoint_2(PlayerState *self)
 // Next state for a jump: 0x186, 0x161, 0xC6 (Z held) or 0xBD.
 BanjoStateId bskaz_entrypoint_3(PlayerState *self)
 {
-    if (func_8008E430() != 0) {
+    if (player_wearingSpringyStep() != 0) {
         return BS_STATE_186;
     }
 
-    if (func_8008D3B0(self) != 0) {
+    if (player_canFly(self) != 0) {
         return BS_STATE_161;
     }
 
-    if ((bakey_held(self, BUTTON_Z) != 0) && (func_800C6E38(0x24) != 0)) {
+    if ((bakey_held(self, BUTTON_Z) != 0) && (ability_getValue(0x24) != 0)) {
         return BS_STATE_C6;
     }
 
@@ -51,7 +51,7 @@ BanjoStateId bskaz_entrypoint_3(PlayerState *self)
 // Air state: 0x18B or 0xC2.
 BanjoStateId bskaz_entrypoint_4(PlayerState *self)
 {
-    if (func_8009EA2C() != 0) {
+    if (bs_getDragonKazooieState() != 0) {
         return BS_STATE_18B;
     }
 

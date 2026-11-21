@@ -25,7 +25,7 @@ typedef struct {
 typedef struct {
     s16 box[7];
 } DbQueryZone1262_dbzone_entrypoint_3;
-extern void func_800EE940();
+extern void ml_vec3f_to_vec3s();
 
 typedef struct DbQueryZone1262_dbzone_entrypoint_4 {
     s16 box[7];
@@ -79,7 +79,7 @@ void dbzone_entrypoint_1(ZoneList *list, f32 *pos, f32 scale, f32 *origin)
 void dbzone_entrypoint_2(ZoneEnt *zones, f32 *pos, s32 index)
 {
     s32 point[3];
-    func_800EE940(point, pos);
+    ml_vec3f_to_vec3s(point, pos);
     func_8080010C_dbzone(zones[index].box, point);
 }
 
@@ -95,7 +95,7 @@ s32 dbzone_entrypoint_3(u8 *list, f32 *pos)
         (DbQueryZone1262_dbzone_entrypoint_3 *) (list + 2 +
                                                  list[0] *
                                                      sizeof(DbQueryZone1262_dbzone_entrypoint_3));
-    func_800EE940(point, pos);
+    ml_vec3f_to_vec3s(point, pos);
     first = (DbQueryZone1262_dbzone_entrypoint_3 *) (list + 2);
     for (zone = first; zone < end; zone++) {
         if (func_8080010C_dbzone(zone, point)) {
@@ -118,7 +118,7 @@ s32 dbzone_entrypoint_4(u8 *list, f32 *pos, u8 *out)
         (DbQueryZone1262_dbzone_entrypoint_4 *) (list + 2 +
                                                  list[0] *
                                                      sizeof(DbQueryZone1262_dbzone_entrypoint_4));
-    func_800EE940(point, pos);
+    ml_vec3f_to_vec3s(point, pos);
     first = (DbQueryZone1262_dbzone_entrypoint_4 *) (list + 2);
     for (zone = first; zone < end; zone++) {
         if (func_8080010C_dbzone(zone, point)) {

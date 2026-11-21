@@ -22,7 +22,7 @@ typedef struct LightFadeState {
 } LightFadeState;
 extern void func_800C8800(s32, f32 *);
 extern Actor *func_80108474(u32, f32 *, s32);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern s32 func_800C89A8(s32);
 extern void func_800C8900(s32, f32 *);
 extern void func_800C883C(s32, f32 *);
@@ -33,10 +33,10 @@ extern s32 func_800A946C(void);
 extern void func_800C8D4C(s32, f32 *);
 extern void func_800C8E84(s32, f32 *);
 extern s32 func_800CACEC(void *, void *, f32);
-extern s32 func_800D9078(f32 *);
+extern s32 timer_reachedZero(f32 *);
 extern s32 func_800E3E8C(void *, f32);
-extern void func_800F2E60(f32 *, f32 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern void ml_vec3i_copy_dupe(f32 *, f32 *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800F2F60(f32 *, f32 *, f32);
 extern s32 func_800F6438(s32);
 extern void func_800FFA88(s32);
@@ -79,10 +79,10 @@ void func_80800014_chlightfader(Actor *actor)
     void *viewport;
     f32 scale;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     resize = 0;
-    done = func_800D9078(&actor->unk58);
-    fade = func_800F10B4(actor->unk58, 0, state->duration, 1.0f, 0.1f);
+    done = timer_reachedZero(&actor->unk58);
+    fade = ml_map_f(actor->unk58, 0, state->duration, 1.0f, 0.1f);
     scale = 1.0f - fade;
     if (state->flags & 1) {
         for (j = 0; j < 2; j++) {
@@ -93,7 +93,7 @@ void func_80800014_chlightfader(Actor *actor)
     if (state->flags & 2) {
         func_800F2F60(state->color, state->color_start, 1.0f - fade);
     }
-    func_800F2E60(tint, state->color);
+    ml_vec3i_copy_dupe(tint, state->color);
     if (state->flags & 4) {
         if (func_8001210C(1)) {
             flicker = 1.0f;
@@ -157,7 +157,7 @@ void chlightfader_entrypoint_2(s32 light, f32 duration_arg, s32 flags)
     pos_ptr = pos;
     func_800C8800(light, pos_ptr);
     fader = func_80108474(0x33C, pos_ptr, 0);
-    state = func_80100094(fader, 0);
+    state = actor_getAdditionalMem(fader, 0);
     state->unk_C = func_800C89A8(light);
     offset = 0;
     color_ptr = state->samples[0].color;

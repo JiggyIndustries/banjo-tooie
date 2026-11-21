@@ -11,7 +11,7 @@ extern void func_800F6968(void);
 extern f32 func_800F2094(f32, f32);
 extern s32 D_808012B8_chbanjoctrl[];
 extern int func_8010CB0C(void *, s32, s32, s32);
-extern int func_800F6C5C(s32);
+extern int character_isStable(s32);
 extern int func_800F6478(s32);
 extern f32 func_8010CD28(Actor *);
 extern void func_800EFCD8(f32 *, f32, f32);
@@ -20,19 +20,19 @@ extern void _chhotwaterpoolbits_entrypoint_5(Actor *, f32);
 extern u8 D_808012C4_chbanjoctrl[];
 extern u8 D_808012E4_chbanjoctrl[];
 extern u8 D_808012D4_chbanjoctrl[];
-extern s32 func_800F54E4();
+extern s32 character_getActiveIndex();
 extern s32 func_800F6DA0(s32);
 extern s32 func_800F6E40(s32);
-extern s32 func_800F64A4(s32, s32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void func_800EFD24(f32 *);
+extern s32 character_includedInTransformMask(s32, s32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void ml_vec3f_clear(f32 *);
 extern void func_800F586C(s32, f32 *, f32 *);
-extern void func_800EF368(f32 *, f32);
-extern s32 func_800F5410(s32);
+extern void ml_vec3f_set_length(f32 *, f32);
+extern s32 character_getTransform(s32);
 extern void func_800F7E3C(s32, s32);
 extern f32 mlAbsF(f32);
 extern void func_800F7814(s32, f32 *);
-extern void func_8008FE68(f32 *);
+extern void activePlayer_getCoords(f32 *);
 extern u8 D_808012F4_chbanjoctrl[];
 extern s32 func_8001210C(s32);
 extern s32 func_800F7058(s32);
@@ -43,9 +43,9 @@ extern s32 func_800F6AA4(s32);
 extern s32 func_800F55D0(s32);
 extern s32 func_800F6438(s32);
 extern f32 func_800F1DF4(void *, void *);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern s32 func_800C696C(f32 *, f32, f32, s32, f32 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800FEC1C(f32);
 void func_80800098_chbanjoctrl();
 void func_80800544_chbanjoctrl();
@@ -67,7 +67,7 @@ void func_8080000C_chbanjoctrl(f32 actor[3])
     if ((unk_0 = actor[18]) == 3) {
         actor[1] = 0.0f;
         actor[3] = 0.0f;
-        if (func_800EA05C(actor, unk_0) == 0x12B) {
+        if (map_getCurrent(actor, unk_0) == 0x12B) {
             ((u8 *) actor)[0x65] &= ~0x10;
         } else {
             ((u8 *) actor)[0x65] = (((u8 *) actor)[0x65] & 0xFFFFu) | 0x10;
@@ -122,7 +122,7 @@ void func_8080025C_chbanjoctrl();
 void func_80800160_chbanjoctrl(Actor *actor)
 {
     if (func_80090128()) {
-        func_8008FE68((f32 *) actor->actorData);
+        activePlayer_getCoords((f32 *) actor->actorData);
         switch (actor->unk70_10) {
             case 1:
                 break;
@@ -220,12 +220,12 @@ void func_808003F8_chbanjoctrl(Actor *actor)
 
     if (((f32 *) actor->actorData)[1] <= actor->position[1] &&
         func_8010CB0C(&D_808012B8_chbanjoctrl, 0xC1C, -140, -250)) {
-        player = func_800F54E4();
-        if (func_800F6C5C(player) && func_800F6478(player)) {
+        player = character_getActiveIndex();
+        if (character_isStable(player) && func_800F6478(player)) {
             target_x = func_80800360_chbanjoctrl(func_8010CD28(actor));
             func_800EFCD8(target, target_x, 3100.0f);
             target[1] = 0.0f;
-            if (func_800F7D90(func_800F54E4(), 0x52, target, 1) == 2) {
+            if (func_800F7D90(character_getActiveIndex(), 0x52, target, 1) == 2) {
                 if (actor->unk64_20)
                     func_80800544_chbanjoctrl(actor);
                 else
@@ -237,7 +237,7 @@ void func_808003F8_chbanjoctrl(Actor *actor)
 
 s32 chbanjoctrl_entrypoint_1(s32 actor)
 {
-    if (func_800F7B9C(func_800F54E4(), 0x51) == 2) {
+    if (func_800F7B9C(character_getActiveIndex(), 0x51) == 2) {
         _chhotwaterpoolbits_entrypoint_5(actor, 1.0f);
         return 1;
     }
@@ -248,7 +248,7 @@ void func_80800544_chbanjoctrl(actor) s32 actor;
 {
     s32 state;
 
-    state = func_800F5410(func_800F54E4());
+    state = character_getTransform(character_getActiveIndex());
 
 switch (state) {
     case 11:
@@ -261,14 +261,14 @@ switch (state) {
         func_800C4AF0(actor + 4, &D_808012E4_chbanjoctrl);
 }
 
-func_800F7620(func_800F54E4(), 0x3F800000, 0x3F000000, 0x3ECCCCCD);
+func_800F7620(character_getActiveIndex(), 0x3F800000, 0x3F000000, 0x3ECCCCCD);
 }
 
 s32 chbanjoctrl_entrypoint_2(s32 actor)
 {
     s32 player;
 
-    player = func_800F54E4(actor);
+    player = character_getActiveIndex(actor);
 
 if (func_800F798C(player, 0xD, 3)) {
     func_80800544_chbanjoctrl(actor);
@@ -301,8 +301,8 @@ int func_808006A8_chbanjoctrl(Actor *actor)
 {
     s32 player;
 
-    player = func_800F54E4();
-    return !func_800F6DA0(player) && !func_800F6E40(player) && !func_800F64A4(player, 0x8000) &&
+    player = character_getActiveIndex();
+    return !func_800F6DA0(player) && !func_800F6E40(player) && !character_includedInTransformMask(player, 0x8000) &&
            (*(s32(**)(s32))((u8 *) actor + 0x50))(player);
 }
 
@@ -328,7 +328,7 @@ switch (state) {
         return;
 
     case 2:
-        func_800D9078(actor + 0x28);
+        timer_reachedZero(actor + 0x28);
         if (*(f32 *) (actor + 0x28) == 0.0f) {
             if (func_808006A8_chbanjoctrl(actor_copy)) {
                 // Matching: needed for the match.
@@ -371,7 +371,7 @@ if ((offset[1] <= 0.0f) &&
         return;
     }
     if (func_800F6720(player) != 0) {
-        func_800F7B9C(func_800F54E4(), 0x18);
+        func_800F7B9C(character_getActiveIndex(), 0x18);
     }
 }
 
@@ -379,7 +379,7 @@ if ((offset[1] <= 0.0f) &&
 
 void func_808008D8_chbanjoctrl(f32 *vec, f32 dx, f32 dz)
 {
-    func_800EFA4C(vec, vec[0] + dx, vec[1], vec[2] + dz);
+    ml_vec3f_assign_value(vec, vec[0] + dx, vec[1], vec[2] + dz);
 }
 
 // Clamps the player position (actorData) into the player bounds, inset by 1200.
@@ -391,8 +391,8 @@ void func_8080091C_chbanjoctrl(Actor *actor, s32 player)
     s32 moved;
     f32 delta[3];
     moved = 0;
-    func_800EFD24(push);
-    func_800F586C(func_800F54E4(), lower, upper);
+    ml_vec3f_clear(push);
+    func_800F586C(character_getActiveIndex(), lower, upper);
     lower[0] += 1200.0f;
     upper[0] -= 1200.0f;
     upper[1] -= 1200.0f;
@@ -419,12 +419,12 @@ if (((f32 *) actor->actorData)[2] < lower[2]) {
     ((f32 *) actor->actorData)[2] = upper[2];
     func_808008D8_chbanjoctrl(push, 0.0f, -1.0f);
 }
-if (func_800EEF24(push)) {
+if (ml_vec3f_is_not_zero(push)) {
     moved = 1;
 
 if (func_800F6720(player)) {
-    func_800EF368(push, 100.0f);
-    func_800EFB24(delta, actor->actorData, push);
+    ml_vec3f_set_length(push, 100.0f);
+    ml_getdiff_vec3f(delta, actor->actorData, push);
     func_800F7700(player, 10, delta);
 }
 
@@ -435,7 +435,7 @@ if (moved) func_800F8418(player, actor->actorData);
 s32 func_80800ADC_chbanjoctrl(s32 actor) {
     s32 player;
 
-    player = func_800F54E4(actor);
+    player = character_getActiveIndex(actor);
     func_80800824_chbanjoctrl(actor, player);
     func_8080091C_chbanjoctrl(actor, player);
 }
@@ -451,8 +451,8 @@ void func_80800B18_chbanjoctrl(Actor *this)
     f32 dz;
 
     radius = this->unk74_7;
-    player = func_800F54E4();
-    if (func_800F5410(player) == 1) {
+    player = character_getActiveIndex();
+    if (character_getTransform(player) == 1) {
         return;
     }
     if (BOX[0] < this->position[0] - radius || this->position[0] + radius <= BOX[0]
@@ -461,7 +461,7 @@ void func_80800B18_chbanjoctrl(Actor *this)
         return;
     }
     func_800F7E3C(player, 0);
-    func_800EFA4C(target, BOX[0], this->position[1] + radius, BOX[2]);
+    ml_vec3f_assign_value(target, BOX[0], this->position[1] + radius, BOX[2]);
     dx = this->position[0] + radius - target[0];
     if (radius < dx) {
         dx -= radius + radius;
@@ -482,16 +482,16 @@ void func_80800B18_chbanjoctrl(Actor *this)
 void func_80800D04_chbanjoctrl(f32 *actor)
 {
     f32 limit_y;
-    do { limit_y = actor[2]; if (limit_y < actor[7]) { actor[7] = limit_y; func_800F8418(func_800F54E4(), actor + 6, actor); } ; } while (0);
+    do { limit_y = actor[2]; if (limit_y < actor[7]) { actor[7] = limit_y; func_800F8418(character_getActiveIndex(), actor + 6, actor); } ; } while (0);
 
 }
 
 // Mode 9: forces player state 0x51, then restarts the 3.0 timer in unk58.
 void func_80800D50_chbanjoctrl(Actor *actor)
 {
-    if (func_800D90A4(&actor->unk58) && func_800F56AC(func_800F54E4()) == 0x19 &&
-        !func_800F6DA0(func_800F54E4()) && func_800F6C5C(func_800F54E4())) {
-        if (func_800F7B9C(func_800F54E4(), 0x51) == 2)
+    if (timer_reachedZero_dupe(&actor->unk58) && func_800F56AC(character_getActiveIndex()) == 0x19 &&
+        !func_800F6DA0(character_getActiveIndex()) && character_isStable(character_getActiveIndex())) {
+        if (func_800F7B9C(character_getActiveIndex(), 0x51) == 2)
             actor->unk58 = 3.0f;
     }
 
@@ -512,7 +512,7 @@ if (!func_8001210C(4)) {
     return;
 }
 
-player = func_800F54E4();
+player = character_getActiveIndex();
 
 if (func_800F7058(player) == 2) {
     return;
@@ -530,7 +530,7 @@ if (func_800F6AA4(player) || func_800F55D0(player)) {
     return;
 }
 
-if (!func_800F6478(player) || !func_800F6438(player) || !func_800F6C5C(player)) {
+if (!func_800F6478(player) || !func_800F6438(player) || !character_isStable(player)) {
     return;
 }
 
@@ -538,7 +538,7 @@ max_dist = min_dist = 0.0f;
 yaw = func_800F1DF4(D_808012F4_chbanjoctrl, actor->actorData);
 for (offset = 0; offset != 600; offset += 100) {
     distance = offset + 3200.0f;
-    func_800EEB9C(pos, yaw, distance);
+    ml_vec3f_getVecFromYaw(pos, yaw, distance);
     pos[1] = -3000.0f;
 
 if (func_800C696C(pos, 100.0f, -100.0f, 0, &pos[1])) {
@@ -551,9 +551,9 @@ if (func_800C696C(pos, 100.0f, -100.0f, 0, &pos[1])) {
 }
 
 }
-func_800EEB9C(pos, yaw, (min_dist + max_dist) * 0.5f);
+ml_vec3f_getVecFromYaw(pos, yaw, (min_dist + max_dist) * 0.5f);
 pos[1] = -3000.0f;
-func_800F7D90(func_800F54E4(), 0x52, pos, 1);
+func_800F7D90(character_getActiveIndex(), 0x52, pos, 1);
 }
 
 // Ends the track 0x4A music effect and clears its flag.
@@ -572,7 +572,7 @@ int func_80801088_chbanjoctrl(Actor *actor)
     extern void func_800F4F34(s32, f32 *, f32, f32);
     s32 player;
 
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     if (func_800F6720(player)) {
         func_800F4F34(player, actor->position, 0.0f, (f32) actor->unk74_7);
 
@@ -585,14 +585,14 @@ void func_808010FC_chbanjoctrl(actor) Actor *actor;
     f32 player_pos[3];
     f32 blend;
 
-    func_8008FE68(player_pos);
+    activePlayer_getCoords(player_pos);
     if (actor->position[1] < player_pos[1]) {
         if (!actor->unk64_20) {
             func_800FEC60(3);
             actor->unk64_20 = 1;
         }
 
-blend = func_800F10B4(player_pos[1] - actor->position[1], 0.0f, 2000.0f, 1.0f, 0.0f);
+blend = ml_map_f(player_pos[1] - actor->position[1], 0.0f, 2000.0f, 1.0f, 0.0f);
 func_800FEC1C(blend);
 
 if (!func_800FCCD4(0x4A)) {

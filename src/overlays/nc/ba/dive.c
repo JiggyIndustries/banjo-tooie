@@ -2,11 +2,11 @@
 // with long distance limits. Keeps a 16-byte state (point and timer).
 #include "nc/ba/dive.h"
 
-extern void func_800EF410(int param_0);
-extern f32 func_800EEF94(f32 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800D8FF8(void);
-extern void func_800EFA20(f32 *, f32 *, f32);
+extern void ml_vec3f_getNormalized(int param_0);
+extern f32 ml_vec3f_magnitude(f32 *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
 
 s32 ncbadive_entrypoint_0()
 {
@@ -15,7 +15,7 @@ s32 ncbadive_entrypoint_0()
 
 void ncbadive_entrypoint_1(u8 *camera)
 {
-    func_800EFD24(*(u8 **) (camera + 0x18));
+    ml_vec3f_clear(*(u8 **) (camera + 0x18));
     *(f32 *) ((u8 *) *(u8 **) (camera + 0x18) + 0xC) = 0.0f;
     func_801120CC(camera, 0x45834000, 0x46034000, 0xC6034000);
 }
@@ -44,13 +44,13 @@ void ncbadive_entrypoint_3(u8 *camera)
 
     func_801107F0(camera, cam_pos);
     func_80800080_ncbadive(camera, target);
-    func_800EFB24(to_player, cam_pos, target);
-    distance = func_800EEF94(to_player);
+    ml_getdiff_vec3f(to_player, cam_pos, target);
+    distance = ml_vec3f_magnitude(to_player);
     blend =
-        func_800F10B4(*(f32 *) (*(u8 **) (camera + 0x18) + 0xC), 0.2f, 0.5f, distance, 300.0f);
-    *(f32 *) (*(u8 **) (camera + 0x18) + 0xC) += func_800D8FF8();
-    func_800EFA20(look_at, *(f32 **) (camera + 0x18), blend);
-    func_800EFB24(offset, target, look_at);
+        ml_map_f(*(f32 *) (*(u8 **) (camera + 0x18) + 0xC), 0.2f, 0.5f, distance, 300.0f);
+    *(f32 *) (*(u8 **) (camera + 0x18) + 0xC) += time_getDelta();
+    ml_getScaledVec3f(look_at, *(f32 **) (camera + 0x18), blend);
+    ml_getdiff_vec3f(offset, target, look_at);
     if (func_80111FD4(camera, offset)) {
         func_8011309C(camera, 0);
     }
@@ -62,7 +62,7 @@ void ncbadive_entrypoint_3(u8 *camera)
 // Resets the stored point.
 void ncbadive_entrypoint_4(int camera)
 {
-    func_800EF410(*(int *) (camera + 0x18));
+    ml_vec3f_getNormalized(*(int *) (camera + 0x18));
 }
 
 // TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.

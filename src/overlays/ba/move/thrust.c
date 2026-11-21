@@ -23,9 +23,9 @@ typedef struct {
     u8 pad_0[0xC8];
     MoveThrustState *state;
 } MoveThrustPlayer;
-extern f32 func_800D8FF8(void);
-extern void func_800EF334(f32 *, f32);
-extern void func_800EFA20(f32 *, f32 *, f32);
+extern f32 time_getDelta(void);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
 
 // Computes the thrust vector of the given speed from pitch and yaw.
 void func_80800000_bamovethrust(s32 player, s32 out_vel, f32 speed)
@@ -68,15 +68,15 @@ void bamovethrust_entrypoint_5(MoveThrustPlayer *player)
     f32 damped_vel[3];
 
     func_80800000_bamovethrust(player, thrust_vel, player->state->speed);
-    func_800EE7F8(damped_vel, player->state->vel);
-    func_800EF334(damped_vel, player->state->drag);
-    func_800EE780(player->state->vel, damped_vel, thrust_vel);
-    dt = func_800D8FF8();
+    ml_vec3f_copy(damped_vel, player->state->vel);
+    ml_vec3f_apply_scale(damped_vel, player->state->drag);
+    ml_vec3f_sum(player->state->vel, damped_vel, thrust_vel);
+    dt = time_getDelta();
     player->state->vel[1] += player->state->gravity_accel * dt;
     if (player->state->vel[1] < player->state->min_vel_y)
         player->state->vel[1] = player->state->min_vel_y;
-    func_800EFA20(player->state->step, player->state->vel, dt);
-    func_800EF04C(player->state->pos, player->state->step);
+    ml_getScaledVec3f(player->state->step, player->state->vel, dt);
+    ml_vec3f_add(player->state->pos, player->state->step);
 }
 
 f32 bamovethrust_entrypoint_6(u8 *actor)

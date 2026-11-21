@@ -16,11 +16,11 @@ extern void func_800BBCB8(f32 *, void *, f32, s32, void *);
 extern void func_801096C8(Actor *, s32);
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
 extern void _chbaddiesetup_entrypoint_5(void (*)(), s32, s32, s32, s32, s32);
-extern void func_800DA544(s32);
-extern void func_800FFAB0(Actor *);
+extern void flag_setValueTrue(s32);
+extern void actor_mark_delete(Actor *);
 extern void func_80101FDC(Actor *, s32);
 extern void func_80103110(Actor *, s32);
-extern void func_8010A570(Actor *);
+extern void actor_disableCollision(Actor *);
 extern void func_8010A624(Actor *);
 extern s16 D_8080053C_chcrate[];
 extern Actor *func_80108474(s32, f32 *, s32);
@@ -55,8 +55,8 @@ int func_80800024_chcrate(s32 actor)
     // Matching: named temporary for the flag.
     s32 flag;
     flag = func_80800380_chcrate();
-    if ((flag != 0) && (func_800DA298(flag) != 0)) {
-        func_800FFAB0(actor);
+    if ((flag != 0) && (flag_getValue(flag) != 0)) {
+        actor_mark_delete(actor);
     }
 }
 
@@ -108,15 +108,15 @@ void func_80800104_chcrate(actor) Actor *actor;
         _chbaddiesetup_entrypoint_5(_chcrate_entrypoint_3, spawn_x[0], spawn_y[0], spawn_z[0],
                                     spawn_yaw[0], spawn_kind[0]);
     } else if (flag) {
-        func_800DA544(flag);
+        flag_setValueTrue(flag);
     }
     if (flag) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
     func_80101FDC(actor, 2);
     func_80103110(actor, 0);
-    func_8010A570(actor);
+    actor_disableCollision(actor);
     func_8010A624(actor);
     actor->unk64_16 = 0;
 }
@@ -146,8 +146,8 @@ void chcrate_entrypoint_3(s32 x, s32 y, s32 z, s32 yaw, s32 kind)
             spawned->unk74_7 = 0x32;
             break;
         case 0x39:
-            if (!func_800D0B68(6, 2)) {
-                func_800D1000(6, 2, pos, 3, 0);
+            if (!collectable_isCollected(6, 2)) {
+                collectable_spawnItem(6, 2, pos, 3, 0);
             }
     }
     if (spawned != NULL) {

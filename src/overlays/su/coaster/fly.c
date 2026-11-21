@@ -28,7 +28,7 @@ extern s32 _subaddieDll_entrypoint_3(Actor *);
 extern s32 func_80107070(Actor *, s32);
 extern void _subaddiefade_entrypoint_3(Actor *);
 extern void _subaddieDll_entrypoint_4(Actor *, s32);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void _suexpression_entrypoint_13(void *, f32 *, f32 *);
 extern void func_80101010(f32 *);
 extern void _subaddierouteDll_entrypoint_1(Actor *);
@@ -45,24 +45,24 @@ typedef struct {
     u32 r24 : 22;
 } FlyObj;
 extern u8 *func_80106790(s32);
-extern f32 func_800D8FF8(void);
-extern f32 func_800EEF94(f32 *);
-extern f32 func_800EEFD4(f32 *);
-extern void func_800EF334(f32 *, f32);
-extern void func_800EF368(f32 *, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_vec3f_magnitude(f32 *);
+extern f32 ml_vec3f_magnitude_sq(f32 *);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern void ml_vec3f_set_length(f32 *, f32);
 extern s32 _glhittableDll_entrypoint_10(u8 *);
 extern s32 _glhittableDll_entrypoint_9(u8 *);
 extern s32 _glhittableDll_entrypoint_6(u8 *);
 extern s32 _glhittableDll_entrypoint_8(u8 *);
 extern s32 func_800F70EC(s32);
 extern s32 func_800F6C1C(s32);
-extern s32 func_800F0E28(s32, s32, u8 *, u8 *);
+extern s32 ml_max_i(s32, s32, u8 *, u8 *);
 extern void func_80109600(u8 *, u8 *, u8 *, s32);
 extern void _chflamer_entrypoint_1(u8 *, u8 *, u8 *);
 extern void func_800EC370(u8 *, s32 *, u8 *);
 extern void _chfreezy_entrypoint_1(u8 *, s32 *);
 extern s32 func_8010A430(u8 *);
-extern s32 func_800F54E4(void);
+extern s32 character_getActiveIndex(void);
 extern f32 func_800F5F24(s32);
 extern void func_800EB860(void *, u8 *);
 extern f32 func_800EC708(s32);
@@ -73,8 +73,8 @@ extern void _subaddiejoy_entrypoint_10(u8 *, f32, f32);
 extern u8 D_80802294_sucoasterfly[];
 extern u8 func_80108EF4[];
 extern u8 _chbaddiesetup_entrypoint_10[];
-extern void func_800EEB9C(f32 *, f32, f32);
-extern f32 func_800F0D50(f32, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern f32 ml_clamp_f(f32, f32, f32);
 extern void func_80102924(Actor *, f32);
 typedef struct {
     u8 pad_0[0x64];
@@ -114,7 +114,7 @@ typedef struct {
 extern void func_8008FE94(s32, f32 *);
 extern int func_80104544(Actor *);
 extern f32 func_8010473C(Actor *, s32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern int func_800CC338(f32 *, s32, s32);
 typedef struct {
     u8 pad_0[0x64];
@@ -133,10 +133,10 @@ typedef struct {
     u32 pad_2 : 19;
 } CoasterFlyUpdateLocalFlags;
 extern f32 func_80107C00(void);
-extern void func_800D9078(f32 *);
+extern void timer_reachedZero(f32 *);
 extern f32 _subaddiejoy_entrypoint_9(Actor *, f32 *, s32);
 extern f32 _subaddiejoy_entrypoint_3(Actor *);
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern void func_80102D98(Actor *, s32, s32, f32, f32, f32);
 extern void func_80102BF8(Actor *, f32, f32, f32);
 extern s32 func_80102CF4(Actor *, f32);
@@ -147,13 +147,13 @@ extern f32 func_800F5BF0(s32, f32 *);
 extern s32 func_800F0008(f32 *, f32, f32 *, f32);
 extern f32 func_800F1DCC(f32, f32);
 extern f32 func_80102D78(Actor *, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern f32 func_800EEFFC(f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern f32 ml_vec2f_magnitude(f32 *);
 extern void func_800EFCD8(f32 *, f32, f32);
 extern s32 func_8010B990(Actor *, s32);
-extern void func_800EE88C(f32 *, s16 *);
-extern f32 func_800EEB40(f32 *, f32 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern void ml_vec3s_to_vec3f(f32 *, s16 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_800F1FF0(f32, f32, f32, f32, f32);
 typedef struct {
     u8 pad0[0xC];
@@ -195,15 +195,15 @@ extern void func_80102424(Actor *, s32);
 extern s32 _sucoasterflydata_entrypoint_3(s32);
 extern s32 _sucoasterflydata_entrypoint_4(s32);
 extern s32 _sucoasterflydata_entrypoint_5(s32);
-extern s32 func_800DC128(s32, s32);
-extern void func_800EE940();
-extern void func_8010A570(Actor *);
+extern s32 rand_iBounded(s32, s32);
+extern void ml_vec3f_to_vec3s();
+extern void actor_disableCollision(Actor *);
 extern void _subaddieaudioquick_entrypoint_2();
 typedef struct {
     u8 pad_0[0xC];
     f32 local_0;
 } CoasterFlySpeed1482;
-extern f32 func_800F0E00(f32, f32);
+extern f32 ml_max_f(f32, f32);
 extern f32 func_800F15F8(f32, f32, f32);
 typedef struct CoasterFlyJoyFlag {
     u8 pad_0[0x64];
@@ -212,7 +212,7 @@ typedef struct CoasterFlyJoyFlag {
     u32 pad_2 : 29;
 } CoasterFlyJoyFlag;
 extern u8 D_808022BC_sucoasterfly[];
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800C4B64(f32);
 f32 func_80801E5C_sucoasterfly();
 s32 func_80801FE4_sucoasterfly(u8 *param_0, f32 *param_1, f32 param_2, f32 param_3);
@@ -268,19 +268,19 @@ void sucoasterfly_entrypoint_3(Actor *actor)
     f32 heading_delta;
     void *expression;
 
-    fly = (char *) func_80100094(actor, 0);
-    dt = func_800D8FF8();
+    fly = (char *) actor_getAdditionalMem(actor, 0);
+    dt = time_getDelta();
 
     if (((CoasterFlyUpdateFlags *) actor)->local_1) {
         return;
     }
 
-    func_800D9078((char *) actor + 0x58);
+    timer_reachedZero((char *) actor + 0x58);
 
     prev_heading = *(f32 *) ((char *) actor + 0x48);
 
-    if (func_80100094(actor, 1) != 0) {
-        expression = func_80100094(actor, 1);
+    if (actor_getAdditionalMem(actor, 1) != 0) {
+        expression = actor_getAdditionalMem(actor, 1);
         _suexpression_entrypoint_10(expression, *(s32 *) actor, 0);
     }
 
@@ -300,7 +300,7 @@ void sucoasterfly_entrypoint_3(Actor *actor)
                 func_80801DD0_sucoasterfly(actor);
             } else {
                 if (!func_80801AB0_sucoasterfly(actor) &&
-                    *(f32 *) ((char *) actor + 0x58) <= 0.0f && func_800DC298(0.02f)) {
+                    *(f32 *) ((char *) actor + 0x58) <= 0.0f && rand_percentChance(0.02f)) {
                     func_808014AC_sucoasterfly(actor, 3);
                 }
 
@@ -348,7 +348,7 @@ void sucoasterfly_entrypoint_3(Actor *actor)
                 }
 
                 if (!func_80801AB0_sucoasterfly(actor) &&
-                    *(f32 *) ((char *) actor + 0x58) <= 0.0f && func_800DC298(0.02f)) {
+                    *(f32 *) ((char *) actor + 0x58) <= 0.0f && rand_percentChance(0.02f)) {
                     func_808014AC_sucoasterfly(actor, 1);
                 }
 
@@ -443,7 +443,7 @@ void sucoasterfly_entrypoint_3(Actor *actor)
             s32 tmp;
             s32 move_flags;
 
-            tmp = func_800F54E4();
+            tmp = character_getActiveIndex();
             value = func_800F5BF0(tmp, anchor_pos);
 
             func_80801C44_sucoasterfly(actor, 0);
@@ -482,11 +482,11 @@ void sucoasterfly_entrypoint_3(Actor *actor)
 
             func_8080181C_sucoasterfly(actor);
 
-            func_800EFB24(delta, (f32 *) actor->actorData, (char *) actor + 4);
+            ml_getdiff_vec3f(delta, (f32 *) actor->actorData, (char *) actor + 4);
 
-            func_800EF368(delta, *(f32 *) ((char *) actor + 0x24));
+            ml_vec3f_set_length(delta, *(f32 *) ((char *) actor + 0x24));
 
-            value = func_800EEFFC(delta);
+            value = ml_vec2f_magnitude(delta);
 
             func_800EFCD8((char *) actor + 0x28, *(f32 *) ((char *) actor + 0x48), value);
 
@@ -524,7 +524,7 @@ void sucoasterfly_entrypoint_3(Actor *actor)
             func_8080181C_sucoasterfly(actor);
 
             if (30.0f < *(f32 *) ((char *) actor + 0x24)) {
-                func_800EF368((char *) actor + 0x28, *(f32 *) ((char *) actor + 0x24));
+                ml_vec3f_set_length((char *) actor + 0x28, *(f32 *) ((char *) actor + 0x24));
 
                 hit_flags = func_8010B990(actor, move_flags);
 
@@ -548,13 +548,13 @@ void sucoasterfly_entrypoint_3(Actor *actor)
             f32 rand;
             f32 home_target[3];
 
-            arrive_dist = func_800D8FF8();
+            arrive_dist = time_getDelta();
             arrive_dist *= 10.0f * *(f32 *) (fly + 0xC);
 
             func_80801C44_sucoasterfly(actor, 0);
 
             if (_subaddierouteDll_entrypoint_4(actor)) {
-                func_800EE88C(home_target, fly + 0x12);
+                ml_vec3s_to_vec3f(home_target, fly + 0x12);
 
                 *(f32 *) ((char *) actor + 0x54) = func_80102D78(actor, home_target);
 
@@ -572,10 +572,10 @@ void sucoasterfly_entrypoint_3(Actor *actor)
 
             func_808019A0_sucoasterfly(actor);
 
-            func_800EE88C(home_pos, fly + 0x12);
+            ml_vec3s_to_vec3f(home_pos, fly + 0x12);
 
             if (func_80102CF4(actor, 6.0f) ||
-                func_800EEB40((f32 *) actor->position, home_pos) < arrive_dist * arrive_dist) {
+                ml_vec3f_distance_sq((f32 *) actor->position, home_pos) < arrive_dist * arrive_dist) {
                 func_808014AC_sucoasterfly(actor, 9);
             }
             break;
@@ -585,23 +585,23 @@ void sucoasterfly_entrypoint_3(Actor *actor)
             f32 home_pos[3];
             f32 arrive_dist;
 
-            arrive_dist = func_800D8FF8();
+            arrive_dist = time_getDelta();
             arrive_dist *= 10.0f * *(f32 *) (fly + 0xC);
 
             func_80801C44_sucoasterfly(actor, 0);
             func_80102BF8(actor, 0.1f, 4.0f, 150.0f);
 
-            func_800EE88C(home_pos, fly + 0x12);
+            ml_vec3s_to_vec3f(home_pos, fly + 0x12);
 
-            if (func_800EEB40(actor->position, home_pos) < arrive_dist * arrive_dist) {
+            if (ml_vec3f_distance_sq(actor->position, home_pos) < arrive_dist * arrive_dist) {
                 actor->unk64_24 = 1;
                 func_808014AC_sucoasterfly(actor, 3);
             } else {
                 func_8080181C_sucoasterfly(actor);
 
-                func_800EFB24((char *) actor + 0x28, home_pos, actor->position);
+                ml_getdiff_vec3f((char *) actor + 0x28, home_pos, actor->position);
 
-                func_800EF368((char *) actor + 0x28, *(f32 *) ((char *) actor + 0x24));
+                ml_vec3f_set_length((char *) actor + 0x28, *(f32 *) ((char *) actor + 0x24));
 
                 func_8010B990(actor, 0x4027);
             }
@@ -628,7 +628,7 @@ void sucoasterfly_entrypoint_3(Actor *actor)
             f32 step;
             s32 hit_flags;
 
-            step = func_800D8FF8();
+            step = time_getDelta();
 
             func_8080215C_sucoasterfly(actor);
 
@@ -676,7 +676,7 @@ void sucoasterfly_entrypoint_3(Actor *actor)
         f32 inv_dt;
         f32 target_bank;
         inv_dt = 1.0f / dt;
-        target_bank = func_800F10B4(heading_delta * inv_dt, -60.0f, 60.0f, -12.0f, 12.0f);
+        target_bank = ml_map_f(heading_delta * inv_dt, -60.0f, 60.0f, -12.0f, 12.0f);
 
         *(f32 *) ((char *) actor + 0x4C) = func_800F1FF0(
             *(f32 *) ((char *) actor + 0x4C), target_bank, 0.1f, 4.0f * dt, 120.0f * dt);
@@ -727,11 +727,11 @@ s32 sucoasterfly_entrypoint_4(Actor *actor, s32 msg, s32 arg)
             }
             break;
         case 0x94:
-            if (!func_80100094(actor, 1)) {
+            if (!actor_getAdditionalMem(actor, 1)) {
                 return 0;
             }
             v[2] = 0.0f;
-            _suexpression_entrypoint_13(func_80100094(actor, 1), &v[1], &v[0]);
+            _suexpression_entrypoint_13(actor_getAdditionalMem(actor, 1), &v[1], &v[0]);
             func_80101010(v);
             break;
         case 0x95:
@@ -739,7 +739,7 @@ s32 sucoasterfly_entrypoint_4(Actor *actor, s32 msg, s32 arg)
             break;
         case 0x38:
             func_80101074(_sucoasterflydata_entrypoint_2(
-                ((CoasterFlyLocal *) func_80100094(actor, 0))->unk11_4, &ret));
+                ((CoasterFlyLocal *) actor_getAdditionalMem(actor, 0))->unk11_4, &ret));
             return ret;
         default:
             return 0;
@@ -794,23 +794,23 @@ void func_80800FA8_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter)
 
     if (_sueggmisc_entrypoint_0(hitter)) {
         _suegg_entrypoint_19(func_80106790(hitter), velocity);
-        inv_dt = 1.0f / func_800D8FF8();
-        func_800EF334(velocity, inv_dt);
-        if (func_800EEF94(velocity) > 400.0f)
-            func_800EF368(velocity, 400.0f);
+        inv_dt = 1.0f / time_getDelta();
+        ml_vec3f_apply_scale(velocity, inv_dt);
+        if (ml_vec3f_magnitude(velocity) > 400.0f)
+            ml_vec3f_set_length(velocity, 400.0f);
     } else if (!(*(u32 *) ((u8 *) hitter + 0x24) >> 22)) {
         func_800F5D70((u32) *(u16 *) ((u8 *) hitter + 0x1A) >> 5, velocity);
-        if (func_800EEFD4(velocity) < 100.0f) {
-            func_800F5A00((u32) *(u16 *) ((u8 *) hitter + 0x1A) >> 5, source_pos);
-            func_800EFB24(velocity, actor->position, source_pos);
-            func_800EF368(velocity, 200.0f);
+        if (ml_vec3f_magnitude_sq(velocity) < 100.0f) {
+            character_getCoords((u32) *(u16 *) ((u8 *) hitter + 0x1A) >> 5, source_pos);
+            ml_getdiff_vec3f(velocity, actor->position, source_pos);
+            ml_vec3f_set_length(velocity, 200.0f);
             velocity[1] += 150.0f;
         }
     } else {
-        func_800EFD24(velocity);
+        ml_vec3f_clear(velocity);
     }
     func_808014AC_sucoasterfly(actor, 11);
-    func_800EF04C((f32 *) &actor->actorData[4], velocity);
+    ml_vec3f_add((f32 *) &actor->actorData[4], velocity);
 }
 
 void func_80801108_sucoasterfly(s32 handle, u8 *hitter, u8 *hit)
@@ -850,7 +850,7 @@ void func_80801108_sucoasterfly(s32 handle, u8 *hitter, u8 *hit)
         }
     }
     (actor + type)[0x5C] =
-        func_800F0E28(0, (actor + type)[0x5C] - 100 / damage, actor + type, hitter);
+        ml_max_i(0, (actor + type)[0x5C] - 100 / damage, actor + type, hitter);
     killed = type == 2 && !(actor + type)[0x5C];
     if (damage != 0) {
         switch (type) {
@@ -880,7 +880,7 @@ void func_80801108_sucoasterfly(s32 handle, u8 *hitter, u8 *hit)
             (actor + type)[0x5C] = 99;
         }
         if (type == 2 && unk_0 && func_8010A430(actor)) {
-            unk_1 = func_800F5F24(func_800F54E4());
+            unk_1 = func_800F5F24(character_getActiveIndex());
             func_800EB860(func_80108EF4, actor);
             spawn_y = *(f32 *) (actor + 0x8) + func_800EC708(handle);
             _chbaddiesetup_entrypoint_5(_chbaddiesetup_entrypoint_10, unk_0 + 2,
@@ -914,7 +914,7 @@ s32 state;
     s32 prev_state;
     f32 home_pos[3];
 
-    fly = func_80100094(param_0, 0);
+    fly = actor_getAdditionalMem(param_0, 0);
     info = _sucoasterflydata_entrypoint_1(fly->unk11_4);
     prev_state = param_0->unk70_10;
     func_80102424(param_0, state);
@@ -929,7 +929,7 @@ s32 state;
         case 3:
             param_0->unk58 = info->unk26;
             fly->unkC =
-                func_80107C00() * func_800DC128(_sucoasterflydata_entrypoint_3(fly->unk11_4),
+                func_80107C00() * rand_iBounded(_sucoasterflydata_entrypoint_3(fly->unk11_4),
                                                 _sucoasterflydata_entrypoint_4(fly->unk11_4));
             break;
         case 4:
@@ -938,11 +938,11 @@ s32 state;
             OD(3) = 0.0f;
             break;
         case 5:
-            func_800EE940(fly->unk12, param_0->position);
+            ml_vec3f_to_vec3s(fly->unk12, param_0->position);
             break;
         case 6:
             if (prev_state != 5) {
-                func_800EE940(fly->unk12, param_0->position);
+                ml_vec3f_to_vec3s(fly->unk12, param_0->position);
             }
             func_80801A80_sucoasterfly(param_0);
             param_0->unk54 = func_80102D78(param_0, &OD(0));
@@ -954,7 +954,7 @@ s32 state;
             fly->unkC = 0.0f;
             break;
         case 8:
-            func_800EE88C(home_pos, fly->unk12);
+            ml_vec3s_to_vec3f(home_pos, fly->unk12);
             param_0->unk54 = func_80102D78(param_0, home_pos);
             fly->unk11_3 = 0;
             fly->unkC = func_80107C00() * _sucoasterflydata_entrypoint_3(fly->unk11_4);
@@ -975,7 +975,7 @@ s32 state;
             ((FlyBits *) param_0)->unk64_31 = ((FlyBits *) param_0)->unk64_30;
             param_0->unk14 &= ~0x80000;
             ((FlyBits *) param_0)->unk74_0 = 2;
-            func_8010A570(param_0);
+            actor_disableCollision(param_0);
             func_80801CD0_sucoasterfly(param_0, 2);
             break;
         case 12:
@@ -989,9 +989,9 @@ void func_8080181C_sucoasterfly(actor) Actor *actor;
     CoasterFlySpeed1482 *fly;
     f32 rate;
 
-    fly = func_80100094(actor, 0);
+    fly = actor_getAdditionalMem(actor, 0);
     rate = (fly->local_0 < ((f32 *) actor->actorData)[3]
-                   ? func_800F0E00(((f32 *) actor->actorData)[3], 10.0f)
+                   ? ml_max_f(((f32 *) actor->actorData)[3], 10.0f)
                    : fly->local_0) *
               0.1f;
     ((f32 *) actor->actorData)[3] =
@@ -1005,13 +1005,13 @@ void func_808018BC_sucoasterfly(actor) Actor *actor;
     f32 rate;
     f32 stick;
 
-    fly = (u8 *) func_80100094(actor, 0);
+    fly = (u8 *) actor_getAdditionalMem(actor, 0);
     if (((CoasterFlyJoyFlag *) actor)->local_0)
         stick = _subaddiejoy_entrypoint_9(actor, 0, 0);
     else
         stick = 1.0f;
     rate = (*(f32 *) (fly + 0xC) < *(f32 *) ((u8 *) actor + 0x24)
-                   ? func_800F0E00(*(f32 *) ((u8 *) actor + 0x24), 10.0f)
+                   ? ml_max_f(*(f32 *) ((u8 *) actor + 0x24), 10.0f)
                    : *(f32 *) (fly + 0xC)) *
               0.1f;
     *(f32 *) ((u8 *) actor + 0x24) =
@@ -1028,10 +1028,10 @@ void func_808019A0_sucoasterfly(Actor *actor)
     target_y = func_80801E5C_sucoasterfly(actor);
     move_flags = ((CoasterFlyMovementFlags *) actor)->local_0 ? 0x404027 : 0x504327;
     func_808018BC_sucoasterfly(actor);
-    func_800EEB9C((f32 *) &actor->actorData[4], actor->rotation[1],
+    ml_vec3f_getVecFromYaw((f32 *) &actor->actorData[4], actor->rotation[1],
                   ((f32 *) actor->actorData)[3]);
     ((f32 *) actor->actorData)[5] =
-        func_800F0D50(target_y - actor->position[1], -300.0f, 300.0f);
+        ml_clamp_f(target_y - actor->position[1], -300.0f, 300.0f);
     if ((func_8010B990(actor, move_flags) & 0x24) &&
         !((CoasterFlyMovementFlags *) actor)->local_0) {
         func_80102924(actor, actor->rotation[1] + 180.0f);
@@ -1041,7 +1041,7 @@ void func_808019A0_sucoasterfly(Actor *actor)
 
 s32 func_80801A80_sucoasterfly(s32 actor)
 {
-    func_800F5BF0(func_800F54E4(), actor + 0x18);
+    func_800F5BF0(character_getActiveIndex(), actor + 0x18);
 }
 
 // Returns 1 and enters state 4 once the player is noticed.
@@ -1084,7 +1084,7 @@ s32 func_80801B90_sucoasterfly(Actor *actor)
         }
     }
     if (lost) {
-        fly = func_80100094(actor, 0);
+        fly = actor_getAdditionalMem(actor, 0);
         func_808014AC_sucoasterfly(actor, fly->local_0 ? 7 : 1);
     }
     return lost;
@@ -1096,7 +1096,7 @@ void func_80801C44_sucoasterfly(Actor *actor, s32 slot)
     s32 offset;
 
     info = _sucoasterflydata_entrypoint_1(
-        (u32) *(u8 *) ((u8 *) func_80100094(actor, 0) + 0x11) >> 4);
+        (u32) *(u8 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x11) >> 4);
     offset = slot * 8;
     if (*(s16 *) (info + offset + 4) != 0 &&
         func_80101E14(actor, *(s16 *) (info + offset + 0xA) * 0.00390625f)) {
@@ -1112,14 +1112,14 @@ s32 slot;
     s32 unused;
     f32 ref_pos[3];
 
-    info = func_80100094(actor, 0);
+    info = actor_getAdditionalMem(actor, 0);
     info = (u8 *) _sucoasterflydata_entrypoint_1((u32) info[0x11] >> 4);
     if (*(s16 *) ((info + 4) + slot * 8)) {
         func_8010D640(ref_pos);
-        if (func_800EEB40(ref_pos, actor->position) >= 9000000.0f) {
+        if (ml_vec3f_distance_sq(ref_pos, actor->position) >= 9000000.0f) {
             return;
         }
-        pitch = func_800DC178(-0.05f, 0.05f);
+        pitch = rand_fBounded(-0.05f, 0.05f);
         pitch += *(s16 *) ((info + 8) + slot * 8) * 0.00390625f;
         func_800C4B64(pitch);
         func_800C4B7C(*(s16 *) ((info + 4) + slot * 8));
@@ -1151,21 +1151,21 @@ Actor *actor;
     f32 target_y;
     f32 floor_y;
 
-    clearance = func_80100094(actor, 0);
+    clearance = actor_getAdditionalMem(actor, 0);
     if (((CoasterFlyMovementFlags *) actor)->local_0) {
         func_8008FE94(5, probe_pos);
         return probe_pos[1] + 100.0f;
     }
     if (func_80104544(actor)) {
         target_y = func_8010473C(actor, 0) + clearance->local_0;
-        func_800EE7F8(probe_pos, actor->position);
+        ml_vec3f_copy(probe_pos, actor->position);
         probe_pos[1] = target_y;
         if (func_800CC338(probe_pos, (*(u32 *) ((u8 *) actor + 0x70) >> 25) - 1,
                           ((*(u32 *) ((u8 *) actor + 0x70) << 22) >> 26) - 1) != -1)
             return target_y;
     } else {
         if (func_80801FE4_sucoasterfly(actor, &floor_y, 50.0f, -(clearance->local_0 + 400.0f))) {
-            func_800EE7F8(probe_pos, actor->position);
+            ml_vec3f_copy(probe_pos, actor->position);
             probe_pos[1] = clearance->local_0 + floor_y;
             if (func_800CC338(probe_pos, (*(u32 *) ((u8 *) actor + 0x70) >> 25) - 1,
                               ((*(u32 *) ((u8 *) actor + 0x70) << 22) >> 26) - 1) != -1)
@@ -1182,8 +1182,8 @@ s32 func_80801FE4_sucoasterfly(u8 *actor, f32 *floor_y, f32 start_dy, f32 end_dy
     f32 ray_end[3];
     f32 hit_pos[3];
 
-    func_800EE7F8(ray_start, actor + 4);
-    func_800EE7F8(ray_end, actor + 4);
+    ml_vec3f_copy(ray_start, actor + 4);
+    ml_vec3f_copy(ray_end, actor + 4);
     ray_start[1] += start_dy;
     ray_end[1] += end_dy;
     if (func_800BEF00(ray_start, ray_end, hit_pos, *(s32 **) ((char *) actor + 0x14)) != 0) {
@@ -1199,21 +1199,21 @@ void func_80802080_sucoasterfly(actor) s32 actor;
     u8 *fly;
     u8 *info;
 
-    fly = func_80100094(actor, 0);
+    fly = actor_getAdditionalMem(actor, 0);
     info = _sucoasterflydata_entrypoint_1((u32) (*(u8 *) ((s8 *) (fly) + 0x11)) >> 4);
 
-if ((func_80100094(actor, 1) == NULL) &&
+if ((actor_getAdditionalMem(actor, 1) == NULL) &&
     (_suexpression_entrypoint_1(*(u8 *) ((s8 *) info + 3)) != 0)) {
     _suexpression_entrypoint_7(actor, 1, *(s16 *) ((s8 *) info + 2));
-    _suexpression_entrypoint_12(func_80100094(actor, 1), 0x42480000, 0x42200000);
-    _suexpression_entrypoint_17(func_80100094(actor, 1), 0x7D0);
+    _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 0x42480000, 0x42200000);
+    _suexpression_entrypoint_17(actor_getAdditionalMem(actor, 1), 0x7D0);
 }
 
 }
 
 void func_80802128_sucoasterfly(Actor *actor)
 {
-    if (func_80100094(actor, 1) != 0) {
+    if (actor_getAdditionalMem(actor, 1) != 0) {
         _suexpression_entrypoint_8(actor, 1);
     }
 
@@ -1222,8 +1222,8 @@ s32 func_8080215C_sucoasterfly(s32 actor)
 {
     s32 expression;
 
-if (func_80100094(actor, 1)) {
-    expression = func_80100094(actor, 1);
+if (actor_getAdditionalMem(actor, 1)) {
+    expression = actor_getAdditionalMem(actor, 1);
     // Matching: | 0 is needed for the match.
     _suexpression_entrypoint_18(expression | 0, 1);
 }
@@ -1233,7 +1233,7 @@ if (func_80100094(actor, 1)) {
 // Local-data getter: the caller's extra data after the 0x1C flyer bytes.
 s32 sucoasterfly_entrypoint_5(s32 actor)
 {
-    return (s32) ((u8 *) func_80100094(actor, 0) + 0x1C);
+    return (s32) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x1C);
 }
 
 void sucoasterfly_entrypoint_6()

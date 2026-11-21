@@ -28,7 +28,7 @@ void func_80800000_indrv_audio(AudioDriverOwner *owner, s32 bone, s16 *script)
     if (bone >= 0)
         func_800DBEFC(owner->unk_4, bone, pos);
     else
-        func_800EE88C(pos, owner->actor->position);
+        ml_vec3s_to_vec3f(pos, owner->actor->position);
     source = func_800C4350(0, pos, D_80801478_indrv_audio);
     func_800C4350(source, pos, script);
     func_8010FFB0(func_8008FFE8(), cam_pos, unk_0);
@@ -61,7 +61,7 @@ void indrv_audio_entrypoint_0(Unk80132ED0 *actor, s32 cue_id, s32 target)
                     func_808000BC_indrv_audio(actor, D_808014A4_indrv_audio[i].script);
                     break;
                 case -4:
-                    if (func_800DA298(0xE)) {
+                    if (flag_getValue(0xE)) {
                         func_80800000_indrv_audio(actor, -1,
                                                   D_808014A4_indrv_audio[i].script);
                     }

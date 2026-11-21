@@ -2,7 +2,7 @@
 // and implements the global map collision queries combined with the map sections overlay.
 #include "common.h"
 
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 typedef struct {
     s32 collision, unk_4, unk_8, model;
     s32 vertex_sets[2];
@@ -34,7 +34,7 @@ extern s32 D_80128730;
 extern s32 D_8012873C;
 extern s32 D_80128748;
 extern s32 D_80128754;
-extern void func_800EFD24(f32 *);
+extern void ml_vec3f_clear(f32 *);
 extern int func_800AD2C8(s32, s32, s32, s32, f32 *, s32, s32, f32);
 extern int _gcmapsects_entrypoint_20(void *, s32, s32, s32, s32, f32);
 extern s32 func_800AD894(s32, s32, s32, s32, s32, s32 *, f32);
@@ -127,15 +127,15 @@ f32 func_800BE600(f32 *pos, s32 flags)
         ray_start[0] = pos[0];
         ray_start[1] = pos[1];
         ray_start[2] = pos[2];
-        ray_start[0] += func_800DC178(-1.0f, 1.0f);
+        ray_start[0] += rand_fBounded(-1.0f, 1.0f);
         ray_start[1] += y_up;
-        ray_start[2] += func_800DC178(-1.0f, 1.0f);
+        ray_start[2] += rand_fBounded(-1.0f, 1.0f);
         ray_end[0] = pos[0];
         ray_end[1] = pos[1];
         ray_end[2] = pos[2];
-        ray_end[0] += func_800DC178(-1.0f, 1.0f);
+        ray_end[0] += rand_fBounded(-1.0f, 1.0f);
         ray_end[1] -= y_down;
-        ray_end[2] += func_800DC178(-1.0f, 1.0f);
+        ray_end[2] += rand_fBounded(-1.0f, 1.0f);
         if (func_800BEF00(ray_start, ray_end, hit, flags))
             return ray_end[1];
     }
@@ -328,14 +328,14 @@ int func_800BECE0(bounds_min, bounds_max)
 s32 bounds_min;
 s32 bounds_max;
 {
-    func_800EE830(bounds_min, &D_80128730);
-    func_800EE830(bounds_max, &D_8012873C);
+    ml_vec3i_copy(bounds_min, &D_80128730);
+    ml_vec3i_copy(bounds_max, &D_8012873C);
 }
 
 int func_800BED18(s32 arg0, s32 arg1)
 {
-    func_800EE830(arg0, &D_80128748);
-    func_800EE830(arg1, &D_80128754);
+    ml_vec3i_copy(arg0, &D_80128748);
+    ml_vec3i_copy(arg1, &D_80128754);
 }
 
 void func_800BED50(s32 pos)
@@ -348,7 +348,7 @@ int func_800BED70(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4)
     f32 scratch[3];
     int result;
     if (D_801285B0.u[0x2A]) {
-        func_800EFD24(scratch);
+        ml_vec3f_clear(scratch);
         result = func_800AD2C8(*(s32 *) D_801285B0.u,
                                 ((s32 *) (D_801285B0.u + 0x10))[D_801285B0.u[0x29]], arg0,
                                 arg1, scratch, arg2, arg3, arg4);
@@ -368,7 +368,7 @@ s32 func_800BEE40(s32 arg0, s32 arg1, s32 arg2, f32 arg3)
     s32 offset;
     s32 scratch;
     if (D_801285B0.u[0x2A] != 0) {
-        func_800EFD24(&scratch);
+        ml_vec3f_clear(&scratch);
         if (func_800AD894(*(s32 *) D_801285B0.u,
                           *(s32 *) ((D_801285B0.u + (D_801285B0.u[0x29] * 4)) + (offset = 0x10)),
                           arg0, arg1, arg2, &scratch, arg3) != 0) {
@@ -532,10 +532,10 @@ s32 func_800BF340(s32 ray_start, Actor *out, s32 hit, s32 flags, s32 scale)
     s32 result;
     s32 found;
 
-    func_800EE7F8(ray_end);
-    func_800EFB24(dir, ray_end, ray_start);
-    func_800EF368(dir, scale);
-    func_800EF04C(ray_end, dir);
+    ml_vec3f_copy(ray_end);
+    ml_getdiff_vec3f(dir, ray_end, ray_start);
+    ml_vec3f_set_length(dir, scale);
+    ml_vec3f_add(ray_end, dir);
     found = func_800BEF00(ray_start, ray_end, hit, flags);
     // Matching: the copy of found is needed for the match.
     result = found;
@@ -544,8 +544,8 @@ if (found == 0) {
     return 0;
 }
 
-func_800EF3DC(ray_end, dir);
-func_800EE7F8(out, ray_end);
+ml_vec3f_subtract(ray_end, dir);
+ml_vec3f_copy(out, ray_end);
 return result;
 }
 

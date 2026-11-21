@@ -5,9 +5,9 @@
 
 extern void _subaddieskeleton_entrypoint_2(Unk80132ED0 *, s32, f32 *);
 extern void func_800BA22C(s32, s32);
-extern void *func_80100094(Actor *, u32);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void *func_800F54E4(void);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void *character_getActiveIndex(void);
 extern s32 _plcamera_entrypoint_9(void *, f32 *, f32);
 extern void func_8008F8B0(void);
 extern void func_8008F8D8(s32);
@@ -32,17 +32,17 @@ extern u8 D_808042D0_chevilmumbo[];
 extern u8 D_808042F4_chevilmumbo[];
 extern s32 func_800BBCB8(f32 *, s32, f32, s32, s32 *);
 extern int D_80804304_chevilmumbo[];
-extern void func_800FFAB0(Actor *);
+extern void actor_mark_delete(Actor *);
 extern f32 D_8080427C_chevilmumbo[];
 extern f32 D_80804288_chevilmumbo[];
-extern void func_800EE88C();
+extern void ml_vec3s_to_vec3f();
 extern int D_80804460_chevilmumbo[];
 extern s32 D_808044A8_chevilmumbo[];
 extern s32 D_80804220_chevilmumbo[];
 extern s32 _chlightfader_entrypoint_1(s32, f32, s32);
-extern void func_8010A570(Actor *);
+extern void actor_disableCollision(Actor *);
 extern Actor *func_80106790(s32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F1828(f32[3], f32[3]);
 extern f32 func_800F1DCC(f32, f32);
 extern void func_800C8E54(s32, f32, f32);
@@ -53,20 +53,20 @@ typedef union {
     s32 local_0;
     void *local_1;
 } EvilMumboEvent;
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
 extern int D_808044F0_chevilmumbo[];
 extern u8 D_80804538_chevilmumbo[];
 extern u8 D_80804234_chevilmumbo[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern void func_800EFA20(f32 *, f32 *, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
 extern int D_80804544_chevilmumbo[];
 extern void func_800DF47C();
 extern s32 func_801039E4(s32 *);
 extern s32 func_801017D0;
 extern s32 D_8080458C_chevilmumbo[];
-extern s32 func_800EECE0(f32 *, f32 *);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern s32 ml_vec3f_is_equal(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern u8 D_80804140_chevilmumbo[];
 extern u8 D_8080414C_chevilmumbo[];
 extern u8 D_80804190_chevilmumbo[];
@@ -75,13 +75,13 @@ extern u8 D_808041C0_chevilmumbo[];
 extern void func_80101EE4(Actor *, f32);
 extern void func_80101CDC(Actor *, f32);
 extern f32 func_800F1DF4(f32 *, f32 *);
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern void _suexpression_entrypoint_12(void *, f32, f32);
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern u8 D_808042A0_chevilmumbo[];
 extern void func_800BA994(u8 *, s16, s16, s16, s16, s16, s16);
 extern u8 D_8080434C_chevilmumbo[];
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 typedef struct {
     u8 pad_0[0x78];
     f32 position[3];
@@ -116,7 +116,7 @@ typedef struct {
     u32 frame : 3;
     u32 pad_3 : 9;
 } EvilMumboActorBits;
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern f32 func_80101F24(Actor *);
 extern s32 func_80101E14(Actor *, f32);
 extern void func_8008FB10(f32 *, f32, f32, f32);
@@ -141,12 +141,12 @@ void func_80800000_chevilmumbo(Actor *actor)
 {
     u8 *data;
     f32 target[3];
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (data[0x95] == 3) {
-        if (!func_800F6C88(func_800F54E4())) {
-            func_800EE7F8(target, actor->position);
+        if (!func_800F6C88(character_getActiveIndex())) {
+            ml_vec3f_copy(target, actor->position);
             target[1] += 100.0f;
-            if (!_plcamera_entrypoint_9(func_800F54E4(), target, 0.25f)) {
+            if (!_plcamera_entrypoint_9(character_getActiveIndex(), target, 0.25f)) {
                 data[0x95] = 0;
                 func_808000BC_chevilmumbo(actor);
             }
@@ -162,7 +162,7 @@ s32 func_80800098_chevilmumbo(void *actor)
 void func_808000BC_chevilmumbo(actor) Actor *actor;
 {
     u8 *data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (data[0x95]) {
         case 1:
         case 2:
@@ -170,7 +170,7 @@ void func_808000BC_chevilmumbo(actor) Actor *actor;
         case 0:
         case 3:
             data[0x95] = 3;
-            func_800F4AF4(func_800F54E4(), 20);
+            func_800F4AF4(character_getActiveIndex(), 20);
     }
     func_80800000_chevilmumbo(actor);
 }
@@ -179,10 +179,10 @@ void func_80800144_chevilmumbo(Actor *actor, s32 param_1, s32 param_2)
 {
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (data[0x95]) {
         case 3:
-            func_800F4B20(func_800F54E4());
+            func_800F4B20(character_getActiveIndex());
         case 0:
             _capod_entrypoint_2(actor->unk0, 3, 0);
         case 1:
@@ -200,14 +200,14 @@ void func_808001F4_chevilmumbo(s32 *actor, s32 arg1, s32 arg2, s32 arg3)
     s32 *data_saved;
     u8 state;
     s32 *data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     data_saved = data;
     state = *(u8 *) ((char *) data + 0x95);
     if (state) {
         if (state != 1) {
             if (state != 2) {
                 if (state == 3) {
-                    func_800F4B20(func_800F54E4());
+                    func_800F4B20(character_getActiveIndex());
                     goto block_5;
                 }
             } else {
@@ -231,10 +231,10 @@ void func_808001F4_chevilmumbo(s32 *actor, s32 arg1, s32 arg2, s32 arg3)
 void func_80800290_chevilmumbo(Actor *actor)
 {
     u8 *data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (data[0x95]) {
         case 3:
-            func_800F4B20(func_800F54E4());
+            func_800F4B20(character_getActiveIndex());
             break;
         case 1:
         case 2:
@@ -277,16 +277,16 @@ void func_808003DC_chevilmumbo(Actor *actor, u32 state)
 {
     u8 *data;
     f32 pos[3];
-    data = (u8 *) func_80100094(actor, 0);
+    data = (u8 *) actor_getAdditionalMem(actor, 0);
     switch (data[0x90]) {
         case 1:
             func_80090708(0);
             break;
         case 4:
-            _suexpression_entrypoint_12((void *) func_80100094(actor, 1), 60.0f, 0.0f);
+            _suexpression_entrypoint_12((void *) actor_getAdditionalMem(actor, 1), 60.0f, 0.0f);
             break;
         case 8:
-            func_800F4CC0(func_800F54E4());
+            func_800F4CC0(character_getActiveIndex());
             func_800FDC28(10);
             func_80800ECC_chevilmumbo(actor, 1);
     }
@@ -294,14 +294,14 @@ void func_808003DC_chevilmumbo(Actor *actor, u32 state)
     switch (*(u32 *) &state) {
         case 1:
             func_80090734(2, actor->position);
-            func_800F4CEC(func_800F54E4(), 0x3F);
+            func_800F4CEC(character_getActiveIndex(), 0x3F);
             func_808001F4_chevilmumbo(actor, 7, 0x20, 0);
             break;
         case 10:
             func_80800354_chevilmumbo(actor, 0x11E0, 0);
             break;
         case 6:
-            func_800DA544(0xA33);
+            flag_setValueTrue(0xA33);
             if (!data[0x96]) {
                 func_808001F4_chevilmumbo(actor, 1, 0x20, 0);
             }
@@ -310,9 +310,9 @@ void func_808003DC_chevilmumbo(Actor *actor, u32 state)
             func_80800354_chevilmumbo(actor, 0x11E3, 0);
             break;
         case 4:
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             if (!func_800D395C()) {
-                func_800D1000(0x47, 1, 0, 1, actor->unk0);
+                collectable_spawnItem(0x47, 1, 0, 1, actor->unk0);
                 func_808001F4_chevilmumbo(actor, 15, 0x20, 0);
                 actor->unk58 = 2.0f;
             } else {
@@ -321,7 +321,7 @@ void func_808003DC_chevilmumbo(Actor *actor, u32 state)
             break;
         case 9:
             func_808001F4_chevilmumbo(actor, 9, 0x20, 0);
-            func_800EE7F8(pos, actor->position);
+            ml_vec3f_copy(pos, actor->position);
             pos[1] -= 100.0f;
             _chexploder_entrypoint_3(actor, pos, 3);
             break;
@@ -332,10 +332,10 @@ void func_808003DC_chevilmumbo(Actor *actor, u32 state)
                 func_80800290_chevilmumbo(actor);
                 func_80090708(0);
             }
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             break;
         case 7:
-            func_800DA544(0xA32);
+            flag_setValueTrue(0xA32);
             func_808001F4_chevilmumbo(actor, 3, 0x20, 0);
     }
 }
@@ -345,20 +345,20 @@ void func_80800670_chevilmumbo(Actor *actor)
     f32 pos[3];
     f32(*spawn_points)[3];
 
-    spawn_points = func_80100094(actor, 0);
-    func_800EE7F8(pos, actor->position);
-    while (func_800EECE0(pos, actor->position) ||
-           func_800EEB40(pos, (f32 *) actor->actorData) < 62500.0f) {
-        func_800EE7F8(pos, spawn_points[func_800DC128(0, ((u8 *) spawn_points)[0x91])]);
+    spawn_points = actor_getAdditionalMem(actor, 0);
+    ml_vec3f_copy(pos, actor->position);
+    while (ml_vec3f_is_equal(pos, actor->position) ||
+           ml_vec3f_distance_sq(pos, (f32 *) actor->actorData) < 62500.0f) {
+        ml_vec3f_copy(pos, spawn_points[rand_iBounded(0, ((u8 *) spawn_points)[0x91])]);
     }
-    func_800EE7F8(actor->position, pos);
+    ml_vec3f_copy(actor->position, pos);
 }
 
 void func_80800774_chevilmumbo(EvilS *param_0)
 {
     func_801032B0(param_0, 0x816, *(u16 *) (*(u8 **) param_0 + 0x16));
     param_0->flag = 1;
-    _suexpression_entrypoint_4(func_80100094(param_0, 1), 0x77);
+    _suexpression_entrypoint_4(actor_getAdditionalMem(param_0, 1), 0x77);
 }
 
 // Switches the boss to a new state (exit logic, then enter logic).
@@ -367,7 +367,7 @@ s32 state;
 {
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 6:
             func_80800774_chevilmumbo(actor);
@@ -386,7 +386,7 @@ s32 state;
             func_8010A800(actor, 1);
             break;
         case 11:
-            func_8010A590(actor);
+            actor_enableCollision(actor);
             actor->unk64_16 = 1;
     }
     func_80102424(actor, state);
@@ -402,7 +402,7 @@ s32 state;
             data[0x8B] = 2;
             data[0x8C] = 2;
             data[0x8D] = 2;
-            func_800EE7F8(actor->position, D_8080427C_chevilmumbo);
+            ml_vec3f_copy(actor->position, D_8080427C_chevilmumbo);
             func_80800774_chevilmumbo(actor);
             actor->unk74_29 = 1;
             return;
@@ -410,7 +410,7 @@ s32 state;
             func_80800300_chevilmumbo(actor);
             return;
         case 1:
-            _suexpression_entrypoint_12(func_80100094(actor, 1), 0.0f, 0.0f);
+            _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 0.0f, 0.0f);
             return;
         case 5:
             func_808001F4_chevilmumbo(actor, 5, 0x20, 0);
@@ -448,9 +448,9 @@ s32 state;
             actor->unk74_29 = 0;
             return;
         case 14:
-            func_800EE7F8((f32 *) &actor->actorData[4], actor->position);
+            ml_vec3f_copy((f32 *) &actor->actorData[4], actor->position);
             *(f32 *) &actor->actorData[3] = 500.0f;
-            if (func_800DC298(0.5f)) {
+            if (rand_percentChance(0.5f)) {
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_80804190_chevilmumbo);
                 return;
@@ -469,7 +469,7 @@ s32 state;
             return;
         case 11:
             actor->unk58 = 0.0f;
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             actor->unk64_16 = 0;
             return;
         case 15:
@@ -497,12 +497,12 @@ s32 state;
 void func_80800C50_chevilmumbo(Actor *actor)
 {
     u8 *data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     actor->unk79_4++;
     data[0x93]--;
     switch (actor->unk79_4) {
         case 1:
-            if (func_800DC0C0() != 0.0f) {
+            if (rand_f() != 0.0f) {
                 data[0x87] = 2;
                 data[0x94] = 0;
             } else {
@@ -512,7 +512,7 @@ void func_80800C50_chevilmumbo(Actor *actor)
             }
             break;
         case 2:
-            if (func_800DC0C0() != 0.0f) {
+            if (rand_f() != 0.0f) {
                 data[0x89] = 2;
                 data[0x94] = 2;
             } else {
@@ -577,7 +577,7 @@ s32 func_80800E50_chevilmumbo(Actor *actor)
 void func_80800ECC_chevilmumbo(Actor *actor, s32 param_1)
 {
     u8 *data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (data[0x93] < 5) {
         if (!actor->unk6C_0)
             actor->unk6C_0 = 4;
@@ -594,8 +594,8 @@ void func_80800F60_chevilmumbo(Actor *actor, f32 *pos, void *rotation)
     f32 top[3];
     f32 bottom[3];
     f32 hit_pos[3];
-    func_800EE7F8(top, pos);
-    func_800EE7F8(bottom, pos);
+    ml_vec3f_copy(top, pos);
+    ml_vec3f_copy(bottom, pos);
     top[1] += 50.0f;
     bottom[1] -= 50.0f;
     if (func_800BEF00(top, bottom, hit_pos, actor->unk14)) {
@@ -614,7 +614,7 @@ void func_80800FF8_chevilmumbo(Actor *actor)
     func_800BA994((u8 *) effect, -75, (s32) actor->unk50, 150, -75, (s32) actor->unk50, 250);
     func_800BA22C(effect, 8);
     actor->unk50 += *(f32 *) ((u8 *) actor + 0x24);
-    if (func_800DC298(0.2f)) {
+    if (rand_percentChance(0.2f)) {
         *(f32 *) ((u8 *) actor + 0x24) = -*(f32 *) ((u8 *) actor + 0x24);
     }
 }
@@ -651,11 +651,11 @@ void func_808011F4_chevilmumbo(actor) Actor *actor;
     f32 angle;
     effect = func_800B53A4(4);
     angle = actor->unk58 * 720.0f;
-    func_800EEB9C(pos, angle, 30.0f);
-    func_800EF04C(pos, actor->position);
+    ml_vec3f_getVecFromYaw(pos, angle, 30.0f);
+    ml_vec3f_add(pos, actor->position);
     func_800BABB8(effect, pos, NULL, 1.0f, D_8080434C_chevilmumbo);
     func_800BA22C(effect, 4);
-    if (func_800DC298(0.4f))
+    if (rand_percentChance(0.4f))
         func_808011B8_chevilmumbo(actor);
 }
 
@@ -686,8 +686,8 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
     f32 player_pos[3];
     f32 value;
 
-    delta_time = func_800D8FF8();
-    data = func_80100094(actor, 0);
+    delta_time = time_getDelta();
+    data = actor_getAdditionalMem(actor, 0);
 
     if (actor->unk7C_12) {
         if (data->field_85 == 1) {
@@ -708,7 +708,7 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
     func_8008FB10(actor->position, actor->scale * 300.0f, actor->scale * -25.0f,
                   actor->scale * 150.0f);
 
-    _suexpression_entrypoint_10(func_80100094(actor, 1), actor->unk0, 0);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
 
     switch (actor->unk70_10) {
         default:
@@ -728,7 +728,7 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
                                                  D_80804178_chevilmumbo);
             }
 
-            if (data->field_90 == 0 && func_80090178(1)) {
+            if (data->field_90 == 0 && activePlayer_includedInTransformMask(1)) {
                 if (_subaddiedialog_entrypoint_3(actor->position, (s32) actor->rotation[1],
                                                  0x1F4, 0x5A, 6)) {
                     func_808007C4_chevilmumbo(actor, 2);
@@ -783,9 +783,9 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
                     ((EvilMumboActorBits *) actor)->frame = 0;
                     ((EvilMumboActorBits *) actor)->direction = 1;
                 }
-            } else if (func_800DC298(0.3f) && (s32) ((EvilMumboActorBits *) actor)->frame < 3) {
+            } else if (rand_percentChance(0.3f) && (s32) ((EvilMumboActorBits *) actor)->frame < 3) {
                 ((EvilMumboActorBits *) actor)->direction = 1;
-            } else if (func_800DC298(0.05f) && (s32) ((EvilMumboActorBits *) actor)->frame > 0) {
+            } else if (rand_percentChance(0.05f) && (s32) ((EvilMumboActorBits *) actor)->frame > 0) {
                 ((EvilMumboActorBits *) actor)->direction = 2;
             }
 
@@ -802,7 +802,7 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
             if (func_80101DDC(actor)) {
                 data->field_8F = 0;
                 func_808007C4_chevilmumbo(actor, 6);
-                func_800EE7F8(actor->position, D_8080427C_chevilmumbo);
+                ml_vec3f_copy(actor->position, D_8080427C_chevilmumbo);
             } else if (func_80101E14(actor, 0.87f)) {
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_808041D0_chevilmumbo);
@@ -827,7 +827,7 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
 
                     func_80800354_chevilmumbo(actor, 0x11E2, 0);
 
-                    func_800DA544(0xA33);
+                    flag_setValueTrue(0xA33);
                 }
             }
             break;
@@ -837,7 +837,7 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
                 data->field_8E = 1;
             }
 
-            if (func_800DC298(0.2f)) {
+            if (rand_percentChance(0.2f)) {
                 if (data->field_8D == 1) {
                     data->field_8D = 2;
                 } else {
@@ -847,7 +847,7 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
 
             if (func_80101DDC(actor)) {
                 _gcfrontend_entrypoint_9(0x2B);
-                func_800DA544(0x408);
+                flag_setValueTrue(0x408);
                 func_808007C4_chevilmumbo(actor, 8);
             } else if (func_80101E4C(actor, D_80804398_chevilmumbo)) {
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
@@ -880,13 +880,13 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
             } else if (func_80101E14(actor, 0.52f)) {
                 func_80108B04(actor, 1);
 
-                func_800C4140(((((s32) func_800DC178(18000.0f, 24000.0f) >> 5) & 0x3FF) << 11) +
-                                  ((u16) (u32) (func_800DC178(0.95f, 1.05f) * 1023.0f) << 21) +
+                func_800C4140(((((s32) rand_fBounded(18000.0f, 24000.0f) >> 5) & 0x3FF) << 11) +
+                                  ((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
                                   0x48F,
                               actor->position, 0x138809C4);
             } else if (func_80101E14(actor, 0.3f)) {
-                func_800C4140(((((s32) func_800DC178(18000.0f, 24000.0f) >> 5) & 0x3FF) << 11) +
-                                  ((u16) (u32) (func_800DC178(0.95f, 1.05f) * 1023.0f) << 21) +
+                func_800C4140(((((s32) rand_fBounded(18000.0f, 24000.0f) >> 5) & 0x3FF) << 11) +
+                                  ((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
                                   0x5F9,
                               actor->position, 0x138809C4);
             } else if (func_80101DDC(actor)) {
@@ -911,13 +911,13 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
                 case 10:
                     break;
                 case 2:
-                    if (!func_800DA298(0x6AD)) {
+                    if (!flag_getValue(0x6AD)) {
                         func_808003DC_chevilmumbo(actor, 0xA);
                     }
                     break;
 
                 case 6:
-                    if (func_800DA298(0xA33)) {
+                    if (flag_getValue(0xA33)) {
                         func_808003DC_chevilmumbo(actor, 8);
                     }
             }
@@ -966,7 +966,7 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
                 func_808007C4_chevilmumbo(actor, 0xB);
                 _subaddiefade_entrypoint_1(actor, 0);
             } else {
-                value = func_800F10B4(func_80101F24(actor), 0.66f, 0.95f, 255.0f, 0.0f);
+                value = ml_map_f(func_80101F24(actor), 0.66f, 0.95f, 255.0f, 0.0f);
 
                 _subaddiefade_entrypoint_1(actor, (s32) value);
 
@@ -995,7 +995,7 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
                 func_80800ECC_chevilmumbo(actor, 0);
                 break;
             } else {
-                value = func_800F10B4(func_80101F24(actor), 0.0f, 0.8f, 0, 255.0f);
+                value = ml_map_f(func_80101F24(actor), 0.0f, 0.8f, 0, 255.0f);
 
                 _subaddiefade_entrypoint_1(actor, (s32) value);
             }
@@ -1070,7 +1070,7 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
                         func_800FDC28(0);
                     }
 
-                    actor->unk58 -= func_800D8FF8();
+                    actor->unk58 -= time_getDelta();
 
                     if (func_80101DDC(actor) && actor->unk58 <= 0.0f) {
                         func_808003DC_chevilmumbo(actor, 4);
@@ -1078,7 +1078,7 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
                     break;
 
                 case 7:
-                    if (!func_800DA298(0xA32)) {
+                    if (!flag_getValue(0xA32)) {
                         func_808003DC_chevilmumbo(actor, 5);
                     }
             }
@@ -1123,7 +1123,7 @@ void func_8080129C_chevilmumbo(actor) Actor *actor;
 
 void func_808023E8_chevilmumbo(Actor *actor)
 {
-    if (func_80100094(actor, 1) != 0) {
+    if (actor_getAdditionalMem(actor, 1) != 0) {
         _suexpression_entrypoint_8(actor, 1);
     }
 }
@@ -1135,19 +1135,19 @@ void func_8080241C_chevilmumbo(actor) Actor *actor;
     s32 unk_2;
     s32 i;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     unk_2 = _glcutDll_entrypoint_20();
-    func_800EE7F8(actor->position, D_80804288_chevilmumbo);
-    if (func_800D0A9C(0x47, 1) && !unk_2 && !func_800D395C()) {
+    ml_vec3f_copy(actor->position, D_80804288_chevilmumbo);
+    if (collectable_isSpawned(0x47, 1) && !unk_2 && !func_800D395C()) {
         _chintrotext_entrypoint_2(1);
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
     state[0x91] = _gccubesearch_entrypoint_9(0x226, props, 10);
     i = 0;
     if (state[0x91] > 0) {
         do {
-            func_800EE88C(((f32(*)[3]) state)[i], props[i]->position);
+            ml_vec3s_to_vec3f(((f32(*)[3]) state)[i], props[i]->position);
             i++;
         } while (i < state[0x91]);
     }
@@ -1166,20 +1166,20 @@ void func_8080241C_chevilmumbo(actor) Actor *actor;
     if (!unk_2) {
         func_80108B04(actor, 0);
     }
-    func_800DA524(0xA32);
-    func_800DA524(0xA33);
+    flag_setValueFalse(0xA32);
+    flag_setValueFalse(0xA33);
     state[0x93] = 8;
     state[0x92] = 0;
-    actor->unk64_19 = func_800DA298(0x408);
+    actor->unk64_19 = flag_getValue(0x408);
     if (unk_2) {
         func_808007C4_chevilmumbo(actor, 21);
         return;
     }
-    if (func_800DA298(0x408)) {
+    if (flag_getValue(0x408)) {
         func_80800774_chevilmumbo(actor);
         func_808007C4_chevilmumbo(actor, 17);
         state[0x96] = 1;
-        func_800EE7F8(actor->position, D_8080427C_chevilmumbo);
+        ml_vec3f_copy(actor->position, D_8080427C_chevilmumbo);
         return;
     }
     func_808007C4_chevilmumbo(actor, 1);
@@ -1204,7 +1204,7 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
     s32 arg_lo;
     s32 arg_hi;
 
-    state = (char *) func_80100094(actor, 0);
+    state = (char *) actor_getAdditionalMem(actor, 0);
 
     switch (event) {
         case 0x32:
@@ -1352,9 +1352,9 @@ s32 func_80802618_chevilmumbo(Actor *actor, s32 event, s32 event_data)
                     Actor *spawned;
                     f32 spawn_pos[3];
                     if (actor->unk7C_12) {
-                        func_800EE7F8(spawn_pos, state + 0x78);
+                        ml_vec3f_copy(spawn_pos, state + 0x78);
                     } else {
-                        func_800EE7F8(spawn_pos, actor->position);
+                        ml_vec3f_copy(spawn_pos, actor->position);
                         spawn_pos[1] += 100.0f;
                     }
 
@@ -1514,8 +1514,8 @@ void func_8080300C_chevilmumbo(Actor *actor)
     }
     func_800BBCB8(actor->position, actor->position, 1.0f, 12, &D_808044A8_chevilmumbo);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80804220_chevilmumbo);
-    func_8010A570(actor);
-    func_800FFAB0(actor);
+    actor_disableCollision(actor);
+    actor_mark_delete(actor);
 }
 
 void func_808030AC_chevilmumbo(Actor *actor)
@@ -1526,17 +1526,17 @@ void func_808030AC_chevilmumbo(Actor *actor)
     f32 target[3];
     f32 turn;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     boss = func_80106790((s32) actor->unk3C);
-    boss_state[0] = func_80100094(boss, 0);
+    boss_state[0] = actor_getAdditionalMem(boss, 0);
     _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80804208_chevilmumbo);
     ((f32 *) actor->actorData)[0] += dt * 500.0f;
     if (actor->unk70_10 == 1) {
         func_800C8E54(actor->unk6C_0, actor->scale * 400.0f, actor->scale * 1000.0f);
         func_800C8E84(actor->unk6C_0, D_808044E4_chevilmumbo);
         func_800C8CB8(actor->unk6C_0, actor->position);
-        if (!func_800D0A9C(0x47, 1)) {
-            func_800EE7F8(target, (f32 *) boss->actorData);
+        if (!collectable_isSpawned(0x47, 1)) {
+            ml_vec3f_copy(target, (f32 *) boss->actorData);
             target[1] += 100.0f;
             actor->unk54 = func_800F1DF4(actor->position, target);
             actor->unk50 = func_800F1828(actor->position, target);
@@ -1566,7 +1566,7 @@ void func_808030AC_chevilmumbo(Actor *actor)
         if (actor->unk58 > 0.0f) {
             actor->unk58 -= dt;
         } else {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
         }
     }
 }
@@ -1585,7 +1585,7 @@ void func_80803388_chevilmumbo(Actor *actor)
     Vec3f target;
 
     boss = func_80106790(actor->unk3C);
-    boss_state = func_80100094(boss, 0);
+    boss_state = actor_getAdditionalMem(boss, 0);
     actor->scale = 0.4f;
     actor->unk6C_0 = func_800C8A98();
     if (boss_state[0x93] < 5)
@@ -1602,7 +1602,7 @@ void func_80803388_chevilmumbo(Actor *actor)
         *(f32 *) ((u8 *) actor + 0x34) = 0.7999878f;
     else
         *(f32 *) ((u8 *) actor + 0x34) = 0.3999939f;
-    func_800EE7F8(target.f, (f32 *) ((u8 *) boss + 0x18));
+    ml_vec3f_copy(target.f, (f32 *) ((u8 *) boss + 0x18));
     target.f[1] += 100.0f;
     actor->rotation[1] = func_800F1DF4(actor->position, target.f);
     actor->rotation[0] = func_800F1828(actor->position, target.f);
@@ -1628,7 +1628,7 @@ s32 func_808034C8_chevilmumbo(Actor *actor, s32 event, EvilMumboEvent event_data
             unk_0 = func_801040D0();
             func_801015D0(actor);
             func_800DF41C(unk_0);
-            func_800EFA4C(unk_1, ((f32 *) actor->actorData)[0], 0.0f, 0.0f);
+            ml_vec3f_assign_value(unk_1, ((f32 *) actor->actorData)[0], 0.0f, 0.0f);
             func_800D93A0(unk_2, unk_1);
             func_800DFF2C(unk_0, 0x2A, unk_2);
             break;
@@ -1643,7 +1643,7 @@ void func_808035A8_chevilmumbo(f32 *arg0, s32 arg1)
     arg0[0x11] = -arg0[0x11];
     func_80101970();
     func_800DF830(2);
-    func_800DE448(arg0 + 1, arg0 + 0x11, arg0[0xE], 0, func_800D674C(0x69E));
+    func_800DE448(arg0 + 1, arg0 + 0x11, arg0[0xE], 0, asset_load(0x69E));
     func_801018A4(arg0, arg1);
     arg0[0x11] = -arg0[0x11];
 }
@@ -1666,12 +1666,12 @@ void func_8080362C_chevilmumbo(Actor *actor, s32 state)
             actor->unk64_19 = 1;
             break;
         case 3:
-            func_800DA524(0xA33);
-            func_800EFA4C(actor->position, 0.0f, 0.0f, 0.0f);
+            flag_setValueFalse(0xA33);
+            ml_vec3f_assign_value(actor->position, 0.0f, 0.0f, 0.0f);
             break;
         case 1:
-            func_800DA524(0xA32);
-            func_800EE7F8(actor->position, actor->actorData);
+            flag_setValueFalse(0xA32);
+            ml_vec3f_copy(actor->position, actor->actorData);
             actor->unk64_16 = 0;
     }
     actor->unk58 = 0.0f;
@@ -1681,17 +1681,17 @@ void func_80803700_chevilmumbo(Actor *actor)
 {
     f32 dt;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     switch (actor->unk70_10) {
         case 1:
-            if (func_800DA298(0xA33)) {
+            if (flag_getValue(0xA33)) {
                 func_8080362C_chevilmumbo(actor, 2);
             }
             return;
         case 2:
             if (actor->unk58 <= 2.5f) {
-                func_800EFA20(actor->position, (f32 *) actor->actorData,
-                              func_800F10B4(actor->unk58, 0.0f, 2.5f, 1.0f, 0.0f));
+                ml_getScaledVec3f(actor->position, (f32 *) actor->actorData,
+                              ml_map_f(actor->unk58, 0.0f, 2.5f, 1.0f, 0.0f));
                 actor->unk58 += dt;
                 _subaddieaudioloop_entrypoint_4(actor, D_80804538_chevilmumbo, 1,
                                                 D_80804234_chevilmumbo);
@@ -1704,14 +1704,14 @@ void func_80803700_chevilmumbo(Actor *actor)
             func_8080362C_chevilmumbo(actor, 3);
             return;
         case 3:
-            if (func_800DA298(0xA32)) {
+            if (flag_getValue(0xA32)) {
                 func_8080362C_chevilmumbo(actor, 4);
             }
             break;
         case 4:
             if (actor->unk58 <= 3.0f) {
-                func_800EFA20(actor->position, (f32 *) actor->actorData,
-                              func_800F10B4(actor->unk58, 0.0f, 3.0f, 0.0f, 1.0f));
+                ml_getScaledVec3f(actor->position, (f32 *) actor->actorData,
+                              ml_map_f(actor->unk58, 0.0f, 3.0f, 0.0f, 1.0f));
                 actor->unk58 += dt;
                 _subaddieaudioloop_entrypoint_4(actor, D_80804538_chevilmumbo, 1,
                                                 D_80804234_chevilmumbo);
@@ -1731,7 +1731,7 @@ void func_80803918_chevilmumbo(s32 arg0)
 
 int func_80803920_chevilmumbo(s32 param_0)
 {
-    func_800EFA4C(param_0 + 0x18, -130.0f, 0.0f, -430.0f);
+    ml_vec3f_assign_value(param_0 + 0x18, -130.0f, 0.0f, -430.0f);
     func_8080362C_chevilmumbo(param_0, 1);
 }
 
@@ -1754,9 +1754,9 @@ void func_8080398C_chevilmumbo(u8 *effect, s32 param_1)
     f32 rotation[4];
     s32 boss_state;
 
-    boss_state = func_80100094(func_80106790(*(s32 *) ((u8 *) effect + 0x3C)), 0);
-    func_800EE7F8(effect + 4, boss_state + 0x78);
-    func_800EFA4C(rotation, 0, 0, 0);
+    boss_state = actor_getAdditionalMem(func_80106790(*(s32 *) ((u8 *) effect + 0x3C)), 0);
+    ml_vec3f_copy(effect + 4, boss_state + 0x78);
+    ml_vec3f_assign_value(rotation, 0, 0, 0);
     func_800DF47C(&func_801017D0, effect);
     func_800DE448(effect + 4, rotation, *(f32 *) ((u8 *) effect + 0x38), 0,
                   func_801039E4(*(s32 *) effect));
@@ -1778,7 +1778,7 @@ s32 state;
         case 4:
             actor->scale = 1.0f;
             ((f32 *) actor->actorData)[4] =
-                func_800F10B4(((f32 *) actor->actorData)[5], 0.0f, 1.0f, 0.0f, 0.2f);
+                ml_map_f(((f32 *) actor->actorData)[5], 0.0f, 1.0f, 0.0f, 0.2f);
             if (((f32 *) actor->actorData)[4] == 0.0f) {
                 ((f32 *) actor->actorData)[4] += 0.01f;
             }
@@ -1803,8 +1803,8 @@ void func_80803B50_chevilmumbo(Actor *actor)
     switch (actor->unk70_10) {
         case 2:
             *(f32 *) ((u8 *) actor + 0x2C) =
-                func_800F10B4(*(f32 *) ((u8 *) actor + 0x28), 0.0, 0.3, 1.0, 0.0);
-            if (func_800D9078((u8 *) actor + 0x28))
+                ml_map_f(*(f32 *) ((u8 *) actor + 0x28), 0.0, 0.3, 1.0, 0.0);
+            if (timer_reachedZero((u8 *) actor + 0x28))
                 func_80803A24_chevilmumbo(actor, 3);
             break;
         case 3:
@@ -1812,17 +1812,17 @@ void func_80803B50_chevilmumbo(Actor *actor)
                 actor->scale = 0.75f;
             else
                 actor->scale = 1.0f;
-            if (func_800D9078((u8 *) actor + 0x28))
+            if (timer_reachedZero((u8 *) actor + 0x28))
                 func_80803A24_chevilmumbo(actor, 4);
             break;
         case 4:
             *(f32 *) ((u8 *) actor + 0x2C) =
-                func_800F10B4(*(f32 *) ((u8 *) actor + 0x28), 0.0, 0.2, 0.0, 1.0);
-            if (func_800D9078((u8 *) actor + 0x28))
+                ml_map_f(*(f32 *) ((u8 *) actor + 0x28), 0.0, 0.2, 0.0, 1.0);
+            if (timer_reachedZero((u8 *) actor + 0x28))
                 func_80803A24_chevilmumbo(actor, 5);
             break;
         case 5:
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
 }
 
@@ -1831,7 +1831,7 @@ s32 func_80803C88_chevilmumbo(Actor *actor, s32 event, EvilMumboEvent event_data
     switch (event) {
         case 0x1F:
             func_800DF410(
-                (s32) func_800F10B4(*(f32 *) &actor->actorData[5], 0.0f, 1.0f, 0.0f, 255.0f));
+                (s32) ml_map_f(*(f32 *) &actor->actorData[5], 0.0f, 1.0f, 0.0f, 255.0f));
             func_800DF830(2);
             break;
         default:

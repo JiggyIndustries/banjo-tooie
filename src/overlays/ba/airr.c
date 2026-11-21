@@ -8,7 +8,7 @@
 void baairbar_entrypoint_0(PlayerState *self, s32 mode)
 {
     // Oxygenated water: no air meter needed.
-    if (func_800DA298(FLAG_0E9_MAGIC_SUNLIGHT_OXYGENATED_WATER) && _gclevel_entrypoint_4(0x10)) {
+    if (flag_getValue(FLAG_0E9_MAGIC_SUNLIGHT_OXYGENATED_WATER) && _gclevel_entrypoint_4(0x10)) {
         return;
     }
 
@@ -16,7 +16,7 @@ void baairbar_entrypoint_0(PlayerState *self, s32 mode)
         return;
     }
 
-    if (func_800F8B88() == 3) {
+    if (bs_getSplitStatus() == 3) {
         return;
     }
 

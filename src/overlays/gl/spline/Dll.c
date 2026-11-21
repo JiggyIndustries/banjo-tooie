@@ -76,7 +76,7 @@ extern void func_800E9EE8(s32);
 extern void rare_memcpy(void *, void *, s32);
 extern s32 func_800D7488(s16, s16);
 extern void func_800D87B0(void);
-extern u8 *func_800D674C(s32);
+extern u8 *asset_load(s32);
 extern SplineDllEvent *func_800D7570(s32);
 extern void *func_800D7520(s32);
 extern void func_800C84A4(void *, s32);
@@ -318,7 +318,7 @@ void glsplineDll_entrypoint_0(SplineDllState *state)
     state->unk_194 = 0;
     func_800D87B0();
     if (state->program_offsets != 0) {
-        script_data = func_800D674C(state->script_id);
+        script_data = asset_load(state->script_id);
         for (i = 0; i < state->path_count; i++) {
             event = func_800D7570(i);
             if (event && (event->unk_4 & 1) && (event->unk_C & 1) &&
@@ -394,7 +394,7 @@ void glsplineDll_entrypoint_2(u8 *set)
     word = func_80800C70_glsplineDll();
     if (word) {
         *(s32 *) (set + 0x198) = word;
-        script = func_800D674C(word);
+        script = asset_load(word);
         *(s32 *) (set + 0x1A0) = 0;
         for (state = 0, addr = (s32) script; state != 3; addr += 4) {
             if (state == 2) {

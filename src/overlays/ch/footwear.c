@@ -15,7 +15,7 @@ typedef struct {
     u32 unk24_22 : 10;
     u32 unk24_0 : 22;
 } FootData;
-extern s32 func_800DA298(s32);
+extern s32 flag_getValue(s32);
 extern s16 D_808006E6_chfootwear[][5];
 extern s16 D_808006E0_chfootwear[][5];
 extern s16 D_808006E2_chfootwear[][5];
@@ -30,8 +30,8 @@ extern s16 D_808006E4_chfootwear[][5];
 extern u8 D_80800754_chfootwear[];
 extern u8 D_80800768_chfootwear[];
 extern u8 D_80800774_chfootwear[];
-extern f32 func_800D8FF8(void);
-extern f32 func_800136E4(f32);
+extern f32 time_getDelta(void);
+extern f32 ml_normalizeAngle_f(f32);
 extern int func_800EFCD8(f32 *, f32, f32);
 extern f32 func_80102D78(Actor *, f32 *);
 extern int func_80102BF8(Actor *, f32, f32, f32);
@@ -66,7 +66,7 @@ void func_80800000_chfootwear(Actor *actor)
             *(s32 *) ((char *) actor + 0x2C) = 4;
     }
 
-    func_800EE7F8((f32 *) ((char *) actor + 0x18), (f32 *) ((char *) actor + 4), actor);
+    ml_vec3f_copy((f32 *) ((char *) actor + 0x18), (f32 *) ((char *) actor + 4), actor);
     *(f32 *) ((char *) actor + 0x50) = *(f32 *) ((char *) actor + 0x48);
     *(f32 *) ((char *) actor + 0x34) = 0.0f;
     func_80800424_chfootwear(actor, 1);
@@ -89,9 +89,9 @@ void func_808000B8_chfootwear(Actor *actor)
                                                      D_80800754_chfootwear, D_80800768_chfootwear);
                     func_800EFCD8(dir, ((f32 *) actor->actorData)[7], 40.0f);
                     dir[1] = 0.0f;
-                    func_800EE780(actor->position, (f32 *) actor->actorData, dir);
-                    ((f32 *) actor->actorData)[7] += 70.0f * func_800D8FF8();
-                    actor->rotation[1] = func_800136E4(((f32 *) actor->actorData)[7] + 90.0f);
+                    ml_vec3f_sum(actor->position, (f32 *) actor->actorData, dir);
+                    ((f32 *) actor->actorData)[7] += 70.0f * time_getDelta();
+                    actor->rotation[1] = ml_normalizeAngle_f(((f32 *) actor->actorData)[7] + 90.0f);
                     break;
                 case 1:
                     _subaddieaudioquick_entrypoint_3(actor, actor->position,
@@ -108,7 +108,7 @@ void func_808000B8_chfootwear(Actor *actor)
                     actor->unk54 = func_80102D78(actor, target);
                     func_80102BF8(actor, 0.1f, 3.0f, 120.0f);
             }
-            if (func_80800644_chfootwear(actor, func_800F54E4()) || _glcutDll_entrypoint_20()) {
+            if (func_80800644_chfootwear(actor, character_getActiveIndex()) || _glcutDll_entrypoint_20()) {
                 ((s32 *) actor->actorData)[4] = 255;
             } else {
                 ((s32 *) actor->actorData)[4] = 120;
@@ -123,7 +123,7 @@ void func_808000B8_chfootwear(Actor *actor)
             }
             break;
         case 2:
-            if (func_800D90A4(&((f32 *) actor->actorData)[3])) {
+            if (timer_reachedZero_dupe(&((f32 *) actor->actorData)[3])) {
                 func_80800424_chfootwear(
                     actor, D_808006E4_chfootwear[((u32 *) actor->actorData)[5]][0] ? 3 : 4);
             }
@@ -135,7 +135,7 @@ void func_808000B8_chfootwear(Actor *actor)
             }
             break;
         case 4:
-            if (func_800D90A4(&((f32 *) actor->actorData)[3])) {
+            if (timer_reachedZero_dupe(&((f32 *) actor->actorData)[3])) {
                 func_80800424_chfootwear(actor, 1);
             }
     }
@@ -151,7 +151,7 @@ s32 func_80800364_chfootwear(FootActor *actor, s32 msg_id, FootData *msg)
         // Matching: copy through the parameter's address needed for the match.
         msg_copy = *(FootData **) &msg;
         if (msg_copy->unk24_22 == 0) {
-            if (func_800DA298(0x64F)) {
+            if (flag_getValue(0x64F)) {
                 if (func_80800664_chfootwear(actor, msg_copy->unk1A_5)) {
                     actor->unk79_4 = msg_copy->unk1A_5;
                     func_80800424_chfootwear(actor, 2);
@@ -172,10 +172,10 @@ s32 state;
         case 1:
             _subaddieDll_entrypoint_4(actor, 0);
             actor->unk64_16 = 1;
-            func_8010A590(actor);
+            actor_enableCollision(actor);
             break;
         case 2:
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             _fxsparkle_entrypoint_1(actor->position,
                                     D_808006E6_chfootwear[*(s32 *) ((u8 *) actor + 0x2C)][0]);
             _subaddieDll_entrypoint_4(actor, 1);
@@ -202,13 +202,13 @@ s32 func_8080050C_chfootwear(Actor *actor, s32 player, s32 commit)
     if (!func_800F65D0(player)) {
         return 0;
     }
-    if (!func_800C6E38(D_808006E0_chfootwear[*(s32 *) ((u8 *) actor + 0x2C)][0])) {
+    if (!ability_getValue(D_808006E0_chfootwear[*(s32 *) ((u8 *) actor + 0x2C)][0])) {
         if (commit && D_808006E8_chfootwear[*(s32 *) ((u8 *) actor + 0x2C)][0]) {
             _sudialog_entrypoint_0(D_808006E8_chfootwear[*(s32 *) ((u8 *) actor + 0x2C)][0], 0xE);
         }
         return 0;
     }
-    if (!func_800F64A4(player, 0x501)) {
+    if (!character_includedInTransformMask(player, 0x501)) {
         return 0;
     }
     if (commit &&

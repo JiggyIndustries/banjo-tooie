@@ -5,8 +5,8 @@
 extern int D_808000E0_chcoderoomdoor[];
 extern u8 D_80800128_chcoderoomdoor[];
 extern u8 D_80800170_chcoderoomdoor[];
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
 
 int chcoderoomdoor_entrypoint_0()
@@ -20,14 +20,14 @@ s32 func_8080000C_chcoderoomdoor(Actor *actor, s32 msg, s32 data)
 
     switch (msg) {
         case 0x40:
-            func_800EE7F8(pos, actor->position);
-            func_800EF1B8(pos, actor->rotation[1], -100.0f);
+            ml_vec3f_copy(pos, actor->position);
+            ml_translateAngleDist(pos, actor->rotation[1], -100.0f);
             _chexploder_entrypoint_3(actor, pos, 0xF);
             break;
         case 0x90:
             func_800BABB8(0, actor->position, actor->position, 1.0f, D_80800128_chcoderoomdoor);
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800170_chcoderoomdoor);
-            func_800DA544(0x366);
+            flag_setValueTrue(0x366);
             break;
         default:
             return 0;

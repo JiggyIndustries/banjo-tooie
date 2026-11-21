@@ -12,7 +12,7 @@ typedef struct {
     u8 active : 1;
     u8 pad_2 : 6;
 } BoggyBoyState;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 typedef union {
     s32 word;
     s16 half[2];
@@ -47,7 +47,7 @@ typedef struct {
     u32 local_1 : 1;
     u32 pad_2 : 14;
 } BoggyBoyDialogFlags;
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern f32 func_801028C4(void *, f32 *, f32, f32, f32);
 extern f32 func_80102D78(void *, f32 *);
 extern void func_80102BF8(void *, f32, f32, f32);
@@ -94,14 +94,14 @@ int chboggyboy_entrypoint_0()
 void func_8080000C_chboggyboy(actor) Actor *actor;
 {
     BoggyBoyState *state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (!_chboggykids_entrypoint_0(actor)) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
     *(f32 *) &actor->actorData[3] = 300.0f;
-    if (!func_800DA298(0xB8))
-        func_8010A570(actor);
+    if (!flag_getValue(0xB8))
+        actor_disableCollision(actor);
     else
         state->active = 1;
     _subaddieDll_entrypoint_1(actor);
@@ -122,12 +122,12 @@ func_808000B8_chboggyboy(Actor *actor)
     f32 goal[3];
     char *expression;
 
-    state = (char *) func_80100094(actor, 0);
-    timer_done = func_800D90A4((char *) actor + 0x58);
+    state = (char *) actor_getAdditionalMem(actor, 0);
+    timer_done = timer_reachedZero_dupe((char *) actor + 0x58);
 
-    expression = (char *) func_80100094(actor, 1);
+    expression = (char *) actor_getAdditionalMem(actor, 1);
     if (expression != 0) {
-        expression = (char *) func_80100094(actor, 1);
+        expression = (char *) actor_getAdditionalMem(actor, 1);
         _suexpression_entrypoint_10(expression, *(s32 *) ((char *) actor + 0), 0);
     }
 
@@ -135,9 +135,9 @@ func_808000B8_chboggyboy(Actor *actor)
         case 1:
             if (!_subaddiedialog_entrypoint_8(actor, (char *) actor + 4, D_80800D00_chboggyboy,
                                               D_80800C00_chboggyboy, 3) &&
-                func_800DA298(D_80800D00_chboggyboy[0]) && timer_done) {
+                flag_getValue(D_80800D00_chboggyboy[0]) && timer_done) {
                 func_80102924(actor,
-                              *(f32 *) ((char *) actor + 0x48) + func_800DC178(90.0f, 270.0f));
+                              *(f32 *) ((char *) actor + 0x48) + rand_fBounded(90.0f, 270.0f));
 
                 func_80102424(actor, 3);
                 *(s16 *) (state + 0x14) = 0;
@@ -152,7 +152,7 @@ func_808000B8_chboggyboy(Actor *actor)
             func_80102BF8(actor, 0.2f, 60.0f, 180.0f);
 
             if (func_80102CF4(actor, 15.0f)) {
-                *(f32 *) ((char *) actor + 0x58) = func_800DC178(8.0f, 12.0f);
+                *(f32 *) ((char *) actor + 0x58) = rand_fBounded(8.0f, 12.0f);
 
                 func_80102424(actor, 2);
             }
@@ -186,13 +186,13 @@ func_808000B8_chboggyboy(Actor *actor)
                     *(s16 *) (state + 0x14) = 0;
                 } else if (timer_done) {
                     func_80102424(actor, 1);
-                    *(f32 *) ((char *) actor + 0x58) = func_800DC178(4.0f, 6.0f);
+                    *(f32 *) ((char *) actor + 0x58) = rand_fBounded(4.0f, 6.0f);
                 }
             }
             break;
 
         case 5: {
-            func_800EE88C(target, state);
+            ml_vec3s_to_vec3f(target, state);
 
             if (func_801028C4(actor, target, 0.2f, 30.0f, 180.0f) < 40.0f) {
                 func_80102424(actor, 6);
@@ -200,7 +200,7 @@ func_808000B8_chboggyboy(Actor *actor)
         } break;
 
         case 6: {
-            func_800EE88C(goal, state);
+            ml_vec3s_to_vec3f(goal, state);
 
             *(f32 *) ((char *) actor + 0x54) = func_80102D78(actor, goal);
 
@@ -290,11 +290,11 @@ void func_808006C4_chboggyboy(Actor *actor, s32 msg, BoggyBoyMessage32 param_2)
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x108A:
-            func_800DA544(0x8C);
-            func_80101180(0x13F, 0x23, 0);
+            flag_setValueTrue(0x8C);
+            event_sendToActorsOfType(0x13F, 0x23, 0);
             func_80102424(actor, 5);
             _subaddieDll_entrypoint_4(actor, 1);
             func_808009F4_chboggyboy(actor);
@@ -306,7 +306,7 @@ void func_808006C4_chboggyboy(Actor *actor, s32 msg, BoggyBoyMessage32 param_2)
         default:
             switch (_subaddiedialog_entrypoint_9(actor, msg, D_80800C00_chboggyboy, 3)) {
                 case 1:
-                    func_8010A590(actor);
+                    actor_enableCollision(actor);
                     ((BoggyBoyFlags109 *) state)->local_1 = 1;
                 case 2:
                     func_80102924(actor, actor->rotation[1] + 180.0f);
@@ -324,7 +324,7 @@ s32 actor;
 {
     s32 state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     _subaddiefx_entrypoint_1(actor, state + 0x18);
     func_80800AD0_chboggyboy(actor);
 }
@@ -335,15 +335,15 @@ s32 actor;
     u8 *state;
     s8 _sfpad[8]; // Matching: unused stack padding needed for the match.
     s16 unk_0[2];
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     *(s16 *) ((char *) state + 6) = _glsplinefind_entrypoint_0(0x3A1, unk_0);
-    func_800EE940(state, unk_0);
+    ml_vec3f_to_vec3s(state, unk_0);
 }
 
 void func_8080086C_chboggyboy(actor) Actor *actor;
 {
     BoggyBoyUpdate *state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
 
 if (state->timed) {
     if (func_800D9154(&state->timer, 1.6f)) {
@@ -353,7 +353,7 @@ if (state->timed) {
 
 if (actor->unk70_10 == 0x10) {
     if (!state->active)
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
 } else {
 
 func_80105834(actor);
@@ -365,7 +365,7 @@ if (func_80105A5C(actor)) {
         func_80102424(actor, 0x10);
         actor->unk64_16 = 0;
     } else {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     }
 }
 
@@ -377,10 +377,10 @@ void func_80800978_chboggyboy(Actor *actor, s32 param_1)
 {
     BoggyBoyDialogFlags *flags;
 
-    flags = func_80100094(actor, 0);
+    flags = actor_getAdditionalMem(actor, 0);
     _subaddiedialog_entrypoint_11(actor->unk0, 0x108A, 0xE, actor->position, 0x3B);
     func_80102424(actor, 0xE);
-    func_8010A570(actor);
+    actor_disableCollision(actor);
     flags->local_0 = 1;
     flags->local_1 = 0;
 }
@@ -399,22 +399,22 @@ void func_808009F4_chboggyboy(arg) Actor *arg;
     }
     _subaddiedialog_entrypoint_11(*((s32 *) (((char *) actor) + 0x0)), dialog_id, 0xF,
                                   (u32 *) actor + 1, 0x3B);
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     *((u8 *) (((char *) state) + 0x16)) = ((*((u8 *) (((char *) state) + 0x16))) & 0xFF) | 0x20;
 }
 
 s32 func_80800A64_chboggyboy(Actor *this)
 {
-    if (!func_80100094(this, 1)) {
+    if (!actor_getAdditionalMem(this, 1)) {
         _suexpression_entrypoint_7(this, 1, 0x3B);
-        _suexpression_entrypoint_12(func_80100094(this, 1), 0x42700000, 0x41A00000);
-        _suexpression_entrypoint_17(func_80100094(this, 1), 0x3E8);
+        _suexpression_entrypoint_12(actor_getAdditionalMem(this, 1), 0x42700000, 0x41A00000);
+        _suexpression_entrypoint_17(actor_getAdditionalMem(this, 1), 0x3E8);
     }
 }
 
 s32 func_80800AD0_chboggyboy(this) Actor *this;
 {
-    if (func_80100094(this, 1) != 0) {
+    if (actor_getAdditionalMem(this, 1) != 0) {
         _suexpression_entrypoint_8(this, 1);
     }
 }

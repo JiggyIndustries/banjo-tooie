@@ -166,7 +166,7 @@ void gspropprop_entrypoint_3(u8 *prop, s32 arg1)
     f32 pos[3];
     f32 rot[3];
     void *model;
-    func_800EE88C(pos, prop + 4);
+    ml_vec3s_to_vec3f(pos, prop + 4);
     if ((*(u32 *) (prop + 8) << 30) >> 31) {
         model = (void *) _gsproplookup_entrypoint_0(prop);
         rot[0] = 0.0f;

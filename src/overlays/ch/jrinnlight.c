@@ -18,7 +18,7 @@ s32 func_80800038_chjrinnlight(Actor *actor, s32 msg, s32 arg)
 {
     switch (msg) {
         case 0x95:
-            if (func_800DA298(0x3A9)) {
+            if (flag_getValue(0x3A9)) {
                 *(s32 *) &actor->unk58 = func_800C8A98();
                 func_800C8CB8(*(s32 *) &actor->unk58, actor->position);
                 func_800C8E54(*(s32 *) &actor->unk58, 500.0f, 700.0f);

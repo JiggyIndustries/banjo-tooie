@@ -31,7 +31,7 @@ int chplatuegrill_entrypoint_0()
 
 s32 func_808000A0_chplatuegrill(Actor *this)
 {
-    if (func_800DA298(0x3EA) != 0) {
+    if (flag_getValue(0x3EA) != 0) {
         this->unk58 = 0.0f;
         func_80102424(this, 2);
     }
@@ -46,7 +46,7 @@ void func_808000DC_chplatuegrill(u8 *actor)
     if (state != 2) {
         if ((state == 3) && (func_80101DDC() != 0)) {
             func_80102424(actor, 2);
-            func_80101180(0x518, 7, 0);
+            event_sendToActorsOfType(0x518, 7, 0);
         }
     } else {
         func_80103110(actor, 0);

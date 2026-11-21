@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern int D_80801240_chamazongoldhordeofficial[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void func_8010A3E8(Actor *, f32);
 typedef struct {
     s16 pos[3];
@@ -17,17 +17,17 @@ extern s16 D_808012D0_chamazongoldhordeofficial[];
 extern f32 D_808012DC_chamazongoldhordeofficial[];
 extern s16 D_808012F4_chamazongoldhordeofficial[];
 extern s32 D_808012FC_chamazongoldhordeofficial[];
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 
 extern s32 func_80101E14(Actor *, f32);
 extern void _subaddieskeleton_entrypoint_2(Unk80132ED0 *, s32, f32 *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
 extern void func_800BA994(s32, s32, s16, s32, s32, s32, s32);
 extern void func_800BA670(s32, s32);
 extern void func_800BA22C(s32, s32);
 extern s32 func_800F640C(s32, s32);
-extern s32 func_800F54E4(void);
+extern s32 character_getActiveIndex(void);
 extern s32 func_8008FE14(void);
 extern s32 D_80801324_chamazongoldhordeofficial[];
 extern s32 D_80801340_chamazongoldhordeofficial[];
@@ -59,18 +59,18 @@ extern s32 D_80801294_chamazongoldhordeofficial[];
 extern s32 D_808012A0_chamazongoldhordeofficial[];
 extern s32 D_808012BC_chamazongoldhordeofficial[];
 extern void _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_80102924(Actor *, f32);
 extern void func_80102B2C(Actor *, f32);
 extern s32 func_80102CF4(Actor *, f32);
 extern f32 func_800F5F7C(s32);
 extern f32 func_8010CD28(Actor *);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void func_8008F990(f32 *, f32);
 extern void func_8010D5DC(Unk80132ED0 *);
 extern void func_800902E4(f32 *, f32, s32, Actor **);
 extern u8 D_808011C0_chamazongoldhordeofficial[];
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 func_800F0064(f32 *, f32, f32 *);
 extern f32 func_80102D78(Actor *, f32 *);
 void func_80800DB4_chamazongoldhordeofficial();
@@ -88,7 +88,7 @@ void func_8080000C_chamazongoldhordeofficial(Actor *actor)
     u8 *data;
     s32 i;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     func_8010A3E8(actor, 0.65f);
     _subaddieDll_entrypoint_10(0x125, data);
     *(s16 *) (data + 8) = -999;
@@ -103,8 +103,8 @@ void func_8080000C_chamazongoldhordeofficial(Actor *actor)
     func_80800DB4_chamazongoldhordeofficial(actor, -1);
     _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_1(0x127, actor->position),
                               (u8 *) actor + 0x18);
-    _susubgame_entrypoint_0(actor, (u8 *) func_80100094(actor, 0) + 0x6C, 0);
-    _susubgame_entrypoint_12((u8 *) func_80100094(actor, 0) + 0x6C,
+    _susubgame_entrypoint_0(actor, (u8 *) actor_getAdditionalMem(actor, 0) + 0x6C, 0);
+    _susubgame_entrypoint_12((u8 *) actor_getAdditionalMem(actor, 0) + 0x6C,
                              (s32 *) D_808011C0_chamazongoldhordeofficial);
 }
 
@@ -124,8 +124,8 @@ void func_80800150_chamazongoldhordeofficial(Actor *actor)
     f32 cam_pos[3];
     f32 target_pos[3];
 
-    state = func_80100094(actor, 0);
-    _suexpression_entrypoint_10(func_80100094(actor, 1), actor->unk0, 0);
+    state = actor_getAdditionalMem(actor, 0);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
     _sudeflect_entrypoint_0(actor->position, 150.0f, 150.0f, 10);
     switch (actor->unk70_10) {
         case 1:
@@ -150,7 +150,7 @@ void func_80800150_chamazongoldhordeofficial(Actor *actor)
         case 3:
             func_80800E64_chamazongoldhordeofficial((s32) actor);
             func_80102924(actor, (f32) (state->unk_58[state->patrol_index] * 2));
-            func_80102B2C(actor, func_800D8FF8() * 180.0f);
+            func_80102B2C(actor, time_getDelta() * 180.0f);
             if (func_80102CF4(actor, 10.0f)) {
                 func_80102424(actor, 4);
             }
@@ -173,7 +173,7 @@ void func_80800150_chamazongoldhordeofficial(Actor *actor)
             func_80800E64_chamazongoldhordeofficial((s32) actor);
             func_80102924(actor,
                           (f32) (state->unk_58[state->patrol_index] * 2 + state->direction * 120));
-            func_80102B2C(actor, func_800D8FF8() * 630.0f);
+            func_80102B2C(actor, time_getDelta() * 630.0f);
             if (func_80102CF4(actor, 10.0f)) {
                 if (state->direction == 1) {
                     state->direction = -1;
@@ -195,17 +195,17 @@ void func_80800150_chamazongoldhordeofficial(Actor *actor)
             func_8010CEAC(actor);
             break;
         case 10:
-            player = func_800F54E4();
+            player = character_getActiveIndex();
             func_8010CEAC(actor);
             if (!actor->unk64_19 && func_800F5F7C(player) < 10.0f &&
-                func_800F56AC(player) != 0x12 && func_800F64A4(player, 1)) {
-                func_800EEB9C(cam_pos, func_8010CD28(actor), 400.0f);
-                func_800EF04C(cam_pos, actor->position);
+                func_800F56AC(player) != 0x12 && character_includedInTransformMask(player, 1)) {
+                ml_vec3f_getVecFromYaw(cam_pos, func_8010CD28(actor), 400.0f);
+                ml_vec3f_add(cam_pos, actor->position);
                 func_8008F8B0();
                 func_8008F904(func_8010D5DC, actor->unk0);
                 func_8008F8D8(1);
                 func_8008F990(cam_pos, 300.0f);
-                _susubgame_entrypoint_6(actor, (u8 *) func_80100094(actor, 0) + 0x6C, 0x12,
+                _susubgame_entrypoint_6(actor, (u8 *) actor_getAdditionalMem(actor, 0) + 0x6C, 0x12,
                                         0x60, 0);
                 func_80102424(actor, 7);
                 actor->unk64_19 = 1;
@@ -216,10 +216,10 @@ void func_80800150_chamazongoldhordeofficial(Actor *actor)
             func_80800E94_chamazongoldhordeofficial(actor);
             func_800902E4(actor->position, 500.0f, 0x1D9, &actor);
             if (func_8008FE14() == 0x1D9 && func_80090818()) {
-                func_800EEB9C(target_pos, func_8010CD28(actor), 200.0f);
-                func_800EF04C(target_pos, actor->position);
+                ml_vec3f_getVecFromYaw(target_pos, func_8010CD28(actor), 200.0f);
+                ml_vec3f_add(target_pos, actor->position);
                 func_80090768(target_pos);
-                func_800DA544(0x5A);
+                flag_setValueTrue(0x5A);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xF2D, 0xE, actor->position, 0x31);
                 func_80102424(actor, 6);
             }
@@ -231,8 +231,8 @@ int func_80800630_chamazongoldhordeofficial(s32 actor)
     s32 actor_ref;
     actor_ref = actor | 0; // Matching: `| 0` is needed for the match.
     _suexpression_entrypoint_8(actor_ref, 1);
-    if (_susubgame_entrypoint_2(actor_ref, (s32) func_80100094(actor_ref, 0) + 0x6C)) {
-        _susubgame_entrypoint_4(actor_ref, (s32) func_80100094(actor_ref, 0) + 0x6C);
+    if (_susubgame_entrypoint_2(actor_ref, (s32) actor_getAdditionalMem(actor_ref, 0) + 0x6C)) {
+        _susubgame_entrypoint_4(actor_ref, (s32) actor_getAdditionalMem(actor_ref, 0) + 0x6C);
     }
 }
 
@@ -271,39 +271,39 @@ s32 func_808006F8_chamazongoldhordeofficial(u8 *actor, s32 event, s32 payload)
             }
             return 3;
         case 0x52:
-            func_800EFA4C(view_pos, 0, func_8010CD28(actor), 0);
+            ml_vec3f_assign_value(view_pos, 0, func_8010CD28(actor), 0);
             _gcdialogcamera_entrypoint_3(&D_808011C0_chamazongoldhordeofficial,
                                          *(s32 *) (actor + 0x38));
             _gcdialogcamera_entrypoint_5(view_pos);
             break;
         case 0x57:
-            return _susubgame_entrypoint_3(actor, (s32) func_80100094(actor, 0) + 0x6C,
+            return _susubgame_entrypoint_3(actor, (s32) actor_getAdditionalMem(actor, 0) + 0x6C,
                                            payload & 0xFFFF, (u32) (payload & 0xFFFF0000) >> 0x10);
         case 0x95:
             _suexpression_entrypoint_7(actor, 1, 0x31);
-            _suexpression_entrypoint_12(func_80100094(actor, 1), 0x42A00000, 0x41200000);
-            if (func_800DA298(0x5A) != 0 || _glcutDll_entrypoint_20() != 0) {
+            _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 0x42A00000, 0x41200000);
+            if (flag_getValue(0x5A) != 0 || _glcutDll_entrypoint_20() != 0) {
                 func_80102424(actor, 6);
                 if (_glcutDll_entrypoint_20() == 0) {
                     func_80108B04(actor, 0);
                 }
-                if (func_800DA298(0x59C) == 0 && _glcutDll_entrypoint_20() == 0) {
-                    _susubgame_entrypoint_5(actor, (s32) func_80100094(actor, 0) + 0x6C, 3, 1,
+                if (flag_getValue(0x59C) == 0 && _glcutDll_entrypoint_20() == 0) {
+                    _susubgame_entrypoint_5(actor, (s32) actor_getAdditionalMem(actor, 0) + 0x6C, 3, 1,
                                             0x2000);
                     _subaddiedialog_entrypoint_11(*(s32 *) actor, 0xF59, 0xE, actor + 4, 0x31);
                 }
-            } else if (func_80800C18_chamazongoldhordeofficial() != 0 && func_8008FD48() == 1) {
+            } else if (func_80800C18_chamazongoldhordeofficial() != 0 && activePlayer_getTransformation() == 1) {
                 func_80800690_chamazongoldhordeofficial(actor);
                 func_80102424(actor, 0xA);
-            } else if (func_800EA090() == 1 && func_800DA298(0x59C) == 0 && func_8008FD48() == 1) {
+            } else if (func_800EA090() == 1 && flag_getValue(0x59C) == 0 && activePlayer_getTransformation() == 1) {
                 func_80800690_chamazongoldhordeofficial(actor);
-                func_800EEB9C(focus_pos, *(f32 *) (actor + 0x48), 3e+02f);
-                func_800EF04C(focus_pos, actor + 4);
+                ml_vec3f_getVecFromYaw(focus_pos, *(f32 *) (actor + 0x48), 3e+02f);
+                ml_vec3f_add(focus_pos, actor + 4);
                 func_8008F8B0();
                 func_8008F904(&func_8010D5DC, *(s32 *) actor);
                 func_8008F8D8(1);
                 func_8008F990(focus_pos, 3e+02f);
-                _susubgame_entrypoint_6(actor, (s32) func_80100094(actor, 0) + 0x6C, 0xF, 0x60,
+                _susubgame_entrypoint_6(actor, (s32) actor_getAdditionalMem(actor, 0) + 0x6C, 0xF, 0x60,
                                         0);
                 func_80102424(actor, 9);
             } else {
@@ -336,8 +336,8 @@ void func_80800A84_chamazongoldhordeofficial(Actor *actor)
             if (func_80101E14(actor, D_808012DC_chamazongoldhordeofficial[i])) {
                 _subaddieskeleton_entrypoint_2(actor->unk0,
                                                D_808012D0_chamazongoldhordeofficial[i], spawn_pos);
-                yaw[0] = func_800136E4(actor->rotation[1] + 180.0f - 45.0f);
-                yaw[1] = func_800136E4(yaw[0] + 90.0f);
+                yaw[0] = ml_normalizeAngle_f(actor->rotation[1] + 180.0f - 45.0f);
+                yaw[1] = ml_normalizeAngle_f(yaw[0] + 90.0f);
                 for (i = 0; D_808012F4_chamazongoldhordeofficial[i] != -1; i++) {
                     effect =
                         func_800BABB8(0, spawn_pos, NULL, 1.0f, D_808012FC_chamazongoldhordeofficial);
@@ -354,16 +354,16 @@ void func_80800A84_chamazongoldhordeofficial(Actor *actor)
 // True while the player holds the Golden Relic.
 int func_80800C18_chamazongoldhordeofficial(void)
 {
-    return func_800F640C(func_800F54E4(), 0x1D9) != 0 || func_8008FE14() == 0x1D9;
+    return func_800F640C(character_getActiveIndex(), 0x1D9) != 0 || func_8008FE14() == 0x1D9;
 }
 
 // Talks to the player; dialog depends on whether the relic was returned (flag 0x5A).
 s32 func_80800C60_chamazongoldhordeofficial(s32 actor)
 {
-    if (func_800F56AC(func_800F54E4()) == 0x12) {
+    if (func_800F56AC(character_getActiveIndex()) == 0x12) {
         return 0;
     }
-    if (func_800DA298(0x5A) != 0) {
+    if (flag_getValue(0x5A) != 0) {
         return _subaddiedialog_entrypoint_7(actor, actor + 4,
                                             &D_80801340_chamazongoldhordeofficial);
     }
@@ -377,14 +377,14 @@ void func_80800CD8_chamazongoldhordeofficial(s32 actor, s32 dialog_id, s32 unk_2
     s32 actor_ref = actor;
     switch (dialog_id) {
         case 0xF2D:
-            _susubgame_entrypoint_4(actor_ref, (s32) func_80100094(actor_ref, 0) + 0x6C);
-            func_800D1000(5, 1, 0, 1, 0);
+            _susubgame_entrypoint_4(actor_ref, (s32) actor_getAdditionalMem(actor_ref, 0) + 0x6C);
+            collectable_spawnItem(5, 1, 0, 1, 0);
             _capod_entrypoint_13(*(s32 *) ((char *) actor_ref + 0x0), 0, 4, 0x2830);
             return;
         case 0xF0D:
         case 0xF59:
-            _susubgame_entrypoint_4(actor_ref, (s32) func_80100094(actor_ref, 0) + 0x6C);
-            func_800DA544(0x59C);
+            _susubgame_entrypoint_4(actor_ref, (s32) actor_getAdditionalMem(actor_ref, 0) + 0x6C);
+            flag_setValueTrue(0x59C);
             _glcutDll_entrypoint_6(0xB8, 0xD);
             return;
         default:
@@ -399,16 +399,16 @@ s32 prev_index;
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     do {
-        state[0x67] = func_800DC128(0, state[0x48] - 1);
+        state[0x67] = rand_iBounded(0, state[0x48] - 1);
     } while (prev_index == state[0x67]);
     *(f32 *) &actor->actorData[3] = 700.0f;
 }
 
 void func_80800E18_chamazongoldhordeofficial(actor) void *actor;
 {
-    void *state = func_80100094(actor, 0);
+    void *state = actor_getAdditionalMem(actor, 0);
     func_80800DB4_chamazongoldhordeofficial(actor, ((u8 *) state)[0x67]);
     func_80102424(actor, 2);
     *(s16 *) ((u8 *) state + 0x8) = -999;
@@ -430,7 +430,7 @@ void func_80800E94_chamazongoldhordeofficial(Actor *actor)
                                      D_808011D0_chamazongoldhordeofficial,
                                      D_80801368_chamazongoldhordeofficial);
     if (func_80101E14(actor, 0.5f)) {
-        state = func_80100094(actor, 0);
+        state = actor_getAdditionalMem(actor, 0);
         state->cycles++;
         limit = _glcutDll_entrypoint_20() ? 1 : 5;
         if (limit < state->cycles) {
@@ -451,9 +451,9 @@ int func_80800F40_chamazongoldhordeofficial(Actor *actor, s32 x, s32 z)
     target[1] = actor->position[1];
     target[2] = z;
     if (func_800F0064(actor->position, 200.0f, target))
-        turn = func_800D8FF8() * 630.0f;
+        turn = time_getDelta() * 630.0f;
     else
-        turn = func_800D8FF8() * 180.0f;
+        turn = time_getDelta() * 180.0f;
     func_80102924(actor, func_80102D78(actor, target));
     func_80102B2C(actor, turn);
     reached = func_800F0064(actor->position, 80.0f, target);
@@ -468,8 +468,8 @@ void func_80801060_chamazongoldhordeofficial(Actor *actor)
     f32 pos[3];
     Actor *relic;
 
-    func_800EEB9C(pos, actor->rotation[1], 200.0f);
-    func_800EF04C(pos, actor->position);
+    ml_vec3f_getVecFromYaw(pos, actor->rotation[1], 200.0f);
+    ml_vec3f_add(pos, actor->position);
     relic = (Actor *) func_80108528(0x1D9, pos, 0, &actor);
     relic->rotation[1] = func_800F1DCC(actor->rotation[1], 180.0f);
 }

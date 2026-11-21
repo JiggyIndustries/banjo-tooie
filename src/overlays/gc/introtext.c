@@ -17,7 +17,7 @@ int func_808001AC_gcintrotext();
 // Sets the progress flag that disables the intro text cards.
 void gcintrotext_entrypoint_0()
 {
-    func_800DA544(FLAG2_6CB_UNK);
+    flag_setValueTrue(FLAG2_6CB_UNK);
 }
 
 // Tests the progress flag.
@@ -36,7 +36,7 @@ s32 gcintrotext_entrypoint_2(s32 map, s32 *out_text, s32 *out_style)
 {
     IntroTextRecord *record;
     if (map == -1)
-        map = func_800EA05C();
+        map = map_getCurrent();
     record = func_808000C8_gcintrotext(map);
     if (record == NULL)
         return -1;

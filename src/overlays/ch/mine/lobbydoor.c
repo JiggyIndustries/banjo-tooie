@@ -5,13 +5,13 @@
 
 extern int D_808001F0_chminelobbydoor[];
 extern int _chdoormake_entrypoint_3(s32, f32, s32, s32, s32, s32);
-extern s32 func_800C6E38(s32);
+extern s32 ability_getValue(s32);
 extern void _subaddiedialog_entrypoint_7(Actor *, f32 *, void *);
 typedef union {
     s32 word;
     s16 half[2];
 } DoorEventData;
-extern void func_8010108C(Actor *, s32, s32);
+extern void event_sendToActor(Actor *, s32, s32);
 extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
 
 int chminelobbydoor_entrypoint_0()
@@ -22,7 +22,7 @@ int chminelobbydoor_entrypoint_0()
 // Entrance door of Ordnance Storage: starts open on entry via exit 1 unless the jiggy is missing.
 void func_8080000C_chminelobbydoor(s32 door)
 {
-    if ((func_800EA090() == 1) && ((func_800D0A9C(0xF, 1) == 0) || (func_8009E958() != 1))) {
+    if ((func_800EA090() == 1) && ((collectable_isSpawned(0xF, 1) == 0) || (func_8009E958() != 1))) {
         func_80101FDC(door, 1);
     }
     if (_chdoormake_entrypoint_3(door, 0, 0x42B40000, 0x43480000, 8, -1) != 0) {
@@ -76,8 +76,8 @@ void func_808000D0_chminelobbydoor(Actor *door)
     } D_80800238_chminelobbydoor = {0x190, 0xFAA, 0xFAA, 0, 0x101, 0x120A, 0, 0x3F, 0, 0xA, 0x4000};
     s32 moves;
 
-    moves = func_800C6E38(0x15) ? 1 : 0;
-    moves += func_800C6E38(0x1A) ? 2 : 0;
+    moves = ability_getValue(0x15) ? 1 : 0;
+    moves += ability_getValue(0x1A) ? 2 : 0;
     switch (moves) {
         case 0:
         case 2:
@@ -98,7 +98,7 @@ s32 func_8080018C_chminelobbydoor(Actor *door, s32 message, DoorEventData data)
 {
     if (message == 0x2E) {
         if (data.half[0] == 0xFA1) {
-            func_8010108C(door, 7, 0);
+            event_sendToActor(door, 7, 0);
             return 1;
         }
         return 1;

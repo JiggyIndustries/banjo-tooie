@@ -8,7 +8,7 @@ extern int D_80800780_chstatuebossbits[];
 extern s32 D_808007C8_chstatuebossbits[];
 extern int D_80800810_chstatuebossbits[];
 extern int D_8080084C_chstatuebossbits[];
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern void func_800EFE50(f32 *, void *, void *, f32);
 typedef struct {
@@ -25,10 +25,10 @@ extern void func_800EC398(s32, f32 *);
 extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
 extern void _chdoormake_entrypoint_5(Actor *, f32);
 extern void func_80109FB8();
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern Actor *func_80106790(void *);
-extern void func_800EF1B8(f32 *, f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 void func_80800270_chstatuebossbits();
 void func_80800604_chstatuebossbits();
 
@@ -74,21 +74,21 @@ void func_80800038_chstatuebossbits(Actor *dart)
             func_800EA600(func_80109FB8, dart->unk0);
             hit = func_8010B990(dart, 0x100005);
             func_800EA614();
-            dart->rotation[2] += func_800D8FF8() * 150.0f;
+            dart->rotation[2] += time_getDelta() * 150.0f;
             if (hit) {
                 shield_done = 0;
                 if (*(void **) &dart->unk3C) {
                     target = func_80106790(*(void **) &dart->unk3C);
                     if (target->unk6C_9 == 0x449) {
-                        func_8010108C(target, 0x40, dart->unk0);
+                        event_sendToActor(target, 0x40, dart->unk0);
                         if (*(s32 *) &target->unk54 >= 3) {
                             shield_done = 1;
                         }
                     }
                 }
-                func_800EF1B8(dart->position, dart->rotation[1] + 180.0f, 100.0f);
+                ml_translateAngleDist(dart->position, dart->rotation[1] + 180.0f, 100.0f);
                 func_80800270_chstatuebossbits(dart);
-                func_8010A570(dart);
+                actor_disableCollision(dart);
                 if (shield_done) {
                     func_80101FDC(dart, 3);
                     _subaddiefade_entrypoint_3(dart);
@@ -99,10 +99,10 @@ void func_80800038_chstatuebossbits(Actor *dart)
             }
             break;
         case 2:
-            finished = func_800D9078(&dart->unk58);
+            finished = timer_reachedZero(&dart->unk58);
             spin_dir = func_8001210C(1) ? -1 : 1;
             dart->rotation[0] =
-                func_800F10B4(dart->unk58, 0.0f, 1.4f, 0.0f, 10.0f) * (f32) spin_dir;
+                ml_map_f(dart->unk58, 0.0f, 1.4f, 0.0f, 10.0f) * (f32) spin_dir;
             if (finished) {
                 _subaddiefade_entrypoint_3(dart);
             }
@@ -131,14 +131,14 @@ void func_80800270_chstatuebossbits(actor) u8 *actor;
 void func_808002CC_chstatuebossbits(Actor *shield)
 {
     s32 retry;
-    retry = func_800DA298(0x88);
-    func_800EE7F8((f32 *) shield->actorData, shield->position);
-    func_800EE7F8((f32 *) (shield->actorData + 4), shield->position);
+    retry = flag_getValue(0x88);
+    ml_vec3f_copy((f32 *) shield->actorData, shield->position);
+    ml_vec3f_copy((f32 *) (shield->actorData + 4), shield->position);
     ((f32 *) shield->actorData)[5] -= 180.0f;
     *(s32 *) &shield->unk54 = 0;
     if (retry) {
         func_80101FDC(shield, 1);
-        func_8010A590(shield);
+        actor_enableCollision(shield);
     } else
         shield->position[1] = ((f32 *) shield->actorData)[5];
 }
@@ -153,13 +153,13 @@ void func_80800360_chstatuebossbits(Actor *shield)
         case 2:
             break;
         case 3:
-            finished = func_800D9078(&shield->unk58);
+            finished = timer_reachedZero(&shield->unk58);
             func_800EFE50(shield->position, &shield->actorData[4], shield->actorData,
                           func_800F12D4(shield->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
             if (finished) {
                 func_80101FDC(shield, 1);
                 func_80103110(shield, 0);
-                func_8010A590(shield);
+                actor_enableCollision(shield);
             }
     }
 }
@@ -219,7 +219,7 @@ s32 hit_info;
 void func_8080064C_chstatuebossbits(Actor *door)
 {
     s32 open;
-    open = func_800DA298(0x88) || _glcutDll_entrypoint_20();
+    open = flag_getValue(0x88) || _glcutDll_entrypoint_20();
     if (open)
         func_80101FDC(door, 1);
     _chdoormake_entrypoint_3(door, 0.0f, 90.0f, 180.0f, 0x102, -1);

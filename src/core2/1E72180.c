@@ -5,8 +5,8 @@
 
 extern s16 D_80117EC0[];
 extern void func_800BED18(void *, void *);
-extern s32 func_800EA05C(void);
-extern void func_800EE84C(void *, void *);
+extern s32 map_getCurrent(void);
+extern void ml_vec3i_to_vec3f(void *, void *);
 struct Unknown {
     s16 map_id;
     s16 unk_2;
@@ -45,10 +45,10 @@ void func_80098898(u8 *player)
     s32 map_id;
     struct Unknown *adjust;
 
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     func_800BED18(corner_b, corner_a);
-    func_800EE84C(*(u8 **) (player + 0xBC) + 0xC, corner_b);
-    func_800EE84C(*(u8 **) (player + 0xBC), corner_a);
+    ml_vec3i_to_vec3f(*(u8 **) (player + 0xBC) + 0xC, corner_b);
+    ml_vec3i_to_vec3f(*(u8 **) (player + 0xBC), corner_a);
 
     adjust = (struct Unknown *) D_80117EC0;
     while (adjust->map_id != 0 && map_id != adjust->map_id)
@@ -82,7 +82,7 @@ void func_800989E4(LocalPlayer *player)
     unk_0 = func_800BF6B8();
     if (unk_0 == 1)
         return;
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     if (unk_0 == 2 || !func_800EFED0(player->bounds->second, player->bounds->first, pos)) {
         if (!player->bounds->active) {
             player->bounds->active = 1;
@@ -92,12 +92,12 @@ void func_800989E4(LocalPlayer *player)
             }
             unk_1 = 0;
             unk_2 = 0;
-            switch (func_800A3274(player)) {
+            switch (player_getTransformation(player)) {
                 case 0x11:
                     unk_1 = 1;
                     break;
                 case 0xB:
-                    if (func_800F8B88() == 3)
+                    if (bs_getSplitStatus() == 3)
                         unk_2 = 1;
                     break;
             }
@@ -125,8 +125,8 @@ int func_80098B4C(s32 player[3], s32 enabled)
 
 int func_80098B5C(s32 player[3], s32 unk_0, s32 unk_1)
 {
-    func_800EE7F8(unk_0 | 0, player[0x2F] + 0xC);
-    func_800EE7F8(unk_1, player[0x2F]);
+    ml_vec3f_copy(unk_0 | 0, player[0x2F] + 0xC);
+    ml_vec3f_copy(unk_1, player[0x2F]);
 }
 
 // Player subsystem orchestration: init/free/update/draw/defrag order and deferred callback.
@@ -230,9 +230,9 @@ void func_80098E64(PlayerState *player)
     s32 unk_0;
     f32 timer;
     s32 unk_1;
-    if (func_800A3274(player) == 0xE) {
+    if (player_getTransformation(player) == 0xE) {
         if (baflag_isTrue(player, 0x40)) {
-            func_800A3410(player, 0xD);
+            player_setTransformation(player, 0xD);
             func_800F8EBC(player->unk184);
         }
     }
@@ -254,14 +254,14 @@ void func_80098E64(PlayerState *player)
             func_8009EAD0(2);
         func_8009EB0C(timer);
         func_8009EAF4(_bashoes_entrypoint_1(player));
-        func_8009E9D8(func_800A3274(player));
+        func_8009E9D8(player_getTransformation(player));
         func_8009E9FC(0.0f);
         switch (unk_0) {
             case 8:
                 func_8009E9FC(bastatetimer_get(player, 2));
                 break;
             case 9:
-                if (func_800A3274(player) == 6)
+                if (player_getTransformation(player) == 6)
                     func_8009EAD0(4);
                 break;
             case 18:
@@ -336,7 +336,7 @@ void func_800991B0(u8 *player)
     s32 (*callback)(s32);
     u8 *lifecycle;
     unk_0 = func_800EA068(8) == 0;
-    unk_1 = func_800DA298(0x6B5);
+    unk_1 = flag_getValue(0x6B5);
     if (func_80091E80(player, 0x20) != 0) {
         func_80092AB0(player);
         func_80099970(player);
@@ -422,7 +422,7 @@ void func_800991B0(u8 *player)
         }
         func_80093448(player);
         func_800A2534(player);
-        if (((func_800D3E40(4) != 0) && (func_8008DAA8(player) != 0)) &&
+        if (((cheat_isActive(4) != 0) && (func_8008DAA8(player) != 0)) &&
             (func_8008E124(player) == 0)) {
             func_800A18E8(player);
         }

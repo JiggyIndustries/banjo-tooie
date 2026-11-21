@@ -24,13 +24,13 @@ typedef struct {
     u8 style;
     u8 timing_idx;
 } IntroTextPlacement;
-extern void func_800EFD24(f32 *);
+extern void ml_vec3f_clear(f32 *);
 extern Actor *func_80108474(u32, f32 *, s32);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void *func_80100074(Actor *, u32, u32);
 extern char *_gldbstring_entrypoint_1();
-extern s32 func_800E7188();
-extern void func_800E715C();
+extern s32 string_length();
+extern void string_copy();
 extern void _gldbstring_entrypoint_2(s32);
 typedef struct {
     s16 line_count;
@@ -58,8 +58,8 @@ void func_8080000C_chintrotext(actor) Actor *actor;
     u8 *text;
     s32 i;
     s32 j;
-    text = func_80100094(actor, 0);
-    info = func_80100094(actor, 1);
+    text = actor_getAdditionalMem(actor, 0);
+    info = actor_getAdditionalMem(actor, 1);
     info->starts[0] = 0;
     info->count = 1;
     info->styles[1] = 0xC26;
@@ -79,12 +79,12 @@ void func_8080000C_chintrotext(actor) Actor *actor;
                 break;
         }
     }
-    func_800DA544(0x6AD);
+    flag_setValueTrue(0x6AD);
 }
 
 void func_80800130_chintrotext(s32 arg0)
 {
-    func_800DA524(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
+    flag_setValueFalse(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
 }
 
 void func_8080051C_chintrotext();
@@ -92,7 +92,7 @@ void func_8080051C_chintrotext();
 // Intro text state machine: 1 lays out the lines, 3 fades in, 4 holds, 5 fades out.
 void func_80800154_chintrotext(Actor *actor)
 {
-    extern u8 func_800D9078(f32 *);
+    extern u8 timer_reachedZero(f32 *);
     extern f32 func_800F12D4(f32, f32, f32, f32, f32);
     IntroTextState *state;
     s32 timer_done;
@@ -101,13 +101,13 @@ void func_80800154_chintrotext(Actor *actor)
     s32 style;
     s32 start_y;
     s32 i;
-    state = (IntroTextState *) func_80100094(actor, 1);
-    timer_done = func_800D9078(&actor->unk58);
+    state = (IntroTextState *) actor_getAdditionalMem(actor, 1);
+    timer_done = timer_reachedZero(&actor->unk58);
     line_height = D_808007A0_chintrotext[state->timing_idx].line_height;
     switch (actor->unk70_10) {
         case 1:
             // Matching: needed for the match.
-            state2 = (IntroTextState *) func_80100094(actor, 1);
+            state2 = (IntroTextState *) actor_getAdditionalMem(actor, 1);
             style = state2->style;
             switch (style) {
                 case 0:
@@ -128,13 +128,13 @@ void func_80800154_chintrotext(Actor *actor)
             func_8080051C_chintrotext(actor, 2);
             break;
         case 2:
-            func_800DA544(0x6AD);
+            flag_setValueTrue(0x6AD);
             if (!func_800C954C()) {
                 func_8080051C_chintrotext(actor, 3);
             }
             break;
         case 3:
-            func_800DA544(0x6AD);
+            flag_setValueTrue(0x6AD);
             _subaddiefade_entrypoint_1(
                 actor,
                 (s32) func_800F12D4(actor->unk58, 0.0f,
@@ -144,7 +144,7 @@ void func_80800154_chintrotext(Actor *actor)
             }
             break;
         case 4:
-            func_800DA544(0x6AD);
+            flag_setValueTrue(0x6AD);
             if (timer_done) {
                 func_8080051C_chintrotext(actor, 5);
             }
@@ -155,7 +155,7 @@ void func_80800154_chintrotext(Actor *actor)
                                              D_808007A0_chintrotext[state->timing_idx].fade_out, 0.0f,
                                              255.0f));
             if (timer_done) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
     }
 }
@@ -168,15 +168,15 @@ s32 gfx;
     s16 *line;
     s32 i;
 
-    state = func_80100094(actor, 1);
+    state = actor_getAdditionalMem(actor, 1);
     if ((s32) actor->unk70_10 >= 3 && func_800A819C()) {
         _fxkern_entrypoint_2();
-        func_800B8C8C(_subaddiefade_entrypoint_0(actor));
+        graphics_setTextAlpha(_subaddiefade_entrypoint_0(actor));
         for (i = 0, line = state; i < *state; i++, line++) {
-            func_800B8CE0(line[21]);
+            graphics_setTextPattern(line[21]);
             _fxkern_entrypoint_3(line[21] == 0xC25 ? 0.75f : 1.0f);
             _fxkern_entrypoint_1(gfx, line[1],
-                                 func_800E71B8((u8 *) func_80100094(actor, 0) + line[11]));
+                                 func_800E71B8((u8 *) actor_getAdditionalMem(actor, 0) + line[11]));
         }
     }
 }
@@ -186,12 +186,12 @@ void func_8080051C_chintrotext(Actor *actor, s32 new_state)
 {
     s32 state;
 
-    state = func_80100094(actor, 1);
+    state = actor_getAdditionalMem(actor, 1);
     func_80101FDC(actor, new_state);
     switch (new_state) {
         case 2:
             _subaddiefade_entrypoint_1(actor, 0, new_state);
-            func_800DA544(0x6AD);
+            flag_setValueTrue(0x6AD);
             return;
         case 3:
             actor->unk58 =
@@ -201,7 +201,7 @@ void func_8080051C_chintrotext(Actor *actor, s32 new_state)
             actor->unk58 = D_808007A4_chintrotext[*(u8 *) (state + 0x3F)].vals[0];
             return;
         case 5:
-            func_800DA524(0x6AD);
+            flag_setValueFalse(0x6AD);
             actor->unk58 = D_808007A8_chintrotext[*(u8 *) (state + 0x3F)].vals[0];
     }
 }
@@ -239,13 +239,13 @@ s32 param_3;
     IntroTextPlacement *placement;
     char *text;
 
-    func_800EFD24(pos);
+    ml_vec3f_clear(pos);
     actor = func_80108474(0x3B0, pos, 0);
     if (actor) {
-        placement = func_80100094(actor, 1);
+        placement = actor_getAdditionalMem(actor, 1);
         text = _gldbstring_entrypoint_1(_gldbstring_entrypoint_0(0, param_0), param_1);
-        func_80100074(actor, 0, func_800E7188(text) + 1);
-        func_800E715C(func_80100094(actor, 0), text);
+        func_80100074(actor, 0, string_length(text) + 1);
+        string_copy(actor_getAdditionalMem(actor, 0), text);
         _gldbstring_entrypoint_2(param_0);
         placement->style = param_2;
         placement->timing_idx = param_3;

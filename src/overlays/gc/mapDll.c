@@ -51,7 +51,7 @@ typedef struct {
     s32 local_3[3];
     s32 local_4[3];
 } MapBoundingBoxes;
-extern void func_800EE830(s32 *, s32 *);
+extern void ml_vec3i_copy(s32 *, s32 *);
 typedef struct {
     s32 a;
     s32 b;
@@ -97,9 +97,9 @@ typedef struct {
     s32 unk1B0;
 } MapDllState;
 extern void func_800BF744(s32, s32);
-extern s32 func_800EA05C(void);
+extern s32 map_getCurrent(void);
 extern void rare_memcpy(void *, void *, s32);
-extern s32 func_800D674C(s32);
+extern s32 asset_load(s32);
 extern void func_800D70D0(s32);
 extern void func_800D71F4(s32);
 extern s32 func_800B2720(s32);
@@ -265,7 +265,7 @@ void func_8080045C_gcmapDll(MapBoundingRecord *param_0, s32 param_1, s32 *param_
         func_800B2198(param_0[param_1].local_0, param_2, param_3);
         return;
     }
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0x1A7:
             param_2[0] = -18000;
             param_2[1] = -6000;
@@ -302,8 +302,8 @@ void func_8080045C_gcmapDll(MapBoundingRecord *param_0, s32 param_1, s32 *param_
 void func_808005A8_gcmapDll(MapBoundingBoxes *param_0)
 {
     func_8080045C_gcmapDll(param_0, 0, param_0->local_1, param_0->local_2);
-    func_800EE830(param_0->local_3, param_0->local_1);
-    func_800EE830(param_0->local_4, param_0->local_2);
+    ml_vec3i_copy(param_0->local_3, param_0->local_1);
+    ml_vec3i_copy(param_0->local_4, param_0->local_2);
     if (param_0->local_0) {
         s32 local_2;
         s32 local_0[3];
@@ -334,7 +334,7 @@ void gcmapDll_entrypoint_2(param_0) s32 param_0;
 {
     s32 local_0;
 
-    local_0 = func_800EA05C();
+    local_0 = map_getCurrent();
 
     switch (local_0) {
         case 0xA1:
@@ -366,7 +366,7 @@ void gcmapDll_entrypoint_2(param_0) s32 param_0;
             func_80800668_gcmapDll(param_0, &D_80801BA8_gcmapDll, 2);
             return;
         case 0x160:
-            if (func_800DA298(0x360) != 0) {
+            if (flag_getValue(0x360) != 0) {
                 func_80800668_gcmapDll(param_0, &D_80801BC8_gcmapDll, 4);
                 return;
             }
@@ -395,13 +395,13 @@ void gcmapDll_entrypoint_3(MapDllState *this)
     gcmapDll_entrypoint_2(this);
     this->unk85 = this->unk86 = this->unk87 = 0xFF;
     this->unk17C = 0;
-    rare_memcpy(this->unk58, func_80800000_gcmapDll(func_800EA05C()), 0xE);
+    rare_memcpy(this->unk58, func_80800000_gcmapDll(map_getCurrent()), 0xE);
     this->unk55 = 0;
     this->unk29 = 0;
     this->unk40 = 0;
     this->unk14 = 0;
     if (this->unk5A) {
-        this->unkC = func_800D674C(this->unk5A);
+        this->unkC = asset_load(this->unk5A);
         func_800D70D0(1);
         func_800D71F4(1);
         this->unk0 = func_800B2720(this->unkC);
@@ -422,7 +422,7 @@ void gcmapDll_entrypoint_3(MapDllState *this)
     }
     this->unk1B0 = 0;
     if (this->unk5C) {
-        this->unk38 = func_800D674C(this->unk5C);
+        this->unk38 = asset_load(this->unk5C);
         func_800D70D0(1);
         func_800D71F4(1);
         this->unk2C = func_800B2720(this->unk38);
@@ -516,7 +516,7 @@ s32 gcmapDll_entrypoint_5(void)
     s32 local_0;
     s32 local_1;
 
-    local_0 = func_800EA05C();
+    local_0 = map_getCurrent();
     for (local_1 = 0; D_80801BE8_gcmapDll[local_1].map != -1; local_1++) {
         if (local_0 == D_80801BE8_gcmapDll[local_1].map) {
             break;
@@ -532,12 +532,12 @@ void gcmapDll_entrypoint_6(void *param_0, s32 param_1)
     if (*((u16 *) (((char *) local_0) + 2)) != 0) {
         func_800D5B24();
         *((s32 *) (((char *) param_0) + 0x24)) =
-            _dbtex_entrypoint_0(func_800B27FC(func_800D674C(*((u16 *) (((char *) local_0) + 2)))));
+            _dbtex_entrypoint_0(func_800B27FC(asset_load(*((u16 *) (((char *) local_0) + 2)))));
     }
     if (*((u16 *) (((char *) local_0) + 4)) != 0) {
         func_800D5B24();
         *((s32 *) (((char *) param_0) + 0x50)) =
-            _dbtex_entrypoint_0(func_800B27FC(func_800D674C(*((u16 *) (((char *) local_0) + 4)))));
+            _dbtex_entrypoint_0(func_800B27FC(asset_load(*((u16 *) (((char *) local_0) + 4)))));
     }
 }
 

@@ -14,10 +14,10 @@ extern u8 D_8011A938[];
 extern u8 D_8011A934[];
 extern u8 D_8011A930[];
 extern int D_8011A9C0[];
-extern void func_800EE830(s32, void *);
+extern void ml_vec3i_copy(s32, void *);
 extern void *D_8012AB04;
 extern s32 D_8012AB10;
-extern void func_800EE88C();
+extern void ml_vec3s_to_vec3f();
 extern s32 D_8012AB1C;
 extern s32 D_8012AB28;
 void *vector_begin(Vector *vec);
@@ -29,8 +29,8 @@ extern void *vector_push_back();
 extern f32 D_8011A9EC[];
 extern f32 D_8011A9F8[];
 extern u32 D_8011AA00[];
-extern void func_800EE940();
-extern void func_800EE814();
+extern void ml_vec3f_to_vec3s();
+extern void ml_vec3s_copy();
 typedef struct {
     void *unk0[5];
     u8 unk14;
@@ -66,7 +66,7 @@ typedef struct {
     f32 unk18;
     f32 unk1C;
 } S_C9C70;
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 typedef struct {
     u32 unk0;
     u32 unk4;
@@ -74,7 +74,7 @@ typedef struct {
     f32 unkC[3];
     s16 unk18;
 } S_C9CD0;
-extern void func_800EFD24(f32 *);
+extern void ml_vec3f_clear(f32 *);
 extern void func_800A54F8(void);
 extern s32 func_800A5524;
 extern float D_8012AB64;
@@ -82,7 +82,7 @@ typedef struct {
     f32 local_0;
     u8 local_1[0x6C];
 } local_type_800CA0A8;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void *rare_memcpy(void *, const void *, size_t);
 void *func_800C91C8();
 void func_800C9E64(f32 delay, u32 *callback, u32 arg0, u32 arg1, s32 arg2);
@@ -226,17 +226,17 @@ int func_800C878C(s32 start_index, s32 predicate_id)
 
 void func_800C87B8(s32 dst)
 {
-    func_800EE830(dst, &D_8012AB04);
+    ml_vec3i_copy(dst, &D_8012AB04);
 }
 
 void func_800C87DC(s32 dst)
 {
-    func_800EE830(dst, &D_8012AB10);
+    ml_vec3i_copy(dst, &D_8012AB10);
 }
 
 s32 func_800C8800(s32 light_id, Actor **out)
 {
-    func_800EE88C(out, vector_at(D_8012AB00, light_id - 1));
+    ml_vec3s_to_vec3f(out, vector_at(D_8012AB00, light_id - 1));
 }
 
 // Writes the inner and outer radius of a light.
@@ -264,7 +264,7 @@ int func_800C8900(s32 light_id, s32 dst)
     light = vector_at(((u8 *) D_8012AB00), light_id - 1);
 
     if (!light[0x17]) {
-        func_800EFA88(dst, 0, 0, 0);
+        ml_vec3i_assign_value(dst, 0, 0, 0);
     }
 
     else {
@@ -276,11 +276,11 @@ int func_800C8900(s32 light_id, s32 dst)
 int func_800C8960(s32 ambient_out, s32 direction_out)
 {
     if (ambient_out != 0) {
-        func_800EE830(ambient_out, &D_8012AB1C);
+        ml_vec3i_copy(ambient_out, &D_8012AB1C);
     }
 
     if (direction_out != 0) {
-        func_800EE7F8(direction_out, &D_8012AB28);
+        ml_vec3f_copy(direction_out, &D_8012AB28);
     }
 }
 
@@ -401,7 +401,7 @@ int func_800C8C90(s32 src)
     s32 value;
     // Matching: the no-op '| 0' is needed for the match.
     value = src | 0;
-    func_800EE830(((s32 *) &D_8012AB04), value);
+    ml_vec3i_copy(((s32 *) &D_8012AB04), value);
 }
 
 // Sets the light position; marks the light dirty if it changed.
@@ -410,9 +410,9 @@ void func_800C8CB8(s32 light_id, f32 pos[3])
     s16 *light;
     s16 new_pos[3];
     light = vector_at(((void *) D_8012AB00), light_id - 1);
-    func_800EE940(new_pos, pos);
+    ml_vec3f_to_vec3s(new_pos, pos);
     if (light[0] != new_pos[0] || light[1] != new_pos[1] || light[2] != new_pos[2]) {
-        func_800EE814(light, new_pos);
+        ml_vec3s_copy(light, new_pos);
         ((u8 *) light)[0x16] = ((u8 *) light)[0x19] = 1;
     }
 }
@@ -468,11 +468,11 @@ void func_800C8E84(s32 light_id, u32 rgb[3])
 int func_800C8F08(s32 ambient, s32 direction)
 {
     if (ambient != 0) {
-        func_800EE830(&D_8012AB1C, ambient);
+        ml_vec3i_copy(&D_8012AB1C, ambient);
     }
     if (direction != 0) {
-        func_800EE7F8(&D_8012AB28, direction);
-        func_800EF2A0(&D_8012AB28);
+        ml_vec3f_copy(&D_8012AB28, direction);
+        ml_vec3f_normalizeMagnitude(&D_8012AB28);
     }
 }
 
@@ -889,7 +889,7 @@ void func_800C99F0(u8 *args)
 void func_800C9A38(void *args)
 {
     u16 unk_0;
-    if (func_800EEEA8((void *) (((u32) args) + 12))) {
+    if (ml_vec3f_is_zero((void *) (((u32) args) + 12))) {
         _subaddiedialog_entrypoint_11(
             *(u32 *) ((char *) args + 0), *(u32 *) ((char *) args + 4),
             *(u32 *) ((char *) args + 8), 0, (s32) *(s16 *) ((char *) args + 0x18));
@@ -966,7 +966,7 @@ void func_800C9C70(f32 delay, u32 param_1, f32 param_2, u32 param_3, f32 *pos, f
     args.unk8 = param_3;
     args.unk18 = param_5;
     args.unk1C = param_6;
-    func_800EE7F8(args.unkC, pos);
+    ml_vec3f_copy(args.unkC, pos);
     func_800C9EF8(delay, func_800C99F0, &args);
 }
 
@@ -978,9 +978,9 @@ void func_800C9CD0(f32 delay, u32 p1, u32 p2, u32 p3, f32 *pos, s16 p5)
     args.unk8 = p3;
     args.unk18 = p5;
     if (pos != 0) {
-        func_800EE7F8(args.unkC, pos);
+        ml_vec3f_copy(args.unkC, pos);
     } else {
-        func_800EFD24(args.unkC);
+        ml_vec3f_clear(args.unkC);
     }
     func_800C9EF8(delay, func_800C9A38, &args);
 }
@@ -1086,7 +1086,7 @@ void func_800CA0A8(void)
     local_type_800CA0A8 entry;
     if (func_800C9F94())
         return;
-    D_8012AB60.local_1 += func_800D8FF8();
+    D_8012AB60.local_1 += time_getDelta();
     while (vector_size(D_8012AB60.local_0) > 0) {
         head = vector_begin(D_8012AB60.local_0);
         if (D_8012AB60.local_1 < head->local_0)

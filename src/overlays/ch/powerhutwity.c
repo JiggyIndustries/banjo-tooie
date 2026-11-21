@@ -9,10 +9,10 @@ extern int D_80800BB8_chpowerhutwitchy[];
 extern s32 D_80800C00_chpowerhutwitchy[];
 extern u8 D_80800B00_chpowerhutwitchy[];
 extern void _chpowerhut_entrypoint_0(s32, void *);
-extern u8 *func_80100094(s32, s32);
+extern u8 *actor_getAdditionalMem(s32, s32);
 extern u8 _chpowerhutwitchy_entrypoint_4[];
 extern Actor *func_80106790(void *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800F2FD0(f32 *, f32 *, f32);
 extern int func_800F3320(u8 *, u8 *, u8 *, f32);
 extern u8 D_80800C48_chpowerhutwitchy[];
@@ -53,7 +53,7 @@ int chpowerhutwitchy_entrypoint_3()
 void func_80800030_chpowerhutwitchy(s32 actor)
 {
     _chpowerhut_entrypoint_0(actor, D_80800B00_chpowerhutwitchy);
-    func_80100094(actor, 0)[0x18] = 0;
+    actor_getAdditionalMem(actor, 0)[0x18] = 0;
 }
 
 void func_80800068_chpowerhutwitchy(Actor *actor)
@@ -64,18 +64,18 @@ void func_80800068_chpowerhutwitchy(Actor *actor)
         case 2:
             break;
         case 3:
-            if (*(s16 *) ((u8 *) func_80100094(actor, 0) + 0xC) == 2) {
+            if (*(s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0xC) == 2) {
                 func_800BF744(1, 0);
                 func_800BF744(2, 1);
                 func_800BF744(3, 0);
                 func_800BF744(4, 1);
                 func_800BF744(7, 0);
                 func_800BF744(8, 1);
-                *((u8 *) func_80100094(actor, 0) + 0x18) = 1;
+                *((u8 *) actor_getAdditionalMem(actor, 0) + 0x18) = 1;
             }
-            if (*(s16 *) ((u8 *) func_80100094(actor, 0) + 0xC) == 3) {
+            if (*(s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0xC) == 3) {
                 *(f32 *) &actor->actorData[4] =
-                    *(f32 *) ((u8 *) func_80100094(actor, 0) + 0x14);
+                    *(f32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x14);
                 func_8080024C_chpowerhutwitchy(actor);
             }
     }
@@ -86,14 +86,14 @@ void func_80800168_chpowerhutwitchy(Actor *actor, s32 msg, s32 param_2)
     s32 powered;
 
     if (msg == 0x95) {
-        powered = func_800DA298(0xEB) || _glcutDll_entrypoint_20();
+        powered = flag_getValue(0xEB) || _glcutDll_entrypoint_20();
         func_800BF744(1, !powered);
         func_800BF744(2, powered);
         func_800BF744(3, !powered);
         func_800BF744(4, powered);
         func_800BF744(7, !powered);
         func_800BF744(8, powered);
-        *(f32 *) ((u8 *) actor + 0x28) = *(f32 *) ((u8 *) func_80100094(actor, 0) + 0x14);
+        *(f32 *) ((u8 *) actor + 0x28) = *(f32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x14);
         if (!powered) {
             func_8080024C_chpowerhutwitchy(actor);
         }
@@ -143,7 +143,7 @@ void chpowerhutwitchy_entrypoint_4(s32 param_0, u8 *param_1, u8 *param_2, s32 pa
             }
             break;
         case 3:
-            alpha_scale = func_800F10B4(progress, 0.0f, 1.0f, 0.3f, 1.0f);
+            alpha_scale = ml_map_f(progress, 0.0f, 1.0f, 0.3f, 1.0f);
             for (; param_3 > 0; param_1 += 0x10, param_3--, param_2 += 0x10) {
                 param_2[0xF] = (u32) ((f32) (u32) param_1[0xF] * alpha_scale);
             }
@@ -159,8 +159,8 @@ void func_808005C8_chpowerhutwitchy(s32 param_0)
 {
     s32 actor = param_0;
     _chpowerhut_entrypoint_0(actor, (int *) D_80800B14_chpowerhutwitchy);
-    *(s8 *) ((s8 *) func_80100094(actor, 0) + 0x18) = 0;
-    *(s8 *) ((s8 *) func_80100094(actor, 0) + 0x19) = 0;
+    *(s8 *) ((s8 *) actor_getAdditionalMem(actor, 0) + 0x18) = 0;
+    *(s8 *) ((s8 *) actor_getAdditionalMem(actor, 0) + 0x19) = 0;
 }
 
 void func_80800610_chpowerhutwitchy(Actor *actor)
@@ -169,18 +169,18 @@ void func_80800610_chpowerhutwitchy(Actor *actor)
 
     _chpowerhut_entrypoint_1(actor, D_80800B14_chpowerhutwitchy);
     if (actor->unk70_10 == 3 || actor->unk70_10 == 4) {
-        if (*(s16 *) ((u8 *) func_80100094(actor, 0) + 0xC) == 2) {
+        if (*(s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0xC) == 2) {
             func_800BF744(5, 0);
             func_800BF744(6, 1);
-            *((u8 *) func_80100094(actor, 0) + 0x18) = 1;
+            *((u8 *) actor_getAdditionalMem(actor, 0) + 0x18) = 1;
         }
-        if (!*((u8 *) func_80100094(actor, 0) + 0x19)) {
-            progress = *(f32 *) ((u8 *) func_80100094(actor, 0) + 0x14);
-            if (*(s16 *) ((u8 *) func_80100094(actor, 0) + 0xC) == 4) {
+        if (!*((u8 *) actor_getAdditionalMem(actor, 0) + 0x19)) {
+            progress = *(f32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x14);
+            if (*(s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0xC) == 4) {
                 func_808009FC_chpowerhutwitchy(actor);
             }
-            if (*(s16 *) ((u8 *) func_80100094(actor, 0) + 0xC) == 3) {
-                *(f32 *) &actor->actorData[4] = func_800F10B4(progress, 0.0f, 1.0f, 0.3f, 1.0f);
+            if (*(s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0xC) == 3) {
+                *(f32 *) &actor->actorData[4] = ml_map_f(progress, 0.0f, 1.0f, 0.3f, 1.0f);
                 func_80800890_chpowerhutwitchy(actor);
             }
         }
@@ -197,17 +197,17 @@ s32 func_8080073C_chpowerhutwitchy(Actor *actor, s32 msg, s32 param_2)
                 _capod_entrypoint_14();
                 _capod_entrypoint_13(actor->unk0, 0, 0x35, 0x2010);
                 // Open both dome doors.
-                func_80101180(0x39E, 7, 0);
-                func_80101180(0x39F, 7, 0);
+                event_sendToActorsOfType(0x39E, 7, 0);
+                event_sendToActorsOfType(0x39F, 7, 0);
                 return 4;
             }
             return 3;
         case 0x95:
-            powered = func_800DA298(0xEC) || _glcutDll_entrypoint_20();
+            powered = flag_getValue(0xEC) || _glcutDll_entrypoint_20();
             func_800BF744(5, !powered);
             func_800BF744(6, powered);
-            *(f32 *) &actor->actorData[4] = func_800F10B4(
-                *(f32 *) ((u8 *) func_80100094(actor, 0) + 0x14), 0.0f, 1.0f, 0.3f, 1.0f);
+            *(f32 *) &actor->actorData[4] = ml_map_f(
+                *(f32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x14), 0.0f, 1.0f, 0.3f, 1.0f);
             if (!powered)
                 func_80800890_chpowerhutwitchy(actor);
             else
@@ -256,11 +256,11 @@ void chpowerhutwitchy_entrypoint_5(s32 param_0, PowerHutVertex *param_1, PowerHu
 void func_808009FC_chpowerhutwitchy(this) Actor *this;
 {
 
-if (func_800EA05C() == 0xD6) {
+if (map_getCurrent() == 0xD6) {
     _idworldmake_entrypoint_1(func_800BEA88(0), 0x89D, 4, 1);
 }
 
-*(s8 *) ((char *) func_80100094(this, 0) + 0x19) = 1;
+*(s8 *) ((char *) actor_getAdditionalMem(this, 0) + 0x19) = 1;
 }
 
 // Builds a dome door; the door at 0x39E gets the extra call.

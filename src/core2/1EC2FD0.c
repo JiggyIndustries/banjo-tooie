@@ -25,7 +25,7 @@ typedef struct {
     u32 unk_bit1 : 1;
     u32 is_actor : 1;
 } local_type;
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 // Node prop (0x14 bytes).
 typedef struct {
     u8 pad[4];
@@ -139,7 +139,7 @@ local_type *func_800E98C0(void)
     prop->unk_bit1 = 0;
     prop->unk_A = 0;
     prop->unk_3_1 = 0;
-    prop->phase = (u32) (func_800DC0C0() * 32.0f);
+    prop->phase = (u32) (rand_f() * 32.0f);
     prop->unk_bit3 = 0;
     prop->unk_bit2 = 0;
     prop->unk_bit4 = 1;

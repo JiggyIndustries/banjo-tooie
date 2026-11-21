@@ -13,9 +13,9 @@ typedef struct SiloS {
     u32 rest : 30;
 } SiloS;
 extern s32 _subaddiedialog_entrypoint_11(s32, s32, s32, void *, s32);
-extern void *func_800F54E4(void);
+extern void *character_getActiveIndex(void);
 extern s32 func_800DA9E4(GameFlag, s32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 typedef struct {
     u8 pad0[0x24];
     f32 unk24;
@@ -24,13 +24,13 @@ typedef struct {
     u8 pad70[2];
     u16 unk72;
 } ChSiloStruct;
-extern s32 func_80090178(s32);
+extern s32 activePlayer_includedInTransformMask(s32);
 extern s32 func_8010CAC0(void *, s32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern int D_80801384_chsilo[];
 extern f32 D_808012C0_chsilo[];
 extern void _subaddieDll_entrypoint_4(Actor *, s32);
-extern void func_800DA544(s32);
+extern void flag_setValueTrue(s32);
 extern void _gcnewoption_entrypoint_6(Actor *, s32);
 extern void func_80090708(s32);
 extern void func_8010A828(Actor *, s32);
@@ -38,10 +38,10 @@ extern void _plcamera_entrypoint_3(s32, s32);
 extern void func_80102424(Actor *, s32);
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, f32 *);
 extern void func_800F82D4(s32, s32);
-extern void func_8008FE68(f32 *);
+extern void activePlayer_getCoords(f32 *);
 extern void _gcnewoption_entrypoint_35();
 extern void _gcnewoption_entrypoint_4(Actor *, s32, void *, s32, s32);
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern void _gcnewoption_entrypoint_8(void *, s32);
 extern void _gcnewoption_entrypoint_9(void *, s32);
 extern void _gcnewoption_entrypoint_10(void *, s32);
@@ -50,7 +50,7 @@ extern void _gcnewoption_entrypoint_40(void *, s32, s32, s32, f32, f32);
 extern void _gcnewoption_entrypoint_42(void *, f32);
 extern void _gcnewoption_entrypoint_11(void *);
 extern void func_800C964C(s32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void func_800907C0(f32 *);
 typedef struct {
     s16 unk0;
@@ -122,7 +122,7 @@ s32 func_8080015C_chsilo(u8 *actor, s32 silo_index)
     if (silo_index == (*(s32 *) ((s8 *) actor + 0x6C) & 0x1FF)) {
         return 0;
     }
-    if (func_800DA298(silo_index + 0x32C) == 0) {
+    if (flag_getValue(silo_index + 0x32C) == 0) {
         return 0;
     }
     return 1;
@@ -197,12 +197,12 @@ void func_80800398_chsilo(Actor *actor, s32 enable)
 {
     if (enable) {
         if (!actor->unk74_29) {
-            func_800F4CEC(func_800F54E4(), 0x33);
+            func_800F4CEC(character_getActiveIndex(), 0x33);
             actor->unk74_29 = 1;
         }
     } else {
         if (actor->unk74_29) {
-            func_800F4CC0(func_800F54E4());
+            func_800F4CC0(character_getActiveIndex());
             actor->unk74_29 = 0;
         }
     }
@@ -212,13 +212,13 @@ int func_80800420_chsilo(Actor *actor, s32 enable)
 {
     if (enable) {
         if (!actor->unk64_19) {
-            if (func_800F7B9C(func_800F54E4(), 0x8B) != 2) {
+            if (func_800F7B9C(character_getActiveIndex(), 0x8B) != 2) {
                 return 0;
             }
             actor->unk64_19 = 1;
         }
     } else if (actor->unk64_19) {
-        func_800F7B9C(func_800F54E4(), 0x90);
+        func_800F7B9C(character_getActiveIndex(), 0x90);
         actor->unk64_19 = 0;
     }
     return 1;
@@ -238,7 +238,7 @@ s32 state;
             _subaddieDll_entrypoint_4(actor, 1);
             break;
         case 2:
-            func_800DA544(actor->unk6C_0 + 0x32C);
+            flag_setValueTrue(actor->unk6C_0 + 0x32C);
             actor->unk64_20 = 1;
             ((f32 *) actor->actorData)[3] = 5.0f;
             break;
@@ -254,7 +254,7 @@ s32 state;
             func_80800420_chsilo(actor, 0);
             break;
         case 11:
-            _plcamera_entrypoint_3(func_800F54E4(), 1);
+            _plcamera_entrypoint_3(character_getActiveIndex(), 1);
     }
     func_80102424(actor, state);
     switch (actor->unk70_10) {
@@ -268,16 +268,16 @@ s32 state;
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_808012C0_chsilo);
             break;
         case 4:
-            player = func_800F54E4();
+            player = character_getActiveIndex();
             func_800F82D4(player, 1);
             _plcamera_entrypoint_3(player, 0);
             func_80800398_chsilo(actor, 1);
-            func_8008FE68((f32 *) &actor->actorData[4]);
+            activePlayer_getCoords((f32 *) &actor->actorData[4]);
             break;
         case 5:
             open_count = func_808001A8_chsilo(actor);
             _gcnewoption_entrypoint_4(actor, 0, _gcnewoption_entrypoint_35, 0, 0x184F);
-            menu = func_80100094(actor, 0);
+            menu = actor_getAdditionalMem(actor, 0);
             _gcnewoption_entrypoint_8(menu, (open_count > 5) ? 5 : open_count);
             _gcnewoption_entrypoint_9(menu, open_count);
             _gcnewoption_entrypoint_10(menu, 0);
@@ -296,7 +296,7 @@ s32 state;
             func_800C964C(0x10);
             func_80800420_chsilo(actor, 1);
             func_80800398_chsilo(actor, 1);
-            func_800EE7F8((f32 *) &actor->actorData[4], actor->position);
+            ml_vec3f_copy((f32 *) &actor->actorData[4], actor->position);
             ((f32 *) actor->actorData)[5] -= 150.0f;
             func_800907C0((f32 *) &actor->actorData[4]);
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_808012C0_chsilo);
@@ -304,7 +304,7 @@ s32 state;
         case 11:
             func_80800398_chsilo(actor, 1);
             func_80800420_chsilo(actor, 1);
-            func_800EE7F8((f32 *) &actor->actorData[4], actor->position);
+            ml_vec3f_copy((f32 *) &actor->actorData[4], actor->position);
             ((f32 *) actor->actorData)[5] -= 150.0f;
             func_800907C0((f32 *) &actor->actorData[4]);
             break;
@@ -325,12 +325,12 @@ void func_8080087C_chsilo(Actor *actor)
     actor->unk6C_0 = actor->unk74_7 - 0x32;
     actor->scale = 1.0f;
     if (cube == 0) {
-        func_800EE7F8(actor->actorData, actor->position);
-        func_800EF1B8((f32 *) actor->actorData, *(f32 *) ((u8 *) actor + 0x48) - 90.0f, 200.0f);
+        ml_vec3f_copy(actor->actorData, actor->position);
+        ml_translateAngleDist((f32 *) actor->actorData, *(f32 *) ((u8 *) actor + 0x48) - 90.0f, 200.0f);
     } else
         _gspropctrl_entrypoint_11(cube, actor->actorData);
     func_8010A828(actor, 2);
-    if (func_800DA298(actor->unk6C_0 + 0x32C)) {
+    if (flag_getValue(actor->unk6C_0 + 0x32C)) {
         actor->unk64_20 = 1;
         if (func_800DA9E4(0x6BF, 0)) {
             if (func_8010CB0C(actor->position, (s32) (actor->scale * 55.0f),
@@ -347,7 +347,7 @@ void func_8080087C_chsilo(Actor *actor)
 
 s32 func_808009E8_chsilo(s32 actor)
 {
-    if (func_80100094(actor, 0) != 0) {
+    if (actor_getAdditionalMem(actor, 0) != 0) {
         _gcnewoption_entrypoint_6(actor, 0);
     }
     if (((u32) *(u16 *) (actor + 0x72) >> 0xA) == 0xA) {
@@ -358,7 +358,7 @@ s32 func_808009E8_chsilo(s32 actor)
 void func_80800A40_chsilo(volatile ChSiloStruct *actor)
 {
     s32 unk_0;
-    unk_0 = func_80090178(1);
+    unk_0 = activePlayer_includedInTransformMask(1);
     if ((func_8010CAC0((char *) actor + 4, 0x1F4) != 0) && (unk_0 != 0) &&
         (*(f32 *) ((char *) actor + 36) <= 0.0f)) {
         switch ((u32) actor->unk72 >> 10) {
@@ -383,7 +383,7 @@ void func_80800A40_chsilo(volatile ChSiloStruct *actor)
                 func_808004C0_chsilo(actor, 6);
         }
     } else {
-        *(f32 *) ((char *) actor + 36) = *(f32 *) ((char *) actor + 36) - func_800D8FF8();
+        *(f32 *) ((char *) actor + 36) = *(f32 *) ((char *) actor + 36) - time_getDelta();
     }
 }
 
@@ -392,7 +392,7 @@ void func_80800B80_chsilo(Actor *actor)
 {
     f32 delta;
 
-    delta = func_800D8FF8();
+    delta = time_getDelta();
     if (actor->unk6C_0 == 0) {
         return;
     }
@@ -439,7 +439,7 @@ void func_80800B80_chsilo(Actor *actor)
             }
             break;
         case 5:
-            _gcnewoption_entrypoint_0(func_80100094(actor, 0));
+            _gcnewoption_entrypoint_0(actor_getAdditionalMem(actor, 0));
             break;
         case 11:
             if (actor->position[1] < ((f32 *) actor->actorData)[5]) {
@@ -456,7 +456,7 @@ void func_80800B80_chsilo(Actor *actor)
             break;
         case 10:
             if (func_80101DDC(actor)) {
-                func_800DA544(0x6BF);
+                flag_setValueTrue(0x6BF);
                 func_800A7AD4(1, 0x11);
                 _gcgoto_entrypoint_1(func_80800000_chsilo((s32) actor->unk58 - 1),
                                      D_808012E8_chsilo[(s32) actor->unk58].unk0);
@@ -485,7 +485,7 @@ void func_80800B80_chsilo(Actor *actor)
                 func_808004C0_chsilo(actor, 3);
             }
     }
-    if (func_80090178(0x10000) && func_8010CAC0(actor->position, actor->scale * 60.0f)) {
+    if (activePlayer_includedInTransformMask(0x10000) && func_8010CAC0(actor->position, actor->scale * 60.0f)) {
         func_800904C8(0x1F);
     }
 }
@@ -537,7 +537,7 @@ void func_808011C8_chsilo(s32 actor, s32 unk_1)
     s32 menu;
 
     if (func_800EB854() == 3) {
-        menu = func_80100094(actor, 0);
+        menu = actor_getAdditionalMem(actor, 0);
         if (menu != 0) {
             _gcnewoption_entrypoint_1(menu, unk_1);
         }

@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern int D_80800430_chscreenadjust[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 mlAbsF(f32);
 
 // Moves the screen offset with the stick.
@@ -12,7 +12,7 @@ void func_80800000_chscreenadjust(Actor *actor)
     f32 stick[2];
     f32 frame_time;
 
-    frame_time = func_800D8FF8();
+    frame_time = time_getDelta();
     func_80016068(0, stick);
     if (mlAbsF(stick[0]) > 0.05f) {
         *(f32 *) &actor->actorData[0] += stick[0] * frame_time * 64.0f;

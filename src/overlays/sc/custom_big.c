@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern f32 _scinfobar_entrypoint_18(s32);
-extern s32 func_800E7188(s32);
+extern s32 string_length(s32);
 
 // TU-NOTE: the .bss of this file is defined here in C, ahead of its first use: IDO places .bss
 // objects used before their definition first, the rest in definition order.
@@ -12,8 +12,8 @@ s32 B_80800400_sccustom_big;
 
 int func_80800000_sccustom_big(s32 infobar)
 {
-    func_800E73D4(&B_808003F0_sccustom_big);
-    func_800E6DB4(&B_808003F0_sccustom_big, _scinfobar_entrypoint_19(infobar));
+    string_setNull(&B_808003F0_sccustom_big);
+    string_IToA(&B_808003F0_sccustom_big, _scinfobar_entrypoint_19(infobar));
     return (int) &B_808003F0_sccustom_big;
 }
 
@@ -21,10 +21,10 @@ s32 *func_80800044_sccustom_big(infobar, sep)
 s32 infobar;
 u8 sep;
 {
-    func_800E73D4(&B_80800400_sccustom_big);
-    func_800E6DB4(&B_80800400_sccustom_big, _scinfobar_entrypoint_19(infobar));
-    func_800E6A58(&B_80800400_sccustom_big, sep);
-    func_800E6DB4(&B_80800400_sccustom_big, _scinfobar_entrypoint_20(infobar));
+    string_setNull(&B_80800400_sccustom_big);
+    string_IToA(&B_80800400_sccustom_big, _scinfobar_entrypoint_19(infobar));
+    string_concatChar(&B_80800400_sccustom_big, sep);
+    string_IToA(&B_80800400_sccustom_big, _scinfobar_entrypoint_20(infobar));
     return &B_80800400_sccustom_big;
 }
 
@@ -45,9 +45,9 @@ int func_808000B4_sccustom_big(s32 gfx, s32 infobar, s32 x, s32 y, u8 *text)
     slide = _scinfobar_entrypoint_11(infobar);
     scale = _scinfobar_entrypoint_18(infobar);
     align = _scinfobar_entrypoint_15(infobar);
-    func_800B8C50();
-    func_800B8C98(1);
-    func_800B8CE0(0xC26);
+    graphics_resetTextParams();
+    graphics_setTextFont(1);
+    graphics_setTextPattern(0xC26);
     slide_f = (f32) slide;
 
 if (slide_f < (24.0f * scale + 8.0f)) {
@@ -57,8 +57,8 @@ if (slide_f < (24.0f * scale + 8.0f)) {
 
 alpha = 255;
 }
-last = func_800E7188((s32) text) - 1;
-func_800B8C8C(alpha);
+last = string_length((s32) text) - 1;
+graphics_setTextAlpha(alpha);
 func_800B7F14(gfx);
 for (i = last; i >= 0; i--) {
     offset = (24.0f * scale + 8.0f) + 16.0f * (f32) i;
@@ -74,7 +74,7 @@ if (align == 2) {
 
 ch = text[i];
 }
-func_800B8DEC(gfx, (s32) ((f32) x + offset), y, ch);
+graphics_drawChar(gfx, (s32) ((f32) x + offset), y, ch);
 }
 func_800B811C(gfx);
 }
@@ -101,7 +101,7 @@ s32 func_80800314_sccustom_big(s32 infobar, s32 text)
     s32 len;
     f32 scale;
 
-    len = func_800E7188(text);
+    len = string_length(text);
     scale = _scinfobar_entrypoint_18(infobar);
     if (len < 2) {
         len = 2;

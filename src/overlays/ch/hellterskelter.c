@@ -6,9 +6,9 @@
 extern int D_808007C8_chhellterskelter[];
 extern int D_80800810_chhellterskelter[];
 extern int D_80800858_chhellterskelter[];
-extern f32 func_800DC178(f32, f32);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern u8 D_808008F4_chhellterskelter[];
 extern u8 D_80800924_chhellterskelter[];
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
@@ -32,7 +32,7 @@ extern s32 func_800F4F34(s32, f32 *, f32, f32);
 extern s32 func_80105998(Actor *, f32);
 extern s32 D_808008A0_chhellterskelter[];
 extern s32 D_808008AC_chhellterskelter[];
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern void func_800BBCB8(f32 *, s32, f32, s32, void *);
 extern u8 D_808008C0_chhellterskelter[];
 void func_808004D0_chhellterskelter();
@@ -58,9 +58,9 @@ int func_80800024_chhellterskelter(s32 actor)
     s32 marker_b;
     marker_a = _gccubesearch_entrypoint_0(0x154, actor);
     marker_b = _gccubesearch_entrypoint_0(0x320, actor);
-    func_800EE88C(actor + (char) 0x18, marker_a);
-    func_800EE88C(actor + 0x28, marker_b);
-    if (func_800DA298(0xA4B)) {
+    ml_vec3s_to_vec3f(actor + (char) 0x18, marker_a);
+    ml_vec3s_to_vec3f(actor + 0x28, marker_b);
+    if (flag_getValue(0xA4B)) {
         // Switch already set: show the shock jump pad.
         *((char *) actor + 0x65) &= ~0x10;
         func_80108B04(actor, 0x210);
@@ -70,7 +70,7 @@ int func_80800024_chhellterskelter(s32 actor)
 // Controller: spawns riders periodically; the jump pad is shown once the switch is set.
 void func_808000A8_chhellterskelter(Actor *actor)
 {
-    if (actor->unk64_19 && !func_800DA298(0xA4B)) {
+    if (actor->unk64_19 && !flag_getValue(0xA4B)) {
         if (!func_800DA9E4(0x6A2, 1)) {
             _capod_entrypoint_13(actor->unk0, 0, 5, 0x10);
         }
@@ -78,9 +78,9 @@ void func_808000A8_chhellterskelter(Actor *actor)
         actor->unk3C = NULL;
         actor->unk64_19 = 0;
     }
-    if (func_800D90A4(&actor->unk58)) {
+    if (timer_reachedZero_dupe(&actor->unk58)) {
         func_80108B04(actor, 0x33A);
-        actor->unk58 = func_800DC178(6.0f, 8.0f);
+        actor->unk58 = rand_fBounded(6.0f, 8.0f);
     }
 }
 
@@ -124,7 +124,7 @@ void func_80800274_chhellterskelter(s32 actor)
 int func_80800294_chhellterskelter(s32 actor, s32 msg, s32 arg)
 {
     if (msg == 7) {
-        func_80101180(0x339, 0xA, 0);
+        event_sendToActorsOfType(0x339, 0xA, 0);
     }
     // Matching: `msg | msg` is needed for the match.
     _chswitch_entrypoint_10(actor, msg | msg, arg);
@@ -146,8 +146,8 @@ void func_808002F0_chhellterskelter(Actor *actor)
     f32 *path_data;
 
     prev_y = actor->position[1];
-    player = func_800F54E4();
-    if (func_800F64A4(player, 0x8000) || !func_800F6478(player)) {
+    player = character_getActiveIndex();
+    if (character_includedInTransformMask(player, 0x8000) || !func_800F6478(player)) {
         func_800F4F34(player, actor->position, 50.0f, 80.0f);
     }
     func_80105834(actor);
@@ -179,7 +179,7 @@ void func_808002F0_chhellterskelter(Actor *actor)
                 func_808005E0_chhellterskelter(actor);
             }
             if (func_80105A5C(actor)) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
     }
 }
@@ -188,7 +188,7 @@ void func_808004D0_chhellterskelter(actor) Actor *actor;
 {
     f32 *path_data;
     path_data = func_80105494(actor);
-    if (!(path_data[3] > 0.9f) && func_800DC298(0.1f)) {
+    if (!(path_data[3] > 0.9f) && rand_percentChance(0.1f)) {
         func_800BBCB8(actor->position, 0, 1.0f, 1, D_808008C0_chhellterskelter);
     }
 }
@@ -198,9 +198,9 @@ void func_80800540_chhellterskelter(Actor *actor)
 {
     f32 pos[3];
 
-    func_800EE7F8(pos, actor->position);
+    ml_vec3f_copy(pos, actor->position);
     pos[1] -= 100.0f;
-    func_800EF1B8(pos, actor->rotation[1] + 180.0f, 50.0f);
+    ml_translateAngleDist(pos, actor->rotation[1] + 180.0f, 50.0f);
     func_800BBCB8(actor->position, (s32) pos, 1.0f, 10, D_808008F4_chhellterskelter);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800924_chhellterskelter);
 }
@@ -209,9 +209,9 @@ void func_808005E0_chhellterskelter(Actor *actor)
 {
     f32 pos[3];
 
-    func_800EE7F8(pos, actor->position);
+    ml_vec3f_copy(pos, actor->position);
     pos[1] -= 100.0f;
-    func_800EF1B8(pos, actor->rotation[1] + 180.0f, 50.0f);
+    ml_translateAngleDist(pos, actor->rotation[1] + 180.0f, 50.0f);
     func_800BABB8(0, actor->position, pos, 1.0f, (s32 *) D_80800938_chhellterskelter);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800974_chhellterskelter);
 }

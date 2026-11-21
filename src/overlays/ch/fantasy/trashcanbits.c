@@ -21,8 +21,8 @@ void func_80800000_chfantasytrashcanbits(Actor *actor)
     _chdoormake_entrypoint_8(actor, 2);
     _chdoormake_entrypoint_5(actor, 2.0f);
     _chdoormake_entrypoint_9(actor, 0, 7, 16);
-    if (!func_800F64A4(func_800F54E4(), 0x400) && actor->unk70_10 == 4) {
-        func_8010108C(actor, 8, 0);
+    if (!character_includedInTransformMask(character_getActiveIndex(), 0x400) && actor->unk70_10 == 4) {
+        event_sendToActor(actor, 8, 0);
     }
 }
 
@@ -32,10 +32,10 @@ void func_808000EC_chfantasytrashcanbits(Actor *actor)
 
     switch (actor->unk70_10) {
         case 4:
-            func_800F5A00(func_800F54E4(), player_pos);
+            character_getCoords(character_getActiveIndex(), player_pos);
             _subaddieDll_entrypoint_4(actor, 1);
             if (func_800EFC7C(actor->position, player_pos) > 4000000.0f) {
-                func_8010108C(actor, 8, 0);
+                event_sendToActor(actor, 8, 0);
             }
             break;
         case 1:
@@ -59,7 +59,7 @@ s32 func_808001A8_chfantasytrashcanbits(Actor *this)
 s32 func_808001D8_chfantasytrashcanbits(s32 actor, s32 msg, s32 arg)
 {
     if (msg == 7) {
-        func_80101180(0x40C);
+        event_sendToActorsOfType(0x40C);
     }
     _chswitch_entrypoint_10(actor, msg, arg);
 }

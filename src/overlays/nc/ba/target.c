@@ -2,8 +2,8 @@
 // default 0.5); the look-at moves toward the target and the yaw locks onto its direction.
 #include "nc/ba/target.h"
 
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern f32 func_800EEF94(f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern void func_800F1A88(f32 *, f32 *);
 extern f32 func_80115358(void *, f32);
 extern f32 func_80115750(void *, f32);
@@ -11,7 +11,7 @@ extern f32 func_80112C3C(void *, f32);
 extern void func_800F1E6C(f32 *, f32 *, f32 *);
 extern void func_80112D08(void *, s32, f32, f32);
 extern void func_800EEBF0(f32 *, f32 *, f32);
-extern void func_800EE780(f32 *, f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 
 s32 ncbatarget_entrypoint_0()
 {
@@ -24,8 +24,8 @@ void func_80800008_ncbatarget(PlayerState *cam, s32 focus)
     f32 delta[3];
 
     func_80112524(cam, focus);
-    func_800EFB24(delta, *(u8 **) ((s8 *) cam + 0x58), focus);
-    func_800EF174(focus, delta, *(s32 *) ((s8 *) *(u8 **) ((s8 *) cam + 0x58) + 0xC));
+    ml_getdiff_vec3f(delta, *(u8 **) ((s8 *) cam + 0x58), focus);
+    ml_vec3f_translate_scale(focus, delta, *(s32 *) ((s8 *) *(u8 **) ((s8 *) cam + 0x58) + 0xC));
 }
 
 void func_80800058_ncbatarget(PlayerState *cam, f32 *focus)
@@ -40,7 +40,7 @@ s32 ncbatarget_entrypoint_1(s32 cam)
     func_801124D0(cam, 1);
     func_80115858(cam, 1);
     func_80115870(cam, 0x40A00000);
-    func_800EFD24(*(u8 **) (cam + 0x58));
+    ml_vec3f_clear(*(u8 **) (cam + 0x58));
     *(f32 *) ((char *) *(u8 **) (cam + 0x58) + 0xC) = 0.5f;
     func_8011607C(cam, 1);
 }
@@ -64,8 +64,8 @@ void ncbatarget_entrypoint_3(u8 *cam)
     func_80800058_ncbatarget(cam, focus);
     func_80800008_ncbatarget(cam, look_at);
     func_801107F0(cam, cam_pos);
-    func_800EFB24(offset, cam_pos, focus);
-    dist = func_800EEF94(offset);
+    ml_getdiff_vec3f(offset, cam_pos, focus);
+    dist = ml_vec3f_magnitude(offset);
     func_800F1A88(offset, angles);
     dist = func_80115358(cam, dist);
     angles[0] = func_80115750(cam, angles[0]);
@@ -73,7 +73,7 @@ void ncbatarget_entrypoint_3(u8 *cam)
     func_80112D08(cam, 5, target_yaw, target_yaw);
     angles[1] = func_80112C3C(cam, angles[1]);
     func_800EEBF0(offset, angles, dist);
-    func_800EE780(cam_pos, focus, offset);
+    ml_vec3f_sum(cam_pos, focus, offset);
     if (func_80111FD4(cam, cam_pos) && func_801138A0(cam) && func_801138F4(cam))
         func_80110F44(cam);
     func_80110A68(cam, cam_rot, look_at);
@@ -91,5 +91,5 @@ int ncbatarget_entrypoint_4(s32 cam, f32 blend)
 
 void ncbatarget_entrypoint_5(Actor *cam)
 {
-    func_800EE7F8(*(s32 *) ((s8 *) cam + 0x58));
+    ml_vec3f_copy(*(s32 *) ((s8 *) cam + 0x58));
 }

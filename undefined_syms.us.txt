@@ -361,5 +361,5 @@ B_80800AD6_gztrace = B_80800A70_gztrace + 0x66;
  * has (the call sites leave the argument registers untouched). The call sites declare the second name
  * without a prototype; the definition keeps its full signature. */
 func_80800D3C_susplinet_2arg = func_80800D3C_susplinet;
-func_80013788_noarg = func_80013788;
-func_800137C4_noarg = func_800137C4;
+ml_cos2f = func_80013788;
+ml_sinf = func_800137C4;

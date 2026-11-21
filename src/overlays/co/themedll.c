@@ -10,7 +10,7 @@ typedef struct {
 } ThemeEntry;
 extern ThemeEntry D_80800D34_cothemedll[];
 extern ThemeEntry D_80800730_cothemedll[];
-extern s32 func_800DA298(s32);
+extern s32 flag_getValue(s32);
 typedef struct {
     s16 track_flags;
     s16 unk_2;
@@ -48,7 +48,7 @@ s32 map;
     resolved_map = map;
     for (i = 0; D_80800D34_cothemedll[i].map != 0; i++) {
         if (resolved_map == D_80800D34_cothemedll[i].map &&
-            func_800DA298(D_80800D34_cothemedll[i].unk_4)) {
+            flag_getValue(D_80800D34_cothemedll[i].unk_4)) {
             resolved_map = D_80800D34_cothemedll[i].unk_2;
         }
     }
@@ -113,7 +113,7 @@ void cothemedll_entrypoint_3(u8 *state)
     s32 i;
     u8 *theme;
 
-    map = func_800EA05C();
+    map = map_getCurrent();
     theme_idx = func_80800000_cothemedll(map);
     state[0x41] = 0;
     *(s32 *) (state + 0x28) = -1;
@@ -153,7 +153,7 @@ void func_80800388_cothemedll(new_map) s32 new_map;
 {
     s32 cur_map;
 
-    cur_map = func_800EA05C();
+    cur_map = map_getCurrent();
 
 switch (cur_map) {
     case 0xB8:
@@ -192,7 +192,7 @@ void cothemedll_entrypoint_4(ThemeTransition *state, s32 new_map)
     s32 track;
 
     state->unk_12 = 1;
-    if (!func_800DA298(0x674))
+    if (!flag_getValue(0x674))
         func_800FDC28(0);
     func_80800388_cothemedll(new_map);
 

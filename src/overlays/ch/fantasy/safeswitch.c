@@ -4,7 +4,7 @@
 
 extern void func_80103110();
 extern Actor *_subaddiefind_entrypoint_2(s32, s32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern int D_80800288_chfantasysafeswitch[];
 
 void func_80800000_chfantasysafeswitch(u8 *actor)
@@ -33,8 +33,8 @@ s32 func_80800070_chfantasysafeswitch(Actor *actor, s32 msg, s32 arg)
             if (actor->unk70_10 == 1) {
                 safe = _subaddiefind_entrypoint_2(0x2B2, 0);
                 if (safe != NULL) {
-                    func_800EE7F8(safe_pos, safe->position);
-                    func_800EFA4C(ray_origin, actor->position[0], actor->position[1] + 40.0f,
+                    ml_vec3f_copy(safe_pos, safe->position);
+                    ml_vec3f_assign_value(ray_origin, actor->position[0], actor->position[1] + 40.0f,
                                   actor->position[2]);
                     if (func_800C6A7C(safe_pos, ray_origin, &actor->actorData[4], 0)) {
                         return 0;
@@ -47,8 +47,8 @@ s32 func_80800070_chfantasysafeswitch(Actor *actor, s32 msg, s32 arg)
             return 1;
         case 0x39:
             if (actor->unk64_20) {
-                if (func_800EA05C() == 0x13A) {
-                    func_80101180(0x417, 0x49, actor->unk74_7 + 0x1F);
+                if (map_getCurrent() == 0x13A) {
+                    event_sendToActorsOfType(0x417, 0x49, actor->unk74_7 + 0x1F);
                 } else {
                     _glcutDll_entrypoint_6(0x13A, actor->unk74_7 + 0x1F);
                 }
@@ -58,7 +58,7 @@ s32 func_80800070_chfantasysafeswitch(Actor *actor, s32 msg, s32 arg)
             }
             return 0;
         case 0x95:
-            if (func_800DA298(actor->unk74_7 + 0x357)) {
+            if (flag_getValue(actor->unk74_7 + 0x357)) {
                 func_80102424(actor, 3);
                 return 1;
             }

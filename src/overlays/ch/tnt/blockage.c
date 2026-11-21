@@ -3,10 +3,10 @@
 #include "common.h"
 
 extern int D_80800240_chtntblockage[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern u8 D_80800288_chtntblockage[];
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern u8 D_8080029C_chtntblockage[];
 int func_80800184_chtntblockage();
 
@@ -18,10 +18,10 @@ void *chtntblockage_entrypoint_0()
 void func_8080000C_chtntblockage(Actor *actor)
 {
     if (actor->unk70_10 == 2) {
-        actor->unk58 += func_800D8FF8();
+        actor->unk58 += time_getDelta();
         if (actor->unk58 > 0.5f) {
             func_800C4AF0(actor->position, D_80800288_chtntblockage, actor);
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
         }
     }
 }
@@ -45,8 +45,8 @@ s32 func_808000B8_chtntblockage(Actor *actor, s32 msg, s32 param_2)
     switch (msg) {
         case 5:
             // Explode 300 units behind and 110 lower
-            func_800EE7F8(pos, actor->position);
-            func_800EF1B8(pos, actor->rotation[1], -300.0f);
+            ml_vec3f_copy(pos, actor->position);
+            ml_translateAngleDist(pos, actor->rotation[1], -300.0f);
             pos[1] -= 110.0f;
             _chexploder_entrypoint_3(actor, pos, 0);
             break;
@@ -77,7 +77,7 @@ Actor *actor;
     debris_data = &D_8080029C_chtntblockage;
     func_800BABB8(0, (u8 *) actor + 4, exploder + 0x18, *(s32 *) ((char *) actor + 0x38),
                   debris_data);
-    func_800DA544(func_808000A8_chtntblockage(actor));
+    flag_setValueTrue(func_808000A8_chtntblockage(actor));
     func_80101FDC(actor, 2);
     func_80103110(actor, 1);
 }

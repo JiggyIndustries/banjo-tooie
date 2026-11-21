@@ -19,14 +19,14 @@ typedef struct LocalModelPlayer {
 } LocalModelPlayer;
 extern void func_800DF3E0(void);
 extern void func_800DF744(s32, s32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern s32 func_800A940C(s32);
 extern u8 D_80119250[];
 extern u8 D_80119254[];
-extern f32 func_800D8FF8(void);
-extern f32 func_800964DC(PlayerState *);
-extern void func_8009C128(PlayerState *, f32 *);
-extern f32 func_800DC178(f32, f32);
+extern f32 time_getDelta(void);
+extern f32 player_getWaterHeight(PlayerState *);
+extern void player_getCoords(PlayerState *, f32 *);
+extern f32 rand_fBounded(f32, f32);
 extern void func_8009DBF0(PlayerState *, s32, f32);
 extern s32 _fxsplash_entrypoint_2(f32 *, f32);
 extern s32 _fxairbub_entrypoint_1(f32 *, f32, f32, f32);
@@ -36,7 +36,7 @@ typedef struct {
     u8 below, active, contact, pad_3;
     f32 offset;
 } LocalState;
-extern f32 func_8009C150(PlayerState *);
+extern f32 player_getCoordVertical(PlayerState *);
 extern f32 baphysics_get_vertical_velocity(PlayerState *);
 void func_800A0714();
 void func_800A0CD0();
@@ -88,10 +88,10 @@ s32 model_id;
             func_800DF744(4, player->params->unk_12);
             func_800DF744(7, player->params->unk_12);
             func_800DF744(18, player->params->unk_12);
-            variant = func_800F1214(player->params->blend_0, 1.0f, 8.0f);
+            variant = ml_mapNormal_f(player->params->blend_0, 1.0f, 8.0f);
             func_800DF744(53, variant);
             func_800DF744(57, variant);
-            variant = func_800F1214(player->params->blend_1, 1.0f, 8.0f);
+            variant = ml_mapNormal_f(player->params->blend_1, 1.0f, 8.0f);
             func_800DF744(52, variant);
             func_800DF744(56, variant);
 
@@ -109,21 +109,21 @@ s32 model_id;
             variant = player->params->unk_11 + 1;
             func_800DF744(4, variant);
             func_800DF744(5, variant);
-            func_800DF744(0x33, (s32) func_800F1214(player->params->blend_0, 1.0f, 5.0f));
-            func_800DF744(0x32, (s32) func_800F1214(player->params->blend_1, 1.0f, 5.0f));
+            func_800DF744(0x33, (s32) ml_mapNormal_f(player->params->blend_0, 1.0f, 5.0f));
+            func_800DF744(0x32, (s32) ml_mapNormal_f(player->params->blend_1, 1.0f, 5.0f));
             break;
         case 0x665:
             func_800DF744(4, player->params->unk_13);
             func_800DF744(5, player->params->unk_14);
-            func_800DF744(1, (s32) func_800F1214(player->params->blend_1, 1.0f, 4.0f));
+            func_800DF744(1, (s32) ml_mapNormal_f(player->params->blend_1, 1.0f, 4.0f));
             break;
         case 0x60D:
-            func_800DF744(1, (s32) func_800F1214(player->params->blend_0, 1.0f, 4.0f));
-            func_800DF744(2, (s32) func_800F1214(player->params->blend_1, 1.0f, 4.0f));
+            func_800DF744(1, (s32) ml_mapNormal_f(player->params->blend_0, 1.0f, 4.0f));
+            func_800DF744(2, (s32) ml_mapNormal_f(player->params->blend_1, 1.0f, 4.0f));
             break;
         case 0x609:
-            func_800DF744(0x33, (s32) func_800F1214(player->params->blend_0, 1.0f, 4.0f));
-            func_800DF744(0x32, (s32) func_800F1214(player->params->blend_1, 1.0f, 4.0f));
+            func_800DF744(0x33, (s32) ml_mapNormal_f(player->params->blend_0, 1.0f, 4.0f));
+            func_800DF744(0x32, (s32) ml_mapNormal_f(player->params->blend_1, 1.0f, 4.0f));
             break;
         case 0x60B:
         case 0x60C:
@@ -131,8 +131,8 @@ s32 model_id;
         case 0x624:
         case 0x626:
         case 0x998:
-            func_800DF744(0x33, (s32) func_800F1214(player->params->blend_0, 1.0f, 5.0f));
-            func_800DF744(0x32, (s32) func_800F1214(player->params->blend_1, 1.0f, 5.0f));
+            func_800DF744(0x33, (s32) ml_mapNormal_f(player->params->blend_0, 1.0f, 5.0f));
+            func_800DF744(0x32, (s32) ml_mapNormal_f(player->params->blend_1, 1.0f, 5.0f));
             break;
         case 0x988:
             variant = D_80119250[func_800A940C(player->config)];
@@ -282,7 +282,7 @@ s32 value;
 void func_800A0DDC(void *player)
 {
     if (*(f32 *) (*(u8 **) ((u8 *) player + 0x138) + 8) != 0.0f) {
-        *(f32 *) (*(u8 **) ((u8 *) player + 0x138) + 8) -= func_800D8FF8();
+        *(f32 *) (*(u8 **) ((u8 *) player + 0x138) + 8) -= time_getDelta();
         if (*(f32 *) (*(u8 **) ((u8 *) player + 0x138) + 8) <= 0.0f) {
             *(u8 *) (*(u8 **) ((u8 *) player + 0x138) + 0x10) =
                 *(u8 *) (*(u8 **) ((u8 *) player + 0x138) + 0xC);
@@ -310,9 +310,9 @@ void func_800A0E64(PlayerState *player)
     f32 water_y;
 
 if (func_80096544(player)) {
-    func_8009DBF0(player, 0x409, func_800DC178(D_80125490, 0.75f));
-    func_8009C128(player, pos);
-    water_y = func_800964DC(player);
+    func_8009DBF0(player, 0x409, rand_fBounded(D_80125490, 0.75f));
+    player_getCoords(player, pos);
+    water_y = player_getWaterHeight(player);
     pos[1] = water_y;
     effect = _fxsplash_entrypoint_2(pos, 35.0f);
     _fxripple_entrypoint_0(3, pos);
@@ -329,7 +329,7 @@ if (func_80096544(player)) {
 
 }
 
-s32 func_800A0FCC(s32 player)
+s32 player_isGrounded(s32 player)
 {
     return ((u8 *) (*(u8 **) (player + 0x150)))[2];
 }
@@ -404,13 +404,13 @@ void func_800A10A0(PlayerState *player)
     s32 was_below;
     s32 unk_0;
     was_below = STATE(player)->below;
-    surface = func_800964DC(player) - STATE(player)->offset;
+    surface = player_getWaterHeight(player) - STATE(player)->offset;
 
 if (was_below) {
-    STATE(player)->below = func_80096524(player) && func_8009C150(player) < surface + 2.0f;
+    STATE(player)->below = player_touchingWater(player) && player_getCoordVertical(player) < surface + 2.0f;
 } else {
 
-STATE(player)->below = func_80096524(player) && func_8009C150(player) < surface - 2.0f;
+STATE(player)->below = player_touchingWater(player) && player_getCoordVertical(player) < surface - 2.0f;
 }
 if (!was_below && STATE(player)->below && baphysics_get_vertical_velocity(player) < -40.0f)
     func_800A0E64(player);

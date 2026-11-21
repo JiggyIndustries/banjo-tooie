@@ -5,7 +5,7 @@
 extern s32 bastick_getZone(PlayerState *);
 extern f32 bastick_getZonePosition(PlayerState *);
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void baanim_playForDuration_onceSmooth(PlayerState *, s32, f32);
 extern void func_8009FFD8(PlayerState *, s32, s32, s32, s32);
 extern void bainput_enable(PlayerState *, s32, s32);
@@ -21,7 +21,7 @@ extern void baanim_setDurationRange(PlayerState *, f32, f32);
 extern void func_8008C9F0(PlayerState *, f32, f32, f32, f32);
 extern void func_8008CA30(PlayerState *, f32);
 extern void func_800A2CE8(PlayerState *, f32, s32);
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern void func_8009DF18(PlayerState *, s32, f32, s32);
 extern s32 func_8009BCD4(PlayerState *, f32);
 extern s32 D_80800CE0_bsbanshack[];
@@ -72,7 +72,7 @@ void func_80800100_bsbanshack(PlayerState *player)
     if (bastick_getZone(player) == 0) {
         baphysics_set_target_horizontal_velocity(player, 0.0f);
     } else {
-        baphysics_set_target_horizontal_velocity(player, func_800F1214(stick_pos, 30.0f, 300.0f));
+        baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(stick_pos, 30.0f, 300.0f));
     }
 }
 
@@ -331,7 +331,7 @@ void func_808009E4_bsbanshack(PlayerState *player)
     func_800A2CE8(player, 0.25f, 4);
     func_800A2CE8(player, 0.75f, 3);
     if (baanim_isAt(player, 0.51f)) {
-        func_8009DF18(player, func_800DC0C0() < 0.5f ? 0x58A : 0x58B, 1.0f, 0x1388);
+        func_8009DF18(player, rand_f() < 0.5f ? 0x58A : 0x58B, 1.0f, 0x1388);
     }
     if (bastick_getZone(player) == 0 && func_8009BCD4(player, 3.0f))
         next_state = 0x16C;

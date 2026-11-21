@@ -137,9 +137,9 @@ extern void func_8008B188(void *, s32);
 extern void func_800D7754(Actor *, s32);
 extern void func_80101D4C(Actor *);
 extern void func_80101D7C(Actor *);
-extern void func_800DA3B8(s32, s32);
+extern void flag_setValue(s32, s32);
 extern void func_800C04C8(s32, s32, s32, s32, void (*)());
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern f32 func_800D7708(s32, f32, s32);
 extern f32 func_800C7AE4(s32, f32, f32);
 
@@ -207,7 +207,7 @@ s32 glsplinenode_entrypoint_1(SplineNodeContext *set, SplineActorArg actor,
                 }
                 break;
             case 6:
-                func_800DA3B8(node->data1.raw[0], 1);
+                flag_setValue(node->data1.raw[0], 1);
             case 2:
             case 3:
             case 4:
@@ -221,7 +221,7 @@ s32 glsplinenode_entrypoint_1(SplineNodeContext *set, SplineActorArg actor,
             result = 2;
             state->path_index = new_path_index;
             state->path_t = new_t;
-            func_800EE7F8(actor.ptr->position, new_pos);
+            ml_vec3f_copy(actor.ptr->position, new_pos);
             if (has_angles) {
                 if (new_yaw != -9999.0f) {
                     actor.ptr->rotation[1] = new_yaw;

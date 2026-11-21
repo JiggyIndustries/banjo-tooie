@@ -10,7 +10,7 @@ extern void func_800CB870(void);
 extern void func_80109C4C(int param_1, int param_2, int param_3, void *param_4, int param_5,
                           int param_6, int param_7);
 extern s32 bs_getCurrentState(PlayerState *);
-extern s32 func_800A3274(PlayerState *);
+extern s32 player_getTransformation(PlayerState *);
 extern s32 baflag_isTrue(PlayerState *, s32);
 extern s32 func_8008DC90(PlayerState *, f32 *, f32);
 extern s32 func_8008DAE8(PlayerState *, f32 *, f32);
@@ -22,7 +22,7 @@ extern f32 baphysics_get_vertical_velocity(PlayerState *);
 extern s32 player_isStable(PlayerState *);
 extern void func_8008E9A0(s32, s32);
 extern s32 func_800D1B34(s32);
-extern s32 func_800D1C38(s32);
+extern s32 inventory_hasZeroItems(s32);
 extern void func_800904C8(s32);
 typedef struct {
     void *marker;
@@ -73,7 +73,7 @@ s32 func_8008EE1C(Actor *actor, u32 player_id)
     struct ActorMarker *player;
     s32 state;
 
-    player = func_800F53D0(player_id);
+    player = character_getPlayerState(player_id);
     state = bs_getCurrentState(player);
     switch (state) {
         case 15:
@@ -88,7 +88,7 @@ s32 func_8008EE1C(Actor *actor, u32 player_id)
 int func_8008EE88(s32 param_0, s32 param_1)
 {
     f32 pos[3];
-    func_8009C128(param_0, pos);
+    player_getCoords(param_0, pos);
     func_8008EEC4(param_0, pos, param_1, 0x270);
 }
 
@@ -114,7 +114,7 @@ Unk80132ED0 *target;
     } info; // Matching: locals grouped in a struct.
 
     info.state = bs_getCurrentState(player);
-    switch (func_800A3274(player)) {
+    switch (player_getTransformation(player)) {
         case 2:
             return func_8008EE04(baflag_isTrue(player, 0x3C), 9);
         case 0xD:
@@ -250,7 +250,7 @@ s32 func_8008F568(s32 param_0, s32 item_id, s32 **param_2)
         return 0;
     }
     func_8008E9A0(param_0, item_id);
-    if (func_800D1C38(func_800D1B34(item_id)) != 0) {
+    if (inventory_hasZeroItems(func_800D1B34(item_id)) != 0) {
         goto L_8008F600;
     }
     func_800904C8(0x12);
@@ -267,7 +267,7 @@ void func_8008F62C(s32 param_0, s32 param_1)
     s32 player;
     LocalObject *held;
     f32 pos[3];
-    player = func_800F53D0(param_0);
+    player = character_getPlayerState(param_0);
     func_80092D44(player, pos);
     held = func_80108474(param_1, pos, (s32) yaw_get(player));
     held->flag = 1;
@@ -302,7 +302,7 @@ void func_8008F748(s32 param_0, s32 param_1, s32 param_2)
 
 s32 func_8008F788(s32 param_0, s32 item_id)
 {
-    func_800D1844(func_800D1B34(item_id));
+    inventory_incrementValue(func_800D1B34(item_id));
 }
 
 void func_8008F7B4(s32 param_0, s32 item_id)
@@ -317,23 +317,23 @@ void func_8008F7B4(s32 param_0, s32 item_id)
     if ((held != 0) && (item_id == ((u32) (*(s32 *) ((s8 *) held_actor + 0x6C) << 0xB) >> 0x14))) {
         _bahold_entrypoint_4(param_0);
     }
-    func_800D1804(func_800D1B34(item_id));
+    inventory_decrementValue(func_800D1B34(item_id));
 }
 
 s32 func_8008F828(s32 param_0, s32 item_id)
 {
-    func_800D1A04(func_800D1B34(item_id));
+    inventory_getValue(func_800D1B34(item_id));
 }
 
 int func_8008F854(s32 param_0, s32 item_id)
 {
     int item; // Matching: self-assignment inside the call needed for the match.
-    func_800D1824(func_800D1B34(item | (item = item_id)));
+    inventory_showValue(func_800D1B34(item | (item = item_id)));
 }
 
 int func_8008F880(s32 param_0, s32 param_1)
 {
     s32 actor;
     actor = func_80106790(param_0);
-    func_800EE7F8(param_1, actor + 4);
+    ml_vec3f_copy(param_1, actor + 4);
 }

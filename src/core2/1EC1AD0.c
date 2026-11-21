@@ -41,10 +41,10 @@ typedef struct {
 extern void *func_800A8984(s32);
 extern void func_800CA6D4(void *, f32 *, f32 *);
 extern void _chjiggygamenew_entrypoint_2(void);
-extern s32 func_800DA298(s32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EF334(f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern s32 flag_getValue(s32);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern u8 *D_8012D600;
 typedef struct {
     u8 pad_0[0x34];
@@ -58,7 +58,7 @@ typedef struct {
     s16 mode;
     u16 unk_242;
 } local_type;
-extern void func_800EE7F8(void *param_0, s32 param_1);
+extern void ml_vec3f_copy(void *param_0, s32 param_1);
 typedef struct {
     f32 screen_x;
     f32 screen_y;
@@ -157,7 +157,7 @@ void func_800E82EC(void)
     }
     if (++(*(StateE82 *) &D_8012D600).frame >= 2)
         (*(StateE82 *) &D_8012D600).frame = 0;
-    if (func_800DA298(0xD4E) || func_800DA298(0xD4F))
+    if (flag_getValue(0xD4E) || flag_getValue(0xD4F))
         _chjiggygamenew_entrypoint_2();
     if ((*(StateE82 *) &D_8012D600).freelist) {
         capacity = freelist_capacity((*(StateE82 *) &D_8012D600).freelist);
@@ -190,11 +190,11 @@ void func_800E82EC(void)
                                         sample->state = 0;
                                     else
                                         sample->state = 1;
-                                    func_800EFB24(sample->unk_28, sample->unk_1C,
+                                    ml_getdiff_vec3f(sample->unk_28, sample->unk_1C,
                                                   sample->unk_10);
-                                    func_800EF334(sample->unk_28,
+                                    ml_vec3f_apply_scale(sample->unk_28,
                                                   sample->depth / sample->screen_pos[2]);
-                                    func_800EF04C(sample->unk_28, sample->unk_10);
+                                    ml_vec3f_add(sample->unk_28, sample->unk_10);
                                     break;
                                 case 0:
                                     if (func_8001A0C0(sample->screen_pos[0], sample->screen_pos[1]) ==
@@ -260,7 +260,7 @@ s32 unk_0;
 {
     void *probe;
     probe = freelist_at(((void *) D_8012D600), handle);
-    func_800EE7F8(probe, unk_0);
+    ml_vec3f_copy(probe, unk_0);
 }
 
 void func_800E8870(handle, tolerance) u8 handle;
@@ -310,7 +310,7 @@ f32 *out_screen;
     if (unk_0 && projected) {
         sample->dist = func_800E3928(probe, tmp_vec);
         func_800E3980(sample->unk_10);
-        func_800EE7F8(sample->unk_1C, (f32 *) probe);
+        ml_vec3f_copy(sample->unk_1C, (f32 *) probe);
         sample->pending = 1;
     }
 
@@ -320,7 +320,7 @@ f32 *out_screen;
     }
 
     if (out_vec)
-        func_800EE7F8(out_vec, sample->unk_28);
+        ml_vec3f_copy(out_vec, sample->unk_28);
     return sample->state;
 }
 

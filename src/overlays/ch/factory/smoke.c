@@ -4,8 +4,8 @@
 extern void *D_80800100_chfactorysmoke;
 extern int D_80800148_chfactorysmoke[];
 extern void func_800BBCB8(int, int, float, int, int *);
-extern f32 func_800DC178(f32, f32);
-extern s32 func_800D9078(f32 *);
+extern f32 rand_fBounded(f32, f32);
+extern s32 timer_reachedZero(f32 *);
 
 int chfactorysmoke_entrypoint_0()
 {
@@ -15,15 +15,15 @@ int chfactorysmoke_entrypoint_0()
 // Starts the countdown to the first puff.
 void func_8080000C_chfactorysmoke(u8 *actor)
 {
-    *(f32 *) (actor + 0x58) = func_800DC178(0.55f, 0.65f);
+    *(f32 *) (actor + 0x58) = rand_fBounded(0.55f, 0.65f);
 }
 
 // Every 0.55-0.65 s: spawn a puff and restart the countdown.
 void func_80800044_chfactorysmoke(Actor *actor)
 {
-    if (actor->unk70_10 == 1 && func_800D9078(&actor->unk58)) {
+    if (actor->unk70_10 == 1 && timer_reachedZero(&actor->unk58)) {
         func_808000A8_chfactorysmoke(actor);
-        actor->unk58 = func_800DC178(0.55f, 0.65f);
+        actor->unk58 = rand_fBounded(0.55f, 0.65f);
     }
 }
 

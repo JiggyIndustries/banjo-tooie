@@ -7,18 +7,18 @@ typedef struct ToxicCloudFlags {
     u32 local_0 : 1;
     u32 pad_1 : 5;
 } ToxicCloudFlags;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern f32 func_800F5F24(s32);
 extern void func_800EFE50(f32 *, void *, void *, f32);
-extern void func_800EEB9C(f32 *, f32, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 typedef struct {
     u8 pad[0x64];
     u32 pad1 : 2;
     u32 big : 1;
     u32 pad2 : 29;
 } ToxicFlags97;
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 typedef struct ToxicCloudNode {
     s32 pad_0;
     f32 local_0;
@@ -52,16 +52,16 @@ typedef struct {
     u32 local_1 : 1;
     u32 pad_5 : 2;
 } ToxicCloudActorFlags;
-extern s32 func_800D91EC(f32 *, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern s32 timer_reachedValueInc(f32 *, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_800F15F8(f32, f32, f32);
-extern f32 func_800D8FF8(void);
-extern f32 func_800DC0C0(void);
+extern f32 time_getDelta(void);
+extern f32 rand_f(void);
 extern f32 func_800F1DF4(f32 *, f32 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern f32 func_800EFB8C(f32 *, f32 *);
 extern void func_80102BAC(Actor *, f32, f32, f32);
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern s32 _subaddieDll_entrypoint_11(Actor *, s32, s32);
 extern void _subaddiefade_entrypoint_1(Actor *, u32);
 extern void func_80102424(Actor *, s32);
@@ -72,7 +72,7 @@ typedef struct {
     f32 first;
     f32 second;
 } ToxicCloudParticle;
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 typedef struct {
     f32 local_0;
     f32 local_1;
@@ -99,16 +99,16 @@ typedef struct {
 } CloudActorFlags301;
 extern CloudOffsets301 D_808014D0_chfactorytoxiccloud;
 extern void _subaddiedraw25d_entrypoint_0(void);
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 extern void func_800E3980(f32 *);
 extern void func_800F18FC(f32 *, f32 *, f32 *);
 extern void func_800EEC30(f32 *, f32, f32, f32);
-extern void func_800EE780(f32 *, f32 *, f32 *);
-extern f32 func_800F1214(f32, f32, f32);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void func_800E24E4(void (*)(void), Actor *);
 extern void func_800E2AA4(void *, void *, s32, s32, f32 *, f32 *);
 extern f32 _subaddiejoy_entrypoint_3(Actor *);
-extern f32 func_80013728(f32);
+extern f32 ml_absNormalizeAngle_f(f32);
 extern f32 mlAbsF(f32);
 s32 func_80800BF8_chfactorytoxiccloud();
 void func_80800FCC_chfactorytoxiccloud();
@@ -121,7 +121,7 @@ void func_80800000_chfactorytoxiccloud(Actor *actor)
     u8 *particles;
     s32 i;
 
-    particles = func_80100094(actor, 0);
+    particles = actor_getAdditionalMem(actor, 0);
     if (((ToxicCloudFlags *) ((u8 *) actor + 0x78))->local_0) {
         actor->scale = 1.0f;
         _subaddiefade_entrypoint_1(actor, 255);
@@ -132,7 +132,7 @@ void func_80800000_chfactorytoxiccloud(Actor *actor)
         _subaddiefade_entrypoint_1(actor, 0);
         actor->unk64_16 = 0;
         actor->scale = 0.0f;
-        func_8010A570(actor);
+        actor_disableCollision(actor);
     }
     actor->unk64_24 = 1;
     func_80800FCC_chfactorytoxiccloud(actor, 1);
@@ -162,7 +162,7 @@ s32 func_808000F0_chfactorytoxiccloud(u8 *actor, s32 pos)
     if (unk_0 == 1) {
         return 0;
     }
-    if (func_800F64A4(func_800F54E4(), 0x1601) == 0) {
+    if (character_includedInTransformMask(character_getActiveIndex(), 0x1601) == 0) {
         return 0;
     }
     return 1;
@@ -203,7 +203,7 @@ void func_808001B8_chfactorytoxiccloud(Actor *actor)
     if (!((ToxicCloudActorFlags *) actor)->local_1) {
         switch (actor->unk70_10) {
             case 1:
-                if (func_800D91EC((char *) actor + 0x58, 0.3f)) {
+                if (timer_reachedValueInc((char *) actor + 0x58, 0.3f)) {
                     _subaddiefade_entrypoint_1(actor, 0xFF);
                     *(f32 *) ((char *) actor + 0x38) = 1.0f;
 
@@ -214,14 +214,14 @@ void func_808001B8_chfactorytoxiccloud(Actor *actor)
                     }
                 } else {
                     fade =
-                        func_800F10B4(*(f32 *) ((char *) actor + 0x58), 0.0f, 0.3f, 0.0f, 1.0f);
+                        ml_map_f(*(f32 *) ((char *) actor + 0x58), 0.0f, 0.3f, 0.0f, 1.0f);
 
                     _subaddiefade_entrypoint_1(actor, (u16) (u32) (255.0f * fade));
 
                     *(f32 *) ((char *) actor + 0x38) = fade;
                     actor->unk64_16 = 1;
 
-                    func_8010A590(actor);
+                    actor_enableCollision(actor);
 
                     *(f32 *) ((char *) actor + 8) += 10.0f;
                 }
@@ -232,14 +232,14 @@ void func_808001B8_chfactorytoxiccloud(Actor *actor)
                     func_808010B8_chfactorytoxiccloud(actor);
                 } else {
                     *(f32 *) ((char *) actor + 0x24) = func_800F15F8(
-                        *(f32 *) ((char *) actor + 0x24), 150.0f, func_800D8FF8() * 200.0f);
+                        *(f32 *) ((char *) actor + 0x24), 150.0f, time_getDelta() * 200.0f);
 
                     func_80102BAC(actor, 0.5f, 0.05f, 5.0f);
 
                     result = func_80801164_chfactorytoxiccloud(actor, 0x125, 4);
 
-                    if ((result & 4) != 0 || func_800DC0C0() < 0.004f) {
-                        angle = func_800DC0C0() * 360.0f;
+                    if ((result & 4) != 0 || rand_f() < 0.004f) {
+                        angle = rand_f() * 360.0f;
                         result = 0;
 
                         do {
@@ -267,7 +267,7 @@ void func_808001B8_chfactorytoxiccloud(Actor *actor)
 
                 *(f32 *) ((char *) actor + 8) = func_800F15F8(
                     *(f32 *) ((char *) actor + 8), *(f32 *) ((char *) actor + 0x34) + 120.0f,
-                    func_800D8FF8() * 100.0f);
+                    time_getDelta() * 100.0f);
 
                 if (*(f32 *) ((char *) actor + 0x28) < *(f32 *) ((char *) actor + 8)) {
                     *(f32 *) ((char *) actor + 8) = *(f32 *) ((char *) actor + 0x28);
@@ -284,7 +284,7 @@ void func_808001B8_chfactorytoxiccloud(Actor *actor)
                     func_80102BAC(actor, 1.0f, 0.1f, 10.0f);
 
                     *(f32 *) ((char *) actor + 0x24) = func_800F15F8(
-                        *(f32 *) ((char *) actor + 0x24), 600.0f, func_800D8FF8() * 500.0f);
+                        *(f32 *) ((char *) actor + 0x24), 600.0f, time_getDelta() * 500.0f);
 
                     result = func_80801164_chfactorytoxiccloud(actor, 0x125, 4);
 
@@ -305,11 +305,11 @@ void func_808001B8_chfactorytoxiccloud(Actor *actor)
                 if (*(f32 *) ((char *) actor + 0x34) < player_pos[1] &&
                     player_pos[1] < *(f32 *) ((char *) actor + 0x28)) {
                     *(f32 *) ((char *) actor + 8) = func_800F15F8(
-                        *(f32 *) ((char *) actor + 8), player_pos[1], func_800D8FF8() * 100.0f);
+                        *(f32 *) ((char *) actor + 8), player_pos[1], time_getDelta() * 100.0f);
                 } else {
                     *(f32 *) ((char *) actor + 8) = func_800F15F8(
                         *(f32 *) ((char *) actor + 8),
-                        *(f32 *) ((char *) actor + 0x34) + 120.0f, func_800D8FF8() * 100.0f);
+                        *(f32 *) ((char *) actor + 0x34) + 120.0f, time_getDelta() * 100.0f);
 
                     if (*(f32 *) ((char *) actor + 0x28) < *(f32 *) ((char *) actor + 8)) {
                         *(f32 *) ((char *) actor + 8) = *(f32 *) ((char *) actor + 0x28);
@@ -321,28 +321,28 @@ void func_808001B8_chfactorytoxiccloud(Actor *actor)
                 if (((ToxicCloudActorFlags *) actor)->local_0) {
                     func_808010B8_chfactorytoxiccloud(actor);
                 } else {
-                    dist = func_800EEAD4(player_pos, (char *) actor + 4);
-                    steps = dist / func_800D8FF8() / 600.0f;
+                    dist = ml_vec3f_distance(player_pos, (char *) actor + 4);
+                    steps = dist / time_getDelta() / 600.0f;
 
                     *(f32 *) ((char *) actor + 0x24) =
-                        func_800EFB8C((char *) actor + 4, player_pos) / func_800D8FF8();
+                        func_800EFB8C((char *) actor + 4, player_pos) / time_getDelta();
 
                     if (600.0f < *(f32 *) ((char *) actor + 0x24)) {
                         *(f32 *) ((char *) actor + 0x24) = 600.0f;
                     }
 
                     if (1.0f < steps) {
-                        func_800EFB24(delta, player_pos, (char *) actor + 4);
+                        ml_getdiff_vec3f(delta, player_pos, (char *) actor + 4);
 
-                        func_800EF334(delta, 1.0f / steps);
+                        ml_vec3f_apply_scale(delta, 1.0f / steps);
 
-                        func_800EF04C((char *) actor + 4, delta);
+                        ml_vec3f_add((char *) actor + 4, delta);
                     } else {
                         *(f32 *) ((char *) actor + 4) = player_pos[0];
                         *(f32 *) ((char *) actor + 0xC) = player_pos[2];
                     }
 
-                    *(f32 *) ((char *) actor + 0x54) = func_800F5F24(func_800F54E4());
+                    *(f32 *) ((char *) actor + 0x54) = func_800F5F24(character_getActiveIndex());
 
                     func_80102BAC(actor, 1.0f, 0.1f, 10.0f);
                 }
@@ -359,11 +359,11 @@ void func_808001B8_chfactorytoxiccloud(Actor *actor)
                 if (*(f32 *) ((char *) actor + 0x34) < player_pos[1] &&
                     player_pos[1] < *(f32 *) ((char *) actor + 0x28)) {
                     *(f32 *) ((char *) actor + 8) = func_800F15F8(
-                        *(f32 *) ((char *) actor + 8), player_pos[1], func_800D8FF8() * 100.0f);
+                        *(f32 *) ((char *) actor + 8), player_pos[1], time_getDelta() * 100.0f);
                 } else {
                     *(f32 *) ((char *) actor + 8) = func_800F15F8(
                         *(f32 *) ((char *) actor + 8),
-                        *(f32 *) ((char *) actor + 0x34) + 120.0f, func_800D8FF8() * 100.0f);
+                        *(f32 *) ((char *) actor + 0x34) + 120.0f, time_getDelta() * 100.0f);
 
                     if (*(f32 *) ((char *) actor + 0x28) < *(f32 *) ((char *) actor + 8)) {
                         *(f32 *) ((char *) actor + 8) = *(f32 *) ((char *) actor + 0x28);
@@ -378,11 +378,11 @@ void func_808001B8_chfactorytoxiccloud(Actor *actor)
         }
 
         if (actor->unk70_10 != 5 && actor->unk7C_12) {
-            particles = (char *) func_80100094(actor, 0);
+            particles = (char *) actor_getAdditionalMem(actor, 0);
             for (i = 0; i < 9; i++) {
                 particle = particles + i * 0x24;
-                if (func_800D91EC((f32 *) (particle + 4), *(f32 *) particle)) {
-                    if (func_800DC0C0() < 0.5f) {
+                if (timer_reachedValueInc((f32 *) (particle + 4), *(f32 *) particle)) {
+                    if (rand_f() < 0.5f) {
                         func_800BBCB8((char *) actor + 4, 0, actor->scale, 1,
                                       D_8080148C_chfactorytoxiccloud);
                     }
@@ -397,11 +397,11 @@ void func_808001B8_chfactorytoxiccloud(Actor *actor)
 void func_80800A34_chfactorytoxiccloud(actor, particle) Actor *actor;
 ToxicCloudParticle *particle;
 {
-    particle->timer = func_800DC178(0.5f, 1.0f);
+    particle->timer = rand_fBounded(0.5f, 1.0f);
     particle->elapsed = 0.0f;
-    particle->first = func_800DC178(0.4f, 0.5f) + 0.2f;
-    particle->second = func_800DC178(0.7f, 0.9f) + 0.2f;
-    particle->index = func_800DC128(0, 16);
+    particle->first = rand_fBounded(0.4f, 0.5f) + 0.2f;
+    particle->second = rand_fBounded(0.7f, 0.9f) + 0.2f;
+    particle->index = rand_iBounded(0, 16);
 }
 
 void func_80800AD8_chfactorytoxiccloud(s32 param_0, f32 *out_pos)
@@ -409,21 +409,21 @@ void func_80800AD8_chfactorytoxiccloud(s32 param_0, f32 *out_pos)
     f32 pos_a[3];
     f32 pos_b[3];
     s32 state;
-    state = func_800F5410(func_800F54E4());
+    state = character_getTransform(character_getActiveIndex());
     switch (state) {
         case 1:
         case 10:
         case 11:
-            func_800F5A2C(func_800F54E4(), 5, pos_a);
-            func_800F5A2C(func_800F54E4(), 2, pos_b);
+            func_800F5A2C(character_getActiveIndex(), 5, pos_a);
+            func_800F5A2C(character_getActiveIndex(), 2, pos_b);
             func_800EFE50(out_pos, pos_a, pos_b, 0.5f);
-            func_800EEB9C(pos_a, func_800F5F24(func_800F54E4()), 20.0f);
+            ml_vec3f_getVecFromYaw(pos_a, func_800F5F24(character_getActiveIndex()), 20.0f);
             pos_a[1] += 20.0f;
-            func_800EF04C(out_pos, pos_a);
+            ml_vec3f_add(out_pos, pos_a);
             break;
         default:
-            func_800F5A00(func_800F54E4(), out_pos);
-            func_800EF1B8(out_pos, func_800F5F24(func_800F54E4()), 30.0f);
+            character_getCoords(character_getActiveIndex(), out_pos);
+            ml_translateAngleDist(out_pos, func_800F5F24(character_getActiveIndex()), 30.0f);
             out_pos[1] += 140.0f;
     }
 }
@@ -441,7 +441,7 @@ f32 *pos;
         radius_scale = 2.0f;
     }
     radius = radius_scale * 25.0f;
-    return func_800EEB40(pos, (f32 *) ((u8 *) actor + 0x18)) < radius * radius;
+    return ml_vec3f_distance_sq(pos, (f32 *) ((u8 *) actor + 0x18)) < radius * radius;
 }
 
 // Matching: the line breaks in this function are needed for the match.
@@ -465,26 +465,26 @@ void func_80800C7C_chfactorytoxiccloud(Actor *actor, void *param_1)
 
     func_80101870(actor);
     if (((CloudActorFlags301 *)actor)->local_2) {
-        sprite = func_800D674C(0x9D0);
-        particles = func_80100094(actor, 0);
+        sprite = asset_load(0x9D0);
+        particles = actor_getAdditionalMem(actor, 0);
         actor_data = (f32 *)actor->actorData;
         _subaddieskeleton_entrypoint_1(actor, 4, actor_data);
         func_800E3980(cam_pos);
         func_800F18FC(actor_data, cam_pos, base_xy);
         for (i = 0, particle = particles; i != 9; i++, particle++) {
             if (particle->local_0 != 0.0f) {
-                progress = func_800F10B4(particle->local_1, 0.0f, particle->local_0, 0.0f, 1.0f);
+                progress = ml_map_f(particle->local_1, 0.0f, particle->local_0, 0.0f, 1.0f);
                 offsets = D_808014D0_chfactorytoxiccloud;
                 func_800EEC30(cam_pos, base_xy[0] + offsets.local_0[i][0],
                 base_xy[1] + offsets.local_0[i][1], ((CloudActorFlags301 *)actor)->local_0 ? 75.0f : 25.0f);
-                func_800EE780(puff_pos, actor_data, cam_pos);
-                if (((CloudActorFlags301 *)actor)->local_0) { scale = actor->scale * 3.0f; } else { scale = actor->scale; } size[0] = size[1] = size[2] = func_800F1214(progress, particle->local_3, particle->local_4) * scale; // Matching: if/else and the call stay on one line (as1 orders the hoisted constants by line number).
+                ml_vec3f_sum(puff_pos, actor_data, cam_pos);
+                if (((CloudActorFlags301 *)actor)->local_0) { scale = actor->scale * 3.0f; } else { scale = actor->scale; } size[0] = size[1] = size[2] = ml_mapNormal_f(progress, particle->local_3, particle->local_4) * scale; // Matching: if/else and the call stay on one line (as1 orders the hoisted constants by line number).
                 if (progress < 0.2f) {
-                    alpha = func_800F10B4(progress, 0.0f, 0.2f, 0.0f, 140.0f);
+                    alpha = ml_map_f(progress, 0.0f, 0.2f, 0.0f, 140.0f);
                 } else if (progress < 0.9f) {
                     alpha = 140;
                 } else {
-                    alpha = func_800F10B4(progress, 0.9f, 1.0f, 140.0f, 0.0f);
+                    alpha = ml_map_f(progress, 0.9f, 1.0f, 140.0f, 0.0f);
                 }
                 if (((CloudActorFlags301 *)actor)->local_1) {
                     alpha >>= 1;
@@ -510,9 +510,9 @@ s32 force;
     f32 hit_normal[3];
 
     if (!func_8001210C(3) || force) {
-        func_800EE7F8(top, actor->position);
+        ml_vec3f_copy(top, actor->position);
         top[1] += 400.0f;
-        func_800EE7F8(bottom, actor->position);
+        ml_vec3f_copy(bottom, actor->position);
         bottom[1] -= 1000.0f;
         if (func_800BEF00(top, bottom, hit_normal, 0)) {
             *(f32 *) ((u8 *) actor + 0x34) = bottom[1];
@@ -532,7 +532,7 @@ void func_808010B8_chfactorytoxiccloud(actor) Actor *actor;
 
     speed = _subaddiejoy_entrypoint_3(actor) * 650.0f;
     func_80102BAC(actor, 1.5f, 1.0f, 25.0f);
-    if (mlAbsF(func_80013728(actor->unk54 - actor->rotation[1])) < 90.0f) {
+    if (mlAbsF(ml_absNormalizeAngle_f(actor->unk54 - actor->rotation[1])) < 90.0f) {
         *(f32 *) &actor->actorData[3] = speed;
     } else {
         *(f32 *) &actor->actorData[3] = speed / 10.0f;
@@ -556,7 +556,7 @@ int func_808011A0_chfactorytoxiccloud(Actor *actor, unsigned int msg, s32 param_
         case 0x40:
             func_800BBCB8((f32 *) actor->actorData, 0, actor->scale, 4,
                           D_80801518_chfactorytoxiccloud);
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             if (actor->unk64_19) {
                 func_800CF494();
                 actor->unk64_19 = 0;
@@ -596,12 +596,12 @@ s32 func_808012C4_chfactorytoxiccloud(Actor *actor)
     count = _subaddiefind_entrypoint_4(0x3FF, clouds, 10);
     if (count >= 2) {
         is_nearest = 1;
-        func_800F5A00(func_800F54E4(), player_pos);
-        own_dist = func_800EEB40(actor->position, player_pos);
+        character_getCoords(character_getActiveIndex(), player_pos);
+        own_dist = ml_vec3f_distance_sq(actor->position, player_pos);
         for (i = 0; i < count; i++) {
             if (!((ToxicCloudFlags26 *) clouds[i])->local_0) {
                 if (actor != clouds[i]) {
-                    is_nearest &= own_dist < func_800EEB40(clouds[i]->position, player_pos);
+                    is_nearest &= own_dist < ml_vec3f_distance_sq(clouds[i]->position, player_pos);
                     if (!is_nearest) {
                         return 0;
                     }

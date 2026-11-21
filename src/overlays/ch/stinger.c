@@ -5,10 +5,10 @@
 extern s32 D_808007D0_chstinger[];
 extern s32 D_808007FC_chstinger[];
 extern s32 D_80800844_chstinger[];
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800EFA98(f32 *, f32 *, f32);
-extern void func_800EE780(f32 *, f32 *, f32 *);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
 extern void func_800BBCB8(f32 *, s32, f32, s32, void *);
 extern void func_800CB840();
@@ -19,17 +19,17 @@ typedef struct {
 } StingerLife;  // skip_update: set on entering state 2, skips one missile update
 extern void func_80109BEC(f32 *, f32, s32, s32, s32, Unk80132ED0 *);
 extern void func_800F1A88(int, f32 *);
-extern void func_800F5A00(s32, f32 *);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern void character_getCoords(s32, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern s32 func_800F0734(f32 *, f32 *, f32 *, f32, f32, f32 *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern int D_80800870_chstinger[];
 extern void _sumissilehome_entrypoint_6();
-extern void func_800FFAB0();
+extern void actor_mark_delete();
 extern void func_80103014();
-extern f32 func_800D8FF8(void);
-extern f32 func_800136E4(f32);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 time_getDelta(void);
+extern f32 ml_normalizeAngle_f(f32);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern s32 func_800CD820(Unk80132ED0 *, f32 *, f32 *, f32);
 
 // Impact effect: sparkle burst plus two particle emitters.
@@ -43,14 +43,14 @@ void func_80800000_chstinger(Actor *actor)
         emitter = func_800B5BE4(0x1B);
         emitter = func_800BABB8(emitter, actor->position, actor->position, 1.0f,
                                 &D_808007D0_chstinger);
-        func_800EFA98(dir, (f32 *) ((u8 *) actor + 0x28), func_800DC178(-200.0f, -400.0f));
+        func_800EFA98(dir, (f32 *) ((u8 *) actor + 0x28), rand_fBounded(-200.0f, -400.0f));
         func_800BA930(emitter, (s16) dir[0], (s16) dir[1], (s16) dir[2],
                       (s16) dir[0], (s16) dir[1], (s16) dir[2]);
         func_800BA22C(emitter, 3);
         func_800EFA98(dir, (f32 *) ((u8 *) actor + 0x28), -25.0f);
-        func_800EE780(pos, actor->position, dir);
+        ml_vec3f_sum(pos, actor->position, dir);
         func_800BBCB8(pos, 0, 1.0f, 1, &D_80800844_chstinger);
-        func_800EF04C(pos, dir);
+        ml_vec3f_add(pos, dir);
         emitter = func_800B5BE4(8);
         func_800BABB8(emitter, pos, NULL, 1.0f, &D_808007FC_chstinger);
     }
@@ -61,7 +61,7 @@ void func_8080015C_chstinger(Actor *actor, s32 new_state)
 {
     StingerLife *life;
     s32 state;
-    life = func_80100094(actor, 0);
+    life = actor_getAdditionalMem(actor, 0);
     if (new_state != actor->unk70_10) {
         func_80101FDC(actor, new_state);
         state = actor->unk70_10;
@@ -105,22 +105,22 @@ s32 func_80800264_chstinger(Actor *actor, f32 *out_dir)
     s32 owner;
     s32 hit;
     f32 player_pos[3];
-    life = func_80100094(actor, 0);
+    life = actor_getAdditionalMem(actor, 0);
     best_dist = 0.0f;
     origin = (f32 *) (life + 0x18);
     best_player = -1;
     owner = *(s8 *) life;
-    for (i = 0; i < func_800F5898(); i++) {
+    for (i = 0; i < character_getMaxCharacters(); i++) {
         if (func_800F6438(i) && i != owner) {
-            func_800F5A00(i, player_pos);
-            dist = func_800EEB40(player_pos, origin);
+            character_getCoords(i, player_pos);
+            dist = ml_vec3f_distance_sq(player_pos, origin);
             if (best_player < 0 || dist < best_dist) {
                 hit = func_800F0734(origin, actor->position, player_pos, 55.0f, 120.0f, dir,
                                         dir);
                 if (hit) {
                     best_player = i;
                     best_dist = dist;
-                    func_800EE7F8(out_dir, dir);
+                    ml_vec3f_copy(out_dir, dir);
                 }
             }
         }
@@ -138,7 +138,7 @@ s32 func_808003B0_chstinger(s32 actor)
         found = func_80800264_chstinger(actor, dir);
         target = found;
         if (found >= 0) {
-            func_800F7A7C(target, *(s8 *) ((char *) func_80100094(actor, 0) + 0x0), 1, 3,
+            func_800F7A7C(target, *(s8 *) ((char *) actor_getAdditionalMem(actor, 0) + 0x0), 1, 3,
                           dir);
             return 1;
         }
@@ -155,9 +155,9 @@ void func_80800420_chstinger(Actor *actor)
     s32 hit_player;
     u8 *life;
 
-    life = func_80100094(actor, 0);
+    life = actor_getAdditionalMem(actor, 0);
     age = *(f32 *) (life + 0x14);
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     switch (actor->unk70_10) {
         case 2:
             if (life[0x28]) {
@@ -170,14 +170,14 @@ void func_80800420_chstinger(Actor *actor)
             if (move_result == 0x20)
                 func_8010AA78(actor->position);
             func_80800218_chstinger(actor);
-            actor->rotation[2] = func_800136E4(actor->rotation[2] + dt * 1200.0f);
+            actor->rotation[2] = ml_normalizeAngle_f(actor->rotation[2] + dt * 1200.0f);
             func_80103014(actor);
-            func_8010A590(actor);
+            actor_enableCollision(actor);
             func_800CB840(4, actor);
             hit_level =
                 func_800CD820(actor->unk0, (f32 *) (life + 0x18), actor->position, 80.0f);
             func_800CB870();
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             // Matching: redundant comparison needed for the match.
             if (move_result == 0x20 || (hit_level != 0) != 0 || *(f32 *) (life + 0x24) > 5000.0f) {
                 func_8080015C_chstinger(actor, 3);
@@ -187,11 +187,11 @@ void func_80800420_chstinger(Actor *actor)
                 func_8080015C_chstinger(actor, 3);
             break;
         case 3:
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
     *(f32 *) (life + 0x14) = age + dt;
-    *(f32 *) (life + 0x24) += func_800EEAD4(actor->position, (f32 *) (life + 0x18));
-    func_800EE7F8((f32 *) (life + 0x18), actor->position);
+    *(f32 *) (life + 0x24) += ml_vec3f_distance(actor->position, (f32 *) (life + 0x18));
+    ml_vec3f_copy((f32 *) (life + 0x18), actor->position);
 }
 
 s32 chstinger_entrypoint_0(s32 spawn_pos, s32 origin, s32 direction, s32 unk_3, s32 unk_4)
@@ -203,21 +203,21 @@ s32 chstinger_entrypoint_0(s32 spawn_pos, s32 origin, s32 direction, s32 unk_3, 
     f32 push[3];
 
     func_800EFA98(offset, direction, 3e+01f);
-    func_800EF04C(spawn_pos, offset);
+    ml_vec3f_add(spawn_pos, offset);
     if (func_800C6A7C(origin, spawn_pos, hit_pos, 0x20020) != 0) {
-        func_800EFB24(push, origin, spawn_pos);
-        func_800EF368(push, 0x3F800000);
-        func_800EF04C(spawn_pos, push);
+        ml_getdiff_vec3f(push, origin, spawn_pos);
+        ml_vec3f_set_length(push, 0x3F800000);
+        ml_vec3f_add(spawn_pos, push);
     }
     actor = func_80108474(0x16F, spawn_pos, 0);
-    life = func_80100094(actor, 0);
+    life = actor_getAdditionalMem(actor, 0);
     *(f32 *) ((s8 *) actor + 0x34) = 0.0f;
-    func_800EE7F8(actor + 0x28, direction);
+    ml_vec3f_copy(actor + 0x28, direction);
     func_80800218_chstinger(actor);
     *(f32 *) ((s8 *) life + 0x24) = 0.0f;
-    func_800EE7F8(life + 0x18, spawn_pos);
+    ml_vec3f_copy(life + 0x18, spawn_pos);
     *(f32 *) ((s8 *) life + 0x14) = 0.0f;
-    func_8010A570(actor);
+    actor_disableCollision(actor);
     _sumissilehome_entrypoint_0(actor, life);
     _sumissilehome_entrypoint_3(actor, life, unk_4);
     if (func_800EA068(0x20) != 0) {

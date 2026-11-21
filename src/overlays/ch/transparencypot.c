@@ -3,13 +3,13 @@
 #include "common.h"
 
 extern int D_808001B0_chtransparencypot[];
-extern f32 func_800DC178(f32 param_0, f32 param_1);
+extern f32 rand_fBounded(f32 param_0, f32 param_1);
 typedef struct {
     u8 pad_0[0x72];
     u16 state : 6;
     u16 unk_72_6 : 10;
 } PotState;
-extern s32 func_800D9078();
+extern s32 timer_reachedZero();
 typedef union {
     s32 value;
     Unk80132ED0 *msg;
@@ -37,13 +37,13 @@ void func_8080001C_chtransparencypot(Actor *actor, s32 mode)
     if (mode != 1) {
         if (mode == 2) {
             actor->unk64_16 = 0;
-            func_8010A570();
-            respawn_delay = *(f32 *) ((u8 *) actor + 0x48) * func_800DC178(0.5f, 1.0f);
+            actor_disableCollision();
+            respawn_delay = *(f32 *) ((u8 *) actor + 0x48) * rand_fBounded(0.5f, 1.0f);
             *(f32 *) ((u8 *) actor + 0x58) = respawn_delay;
         }
     } else {
         actor->unk64_16 = 1;
-        func_8010A590(actor);
+        actor_enableCollision(actor);
         _subaddiefade_entrypoint_2(actor);
     }
     func_80101FDC(actor, mode);
@@ -51,7 +51,7 @@ void func_8080001C_chtransparencypot(Actor *actor, s32 mode)
 
 void func_808000B8_chtransparencypot(PotState *pot, s32 unk_1)
 {
-    if (pot->state == 2 && func_800D9078((u8 *) pot + 0x58, unk_1, pot) != 0) {
+    if (pot->state == 2 && timer_reachedZero((u8 *) pot + 0x58, unk_1, pot) != 0) {
         func_8080001C_chtransparencypot(pot, 1);
     }
 }

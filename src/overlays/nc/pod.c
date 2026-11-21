@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern void _glcutDll_entrypoint_6(int a, int b);
-extern int func_800EA05C(void);
+extern int map_getCurrent(void);
 // Layout of the pod camera object (handle 0x4C).
 typedef struct {
     s16 sub_cam[3]; // dialog, ucam, fixpos handles
@@ -82,7 +82,7 @@ void func_8080006C_ncpod(void *pod)
     if (!(*(int *) ((char *) pod + 0x10) & 0x800)) {
         *(unsigned char *) ((char *) pod + 0x43) = 1;
         // Matching: `| 0` is needed for the match.
-        _glcutDll_entrypoint_6(func_800EA05C() | 0, 0x79);
+        _glcutDll_entrypoint_6(map_getCurrent() | 0, 0x79);
     }
 
 }
@@ -110,8 +110,8 @@ s16 ncpod_entrypoint_0(s32 player)
     pod->sub_cam[2] = 0;
     pod->target = 0;
     pod->target_id = -1;
-    func_800EFD24(pod->pos);
-    func_800EFD24(pod->rot);
+    ml_vec3f_clear(pod->pos);
+    ml_vec3f_clear(pod->rot);
     pod->unk_34 = 1.0f;
     pod->fov = 40.0f;
     pod->saved_mode = func_80015184();
@@ -278,8 +278,8 @@ void ncpod_entrypoint_7(u8 *pod, u8 *target)
 // Set the position and rotation applied to the view by the update.
 void ncpod_entrypoint_8(s32 pod, s32 pos, s32 rot)
 {
-    func_800EE7F8(pod + 0x18, pos);
-    func_800EE7F8(pod + 0x24, rot);
+    ml_vec3f_copy(pod + 0x18, pos);
+    ml_vec3f_copy(pod + 0x24, rot);
     *(s8 *) (pod + 0x40) = 1;
 }
 

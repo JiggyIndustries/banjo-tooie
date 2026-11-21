@@ -2,10 +2,10 @@
 // left or right with slide-in offset and fade, plus the width of each format.
 #include "common.h"
 
-extern void func_800B8CBC(u8, u8, u8);
-extern s32 func_800E7188(s32);
+extern void graphics_setTextColors(u8, u8, u8);
+extern s32 string_length(s32);
 extern f32 _scinfobar_entrypoint_18(s32);
-extern void func_800B8DEC(void *, s32, s32, u8);
+extern void graphics_drawChar(void *, s32, s32, u8);
 extern int D_80800920_sccustom;
 
 // Draws a counter string glyph by glyph (8 px apart), sliding in and fading with the bar.
@@ -27,12 +27,12 @@ void func_80800000_sccustom(void *gfx, s32 infobar, s32 x, s32 y, u8 *text)
     slide = _scinfobar_entrypoint_11(infobar);
     scale = _scinfobar_entrypoint_18(infobar);
     align = _scinfobar_entrypoint_15(infobar);
-    func_800B8C50();
+    graphics_resetTextParams();
     switch (_scinfobar_entrypoint_17(infobar)) {
         case 0:
             break;
         case 1:
-            func_800B8CBC(0x80, 0x80, 0x80);
+            graphics_setTextColors(0x80, 0x80, 0x80);
             break;
         case 2:
             // Tint mode 2: grey level pulses with the frame counter.
@@ -41,7 +41,7 @@ void func_80800000_sccustom(void *gfx, s32 infobar, s32 x, s32 y, u8 *text)
                 pulse = 0x200 - pulse;
             pulse *= 0.5f;
             tint = pulse + 0x7F;
-            func_800B8CBC(tint, tint, tint);
+            graphics_setTextColors(tint, tint, tint);
     }
     slide_f = slide;
     base_x = 24.0f * scale + 4.0f;
@@ -50,8 +50,8 @@ void func_80800000_sccustom(void *gfx, s32 infobar, s32 x, s32 y, u8 *text)
     } else {
         alpha = 0xFF;
     }
-    last = func_800E7188((s32) text) - 1;
-    func_800B8C8C(alpha);
+    last = string_length((s32) text) - 1;
+    graphics_setTextAlpha(alpha);
     func_800B7F14(gfx);
     for (i = last; i >= 0; i--) {
         offset = base_x;
@@ -64,7 +64,7 @@ void func_80800000_sccustom(void *gfx, s32 infobar, s32 x, s32 y, u8 *text)
         } else {
             ch = text[i];
         }
-        func_800B8DEC(gfx, (s32) (x + offset), y, ch);
+        graphics_drawChar(gfx, (s32) (x + offset), y, ch);
     }
     func_800B811C(gfx);
 }
@@ -88,12 +88,12 @@ void func_80800264_sccustom(void *gfx, s32 infobar, s32 x, s32 y, u8 *text)
     slide = _scinfobar_entrypoint_11(infobar);
     scale = _scinfobar_entrypoint_18(infobar);
     align = _scinfobar_entrypoint_15(infobar);
-    func_800B8C50();
+    graphics_resetTextParams();
     switch (_scinfobar_entrypoint_17(infobar)) {
         case 0:
             break;
         case 1:
-            func_800B8CBC(0x80, 0x80, 0x80);
+            graphics_setTextColors(0x80, 0x80, 0x80);
             break;
         case 2:
             pulse = (func_8001211C() << 5) & 0x1FF;
@@ -101,7 +101,7 @@ void func_80800264_sccustom(void *gfx, s32 infobar, s32 x, s32 y, u8 *text)
                 pulse = 0x200 - pulse;
             pulse *= 0.5f;
             tint = pulse + 0x7F;
-            func_800B8CBC(tint, tint, tint);
+            graphics_setTextColors(tint, tint, tint);
     }
     slide_f = slide;
     base_x = 24.0f * scale + 4.0f;
@@ -110,8 +110,8 @@ void func_80800264_sccustom(void *gfx, s32 infobar, s32 x, s32 y, u8 *text)
     } else {
         alpha = 0xFF;
     }
-    last = func_800E7188((s32) text) - 1;
-    func_800B8C8C(alpha);
+    last = string_length((s32) text) - 1;
+    graphics_setTextAlpha(alpha);
     func_800B7F14(gfx);
     for (i = last; i >= 0; i--) {
         offset = base_x;
@@ -124,7 +124,7 @@ void func_80800264_sccustom(void *gfx, s32 infobar, s32 x, s32 y, u8 *text)
         } else {
             ch = text[i];
         }
-        func_800B8DEC(gfx, (s32) (x + offset), y, ch);
+        graphics_drawChar(gfx, (s32) (x + offset), y, ch);
     }
     func_800B811C(gfx);
 }
@@ -141,8 +141,8 @@ s32 B_80800950_sccustom;
 // Builds the plain number string.
 s32 *func_808004C8_sccustom(s32 infobar)
 {
-    func_800E73D4(&B_80800930_sccustom);
-    func_800E6DB4(&B_80800930_sccustom, _scinfobar_entrypoint_19(infobar));
+    string_setNull(&B_80800930_sccustom);
+    string_IToA(&B_80800930_sccustom, _scinfobar_entrypoint_19(infobar));
     return &B_80800930_sccustom;
 }
 
@@ -151,10 +151,10 @@ int func_8080050C_sccustom(infobar, sep)
 s32 infobar;
 u8 sep;
 {
-    func_800E73D4(&B_80800940_sccustom);
-    func_800E6DB4(&B_80800940_sccustom, _scinfobar_entrypoint_19(infobar));
-    func_800E6A58(&B_80800940_sccustom, sep);
-    func_800E6DB4(&B_80800940_sccustom, _scinfobar_entrypoint_20(infobar));
+    string_setNull(&B_80800940_sccustom);
+    string_IToA(&B_80800940_sccustom, _scinfobar_entrypoint_19(infobar));
+    string_concatChar(&B_80800940_sccustom, sep);
+    string_IToA(&B_80800940_sccustom, _scinfobar_entrypoint_20(infobar));
     return &B_80800940_sccustom;
 }
 
@@ -198,7 +198,7 @@ s32 func_808006C4_sccustom(s32 infobar, s32 text)
     s32 len;
     f32 scale;
 
-    len = func_800E7188(text);
+    len = string_length(text);
     scale = _scinfobar_entrypoint_18(infobar);
     if (len < 3) {
         len = 3;
@@ -222,7 +222,7 @@ s32 sccustom_entrypoint_4(s32 infobar)
     f32 scale;
 
     if (_scinfobar_entrypoint_19() == 0x3E7) {
-        len = func_800E7188(D_80800920_sccustom);
+        len = string_length(D_80800920_sccustom);
         scale = _scinfobar_entrypoint_18(infobar);
         if (len < 3) {
             len = 3;
@@ -240,8 +240,8 @@ s32 sccustom_entrypoint_5(s32 infobar)
 
 s32 *func_8080084C_sccustom(s32 infobar)
 {
-    func_800E73D4(&B_80800950_sccustom);
-    func_800DB8BC(&B_80800950_sccustom, _scinfobar_entrypoint_19(infobar));
+    string_setNull(&B_80800950_sccustom);
+    time_to_string(&B_80800950_sccustom, _scinfobar_entrypoint_19(infobar));
     return &B_80800950_sccustom;
 }
 

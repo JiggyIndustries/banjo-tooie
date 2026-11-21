@@ -7,11 +7,11 @@
 #include "core2/1EEC090.h"
 #include <types.h>
 
-extern void func_800EF334(f32 *, f32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern f32 func_800F0E00(f32, f32);
-extern f32 func_800EEAD4(f32 *, f32 *);
-extern void func_800EE7F8();
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern f32 ml_max_f(f32, f32);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
+extern void ml_vec3f_copy();
 s32 func_800C6A7C(s32 param_0, s32 param_1, f32 *param_2, s32 param_3);
 extern void *func_8010FF80(void *);
 extern void *func_800A940C(void *);
@@ -45,15 +45,15 @@ typedef struct {
     u8 pad_0[8];
     u32 flags;
 } Surface114184;
-extern f32 func_800EEAA4(f32 *, f32 *);
-extern void func_800EF04C(f32 *, f32 *);
-extern void func_800EF3DC(f32 *, f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern void ml_vec3f_subtract(f32 *, f32 *);
 extern void func_800CA8F4(void *, f32 *, f32 *);
 extern s32 func_800CACEC(void *, f32 *, f32);
 extern PlayerState *func_80110014(PlayerState *);
 extern PlayerState *func_800F5EF8(s32);
-extern s32 func_800F5898(void);
-extern s32 func_800F6BE4(s32);
+extern s32 character_getMaxCharacters(void);
+extern s32 character_existsAtIndex(s32);
 extern s32 func_800F6438(s32);
 extern s32 func_800F6640(s32);
 extern s32 func_800F6690(s32);
@@ -96,7 +96,7 @@ typedef struct {
     u8 pad_10[0x3C];
     f32 hit_dist[1][3];
 } Bounds114774;
-extern f32 func_800F13F0(f32, f32);
+extern f32 ml_min_f(f32, f32);
 extern f32 func_800C9588(void);
 extern s32 func_800C954C(void);
 typedef struct {
@@ -109,7 +109,7 @@ typedef struct {
 extern void func_800BED18(s32 *, s32 *);
 extern s32 func_800BCC58(void);
 extern s32 func_800E36D0(s32 *, s32 *, f32 *, f32 *);
-extern void func_800EE84C(f32 *, s32 *);
+extern void ml_vec3i_to_vec3f(f32 *, s32 *);
 extern void func_800BCC28(f32 *, f32 *);
 extern f32 func_800C5190(void *);
 typedef struct {
@@ -156,7 +156,7 @@ int func_8011413C(s32 cam, f32 *out, f32 length, s32 dir_index)
     } else {
         func_800CA740(cam, out);
     }
-    func_800EF334(out, length);
+    ml_vec3f_apply_scale(out, length);
 }
 
 // Casts a probe ray from the camera and records the hit in the history ring.
@@ -173,9 +173,9 @@ s32 func_80114184(State114184 *state, s32 cam, f32 length, s32 trace, u32 ray_ma
         return;
     }
     func_800CA8F4(cam, cam_pos, cam_dir);
-    if (state->has_hit && func_800EEAA4(cam_dir, state->tri_normal) < 0.1f) {
-        func_800EFB24(rel_pos, cam_pos, state->tri_vert);
-        dist = func_800EEAA4(rel_pos, state->tri_normal);
+    if (state->has_hit && ml_vec3f_dot_product(cam_dir, state->tri_normal) < 0.1f) {
+        ml_getdiff_vec3f(rel_pos, cam_pos, state->tri_vert);
+        dist = ml_vec3f_dot_product(rel_pos, state->tri_normal);
         state->hits[6].flags = state->tri_flags;
         state->hits[6].valid = 1;
         state->hits[6].dist = dist;
@@ -185,11 +185,11 @@ s32 func_80114184(State114184 *state, s32 cam, f32 length, s32 trace, u32 ray_ma
         state->hits[6].valid = 0;
     }
     func_8011413C(cam, ray_end, length, state->ring_pos);
-    func_800EF04C(ray_end, cam_pos);
+    ml_vec3f_add(ray_end, cam_pos);
     surface = func_800C6A7C(cam_pos, ray_end, hit_pos, ray_mask);
     if (surface) {
-        dist = func_800EEAD4(cam_pos, ray_end);
-        func_800EF3DC(ray_end, cam_pos);
+        dist = ml_vec3f_distance(cam_pos, ray_end);
+        ml_vec3f_subtract(ray_end, cam_pos);
         state->hits[state->ring_pos].flags = surface->flags;
         state->hits[state->ring_pos].valid = 1;
     } else {
@@ -223,8 +223,8 @@ s32 func_801143A4(void *cam, f32 *center, f32 radius, f32 *min_dist)
     f32 to_center[3];
     f32 dist;
     func_800CA8F4(cam, pos, dir);
-    func_800EFB24(to_center, center, pos);
-    dist = func_800EEAA4(to_center, dir) - radius;
+    ml_getdiff_vec3f(to_center, center, pos);
+    dist = ml_vec3f_dot_product(to_center, dir) - radius;
     if (dist < *min_dist && func_800CACEC(cam, center, radius)) {
         *min_dist = dist;
         return 1;
@@ -234,7 +234,7 @@ s32 func_801143A4(void *cam, f32 *center, f32 radius, f32 *min_dist)
 
 f32 func_80114444()
 {
-    if (func_800F5410() == 0xD) {
+    if (character_getTransform() == 0xD) {
         return 1.1f;
     }
     return 0.8f;
@@ -248,9 +248,9 @@ int func_8011447C(PlayerState *cam, PlayerState *min_dist)
     f32 pos[3];
     f32 radius;
     found = 0;
-    for (i = 0; i < func_800F5898(); i++) {
+    for (i = 0; i < character_getMaxCharacters(); i++) {
         // Matching: the duplicated call is needed for the match.
-        if ((((func_800F6BE4(i) && func_800F6BE4(i)) && func_800F6438(i)) &&
+        if ((((character_existsAtIndex(i) && character_existsAtIndex(i)) && func_800F6438(i)) &&
              func_800F6640(i)) &&
             func_800F6690(i)) {
             radius = func_80112550(func_80110014(func_800F5EF8(i)), pos);
@@ -317,24 +317,24 @@ f32 func_80114774(Bounds114774 *state, void *cam, s32 camera, void *pos)
     s32 hit_idx;
     f32 ray_len;
     f32 wall_dist;
-    ray_len = func_800F0E00(350.0f, state->near_plane);
+    ray_len = ml_max_f(350.0f, state->near_plane);
     hit_idx = func_80114184(state, cam, ray_len, 1, 0x820020);
     near_plane = state->near_plane;
     if (hit_idx != -1) {
         wall_dist = state->hit_dist[hit_idx][0] * 0.8f - 15.0f;
-        near_plane = func_800F13F0(near_plane, wall_dist);
+        near_plane = ml_min_f(near_plane, wall_dist);
     }
     dist = near_plane;
     if (func_8011447C(cam, &dist)) {
         if (dist < 0.0f)
             dist = 0.0f;
-        near_plane = func_800F13F0(near_plane, dist);
+        near_plane = ml_min_f(near_plane, dist);
     }
     dist = near_plane;
     if (near_plane > 25.0f && func_8011458C(cam, pos, &dist))
-        near_plane = func_800F13F0(near_plane, dist);
+        near_plane = ml_min_f(near_plane, dist);
     if (func_800C954C())
-        near_plane = func_800F13F0(near_plane, func_800C9588() * 0.8f);
+        near_plane = ml_min_f(near_plane, func_800C9588() * 0.8f);
     min_near = state->unk_2 ? 25.0f : 10.0f;
     if (near_plane < min_near)
         near_plane = min_near;
@@ -357,8 +357,8 @@ void func_8011490C(State149 *state, s32 camera, s32 unk_2)
     func_800BED18(bbox_min, bbox_max);
     func_800CA8F4(cam, cam_pos, cam_dir);
     if (func_800BCC58()) {
-        func_800EE84C(corner_min, bbox_min);
-        func_800EE84C(corner_max, bbox_max);
+        ml_vec3i_to_vec3f(corner_min, bbox_min);
+        ml_vec3i_to_vec3f(corner_max, bbox_max);
         func_800BCC28(corner_min, corner_min);
         func_800BCC28(corner_max, corner_max);
         for (i = 0; i < 3; i++) {
@@ -384,7 +384,7 @@ void func_8011490C(State149 *state, s32 camera, s32 unk_2)
         state->near_plane = 10.0f;
     else
         state->near_plane =
-            func_800F13F0(state->near_plane, func_80114774(state, cam, camera, cam_pos));
+            ml_min_f(state->near_plane, func_80114774(state, cam, camera, cam_pos));
     scale = 1.0f / func_800C5190(func_800A940C(unk_2));
     if (scale != 1.0f) {
         state->near_plane *= scale;
@@ -460,12 +460,12 @@ s32 normal;
         dst = state + 0x14;
         src = verts;
         do {
-            func_800EE7F8(dst, src);
+            ml_vec3f_copy(dst, src);
             offset += 0xC;
             dst += 0xC;
             src += 0xC;
         } while (offset != 0x24);
-        func_800EE7F8(state + 0x3C, normal);
+        ml_vec3f_copy(state + 0x3C, normal);
         *(s32 *) ((s8 *) state + 0x38) = flags;
         *(s8 *) ((s8 *) state + 3) = 1;
     }

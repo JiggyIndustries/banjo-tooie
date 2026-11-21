@@ -16,7 +16,7 @@ extern void func_8010A3E8(FlareS *, f32);
 extern s32 func_800C8A98(void);
 extern u8 D_808004DC_changlerbossflare[];
 extern u8 D_808004F4_changlerbossflare[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800C8E54(s32, f32, f32);
 extern s32 _chlightfader_entrypoint_1(s32, f32, s32);
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
@@ -24,11 +24,11 @@ extern u8 D_80800500_changlerbossflare[];
 extern u8 D_8080053C_changlerbossflare[];
 extern u8 D_80800550_changlerbossflare[];
 extern f32 func_80103EAC(Actor *);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern void func_800EF5A0(f32 *, f32 *, f32, f32, f32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern f32 func_800EEB40(f32 *, f32 *);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern void func_800EEBF0(f32 *, f32 *, f32);
 void func_80800190_changlerbossflare();
 int func_8080021C_changlerbossflare();
@@ -50,7 +50,7 @@ void func_8080000C_changlerbossflare(FlareS *actor)
 void func_80800068_changlerbossflare(Actor *actor)
 {
     _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_808004DC_changlerbossflare);
-    *(f32 *) ((u8 *) actor + 0x18) += func_800D8FF8() * 300.0f;
+    *(f32 *) ((u8 *) actor + 0x18) += time_getDelta() * 300.0f;
     if (actor->unk70_10 == 1) {
         func_800C8E54(*(s32 *) ((u8 *) actor + 0x54), actor->scale * 400.0f,
                       actor->scale * 1000.0f);
@@ -82,8 +82,8 @@ void func_80800190_changlerbossflare(actor) Actor *actor;
     }
     func_800BBCB8(actor->position, actor->position, 1.0f, 12, D_80800500_changlerbossflare);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_8080053C_changlerbossflare);
-    func_8010A570(actor);
-    func_800FFAB0(actor);
+    actor_disableCollision(actor);
+    actor_mark_delete(actor);
 }
 
 int func_8080021C_changlerbossflare(actor)
@@ -104,9 +104,9 @@ Actor *actor;
         emitter = func_800B53A4(4);
         func_800BA3FC(emitter, 0x9E2);
         for (i = 0, angle = 0.0f; i != 4; i++) {
-            func_800EEB9C(ring_offset, *(f32 *) ((u8 *) actor + 0x18) + angle, radius);
+            ml_vec3f_getVecFromYaw(ring_offset, *(f32 *) ((u8 *) actor + 0x18) + angle, radius);
             func_800EF5A0(ring_offset, dir_angles, ring_offset[0], ring_offset[1], ring_offset[2]);
-            func_800EE780(spawn_pos, actor->position, ring_offset);
+            ml_vec3f_sum(spawn_pos, actor->position, ring_offset);
             func_800BABB8(emitter, spawn_pos, 0, 1.0f, D_80800550_changlerbossflare);
             angle += 90.0f;
         }
@@ -120,13 +120,13 @@ void func_808003A4_changlerbossflare(actor) Actor *actor;
     f32 steer[2];
 
     if (actor->unk64_20 && func_800F6438(actor->unk6C_0)) {
-        func_800F5A00(actor->unk6C_0, player_pos);
-        if (func_800EEB40(actor->position, player_pos) < 1440000.0f) {
+        character_getCoords(actor->unk6C_0, player_pos);
+        if (ml_vec3f_distance_sq(actor->position, player_pos) < 1440000.0f) {
             actor->unk64_20 = 0;
         } else {
             func_800F18FC(actor->position, player_pos, steer);
             func_800EEBF0((f32 *) &actor->actorData[4], steer,
-                          func_800EEF94((f32 *) &actor->actorData[4]));
+                          ml_vec3f_magnitude((f32 *) &actor->actorData[4]));
         }
     }
 }

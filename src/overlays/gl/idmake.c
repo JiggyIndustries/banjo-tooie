@@ -2,13 +2,13 @@
 // model's id section, and computes a group's bounding box, centre and vertex count.
 #include "common.h"
 
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 extern void *func_800B274C(void *);
 extern u8 *_dbid_entrypoint_2(void *, s32);
 extern u8 *func_800B2190(s32);
 extern void *heap_alloc(s32);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EFD24();
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_clear();
 extern void aligned4_memcpy(void *, void *, s32);
 void glidmake_entrypoint_2();
 
@@ -16,7 +16,7 @@ void glidmake_entrypoint_2();
 int func_80800000_glidmake(s32 inst[3])
 {
     s32 mtx;
-    if (func_800EEEA8(inst + 2)) {
+    if (ml_vec3f_is_zero(inst + 2)) {
         // Matching: the `0 | 0` is needed for the match.
         mtx = 0 | 0;
     } else {
@@ -40,7 +40,7 @@ int glidmake_entrypoint_0(s16 inst[3], s16 group_id[3], s16 *center)
 int glidmake_entrypoint_1(s32 inst[3])
 {
     s32 model;
-    model = func_800D674C(inst[0]);
+    model = asset_load(inst[0]);
     func_800B274C(model | 0);
 }
 
@@ -58,9 +58,9 @@ s16 *bbox_max;
     s32 axis;
     void *mtx;
 
-    func_800EFD4C(bbox_min);
-    func_800EFD4C(bbox_max);
-    id_group = _dbid_entrypoint_2(func_800B274C(func_800D674C(*(s32 *) inst)), group_id);
+    ml_vec3s_clear(bbox_min);
+    ml_vec3s_clear(bbox_max);
+    id_group = _dbid_entrypoint_2(func_800B274C(asset_load(*(s32 *) inst)), group_id);
     if (id_group != NULL) {
         verts = func_800B2190(*(s32 *) (inst + 0x14));
         idx = (s16 *) (id_group + 4);
@@ -81,8 +81,8 @@ s16 *bbox_max;
         }
         mtx = func_80800000_glidmake(inst);
         if (mtx) {
-            func_800EF0B4(bbox_min, mtx);
-            func_800EF0B4(bbox_max, mtx);
+            ml_vec3s_add_3f(bbox_min, mtx);
+            ml_vec3s_add_3f(bbox_max, mtx);
         }
     }
 }
@@ -93,7 +93,7 @@ s16 glidmake_entrypoint_3(s32 *inst, s32 group_id)
     s16 count;
     u8 *id_group;
 
-    id_group = _dbid_entrypoint_2(func_800B274C(func_800D674C(*inst)), group_id);
+    id_group = _dbid_entrypoint_2(func_800B274C(asset_load(*inst)), group_id);
     if (id_group != NULL) {
         count = *(s16 *) ((char *) id_group + 2);
     } else {
@@ -124,7 +124,7 @@ u8 *glidmake_entrypoint_5(s32 model_id, f32 *transform)
     s32 size;
     u8 *chunk;
     u8 *copy;
-    model = func_800D674C(model_id);
+    model = asset_load(model_id);
     section = (s16 *) func_800B274C(model);
     if (!section) {
         return NULL;
@@ -144,9 +144,9 @@ u8 *glidmake_entrypoint_5(s32 model_id, f32 *transform)
     *(s32 *) inst = model_id;
     *(s32 *) (inst + 4) = *section;
     if (transform) {
-        func_800EE7F8((f32 *) (inst + 8), transform);
+        ml_vec3f_copy((f32 *) (inst + 8), transform);
     } else {
-        func_800EFD24((f32 *) (inst + 8));
+        ml_vec3f_clear((f32 *) (inst + 8));
     }
     *(u8 **) (inst + 0x14) = vtx_list;
     *(s32 *) (inst + 0x18) = 0;

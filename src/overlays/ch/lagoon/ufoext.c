@@ -21,8 +21,8 @@ int func_80800000_chlagoonufoext(Actor *actor, s32 msg, s32 arg)
     switch (msg) {
         case 0xB:
             if (arg == 0x32) {
-                func_800DA544(0xB6);
-                _susubgame_entrypoint_4(actor, func_80100094(actor, 0));
+                flag_setValueTrue(0xB6);
+                _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));
                 if (_gclevel_entrypoint_3(0x17))
                     _glcutDll_entrypoint_6(0x128, 0x4A);
                 return 4;
@@ -32,13 +32,13 @@ int func_80800000_chlagoonufoext(Actor *actor, s32 msg, s32 arg)
             func_808002A4_chlagoonufoext(actor);
             return 1;
         case 0x95:
-            if (func_800DA298(0x9F0) && func_80090178(1) && func_800EA090() == 9) {
-                handle = func_800F54E4();
+            if (flag_getValue(0x9F0) && activePlayer_includedInTransformMask(1) && func_800EA090() == 9) {
+                handle = character_getActiveIndex();
                 func_800F608C(handle, 1);
                 func_800F497C(handle);
                 func_800F49D4(handle, func_8010D5DC, actor->unk0);
                 func_800F4AC0(handle, (f32 *) ((u8 *) actor + 0x28), 300.0f);
-                _susubgame_entrypoint_6(actor, func_80100094(actor, 0), 0x42, 0x60, 0);
+                _susubgame_entrypoint_6(actor, actor_getAdditionalMem(actor, 0), 0x42, 0x60, 0);
                 func_80102424(actor, 2);
             }
             break;
@@ -51,8 +51,8 @@ int func_80800000_chlagoonufoext(Actor *actor, s32 msg, s32 arg)
 void func_80800168_chlagoonufoext(u8 *actor)
 {
     actor[0x34] = _subaddieaudioloop_entrypoint_3(actor[0x34]);
-    if (_susubgame_entrypoint_2(actor, func_80100094(actor, 0)) != 0) {
-        _susubgame_entrypoint_4(actor, func_80100094(actor, 0));
+    if (_susubgame_entrypoint_2(actor, actor_getAdditionalMem(actor, 0)) != 0) {
+        _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));
     }
 }
 
@@ -69,27 +69,27 @@ void func_808001D8_chlagoonufoext(u8 *actor)
     s32 sound;
 
     *(s32 *) (actor + 0x24) = func_800CBDD4(actor + 4, 0x64, 6);
-    if (func_800DA298(0xB6) != 0) {
+    if (flag_getValue(0xB6) != 0) {
         sound = *(s32 *) (actor + 0x24);
         if (sound != -1) {
             func_800CBB80(sound, 0);
         }
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     } else {
         ((Actor *) actor)->unk6C_0 = _subaddiesect_entrypoint_1(actor);
     }
     if (_subaddiemarker_entrypoint_0(actor, 0x1C0, &marker, 1) != 0) {
-        func_800EE7F8(actor + 0x28, &marker);
+        ml_vec3f_copy(actor + 0x28, &marker);
     }
-    _susubgame_entrypoint_0(actor, func_80100094(actor, 0), 0);
+    _susubgame_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), 0);
 }
 
 void func_808002A4_chlagoonufoext(actor) s32 *actor;
 {
     func_80101FDC(actor, 3);
     func_80101D4C(actor);
-    func_800D1000(0x28, 1, 0, 3, 0);
-    _susubgame_entrypoint_6(actor, func_80100094(actor, 0), 0x32, 0x30, 0);
+    collectable_spawnItem(0x28, 1, 0, 3, 0);
+    _susubgame_entrypoint_6(actor, actor_getAdditionalMem(actor, 0), 0x32, 0x30, 0);
     _subaddiedialog_entrypoint_11(*actor, 0x1047, 0x40, actor + 1, 0);
 }
 
@@ -117,11 +117,11 @@ switch ((u32) *(u16 *) (actor + 0x72) >> 0xA) {
                                                         *(s32 *) (actor + 0x70) & 1);
         _subaddieaudioquick_entrypoint_4(actor, actor + 0x18, D_80800524_chlagoonufoext,
                                          D_808005A0_chlagoonufoext);
-        if (func_800DA298(0xB6) != 0) {
+        if (flag_getValue(0xB6) != 0) {
             if (*(s32 *) (actor + 0x24) != -1) {
                 func_800CBB80(*(s32 *) (actor + 0x24), 0);
             }
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
         }
 }
 

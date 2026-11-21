@@ -1,21 +1,21 @@
 // Probably collision query helpers on top of the map-collision dispatcher: raycasts, ground snap,
 // sphere push-out, wall-slide responses, line-of-sight test and a collision-triangle copy.
 #include "common.h"
-void func_800EF368(f32 vec[3], f32 target_length);
+void ml_vec3f_set_length(f32 vec[3], f32 target_length);
 
 extern u8 *func_800C6A7C(f32 *, f32 *, f32 *, void *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 func_800C6C94(f32 *, f32, f32 *, s32);
-extern f32 func_800EEAA4(OSPiHandle *, f32 *);
+extern f32 ml_vec3f_dot_product(OSPiHandle *, f32 *);
 extern void func_800EF934(f32 *, f32 *, f32);
 extern f32 D_801357C0;
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EF410(f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_getNormalized(f32 *, f32 *);
 extern void func_800C7A68(s32 *, f32, s32 *);
-void func_800EE780(f32 *a0, s32 a1, f32 *a2);
+void ml_vec3f_sum(f32 *a0, s32 a1, f32 *a2);
 s32 func_800BEF00(f32 *a0, f32 *a1, f32 *a2, s32 a3);
-s32 func_800EE7F8();
-extern f32 func_800EEB40(void);
+s32 ml_vec3f_copy();
+extern f32 ml_vec3f_distance_sq(void);
 extern s32 func_800C6B78(f32 *, f32 *, f32, s32, s32, s32);
 
 // Raycast from start to end, extended by margin. On a hit, stores the hit point
@@ -27,17 +27,17 @@ int func_800FAB50(s32 start, s32 end, s32 normal, s32 filter, f32 margin)
     s32 result;
     s32 hit;
 
-    func_800EE7F8(hit_pos);
-    func_800EFB24(offset, hit_pos, start);
-    func_800EF368(offset, margin);
-    func_800EF04C(hit_pos, offset);
+    ml_vec3f_copy(hit_pos);
+    ml_getdiff_vec3f(offset, hit_pos, start);
+    ml_vec3f_set_length(offset, margin);
+    ml_vec3f_add(hit_pos, offset);
     hit = func_800C6A7C(start, hit_pos, normal, filter);
     result = hit;
     if (hit == 0) {
         return 0;
     }
-    func_800EF3DC(hit_pos, offset);
-    func_800EE7F8(end, hit_pos);
+    ml_vec3f_subtract(hit_pos, offset);
+    ml_vec3f_copy(end, hit_pos);
     return result;
 }
 
@@ -48,15 +48,15 @@ int func_800FABF4(s32 start, s32 end, f32 *normal, f32 *filter, f32 margin, f32 
     f32 raised_end[3];
     s32 hit;
     // Matching: "| 0" is needed for the match.
-    func_800EE7F8(raised_start, start | 0);
-    func_800EE7F8(raised_end, end);
+    ml_vec3f_copy(raised_start, start | 0);
+    ml_vec3f_copy(raised_end, end);
     raised_start[1] += y_offset;
     raised_end[1] += y_offset;
     if (!(hit = func_800FAB50(raised_start, raised_end, normal, filter, margin))) {
         return 0;
     }
     raised_end[1] -= y_offset;
-    func_800EE7F8(end, raised_end);
+    ml_vec3f_copy(end, raised_end);
     return hit;
 }
 
@@ -67,8 +67,8 @@ void func_800FACA0(f32 *pos, f32 param_1, void *filter)
     f32 top[3];
     f32 bottom[3];
     u8 *tri;
-    func_800EE7F8(top, pos);
-    func_800EE7F8(bottom, pos);
+    ml_vec3f_copy(top, pos);
+    ml_vec3f_copy(bottom, pos);
     top[1] += 100.0f;
     bottom[1] -= 500.0f;
     tri = func_800C6A7C(top, bottom, normal, filter);
@@ -86,7 +86,7 @@ void func_800FAD68(f32 *pos, f32 radius, f32 y_offset, s32 snap, s32 filter)
     f32 push[3];
     f32 center[3];
     f32 factor;
-    func_800EFA4C(center, pos[0], pos[1] + y_offset, pos[2]);
+    ml_vec3f_assign_value(center, pos[0], pos[1] + y_offset, pos[2]);
     if (func_800C6C94(center, radius, push, filter)) {
         factor = 1.3f;
         pos[0] += factor * push[0];
@@ -106,8 +106,8 @@ void func_800FAE44(f32 *pos, f32 *out_pos, f32 radius, f32 y_offset, s32 snap, s
     // Matching: unused locals, needed for the match.
     s32 unk_0;
     s32 unk_1;
-    func_800EFA4C(center, pos[0], pos[1] + y_offset, pos[2]);
-    func_800EE7F8(out_pos, pos);
+    ml_vec3f_assign_value(center, pos[0], pos[1] + y_offset, pos[2]);
+    ml_vec3f_copy(out_pos, pos);
     if (func_800C6C94(center, radius, push, filter)) {
         out_pos[0] = pos[0] + push[0] * 2;
         out_pos[1] = pos[1] + push[1] * 2;
@@ -115,7 +115,7 @@ void func_800FAE44(f32 *pos, f32 *out_pos, f32 radius, f32 y_offset, s32 snap, s
         new_pos[0] = pos[0] + push[0] * 2;
         new_pos[1] = pos[1] + push[1] * 2;
         new_pos[2] = pos[2] + push[2] * 2;
-        func_800EE7F8(pos, new_pos);
+        ml_vec3f_copy(pos, new_pos);
         if (snap)
             func_800FACA0(pos, y_offset + radius, filter);
     }
@@ -128,10 +128,10 @@ void func_800FAF78(f32 *start, f32 *dest, u32 raised_start, s32 raised_dest, OSP
     f32 raised_move[3];
     f32 diff[3];
     f32 dist;
-    func_800EFB24(move, (s32) dest, (u32) start);
-    func_800EFB24(raised_move, raised_dest, raised_start);
-    func_800EFB24(diff, (s32) move, (u32) raised_move);
-    dist = func_800EEAA4(normal, diff);
+    ml_getdiff_vec3f(move, (s32) dest, (u32) start);
+    ml_getdiff_vec3f(raised_move, raised_dest, raised_start);
+    ml_getdiff_vec3f(diff, (s32) move, (u32) raised_move);
+    dist = ml_vec3f_dot_product(normal, diff);
     dist = -dist;
     if (dist < 5.0f) {
         dist = 5.0f;
@@ -153,16 +153,16 @@ void func_800FB040(f32 *start, f32 *dest, f32 *raised_start, f32 *raised_dest, f
     f32 diff_perp[3];
     f32 dist;
     f32 dot;
-    func_800EFB24(move, dest, start);
-    func_800EFB24(raised_move, raised_dest, raised_start);
-    func_800EFB24(diff, move, raised_move);
-    func_800EF410(diff_dir, diff);
+    ml_getdiff_vec3f(move, dest, start);
+    ml_getdiff_vec3f(raised_move, raised_dest, raised_start);
+    ml_getdiff_vec3f(diff, move, raised_move);
+    ml_vec3f_getNormalized(diff_dir, diff);
     func_800EF934(diff_perp, diff_dir, 90.0f);
-    dot = func_800EEAA4(normal, diff_dir);
+    dot = ml_vec3f_dot_product(normal, diff_dir);
     if (update_side)
-        D_801357C0 = func_800EEAA4(normal, diff_perp);
+        D_801357C0 = ml_vec3f_dot_product(normal, diff_perp);
     func_800EF934(slide_dir, normal, (D_801357C0 < 0.0f ? -1.0f : 1.0f) * dot * 45.0f);
-    dist = -func_800EEAA4(slide_dir, diff);
+    dist = -ml_vec3f_dot_product(slide_dir, diff);
     if (dist < 5.0f)
         dist = 5.0f;
     dest[0] += dist * slide_dir[0];
@@ -175,7 +175,7 @@ int func_800FB1B0(f32 start[3], f32 end[3], f32 filter[3])
 {
     f32 normal[3];
     f32 hit_pos[3];
-    func_800EE7F8(hit_pos, end);
+    ml_vec3f_copy(hit_pos, end);
     return func_800C6A7C(start, hit_pos, normal, filter);
 }
 
@@ -211,13 +211,13 @@ s32 func_800FB2AC(s32 pos, f32 height)
     s32 result;
     s32 hit;
 
-    func_800EFA4C(offset, 0.0f, height, 0.0f);
-    func_800EE780(top, pos, offset);
-    func_800EFB24(bottom, pos, offset);
+    ml_vec3f_assign_value(offset, 0.0f, height, 0.0f);
+    ml_vec3f_sum(top, pos, offset);
+    ml_getdiff_vec3f(bottom, pos, offset);
     hit = func_800BEF00(top, bottom, normal, 0x1F00);
     result = hit;
     if (hit != 0) {
-        hit = func_800EE7F8(pos, bottom);
+        hit = ml_vec3f_copy(pos, bottom);
     }
     return result;
 }
@@ -237,7 +237,7 @@ s32 func_800FB350(u8 *pos, s32 *param_1, f32 *out_y)
 
     *param_1 = 0;
     *out_y = *(f32 *) (pos + 4);
-    func_800EE7F8(ground_pos, pos);
+    ml_vec3f_copy(ground_pos, pos);
     hit = func_800FB2AC(ground_pos, 20.0f);
     if (hit == 0) {
         return 0;
@@ -248,7 +248,7 @@ s32 func_800FB350(u8 *pos, s32 *param_1, f32 *out_y)
 // Swept-sphere test that is skipped when the squared distance exceeds radius squared.
 s32 func_800FB3C0(s32 start, s32 end, float radius, s32 normal, s32 param_4, s32 filter)
 {
-    float dist_sq = func_800EEB40();
+    float dist_sq = ml_vec3f_distance_sq();
     if (radius * radius < dist_sq) {
         return 0;
     }
@@ -262,11 +262,11 @@ s32 func_800FB434(f32 *start, f32 *end, f32 y_offset, f32 radius, s32 normal, s3
     s32 hit;
     f32 raised_start[3];
     f32 raised_end[3];
-    func_800EFA4C(raised_start, start[0], start[1] + y_offset, start[2]);
-    func_800EFA4C(raised_end, end[0], end[1] + y_offset, end[2]);
+    ml_vec3f_assign_value(raised_start, start[0], start[1] + y_offset, start[2]);
+    ml_vec3f_assign_value(raised_end, end[0], end[1] + y_offset, end[2]);
     hit = func_800C6B78(raised_start, raised_end, radius, normal, param_5, filter);
     if (hit)
-        func_800EFA4C(end, raised_end[0], raised_end[1] - y_offset, raised_end[2]);
+        ml_vec3f_assign_value(end, raised_end[0], raised_end[1] - y_offset, raised_end[2]);
     return hit;
 }
 

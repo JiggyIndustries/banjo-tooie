@@ -56,7 +56,7 @@ void bapreload_entrypoint_0(void *player, s32 form, s16 *model_id, s16 *variant)
         return;
     }
     if (form == 11) {
-        if (func_8009EA2C())
+        if (bs_getDragonKazooieState())
             *model_id = 0x83A;
         else
             *model_id = 0x61C;
@@ -81,12 +81,12 @@ s32 bapreload_entrypoint_1(s32 form, s32 *flag)
     *flag = 0;
     switch (form) {
         case 11:
-            if (func_8009EA2C())
+            if (bs_getDragonKazooieState())
                 result = 0x62E;
             break;
         case 1:
         case 10:
-            if (func_8009EA2C())
+            if (bs_getDragonKazooieState())
                 *flag = 1;
     }
     return result;

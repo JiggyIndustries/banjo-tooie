@@ -11,14 +11,14 @@
 #include "types.h"
 
 extern void func_800F4200(void *, f32 *);
-extern f32 func_800D8FF8(void);
-extern void func_800EFA20(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern f32 time_getDelta(void);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void func_800F4648(void *, f32 *);
 extern void _badrone_entrypoint_14(s32, s32, f32);
 extern void _badrone_entrypoint_15(s32 *param_0, s32 param_1, f32 param_2);
 extern void _badrone_entrypoint_16(s32 *param_0, s32 param_1, f32 param_2);
-extern f32 func_800A3048(s32);
+extern f32 player_getSpeedModifier(s32);
 extern void func_8009F678(PlayerState *, f32 *, f32 *, f32);
 extern void func_8009F440(s32, s32, s32, s32, s32, f32);
 extern void func_8009F860(PlayerState *, f32 *, f32, f32, f32, f32);
@@ -47,14 +47,14 @@ extern void *_bahold_entrypoint_5();
 extern void func_8008E9B8(void *, f32 *);
 extern void func_800A3148();
 extern f32 func_80092B8C(PlayerState *);
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern f32 _basnowball_entrypoint_4(s32);
 extern f32 func_8009BFD8(s32);
 extern f32 baroll_getIdeal(s32);
 s32 _badata_entrypoint_35(u32 param);
 extern s32 func_800A907C(s32, s32, s32);
 extern PlayerState *func_800F43A8(s32);
-extern void func_800F3BB0(PlayerState *, f32 *);
+extern void player_getCoords_Dupe(PlayerState *, f32 *);
 extern void func_800F452C(PlayerState *, f32 *);
 extern void func_800A92A8(s32, s32);
 extern s32 func_800F4244(u32, u32);
@@ -63,9 +63,9 @@ extern s32 bs_getCurrentState();
 extern u8 D_8012762C;
 extern void func_8008DAE8(s32 *param_0, s32 param_1, f32 param_2);
 extern int baflag_isTrue(s32 param_0, s32 param_1);
-extern f32 func_800964DC(s32);
+extern f32 player_getWaterHeight(s32);
 extern s32 func_800966BC(s32);
-extern f32 func_8009C150();
+extern f32 player_getCoordVertical();
 int _badata_entrypoint_14();
 extern s32 func_8008DDEC(s32, s32, f32);
 extern s32 func_8008DEA4(void *, f32 *, f32);
@@ -79,10 +79,10 @@ typedef struct {
 } StateF73C4;
 extern void func_800F80D8(u32);
 void func_800F8128(s32 arg0);
-u8 func_800F8B88(void);
+u8 bs_getSplitStatus(void);
 extern s32 func_800DB9B0(void);
 extern s32 _glcutDll_entrypoint_1(void);
-extern s32 _plsu_entrypoint_1(s32);
+extern s32 _character_findCharOfTransform(s32);
 extern void _basetup_entrypoint_2(void *);
 extern u8 D_801354D9;
 extern s32 D_801354B0[];
@@ -111,7 +111,7 @@ typedef struct {
 } LocalState_800F84FC;
 extern s32 func_800F46D8(s32);
 extern s32 func_8009E674(Unk80132ED0 *, s32);
-void func_800EFA4C(f32 *param_0, f32 param_1, f32 param_2, f32 param_3);
+void ml_vec3f_assign_value(f32 *param_0, f32 param_1, f32 param_2, f32 param_3);
 s32 func_800F68B8();
 s32 func_800F6C1C();
 int func_800F6CC8();
@@ -150,7 +150,7 @@ void func_800F47C0(s32 (*callback)(u8 *))
 }
 
 // Despawns the players of the given character, or all players when 0.
-void func_800F482C(s32 character)
+void transformation_destroy(s32 character)
 {
     s32 *slot;
     s32 player;
@@ -161,13 +161,13 @@ void func_800F482C(s32 character)
         player = *slot;
         if (player != 0) {
             if (character != 0) {
-                if (func_800A3274(player) == character) {
+                if (player_getTransformation(player) == character) {
                     goto block_5;
                 }
             } else {
             // Matching: the goto into the else branch is needed for the match.
             block_5:
-                func_800F3880(player = *slot);
+                player_destroy(player = *slot);
 
                 func_800A91F4(index);
                 *slot = 0;
@@ -185,14 +185,14 @@ void func_800F48BC(s32 player_index, f32 *unk_1)
     f32 unk_3[3];
     void *player = (void **) D_80135490[player_index];
     func_800F4200(player, unk_2);
-    func_800EFA20(unk_3, unk_1, func_800D8FF8());
-    func_800EF04C(unk_2, unk_3);
+    ml_getScaledVec3f(unk_3, unk_1, time_getDelta());
+    ml_vec3f_add(unk_2, unk_3);
     func_800F4648(player, unk_2);
 }
 
-void func_800F4924(s32 player_index, s32 unk_1)
+void character_affectCurrentHealth(s32 player_index, s32 unk_1)
 {
-    func_800A17A8(((PlayerState **) D_80135490)[player_index], unk_1);
+    player_affectCurrentHealth(((PlayerState **) D_80135490)[player_index], unk_1);
 }
 
 void func_800F4950(s32 player_index)
@@ -325,7 +325,7 @@ void func_800F4CEC(s32 player_index, u32 unk_1)
 void func_800F4D18(s32 player_index, f32 box_min[3], f32 box_max[3])
 {
     s32 player = (PlayerState **) D_80135490[player_index];
-    func_8009F678(player, box_min, box_max, func_800A3048(player) * 1000.0f);
+    func_8009F678(player, box_min, box_max, player_getSpeedModifier(player) * 1000.0f);
 }
 
 void func_800F4D74(s32 player_index, f32 *center, f32 half_x, f32 half_y, f32 half_z)
@@ -334,9 +334,9 @@ void func_800F4D74(s32 player_index, f32 *center, f32 half_x, f32 half_y, f32 ha
     f32 box_max[3];
     PlayerState *player;
     player = ((PlayerState **) D_80135490)[player_index];
-    func_800EFA4C(box_min, center[0] - half_x, center[1] - half_y, center[2] - half_z);
-    func_800EFA4C(box_max, center[0] + half_x, center[1] + half_y, center[2] + half_z);
-    func_8009F678(player, box_min, box_max, func_800A3048(player) * 1000.0f);
+    ml_vec3f_assign_value(box_min, center[0] - half_x, center[1] - half_y, center[2] - half_z);
+    ml_vec3f_assign_value(box_max, center[0] + half_x, center[1] + half_y, center[2] + half_z);
+    func_8009F678(player, box_min, box_max, player_getSpeedModifier(player) * 1000.0f);
 }
 
 void func_800F4E5C(s32 player_index, s32 unk_1, s32 unk_2, s32 unk_3, s32 unk_4)
@@ -344,13 +344,13 @@ void func_800F4E5C(s32 player_index, s32 unk_1, s32 unk_2, s32 unk_3, s32 unk_4)
     s32 player;
 
     player = D_80135490[player_index];
-    func_8009F440(player, unk_1, unk_2, unk_3, unk_4, func_800A3048(player) * 1000.0f);
+    func_8009F440(player, unk_1, unk_2, unk_3, unk_4, player_getSpeedModifier(player) * 1000.0f);
 }
 
 void func_800F4EC8(s32 player_index, f32 *unk_1, f32 unk_2, f32 unk_3, f32 unk_4)
 {
     PlayerState *player = ((PlayerState **) D_80135490)[player_index];
-    func_8009F860(player, unk_1, unk_2, unk_3, unk_4, func_800A3048(player) * 1000.0f);
+    func_8009F860(player, unk_1, unk_2, unk_3, unk_4, player_getSpeedModifier(player) * 1000.0f);
 }
 
 void func_800F4F34(s32 player_index, s32 unk_1, s32 unk_2, s32 unk_3)
@@ -361,7 +361,7 @@ void func_800F4F34(s32 player_index, s32 unk_1, s32 unk_2, s32 unk_3)
     // Matching: taking the address of unk_1 is needed for the match.
     unk_1_ptr = &unk_1;
     player = (PlayerState **) D_80135490[player_index];
-    unk_4 = func_800A3048(player) * 1000.0f;
+    unk_4 = player_getSpeedModifier(player) * 1000.0f;
     func_8009FA20(player, *unk_1_ptr, unk_2, unk_3, unk_4);
 }
 
@@ -373,12 +373,12 @@ void func_800F4F98(s32 player_index)
 int func_800F4FC4()
 {
     s32 unk_0;
-    unk_0 = _plsu_entrypoint_1(0x11);
+    unk_0 = _character_findCharOfTransform(0x11);
     if (unk_0 != -1) {
         // Matching: the no-op `| 0` is needed for the match.
         func_800F7B9C(unk_0 | 0, 0x1F);
     }
-    func_80101180(0x15E, 0x2C, 0);
+    event_sendToActorsOfType(0x15E, 0x2C, 0);
 }
 
 void func_800F5008(s32 unk_0)
@@ -489,13 +489,13 @@ void func_800F53A4(s32 player_index)
     func_8008E938((PlayerState **) D_80135490[player_index]);
 }
 
-PlayerState *func_800F53D0(s32 player_index)
+PlayerState *character_getPlayerState(s32 player_index)
 {
     return D_80135490[player_index];
 }
 
 // Returns the player in a slot, or 0 for an out-of-range index.
-PlayerState *func_800F53E4(s32 player_index)
+PlayerState *character_getPlayerStateBounded(s32 player_index)
 {
     if (player_index >= 0 && player_index < 8) {
         return D_80135490[player_index];
@@ -503,15 +503,15 @@ PlayerState *func_800F53E4(s32 player_index)
     return 0;
 }
 
-s32 func_800F5410(player_index)
+s32 character_getTransform(player_index)
 s32 player_index;
 {
-    return func_800A3274(((PlayerState **) D_80135490)[player_index]);
+    return player_getTransformation(((PlayerState **) D_80135490)[player_index]);
 }
 
-s32 func_800F543C(s32 player_index)
+s32 character_getTransformBit(s32 player_index)
 {
-    return 1 << (func_800A3274(((PlayerState **) D_80135490)[player_index]) + 0x1F);
+    return 1 << (player_getTransformation(((PlayerState **) D_80135490)[player_index]) + 0x1F);
 }
 
 void func_800F5470(s32 player_index)
@@ -527,12 +527,12 @@ f32 func_800F549C(s32 player_index, s32 unk_1)
     return 0.0f;
 }
 
-u32 func_800F54E4(void)
+u32 character_getActiveIndex(void)
 {
     return D_801354DC;
 }
 
-s32 func_800F54F0(s32 player_index)
+s32 character_getControllerIndex(s32 player_index)
 {
     return bakey_getControllerIndex(((PlayerState **) D_80135490)[player_index]);
 }
@@ -555,14 +555,14 @@ void func_800F554C(s32 player_index)
     func_80092BDC((PlayerState **) D_80135490[player_index]);
 }
 
-s32 func_800F5578(s32 player_index)
+s32 character_getCurrentHealth(s32 player_index)
 {
-    return func_800A1718(((PlayerState **) D_80135490)[player_index]);
+    return player_getCurrentHealth(((PlayerState **) D_80135490)[player_index]);
 }
 
-void func_800F55A4(s32 player_index)
+void character_getMaxHealth(s32 player_index)
 {
-    func_800A1760((PlayerState **) D_80135490[player_index]);
+    player_getMaxHealth((PlayerState **) D_80135490[player_index]);
 }
 
 void func_800F55D0(s32 player_index)
@@ -575,9 +575,9 @@ int func_800F55FC(s32 player_index)
     func_80096628((PlayerState **) D_80135490[player_index]);
 }
 
-void func_800F5628(s32 player_index)
+void character_getGroundHeight(s32 player_index)
 {
-    func_80096364((PlayerState **) D_80135490[player_index]);
+    player_getGroundHeight((PlayerState **) D_80135490[player_index]);
 }
 
 void func_800F5654(s32 player_index)
@@ -658,7 +658,7 @@ void func_800F586C(s32 player_index)
 }
 
 // Maximum number of players.
-s32 func_800F5898(void)
+s32 character_getMaxCharacters(void)
 {
     return 8;
 }
@@ -701,9 +701,9 @@ void func_800F59D4(s32 player_index)
     _bapackctrl_entrypoint_1((PlayerState **) D_80135490[player_index]);
 }
 
-void func_800F5A00(s32 player_index, f32 *pos)
+void character_getCoords(s32 player_index, f32 *pos)
 {
-    func_800F3BB0(((PlayerState **) D_80135490)[player_index], pos);
+    player_getCoords_Dupe(((PlayerState **) D_80135490)[player_index], pos);
 }
 
 void func_800F5A2C(s32 player_index)
@@ -711,13 +711,13 @@ void func_800F5A2C(s32 player_index)
     func_800F3BD0((PlayerState **) D_80135490[player_index]);
 }
 
-void func_800F5A58(s32 player_index, s32 *out)
+void character_getCoords3s(s32 player_index, s32 *out)
 {
     f32 pos[3];
     s32 *player;
     player = &D_80135490[player_index];
     player = (s32 *) *player;
-    func_800F3BB0(player, pos);
+    player_getCoords_Dupe(player, pos);
     out[0] = (s32) pos[0];
     out[1] = (s32) pos[1];
     out[2] = (s32) pos[2];
@@ -751,7 +751,7 @@ f32 func_800F5B64(s32 player_index, f32 *unk_1)
 
     player = D_80135490[player_index];
     func_80095870(player, &unk_3, &unk_2);
-    func_8009C128(player, unk_1);
+    player_getCoords(player, unk_1);
     unk_1[1] += unk_3;
     return unk_2;
 }
@@ -767,8 +767,8 @@ f32 func_800F5BF0(s32 player_index, s32 unk_1)
     f32 unk_2[3];
     PlayerState *player = ((PlayerState **) D_80135490)[player_index];
     ret = func_80092B8C(player);
-    func_8009C128(player, unk_2);
-    func_800EF04C(unk_1, unk_2);
+    player_getCoords(player, unk_2);
+    ml_vec3f_add(unk_1, unk_2);
     return ret;
 }
 
@@ -777,7 +777,7 @@ f32 func_800F5C44(s32 player_index)
     s32 player;
 
     player = *(s32 *) (D_80135490 + player_index);
-    if (func_800A3274(player) != 2) {
+    if (player_getTransformation(player) != 2) {
         return 0.0f;
     }
     return _basnowball_entrypoint_4(player);
@@ -842,9 +842,9 @@ void func_800F5E7C(s32 player_index)
     s32 player;
     player = (PlayerState **) D_80135490[player_index];
     if (func_80096544(player)) {
-        func_800964DC(player);
+        player_getWaterHeight(player);
     } else {
-        func_8009C150();
+        player_getCoordVertical();
     }
 }
 
@@ -870,7 +870,7 @@ f32 func_800F5F50(s32 player_index)
 
 void func_800F5F7C(s32 player_index)
 {
-    func_8009C150((PlayerState **) D_80135490[player_index]);
+    player_getCoordVertical((PlayerState **) D_80135490[player_index]);
 }
 
 int func_800F5FA8(s32 player_index)
@@ -973,7 +973,7 @@ int func_800F6204()
 }
 
 // Spawns a copy of an existing player in a free slot and returns its index (0 if none).
-s32 func_800F6224(s32 src_index)
+s32 character_createNew(s32 src_index)
 {
     f32 pos[3];
     s32 i;
@@ -986,7 +986,7 @@ s32 func_800F6224(s32 src_index)
             controller = func_800A907C(i, bakey_getControllerIndex(src), -1);
             ((PlayerState **) D_80135490)[i] = new_player = func_800F43A8(i);
             bakey_setControllerIndex(new_player, controller);
-            func_800F3BB0(src, pos);
+            player_getCoords_Dupe(src, pos);
             func_800F452C(new_player, pos);
             yaw_setIdeal(new_player, yaw_getIdeal(src));
             yaw_applyIdeal(new_player);
@@ -1050,9 +1050,9 @@ int func_800F6478(s32 player_index)
     func_800F424C((PlayerState **) D_80135490[player_index]);
 }
 
-s32 func_800F64A4(s32 player_index, AllowedTransformation transformation_type)
+s32 character_includedInTransformMask(s32 player_index, AllowedTransformation transformation_type)
 {
-    return func_800F543C(player_index) & transformation_type ? 1 : 0;
+    return character_getTransformBit(player_index) & transformation_type ? 1 : 0;
 }
 
 void func_800F64DC(s32 player_index)
@@ -1190,8 +1190,8 @@ int func_800F6968(s32 player_index)
     s32 unk_0;
     f32 unk_1;
     player = (PlayerState **) D_80135490[player_index];
-    unk_1 = func_800964DC(player);
-    return ((s32) (unk_1 - func_8009C150(player) > 4.0f) != 0) &&
+    unk_1 = player_getWaterHeight(player);
+    return ((s32) (unk_1 - player_getCoordVertical(player) > 4.0f) != 0) &&
            (func_800966BC(player) & 0x2000) != 0;
 }
 
@@ -1243,10 +1243,10 @@ s32 func_800F6B40(s32 player_index)
 int func_800F6B94(int player_index)
 {
     int player = D_80135490[player_index];
-    return (func_800A3274(player) == 2) && (func_800A1718(player) >= 5);
+    return (player_getTransformation(player) == 2) && (player_getCurrentHealth(player) >= 5);
 }
 
-int func_800F6BE4(s32 player_index)
+int character_existsAtIndex(s32 player_index)
 {
     if (player_index >= 0 && player_index < 8) {
         if ((PlayerState **) D_80135490[player_index] != 0) {
@@ -1264,7 +1264,7 @@ s32 player_index;
     return func_8009CB44(player, bs_getCurrentState(player)) != 0;
 }
 
-int func_800F6C5C(s32 player_index)
+int character_isStable(s32 player_index)
 {
     player_isStable((PlayerState **) D_80135490[player_index]);
 }
@@ -1351,7 +1351,7 @@ int func_800F6F00(s32 player_index)
     if ((vecs[3] != 0.0f) || (vecs[5] != 0.0f)) {
         return 0;
     }
-    if (func_800F6C5C(player_index) == 0) {
+    if (character_isStable(player_index) == 0) {
         return 0;
     }
     func_800F5D70(player_index, &vecs[0]);
@@ -1459,8 +1459,8 @@ int func_800F72DC(s32 player_index)
 int func_800F732C()
 {
     D_801354DA = 1;
-    func_800F482C(0x11);
-    func_800F482C(0);
+    transformation_destroy(0x11);
+    transformation_destroy(0);
     D_801354DA = 0;
 }
 
@@ -1497,22 +1497,22 @@ void func_800F73C4(s32 spawn_count)
     }
     func_800F8B94();
     live_count = 0;
-    for (i = 0; i < func_800F5898(); i++) {
-        if (func_800F6BE4(i))
+    for (i = 0; i < character_getMaxCharacters(); i++) {
+        if (character_existsAtIndex(i))
             live_count++;
     }
     if (!live_count)
         func_800F7E64(func_800F61E4(), 4);
-    if (func_800F8B88() == 2) {
-        unk_0 = _plsu_entrypoint_1(10);
-        unk_1 = _plsu_entrypoint_1(11);
+    if (bs_getSplitStatus() == 2) {
+        unk_0 = _character_findCharOfTransform(10);
+        unk_1 = _character_findCharOfTransform(11);
         if (unk_0 != -1 && unk_1 != -1) {
             if (func_800F65D0(unk_1))
                 control_index = unk_1;
             else if (func_800F65D0(unk_0))
                 control_index = unk_0;
             else
-                control_index = _plsu_entrypoint_1(17);
+                control_index = _character_findCharOfTransform(17);
             func_800F8128(control_index);
         }
     }
@@ -1530,7 +1530,7 @@ void func_800F759C(s32 player_index)
         return;
     }
     func_80101238(0xB5, player_index);
-    func_800F3880(*(s32 *) ((char *) (u8 *) D_80135490 + (player_index * 4)));
+    player_destroy(*(s32 *) ((char *) (u8 *) D_80135490 + (player_index * 4)));
     func_800A91F4(player_index);
     *(s32 *) ((char *) (u8 *) D_80135490 + (player_index * 4)) = 0;
     *(u8 *) ((char *) D_801354B0 + player_index) = 0;
@@ -1771,7 +1771,7 @@ void func_800F7E64(s32 player_index, f32 param_1[3])
 {
     s32 player;
     player = (PlayerState **) D_80135490[player_index];
-    func_800A3410(player, param_1);
+    player_setTransformation(player, param_1);
     func_80092778(player);
 }
 
@@ -1876,7 +1876,7 @@ void func_800F817C(s32 player_index)
 
 void func_800F81A8(s32 player_index)
 {
-    func_800A1870((PlayerState **) D_80135490[player_index]);
+    player_setCurrentHealth((PlayerState **) D_80135490[player_index]);
 }
 
 void func_800F81D4(s32 player_index)
@@ -1982,7 +1982,7 @@ void func_800F84FC(void)
     s32 k;
     for (i = 0; i < 8; i++) {
         if ((*(LocalState_800F84FC *) D_80135490).players[i] && func_800F5924(i)) {
-            func_800F5A00(i, unk_3);
+            character_getCoords(i, unk_3);
             func_800F5950(i, &unk_0, &unk_1, &unk_2);
             for (j = 0; j < 8; j++) {
                 if ((*(LocalState_800F84FC *) D_80135490).players[j] && i != j &&
@@ -1998,8 +1998,8 @@ void func_800F84FC(void)
     }
     (*(LocalState_800F84FC *) D_80135490).updating = 0;
     func_800F9198();
-    character = func_800F54E4();
-    character_state = func_800F5410(character);
+    character = character_getActiveIndex();
+    character_state = character_getTransform(character);
     if ((*(LocalState_800F84FC *) D_80135490).previous != -1 &&
         (character != (*(LocalState_800F84FC *) D_80135490).previous ||
          character_state != (*(LocalState_800F84FC *) D_80135490).previous_state) &&
@@ -2044,7 +2044,7 @@ s32 func_800F8730(s32 player_index, s32 param_1)
     player = D_80135490[player_index];
     func_800A3538(player);
     accepted = func_8009E7C8(player, 0xA) == 2;
-    if (accepted && (func_800F5410(player_index) != param_1)) {
+    if (accepted && (character_getTransform(player_index) != param_1)) {
         _surestart_entrypoint_0(param_1);
     }
     return accepted;

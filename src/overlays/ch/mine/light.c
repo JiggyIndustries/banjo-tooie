@@ -18,8 +18,8 @@ typedef struct {
 } MineLightState;
 extern u8 D_80800660_chminelight[];
 extern u8 D_80800674_chminelight[];
-extern f32 func_800DC0C0(void);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_f(void);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800C8800(s32, u32 *);
 extern void func_800C8E84(s32, s32 *);
 
@@ -45,7 +45,7 @@ s32 func_80800000_chminelight(Actor *actor, s32 msg, MineLightMessage29 data)
                 func_800EDDDC(world_part, brightness, brightness, 0.0f);
             }
             if (_glcutDll_entrypoint_19(0x15)) {
-                if (func_800DA298(0x9E0))
+                if (flag_getValue(0x9E0))
                     _capod_entrypoint_13(actor->unk0, 0, 0, 0x6910);
                 else
                     _capod_entrypoint_13(actor->unk0, 0, 2, 0x6910);
@@ -67,7 +67,7 @@ void func_8080011C_chminelight(actor) Actor *actor;
     s32 world_part;
     f32 brightness[4];
 
-    base_colors = func_80100094(actor, 0);
+    base_colors = actor_getAdditionalMem(actor, 0);
     switch (((MineLightState *) actor)->st) {
         case 2:
             if (*(f32 *) &actor->actorData[6] <= 0.975f) {
@@ -89,16 +89,16 @@ void func_8080011C_chminelight(actor) Actor *actor;
     }
     if (actor->unk54 != *(f32 *) &actor->actorData[6]) {
         scale = *(f32 *) &actor->actorData[6];
-        if (scale < 0.9f && func_800DC0C0() < 0.8f) {
-            scale *= func_800DC178(0.25f, 0.5f);
+        if (scale < 0.9f && rand_f() < 0.8f) {
+            scale *= rand_fBounded(0.25f, 0.5f);
             func_800C8800(D_80800688_chminelight[actor->unk6C_0], actor->actorData);
             if (((MineLightState *) actor)->st == 2) {
-                if (func_800DC0C0() < 0.3f) {
+                if (rand_f() < 0.3f) {
                     _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                      D_80800660_chminelight);
                 }
             } else {
-                if (func_800DC0C0() < 0.15f) {
+                if (rand_f() < 0.15f) {
                     _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                      D_80800674_chminelight);
                 }
@@ -137,7 +137,7 @@ void func_808004D4_chminelight(Actor *actor)
     s32 color[4];
     s32 i;
 
-    colors = func_80100094(actor, 0);
+    colors = actor_getAdditionalMem(actor, 0);
 
     for (i = 0; i < 9; i++) {
         func_800C8900(D_80800688_chminelight[i], color);
@@ -145,7 +145,7 @@ void func_808004D4_chminelight(Actor *actor)
         colors[i][1] = color[1];
         colors[i][2] = color[2];
     }
-    if (func_800DA298(0x9E0)) {
+    if (flag_getValue(0x9E0)) {
         if (actor->unk70_10 != 3) {
             ((u8 *) actor)[0x72] = (((u8 *) actor)[0x72] & ~0xFC) | 8;
             actor->unk54 = -1.0f;

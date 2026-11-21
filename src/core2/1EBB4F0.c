@@ -13,7 +13,7 @@
 extern s16 D_8012D48C;
 extern f32 func_800E3928(s32, s32);
 extern f32 func_800E42C0(void);
-extern void func_800EE7F8(s32, s32);
+extern void ml_vec3f_copy(s32, s32);
 typedef struct {
     s32 pad;
     s32 env_color[3], prim_color[3];
@@ -103,7 +103,7 @@ typedef struct {
     f32 scale_y, depth;
 } StateE2E48;
 extern void func_800E42F0(DrawE *, s32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800E4640(DrawE *);
 extern int D_8012D4F4;
 typedef struct {
@@ -144,7 +144,7 @@ s32 func_800E1C00(u8 *sprite, s32 pos, f32 scale_x, f32 scale_y, s32 out_pos)
     f32 size;
     max_dist = (f32) *(s32 *) ((s8 *) (s32 *) &D_8012D470 + 0x24) * func_800E42C0();
     dist = func_800E3928(pos, out_pos);
-    func_800EE7F8(out_pos, pos);
+    ml_vec3f_copy(out_pos, pos);
     if ((dist < 0.0f) || (max_dist < dist)) {
         return 0;
     }
@@ -624,7 +624,7 @@ void func_800E2E48(DrawE *draw, ImageE2E48 *sprite, s32 frame_idx, LocalPosition
     scale_x = func_800E2DF0();
     scaled_w = (f32) scale_x * width / sprite->unk_8;
     scaled_h = (f32) D_8012D470.StateE2E48.scale_y * height / sprite->unk_A;
-    func_800EFA4C(screen_pos, pos->x - 0x260, 0x1C8 - pos->y,
+    ml_vec3f_assign_value(screen_pos, pos->x - 0x260, 0x1C8 - pos->y,
     D_8012D470.StateE2E48.depth);
     func_80019CD4();
     func_800191F8(screen_pos[0], screen_pos[1], screen_pos[2]);
@@ -650,7 +650,7 @@ void func_800E2E48(DrawE *draw, ImageE2E48 *sprite, s32 frame_idx, LocalPosition
     func_800E4640(draw);
 }
 
-void func_800E30E0(s32 draw, void *sprite, s32 frame_idx, void *pos)
+void draw_2D_Image(s32 draw, void *sprite, s32 frame_idx, void *pos)
 {
     s32 top_left[3];
     FrameE *frame;
@@ -718,7 +718,7 @@ void func_800E32CC(DrawE *draw, s32 frame_idx, LocalPosition *pos, s32 alpha)
         (f32) D_8012D470.StateE32CC.scale_x * width / D_8012D470.StateE32CC.image->unk_8;
     scaled_h =
         (f32) D_8012D470.StateE32CC.scale_y * height / D_8012D470.StateE32CC.image->unk_A;
-    func_800EFA4C(screen_pos, frame->off_x * scaled_w + (pos->x - 0x260),
+    ml_vec3f_assign_value(screen_pos, frame->off_x * scaled_w + (pos->x - 0x260),
                   (0x1C8 - pos->y) - frame->off_y * scaled_h, -10.0f);
     func_80019CD4();
     func_800191F8(screen_pos[0], screen_pos[1], screen_pos[2]);

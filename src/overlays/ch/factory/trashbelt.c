@@ -3,11 +3,11 @@
 #include "common.h"
 
 extern u8 D_808005C0_chfactorytrashbelt[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_800138D0(f32);
-extern f32 func_800D91B8(f32 *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void *func_80100094(Actor *, u32);
+extern f32 timer_countUp(f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern Vec3f D_808005D4_chfactorytrashbelt;
 extern Vec3f D_808005E0_chfactorytrashbelt;
 extern void func_801017D0(void);
@@ -34,19 +34,19 @@ void func_80800000_chfactorytrashbelt(belt) Actor *belt;
     f32 unk_0;
     f32 speed;
 
-    func_800F5A00(func_800F54E4(), player_pos);
+    character_getCoords(character_getActiveIndex(), player_pos);
     if (player_pos[0] < 500.0f && player_pos[0] > -500.0f && player_pos[2] < 600.0f &&
         player_pos[2] > -600.0f) {
-        if (func_800F6C5C(func_800F54E4())) {
-            unk_0 = func_800138D0(func_800F10B4(player_pos[0], -700.0f, 700.0f, 0.0f, 1.5f) *
+        if (character_isStable(character_getActiveIndex())) {
+            unk_0 = func_800138D0(ml_map_f(player_pos[0], -700.0f, 700.0f, 0.0f, 1.5f) *
                                     360.0f * 7.0f);
-            func_800EFA4C(player_pos, 200.0f / ((f32) belt->unk74_7 / 70.0f), unk_0 * 1.5f * 5.0f,
+            ml_vec3f_assign_value(player_pos, 200.0f / ((f32) belt->unk74_7 / 70.0f), unk_0 * 1.5f * 5.0f,
                           0.0f);
-            func_800F48BC(func_800F54E4(), player_pos);
+            func_800F48BC(character_getActiveIndex(), player_pos);
         }
     }
     _subaddieaudioloop_entrypoint_4(belt, belt->position, 1, D_808005C0_chfactorytrashbelt);
-    unk_0 = func_800D91B8(&belt->unk58);
+    unk_0 = timer_countUp(&belt->unk58);
     speed = (f32) belt->unk74_7 / 70.0f;
     if (unk_0 >= speed) {
         belt->unk58 -= speed;
@@ -63,13 +63,13 @@ s32 unk_1;
     Vec3f pos;
     Vec3f rot;
 
-    slot = func_80100094(belt, 0);
-    scroll = func_800F10B4(belt->unk58, 0.0f, (f32) belt->unk74_7 / 70.0f, 0.0f, 200.0f);
+    slot = actor_getAdditionalMem(belt, 0);
+    scroll = ml_map_f(belt->unk58, 0.0f, (f32) belt->unk74_7 / 70.0f, 0.0f, 200.0f);
     for (i = 0; i < 7; i++) {
         pos = D_808005D4_chfactorytrashbelt;
         rot = D_808005E0_chfactorytrashbelt;
         pos.f[0] += (f32) i * 200.0f + scroll;
-        t = func_800F10B4(pos.f[0], -700.0f, 700.0f, 0.0f, 1.0f);
+        t = ml_map_f(pos.f[0], -700.0f, 700.0f, 0.0f, 1.0f);
         pos.f[1] = belt->position[1] + func_800138D0(t * 360.0f * 7.0f) * 1.5f;
         rot.f[0] = func_800138D0(t * 360.0f * 7.0f);
         *slot = i;
@@ -86,7 +86,7 @@ s32 func_8080041C_chfactorytrashbelt(Actor *belt, s32 message, s32 arg)
     s16 handle;
     s32 p2;
     s32 i;
-    state = func_80100094(belt, 0);
+    state = actor_getAdditionalMem(belt, 0);
     switch (message) {
         case 0x95:
             for (j = 0; j < 7; j++) {

@@ -48,8 +48,8 @@ typedef struct {
 } LocalSound_800C16F8;
 extern f32 D_8011A878;
 extern void func_800DC454(s32, s32);
-extern void func_800EFB24(void *arg0, void *arg1, void *arg2);
-extern f32 func_800EEFD4(void *arg0);
+extern void ml_getdiff_vec3f(void *arg0, void *arg1, void *arg2);
+extern f32 ml_vec3f_magnitude_sq(void *arg0);
 typedef struct SoundC {
     f32 local_0[3], local_1, local_2, local_3;
     s16 local_4;
@@ -92,7 +92,7 @@ typedef struct {
     f32 unk70;
     f32 unk74;
 } Struct_800C1CCC;
-extern s32 func_800EA05C(void);
+extern s32 map_getCurrent(void);
 extern s32 func_800EA068(s32);
 extern s32 func_800A8184(void);
 typedef struct {
@@ -116,14 +116,14 @@ typedef struct {
         } bits;
     } flags;
 } LocalSound_800C2000;
-extern f32 func_800D8FF8(void);
-extern f32 func_800DC264(f32, f32);
-extern s32 func_800F0E28(s32, s32);
-extern s32 func_800F1418(s32, s32);
-extern f32 func_800F13F0(f32, f32);
-extern f32 func_800F0E00(f32, f32);
-extern f32 func_800F0D50(f32, f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern f32 rand2_fBounded(f32, f32);
+extern s32 ml_max_i(s32, s32);
+extern s32 ml_min_i(s32, s32);
+extern f32 ml_min_f(f32, f32);
+extern f32 ml_max_f(f32, f32);
+extern f32 ml_clamp_f(f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 typedef struct {
     u8 local_0[0x78];
     u32 local_1 : 8;
@@ -155,8 +155,8 @@ typedef struct {
     u32 local_11;
 } local_type_800C2B80;
 extern local_type_800C2B80 D_80128B90[60];
-extern void func_800EFD24(f32 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern void ml_vec3f_clear(f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 typedef struct {
     u8 pad0[0x4C];
     s16 unk4C;
@@ -229,8 +229,8 @@ typedef struct {
         } byte;
     } flags;
 } C4350State;
-extern void func_800EE7F8(void *, void *);
-extern s32 func_800DC214(s32, s32);
+extern void ml_vec3f_copy(void *, void *);
+extern s32 rand2_iBounded(s32, s32);
 typedef struct {
     f32 local_0;
     s16 local_1, local_2;
@@ -582,8 +582,8 @@ s32 func_800C19E4(u8 *slot, s32 volume)
     s32 result;
 
     func_800C1070(&listener, slot);
-    func_800EFB24((u8 *) &delta_tail - 8, slot, &listener);
-    dist_sq = func_800EEFD4((u8 *) &delta_tail - 8);
+    ml_getdiff_vec3f((u8 *) &delta_tail - 8, slot, &listener);
+    dist_sq = ml_vec3f_magnitude_sq((u8 *) &delta_tail - 8);
     inner_sq = (*(f32 *) ((s8 *) slot + 0xC));
 
 if (dist_sq < inner_sq) {
@@ -614,7 +614,7 @@ void func_800C1AA4(SoundC *slot)
     f32 camera_rot[3];
     s32 tmp;
     func_800E3980(camera_pos);
-    func_800EFB24(delta, slot->local_0, camera_pos);
+    ml_getdiff_vec3f(delta, slot->local_0, camera_pos);
     if (delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2] < 10.0f) {
         slot->local_3 = 64.0f;
     } else {
@@ -681,7 +681,7 @@ s32 func_800C1D80(u8 id)
     slot = func_800C1414(id);
     if ((((u32) (*(s32 *) ((s8 *) (slot) + 0x78)) << 0x13) >> 0x1D == 1) &&
         (*(u8 *) ((s8 *) (slot) + 0x79) != 0)) {
-        context_changed = func_800EA05C() != (*(s16 *) ((s8 *) (slot) + 0x5E));
+        context_changed = map_getCurrent() != (*(s16 *) ((s8 *) (slot) + 0x5E));
         // Matching: the "- 0" and the unsigned compare are needed for the match.
         if ((u32) (func_800C13C4(slot, 4) - 0) > 0) {
             func_800C1950((*(u8 *) ((s8 *) (slot) + 0x79)),
@@ -754,7 +754,7 @@ void func_800C2000(u8 id)
     s32 bound, current;
     f32 t;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     slot = func_800C1414(id);
     slot->elapsed += dt;
     if (slot->flags.bits.stopping) {
@@ -762,9 +762,9 @@ void func_800C2000(u8 id)
             slot->volume = 0;
         } else {
             slot->volume -= (slot->maximum / slot->decay) * dt;
-            slot->volume = func_800F0E28(0, slot->volume);
-            if (func_800EA05C() != slot->context) {
-                slot->limit = func_800F1418(slot->limit, slot->volume);
+            slot->volume = ml_max_i(0, slot->volume);
+            if (map_getCurrent() != slot->context) {
+                slot->limit = ml_min_i(slot->limit, slot->volume);
             }
         }
         if (slot->volume <= 0) {
@@ -780,7 +780,7 @@ void func_800C2000(u8 id)
             if (slot->volume < slot->minimum || slot->maximum < slot->volume) {
                 slot->volume = (slot->minimum + slot->maximum) / 2;
             }
-            slot->volume += func_800DC264(-1.0f, 1.0f) * slot->drift;
+            slot->volume += rand2_fBounded(-1.0f, 1.0f) * slot->drift;
             // Matching: the clamp goes through temporaries instead of MIN_C/MAX_C.
             current = slot->volume;
             bound = slot->maximum;
@@ -793,8 +793,8 @@ void func_800C2000(u8 id)
                 (1.0f - (slot->elapsed - slot->attack - slot->hold) / slot->decay) *
                 (slot->minimum + slot->maximum) / 2;
         }
-        if (func_800EA05C() != slot->context) {
-            slot->limit = func_800F1418(slot->limit, slot->volume);
+        if (map_getCurrent() != slot->context) {
+            slot->limit = ml_min_i(slot->limit, slot->volume);
         }
         func_800C13A0(slot, 8);
     }
@@ -815,34 +815,34 @@ void func_800C2000(u8 id)
             case 1:
                 slot->pitch += slot->field_28 * dt;
                 if (slot->field_28 > 0.0f) {
-                    slot->pitch = func_800F13F0(slot->pitch, slot->field_2C);
+                    slot->pitch = ml_min_f(slot->pitch, slot->field_2C);
                 } else {
-                    slot->pitch = func_800F0E00(slot->pitch, slot->field_2C);
+                    slot->pitch = ml_max_f(slot->pitch, slot->field_2C);
                 }
                 func_800C13A0(slot, 4);
                 break;
             case 2:
-                slot->pitch += func_800DC264(-slot->field_30, slot->field_30) * dt;
+                slot->pitch += rand2_fBounded(-slot->field_30, slot->field_30) * dt;
                 slot->pitch =
-                    func_800F0D50(slot->pitch, slot->field_2C, slot->field_28);
+                    ml_clamp_f(slot->pitch, slot->field_2C, slot->field_28);
                 func_800C13A0(slot, 4);
                 break;
             case 3:
                 slot->pitch =
-                    func_800F10B4(slot->elapsed, slot->field_28, slot->field_2C,
+                    ml_map_f(slot->elapsed, slot->field_28, slot->field_2C,
                                   slot->field_30, slot->field_34);
                 func_800C13A0(slot, 4);
                 break;
             case 4:
                 t = slot->elapsed;
                 if (t < slot->field_28) {
-                    slot->pitch = func_800F10B4(t, 0.0f, slot->field_28,
+                    slot->pitch = ml_map_f(t, 0.0f, slot->field_28,
                                                    slot->field_34, slot->field_38);
                 } else if (t < slot->field_28 + slot->field_2C) {
                     slot->pitch = slot->field_38;
                 } else {
                     slot->pitch =
-                        func_800F10B4(t - (slot->field_28 + slot->field_2C), 0.0f,
+                        ml_map_f(t - (slot->field_28 + slot->field_2C), 0.0f,
                                       slot->field_30, slot->field_38, slot->field_3C);
                 }
                 func_800C13A0(slot, 4);
@@ -919,12 +919,12 @@ void func_800C2718()
     s32 id, unk_0, unk_1;
     local_type_800C2718 *slot;
     if (func_800C0638()) {
-        D_8011A878 -= func_800D8FF8();
+        D_8011A878 -= time_getDelta();
         if (D_8011A878 < 0.5f) {
             D_8011A878 = 0.5f;
         }
     } else {
-        D_8011A878 += func_800D8FF8();
+        D_8011A878 += time_getDelta();
         if (D_8011A878 > 1.0f) {
             D_8011A878 = 1.0f;
         }
@@ -1082,7 +1082,7 @@ void func_800C2C4C(u8 id)
     slot->local_24.local_0.local_1 = 0;
     slot->local_19 = 0xFF;
     slot->local_23 = 1.0f;
-    slot->local_16 = func_800EA05C();
+    slot->local_16 = map_getCurrent();
     slot->local_20 = 1;
     slot->local_24.local_1.local_3 = 0;
     slot->local_24.local_1.local_5 = 0;
@@ -1108,7 +1108,7 @@ void func_800C2C4C(u8 id)
     slot->local_5[1] = 0;
     slot->local_5[2] = 0;
     slot->local_5[3] = 0;
-    func_800EFD24(slot->local_0);
+    ml_vec3f_clear(slot->local_0);
     func_800C13B0(slot, 2);
     func_800C13B0(slot, 0x20);
     func_800C13B0(slot, 0x200);
@@ -1142,7 +1142,7 @@ void func_800C2E40(u8 id)
     slot->local_18 = 0x3F;
     slot->local_19 = 0xFF;
     slot->local_23 = 1.0f;
-    slot->local_16 = func_800EA05C();
+    slot->local_16 = map_getCurrent();
     slot->local_20 = 1;
     slot->local_24.local_1.local_3 = 0;
     slot->local_24.local_1.local_5 = 0;
@@ -1166,7 +1166,7 @@ void func_800C2E40(u8 id)
     slot->local_4 = 10;
     slot->local_5[0] = 0;
     slot->local_5[1] = 0;
-    func_800EFD24(slot->local_0);
+    ml_vec3f_clear(slot->local_0);
     func_800C13B0(slot, 2);
     func_800C13B0(slot, 0x20);
     func_800C3418(id, 2);
@@ -1215,7 +1215,7 @@ void func_800C30B8(s32 id, s32 volume, f32 *pos, f32 near_dist, f32 far_dist)
     f32 scale;
     f32 dist;
     func_800C1070(listener, pos);
-    dist = func_800EEAD4(pos, listener);
+    dist = ml_vec3f_distance(pos, listener);
     if (far_dist <= dist)
         scale = 0.0f;
     else if (near_dist <= dist)
@@ -1261,8 +1261,8 @@ void func_800C3224(u8 id, f32 min_pitch, f32 max_pitch, f32 step)
     else if (max_pitch < pitch)
         pitch -= step;
     else {
-        pitch += func_800DC264(-step, step);
-        pitch = func_800F0D50(pitch, min_pitch, max_pitch);
+        pitch += rand2_fBounded(-step, step);
+        pitch = ml_clamp_f(pitch, min_pitch, max_pitch);
     }
     func_800C31DC(id, pitch);
 }
@@ -1382,9 +1382,9 @@ void func_800C35E8(u8 handle, s32 pos)
     void *slot;
     if (handle != 0) {
         slot = func_800C1414(handle);
-        func_800EE7F8(slot, pos);
+        ml_vec3f_copy(slot, pos);
         func_800C368C(handle, 1);
-        *(s16 *) ((u8 *) slot + 0x5E) = func_800EA05C();
+        *(s16 *) ((u8 *) slot + 0x5E) = map_getCurrent();
     }
 }
 
@@ -1393,7 +1393,7 @@ void func_800C3648(u8 handle, s32 unk_0)
     u8 *slot;
     if (handle != 0) {
         slot = func_800C1414(handle);
-        *(u16 *) (slot + 0x5E) = func_800EA05C();
+        *(u16 *) (slot + 0x5E) = map_getCurrent();
     }
 }
 
@@ -1693,7 +1693,7 @@ void func_800C401C(s32 sfx_id, f32 pitch, s32 volume, f32 *pos, f32 min_dist, f3
     u8 handle;
     f32 ref_pos[3];
     func_800C1070(ref_pos, pos);
-    if (!(max_dist <= func_800EEAD4(ref_pos, pos))) {
+    if (!(max_dist <= ml_vec3f_distance(ref_pos, pos))) {
         handle = func_800C2E04();
         if (handle) {
             func_800C3418(handle, mode);
@@ -1793,10 +1793,10 @@ s32 func_800C4350(u8 handle, f32 *pos, s16 *script)
         local_1 = (C4350State *) func_800C1414(handle);
     // A position enables positional handling and records its context.
     if (pos) {
-        func_800EE7F8(local_1, pos);
+        ml_vec3f_copy(local_1, pos);
         func_800C13A0(local_1, 2);
         local_1->field1B = 1;
-        local_1->field5E = func_800EA05C();
+        local_1->field5E = map_getCurrent();
     }
     if (!script) {
         if (handle)
@@ -1897,7 +1897,7 @@ s32 func_800C4350(u8 handle, f32 *pos, s16 *script)
                 operand_0 = script[0] * 0.00390625f;
                 operand_1 = script[1] * 0.00390625f;
                 script += 2;
-                local_1->field6C = func_800DC264(operand_0, operand_1);
+                local_1->field6C = rand2_fBounded(operand_0, operand_1);
                 func_800C13A0(local_1, 4);
                 break;
             }
@@ -1976,7 +1976,7 @@ s32 func_800C4350(u8 handle, f32 *pos, s16 *script)
                 func_800C3058(handle, 0x7FFF);
                 break;
             case 25:
-                func_800C3058(handle, func_800DC214(script[0], script[1]));
+                func_800C3058(handle, rand2_iBounded(script[0], script[1]));
                 script += 2;
                 break;
             case 30:

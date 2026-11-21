@@ -18,7 +18,7 @@ void bstalk_entrypoint_0(u8 *player)
     func_800A0110(player, anim_ctrl);
     anctrl_setPlaybackType(anim_ctrl, 2);
     anctrl_start(anim_ctrl);
-    func_8009C128(player, player_pos);
+    player_getCoords(player, player_pos);
     func_800A33A0(player, target_pos);
     func_800F1E6C(player_pos, target_pos, &yaw);
     yaw_setIdeal(player, yaw);

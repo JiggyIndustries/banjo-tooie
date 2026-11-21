@@ -4,8 +4,8 @@
 
 extern void *D_808005D0_changlerbossbubble;
 extern void func_800EC75C(void *arg0, f32 *arg1);
-extern void func_800EFD4C();
-extern f32 func_800D8FF8(void);
+extern void ml_vec3s_clear();
+extern f32 time_getDelta(void);
 extern void func_80015E80(s32, s32 *);
 typedef struct {
     u8 pad0[0x18];
@@ -25,10 +25,10 @@ extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern void func_800BA568();
 extern void func_800BA7C4(s32, f32, f32);
 extern void func_800BA7FC(s32, f32, f32);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void func_800EEBF0(f32 *, f32 *, f32);
-extern f32 func_800F13C4(f32, f32);
+extern f32 ml_remainder_f(f32, f32);
 extern f32 func_80013970(f32);
 extern f32 func_800138D0(f32);
 extern s32 _chbubble_entrypoint_0(s32, f32 *, f32 *, f32, f32);
@@ -44,7 +44,7 @@ void func_8080000C_changlerbossbubble(Actor *actor)
 {
     f32 unk_0[3];
     func_800EC75C(*(s32 **) actor, unk_0);
-    func_800EFD4C((void *) ((u8 *) *(void **) actor + 0x1E));
+    ml_vec3s_clear((void *) ((u8 *) *(void **) actor + 0x1E));
     *(f32 *) ((u8 *) actor + 0x34) = 0.75f;
 }
 
@@ -54,15 +54,15 @@ void func_80800054_changlerbossbubble(Actor *actor)
     s32 buttons[6];
     s32 controller;
 
-    actor->unk58 += func_800D8FF8();
-    func_800EFD4C((u8 *) actor->unk0 + 0x1E);
+    actor->unk58 += time_getDelta();
+    ml_vec3s_clear((u8 *) actor->unk0 + 0x1E);
     switch (actor->unk70_10) {
         case 1:
             if (func_8010B990(actor, 0x400007) & 0x20)
                 func_80800334_changlerbossbubble(actor);
             break;
         case 2:
-            controller = func_800F54F0(actor->unk6C_0);
+            controller = character_getControllerIndex(actor->unk6C_0);
             func_80800450_changlerbossbubble(actor);
             func_80015E80(controller, buttons);
             if (buttons[0] == 1 || buttons[1] == 1) {
@@ -72,7 +72,7 @@ void func_80800054_changlerbossbubble(Actor *actor)
                 }
                 func_800F7B9C(actor->unk6C_0, 0x7B);
             }
-            if (func_800D9078(actor->actorData)) {
+            if (timer_reachedZero(actor->actorData)) {
                 if (actor->unk3C)
                     func_8010114C(actor->unk3C, 0xA, 0);
             }
@@ -82,13 +82,13 @@ void func_80800054_changlerbossbubble(Actor *actor)
 int func_80800194_changlerbossbubble(s32 player)
 {
     s32 form;
-    if (!func_800F64A4(player, 0xA01)) {
+    if (!character_includedInTransformMask(player, 0xA01)) {
         return 0;
     }
     if (!func_800F6D24(player)) {
         return 1;
     }
-    form = func_800F8B88();
+    form = bs_getSplitStatus();
     if (form == 3) {
         return 1;
     }
@@ -108,7 +108,7 @@ s32 func_80800200_changlerbossbubble(Actor *actor, s32 msg, Unk80132ED0 *param_2
             arg = *(BubbleArg **) &param_2;
             if (arg->hi24 == 0 && func_80800194_changlerbossbubble(arg->id) &&
                 func_800F7BC8(arg->id, 0x6F, actor->unk0) == 2) {
-                func_8010A570(actor);
+                actor_disableCollision(actor);
                 func_80101FDC(actor, 2);
                 *(f32 *) &actor->actorData[0] = 3.0f;
                 actor->unk6C_0 = arg->id;
@@ -130,7 +130,7 @@ void func_80800334_changlerbossbubble(actor) Actor *actor;
     s32 emitter;
     f32 scale;
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800668_changlerbossbubble);
-    particle_id = func_800DC128(3, 4);
+    particle_id = rand_iBounded(3, 4);
     emitter = func_800B53A4(particle_id);
     scale = actor->scale;
     func_800BABB8(emitter, actor->position, actor->position, 1.0f,
@@ -153,16 +153,16 @@ void func_80800480_changlerbossbubble(Actor *actor, s32 param_1)
     f32 cam_pos[3];
     f32 draw_pos[3];
     f32 wobble[2];
-    func_800EE7F8(draw_pos, actor->position);
+    ml_vec3f_copy(draw_pos, actor->position);
     func_800E3980(cam_pos);
     func_800F18FC(draw_pos, cam_pos, wobble);
     func_800EEBF0(cam_pos, wobble, 75.0f);
-    func_800EF04C(draw_pos, cam_pos);
-    wobble[0] = func_80013970(func_800F13C4(actor->unk58, *(f32 *) ((u8 *) actor + 0x34)) /
+    ml_vec3f_add(draw_pos, cam_pos);
+    wobble[0] = func_80013970(ml_remainder_f(actor->unk58, *(f32 *) ((u8 *) actor + 0x34)) /
                                *(f32 *) ((u8 *) actor + 0x34) * 360.0f) *
                      0.1f +
                  1.0f;
-    wobble[1] = func_800138D0(func_800F13C4(actor->unk58, *(f32 *) ((u8 *) actor + 0x34)) /
+    wobble[1] = func_800138D0(ml_remainder_f(actor->unk58, *(f32 *) ((u8 *) actor + 0x34)) /
                                *(f32 *) ((u8 *) actor + 0x34) * 360.0f) *
                      0.15f +
                  1.0f;

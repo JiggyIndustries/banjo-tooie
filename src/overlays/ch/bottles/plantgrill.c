@@ -24,8 +24,8 @@ void func_8080000C_chbottlesplantgrill(Actor *actor)
     }
     func_8010A800(actor, 0);
     // Removed once the Tower of Tragedy is finished or flag 0x1A5 is set.
-    if (!_glcutDll_entrypoint_19(0x65) && (func_800DA298(0x1A5) || func_800DA298(0x3B))) {
-        func_800FFAB0(actor);
+    if (!_glcutDll_entrypoint_19(0x65) && (flag_getValue(0x1A5) || flag_getValue(0x3B))) {
+        actor_mark_delete(actor);
     }
 }
 

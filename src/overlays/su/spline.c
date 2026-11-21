@@ -2,8 +2,8 @@
 // one point count, progress with speed and looping, sampled via ml/spline.
 #include "common.h"
 
-extern f32 func_800EEAD4();
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_vec3f_distance();
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 typedef struct {
     u8 pad[0x70];
     s16 offsets[4];
@@ -11,7 +11,7 @@ typedef struct {
     s16 pad7A;
     s16 current;
 } SuSplineOffsetView;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void _mlspline_entrypoint_6(void);
 extern void _mlspline_entrypoint_7(void);
 extern void _mlspline_entrypoint_8(void);
@@ -36,7 +36,7 @@ typedef struct SplineAdvanceState {
     u8 pad_2[14];
     u8 flags;
 } SplineAdvanceState;
-extern void func_800EE7F8(void *, void *);
+extern void ml_vec3f_copy(void *, void *);
 extern void func_800F0EF0(s32, void *);
 extern void _mlspline_entrypoint_0(f32, s32, void *, void *);
 extern void _mlspline_entrypoint_1(f32, s32, void *, void *);
@@ -44,7 +44,7 @@ extern void _mlspline_entrypoint_2(f32, s32, void *, void *);
 extern void _mlspline_entrypoint_3(f32, s32, void *, void *);
 extern void _mlspline_entrypoint_4(f32, s32, void *, void *);
 extern void _mlspline_entrypoint_9(f32, s32, void *, void *);
-extern void func_800EFD24();
+extern void ml_vec3f_clear();
 
 // Sets or clears a bit in the bitset at +0x7E.
 void suspline_entrypoint_0(s32 spline, s32 bit, s32 set)
@@ -84,7 +84,7 @@ int suspline_entrypoint_2(f32 spline[4], f32 value)
 
 void suspline_entrypoint_3(f32 (*points)[3], s32 idx, f32 *out)
 {
-    func_800EE7F8(out, points[idx]);
+    ml_vec3f_copy(out, points[idx]);
 }
 
 float suspline_entrypoint_4(float *spline, int idx)
@@ -94,7 +94,7 @@ float suspline_entrypoint_4(float *spline, int idx)
 
 s32 suspline_entrypoint_5(s32 spline, f32 *src)
 {
-    func_800EE7F8(spline + 0x3C, src);
+    ml_vec3f_copy(spline + 0x3C, src);
 }
 
 f32 suspline_entrypoint_6(void *spline)
@@ -204,11 +204,11 @@ f32 func_80800224_suspline(u8 *spline, f32 *progress, s16 *keys)
             keys[0] = keys[1];
         }
         if (spline[0x8A] & 2) {
-            return func_800F10B4(*progress, keys[1] / (f32) *(s16 *) (spline + 0x78),
+            return ml_map_f(*progress, keys[1] / (f32) *(s16 *) (spline + 0x78),
                                  (keys[1] + 1) / (f32) *(s16 *) (spline + 0x78), 0.333f,
                                  0.666f);
         }
-        return func_800F10B4(*progress, keys[1] / (f32) (*(s16 *) (spline + 0x78) - 1),
+        return ml_map_f(*progress, keys[1] / (f32) (*(s16 *) (spline + 0x78) - 1),
                              keys[2] / (f32) (*(s16 *) (spline + 0x78) - 1), 0.333f, 0.666f);
     }
     return 0.0f;
@@ -242,7 +242,7 @@ void suspline_entrypoint_13(u8 *spline)
         if (*(f32 *) (spline + 0x54) < 0.05f) {
             *(f32 *) (spline + 0x54) = 0.05f;
         }
-        *(f32 *) (spline + 0x64) = *(f32 *) (spline + 0x60) * func_800D8FF8();
+        *(f32 *) (spline + 0x64) = *(f32 *) (spline + 0x60) * time_getDelta();
     }
 }
 
@@ -301,10 +301,10 @@ void suspline_entrypoint_15(SplineAdvanceState *spline, f32 step)
 void suspline_entrypoint_16(u8 *spline)
 {
     if (!suspline_entrypoint_1(spline) && 0.0f != *(f32 *) (spline + 0x64) &&
-        !func_800EECE0((f32 *) (spline + 0x48), (f32 *) (spline + 0x3C))) {
+        !ml_vec3f_is_equal((f32 *) (spline + 0x48), (f32 *) (spline + 0x3C))) {
         *(f32 *) (spline + 0x54) *=
             *(f32 *) (spline + 0x64) /
-            func_800EEAD4((f32 *) (spline + 0x48), (f32 *) (spline + 0x3C));
+            ml_vec3f_distance((f32 *) (spline + 0x48), (f32 *) (spline + 0x3C));
     }
 }
 
@@ -323,7 +323,7 @@ void suspline_entrypoint_17(u8 *spline)
     f32 pt1[3];
     f32 pt0[3];
     progress = *(f32 *) (spline + 0x58);
-    func_800EE7F8(spline + 0x48, spline + 0x3C);
+    ml_vec3f_copy(spline + 0x48, spline + 0x3C);
     for (i = 0; i < spline[0x88]; i++) {
         vec_channels[i] = spline + *(s16 *) (spline + 0x68 + i * 2);
     }
@@ -333,10 +333,10 @@ void suspline_entrypoint_17(u8 *spline)
     if (*(s16 *) (spline + 0x78) >= 4) {
         t = func_80800224_suspline(spline, &progress, keys);
         for (i = 0; i < spline[0x88]; i++) {
-            func_800EE7F8(pt0, (f32 *) vec_channels[i] + 3 * keys[0]);
-            func_800EE7F8(pt1, (f32 *) vec_channels[i] + 3 * keys[1]);
-            func_800EE7F8(pt2, (f32 *) vec_channels[i] + 3 * keys[2]);
-            func_800EE7F8(pt3, (f32 *) vec_channels[i] + 3 * keys[3]);
+            ml_vec3f_copy(pt0, (f32 *) vec_channels[i] + 3 * keys[0]);
+            ml_vec3f_copy(pt1, (f32 *) vec_channels[i] + 3 * keys[1]);
+            ml_vec3f_copy(pt2, (f32 *) vec_channels[i] + 3 * keys[2]);
+            ml_vec3f_copy(pt3, (f32 *) vec_channels[i] + 3 * keys[3]);
             if (func_808000B4_suspline(spline, i)) {
                 func_800F0EF0(4, pt0);
             }
@@ -422,8 +422,8 @@ s32 current;
 {
     s32 i;
 
-    func_800EFD24((f32 *) (spline + 0x3C));
-    func_800EFD24((f32 *) (spline + 0x48));
+    ml_vec3f_clear((f32 *) (spline + 0x3C));
+    ml_vec3f_clear((f32 *) (spline + 0x48));
     spline[0x7E] = 0;
     *(f32 *) (spline + 0x60) = 0.0f;
     *(f32 *) (spline + 0x64) = 0.0f;
@@ -437,7 +437,7 @@ s32 current;
     spline[0x89] = scalar_channels;
     spline[0x87] = 0;
     *(f32 *) (spline + 0x54) = 1.0f;
-    func_800EFD24((f32 *) (spline + 0x48));
+    ml_vec3f_clear((f32 *) (spline + 0x48));
     *(f32 *) (spline + 0x58) = 0.0f;
     *(f32 *) (spline + 0x5C) = -0.01f;
     spline[0x8B] = 0;
@@ -453,5 +453,5 @@ int suspline_entrypoint_20(s32 block, s32 count, s32 vec_channels, s32 scalar_ch
     scalar_count = scalar_channels;
     size = suspline_entrypoint_18(count, vec_channels, scalar_count);
     func_80100074(block, 1, size);
-    suspline_entrypoint_19(func_80100094(block, 1), count, vec_channels, scalar_channels, unk_4, current);
+    suspline_entrypoint_19(actor_getAdditionalMem(block, 1), count, vec_channels, scalar_channels, unk_4, current);
 }

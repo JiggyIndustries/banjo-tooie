@@ -21,9 +21,9 @@ typedef struct {
 extern u8 D_80800828_chbkcart[];
 extern V3C D_80800864_chbkcart;
 extern u8 D_80800858_chbkcart[];
-extern u8 *func_80100094();
+extern u8 *actor_getAdditionalMem();
 extern f32 func_800F15F8(f32, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F3780(f32, u8 *, s32);
 extern void func_8010C3A8(u8 *, s32, f32);
 extern s32 func_80101E14(u8 *, f32);
@@ -49,25 +49,25 @@ void func_80800000_chbkcart(Actor *actor)
 {
     switch ((s32) actor->unk74_7 - 50) {
         case 0:
-            if (func_800D1A04(0x53) || func_800DA298(0x3E2)) {
+            if (inventory_getValue(0x53) || flag_getValue(0x3E2)) {
                 func_800FFA88(actor->unk0);
                 return;
             }
             break;
         case 1:
-            if (func_800DA298(0x3E3) || func_800DA298(0x3E4)) {
+            if (flag_getValue(0x3E3) || flag_getValue(0x3E4)) {
                 func_800FFA88(actor->unk0);
                 return;
             }
             break;
         case 2:
-            if (func_800DA298(0x3E5) || func_800DA298(0x3E6)) {
+            if (flag_getValue(0x3E5) || flag_getValue(0x3E6)) {
                 func_800FFA88(actor->unk0);
                 return;
             }
     }
-    _subaddierouteDll_entrypoint_3(actor, func_80100094(actor, 0), actor->position);
-    if (!func_800DA298(0x342)) {
+    _subaddierouteDll_entrypoint_3(actor, actor_getAdditionalMem(actor, 0), actor->position);
+    if (!flag_getValue(0x342)) {
         func_80102424(actor, 1);
     } else {
         func_80102424(actor, 2);
@@ -79,7 +79,7 @@ void func_80800130_chbkcart(u8 *cart)
 {
     u8 *route;
 
-    route = func_80100094(cart, 0);
+    route = actor_getAdditionalMem(cart, 0);
     switch ((u32) *(u16 *) (cart + 0x72) >> 10) {
         case 1:
             if (func_8010CA74(cart + 4, 0x258) && !((BkCartBits2 *) cart)->dialog_shown) {
@@ -87,7 +87,7 @@ void func_80800130_chbkcart(u8 *cart)
                 ((BkCartBits2 *) cart)->dialog_shown = 1;
             }
             func_8010CEAC(cart);
-            if (func_800DA298(0x342)) {
+            if (flag_getValue(0x342)) {
                 func_80102424(cart, 2);
             }
             break;
@@ -96,7 +96,7 @@ void func_80800130_chbkcart(u8 *cart)
                 if (_subaddierouteDll_entrypoint_4(cart)) {
                     if (func_8010C500(cart) || (f32) func_8010C710(cart) < 1000000.0f) {
                         *(f32 *) (cart + 0x54) =
-                            func_8010CD50(cart, func_800F54E4()) - 180.0f;
+                            func_8010CD50(cart, character_getActiveIndex()) - 180.0f;
                     } else {
                         _subaddierouteDll_entrypoint_6(cart, route,
                                                        (s32) *(f32 *) (cart + 0x28), 0x3F, 0.4f,
@@ -114,7 +114,7 @@ void func_80800130_chbkcart(u8 *cart)
                     *(f32 *) (cart + 0x2C) = 150.0f;
                 }
                 *(f32 *) (cart + 0x24) = func_800F15F8(
-                    *(f32 *) (cart + 0x24), *(f32 *) (cart + 0x2C), func_800D8FF8() * 300.0f);
+                    *(f32 *) (cart + 0x24), *(f32 *) (cart + 0x2C), time_getDelta() * 300.0f);
                 func_801026CC(cart, D_80800864_chbkcart, *(f32 *) (cart + 0x24));
                 func_8010C3A8(cart, 0x305425,
                               func_800F3780(func_80101F24(cart), D_80800828_chbkcart, 6));
@@ -147,10 +147,10 @@ s32 func_808004DC_chbkcart(Actor *actor, s32 msg, s32 param_2)
         case 0x40:
             if (!((Broad51CartFlags *) ((u8 *) actor + 0x78))->unk_78) {
                 func_80102424(actor, 4);
-                _chbounce_entrypoint_3(func_8010CD50(actor, func_800F54E4()) + 210.0f);
+                _chbounce_entrypoint_3(func_8010CD50(actor, character_getActiveIndex()) + 210.0f);
                 actor = _chbounce_entrypoint_5(0x13, actor);
                 func_80108B04(actor, 0);
-                func_8010A570(actor);
+                actor_disableCollision(actor);
                 func_800C4140(0x7FFB5C16, actor->position, 0x04B000FA);
             }
             return 1;
@@ -164,7 +164,7 @@ s32 func_808004DC_chbkcart(Actor *actor, s32 msg, s32 param_2)
             _subaddierouteDll_entrypoint_1(actor);
             return 1;
         case 0x3D:
-            _chbounce_entrypoint_3(func_8010CD50(actor, func_800F54E4()) + 150.0f);
+            _chbounce_entrypoint_3(func_8010CD50(actor, character_getActiveIndex()) + 150.0f);
             switch (actor->unk74_7 - 0x32) {
                 case 0:
                     item = _chbounce_entrypoint_7(0x14, actor->position, 0x513);
@@ -181,10 +181,10 @@ s32 func_808004DC_chbkcart(Actor *actor, s32 msg, s32 param_2)
                     func_80103140(item, 0x974, actor->unk0->unk16);
                     func_80102424(item, 1);
             }
-            func_8010A590(item);
+            actor_enableCollision(item);
             return 1;
         case 0x2E:
-            func_800DA544(0x342);
+            flag_setValueTrue(0x342);
             func_80102424(actor, 2);
             return 1;
         case 0x52:

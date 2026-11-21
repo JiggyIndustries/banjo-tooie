@@ -4,7 +4,7 @@
 
 extern u8 D_80800250_chlavacolumns[];
 extern u8 D_80800258_chlavacolumns[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern int D_80800260_chlavacolumns[];
 s32 func_80800200_chlavacolumns(s32 param_0, f32 param_1);
 extern void func_800EDCB8(s32, f32);
@@ -12,7 +12,7 @@ extern void func_800EDCB8(s32, f32);
 void func_80800000_chlavacolumns(u8 *actor)
 {
     func_80800200_chlavacolumns(actor, -400.0f);
-    func_800EFD24(actor + 4);
+    ml_vec3f_clear(actor + 4);
     *(f32 *) (actor + 8) = -400.0f;
     func_80103014(actor);
 }
@@ -29,7 +29,7 @@ s32 func_80800044_chlavacolumns(Actor *actor, s32 message, s32 data)
             func_80101FDC(actor, 2);
             func_80800200_chlavacolumns(actor, -400.0f);
             _capod_entrypoint_13(actor->unk0, 0, 0x1A, 0x910);
-        } else if (func_800DA298(0x390)) {
+        } else if (flag_getValue(0x390)) {
             actor->position[1] = 0.0f;
             func_80101FDC(actor, 3);
             func_80800200_chlavacolumns(actor, 0.0f);
@@ -48,7 +48,7 @@ void func_8080014C_chlavacolumns(Actor *actor)
 {
     if (actor->unk70_10 == 2) {
         _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80800250_chlavacolumns);
-        actor->position[1] += 100.0f * func_800D8FF8();
+        actor->position[1] += 100.0f * time_getDelta();
         if (actor->position[1] > 0.0f) {
             actor->position[1] = 0.0f;
             func_80101FDC(actor, 3);

@@ -21,7 +21,7 @@ typedef struct {
     s32 unk_F8;
 } AnimSeqData;
 extern void func_80100074(Actor *, s32, s32);
-extern s16 *func_80100094(s32, s32);
+extern s16 *actor_getAdditionalMem(s32, s32);
 extern s16 _anseq_entrypoint_6();
 extern void func_800DF758(void *);
 extern void *func_80104248(Actor *);
@@ -35,12 +35,12 @@ typedef struct {
 
 void chanim_entrypoint_0(s32 unused, s32 slot)
 {
-    *(s32 *) ((char *) func_80100094(func_80106790(), 0) + (slot * 4) + 4) = 0;
+    *(s32 *) ((char *) actor_getAdditionalMem(func_80106790(), 0) + (slot * 4) + 4) = 0;
 }
 
 void chanim_entrypoint_1(s32 unused, s32 slot, s32 value)
 {
-    *(s32 *) ((s8 *) func_80100094(func_80106790(), 0) + (slot * 4) + 4) = value;
+    *(s32 *) ((s8 *) actor_getAdditionalMem(func_80106790(), 0) + (slot * 4) + 4) = value;
 }
 
 void chanim_entrypoint_2(s32 unused, s32 slot, s32 anim_id)
@@ -49,8 +49,8 @@ void chanim_entrypoint_2(s32 unused, s32 slot, s32 anim_id)
     s32 *data;
 
     actor = func_80106790();
-    data = func_80100094(actor, 0);
-    data[slot + 1] = func_800DC128(0, anim_id + 1);
+    data = actor_getAdditionalMem(actor, 0);
+    data[slot + 1] = rand_iBounded(0, anim_id + 1);
 }
 
 void chanim_entrypoint_3(Actor *actor, f32 anim_time, ChAnimCallbackWord word, s32 arg)
@@ -72,7 +72,7 @@ void chanim_entrypoint_5(void *seq, f32 anim_time, ChAnimCallbackWord word, s32 
 
 void chanim_entrypoint_6(s32 actor)
 {
-    s16 *data = func_80100094(actor, 0);
+    s16 *data = actor_getAdditionalMem(actor, 0);
     if (*data != 0) {
         _anseq_entrypoint_5(*data);
     }
@@ -85,7 +85,7 @@ void chanim_entrypoint_7(Actor *actor, s32 use_seq)
     AnimSeqData *data;
 
     func_80100074(actor, 0, sizeof(AnimSeqData));
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     data->seq_handle = 0;
     data->unk_F8 = 0;
     data->unk_F4 = use_seq;
@@ -101,7 +101,7 @@ void chanim_entrypoint_8(Actor *actor)
 {
     void *data;
     if (func_80104248(actor) != 0) {
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         if (*(short *) data != 0) {
             func_800DF758((char *) data + 4);
         }
@@ -115,7 +115,7 @@ void chanim_entrypoint_9(Actor *actor)
     CodexActorAnimation *data;
     int seq;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (func_80104248(actor)) {
         if (data->seq_handle) {
             seq = _anseq_entrypoint_9(data->seq_handle);

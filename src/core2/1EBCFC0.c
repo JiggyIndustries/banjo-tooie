@@ -28,9 +28,9 @@ extern s32 func_800CAA24(void *, f32 *, f32 *);
 extern s32 func_800BCC58(void);
 extern void func_800BCC28(f32 *, f32 *);
 extern s32 func_800CAB70(void *, s32, s32);
-extern void func_800EE88C(f32 *, s32);
+extern void ml_vec3s_to_vec3f(f32 *, s32);
 extern s32 func_800CAD9C(void *, f32, f32, f32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 func_800CAEA4(void *, f32, f32, f32);
 extern void func_800CA6FC();
 extern void func_800CA7B4();
@@ -299,8 +299,8 @@ s32 func_800E3DC0(s32 box_min, s32 box_max)
     f32 *end;
     result = func_800CAB70((void *) D_8012D500, box_min, box_max);
     if (func_800BCC58() && result == 0) {
-        func_800EE88C(min_vec, box_min);
-        func_800EE88C(max_vec, box_max);
+        ml_vec3s_to_vec3f(min_vec, box_min);
+        ml_vec3s_to_vec3f(max_vec, box_max);
         func_800BCC28(min_vec, min_vec);
         func_800BCC28(max_vec, max_vec);
         max_ptr = max_vec;
@@ -342,7 +342,7 @@ s32 func_800E3EFC(f32 x, f32 y, f32 z)
 
     result = func_800CAD9C((void *) D_8012D500, x, y, z);
     if ((func_800BCC58() != 0) && (result == 0)) {
-        func_800EFA4C(pos, x, y, z);
+        ml_vec3f_assign_value(pos, x, y, z);
         func_800BCC28(mirrored, pos);
         result = func_800CAD9C((void *) D_8012D500, mirrored[0], mirrored[1], mirrored[2]);
     }
@@ -358,7 +358,7 @@ s32 func_800E3F8C(f32 x, f32 y, f32 z)
 
     result = func_800CAEA4((void *) D_8012D500, x, y, z);
     if ((func_800BCC58() != 0) && (result == 0)) {
-        func_800EFA4C(pos, x, y, z);
+        ml_vec3f_assign_value(pos, x, y, z);
         func_800BCC28(mirrored, pos);
         result = func_800CAEA4((void *) D_8012D500, mirrored[0], mirrored[1], mirrored[2]);
     }
@@ -396,7 +396,7 @@ f32 func_800E40DC(f32 param_0, f32 param_1, s32 param_2, u32 param_3)
     f32 pos[3];
     s32 player;
     func_800CA9D8(D_8012D500, param_3);
-    func_800EFA4C(pos, param_0, param_1, 200.0f);
+    ml_vec3f_assign_value(pos, param_0, param_1, 200.0f);
     player = func_800A89F8();
     func_800C4E58(player, pos, param_2);
     return 1.0f;

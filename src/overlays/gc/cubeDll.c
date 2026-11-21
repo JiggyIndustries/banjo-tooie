@@ -159,7 +159,7 @@ void gccubeDll_entrypoint_1(GCCube *grid)
     for (cell[0] = grid->min[0]; cell[0] <= grid->max[0]; cell[0]++) {
         for (cell[1] = grid->min[1]; cell[1] <= grid->max[1]; cell[1]++) {
             for (cell[2] = grid->min[2]; cell[2] <= grid->max[2]; cell[2]++) {
-                func_800EFB58(rel, cell, grid->min);
+                ml_getdiff_vec3i(rel, cell, grid->min);
                 // Matching: grid[0].stride2 spelling needed for the match.
                 func_800E9E4C((u64 *) grid->data + rel[0] + rel[1] * grid->stride1 +
                                   rel[2] * grid[0].stride2,
@@ -168,7 +168,7 @@ void gccubeDll_entrypoint_1(GCCube *grid)
         }
     }
     func_800E9E4C(grid->pad_34, 0);
-    func_800CD230(func_800EA05C() == 0xD7 ? 1000.0f : 200.0f);
+    func_800CD230(map_getCurrent() == 0xD7 ? 1000.0f : 200.0f);
     func_800C6A08(func_800CD23C, func_800CD3A8, func_800CD544);
     func_800CE2DC();
     func_800E9708();

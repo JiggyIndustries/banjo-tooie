@@ -10,7 +10,7 @@ extern Actor *func_801084B0(s32, Actor **);
 extern void func_80102FDC(Actor *, f32);
 extern void func_801056EC(Actor *, f32);
 extern void func_80102424(Actor *, s32);
-extern s32 func_800D9078(f32 *);
+extern s32 timer_reachedZero(f32 *);
 extern void _chbadshad_entrypoint_2(Actor *, s32, f32, s32);
 extern void _glcutDll_entrypoint_24(u32, u32, u32);
 extern void _glcutDll_entrypoint_6(u32, u32);
@@ -29,15 +29,15 @@ int *chgobihailfire_entrypoint_1()
 void func_80800018_chgobihailfire(u8 *actor)
 {
     if (_glcutDll_entrypoint_20() != 0) {
-        if (func_800EA05C() != 0x129) {
-            func_800FFAB0(actor);
+        if (map_getCurrent() != 0x129) {
+            actor_mark_delete(actor);
         }
         func_80102424(actor, 4);
         func_8010573C(actor, 0x3F800000);
         goto block_6;
     }
-    if (func_800DA298(0x97) == 0) {
-        func_800FFAB0(actor);
+    if (flag_getValue(0x97) == 0) {
+        actor_mark_delete(actor);
         return;
     }
 block_6:
@@ -52,13 +52,13 @@ void func_808000C8_chgobihailfire(Actor *actor)
     _chgobicommon_entrypoint_0(actor);
     switch (actor->unk70_10) {
         case 1:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x126E, 4, 0, 0x38);
             }
             if (actor->unk58 == 0.0f) {
                 func_80105834(actor);
                 if (func_80105A5C(actor)) {
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                     if (actor->unk64_20)
                         _glcutDll_entrypoint_24(0x129, 0xEA, 0x47);
                     else
@@ -69,7 +69,7 @@ void func_808000C8_chgobihailfire(Actor *actor)
         case 2:
             func_80105834(actor);
             if (func_80105A5C(actor)) {
-                func_800DA544(0x1C6);
+                flag_setValueTrue(0x1C6);
                 func_80102424(actor, 3);
             }
             break;
@@ -86,7 +86,7 @@ void func_808000C8_chgobihailfire(Actor *actor)
             break;
         case 6:
             if (_plsu_entrypoint_3(actor->unk0) == -1 || !actor->unk64_19) {
-                if (func_800D9078(&actor->unk58))
+                if (timer_reachedZero(&actor->unk58))
                     func_80102424(actor, 5);
             } else {
                 actor->unk58 = 0.6f;
@@ -118,7 +118,7 @@ s32 func_8080032C_chgobihailfire(Actor *actor, s32 msg, s32 msg_arg)
             // Player jumped on Gobi's back: spit water into Chuffy's boiler.
             actor->unk64_19 = 1;
             if (func_8008FCC8(actor->unk0) == 1) {
-                if (!func_800DA298(0x171) && func_800DA298(0x4F2)) {
+                if (!flag_getValue(0x171) && flag_getValue(0x4F2)) {
                     if (actor->unk70_10 != 7) {
                         func_80090658(1);
                         _capod_entrypoint_13(actor->unk0, 0, 0x11, 0);
@@ -131,8 +131,8 @@ s32 func_8080032C_chgobihailfire(Actor *actor, s32 msg, s32 msg_arg)
                                                          D_80800818_chgobihailfire);
                         func_80102424(actor, 7);
                         func_80108B04(actor, 0);
-                        func_8010A570(actor);
-                        func_800DA544(0x171);
+                        actor_disableCollision(actor);
+                        flag_setValueTrue(0x171);
                     }
                 } else if (actor->unk70_10 != 8) {
                     func_80102424(actor, 8);
@@ -145,7 +145,7 @@ s32 func_8080032C_chgobihailfire(Actor *actor, s32 msg, s32 msg_arg)
             if (msg_arg == 0x11) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x12C6, 0x44, actor->position, 0x42);
                 func_80090658(0);
-                func_8010A590(actor);
+                actor_enableCollision(actor);
             }
             return 3;
         case 0x3D:
@@ -164,13 +164,13 @@ s32 unk_1;
     s32 cut_active;
     s32 unk_0;
     s32 can_appear;
-    unk_0 = func_800DA298(0x1C6);
+    unk_0 = flag_getValue(0x1C6);
     cut_active = _glcutDll_entrypoint_19(0x47);
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0x127:
-            can_appear = func_800DA298(0x97) && !unk_0 && !func_800DB9B0();
+            can_appear = flag_getValue(0x97) && !unk_0 && !func_800DB9B0();
             if (_glcutDll_entrypoint_20()) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
                 return 0;
             }
             func_80102424(actor, 1);
@@ -186,7 +186,7 @@ s32 unk_1;
                 _capod_entrypoint_13(actor->unk0, 0, 0, shot);
                 return 1;
             }
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return 0;
         case 0x129:
             if (_glcutDll_entrypoint_20())
@@ -202,7 +202,7 @@ s32 unk_1;
                 func_801056EC(actor, 1.0f);
                 func_80104E78(actor);
             } else
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
     }
     return 0;
 }

@@ -7,14 +7,14 @@
 extern int D_80809E44_chdiggerboss[];
 extern s32 D_80128410;
 extern s32 func_801017D0();
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern u8 D_80809EE0_chdiggerboss[];
 extern s16 D_80809EE2_chdiggerboss;
 extern void func_80101808();
 extern void func_800DF830(s32);
 extern void func_800DF410(s32);
 extern int func_800DE498(void *, f32 *, f32 *, f32, f32 *, u8 *);
-extern s32 func_800D674C(s32);
+extern s32 asset_load(s32);
 extern int func_800EB854();
 extern u8 D_80809ED4_chdiggerboss[];
 extern void *func_8010262C(void *, s32);
@@ -27,7 +27,7 @@ typedef struct {
 } DiggerFlags1473;
 extern u8 unk64[];
 extern u8 D_80809F04_chdiggerboss[];
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern u8 D_80809F1C_chdiggerboss[];
 extern u8 D_80809F10_chdiggerboss[];
 extern Actor *func_80106790();
@@ -44,7 +44,7 @@ extern u8 _subaddieaudioloop_entrypoint_3();
 extern f32 _dbskeleton_entrypoint_1(void *);
 extern void *func_800B27E0(void *);
 extern s32 D_80809FE0_chdiggerboss[];
-extern s32 func_800D91EC(f32 *, f32);
+extern s32 timer_reachedValueInc(f32 *, f32);
 extern void _subaddieaudioquick_entrypoint_2();
 extern u8 D_80809F3C_chdiggerboss[];
 extern u8 D_80809F40_chdiggerboss[];
@@ -53,15 +53,15 @@ extern u8 D_80809F5C_chdiggerboss[];
 extern u8 D_80809F74_chdiggerboss[];
 extern u8 D_80809F88_chdiggerboss[];
 extern int _subaddieskeleton_entrypoint_2(Unk80132ED0 *, s32, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern s32 func_8010D490(f32 *, f32 *, f32, f32, s32);
 extern f32 func_800EFB8C(f32 *, f32 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_800F1DF4(f32 *, f32 *);
 extern void func_800F48BC(s32, f32 *);
-extern f32 func_800D8FF8(void);
-extern f32 func_800136E4(f32);
+extern f32 time_getDelta(void);
+extern f32 ml_normalizeAngle_f(f32);
 extern u8 D_8080A038_chdiggerboss[];
 extern void func_800E8870(u8, f32);
 extern u8 D_8080A040_chdiggerboss[];
@@ -87,14 +87,14 @@ typedef struct {
     u8 pad[0x34];
     Elem e[1];
 } Data;
-extern void func_8010A570(s32);
+extern void actor_disableCollision(s32);
 typedef struct {
     u8 pad_0[0x25];
     u8 enabled;
     u8 pad_1[6];
     f32 timer;
 } DiggerWaitState;
-extern s32 func_800D90A4(f32 *);
+extern s32 timer_reachedZero_dupe(f32 *);
 typedef struct DiggerEffectRecord {
     s32 local_0;
     s16 local_1;
@@ -132,9 +132,9 @@ typedef struct {
     u8 local_3;
 } DiggerSpin1590;
 struct DiggerAttackMotion;
-extern int func_800F54E4(void);
+extern int character_getActiveIndex(void);
 extern int func_800F6D24(s32);
-extern u8 func_800D9078(f32 *);
+extern u8 timer_reachedZero(f32 *);
 extern int D_8080A084_chdiggerboss[];
 extern int D_8080A0A8_chdiggerboss[];
 extern int D_8080A090_chdiggerboss[];
@@ -171,7 +171,7 @@ extern u8 D_8080A120_chdiggerboss[20];
 extern void _chbaddiesetup_entrypoint_10();
 extern s32 func_800F1E6C(f32 *, void *, f32 *);
 extern f32 func_800F2094(f32, f32);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void _chbounce_entrypoint_3(f32);
 extern int _chbaddiesetup_entrypoint_5(void *, s32, s32, s32, s32, s32);
 typedef struct {
@@ -191,7 +191,7 @@ typedef struct {
 } DiggerCameraState61;
 extern u8 D_8080A16C_chdiggerboss[];
 extern s32 func_800BBCB8(f32 *, f32 *, f32, s32, void *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 position_x;
 extern u8 unkD0[];
 extern u8 unkCC[];
@@ -213,7 +213,7 @@ extern f32 D_8080A1AC_chdiggerboss[];
 extern f32 D_8080A1BC_chdiggerboss[];
 extern f32 D_8080A1CC_chdiggerboss[];
 extern void func_800EEC30(f32 *, f32, f32, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 typedef struct {
     u8 pad_0[0xC0];
     f32 local_0[2];
@@ -276,13 +276,13 @@ extern void _subaddieaudioquick_entrypoint_3(Actor *, u8 *, u8 *, f32);
 extern void _gcdialogcamera_entrypoint_3(f32 *, f32);
 extern void _gcdialogcamera_entrypoint_4(f32 *);
 extern void _gcdialogcamera_entrypoint_5(f32 *);
-extern void func_800F5A00(void *, f32 *);
+extern void character_getCoords(void *, f32 *);
 extern void func_800F8418(void *, f32 *);
 extern s32 func_800E8B74(s32);
 extern void func_800E8D5C();
 extern void func_800E8DB0();
 extern void func_800E8D28(u8, f32);
-extern int func_800DC298(f32);
+extern int rand_percentChance(f32);
 extern void func_800EF934(f32 *, f32 *, f32);
 extern void func_800BA994();
 extern s32 func_80101E14(Actor *, f32);
@@ -345,8 +345,8 @@ typedef struct {
 } DB28h;
 extern u8 D_8080A068_chdiggerboss[];
 extern s32 D_8080A0B4_chdiggerboss[];
-extern void func_800EFD24(f32 *);
-extern f32 func_800EEAA4(f32 *, f32 *);
+extern void ml_vec3f_clear(f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
 extern f32 func_800EFC7C(f32 *, void *);
 extern void func_8010B990(void *, s32);
 extern void func_800D2498(s32, s32, s32);
@@ -354,9 +354,9 @@ extern void func_80109FE8(void *, s32);
 extern s32 func_80101DDC(void *);
 extern void func_80108B04(void *, s32);
 extern s32 _subaddieskeleton_entrypoint_0(void *, s32, void *);
-extern void func_8010108C(void *, s32, s32);
+extern void event_sendToActor(void *, s32, s32);
 extern s32 _subaddiefind_entrypoint_2(s32, s32);
-extern s32 _plsu_entrypoint_1(s32);
+extern s32 _character_findCharOfTransform(s32);
 extern void func_800F7B9C(s32, s32);
 typedef struct {
     u32 pad_0;
@@ -383,8 +383,8 @@ typedef struct {
 } DiggerProjectileState;
 extern u8 D_8080A140_chdiggerboss[];
 extern void func_8010D09C(s32, f32 *, f32);
-extern f32 func_800EEFD4(f32 *);
-extern void func_800EF368(f32 *, f32);
+extern f32 ml_vec3f_magnitude_sq(f32 *);
+extern void ml_vec3f_set_length(f32 *, f32);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 typedef struct {
     u8 pad0[0x98];
@@ -395,7 +395,7 @@ typedef struct {
     u8 unkA3;
 } DiggerBossData;
 
-extern s32 func_800F64A4(s32, s32);
+extern s32 character_includedInTransformMask(s32, s32);
 extern s32 func_8010CFBC(f32 *, s32, s32);
 extern void func_800FE850(void);
 extern void _gcgoto_entrypoint_1(s32, s32);
@@ -407,7 +407,7 @@ extern void func_800C4104(s32, f32, s32, f32 *, f32, f32);
 extern u8 D_8080A154_chdiggerboss[];
 extern f32 func_80101F24(Actor *);
 extern void func_8010105C(f32);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 int func_80802158_chdiggerboss();
 s32 func_80802170_chdiggerboss();
 int func_80802228_chdiggerboss();
@@ -618,7 +618,7 @@ void func_80800000_chdiggerboss(s32 actor)
             _subaddieaudioquick_entrypoint_3(actor, actor + 4, &D_80809E10_chdiggerboss,
                                              0.850000024f);
             if (func_80101E14(actor, 0.5f) != 0) {
-                *(s8 *) ((u8 *) func_80100094(func_80802228_chdiggerboss(actor), 0) + 7) = 1;
+                *(s8 *) ((u8 *) actor_getAdditionalMem(func_80802228_chdiggerboss(actor), 0) + 7) = 1;
             }
             break;
     }
@@ -646,7 +646,7 @@ void func_80800200_chdiggerboss(actor) Actor *actor;
     s32 unk_0;
     u8 *pos;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (func_801022E4(actor)) {
         case 0x42D:
         unk_0 = func_80102320(actor, 0.2f, 0.9f);
@@ -690,7 +690,7 @@ void func_8080041C_chdiggerboss(s32 actor, s32 anim_id)
     s32 state;
     u8 *data;
 
-    data = func_80100094(func_808026F8_chdiggerboss(), 0);
+    data = actor_getAdditionalMem(func_808026F8_chdiggerboss(), 0);
     func_80102424(actor, anim_id);
     state = func_801022E4(actor);
     switch (state) {
@@ -727,7 +727,7 @@ s32 unk_1;
     unk_0 = func_800EB854();
     if (unk_0 != 0) {
         if (unk_0 == 3) {
-            _gcnewoption_entrypoint_1((u8 *) func_80100094(actor, 0) + 0x10C, unk_1);
+            _gcnewoption_entrypoint_1((u8 *) actor_getAdditionalMem(actor, 0) + 0x10C, unk_1);
         }
     } else {
         func_80101808(actor, &func_801017D0);
@@ -739,7 +739,7 @@ void func_80800568_chdiggerboss(Actor *actor, s32 unused)
     u8 *data;
     s32 i;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     func_801015D0(actor);
     for (i = 0; i < 1; i++) {
         func_800DF744(((s16 *) D_80809EE0_chdiggerboss)[i], data[i + 0xFC]);
@@ -754,7 +754,7 @@ void func_808005DC_chdiggerboss(s32 actor, s32 unk_0)
 void func_80800618_chdiggerboss(s32 actor, s32 index, s32 value)
 {
     s32 data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     *(s8 *) ((s8 *) (data + index) + 0xfc) = (s8) value;
 }
 
@@ -768,7 +768,7 @@ void func_80800650_chdiggerboss(u8 *actor, s32 unk_1)
             func_800DF830(0);
             func_800DF410(0xC0);
             func_800DE498(unk_1, (s32 *) (actor + 4), (s32 *) (actor + 0x44),
-                          *(f32 *) (actor + 0x38), 0, func_800D674C(0x959));
+                          *(f32 *) (actor + 0x38), 0, asset_load(0x959));
             return;
         case 0:
             func_80101808(actor, &func_801017D0);
@@ -785,7 +785,7 @@ void func_808006F8_chdiggerboss(u8 **actor, s32 unk_1)
     s32 unk_0;
     u8 *data;
     u8 *flag_ptr;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     func_801015D0(actor);
     if (func_801022E4(actor) == 0)
     {
@@ -811,7 +811,7 @@ void func_808007E0_chdiggerboss(Actor *actor, void *unk_0)
     u8 *data;
     void *unk_1;
 
-    data = (u8 *) func_80100094(actor, 0);
+    data = (u8 *) actor_getAdditionalMem(actor, 0);
     unk_1 = func_8010262C(actor->unk0, 12);
     func_808042FC_chdiggerboss(actor, unk_1, unk_0);
     func_80804A7C_chdiggerboss(actor, unk_1, unk_0);
@@ -827,7 +827,7 @@ s32 index;
 s32 value;
 {
     s32 data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     *(s8 *) ((s8 *) (data + index) + 0xe4) = (s8) value;
 }
 
@@ -838,20 +838,20 @@ void func_808008F8_chdiggerboss(actor) Actor *actor;
     s32 flag;
     u8 *data;
 
-    i = func_800EA05C();
+    i = map_getCurrent();
 
-    if (func_800DA298('C') != 0) {
-        func_800FFAB0(actor);
+    if (flag_getValue('C') != 0) {
+        actor_mark_delete(actor);
         return;
     }
     if ((i == 0x15D) && (func_800EA090() != 6)) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
     i = 0;
     do {
         flag = func_80802158_chdiggerboss(actor, i);
-        if ((flag != 0) && (func_800DA298(flag) != 0)) {
+        if ((flag != 0) && (flag_getValue(flag) != 0)) {
             func_80802170_chdiggerboss(actor, i);
         }
         i += 1;
@@ -866,8 +866,8 @@ void func_808008F8_chdiggerboss(actor) Actor *actor;
     func_80803BE8_chdiggerboss(actor, 1, 1);
     func_80802CDC_chdiggerboss(actor);
     func_80802BE0_chdiggerboss(actor, 1.0f);
-    func_800DA524(0xA4F);
-    func_800DA524(0xA50);
+    flag_setValueFalse(0xA4F);
+    flag_setValueFalse(0xA50);
 }
 
 
@@ -887,7 +887,7 @@ void func_80800A4C_chdiggerboss(actor) Actor *actor;
     void *hag1_g;
     void *unk_0;
 
-    data = (char *)func_80100094(actor, 0);
+    data = (char *)actor_getAdditionalMem(actor, 0);
 
     func_80800000_chdiggerboss(actor);
     func_80806300_chdiggerboss(actor);
@@ -1184,7 +1184,7 @@ void func_80800A4C_chdiggerboss(actor) Actor *actor;
 
         case 46:
             if (func_80101DDC(actor)) {
-                func_800F82D4(func_800F54E4(), 0);
+                func_800F82D4(character_getActiveIndex(), 0);
 
                 func_80803660_chdiggerboss(actor, 0x1733, 0x10E);
                 func_80803BE8_chdiggerboss(actor, 0x30, 8);
@@ -1244,7 +1244,7 @@ void func_80800A4C_chdiggerboss(actor) Actor *actor;
 
         case 56:
             if (func_80101DDC(actor)) {
-                func_800F82D4(func_800F54E4(), 0);
+                func_800F82D4(character_getActiveIndex(), 0);
 
                 if (!func_80802170_chdiggerboss(actor, 0xC)) {
                     func_8080290C_chdiggerboss(actor, 0x3C, 0x20);
@@ -1362,7 +1362,7 @@ void func_80800A4C_chdiggerboss(actor) Actor *actor;
             break;
 
         case 68:
-            if (func_800D9078(data + 0xF8)) {
+            if (timer_reachedZero(data + 0xF8)) {
                 unk_0 = (void *)func_80802248_chdiggerboss(actor);
 
                 func_800F7B9C(unk_0, 0x63);
@@ -1375,7 +1375,7 @@ void func_80800A4C_chdiggerboss(actor) Actor *actor;
             break;
 
         case 69:
-            if (func_800D9078(data + 0xF8)) {
+            if (timer_reachedZero(data + 0xF8)) {
                 if (func_800D395C()) {
                     func_800FDC28(0);
                     _gcfrontend_entrypoint_10();
@@ -1399,7 +1399,7 @@ void func_80800A4C_chdiggerboss(actor) Actor *actor;
             break;
     }
 if (((DiggerExpressionFlags *) actor)->field_3) {
-    _suexpression_entrypoint_10(func_80100094(actor, 1), *(s32 *) actor, 0);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), *(s32 *) actor, 0);
 }
 
 }
@@ -1463,7 +1463,7 @@ s32 func_80801A04_chdiggerboss(u8 *actor, s32 msg, u32 arg)
         func_808005DC_chdiggerboss(actor, *(u32 *)&arg);
         return 1;
     case 0x40:
-        if (((u8 *)func_80100094(actor, 0))[3] != 0) {
+        if (((u8 *)actor_getAdditionalMem(actor, 0))[3] != 0) {
             func_808086E8_chdiggerboss(actor, *(u32 *)&arg);
         } else {
             func_80806DC4_chdiggerboss(actor, *(u32 *)&arg);
@@ -1524,7 +1524,7 @@ s32 func_80801A04_chdiggerboss(u8 *actor, s32 msg, u32 arg)
         func_80809310_chdiggerboss(actor);
         return 1;
     case 0x8D:
-        func_800EE7F8(vec, actor + 4);
+        ml_vec3f_copy(vec, actor + 4);
         vec[1] += 250.0f;
         func_80101010(vec);
         return 1;
@@ -1548,31 +1548,31 @@ void func_80801DE0_chdiggerboss(u8 *actor)
     s32 map_id;
     u8 *hag_actor;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     func_80109FE8(actor, 0);
     func_80807B18_chdiggerboss(actor);
     func_80806648_chdiggerboss(actor);
     func_808059A4_chdiggerboss(actor);
 
 if (*(s16 *) ((s8 *) data + 0xA0) == 0) {
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     switch (map_id) {
         case 0x15D:
-            if (func_800DA298(0x44) == 0) {
+            if (flag_getValue(0x44) == 0) {
                 func_8080290C_chdiggerboss(actor, 0x1C, 0x20);
                 func_80803660_chdiggerboss(actor, 0x171C, 0x144);
-                func_800F82D4(func_800F54E4(), 1);
-                func_800F8444(func_800F54E4(), actor + 0x44);
-                func_80101180(0x4F1, 7, 0);
+                func_800F82D4(character_getActiveIndex(), 1);
+                func_800F8444(character_getActiveIndex(), actor + 0x44);
+                event_sendToActorsOfType(0x4F1, 7, 0);
                 return;
             }
-            func_800FFAB0(actor);
-            func_800FFAB0(func_80802228_chdiggerboss(actor));
+            actor_mark_delete(actor);
+            actor_mark_delete(func_80802228_chdiggerboss(actor));
             return;
         case 0x19A:
-            if (func_800DA298(0x44) == 0) {
-                func_800F82D4(func_800F54E4(), 1);
-                func_800F8444(func_800F54E4(), actor + 0x44);
+            if (flag_getValue(0x44) == 0) {
+                func_800F82D4(character_getActiveIndex(), 1);
+                func_800F8444(character_getActiveIndex(), actor + 0x44);
                 func_8080290C_chdiggerboss(actor, 0xD, 0x2020);
                 _chintrotext_entrypoint_1(0x18B9, 0xF, 1, 0);
                 func_800FDC28(1);
@@ -1588,7 +1588,7 @@ if (*(s16 *) ((s8 *) data + 0xA0) == 0) {
 
 hag_actor = func_80802228_chdiggerboss(actor);
 hag = hag_actor;
-hag_data = func_80100094(hag_actor, 0);
+hag_data = actor_getAdditionalMem(hag_actor, 0);
 state = (*(s16 *) ((s8 *) (data) + (0)));
 
         switch (state) {                          
@@ -1601,8 +1601,8 @@ state = (*(s16 *) ((s8 *) (data) + (0)));
                 func_80803BE8_chdiggerboss(actor, 0x2E, 2);
                 func_80802878_chdiggerboss(actor, 3, 1);
                 func_808041E4_chdiggerboss(hag, 2);
-                func_800F82D4(func_800F54E4(), 2);
-                func_800F7C58(func_800F54E4(), 0x8A, 1);
+                func_800F82D4(character_getActiveIndex(), 2);
+                func_800F7C58(character_getActiveIndex(), 0x8A, 1);
             } else {
                 func_808041E4_chdiggerboss(hag, 3);
             }
@@ -1616,8 +1616,8 @@ state = (*(s16 *) ((s8 *) (data) + (0)));
                 *(s8 *)((s8 *)data + 2) = 0x28;
                 func_80803BE8_chdiggerboss(actor, 0x38, 2);
                 func_80802878_chdiggerboss(actor, 3, 1);
-                func_800F82D4(func_800F54E4(), 2);
-                func_800F7C58(func_800F54E4(), 0x8A, 1);
+                func_800F82D4(character_getActiveIndex(), 2);
+                func_800F7C58(character_getActiveIndex(), 0x8A, 1);
             } else {
                 func_808041E4_chdiggerboss(hag, 3);
             }
@@ -1643,12 +1643,12 @@ s32 index;
     DiggerFlags1473 *data;
     s32 game_flag;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (!data->local_0[index]) {
         game_flag = func_80802158_chdiggerboss((s32) actor, index);
 
 if (game_flag) {
-    func_800DA544(game_flag);
+    flag_setValueTrue(game_flag);
 }
 
 data->local_0[index] = 1;
@@ -1660,7 +1660,7 @@ return 1;
 int func_808021E8_chdiggerboss(s32 actor, s32 index)
 {
     u8 *flags;
-    flags = (u8 *) func_80100094(actor, 0) + index;
+    flags = (u8 *) actor_getAdditionalMem(actor, 0) + index;
     if (!flags[0xFD]) {
         return 0;
     }
@@ -1680,7 +1680,7 @@ s32 func_80802248_chdiggerboss(s32 actor)
     found = func_8010D290(0x10000);
     player = found;
     if (player == (-1)) {
-        player = func_800F54E4();
+        player = character_getActiveIndex();
     }
     // Matching: empty block steers IDO's code generation.
     {
@@ -1696,8 +1696,8 @@ int func_80802288_chdiggerboss(Actor *actor)
 void func_80802298_chdiggerboss(actor, out_pos) Actor *actor;
 f32 *out_pos;
 {
-    func_800EE7F8(out_pos, actor->position);
-    func_800EF1B8(out_pos, actor->rotation[1], actor->scale * 600.0f);
+    ml_vec3f_copy(out_pos, actor->position);
+    ml_translateAngleDist(out_pos, actor->rotation[1], actor->scale * 600.0f);
     out_pos[1] += actor->scale * 2500.0f;
 }
 
@@ -1730,7 +1730,7 @@ void func_808023D8_chdiggerboss(Actor *actor)
     Actor *other;
     s32 i;
     f32 *pos;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     func_80800200_chdiggerboss(actor);
     func_80803E84_chdiggerboss(actor);
     func_808047A8_chdiggerboss(actor);
@@ -1749,12 +1749,12 @@ void func_808023D8_chdiggerboss(Actor *actor)
     }
     if (*(s32 *) ((u8 *) actor + 0x3C)) {
         other = (Actor *) func_808026F8_chdiggerboss(actor);
-        func_800EE7F8(other->position, pos);
+        ml_vec3f_copy(other->position, pos);
         other->rotation[1] = actor->rotation[1];
     }
     if (*(Unk80132ED0 **) data) {
         other = func_80106790(*(Unk80132ED0 **) data);
-        func_800EE7F8(other->position, pos);
+        ml_vec3f_copy(other->position, pos);
         other->position[1] += 300.0f;
     }
 }
@@ -1763,7 +1763,7 @@ void func_80802550_chdiggerboss(s32 actor)
 {
     s32 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     func_808040D8_chdiggerboss(actor);
     func_808049A8_chdiggerboss(actor);
     func_808053BC_chdiggerboss(actor);
@@ -1800,7 +1800,7 @@ case 0x3D:
             func_808089BC_chdiggerboss(actor, msg_arg);
             return 1;
         case 7:
-            data = func_80100094(actor, 0);
+            data = actor_getAdditionalMem(actor, 0);
             *data = *func_801084B0(0x4FF, &actor);
     }
 
@@ -1824,7 +1824,7 @@ s32 func_808026F8_chdiggerboss(actor) Actor *actor;
 s32 func_80802718_chdiggerboss(s32 actor, s32 unk_1, s32 unk_2)
 {
     if (_gcdialogcamera_entrypoint_0(unk_1, unk_2) != 0) {
-        if (*(s16 *) ((s8 *) func_80100094(actor, 0) + 8) != 2) {
+        if (*(s16 *) ((s8 *) actor_getAdditionalMem(actor, 0) + 8) != 2) {
             func_80802878_chdiggerboss(actor, 2, 1);
         }
 
@@ -1836,7 +1836,7 @@ return 1;
 void func_80802778_chdiggerboss(Actor *actor, s32 unk_1)
 {
     s16 *data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     _capod_entrypoint_2(actor->unk0, 0x22, unk_1 | 0x80000);
     if (data[5] == 0) {
         func_800F7F98(func_80802248_chdiggerboss(actor), 1);
@@ -1850,7 +1850,7 @@ Actor *actor;
     s16 *data;
     s32 player;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     player = func_80802248_chdiggerboss(actor);
     if (data[5]) {
         func_800F7F98(player, 0);
@@ -1871,7 +1871,7 @@ s32 unk_2;
 {
     s16 *data;
     s16 state;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     state = (*(s16 *) ((char *) (data) + 8));
     switch (state) {
         case 0:
@@ -1901,7 +1901,7 @@ s32 unk_2;
 s32 unk_3;
 {
     s32 *data;
-    data = (s32 *) func_80100094(actor, 0);
+    data = (s32 *) actor_getAdditionalMem(actor, 0);
     switch (*(s16 *) ((char *) data + 0x8)) {
         case 0:
             func_80802778_chdiggerboss(actor, unk_3);
@@ -1922,11 +1922,11 @@ void func_808029C8_chdiggerboss(actor) Actor *actor;
     f32 size;
     DiggerCameraData *data;
 
-    data = func_80100094(actor, 0);
-    func_800EE7F8(rot, actor->rotation);
+    data = actor_getAdditionalMem(actor, 0);
+    ml_vec3f_copy(rot, actor->rotation);
     rot[1] += data->local_1;
-    func_800EE7F8(pos, actor->position);
-    func_800EF1B8(pos, actor->rotation[1], actor->scale * 400.0f);
+    ml_vec3f_copy(pos, actor->position);
+    ml_translateAngleDist(pos, actor->rotation[1], actor->scale * 400.0f);
     size = actor->scale * data->local_0;
     unk_0[0] = actor->scale * 2700.0f;
     unk_0[1] = 800.0f * size;
@@ -1944,17 +1944,17 @@ s32 func_80802AB8_chdiggerboss(Actor *actor, s32 state)
             func_8080290C_chdiggerboss(actor, 0x1F, 0x20);
             return 4;
         case 0x1F:
-            func_800F82D4(func_800F54E4(), 0);
+            func_800F82D4(character_getActiveIndex(), 0);
             _gcgoto_entrypoint_2(0x19A, 1, 0);
             func_800A7AD4(1, 0x15);
             break;
         case 0xD:
-            func_800F82D4(func_800F54E4(), 0);
+            func_800F82D4(character_getActiveIndex(), 0);
             func_80803660_chdiggerboss(actor, 0x171D, 0x14C);
             func_8080290C_chdiggerboss(actor, 0x18, 0x20);
             return 4;
         case 0x18:
-            func_800DA544(0x44);
+            flag_setValueTrue(0x44);
             _gcfrontend_entrypoint_9(0x2C);
             func_80802878_chdiggerboss(actor, 3, 1);
             func_80803BE8_chdiggerboss(actor, 2, 2);
@@ -1968,7 +1968,7 @@ s32 func_80802AB8_chdiggerboss(Actor *actor, s32 state)
 
 void func_80802BE0_chdiggerboss(s32 actor, f32 value)
 {
-    ((f32 *) func_80100094(actor, 0))[3] = value;
+    ((f32 *) actor_getAdditionalMem(actor, 0))[3] = value;
 }
 
 void func_80802C0C_chdiggerboss(s32 actor)
@@ -1985,7 +1985,7 @@ void func_80802C40_chdiggerboss(actor) Actor *actor;
 
     pos = pos_buf;
     player = func_80802248_chdiggerboss(actor);
-    func_800EE7F8(pos, actor->position);
+    ml_vec3f_copy(pos, actor->position);
     pos[1] += 500.0f;
     _plcamera_entrypoint_9(player, pos, 0.0f);
     func_80116088(func_80110014(func_800F5EF8(player)), pos);
@@ -1998,7 +1998,7 @@ void func_80802CB4_chdiggerboss(s32 actor)
 
 void func_80802CDC_chdiggerboss(actor) s32 actor;
 {
-    s8 *data = func_80100094(actor, 0);
+    s8 *data = actor_getAdditionalMem(actor, 0);
     data[0x42] = 0;
 }
 
@@ -2009,8 +2009,8 @@ Actor *actor;
     u8 *data;
     u8 *menu;
 
-    data = func_80100094(actor, 0);
-    menu = (u8 *) func_80100094(actor, 0) + 0x10C;
+    data = actor_getAdditionalMem(actor, 0);
+    menu = (u8 *) actor_getAdditionalMem(actor, 0) + 0x10C;
     switch (data[0x40]) {
         case 0:
             break;
@@ -2023,7 +2023,7 @@ Actor *actor;
         case 3:
             _gcnewoption_entrypoint_0(menu);
 
-if (func_800D9078((f32 *) (data + 0x4C))) {
+if (timer_reachedZero((f32 *) (data + 0x4C))) {
     _gcnewoption_entrypoint_37(menu, 1);
 }
 
@@ -2053,7 +2053,7 @@ break;
 
 case 5:
     if (func_80101DDC(actor)) {
-        func_800F82D4(func_800F54E4(), 0);
+        func_800F82D4(character_getActiveIndex(), 0);
         func_80800618_chdiggerboss(actor, 0, 0);
         func_80800180_chdiggerboss(actor, 8);
         data[0x40] = 0;
@@ -2086,11 +2086,11 @@ s32 state;
     func_80802878_chdiggerboss((s32) actor, 3, 1);
     func_80800618_chdiggerboss(actor, 0, 1);
     func_808056B8_chdiggerboss(func_80802228_chdiggerboss(actor));
-    player = func_800F54E4();
-    func_800F5A00(player, player_pos);
+    player = character_getActiveIndex();
+    character_getCoords(player, player_pos);
     if (func_800EFB8C(player_pos, actor->position) < 550.0f) {
-        func_800EEB9C(target_pos, func_800F1DF4(actor->position, player_pos), 550.0f);
-        func_800EF04C(target_pos, actor->position);
+        ml_vec3f_getVecFromYaw(target_pos, func_800F1DF4(actor->position, player_pos), 550.0f);
+        ml_vec3f_add(target_pos, actor->position);
         target_pos[1] = player_pos[1];
         func_800F8418(player, target_pos);
     }
@@ -2104,13 +2104,13 @@ s32 group;
     u8 *data;
     u8 *data_tmp;
 
-    data_tmp = func_80100094(actor, 0);
+    data_tmp = actor_getAdditionalMem(actor, 0);
     data = data_tmp;
     (*(s8 *) ((s8 *) (data_tmp) + (0x40))) = 1;
     (*(s8 *) ((s8 *) (data_tmp) + (0x43))) = (s8) group;
     (*(s16 *) ((s8 *) (data) + (0x44))) = func_80803424_chdiggerboss(actor, group);
-    func_800F7F98(func_800F54E4(), 0);
-    func_800F8300(func_800F54E4(), 2, actor + 4);
+    func_800F7F98(character_getActiveIndex(), 0);
+    func_800F8300(character_getActiveIndex(), 2, actor + 4);
     func_80803BE8_chdiggerboss(actor, state, 4);
 }
 
@@ -2125,7 +2125,7 @@ u32 event;
     s32 is_correct;
     u8 *data_tmp;
 
-    data_tmp = func_80100094(actor, 0);
+    data_tmp = actor_getAdditionalMem(actor, 0);
     data = data_tmp;
     switch (event) {
         case 0:
@@ -2183,8 +2183,8 @@ void func_80803224_chdiggerboss(Actor *actor)
 {
     u8 *data;
     u8 *menu;
-    data = (u8 *) func_80100094(actor, 0);
-    menu = (u8 *) func_80100094(actor, 0) + 0x10C;
+    data = (u8 *) actor_getAdditionalMem(actor, 0);
+    menu = (u8 *) actor_getAdditionalMem(actor, 0) + 0x10C;
     bzero(menu, _gcnewoption_entrypoint_2());
     _gcnewoption_entrypoint_5(menu, _gcnewoption_entrypoint_35, 0, *(u16 *) (data + 0x44),
                               actor->unk0);
@@ -2218,7 +2218,7 @@ void func_80803338_chdiggerboss(menu) s32 menu;
 int func_808033A0_chdiggerboss(s32 actor, s32 group, s32 *out_count)
 {
     s32 data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (group) {
         case 0:
             *out_count = 0x14;
@@ -2247,7 +2247,7 @@ s32 group;
     void *bits;
 
     bits = func_808033A0_chdiggerboss(actor, group, &count);
-    index = func_800DC128(0, count);
+    index = rand_iBounded(0, count);
     for (i = 0; i < count; i++) {
         if (!func_80803524_chdiggerboss(bits, index)) {
             func_80803558_chdiggerboss(bits, index, 1);
@@ -2262,7 +2262,7 @@ if (index == count) {
 
 }
 bzero(bits, (count + 7) >> 3);
-index = func_800DC128(0, count);
+index = rand_iBounded(0, count);
 func_80803558_chdiggerboss(bits, index, 1);
 return D_80809F28_chdiggerboss[group][0] + index;
 }
@@ -2307,8 +2307,8 @@ void chdiggerboss_entrypoint_2(s32 unused, s32 handle)
 
     actor_tmp = func_80106790(handle);
     actor = actor_tmp;
-    data = func_80100094(actor_tmp, 0);
-    menu = (u8 *) func_80100094(actor, 0) + 0x10C;
+    data = actor_getAdditionalMem(actor_tmp, 0);
+    menu = (u8 *) actor_getAdditionalMem(actor, 0) + 0x10C;
     if ((*(u8 *) ((s8 *) (data) + (0x40))) == 2) {
         _gcnewoption_entrypoint_37(menu, 1);
     }
@@ -2341,7 +2341,7 @@ s32 unk_2;
     u8 *data;
     u8 *data_tmp;
 
-    data_tmp = func_80100094(actor, 0);
+    data_tmp = actor_getAdditionalMem(actor, 0);
     data = data_tmp;
     switch (dialog_id) {
         case 0x171D:
@@ -2528,7 +2528,7 @@ s32 param_2;
     u8 *data;
     s32 i;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     *(s16 *) data = state;
     if (param_2 != -1) {
         func_80800180_chdiggerboss(actor, param_2);
@@ -2574,7 +2574,7 @@ s32 state;
 s32 param_2;
 {
     Actor *data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     (*(u8 *) ((char *) (data) + 0x4)) = state;
     if (param_2 != -1) {
         func_8080041C_chdiggerboss(actor, param_2);
@@ -2588,12 +2588,12 @@ void func_80803E10_chdiggerboss(actor) s32 actor;
     u8 *data_copy;
     u8 **data_ptr;
     u8 *base;
-    base = func_80100094(actor, 0);
+    base = actor_getAdditionalMem(actor, 0);
     data = base;
     *((s8 *) (((s8 *) base) + 0xB)) = 0;
     *((s8 *) (((s8 *) base) + 0xC)) = 0;
     *((s8 *) (((s8 *) base) + 0xD)) = 0;
-    *((f32 *) (((s8 *) data) + 0x14)) = func_800DC178(0.85f, 2.5f);
+    *((f32 *) (((s8 *) data) + 0x14)) = rand_fBounded(0.85f, 2.5f);
     sound = func_800E8B74(0);
     // Matching: extra pointer and copy of the data local.
     data_ptr = &data;
@@ -2609,7 +2609,7 @@ void func_80803E84_chdiggerboss(Actor *actor)
     f32 pitch;
     s32 volume;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (data[8]) {
         case 0:
             break;
@@ -2617,14 +2617,14 @@ void func_80803E84_chdiggerboss(Actor *actor)
             data[0xD] = _subaddieaudioloop_entrypoint_7(data[0xD], actor->position, 1,
                                                            &D_80809FB0_chdiggerboss,
                                                            *(u32 *) ((u8 *) actor + 0x70) & 1);
-            if (func_800D9078((f32 *) (data + 0x10))) {
+            if (timer_reachedZero((f32 *) (data + 0x10))) {
                 func_808041E4_chdiggerboss(actor, 2);
             }
             break;
         case 2:
-            pitch = func_800F10B4(*(f32 *) ((u8 *) actor + 0x24), 0.0f, 350.0f, 0.85f, 1.1f);
+            pitch = ml_map_f(*(f32 *) ((u8 *) actor + 0x24), 0.0f, 350.0f, 0.85f, 1.1f);
             volume =
-                func_800F10B4(*(f32 *) ((u8 *) actor + 0x24), 0.0f, 350.0f, 25000.0f, 32000.0f);
+                ml_map_f(*(f32 *) ((u8 *) actor + 0x24), 0.0f, 350.0f, 25000.0f, 32000.0f);
             if (data[0xB] == 0) {
                 func_800C4B64(pitch);
                 func_800C4B70(volume);
@@ -2636,10 +2636,10 @@ void func_80803E84_chdiggerboss(Actor *actor)
                 func_800C31DC(data[0xB], pitch);
                 func_800C3058(data[0xB], volume);
             }
-            if (func_80802314_chdiggerboss() < 2 && func_800D90A4((f32 *) (data + 0x14))) {
+            if (func_80802314_chdiggerboss() < 2 && timer_reachedZero_dupe((f32 *) (data + 0x14))) {
                 _subaddieaudioquick_entrypoint_2(actor, (actor->position),
                                                  &D_80809F44_chdiggerboss);
-                *(f32 *) (data + 0x14) = func_800DC178(0.85f, 2.5f);
+                *(f32 *) (data + 0x14) = rand_fBounded(0.85f, 2.5f);
                 data[9] = 4;
 
 }
@@ -2669,7 +2669,7 @@ case 4:
     {
         u8 *data;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         if (data[0xA] != 0) {
             func_800E8C08(data[0xA]);
             data[0xA] = 0;
@@ -2684,9 +2684,9 @@ case 4:
         u8 *data;
         s32 unk_0;
         f32 unk_1;
-        data = func_80100094(actor, 0);
-        unk_0 = func_800F10B4(*(f32 *) &actor->actorData[3], 0.0f, 350.0f, 15.0f, 25.0f);
-        unk_1 = func_800F10B4(*(f32 *) &actor->actorData[3], 0.0f, 350.0f, 0.35f, 0.2f);
+        data = actor_getAdditionalMem(actor, 0);
+        unk_0 = ml_map_f(*(f32 *) &actor->actorData[3], 0.0f, 350.0f, 15.0f, 25.0f);
+        unk_1 = ml_map_f(*(f32 *) &actor->actorData[3], 0.0f, 350.0f, 0.35f, 0.2f);
         func_800E8DB0(data[0xA], unk_0);
         func_800E8D28(data[0xA], unk_1);
     }
@@ -2696,7 +2696,7 @@ case 4:
     {
         u8 *data;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         data[8] = state;
         switch (state) {
             case 0:
@@ -2725,7 +2725,7 @@ case 4:
 
     u8 func_808042D8_chdiggerboss(s32 actor)
     {
-        return *(u8 *) ((char *) func_80100094(actor, 0) + 8);
+        return *(u8 *) ((char *) actor_getAdditionalMem(actor, 0) + 8);
     }
 
     void func_808042FC_chdiggerboss(actor, param_1, param_2) Actor *actor;
@@ -2736,7 +2736,7 @@ case 4:
         f32 unk_0;
         f32 unk_1;
 
-        data = (u8 *) func_80100094(actor, 0);
+        data = (u8 *) actor_getAdditionalMem(actor, 0);
         if (data[8]) {
             unk_0 = (f32) func_800E8C58(data[10]);
             unk_1 = 1.0f / _dbskeleton_entrypoint_1(func_800B27E0(param_2));
@@ -2764,9 +2764,9 @@ case 4:
         f32 prev_timer;
         s32 finished;
 
-        data = (u8 *) func_80100094(actor, 0);
+        data = (u8 *) actor_getAdditionalMem(actor, 0);
         prev_timer = *(f32 *) (data + 0x10);
-        finished = func_800D91EC((f32 *) (data + 0x10), 4.0f);
+        finished = timer_reachedValueInc((f32 *) (data + 0x10), 4.0f);
         if (func_80804644_chdiggerboss(*(f32 *) (data + 0x10), prev_timer, 0.1f)) {
             _subaddieaudioquick_entrypoint_2(actor, (u8 *) actor + 4, D_80809F44_chdiggerboss);
             func_808043D8_chdiggerboss(actor, 1.0f, D_80809F3C_chdiggerboss);
@@ -2816,15 +2816,15 @@ case 4:
         f32 push_vec[3];
 
         if (_subaddieskeleton_entrypoint_2(actor->unk0, 7, bone_pos)) {
-            func_800EF1B8(bone_pos, actor->rotation[1], 150.0f);
-            func_800EEB9C(ray_end, actor->rotation[1] - 180.0f, 1000.0f);
+            ml_translateAngleDist(bone_pos, actor->rotation[1], 150.0f);
+            ml_vec3f_getVecFromYaw(ray_end, actor->rotation[1] - 180.0f, 1000.0f);
             player = func_8010D490(bone_pos, ray_end, 650.0f, 325.0f, -1);
             if (player != -1) {
-                func_800F5A00(player, player_pos);
+                character_getCoords(player, player_pos);
                 push_dist =
-                    func_800F10B4(func_800EFB8C(bone_pos, player_pos), 0.0f, 650.0f, 1400.0f, 100.0f);
+                    ml_map_f(func_800EFB8C(bone_pos, player_pos), 0.0f, 650.0f, 1400.0f, 100.0f);
                 push_angle = func_800F1DF4(bone_pos, player_pos);
-                func_800EEB9C(push_vec, push_angle, push_dist);
+                ml_vec3f_getVecFromYaw(push_vec, push_angle, push_dist);
                 func_800F48BC(player, push_vec);
             }
         }
@@ -2832,7 +2832,7 @@ case 4:
 
     void func_80804784_chdiggerboss(actor) s32 actor;
     {
-        (*(s8 *) ((s8 *) (func_80100094(actor, 0)) + 0x1A)) = 0;
+        (*(s8 *) ((s8 *) (actor_getAdditionalMem(actor, 0)) + 0x1A)) = 0;
     }
 
     void func_808047A8_chdiggerboss(Actor *actor)
@@ -2842,27 +2842,27 @@ case 4:
         f32 pitch;
         s32 volume;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         switch (*(s16 *) (data + 0x18)) {
             case 0:
                 *(f32 *) (data + 0x20) =
-                    func_800F15F8(*(f32 *) (data + 0x20), 0.0f, func_800D8FF8() * 0.4f);
+                    func_800F15F8(*(f32 *) (data + 0x20), 0.0f, time_getDelta() * 0.4f);
                 func_80804AC8_chdiggerboss(actor, 0);
                 break;
             case 1:
                 *(f32 *) (data + 0x20) =
-                    func_800F15F8(*(f32 *) (data + 0x20), 0.2f, func_800D8FF8() * 0.4f);
+                    func_800F15F8(*(f32 *) (data + 0x20), 0.2f, time_getDelta() * 0.4f);
                 func_80804AC8_chdiggerboss(actor, 1);
                 break;
             case 2:
                 *(f32 *) (data + 0x20) =
-                    func_800F15F8(*(f32 *) (data + 0x20), 1.0f, func_800D8FF8() * 0.4f);
+                    func_800F15F8(*(f32 *) (data + 0x20), 1.0f, time_getDelta() * 0.4f);
                 func_80804AC8_chdiggerboss(actor, 1);
         }
         active = *(f32 *) (data + 0x20) > 0.0f;
         func_808049DC_chdiggerboss(actor);
-        pitch = func_800F10B4(*(f32 *) (data + 0x20), 0.0f, 1.0f, 0.7f, 1.1f);
-        volume = (s32) func_800F10B4(*(f32 *) (data + 0x20), 0.0f, 1.0f, 22000.0f, 32000.0f);
+        pitch = ml_map_f(*(f32 *) (data + 0x20), 0.0f, 1.0f, 0.7f, 1.1f);
+        volume = (s32) ml_map_f(*(f32 *) (data + 0x20), 0.0f, 1.0f, 22000.0f, 32000.0f);
         if (!data[0x1A]) {
             func_800C4B64(pitch);
             func_800C4B70(volume);
@@ -2881,7 +2881,7 @@ case 4:
         u8 *data_copy;
         u8 *data;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         // Matching: redundant copy of the data local.
         data_copy = data;
         *(s8 *) ((char *) data_copy + 0x1A) =
@@ -2893,24 +2893,24 @@ case 4:
         u8 *data;
         f32 spin_speed;
 
-        data = func_80100094(actor, 0);
-        spin_speed = func_800F10B4(*(f32 *) (data + 0x20), 0.0f, 1.0f, 0.0f, 300.0f);
-        *(f32 *) (data + 0x1C) += spin_speed * func_800D8FF8();
-        *(f32 *) (data + 0x1C) = func_800136E4(*(f32 *) (data + 0x1C));
+        data = actor_getAdditionalMem(actor, 0);
+        spin_speed = ml_map_f(*(f32 *) (data + 0x20), 0.0f, 1.0f, 0.0f, 300.0f);
+        *(f32 *) (data + 0x1C) += spin_speed * time_getDelta();
+        *(f32 *) (data + 0x1C) = ml_normalizeAngle_f(*(f32 *) (data + 0x1C));
     }
 
     s32 func_80804A50_chdiggerboss(actor, state)
     s32 actor;
     s32 state;
     {
-        *(s16 *) ((char *) func_80100094(actor, 0) + 0x18) = state;
+        *(s16 *) ((char *) actor_getAdditionalMem(actor, 0) + 0x18) = state;
     }
 
     void func_80804A7C_chdiggerboss(actor, param_1, param_2) s32 actor;
     s32 param_1;
     s32 param_2;
     {
-        u8 *data = func_80100094(actor, 0);
+        u8 *data = actor_getAdditionalMem(actor, 0);
         func_800E0AFC(param_1, 0x2A, 1.0f, 0.0f, 0.0f, *(f32 *) (data + 0x1C));
     }
 
@@ -2931,11 +2931,11 @@ case 4:
                     continue;
                 if (!(func_800F581C(player) & 0x10000000))
                     continue;
-                func_800EE7F8(target, actor->position);
-                func_800EF1B8(target, actor->rotation[1], 1300.0f);
+                ml_vec3f_copy(target, actor->position);
+                ml_translateAngleDist(target, actor->rotation[1], 1300.0f);
                 target[1] += 275.0f;
-                func_800F5A00(player, player_pos);
-                func_800EE7F8(origin, actor->position);
+                character_getCoords(player, player_pos);
+                ml_vec3f_copy(origin, actor->position);
                 origin[1] += 275.0f;
                 func_800F018C(launch, origin, target, player_pos);
                 func_800F7A2C(player, 6, launch);
@@ -2951,7 +2951,7 @@ case 4:
         s32 i;
         s32 light;
         u8 probe;
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         data[0x24] = 0;
         for (i = 0; i < 4; i++) {
             func_80805448_chdiggerboss(actor, i, 0);
@@ -2959,7 +2959,7 @@ case 4:
             *(s32 *) (data + 0x30 + i * 0x1C) = light;
             func_800C8F64(light, 9);
             func_800C8D4C(light, D_8080A038_chdiggerboss);
-            func_800EE7F8(data + 0x3C + i * 0x1C, actor->position);
+            ml_vec3f_copy(data + 0x3C + i * 0x1C, actor->position);
             probe = func_800E8714(1);
             data[0x48 + i * 0x1C] = probe;
             func_800E8830(probe, actor->position);
@@ -2978,9 +2978,9 @@ case 4:
         s32 i;
         s16 *bone_ids = (s16 *) D_8080A058_chdiggerboss;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         active = 0;
-        func_800D9078((f32 *) (data + 0x28));
+        timer_reachedZero((f32 *) (data + 0x28));
         for (i = 0; i != 4; i++) {
             lamp_state = *(s16 *) (data + 0x34 + i * 0x1C);
             switch (lamp_state) {
@@ -2988,17 +2988,17 @@ case 4:
                     break;
                 case 1:
                     active = 1;
-                    func_80805960_chdiggerboss(actor, i, func_800DC128(1, 5));
+                    func_80805960_chdiggerboss(actor, i, rand_iBounded(1, 5));
                     break;
                 case 2:
-                    if (func_800DC298(0.5f)) {
+                    if (rand_percentChance(0.5f)) {
                         variant = 0;
                     } else {
-                        variant = func_800DC128(1, 5);
+                        variant = rand_iBounded(1, 5);
                     }
                     active = 1;
                     func_80805960_chdiggerboss(actor, i, variant);
-                    if (func_800D9078((f32 *) (data + 0x38 + i * 0x1C))) {
+                    if (timer_reachedZero((f32 *) (data + 0x38 + i * 0x1C))) {
                         func_80805448_chdiggerboss(actor, i, 0);
                     }
             }
@@ -3021,13 +3021,13 @@ case 4:
         u8 *data;
         s32 i;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         for (i = 0; i < 4; i++) {
             func_800DF744(D_8080A060_chdiggerboss[i], ((DiggerSlot *) (data + 0x34))[i].unk2);
         }
         func_800DF830(1);
         func_800DE498(param_1, actor->position, (u8 *) actor + 0x44,
-                      *(f32 *) ((u8 *) actor + 0x38), 0, func_800D674C(0x955));
+                      *(f32 *) ((u8 *) actor + 0x38), 0, asset_load(0x955));
         for (i = 0; i < 4; i++) {
             if (((DiggerSlot *) (data + 0x34))[i].unk0 != 0) {
                 func_80804FE4_chdiggerboss(actor, i, param_1);
@@ -3048,7 +3048,7 @@ case 4:
         f32 fade_y;
         s32 unk_0[3];
 
-        base = func_80100094(actor, 0);
+        base = actor_getAdditionalMem(actor, 0);
         probe = ((Data *) base)->e[lamp].x14;
         alpha_add = 0;
         result = func_800E8918(probe & 0xFF, func_800A89F8(), 0, screen_pos);
@@ -3060,16 +3060,16 @@ case 4:
                     if (screen_pos[0] < -30.0f || screen_pos[0] > 334.0f) {
                         fade_x = -1.0f;
                     } else if (screen_pos[0] <= 0.0f && screen_pos[0] >= -30.0f) {
-                        fade_x = func_800F10B4(screen_pos[0], 0.0f, -30.0f, 1.0f, 0.0f);
+                        fade_x = ml_map_f(screen_pos[0], 0.0f, -30.0f, 1.0f, 0.0f);
                     } else if (screen_pos[0] >= 304.0f && screen_pos[0] <= 334.0f) {
-                        fade_x = func_800F10B4(screen_pos[0], 304.0f, 334.0f, 1.0f, 0.0f);
+                        fade_x = ml_map_f(screen_pos[0], 304.0f, 334.0f, 1.0f, 0.0f);
                     }
                     if (screen_pos[1] < -30.0f || screen_pos[1] > 258.0f) {
                         fade_y = -1.0f;
                     } else if (screen_pos[1] <= 0.0f && screen_pos[1] >= -30.0f) {
-                        fade_y = func_800F10B4(screen_pos[1], 0.0f, -30.0f, 1.0f, 0.0f);
+                        fade_y = ml_map_f(screen_pos[1], 0.0f, -30.0f, 1.0f, 0.0f);
                     } else if (screen_pos[1] >= 228.0f && screen_pos[1] <= 258.0f) {
-                        fade_y = func_800F10B4(screen_pos[1], 228.0f, 258.0f, 1.0f, 0.0f);
+                        fade_y = ml_map_f(screen_pos[1], 228.0f, 258.0f, 1.0f, 0.0f);
                     }
                     // Matching: duplicated condition.
                     if (fade_y != -1.0f && fade_y != -1.0f) {
@@ -3094,7 +3094,7 @@ case 4:
             func_800DF744(1, ((Data *) base)->e[lamp].x2);
             func_800DF410(((Data *) base)->e[lamp].x15);
             func_800DE498(param_2, ((Data *) base)->e[lamp].pos, unk_0, *(f32 *) (actor + 0x38),
-                          0, func_800D674C(0x954));
+                          0, asset_load(0x954));
             ((Data *) base)->e[lamp].x16 = 1;
             return;
         }
@@ -3109,7 +3109,7 @@ case 4:
         u8 *data;
         u8 *entry;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         data[0x24] = _subaddieaudioloop_entrypoint_3(data[0x24]);
         for (offset = 0, entry = data; offset != 0x70; offset += 0x1C, entry += 0x1C) {
             light = *(s32 *) (entry + 0x30);
@@ -3133,7 +3133,7 @@ case 4:
         s32 offset;
         s32 lit_count;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         offset = lamp * 0x1C;
         lit_count = 0;
         *(s16 *) (data + offset + 0x34) = state;
@@ -3146,15 +3146,15 @@ case 4:
                 data[offset + 0x49] = 0;
                 break;
             case 1:
-                func_80805960_chdiggerboss(actor, lamp, func_800DC128(1, 5));
+                func_80805960_chdiggerboss(actor, lamp, rand_iBounded(1, 5));
                 ((DB18 *) ((*actor) + 0x18))->f =
                     (~D_8080A068_chdiggerboss[lamp]) & ((DB18 *) ((*actor) + 0x18))->f;
                 break;
             case 2:
-                func_80805960_chdiggerboss(actor, lamp, func_800DC128(1, 5));
+                func_80805960_chdiggerboss(actor, lamp, rand_iBounded(1, 5));
                 ((DB18 *) ((*actor) + 0x18))->f =
                     D_8080A068_chdiggerboss[lamp] | ((DB18 *) ((*actor) + 0x18))->f;
-                *(f32 *) (data + offset + 0x38) = func_800DC178(0.8f, 1.2f);
+                *(f32 *) (data + offset + 0x38) = rand_fBounded(0.8f, 1.2f);
         }
         for (offset = 0; offset != 0x70; offset += 0x1C) {
             if (*(s16 *) (data + offset + 0x34) == 1) {
@@ -3173,8 +3173,8 @@ case 4:
     void func_808056B8_chdiggerboss(actor) s32 actor;
     {
         u8 *data;
-        data = func_80100094(actor, 0);
-        func_8010A570(actor);
+        data = actor_getAdditionalMem(actor, 0);
+        actor_disableCollision(actor);
         *(f32 *) (data + 0x2C) = 1.0f;
     }
 
@@ -3183,24 +3183,24 @@ case 4:
         DiggerWaitState *data;
         s32 active;
         s32 player;
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         active = 0;
         if (data->enabled) {
             player = func_80802248_chdiggerboss(func_808026F8_chdiggerboss(actor));
             if (func_800F6478(player) && !func_800F8004(player)) {
-                if (func_800D90A4(&data->timer))
+                if (timer_reachedZero_dupe(&data->timer))
                     active = 1;
             } else {
                 data->timer = 1.0f;
             }
         }
-        func_8010A5B0(actor, active);
+        actor_setCollision(actor, active);
     }
 
     s16 func_80805798_chdiggerboss(s32 actor, s32 lamp)
     {
         s8 *base;
-        base = (s8 *) ((u8 *) func_80100094(actor, 0) + (lamp * 0x1C));
+        base = (s8 *) ((u8 *) actor_getAdditionalMem(actor, 0) + (lamp * 0x1C));
         return *(s16 *) (base + 0x34);
     }
 
@@ -3211,7 +3211,7 @@ case 4:
         s32 lit;
         s32 light;
 
-        data = (DiggerEffects *) func_80100094(actor, 0);
+        data = (DiggerEffects *) actor_getAdditionalMem(actor, 0);
         for (i = 0; i < 4; i++) {
             lit = data->local_0[i].local_1 == 1 ? 1 : 0;
             light = data->local_0[i].local_0;
@@ -3231,7 +3231,7 @@ case 4:
         u8 *data;
         f32 hit_pos[3];
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         func_800F79DC((u32) *(u16 *) (param_1 + 0x1A) >> 5, 6, actor->unk0);
         if (*(f32 *) (data + 0x28) == 0.0f) {
             if (!_subaddiecustomhits_entrypoint_4(actor, hit_pos, 0)) {
@@ -3246,14 +3246,14 @@ case 4:
     s32 lamp;
     s32 variant;
     {
-        *(s16 *) ((u8 *) func_80100094(actor, 0) + lamp * 0x1C + 0x36) = variant;
+        *(s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + lamp * 0x1C + 0x36) = variant;
     }
 
     void func_808059A4_chdiggerboss(actor) s32 actor;
     {
         u8 *data;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         (*(u8 *) ((u8 *) (data) + 0x24)) = 0;
         (*(u8 *) ((u8 *) (data) + 0x25)) = 0;
     }
@@ -3263,7 +3263,7 @@ case 4:
         u8 *data_copy;
         u8 *data;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         // Matching: redundant copy of the data local.
         data_copy = data;
         data_copy[0x24] = _subaddieaudioloop_entrypoint_3(data[0x24]);
@@ -3273,7 +3273,7 @@ case 4:
     {
         DiggerBossTimerState *data;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         func_808027F4_chdiggerboss(actor);
         func_80803BE8_chdiggerboss(actor, state, 1);
         func_80802C0C_chdiggerboss(actor);
@@ -3288,20 +3288,20 @@ case 4:
         s32 done;
         s32 i;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         other = (Actor *) func_80802228_chdiggerboss(actor);
         done = 0;
         func_80802C40_chdiggerboss(actor);
-        if (func_800F6D24(func_800F54E4()))
+        if (func_800F6D24(character_getActiveIndex()))
             return 0;
         switch (data->local_3) {
             case 1:
-                if (func_800D9078(&data->local_0))
+                if (timer_reachedZero(&data->local_0))
                     data->local_3 = 2;
                 break;
             case 2:
-                done = func_800D9078(&data->local_1);
-                other->rotation[1] += data->local_2 * func_800D8FF8();
+                done = timer_reachedZero(&data->local_1);
+                other->rotation[1] += data->local_2 * time_getDelta();
                 func_808064CC_chdiggerboss(actor, done == 0);
                 func_80805B8C_chdiggerboss(actor, data->local_2);
                 if (done) {
@@ -3330,13 +3330,13 @@ case 4:
         f32 spawn_pos[3];
         s32 unk_0;
         Actor *other;
-        if (func_800DC298(0.2f)) {
+        if (rand_percentChance(0.2f)) {
             other = (Actor *) func_80802228_chdiggerboss(actor);
-            func_800EFA4C(rand_offset, func_800DC178(10.0f, 15.0f), other->rotation[1] + angle_offset,
+            ml_vec3f_assign_value(rand_offset, rand_fBounded(10.0f, 15.0f), other->rotation[1] + angle_offset,
                           0.0f);
-            rand_offset[1] += func_800DC178(-25.0f, 25.0f);
+            rand_offset[1] += rand_fBounded(-25.0f, 25.0f);
             func_800EF934(spawn_pos, param_2, other->rotation[1]);
-            func_800EF04C(spawn_pos, other->position);
+            ml_vec3f_add(spawn_pos, other->position);
             unk_0 = func_800B53A4(1);
             func_800BABB8(unk_0, spawn_pos, NULL, 1.0f, D_8080A0B4_chdiggerboss);
             func_800BA994(unk_0, (s16) rand_offset[0], (s16) rand_offset[1], 250, (s16) rand_offset[0],
@@ -3350,7 +3350,7 @@ case 4:
     {
         DiggerAttackState *data;
         DiggerAttackMotion *other;
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         other = func_80802228_chdiggerboss(actor);
         data->local_0 = 0.0f;
         data->local_1 = 1.5f;
@@ -3371,22 +3371,22 @@ case 4:
         s32 done;
         s32 turning;
 
-        data = (char *) func_80100094(actor, 0);
+        data = (char *) actor_getAdditionalMem(actor, 0);
         linked = (char *) func_80802228_chdiggerboss(actor);
         done = 0;
         turning = 0;
 
         func_80802C40_chdiggerboss(actor);
 
-        if (func_800F6D24(func_800F54E4())) {
+        if (func_800F6D24(character_getActiveIndex())) {
             return 0;
         }
 
-        unk_11 = func_800D90A4(data + 0x14) && func_808042D8_chdiggerboss(linked) == 2;
+        unk_11 = timer_reachedZero_dupe(data + 0x14) && func_808042D8_chdiggerboss(linked) == 2;
 
         switch (*(s16 *) (data + 0x28)) {
             case 1:
-                if (func_800D9078(data + 0x18)) {
+                if (timer_reachedZero(data + 0x18)) {
                     *(s16 *) (data + 0x28) = 2;
                 }
                 break;
@@ -3394,12 +3394,12 @@ case 4:
             case 2: {
                 s32 timer_done;
 
-                timer_done = func_800D9078(data + 0x34);
+                timer_done = timer_reachedZero(data + 0x34);
 
                 if (unk_11) {
                     *(f32 *) (linked + 0x24) =
                         func_800F15F8(*(f32 *) (linked + 0x24), *(f32 *) (data + 0x38),
-                                      func_800D8FF8() * 300.0f);
+                                      time_getDelta() * 300.0f);
 
                     func_808063C8_chdiggerboss(actor, 0, *(f32 *) (data + 0x3C));
 
@@ -3414,7 +3414,7 @@ case 4:
 
             case 3:
                 *(f32 *) (linked + 0x24) =
-                    func_800F15F8(*(f32 *) (linked + 0x24), 0.0f, func_800D8FF8() * 300.0f);
+                    func_800F15F8(*(f32 *) (linked + 0x24), 0.0f, time_getDelta() * 300.0f);
 
                 func_808063C8_chdiggerboss(actor, 0, *(f32 *) (data + 0x3C));
 
@@ -3429,7 +3429,7 @@ case 4:
             case 4: {
                 f32 step;
 
-                step = *(f32 *) (data + 0x20) * func_800D8FF8();
+                step = *(f32 *) (data + 0x20) * time_getDelta();
 
                 *(f32 *) (data + 0x2C) -= mlAbsF(step);
                 *(f32 *) (linked + 0x48) += step;
@@ -3448,12 +3448,12 @@ case 4:
             case 5: {
                 s32 timer_done;
 
-                timer_done = func_800D9078(data + 0x34);
+                timer_done = timer_reachedZero(data + 0x34);
 
                 if (unk_11) {
                     *(f32 *) (linked + 0x24) =
                         func_800F15F8(*(f32 *) (linked + 0x24), *(f32 *) (data + 0x38),
-                                      func_800D8FF8() * 300.0f);
+                                      time_getDelta() * 300.0f);
 
                     func_808063C8_chdiggerboss(actor, 0, *(f32 *) (data + 0x3C));
 
@@ -3468,7 +3468,7 @@ case 4:
 
             case 6:
                 *(f32 *) (linked + 0x24) =
-                    func_800F15F8(*(f32 *) (linked + 0x24), 0.0f, func_800D8FF8() * 300.0f);
+                    func_800F15F8(*(f32 *) (linked + 0x24), 0.0f, time_getDelta() * 300.0f);
 
                 func_808063C8_chdiggerboss(actor, 0, *(f32 *) (data + 0x3C));
 
@@ -3483,7 +3483,7 @@ case 4:
             case 7: {
                 f32 step;
 
-                step = *(f32 *) (data + 0x20) * func_800D8FF8();
+                step = *(f32 *) (data + 0x20) * time_getDelta();
 
                 *(f32 *) (data + 0x2C) -= mlAbsF(step);
                 *(f32 *) (linked + 0x48) += step;
@@ -3517,16 +3517,16 @@ case 4:
             f32 saved_y;
             f32 dot;
 
-            func_800EFD24(ref_pos);
+            ml_vec3f_clear(ref_pos);
             ref_pos[1] = *(f32 *) (linked + 8);
 
-            func_800EEB9C(dir_a, *(f32 *) (linked + 0x48), 1.0f);
+            ml_vec3f_getVecFromYaw(dir_a, *(f32 *) (linked + 0x48), 1.0f);
 
             angle = func_800F1DF4(ref_pos, linked + 4);
 
-            func_800EEB9C(dir_b, angle, 1.0f);
+            ml_vec3f_getVecFromYaw(dir_b, angle, 1.0f);
 
-            dot = func_800EEAA4(dir_a, dir_b);
+            dot = ml_vec3f_dot_product(dir_a, dir_b);
 
             if (dot > 0.0f) {
                 max_dist = 1800.0f - dot * 650.0f;
@@ -3539,7 +3539,7 @@ case 4:
 
                 angle = func_800F1DF4(ref_pos, linked + 4);
 
-                func_800EEB9C(linked + 4, angle, max_dist);
+                ml_vec3f_getVecFromYaw(linked + 4, angle, max_dist);
 
                 *(f32 *) (linked + 8) = saved_y;
             }
@@ -3553,7 +3553,7 @@ case 4:
         void *data;
         void *linked;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         linked = func_80802228_chdiggerboss(actor);
         (*(f32 *) ((char *) data + 0x14)) = 2.0f;
         (*(f32 *) ((char *) linked + 0x24)) = 0.0f;
@@ -3565,11 +3565,11 @@ case 4:
         f32 target_yaw;
         f32 delta_time;
 
-        data = func_80100094(actor, 0);
-        delta_time = func_800D8FF8();
+        data = actor_getAdditionalMem(actor, 0);
+        delta_time = time_getDelta();
         if (data->local_0 == 2)
             return -1;
-        target_yaw = func_800136E4(func_8010CD50(actor, func_80802248_chdiggerboss(actor)) -
+        target_yaw = ml_normalizeAngle_f(func_8010CD50(actor, func_80802248_chdiggerboss(actor)) -
                                 actor->rotation[1]);
         data->local_1 =
             func_800F1FF0(data->local_1, target_yaw, 0.1f, delta_time * 4.0f, delta_time * 100.0f);
@@ -3585,7 +3585,7 @@ case 4:
         Actor *linked;
         s32 reached;
 
-        delta_time = func_800D8FF8();
+        delta_time = time_getDelta();
         linked = (Actor *) func_80802228_chdiggerboss(actor);
         target_yaw = func_8010CD50(actor, func_80802248_chdiggerboss(actor));
         old_yaw = linked->rotation[1];
@@ -3607,7 +3607,7 @@ case 4:
         u8 *data_alias;
         u8 *data;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         data_alias = data;
         (*(s8 *) ((s8 *) (data_alias) + (0x24))) = _subaddieaudioloop_entrypoint_7(
             (*(u8 *) ((s8 *) (data) + (0x24))), actor + 4, active, &D_8080A0EC_chdiggerboss,
@@ -3624,12 +3624,12 @@ case 4:
         void *skeleton;
         f32 offset;
         f32 inv_len;
-        scale = *(f32 *) ((u8 *) func_80100094(actor, 0) + 0x10);
+        scale = *(f32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x10);
         zero = 0.0f;
         func_800E0AFC(bones, 3, 1.0f, zero, scale, zero);
         func_800E0AFC(bones, 0x5B, 1.0f, zero, scale, zero);
         if (actor->unk3C) {
-            linked_data = func_80100094((Actor *) func_80802228_chdiggerboss(actor), 0);
+            linked_data = actor_getAdditionalMem((Actor *) func_80802228_chdiggerboss(actor), 0);
             if (linked_data[8]) {
                 offset = func_800E8C58(linked_data[10]);
                 skeleton = func_800B27E0(model);
@@ -3642,13 +3642,13 @@ case 4:
 
     void func_80806648_chdiggerboss(actor) s32 actor;
     {
-        (*(s8 *) ((s8 *) (func_80100094(actor, 0)) + (0x78))) = 0;
+        (*(s8 *) ((s8 *) (actor_getAdditionalMem(actor, 0)) + (0x78))) = 0;
     }
 
     int func_8080666C_chdiggerboss(actor)
     Actor *actor;
     {
-        s32 data = func_80100094(actor, 0);
+        s32 data = actor_getAdditionalMem(actor, 0);
         *(u8 *) (data + 120) = _subaddieaudioloop_entrypoint_3(*(u8 *) (data + 120));
     }
 
@@ -3662,7 +3662,7 @@ case 4:
         s32 player_id;
         char *data;
 
-        data = (char *) func_80100094(actor, 0);
+        data = (char *) actor_getAdditionalMem(actor, 0);
         proj = (char *) func_80806D84_chdiggerboss(actor);
 
         func_800D2498(0x10A, *(u8 *) (data + 2), 0);
@@ -3676,7 +3676,7 @@ case 4:
             case 3:
                 linked = func_80802228_chdiggerboss(actor);
                 func_808056B8_chdiggerboss(linked);
-                if (func_800D9078(data + 0x60)) {
+                if (timer_reachedZero(data + 0x60)) {
                     func_80109FE8(actor, 1);
                     *(u8 *) (data + 0x5C) = 4;
                 }
@@ -3687,7 +3687,7 @@ case 4:
             case 5:
                 if (proj != 0) {
                     if (_subaddieskeleton_entrypoint_0(actor, 0x1E, proj + 4)) {
-                        func_800EF1B8(proj + 4,
+                        ml_translateAngleDist(proj + 4,
                                       (*((f32 *) (data + 0x10))) +
                                           (*((f32 *) (((char *) actor) + 0x48))),
                                       80.0f);
@@ -3701,7 +3701,7 @@ case 4:
 
 }
 target = func_80802248_chdiggerboss(actor);
-func_8010108C(proj, 0xA, (target << 16) | (u16) unk_4);
+event_sendToActor(proj, 0xA, (target << 16) | (u16) unk_4);
 *(s32 *) (data + 0x64) = 0;
 }
 if (func_80101DDC(actor)) {
@@ -3729,7 +3729,7 @@ case 6:
     if (*(u8 *) (data + 0x69) == *(u8 *) (data + 2)) {
         *(u8 *) (data + 0x5C) = 8;
         *(f32 *) (data + 0x60) = 1.0f;
-    } else if (func_800D9078(data + 0x60)) {
+    } else if (timer_reachedZero(data + 0x60)) {
         *(u8 *) (data + 0x5C) = 4;
     }
     break;
@@ -3755,7 +3755,7 @@ case 8:
     if (_subaddiefind_entrypoint_2(0x4F2, 0) != 0) {
         break;
     }
-    if (!func_800D9078(data + 0x60)) {
+    if (!timer_reachedZero(data + 0x60)) {
         break;
     }
     func_80109FE8(actor, 0);
@@ -3763,7 +3763,7 @@ case 8:
         *(u8 *) (data + 0x5C) = 0;
         return 1;
     }
-    player_id = _plsu_entrypoint_1(0x11);
+    player_id = _character_findCharOfTransform(0x11);
     if (player_id != -1) {
         *(u8 *) (data + 0x5C) = 9;
         func_800F7B9C(player_id, 0x8E);
@@ -3780,7 +3780,7 @@ case 10:
 case 11:
     linked = func_80802228_chdiggerboss(actor);
     func_808056B8_chdiggerboss(linked);
-    if (!func_800D9078(data + 0x60)) {
+    if (!timer_reachedZero(data + 0x60)) {
         break;
     }
     *(u8 *) (data + 0x5C) = 0;
@@ -3799,16 +3799,16 @@ case 11:
     u8 *table;
     {
         Actor *data;
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         rare_memcpy((u8 *) data + 0x68, table, 0x10);
         *(u8 *) ((u8 *) data + 0x5E) = 3;
         *(f32 *) ((u8 *) data + 0x60) = 1.75f;
         *(u8 *) ((u8 *) data + 0x5D) = *table;
         func_80803BE8_chdiggerboss(actor, state, 8);
         func_808027F4_chdiggerboss(actor);
-        if (func_800F5410(func_800F54E4()) == 0x11) {
+        if (character_getTransform(character_getActiveIndex()) == 0x11) {
             *(u8 *) ((u8 *) data + 0x5C) = 1;
-            func_800F7B9C(func_800F54E4(), 0x8E);
+            func_800F7B9C(character_getActiveIndex(), 0x8E);
         } else {
             func_80806B38_chdiggerboss(actor);
         }
@@ -3821,7 +3821,7 @@ case 11:
         f32 dir[3];
         s32 player;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         if (data->local_2 || data->local_0) {
             data->local_1 = 3;
             data->local_3 = 0.15f;
@@ -3829,8 +3829,8 @@ case 11:
             player = func_80802248_chdiggerboss(actor);
             data->local_1 = 3;
             data->local_3 = 1.75f;
-            func_800F5A00(player, player_pos);
-            func_800EFA4C(dir, 0.0f, func_800F1DF4(player_pos, actor->position), 0.0f);
+            character_getCoords(player, player_pos);
+            ml_vec3f_assign_value(dir, 0.0f, func_800F1DF4(player_pos, actor->position), 0.0f);
             func_800F8444(player, dir);
             func_800F7C58(player, 0x61, 1);
         }
@@ -3841,7 +3841,7 @@ case 11:
         u8 *data;
         s32 player;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         player = func_80802248_chdiggerboss(actor);
         if (data[4] != 0) {
             data[0x5C] = 0xB;
@@ -3857,7 +3857,7 @@ case 11:
 
     void func_80806CA4_chdiggerboss(s32 actor, s32 param_1)
     {
-        void *data = func_80100094(actor, 0);
+        void *data = actor_getAdditionalMem(actor, 0);
         switch (*(u8 *) ((char *) data + 0x5C)) {
             case 1:
                 *(u8 *) ((char *) data + 0x5C) = 2;
@@ -3872,7 +3872,7 @@ case 11:
     {
         u8 *data;
         Actor *proj;
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         if (!skip) {
             proj = func_801084B0(0x4F2, &actor);
             _subaddieskeleton_entrypoint_0(actor, 0x1E, proj->position);
@@ -3888,7 +3888,7 @@ case 11:
     {
         u8 *data;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         if (*(s32 *) ((s8 *) data + 0x64) != 0) {
             return func_80106790(*(s32 *) ((s8 *) data + 0x64));
         }
@@ -3900,7 +3900,7 @@ case 11:
         s32 damage;
         u8 *data;
         f32 pos[3];
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         switch (*(u32 *) (hit + 0x24) >> 22) {
             case 0x26C:
                 damage = 1;
@@ -3915,7 +3915,7 @@ case 11:
             default:
                 return;
         }
-        data[2] = func_800F0E28(data[2] - damage, data[0x69]);
+        data[2] = ml_max_i(data[2] - damage, data[0x69]);
         data[0x78] = func_80806F10_chdiggerboss(actor, data[0x78]);
         if (data[0x69] == data[2])
             func_80109FE8(actor, 0);
@@ -3937,7 +3937,7 @@ case 11:
     void func_80806EE4_chdiggerboss(s32 actor, s32 value)
     {
         s8 *data;
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         data[0x5F] = (s8) value;
     }
 
@@ -3948,7 +3948,7 @@ case 11:
         if ((*(u8 *) &sound_id) == 0) {
             (*(u8 *) &sound_id) = _subaddieaudioquick_entrypoint_1(actor, actor->position);
         }
-        func_800C4B7C(D_8080A11C_chdiggerboss[func_800DC128(0, 2)]);
+        func_800C4B7C(D_8080A11C_chdiggerboss[rand_iBounded(0, 2)]);
         func_800C4350((*(u8 *) &sound_id), actor->position, D_8080A104_chdiggerboss);
         return (*(u8 *) &sound_id);
     }
@@ -3973,7 +3973,7 @@ case 11:
         } else {
             spawn_yaw = *(f32 *) (linked + 0x48) - 90.0f;
         }
-        _chbounce_entrypoint_3(func_800DC178(-30.0f, 30.0f) + spawn_yaw);
+        _chbounce_entrypoint_3(rand_fBounded(-30.0f, 30.0f) + spawn_yaw);
         _chbaddiesetup_entrypoint_5(_chbaddiesetup_entrypoint_10, 0x21, ((s32 *) pos)[0],
                                     ((s32 *) pos)[1], ((s32 *) pos)[2], *(s32 *) &zero);
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_8080A120_chdiggerboss);
@@ -3986,11 +3986,11 @@ case 11:
         void *linked;
         void *linked_2;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         func_80802C40_chdiggerboss(actor);
         switch (*(s16 *) (data + 0x7C)) {
             case 1:
-                if (func_800D9078(data + 0x84)) {
+                if (timer_reachedZero(data + 0x84)) {
                     *(s16 *) (data + 0x7C) = 2;
                 }
                 break;
@@ -4020,7 +4020,7 @@ case 3:
     }
     break;
 case 4:
-    if (func_800D9078(data + 0x84)) {
+    if (timer_reachedZero(data + 0x84)) {
         *(s16 *) (data + 0x7C) = 2;
     }
     break;
@@ -4040,7 +4040,7 @@ case 5:
     {
         DiggerBossPose61 *data;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         rare_memcpy(data->local_3, table, 0x10);
         func_808027F4_chdiggerboss(actor);
         func_80802C0C_chdiggerboss(actor);
@@ -4064,7 +4064,7 @@ case 5:
         f32 rand_max;
         f32 yaw_offset;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         linked = (Actor *) func_80802228_chdiggerboss(actor);
         target = func_80802248_chdiggerboss(actor);
         if (func_8080761C_chdiggerboss(actor)) {
@@ -4073,14 +4073,14 @@ case 5:
             rand_max = data->local_4;
             yaw_offset = side == 2 ? -90.0f : 90.0f;
             func_8010D09C(target, dest.f, 0.0);
-            func_800EF1B8(dest.f, func_800DC178(-80.0f, 80.0f) + (base_yaw + yaw_offset),
-                          func_800DC178(rand_min, rand_max));
+            ml_translateAngleDist(dest.f, rand_fBounded(-80.0f, 80.0f) + (base_yaw + yaw_offset),
+                          rand_fBounded(rand_min, rand_max));
         } else {
             func_8010D09C(target, dest.f, 0.0);
         }
         dest.pos.y = 0.0f;
-        if (func_800EEFD4(dest.f) > 3240000.0f) {
-            func_800EF368(dest.f, 1800.0f);
+        if (ml_vec3f_magnitude_sq(dest.f) > 3240000.0f) {
+            ml_vec3f_set_length(dest.f, 1800.0f);
         }
         dest.pos.y = actor->position[1];
         switch (side) {
@@ -4088,10 +4088,10 @@ case 5:
                 func_808008C0_chdiggerboss(linked, 3, 0);
                 _subaddieskeleton_entrypoint_2(linked->unk0, 11, spawn_pos.f);
                 shell = func_80108528(0x4F3, spawn_pos.f, 0, &actor);
-                func_800EE7F8((f32 *) shell->actorData, dest.f);
+                ml_vec3f_copy((f32 *) shell->actorData, dest.f);
                 func_80102FDC(shell, 0.25f);
                 shell->unk54 = 0.0f;
-                ((f32 *) shell->actorData)[3] = func_800DC178(data->local_6, data->local_7);
+                ((f32 *) shell->actorData)[3] = rand_fBounded(data->local_6, data->local_7);
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_8080A140_chdiggerboss);
                 if (data->local_1 > 0) {
@@ -4102,10 +4102,10 @@ case 5:
                 func_808008C0_chdiggerboss(linked, 4, 0);
                 _subaddieskeleton_entrypoint_2(linked->unk0, 10, spawn_pos.f);
                 shell = func_80108528(0x4F3, spawn_pos.f, 0, &actor);
-                func_800EE7F8((f32 *) shell->actorData, dest.f);
+                ml_vec3f_copy((f32 *) shell->actorData, dest.f);
                 func_80102FDC(shell, 0.25f);
                 shell->unk54 = 45.0f;
-                ((f32 *) shell->actorData)[3] = func_800DC178(data->local_6, data->local_7);
+                ((f32 *) shell->actorData)[3] = rand_fBounded(data->local_6, data->local_7);
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_8080A140_chdiggerboss);
         }
@@ -4121,12 +4121,12 @@ case 5:
 
     s16 func_8080761C_chdiggerboss(s32 actor)
     {
-        return *(s16 *) ((char *) func_80100094(actor, 0) + 0x80);
+        return *(s16 *) ((char *) actor_getAdditionalMem(actor, 0) + 0x80);
     }
 
     void func_80807640_chdiggerboss(actor) s32 actor;
     {
-        s8 *data = func_80100094(actor, 0);
+        s8 *data = actor_getAdditionalMem(actor, 0);
         data[0xA0] = 0;
     }
 
@@ -4135,7 +4135,7 @@ case 5:
         u8 *data_alias;
         u8 *data;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         data_alias = data;
         *(s8 *) ((char *) data_alias + 0xA0) =
             _subaddieaudioloop_entrypoint_3(*(u8 *) ((char *) data + 0xA0));
@@ -4149,7 +4149,7 @@ case 5:
         struct DiggerAttackMotion *linked;
         s32 i;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         linked = func_80802228_chdiggerboss(actor);
         lit = force ? 1 : (data[0xA3] ? 1 : 0);
         for (i = 0; i != 4; i++) {
@@ -4165,7 +4165,7 @@ case 5:
         s32 linked;
         s32 i;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         linked = (s32) func_80802228_chdiggerboss(actor);
         *(f32 *) (data + 0x98) = timer;
         *(f32 *) (data + 0x9C) = 2.0f;
@@ -4194,11 +4194,11 @@ case 5:
         Actor *linked_2;
         s32 hud_count;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         linked = func_80802228_chdiggerboss(actor);
         hud_count = func_80802314_chdiggerboss();
         func_800D2498(0x10B, hud_count, 0);
-        if (func_800F64A4(func_800F54E4(), 0x10000)) {
+        if (character_includedInTransformMask(character_getActiveIndex(), 0x10000)) {
             linked_2 = func_80802228_chdiggerboss(actor);
             if (_subaddieskeleton_entrypoint_2(linked_2->unk0, 7, bone_pos) &&
                 func_8010CFBC(bone_pos, 0, 50)) {
@@ -4210,7 +4210,7 @@ case 5:
         }
         switch (data->unkA3) {
             case 0:
-                if (func_800D9078(&data->unk9C)) {
+                if (timer_reachedZero(&data->unk9C)) {
                     for (i = 0; i < 4; i++) {
                         if (data->unkA2 & (1 << i)) {
                             func_80805448_chdiggerboss(linked, i, 1);
@@ -4222,7 +4222,7 @@ data->unk9C = 2.0f;
 }
 break;
 case 1:
-    if (func_800D9078(&data->unk9C)) {
+    if (timer_reachedZero(&data->unk9C)) {
         for (i = 0; i < 4; i++) {
             if (data->unkA2 & (1 << i)) {
                 func_80805448_chdiggerboss(linked, i, 0);
@@ -4236,11 +4236,11 @@ break;
 case 2:
     for (i = 0; i < 4; i++) {
         if (data->unkA2 & (1 << i)) {
-            func_80805448_chdiggerboss(linked, i, func_800DC298(0.5f) ? 0 : 1);
+            func_80805448_chdiggerboss(linked, i, rand_percentChance(0.5f) ? 0 : 1);
 
 }
 }
-if (func_800D9078(&data->unk9C)) {
+if (timer_reachedZero(&data->unk9C)) {
     for (i = 0; i < 4; i++) {
         if (data->unkA2 & (1 << i)) {
             func_80805448_chdiggerboss(linked, i, 0);
@@ -4251,7 +4251,7 @@ data->unkA3 = 0;
 data->unk9C = 2.0f;
 }
 }
-if (func_800D90A4(&data->unk98) && data->unkA0 == 0) {
+if (timer_reachedZero_dupe(&data->unk98) && data->unkA0 == 0) {
     if (!func_80802170_chdiggerboss(actor, 10)) {
         func_80803660_chdiggerboss(actor, 0x1728, 0x106);
     }
@@ -4266,7 +4266,7 @@ void func_80807B18_chdiggerboss(actor) s32 actor;
 {
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     (*(s8 *) ((s8 *) (data) + (0xA4))) = 0;
     (*(s32 *) ((s8 *) (data) + (0xC8))) = 0;
     (*(s8 *) ((s8 *) (data) + (0xA6))) = 0;
@@ -4287,7 +4287,7 @@ void func_80807B54_chdiggerboss(actor) Actor *actor;
     Actor *child;
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (data[0xA4]) {
         case 0:
             if (data[0xA5] && _subaddiefind_entrypoint_9(0x131) < data[0xA6]) {
@@ -4297,14 +4297,14 @@ void func_80807B54_chdiggerboss(actor) Actor *actor;
         case 1:
             break;
         case 2:
-            done = func_800D9078((f32 *) (data + 0xC4));
+            done = timer_reachedZero((f32 *) (data + 0xC4));
             shell = func_80106790(*(u32 *) (data + 0xC8));
-            t = func_800F10B4(*(f32 *) (data + 0xC4), 0.0f, 1.0f, 1.0f, 0.0f);
+            t = ml_map_f(*(f32 *) (data + 0xC4), 0.0f, 1.0f, 1.0f, 0.0f);
             func_800EFE50(shell->position, (f32 *) (data + 0xB4), (f32 *) (data + 0xA8),
                           t);
             arc = func_8001395C(t * 3.141592741f);
             shell->position[1] += arc * 500.0f;
-            player = func_800F54E4();
+            player = character_getActiveIndex();
             func_800F4F34(player, shell->position, shell->scale * 90.0f,
                           shell->scale * 100.0f);
             if (done) {
@@ -4329,7 +4329,7 @@ void func_80807B54_chdiggerboss(actor) Actor *actor;
             else {
                 child = _subaddiefind_entrypoint_2(0x131, &iter);
                 while (child) {
-                    func_8010108C(child, 0x9A, 0);
+                    event_sendToActor(child, 0x9A, 0);
                     child = _subaddiefind_entrypoint_3(0x131, &iter);
                 }
                 data[0xA4] = 0;
@@ -4339,7 +4339,7 @@ void func_80807B54_chdiggerboss(actor) Actor *actor;
 
 void func_80807DC0_chdiggerboss(s32 actor, s32 count)
 {
-    void *data = func_80100094(actor, 0);
+    void *data = actor_getAdditionalMem(actor, 0);
     *(u8 *) ((u8 *) data + 0xA5) = 1;
     *(u8 *) ((u8 *) data + 0xA6) = count;
 }
@@ -4347,7 +4347,7 @@ void func_80807DC0_chdiggerboss(s32 actor, s32 count)
 int func_80807DF4_chdiggerboss(s32 actor)
 {
     u8 *data;
-    data = (u8 *) func_80100094(actor, 0);
+    data = (u8 *) actor_getAdditionalMem(actor, 0);
     *(u8 *) ((char *) (data) + 0xA5) = 0;
 
     switch (data[0xA4]) {
@@ -4372,28 +4372,28 @@ s32 event;
     f32 scale;
     f32 angle;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (event == 4) {
         player = func_80802248_chdiggerboss(actor);
-        func_800EFD24(unk_0);
+        ml_vec3f_clear(unk_0);
         if (!func_800F1E6C(actor->position, unk_0, (f32 *) (data + 0xC0))) {
             angle = func_8010CD50(actor, player);
-            if (func_800DC298(0.5f)) {
+            if (rand_percentChance(0.5f)) {
                 sign = 1.0f;
             } else {
                 sign = -1.0f;
             }
             *(f32 *) (data + 0xC0) = sign * 45.0f + angle;
         }
-        func_800EE7F8((f32 *) (data + 0xB4), actor->position);
+        ml_vec3f_copy((f32 *) (data + 0xB4), actor->position);
         *(f32 *) (data + 0xB8) += 500.0f;
-        func_800EE7F8((f32 *) (data + 0xA8), actor->position);
-        func_800EF1B8((f32 *) (data + 0xA8), *(f32 *) (data + 0xC0), 600.0f);
+        ml_vec3f_copy((f32 *) (data + 0xA8), actor->position);
+        ml_translateAngleDist((f32 *) (data + 0xA8), *(f32 *) (data + 0xC0), 600.0f);
         spawned = func_80108528(0x131, (f32 *) (data + 0xB4), (s32) *(f32 *) (data + 0xC0),
                                 &actor);
         ((u8 *) spawned)[0x75] &= ~2;
         spawned->rotation[1] = *(f32 *) (data + 0xC0);
-        scale = func_800DC178(1.2f, 1.6f);
+        scale = rand_fBounded(1.2f, 1.6f);
         func_80102FDC(spawned, scale);
         *(void **) (data + 0xC8) = spawned->unk0;
         *(f32 *) (data + 0xC4) = 1.0f;
@@ -4406,7 +4406,7 @@ void func_80807FD8_chdiggerboss(actor) s32 actor;
 {
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     *(s32 *) ((char *) data + 0xA8) = 0;
     *(s8 *) ((char *) data + 0xA6) = 0;
 }
@@ -4416,7 +4416,7 @@ void func_80808000_chdiggerboss(actor) s32 actor;
     u8 *data_copy;
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     data_copy = data;
     data_copy[0xA6] = _subaddieaudioloop_entrypoint_3(data[0xA6]);
 }
@@ -4425,7 +4425,7 @@ void func_80808034_chdiggerboss(actor) Actor *actor;
 {
     u8 *data;
     s32 active;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     active = 0;
     if (*(s16 *) (data + 0xA4) == 1) {
         active = 1;
@@ -4443,7 +4443,7 @@ void func_808080C0_chdiggerboss(Actor *actor, s32 mode)
     s32 mode_copy;
 
     mode_copy = mode;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     state->local_0 = mode_copy;
     switch (mode_copy) {
         case 0:
@@ -4468,7 +4468,7 @@ s32 event;
     u8 *data_copy;
     s32 *spawned;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (event == 3) {
         data_copy = data;
         spawned = func_801084B0(0x178, &actor);
@@ -4481,11 +4481,11 @@ void func_808081AC_chdiggerboss(actor) Actor *actor;
     f32 side_pos[3];
     f32 back_pos[3];
 
-    func_800EE7F8(back_pos, actor->position);
-    func_800EF1B8(back_pos, actor->rotation[1], -80.0f);
+    ml_vec3f_copy(back_pos, actor->position);
+    ml_translateAngleDist(back_pos, actor->rotation[1], -80.0f);
     back_pos[1] += 80.0f;
-    func_800EE7F8(side_pos, back_pos);
-    func_800EF1B8(side_pos, actor->rotation[1] + 90.0f, 200.0f);
+    ml_vec3f_copy(side_pos, back_pos);
+    ml_translateAngleDist(side_pos, actor->rotation[1] + 90.0f, 200.0f);
     func_800BBCB8(side_pos, actor->position, 1.0f, 1, D_8080A16C_chdiggerboss);
 }
 
@@ -4498,7 +4498,7 @@ void func_80808258_chdiggerboss(actor) Actor *actor; // Update: state machine fo
     s16 unk_1;
     s16 player;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     func_800D2498(0x10A, data[2], 0);
     func_808087F0_chdiggerboss(actor);
     switch (data[0xCC]) {
@@ -4511,7 +4511,7 @@ void func_80808258_chdiggerboss(actor) Actor *actor; // Update: state machine fo
             carried = func_808086A8_chdiggerboss(actor);
             if (carried) {
                 func_80102FDC(carried,
-                              func_800F10B4(func_80101F24(actor), 0.0f, 1.0f, 0.1f, 0.8f));
+                              ml_map_f(func_80101F24(actor), 0.0f, 1.0f, 0.1f, 0.8f));
             }
             if (func_80101DDC(actor)) {
                 if (data[0xCD]) {
@@ -4527,7 +4527,7 @@ void func_80808258_chdiggerboss(actor) Actor *actor; // Update: state machine fo
                 func_80808560_chdiggerboss(actor);
             break;
         case 4:
-            if (func_800D9078((f32 *) (data + 0xD0))) {
+            if (timer_reachedZero((f32 *) (data + 0xD0))) {
                 func_80800180_chdiggerboss(actor, 0xC);
                 data[0xCC] = 5;
             }
@@ -4537,7 +4537,7 @@ void func_80808258_chdiggerboss(actor) Actor *actor; // Update: state machine fo
             if (func_80101E14(actor, 0.33f)) {
                 player = func_80802248_chdiggerboss(actor);
                 func_8010105C(800.0f);
-                func_8010108C(carried_b, 0xA, (player << 16) | 0xDAC);
+                event_sendToActor(carried_b, 0xA, (player << 16) | 0xDAC);
                 *((s32 *) (data + 0xD4)) = 0;
             }
             if (func_80101DDC(actor)) {
@@ -4553,7 +4553,7 @@ void func_8080843C_chdiggerboss(actor) s32 actor;
     Actor *data;
     u8 handle;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     handle = data->unk78;
     data->unk78 = _subaddieaudioloop_entrypoint_3(handle);
 }
@@ -4565,13 +4565,13 @@ void func_80808470_chdiggerboss(Actor *actor, s32 event)
     f32 player_pos[3];
     f32 dir[3];
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     player = func_80802248_chdiggerboss(actor);
     data[3] = 1;
     data[0xD8] = 0;
     func_80803BE8_chdiggerboss(actor, event, 8);
-    func_800F5A00(player, player_pos);
-    func_800EFA4C(dir, 0.0f, func_800F1DF4(player_pos, actor->position), 0.0f);
+    character_getCoords(player, player_pos);
+    ml_vec3f_assign_value(dir, 0.0f, func_800F1DF4(player_pos, actor->position), 0.0f);
     func_800F8444(player, dir);
     if (!func_808021E8_chdiggerboss(actor, 11)) {
         func_80802878_chdiggerboss(actor, 3, 1);
@@ -4587,7 +4587,7 @@ DiggerPhase59 *func_80808560_chdiggerboss(Actor *actor)
 {
     DiggerPhase59 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     func_80102FDC(func_808086A8_chdiggerboss(actor), 0.800000012f);
     func_80800180_chdiggerboss(actor, 0xB);
     func_808027F4_chdiggerboss(actor);
@@ -4600,7 +4600,7 @@ int func_808085E0_chdiggerboss(s32 actor, s32 event)
 {
     Actor *data;
     Actor *carried;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (event == 5) {
         carried = func_801084B0(1270, &actor);
         *(s32 *) ((char *) (data) + 0xD4) = *(s32 *) ((char *) (carried) + 0x0);
@@ -4623,7 +4623,7 @@ s32 actor;
 {
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if ((*(s32 *) ((s8 *) (data) + (0xD4))) != 0) {
         return func_80106790((*(s32 *) ((s8 *) (data) + (0xD4))));
     }
@@ -4638,7 +4638,7 @@ void func_808086E8_chdiggerboss(u8 *boss, u8 *other)
     u8 *data;
 
     actor = boss;
-    temp_data = func_80100094(boss, 0);
+    temp_data = actor_getAdditionalMem(boss, 0);
     data = temp_data;
     (*(u8 *) ((s8 *) (data) + 0xD8)) = func_80806F10_chdiggerboss(actor, (*(u8 *) ((s8 *) (data) + 0xD8)));
     if (((*(s32 *) ((s8 *) (data) + 0xD4)) != 0) &&
@@ -4665,13 +4665,13 @@ void func_808087F0_chdiggerboss(actor) Actor *actor;
     f32 bone_b[3];
     f32 angle;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     carried = func_808086A8_chdiggerboss(actor);
     if (carried && _subaddieskeleton_entrypoint_0(actor, 0x10, bone_a)) {
         angle = actor->rotation[1] + data->local_0;
         _subaddieskeleton_entrypoint_0(actor, 0x1E, bone_b);
         func_800EFE50(carried->position, bone_a, bone_b, 0.5f);
-        func_800EF1B8(carried->position, angle, 80.0f);
+        ml_translateAngleDist(carried->position, angle, 80.0f);
         carried->position[1] += 80.0f;
     }
 }
@@ -4687,7 +4687,7 @@ s32 actor;
     s32 i;
     Actor *data;
     s32 id;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 4; i++) {
         id = *(s32 *) ((char *) data + i * 0x4 + 0xB0);
         if (id != 0) {
@@ -4701,7 +4701,7 @@ void func_80808948_chdiggerboss(actor) Actor *actor;
     s32 i;
     DiggerCleanupMarkers *markers;
 
-    markers = func_80100094(actor, 0);
+    markers = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 4; i++) {
         if (markers->local_0[i]) {
             if (func_801069A4(markers->local_0[i])) {
@@ -4719,7 +4719,7 @@ s32 event;
     u8 *data;
     s32 i;
     Actor *deflector;
-    data = (u8 *) func_80100094(actor, 0);
+    data = (u8 *) actor_getAdditionalMem(actor, 0);
     if (event == 6) {
         for (i = 0; i != 2; i++) {
             deflector = (Actor *) func_80108528(0x50A, actor->position, 10, &actor);
@@ -4747,7 +4747,7 @@ void func_80808B40_chdiggerboss(Actor *actor, s32 enable)
 {
     DiggerBossMarkers *data;
     s32 i;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (data->enabled != enable) {
         data->enabled = enable;
         if (enable) {
@@ -4772,7 +4772,7 @@ s32 index;
     func_800EEC30(deflector->position, D_8080A1BC_chdiggerboss[index],
                   boss->rotation[1] + D_8080A1AC_chdiggerboss[index],
                   D_8080A1CC_chdiggerboss[index]);
-    func_800EF04C(deflector->position, boss->position);
+    ml_vec3f_add(deflector->position, boss->position);
     func_80103014(deflector);
 }
 
@@ -4781,11 +4781,11 @@ void func_80808C64_chdiggerboss(actor) Actor *actor;
     DiggerResetPose *data;
     s32 i;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 2; i++) {
         data->local_0[i] = 0.0f;
     }
-    func_800EE7F8(data->local_1, actor->position);
+    ml_vec3f_copy(data->local_1, actor->position);
     data->local_2 = actor->rotation[1];
 }
 
@@ -4793,11 +4793,11 @@ void func_80808CD0_chdiggerboss(actor) u8 *actor;
 {
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     func_80808D54_chdiggerboss(actor, 0, -1.0f, &D_8080A1E8_chdiggerboss);
     func_80808D54_chdiggerboss(actor, 1, 1.0f, &D_8080A1DC_chdiggerboss);
     func_80808F44_chdiggerboss(actor);
-    func_800EE7F8(data + 0xD4, actor + 4);
+    ml_vec3f_copy(data + 0xD4, actor + 4);
     (*(f32 *) ((s8 *) (data) + (0xE0))) = (f32) (*(f32 *) ((s8 *) (actor) + (0x48)));
 }
 
@@ -4813,14 +4813,14 @@ void func_80808D54_chdiggerboss(Actor *actor, s32 index, f32 flip, f32 *offset)
     f32 unk_1;
     s32 angle;
 
-    data = func_80100094(actor, 0);
-    dt = func_800D8FF8();
+    data = actor_getAdditionalMem(actor, 0);
+    dt = time_getDelta();
     func_800EF934(target_a, offset, actor->rotation[1]);
-    func_800EF04C(target_a, actor->position);
+    ml_vec3f_add(target_a, actor->position);
     func_800EF934(target_b, offset, *(f32 *) (data + 0xE0));
-    func_800EF04C(target_b, data + 0xD4);
-    delta = func_800EEAD4(target_a, target_b);
-    if (func_800EECE0(actor->position, data + 0xD4)) {
+    ml_vec3f_add(target_b, data + 0xD4);
+    delta = ml_vec3f_distance(target_a, target_b);
+    if (ml_vec3f_is_equal(actor->position, data + 0xD4)) {
         direction = (func_800F1DCC(*(f32 *) (data + 0xE0), actor->rotation[1]) <= 0.0f ? 1.0f
                                                                                           : -1.0f) *
                   flip;
@@ -4857,7 +4857,7 @@ void chdiggerboss_entrypoint_3(s32 mode, VertexShiftRecord *src, VertexShiftReco
     s32 shift;
     VertexShiftRecord *end;
 
-    data = func_80100094(func_80106790(owner), 0);
+    data = actor_getAdditionalMem(func_80106790(owner), 0);
     switch (mode) {
         case 1:
             shift = *(s16 *) (data + 0xD0);
@@ -4881,7 +4881,7 @@ s32 param_2;
 {
     DiggerBlendState *data;
     s32 i;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 3; i++) {
         func_800E0AFC(target, D_8080A1F4_chdiggerboss[i * 2 + 1], 1.0f, data->local_0, 0.0f,
                       0.0f);
@@ -4898,10 +4898,10 @@ void func_80809150_chdiggerboss(s32 actor)
     u8 *data;
 
     partner = func_80802228_chdiggerboss(actor);
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     func_80808B40_chdiggerboss(partner, 0);
     func_80803BE8_chdiggerboss(actor, 0x43, 1);
-    func_800DA544(0x43);
+    flag_setValueTrue(0x43);
     _gcfrontend_entrypoint_9(0x83);
     func_800FDC28(0x16);
     (*(s32 *) ((s8 *) (data) + (0xDC))) = -1;
@@ -4915,7 +4915,7 @@ void func_80809150_chdiggerboss(s32 actor)
 
 s32 func_808091E4_chdiggerboss(Actor *actor)
 {
-    if ((func_800D9078((u8 *) func_80100094(actor, 0) + 0xE0) != 0) &&
+    if ((timer_reachedZero((u8 *) actor_getAdditionalMem(actor, 0) + 0xE0) != 0) &&
         (func_80809234_chdiggerboss(actor) == 0)) {
         return 0;
     }
@@ -4927,7 +4927,7 @@ Actor *actor;
 {
     DiggerStageState *state;
 
-    state = (DiggerStageState *) func_80100094(actor, 0);
+    state = (DiggerStageState *) actor_getAdditionalMem(actor, 0);
     state->local_0++;
     if (state->local_0 >= 5U) {
         func_800FC74C(*(s16 *) (D_8080A1FE_chdiggerboss + state->local_0 * 8));
@@ -4949,7 +4949,7 @@ void func_80809310_chdiggerboss(Actor *actor)
     Actor *partner;
 
     target = func_80106790(func_80101080(actor));
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     func_80802938_chdiggerboss(actor, target->unk0,
                                D_8080A204_chdiggerboss[*(s32 *) (data + 0xDC)][0], 40);
     _chexploder_entrypoint_6(target, 1000.0f, 1200.0f);
@@ -4964,7 +4964,7 @@ void func_80809310_chdiggerboss(Actor *actor)
         partner = (Actor *) func_80802228_chdiggerboss(actor);
         partner->unk3C = NULL;
         actor->unk3C = NULL;
-        func_800FFAB0(partner);
+        actor_mark_delete(partner);
     }
 }
 
@@ -4977,8 +4977,8 @@ void func_808093F8_chdiggerboss(actor) Actor *actor; // Spawns the defeat effect
     s32 emitter;
     s32 i;
 
-    data = func_80100094(actor, 0);
-    func_800EE7F8(center, actor->position);
+    data = actor_getAdditionalMem(actor, 0);
+    ml_vec3f_copy(center, actor->position);
     center[1] += 300.0f;
     if (*(s32 *) (data + 0xE8)) {
         func_800B5450(*(s32 *) (data + 0xE8));
@@ -4990,9 +4990,9 @@ void func_808093F8_chdiggerboss(actor) Actor *actor; // Spawns the defeat effect
     emitter = func_800B53A4(8);
     *(s32 *) (data + 0xEC) = emitter;
     for (i = 0; i != 8; i++) {
-        func_800EEB9C(spark_pos, i * 45.0f, func_800DC178(120.0f, 160.0f));
-        func_800EF04C(spark_pos, center);
-        spark_pos[1] += func_800DC178(10.0f, 50.0f);
+        ml_vec3f_getVecFromYaw(spark_pos, i * 45.0f, rand_fBounded(120.0f, 160.0f));
+        ml_vec3f_add(spark_pos, center);
+        spark_pos[1] += rand_fBounded(10.0f, 50.0f);
         func_800BABB8(emitter, spark_pos, center, 1.0f, D_8080A2B8_chdiggerboss);
     }
     if (*(s32 *) (data + 0xF0)) {

@@ -28,11 +28,11 @@ typedef struct {
     u8 pad_36;
     u8 always_on;
 } WibbleState;
-extern f32 func_800D8FF8(void);
-extern void func_800EE7F8(f32 *, f32 *);
+extern f32 time_getDelta(void);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void _glid_entrypoint_0();
 extern void _idwibble_entrypoint_0(void);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 func_800136D0(f32);
 extern f32 func_800137D4(f32);
 extern f32 func_80013788(f32);
@@ -82,7 +82,7 @@ f32 *uv_off;
     pos[0] = vtx[0];
     pos[1] = vtx[1];
     pos[2] = vtx[2];
-    dist = func_800EEF94(pos);
+    dist = ml_vec3f_magnitude(pos);
     height = *(s16 *) (wib + 0x1A) *
              func_800137D4(
                  func_800136D0((dist - *(f32 *) (wib + 0x24)) * *(f32 *) (wib + 0x28)));
@@ -161,8 +161,8 @@ void idwibble_entrypoint_2(WibbleData50 *wib, s32 mesh_id, s32 unk_2, s32 unk_3,
     mesh_id %= 100;
     _glidmake_entrypoint_2(unk_2, unk_3, bbox_min, bbox_max);
     wib->mid_height = (bbox_min[1] + bbox_max[1]) / 2;
-    func_800EE88C(wib->bbox_min, bbox_min);
-    func_800EE88C(wib->bbox_max, bbox_max);
+    ml_vec3s_to_vec3f(wib->bbox_min, bbox_min);
+    ml_vec3s_to_vec3f(wib->bbox_max, bbox_max);
     wib->uv_scale = settings->uv_amount << 6;
     if (settings->uv_amount)
         wib->uv_enabled = 1;
@@ -210,9 +210,9 @@ void idwibble_entrypoint_3(WibbleState *wib, s32 unk_1, s32 unk_2)
     f32 box_min[3];
     f32 box_max[3];
 
-    wib->phase += func_800D8FF8() * wib->phase_speed;
-    func_800EE7F8(box_min, wib->bbox_min);
-    func_800EE7F8(box_max, wib->bbox_max);
+    wib->phase += time_getDelta() * wib->phase_speed;
+    ml_vec3f_copy(box_min, wib->bbox_min);
+    ml_vec3f_copy(box_max, wib->bbox_max);
     box_min[1] += wib->y_offset;
     box_max[1] += wib->y_offset;
     if (wib->always_on || func_800E3D0C(wib->bbox_min, wib->bbox_max)) {
@@ -223,7 +223,7 @@ void idwibble_entrypoint_3(WibbleState *wib, s32 unk_1, s32 unk_2)
 // Update without the frustum test.
 void idwibble_entrypoint_4(f32 *wib, s32 unk_1, s32 unk_2)
 {
-    wib[9] += func_800D8FF8() * wib[11];
+    wib[9] += time_getDelta() * wib[11];
     _glid_entrypoint_0(unk_1, unk_2, _idwibble_entrypoint_0);
 }
 

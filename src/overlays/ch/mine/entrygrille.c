@@ -16,7 +16,7 @@ s32 func_80800000_chmineentrygrille(Actor *actor, s32 msg, u32 unk_2)
     switch (msg) {
         case 0x7:
             _chexploder_entrypoint_3(actor, actor->position, 8);
-            func_800DA544(FLAG_393_PROGRESS_OPENED_WORLD_GGM);
+            flag_setValueTrue(FLAG_393_PROGRESS_OPENED_WORLD_GGM);
             return 1;
         case 0x90:
             exploder = func_80106790(func_80101080());
@@ -36,12 +36,12 @@ s32 func_80800000_chmineentrygrille(Actor *actor, s32 msg, u32 unk_2)
 void func_808000C4_chmineentrygrille(s32 actor)
 {
     if (_sujiggy_entrypoint_20(1) != 0) {
-        func_800DA544(FLAG_393_PROGRESS_OPENED_WORLD_GGM);
-        func_800FFAB0(actor);
+        flag_setValueTrue(FLAG_393_PROGRESS_OPENED_WORLD_GGM);
+        actor_mark_delete(actor);
         return;
     }
-    if ((func_800D3E40(0xB) != 0) && (_glcutDll_entrypoint_19(0x7B) == 0)) {
-        func_800FFAB0(actor);
+    if ((cheat_isActive(0xB) != 0) && (_glcutDll_entrypoint_19(0x7B) == 0)) {
+        actor_mark_delete(actor);
     }
 }
 

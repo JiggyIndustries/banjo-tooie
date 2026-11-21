@@ -44,8 +44,8 @@ extern void func_8010D1E8(void);
 extern void func_8010DF3C(void);
 extern void func_800E3980(f32 *);
 extern void func_8010D254(f32 *);
-extern ActorFF62C *func_801067C4(s32 *);
-extern ActorFF62C *func_8010682C(s32 *);
+extern ActorFF62C *actorList_getLast(s32 *);
+extern ActorFF62C *actorList_getNext(s32 *);
 extern void func_801061D8(ActorFF62C *);
 extern void _subaddiefade_entrypoint_7(ActorFF62C *);
 extern void func_80106F70(ActorFF62C *);
@@ -56,7 +56,7 @@ extern void _subaddiezone_entrypoint_0(ActorFF62C *);
 extern void func_80103040(ActorFF62C *);
 extern void *func_80104248(ActorFF62C *);
 extern void func_8008ADE4(void *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 typedef struct {
     u8 pad_0[0x40];
     Unk80132ED0 *link;
@@ -92,7 +92,7 @@ extern void *D_80124394;
 extern void *func_801068A8(void **);
 extern void **func_80106920(void **);
 extern int func_800DC060(int);
-extern void func_80106630(void);
+extern void actorList_defrag(void);
 extern void func_801041C8(void);
 extern void func_801043A0(void);
 extern void func_8010545C(void);
@@ -148,12 +148,12 @@ typedef struct {
     u32 active : 1;
     u32 pad_7E : 14;
 } S_100230;
-extern f32 func_800EEB40(void *, void *);
+extern f32 ml_vec3f_distance_sq(void *, void *);
 extern void func_800819B4(s32 *);
 extern s32 func_80081D34(s32 *);
 extern void _suautobaddies_entrypoint_1(void);
-extern s32 func_800F54E4(void);
-extern void func_800F5A00(s32, s32 *);
+extern s32 character_getActiveIndex(void);
+extern void character_getCoords(s32, s32 *);
 typedef struct {
     u8 pad_0[0x10];
     void *marker;
@@ -172,16 +172,16 @@ typedef struct {
     u32 unk_7C_19 : 1;
     u32 pad_7E : 12;
 } LocalActor;
-extern s32 func_800EFFB4(void *, f32, f32 *);
-extern void func_8010108C();
-DataFF62C *func_80100368();
+extern s32 position_isWithinRangeOf(void *, f32, f32 *);
+extern void event_sendToActor();
+DataFF62C *actor_getActorData();
 s32 func_8010038C();
 
 // Initialises all actor sub-pools.
 int func_800FF390()
 {
     D_80135A50 = 0;
-    func_801065E0();
+    actorList_new();
     func_80104170();
     func_80104350();
     func_80105410();
@@ -199,7 +199,7 @@ if (actor->teardown_done) {
     return;
 }
 
-info = func_80100368(actor);
+info = actor_getActorData(actor);
 
 if (info->unk_28 != 0) {
     info->unk_28(actor);
@@ -215,11 +215,11 @@ void func_800FF44C(void)
     s32 actor;
 
     func_80101238(0x93, 0);
-    actor = func_801067C4(&iter);
+    actor = actorList_getLast(&iter);
 
 while (actor != 0) {
     func_800FF3EC(actor);
-    actor = func_8010682C(&iter);
+    actor = actorList_getNext(&iter);
 }
 
 }
@@ -261,7 +261,7 @@ void func_800FF564(void)
     s32 *actor;
 
     func_80101238(0x93, 0);
-    for (actor = func_801067C4(&iter); actor != NULL; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor != NULL; actor = actorList_getNext(&iter)) {
         func_800FF3EC(actor);
         func_800FF4A4(actor);
 
@@ -277,7 +277,7 @@ func_801041A0();
 func_80104378();
 func_80105438();
 func_80105C48();
-func_80106608();
+actorList_free();
 func_80106A28();
 func_80106E18();
 func_8010DF98();
@@ -303,7 +303,7 @@ void func_800FF62C(void)
         func_800E3980(ref_pos);
     else
         func_8010D254(ref_pos);
-    for (actor = func_801067C4(&iter); actor != 0; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor != 0; actor = actorList_getNext(&iter)) {
         marker = actor->marker;
 
 // Skip deleted actors.
@@ -312,11 +312,11 @@ if (actor->deleted)
 {
     if (actor->unk_74_27) {
         if (func_8010038C(actor, ref_pos))
-            func_80100368(actor)->unk_10(actor);
+            actor_getActorData(actor)->unk_10(actor);
     } else {
         func_80100120((Actor *) actor);
         if (func_8010038C(actor, ref_pos)) {
-            info = func_80100368(actor);
+            info = actor_getActorData(actor);
             if (info->unk_C)
                 info->unk_C(actor);
         }
@@ -341,9 +341,9 @@ if (actor->deleted)
         if (unk_0)
             _subaddiezone_entrypoint_0(actor);
     } else {
-        marker->y = func_800136E4(actor->pos[1]);
-        marker->x = func_800136E4(actor->pos[0]);
-        marker->z = func_800136E4(actor->pos[2]);
+        marker->y = ml_normalizeAngle_f(actor->pos[1]);
+        marker->x = ml_normalizeAngle_f(actor->pos[0]);
+        marker->z = ml_normalizeAngle_f(actor->pos[2]);
     }
     func_80103040(actor);
 }
@@ -362,17 +362,17 @@ int func_800FFA3C(s32 actor[3])
     }
     func_800FF3EC();
     func_800FF4A4(actor);
-    func_801066C0(((u32) (*((u16 *) (marker + 0x1A)))) >> 5);
+    actorList_erase(((u32) (*((u16 *) (marker + 0x1A)))) >> 5);
     func_800EBFF4(marker);
 }
 
 void func_800FFA88(Unk80132ED0 *link)
 {
-    func_800FFAB0(func_80106790(link));
+    actor_mark_delete(func_80106790(link));
 }
 
 // Marks the actor and its linked actor as deleted; func_800FFB74 sweeps them.
-void func_800FFAB0(Actor *actor)
+void actor_mark_delete(Actor *actor)
 {
     local_type_800FFAB0 *linked;
     ((local_type_800FFAB0 *) actor)->deleted = 1;
@@ -401,14 +401,14 @@ void func_800FFB74()
     u8 *actor;
     if (D_80135A50 > 0) {
         // Matching: the iterator state is passed as &iter - 1.
-        actor = func_801067C4((&iter) - 1);
+        actor = actorList_getLast((&iter) - 1);
 
 if (actor != 0) {
     do {
         if (((Struct800FFB74 *) actor)->deleted != 0) {
             func_800FFA3C(actor);
         }
-        actor = func_8010682C(&iter - 1);
+        actor = actorList_getNext(&iter - 1);
     } while (actor != 0);
 }
 
@@ -438,10 +438,10 @@ void func_800FFC3C()
 {
     void *actor;
     s32 iter;
-    actor = func_801067C4(&iter);
+    actor = actorList_getLast(&iter);
     while (actor != 0) {
         ((u8 *) actor)[0x7E] &= 0xFFEF;
-        actor = func_8010682C(&iter);
+        actor = actorList_getNext(&iter);
 
 }
 }
@@ -450,13 +450,13 @@ void func_800FFC90(void)
 {
     S800FFC90 *actor;
     s32 iter;
-    actor = func_801067C4(&iter);
+    actor = actorList_getLast(&iter);
     if (actor) {
         do {
             if (actor->unk7C_19 && actor->unk70_0) {
                 actor->unk71_7 ^= 1;
             }
-            actor = func_8010682C(&iter);
+            actor = actorList_getNext(&iter);
         }
 
 while (actor != 0)
@@ -477,7 +477,7 @@ void func_800FFD10(s32 param_0)
     if (param_0 == 1) {
         remaining = 0xA;
     } else {
-        remaining = func_80106730();
+        remaining = actorList_getSize();
 
 }
 entry = func_801068A8(&D_80124390);
@@ -506,11 +506,11 @@ void func_800FFDBC()
 {
     s32 actor;
     s32 iter;
-    actor = func_801067C4(&iter);
+    actor = actorList_getLast(&iter);
 
 while (actor != 0) {
     func_8010381C(actor);
-    actor = func_8010682C(&iter);
+    actor = actorList_getNext(&iter);
 }
 
 }
@@ -540,7 +540,7 @@ if (entry != 0) {
     } while ((entry != 0) && (count != 8));
 }
 
-func_80106630();
+actorList_defrag();
 func_801041C8();
 func_801043A0();
 func_8010545C();
@@ -592,7 +592,7 @@ u32 *func_80100074(Actor *actor, u32 slot, u32 size)
 }
 
 // Returns local-data block `slot` of the actor, or NULL.
-void *func_80100094(Actor *actor, u32 slot)
+void *actor_getAdditionalMem(Actor *actor, u32 slot)
 {
     void *rv = 0;
     s16 handle = *(s16 *) ((u8 *) actor + 0x82 + slot * 2);
@@ -606,11 +606,11 @@ void *func_80100094(Actor *actor, u32 slot)
 // Returns local-data block `slot`, allocating it with `size` bytes if missing.
 s32 func_801000D8(Actor *actor, s32 slot, s32 size)
 {
-    if (!func_80100094(actor, slot)) {
+    if (!actor_getAdditionalMem(actor, slot)) {
         func_80100074(actor, slot, size);
     }
 
-return func_80100094(actor, slot);
+return actor_getAdditionalMem(actor, slot);
 }
 
 // Runs the actor type's init callback once.
@@ -619,7 +619,7 @@ void func_80100120(actor) Actor *actor;
     void (*init)(Actor *);
 
 if (!((local_flags_a *) ((u8 *) actor + 0x74))->init_done) {
-    init = ((local_type_80100120 *) func_80100368(actor))->init;
+    init = ((local_type_80100120 *) actor_getActorData(actor))->init;
     if (init) {
         if (((local_flags_b *) ((u8 *) actor + 0x70))->unk_70_28 &&
             func_80102F74(actor, 0x80080000))
@@ -641,11 +641,11 @@ void func_801001D8()
     s32 iter;
     s32 actor;
     func_8010D1E8();
-    actor = func_801067C4(&iter);
+    actor = actorList_getLast(&iter);
 
 while (actor != 0) {
     func_80100120(actor);
-    actor = func_8010682C(&iter);
+    actor = actorList_getNext(&iter);
 }
 
 func_800FFB74();
@@ -662,7 +662,7 @@ if (actor->radius == 0) {
     return 1;
 }
 
-return (f32) (s32) (actor->radius * actor->radius) < func_800EEB40(ref_pos, (u8 *) actor + 4);
+return (f32) (s32) (actor->radius * actor->radius) < ml_vec3f_distance_sq(ref_pos, (u8 *) actor + 4);
 }
 
 // Unloads the code overlays of out-of-range actors.
@@ -674,21 +674,21 @@ void func_801002C0()
     func_801001D8();
     _suautobaddies_entrypoint_1();
     func_800FFB74();
-    func_800F5A00(func_800F54E4(), ref_pos);
+    character_getCoords(character_getActiveIndex(), ref_pos);
     // Matching: the iterator state is passed as &iter + 1.
-    actor = func_801067C4(&iter + 1);
+    actor = actorList_getLast(&iter + 1);
 
 while (actor != 0) {
     if (func_80100230(actor, &ref_pos) && func_80081D34(*(s32 **) (actor + 0x10))) {
         func_800819B4(*(s32 **) (actor + 0x10));
     }
-    actor = func_8010682C(&iter + 1);
+    actor = actorList_getNext(&iter + 1);
 }
 
 }
 
 // Matching: there is no return statement; the callee's v0 passes through.
-DataFF62C *func_80100368(actor) void *actor;
+DataFF62C *actor_getActorData(actor) void *actor;
 {
     (*(s32(**)())((u8 *) actor + 0x10))();
 
@@ -702,7 +702,7 @@ f32 *ref_pos;
 {
     if (!actor->initialized) {
         actor->initialized = 1;
-        func_8010108C(actor, 0x95, 0);
+        event_sendToActor(actor, 0x95, 0);
         if (actor->deleted)
             return 0;
         if (actor->release)
@@ -715,7 +715,7 @@ if (!actor->radius)
     return 1;
 if (actor->unk_7C_18 && actor->unk_7C_19)
     return 1;
-return func_800EFFB4((u8 *) actor + 4, (f32) (s32) actor->radius, ref_pos);
+return position_isWithinRangeOf((u8 *) actor + 4, (f32) (s32) actor->radius, ref_pos);
 }
 
 // TU-NOTE: the .data of this file is defined here in C; values are taken from the ROM.

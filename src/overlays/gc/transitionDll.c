@@ -25,8 +25,8 @@ typedef struct {
     f32 unk18;
 } TransS18;
 extern void func_800E41CC(void);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void func_800EFD24(f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void ml_vec3f_clear(f32 *);
 extern void func_800E3C8C(f32, f32);
 extern void func_800E3BAC(f32 *);
 extern void func_800E3C30(f32 *);
@@ -36,7 +36,7 @@ extern void func_8008B304(s32);
 extern s32 func_8008B4D4(s32);
 extern void func_800DF41C(s32);
 extern void func_800DF830(s32);
-extern s32 func_800D674C(s32);
+extern s32 asset_load(s32);
 extern s32 func_800DE448(f32 *, f32 *, f32, s32, s32);
 extern void func_800B99CC();
 extern void func_800E4208(void);
@@ -63,7 +63,7 @@ typedef struct {
     u32 ticks;
 } Transition49;
 extern f32 _glintrosyncDll_entrypoint_5(void);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 
 // Finds the descriptor with the given id.
 int func_80800000_gctransitionDll(id)
@@ -190,17 +190,17 @@ void gctransitionDll_entrypoint_0(u8 *self, GfxW **gdl)
     if (self[0x1C] != 1) {
         func_800E41CC();
         if (*(s32 *)(self + 0x2C) != 0) {
-            func_800EFA4C(vp_position, 0.0f, 0.0f, 350.0f);
+            ml_vec3f_assign_value(vp_position, 0.0f, 0.0f, 350.0f);
         } else {
-            func_800EFA4C(vp_position, 0.0f, 0.0f, 300.0f);
+            ml_vec3f_assign_value(vp_position, 0.0f, 0.0f, 300.0f);
         }
-        func_800EFD24(vp_rotation);
+        ml_vec3f_clear(vp_rotation);
         func_800E3C8C(D_808010E4_gctransitionDll, D_808010E8_gctransitionDll);
         func_800E3BAC(vp_position);
         func_800E3C30(vp_rotation);
         func_800E3CE8();
         func_800E44FC(gdl);
-        func_800EFD24(unk_0);
+        ml_vec3f_clear(unk_0);
         if (*(s32 *)(self + 0x2C) != 0) {
             { GfxW *_ga = (*gdl)++; _ga->w0 = 0xE3001201; _ga->w1 = 0; }
             { GfxW *_gb = (*gdl)++; _gb->w0 = 0xE3001801; _gb->w1 = 0xC0; }
@@ -209,7 +209,7 @@ void gctransitionDll_entrypoint_0(u8 *self, GfxW **gdl)
         }
         func_800DF830(0);
         if (self[0x1C] == 2 || self[0x1C] == 7) {
-            func_800DE448(unk_0, vp_rotation, 1.0f, 0, func_800D674C(*(s32 *)(self + 0x20)));
+            func_800DE448(unk_0, vp_rotation, 1.0f, 0, asset_load(*(s32 *)(self + 0x20)));
             if (*(s32 *)(self + 0x2C) != 0) {
                 { GfxW *_gc = (*gdl)++; _gc->w0 = 0xE3001201; _gc->w1 = 0x2000; }
                 { GfxW *_gd = (*gdl)++; _gd->w0 = 0xE3001801; _gd->w1 = 0; }
@@ -233,7 +233,7 @@ void gctransitionDll_entrypoint_0(u8 *self, GfxW **gdl)
                 scale = *(f32 *)(self + 0x18) * percentage + 0.1f;
             }
             func_80800098_gctransitionDll(self, &scale);
-            func_800DE448(unk_0, vp_rotation, scale, 0, func_800D674C(*(s32 *)(self + 0x20)));
+            func_800DE448(unk_0, vp_rotation, scale, 0, asset_load(*(s32 *)(self + 0x20)));
         } else if (self[0x1C] == 6) {
             switch (self[0x8]) {
                 default:
@@ -255,7 +255,7 @@ void gctransitionDll_entrypoint_0(u8 *self, GfxW **gdl)
             }
             if (!(*(s32 *)(self + 0x30) < 3) || self[0x8] != 0x11) {
                 func_80800098_gctransitionDll(self, &scale);
-                func_800DE448(unk_0, vp_rotation, scale, 0, func_800D674C(*(s32 *)(self + 0x20)));
+                func_800DE448(unk_0, vp_rotation, scale, 0, asset_load(*(s32 *)(self + 0x20)));
             } else {
                 func_800DE318();
             }
@@ -282,7 +282,7 @@ void gctransitionDll_entrypoint_1(s32 self)
     u8 *entry;
 
     entry = func_80800000_gctransitionDll(
-        *(u8 *) ((s8 *) func_8080004C_gctransitionDll(func_800EA05C()) + 2));
+        *(u8 *) ((s8 *) func_8080004C_gctransitionDll(map_getCurrent()) + 2));
     func_808000D8_gctransitionDll(self, *(u8 *) ((s8 *) entry + 1), entry);
 }
 
@@ -314,7 +314,7 @@ int gctransitionDll_entrypoint_6(Actor *self)
     u8 *entry;
 
     entry = func_80800000_gctransitionDll(
-        *(u8 *) ((s8 *) func_8080004C_gctransitionDll(func_800EA05C()) + 3));
+        *(u8 *) ((s8 *) func_8080004C_gctransitionDll(map_getCurrent()) + 3));
     func_808000D8_gctransitionDll(self, *(u8 *) ((s8 *) entry + 1), entry);
 }
 
@@ -341,7 +341,7 @@ void gctransitionDll_entrypoint_8(u8 *self, s32 unk_0)
 void gctransitionDll_entrypoint_9(Transition49 *self)
 {
     f32 dt;
-    dt = self->use_intro_clock ? _glintrosyncDll_entrypoint_5() : func_800D8FF8();
+    dt = self->use_intro_clock ? _glintrosyncDll_entrypoint_5() : time_getDelta();
     if (self->entry_id) {
         if (self->anctrl) {
             func_8008ADE4(self->anctrl);

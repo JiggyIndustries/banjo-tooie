@@ -54,7 +54,7 @@ int func_80800048_chmumbopad(Actor *actor)
     if (flag != -1) {
         // Matching: the copy and the second argument are needed for the match.
         flag_arg = flag;
-        return func_800DA298(flag_arg, flag);
+        return flag_getValue(flag_arg, flag);
     }
     return 0;
 }
@@ -66,13 +66,13 @@ int func_80800098_chmumbopad(Actor *actor)
 
     switch (actor->unk6C_0) {
         case 12:
-            return func_800DA298(0x358) != 0 && func_800DA298(0x359) != 0;
+            return flag_getValue(0x358) != 0 && flag_getValue(0x359) != 0;
         case 13:
-            return func_800DA564(0x1CA, 2) != 0;
+            return flag_getMultipleValue(0x1CA, 2) != 0;
         default:
             flag = D_808010EC_chmumbopad[actor->unk6C_0];
             if (flag != -1)
-                return func_800DA298(flag);
+                return flag_getValue(flag);
             return 0;
     }
 }
@@ -82,7 +82,7 @@ void func_80800140_chmumbopad(Actor *actor)
 {
     s32 map_id;
 
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     switch (map_id) {
         case 0xD7:
             actor->unk6C_0 = 0;
@@ -128,7 +128,7 @@ void func_80800140_chmumbopad(Actor *actor)
         case 0x128:
             if (actor->pad6C_21 == 0x144) {
                 actor->unk6C_0 = 13;
-            } else if (func_800DA298(0x376)) {
+            } else if (flag_getValue(0x376)) {
                 actor->unk6C_0 = 15;
             } else {
                 actor->unk6C_0 = 14;
@@ -139,17 +139,17 @@ void func_80800140_chmumbopad(Actor *actor)
             break;
     }
     func_80103140(actor, D_80801084_chmumbopad[actor->unk6C_0][0], actor->unk0->unk16);
-    func_8010A654(actor, func_800DA298(0x64D));
+    func_8010A654(actor, flag_getValue(0x64D));
     if (func_80800098_chmumbopad(actor)) {
         if (func_8010CB84(actor->position, (s32) func_80103EAC(actor))) {
             func_80101FDC(actor, 2);
         } else {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return;
         }
     }
     func_80800014_chmumbopad(actor, actor->actorData, D_80801060_chmumbopad[actor->unk6C_0]);
-    if (func_800F5410(func_800F54E4()) != 13) {
+    if (character_getTransform(character_getActiveIndex()) != 13) {
         _subaddiefade_entrypoint_1(actor, 0x87);
     }
 }
@@ -234,50 +234,50 @@ s32 player;
             actor->unk64_20 = 0;
             break;
         case 3:
-            func_80101180(0x337, 10, 0);
+            event_sendToActorsOfType(0x337, 10, 0);
             break;
         case 4:
-            func_80101180(0x39D, 10, 0);
+            event_sendToActorsOfType(0x39D, 10, 0);
             break;
         case 5:
-            func_80101180(0x39C, 10, 0);
+            event_sendToActorsOfType(0x39C, 10, 0);
             break;
         case 6:
-            func_80101180(0x297, 75, 0);
+            event_sendToActorsOfType(0x297, 75, 0);
             break;
         case 7:
-            func_80101180(0x292, 75, 0);
+            event_sendToActorsOfType(0x292, 75, 0);
             break;
         case 8:
-            func_80101180(0x28E, 75, 8);
+            event_sendToActorsOfType(0x28E, 75, 8);
             break;
         case 9:
-            func_80101180(0x28D, 75, 9);
+            event_sendToActorsOfType(0x28D, 75, 9);
             actor->unk64_20 = 0;
             break;
         case 11:
-            func_80101180(0x3EE, 75, 0);
+            event_sendToActorsOfType(0x3EE, 75, 0);
             actor->unk64_20 = 0;
             break;
         case 10:
-            func_80101180(0x3F5, 75, 0);
+            event_sendToActorsOfType(0x3F5, 75, 0);
             actor->unk64_20 = 0;
             break;
         case 12:
-            func_80101180(0x40E, 75, 12);
+            event_sendToActorsOfType(0x40E, 75, 12);
             actor->unk64_20 = 0;
             break;
         case 13:
-            func_80101180(0x346, 75, 0);
+            event_sendToActorsOfType(0x346, 75, 0);
             break;
         case 14:
-            func_80101180(0x45A, 75, 0);
+            event_sendToActorsOfType(0x45A, 75, 0);
             break;
         case 15:
-            func_80101180(0x457, 75, 0);
+            event_sendToActorsOfType(0x457, 75, 0);
             break;
         case 16:
-            func_80101180(0x4D8, 75, 0);
+            event_sendToActorsOfType(0x4D8, 75, 0);
             break;
     }
     ((MumboPadInfo *) actor->unk0)->unk_2A_5 = !actor->unk64_20;
@@ -290,23 +290,23 @@ s32 player;
 {
     s32 input[6];
 
-    if (func_800F54E4() == player) {
-        if (func_800F5410(player) == 0xD) {
+    if (character_getActiveIndex() == player) {
+        if (character_getTransform(player) == 0xD) {
             func_80015E80(0, input);
             actor->unk74_29 = 1;
-            if (!func_800DA298(0x9B)) {
-                func_800DA544(0x9B);
+            if (!flag_getValue(0x9B)) {
+                flag_setValueTrue(0x9B);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x11DD, 6, actor->position, 0);
             }
-            if (input[1] == 1 && !actor->unk64_20 && !func_800DA298(0x9DE)) {
+            if (input[1] == 1 && !actor->unk64_20 && !flag_getValue(0x9DE)) {
                 switch (actor->unk6C_0) {
                     case 0:
-                        if (!func_800DA298(0x95)) {
+                        if (!flag_getValue(0x95)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 1:
-                        if (!func_800DA564(0x4FC, 4)) {
+                        if (!flag_getMultipleValue(0x4FC, 4)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
@@ -323,17 +323,17 @@ s32 player;
                         func_8080063C_chmumbopad(actor, player);
                         return;
                     case 6:
-                        if (!func_800DA298(0xE9)) {
+                        if (!flag_getValue(0xE9)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 7:
-                        if (!func_800DA298(0x15F)) {
+                        if (!flag_getValue(0x15F)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 8:
-                        if (!func_800DA298(0x160)) {
+                        if (!flag_getValue(0x160)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
@@ -341,8 +341,8 @@ s32 player;
                         func_8080063C_chmumbopad(actor, player);
                         return;
                     case 11:
-                        if (!func_800DA298(0xA05) && !func_800DA298(0x329)) {
-                            if (!func_800DA298(0xA06)) {
+                        if (!flag_getValue(0xA05) && !flag_getValue(0x329)) {
+                            if (!flag_getValue(0xA06)) {
                                 func_8080063C_chmumbopad(actor, player);
                                 return;
                             }
@@ -354,8 +354,8 @@ s32 player;
                         }
                         break;
                     case 10:
-                        if (!func_800DA298(0xA06)) {
-                            if (!func_800DA298(0xA05)) {
+                        if (!flag_getValue(0xA06)) {
+                            if (!flag_getValue(0xA05)) {
                                 func_8080063C_chmumbopad(actor, player);
                                 return;
                             }
@@ -367,18 +367,18 @@ s32 player;
                         }
                         break;
                     case 12:
-                        if (!func_800DA298(0x1E1) || !func_800DA298(0x358) ||
-                            !func_800DA298(0x359) || !func_800DA298(0x35A)) {
+                        if (!flag_getValue(0x1E1) || !flag_getValue(0x358) ||
+                            !flag_getValue(0x359) || !flag_getValue(0x35A)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 13:
-                        if (!func_800DA564(0x1CA, 2)) {
+                        if (!flag_getMultipleValue(0x1CA, 2)) {
                             func_8080063C_chmumbopad(actor, player);
                         }
                         break;
                     case 14:
-                        if (func_800DA298(0x375) && !func_800DA298(0x376)) {
+                        if (flag_getValue(0x375) && !flag_getValue(0x376)) {
                             func_8080063C_chmumbopad(actor, player);
                             return;
                         }
@@ -389,7 +389,7 @@ s32 player;
                         }
                         break;
                     case 15:
-                        if (!func_800DA298(0x373) && func_800DA298(0x6B4)) {
+                        if (!flag_getValue(0x373) && flag_getValue(0x6B4)) {
                             func_8080063C_chmumbopad(actor, player);
                             return;
                         }
@@ -400,35 +400,35 @@ s32 player;
                         }
                         break;
                     case 16:
-                        if (func_800DA298(0x4F3) && !func_800DA298(0x15E)) {
+                        if (flag_getValue(0x4F3) && !flag_getValue(0x15E)) {
                             if (!func_800C0638()) {
-                                if (func_800DA298(0x189)) {
+                                if (flag_getValue(0x189)) {
                                     func_8080063C_chmumbopad(actor, player);
                                     return;
                                 }
-                                if (func_800DA298(0x6DB)) {
+                                if (flag_getValue(0x6DB)) {
                                     _subaddiedialog_entrypoint_11(actor->unk0, 0x150E, 0xE,
                                                                   actor->position, 0x10);
                                     return;
                                 }
                                 _subaddiedialog_entrypoint_11(actor->unk0, 0x150F, 0xE,
                                                               actor->position, 0x10);
-                                func_800DA544(0x6DB);
+                                flag_setValueTrue(0x6DB);
                             }
                         } else if (!func_800C0638()) {
-                            if (func_800DA298(0x6DC)) {
+                            if (flag_getValue(0x6DC)) {
                                 _subaddiedialog_entrypoint_11(actor->unk0, 0x150D, 0xE,
                                                               actor->position, 0x10);
                                 return;
                             }
                             _subaddiedialog_entrypoint_11(actor->unk0, 0x150C, 0xE,
                                                           actor->position, 0x10);
-                            func_800DA544(0x6DC);
+                            flag_setValueTrue(0x6DC);
                         }
                 }
             }
-        } else if (!func_800DA298(0x9A)) {
-            func_800DA544(0x9A);
+        } else if (!flag_getValue(0x9A)) {
+            flag_setValueTrue(0x9A);
             _subaddiedialog_entrypoint_11(actor->unk0, 0x11DC, 6, actor->position, 0);
         }
     }

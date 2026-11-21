@@ -93,7 +93,7 @@ typedef struct {
     s32 flags3C;
     s32 value40;
 } CtorInfo;
-void func_800EE904(f32 *param_0, s32 param_1);
+void ml_vec3f_to_vec3i(f32 *param_0, s32 param_1);
 s32 func_80106790(s32);
 typedef struct {
     u8 b70_a : 7;
@@ -233,7 +233,7 @@ u8 *func_80107C2C(u8 *pos, s32 yaw, u8 *info, s32 entry, u8 *node)
     u8 *actor;
     s32 actor_index;
     s32 i;
-    actor = func_80106668(&actor_index);
+    actor = actorList_pushback(&actor_index);
     ((CtorActor *) actor)->entry = entry;
     ((ActorStateBits *) (actor + 0x72))->state = *(s16 *) (info + 6);
     ((CtorActor *) actor)->position[0] = (f32) ((s32 *) pos)[0];
@@ -426,7 +426,7 @@ s32 func_80108454(s32 actor_id, s32 pos, s32 yaw)
 int func_80108474(s32 actor_id, s32 src_pos, s32 yaw)
 {
     f32 pos[3];
-    func_800EE904(pos, src_pos);
+    ml_vec3f_to_vec3i(pos, src_pos);
     func_80108C90(actor_id, pos, yaw, 0);
 }
 
@@ -439,7 +439,7 @@ s32 func_801084B0(s32 actor_id, s32 **ref)
 
     p = *ref;
     saved = *p;
-    func_800EE904(pos, p + 1);
+    ml_vec3f_to_vec3i(pos, p + 1);
     result = func_80108C90(actor_id, pos, (s32) *(f32 *) ((s8 *) *ref + 0x48), 0);
     *ref = (s32 *) func_80106790(saved);
     return result;
@@ -461,7 +461,7 @@ void func_8010856C(s32 actor_id, u8 *src_pos, u8 *params)
     s8 unk_0[8];
     s32 unk_1;
 
-    func_800EE904((s32 *) ((u8 *) &unk_1 - 4), src_pos);
+    ml_vec3f_to_vec3i((s32 *) ((u8 *) &unk_1 - 4), src_pos);
     *(f32 *) ((u8 *) func_80108DC0(actor_id, (s32 *) ((u8 *) &unk_1 - 4),
                                    (s32) *(f32 *) (params + 4), 0, 0, 0) +
               0x44) = *(f32 *) params;
@@ -481,8 +481,8 @@ int func_801085CC(enum actor_e actor_id, s16 src_pos[3], s32 yaw)
 int func_80108618(s32 actor, s32 game_flag)
 {
     // Matching: "| 0" needed for the match.
-    if (func_800DA298(game_flag | 0)) {
-        func_800FFAB0(actor);
+    if (flag_getValue(game_flag | 0)) {
+        actor_mark_delete(actor);
         return 1;
     }
     return 0;
@@ -648,16 +648,16 @@ void func_80108C14(void)
     s32 iter;
     u16 flag_id;
     s32 *actor;
-    actor = func_801067C4(&iter);
+    actor = actorList_getLast(&iter);
     if (actor != 0) {
         do {
             // Matching: ^ 0 needed for the match.
-            flag_id = *(u16 *) ((char *) func_80100368(actor) + 0x20) ^ 0;
-            if ((flag_id != 0) && (func_800DA298(flag_id & 0xFFFF) != 0)) {
-                func_800FFAB0(actor);
+            flag_id = *(u16 *) ((char *) actor_getActorData(actor) + 0x20) ^ 0;
+            if ((flag_id != 0) && (flag_getValue(flag_id & 0xFFFF) != 0)) {
+                actor_mark_delete(actor);
                 func_800819B4(*(s32 *) ((char *) actor + 0x10));
             }
-            actor = func_8010682C(&iter);
+            actor = actorList_getNext(&iter);
         } while (actor != 0);
     }
 }

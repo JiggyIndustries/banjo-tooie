@@ -4,7 +4,7 @@
 
 extern Actor *func_80106790(Unk80132ED0 *);
 extern void func_800DBEFC(void *, s32, f32 *);
-extern void func_800EE88C(f32 *, void *);
+extern void ml_vec3s_to_vec3f(f32 *, void *);
 extern s32 func_800BBCB8(f32 *, s32, f32, s32, s32 *);
 extern s32 D_808005B0_indrv_fx[];
 extern s32 D_80800608_indrv_fx[];
@@ -52,7 +52,7 @@ void func_80800000_indrv_fx(Unk80132ED0 *actor, s32 bone, f32 scale, s32 count,
         if (bone != -1) {
             func_800DBEFC(actor->unk4, bone, pos);
         } else {
-            func_800EE88C(pos, (u8 *) actor->unk0 + 4);
+            ml_vec3s_to_vec3f(pos, (u8 *) actor->unk0 + 4);
         }
         func_800BBCB8(pos, (s32) pos, scale, count, descriptor);
     }

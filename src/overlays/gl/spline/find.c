@@ -41,7 +41,7 @@ s32 glsplinefind_entrypoint_0(f32 pos[3], f32 node_pos_out[3])
     if (found == 0) {
         return -1;
     }
-    func_800EE84C(node_pos_out, node_pos);
+    ml_vec3i_to_vec3f(node_pos_out, node_pos);
     return glsplinefind_entrypoint_2(node_pos);
 }
 
@@ -57,7 +57,7 @@ int glsplinefind_entrypoint_1(s32 pos)
 s32 glsplinefind_entrypoint_2(actor) Actor *actor;
 {
     f32 pos[3];
-    func_800EE84C(pos, actor);
+    ml_vec3i_to_vec3f(pos, actor);
     return glsplinefind_entrypoint_3(pos);
 }
 
@@ -84,7 +84,7 @@ f32 pos[3];
 
 if (point_count > 0) {
     do {
-        if (func_800EECE0(pos, *point))
+        if (ml_vec3f_is_equal(pos, *point))
             return i;
         j++;
         point++;
@@ -107,14 +107,14 @@ s32 glsplinefind_entrypoint_4(f32 *from, f32 *to)
     SplinePointList *path;
     f32 *point;
     level = func_800D7400();
-    func_800EE84C(from_pos, from);
-    func_800EE84C(to_pos, to);
+    ml_vec3i_to_vec3f(from_pos, from);
+    ml_vec3i_to_vec3f(to_pos, to);
     for (i = 0; i < level->count; i++) {
         path = func_8001B798(((s16 *) func_8001B798(level->spline_list))[i]);
         point_count = path->count;
         point = path->positions[0];
         for (j = 0; j < point_count; j++, point += 3) {
-            if (func_800EECE0(from_pos, point) && func_800EECE0(to_pos, point + 3))
+            if (ml_vec3f_is_equal(from_pos, point) && ml_vec3f_is_equal(to_pos, point + 3))
                 return i;
         }
     }

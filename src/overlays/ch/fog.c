@@ -12,7 +12,7 @@ typedef struct {
     unsigned active : 1;
     unsigned low : 19;
 } FogActiveFlags;
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
 extern void *D_80800A90_chfog;
 typedef struct {
@@ -38,15 +38,15 @@ typedef struct {
         unsigned short low : 10;
     } state;
 } FogState;
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern void func_800E3B50(f32 *, f32 *, f32 *);
 extern void func_800E3980(f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern s32 func_800F54E4(void);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern s32 character_getActiveIndex(void);
 extern s32 func_800F690C(s32);
-extern void func_800EE7F8(f32 *, f32 *);
-extern s32 func_800D90A4(f32 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern s32 timer_reachedZero_dupe(f32 *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void _subaddiefade_entrypoint_1(void *, s32);
 
 // Remove handler: pop the air-drain type.
@@ -60,18 +60,18 @@ void func_80800020_chfog(u8 *actor)
 {
     // Capture the camera position and reset the fog motion vectors.
     func_800E3980(actor + 0x44);
-    func_800EFD24(actor + 4);
-    func_800EFD24(actor + 0x28);
+    ml_vec3f_clear(actor + 4);
+    ml_vec3f_clear(actor + 0x28);
     *(f32 *) (actor + 0x18) = 1.0f;
     *(f32 *) (actor + 0x1C) = 1.0f;
 
     // Select map-specific fog resources and fade behavior.
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0x10D:
-            if (func_800DA298(0x1BD) == 0) {
-                func_800FFAB0(actor);
+            if (flag_getValue(0x1BD) == 0) {
+                actor_mark_delete(actor);
             } else if (((FogInitFlags *) (actor + 0x78))->enabled &&
-                       func_800F6438(func_800F54E4()) != 0) {
+                       func_800F6438(character_getActiveIndex()) != 0) {
                 *(f32 *) (actor + 0x34) = 0.0f;
                 func_800CF2D4(4);
             }
@@ -105,7 +105,7 @@ void func_80800174_chfog(s32 *actor, s32 gfx)
     s32 *actor_176;
 
     // Select the fog render mode and update the map-specific companion.
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0x10D:
             actor_416 = _subaddiefind_entrypoint_2(0x416, 0);
             if (actor_416) {
@@ -136,8 +136,8 @@ void func_80800174_chfog(s32 *actor, s32 gfx)
 
     // Temporarily use a fixed view to render the moving fog layer.
     func_800E41CC();
-    func_800EFA4C(view_pos, 0.0f, 0.0f, 300.0f);
-    func_800EFD24(view_rot);
+    ml_vec3f_assign_value(view_pos, 0.0f, 0.0f, 300.0f);
+    ml_vec3f_clear(view_rot);
     func_800E3BAC(view_pos);
     func_800E3C30(view_rot);
     func_800E3CE8();
@@ -161,9 +161,9 @@ void func_8080032C_chfog(FogState *fog)
     s16 move_dir;
 
     // Occasionally reverse the independent drift directions.
-    if (func_800DC0C0() < 0.01f)
+    if (rand_f() < 0.01f)
         fog->direction_x = -fog->direction_x;
-    if (func_800DC0C0() < 0.01f)
+    if (rand_f() < 0.01f)
         fog->direction_y = -fog->direction_y;
     if (fog->direction_x == 1.0f) {
         if (fog->speed_x < 0.15f)
@@ -194,8 +194,8 @@ void func_8080032C_chfog(FogState *fog)
     // camera mode uses angle changes instead of position displacement.
     func_800E3B50(&cam_pitch, &cam_yaw, &cam_roll);
     func_800E3980(cam_pos);
-    func_800EFB24(cam_delta, cam_pos, fog->prev_pos);
-    if (!func_800F690C(func_800F54E4())) {
+    ml_getdiff_vec3f(cam_delta, cam_pos, fog->prev_pos);
+    if (!func_800F690C(character_getActiveIndex())) {
         if (cam_yaw > 135.0f && cam_yaw < 225.0f) {
             if (cam_delta[0] < -5.0f)
                 move_dir = 1;
@@ -232,7 +232,7 @@ void func_8080032C_chfog(FogState *fog)
         fog->prev_yaw = cam_yaw;
         fog->prev_pitch = cam_pitch;
     }
-    func_800EE7F8(fog->prev_pos, cam_pos);
+    ml_vec3f_copy(fog->prev_pos, cam_pos);
     // Smooth toward the camera-response speeds, otherwise damp the drift.
     // Both damping tests use +0.15f, as in the original code.
     if (move_dir == 1) {
@@ -258,9 +258,9 @@ void func_8080032C_chfog(FogState *fog)
     switch (fog->state.value) {
         case 1:
             if (fog->flags.active) {
-                if (!func_800D90A4(&fog->timer)) {
+                if (!timer_reachedZero_dupe(&fog->timer)) {
                     _subaddiefade_entrypoint_1(
-                        fog, (s32) func_800F10B4(fog->timer, 0.0f, 8.0f, 255.0f, 0.0f));
+                        fog, (s32) ml_map_f(fog->timer, 0.0f, 8.0f, 255.0f, 0.0f));
                 }
             }
         case 2:

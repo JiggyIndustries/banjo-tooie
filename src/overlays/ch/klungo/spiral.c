@@ -12,7 +12,7 @@ extern void _subaddieDll_entrypoint_2();
 extern void func_80105A9C(u8 *, f32);
 extern void func_80105BAC();
 extern f32 D_80800668_chklungospiral[];
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern u8 D_808005F0_chklungospiral[];
 typedef struct {
     u8 pad[0x6C];
@@ -65,12 +65,12 @@ void func_80800060_chklungospiral(Actor *actor)
             func_80105230(actor, D_80800668_chklungospiral);
             if (func_80105A5C(actor)) {
                 func_80800430_chklungospiral(actor);
-                func_800FFAB0(actor);
-                func_800DA544(0x3C);
+                actor_mark_delete(actor);
+                flag_setValueTrue(0x3C);
             }
     }
-    if (func_80100094(actor, 1)) {
-        _suexpression_entrypoint_10(func_80100094(actor, 1), actor->unk0, 0);
+    if (actor_getAdditionalMem(actor, 1)) {
+        _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
     }
 }
 

@@ -27,7 +27,7 @@ typedef struct {
     f32 displayed; // rolls toward target
 } EntryD2574;
 extern EntryD2574 D_8011AFB0[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 func_800FA8E8(s32, s32);
 extern s32 func_800FA874(s32, s32);
 extern s32 func_800FA818(s32, s32);
@@ -196,7 +196,7 @@ void func_800D2574(void)
     f32 dt;
     f32 diff;
     f32 dir;
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     for (i = 0; i < 91; i++) {
         item_id = i + 0xC0;
         slot = func_800D21F0(item_id, D_8011AFB0[i].group);

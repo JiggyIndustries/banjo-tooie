@@ -13,9 +13,9 @@ typedef struct EggSpriteFlags {
     u8 frame : 5;
     u8 pad_1 : 3;
 } EggSpriteFlags;
-extern void *func_80100094(Actor *, u32);
-extern f32 func_800D8FF8(void);
-extern f32 func_800F13C4(f32, f32);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern f32 time_getDelta(void);
+extern f32 ml_remainder_f(f32, f32);
 typedef struct {
     u8 pad_0[0x38];
     u32 pad_1 : 10;
@@ -39,7 +39,7 @@ typedef struct {
     u8 flag : 1;
     u8 rest : 2;
 } EggSub;
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern int func_800F0734(f32 *, f32 *, f32 *, f32, f32, f32 *, f32 *);
 extern void func_800CB840();
 extern void func_800F7BC8();
@@ -83,7 +83,7 @@ typedef struct {
 extern int func_800E3E8C(f32 *, f32);
 extern s32 D_80800E64_suegg[];
 extern void func_8010D254(f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 s32 suegg_entrypoint_18();
 void suegg_entrypoint_22();
 s32 func_80800DC0_suegg();
@@ -99,7 +99,7 @@ void func_8080000C_suegg(s32 *actor)
     u8 *state;
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     // Matching: extra copy of the pointer is needed for the match.
     state = data;
     *(f32 *) ((s8 *) data + 4) = 0.0f;
@@ -113,16 +113,16 @@ void func_80800064_suegg(Actor *actor)
     EggSpriteClock *anim;
     f32 step;
 
-    anim = func_80100094(actor, 0);
-    step = func_800D8FF8() * anim->speed;
+    anim = actor_getAdditionalMem(actor, 0);
+    step = time_getDelta() * anim->speed;
     step += anim->time;
-    anim->time = func_800F13C4(step, (f32) anim->frame_count);
+    anim->time = ml_remainder_f(step, (f32) anim->frame_count);
     ((EggSpriteFlags *) actor->unk0->unk0)->frame = (s32) anim->time % anim->frame_count;
 }
 
 void suegg_entrypoint_1(s32 actor, f32 speed)
 {
-    *(f32 *) func_80100094(actor, 0) = speed;
+    *(f32 *) actor_getAdditionalMem(actor, 0) = speed;
 }
 
 void suegg_entrypoint_15();
@@ -130,7 +130,7 @@ void suegg_entrypoint_15();
 void suegg_entrypoint_2(Actor *actor)
 {
     EggLightState *state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (state->light) {
         if (state->unk_39_20) {
             func_800C8B84(state->light);
@@ -155,7 +155,7 @@ void suegg_entrypoint_4(Actor *actor, s32 explode)
 {
     CodexEggFlags *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (!actor->unk64_17) {
         if (!state->unk_39_40) {
             state->hit = 0;
@@ -166,13 +166,13 @@ void suegg_entrypoint_4(Actor *actor, s32 explode)
                                     actor->scale);
             }
         }
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     }
 }
 
 void suegg_entrypoint_5(Actor *actor)
 {
-    if (!func_80800DC0_suegg(actor, *(s16 *) ((u8 *) func_80100094(actor, 0) + 0x3A))) {
+    if (!func_80800DC0_suegg(actor, *(s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x3A))) {
         (*(EggSub **) actor)->flag = 1;
     }
 }
@@ -186,15 +186,15 @@ s16 suegg_entrypoint_6(u8 *hitbox, s32 out_delta, s32 *out_type)
     actor = func_80106790();
     // Matching: extra copy of the actor pointer is needed for the match.
     actor_addr = actor;
-    state = func_80100094(actor, 0);
-    func_800EFB24(out_delta, actor_addr + 4, actor_addr + 0x18);
+    state = actor_getAdditionalMem(actor, 0);
+    ml_getdiff_vec3f(out_delta, actor_addr + 4, actor_addr + 0x18);
     *out_type = _gcegg_entrypoint_0((u32) *(u32 *) ((s8 *) hitbox + 0x24) >> 0x16);
     return *(s16 *) ((s8 *) state + 0x3A);
 }
 
 s16 suegg_entrypoint_7(void)
 {
-    return *(s16 *) ((s8 *) func_80100094(func_80106790(), 0) + 0x3A);
+    return *(s16 *) ((s8 *) actor_getAdditionalMem(func_80106790(), 0) + 0x3A);
 }
 
 // Returns the index of the closest player the egg's path hits, or -1.
@@ -214,20 +214,20 @@ s32 func_80800390_suegg(Actor *actor)
     f32 height;
     s32 result;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     result = -1;
     if (func_800EA068(0x4000)) {
         suegg_entrypoint_18(actor, delta);
-        func_800EE7F8(pos, actor->position);
+        ml_vec3f_copy(pos, actor->position);
         best_dist = 0.0f;
         firstp = func_800EA068(8);
-        for (i = 0; i < func_800F5898(); i++) {
+        for (i = 0; i < character_getMaxCharacters(); i++) {
             if (func_800F6438(i) && i != *(s16 *) (state + 0x3A)) {
-                func_800F5A00(i, player_pos);
-                dist = func_800EEB40(player_pos, delta);
+                character_getCoords(i, player_pos);
+                dist = ml_vec3f_distance_sq(player_pos, delta);
                 if (result < 0 || dist < best_dist) {
                     if (firstp) {
-                        actor = func_800F53D0(i);
+                        actor = character_getPlayerState(i);
                         _bsfirstp_entrypoint_7(actor, &radius, &height);
                     } else {
                         func_800F551C(i, &radius, unk_5, &height);
@@ -261,20 +261,20 @@ int suegg_entrypoint_9(Actor *actor, s32 param_1)
     f32 prop_dist;
     f32 player_pos[3];
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     hitbox = actor->unk0;
     player = func_80800390_suegg(actor);
     func_800CB840(3, actor);
     *(s16 *) ((u8 *) hitbox + 0x20) = 0;
     suegg_entrypoint_18(actor, delta);
-    func_8010A590(actor);
+    actor_enableCollision(actor);
     prop_hit = func_800CD820(hitbox, delta, actor->position, 38.0f);
     // Whichever of prop and player is closer wins.
     if (prop_hit && player >= 0) {
         prop = func_80106790(prop_hit);
-        prop_dist = func_800EEB40(delta, prop->position);
-        func_800F5A00(player, player_pos);
-        if (func_800EEB40(delta, player_pos) < prop_dist)
+        prop_dist = ml_vec3f_distance_sq(delta, prop->position);
+        character_getCoords(player, player_pos);
+        if (ml_vec3f_distance_sq(delta, player_pos) < prop_dist)
             prop_hit = NULL;
         else
             player = -1;
@@ -290,7 +290,7 @@ int suegg_entrypoint_9(Actor *actor, s32 param_1)
         ((EggHitFlags1081 *) state)->hit = 1;
     }
     func_800CB870();
-    func_8010A570(actor);
+    actor_disableCollision(actor);
     return ((EggHitFlags1081 *) state)->hit;
 }
 
@@ -300,7 +300,7 @@ int suegg_entrypoint_10(s32 hitbox, s32 param_1, s32 other)
     other_ref = &other;
     if (_glhittableDll_entrypoint_6(*other_ref | 0) && _glhittableDll_entrypoint_9(other)) {
         Actor *state = func_80106790(hitbox);
-        state = func_80100094(state, 0);
+        state = actor_getAdditionalMem(state, 0);
         // Matching: the empty triple test and the pointer alias are needed for the match.
         if ((!other && !other) && !other) {
         }
@@ -316,7 +316,7 @@ u8 *suegg_entrypoint_11(s32 param_0, s32 param_1, s32 owner)
     u8 *homing;
 
     actor = func_80108474(param_0, param_1, 0);
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     // Matching: the two empty if (1) blocks are needed for the match.
     if (1) {
     }
@@ -328,7 +328,7 @@ u8 *suegg_entrypoint_11(s32 param_0, s32 param_1, s32 owner)
     state[0x38] = 1;
     *(f32 *) (state + 0x28) = 0.0f;
     *(f32 *) (state + 0x30) = 0.0f;
-    if (func_800D3E40(0xC) && !func_800DA298(0xA31)) {
+    if (cheat_isActive(0xC) && !flag_getValue(0xA31)) {
         homing = state + 0x14;
         _sumissilehome_entrypoint_0(actor, homing);
         _sumissilehome_entrypoint_3(actor, homing, *(s16 *) (state + 0x3A));
@@ -337,7 +337,7 @@ u8 *suegg_entrypoint_11(s32 param_0, s32 param_1, s32 owner)
         state[0x38] = 2;
     }
     _sueggmove_entrypoint_4(actor);
-    func_8010A570(actor);
+    actor_disableCollision(actor);
     if (func_800F693C(owner)) {
         actor[0x75] &= ~0x10;
     } else if (func_800F690C(owner)) {
@@ -352,7 +352,7 @@ int suegg_entrypoint_12(Actor *actor)
     f32 center[3];
     f32 delta[3];
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (func_800D3948()) {
         return 0;
     }
@@ -360,7 +360,7 @@ int suegg_entrypoint_12(Actor *actor)
         return 0;
     }
     func_8010D254(center);
-    func_800EFB24(delta, center, actor->position);
+    ml_getdiff_vec3f(delta, center, actor->position);
     return center[1] < actor->position[1] && actor->position[1] < center[1] + 100.0f &&
            delta[0] * delta[0] + delta[2] * delta[2] < 4900.0f;
 }
@@ -368,7 +368,7 @@ int suegg_entrypoint_12(Actor *actor)
 int suegg_entrypoint_13(Actor *actor)
 {
     f32 *state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     return state[12] > 2.8f && (_sueggmove_entrypoint_3(actor) || state[12] > 3.5f);
 }
 
@@ -376,11 +376,11 @@ int suegg_entrypoint_14(Actor *actor)
 {
     EggTimeState *state;
     f32 limit;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     limit = func_800C5190(func_800A940C(state->owner));
     if (limit > 2.0f)
         limit = 2.0f;
-    return state->timer > limit + limit || !func_800DA298(0x662);
+    return state->timer > limit + limit || !flag_getValue(0x662);
 }
 
 void suegg_entrypoint_15(s32 arg0)
@@ -391,7 +391,7 @@ void suegg_entrypoint_15(s32 arg0)
 void suegg_entrypoint_16(Actor *actor)
 {
     EggHomingState *state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (state->mode != 1) {
         if (state->mode == 2) {
             state->mode = 3;
@@ -402,7 +402,7 @@ void suegg_entrypoint_16(Actor *actor)
     _sueggmove_entrypoint_9(actor);
     func_80800064_suegg(actor);
     suegg_entrypoint_22(actor);
-    state->timer += func_800D8FF8();
+    state->timer += time_getDelta();
 }
 
 // Message handler.
@@ -410,16 +410,16 @@ s32 suegg_entrypoint_17(Actor *actor, s32 msg, s32 player)
 {
     EggEventFlags *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 5: // deflect
             state->hit = 1;
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             return 1;
         case 0x2C: // destroy
             state->unk_39_40 = 1;
-            func_8010A570(actor);
-            func_800FFAB0(actor);
+            actor_disableCollision(actor);
+            actor_mark_delete(actor);
             return 1;
         case 0x92:
             state->unk_39_20 = 1;
@@ -440,7 +440,7 @@ s32 suegg_entrypoint_18(actor, out)
 s32 actor;
 s32 out;
 {
-    func_800EFB24(out, actor + 4, actor + 0x18);
+    ml_getdiff_vec3f(out, actor + 4, actor + 0x18);
 }
 
 // Matching: the unused copy of the output pointer and the base copy are needed for the match.
@@ -448,7 +448,7 @@ s32 suegg_entrypoint_19(s32 actor, s32 out)
 {
     u32 unused = out;
     u32 base = actor;
-    func_800EE7F8(out, base + 0x18);
+    ml_vec3f_copy(out, base + 0x18);
 }
 
 // Matching: the unused copy of the output pointer and the base copy are needed for the match.
@@ -456,7 +456,7 @@ s32 suegg_entrypoint_20(s32 actor, s32 out)
 {
     s32 unused = out;
     s32 base = actor;
-    func_800EE7F8(out, base + 0x28);
+    ml_vec3f_copy(out, base + 0x28);
 }
 
 // Create the attached point light.
@@ -467,7 +467,7 @@ void suegg_entrypoint_21(s32 actor, s32 param_1)
     s32 pos;
     s32 light;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
 
 if (func_800BF8E4() > 0) {
     light = func_800C8A98();
@@ -478,7 +478,7 @@ if (func_800BF8E4() > 0) {
     func_800C8CB8(light, pos);
     func_800C8E84(*(s32 *) ((char *) state + 0x3C), param_1);
     func_800C8E54(*(s32 *) ((char *) state + 0x3C), 0x42A00000, 0x43E10000);
-    func_800EE7F8((s32 *) ((char *) state + 0x40), pos_copy);
+    ml_vec3f_copy((s32 *) ((char *) state + 0x40), pos_copy);
 }
 
 }
@@ -487,12 +487,12 @@ void suegg_entrypoint_22(actor) Actor *actor;
 {
     EggSoundPosition61 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
 
 if (state->light != NULL) {
     if (func_800E3E8C(actor->position, 450.0f) || func_800E3E8C(state->last_pos, 450.0f)) {
         func_800C8CB8(state->light, actor->position);
-        func_800EE7F8(state->last_pos, actor->position);
+        ml_vec3f_copy(state->last_pos, actor->position);
     }
 }
 
@@ -510,7 +510,7 @@ s32 player;
     u8 *state;
 
 if ((func_800D3948() == 0) && (func_800F6CC8(player) != (0 * 0))) {
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     *(u8 *) ((char *) state + 0x39) = (u8) ((*(u8 *) ((char *) state + 0x39) & 0xFF) | 0x40);
     suegg_entrypoint_3(actor);
     return 1;

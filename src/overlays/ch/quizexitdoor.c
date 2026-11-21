@@ -2,7 +2,7 @@
 // sets a flag and despawns.
 #include "common.h"
 
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_80103110();
 extern void func_80101FDC();
 extern int D_80800190_chquizexitdoor[];
@@ -13,12 +13,12 @@ void func_80800000_chquizexitdoor(Actor *actor)
             func_80103110(actor, 0);
             break;
         case 2:
-            if (func_800D90A4(&actor->unk58)) {
-                func_800DA544(0x440);
-                func_800FFAB0(actor);
+            if (timer_reachedZero_dupe(&actor->unk58)) {
+                flag_setValueTrue(0x440);
+                actor_mark_delete(actor);
             }
             *((u8 *) actor + 0x9B) =
-                (u32) func_800F10B4(actor->unk58, 2.0f, 0.0f, 255.0f, 0.0f);
+                (u32) ml_map_f(actor->unk58, 2.0f, 0.0f, 255.0f, 0.0f);
     }
 }
 

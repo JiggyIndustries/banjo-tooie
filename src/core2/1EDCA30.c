@@ -58,7 +58,7 @@ extern LocalModel *func_800B2840(void *);
 extern s32 func_800B2248(LocalModel *);
 extern void func_800B2198(LocalModel *, s32 *, s32 *);
 extern void func_800B237C(LocalModel *, f32 *, f32 *);
-extern void func_800EE940();
+extern void ml_vec3f_to_vec3s();
 extern s32 func_80106790();
 extern void func_800DF7F8(s32, f32, f32);
 typedef struct {
@@ -81,8 +81,8 @@ typedef struct {
     u8 pad_92[4];
     u16 unk_96 : 1, pad_96 : 15;
 } LocalActor_80103508;
-extern void *func_80100368(void);
-extern void *func_800D674C(s32);
+extern void *actor_getActorData(void);
+extern void *asset_load(s32);
 extern void _subaddiefade_entrypoint_9(LocalActor_80103508 *, s32 *);
 extern s16 func_80100D24(void *, s32, s32, s32, s32, s32 *);
 extern void func_800B25D8(void *, LocalModel *, void *);
@@ -94,7 +94,7 @@ extern s16 func_800AE020(void);
 extern s16 func_800D88F8(void);
 extern void func_80102424(LocalActor_80103508 *, s32);
 extern void func_80104460(LocalActor_80103508 *);
-extern void func_8010108C(LocalActor_80103508 *, s32, void *);
+extern void event_sendToActor(LocalActor_80103508 *, s32, void *);
 typedef struct {
     LocalObject *marker;
     u8 pad_4[0x5C];
@@ -135,9 +135,9 @@ typedef struct {
     u32 unk_70_10 : 1;
     u32 pad_70_11 : 21;
 } local_type;
-extern void func_800EE7F8(void *, void *);
-extern void func_800EE88C(s32, s32);
-extern void func_800EF04C();
+extern void ml_vec3f_copy(void *, void *);
+extern void ml_vec3s_to_vec3f(s32, s32);
+extern void ml_vec3f_add();
 typedef struct {
     u8 pad0[0x38];
     f32 unk38;
@@ -147,8 +147,8 @@ typedef struct {
 void func_80103930();
 
 extern void func_800D62E4();
-extern void func_800EE84C(s32, u32 *);
-extern void func_800EF334(s32, f32);
+extern void ml_vec3i_to_vec3f(s32, u32 *);
+extern void ml_vec3f_apply_scale(s32, f32);
 void func_80103328();
 void func_8010381C();
 void func_80103938();
@@ -235,7 +235,7 @@ void func_80103328(actor) LocalActor_80103328 *actor;
             actor->min_y = min_pos[1];
             actor->max_y = max_pos[1];
             func_800B237C(model, center, &unk_4);
-            func_800EE940(actor->marker->center, center);
+            ml_vec3f_to_vec3s(actor->marker->center, center);
             actor->marker->unk_18 = unk_4;
         }
     }
@@ -266,13 +266,13 @@ void func_80103508(LocalActor_80103508 *actor)
     void *unk_7;
     if (!actor->has_resources) {
         marker = actor->marker;
-        info = func_80100368();
+        info = actor_getActorData();
         model_asset = func_801039A4(marker);
         if (!model_asset)
             model_asset = func_801039E4(marker);
         func_80103328(actor);
         if (marker->anim_id)
-            anim_asset = func_800D674C(marker->anim_id);
+            anim_asset = asset_load(marker->anim_id);
         else
             anim_asset = 0;
         unk_4 = actor->unk_7B ? 1 : 0;
@@ -307,7 +307,7 @@ void func_80103508(LocalActor_80103508 *actor)
         if (!actor->floor_tint && func_80102FA0(info, 0x40000))
             func_80104460(actor);
         actor->has_resources = 1;
-        func_8010108C(actor, 0x29, model_asset);
+        event_sendToActor(actor, 0x29, model_asset);
     }
 }
 
@@ -340,7 +340,7 @@ void func_8010381C(actor) LocalActor_8010381C *actor;
         if (actor->floor_tint)
             func_80104504(actor);
         actor->has_resources = 0;
-        func_8010108C(actor, 0x2A, 0);
+        event_sendToActor(actor, 0x2A, 0);
     }
 }
 
@@ -365,7 +365,7 @@ Actor *marker;
     }
     {
         // Matching: `| 0` needed for the match.
-        return func_800D674C(*(u16 *) ((char *) marker + 0x14) | 0);
+        return asset_load(*(u16 *) ((char *) marker + 0x14) | 0);
     }
 }
 
@@ -433,7 +433,7 @@ int func_80103AE4(Actor *marker)
     }
     {
         // Matching: `| 0` needed for the match.
-        return func_800D674C(*(u16 *) ((char *) marker + 0x14) | 0);
+        return asset_load(*(u16 *) ((char *) marker + 0x14) | 0);
     }
 }
 
@@ -537,12 +537,12 @@ return func_800B2824(model_asset);
 void func_80103DFC(Actor *actor, f32 *out_pos)
 {
     if (*(u16 *) (*(u32 *) (u8 *) actor + 0x14) == 0xFFFF) {
-        func_800EE7F8(out_pos, (u8 *) actor + 4);
+        ml_vec3f_copy(out_pos, (u8 *) actor + 4);
         return;
     }
 
 func_80103328(actor);
-func_800EE7F8(out_pos, (u8 *) actor + 4);
+ml_vec3f_copy(out_pos, (u8 *) actor + 4);
 *((f32 *) (out_pos + 1)) +=
     *((f32 *) ((u8 *) actor + 0x38)) *
     (*((s16 *) ((u8 *) actor + 0x88)) +
@@ -580,9 +580,9 @@ f32 func_80103F38(u8 *actor, s32 unk_1)
     func_80103328(actor);
 
 if (unk_1 != 0) {
-    func_800EE88C(unk_1, *(s32 *) actor + 0x1E);
-    func_800EF334(unk_1, *(f32 *) (actor + 0x38));
-    func_800EF04C(unk_1, actor + 4);
+    ml_vec3s_to_vec3f(unk_1, *(s32 *) actor + 0x1E);
+    ml_vec3f_apply_scale(unk_1, *(f32 *) (actor + 0x38));
+    ml_vec3f_add(unk_1, actor + 4);
 }
 
 return *(f32 *) (actor + 0x38) * (u32) *(u16 *) (actor + 0x68);
@@ -612,10 +612,10 @@ marker_ref = &(*actor);
 func_800D62E4(*((u16 *) (((u8 *) (*marker_ref)) + 0x14)), model_asset);
 model = func_800B2840(model_asset);
 func_800B2198(model, &min_pos, &max_pos);
-func_800EE84C(unk_1, &min_pos);
-func_800EE84C(unk_2, &max_pos);
-func_800EF334(unk_1, *((f32 *) (((char *) actor) + 56)));
-func_800EF334(unk_2, *((f32 *) (((char *) actor) + 56)));
+ml_vec3i_to_vec3f(unk_1, &min_pos);
+ml_vec3i_to_vec3f(unk_2, &max_pos);
+ml_vec3f_apply_scale(unk_1, *((f32 *) (((char *) actor) + 56)));
+ml_vec3f_apply_scale(unk_2, *((f32 *) (((char *) actor) + 56)));
 return 1;
 }
 

@@ -7,7 +7,7 @@ extern int D_80802EFC_changlerboss[];
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
 extern void func_800F608C();
 extern void func_80102424();
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern s32 func_800F4AC0(s32, void *, f32);
 extern s32 D_80802DA0_changlerboss[];
 extern s32 func_8010D5DC;
@@ -38,7 +38,7 @@ typedef struct {
     u8 pad_1[0x12];
     AnglerPoint721 local_1[1];
 } AnglerPath721;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F1FF0(f32, f32, f32, f32, f32);
 extern s32 func_80102CF4(Actor *, f32);
 typedef struct {
@@ -71,9 +71,9 @@ typedef struct {
 } AnglerSkeletonState;
 extern s16 D_80803054_changlerboss[6];
 extern u8 D_80803060_changlerboss[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern void func_800EFD24(f32 *);
+extern void ml_vec3f_clear(f32 *);
 extern f32 func_80102D78(u8 *, f32 *);
 typedef struct {
     u8 pad_0[0x7A];
@@ -84,12 +84,12 @@ typedef struct {
 } AnglerRenderFlags;
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern f32 func_80101F24(Actor *);
 extern s32 func_80101E14(Actor *, f32);
 extern s32 _subaddieaudioquick_entrypoint_3(Actor *, f32 *, void *, f32);
 extern Actor *_subaddiefind_entrypoint_2(s32, s32);
-extern void func_800F5A00(s32, f32 *);
+extern void character_getCoords(s32, f32 *);
 typedef struct {
     u8 pad_0[0x90];
     s16 local_0;
@@ -102,7 +102,7 @@ typedef struct {
     f32 local_4[2][6];
 } AnglerData88;
 extern s32 D_80802F80_changlerboss[];
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 typedef struct {
     u8 pad_0[0x90];
     s16 local_0;
@@ -122,13 +122,13 @@ typedef struct {
     u16 unk6E_0 : 9;
 } AnglerBits;
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EF368(f32 *, f32);
-extern void func_800EF214(f32 *, f32, f32, f32);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_set_length(f32 *, f32);
+extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
 extern void func_80102FDC(Actor *, f32);
 extern u8 D_80802FF8_changlerboss[];
 extern s32 func_80102320(Actor *, f32, f32);
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern void func_800BA22C();
 extern void func_800BA568();
 extern void func_800BA994();
@@ -173,10 +173,10 @@ void func_80800018_changlerboss(actor) Actor *actor;
     s32 i;
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     ((AnglerInitializationFlag1121 *) actor)->local_0 = 1;
     ((AnglerMarkerPairFlags1121 *) actor)->local_0 = 3;
-    func_800EE7F8(data + 0x11C, actor->position);
+    ml_vec3f_copy(data + 0x11C, actor->position);
     _subaddiemarker_entrypoint_1(actor, 0x154, 0x32, data + 0xA4, 1);
     _subaddiemarker_entrypoint_1(actor, 0x154, 0x33, data + 0xBC, 1);
     _subaddiemarker_entrypoint_1(actor, 0x154, 0x34, (data + 0xD4), 1);
@@ -191,27 +191,27 @@ void func_80800018_changlerboss(actor) Actor *actor;
         func_808015F4_changlerboss(actor, i, 1);
     }
     func_80109F08(actor, 0x40);
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     if (_glcutDll_entrypoint_20() != 0) {
-        func_800EE7F8(actor->position, (f32 *) (data + 0x104));
+        ml_vec3f_copy(actor->position, (f32 *) (data + 0x104));
         func_80102424(actor, 0x1D);
         func_8010A85C(actor, 1);
         _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80802DA0_changlerboss);
         return;
     }
-    if (func_800DA298(0x377) != 0) {
+    if (flag_getValue(0x377) != 0) {
         func_8010A85C(actor, 1);
-        func_8010A590(actor);
+        actor_enableCollision(actor);
         func_808012E0_changlerboss(actor, 0x1A);
-        func_800EE7F8(actor->position, (f32 *) (data + 0xEC));
+        ml_vec3f_copy(actor->position, (f32 *) (data + 0xEC));
         (*(f32 *) ((s8 *) (actor) + (0x48))) = (f32) (*(f32 *) ((s8 *) (data) + (0xFC)));
         _chintrotext_entrypoint_2(1);
         return;
     }
     func_8010A85C(actor, 2);
     (*(f32 *) ((s8 *) (actor) + (0x58))) = 2.0f;
-    if (func_800DA298(0x1AF) != 0) {
-        func_800EE7F8(actor->position, (f32 *) (data + 0x104));
+    if (flag_getValue(0x1AF) != 0) {
+        ml_vec3f_copy(actor->position, (f32 *) (data + 0x104));
         func_808012E0_changlerboss(actor, 4);
         func_800F608C(player, 1);
         func_800F8294(player, (data + 0xD4));
@@ -264,12 +264,12 @@ void func_808002E0_changlerboss(actor) Actor *actor;
     f32 anim_frac;
     s32 dialog_var;
 
-    data = (char *) func_80100094(actor, 0);
+    data = (char *) actor_getAdditionalMem(actor, 0);
 
     *(s16 *) (data + 0x128) = func_808025AC_changlerboss(actor);
 
     if (func_800F6438(*(s16 *) (data + 0x128))) {
-        func_800F5A00(*(s16 *) (data + 0x128), player_pos);
+        character_getCoords(*(s16 *) (data + 0x128), player_pos);
     } else {
         func_8010D640(player_pos);
 
@@ -290,13 +290,13 @@ if (actor->unk7C_12) {
 
 switch (actor->unk70_10) {
     case 1:
-        func_8010A5B0(actor, actor->unk7C_12);
+        actor_setCollision(actor, actor->unk7C_12);
 
-if (func_800D9078((char *) actor + 0x58)) {
-    func_80101180(0x46C, 8, 0);
+if (timer_reachedZero((char *) actor + 0x58)) {
+    event_sendToActorsOfType(0x46C, 8, 0);
 }
 
-if (!func_800DA298(0x6AD)) {
+if (!flag_getValue(0x6AD)) {
     if (*(u8 *) (data + 0x12E) == 0) {
         *(u8 *) (data + 0x12E) = 1;
 
@@ -306,7 +306,7 @@ if (!func_800DA298(0x6AD)) {
 }
 
 if (*(u8 *) (data + 0x12C) != 0 && *(u8 *) (data + 0x12D) != 0) {
-    func_800F82D4(func_800F54E4(), 0);
+    func_800F82D4(character_getActiveIndex(), 0);
     func_808012E0_changlerboss(actor, 2);
 }
 
@@ -320,7 +320,7 @@ case 2:
 break;
 
 case 3:
-    anim_done = func_800D9078((char *) actor + 0x58);
+    anim_done = timer_reachedZero((char *) actor + 0x58);
 
     blend = func_800F12D4(*(f32 *) ((char *) actor + 0x58), 0.0f, 4.0f, 1.0f, 0.0f);
 
@@ -338,13 +338,13 @@ if (anim_done) {
 break;
 
 case 4:
-    func_8010A5B0(actor, actor->unk7C_12);
+    actor_setCollision(actor, actor->unk7C_12);
     break;
 
 case 5:
     func_80801A10_changlerboss(actor);
 
-if (func_800D9078((char *) actor + 0x58)) {
+if (timer_reachedZero((char *) actor + 0x58)) {
     func_808012E0_changlerboss(actor, 6);
 }
 
@@ -406,7 +406,7 @@ case 9:
 break;
 
 case 11:
-    if (func_800D9078((char *) actor + 0x58)) {
+    if (timer_reachedZero((char *) actor + 0x58)) {
         _subaddieaudioquick_entrypoint_2(actor, (char *) actor + 4, D_80802F44_changlerboss);
 
         func_8010A85C(actor, 1);
@@ -420,7 +420,7 @@ case 11:
 break;
 
 case 13:
-    if (func_800D9078((char *) actor + 0x58)) {
+    if (timer_reachedZero((char *) actor + 0x58)) {
         func_808012E0_changlerboss(actor, 0xE);
     }
 
@@ -473,7 +473,7 @@ if (*(s16 *) (data + 0x94) == 0) {
     }
 }
 
-if (func_800D9078((char *) actor + 0x58)) {
+if (timer_reachedZero((char *) actor + 0x58)) {
     if (*(s16 *) (data + 0x94) > 0) {
         func_808012E0_changlerboss(actor, 0x12);
     }
@@ -517,7 +517,7 @@ break;
 case 20:
     func_80801AF0_changlerboss(actor);
 
-if (func_800D9078((char *) actor + 0x58)) {
+if (timer_reachedZero((char *) actor + 0x58)) {
     func_808012E0_changlerboss(actor, 0x15);
 }
 
@@ -571,9 +571,9 @@ case 26:
     func_80801BC8_changlerboss(actor);
 
 if (*(u8 *) (data + 0x12B) == 0) {
-    if (func_800D90A4((char *) actor + 0x58)) {
-        if (func_800EEB40((char *) actor + 4, player_pos) < 1960000.0f) {
-            dialog_var = func_800DC128(0, 4);
+    if (timer_reachedZero_dupe((char *) actor + 0x58)) {
+        if (ml_vec3f_distance_sq((char *) actor + 4, player_pos) < 1960000.0f) {
+            dialog_var = rand_iBounded(0, 4);
 
             _subaddiedialog_entrypoint_11(*(s32 *) ((char *) actor + 0), dialog_var + 0x1037, 0x144,
                                           (char *) actor + 4, 0xB4);
@@ -612,7 +612,7 @@ s32 func_80800B7C_changlerboss(u8 *actor, s32 message, s32 arg)
     u8 *slot;
     s32 i;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (message) {
         case 0x3D:
             switch (arg) {
@@ -637,7 +637,7 @@ case 0x2E:
 case 0xB:
     if (arg != 0xE) {
         if (arg == 0x19) {
-            func_80101180(0x46C, 7, 0);
+            event_sendToActorsOfType(0x46C, 7, 0);
             func_808021E4_changlerboss(actor, 0xE, 0x10);
             return 4;
         }
@@ -659,16 +659,16 @@ case 0xA:
     }
     break;
 case 0x49:
-    if (func_800DA298(0x377) == 0 || _glcutDll_entrypoint_20() != 0) {
+    if (flag_getValue(0x377) == 0 || _glcutDll_entrypoint_20() != 0) {
         func_80801DA0_changlerboss(actor);
     }
     break;
 case 0x32:
     data[0x12C] = 1;
-    func_800F82D4(func_800F54E4(), 2);
+    func_800F82D4(character_getActiveIndex(), 2);
     break;
 case 0x95:
-    if (!func_800DA298(0x377)) {
+    if (!flag_getValue(0x377)) {
         func_80108B04(actor, 0);
     }
     if (data[0x12A] != 0) {
@@ -687,14 +687,14 @@ case 0x9F:
     func_808012E0_changlerboss(actor, 0x1C);
     break;
 case 0xA2:
-    if (!((Actor *) actor)->unk7C_12 || func_800DA298(0x377)) {
+    if (!((Actor *) actor)->unk7C_12 || flag_getValue(0x377)) {
         return 0;
     }
     if (*(s16 *) (data + 0x92) == 0) {
         for (i = 0, slot = data; i != 6; i++, slot++) {
 
 if (slot[0x1B] == 0) {
-    func_800EE7F8(&B_808030B0_changlerboss, &((Vec3f *) (data + 0x3C))[i]);
+    ml_vec3f_copy(&B_808030B0_changlerboss, &((Vec3f *) (data + 0x3C))[i]);
     func_80101074(&B_808030B0_changlerboss);
     return 1;
 }
@@ -702,7 +702,7 @@ if (slot[0x1B] == 0) {
 }
 return 0;
 }
-func_800EE7F8(&B_808030B0_changlerboss, data + 0x84);
+ml_vec3f_copy(&B_808030B0_changlerboss, data + 0x84);
 func_80101074(&B_808030B0_changlerboss);
 break;
 case 0x1F:
@@ -722,7 +722,7 @@ default:
         s32 i;
         u8 *marker;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         value = 0;
         for (i = 1; i < 27; i++) {
             func_800DF744(i, data[i]);
@@ -744,7 +744,7 @@ default:
         s32 *local_0;
         s32 local_1;
         s32 *local_2;
-        local_2 = func_80100094(actor, 0);
+        local_2 = actor_getAdditionalMem(actor, 0);
         local_0 = (char *) local_2;
         do {
             if ((*((s32 *) (((char *) local_2) + 0xA0))) != 0) {
@@ -764,11 +764,11 @@ default:
         u32 hit_id;
         s32 boil_index;
 
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         hit_id = (actor->unk0->unk18 << 11) >> 28;
-        if (func_800DA298(0x377)) {
+        if (flag_getValue(0x377)) {
             if (actor->unk70_10 == 0x1A) {
-                _subaddiedialog_entrypoint_11(actor->unk0, func_800DC128(0, 3) + 0x103B, 0x144,
+                _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0, 3) + 0x103B, 0x144,
                                               actor->position, 0xB4);
                 func_808012E0_changlerboss(actor, 0x1B);
             }
@@ -827,7 +827,7 @@ s32 state;
 {
     AnglerData88 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     func_80102424(actor, state);
     switch (state) {
         case 2:
@@ -841,11 +841,11 @@ s32 state;
             actor->unk58 = 4.0f;
             return;
         case 5:
-            actor->unk58 = func_800DC178(4.0f, 6.0f);
+            actor->unk58 = rand_fBounded(4.0f, 6.0f);
             return;
         case 6:
         case 14:
-            if (func_800EEB40(actor->position, data->local_4[data->local_0]) < 640000.0f) {
+            if (ml_vec3f_distance_sq(actor->position, data->local_4[data->local_0]) < 640000.0f) {
                 data->local_0 ^= 1;
             }
             func_80109FE8(actor, 1);
@@ -857,7 +857,7 @@ s32 state;
             data->local_2 = 0.0f;
             return;
         case 13:
-            actor->unk58 = func_800DC178(2.0f, 3.0f);
+            actor->unk58 = rand_fBounded(2.0f, 3.0f);
             return;
         case 8:
             if (func_80801C50_changlerboss(actor) < 4) {
@@ -885,7 +885,7 @@ s32 state;
             func_80109FE8(actor, 0);
             return;
         case 20:
-            actor->unk58 = func_800DC178(1.5f, 2.5f);
+            actor->unk58 = rand_fBounded(1.5f, 2.5f);
             return;
         case 24:
             func_800FDC28(0);
@@ -898,7 +898,7 @@ s32 state;
             return;
         case 26:
             func_80109FE8(actor, 1);
-            actor->unk58 = func_800DC178(5.0f, 8.0f);
+            actor->unk58 = rand_fBounded(5.0f, 8.0f);
             return;
         case 27:
         case 28:
@@ -917,7 +917,7 @@ s32 state;
     s32 flag;
     s32 val;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     data[boil + 0x1B] = state;
     for (j = 0; j != 3; j++) {
         k = 0;
@@ -937,10 +937,10 @@ void func_808016A8_changlerboss(s32 actor)
 {
     s32 index;
     s32 data;
-    index = func_80100094(actor, 0);
+    index = actor_getAdditionalMem(actor, 0);
     data = index;
     while (1) {
-        index = func_800DC128(0, 6);
+        index = rand_iBounded(0, 6);
         if (*(u8 *) ((char *) (data + index) + 0x1B) == 1) {
             break;
         }
@@ -957,14 +957,14 @@ s32 choice;
 {
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
         case 0x1027:
         case 0x1028:
             func_800FDC28(5);
             func_80802288_changlerboss(actor);
-            _plcamera_entrypoint_8(func_800F54E4());
-            func_800DA544(0x1AF);
+            _plcamera_entrypoint_8(character_getActiveIndex());
+            flag_setValueTrue(0x1AF);
             _gcfrontend_entrypoint_9(0x26);
             func_808016A8_changlerboss(actor);
             func_808012E0_changlerboss(actor, 6);
@@ -977,7 +977,7 @@ s32 choice;
                 return;
             }
             func_80108B04(actor, 3);
-            func_800DA544(0x377);
+            flag_setValueTrue(0x377);
             return;
         case 0x102B:
             func_80802288_changlerboss(actor);
@@ -1020,7 +1020,7 @@ void func_808018E8_changlerboss(u8 *actor)
 {
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     (*(f32 *) ((s8 *) (actor) + (0x24))) = 10.0f;
     if ((*(u8 *) ((s8 *) (data) + (0x12F))) != 0) {
         (*(f32 *) ((s8 *) (data) + (0x98))) = 900.0f;
@@ -1034,11 +1034,11 @@ Actor *actor;
 {
     AnglerBossApproach *approach;
 
-    approach = func_80100094(actor, 0);
+    approach = actor_getAdditionalMem(actor, 0);
     *(f32 *) &actor->actorData[3] =
-        func_800F15F8(*(f32 *) &actor->actorData[3], approach->local_1, func_800D8FF8() * 600.0f);
+        func_800F15F8(*(f32 *) &actor->actorData[3], approach->local_1, time_getDelta() * 600.0f);
     func_8010B990(actor, 6);
-    if (func_800EEB40(actor->position,
+    if (ml_vec3f_distance_sq(actor->position,
                       ((AnglerBossWaypoint *) ((u8 *) approach + 0xA4))[approach->local_0].local_0) <
         160000.0f) {
         if (approach->local_2) {
@@ -1056,8 +1056,8 @@ void func_80801A10_changlerboss(Actor *actor)
     f32 angles[2];
     f32 dt;
 
-    path = (AnglerPath721 *) func_80100094(actor, 0);
-    dt = func_800D8FF8();
+    path = (AnglerPath721 *) actor_getAdditionalMem(actor, 0);
+    dt = time_getDelta();
     func_800F18FC(actor->position, path->local_1[path->local_0].local_0, angles);
     actor->unk50 = angles[0];
     actor->unk54 = angles[1];
@@ -1074,9 +1074,9 @@ s32 func_80801AF0_changlerboss(Actor *actor)
     f32 angles[2];
     f32 dt;
     f32 target_pos[3];
-    aim = func_80100094(actor, 0);
-    dt = func_800D8FF8();
-    func_800F5A00(aim->local_0, target_pos);
+    aim = actor_getAdditionalMem(actor, 0);
+    dt = time_getDelta();
+    character_getCoords(aim->local_0, target_pos);
     func_800F18FC(actor->position, target_pos, angles);
     actor->unk50 = angles[0];
     actor->unk54 = angles[1];
@@ -1090,9 +1090,9 @@ s32 func_80801AF0_changlerboss(Actor *actor)
 void func_80801BC8_changlerboss(Actor *actor)
 {
     f32 *data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (actor->position[1] < data[0x3C]) {
-        actor->position[1] += func_800D8FF8() * 120.0f;
+        actor->position[1] += time_getDelta() * 120.0f;
         if (actor->position[1] > data[0x3C])
             actor->position[1] = data[0x3C];
     }
@@ -1105,7 +1105,7 @@ Actor *actor;
     AnglerPiecesState *pieces;
     s32 count;
     s32 i;
-    pieces = func_80100094(actor, 0);
+    pieces = actor_getAdditionalMem(actor, 0);
     count = 0;
     for (i = 0; i < 6; i++) {
         if (pieces->local_0[i] != 2)
@@ -1126,13 +1126,13 @@ void func_80801D0C_changlerboss(s32 *actor)
     u8 *data;
     u8 *light;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     light = func_801084B0(0x298, &actor);
     (*(s32 *) ((s8 *) (light) + (0x3C))) = (s32) *actor;
     (*(s32 *) ((s8 *) (data) + (0xA0))) = (s32) (*(s32 *) ((s8 *) (light) + (0)));
     _subaddieDll_entrypoint_0(light);
     func_8010A800(light, 2);
-    func_8010A570(light);
+    actor_disableCollision(light);
     (*(u8 *) ((s8 *) (light) + (0x65))) = (u8) ((*(u8 *) ((s8 *) (light) + (0x65))) & 0xFFFE);
     _subaddieskeleton_entrypoint_2(*actor, 0xB, light + 4);
 }
@@ -1141,14 +1141,14 @@ int func_80801DA0_changlerboss(Actor *actor)
 {
     Actor *data;
     Actor *light;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     light = func_801084B0(0x45E, &actor);
     func_80102FDC(light, *(f32 *) ((char *) actor + 0x38));
     *(s32 *) ((char *) light + 0x3C) = (s32) *(s32 *) ((char *) actor + 0x0);
     *(s32 *) ((char *) data + 0x9C) = (s32) *(s32 *) ((char *) light + 0x0);
     if (_glcutDll_entrypoint_20() != 0) {
         func_80102424(light, 2);
-    } else if (func_800DA298(0x1AF) != 0) {
+    } else if (flag_getValue(0x1AF) != 0) {
         func_80102424(light, 3);
     }
     return actor;
@@ -1163,19 +1163,19 @@ void func_80801E3C_changlerboss(actor) Actor *actor;
     Actor *flare;
     f32 speed;
 
-    func_800F5A00(*(s16 *) ((u8 *) func_80100094(actor, 0) + 0x128), target_pos);
+    character_getCoords(*(s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x128), target_pos);
     if (_subaddieskeleton_entrypoint_2(actor->unk0, 0xB, mouth_pos)) {
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         flare = func_80108528(0x45F, mouth_pos, 0, &actor);
-        func_800EFB24((f32 *) ((u8 *) flare + 0x28), target_pos, flare->position);
+        ml_getdiff_vec3f((f32 *) ((u8 *) flare + 0x28), target_pos, flare->position);
         ((AnglerBits *) flare)->unk6E_0 = *(s16 *) (data + 0x128);
         if (*(s16 *) (data + 0x92) == 0) {
             speed = 1000.0f;
         } else {
-            speed = func_800F10B4(*(s16 *) (data + 0x96), 1.0f, 3.0f, 2000.0f, 1500.0f);
+            speed = ml_map_f(*(s16 *) (data + 0x96), 1.0f, 3.0f, 2000.0f, 1500.0f);
             flare->unk64_20 = 1;
         }
-        func_800EF368((f32 *) ((u8 *) flare + 0x28), speed);
+        ml_vec3f_set_length((f32 *) ((u8 *) flare + 0x28), speed);
         *(void **) ((u8 *) flare + 0x3C) = actor->unk0;
     }
 }
@@ -1189,16 +1189,16 @@ void func_80801F54_changlerboss(actor) Actor *actor;
     Actor *bubble;
     _subaddieskeleton_entrypoint_2(actor->unk0, 10, bone_pos);
     for (i = 0; i < 3; i++) {
-        func_800EE7F8(spawn_pos, bone_pos);
-        func_800EF214(spawn_pos, actor->rotation[0] + (func_800DC178(-10.0f, 10.0f)),
-                      actor->rotation[1] + (func_800DC178(-10.0f, 10.0f)),
-                      func_800DC178(200.0f, 300.0f));
+        ml_vec3f_copy(spawn_pos, bone_pos);
+        ml_translateAngleDist_3D(spawn_pos, actor->rotation[0] + (rand_fBounded(-10.0f, 10.0f)),
+                      actor->rotation[1] + (rand_fBounded(-10.0f, 10.0f)),
+                      rand_fBounded(200.0f, 300.0f));
         bubble = (Actor *) func_80108528(0x460, spawn_pos, 0, &actor);
         if (bubble) {
-            func_800EFB24((f32 *) &bubble->actorData[4], bubble->position, bone_pos);
-            func_800EF368((f32 *) &bubble->actorData[4], func_800DC178(1000.0f, 1400.0f));
+            ml_getdiff_vec3f((f32 *) &bubble->actorData[4], bubble->position, bone_pos);
+            ml_vec3f_set_length((f32 *) &bubble->actorData[4], rand_fBounded(1000.0f, 1400.0f));
             bubble->unk3C = actor->unk0;
-            func_80102FDC(bubble, func_800DC178(0.8f, 1.2f));
+            func_80102FDC(bubble, rand_fBounded(0.8f, 1.2f));
         }
     }
 }
@@ -1212,7 +1212,7 @@ void func_80802108_changlerboss(Actor *actor)
     f32 *pos_ptr;
     Actor *spawned;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     boss_ref = actor->unk0;
     pos_ptr = NULL;
     func_800FFA88(state->local_1);
@@ -1245,7 +1245,7 @@ u32 flags;
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (state[0x12B]) {
         _capod_entrypoint_14();
         flags |= 0x2000;
@@ -1258,7 +1258,7 @@ void func_80802288_changlerboss(s32 actor)
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (state[0x12B] != 0) {
         _capod_entrypoint_14();
         state[0x12B] = 0;
@@ -1272,7 +1272,7 @@ void func_808022C4_changlerboss(Actor *actor)
     u8 *data;
     state_id = actor->unk70_10;
     if (state_id != 0xB && state_id != 0xC && state_id >= 5 && state_id < 0x19) {
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         if (*(s16 *) (data + 0x92) == 0) {
             count = func_80801C50_changlerboss(actor);
         } else {
@@ -1286,12 +1286,12 @@ void func_80802340_changlerboss(actor) Actor *actor;
 {
     switch (func_801022E4(actor)) {
         case 0x3EC:
-            if (func_80102320(actor, 0.25f, 0.8f) && func_800DC298(0.15f)) {
+            if (func_80102320(actor, 0.25f, 0.8f) && rand_percentChance(0.15f)) {
                 func_80802430_changlerboss(actor);
             }
             break;
         case 0x330:
-            if (func_80102320(actor, 0.25f, 0.75f) && func_800DC298(0.1f)) {
+            if (func_80102320(actor, 0.25f, 0.75f) && rand_percentChance(0.1f)) {
                 func_80802430_changlerboss(actor);
             }
             _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80802FF8_changlerboss,
@@ -1313,7 +1313,7 @@ Actor *actor;
     f32 scale;
     if (actor->unk7C_12) {
         _subaddieskeleton_entrypoint_2(actor->unk0, 10, bone_pos);
-        particle_id = func_800DC128(1, 3);
+        particle_id = rand_iBounded(1, 3);
         emitter = func_800B53A4(particle_id);
         scale = actor->scale * 1.3f;
         func_800BABB8(emitter, bone_pos, NULL, 1.0f, &D_80803008_changlerboss);
@@ -1333,7 +1333,7 @@ s32 func_808025AC_changlerboss(s32 unk_0)
     found = func_8010D290(0x400);
     result = found;
     if (result == (-1)) {
-        result = func_800F54E4();
+        result = character_getActiveIndex();
     }
     return result;
 }
@@ -1342,7 +1342,7 @@ void func_808025EC_changlerboss(Actor *actor)
 {
     s32 i;
     AnglerSkeletonState *state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 6; i++) {
         _subaddieskeleton_entrypoint_2(actor->unk0, D_80803054_changlerboss[i],
                                        state->local_0[i]);
@@ -1360,8 +1360,8 @@ void func_80802680_changlerboss(Actor *actor)
     f32 *boil_pos;
     s32 emitter;
     s32 i;
-    dt = func_800D8FF8();
-    state = func_80100094(actor, 0);
+    dt = time_getDelta();
+    state = actor_getAdditionalMem(actor, 0);
     func_80103DFC(actor, spawn_pos);
     spawn_pos[1] -= 600.0f;
     for (i = 0, slot = state; i < 6; i++, slot += 4) {
@@ -1374,7 +1374,7 @@ void func_80802680_changlerboss(Actor *actor)
             // Matching: empty blocks steer IDO.
             if (1) {
             }
-            scale = func_800F10B4(*(f32 *) (slot + 0x24), 0.0f, 2.0f, 0.75f, 1.0f);
+            scale = ml_map_f(*(f32 *) (slot + 0x24), 0.0f, 2.0f, 0.75f, 1.0f);
             *(f32 *) (slot + 0x24) -= dt;
             emitter = func_800B53A4(1);
             func_800BABB8(emitter, boil_pos, spawn_pos, scale, &D_80803060_changlerboss);
@@ -1387,7 +1387,7 @@ void func_808027F8_changlerboss(actor) u8 *actor;
 {
     f32 vec[3];
     f32 value;
-    func_800EFD24(vec);
+    ml_vec3f_clear(vec);
     value = func_80102D78(actor, vec);
     *(f32 *) (actor + 0x54) = value;
     *(f32 *) (actor + 0x48) = value;
@@ -1422,7 +1422,7 @@ void func_80802888_changlerboss(Actor *actor)
             func_800C8E84(*(s32 *) &actor->unk54, color);
             break;
         case 2:
-            done = func_800D9078(&actor->unk58);
+            done = timer_reachedZero(&actor->unk58);
             fade = func_800F12D4(actor->unk58, 0.0f, 0.4f, 1.0f, 0.3f);
             faded_scale = actor->scale * fade;
             actor->unk64_16 = 1;

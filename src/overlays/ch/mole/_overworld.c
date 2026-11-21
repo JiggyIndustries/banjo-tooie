@@ -17,9 +17,9 @@ s32 func_80800000_chmole_overworld(Actor *actor, s32 message, OverworldMoleEvent
     switch (message) {
         case 0x2F:
             if (event.half[1] == 3) {
-                func_800D175C(D_808001E0_chmole_overworld[(s32) actor->unk54],
+                inventory_addValue(D_808001E0_chmole_overworld[(s32) actor->unk54],
                               func_800D1A6C(D_808001E0_chmole_overworld[(s32) actor->unk54]) -
-                                  func_800D1A04(D_808001E0_chmole_overworld[(s32) actor->unk54]));
+                                  inventory_getValue(D_808001E0_chmole_overworld[(s32) actor->unk54]));
                 break;
             }
             return _sumole_entrypoint_3(actor, message, event.word,

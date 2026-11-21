@@ -19,8 +19,8 @@ void func_800D9290()
 {
     s32 i;
     i = 0;
-    while (i < func_800F5898()) {
-        if (func_800F6BE4(i)) {
+    while (i < character_getMaxCharacters()) {
+        if (character_existsAtIndex(i)) {
             func_800F8EE4(i);
         }
         i++;
@@ -49,8 +49,8 @@ void func_800D9330(u32 state)
     // Matching: the copy through `| 0` is needed for the match.
     state_copy = state | 0;
     i = 0;
-    while (i < func_800F5898()) {
-        if (func_800F6BE4(i)) {
+    while (i < character_getMaxCharacters()) {
+        if (character_existsAtIndex(i)) {
             func_800F78C8(i, state_copy);
         }
         i++;

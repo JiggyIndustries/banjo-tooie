@@ -13,7 +13,7 @@ extern s32 D_80800574_fxegg[];
 extern u8 D_808005B0_fxegg[];
 extern u8 D_808005D8_fxegg[];
 extern u8 D_80800614_fxegg[];
-extern void func_800EFA20(f32 *, f32 *, f32);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
 extern void func_800BA930(s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_80800630_fxegg[];
 extern s32 D_80800658_fxegg[];
@@ -110,7 +110,7 @@ s32 fxegg_entrypoint_5(f32 *pos, f32 *velocity, f32 unk_2)
     f32 vel[3];
     emitter = _fxdlsmoke_entrypoint_0();
     if (velocity) {
-        func_800EFA20(vel, velocity, 0.15f);
+        ml_getScaledVec3f(vel, velocity, 0.15f);
         func_800BA930(emitter, (s16) vel[0], (s16) (vel[1] + 60.0f), (s16) vel[2],
                       (s16) vel[0], (s32) (vel[1] + 100.0f), (s16) vel[2]);
     }

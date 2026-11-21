@@ -30,9 +30,9 @@ typedef struct {
     u8 pad[24];
     VertexD89C8 vertices[1];
 } MeshD89C8;
-extern f32 func_800EEAD4(f32 *, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_80019CD4(void);
 extern void func_80019750(f32 *, f32 *, f32, f32 *);
 extern void func_80019224(f32 *, f32 *);
@@ -50,10 +50,10 @@ typedef struct {
     LocalVertex vertices[1];
 } LocalVertexList;
 extern void func_8001980C(f32 *, f32 *, f32, f32 *);
-extern void func_800EE97C(f32 *, f32 *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_cross_product(f32 *, f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern f32 mlAbsF(f32);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern s32 D_8012C030;
 s32 func_800D8988();
 
@@ -134,7 +134,7 @@ s32 func_800D89C8(s16 block, s32 slot, f32 *pos, f32 *rot, f32 scale, f32 *param
     if (!attach->active)
         return 0;
     attach->active = 0;
-    if (func_800EEAD4(cur_point, attach->point) > 0.1f)
+    if (ml_vec3f_distance(cur_point, attach->point) > 0.1f)
         return 0;
     for (i = 0; i < 3; i++) {
         vertex = attach->indices[i] + mesh->vertices;
@@ -142,9 +142,9 @@ s32 func_800D89C8(s16 block, s32 slot, f32 *pos, f32 *rot, f32 scale, f32 *param
             tri[i][j] = vertex->xyz[j];
         }
     }
-    func_800EFB24(edge1, tri[1], tri[0]);
-    func_800EFB24(edge2, tri[2], tri[0]);
-    func_800EFA4C(point,
+    ml_getdiff_vec3f(edge1, tri[1], tri[0]);
+    ml_getdiff_vec3f(edge2, tri[2], tri[0]);
+    ml_vec3f_assign_value(point,
                   tri[0][0] + attach->weight_0 * edge1[0] + edge2[0] * attach->weight_1,
                   tri[0][1] + attach->weight_0 * edge1[1] + edge2[1] * attach->weight_1,
                   tri[0][2] + attach->weight_0 * edge1[2] + edge2[2] * attach->weight_1);
@@ -175,7 +175,7 @@ void func_800D8B80(s16 block, s32 slot, f32 *pos, f32 *rot, f32 scale, f32 *para
     LocalAttachment *attach;
     f32 abs_val;
     attach = func_800D8988(block, slot);
-    func_800EE7F8(attach->point, point);
+    ml_vec3f_copy(attach->point, point);
     func_80019CD4();
     func_8001980C(pos, rot, scale, param_5);
     func_80019224(local_point, point);
@@ -186,16 +186,16 @@ void func_800D8B80(s16 block, s32 slot, f32 *pos, f32 *rot, f32 scale, f32 *para
         for (j = 0; j < 3; j++)
             tri[i][j] = vertex->xyz[j];
     }
-    func_800EFB24(edge1, tri[1], tri[0]);
-    func_800EFB24(edge2, tri[2], tri[0]);
-    func_800EE97C(normal, edge1, edge2);
+    ml_getdiff_vec3f(edge1, tri[1], tri[0]);
+    ml_getdiff_vec3f(edge2, tri[2], tri[0]);
+    ml_vec3f_cross_product(normal, edge1, edge2);
     if (100000.0f < normal[0] || 100000.0f < normal[1] || 100000.0f < normal[2] ||
         normal[0] < (-100000.0f) || normal[1] < (-100000.0f) || normal[2] < (-100000.0f)) {
         normal[0] *= 0.00001f;
         normal[1] *= 0.00001f;
         normal[2] *= 0.00001f;
     }
-    if (func_800EEF94(normal) < 0.001f) {
+    if (ml_vec3f_magnitude(normal) < 0.001f) {
         attach->active = 0;
         return;
     }
@@ -208,10 +208,10 @@ void func_800D8B80(s16 block, s32 slot, f32 *pos, f32 *rot, f32 scale, f32 *para
     if (scratch < abs_val)
         axis = 2;
     axis_u = (axis + 1) % 3;
-    func_800EFA4C(row_u, local_point[axis_u] - tri[0][axis_u], edge1[axis_u],
+    ml_vec3f_assign_value(row_u, local_point[axis_u] - tri[0][axis_u], edge1[axis_u],
                   edge2[axis_u]);
     axis_v = (axis + 2) % 3;
-    func_800EFA4C(row_v, local_point[axis_v] - tri[0][axis_v], edge1[axis_v],
+    ml_vec3f_assign_value(row_v, local_point[axis_v] - tri[0][axis_v], edge1[axis_v],
                   edge2[axis_v]);
     scratch = row_u[1] * row_v[2] - row_v[1] * row_u[2];
     attach->weights[0] = (row_u[0] * row_v[2] - row_v[0] * row_u[2]) / scratch;

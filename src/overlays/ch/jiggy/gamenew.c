@@ -8,7 +8,7 @@ extern s32 D_80803AE0_chjiggygamenew[][3];
     (((local_0[0] - local_1[0]) * (local_0[0] - local_1[0])) +                                     \
      ((local_0[1] - local_1[1]) * (local_0[1] - local_1[1])))
 extern Actor *func_80106790(Unk80132ED0 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void func_800E4140(f32 *, f32 *);
 typedef struct {
     s8 unk0;
@@ -33,7 +33,7 @@ typedef struct {
     u8 pad1E0[0x28];
     s8 unk208[20];
 } JiggyGameData;
-extern u8 *func_80100094(Actor *, s32);
+extern u8 *actor_getAdditionalMem(Actor *, s32);
 extern void rom_read_word(u32, u32 *);
 typedef struct {
     s8 local_0;
@@ -51,7 +51,7 @@ typedef struct {
     s8 local_1[20];
     s8 local_2[20];
 } JiggyGameData88;
-extern f32 func_800DC1AC(void);
+extern f32 rand2_f(void);
 typedef struct {
     u8 pad_0[4];
     u16 local_0;
@@ -106,16 +106,16 @@ extern void func_800E0AF0(void *, f32);
 extern void func_800E0C20(void *, u8, f32, f32, f32, f32);
 extern void func_800E0AFC(void *, u8, f32, f32, f32, f32);
 extern void func_800E0B8C(void *, u8, f32, f32, f32, f32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
-extern void func_800EF334(f32 *, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern f32 func_80013970(f32);
-extern s32 func_800D90A4(f32 *);
-extern s32 func_800D91EC(f32 *, f32);
+extern s32 timer_reachedZero_dupe(f32 *);
+extern s32 timer_reachedValueInc(f32 *, f32);
 typedef struct {
     s32 unk0 : 8;
     s32 unk1 : 8;
@@ -133,7 +133,7 @@ typedef struct {
     u8 pad_0[0x90];
     s16 local_0;
 } JiggyGameEvent441;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800CE980(s32, f32, s32);
 typedef struct {
     struct {
@@ -144,11 +144,11 @@ typedef struct {
     u32 w0, w1;
 } GfxW;
 extern void func_800DE498(GfxW **, f32 *, f32 *, f32, f32 *, s32);
-extern s32 func_800D674C(s32);
+extern s32 asset_load(s32);
 extern void func_800DF830(s32);
 extern void *func_800E81D0(void);
 extern void _fxkern_entrypoint_3(f32);
-extern void func_800B8C8C(s32);
+extern void graphics_setTextAlpha(s32);
 extern void _fxkern_entrypoint_1(GfxW **, s32, s32);
 extern void func_80102FDC(u8 *, f32);
 extern s32 func_800E71B8();
@@ -177,14 +177,14 @@ extern void func_800FC660(u32);
 extern s32 _sujiggy_entrypoint_21(void);
 extern void func_800FC63C(u32, u32);
 extern void func_800C9E20(f32, u32 *, u32, u32);
-extern void func_800EE780(f32 *, f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 extern void func_800C3F14(s32, f32);
 extern void func_800C3E88(s32);
 extern void _subaddieaudioquick_entrypoint_3(Actor *, f32 *, u32 *, f32);
 extern u32 D_80803E98_chjiggygamenew[];
 extern f32 D_80803EA4_chjiggygamenew[3];
 extern f32 D_80803EB0_chjiggygamenew[3];
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void func_800E7DE4(void *, s32, s32, s32, s32);
 extern void func_80101870(Actor *, void *);
 extern u8 D_80803F04_chjiggygamenew[];
@@ -221,7 +221,7 @@ s32 func_80800030_chjiggygamenew(Unk80132ED0 *param_0, s32 index)
     JiggyMenuRecord *pieces;
 
     actor = func_80106790(param_0);
-    pieces = func_80100094(actor, 0);
+    pieces = actor_getAdditionalMem(actor, 0);
     if (index < 20) {
         if (pieces[*(s8 *) ((u8 *) pieces + 0x1F4 + index)].unk4 == 0x6B54 ||
             pieces[*(s8 *) ((u8 *) pieces + 0x1F4 + index)].unk4 == 0xC) {
@@ -250,7 +250,7 @@ void func_80800158_chjiggygamenew(Unk80132ED0 *param_0)
     s32 pieces;
     s32 offset;
     actor = (s32 *) func_80106790(param_0);
-    pieces = func_80100094(actor, 0);
+    pieces = actor_getAdditionalMem(actor, 0);
     *(f32 *) (((char *) pieces + (*(s32 *) ((char *) actor + 0x24) * 0x18)) + 8) = 0;
     func_808007E4_chjiggygamenew(pieces, 0xEB0, *(s32 *) ((char *) actor + 0x24));
     func_808035C4_chjiggygamenew(*(s32 *) ((char *) actor + 0x3C),
@@ -269,7 +269,7 @@ s32 func_8080020C_chjiggygamenew(Unk80132ED0 *param_0, s32 index)
     JiggyGameData *data;
 
     actor = func_80106790(param_0);
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (data->unk208[index] == -1) {
         if (index == *(s32 *) ((u8 *) actor + 0x24) &&
             data->slots[*(s32 *) ((u8 *) actor + 0x24)].unk0 == 0) {
@@ -299,7 +299,7 @@ void func_80800368_chjiggygamenew(Unk80132ED0 *param_0)
     s32 index;
 
     actor = func_80106790(param_0);
-    pieces = func_80100094(actor, 0);
+    pieces = actor_getAdditionalMem(actor, 0);
     index = actor->actorData[3];
     if (pieces[index].unk4 != 0x800) {
         if (pieces[index].unk4 == 0x1FFF) {
@@ -325,7 +325,7 @@ void func_80800424_chjiggygamenew(Unk80132ED0 *param_0)
     s32 index;
 
     actor = func_80106790(param_0);
-    pieces = func_80100094(actor, 0);
+    pieces = actor_getAdditionalMem(actor, 0);
     index = actor->actorData[3];
     if (pieces[index].unk4 != 0x800) {
         if (pieces[index].unk4 == 0x1FFF) {
@@ -434,7 +434,7 @@ void func_80800834_chjiggygamenew(Actor *param_0)
     s32 slot;
     s32 pick;
 
-    board = func_80100094(param_0, 0);
+    board = actor_getAdditionalMem(param_0, 0);
     for (i = 0; i < 20; i++) {
         board->local_0[i].local_1 = -1;
         board->local_0[i].local_0 = 0;
@@ -447,7 +447,7 @@ void func_80800834_chjiggygamenew(Actor *param_0)
 }
 for (i = 0; i < 20 - _sujiggy_entrypoint_6(param_0->actorData[5]); i++) {
     do {
-        pick = func_800DC214(0, 20);
+        pick = rand2_iBounded(0, 20);
     } while (taken[pick]);
 
 order[i] = pick;
@@ -456,7 +456,7 @@ taken[pick] = -1;
 }
 for (i = 0; i < 20 - _sujiggy_entrypoint_6(param_0->actorData[5]); i++) {
     do {
-        slot = func_800DC214(0, 20);
+        slot = rand2_iBounded(0, 20);
     } while (board->local_0[slot].local_1 != -1);
 
 tile = &board->local_0[slot];
@@ -466,21 +466,21 @@ tile->local_4 = 2.0f;
 board->local_1[order[i]] = slot;
 }
 for (i = 0; i < _sujiggy_entrypoint_7(param_0->actorData[5]); i++) {
-    rotation = func_800DC214(1, 3);
+    rotation = rand2_iBounded(1, 3);
 
-if (!(func_800DC1AC() < 0.5f)) {
+if (!(rand2_f() < 0.5f)) {
     rotation = -rotation;
 }
 
 do {
-    pick = func_800DC214(0, 20);
+    pick = rand2_iBounded(0, 20);
 } while (board->local_0[pick].local_0);
 board->local_0[pick].local_0 = rotation;
 
 }
 for (i = 1; i != 21; i++) {
     do {
-        slot = func_800DC214(0, 20);
+        slot = rand2_iBounded(0, 20);
     } while (board->local_0[slot].local_2);
 
 board->local_0[slot].local_2 = i;
@@ -493,7 +493,7 @@ void func_80800AF8_chjiggygamenew(Actor *param_0)
 {
     JiggyGameCell *cells;
     s32 i;
-    cells = func_80100094(param_0, 0);
+    cells = actor_getAdditionalMem(param_0, 0);
     for (i = 0; i < 20; i++) {
         if (cells[i].local_0 == 0x3000) {
             func_808007E4_chjiggygamenew(cells, 0x844, i);
@@ -508,7 +508,7 @@ void func_80800B88_chjiggygamenew(Actor *param_0)
     JiggyGameSlot_80800B88_chjiggygamenew *pieces;
     s32 i;
 
-    pieces = func_80100094(param_0, 0);
+    pieces = actor_getAdditionalMem(param_0, 0);
     for (i = 0; i < 20; i++) {
         if (pieces[i].type != 0x18 && pieces[i].type != 0x2A1) {
             switch (pieces[i].type) {
@@ -518,10 +518,10 @@ void func_80800B88_chjiggygamenew(Actor *param_0)
                     func_808035C4_chjiggygamenew(*(s32 *) ((u8 *) param_0 + 0x3C), pieces[i].unkC);
                     break;
                 case 0xA000:
-                    func_800EE7F8(pieces[i].unkC, D_80803AE0_chjiggygamenew[pieces[i].unk3]);
+                    ml_vec3f_copy(pieces[i].unkC, D_80803AE0_chjiggygamenew[pieces[i].unk3]);
                     break;
                 default:
-                    func_800EE7F8(pieces[i].unkC, D_80803BD0_chjiggygamenew[pieces[i].unk1]);
+                    ml_vec3f_copy(pieces[i].unkC, D_80803BD0_chjiggygamenew[pieces[i].unk1]);
             }
             func_808007E4_chjiggygamenew(pieces, 0x9EC, i);
             pieces[i].unk8 = 1.5f;
@@ -544,7 +544,7 @@ void func_80800CC0_chjiggygamenew(Actor *param_0)
     f32 pos[3];
     f32 unk_0;
 
-    pieces = func_80100094(param_0, 0);
+    pieces = actor_getAdditionalMem(param_0, 0);
     handle = func_8010262C(param_0->unk0, 0x3C);
 
     if (handle == 0) {
@@ -564,18 +564,18 @@ switch (piece->unk4) {
         rotation = 0.0f;
         unk_0 = 0.0f;
 
-        func_800EFA4C(pos, 0.0f, 0.0f, 0.0f);
+        ml_vec3f_assign_value(pos, 0.0f, 0.0f, 0.0f);
         break;
 
     case 0x3000:
 
-        if (func_800D90A4(&piece->unk8)) {
+        if (timer_reachedZero_dupe(&piece->unk8)) {
             func_808007E4_chjiggygamenew(pieces, 0x844, i);
         }
 
         unk_0 = func_800F12D4(piece->unk8, 2.0f, 0.0f, 0.0f, 1.0f);
 
-        func_800EFB24(pos, (char *) D_80803BD0_chjiggygamenew + piece->unk1 * 12,
+        ml_getdiff_vec3f(pos, (char *) D_80803BD0_chjiggygamenew + piece->unk1 * 12,
                       (f32 *) D_80803AE0_chjiggygamenew[i]);
 
         pos[0] -= func_80013970(unk_0 * 180.0f) * (100.0f + 10.0f * (f32) piece->unk2);
@@ -595,7 +595,7 @@ switch (piece->unk4) {
         scale = 0.75f;
         unk_0 = 1;
 
-        func_800EFB24(pos, (char *) D_80803BD0_chjiggygamenew + piece->unk1 * 12,
+        ml_getdiff_vec3f(pos, (char *) D_80803BD0_chjiggygamenew + piece->unk1 * 12,
                       (f32 *) D_80803AE0_chjiggygamenew[i]);
 
         rotation = (f32) piece->unk0 * 90.0f;
@@ -604,7 +604,7 @@ switch (piece->unk4) {
     case 0x2A1: {
         progress = piece->unk8;
 
-        if (func_800D90A4(&piece->unk8)) {
+        if (timer_reachedZero_dupe(&piece->unk8)) {
             func_808007E4_chjiggygamenew(pieces, 0x934, i);
             func_80800B88_chjiggygamenew(param_0);
         } else if (0.75f < progress && piece->unk8 <= 0.75f) {
@@ -613,7 +613,7 @@ switch (piece->unk4) {
 
         unk_0 = func_800F12D4(piece->unk8, 1.5f, 0.0f, 1.0f, 0.0f);
 
-        func_800EFB24(pos, piece->unkC, (f32 *) D_80803AE0_chjiggygamenew[i]);
+        ml_getdiff_vec3f(pos, piece->unkC, (f32 *) D_80803AE0_chjiggygamenew[i]);
 
         progress = unk_0 * 180.0f;
         pos[0] -= func_80013970(progress) * 100.0f +
@@ -625,7 +625,7 @@ switch (piece->unk4) {
     }
 
     case 0xC: {
-        if (func_800D91EC(&piece->unk8, 0.2f)) {
+        if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
             piece->unk8 = 0.0f;
 
             if (param_0->actorData[2] != (1 + ((s8 *) piece)[1])) {
@@ -635,13 +635,13 @@ switch (piece->unk4) {
 
         unk_0 = 1;
 
-        func_800EFB24(pos, (char *) D_80803BD0_chjiggygamenew + piece->unk1 * 12,
+        ml_getdiff_vec3f(pos, (char *) D_80803BD0_chjiggygamenew + piece->unk1 * 12,
                       (f32 *) D_80803AE0_chjiggygamenew[i]);
 
         rotation = (f32) piece->unk0 * 90.0f;
 
         scale =
-            func_80013970(func_800F10B4(piece->unk8, 0.0f, 0.2f, 0.0f, 1.0f) * 360.0f) * 0.1f +
+            func_80013970(ml_map_f(piece->unk8, 0.0f, 0.2f, 0.0f, 1.0f) * 360.0f) * 0.1f +
             0.75f;
         break;
     }
@@ -650,26 +650,26 @@ switch (piece->unk4) {
         f32 dest[3];
         f32 progress;
 
-        if (func_800D91EC(&piece->unk8, 0.2f)) {
+        if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
             func_808007E4_chjiggygamenew(pieces, 0x470, i);
         }
 
-        progress = func_800F10B4(piece->unk8, 0.0f, 0.2f, 0.0f, 1.0f);
+        progress = ml_map_f(piece->unk8, 0.0f, 0.2f, 0.0f, 1.0f);
 
         unk_0 = 1;
 
-        func_800EFB24(pos, (char *) D_80803BD0_chjiggygamenew + piece->unk1 * 12,
+        ml_getdiff_vec3f(pos, (char *) D_80803BD0_chjiggygamenew + piece->unk1 * 12,
                       (f32 *) D_80803AE0_chjiggygamenew[i]);
 
         func_808035C4_chjiggygamenew(param_0->unk3C, dest);
 
-        func_800EFB24(dest, dest, (f32 *) D_80803AE0_chjiggygamenew[i]);
+        ml_getdiff_vec3f(dest, dest, (f32 *) D_80803AE0_chjiggygamenew[i]);
 
         func_800EFE50(pos, pos, dest, progress);
 
         rotation = (f32) piece->unk0 * 90.0f;
 
-        scale = func_800F1214(progress, 0.75f, 1.1f);
+        scale = ml_mapNormal_f(progress, 0.75f, 1.1f);
         break;
     }
 
@@ -680,7 +680,7 @@ switch (piece->unk4) {
 
         scale = 1.1f;
 
-        func_800EFB24(pos, pos, (f32 *) D_80803AE0_chjiggygamenew[i]);
+        ml_getdiff_vec3f(pos, pos, (f32 *) D_80803AE0_chjiggygamenew[i]);
 
         rotation = (f32) piece->unk0 * 90.0f;
         break;
@@ -688,7 +688,7 @@ switch (piece->unk4) {
     case 0x1FFF: {
         f32 progress;
 
-        if (func_800D91EC(&piece->unk8, 0.2f)) {
+        if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
             piece->unk8 = 0.0f;
 
             func_808007E4_chjiggygamenew(pieces, 0x470, i);
@@ -701,7 +701,7 @@ switch (piece->unk4) {
                 piece->unk0 -= 4;
             }
         } else {
-            progress = func_800F10B4(piece->unk8, 0.0f, 0.2f, 0.0f, 1.0f);
+            progress = ml_map_f(piece->unk8, 0.0f, 0.2f, 0.0f, 1.0f);
         }
 
         unk_0 = 1;
@@ -709,7 +709,7 @@ switch (piece->unk4) {
 
         func_808035C4_chjiggygamenew(param_0->unk3C, pos);
 
-        func_800EFB24(pos, pos, (f32 *) D_80803AE0_chjiggygamenew[i]);
+        ml_getdiff_vec3f(pos, pos, (f32 *) D_80803AE0_chjiggygamenew[i]);
 
         rotation = (f32) piece->unk0 * 90.0f - 90.0f * progress;
         break;
@@ -718,7 +718,7 @@ switch (piece->unk4) {
     case 0x800: {
         f32 progress;
 
-        if (func_800D91EC(&piece->unk8, 0.2f)) {
+        if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
             func_808007E4_chjiggygamenew(pieces, 0x470, i);
 
             progress = 0.0f;
@@ -729,7 +729,7 @@ switch (piece->unk4) {
                 piece->unk0 -= 4;
             }
         } else {
-            progress = func_800F10B4(piece->unk8, 0.0f, 0.2f, 0.0f, 1.0f);
+            progress = ml_map_f(piece->unk8, 0.0f, 0.2f, 0.0f, 1.0f);
         }
 
         unk_0 = 1;
@@ -737,7 +737,7 @@ switch (piece->unk4) {
 
         func_808035C4_chjiggygamenew(param_0->unk3C, pos);
 
-        func_800EFB24(pos, pos, (f32 *) D_80803AE0_chjiggygamenew[i]);
+        ml_getdiff_vec3f(pos, pos, (f32 *) D_80803AE0_chjiggygamenew[i]);
 
         rotation = (f32) piece->unk0 * 90.0f + 90.0f * progress;
         break;
@@ -747,24 +747,24 @@ switch (piece->unk4) {
         f32 dest[3];
         f32 progress;
 
-        if (func_800D91EC(&piece->unk8, 0.2f)) {
+        if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
             func_808007E4_chjiggygamenew(pieces, 0x844, i);
         }
 
-        progress = func_800F10B4(piece->unk8, 0.0f, 0.2f, 1.0f, 0.0f);
+        progress = ml_map_f(piece->unk8, 0.0f, 0.2f, 1.0f, 0.0f);
 
         unk_0 = 1;
 
-        func_800EFB24(pos, (char *) D_80803BD0_chjiggygamenew + piece->unk1 * 12,
+        ml_getdiff_vec3f(pos, (char *) D_80803BD0_chjiggygamenew + piece->unk1 * 12,
                       (f32 *) D_80803AE0_chjiggygamenew[i]);
 
-        func_800EFB24(dest, piece->unkC, (f32 *) D_80803AE0_chjiggygamenew[i]);
+        ml_getdiff_vec3f(dest, piece->unkC, (f32 *) D_80803AE0_chjiggygamenew[i]);
 
         func_800EFE50(pos, pos, dest, progress);
 
         rotation = (f32) piece->unk0 * 90.0f;
 
-        scale = func_800F1214(progress, 0.75f, 1.1f);
+        scale = ml_mapNormal_f(progress, 0.75f, 1.1f);
         break;
     }
 
@@ -772,32 +772,32 @@ switch (piece->unk4) {
         f32 dest[3];
         f32 progress;
 
-        if (func_800D91EC(&piece->unk8, 0.2f)) {
+        if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
             func_808007E4_chjiggygamenew(pieces, 0x19C, i);
         }
 
-        progress = func_800F10B4(piece->unk8, 0.0f, 0.2f, 0.0f, 1.0f);
+        progress = ml_map_f(piece->unk8, 0.0f, 0.2f, 0.0f, 1.0f);
 
         unk_0 = 1;
 
-        func_800EFB24(dest, (char *) D_80803AE0_chjiggygamenew + piece->unk3 * 12,
+        ml_getdiff_vec3f(dest, (char *) D_80803AE0_chjiggygamenew + piece->unk3 * 12,
                       (f32 *) D_80803AE0_chjiggygamenew[i]);
 
         dest[0] -= progress * 20.0f;
 
-        func_800EFB24(pos, piece->unkC, (f32 *) D_80803AE0_chjiggygamenew[i]);
+        ml_getdiff_vec3f(pos, piece->unkC, (f32 *) D_80803AE0_chjiggygamenew[i]);
 
         func_800EFE50(pos, pos, dest, progress);
 
         rotation = (f32) piece->unk0 * 90.0f;
 
-        scale = func_800F1214(progress, 1.1f, 1.0f);
+        scale = ml_mapNormal_f(progress, 1.1f, 1.0f);
         break;
     }
 
     case 0xA000:
         unk_0 = 1;
-        func_800EFB24(pos, D_80803AE0_chjiggygamenew[piece->unk3],
+        ml_getdiff_vec3f(pos, D_80803AE0_chjiggygamenew[piece->unk3],
                       D_80803AE0_chjiggygamenew[i]);
         scale = 1.0f;
         pos[0] -= 20.0f;
@@ -807,46 +807,46 @@ switch (piece->unk4) {
     case 0xB41D: {
         f32 dest[3];
 
-        if (func_800D91EC(&piece->unk8, 0.2f)) {
+        if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
             func_808007E4_chjiggygamenew(pieces, 0x470, i);
         }
 
-        progress = func_800F10B4(piece->unk8, 0.0f, 0.2f, 1.0f, 0.0f);
+        progress = ml_map_f(piece->unk8, 0.0f, 0.2f, 1.0f, 0.0f);
 
         unk_0 = 1;
 
-        func_800EFB24(dest, (char *) D_80803AE0_chjiggygamenew + piece->unk3 * 12,
+        ml_getdiff_vec3f(dest, (char *) D_80803AE0_chjiggygamenew + piece->unk3 * 12,
                       (f32 *) D_80803AE0_chjiggygamenew[i]);
 
         dest[0] -= progress * 20.0f;
 
         func_808035C4_chjiggygamenew(param_0->unk3C, pos);
 
-        func_800EFB24(pos, pos, (f32 *) D_80803AE0_chjiggygamenew[i]);
+        ml_getdiff_vec3f(pos, pos, (f32 *) D_80803AE0_chjiggygamenew[i]);
 
         func_800EFE50(pos, pos, dest, progress);
 
         rotation = (f32) piece->unk0 * 90.0f;
 
-        scale = func_800F1214(progress, 1.1f, 1.0f);
+        scale = ml_mapNormal_f(progress, 1.1f, 1.0f);
         break;
     }
 
     case 0xE825:
 
-        if (func_800D91EC(&piece->unk8, 0.2f)) {
+        if (timer_reachedValueInc(&piece->unk8, 0.2f)) {
             func_808007E4_chjiggygamenew(pieces, 0x934, i);
         }
 
-        unk_0 = func_800F10B4(piece->unk8, 0.0f, 0.2f, 1.0f, 0.0f);
+        unk_0 = ml_map_f(piece->unk8, 0.0f, 0.2f, 1.0f, 0.0f);
 
         scale = 1;
         rotation = 0.0f;
 
-        func_800EFB24(pos, piece->unkC, (f32 *) D_80803AE0_chjiggygamenew[i]);
+        ml_getdiff_vec3f(pos, piece->unkC, (f32 *) D_80803AE0_chjiggygamenew[i]);
 }
 
-func_800EF334(pos, 0.01f);
+ml_vec3f_apply_scale(pos, 0.01f);
 
 func_800E0C20(handle, D_80803CC0_chjiggygamenew[i][3], unk_0, pos[0], pos[1],
               pos[2]);
@@ -904,7 +904,7 @@ int func_80801C20_chjiggygamenew(Actor *param_0)
 {
     JiggyGameSolvedCell *cells;
     s32 i;
-    cells = func_80100094(param_0, 0);
+    cells = actor_getAdditionalMem(param_0, 0);
     for (i = 0; i < 20; i++) {
         if (cells[i].local_0 != 0x18)
             return 0;
@@ -929,7 +929,7 @@ void func_80801CE8_chjiggygamenew(Actor *param_0)
     u8 prev_state;
     s32 handle;
 
-    data = func_80100094(param_0, 0);
+    data = actor_getAdditionalMem(param_0, 0);
     target = *(s32 *) ((u8 *) param_0 + 0x20) - 1;
     unk_0 = func_8080363C_chjiggygamenew(param_0->unk3C);
     for (i = 0; i != 20; i++) {
@@ -959,7 +959,7 @@ void func_80801E4C_chjiggygamenew(Actor *param_0, s32 param_1)
 {
     f32 time_limit;
 
-    func_800DA544(0xD49);
+    flag_setValueTrue(0xD49);
     if (param_1 == 0) {
         time_limit = _sujiggy_entrypoint_3(param_0->actorData[5]);
         *(f32 *) ((u8 *) param_0 + 0x18) = time_limit;
@@ -985,21 +985,21 @@ void func_80801EE8_chjiggygamenew(param_0) Actor *param_0;
     text = _gldbstring_entrypoint_1(_gldbstring_entrypoint_0(0, 0x186D),
                                        *(s16 *) ((u8 *) param_0 + 0x2E));
     for (i = 0, k = 0; text[k - 1] != 0 && i < 3; i++, k++) {
-        line = func_80100094(param_0, 0) + i * 30 + 0x21C;
+        line = actor_getAdditionalMem(param_0, 0) + i * 30 + 0x21C;
         for (j = 0; text[k] != 0 && text[k] != 10; k++, j++) {
             line[j] = text[k];
         }
         line[j + 1] = 0;
     }
     for (; i < 3; i++) {
-        (func_80100094(param_0, 0) + i * 30)[0x21C] = 0;
+        (actor_getAdditionalMem(param_0, 0) + i * 30)[0x21C] = 0;
     }
     _gldbstring_entrypoint_2(0x186D);
 }
 
 void func_80802030_chjiggygamenew(param_0) Actor *param_0;
 {
-    f32 dt = func_800D8FF8();
+    f32 dt = time_getDelta();
     s32 now;
     s32 start;
     s32 elapsed;
@@ -1024,14 +1024,14 @@ func_80800834_chjiggygamenew(param_0);
 }
 break;
 case 2:
-    if (func_800D90A4(&param_0->actorData[0])) {
+    if (timer_reachedZero_dupe(&param_0->actorData[0])) {
         func_80800AF8_chjiggygamenew(param_0);
         func_800FC74C(0x31);
         func_800FC6B0(0x83);
         func_800FCA90(0x83);
 
 if (_sujiggy_entrypoint_21()) {
-    if (!func_800DA298(0xD49)) {
+    if (!flag_getValue(0xD49)) {
         func_800C082C(0);
         _subaddiedialog_entrypoint_11(param_0->unk0, 0x155F, 0x4C7, 0, 0x97);
         func_800C082C(1);
@@ -1044,7 +1044,7 @@ if (_sujiggy_entrypoint_21()) {
     } else {
         func_80801E4C_chjiggygamenew(param_0, 0);
     }
-} else if (!func_800DA298(0xD49)) {
+} else if (!flag_getValue(0xD49)) {
 
 func_800C082C(0);
 _subaddiedialog_entrypoint_11(param_0->unk0, 0x14F9, 0x4C7, 0, 0x97);
@@ -1134,12 +1134,12 @@ void func_808024F0_chjiggygamenew(board, gfx) u8 *board; GfxW **gfx;
     offscreen_buf = func_800E81D0();
     if ((offscreen_buf != 0) && (func_800A9CD0() == 1)) {
         scale = func_80802464_chjiggygamenew(gfx);
-        func_800EFA4C(pos, 0, 0, 0);
-        func_800EFA4C(rot, 0, 0, 0);
+        ml_vec3f_assign_value(pos, 0, 0, 0);
+        ml_vec3f_assign_value(rot, 0, 0, 0);
         func_800DF830(1);
-        model = func_800D674C(0x866);
+        model = asset_load(0x866);
         func_800DE498(gfx, pos, 0, 1.0f, rot, model);
-        model = func_800D674C(0x865);
+        model = asset_load(0x865);
         func_800DE498(gfx, pos, 0, 1.0f, rot, model);
         {
             GfxW *_g = (*gfx)++;
@@ -1187,30 +1187,30 @@ void func_808024F0_chjiggygamenew(board, gfx) u8 *board; GfxW **gfx;
             if (*(s32 *)(board + 0x28) == 1) {
                 alpha = 0xFF;
             } else {
-                alpha = (s32)func_800F10B4(*(f32 *)(board + 0x18), 2.0f, 0.0f, 255.0f, 0.0f);
+                alpha = (s32)ml_map_f(*(f32 *)(board + 0x18), 2.0f, 0.0f, 255.0f, 0.0f);
 
 }
-func_800B8C8C(alpha);
-func_800B8CE0(0xC26);
+graphics_setTextAlpha(alpha);
+graphics_setTextPattern(0xC26);
 _fxkern_entrypoint_3(1.1f);
 
 count = 0;
 for (j = 0; j < 3; j++) {
-    if (func_80100094(board, 0)[j * 0x1E + 0x21C] != 0) {
+    if (actor_getAdditionalMem(board, 0)[j * 0x1E + 0x21C] != 0) {
         count++;
     }
 
 }
 
 j = 0;
-if (func_80100094(board, 0)[j * 0x1E + 0x21C] != 0) {
+if (actor_getAdditionalMem(board, 0)[j * 0x1E + 0x21C] != 0) {
     start_x = 0x78 - (count / 2) * 25;
 
 do {
-    alpha = func_800E71B8((u8 *) &((ArrV1E *) func_80100094(board, 0))->arr[j] + 0x21C);
+    alpha = func_800E71B8((u8 *) &((ArrV1E *) actor_getAdditionalMem(board, 0))->arr[j] + 0x21C);
     _fxkern_entrypoint_1(gfx, (u32) start_x + j * 0x19, alpha);
     j++;
-    if (func_80100094(board, 0)[j * 0x1E + 0x21C] == 0) {
+    if (actor_getAdditionalMem(board, 0)[j * 0x1E + 0x21C] == 0) {
         return;
     }
 } while (j != 3);
@@ -1236,9 +1236,9 @@ u32 data;
                     break;
                 case 0x1554:
                     if (dialog->local_1[1] == 1) {
-                        if (!func_800DA298(0xD74)) {
+                        if (!flag_getValue(0xD74)) {
                             _subaddiedialog_entrypoint_11(actor->unk0, 0x1555, 0x4C7, 0, 0x97);
-                            func_800DA544(0xD74);
+                            flag_setValueTrue(0xD74);
                         } else {
 
 func_80801E4C_chjiggygamenew(actor, 1);
@@ -1371,11 +1371,11 @@ default:
         u8 *data2;
         u8 *data;
         input = func_800169A8();
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         data2 = data;
         {
         }
-        func_800EE7F8(data, actor + 4);
+        ml_vec3f_copy(data, actor + 4);
         *((f32 *) (((s8 *) actor) + 0x38)) = 0.18f;
         *((f32 *) (((s8 *) actor) + 0x44)) = 59.0f;
         *((f32 *) (((s8 *) actor) + 0x4C)) = 63.0f;
@@ -1408,7 +1408,7 @@ default:
 
         pad = func_800169A8();
         delta_time = func_800D9004();
-        cursor = func_80100094(actor, 0);
+        cursor = actor_getAdditionalMem(actor, 0);
 
         if (actor->unk70_10 == 7 || actor->unk70_10 == 8) {
             return;
@@ -1445,7 +1445,7 @@ default:
                     MIN(((f32 *) actor->actorData)[2], 154.0f) < -135.0f
                         ? -135.0f
                         : MIN(((f32 *) actor->actorData)[2], 154.0f);
-                func_800EE780(actor->position, cursor->origin, (f32 *) actor->actorData);
+                ml_vec3f_sum(actor->position, cursor->origin, (f32 *) actor->actorData);
             }
             if ((s32) actor->unk70_10 >= 2 && (s32) actor->unk70_10 < 5 &&
                 _sujiggy_entrypoint_21()) {
@@ -1546,7 +1546,7 @@ default:
     void func_808035C4_chjiggygamenew(handle, out) Unk80132ED0 *handle;
     f32 *out;
     {
-        func_800EE7F8(out, (f32 *) ((u8 *) func_80100094(func_80106790(handle), 0) + 0xC));
+        ml_vec3f_copy(out, (f32 *) ((u8 *) actor_getAdditionalMem(func_80106790(handle), 0) + 0xC));
     }
 
     int func_808035FC_chjiggygamenew(s32 handle, f32 *out)
@@ -1554,7 +1554,7 @@ default:
         s32 actor;
         f32 *data;
         actor = func_80106790(handle);
-        data = func_80100094(actor | 0, 0);
+        data = actor_getAdditionalMem(actor | 0, 0);
         out[0] = data[6];
         out[1] = data[7];
     }
@@ -1577,7 +1577,7 @@ default:
         u8 *data;
 
         actor = func_80106790(handle);
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         func_800E4140(actor->position, (f32 *) (data + 0x20));
         size = actor->scale * 650.0f;
         func_800E7DE4(gfx, (s32) (*(f32 *) (data + 0x20) - size / 2),
@@ -1585,11 +1585,11 @@ default:
                       (s32) size);
         func_80101870(actor, gfx);
         if (actor->unk70_10 == 1) {
-            func_800EE7F8((f32 *) (data + 0xC), D_80803EA4_chjiggygamenew);
+            ml_vec3f_copy((f32 *) (data + 0xC), D_80803EA4_chjiggygamenew);
         } else {
-            func_800EE7F8((f32 *) (data + 0xC), D_80803EB0_chjiggygamenew);
+            ml_vec3f_copy((f32 *) (data + 0xC), D_80803EB0_chjiggygamenew);
         }
-        func_800EF04C((f32 *) (data + 0xC), actor->position);
+        ml_vec3f_add((f32 *) (data + 0xC), actor->position);
         func_800E4140((f32 *) (data + 0xC), (f32 *) (data + 0x18));
     }
 
@@ -1606,7 +1606,7 @@ default:
         s32 hovered_piece;
         u8 prev;
         void *piece;
-        states = func_80100094(actor, 0);
+        states = actor_getAdditionalMem(actor, 0);
         if (actor->unk7C_12 && *(s16 *) ((u8 *) actor + 0x90)) {
             if (!actor->unk64_20) {
                 for (i = 0; i < 20; i++) {

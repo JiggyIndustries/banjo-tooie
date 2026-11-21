@@ -12,7 +12,7 @@ extern u8 D_808006F0_chbilldrillboulder[];
 extern Actor *_subaddiefind_entrypoint_2(s32, s32);
 extern f32 func_80103EF4(Actor *);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern void _chbaddiesetup_entrypoint_4(void *, s32, s32, s32, s32);
 s32 func_808004D4_chbilldrillboulder();
 
@@ -51,17 +51,17 @@ void func_80800024_chbilldrillboulder(actor) Actor *actor;
     func_800BABB8(0, pos, pos, actor->scale, effect);
     _subaddieaudioquick_entrypoint_2(actor, pos, D_808006F0_chbilldrillboulder);
     if (flag_id) {
-        func_800DA544(flag_id);
+        flag_setValueTrue(flag_id);
         // Special boulder: knocks the player back and triggers an event on actor 0x117.
         if (flag_id == 0x514) {
             if (actor->unk64_20) {
-                func_800EE7F8(knock_pos, pos);
-                func_800EF1B8(knock_pos, actor->rotation[1] - 70.0f, 450.0f);
-                func_800F77E8(func_800F54E4(), knock_pos);
+                ml_vec3f_copy(knock_pos, pos);
+                ml_translateAngleDist(knock_pos, actor->rotation[1] - 70.0f, 450.0f);
+                func_800F77E8(character_getActiveIndex(), knock_pos);
             }
-            func_800F7F98(func_800F54E4(), 1);
+            func_800F7F98(character_getActiveIndex(), 1);
             _capod_entrypoint_21(_subaddiefind_entrypoint_2(0x117, 0)->unk0, 0, 0x1D, 0);
-            func_800DA544(0x5B);
+            flag_setValueTrue(0x5B);
         }
     }
     // Model 0x3CF hides a reward: a collectible or a spawned item.
@@ -69,7 +69,7 @@ void func_80800024_chbilldrillboulder(actor) Actor *actor;
         id = -1;
         switch (actor->unk74_7) {
             case 0x33:
-                func_800D1000(actor->unk6C_0, 4, pos, 0, 0);
+                collectable_spawnItem(actor->unk6C_0, 4, pos, 0, 0);
                 break;
             case 0x34:
                 id = 2;
@@ -84,11 +84,11 @@ void func_80800024_chbilldrillboulder(actor) Actor *actor;
                 id = 0x17;
                 break;
             case 0x38:
-                func_800D1000(actor->unk6C_0, 2, pos, 0, 0);
+                collectable_spawnItem(actor->unk6C_0, 2, pos, 0, 0);
                 break;
         }
         if (id != -1) {
-            func_800EE7F8(spawn_pos, pos);
+            ml_vec3f_copy(spawn_pos, pos);
             spawn_pos[1] += 0.5f * func_80103EF4(actor);
             _chbaddiesetup_entrypoint_4(&_chbaddiesetup_entrypoint_9, id, ((s32 *) spawn_pos)[0],
                                         ((s32 *) spawn_pos)[1], ((s32 *) spawn_pos)[2]);
@@ -108,7 +108,7 @@ int func_8080026C_chbilldrillboulder(Actor *actor)
           0xFFFFFFFFu) >>
          (10 & 0xFFFFFFFFFFFFFFFFu)) == 2) {
         if (_subaddieDll_entrypoint_6(actor, 0xB)) {
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             _chexploder_entrypoint_3(actor, (Actor *) ((char *) actor + 4), 2);
         }
     }
@@ -121,8 +121,8 @@ void func_808002C4_chbilldrillboulder(Actor *actor)
     s32 variant;
 
     flag_id = func_808004D4_chbilldrillboulder();
-    if ((flag_id != 0) && (func_800DA298(flag_id) != 0)) {
-        func_800FFAB0(actor);
+    if ((flag_id != 0) && (flag_getValue(flag_id) != 0)) {
+        actor_mark_delete(actor);
         return;
     }
     if (actor->unk6C_9 == 0x3CF) {
@@ -131,15 +131,15 @@ void func_808002C4_chbilldrillboulder(Actor *actor)
             case 1:
                 actor->unk6C_0 =
                     _gspropctrl_entrypoint_12(_gccubesearch_entrypoint_0(0x201, actor));
-                if (func_800D0A9C(actor->unk6C_0, 4) != 0) {
-                    func_800FFAB0(actor);
+                if (collectable_isSpawned(actor->unk6C_0, 4) != 0) {
+                    actor_mark_delete(actor);
                 }
                 break;
             case 6:
                 actor->unk6C_0 =
                     _gspropctrl_entrypoint_12(_gccubesearch_entrypoint_0(0x1F7, actor));
-                if (func_800D0A9C(actor->unk6C_0, 2) != 0) {
-                    func_800FFAB0(actor);
+                if (collectable_isSpawned(actor->unk6C_0, 2) != 0) {
+                    actor_mark_delete(actor);
                 }
         }
     }
@@ -161,12 +161,12 @@ s32 func_808003F0_chbilldrillboulder(Actor *actor, s32 msg, s32 msg_data)
             }
             break;
         case 0x40:
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             _chexploder_entrypoint_3(actor, actor->position, 2);
             break;
         case 0x90:
             func_80800024_chbilldrillboulder(actor);
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             break;
         default:
             return 0;

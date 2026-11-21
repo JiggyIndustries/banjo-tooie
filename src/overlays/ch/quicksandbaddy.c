@@ -3,8 +3,8 @@
 #include "common.h"
 
 extern f32 func_800C6920(f32[3], f32, f32, s32);
-extern f32 func_800EEB40(f32 *, f32 *);
-extern f32 func_800DC0C0(void);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
+extern f32 rand_f(void);
 extern s32 func_800B53A4(s32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
 extern s32 D_80801370_chquicksandbaddy[];
@@ -12,12 +12,12 @@ extern s32 D_80801390_chquicksandbaddy[];
 extern u8 D_80801394_chquicksandbaddy[];
 extern u8 _chquicksandbaddy_entrypoint_0[];
 extern u8 D_808013D4_chquicksandbaddy[];
-extern void *func_80100094(Actor *, u32);
-extern int func_800EEF24(f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern int ml_vec3f_is_not_zero(f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern int D_808013D8_chquicksandbaddy[];
 extern void *func_80100074(Actor *, s32, s32);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 typedef struct {
     f32 unk_0;
     u16 unk_4;
@@ -30,21 +30,21 @@ typedef struct {
 extern f32 func_800F1DF4(f32 *, f32 *);
 extern void func_800C4140(s32, f32 *, s32);
 extern void func_800F7C58(s32, s32, s32);
-extern f32 func_800F5628(s32);
+extern f32 character_getGroundHeight(s32);
 extern f32 func_80103EAC(Actor *);
 extern f32 *func_800CC63C(s32, s32);
-extern void func_800EEB9C(f32 *, f32, f32);
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern void func_800F4F34(s32, f32 *, f32, f32);
 extern s32 func_80101E14(Actor *, f32);
 extern void func_80101EE4(Actor *, f32);
 extern f32 func_80101F24(Actor *);
 extern void *func_800C6A7C(f32 *, f32 *, f32 *, u32);
 extern s32 func_800CC338(f32 *, s32, s32);
-extern s32 func_800D90A4(f32 *);
-extern f32 func_800D91B8(f32 *);
+extern s32 timer_reachedZero_dupe(f32 *);
+extern f32 timer_countUp(f32 *);
 extern s32 func_800E3980(s32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern int func_800F6AA4(s32);
 extern void func_800F7D90(s32, s32, s32, s32);
 extern void func_800FC660(u32);
@@ -80,7 +80,7 @@ void func_80800000_chquicksandbaddy(Actor *actor)
             _gspropctrl_entrypoint_11(prop_ids[i], spawn_points[i]);
         }
         for (; i < 3; i++) {
-            func_800EFD24(spawn_points[i]);
+            ml_vec3f_clear(spawn_points[i]);
         }
     }
     if (!_subaddieDll_entrypoint_1(actor)) {
@@ -92,7 +92,7 @@ void func_80800000_chquicksandbaddy(Actor *actor)
     *(f32 *) ((u8 *) actor + 0x24) = 0.0f;
     actor->unk54 = 0.0f;
     actor->unk54 = actor->position[1] - func_80800CC0_chquicksandbaddy(actor);
-    *(f32 *) ((u8 *) actor + 0x28) = func_800DC178(20.0f, 30.0f);
+    *(f32 *) ((u8 *) actor + 0x28) = rand_fBounded(20.0f, 30.0f);
     ((u8 *) actor)[0x65] &= ~1;
 }
 
@@ -117,25 +117,25 @@ void func_80800140_chquicksandbaddy(Actor *actor)
             f32 unk_0[3];
             f32 look_pos[3];
             func_8010D254(unk_0);
-            if (func_800D90A4((f32 *)actor->actorData + 4)) {
+            if (timer_reachedZero_dupe((f32 *)actor->actorData + 4)) {
                 func_800E3980(look_pos);
                 actor->rotation[1] = func_800F1DF4(actor->position, look_pos);
                 func_80102424(actor, 6);
             }
             if (func_80800DBC_chquicksandbaddy(actor)) {
-                if (func_800F6AA4(func_800F54E4())) {
+                if (func_800F6AA4(character_getActiveIndex())) {
                     actor->actorData[5] = 1;
                 } else {
                     actor->actorData[5] = 0;
                 }
-                if (func_800F7B9C(func_800F54E4(), 0x34)) {
-                    func_800EE7F8(actor->position, unk_0);
+                if (func_800F7B9C(character_getActiveIndex(), 0x34)) {
+                    ml_vec3f_copy(actor->position, unk_0);
                     _subaddieaudioquick_entrypoint_2(actor, actor->position,
                     D_808012E0_chquicksandbaddy);
                     _subaddieDll_entrypoint_4(actor, 1);
-                    func_800F5A00(func_800F54E4(), actor->position);
-                    actor->position[1] = func_800F5628(func_800F54E4()) + actor->unk54;
-                    if (func_8008FC00() == 1) {
+                    character_getCoords(character_getActiveIndex(), actor->position);
+                    actor->position[1] = character_getGroundHeight(character_getActiveIndex()) + actor->unk54;
+                    if (activePlayer_getCurrentHealth() == 1) {
                         func_80102424(actor, 5);
                         actor->unk58 = 0.0f;
                         ((f32 *)actor->actorData)[4] = 0.0f;
@@ -146,12 +146,12 @@ void func_80800140_chquicksandbaddy(Actor *actor)
                 }
             } else if (((f32 *)actor->actorData)[7] < unk_0[1]) {
                 actor->unk58 = 0.2f;
-                if (func_800D90A4((f32 *)actor->actorData + 3)) {
+                if (timer_reachedZero_dupe((f32 *)actor->actorData + 3)) {
                     ((f32 *)actor->actorData)[3] = 0.5f;
-                    if (func_800F56AC(func_800F54E4()) != 0x14 &&
-                        func_800F6C5C(func_800F54E4())) {
-                        unk_0[1] = func_800F5628(func_800F54E4());
-                        func_800EE7F8(actor->actorData, unk_0);
+                    if (func_800F56AC(character_getActiveIndex()) != 0x14 &&
+                        character_isStable(character_getActiveIndex())) {
+                        unk_0[1] = character_getGroundHeight(character_getActiveIndex());
+                        ml_vec3f_copy(actor->actorData, unk_0);
                         actor->unk64_20 = 1;
                     }
                 }
@@ -162,21 +162,21 @@ void func_80800140_chquicksandbaddy(Actor *actor)
         }
         case 2: {
             f32 landing_pos[3];
-            if (func_800D90A4(&actor->unk58)) {
+            if (timer_reachedZero_dupe(&actor->unk58)) {
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                 D_808012F0_chquicksandbaddy);
-                if ((func_800EA05C() == 0xB9 || func_800EA05C() == 0xC4) &&
+                if ((map_getCurrent() == 0xB9 || map_getCurrent() == 0xC4) &&
                     func_80800CFC_chquicksandbaddy(actor, actor->position,
                 (f32 *)actor->actorData)) {
-                    func_800F7D90(func_800F54E4(), 0x52, actor->actorData,
+                    func_800F7D90(character_getActiveIndex(), 0x52, actor->actorData,
                     actor->actorData[5] ? 0 : 1);
                     actor->unk64_19 = 1;
                 } else if (func_80801154_chquicksandbaddy(actor, landing_pos) != -1) {
-                    func_800F7D90(func_800F54E4(), 0x52, landing_pos,
+                    func_800F7D90(character_getActiveIndex(), 0x52, landing_pos,
                     actor->actorData[5] ? 0 : 1);
                     actor->unk64_19 = 1;
                 } else {
-                    func_800F7C58(func_800F54E4(), 0x6A,
+                    func_800F7C58(character_getActiveIndex(), 0x6A,
                     actor->actorData[5] ? 0 : 1);
                     actor->unk64_19 = 0;
                 }
@@ -190,10 +190,10 @@ void func_80800140_chquicksandbaddy(Actor *actor)
         }
         case 3: {
             f32 look_pos[3];
-            if (func_800D90A4(&actor->unk58)) {
+            if (timer_reachedZero_dupe(&actor->unk58)) {
                 f32 *spot;
                 if (actor->unk64_19) {
-                    func_800F5A00(func_800F54E4(), look_pos);
+                    character_getCoords(character_getActiveIndex(), look_pos);
                 } else {
                     func_800E3980(look_pos);
                 }
@@ -203,7 +203,7 @@ void func_80800140_chquicksandbaddy(Actor *actor)
                     spot = func_800CC63C(
                         (*(u32 *)((u8 *)actor + 0x70) >> 25) - 1,
                     ((*(u32 *)((u8 *)actor + 0x70) << 22) >> 26) - 1);
-                    func_800EE7F8(actor->position, spot);
+                    ml_vec3f_copy(actor->position, spot);
                     actor->position[1] = func_80800CC0_chquicksandbaddy(actor);
                 }
             } else if (!(actor->unk74_30 && actor->unk79_4 >= 6)) {
@@ -216,16 +216,16 @@ void func_80800140_chquicksandbaddy(Actor *actor)
                 actor->unk74_30 = 1;
                 for (i = 0; i < 3; i++) {
                     angle = actor->unk79_4 * 60.0f;
-                    func_800EE7F8(ray_start, actor->position);
+                    ml_vec3f_copy(ray_start, actor->position);
                     ray_start[1] += 60.0f;
-                    func_800EEB9C(ray_end, angle, func_80103EAC(actor));
-                    func_800EF04C(ray_end, ray_start);
-                    func_800EE7F8(candidate, ray_end);
+                    ml_vec3f_getVecFromYaw(ray_end, angle, func_80103EAC(actor));
+                    ml_vec3f_add(ray_end, ray_start);
+                    ml_vec3f_copy(candidate, ray_end);
                     if (func_800C6A7C(ray_start, ray_end, hit, 0)) {
-                        func_800EF334(hit, 300.0f);
-                        func_800EF04C(hit, ray_end);
-                        func_800EFB24(candidate, ray_end, candidate);
-                        func_800EF04C(actor->position, candidate);
+                        ml_vec3f_apply_scale(hit, 300.0f);
+                        ml_vec3f_add(hit, ray_end);
+                        ml_getdiff_vec3f(candidate, ray_end, candidate);
+                        ml_vec3f_add(actor->position, candidate);
                         actor->position[1] = func_80800CC0_chquicksandbaddy(actor);
                         actor->unk74_30 = 0;
                         actor->unk79_4 = 0;
@@ -233,12 +233,12 @@ void func_80800140_chquicksandbaddy(Actor *actor)
                     } else if (func_800CC338(ray_end,
                     (*(u32 *)((u8 *)actor + 0x70) >> 25) - 1,
                     ((*(u32 *)((u8 *)actor + 0x70) << 22) >> 26) - 1) == -1) {
-                        func_800EEB9C(hit,
+                        ml_vec3f_getVecFromYaw(hit,
                         func_800F1DF4(actor->position, func_800CC63C(
                             (*(u32 *)((u8 *)actor + 0x70) >> 25) - 1,
                         ((*(u32 *)((u8 *)actor + 0x70) << 22) >> 26) - 1)),
                         func_80103EAC(actor));
-                        func_800EF04C(actor->position, hit);
+                        ml_vec3f_add(actor->position, hit);
                         actor->position[1] = func_80800CC0_chquicksandbaddy(actor);
                         actor->unk74_30 = 0;
                         actor->unk79_4 = 0;
@@ -253,7 +253,7 @@ void func_80800140_chquicksandbaddy(Actor *actor)
             break;
         }
         case 4:
-        func_800F4F34(func_800F54E4(), actor->position,
+        func_800F4F34(character_getActiveIndex(), actor->position,
         actor->scale * 50.0f, actor->scale * 150.0f);
         _subaddieaudioquick_entrypoint_4(actor, actor->position,
         D_80801300_chquicksandbaddy, D_80801310_chquicksandbaddy);
@@ -267,7 +267,7 @@ void func_80800140_chquicksandbaddy(Actor *actor)
             func_800C4140(0x6CBB5DB2, actor->position, 0x0BB80190);
         }
         if (func_80101DDC(actor)) {
-            ((f32 *)actor->actorData)[4] = func_800DC178(20.0f, 30.0f);
+            ((f32 *)actor->actorData)[4] = rand_fBounded(20.0f, 30.0f);
             func_80102424(actor, 1);
             _subaddieDll_entrypoint_4(actor, 0);
             actor->unk58 = 0.2f;
@@ -276,12 +276,12 @@ void func_80800140_chquicksandbaddy(Actor *actor)
         case 5: {
             QuicksandSoundEvent *event;
             ((f32 *)actor->actorData)[4] = actor->unk58;
-            func_800D91B8(&actor->unk58);
+            timer_countUp(&actor->unk58);
             event = D_80801320_chquicksandbaddy; do { // Matching: init and "do" must stay on one line (as1 line priority).
                 if (event->time < actor->unk58 &&
                     ((f32 *)actor->actorData)[4] <= event->time) {
                     if (event->unk_4 == -1.0f) {
-                        func_800F7B9C(func_800F54E4(), 0x26);
+                        func_800F7B9C(character_getActiveIndex(), 0x26);
                     } else if (event->unk_4 == -2.0f) {
                         func_800FC660(0xB);
                     } else {
@@ -303,7 +303,7 @@ void func_80800140_chquicksandbaddy(Actor *actor)
         break;
         case 7:
         if (func_80101DDC(actor)) {
-            ((f32 *)actor->actorData)[4] = func_800DC178(20.0f, 30.0f);
+            ((f32 *)actor->actorData)[4] = rand_fBounded(20.0f, 30.0f);
             func_80102424(actor, 1);
         }
         break;
@@ -319,7 +319,7 @@ void func_80800140_chquicksandbaddy(Actor *actor)
             actor->position[1] = ground_y;
             chquicksandbaddy_entrypoint_0(0, actor->position);
         } else if (func_80101F24(actor) > 0.2f &&
-            func_80101F24(actor) < 0.55f && func_800DC0C0() < 0.5f) {
+            func_80101F24(actor) < 0.55f && rand_f() < 0.5f) {
             f32 bone_pos[3];
             _subaddieskeleton_entrypoint_0(actor, 0x4D, bone_pos);
             func_80800FC8_chquicksandbaddy(bone_pos,
@@ -349,7 +349,7 @@ f32 *target;
 
     if (!actor->unk64_20)
         return 0;
-    if (func_800EEB40(pos, target) > 4000000.0f)
+    if (ml_vec3f_distance_sq(pos, target) > 4000000.0f)
         return 0;
     if (mlAbsF(target[1] - pos[1]) > 500.0f)
         return 0;
@@ -370,36 +370,36 @@ s32 func_80800DBC_chquicksandbaddy(Actor *actor)
 
     if (!func_8010C500())
         return 0;
-    if (func_800F55D0(func_800F54E4()))
+    if (func_800F55D0(character_getActiveIndex()))
         return 0;
-    if (!func_800F6E00(func_800F54E4()))
+    if (!func_800F6E00(character_getActiveIndex()))
         return 0;
-    if (!func_800F6C5C(func_800F54E4()))
+    if (!character_isStable(character_getActiveIndex()))
         return 0;
     group_count = _subaddiefind_entrypoint_4(0x1EF, group, 20);
-    func_800F5A00(func_800F54E4(), player_pos);
+    character_getCoords(character_getActiveIndex(), player_pos);
     i = 0;
     if (group_count > 0) {
         other = group;
         do {
             if (actor != *other && (*(u32 *) ((u8 *) actor + 0x70) >> 25) ==
                                            (*(u32 *) ((u8 *) *other + 0x70) >> 25)) {
-                own_dist = func_800EEB40(player_pos, actor->position);
-                if (func_800EEB40(player_pos, (*other)->position) < own_dist)
+                own_dist = ml_vec3f_distance_sq(player_pos, actor->position);
+                if (ml_vec3f_distance_sq(player_pos, (*other)->position) < own_dist)
                     return 0;
             }
             i++;
             other++;
         } while (i != group_count);
     }
-    return func_800D90A4(&actor->unk58) == 0;
+    return timer_reachedZero_dupe(&actor->unk58) == 0;
 }
 
 // Spawns particles at pos (75% chance).
 void chquicksandbaddy_entrypoint_0(s32 unk_0, f32 *pos)
 {
     s32 emitter;
-    if (func_800DC0C0() < 0.75f && func_808010A0_chquicksandbaddy(D_80801390_chquicksandbaddy) &&
+    if (rand_f() < 0.75f && func_808010A0_chquicksandbaddy(D_80801390_chquicksandbaddy) &&
         func_8001210C(3)) {
         emitter = func_800B53A4(1);
         func_800BABB8(emitter, pos, NULL, 2.0f, D_80801370_chquicksandbaddy);
@@ -431,7 +431,7 @@ int func_808010A0_chquicksandbaddy(rgb)
 Gtexture *rgb;
 {
     u8 grey = 0xB4;
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0xB9:
         case 0xC4:
             *(u8 *) ((char *) rgb + 0x0) = 0xC8;
@@ -470,7 +470,7 @@ int func_80801154_chquicksandbaddy(Actor *actor, f32 *out_pos)
     s32 i;
     s32 best;
 
-    points_base = func_80100094(actor, 1);
+    points_base = actor_getAdditionalMem(actor, 1);
     if (points_base) {
         best = -1;
         best_dist = 0.0f;
@@ -481,22 +481,22 @@ int func_80801154_chquicksandbaddy(Actor *actor, f32 *out_pos)
             // Matching: empty block at loop-body start is needed for the match.
             if (1) {
             }
-            if (!func_800EEF24(point)) {
+            if (!ml_vec3f_is_not_zero(point)) {
                 break;
             }
             if (best != -1) {
-                dist = func_800EEB40(actor->position, point);
+                dist = ml_vec3f_distance_sq(actor->position, point);
                 if (dist < best_dist) {
                     best_dist = dist;
                     best = i;
                 }
             } else {
-                best_dist = func_800EEB40(actor->position, point);
+                best_dist = ml_vec3f_distance_sq(actor->position, point);
                 best = i;
             }
         }
         if (best != -1) {
-            func_800EE7F8(out_pos, points[0][best]);
+            ml_vec3f_copy(out_pos, points[0][best]);
         }
         return best;
     }

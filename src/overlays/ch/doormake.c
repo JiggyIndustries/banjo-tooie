@@ -27,10 +27,10 @@ typedef struct {
 } DoorMakeState1527;
 extern void *func_80100074(Actor *, u32, u32);
 extern void func_80103110(Actor *, s32);
-extern f32 func_800136E4(f32);
-extern void func_800EE940();
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF214(f32 *, f32, f32, f32);
+extern f32 ml_normalizeAngle_f(f32);
+extern void ml_vec3f_to_vec3s();
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
 extern s16 D_808009A0_chdoormake[][3];
 extern s16 D_80800A0C_chdoormake[][5];
 extern s16 D_80800AC0_chdoormake[][5];
@@ -54,12 +54,12 @@ typedef struct {
     u8 pad_0[0x20];
     DoorEnt ents[1];
 } DoorData;
-extern DoorData *func_80100094(s32, s32);
+extern DoorData *actor_getAdditionalMem(s32, s32);
 typedef struct {
     s32 flags;
     s16 flag_id;
 } DoorMakeFlags60;
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern f32 func_80103EAC(Actor *);
 int func_808008C4_chdoormake();
 
@@ -90,7 +90,7 @@ void func_808000B8_chdoormake(Actor *actor)
 {
     s32 *door_flags;
 
-    door_flags = func_80100094(actor, 0);
+    door_flags = actor_getAdditionalMem(actor, 0);
     if (actor->unk70_10 != 1) {
         if (actor->unk70_10 == 4) {
             if (*door_flags & 0x800)
@@ -113,11 +113,11 @@ s32 chdoormake_entrypoint_0(Actor *actor, f32 angle, s32 flags)
     s16 *door;
 
     door = func_80800000_chdoormake(actor, 1);
-    door[8] = func_800136E4(actor->rotation[1] + angle);
+    door[8] = ml_normalizeAngle_f(actor->rotation[1] + angle);
     door[9] = actor->rotation[1];
     if (func_808008C4_chdoormake(actor) || actor->unk70_10 == 4) {
         if (flags & 1) {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return 0;
         }
         actor->rotation[1] = door[8];
@@ -135,11 +135,11 @@ s32 chdoormake_entrypoint_1(Actor *actor, f32 angle, s32 flags)
     s16 *door;
 
     door = func_80800000_chdoormake(actor, 3);
-    door[8] = func_800136E4(actor->rotation[0] + angle);
+    door[8] = ml_normalizeAngle_f(actor->rotation[0] + angle);
     door[9] = actor->rotation[0];
     if (func_808008C4_chdoormake(actor) || actor->unk70_10 == 4) {
         if (flags & 1) {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return 0;
         }
         actor->rotation[0] = door[8];
@@ -160,18 +160,18 @@ s32 chdoormake_entrypoint_2(Actor *actor, f32 unk_0, f32 unk_1, f32 unk_2, s32 f
     f32 dist;
 
     door = func_80800000_chdoormake(actor, 4, flags, flag_id);
-    func_800EE940(door + 8, actor->position);
-    func_800EE7F8(end_pos, actor->position);
-    func_800EF214(end_pos, unk_1, unk_0, unk_2);
-    func_800EE940(door + 11, end_pos);
-    dist = func_800EEAD4(actor->position, end_pos);
+    ml_vec3f_to_vec3s(door + 8, actor->position);
+    ml_vec3f_copy(end_pos, actor->position);
+    ml_translateAngleDist_3D(end_pos, unk_1, unk_0, unk_2);
+    ml_vec3f_to_vec3s(door + 11, end_pos);
+    dist = ml_vec3f_distance(actor->position, end_pos);
     door[14] = ((dist / (func_80103EAC(actor) * 6.2831855f)) * -360.0f) * 256.0f;
     if (func_808008C4_chdoormake(actor) || actor->unk70_10 == 4) {
         if (flags & 1) {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return 0;
         }
-        func_800EE7F8(actor->position, end_pos);
+        ml_vec3f_copy(actor->position, end_pos);
         actor->rotation[2] = door[14] * 0.00390625f;
         func_80101FDC(actor, 4);
         func_80103014(actor);
@@ -190,16 +190,16 @@ s32 chdoormake_entrypoint_3(Actor *actor, f32 unk_0, f32 unk_1, f32 unk_2, s32 f
     f32 end_pos[3];
 
     door = func_80800000_chdoormake(actor, 2, flags, flag_id);
-    func_800EE940(door + 8, actor->position);
-    func_800EE7F8(end_pos, actor->position);
-    func_800EF214(end_pos, unk_1, unk_0, unk_2);
-    func_800EE940(door + 11, end_pos);
+    ml_vec3f_to_vec3s(door + 8, actor->position);
+    ml_vec3f_copy(end_pos, actor->position);
+    ml_translateAngleDist_3D(end_pos, unk_1, unk_0, unk_2);
+    ml_vec3f_to_vec3s(door + 11, end_pos);
     if (func_808008C4_chdoormake(actor) || actor->unk70_10 == 4) {
         if (flags & 1) {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return 0;
         }
-        func_800EE7F8(actor->position, end_pos);
+        ml_vec3f_copy(actor->position, end_pos);
         func_80101FDC(actor, 4);
         func_80103014(actor);
         func_808000B8_chdoormake(actor);
@@ -216,7 +216,7 @@ s32 chdoormake_entrypoint_4(u8 *actor, s32 flags, s32 flag_id)
     if ((func_808008C4_chdoormake(actor) != 0) ||
         (((u32) *(u16 *) ((s8 *) actor + 0x72) >> 0xA) == 4)) {
         if (flags & 1) {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return 0;
         }
         _subaddiefade_entrypoint_1(actor, 0);
@@ -232,7 +232,7 @@ s32 chdoormake_entrypoint_4(u8 *actor, s32 flags, s32 flag_id)
 // Matching: the *& and the extra temporaries in entrypoints 5-7 are needed for the match.
 void chdoormake_entrypoint_5(s32 actor, f32 seconds)
 {
-    void *door = func_80100094(actor, 0);
+    void *door = actor_getAdditionalMem(actor, 0);
     int ticks;
     char *base;
     ticks = (s16) (256.0f * *&seconds);
@@ -242,7 +242,7 @@ void chdoormake_entrypoint_5(s32 actor, f32 seconds)
 // Sets the delay before opening in seconds (8.8 fixed point).
 void chdoormake_entrypoint_6(Actor *actor, f32 seconds)
 {
-    void *door = func_80100094(actor, 0);
+    void *door = actor_getAdditionalMem(actor, 0);
     int ticks;
     char *base;
     ticks = (s16) (256.0f * *&seconds);
@@ -252,7 +252,7 @@ void chdoormake_entrypoint_6(Actor *actor, f32 seconds)
 // Sets the delay before closing in seconds (8.8 fixed point).
 void chdoormake_entrypoint_7(s32 actor, f32 seconds)
 {
-    void *door = func_80100094(actor, 0);
+    void *door = actor_getAdditionalMem(actor, 0);
     int ticks;
     char *base;
     ticks = (s16) (256.0f * *&seconds);
@@ -264,7 +264,7 @@ void chdoormake_entrypoint_8(Actor *actor, s32 preset)
 {
     u8 *door;
 
-    door = func_80100094(actor, 0);
+    door = actor_getAdditionalMem(actor, 0);
     rare_memcpy(door + 0x2E, D_808009A0_chdoormake[preset], 6);
     rare_memcpy(door + 0x34, D_80800A0C_chdoormake[preset], 10);
     rare_memcpy(door + 0x3E, D_80800AC0_chdoormake[preset], 10);
@@ -275,7 +275,7 @@ void chdoormake_entrypoint_9(Actor *actor, s32 index, s32 type, s32 value)
 {
     DoorMakeEventRecord *record;
 
-    record = (DoorMakeEventRecord *) ((u8 *) func_80100094(actor, 0) + index * 8);
+    record = (DoorMakeEventRecord *) ((u8 *) actor_getAdditionalMem(actor, 0) + index * 8);
     record->type = (u16) type;
     record->value = value;
     record->active = 1;
@@ -284,12 +284,12 @@ void chdoormake_entrypoint_9(Actor *actor, s32 index, s32 type, s32 value)
 
 void chdoormake_entrypoint_10(s32 actor, s32 index, s32 flag_id)
 {
-    func_80100094(actor, 0)->ents[index].flag_id = flag_id;
+    actor_getAdditionalMem(actor, 0)->ents[index].flag_id = flag_id;
 }
 
 void chdoormake_entrypoint_11(s32 actor, s32 index, f32 seconds)
 {
-    u8 *door = func_80100094(actor, 0);
+    u8 *door = actor_getAdditionalMem(actor, 0);
     *(s16 *) (door + index * 8 + 0x24) = 256.0f * seconds;
 }
 
@@ -300,21 +300,21 @@ Actor *actor;
 {
     DoorMakeFlags60 *door;
 
-    door = func_80100094(actor, 0);
+    door = actor_getAdditionalMem(actor, 0);
     if (door->flag_id == -1) {
         return 0;
     }
     if (door->flags & 0x10) {
-        return func_800DA298(door->flag_id) == 0;
+        return flag_getValue(door->flag_id) == 0;
     }
-    return func_800DA298(door->flag_id) != 0 && func_800DA298(0x9CC) != 0;
+    return flag_getValue(door->flag_id) != 0 && flag_getValue(0x9CC) != 0;
 }
 
 void chdoormake_entrypoint_12(actor, index, cutscene_id) s32 actor;
 s32 index;
 u16 cutscene_id;
 {
-    u8 *door = func_80100094(actor, 0);
+    u8 *door = actor_getAdditionalMem(actor, 0);
     door[index * 8 + 0x20] = cutscene_id;
 }
 

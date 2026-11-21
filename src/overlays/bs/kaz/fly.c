@@ -7,10 +7,10 @@ void func_80800000_bskazfly(PlayerState *self)
 {
     f32 pos[3];
 
-    func_8009C128(self, pos);
-    pos[0] += func_800DC178(-30, 30);
-    pos[1] += 50.0f + func_800DC178(0, 30);
-    pos[2] += func_800DC178(-30, 30);
+    player_getCoords(self, pos);
+    pos[0] += rand_fBounded(-30, 30);
+    pos[1] += 50.0f + rand_fBounded(0, 30);
+    pos[2] += rand_fBounded(-30, 30);
     func_800BBCB8(pos, 0, 1, 1, D_80801C10_bskazfly);
 }
 
@@ -182,7 +182,7 @@ void func_80800540_bskazfly(PlayerState *self)
             break;
         case 1:
             _bafly_entrypoint_7(self, 1);
-            unk_1 = func_800136E4(func_8009BFD8(self) - 30.0f);
+            unk_1 = ml_normalizeAngle_f(func_8009BFD8(self) - 30.0f);
             if (unk_1 > 80 && unk_1 < 300) {
                 unk_1 = 300.0f;
             }
@@ -201,9 +201,9 @@ void func_80800540_bskazfly(PlayerState *self)
         func_8009DFD4(self, 1023, 0.6, 0.7, 10000, 12000);
     }
     _bafly_entrypoint_8(self, 300, 80, 800, -300.0f, -50.0f, -700.0f, -1000.0f);
-    self->kazfly->unk0 = func_800F0E00(self->kazfly->unk0 - func_800D8FF8(), 0);
+    self->kazfly->unk0 = ml_max_f(self->kazfly->unk0 - time_getDelta(), 0);
     if ((self->kazfly->unk0 == 0.0f) && (bakey_pressed(self, BUTTON_B) != 0) &&
-        (func_8008D0E0(self) != 0) && (_bafly_entrypoint_12(self) != 0)) {
+        (player_canBeakBomb(self) != 0) && (_bafly_entrypoint_12(self) != 0)) {
         next_state = BS_STATE_174;
     }
     if (player_inWater(self) != 0) {
@@ -246,8 +246,8 @@ void func_80800974_bskazfly(PlayerState *self)
 {
     f32 pos[3];
 
-    func_8009C128(self, pos);
-    func_800EF04C(pos, self->kazfly->unk10);
+    player_getCoords(self, pos);
+    ml_vec3f_add(pos, self->kazfly->unk10);
     func_800A34AC(self, pos);
     func_8009DF58(self, 0x40D, 1);
 }
@@ -282,7 +282,7 @@ void func_808009C8_bskazfly(PlayerState *self, s32 substate)
             _ncbafly_entrypoint_5(func_800A4CA8(self), 1);
             func_8009DF94(self, 0x442E, 1, 28000);
             baflag_clear(self, BA_FLAG_1C);
-            func_8009C128(self, self->kazfly->unk4);
+            player_getCoords(self, self->kazfly->unk4);
             _chusefeather_entrypoint_1(self->unk184, 0);
             break;
         case 2:
@@ -306,16 +306,16 @@ void func_80800BDC_bskazfly(PlayerState *self)
     f32 unk_0;
     s32 unk_1;
 
-    func_800EE7F8(dir, self->kazfly->unk10);
+    ml_vec3f_copy(dir, self->kazfly->unk10);
     func_800CA9D8(func_800A4C48(self), &unk_1);
-    func_800EFA4C(stick_vec, bastick_getX(self) * 1000.0f, 0.0f, 0.0f);
+    ml_vec3f_assign_value(stick_vec, bastick_getX(self) * 1000.0f, 0.0f, 0.0f);
     func_800EF8BC(stick_vec, stick_vec, unk_1);
     func_800EF934(stick_vec, stick_vec, unk_0);
-    func_800EF04C(dir, stick_vec);
-    func_800EFA4C(stick_vec, 0.0f, -bastick_getY(self) * 1000.0f, 0.0f);
+    ml_vec3f_add(dir, stick_vec);
+    ml_vec3f_assign_value(stick_vec, 0.0f, -bastick_getY(self) * 1000.0f, 0.0f);
     func_800EF8BC(stick_vec, stick_vec, unk_1);
     func_800EF934(stick_vec, stick_vec, unk_0);
-    func_800EF04C(dir, stick_vec);
+    ml_vec3f_add(dir, stick_vec);
     func_8009BA9C(self, dir);
 }
 
@@ -352,17 +352,17 @@ BanjoStateId func_80800D24_bskazfly(PlayerState *self, BanjoStateId next_state)
         hit_flags = func_80096434(self);
     }
 
-    func_800EE7F8(heading, self->kazfly->unk10);
-    func_800EF2A0(heading);
-    alignment = mlAbsF(func_800EEAA4(normal, heading));
+    ml_vec3f_copy(heading, self->kazfly->unk10);
+    ml_vec3f_normalizeMagnitude(heading);
+    alignment = mlAbsF(ml_vec3f_dot_product(normal, heading));
     if ((baflag_isTrue(self, BA_FLAG_8) != 0) || (hit_flags & 0x80)) {
         func_80800974_bskazfly(self);
         next_state = BS_STATE_173;
     } else if (alignment > 0.4f) {
         if (normal[1] < 0.65f) {
             func_80800974_bskazfly(self);
-            func_800A17A8(self, -1);
-            if (func_800A1718(self) != 0) {
+            player_affectCurrentHealth(self, -1);
+            if (player_getCurrentHealth(self) != 0) {
                 next_state = BS_STATE_177;
             } else {
                 next_state = BS_STATE_101;
@@ -402,10 +402,10 @@ void func_80800EB4_bskazfly(PlayerState *self)
                 anctrl_setPlaybackType(anim_ctrl, 2);
                 anctrl_start(anim_ctrl);
             }
-            func_8009C128(self, delta);
-            func_800EF3DC(delta, self->kazfly->unk4);
-            _bafly_entrypoint_6(self, func_800F10B4(func_800EEFD4(delta), 0, 16000000, 0.2, 0.7f));
-            if (func_800EEFD4(delta) > 1.6e7f) {
+            player_getCoords(self, delta);
+            ml_vec3f_subtract(delta, self->kazfly->unk4);
+            _bafly_entrypoint_6(self, ml_map_f(ml_vec3f_magnitude_sq(delta), 0, 16000000, 0.2, 0.7f));
+            if (ml_vec3f_magnitude_sq(delta) > 1.6e7f) {
                 if (bakey_held(self, 9) != 0) {
                     func_808009C8_bskazfly(self, 3);
                 } else {
@@ -483,7 +483,7 @@ void func_80801248_bskazfly(PlayerState *self)
         next_state = BS_STATE_DF;
     }
 
-    self->kazfly->unk0 -= func_800D8FF8();
+    self->kazfly->unk0 -= time_getDelta();
     if (self->kazfly->unk0 < 0.0f) {
         self->unk15C.word = 1;
         next_state = BS_STATE_162;
@@ -553,9 +553,9 @@ void func_80801448_bskazfly(PlayerState *self)
     if (prev_state == 0xE0) {
         _bssplat_entrypoint_0(self);
     } else {
-        func_800A17A8(self, -1);
+        player_affectCurrentHealth(self, -1);
     }
-    if (func_800A1718(self) == 0) {
+    if (player_getCurrentHealth(self) == 0) {
         _basudie_entrypoint_1(self);
     }
     func_808013BC_bskazfly(self);

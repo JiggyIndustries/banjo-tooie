@@ -3,7 +3,7 @@
 #include "common.h"
 #include "playerstate.h"
 
-extern void func_800EE7F8(void *, void *);
+extern void ml_vec3f_copy(void *, void *);
 extern void func_800C6A7C(void *, void *, void *, int);
 extern f32 func_8009E97C(void);
 extern f32 func_8009E988(void);
@@ -27,11 +27,11 @@ int func_80800008_basetup(s32 state)
 {
     s32 map;
     s32 entrance;
-    map = func_800EA05C();
+    map = map_getCurrent();
     entrance = func_800EA090();
     if (!func_800DB9B0()) {
         if (map == 0x13A && entrance == 0xE || map == 0x136 && entrance == 0x1B) {
-            if (func_800DA298(0x327)) {
+            if (flag_getValue(0x327)) {
                 func_800A0FF0(state);
             }
         }
@@ -45,7 +45,7 @@ void func_80800080_basetup(s32 state)
     shoe = _bashoes_entrypoint_1();
     unk_0 = func_800F40EC(state);
     if (unk_0) {
-        switch (func_800A3274(state)) {
+        switch (player_getTransformation(state)) {
             case 1:
                 switch (shoe) {
                     case 2:
@@ -70,7 +70,7 @@ void func_80800140_basetup(s32 pos)
 {
     f32 unk_0[3];
     f32 probe_pos[3];
-    func_800EE7F8(probe_pos, pos);
+    ml_vec3f_copy(probe_pos, pos);
     *(f32 *) ((char *) pos + 4) -= 1000.0f;
     func_800C6A7C(probe_pos, pos, unk_0, 0x420025);
 }
@@ -81,8 +81,8 @@ int func_80800194_basetup(s32 state, s32 pos_a, s32 pos_b)
     s32 bs_state;
     s32 map;
     s32 entrance;
-    bs_state = func_800A3274(state);
-    map = func_800EA05C();
+    bs_state = player_getTransformation(state);
+    map = map_getCurrent();
     entrance = func_800EA090();
     if (!func_800DB9B0()) {
         if (map == 0x112 && entrance == 0xF || map == 0x116 && entrance == 2) {
@@ -100,12 +100,12 @@ void basetup_entrypoint_1(s32 unk_0, s32 unk_1)
     s32 next_state;
     s32 flag;
 
-    state = func_800F53D0(unk_1);
+    state = character_getPlayerState(unk_1);
     next_state = _badata_entrypoint_35(state);
     flag = func_800EA068(8);
     switch (func_8009E958()) {
         case 1:
-            if (flag && func_800C6E38(0x15))
+            if (flag && ability_getValue(0x15))
                 next_state = 0xC8;
             break;
         case 9:
@@ -142,9 +142,9 @@ void func_80800394_basetup(u8 *state)
     s32 unk_2;
     s32 cur_state;
     s32 unk_3;
-    unk_0 = func_800F8B88() == 3;
+    unk_0 = bs_getSplitStatus() == 3;
     unk_1 = func_8008DAA8(state);
-    state_id = func_800A3274(state);
+    state_id = player_getTransformation(state);
     cur_state = bs_getCurrentState(state);
     unk_2 = cur_state == 0;
     if (unk_1 != 0) {
@@ -155,9 +155,9 @@ void func_80800394_basetup(u8 *state)
         func_808002D4_basetup(state);
     }
     if (unk_1 == 0) {
-        cur_state = func_800A3274(state);
-        if (func_800F64A4(func_800F54E4(), 0x10000) != 0) {
-            if (func_8008E23C(state) != 0 && cur_state == 0xA) {
+        cur_state = player_getTransformation(state);
+        if (character_includedInTransformMask(character_getActiveIndex(), 0x10000) != 0) {
+            if (player_isSplitUp(state) != 0 && cur_state == 0xA) {
                 func_800F457C(state, 2);
             } else {
                 bs_setState(state, _badrone_entrypoint_29(state));
@@ -203,13 +203,13 @@ s32 func_80800534_basetup(int state_in)
     if (func_8008DAA8(state) == 0) {
         func_80800394_basetup(state);
         if (func_800F99FC() == 0 && func_800F99E8() == 0 && func_800F8B7C() != 0 &&
-            func_8008E23C(state) != 0) {
+            player_isSplitUp(state) != 0) {
             _plcamera_entrypoint_13(*(int **) (state + 0x184), func_800F8A50());
         }
         return 1;
     }
     if (func_800F99FC() != 0) {
-        if (func_800A3274(state) == 0xA) {
+        if (player_getTransformation(state) == 0xA) {
             func_808002D4_basetup(state);
         }
         return 1;
@@ -218,8 +218,8 @@ s32 func_80800534_basetup(int state_in)
         func_80800394_basetup(state);
         return 1;
     }
-    if (func_800F8B7C() != 0 && func_8008E23C(state) != 0) {
-        func_800F89E4(func_800A3274(state), (int *) ((s8 *) &buf - 8));
+    if (func_800F8B7C() != 0 && player_isSplitUp(state) != 0) {
+        func_800F89E4(player_getTransformation(state), (int *) ((s8 *) &buf - 8));
         func_800F452C(state, (int *) ((s8 *) &buf - 8));
         yaw_setIdeal(state, func_800F8A50());
         yaw_applyIdeal(state);
@@ -264,17 +264,17 @@ s32 func_80800778_basetup(PlayerState *state)
     form = func_8009E958();
     switch (form) {
         case 9:
-            if (func_800EA05C() == 0x116) {
+            if (map_getCurrent() == 0x116) {
                 form = 1;
                 func_8009EB18(0);
             }
             break;
         case 1:
-            if (func_800EA068(8) && func_800C6E38(0x15))
+            if (func_800EA068(8) && ability_getValue(0x15))
                 form = 9;
     }
     if (func_800EA068(0x40)) {
-        switch (func_800EA05C()) {
+        switch (map_getCurrent()) {
             case 0x182:
                 form = 12;
                 break;
@@ -304,7 +304,7 @@ void basetup_entrypoint_2(PlayerState *state)
     Vec3f prop_pos;
     f32 unk_1;
 
-    if (func_800A3274() == 4 || _gclevel_entrypoint_4(1)) {
+    if (player_getTransformation() == 4 || _gclevel_entrypoint_4(1)) {
         func_800F44DC(state, 0);
         return;
     }
@@ -332,7 +332,7 @@ void basetup_entrypoint_2(PlayerState *state)
                 func_800A3544(state, D_8012762C == 0x1B ? 1 : 0);
             }
         }
-        func_800A3410(state, form);
+        player_setTransformation(state, form);
         func_80092778(state);
         func_800F44DC(state, 0);
         if (marker) {
@@ -342,7 +342,7 @@ void basetup_entrypoint_2(PlayerState *state)
         func_800F44DC(state, 1);
         **(s32 **) ((u8 *) state + 0x100) = -1;
         if (func_8009EA4C() == 2) {
-            if (func_800EA068(8) && func_800C6E38(0x15)) {
+            if (func_800EA068(8) && ability_getValue(0x15)) {
                 func_8009EAD0(1);
             } else {
                 yaw += 180.0f;

@@ -4,7 +4,7 @@
 
 extern void func_800C31DC(u8, f32);
 extern void func_800C2FDC(u8);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern s32 func_800C4350(u8, f32 *, s16 *);
 extern s16 D_808003C0_subaddieaudioloop[];
 extern void _subaddieaudioquick_entrypoint_0(u8, s32);
@@ -75,7 +75,7 @@ if (enable != 0) {
     func_8010D640(listener_pos);
     if (max_dist == -1)
         max_dist = 3000;
-    if (max_dist * max_dist < func_800EEB40(listener_pos, pos))
+    if (max_dist * max_dist < ml_vec3f_distance_sq(listener_pos, pos))
         enable = 0;
 }
 
@@ -91,7 +91,7 @@ if (enable) {
     func_8010D640(listener_pos);
     if (max_dist == -1)
         max_dist = 3000;
-    if (func_800EEB40(listener_pos, pos) > max_dist * max_dist)
+    if (ml_vec3f_distance_sq(listener_pos, pos) > max_dist * max_dist)
         enable = 0;
 }
 

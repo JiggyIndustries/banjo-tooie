@@ -4,11 +4,11 @@
 #include "common.h"
 
 extern int D_808000E0_chpumproomgrill[];
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern u8 D_80800128_chpumproomgrill[];
 extern void _subaddieaudioquick_entrypoint_2();
-extern void func_800DA544(s32);
+extern void flag_setValueTrue(s32);
 void func_808000AC_chpumproomgrill();
 
 void *chpumproomgrill_entrypoint_0()
@@ -26,8 +26,8 @@ s32 func_80800014_chpumproomgrill(Actor *actor, s32 msg, s32 data)
     f32 pos[3];
     switch (msg) {
         case 0x40:
-            func_800EE7F8(pos, actor->position);
-            func_800EF1B8(pos, actor->rotation[1], -400.0f);
+            ml_vec3f_copy(pos, actor->position);
+            ml_translateAngleDist(pos, actor->rotation[1], -400.0f);
             _chexploder_entrypoint_3(actor, pos, 0xF);
             break;
         case 0x90:
@@ -43,7 +43,7 @@ void func_808000AC_chpumproomgrill(actor) u8 *actor;
 {
     // Destroyed: play sound, set flag 0x162.
     _subaddieaudioquick_entrypoint_2(actor, actor + 4, D_80800128_chpumproomgrill);
-    func_800DA544(0x162);
+    flag_setValueTrue(0x162);
 }
 
 extern void func_80102EC0();

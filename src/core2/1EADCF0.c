@@ -41,15 +41,15 @@ extern void func_800FAF78(void *, void *, void *, void *, void *);
 extern void func_800F0524(void *, void *, void *);
 extern void func_800F0410(void *, void *, void *);
 extern s32 func_800F0CB4(void *, void *, void *, void *);
-extern void func_800EE7F8(void *, void *);
-extern void func_800EE780(void *, void *, void *);
-extern void func_800EFB24(void *, void *, void *);
-extern void func_800EF2A0(void *);
-extern void func_800EF368(void *, f32);
-extern void func_800EFA20(void *, void *, f32);
-extern void func_800EFA4C(void *, f32, f32, f32);
-extern s32 func_800EEF24(void *);
-extern void func_800EF04C(void *, void *);
+extern void ml_vec3f_copy(void *, void *);
+extern void ml_vec3f_sum(void *, void *, void *);
+extern void ml_getdiff_vec3f(void *, void *, void *);
+extern void ml_vec3f_normalizeMagnitude(void *);
+extern void ml_vec3f_set_length(void *, f32);
+extern void ml_getScaledVec3f(void *, void *, f32);
+extern void ml_vec3f_assign_value(void *, f32, f32, f32);
+extern s32 ml_vec3f_is_not_zero(void *);
+extern void ml_vec3f_add(void *, void *);
 extern f32 func_800C673C(s32);
 extern void func_800EA600();
 extern void func_800C68AC(s32 param_0, s32 param_1);
@@ -141,7 +141,7 @@ void func_800D4584(CollisionStateD4584 *state, f32 *prev_pos, f32 *pos, f32 *del
     f32 push_dir[3];
     // Matching: removing this unused local shifts IDO's stack slots.
     s32 unk_0;
-    if (func_800DA298(0x664) == 0) {
+    if (flag_getValue(0x664) == 0) {
         filter_mask = state->filter;
         func_800FAE44(prev_pos, pushed_pos, state->radius, state->y_offset, 1, filter_mask | 0x20020);
         for (i = 0; i < 5; i++) {
@@ -152,14 +152,14 @@ void func_800D4584(CollisionStateD4584 *state, f32 *prev_pos, f32 *pos, f32 *del
                 prev_pass = NULL;
             }
             if (i != 0) {
-                func_800EE7F8(pass, prev_pass);
-                func_800EE7F8(pass->start, prev_pass->start);
+                ml_vec3f_copy(pass, prev_pass);
+                ml_vec3f_copy(pass->start, prev_pass->start);
             } else {
-                func_800EE7F8(pass, pos);
-                func_800EE7F8(pass->start, prev_pos);
+                ml_vec3f_copy(pass, pos);
+                ml_vec3f_copy(pass->start, prev_pos);
             }
-            func_800EE7F8(saved_dest, pass);
-            func_800EFB24(vec, pass, pass->start);
+            ml_vec3f_copy(saved_dest, pass);
+            ml_getdiff_vec3f(vec, pass, pass->start);
             // Long moves get a preliminary sweep; outward-facing hits are rejected.
             if ((vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2]) >
                 100.0f) {
@@ -169,13 +169,13 @@ void func_800D4584(CollisionStateD4584 *state, f32 *prev_pos, f32 *pos, f32 *del
                                         state->radius - 1.0f, state->y_offset);
                 pass->pre_hit = hit;
                 if (hit != 0) {
-                    func_800EF2A0(vec);
+                    ml_vec3f_normalizeMagnitude(vec);
                     tmp_f = vec[0] * pass->pre_data[0][0] +
                                vec[1] * pass->pre_data[0][1] +
                                vec[2] * pass->pre_data[0][2];
                     if (tmp_f > 0) {
                         pass->pre_hit = 0;
-                        func_800EE7F8(pass, saved_dest);
+                        ml_vec3f_copy(pass, saved_dest);
                     }
                 }
                 if (pass->pre_hit != 0) {
@@ -212,15 +212,15 @@ void func_800D4584(CollisionStateD4584 *state, f32 *prev_pos, f32 *pos, f32 *del
                 func_800D4564(state->unk_20);
                 state->contact_count = (u8) (state->contact_count + 1);
                 state->contact_tri = (u8 *) pass->tri;
-                func_800EE7F8(state->contact_normal, pass->normal);
+                ml_vec3f_copy(state->contact_normal, pass->normal);
                 // Third pass: repeated contacts need a combined normal, otherwise the character
                 // oscillates between the same two surfaces.
                 if (i == 2) {
                     if ((pass->tri == passes[0].tri) &&
                         (pass->tri != prev_pass->tri)) {
-                        func_800EE780(vec, pass->normal, prev_pass->normal);
-                        func_800EF2A0(vec);
-                        func_800EE7F8(pass->normal, vec);
+                        ml_vec3f_sum(vec, pass->normal, prev_pass->normal);
+                        ml_vec3f_normalizeMagnitude(vec);
+                        ml_vec3f_copy(pass->normal, vec);
                     }
                 }
                 if (i == 2) {
@@ -229,8 +229,8 @@ void func_800D4584(CollisionStateD4584 *state, f32 *prev_pos, f32 *pos, f32 *del
                         if ((pass->tri == prev_pass->tri) &&
                             (func_800D4534(data, pass->tri) != 0)) {
                             func_800F0524(vec, data, pass);
-                            func_800EFB24(push, pass, vec);
-                            func_800EF368(push, state->radius + 1);
+                            ml_getdiff_vec3f(push, pass, vec);
+                            ml_vec3f_set_length(push, state->radius + 1);
                             vec[0] += push[0];
                             vec[1] += push[1];
                             vec[2] += push[2];
@@ -239,7 +239,7 @@ void func_800D4584(CollisionStateD4584 *state, f32 *prev_pos, f32 *pos, f32 *del
                                     vec, pass, state->y_offset, state->radius,
                                     pass->normal, 3, (filter_mask | 0x20020));
                             } else {
-                                func_800EE7F8(pass, vec);
+                                ml_vec3f_copy(pass, vec);
                             }
                         }
                     }
@@ -250,8 +250,8 @@ void func_800D4584(CollisionStateD4584 *state, f32 *prev_pos, f32 *pos, f32 *del
                     if ((mlAbsF(pass->normal[1]) < 0.01f) &&
                         (func_800D4534(data, pass->tri) != 0)) {
                         func_800F0524(vec, data, pass);
-                        func_800EFA20(push, pass->normal, state->radius + 1);
-                        func_800EE780(tmp_pos, vec, push);
+                        ml_getScaledVec3f(push, pass->normal, state->radius + 1);
+                        ml_vec3f_sum(tmp_pos, vec, push);
                         pass->tri =
                             func_800FB434(tmp_pos, vec, state->y_offset, state->radius,
                                           pass->normal, 3, (filter_mask | 0x20020));
@@ -266,32 +266,32 @@ void func_800D4584(CollisionStateD4584 *state, f32 *prev_pos, f32 *pos, f32 *del
                     if (state->radius != state->y_offset) {
                         if (func_800D4534(data, pass->tri) != 0) {
                             needs_push = 1;
-                            func_800EE7F8(probe_pos, pass);
-                            func_800EFA4C(up, 0.0f, 1.0f, 0.0f);
+                            ml_vec3f_copy(probe_pos, pass);
+                            ml_vec3f_assign_value(up, 0.0f, 1.0f, 0.0f);
                             if ((func_800F0CB4(probe_pos, up, data, pass->normal) !=
                                  0) &&
                                 (mlAbsF(pass->dest[1] - probe_pos[1]) < 0.01f)) {
                                 needs_push = 0;
                             }
                             if (needs_push != 0) {
-                                func_800EE7F8(start_pos, pass->start);
+                                ml_vec3f_copy(start_pos, pass->start);
                                 func_800F0410(tri_pos, data, pass->raised_dest);
-                                func_800EFB24(push_dir, start_pos, tri_pos);
+                                ml_getdiff_vec3f(push_dir, start_pos, tri_pos);
                                 push_dir[1] = 0.0f;
-                                func_800EF2A0(push_dir);
-                                if (func_800EEF24(push_dir) != 0) {
-                                    func_800EE7F8(pass->normal, push_dir);
-                                    func_800EE7F8(pass->start, prev_pos);
+                                ml_vec3f_normalizeMagnitude(push_dir);
+                                if (ml_vec3f_is_not_zero(push_dir) != 0) {
+                                    ml_vec3f_copy(pass->normal, push_dir);
+                                    ml_vec3f_copy(pass->start, prev_pos);
                                     tmp_f = (f32) (i + 1);
-                                    func_800EF368(push_dir, tmp_f * tmp_f * 2);
-                                    func_800EF04C(pass, push_dir);
-                                    func_800EF04C(pass->raised_dest, push_dir);
+                                    ml_vec3f_set_length(push_dir, tmp_f * tmp_f * 2);
+                                    ml_vec3f_add(pass, push_dir);
+                                    ml_vec3f_add(pass->raised_dest, push_dir);
                                 }
                             }
                         }
                     }
                 }
-                if (func_800EEF24(pass->normal) != 0) {
+                if (ml_vec3f_is_not_zero(pass->normal) != 0) {
                     func_800FAF78(pass->start, pass, pass->raised_start, pass->raised_dest,
                                   pass->normal);
                 }
@@ -304,10 +304,10 @@ void func_800D4584(CollisionStateD4584 *state, f32 *prev_pos, f32 *pos, f32 *del
             state->stuck = 1;
         }
         if (i == 5) {
-            func_800EE7F8(pos, pushed_pos);
+            ml_vec3f_copy(pos, pushed_pos);
             return;
         }
-        func_800EE7F8(pos, pass);
+        ml_vec3f_copy(pos, pass);
     }
 }
 

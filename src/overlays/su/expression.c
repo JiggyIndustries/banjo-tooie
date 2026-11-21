@@ -37,10 +37,10 @@ typedef struct {
     s16 joint_offset;
     s16 morph_offset;
 } SXH;
-extern f32 func_800EEB40(f32 *, f32 *);
-extern int func_80100094();
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
+extern int actor_getAdditionalMem();
 extern u8 D_80800D60_suexpression[][6];
-extern f32 func_80013728(f32);
+extern f32 ml_absNormalizeAngle_f(f32);
 extern f32 func_800F0E7C(f32, f32);
 extern f32 func_800F1828(s32 *, s32);
 extern void func_800F1E6C(s32 *, s32, f32 *);
@@ -192,7 +192,7 @@ void *suexpression_entrypoint_7(Actor *actor, u32 slot, s16 model_id)
 // Frees the block in the actor's local slot and clears the slot.
 void suexpression_entrypoint_8(u8 *actor, s32 slot)
 {
-    if (func_80100094() != 0) {
+    if (actor_getAdditionalMem() != 0) {
         func_80100074(actor, slot, 0);
     }
     actor[0x95] = actor[0x95] & 0xFFF3;
@@ -223,7 +223,7 @@ void suexpression_entrypoint_10(u8 *block, Unk80132ED0 *handle, f32 *target_pos)
             actor = func_80106790(handle);
             func_8008FE94(5, player_pos);
             if (*(s16 *) (block + 0xE) == 0 ||
-                func_800EEB40(actor->position, player_pos) <
+                ml_vec3f_distance_sq(actor->position, player_pos) <
                     (f32) (*(s16 *) (block + 0xE) * *(s16 *) (block + 0xE))) {
                 suexpression_entrypoint_15(block, handle, player_pos);
             } else
@@ -281,7 +281,7 @@ s32 target;
     center_b = (f32) ((u32) *(u16 *) (handle + 0x26) >> 7);
     suexpression_entrypoint_2(block[0xD], handle, head_pos);
     func_800F1E6C(head_pos, target, &angle_a);
-    center_a = func_80013728(center_a);
+    center_a = ml_absNormalizeAngle_f(center_a);
     angle_a = func_800F0E7C(angle_a, center_a);
     unk_6 = (f32) *(s16 *) (block + 6);
     if (angle_a < unk_6 + center_a && center_a - unk_6 < angle_a && *(s16 *) (block + 6) != 0) {
@@ -295,7 +295,7 @@ s32 target;
             *(s16 *) (block + 4) = (s32) (unk_6 - ((unk_6 + center_a) - angle_a) * 0.1f);
         }
         angle_b = func_800F1828(head_pos, target);
-        center_b = func_80013728(center_b);
+        center_b = ml_absNormalizeAngle_f(center_b);
         unk_5 = func_800F0E7C(angle_b, center_b);
         unk_6 = (f32) *(s16 *) (block + 0xA);
         if (unk_5 < unk_6 + center_b && center_b - unk_6 < unk_5 && *(s16 *) (block + 0xA) != 0) {
@@ -371,7 +371,7 @@ int suexpression_entrypoint_20(int actor)
         word = slot;
         slot = (word << 12) >> 30;
         if (slot != 0) {
-            return func_80100094((void *) actor, slot - 1);
+            return actor_getAdditionalMem((void *) actor, slot - 1);
         }
         return 0;
     } while (0);

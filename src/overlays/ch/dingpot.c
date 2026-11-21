@@ -8,13 +8,13 @@ extern int func_80101DDC(void *param_0);
 extern void func_80102424(void *param_0, int param_1);
 extern int func_80101E14(void *param_0, int param_1);
 extern void func_800C3F48(int param_0);
-extern void func_800EE7F8(void *param_0, void *param_1);
-extern void func_800EF1B8(void *param_0, void *param_1, int param_2);
+extern void ml_vec3f_copy(void *param_0, void *param_1);
+extern void ml_translateAngleDist(void *param_0, void *param_1, int param_2);
 extern void func_800F4CC0(int param_0);
-extern int func_800F54E4(void);
+extern int character_getActiveIndex(void);
 extern void func_800F82D4(int param_0, int param_1);
 extern void func_800F7844(int param_0, void *param_1, int param_2, int param_3);
-extern void func_800D175C(int param_0, int param_1);
+extern void inventory_addValue(int param_0, int param_1);
 extern void _subaddieDll_entrypoint_4(void *param_0, int param_1);
 extern s32 D_80800548_chdingpot[4];
 extern s32 D_80800568_chdingpot[4];
@@ -28,14 +28,14 @@ extern DingpotNotes1559 D_808005B4_chdingpot;
 extern s32 D_808005B8_chdingpot[];
 extern int func_80101E4C(Actor *, f32 *);
 extern int _subaddieaudioquick_entrypoint_1(Actor *, f32 *);
-extern int func_800DC128(s32, s32);
+extern int rand_iBounded(s32, s32);
 extern void func_800C301C(s32, s32);
 extern void func_800C4350(s32, f32 *, void *);
 extern void func_800C3BDC(s32);
 extern s32 D_808005C8_chdingpot[];
 extern s32 D_808004B0_chdingpot[];
 extern int D_808005D8_chdingpot[];
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern void func_800C9C04(f32, s32, s32);
 void func_808002B4_chdingpot();
 int func_80800350_chdingpot();
@@ -80,18 +80,18 @@ void func_80800040_chdingpot(void *actor)
                 func_800C3F48(0x6CBF441E);
             }
             if (func_80101E14(actor, 0x3F2147AE)) {
-                func_800EE7F8(&launch_pos, (void *) ((char *) actor + 4));
-                func_800EF1B8(&launch_pos, *(s32 *) ((char *) actor + 0x48), 0x43C80000);
-                func_800F4CC0(func_800F54E4());
-                func_800F82D4(func_800F54E4(), 0);
-                func_800F7844(func_800F54E4(), &launch_pos, 0x44CA8000, 0xC5802000);
-                func_800D175C(0x40, 0x270F);
-                func_800D175C(0x41, 0x270F);
-                func_800D175C(0x42, 0x270F);
-                func_800D175C(0x43, 0x270F);
-                func_800D175C(0x44, 0x270F);
-                func_800D175C(0x46, 0x270F);
-                func_800D175C(0x47, 0x270F);
+                ml_vec3f_copy(&launch_pos, (void *) ((char *) actor + 4));
+                ml_translateAngleDist(&launch_pos, *(s32 *) ((char *) actor + 0x48), 0x43C80000);
+                func_800F4CC0(character_getActiveIndex());
+                func_800F82D4(character_getActiveIndex(), 0);
+                func_800F7844(character_getActiveIndex(), &launch_pos, 0x44CA8000, 0xC5802000);
+                inventory_addValue(0x40, 0x270F);
+                inventory_addValue(0x41, 0x270F);
+                inventory_addValue(0x42, 0x270F);
+                inventory_addValue(0x43, 0x270F);
+                inventory_addValue(0x44, 0x270F);
+                inventory_addValue(0x46, 0x270F);
+                inventory_addValue(0x47, 0x270F);
             }
             if (func_80101DDC(actor) != 0) {
                 func_80102424(actor, 1);
@@ -110,7 +110,7 @@ s32 func_8080021C_chdingpot(Actor *actor, s32 msg_type, s32 msg)
             _gcdialogcamera_entrypoint_3(D_808005A4_chdingpot, actor->scale);
             break;
         case 0xB:
-            func_800F7F98(func_800F54E4(), 0);
+            func_800F7F98(character_getActiveIndex(), 0);
             return 3;
         default:
             return 0;
@@ -127,7 +127,7 @@ f32 *interval;
     if (func_80101E4C(actor, interval)) {
         if (!actor->unk5F)
             actor->unk5F = _subaddieaudioquick_entrypoint_1(actor, actor->position);
-        func_800C301C(actor->unk5F, notes.half[func_800DC128(0, 2)]);
+        func_800C301C(actor->unk5F, notes.half[rand_iBounded(0, 2)]);
         func_800C4350(actor->unk5F, actor->position, &D_808005B8_chdingpot);
         func_800C3BDC(actor->unk5F);
     }
@@ -152,17 +152,17 @@ void func_80800388_chdingpot(actor) s32 *actor;
     if (&actor) {
     }
     // Active only once flag 0x1AC is set.
-    if (func_800DA298(0x1AC)) {
+    if (flag_getValue(0x1AC)) {
         player = _plsu_entrypoint_3(actor[0]);
-        if (func_800F54E4() == player && player != -1) {
-            if (func_800F64A4(player, 0xB)) {
-                func_800F5A00(player, player_pos);
+        if (character_getActiveIndex() == player && player != -1) {
+            if (character_includedInTransformMask(player, 0xB)) {
+                character_getCoords(player, player_pos);
                 self_pos = (f32 *) &actor[1];
                 // Matching: empty block, needed for the match.
                 if (player && player && player) {
                 }
                 // Player within 100 units.
-                if (func_800EEB40(self_pos, player_pos) < 10000.0f) {
+                if (ml_vec3f_distance_sq(self_pos, player_pos) < 10000.0f) {
                     _subaddieaudioquick_entrypoint_2(actor, self_pos, &D_808005D8_chdingpot);
                     _subaddieDll_entrypoint_4(actor, 1);
                     func_80102424(actor, 3);

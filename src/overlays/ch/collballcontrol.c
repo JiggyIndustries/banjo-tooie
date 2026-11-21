@@ -5,7 +5,7 @@
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
 extern void func_800BBCB8(Actor *, int, float, int, void (*)(void));
 extern f32 D_80804CB4_chcollballcontrol[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern s32 D_80804CF0_chcollballcontrol[][6];
 extern s32 D_80804D68_chcollballcontrol[];
 typedef struct {
@@ -50,8 +50,8 @@ typedef struct {
 extern s32 *func_800BE444(f32 *);
 extern void *func_800E9E88(s32);
 extern void *func_800E9EB4(s32);
-extern f32 func_800DC0C0(void);
-extern s32 func_800DC298(f32);
+extern f32 rand_f(void);
+extern s32 rand_percentChance(f32);
 extern f32 D_80804CC8_chcollballcontrol[][2];
 extern void *D_80804DA8_chcollballcontrol;
 extern s32 D_80804DF0_chcollballcontrol;
@@ -63,7 +63,7 @@ typedef struct {
     f32 local_0;
     f32 local_1;
 } CollisionBallLaunchState;
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern s32 D_80804C64_chcollballcontrol[];
 extern s32 D_80804E08_chcollballcontrol[];
 extern u8 D_80804C74_chcollballcontrol[];
@@ -91,10 +91,10 @@ typedef struct {
 extern s32 _sukickball_entrypoint_13(f32 *, f32 *, f32);
 extern u8 D_80804C84_chcollballcontrol[];
 extern void *D_80804F2C_chcollballcontrol[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern u8 D_80804C98_chcollballcontrol[];
 extern f32 func_800F5F24(s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern int D_80804F58_chcollballcontrol[];
 extern s32 D_80804FA0_chcollballcontrol[];
 extern int D_80804FE8_chcollballcontrol[];
@@ -110,7 +110,7 @@ typedef struct BallMotionVector_808032CC_chcollballcontrol {
 extern BallMotionVector_808032CC_chcollballcontrol D_80805098_chcollballcontrol;
 extern f32 func_80102D78(Actor *, f32 *);
 extern void func_800EFCD8(f32 *, f32, f32);
-extern void func_800EE780(f32 *, f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 typedef union {
     s32 local_0;
     void *local_1;
@@ -129,11 +129,11 @@ typedef struct {
     u8 b0 : 1;
 } BitS101;
 extern s32 D_808050B4_chcollballcontrol[];
-extern s32 func_800EFFB4(f32 *, f32, f32 *);
-extern f32 func_800EEF94();
+extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
+extern f32 ml_vec3f_magnitude();
 extern f32 func_800F1DF4(f32 *, f32 *);
-extern void func_800EEB9C(f32 *, f32, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
 typedef struct {
     s32 a, b, c;
 } W3;
@@ -154,7 +154,7 @@ typedef struct BallMotionVector_8080486C_chcollballcontrol {
     f32 local_0[3];
 } BallMotionVector_8080486C_chcollballcontrol;
 extern u8 D_808050C0_chcollballcontrol[];
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern Actor *func_801084B0(s32, Actor **);
 extern s32 func_800D211C();
 extern void func_800CE8D8(s32, f32, s32);
@@ -163,10 +163,10 @@ extern s32 _capod_entrypoint_17(f32);
 extern s32 func_800CEB54(s32, f32);
 extern u8 D_80804DF4_chcollballcontrol[];
 extern f32 func_800EFBFC(f32 *, f32 *);
-extern f32 func_800137AC(f32);
+extern f32 ml_cosf(f32);
 extern f32 func_800137C4(void);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 typedef struct {
     f32 unk0;
     u8 pad_4[0x1C];
@@ -190,7 +190,7 @@ typedef struct {
 extern CollballDistancesC010 D_80804F3C_chcollballcontrol;
 extern BallMotionVector_80802CE0_chcollballcontrol D_80804F4C_chcollballcontrol;
 extern u8 _chcollballcontrol_entrypoint_1[];
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 typedef struct {
     s32 local_0;
     f32 local_1;
@@ -240,7 +240,7 @@ void func_80800000_chcollballcontrol(s32 *actor, s32 text_id, s32 flags)
 
 f32 func_80800040_chcollballcontrol(Actor *actor)
 {
-    return D_80804CB4_chcollballcontrol[((u8 *) func_80100094(actor, 0))[0x14]];
+    return D_80804CB4_chcollballcontrol[((u8 *) actor_getAdditionalMem(actor, 0))[0x14]];
 }
 
 f32 func_80800070_chcollballcontrol(Actor *actor)
@@ -281,7 +281,7 @@ void func_8080014C_chcollballcontrol(s32 actor)
     u8 *data;
     u8 *entry;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     i = 0;
     entry = data;
 
@@ -324,8 +324,8 @@ switch (kind) {
         ball->unk64_19 = 1;
 }
 
-ball->position[0] = func_800DC178(-470.0f, 470.0f);
-ball->position[2] = func_800DC178(-470.0f, 470.0f);
+ball->position[0] = rand_fBounded(-470.0f, 470.0f);
+ball->position[2] = rand_fBounded(-470.0f, 470.0f);
 ball->unk3C = controller->unk0;
 }
 
@@ -336,7 +336,7 @@ s32 func_808002B8_chcollballcontrol(Actor *actor, s32 msg, s32 arg)
     s32 unk_0;
     s32 unk_1;
     s16 *words;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     words = (s16 *) &arg;
 
 switch (msg) {
@@ -383,7 +383,7 @@ switch (msg) {
                         _gcfrontend_entrypoint_10();
                     }
                 } else if (words[1] == 1) {
-                    _gcgoto_entrypoint_1(func_800EA05C(), 1);
+                    _gcgoto_entrypoint_1(map_getCurrent(), 1);
                 } else {
                     _gcgoto_entrypoint_1(0x12D, 5);
                 }
@@ -454,15 +454,15 @@ void func_808006FC_chcollballcontrol(actor) Actor *actor;
     f32 dt;
     s32 kind;
 
-    data = func_80100094(actor, 0);
-    dt = func_800D8FF8();
+    data = actor_getAdditionalMem(actor, 0);
+    dt = time_getDelta();
     *(f32 *) data -= dt;
     *(f32 *) (data + 4) -= dt;
 
 switch (actor->unk70_10) {
     case 1:
         _sukickball_entrypoint_17(actor);
-        if (!func_800DA298(0x6AD) && actor->unk79_4 != 1 && !actor->unk64_20) {
+        if (!flag_getValue(0x6AD) && actor->unk79_4 != 1 && !actor->unk64_20) {
             if (actor->unk79_4 == 2) {
                 _capod_entrypoint_14();
             }
@@ -497,7 +497,7 @@ switch (actor->unk70_10) {
     case 8:
         _sukickball_entrypoint_19(actor, 1, data[0x3A]);
         if (actor->unk58 > 0.0f) {
-            actor->unk58 -= func_800D8FF8();
+            actor->unk58 -= time_getDelta();
         } else {
             _gcgoto_entrypoint_1(0x12D, 5);
         }
@@ -515,7 +515,7 @@ void func_808008FC_chcollballcontrol(Actor *actor)
     s32 text_id;
     s32 i;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     actor->unk70_10 = 6;
     func_80801500_chcollballcontrol(actor, 1);
     func_800FDC28(0);
@@ -541,7 +541,7 @@ if (state->local_3 < 4) {
             case 1:
                 if (ties[0] == 0) {
                     func_800D2054(1, state->local_3 + 0x91, state->local_0[0] + 16000);
-                    func_800DA544(0xA17);
+                    flag_setValueTrue(0xA17);
                     func_800FC6B0(0x16);
                     func_80101FDC(actor, 8);
                     actor->unk58 = 2.5f;
@@ -580,8 +580,8 @@ func_80800000_chcollballcontrol(actor, text_id, 0);
 void func_80800B5C_chcollballcontrol(ball) Actor *ball;
 {
     *(f32 *) &ball->actorData[3] = func_8080009C_chcollballcontrol(ball);
-    *(f32 *) &ball->actorData[7] = func_800DC178(0.9f, 1.1f) * 45.0f;
-    if (func_800DC0C0() < 0.5f) {
+    *(f32 *) &ball->actorData[7] = rand_fBounded(0.9f, 1.1f) * 45.0f;
+    if (rand_f() < 0.5f) {
         *(f32 *) &ball->actorData[7] = -*(f32 *) &ball->actorData[7];
     }
     func_8080324C_chcollballcontrol(ball, 9);
@@ -595,10 +595,10 @@ void func_80800BF0_chcollballcontrol(Actor *actor, f32 *pos)
     f32 player_pos[3];
     s32 i;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < data[0x3A]; i++) {
         if (_sukickball_entrypoint_6(actor, i)) {
-            func_800F5A00(i, player_pos);
+            character_getCoords(i, player_pos);
 
 if (func_800F0064(player_pos, 200.0f, pos)) {
     func_800F7B9C(i, 0x38);
@@ -627,7 +627,7 @@ int func_80800CF8_chcollballcontrol(s32 player, s32 mode)
         case 1:
             func_800F82D4(player, 2);
             // Matching: the `| 0` is needed for the match.
-            _baattach_entrypoint_6(func_800F53D0(player) | 0, 3, 0, 0);
+            _baattach_entrypoint_6(character_getPlayerState(player) | 0, 3, 0, 0);
     }
 }
 
@@ -653,24 +653,24 @@ void func_80800DD8_chcollballcontrol(actor) Actor *actor;
     s32 offset;
     Actor *ball;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     data[0x3C] = 0;
-    if (!func_80090178(0x80)) {
-        func_800FFAB0(actor);
+    if (!activePlayer_includedInTransformMask(0x80)) {
+        actor_mark_delete(actor);
         return;
     }
-    func_800DA3B8(0x65A, 1);
+    flag_setValue(0x65A, 1);
     data[0x39] = _sukickball_entrypoint_3();
     data[0x3A] = D_80804D7C_chcollballcontrol[data[0x39]];
     switch (data[0x39]) {
         case 0:
-            func_80800D60_chcollballcontrol(actor, func_800DA298(0x368), data[0x39]);
+            func_80800D60_chcollballcontrol(actor, flag_getValue(0x368), data[0x39]);
             break;
         case 1:
-            func_80800D60_chcollballcontrol(actor, func_800DA298(0x369), data[0x39]);
+            func_80800D60_chcollballcontrol(actor, flag_getValue(0x369), data[0x39]);
             break;
         case 2:
-            func_80800D60_chcollballcontrol(actor, func_800D0A9C(0x44, 1), data[0x39]);
+            func_80800D60_chcollballcontrol(actor, collectable_isSpawned(0x44, 1), data[0x39]);
             break;
         case 4:
             for (i = 0; i < 8; i++) {
@@ -681,7 +681,7 @@ void func_80800DD8_chcollballcontrol(actor) Actor *actor;
 data[0x3A] = _gcstatusDll_entrypoint_11();
 }
 for (j = 0, offset = 0; j < data[0x3A]; j++, offset += 4) {
-    base = func_80100094(actor, 0);
+    base = actor_getAdditionalMem(actor, 0);
     base[j + 0x34] = 0;
     *(s32 *) (base + offset + 0x10) = 0;
 }
@@ -722,9 +722,9 @@ s32 actor;
 {
     Actor *data;
     s32 i;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (*(u8 *) ((char *) data + 0x3C) != 0) {
-        func_800DA3B8(0x65A, 0);
+        flag_setValue(0x65A, 0);
         if (*(u8 *) ((char *) data + 0x39) == 4) {
             for (i = 0; i < 8; i++) {
                 if (func_800F6438(i)) {
@@ -758,7 +758,7 @@ s32 player;
     Actor *ball;
     f32 pos[3];
 
-    data = (CollisionBallPlayers *) func_80100094(actor, 0);
+    data = (CollisionBallPlayers *) actor_getAdditionalMem(actor, 0);
     switch (data->local_0[player]) {
         case 1:
             ball = func_80106790(data->local_1[player]);
@@ -784,7 +784,7 @@ void func_808011E8_chcollballcontrol(Actor *actor)
     CollballCountRecord counts;
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     counts = D_80804D90_chcollballcontrol;
     spawn_kind = -1;
     func_80801350_chcollballcontrol(actor, &counts);
@@ -855,7 +855,7 @@ s32 action;
     s32 *data;
     s32 i;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     i = 0;
     if ((s32) *(u8 *) ((char *) data + 0x3A) > 0) {
         do {
@@ -885,7 +885,7 @@ s32 action;
 {
     CollisionBallPlayers *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (data->local_0[player]) {
         case 0:
             break;
@@ -903,15 +903,15 @@ void func_80801650_chcollballcontrol(actor) Actor *actor;
     f32 roll;
     s32 kind;
 
-    data = func_80100094(actor, 0);
-    roll = func_800DC0C0();
-    if (func_800EA05C() == 0x12D && actor->unk70_10 == 1) {
+    data = actor_getAdditionalMem(actor, 0);
+    roll = rand_f();
+    if (map_getCurrent() == 0x12D && actor->unk70_10 == 1) {
         return;
     }
     if (roll < D_80804CC8_chcollballcontrol[data[0x39]][0] && data[0x39] != 1) {
-        kind = func_800DC298(0.5f) || !data[0x39] ? 1 : 5;
+        kind = rand_percentChance(0.5f) || !data[0x39] ? 1 : 5;
     } else if (roll < D_80804CC8_chcollballcontrol[data[0x39]][1]) {
-        kind = func_800DC298(0.5f) ? 2 : 4;
+        kind = rand_percentChance(0.5f) ? 2 : 4;
     } else {
         kind = 3;
     }
@@ -927,7 +927,7 @@ int chcollballcontrol_entrypoint_0()
 void func_80801764_chcollballcontrol(Actor *actor, s32 new_state)
 {
     u8 *data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (actor->unk70_10 == 2 && new_state != actor->unk70_10) {
         if (actor->unk3C) {
             if (_sukickball_entrypoint_6(func_80106790(actor->unk3C), data[0x20]))
@@ -963,7 +963,7 @@ void func_80801920_chcollballcontrol(Actor *actor)
 {
     void *data;
     // Matching: `0 * 0` and `.0f` are needed for the match.
-    data = func_80100094(actor, 0 * 0);
+    data = actor_getAdditionalMem(actor, 0 * 0);
     *((u8 *) (((char *) data) + 0x20)) = 0x7F;
     *((float *) (((char *) data) + 4)) = 0.0f;
     *((float *) (((char *) data) + 0)) = .0f;
@@ -974,12 +974,12 @@ void func_80801964_chcollballcontrol(Actor *actor)
 {
     CollisionBallLaunchState *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     actor->unk74_17 = 0;
-    func_8010A590(actor);
+    actor_enableCollision(actor);
     actor->scale = 1.5f;
-    actor->rotation[0] = func_800DC178(0.0f, 45.0f);
-    actor->rotation[2] = func_800DC178(0.0f, 45.0f);
+    actor->rotation[0] = rand_fBounded(0.0f, 45.0f);
+    actor->rotation[2] = rand_fBounded(0.0f, 45.0f);
     func_80801920_chcollballcontrol(actor);
     if (actor->unk64_19) {
         data->local_0 = 20.0f;
@@ -1007,7 +1007,7 @@ void func_80801A20_chcollballcontrol(Actor *actor)
     f32 tilt_x;
     f32 tilt_z;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     controller = func_80106790(actor->unk3C);
     switch (actor->unk70_10) {
         case 5:
@@ -1026,34 +1026,34 @@ void func_80801A20_chcollballcontrol(Actor *actor)
             func_808020B0_chcollballcontrol(actor);
             break;
         case 2:
-            func_800EE7F8(prev_pos, actor->position);
+            ml_vec3f_copy(prev_pos, actor->position);
             func_80802764_chcollballcontrol(actor);
             if (_sukickball_entrypoint_6(controller, data[0x20])) {
-                func_800F5A00(data[0x20], player_pos);
+                character_getCoords(data[0x20], player_pos);
                 actor->unk54 = func_800F5F24(data[0x20]);
                 actor->position[1] = 0.0f;
                 func_800EFCD8(actor->position, actor->unk54, 60.0f);
-                func_800EF04C(actor->position, player_pos);
+                ml_vec3f_add(actor->position, player_pos);
                 func_800F5D70(data[0x20], unk_0);
                 actor->unk50 = unk_0[0] * unk_0[0] + unk_0[2] * unk_0[2];
-                func_800EE7F8((f32 *) actor->actorData, player_pos);
+                ml_vec3f_copy((f32 *) actor->actorData, player_pos);
             } else {
                 carrier = func_80106790(_sukickball_entrypoint_8(controller, data[0x20]));
                 actor->position[1] = 0.0f;
                 func_800EFCD8(actor->position, carrier->rotation[1], 60.0f);
-                func_800EF04C(actor->position, carrier->position);
+                ml_vec3f_add(actor->position, carrier->position);
                 actor->unk54 = carrier->rotation[1];
                 actor->unk50 = *(f32 *) &carrier->actorData[3] * *(f32 *) &carrier->actorData[3];
-                func_800EE7F8((f32 *) actor->actorData, carrier->position);
+                ml_vec3f_copy((f32 *) actor->actorData, carrier->position);
 
 }
 if (func_800EFBFC(prev_pos, actor->position) > 25.0f) {
-    if (func_800DC0C0() < 0.1f) {
+    if (rand_f() < 0.1f) {
         func_800B4470(prev_pos, 0, D_80804DF4_chcollballcontrol, 1, 0.75f, 0.0f, 75, 150, 0);
     }
 
 }
-func_800D9078(data);
+timer_reachedZero(data);
 func_80802CE0_chcollballcontrol(actor);
 if (_sukickball_entrypoint_7(controller, data[0x20])) {
     holder = func_80106790(_sukickball_entrypoint_8(controller, data[0x20]));
@@ -1069,8 +1069,8 @@ func_808020B0_chcollballcontrol(actor);
 break;
 case 3:
     func_80802764_chcollballcontrol(actor);
-    func_800EF1B8(actor->position, actor->rotation[1],
-                  *(f32 *) &actor->actorData[3] * func_800D8FF8());
+    ml_translateAngleDist(actor->position, actor->rotation[1],
+                  *(f32 *) &actor->actorData[3] * time_getDelta());
     *(f32 *) &actor->actorData[3] -= 6.0f;
     if ((actor->unk0->unk24 >> 22) == 0x42) {
         if (*(f32 *) &actor->actorData[3] < 600.0f) {
@@ -1084,7 +1084,7 @@ if (*(f32 *) &actor->actorData[3] <= 0.0f) {
     func_808021D4_chcollballcontrol((u8 *) actor);
 }
 func_80802CE0_chcollballcontrol(actor);
-if (func_800DC0C0() < 0.15f && *(f32 *) &actor->actorData[3] > 120.0f) {
+if (rand_f() < 0.15f && *(f32 *) &actor->actorData[3] > 120.0f) {
     func_800B4470(actor->position, 0, D_80804DF4_chcollballcontrol, 1, 0.75f, 0.0f, 50, 100, 0);
 }
 func_808020B0_chcollballcontrol(actor);
@@ -1098,7 +1098,7 @@ case 6:
     func_808020F4_chcollballcontrol((u8 *) actor);
     }
     if (*(f32 *) &actor->actorData[3] > 30.0f) {
-        tilt_x = func_800137AC(actor->rotation[1]);
+        tilt_x = ml_cosf(actor->rotation[1]);
         tilt_z = func_800137C4();
         actor->rotation[0] += ((tilt_x * *(f32 *) &actor->actorData[3]) +
                                  (tilt_x * *(f32 *) &actor->actorData[3])) /
@@ -1109,7 +1109,7 @@ case 6:
     }
     if ((actor->unk0->unk24 >> 22) == 0x42) {
         if (actor->unk70_10 != 4 && actor->unk70_10 != 6 && actor->unk7C_12) {
-            if (func_800DC0C0() < 0.1f)
+            if (rand_f() < 0.1f)
                 func_808022F0_chcollballcontrol((s32) (data + 8));
 
 }
@@ -1117,7 +1117,7 @@ case 6:
 if (actor->unk64_19)
     *(f32 *) (data + 0x14) += *(f32 *) (data + 0x18);
 if (*(f32 *) (data + 0x1C) > 0.0f)
-    *(f32 *) (data + 0x1C) -= func_800D8FF8();
+    *(f32 *) (data + 0x1C) -= time_getDelta();
 }
 
 void func_808020B0_chcollballcontrol(Actor *actor)
@@ -1330,7 +1330,7 @@ Actor *other;
 {
     CollballContact1472 *state;
 
-    state = func_80100094(ball, 0);
+    state = actor_getAdditionalMem(ball, 0);
     if (_sukickball_entrypoint_13(ball->position, other->position, 60.0f)) {
         if (state->local_0 <= 0.0f) {
             _subaddieaudioquick_entrypoint_2(ball, ball->position,
@@ -1349,7 +1349,7 @@ s32 player_idx;
     controller = func_80106790(*(s32 **) (ball + 0x3C));
     if ((((u32) ((u16) (*(u16 *) (ball + 0x72))) >> 10) != 2) &&
         (_sukickball_entrypoint_12(controller, player_idx) != 0)) {
-        func_800F5A00(player_idx, player_pos);
+        character_getCoords(player_idx, player_pos);
         _sukickball_entrypoint_13(player_pos, ball + 4, 62.999996185302734f);
     }
 }
@@ -1373,7 +1373,7 @@ void func_80802A50_chcollballcontrol(ball) Actor *ball;
     BallControlLocal *state;
     Actor *controller;
 
-    state = func_80100094(ball, 0);
+    state = actor_getAdditionalMem(ball, 0);
     controller = func_80106790(ball->unk3C);
     if (state->unk20 != 0x7F) {
         if (_sukickball_entrypoint_6(controller, state->unk20)) {
@@ -1419,20 +1419,20 @@ void chcollballcontrol_entrypoint_1(Unk80132ED0 *handle, s32 msg, u32 value, s32
     f32 *state;
 
     ball = func_80106790(handle);
-    state = func_80100094(ball, 0);
+    state = actor_getAdditionalMem(ball, 0);
     switch (msg) {
         case 3:
             func_80801764_chcollballcontrol(ball, 1);
             break;
         case 1:
-            state[1] = func_800D8FF8() * value;
+            state[1] = time_getDelta() * value;
             func_808030D0_chcollballcontrol(ball);
     }
 }
 
 void func_80802CE0_chcollballcontrol(ball) Actor *ball;
 {
-    CollballStateC010 *state = func_80100094(ball, 0);
+    CollballStateC010 *state = actor_getAdditionalMem(ball, 0);
     CollballDistancesC010 distances = D_80804F3C_chcollballcontrol;
     Actor *controller;
     CollballPlayersC010 *players;
@@ -1441,7 +1441,7 @@ void func_80802CE0_chcollballcontrol(ball) Actor *ball;
     f32 best_dist;
 
     controller = func_80106790(ball->unk3C);
-    players = func_80100094(controller, 0);
+    players = actor_getAdditionalMem(controller, 0);
     if ((controller->unk70_10 == 4 || controller->unk70_10 == 7) &&
         (state->local_0 == 0.0f || ball->unk70_10 == 1)) {
         best = 0x7F;
@@ -1452,20 +1452,20 @@ void func_80802CE0_chcollballcontrol(ball) Actor *ball;
                 BallMotionVector_80802CE0_chcollballcontrol player_pos = D_80804F4C_chcollballcontrol;
 
                 if (_sukickball_entrypoint_6(controller, i)) {
-                    if (func_800F6C5C(i) && func_800F5410(i) == 8) {
-                        func_800F5A00(i, player_pos.local_0);
-                        if (func_800EFFB4(ball->position, 65.0f, player_pos.local_0)) {
+                    if (character_isStable(i) && character_getTransform(i) == 8) {
+                        character_getCoords(i, player_pos.local_0);
+                        if (position_isWithinRangeOf(ball->position, 65.0f, player_pos.local_0)) {
                             distances.local_0[i] =
-                                func_800EEB40(ball->position, player_pos.local_0);
+                                ml_vec3f_distance_sq(ball->position, player_pos.local_0);
                         }
                     }
                 } else {
-                    func_800EE7F8(
+                    ml_vec3f_copy(
                         player_pos.local_0,
                         func_80106790(_sukickball_entrypoint_8(controller, i))->position);
-                    if (func_800EFFB4(ball->position, 65.0f, player_pos.local_0)) {
+                    if (position_isWithinRangeOf(ball->position, 65.0f, player_pos.local_0)) {
                         distances.local_0[i] =
-                            func_800EEB40(ball->position, player_pos.local_0);
+                            ml_vec3f_distance_sq(ball->position, player_pos.local_0);
                     }
                 }
             }
@@ -1526,18 +1526,18 @@ void func_808030D0_chcollballcontrol(ball) Actor *ball;
     Actor *carrier;
     u8 *state;
 
-    state = func_80100094(ball, 0);
+    state = actor_getAdditionalMem(ball, 0);
     controller = func_80106790(ball->unk3C);
     if (_sukickball_entrypoint_6(controller, state[0x20])) {
         ball->rotation[1] = func_800F5F24(state[0x20]);
-        kick_speed = func_800F10B4(*(f32 *) (state + 4), 0.0f, 1.0f, 450.0f, 900.0f);
+        kick_speed = ml_map_f(*(f32 *) (state + 4), 0.0f, 1.0f, 450.0f, 900.0f);
         *(f32 *) ((u8 *) ball + 0x24) = kick_speed;
         func_800F4F98(state[0x20], ball->unk0);
         _sukickball_entrypoint_11(controller, state[0x20]);
     } else {
         carrier = func_80106790(_sukickball_entrypoint_8(controller, state[0x20]));
         ball->rotation[1] = carrier->rotation[1];
-        kick_speed = func_800F10B4(carrier->unk58, 8.0f, 16.0f, 450.0f, 900.0f);
+        kick_speed = ml_map_f(carrier->unk58, 8.0f, 16.0f, 450.0f, 900.0f);
         *(f32 *) ((u8 *) ball + 0x24) = kick_speed;
         carrier->unk58 = 0.0f;
         _sukickball_entrypoint_11(controller, state[0x20]);
@@ -1593,14 +1593,14 @@ void func_808032CC_chcollballcontrol(Actor *kicker, f32 *other_pos)
 
     dir = D_80805098_chcollballcontrol;
     if (other_pos == NULL) {
-        angle = func_800DC178(110.0f, 250.0f);
+        angle = rand_fBounded(110.0f, 250.0f);
         angle += kicker->rotation[1];
     } else {
         angle_to_other = func_80102D78(kicker, other_pos);
-        angle = func_800DC178(110.0f, 250.0f) + angle_to_other;
+        angle = rand_fBounded(110.0f, 250.0f) + angle_to_other;
     }
     func_800EFCD8(dir.local_0, angle, 500.0f);
-    func_800EE780((f32 *) ((u8 *) kicker + 0x18), kicker->position, dir.local_0);
+    ml_vec3f_sum((f32 *) ((u8 *) kicker + 0x18), kicker->position, dir.local_0);
     *(f32 *) ((u8 *) kicker + 0x24) = func_8080009C_chcollballcontrol(kicker);
     if (*(f32 *) ((u8 *) kicker + 0x18) > 720.0f) {
         *(f32 *) ((u8 *) kicker + 0x18) = 720.0f;
@@ -1614,7 +1614,7 @@ void func_808032CC_chcollballcontrol(Actor *kicker, f32 *other_pos)
     if (*(f32 *) ((u8 *) kicker + 0x20) < -720.0f) {
         *(f32 *) ((u8 *) kicker + 0x20) = -720.0f;
     }
-    *(f32 *) ((u8 *) kicker + 0x34) = func_800DC178(0.25f, 1.0f);
+    *(f32 *) ((u8 *) kicker + 0x34) = rand_fBounded(0.25f, 1.0f);
     func_8080324C_chcollballcontrol(kicker, 7);
 }
 
@@ -1622,7 +1622,7 @@ s32 func_80803420_chcollballcontrol(Actor *actor, s32 msg, CollballControlEvent 
 {
     s32 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 1:
             func_800BD268(*state, (*(u32 *) ((u8 *) actor + 0x64) << 3) >> 30);
@@ -1652,8 +1652,8 @@ void func_80803484_chcollballcontrol(Actor *kicker)
     Vec3f move_dir;
     f32 turn;
 
-    state = func_80100094(kicker, 0);
-    dt = func_800D8FF8();
+    state = actor_getAdditionalMem(kicker, 0);
+    dt = time_getDelta();
     controller = (char *) func_80106790(*(void **) ((char *) kicker + 0x3C));
 
     func_800BD2D0(state->local_0);
@@ -1666,18 +1666,18 @@ void func_80803484_chcollballcontrol(Actor *kicker)
 
             if (_sukickball_entrypoint_12(controller, kicker->unk6C_0)) {
                 *(f32 *) ((char *) kicker + 0x24) =
-                    func_800F10B4(*(f32 *) ((char *) kicker + 0x24), 0.0f, 1.0f, 0.0f,
+                    ml_map_f(*(f32 *) ((char *) kicker + 0x24), 0.0f, 1.0f, 0.0f,
                                   func_80800070_chcollballcontrol(kicker));
             } else {
                 *(f32 *) ((char *) kicker + 0x24) =
-                    func_800F10B4(*(f32 *) ((char *) kicker + 0x24), 0.0f, 1.0f, 0,
+                    ml_map_f(*(f32 *) ((char *) kicker + 0x24), 0.0f, 1.0f, 0,
                                   func_80800040_chcollballcontrol(kicker));
             }
 
             if (_sukickball_entrypoint_12(controller, kicker->unk6C_0)) {
                 if (func_800BCFC4(state->local_0, 1)) {
                     *(f32 *) ((char *) kicker + 0x58) =
-                        func_800F10B4((f32) func_800BCD78(state->local_0, 1, 1) * func_800D8FF8(),
+                        ml_map_f((f32) func_800BCD78(state->local_0, 1, 1) * time_getDelta(),
                                       0.0f, 1.0f, 450.0f, 900.0f);
 
                     kicker->unk64_20 = 1;
@@ -1720,10 +1720,10 @@ void func_80803484_chcollballcontrol(Actor *kicker)
 
             *(f32 *) ((char *) kicker + 0x2C) = 0;
 
-            func_800EEB9C((char *) kicker + 0x28, *(f32 *) ((char *) kicker + 0x48),
+            ml_vec3f_getVecFromYaw((char *) kicker + 0x28, *(f32 *) ((char *) kicker + 0x48),
                           *(f32 *) ((char *) kicker + 0x24) * dt);
 
-            func_800EF04C(kicker->position, (char *) kicker + 0x28);
+            ml_vec3f_add(kicker->position, (char *) kicker + 0x28);
 
             if (((CollballEnableTop50 *) kicker)->local_0) {
                 _subaddiejoy_entrypoint_3(kicker);
@@ -1747,10 +1747,10 @@ void func_80803484_chcollballcontrol(Actor *kicker)
 
             *(f32 *) ((char *) kicker + 0x2C) = 0.0f;
 
-            func_800EEB9C((char *) kicker + 0x28, *(f32 *) ((char *) kicker + 0x54),
+            ml_vec3f_getVecFromYaw((char *) kicker + 0x28, *(f32 *) ((char *) kicker + 0x54),
                           *(f32 *) ((char *) kicker + 0x24) * dt);
 
-            func_800EF04C(kicker->position, (char *) kicker + 0x28);
+            ml_vec3f_add(kicker->position, (char *) kicker + 0x28);
             break;
         case 2:
             if (((CollballEnableTop50 *) kicker)->local_0) {
@@ -1763,10 +1763,10 @@ void func_80803484_chcollballcontrol(Actor *kicker)
             }
 
             if (_sukickball_entrypoint_12(controller, kicker->unk6C_0)) {
-                if (func_800DC0C0() < 0.95f) {
+                if (rand_f() < 0.95f) {
                     func_8080324C_chcollballcontrol(kicker, 5);
                 } else {
-                    *(f32 *) ((char *) kicker + 0x34) = func_800DC178(0.0f, 2.5f);
+                    *(f32 *) ((char *) kicker + 0x34) = rand_fBounded(0.0f, 2.5f);
 
                     func_8080324C_chcollballcontrol(kicker, 4);
 
@@ -1791,7 +1791,7 @@ case 1:
         func_8080324C_chcollballcontrol(kicker, 2);
     }
 
-    if (func_800EFFB4(kicker->position, 50.0f, (char *) kicker + 0x18)) {
+    if (position_isWithinRangeOf(kicker->position, 50.0f, (char *) kicker + 0x18)) {
         func_8080324C_chcollballcontrol(kicker, 3);
     }
     break;
@@ -1824,7 +1824,7 @@ case 4:
 
     func_800EFCD8(move_dir.f, _sukickball_entrypoint_15(kicker->unk6C_0), 250.0f);
 
-    func_800EF04C((char *) kicker + 0x18, move_dir.f);
+    ml_vec3f_add((char *) kicker + 0x18, move_dir.f);
 
     if (func_800F0064(kicker->position, 100.0f, (f32 *) ((char *) kicker + 0x18)) ||
         _sukickball_entrypoint_12(controller, kicker->unk6C_0) == 3) {
@@ -1888,7 +1888,7 @@ case 9:
             func_808032CC_chcollballcontrol(kicker, 0);
         }
     } else {
-        func_800EE7F8(state->local_2, kicker->position);
+        ml_vec3f_copy(state->local_2, kicker->position);
     }
     }
 
@@ -1901,19 +1901,19 @@ case 9:
         choice = current;
         switch (mode) {
             case 0:
-                if (func_800DC298(0.1999969482f))
+                if (rand_percentChance(0.1999969482f))
                     return 0;
                 break;
             case 1:
-                if (func_800DC298(0.2249908447f))
+                if (rand_percentChance(0.2249908447f))
                     return 0;
                 break;
             case 2:
-                if (func_800DC298(0.3299865723f))
+                if (rand_percentChance(0.3299865723f))
                     return 0;
         }
         while (choice == current)
-            choice = func_800DC128(1, 4);
+            choice = rand_iBounded(1, 4);
         return choice;
     }
 
@@ -1922,7 +1922,7 @@ case 9:
         u8 *state;
         s32 status;
 
-        state = func_80100094(kicker, 0);
+        state = actor_getAdditionalMem(kicker, 0);
         status = _sukickball_entrypoint_12(func_80106790(*(s32 *) ((s8 *) kicker + 0x3C)),
                                             *(s32 *) ((s8 *) kicker + 0x6C) & 0x1FF);
         switch (status) {
@@ -1953,10 +1953,10 @@ case 9:
 
         controller = func_80106790(*(s32 *) ((char *) kicker + 0x3C));
         if (_sukickball_entrypoint_6(controller, slot) != 0) {
-            func_800F5A00(slot, (s32 *) ((char *) kicker + 0x18));
+            character_getCoords(slot, (s32 *) ((char *) kicker + 0x18));
             return;
         }
-        func_800EE7F8((s32 *) ((char *) kicker + 0x18),
+        ml_vec3f_copy((s32 *) ((char *) kicker + 0x18),
                       func_80106790(_sukickball_entrypoint_8(controller, slot))->position);
     }
 
@@ -1971,7 +1971,7 @@ case 9:
         } else if (!func_80102CF4(kicker, 4.0f)) {
             func_80102B2C(kicker, 4.0f);
         } else {
-            kicker->unk58 = func_800DC178(10.0f, 16.0f);
+            kicker->unk58 = rand_fBounded(10.0f, 16.0f);
             kicker->unk64_20 = 1;
             func_8080324C_chcollballcontrol(kicker, 2);
         }
@@ -1994,7 +1994,7 @@ case 9:
 
         other = 0;
         controller = func_80106790(*(s32 *) (kicker + 0x3C));
-        state = func_80100094(controller, 0);
+        state = actor_getAdditionalMem(controller, 0);
         i = 0;
         if ((s32) *(u8 *) (state + 0x3A) > 0) {
             do {
@@ -2006,19 +2006,19 @@ case 9:
                         target_pos[2] = *(f32 *) (other + 0xC);
                     } else {
 
-func_800F5A00(i, target_pos);
+character_getCoords(i, target_pos);
 }
-if (func_800EFFB4(((f32 *) (kicker + 4)), 90.0f, target_pos) != 0) {
-    own_speed = func_800EEF94((f32 *) (kicker + 0x28));
+if (position_isWithinRangeOf(((f32 *) (kicker + 4)), 90.0f, target_pos) != 0) {
+    own_speed = ml_vec3f_magnitude((f32 *) (kicker + 0x28));
 
 if (_sukickball_entrypoint_6(controller, i) != 0) {
     func_800F5D70(i, other_vel);
-    other_speed = func_800EEF94(other_vel);
-    other_dist = func_800D8FF8() * other_speed;
+    other_speed = ml_vec3f_magnitude(other_vel);
+    other_dist = time_getDelta() * other_speed;
 } else {
 
-other_speed = func_800EEF94((f32 *) (other + 0x28));
-other_dist = func_800D8FF8() * other_speed;
+other_speed = ml_vec3f_magnitude((f32 *) (other + 0x28));
+other_dist = time_getDelta() * other_speed;
 
 }
 if (other_dist <= own_speed) {
@@ -2027,9 +2027,9 @@ if (other_dist <= own_speed) {
         func_800F8294(i, target_pos);
         if (((u32) *(u16 *) (kicker + 0x72) >> 10) == 8) {
             *(W3 *) push_dir = *(W3 *) &D_808050B4_chcollballcontrol;
-            func_800F5A00(i, player_pos);
-            func_800EEB9C(push_dir, func_80102D78(kicker, player_pos), 150.0f);
-            func_800EF04C(push_dir, player_pos);
+            character_getCoords(i, player_pos);
+            ml_vec3f_getVecFromYaw(push_dir, func_80102D78(kicker, player_pos), 150.0f);
+            ml_vec3f_add(push_dir, player_pos);
             func_800F7700(i, 3, (f32 *) (kicker + 4));
         }
     } else {
@@ -2050,15 +2050,15 @@ if (((u32) *(u16 *) (kicker + 0x72) >> 10) == 8) {
 else
 {
     _sukickball_entrypoint_13(target_pos, ((f32 *) (kicker + 4)), 60.0f);
-    if (func_800DC0C0() < 0.5f &&
+    if (rand_f() < 0.5f &&
         _sukickball_entrypoint_12(controller, *(s32 *) (kicker + 0x6C) & 0x1FF) == 0) {
         func_808032CC_chcollballcontrol(kicker, target_pos);
     }
     if (_sukickball_entrypoint_6(controller, i) != 0 && func_800F52B8(i, *(s32 *) kicker) == 2) {
-        func_800F5A00(i, player_pos_2);
+        character_getCoords(i, player_pos_2);
         *(f32 *) (kicker + 0x54) = func_800F1DF4(player_pos_2, ((f32 *) (kicker + 4)));
         func_8080324C_chcollballcontrol(kicker, 0xC);
-        *(f32 *) (kicker + 0x24) = (other_dist * 0.75f) / func_800D8FF8();
+        *(f32 *) (kicker + 0x24) = (other_dist * 0.75f) / time_getDelta();
     }
     *(f32 *) (kicker + 0x58) = 1.5f;
     ((BitS101 *) kicker)->b4 = 1;
@@ -2076,10 +2076,10 @@ void func_80804420_chcollballcontrol(Actor *actor)
 {
     CollisionBallState *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     ((CollisionBallPlayerFlags *) actor)->local_0 = 1;
     actor->scale = 0.5f;
-    func_8010A590(actor);
+    actor_enableCollision(actor);
     state->local_1 = _sukickball_entrypoint_3();
     if (state->local_1 == 4 && actor->unk6C_0 < (u32) _gcstatusDll_entrypoint_11()) {
         ((CollisionBallPlayerFlags *) actor)->local_1 = 1;
@@ -2092,7 +2092,7 @@ void func_80804420_chcollballcontrol(Actor *actor)
 
 void func_808044F4_chcollballcontrol(s32 actor)
 {
-    func_800BD09C(*(s32 *) func_80100094(actor, 0));
+    func_800BD09C(*(s32 *) actor_getAdditionalMem(actor, 0));
 }
 
 Actor *func_8080451C_chcollballcontrol(kicker)
@@ -2136,7 +2136,7 @@ Actor *kicker;
     if (ball->unk70_10 == 2) {
         target_angle = ball->unk54 - func_80102D78(kicker, (f32 *) ball->actorData);
         target_speed = 0.0f;
-        target_angle = func_800136E4(target_angle);
+        target_angle = ml_normalizeAngle_f(target_angle);
         if (target_angle < 90.0f) {
             target_angle = ball->unk54 + 65.0f;
             target_speed = ball->unk50 * 0.006666666828f;
@@ -2152,14 +2152,14 @@ Actor *kicker;
         if (target_speed < 30.0f) {
             kicker->unk54 = func_80102D78(kicker, (f32 *) ball->actorData);
             if (!func_80102CF4(kicker, 45.0f) && func_80102CF4(kicker, 90.0f) &&
-                func_800DC0C0() < 0.8f) {
+                rand_f() < 0.8f) {
                 func_8080324C_chcollballcontrol(kicker, 8);
             }
         }
         func_800EFCD8((f32 *) kicker->actorData, target_angle, target_speed);
-        func_800EF04C((f32 *) kicker->actorData, ball->position);
+        ml_vec3f_add((f32 *) kicker->actorData, ball->position);
     } else {
-        func_800EE7F8((f32 *) kicker->actorData, ball->position);
+        ml_vec3f_copy((f32 *) kicker->actorData, ball->position);
     }
     return ball;
 }
@@ -2197,10 +2197,10 @@ void func_8080486C_chcollballcontrol(Actor *kicker)
         ((f32 *) kicker->actorData)[3] = func_80800070_chcollballcontrol(kicker);
     }
     func_800EFCD8((f32 *) &kicker->actorData[4], kicker->rotation[1],
-                  ((f32 *) kicker->actorData)[3] * func_800D8FF8());
-    func_800EF04C(kicker->position, (f32 *) &kicker->actorData[4]);
+                  ((f32 *) kicker->actorData)[3] * time_getDelta());
+    ml_vec3f_add(kicker->position, (f32 *) &kicker->actorData[4]);
     func_8080405C_chcollballcontrol(kicker);
-    kicker->rotation[1] = func_800136E4(kicker->rotation[1]);
+    kicker->rotation[1] = ml_normalizeAngle_f(kicker->rotation[1]);
 }
 
 void func_80804A48_chcollballcontrol(kicker) Actor *kicker;

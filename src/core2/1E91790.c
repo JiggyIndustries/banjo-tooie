@@ -49,7 +49,7 @@ typedef struct {
 } B81CCGlyph;
 extern B81CCGlyph *func_800B0D6C(s32, s32);
 extern s32 func_800B0D60(s32);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern s32 D_8012712C;
 typedef struct {
     f32 pos_x;
@@ -96,18 +96,18 @@ typedef struct LocalWeather {
 } LocalWeather;
 extern f32 D_80127138[3];
 extern s32 func_800A5490(void);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern u32 func_8001211C(void);
-extern void func_8008FE68(f32 *);
-extern f32 func_800DC0C0(void);
-extern f32 func_800EEAD4(f32 *, f32 *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern f32 func_800EEFD4(f32 *);
+extern void activePlayer_getCoords(f32 *);
+extern f32 rand_f(void);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern f32 ml_vec3f_magnitude_sq(f32 *);
 extern f32 func_800E3A80(void);
 extern void func_800EF934(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern s32 func_800E3F8C(f32, f32, f32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 typedef struct {
     f32 pos[3];
     u8 pad_C[12];
@@ -148,8 +148,8 @@ extern f32 D_80127148[3];
 extern f32 D_80127154[3];
 extern Gfx D_8011A690[];
 extern u8 D_8011A6B0[];
-extern DrawB956C *func_800A7180(void);
-extern AssetB956C *func_800D674C(s32);
+extern DrawB956C *graphics_getGraphicsBuffer(void);
+extern AssetB956C *asset_load(s32);
 extern void func_800E39A8(f32 *, f32 *);
 extern f32 func_800B2354(void *);
 extern void mlMtxApply(Mtx *);
@@ -168,7 +168,7 @@ void func_800B7EA0(void *dl, s32 asset_id)
     s32 pad;
     s32 unk_0;
     s32 unk_1;
-    func_800AF614(dl, func_800D674C(asset_id), 0, 0x100, 1, 2, 2, &unk_0, &unk_1);
+    func_800AF614(dl, asset_load(asset_id), 0, 0x100, 1, 2, 2, &unk_0, &unk_1);
     ((G_B7EA0 *) &D_801282C0)->unk_A = unk_0;
     ((G_B7EA0 *) &D_801282C0)->unk_B = unk_1;
 }
@@ -298,8 +298,8 @@ s32 func_800B81CC(Gfx **dl, s32 pos_x, s32 pos_y, u8 ch)
     }
     top = pos_y - glyph->h * 0.5f;
     if (D_801282C0.data[4] != 0) {
-        left += func_800DC178(-2.0f, 2.0f);
-        top += func_800DC178(-2.0f, 2.0f);
+        left += rand_fBounded(-2.0f, 2.0f);
+        top += rand_fBounded(-2.0f, 2.0f);
     }
     { Gfx *_g = (Gfx *)gfx++; _g->words.w0 = (_SHIFTL(0xe4, 24, 8) | _SHIFTL(((s16)(s32)((left + width) * 4.0f) > 0 ? (s16)(s32)((left + width) * 4.0f) : 0), 12, 12) | _SHIFTL(((s16)(s32)((top + height) * 4.0f) > 0 ? (s16)(s32)((top + height) * 4.0f) : 0), 0, 12));
         _g->words.w1 = (_SHIFTL(0, 24, 3) | _SHIFTL(((s16)(s32)(left * 4.0f) > 0 ? (s16)(s32)(left * 4.0f) : 0), 12, 12) | _SHIFTL(((s16)(s32)(top * 4.0f) > 0 ? (s16)(s32)(top * 4.0f) : 0), 0, 12));
@@ -311,7 +311,7 @@ s32 func_800B81CC(Gfx **dl, s32 pos_x, s32 pos_y, u8 ch)
 // Resets the text state: white, no shake, font 0, no gradient, scale 1.
 #ifndef NON_MATCHING
 
-void func_800B8C50(void)
+void graphics_resetTextParams(void)
 {
     u8 *state = (u8 *) &D_801282C0;
     u8 max_val = 0xFF;
@@ -329,23 +329,23 @@ void func_800B8C50(void)
 }
 
 #else
-void func_800B8C50(void)
+void graphics_resetTextParams(void)
 #endif
 
 // Sets the text transparency (alpha).
-void func_800B8C8C(s32 alpha)
+void graphics_setTextAlpha(s32 alpha)
 {
     D_801282C0.data[3] = alpha;
 }
 
 // Sets the text font.
-void func_800B8C98(s32 font)
+void graphics_setTextFont(s32 font)
 {
     D_801282C0.data[6] = font;
 }
 
 // Sets the text shakiness.
-void func_800B8CA4(s32 shakiness)
+void graphics_setTextShaky(s32 shakiness)
 {
     D_801282C0.data[4] = shakiness;
 }
@@ -356,7 +356,7 @@ void func_800B8CB0(s32 unk_0)
 }
 
 // Sets the text color.
-void func_800B8CBC(s8 r, s8 g, s8 b)
+void graphics_setTextColors(s8 r, s8 g, s8 b)
 {
     D_801282C0.data[0] = r;
     D_801282C0.data[1] = g;
@@ -364,13 +364,13 @@ void func_800B8CBC(s8 r, s8 g, s8 b)
 }
 
 // Sets the color gradient texture (asset id).
-void func_800B8CE0(s32 asset_id)
+void graphics_setTextPattern(s32 asset_id)
 {
     D_801282C0.data[9] = asset_id - 0xC24;
 }
 
 // Sets the text size.
-void func_800B8CF0(f32 size)
+void graphics_setTextScale(f32 size)
 {
     D_801282D4 = size;
 }
@@ -385,7 +385,7 @@ int func_800B8CFC(u32 str)
 
     width = 0;
     prev_width = 0;
-    for (i = 0; i < func_800E7188((u8 *) str); i++) {
+    for (i = 0; i < string_length((u8 *) str); i++) {
         glyph_width = func_800D36C4(*(u8 *) ((char *) &D_801282C0 + 6), ((u8 *) str)[i]);
         width = (s32) ((f32) width + ((f32) (glyph_width + prev_width) * 0.5f));
         prev_width = glyph_width;
@@ -395,7 +395,7 @@ int func_800B8CFC(u32 str)
 }
 
 // Draws a single character.
-int func_800B8DEC(dl, pos_x, pos_y, ch)
+int graphics_drawChar(dl, pos_x, pos_y, ch)
 s32 dl;
 s32 pos_x;
 s32 pos_y;
@@ -524,9 +524,9 @@ void func_800B9170(void)
             D_80127128.update.count = 0;
             return;
         }
-        dt = func_800D8FF8();
+        dt = time_getDelta();
         axis = (func_8001211C() & 1) * 2;
-        func_8008FE68(D_80127138);
+        activePlayer_getCoords(D_80127138);
         D_80127128.update.emitter->movement[0] =
             D_80127128.update.position[0] - D_80127128.update.emitter->position[0];
         D_80127128.update.emitter->movement[1] =
@@ -542,12 +542,12 @@ void func_800B9170(void)
             for (j = 0; j < 3; j++) {
                 particle->position[j] += particle->velocity[j] * dt;
             }
-            particle->velocity[axis] += func_800DC0C0() * 30.0f - 15.0f;
+            particle->velocity[axis] += rand_f() * 30.0f - 15.0f;
         }
         D_80127128.update.cursor++;
         if (D_80127128.update.cursor < D_80127128.update.count) {
             particle = &D_80127128.update.emitter->particles[D_80127128.update.cursor];
-            if (func_800EEAD4(particle->position, D_80127138) > 1.3e+03f) {
+            if (ml_vec3f_distance(particle->position, D_80127138) > 1.3e+03f) {
                 func_800B9108(D_80127128.update.cursor);
             }
         } else {
@@ -557,15 +557,15 @@ void func_800B9170(void)
             if (D_80127128.update.count < 100) {
                 new_particle = D_80127128.update.emitter->particles + D_80127128.update.count;
                 D_80127128.update.count++;
-                dist = func_800DC178(100.0f, 1.3e+03f);
-                func_800EFA4C(spawn_pos, 0.0f, func_800DC0C0() * 200.0f + 200.0f, -dist);
-                if (func_800EEFD4(D_80127128.update.emitter->movement) < 25.0f) {
+                dist = rand_fBounded(100.0f, 1.3e+03f);
+                ml_vec3f_assign_value(spawn_pos, 0.0f, rand_f() * 200.0f + 200.0f, -dist);
+                if (ml_vec3f_magnitude_sq(D_80127128.update.emitter->movement) < 25.0f) {
                     angle_range = 100.0f;
                 } else {
                     angle_range = 70.0f;
                 }
-                func_800EF934(spawn_pos, spawn_pos, func_800E3A80() + func_800DC178(-angle_range, angle_range));
-                func_800EF04C(spawn_pos, D_80127138);
+                func_800EF934(spawn_pos, spawn_pos, func_800E3A80() + rand_fBounded(-angle_range, angle_range));
+                ml_vec3f_add(spawn_pos, D_80127138);
                 if (dist < 6.5e+02f) {
                     for (k = 0;
                          k < 5 && func_800E3F8C(spawn_pos[0], spawn_pos[1] - 10.0f, spawn_pos[2]);
@@ -573,8 +573,8 @@ void func_800B9170(void)
                         spawn_pos[1] += 200.0f;
                     }
                 }
-                func_800EE7F8(new_particle->position, spawn_pos);
-                func_800EFA4C(new_particle->velocity, 0.0f, func_800DC178(-150.0f, -50.0f), 0.0f);
+                ml_vec3f_copy(new_particle->position, spawn_pos);
+                ml_vec3f_assign_value(new_particle->velocity, 0.0f, rand_fBounded(-150.0f, -50.0f), 0.0f);
             }
         }
     }
@@ -589,8 +589,8 @@ void func_800B956C(void) {
     Gfx *dl;
     ParticleB956C *particle;
     if (!D_80127128.draw.pool || !D_80127128.draw.count) return;
-    render = func_800A7180();
-    asset = func_800D674C(0x9F4);
+    render = graphics_getGraphicsBuffer();
+    asset = asset_load(0x9F4);
     func_800E39A8(D_80127148, D_80127154);
     D_80127128.draw.model_dl = (u8 *)asset + asset->unk_C + 8;
     model_data = (u8 *)asset + asset->unk_10;
@@ -617,7 +617,7 @@ Gfx **dl;
 s32 *mtx;
 u8 *particle;
 {
-    func_800EFB24(&D_80127160, particle, ((s32 *) D_80127148));
+    ml_getdiff_vec3f(&D_80127160, particle, ((s32 *) D_80127148));
 
     if ((*(f32 *) ((s8 *) (s32 *) &D_80127128 + 0x38) > -17000.0f) &&
         (*(f32 *) ((s8 *) (s32 *) &D_80127128 + 0x38) < 17000.0f) &&

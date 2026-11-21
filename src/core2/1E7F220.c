@@ -23,7 +23,7 @@ local_type_800A5930 *func_800A5930(s32 preset_idx)
 {
     s32 map_id;
     s32 i;
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     for (i = 0; D_801270F0[i].map_id != 0; i++) {
         if (map_id == D_801270F0[i].map_id && preset_idx == D_801270F0[i].preset_idx)
             return &D_801270F0[i];

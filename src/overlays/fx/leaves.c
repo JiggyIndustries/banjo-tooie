@@ -3,12 +3,12 @@
 #include "common.h"
 #include "vector.h"
 
-extern f32 func_800DC178(f32, f32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern f32 func_800EEFD4();
+extern f32 rand_fBounded(f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern f32 ml_vec3f_magnitude_sq();
 extern void func_800EF934(f32 *, f32 *, f32);
 extern s32 func_800E3F8C(f32, f32, f32);
-extern void func_800EE780(f32 *, f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 typedef struct {
     u8 pad_0[0x24];
     s32 model_ids[4];
@@ -43,10 +43,10 @@ typedef struct {
     f32 spawn_timer;
 } LeafEmitter61;
 extern void *heap_alloc(s32);
-extern f32 func_800D8FF8(void);
-extern f32 func_800EEAD4(f32 *, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern s32 func_800F1574(f32 *, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern s32 ml_timer_update(f32 *, f32);
 
 typedef struct {
     s32 model;
@@ -72,18 +72,18 @@ void func_80800000_fxleaves(u8 *emitter)
     s32 i;
 
     if (vector_size(*(Vector **) (emitter + 0x1C)) < *(s16 *) (emitter + 0x20)) {
-        func_8008FE68(player_pos);
+        activePlayer_getCoords(player_pos);
         func_800E3958(cam_dir);
         func_800E3A58(cam_rot);
         leaf = vector_push_back((Vector **) (emitter + 0x1C));
-        dist = func_800DC178(50.0f, 1200.0f);
-        func_800EFA4C(spawn_pos, 0.0f, func_800DC178(200.0f, 500.0f), -dist);
-        if (func_800EEFD4((f32 *) (emitter + 0xC)) < 25.0f) {
-            func_800EF934(spawn_pos, spawn_pos, func_800DC178(0.0f, 360.0f));
+        dist = rand_fBounded(50.0f, 1200.0f);
+        ml_vec3f_assign_value(spawn_pos, 0.0f, rand_fBounded(200.0f, 500.0f), -dist);
+        if (ml_vec3f_magnitude_sq((f32 *) (emitter + 0xC)) < 25.0f) {
+            func_800EF934(spawn_pos, spawn_pos, rand_fBounded(0.0f, 360.0f));
         } else {
-            func_800EF934(spawn_pos, spawn_pos, cam_rot[1] + func_800DC178(-70.0f, 70.0f));
+            func_800EF934(spawn_pos, spawn_pos, cam_rot[1] + rand_fBounded(-70.0f, 70.0f));
         }
-        func_800EE780(spawn_pos, player_pos, spawn_pos);
+        ml_vec3f_sum(spawn_pos, player_pos, spawn_pos);
         if (dist < 600.0f) {
             for (i = 0;
                  i < 10 && func_800E3F8C(spawn_pos[0], spawn_pos[1] - 10.0f, spawn_pos[2]);
@@ -91,12 +91,12 @@ void func_80800000_fxleaves(u8 *emitter)
                 spawn_pos[1] += 100.0f;
             }
         }
-        func_800EE7F8((f32 *) (leaf + 4), spawn_pos);
-        func_800EFA4C((f32 *) (leaf + 0x10), 0.0f, -100.0f, 0.0f);
-        func_800EFD24((f32 *) (leaf + 0x1C));
-        spin_x = func_800DC178(-300.0f, 300.0f);
-        spin_y = func_800DC178(-300.0f, 300.0f);
-        func_800EFA4C((f32 *) (leaf + 0x28), spin_x, spin_y, func_800DC178(-300.0f, 300.0f));
+        ml_vec3f_copy((f32 *) (leaf + 4), spawn_pos);
+        ml_vec3f_assign_value((f32 *) (leaf + 0x10), 0.0f, -100.0f, 0.0f);
+        ml_vec3f_clear((f32 *) (leaf + 0x1C));
+        spin_x = rand_fBounded(-300.0f, 300.0f);
+        spin_y = rand_fBounded(-300.0f, 300.0f);
+        ml_vec3f_assign_value((f32 *) (leaf + 0x28), spin_x, spin_y, rand_fBounded(-300.0f, 300.0f));
         emitter[0x34]++;
         if (emitter[0x34] >= 4) {
             emitter[0x34] = 0;
@@ -125,7 +125,7 @@ void fxleaves_entrypoint_1(LeafParticles *emitter)
     for (leaf = begin; leaf < end; leaf++) {
         func_800DF830(2);
         func_800DE448(leaf->position, leaf->rotation, 1.0f, NULL,
-                      (s32) func_800D674C(leaf->model));
+                      (s32) asset_load(leaf->model));
         leaf->state = func_800DF350();
     }
 }
@@ -191,10 +191,10 @@ void fxleaves_entrypoint_7(u8 *emitter)
     s32 i;
     Mass63Leaf *leaf;
 
-    dt = func_800D8FF8();
-    func_8008FE68(player_pos);
-    func_800EFB24((f32 *) (emitter + 0xC), player_pos, (f32 *) emitter);
-    func_800EE7F8((f32 *) emitter, player_pos);
+    dt = time_getDelta();
+    activePlayer_getCoords(player_pos);
+    ml_getdiff_vec3f((f32 *) (emitter + 0xC), player_pos, (f32 *) emitter);
+    ml_vec3f_copy((f32 *) emitter, player_pos);
     if (func_800A5490()) {
         vector_clear(*(Vector **) (emitter + 0x1C));
     }
@@ -203,14 +203,14 @@ void fxleaves_entrypoint_7(u8 *emitter)
         leaf->position[0] += leaf->velocity[0] * dt;
         leaf->position[1] += leaf->velocity[1] * dt;
         leaf->position[2] += leaf->velocity[2] * dt;
-        leaf->velocity[0] += func_800DC178(-400.0f, 400.0f) * dt;
-        leaf->velocity[2] += func_800DC178(-400.0f, 400.0f) * dt;
+        leaf->velocity[0] += rand_fBounded(-400.0f, 400.0f) * dt;
+        leaf->velocity[2] += rand_fBounded(-400.0f, 400.0f) * dt;
         leaf->rotation[0] += leaf->angular_velocity[0] * dt;
         leaf->rotation[1] += leaf->angular_velocity[1] * dt;
         leaf->rotation[2] += leaf->angular_velocity[2] * dt;
-        leaf->angular_velocity[0] += func_800DC178(-300.0f, 300.0f) * dt;
-        leaf->angular_velocity[1] += func_800DC178(-300.0f, 300.0f) * dt;
-        leaf->angular_velocity[2] += func_800DC178(-300.0f, 300.0f) * dt;
+        leaf->angular_velocity[0] += rand_fBounded(-300.0f, 300.0f) * dt;
+        leaf->angular_velocity[1] += rand_fBounded(-300.0f, 300.0f) * dt;
+        leaf->angular_velocity[2] += rand_fBounded(-300.0f, 300.0f) * dt;
         if (leaf->position[1] < player_pos[1] - 500.0f && !leaf->state) {
             vector_erase(*(Vector **) (emitter + 0x1C), i);
             i--;
@@ -220,13 +220,13 @@ void fxleaves_entrypoint_7(u8 *emitter)
     (*(s32 *) (emitter + 0x18))++;
     if (*(s32 *) (emitter + 0x18) < vector_size(*(Vector **) (emitter + 0x1C))) {
         leaf = vector_at(*(Vector **) (emitter + 0x1C), *(s32 *) (emitter + 0x18));
-        if (func_800EEAD4(leaf->position, player_pos) > 1320.0f) {
+        if (ml_vec3f_distance(leaf->position, player_pos) > 1320.0f) {
             vector_erase(*(Vector **) (emitter + 0x1C), *(s32 *) (emitter + 0x18));
         }
     } else {
         *(s32 *) (emitter + 0x18) = 0;
     }
-    if (func_800F1574((f32 *) (emitter + 0x38), dt)) {
+    if (ml_timer_update((f32 *) (emitter + 0x38), dt)) {
         if (emitter[0x22] == 1 && !func_800A5490()) {
             func_80800000_fxleaves(emitter);
         }

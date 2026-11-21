@@ -22,7 +22,7 @@ typedef struct {
     f32 phase[16];
     f32 phase_speed[16];
 } FlameScrollState;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void _idflame_entrypoint_0(void);
 typedef struct {
     f32 scroll;
@@ -42,7 +42,7 @@ extern void *heap_alloc(s32);
 extern void heap_free();
 extern void _glid_entrypoint_2(s32, s32, void *, void *);
 extern void _idflame_entrypoint_1();
-extern f32 func_800DC264(f32, f32);
+extern f32 rand2_fBounded(f32, f32);
 
 // Returns the band of a vertex: the number of table entries <= its x.
 int func_80800000_idflame(u8 *modifier, s16 vtx_x)
@@ -181,9 +181,9 @@ void idflame_entrypoint_3(IdFlame *flame, s32 param_1, s32 param_2, s32 param_3)
     rate = param_1 * height * 0.03125f;
     for (i = 0; i <= flame->count; i++) {
         flame->phase[i] = 0.0f;
-        flame->freq[i] = 6.2831855f / func_800DC264(height * 0.5f, height);
-        flame->phase_speed[i] = func_800DC264(rate * 0.5f, rate);
-        flame->amp[i] = func_800DC264(delta * 2.0f, delta * 5.0f);
+        flame->freq[i] = 6.2831855f / rand2_fBounded(height * 0.5f, height);
+        flame->phase_speed[i] = rand2_fBounded(rate * 0.5f, rate);
+        flame->amp[i] = rand2_fBounded(delta * 2.0f, delta * 5.0f);
     }
 }
 
@@ -194,7 +194,7 @@ void idflame_entrypoint_4(FlameScrollState *state, s32 param_1, s32 param_2)
     s32 scroll;
     s32 i;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     state->scroll += state->speed * 64.0f * dt;
     scroll = (s32) state->scroll;
     if (scroll > 8192) {

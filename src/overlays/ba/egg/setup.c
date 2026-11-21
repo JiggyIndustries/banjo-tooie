@@ -3,13 +3,13 @@
 #include "common.h"
 #include "overlays/ba/playerstate.h"
 
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern void func_800F3E84(PlayerState *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EEB9C(f32 *, f32, f32);
-extern void func_800EF04C(f32 *, f32 *);
-extern f32 func_800136E4(f32);
-extern f32 func_800DC0C0(void);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern f32 ml_normalizeAngle_f(f32);
+extern f32 rand_f(void);
 extern void _baeggsetup_entrypoint_1(s32);
 extern u8 _baeggsetup_entrypoint_4[];
 extern void func_80094C0C();
@@ -38,10 +38,10 @@ void baeggsetup_entrypoint_1(s32 param_0)
     f32 pos[3];
     PlayerState *player;
 
-    player = (PlayerState *) func_800F53D0();
-    func_800EE7F8(origin, *(f32 **) ((u8 *) player + 0x70));
-    func_800EE7F8(pos, *(f32 **) ((u8 *) player + 0x70) + 3);
-    func_800EE7F8(velocity, *(f32 **) ((u8 *) player + 0x70) + 6);
+    player = (PlayerState *) character_getPlayerState();
+    ml_vec3f_copy(origin, *(f32 **) ((u8 *) player + 0x70));
+    ml_vec3f_copy(pos, *(f32 **) ((u8 *) player + 0x70) + 3);
+    ml_vec3f_copy(velocity, *(f32 **) ((u8 *) player + 0x70) + 6);
     switch ((*(u8 **) ((u8 *) player + 0x70))[0x24]) {
         case 1:
             _cheggnormal_entrypoint_1(origin, pos, velocity, param_0);
@@ -75,19 +75,19 @@ void baeggsetup_entrypoint_2(PlayerState *player, s32 egg_type, f32 height_offse
     f32 pos[3];
 
     func_80094C0C(player);
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     pos[1] += height_offset;
-    func_800EE7F8(origin, pos);
+    ml_vec3f_copy(origin, pos);
     func_800F3E84(player, rotation);
-    rotation[1] = func_800136E4(rotation[1] + 180.0f);
-    func_800EEB9C(velocity, rotation[1], distance);
-    func_800EF04C(pos, velocity);
-    rotation[1] += func_800DC0C0() * 6.0f - 3.0f;
-    func_800EEB9C(velocity, rotation[1], 200.0f);
-    velocity[1] = func_800DC0C0() * 20.0f + 700.0f;
-    func_800EE7F8(*(f32 **) ((u8 *) player + 0x70), origin);
-    func_800EE7F8(*(f32 **) ((u8 *) player + 0x70) + 3, pos);
-    func_800EE7F8(*(f32 **) ((u8 *) player + 0x70) + 6, velocity);
+    rotation[1] = ml_normalizeAngle_f(rotation[1] + 180.0f);
+    ml_vec3f_getVecFromYaw(velocity, rotation[1], distance);
+    ml_vec3f_add(pos, velocity);
+    rotation[1] += rand_f() * 6.0f - 3.0f;
+    ml_vec3f_getVecFromYaw(velocity, rotation[1], 200.0f);
+    velocity[1] = rand_f() * 20.0f + 700.0f;
+    ml_vec3f_copy(*(f32 **) ((u8 *) player + 0x70), origin);
+    ml_vec3f_copy(*(f32 **) ((u8 *) player + 0x70) + 3, pos);
+    ml_vec3f_copy(*(f32 **) ((u8 *) player + 0x70) + 6, velocity);
     (*(u8 **) ((u8 *) player + 0x70))[0x24] = egg_type;
     _chbaddiesetup_entrypoint_1(&_baeggsetup_entrypoint_1, *(s32 *) ((u8 *) player + 0x184));
 }
@@ -103,7 +103,7 @@ s32 velocity;
     // Matching: the copy of param_0 is needed for the match.
     s32 param_copy;
     param_copy = param_0;
-    player = func_800F53D0();
+    player = character_getPlayerState();
     switch (egg_type) {
         case 1:
             _cheggnormal_entrypoint_2(origin, pos, velocity, param_copy);
@@ -141,7 +141,7 @@ void baeggsetup_entrypoint_4(s32 param_0)
 {
     u8 *spawn;
 
-    spawn = *(u8 **) ((s8 *) func_800F53D0() + 0x70);
+    spawn = *(u8 **) ((s8 *) character_getPlayerState() + 0x70);
     baeggsetup_entrypoint_3(param_0, *(u8 *) ((s8 *) spawn + 0x24), spawn, spawn + 0xC,
                             spawn + 0x18);
 }
@@ -155,19 +155,19 @@ void baeggsetup_entrypoint_5(PlayerState *player, s32 egg_type, f32 height_offse
     f32 pos[3];
 
     func_80094C0C(player);
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     pos[1] += height_offset;
-    func_800EE7F8(origin, pos);
+    ml_vec3f_copy(origin, pos);
     func_800F3E84(player, rotation);
-    func_800EEB9C(velocity, rotation[1], distance);
-    func_800EF04C(pos, velocity);
+    ml_vec3f_getVecFromYaw(velocity, rotation[1], distance);
+    ml_vec3f_add(pos, velocity);
     // Matching: self-assignment is needed for the match.
     rotation[1] = rotation[1];
-    func_800EEB9C(velocity, rotation[1], 800.0f);
+    ml_vec3f_getVecFromYaw(velocity, rotation[1], 800.0f);
     velocity[1] = 0.0f;
-    func_800EE7F8(*(f32 **) ((u8 *) player + 0x70), origin);
-    func_800EE7F8(*(f32 **) ((u8 *) player + 0x70) + 3, pos);
-    func_800EE7F8(*(f32 **) ((u8 *) player + 0x70) + 6, velocity);
+    ml_vec3f_copy(*(f32 **) ((u8 *) player + 0x70), origin);
+    ml_vec3f_copy(*(f32 **) ((u8 *) player + 0x70) + 3, pos);
+    ml_vec3f_copy(*(f32 **) ((u8 *) player + 0x70) + 6, velocity);
     (*(u8 **) ((u8 *) player + 0x70))[0x24] = egg_type;
     _chbaddiesetup_entrypoint_1(_baeggsetup_entrypoint_4, *(s32 *) ((u8 *) player + 0x184));
 }
@@ -176,9 +176,9 @@ void baeggsetup_entrypoint_5(PlayerState *player, s32 egg_type, f32 height_offse
 void baeggsetup_entrypoint_6(u8 *player, s32 egg_type, s32 origin, s32 pos, s32 velocity)
 {
     func_80094C0C();
-    func_800EE7F8(*(u8 **) ((s8 *) player + 0x70), origin);
-    func_800EE7F8(*(u8 **) ((s8 *) player + 0x70) + 0xC, pos);
-    func_800EE7F8(*(u8 **) ((s8 *) player + 0x70) + 0x18, velocity);
+    ml_vec3f_copy(*(u8 **) ((s8 *) player + 0x70), origin);
+    ml_vec3f_copy(*(u8 **) ((s8 *) player + 0x70) + 0xC, pos);
+    ml_vec3f_copy(*(u8 **) ((s8 *) player + 0x70) + 0x18, velocity);
     *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x70) + 0x24) = (s8) egg_type;
     _chbaddiesetup_entrypoint_1((s32 *) _baeggsetup_entrypoint_4,
                                 *(s32 *) ((s8 *) player + 0x184));
@@ -224,7 +224,7 @@ void baeggsetup_entrypoint_8(PlayerState *player, s32 egg_type)
             break;
     }
     if (sfx_id) {
-        func_8009C128(player, pos);
+        player_getCoords(player, pos);
         func_8009DAAC(&sfx_id, &unk_0);
         func_800C4B64(unk_0);
         func_800C4B70(0x7FFF);
@@ -266,7 +266,7 @@ void baeggsetup_entrypoint_9(PlayerState *player)
             break;
     }
     if (sfx_id != 0) {
-        func_8009C128(player, pos);
+        player_getCoords(player, pos);
         func_8009DAAC(&sfx_id, &unk_0);
         func_800C4B64(unk_0);
         func_800C4B70(0x6D60);
@@ -278,7 +278,7 @@ void baeggsetup_entrypoint_9(PlayerState *player)
 void baeggsetup_entrypoint_10(s32 player)
 {
     f32 pos[3];
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_800C4B64(1.0f);
     func_800C4B70(0x7FFF);
     func_800C4B7C(0x4A5);

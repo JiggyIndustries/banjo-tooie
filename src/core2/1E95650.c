@@ -35,8 +35,8 @@ typedef struct {
     u8 pad_0[0x5C];
     f32 period, phase[3], amplitude[3];
 } LocalPulse;
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800F13C4(f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 ml_remainder_f(f32, f32);
 extern f32 mlAbsF(f32);
 typedef struct {
     u8 pad_0[6];
@@ -68,14 +68,14 @@ typedef struct {
     u8 pad_84[8];
     EntryBF *particle_begin, *particle_end;
 } StateBF;
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 extern void func_800E2588(u32);
 extern void func_800E24F8(s32, s32, s32);
 extern void func_800E2440(s32, s32, s32);
 extern void func_800E24B4(s32);
 extern void func_800E24D8(s32);
 extern void func_800E2594(s32, void *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 func_800E28A4(s32, s32, s32, f32 *, f32 *, f32 *, s32);
 extern s32 func_800E2720(s32, s32, s32, f32 *, f32 *, s32);
 extern void func_800E2530(f32);
@@ -91,7 +91,7 @@ s32 gfx;
     s32 model;
     f32 world_pos[3];
     EntryBBD60 *particle;
-    model = func_800D674C(emitter->asset_id);
+    model = asset_load(emitter->asset_id);
     for (particle = emitter->particle_begin; particle < emitter->particle_end; particle++) {
         world_pos[0] = particle->pos[0] + emitter->origin[0];
         world_pos[1] = particle->pos[1] + emitter->origin[1];
@@ -115,9 +115,9 @@ void func_800BBED8(LocalPulse *emitter, f32 time, f32 *scale)
     half_period = emitter->period * 0.5f;
     for (i = 0; i < 3; i++) {
         if (emitter->amplitude[i] != 0.0f) {
-            factor = func_800F13C4(emitter->phase[i] + time, emitter->period);
+            factor = ml_remainder_f(emitter->phase[i] + time, emitter->period);
             factor = mlAbsF(factor - half_period);
-            factor = func_800F10B4(factor, 0.0f, half_period, 1.0f - emitter->amplitude[i],
+            factor = ml_map_f(factor, 0.0f, half_period, 1.0f - emitter->amplitude[i],
                                     emitter->amplitude[i] + 1.0f);
             scale[i] *= factor;
         }
@@ -134,7 +134,7 @@ s32 gfx;
     f32 scale[3];
     EntryBF *particle;
     s32 unk_0;
-    sprite = func_800D674C(emitter->asset_id);
+    sprite = asset_load(emitter->asset_id);
     unk_0 = (emitter->flags & 0x800) ? 1 : 0;
     if (!(emitter->flags & 0x20) && (emitter->color[0] != 255 || emitter->color[1] != 255 ||
                                        emitter->color[2] != 255 || emitter->color[3] != 255)) {
@@ -150,7 +150,7 @@ s32 gfx;
     func_800E24D8(emitter->flags & 0x200 ? 1 : 0);
     func_800E2594(gfx, sprite);
     if (emitter->flags & 1)
-        func_800EFA4C(rot, 90.0f, 0.0f, 0.0f);
+        ml_vec3f_assign_value(rot, 90.0f, 0.0f, 0.0f);
     for (particle = emitter->particle_begin; particle < emitter->particle_end; particle++) {
         world_pos[0] = particle->pos[0] + emitter->origin[0];
         world_pos[1] = particle->pos[1] + emitter->origin[1];

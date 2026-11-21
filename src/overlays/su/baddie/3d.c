@@ -9,9 +9,9 @@ int subaddie3d_entrypoint_0(f32 pos[3], f32 up, f32 down, f32 *hit_y)
     f32 from[3];
     f32 to[3];
 
-    func_800EE7F8(from, pos);
+    ml_vec3f_copy(from, pos);
     from[1] += up;
-    func_800EE7F8(to, pos);
+    ml_vec3f_copy(to, pos);
     to[1] += down;
     if (func_800BEF00(from, to, hit, 0x20020)) {
         *hit_y = to[1];
@@ -27,9 +27,9 @@ int subaddie3d_entrypoint_1(f32 pos[3], f32 up, f32 down, f32 *hit_y)
     f32 from[3];
     f32 to[3];
 
-    func_800EE7F8(from, pos);
+    ml_vec3f_copy(from, pos);
     from[1] += up;
-    func_800EE7F8(to, pos);
+    ml_vec3f_copy(to, pos);
     to[1] += down;
     if (func_800BEF00(from, to, hit, 0x1F00)) {
         *hit_y = to[1];

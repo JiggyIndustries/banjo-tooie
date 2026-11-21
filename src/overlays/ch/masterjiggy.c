@@ -3,10 +3,10 @@
 #include "common.h"
 
 extern int D_8080164C_chmasterjiggy[];
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 D_80801620_chmasterjiggy[];
 extern int _subaddiedialog_entrypoint_11();
-extern void func_8008FE68(f32 *);
+extern void activePlayer_getCoords(f32 *);
 extern s32 func_80090080(void);
 extern s32 func_80016B30(s32, s32);
 extern int D_808016F8_chmasterjiggy[];
@@ -31,12 +31,12 @@ typedef union {
 } MasterJiggyMessage37;
 extern s16 D_80801740_chmasterjiggy[];
 extern s16 D_80801750_chmasterjiggy[];
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern u8 D_808016E8_chmasterjiggy[];
 extern u8 D_80801760_chmasterjiggy[];
 extern u8 D_80801770_chmasterjiggy[];
 extern u8 D_808016B0_chmasterjiggy[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F3780(f32, void *, s32);
 extern void func_80018820(s32, f32, f32);
 extern u8 D_80801690_chmasterjiggy[];
@@ -60,13 +60,13 @@ void func_8080000C_chmasterjiggy(actor) Actor *actor;
     if (prop) {
         _gspropctrl_entrypoint_11(prop, actor->actorData);
     } else {
-        func_800EFA4C((f32 *) actor->actorData, 1650.0f, 200.0f, 0.0f);
+        ml_vec3f_assign_value((f32 *) actor->actorData, 1650.0f, 200.0f, 0.0f);
     }
     prop = _gccubesearch_entrypoint_0(4, actor);
     if (prop) {
         _gspropctrl_entrypoint_11(prop, (u8 *) actor + 0x28);
     } else {
-        func_800EFA4C((f32 *) ((u8 *) actor + 0x28), 0.0f, 150.0f, 0.0f);
+        ml_vec3f_assign_value((f32 *) ((u8 *) actor + 0x28), 0.0f, 150.0f, 0.0f);
     }
     if (_glcutDll_entrypoint_20() || func_800A9C98()) {
         func_80800220_chmasterjiggy(actor, 9);
@@ -85,7 +85,7 @@ void func_8080000C_chmasterjiggy(actor) Actor *actor;
                 func_80800220_chmasterjiggy(actor, 1);
                 break;
         }
-    } else if (!func_800DA298(0x35B)) {
+    } else if (!flag_getValue(0x35B)) {
         func_80800220_chmasterjiggy(actor, 2);
     } else if (!_sujiggy_entrypoint_17()) {
         func_80800220_chmasterjiggy(actor, 8);
@@ -164,8 +164,8 @@ Actor *actor;
 {
     f32 player_pos[3];
 
-    func_8008FE68(player_pos);
-    return player_pos[0] >= 1576.0f && func_8008FD48() == 1;
+    activePlayer_getCoords(player_pos);
+    return player_pos[0] >= 1576.0f && activePlayer_getTransformation() == 1;
 }
 
 int func_808003D4_chmasterjiggy(s32 actor)
@@ -177,9 +177,9 @@ int func_808003D4_chmasterjiggy(s32 actor)
 int func_80800414_chmasterjiggy(Actor *actor)
 {
     if (func_80800374_chmasterjiggy()) {
-        if (!func_800DA298(0x533)) {
+        if (!flag_getValue(0x533)) {
             if (func_808001D0_chmasterjiggy(actor, 3) != 0) {
-                func_800DA544(0x533);
+                flag_setValueTrue(0x533);
             }
         }
         if (func_808003D4_chmasterjiggy(actor)) {
@@ -192,7 +192,7 @@ int func_80800414_chmasterjiggy(Actor *actor)
 // Shows the HUD counters unless a cutscene or the final state is active.
 void func_8080047C_chmasterjiggy(s32 actor)
 {
-    if ((func_800C0638() == 0) && (func_800DA298(0xD4E) == 0) && (_glcutDll_entrypoint_20() == 0)) {
+    if ((func_800C0638() == 0) && (flag_getValue(0xD4E) == 0) && (_glcutDll_entrypoint_20() == 0)) {
         func_800D2498(0x10E, func_800D035C(1), 0);
         func_800D2498(0x106, _sujiggy_entrypoint_2(_sujiggy_entrypoint_0()), 0);
     }
@@ -222,13 +222,13 @@ switch (actor->unk70_10) {
         func_8080047C_chmasterjiggy(actor);
         return;
     case 4:
-        if (!func_800C0638() && func_800D9078(&actor->unk58)) {
+        if (!func_800C0638() && timer_reachedZero(&actor->unk58)) {
             func_808001B0_chmasterjiggy(actor);
         }
         func_8080047C_chmasterjiggy(actor);
         return;
     case 5:
-        if (func_800D90A4(&((f32 *) actor->actorData)[7])) {
+        if (timer_reachedZero_dupe(&((f32 *) actor->actorData)[7])) {
             func_80800220_chmasterjiggy(actor, 6);
         }
         break;
@@ -271,7 +271,7 @@ void func_80800744_chmasterjiggy(Actor *actor, s32 dialog_id, s32 param_2)
     switch (dialog_id) {
         case 0x14F6:
             _capod_entrypoint_14();
-            func_800DA544(0x35B);
+            flag_setValueTrue(0x35B);
             func_80800220_chmasterjiggy(actor, 1);
             break;
         case 0x14FC:
@@ -361,7 +361,7 @@ void func_8080096C_chmasterjiggy(Actor *actor)
         glow_on = ((f32 *) actor->actorData)[0] > 0.0f;
     _subaddieaudioloop_entrypoint_4(actor, actor->position, glow_on, D_80801740_chmasterjiggy);
     _subaddieaudioloop_entrypoint_1(
-        actor, (s32) func_800F1214(((f32 *) actor->actorData)[0], 5000.0f, 13000.0f));
+        actor, (s32) ml_mapNormal_f(((f32 *) actor->actorData)[0], 5000.0f, 13000.0f));
     ((u8 *) actor->actorData)[0xC] = _subaddieaudioloop_entrypoint_7(
         ((u8 *) actor->actorData)[0xC], actor->position, ((f32 *) actor->actorData)[0] > 0.0f,
         D_80801750_chmasterjiggy, 0);
@@ -378,7 +378,7 @@ void func_80800A40_chmasterjiggy(Actor *actor)
 {
     f32 delta_time;
     s32 blend_done;
-    delta_time = func_800D8FF8();
+    delta_time = time_getDelta();
     blend_done = 0;
 
 if (((f32 *) actor->actorData)[2] < 1.0f) {
@@ -396,7 +396,7 @@ func_8080096C_chmasterjiggy(actor);
 
 switch (actor->unk70_10) {
     case 2:
-        if (func_800D90A4(&((f32 *) actor->actorData)[7]))
+        if (timer_reachedZero_dupe(&((f32 *) actor->actorData)[7]))
             func_80800E58_chmasterjiggy(actor, 3);
         break;
     case 3:
@@ -528,8 +528,8 @@ switch (state) {
         break;
     case 7:
         actor->unk64_20 = 0;
-        func_80101180(0x1E1, 0x31, 0);
-        func_800FFAB0(actor);
+        event_sendToActorsOfType(0x1E1, 0x31, 0);
+        actor_mark_delete(actor);
         _subaddieaudioloop_entrypoint_2(actor);
         func_800FC74C(0x1C);
 }
@@ -569,7 +569,7 @@ void func_808010E4_chmasterjiggy(Actor *actor)
 
 if (((f32 *) actor->actorData)[0] > 0.0f && actor->unk64_20) {
     if (!actor->actorData[5]) {
-        func_800EE780(spawn_pos, actor->position, &D_808017E0_chmasterjiggy);
+        ml_vec3f_sum(spawn_pos, actor->position, &D_808017E0_chmasterjiggy);
         actor->actorData[5] = (u32) func_800B53A4(0x32);
         func_800B5534(actor->actorData[5]);
         actor->actorData[5] =

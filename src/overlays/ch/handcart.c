@@ -141,13 +141,13 @@ static u32 D_80804E6C_chhandcart_rest[20] = {0x67B0002,
 // Race state machine, map switching, race cameras, and the handcart vehicle (pumping, wobble, sparks).
 s32 func_80800000_chhandcart(void)
 {
-    return func_800DA564(FLAG3_A4C_UNK, 3);
+    return flag_getMultipleValue(FLAG3_A4C_UNK, 3);
 }
 
 // Stores the race result (1 = lose, 2 = win).
 void func_80800024_chhandcart(s32 race_state)
 {
-    func_800DA7A8(FLAG3_9DC_UNK, race_state, 2);
+    flag_setMultipleValue(FLAG3_9DC_UNK, race_state, 2);
     func_800FDC28(0U);
     switch (race_state) {
         case 1: // Lose
@@ -160,13 +160,13 @@ void func_80800024_chhandcart(s32 race_state)
 
 s32 func_80800090_chhandcart(void)
 {
-    return func_800DA564(FLAG3_9DC_UNK, 2);
+    return flag_getMultipleValue(FLAG3_9DC_UNK, 2);
 }
 
 // Warps to the race map or back to Glitter Gulch Mine.
 void func_808000B4_chhandcart(Actor *actor)
 {
-    switch (((CanaryMaryMemory *) func_80100094(actor, 0U))->RaceState) {
+    switch (((CanaryMaryMemory *) actor_getAdditionalMem(actor, 0U))->RaceState) {
         case 1:
             // Choose which race map to enter.
             _gcgoto_entrypoint_1(actor->unk64_19 > 0 ? MAP_170_GGM_RACE_2 : MAP_16F_GGM_RACE_1, 1);
@@ -193,8 +193,8 @@ s32 func_80800194_chhandcart(Actor *actor)
 {
     CanaryMaryMemory *memory;
     u8 race_state;
-    memory = (CanaryMaryMemory *) func_80100094(actor, 0U);
-    race_state = func_800DA564(FLAG3_A4C_UNK, 3);
+    memory = (CanaryMaryMemory *) actor_getAdditionalMem(actor, 0U);
+    race_state = flag_getMultipleValue(FLAG3_A4C_UNK, 3);
     return memory->RaceState = race_state;
 }
 
@@ -203,15 +203,15 @@ void func_808001D0_chhandcart(Actor *actor, s32 race_state)
 {
     CanaryMaryMemory *memory;
 
-    memory = (CanaryMaryMemory *) func_80100094(actor, 0U);
-    func_800DA7A8(FLAG3_A4C_UNK, race_state, 3);
+    memory = (CanaryMaryMemory *) actor_getAdditionalMem(actor, 0U);
+    flag_setMultipleValue(FLAG3_A4C_UNK, race_state, 3);
     memory->RaceState = (u8) race_state;
 }
 
 // Advances the race: start, finish, reset.
 void func_80800214_chhandcart(Actor *actor)
 {
-    switch (((CanaryMaryMemory *) func_80100094(actor, 0U))->RaceState) {
+    switch (((CanaryMaryMemory *) actor_getAdditionalMem(actor, 0U))->RaceState) {
         case 0:
             func_808001D0_chhandcart(actor, 1);
             func_808000B4_chhandcart(actor);
@@ -241,7 +241,7 @@ void func_808002B8_chhandcart(Actor *actor, s32 track)
     HandcartMemory *handcart;
 
     track_index = track - 1;
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     spline = (SplineMemory *) func_80100074(
         actor, 1U, _susplinet_entrypoint_18(D_80804B94_chhandcart[track_index], 1, 1));
     _susplinet_entrypoint_19(spline, D_80804B94_chhandcart[track_index], 1, 1);
@@ -256,7 +256,7 @@ void func_808002B8_chhandcart(Actor *actor, s32 track)
     unk_1 = _susplinet_entrypoint_12(spline);
     unk_2 = _susplinet_entrypoint_13(spline);
     for (i = 0; i < D_80804B94_chhandcart[track_index]; i++) {
-        func_800EE7F8(unk_0[1], D_80804B84_chhandcart[track_index][i].unk0);
+        ml_vec3f_copy(unk_0[1], D_80804B84_chhandcart[track_index][i].unk0);
         unk_1[0] = D_80804B84_chhandcart[track_index][i].unk10;
         unk_2[0] = -1;
         *unk_0[0] = D_80804B84_chhandcart[track_index][i].unk0[3];
@@ -303,9 +303,9 @@ void func_80800528_chhandcart(Actor *actor)
     f32 unk_5;
     s32 follows_mary;
     f32 cam_offset[3];
-    spline = (SplineMemory *) func_80100094(actor, 1U);
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
-    game_speed = func_800D8FF8();
+    spline = (SplineMemory *) actor_getAdditionalMem(actor, 1U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
+    game_speed = time_getDelta();
     target = NULL;
     if (handcart->unk8F4 == 3) {
         switch (handcart->unk8F5) {
@@ -329,9 +329,9 @@ void func_80800528_chhandcart(Actor *actor)
         _susplinet_entrypoint_7(spline, 0, &track_pos);
         func_800EF5A0(cam_pos, &track_pos, 0.0f, 0.0f, -_susplinet_entrypoint_8(spline, 0.0f));
         if (follows_mary == 1) {
-            func_800EFA4C(cam_offset, 0.0f, 75.0f, 150.0f);
+            ml_vec3f_assign_value(cam_offset, 0.0f, 75.0f, 150.0f);
         } else {
-            func_800EFA4C(cam_offset, 0.0f, 75.0f, 0.0f);
+            ml_vec3f_assign_value(cam_offset, 0.0f, 75.0f, 0.0f);
         }
         if (_susplinet_entrypoint_6(spline) != 0) {
             handcart->unk8F6 = 0U;
@@ -352,8 +352,8 @@ void func_80800528_chhandcart(Actor *actor)
         func_800EF4E4(&cam_target, handcart->unk904, handcart->unk908, cam_offset[0], cam_offset[1],
                       // Matching: the * 1.0f is needed for the match.
                       cam_offset[2] * 1.0f);
-        func_800EF04C(cam_pos, target->position);
-        func_800EF04C(&cam_target, target->position);
+        ml_vec3f_add(cam_pos, target->position);
+        ml_vec3f_add(&cam_target, target->position);
         func_800A516C(&cam_rot, &cam_target, cam_pos);
         _capod_entrypoint_1(cam_pos, &cam_rot);
     }
@@ -366,7 +366,7 @@ void func_808007BC_chhandcart(Actor *actor, s32 arg1)
 
 void func_808007F0_chhandcart(Actor *actor)
 {
-    if (((HandcartMemory *) func_80100094(actor, 0U))->unk8F4 == 3) {
+    if (((HandcartMemory *) actor_getAdditionalMem(actor, 0U))->unk8F4 == 3) {
         func_80100074(actor, 1, 0);
     }
 }
@@ -379,7 +379,7 @@ void func_80800830_chhandcart(Actor *actor)
 void func_80800858_chhandcart(Actor *actor, Actor *speaker, s32 arg2, s32 arg3)
 {
     HandcartMemory *handcart;
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     func_808007F0_chhandcart(actor);
     if (speaker == NULL) {
         speaker = actor;
@@ -402,7 +402,7 @@ void func_80800858_chhandcart(Actor *actor, Actor *speaker, s32 arg2, s32 arg3)
 void func_8080090C_chhandcart(Actor *actor, s32 arg1, s32 arg2, Unk80132ED0 *arg3)
 {
     HandcartMemory *handcart;
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     func_808007F0_chhandcart(actor);
     switch (handcart->unk8F4) {
         case 0:
@@ -420,7 +420,7 @@ void func_80800998_chhandcart(Actor *actor, u32 arg1, u32 arg2, Unk80132ED0 *arg
 {
     HandcartMemory *handcart;
 
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     func_808007F0_chhandcart(actor);
     switch (handcart->unk8F4) {
         case 0:
@@ -438,7 +438,7 @@ void func_80800A24_chhandcart(Actor *actor, s32 track, s32 arg2)
 {
     HandcartMemory *handcart;
 
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     func_808007F0_chhandcart(actor);
     switch (handcart->unk8F4) {
         case 0:
@@ -457,7 +457,7 @@ void func_80800AB0_chhandcart(Actor *actor)
 {
     HandcartMemory *handcart;
 
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     func_808007F0_chhandcart(actor);
     if (handcart->unk8F4 != 0) {
         _capod_entrypoint_3(0);
@@ -471,7 +471,7 @@ void func_80800B00_chhandcart(Actor *actor)
     s32 i;
     HandcartMemory *handcart;
 
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     track_index = handcart->unk8F5 - 1;
     if (D_80804D84_chhandcart[track_index] != 0) {
         if (actor->unk7C_0) {
@@ -514,25 +514,25 @@ void func_80800CD0_chhandcart(Actor *actor)
     Unkfunc_800E0960_1 *unk_0;
 
     f32 rate;
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     // Matching: empty block needed for the match.
     if (!actor->unk5F) {
     }
     unk_0 = (Unkfunc_800E0960_1 *) func_8010262C(actor->unk0, 2);
-    handcart->unk918 = func_800136E4(handcart->unk918 + (HANDCART_DATA(actor)->unkC * 0.5f));
+    handcart->unk918 = ml_normalizeAngle_f(handcart->unk918 + (HANDCART_DATA(actor)->unkC * 0.5f));
     if (unk_0 != 0) {
         func_800E0AFC(unk_0, 0x2B, -1.0f, handcart->unk918, 0.0f, 0.0f);
         func_800E0AFC(unk_0, 0x2C, -1.0f, handcart->unk918, 0.0f, 0.0f);
     }
     if (HANDCART_DATA(actor)->unkC > 10.0f) {
         rate =
-            func_800F10B4(1.0f - (HANDCART_DATA(actor)->unkC / 90.0f), 0.0f, 1.f, 0.5f, 3.0f);
+            ml_map_f(1.0f - (HANDCART_DATA(actor)->unkC / 90.0f), 0.0f, 1.f, 0.5f, 3.0f);
         func_80101CDC(actor, rate);
         if (actor->unk5F == 0) {
             actor->unk5F = func_800C4350(actor->unk5F, actor->position, &D_80804DA4_chhandcart);
             return;
         }
-        func_800C31DC(actor->unk5F, func_800F10B4(rate, 0.5f, 3.0f, 1.2f, 0.8f));
+        func_800C31DC(actor->unk5F, ml_map_f(rate, 0.5f, 3.0f, 1.2f, 0.8f));
         func_800C4350(actor->unk5F, actor->position, 0);
         return;
     }
@@ -543,7 +543,7 @@ void func_80800E58_chhandcart(Actor *actor, s32 arg1)
 {
     HandcartMemory *handcart;
 
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     func_800904C8(0x28);
     if (arg1 != 0) {
         func_800903D0(handcart->unk928);
@@ -560,7 +560,7 @@ void func_80800EE4_chhandcart(Actor *actor, s32 arg1)
 {
     HandcartMemory *handcart;
 
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     if ((func_8009EA64() == 0x38A) && (handcart->unk8FA != 0)) {
         handcart->unk8FA = 0U;
         func_80800E58_chhandcart(actor, arg1);
@@ -586,13 +586,13 @@ void func_80800FA0_chhandcart(Actor *actor, s32 arg1)
     HandcartMemory *handcart;
     u32 state;
 
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     state = actor->unk70_10;
     switch (state) {
         case 11:
             break;
         case 4:
-            func_800F4CC0(func_800F54E4());
+            func_800F4CC0(character_getActiveIndex());
             break;
         case 23:
             func_80103140(actor, 0x67C, actor->unk0->unk16);
@@ -607,7 +607,7 @@ void func_80800FA0_chhandcart(Actor *actor, s32 arg1)
         case 4:
             handcart->unk8FA = 1;
             func_800904F4(0x27, actor->unk0);
-            func_800F4CEC(func_800F54E4(), 0x3B);
+            func_800F4CEC(character_getActiveIndex(), 0x3B);
             break;
         case 5:
             handcart->unk8FA = 1;
@@ -644,7 +644,7 @@ f32 func_8080115C_chhandcart(f32 *pump_timer, f32 speed)
     f32 game_speed;
     f32 timer;
     s32 button_held;
-    game_speed = func_800D8FF8();
+    game_speed = time_getDelta();
 
     // Button hold time
     button_held = func_80016B30(0, 0);
@@ -653,7 +653,7 @@ f32 func_8080115C_chhandcart(f32 *pump_timer, f32 speed)
     if (timer < 0.0f) {
         // Button held
         if (button_held != 0) {
-            speed += func_800F10B4(timer, -1.0f, -0.01f, 0.0f, 3.0f);
+            speed += ml_map_f(timer, -1.0f, -0.01f, 0.0f, 3.0f);
             *pump_timer = 0.01f;
             return speed;
         }
@@ -665,7 +665,7 @@ f32 func_8080115C_chhandcart(f32 *pump_timer, f32 speed)
     } else {
         // Button not held
         if (button_held == 0) {
-            speed += func_800F10B4(timer, 1.0f, 0.01f, 0.0f, 3.0f);
+            speed += ml_map_f(timer, 1.0f, 0.01f, 0.0f, 3.0f);
             *pump_timer = -0.01f;
             return speed;
         }
@@ -690,31 +690,31 @@ void func_80801290_chhandcart(Actor *actor)
     s32 i;
     f32 spark_pos;
     f32 corner_pos[4][3];
-    handcart = (HandcartMemory *) func_80100094(actor, 0);
-    game_speed = func_800D8FF8();
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0);
+    game_speed = time_getDelta();
     func_800EF5A0(corner_pos[0], actor->rotation, -52.0f, 0, -49.0f);
     func_800EF5A0(corner_pos[1], actor->rotation, -52.0f, 0, 30.0f);
     func_800EF5A0(corner_pos[2], actor->rotation, 52.0f, 0, -49.0f);
     func_800EF5A0(corner_pos[3], actor->rotation, 52.0f, 0, 30.0f);
     for (i = 0; i < 4; i++) {
-        func_800EF04C(corner_pos[i], actor->position);
+        ml_vec3f_add(corner_pos[i], actor->position);
     }
     for (i = 0; i < 0x3C; i++) {
         if (handcart->unk87C[i] != 0) {
-            func_800EE7B4(handcart->unkC[i], handcart->unkC[i], handcart->unkC[i + 0x78], game_speed);
+            ml_vec3f_scaled_sum(handcart->unkC[i], handcart->unkC[i], handcart->unkC[i + 0x78], game_speed);
             // Matching: the * 1.0f is needed for the match.
             if (handcart->unkC[i][1] < (0.0f * 1.0f)) {
                 handcart->unk87C[i] = 0U;
             } else {
-                decay = func_800DC128(8, 0xF);
+                decay = rand_iBounded(8, 0xF);
                 if (decay < handcart->unk87C[i]) {
                     handcart->unk87C[i] -= decay;
                 }
                 handcart->unkC[i + 0x78][1] += -300.0f * game_speed;
-                func_800EE7F8(handcart->unkC[i + 0x3C], corner_pos[handcart->unk87C[i + 0x3C]]);
+                ml_vec3f_copy(handcart->unkC[i + 0x3C], corner_pos[handcart->unk87C[i + 0x3C]]);
                 func_800EF4E4(&spark_pos, actor->rotation[0], actor->rotation[1], handcart->unkC[i][0],
                               handcart->unkC[i][1], handcart->unkC[i][2]);
-                func_800EF04C(handcart->unkC[i + 0x3C], &spark_pos);
+                ml_vec3f_add(handcart->unkC[i + 0x3C], &spark_pos);
             }
         }
     }
@@ -726,7 +726,7 @@ void func_808014D8_chhandcart(Actor *actor, u32 corner)
     s32 i;
     HandcartMemory *handcart;
     u8 *slot_flags;
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     spawned = 0;
     i = 0;
     slot_flags = (u8 *) handcart;
@@ -734,9 +734,9 @@ void func_808014D8_chhandcart(Actor *actor, u32 corner)
         if (slot_flags[0x87C] == 0) {
             slot_flags[0x87C] = 0xFFU;
             slot_flags[0x87C + 0x3C] = (s8) corner;
-            func_800EFD24(handcart->unkC[i]);
-            func_800EFA4C(handcart->unkC[i] + 0x168, func_800DC178(-15.0f, 15.0f),
-                          func_800DC178(80.0f, 120.0), func_800DC178(-50.0f, -85.0f));
+            ml_vec3f_clear(handcart->unkC[i]);
+            ml_vec3f_assign_value(handcart->unkC[i] + 0x168, rand_fBounded(-15.0f, 15.0f),
+                          rand_fBounded(80.0f, 120.0), rand_fBounded(-50.0f, -85.0f));
             spawned += 1;
             if (spawned >= 0x4) {
                 return;
@@ -772,8 +772,8 @@ f32 func_8080169C_chhandcart(Actor *actor, u32 is_right, f32 *out_pos)
         x_offset = -58.0f;
     }
     func_800EF4E4(out_pos, actor->rotation[0], actor->rotation[1], x_offset, 0.0f, 0.0f);
-    func_800EF04C(out_pos, actor->position);
-    func_800EE7F8(ray_start, out_pos);
+    ml_vec3f_add(out_pos, actor->position);
+    ml_vec3f_copy(ray_start, out_pos);
     ray_start[1] += 150.0f;
     out_pos[1] -= 150.0f;
     if (func_800BEF00(ray_start, out_pos, hit_normal, 0x20020U) == 0) {
@@ -789,7 +789,7 @@ void func_8080176C_chhandcart(Actor *actor)
     f32 left_pos[3];
     f32 tilt;
 
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     func_8080169C_chhandcart(actor, 0, left_pos);
     func_8080169C_chhandcart(actor, 1, right_pos);
     tilt = func_800F1828(left_pos, right_pos);
@@ -811,7 +811,7 @@ void func_80801850_chhandcart(Actor *actor)
     s32 i;
     f32 *timers;
 
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     handcart->unk91C = handcart->unk934[2];
     // Matching: the (f32) casts below are needed for the match.
     if (HANDCART_DATA(actor)->unkC > 12.0f) {
@@ -836,18 +836,18 @@ void func_80801850_chhandcart(Actor *actor)
     if ((handcart->unk91C >= 2.0f) && (handcart->unk934[2] < 2.0f)) {
         _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_808046F4_chhandcart);
         handcart->unk934[0] = 0.1f;
-        if (func_800DC0C0() < 0.5f) {
+        if (rand_f() < 0.5f) {
             handcart->unk934[2] = -3.0f;
         }
     }
     if ((handcart->unk91C <= -2.0f) && (handcart->unk934[2] > -2.0f)) {
         _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_808046F4_chhandcart);
         handcart->unk934[1] = 0.1f;
-        if (func_800DC0C0() < 0.5f) {
+        if (rand_f() < 0.5f) {
             handcart->unk934[2] = 3.0f;
         }
     }
-    if ((func_800DC0C0() < 0.1f) && (HANDCART_DATA(actor)->unkC > 5.0f)) {
+    if ((rand_f() < 0.1f) && (HANDCART_DATA(actor)->unkC > 5.0f)) {
         if (handcart->unk934[2] < 0.0f) {
             handcart->unk934[0] = 0.1f;
         }
@@ -855,7 +855,7 @@ void func_80801850_chhandcart(Actor *actor)
             handcart->unk934[1] = 0.1f;
         }
     }
-    game_speed = func_800D8FF8();
+    game_speed = time_getDelta();
     i = 0;
     timers = (f32 *) handcart;
     do {
@@ -875,10 +875,10 @@ void func_80801BA4_chhandcart(Actor *actor)
     f32 blend;
 
     blend = 0.1f;
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     func_80105A9C(actor, HANDCART_DATA(actor)->unkC * 10.0f);
     func_80105834(actor);
-    handcart->unk920 = func_800F10B4(HANDCART_DATA(actor)->unkC, 0.0f, 100.0f, 0.0f,
+    handcart->unk920 = ml_map_f(HANDCART_DATA(actor)->unkC, 0.0f, 100.0f, 0.0f,
                                     func_800F1DCC(actor->rotation[1], handcart->unk8) * 3.0f);
     handcart->unk8 = (f32) actor->rotation[1];
     if (handcart->unk8F7 == 0) {
@@ -895,7 +895,7 @@ void func_80801BA4_chhandcart(Actor *actor)
 void func_80801CBC_chhandcart(Actor *actor)
 {
     HandcartMemory *handcart;
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     HANDCART_DATA(actor)->unkC *= 0.95f;
     actor->rotation[0] += func_800F1DCC(0.0f, actor->rotation[0]) * 0.05f;
     handcart->unk934[2] += (func_800F1DCC(0, handcart->unk934[2]) * 0.05f);
@@ -911,23 +911,23 @@ void func_80801D50_chhandcart(Actor *actor)
         func_80800830_chhandcart(actor);
         return;
     }
-    game_speed = func_800D8FF8();
+    game_speed = time_getDelta();
     mary = func_80106790(actor->unk3C);
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     switch (actor->unk70_10) {
         case 2:
             func_80800830_chhandcart(actor);
             // Only as Banjo and Kazooie
-            if ((func_80090178(ALLOW_BK) != 0) && (func_8010C9B0(actor->position, 0x64) != 0)) {
+            if ((activePlayer_includedInTransformMask(ALLOW_BK) != 0) && (func_8010C9B0(actor->position, 0x64) != 0)) {
                 // Set race intro flag
-                func_800DA544(FLAG_508_FTT_GGM_CANARY_MARY_RACE_INTRO);
+                flag_setValueTrue(FLAG_508_FTT_GGM_CANARY_MARY_RACE_INTRO);
                 func_80800214_chhandcart(mary);
             }
             break;
         case 3:
             if (func_8010CB0C(actor->position, 0x32, 0x32, 0) != 0) {
                 // Set race intro flag
-                func_800DA544(FLAG_508_FTT_GGM_CANARY_MARY_RACE_INTRO);
+                flag_setValueTrue(FLAG_508_FTT_GGM_CANARY_MARY_RACE_INTRO);
                 func_808010D8_chhandcart(actor, 4);
             }
             break;
@@ -1012,7 +1012,7 @@ void func_80802068_chhandcart(Actor *actor, s32 arg1)
     } else {
         prop = _gccubesearch_entrypoint_1(0x313, actor->position);
     }
-    func_800EE88C(actor->position, prop->position);
+    ml_vec3s_to_vec3f(actor->position, prop->position);
     // Cart rotation when spawned in normal GGM
     actor->rotation[1] = prop->FlagOrRotation;
 }
@@ -1022,25 +1022,25 @@ void func_80802120_chhandcart(Actor *actor)
     HandcartMemory *handcart;
     Prop *prop;
     Prop *reward_prop;
-    handcart = (HandcartMemory *) func_80100094(actor, 0U);
+    handcart = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     actor->scale = 0.425f;
     // Race 1 or 2, depending on whether the first reward was spawned
-    actor->unk64_19 = func_800D0A9C(0xC, 1);
+    actor->unk64_19 = collectable_isSpawned(0xC, 1);
     handcart->unk8F4 = 0;
     handcart->unk4 = 0.0f;
     if (_glcutDll_entrypoint_20() != 0) {
-        if (func_800EA05C() == MAP_C7_GGM_GLITTER_GULCH_MINE) {
+        if (map_getCurrent() == MAP_C7_GGM_GLITTER_GULCH_MINE) {
             func_80108B04(actor, 0);
         }
     } else {
-        if ((func_800DA298(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1) == 0) ||
-            (func_800D0A9C(4, 4) != 0)) {
+        if ((flag_getValue(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1) == 0) ||
+            (collectable_isSpawned(4, 4) != 0)) {
             func_80103140(actor, 0x68BU, actor->unk0->unk16);
             return;
         }
         switch (func_80800000_chhandcart()) {
             case 0:
-                if (func_800DA298(FLAG_507_PROGRESS_GGM_CANARY_MARY_FREED_READY_TO_RACE) == 0) {
+                if (flag_getValue(FLAG_507_PROGRESS_GGM_CANARY_MARY_FREED_READY_TO_RACE) == 0) {
                     func_80103140(actor, 0x68BU, actor->unk0->unk16);
                 }
                 func_80802068_chhandcart(actor, 1 - actor->unk64_19);
@@ -1057,7 +1057,7 @@ void func_80802120_chhandcart(Actor *actor)
                 // Matching: empty block needed for the match.
                 if (handcart->unk928[0]) {
                 }
-                func_800EE88C(handcart->unk928, prop->position);
+                ml_vec3s_to_vec3f(handcart->unk928, prop->position);
                 func_801058C4(actor, (s16) handcart->unk0, HANDCART_DATA(actor)->unkC, 0);
                 func_80801BA4_chhandcart(actor);
                 break;
@@ -1068,7 +1068,7 @@ void func_80802120_chhandcart(Actor *actor)
                 } else {
                     reward_prop = _gccubesearch_entrypoint_0(0x1F6, actor);
                 }
-                func_800EE88C(handcart->rewardSpawn, reward_prop->position);
+                ml_vec3s_to_vec3f(handcart->rewardSpawn, reward_prop->position);
                 func_80802068_chhandcart(actor, actor->unk64_19);
                 if (actor->unk64_19 && (func_80800090_chhandcart() == 2)) {
                     func_80103140(actor, 0x68BU, actor->unk0->unk16);
@@ -1096,7 +1096,7 @@ void func_80802400_chhandcart(Actor *actor, s32 arg1)
 {
     f32 pos[3];
 
-    func_800EE7F8(pos, actor->position);
+    ml_vec3f_copy(pos, actor->position);
     pos[1] += 75.0f;
     if ((arg1 == 0) || (arg1 == 0x1B) || (arg1 == 0x1F)) {
         _capod_entrypoint_19(pos);
@@ -1148,13 +1148,13 @@ void func_8080256C_chhandcart(Actor *actor, u32 gfx)
     f32 filler;
     f32 scale[3];
     HandcartMemory *memory;
-    memory = (HandcartMemory *) func_80100094(actor, 0U);
+    memory = (HandcartMemory *) actor_getAdditionalMem(actor, 0U);
     func_801018A4(actor, gfx);
     if (actor->unk7C_12) {
-        image = func_800D674C(0x9E2);
+        image = asset_load(0x9E2);
         func_800E2588(2);
         func_800E2594(gfx, image);
-        func_800EFA4C(scale, 0.06f, 0.03f, 0.06f);
+        ml_vec3f_assign_value(scale, 0.06f, 0.03f, 0.06f);
         for (i = 0; i != 0x3C; i++) {
             if (memory->unk87C[i] != 0) {
                 func_800E2720(gfx, 0, 0, memory->unkC[i + 0x3C], scale,
@@ -1178,12 +1178,12 @@ void func_80802690_chhandcart(Actor *actor)
     CanaryMaryMemory *memory;
     f32 *pad;
 
-    memory = (CanaryMaryMemory *) func_80100094(actor, 0U);
-    memory->unk0 = memory->unk0 - func_800D8FF8();
+    memory = (CanaryMaryMemory *) actor_getAdditionalMem(actor, 0U);
+    memory->unk0 = memory->unk0 - time_getDelta();
     switch (func_801022E4(actor)) {
         case 0x7D:
             _subaddieaudioquick_entrypoint_3(actor, actor->position, &D_808046C0_chhandcart, 0.1f);
-            if (((f32) memory->unk0 <= 0.0f) && (func_800DC298(0.03f) != 0) &&
+            if (((f32) memory->unk0 <= 0.0f) && (rand_percentChance(0.03f) != 0) &&
                 (func_800C0638() == 0)) {
                 _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_808046D4_chhandcart);
                 memory->unk0 = 1.5f;
@@ -1220,7 +1220,7 @@ void func_8080282C_chhandcart(Actor *actor, s32 side, s32 alt)
     } else {
         marker = _gccubesearch_entrypoint_1(0x384, actor->position);
     }
-    func_800EE88C(actor->position, marker->position);
+    ml_vec3s_to_vec3f(actor->position, marker->position);
     actor->rotation[1] = marker->FlagOrRotation;
 }
 
@@ -1228,19 +1228,19 @@ void func_808028F0_chhandcart(Actor *actor)
 {
     f32 spline_pos[3];
     CanaryMaryMemory *mary_memory;
-    mary_memory = (CanaryMaryMemory *) func_80100094(actor, 0U);
-    actor->unk64_19 = func_800D0A9C(0xC, 1);
+    mary_memory = (CanaryMaryMemory *) actor_getAdditionalMem(actor, 0U);
+    actor->unk64_19 = collectable_isSpawned(0xC, 1);
     if (_glcutDll_entrypoint_20() != 0) {
-        if (func_800EA05C() == MAP_C7_GGM_GLITTER_GULCH_MINE) {
+        if (map_getCurrent() == MAP_C7_GGM_GLITTER_GULCH_MINE) {
             func_8080282C_chhandcart(actor, 0, 1);
             func_808031D0_chhandcart(actor, 0x11);
         } else {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return;
         }
-    } else if (func_800DA298(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1) != 0) {
-        if (func_800EA05C() == MAP_DB_GGM_CANARY_CAVE) {
-            func_800FFAB0(actor);
+    } else if (flag_getValue(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1) != 0) {
+        if (map_getCurrent() == MAP_DB_GGM_CANARY_CAVE) {
+            actor_mark_delete(actor);
             return;
         }
         switch (func_80800194_chhandcart(actor)) {
@@ -1267,20 +1267,20 @@ void func_808028F0_chhandcart(Actor *actor)
                 func_80800214_chhandcart(actor);
         }
 
-        if (func_800DA298(FLAG_507_PROGRESS_GGM_CANARY_MARY_FREED_READY_TO_RACE) == 0) {
+        if (flag_getValue(FLAG_507_PROGRESS_GGM_CANARY_MARY_FREED_READY_TO_RACE) == 0) {
             mary_memory->unkC = _glsplinefind_entrypoint_0(0x388, actor->position);
             func_801058C4(actor, (s16) mary_memory->unkC, HANDCART_DATA(actor)->unkC, 0);
             func_808031D0_chhandcart(actor, 0x14);
         }
-    } else if (func_800EA05C() != MAP_DB_GGM_CANARY_CAVE) {
-        func_800FFAB0(actor);
+    } else if (map_getCurrent() != MAP_DB_GGM_CANARY_CAVE) {
+        actor_mark_delete(actor);
         return;
     } else {
         mary_memory->unkC = _glsplinefind_entrypoint_0(0x384, spline_pos);
         func_80802CE8_chhandcart(actor, 0x18);
     }
     _suexpression_entrypoint_7(actor, 1, 0x36);
-    _suexpression_entrypoint_12(func_80100094(actor, 1U), 45.0f, 15.0f);
+    _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1U), 45.0f, 15.0f);
 }
 
 void func_80802B74_chhandcart(Actor *actor)
@@ -1288,7 +1288,7 @@ void func_80802B74_chhandcart(Actor *actor)
     if (actor->unk70_10 == 0x10) {
         func_800904C8(0x28);
     }
-    if (func_80100094(actor, 1U) != NULL) {
+    if (actor_getAdditionalMem(actor, 1U) != NULL) {
         _suexpression_entrypoint_8(actor, 1);
     }
 }
@@ -1299,7 +1299,7 @@ void func_80802BC8_chhandcart(Actor *actor)
     f32 blend;
     float target_roll;
     blend = 0.1f;
-    mary = (CanaryMaryMemory *) func_80100094(actor, 0U);
+    mary = (CanaryMaryMemory *) actor_getAdditionalMem(actor, 0U);
     func_80105A9C(actor, HANDCART_DATA(actor)->unkC * 10.0f);
     func_80105834(actor);
     target_roll =
@@ -1323,7 +1323,7 @@ void func_80802CE8_chhandcart(Actor *actor, s32 state)
     s32 reply_dialog;
     s32 choice;
     s32 race_id;
-    mary = (CanaryMaryMemory *) func_80100094(actor, 0U);
+    mary = (CanaryMaryMemory *) actor_getAdditionalMem(actor, 0U);
     if (actor->unk3C != 0) {
         linked = func_80106790(actor->unk3C);
     } else {
@@ -1349,7 +1349,7 @@ void func_80802CE8_chhandcart(Actor *actor, s32 state)
             break;
 
         case 25:
-            choice = func_8008FD70();
+            choice = activePlayer_getTransformationBit();
             if (choice != 1) {
                 if (choice == 0x4000) {
                     func_808023B4_chhandcart(actor, 0xFA9, 0xB);
@@ -1375,7 +1375,7 @@ void func_80802CE8_chhandcart(Actor *actor, s32 state)
             break;
 
         case 20:
-            func_800DA544(FLAG_507_PROGRESS_GGM_CANARY_MARY_FREED_READY_TO_RACE);
+            flag_setValueTrue(FLAG_507_PROGRESS_GGM_CANARY_MARY_FREED_READY_TO_RACE);
             HANDCART_DATA(actor)->unkC = 40.0f;
             func_8080090C_chhandcart(linked, 0x1F, 0x28B0, actor->unk0);
             break;
@@ -1432,7 +1432,7 @@ void func_80802CE8_chhandcart(Actor *actor, s32 state)
             break;
 
         case 16:
-            if (func_800D0A9C(0xC, 1) != 0) {
+            if (collectable_isSpawned(0xC, 1) != 0) {
                 dialog_id = 0xF88;
             } else {
                 dialog_id = 0xF83;
@@ -1451,7 +1451,7 @@ void func_80802CE8_chhandcart(Actor *actor, s32 state)
             race_id = func_80800090_chhandcart();
             switch (race_id) {
                 case 1:
-                    if (func_800D0A9C(0xC, 1) != 0) {
+                    if (collectable_isSpawned(0xC, 1) != 0) {
                         reply_dialog = 0xF87;
                     } else {
                         reply_dialog = 0xF82;
@@ -1459,7 +1459,7 @@ void func_80802CE8_chhandcart(Actor *actor, s32 state)
                     break;
 
                 case 2:
-                    if (func_800D0A9C(0xC, 1) != 0) {
+                    if (collectable_isSpawned(0xC, 1) != 0) {
                         reply_dialog = 0xF89;
                     } else {
                         reply_dialog = 0xF84;
@@ -1500,7 +1500,7 @@ void func_80803218_chhandcart(Actor *actor, Actor *rival)
         rival_progress = 1.0f;
     }
     progress = func_80105AE8(actor);
-    gamespeed = func_800D8FF8();
+    gamespeed = time_getDelta();
     // Matching: redundant condition with an empty body is needed for the match.
     if (gamespeed && gamespeed) {
     }
@@ -1531,10 +1531,10 @@ s32 func_80803448_chhandcart(Actor *actor)
     f32 bottom[3];
     f32 hit_normal[3];
     f32 gamespeed;
-    gamespeed = func_800D8FF8();
-    func_800EE7F8(top, actor->position);
+    gamespeed = time_getDelta();
+    ml_vec3f_copy(top, actor->position);
     top[1] = top[1] + 50.0f;
-    func_800EE7F8(bottom, actor->position);
+    ml_vec3f_copy(bottom, actor->position);
     bottom[1] -= 50.0f;
     if ((func_800BEF00(top, bottom, hit_normal, 0x20020U) == 0) || bottom[1] < actor->position[1]) {
         actor->position[1] = (actor->position[1] - (250.0f * gamespeed));
@@ -1585,7 +1585,7 @@ void func_808036D0_chhandcart(s32 unused, Actor *linked)
 {
     HandcartMemory *memory;
 
-    memory = (HandcartMemory *) func_80100094(linked, 0U);
+    memory = (HandcartMemory *) actor_getAdditionalMem(linked, 0U);
 
     if (0) {
     }
@@ -1598,7 +1598,7 @@ void func_808036D0_chhandcart(s32 unused, Actor *linked)
 void func_80803730_chhandcart(Actor *actor, Actor *linked)
 {
     HandcartMemory *memory;
-    memory = (HandcartMemory *) func_80100094(linked, 0U);
+    memory = (HandcartMemory *) actor_getAdditionalMem(linked, 0U);
     // Matching: empty block is needed for the match.
     if (actor->unk0) {
     }
@@ -1615,25 +1615,25 @@ void func_80803794_chhandcart(Actor *actor)
     HandcartMemory *linked_memory;
     s32 pad[2];
 
-    gamespeed = func_800D8FF8();
+    gamespeed = time_getDelta();
     if (actor->unk3C != 0) {
         linked = func_80106790(actor->unk3C);
-        linked_memory = (HandcartMemory *) func_80100094(linked, 0U);
+        linked_memory = (HandcartMemory *) actor_getAdditionalMem(linked, 0U);
     } else {
         linked = NULL;
         linked_memory = NULL;
     }
-    _suexpression_entrypoint_10(func_80100094(actor, 1U), actor->unk0, 0);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1U), actor->unk0, 0);
     switch (actor->unk70_10) {
         case 24:
-            if (func_800DA298(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) != 0) {
+            if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) != 0) {
                 if (func_80090270() == 0) {
                     func_80802CE8_chhandcart(actor, 0x19);
                 }
-            } else if (func_800DA298(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN) == 0) {
+            } else if (flag_getValue(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN) == 0) {
                 if ((_subaddiedialog_entrypoint_3(actor->position, (s32) actor->rotation[1], 0x1F4,
                                                   0x46, 6) != 0) &&
-                    (func_80090178(ALLOW_BK | ALLOW_DETONATOR) != 0)) {
+                    (activePlayer_includedInTransformMask(ALLOW_BK | ALLOW_DETONATOR) != 0)) {
                     if (func_800DA9E4(FLAG_42A_FTT_CANARY_MARY_CANARY_CAVE, 1) == 0) {
                         func_808023B4_chhandcart(actor, 0xF7E, 0xB);
                     } else if (_subaddiedialog_entrypoint_6(actor->position, (s32) actor->rotation[1],
@@ -1646,7 +1646,7 @@ void func_80803794_chhandcart(Actor *actor)
         case 26:
             func_80802BC8_chhandcart(actor);
             if (func_80105A5C(actor) != 0) {
-                func_800DA544(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1);
+                flag_setValueTrue(FLAG_066_PROGRESS_GGM_CANARY_MARY_FREED_1);
                 _glcutDll_entrypoint_6(MAP_C7_GGM_GLITTER_GULCH_MINE, 0x1A);
             }
             break;
@@ -1679,30 +1679,30 @@ void func_80803794_chhandcart(Actor *actor)
             func_80803698_chhandcart(actor);
             func_80803514_chhandcart(actor);
             if (!actor->unk74_30) {
-                if (func_80090178(ALLOW_BK) != 0) {
-                    if (func_800DA298(FLAG_508_FTT_GGM_CANARY_MARY_RACE_INTRO) != 0) {
+                if (activePlayer_includedInTransformMask(ALLOW_BK) != 0) {
+                    if (flag_getValue(FLAG_508_FTT_GGM_CANARY_MARY_RACE_INTRO) != 0) {
                         if (_subaddiedialog_entrypoint_6(actor->position, (s32) actor->rotation[1],
                                                          0xC8, 0x46, 6) != 0) {
                             func_808023B4_chhandcart(actor, actor->unk64_19 ? 0xFAE : 0xFAD, 0xB);
                         }
                     } else if (_subaddiedialog_entrypoint_3(actor->position, (s32) actor->rotation[1],
                                                             0xC8, 0x46, 6) != 0) {
-                        func_800DA544(FLAG_508_FTT_GGM_CANARY_MARY_RACE_INTRO);
+                        flag_setValueTrue(FLAG_508_FTT_GGM_CANARY_MARY_RACE_INTRO);
                         func_80800858_chhandcart(linked, actor, 2, 0);
-                        if (func_800DA298(FLAG_57A_PROGRESS_GGM_CANARY_MARY_FREED_3) != 0) {
+                        if (flag_getValue(FLAG_57A_PROGRESS_GGM_CANARY_MARY_FREED_3) != 0) {
                             func_808023B4_chhandcart(actor, 0xF80, 0xB);
                         } else {
                             func_808023B4_chhandcart(actor, 0xFB7, 0xB);
                         }
                     }
-                } else if (func_800DA298(FLAG_054_FTT_GGM_DetonatorTalkToCanaryMary) != 0) {
+                } else if (flag_getValue(FLAG_054_FTT_GGM_DetonatorTalkToCanaryMary) != 0) {
                     if (_subaddiedialog_entrypoint_6(actor->position, (s32) actor->rotation[1], 0xC8,
                                                      0x46, 6) != 0) {
                         func_808023B4_chhandcart(actor, actor->unk64_19 ? 0xFB2 : 0xFB1, 0xB);
                     }
                 } else if (_subaddiedialog_entrypoint_3(actor->position, (s32) actor->rotation[1],
                                                         0xC8, 0x46, 6) != 0) {
-                    func_800DA544(FLAG_054_FTT_GGM_DetonatorTalkToCanaryMary);
+                    flag_setValueTrue(FLAG_054_FTT_GGM_DetonatorTalkToCanaryMary);
                     func_808023B4_chhandcart(actor, 0xFB0, 0xB);
                 }
             }
@@ -1807,7 +1807,7 @@ void func_80803794_chhandcart(Actor *actor)
                 } else {
                     func_80800AB0_chhandcart(linked);
                     linked->unk3C = 0;
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                 }
             }
     }
@@ -1840,13 +1840,13 @@ s32 func_80803FC4_chhandcart(Actor *actor, s32 event, u32 param)
             func_80802400_chhandcart(actor, param);
             return 3;
         case 47: // dialog ended: spawn race reward
-            linked_memory = (HandcartMemory *) func_80100094(func_80106790(actor->unk3C), 0U);
+            linked_memory = (HandcartMemory *) actor_getAdditionalMem(func_80106790(actor->unk3C), 0U);
             switch (*(s16 *) &param) {
                 case 0xF84: // won race 1: jiggy
-                    func_800D1000(0xC, 0x1, linked_memory->rewardSpawn, 1, actor->unk0);
+                    collectable_spawnItem(0xC, 0x1, linked_memory->rewardSpawn, 1, actor->unk0);
                     break;
                 case 0xF89: // won race 2: cheato page
-                    func_800D1000(0x4, 0x4, linked_memory->rewardSpawn, 1, actor->unk0);
+                    collectable_spawnItem(0x4, 0x4, linked_memory->rewardSpawn, 1, actor->unk0);
             }
             break;
         case 13:
@@ -1868,7 +1868,7 @@ s32 func_80803FC4_chhandcart(Actor *actor, s32 event, u32 param)
             switch (*(s16 *) &param) {
                 case 0xF7F:
                 case 0xFA9:
-                    func_800DA544(FLAG_57A_PROGRESS_GGM_CANARY_MARY_FREED_3);
+                    flag_setValueTrue(FLAG_57A_PROGRESS_GGM_CANARY_MARY_FREED_3);
                     func_80802CE8_chhandcart(actor, 0x1A);
                     break;
                 case 0xF80:

@@ -2,7 +2,7 @@
 // from the mesh id.
 #include "common.h"
 
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void _idglow_entrypoint_0(void);
 
 // Kernel: scales vertex colour RGB by the level.
@@ -40,7 +40,7 @@ int idglow_entrypoint_2(f32 *state, s32 mesh_param, s32 param_2, s32 param_3)
 // Bounces the level between 0.3 and 1.0, then runs the kernel.
 void idglow_entrypoint_3(f32 *state, void *param_1, void *param_2)
 {
-    state[0] += state[1] * func_800D8FF8();
+    state[0] += state[1] * time_getDelta();
     if (state[0] >= 1.0f) {
         state[0] = 1.0f;
         state[1] = -state[1];

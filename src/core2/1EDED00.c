@@ -168,7 +168,7 @@ if (((u32) *(u32 *) ((s8 *) rec + 0x18) >> 0x1F) != 0) {
 }
 
 if ((((Struct801054D4 *) rec)->delete_at_end != 0) && (func_80105A5C(actor) != 0)) {
-    func_800FFAB0(actor);
+    actor_mark_delete(actor);
 }
 
 return result;
@@ -213,7 +213,7 @@ s32 func_8010568C(s32 actor, s32 delete_actor)
 
 if ((rec == NULL) || (((s32) (*rec << 0x15) >> 0x16) == -1)) {
     if (delete_actor != 0) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     }
     return 0;
 }
@@ -266,7 +266,7 @@ int func_80105854(s32 actor)
     func_801054D4(actor);
 
 if (func_80105A5C(actor)) {
-    func_800FFAB0(actor);
+    actor_mark_delete(actor);
 }
 
 }
@@ -278,7 +278,7 @@ void func_8010588C(u8 **actor)
     u8 **actor_copy;
     u8 ***actor_addr;
     u8 **actor_alias;
-    func_8010A570();
+    actor_disableCollision();
     actor_addr = &actor;
     offset = 0x2A;
     actor_copy = *actor_addr;

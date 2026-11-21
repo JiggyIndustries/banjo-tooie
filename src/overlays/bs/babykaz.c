@@ -4,18 +4,18 @@
 #include "overlays/ba/playerstate.h"
 #include "core2/anctrl.h"
 
-extern void func_8009C128(s32, f32 *);
+extern void player_getCoords(s32, f32 *);
 extern f32 yaw_get(s32);
 extern s32 _bababykaz_entrypoint_4(s32);
 extern void _cheggclockwork_entrypoint_3(f32 *, f32, s32, s32);
 extern void *func_80092AD8(PlayerState *);
 extern void func_800E0AF0(void *, f32);
 extern void func_800E0AFC(void *, s32, f32, f32, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 bastick_getZonePosition(PlayerState *);
 extern s32 bastick_getZone();
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern s32 D_80801730_bsbabykaz[];
 extern s32 func_8009E69C(PlayerState *, s32);
 extern void func_800A4D6C(PlayerState *, f32, f32);
@@ -47,9 +47,9 @@ extern s32 func_8009E6EC(PlayerState *);
 extern void _batimer_set(PlayerState *, s32, f32);
 extern s32 _bababykaz_entrypoint_5(PlayerState *);
 extern u8 D_8012762C;
-extern void func_800F3BB0(PlayerState *, f32 *);
+extern void player_getCoords_Dupe(PlayerState *, f32 *);
 extern s32 D_808017A0_bsbabykaz[];
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 func_800C6A7C(f32 *, f32 *, f32 *, s32);
 extern s32 func_800C6C94(f32 *, f32, f32 *, s32);
 extern void func_800A106C(PlayerState *, f32, f32);
@@ -72,7 +72,7 @@ void bsbabykaz_entrypoint_5();
 void bsbabykaz_entrypoint_0(s32 player)
 {
     f32 pos[3];
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     _cheggclockwork_entrypoint_3(pos, yaw_get(player), _bababykaz_entrypoint_4(player),
                                  *(s32 *) (player + 0x160));
 }
@@ -91,7 +91,7 @@ void func_8080005C_bsbabykaz(PlayerState *player)
     func_800E0AF0(unk_0, 1.0f);
     func_800E0AFC(unk_0, 0x5B, 1.0f, -50.0f, 0.0f, 0.0f);
     func_800E0AFC(unk_0, 0x5D, 1.0f, 0.0f, player->unk170, 0.0f);
-    player->unk170 += func_800D8FF8() * 500.0f;
+    player->unk170 += time_getDelta() * 500.0f;
 }
 
 int func_808000F8_bsbabykaz(Actor *player)
@@ -113,7 +113,7 @@ void func_80800134_bsbabykaz(PlayerState *player)
             break;
         case 1:
             baphysics_set_target_horizontal_velocity(player,
-                                                     func_800F1214(zone_pos, 80.0f, 400.0f));
+                                                     ml_mapNormal_f(zone_pos, 80.0f, 400.0f));
     }
 }
 
@@ -136,7 +136,7 @@ void func_80800214_bsbabykaz(s32 *player)
     s8 _sfpad[8];
     s32 pos;
 
-    func_8009C128(player, &pos);
+    player_getCoords(player, &pos);
     func_801013A8(&pos, 0x39, 0);
     bs_setState(player, 0x5A);
     _bababykaz_entrypoint_9(player);
@@ -424,7 +424,7 @@ if (baflag_isTrue(player, 0xF) != 0) {
 func_80800134_bsbabykaz(player);
 }
 func_8009BB24(player, velocity);
-if (((bakey_released(player, 8) != 0) && (velocity[1] > 0.0f)) || (func_8008D544(player) == 0)) {
+if (((bakey_released(player, 8) != 0) && (velocity[1] > 0.0f)) || (player_canFullJump(player) == 0)) {
     baphysics_reset_gravity(player);
 }
 switch (*(s32 *) ((char *) player + 0x15C)) {
@@ -693,13 +693,13 @@ case 0x86:
             _batimer_decrement(player, 0);
             timer_done = _batimer_isZero(player, 0);
 
-if (!func_8009CC68(player) && !func_800DB9B0() && !func_800F6D24(func_800F54E4())) {
+if (!func_8009CC68(player) && !func_800DB9B0() && !func_800F6D24(character_getActiveIndex())) {
     switch (player->unk15C.word) {
         case 1:
             if (timer_done) {
-                func_800F3BB0(player, pos_a.f);
+                player_getCoords_Dupe(player, pos_a.f);
                 if (D_8012762C == 0x18)
-                    unk_1 = func_80101180(0x418, 0x39, 0);
+                    unk_1 = event_sendToActorsOfType(0x418, 0x39, 0);
                 else
                     unk_1 = 0;
                 if (unk_1 != 1)
@@ -709,7 +709,7 @@ if (!func_8009CC68(player) && !func_800DB9B0() && !func_800F6D24(func_800F54E4()
             break;
         case 2:
             if (timer_done) {
-                func_800F3BB0(player, pos_b.f);
+                player_getCoords_Dupe(player, pos_b.f);
                 func_801013A8(pos_b.f, 0x39, 0);
                 func_800F9ADC();
                 func_80801134_bsbabykaz(player, 3);
@@ -740,16 +740,16 @@ s32 bsbabykaz_entrypoint_14(f32 *pos)
     f32 head[3];
     f32 head_copy[3];
 
-    func_800EE7F8(feet, pos);
+    ml_vec3f_copy(feet, pos);
     head_offset = 35.0f;
-    func_800EFA4C(head, pos[0], pos[1] + head_offset, pos[2]);
+    ml_vec3f_assign_value(head, pos[0], pos[1] + head_offset, pos[2]);
     if (func_800C6A7C(head, feet, hit, 0x400005))
         return 0;
-    func_800EE7F8(feet, pos);
-    func_800EE7F8(head_copy, head);
+    ml_vec3f_copy(feet, pos);
+    ml_vec3f_copy(head_copy, head);
     if (func_800C6A7C(feet, head, hit, 0x400005))
         return 0;
-    func_800EE7F8(head, head_copy);
+    ml_vec3f_copy(head, head_copy);
     if (func_800C6C94(head, 12.0f, hit, 0x400005))
         return 0;
     return 1;

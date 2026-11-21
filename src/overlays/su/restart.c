@@ -18,7 +18,7 @@ void surestart_entrypoint_0(s32 transformation_id)
     s32 map_id;
     s32 entrance_id;
     s32 i = 0;
-    current_map = func_800EA05C();
+    current_map = map_getCurrent();
     if (transformation_id == 1) {
         func_8009EBD0();
         return;
@@ -32,7 +32,7 @@ void surestart_entrypoint_0(s32 transformation_id)
             if ((home_map == MAP_13E_CCL_MUMBO) ||
                 (home_map == MAP_13F_CCL_MINGY_JONGO)) {
                 // Cloud Cuckooland skull special case
-                if (func_800DA298(FLAG_40A_RANDOMISER_CCL_SKULL_1) == 0) {
+                if (flag_getValue(FLAG_40A_RANDOMISER_CCL_SKULL_1) == 0) {
                     entrance_id = 9;
                 }
             }

@@ -2,9 +2,9 @@
 // open message into a timed open, and it closes when he is away or behind it.
 #include "common.h"
 
-extern void func_800F5A00(s32, f32 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void character_getCoords(s32, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern f32 func_80103EAC(Actor *);
 extern void _chdoormake_entrypoint_2(Actor *, f32, f32, f32, s32, s32);
 extern void _chdoormake_entrypoint_5(Actor *, f32);
@@ -18,14 +18,14 @@ void func_80800000_chsmalltrexdoor(Actor *door)
 {
     f32 player_pos[3];
     f32 unk_0[3];
-    if (func_800F5410(func_800F54E4()) == 0x12) {
-        func_800F5A00(func_800F54E4(), player_pos);
-        if (func_800EEAD4(player_pos, door->position) < 500.0f) {
+    if (character_getTransform(character_getActiveIndex()) == 0x12) {
+        character_getCoords(character_getActiveIndex(), player_pos);
+        if (ml_vec3f_distance(player_pos, door->position) < 500.0f) {
             door->unk64_20 = 1;
             func_80101FDC(door, 4);
         }
     }
-    func_800EE7F8(player_pos, door->position);
+    ml_vec3f_copy(player_pos, door->position);
     player_pos[1] += 100.0f;
     door->position[1] -= 100.0f;
     func_800BEF00(player_pos, door->position, unk_0, 0);
@@ -42,15 +42,15 @@ void func_80800150_chsmalltrexdoor(Actor *door)
     f32 player_pos[3];
     f32 yaw_to_player;
 
-    if (door->unk70_10 == 4 && func_800D90A4((f32 *) ((u8 *) door + 0x34))) {
-        func_800F5A00(func_800F54E4(), player_pos);
+    if (door->unk70_10 == 4 && timer_reachedZero_dupe((f32 *) ((u8 *) door + 0x34))) {
+        character_getCoords(character_getActiveIndex(), player_pos);
         yaw_to_player = func_800F1DF4(door->position, player_pos);
-        if (func_800EEAD4(player_pos, door->position) < 400.0f) {
+        if (ml_vec3f_distance(player_pos, door->position) < 400.0f) {
             if (func_800F2094(door->rotation[1] - 90.0f, yaw_to_player) > 30.0f) {
-                func_8010108C(door, 8, 0);
+                event_sendToActor(door, 8, 0);
             }
         } else {
-            func_8010108C(door, 8, 0);
+            event_sendToActor(door, 8, 0);
         }
     }
     _chdoor_entrypoint_0(door);
@@ -60,7 +60,7 @@ void func_80800150_chsmalltrexdoor(Actor *door)
 void func_80800244_chsmalltrexdoor(Actor *door, s32 msg, s32 msg_arg)
 {
     if (msg == 0x1D || msg == 0x1E) {
-        if (func_800F52B8(func_800F54E4(), door->unk0) == 0x18) {
+        if (func_800F52B8(character_getActiveIndex(), door->unk0) == 0x18) {
             ((f32 *) door->actorData)[7] = 4.0f;
             _chdoor_entrypoint_1(door, 7, 0);
             return;

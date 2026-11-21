@@ -20,7 +20,7 @@ s32 subaddiesect_entrypoint_0(Actor *actor, s32 section, u32 flags)
         if ((flags & 1) && ((SectFlags30 *) actor)->flag_3)
             func_8010381C(actor);
         if (flags & 2)
-            func_8010A570(actor);
+            actor_disableCollision(actor);
         if (flags & 4)
             func_8010A624(actor);
         if (flags & 8)
@@ -28,7 +28,7 @@ s32 subaddiesect_entrypoint_0(Actor *actor, s32 section, u32 flags)
         return 0;
     } else {
         if (flags & 2)
-            func_8010A590(actor);
+            actor_enableCollision(actor);
         if (flags & 4)
             func_8010A63C(actor);
         if (flags & 8) {
@@ -56,8 +56,8 @@ s32 subaddiesect_entrypoint_2(Actor *actor, s32 section, s32 snap)
     void *surface;
     f32 tilt[3];
 
-    func_800EE7F8(from, actor->position);
-    func_800EE7F8(to, actor->position);
+    ml_vec3f_copy(from, actor->position);
+    ml_vec3f_copy(to, actor->position);
     from[1] += 100.0f;
     to[1] -= 100.0f;
     surface = _gcmapsects_entrypoint_25(func_800BF704(), section, from, to, normal,

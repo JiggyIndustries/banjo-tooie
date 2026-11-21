@@ -11,8 +11,8 @@
         gImmp1(pkt, 0xF1, 0x01000100);                                                             \
     }
 extern void *D_80802270_chevilspirit;
-extern void *func_80100094(Actor *, u32);
-extern f32 func_800DC178(f32, f32);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern f32 rand_fBounded(f32, f32);
 extern u8 D_808021D0_chevilspirit[];
 extern void _gcdialogcamera_entrypoint_3(void *, f32);
 extern int _susubgame_entrypoint_3(Actor *, void *, s32, s32);
@@ -34,7 +34,7 @@ typedef struct {
     u32 w0, w1;
 } GfxW;
 extern u16 D_808022E0_chevilspirit[];
-extern s32 func_800EA05C(void);
+extern s32 map_getCurrent(void);
 extern s32 func_800D3934(void);
 extern u16 D_808022E4_chevilspirit[];
 extern void func_8008FE94();
@@ -42,11 +42,11 @@ extern f32 func_80090010(void);
 extern f32 func_8010CD28(Actor *);
 extern void func_8010105C(f32);
 extern f32 func_80101068(void);
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern u8 D_808022E8_chevilspirit[];
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern void func_800F18FC(f32 *, f32 *, f32 *);
-extern void func_800EF214(f32 *, f32, f32, f32);
+extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
 extern void func_80102BF8(Actor *, f32, f32, f32);
 typedef struct {
     u8 pad_0[8];
@@ -63,11 +63,11 @@ typedef struct {
     u8 pad_2 : 3;
 } EvilSpiritActorFlags;
 extern s16 D_808021E0_chevilspirit[];
-extern int func_8010108C(void *, int, int);
+extern int event_sendToActor(void *, int, int);
 extern void _subaddielink_entrypoint_0(void *);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
 extern u8 D_808022F4_chevilspirit[];
-extern int func_800EE7F8(f32 *, f32 *);
+extern int ml_vec3f_copy(f32 *, f32 *);
 extern void func_800C8E54(s32, f32, f32);
 extern void _subaddiemarker_entrypoint_1(Actor *, s32, s32, f32 *, s32);
 extern f32 D_80802320_chevilspirit[];
@@ -76,7 +76,7 @@ extern f32 D_80802338_chevilspirit[];
 extern f32 func_800F0F9C(f32, f32);
 extern f32 func_800F3780(f32, f32 *, s32);
 extern void func_800F3214(f32 *, f32 *, f32 *, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern u8 _subaddieaudioquick_entrypoint_1(Actor *, f32 *);
 extern s32 func_800C3058(u8, u32);
 extern void func_800C330C(u8, s32);
@@ -89,9 +89,9 @@ extern s16 D_808022B8_chevilspirit[];
 extern s32 _chlightfader_entrypoint_1(s32, f32, s32);
 extern void func_8010297C(Actor *, f32, f32, f32);
 extern f32 func_80013B70(f32, f32, f32);
-extern f32 func_800136E4(f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800137F4(f32);
+extern f32 ml_normalizeAngle_f(f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 ml_sin2f(f32);
 extern f32 func_80013788(void);
 typedef struct {
     u8 pad_0[8];
@@ -133,19 +133,19 @@ void func_8080000C_chevilspirit(Actor *actor)
 {
     void *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (func_80800F8C_chevilspirit(actor)) {
         _subaddieDll_entrypoint_0(actor);
         func_8010A828(actor, 9);
     }
     func_80801344_chevilspirit(actor);
-    func_800EE7F8(actor->position, (f32 *) ((u8 *) actor + 0x18));
-    actor->unk58 = func_800DC178(5.0f, 8.0f);
+    ml_vec3f_copy(actor->position, (f32 *) ((u8 *) actor + 0x18));
+    actor->unk58 = rand_fBounded(5.0f, 8.0f);
     _subaddielink_entrypoint_0(state);
     *(s32 *) ((u8 *) actor + 0x24) = 0;
     if (func_800EA068(16)) {
         // Digger Tunnel, flag 0x38 not set yet (first sight).
-        if (func_800EA05C() == 0x141 && !func_800DA298(0x38)) {
+        if (map_getCurrent() == 0x141 && !flag_getValue(0x38)) {
             func_80102424(actor, 2);
             actor->unk58 = 3.0f;
         } else {
@@ -168,7 +168,7 @@ void func_80800104_chevilspirit(Actor *actor)
     u8 *state;
     s32 timer_done;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 1:
             func_80801344_chevilspirit(actor);
@@ -177,14 +177,14 @@ void func_80800104_chevilspirit(Actor *actor)
         case 2:
             func_80801344_chevilspirit(actor);
             if (func_800DB9B0()) {
-                func_800DA544(0x38);
+                flag_setValueTrue(0x38);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x15CA, 0x44, 0, 0xBB);
                 func_80102424(actor, 3);
             }
             break;
         case 3:
             func_80801344_chevilspirit(actor);
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 s32 light = actor->actorData[3];
 
                 if (light) {
@@ -194,7 +194,7 @@ void func_80800104_chevilspirit(Actor *actor)
                 _subaddiefade_entrypoint_3(actor);
                 func_8010A828(actor, 0xC);
                 func_80102424(actor, 4);
-                func_800DA524(0x6A7);
+                flag_setValueFalse(0x6A7);
             }
             break;
         case 4:
@@ -236,7 +236,7 @@ void func_80800104_chevilspirit(Actor *actor)
                 func_8010297C(actor, actor->unk54, 40.0f, 60.0f);
             }
             func_80102BF8(actor, 0.2f, 15.0f, 1200.0f);
-            if (func_800D9078(&actor->actorData[4])) {
+            if (timer_reachedZero(&actor->actorData[4])) {
                 func_80802090_chevilspirit(actor, D_808021EC_chevilspirit);
                 func_80102424(actor, 8);
             }
@@ -263,13 +263,13 @@ void func_80800104_chevilspirit(Actor *actor)
             }
             break;
         case 13:
-            timer_done = func_800D90A4(&actor->unk58);
+            timer_done = timer_reachedZero_dupe(&actor->unk58);
             if (func_8010D23C()) {
                 actor->unk54 = func_8010CD28(actor);
                 func_80102BF8(actor, 0.2f, 15.0f, 1200.0f);
             }
             if (timer_done && func_8010CAC0(actor->position, 500)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, func_800DC128(0, 4) + 0x15C6, 0x44,
+                _subaddiedialog_entrypoint_11(actor->unk0, rand_iBounded(0, 4) + 0x15C6, 0x44,
                                               actor->position, 0xBB);
                 func_80102424(actor, 0xE);
             }
@@ -297,7 +297,7 @@ int func_808005EC_chevilspirit(Actor *actor, s32 msg, s32 data)
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x2E:
             func_80801F1C_chevilspirit(actor, ((s16 *) &data)[0], ((s16 *) &data)[1]);
@@ -359,10 +359,10 @@ Gfx **gfx;
     Actor *selected;
     Unk80132ED0 *selected_link;
     Actor *target;
-    state = (u8 *) func_80100094(actor, 0);
+    state = (u8 *) actor_getAdditionalMem(actor, 0);
     if (!func_800DB9B0()) {
-        player = func_800F54E4();
-        func_800F5A00(player, player_pos);
+        player = character_getActiveIndex();
+        character_getCoords(player, player_pos);
         func_8010FFB0(func_800F5EF8(player), unk_4, rotation);
         func_800A8A04(func_800A89F8(), &unk_0, &unk_1, &unk_2, &unk_3);
         radar_pos[0] = (unk_2 + unk_0 - 25) << 2;
@@ -370,7 +370,7 @@ Gfx **gfx;
         func_800E253C(1.5f);
         func_800E257C((actor->alpha * 96) >> 8);
         func_800E2434(1);
-        func_800E30E0(gfx, func_800D674C(0xB81), 0, radar_pos);
+        draw_2D_Image(gfx, asset_load(0xB81), 0, radar_pos);
         func_800B9990(gfx);
         func_80800E20_chevilspirit(actor, gfx, radar_pos);
         selected = 0;
@@ -380,8 +380,8 @@ Gfx **gfx;
                 selected = (Actor *) func_80106790(selected_link);
             }
         }
-        for (target = (Actor *) func_801067C4(&iter); target;
-             target = (Actor *) func_8010682C(&iter)) {
+        for (target = (Actor *) actorList_getLast(&iter); target;
+             target = (Actor *) actorList_getNext(&iter)) {
             if (target->unk64_24) {
                 func_80800A4C_chevilspirit(actor, gfx, radar_pos, player_pos, target, rotation[1],
                                            selected == target ? D_808022D8_chevilspirit
@@ -410,7 +410,7 @@ void func_80800A4C_chevilspirit(s32 actor, s32 gfx, f32 *center, f32 *player_pos
     f32 dist;
     f32 angle;
     s16 offset[2];
-    func_800EFB24(delta, player_pos, target->position);
+    ml_getdiff_vec3f(delta, player_pos, target->position);
     delta[1] = 0.0f;
     dist = delta[0] * delta[0] + delta[2] * delta[2];
     if (dist >= 4000000.0f) {
@@ -418,11 +418,11 @@ void func_80800A4C_chevilspirit(s32 actor, s32 gfx, f32 *center, f32 *player_pos
     }
     dist = sqrtf(dist);
     angle = func_80013B70(delta[0], delta[2], dist) - yaw;
-    angle = func_800136E4(angle);
-    color[3] = (u8) func_800F10B4(dist, 1600.0f, 2000.0f, 255.0f, 0.0f);
+    angle = ml_normalizeAngle_f(angle);
+    color[3] = (u8) ml_map_f(dist, 1600.0f, 2000.0f, 255.0f, 0.0f);
     if (color[3]) {
         dist *= 0.025f;
-        offset[0] = (s16) (s32) (-func_800137F4(angle) * dist);
+        offset[0] = (s16) (s32) (-ml_sin2f(angle) * dist);
         offset[1] = (s16) (s32) (-func_80013788() * dist);
         func_80800BFC_chevilspirit(actor, gfx, center, offset, color);
     }
@@ -473,7 +473,7 @@ s32 func_80800F8C_chevilspirit(actor)
 s32 actor;
 {
     s32 i;
-    s32 map = func_800EA05C();
+    s32 map = map_getCurrent();
 
 if (func_800D3934() == 0) {
     return 0;
@@ -491,7 +491,7 @@ return 1;
 
 s32 func_80800FF8_chevilspirit(s32 actor)
 {
-    s32 map = func_800EA05C();
+    s32 map = map_getCurrent();
     s32 i;
     for (i = 0; i < 2; i++) {
         if (map == D_808022E4_chevilspirit[i]) {
@@ -523,7 +523,7 @@ s32 fill_list;
     s32 i;
     s32 j;
     Unk80132ED0 *swap;
-    list = (EvilSpiritTargetList *) func_80100094(actor, 0);
+    list = (EvilSpiritTargetList *) actor_getAdditionalMem(actor, 0);
     func_8010D254(player_pos);
     nearest = 0;
     nearest_dist_sq = 3.4028235e38f;
@@ -539,7 +539,7 @@ if (cube_entry->flags & 1) {
     if (*(u16 *) ((u8 *) link + 0x18) & 1) {
         enemy = (Actor *) func_80106790(link);
         if (enemy->unk64_24 && !func_801072A8(enemy)) {
-            dist_sq = func_800EEB40(player_pos, enemy->position);
+            dist_sq = ml_vec3f_distance_sq(player_pos, enemy->position);
 
             if (dist_sq < func_800BDC5C() * func_800BDC5C()) {
                 if (dist_sq < nearest_dist_sq) {
@@ -597,7 +597,7 @@ void func_80801344_chevilspirit(actor) u8 *actor;
 
 void func_80801398_chevilspirit(Actor *actor)
 {
-    if (_subaddielink_entrypoint_4(func_80100094(actor, 0)) != 0) {
+    if (_subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 0)) != 0) {
         func_80801458_chevilspirit(actor);
         func_808013DC_chevilspirit(actor);
     }
@@ -614,17 +614,17 @@ void func_808013DC_chevilspirit(actor) Actor *actor;
 void func_80801458_chevilspirit(actor) Actor *actor;
 {
     Actor *linked;
-    linked = _subaddielink_entrypoint_4(func_80100094(actor, 0));
+    linked = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 0));
     func_8010105C(func_8010CD28(actor));
-    if (func_8010108C(linked, 0x97, 0) <= 0) {
-        func_800EE7F8((f32 *) &actor->actorData[0], linked->position);
+    if (event_sendToActor(linked, 0x97, 0) <= 0) {
+        ml_vec3f_copy((f32 *) &actor->actorData[0], linked->position);
         *(f32 *) &actor->actorData[1] +=
             linked->scale * (u32) *(u16 *) ((u8 *) linked + 0x6A) +
             *(f32 *) &actor->actorData[5];
     } else {
         func_80101038((f32 *) &actor->actorData[0]);
-        func_800EF334((f32 *) &actor->actorData[0], linked->scale);
-        func_800EF04C((f32 *) &actor->actorData[0], linked->position);
+        ml_vec3f_apply_scale((f32 *) &actor->actorData[0], linked->scale);
+        ml_vec3f_add((f32 *) &actor->actorData[0], linked->position);
     }
     actor->unk54 = func_80101068();
 }
@@ -651,10 +651,10 @@ s32 func_808015E0_chevilspirit(Actor *actor, f32 step)
 {
     f32 unk_0[2];
 
-    if (func_800EEB40(actor->position, (f32 *) actor->actorData) < step * step)
+    if (ml_vec3f_distance_sq(actor->position, (f32 *) actor->actorData) < step * step)
         return 1;
     func_800F18FC(actor->position, (f32 *) actor->actorData, unk_0);
-    func_800EF214(actor->position, unk_0[0], unk_0[1], step);
+    ml_translateAngleDist_3D(actor->position, unk_0[0], unk_0[1], step);
     actor->unk54 = unk_0[1];
     func_80102BF8(actor, 0.2f, 15.0f, 1200.0f);
     return 0;
@@ -668,16 +668,16 @@ s32 func_80801684_chevilspirit(Actor *actor)
     s32 idx;
     s32 i;
 
-    list = func_80100094(actor, 0);
+    list = actor_getAdditionalMem(actor, 0);
     func_8080104C_chevilspirit(actor, 1);
-    link = _subaddielink_entrypoint_4(func_80100094(actor, 0));
+    link = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 0));
     if (link) {
         link_id = *link;
     } else {
         link_id = 0;
     }
     if (!link) {
-        _subaddielink_entrypoint_0(func_80100094(actor, 0));
+        _subaddielink_entrypoint_0(actor_getAdditionalMem(actor, 0));
     }
     if (list->count >= 2) {
         idx = list->cur;
@@ -717,15 +717,15 @@ int func_80801840_chevilspirit(actor)
 Actor *actor;
 {
     Actor *linked;
-    linked = _subaddielink_entrypoint_2(func_80100094(actor, 0));
+    linked = _subaddielink_entrypoint_2(actor_getAdditionalMem(actor, 0));
     if (!linked) {
         return 0;
     }
-    linked = _subaddielink_entrypoint_4(func_80100094(actor, 0));
+    linked = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 0));
     if (!((*(u8 *) ((char *) (linked) + 0x64)) & 1)) {
         (*(u8 *) ((char *) (linked) + 0x64)) = (*(u8 *) ((char *) (linked) + 0x64)) & 0xFFDF;
-        _subaddielink_entrypoint_0(func_80100094(actor, 0));
-        func_8010108C(linked, 2, 0);
+        _subaddielink_entrypoint_0(actor_getAdditionalMem(actor, 0));
+        event_sendToActor(linked, 2, 0);
         return 0;
     }
     return 1;
@@ -736,9 +736,9 @@ int func_808018DC_chevilspirit(Actor *actor)
     Actor *linked;
     f32 player_pos[3];
 
-    linked = _subaddielink_entrypoint_4(func_80100094(actor, 0));
+    linked = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 0));
     func_8010D254(player_pos);
-    if (func_800EEB40(player_pos, linked->position) >
+    if (ml_vec3f_distance_sq(player_pos, linked->position) >
         (func_800BDC5C() + 300.0f) * (func_800BDC5C() + 300.0f)) {
         return func_80801A6C_chevilspirit(actor, 1);
     }
@@ -754,13 +754,13 @@ s32 skip_sound;
     Actor *target;
 
     target = func_80106790(target_link);
-    if (target_link == *(Unk80132ED0 **) func_80100094(actor, 0)) {
+    if (target_link == *(Unk80132ED0 **) actor_getAdditionalMem(actor, 0)) {
         return 1;
     }
     if (!func_80801A6C_chevilspirit(actor, 2)) {
         return 0;
     }
-    _subaddielink_entrypoint_1(func_80100094(actor, 0), target_link);
+    _subaddielink_entrypoint_1(actor_getAdditionalMem(actor, 0), target_link);
     *(s32 *) ((u8 *) actor + 0x30) = 0;
     *(f32 *) ((u8 *) actor + 0x2C) = 0.0f;
     ((EvilSpiritActorFlags *) target)->joystick = 1;
@@ -768,7 +768,7 @@ s32 skip_sound;
     if (skip_sound == 0) {
         func_80802090_chevilspirit(actor, D_808021E0_chevilspirit);
     }
-    func_8010108C(target, 1, 0);
+    event_sendToActor(target, 1, 0);
     return 1;
 }
 
@@ -780,13 +780,13 @@ s32 arg;
     u8 *linked;
 
     if (func_80801840_chevilspirit() != 0) {
-        linked = _subaddielink_entrypoint_4(func_80100094(actor, 0));
-        if (func_8010108C(linked, 0x46, arg) > 0) {
+        linked = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 0));
+        if (event_sendToActor(linked, 0x46, arg) > 0) {
             return 0;
         }
         (*(u8 *) ((s8 *) linked + 0x64)) = (u8) ((*(u8 *) ((s8 *) linked + 0x64)) & 0xFFDF);
-        func_8010108C(linked, 2, 0);
-        _subaddielink_entrypoint_0(func_80100094(actor, 0));
+        event_sendToActor(linked, 2, 0);
+        _subaddielink_entrypoint_0(actor_getAdditionalMem(actor, 0));
     }
     return 1;
 }
@@ -820,33 +820,33 @@ void func_80801C04_chevilspirit(actor) Actor *actor;
 
     f32 *pos;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     _susubgame_entrypoint_0(actor, state + 0x40, 0);
     _susubgame_entrypoint_12((state + 0x40), D_808021D0_chevilspirit);
-    if (!_subaddielink_entrypoint_3(func_80100094(actor, 0)) && actor->unk70_10 != 1 &&
+    if (!_subaddielink_entrypoint_3(actor_getAdditionalMem(actor, 0)) && actor->unk70_10 != 1 &&
         actor->unk70_10 != 2 && actor->unk70_10 != 3) {
         func_80102424(actor, 8);
     }
     // Spiral Mountain.
-    if (func_800EA05C() == 0xAF) {
+    if (map_getCurrent() == 0xAF) {
         _subaddiemarker_entrypoint_1(actor, 0x154, 0x32, marker, 1);
         if (!func_800D3934()) {
             // Tower of Tragedy finished: the actor is deleted.
-            if (func_800DA298(0x3B)) {
-                func_800FFAB0(actor);
+            if (flag_getValue(0x3B)) {
+                actor_mark_delete(actor);
                 return;
             }
-            func_800EE7F8(actor->position, marker);
+            ml_vec3f_copy(actor->position, marker);
             actor->rotation[1] = marker[4];
             func_80103140(actor, 0x90E, actor->unk0->unk16);
             func_80102424(actor, 0xD);
-        } else if (!func_800DA298(0xCA)) { // talk not done yet
+        } else if (!flag_getValue(0xCA)) { // talk not done yet
             pos = actor->position;
-            func_800EE7F8(pos, marker);
+            ml_vec3f_copy(pos, marker);
             actor->rotation[1] = marker[4];
             func_80103140(actor, 0x90E, actor->unk0->unk16);
             func_80102424(actor, 9);
-            func_800F82D4(func_800F54E4(), 1);
+            func_800F82D4(character_getActiveIndex(), 1);
             _susubgame_entrypoint_6(actor, (state + 0x40), 8, 0x20, 0);
             _subaddiedialog_entrypoint_11(actor->unk0, 0x15C5, 6, pos, 0xBB);
         }
@@ -874,7 +874,7 @@ void func_80801E18_chevilspirit(actor) Actor *actor;
         func_800F3214(color, D_80802320_chevilspirit, D_8080232C_chevilspirit, blend);
         func_800C8CB8(actor->actorData[3], pos);
         func_800C8E84(actor->actorData[3], color);
-        *(f32 *) &actor->actorData[7] += func_800D8FF8();
+        *(f32 *) &actor->actorData[7] += time_getDelta();
     }
 }
 
@@ -882,7 +882,7 @@ s32 func_80801EC4_chevilspirit(actor)
 s32 actor;
 {
     s32 player;
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     if (func_800F6D24(player) != 0) {
         return 0;
     }
@@ -898,7 +898,7 @@ s32 arg;
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
         case 0x15C5:
             func_80802090_chevilspirit(actor, (s16 *) D_80802350_chevilspirit);
@@ -908,16 +908,16 @@ s32 arg;
         case 0x15CB:
             func_80102424(actor, 8);
             _susubgame_entrypoint_4(actor, state + 0x40);
-            func_800F82D4(func_800F54E4(), 0);
-            _plcamera_entrypoint_8(func_800F54E4());
-            func_800DA544(0xCA);
+            func_800F82D4(character_getActiveIndex(), 0);
+            _plcamera_entrypoint_8(character_getActiveIndex());
+            flag_setValueTrue(0xCA);
             break;
         case 0x15C6:
         case 0x15C7:
         case 0x15C8:
         case 0x15C9:
             func_80102424(actor, 0xD);
-            actor->unk58 = func_800DC178(5.0f, 8.0f);
+            actor->unk58 = rand_fBounded(5.0f, 8.0f);
     }
 }
 
@@ -927,7 +927,7 @@ s32 arg;
 {
     s32 state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if ((func_800C07F4() == 0) && (dialog_id == 0x15C5) && (arg == 1)) {
         _susubgame_entrypoint_6(actor, state + 0x40, 5, 0x20, 0);
     }

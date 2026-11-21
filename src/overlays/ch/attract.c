@@ -6,8 +6,8 @@ extern void *D_808004F4_chattract;
 extern u8 D_8080046A_chattract[];
 extern u8 D_8080046C_chattract[];
 extern u8 D_80800470_chattract[];
-extern f32 func_800D8FF8(void);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_801015D0(void);
 extern void func_800DF944(void *, f32 *, f32, f32, s32, s32, s32);
 typedef struct {
@@ -53,10 +53,10 @@ void func_80800014_chattract(Actor *actor)
     u8 *entry;
 
     if (actor->unk54 != 0.0f) {
-        actor->rotation[1] += actor->unk54 * func_800D8FF8();
+        actor->rotation[1] += actor->unk54 * time_getDelta();
     }
     if (actor->unk79_4) {
-        if ((*(u16 *) ((u8 *) actor + 0x78) & 3) == 0 && func_800D9078(&actor->unk58)) {
+        if ((*(u16 *) ((u8 *) actor + 0x78) & 3) == 0 && timer_reachedZero(&actor->unk58)) {
             if (D_8080046A_chattract[actor->unk74_7 * 28]) {
                 _subaddiefade_entrypoint_2(actor);
             } else {
@@ -67,7 +67,7 @@ void func_80800014_chattract(Actor *actor)
             func_80102424(actor, actor->unk70_10);
         }
     } else {
-        if ((*(u16 *) ((u8 *) actor + 0x78) & 3) == 0 && func_800D9078(&actor->unk58)) {
+        if ((*(u16 *) ((u8 *) actor + 0x78) & 3) == 0 && timer_reachedZero(&actor->unk58)) {
             entry = (u8 *) D_80800468_chattract + actor->unk74_7 * 28;
             if (*(f32 *) (entry + 8) != 0.0f) {
                 if (entry[3]) {
@@ -80,7 +80,7 @@ void func_80800014_chattract(Actor *actor)
             } else if (entry[3]) {
                 _subaddiefade_entrypoint_3(actor);
             } else {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
         }
     }
@@ -90,7 +90,7 @@ void func_80800204_chattract(Actor *actor, void *unk_1)
 {
     f32 rot[3];
     if (actor->rotation[1] != 0) {
-        func_800EFA4C(rot, 0.0f, actor->rotation[1], 0.0f);
+        ml_vec3f_assign_value(rot, 0.0f, actor->rotation[1], 0.0f);
         func_800DF4CC(rot);
     }
     func_800DF410(actor->alpha);

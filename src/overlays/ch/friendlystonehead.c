@@ -12,8 +12,8 @@ extern f32 func_8010CD28();
 extern void func_80102BF8(u8 *, f32, f32, f32);
 extern s32 D_80800978_chfriendlystonehead[];
 extern s32 D_808008C0_chfriendlystonehead[];
-extern s32 func_800DA298(s32);
-extern s32 func_800D0A9C(s32, s32);
+extern s32 flag_getValue(s32);
+extern s32 collectable_isSpawned(s32, s32);
 extern s32 func_800DA9E4(s32, s32);
 extern void _capod_entrypoint_13(void *, s32, s32, s32);
 extern void _subaddiedialog_entrypoint_8(Actor *, f32 *, s32 *, s32 *, s32);
@@ -162,9 +162,9 @@ void func_808002BC_chfriendlystonehead(u8 *actor)
 
 int func_808002F8_chfriendlystonehead()
 {
-    func_800DA524(0x425);
-    func_800DA524(0x426);
-    func_800DA524(0x427);
+    flag_setValueFalse(0x425);
+    flag_setValueFalse(0x426);
+    flag_setValueFalse(0x427);
 }
 
 // Kickball host dialog for the MT kickball map (0xBB).
@@ -172,18 +172,18 @@ void func_80800328_chfriendlystonehead(Actor *actor)
 {
     s32 finished;
 
-    finished = func_800DA298(0x9CB) && func_800DA298(0x5F);
+    finished = flag_getValue(0x9CB) && flag_getValue(0x5F);
     // Matching: the *(Actor **) &actor casts are needed for the match.
-    if (finished && !func_800D0A9C(3, 1)) {
+    if (finished && !collectable_isSpawned(3, 1)) {
         func_80800830_chfriendlystonehead(*(Actor **) &actor, 0xF20);
         _capod_entrypoint_13(*(Actor **) &actor->unk0, 0, 1, 0x2010);
     } else if (func_800DA9E4(0x9CA, 0)) {
         func_80800830_chfriendlystonehead(*(Actor **) &actor, 0xF22);
     } else if (func_800DA9E4(0x9CB, 0)) {
         func_808002F8_chfriendlystonehead();
-        if (!func_800DA298(0x5E)) {
+        if (!flag_getValue(0x5E)) {
             func_80800830_chfriendlystonehead(*(Actor **) &actor, 0xF1E);
-        } else if (!func_800DA298(0x5F)) {
+        } else if (!flag_getValue(0x5F)) {
             func_80800830_chfriendlystonehead(*(Actor **) &actor, 0xF1F);
         }
     } else {
@@ -198,11 +198,11 @@ void func_80800444_chfriendlystonehead(s32 actor)
 {
     s32 finished;
 
-    finished = func_800DA298(0xA17) != 0;
+    finished = flag_getValue(0xA17) != 0;
     if (finished != 0) {
-        finished = func_800DA298(0x369) != 0;
+        finished = flag_getValue(0x369) != 0;
     }
-    if ((finished != 0) && (func_800D0A9C(0x44, 1) == 0)) {
+    if ((finished != 0) && (collectable_isSpawned(0x44, 1) == 0)) {
         func_80800830_chfriendlystonehead(actor, 0x127E);
         return;
     }
@@ -211,11 +211,11 @@ void func_80800444_chfriendlystonehead(s32 actor)
         return;
     }
     if (func_800DA9E4(0xA17, 0) != 0) {
-        if (func_800DA298(0x368) == 0) {
+        if (flag_getValue(0x368) == 0) {
             func_80800830_chfriendlystonehead(actor, 0x127C);
             return;
         }
-        if (func_800DA298(0x369) == 0) {
+        if (flag_getValue(0x369) == 0) {
             func_80800830_chfriendlystonehead(actor, 0x127D);
         }
     } else {
@@ -231,7 +231,7 @@ s32 func_80800540_chfriendlystonehead(Actor *actor)
     u16 alt_text;
     s32 index;
 
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0xBB:
             func_80800328_chfriendlystonehead(actor);
             return 1;
@@ -241,15 +241,15 @@ s32 func_80800540_chfriendlystonehead(Actor *actor)
         default:
             index = (s32) actor->unk74_7 - 1;
             text = ((u16(*)[2]) D_80800908_chfriendlystonehead)[index][1];
-            if (func_800F64A4(func_800F54E4(), 0x1000))
+            if (character_includedInTransformMask(character_getActiveIndex(), 0x1000))
                 alt_text = 0xF5A;
             else
                 alt_text = ((u16(*)[2]) D_80800908_chfriendlystonehead)[index][0];
             if (text == 0xF30) {
-                if (func_800DA564(0x32B, 2) == 0) {
-                    func_800DA7A8(0x32B, func_800DC128(0, 3) + 1, 2);
+                if (flag_getMultipleValue(0x32B, 2) == 0) {
+                    flag_setMultipleValue(0x32B, rand_iBounded(0, 3) + 1, 2);
                 }
-                text += func_800DA564(0x32B, 2) - 1;
+                text += flag_getMultipleValue(0x32B, 2) - 1;
             }
             D_8080099C_chfriendlystonehead = text;
             D_808009A4_chfriendlystonehead = alt_text;
@@ -273,34 +273,34 @@ s32 unk_2;
 {
     switch (text_id) {
         case 0xF1E:
-            func_800DA544(0x5E);
+            flag_setValueTrue(0x5E);
             func_80800680_chfriendlystonehead(actor, 8);
             return;
         case 0xF1F:
-            func_800DA544(0x5F);
+            flag_setValueTrue(0x5F);
             func_80800680_chfriendlystonehead(actor, 10);
             return;
         case 0xF19:
-            func_800DA544(0x576);
+            flag_setValueTrue(0x576);
             func_80800680_chfriendlystonehead(actor, 6);
             return;
         case 0xF20:
-            func_800D1000(3, 1, 0, 1, 0);
+            collectable_spawnItem(3, 1, 0, 1, 0);
             return;
         case 0x127C:
-            func_800DA544(0x368);
+            flag_setValueTrue(0x368);
             func_80800680_chfriendlystonehead(actor, 2);
             return;
         case 0x127D:
-            func_800DA544(0x369);
+            flag_setValueTrue(0x369);
             func_80800680_chfriendlystonehead(actor, 4);
             return;
         case 0x1277:
-            func_800DA544(0x577);
+            flag_setValueTrue(0x577);
             func_80800680_chfriendlystonehead(actor, 0);
             return;
         case 0x127E:
-            func_800D1000(0x44, 1, 0, 1, 0);
+            collectable_spawnItem(0x44, 1, 0, 1, 0);
             func_800C01A8(0x64, 0);
             _capod_entrypoint_13(*(s32 **) actor, 0, 6, 0x2010);
     }

@@ -20,18 +20,18 @@ typedef struct {
 } S_1069A4;
 
 // Creates the actor array.
-void func_801065E0()
+void actorList_new()
 {
     D_80136EE0 = vector_new(0x9C, 0x1E);
 }
 
-void func_80106608()
+void actorList_free()
 {
     vector_free(D_80136EE0);
     D_80136EE0 = 0;
 }
 
-void func_80106630()
+void actorList_defrag()
 {
     if ((s32) D_80136EE0 != 0) {
         D_80136EE0 = vector_defrag((s32) D_80136EE0);
@@ -39,7 +39,7 @@ void func_80106630()
 }
 
 // Appends a zeroed actor; returns it and stores its index in *out_index.
-s32 func_80106668(s32 *out_index)
+s32 actorList_pushback(s32 *out_index)
 {
     s32 actor;
 
@@ -51,7 +51,7 @@ s32 func_80106668(s32 *out_index)
 }
 
 // Removes the actor at index by swapping in the last one, then fixes that actor's stored index.
-void func_801066C0(s32 index)
+void actorList_erase(s32 index)
 {
     vector_erase_unordered(D_80136EE0, index);
     if (index < vector_size(D_80136EE0)) {
@@ -60,7 +60,7 @@ void func_801066C0(s32 index)
 }
 
 // Returns the number of actors.
-s32 func_80106730(void)
+s32 actorList_getSize(void)
 {
     if ((s32) D_80136EE0 == 0) {
         return 0;
@@ -70,7 +70,7 @@ s32 func_80106730(void)
 }
 
 // Returns the actor at index.
-s32 func_80106768(s32 index)
+s32 actorList_getAtIndex(s32 index)
 {
     // Matching: the extra copy is needed for the match.
     s32 i = index;
@@ -84,7 +84,7 @@ void func_80106790(void *marker)
 }
 
 // Starts a reverse iteration: sets *cursor to the last index and returns that actor.
-int func_801067C4(int *cursor)
+int actorList_getLast(int *cursor)
 {
     if ((int) D_80136EE0 == 0) {
         return 0;
@@ -97,7 +97,7 @@ int func_801067C4(int *cursor)
 }
 
 // Reverse iteration step; copes with actors removed meanwhile. Returns 0 at the end.
-void *func_8010682C(s32 *cursor)
+void *actorList_getNext(s32 *cursor)
 {
     s32 count;
     if (D_80136EE0 == 0) {

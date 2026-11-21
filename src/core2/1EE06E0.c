@@ -38,7 +38,7 @@ typedef struct {
     u32 unk_7C_19 : 1;
     u32 unk_7C_20 : 12;
 } local_type_80107448;
-extern void func_8010A570(local_type_80107448 *);
+extern void actor_disableCollision(local_type_80107448 *);
 extern void func_8010A624(local_type_80107448 *);
 extern void func_80104580(local_type_80107448 *);
 typedef struct {
@@ -54,7 +54,7 @@ typedef struct {
     u8 pad_4C[0x24];
     u32 kind : 7, pad_77 : 9, pad_80 : 6, variant : 6, pad_90 : 4;
 } LocalActor_8010754C;
-extern void func_800EE88C(f32 *, void *);
+extern void ml_vec3s_to_vec3f(f32 *, void *);
 extern void func_80103014(LocalActor_8010754C *);
 typedef struct {
     u8 pad0[4];
@@ -75,7 +75,7 @@ typedef struct {
     u8 pad4[0x10];
     s16 value14;
 } LocalState;
-extern LocalDesc *func_80100368();
+extern LocalDesc *actor_getActorData();
 extern s32 func_80102FA0(LocalDesc *, u32);
 extern f32 D_801244FC[];
 typedef struct {
@@ -84,15 +84,15 @@ typedef struct {
     u32 local_2 : 24;
 } local_type_80107784;
 extern s32 _subaddiefade_entrypoint_0(s32);
-extern s32 func_800D90A4();
+extern s32 timer_reachedZero_dupe();
 extern s32 func_80102F74(s32, s32);
-extern void func_8010A590(s32);
+extern void actor_enableCollision(s32);
 extern void func_8010A63C(s32);
 extern s32 _subaddievolume_entrypoint_0(void *, f32 (*)[3], s32, s32, s32 *);
 extern s32 func_800B5BE4(s32);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern void func_800EF368(f32 *, f32);
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_set_length(f32 *, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern u8 D_80124508[];
 extern u8 D_80124538[];
 extern u8 D_8012762C;
@@ -140,7 +140,7 @@ int func_80106E88(Actor *actor)
     // Matching: empty block, needed for the match.
     if (0) {
     }
-    info = func_80100368();
+    info = actor_getActorData();
     if ((*(s32 *) ((char *) info + 0x44) != 0) &&
         (((u32) *(s32 *) ((char *) actor + 0x6C) >> 21) != 0)) {
         result |= func_80107320(actor);
@@ -209,7 +209,7 @@ void func_80106F70(s32 actor)
         case 3:
             if (func_801078AC(actor, record) == 0)
                 return;
-            func_800EE88C(&pos, record + 4);
+            ml_vec3s_to_vec3f(&pos, record + 4);
             // Wait while a player is within 200 units of the home position.
             if (func_8010CAC0(&pos, 0xc8) != 0)
                 return;
@@ -279,7 +279,7 @@ void func_80107200(u8 *actor)
     record = func_80106F30();
     if (record != 0) {
         yaw_ptr = (s16 *) ((s8 *) record + 0x12);
-        func_800EE940(record + 4, actor + 4, actor);
+        ml_vec3f_to_vec3s(record + 4, actor + 4, actor);
         // Matching: empty block, needed for the match.
         if (1) {
         }
@@ -336,7 +336,7 @@ local_2 *actor;
 
 s32 func_80107388()
 {
-    return *(s32 *) ((s8 *) func_80100368() + 0x44);
+    return *(s32 *) ((s8 *) actor_getActorData() + 0x44);
 }
 
 // Plays the animation of the given state and sends event 0x8F.
@@ -347,7 +347,7 @@ s32 state;
     s16 *entry;
     entry = func_80107388(actor) + (state << 2);
     func_80102424(actor, *entry);
-    func_8010108C(actor, 0x8F, state);
+    event_sendToActor(actor, 0x8F, state);
 }
 
 // Tests flags of the respawn table entry for a state.
@@ -377,7 +377,7 @@ actor->unk_78_14 = 0;
 actor->unk_64_0 = 0;
 actor->unk_64_1 = 0;
 actor->unk_70_15 = 0;
-func_8010A570(actor);
+actor_disableCollision(actor);
 func_8010A624(actor);
 func_80104580(actor);
 func_8010754C(actor, record);
@@ -394,7 +394,7 @@ do {
 void func_8010754C(actor, record) LocalActor_8010754C *actor;
 LocalProp *record;
 {
-    func_800EE88C(actor->position, (u8 *) record + 4);
+    ml_vec3s_to_vec3f(actor->position, (u8 *) record + 4);
     actor->variant = record->variant;
     actor->kind = record->kind;
     actor->rotation = record->rotation;
@@ -404,7 +404,7 @@ LocalProp *record;
 void func_801075E4(actor, record) LocalActor_801075E4 *actor;
 LocalState *record;
 {
-    LocalDesc *info = func_80100368(actor);
+    LocalDesc *info = actor_getActorData(actor);
     func_8010754C(actor, record);
 
 if (!func_801073F8(actor, 3, 4)) {
@@ -435,7 +435,7 @@ s32 actor;
 s32 record;
 {
     _subaddiefade_entrypoint_5(actor);
-    func_8010A570(actor);
+    actor_disableCollision(actor);
     func_8010A624(actor);
 
 }
@@ -448,10 +448,10 @@ u8 *record;
         func_801078DC(actor, record + 0x14);
     }
 
-if ((_subaddiefade_entrypoint_0(actor) == 0xFF) && (func_800D90A4(record) != 0)) {
+if ((_subaddiefade_entrypoint_0(actor) == 0xFF) && (timer_reachedZero_dupe(record) != 0)) {
     ((local_type_80107784 *) (actor + 0x64))->unk_0_7 = func_80102F74(actor, 0x80000001);
     if (func_80102F74(actor, 0x80000002) == 0) {
-        func_8010A590(actor);
+        actor_enableCollision(actor);
     }
     if (func_80102F74(actor, 0x800) != 0) {
         func_8010A63C(actor);
@@ -484,7 +484,7 @@ s32 actor;
 s32 record;
 {
     // Matching: `| 0` is needed for the match.
-    if (func_800D90A4(record | 0)) {
+    if (timer_reachedZero_dupe(record | 0)) {
         return 1;
     }
 
@@ -514,12 +514,12 @@ if (local_2 > 0) {
 }
 
 for (i = 0; i < local_2; i++) {
-    func_800EFB24(offset, points[i], center);
-    func_800EF368(offset, 40.0f);
-    func_800EF04C(points[i], offset);
-    func_800EFB24(offset, center, points[i]);
-    func_800EF334(offset, -1.0f);
-    func_800EE780(target, points[i], offset);
+    ml_getdiff_vec3f(offset, points[i], center);
+    ml_vec3f_set_length(offset, 40.0f);
+    ml_vec3f_add(points[i], offset);
+    ml_getdiff_vec3f(offset, center, points[i]);
+    ml_vec3f_apply_scale(offset, -1.0f);
+    ml_vec3f_sum(target, points[i], offset);
     func_800BABB8(emitter, points[i], target, 1.0f, D_80124538);
 }
 return local_2 >= 0;
@@ -568,7 +568,7 @@ int func_80107B70(s32 actor, s32 out_pos)
     {
         // Matching: `| 0` is needed for the match.
         record_copy = record | 0;
-        func_800EE88C(out_pos, record_copy + 4);
+        ml_vec3s_to_vec3f(out_pos, record_copy + 4);
         return 1;
     }
 }

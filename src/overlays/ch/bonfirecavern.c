@@ -53,7 +53,7 @@ s32 func_80800080_chbonfirecavern(Actor *actor, s32 msg, BonfireEvent event)
                 func_800BABB8(0, pos, 0, 1.0f, D_80800248_chbonfirecavern);
             }
             func_80101FDC(actor, 1);
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             ((f32 *) actor->actorData)[3] = 6.0f;
             break;
         default:
@@ -67,11 +67,11 @@ void func_80800190_chbonfirecavern(u8 *actor)
 {
     s32 expired;
 
-    expired = func_800D9078(actor + 0x24);
+    expired = timer_reachedZero(actor + 0x24);
     _chfirefx_entrypoint_3(actor);
     if ((expired != 0) && (((u32) (u16) *(u16 *) ((s8 *) actor + 0x72) >> 0xA) == 1)) {
         func_80101FDC(actor, 2);
-        func_8010A590(actor);
+        actor_enableCollision(actor);
     }
 }
 

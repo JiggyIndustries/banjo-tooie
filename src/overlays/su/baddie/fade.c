@@ -9,7 +9,7 @@ typedef struct {
     u32 timed : 1; // fade runs over a duration instead of a fixed step
     u32 unk_74b : 4;
 } FadeFlags49;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 typedef struct {
     u8 pad[0x70];
     u32 pad70 : 29;
@@ -18,7 +18,7 @@ typedef struct {
 } FadeS;
 extern void func_800F2F20();
 extern void func_800F2F3C();
-extern void func_800EFA88();
+extern void ml_vec3i_assign_value();
 extern void func_800C87DC();
 int func_80800450_subaddiefade();
 
@@ -77,7 +77,7 @@ void subaddiefade_entrypoint_7(Actor *actor)
 {
     s32 new_alpha;
     if (((FadeFlags49 *) actor)->timed) {
-        *(f32 *) &actor->actorData[1] += func_800D8FF8();
+        *(f32 *) &actor->actorData[1] += time_getDelta();
         if (*(f32 *) &actor->actorData[0] < *(f32 *) &actor->actorData[1])
             *(f32 *) &actor->actorData[1] = *(f32 *) &actor->actorData[0];
         switch (*(u16 *) ((u8 *) actor + 0x78) & 3) {
@@ -120,7 +120,7 @@ void subaddiefade_entrypoint_7(Actor *actor)
                 else
                     actor->alpha = new_alpha;
                 if (actor->alpha == 0 && !func_80107070(actor, 3))
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                 break;
             case 3:
                 new_alpha = actor->alpha - 7;
@@ -138,7 +138,7 @@ void subaddiefade_entrypoint_7(Actor *actor)
 void subaddiefade_entrypoint_8(u8 *actor, s32 alpha)
 {
     s32 clamped;
-    clamped = func_800F0D90(alpha, 0, 0xFF);
+    clamped = ml_clamp_i(alpha, 0, 0xFF);
     actor[0x9B] = (u8) clamped;
 }
 
@@ -169,7 +169,7 @@ s32 subaddiefade_entrypoint_12(Actor *actor)
 {
     f32 rgb[3];
 
-    func_800EFA88(rgb);
+    ml_vec3i_assign_value(rgb);
     subaddiefade_entrypoint_11(actor, &rgb);
 }
 

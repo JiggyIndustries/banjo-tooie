@@ -17,7 +17,7 @@ typedef struct {
     s16 pad_0;
     f32 speed;
 } ScrollState;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void _idscroll_entrypoint_0(void);
 
 // Offsets the V texture coordinate by the scroll value.
@@ -52,7 +52,7 @@ idscroll_entrypoint_2(f32 *state, s32 speed, s32 unk_2, s32 unk_3)
 // Update: advances the offset by speed and wraps at 8192.
 void idscroll_entrypoint_3(ScrollState *state, void *unk_1, void *unk_2)
 {
-    state->offset += state->speed * 64.0f * func_800D8FF8();
+    state->offset += state->speed * 64.0f * time_getDelta();
     if ((s32) state->offset > 8192)
         state->offset -= 8192.0f;
     state->wrapped = (s32) state->offset;

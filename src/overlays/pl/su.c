@@ -3,8 +3,8 @@
 
 #include "common.h"
 
-extern f32 func_800EEB40(f32 *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 
 // Returns the index of the live player nearest to point; copies its position to out_pos.
 s32 plsu_entrypoint_0(f32 *out_pos, f32 *point)
@@ -16,14 +16,14 @@ s32 plsu_entrypoint_0(f32 *out_pos, f32 *point)
     s32 nearest;
 
     min_dist_sq = 3.402823466e38f;
-    for (i = 0; i < func_800F5898(); i++) {
-        if (func_800F6BE4(i)) {
-            func_800F5A00(i, player_pos);
-            dist_sq = func_800EEB40(player_pos, point);
+    for (i = 0; i < character_getMaxCharacters(); i++) {
+        if (character_existsAtIndex(i)) {
+            character_getCoords(i, player_pos);
+            dist_sq = ml_vec3f_distance_sq(player_pos, point);
             if (dist_sq < min_dist_sq) {
                 min_dist_sq = dist_sq;
                 nearest = i;
-                func_800EE7F8(out_pos, player_pos);
+                ml_vec3f_copy(out_pos, player_pos);
             }
         }
     }
@@ -31,14 +31,14 @@ s32 plsu_entrypoint_0(f32 *out_pos, f32 *point)
 }
 
 // Returns the slot of the live player whose character id equals char_id, or -1.
-int plsu_entrypoint_1(s32 char_id)
+int character_findCharOfTransform(s32 char_id)
 {
     s32 i;
     s32 id;
     id = char_id | 0; // Matching: needed for the match.
     i = 0;
-    while (i < func_800F5898()) {
-        if (func_800F6BE4(i) && func_800F5410(i) == id) {
+    while (i < character_getMaxCharacters()) {
+        if (character_existsAtIndex(i) && character_getTransform(i) == id) {
             return i;
         }
         i++;
@@ -48,12 +48,12 @@ int plsu_entrypoint_1(s32 char_id)
 }
 
 // Nonzero when both Banjo (0xA) and Kazooie (0xB) exist (split-up).
-s32 plsu_entrypoint_2(void)
+s32 character_soloCharactersExist(void)
 {
-    if ((plsu_entrypoint_1(0xA) == -1)) {
+    if ((character_findCharOfTransform(0xA) == -1)) {
         return 0;
     }
-    if ((plsu_entrypoint_1(0xB) == -1)) {
+    if ((character_findCharOfTransform(0xB) == -1)) {
         return 0;
     }
     return 1;
@@ -66,8 +66,8 @@ int plsu_entrypoint_3(s32 marker)
     s32 target;
     target = marker | 0; // Matching: needed for the match.
     i = 0;
-    while (i < func_800F5898()) {
-        if (func_800F6BE4(i) && func_800F6C5C(i) && func_800F55D0(i) == target) {
+    while (i < character_getMaxCharacters()) {
+        if (character_existsAtIndex(i) && character_isStable(i) && func_800F55D0(i) == target) {
             return i;
         }
         i++;

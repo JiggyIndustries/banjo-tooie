@@ -11,14 +11,14 @@ s32 chboggykids_entrypoint_0(Actor *actor)
     s32 spot;
     s32 kid;
 
-    if (!func_800DA564(0x59D, 2)) {
-        func_800DA7A8(0x59D, func_800DC128(0, 3) + 1, 2);
-        func_800DA7A8(0x59F, func_800DC128(0, 3) + 1, 2);
-        func_800DA7A8(0x5A1, func_800DC128(0, 3) + 1, 2);
+    if (!flag_getMultipleValue(0x59D, 2)) {
+        flag_setMultipleValue(0x59D, rand_iBounded(0, 3) + 1, 2);
+        flag_setMultipleValue(0x59F, rand_iBounded(0, 3) + 1, 2);
+        flag_setMultipleValue(0x5A1, rand_iBounded(0, 3) + 1, 2);
     }
     spot = actor->unk74_7 - 0x32;
     kid = (actor->unk0->unk24 >> 22) - 0x192;
-    if (func_800DA564(D_808000E0_chboggykids[kid], 2) != spot + 1)
+    if (flag_getMultipleValue(D_808000E0_chboggykids[kid], 2) != spot + 1)
         return 0;
     return 1;
 }

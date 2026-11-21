@@ -20,33 +20,33 @@ extern s32 func_80105998(Actor *, f32);
 // Init: picks the initial state from the current map and cutscene/flag progress.
 int func_80800000_chdinofamilymissing(s32 actor)
 {
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0x114:
             if (!_glcutDll_entrypoint_19(0x35)) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
             return;
 
         case 0x118:
             if (_glcutDll_entrypoint_20() != 0) {
                 if (func_80105494(actor) != 0) {
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                     return;
                 }
                 func_80102424(actor, 7);
                 return;
             }
             if ((_glcutDll_entrypoint_19(0x35) == 0) || (func_80105494(actor) == 0)) {
-                if ((func_800DA298(0x8A) != 0) && (func_80105494(actor) == 0)) {
+                if ((flag_getValue(0x8A) != 0) && (func_80105494(actor) == 0)) {
                     func_80102424(actor, 5);
                     return;
                 }
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
             break;
 
         default:
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
 }
 
@@ -65,14 +65,14 @@ void func_80800104_chdinofamilymissing(Actor *actor)
             }
             if (func_80105A5C(actor)) {
                 _glcutDll_entrypoint_24(0x118, -1, 0x35);
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
             _subaddieaudioquick_entrypoint_3(actor, actor->position,
                                              D_808006A0_chdinofamilymissing, 0.47f);
             break;
         case 2:
             if (func_80105A5C(actor)) {
-                func_800DA524(0x588);
+                flag_setValueFalse(0x588);
                 func_80102424(actor, 3);
                 *((u8 *) actor + 0x77) &= ~0xF;
             } else {
@@ -84,8 +84,8 @@ void func_80800104_chdinofamilymissing(Actor *actor)
             break;
         case 3: // arrived: set flag 0x8A
             if (func_80105A5C(actor)) {
-                func_800DA544(0x8A);
-                func_80101180(0x290, 0x33, 2);
+                flag_setValueTrue(0x8A);
+                event_sendToActorsOfType(0x290, 0x33, 2);
                 func_80102424(actor, 4);
             }
         case 4:
@@ -103,7 +103,7 @@ void func_80800104_chdinofamilymissing(Actor *actor)
 int func_80800324_chdinofamilymissing(s32 actor, s32 msg_arg)
 {
     int dialog_id; // Matching: extra temporary for the constant 0x2831.
-    switch (func_800EA05C(actor)) {
+    switch (map_getCurrent(actor)) {
         case 0x114:
             dialog_id = 0x2831;
             if (_glcutDll_entrypoint_19(0x35) != 0) {
@@ -120,7 +120,7 @@ int func_80800324_chdinofamilymissing(s32 actor, s32 msg_arg)
                 return 1;
             }
             if ((_glcutDll_entrypoint_19(0x38) != 0) && (func_80105494(actor) != 0)) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
                 return 1;
             }
     }
@@ -158,11 +158,11 @@ int func_808004A4_chdinofamilymissing(Actor *actor, s32 msg, s32 msg_arg)
             return 3;
         case 0xB:
             if (msg_arg == 12 && _glcutDll_entrypoint_19(0x35)) {
-                if (func_800DA298(0x189) && func_800DA298(0x15E)) {
+                if (flag_getValue(0x189) && flag_getValue(0x15E)) {
                     _glcutDll_entrypoint_24(0x114, -1, 0x38);
                     return 3;
                 }
-                if (!func_800DA298(0x15E) || func_800DA298(0x189) || !func_800DA298(0x15F))
+                if (!flag_getValue(0x15E) || flag_getValue(0x189) || !flag_getValue(0x15F))
                     _glcutDll_entrypoint_17();
             }
             return 3;

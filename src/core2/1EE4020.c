@@ -13,7 +13,7 @@ typedef struct {
     s32 unk7E_15 : 1;
     s32 pad7E : 15;
 } S8010A79C;
-extern u8 *func_80100368(S8010A79C *);
+extern u8 *actor_getActorData(S8010A79C *);
 
 void func_8010A730(s32 arg0, s32 arg1)
 {
@@ -27,7 +27,7 @@ int func_8010A73C(s32 *marker_ref, s32 unused)
 // Calls the ActorInfo callback (+0x14).
 void func_8010A764(s32 actor, s32 arg)
 {
-    ((void (*)(s32, s32)) * (s32 *) (func_80100368(actor) + 0x14))(actor, arg);
+    ((void (*)(s32, s32)) * (s32 *) (actor_getActorData(actor) + 0x14))(actor, arg);
 }
 
 // Calls the ActorInfo callback (+0x14) if the actor flags allow it.
@@ -36,7 +36,7 @@ void func_8010A79C(S8010A79C *actor, s32 arg)
     if (actor->unk7E_15) {
         if (!actor->unk64_14) {
             if (actor->unk64_15) {
-                (*(void (**)(S8010A79C *, s32))(func_80100368(actor) + 0x14))(actor, arg);
+                (*(void (**)(S8010A79C *, s32))(actor_getActorData(actor) + 0x14))(actor, arg);
             }
         }
     }
@@ -98,7 +98,7 @@ void func_8010A874(Image *actor)
     s32 class_bit;
     func_800EB800();
     func_800E3A30(&player_pos);
-    actor = func_801067C4(&iter);
+    actor = actorList_getLast(&iter);
     if (actor != 0) {
         do {
             marker = *(void **) ((char *) actor + 0x0);
@@ -117,7 +117,7 @@ void func_8010A874(Image *actor)
                     class_bit *= 2;
                 } while (class_idx != 7);
             }
-            actor = func_8010682C(&iter);
+            actor = actorList_getNext(&iter);
         } while (actor != 0);
     }
 }

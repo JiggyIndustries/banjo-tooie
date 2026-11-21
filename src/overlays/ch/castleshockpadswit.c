@@ -9,8 +9,8 @@ typedef struct {
     f32 unk14;
 } MarkerSetupRecord;
 extern s32 _subaddiemarker_entrypoint_1(Actor *, s32, s32, MarkerSetupRecord *, s32);
-extern void func_800FFAB0(Actor *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void actor_mark_delete(Actor *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern s32 _chswitch_entrypoint_7(Actor *, s32);
 extern void _chswitch_entrypoint_9(Actor *);
 extern void func_80108B04(Actor *, s32);
@@ -30,9 +30,9 @@ void func_8080000C_chcastleshockpadswitch(Actor *actor)
     MarkerSetupRecord marker;
 
     if (!_subaddiemarker_entrypoint_1(actor, 0x4E8, 50, &marker, 1)) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     } else {
-        func_800EE7F8((f32 *) &actor->actorData[0], marker.position);
+        ml_vec3f_copy((f32 *) &actor->actorData[0], marker.position);
         *(f32 *) &actor->actorData[3] = marker.unk10;
         if (_chswitch_entrypoint_7(actor, 0xA2)) {
             func_80108B04(actor, 0);

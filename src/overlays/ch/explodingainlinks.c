@@ -58,7 +58,7 @@ f32 *pos;
 {
     f32 burst_pos[3];
 
-    func_800EE7F8(burst_pos, actor + 4, actor);
+    ml_vec3f_copy(burst_pos, actor + 4, actor);
     burst_pos[1] = pos[1];
     func_800BBCB8(burst_pos, burst_pos, 0x3F4CCCCD, 4, &D_808001B8_chexplodingchainlinks);
 }

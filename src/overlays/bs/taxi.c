@@ -9,31 +9,31 @@ extern void baphysics_set_target_horizontal_velocity(Actor *a0, f32 a1);
 
 extern f32 bastick_getZonePosition(PlayerState *);
 extern s32 bastick_getZone(PlayerState *);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void baroll_setIdeal(PlayerState *, f32);
 extern void bastick_setZoneMax(PlayerState *, s32, f32);
 extern void baanim_playForDuration_loopSmooth(PlayerState *, s32, f32);
 extern void func_8009FFD8(PlayerState *, s32, s32, s32, s32);
 extern void bainput_enable(PlayerState *, s32, s32);
 extern int D_80802130_bstaxi[];
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern s32 _bapackctrl_entrypoint_1(PlayerState *);
 extern void func_8009DB04(PlayerState *, s32, f32, s32);
 extern f32 yaw_get(PlayerState *);
 extern void func_800CB598(s32, f32 *, f32);
 extern f32 bastick_distance(PlayerState *);
 extern f32 bastick_getAngleRelativeToBanjo(PlayerState *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern void func_8009BF5C(s32, f32);
 extern AnimCtrl *baanim_getAnimCtrlPtr(PlayerState *);
 extern void _batimer_set(PlayerState *, s32, f32);
 extern void yaw_setVelocityBounded(PlayerState *, f32, f32);
-extern f32 func_80096364(PlayerState *);
+extern f32 player_getGroundHeight(PlayerState *);
 extern u8 D_80802140_bstaxi[];
 extern f32 _batimer_get(PlayerState *, s32);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern void func_800F3BB0(PlayerState *, f32 *);
+extern void player_getCoords_Dupe(PlayerState *, f32 *);
 extern s32 D_80802188_bstaxi[];
 extern s32 D_80802198_bstaxi[];
 extern s32 D_808021A8_bstaxi[];
@@ -53,7 +53,7 @@ extern void baanim_setEndAndDuration(PlayerState *, f32, f32);
 extern void func_8009D3A8(PlayerState *, s32);
 extern s32 player_isStable(PlayerState *);
 extern void func_8009FE58(PlayerState *);
-extern f32 func_8009BB5C(PlayerState *);
+extern f32 baphysics_get_horizontal_velocity(PlayerState *);
 extern void func_8009D2D8(PlayerState *, s32);
 extern s32 bakey_pressed(PlayerState *, s32);
 extern f32 baphysics_get_vertical_velocity(PlayerState *);
@@ -73,7 +73,7 @@ extern s32 D_80802110_bstaxi[];
 extern s32 baanim_isAt(PlayerState *, f32);
 extern f32 baanim_getTimer(PlayerState *);
 extern void func_8009DEC0(PlayerState *, s32, f32, f32, s32, s32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern s32 func_800C6C94(f32 *, f32, f32 *, s32);
 extern void func_800CB5D4(s32, f32 *, f32);
 extern void _bapackctrl_entrypoint_4();
@@ -97,7 +97,7 @@ void func_80800000_bstaxi(PlayerState *player)
     if (bastick_getZone(player) == 0) {
         baphysics_set_target_horizontal_velocity(player, 0.0f);
     } else {
-        baphysics_set_target_horizontal_velocity(player, func_800F1214(stick_pos, 30.0f, 200.0f));
+        baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(stick_pos, 30.0f, 200.0f));
     }
 }
 
@@ -199,7 +199,7 @@ void func_80800420_bstaxi(PlayerState *player)
 {
     f32 pos[3];
     s32 slot;
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     pos[1] += 50.0f;
     slot = _bapackctrl_entrypoint_1(player);
     _bapackctrl_entrypoint_4(player, 0);
@@ -255,8 +255,8 @@ void func_80800524_bstaxi(PlayerState *player)
         _bamovehover_entrypoint_4(player, NULL);
     else {
         angle = bastick_getAngleRelativeToBanjo(player);
-        speed = func_800F10B4(stick_dist, 0.0f, 1.0f, 0.0f, 400.0f);
-        func_800EEB9C(velocity, angle, speed);
+        speed = ml_map_f(stick_dist, 0.0f, 1.0f, 0.0f, 400.0f);
+        ml_vec3f_getVecFromYaw(velocity, angle, speed);
         _bamovehover_entrypoint_4(player, velocity);
     }
 }
@@ -286,8 +286,8 @@ void func_808005F0_bstaxi(PlayerState *player)
     anctrl_start(anim_ctrl);
     func_8009FFD8(player, 1, 3, 1, 0x13);
     yaw_setVelocityBounded(player, 300.0f, 3.5f);
-    func_8009C128(player, pos);
-    height = func_80096364(player) + 200.0f;
+    player_getCoords(player, pos);
+    height = player_getGroundHeight(player) + 200.0f;
     if (height < pos[1]) {
         height = pos[1] + 200.0f;
     }
@@ -307,7 +307,7 @@ void func_808006F4_bstaxi(PlayerState *player)
     func_80800524_bstaxi(player);
     if (func_8001210C(1)) {
         unk_0 = func_800B5BE4(0x1C);
-        func_800F3BB0(player, pos);
+        player_getCoords_Dupe(player, pos);
         func_800BABB8(unk_0, pos, pos, 1.0f, D_80802140_bstaxi);
         func_800BA22C(unk_0, 1);
     }
@@ -448,8 +448,8 @@ void bstaxi_entrypoint_13(PlayerState *player)
         case 2:
             if (bakey_pressed(player, 9) || ((u8 *) player)[0x15D]) {
                 ((u8 *) player)[0x15D] = 0;
-                func_8009C128(player, pos.f);
-                func_800EF1B8(pos.f, yaw_get(player), 45.0f);
+                player_getCoords(player, pos.f);
+                ml_translateAngleDist(pos.f, yaw_get(player), 45.0f);
                 pos.pos.y += 80.0f;
                 // Ray probe blocks dropping inside walls.
                 if (func_800C6C94(pos.f, 40.0f, hit_pos.f, 0x420020)) {
@@ -564,10 +564,10 @@ void bstaxi_entrypoint_16(PlayerState *player)
             }
             break;
         case 3:
-            baphysics_set_target_horizontal_velocity(player, func_8009BB5C(player) * 0.25f);
+            baphysics_set_target_horizontal_velocity(player, baphysics_get_horizontal_velocity(player) * 0.25f);
             func_8009D2D8(player, 3);
             func_8009D3A8(player, 0);
-            if (0.0f < func_8009BB5C(player)) {
+            if (0.0f < baphysics_get_horizontal_velocity(player)) {
                 next_state = 0x123;
             } else if (anctrl_isStopped(anim_ctrl)) {
                 next_state = 0x125;
@@ -712,7 +712,7 @@ switch (sub_state) {
         _bapackctrl_entrypoint_4(player, *(u8 *) ((s8 *) player + 0x164));
         baflag_clear(player, 0x33);
         _batimer_set(player, 0, 0.5f);
-        func_8009C128(player, &unk_0);
+        player_getCoords(player, &unk_0);
         _subaddietaxi_entrypoint_7(*(s32 *) ((s8 *) player + 0x160));
         break;
     case 3:
@@ -831,8 +831,8 @@ switch (((u8 *) player)[0x15C]) {
             baphysics_set_target_horizontal_velocity(player, 0);
         }
         _babackpack_entrypoint_6(player, pack_pos, 0);
-        unk_3 = func_800F10B4(_batimer_get(player, 0), 0.0f, 0.5f, 0, 1.0f);
-        unk_2 = func_800F10B4(_batimer_get(player, 0), 0.19999999f, 0.5f, 0.0f, 1.0f);
+        unk_3 = ml_map_f(_batimer_get(player, 0), 0.0f, 0.5f, 0, 1.0f);
+        unk_2 = ml_map_f(_batimer_get(player, 0), 0.19999999f, 0.5f, 0.0f, 1.0f);
         _subaddietaxi_entrypoint_8(*(s32 *) ((u8 *) player + 0x160), pack_pos, unk_2, unk_3,
                                    _bapackctrl_entrypoint_1(player));
         if (_batimer_decrement(player, 0)) {

@@ -18,11 +18,11 @@ extern FishSpawnConfig271 D_80800FB4_chtransparentfish[];
 extern s32 D_80800FBC_chtransparentfish[];
 extern Actor *func_80106790(Unk80132ED0 *);
 extern Actor *func_80108474(u32, f32 *, s32);
-extern s32 func_800D0B68(u32, s32);
+extern s32 collectable_isCollected(u32, s32);
 extern Unk80132ED0 *func_800D10D4(u32, u32, f32 *, s32, Unk80132ED0 *);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern Actor *_subaddielink_entrypoint_4(void *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern int D_80801098_chtransparentfish[];
 typedef struct {
     s32 marker_id;
@@ -42,8 +42,8 @@ extern Mass47FishOrigin *func_800CC63C(s32, s32);
 extern void func_80102950(Actor *, f32);
 extern f32 func_80102D78(Actor *, void *);
 extern void func_80102924(Actor *, f32);
-extern f32 func_800DC178(f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 rand_fBounded(f32, f32);
+extern f32 time_getDelta(void);
 typedef struct {
     f32 f0, f1, f2, f3, f4, f5, f6, f7;
 } TFAD_;
@@ -64,12 +64,12 @@ typedef struct {
 } FishVisibleFlags331;
 extern u8 D_80801050_chtransparentfish[];
 extern f32 func_80103EAC(Actor *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
 extern s32 func_80101E14(Actor *, f32);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern void func_800BA994(s32, s16, s16, s16, s32, s32, s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_80101CDC(Actor *, f32);
 extern void func_80102C58(Actor *, f32, f32, f32);
 extern f32 func_800F15F8(f32, f32, f32);
@@ -102,16 +102,16 @@ void func_80800000_chtransparentfish(Actor *fish)
             fish, (s32) fish->unk54,
             (s32) ((fish->scale * 3.0f) * ((TFAD_ *) fish->actorData)->f3))) {
         func_80102924(fish, func_80102D78(fish, origin));
-        fish->unk58 = func_800DC178(1.0f, 3.0f);
+        fish->unk58 = rand_fBounded(1.0f, 3.0f);
     } else {
-        fish->unk58 -= func_800D8FF8();
+        fish->unk58 -= time_getDelta();
         if (fish->unk58 <= 0.0f) {
-            fish->unk58 = func_800DC178(1.0f, 3.0f);
-            ((f32 *) fish->actorData)[7] = func_800DC178(105.0f, 150.0f);
+            fish->unk58 = rand_fBounded(1.0f, 3.0f);
+            ((f32 *) fish->actorData)[7] = rand_fBounded(105.0f, 150.0f);
             if (!clamped) {
-                func_80102950(fish, func_800DC178(-8.333333f, 8.333333f));
+                func_80102950(fish, rand_fBounded(-8.333333f, 8.333333f));
             }
-            turn = func_800DC178(-35.0f, 35.0f);
+            turn = rand_fBounded(-35.0f, 35.0f);
             if (func_80102CCC(fish)) {
                 func_80102924(fish, fish->rotation[1] + turn);
             }
@@ -138,8 +138,8 @@ void func_80800204_chtransparentfish(Actor *fish)
 
 void func_808002B8_chtransparentfish(Actor *fish)
 {
-    if (func_800DA298(0x9F4) == 0) {
-        func_800DA544(0x9F4);
+    if (flag_getValue(0x9F4) == 0) {
+        flag_setValueTrue(0x9F4);
         func_80800B60_chtransparentfish();
     }
     fish->unk6C_0 = func_80800EE0_chtransparentfish(fish->pad6C_21);
@@ -160,11 +160,11 @@ void func_80800348_chtransparentfish(Actor *fish)
     _subaddiesect_entrypoint_0(fish, (s32) *(f32 *) &fish->actorData[5], 11);
     func_80800AC4_chtransparentfish(fish, NULL, ((FishVisibleFlags331 *) fish)->visible);
     // Push the player away unless they attack with the Talon Torpedo (0x14).
-    if (func_800F52B8(func_800F54E4(), fish->unk0) != 0x14) {
-        unk_0 = func_800F690C(func_800F54E4());
+    if (func_800F52B8(character_getActiveIndex(), fish->unk0) != 0x14) {
+        unk_0 = func_800F690C(character_getActiveIndex());
         unk_1 = func_80103EAC(fish);
         y_factor = unk_0 ? 0.5f : 0.25f;
-        func_800EFA4C(push_pos, fish->position[0], fish->position[1] + y_factor * unk_1,
+        ml_vec3f_assign_value(push_pos, fish->position[0], fish->position[1] + y_factor * unk_1,
                       fish->position[2]);
         radius_factor = unk_0 ? 0.75f : 0.5f;
         _sudeflect_entrypoint_0(push_pos, 0, radius_factor * unk_1, 30);
@@ -184,7 +184,7 @@ void func_80800348_chtransparentfish(Actor *fish)
         if (((FishJoyFlags331 *) fish)->unk_64) {
             func_80800204_chtransparentfish(fish);
             func_80101CDC(fish,
-                          func_800F10B4(*(f32 *) &fish->actorData[3], 0, 300.0f, 3.0f, 1.5f));
+                          ml_map_f(*(f32 *) &fish->actorData[3], 0, 300.0f, 3.0f, 1.5f));
         } else {
             func_80800000_chtransparentfish(fish);
             func_80102BAC(fish, 0.05f, 0.05f, 4.0f);
@@ -233,21 +233,21 @@ s32 func_8080078C_chtransparentfish(Actor *fish, s32 event, s32 pos)
         case 0x3D:
             actor_ref = fish->unk0;
             if (TRANSPARENT_FISH_ITEM_271(fish) == 0x21F) {
-                if (!func_800D0B68(0x26, 1)) {
+                if (!collectable_isCollected(0x26, 1)) {
                     item =
                         func_80106790(func_800D10D4(0x26, 1, fish->position, 3, fish->unk0));
                 } else {
                     return 0;
                 }
             } else if (TRANSPARENT_FISH_ITEM_271(fish) == 0x136) {
-                if (!func_800D0B68(0xB, 4)) {
+                if (!collectable_isCollected(0xB, 4)) {
                     item =
                         func_80106790(func_800D10D4(0xB, 4, fish->position, 3, fish->unk0));
                 } else {
                     return 0;
                 }
             } else if (TRANSPARENT_FISH_ITEM_271(fish) == 0x220) {
-                if (!func_800D0B68(0xA, 2)) {
+                if (!collectable_isCollected(0xA, 2)) {
                     item =
                         func_80106790(func_800D10D4(0xA, 2, fish->position, 3, fish->unk0));
                 } else {
@@ -267,7 +267,7 @@ s32 func_8080078C_chtransparentfish(Actor *fish, s32 event, s32 pos)
             ((u8 *) item)[0x71] &= ~1;
             ((u8 *) item)[0x64] &= ~0x80;
             fish = func_80106790(actor_ref);
-            _subaddielink_entrypoint_1(func_80100094(fish, 0), item->unk0);
+            _subaddielink_entrypoint_1(actor_getAdditionalMem(fish, 0), item->unk0);
             func_80800AC4_chtransparentfish(fish, fish->position, 0);
             if (fish->unk6C_0 && fish->unk6C_0 < 13) {
                 item->scale =
@@ -285,7 +285,7 @@ s32 func_8080078C_chtransparentfish(Actor *fish, s32 event, s32 pos)
             func_80107070(fish, 1);
             return 1;
         case 0x95:
-            if (!_subaddielink_entrypoint_3(func_80100094(fish, 0))) {
+            if (!_subaddielink_entrypoint_3(actor_getAdditionalMem(fish, 0))) {
                 func_80108B04(fish, 0);
             }
             return 1;
@@ -299,17 +299,17 @@ f32 *pos;
 s32 visible;
 {
     Actor *item;
-    item = _subaddielink_entrypoint_4(func_80100094(fish, 0));
+    item = _subaddielink_entrypoint_4(actor_getAdditionalMem(fish, 0));
     if (item) {
         if (pos)
-            func_800EE7F8(item->position, pos);
+            ml_vec3f_copy(item->position, pos);
         item->unk64_16 = visible;
     }
 }
 
 void func_80800B30_chtransparentfish(s32 arg0)
 {
-    func_800DA524(FLAG3_9F4_UNK);
+    flag_setValueFalse(FLAG3_9F4_UNK);
 }
 
 int chtransparentfish_entrypoint_0()
@@ -353,24 +353,24 @@ void func_80800B60_chtransparentfish(void)
             }
         }
     }
-    if (func_800DA298(0x6C0)) {
-        seed = func_800DA564(0x6C1, 8);
+    if (flag_getValue(0x6C0)) {
+        seed = flag_getMultipleValue(0x6C1, 8);
     } else {
-        seed = func_800DC128(0, 256);
-        func_800DA7A8(0x6C1, seed, 8);
-        func_800DA544(0x6C0);
+        seed = rand_iBounded(0, 256);
+        flag_setMultipleValue(0x6C1, seed, 8);
+        flag_setValueTrue(0x6C0);
     }
     next = 0;
-    saved_seed = func_800DC090();
-    func_800DC324(seed);
+    saved_seed = rand_i();
+    rand_setSeed(seed);
     while (!func_80800E10_chtransparentfish(count)) {
-        j = func_800DC128(0, count);
+        j = rand_iBounded(0, count);
         if (B_808010E0_chtransparentfish[j].item_index == -1) {
             B_808010E0_chtransparentfish[j].item_index =
                 B_808010E0_chtransparentfish[next++].unk_4;
         }
     }
-    func_800DC324(saved_seed);
+    rand_setSeed(saved_seed);
 }
 
 // Returns 1 once every entry has an item assigned.

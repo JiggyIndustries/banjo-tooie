@@ -5,11 +5,11 @@
 extern int D_80801094_chbiggafoot[];
 extern int D_808010DC_chbiggafoot[];
 extern s32 D_80801198_chbiggafoot[];
-extern void *func_800F54E4(void);
+extern void *character_getActiveIndex(void);
 extern f32 func_800F5BF0(void *, f32 *);
 extern s32 func_800F0008(f32 *, f32, f32 *, f32);
 extern s32 func_800F6438(void *);
-extern void func_800F5A00(void *, f32 *);
+extern void character_getCoords(void *, f32 *);
 extern f32 func_80102D78(Actor *, u32 *);
 extern void func_80102BF8(Actor *, f32, f32, f32);
 extern u8 D_80801218_chbiggafoot[];
@@ -32,7 +32,7 @@ extern u8 func_800C4350(u8, s32, void *);
 extern void func_800C32C4(u8, u8);
 extern void func_800C3BDC(u8);
 extern u8 D_80801238_chbiggafoot[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 extern void func_800BBCB8(void *param_0, s32 param_1, s32 param_2, s32 param_3, void *param_4);
 extern s32 D_80801244_chbiggafoot[];
@@ -49,14 +49,14 @@ extern f32 func_80101F24(Actor *);
 extern s32 func_80101E14(Actor *, f32);
 extern void func_80102B2C(Actor *, f32);
 extern f32 func_800F3780(f32, u8 *, s32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_80013970(f32);
 extern f32 func_800F15F8(f32, f32, f32);
 extern s32 _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
 extern void _sudeflect_entrypoint_4(s32, f32 *);
 extern void _sudeflect_entrypoint_3(f32 *, f32 *, u8 *, u8 *, s32);
-extern void func_800EF1B8(f32 *, f32, f32);
-extern void func_800EFA4C(f32 *, f32, s32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, s32, f32);
 typedef struct {
     u8 pad0[0x70];
     u32 pad70_1 : 31;
@@ -66,14 +66,14 @@ extern f32 D_80801154_chbiggafoot[];
 extern u8 D_8080115C_chbiggafoot[];
 extern u8 D_80801170_chbiggafoot[];
 extern u8 D_80801188_chbiggafoot[];
-extern void func_800FFAB0(Actor *);
+extern void actor_mark_delete(Actor *);
 extern void _capod_entrypoint_3(s32);
 extern Actor *func_80106790(Unk80132ED0 *);
 extern s32 _capod_entrypoint_17(f32);
 extern void func_8010D930();
-extern void func_8010A570(Actor *);
+extern void actor_disableCollision(Actor *);
 extern void _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, f32 *, s32);
-extern f32 func_800F0D50(f32, f32, f32);
+extern f32 ml_clamp_f(f32, f32, f32);
 extern s32 func_800B2768(s32);
 extern s32 func_80103CB8(Actor *, s32);
 extern s32 func_800B2840(s32);
@@ -81,10 +81,10 @@ extern void _dbmorph_entrypoint_3(s32, s32, s32, s32, f32 *);
 extern void func_801015D0(Actor *);
 extern void _gcdialogcamera_entrypoint_3(u8 *, f32);
 extern void func_800F7F98(s32, s32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern f32 func_800F1DF4(f32 *, f32 *);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void _capod_entrypoint_2(Unk80132ED0 *, s32, s32);
 extern void _capod_entrypoint_6(Unk80132ED0 *, s32, s32);
 extern void func_80102424(Actor *, s32);
@@ -118,18 +118,18 @@ void func_80800018_chbiggafoot(Actor *actor)
     *(f32 *) ((u8 *) actor + 0x30) = 0.0f;
     actor->unk50 = actor->rotation[1];
     if (func_800A9C98()) {
-        func_800DA544(0x1C7);
-        func_800DA524(0x1CC);
+        flag_setValueTrue(0x1C7);
+        flag_setValueFalse(0x1CC);
     }
     if (_glcutDll_entrypoint_20()) {
         func_80102424(actor, 10);
     } else {
-        if (func_800DA298(0x1CC)) {
-            func_800FFAB0(actor);
+        if (flag_getValue(0x1CC)) {
+            actor_mark_delete(actor);
             return;
         }
         _subaddiemarker_entrypoint_1(actor, 0x320, 0x32, marker.pos, 1);
-        func_800EE7F8((f32 *) ((u8 *) actor + 0x18), marker.pos);
+        ml_vec3f_copy((f32 *) ((u8 *) actor + 0x18), marker.pos);
     }
     *(f32 *) ((u8 *) actor + 0x34) = 3.0f;
 }
@@ -155,12 +155,12 @@ void func_80800100_chbiggafoot(Actor *actor)
     f32 unk_1[3];
     f32 *pos;
 
-    func_800D9078(&actor->unk58);
+    timer_reachedZero(&actor->unk58);
     switch (((BiggaState *) actor)->st) {
         case 1:
             func_80800980_chbiggafoot(actor);
             if (func_808009EC_chbiggafoot(actor)) {
-                func_800F7F98(func_800F54E4(), 1);
+                func_800F7F98(character_getActiveIndex(), 1);
                 func_80102424(actor, 4);
                 func_80108B04(actor, 0);
                 _subaddieDll_entrypoint_4(actor, 1);
@@ -176,11 +176,11 @@ void func_80800100_chbiggafoot(Actor *actor)
             break;
         case 3:
             if (!actor->unk64_20 && func_80101F24(actor) > 0.35f) {
-                func_8010A590(actor);
+                actor_enableCollision(actor);
             }
             func_80800980_chbiggafoot(actor);
             if (func_80101DDC(actor)) {
-                func_8010A570(actor);
+                actor_disableCollision(actor);
                 func_80101FDC(actor, 1);
             }
             break;
@@ -206,30 +206,30 @@ void func_80800100_chbiggafoot(Actor *actor)
             actor->unk54 = func_80102D78(actor, actor->actorData);
             *(f32 *) &actor->actorData[3] =
                 func_800F3780(func_80101F24(actor), D_80801124_chbiggafoot, 3) * 400.0f;
-            func_80102B2C(actor, func_800D8FF8() * 100.0f);
+            func_80102B2C(actor, time_getDelta() * 100.0f);
             func_8010B990(actor, 0x1005);
     }
     if (((BiggaState *) actor)->st >= 5 && ((BiggaState *) actor)->st < 10) {
-        *(f32 *) &actor->actorData[6] += func_800D8FF8() * 400.0f;
+        *(f32 *) &actor->actorData[6] += time_getDelta() * 400.0f;
         *(f32 *) &actor->actorData[5] =
-            func_800F10B4(func_80013970(*(f32 *) &actor->actorData[6]), -1.0f, 1.0f, -0.2f, 0.0f);
+            ml_map_f(func_80013970(*(f32 *) &actor->actorData[6]), -1.0f, 1.0f, -0.2f, 0.0f);
         *(f32 *) &actor->actorData[4] =
-            func_800F15F8(*(f32 *) &actor->actorData[4], 1.0f, func_800D8FF8());
+            func_800F15F8(*(f32 *) &actor->actorData[4], 1.0f, time_getDelta());
     }
     pos = actor->position;
-    func_800EE7F8(pos_copy, pos);
+    ml_vec3f_copy(pos_copy, pos);
     if (_sudeflect_entrypoint_0(pos, 140.0f, 160.0f, 10) & 2) {
         _sudeflect_entrypoint_4(9, pos);
     }
-    func_800EF1B8(pos_copy, *(f32 *) &actor->unk50, -250.0f);
-    func_800EFA4C(unk_1, 0.0f, *(s32 *) &actor->unk50, 0.0f);
+    ml_translateAngleDist(pos_copy, *(f32 *) &actor->unk50, -250.0f);
+    ml_vec3f_assign_value(unk_1, 0.0f, *(s32 *) &actor->unk50, 0.0f);
     _sudeflect_entrypoint_3(pos_copy, unk_1, D_8080113C_chbiggafoot, D_80801148_chbiggafoot, 2);
     func_80800A9C_chbiggafoot(actor);
 }
 
 void func_808004B0_chbiggafoot(s32 arg0)
 {
-    func_800DA524(FLAG2_6CD_UNK);
+    flag_setValueFalse(FLAG2_6CD_UNK);
 }
 
 void func_80800840_chbiggafoot();
@@ -251,8 +251,8 @@ s32 func_808004D4_chbiggafoot(Actor *actor, s32 param_1, s32 param_2)
             break;
         case 0x0B:
             if (param_2 == 0x50) {
-                func_800DA544(0x1CC);
-                func_800FFAB0(actor);
+                flag_setValueTrue(0x1CC);
+                actor_mark_delete(actor);
                 _capod_entrypoint_3(0);
                 return 4;
             }
@@ -272,7 +272,7 @@ s32 func_808004D4_chbiggafoot(Actor *actor, s32 param_1, s32 param_2)
             }
             return 3;
         case 0x3F:
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             actor->unk64_20 = 1;
             func_8010D930(1, ((BiggaBits *) actor)->unk70_0, actor->position,
                           D_80801170_chbiggafoot);
@@ -283,7 +283,7 @@ s32 func_808004D4_chbiggafoot(Actor *actor, s32 param_1, s32 param_2)
             break;
         case 0x1F:
             value = *(s32 *) &param_2;
-            morph_scale = func_800F0D50(
+            morph_scale = ml_clamp_f(
                 ((f32 *) actor->actorData)[4] + ((f32 *) actor->actorData)[5], 0, 1.0f);
             morph_vec[1] = morph_scale;
             morph_vec[0] = morph_scale;
@@ -295,18 +295,18 @@ s32 func_808004D4_chbiggafoot(Actor *actor, s32 param_1, s32 param_2)
             _gcdialogcamera_entrypoint_3(D_80801188_chbiggafoot, actor->scale);
             break;
         case 0x3D:
-            func_800F7F98(func_800F54E4(), 0);
-            func_800EE7F8(throw_pos, actor->position);
-            func_800EF1B8(throw_pos, actor->unk50 - 40.0f, 100.0f);
+            func_800F7F98(character_getActiveIndex(), 0);
+            ml_vec3f_copy(throw_pos, actor->position);
+            ml_translateAngleDist(throw_pos, actor->unk50 - 40.0f, 100.0f);
             throw_pos[1] += 60.0f;
             projectile = func_80108528(0x44E, (f32 *) actor->actorData,
                                     func_800F1DF4((f32 *) actor->actorData, throw_pos), &actor);
             projectile->unk3C = (Unk80132ED0 *) actor->unk0;
             actor->unk3C = (Unk80132ED0 *) projectile->unk0;
-            func_800EE7F8((f32 *) projectile->actorData, throw_pos);
-            func_800EE7F8((f32 *) &projectile->actorData[4], (f32 *) actor->actorData);
+            ml_vec3f_copy((f32 *) projectile->actorData, throw_pos);
+            ml_vec3f_copy((f32 *) &projectile->actorData[4], (f32 *) actor->actorData);
             projectile->unk58 = ((f32 *) projectile->actorData)[3] =
-                func_800EEAD4((f32 *) actor->actorData, throw_pos) / 1600.0f;
+                ml_vec3f_distance((f32 *) actor->actorData, throw_pos) / 1600.0f;
             _capod_entrypoint_2(actor->unk0, 0x23, 0);
             _capod_entrypoint_6(projectile->unk0, 0x5A, 0x30);
             break;
@@ -327,8 +327,8 @@ void func_80800840_chbiggafoot(Actor *actor, s32 param_1, s32 param_2)
     if (param_1 != 0x12B1) {
         if (param_1 == 0x12B2) {
             sp20 = (u8 *) actor + 0x18;
-            func_800EE7F8(sp20, (u8 *) actor + 4);
-            func_800EF1B8(sp20, *(f32 *) ((u8 *) actor + 0x50), 1e+03f);
+            ml_vec3f_copy(sp20, (u8 *) actor + 4);
+            ml_translateAngleDist(sp20, *(f32 *) ((u8 *) actor + 0x50), 1e+03f);
             func_80102424(actor, 9);
             _capod_entrypoint_6(*(s32 *) actor, 0x50, 0x2010);
             return;
@@ -351,7 +351,7 @@ s32 func_808008FC_chbiggafoot(Actor *actor)
     if (actor->unk58 > 0.0f) {
         return 0;
     }
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     if (!func_800F6478(player)) {
         return 0;
     }
@@ -362,8 +362,8 @@ s32 func_808008FC_chbiggafoot(Actor *actor)
 void func_80800980_chbiggafoot(Actor *actor)
 {
     f32 player_pos[3];
-    if (func_800F6438(func_800F54E4())) {
-        func_800F5A00(func_800F54E4(), player_pos);
+    if (func_800F6438(character_getActiveIndex())) {
+        character_getCoords(character_getActiveIndex(), player_pos);
         actor->unk54 = func_80102D78(actor, player_pos);
         func_80102BF8(actor, 0.15f, 5.0f, 120.0f);
     }
@@ -374,15 +374,15 @@ s32 func_808009EC_chbiggafoot(Actor *actor)
     s32 near_player;
 
     near_player = func_8010C9B0(actor->position, 0x320);
-    func_800DA3B8(0x6CD, near_player);
+    flag_setValue(0x6CD, near_player);
     if (!near_player) {
         ((f32 *) actor->actorData)[7] = 3.0f;
         return 0;
     }
-    if (!func_800F6478(func_800F54E4()))
+    if (!func_800F6478(character_getActiveIndex()))
         return 0;
-    if (func_800DA298(0x9FB) && func_800DA298(0x1C7)) {
-        return func_800D9078(&actor->actorData[7]);
+    if (flag_getValue(0x9FB) && flag_getValue(0x1C7)) {
+        return timer_reachedZero(&actor->actorData[7]);
     }
     return 0;
 }
@@ -426,7 +426,7 @@ void func_80800BA4_chbiggafoot(Actor *actor)
 
 void func_80800C04_chbiggafoot(Actor *actor)
 {
-    if (func_800D9078((f32 *) &actor->actorData[3])) {
+    if (timer_reachedZero((f32 *) &actor->actorData[3])) {
         actor->unk6C_0++;
         if (actor->unk6C_0 == 4) {
             _capod_entrypoint_20(actor->unk0, 0x7F, 0x10);
@@ -459,13 +459,13 @@ void func_80800D5C_chbiggafoot(Actor *actor)
     f32 t;
     f32 pos_copy[3];
 
-    timer_done = func_800D9078(&actor->unk58);
-    t = func_800F10B4(actor->unk58, 0.0f, *(f32 *) ((u8 *) actor + 0x24), 1.0f, 0.0f);
+    timer_done = timer_reachedZero(&actor->unk58);
+    t = ml_map_f(actor->unk58, 0.0f, *(f32 *) ((u8 *) actor + 0x24), 1.0f, 0.0f);
     func_800EFE50(actor->position, (f32 *) ((u8 *) actor + 0x28), (f32 *) actor->actorData,
                   t);
     func_80800E98_chbiggafoot(actor);
     if (actor->unk70_10 == 1 && timer_done) {
-        func_800EE7F8(pos_copy, actor->position);
+        ml_vec3f_copy(pos_copy, actor->position);
         _chexploder_entrypoint_3(actor, pos_copy, 0xB);
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80801238_chbiggafoot);
         func_80101FDC(actor, 2);

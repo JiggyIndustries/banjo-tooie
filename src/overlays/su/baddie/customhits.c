@@ -4,12 +4,12 @@
 
 extern void func_800EC358(Unk80132ED0 *, void *);
 extern int D_80800350_subaddiecustomhits[];
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern Actor *func_80106790(void);
 extern s32 func_800B1F8C(s32, f32 *, s32, f32, s32, s32, f32 *, f32, s32, s32);
 extern u8 *func_80104124(void);
 extern void func_80103DFC(Actor *, f32 *);
-extern s32 func_800EFFB4(f32 *, f32, void *);
+extern s32 position_isWithinRangeOf(f32 *, f32, void *);
 typedef struct {
     f32 position[3];
     f32 radius;
@@ -68,7 +68,7 @@ s32 subaddiecustomhits_entrypoint_2(Unk80132ED0 *obj, f32 *center, f32 radius, s
     }
     if (hit) {
         cache = func_80104124();
-        func_800EE7F8(cache, center);
+        ml_vec3f_copy(cache, center);
         *(f32 *) (cache + 0xC) = radius;
         *(u32 *) (cache + 0x10) = (u32) *(u16 *) ((u8 *) obj + 0x12) >> 1;
         *(s32 *) (cache + 0x14) = func_8001211C();
@@ -81,7 +81,7 @@ s32 subaddiecustomhits_entrypoint_3(Actor *actor, void *unk_0, f32 margin)
 {
     f32 center[3];
     func_80103DFC(actor, center);
-    return !func_800EFFB4(
+    return !position_isWithinRangeOf(
         center, (f32) (u32) *(u16 *) ((u8 *) actor + 0x6A) * actor->scale + margin, unk_0);
 }
 
@@ -93,7 +93,7 @@ s32 subaddiecustomhits_entrypoint_4(Actor *actor, f32 *out_center, f32 *out_radi
     cache = (CustomHitSnapshot *) func_80104124();
     if (cache->id == ((CustomHitMarker *) actor->unk0)->id &&
         func_8001211C() == cache->tick) {
-        func_800EE7F8(out_center, cache->position);
+        ml_vec3f_copy(out_center, cache->position);
         if (out_radius != NULL)
             *out_radius = cache->radius;
         return 1;
@@ -110,7 +110,7 @@ f32 subaddiecustomhits_entrypoint_5(Actor *actor, f32 *out_center)
     if (!((CustomHitFlags *) actor->unk0->unk0)->custom)
         return func_800EC75C(actor->unk0, out_center);
     func_80103328(actor);
-    func_800EE7F8(out_center, actor->position);
+    ml_vec3f_copy(out_center, actor->position);
     return (f32) (u32) *(u16 *) ((u8 *) actor + 0x6A) * actor->scale * 1.15f;
 }
 

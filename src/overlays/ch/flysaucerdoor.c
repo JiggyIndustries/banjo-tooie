@@ -37,10 +37,10 @@ s32 func_8080006C_chflysaucerdoor(Actor *actor, s32 msg, s32 arg)
                 _capod_entrypoint_13(actor->unk0, 0, 3, 0x830);
                 _subaddieDll_entrypoint_4(actor, 1);
             }
-            return func_80101180(0x30C, msg, arg);
+            return event_sendToActorsOfType(0x30C, msg, arg);
         case 11:
             _glcutDll_entrypoint_17();
-            if (func_800DA298(0x91)) {
+            if (flag_getValue(0x91)) {
                 _glcutDll_entrypoint_6(0xCA, 0x16);
                 return 3;
             }

@@ -14,13 +14,13 @@ typedef union {
 } MrsIceCubeMessage36;
 extern f32 func_80103FB8(Actor *);
 extern s32 func_800E3E8C(f32 *, f32);
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern Actor *_subaddielink_entrypoint_4(void *);
 extern void func_8010A764(Actor *, f32 *);
 extern void func_800DF744(s32, s32);
 extern void func_80101870(Actor *, f32 *);
 extern s32 _subaddiefind_entrypoint_0();
-extern void func_800EE7F8(s32, s32);
+extern void ml_vec3f_copy(s32, s32);
 extern s32 D_80800A3C_chmrsicecube;
 extern s32 D_80800A44_chmrsicecube[];
 extern int _subaddiedialog_entrypoint_8();
@@ -46,7 +46,7 @@ typedef struct {
     u32 pad_3 : 5;
 } IceCubeFlags31;
 extern s32 D_80800910_chmrsicecube[];
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 void func_808006C4_chmrsicecube();
 void func_80800818_chmrsicecube();
 Unk80132ED0 *func_80800508_chmrsicecube();
@@ -65,7 +65,7 @@ void func_80800018_chmrsicecube(u8 *actor)
 {
     s32 link_data;
     s32 variant;
-    link_data = func_80100094(actor, 0);
+    link_data = actor_getAdditionalMem(actor, 0);
     func_8010A800(actor, 0);
     _subaddielink_entrypoint_0(link_data);
     // Matching: empty block is needed for the match.
@@ -74,13 +74,13 @@ void func_80800018_chmrsicecube(u8 *actor)
     variant = ((u32) *(u16 *) ((char *) actor + 0x76) >> 7) - 0x32;
     *(s32 *) ((char *) actor + 0x28) = variant;
     if (variant == 0) {
-        func_8010A5B0(actor, func_800DA298(0x1C5));
+        actor_setCollision(actor, flag_getValue(0x1C5));
         if (_glcutDll_entrypoint_20() != 0) {
             func_80102424(actor, 7);
             return;
         }
-        if (func_800DA298(0x378) != 0) {
-            func_800FFAB0(actor);
+        if (flag_getValue(0x378) != 0) {
+            actor_mark_delete(actor);
         }
     }
 }
@@ -94,7 +94,7 @@ void func_808000BC_chmrsicecube(Actor *actor)
     s32 follow;
     f32 attach_pos[3];
     f32 bone_pos[3];
-    link_data = func_80100094(actor, 0);
+    link_data = actor_getAdditionalMem(actor, 0);
     follow = 0;
     switch (actor->unk70_10) {
         case 2:
@@ -131,7 +131,7 @@ void func_808000BC_chmrsicecube(Actor *actor)
     trapped = (Actor *) _subaddielink_entrypoint_4(link_data);
     if (trapped) {
         func_8080066C_chmrsicecube(actor, attach_pos);
-        func_800EE7F8(trapped->position, attach_pos);
+        ml_vec3f_copy(trapped->position, attach_pos);
         if (follow && _subaddieskeleton_entrypoint_0(actor, 3, bone_pos)) {
             trapped->position[1] += bone_pos[1] - actor->position[1];
         }
@@ -148,7 +148,7 @@ s32 func_80800260_chmrsicecube(Actor *actor, s32 msg, MrsIceCubeMessage36 data)
         case 0x2E:
             dialog_id = data.halves[0];
             if (_subaddiedialog_entrypoint_9(actor, dialog_id, &D_808008F0_chmrsicecube, 4) == 1)
-                func_8010A590(actor);
+                actor_enableCollision(actor);
             func_80102424(actor, 5);
             break;
         case 0x40:
@@ -164,12 +164,12 @@ s32 func_80800260_chmrsicecube(Actor *actor, s32 msg, MrsIceCubeMessage36 data)
             _gcdialogcamera_entrypoint_3(&D_80800A2C_chmrsicecube, *(s32 *) &actor->scale);
             break;
         case 0x95:
-            link_data = func_80100094(actor, 0);
+            link_data = actor_getAdditionalMem(actor, 0);
             found = func_80800508_chmrsicecube(actor);
             if (found)
                 _subaddielink_entrypoint_1(link_data, found);
             else if (actor->actorData[4] || !_glcutDll_entrypoint_20())
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             break;
         default:
             return 0;
@@ -182,7 +182,7 @@ void func_808003BC_chmrsicecube(Actor *actor, f32 *pos)
     Actor *trapped;
 
     if (func_800E3E8C(actor->position, func_80103FB8(actor))) {
-        trapped = _subaddielink_entrypoint_4(func_80100094(actor, 0));
+        trapped = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 0));
         if (trapped != NULL) {
             func_8010A764(trapped, pos);
         }
@@ -195,7 +195,7 @@ s32 func_8080043C_chmrsicecube(u8 *actor, s32 kind, s32 out_pos)
 {
     s32 found = _subaddiefind_entrypoint_0(actor + 4, kind, -1, 0);
     if (found) {
-        func_800EE7F8(out_pos, found + 4);
+        ml_vec3f_copy(out_pos, found + 4);
     }
     return found;
 }
@@ -213,7 +213,7 @@ s32 func_8080048C_chmrsicecube(s32 actor, s32 kind, s32 out_pos)
     found =
         _subaddiefind_entrypoint_12((u32) *(s32 *) ((char *) search + 0x10) >> 0x15, search);
     if (found != 0) {
-        func_800EE88C(out_pos, search);
+        ml_vec3s_to_vec3f(out_pos, search);
     }
     return found;
 }
@@ -228,7 +228,7 @@ Actor *actor;
     u8 *link_data;
 
     variant = actor->actorData[4];
-    link_data = func_80100094(actor, 0);
+    link_data = actor_getAdditionalMem(actor, 0);
     if (*(u16 *) ((u8 *) &D_80800910_chmrsicecube + variant * 4) == 0x1F4) {
         target = func_8080043C_chmrsicecube(
             actor, *(u16 *) ((u8 *) &D_80800910_chmrsicecube + variant * 4), target_pos);
@@ -236,9 +236,9 @@ Actor *actor;
         target = (Actor *) func_8080048C_chmrsicecube(
             (s32) actor, *(u16 *) ((u8 *) &D_80800910_chmrsicecube + variant * 4), (s32) target_pos);
     }
-    if (target && func_800EEB40(target_pos, actor->position) < 40000.0f) {
+    if (target && ml_vec3f_distance_sq(target_pos, actor->position) < 40000.0f) {
         *(u32 *) (link_data + 8) = ((IceCubeFlags31 *) target)->unk_74_a;
-        func_8010A570(target);
+        actor_disableCollision(target);
         func_8010A624(target);
         func_80102190(target, 1);
         func_80103110(target, 0);
@@ -264,25 +264,25 @@ void func_80800634_chmrsicecube(s32 actor)
 
 int func_8080066C_chmrsicecube(f32 cube[3], f32 out_pos[3])
 {
-    func_800EE7F8(out_pos, &cube[1]);
+    ml_vec3f_copy(out_pos, &cube[1]);
     out_pos[1] += cube[14] * 100.0f;
 }
 
 // Releases the trapped actor; variant 0 (Mildred) sets flag 0x378.
 void func_808006C4_chmrsicecube(actor) Actor *actor;
 {
-    u8 *link_data = (u8 *) func_80100094(actor, 0);
+    u8 *link_data = (u8 *) actor_getAdditionalMem(actor, 0);
     Actor *trapped = (Actor *) _subaddielink_entrypoint_4(link_data);
     s32 variant = actor->actorData[4];
 
     if (variant == 0) {
         _subaddiedialog_entrypoint_11(actor->unk0, 0x12D3, 0x44, 0, 0xA7);
         _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80800A54_chmrsicecube);
-        func_800DA544(0x378);
+        flag_setValueTrue(0x378);
     }
     if (trapped != NULL) {
         _subaddielink_entrypoint_0(link_data);
-        func_8010A590(trapped);
+        actor_enableCollision(trapped);
         func_8010A654(trapped, func_80102F74(trapped, 0x800));
         func_80102190(trapped, 0);
         func_80103110(trapped, func_80102F74(trapped, 0x80000800) == 0);
@@ -293,7 +293,7 @@ void func_808006C4_chmrsicecube(actor) Actor *actor;
             *(u16 *) ((u8 *) D_80800912_chmrsicecube + actor->actorData[4] * 4), trapped);
     }
     func_80800818_chmrsicecube(actor);
-    func_800FFAB0(actor);
+    actor_mark_delete(actor);
 }
 
 // Shatter effect: particles and sound.

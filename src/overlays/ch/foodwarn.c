@@ -37,7 +37,7 @@ void func_808000D4_chfoodwarn(Actor *actor)
     f32 player_pos[3];
     s32 in_range;
     s32 has_food;
-    has_food = func_800D1A04(0x4B) != 0 || func_800D1A04(0x4C) != 0;
+    has_food = inventory_getValue(0x4B) != 0 || inventory_getValue(0x4C) != 0;
     func_8010D254(player_pos);
     in_range = func_8010C500(actor);
     if (in_range && !actor->unk6C_0)

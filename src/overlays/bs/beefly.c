@@ -3,8 +3,8 @@
 #include "common.h"
 #include "overlays/ba/playerstate.h"
 
-extern void func_8009C128(PlayerState *, f32 *);
-extern f32 func_800DC178(f32, f32);
+extern void player_getCoords(PlayerState *, f32 *);
+extern f32 rand_fBounded(f32, f32);
 extern s32 func_800BBCB8(f32 *, s32, f32, s32, s32 *);
 extern s32 D_80800DC0_bsbeefly[];
 extern s32 D_80800DE8_bsbeefly[];
@@ -41,7 +41,7 @@ extern void _bafpctrl_entrypoint_18(Actor *, int);
 extern f32 bastick_getX(PlayerState *);
 extern void _ncbafly_entrypoint_4(void *, f32, f32, f32);
 extern void yaw_setVelocityBounded(PlayerState *, f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 _bafpctrl_entrypoint_3(PlayerState *);
 extern void _baboost_entrypoint_2(PlayerState *, f32);
 extern void _bsbee_entrypoint_1();
@@ -61,8 +61,8 @@ extern f32 D_80800E28_bsbeefly[];
 extern f32 D_80800E3C_bsbeefly[];
 extern f32 func_8009BFCC(PlayerState *);
 extern f32 func_8009BFD8(PlayerState *);
-extern f32 func_8009C150(PlayerState *);
-extern f32 func_800136E4(f32);
+extern f32 player_getCoordVertical(PlayerState *);
+extern f32 ml_normalizeAngle_f(f32);
 extern void _babuzz_entrypoint_3(PlayerState *);
 extern void _bafly_entrypoint_10(PlayerState *, f32, f32);
 extern void _babuzz_entrypoint_4(PlayerState *, f32);
@@ -73,10 +73,10 @@ extern void anctrl_setDuration(void *, f32);
 void func_80800000_bsbeefly(PlayerState *player)
 {
     f32 pos[3];
-    func_8009C128(player, pos);
-    pos[0] += func_800DC178(-30.0f, 30.0f);
-    pos[1] += 30.0f + func_800DC178(0.0f, 30.0f);
-    pos[2] += func_800DC178(-30.0f, 30.0f);
+    player_getCoords(player, pos);
+    pos[0] += rand_fBounded(-30.0f, 30.0f);
+    pos[1] += 30.0f + rand_fBounded(0.0f, 30.0f);
+    pos[2] += rand_fBounded(-30.0f, 30.0f);
     func_800BBCB8(pos, 0, 1.0f, 1, D_80800DC0_bsbeefly);
 }
 
@@ -86,7 +86,7 @@ void func_808000A4_bsbeefly(PlayerState *player)
     s32 particle;
 
     particle = func_800B5BE4(0x22);
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     pos[1] += 45.0f;
     func_800BABB8(particle, pos, NULL, 1.0f, D_80800DE8_bsbeefly);
 }
@@ -201,8 +201,8 @@ void func_80800480_bsbeefly(PlayerState *player)
         yaw_rate = 3.0f;
         max_roll = 65.0f;
     }
-    baroll_setIdeal(player, func_800F10B4(stick_x, -1.0f, 1.0f, -max_roll, max_roll));
-    yaw_delta = func_800F10B4(stick_x, -1.0f, 1.0f, yaw_rate, -yaw_rate);
+    baroll_setIdeal(player, ml_map_f(stick_x, -1.0f, 1.0f, -max_roll, max_roll));
+    yaw_delta = ml_map_f(stick_x, -1.0f, 1.0f, yaw_rate, -yaw_rate);
     yaw_delta *= _bafpctrl_entrypoint_3(player);
     yaw_setIdeal(player, yaw_getIdeal(player) + yaw_delta);
 }
@@ -269,7 +269,7 @@ void func_80800708_bsbeefly(PlayerState *player)
     _bafly_entrypoint_11(player);
     func_8009BFCC(player);
     if (bakey_pressed(player, 8)) {
-        if (func_8009C150(player) < 27500.0f) {
+        if (player_getCoordVertical(player) < 27500.0f) {
             _baboost_entrypoint_2(player, 1.0f);
         }
     }
@@ -285,10 +285,10 @@ void func_80800708_bsbeefly(PlayerState *player)
     speed_adjust = 0.0f;
     if (baphysics_get_vertical_velocity(player) < 0.0f) {
         if (unk_0 < 300.0f) {
-            speed_adjust = func_800F10B4(unk_0, 0.0f, 80.0f, 0, 0.23f);
+            speed_adjust = ml_map_f(unk_0, 0.0f, 80.0f, 0, 0.23f);
         }
         if (80.0f < unk_0) {
-            speed_adjust = func_800F10B4(unk_0, 300.0f, 360.0f, -0.2f, 0);
+            speed_adjust = ml_map_f(unk_0, 300.0f, 360.0f, -0.2f, 0);
         }
     }
     anim_speed += speed_adjust;
@@ -304,7 +304,7 @@ void func_80800708_bsbeefly(PlayerState *player)
             }
             break;
         case 1:
-            unk_1 = func_800136E4(func_8009BFD8(player) - 30.0f);
+            unk_1 = ml_normalizeAngle_f(func_8009BFD8(player) - 30.0f);
             if (80.0f < unk_1 && unk_1 < 300.0f) {
                 unk_1 = 300.0f;
             }

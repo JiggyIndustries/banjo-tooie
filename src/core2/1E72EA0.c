@@ -6,7 +6,7 @@
 f32 func_80090010(void);
 void func_800EFCD8(f32 *, f32, f32);
 extern f32 yaw_get(s32);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern void func_80094430(s32, f32);
 extern int func_800A391C(s32, f32);
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
@@ -31,7 +31,7 @@ typedef struct {
     u8 pad_00[0xC0];
     Sub *payload;
 } Akteur;
-void func_800EFD24(f32 *);
+void ml_vec3f_clear(f32 *);
 void func_8009ACF4(s32 param_0, f32 param_1);
 int func_8009AD04(s32 param_0, f32 param_1);
 void func_8009AD14();
@@ -61,7 +61,7 @@ void func_800995B8(PlayerState *player, s32 mode)
             return;
 
         case 2:
-            func_8008FE68(&buf[3]);
+            activePlayer_getCoords(&buf[3]);
             yaw = func_80090010();
             func_800EFCD8(&buf[0], yaw, 100.0f);
             buf[1] = 0.0f;
@@ -81,14 +81,14 @@ int func_800996E0(s32 player)
 {
     s32 health;
     s32 delta;
-    health = func_800A1718();
+    health = player_getCurrentHealth();
     if (health < 2) {
-        func_800A17A8(player, -health);
+        player_affectCurrentHealth(player, -health);
         return 0;
     }
     {
         delta = 1 - health;
-        func_800A17A8(player, delta);
+        player_affectCurrentHealth(player, delta);
         return 1;
     }
 }
@@ -101,9 +101,9 @@ int func_80099730(s32 player, s32 param_1)
     if (param_1 != 0) {
         func_800996E0(player | 0);
     } else {
-        func_800A17A8(player | 0, -1);
+        player_affectCurrentHealth(player | 0, -1);
     }
-    if (func_800A1718(player | 0)) {
+    if (player_getCurrentHealth(player | 0)) {
         _badata_entrypoint_26(player | 0);
     } else {
         _badata_entrypoint_20(player | 0);
@@ -115,13 +115,13 @@ void func_800997BC(s32 player)
     f32 offset[3];
     f32 pos[3];
 
-    func_8009C128(player, pos);
-    func_800EEB9C(offset, yaw_get(player), 100.0f);
+    player_getCoords(player, pos);
+    ml_vec3f_getVecFromYaw(offset, yaw_get(player), 100.0f);
     pos[0] += offset[0];
     pos[1] += offset[1];
     pos[2] += offset[2];
     func_800A34AC(player, pos);
-    func_800A17A8(player, -1);
+    player_affectCurrentHealth(player, -1);
 }
 
 int func_80099840(s32 player, s32 param_1)
@@ -133,7 +133,7 @@ int func_80099840(s32 player, s32 param_1)
     goto dummy_label_22716;
 dummy_label_22716:;
     zero = 0;
-    health = func_800A1718();
+    health = player_getCurrentHealth();
     cond = param_1 == zero;
     if (cond != zero) {
         cond = health != zero;
@@ -179,7 +179,7 @@ void func_8009989C(void *player, s32 code)
             offset = 0x14;
             *(s32 *) ((payload + entry_offset) + 0x3C) = *(s32 *) (payload + offset);
             payload = *(u8 **) ((u8 *) player + 0xC0);
-            func_800EE7F8((payload + entry_offset) + 0x30, payload + 0x8);
+            ml_vec3f_copy((payload + entry_offset) + 0x30, payload + 0x8);
             return;
         }
         offset += 0x28;
@@ -259,7 +259,7 @@ void func_80099A7C(PlayerState *player, f32 *out)
     if (1) {
         tmp = out;
     }
-    func_800EE7F8(tmp,
+    ml_vec3f_copy(tmp,
                   tmp = (char *) *(struct ba_unknown_C0_s **) ((char *) player + 0xC0) + 8);
 }
 
@@ -369,8 +369,8 @@ switch (func_8009E6EC(player)) {
             case 106:
                 damage_a = func_80099A58(player);
                 if (damage_a)
-                    func_800A17A8(player, -damage_a);
-                if (func_800A1718(player) == 0) {
+                    player_affectCurrentHealth(player, -damage_a);
+                if (player_getCurrentHealth(player) == 0) {
                     state = func_80099840(player, 1);
                 } else
                     state = _badrone_entrypoint_17(player);
@@ -380,8 +380,8 @@ switch (func_8009E6EC(player)) {
     case 82:
         damage_b = func_80099A58(player);
         if (damage_b)
-            func_800A17A8(player, -damage_b);
-        if (func_800A1718(player) == 0) {
+            player_affectCurrentHealth(player, -damage_b);
+        if (player_getCurrentHealth(player) == 0) {
             state = func_80099840(player, 1);
         } else
             state = _badrone_entrypoint_20(player, *(u8 **) ((s8 *) player + 192) + 8, 2);
@@ -395,9 +395,9 @@ switch (func_8009E6EC(player)) {
         _bafpctrl_entrypoint_13(player, 0);
         if (func_800A3404(player))
             func_8009337C(player, 1);
-        if (func_8008DAA8(player) && func_800A3274(player) != 17 && func_8008DD70(player) == 0 &&
+        if (func_8008DAA8(player) && player_getTransformation(player) != 17 && func_8008DD70(player) == 0 &&
             func_800A9420(*(s32 *) ((s8 *) player + 388)) == 0) {
-            unk_0 = _plsu_entrypoint_1(17);
+            unk_0 = _character_findCharOfTransform(17);
             if (unk_0 != -1)
                 func_800F7B9C(unk_0, 148);
         }
@@ -424,7 +424,7 @@ switch (func_8009E6EC(player)) {
         result = 2;
         goto block_180;
     case 146:
-        func_800A17A8(player, -1);
+        player_affectCurrentHealth(player, -1);
         state = _badrone_entrypoint_20(player, *(u8 **) ((s8 *) player + 192) + 8, 1);
         result = 2;
         goto block_180;
@@ -461,7 +461,7 @@ switch (func_8009E6EC(player)) {
         result = 2;
         goto block_180;
     case 69:
-        if (func_800F64A4(*(s32 *) ((s8 *) player + 388), 513)) {
+        if (character_includedInTransformMask(*(s32 *) ((s8 *) player + 388), 513)) {
             state = 288;
         } else
             state = func_80099840(player, 1);
@@ -480,14 +480,14 @@ switch (func_8009E6EC(player)) {
         result = 2;
         goto block_180;
     case 19:
-        func_800A17A8(player, -0x3E7);
+        player_affectCurrentHealth(player, -0x3E7);
     case 11:
         func_800997BC(player);
         state = func_80099840(player, 0);
         result = 2;
         goto block_180;
     case 38:
-        func_800A17A8(player, -0x3E7);
+        player_affectCurrentHealth(player, -0x3E7);
         _basudie_entrypoint_1(player);
         _basudie_entrypoint_0(player);
         result = 2;
@@ -563,7 +563,7 @@ switch (func_8009E6EC(player)) {
         if (func_8009BD44(player) != 3 && func_8008DD90(player) == 0) {
             func_800995B8(player, 0);
             if (func_8010114C(marker, 28, *(s32 *) ((s8 *) player + 388)) != 1)
-                func_800A17A8(player, -1);
+                player_affectCurrentHealth(player, -1);
             state = func_80099840(player, 0);
             result = 2;
         }
@@ -572,7 +572,7 @@ switch (func_8009E6EC(player)) {
         if (func_8009BD44(player) != 3 && func_8008DD90(player) == 0 && func_8008E974(player)) {
             case 49:
                 func_800995B8(player, 2);
-                func_800A17A8(player, -1);
+                player_affectCurrentHealth(player, -1);
                 state = func_80099840(player, 0);
                 result = 2;
         }
@@ -583,7 +583,7 @@ switch (func_8009E6EC(player)) {
                 func_800995B8(player, 0);
                 if (func_8010114C(*(s32 *) (*(u8 **) ((s8 *) player + 192) + 20), 28,
                                   *(s32 *) ((s8 *) player + 388)) != 1)
-                    func_800A17A8(player, -1);
+                    player_affectCurrentHealth(player, -1);
                 state = func_80099840(player, 0);
                 result = 2;
         }
@@ -591,12 +591,12 @@ switch (func_8009E6EC(player)) {
     case 78:
         if (func_8009BD44(player) != 3) {
             func_800995B8(player, 1);
-            func_800A17A8(player, -func_80099A58(player));
+            player_affectCurrentHealth(player, -func_80099A58(player));
             if (*(s32 *) ((s8 *) player + 344)) {
-                if (func_800A1718(player) == 0)
-                    func_80101180(708, 112,
+                if (player_getCurrentHealth(player) == 0)
+                    event_sendToActorsOfType(708, 112,
                                   *(s32 *) ((s8 *) player + 388) * 16 | func_80099A70(player));
-                if (func_800A3274(player) == 6) {
+                if (player_getTransformation(player) == 6) {
                     state = _badata_entrypoint_26(player);
                 } else
                     state = func_80099840(player, 0);
@@ -608,14 +608,14 @@ switch (func_8009E6EC(player)) {
     case 32:
         if (func_8009BD44(player) != 3) {
             func_800995B8(player, 1);
-            func_800A17A8(player, -1);
+            player_affectCurrentHealth(player, -1);
             state = func_80099840(player, 0);
             result = 2;
         }
         goto block_180;
     case 46:
         func_800995B8(player, 3);
-        func_800A17A8(player, -1);
+        player_affectCurrentHealth(player, -1);
         state = func_80099840(player, 0);
         result = 2;
         goto block_180;
@@ -639,7 +639,7 @@ switch (func_8009E6EC(player)) {
         func_800F911C(1);
         _baduo_entrypoint_7(player, 1);
         func_800A0CF4(player, 1);
-        func_800A3410(player, 1);
+        player_setTransformation(player, 1);
         func_800A3904(player, 1);
         goto block_180;
     case 53:
@@ -654,7 +654,7 @@ switch (func_8009E6EC(player)) {
         result = 2;
         goto block_180;
     case 58:
-        if (func_8008E23C(player)) {
+        if (player_isSplitUp(player)) {
             _baduo_entrypoint_11(player, 1);
             result = 2;
         } else {
@@ -665,7 +665,7 @@ switch (func_8009E6EC(player)) {
         }
         goto block_180;
     case 59:
-        if (func_8008E23C(player)) {
+        if (player_isSplitUp(player)) {
             _baduo_entrypoint_11(player, 1);
             _baduo_entrypoint_8(player, *(u8 **) ((s8 *) player + 192) + 8);
             result = 2;
@@ -700,7 +700,7 @@ switch (func_8009E6EC(player)) {
         result = 2;
         goto block_180;
     case 12:
-        unk_1 = func_8008FD48();
+        unk_1 = activePlayer_getTransformation();
         unk_6 = !(unk_1 == 1);
         if (unk_6)
             unk_6 = !(unk_1 == 10);
@@ -795,7 +795,7 @@ switch (func_8009E6EC(player)) {
         result = 2;
         goto block_180;
     case 48:
-        func_800A17A8(player, -0x3E7);
+        player_affectCurrentHealth(player, -0x3E7);
         baflag_set(player, 6);
         state = func_8009F354(player);
         result = 2;
@@ -852,7 +852,7 @@ switch (func_8009E6EC(player)) {
             result = 2;
         } else {
             payload_c = *(u8 **) ((s8 *) player + 192);
-            func_800D175C(*(s32 *) (payload_c + 24), *(s32 *) (payload_c + 28));
+            inventory_addValue(*(s32 *) (payload_c + 24), *(s32 *) (payload_c + 28));
             result = 2;
         }
         goto block_180;
@@ -871,7 +871,7 @@ void func_8009AB78(PlayerState *player)
     s32 next_state;
     s32 code;
 
-    cur_state = func_800A3274();
+    cur_state = player_getTransformation();
     result = 1;
     next_state = 0;
     code = func_8009E6EC((s32) player);
@@ -903,7 +903,7 @@ void func_8009AC6C(Akteur *player)
     int i;
     player->payload->unk_18 = 0;
     player->payload->marker = 0;
-    func_800EFD24(player->payload->pos);
+    ml_vec3f_clear(player->payload->pos);
 
 for (i = 0; i < 5; i++) {
     player->payload->queue[i].code = 0;
@@ -946,5 +946,5 @@ func_8009AD38(s32 player, s32 value)
 
 void func_8009AD44(player) Actor *player;
 {
-    func_800EE7F8(*(s32 *) ((char *) player + 0xc0) + 8);
+    ml_vec3f_copy(*(s32 *) ((char *) player + 0xc0) + 8);
 }

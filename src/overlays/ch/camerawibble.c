@@ -16,7 +16,7 @@ typedef struct {
 } WibbleState;
 extern f32 func_80013970(f32);
 extern void func_800C4B90(s32, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 
 int *chcamerawibble_entrypoint_0()
 {
@@ -42,7 +42,7 @@ Actor *actor;
 
     offset = func_80013970(actor->unk58) * actor->unk54;
     func_800C4B90(0, offset, -offset);
-    actor->unk58 += func_800D8FF8() * *(f32 *) &actor->actorData[3]; // phase speed
+    actor->unk58 += time_getDelta() * *(f32 *) &actor->actorData[3]; // phase speed
 }
 
 // TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file,

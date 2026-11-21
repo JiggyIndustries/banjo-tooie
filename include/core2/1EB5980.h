@@ -3,11 +3,11 @@
 
 #include "common.h"
 
-f32 func_800DC0C0(void);
-u8 func_800DC128(s32, s32);
+f32 rand_f(void);
+u8 rand_iBounded(s32, s32);
 //Randomize Float
-f32 func_800DC178(f32, f32);
-int func_800DC298(f32);
-void func_800DC310();
+f32 rand_fBounded(f32, f32);
+int rand_percentChance(f32);
+void rand_setInitSeed();
 
 #endif // __CORE2_1EB5980_H__

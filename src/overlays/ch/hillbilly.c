@@ -11,7 +11,7 @@ typedef struct {
 } HillSub;
 extern void func_800DF744(s32, s32, HillSub **);
 extern void _sucoaster_entrypoint_20(HillSub **, s32);
-extern void func_800EE7F8(void *, void *);
+extern void ml_vec3f_copy(void *, void *);
 extern s32 D_80800CB4_chhillbilly[];
 typedef struct {
     u8 pad_0[0x64];
@@ -48,7 +48,7 @@ extern u8 D_80800B54_chhillbilly[];
 extern s32 _sucoaster_entrypoint_21(Actor *, s32, s32);
 extern void func_80101074();
 extern s32 _sucoaster_entrypoint_3(u8 *);
-extern void func_800EE88C(f32 *, f32 *);
+extern void ml_vec3s_to_vec3f(f32 *, f32 *);
 extern void func_800BBCB8(void *, s32, s32, s32, void *);
 extern s32 D_80800CF0_chhillbilly[];
 extern void func_80103140();
@@ -94,8 +94,8 @@ s32 func_8080000C_chhillbilly(s32 actor)
 
     if (_sucoaster_entrypoint_0(actor, 0xC)) {
         data = _sucoaster_entrypoint_3(actor);
-        func_800EE940(data + 6, actor + 4);
-        func_800EE940(data, actor + 4);
+        ml_vec3f_to_vec3s(data + 6, actor + 4);
+        ml_vec3f_to_vec3s(data, actor + 4);
     }
 }
 
@@ -113,7 +113,7 @@ void func_80800064_chhillbilly(Actor *actor)
     if (((HillbillyFlags62 *) actor)->disabled)
         return;
     _subaddieskeleton_entrypoint_3(actor->unk0, 4, bone_pos);
-    func_800EE940(_sucoaster_entrypoint_3(actor), bone_pos);
+    ml_vec3f_to_vec3s(_sucoaster_entrypoint_3(actor), bone_pos);
     switch (actor->unk70_10) {
         case 2:
         case 3:
@@ -151,7 +151,7 @@ void func_80800064_chhillbilly(Actor *actor)
                     break;
                 }
                 if (_subaddierouteDll_entrypoint_4(actor)) {
-                    func_800EE88C(target, (f32 *) ((u8 *) _sucoaster_entrypoint_3(actor) + 6));
+                    ml_vec3s_to_vec3f(target, (f32 *) ((u8 *) _sucoaster_entrypoint_3(actor) + 6));
                     actor->unk54 = func_80102D78(actor, target);
                 }
             }
@@ -175,7 +175,7 @@ s32 func_808002F0_chhillbilly(actor)
 u8 *actor;
 {
     f32 target[3];
-    func_800EE88C(target, _sucoaster_entrypoint_3(actor) + 6);
+    ml_vec3s_to_vec3f(target, _sucoaster_entrypoint_3(actor) + 6);
     return func_800EFC7C(actor + 4, target) < 10000.0f;
 }
 
@@ -184,12 +184,12 @@ void func_80800348_chhillbilly(void *actor)
     f32 pos[3];
 
 if (((unsigned int) *(u16 *) ((char *) actor + 0x72) >> 10) == 0x16) {
-    func_800EE7F8(pos, (void *) ((char *) actor + 0x4));
+    ml_vec3f_copy(pos, (void *) ((char *) actor + 0x4));
 }
 
 else
 {
-    func_800EE88C(pos, _sucoaster_entrypoint_3(actor));
+    ml_vec3s_to_vec3f(pos, _sucoaster_entrypoint_3(actor));
 }
 func_800BBCB8(pos, 0, *((s32 *) (((char *) actor) + 0x38)), 1, &D_80800CB4_chhillbilly);
 
@@ -379,7 +379,7 @@ switch (state) {
         // Matching: the extra copy of actor is needed for the match.
         actor_copy = actor;
         func_808009D8_chhillbilly(actor, 0x789, 0);
-        func_8010A570(actor);
+        actor_disableCollision(actor);
         _sucoaster_entrypoint_10(actor_copy, 0xC);
         // Matching: the is_null temporary and its empty test are needed for the match.
         is_null = !actor;
@@ -406,8 +406,8 @@ void func_80800944_chhillbilly(Actor *actor)
     f32 pos[3];
 
 if (actor->unk7C_12 && !func_8001210C(1)) {
-    func_800EE88C(pos, _sucoaster_entrypoint_3(actor));
-    func_800EE7F8(unk_0, pos);
+    ml_vec3s_to_vec3f(pos, _sucoaster_entrypoint_3(actor));
+    ml_vec3f_copy(unk_0, pos);
     unk_0[1] -= 20.0f;
     func_800BBCB8(pos, unk_0, 0x3F800000, 3, D_80800CF0_chhillbilly);
 }

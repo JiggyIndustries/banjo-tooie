@@ -42,7 +42,7 @@ extern s32 func_800A9CAC(void);
 extern s32 _glrecord_entrypoint_0(ContPad1608C *, s32 *);
 extern void func_800D8FA0(s32);
 extern void func_800A9CDC(void);
-extern void func_800DC0C0(void);
+extern void rand_f(void);
 extern f32 func_80013B70(f32 param_0, f32 param_1, f32 param_2);
 extern s32 D_800799F8[][14];
 extern s32 D_80079A04[][14];
@@ -218,7 +218,7 @@ void func_8001608C(void)
             func_800D8FA0(unk_0);
         }
     }
-    func_800DC0C0();
+    rand_f();
     for (i = 0; 3 >= i; ++i) {
         D_80079D6C[i] = (D_80079B40[i].errnum & 8) ? 0 : 1;
 
@@ -343,7 +343,7 @@ void func_80016734(void)
     osStartThread(&D_80079BA8);
 }
 
-u8 func_800167F4(void)
+u8 controller_getError(void)
 {
     return D_80079B90[0].errno;
 }

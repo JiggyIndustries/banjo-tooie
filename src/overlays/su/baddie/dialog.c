@@ -31,7 +31,7 @@ s32 subaddiedialog_entrypoint_1(f32 *pos, u32 range, s32 flags)
     if (func_80800000_subaddiedialog(pos, range, flags) == 0) {
         return 0;
     }
-    if (func_800F4B8C(func_800F54E4(), -1, flags) == 0) {
+    if (func_800F4B8C(character_getActiveIndex(), -1, flags) == 0) {
         return 0;
     }
     return 1;
@@ -43,7 +43,7 @@ s32 subaddiedialog_entrypoint_2(f32 *pos, s32 range, s32 angle, s32 flags)
     if (func_80800000_subaddiedialog(pos, range, flags) == 0) {
         return 0;
     }
-    if (func_800F4B8C(func_800F54E4(), -1U, flags) == 0) {
+    if (func_800F4B8C(character_getActiveIndex(), -1U, flags) == 0) {
         return 0;
     }
     if (func_8080110C_subaddiedialog(pos, range, angle) == 0) {
@@ -58,7 +58,7 @@ s32 subaddiedialog_entrypoint_3(f32 *pos, s32 yaw, s32 range, s32 angle, s32 fla
     if (func_80800000_subaddiedialog(pos, range, flags) == 0) {
         return 0;
     }
-    if (func_800F4B8C(func_800F54E4(), -1U, flags) == 0) {
+    if (func_800F4B8C(character_getActiveIndex(), -1U, flags) == 0) {
         return 0;
     }
     if ((func_8080110C_subaddiedialog(pos, range, angle) == 0) ||
@@ -78,7 +78,7 @@ s32 subaddiedialog_entrypoint_4(f32 *pos, s32 range, s32 flags)
     if (func_80016B30(0, 1) != 1) {
         return 0;
     }
-    return func_800F4BB8(func_800F54E4(), -1, flags);
+    return func_800F4BB8(character_getActiveIndex(), -1, flags);
 }
 
 // Range, player-facing check and B button pressed.
@@ -94,7 +94,7 @@ s32 subaddiedialog_entrypoint_5(f32 *pos, s32 range, s32 angle, s32 flags)
     if (func_80016B30(0U, 1U) != 1) {
         return 0;
     }
-    return func_800F4BB8(func_800F54E4(), -1U, flags);
+    return func_800F4BB8(character_getActiveIndex(), -1U, flags);
 }
 
 // Range, both facing checks and B button pressed.
@@ -111,7 +111,7 @@ s32 subaddiedialog_entrypoint_6(f32 *pos, s32 yaw, s32 range, s32 angle, s32 fla
     if (func_80016B30(0U, 1U) != 1) {
         return 0;
     }
-    return func_800F4BB8(func_800F54E4(), -1U, flags);
+    return func_800F4BB8(character_getActiveIndex(), -1U, flags);
 }
 
 // Data-driven approach dialog: checks once-only flag, range, facing and player state; returns the dialog id or 0.
@@ -124,9 +124,9 @@ u32 subaddiedialog_entrypoint_7(Actor *actor, f32 *pos, subaddiedialog_UnkStruct
 
     opts = (s32) entry->unk16;
     if (((entry->unk8 != -1) && (entry->unkC != 0)) &&
-        (func_800F64A4(func_800F54E4(), entry->unk8) == 0)) {
+        (character_includedInTransformMask(character_getActiveIndex(), entry->unk8) == 0)) {
         flags = entry->unkE;
-        if ((flags != 0) && (func_800DA298(entry->unkE) == 0)) {
+        if ((flags != 0) && (flag_getValue(entry->unkE) == 0)) {
             flags = entry->unk12;
             if (opts & 0x20) {
                 flags |= 1;
@@ -143,7 +143,7 @@ u32 subaddiedialog_entrypoint_7(Actor *actor, f32 *pos, subaddiedialog_UnkStruct
                                               (s32) entry->unk17) == 0)) {
                 return 0U;
             }
-            if (!(opts & 1) && (func_800F4B8C(func_800F54E4(), -1U, (s32) entry->unk12) == 0)) {
+            if (!(opts & 1) && (func_800F4B8C(character_getActiveIndex(), -1U, (s32) entry->unk12) == 0)) {
                 return 0U;
             }
             flags = entry->unk14;
@@ -152,7 +152,7 @@ u32 subaddiedialog_entrypoint_7(Actor *actor, f32 *pos, subaddiedialog_UnkStruct
             }
             if (subaddiedialog_entrypoint_11(actor->unk0, (u32) entry->unkC, (u32) flags, pos,
                                              (s16) (s32) entry->unk10) != 0) {
-                func_800DA544(entry->unkE);
+                flag_setValueTrue(entry->unkE);
 
                 flags = entry->unk18;
                 if (flags != 0) {
@@ -187,7 +187,7 @@ u32 subaddiedialog_entrypoint_7(Actor *actor, f32 *pos, subaddiedialog_UnkStruct
     }
     if (func_80801394_subaddiedialog(actor, opts, entry->unk0) != 0) {
         flags = entry->unk12;
-        if (func_800F64A4(func_800F54E4(), entry->unk8) == 0) {
+        if (character_includedInTransformMask(character_getActiveIndex(), entry->unk8) == 0) {
             return 0U;
         }
         if (opts & 0x20) {
@@ -204,7 +204,7 @@ u32 subaddiedialog_entrypoint_7(Actor *actor, f32 *pos, subaddiedialog_UnkStruct
             (func_8080118C_subaddiedialog(pos, actor->rotation[1], entry->unk2, entry->unk17) == 0)) {
             return 0U;
         }
-        if (!(opts & 1) && (func_800F4B8C(func_800F54E4(), -1U, (s32) entry->unk12) == 0)) {
+        if (!(opts & 1) && (func_800F4B8C(character_getActiveIndex(), -1U, (s32) entry->unk12) == 0)) {
             return 0U;
         }
         flags = entry->unk14;
@@ -223,7 +223,7 @@ u32 subaddiedialog_entrypoint_7(Actor *actor, f32 *pos, subaddiedialog_UnkStruct
         return func_8080141C_subaddiedialog();
     }
     if (func_80801208_subaddiedialog(pos, entry->unk2, entry->unk12, opts) != 0) {
-        if (func_800F64A4(func_800F54E4(), entry->unk8) == 0) {
+        if (character_includedInTransformMask(character_getActiveIndex(), entry->unk8) == 0) {
             return func_8080141C_subaddiedialog();
         }
         if ((opts & 2) &&
@@ -270,19 +270,19 @@ s32 subaddiedialog_entrypoint_8(Actor *actor, f32 *pos, subaddiedialog_UnkStruct
     dialog_2 = 0;
     dialog_3 = 0;
     opts = entry->unkC;
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     i = 0;
     if (count > 0) {
         do {
-            if (((dialog_1 == 0) && (func_800F64A4(player, texts[i].TransformationType) != 0)) &&
+            if (((dialog_1 == 0) && (character_includedInTransformMask(player, texts[i].TransformationType) != 0)) &&
                 (texts[i].unk6 == 1)) {
                 dialog_1 = texts[i].unk4;
             }
-            if (((dialog_2 == 0) && (func_800F64A4(player, texts[i].TransformationType) != 0)) &&
+            if (((dialog_2 == 0) && (character_includedInTransformMask(player, texts[i].TransformationType) != 0)) &&
                 (texts[i].unk6 == 2)) {
                 dialog_2 = texts[i].unk4;
             }
-            if (((dialog_3 == 0) && (func_800F64A4(player, texts[i].TransformationType) != 0)) &&
+            if (((dialog_3 == 0) && (character_includedInTransformMask(player, texts[i].TransformationType) != 0)) &&
                 (texts[i].unk6 == 3)) {
                 dialog_3 = texts[i].unk4;
             }
@@ -354,7 +354,7 @@ s32 subaddiedialog_entrypoint_8(Actor *actor, f32 *pos, subaddiedialog_UnkStruct
     result = 0;
     if (dialog_3 != 0) {
         // Matching: `^ 0` is needed for the match.
-        if ((entry->unk2 != 0) && (func_800DA298(entry->unk2 ^ 0) == 0)) {
+        if ((entry->unk2 != 0) && (flag_getValue(entry->unk2 ^ 0) == 0)) {
             value = entry->unk8;
             if (opts & 0x20) {
                 value |= 1;
@@ -378,7 +378,7 @@ s32 subaddiedialog_entrypoint_8(Actor *actor, f32 *pos, subaddiedialog_UnkStruct
             }
             dialog_3 = func_808010C8_subaddiedialog(actor, dialog_3, 3);
             if (subaddiedialog_entrypoint_11(actor->unk0, dialog_3, flags, pos, entry->unk6) != 0) {
-                func_800DA544(entry->unk2);
+                flag_setValueTrue(entry->unk2);
                 flags = entry->unkE;
                 if (entry->unkE) {
                     func_80102424(actor, flags);
@@ -416,11 +416,11 @@ u8 subaddiedialog_entrypoint_9(Actor *actor, s32 dialog_id, subaddiedialog_UnkSt
 {
     s32 i;
     u32 player;
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     i = 0;
     if (count > 0) {
         do {
-            if ((func_800F64A4(player, texts[i].TransformationType) != 0) &&
+            if ((character_includedInTransformMask(player, texts[i].TransformationType) != 0) &&
                 (func_808010C8_subaddiedialog(actor, texts[i].unk4, texts[i].unk6) ==
                  dialog_id)) {
                 return texts[i].unk6;
@@ -449,7 +449,7 @@ s32 subaddiedialog_entrypoint_10(s32 value)
 s32 func_808010C8_subaddiedialog(Actor *actor, s32 dialog_id, s32 variant)
 {
     if (dialog_id < 0) {
-        dialog_id = func_8010108C(actor, 0xB8, (variant << 0x10) | (-dialog_id & 0xFFFF), dialog_id);
+        dialog_id = event_sendToActor(actor, 0xB8, (variant << 0x10) | (-dialog_id & 0xFFFF), dialog_id);
     }
     return dialog_id;
 }
@@ -462,7 +462,7 @@ s32 func_8080110C_subaddiedialog(f32 *pos, s32 range, s32 angle)
     f32 angle_to_actor;
     func_8010D254(player_pos);
     angle_to_actor = func_800F1DF4(player_pos, pos);
-    return mlAbsF(func_800F1DCC(func_800F5F24(func_800F54E4()), angle_to_actor)) < (f32) angle;
+    return mlAbsF(func_800F1DCC(func_800F5F24(character_getActiveIndex()), angle_to_actor)) < (f32) angle;
 }
 
 // Actor faces the player within the angle window.
@@ -490,7 +490,7 @@ s32 func_80801208_subaddiedialog(f32 *pos, s32 range, s32 flags, s32 opts)
     if (func_80016B30(0U, 1U) != 1) {
         return 0;
     }
-    return func_800F4BB8(func_800F54E4(), -1U, flags);
+    return func_800F4BB8(character_getActiveIndex(), -1U, flags);
 }
 
 // Starts a dialog with the given camera target.
@@ -550,7 +550,7 @@ s32 func_80801394_subaddiedialog(Actor *actor, s32 opts, s32 flag)
     // Matching: the redundant `!= 0` is needed for the match.
     result = (flag != 0) != 0;
     if (result) {
-        result = func_800DA298(flag) == 0;
+        result = flag_getValue(flag) == 0;
         return result;
     }
 }
@@ -562,12 +562,12 @@ void func_808013E4_subaddiedialog(Actor *actor, s32 opts, u32 flag)
         actor->unk74_30 = 1;
         return;
     }
-    func_800DA544(flag);
+    flag_setValueTrue(flag);
 }
 
 s32 func_8080141C_subaddiedialog(void)
 {
-    func_800F5FE0(func_800F54E4());
+    func_800F5FE0(character_getActiveIndex());
     return 0;
 }
 
@@ -579,7 +579,7 @@ s32 subaddiedialog_entrypoint_16(void)
     if (func_800DB9B0() != 0) {
         return 0;
     }
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     if ((player == -1U) || (func_800F6438(player) == 0)) {
         return 0;
     }

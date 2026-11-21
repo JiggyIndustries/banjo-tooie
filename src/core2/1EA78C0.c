@@ -43,7 +43,7 @@ typedef struct {
     f32 max_time;
     s16 max_display;
 } S_CE438;
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 D_8011AA34;
 typedef struct {
     f32 time, prev_time;
@@ -121,20 +121,20 @@ typedef struct {
 } EntryCF01C;
 extern s16 D_8012B168;
 extern s16 D_8012B16A;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800C3FF0(s32, f32, s32);
 extern void func_800FC63C(s32, s32);
 extern u8 D_8012B16C;
 extern void func_8008FBC0(void);
 extern void func_8008FBE0(u32);
-extern u32 func_8008FC00(void);
-extern void func_800D9078(void *);
+extern u32 activePlayer_getCurrentHealth(void);
+extern void timer_reachedZero(void *);
 extern void func_800F7B9C(u32, void *);
 extern f32 D_8012B178;
 extern f32 D_8012B174;
 extern u32 D_8012B17C;
-extern s32 func_800D3E40(s32);
-extern void *func_800F54E4(void);
+extern s32 cheat_isActive(s32);
+extern void *character_getActiveIndex(void);
 extern s32 func_800F6604(void *);
 extern short D_8012B15E[];
 typedef struct {
@@ -297,14 +297,14 @@ void func_800CE438(timer, slot) S_CE438 *timer;
 s32 slot;
 {
     timer->time =
-        func_800F10B4((f32) timer->display, 0.0f, (f32) timer->max_display, 0.0f, timer->max_time);
+        ml_map_f((f32) timer->display, 0.0f, (f32) timer->max_display, 0.0f, timer->max_time);
     func_800CE3F4(timer, slot);
 }
 
 void func_800CE49C(u8 *timer, s32 slot, s32 update_hud)
 {
     *(s16 *) (timer + 0xA) =
-        (s32) (func_800F10B4(*(f32 *) timer, 0.0f, *(f32 *) (timer + 0xC), 1.0f,
+        (s32) (ml_map_f(*(f32 *) timer, 0.0f, *(f32 *) (timer + 0xC), 1.0f,
                              (f32) *(s16 *) (timer + 0x10) + 1.0f) -
                0.0001f);
     if (update_hud)
@@ -367,7 +367,7 @@ void func_800CE628(void)
     void (*callback)(s32, s32);
     s32 callback_arg;
     if (func_800EA09C() == 2) {
-        player = func_800F54E4();
+        player = character_getActiveIndex();
         delta = func_800D9004();
         cond_4 = func_800DB9B0();
         cond_1 = func_800F6D24(player);
@@ -567,7 +567,7 @@ void func_800CEBD8(s32 slot, s32 show)
     s32 cond_2;
     s32 cond_1;
     s32 cond_4;
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     if (show != 0) {
         cond_4 = func_800DB9B0();
         cond_1 = func_800F6D24(player);
@@ -692,7 +692,7 @@ void func_800CF01C(void)
         return;
     }
     if (draining == 0 && air < max_air) {
-        air += func_800D8FF8();
+        air += time_getDelta();
         if (max_air < air)
             air = max_air;
         func_800CE980(1, air, 0);
@@ -736,7 +736,7 @@ void func_800CF190(void)
     if (func_800CF580() != 0) {
         func_800CF7F4(1);
         func_8008FBE0(1);
-        func_800D9078(&D_8012B178);
+        timer_reachedZero(&D_8012B178);
         if (D_8012B178 <= 0.0f) {
             // Matching: the extra block is needed for the match.
             {
@@ -745,8 +745,8 @@ void func_800CF190(void)
 
 func_8008FBC0();
 
-if (func_8008FC00() == 0) {
-    func_800F7B9C(func_800F54E4(), D_8012B17C);
+if (activePlayer_getCurrentHealth() == 0) {
+    func_800F7B9C(character_getActiveIndex(), D_8012B17C);
     func_800CF184();
 }
 
@@ -777,7 +777,7 @@ void func_800CF2D4(s32 water_type)
     f32 fraction;
     f32 max_air;
 
-    if (func_800D3E40(9) == 0) {
+    if (cheat_isActive(9) == 0) {
         ((s16 *) (s32 *) &D_8012B160)[func_800CEAA8(1)] = water_type;
         fraction = func_800CF67C();
         max_air = func_800CEF00(water_type);
@@ -785,15 +785,15 @@ void func_800CF2D4(s32 water_type)
         func_800CE980(1, fraction * max_air, 0);
         func_800CE928(1, &func_800CF734, 0);
         func_800CE88C(1, 1);
-        if (func_800F6604(func_800F54E4()) != 0) {
+        if (func_800F6604(character_getActiveIndex()) != 0) {
             if (func_800CEF48(water_type) == 0.0f) {
-                func_800F7B9C(func_800F54E4(), 0x57);
+                func_800F7B9C(character_getActiveIndex(), 0x57);
             }
 
 }
 else if (func_800CEF48(water_type) != 0.0f)
 {
-    func_800F7B9C(func_800F54E4(), 0x56);
+    func_800F7B9C(character_getActiveIndex(), 0x56);
 }
 }
 }
@@ -819,7 +819,7 @@ void func_800CF494(void)
     s32 depth;
     s16 pending;
 
-    if (func_800D3E40(9) == 0) {
+    if (cheat_isActive(9) == 0) {
         depth = func_800CEAA8(1);
         pending = *(s16 *) ((s8 *) (((u16 *) &D_8012B160)) + 8);
         if (pending != 0) {
@@ -835,8 +835,8 @@ void func_800CF494(void)
 
             func_800CE980(1, fraction * max_air, 0);
 
-if (func_800F6604(func_800F54E4()) != 0) {
-    func_800F7B9C(func_800F54E4(), 0x57);
+if (func_800F6604(character_getActiveIndex()) != 0) {
+    func_800F7B9C(character_getActiveIndex(), 0x57);
 }
 
 }
@@ -849,21 +849,21 @@ s32 func_800CF580()
     if (func_800A9C98()) {
         return 0;
     }
-    if (func_800D3E40(9)) {
+    if (cheat_isActive(9)) {
         return 0;
     }
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     // Matching: "| 0" below is needed for the match.
-    if (!func_800F6BE4(player | 0)) {
+    if (!character_existsAtIndex(player | 0)) {
         return 0;
     }
     if (func_800F6D24(player) != 0) {
         return 0;
     }
-    if (func_800F64A4(player, 0x1A000) != 0) {
+    if (character_includedInTransformMask(player, 0x1A000) != 0) {
         return 0;
     }
-    if (func_800F8B88() == 3) {
+    if (bs_getSplitStatus() == 3) {
         return 0;
     }
     return 1;
@@ -896,14 +896,14 @@ void func_800CF6B0()
 int func_800CF6D0()
 {
     s32 capacity;
-    capacity = func_800DA298(0x1BF) ? 0xA : 0x6;
+    capacity = flag_getValue(0x1BF) ? 0xA : 0x6;
     return capacity | 0;
 }
 
 int func_800CF700()
 {
     s32 capacity;
-    func_800DA544(0x1BF);
+    flag_setValueTrue(0x1BF);
     capacity = func_800CF6D0();
     // Matching: "| 0" is needed for the match.
     func_800CE9E8(1, capacity | 0);

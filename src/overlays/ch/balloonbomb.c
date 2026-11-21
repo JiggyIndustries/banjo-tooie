@@ -3,11 +3,11 @@
 #include "common.h"
 
 extern int D_808004B0_chballoonbomb[];
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern void func_8010D09C(s32, f32 *, f32);
-extern s32 func_800DC298(f32);
-extern f32 func_800DC178(f32, f32);
-extern f32 func_800D8FF8(void);
+extern s32 rand_percentChance(f32);
+extern f32 rand_fBounded(f32, f32);
+extern f32 time_getDelta(void);
 extern u8 D_808004F8_chballoonbomb[];
 extern s32 *_fxgenlist_entrypoint_2(void);
 extern void func_800BBCB8(s32, s32, s32, s32, void *);
@@ -16,7 +16,7 @@ extern void func_80018820(s32, f32, f32);
 extern s32 D_8080050C_chballoonbomb[];
 extern s32 D_80800540_chballoonbomb[];
 extern s32 D_8080057C_chballoonbomb[];
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern f32 func_800F15F8(f32, f32, f32);
 typedef union {
     f32 delta;
@@ -39,19 +39,19 @@ void func_8080000C_chballoonbomb(Actor *bomb)
     f32 speed;
     f32 sign;
 
-    spin = func_80100094(bomb, 0);
-    func_8010D09C(func_800F54E4(), target, bomb->unk58);
+    spin = actor_getAdditionalMem(bomb, 0);
+    func_8010D09C(character_getActiveIndex(), target, bomb->unk58);
     for (i = 0; i < 3; i++) {
         ((f32 *) bomb->actorData)[i + 4] =
             (target[i] - bomb->position[i]) / bomb->unk58;
     }
     ((f32 *) bomb->actorData)[5] += 250.0f * bomb->unk58;
-    if (func_800DC298(0.5f)) {
+    if (rand_percentChance(0.5f)) {
         sign = 1.0f;
     } else {
         sign = -1.0f;
     }
-    speed = func_800DC178(300.0f, 400.0f);
+    speed = rand_fBounded(300.0f, 400.0f);
     spin[0] = speed * sign;
 }
 
@@ -62,13 +62,13 @@ void func_80800118_chballoonbomb(Actor *bomb)
     f32 *spin;
     BalloonUpdateTime frame;
 
-    spin = (f32 *) func_80100094(bomb, 0);
-    frame.delta = func_800D8FF8();
+    spin = (f32 *) actor_getAdditionalMem(bomb, 0);
+    frame.delta = time_getDelta();
     if (!bomb->unk64_17) {
-        if (func_800DA298(0))
+        if (flag_getValue(0))
             func_80800294_chballoonbomb(bomb);
-        else if (!func_800DA298(0x641) && !func_8008FF18()) {
-            bomb->rotation[1] = func_800136E4(*spin * frame.delta + bomb->rotation[1]);
+        else if (!flag_getValue(0x641) && !func_8008FF18()) {
+            bomb->rotation[1] = ml_normalizeAngle_f(*spin * frame.delta + bomb->rotation[1]);
             func_80800230_chballoonbomb(bomb, frame.delta_bits, 1);
             bomb->scale = func_800F15F8(bomb->scale, 1.4f, frame.delta * 1.5f);
         }
@@ -89,7 +89,7 @@ s32 func_808001F8_chballoonbomb(s32 actor, s32 msg, s32 unk_0)
 
 void func_80800230_chballoonbomb(Actor *bomb, s32 unk_0, s32 unk_1)
 {
-    *(f32 *) &bomb->actorData[5] -= 500.0f * func_800D8FF8();
+    *(f32 *) &bomb->actorData[5] -= 500.0f * time_getDelta();
     if (func_8010B990(bomb, 0x500007) & 0x20) {
         func_80800294_chballoonbomb(bomb);
     }
@@ -106,7 +106,7 @@ void func_80800294_chballoonbomb(bomb) Actor *bomb;
             func_80018820(0, 2.0f, 0.15f);
         }
         bomb->unk64_20 = 1;
-        func_800FFAB0(bomb);
+        actor_mark_delete(bomb);
     }
 }
 

@@ -9,13 +9,13 @@ extern void _sumumbofx_entrypoint_15(void *, f32);
 extern void _sumumbofx_entrypoint_20(void *, f32);
 extern u8 D_808004C0_chlifeforcespell[];
 extern Actor *func_80106790(Unk80132ED0 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800F3214(f32 *, f32 *, void *, f32);
 extern f32 _sumumbofx_entrypoint_22(void *);
 extern void _subaddiefade_entrypoint_9();
 extern s32 D_808004B4_chlifeforcespell[];
-extern int func_80100094();
-extern void func_800EFD24(f32 *);
+extern int actor_getAdditionalMem();
+extern void ml_vec3f_clear(f32 *);
 extern f32 _sumumbofx_entrypoint_21(void *);
 extern s32 _sumumbofx_entrypoint_5(void *, f32);
 extern void _sumumbofx_entrypoint_16(void *, f32);
@@ -35,7 +35,7 @@ void func_8080000C_chlifeforcespell(Actor *actor)
     Vec3f origin = D_808004A8_chlifeforcespell;
     void *fx;
     _sumumbofx_entrypoint_0(actor, 1, 0x14, (s16) _chmumbopad_entrypoint_0(0xD));
-    fx = func_80100094(actor, 1);
+    fx = actor_getAdditionalMem(actor, 1);
     _sumumbofx_entrypoint_2(fx);
     _sumumbofx_entrypoint_25(fx, 150, origin.f);
     _sumumbofx_entrypoint_24(fx, 0.7f);
@@ -49,17 +49,17 @@ void func_808000C8_chlifeforcespell(Actor *actor)
     f32 glow_pos[3];
     void *fx;
     Actor *target;
-    fx = (void *) func_80100094(actor, 1);
+    fx = (void *) actor_getAdditionalMem(actor, 1);
     target = func_80106790(actor->unk3C);
-    func_800EFD24(glow_pos);
-    if (func_800DA298(0x9DE)) {
+    ml_vec3f_clear(glow_pos);
+    if (flag_getValue(0x9DE)) {
         _subaddieskeleton_entrypoint_0(target, actor->unk6C_0, actor->position);
         _sumumbofx_entrypoint_7(fx, actor->actorData[3], 0, 20, glow_pos, actor->position,
                                 &D_808004B4_chlifeforcespell);
         switch (actor->unk70_10) {
             case 1:
                 if (_sumumbofx_entrypoint_21(fx) == 0.0f) {
-                    func_800D9078(&actor->unk58);
+                    timer_reachedZero(&actor->unk58);
                     if (_sumumbofx_entrypoint_5(fx, 1.85f)) {
                         _sumumbofx_entrypoint_17(fx, ((f32 *) actor->actorData)[4]);
                         func_80101FDC(actor, 2);
@@ -68,7 +68,7 @@ void func_808000C8_chlifeforcespell(Actor *actor)
                 }
                 break;
             case 2:
-                if (func_800D9078(&actor->unk58)) {
+                if (timer_reachedZero(&actor->unk58)) {
                     _chglowbo_entrypoint_6();
                     _sumumbofx_entrypoint_16(fx, 1.5f);
                     func_80101FDC(actor, 3);
@@ -79,8 +79,8 @@ void func_808000C8_chlifeforcespell(Actor *actor)
                     _sumumbofx_entrypoint_1(actor, 1);
                     func_8010114C(actor->unk3C, 0x4C, 0);
                     func_800FFA88(actor->unk0);
-                    func_800DA544(0x9DF);
-                    func_800DA524(0x9DE);
+                    flag_setValueTrue(0x9DF);
+                    flag_setValueFalse(0x9DE);
                     return;
                 }
         }
@@ -90,8 +90,8 @@ void func_808000C8_chlifeforcespell(Actor *actor)
 
 s32 func_8080028C_chlifeforcespell(s32 actor, s32 frame)
 {
-    _sumumbofx_entrypoint_9(func_80100094(actor, 1), frame);
-    _sumumbofx_entrypoint_8(func_80100094(actor, 1), frame);
+    _sumumbofx_entrypoint_9(actor_getAdditionalMem(actor, 1), frame);
+    _sumumbofx_entrypoint_8(actor_getAdditionalMem(actor, 1), frame);
 }
 
 // Spawns the spell actor (0x45C) on a target.
@@ -118,11 +118,11 @@ int chlifeforcespell_entrypoint_2(void *param_0, Unk80132ED0 *param_1, f32 *out)
     f32 blend;
 
     target = func_80106790(param_1);
-    fx = (void *) func_80100094(target, 1);
-    if (func_800DA298(0x9DE) && fx) {
+    fx = (void *) actor_getAdditionalMem(target, 1);
+    if (flag_getValue(0x9DE) && fx) {
         _subaddiefade_entrypoint_9(param_0, target_pos);
         if (target->unk70_10 == 1) {
-            blend = func_800F10B4(target->unk58, 0.0f, 1.85f, 1.0f, 0.0f);
+            blend = ml_map_f(target->unk58, 0.0f, 1.85f, 1.0f, 0.0f);
             func_800F3214(out, target_pos, D_808004C0_chlifeforcespell, blend);
             return 1;
         }

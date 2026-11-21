@@ -8,7 +8,7 @@ extern void _gcdialogcamera_entrypoint_3(void *, f32);
 extern void *_suexpression_entrypoint_7(Actor *, s32, s32);
 extern void _suexpression_entrypoint_12(void *, f32, f32);
 extern void _suexpression_entrypoint_14(void *, f32, f32);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void _capod_entrypoint_22(void);
 extern u8 D_80800468_chgobiwitchy[];
 extern u8 D_808003C0_chgobiwitchy[];
@@ -37,7 +37,7 @@ void func_8080000C_chgobiwitchy(Actor *actor)
         case 4:
             func_80105834(actor);
             if (func_80105A5C(actor)) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
                 _capod_entrypoint_14();
                 if (_gclevel_entrypoint_3(0x17)) { // cutscene to Hailfire Peaks lava side
                     _glcutDll_entrypoint_6(0x127, 0x47);
@@ -78,8 +78,8 @@ void func_808001C8_chgobiwitchy(Actor *actor)
 
 void func_808001E8_chgobiwitchy(u8 *actor)
 {
-    if (func_800DA298(0x97) != 0) {
-        func_800FFAB0(actor);
+    if (flag_getValue(0x97) != 0) {
+        actor_mark_delete(actor);
         return;
     }
     func_80105A9C(actor, 0x43FA0000);
@@ -93,7 +93,7 @@ s32 unk_2;
 {
     _capod_entrypoint_22();
     if (dialog_id == 0x107B) {
-        _suexpression_entrypoint_12(func_80100094(actor, 1), 0.0f, 0.0f);
+        _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 0.0f, 0.0f);
         func_80101FDC(actor, 4);
         _capod_entrypoint_13(actor->unk0, 0, 1, 0x2031);
     } else
@@ -106,10 +106,10 @@ void func_808002DC_chgobiwitchy(Actor *actor)
     s32 started;
 
     started = 0;
-    if (func_800DA298(0x97)) {
+    if (flag_getValue(0x97)) {
         if (!func_800DB9B0()) {
-            func_800F82D4(func_800F54E4(), 0);
-            func_800DA524(0x87);
+            func_800F82D4(character_getActiveIndex(), 0);
+            flag_setValueFalse(0x87);
             _subaddiedialog_entrypoint_11(actor->unk0, 0x107B, 0xE, 0, 0x38);
             func_80101FDC(actor, 3);
             started = 1;

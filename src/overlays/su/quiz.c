@@ -5,7 +5,7 @@
 extern f32 D_80801050_suquiz[][3][2];
 extern f32 D_80801054_suquiz[][3][2];
 extern s8 *D_80127614;
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 typedef struct {
     s32 ids[4];
 } Broad50QuizList;
@@ -35,8 +35,8 @@ typedef struct {
 } QRow;
 extern QRow D_80800F90_suquiz[];
 extern s32 func_800D3948();
-extern f32 func_800DC0C0();
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_f();
+extern f32 rand_fBounded(f32, f32);
 typedef struct {
     s32 unk_0;
     f32 unk_4;
@@ -92,7 +92,7 @@ int func_808000C4_suquiz(s32 player)
 
 void suquiz_entrypoint_0(void)
 {
-    func_800DA544(0x6B6);
+    flag_setValueTrue(0x6B6);
     if (!D_80127614)
         D_80127614 = (u8 *) heap_alloc(0x38);
     rare_memset(D_80127614, 0, 0x38);
@@ -105,7 +105,7 @@ void suquiz_entrypoint_0(void)
         suquiz_entrypoint_21(0, -1);
         suquiz_entrypoint_21(1, -1);
         suquiz_entrypoint_21(2, 0);
-        if (func_800DC298(0.5f))
+        if (rand_percentChance(0.5f))
             D_80127614[0x31] = 0;
         else
             D_80127614[0x31] = 1;
@@ -161,7 +161,7 @@ void suquiz_entrypoint_1(void)
                 }
             }
             if (count)
-                D_80127614[0x28] = list.ids[func_800DC128(0, count)];
+                D_80127614[0x28] = list.ids[rand_iBounded(0, count)];
             if (D_80127614[0x28] == -1 &&
                 *(f32 *) (D_80127614 + 0x18) <= *(f32 *) (D_80127614 + 0x1C)) {
                 D_80127614[0x28] = D_80127614[0x26];
@@ -175,7 +175,7 @@ void suquiz_entrypoint_1(void)
 s32 suquiz_entrypoint_2(void)
 {
     if ((s32) D_80127614) {
-        func_800DA524(0x6B6);
+        flag_setValueFalse(0x6B6);
         heap_free((s32) D_80127614);
         D_80127614 = FALSE;
     }
@@ -184,15 +184,15 @@ s32 suquiz_entrypoint_2(void)
 // Current quiz round from flags 0x441/0x442.
 int suquiz_entrypoint_3()
 {
-    if (func_800DA298(0x441)) {
+    if (flag_getValue(0x441)) {
         return 4;
     }
-    if (func_800DA298(0x6E3)) {
-        func_800DA524(0x6E3);
-        func_800DA524(0x6EB);
+    if (flag_getValue(0x6E3)) {
+        flag_setValueFalse(0x6E3);
+        flag_setValueFalse(0x6EB);
         return 5;
     }
-    switch (func_800DA564(0x442, 3)) {
+    switch (flag_getMultipleValue(0x442, 3)) {
         case 0:
             return 0;
 
@@ -214,7 +214,7 @@ int suquiz_entrypoint_3()
 
 int suquiz_entrypoint_4()
 {
-    switch (func_800DA564(0x442, 3)) {
+    switch (flag_getMultipleValue(0x442, 3)) {
         case 2:
             return 1;
 
@@ -231,7 +231,7 @@ int suquiz_entrypoint_4()
 
 int suquiz_entrypoint_5()
 {
-    if (func_800DA298(0x6B6)) {
+    if (flag_getValue(0x6B6)) {
         // Matching: needed for the match.
         int *ptr = &((int *) &D_80127614)[0];
         return *(s8 *) (*ptr + 0x28) + 1 != 0;
@@ -244,7 +244,7 @@ int suquiz_entrypoint_5()
 
 s8 suquiz_entrypoint_6(void)
 {
-    if (func_800DA298(0x6B6) != 0) {
+    if (flag_getValue(0x6B6) != 0) {
         return *(s8 *) ((char *) (u8 *) D_80127614 + 0x28);
     }
     return -1;
@@ -252,7 +252,7 @@ s8 suquiz_entrypoint_6(void)
 
 u8 suquiz_entrypoint_7(void)
 {
-    if (func_800DA298(0x6B6) != 0) {
+    if (flag_getValue(0x6B6) != 0) {
         return ((u8 *) D_80127614)[0x25];
     }
     return 6U;
@@ -267,9 +267,9 @@ s32 suquiz_entrypoint_9(s32 param_0)
 {
     switch (param_0) {
         case 1:
-            return func_800DA298(0x582);
+            return flag_getValue(0x582);
         case 0:
-            return func_800DA298(0x583);
+            return flag_getValue(0x583);
     }
     return 0;
 }
@@ -277,7 +277,7 @@ s32 suquiz_entrypoint_9(s32 param_0)
 int suquiz_entrypoint_10(contestant)
 s32 contestant;
 {
-    if (func_800DA298(0x6B6))
+    if (flag_getValue(0x6B6))
         return *(D_80127614 + contestant + 0x2A);
     return 0;
 }
@@ -285,7 +285,7 @@ s32 contestant;
 int suquiz_entrypoint_11(contestant)
 s32 contestant;
 {
-    if (func_800DA298(0x6B6)) {
+    if (flag_getValue(0x6B6)) {
         return (suquiz_entrypoint_10(contestant) + 1) != 0;
     }
     return 0;
@@ -293,22 +293,22 @@ s32 contestant;
 
 void suquiz_entrypoint_12(void)
 {
-    func_800DC298(D_80800F74_suquiz[suquiz_entrypoint_4()][0]);
+    rand_percentChance(D_80800F74_suquiz[suquiz_entrypoint_4()][0]);
 }
 
 int suquiz_entrypoint_13(int param_0)
 {
-    func_800EE7F8(param_0, (int) D_80127614);
+    ml_vec3f_copy(param_0, (int) D_80127614);
 }
 
 void suquiz_entrypoint_14(s32 param_0)
 {
-    func_800EE7F8(param_0, (s32) D_80127614 + 0xC);
+    ml_vec3f_copy(param_0, (s32) D_80127614 + 0xC);
 }
 
 s8 suquiz_entrypoint_15(s32 param_0)
 {
-    if (func_800DA298(0x6B6) != 0) {
+    if (flag_getValue(0x6B6) != 0) {
         return ((u8 *) D_80127614)[0x27];
     }
     return 0;
@@ -316,7 +316,7 @@ s8 suquiz_entrypoint_15(s32 param_0)
 
 s32 suquiz_entrypoint_16(void)
 {
-    if (func_800DA298(0x6B6)) {
+    if (flag_getValue(0x6B6)) {
         return *(f32 *) ((u8 *) D_80127614 + 0x20) <= 0.0f;
     }
     return 1;
@@ -324,7 +324,7 @@ s32 suquiz_entrypoint_16(void)
 
 s32 suquiz_entrypoint_17()
 {
-    return func_800DA298(FLAG2_6E3_UNK);
+    return flag_getValue(FLAG2_6E3_UNK);
 }
 
 // Sets the round flags 0x441/0x442.
@@ -332,27 +332,27 @@ void suquiz_entrypoint_18(u32 param_0)
 {
     switch (param_0) {
         case 0:
-            func_800DA524(0x441);
-            func_800DA7A8(0x442, 0, 3);
+            flag_setValueFalse(0x441);
+            flag_setMultipleValue(0x442, 0, 3);
             return;
         case 1:
-            func_800DA524(0x441);
-            func_800DA7A8(0x442, 1, 3);
+            flag_setValueFalse(0x441);
+            flag_setMultipleValue(0x442, 1, 3);
             _gcfrontend_entrypoint_9(0x74);
             return;
         case 2:
-            func_800DA524(0x441);
-            func_800DA7A8(0x442, 2, 3);
+            flag_setValueFalse(0x441);
+            flag_setMultipleValue(0x442, 2, 3);
             _gcfrontend_entrypoint_9(0x75);
             return;
         case 3:
-            func_800DA524(0x441);
-            func_800DA7A8(0x442, 3, 3);
+            flag_setValueFalse(0x441);
+            flag_setMultipleValue(0x442, 3, 3);
             _gcfrontend_entrypoint_9(0x76);
             return;
         case 4:
-            func_800DA544(0x441);
-            func_800DA7A8(0x442, 4, 3);
+            flag_setValueTrue(0x441);
+            flag_setMultipleValue(0x442, 4, 3);
             _gcfrontend_entrypoint_9(0x84);
     }
 }
@@ -407,13 +407,13 @@ void suquiz_entrypoint_19(s32 round)
                     suquiz_entrypoint_11(i) == 0) {
                     kind = func_80800000_suquiz(i);
                     delay = func_80800074_suquiz(i, round, kind);
-                    if (func_800DC0C0() <= delay) {
+                    if (rand_f() <= delay) {
                         end = suquiz_entrypoint_4();
-                        delay = func_800DC178(D_80800F90_suquiz[end].p[round].unk_0,
+                        delay = rand_fBounded(D_80800F90_suquiz[end].p[round].unk_0,
                                             D_80800F90_suquiz[suquiz_entrypoint_4()].p[round].unk_4 -
                                                 0.4f);
                         chance = func_8080009C_suquiz(i, round, kind);
-                        roll = func_800DC0C0();
+                        roll = rand_f();
                         ((QuizState *) D_80127614)->unk_26 = i;
                         ((QuizState *) D_80127614)->buzz_delay = delay;
                         ((QuizState *) D_80127614)->unk_27 = roll <= chance;
@@ -432,10 +432,10 @@ void suquiz_entrypoint_20(s32 param_0)
 {
     if (param_0 != 0) {
         if (param_0 == 1) {
-            func_800DA544(0x582);
+            flag_setValueTrue(0x582);
         }
     } else {
-        func_800DA544(0x583);
+        flag_setValueTrue(0x583);
     }
 }
 
@@ -447,8 +447,8 @@ unsigned long value;
 
 int suquiz_entrypoint_22(s32 param_0, s32 param_1)
 {
-    func_800EE7F8((int) D_80127614, param_0);
-    func_800EE7F8((int) D_80127614 + 0xC, param_1);
+    ml_vec3f_copy((int) D_80127614, param_0);
+    ml_vec3f_copy((int) D_80127614 + 0xC, param_1);
 }
 
 // Starts the answer timer.
@@ -468,17 +468,17 @@ void suquiz_entrypoint_24(s32 param_0, unsigned int param_1)
 {
     s32 unk_0;
     *(s16 *) ((s8 *) (s16 *) D_80127614 + 0x34) = param_1;
-    func_800DA544(0x6E3);
-    func_800DA524(0x6EB);
+    flag_setValueTrue(0x6E3);
+    flag_setValueFalse(0x6EB);
     unk_0 = param_0;
     _glcutDll_entrypoint_6(unk_0, 0x8A);
 }
 
 int suquiz_entrypoint_25()
 {
-    if (!func_800DA298(0x6EB)) {
+    if (!flag_getValue(0x6EB)) {
         _glcutDll_entrypoint_17();
-        func_800DA544(0x6EB);
+        flag_setValueTrue(0x6EB);
     }
 }
 

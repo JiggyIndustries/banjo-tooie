@@ -3,13 +3,13 @@
 #include "common.h"
 
 extern int D_808002F0_chdiggerbossbattery[];
-extern void func_800FFAB0();
-extern f32 func_800DC178(f32, f32);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EFD24(f32 *);
+extern void actor_mark_delete();
+extern f32 rand_fBounded(f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_clear(f32 *);
 extern u8 D_80800338_chdiggerbossbattery[];
-extern s32 func_800DC298(f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern s32 rand_percentChance(f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern void _chexploder_entrypoint_15(Actor *, s32, f32);
 
 int chdiggerbossbattery_entrypoint_0()
@@ -20,12 +20,12 @@ int chdiggerbossbattery_entrypoint_0()
 // Init: despawns at once if this battery was already destroyed.
 void func_8080000C_chdiggerbossbattery(Actor *actor)
 {
-    func_800EE7F8((f32 *) actor->actorData, actor->position);
-    func_800EFD24(actor->position);
+    ml_vec3f_copy((f32 *) actor->actorData, actor->position);
+    ml_vec3f_clear(actor->position);
     func_80102FDC(actor, 0x3E800000);
-    actor->unk58 = func_800DC178(1.5f, 3.0f);
-    if (func_800DA298(actor->unk74_7 + 0xA1D)) {
-        func_800FFAB0(actor);
+    actor->unk58 = rand_fBounded(1.5f, 3.0f);
+    if (flag_getValue(actor->unk74_7 + 0xA1D)) {
+        actor_mark_delete(actor);
     }
 }
 
@@ -36,16 +36,16 @@ void func_80800090_chdiggerbossbattery(Actor *actor)
     f32 side;
 
     _subaddieaudioloop_entrypoint_4(actor, actor->actorData, 1, D_80800338_chdiggerbossbattery);
-    if (func_800D9078(&actor->unk58)) {
-        func_800EE7F8(pos, actor->actorData);
-        if (func_800DC298(0.5f))
+    if (timer_reachedZero(&actor->unk58)) {
+        ml_vec3f_copy(pos, actor->actorData);
+        if (rand_percentChance(0.5f))
             side = 1.0f;
         else
             side = -1.0f;
-        func_800EF1B8(pos, side * 90.0f, 80.0f);
+        ml_translateAngleDist(pos, side * 90.0f, 80.0f);
         pos[1] += 300.0f;
         _chelectricfence_entrypoint_1(actor, pos);
-        actor->unk58 = func_800DC178(1.5f, 3.0f);
+        actor->unk58 = rand_fBounded(1.5f, 3.0f);
     }
 }
 
@@ -57,10 +57,10 @@ s32 func_80800170_chdiggerbossbattery(Actor *actor, s32 msg, s32 param_2)
     switch (msg) {
         case 0x40:
             // Hit: explode, mark destroyed, remove the linked actor.
-            func_800EE7F8(pos, (f32 *) actor->actorData);
-            func_800EF1B8(pos, actor->rotation[1], -400.0f);
+            ml_vec3f_copy(pos, (f32 *) actor->actorData);
+            ml_translateAngleDist(pos, actor->rotation[1], -400.0f);
             pos[1] -= 80.0f;
-            func_800DA544(actor->unk74_7 + 0xA1D);
+            flag_setValueTrue(actor->unk74_7 + 0xA1D);
             func_8010A624(actor);
             _chexploder_entrypoint_3(actor, pos, 12);
             func_800FC660(14);
@@ -68,7 +68,7 @@ s32 func_80800170_chdiggerbossbattery(Actor *actor, s32 msg, s32 param_2)
             linked_copy = linked;
             if (!linked)
                 break;
-            func_8010A570(linked_copy);
+            actor_disableCollision(linked_copy);
             break;
         case 0x90:
             linked = func_80106790((Unk80132ED0 *) func_80101080());

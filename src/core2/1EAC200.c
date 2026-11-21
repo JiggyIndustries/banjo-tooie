@@ -20,16 +20,16 @@ typedef struct {
 } LocalState;
 extern LocalState D_8012B320;
 extern LocalEntry D_8011B530[];
-extern s32 func_800EA05C(void);
+extern s32 map_getCurrent(void);
 typedef struct {
     u32 word0, word1;
 } LocalGfx;
 extern void *func_800A89F8(void);
 extern void *func_800A9478(void *);
 extern void *func_800A93E4(void *);
-extern s32 func_800F6BE4(void *);
+extern s32 character_existsAtIndex(void *);
 extern s32 func_8010FFD8(void *);
-extern s32 func_800F0D90(s32, s32, s32);
+extern s32 ml_clamp_i(s32, s32, s32);
 extern void func_800E3CB8(f32 *, f32 *);
 // Overlay of LocalState: status flag and the fog color at +0x2C.
 typedef struct {
@@ -84,7 +84,7 @@ void func_800D298C(void)
     LocalEntry *entry;
     s32 map_id;
     entry = D_8011B530;
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     D_8012B320.range[1].enabled = D_8012B320.status = D_8012B320.enabled = 0;
     D_8012B320.range[0].enabled = 0;
     while (entry->map != -1) {
@@ -118,7 +118,7 @@ void func_800D2A44(LocalGfx **gfx)
     f32 depth_range[1];
     if (D_8012B320.enabled) {
         env = func_800A9478(func_800A89F8());
-        if (func_800F6BE4(env)) {
+        if (character_existsAtIndex(env)) {
             range_idx = func_8010FFD8(func_800A93E4(env));
         } else {
             range_idx = 1;
@@ -154,9 +154,9 @@ void func_800D2A44(LocalGfx **gfx)
             }
             cmd = (*gfx)++;
             cmd->word0 = 0xDB080000;
-            fog_mul_clamped = func_800F0D90(fog_mul, -0x7FFF, 0x7FFF);
+            fog_mul_clamped = ml_clamp_i(fog_mul, -0x7FFF, 0x7FFF);
             cmd->word1 =
-                (func_800F0D90(fog_offset, -0x7FFF, 0x7FFF) & 0xFFFF) | ((fog_mul_clamped & 0xFFFF) << 16);
+                (ml_clamp_i(fog_offset, -0x7FFF, 0x7FFF) & 0xFFFF) | ((fog_mul_clamped & 0xFFFF) << 16);
             func_800D2CC4();
         }
     }

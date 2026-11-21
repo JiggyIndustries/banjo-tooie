@@ -2,9 +2,9 @@
 // with radial damage, deflecting eggs and passing hits on to the victim.
 #include "common.h"
 
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern s32 D_80800300_sufreezy[];
-extern void func_8010A570(s32);
+extern void actor_disableCollision(s32);
 extern s32 _sueggmisc_entrypoint_0(s32);
 extern void func_8010114C(s32, s32, s32);
 extern u8 D_80800328_sufreezy[];
@@ -17,7 +17,7 @@ extern void _subaddieaudioquick_entrypoint_2();
 // Sets a random thaw time of 6-10 seconds.
 void sufreezy_entrypoint_0(block) u8 *block;
 {
-    *(f32 *) (block + 0x58) = func_800DC178(6.0f, 10.0f);
+    *(f32 *) (block + 0x58) = rand_fBounded(6.0f, 10.0f);
 }
 
 void sufreezy_entrypoint_1()
@@ -30,18 +30,18 @@ void sufreezy_entrypoint_2(s32 block)
 {
     u8 *victim;
 
-    victim = _subaddielink_entrypoint_4(func_80100094(block, 1));
-    func_8010A570(block);
+    victim = _subaddielink_entrypoint_4(actor_getAdditionalMem(block, 1));
+    actor_disableCollision(block);
 
 if (victim != NULL) {
     // Clear the frozen bit.
     *(u8 *) ((s8 *) victim + 0x7B) = (u8) (*(u8 *) ((s8 *) victim + 0x7B) & 0xFFFB);
     func_80102190(victim, 0);
-    func_8010A590(victim);
-    func_8010108C(victim, 4, 0);
+    actor_enableCollision(victim);
+    event_sendToActor(victim, 4, 0);
 }
 
-_subaddielink_entrypoint_0(func_80100094(block, 1));
+_subaddielink_entrypoint_0(actor_getAdditionalMem(block, 1));
 }
 
 void sufreezy_entrypoint_3(s32 block)
@@ -64,7 +64,7 @@ void sufreezy_entrypoint_4(Unk80132ED0 *component, s32 unk_1)
 // Deflects eggs that hit the block.
 void sufreezy_entrypoint_5(s32 component, s32 other)
 {
-    func_8010A570(func_80106790(component));
+    actor_disableCollision(func_80106790(component));
 
 if (_sueggmisc_entrypoint_0(other) != 0) {
     func_8010114C(other, 5, 0);
@@ -75,7 +75,7 @@ if (_sueggmisc_entrypoint_0(other) != 0) {
 void sufreezy_entrypoint_6(s32 component, s32 unk_1)
 {
     u8 *block = func_80106790(component);
-    *(f32 *) (block + 0x58) = func_800DC178(6.0f, 10.0f);
+    *(f32 *) (block + 0x58) = rand_fBounded(6.0f, 10.0f);
 }
 
 // A hit on the block is passed on to the victim.
@@ -86,13 +86,13 @@ int sufreezy_entrypoint_7(s32 attacker, s32 unk_1)
     s32 hit_cell;
     u8 *victim;
     block = func_80106790();
-    link = func_80100094(block, 1);
+    link = actor_getAdditionalMem(block, 1);
     victim = _subaddielink_entrypoint_4(link);
-    func_8010A570(block);
-    func_8010A590(victim);
+    actor_disableCollision(block);
+    actor_enableCollision(victim);
     func_80102190(victim, 0);
     victim[0x7B] = victim[0x7B] & 0xFFFB;
-    func_8010108C(victim, 4, 0);
+    event_sendToActor(victim, 4, 0);
     hit_cell = _glhittableDll_entrypoint_4(attacker, *(s32 *) victim);
 
 if (_glhittableDll_entrypoint_2(hit_cell) != 0) {
@@ -103,7 +103,7 @@ else
 {
     func_800EB210(*(s32 *) victim, attacker, 2);
 }
-_subaddielink_entrypoint_0(func_80100094(block, 1));
+_subaddielink_entrypoint_0(actor_getAdditionalMem(block, 1));
 }
 
 // TU-NOTE: the .data of this overlay is defined here in C (values taken from the ROM).

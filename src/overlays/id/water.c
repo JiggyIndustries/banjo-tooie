@@ -10,7 +10,7 @@ typedef struct {
     u16 pad_0;
     f32 ramp[3];
 } WaterEffectState;
-extern f32 func_800DC264(f32, f32);
+extern f32 rand2_fBounded(f32, f32);
 typedef struct {
     s16 x;
     s16 y;
@@ -24,7 +24,7 @@ typedef struct {
     f32 prev;
     f32 max;
 } WaterState;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800138D0(f32);
 extern f32 func_80013970(f32);
 extern u8 _idwater_entrypoint_0[];
@@ -53,7 +53,7 @@ void idwater_entrypoint_3(WaterEffectState *state, s32 amp, s32 unk_0, s32 unk_1
 {
     state->uv[0] = 0;
     state->uv[1] = 0;
-    state->time = func_800DC264(0.0f, 1.0f);
+    state->time = rand2_fBounded(0.0f, 1.0f);
     state->amp = (f32) amp;
     state->level[0] = 0;
     state->level[1] = 0;
@@ -71,7 +71,7 @@ void idwater_entrypoint_4(WaterState *water, s32 unk_0, s32 unk_1)
     f32 bob;
     f32 wave;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     water->t += dt;
     wave = func_800138D0(water->t * 0.2f * 180.0f);
     uv[0] = (150.0f * wave + func_80013970(water->t * 0.08f * 180.0f) * 100.0f) * 0.8f;

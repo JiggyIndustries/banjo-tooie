@@ -8,7 +8,7 @@ extern void _subaddiefade_entrypoint_14(void *);
 extern void func_80102FDC(void *, f32);
 extern void func_8010A63C(void *);
 extern Actor *func_80106790(Unk80132ED0 *);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern u8 D_808006F0_chtntdetonator[];
 extern void func_800E1610(s32, f32, f32, f32 *);
 extern void func_80018820(s32, f32, f32);
@@ -20,7 +20,7 @@ extern Actor *_subaddiefind_entrypoint_2(s32, s32);
 extern void _capod_entrypoint_13(Unk80132ED0 *, Unk80132ED0 *, s32, s32);
 extern void func_80102424(Actor *, s32);
 extern void _subaddieDll_entrypoint_4(Actor *, s32);
-extern s32 func_800EEEA8(f32 *);
+extern s32 ml_vec3f_is_zero(f32 *);
 extern void func_80101010(f32 *, f32 *);
 typedef struct {
     u8 pad[0x5F];
@@ -31,8 +31,8 @@ typedef struct {
 } TntS;
 extern s32 D_80800798_chtntdetonator[];
 extern void _subaddieaudioloop_entrypoint_4();
-extern void *func_800D674C(s32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void *asset_load(s32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern f32 func_800EFC7C(f32 *, f32 *);
 void func_808002D8_chtntdetonator();
 void func_80800380_chtntdetonator();
@@ -63,7 +63,7 @@ void func_80800054_chtntdetonator(Actor *actor)
             func_8080021C_chtntdetonator(actor);
             break;
         case 2:
-            actor->unk50 += func_800D8FF8() * 40.0f;
+            actor->unk50 += time_getDelta() * 40.0f;
             if (actor->unk50 >= 14.0f) {
                 actor->unk50 = 0.0f;
             }
@@ -71,9 +71,9 @@ void func_80800054_chtntdetonator(Actor *actor)
                 func_808002D8_chtntdetonator(actor);
                 target = actor->unk3C ? func_80106790(actor->unk3C) : NULL;
                 if (target != NULL) {
-                    func_8010108C(target, 5, 0);
+                    event_sendToActor(target, 5, 0);
                 }
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
     }
 }
@@ -87,8 +87,8 @@ void func_80800148_chtntdetonator(Actor *actor, s32 param_1)
     if (actor->unk7C_12) {
         func_800DBEFC(func_80104130(), 4, actor->actorData);
         if (actor->unk70_10 == 2) {
-            glow_sprite = func_800D674C(0x9C6);
-            func_800EFA4C(glow_scale, 0.4f, 0.4f, 0.4f);
+            glow_sprite = asset_load(0x9C6);
+            ml_vec3f_assign_value(glow_scale, 0.4f, 0.4f, 0.4f);
             func_800E2588(1);
             func_800E24D8(1);
             func_800E2AA4(param_1, glow_sprite, (s32) actor->unk50, 0, actor->actorData, glow_scale);
@@ -101,7 +101,7 @@ void func_8080021C_chtntdetonator(actor) Actor *actor;
 {
     f32 player_pos[3];
     if (func_8010D278() == 15) {
-        if (!func_800EEEA8((f32 *) actor->actorData)) {
+        if (!ml_vec3f_is_zero((f32 *) actor->actorData)) {
             func_8010D254(player_pos);
             if (func_800EFC7C((f32 *) actor->actorData, player_pos) < 4900.0f) {
                 if (player_pos[1] < *(f32 *) &actor->actorData[1] + 140.0f &&
@@ -116,7 +116,7 @@ void func_8080021C_chtntdetonator(actor) Actor *actor;
 void func_808002D8_chtntdetonator(actor) Actor *actor;
 {
     f32 pos[3];
-    func_800EE7F8(pos, actor->position);
+    ml_vec3f_copy(pos, actor->position);
     pos[1] += 270.0f;
     func_800BBCB8(pos, 0, 0x3FC00000, 1, _fxgenlist_entrypoint_2());
     func_808003C0_chtntdetonator(actor);
@@ -183,7 +183,7 @@ s32 func_80800400_chtntdetonator(Actor *actor, s32 msg, s32 param_2)
             _subaddieDll_entrypoint_4(actor, 1);
             break;
         case 6:
-            func_80101010(func_800EEEA8((f32 *) actor->actorData) ? actor->position
+            func_80101010(ml_vec3f_is_zero((f32 *) actor->actorData) ? actor->position
                                                                     : (f32 *) actor->actorData,
                           (f32 *) actor->actorData);
             break;
@@ -210,12 +210,12 @@ s32 chtntdetonator_entrypoint_1(Actor *actor, s32 flag)
     Actor *detonator;
     s32 found;
 
-if (func_800DA298(flag) != 0) {
+if (flag_getValue(flag) != 0) {
     found = _subaddiefind_entrypoint_7(actor, 0x149, 0x320);
     if (found != -1) {
         func_800FFA88(actor->unk3C);
     }
-    func_800FFAB0(actor);
+    actor_mark_delete(actor);
     return 0;
 }
 

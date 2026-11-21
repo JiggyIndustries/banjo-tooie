@@ -26,7 +26,7 @@ s32 subaddiemarker_entrypoint_0(s32 unk_0, void *search_pos, MarkerSearchResult 
         out->scale = _gspropmarker_entrypoint_3(B_808001E0_subaddiemarker[i]);
         out->yaw = (f32) (*(u32 *) (B_808001E0_subaddiemarker[i] + 0xC) >> 23);
         out->type = (u32) *(u16 *) (B_808001E0_subaddiemarker[i] + 6) >> 7;
-        func_800EE88C(out->pos, B_808001E0_subaddiemarker[i]);
+        ml_vec3s_to_vec3f(out->pos, B_808001E0_subaddiemarker[i]);
         out++;
     }
     return count;
@@ -46,7 +46,7 @@ s32 subaddiemarker_entrypoint_1(s32 unk_0, f32 *search_pos, s32 type, MarkerSear
             out->scale = _gspropmarker_entrypoint_3(B_808001E0_subaddiemarker[i]);
             out->yaw = (f32) (*(u32 *) (B_808001E0_subaddiemarker[i] + 0xC) >> 23);
             out->type = (u32) *(u16 *) (B_808001E0_subaddiemarker[i] + 6) >> 7;
-            func_800EE88C(out->pos, B_808001E0_subaddiemarker[i]);
+            ml_vec3s_to_vec3f(out->pos, B_808001E0_subaddiemarker[i]);
             out++;
             found++;
         }

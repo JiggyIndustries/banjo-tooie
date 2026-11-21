@@ -5,7 +5,7 @@
 extern int D_80800230_chlavaentrancebridge[];
 extern s32 D_80800220_chlavaentrancebridge[];
 extern s32 D_80800228_chlavaentrancebridge[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800EDCEC(s32, f32);
 extern void func_800E15CC(s32, f32, f32);
 extern void func_80018820(s32, f32, f32);
@@ -19,7 +19,7 @@ s32 func_80800010_chlavaentrancebridge(Actor *actor, s32 msg, s32 param_2)
 {
     switch (msg) {
         case 0x95:
-            if (func_800DA298(0x391))
+            if (flag_getValue(0x391))
                 func_80101FDC(actor, 4);
             break;
         case 0x60:
@@ -45,7 +45,7 @@ void func_8080008C_chlavaentrancebridge(Actor *actor)
         case 2:
             _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                             &D_80800220_chlavaentrancebridge);
-            *(f32 *) ((u8 *) actor + 0x58) += 450.0f * func_800D8FF8();
+            *(f32 *) ((u8 *) actor + 0x58) += 450.0f * time_getDelta();
             if (*(f32 *) ((u8 *) actor + 0x58) >= 0.0f) {
                 *(f32 *) ((u8 *) actor + 0x58) = 0.0f;
                 func_80101FDC(actor, 4);

@@ -5,16 +5,16 @@
 #include "common.h"
 #include "playerstate.h"
 
-extern f32 func_8009C150(PlayerState *);
-extern f32 func_800964DC(PlayerState *);
+extern f32 player_getCoordVertical(PlayerState *);
+extern f32 player_getWaterHeight(PlayerState *);
 extern void bastick_setZoneMax(s32, s32, f32);
 extern void func_8009BB24(s32, f32 *);
-extern f32 func_800EEF94(f32 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_vec3f_magnitude(f32 *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_8009BFCC(PlayerState *);
 extern f32 yaw_get(PlayerState *);
-extern f32 func_800D8FF8(void);
-extern f32 func_800F0E00(f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_max_f(f32, f32);
 extern void func_800EF4E4(f32 *, f32, f32, f32, f32, f32);
 extern f32 bastick_getX(PlayerState *);
 extern void yaw_setVelocityBounded(PlayerState *, f32, f32);
@@ -23,7 +23,7 @@ extern f32 yaw_getIdeal(PlayerState *);
 extern void yaw_setIdeal(PlayerState *, f32);
 extern f32 _bafpctrl_entrypoint_3(PlayerState *);
 extern f32 bastick_getY(PlayerState *);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void func_8009BFE4(PlayerState *, f32, f32);
 extern void func_8009BF5C(PlayerState *, f32);
 void baswim_entrypoint_7();
@@ -38,8 +38,8 @@ s32 baswim_entrypoint_0()
 // True when the player is within 100 units below the surface.
 s32 baswim_entrypoint_1(s32 player)
 {
-    f32 surface_y = func_800964DC(player);
-    return surface_y - func_8009C150(player) < 100.0f;
+    f32 surface_y = player_getWaterHeight(player);
+    return surface_y - player_getCoordVertical(player) < 100.0f;
 }
 
 int baswim_entrypoint_2(PlayerState *player)
@@ -47,7 +47,7 @@ int baswim_entrypoint_2(PlayerState *player)
     f32 y;
 
     return func_80096544(player) != 0 &&
-           (y = func_8009C150(player)) > func_800964DC(player) - 130.0f;
+           (y = player_getCoordVertical(player)) > player_getWaterHeight(player) - 130.0f;
 }
 
 // Paddle selection: 1 or 2 for one button, 3 for both (needs the Fast Swimming ability), 0 for none.
@@ -57,7 +57,7 @@ int baswim_entrypoint_3(s32 player)
     s32 held_9;
     held_8 = bakey_held(player, 8);
     held_9 = bakey_held(player, 9);
-    if (func_800C6E38(0x30) && held_8 && held_9) {
+    if (ability_getValue(0x30) && held_8 && held_9) {
         return 3;
     }
     if (held_9) {
@@ -100,10 +100,10 @@ s32 unk_0;
             return;
         }
         _bafpctrl_entrypoint_16(player, 2);
-        if (!func_800C6E38(0x1F)) {
+        if (!ability_getValue(0x1F)) {
             count = 1;
         }
-        if ((unk_0 == 0) && (func_800A3274(player) == 0xA)) {
+        if ((unk_0 == 0) && (player_getTransformation(player) == 0xA)) {
             count++;
         }
         if (count != 0) {
@@ -149,8 +149,8 @@ void baswim_entrypoint_11(PlayerState *player)
     yaw_rate = 4.3f;
     max_roll = 45.0f;
     yaw_setVelocityBounded(player, 250.0f, 20.0f);
-    baroll_setIdeal(player, func_800F10B4(stick_x, -1.0f, 1.0f, -max_roll, max_roll));
-    yaw_delta = func_800F10B4(stick_x, -1.0f, 1.0f, yaw_rate, -yaw_rate);
+    baroll_setIdeal(player, ml_map_f(stick_x, -1.0f, 1.0f, -max_roll, max_roll));
+    yaw_delta = ml_map_f(stick_x, -1.0f, 1.0f, yaw_rate, -yaw_rate);
     yaw_delta *= _bafpctrl_entrypoint_3(player);
     yaw_setIdeal(player, yaw_getIdeal(player) + yaw_delta);
 }
@@ -159,7 +159,7 @@ f32 func_808003B8_baswim(s32 player)
 {
     f32 velocity[3];
     func_8009BB24(player, velocity);
-    func_800F10B4(func_800EEF94(velocity), 50.0f, 200.0f, 0.0f, 1.0f);
+    ml_map_f(ml_vec3f_magnitude(velocity), 50.0f, 200.0f, 0.0f, 1.0f);
 }
 
 // Stick Y sets the pitch.
@@ -168,15 +168,15 @@ void baswim_entrypoint_12(PlayerState *player)
     f32 rate;
     f32 input;
 
-    rate = func_800F1214(func_808003B8_baswim(player), 140.0f, 90.0f);
+    rate = ml_mapNormal_f(func_808003B8_baswim(player), 140.0f, 90.0f);
     input = _bafpctrl_entrypoint_3(player);
-    rate *= func_800F10B4(input, 0.1f, 1.0f, input * input, 1.0f);
+    rate *= ml_map_f(input, 0.1f, 1.0f, input * input, 1.0f);
     func_8009BFE4(player, rate, 1.6f);
     input = bastick_getY(player);
     if (input < 0.0f) {
-        func_8009BF5C(player, func_800F10B4(input, -1.0f, 0.0f, 275.0f, 360.0f));
+        func_8009BF5C(player, ml_map_f(input, -1.0f, 0.0f, 275.0f, 360.0f));
     } else {
-        func_8009BF5C(player, func_800F10B4(input, 0.0f, 1.0f, 0.0f, 85.0f));
+        func_8009BF5C(player, ml_map_f(input, 0.0f, 1.0f, 0.0f, 85.0f));
     }
 }
 
@@ -189,8 +189,8 @@ void baswim_entrypoint_13(PlayerState *player)
     func_800EF4E4(velocity, pitch, yaw_get(player), 0.0f, 0.0f,
                   (*(f32 **) ((u8 *) player + 0x134))[0]);
     (*(f32 **) ((u8 *) player + 0x134))[0] =
-        func_800F0E00((*(f32 **) ((u8 *) player + 0x134))[0] -
-                          (*(f32 **) ((u8 *) player + 0x134))[1] * func_800D8FF8(),
+        ml_max_f((*(f32 **) ((u8 *) player + 0x134))[0] -
+                          (*(f32 **) ((u8 *) player + 0x134))[1] * time_getDelta(),
                       0.0f);
     func_8009B94C(player, velocity);
     func_8009BA9C(player, velocity);

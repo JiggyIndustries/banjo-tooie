@@ -22,7 +22,7 @@ gDPSetColor(pkt, G_SETFOGCOLOR, _SHIFTL(r, 24, 8) | _SHIFTL(g, 16, 8) | _SHIFTL(
         gImmp1(pkt, 0xF1, _SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16)); \
 }
 
-extern PlayerState *func_800F53D0(u32);
+extern PlayerState *character_getPlayerState(u32);
 typedef struct {
     u8 pad_0[4];
     s16 x;
@@ -45,7 +45,7 @@ typedef struct {
 } RadarView211;
 extern s16 D_80800E30_scradar[];
 extern u8 D_80800E3C_scradar[][2];
-extern void func_800F5A00(s32, f32 *);
+extern void character_getCoords(s32, f32 *);
 extern f32 func_800F5F24(u32);
 typedef struct {
     f32 height;
@@ -56,10 +56,10 @@ typedef struct {
     u8 player;
 } RadarBlip;
 extern void func_800E253C(f32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern f32 func_80013B70(f32, f32, f32);
-extern f32 func_800136E4(f32);
-extern f32 func_800137F4(f32);
+extern f32 ml_normalizeAngle_f(f32);
+extern f32 ml_sin2f(f32);
 extern f32 func_80013788();
 extern f32 func_800F0DC0(f32, f32);
 
@@ -163,13 +163,13 @@ s32 func_8080074C_scradar(u8 *output, u8 r, u8 g, u8 b)
 // Blip kind: 3/4 for special forms (character 0xC/6), 2 for state 0x20, else 1.
 s32 func_80800768_scradar(u32 player)
 {
-    switch (func_800F5410(player)) {
+    switch (character_getTransform(player)) {
         case 0xC:
             return 3;
         case 6:
             return 4;
     }
-    if (func_8009E674(func_800F53D0(player), 0x20)) {
+    if (func_8009E674(character_getPlayerState(player), 0x20)) {
         return 2;
     }
     return 1;
@@ -184,15 +184,15 @@ void func_808007D4_scradar(RadarBlip *blip, f32 *viewer_pos, f32 viewer_angle)
     f32 value;
 
     player = blip->player;
-    func_800F5A00(player, rel_pos);
-    func_800EFB24(rel_pos, viewer_pos, rel_pos);
+    character_getCoords(player, rel_pos);
+    ml_getdiff_vec3f(rel_pos, viewer_pos, rel_pos);
     dist = sqrtf(rel_pos[0] * rel_pos[0] + rel_pos[2] * rel_pos[2]);
-    value = func_800136E4(func_80013B70(rel_pos[0], rel_pos[2], dist) - viewer_angle);
+    value = ml_normalizeAngle_f(func_80013B70(rel_pos[0], rel_pos[2], dist) - viewer_angle);
     if (dist > 5000.0f) {
         dist = 5000.0f;
     }
     dist *= 0.01f;
-    blip->x = -func_800137F4(value) * dist;
+    blip->x = -ml_sin2f(value) * dist;
     blip->y = -func_80013788() * dist;
     blip->kind = func_80800768_scradar(player);
     switch (blip->kind) {
@@ -250,7 +250,7 @@ void scradar_entrypoint_0(void)
         if (func_800F6438(player)) {
             viewer = func_800A940C(player);
             team = _gcstatusDll_entrypoint_16(viewer);
-            shade = func_80092258(func_800F53D0(player));
+            shade = func_80092258(character_getPlayerState(player));
             for (view_idx = 0; view_idx < view_count; view_idx++) {
                 view = &B_80800E50_scradar[view_idx];
                 if (_gcstatusDll_entrypoint_16(view_idx) == team) {
@@ -280,7 +280,7 @@ void scradar_entrypoint_0(void)
             cur_view->friends[0].y = 0;
             cur_view->friends[0].kind = 0;
             icon = &cur_view->friends[0];
-            func_800F5A00(cur_view->friends[0].player, viewer_pos.f);
+            character_getCoords(cur_view->friends[0].player, viewer_pos.f);
             viewer_angle = func_800F5F24(icon->player) + 180.0f;
             for (k = 1; k < cur_view->friend_count; k++) {
                 icon = (RadarIcon211 *) ((u8 *) cur_view + (k << 4) + 0x10);
@@ -311,8 +311,8 @@ void scradar_entrypoint_1(Gfx **gfx)
             func_800E253C(1.25f);
             func_800E257C(view->unk_8);
             func_800E2434(1);
-            fb = func_800A7180();
-            func_800E30E0(fb, func_800D674C(view->sprite_id), 0, view);
+            fb = graphics_getGraphicsBuffer();
+            draw_2D_Image(fb, asset_load(view->sprite_id), 0, view);
         }
     }
     func_800B9990(gfx);

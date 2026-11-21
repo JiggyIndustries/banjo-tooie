@@ -29,10 +29,10 @@ s32 func_80800018_chmermaidstatue(s32 statue)
     section = _subaddiesect_entrypoint_1();
     *(s32 **) (statue + 0x30) = section;
     _subaddiesect_entrypoint_2(statue, section, 0);
-    func_800DA7A8(0x6B1, 0, 3);
+    flag_setMultipleValue(0x6B1, 0, 3);
     func_80109EEC(statue, 0x40);
-    if (func_800DA298(0x18D) != 0) {
-        func_8010A570(statue);
+    if (flag_getValue(0x18D) != 0) {
+        actor_disableCollision(statue);
         func_80101FDC(statue, 2);
     }
 }
@@ -66,14 +66,14 @@ s32 func_808000E0_chmermaidstatue(Actor *statue, s32 msg, s32 arg)
 int func_80800150_chmermaidstatue()
 {
     s32 order;
-    if (!func_800DA298(0x6AE)) {
-        order = func_800DC128(0, 3);
-        func_800DA7A8(0x6AF, order, 2);
-        func_800DA544(0x6AE);
+    if (!flag_getValue(0x6AE)) {
+        order = rand_iBounded(0, 3);
+        flag_setMultipleValue(0x6AF, order, 2);
+        flag_setValueTrue(0x6AE);
         return order;
     }
     {
-        return func_800DA564(0x6AF, 2);
+        return flag_getMultipleValue(0x6AF, 2);
     }
 }
 
@@ -84,24 +84,24 @@ void func_808001B0_chmermaidstatue(statue) Actor *statue;
     s32 order;
     s32 input_count;
     statue_idx = statue->unk74_7 - 50;
-    input_count = func_800DA564(0x6B1, 3);
+    input_count = flag_getMultipleValue(0x6B1, 3);
     if (input_count != 6) {
         order = func_80800150_chmermaidstatue();
         if (statue_idx == D_80800330_chmermaidstatue[order][input_count]) {
             input_count++;
-            func_800DA7A8(0x6B1, input_count, 3);
+            flag_setMultipleValue(0x6B1, input_count, 3);
             if (input_count == 6) {
-                if (!func_800DA298(0x18D)) {
+                if (!flag_getValue(0x18D)) {
                     func_800FC660(0x10);
                     _capod_entrypoint_13(statue->unk0, 0, 0x1E, 0x10);
-                    func_80101180(0x3C1, 7, 0);
-                    func_800DA544(0x18D);
+                    event_sendToActorsOfType(0x3C1, 7, 0);
+                    flag_setValueTrue(0x18D);
                 }
             } else {
                 func_800FC660(0xE);
             }
         } else {
-            func_800DA7A8(0x6B1, 0, 3);
+            flag_setMultipleValue(0x6B1, 0, 3);
             func_800FC660(0xF);
         }
     }

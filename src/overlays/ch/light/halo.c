@@ -3,9 +3,9 @@
 #include "common.h"
 
 extern void *D_808006A8_chlighthalo;
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 func_800E8918(s32, s32, s32, f32 *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800E2AA4(void *, s32, s32, s32, f32 *, f32 *);
 typedef struct Mass46HaloRange {
     f32 inner;
@@ -59,18 +59,18 @@ void func_80800068_chlighthalo(Actor *actor, void *gfx)
                     304.0f + actor->scale * 30.0f < screen[0]) {
                     fade_x = -1.0f;
                 } else if (screen[0] <= 0.0f && actor->scale * -30.0f <= screen[0]) {
-                    fade_x = func_800F10B4(screen[0], 0.0f, actor->scale * -30.0f, 1.0f, 0.0f);
+                    fade_x = ml_map_f(screen[0], 0.0f, actor->scale * -30.0f, 1.0f, 0.0f);
                 } else if (304.0f <= screen[0] && screen[0] <= 304.0f + actor->scale * 30.0f) {
-                    fade_x = func_800F10B4(screen[0], 304.0f, 304.0f + actor->scale * 30.0f,
+                    fade_x = ml_map_f(screen[0], 304.0f, 304.0f + actor->scale * 30.0f,
                                            1.0f, 0.0f);
                 }
                 if (screen[1] < actor->scale * -30.0f ||
                     228.0f + actor->scale * 30.0f < screen[1]) {
                     fade_y = -1.0f;
                 } else if (screen[1] <= 0.0f && actor->scale * -30.0f <= screen[1]) {
-                    fade_y = func_800F10B4(screen[1], 0.0f, actor->scale * -30.0f, 1.0f, 0.0f);
+                    fade_y = ml_map_f(screen[1], 0.0f, actor->scale * -30.0f, 1.0f, 0.0f);
                 } else if (228.0f <= screen[1] && screen[1] <= 228.0f + actor->scale * 30.0f) {
-                    fade_y = func_800F10B4(screen[1], 228.0f, 228.0f + actor->scale * 30.0f,
+                    fade_y = ml_map_f(screen[1], 228.0f, 228.0f + actor->scale * 30.0f,
                                            1.0f, 0.0f);
                 }
                 // Matching: the duplicated comparison is needed for the match.
@@ -92,12 +92,12 @@ void func_80800068_chlighthalo(Actor *actor, void *gfx)
     actor->alpha = (actor->alpha + target_alpha) >> 1;
     if (result == 1) {
         _subaddiedraw25d_entrypoint_0(actor);
-        func_800EFA4C(scale_vec, actor->scale, actor->scale, actor->scale);
+        ml_vec3f_assign_value(scale_vec, actor->scale, actor->scale, actor->scale);
         func_800E2588(0);
         func_800E24F8(*(u8 *) ((u8 *) actor + 0x98), *(u8 *) ((u8 *) actor + 0x99),
                       *(u8 *) ((u8 *) actor + 0x9A));
         func_800E257C(actor->alpha);
-        func_800E2AA4(gfx, func_800D674C(actor->unk0->unk14), 0, 0, actor->position,
+        func_800E2AA4(gfx, asset_load(actor->unk0->unk14), 0, 0, actor->position,
                       scale_vec);
         actor->unk64_20 = 1;
     } else {

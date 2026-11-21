@@ -14,7 +14,7 @@ extern void anctrl_setDuration(void *, f32);
 // Init: claims a collectible light slot for the jiggy.
 void func_80800000_chjigsawdance(Actor *actor)
 {
-    if (func_800CFA70((s32) actor->unk50, 1) != -1) {
+    if (collectable_getSpecialColorIdx_DUPE((s32) actor->unk50, 1) != -1) {
         actor->unk6C_0 = func_800C8A98();
         func_800CF9E4((s32) actor->unk50, 1, actor->unk6C_0);
         func_800C8CB8(actor->unk6C_0, (u8 *) actor + 4);

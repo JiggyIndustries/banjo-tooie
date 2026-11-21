@@ -2,8 +2,8 @@
 // Clockwork Kazooie player, on message or timeout it explodes.
 #include "common.h"
 
-extern void *func_80100094(Actor *, u32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 typedef struct {
     u8 pad_0[0x38];
     u32 pad_1 : 12;
@@ -17,7 +17,7 @@ typedef union {
 } EggFloatWord1446;
 extern void _cheggsplode_entrypoint_2(f32 *, f32, s32, s32, s32);
 extern void *func_8001B798(s32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 typedef struct {
     u8 pad_0[0x2C];
     s16 history_handle;
@@ -28,7 +28,7 @@ typedef struct {
     u32 pad_1;
     f32 age;
 } ClockworkEmitState1408;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void _fxegg_entrypoint_4(f32 *, f32);
 typedef struct {
     u8 pad_0[0x39];
@@ -55,7 +55,7 @@ void cheggclockwork_entrypoint_3();
 
 void func_80800000_cheggclockwork(s32 *actor)
 {
-    s16 unk_0 = *(s16 *) ((char *) func_80100094(actor, 0) + 0x3A);
+    s16 unk_0 = *(s16 *) ((char *) actor_getAdditionalMem(actor, 0) + 0x3A);
     func_800F7BC8(unk_0, 0x4D, *actor);
     func_808007B4_cheggclockwork(actor);
     _suegg_entrypoint_2(actor);
@@ -68,13 +68,13 @@ void func_80800048_cheggclockwork(actor) Actor *actor;
     f32 interval;
     f32 pos[3];
 
-    data = func_80100094(actor, 0);
-    data->timer -= func_800D8FF8();
-    interval = func_800F10B4(data->age, 0, 2.0f, 0.0333f, 0.1f);
+    data = actor_getAdditionalMem(actor, 0);
+    data->timer -= time_getDelta();
+    interval = ml_map_f(data->age, 0, 2.0f, 0.0333f, 0.1f);
     if (data->timer <= 0.0f) {
         do {
             data->timer += interval;
-            func_800EE7F8(pos, actor->position);
+            ml_vec3f_copy(pos, actor->position);
             _fxegg_entrypoint_4(pos, actor->scale);
         } while (data->timer <= 0.0f);
     }
@@ -85,7 +85,7 @@ void func_80800124_cheggclockwork(Actor *actor)
 {
     u8 *data;
     s32 result;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     result = 0;
     if (_suegg_entrypoint_9(actor, 0)) {
         if (func_800F693C(*(s16 *) (data + 0x3A)))
@@ -93,12 +93,12 @@ void func_80800124_cheggclockwork(Actor *actor)
         else
             result = 1;
     } else {
-        actor->scale = func_800F10B4(*(f32 *) (data + 0x30), 0.0f, 0.134f, 0.1f, 0.25f);
+        actor->scale = ml_map_f(*(f32 *) (data + 0x30), 0.0f, 0.134f, 0.1f, 0.25f);
         if (_sueggmove_entrypoint_3(actor)) {
             _suegg_entrypoint_23(actor);
             result = 1;
         }
-        if (func_800EEEA8((f32 *) ((u8 *) actor + 0x28)))
+        if (ml_vec3f_is_zero((f32 *) ((u8 *) actor + 0x28)))
             result = 1;
         if (*(f32 *) (data + 0x30) > 1.0f) {
             _suegg_entrypoint_3(actor);
@@ -119,7 +119,7 @@ int func_80800270_cheggclockwork(actor)
 s32 actor;
 {
     Actor *data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (func_800DB9B0() != 0) {
         return 0;
     }
@@ -136,7 +136,7 @@ void func_808002DC_cheggclockwork(Actor *actor, s32 result)
 {
     Actor *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (result) {
         case 1:
             if (func_80800270_cheggclockwork(actor) != 0) {
@@ -150,7 +150,7 @@ void func_808002DC_cheggclockwork(Actor *actor, s32 result)
             cheggclockwork_entrypoint_3(func_8001B798(*(s16 *) ((char *) data + 0x2C)),
                                         *(s32 **) ((char *) actor + 0x48),
                                         *(s16 *) ((char *) data + 0x3A), 1);
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return;
         case 3:
             _suegg_entrypoint_3(actor);
@@ -161,7 +161,7 @@ s32 func_808003B4_cheggclockwork(Actor *actor, s32 msg, s32 result)
 {
     ClockworkEggEventState *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 5:
             func_808002DC_cheggclockwork(actor, 2);
@@ -198,7 +198,7 @@ Actor *cheggclockwork_entrypoint_1(f32 *origin, f32 *pos, f32 *unk_2, s32 unk_3,
 
     _sueggmove_entrypoint_10(origin, pos, unk_2, unk_3);
     egg = _suegg_entrypoint_11(0x15E, pos, unk_3);
-    data = (ClockworkEggLaunchState *) func_80100094(egg, 0);
+    data = (ClockworkEggLaunchState *) actor_getAdditionalMem(egg, 0);
     func_808007DC_cheggclockwork(egg, origin);
     data->unk_39 = unk_4;
     egg->scale = 0.134f;
@@ -243,27 +243,27 @@ void func_808006E8_cheggclockwork(actor) Actor *actor;
 {
     f32 *history;
 
-    history = func_8001B798(((ClockworkData *) func_80100094(actor, 0))->history_handle);
+    history = func_8001B798(((ClockworkData *) actor_getAdditionalMem(actor, 0))->history_handle);
     if (!func_800F6DE0(actor->position)) {
         if (func_800F6DE0(history)) {
-            func_800EE7F8(actor->position, history);
+            ml_vec3f_copy(actor->position, history);
             return;
         }
         if (func_800F6DE0(history + 3)) {
-            func_800EE7F8(actor->position, history + 3);
+            ml_vec3f_copy(actor->position, history + 3);
             return;
         }
         if (func_800F6DE0(history + 6)) {
-            func_800EE7F8(actor->position, history + 6);
+            ml_vec3f_copy(actor->position, history + 6);
             return;
         }
-        func_800EE7F8(actor->position, history + 6);
+        ml_vec3f_copy(actor->position, history + 6);
     }
 }
 
 void func_808007B4_cheggclockwork(actor) s32 actor;
 {
-    func_8001B754((*(s16 *) ((s8 *) (func_80100094(actor, 0)) + 0x2C)));
+    func_8001B754((*(s16 *) ((s8 *) (actor_getAdditionalMem(actor, 0)) + 0x2C)));
 }
 
 // Allocates the 3-point position history and fills it with pos
@@ -271,12 +271,12 @@ void func_808007DC_cheggclockwork(Actor *actor, f32 *pos)
 {
     ClockworkData *data;
     f32 *history;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     data->history_handle = func_8001B668(0, 0x24);
     history = func_8001B798(data->history_handle);
-    func_800EE7F8(history, pos);
-    func_800EE7F8(history + 3, pos);
-    func_800EE7F8(history + 6, pos);
+    ml_vec3f_copy(history, pos);
+    ml_vec3f_copy(history + 3, pos);
+    ml_vec3f_copy(history + 6, pos);
 }
 
 // Shifts the position history and stores the current position
@@ -285,11 +285,11 @@ void func_80800850_cheggclockwork(actor) Actor *actor;
     ClockworkData *data;
     f32 *history;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     history = func_8001B798(data->history_handle);
-    func_800EE7F8(history + 6, history + 3);
-    func_800EE7F8(history + 3, history);
-    func_800EE7F8(history, actor->position);
+    ml_vec3f_copy(history + 6, history + 3);
+    ml_vec3f_copy(history + 3, history);
+    ml_vec3f_copy(history, actor->position);
 }
 
 extern void func_80105834();

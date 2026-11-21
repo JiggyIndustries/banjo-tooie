@@ -7,17 +7,17 @@
 // from the ROM.
 
 extern void *D_808002CC_chfloorbubbles;
-extern void *func_80100094(Actor *, s32);
-extern f32 func_800DC0C0(void);
-extern s32 func_800DC128(s32, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
+extern f32 rand_f(void);
+extern s32 rand_iBounded(s32, s32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
 extern u8 D_80800270_chfloorbubbles[];
 typedef struct {
     f32 x;
     f32 yz[2];
 } FloorBubblePoint;
-extern f32 func_800DC178(f32, f32);
-extern void func_800EEB9C(void *, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_vec3f_getVecFromYaw(void *, f32, f32);
 extern void _subaddie3d_entrypoint_0(void *, f32, f32, void *);
 extern void _subaddie3d_entrypoint_1(void *, f32, f32, void *);
 
@@ -28,15 +28,15 @@ void func_80800000_chfloorbubbles(Actor *actor)
     s32 variant;
     s32 emitter;
 
-    points = func_80100094(actor, 0);
-    if (func_800DC0C0() < 0.1f) {
-        variant = func_800DC128(0, 5);
+    points = actor_getAdditionalMem(actor, 0);
+    if (rand_f() < 0.1f) {
+        variant = rand_iBounded(0, 5);
         emitter = func_800B53A4(variant);
         func_800BABB8(emitter, points[actor->unk6C_0], NULL, 1.0f, D_80800270_chfloorbubbles);
         func_800BA568(emitter, (s16) ((f32 *) actor->actorData)[1]);
         func_800BA22C(emitter, variant);
-        if (func_800DC0C0() < 0.75f) {
-            actor->unk6C_0 = func_800DC128(0, 10);
+        if (rand_f() < 0.75f) {
+            actor->unk6C_0 = rand_iBounded(0, 10);
         }
     }
 }
@@ -48,12 +48,12 @@ void func_8080010C_chfloorbubbles(Actor *actor)
     s32 i;
     f32 angle;
 
-    points = func_80100094(actor, 0);
+    points = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 10; i++) {
-        angle = func_800DC178(0.0f, 359.0f);
-        func_800EEB9C(&points[i], angle,
-                      func_800DC178(0.0f, (f32) (s32) (actor->unk74_7 * 10)));
-        func_800EF04C(&points[i], actor->position);
+        angle = rand_fBounded(0.0f, 359.0f);
+        ml_vec3f_getVecFromYaw(&points[i], angle,
+                      rand_fBounded(0.0f, (f32) (s32) (actor->unk74_7 * 10)));
+        ml_vec3f_add(&points[i], actor->position);
         _subaddie3d_entrypoint_0(&points[i], 100.0f, -100.0f, points[i].yz);
     }
     _subaddie3d_entrypoint_1(actor->position, 500.0f, 0.0f, (u8 *) actor + 0x1C);

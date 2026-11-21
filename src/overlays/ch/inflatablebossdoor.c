@@ -16,8 +16,8 @@ void func_8080000C_chinflatablebossdoor(Actor *door)
     s32 replay;
 
     // Door state depends on the retry flag, BK allowed and replay mode.
-    retry_flag = func_800DA298(FLAG_17F_RETRY_BOSS_MR_PATCH);
-    allow_bk = func_800F64A4(func_800F54E4(), ALLOW_BK);
+    retry_flag = flag_getValue(FLAG_17F_RETRY_BOSS_MR_PATCH);
+    allow_bk = character_includedInTransformMask(character_getActiveIndex(), ALLOW_BK);
     replay = func_800D395C();
     if (_glcutDll_entrypoint_20() != 0) {
         func_80101FDC(door, 1U);

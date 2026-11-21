@@ -33,13 +33,13 @@ typedef struct {
     u8 local_3;
 } MapSectionListInit50;
 extern void *func_800BF704(void);
-extern void func_800EE780(f32 *, f32 *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF04C(f32 *, f32 *);
-extern void func_800EF3DC(f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern void ml_vec3f_subtract(f32 *, f32 *);
 extern f32 D_808029B0_gcmapsects[3];
-extern f32 func_800EEAD4(f32 *, f32 *);
-extern void func_800EF334(f32 *, f32);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 typedef struct {
     u8 pad_0[0x44];
     void *local_0;
@@ -130,7 +130,7 @@ typedef struct {
     u8 pad_1[0xB];
     u8 count;
 } MapSectionBoundsList;
-extern s32 func_800EFFB4(f32 *, f32, f32 *);
+extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
 typedef struct Mass43CullSection {
     u8 pad_0[0xC];
     f32 local_0[3];
@@ -213,8 +213,8 @@ typedef struct {
     u8 pad_0[0x68];
     MapSectionLinks *local_0;
 } MapSectionState;
-extern void func_8008FE68(f32 *);
-extern u32 func_800F54E4(void);
+extern void activePlayer_getCoords(f32 *);
+extern u32 character_getActiveIndex(void);
 extern void func_800F4CC0(s32);
 extern void func_800F4CEC(s32, s32);
 typedef struct {
@@ -246,7 +246,7 @@ typedef struct MapSectionListUpdate50 {
     u8 local_13[3];
     u8 local_14;
 } MapSectionListUpdate50;
-extern MapId func_800EA05C(void);
+extern MapId map_getCurrent(void);
 extern void _gcmapsects_lagoontop_entrypoint_0(void);
 extern void _gcmapsects_lagoonmid_entrypoint_0(void);
 extern void _gcmapsects_lagoonbot_entrypoint_0(void);
@@ -298,7 +298,7 @@ typedef struct {
     u8 pad_1[0xB];
     u8 local_1;
 } MapSectionRenderList;
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 extern void *func_800B2720(void *);
 extern void *func_800B2840(void *);
 extern s32 func_800AD2C8(void *, void *, void *, void *,
@@ -387,16 +387,16 @@ void gcmapsects_entrypoint_0(s16 opaque_model, s16 translucent_model, f32 *origi
     s32 slot;
     list = func_800BF704();
     slot = list->local_3;
-    func_800EE7F8(list->local_1[slot].local_0, origin);
-    func_800EE7F8(list->local_1[slot].local_1, box_min);
-    func_800EE7F8(list->local_1[slot].local_2, box_max);
-    func_800EF3DC(list->local_1[slot].local_1, D_808029B0_gcmapsects);
-    func_800EF04C(list->local_1[slot].local_2, D_808029B0_gcmapsects);
-    func_800EE780(list->local_1[slot].local_3, list->local_1[slot].local_1,
+    ml_vec3f_copy(list->local_1[slot].local_0, origin);
+    ml_vec3f_copy(list->local_1[slot].local_1, box_min);
+    ml_vec3f_copy(list->local_1[slot].local_2, box_max);
+    ml_vec3f_subtract(list->local_1[slot].local_1, D_808029B0_gcmapsects);
+    ml_vec3f_add(list->local_1[slot].local_2, D_808029B0_gcmapsects);
+    ml_vec3f_sum(list->local_1[slot].local_3, list->local_1[slot].local_1,
                   list->local_1[slot].local_2);
-    func_800EF334(list->local_1[slot].local_3, 0.5f);
+    ml_vec3f_apply_scale(list->local_1[slot].local_3, 0.5f);
     list->local_1[slot].local_4 =
-        func_800EEAD4(list->local_1[slot].local_3, list->local_1[slot].local_1);
+        ml_vec3f_distance(list->local_1[slot].local_3, list->local_1[slot].local_1);
     list->local_1[slot].local_7 = opaque_model;
     list->local_1[slot].local_8 = translucent_model;
     list->local_1[slot].local_6[0] = 255;
@@ -436,7 +436,7 @@ void func_80800250_gcmapsects(u8 *manager, s32 sect_index)
     if (*(s32 *) ((s8 *) sect + 0x44) == 0) {
         opaque_id = *(u16 *) ((s8 *) sect + 0x40);
         if (opaque_id != 0) {
-            opaque_asset = func_800D674C(opaque_id & 0xFFFFFFFF);
+            opaque_asset = asset_load(opaque_id & 0xFFFFFFFF);
         // Matching: the `^ 0` is needed for the match.
             asset = opaque_asset ^ 0;
             if (func_800B27FC(opaque_asset) != 0) {
@@ -450,7 +450,7 @@ void func_80800250_gcmapsects(u8 *manager, s32 sect_index)
     if (*(s32 *) ((s8 *) sect + 0x48) == 0) {
         translucent_id = *(u16 *) ((s8 *) sect + 0x42);
         if (translucent_id) {
-            translucent_asset = func_800D674C(translucent_id);
+            translucent_asset = asset_load(translucent_id);
             asset = translucent_asset;
             if (func_800B27FC(translucent_asset) != 0) {
                 *(s32 *) ((s8 *) (*(s32 *) ((s8 *) manager + 0x68) + offset) + 0x48) =
@@ -524,7 +524,7 @@ void func_808005D0_gcmapsects(CodexMapSectionContext65 *manager, s32 sect_index,
             if (manager->local_0[sect_index].local_0[i] && (manager->local_1 & (1 << i)) &&
                 !manager->local_0[sect_index].local_1[i]) {
                 if (func_800B274C(i
-                                      ? func_800D674C(manager->local_0[sect_index].local_0[i])
+                                      ? asset_load(manager->local_0[sect_index].local_0[i])
                                       : model_asset)) {
                     manager->local_0[sect_index].local_1[i] =
                         _glidmake_entrypoint_5(manager->local_0[sect_index].local_0[i],
@@ -541,7 +541,7 @@ void func_808005D0_gcmapsects(CodexMapSectionContext65 *manager, s32 sect_index,
             if (manager->local_0[sect_index].local_1[i]) {
                 _glid_entrypoint_5(
                     manager->local_0[sect_index].local_1[i],
-                    func_800B2840(i ? func_800D674C(manager->local_0[sect_index].local_0[1])
+                    func_800B2840(i ? asset_load(manager->local_0[sect_index].local_0[1])
                                           : model_asset));
             }
         }
@@ -614,14 +614,14 @@ void func_80800A08_gcmapsects(u8 *manager, s32 load_all)
             model_id = *(u16 *) (sect + 0x40);
             if (model_id && !func_800D73CC(model_id)) {
                 func_800D5B24();
-                func_800D674C(*(u16 *) (*(u8 **) (manager + 0x68) + offset + 0x40));
+                asset_load(*(u16 *) (*(u8 **) (manager + 0x68) + offset + 0x40));
                 func_800D70F8(*(u16 *) (*(u8 **) (manager + 0x68) + offset + 0x40), 1);
                 ((MapSectionLoadedFlags1041 *) (*(u8 **) (manager + 0x68) + offset))->local_0 = 1;
             }
             model_id = *(u16 *) (*(u8 **) (manager + 0x68) + offset + 0x42);
             if (model_id && !func_800D73CC(model_id)) {
                 func_800D5B24();
-                func_800D674C(*(u16 *) (*(u8 **) (manager + 0x68) + offset + 0x42));
+                asset_load(*(u16 *) (*(u8 **) (manager + 0x68) + offset + 0x42));
                 func_800D70F8(*(u16 *) (*(u8 **) (manager + 0x68) + offset + 0x42), 1);
             }
         }
@@ -640,7 +640,7 @@ void func_80800B58_gcmapsects(MapSectCollection *manager)
         if (manager->local_0[i].local_3 &&
             !func_800D73CC(manager->local_0[i].local_0)) {
             if (func_800E488C(manager->local_0[i].local_0)) {
-                func_800D674C(manager->local_0[i].local_0);
+                asset_load(manager->local_0[i].local_0);
                 func_800D70F8(manager->local_0[i].local_0, 1);
                 manager->local_0[i].local_4 = 1;
             } else {
@@ -701,7 +701,7 @@ s32 func_80800DC8_gcmapsects(Mass43MapObject *map, s32 sect_index, f32 *point)
 {
     s32 i;
 
-    if (func_800EFFB4(map->local_0[sect_index].local_2, map->local_0[sect_index].local_3,
+    if (position_isWithinRangeOf(map->local_0[sect_index].local_2, map->local_0[sect_index].local_3,
                       point) &&
         func_800EFED0(map->local_0[sect_index].local_0, map->local_0[sect_index].local_1,
                       point)) {
@@ -747,7 +747,7 @@ s32 gcmapsects_entrypoint_6(MapSectionSearchList *map, f32 *point, f32 *out_valu
     }
     if (search_all) {
         for (i = 0; i < map->local_2; i++) {
-            if (func_800EFFB4(map->local_0[i].local_2, map->local_0[i].local_3,
+            if (position_isWithinRangeOf(map->local_0[i].local_2, map->local_0[i].local_3,
                               point) &&
                 func_800EFED0(map->local_0[i].local_0, map->local_0[i].local_1,
                               point)) {
@@ -800,7 +800,7 @@ s32 func_80801320_gcmapsects(MapSectionActivationList *map, s32 sect_index, f32 
     if (map->local_0[sect_index].local_2) {
         return 1;
     }
-    if (func_800EFFB4(map->local_0[sect_index].local_0, map->local_0[sect_index].local_1,
+    if (position_isWithinRangeOf(map->local_0[sect_index].local_0, map->local_0[sect_index].local_1,
                       point)) {
         map->local_0[sect_index].local_3 = 1;
         map->local_0[sect_index].local_2 = 1;
@@ -836,7 +836,7 @@ s32 gcmapsects_entrypoint_7(f32 *point)
         return i;
     }
     for (i = 0; i < map->local_2; i++) {
-        if (func_800EFFB4(map->local_0[i].local_2, map->local_0[i].local_3,
+        if (position_isWithinRangeOf(map->local_0[i].local_2, map->local_0[i].local_3,
                           point) &&
             func_800EFED0(map->local_0[i].local_0, map->local_0[i].local_1,
                           point)) {
@@ -859,7 +859,7 @@ void func_80801554_gcmapsects(u8 *map)
     s32 found;
     s32 result;
 
-    func_8008FE68(player_pos);
+    activePlayer_getCoords(player_pos);
     if (func_80090128()) {
         if (!map[0x80]) {
             found = -1;
@@ -924,14 +924,14 @@ void func_80801724_gcmapsects(u8 *map, s32 mode)
         case 1:
             break;
         case 2:
-            func_800F4CC0(func_800F54E4());
+            func_800F4CC0(character_getActiveIndex());
     }
     map[0x7F] = mode;
     switch (map[0x7F]) {
         case 1:
             break;
         case 2:
-            func_800F4CEC(func_800F54E4(), 0x77);
+            func_800F4CEC(character_getActiveIndex(), 0x77);
     }
 }
 
@@ -1046,7 +1046,7 @@ void gcmapsects_entrypoint_15(MapSectorManager1358 *map)
     map->local_14 = 0;
     map->local_15 = 0;
     map->local_2 = 0.0f;
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     switch (map_id) {
         case 0x1A7:
             _gcmapsects_lagoontop_entrypoint_0();
@@ -1132,7 +1132,7 @@ if (!model_id) {
     continue;
 }
 
-model = func_800D674C(model_id);
+model = asset_load(model_id);
 
 if (!model) {
     continue;
@@ -1179,7 +1179,7 @@ if (!model_id) {
     continue;
 }
 
-model = func_800D674C(model_id);
+model = asset_load(model_id);
 
 if (model == 0) {
     continue;
@@ -1210,7 +1210,7 @@ s32 gcmapsects_entrypoint_20(MapSectionRenderList *map, void *unk_0, void *unk_1
 
     for (i = 0; i < map->local_1; i++) {
         if (map->local_0[i].local_1) {
-            model = func_800D674C(map->local_0[i].local_0);
+            model = asset_load(map->local_0[i].local_0);
             geo = func_800B2720(model);
             return func_800AD2C8(geo, func_800B2840(model), unk_0, unk_1,
                                  &map->local_0[i], unk_2, unk_3, unk_4);
@@ -1236,7 +1236,7 @@ int gcmapsects_entrypoint_21(u8 *map, f32 *unk_0, f32 *unk_1, void *unk_2, f32 u
         sect = *(u8 **) (map + 0x68);
         do {
             if (((MapSectCollisionQueryFlags *) (sect + 0x4C))->local_0) {
-                model = func_800D674C(*(u16 *) (sect + 0x40));
+                model = asset_load(*(u16 *) (sect + 0x40));
                 geo = func_800B2720(model);
                 return func_800AD894(geo, func_800B2840(model), unk_0, unk_1, unk_2,
                                      (f32 *) (*(u8 **) (map + 0x68) + offset), unk_3);
@@ -1270,7 +1270,7 @@ s32 gcmapsects_entrypoint_22(u8 *map, void *unk_0, void *unk_1, void *unk_2, s32
         do {
             sect = *(u8 **) (map + 0x68) + offset;
             if (((MapSectFlags *) sect)->local_0) {
-                model = func_800D674C(*(u16 *) (sect + 0x40));
+                model = asset_load(*(u16 *) (sect + 0x40));
                 if (model) {
                     func_800D62E4(*(u16 *) (*(u8 **) (map + 0x68) + offset + 0x40));
                     if ((flags & 0x1F00) == 0x1F00) {
@@ -1287,7 +1287,7 @@ s32 gcmapsects_entrypoint_22(u8 *map, void *unk_0, void *unk_1, void *unk_2, s32
                     }
                     if (*(u16 *) (*(u8 **) (map + 0x68) + offset + 0x42)) {
                         model =
-                            func_800D674C(*(u16 *) (*(u8 **) (map + 0x68) + offset + 0x42));
+                            asset_load(*(u16 *) (*(u8 **) (map + 0x68) + offset + 0x42));
                         func_800D62E4(*(u16 *) (*(u8 **) (map + 0x68) + offset + 0x42));
                         trans_geo = func_800B2720(model);
                         if (trans_geo) {
@@ -1322,7 +1322,7 @@ s32 gcmapsects_entrypoint_23(u8 *map, s32 unk_0, s32 unk_1, f32 unk_2, s32 unk_3
         sect = *(u8 **) (map + 0x68) + offset;
 
 if (((MapSection1864 *) sect)->local_0) {
-    model = (void *) func_800D674C(*(u16 *) (sect + 0x40));
+    model = (void *) asset_load(*(u16 *) (sect + 0x40));
     if (model) {
         func_800D62E4(*(u16 *) (*(u8 **) (map + 0x68) + offset + 0x40));
         geo = func_800B2720(model);
@@ -1364,7 +1364,7 @@ int gcmapsects_entrypoint_25(u8 *state, u32 section_idx, s32 arg2, s32 arg3, s32
         return 0;
     func_800BEB58(0);
     offset = section_idx * 0x58;
-    model = func_800D674C(*(u16 *) (*(u8 **) (state + 0x68) + offset + 0x40));
+    model = asset_load(*(u16 *) (*(u8 **) (state + 0x68) + offset + 0x40));
     // Matching: empty block steers IDO's code generation.
     if (1) {
     }
@@ -1382,7 +1382,7 @@ if (hit)
 
 else if (*(u16 *) (*(u8 **) (state + 0x68) + offset + 0x42))
 {
-    model = func_800D674C(*(u16 *) (*(u8 **) (state + 0x68) + offset + 0x42));
+    model = asset_load(*(u16 *) (*(u8 **) (state + 0x68) + offset + 0x42));
     func_800D62E4(*(u16 *) (*(u8 **) (state + 0x68) + offset + 0x42));
     if (func_800B2720(model))
         hit = func_800AB868(func_800B2720(model), func_800B2840(model),
@@ -1410,7 +1410,7 @@ s32 gcmapsects_entrypoint_26(MapSectionRenderList *sections, s32 arg1, f32 arg2,
 func_800BEB58(0);
 for (i = 0; i < sections->local_1; i++) {
     if (sections->local_0[i].local_1) {
-        model = func_800D674C(sections->local_0[i].local_0);
+        model = asset_load(sections->local_0[i].local_0);
         if (model) {
             func_800D62E4(sections->local_0[i].local_0);
             geo = func_800B2720(model);

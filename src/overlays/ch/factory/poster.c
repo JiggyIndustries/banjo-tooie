@@ -13,9 +13,9 @@ int chfactoryposter_entrypoint_0()
 // Despawns at once if flag 0x3D is already set.
 s32 func_8080000C_chfactoryposter(Actor *this)
 {
-    if (func_800DA298(0x3D) != 0) {
+    if (flag_getValue(0x3D) != 0) {
         func_800BF744(2, 2);
-        func_800FFAB0(this);
+        actor_mark_delete(this);
     } else {
         func_800BF744(2, 1);
     }
@@ -25,14 +25,14 @@ s32 func_8080000C_chfactoryposter(Actor *this)
 void func_8080005C_chfactoryposter(Actor *actor)
 {
     f32 player_pos[3];
-    if (actor->unk70_10 == 1 && func_800F6438(func_800F54E4())) {
-        func_800F5A00(func_800F54E4(), player_pos);
+    if (actor->unk70_10 == 1 && func_800F6438(character_getActiveIndex())) {
+        character_getCoords(character_getActiveIndex(), player_pos);
         if (player_pos[0] < actor->position[0]) {
             _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                              D_80800158_chfactoryposter);
             func_800BF744(2, 2);
-            func_800DA544(0x3D);
-            func_800FFAB0(actor);
+            flag_setValueTrue(0x3D);
+            actor_mark_delete(actor);
         }
     }
 }

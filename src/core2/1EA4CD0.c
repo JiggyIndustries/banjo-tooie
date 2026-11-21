@@ -37,7 +37,7 @@ typedef struct {
     s16 unk_1A;
     u8 pad_1C[0x14];
 } E_CB764;
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 typedef s32 (*Fn800CB7C4)(s32, s32, s32);
 typedef struct {
     Fn800CB7C4 *(*fn)();
@@ -56,14 +56,14 @@ s32 func_800CB3E0(s32 index)
 f32 func_800CB3FC(volatile s32 index, u32 param_1, s32 *param_2)
 {
     Struct800CB3FC *slot;
-    func_800EE7F8(param_1, (slot = &((Struct800CB3FC *) D_8012AB70)[index])->committed_pos);
+    ml_vec3f_copy(param_1, (slot = &((Struct800CB3FC *) D_8012AB70)[index])->committed_pos);
     *param_2 = slot->unk_2C;
     return slot->unk_28;
 }
 
 f32 func_800CB45C(s32 index, u32 param_1, f32 *param_2, f32 *param_3)
 {
-    func_800EE7F8(param_1, (s16 *) ((s32) (int *) D_8012AB70 + index * 48 + 8));
+    ml_vec3f_copy(param_1, (s16 *) ((s32) (int *) D_8012AB70 + index * 48 + 8));
     *(s32 *) param_2 = *(s16 *) ((s32) (int *) D_8012AB70 + index * 48 + 0x18);
     *(s32 *) param_3 = *(s16 *) ((s32) (int *) D_8012AB70 + index * 48 + 0x1A);
     return *(f32 *) ((s32) (int *) D_8012AB70 + index * 48 + 0x14);
@@ -120,7 +120,7 @@ void func_800CB618()
     u8 *slot;
     u8 *aux;
     s32 i;
-    do { aux = &D_8012AB78; slot = &D_8012AB70; i = 0; do { slot[0] = i; slot[1] = 0; *(s32 *) &slot[4] = 0; *(f32 *) &slot[0x14] = 0.0f; func_800EFD24(aux); i++; slot += 0x30; aux += 0x30; } while (i != 0x10); } while (0);
+    do { aux = &D_8012AB78; slot = &D_8012AB70; i = 0; do { slot[0] = i; slot[1] = 0; *(s32 *) &slot[4] = 0; *(f32 *) &slot[0x14] = 0.0f; ml_vec3f_clear(aux); i++; slot += 0x30; aux += 0x30; } while (i != 0x10); } while (0);
 }
 
 volatile char func_800CB698(index, param_1)
@@ -132,7 +132,7 @@ int param_1;
 
 void func_800CB6B4(s32 index, s32 param_1, f32 param_2, s32 param_3)
 {
-    func_800EE7F8(((E_CB6B4 *) D_8012AB70)[index].committed_pos, param_1);
+    ml_vec3f_copy(((E_CB6B4 *) D_8012AB70)[index].committed_pos, param_1);
     ((E_CB6B4 *) D_8012AB70)[index].unk_28 = param_2;
     ((E_CB6B4 *) D_8012AB70)[index].unk_2C = param_3;
 }
@@ -141,7 +141,7 @@ void func_800CB6B4(s32 index, s32 param_1, f32 param_2, s32 param_3)
 // Matching: the cast and offset forms are needed for the match.
 void func_800CB70C(s32 index)
 {
-    func_800EE7F8(&D_8012AB70[index * 48] + 0x1C, &D_8012AB70[index * 48] + 8);
+    ml_vec3f_copy(&D_8012AB70[index * 48] + 0x1C, &D_8012AB70[index * 48] + 8);
     *(f32 *) (&D_8012AB70[index * 48] + 0x28) = *(f32 *) (&D_8012AB70[index * 48] + 0x14);
     *(s16 *) (&D_8012AB70[index * 48] + 0x2C) = *(s16 *) (&D_8012AB70[index * 48] + 0x18);
     *(s16 *) (&D_8012AB70[index * 48] + 0x2E) = *(s16 *) (&D_8012AB70[index * 48] + 0x1A);
@@ -149,7 +149,7 @@ void func_800CB70C(s32 index)
 
 void func_800CB764(s32 index, f32 *param_1, f32 param_2, s32 param_3, s32 param_4)
 {
-    func_800EE7F8(((E_CB764 *) D_8012AB70)[index].current_pos, param_1);
+    ml_vec3f_copy(((E_CB764 *) D_8012AB70)[index].current_pos, param_1);
     ((E_CB764 *) D_8012AB70)[index].unk_14 = param_2;
     ((E_CB764 *) D_8012AB70)[index].unk_18 = param_3;
     ((E_CB764 *) D_8012AB70)[index].unk_1A = param_4;

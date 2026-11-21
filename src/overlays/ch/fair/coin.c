@@ -4,7 +4,7 @@
 
 extern s32 D_80800150_chfaircoin[];
 extern int D_8080015C_chfaircoin[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_8001395C(f32);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 
@@ -13,13 +13,13 @@ void func_80800000_chfaircoin(Actor *coin)
 {
     f32 t;
 
-    func_800D9078((f32 *) &coin->actorData[3]);
-    t = func_800F10B4(*(f32 *) &coin->actorData[3], coin->unk58, 0.0f, 0.0f, 1.0f);
+    timer_reachedZero((f32 *) &coin->actorData[3]);
+    t = ml_map_f(*(f32 *) &coin->actorData[3], coin->unk58, 0.0f, 0.0f, 1.0f);
     func_800EFE50(coin->position, (f32 *) &coin->actorData[4], (f32 *) &coin->actorData[0],
                   t);
     coin->position[1] += func_8001395C(t * 3.1415927f) * 200.0f;
     if (*(f32 *) &coin->actorData[3] == 0.0f) {
-        func_800FFAB0(coin);
+        actor_mark_delete(coin);
         func_800FC660(0xE);
     }
 }
@@ -29,8 +29,8 @@ u8 *chfaircoin_entrypoint_0(s32 from_pos, s32 to_pos, f32 duration)
     u8 *coin;
 
     coin = func_80108474(0x166, from_pos, 0);
-    func_800EE7F8(coin + 0x18, to_pos);
-    func_800EE7F8(coin + 0x28, from_pos);
+    ml_vec3f_copy(coin + 0x18, to_pos);
+    ml_vec3f_copy(coin + 0x28, from_pos);
     *(f32 *) ((s8 *) coin + 0x24) = duration;
     *(f32 *) ((s8 *) coin + 0x58) = duration;
     func_800C4AF0(0, &D_80800150_chfaircoin);

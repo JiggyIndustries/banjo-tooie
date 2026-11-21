@@ -8,9 +8,9 @@ typedef union {
     s32 word;
     s16 halves[2];
 } MadameMessage1417;
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern void func_800F4AC0(s32, f32 *, f32);
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern void func_8010D5DC();
 extern void _capod_entrypoint_14(void);
 extern void func_800F7C0C(s32, s32, f32);
@@ -22,20 +22,20 @@ typedef struct {
     f32 weight;
 } MadameReward;
 extern MadameReward D_80800AF0_chmadamegrunty[8];
-extern f32 func_800DC178(f32, f32);
-extern s32 func_800C6E38(s32);
+extern f32 rand_fBounded(f32, f32);
+extern s32 ability_getValue(s32);
 typedef struct {
     s32 sound_id;
     f32 time;
     f32 pitch;
 } MadameEntry;
 extern MadameEntry D_80800BE0_chmadamegrunty[9];
-extern s32 func_800D9078();
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern s32 timer_reachedZero();
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
 extern void _chdoormake_entrypoint_5(Actor *, f32);
 extern void _chdoormake_entrypoint_7(Actor *, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern u8 D_80800C4C_chmadamegrunty[];
 extern void func_800C31DC(u8, f32);
 extern void func_800C301C(u8, s32);
@@ -59,7 +59,7 @@ int chmadamegrunty_entrypoint_1()
 
 int func_80800018_chmadamegrunty(Actor *actor)
 {
-    if (func_800DA298(0xA02)) {
+    if (flag_getValue(0xA02)) {
         func_80101FDC(actor, 7);
         actor->unk58 = 20.0f;
     }
@@ -80,21 +80,21 @@ void func_8080005C_chmadamegrunty(Actor *actor)
             break;
         case 5:
             if (!func_808008D4_chmadamegrunty(actor)) {
-                func_800F4924(func_800F54E4(), -1);
+                character_affectCurrentHealth(character_getActiveIndex(), -1);
                 func_808003B0_chmadamegrunty(actor);
             }
             break;
         case 6:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_8080082C_chmadamegrunty(actor, actor->unk64_20 ? 7 : 1);
                 actor->unk64_20 = 0;
             }
             break;
         case 7:
-            if (func_800D90A4(&actor->unk58) && _subaddiedialog_entrypoint_16() &&
+            if (timer_reachedZero_dupe(&actor->unk58) && _subaddiedialog_entrypoint_16() &&
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x10CB, 0, 0, 0x43)) {
                 func_8080082C_chmadamegrunty(actor, 1);
-                func_80101180(0x3D4, 7, 0);
+                event_sendToActorsOfType(0x3D4, 7, 0);
                 _subaddieDll_entrypoint_4(actor, 0);
             }
     }
@@ -119,9 +119,9 @@ void func_80800200_chmadamegrunty(s32 *actor)
 {
     s32 player;
 
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     if ((func_800F6438(player) != 0) && (func_800F6478(player) != 0) &&
-        (func_8010C500(actor) != 0) && (func_800F64A4(player, 0x10000) == 0)) {
+        (func_8010C500(actor) != 0) && (character_includedInTransformMask(player, 0x10000) == 0)) {
         func_800F497C(player);
         func_800F49D4(player, &func_8010D5DC, *actor);
         func_800F4AC0(player, actor + 1, 1.7e+02f);
@@ -134,29 +134,29 @@ void func_808002BC_chmadamegrunty(actor) Actor *actor;
 {
     f32 offset[3];
 
-    func_800EEB9C(offset, actor->rotation[1], 400.0f);
-    func_800EF04C(offset, actor->position);
-    func_800F82D4(func_800F54E4(), 0);
-    func_800F497C(func_800F54E4());
-    func_800F49D4(func_800F54E4(), func_8010D5DC, actor->unk0);
-    func_800F4AC0(func_800F54E4(), offset, 170.0f);
+    ml_vec3f_getVecFromYaw(offset, actor->rotation[1], 400.0f);
+    ml_vec3f_add(offset, actor->position);
+    func_800F82D4(character_getActiveIndex(), 0);
+    func_800F497C(character_getActiveIndex());
+    func_800F49D4(character_getActiveIndex(), func_8010D5DC, actor->unk0);
+    func_800F4AC0(character_getActiveIndex(), offset, 170.0f);
     func_8080082C_chmadamegrunty(actor, 4);
-    actor->unk64_20 = func_800DC298(0.25f);
+    actor->unk64_20 = rand_percentChance(0.25f);
     if (actor->unk64_20) {
-        func_80101180(0x3D4, 8, 0);
+        event_sendToActorsOfType(0x3D4, 8, 0);
     }
     _capod_entrypoint_14();
 }
 
 void func_808003B0_chmadamegrunty(Actor *actor)
 {
-    func_800F82D4(func_800F54E4(), 0);
-    func_800F7C0C(func_800F54E4(), 0x44, actor->rotation[1]);
+    func_800F82D4(character_getActiveIndex(), 0);
+    func_800F7C0C(character_getActiveIndex(), 0x44, actor->rotation[1]);
     func_8080082C_chmadamegrunty(actor, 6);
     actor->unk58 = 1.5f;
-    actor->unk64_20 = func_800DC298(0.25f);
+    actor->unk64_20 = rand_percentChance(0.25f);
     if (actor->unk64_20)
-        func_80101180(0x3D4, 8, 0);
+        event_sendToActorsOfType(0x3D4, 8, 0);
     _capod_entrypoint_14();
 }
 
@@ -164,14 +164,14 @@ void func_80800460_chmadamegrunty(actor) Actor *actor;
 {
     switch (actor->unk70_10) {
         case 2:
-            if (!func_800F64A4(func_800F54E4(), 0x201)) {
+            if (!character_includedInTransformMask(character_getActiveIndex(), 0x201)) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x10A0, 15, 0, 0x43);
                 func_8080082C_chmadamegrunty(actor, 3);
             } else {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x109F, 15, 0, 0x43);
                 func_8080082C_chmadamegrunty(actor, 3);
             }
-            func_800F82D4(func_800F54E4(), 2);
+            func_800F82D4(character_getActiveIndex(), 2);
             break;
         case 4:
             func_8080082C_chmadamegrunty(actor, actor->unk64_20 ? 7 : 1);
@@ -190,14 +190,14 @@ Actor *actor;
     sum = 0.0f;
     for (i = 0; i < 8; i++) {
         if (D_80800AF0_chmadamegrunty[i].flag == -1 ||
-            func_800C6E38(D_80800AF0_chmadamegrunty[i].flag)) {
+            ability_getValue(D_80800AF0_chmadamegrunty[i].flag)) {
             roll += D_80800AF0_chmadamegrunty[i].weight;
         }
     }
-    roll = func_800DC178(0.0f, roll);
+    roll = rand_fBounded(0.0f, roll);
     for (i = 0; i < 8; i++) {
         if (D_80800AF0_chmadamegrunty[i].flag == -1 ||
-            func_800C6E38(D_80800AF0_chmadamegrunty[i].flag)) {
+            ability_getValue(D_80800AF0_chmadamegrunty[i].flag)) {
             sum += D_80800AF0_chmadamegrunty[i].weight;
             if (roll <= sum) {
                 *(s32 *) &actor->unk50 = i;
@@ -213,8 +213,8 @@ void func_80800670_chmadamegrunty(actor) Actor *actor;
     f32 pos[3];
     s32 reward_idx;
     reward_idx = *(s32 *) &actor->unk50;
-    func_800EE7F8(pos, actor->position);
-    func_800EF1B8(pos, actor->rotation[1], 400.0f);
+    ml_vec3f_copy(pos, actor->position);
+    ml_translateAngleDist(pos, actor->rotation[1], 400.0f);
     switch (reward_idx) {
         case 0:
             func_800D3EF4(6);
@@ -226,12 +226,12 @@ void func_80800670_chmadamegrunty(actor) Actor *actor;
         case 3:
         case 4:
         case 5:
-            func_800D175C((MadameReward *) D_80800AF0_chmadamegrunty[reward_idx].reward,
+            inventory_addValue((MadameReward *) D_80800AF0_chmadamegrunty[reward_idx].reward,
                           (MadameReward *) D_80800AF0_chmadamegrunty[reward_idx].count);
             func_808002BC_chmadamegrunty(actor);
             break;
         case 6:
-            func_800F4924(func_800F54E4(), 1);
+            character_affectCurrentHealth(character_getActiveIndex(), 1);
             func_808002BC_chmadamegrunty(actor);
             break;
         case 7:
@@ -301,12 +301,12 @@ s32 func_808008D4_chmadamegrunty(Actor *actor)
     s32 i;
 
     prev_timer = *(f32 *) ((u8 *) actor + 0x58);
-    running = func_800D9078((f32 *) ((u8 *) actor + 0x58));
+    running = timer_reachedZero((f32 *) ((u8 *) actor + 0x58));
     for (i = 0; i < 9; i++) {
 
 if (func_80800898_chmadamegrunty(
         *(f32 *) ((u8 *) actor + 0x58), prev_timer,
-        func_800F10B4(D_80800BE0_chmadamegrunty[i].time, 0.0f, 1.0f, 4.0f, 0.0f))) {
+        ml_map_f(D_80800BE0_chmadamegrunty[i].time, 0.0f, 1.0f, 4.0f, 0.0f))) {
     func_808009AC_chmadamegrunty(actor, D_80800BE0_chmadamegrunty[i].sound_id,
                                  D_80800BE0_chmadamegrunty[i].pitch);
 }
@@ -322,7 +322,7 @@ void func_808009AC_chmadamegrunty(Actor *actor, s32 pitch_id, f32 pitch)
     sfx = _subaddieaudioquick_entrypoint_1(actor, actor->position);
     func_800C4350(sfx, actor->position, D_80800C4C_chmadamegrunty);
     func_800C301C(sfx, pitch_id);
-    func_800C31DC(sfx, func_800DC178(-0.05f, 0.05f) + pitch);
+    func_800C31DC(sfx, rand_fBounded(-0.05f, 0.05f) + pitch);
     func_800C3BDC(sfx);
 }
 

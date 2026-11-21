@@ -26,18 +26,18 @@ int chbabydino_entrypoint_0()
 void func_8080000C_chbabydino(u8 *actor)
 {
     s32 map_id;
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     if (func_80105494(actor) != 0) {
         func_80105A9C(actor, 0x43FA0000);
     }
     switch (map_id) {
         case 0xEA: // Witchyworld Cave of Horrors
-            if (func_800DA298(0x98) != 0) {
+            if (flag_getValue(0x98) != 0) {
                 *(u8 *) ((s8 *) actor + 0x65) =
                     (u8) ((*(u8 *) ((s8 *) actor + 0x65) & 0xFFFF) | 0x10);
             }
-            if ((func_800DA298(0x8A) != 0) || (func_800DA298(0x588) != 0)) {
-                func_800FFAB0(actor);
+            if ((flag_getValue(0x8A) != 0) || (flag_getValue(0x588) != 0)) {
+                actor_mark_delete(actor);
                 return;
             }
             func_80102424(actor, 2);
@@ -45,16 +45,16 @@ void func_8080000C_chbabydino(u8 *actor)
 
         case 0xEC: // Witchyworld train station
             if (_glcutDll_entrypoint_19(0x1F) == 0) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
             return;
 
         case 0x121: // Inside Chuffy's wagon
-            if (func_800DA298(0x588) != 0) {
+            if (flag_getValue(0x588) != 0) {
                 func_80102424(actor, 5);
                 return;
             }
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
 }
 
@@ -83,9 +83,9 @@ void func_8080011C_chbabydino(Actor *actor)
             break;
         case 4:
             if (!func_808005A0_chbabydino(actor, 0)) {
-                func_800DA544(0x588);
+                flag_setValueTrue(0x588);
                 func_80102424(actor, 5);
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
                 _glcutDll_entrypoint_15(1);
                 _glcutDll_entrypoint_17();
                 _capod_entrypoint_14();
@@ -128,7 +128,7 @@ s32 func_808002AC_chbabydino(Actor *actor, s32 event, PairEventPayload payload)
             sub_event = payload.word & 0xFFFF;
             switch (sub_event) {
                 case 1:
-                    return func_800DA298(0x98) ? 0x107F : 0x107D;
+                    return flag_getValue(0x98) ? 0x107F : 0x107D;
             }
             break;
         default:
@@ -146,7 +146,7 @@ s32 unk_2;
         actor->unk64_19 = 0;
     }
     if (dialog_id != 0x107E && dialog_id != 0x1080) {
-        func_80102424(actor, func_800DA298(0x588) ? 5 : 2);
+        func_80102424(actor, flag_getValue(0x588) ? 5 : 2);
     }
 }
 
@@ -154,12 +154,12 @@ void func_80800448_chbabydino(Actor *actor)
 {
     s32 started = 0;
 
-    if (func_800DA298(0x98) && !actor->unk64_20) {
+    if (flag_getValue(0x98) && !actor->unk64_20) {
         if (!func_800DB9B0()) {
-            func_800DA544(0x89);
+            flag_setValueTrue(0x89);
             actor->unk64_20 = 1;
-            func_800F82D4(func_800F54E4(), 0);
-            if (func_800DA298(0x4EE)) {
+            func_800F82D4(character_getActiveIndex(), 0);
+            if (flag_getValue(0x4EE)) {
                 func_80102424(actor, 3);
                 _subaddieDll_entrypoint_4(actor, 1);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x107E, 12, 0, 0x39);
@@ -185,7 +185,7 @@ int func_808005A0_chbabydino(s32 actor, s32 unk_1)
     func_80105834(actor);
     if (func_80105A5C(actor) != 0) {
         if (unk_1 != 0) {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
         }
         return 0;
     }
@@ -196,7 +196,7 @@ int func_808005F0_chbabydino(actor, unk_1)
 Actor *actor;
 s32 unk_1;
 {
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0xEA:
             if (_glcutDll_entrypoint_19(0x1F)) {
                 func_80102424(actor, 3);

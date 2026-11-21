@@ -7,7 +7,7 @@ extern f32 func_8009BFCC(PlayerState *);
 extern f32 yaw_get(PlayerState *);
 extern void func_800EEC30(f32 *, f32, f32, f32);
 extern void func_800EFA98(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern s32 D_80800450_bsbkflamethrower[];
 extern u8 _bsbkflamethrower_entrypoint_0[];
 extern void *baanim_getAnimCtrlPtr();
@@ -23,7 +23,7 @@ extern void _batimer_set(void *param_0, int timerId, float value);
 extern void baphysics_set_target_horizontal_velocity(void *param_0, float value);
 extern void yaw_setVelocityBounded(void *param_0, float vel, float bound);
 extern int func_8009D874(void *param_0);
-extern int func_800C6E38(int param_0);
+extern int ability_getValue(int param_0);
 extern void func_8009FFD8(void *param_0, int param_1, int param_2, int param_3, int param_4);
 extern void func_800A0CF4(void *param_0, int param_1);
 extern void bs_setState(Actor *param_0, s32 param_1);
@@ -44,9 +44,9 @@ void bsbkflamethrower_entrypoint_0(PlayerState *player, f32 *origin, f32 *direct
 {
     f32 offset[3];
     func_800EEC30(direction, -func_8009BFCC(player), yaw_get(player), 1.0f);
-    func_8009C128(player, origin);
+    player_getCoords(player, origin);
     func_800EFA98(offset, direction, 40.0f);
-    func_800EF04C(origin, offset);
+    ml_vec3f_add(origin, offset);
     origin[1] += 94.0f;
 }
 
@@ -67,7 +67,7 @@ s32 substate;
             baphysics_set_target_horizontal_velocity(player, 0.0f);
             func_800A0CF4(player, 1);
             func_8009D874(player);
-            if (func_800C6E38(0x32) != 0) {
+            if (ability_getValue(0x32) != 0) {
                 chain_time = 0.24f;
             } else {
                 chain_time = 0.0f;

@@ -28,8 +28,8 @@ typedef struct {
     f32 unk_134;
     s32 unk_138[2];
 } SkyState;
-extern s32 func_800EA05C(void);
-extern void func_800EFD24(f32 *);
+extern s32 map_getCurrent(void);
+extern void ml_vec3f_clear(f32 *);
 extern void func_800D70D0(s32);
 extern void func_800D71F4(s32);
 extern s32 func_800B274C(s32);
@@ -42,7 +42,7 @@ extern f32 mlAbsF(f32);
 extern void func_800D5B24(void);
 extern s32 func_800B2400(s32, s32);
 extern void func_800BFCD0(s32, s32);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 typedef struct {
     u8 pad_0[4];
     s16 model;
@@ -52,7 +52,7 @@ typedef struct {
     u8 pad_0[0x18];
     void *texture[2];
 } SkyTextureState;
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 extern void *func_800B27FC(void *);
 extern void *_dbtex_entrypoint_0(void *);
 
@@ -82,7 +82,7 @@ void gcskyDll_entrypoint_0(u8 *state)
     u8 *layer_def;
     u8 *word_ptr;
     u8 *pair_ptr;
-    record = func_80800000_gcskyDll(func_800EA05C());
+    record = func_80800000_gcskyDll(map_getCurrent());
     i = 0;
     word_ptr = state;
     pair_ptr = state;
@@ -131,8 +131,8 @@ void gcskyDll_entrypoint_1(SkyState *state)
     s32 bounds_min[3];
     s32 bounds_max[3];
 
-    defs = func_80800000_gcskyDll(func_800EA05C());
-    func_800EFD24(extent);
+    defs = func_80800000_gcskyDll(map_getCurrent());
+    ml_vec3f_clear(extent);
     for (i = 0; i < 2; i++) {
         state->vtx_inst[i] = 0;
         state->model_asset[i] = 0;
@@ -143,7 +143,7 @@ void gcskyDll_entrypoint_1(SkyState *state)
         if (defs[i].model == 0) {
             continue;
         }
-        state->model_asset[i] = func_800D674C(defs[i].model);
+        state->model_asset[i] = asset_load(defs[i].model);
         if (state->texture[i] == 0) {
             state->texture[i] = _dbtex_entrypoint_0(func_800B27FC(state->model_asset[i]));
         }
@@ -181,7 +181,7 @@ void gcskyDll_entrypoint_1(SkyState *state)
         ((s32 *) ((u8 *) state + 0x30))[i] = 1;
     }
     func_800BFCD0(1, 1);
-    state->far_radius = (s32) func_800EEF94(extent) + 100;
+    state->far_radius = (s32) ml_vec3f_magnitude(extent) + 100;
     state->unk_134 = 0.0f;
 }
 
@@ -195,7 +195,7 @@ void gcskyDll_entrypoint_2(SkyTextureState *state, s32 map_id)
         if (layers[i].model) {
             func_800D5B24();
             state->texture[i] =
-                _dbtex_entrypoint_0(func_800B27FC(func_800D674C(layers[i].model)));
+                _dbtex_entrypoint_0(func_800B27FC(asset_load(layers[i].model)));
         }
     }
 }
@@ -205,7 +205,7 @@ int gcskyDll_entrypoint_3()
     s32 map_id;
     // Matching: do-while(0) wrapper needed for the match.
     do {
-        map_id = func_800EA05C();
+        map_id = map_getCurrent();
     } while (0);
     return func_80800000_gcskyDll(map_id) != 0;
 }

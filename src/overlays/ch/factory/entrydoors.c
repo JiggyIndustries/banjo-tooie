@@ -21,8 +21,8 @@ void func_80800000_chfactoryentrydoors(Actor *actor)
     s32 flag;
 
     if (_sujiggy_entrypoint_20(5))
-        func_800DA544(0x397);
-    if (func_800D3E40(11) && !_glcutDll_entrypoint_19(0x7F)) {
+        flag_setValueTrue(0x397);
+    if (cheat_isActive(11) && !_glcutDll_entrypoint_19(0x7F)) {
         flag = -1;
         func_80101FDC(actor, 4);
     } else
@@ -55,17 +55,17 @@ int chfactoryentrydoors_entrypoint_0()
 // Init (lock actor): removes itself once the world is open.
 void func_8080014C_chfactoryentrydoors(s32 actor)
 {
-    if (((func_800DA298(0x397) != 0) || (func_800D3E40(0xB) != 0)) &&
+    if (((flag_getValue(0x397) != 0) || (cheat_isActive(0xB) != 0)) &&
         (_glcutDll_entrypoint_19(0x7F) == 0)) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     }
 }
 
 int func_808001A0_chfactoryentrydoors(Actor *actor)
 {
-    if (func_800D90A4((char *) actor + 0x58) != 0) {
-        func_80101180(0x48B, 7, (s32) *(f32 *) ((char *) actor + 0x34));
-        func_800FFAB0(actor);
+    if (timer_reachedZero_dupe((char *) actor + 0x58) != 0) {
+        event_sendToActorsOfType(0x48B, 7, (s32) *(f32 *) ((char *) actor + 0x34));
+        actor_mark_delete(actor);
     }
 }
 

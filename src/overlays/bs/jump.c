@@ -16,8 +16,8 @@ extern void baphysics_set_vertical_velocity(PlayerState *, f32);
 extern void baphysics_set_gravity(PlayerState *, f32);
 extern void func_8009DE38(PlayerState *, s32, f32);
 extern void baanim_setEndAndDuration(PlayerState *, f32, f32);
-extern f32 func_8009C150(PlayerState *);
-extern f32 func_800964DC(PlayerState *);
+extern f32 player_getCoordVertical(PlayerState *);
+extern f32 player_getWaterHeight(PlayerState *);
 extern s32 D_80801110_bsjump[];
 extern f32 baphysics_get_vertical_velocity(PlayerState *);
 extern void func_8009BB24();
@@ -46,7 +46,7 @@ void bsjump_entrypoint_0(PlayerState *player)
     s32 prev_state;
 
     anim_ctrl = baanim_getAnimCtrlPtr(player);
-    player->unk164.word = baflag_isTrue(player, 2) && !func_8008E23C(player);
+    player->unk164.word = baflag_isTrue(player, 2) && !player_isSplitUp(player);
     prev_state = bs_getPreviousState(player);
     if (func_8009CBDC(player, prev_state) == 0xA)
         func_80098840(player);
@@ -104,7 +104,7 @@ void bsjump_entrypoint_1(PlayerState *player)
     func_8009BB24(player, unk_0.f);
     if ((bakey_released(player, 8) && unk_0.pos.y > 0.0f &&
          *(s32 *) ((u8 *) player + 0x164) == 0) ||
-        !func_8008D544(player)) {
+        !player_canFullJump(player)) {
         baphysics_reset_gravity(player);
     }
     switch (*(s32 *) ((u8 *) player + 0x15C)) {
@@ -139,13 +139,13 @@ void bsjump_entrypoint_1(PlayerState *player)
     if (bakey_released(player, 8)) {
         *(s32 *) ((u8 *) player + 0x164) = 0;
     }
-    switch (func_800A3274(player)) {
+    switch (player_getTransformation(player)) {
         case 1:
             if (bainput_func_80097DF4(player)) {
                 next_state = 0x10;
             }
             if (bainput_func_80097F08(player)) {
-                height_diff = func_8009C150(player) - func_800964DC(player);
+                height_diff = player_getCoordVertical(player) - player_getWaterHeight(player);
                 if ((*(s32 *) ((u8 *) player + 0x160) && ((height_diff > 2.0f) != 0)) ||
                     *(s32 *) ((u8 *) player + 0x160) == 0) {
                     next_state = 0x11;
@@ -160,7 +160,7 @@ void bsjump_entrypoint_1(PlayerState *player)
                 next_state = 0xE4;
             }
     }
-    if (func_8008DA24(player)) {
+    if (player_canGripGrab(player)) {
         next_state = 0xA8;
     }
     if (player_isStable(player)) {
@@ -179,7 +179,7 @@ void bsjump_entrypoint_1(PlayerState *player)
 
 int bsjump_entrypoint_2(Actor *player)
 {
-    if (func_800C6E38(0xA)) {
+    if (ability_getValue(0xA)) {
         func_800C6DA0(0x3C);
     }
     if (bs_getNextState(player) != 0x11) {
@@ -245,7 +245,7 @@ void bsjump_entrypoint_5(u8 *player)
         if (func_8008E260(player) != 0) {
             next_state = 0x3D;
         }
-        unk_1 = func_800A3274(player);
+        unk_1 = player_getTransformation(player);
         switch (unk_1) {
             case 1:
                 if ((bainput_func_80097DF4(player) != 0) && (baflag_isFalse(player, 5) != 0)) {
@@ -263,7 +263,7 @@ void bsjump_entrypoint_5(u8 *player)
                     next_state = 0xE4;
                 }
         }
-        if (func_8008DA24(player) != 0) {
+        if (player_canGripGrab(player) != 0) {
             next_state = 0xA8;
         }
         if (player_inWater(player) != 0) {
@@ -357,7 +357,7 @@ void bsjump_entrypoint_9(Actor *player)
                 *(s32 *) ((char *) player + 0x15C) = 2;
             }
     }
-    if (func_8008DA24(player) != 0) {
+    if (player_canGripGrab(player) != 0) {
         next_state = 0xA8;
     }
     if (player_isStable(player) != 0) {
@@ -472,7 +472,7 @@ void bsjump_entrypoint_18(PlayerState *player)
     if (_batimer_isZero(player, 1))
         func_8009BF5C(player, func_8009BFD8(player) + 20.0f);
     if (_batimer_isNonzero(player, 0)) {
-        switch (func_800A3274(player)) {
+        switch (player_getTransformation(player)) {
             case 1:
                 if (bainput_func_80097DF4(player))
                     next_state = 0x10;

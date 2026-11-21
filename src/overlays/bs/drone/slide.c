@@ -6,16 +6,16 @@ extern void baphysics_set_target_horizontal_velocity(Actor *a0, f32 a1);
 extern void func_8009D658(Actor *a0);
 
 extern f32 yaw_get(PlayerState *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void baphysics_set_target_yaw(PlayerState *, f32);
 extern f32 bastick_distance(PlayerState *);
 extern f32 bastick_getAngleRelativeToBanjo(PlayerState *);
 extern f32 func_800F1DCC(f32, f32);
 extern f32 func_800F0DC0(f32, f32);
 extern f32 func_8009BB18(PlayerState *);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800A4DA4(PlayerState *, s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void yaw_setIdeal(void *, f32);
 extern void func_8009BF5C(void *, f32);
 
@@ -67,7 +67,7 @@ void bsdroneslide_entrypoint_0(PlayerState *player)
     facing = 1;
     if (func_8008E148(player)) {
         func_80800110_bsdroneslide(player, &slope_angle, &slope_yaw);
-        yaw_diff = func_800136E4(yaw_get(player) - slope_yaw);
+        yaw_diff = ml_normalizeAngle_f(yaw_get(player) - slope_yaw);
         if (yaw_diff < 90.0f || yaw_diff > 270.0f)
             facing = 2;
         baphysics_set_target_yaw(player, slope_yaw);
@@ -88,7 +88,7 @@ void func_808001F4_bsdroneslide(PlayerState *player, f32 slope_yaw)
     }
     target_yaw = func_8009BB18(player);
     steer = func_800F1DCC(slope_yaw, target_yaw);
-    steer *= func_800D8FF8();
+    steer *= time_getDelta();
     target_yaw += steer;
     // Matching: the empty if blocks are needed for the match.
     if (1) {
@@ -117,7 +117,7 @@ void bsdroneslide_entrypoint_1(void *player)
                 func_8009BF5C(player, slope_angle);
             }
             baphysics_set_target_horizontal_velocity(
-                player, func_800F10B4(slope_angle, 20.0f, 60.0f, 550.0f, 700.0f));
+                player, ml_map_f(slope_angle, 20.0f, 60.0f, 550.0f, 700.0f));
             func_808001F4_bsdroneslide(player, slope_yaw);
         } else
             baphysics_set_target_horizontal_velocity(player, 500.0f);

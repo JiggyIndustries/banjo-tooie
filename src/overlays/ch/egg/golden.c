@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern void _suegg_entrypoint_16();
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800C4140(s32, f32 *, u32);
 typedef struct {
     u8 pad_0[0x38];
@@ -18,8 +18,8 @@ extern void _sueggmove_entrypoint_5(Actor *, s32);
 extern void _sueggmove_entrypoint_6(Actor *, f32, f32);
 extern void _sueggmove_entrypoint_7(Actor *, s32);
 extern void _sueggmove_entrypoint_10();
-extern f32 func_800D8FF8(void);
-extern void func_800EFA20(f32 *, f32 *, f32);
+extern f32 time_getDelta(void);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
 extern void _fxegg_entrypoint_6(f32 *, f32, f32 *);
 
 // Spawns the gold trail particles; skipped with 3+ views active.
@@ -30,14 +30,14 @@ void func_80800000_chegggolden(actor) Actor *actor;
     f32 trail_dir[3];
     f32 unk_0[3];
 
-    data = (f32 *) func_80100094(actor, 0);
+    data = (f32 *) actor_getAdditionalMem(actor, 0);
     if (func_800A946C() < 3) {
-        func_800EFA20(trail_dir, &((f32 *) actor->actorData)[4], 0.5f);
-        data[10] -= func_800D8FF8();
-        interval = func_800F10B4(data[12], 0, 1.8f, 0.0333f, 0.1f);
+        ml_getScaledVec3f(trail_dir, &((f32 *) actor->actorData)[4], 0.5f);
+        data[10] -= time_getDelta();
+        interval = ml_map_f(data[12], 0, 1.8f, 0.0333f, 0.1f);
         while (data[10] <= 0.0f) {
             data[10] += interval;
-            func_800EE7F8(unk_0, actor->position);
+            ml_vec3f_copy(unk_0, actor->position);
             _fxegg_entrypoint_6(actor->position, actor->scale, trail_dir);
         }
     }
@@ -46,11 +46,11 @@ void func_80800000_chegggolden(actor) Actor *actor;
 void func_80800110_chegggolden(Actor *actor)
 {
     u8 *data;
-    data = (u8 *) func_80100094(actor, 0);
+    data = (u8 *) actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 1:
             if (!_suegg_entrypoint_8(actor)) {
-                if (func_800EEEA8((u8 *) actor + 0x28))
+                if (ml_vec3f_is_zero((u8 *) actor + 0x28))
                     ((GoldenEggPendingFlags1041 *) data)->expired = 1;
                 else {
                     func_80800000_chegggolden(actor);
@@ -63,7 +63,7 @@ void func_80800110_chegggolden(Actor *actor)
         case 2:
             if (!_suegg_entrypoint_8(actor)) {
                 actor->scale =
-                    func_800F10B4(*(f32 *) (data + 0x30), 0.0f, 0.134f, 0.1f, 0.25f);
+                    ml_map_f(*(f32 *) (data + 0x30), 0.0f, 0.134f, 0.1f, 0.25f);
                 // Bounce sound on ground contact.
                 if (_sueggmove_entrypoint_3(actor))
                     func_800C4140(0x7FEBBC18, actor->position, 0x04B000FA);

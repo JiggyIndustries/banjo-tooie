@@ -27,8 +27,8 @@ s32 func_8080000C_chmrsboggyhome(s32 actor)
     if (_glcutDll_entrypoint_20()) {
         func_80102424(actor, 3);
     } else {
-        if (func_800DA298(0x1CD) == 0) {
-            func_800FFAB0(actor);
+        if (flag_getValue(0x1CD) == 0) {
+            actor_mark_delete(actor);
         }
     }
 }

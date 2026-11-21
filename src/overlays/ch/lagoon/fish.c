@@ -11,7 +11,7 @@ typedef struct {
     u32 pad_70_0 : 4;
 } EelRouteActor;
 extern void func_800EEC30(f32[3], f32, f32, f32);
-extern void func_800EF04C(f32[3], f32[3]);
+extern void ml_vec3f_add(f32[3], f32[3]);
 extern s32 func_800CC338(f32[3], s32, s32);
 typedef struct LagoonFishItem {
     f32 pos[3];
@@ -22,9 +22,9 @@ typedef struct LagoonFishItem {
     u8 model_idx;
     u8 pad_2[3];
 } LagoonFishItem;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 typedef struct {
     s16 a, b;
 } S16Pair;
@@ -40,7 +40,7 @@ typedef struct {
     u8 model_idx;
     u8 pad_2D[3];
 } LagoonFishParticle;
-extern void func_800EF214(f32 *, f32, f32, f32);
+extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
 typedef struct {
     f32 pos[3];
     f32 unkC;
@@ -53,13 +53,13 @@ typedef struct {
 } LagoonFish;
 extern f32 func_800F1DF4(f32 *, f32 *);
 extern f32 func_800F1828(f32 *, f32 *);
-extern s32 func_800EFFB4(f32 *, f32, f32 *);
-extern f32 func_800DC0C0(void);
-extern f32 func_800D8FF8(void);
+extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
+extern f32 rand_f(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F1DCC(f32, f32);
 extern f32 mlAbsF(f32);
 extern void func_800F18FC(f32 *, f32 *, f32 *);
-extern void func_800EE780(f32 *, f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 void func_80800A44_chlagoonfish();
 
 // Spawns the per-fish buffer with random start positions.
@@ -70,17 +70,17 @@ void func_80800000_chlagoonfish(actor) Actor *actor;
     f32 unk_0;
     f32 unk_1;
     func_80100074(actor, 0, actor->unk6C_0 * sizeof(LagoonFishParticle));
-    fish = func_80100094(actor, 0);
+    fish = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < actor->unk6C_0; i++, fish++) {
-        func_800EE7F8(fish->pos, actor->position);
-        unk_0 = func_800DC178(-45.0f, 45.0f);
-        unk_1 = func_800DC178(180.0f, 360.0f);
-        func_800EF214(fish->pos, unk_0, unk_1, func_800DC178(50.0f, 250.0f));
-        fish->scale = func_800DC178(actor->scale * 0.4f, actor->scale);
-        fish->model_idx = func_800DC128(0, 3);
-        fish->target[0] = func_800DC178(-400.0f, 400.0f);
-        fish->target[1] = func_800DC178(-400.0f, 400.0f);
-        fish->target[2] = func_800DC178(-400.0f, 400.0f);
+        ml_vec3f_copy(fish->pos, actor->position);
+        unk_0 = rand_fBounded(-45.0f, 45.0f);
+        unk_1 = rand_fBounded(180.0f, 360.0f);
+        ml_translateAngleDist_3D(fish->pos, unk_0, unk_1, rand_fBounded(50.0f, 250.0f));
+        fish->scale = rand_fBounded(actor->scale * 0.4f, actor->scale);
+        fish->model_idx = rand_iBounded(0, 3);
+        fish->target[0] = rand_fBounded(-400.0f, 400.0f);
+        fish->target[1] = rand_fBounded(-400.0f, 400.0f);
+        fish->target[2] = rand_fBounded(-400.0f, 400.0f);
         fish->speed = 400.0f;
     }
 }
@@ -90,7 +90,7 @@ void func_808001A0_chlagoonfish(Actor *actor)
     s32 variant;
     variant = actor->unk74_7;
     if (variant < 0x33) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     } else {
         actor->unk6C_0 = variant - 0x32;
         func_80800000_chlagoonfish(actor);
@@ -127,7 +127,7 @@ s32 func_808002F8_chlagoonfish(Actor *actor)
     s32 route_idx;
 
     func_800EEC30(pos, actor->rotation[0], actor->rotation[1], 200.0f);
-    func_800EF04C(pos, actor->position);
+    ml_vec3f_add(pos, actor->position);
     route_idx = func_800CC338(pos, (*(u32 *) ((u8 *) actor + 0x70) >> 25) - 1,
                             ((*(u32 *) ((u8 *) actor + 0x70) << 22) >> 26) - 1);
 
@@ -151,7 +151,7 @@ void func_8080038C_chlagoonfish(Actor *actor)
     f32 angle_diff;
     f32 target_dir[3];
 
-if (func_80100094(actor, 0) == NULL) {
+if (actor_getAdditionalMem(actor, 0) == NULL) {
     func_80800000_chlagoonfish(actor);
 }
 
@@ -163,18 +163,18 @@ switch (actor->unk70_10) {
         } else if (600.0f * actor->scale < *(f32 *) &actor->actorData[3]) {
             *(f32 *) &actor->actorData[3] -= 5.0f * actor->scale;
         }
-        if (func_800DC0C0() < 0.2f) {
-            actor->unk50 += func_800DC178(-15.0f, 15.0f);
+        if (rand_f() < 0.2f) {
+            actor->unk50 += rand_fBounded(-15.0f, 15.0f);
         }
-        if (func_800DC0C0() < 0.2f) {
-            actor->unk54 += func_800DC178(-15.0f, 15.0f);
+        if (rand_f() < 0.2f) {
+            actor->unk54 += rand_fBounded(-15.0f, 15.0f);
         }
         break;
     case 2:
         actor->unk54 = func_800F1DF4(actor->position, (f32 *) actor->actorData);
         actor->unk50 = func_800F1828(actor->position, (f32 *) actor->actorData);
         func_80800284_chlagoonfish(actor);
-        if (func_800EFFB4((f32 *) actor->actorData, 200.0f, actor->position)) {
+        if (position_isWithinRangeOf((f32 *) actor->actorData, 200.0f, actor->position)) {
             if (func_808002F8_chlagoonfish(actor)) {
                 func_80800A44_chlagoonfish(actor, 1);
             }
@@ -183,32 +183,32 @@ switch (actor->unk70_10) {
         }
 }
 
-unk_0 = func_800D8FF8();
+unk_0 = time_getDelta();
 parity = func_8001210C(1);
-fish = func_80100094(actor, 0);
+fish = actor_getAdditionalMem(actor, 0);
 func_8008FFBC(player_vec);
 player_speed = mlAbsF(player_vec[0]) + mlAbsF(player_vec[1]) + mlAbsF(player_vec[2]);
-func_8008FE68(player_vec);
+activePlayer_getCoords(player_vec);
 for (i = 0; i < actor->unk6C_0; i++) {
-    func_800EF214(fish->pos, fish->unkC, fish->unk10, fish->unk28 * unk_0);
+    ml_translateAngleDist_3D(fish->pos, fish->unkC, fish->unk10, fish->unk28 * unk_0);
 
 if ((parity && (i & 1)) || (!parity && !(i & 1))) {
-    if (func_800EFFB4(fish->pos, player_speed * 0.5f, player_vec)) {
+    if (position_isWithinRangeOf(fish->pos, player_speed * 0.5f, player_vec)) {
         func_800F18FC(player_vec, fish->pos, steer);
         if (fish->unk28 < 400.0f * actor->scale) {
             fish->unk28 += 50.0f * actor->scale;
         }
     } else {
-        func_800EE780(target_dir, actor->position, fish->target);
+        ml_vec3f_sum(target_dir, actor->position, fish->target);
         func_800F18FC(fish->pos, target_dir, steer);
         if (fish->unk28 > 400.0f * actor->scale) {
             fish->unk28 -= 50.0f * actor->scale;
         }
     }
-    if (func_800DC0C0() < 0.02f) {
-        fish->target[0] = func_800DC178(-400.0f, 400.0f);
-        fish->target[1] = func_800DC178(-400.0f, 400.0f);
-        fish->target[2] = func_800DC178(-400.0f, 400.0f);
+    if (rand_f() < 0.02f) {
+        fish->target[0] = rand_fBounded(-400.0f, 400.0f);
+        fish->target[1] = rand_fBounded(-400.0f, 400.0f);
+        fish->target[2] = rand_fBounded(-400.0f, 400.0f);
     }
     angle_diff = func_800F1DCC(steer[1], fish->unk10);
     if (angle_diff > 1.0f) {
@@ -246,10 +246,10 @@ void func_80800908_chlagoonfish(Actor *actor, s32 param_1)
     LagoonFishItem *fish;
     void *models[3];
 
-    fish = func_80100094(actor, 0);
+    fish = actor_getAdditionalMem(actor, 0);
     if (fish != NULL) {
         for (i = 0; i < 3; i++) {
-            models[i] = (void *) func_800D674C(actor->unk0->unk14 + i);
+            models[i] = (void *) asset_load(actor->unk0->unk14 + i);
 
 }
 for (i = 0; i < actor->unk6C_0; i++, fish++) {
@@ -268,7 +268,7 @@ void func_808009FC_chlagoonfish(u8 *actor)
     u32 route;
 
     route = *(u32 *) (actor + 0x70);
-    func_800EE7F8(actor + 0x18, func_800CC63C((route >> 25) - 1, ((route << 22) >> 26) - 1));
+    ml_vec3f_copy(actor + 0x18, func_800CC63C((route >> 25) - 1, ((route << 22) >> 26) - 1));
 }
 
 void func_80800A44_chlagoonfish(actor, state) Actor *actor;
@@ -277,8 +277,8 @@ s32 state;
     func_80101FDC(actor, state);
     switch (state) {
         case 1:
-            actor->unk54 = actor->rotation[1] + func_800DC178(-90.0f, 90.0f);
-            actor->unk50 = actor->rotation[0] + func_800DC178(-90.0f, 90.0f);
+            actor->unk54 = actor->rotation[1] + rand_fBounded(-90.0f, 90.0f);
+            actor->unk50 = actor->rotation[0] + rand_fBounded(-90.0f, 90.0f);
             break;
         case 2:
             func_808009FC_chlagoonfish(actor);

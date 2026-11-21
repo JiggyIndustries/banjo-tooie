@@ -12,13 +12,13 @@ typedef struct ActorLocal_CC_0 ActorLocal_CC_0;
 typedef struct Actor_80092018 Actor_80092018;
 extern void func_80019750();
 extern void func_80019CD4();
-extern void func_800EE780();
+extern void ml_vec3f_sum();
 extern void mlMtxGet();
 extern void mlMtxRotPitch(f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern f32 baroll_get();
 extern f32 func_8009BFCC();
-extern void func_8009C128();
+extern void player_getCoords();
 typedef struct Actor_80092258 Actor_80092258;
 extern s32 func_8009AD78(Actor_80092258 *param_0, int arg1);
 extern s32 func_800A89F8(void);
@@ -80,8 +80,8 @@ extern s32 func_80100D24();
 extern s32 func_800AE020(void);
 extern s32 func_800E09B8(s32);
 extern void func_800AE6FC(void *, s16);
-extern void func_800EE7F8();
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_copy();
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void *func_80100AC4(s16);
 extern void *func_80100A74(s16, s32);
 extern void func_800DF720(void *);
@@ -105,14 +105,14 @@ extern void func_8008D058(PlayerState *);
 extern void *func_8008AEDC(void *);
 extern void *baanim_getAnimCtrlPtr(PlayerState *);
 extern void func_8008C200();
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800DF4CC(f32 *);
 extern void _babackpack_entrypoint_3(PlayerState *, f32 *, f32 *, f32, f32 *);
-extern s32 func_800A3274(void);
+extern s32 player_getTransformation(void);
 extern void _bapreload_entrypoint_0();
 typedef struct Actor_800927C4 Actor_800927C4;
-extern s32 func_800F6BE4(Actor_800927C4 *);
-extern Actor_800927C4 *func_800F53D0(Actor_800927C4 *);
+extern s32 character_existsAtIndex(Actor_800927C4 *);
+extern Actor_800927C4 *character_getPlayerState(Actor_800927C4 *);
 extern void *func_80108474(s32, f32 *, s32);
 extern void func_800A70D0(s32, s32);
 typedef struct {
@@ -121,7 +121,7 @@ typedef struct {
     char pad2[0x8];
     s32 unk84;
 } Actor_unk50;
-extern void func_800EFD24(void *);
+extern void ml_vec3f_clear(void *);
 typedef struct {
     u8 pad_0[0x20];
     f32 local_0;
@@ -161,7 +161,7 @@ typedef struct {
     f32 unk70;
     f32 unk74;
 } S93230;
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern f32 mlAbsF(f32);
 extern void _chbaddiesetup_entrypoint_5();
 extern s32 func_800BEC1C(void);
@@ -187,16 +187,16 @@ typedef struct {
     u8 pad[12];
 } Entry94070;
 extern Entry94070 D_80117DD0[];
-extern s32 func_800D90A4(void *);
+extern s32 timer_reachedZero_dupe(void *);
 extern void func_800E3980(f32 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void func_800E4BB8(s32);
 extern s32 func_800E488C(s32);
 extern s32 D_80117DD4;
 extern s32 func_800C954C(void);
 extern int func_800F6774(s32 param_0);
 extern float func_8009E9F0(float param_0);
-extern void func_80101180(int param_0, int param_1, int param_2);
+extern void event_sendToActorsOfType(int param_0, int param_1, int param_2);
 extern float _batimer_get();
 extern void func_800D2498(int param_0, s32 param_1, int param_2);
 extern int func_800C0638(void);
@@ -222,7 +222,7 @@ typedef struct {
     S0_94AB4 *unk64;
 } S_94AB4;
 s32 _gcegg_entrypoint_5(s32 param_0);
-s32 func_800D1A04(s32 param_0);
+s32 inventory_getValue(s32 param_0);
 void func_80092EC8();
 void func_8009312C();
 int func_8009332C(s32 param_0, f32 param_1);
@@ -283,9 +283,9 @@ void func_80092018(Actor_80092018 *player)
     } else {
         yaw = *(f32 *) ((char *) local_1 + 40);
     }
-    func_800EFA4C(rotation, local_1->unk20, yaw, local_1->unk24);
+    ml_vec3f_assign_value(rotation, local_1->unk20, yaw, local_1->unk24);
     local_1 = player->local;
-    func_800EE780(unk_0, &local_1->unk2C, &local_1->unk44);
+    ml_vec3f_sum(unk_0, &local_1->unk2C, &local_1->unk44);
     func_80019CD4();
     local_1 = player->local;
     func_80019750(&local_1->unk44, rotation, local_1->unk1C, unk_0);
@@ -313,7 +313,7 @@ void func_800920F0(player) u8 *player;
 switch (mode) {
     case 2:
         *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x50) + 0x28) =
-            func_800136E4(yaw_get(player) + 180.0f);
+            ml_normalizeAngle_f(yaw_get(player) + 180.0f);
         return;
     default:
         *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x50) + 0x28) = yaw_get(player);
@@ -332,9 +332,9 @@ void func_8009216C(u8 *player, s32 pos, s32 rotation)
     (*(f32 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0x50)))) + (0x24))) = baroll_get(player);
     (*(f32 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0x50)))) + (0x20))) = func_8009BFCC(player);
     model = (*(u8 **) ((s8 *) (player) + (0x50)));
-    func_800EFA4C(rotation, (*(f32 *) ((s8 *) (model) + (0x20))),
+    ml_vec3f_assign_value(rotation, (*(f32 *) ((s8 *) (model) + (0x20))),
                   (*(f32 *) ((s8 *) (model) + (0x28))), (*(f32 *) ((s8 *) (model) + (0x24))));
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
 }
 
 // Writes the position of bone 1..0xA to out.
@@ -342,8 +342,8 @@ void func_800921E0(u8 *player, s32 bone, s32 out)
 {
     func_8009C2A0(*((s32 *) (*((u8 **) (player + 0x50)) + 4)), bone);
 
-if (func_800EEEA8(out) != 0) {
-    func_8009C128(player, out);
+if (ml_vec3f_is_zero(out) != 0) {
+    player_getCoords(player, out);
 }
 
 }
@@ -470,9 +470,9 @@ if (func_800A89F8() != func_800A4C68(player) || MODEL(player)->field_18) {
         scale = MODEL(player)->field_1C;
         func_8009216C(player, local_1, local_0);
         func_80094070(player, local_1);
-        func_800EE7F8(unk_0, MODEL(player)->field_2C);
-        func_800EF04C(local_1, MODEL(player)->field_44);
-        func_800EF04C(unk_0, MODEL(player)->field_44);
+        ml_vec3f_copy(unk_0, MODEL(player)->field_2C);
+        ml_vec3f_add(local_1, MODEL(player)->field_44);
+        ml_vec3f_add(unk_0, MODEL(player)->field_44);
         if (func_800E3E8C(local_1, MODEL(player)->field_1C * MODEL(player)->field_74) &&
             MODEL(player)->field_C) {
             local_5.model = func_80092B04(player, 1);
@@ -485,7 +485,7 @@ if (func_800A89F8() != func_800A4C68(player) || MODEL(player)->field_18) {
             MODEL(player)->field_10 = 1;
             func_800A06E8(player);
             if (MODEL(player)->field_C4) {
-                func_800EFA4C(yaw_vec, 0, local_0[1], 0);
+                ml_vec3f_assign_value(yaw_vec, 0, local_0[1], 0);
                 local_0[1] = MODEL(player)->field_C8;
                 func_800DF4CC(yaw_vec);
             }
@@ -540,7 +540,7 @@ void func_80092778(PlayerState *player)
 {
     s16 local_0;
     s16 local_1;
-    _bapreload_entrypoint_0(player, func_800A3274(), &local_0, &local_1);
+    _bapreload_entrypoint_0(player, player_getTransformation(), &local_0, &local_1);
     func_80092EC8(player, local_0);
     func_8009312C(player, local_1);
 }
@@ -557,9 +557,9 @@ void func_800927C4(s32 param_0, f32 x, f32 y, f32 z, Actor_800927C4 *actor)
     f32 local_0[4];
     void *handle;
 
-if (func_800F6BE4(actor) != 0) {
-    actor = func_800F53D0(actor);
-    func_800EFA4C(local_0, x, y, z);
+if (character_existsAtIndex(actor) != 0) {
+    actor = character_getPlayerState(actor);
+    ml_vec3f_assign_value(local_0, x, y, z);
     handle = func_80108474(param_0, local_0, 0);
     actor->unk50->unk84 = *(s32 *) handle;
     func_800A70D0(actor->unk50->unk84, actor->unk184);
@@ -612,9 +612,9 @@ void func_80092898(u8 *player)
     *((s32 *) (((s8 *) (*((u8 **) (((s8 *) player) + 0x50)))) + 0x84)) = 0;
     *((s8 *) (((s8 *) (*((u8 **) (((s8 *) player) + 0x50)))) + 0x7C)) = 0;
     *((s8 *) (((s8 *) (*((u8 **) (((s8 *) player) + 0x50)))) + 0x81)) = 0;
-    func_800EFD24((*((u8 **) (((s8 *) player) + 0x50))) + 0x2C);
-    func_800EFD24((*((u8 **) (((s8 *) player) + 0x50))) + 0x38);
-    func_800EFD24((*((u8 **) (((s8 *) player) + 0x50))) + 0x44);
+    ml_vec3f_clear((*((u8 **) (((s8 *) player) + 0x50))) + 0x2C);
+    ml_vec3f_clear((*((u8 **) (((s8 *) player) + 0x50))) + 0x38);
+    ml_vec3f_clear((*((u8 **) (((s8 *) player) + 0x50))) + 0x44);
     *((f32 *) (((s8 *) (*((u8 **) (((s8 *) player) + 0x50)))) + 0x20)) = 0.0f;
     zero = ((local_1 *) player)->local_0->local_0;
     ((local_1 *) player)->local_0->local_1 = zero;
@@ -675,7 +675,7 @@ if (*(s16 *) (*(s32 *) ((u8 *) player + 0x50) + 0x0C) == 0x607) {
     return (PlayerState *) func_80093F7C(player);
 }
 
-local_0 = func_800D674C(*(s16 *) (*(s32 *) ((u8 *) player + 0x50) + 0x0C));
+local_0 = asset_load(*(s16 *) (*(s32 *) ((u8 *) player + 0x50) + 0x0C));
 
 if (param_1 == 0) {
     func_800D62E4(*(s16 *) (*(s32 *) ((u8 *) player + 0x50) + 0x0C), param_1);
@@ -691,7 +691,7 @@ short func_80092B80(s16 *player)
 
 f32 func_80092B8C(PlayerState *player, f32 *out)
 {
-    func_800EE7F8(out, (*(u8 **) ((u8 *) player + 0x50)) + 0x64);
+    ml_vec3f_copy(out, (*(u8 **) ((u8 *) player + 0x50)) + 0x64);
     return *(f32 *) ((*(u8 **) ((u8 *) player + 0x50)) + 0x70);
 }
 
@@ -750,8 +750,8 @@ void func_80092C90(void *player, s32 out, u32 param_2)
     func_800DBEFC(*((s32 *) (((char *) (*((s32 **) (((char *) player) + 0x50)))) + 0x4)), param_2,
                   out);
 
-if (func_800EEEA8(out) != 0) {
-    func_8009C128(player, out);
+if (ml_vec3f_is_zero(out) != 0) {
+    player_getCoords(player, out);
 }
 
 }
@@ -760,12 +760,12 @@ void func_80092CDC(u8 *player, s32 out, s32 param_2)
 {
     func_800DBEFC((*(s32 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0x50)))) + (4))), param_2,
                   out);
-    func_800EEF24(out);
+    ml_vec3f_is_not_zero(out);
 }
 
 int func_80092D18(s32 player, s32 out)
 {
-    func_800EE7F8(out, *(s32 *) (player + 0x50) + 0x44);
+    ml_vec3f_copy(out, *(s32 *) (player + 0x50) + 0x44);
 }
 
 int func_80092D44(s32 player, s32 out)
@@ -774,8 +774,8 @@ int func_80092D44(s32 player, s32 out)
     f32 local_0[3];
     func_800921E0(player, 4, local_0);
     func_800921E0(player, 3, local_1);
-    func_800EE780(out, local_0, local_1);
-    func_800EF334(out, 0.5f);
+    ml_vec3f_sum(out, local_0, local_1);
+    ml_vec3f_apply_scale(out, 0.5f);
 }
 
 void func_80092D9C(s32 player, s32 out)
@@ -877,7 +877,7 @@ if (model_id != *(s16 *) (*(u8 **) (player + 0x50) + 0xC)) {
                       *(u8 **) (player + 0x50) + 0x5C);
         *(f32 *) (*(u8 **) (player + 0x50) + 0x58) = 0.0f;
         *(f32 *) (*(u8 **) (player + 0x50) + 0x50) = *(f32 *) (*(u8 **) (player + 0x50) + 0x58);
-        func_800EE7F8(*(u8 **) (player + 0x50) + 0x64, *(u8 **) (player + 0x50) + 0x50);
+        ml_vec3f_copy(*(u8 **) (player + 0x50) + 0x64, *(u8 **) (player + 0x50) + 0x50);
         *(f32 *) (*(u8 **) (player + 0x50) + 0x70) = *(f32 *) (*(u8 **) (player + 0x50) + 0x5C);
         *(f32 *) (*(u8 **) (player + 0x50) + 0x60) = *(f32 *) (*(u8 **) (player + 0x50) + 0x74) =
             func_800B2354(func_800B2840(model_asset));
@@ -895,8 +895,8 @@ void func_80093070(s32 player, s32 param_1, s32 param_2, u8 *param_3)
     s32 unk_4;
     s32 unk_5;
     u8 old_handle;
-    unk_0 = func_800D674C(param_2);
-    unk_1 = func_800D674C(param_1);
+    unk_0 = asset_load(param_2);
+    unk_1 = asset_load(param_1);
     unk_4 = func_800A25D0(player);
     unk_5 = unk_4;
     old_handle = *param_3;
@@ -949,7 +949,7 @@ void func_800931AC(param_0, param_1) PlayerState *param_0;
 s32 param_1;
 {
     if ((param_1 != QQ->unk15) && ((param_1 == 2) || (QQ->unk15 == 2))) {
-        yaw_setIdeal(param_0, func_800136E4(yaw_get(param_0) + 180.0f));
+        yaw_setIdeal(param_0, ml_normalizeAngle_f(yaw_get(param_0) + 180.0f));
         yaw_applyIdeal(param_0);
     }
 
@@ -961,12 +961,12 @@ void func_80093230(PlayerState *param_0, f32 param_1)
     PP->unk1C = param_1;
     PP->unk70 = PP->unk1C * PP->unk5C;
     PP->unk74 = PP->unk1C * PP->unk60;
-    func_800EF334(&PP->unk64, PP->unk1C);
+    ml_vec3f_apply_scale(&PP->unk64, PP->unk1C);
 }
 
 void func_8009328C(PlayerState *player, f32 yaw)
 {
-    *(f32 *) (*(s32 *) ((char *) player + 0x50) + 0x28) = func_800136E4(yaw);
+    *(f32 *) (*(s32 *) ((char *) player + 0x50) + 0x28) = ml_normalizeAngle_f(yaw);
 }
 
 func_800932BC(s32 player, f32 param_1)
@@ -1002,7 +1002,7 @@ func_8009332C(s32 player, f32 param_1)
 
 void func_8009333C(void *player)
 {
-    func_800EE7F8(*(s32 *) ((char *) player + 80) + 68);
+    ml_vec3f_copy(*(s32 *) ((char *) player + 80) + 68);
 }
 
 void func_80093360(PlayerState *player, f32 param_1)
@@ -1064,7 +1064,7 @@ void func_80093448(s32 *player)
 
 if (!*(s32 *) ((char *) *(s32 **) ((char *) player + 0x50) + 0x84)) {
     {
-        func_8009C128(player, &local_0);
+        player_getCoords(player, &local_0);
     }
     _chbaddiesetup_entrypoint_5(&func_800927C4, 0x215, local_0, local_1, local_2,
                                 *(s32 *) ((char *) player + 0x184));
@@ -1199,7 +1199,7 @@ int func_80093738(player) void *player;
     // Matching: the mask is needed for the match.
     model = (*((u32 *) (((u8 *) player) + 0x50))) & 0xFFFFFFFFFFFFFFFF;
     model_id = *((s16 *) (((u8 *) model) + 0x9C));
-    func_800D674C(model_id);
+    asset_load(model_id);
 }
 
 // slot 0: main model, slot 1: secondary model.
@@ -1268,8 +1268,8 @@ switch (slot) {
         scale = MODEL(player)->field_90.field_8;
         model = func_80093738(player);
         unk_1 = func_800AE080(MODEL(player)->field_90.field_0);
-        func_800EE7F8(local_1, MODEL(player)->field_AC);
-        func_800EE7F8(local_0, MODEL(player)->field_B8);
+        ml_vec3f_copy(local_1, MODEL(player)->field_AC);
+        ml_vec3f_copy(local_0, MODEL(player)->field_B8);
         if (model) {
             if (MODEL(player)->field_90.field_10) {
                 func_800DF720(func_80100AC4(MODEL(player)->field_90.field_10));
@@ -1283,9 +1283,9 @@ switch (slot) {
         }
 }
 
-func_800EE7F8(unk_0, MODEL(player)->field_2C);
-func_800EF04C(local_1, MODEL(player)->field_44);
-func_800EF04C(unk_0, MODEL(player)->field_44);
+ml_vec3f_copy(unk_0, MODEL(player)->field_2C);
+ml_vec3f_add(local_1, MODEL(player)->field_44);
+ml_vec3f_add(unk_0, MODEL(player)->field_44);
 
 if (model) {
     func_800923A8(player, slot == 0);
@@ -1334,14 +1334,14 @@ if (MODEL(player)->field_17) {
         case 1:
             break;
         case 3:
-            func_8009C128(player, pos);
+            player_getCoords(player, pos);
             if (!func_800E3E8C(pos, MODEL(player)->field_1C * MODEL(player)->field_74))
                 return;
             unk_1 = func_800BEC1C();
             if (unk_1) {
                 if (!MODEL(player)->field_90.field_15) {
                     MODEL(player)->field_90.field_15 = 1;
-                    func_800EF04C(pos, MODEL(player)->field_64);
+                    ml_vec3f_add(pos, MODEL(player)->field_64);
                     MODEL(player)->field_90.field_14 = _dbzone_entrypoint_4(
                         func_800BEC28(0), pos, MODEL(player)->field_90.field_16);
                 }
@@ -1426,9 +1426,9 @@ func_800E44FC(ctx);
 f32 func_80093ECC(s32 player, s32 *pos, s32 rot, f32 *vec)
 {
     func_8009216C(player, pos, rot);
-    func_800EE7F8(vec, (s32 *) ((u8 *) (((s32 *) player)[0x14]) + 0x2C));
-    func_800EF04C(pos, (s32 *) ((u8 *) (((s32 *) player)[0x14]) + 0x44));
-    func_800EF04C(vec, (s32 *) ((u8 *) (((s32 *) player)[0x14]) + 0x44));
+    ml_vec3f_copy(vec, (s32 *) ((u8 *) (((s32 *) player)[0x14]) + 0x2C));
+    ml_vec3f_add(pos, (s32 *) ((u8 *) (((s32 *) player)[0x14]) + 0x44));
+    ml_vec3f_add(vec, (s32 *) ((u8 *) (((s32 *) player)[0x14]) + 0x44));
     return *(f32 *) ((u8 *) (((s32 *) player)[0x14]) + 0x1C);
 }
 
@@ -1440,7 +1440,7 @@ s32 func_80093F30(s32 index)
     offset = index * 4;
     offset_32 = offset;
     offset_masked = offset_32 & 0xFFFFFFFFFFFFFFFF;
-    if (func_8009EA2C()) {
+    if (bs_getDragonKazooieState()) {
         offset = offset_masked;
         return D_80117DDC[offset];
     }
@@ -1455,7 +1455,7 @@ s32 flag;
 {
     s32 local_0;
 
-    local_0 = func_800D674C(*(s32 **) (*(s32 **) (player + 0x50) + 67));
+    local_0 = asset_load(*(s32 **) (*(s32 **) (player + 0x50) + 67));
 
 if (flag == 0) {
     func_800D62E4(*(s32 **) (*(s32 **) (player + 0x50) + 67));
@@ -1474,7 +1474,7 @@ u32 model_id;
     s32 offset;
 
 if (model_id == 0x607) {
-    local_0 = func_800EA05C();
+    local_0 = map_getCurrent();
     local_1 = 0;
     if (*(s16 *) D_80117DF0 != -1) {
         do {
@@ -1503,9 +1503,9 @@ f32 *pos;
     s32 local_1;
     s32 variant;
 
-if (actor->local_0->local_0 && func_800D90A4(&actor->local_0->local_2)) {
+if (actor->local_0->local_0 && timer_reachedZero_dupe(&actor->local_0->local_2)) {
     func_800E3980(local_0);
-    dist = func_800EEAD4(pos, local_0);
+    dist = ml_vec3f_distance(pos, local_0);
     for (local_1 = 0; local_1 < 2; local_1++) {
         if (dist < D_80117DD0[local_1].local_0)
             break;
@@ -1618,7 +1618,7 @@ void func_80094390(u8 *player)
         (_batimer_decrement(player, 0xD) != 0)) {
         func_8009E9F0(0.0f);
         func_80094430(player, 0);
-        func_80101180(0x1CD, 0x76, 0);
+        event_sendToActorsOfType(0x1CD, 0x76, 0);
     }
 
 if (func_800C0638() == 0) {
@@ -1767,7 +1767,7 @@ void func_80094864(PlayerState *player)
 if (func_80094348(player, 8)) {
     local_0 = _gcegg_entrypoint_5(func_80094510(player));
     if (func_80094348(player, 4) == 0) {
-        func_800D1824(local_0);
+        inventory_showValue(local_0);
     }
 }
 
@@ -1853,19 +1853,19 @@ void func_80094AB4(S_94AB4 *player)
     if (_gcegg_entrypoint_6(egg) == 0) {
         return;
     }
-    func_800D1824(_gcegg_entrypoint_5(egg));
+    inventory_showValue(_gcegg_entrypoint_5(egg));
 }
 
 s32 func_80094B14(PlayerState *player)
 {
     s32 local_0;
     local_0 = _gcegg_entrypoint_5(func_80094510(player));
-    if (baflag_isTrue(player, 0x34) || (!func_80094348(player, 4) && func_800D1C38(local_0))) {
-        func_800D1824(local_0);
+    if (baflag_isTrue(player, 0x34) || (!func_80094348(player, 4) && inventory_hasZeroItems(local_0))) {
+        inventory_showValue(local_0);
         func_800FC660(0xF);
         return 0;
     }
-    if (func_80094510(player) == 5 && _plsu_entrypoint_1(0x11) != -1)
+    if (func_80094510(player) == 5 && _character_findCharOfTransform(0x11) != -1)
         return 0;
     return 1;
 }
@@ -1875,7 +1875,7 @@ s32 func_80094BC0(PlayerState *player)
     if (func_80094348(player, 4)) {
         return 1;
     }
-    return func_800D1A04(_gcegg_entrypoint_5(func_80094510(player)));
+    return inventory_getValue(_gcegg_entrypoint_5(func_80094510(player)));
 }
 
 int func_80094C0C(s32 player, s32 egg)
@@ -1883,8 +1883,8 @@ int func_80094C0C(s32 player, s32 egg)
     if (func_80094348(player, 4)) {
         return;
     }
-    if (egg != 2 || func_8009EA2C() == 0) {
-        func_800D1804(_gcegg_entrypoint_5(egg));
+    if (egg != 2 || bs_getDragonKazooieState() == 0) {
+        inventory_decrementValue(_gcegg_entrypoint_5(egg));
 
 }
 }
@@ -1908,7 +1908,7 @@ s32 player;
     while (egg != 0) {
         if (_gcegg_entrypoint_6(egg)) {
             local_0 = _gcegg_entrypoint_5(egg);
-            func_800D1824(local_0);
+            inventory_showValue(local_0);
         }
 
 local_1++;

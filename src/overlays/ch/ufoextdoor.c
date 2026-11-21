@@ -8,7 +8,7 @@ typedef union {
 } UfoMessage1438;
 extern s32 D_80800100_chufoextdoor[];
 extern s32 D_80800114_chufoextdoor[];
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern s32 func_800BBCB8(f32 *, f32 *, f32, s32, s32 *);
 extern int D_80800148_chufoextdoor[];
 
@@ -26,12 +26,12 @@ s32 func_80800000_chufoextdoor(Actor *actor, s32 message, UfoMessage1438 hit)
             return 0;
         }
         position = actor->position;
-        func_800EE7F8(debris_pos, position);
-        func_800EF1B8(debris_pos, actor->rotation[1], -100.0f);
+        ml_vec3f_copy(debris_pos, position);
+        ml_translateAngleDist(debris_pos, actor->rotation[1], -100.0f);
         _chexploder_entrypoint_3(actor, debris_pos, 0xE);
         func_800BBCB8(position, debris_pos, 0.8f, 5, D_80800114_chufoextdoor);
         _subaddieaudioquick_entrypoint_2(actor, position, D_80800100_chufoextdoor);
-        func_800DA544(0x3AB);
+        flag_setValueTrue(0x3AB);
         return 1;
     }
     return 0;

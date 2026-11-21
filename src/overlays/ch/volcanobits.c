@@ -6,7 +6,7 @@ extern int D_80801154_chvolcanobits[];
 extern int D_8080119C_chvolcanobits[];
 extern int D_808011E4_chvolcanobits[];
 extern s32 D_8080122C_chvolcanobits[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 typedef struct {
     s16 index;
     s16 kind;
@@ -32,8 +32,8 @@ extern void func_800CF494(BitsState *);
 extern u8 D_80801288_chvolcanobits[];
 extern u8 D_8080129C_chvolcanobits[];
 extern u8 D_808012AC_chvolcanobits[];
-extern f32 func_800D8FF8(void);
-extern f32 func_800136E4(f32);
+extern f32 time_getDelta(void);
+extern f32 ml_normalizeAngle_f(f32);
 extern s32 _chlightfader_entrypoint_1(s32, f32, s32);
 extern void func_800BBCB8(f32 *, s32, f32, s32, s32);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
@@ -60,7 +60,7 @@ typedef struct {
     u32 count;
     f32 unk_64;
 } VolcanoSplashState;
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 typedef struct {
     s32 point;
     f32 timer;
@@ -68,10 +68,10 @@ typedef struct {
 } VolcEntry;
 extern void func_800CD08C(s32, f32 *);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_80102FDC(Actor *, f32);
-extern s32 func_800DC298(f32);
-extern s32 func_800EA05C(void);
+extern s32 rand_percentChance(f32);
+extern s32 map_getCurrent(void);
 extern void func_800CF2D4(s32);
 extern void *func_800C8A98(void);
 extern void func_800C8E54(void *, f32, f32);
@@ -124,15 +124,15 @@ void func_80800030_chvolcanobits(Actor *actor)
     f32 pos[3];
     VolcanoSplashState *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     cube_count = _gccubesearch_entrypoint_9(0x154, cube_ids, 8);
     state->count = 0;
     for (i = 0; i < cube_count; i++) {
-        func_800EE88C(pos, cube_ids[i]);
+        ml_vec3s_to_vec3f(pos, cube_ids[i]);
         point_idx = func_800CBC3C(pos);
         if (point_idx != -1) {
             state->points[state->count].height = pos[1];
-            state->points[state->count].timer = func_800DC178(3.0f, 5.0f);
+            state->points[state->count].timer = rand_fBounded(3.0f, 5.0f);
             state->points[state->count].point = point_idx;
             state->count++;
         }
@@ -148,18 +148,18 @@ void func_80800170_chvolcanobits(Actor *actor)
     VolcanoMessage expire_msg;
     VolcanoMessage cutscene_msg;
 
-    timers = (VolcanoTimers *) func_80100094(actor, 0);
+    timers = (VolcanoTimers *) actor_getAdditionalMem(actor, 0);
     for (i = 0; i < timers->count; i++) {
-        if (func_800D9078(&timers->entries[i].timer)) {
+        if (timer_reachedZero(&timers->entries[i].timer)) {
             expire_msg.index = i;
             expire_msg.kind = 0;
             func_80108B04(actor, *(s32 *) &expire_msg);
         }
     }
     _subaddieaudioloop_entrypoint_4(actor, 0, 1, D_80801274_chvolcanobits);
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0x129:
-            if (_glcutDll_entrypoint_19(0x70) && func_800D9078(&timers->cutscene_timer)) {
+            if (_glcutDll_entrypoint_19(0x70) && timer_reachedZero(&timers->cutscene_timer)) {
                 cutscene_msg.index = -1;
                 cutscene_msg.kind = 1;
                 func_80108B04(actor, *(s32 *) &cutscene_msg);
@@ -177,7 +177,7 @@ s32 func_8080027C_chvolcanobits(Actor *actor, s32 msg, s32 arg)
     f32 pos[3];
     Actor *rock;
 
-    entries = func_80100094(actor, 0);
+    entries = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x3D:
             switch (((s16 *) &arg)[1]) {
@@ -185,34 +185,34 @@ s32 func_8080027C_chvolcanobits(Actor *actor, s32 msg, s32 arg)
                     idx = ((s16 *) &arg)[0];
                     func_800CD08C(entries[idx].point, pos);
                     pos[1] = entries[idx].height;
-                    entries[idx].timer = func_800DC178(3.0f, 5.0f);
+                    entries[idx].timer = rand_fBounded(3.0f, 5.0f);
                     rock = func_80108528(0x425, pos, 0, &actor);
-                    func_800EFA4C((f32 *) &rock->actorData[4], func_800DC178(-200.0f, 200.0f),
-                                  func_800DC178(600.0f, 1200.0f), func_800DC178(-200.0f, 200.0f));
-                    func_80102FDC(rock, func_800DC178(0.8f, 1.2f));
+                    ml_vec3f_assign_value((f32 *) &rock->actorData[4], rand_fBounded(-200.0f, 200.0f),
+                                  rand_fBounded(600.0f, 1200.0f), rand_fBounded(-200.0f, 200.0f));
+                    func_80102FDC(rock, rand_fBounded(0.8f, 1.2f));
                     rock->unk54 =
-                        (func_800DC298(0.5f) ? 1.0f : -1.0f) * func_800DC178(100.0f, 200.0f);
+                        (rand_percentChance(0.5f) ? 1.0f : -1.0f) * rand_fBounded(100.0f, 200.0f);
                     rock->unk50 =
-                        (func_800DC298(0.5f) ? 1.0f : -1.0f) * func_800DC178(60.0f, 120.0f);
-                    rock->unk64_20 = func_800DC298(0.6f);
-                    rock->unk58 = func_800DC178(0.8f, 1.2f);
+                        (rand_percentChance(0.5f) ? 1.0f : -1.0f) * rand_fBounded(60.0f, 120.0f);
+                    rock->unk64_20 = rand_percentChance(0.6f);
+                    rock->unk58 = rand_fBounded(0.8f, 1.2f);
                     break;
                 case 1:
-                    func_800EFA4C(pos, 250.0f, -815.0f, -400.0f);
+                    ml_vec3f_assign_value(pos, 250.0f, -815.0f, -400.0f);
                     rock = func_80108528(0x425, pos, 0, &actor);
-                    func_800EFA4C((f32 *) &rock->actorData[4], 0.0f, 1200.0f, 0.0f);
-                    func_80102FDC(rock, func_800DC178(0.8f, 1.2f));
+                    ml_vec3f_assign_value((f32 *) &rock->actorData[4], 0.0f, 1200.0f, 0.0f);
+                    func_80102FDC(rock, rand_fBounded(0.8f, 1.2f));
                     rock->unk54 =
-                        (func_800DC298(0.5f) ? 1.0f : -1.0f) * func_800DC178(100.0f, 200.0f);
+                        (rand_percentChance(0.5f) ? 1.0f : -1.0f) * rand_fBounded(100.0f, 200.0f);
                     rock->unk50 =
-                        (func_800DC298(0.5f) ? 1.0f : -1.0f) * func_800DC178(60.0f, 120.0f);
+                        (rand_percentChance(0.5f) ? 1.0f : -1.0f) * rand_fBounded(60.0f, 120.0f);
                     rock->unk64_20 = 1;
                     rock->unk64_19 = 1;
                     rock->unk58 = 2.0f;
             }
             break;
         case 0x95:
-            if (func_800EA05C() == 0x133) {
+            if (map_getCurrent() == 0x133) {
                 func_800CF2D4(5);
                 actor->unk64_20 = 1;
             }
@@ -242,19 +242,19 @@ void func_80800664_chvolcanobits(Actor *rock)
     f32 explode_pos[3];
     f32 *pos;
 
-    dt = func_800D8FF8();
-    rock->rotation[1] = func_800136E4(rock->rotation[1] + rock->unk54 * dt);
-    rock->rotation[0] = func_800136E4(rock->rotation[0] + rock->unk50 * dt);
+    dt = time_getDelta();
+    rock->rotation[1] = ml_normalizeAngle_f(rock->rotation[1] + rock->unk54 * dt);
+    rock->rotation[0] = ml_normalizeAngle_f(rock->rotation[0] + rock->unk50 * dt);
     if (rock->unk70_10 == 1) {
         pos = rock->position;
         if (!func_800BFA1C(pos) && *(f32 *) &rock->actorData[5] < 0.0f) {
-            func_800FFAB0(rock);
+            actor_mark_delete(rock);
             return;
         }
         *(f32 *) &rock->actorData[5] -= dt * 800.0f;
         func_80800914_chvolcanobits(rock);
         if ((func_8010B990(rock, 0x400007) & 0x20) ||
-            (rock->unk64_20 && func_800D9078(&rock->unk58))) {
+            (rock->unk64_20 && timer_reachedZero(&rock->unk58))) {
             func_800C8E54(rock->actorData[0], 400.0f, 1000.0f);
             func_800C8E84(rock->actorData[0], (u8 *) D_80801100_chvolcanobits);
             rock->actorData[0] = _chlightfader_entrypoint_1(rock->actorData[0], 1.8f, 2);
@@ -262,7 +262,7 @@ void func_80800664_chvolcanobits(Actor *rock)
             _subaddieaudioquick_entrypoint_2(rock, pos,
                                              rock->unk64_19 ? D_8080129C_chvolcanobits
                                                                : D_80801288_chvolcanobits);
-            func_800EE7F8(explode_pos, pos);
+            ml_vec3f_copy(explode_pos, pos);
             explode_pos[1] -= rock->scale * 10.0f;
             _chexploder_entrypoint_3(rock, explode_pos, 0x1C);
             func_80101FDC(rock, 2);
@@ -307,7 +307,7 @@ void func_80800914_chvolcanobits(actor) Actor *actor;
         func_800C8E54(*(void **) &actor->actorData[0], 200.0f, 800.0f);
     }
     func_800C8CB8(*(void **) &actor->actorData[0], actor->position);
-    func_800F2F60(light_color, D_80801100_chvolcanobits, func_800DC178(0.8f, 1.0f));
+    func_800F2F60(light_color, D_80801100_chvolcanobits, rand_fBounded(0.8f, 1.0f));
     func_800C8E84(*(void **) &actor->actorData[0], light_color);
 }
 
@@ -328,7 +328,7 @@ s32 func_80800A04_chvolcanobits(Actor *actor, s32 msg)
     switch (msg) {
         case 7:
             if (actor->unk74_7 == 0x37) {
-                func_800D1000(0x3E, 1, NULL, 1, 0);
+                collectable_spawnItem(0x3E, 1, NULL, 1, 0);
             }
             func_8010114C(actor->unk3C, 0xA, 0);
             break;
@@ -347,7 +347,7 @@ s32 func_80800A04_chvolcanobits(Actor *actor, s32 msg)
 
 s32 func_80800AEC_chvolcanobits(s32 actor)
 {
-    func_800EE7F8(func_80100094(actor, 0), actor + 4);
+    ml_vec3f_copy(actor_getAdditionalMem(actor, 0), actor + 4);
 }
 
 // Rising platform update.
@@ -365,7 +365,7 @@ void func_80800B20_chvolcanobits(Actor *actor)
                 func_80103110(actor, 0);
             break;
         case 2:
-            done = func_800D9078(&actor->unk58);
+            done = timer_reachedZero(&actor->unk58);
             func_800EFE50(actor->position, (f32 *) ((u8 *) actor + 0x28),
                           (f32 *) actor->actorData,
                           func_800F12D4(actor->unk58, 0.0f, *(f32 *) params, 1.0f, 0.0f));
@@ -374,7 +374,7 @@ void func_80800B20_chvolcanobits(Actor *actor)
                 target->position[1] = actor->position[1] + actor->unk54;
             }
             if (done) {
-                func_800DA544(*(s16 *) (params + 6));
+                flag_setValueTrue(*(s16 *) (params + 6));
                 actor->unk79_4 = 2;
                 func_80101FDC(actor, 3);
                 func_800C2FDC(actor->unk5F);
@@ -416,7 +416,7 @@ s32 func_80800C5C_chvolcanobits(Actor *actor, s32 msg, s32 arg)
 void func_80800D6C_chvolcanobits(actor) Actor *actor;
 {
     void *audio;
-    audio = func_80100094(actor, 0);
+    audio = actor_getAdditionalMem(actor, 0);
     if (_subaddieaudioloop_entrypoint_4(actor, audio, 1, D_808012EC_chvolcanobits)) {
         _subaddieaudioloop_entrypoint_1(
             actor, (s32) func_800F12D4(actor->unk58, 0.0f,
@@ -451,9 +451,9 @@ void func_80800EF0_chvolcanobits(u8 *platform)
     target = NULL;
     _subaddiefind_entrypoint_10(platform, 0x429,
                                 ((u32) (u16) *(u16 *) ((s8 *) platform + 0x76) >> 7) + 1);
-    func_800EFD24(platform + 4);
-    func_800EFD24(platform + 0x18);
-    func_800EFD24(platform + 0x28);
+    ml_vec3f_clear(platform + 4);
+    ml_vec3f_clear(platform + 0x18);
+    ml_vec3f_clear(platform + 0x28);
     *(f32 *) ((s8 *) platform + 0x2C) =
         (f32) (*(f32 *) ((s8 *) platform + 0x2C) - (f32) *(s16 *) ((s8 *) params + 4));
     if (*(s32 *) ((s8 *) platform + 0x3C) != 0) {
@@ -463,12 +463,12 @@ void func_80800EF0_chvolcanobits(u8 *platform)
         *(f32 *) ((s8 *) platform + 0x54) =
             (f32) (*(f32 *) ((s8 *) target + 8) - *(f32 *) ((s8 *) platform + 8));
     }
-    if (func_800DA298(*(s16 *) ((s8 *) params + 6)) != 0) {
-        func_800EE7F8(platform + 4, platform + 0x18);
+    if (flag_getValue(*(s16 *) ((s8 *) params + 6)) != 0) {
+        ml_vec3f_copy(platform + 4, platform + 0x18);
         func_80101FDC(platform, 3);
-        func_800FFAB0(platform);
+        actor_mark_delete(platform);
     } else {
-        func_800EE7F8(platform + 4, platform + 0x28);
+        ml_vec3f_copy(platform + 4, platform + 0x28);
         func_80101FDC(platform, 1);
         func_80103110(platform, 1);
         *(u8 *) ((s8 *) platform + 0x79) = (u8) ((*(u8 *) ((s8 *) platform + 0x79) & 0xFF0F) | 0x20);

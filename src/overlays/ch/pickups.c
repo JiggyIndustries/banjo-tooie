@@ -82,7 +82,7 @@ s32 func_80800084_chpickups(Actor *actor, s32 msg, s32 arg2)
             return 1;
         case 0x95:
             if (actor->unk64_23) {
-                func_800F822C(func_800F54E4(), 0, 0);
+                func_800F822C(character_getActiveIndex(), 0, 0);
                 func_80101FDC(actor, 3);
             }
 
@@ -102,8 +102,8 @@ void func_80800110_chpickups(Actor *actor)
                 _fxsparkle_entrypoint_1(actor->position, 5U);
                 func_800FC6B0(0xE);
             }
-            func_800F6388(func_800F54E4(), actor->unk6C_9);
-            func_800FFAB0(actor);
+            func_800F6388(character_getActiveIndex(), actor->unk6C_9);
+            actor_mark_delete(actor);
     }
 }
 
@@ -119,7 +119,7 @@ void func_808001A0_chpickups(Unk80132ED0 *arg0, f32 *pos)
     f32 vy;
 
     actor = func_80106790(arg0);
-    func_800EE904(target, pos);
+    ml_vec3f_to_vec3i(target, pos);
     switch (actor->unk6C_9) {
         default:
             func_800900D0(actor->unk6C_9);
@@ -132,7 +132,7 @@ void func_808001A0_chpickups(Unk80132ED0 *arg0, f32 *pos)
             break;
     }
     func_80101FDC(actor, 4U);
-    func_800EE7F8(PICKUPS_DATA(actor)->unk0, pos);
+    ml_vec3f_copy(PICKUPS_DATA(actor)->unk0, pos);
     PICKUPS_DATA(actor)->unk10[0] = (target[0] - actor->position[0]);
     PICKUPS_DATA(actor)->unk10[1] = 28.0f;
     PICKUPS_DATA(actor)->unk10[2] = (target[2] - actor->position[2]);
@@ -147,7 +147,7 @@ void func_808001A0_chpickups(Unk80132ED0 *arg0, f32 *pos)
     }
     PICKUPS_DATA(actor)->unk10[0] = PICKUPS_DATA(actor)->unk10[0] / frames;
     PICKUPS_DATA(actor)->unk10[2] = PICKUPS_DATA(actor)->unk10[2] / frames;
-    func_800EF334(PICKUPS_DATA(actor)->unk10, 30.0f);
+    ml_vec3f_apply_scale(PICKUPS_DATA(actor)->unk10, 30.0f);
     actor->unk58 = frames * 30.0f;
 }
 
@@ -162,7 +162,7 @@ void func_80800364_chpickups(Actor *actor)
     f32 ground_y;
     f32 dt;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     ground_y = PICKUPS_DATA(actor)->unk0[1];
     PICKUPS_DATA(actor)->unk10[1] -= 150.0f * (30.0f * dt);
     actor->position[0] += PICKUPS_DATA(actor)->unk10[0] * dt;
@@ -187,8 +187,8 @@ void func_80800364_chpickups(Actor *actor)
         actor->position[1] = ground_y;
         if (actor->unk70_10 == 4) {
             if ((actor->unk0->unk24 >> 0x16 != 0x37) && (actor->unk0->unk24 >> 0x16 == 0x67)) {
-                func_80101180(0x4A5, 0x7D, 0);
-                func_800FFAB0(actor);
+                event_sendToActorsOfType(0x4A5, 0x7D, 0);
+                actor_mark_delete(actor);
             }
         }
         actor->unk64_22 = 0;
@@ -203,12 +203,12 @@ void func_80800528_chpickups(Actor *actor)
     s32 pad;
     f32 player_pos[3];
     if (func_8008FDEC() != actor->unk0) {
-        func_800F63E0(func_800F54E4(), actor->unk6C_9);
-        func_800FFAB0(actor);
+        func_800F63E0(character_getActiveIndex(), actor->unk6C_9);
+        actor_mark_delete(actor);
         return;
     }
     if (actor->unk64_22) {
-        func_800F5D44(func_800F54E4(), player_pos);
+        func_800F5D44(character_getActiveIndex(), player_pos);
         func_808001A0_chpickups(actor->unk0, player_pos);
     }
 }
@@ -217,7 +217,7 @@ void func_808005B8_chpickups(Actor *actor, s32 arg1)
 {
     s32 value;
 
-    func_8010A5B0(actor, arg1);
+    actor_setCollision(actor, arg1);
     if (actor->unk70_10 == 2) {
         value = 8;
         if (arg1 == 0) {
@@ -248,11 +248,11 @@ void func_80800638_chpickups(Actor *actor)
                 func_80800364_chpickups(actor);
         }
         if (((u32) actor->unk0->unk24 >> 0x16) == 0x1DD) {
-            if (func_800DA298(0x5A) != 0) {
+            if (flag_getValue(0x5A) != 0) {
                 func_808005B8_chpickups(actor, 0);
                 return;
             }
-            if (func_80090178(ALLOW_BK | ALLOW_BANJO) != 0) {
+            if (activePlayer_includedInTransformMask(ALLOW_BK | ALLOW_BANJO) != 0) {
                 func_808005B8_chpickups(actor, 1);
                 return;
             }

@@ -8,7 +8,7 @@ extern int D_80801A28_chlagoonufoint[];
 extern s32 D_80801A90_chlagoonufoint[];
 extern s32 D_80801AF4_chlagoonufoint[];
 extern s32 D_80801AD8_chlagoonufoint[];
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern void func_80101EE4(Actor *, f32);
 extern s16 D_80801B10_chlagoonufoint[];
 extern s32 func_800C4350(u8, f32 *, s16 *);
@@ -18,17 +18,17 @@ extern int D_80801B68_chlagoonufoint[];
 extern void _glid_entrypoint_0(s32, s32, void *, void *);
 extern void func_800C8D4C(s32, f32 *);
 extern void func_800C8E84(s32, f32 *);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern int func_800F3214(s32 *, s32 *, s32 *, f32);
 extern s32 D_80801BB0_chlagoonufoint[3];
 extern s32 D_80801BBC_chlagoonufoint[3];
 extern void _chlagoonufoint_entrypoint_6();
 extern s16 D_80801940_chlagoonufoint[];
 extern void func_800CE8D8(s32, f32, s32);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern u8 D_80801990_chlagoonufoint[];
 extern void _chlagoonufoint_entrypoint_5();
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800C3FC0(s32, f32, s32);
 extern Actor *func_80106790(Unk80132ED0 *);
 extern u8 D_80801B1C_chlagoonufoint[];
@@ -59,7 +59,7 @@ s32 state;
 {
     switch (state) {
         case 1:
-            func_800DA524(0);
+            flag_setValueFalse(0);
             break;
         case 2:
             func_800CE8D8(0, 20.0f, 0x14);
@@ -68,18 +68,18 @@ s32 state;
         case 4:
             func_800CE88C(0, 0);
             func_800FC63C(0x10, 0x6D60);
-            _susubgame_entrypoint_6(actor, func_80100094(actor, 0), 8, 0x30, 0);
+            _susubgame_entrypoint_6(actor, actor_getAdditionalMem(actor, 0), 8, 0x30, 0);
             _subaddiedialog_entrypoint_11(actor->unk0, 0xFF5, 8, actor->position, 0x62);
-            func_800DA544(0x9F0);
+            flag_setValueTrue(0x9F0);
             break;
         case 3:
             actor->unk79_4 = 0;
             func_800FC63C(0x17, 0x6D60);
-            func_800DA544(0);
+            flag_setValueTrue(0);
             *(f32 *) ((u8 *) actor + 0x28) = 0.0f;
             *(f32 *) ((u8 *) actor + 0x2C) = -0.33333334f;
-            if (!func_800DA298(0x9EF)) {
-                _susubgame_entrypoint_6(actor, func_80100094(actor, 0), 4, 0x30, 0);
+            if (!flag_getValue(0x9EF)) {
+                _susubgame_entrypoint_6(actor, actor_getAdditionalMem(actor, 0), 4, 0x30, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xFF4, 8, actor->position, 0x62);
             }
             actor->unk58 = 3.0f;
@@ -96,21 +96,21 @@ void func_808001A0_chlagoonufoint(u8 *actor)
     vec = actor + 0x28;
     zero = 0.0f;
     *(f32 *) (vec - 4) = zero;
-    func_800EFD24(vec);
-    if ((func_800DA298(0x9F0) != 0) || (_glcutDll_entrypoint_20() != 0)) {
+    ml_vec3f_clear(vec);
+    if ((flag_getValue(0x9F0) != 0) || (_glcutDll_entrypoint_20() != 0)) {
         actor[0x79] = (actor[0x79] & 0xFF0F) | 0x40;
         *(f32 *) (actor + 0x24) = 1.0f;
     } else {
         func_8080000C_chlagoonufoint(actor, 1);
     }
-    _susubgame_entrypoint_0(actor, func_80100094(actor, 0), 0);
+    _susubgame_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), 0);
     _susubgame_entrypoint_11(0);
 }
 
 void func_80800240_chlagoonufoint(s32 actor)
 {
-    if (_susubgame_entrypoint_2(actor, func_80100094(actor, 0)) != 0) {
-        _susubgame_entrypoint_4(actor, func_80100094(actor, 0));
+    if (_susubgame_entrypoint_2(actor, actor_getAdditionalMem(actor, 0)) != 0) {
+        _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));
     }
     _susubgame_entrypoint_11(0);
 }
@@ -118,7 +118,7 @@ void func_80800240_chlagoonufoint(s32 actor)
 void func_80800294_chlagoonufoint(Actor *actor)
 {
     f32 dt;
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (*(f32 *) &actor->actorData[5] != 0.0f) {
         *(f32 *) &actor->actorData[3] += *(f32 *) &actor->actorData[5] * dt;
         if ((*(f32 *) &actor->actorData[5] > 0.0f &&
@@ -131,14 +131,14 @@ void func_80800294_chlagoonufoint(Actor *actor)
     }
     if (*(f32 *) &actor->actorData[3] != 0) {
         func_800C4B70(
-            (s32) func_800F10B4(*(f32 *) &actor->actorData[4], 0.0f, 1.0f, 12000.0f, 20000.0f));
+            (s32) ml_map_f(*(f32 *) &actor->actorData[4], 0.0f, 1.0f, 12000.0f, 20000.0f));
         _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80801990_chlagoonufoint);
         if (*(f32 *) &actor->actorData[6] <= 0) {
             func_800C3FC0(0x67A,
-                          func_800F10B4(*(f32 *) &actor->actorData[4], 0.0f, 1.0f, 0.4f, 1.0f),
+                          ml_map_f(*(f32 *) &actor->actorData[4], 0.0f, 1.0f, 0.4f, 1.0f),
                           0x4650);
             *(f32 *) &actor->actorData[6] =
-                func_800F10B4(*(f32 *) &actor->actorData[4], 0.0f, 1.0f, 0.95f, 0.25f);
+                ml_map_f(*(f32 *) &actor->actorData[4], 0.0f, 1.0f, 0.95f, 0.25f);
         } else
             *(f32 *) &actor->actorData[6] -= dt;
     }
@@ -150,7 +150,7 @@ void func_80800294_chlagoonufoint(Actor *actor)
                 func_8080000C_chlagoonufoint(actor, 3);
             break;
         case 3:
-            actor->unk58 -= func_800D8FF8();
+            actor->unk58 -= time_getDelta();
             if (actor->unk58 < 0.0f)
                 func_8080000C_chlagoonufoint(actor, 1);
     }
@@ -168,8 +168,8 @@ void func_808004D8_chlagoonufoint(Unk80132ED0 *ref, s32 handle)
     *(f32 *) ((u8 *) controller + 0x28) = controller->unk79_4 / steps;
     *(f32 *) ((u8 *) controller + 0x2C) = 0.33333334f;
     if (controller->unk79_4 == 1) {
-        if (!func_800DA298(0x9EE)) {
-            _susubgame_entrypoint_6(controller, func_80100094(controller, 0), 0, 0x38, handle);
+        if (!flag_getValue(0x9EE)) {
+            _susubgame_entrypoint_6(controller, actor_getAdditionalMem(controller, 0), 0, 0x38, handle);
             _subaddiedialog_entrypoint_11(controller->unk0, 0xFF3, 0, controller->position, 0x62);
         } else {
             func_8080000C_chlagoonufoint(controller, 2);
@@ -183,8 +183,8 @@ s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
         case 0xB:
             if (arg) {
                 if (arg == 4)
-                    func_800DA3B8(0x9EF, 1);
-                _susubgame_entrypoint_5(*(Actor **) &actor, func_80100094(actor, 0), 5, 1, 0);
+                    flag_setValue(0x9EF, 1);
+                _susubgame_entrypoint_5(*(Actor **) &actor, actor_getAdditionalMem(actor, 0), 5, 1, 0);
                 return 4;
             }
             return 3;
@@ -192,16 +192,16 @@ s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
             switch (*(s16 *) &arg) {
                 case 0xFF4:
                 case 0xFF5:
-                    _susubgame_entrypoint_4(actor, func_80100094(actor, 0));
+                    _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));
                     break;
                 case 0xFF3:
-                    func_800DA3B8(0x9EE, 1);
+                    flag_setValue(0x9EE, 1);
                     func_8080000C_chlagoonufoint(actor, 2);
-                    _susubgame_entrypoint_4(actor, func_80100094(actor, 0));
+                    _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));
             }
             break;
         case 0x57:
-            return _susubgame_entrypoint_3(actor, func_80100094(actor, 0), arg & 0xFFFF,
+            return _susubgame_entrypoint_3(actor, actor_getAdditionalMem(actor, 0), arg & 0xFFFF,
                                            (u32) (arg & 0xFFFF0000) >> 16);
         default:
             return 0;
@@ -229,7 +229,7 @@ void func_80800744_chlagoonufoint(s32 actor)
 {
     s32 *script;
 
-    if (func_800DA298(0x9F0) != 0) {
+    if (flag_getValue(0x9F0) != 0) {
         script = &D_80801AF4_chlagoonufoint;
     } else {
         script = &D_80801AD8_chlagoonufoint;
@@ -253,7 +253,7 @@ void func_808007B4_chlagoonufoint(Actor *actor)
         func_80102424(actor, 3);
     }
     if (((u32) (words[0x6C / 4] << 11) >> 20) == 0x1C7) {
-        func_80101EE4(actor, func_800DC0C0());
+        func_80101EE4(actor, rand_f());
     }
 }
 
@@ -299,10 +299,10 @@ void func_808008C8_chlagoonufoint(Actor *actor)
                         func_80800878_chlagoonufoint(actor, 0x5C0);
                     }
             }
-            if (func_800DA298(0x9F0)) {
+            if (flag_getValue(0x9F0)) {
                 func_80102424(actor, 3);
                 if (actor->unk6C_9 == 0x1C7) {
-                    func_80101EE4(actor, func_800DC0C0());
+                    func_80101EE4(actor, rand_f());
                 }
             }
             return;
@@ -321,7 +321,7 @@ void func_808008C8_chlagoonufoint(Actor *actor)
                     actor->unk6C_0 = 1;
                     actor->unk79_4 = actor->unk6C_0;
                 }
-                light = func_80100094(actor, 0);
+                light = actor_getAdditionalMem(actor, 0);
                 if (!*light) {
                     *light = func_800C8A98();
                     func_800C8E84(*light, D_80801B44_chlagoonufoint);
@@ -333,9 +333,9 @@ void func_808008C8_chlagoonufoint(Actor *actor)
                 if (actor->unk79_4 && actor->unk6C_0) {
                     func_800EFE50(mid, bone_b, bone_a, 0.5f);
                 } else if (actor->unk79_4) {
-                    func_800EE7F8(mid, bone_b);
+                    ml_vec3f_copy(mid, bone_b);
                 } else {
-                    func_800EE7F8(mid, bone_a);
+                    ml_vec3f_copy(mid, bone_a);
                 }
                 func_800C8CB8(*light, mid);
                 func_800C8FE0(*light, (actor->unk79_4 || actor->unk6C_0) ? 1 : 0);
@@ -436,14 +436,14 @@ void func_80800F48_chlagoonufoint(u8 *actor)
     s32 *light_slot;
     s32 light;
 
-    light_slot = func_80100094(actor, 0);
+    light_slot = actor_getAdditionalMem(actor, 0);
     *(s32 *) ((s8 *) actor + 0x3C) = func_8080078C_chlagoonufoint();
     *(f32 *) ((s8 *) actor + 0x24) = 0.0f;
-    func_800EFD24(actor + 0x18);
+    ml_vec3f_clear(actor + 0x18);
     light = func_800C8A98();
     *light_slot = light;
     func_800C8CB8(light, actor + 4);
-    if ((func_800DA298(0x9F0) != 0) || (_glcutDll_entrypoint_20() != 0)) {
+    if ((flag_getValue(0x9F0) != 0) || (_glcutDll_entrypoint_20() != 0)) {
         func_80800E80_chlagoonufoint(actor, 4);
     }
 }
@@ -459,7 +459,7 @@ void func_80800FD4_chlagoonufoint(Actor *actor)
     s32 mesh;
     s32 base_id;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     scaled_dt = ((f32 *) actor->actorData)[3] * dt;
     ((f32 *) actor->actorData)[0] += 640.0f * scaled_dt;
     ((f32 *) actor->actorData)[1] += 3200.0f * scaled_dt;
@@ -469,7 +469,7 @@ void func_80800FD4_chlagoonufoint(Actor *actor)
             ((f32 *) actor->actorData)[i] -= 16384.0f;
         }
     }
-    light = func_80100094(actor, 0);
+    light = actor_getAdditionalMem(actor, 0);
     radii[0] = ((f32 *) actor->actorData)[3] * 350.0f + 150.0f;
     radii[1] = ((f32 *) actor->actorData)[3] * 350.0f + 250.0f;
     func_800F3214(color, D_80801BB0_chlagoonufoint, D_80801BBC_chlagoonufoint,
@@ -489,7 +489,7 @@ void func_80800FD4_chlagoonufoint(Actor *actor)
             }
             break;
         case 4:
-            if (func_800DA298(0)) {
+            if (flag_getValue(0)) {
                 func_80800E80_chlagoonufoint(actor, 5);
             }
             break;
@@ -511,7 +511,7 @@ void func_80800FD4_chlagoonufoint(Actor *actor)
 // Generator hit (message 0x40); powers up once hit the required number of times.
 void func_808012A4_chlagoonufoint(Actor *actor)
 {
-    if (actor->unk70_10 == 1 && !func_800DA298(0)) {
+    if (actor->unk70_10 == 1 && !flag_getValue(0)) {
         actor->unk79_4++;
         func_800FC63C(0xE, 0x6D60);
         if (actor->unk79_4 == D_80801940_chlagoonufoint[actor->unk74_7 - 1]) {

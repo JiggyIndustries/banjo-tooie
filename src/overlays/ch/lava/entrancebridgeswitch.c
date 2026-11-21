@@ -7,7 +7,7 @@ extern int D_808000A0_chlavaentrancebridgeswitch[];
 int func_80800000_chlavaentrancebridgeswitch(s32 switch_data[4], s32 msg)
 {
     if (msg == 7) {
-        func_80101180(910, 96, 0);
+        event_sendToActorsOfType(910, 96, 0);
         _capod_entrypoint_13(switch_data[0], 0, 5, 16);
         return 1;
     }

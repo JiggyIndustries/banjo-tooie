@@ -12,7 +12,7 @@ typedef struct {
     u8 pad_0[8];
     f32 local_1[2][3];
 } PodDialogPositions;
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 typedef struct {
     u8 pad_0[0x28];
     f32 first[3];
@@ -43,8 +43,8 @@ typedef struct {
 } PodDialog;
 extern s32 _ncpod_entrypoint_5(s32, s32, s32, s32, PodDialog *);
 extern void func_800EF5A0(f32 *, f32 *, f32, f32, f32);
-extern void func_800EF04C(f32 *, f32 *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800EF9A8(f32 *, f32 *, f32);
 extern void func_800EF8BC(f32 *, f32 *, f32);
 extern void func_800EF934(f32 *, f32 *, f32);
@@ -87,8 +87,8 @@ typedef struct {
     u8 unk217;
 } PodDialogState;
 extern s16 func_8001B668(s32, s32);
-extern void func_800EFD24(f32 *);
-extern void func_800EF214(f32 *, f32, f32, f32);
+extern void ml_vec3f_clear(f32 *);
+extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
 extern s32 _ncpod_entrypoint_4(s32 param_0);
 extern s32 func_80110024(s32 param_0);
 extern s32 func_800BF340(f32 *, f32 *, f32 *, u32, f32);
@@ -108,13 +108,13 @@ typedef struct {
     f32 pad_3;
     f32 second[3];
 } PodDialogOrientation;
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern f32 func_800F1828(f32 *, f32 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 typedef struct {
     f32 local_0[10][3];
 } DialogPoseChain;
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 typedef struct {
     u8 pad0[0x58];
     f32 path[10][3];
@@ -125,7 +125,7 @@ typedef struct {
     f32 unk200[3];
 } PodPath;
 extern f32 func_800EFB8C(f32 *, f32 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void func_800F0EF0(s32, f32 *);
 typedef struct PodDialogRotation {
     f32 local_0;
@@ -133,14 +133,14 @@ typedef struct PodDialogRotation {
     f32 local_2;
     f32 local_3;
 } PodDialogRotation;
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 typedef struct {
     u8 pad_0[0x20];
     f32 distances[2];
 } NcPodPlayerDistances;
-extern void func_800EE780(f32 *, f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 extern void func_800EEC30(f32 *, f32, f32, f32);
-extern void func_800EE7B4(f32 *, f32 *, f32 *, f32);
+extern void ml_vec3f_scaled_sum(f32 *, f32 *, f32 *, f32);
 extern f32 func_800F2094(f32, f32);
 extern s32 func_800F20BC(f32, f32, f32);
 extern s32 func_800F05F8(f32 *, f32 *, f32 *, f32, f32 *);
@@ -150,7 +150,7 @@ typedef struct {
     u8 pad_0[0x1EE];
     u8 local_2;
 } PodDialogLimits;
-extern s32 func_800EEDE8(f32 *, f32 *, f32);
+extern s32 ml_vec3f_is_within_range(f32 *, f32 *, f32);
 typedef struct {
     u8 pad_0[0x211];
     s8 local_0;
@@ -159,12 +159,12 @@ typedef struct {
     u8 pad_1[2];
     u8 local_3;
 } NcpodDialogState;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 _mlspline_entrypoint_13(s32, f32 *, f32, f32, f32, void *);
 extern void _mlspline_entrypoint_8(void);
 extern void _mlspline_entrypoint_4(f32, s32, f32 *, f32 *);
 extern void _ncpod_entrypoint_9(s32, f32);
-extern void func_800EF368(f32 *, f32);
+extern void ml_vec3f_set_length(f32 *, f32);
 void func_80800D10_ncpoddialog();
 s32 func_808013C0_ncpoddialog();
 s32 func_80801504_ncpoddialog();
@@ -178,7 +178,7 @@ void func_808023B4_ncpoddialog();
 // Writes the aim point of participant idx (position plus a height offset) to out.
 void func_80800000_ncpoddialog(PodDialogPositions *dialog, s32 idx, f32 *out)
 {
-    func_800EE7F8(out, dialog->local_1[idx]);
+    ml_vec3f_copy(out, dialog->local_1[idx]);
     out[1] += dialog->local_0[idx].local_1;
     out[1] += 0.5f * (dialog->local_0[idx].local_0 - dialog->local_0[idx].local_1);
 }
@@ -212,7 +212,7 @@ s32 func_80800128_ncpoddialog(f32 *point, f32 *out, f32 *cam_pos, f32 *cam_rot, 
     func_800D965C(unk_0, unk_2);
     func_800D9624(unk_1, unk_0);
     func_800D965C(unk_1, unk_3);
-    func_800EFB24(view, point, cam_pos);
+    ml_getdiff_vec3f(view, point, cam_pos);
     func_800F23D0(unk_3, view, view);
     focal = (f32) (rect[3] - rect[1]) * fov_scale * 0.5f;
     inv_depth = 1.0f / view[2];
@@ -288,7 +288,7 @@ s32 func_80800338_ncpoddialog(PodDialog *dialog, s32 pod, s32 state)
                         func_80800338_ncpoddialog(dialog, pod, 2);
                         return 3;
                     }
-                    func_800EE7F8(dialog->unk200, dialog->unk1F4);
+                    ml_vec3f_copy(dialog->unk200, dialog->unk1F4);
             }
         }
     }
@@ -392,13 +392,13 @@ if (func_808006D4_ncpoddialog(dialog)) {
     center[1] = dialog[3] + half_a[1];
     center[2] = 0.0f;
     func_800EF5A0(center, &dialog[0x10], center[0], center[1], center[2]);
-    func_800EF04C(center, &dialog[0xA]);
+    ml_vec3f_add(center, &dialog[0xA]);
     for (sx = -1; sx < 2; sx += 2) {
         for (sy = -1; sy < 2; sy += 2) {
             for (sz = -1; sz < 2; sz += 2) {
                 func_800EF5A0(corner, &dialog[0x10], half_a[0] * sx, half_a[1] * sy,
                               half_a[2] * sz);
-                func_800EF04C(corner, center);
+                ml_vec3f_add(corner, center);
                 func_80800584_ncpoddialog(corner, bounds_min, bounds_max, cam_pos, cam_rot, unused,
                                           &has_bounds, rect);
             }
@@ -413,17 +413,17 @@ if (func_80800698_ncpoddialog(dialog)) {
     center[0] = 0.0f;
     center[1] = dialog[7] + half_b[1];
     center[2] = 0.0f;
-    func_800EE7F8(rot_b, &dialog[0x13]);
+    ml_vec3f_copy(rot_b, &dialog[0x13]);
     rot_b[0] = 0.0f;
     func_800EF5A0(center, rot_b, center[0], center[1], center[2]);
-    func_800EE7F8(pos_b, &dialog[0xD]);
-    func_800EF04C(center, pos_b);
+    ml_vec3f_copy(pos_b, &dialog[0xD]);
+    ml_vec3f_add(center, pos_b);
     for (sx = -1; sx < 2; sx += 2) {
         for (sy = -1; sy < 2; sy += 2) {
             for (sz = -1; sz < 2; sz += 2) {
                 func_800EF5A0(corner, rot_b, half_b[0] * sx, half_b[1] * sy,
                               half_b[2] * sz);
-                func_800EF04C(corner, center);
+                ml_vec3f_add(corner, center);
                 func_80800584_ncpoddialog(corner, bounds_min, bounds_max, cam_pos, cam_rot, unused,
                                           &has_bounds, rect);
             }
@@ -437,11 +437,11 @@ if (func_80800698_ncpoddialog(dialog)) {
 void func_80800A98_ncpoddialog(f32 *cam_pos, f32 *rot, f32 dx, f32 dy, f32 dz)
 {
     f32 offset[3];
-    func_800EFA4C(offset, dx, dy, dz);
+    ml_vec3f_assign_value(offset, dx, dy, dz);
     func_800EF9A8(offset, offset, rot[2]);
     func_800EF8BC(offset, offset, rot[0]);
     func_800EF934(offset, offset, rot[1]);
-    func_800EF04C(cam_pos, offset);
+    ml_vec3f_add(cam_pos, offset);
 }
 
 // Moves the camera by offset idx (D_80802A40) and measures the projected boxes.
@@ -593,12 +593,12 @@ int ncpoddialog_entrypoint_2(void)
     dialog = ncpoddialog_entrypoint_0(handle);
     dialog->unk210 = 1;
     for (i = 0; i != 10; i++) {
-        func_800EFD24(dialog->pathA[i]);
-        func_800EFD24(dialog->pathB[i]);
-        func_800EFD24(dialog->pathC[i]);
+        ml_vec3f_clear(dialog->pathA[i]);
+        ml_vec3f_clear(dialog->pathB[i]);
+        ml_vec3f_clear(dialog->pathC[i]);
     }
     dialog->unk20C = 0.0f;
-    func_800EFD24(dialog->vec148);
+    ml_vec3f_clear(dialog->vec148);
     dialog->unk154 = 0.0f;
     dialog->unk211 = -1;
     dialog->unk212 = 0;
@@ -606,12 +606,12 @@ int ncpoddialog_entrypoint_2(void)
     dialog->unk214 = 0;
     dialog->unk215 = 0;
     dialog->unk217 = 0;
-    func_800EFD24(dialog->vec170);
-    func_800EFD24(dialog->vec17C);
-    func_800EFD24(dialog->vec200);
+    ml_vec3f_clear(dialog->vec170);
+    ml_vec3f_clear(dialog->vec17C);
+    ml_vec3f_clear(dialog->vec200);
     for (j = 0; j != 2; j++) {
-        func_800EFD24(dialog->posA[j]);
-        func_800EFD24(dialog->posB[j]);
+        ml_vec3f_clear(dialog->posA[j]);
+        ml_vec3f_clear(dialog->posB[j]);
         weight = &dialog->weight[j];
         dialog->range[j][1] = 0.0f;
         dialog->range[j][2] = 0.0f;
@@ -639,9 +639,9 @@ s32 pod;
     f32 cam_rot[3];
     func_808012A0_ncpoddialog(_ncpod_entrypoint_4(func_80110024(pod)), dialog + 0x158,
                               dialog + 0x164);
-    func_800EE7F8(dialog + 0x200, dialog + 0x158);
-    func_800EE7F8(cam_rot, dialog + 0x164);
-    func_800EF214(dialog + 0x200, -cam_rot[0], cam_rot[1], -5e+02f);
+    ml_vec3f_copy(dialog + 0x200, dialog + 0x158);
+    ml_vec3f_copy(cam_rot, dialog + 0x164);
+    ml_translateAngleDist_3D(dialog + 0x200, -cam_rot[0], cam_rot[1], -5e+02f);
 }
 
 // Matching: no return statement here; the result stays in v0.
@@ -662,7 +662,7 @@ u8 *dialog;
 
     if (func_808006D4_ncpoddialog(dialog)) {
         func_80800000_ncpoddialog(dialog, 0, target_pos.f);
-        func_800EE7F8(cam_pos.f, (f32 *) (dialog + 0xC4));
+        ml_vec3f_copy(cam_pos.f, (f32 *) (dialog + 0xC4));
         if (func_800BF340(cam_pos.f, target_pos.f, hit.f, 0x860020, 30.0f))
             clear = 0;
         else if (func_800BF340(target_pos.f, cam_pos.f, hit.f, 0x860020, 30.0f))
@@ -670,7 +670,7 @@ u8 *dialog;
     }
     if (func_80800698_ncpoddialog(dialog)) {
         func_80800000_ncpoddialog(dialog, 1, target_pos.f);
-        func_800EE7F8(cam_pos.f, (f32 *) (dialog + 0xC4));
+        ml_vec3f_copy(cam_pos.f, (f32 *) (dialog + 0xC4));
         if (func_800BF340(cam_pos.f, target_pos.f, hit.f, 0x860020, 30.0f))
             clear = 0;
         else if (func_800BF340(target_pos.f, cam_pos.f, hit.f, 0x860020, 30.0f))
@@ -690,7 +690,7 @@ DialogCameraSegments *path;
 
     clear = 1;
     for (i = 0; i < 9; i++) {
-        func_800EE7F8(next, path->local_0[i + 1]);
+        ml_vec3f_copy(next, path->local_0[i + 1]);
         if (func_800BF340(path->local_0[i], next, hit, 0x860020, 30.0f))
             clear = 0;
     }
@@ -720,10 +720,10 @@ s32 pod;
     }
     if (*(f32 *) (dialog + 0x20C) < 0.15f) {
         *(f32 *) (dialog + 0x154) =
-            func_800F10B4(*(f32 *) (dialog + 0x20C), 0.0f, 0.15f, edge_speed, cruise_speed);
+            ml_map_f(*(f32 *) (dialog + 0x20C), 0.0f, 0.15f, edge_speed, cruise_speed);
     } else if (*(f32 *) (dialog + 0x20C) > 0.85f) {
         *(f32 *) (dialog + 0x154) =
-            func_800F10B4(*(f32 *) (dialog + 0x20C), 0.85f, 1.0, cruise_speed, edge_speed);
+            ml_map_f(*(f32 *) (dialog + 0x20C), 0.85f, 1.0, cruise_speed, edge_speed);
 
 }
 if (*(f32 *) (dialog + 0x20C) < 1.0f) {
@@ -734,7 +734,7 @@ if (*(f32 *) (dialog + 0x20C) < 1.0f) {
 
 path = (f32 *) (dialog + 0x58);
 *(f32 *) (dialog + 0x20C) = _mlspline_entrypoint_13(10, path, *(f32 *) (dialog + 0x20C),
-                                                     *(f32 *) (dialog + 0x154) * func_800D8FF8(),
+                                                     *(f32 *) (dialog + 0x154) * time_getDelta(),
                                                      1.0f, _mlspline_entrypoint_8);
 }
 }
@@ -764,10 +764,10 @@ s32 pod;
     camera = _ncpod_entrypoint_4(func_80110024(pod));
     func_808023B4_ncpoddialog(dialog, pod);
     func_808012A0_ncpoddialog(camera, dialog->position, dialog->angles);
-    dialog->angles[0] = func_800136E4(dialog->angles[0]);
-    dialog->angles[1] = func_800136E4(dialog->angles[1]);
-    dialog->yaw = func_800136E4(func_800F1DF4(dialog->second, dialog->first));
-    dialog->pitch = func_800136E4(-func_800F1828(dialog->second, dialog->first));
+    dialog->angles[0] = ml_normalizeAngle_f(dialog->angles[0]);
+    dialog->angles[1] = ml_normalizeAngle_f(dialog->angles[1]);
+    dialog->yaw = ml_normalizeAngle_f(func_800F1DF4(dialog->second, dialog->first));
+    dialog->pitch = ml_normalizeAngle_f(-func_800F1828(dialog->second, dialog->first));
 }
 
 // Fills entries 1..8 by linear interpolation between the end angles, taking the short way round.
@@ -791,7 +791,7 @@ void func_80801A30_ncpoddialog(f32 *values)
 {
     s32 i;
     for (i = 1; i < 9; i++) {
-        values[i] = func_800F10B4(i, 0.0f, 9.0f, values[0], values[9]);
+        values[i] = ml_map_f(i, 0.0f, 9.0f, values[0], values[9]);
     }
 }
 
@@ -800,9 +800,9 @@ void func_80801AC0_ncpoddialog(DialogPoseChain *path, f32 *angles, f32 *dists, f
 {
     s32 i;
     for (i = 1; i < 9; i++) {
-        func_800EEB9C(path->local_0[i], angles[i], dists[i]);
-        func_800EF04C(path->local_0[i], center);
-        path->local_0[i][1] = func_800F10B4(
+        ml_vec3f_getVecFromYaw(path->local_0[i], angles[i], dists[i]);
+        ml_vec3f_add(path->local_0[i], center);
+        path->local_0[i][1] = ml_map_f(
             (f32) i, 0.0f, 9.0f, path->local_0[0][1], path->local_0[9][1]);
     }
 }
@@ -817,28 +817,28 @@ void func_80801B98_ncpoddialog(PodPath *dialog)
     s32 i;
     s32 j;
 
-    angs[0] = func_800136E4(func_800F1DF4(dialog->center, dialog->path[0]));
-    angs[9] = func_800136E4(func_800F1DF4(dialog->center, dialog->path[9]));
+    angs[0] = ml_normalizeAngle_f(func_800F1DF4(dialog->center, dialog->path[0]));
+    angs[9] = ml_normalizeAngle_f(func_800F1DF4(dialog->center, dialog->path[9]));
     func_8080189C_ncpoddialog(angs);
     dists[0] = func_800EFB8C(dialog->path[0], dialog->center);
     dists[9] = func_800EFB8C(dialog->path[9], dialog->center);
     func_80801A30_ncpoddialog(dists);
     func_80801AC0_ncpoddialog(dialog->path[0], angs, dists, dialog->center);
-    end_dist = func_800EEAD4(dialog->path[9], dialog->center);
-    func_800EE7F8(pts[0], dialog->unk200);
-    func_800EE7F8(pts[9], dialog->path[9]);
-    func_800EF214(pts[9], -dialog->rot[9][0], dialog->rot[9][1], -end_dist);
+    end_dist = ml_vec3f_distance(dialog->path[9], dialog->center);
+    ml_vec3f_copy(pts[0], dialog->unk200);
+    ml_vec3f_copy(pts[9], dialog->path[9]);
+    ml_translateAngleDist_3D(pts[9], -dialog->rot[9][0], dialog->rot[9][1], -end_dist);
     for (i = 1; i < 9; i++) {
         for (j = 0; j < 3; j++) {
-            pts[i][j] = func_800F10B4(i, 0.0f, 9.0f, pts[0][j], pts[9][j]);
+            pts[i][j] = ml_map_f(i, 0.0f, 9.0f, pts[0][j], pts[9][j]);
         }
     }
     for (i = 0; i < 10; i++) {
-        func_800EE7F8(dialog->out[i], pts[i]);
+        ml_vec3f_copy(dialog->out[i], pts[i]);
     }
     for (i = 1; i < 9; i++) {
-        dialog->rot[i][1] = func_800136E4(func_800F1DF4(pts[i], dialog->path[i]));
-        dialog->rot[i][0] = func_800136E4(-func_800F1828(pts[i], dialog->path[i]));
+        dialog->rot[i][1] = ml_normalizeAngle_f(func_800F1DF4(pts[i], dialog->path[i]));
+        dialog->rot[i][0] = ml_normalizeAngle_f(-func_800F1828(pts[i], dialog->path[i]));
         dialog->rot[i][2] = 0.0f;
     }
     func_800F0EF0(10, dialog->rot[0]);
@@ -858,8 +858,8 @@ void func_80801DB8_ncpoddialog(u8 *dialog, s32 idx, f32 angle)
     if (dist < ((PodDialogRotation *) dialog)[idx].local_2) {
         dist = ((PodDialogRotation *) dialog)[idx].local_2;
     }
-    func_800EEB9C((f32 *) (dialog + 0xC4), angle, dist);
-    func_800EF04C((f32 *) (dialog + 0xC4), ((f32 *) (dialog + 0x148)));
+    ml_vec3f_getVecFromYaw((f32 *) (dialog + 0xC4), angle, dist);
+    ml_vec3f_add((f32 *) (dialog + 0xC4), ((f32 *) (dialog + 0x148)));
     *(f32 *) (dialog + 0xC8) = *(f32 *) (dialog + 0x14C);
 }
 
@@ -880,11 +880,11 @@ void func_80801E78_ncpoddialog(u8 *dialog, s32 idx, s32 flip)
         angle += 90.0f;
     else
         angle -= 90.0f;
-    func_800EEB9C(offset, angle, ((NcPodPlayerDistances *) dialog)->distances[1 - idx]);
-    func_800EF04C(cam_pos, offset);
-    func_800EFB24(offset, cam_pos, (f32 *) (dialog + 0x148));
-    func_800EF334(offset, 0.5f);
-    func_800EF04C(cam_pos, offset);
+    ml_vec3f_getVecFromYaw(offset, angle, ((NcPodPlayerDistances *) dialog)->distances[1 - idx]);
+    ml_vec3f_add(cam_pos, offset);
+    ml_getdiff_vec3f(offset, cam_pos, (f32 *) (dialog + 0x148));
+    ml_vec3f_apply_scale(offset, 0.5f);
+    ml_vec3f_add(cam_pos, offset);
 }
 
 // Over-the-shoulder shot (shot 4).
@@ -896,15 +896,15 @@ void func_80801F88_ncpoddialog(u8 *dialog, f32 angle_offset)
     f32 unk_0[3];
 
     func_80800000_ncpoddialog(dialog, 1, pos_b);
-    func_800EE780(unk_0, (f32 *) (dialog + 0x28), pos_b);
-    func_800EF334(unk_0, 0.5f);
+    ml_vec3f_sum(unk_0, (f32 *) (dialog + 0x28), pos_b);
+    ml_vec3f_apply_scale(unk_0, 0.5f);
     angle = func_800F1DF4((f32 *) (dialog + 0x28), pos_b);
     func_800F1828((f32 *) (dialog + 0x28), pos_b);
     angle += angle_offset;
     cam_pos = (f32 *) (dialog + 0xC4);
     func_800EEC30(cam_pos, 0.0f, angle, 500.0f);
-    func_800EE7B4((f32 *) (dialog + 0x148), unk_0, cam_pos, -0.1f);
-    func_800EF04C(cam_pos, unk_0);
+    ml_vec3f_scaled_sum((f32 *) (dialog + 0x148), unk_0, cam_pos, -0.1f);
+    ml_vec3f_add(cam_pos, unk_0);
 }
 
 // Swings the camera around a participant's sphere when it would block the line to the focus point.
@@ -940,10 +940,10 @@ void func_80802048_ncpoddialog(void *dialog, f32 *focus, f32 *cam_pos, f32 *sphe
     sphere_dist = func_800EFB8C(focus, sphere_pos);
     sphere_angle = func_800F1DF4(focus, sphere_pos);
     cam_angle = func_800F1DF4(focus, cam_pos);
-    func_800EEB9C(edge_a.f, sphere_angle + 90.0f, radius);
-    func_800EE7F8(edge_b.f, edge_a.f);
-    func_800EF04C(edge_a.f, sphere_pos);
-    func_800EFB24(edge_b.f, sphere_pos, edge_b.f);
+    ml_vec3f_getVecFromYaw(edge_a.f, sphere_angle + 90.0f, radius);
+    ml_vec3f_copy(edge_b.f, edge_a.f);
+    ml_vec3f_add(edge_a.f, sphere_pos);
+    ml_getdiff_vec3f(edge_b.f, sphere_pos, edge_b.f);
     half_angle = func_800F2094(func_800F1DF4(focus, edge_a.f), sphere_angle);
     in_cone = func_800F20BC(cam_angle, sphere_angle, half_angle);
     if (in_cone) {
@@ -958,9 +958,9 @@ void func_80802048_ncpoddialog(void *dialog, f32 *focus, f32 *cam_pos, f32 *sphe
         } else {
             cam_angle = sphere_angle - half_angle;
         }
-        func_800EEB9C(cam_pos, cam_angle, cam_dist);
-        func_800EF04C(cam_pos, focus);
-        func_800EFB24(ray_end.f, cam_pos, focus);
+        ml_vec3f_getVecFromYaw(cam_pos, cam_angle, cam_dist);
+        ml_vec3f_add(cam_pos, focus);
+        ml_getdiff_vec3f(ray_end.f, cam_pos, focus);
         hit = 1;
         iter = 0;
         while (hit && iter++ < 5) {
@@ -969,12 +969,12 @@ void func_80802048_ncpoddialog(void *dialog, f32 *focus, f32 *cam_pos, f32 *sphe
 if (hit && hit_t < 1.0f) {
     turn = half_angle < 0.0f ? -5 : 5;
     cam_angle += turn;
-    func_800EEB9C(ray_end.f, cam_angle, cam_dist);
+    ml_vec3f_getVecFromYaw(ray_end.f, cam_angle, cam_dist);
 }
 
 }
-func_800EEB9C(cam_pos, cam_angle, cam_dist);
-func_800EF04C(cam_pos, focus);
+ml_vec3f_getVecFromYaw(cam_pos, cam_angle, cam_dist);
+ml_vec3f_add(cam_pos, focus);
 }
 cam_pos[1] = saved_y;
 }
@@ -1014,10 +1014,10 @@ s32 pod;
     switch (dialog[0x211]) {
         case 0:
         case 1:
-            func_800EE7F8((f32 *) (dialog + 0xC4), (f32 *) (dialog + 0x158));
+            ml_vec3f_copy((f32 *) (dialog + 0xC4), (f32 *) (dialog + 0x158));
             func_800EEC30((f32 *) (dialog + 0x148), -*(f32 *) (dialog + 0x164),
                           *(f32 *) (dialog + 0x168), 500.0f);
-            func_800EF04C((f32 *) (dialog + 0x148), (f32 *) (dialog + 0x158));
+            ml_vec3f_add((f32 *) (dialog + 0x148), (f32 *) (dialog + 0x158));
             break;
         case 4:
             func_80801F88_ncpoddialog(dialog, (f32) (mirror ? -90 : 90));
@@ -1035,25 +1035,25 @@ s32 pod;
             func_80801DB8_ncpoddialog(dialog, 0, (f32) (mirror ? -10 : 10));
             break;
         case 8:
-            func_800EE7F8(cam_pos.f, (f32 *) (dialog + 0x158));
-            func_800EE7F8(cam_rot.f, (f32 *) (dialog + 0x164));
+            ml_vec3f_copy(cam_pos.f, (f32 *) (dialog + 0x158));
+            ml_vec3f_copy(cam_rot.f, (f32 *) (dialog + 0x164));
             func_80800000_ncpoddialog(dialog, 0, pos_a.f);
             func_80800000_ncpoddialog(dialog, 1, (f32 *) (dialog + 0x148));
-            func_800EF04C((f32 *) (dialog + 0x148), pos_a.f);
-            func_800EF334((f32 *) (dialog + 0x148), 0.5f);
-            func_800EFB24((f32 *) (dialog + 0xC4), (f32 *) (dialog + 0x148), cam_pos.f);
-            func_800EF368((f32 *) (dialog + 0xC4), 250.0f);
-            func_800EF04C((f32 *) (dialog + 0xC4), cam_pos.f);
+            ml_vec3f_add((f32 *) (dialog + 0x148), pos_a.f);
+            ml_vec3f_apply_scale((f32 *) (dialog + 0x148), 0.5f);
+            ml_getdiff_vec3f((f32 *) (dialog + 0xC4), (f32 *) (dialog + 0x148), cam_pos.f);
+            ml_vec3f_set_length((f32 *) (dialog + 0xC4), 250.0f);
+            ml_vec3f_add((f32 *) (dialog + 0xC4), cam_pos.f);
             func_800EEC30((f32 *) (dialog + 0x188), -*(f32 *) (dialog + 0xD0),
                           *(f32 *) (dialog + 0xD4), -200.0f);
-            func_800EF04C((f32 *) (dialog + 0x188), (f32 *) (dialog + 0x58));
-            func_800EE7F8((f32 *) (dialog + 0x200), (f32 *) (dialog + 0x188));
+            ml_vec3f_add((f32 *) (dialog + 0x188), (f32 *) (dialog + 0x58));
+            ml_vec3f_copy((f32 *) (dialog + 0x200), (f32 *) (dialog + 0x188));
             break;
         case 9:
             func_80800000_ncpoddialog(dialog, 0, fixed_pos_a.f);
             func_80800000_ncpoddialog(dialog, 1, (f32 *) (dialog + 0x148));
-            func_800EF04C((f32 *) (dialog + 0x148), fixed_pos_a.f);
-            func_800EF334((f32 *) (dialog + 0x148), 0.5f);
+            ml_vec3f_add((f32 *) (dialog + 0x148), fixed_pos_a.f);
+            ml_vec3f_apply_scale((f32 *) (dialog + 0x148), 0.5f);
             func_800A5800(dialog[0x218]);
             _cadbfunc_entrypoint_0((f32 *) (dialog + 0xC4));
             _cadbfunc_entrypoint_2(unk_0.f);
@@ -1088,8 +1088,8 @@ void ncpoddialog_entrypoint_4(PodDialogLimits *dialog, s32 idx, f32 *new_range)
 // Stores the position of participant idx if it moved by more than 10.
 void ncpoddialog_entrypoint_5(u8 *dialog, s32 idx, f32 *pos)
 {
-    if (!func_800EEDE8(((f32(*)[3])(dialog + 0x28))[idx], pos, 10.0f)) {
-        func_800EE7F8(((f32(*)[3])(dialog + 0x28))[idx], pos);
+    if (!ml_vec3f_is_within_range(((f32(*)[3])(dialog + 0x28))[idx], pos, 10.0f)) {
+        ml_vec3f_copy(((f32(*)[3])(dialog + 0x28))[idx], pos);
         dialog[0x216] = 1;
     }
 }
@@ -1100,7 +1100,7 @@ void ncpoddialog_entrypoint_6(s32 dialog, s32 idx, s32 rot)
 {
     int offset;
     offset = 0x40;
-    func_800EE7F8(offset + (dialog + (idx * 0xC)), rot);
+    ml_vec3f_copy(offset + (dialog + (idx * 0xC)), rot);
 }
 
 // side < 0: choose the side automatically; otherwise force it (0 or 1).

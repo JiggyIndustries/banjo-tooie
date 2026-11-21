@@ -14,6 +14,6 @@ u8 func_8009EA20(void);
 void func_8009EB24(s16, s16);
 s32 func_8009EA64(void);
 void func_8009EA94(f32);
-s32 func_8009EA2C(void);
+s32 bs_getDragonKazooieState(void);
 
 #endif // __CORE2_1E78170_H__

@@ -10,7 +10,7 @@ typedef struct {
     s32 jiggy_index;
     s32 light_slot;
 } JigsawCollectionState;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 typedef struct {
     u8 unused[0x73];
@@ -24,16 +24,16 @@ typedef struct {
 } JigState;
 extern u8 D_808006B8_chjigsawcollect[];
 extern u8 D_808006C4_chjigsawcollect[];
-extern f32 func_800D8FF8(void);
-extern f32 func_80013728(f32);
-extern f32 func_800136E4(f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_absNormalizeAngle_f(f32);
+extern f32 ml_normalizeAngle_f(f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_800F15F8(f32, f32, f32);
 extern f32 func_800F1DF4(f32 *, f32 *);
-extern f32 func_800DC178(f32, f32);
-extern f32 func_800DC0C0(void);
+extern f32 rand_fBounded(f32, f32);
+extern f32 rand_f(void);
 extern void func_800C4B64(f32);
-extern void func_800EF214(f32 *, f32, f32, f32);
+extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
 extern s32 _chlightfader_entrypoint_1(s32, f32, s32);
 extern void func_80101870(), func_80105834(), func_80107C2C(), func_8080000C_chjigsawcollect(),
     func_80800524_chjigsawcollect();
@@ -48,8 +48,8 @@ void func_8080000C_chjigsawcollect(actor) Actor *actor;
 {
     JigsawCollectionState *state;
 
-    state = func_80100094(actor, 0);
-    if (func_800CFA70(state->jiggy_index, 1) != -1) {
+    state = actor_getAdditionalMem(actor, 0);
+    if (collectable_getSpecialColorIdx_DUPE(state->jiggy_index, 1) != -1) {
         state->light_slot = func_800C8A98();
         func_800CF9E4(state->jiggy_index, 1, state->light_slot);
         func_800C8CB8(state->light_slot, actor->position);
@@ -77,9 +77,9 @@ void func_808000CC_chjigsawcollect(Actor *actor)
     s32 i;
     f32 height;
 
-    state = func_80100094(actor, 0);
-    dt = func_800D8FF8();
-    func_800F5A00(func_800F54E4(), player_pos);
+    state = actor_getAdditionalMem(actor, 0);
+    dt = time_getDelta();
+    character_getCoords(character_getActiveIndex(), player_pos);
     // Matching: empty block steers IDO's register allocation.
     if (1) {
     }
@@ -99,28 +99,28 @@ void func_808000CC_chjigsawcollect(Actor *actor)
                 }
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_808006B8_chjigsawcollect);
-            } else if (func_80013728(prev_orbit) <= 0.0f && 0.0f < func_80013728(state[1]) &&
-                       func_80013728(state[0]) < 70.0f) {
-                func_800C4B64(func_800F10B4(func_80013728(state[0]), -70.0f, 70.0f, 1.0f, 1.2f));
+            } else if (ml_absNormalizeAngle_f(prev_orbit) <= 0.0f && 0.0f < ml_absNormalizeAngle_f(state[1]) &&
+                       ml_absNormalizeAngle_f(state[0]) < 70.0f) {
+                func_800C4B64(ml_map_f(ml_absNormalizeAngle_f(state[0]), -70.0f, 70.0f, 1.0f, 1.2f));
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_808006C4_chjigsawcollect);
             }
-            state[0] = func_80013728(state[0]);
-            state[1] = func_80013728(state[1]);
-            actor->rotation[1] = func_800136E4(func_800F1DF4(actor->position, player_pos));
+            state[0] = ml_absNormalizeAngle_f(state[0]);
+            state[1] = ml_absNormalizeAngle_f(state[1]);
+            actor->rotation[1] = ml_normalizeAngle_f(func_800F1DF4(actor->position, player_pos));
             func_80103DFC(actor, fx_pos);
-            rand_a = func_800DC178(0.0f, 360.0f);
-            rand_b = func_800DC178(0.0f, 360.0f);
-            func_800EF214(fx_pos, rand_a, rand_b, 20.0f);
+            rand_a = rand_fBounded(0.0f, 360.0f);
+            rand_b = rand_fBounded(0.0f, 360.0f);
+            ml_translateAngleDist_3D(fx_pos, rand_a, rand_b, 20.0f);
             func_808005B8_chjigsawcollect(actor, fx_pos);
             break;
         case 2:
             state[2] = func_800F15F8(state[2], 1600.0f, dt * 1000.0f);
             actor->rotation[1] += dt * state[2];
             for (i = 0; i != 4; i++) {
-                if (func_800DC0C0() < 0.08f) {
+                if (rand_f() < 0.08f) {
                     func_80103DFC(actor, fx_pos);
-                    func_800EF214(fx_pos, func_800DC178(0.0f, 360.0f), func_800DC178(0.0f, 360.0f),
+                    ml_translateAngleDist_3D(fx_pos, rand_fBounded(0.0f, 360.0f), rand_fBounded(0.0f, 360.0f),
                                   20.0f);
                     _fxtwinkle_entrypoint_0(fx_pos);
                 }
@@ -135,15 +135,15 @@ void func_808000CC_chjigsawcollect(Actor *actor)
                     *(s32 *) &state[4] =
                         _chlightfader_entrypoint_1(*(s32 *) &state[4], 2.2f, 2);
                 }
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
             break;
     }
-    func_800EE7F8(actor->position, player_pos);
-    height = func_800F10B4(state[0], -70.0f, 90.0f, 10.0f, 40.0f);
-    func_800EF214(actor->position, state[0], state[1], 120.0f + height);
+    ml_vec3f_copy(actor->position, player_pos);
+    height = ml_map_f(state[0], -70.0f, 90.0f, 10.0f, 40.0f);
+    ml_translateAngleDist_3D(actor->position, state[0], state[1], 120.0f + height);
     if (*(s32 *) &state[4]) {
-        func_800EE7F8(fx_pos, actor->position);
+        ml_vec3f_copy(fx_pos, actor->position);
         fx_pos[1] += 100.0f;
         func_800C8CB8(*(s32 *) &state[4], fx_pos);
     }
@@ -153,7 +153,7 @@ void func_808000CC_chjigsawcollect(Actor *actor)
 void func_80800524_chjigsawcollect(actor) Actor *actor;
 {
     s32 *data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (data[4] != 0) {
         func_800C8B84(data[4]);
         data[4] = 0;
@@ -184,7 +184,7 @@ void chjigsawcollect_entrypoint_1(Actor **spawner, s32 jiggy_index, s32 flag)
 
     jiggy = func_80108528(0x4EF, (*spawner)->position, 0, spawner);
     ((JiggyCollectFlags *) jiggy)->collect = flag;
-    ((s32 *) func_80100094(jiggy, 0))[3] = jiggy_index;
+    ((s32 *) actor_getAdditionalMem(jiggy, 0))[3] = jiggy_index;
 }
 
 // TU-NOTE: the .data of this overlay is defined here in C; its tables point to functions of this file,

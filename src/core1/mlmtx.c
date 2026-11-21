@@ -5,7 +5,7 @@
 MtxF D_8007B4F0[0x1F];
 MtxF *s_mtx_stack;
 
-f32 func_800137F4(f32);
+f32 ml_sin2f(f32);
 f32 func_80013788(void);
 
 // Float matrix stack, point/vector/AABB transforms and TRS composition helpers.
@@ -152,7 +152,7 @@ void mlMtxRotPitch(f32 angle)
     s32 i;
 
     if (angle != 0.0f) {
-        sinval = func_800137F4(angle);
+        sinval = ml_sin2f(angle);
         cosval = func_80013788();
         row1 = &s_mtx_stack->m[1];
         row2 = &s_mtx_stack->m[2];
@@ -177,7 +177,7 @@ void mlMtxRotYaw(f32 angle)
     s32 i;
 
     if (angle != 0.0f) {
-        sinval = func_800137F4(angle);
+        sinval = ml_sin2f(angle);
         cosval = func_80013788();
         row0 = &s_mtx_stack->m[0];
         row2 = &s_mtx_stack->m[2];
@@ -202,7 +202,7 @@ void mlMtxRotRoll(f32 angle)
     s32 i;
 
     if (angle != 0.0f) {
-        sinval = func_800137F4(angle);
+        sinval = ml_sin2f(angle);
         cosval = func_80013788();
         row0 = &s_mtx_stack->m[0];
         row1 = &s_mtx_stack->m[1];

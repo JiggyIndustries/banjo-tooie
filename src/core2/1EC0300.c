@@ -7,13 +7,13 @@
                                                  : ((int) list + 2 * 4 - 1) & -4)))[-1]
 typedef char *va_list;
 void func_800E6AFC(char *, u8);
-void func_800E6DB4(s32, s32);
-void func_800E6DD8();
+void string_IToA(s32, s32);
+void string_IToAPrefix();
 void func_800E7480(s32 param_0, char *fmt, va_list args);
 
 // Basic string ops: strcat, strcat-char, strcmp, strcpy, strlen, case conversion, clear.
 // strcat
-void func_800E6A10(u8 *dst, u8 *src)
+void string_concat(u8 *dst, u8 *src)
 {
     while (*dst != '\0') {
         dst++;
@@ -28,7 +28,7 @@ void func_800E6A10(u8 *dst, u8 *src)
 }
 
 // Appends one character.
-int func_800E6A58(dst, c)
+int string_concatChar(dst, c)
 u8 *dst;
 u8 c;
 {
@@ -49,7 +49,7 @@ void func_800E6A90(s32 dst, u8 *bytes)
 {
     while (*bytes != 0) {
         func_800E6AFC(dst, *bytes++);
-        func_800E6A10(dst, " ");
+        string_concat(dst, " ");
     }
 }
 
@@ -90,18 +90,18 @@ void func_800E6BAC(char *str, f32 value)
     char *unk_0;
     switch (func_800E6B7C(&unk_0, value)) {
         case 0:
-            func_800E6A10(str, unk_0);
+            string_concat(str, unk_0);
             break;
         case -1:
-            func_800E6A10(str, "-");
+            string_concat(str, "-");
             value = -value;
         case 1:
             int_part = value;
-            func_800E6DB4(str, int_part);
-            func_800E6A10(str, ".");
+            string_IToA(str, int_part);
+            string_concat(str, ".");
             if ((s32) ((value - int_part) * 100.0f) < 10)
-                func_800E6A10(str, "0");
-            func_800E6DB4(str, (value - int_part) * 100.0f);
+                string_concat(str, "0");
+            string_IToA(str, (value - int_part) * 100.0f);
     }
 }
 
@@ -111,33 +111,33 @@ void func_800E6CA8(char *str, f32 value, s32 decimals)
     char *unk_0;
     switch (func_800E6B7C(&unk_0, value)) {
         case 0:
-            func_800E6A10(str, unk_0);
+            string_concat(str, unk_0);
             break;
         case -1:
-            func_800E6A10(str, "-");
+            string_concat(str, "-");
             value = -value;
         case 1:
-            func_800E6DB4(str, value);
+            string_IToA(str, value);
             if (decimals) {
-                func_800E6A10(str, ".");
+                string_concat(str, ".");
                 while (decimals--) {
                     value -= (s32) value;
                     value *= 10.0f;
-                    func_800E6DB4(str, value);
+                    string_IToA(str, value);
                 }
             }
     }
 }
 
 // Appends an integer.
-void func_800E6DB4(str, value) s32 str;
+void string_IToA(str, value) s32 str;
 s32 value;
 {
-    func_800E6DD8(str, value, 0, 0);
+    string_IToAPrefix(str, value, 0, 0);
 }
 
 // Appends an integer. With use_glyphs, digits are value + 0x10 (game font glyph indices).
-void func_800E6DD8(str, value, prefix, use_glyphs) u8 *str;
+void string_IToAPrefix(str, value, prefix, use_glyphs) u8 *str;
 s32 value;
 u8 prefix;
 s32 use_glyphs;
@@ -250,7 +250,7 @@ void func_800E705C(char *str, u8 num)
 }
 
 // strcmp
-func_800E70DC(char *a, char *b)
+string_compare(char *a, char *b)
 {
     while (*a && *b && *a == *b) {
         a++;
@@ -264,7 +264,7 @@ func_800E70DC(char *a, char *b)
 }
 
 // strcpy
-func_800E715C(u8 *dst, u8 *src)
+string_copy(u8 *dst, u8 *src)
 {
     while (*src != '\0') {
         *dst++ = *src++;
@@ -273,7 +273,7 @@ func_800E715C(u8 *dst, u8 *src)
 }
 
 // strlen
-s32 func_800E7188(u8 *str)
+s32 string_length(u8 *str)
 {
     u32 len = 0;
     while (*str++) {
@@ -310,7 +310,7 @@ func_800E71EC(char *delim, char *str_a, char *str_b)
 }
 
 // Returns the position after the next delimiter in str.
-func_800E7254(u8 *delim, u8 *str)
+string_afterToken(u8 *delim, u8 *str)
 {
     while (*str != '\0' && *str != *delim) {
         str++;
@@ -323,7 +323,7 @@ func_800E7254(u8 *delim, u8 *str)
 }
 
 // Copies src up to the delimiter into dst.
-void func_800E729C(u8 *delim, u8 *dst, u8 *src)
+void string_copyToToken(u8 *delim, u8 *dst, u8 *src)
 {
     while ((*src != 0) && (*src != *delim)) {
         *dst = *src;
@@ -334,7 +334,7 @@ void func_800E729C(u8 *delim, u8 *dst, u8 *src)
 }
 
 // toupper, in place
-s32 func_800E72E0(char *str)
+s32 string_toUpper(char *str)
 {
     u8 *ptr = (u8 *) str;
     while (*(u8 *) ptr) {
@@ -346,7 +346,7 @@ s32 func_800E72E0(char *str)
 }
 
 // tolower, in place
-func_800E7324(u8 *str)
+string_toLower(u8 *str)
 {
     u8 *ptr;
     ptr = str;
@@ -359,7 +359,7 @@ func_800E7324(u8 *str)
 }
 
 // Appends value as 32 binary digits.
-int func_800E7368(s32 str, u32 value)
+int string_intToBinary(s32 str, u32 value)
 {
     s32 bit;
     u32 digit;
@@ -371,7 +371,7 @@ int func_800E7368(s32 str, u32 value)
 
 }
 // Matching: the repeated & 0xFFu is needed for the match.
-func_800E6A58(str,
+string_concatChar(str,
               (((((((((digit & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) &
                 0xFFu) &
                0xFFu) &
@@ -380,7 +380,7 @@ func_800E6A58(str,
 }
 
 // Clears the string.
-func_800E73D4(u8 *str)
+string_setNull(u8 *str)
 {
     str[0] = 0;
 }
@@ -394,7 +394,7 @@ int func_800E73DC(s32 dst, s32 fmt, short first_arg, s32 param_3)
     // Matching: the empty if and the extra variables are needed for the match.
     if (!align_mask) {
     }
-    func_800E73D4(dst);
+    string_setNull(dst);
     args = &first_arg;
     mask = ~3;
     align_mask = mask;
@@ -422,7 +422,7 @@ void func_800E7480(s32 dst, char *fmt, va_list args)
         if (fmt[i] != '%') {
             do {
                 if (fmt[i] >= 0x20) {
-                    func_800E6A58((u8 *) dst, fmt[i]);
+                    string_concatChar((u8 *) dst, fmt[i]);
                 }
             } while (0);
 
@@ -433,13 +433,13 @@ else
 
 switch (fmt[i]) {
     case 'b':
-        func_800E7368(dst, va_arg(args, s32));
+        string_intToBinary(dst, va_arg(args, s32));
         break;
     case 'c':
-        func_800E6A58((u8 *) dst, va_arg(args, char));
+        string_concatChar((u8 *) dst, va_arg(args, char));
         break;
     case 'd':
-        func_800E6DB4(dst, va_arg(args, s32));
+        string_IToA(dst, va_arg(args, s32));
         break;
     case 'f':
         value = va_arg(args, f64);
@@ -449,13 +449,13 @@ switch (fmt[i]) {
         func_800E6F7C((char *) dst, va_arg(args, s32));
         break;
     case 's':
-        func_800E6A10((u8 *) dst, (u8 *) va_arg(args, s32));
+        string_concat((u8 *) dst, (u8 *) va_arg(args, s32));
         break;
     case 'x':
         func_800E6F7C((char *) dst, va_arg(args, s32));
         break;
     default:
-        func_800E6A58((u8 *) dst, fmt[i]);
+        string_concatChar((u8 *) dst, fmt[i]);
 }
 
 }

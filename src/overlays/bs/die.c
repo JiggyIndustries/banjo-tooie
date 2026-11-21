@@ -16,7 +16,7 @@ extern void func_8009E058(PlayerState *);
 extern void func_8009E084(PlayerState *);
 extern void func_8009DF18(PlayerState *, s32, f32, s32);
 extern void _bamotor_entrypoint_1(PlayerState *, f32, f32, f32);
-extern f32 func_800F0E00(f32, f32);
+extern f32 ml_max_f(f32, f32);
 extern void _badust_entrypoint_9(PlayerState *);
 extern s32 _basudie_entrypoint_7(PlayerState *);
 extern void bs_setState(PlayerState *, s32);
@@ -92,7 +92,7 @@ void bsdie_entrypoint_1(PlayerState *player)
             }
             break;
         case 2:
-            player->unk16C = func_800F0E00(player->unk16C - 12.0f, 0.0f);
+            player->unk16C = ml_max_f(player->unk16C - 12.0f, 0.0f);
             if (140.0f < player->unk16C) {
                 _badust_entrypoint_9(player);
             }
@@ -176,7 +176,7 @@ void bsdie_entrypoint_5(PlayerState *player)
             }
             break;
         case 2:
-            player->unk16C = func_800F0E00(player->unk16C - 12.0f, 0.0f);
+            player->unk16C = ml_max_f(player->unk16C - 12.0f, 0.0f);
             if (player->unk16C > 140.0f) {
                 _badust_entrypoint_9(player);
             }
@@ -253,7 +253,7 @@ void bsdie_entrypoint_9(PlayerState *player)
             }
             break;
         case 2:
-            player->unk16C = func_800F0E00(player->unk16C - 7.0f, 0.0f);
+            player->unk16C = ml_max_f(player->unk16C - 7.0f, 0.0f);
             if (player->unk16C > 140.0f) {
                 _badust_entrypoint_9(player);
             }

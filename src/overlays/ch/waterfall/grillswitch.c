@@ -7,7 +7,7 @@ extern u32 D_80800090_chwaterfallgrillswitch[];
 int func_80800000_chwaterfallgrillswitch(s32 actor, s32 message, s32 unk_2)
 {
     if (message == 7) {
-        func_80101180(0x11B, 7, 0);
+        event_sendToActorsOfType(0x11B, 7, 0);
     }
     _chswitch_entrypoint_10(actor, message | message, unk_2); // Matching: `| message` needed for the match.
 }

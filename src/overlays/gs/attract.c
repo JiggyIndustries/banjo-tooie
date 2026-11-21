@@ -30,7 +30,7 @@ typedef struct {
 extern AttractMode_gsattract_entrypoint_1 D_80800490_gsattract[];
 extern s32 func_800C95D4(void);
 extern f32 func_800D9004(void);
-extern s32 func_800167F4(void);
+extern s32 controller_getError(void);
 extern void _chattract_entrypoint_1(s32);
 extern s32 func_80015FA0(s32);
 extern void func_800A9C50(void);
@@ -92,7 +92,7 @@ void gsattract_entrypoint_1(void)
     if ((D_80800490_gsattract[(*(AttractState_gsattract_entrypoint_1 *) D_80135470).mode].flags &
          1) &&
         6.0f <= (*(AttractState_gsattract_entrypoint_1 *) D_80135470).timer && prev < 6.0f) {
-        _chattract_entrypoint_1(func_800167F4() ? 3 : 1);
+        _chattract_entrypoint_1(controller_getError() ? 3 : 1);
     }
     if ((D_80800490_gsattract[(*(AttractState_gsattract_entrypoint_1 *) D_80135470).mode].flags &
          2) &&

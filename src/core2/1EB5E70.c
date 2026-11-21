@@ -81,12 +81,12 @@ extern s16 D_8012CA38;
 extern s32 D_8012CF60;
 extern u8 D_8012CF70[];
 extern s32 D_8012CF80;
-extern f32 func_800EEB40(s32 *, s32 *);
+extern f32 ml_vec3f_distance_sq(s32 *, s32 *);
 extern s32 D_8012C844;
 void func_800DC028();
-void func_800EFA20(f32 *, f32 *, f32);
+void ml_getScaledVec3f(f32 *, f32 *, f32);
 extern f32 *D_8012C94C;
-void func_800EF04C(f32 *, f32 *);
+void ml_vec3f_add(f32 *, f32 *);
 typedef struct {
     s32 cmd_0;
     s32 size_4;
@@ -132,8 +132,8 @@ typedef struct {
     s32 pad04[7];
     void *animList;
 } RenderCtx_800DDDC4;
-void func_800EE88C();
-void func_800EF334(f32 *, f32);
+void ml_vec3s_to_vec3f();
+void ml_vec3f_apply_scale(f32 *, f32);
 s32 func_800E3E8C(f32 *, f32);
 void func_80019224(f32 *, f32 *);
 extern int D_8012C970;
@@ -186,12 +186,12 @@ extern s32 D_8012CA18;
 extern s32 D_8012CA28;
 extern void (**D_8012CF8C)(s32, void *);
 extern void func_80018C50(void *);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 mlAbsF(f32);
 extern void mlMtxGet(void *);
 extern void mlMtxRotatePYR(f32, f32, f32);
 extern void mlMtxScale_xyz(f32, f32, f32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern f32 func_800E42C0(void);
 extern void func_80013C80(void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_80019750(f32 *, f32 *, f32, f32 *);
@@ -247,7 +247,7 @@ extern int D_8012CE48;
 extern float D_8012C82C;
 extern float D_8012C830;
 extern s32 D_80123198[];
-extern void func_800EFA4C(void *, f32, f32, f32);
+extern void ml_vec3f_assign_value(void *, f32, f32, f32);
 extern u8 D_8012CA08[];
 struct __OSBlockInfo {
     u32 field_0x0;
@@ -268,7 +268,7 @@ extern s32 D_8012C978;
 extern void func_8001980C(s32 a, s32 b, s32 c, s32 d);
 extern s16 widescreen_enabled;
 void func_800E42F0(u32, s32);
-void func_800EFD24(f32 *);
+void ml_vec3f_clear(f32 *);
 void func_800E4640(u32);
 void *func_800A89F8(void);
 f32 func_800A8AF0(void *);
@@ -422,8 +422,8 @@ void func_800DC958(s32 buffers, u8 *node)
     if (*(u8 *) ((s8 *) node + 0x21) & 2) {
         mlMtxPop();
     }
-    func_800EFB24(&D_8012CED0, &D_8012CEF0, &D_8012CEE0);
-    func_800EF3DC(&D_8012CEE0, &D_8012CE98);
+    ml_getdiff_vec3f(&D_8012CED0, &D_8012CEF0, &D_8012CEE0);
+    ml_vec3f_subtract(&D_8012CEE0, &D_8012CE98);
     // Matching: empty loop needed for the match.
     do {
     } while (0);
@@ -485,8 +485,8 @@ void func_800DCB58(s32 buffers, u8 *node)
 
     func_800DC580(&D_8012CF10, node + 8);
     func_800DC580(&D_8012CF20, node + 0x14);
-    func_800EFB24(&D_8012CF00, &D_8012CF20, &D_8012CF10);
-    func_800EF3DC(&D_8012CF10, &D_8012CE98);
+    ml_getdiff_vec3f(&D_8012CF00, &D_8012CF20, &D_8012CF10);
+    ml_vec3f_subtract(&D_8012CF10, &D_8012CE98);
 
     facing = -(((*(f32 *) ((s8 *) &D_8012CF00 + 0) * *(f32 *) ((s8 *) &D_8012CF10 + 0)) +
                  (*(f32 *) ((s8 *) &D_8012CF00 + 4) * *(f32 *) ((s8 *) &D_8012CF10 + 4))) +
@@ -544,8 +544,8 @@ void func_800DCD10(s32 buffers, u8 *node)
     s32 offset_b3;
     func_800DC5BC(&D_8012CF40, node + 8);
     func_800DC5BC(&D_8012CF50, node + 0x14);
-    func_800EFB24(&D_8012CF30, &D_8012CF50, &D_8012CF40);
-    func_800EF3DC(&D_8012CF40, (f32 *) &D_8012CE98);
+    ml_getdiff_vec3f(&D_8012CF30, &D_8012CF50, &D_8012CF40);
+    ml_vec3f_subtract(&D_8012CF40, (f32 *) &D_8012CE98);
     facing = -(((*(f32 *) ((char *) &D_8012CF30 + 0) * *(f32 *) ((char *) &D_8012CF40 + 0)) +
                  (*(f32 *) ((char *) &D_8012CF30 + 4) * *(f32 *) ((char *) &D_8012CF40 + 4))) +
                 (*(f32 *) ((char *) &D_8012CF30 + 8) * *(f32 *) ((char *) &D_8012CF40 + 8)));
@@ -718,7 +718,7 @@ void func_800DD214(u8 *buffers, u8 *node)
             }
         } else {
             func_800193C4(&D_8012CF60, node + 0x10);
-            dist_sq = func_800EEB40(&D_8012CF60, &D_8012CE98);
+            dist_sq = ml_vec3f_distance_sq(&D_8012CF60, &D_8012CE98);
             min_dist = *(f32 *) ((s8 *) node + 0xC);
             if ((min_dist * min_dist) < dist_sq) {
                 max_dist = *(f32 *) ((s8 *) node + 8);
@@ -741,7 +741,7 @@ void func_800DD2E8(s32 buffers, u8 *node)
     f32 max_dist;
     if (*(s32 *) ((s8 *) node + 0x1C) != 0) {
         func_800DC580(&D_8012CF70, node + 0x10);
-        dist_sq = func_800EEB40(&D_8012CF70, (u8 *) &D_8012CE98);
+        dist_sq = ml_vec3f_distance_sq(&D_8012CF70, (u8 *) &D_8012CE98);
         min_dist = *(f32 *) ((s8 *) node + 0xC);
         if ((min_dist * min_dist) < dist_sq) {
             max_dist = *(f32 *) ((s8 *) node + 8);
@@ -763,7 +763,7 @@ void func_800DD37C(s32 buffers, u8 *node)
 
     if (*(s32 *) (node + 0x1C) != 0) {
         func_800DC5BC(&D_8012CF80, node + 0x10);
-        dist_sq = func_800EEB40(&D_8012CF80, &D_8012CE98);
+        dist_sq = ml_vec3f_distance_sq(&D_8012CF80, &D_8012CE98);
         min_dist = *(f32 *) (node + 0xC);
         if ((min_dist * min_dist) < dist_sq) {
             max_dist = *(f32 *) (node + 8);
@@ -801,7 +801,7 @@ void func_800DD4AC(void *buffers, s16 *node)
     f32 pos[3];
 
     if (D_8012C844 != 0) {
-        func_800EFA20(pos, node + 6, D_8012C948.raw);
+        ml_getScaledVec3f(pos, node + 6, D_8012C948.raw);
         func_800DC028(D_8012C844, node[4], pos);
     }
 }
@@ -813,8 +813,8 @@ void func_800DD504(void *buffers, s16 *node)
     f32 pos[3];
 
     if (D_8012C844 != 0) {
-        func_800EFA20(pos, node + 6, D_8012C948.raw);
-        func_800EF04C(pos, D_8012C94C);
+        ml_getScaledVec3f(pos, node + 6, D_8012C948.raw);
+        ml_vec3f_add(pos, D_8012C94C);
         func_800DC028(D_8012C844, node[4], pos);
     }
 }
@@ -1060,12 +1060,12 @@ void func_800DDD14(s32 buffers, u8 *node)
     s32 box_max;
 
     if (*(s16 *) ((u8 *) node + 0x14) != 0) {
-        func_800EE88C(&box_min, node + 8);
-        func_800EE88C(&box_max, node + 0xE);
-        func_800EF334(&box_min, D_8012C948.raw);
-        func_800EF334(&box_max, D_8012C948.raw);
-        func_800EF04C(&box_min, D_8012C94C);
-        func_800EF04C(&box_max, D_8012C94C);
+        ml_vec3s_to_vec3f(&box_min, node + 8);
+        ml_vec3s_to_vec3f(&box_max, node + 0xE);
+        ml_vec3f_apply_scale(&box_min, D_8012C948.raw);
+        ml_vec3f_apply_scale(&box_max, D_8012C948.raw);
+        ml_vec3f_add(&box_min, D_8012C94C);
+        ml_vec3f_add(&box_max, D_8012C94C);
         if (func_800E3D0C(&box_min, &box_max) != 0) {
             u8 *child = node;
             child += *(s16 *) (node + 0x14);
@@ -1082,14 +1082,14 @@ void func_800DDDC4(void *buffers, void *node)
     GeoCmdE *cmd = (GeoCmdE *) node;
 
     if (cmd->unk12 == -1) {
-        func_800EE88C(pos, cmd->unk8);
-        func_800EF334(pos, D_8012C948.RenderCtx_800DDDC4.scale);
+        ml_vec3s_to_vec3f(pos, cmd->unk8);
+        ml_vec3f_apply_scale(pos, D_8012C948.RenderCtx_800DDDC4.scale);
         radius = (f32) cmd->unkE * D_8012C948.RenderCtx_800DDDC4.scale;
         if (func_800E3E8C(pos, radius) && cmd->unk10) {
             func_800DE2A4(buffers, (void *) ((s32) cmd + cmd->unk10));
         }
     } else {
-        func_800EE88C(pos, cmd->unk8);
+        ml_vec3s_to_vec3f(pos, cmd->unk8);
         radius = (f32) cmd->unkE * D_8012C948.RenderCtx_800DDDC4.scale;
         if (D_8012C948.RenderCtx_800DDDC4.animList) {
             func_80019AA0(&D_8012CE58,
@@ -1112,8 +1112,8 @@ void func_800DDF14(void *buffers, void *node)
     f32 radius;
     GeoCmdE *cmd = (GeoCmdE *) node;
 
-    func_800EE88C(pos, cmd->unk8);
-    func_800EF334(pos, D_8012C948.raw);
+    ml_vec3s_to_vec3f(pos, cmd->unk8);
+    ml_vec3f_apply_scale(pos, D_8012C948.raw);
     radius = (f32) cmd->unkE * D_8012C948.raw;
     if (func_800E3E8C(pos, radius) && cmd->unk10) {
         func_800DE2A4(buffers, (void *) ((s32) cmd + cmd->unk10));
@@ -1127,9 +1127,9 @@ void func_800DDFA0(void *buffers, void *node)
     f32 radius;
     GeoCmdE *cmd = (GeoCmdE *) node;
 
-    func_800EE88C(pos, cmd->unk8);
-    func_800EF334(pos, D_8012C948.raw);
-    func_800EF04C(pos, D_8012C94C);
+    ml_vec3s_to_vec3f(pos, cmd->unk8);
+    ml_vec3f_apply_scale(pos, D_8012C948.raw);
+    ml_vec3f_add(pos, D_8012C94C);
     radius = (f32) cmd->unkE * D_8012C948.raw;
     if (func_800E3E8C(pos, radius) && cmd->unk10) {
         func_800DE2A4(buffers, (void *) ((s32) cmd + cmd->unk10));
@@ -1262,14 +1262,14 @@ typedef struct {
     Gfx *gfx;
 } GraphicsBuffers;
 
-GraphicsBuffers *func_800A7180();
+GraphicsBuffers *graphics_getGraphicsBuffer();
 
 int func_800DE498(RenderBuffers *, f32 *, f32 *, f32, f32 *, u8 *);
 
 // Public draw entry: draws the model with the current graphics buffers.
 void *func_800DE448(f32 *position, f32 *rotation, f32 scale, f32 *transform_arg5, s32 model_bin)
 {
-    return (void *) func_800DE498((RenderBuffers *) func_800A7180(), position, rotation, scale, transform_arg5,
+    return (void *) func_800DE498((RenderBuffers *) graphics_getGraphicsBuffer(), position, rotation, scale, transform_arg5,
                                   (u8 *) model_bin);
 }
 
@@ -1319,10 +1319,10 @@ int func_800DE498(RenderBuffers *render_buffers, f32 *position, f32 *rotation, f
     D_8012C940 = 0;
     func_800E39A8(&D_8012CE98, (s32 *) &D_8012CEA8);
     if (position)
-        func_800EE7F8(object_position, position);
+        ml_vec3f_copy(object_position, position);
     else
-        func_800EFD24(object_position);
-    func_800EFB24(view_pos, object_position, &D_8012CE98);
+        ml_vec3f_clear(object_position);
+    ml_getdiff_vec3f(view_pos, object_position, &D_8012CE98);
     if (3e+04f < mlAbsF(view_pos[0]) || 3e+04f < mlAbsF(view_pos[1]) || 3e+04f < mlAbsF(view_pos[2])) // reject far-away models
     {
         func_800DE318();
@@ -1345,7 +1345,7 @@ int func_800DE498(RenderBuffers *render_buffers, f32 *position, f32 *rotation, f
         global_norm = D_8012CA20;
         local_norm = D_8012CA1C;
     }
-    tmp_f0 = func_800EEF94(view_pos);
+    tmp_f0 = ml_vec3f_magnitude(view_pos);
     view_distance = tmp_f0;
     if (tmp_f0 >= 4000.0f && D_8012C82C == 3e+04f)
     {
@@ -1370,7 +1370,7 @@ int func_800DE498(RenderBuffers *render_buffers, f32 *position, f32 *rotation, f
         D_8012C9A8(D_8012C9AC);
     if (model_bin == 0)
     {
-        model_bin = func_800D674C(D_8012CA18);
+        model_bin = asset_load(D_8012CA18);
         if (model_bin == 0)
         {
             func_800DE318();
@@ -1614,9 +1614,9 @@ int func_800DE498(RenderBuffers *render_buffers, f32 *position, f32 *rotation, f
     else
         *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x10) = 0;
     if (rotation)
-        func_800EE7F8(D_8012CEB8, rotation);
+        ml_vec3f_copy(D_8012CEB8, rotation);
     else
-        func_800EFD24(D_8012CEB8);
+        ml_vec3f_clear(D_8012CEB8);
     render_buffers->gfx = (Gfx2 *) gfx_cursor;
     if (*(s16 *) (model_bin + 10) & 16)
         func_8010EF70((s32 *) &D_8012C948.raw, 0, 0, &D_8012CE98);
@@ -1694,7 +1694,7 @@ void func_800DF38C(void)
     func_800DE318();
     ((int *) D_8012CA40)[0x100] = (int) (int *) D_8012CA40;
     ((int *) D_8012CA40)[0x101] = ((int *) D_8012CA40)[0x100] + 0x400;
-    func_800EFD24(&D_8012CE48);
+    ml_vec3f_clear(&D_8012CE48);
     D_8012C840 = func_800ADF98();
     func_8010E334();
 }
@@ -1772,14 +1772,14 @@ void func_800DF4B0(s32 table_index)
 void func_800DF4CC(s32 rotation)
 {
     D_8012C9B8 = 1;
-    func_800EE7F8(&D_8012C9BC, rotation | 0); // Matching: needed for the match.
+    ml_vec3f_copy(&D_8012C9BC, rotation | 0); // Matching: needed for the match.
 }
 
 // Extra model transform, mode 2: scale.
 void func_800DF500(f32 x, f32 y, f32 z)
 {
     D_8012C9B8 = 2;
-    func_800EFA4C((f32 *) &D_8012C9BC, x, y, z);
+    ml_vec3f_assign_value((f32 *) &D_8012C9BC, x, y, z);
 }
 
 // Extra model transform, mode 3: matrix.
@@ -2002,20 +2002,20 @@ ImageStruct *func_800DF944(u32 render_buffers, f32 *coords, f32 rot_z, f32 scale
 
     func_800E42F0(render_buffers, param_5);
     if (coords != 0) {
-        func_800EFA4C(position, coords[0] * 4.0f - 608.0f, 456.0f - coords[1] * 4.0f, -10.0f);
+        ml_vec3f_assign_value(position, coords[0] * 4.0f - 608.0f, 456.0f - coords[1] * 4.0f, -10.0f);
     } else {
-        func_800EFA4C(position, 0.0f, 0.0f, -10.0f);
+        ml_vec3f_assign_value(position, 0.0f, 0.0f, -10.0f);
     }
     if (param_5 != 0) {
         if (widescreen_enabled != 0) {
             position[0] = (func_800A8AF0(func_800A89F8()) / 1.3333334f) * position[0];
         }
     }
-    func_800EFA4C(rotation, 0.0f, 0.0f, rot_z);
+    ml_vec3f_assign_value(rotation, 0.0f, 0.0f, rot_z);
     if (offset_xy != 0) {
-        func_800EFA4C(extra_transform, offset_xy[0], offset_xy[1], 0.0f);
+        ml_vec3f_assign_value(extra_transform, offset_xy[0], offset_xy[1], 0.0f);
     } else {
-        func_800EFD24(extra_transform);
+        ml_vec3f_clear(extra_transform);
     }
     func_800DF830(0);
     func_800DF440(0);

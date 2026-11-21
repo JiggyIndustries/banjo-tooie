@@ -11,11 +11,11 @@ extern s32 D_80801570_chtiptup[];
 extern s32 D_80801360_chtiptup[];
 extern s32 _subaddiedialog_entrypoint_8(Actor *, f32[3], void *, void *, s32);
 extern s32 _subaddiedialog_entrypoint_9(Actor *, s32, void *, s32);
-extern void func_800D1000();
+extern void collectable_spawnItem();
 extern void func_800F82D4(void *param_0, s32 param_1);
-extern void *func_800F54E4();
+extern void *character_getActiveIndex();
 extern void func_80102424(Actor *param_0, s32 param_1);
-extern s32 func_800DA298(s32 param_0);
+extern s32 flag_getValue(s32 param_0);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
 // Spawn bubble effect of the given kind between two points.
 void func_80800614_chtiptup(f32 *, f32 *, s32, f32, void *);
@@ -44,8 +44,8 @@ extern u8 D_80801690_chtiptup[];
 extern u8 D_808016AC_chtiptup[];
 extern s32 func_800D9154(f32 *, f32);
 extern s32 _subaddieaudioquick_entrypoint_3(Actor *, void *, void *, f32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern u8 D_80801520_chtiptup[];
 extern u8 D_8080152C_chtiptup[];
 extern u8 D_8080154C_chtiptup[];
@@ -58,7 +58,7 @@ extern s32 func_80105A5C(Actor *);
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
 extern s32 func_8001210C(s32);
 extern f32 func_80105AE8(Actor *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void func_80105834(Actor *);
 extern void _subaddieaudioloop_entrypoint_4(Actor *, f32 *, s32, void *);
 extern s32 D_80801620_chtiptup[];
@@ -129,8 +129,8 @@ void func_80800024_chtiptup(Actor *actor)
             }
             if (!func_8001210C(3)) {
                 sfx_table = (func_80105AE8(actor) < 0.45f) ? NULL : D_80801568_chtiptup;
-                func_800EE7F8(bubble_pos, actor->position);
-                func_800EF1B8(bubble_pos, actor->rotation[1], 5e+01f);
+                ml_vec3f_copy(bubble_pos, actor->position);
+                ml_translateAngleDist(bubble_pos, actor->rotation[1], 5e+01f);
                 bubble_pos[1] -= 40.0f;
                 func_80800614_chtiptup(actor->position, bubble_pos, 3, 1.0f, sfx_table);
             }
@@ -144,8 +144,8 @@ void func_80800200_chtiptup(Actor *actor)
 {
     s32 *found;
 
-    if ((func_800D0A9C(0x20, 1) != 0) && (_glcutDll_entrypoint_20() == 0)) {
-        func_800FFAB0(actor);
+    if ((collectable_isSpawned(0x20, 1) != 0) && (_glcutDll_entrypoint_20() == 0)) {
+        actor_mark_delete(actor);
         return;
     }
     actor->unk6C_0 = _subaddiesect_entrypoint_1(actor);
@@ -187,7 +187,7 @@ int func_808002F4_chtiptup(Actor *actor, s32 msg, s32 msg_data)
             if (msg_data == 4) {
                 func_808007CC_chtiptup(actor);
                 func_800FFA88(actor->unk3C);
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
                 return 4;
             }
             return 3;
@@ -196,7 +196,7 @@ int func_808002F4_chtiptup(Actor *actor, s32 msg, s32 msg_data)
             break;
         case 0xB8:
             stage = msg_data & 0xFFFF;
-            flag_set = func_800DA298(0xBD);
+            flag_set = flag_getValue(0xBD);
             switch (stage) {
                 case 1:
                     return flag_set ? 0xFF8 : 0xFF7;
@@ -230,7 +230,7 @@ void func_808004C4_chtiptup(Actor *actor)
 s32 func_80800534_chtiptup(s32 actor, s32 unk_1, s32 unk_2)
 {
     func_80800934_chtiptup(actor, 0x40, 0);
-    func_800D1000(0x20, 1, 0, 0, 0);
+    collectable_spawnItem(0x20, 1, 0, 0, 0);
 }
 
 int func_80800578_chtiptup(actor, dialog_id, unk_2)
@@ -239,14 +239,14 @@ s32 dialog_id;
 s32 unk_2;
 {
     if (dialog_id == 0xFFA) {
-        func_800F82D4(func_800F54E4(actor), 0);
+        func_800F82D4(character_getActiveIndex(actor), 0);
         func_80102424(actor, 4);
         func_808008B4_chtiptup(actor, 4, 0x30);
     } else {
         if (*(s32 *) ((char *) actor + 0x2C) != 0) {
             func_808007CC_chtiptup(actor);
         }
-        func_80102424(actor, func_800DA298(0xBE) ? 3 : 1);
+        func_80102424(actor, flag_getValue(0xBE) ? 3 : 1);
     }
 }
 
@@ -388,9 +388,9 @@ switch (actor->unk70_10) {
         func_80800E2C_chtiptup(actor);
         if (func_80101DDC(actor)) {
             func_80102424(actor, 3);
-            func_8010A590(actor);
+            actor_enableCollision(actor);
             partner = func_80106790(actor->unk3C);
-            func_800F82D4(func_800F54E4(), 0);
+            func_800F82D4(character_getActiveIndex(), 0);
             _subaddiedialog_entrypoint_11(partner->unk0, 0xFF9, 0xC, partner->position, 0x54);
         }
         break;
@@ -408,7 +408,7 @@ switch (actor->unk70_10) {
         if (func_80101DDC(actor)) {
             func_80102424(actor, 5);
             _subaddieDll_entrypoint_4(actor, 1);
-            func_800DA544(0xBE);
+            flag_setValueTrue(0xBE);
             partner_b = func_80106790(actor->unk3C);
             func_80102424(partner_b, 3);
             _subaddieaudioquick_entrypoint_2(partner_b, partner_b->position, &D_80801638_chtiptup);
@@ -430,16 +430,16 @@ switch (actor->unk70_10) {
         }
 }
 
-if (func_800F52B8(func_800F54E4(), actor->unk0) != 1) {
-    func_800F4F34(func_800F54E4(), (f32 *) actor->actorData, 0.0f, 30.0f);
+if (func_800F52B8(character_getActiveIndex(), actor->unk0) != 1) {
+    func_800F4F34(character_getActiveIndex(), (f32 *) actor->actorData, 0.0f, 30.0f);
 }
 
 }
 
 void func_80800C70_chtiptup(actor) Actor *actor;
 {
-    if (func_800DA298(0xBE) && !_glcutDll_entrypoint_20()) {
-        func_800FFAB0(actor);
+    if (flag_getValue(0xBE) && !_glcutDll_entrypoint_20()) {
+        actor_mark_delete(actor);
     } else {
 
 actor->unk6C_0 = _subaddiesect_entrypoint_1(actor);
@@ -447,10 +447,10 @@ _subaddiesect_entrypoint_2(actor, actor->unk6C_0, 0);
 
 if (_glcutDll_entrypoint_20()) {
     func_80102424(actor, 6);
-} else if (func_800DA298(0xBD)) {
+} else if (flag_getValue(0xBD)) {
 
 func_80102424(actor, 3);
-func_8010A590(actor);
+actor_enableCollision(actor);
 } else {
 func_80102424(actor, 1);
 func_80103110(actor, 0);
@@ -467,8 +467,8 @@ s32 func_80800D78_chtiptup(Actor *actor, s32 msg, s32 msg_data)
 
     switch (msg) {
         case 0x40:
-        func_800F8300(func_800F54E4(), 2, actor->position);
-        func_8010A570(actor);
+        func_800F8300(character_getActiveIndex(), 2, actor->position);
+        actor_disableCollision(actor);
         func_80102424(actor, 4);
         _subaddieDll_entrypoint_4(actor, 1);
         func_800FC660(0xE);
@@ -502,12 +502,12 @@ void func_80800E9C_chtiptup(Actor *actor)
     if (func_800D9154(&actor->unk58, 2.2f))
         _subaddieaudioquick_entrypoint_2(actor, actor->actorData, D_808016A0_chtiptup);
     if (_subaddieaudioquick_entrypoint_3(actor, actor->actorData, D_80801690_chtiptup, 0.1f)) {
-        func_800EFA4C(mid_pos, *(f32 *)actor->actorData, actor->position[1], *(f32 *)(actor->actorData + 2));
-        func_800EFA4C(left_pos, *(f32 *)actor->actorData, actor->position[1], *(f32 *)(actor->actorData + 2));
-        func_800EFA4C(right_pos, *(f32 *)actor->actorData, actor->position[1], *(f32 *)(actor->actorData + 2));
-        func_800EF1B8(mid_pos, actor->rotation[1], 20.0f);
-        func_800EF1B8(left_pos, actor->rotation[1] + 70.0f, 10.0f);
-        func_800EF1B8(right_pos, actor->rotation[1] - 70.0f, 10.0f);
+        ml_vec3f_assign_value(mid_pos, *(f32 *)actor->actorData, actor->position[1], *(f32 *)(actor->actorData + 2));
+        ml_vec3f_assign_value(left_pos, *(f32 *)actor->actorData, actor->position[1], *(f32 *)(actor->actorData + 2));
+        ml_vec3f_assign_value(right_pos, *(f32 *)actor->actorData, actor->position[1], *(f32 *)(actor->actorData + 2));
+        ml_translateAngleDist(mid_pos, actor->rotation[1], 20.0f);
+        ml_translateAngleDist(left_pos, actor->rotation[1] + 70.0f, 10.0f);
+        ml_translateAngleDist(right_pos, actor->rotation[1] - 70.0f, 10.0f);
         mid_pos[1] -= 10.0f;
         func_80800614_chtiptup(left_pos, mid_pos, 1, 0.5f, D_808016AC_chtiptup);
         func_80800614_chtiptup(right_pos, mid_pos, 1, 0.5f, D_808016AC_chtiptup);
@@ -530,11 +530,11 @@ void func_80800FE8_chtiptup(u8 *actor) {
         case 2:
         if (func_80101DDC(actor) != 0) {
             func_80102424(actor, 3);
-            func_800DA544(0xBD);
+            flag_setValueTrue(0xBD);
         }
         break;
         case 3:
-        func_800F4F34(func_800F54E4(), actor + 0x18, 3e+01f, 8e+01f);
+        func_800F4F34(character_getActiveIndex(), actor + 0x18, 3e+01f, 8e+01f);
     }
 }
 
@@ -551,9 +551,9 @@ void func_808010CC_chtiptup(Actor *actor)
         func_80102424(actor, 4);
         return;
     }
-    if (func_800DA298(0xBD) != 0)
+    if (flag_getValue(0xBD) != 0)
     {
-        func_8010A570(actor);
+        actor_disableCollision(actor);
         func_80102424(actor, 3);
         return;
     }
@@ -571,19 +571,19 @@ s32 func_80801180_chtiptup(Actor *actor, s32 msg, s32 msg_data)
     switch (msg) {
         case 0x18:
         pos = actor->position;
-        func_800EE7F8(target_pos, pos);
-        func_800EF1B8(target_pos, actor->rotation[1] + 40.0f, 150.0f);
-        func_800F77E8(func_800F54E4(), target_pos);
-        func_800F8300(func_800F54E4(), 2, pos);
+        ml_vec3f_copy(target_pos, pos);
+        ml_translateAngleDist(target_pos, actor->rotation[1] + 40.0f, 150.0f);
+        func_800F77E8(character_getActiveIndex(), target_pos);
+        func_800F8300(character_getActiveIndex(), 2, pos);
         func_80102424(actor, 2);
-        func_8010A570(actor);
+        actor_disableCollision(actor);
         partner = (Actor *)func_80106790(actor->unk3C);
         partner_b = (Actor *)func_80106790(partner->unk3C);
         func_8010A624(actor);
         func_80102424(partner, 2);
         func_80103110(partner, 1);
         partner->unk64_16 = 1;
-        func_800DA544(0xBC);
+        flag_setValueTrue(0xBC);
         func_808008B4_chtiptup(partner_b, 0xB, 0x820);
         break;
         case 0x95:

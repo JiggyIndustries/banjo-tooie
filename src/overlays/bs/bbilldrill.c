@@ -15,13 +15,13 @@ extern u32 D_80800AB0_bsbbilldrill[][3];
 extern void func_800C8E54(s32, f32, f32);
 extern f32 func_80092BF4(s32);
 extern int D_80800AC8_bsbbilldrill[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_80093300(PlayerState *, f32);
 extern void func_80098520(PlayerState *, f32);
 extern void baphysics_set_gravity(PlayerState *, f32);
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
 extern s32 D_80800B68_bsbbilldrill[];
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern void func_800BA7C4(s32, f32, f32);
 extern void func_800BA7FC(s32, f32, f32);
 extern f32 baphysics_get_target_horizontal_velocity(PlayerState *);
@@ -35,13 +35,13 @@ extern s32 baphysics_set_terminal_velocity(PlayerState *, f32);
 extern s32 baphysics_set_vertical_velocity(PlayerState *, f32);
 extern s32 func_8009E53C(PlayerState *, s32, f32);
 extern f32 func_800962D4(PlayerState *);
-extern s32 func_800EFA4C(f32 *, f32, f32, f32);
+extern s32 ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 _badust_entrypoint_10(PlayerState *, f32);
 extern s32 _bamotor_entrypoint_3(PlayerState *, f32, f32, f32, f32, f32, f32);
 extern s32 func_8009DE38(PlayerState *, s32, f32);
 extern s32 func_8009328C(PlayerState *, f32);
 extern f32 _batimer_get(PlayerState *, s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 mlAbsF(f32);
 extern f32 baphysics_get_vertical_velocity(PlayerState *);
 
@@ -62,7 +62,7 @@ void func_80800008_bsbbilldrill(PlayerState *player)
             func_800C8E54(*(s32 *) ((u8 *) player + 0x168), 80.0f, 350.0f);
             func_800C8F64(*(s32 *) ((u8 *) player + 0x168), 0xB);
         }
-        func_8009C128(player, pos);
+        player_getCoords(player, pos);
         pos[1] -= 10.0f;
         func_800C8CB8(*(s32 *) ((u8 *) player + 0x168), pos);
         func_800C8E84(*(s32 *) ((u8 *) player + 0x168), D_80800AB0_bsbbilldrill[func_8001210C(1)]);
@@ -101,8 +101,8 @@ void func_8080019C_bsbbilldrill(void *player)
     f32 scale;
     s32 particle;
 
-    scale = func_800DC0C0() <= 0.2f ? 0.15f : 0.09f;
-    func_8009C128(player, pos);
+    scale = rand_f() <= 0.2f ? 0.15f : 0.09f;
+    player_getCoords(player, pos);
     pos[1] -= 80.0f;
     particle = func_80800158_bsbbilldrill(pos);
     func_800BA7C4(particle, scale, scale);
@@ -113,7 +113,7 @@ void func_8080019C_bsbbilldrill(void *player)
 void func_80800250_bsbbilldrill(s32 player)
 {
     f32 pos[3];
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     pos[1] -= 80.0f;
     func_800BA22C(_fxdlsmoke_entrypoint_0(pos), 1);
 }
@@ -141,7 +141,7 @@ u32 state;
             *(f32 *) ((u8 *) player + 0x170) = 0.0f;
             func_80098520(player, 0.0f);
             _batimer_set(player, 0, 0.3f);
-            if (func_8009EA2C()) {
+            if (bs_getDragonKazooieState()) {
                 player->unk164.bytes[0] = func_8009D454(player, 0, D_80800B30_bsbbilldrill);
             } else {
                 player->unk164.bytes[0] = func_8009D454(player, 0, D_80800B10_bsbbilldrill);
@@ -162,7 +162,7 @@ u32 state;
             func_8009E53C(player, 1, -100.0f);
             break;
         case 4:
-            func_800EFA4C(pos, 0.0f, 80.0f - func_800962D4(player), 0.0f);
+            ml_vec3f_assign_value(pos, 0.0f, 80.0f - func_800962D4(player), 0.0f);
             func_8009C1F8(player, pos);
             _badust_entrypoint_10(player, -func_800962D4(player));
             baflag_set(player, 0x26);
@@ -188,7 +188,7 @@ u32 state;
 // Advances the spin angle by spin speed * delta time.
 void func_808005C0_bsbbilldrill(u8 *player)
 {
-    f32 dt = func_800D8FF8();
+    f32 dt = time_getDelta();
     *(f32 *) (player + 0x16C) += *(f32 *) (player + 0x170) * dt;
     func_8009328C(player, *(f32 *) (player + 0x16C));
 }
@@ -248,9 +248,9 @@ void bsbbilldrill_entrypoint_2(PlayerState *player)
         case 1:
             func_80800298_bsbbilldrill(player);
             timer = _batimer_get(player, 0);
-            *(f32 *) ((u8 *) player + 0x170) = func_800F10B4(timer, 0.0f, 0.3f, 1500.0f, 50.0f);
+            *(f32 *) ((u8 *) player + 0x170) = ml_map_f(timer, 0.0f, 0.3f, 1500.0f, 50.0f);
             func_808005C0_bsbbilldrill(player);
-            func_80098520(player, func_800F10B4(timer, 0.0f, 0.3f, 1.0f, 0.0f));
+            func_80098520(player, ml_map_f(timer, 0.0f, 0.3f, 1.0f, 0.0f));
             if (_batimer_decrement(player, 0)) {
                 func_808002DC_bsbbilldrill(player, 2);
             }

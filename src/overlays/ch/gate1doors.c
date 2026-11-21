@@ -7,7 +7,7 @@ extern int D_80800500_chgate1doors[];
 extern u8 D_80800480_chgate1doors[];
 extern u8 D_80800494_chgate1doors[];
 extern u8 D_808004A8_chgate1doors[];
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern void func_80109748(f32 *, s32, s32, s32, f32, s32, s32, s32);
 extern s32 func_80102CF4(Actor *, f32);
 extern void func_80102B2C(Actor *, f32);
@@ -25,9 +25,9 @@ s32 func_80800000_chgate1doors(u8 *door, s32 message, s32 param_2)
         if ((s32) ((u32) (u16) *(u16 *) ((s8 *) other + 0x72) >> 0xA) < 3) {
             func_80103110(other, 1);
         }
-        func_8010A570(door);
-        func_8010A570(other);
-        func_800DA544(0xB1);
+        actor_disableCollision(door);
+        actor_disableCollision(other);
+        flag_setValueTrue(0xB1);
     } else {
         return 0;
     }
@@ -39,10 +39,10 @@ int func_808000A4_chgate1doors(Actor *door)
 {
     s32 *base;
     base = (s32 *) ((char *) door + 0x4);
-    if (func_800DA298(0xB1)) {
+    if (flag_getValue(0xB1)) {
         base = (char *) door;
         *(f32 *) ((char *) base + 0x48) = 90.0f;
-        func_8010A570(door);
+        actor_disableCollision(door);
         func_80101FDC(door, 3);
     } else {
         Actor *other;
@@ -61,9 +61,9 @@ void func_80800128_chgate1doors(Actor *door)
     f32 debris_pos[3];
     switch (door->unk70_10) {
         case 1:
-            if (func_800DA298(0xB1)) {
-                func_800EEB9C(debris_pos, door->rotation[1] - 180.0f, 400.0f);
-                func_800EF04C(debris_pos, door->position);
+            if (flag_getValue(0xB1)) {
+                ml_vec3f_getVecFromYaw(debris_pos, door->rotation[1] - 180.0f, 400.0f);
+                ml_vec3f_add(debris_pos, door->position);
                 func_80109748(debris_pos, 8, -40, 100, 2.15f, 180, 60, 80);
                 _subaddieaudioquick_entrypoint_2(door, door->position,
                                                  D_80800480_chgate1doors);
@@ -94,9 +94,9 @@ int func_808002B0_chgate1doors(Actor *door)
 {
     s32 *base;
     base = (s32 *) ((char *) door + 0);
-    if (func_800DA298(0xB1)) {
+    if (flag_getValue(0xB1)) {
         *(f32 *) ((char *) base + 0x48) = -90.0f;
-        func_8010A570(door);
+        actor_disableCollision(door);
         func_80101FDC(door, 3);
     } else {
         Actor *other;
@@ -114,9 +114,9 @@ void func_80800334_chgate1doors(Actor *door)
     f32 debris_pos[3];
     switch (door->unk70_10) {
         case 1:
-            if (func_800DA298(0xB1)) {
-                func_800EEB9C(debris_pos, door->rotation[1], 400.0f);
-                func_800EF04C(debris_pos, door->position);
+            if (flag_getValue(0xB1)) {
+                ml_vec3f_getVecFromYaw(debris_pos, door->rotation[1], 400.0f);
+                ml_vec3f_add(debris_pos, door->position);
                 func_80109748(debris_pos, 8, -40, 100, 2.15f, 180, 60, 80);
                 func_80101FDC(door, 2);
                 func_80103110(door, 1);

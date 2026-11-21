@@ -5,11 +5,11 @@
 extern void func_8010A85C(Actor *, s32);
 extern void func_80102424(Actor *, s32);
 extern s32 D_80800938_chjadesnake[];
-extern void func_800D1000(s32, s32, f32 *, s32, Unk80132ED0 *);
+extern void collectable_spawnItem(s32, s32, f32 *, s32, Unk80132ED0 *);
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
-extern int func_800F54E4(void);
+extern int character_getActiveIndex(void);
 extern int func_800F651C(s32);
-extern int func_800F6C5C(s32);
+extern int character_isStable(s32);
 extern int func_800F72DC(s32);
 extern int func_800F56AC(s32);
 extern int func_800F6478(s32);
@@ -24,8 +24,8 @@ extern Actor *func_80106790(Unk80132ED0 *);
 extern Unk80132ED0 *func_80101080(void);
 extern f32 D_808009E4_chjadesnake[];
 extern void _gcdialogcamera_entrypoint_3(f32 *, f32);
-extern void func_800EF334(f32 *, f32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern int D_808009F4_chjadesnake[];
 extern u8 D_80800910_chjadesnake[];
 extern u8 D_80800920_chjadesnake[];
@@ -35,8 +35,8 @@ extern u8 D_80800958_chjadesnake[];
 extern u8 D_80800964_chjadesnake[];
 extern f32 D_808009C0_chjadesnake[];
 extern f32 D_808009DC_chjadesnake[];
-extern s32 func_800D0B68(u32, u32);
-extern s32 func_800D0A9C(u32, u32);
+extern s32 collectable_isCollected(u32, u32);
+extern s32 collectable_isSpawned(u32, u32);
 extern s32 func_800D0634(u32, u32);
 extern void func_8010D254(f32 *);
 extern s32 func_80101E4C(Actor *, f32 *);
@@ -50,8 +50,8 @@ extern void _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, f32 *, s32);
 extern void _capod_entrypoint_13(Unk80132ED0 *, s32, s32, s32);
 extern void func_80090734(s32, f32 *);
 extern void func_80090708(s32);
-extern void func_800EF04C(f32 *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 
 void func_80800000_chjadesnake(Actor *actor)
 {
@@ -64,7 +64,7 @@ void func_80800000_chjadesnake(Actor *actor)
 
 void func_80800048_chjadesnake(Actor *actor)
 {
-    func_800D1000(0xA, 1, (f32 *) &actor->actorData[4], 3, actor->unk0);
+    collectable_spawnItem(0xA, 1, (f32 *) &actor->actorData[4], 3, actor->unk0);
     _subaddieaudioquick_entrypoint_2(actor, (f32 *) &actor->actorData[4],
                                      &D_80800938_chjadesnake);
 }
@@ -78,9 +78,9 @@ int func_8080009C_chjadesnake(Actor *actor)
     s32 unk_3;
     s32 unk_4;
 
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     unk_0 = func_800F651C(player);
-    unk_1 = func_800F6C5C(player);
+    unk_1 = character_isStable(player);
     unk_2 = func_800F72DC(player);
     unk_3 = func_800F56AC(player) == 0x10;
     unk_4 = func_800F6478(player);
@@ -100,13 +100,13 @@ void func_80800150_chjadesnake(Actor *actor)
     f32 player_pos[3];
     Actor *jiggy;
 
-    unk_1 = func_800D0B68(10, 1);
-    unk_2 = func_800D0A9C(10, 1);
+    unk_1 = collectable_isCollected(10, 1);
+    unk_2 = collectable_isSpawned(10, 1);
     func_8010D254(sound_pos);
     switch (actor->unk70_10) {
         case 1:
             if (actor->unk7C_12 && !unk_1 && !unk_2) {
-                func_800D1000(10, 1, (f32 *) &actor->actorData[0], 3, actor->unk0);
+                collectable_spawnItem(10, 1, (f32 *) &actor->actorData[0], 3, actor->unk0);
             }
             frame_event = func_80101E4C(actor, D_808009C0_chjadesnake);
             if (frame_event) {
@@ -139,11 +139,11 @@ void func_80800150_chjadesnake(Actor *actor)
                                                  D_8080092C_chjadesnake);
             }
             if (func_80101DDC(actor)) {
-                if (func_800DA298(0x434)) {
+                if (flag_getValue(0x434)) {
                     func_80102424(actor, 3);
                     func_80090708(0);
                 } else {
-                    func_800DA544(0x434);
+                    flag_setValueTrue(0x434);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0xF3C, 0xC, actor->position,
                                                   0x46);
                     func_80102424(actor, 5);
@@ -158,7 +158,7 @@ void func_80800150_chjadesnake(Actor *actor)
         case 3:
             anim_progress = func_80101F24(actor);
             func_8010D254(player_pos);
-            if (func_800F56AC(func_800F54E4()) != 0x10 && player_pos[1] < 1160.0f) {
+            if (func_800F56AC(character_getActiveIndex()) != 0x10 && player_pos[1] < 1160.0f) {
                 func_80102424(actor, 4);
                 if (actor->unk64_20) {
                     _capod_entrypoint_13(actor->unk0, 0, 0, 0x10);
@@ -173,17 +173,17 @@ void func_80800150_chjadesnake(Actor *actor)
             break;
         case 4:
             if (func_80101E14(actor, 0.18f) && !unk_2) {
-                if (func_800DA298(0x435)) {
+                if (flag_getValue(0x435)) {
                     func_80800048_chjadesnake(actor);
                 } else {
-                    func_800DA544(0x435);
+                    flag_setValueTrue(0x435);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0xF3D, 0xC, actor->position,
                                                   0x46);
                     func_80102424(actor, 7);
                 }
             }
             if (func_80101DDC(actor)) {
-                if (!func_800DA298(0x435)) {
+                if (!flag_getValue(0x435)) {
                     func_80102424(actor, 7);
                 } else {
                     func_8010A85C(actor, 2);
@@ -217,12 +217,12 @@ void func_80800150_chjadesnake(Actor *actor)
     }
     if (actor->unk6C_0 && func_800D0634(10, 1)) {
         jiggy = func_80106790((Unk80132ED0 *) func_800D0634(10, 1));
-        func_800EF04C(jiggy->position, (f32 *) &jiggy->actorData[4]);
+        ml_vec3f_add(jiggy->position, (f32 *) &jiggy->actorData[4]);
         actor->unk6C_0--;
         if (actor->unk6C_0 == 2) {
             _subaddieaudioquick_entrypoint_2(jiggy, jiggy->position, D_80800920_chjadesnake);
         } else if (actor->unk6C_0 == 0) {
-            func_800EE7F8(jiggy->position, (f32 *) &actor->actorData[0]);
+            ml_vec3f_copy(jiggy->position, (f32 *) &actor->actorData[0]);
             func_80102FE8(jiggy, 1);
             func_80103014(jiggy);
         }
@@ -265,9 +265,9 @@ s32 func_808007DC_chjadesnake(Actor *actor, s32 msg, JadeSnakeEvent msg_data)
         case 13:
             if (actor->unk70_10 != 1) {
                 jiggy = func_80106790(func_80101080());
-                func_800EFB24((f32 *) &jiggy->actorData[4], (f32 *) &actor->actorData[0],
+                ml_getdiff_vec3f((f32 *) &jiggy->actorData[4], (f32 *) &actor->actorData[0],
                               (f32 *) &actor->actorData[4]);
-                func_800EF334((f32 *) &jiggy->actorData[4], 1.0f / 7.0f);
+                ml_vec3f_apply_scale((f32 *) &jiggy->actorData[4], 1.0f / 7.0f);
                 actor->unk6C_0 = 7;
                 func_80102FE8(jiggy, 0);
             }

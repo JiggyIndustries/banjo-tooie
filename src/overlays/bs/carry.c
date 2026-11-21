@@ -6,7 +6,7 @@
 
 extern f32 bastick_getZonePosition(PlayerState *);
 extern s32 bastick_getZone();
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void bastick_setZoneMax(PlayerState *, s32, f32);
 extern s32 D_808007B0_bscarry[];
 extern s32 D_808007C0_bscarry[];
@@ -76,11 +76,11 @@ void func_80800128_bscarry(PlayerState *player)
             baphysics_set_target_horizontal_velocity(player, 0.0f);
             break;
         case 1:
-            baphysics_set_target_horizontal_velocity(player, func_800F1214(stick, 30.0f, 60.0f));
+            baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(stick, 30.0f, 60.0f));
             break;
         case 2:
             baphysics_set_target_horizontal_velocity(player,
-                                                     func_800F1214(stick, 60.0f, 300.0f));
+                                                     ml_mapNormal_f(stick, 60.0f, 300.0f));
     }
 }
 

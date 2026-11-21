@@ -57,14 +57,14 @@ int func_800A9F30()
 int func_800A9F60(minigame)
 s32 minigame;
 {
-    func_800DA3B8(minigame + 0xD1B);
+    flag_setValue(minigame + 0xD1B);
 }
 
 // Gets the game flag of a minigame.
 int func_800A9F80(minigame)
 s32 minigame;
 {
-    func_800DA298(minigame + 0xD1B);
+    flag_getValue(minigame + 0xD1B);
 }
 
 // Returns the minigame index of the n-th selected minigame.

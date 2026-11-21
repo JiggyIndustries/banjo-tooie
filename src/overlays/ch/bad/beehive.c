@@ -4,8 +4,8 @@
 
 #define AF(p, i) (*(f32 *) &(p)->actorData[i])
 extern int D_80800B1C_chbadbeehive[];
-extern void *func_80100094(Actor *, u32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern u8 D_80800AEC_chbadbeehive[];
 extern u8 D_80800B64_chbadbeehive[];
 extern u8 D_80800B74_chbadbeehive[];
@@ -47,7 +47,7 @@ extern u8 D_80800B90_chbadbeehive[];
 extern u8 D_80800BD8_chbadbeehive[];
 extern f32 func_800F3780(f32, u8 *, s32);
 extern f32 func_80102D78(Actor *, u32 *);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F15F8(f32, f32, f32);
 extern f32 _subaddiejoy_entrypoint_9(Actor *, f32 *, s32);
 extern void func_801026CC(Actor *, BH12, f32);
@@ -55,10 +55,10 @@ extern void func_80102BF8(Actor *, f32, f32, f32);
 extern void func_8010C3A8(Actor *, s32, f32);
 extern void _subaddierouteDll_entrypoint_7(Actor *, u8 *, f32, f32, f32, s32);
 extern void _subaddierouteDll_entrypoint_5(Actor *, u8 *, f32, f32, f32, f32);
-extern s32 func_800DC298(f32);
-extern s32 func_800EFFB4();
+extern s32 rand_percentChance(f32);
+extern s32 position_isWithinRangeOf();
 extern void func_8010D254(u32 *);
-extern u8 func_800D9078(f32 *);
+extern u8 timer_reachedZero(f32 *);
 extern void func_8010C908(Actor *, f32 *);
 void func_808008F8_chbadbeehive();
 
@@ -103,11 +103,11 @@ void func_808000EC_chbadbeehive(Actor *actor)
 {
     f32 *route;
 
-    route = func_80100094(actor, 0);
+    route = actor_getAdditionalMem(actor, 0);
     _subaddierouteDll_entrypoint_3(actor, route, actor->position);
     *(f32 *) &actor->actorData[3] = 0.0f;
     *(f32 *) &actor->actorData[5] = 0.0f;
-    func_800EE7F8(route + 4, actor->position);
+    ml_vec3f_copy(route + 4, actor->position);
     *(f32 *) &actor->actorData[6] = func_8080000C_chbadbeehive();
 }
 
@@ -148,12 +148,12 @@ void func_80800298_chbadbeehive(Actor *actor)
     f32 anim_speed;
     f32 stick;
 
-    route = func_80100094(actor, 0);
+    route = actor_getAdditionalMem(actor, 0);
     anim_speed = func_800F3780(func_80101F24(actor), D_80800B90_chbadbeehive, 9);
     if (((BH78 *) actor)->f) {
         return;
     }
-    func_800D9078(&actor->unk58);
+    timer_reachedZero(&actor->unk58);
     switch (((BHState *) actor)->state) {
         case 1:
             if (((BHBits *) actor)->b) {
@@ -185,9 +185,9 @@ void func_80800298_chbadbeehive(Actor *actor)
                 _subaddierouteDll_entrypoint_5(actor, route, *(f32 *) (route + 0xC), 0.15f,
                                                8.0f, 200.0f);
                 AF(actor, 3) =
-                    func_800F15F8(AF(actor, 3), AF(actor, 5), func_800D8FF8() * 400.0f);
+                    func_800F15F8(AF(actor, 3), AF(actor, 5), time_getDelta() * 400.0f);
                 func_8010C3A8(actor, 0x305115, anim_speed);
-                if (_subaddierouteDll_entrypoint_4(actor) && func_800DC298(0.2f) &&
+                if (_subaddierouteDll_entrypoint_4(actor) && rand_percentChance(0.2f) &&
                     (!func_8010C9B0(actor->position, 1000) || !func_8010C500(actor))) {
                     func_808008F8_chbadbeehive(actor, 3);
                 }
@@ -207,10 +207,10 @@ void func_80800298_chbadbeehive(Actor *actor)
             _subaddierouteDll_entrypoint_5(actor, route, *(f32 *) (route + 0xC), 0.15f, 8.0f,
                                            200.0f);
             AF(actor, 3) =
-                func_800F15F8(AF(actor, 3), AF(actor, 5), func_800D8FF8() * 400.0f);
+                func_800F15F8(AF(actor, 3), AF(actor, 5), time_getDelta() * 400.0f);
             func_8010C3A8(actor, 0x305115, anim_speed);
-            if (_subaddierouteDll_entrypoint_4(actor) && func_800DC298(0.2f) &&
-                func_800EFFB4(actor->position, 0x42C80000, route + 0x10)) {
+            if (_subaddierouteDll_entrypoint_4(actor) && rand_percentChance(0.2f) &&
+                position_isWithinRangeOf(actor->position, 0x42C80000, route + 0x10)) {
                 func_808008F8_chbadbeehive(actor, 1);
             }
             break;
@@ -232,7 +232,7 @@ s32 func_8080070C_chbadbeehive(Actor *actor, s32 msg, Actor **attacker)
             _subaddierouteDll_entrypoint_1(actor);
             break;
         case 0x40: // egg hit
-            func_800EE88C(drop_pos, (*attacker)->position);
+            ml_vec3s_to_vec3f(drop_pos, (*attacker)->position);
             drop_pos[1] = actor->position[1];
             _chexploder_entrypoint_3(actor, drop_pos, 0x20);
             break;
@@ -242,7 +242,7 @@ s32 func_8080070C_chbadbeehive(Actor *actor, s32 msg, Actor **attacker)
             _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80800B0C_chbadbeehive);
             func_800BBCB8(actor->position, NULL, actor->scale, 1, &D_80800BE4_chbadbeehive);
             if (!func_80107070(actor, 3))
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             _chexploder_entrypoint_15(unk_0, 2, 1.0f);
             _chexploder_entrypoint_9(unk_0, 3, 2);
             break;
@@ -281,7 +281,7 @@ s32 new_state;
 {
     s32 route;
 
-    route = func_80100094(actor, 0);
+    route = actor_getAdditionalMem(actor, 0);
     func_80102424(actor, new_state);
 
 switch (new_state) {
@@ -289,7 +289,7 @@ switch (new_state) {
         *(f32 *) ((s8 *) actor + 0x2C) = (f32) *(f32 *) ((s8 *) actor + 0x30);
         return;
     case 3:
-        func_800EE7F8(actor + 0x18, route + 0x10);
+        ml_vec3f_copy(actor + 0x18, route + 0x10);
         *(f32 *) ((s8 *) actor + 0x2C) = (f32) (*(f32 *) ((s8 *) actor + 0x2C) * 0.5f);
 
     case 1:

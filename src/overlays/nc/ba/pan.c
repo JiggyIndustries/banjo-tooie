@@ -3,9 +3,9 @@
 #include "nc/ba/pan.h"
 
 extern void func_801107F0();
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern s32 func_800F1EA4(f32 *, s32);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 func_80115358(Actor *, f32);
 extern f32 func_80115750(Actor *, f32);
 extern f32 func_80112C3C(Actor *, f32);
@@ -34,7 +34,7 @@ void func_80800048_ncbapan(u8 *cam)
     f32 target[3];
     func_801107F0(cam, pos);
     func_80800028_ncbapan(cam, target);
-    func_800EFB24(offset, pos, target);
+    ml_getdiff_vec3f(offset, pos, target);
     func_800F1EA4(offset, *(s32 *) (cam + 0x38));
 }
 
@@ -65,8 +65,8 @@ void ncbapan_entrypoint_3(Actor *cam)
 
     func_80800028_ncbapan(cam, target);
     func_801107F0(cam, pos);
-    func_800EFB24(offset, pos, target);
-    dist = func_800EEF94(offset);
+    ml_getdiff_vec3f(offset, pos, target);
+    dist = ml_vec3f_magnitude(offset);
     func_800F1A88(offset, angles);
     func_80113978(cam, 1, 0);
     dist = func_80115358(cam, dist);
@@ -76,7 +76,7 @@ void ncbapan_entrypoint_3(Actor *cam)
         **(f32 **) ((u8 *) cam + 0x38) = new_yaw;
     angles[1] = **(f32 **) ((u8 *) cam + 0x38);
     func_800EEBF0(offset, angles, dist);
-    func_800EE780(pos, target, offset);
+    ml_vec3f_sum(pos, target, offset);
     if (func_80111FD4(cam, pos)) {
         if ((func_801138A0(cam) || func_80115580(cam, target)) && func_801138F4(cam))
             func_80110F44(cam);

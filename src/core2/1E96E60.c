@@ -22,7 +22,7 @@ typedef struct {
 } GridState;
 extern f32 D_80128450;
 extern s32 D_80128414[];
-extern void func_800EFB58(s32 *, s32 *, s32 *);
+extern void ml_getdiff_vec3i(s32 *, s32 *, s32 *);
 extern s32 D_80128444[];
 extern s16 D_8012844C;
 typedef struct {
@@ -165,7 +165,7 @@ s32 *pos;
         cube[2] < D_80128410.arr[3] || D_80128410.arr[4] < cube[0] ||
         D_80128410.arr[5] < cube[1] || D_80128410.arr[6] < cube[2])
         return -1;
-    func_800EFB58(rel, cube, D_80128414);
+    ml_getdiff_vec3i(rel, cube, D_80128414);
     return rel[0] + rel[1] * D_80128410.arr[7] + rel[2] * D_80128410.arr[8];
 }
 
@@ -380,7 +380,7 @@ return n;
 int *func_800BE3F8(s32 src)
 {
     f32 pos_f[3];
-    func_800EE904(pos_f, src);
+    ml_vec3f_to_vec3i(pos_f, src);
     D_801284C8[func_800BE09C(&D_801284C8, pos_f)] = 0;
     return D_801284C8;
 }
@@ -389,7 +389,7 @@ s32 func_800BE444(s32 src)
 {
     f32 pos_f[3];
     s32 count;
-    func_800EE904(pos_f, src);
+    ml_vec3f_to_vec3i(pos_f, src);
     count = func_800BE09C(&D_80128538, pos_f);
     if (func_800E9DCC(((void **) D_80128444))) {
         D_80128538[count] = (s32) ((void **) D_80128444);
@@ -426,14 +426,14 @@ int func_800BE52C(s32 *out_begin, s32 *out_end)
 
 int func_800BE554(s32 src_min, s32 src_max)
 {
-    func_800EE830(src_min, ((s32 *) D_80128414));
-    func_800EE830(src_max, &D_80128420);
+    ml_vec3i_copy(src_min, ((s32 *) D_80128414));
+    ml_vec3i_copy(src_max, &D_80128420);
 }
 
 int func_800BE58C(s32 src_a, s32 src_b)
 {
-    func_800EE830(src_a, &D_80128438);
-    func_800EE830(src_b, &D_8012842C);
+    ml_vec3i_copy(src_a, &D_80128438);
+    ml_vec3i_copy(src_b, &D_8012842C);
 }
 
 int func_800BE5C4(s32 cube)

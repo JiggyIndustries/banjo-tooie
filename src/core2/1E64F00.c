@@ -337,14 +337,14 @@ void func_8008BD94(u8 *anim)
     }
     *(u8 *) ((s8 *) anim + 0x1B) = 0U;
     if ((*(f32 *) ((s8 *) anim + 0x14) < 1.0f) && (func_8008BCB4(anim) != 0)) {
-        func_800E0170(func_800D674C(*(s16 *) ((s8 *) anim + 0x18)),
+        func_800E0170(asset_load(*(s16 *) ((s8 *) anim + 0x18)),
                       *(s32 *) ((s8 *) anim + 0x10), *(u8 *) ((s8 *) anim + 0x1E),
                       func_8008BD1C(anim));
         func_800DFD64(func_8008BD1C(anim), func_8008BD3C(anim), func_8008BD1C(anim),
                       *(s32 *) ((s8 *) anim + 0x14));
         return;
     }
-    func_800E0170(func_800D674C(*(s16 *) ((s8 *) anim + 0x18)), *(s32 *) ((s8 *) anim + 0x10),
+    func_800E0170(asset_load(*(s16 *) ((s8 *) anim + 0x18)), *(s32 *) ((s8 *) anim + 0x10),
                   *(u8 *) ((s8 *) anim + 0x1E), func_8008BD1C(anim));
 }
 
@@ -375,7 +375,7 @@ void func_8008BEB4(anim) void *anim;
         if (func_8008BCB4(anim) != 0) {
             if (!((u8 *) anim)[0x1D]) {
                 ((u8 *) anim)[0x1A] = 0;
-                unk_0 = func_800D674C(*(s16 *) ((u8 *) anim + 0x18));
+                unk_0 = asset_load(*(s16 *) ((u8 *) anim + 0x18));
                 func_800E0170(unk_0, *(s32 *) ((u8 *) anim + 0x10), ((u8 *) anim)[0x1E],
                               func_8008BD74(anim));
                 pose = func_8008BD1C(anim);
@@ -386,7 +386,7 @@ void func_8008BEB4(anim) void *anim;
             }
         }
     }
-    unk_0 = func_800D674C(*(s16 *) ((u8 *) anim + 0x18));
+    unk_0 = asset_load(*(s16 *) ((u8 *) anim + 0x18));
     func_800E0170(unk_0, *(s32 *) ((u8 *) anim + 0x10), ((u8 *) anim)[0x1E],
                   func_8008BD1C(anim));
     if (((u8 *) anim)[0x1D] != 0) {

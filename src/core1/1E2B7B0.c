@@ -14,9 +14,9 @@ void func_80013C80(Mtx *mtx, f32 *look_at, f32 eye_x, f32 eye_y, f32 eye_z, f32 
     f32 at[3];
     f32 up[3];
 
-    func_800EFA4C(eye, eye_x, eye_y, eye_z);
-    func_800EFA4C(at, at_x, at_y, at_z);
-    func_800EFA4C(up, up_x, up_y, up_z);
+    ml_vec3f_assign_value(eye, eye_x, eye_y, eye_z);
+    ml_vec3f_assign_value(at, at_x, at_y, at_z);
+    ml_vec3f_assign_value(up, up_x, up_y, up_z);
     func_800F2984(mtx_f, look_at, eye, at, up);
     guMtxF2L(mtx_f, mtx);
 }

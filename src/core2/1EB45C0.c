@@ -131,36 +131,36 @@ s32 func_800DB83C(u8 *save, s32 level_id)
     return -1;
 }
 
-void func_800E6A10(char *, const char *);
-void func_800E6DB4(char *, s32);
+void string_concat(char *, const char *);
+void string_IToA(char *, s32);
 
 // Seconds to "h:mm:ss" string.
 // Formats seconds as h:mm:ss.
-void func_800DB8BC(char *out, s32 time)
+void time_to_string(char *out, s32 time)
 {
     s32 hours = time / 3600;
     s32 minutes = (time / 60) % 60;
     s32 seconds = time % 60;
 
-    func_800E6DB4(out, hours);
-    func_800E6A10(out, ":");
+    string_IToA(out, hours);
+    string_concat(out, ":");
 
     if (minutes < 10) {
-        func_800E6A10(out, "0");
+        string_concat(out, "0");
     }
-    func_800E6DB4(out, minutes);
-    func_800E6A10(out, ":");
+    string_IToA(out, minutes);
+    string_concat(out, ":");
 
     if (seconds < 10) {
-        func_800E6A10(out, "0");
+        string_concat(out, "0");
     }
-    func_800E6DB4(out, seconds);
-    func_800E6A10(out, "");
+    string_IToA(out, seconds);
+    string_concat(out, "");
 }
 
 // Is-in-cutscene query.
 // Is a cutscene active.
 int func_800DB9B0(void)
 {
-    return func_800DA298(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
+    return flag_getValue(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
 }

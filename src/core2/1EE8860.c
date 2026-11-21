@@ -6,7 +6,7 @@
 extern s32 D_80137210;
 extern s32 D_80137214;
 extern u8 D_80137238;
-extern void func_800EFA4C(s32 *param_0, float param_1, float param_2, float param_3);
+extern void ml_vec3f_assign_value(s32 *param_0, float param_1, float param_2, float param_3);
 typedef struct {
     s16 pos[4];
     s16 st[2];
@@ -22,8 +22,8 @@ extern u32 *func_800DF8CC(void *);
 extern Mesh10F070 *func_800DF8B4(void *);
 extern void *func_80100480(s32, s32);
 extern void func_800F24D0(void *, f32 *, f32 *);
-extern void func_800EF2A0();
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_normalizeMagnitude();
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void func_801164E0(f32 *, u32 *, f32 (*)[3], f32 *, s32);
 extern void func_8011649C(f32 *, f32 (*)[3], s32);
 
@@ -32,13 +32,13 @@ void func_8010EF70(s32 model, s32 param_1, s32 param_2, s32 param_3)
 {
     D_80137210 = model;
     D_80137238 = func_800DF8D4();
-    func_800EFB24(&D_80137214, func_800DF8F8(model), param_3);
-    func_800EF368(&D_80137214, 0xBF800000);
-    func_800EFA4C((s32 *) D_8013722C, 0.0f, 1.0f, 0.0f);
-    func_800EE97C((s32 *) D_80137220, (s32 *) D_8013722C, &D_80137214);
-    func_800EF2A0((s32 *) D_80137220);
-    func_800EE97C((s32 *) D_8013722C, &D_80137214, (s32 *) D_80137220);
-    func_800EF2A0((s32 *) D_8013722C);
+    ml_getdiff_vec3f(&D_80137214, func_800DF8F8(model), param_3);
+    ml_vec3f_set_length(&D_80137214, 0xBF800000);
+    ml_vec3f_assign_value((s32 *) D_8013722C, 0.0f, 1.0f, 0.0f);
+    ml_vec3f_cross_product((s32 *) D_80137220, (s32 *) D_8013722C, &D_80137214);
+    ml_vec3f_normalizeMagnitude((s32 *) D_80137220);
+    ml_vec3f_cross_product((s32 *) D_8013722C, &D_80137214, (s32 *) D_80137220);
+    ml_vec3f_normalizeMagnitude((s32 *) D_8013722C);
     if (D_80137238 == 0) {
         func_800192FC((s32 *) D_8013722C, (s32 *) D_8013722C);
         func_800192FC((s32 *) D_80137220, (s32 *) D_80137220);
@@ -67,12 +67,12 @@ void func_8010F070(void *param_0, s32 *offset, s32 count)
     s_buf = func_80100480(1, count);
     if (D_80137238) {
         func_800F24D0(param_0, right, D_80137220);
-        func_800EF2A0(right);
+        ml_vec3f_normalizeMagnitude(right);
         func_800F24D0(param_0, up, D_8013722C);
-        func_800EF2A0(up);
+        ml_vec3f_normalizeMagnitude(up);
     } else {
-        func_800EE7F8(right, D_80137220);
-        func_800EE7F8(up, D_8013722C);
+        ml_vec3f_copy(right, D_80137220);
+        ml_vec3f_copy(up, D_8013722C);
     }
     func_801164E0(right, normals, t_buf, s_buf, count);
     func_8011649C(up, t_buf, count);

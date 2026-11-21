@@ -5,12 +5,12 @@
 extern int D_80801C40_chballoonburst[];
 extern int D_80801C88_chballoonburst[];
 extern int D_80801CD0_chballoonburst[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern s32 _subaddiedialog_entrypoint_11(Unk80132ED0 *, u32, u32, f32 *, u32);
 extern void func_800F82D4(s32, s32);
 extern void func_800F7C58(s32, f32 *, s32);
 extern void func_80101FDC(Actor *, u32);
-extern u32 func_800F54E4(void);
+extern u32 character_getActiveIndex(void);
 extern s32 func_800D211C(s32);
 extern void _chintrotext_entrypoint_2(int);
 extern int _susubgame_entrypoint_10(void *, int, int, int);
@@ -24,7 +24,7 @@ extern void func_800CE8D8(s32, f32, s32);
 extern void func_800D2770(s32, s32);
 extern void func_800F7C0C(s32, s32, f32);
 extern void func_800FC6B0(u32);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern s32 func_800D9154(f32 *, f32);
 extern void _sumultiscore_entrypoint_6();
 typedef union {
@@ -32,10 +32,10 @@ typedef union {
     s16 halves[2];
 } PairEventPayload;
 extern void _sumultiscore_entrypoint_11(void *, s32, s32, f32);
-extern s32 func_800DC298(f32);
-extern f32 func_800D8FF8(void);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800136E4(f32);
+extern s32 rand_percentChance(f32);
+extern f32 time_getDelta(void);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void func_80102FDC(Actor *, f32);
 extern void func_8010D930(s32, s32, void *, void *);
 extern void *D_80801D18_chballoonburst;
@@ -51,8 +51,8 @@ extern u8 D_80801DBC_chballoonburst[];
 extern u8 D_80801DF0_chballoonburst[];
 extern Actor *func_80106790();
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern f32 func_800DC0C0(void);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern f32 rand_f(void);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern u8 D_80801DFC_chballoonburst[];
 void func_80800970_chballoonburst();
 void func_808011A8_chballoonburst();
@@ -90,11 +90,11 @@ void func_80800024_chballoonburst(actor) Actor *actor;
 {
     u8 *state;
     u16 *field_0x6e;
-    state = func_80100094(actor, 0);
-    func_800DA524(0);
-    func_800DA524(3);
-    func_800DA524(2);
-    func_800DA524(1);
+    state = actor_getAdditionalMem(actor, 0);
+    flag_setValueFalse(0);
+    flag_setValueFalse(3);
+    flag_setValueFalse(2);
+    flag_setValueFalse(1);
     // Matching: the always-true if steers IDO's code generation.
     if (1) {
         field_0x6e = (u16 *) ((char *) actor + 0x6E);
@@ -110,7 +110,7 @@ s32 func_80800A7C_chballoonburst();
 // Single-player controller update: waits for the intro, then the end dialogs.
 void func_80800098_chballoonburst(actor) Actor *actor;
 {
-    u8 *state = func_80100094(actor, 0);
+    u8 *state = actor_getAdditionalMem(actor, 0);
 
     switch (actor->unk70_10) {
         // Matching: empty block before the first case is needed for the match.
@@ -118,12 +118,12 @@ void func_80800098_chballoonburst(actor) Actor *actor;
         }
         case 3:
             func_800D24E8(0xC1, *(s32 *) (state + 4), 0);
-            if (func_800D9154(&actor->unk58, func_800DC178(0.5f, 1.0f)))
+            if (func_800D9154(&actor->unk58, rand_fBounded(0.5f, 1.0f)))
                 func_80108B04(actor, -1);
             if (func_800CEAD0(actor->unk6C_0)) {
                 *(s32 *) (state + 0x10) = func_80800A7C_chballoonburst(actor, state + 0x14);
-                func_800F8300(func_800F54E4(), 2, 0);
-                func_800F7C0C(func_800F54E4(), 0x5F, 0.0f);
+                func_800F8300(character_getActiveIndex(), 2, 0);
+                func_800F7C0C(character_getActiveIndex(), 0x5F, 0.0f);
                 func_80101FDC(actor, 4);
             }
             break;
@@ -153,7 +153,7 @@ void func_808003C4_chballoonburst();
 s32 func_808001FC_chballoonburst(Actor *actor, s32 event, s32 arg)
 {
     u8 *state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (event) {
         case 0x2E:
             func_808003C4_chballoonburst(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
@@ -174,7 +174,7 @@ s32 func_808001FC_chballoonburst(Actor *actor, s32 event, s32 arg)
         case 0x32:
             _subaddiedialog_entrypoint_11(actor->unk0, func_800D395C() ? 0x1118 : 0x10BE, 0x46, 0,
                                           0x22);
-            func_800F82D4(func_800F54E4(), 2);
+            func_800F82D4(character_getActiveIndex(), 2);
             break;
         case 0x57:
             return _susubgame_entrypoint_3(actor, state + 0x18, arg & 0xFFFF,
@@ -193,17 +193,17 @@ void func_808003C4_chballoonburst(Actor *actor, s32 dialog_id, s32 choice)
     u8 *state;
     s32 player;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
         case 0x10BE:
 
         case 0x1118:
             if (choice > 0) {
-                func_800DA544(0);
+                flag_setValueTrue(0);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x10BF, 0x44, 0, 0x22);
                 func_80108B04(actor, 0);
             } else {
-                _plcamera_entrypoint_8(func_800F54E4());
+                _plcamera_entrypoint_8(character_getActiveIndex());
                 _susubgame_entrypoint_5(actor, state + 0x18, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0x22);
             }
@@ -226,7 +226,7 @@ void func_808003C4_chballoonburst(Actor *actor, s32 dialog_id, s32 choice)
             return;
 
         case 0xCEB:
-            player = func_800F54E4();
+            player = character_getActiveIndex();
             func_800F82D4(player, 0);
             func_80101FDC(actor, 6);
             if (func_800D395C() != 0) {
@@ -253,7 +253,7 @@ void func_808003C4_chballoonburst(Actor *actor, s32 dialog_id, s32 choice)
 
         case 0x10D2:
             _susubgame_entrypoint_4(actor, state + 0x18);
-            func_800F82D4(func_800F54E4(), 0);
+            func_800F82D4(character_getActiveIndex(), 0);
             _glcutDll_entrypoint_6(0xE1, 0x22);
     }
 }
@@ -285,16 +285,16 @@ void func_80800704_chballoonburst(s32 actor, s32 unk_1, s32 arg)
     switch (arg) {
         case 1:
             func_80108B04(actor_ref, 1);
-            func_800DA544(3);
+            flag_setValueTrue(3);
             break;
 
         case 2:
             func_80108B04(actor_ref, 2);
-            func_800DA544(2);
+            flag_setValueTrue(2);
             break;
 
         case 3:
-            func_800DA544(1);
+            flag_setValueTrue(1);
             *(s32 *) ((char *) actor + 0x3c) = 0;
     }
 }
@@ -303,8 +303,8 @@ void func_80800790_chballoonburst(void *actor)
 {
     s32 state;
     s32 player;
-    state = func_80100094(actor, 0);
-    player = func_800F54E4();
+    state = actor_getAdditionalMem(actor, 0);
+    player = character_getActiveIndex();
     func_800BF744(1, 1);
     func_800BF744(2, 0);
     func_800F4CEC(player, 0x77);
@@ -329,7 +329,7 @@ void func_80800790_chballoonburst(void *actor)
 void func_808008F0_chballoonburst(actor) s32 actor;
 {
     s32 state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (func_800CEAA8(*(s32 *) ((char *) actor + 0x6C) & 0x1FF)) {
         func_800CE88C(*(s32 *) ((char *) actor + 0x6C) & 0x1FF, 0);
     }
@@ -347,10 +347,10 @@ s32 unk_1;
     func_800D2770(0xC1, 0);
     func_800CE8D8(actor->unk6C_0, (f32) actor->unk74_7, actor->unk74_7);
     func_800CE88C(actor->unk6C_0, 1);
-    func_800DA524(0);
-    func_800DA524(3);
-    func_800DA524(2);
-    func_800DA524(1);
+    flag_setValueFalse(0);
+    flag_setValueFalse(3);
+    flag_setValueFalse(2);
+    flag_setValueFalse(1);
     func_800FDC28(0xC);
     for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
         func_800F7B9C(i, 0x69);
@@ -371,9 +371,9 @@ s32 func_80800A7C_chballoonburst(Actor *actor, s32 *dialog_arg)
     s32 is_replay;
     s32 record_result;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     score = state[1];
-    has_jiggy = func_800D0A9C(0x19, 1);
+    has_jiggy = collectable_isSpawned(0x19, 1);
     is_replay = func_800D395C();
     record_result = func_800D2054(0, 0x80, score);
     is_record = record_result == 1 && (has_jiggy || is_replay);
@@ -413,21 +413,21 @@ s32 forced_color;
     s32 unk_0;
     s32 multi;
 
-    state = func_80100094(actor, 0);
-    unk_0 = func_800DA298(0);
+    state = actor_getAdditionalMem(actor, 0);
+    unk_0 = flag_getValue(0);
     if (unk_0) {
         if (actor->unk3C) {
-            func_800EE7F8(pos, func_80106790(actor->unk3C)->position);
+            ml_vec3f_copy(pos, func_80106790(actor->unk3C)->position);
         } else {
-            func_800EFA4C(pos, 1400.0f, 350.0f, -1400.0f);
+            ml_vec3f_assign_value(pos, 1400.0f, 350.0f, -1400.0f);
         }
     } else {
-        pos[0] = func_800DC178(-1800.0f, 1800.0f);
-        pos[1] = func_800DC178(100.0f, 200.0f);
-        pos[2] = func_800DC178(-1800.0f, 1800.0f);
+        pos[0] = rand_fBounded(-1800.0f, 1800.0f);
+        pos[1] = rand_fBounded(100.0f, 200.0f);
+        pos[2] = rand_fBounded(-1800.0f, 1800.0f);
     }
-    balloon = func_80108528(0x350, pos, (s32) func_800DC178(0.0f, 360.0f), &actor);
-    roll = func_800DC0C0();
+    balloon = func_80108528(0x350, pos, (s32) rand_fBounded(0.0f, 360.0f), &actor);
+    roll = rand_f();
     if (roll < 0.1666f) {
         color = 0;
     } else {
@@ -475,7 +475,7 @@ s32 forced_color;
 void func_80800EDC_chballoonburst(Actor *actor)
 {
     Actor *state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     *(u16 *) ((char *) actor + 0x6E) = (*(u16 *) ((char *) actor + 0x6E) & 0xFE00) | 5;
     *(s32 *) ((char *) state + 0x0C) = 1;
     _subaddiemulti_entrypoint_3(0xA);
@@ -486,11 +486,11 @@ void func_80800EDC_chballoonburst(Actor *actor)
 void func_80800F4C_chballoonburst(Actor *actor)
 {
     u8 *state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     _sumultiscore_entrypoint_6(state + 0x30);
     switch (actor->unk70_10) {
         case 1:
-            if (!func_800C954C() && !func_800DA298(0x6AD)) {
+            if (!func_800C954C() && !flag_getValue(0x6AD)) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xCEC, 7, 0, 0x22);
                 func_80101FDC(actor, 2);
             }
@@ -498,7 +498,7 @@ void func_80800F4C_chballoonburst(Actor *actor)
         case 3:
             if (_subaddiefind_entrypoint_9(0x350) < 8) {
                 if (func_800D9154(&actor->unk58,
-                                  func_800DC178(0.5f, 1.0f) / (f32) _gcstatusDll_entrypoint_11())) {
+                                  rand_fBounded(0.5f, 1.0f) / (f32) _gcstatusDll_entrypoint_11())) {
                     func_80108B04(actor, -1);
                 }
             }
@@ -520,7 +520,7 @@ s32 func_808010D8_chballoonburst(s32 actor, s32 player)
 {
     s32 state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     _sumultiscore_entrypoint_12(state + 0x30, player, 1);
 }
 
@@ -580,7 +580,7 @@ s32 choice;
 
 if (id == 0x10cf) {
     s32 state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     return *(s32 *) ((char *) state + 8) + 1;
 }
 
@@ -624,7 +624,7 @@ void func_80801338_chballoonburst(actor) Actor *actor;
     s32 tmp;
     s32 dialog_id;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     best = -1;
     for (i = 0; i < _gcstatusDll_entrypoint_11(); i++) {
         scores[i] = _sumultiscore_entrypoint_8(state + 0x30, i, 6);
@@ -669,8 +669,8 @@ func_80101FDC(actor, 4);
 void func_8080154C_chballoonburst(Actor *actor)
 {
     f32 dir;
-    dir = func_800DC298(0.5f) ? 1.0f : -1.0f;
-    actor->unk50 = func_800DC178(100.0f, 200.0f) * dir;
+    dir = rand_percentChance(0.5f) ? 1.0f : -1.0f;
+    actor->unk50 = rand_fBounded(100.0f, 200.0f) * dir;
     _subaddiefade_entrypoint_2(actor);
     func_8010A800(actor, 2);
     func_80801AFC_chballoonburst(actor);
@@ -685,15 +685,15 @@ void func_808015D4_chballoonburst(Actor *actor)
     s32 can_burst;
     f32 scale;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     reached_top = 0;
-    unk_0 = func_800DA298(0);
+    unk_0 = flag_getValue(0);
     unk_1 = 0;
     can_burst = 1;
     if (func_800CEAD0(actor->unk6C_0)) {
-        func_8010A570(actor);
+        actor_disableCollision(actor);
     }
-    actor->rotation[1] = func_800136E4(actor->rotation[1] + actor->unk50 * dt);
+    actor->rotation[1] = ml_normalizeAngle_f(actor->rotation[1] + actor->unk50 * dt);
     if (actor->position[1] < 2800.0f) {
         actor->position[1] += dt * actor->unk54;
     } else {
@@ -704,21 +704,21 @@ void func_808015D4_chballoonburst(Actor *actor)
     }
     switch (actor->unk70_10) {
         case 4:
-            unk_1 = func_800DA298(3);
+            unk_1 = flag_getValue(3);
             break;
         case 3:
-            unk_1 = func_800DA298(2);
+            unk_1 = flag_getValue(2);
             break;
         case 2:
-            unk_1 = func_800DA298(1);
+            unk_1 = flag_getValue(1);
             break;
         case 5:
-            scale = func_800F10B4(actor->unk58, 0.0f, 1.4f, 0.2f, 1.0f);
+            scale = ml_map_f(actor->unk58, 0.0f, 1.4f, 0.2f, 1.0f);
             can_burst = 0;
             func_80102FDC(actor, scale);
-            if (func_800D90A4(&actor->unk58)) {
-                func_8010A570(actor);
-                func_800FFAB0(actor);
+            if (timer_reachedZero_dupe(&actor->unk58)) {
+                actor_disableCollision(actor);
+                actor_mark_delete(actor);
                 return;
             }
     }
@@ -739,7 +739,7 @@ int func_808017A4_chballoonburst(Actor *actor, s32 event, u8 *arg)
                 egg = (*(u8 **) &arg);
                 player = _subaddiemulti_entrypoint_5(egg);
                 points = actor->actorData[4] + 1;
-                state = func_80100094(func_80106790(actor->unk3C), 0);
+                state = actor_getAdditionalMem(func_80106790(actor->unk3C), 0);
 
 if (*(s32 *) (state + 0xC)) {
     _sumultiscore_entrypoint_7(state + 0x30, player, 6, points);
@@ -749,8 +749,8 @@ if (*(s32 *) (state + 0xC)) {
 
 _chscorepoints_entrypoint_2(points, player, actor->position, 1);
 func_80801948_chballoonburst(actor);
-func_8010A570(actor);
-func_800FFAB0(actor);
+actor_disableCollision(actor);
+actor_mark_delete(actor);
 
 if (*(u16 *) (egg + 0x18) & 1) {
     func_8010114C(egg, 0x98, 0);

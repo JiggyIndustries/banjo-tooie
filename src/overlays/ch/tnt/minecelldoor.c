@@ -3,8 +3,8 @@
 #include "common.h"
 
 extern int D_80800140_chtntminecelldoor[];
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 void func_808000F4_chtntminecelldoor();
 
 void *chtntminecelldoor_entrypoint_0()
@@ -23,8 +23,8 @@ s32 func_80800034_chtntminecelldoor(Actor *actor, s32 message, s32 unk_2)
     f32 pos[3];
     switch (message) {
         case 5:
-            func_800EE7F8(pos, actor->position);
-            func_800EF1B8(pos, actor->rotation[1], 100.0f);
+            ml_vec3f_copy(pos, actor->position);
+            ml_translateAngleDist(pos, actor->rotation[1], 100.0f);
             pos[1] += 25.0f;
             _chexploder_entrypoint_3(actor, pos, 40);
             break;
@@ -49,7 +49,7 @@ void func_808000F4_chtntminecelldoor(actor) s32 actor;
     exploder_copy = exploder; // Matching: extra copy needed for the match.
     _chexploder_entrypoint_13(exploder, 1);
     _chexploder_entrypoint_12(exploder_copy, 0x3C);
-    func_800DA544(0x85);
+    flag_setValueTrue(0x85);
 }
 
 // TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file, and IDO schedules them differently otherwise.

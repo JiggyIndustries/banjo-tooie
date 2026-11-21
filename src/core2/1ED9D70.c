@@ -38,7 +38,7 @@ typedef struct {
 } LocalPools;
 extern FreeList *D_80135A64;
 extern void *func_800B2840(void *);
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 extern LocalObject_801007B8 *func_800B2400(void *, s32);
 extern void *_glpackvtx_entrypoint_0();
 extern void _glpackvtx_entrypoint_1(void *);
@@ -199,7 +199,7 @@ s32 func_801007B8(void *model, s32 model_id, s32 anim_id, u8 *rgb)
     }
     entry = func_801006E0(&cache_id);
     if (anim_id)
-        anim_data = func_800D674C(anim_id);
+        anim_data = asset_load(anim_id);
     else
         anim_data = NULL;
     entry->packed_vtx = _glpackvtx_entrypoint_0(func_800B2840(model), anim_data, rgb);
@@ -456,7 +456,7 @@ void func_80100F0C(s16 instance_id, void *anim_data)
             } else {
                 _glpackvtx_entrypoint_1(variant->packed_vtx);
             }
-            model = func_800D674C(model_id);
+            model = asset_load(model_id);
             variant->packed_vtx = _glpackvtx_entrypoint_0(func_800B2840(model), anim_data, NULL);
             variant->model_id = model_id;
             variant->anim_id = (*((LocalPools *) &D_80135A60)).next_anim_id;

@@ -2,17 +2,17 @@
 // magic pool where the player transforms or turns back, with splash and sparkle effects.
 #include "common.h"
 
-extern s32 func_800EA05C(void);
+extern s32 map_getCurrent(void);
 extern void func_8008F8B0();
 extern void func_8008F904();
 extern void func_8008F938();
 extern void func_8008F8D8();
 extern void func_8008F990();
-extern void func_800EE7F8();
-extern s32 func_800F54E4(void);
+extern void ml_vec3f_copy();
+extern s32 character_getActiveIndex(void);
 extern void _capod_entrypoint_3(int);
-extern int func_800DA298(int);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern int flag_getValue(int);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 typedef struct {
     s32 f0;
     s32 f4;
@@ -52,23 +52,23 @@ typedef union {
 } Mass64HumbaEvent;
 extern s32 func_800F0064(f32 *, f32, f32 *);
 extern s32 D_808026A0_chhumba[];
-extern f32 func_800DC0C0(void);
-extern f32 func_800DC178(f32, f32);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern f32 rand_f(void);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
 extern u8 D_80802590_chhumba[];
 extern Vec3f D_808026F0_chhumba;
-extern void func_800EF334(f32 *, f32);
-extern void func_8008FE68(f32 *);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern void activePlayer_getCoords(f32 *);
 extern void func_800907C0(f32 *);
 extern void func_8008FF40(f32 *);
 extern void func_800906DC(f32 *);
 extern f32 func_800F1DCC(f32, f32);
 extern f32 D_808026FC_chhumba[][3];
-extern void func_800EFA20(f32 *, f32 *, f32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern void func_800F7F50(s32, f32 *, f32 *, f32, s32, s32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 func_800902E4(f32 *, f32, s32, Actor **);
 void func_80800E44_chhumba();
 void func_80801DB0_chhumba();
@@ -126,7 +126,7 @@ void func_8080015C_chhumba(Actor *actor, s32 unk_0, s32 unk_1, Unk80132ED0 *unk_
 
 void func_808001E4_chhumba(void *actor)
 {
-    if (func_800DA298(0x9C7) != 0) {
+    if (flag_getValue(0x9C7) != 0) {
         if (((u32) *(u16 *) ((char *) actor + 0x76) >> 7) != 0) {
             _capod_entrypoint_3(0);
             *(u16 *) ((char *) actor + 0x76) = *(u16 *) ((char *) actor + 0x76) & 0x7F;
@@ -136,24 +136,24 @@ void func_808001E4_chhumba(void *actor)
 
 void func_80800238_chhumba(u8 *actor, f32 *pos)
 {
-    func_800EFA4C(pos, 0.0f, *(f32 *) (actor + 0x38) * 5.0f * -50.0f, 0.0f);
+    ml_vec3f_assign_value(pos, 0.0f, *(f32 *) (actor + 0x38) * 5.0f * -50.0f, 0.0f);
 }
 
 int func_80800294_chhumba(s32 actor, s32 unk_0)
 {
-    if ((unk_0 != 0) && func_800DA298(0x9C8)) {
+    if ((unk_0 != 0) && flag_getValue(0x9C8)) {
         func_800904C8(0x8D);
     }
-    if (func_800EA05C() != 0x122) {
+    if (map_getCurrent() != 0x122) {
         if (unk_0 != 0) {
             func_80090734(1, actor + 4);
             return;
         }
-        if (func_800DA298(0x9C8) != 0) {
+        if (flag_getValue(0x9C8) != 0) {
             func_80090708(0);
         }
     } else {
-        if (func_800DA298(0x9C8) != 0) {
+        if (flag_getValue(0x9C8) != 0) {
             func_80090658(unk_0);
         }
     }
@@ -169,7 +169,7 @@ void func_80800338_chhumba(FarmerState *actor, s32 dialog_id, s32 flags)
 // Returns the transformation id for this wigwam.
 int func_80800384_chhumba(Actor *actor)
 {
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0x122:
             return 0x13;
 
@@ -181,7 +181,7 @@ int func_80800384_chhumba(Actor *actor)
 // Returns the dialog id for this wigwam.
 s32 func_808003CC_chhumba(u8 *actor)
 {
-    if (func_800EA05C() == 0x122) {
+    if (map_getCurrent() == 0x122) {
         return 0x11AA;
     }
     return D_8080266E_chhumba[*(s32 *) (actor + 0x6C) & 0x1FF];
@@ -191,7 +191,7 @@ s32 func_808003CC_chhumba(u8 *actor)
 int func_80800414_chhumba(Actor *actor)
 {
     s32 map_id;
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     if (map_id == 0x122) {
         return 0x346;
     }
@@ -223,7 +223,7 @@ s32 func_80800450_chhumba(Actor *actor, s32 event_id, Mass64HumbaEvent event_dat
         case 0x3D:
             func_80800238_chhumba(actor, pool_center);
             spawned = func_801084B0(0x29F, &actor);
-            func_800EE7F8((f32 *) spawned->actorData, pool_center);
+            ml_vec3f_copy((f32 *) spawned->actorData, pool_center);
             func_8010D254(spawned->position);
             spawned->unk74_30 = 1;
             actor->unk3C = spawned->unk0;
@@ -286,7 +286,7 @@ s32 actor;
 {
     s32 map_id;
 
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
 
 switch (map_id) {
     case 0xB6:
@@ -323,13 +323,13 @@ s32 func_808007EC_chhumba(s32 actor)
 // Sets the wigwam's paid flag and takes the glowbo(s) as payment.
 void func_808007F8_chhumba(Actor *actor)
 {
-    func_800DA544(actor->unk6C_0 + 0xD5);
+    flag_setValueTrue(actor->unk6C_0 + 0xD5);
 
 if (actor->unk74_29) {
-    func_800D175C(0x54, -func_808007EC_chhumba(actor));
+    inventory_addValue(0x54, -func_808007EC_chhumba(actor));
 } else {
 
-func_800D175C(0x48, -func_808007EC_chhumba(actor));
+inventory_addValue(0x48, -func_808007EC_chhumba(actor));
 }
 actor->unk64_20 = 1;
 }
@@ -337,7 +337,7 @@ actor->unk64_20 = 1;
 // Returns whether this wigwam is already paid.
 int func_80800878_chhumba(Actor *actor)
 {
-    return func_800DA298(((*(s32 *) ((char *) actor + 0x6C)) & 0x1FF) + 0xD5);
+    return flag_getValue(((*(s32 *) ((char *) actor + 0x6C)) & 0x1FF) + 0xD5);
 }
 
 s32 func_808008A0_chhumba(Actor *actor)
@@ -378,7 +378,7 @@ s32 func_80800934_chhumba(Actor *actor, s32 unk_0)
     if (func_80090080()) {
         if (func_80016B30(0, 1))
             return 1;
-        func_800F5FE0(func_800F54E4());
+        func_800F5FE0(character_getActiveIndex());
     }
     return 0;
 }
@@ -396,10 +396,10 @@ Actor *actor;
                        (s32) (actor->scale * -1237.5f))) {
         return 0;
     }
-    if (!func_800F71D4(func_800F54E4())) {
+    if (!func_800F71D4(character_getActiveIndex())) {
         return 0;
     }
-    if (func_800EA05C() == 0x120 && -100.0f < player_pos[1]) {
+    if (map_getCurrent() == 0x120 && -100.0f < player_pos[1]) {
         return 0;
     }
     return 1;
@@ -470,11 +470,11 @@ void func_80800D74_chhumba(Actor *actor)
     s32 unk_1;
     f32 pos[3];
 
-    if (func_800DC0C0() < 0.1f) {
-        unk_0 = func_800DC128(1, 3);
+    if (rand_f() < 0.1f) {
+        unk_0 = rand_iBounded(1, 3);
         unk_1 = func_800B53A4(unk_0);
-        func_800EEB9C(pos, func_800DC178(0.0f, 360.0f),
-                      func_800DC178(0.0f, 1000.0f) * actor->scale);
+        ml_vec3f_getVecFromYaw(pos, rand_fBounded(0.0f, 360.0f),
+                      rand_fBounded(0.0f, 1000.0f) * actor->scale);
         pos[1] = -50.0f;
         func_800BABB8(unk_1, pos, NULL, 1.0f, D_808026A0_chhumba);
         func_800BA22C(unk_1, unk_0);
@@ -532,7 +532,7 @@ case 5:
     func_80090768(pool_center);
     actor->unk3C = (Unk80132ED0 *) func_8008FDEC();
     target = (Actor *) func_80106790(actor->unk3C);
-    func_800EE7F8((f32 *) target->actorData, pool_center);
+    ml_vec3f_copy((f32 *) target->actorData, pool_center);
     target->unk74_30 = 1;
     func_808000D4_chhumba(actor, 0xE, 9, actor->unk3C);
     return;
@@ -547,9 +547,9 @@ case 9:
     actor->unk58 = 4.0f;
     func_800FC6B0(0xC);
 
-if (actor->unk74_29 && !func_8009EA2C()) {
-    func_8009EAAC(1);
-    func_800907EC(func_8008FD48());
+if (actor->unk74_29 && !bs_getDragonKazooieState()) {
+    bs_setDragonKazooieState(1);
+    func_800907EC(activePlayer_getTransformation());
     return;
 }
 
@@ -582,9 +582,9 @@ case 14:
     actor->unk58 = 4.0f;
     func_800FC6B0(0xC);
 
-if (actor->unk74_29 && func_8009EA2C()) {
-    func_8009EAAC(0);
-    func_800907EC(func_8008FD48());
+if (actor->unk74_29 && bs_getDragonKazooieState()) {
+    bs_setDragonKazooieState(0);
+    func_800907EC(activePlayer_getTransformation());
     return;
 }
 
@@ -616,8 +616,8 @@ void func_80801260_chhumba(Actor *actor)
     s32 i;
     f32 vec[3];
 
-    func_800EF334(target.f, actor->scale);
-    func_8008FE68(vec);
+    ml_vec3f_apply_scale(target.f, actor->scale);
+    activePlayer_getCoords(vec);
     for (i = 0; i < 3; i++) {
         vec[i] += (target.f[i] - vec[i]) * 0.05f;
     }
@@ -636,11 +636,11 @@ void func_8080138C_chhumba(Actor *actor)
     if (func_80800A50_chhumba(actor) == 0 || func_80090270() != 0) {
         return;
     }
-    form = func_8008FD48();
-    if ((form == 1) && ((func_8009EA2C() == 0) || !actor->unk74_29)) {
+    form = activePlayer_getTransformation();
+    if ((form == 1) && ((bs_getDragonKazooieState() == 0) || !actor->unk74_29)) {
         func_80800E44_chhumba(actor, 8);
     } else if ((func_80800384_chhumba(actor) == form) ||
-               ((func_8009EA2C() != 0) && actor->unk74_29)) {
+               ((bs_getDragonKazooieState() != 0) && actor->unk74_29)) {
         func_80800E44_chhumba(actor, 0xD);
     }
 }
@@ -663,14 +663,14 @@ void func_8080144C_chhumba(f32 scale)
     max_dist_sq = (radius + 25.0f) * (radius + 25.0f);
     point = D_808026FC_chhumba;
     do {
-        func_800EFA20(bottom, *point, scale);
-        func_800EE7F8(top, bottom);
+        ml_getScaledVec3f(bottom, *point, scale);
+        ml_vec3f_copy(top, bottom);
         top[1] = height;
-        func_800EFB24(delta, bottom, player_pos);
+        ml_getdiff_vec3f(delta, bottom, player_pos);
 
 if (delta[0] * delta[0] + delta[2] * delta[2] < max_dist_sq && bottom[1] < player_pos[1] &&
     player_pos[1] <= top[1]) {
-    func_800F7F50(func_800F54E4(), bottom, top, radius, 2, 1);
+    func_800F7F50(character_getActiveIndex(), bottom, top, radius, 2, 1);
 }
 
 point++;
@@ -689,14 +689,14 @@ void func_808015DC_chhumba(actor) Actor *actor;
     s32 price;
     s32 glowbos;
 
-    _suexpression_entrypoint_10(func_80100094(actor, 1), *(s32 *) ((char *) actor + 0), 0);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), *(s32 *) ((char *) actor + 0), 0);
 
     func_8080144C_chhumba(*(f32 *) ((char *) actor + 0x38) * 5.0f);
 
     if (func_800C0638()) {
         *(f32 *) ((char *) actor + 0x24) = 1.5f;
     } else if (*(f32 *) ((char *) actor + 0x24) > 0.0f) {
-        *(f32 *) ((char *) actor + 0x24) -= func_800D8FF8();
+        *(f32 *) ((char *) actor + 0x24) -= time_getDelta();
     }
 
     if (func_80800878_chhumba(actor)) {
@@ -706,10 +706,10 @@ void func_808015DC_chhumba(actor) Actor *actor;
 else if (*(f32 *) ((char *) actor + 0x24) <= 0.0f)
 {
     if (actor->unk74_29) {
-        func_800D1824(0x54);
+        inventory_showValue(0x54);
     } else {
 
-func_800D1824(0x48);
+inventory_showValue(0x48);
 }
 }
 
@@ -717,17 +717,17 @@ func_8008FB10((char *) actor + 4, *(f32 *) ((char *) actor + 0x38) * 1350.0f,
               *(f32 *) ((char *) actor + 0x38) * 72.0f,
               *(f32 *) ((char *) actor + 0x38) * 350.0f);
 
-if (func_80090178(0x10000)) {
+if (activePlayer_includedInTransformMask(0x10000)) {
     return;
 }
 
 switch (actor->unk70_10) {
     case 1:
-        if (func_800EA05C() == 0x120) {
+        if (map_getCurrent() == 0x120) {
             func_8010D254(player_pos);
 
 if (player_pos[1] > -30.0f) {
-    if (func_80090178(0x6C8E3)) {
+    if (activePlayer_includedInTransformMask(0x6C8E3)) {
         if (_subaddiedialog_entrypoint_6(
                 (char *) actor + 4, (s32) *(f32 *) ((char *) actor + 0x48), 0x15E, 0x32, 6)) {
             func_80800E44_chhumba(actor, 3);
@@ -742,7 +742,7 @@ if (func_80800934_chhumba(actor, 0x6C8E3)) {
 }
 else
 {
-    if (func_80090178(0x6C8E3)) {
+    if (activePlayer_includedInTransformMask(0x6C8E3)) {
         if (_subaddiedialog_entrypoint_6(
                 (char *) actor + 4, (s32) *(f32 *) ((char *) actor + 0x48), 0x15E, 0x32, 0)) {
             func_80800E44_chhumba(actor, 3);
@@ -759,7 +759,7 @@ break;
 case 3:
     if (!actor->unk74_30) {
         if (actor->unk74_29) {
-            glowbos = func_800D1A04(0x54);
+            glowbos = inventory_getValue(0x54);
             price = func_808007EC_chhumba(actor);
             if (glowbos >= price) {
                 func_80800338_chhumba(actor, 0x11BE, 0x4E);
@@ -768,7 +768,7 @@ case 3:
             }
         } else {
 
-glowbos = func_800D1A04(0x48);
+glowbos = inventory_getValue(0x48);
 price = func_808007EC_chhumba(actor);
 
 if (glowbos >= price) {
@@ -789,7 +789,7 @@ case 18:
     break;
 
 case 4:
-    if (func_800EA05C() == 0x120) {
+    if (map_getCurrent() == 0x120) {
         func_80108B04(actor, 0);
     } else {
         if (actor->unk74_29) {
@@ -817,7 +817,7 @@ case 6:
     break;
 
 case 7:
-    if ((func_80090178(0x6C8E3) &&
+    if ((activePlayer_includedInTransformMask(0x6C8E3) &&
          _subaddiedialog_entrypoint_6((char *) actor + 4,
                                       (s32) *(f32 *) ((char *) actor + 0x48), 0x15E, 0x32, 6)) ||
         func_80800934_chhumba(actor, 0x6C8E3)) {
@@ -833,7 +833,7 @@ case 8:
 
 case 9:
     if (*(f32 *) ((char *) actor + 0x58) > 0.0f) {
-        *(f32 *) ((char *) actor + 0x58) -= func_800D8FF8();
+        *(f32 *) ((char *) actor + 0x58) -= time_getDelta();
 
         if (actor->unk64_20 && *(f32 *) ((char *) actor + 0x58) < 1.5f) {
             _chbaddiesetup_entrypoint_0(_chglowbo_entrypoint_4);
@@ -850,7 +850,7 @@ case 9:
     break;
 
 case 12:
-    if ((func_80090178(0x6C8E3) &&
+    if ((activePlayer_includedInTransformMask(0x6C8E3) &&
          _subaddiedialog_entrypoint_6((char *) actor + 4,
                                       (s32) *(f32 *) ((char *) actor + 0x48), 0x15E, 0x32, 0)) ||
         func_80800934_chhumba(actor, 0x6C8E3)) {
@@ -866,7 +866,7 @@ case 13:
 
 case 14:
     if (*(f32 *) ((char *) actor + 0x58) > 0.0f) {
-        *(f32 *) ((char *) actor + 0x58) -= func_800D8FF8();
+        *(f32 *) ((char *) actor + 0x58) -= time_getDelta();
     } else if (func_800903D0((char *) actor + 0x28)) {
         func_800904F4(0x89, *(s32 *) ((char *) actor + 0));
 
@@ -894,7 +894,7 @@ case 19:
     if (_subaddiedialog_entrypoint_6((char *) actor + 4,
                                      (s32) *(f32 *) ((char *) actor + 0x48), 0x15E, 0x32, 0) ||
         func_80800934_chhumba(actor, 0x600)) {
-        func_80800338_chhumba(actor, func_80090178(0x200) ? 0x121C : 0x121D, 0xF);
+        func_80800338_chhumba(actor, activePlayer_includedInTransformMask(0x200) ? 0x121C : 0x121D, 0xF);
     } else if (!actor->unk64_19) {
         if (func_80800A50_chhumba(actor)) {
             actor->unk64_19 = 1;
@@ -967,7 +967,7 @@ case 19:
 
             case 0x11B2:
                 func_808001E4_chhumba(actor);
-                func_800EE7F8((s32 *) (((char *) actor) + 0x18),
+                ml_vec3f_copy((s32 *) (((char *) actor) + 0x18),
                               (s32 *) (((char *) actor) + 0x4));
                 func_80800E44_chhumba(actor, 1);
                 return;
@@ -1009,16 +1009,16 @@ case 19:
         s32 unk_0;
         s32 map_id;
         unk_0 = _gccubesearch_entrypoint_1(0x226, actor->position);
-        map_id = func_800EA05C();
+        map_id = map_getCurrent();
         actor->unk74_7 = 0;
         if (!unk_0) {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return;
         }
         _gspropctrl_entrypoint_11(unk_0, (u8 *) actor + 0x28);
         actor->unk6C_0 = func_8080071C_chhumba(actor);
         _suexpression_entrypoint_7(actor, 1, 0x40);
-        _suexpression_entrypoint_12((void *) func_80100094(actor, 1), 0.0f, 0.0f);
+        _suexpression_entrypoint_12((void *) actor_getAdditionalMem(actor, 1), 0.0f, 0.0f);
         switch (map_id) {
             case 0x135:
                 func_800BF744(1, 1);
@@ -1036,7 +1036,7 @@ case 19:
             func_80800E44_chhumba(actor, 0x14);
             return;
         }
-        switch (func_8008FD70()) {
+        switch (activePlayer_getTransformationBit()) {
             case 0x1000:
                 func_80800E44_chhumba(actor, 0x11);
                 return;
@@ -1055,7 +1055,7 @@ case 19:
                     return;
                 }
                 if (func_80800878_chhumba(actor)) {
-                    if (func_8008FD48() == 1 && (!func_8009EA2C() || !actor->unk74_29)) {
+                    if (activePlayer_getTransformation() == 1 && (!bs_getDragonKazooieState() || !actor->unk74_29)) {
                         func_80800E44_chhumba(actor, 7);
                         return;
                     }
@@ -1068,7 +1068,7 @@ case 19:
 
     void func_808021F4_chhumba(Actor *actor)
     {
-        if (func_80100094(actor, 1) != 0) {
+        if (actor_getAdditionalMem(actor, 1) != 0) {
             _suexpression_entrypoint_8(actor, 1);
         }
     }
@@ -1080,7 +1080,7 @@ case 19:
     // Scale is 2.0 on map 0x122 (big TDL wigwam), 1.0 elsewhere.
     void func_80802234_chhumba(void *actor)
     {
-        s32 map_id = func_800EA05C();
+        s32 map_id = map_getCurrent();
         if (map_id == 0x122) {
             *(float *) ((char *) actor + 0x38) = 2.0f;
         } else {

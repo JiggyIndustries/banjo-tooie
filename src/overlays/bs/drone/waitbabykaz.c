@@ -37,7 +37,7 @@ void bsdronewaitbabykaz_entrypoint_2(PlayerState *player)
         case 0x5B:
         case 0x5C:
             func_80099B94(player);
-            clockwork_slot = _plsu_entrypoint_1(0x11);
+            clockwork_slot = _character_findCharOfTransform(0x11);
             if (clockwork_slot != -1)
                 func_800F7B9C(clockwork_slot, 0x87);
             func_8009E830(player, 2);
@@ -58,7 +58,7 @@ void bsdronewaitbabykaz_entrypoint_2(PlayerState *player)
 s32 bsdronewaitbabykaz_entrypoint_3(void *player)
 {
     s32 next_state = 0;
-    if (_plsu_entrypoint_1(0x11) == -1) {
+    if (_character_findCharOfTransform(0x11) == -1) {
         next_state = _badata_entrypoint_34(player);
     }
     bs_setState(player, next_state);

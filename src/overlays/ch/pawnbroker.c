@@ -5,9 +5,9 @@
 extern void *D_80800FD0_chpawnbroker;
 extern int D_80801018_chpawnbroker[];
 extern int D_80801060_chpawnbroker[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void *_gccubesearch_entrypoint_0(s32, Actor *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void func_8010A3E8(Actor *, f32);
 typedef union {
     s32 word;
@@ -78,8 +78,8 @@ void func_80800024_chpawnbroker(actor) Actor *actor;
     f32 *position;
     f32 *unk_1;
 
-    unk_0 = func_80100094(actor, 1);
-    func_800D1824(0x4E);
+    unk_0 = actor_getAdditionalMem(actor, 1);
+    inventory_showValue(0x4E);
     _sudeflect_entrypoint_1(D_808010B8_chpawnbroker, 60.0f, 0.0f, 60.0f, 2);
     position = actor->position;
     _sudeflect_entrypoint_1(position, 250.0f, 0.0f, 100.0f, 10);
@@ -120,14 +120,14 @@ void func_80800024_chpawnbroker(actor) Actor *actor;
             func_80800664_chpawnbroker(actor);
             if (func_80101DDC(actor)) {
                 func_80102424(actor, 5);
-                func_80101180(0x353, 5, 0);
-                func_800DA544(0xB4);
+                event_sendToActorsOfType(0x353, 5, 0);
+                flag_setValueTrue(0xB4);
             }
             break;
         case 3:
             func_80800694_chpawnbroker(actor);
             func_80103DFC(actor, &unk_1);
-            if (_subaddieitem_entrypoint_3(actor, &unk_1, func_80100094(actor, 0))) {
+            if (_subaddieitem_entrypoint_3(actor, &unk_1, actor_getAdditionalMem(actor, 0))) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xFE8, 14, position, 0x53);
                 func_80102424(actor, 1);
             }
@@ -136,8 +136,8 @@ void func_80800024_chpawnbroker(actor) Actor *actor;
             func_80800664_chpawnbroker(actor);
             if (func_80101DDC(actor)) {
                 func_80102424(actor, 8);
-                func_80101180(0x353, 5, 0);
-                func_800DA544(0xB5);
+                event_sendToActorsOfType(0x353, 5, 0);
+                flag_setValueTrue(0xB5);
             }
             break;
         default:
@@ -151,29 +151,29 @@ void func_80800320_chpawnbroker(Actor *actor)
     f32 unk_1[4];
     s32 unk_2;
 
-    func_800EE88C((f32 *) actor->actorData, _gccubesearch_entrypoint_0(0x154, actor));
-    if (func_800D0B68(0x27, 1) && func_800D0B68(10, 4)) {
+    ml_vec3s_to_vec3f((f32 *) actor->actorData, _gccubesearch_entrypoint_0(0x154, actor));
+    if (collectable_isCollected(0x27, 1) && collectable_isCollected(10, 4)) {
         state = 8;
-    } else if (func_800D0B68(0x27, 1)) {
+    } else if (collectable_isCollected(0x27, 1)) {
         unk_2 = 1;
         if (_plsu_entrypoint_0(unk_1, (f32 *) actor->actorData) != -1 &&
-            func_800EEAD4(unk_1, (f32 *) actor->actorData) < 250.0f) {
+            ml_vec3f_distance(unk_1, (f32 *) actor->actorData) < 250.0f) {
             unk_2 = 0;
         }
-        if (func_800DA298(0xB5)) {
-            if (!func_800D0A9C(10, 4)) {
-                func_800D1000(10, 4, (f32 *) actor->actorData, 3, 0);
+        if (flag_getValue(0xB5)) {
+            if (!collectable_isSpawned(10, 4)) {
+                collectable_spawnItem(10, 4, (f32 *) actor->actorData, 3, 0);
             }
             state = 8;
         } else if (unk_2) {
-            if (!func_800D0A9C(10, 4)) {
-                func_800D1000(10, 4, (f32 *) actor->actorData, 3, 0);
+            if (!collectable_isSpawned(10, 4)) {
+                collectable_spawnItem(10, 4, (f32 *) actor->actorData, 3, 0);
             }
             state = 6;
         } else {
             state = 5;
         }
-    } else if (func_800DA298(0xB4)) {
+    } else if (flag_getValue(0xB4)) {
         state = 5;
     } else {
         state = 2;
@@ -181,8 +181,8 @@ void func_80800320_chpawnbroker(Actor *actor)
     if (state != 5 && state != 8) {
         func_80108B04(actor, 0x353);
     }
-    _subaddieitem_entrypoint_0(func_80100094(actor, 0), 0x4E4, -1, 3);
-    _subaddieitem_entrypoint_1(func_80100094(actor, 0), func_800DA298(0xB4) ? 5 : 20);
+    _subaddieitem_entrypoint_0(actor_getAdditionalMem(actor, 0), 0x4E4, -1, 3);
+    _subaddieitem_entrypoint_1(actor_getAdditionalMem(actor, 0), flag_getValue(0xB4) ? 5 : 20);
     func_80101FDC(actor, state);
     func_8010A3E8(actor, 0.8f);
 }
@@ -292,7 +292,7 @@ switch (dialog_id) {
         _subaddiedialog_entrypoint_11(actor->unk0, 0xFEA, 0x4E, actor->position, 0x53);
         break;
     case 0xFEA:
-        if (func_800DA298(0xB4)) {
+        if (flag_getValue(0xB4)) {
             cheato_dialog = func_80800C00_chpawnbroker(5, choice);
             _subaddiedialog_entrypoint_11(actor->unk0, cheato_dialog, 0xE, actor->position, 0x53);
             if (cheato_dialog == 0x1040) {
@@ -307,7 +307,7 @@ switch (dialog_id) {
         }
         break;
     case 0x1040:
-        _subaddieitem_entrypoint_2(func_80100094(actor, 0));
+        _subaddieitem_entrypoint_2(actor_getAdditionalMem(actor, 0));
         func_80102424(actor, 3);
         break;
     case 0xFE8:
@@ -316,10 +316,10 @@ switch (dialog_id) {
         func_80800B88_chpawnbroker(actor, 3, 0x30);
         break;
     default:
-        if (func_800DA298(0xB5)) {
+        if (flag_getValue(0xB5)) {
             state = 8;
-        } else if (func_800DA298(0xB4)) {
-            if (func_800D0B68(0x27, 1) && func_800D0A9C(10, 4)) {
+        } else if (flag_getValue(0xB4)) {
+            if (collectable_isCollected(0x27, 1) && collectable_isSpawned(10, 4)) {
                 state = 6;
             } else {
                 state = 5;
@@ -410,8 +410,8 @@ s32 price;
 s32 choice;
 {
     if (choice > 0) {
-        if (func_800D1A04(0x4E) >= price) {
-            if (func_800F64A4(func_800F54E4(), 0x201)) {
+        if (inventory_getValue(0x4E) >= price) {
+            if (character_includedInTransformMask(character_getActiveIndex(), 0x201)) {
                 return 0x1040;
             }
             {
@@ -446,19 +446,19 @@ void func_80800CB4_chpawnbroker(actor) u8 *actor;
 
     (*(f32 *) ((s8 *) (actor) + (8))) = (f32) ((*(f32 *) ((s8 *) (actor) + (8))) - 40.0f);
 
-if (func_800D0B68(0x27, 1) == 0) {
+if (collectable_isCollected(0x27, 1) == 0) {
     item_src = func_80106790(func_800D0634(0x27, 1));
     goto block_4;
 }
 
-if (func_800D0B68(0xA, 4) == 0) {
+if (collectable_isCollected(0xA, 4) == 0) {
     item_src = _subaddiefind_entrypoint_0(actor + 4, 0x136, -1, 0);
 block_4:
     item = item_src;
 }
 
 (*(s32 *) ((s8 *) (actor) + (0x3C))) = (s32) *item;
-func_8010A570(item);
+actor_disableCollision(item);
 func_80102424(actor, 2);
 
 }
@@ -469,8 +469,8 @@ int func_80800D5C_chpawnbroker(Actor *actor, s32 message, s32 unk_2)
         func_800BBCB8(actor->position, actor->position, actor->scale, 40,
                       D_80801100_chpawnbroker);
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80801134_chpawnbroker);
-        func_8010A590(func_80106790(actor->unk3C));
-        func_800FFAB0(actor);
+        actor_enableCollision(func_80106790(actor->unk3C));
+        actor_mark_delete(actor);
         return 1;
     }
 

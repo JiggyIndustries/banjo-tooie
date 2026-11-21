@@ -56,8 +56,8 @@ typedef struct {
     u16 unk1A_5 : 11;
     u16 pad1A_0 : 5;
 } BadShadInfo;
-extern f32 func_800F0E00(f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_max_f(f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800DF428(f32);
 extern s32 func_80101918(f32);
 extern s32 func_800DE448(void *, void *, f32, s32, s32);
@@ -123,7 +123,7 @@ void func_808000E0_chbadshad(Actor *actor, s32 unused)
         func_800DF410(_subaddiefade_entrypoint_0(owner));
     }
     if (!owner || !((BitTest5 *) ((u8 *) owner + 0x74))->flag) {
-        scale *= func_800F10B4(((f32 *) actor->actorData)[3], 0.0f, 800.0f, 0.53f, 0.18f);
+        scale *= ml_map_f(((f32 *) actor->actorData)[3], 0.0f, 800.0f, 0.53f, 0.18f);
     } else {
         scale *= 0.5f;
     }
@@ -164,7 +164,7 @@ f32 func_8080028C_chbadshad(Actor *owner, Actor *shadow, f32 *target_pos)
         }
     }
     if (((Mass45ShadowActorFlags *) owner)->unk_70) {
-        func_800EE7F8(shadow->position, target_pos);
+        ml_vec3f_copy(shadow->position, target_pos);
         return 0.0f;
     }
     if (*(s16 *) ((u8 *) owner + 0x8E) && !func_80105494(owner) &&
@@ -207,7 +207,7 @@ s32 chbadshad_entrypoint_2(Actor *actor, s32 bone, f32 scale, f32 *out_pos)
     if (_subaddieskeleton_entrypoint_0(actor, bone, out_pos)) {
         chbadshad_entrypoint_1(actor, out_pos, scale);
         if (actor->pad40) {
-            func_800EE7F8(out_pos, func_80106790(actor->pad40)->position);
+            ml_vec3f_copy(out_pos, func_80106790(actor->pad40)->position);
         }
         return 1;
     }
@@ -327,7 +327,7 @@ void func_8080082C_chbadshad(shadow) u8 *shadow;
         *(s32 *) ((s8 *) func_80106790(owner_id, *(s32 *) ((s8 *) shadow + 0x40), shadow) +
                   offset) = 0;
     }
-    func_800FFAB0(shadow);
+    actor_mark_delete(shadow);
 }
 
 // Raycasts the floor below pos; returns 0 if nothing is hit.
@@ -344,8 +344,8 @@ f32 *pos;
     s32 saved;
     u8 *hit;
     saved = func_8010A654(owner, 0);
-    func_800EE7F8(ray_start, pos);
-    func_800EE7F8(ray_end, pos);
+    ml_vec3f_copy(ray_start, pos);
+    ml_vec3f_copy(ray_end, pos);
     ray_start[1] += 80.0f;
     ray_end[1] -= 100.0f;
     hit = (u8 *) func_800C6A7C(ray_start, ray_end, normal, *(s32 *) (shadow + 0x14));
@@ -361,8 +361,8 @@ f32 *pos;
     }
     *(s32 *) (shadow + 0x1C) = *(s32 *) (hit + 8);
     func_8010A654(owner, saved);
-    func_800EE7F8((f32 *) (shadow + 4), ray_end);
-    *out_height = func_800F0E00(0.0f, pos[1] - *(f32 *) (shadow + 8));
+    ml_vec3f_copy((f32 *) (shadow + 4), ray_end);
+    *out_height = ml_max_f(0.0f, pos[1] - *(f32 *) (shadow + 8));
     func_800F1988(normal, &angles[0], &angles[1]);
     angles[2] = 0.0f;
     func_8010279C(shadow, angles);

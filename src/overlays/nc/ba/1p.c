@@ -2,7 +2,7 @@
 // the third-person camera, and exposes look-angle and sub-state accessors to the first-person code.
 #include "common.h"
 
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void func_800F7B9C(s32, s32);
 extern s32 func_80110840(void);
 typedef struct {
@@ -20,7 +20,7 @@ typedef struct {
 extern void func_801163A0(void *, f32);
 extern f32 func_800F130C(f32, f32, f32, f32, f32);
 extern f32 func_800F1DCC(f32, f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 typedef struct {
     f32 position[3];
     f32 rotation[3];
@@ -44,7 +44,7 @@ extern void func_80111590(void *, f32, f32, f32, f32);
 extern void func_80110728();
 extern void func_801107F0();
 extern void func_80110818();
-extern void func_800EE7F8();
+extern void ml_vec3f_copy();
 typedef struct {
     u8 unused[0x24];
     f32 angles[3];
@@ -62,7 +62,7 @@ s32 ncba1p_entrypoint_0()
 // True when the two positions are closer than 40 units.
 int func_80800008_ncba1p(void *cam, f32 *pos_a, f32 *pos_b)
 {
-    return func_800EEAD4(pos_a, pos_b) < 40.0f;
+    return ml_vec3f_distance(pos_a, pos_b) < 40.0f;
 }
 
 // Sends a player message once per transition.
@@ -83,7 +83,7 @@ void func_808000A0_ncba1p(CameraTransition1202 *cam, f32 *out_pos, f32 *out_rot)
     f32 angle;
     f32 scale;
 
-    func_800D9078(&cam->data->timer);
+    timer_reachedZero(&cam->data->timer);
     scale = cam->data->timer * 1;
     func_801163A0(cam, scale);
     for (i = 0; i < 3; i++) {
@@ -94,14 +94,14 @@ void func_808000A0_ncba1p(CameraTransition1202 *cam, f32 *out_pos, f32 *out_rot)
             cam->data->timer, 0.5f, 0.0f, 0.0f,
             func_800F1DCC(cam->data->head_rotation[i], cam->data->start_rotation[i]));
         angle += cam->data->start_rotation[i];
-        cam->data->rotation[i] = func_800136E4(angle);
+        cam->data->rotation[i] = ml_normalizeAngle_f(angle);
     }
     if (0 == cam->data->timer)
         ncba1p_entrypoint_5(cam, 2);
     if (func_80800008_ncba1p(cam, cam->data->position, cam->data->head_position))
         func_8080004C_ncba1p(cam, 0x62);
-    func_800EE7F8(out_pos, cam->data->position);
-    func_800EE7F8(out_rot, cam->data->rotation);
+    ml_vec3f_copy(out_pos, cam->data->position);
+    ml_vec3f_copy(out_rot, cam->data->rotation);
 }
 
 void func_80800230_ncba1p(CameraTransition1202 *cam, f32 *out_pos, f32 *out_rot)
@@ -110,7 +110,7 @@ void func_80800230_ncba1p(CameraTransition1202 *cam, f32 *out_pos, f32 *out_rot)
     f32 angle;
     f32 scale;
 
-    func_800D9078(&cam->data->timer);
+    timer_reachedZero(&cam->data->timer);
     scale = 1 - cam->data->timer * 1;
     func_801163A0(cam, scale);
     for (i = 0; i < 3; i++) {
@@ -121,38 +121,38 @@ void func_80800230_ncba1p(CameraTransition1202 *cam, f32 *out_pos, f32 *out_rot)
             func_800F130C(cam->data->timer, 1, 0.5f, 0.0f,
                           func_800F1DCC(out_rot[i], cam->data->head_rotation[i]));
         angle += cam->data->head_rotation[i];
-        cam->data->rotation[i] = func_800136E4(angle);
+        cam->data->rotation[i] = ml_normalizeAngle_f(angle);
     }
     if (0.0f == cam->data->timer)
         ncba1p_entrypoint_5(cam, 4);
     if (!func_80800008_ncba1p(cam, cam->data->head_position, cam->data->position))
         func_8080004C_ncba1p(cam, 0x63);
-    func_800EE7F8(out_pos, cam->data->position);
-    func_800EE7F8(out_rot, cam->data->rotation);
+    ml_vec3f_copy(out_pos, cam->data->position);
+    ml_vec3f_copy(out_rot, cam->data->rotation);
 }
 
 void func_808003DC_ncba1p(BaCameraTransform **cam, f32 *out_pos, f32 *out_rot)
 {
     func_801163A0(cam, 0.0f);
-    func_800EE7F8((*cam)->position, (*cam)->target_position);
+    ml_vec3f_copy((*cam)->position, (*cam)->target_position);
     if ((*cam)->smooth) {
         func_80111410(cam, (*cam)->target_rotation, (*cam)->rotation, 120.0f);
     } else {
-        func_800EE7F8((*cam)->rotation, (*cam)->target_rotation);
+        ml_vec3f_copy((*cam)->rotation, (*cam)->target_rotation);
     }
-    func_800EE7F8(out_pos, (*cam)->position);
-    func_800EE7F8(out_rot, (*cam)->rotation);
+    ml_vec3f_copy(out_pos, (*cam)->position);
+    ml_vec3f_copy(out_rot, (*cam)->rotation);
 }
 
 void ncba1p_entrypoint_1(FirstPersonCamera *cam)
 {
     if (!_plcamera_entrypoint_1(func_80110840())) {
-        func_800EFD24(cam->data->vectors[0]);
-        func_800EFD24(cam->data->vectors[1]);
-        func_800EFD24(cam->data->vectors[2]);
-        func_800EFD24(cam->data->vectors[3]);
-        func_800EFD24(cam->data->vectors[4]);
-        func_800EFD24(cam->data->vectors[5]);
+        ml_vec3f_clear(cam->data->vectors[0]);
+        ml_vec3f_clear(cam->data->vectors[1]);
+        ml_vec3f_clear(cam->data->vectors[2]);
+        ml_vec3f_clear(cam->data->vectors[3]);
+        ml_vec3f_clear(cam->data->vectors[4]);
+        ml_vec3f_clear(cam->data->vectors[5]);
         cam->data->sub_state = 0;
         cam->data->smooth = 1;
         cam->data->msg_sent = 0;
@@ -222,8 +222,8 @@ s32 new_state;
             func_80110728(cam, 1);
             data = *cam;
             if (*(u32 *) (data + 0x4C) == 3) {
-                func_800EE7F8(*cam + 0x30, *cam);
-                func_800EE7F8(*cam + 0x3C, *cam + 0xC);
+                ml_vec3f_copy(*cam + 0x30, *cam);
+                ml_vec3f_copy(*cam + 0x3C, *cam + 0xC);
             } else {
                 func_801107F0(cam, *cam);
                 func_80110818(cam, *cam + 0xC);
@@ -256,19 +256,19 @@ void ncba1p_entrypoint_6(Actor *param_0)
     s32 *base_copy;
     // Matching: the double assignment through temporaries is needed for the match.
     base_copy = (s32 *) ((base = (char *) param_0) + 0);
-    func_800EE7F8(*base + 24);
+    ml_vec3f_copy(*base + 24);
 }
 
 void ncba1p_entrypoint_7(BaCameraOrientation **cam, f32 *angles)
 {
-    (*cam)->angles[0] = func_800136E4(angles[0]);
-    (*cam)->angles[1] = func_800136E4(angles[1]);
-    (*cam)->angles[2] = func_800136E4(angles[2]);
+    (*cam)->angles[0] = ml_normalizeAngle_f(angles[0]);
+    (*cam)->angles[1] = ml_normalizeAngle_f(angles[1]);
+    (*cam)->angles[2] = ml_normalizeAngle_f(angles[2]);
 }
 
 void ncba1p_entrypoint_8(s32 *cam, s32 out_angles)
 {
-    func_800EE7F8(out_angles, *(s32 *) (cam + 0) + 0x24);
+    ml_vec3f_copy(out_angles, *(s32 *) (cam + 0) + 0x24);
 }
 
 f32 ncba1p_entrypoint_9(u8 **cam)
@@ -296,6 +296,6 @@ int ncba1p_entrypoint_12(s32 cam, f32 value)
 int ncba1p_entrypoint_13(s32 cam[3], s32 out_pos, s32 out_rot)
 {
     // Matching: `| 0` is needed for the match.
-    func_800EE7F8(out_pos | 0, cam[0]);
-    func_800EE7F8(out_rot, cam[0] + 0xC);
+    ml_vec3f_copy(out_pos | 0, cam[0]);
+    ml_vec3f_copy(out_rot, cam[0] + 0xC);
 }

@@ -16,7 +16,7 @@ typedef struct {
     u8 dirty;
     u8 pad_1[16];
 } GlowDirty1446;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 
 // Creates the state: value 0.5, speed from the effect id, indices of the enabled groups.
 u8 *vpglow_entrypoint_0(u8 *arg0, s32 *def)
@@ -58,7 +58,7 @@ void vpglow_entrypoint_2(GlowState1446 *state, GlowMesh1446 *mesh)
     GlowDirty1446 *groups;
     s16 *idx;
 
-    state->value += state->speed * func_800D8FF8();
+    state->value += state->speed * time_getDelta();
     if (state->value >= 1.0f) {
         state->value = 1.0f;
         state->speed = -state->speed;

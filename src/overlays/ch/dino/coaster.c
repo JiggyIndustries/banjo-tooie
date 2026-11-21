@@ -8,13 +8,13 @@ extern void func_80102FDC(u8 *, f32);
 extern u8 D_80800528_chdinocoaster[];
 extern f32 func_8010CD28(Actor *);
 extern void func_80102BF8(Actor *, f32, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F1FF0(f32, f32, f32, f32, f32);
 extern s32 func_800F20BC(f32, f32, f32);
 extern s32 func_80101E14(Actor *, f32);
 extern u8 D_80800468_chdinocoaster[];
 extern u8 D_80800544_chdinocoaster[];
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void _gcdialogcamera_entrypoint_3(void *, f32);
 extern s32 func_800F1B78(f32 *, f32 *, f32, f32);
 extern f32 func_800F1F38(f32, f32, f32);
@@ -46,7 +46,7 @@ void func_80800064_chdinocoaster(Actor *actor)
             _sucoaster_entrypoint_22(actor);
             break;
         case 20:
-            delta_time = func_800D8FF8();
+            delta_time = time_getDelta();
             actor->rotation[1] =
                 func_800F1FF0(actor->rotation[1], *(f32 *) &actor->actorData[5], 0.12f,
                               delta_time * 8.0f, delta_time * 200.0f);
@@ -64,7 +64,7 @@ void func_80800064_chdinocoaster(Actor *actor)
                 _sucoaster_entrypoint_2(actor);
             else {
                 *(f32 *) &actor->actorData[5] = actor->rotation[1];
-                func_8010A570(actor);
+                actor_disableCollision(actor);
             }
     }
     func_808002CC_chdinocoaster(actor);
@@ -78,7 +78,7 @@ s32 func_808001C8_chdinocoaster(Actor *actor, s32 message, s32 data)
     switch (message) {
         case 0x2E:
             func_80101FDC(actor, 0x14);
-            func_8010A590(actor);
+            actor_enableCollision(actor);
             if (*(s16 *) &data == 0x17B8) {
                 func_8009032C(0x20);
             }
@@ -87,7 +87,7 @@ s32 func_808001C8_chdinocoaster(Actor *actor, s32 message, s32 data)
             func_80101074(D_80800468_chdinocoaster);
             return 10;
         case 0x52:
-            func_800EFA4C(dialog_rot, 0.0f, func_8010CD28(actor), 0.0f);
+            ml_vec3f_assign_value(dialog_rot, 0.0f, func_8010CD28(actor), 0.0f);
             _gcdialogcamera_entrypoint_3(D_80800544_chdinocoaster, actor->scale);
             _gcdialogcamera_entrypoint_5(dialog_rot);
             break;
@@ -119,7 +119,7 @@ void func_808002CC_chdinocoaster(actor) Actor *actor;
         actor->rotation[0] = actor->unk50;
         actor->rotation[2] = *(f32 *) ((u8 *) actor + 0x28);
     } else {
-        delta_time = func_800D8FF8();
+        delta_time = time_getDelta();
         actor->rotation[0] = func_800F1F38(actor->rotation[0], actor->unk50, delta_time * 30.0f);
         actor->rotation[2] =
             func_800F1F38(actor->rotation[2], *(f32 *) ((u8 *) actor + 0x28), delta_time * 30.0f);

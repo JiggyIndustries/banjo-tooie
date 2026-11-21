@@ -8,7 +8,7 @@ typedef union {
     s16 half[2];
 } CongaEvent;
 extern s32 D_808006E8_chconga[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void _suexpression_entrypoint_12(void *, f32, f32);
 extern void _gcdialogcamera_entrypoint_3(void *, f32);
 extern void func_80105A9C(Actor *, f32);
@@ -34,15 +34,15 @@ void func_8080000C_chconga(Actor *actor)
     s32 unk_0;
     s32 unk_1;
 
-    retry_flag = func_800DA298(0x17F);
-    unk_0 = func_800F64A4(func_800F54E4(), 1);
+    retry_flag = flag_getValue(0x17F);
+    unk_0 = character_includedInTransformMask(character_getActiveIndex(), 1);
     unk_1 = func_800D395C();
     if (_glcutDll_entrypoint_20() != 0) {
         func_80102424(actor, 5);
         goto block_10;
     }
-    if (func_800DA298(0x9C) != 0) {
-        func_800FFAB0(actor);
+    if (flag_getValue(0x9C) != 0) {
+        actor_mark_delete(actor);
         return;
     }
     if ((unk_1 != 0) && (retry_flag == 0)) {
@@ -51,12 +51,12 @@ void func_8080000C_chconga(Actor *actor)
         goto block_10;
     }
     if ((retry_flag != 0) && (unk_0 != 0)) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
 block_10:
-    _subaddieitem_entrypoint_0(func_80100094(actor, 0), 0x4E2, -1, 3);
-    _subaddieitem_entrypoint_1(func_80100094(actor, 0), 4);
+    _subaddieitem_entrypoint_0(actor_getAdditionalMem(actor, 0), 0x4E2, -1, 3);
+    _subaddieitem_entrypoint_1(actor_getAdditionalMem(actor, 0), 4);
 }
 
 void func_80800538_chconga();
@@ -65,27 +65,27 @@ void func_80800118_chconga(Actor *actor)
 {
     f32 item_pos[3];
 
-    _suexpression_entrypoint_10(func_80100094(actor, 1), actor->unk0, 0);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
     switch (actor->unk70_10) {
         case 1:
-            func_800D1824(0x4D);
+            inventory_showValue(0x4D);
             func_80800538_chconga(actor);
             func_80800618_chconga(actor);
             break;
         case 2:
-            func_800D1824(0x4D);
+            inventory_showValue(0x4D);
             func_80800618_chconga(actor);
             break;
         case 3:
-            func_800D1824(0x4D);
+            inventory_showValue(0x4D);
             func_80103DFC(actor, item_pos);
-            if (_subaddieitem_entrypoint_3(actor, item_pos, func_80100094(actor, 0))) {
-                func_800DA544(0x4A);
+            if (_subaddieitem_entrypoint_3(actor, item_pos, actor_getAdditionalMem(actor, 0))) {
+                flag_setValueTrue(0x4A);
                 func_80102424(actor, 2);
                 _subaddiedialog_entrypoint_11(actor->unk0, *(s32 *) ((u8 *) actor + 0x28), 0xE,
                                               actor->position, 0x52);
-                if (func_800C6E38(0x1B) && func_800C6E38(0x2D))
-                    func_80101180(0x46E, 7, 0);
+                if (ability_getValue(0x1B) && ability_getValue(0x2D))
+                    event_sendToActorsOfType(0x46E, 7, 0);
             }
             break;
         case 4:
@@ -116,7 +116,7 @@ s32 func_808002A0_chconga(Actor *actor, s32 msg, CongaEvent arg)
             break;
         case 0x95:
             _suexpression_entrypoint_7(actor, 1, 0x52);
-            _suexpression_entrypoint_12(func_80100094(actor, 1), 45.0f, 15.0f);
+            _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 45.0f, 15.0f);
             break;
         default:
             return 0;
@@ -131,12 +131,12 @@ s32 param_2;
     switch (dialog_id) {
         case 0x10B1:
             actor->actorData[4] = func_808004BC_chconga(actor, 0x10F2);
-            _subaddieitem_entrypoint_2(func_80100094(actor, 0));
+            _subaddieitem_entrypoint_2(actor_getAdditionalMem(actor, 0));
             func_80102424(actor, 3);
             break;
         case 0x10B3:
             actor->actorData[4] = func_808004BC_chconga(actor, 0x10F3);
-            _subaddieitem_entrypoint_2(func_80100094(actor, 0));
+            _subaddieitem_entrypoint_2(actor_getAdditionalMem(actor, 0));
             func_80102424(actor, 3);
             break;
         case 0x10F2:
@@ -144,7 +144,7 @@ s32 param_2;
         case 0x1101:
             func_80102424(actor, 4);
             func_80105A9C(actor, 400.0f);
-            func_80101180(0x13C, 10, 0);
+            event_sendToActorsOfType(0x13C, 10, 0);
             break;
         default:
             func_80102424(actor, 1);
@@ -159,7 +159,7 @@ s32 param_2;
     s32 result;
 
     if (dialog_id == 0x10B0 || dialog_id == 0x10B1) {
-        return func_800D1A04(0x4D);
+        return inventory_getValue(0x4D);
     }
     result = 0;
     return result;
@@ -172,11 +172,11 @@ s32 default_dialog;
 {
     int dialog_id;
 
-    if (func_800C6E38(0x1B) && func_800C6E38(0x2D)) {
+    if (ability_getValue(0x1B) && ability_getValue(0x2D)) {
         dialog_id = default_dialog;
-    } else if (func_800C6E38(0x1B)) {
+    } else if (ability_getValue(0x1B)) {
         dialog_id = 0x1112;
-    } else if (func_800C6E38(0x2D)) {
+    } else if (ability_getValue(0x2D)) {
         dialog_id = 0x10FF;
     } else {
         dialog_id = 0x1113;
@@ -186,20 +186,20 @@ s32 default_dialog;
 
 void func_80800538_chconga(Actor *actor)
 {
-    if (func_800DA298(0x4A) && func_800F64A4(func_800F54E4(), 1)) {
+    if (flag_getValue(0x4A) && character_includedInTransformMask(character_getActiveIndex(), 1)) {
         D_808006FE_chconga = func_808004BC_chconga(actor, 0x1101);
     } else {
-        if (func_800D1A04(0x4D) >= 4)
+        if (inventory_getValue(0x4D) >= 4)
             D_808006FC_chconga = 0x10B1;
         else
             D_808006FC_chconga = 0x10B0;
-        if (func_800D1A04(0x4D) >= 4)
+        if (inventory_getValue(0x4D) >= 4)
             D_808006FE_chconga = 0x10B3;
         else
             D_808006FE_chconga = 0x10B2;
     }
     if (_subaddiedialog_entrypoint_7(actor, actor->position, D_808006F8_chconga) == 0x1101)
-        func_80101180(0x46E, 7, 0);
+        event_sendToActorsOfType(0x46E, 7, 0);
 }
 
 int func_80800618_chconga(s32 actor)

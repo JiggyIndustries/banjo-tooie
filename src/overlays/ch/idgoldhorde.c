@@ -10,8 +10,8 @@ typedef struct {
     s16 target;
     f32 chance;
 } GoldHordeState59;
-extern void *func_80100094(Actor *, u32);
-extern f32 func_800DC0C0(void);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern f32 rand_f(void);
 extern void _chidgoldhorde_entrypoint_1(void);
 typedef struct {
     s16 marker_id;
@@ -26,7 +26,7 @@ typedef struct {
     s16 target;
 } GoldHordeSparkles;
 extern Actor *func_80106790(s32);
-extern void func_800EE88C();
+extern void ml_vec3s_to_vec3f();
 
 int chidgoldhorde_entrypoint_0()
 {
@@ -37,7 +37,7 @@ void func_8080000C_chidgoldhorde(Actor *actor)
 {
     GoldHordeState *state;
     s32 model;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     model = func_800BEA88(0);
     state->marker_id = actor->unk74_7;
     state->vertex_count = _glidmake_entrypoint_3(model, state->marker_id);
@@ -56,13 +56,13 @@ s8 normal[3];
     f32 pos[3];
     f32 offset[3];
 
-    state = func_80100094(func_80106790(actor_ref), 0);
+    state = actor_getAdditionalMem(func_80106790(actor_ref), 0);
     if (state->counter++ == state->target) {
-        func_800EE88C(pos, vertex);
+        ml_vec3s_to_vec3f(pos, vertex);
         for (i = 0; i < 3; i++) {
             offset[i] = normal[i] * 0.39370078f;
         }
-        func_800EF04C(pos, offset);
+        ml_vec3f_add(pos, offset);
         _fxsparkle_entrypoint_1(pos, 9);
     }
 }
@@ -73,11 +73,11 @@ void func_8080015C_chidgoldhorde(Actor *actor)
     GoldHordeState59 *state;
     s32 model;
 
-    state = func_80100094(actor, 0);
-    if (func_800DC0C0() < state->chance) {
+    state = actor_getAdditionalMem(actor, 0);
+    if (rand_f() < state->chance) {
         model = func_800BEA88(0);
         state->counter = 0;
-        state->target = func_800DC128(0, state->vertex_count);
+        state->target = rand_iBounded(0, state->vertex_count);
         _glid_entrypoint_3(model, state->marker_id, _chidgoldhorde_entrypoint_1, actor->unk0);
     }
 }

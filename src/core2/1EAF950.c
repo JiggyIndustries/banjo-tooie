@@ -156,10 +156,10 @@ extern s32 D_8012BF70[];
 extern f32 D_8012C000;
 extern LocalSpline_800D7948 *func_80105494();
 extern void func_800C810C(void *, f32, f32 *, f32 *);
-extern void func_8008FE68(f32 *);
+extern void activePlayer_getCoords(f32 *);
 extern u8 *func_80106790(s32);
 extern f32 func_800F1DCC(f32, f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 typedef struct {
     u8 local_0[0x24];
     u32 local_1 : 16;
@@ -199,11 +199,11 @@ extern f32 func_800C8070(void *, f32, f32, s32 *);
 extern f32 func_800C7E28(void *);
 extern void func_800C7A68(void *, f32, f32 *);
 extern f32 _glintrosyncDll_entrypoint_5(void);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 _seqdefine_entrypoint_0(s32);
-extern s32 func_800DA298(s32);
+extern s32 flag_getValue(s32);
 extern s32 _capod_entrypoint_16(f32);
-extern void func_800DA524(s32);
+extern void flag_setValueFalse(s32);
 typedef struct {
     u8 pad0[0x188];
     s32 unk188;
@@ -455,7 +455,7 @@ void func_800D66AC(void)
 }
 
 // Returns the cached asset for id, loading and inserting it on a miss.
-ImageStruct *func_800D674C(s32 id)
+ImageStruct *asset_load(s32 id)
 {
     s32 index;
     s32 asset_kind;
@@ -796,7 +796,7 @@ int func_800D725C(s32 id)
     index = func_800D6254(id);
 
 if (index == -1) {
-    return (s32) func_800D674C(id);
+    return (s32) asset_load(id);
 } else {
 
 D_8011B910 = index;
@@ -1076,7 +1076,7 @@ if (spline->focus) {
 } else if (spline->follow) {
     func_800D7908(actor, (f32 *) (func_80106790(D_8012BF70[spline->follow]) + 4));
 } else if (spline->player) {
-    func_8008FE68(player_pos);
+    activePlayer_getCoords(player_pos);
     func_800D7908(actor, player_pos);
 } else {
     // Interpolated yaw, pitch and speed over [start, end].
@@ -1086,10 +1086,10 @@ if (spline->focus) {
 
 if (spline->mode & 1) {
     if (flags & 0x800)
-        *(f32 *) (actor + 0x54) = func_800136E4(
+        *(f32 *) (actor + 0x54) = ml_normalizeAngle_f(
             func_800F1DCC(spline->yawEnd, spline->yawStart) * blend + spline->yawStart);
     if (flags & 0x1000)
-        *(f32 *) (actor + 0x50) = func_800136E4(
+        *(f32 *) (actor + 0x50) = ml_normalizeAngle_f(
             func_800F1DCC(spline->pitchEnd, spline->pitchStart) * blend + spline->pitchStart);
 }
 
@@ -1190,15 +1190,15 @@ s32 func_800D8070(u8 *actor, s32 flags, s32 param_2, s32 param_3)
     } else {
         // Waiting: the position is held.
         if (spline->wait != 0.0f) {
-            spline->wait -= spline->introSync ? _glintrosyncDll_entrypoint_5() : func_800D8FF8();
+            spline->wait -= spline->introSync ? _glintrosyncDll_entrypoint_5() : time_getDelta();
             if (spline->wait < 0.0f)
                 spline->wait = 0.0f;
 
 }
-if (spline->sequence && func_800DA298(_seqdefine_entrypoint_0(spline->sequence - 1))) {
+if (spline->sequence && flag_getValue(_seqdefine_entrypoint_0(spline->sequence - 1))) {
     if (spline->resetSequence) {
         spline->resetSequence = 0;
-        func_800DA524(_seqdefine_entrypoint_0(spline->sequence - 1));
+        flag_setValueFalse(_seqdefine_entrypoint_0(spline->sequence - 1));
     }
 
 spline->sequence = 0;
@@ -1270,7 +1270,7 @@ int func_800D8648(s32 path, s32 param_1)
 {
     s32 path_data;
     path_data = func_800D7520(path);
-    func_800EE7F8(path_data + 0x14, param_1);
+    ml_vec3f_copy(path_data + 0x14, param_1);
 }
 
 void func_800D8674(void)
@@ -1306,7 +1306,7 @@ void func_800D8744(void)
     if (D_8012BE70[0x1A8] != 0) {
         delta_time = _glintrosyncDll_entrypoint_5();
     } else {
-        delta_time = func_800D8FF8();
+        delta_time = time_getDelta();
     }
     D_8012C000 = *(f32 *) &D_8012BE70[0x190] + delta_time * 60.0f;
 }

@@ -8,7 +8,7 @@ typedef struct {
 } LensFlareMap59;
 extern LensFlareMap59 D_808008F0_chlensflare[];
 extern int D_80800928_chlensflare[];
-extern void func_800EFA88();
+extern void ml_vec3i_assign_value();
 typedef struct {
     u32 r : 8;
     u32 g : 8;
@@ -29,19 +29,19 @@ extern void func_800E8830(s32, f32 *);
 extern s32 func_800E88AC(s32, f32 *);
 extern f32 mlAbsF(f32);
 extern void func_800E40DC(f32, f32, f32 *, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern void func_800B99CC(Gfx **, s32, f32 *);
 extern void func_800E2588(s32);
 extern void func_800E24F8(s32, s32, s32);
-extern s32 func_800D674C(s32);
+extern s32 asset_load(s32);
 extern void func_800E2594(Gfx **, s32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF174(f32 *, f32 *, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_translate_scale(f32 *, f32 *, f32);
 extern void func_800E3980(f32 *);
-extern f32 func_800EEFD4(f32 *);
+extern f32 ml_vec3f_magnitude_sq(f32 *);
 extern void func_800EFA98(f32 *, f32 *, f32);
-extern void func_800EE780(f32 *, f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 extern void func_800E2530(f32);
 extern void func_800E2720(Gfx **, s32, s32, f32 *, f32 *, s32);
 extern void func_800E2A14(Gfx **);
@@ -65,7 +65,7 @@ s32 chlensflare_entrypoint_0(void)
     s32 i = 0;
     s32 map;
 
-    map = func_800EA05C();
+    map = map_getCurrent();
     if (!_gcskyDll_entrypoint_3())
         return 0;
     for (; D_808008F0_chlensflare[i].map_id != -1; i++) {
@@ -81,12 +81,12 @@ void func_80800084_chlensflare(actor) Actor *actor;
     s32 cur_map;
     s32 index;
     LensFlareMap59 *entry;
-    cur_map = func_800EA05C();
+    cur_map = map_getCurrent();
     entry = D_808008F0_chlensflare;
     index = 0;
     while (1) {
         if (entry->map_id == -1) {
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return;
         }
         if (cur_map == entry->map_id) {
@@ -156,19 +156,19 @@ void func_808000FC_chlensflare(LensFlare *flare, Gfx **gfx)
     screen_pos[0] = 304.0f - screen_pos[0];
     screen_pos[1] = 228.0f - screen_pos[1];
     func_800E40DC(screen_pos[0], screen_pos[1], unk_1, unk_2);
-    func_800EFB24(unk_2, unk_1, unk_0);
+    ml_getdiff_vec3f(unk_2, unk_1, unk_0);
     elems = D_808008F4_chlensflare[flare->flare_index].elems;
     for (i = 0; elems[i].unk_C != 0; i++) {
     }
     end_elem = (FlareElem *) ((u8 *) elems + i * 16);
     if (end_elem->r) {
-        func_800EFA88(color, end_elem->r, end_elem->g, end_elem->b);
+        ml_vec3i_assign_value(color, end_elem->r, end_elem->g, end_elem->b);
         func_800B99CC(gfx, end_elem->a * (1 - fade), color);
     }
     prev_alpha = 0;
     func_800E2588(0);
     func_800E24F8(elems->r, elems->g, elems->b);
-    func_800E2594(gfx, func_800D674C(0x9D2));
+    func_800E2594(gfx, asset_load(0x9D2));
     for (i = 0; elems[i].unk_C != 0; i++) {
         alpha = elems[i].a * (1.0f - fade);
         if (alpha == prev_alpha) {
@@ -176,15 +176,15 @@ void func_808000FC_chlensflare(LensFlare *flare, Gfx **gfx)
         }
         prev_alpha = alpha;
         func_800E24F8(elems[i].r, elems[i].g, elems[i].b);
-        func_800EFA4C(unk_1, elems[i].unk_4 + fade, elems[i].unk_4 + fade,
+        ml_vec3f_assign_value(unk_1, elems[i].unk_4 + fade, elems[i].unk_4 + fade,
                       elems[i].unk_4 + fade);
-        func_800EE7F8(elem_pos, unk_0);
-        func_800EF174(elem_pos, unk_2, elems[i].unk_8);
+        ml_vec3f_copy(elem_pos, unk_0);
+        ml_vec3f_translate_scale(elem_pos, unk_2, elems[i].unk_8);
         func_800E3980(unk_4);
-        func_800EFB24(unk_3, elem_pos, unk_4);
-        if (400000000.0f < func_800EEFD4(unk_3)) {
+        ml_getdiff_vec3f(unk_3, elem_pos, unk_4);
+        if (400000000.0f < ml_vec3f_magnitude_sq(unk_3)) {
             func_800EFA98(unk_3, unk_3, 20000.0f);
-            func_800EE780(elem_pos, unk_4, unk_3);
+            ml_vec3f_sum(elem_pos, unk_4, unk_3);
         }
         switch (elems[i].unk_C) {
             case 1:

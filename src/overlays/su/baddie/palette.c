@@ -9,7 +9,7 @@ typedef struct {
     u8 pad_6[10];
     u8 colors[0x800];
 } BaddiePalette;
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 extern void func_801032B0(Actor *, s32, u16);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern void func_800F3214(s32 *, s32 *, s32 *, f32);
@@ -30,7 +30,7 @@ void subaddiepalette_entrypoint_4();
 // Load palette asset id into the buffer and upload it.
 void subaddiepalette_entrypoint_0(Actor *actor, BaddiePalette *palette, u16 id)
 {
-    rare_memcpy(palette->colors, func_800D674C(id), 0x800);
+    rare_memcpy(palette->colors, asset_load(id), 0x800);
     func_800D6CEC(id);
     palette->to_id = id;
     palette->state = 0;
@@ -53,11 +53,11 @@ void subaddiepalette_entrypoint_1(Actor *actor, BaddiePalette *palette)
         case 0:
             break;
         case 1: {
-            done = func_800D9078((u8 *) palette + 8);
+            done = timer_reachedZero((u8 *) palette + 8);
             factor = func_800F12D4(*(f32 *) ((u8 *) palette + 8), 0.0f,
                                     *(f32 *) ((u8 *) palette + 12), 1.0f, 0.0f);
-            from_data = func_800D674C(palette->from_id);
-            to_data = func_800D674C(palette->to_id);
+            from_data = asset_load(palette->from_id);
+            to_data = asset_load(palette->to_id);
             for (i = 0; i != 512; i++) {
                 _dbpalette_entrypoint_0(from_data, i, from_color);
                 _dbpalette_entrypoint_0(to_data, i, to_color);

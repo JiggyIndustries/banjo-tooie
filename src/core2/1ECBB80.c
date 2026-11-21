@@ -2,7 +2,7 @@
 // approximation, subtraction and perpendicular.
 #include "common.h"
 
-extern f32 func_800137F4(f32);
+extern f32 ml_sin2f(f32);
 extern f32 func_80013788(void);
 f32 mlAbsF(f32);
 
@@ -16,7 +16,7 @@ f32 func_800F2290(u8 *a, u8 *b)
 // Unit vector from an angle.
 void func_800F22B4(f32 *out, f32 angle)
 {
-    out[0] = func_800137F4(angle);
+    out[0] = ml_sin2f(angle);
     out[1] = func_80013788();
 }
 

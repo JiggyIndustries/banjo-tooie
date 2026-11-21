@@ -4,11 +4,11 @@
 #include "common.h"
 #include "overlays/ba/playerstate.h"
 
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern f32 func_800D8840(s32);
-extern f32 func_800D8FF8(void);
-extern void func_800EFA20(f32 *, f32 *, f32);
-extern void func_800EF334(f32 *, f32);
+extern f32 time_getDelta(void);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern void func_800F2168(f32 *, f32);
 typedef struct {
     u8 pad_0[0x90];
@@ -24,7 +24,7 @@ typedef struct {
     MoveSplineState *data;
 } MoveSplinePlayer;
 extern void func_800C810C(void *param_0, void *param_1, void *param_2, void *param_3);
-extern void func_800EFA4C(s32 param_0, float param_1, float param_2, float param_3);
+extern void ml_vec3f_assign_value(s32 param_0, float param_1, float param_2, float param_3);
 typedef struct {
     u8 pad_0[0x90];
     u8 state;
@@ -37,18 +37,18 @@ typedef struct {
 } MoveSplineEndpoint;
 extern void *func_800D7520();
 extern void func_800C7A68(void *, f32, f32 *);
-extern f32 func_800EEB40(f32 *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF04C(f32 *, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern f32 func_800F1DF4(f32 *, f32 *);
 extern f32 func_800F1DCC(f32, f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern f32 mlAbsF(f32);
-extern f32 func_800EEFFC();
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec2f_magnitude();
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern f32 bastick_getAngleRelativeToBanjo(void *);
-extern void func_800EF368(f32 *, f32);
+extern void ml_vec3f_set_length(f32 *, f32);
 typedef struct {
     u8 pad0[4];
     f32 pos[3];
@@ -91,19 +91,19 @@ void func_80800000_bamovespline(PlayerState *player)
     f32 horiz_vel[3];
     f32 dir[3];
 
-    func_800EEB9C((f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x1C),
+    ml_vec3f_getVecFromYaw((f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x1C),
                   *(f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x40),
                   *(f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x3C));
     horiz_vel[0] = *(f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x10);
     horiz_vel[1] = 0.0f;
     horiz_vel[2] = *(f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x18);
-    func_800EE7F8(dir, (f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x1C));
+    ml_vec3f_copy(dir, (f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x1C));
     dir[1] = 0.0f;
-    func_800EFA20(unk_0, dir, func_800D8840(2));
-    func_800EFA20(unk_1, horiz_vel, func_800D8840(2));
-    func_800EF3DC(unk_0, unk_1);
-    func_800EF334(unk_0, func_800D8FF8() * 30.0f);
-    func_800EF04C((f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x10), unk_0);
+    ml_getScaledVec3f(unk_0, dir, func_800D8840(2));
+    ml_getScaledVec3f(unk_1, horiz_vel, func_800D8840(2));
+    ml_vec3f_subtract(unk_0, unk_1);
+    ml_vec3f_apply_scale(unk_0, time_getDelta() * 30.0f);
+    ml_vec3f_add((f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x10), unk_0);
     func_800F2168((f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x10), 0.0001f);
 }
 
@@ -116,7 +116,7 @@ void func_808000F4_bamovespline(PlayerState *player, s32 state)
             ((MoveSplinePlayer *) player)->data->step = 0.0f;
             break;
         case 3:
-            func_8009C128(player, ((MoveSplinePlayer *) player)->data->start_pos);
+            player_getCoords(player, ((MoveSplinePlayer *) player)->data->start_pos);
         case 2:
         case 4:
             break;
@@ -138,7 +138,7 @@ void bamovespline_entrypoint_0(u8 *player, s32 tangent)
                       *(s32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xC8) + 0x98), tangent, &unk_0);
         return;
     }
-    func_800EFA4C(tangent, 0, 1.0f, 0);
+    ml_vec3f_assign_value(tangent, 0, 1.0f, 0);
 }
 
 // True while moving backward within radius of the path start.
@@ -155,7 +155,7 @@ s32 bamovespline_entrypoint_1(PlayerState *player, f32 radius)
     spline = func_800D7520((*(MoveSplineEndpoint **) ((u8 *) player + 0xC8))->path);
     func_800C7A68(spline, (*(MoveSplineEndpoint **) ((u8 *) player + 0xC8))->progress, cur_pos);
     func_800C7A68(spline, 0.0f, start_pos);
-    return func_800EEB40(cur_pos, start_pos) < radius * radius;
+    return ml_vec3f_distance_sq(cur_pos, start_pos) < radius * radius;
 }
 
 s32 bamovespline_entrypoint_2(s32 player)
@@ -216,7 +216,7 @@ void func_80800374_bamovespline(void *player)
     f32 flipped_yaw;
 
     spline = func_800D7520(*(s16 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x94));
-    func_800EE7F8(start_pos, *(u8 **) ((u8 *) player + 0xC8) + 0x9C);
+    ml_vec3f_copy(start_pos, *(u8 **) ((u8 *) player + 0xC8) + 0x9C);
     func_800C7A68(spline, *(f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x98), path_pos);
     path_yaw = func_800F1DF4(start_pos, path_pos);
     if (bastick_distance(player) != 0.0f) {
@@ -224,23 +224,23 @@ void func_80800374_bamovespline(void *player)
         if (mlAbsF(stick_diff) < 90.0f) {
             baphysics_set_target_yaw(player, path_yaw);
         } else {
-            flipped_yaw = func_800136E4(path_yaw + 180.0f);
+            flipped_yaw = ml_normalizeAngle_f(path_yaw + 180.0f);
             baphysics_set_target_yaw(player, flipped_yaw);
         }
     }
     func_80800000_bamovespline(player);
     yaw_diff = func_800F1DCC(path_yaw, *(f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x40));
     *(*(u8 **) ((u8 *) player + 0xC8) + 0x92) = mlAbsF(yaw_diff) > 40.0f;
-    step = func_800EEFFC((f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x10)) * func_800D8FF8();
+    step = ml_vec2f_magnitude((f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x10)) * time_getDelta();
     *(f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0xA8) = step;
-    func_800EFB24(*(u8 **) ((u8 *) player + 0xC8) + 0x28, path_pos, start_pos);
-    func_800EF368(*(u8 **) ((u8 *) player + 0xC8) + 0x28, step);
+    ml_getdiff_vec3f(*(u8 **) ((u8 *) player + 0xC8) + 0x28, path_pos, start_pos);
+    ml_vec3f_set_length(*(u8 **) ((u8 *) player + 0xC8) + 0x28, step);
     if (mlAbsF(yaw_diff) > 90.0f) {
-        func_800EF334((f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x28), -1.0f);
+        ml_vec3f_apply_scale((f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x28), -1.0f);
     }
-    func_800EF04C(*(u8 **) ((u8 *) player + 0xC8) + 4, *(u8 **) ((u8 *) player + 0xC8) + 0x28);
-    if (func_800EEAD4(path_pos, start_pos) <
-        func_800EEAD4((f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 4), start_pos)) {
+    ml_vec3f_add(*(u8 **) ((u8 *) player + 0xC8) + 4, *(u8 **) ((u8 *) player + 0xC8) + 0x28);
+    if (ml_vec3f_distance(path_pos, start_pos) <
+        ml_vec3f_distance((f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 4), start_pos)) {
         func_808000F4_bamovespline(player, 4);
     }
 }
@@ -258,7 +258,7 @@ void func_8080057C_bamovespline(PlayerState *player)
     func_80800000_bamovespline(player);
     spline = func_800D7520((*(SplineMove **) ((u8 *) player + 0xC8))->path);
     func_800C7A68(spline, (*(SplineMove **) ((u8 *) player + 0xC8))->progress, prev_pos);
-    step = func_800EEFFC((*(SplineMove **) ((u8 *) player + 0xC8))->vel);
+    step = ml_vec2f_magnitude((*(SplineMove **) ((u8 *) player + 0xC8))->vel);
     if (func_8009BB18(player) > 180.0f) {
         step = -step;
     }
@@ -271,7 +271,7 @@ void func_8080057C_bamovespline(PlayerState *player)
         (step < 0.0f) && ((*(SplineMove **) ((u8 *) player + 0xC8))->progress == 0);
     func_800C7A68(spline, (*(SplineMove **) ((u8 *) player + 0xC8))->progress,
                   (*(SplineMove **) ((u8 *) player + 0xC8))->pos);
-    func_800EFB24((*(SplineMove **) ((u8 *) player + 0xC8))->delta,
+    ml_getdiff_vec3f((*(SplineMove **) ((u8 *) player + 0xC8))->delta,
                   (*(SplineMove **) ((u8 *) player + 0xC8))->pos, prev_pos);
 }
 
@@ -282,7 +282,7 @@ void bamovespline_entrypoint_10(PlayerState *player)
     f32 progress;
     switch (((SplineMovePlayer *) player)->data->state) {
         case 2:
-            func_8009C128(player, pos);
+            player_getCoords(player, pos);
             spline = func_800D7520(((SplineMovePlayer *) player)->data->path);
             progress = func_800C82CC(spline, pos);
             ((SplineMovePlayer *) player)->data->progress = progress;

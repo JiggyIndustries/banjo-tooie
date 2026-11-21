@@ -49,8 +49,8 @@ typedef struct {
 } CableCarInfo;
 extern s32 func_800F4F34(s32, f32 *, f32, f32);
 extern void _subaddieDll_entrypoint_4(void *, s32);
-extern f32 func_800D8FF8(void);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 time_getDelta(void);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern void func_808005E0_chcablecar(Actor *);
 typedef struct {
     u8 pad_0[0x28];
@@ -63,14 +63,14 @@ typedef struct {
     u8 pad[0xC];
     f32 progress;
 } CableCarProgress;
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 typedef struct Mass45CableFlags {
     u32 local_0 : 12;
     u32 local_1 : 1;
     u32 local_2 : 19;
 } Mass45CableFlags;
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
 void func_80800DC8_chcablecar();
 void func_808004EC_chcablecar();
 void func_80800914_chcablecar();
@@ -116,14 +116,14 @@ void func_80800018_chcablecar(Actor *actor)
     s32 riding;
     f32 player_pos[3];
     f32 car_pos[3];
-    car = func_80100094(actor, 0);
-    frame_time = func_800D8FF8();
+    car = actor_getAdditionalMem(actor, 0);
+    frame_time = time_getDelta();
     riding = 0;
     func_80800598_chcablecar(actor);
     func_8080069C_chcablecar(actor);
     switch (actor->unk70_10) {
         case 1:
-            if (func_800DA298(0xD4) != 0) {
+            if (flag_getValue(0xD4) != 0) {
                 func_808007C8_chcablecar(actor, 1, 4);
             }
             func_808005E0_chcablecar(actor);
@@ -139,10 +139,10 @@ void func_80800018_chcablecar(Actor *actor)
         case 3:
             if (!((Mass63CableMarker *) actor->unk0)->local_0) {
                 func_8010D254(player_pos);
-                func_800EE7F8(car_pos, actor->position);
+                ml_vec3f_copy(car_pos, actor->position);
                 car_pos[1] -= 400.0f;
-                if (func_800EEB40(car_pos, player_pos) > 3062500.0f) {
-                    func_800DA524(0x67E);
+                if (ml_vec3f_distance_sq(car_pos, player_pos) > 3062500.0f) {
+                    flag_setValueFalse(0x67E);
                     func_80101FDC(actor, 6);
                 }
             } else if (func_80800BD0_chcablecar(actor) != 0) {
@@ -156,7 +156,7 @@ void func_80800018_chcablecar(Actor *actor)
             if (func_8080070C_chcablecar(actor, *(f32 *) ((s8 *) car + 0xC) -
                                                       (frame_time * 0.045f)) != 0) {
                 _susubgame_entrypoint_4(actor, car + 0x2C);
-                func_800DA524(0x67E);
+                flag_setValueFalse(0x67E);
                 func_80800AF4_chcablecar(actor, 2);
             }
             break;
@@ -166,7 +166,7 @@ void func_80800018_chcablecar(Actor *actor)
             if (func_8080070C_chcablecar(actor, *(f32 *) (car + 0xC) + (frame_time * 0.045f)) !=
                 0) {
                 _susubgame_entrypoint_4(actor, car + 0x2C);
-                func_800DA544(0x67E);
+                flag_setValueTrue(0x67E);
                 func_80800AF4_chcablecar(actor, 3);
                 _subaddieDll_entrypoint_4(actor, 1);
             }
@@ -196,17 +196,17 @@ void func_808002E0_chcablecar(Actor *actor)
     s32 at_top;
     s32 powered;
 
-    car = func_80100094(actor, 0);
+    car = actor_getAdditionalMem(actor, 0);
     _susubgame_entrypoint_0(actor, car + 0x2C, 0);
-    if (func_800EA05C() == 0x124) {
+    if (map_getCurrent() == 0x124) {
         func_8010A624(actor);
         ((u8 *) actor)[0x7E] &= ~0x40;
     }
-    func_800EE940(car, actor->position);
-    func_800EFA6C(car + 6, -8300, 2675, 0);
+    ml_vec3f_to_vec3s(car, actor->position);
+    ml_vec3s_assign_value(car + 6, -8300, 2675, 0);
     *(s32 *) ((u8 *) actor + 0x28) = 0;
-    at_top = func_800DA298(0x67E);
-    powered = func_800DA298(0xD4);
+    at_top = flag_getValue(0x67E);
+    powered = flag_getValue(0xD4);
     if (!at_top && powered) {
         *(f32 *) (car + 0xC) = 0.0f;
         func_8080070C_chcablecar(actor, 0.0f);
@@ -238,7 +238,7 @@ s32 func_80800424_chcablecar(Actor *actor, s32 msg, CableCarEvent event)
             func_808004EC_chcablecar(actor);
             break;
         case 0x95:
-            if (func_800EA05C() == 0xD6)
+            if (map_getCurrent() == 0xD6)
                 func_80108B04(actor, 0);
             break;
         case 0x91:
@@ -255,13 +255,13 @@ void func_808004EC_chcablecar(actor) Actor *actor;
     CableCarProgress *local_0;
     s32 local_1;
 
-    local_0 = func_80100094(actor, 0);
+    local_0 = actor_getAdditionalMem(actor, 0);
     if (local_0->progress < 0.4f) {
         local_1 = 0;
     } else if (local_0->progress > 0.6f) {
         local_1 = 255;
     } else {
-        local_1 = (s32) func_800F10B4(local_0->progress, 0.4f, 0.6f, 0.0f, 255.0f);
+        local_1 = (s32) ml_map_f(local_0->progress, 0.4f, 0.6f, 0.0f, 255.0f);
     }
     func_801015D0(actor);
     func_800DF6BC(local_1, 255);
@@ -269,7 +269,7 @@ void func_808004EC_chcablecar(actor) Actor *actor;
 
 void func_80800598_chcablecar(Actor *actor)
 {
-    u8 *car = (u8 *) func_80100094(actor, 0);
+    u8 *car = (u8 *) actor_getAdditionalMem(actor, 0);
     u8 *wave = car + 0x10;
     _mlwave_entrypoint_1(wave);
     *(f32 *) ((u8 *) actor + 0x44) = _mlwave_entrypoint_5(wave, -5.0f, 5.0f);
@@ -280,15 +280,15 @@ void func_808005E0_chcablecar(Actor *actor)
     void *wave;
     cablecarMemory *car;
 
-    car = func_80100094(actor, 0);
+    car = actor_getAdditionalMem(actor, 0);
     wave = &car->unk10;
     if (car->unkC < 0.5f) {
         if ((_mlwave_entrypoint_9(wave, D_80800F40_chcablecar) != 0) &&
-            (func_800DC298(0.8f) != 0)) {
+            (rand_percentChance(0.8f) != 0)) {
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800F4C_chcablecar);
         }
     } else if ((_mlwave_entrypoint_9(wave, D_80800F40_chcablecar) != 0) &&
-               (func_800DC298(0.8f) != 0)) {
+               (rand_percentChance(0.8f) != 0)) {
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800F58_chcablecar);
     }
 }
@@ -318,7 +318,7 @@ s32 func_8080070C_chcablecar(Actor *actor, f32 progress)
     s32 clamped;
     f32 end[3];
     f32 start[3];
-    path = func_80100094(actor, 0);
+    path = actor_getAdditionalMem(actor, 0);
     clamped = 0;
     if (progress < 0.0f) {
         progress = 0.0f;
@@ -327,8 +327,8 @@ s32 func_8080070C_chcablecar(Actor *actor, f32 progress)
         progress = 1.0f;
         clamped = 1;
     }
-    func_800EE88C(end, path->local_1);
-    func_800EE88C(start, path->local_0);
+    ml_vec3s_to_vec3f(end, path->local_1);
+    ml_vec3s_to_vec3f(start, path->local_0);
     func_800EFE50(actor->position, start, end, progress);
     path->local_2 = progress;
     return clamped;
@@ -339,7 +339,7 @@ void func_808007C8_chcablecar(Actor *actor, s32 mode, s32 next_state)
     u8 *car;
     s32 subgame_id;
 
-    car = func_80100094(actor, 0);
+    car = actor_getAdditionalMem(actor, 0);
     _subaddieDll_entrypoint_4(actor, 1);
     func_801039E4(actor->unk0);
     func_80103D48(actor);
@@ -372,8 +372,8 @@ void func_80800914_chcablecar(actor) Actor *actor;
     f32 local_4[3];
     f32 local_5[3];
 
-    car = func_80100094(actor, 0);
-    subgame_id = func_800F54E4();
+    car = actor_getAdditionalMem(actor, 0);
+    subgame_id = character_getActiveIndex();
     switch (actor->actorData[4]) {
         case 3:
             if (*(f32 *) (car + 0xC) > 0.15f &&
@@ -381,10 +381,10 @@ void func_80800914_chcablecar(actor) Actor *actor;
                 func_8080070C_chcablecar(actor, 0.85f);
                 actor->unk64_19 = 1;
                 _susubgame_entrypoint_8(actor, car + 0x2C, 0x2E, 0x12010, 0);
-                func_800EFA4C(local_2, -80.0f, -425.0f, 0.0f);
-                func_800EF04C(local_2, actor->position);
+                ml_vec3f_assign_value(local_2, -80.0f, -425.0f, 0.0f);
+                ml_vec3f_add(local_2, actor->position);
                 func_800F8294(subgame_id, local_2);
-                func_800EFA4C(local_3, 0.0f, 270.0f, 0.0f);
+                ml_vec3f_assign_value(local_3, 0.0f, 270.0f, 0.0f);
                 func_800F8444(subgame_id, local_3);
             }
             break;
@@ -394,10 +394,10 @@ void func_80800914_chcablecar(actor) Actor *actor;
                 func_8080070C_chcablecar(actor, 0.15f);
                 actor->unk64_19 = 1;
                 _susubgame_entrypoint_8(actor, car + 0x2C, 0x2F, 0x12010, 0);
-                func_800EFA4C(local_4, 60.0f, -425.0f, 0.0f);
-                func_800EF04C(local_4, actor->position);
+                ml_vec3f_assign_value(local_4, 60.0f, -425.0f, 0.0f);
+                ml_vec3f_add(local_4, actor->position);
                 func_800F8294(subgame_id, local_4);
-                func_800EFA4C(local_5, 0.0f, 90.0f, 0.0f);
+                ml_vec3f_assign_value(local_5, 0.0f, 90.0f, 0.0f);
                 func_800F8444(subgame_id, local_5);
             }
     }
@@ -418,7 +418,7 @@ void func_80800AF4_chcablecar(Actor *actor, void *state)
 
 s32 func_80800B74_chcablecar(Actor *this, enum asset_e text_id, s32 param_2)
 {
-    if (!func_800DA298(0x67E)) {
+    if (!flag_getValue(0x67E)) {
         func_80101FDC(this, 2);
     } else {
         func_80101FDC(this, 3);
@@ -430,14 +430,14 @@ s32 func_80800BD0_chcablecar(Actor *actor)
 {
     s32 player;
 
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     if (!func_800F6438(player) || !((CableCarInfo *) actor->unk0)->unk28_12 ||
-        !func_800F6C5C(player))
+        !character_isStable(player))
         return 0;
-    if (!func_800DA298(0x67F)) {
+    if (!flag_getValue(0x67F)) {
         _subaddiedialog_entrypoint_11(actor->unk0, 0x10BA, 0xE, 0, 0x22);
         func_80101FDC(actor, 7);
-        func_800DA544(0x67F);
+        flag_setValueTrue(0x67F);
         return 0;
     }
     if (func_80016B30(0, 1) != 1)
@@ -446,7 +446,7 @@ s32 func_80800BD0_chcablecar(Actor *actor)
         return 0;
     if (!func_800F4BB8(player, -1, 0))
         return 0;
-    if (func_800F5410(player) != 1) {
+    if (character_getTransform(player) != 1) {
         _subaddiedialog_entrypoint_11(actor->unk0, 0x10B9, 0xF, 0, 0x22);
         func_80101FDC(actor, 7);
         return 0;
@@ -460,10 +460,10 @@ void func_80800D14_chcablecar(Actor *actor, s32 riding)
     s32 player;
 
     if (actor->unk3C) {
-        player = func_800F54E4();
+        player = character_getActiveIndex();
         passenger = func_80106790(actor->unk3C);
         passenger->rotation[0] = actor->rotation[0];
-        func_800EE7F8(passenger->position, actor->position);
+        ml_vec3f_copy(passenger->position, actor->position);
         func_80103014(passenger);
         _subaddieDll_entrypoint_4(passenger, *(u16 *) ((u8 *) actor + 0x7C));
         if (func_800F6C88(player) && func_800F4F34(player, passenger->position, 0.0f, 80.0f) &&

@@ -4,8 +4,8 @@
 
 extern u8 D_80800100_chtemplebrokendoorpiece[];
 extern u8 D_80800114_chtemplebrokendoorpiece[];
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern int D_8080015C_chtemplebrokendoorpiece[];
 
 void func_80800000_chtemplebrokendoorpiece(s32 arg0)
@@ -18,7 +18,7 @@ void func_80800008_chtemplebrokendoorpiece(Actor *actor)
                   *(s32 *) ((char *) actor + 0x38), &D_80800114_chtemplebrokendoorpiece);
     _subaddieaudioquick_entrypoint_2(actor, (s32 *) ((char *) actor + 4),
                                      &D_80800100_chtemplebrokendoorpiece);
-    func_800DA544(0xC9);
+    flag_setValueTrue(0xC9);
 }
 
 int func_80800068_chtemplebrokendoorpiece(Actor *actor, s32 msg, s32 param_2)
@@ -27,8 +27,8 @@ int func_80800068_chtemplebrokendoorpiece(Actor *actor, s32 msg, s32 param_2)
     // Explode 400 units ahead and 100 lower
     switch (msg) {
         case 0x40:
-            func_800EE7F8(pos, actor->position);
-            func_800EF1B8(pos, actor->rotation[1], 400.0f);
+            ml_vec3f_copy(pos, actor->position);
+            ml_translateAngleDist(pos, actor->rotation[1], 400.0f);
             pos[1] -= 100.0f;
             _chexploder_entrypoint_3(actor, pos, 12);
             func_80800008_chtemplebrokendoorpiece(actor);

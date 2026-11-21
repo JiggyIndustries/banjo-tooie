@@ -41,7 +41,7 @@ void baalarm_entrypoint_3(PlayerState *self, f32 prev_time, f32 time)
         return;
     }
 
-    func_8009C128(self, pos);
+    player_getCoords(self, pos);
     if (time < 1.0f) {
         if (prev_time != time) {
             func_80800294_baalarm(self->alarm->id, 2);
@@ -63,7 +63,7 @@ void baalarm_entrypoint_3(PlayerState *self, f32 prev_time, f32 time)
                 break;
             }
             alt ^= 1;
-            beep_time -= func_800F10B4(beep_time, 0.0f, 5.0f, 0.1f, 0.25f);
+            beep_time -= ml_map_f(beep_time, 0.0f, 5.0f, 0.1f, 0.25f);
         }
     }
 }

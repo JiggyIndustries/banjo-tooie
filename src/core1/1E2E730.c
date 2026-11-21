@@ -139,7 +139,7 @@ void func_80016DA0(s32 track, s32 unk_1)
         if (unk_1 != 0) {
             func_800D5B24();
         }
-        func_800D674C(asset_id);
+        asset_load(asset_id);
         func_800D70D0(1);
         func_800D71F4(1);
     }
@@ -202,7 +202,7 @@ void func_80016ED0(u8 slot, s32 track)
     D_80079FA0[slot].start_view.unk_5 = 0;
     func_80016DA0(D_80079FA0[slot].start_view.track, 1);
     func_80024EE0(&D_80079FA0[slot].start_view.pad_6[2],
-                  func_800D674C(D_80079FA0[slot].start_view.track + 0x1DDD));
+                  asset_load(D_80079FA0[slot].start_view.track + 0x1DDD));
     func_80025E80(&D_80079FA0[slot].start_view.pad_6[0x1DA],
                   &D_80079FA0[slot].start_view.pad_6[2]);
     func_80017850(slot);

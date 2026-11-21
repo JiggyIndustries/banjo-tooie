@@ -14,15 +14,15 @@ typedef struct {
     u8 data[1];
 } LocalModel_800B0D80;
 extern f32 D_80127EA0[4][4];
-extern void func_800EE88C();
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3s_to_vec3f();
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_80019CD4(void);
 extern void func_80019750(f32 *, f32 *, f32, s32);
 extern void mlMtxGet(f32 (*)[4]);
 extern void *func_800ADE2C(void *, s32);
 extern void func_80019AA0(f32 (*)[4], void *);
 extern void func_80019224(f32 *, f32 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 typedef struct {
     s16 bounds_min[3], bounds_max[3], unk_C[3];
     u8 unk_12[3], hit_id;
@@ -33,7 +33,7 @@ typedef struct {
     u8 pad_2[6];
     LocalBox_800B0ECC boxes[1];
 } LocalModel_800B0ECC;
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern void func_80019A10(f32 *, f32 *);
 extern void func_800193C4(f32 *, f32 *);
 typedef struct {
@@ -74,8 +74,8 @@ typedef struct {
 } LocalModel_800B1508;
 extern void func_80019994(f32 *, f32 *);
 extern void func_80019480(f32 *, f32, f32, f32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EF2A0(f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_normalizeMagnitude(f32 *);
 extern void mlMtxPop(void);
 typedef struct {
     s16 box_count, cyl_count;
@@ -88,7 +88,7 @@ typedef struct {
     u8 pad;
 } CylinderB196C;
 extern void func_800198D4(f32 *, f32 *);
-extern void func_800EF3DC(f32 *, f32 *);
+extern void ml_vec3f_subtract(f32 *, f32 *);
 typedef struct {
     s16 box_count, cyl_count, sphere_count, pad;
 } ModelB1D3C;
@@ -99,8 +99,8 @@ typedef struct {
     s16 pad;
 } SphereB1D3C;
 extern void mlMtxSet(void *);
-extern f32 func_800EEFD4(f32 *);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_magnitude_sq(f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern f32 mlAbsF(f32);
 typedef struct {
     u8 pos[6];
@@ -133,8 +133,8 @@ s32 func_800B0D80(LocalModel_800B0D80 *model, s32 hit_id, f32 *pos, f32 *rot,
             break;
     if (sphere == end)
         return 0;
-    func_800EE88C(out_pos, sphere->center);
-    func_800EFA4C(top, out_pos[0], out_pos[1] + sphere->radius, out_pos[2]);
+    ml_vec3s_to_vec3f(out_pos, sphere->center);
+    ml_vec3f_assign_value(top, out_pos[0], out_pos[1] + sphere->radius, out_pos[2]);
     func_80019CD4();
     func_80019750(pos, rot, scale, unk_0);
     mlMtxGet(D_80127EA0);
@@ -142,7 +142,7 @@ s32 func_800B0D80(LocalModel_800B0D80 *model, s32 hit_id, f32 *pos, f32 *rot,
     func_80019224(out_pos, out_pos);
     func_80019224(top, top);
     if (out_radius)
-        *out_radius = func_800EEAD4(out_pos, top);
+        *out_radius = ml_vec3f_distance(out_pos, top);
     return 1;
 }
 
@@ -166,13 +166,13 @@ s32 func_800B0ECC(LocalModel_800B0ECC *model, f32 *pos, f32 *rot, f32 scale,
         if ((1 << bit) & hit_mask)
             continue;
         local_radius = query_radius / scale;
-        func_800EE88C(box_origin, box->unk_C);
-        func_800EE88C(lo, box->bounds_min);
-        func_800EE88C(hi, box->bounds_max);
+        ml_vec3s_to_vec3f(box_origin, box->unk_C);
+        ml_vec3s_to_vec3f(lo, box->bounds_min);
+        ml_vec3s_to_vec3f(hi, box->bounds_max);
         size[0] = (u32) box->unk_12[0];
         size[1] = (u32) box->unk_12[1];
         size[2] = (u32) box->unk_12[2];
-        func_800EF334(size, 2.0f);
+        ml_vec3f_apply_scale(size, 2.0f);
         func_80019CD4();
         func_80019A10(box_origin, size);
         func_8001980C(pos, rot, scale, unk_0);
@@ -208,7 +208,7 @@ s32 func_800B1110(MeshB1110 *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0,
         if ((1 << bit) & hit_mask)
             continue;
         local_radius = query_radius / scale;
-        func_800EE88C(cyl_center, cyl->center);
+        ml_vec3s_to_vec3f(cyl_center, cyl->center);
         cyl_size[0] = cyl->unk_A[0] * 2;
         cyl_size[1] = cyl->unk_A[1] * 2;
         cyl_size[2] = cyl->unk_A[2] * 2;
@@ -295,29 +295,29 @@ s32 func_800B1508(LocalModel_800B1508 *model, f32 *pos, f32 *rot, f32 scale,
         bit = box->hit_id - 1;
         if ((1 << bit) & hit_mask)
             continue;
-        func_800EE88C(box_origin, box->unk_C);
-        func_800EE88C(lo, box->bounds_min);
-        func_800EE88C(hi, box->bounds_max);
+        ml_vec3s_to_vec3f(box_origin, box->unk_C);
+        ml_vec3s_to_vec3f(lo, box->bounds_min);
+        ml_vec3s_to_vec3f(hi, box->bounds_max);
         size[0] = (u32) box->unk_12[0];
         size[1] = (u32) box->unk_12[1];
         size[2] = (u32) box->unk_12[2];
-        func_800EF334(size, 2.0f);
+        ml_vec3f_apply_scale(size, 2.0f);
         func_80019AA0(D_80127EA0, func_800ADE2C(anim_list, box->bone));
         func_80019994(box_origin, size);
         func_80019480(corner_lo, lo[0], lo[1], lo[2]);
         func_80019480(corner_z, lo[0], lo[1], hi[2]);
-        func_800EFB24(normal, corner_lo, corner_z);
-        func_800EF2A0(normal);
-        func_800EFB24(rel_lo, query_pos, corner_lo);
+        ml_getdiff_vec3f(normal, corner_lo, corner_z);
+        ml_vec3f_normalizeMagnitude(normal);
+        ml_getdiff_vec3f(rel_lo, query_pos, corner_lo);
         if (query_radius <= rel_lo[0] * normal[0] + rel_lo[1] * normal[1] + rel_lo[2] * normal[2])
             goto next_box;
-        func_800EFB24(rel_z, query_pos, corner_z);
+        ml_getdiff_vec3f(rel_z, query_pos, corner_z);
         if (query_radius <=
             -(rel_z[0] * normal[0] + rel_z[1] * normal[1] + rel_z[2] * normal[2]))
             goto next_box;
         func_80019480(corner_x, hi[0], lo[1], lo[2]);
-        func_800EFB24(normal, corner_lo, corner_x);
-        func_800EF2A0(normal);
+        ml_getdiff_vec3f(normal, corner_lo, corner_x);
+        ml_vec3f_normalizeMagnitude(normal);
         if (query_radius <= rel_lo[0] * normal[0] + rel_lo[1] * normal[1] + rel_lo[2] * normal[2])
             goto next_box;
         rel_x[0] = query_pos[0] - corner_x[0];
@@ -330,7 +330,7 @@ s32 func_800B1508(LocalModel_800B1508 *model, f32 *pos, f32 *rot, f32 scale,
         normal[0] = corner_lo[0] - corner_y[0];
         normal[1] = corner_lo[1] - corner_y[1];
         normal[2] = corner_lo[2] - corner_y[2];
-        func_800EF2A0(normal);
+        ml_vec3f_normalizeMagnitude(normal);
         if (query_radius <= rel_lo[0] * normal[0] + rel_lo[1] * normal[1] + rel_lo[2] * normal[2])
             goto next_box;
         rel_y[0] = query_pos[0] - corner_y[0];
@@ -378,14 +378,14 @@ s32 func_800B196C(MeshB196C *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0,
         func_80019480(bottom, 0.0f, 0.0f, -cyl->height * 0.5f);
         func_80019480(top, 0.0f, 0.0f, cyl->height * 0.5f);
         func_80019480(radius_vec, cyl->radius, 0.0f, -cyl->height * 0.5f);
-        func_800EF3DC(radius_vec, bottom);
-        func_800EFB24(axis, bottom, top);
-        func_800EF2A0(axis);
-        func_800EFB24(rel, query_pos, bottom);
+        ml_vec3f_subtract(radius_vec, bottom);
+        ml_getdiff_vec3f(axis, bottom, top);
+        ml_vec3f_normalizeMagnitude(axis);
+        ml_getdiff_vec3f(rel, query_pos, bottom);
         proj = axis[0] * rel[0] + axis[1] * rel[1] + axis[2] * rel[2];
         if (query_radius < proj)
             goto next;
-        func_800EFB24(rel, query_pos, top);
+        ml_getdiff_vec3f(rel, query_pos, top);
         if (query_radius <
             -(axis[0] * rel[0] + axis[1] * rel[1] + axis[2] * rel[2]))
             goto next;
@@ -426,17 +426,17 @@ s32 func_800B1D3C(ModelB1D3C *model, f32 *pos, f32 *rot, f32 scale, f32 *unk_0,
         if (hit_mask & (1 << bit))
             continue;
         query_radius_sq = query_radius * query_radius;
-        func_800EE88C(sphere_center, sphere->center);
-        func_800EFA4C(sphere_edge, sphere_center[0] + sphere->radius, sphere_center[1], sphere_center[2]);
+        ml_vec3s_to_vec3f(sphere_center, sphere->center);
+        ml_vec3f_assign_value(sphere_edge, sphere_center[0] + sphere->radius, sphere_center[1], sphere_center[2]);
         mlMtxSet(func_800ADE2C(anim_list, sphere->bone));
         func_80019224(sphere_center, sphere_center);
         func_80019224(sphere_edge, sphere_edge);
         radius_vec[0] = sphere_edge[0] - sphere_center[0];
         radius_vec[1] = sphere_edge[1] - sphere_center[1];
         radius_vec[2] = sphere_edge[2] - sphere_center[2];
-        sphere_radius_sq = func_800EEFD4(radius_vec);
+        sphere_radius_sq = ml_vec3f_magnitude_sq(radius_vec);
         sphere_radius = sqrtf(sphere_radius_sq);
-        if (func_800EEB40(sphere_center, local_pos) <=
+        if (ml_vec3f_distance_sq(sphere_center, local_pos) <=
             query_radius_sq + sphere_radius_sq + (sphere_radius + sphere_radius) * query_radius) {
             D_80127EE0 = ((u8 *) sphere - model->cyl_count * 16 - cyl_start) / 12;
             return sphere->hit_id;
@@ -476,7 +476,7 @@ s32 func_800B1F8C(void *model, f32 *pos, f32 *rot, f32 scale, s32 unk_0,
                                     hit_mask);
     }
     if (result)
-        func_800EFA4C(out_normal, 0.0f, 1.0f, 0.0f);
+        ml_vec3f_assign_value(out_normal, 0.0f, 1.0f, 0.0f);
     return result;
 }
 

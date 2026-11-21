@@ -17,8 +17,8 @@ extern s32 _subaddieDll_entrypoint_5(Actor *, void *);
 extern void func_80103110(Actor *, s32);
 extern void _chexploder_entrypoint_3(void *param_0, f32 *local_0, int param_2);
 extern void _subaddieaudioquick_entrypoint_2(void *param_0, void *param_1, void *param_2);
-extern void func_800DA544(int param_0);
-extern void func_800EE7F8(f32 *param_0, void *param_1);
+extern void flag_setValueTrue(int param_0);
+extern void ml_vec3f_copy(f32 *param_0, void *param_1);
 extern u8 D_80800458_chbigterrysbits[];
 void func_8080022C_chbigterrysbits();
 
@@ -43,8 +43,8 @@ void func_80800024_chbigterrysbits(Actor *actor)
     s32 retry_flag;
 
     is_replay = func_800D395C();
-    retry_flag = func_800DA298(0x172);
-    if (func_800F64A4(func_800F54E4(), 0x1000) || _glcutDll_entrypoint_20()) {
+    retry_flag = flag_getValue(0x172);
+    if (character_includedInTransformMask(character_getActiveIndex(), 0x1000) || _glcutDll_entrypoint_20()) {
         func_80101FDC(actor, 1);
     }
     actor->rotation[0] = -50.0f;
@@ -55,14 +55,14 @@ void func_80800024_chbigterrysbits(Actor *actor)
         _chdoormake_entrypoint_8(actor, 0xE);
     }
     if (!_glcutDll_entrypoint_20() && is_replay && !retry_flag) {
-        func_8010108C(actor, 8, 0);
+        event_sendToActor(actor, 8, 0);
     }
 }
 
 s32 func_80800130_chbigterrysbits(Actor *this)
 {
     if (_glcutDll_entrypoint_20())
-        func_800FFAB0(this);
+        actor_mark_delete(this);
 }
 
 void func_80800160_chbigterrysbits(void *actor)
@@ -95,12 +95,12 @@ s32 func_808001A8_chbigterrysbits(Actor *actor, s32 msg, ActorCallbackData msg_d
 void func_8080022C_chbigterrysbits(actor) Actor *actor;
 {
     f32 pos[3];
-    func_800EE7F8(pos, (u8 *) actor + 4);
+    ml_vec3f_copy(pos, (u8 *) actor + 4);
     pos[1] -= 80.0f;
     _chexploder_entrypoint_3(actor, pos, 0xc);
     _subaddieaudioquick_entrypoint_2(actor, (u8 *) actor + 4,
                                      (void *) &D_80800458_chbigterrysbits);
-    func_800DA544(0x173);
+    flag_setValueTrue(0x173);
 }
 
 void func_8080029C_chbigterrysbits(Actor *actor)
@@ -108,10 +108,10 @@ void func_8080029C_chbigterrysbits(Actor *actor)
     s32 boss_defeated;
     s32 is_replay;
 
-    boss_defeated = func_800DA298(0xE5);
+    boss_defeated = flag_getValue(0xE5);
     is_replay = func_800D395C();
     if (_glcutDll_entrypoint_20()) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     } else {
         if (boss_defeated && !is_replay)
             func_80101FDC(actor, 4);

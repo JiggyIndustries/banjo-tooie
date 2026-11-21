@@ -28,7 +28,7 @@ typedef struct {
     u8 pad_0[0x1C];
     s32 groups_off;
 } VpFlickerModel;
-extern f32 func_800DC264(f32, f32);
+extern f32 rand2_fBounded(f32, f32);
 
 FlickerIndices *vpflicker_entrypoint_0(u8 *arg0, u8 *def)
 {
@@ -63,7 +63,7 @@ void vpflicker_entrypoint_2(VpFlickerState *state, VpFlickerModel *model)
     s32 i;
     s16 *group_idx;
 
-    state->factor += func_800DC264(-0.04f, 0.04f);
+    state->factor += rand2_fBounded(-0.04f, 0.04f);
     state->factor = state->factor > 1.0f ? 1.0f : state->factor;
     state->factor = state->factor < 0.8f ? 0.8f : state->factor;
     groups = (VpFlickerVertex *) ((u8 *) model + model->groups_off);

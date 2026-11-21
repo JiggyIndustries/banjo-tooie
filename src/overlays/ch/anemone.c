@@ -4,7 +4,7 @@
 
 extern int D_808008D8_chanemone[];
 extern void func_80102FDC(Actor *, f32);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void _subaddiecustomhits_entrypoint_0(void *param_0, void *param_1);
 extern void func_800E0AFC(void *param_0, s32 param_1, f32 param_2, void *param_3, f32 param_4,
                           f32 param_5);
@@ -20,18 +20,18 @@ extern u8 D_80800944_chanemone[];
 extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
 extern void _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
 extern void _subaddieaudioquick_entrypoint_3(Actor *, f32 *, void *, f32);
-extern int func_800D9078(f32 *);
-extern f32 func_800D8FF8(void);
-extern f32 func_800EEB40(f32 *, f32 *);
-extern f32 func_80013728(f32);
-extern f32 func_800F0D50(f32, f32, f32);
+extern int timer_reachedZero(f32 *);
+extern f32 time_getDelta(void);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
+extern f32 ml_absNormalizeAngle_f(f32);
+extern f32 ml_clamp_f(f32, f32, f32);
 extern f32 func_800F1FF0(f32, f32, f32, f32, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern Actor *func_80106790(Unk80132ED0 *);
 extern f32 func_800F1DF4(f32 *, f32 *);
 extern f32 func_800F1DCC(f32, f32);
-extern f32 func_800136E4(f32);
-extern s32 func_800EFFB4(f32 *, f32, f32 *);
+extern f32 ml_normalizeAngle_f(f32);
+extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
 extern s32 func_800B1F8C(void *, f32 *, f32 *, f32, s32, s32, f32 *, f32, s32, s32);
 void func_808005A0_chanemone();
 void func_808003A8_chanemone();
@@ -52,7 +52,7 @@ void func_8080000C_chanemone(Actor *anemone)
     if (func_8010D23C()) {
         if (anemone->unk70_10 != 1)
             deflect_flags = 30;
-        if (func_800F64A4(func_800F54E4(), 0x400))
+        if (character_includedInTransformMask(character_getActiveIndex(), 0x400))
             deflect_flags |= 2;
     }
     if (full_field) {
@@ -76,7 +76,7 @@ void func_8080000C_chanemone(Actor *anemone)
             }
             break;
         case 3:
-            if (func_800D9078(&anemone->unk58))
+            if (timer_reachedZero(&anemone->unk58))
                 func_80102424(anemone, 4);
             break;
         case 4:
@@ -85,7 +85,7 @@ void func_8080000C_chanemone(Actor *anemone)
             if (func_80101DDC(anemone)) {
                 func_80102424(anemone, 1);
                 _subaddieDll_entrypoint_4(anemone, 0);
-                func_8010A590(anemone);
+                actor_enableCollision(anemone);
             }
     }
 }
@@ -97,7 +97,7 @@ void func_80800260_chanemone(Actor *anemone)
     *(f32 *) &anemone->actorData[4] = 0.0f;
     anemone->unk50 = 0.0f;
     *(f32 *) &anemone->actorData[5] = 0.0f;
-    *(f32 *) &anemone->actorData[7] = func_800DC178(0.5f, 2.0f);
+    *(f32 *) &anemone->actorData[7] = rand_fBounded(0.5f, 2.0f);
     anemone->actorData[6] = _subaddiesect_entrypoint_1(anemone);
     _subaddiesect_entrypoint_2(anemone, anemone->actorData[6], 0);
 }
@@ -137,27 +137,27 @@ void func_808003A8_chanemone(anemone) Actor *anemone;
     Vec3f aim_pos;
     f32 angles[2];
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (func_8010D23C()) {
         func_8010D254(&player_pos);
-        func_800EE7F8(&aim_pos, anemone->position);
+        ml_vec3f_copy(&aim_pos, anemone->position);
         aim_pos.f[1] += anemone->scale + 200.0f;
-        func_800EF1B8(&aim_pos, anemone->rotation[1], anemone->scale * 300.0f);
-        if (func_800EEB40(&player_pos, &aim_pos) < 2250000.0f) {
+        ml_translateAngleDist(&aim_pos, anemone->rotation[1], anemone->scale * 300.0f);
+        if (ml_vec3f_distance_sq(&player_pos, &aim_pos) < 2250000.0f) {
             func_800F18FC(&aim_pos, &player_pos, angles);
             anemone->unk54 = angles[1] - anemone->rotation[1];
             anemone->unk50 = -angles[0];
-        } else if (func_800D9078(&((f32 *) anemone->actorData)[7])) {
-            anemone->unk54 = func_800DC178(-60.0f, 60.0f);
-            anemone->unk50 = func_800DC178(-50.0f, 50.0f);
-            ((f32 *) anemone->actorData)[7] = func_800DC178(0.5f, 2.0f);
+        } else if (timer_reachedZero(&((f32 *) anemone->actorData)[7])) {
+            anemone->unk54 = rand_fBounded(-60.0f, 60.0f);
+            anemone->unk50 = rand_fBounded(-50.0f, 50.0f);
+            ((f32 *) anemone->actorData)[7] = rand_fBounded(0.5f, 2.0f);
         }
     } else {
         anemone->unk54 = 0.0f;
         anemone->unk50 = 0.0f;
     }
-    anemone->unk54 = func_800F0D50(func_80013728(anemone->unk54), -60.0f, 60.0f);
-    anemone->unk50 = func_800F0D50(func_80013728(anemone->unk50), -50.0f, 50.0f);
+    anemone->unk54 = ml_clamp_f(ml_absNormalizeAngle_f(anemone->unk54), -60.0f, 60.0f);
+    anemone->unk50 = ml_clamp_f(ml_absNormalizeAngle_f(anemone->unk50), -50.0f, 50.0f);
     ((f32 *) anemone->actorData)[4] = func_800F1FF0(((f32 *) anemone->actorData)[4], anemone->unk54,
                                                     0.1f, (4.0f * dt), (60.0f * dt));
     ((f32 *) anemone->actorData)[5] = func_800F1FF0(((f32 *) anemone->actorData)[5], anemone->unk50,
@@ -174,7 +174,7 @@ s32 unk_1;
                 _subaddieaudioquick_entrypoint_2(anemone, anemone->position, D_80800954_chanemone);
                 func_80102424(anemone, 2);
                 _subaddieDll_entrypoint_4(anemone, 1);
-                func_8010A570(anemone);
+                actor_disableCollision(anemone);
                 break;
             case 3:
                 anemone->unk58 = 6.0f;
@@ -197,9 +197,9 @@ s32 func_80800648_chanemone(Unk80132ED0 *param_0, f32 *param_1, f32 param_2, s32
     actor = func_80106790(param_0);
     switch (func_800CB854(&unk_0)) {
         case 2:
-            func_800EE88C(dir, (s16 *) ((u8 *) param_0 + 0x1E));
-            func_800EF04C(dir, actor->position);
-            return func_800EFFB4(
+            ml_vec3s_to_vec3f(dir, (s16 *) ((u8 *) param_0 + 0x1E));
+            ml_vec3f_add(dir, actor->position);
+            return position_isWithinRangeOf(
                 dir, (u32) *(u16 *) ((u8 *) actor + 0x68) * 0.8f * actor->scale + param_2,
                 param_1);
         case 5:
@@ -213,7 +213,7 @@ s32 func_80800648_chanemone(Unk80132ED0 *param_0, f32 *param_1, f32 param_2, s32
             hit_data_alt = (void *) func_80103D98(param_0);
             if (!hit_data_alt)
                 return 0;
-            angle = func_800136E4(
+            angle = ml_normalizeAngle_f(
                 func_800F1DCC(func_800F1DF4(actor->position, param_1), actor->rotation[1]));
             if (angle < 90.0f)
                 param_4 = 12;

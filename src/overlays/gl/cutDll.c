@@ -50,7 +50,7 @@ void func_80800018_glcutDll(u32 new_state)
             func_800FE734(0);
             break;
         case 2:
-            if ((D_801275E8.cutscene_map != D_801275E8.return_map) || (func_800DA298(FLAG3_A52_UNK) != 0)) {
+            if ((D_801275E8.cutscene_map != D_801275E8.return_map) || (flag_getValue(FLAG3_A52_UNK) != 0)) {
                 if (D_801275E8.theme_music != 0) {
                     func_800FE844(2);
                     func_800FE734(1);
@@ -60,7 +60,7 @@ void func_80800018_glcutDll(u32 new_state)
                 }
                 func_800A7990(D_801275E8.cutscene_map, 0, D_801275E8.unk_10);
             }
-            func_800DA544(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
+            flag_setValueTrue(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
             if ((D_801275E8.unk_B == 0) && (D_801275E8.zone_music_suspended == 0)) {
                 func_800C78CC(1);
                 D_801275E8.zone_music_suspended = 1U;
@@ -69,7 +69,7 @@ void func_80800018_glcutDll(u32 new_state)
             break;
         case 3:
             if ((D_801275E8.state == 2) &&
-                ((D_801275E8.cutscene_map != D_801275E8.return_map) || (func_800DA298(FLAG3_A52_UNK) != 0)) &&
+                ((D_801275E8.cutscene_map != D_801275E8.return_map) || (flag_getValue(FLAG3_A52_UNK) != 0)) &&
                 (D_801275E8.unk_7 != 0)) {
                 func_80800000_glcutDll(1U);
                 func_8080000C_glcutDll(0U);
@@ -81,7 +81,7 @@ void func_80800018_glcutDll(u32 new_state)
             if (D_801275E8.unk_6 != 0) {
                 func_800D92F4();
             }
-            func_800DA524(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
+            flag_setValueFalse(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
             if ((D_801275E8.unk_B == 0) && (D_801275E8.zone_music_suspended != 0)) {
                 func_800C78CC(0);
                 D_801275E8.zone_music_suspended = 0U;
@@ -91,7 +91,7 @@ void func_80800018_glcutDll(u32 new_state)
             }
             func_8080000C_glcutDll(0U);
             D_801275E8.cutscene_id = 0;
-            func_800DA524(FLAG3_A52_UNK);
+            flag_setValueFalse(FLAG3_A52_UNK);
             break;
         case 5:
             if (D_801275E8.theme_music != 0) {
@@ -102,7 +102,7 @@ void func_80800018_glcutDll(u32 new_state)
                 func_800A8230();
             }
             func_800A7990(D_801275E8.return_map, 0, D_801275E8.unk_10);
-            func_800DA524(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
+            flag_setValueFalse(FLAG2_641_CUTSCENE_STORAGE_ACTIVE);
             if ((D_801275E8.unk_B == 0) && (D_801275E8.zone_music_suspended != 0)) {
                 func_800C78CC(0);
                 D_801275E8.zone_music_suspended = 0U;
@@ -112,7 +112,7 @@ void func_80800018_glcutDll(u32 new_state)
             }
             D_801275E8.cutscene_id = 0;
             D_801275E8.unk_D = 1;
-            func_800DA524(FLAG3_A52_UNK);
+            flag_setValueFalse(FLAG3_A52_UNK);
             break;
         case 6:
             if (D_801275E8.unk_9 != 0) {
@@ -134,7 +134,7 @@ void func_80800018_glcutDll(u32 new_state)
 void glcutDll_entrypoint_0(void)
 {
     func_80800018_glcutDll(1U);
-    glcutDll_entrypoint_10(func_800EA05C());
+    glcutDll_entrypoint_10(map_getCurrent());
     glcutDll_entrypoint_11(1U);
     func_80800000_glcutDll(0U);
     D_801275E8.theme_music = 1;
@@ -258,7 +258,7 @@ void glcutDll_entrypoint_16(void)
 
 void glcutDll_entrypoint_17(void)
 {
-    if (func_800EA05C() == D_801275E8.return_map) {
+    if (map_getCurrent() == D_801275E8.return_map) {
         func_80800018_glcutDll(4U);
         func_80800018_glcutDll(1U);
         return;
@@ -302,7 +302,7 @@ s32 glcutDll_entrypoint_20(void)
 
 void glcutDll_entrypoint_21(void)
 {
-    func_800DA544(FLAG3_A52_UNK);
+    flag_setValueTrue(FLAG3_A52_UNK);
 }
 
 void glcutDll_entrypoint_22(u32 cutscene_id)
@@ -312,7 +312,7 @@ void glcutDll_entrypoint_22(u32 cutscene_id)
 
 s32 glcutDll_entrypoint_23(void)
 {
-    if ((D_801275E8.cutscene_map != D_801275E8.return_map) && (func_800EA05C() == D_801275E8.cutscene_map)) {
+    if ((D_801275E8.cutscene_map != D_801275E8.return_map) && (map_getCurrent() == D_801275E8.cutscene_map)) {
         return 1;
     }
     return 0;

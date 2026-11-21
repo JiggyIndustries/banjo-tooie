@@ -9,10 +9,10 @@ typedef struct {
 extern void *func_800AE080(s32);
 extern void mlMtxRotatePYR(f32, f32, f32);
 extern Vec3f D_80801950_chnewfreezy;
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern void func_800EF5A0(f32 *, f32 *, f32, f32, f32);
-extern void func_800EE7F8(f32 *, f32 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 typedef struct {
     f32 pos[3];
     f32 rotation[3];
@@ -33,7 +33,7 @@ typedef struct {
     u8 pad_0[2];
 } FreezyConfig241;
 extern void func_800F18FC(f32 *, f32 *, f32 *);
-extern void func_800EF214(f32 *, f32, f32, f32);
+extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
 typedef struct {
     f32 pos[3];
     u8 pad_0[0x3C];
@@ -73,7 +73,7 @@ typedef struct {
 } FreezyPart_808000D4_chnewfreezy;
 extern f32 func_800F1DF4(void *, f32 *);
 extern void func_8010D254(f32 *);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800EEC30(f32 *, f32, f32, f32);
 extern void _sufreezy_entrypoint_4(Unk80132ED0 *, s32);
 typedef struct {
@@ -97,25 +97,25 @@ typedef struct {
     u32 active : 1;
     u32 pad_2 : 2;
 } FreezyLink;
-extern FreezyPart_808002C0_chnewfreezy *func_80100094(Actor *, s32);
-extern f32 func_800D8FF8(void);
+extern FreezyPart_808002C0_chnewfreezy *actor_getAdditionalMem(Actor *, s32);
+extern f32 time_getDelta(void);
 extern void _subaddiefade_entrypoint_3(Actor *);
 extern FreezyLink *_subaddielink_entrypoint_4(void *);
 extern void _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
-extern s32 func_800D9078(f32 *);
-extern s32 func_800DC128(s32, s32);
+extern s32 timer_reachedZero(f32 *);
+extern s32 rand_iBounded(s32, s32);
 extern void func_800E3980(f32 *);
 extern void func_800EEBF0(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void _fxtwinkle_entrypoint_1(f32 *, s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EE780(f32 *, f32 *, f32 *);
-extern void func_800EFA20(f32 *, f32 *, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
 extern s32 func_800BEF00(f32 *, f32 *, f32 *, s32);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern void func_800EFDE8(f32 *, f32 *, f32 *);
-extern void func_800EF368(f32 *, f32);
+extern void ml_vec3f_set_length(f32 *, f32);
 extern u8 D_8080195C_chnewfreezy[];
 extern u8 D_8080196C_chnewfreezy[];
 typedef struct {
@@ -142,14 +142,14 @@ void func_80800020_chnewfreezy(actor) u8 **actor;
 // Restores the frozen actor's saved state.
 void func_80800068_chnewfreezy(u8 *actor)
 {
-    func_8010A828(_subaddielink_entrypoint_4(func_80100094(actor, 1)),
+    func_8010A828(_subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 1)),
                   (u32) (u8) *(u8 *) ((s8 *) actor + 0x79) >> 4);
 }
 
 void func_808000AC_chnewfreezy(s32 actor)
 {
     _sufreezy_entrypoint_2();
-    func_8010A570(actor);
+    actor_disableCollision(actor);
 }
 
 // Shatters the ice: every chunk flies off with random velocity and spin.
@@ -164,7 +164,7 @@ void func_808000D4_chnewfreezy(actor) Actor *actor;
     f32 unk_4;
     f32 unk_5;
 
-    chunk = func_80100094(actor, 0);
+    chunk = actor_getAdditionalMem(actor, 0);
     if (actor->unk64_20) {
         return;
     }
@@ -178,13 +178,13 @@ void func_808000D4_chnewfreezy(actor) Actor *actor;
             chunk++;
         } else {
             unk_1 = func_800F1DF4(chunk, unk_0);
-            unk_2 = func_800DC178(-unk_4, unk_4);
-            unk_3 = func_800DC178(-unk_5, unk_5);
+            unk_2 = rand_fBounded(-unk_4, unk_4);
+            unk_3 = rand_fBounded(-unk_5, unk_5);
             func_800EEC30(chunk->vel, unk_2 + 130.0f, unk_3 + unk_1,
-                          func_800DC178(800.0f, 1000.0f));
-            chunk->angular_vel[0] = func_800DC178(-25.0f, 25.0f);
-            chunk->angular_vel[1] = func_800DC178(-25.0f, 25.0f);
-            chunk->angular_vel[2] = func_800DC178(-25.0f, 25.0f);
+                          rand_fBounded(800.0f, 1000.0f));
+            chunk->angular_vel[0] = rand_fBounded(-25.0f, 25.0f);
+            chunk->angular_vel[1] = rand_fBounded(-25.0f, 25.0f);
+            chunk->angular_vel[2] = rand_fBounded(-25.0f, 25.0f);
             chunk->state = 4;
             chunk->scale *= 0.6f;
             chunk++;
@@ -217,30 +217,30 @@ void func_808002C0_chnewfreezy(Actor *actor)
     f32 unk_3;
     FreezyLink *link;
 
-    chunk = func_80100094(actor, 0);
+    chunk = actor_getAdditionalMem(actor, 0);
     remaining = actor->unk6C_0;
     if (actor->unk64_20) {
         if (actor->unk54 < 5.0f) {
-            actor->unk54 += func_800D8FF8();
+            actor->unk54 += time_getDelta();
         } else {
             _subaddiefade_entrypoint_3(actor);
         }
     }
-    link = _subaddielink_entrypoint_4(func_80100094(actor, 1));
+    link = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 1));
     if (link) {
         if (!link->active) {
             func_80800068_chnewfreezy(actor);
             func_808000AC_chnewfreezy(actor);
         } else {
             _sudeflect_entrypoint_0(actor->position, 0.0f, actor->unk74_7 * 0.75f, 2);
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80800068_chnewfreezy(actor);
                 func_808000D4_chnewfreezy(actor);
                 func_808000AC_chnewfreezy(actor);
             }
         }
     }
-    sparkle_index = func_800DC128(0, actor->unk6C_0 * 5);
+    sparkle_index = rand_iBounded(0, actor->unk6C_0 * 5);
     for (i = 0; i < actor->unk6C_0; i++, chunk++) {
         // Matching: needed for the match.
         if (1) {
@@ -251,39 +251,39 @@ void func_808002C0_chnewfreezy(Actor *actor)
                     func_800E3980(unk_0);
                     func_800F18FC(chunk->pos, unk_0, unk_1);
                     for (j = 0; j < 2; j++) {
-                        unk_1[1] += func_800DC178(0.0f, 160.0f) - 80.0f;
+                        unk_1[1] += rand_fBounded(0.0f, 160.0f) - 80.0f;
                     }
                     func_800EEBF0(sparkle_pos, unk_1, chunk->scale * 25.0f);
-                    func_800EF04C(sparkle_pos, chunk->pos);
+                    ml_vec3f_add(sparkle_pos, chunk->pos);
                     _fxtwinkle_entrypoint_1(sparkle_pos, 0x9E5);
                 }
                 break;
             case 1:
-                chunk->progress = func_800F10B4(*(f32 *) &actor->actorData[3], chunk->grow_start,
+                chunk->progress = ml_map_f(*(f32 *) &actor->actorData[3], chunk->grow_start,
                                                chunk->grow_end, 0, 1.0f);
                 if (1.0f <= chunk->progress) {
                     chunk->state = 2;
                 }
                 chunk->scale = chunk->full_scale * chunk->progress;
-                func_800EFB24(offset, chunk->pos, chunk->origin);
-                func_800EF334(offset, chunk->progress);
-                func_800EE780(chunk->draw_pos, chunk->origin, offset);
+                ml_getdiff_vec3f(offset, chunk->pos, chunk->origin);
+                ml_vec3f_apply_scale(offset, chunk->progress);
+                ml_vec3f_sum(chunk->draw_pos, chunk->origin, offset);
                 break;
             case 4:
-                func_800EFA20(step, chunk->vel, func_800D8FF8());
-                func_800EE7F8(old_pos, chunk->draw_pos);
-                func_800EE780(new_pos, old_pos, step);
-                func_800EF04C(new_pos, step);
+                ml_getScaledVec3f(step, chunk->vel, time_getDelta());
+                ml_vec3f_copy(old_pos, chunk->draw_pos);
+                ml_vec3f_sum(new_pos, old_pos, step);
+                ml_vec3f_add(new_pos, step);
                 if (func_800BEF00(old_pos, new_pos, normal, 0x20020)) {
-                    speed = func_800EEF94(chunk->vel);
-                    unk_2 = func_800EEF94(step) * 2;
-                    unk_3 = func_800EEAD4(old_pos, new_pos);
+                    speed = ml_vec3f_magnitude(chunk->vel);
+                    unk_2 = ml_vec3f_magnitude(step) * 2;
+                    unk_3 = ml_vec3f_distance(old_pos, new_pos);
                     if (unk_3 < unk_2) {
-                        func_800EF334(step, unk_3 / unk_2 * 0.9f);
+                        ml_vec3f_apply_scale(step, unk_3 / unk_2 * 0.9f);
                     }
                     func_800EFDE8(chunk->vel, chunk->vel, normal);
-                    func_800EF368(chunk->vel, speed * 0.35f);
-                    func_800EF334(chunk->angular_vel, 0.35f);
+                    ml_vec3f_set_length(chunk->vel, speed * 0.35f);
+                    ml_vec3f_apply_scale(chunk->angular_vel, 0.35f);
                     if (speed < 250.0f) {
                         chunk->state = 5;
                     }
@@ -291,10 +291,10 @@ void func_808002C0_chnewfreezy(Actor *actor)
                     chunk->vel[0] *= 0.95f;
                     chunk->vel[2] *= 0.95f;
                     chunk->vel[1] -= 50.0f;
-                    func_800EF04C(chunk->rotation, chunk->angular_vel);
-                    func_800EF334(chunk->angular_vel, 0.99f);
+                    ml_vec3f_add(chunk->rotation, chunk->angular_vel);
+                    ml_vec3f_apply_scale(chunk->angular_vel, 0.99f);
                 }
-                func_800EF04C(chunk->draw_pos, step);
+                ml_vec3f_add(chunk->draw_pos, step);
                 break;
             case 3:
                 remaining--;
@@ -307,9 +307,9 @@ void func_808002C0_chnewfreezy(Actor *actor)
         _subaddiefade_entrypoint_3(actor);
     } else {
         *(f32 *) &actor->actorData[3] +=
-            (func_800D8FF8() * 450.0f) * *(f32 *) &actor->actorData[7];
+            (time_getDelta() * 450.0f) * *(f32 *) &actor->actorData[7];
     }
-    actor->unk50 += func_800D8FF8();
+    actor->unk50 += time_getDelta();
 }
 
 // Spreads the growth wave from the seed chunk along the skeleton.
@@ -323,7 +323,7 @@ void func_80800824_chnewfreezy(s32 actor, s32 skeleton, s32 count, s32 seed)
     u8 *seed_chunk;
     s32 i;
 
-    chunks = func_80100094(actor, 0);
+    chunks = actor_getAdditionalMem(actor, 0);
     i = 0;
     if (count > 0) {
         bones = (NFSlot *) ((skeleton + 8) ^ 0); // Matching: ^ 0 needed for the match.
@@ -338,8 +338,8 @@ void func_80800824_chnewfreezy(s32 actor, s32 skeleton, s32 count, s32 seed)
                 if (*(f32 *) (chunk + 0x58) == -1.0f && (seed == bone->parent || i == seed_bone->parent)) {
                     seed_chunk = chunks + seed * 0x60;
                     *(f32 *) (chunk + 0x54) = *(f32 *) (seed_chunk + 0x58);
-                    *(f32 *) (chunk + 0x58) = *(f32 *) (seed_chunk + 0x58) + func_800EEAD4(chunk, seed_chunk);
-                    func_800EE7F8(chunk + 0x24, seed_chunk);
+                    *(f32 *) (chunk + 0x58) = *(f32 *) (seed_chunk + 0x58) + ml_vec3f_distance(chunk, seed_chunk);
+                    ml_vec3f_copy(chunk + 0x24, seed_chunk);
                     func_80800824_chnewfreezy(actor, skeleton, count, i);
                 }
             }
@@ -364,7 +364,7 @@ void func_80800974_chnewfreezy(Actor *actor, s32 skeleton)
     u8 *chunk;
     f32 matrix[4][4];
 
-    chunk = func_80100094(actor, 0);
+    chunk = actor_getAdditionalMem(actor, 0);
     func_800AE290(*(s16 *) ((u8 *) actor->unk0 + 0x10), skeleton, func_800DF324());
     anim_data = func_800AE080(*(s16 *) ((u8 *) actor->unk0 + 0x10));
     for (i = 0; i < actor->unk6C_0; i++) {
@@ -384,7 +384,7 @@ void func_80800AA4_chnewfreezy(Actor *actor, s32 skeleton)
 {
     void *anim_data;
     u32 i;
-    u8 *chunk = (u8 *) func_80100094(actor, 0);
+    u8 *chunk = (u8 *) actor_getAdditionalMem(actor, 0);
     s32 bone;
     f32 matrix[4][4];
     Vec3f unit;
@@ -410,17 +410,17 @@ void func_80800BFC_chnewfreezy(Actor *actor, s32 skeleton)
     u32 i;
     u8 *chunk;
 
-    chunk = func_80100094(actor, 0);
+    chunk = actor_getAdditionalMem(actor, 0);
     func_800AE1E8(*(s16 *) ((u8 *) actor->unk0 + 0x10), skeleton, func_800DF324());
     anim_data = func_800AE080(*(s16 *) ((u8 *) actor->unk0 + 0x10));
     for (i = 0; i < actor->unk6C_0; i++) {
         func_800AE630(anim_data, skeleton, _dbskeleton_entrypoint_4(skeleton, i), chunk);
-        func_800EF334((f32 *) chunk, *(f32 *) &actor->actorData[7]);
+        ml_vec3f_apply_scale((f32 *) chunk, *(f32 *) &actor->actorData[7]);
         func_800EF5A0((f32 *) chunk, actor->rotation, ((f32 *) chunk)[0],
                       ((f32 *) chunk)[1], ((f32 *) chunk)[2]);
-        func_800EF04C(chunk, actor->position);
+        ml_vec3f_add(chunk, actor->position);
         *(f32 *) (chunk + 0x4C) = 0.0f;
-        func_800EE7F8((f32 *) (chunk + 0x24), (f32 *) chunk);
+        ml_vec3f_copy((f32 *) (chunk + 0x24), (f32 *) chunk);
         chunk += 0x60;
     }
 }
@@ -434,13 +434,13 @@ void func_80800D28_chnewfreezy(Actor *actor, void *skeleton)
     f32 dist;
     u32 i;
     s32 seed;
-    chunk = func_80100094(actor, 0);
+    chunk = actor_getAdditionalMem(actor, 0);
     max_dist = 0.0f;
     min_dist = 0.0f;
     seed = -1;
     for (i = 0; i < (*(u32 *) ((u8 *) actor + 0x6C) & 0x1FF);
          i++, chunk += 0x60) {
-        dist = func_800EEAD4((f32 *) actor->actorData, (f32 *) chunk);
+        dist = ml_vec3f_distance((f32 *) actor->actorData, (f32 *) chunk);
         if (!i || max_dist < dist)
             max_dist = dist;
         if (!i || dist < min_dist) {
@@ -450,7 +450,7 @@ void func_80800D28_chnewfreezy(Actor *actor, void *skeleton)
         *(f32 *) (chunk + 0x58) = -1.0f;
     }
     if (seed != -1) {
-        chunk = (u8 *) func_80100094(actor, 0) + seed * 0x60;
+        chunk = (u8 *) actor_getAdditionalMem(actor, 0) + seed * 0x60;
         *(f32 *) (chunk + 0x58) = 100.0f;
         *(f32 *) (chunk + 0x54) = 0.0f;
         func_80800824_chnewfreezy(actor, skeleton, *(u32 *) ((u8 *) actor + 0x6C) & 0x1FF,
@@ -468,7 +468,7 @@ void func_80800E74_chnewfreezy(Actor *actor, void *skeleton, FreezyConfig241 *co
     FreezyConfig241 *config;
     u32 k;
 
-    chunk = func_80100094(actor, 0);
+    chunk = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < actor->unk6C_0; i++, chunk++) {
         bone = _dbskeleton_entrypoint_4(skeleton, i);
         chunk->state = 3;
@@ -487,7 +487,7 @@ void func_80800E74_chnewfreezy(Actor *actor, void *skeleton, FreezyConfig241 *co
                         if (_dbskeleton_entrypoint_4(skeleton, k) == chunk->parent) {
                             func_800F18FC(
                                 chunk->pos,
-                                ((FreezyPart241 *) func_80100094(actor, 0))[k].pos,
+                                ((FreezyPart241 *) actor_getAdditionalMem(actor, 0))[k].pos,
                                 chunk->rotation);
                             chunk->rotation[2] = chunk->rotation[0];
                             chunk->rotation[0] = 0.0f;
@@ -497,19 +497,19 @@ void func_80800E74_chnewfreezy(Actor *actor, void *skeleton, FreezyConfig241 *co
                 } else {
                     switch (chunk->parent) {
                         case -4:
-                            func_800EF214(chunk->pos, chunk->rotation[0] + 45.0f,
+                            ml_translateAngleDist_3D(chunk->pos, chunk->rotation[0] + 45.0f,
                                           actor->rotation[1], chunk->full_scale * 25.0f);
                             break;
                         case -5:
-                            func_800EF214(chunk->pos, chunk->rotation[0] + 45.0f,
+                            ml_translateAngleDist_3D(chunk->pos, chunk->rotation[0] + 45.0f,
                                           chunk->rotation[1] + 90.0f, chunk->full_scale * 25.0f);
                             break;
                         case -3:
-                            func_800EF214(chunk->pos, chunk->rotation[0] + 90.0f,
+                            ml_translateAngleDist_3D(chunk->pos, chunk->rotation[0] + 90.0f,
                                           chunk->rotation[1] + 90.0f, chunk->full_scale * 25.0f);
                             break;
                         case -2:
-                            func_800EF214(chunk->pos, chunk->rotation[0] - 90.0f,
+                            ml_translateAngleDist_3D(chunk->pos, chunk->rotation[0] - 90.0f,
                                           chunk->rotation[1] + 90.0f, chunk->full_scale * 25.0f);
                     }
                 }
@@ -549,11 +549,11 @@ f32 func_808012F8_chnewfreezy(Actor *actor)
     u32 i;
     f32 reach;
 
-    chunk = func_80100094(actor, 0);
+    chunk = actor_getAdditionalMem(actor, 0);
     radius = 0.0f;
     for (i = 0; i < actor->unk6C_0; i++, chunk++) {
         if (chunk->state != 3) {
-            reach = func_800EEAD4((f32 *) &actor->actorData[4], chunk->pos) +
+            reach = ml_vec3f_distance((f32 *) &actor->actorData[4], chunk->pos) +
                       25.0f * chunk->full_scale;
             if (radius < reach)
                 radius = reach;
@@ -576,7 +576,7 @@ Actor *chnewfreezy_entrypoint_0(Unk80132ED0 *frozen_handle, s32 x, s32 y, s32 z)
     Vec3f angles;
 
     frozen = func_80106790(frozen_handle);
-    config_count = func_8010108C(frozen, 0x38, 0);
+    config_count = event_sendToActor(frozen, 0x38, 0);
     if (config_count <= 0) {
         return NULL;
     }
@@ -598,7 +598,7 @@ Actor *chnewfreezy_entrypoint_0(Unk80132ED0 *frozen_handle, s32 x, s32 y, s32 z)
         *(s16 *) ((u8 *) ice->unk0 + 0x10) = func_800AE020();
     }
     func_800DF41C(func_8008B4D4(func_80104248(frozen)));
-    if (func_8010108C(frozen, 0x94, 0) > 0) {
+    if (event_sendToActor(frozen, 0x94, 0) > 0) {
         func_80101038(angles.f);
         has_angles = 1;
         angle_x = angles.pos.x;
@@ -626,10 +626,10 @@ s32 unk_0;
     s32 models[3];
     u32 i;
     if (func_800E3E8C((f32 *) ((u8 *) actor + 0x28), (f32) actor->unk74_7)) {
-        part = func_80100094(actor, 0);
-        models[0] = func_800D674C(0x74C);
-        models[1] = func_800D674C(0x74D);
-        models[2] = func_800D674C(0x74E);
+        part = actor_getAdditionalMem(actor, 0);
+        models[0] = asset_load(0x74C);
+        models[1] = asset_load(0x74D);
+        models[2] = asset_load(0x74E);
         for (i = 0; i < actor->unk6C_0; i++, part++) {
             if (part->state != 3) {
                 if (_subaddiefade_entrypoint_0(actor) < 255)
@@ -663,8 +663,8 @@ s32 func_808017FC_chnewfreezy(Actor *actor, s32 msg, FreezyMessage arg)
             func_808000AC_chnewfreezy((s32) actor);
             return 1;
         case 0x95:
-            if (!_subaddielink_entrypoint_3(func_80100094(actor, 1)))
-                func_800FFAB0(actor);
+            if (!_subaddielink_entrypoint_3(actor_getAdditionalMem(actor, 1)))
+                actor_mark_delete(actor);
             break;
         default:
             return 0;

@@ -41,7 +41,7 @@ void func_800A21C8(u8 *player)
     u8 *state;
     u8 *entry;
 
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     index = 0;
     if (*(s16 *) D_80119270 != -1) {
         while (1) {
@@ -109,8 +109,8 @@ void func_800A235C(void *player)
     func_800A1F0C(player, floor_tint);
     func_800A2314(player, floor_tint);
     range = func_80092B8C(player, pos);
-    func_8009C128(player, unk_0);
-    func_800EF04C(pos, unk_0);
+    player_getCoords(player, unk_0);
+    ml_vec3f_add(pos, unk_0);
     light_count = func_800B3494(STATE(player)->light_set, pos, range);
     func_800B37A4(STATE(player)->light_set, &first, &end);
     if (light_count < STATE(player)->limit && STATE(player)->enabled) {
@@ -120,8 +120,8 @@ void func_800A235C(void *player)
                                      light_count ? first->distance : 500.0f);
     }
     if (light_count) {
-        func_800EE830(target, first->color);
-        func_800EE830(first->color, STATE(player)->color);
+        ml_vec3i_copy(target, first->color);
+        ml_vec3i_copy(first->color, STATE(player)->color);
         // Step the stored color toward the target by 40 per frame.
         for (i = 0; i < 3; i++) {
             if (first->color[i] < target[i]) {
@@ -134,7 +134,7 @@ void func_800A235C(void *player)
                     first->color[i] = target[i];
             }
         }
-        func_800EE830(STATE(player)->color, first->color);
+        ml_vec3i_copy(STATE(player)->color, first->color);
     }
 }
 

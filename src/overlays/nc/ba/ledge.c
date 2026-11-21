@@ -2,7 +2,7 @@
 // while the player hangs from or climbs onto a ledge.
 #include "nc/ba/ledge.h"
 
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 func_80115358(void *, f32);
 extern f32 func_80115750(void *, f32);
 extern f32 func_80112C3C(void *, f32);
@@ -46,8 +46,8 @@ void ncbaledge_entrypoint_2(void *cam)
 
     func_80800020_ncbaledge(cam, target);
     func_801107F0(cam, pos);
-    func_800EFB24(offset, pos, target);
-    dist = func_800EEF94(offset);
+    ml_getdiff_vec3f(offset, pos, target);
+    dist = ml_vec3f_magnitude(offset);
     func_800F1A88(offset, angles);
     dist = func_80115358(cam, dist);
     angles[0] = func_80115750(cam, angles[0]);
@@ -56,7 +56,7 @@ void ncbaledge_entrypoint_2(void *cam)
     func_80112D08(cam, 5, center_yaw - 45.0f, center_yaw + 45.0f);
     angles[1] = func_80112C3C(cam, angles[1]);
     func_800EEBF0(offset, angles, dist);
-    func_800EE780(pos, target, offset);
+    ml_vec3f_sum(pos, target, offset);
     if (func_80111CC8(cam, pos) &&
         (func_801138A0(cam) || func_80115580(cam, target)) && func_801138F4(cam)) {
         func_80110F44(cam);

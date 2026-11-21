@@ -2,9 +2,9 @@
 // returns the nearest one, its position and counts; used by actors and cameras.
 #include "common.h"
 
-extern void func_800EE84C();
+extern void ml_vec3i_to_vec3f();
 extern void **func_800BDD24(s32 *);
-extern s32 func_800EEB40;
+extern s32 ml_vec3f_distance_sq;
 extern s32 func_800EFC7C;
 void func_800BE554();
 void func_800BD64C(s32 *, f32 *);
@@ -17,8 +17,8 @@ typedef struct Mass46CubeCoords {
     s32 z;
 } Mass46CubeCoords;
 extern void *func_800E9BF4(void *, s32);
-extern void func_800EFD24(f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_clear(f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 s32 gccubesearch_entrypoint_7();
 s32 gccubesearch_entrypoint_8();
 s32 gccubesearch_entrypoint_14();
@@ -64,7 +64,7 @@ s32 gccubesearch_entrypoint_3(s32 id, f32 out[3])
     if (!gccubesearch_entrypoint_2(id, pos)) {
         return 0;
     }
-    func_800EE84C(out, pos);
+    ml_vec3i_to_vec3f(out, pos);
     return 1;
 }
 
@@ -150,7 +150,7 @@ f32 *pos;
     s32 cell_pos[3];
 
     count = 0;
-    func_800EE904(cell_pos, pos);
+    ml_vec3f_to_vec3i(cell_pos, pos);
     cube_ptr = func_800BDD24(cell_pos);
     for (; *cube_ptr; cube_ptr++) {
         count +=
@@ -220,7 +220,7 @@ f32 (*dist_fn)(void *, f32 *);
     f32 dist;
     s32 count;
 
-    func_800EFD24(out);
+    ml_vec3f_clear(out);
     best_dist = 3.402823466e+38f;
     count = gccubesearch_entrypoint_11(id, positions, 40);
     if (count == 0) {
@@ -231,7 +231,7 @@ f32 (*dist_fn)(void *, f32 *);
 
 if (dist < best_dist) {
     best_dist = dist;
-    func_800EE7F8(out, positions[i]);
+    ml_vec3f_copy(out, positions[i]);
 }
 
 }
@@ -243,7 +243,7 @@ return 1;
 
 void gccubesearch_entrypoint_12(s32 out, s32 id, s32 ref)
 {
-    func_80800590_gccubesearch(out, id, ref, &func_800EEB40);
+    func_80800590_gccubesearch(out, id, ref, &ml_vec3f_distance_sq);
 }
 
 int gccubesearch_entrypoint_13(s32 out, s32 id, s32 ref)

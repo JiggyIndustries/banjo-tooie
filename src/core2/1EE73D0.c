@@ -15,8 +15,8 @@ extern void anctrl_start(void *);
 extern void func_8008B10C(void *, f32);
 extern void func_8008B188(void *, s32);
 extern void func_8008B4A8(void *, s32);
-extern f32 func_800DC0C0(void);
-extern s32 func_800DC298(f32);
+extern f32 rand_f(void);
+extern s32 rand_percentChance(f32);
 extern u8 *func_80104148();
 extern u8 *func_80104268();
 extern s32 func_800AE020(void);
@@ -25,7 +25,7 @@ typedef struct {
     u8 pad[0x74];
     u32 unused : 4, enabled : 1, rest : 27;
 } LocalActor;
-extern u8 *func_800A7180(void);
+extern u8 *graphics_getGraphicsBuffer(void);
 typedef struct {
     s16 id, pad2;
     u16 flags, pad6;
@@ -54,13 +54,13 @@ void func_8010DAE0(void *anctrl, s32 slot)
     if (flags & 0x10)
         func_8008B188(anctrl, 0);
     if (flags & 0x800)
-        func_8008B188(anctrl, func_800DC298(0.5f) ? 1 : 0);
+        func_8008B188(anctrl, rand_percentChance(0.5f) ? 1 : 0);
     if (flags & 0x40)
         func_8008B10C(anctrl, 0);
     if (flags & 0x80)
         func_8008B10C(anctrl, 0.999f);
     if (flags & 0x400)
-        func_8008B10C(anctrl, func_800DC0C0());
+        func_8008B10C(anctrl, rand_f());
     anctrl_start(anctrl);
 }
 
@@ -128,7 +128,7 @@ void func_8010DD20(u8 *actor, s32 slot, u8 *unk_0)
                 unk_2 = func_800B27E0(unk_0);
                 func_8008C200(*(s16 *) entry, unk_2, func_8008AEDC(anctrl));
                 if ((*(u16 *) (D_80124744 + slot * 8) & 3) == 2) {
-                    unk_1 = func_800A7180();
+                    unk_1 = graphics_getGraphicsBuffer();
                     *(s32 *) (entry + 0x10) = *(s32 *) (unk_1 + 4) + 0x40;
                     func_800AE598(func_800AE080(*(s16 *) entry), unk_1 + 4);
                 }

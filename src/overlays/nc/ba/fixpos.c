@@ -4,7 +4,7 @@
 
 extern void func_801124D0();
 extern u32 func_80110840(void *);
-extern f32 func_800F5628(u32);
+extern f32 character_getGroundHeight(u32);
 extern f32 func_800F5E7C(u32);
 extern f32 func_80115460(void *);
 
@@ -42,11 +42,11 @@ f32 func_8080003C_ncbafixpos(void *cam)
     f32 height;
 
     player = func_80110840(cam);
-    func_800F5628(player);
+    character_getGroundHeight(player);
     if (func_800F71D4(player)) {
         height = func_800F5E7C(player);
     } else {
-        height = func_800F5628(player);
+        height = character_getGroundHeight(player);
     }
     return func_80115460(cam) + height;
 }
@@ -59,7 +59,7 @@ void ncbafixpos_entrypoint_3(FixedCameraNode *cam)
     f32 unk_0[3];
     if (!cam->data->disabled) {
         func_801107F0(cam, pos);
-        func_800EE7F8(unk_0, cam->data->unk_C);
+        ml_vec3f_copy(unk_0, cam->data->unk_C);
         pos[0] = cam->data->position[0];
         pos[2] = cam->data->position[2];
         if (cam->data->fixed_height)

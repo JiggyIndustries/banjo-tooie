@@ -26,14 +26,14 @@ s32 func_80800000_gccollectDll(void)
     if (level == 0x13) {
         return 0x5B;
     }
-    jiggy = func_800D0820(1);
-    if (func_800D0894(1) >= jiggy) {
+    jiggy = collectable_getStartIdx(1);
+    if (collectable_getTotalCount(1) >= jiggy) {
         do {
             if (func_800D06D4(jiggy, 1) == level) {
                 return jiggy;
             }
             jiggy += 1;
-        } while (func_800D0894(1) >= jiggy);
+        } while (collectable_getTotalCount(1) >= jiggy);
     }
     return -1;
 }
@@ -45,19 +45,19 @@ void gccollectDll_entrypoint_0(s32 category)
     s32 flag_2;
     s32 i;
 
-    i = func_800D0820(category);
-    if (i < func_800D0894(category)) {
+    i = collectable_getStartIdx(category);
+    if (i < collectable_getTotalCount(category)) {
         do {
-            flag = func_800D0A80(i, category);
+            flag = collectable_getCollectedFlag(i, category);
             if (flag != 0) {
-                func_800DA524(flag);
+                flag_setValueFalse(flag);
             }
-            flag_2 = func_800D0908(i, category);
+            flag_2 = collectable_getSpawnFlag(i, category);
             if (flag_2 != 0) {
-                func_800DA524(flag_2);
+                flag_setValueFalse(flag_2);
             }
             i += 1;
-        } while (i < func_800D0894(category));
+        } while (i < collectable_getTotalCount(category));
     }
 }
 
@@ -93,7 +93,7 @@ void gccollectDll_entrypoint_4(void)
 
     func_800CF870(first_jiggy);
     if (first_jiggy != -1) {
-        fix_arg = func_800CFA90();
+        fix_arg = collectable_setJinjoPattern();
         for (i = first_jiggy; i < first_jiggy + 0xA; i++) {
             func_800D0778(i, 1, D_80800C0C_gccollectDll);
             func_800D05E4(i, 1, 0);
@@ -113,11 +113,11 @@ void gccollectDll_entrypoint_5(void)
 
     if (func_800CF87C() != -1) {
         for (i = 0; i < 0x16; i += 2) {
-            if ((func_800D0B68((u32) D_80800BE0_gccollectDll[i],
+            if ((collectable_isCollected((u32) D_80800BE0_gccollectDll[i],
                                (u32) D_80800BE0_gccollectDll[i + 1]) == 0) &&
-                (func_800D0A9C((u32) D_80800BE0_gccollectDll[i],
+                (collectable_isSpawned((u32) D_80800BE0_gccollectDll[i],
                                (u32) D_80800BE0_gccollectDll[i + 1]) != 0)) {
-                func_800D0B38(D_80800BE0_gccollectDll[i], D_80800BE0_gccollectDll[i + 1]);
+                collectable_setSpawnedFalse(D_80800BE0_gccollectDll[i], D_80800BE0_gccollectDll[i + 1]);
             }
         }
     }
@@ -182,10 +182,10 @@ s32 func_808003E0_gccollectDll(void *buffer, void *word_pos)
     n = 0;
     first_jiggy = func_800CF87C();
     for (i = first_jiggy; i < first_jiggy + 10; i++) {
-        if (!func_800D0B68(i, 1) && (flag = func_800D0908(i, 1))) {
+        if (!collectable_isCollected(i, 1) && (flag = collectable_getSpawnFlag(i, 1))) {
             map = func_800D0684(i, 1);
-            if (func_800EA05C() == map && !func_808002C4_gccollectDll(i, 1) &&
-                func_800DA298(flag))
+            if (map_getCurrent() == map && !func_808002C4_gccollectDll(i, 1) &&
+                flag_getValue(flag))
                 n++;
         }
     }
@@ -197,14 +197,14 @@ s32 func_808003E0_gccollectDll(void *buffer, void *word_pos)
     *(s16 *) cursor = n;
     cursor += 4;
     for (j = first_jiggy, n = 0; j < first_jiggy + 10; j++, n++) {
-        if (!func_800D0B68(j, 1) && (flag_2 = func_800D0908(j, 1))) {
+        if (!collectable_isCollected(j, 1) && (flag_2 = collectable_getSpawnFlag(j, 1))) {
             map = func_800D0684(j, 1);
-            if (func_800EA05C() == map && !func_808002C4_gccollectDll(j, 1) &&
-                func_800DA298(flag_2)) {
+            if (map_getCurrent() == map && !func_808002C4_gccollectDll(j, 1) &&
+                flag_getValue(flag_2)) {
                 *(s16 *) cursor = n;
                 cursor += 2;
-                func_800D07CC(j, 1, pos);
-                func_800EE940(cursor, pos);
+                collectable_getJiggyCoords(j, 1, pos);
+                ml_vec3f_to_vec3s(cursor, pos);
                 cursor += 6;
             }
         }
@@ -227,7 +227,7 @@ void func_808005BC_gccollectDll(u32 jiggy, Prop *prop)
     func_800D05E4((s32) jiggy, 1, (s32) actor->unk0);
     func_800CFBC8(actor, jiggy, 1, 0);
     if ((_glreflight_entrypoint_0() & 0xFF) != 0xFE) {
-        func_8010A570(actor);
+        actor_disableCollision(actor);
     }
 }
 
@@ -246,7 +246,7 @@ s32 func_80800660_gccollectDll(void *buffer, void *word_pos)
     for (i = 0; i < count; i++) {
         rel_jiggy = *cursor++;
         jiggy = func_800CF87C() + rel_jiggy;
-        if (func_800D0A9C(jiggy, 1) && !func_800D0B68(jiggy, 1)) {
+        if (collectable_isSpawned(jiggy, 1) && !collectable_isCollected(jiggy, 1)) {
             func_808005BC_gccollectDll(jiggy, cursor);
         }
         cursor += 3;
@@ -281,13 +281,13 @@ void func_808007D8_gccollectDll(Prop *prop)
 {
     f32 pos[3];
 
-    if ((func_800D0A9C((u32) prop->FlagOrRotation, 1U) != 0) &&
-        (func_800D0B68((u32) prop->FlagOrRotation, 1U) == 0) &&
+    if ((collectable_isSpawned((u32) prop->FlagOrRotation, 1U) != 0) &&
+        (collectable_isCollected((u32) prop->FlagOrRotation, 1U) == 0) &&
         (func_800D0634((u32) prop->FlagOrRotation, 1) == 0)) {
         func_808005BC_gccollectDll((u32) prop->FlagOrRotation, prop);
         return;
     }
-    func_800EE88C(pos, prop->position);
+    ml_vec3s_to_vec3f(pos, prop->position);
     func_800D0778(prop->FlagOrRotation, 1, &pos);
 }
 
@@ -296,14 +296,14 @@ Actor *func_80800890_gccollectDll(Prop *prop, u32 category)
 {
     s32 pos[3];
     s32 actor;
-    if ((func_800D0A9C(prop->FlagOrRotation, category) != 0) &&
-        (func_800D0B68(prop->FlagOrRotation, category) == 0)) {
+    if ((collectable_isSpawned(prop->FlagOrRotation, category) != 0) &&
+        (collectable_isCollected(prop->FlagOrRotation, category) == 0)) {
         pos[0] = (s32) prop->position[0];
         pos[1] = (s32) prop->position[1];
         pos[2] = (s32) prop->position[2];
         actor = func_80108C90(D_80800C18_gccollectDll[category], pos, prop->FlagOrRotation, prop);
         if ((_glreflight_entrypoint_0() & 0xFF) != 0xFE) {
-            func_8010A570(actor);
+            actor_disableCollision(actor);
         }
         return actor;
     }

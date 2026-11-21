@@ -100,7 +100,7 @@ typedef struct {
     s16 cube_id;
 } MarkerRef;
 extern MarkerEntry *func_800E99E0(void);
-extern s32 func_800DC214(s32, s32, s32 *);
+extern s32 rand2_iBounded(s32, s32, s32 *);
 extern s32 func_800BD948(void *);
 // TU-NOTE: D_80132ED0 is the marker pool: 200 markers of 0x30 bytes (0x2580 bytes), a
 // 25-byte allocation bitmap at +0x2580 and the running marker id at +0x259C.
@@ -142,7 +142,7 @@ typedef struct {
     u32 local_2 : 9;
     u32 pad3 : 14;
 } MarkerEC124;
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 typedef struct {
     u8 pad0[0x14];
     u16 unk14;
@@ -461,7 +461,7 @@ void func_800EBC0C(void *cube, s32 *pos, MarkerRef *marker, s32 param_3)
     entry->field_B1 = param_3;
     entry->field_A = 0;
     entry->field_B5 = 0;
-    entry->room = func_800DC214(0, 0x20, pos);
+    entry->room = rand2_iBounded(0, 0x20, pos);
     marker->entry = entry;
     marker->cube_id = func_800BD948(cube);
 }
@@ -565,7 +565,7 @@ MarkerCreate *func_800EBED4(s32 *pos, s32 param_1, s32 param_2, s32 param_3)
 int func_800EBF8C(s32 param_0, s32 param_1, s32 param_2, s32 param_3)
 {
     f32 pos[3];
-    func_800EE904(pos, param_0 | 0);
+    ml_vec3f_to_vec3i(pos, param_0 | 0);
     func_800EBED4(pos, param_1, param_2, param_3);
 }
 
@@ -607,15 +607,15 @@ void func_800EC058(s32 *pos, MarkerMove *marker)
 int func_800EC0EC(s32 param_0, s32 marker)
 {
     f32 pos[3];
-    func_800EE904(pos, param_0 | 0);
+    ml_vec3f_to_vec3i(pos, param_0 | 0);
     func_800EC058(pos, marker);
 }
 
 void func_800EC124(void *param_0, MarkerEC124 *marker, f32 *param_2)
 {
-    marker->local_0 = func_800136E4(param_2[0]);
-    marker->local_1 = func_800136E4(param_2[1]);
-    marker->local_2 = func_800136E4(param_2[2]);
+    marker->local_0 = ml_normalizeAngle_f(param_2[0]);
+    marker->local_1 = ml_normalizeAngle_f(param_2[1]);
+    marker->local_2 = ml_normalizeAngle_f(param_2[2]);
     func_800EC0EC(param_0, marker);
 }
 
@@ -657,7 +657,7 @@ void func_800EC370(u8 **marker, u8 *pos_out)
 
 void func_800EC398(s32 *marker, s32 out)
 {
-    func_800EE88C(out, *(s32 *) (marker + 0) + 0x4);
+    ml_vec3s_to_vec3f(out, *(s32 *) (marker + 0) + 0x4);
 }
 
 // Calls the callback stored in the marker.
@@ -673,7 +673,7 @@ int func_800EC3E8(Actor *marker)
         return 0;
     }
     {
-        return func_800D674C(*(u16 *) ((char *) marker + 0x14) | 0);
+        return asset_load(*(u16 *) ((char *) marker + 0x14) | 0);
     }
 }
 
@@ -685,7 +685,7 @@ s32 func_800EC428(S_EC428 *marker)
     if ((marker->unk14 == 0) || (marker->unk14 == 0xFFFF)) {
         return 0;
     }
-    return func_800D674C(marker->unk14);
+    return asset_load(marker->unk14);
 }
 
 f32 func_800EC48C(S_EC48C *marker)
@@ -712,13 +712,13 @@ f32 func_800EC504(u8 *marker)
         return 1.0f;
     }
     unk_0 = func_800D73CC(*(u16 *) (marker + 0x14));
-    model = func_800D674C(*(u16 *) (marker + 0x14));
+    model = asset_load(*(u16 *) (marker + 0x14));
     if (model == 0) {
         return 1.0f;
     }
     func_800D62E4(*(u16 *) (marker + 0x14), model);
     func_800B237C(func_800B2840(model), &center_x, &radius);
-    func_800EE940(marker + 0x1E, &center_x);
+    ml_vec3f_to_vec3s(marker + 0x1E, &center_x);
     if (unk_0 == 0) {
         func_800D6CEC(*(u16 *) (marker + 0x14));
     }
@@ -757,13 +757,13 @@ f32 func_800EC75C(s32 marker, s32 param_1)
     f32 pos[3];
     u8 *bytes = (u8 *) marker;
     radius = func_800EC708(marker);
-    func_800EE88C(param_1, bytes + 0x1e);
+    ml_vec3s_to_vec3f(param_1, bytes + 0x1e);
     if (*(u16 *) (bytes + 0x18) & 1) {
         u8 *object = func_80106790(bytes);
-        func_800EF334(param_1, *(s32 *) (object + 0x38));
+        ml_vec3f_apply_scale(param_1, *(s32 *) (object + 0x38));
     }
     func_800EC398(bytes, pos);
-    func_800EF04C(param_1, pos);
+    ml_vec3f_add(param_1, pos);
     return radius;
 }
 

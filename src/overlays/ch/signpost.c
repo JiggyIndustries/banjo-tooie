@@ -45,14 +45,14 @@ void func_80800058_chsignpost(Actor *actor)
     state = actor->unk70_10;
     switch (state) {
         case 1:
-            if (!func_800DA298(0x3A)) {
+            if (!flag_getValue(0x3A)) {
                 if (func_8010CAC0(actor->position, 0x15E) &&
                     func_8010CD88(actor, 360.0f, 70.0f) &&
-                    func_800F4B8C(func_800F54E4(), -1, 0)) {
+                    func_800F4B8C(character_getActiveIndex(), -1, 0)) {
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x16C2, 0xE, actor->position,
                                                   0x28);
                     func_80101FDC(actor, 2);
-                    func_800DA544(0x3A);
+                    flag_setValueTrue(0x3A);
                 }
             } else {
                 unk_0 = (*(u32 *) ((u8 *) actor + 0x70) & 1) ? 4 : 0;
@@ -108,7 +108,7 @@ int func_80800274_chsignpost(actor) volatile s32 actor[3];
 
     text_id = actor[10] + 0x1686;
     if ((text_id >= 0x16B7) && (text_id < 0x16BF)) {
-        if (func_800D3E40(6, text_id) == 0) {
+        if (cheat_isActive(6, text_id) == 0) {
             text_id = 0x16BF;
         }
     }

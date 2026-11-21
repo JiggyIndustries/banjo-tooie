@@ -22,10 +22,10 @@ s32 func_80800000_bsmumcast(PlayerState *self, s32 state)
             baanim_playForDuration_loopSmooth(self, 0x4A1, 1.71f);
             func_8009EAA0(1);
             func_800FC6B0(0x60);
-            func_800DA544(0x9DE);  // flag read by the Mumbo pad
+            flag_setValueTrue(0x9DE);  // flag read by the Mumbo pad
             break;
         case 3:
-            func_800DA3B8(0x9DF, 0);  // clear the completion flag
+            flag_setValue(0x9DF, 0);  // clear the completion flag
             baanim_playForDuration_onceSmooth(self, 0xFB, 3.0f);
             func_8009DB04(self, 0x3FE, 1.0f, 0x7FFF);
             func_800FCAE0(0x60, 0, 0x708);
@@ -112,7 +112,7 @@ void bsmumcast_entrypoint_3(PlayerState *self)
             break;
         case 2:
             // Wait for the spell target to set the completion flag.
-            if (func_800DA298(0x9DF))
+            if (flag_getValue(0x9DF))
                 func_80800000_bsmumcast(self, 3);
             break;
         case 3:
@@ -121,7 +121,7 @@ void bsmumcast_entrypoint_3(PlayerState *self)
                 func_800A0DA0(self, 0);
             }
             if (baanim_isAt(self, 0.2f))
-                func_800DA544(0x9F3);
+                flag_setValueTrue(0x9F3);
             if (baanim_isStopped(self)) {
                 if (func_8008E124(self))
                     next_state = _badata_entrypoint_32(self);

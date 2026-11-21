@@ -53,7 +53,7 @@ s32 func_800D2054(s32 mode, s32 id, s32 value)
     }
     if (result == 1) {
         if (func_800D395C())
-            func_800DA544(0xD54);
+            flag_setValueTrue(0xD54);
         *record = value;
     }
     return result;

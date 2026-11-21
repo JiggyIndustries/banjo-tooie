@@ -5,9 +5,9 @@
 
 extern void func_8009BC08(PlayerState *, f32 *);
 extern void func_8009BB24(PlayerState *, f32 *);
-extern f32 func_800D8FF8(void);
-extern void func_800EF334(f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern f32 time_getDelta(void);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void func_8009B98C(PlayerState *, f32 *);
 
 s32 bamoveledge_entrypoint_0()
@@ -31,7 +31,7 @@ void bamoveledge_entrypoint_3(PlayerState *player)
 
     func_8009BC08(player, pos);
     func_8009BB24(player, velocity);
-    func_800EF334(velocity, func_800D8FF8());
-    func_800EF04C(pos, velocity);
+    ml_vec3f_apply_scale(velocity, time_getDelta());
+    ml_vec3f_add(pos, velocity);
     func_8009B98C(player, pos);
 }

@@ -4,9 +4,9 @@
 
 #define OD(n) (((f32 *) param_0->actorData)[n])
 extern int D_80800920_chpotogoldbits[];
-extern void func_800EE7F8(f32 *, f32 *);
-extern s32 func_800F54E4(void);
-extern void func_800F5A00(s32, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern s32 character_getActiveIndex(void);
+extern void character_getCoords(s32, f32 *);
 extern void func_80101FDC(Actor *, s32);
 extern int D_80800988_chpotogoldbits[];
 extern int _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
@@ -17,12 +17,12 @@ extern u8 D_80800968_chpotogoldbits[];
 extern u8 D_80800978_chpotogoldbits[];
 extern void func_80103110(Actor *, s32);
 extern void _subaddieaudioquick_entrypoint_2();
-extern s32 func_800D90A4(f32 *);
+extern s32 timer_reachedZero_dupe(f32 *);
 extern void _subaddieaudioloop_entrypoint_4();
-extern s32 func_800D91EC(f32 *, f32);
+extern s32 timer_reachedValueInc(f32 *, f32);
 extern void _subaddieaudioloop_entrypoint_2(Actor *);
 extern void func_800FFA88(Unk80132ED0 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 extern f32 func_80013970(f32);
@@ -40,7 +40,7 @@ s32 func_80800000_chpotogoldbits(Actor *this)
 s32 func_80800030_chpotogoldbits(void *this, s32 next_state)
 {
     if (next_state == 7) {
-        func_80101180(0x408, 7, 0);
+        event_sendToActorsOfType(0x408, 7, 0);
         return 1;
     }
     _chswitch_entrypoint_10(this, next_state);
@@ -56,15 +56,15 @@ void func_8080007C_chpotogoldbits(actor) Actor *actor;
 {
     f32 unk_0[3];
 
-    func_800EE7F8((f32 *) &actor->actorData[4], actor->position);
-    func_800EE7F8((f32 *) actor->actorData, actor->position);
-    if (func_800EA05C() == 0x136) {
+    ml_vec3f_copy((f32 *) &actor->actorData[4], actor->position);
+    ml_vec3f_copy((f32 *) actor->actorData, actor->position);
+    if (map_getCurrent() == 0x136) {
         ((f32 *) actor->actorData)[1] -= 500.0f;
         ((f32 *) actor->actorData)[3] = 0.0f;
         actor->unk54 = 3.0f;
         return;
     }
-    func_800F5A00(func_800F54E4(), unk_0);
+    character_getCoords(character_getActiveIndex(), unk_0);
     if (func_800EA090() == 1 && actor->position[1] <= unk_0[1]) {
         ((f32 *) actor->actorData)[1] -= 2000.0f;
         ((f32 *) actor->actorData)[3] = 0.0f;
@@ -89,7 +89,7 @@ void func_80800188_chpotogoldbits(Actor *param_0)
                 _subaddieaudioquick_entrypoint_2(param_0, param_0->position,
                                                  D_80800978_chpotogoldbits);
             }
-            if (func_800D90A4(&OD(7))) {
+            if (timer_reachedZero_dupe(&OD(7))) {
                 func_80101FDC(param_0, 3);
             }
             _subaddieaudioloop_entrypoint_4(param_0, param_0->position, 1,
@@ -98,7 +98,7 @@ void func_80800188_chpotogoldbits(Actor *param_0)
         case 3:
             _subaddieaudioloop_entrypoint_4(param_0, param_0->position, 1,
                                             D_80800968_chpotogoldbits);
-            if (func_800D91EC(&OD(3), param_0->unk54)) {
+            if (timer_reachedValueInc(&OD(3), param_0->unk54)) {
                 _subaddieaudioloop_entrypoint_2(param_0);
                 _subaddieaudioquick_entrypoint_2(param_0, param_0->position,
                                                  D_80800978_chpotogoldbits);
@@ -114,7 +114,7 @@ void func_80800188_chpotogoldbits(Actor *param_0)
                 _subaddieaudioquick_entrypoint_2(param_0, param_0->position,
                                                  D_80800978_chpotogoldbits);
             }
-            if (func_800D90A4(&OD(7))) {
+            if (timer_reachedZero_dupe(&OD(7))) {
                 func_80101FDC(param_0, 6);
             }
             _subaddieaudioloop_entrypoint_4(param_0, param_0->position, 1,
@@ -123,7 +123,7 @@ void func_80800188_chpotogoldbits(Actor *param_0)
         case 6:
             _subaddieaudioloop_entrypoint_4(param_0, param_0->position, 1,
                                             D_80800968_chpotogoldbits);
-            if (func_800D90A4(&OD(3))) {
+            if (timer_reachedZero_dupe(&OD(3))) {
                 _subaddieaudioloop_entrypoint_2(param_0);
                 _subaddieaudioquick_entrypoint_2(param_0, param_0->position,
                                                  D_80800978_chpotogoldbits);
@@ -136,12 +136,12 @@ void func_80800188_chpotogoldbits(Actor *param_0)
                 _subaddieaudioquick_entrypoint_2(param_0, param_0->position,
                                                  D_80800978_chpotogoldbits);
             }
-            if (func_800D90A4(&OD(7))) {
+            if (timer_reachedZero_dupe(&OD(7))) {
                 func_80101FDC(param_0, 9);
             }
             break;
         case 9:
-            if (func_800D91EC(&OD(3), param_0->unk54)) {
+            if (timer_reachedValueInc(&OD(3), param_0->unk54)) {
                 _subaddieaudioloop_entrypoint_2(param_0);
                 _subaddieaudioquick_entrypoint_2(param_0, param_0->position,
                                                  D_80800978_chpotogoldbits);
@@ -157,22 +157,22 @@ void func_80800188_chpotogoldbits(Actor *param_0)
                 _subaddieaudioquick_entrypoint_2(param_0, param_0->position,
                                                  D_80800978_chpotogoldbits);
             }
-            if (func_800D90A4(&OD(7))) {
+            if (timer_reachedZero_dupe(&OD(7))) {
                 param_0->unk50 = 0.5f;
                 func_80101FDC(param_0, 11);
             }
             break;
         case 11:
-            if (func_800D90A4(&param_0->unk50)) {
+            if (timer_reachedZero_dupe(&param_0->unk50)) {
                 func_800FFA88(param_0->unk0);
             }
-            param_0->alpha = func_800F10B4(param_0->unk50, 0.5f, 0.0f, 255.0f, 0.0f);
+            param_0->alpha = ml_map_f(param_0->unk50, 0.5f, 0.0f, 255.0f, 0.0f);
     }
     param_0->unk58 = func_800F12D4(OD(3), 0.0f, param_0->unk54, 0.0f, 1.0f);
     func_800EFE50(param_0->position, &OD(4), &OD(0), param_0->unk58);
     if (OD(7) != 0) {
         param_0->position[1] +=
-            func_80013970(func_800F10B4(OD(7), 0.3f, 0.0f, 0.0f, 1.0f) * 180.0f) * 20.0f;
+            func_80013970(ml_map_f(OD(7), 0.3f, 0.0f, 0.0f, 1.0f) * 180.0f) * 20.0f;
     }
 }
 
@@ -227,7 +227,7 @@ s32 arg;
 
 int chpotogoldbits_entrypoint_1(s32 param_0, s32 param_1)
 {
-    func_80101180(0x408, 8, 0);
+    event_sendToActorsOfType(0x408, 8, 0);
 }
 
 int chpotogoldbits_entrypoint_2(void)
@@ -246,7 +246,7 @@ void func_80800810_chpotogoldbits(Actor *actor)
     _chdoormake_entrypoint_7(actor, 0.5f);
     _chdoormake_entrypoint_8(actor, 2);
     if (actor->unk70_10 == 4) {
-        func_8010108C(actor, 8, 0);
+        event_sendToActor(actor, 8, 0);
     }
 }
 

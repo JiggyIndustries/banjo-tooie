@@ -8,17 +8,17 @@ extern u8 D_80800F50_bsbwhirl[];
 extern f32 func_80092B8C(PlayerState *, f32 *);
 extern f32 func_80092BE8(PlayerState *);
 extern void func_800C8E54(s32, f32, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern f32 bastick_getZonePosition(PlayerState *);
 extern s32 bastick_getZone(PlayerState *);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern f32 D_80800F5C_bsbwhirl[];
 extern f32 yaw_get(PlayerState *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void func_800EFCD8(f32 *, f32, f32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern void func_800BA930();
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_8009DF18(PlayerState *, s32, f32, s32);
 extern void func_8009FFD8(PlayerState *, s32, s32, s32, s32);
 extern void baanim_playForDuration_once(PlayerState *, s32, f32);
@@ -78,9 +78,9 @@ void func_80800008_bsbwhirl(PlayerState *player)
             func_800C8E84(player->unk160.word, D_80800F50_bsbwhirl);
         }
         y_offset = func_80092B8C(player, offset);
-        func_8009C128(player, pos);
-        func_800EF04C(pos, offset);
-        func_800EF1B8(pos, func_80092BE8(player), y_offset);
+        player_getCoords(player, pos);
+        ml_vec3f_add(pos, offset);
+        ml_translateAngleDist(pos, func_80092BE8(player), y_offset);
         pos[1] += y_offset;
         func_800C8CB8(player->unk160.word, pos);
     }
@@ -119,7 +119,7 @@ void func_80800114_bsbwhirl(PlayerState *player)
     if (bastick_getZone(player) == 0) {
         baphysics_set_target_horizontal_velocity(player, 0.0f);
     } else {
-        baphysics_set_target_horizontal_velocity(player, func_800F1214(zone_pos, 80.0f, 425.0f));
+        baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(zone_pos, 80.0f, 425.0f));
     }
 }
 
@@ -147,18 +147,18 @@ void func_80800200_bsbwhirl(player) PlayerState *player;
     f32 pos[3];
     s32 emitter;
 
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_800EFCD8(offset, yaw_get(player), 48.0f);
     offset[1] = 0.0f;
-    func_800EF04C(pos, offset);
+    ml_vec3f_add(pos, offset);
     emitter = func_800B5BE4(0xE);
     func_800BABB8(emitter, pos, NULL, 1.0f, &D_80800F5C_bsbwhirl);
     func_8009BB24(player, offset);
     func_800EFCD8(box_min, player->unk170, 250.0f);
     func_800EFCD8(box_max, player->unk170 + 45.0f, 250.0f);
     box_min[1] = box_max[1] = 0.0f;
-    func_800EF04C(box_min, offset);
-    func_800EF04C(box_max, offset);
+    ml_vec3f_add(box_min, offset);
+    ml_vec3f_add(box_max, offset);
     if (box_max[0] < box_min[0]) {
         tmp = box_max[0];
         box_max[0] = box_min[0];
@@ -169,7 +169,7 @@ void func_80800200_bsbwhirl(player) PlayerState *player;
         box_max[2] = box_min[2];
         box_min[2] = tmp;
     }
-    player->unk170 = func_800136E4(player->unk170 + 45.0f);
+    player->unk170 = ml_normalizeAngle_f(player->unk170 + 45.0f);
     func_800BA930(emitter, (s16) (s32) box_min[0], 250, (s16) (s32) box_min[2], (s32) box_max[0],
                   250, (s32) box_max[2]);
     func_800BA22C(emitter, 2);
@@ -198,7 +198,7 @@ int func_808003A8_bsbwhirl(s32 player, s32 state)
 // Every 2 s uses one golden feather; exits when none are left.
 void func_80800430_bsbwhirl(PlayerState *player, s32 *next_state)
 {
-    player->unk16C += func_800D8FF8();
+    player->unk16C += time_getDelta();
     if (player->unk16C > 2.0f) {
         player->unk16C = 0.0f;
         _suinv_entrypoint_0(next_state, 0x1E, -1, 0x47, 1);
@@ -393,7 +393,7 @@ void bsbwhirl_entrypoint_13(Actor *player)
     }
     func_80800430_bsbwhirl(player, &next_state);
     func_80800008_bsbwhirl(player);
-    if (func_8008DA24(player) != 0) {
+    if (player_canGripGrab(player) != 0) {
         next_state = 0xA8;
     }
     if (player_inWater(player) != 0) {

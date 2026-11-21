@@ -11,7 +11,7 @@ int fxsparkle_entrypoint_0(s32 src_pos, s32 kind)
 {
     f32 pos[3];
     // Matching: `| 0` is needed for the match.
-    func_800EE88C(pos, src_pos | 0);
+    ml_vec3s_to_vec3f(pos, src_pos | 0);
     fxsparkle_entrypoint_1(pos, kind);
 }
 

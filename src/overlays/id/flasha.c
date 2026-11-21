@@ -12,9 +12,9 @@ typedef struct {
     f32 timer;
     f32 duration;
 } FlashCycleState;
-extern f32 func_800DC264(f32, f32);
-extern f32 func_800D8FF8(void);
-extern s32 func_800F1574(f32 *, f32);
+extern f32 rand2_fBounded(f32, f32);
+extern f32 time_getDelta(void);
+extern s32 ml_timer_update(f32 *, f32);
 extern void _idflasha_entrypoint_0(void);
 
 // Kernel: writes the flash level into the alpha byte of each vertex.
@@ -40,20 +40,20 @@ s32 new_state;
 
     if (new_state == 1) {
         flash->level = 0;
-        flash->peak = func_800DC214(200, 255);
+        flash->peak = rand2_iBounded(200, 255);
         flash->flash_count++;
-        time = func_800DC264(0.08f, 0.12f);
+        time = rand2_fBounded(0.08f, 0.12f);
         flash->timer = time;
         flash->duration = time;
     }
     if (new_state == 0) {
         flash->level = 0;
         if (flash->flash_count > 0 && flash->flash_count < flash->burst_size) {
-            flash->timer = func_800DC264(0.1f, 0.2f);
+            flash->timer = rand2_fBounded(0.1f, 0.2f);
         } else {
             flash->flash_count = 0;
-            flash->burst_size = func_800DC214(1, 4);
-            flash->timer = func_800DC264(4.0f, 6.0f);
+            flash->burst_size = rand2_iBounded(1, 4);
+            flash->timer = rand2_fBounded(4.0f, 6.0f);
         }
     }
     flash->state = new_state;
@@ -93,8 +93,8 @@ void idflasha_entrypoint_4(u8 *state, s32 param_1, s32 param_2)
 
     f32 duration;
 
-    dt = func_800D8FF8();
-    if (*(s32 *) (state + 0xC) == 0 && func_800F1574((f32 *) (state + 0x10), dt)) {
+    dt = time_getDelta();
+    if (*(s32 *) (state + 0xC) == 0 && ml_timer_update((f32 *) (state + 0x10), dt)) {
         func_80800038_idflasha(state, 1);
     }
     if (*(s32 *) (state + 0xC) == 1) {
@@ -110,7 +110,7 @@ void idflasha_entrypoint_4(u8 *state, s32 param_1, s32 param_2)
                                           ((duration - *(f32 *) (state + 0x10)) / 0.04f));
             }
         }
-        if (func_800F1574((f32 *) (state + 0x10), dt)) {
+        if (ml_timer_update((f32 *) (state + 0x10), dt)) {
             func_80800038_idflasha(state, 0);
         }
     }

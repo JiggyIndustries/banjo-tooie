@@ -9,16 +9,16 @@ extern u32 D_808003F4_chhoneycarrier[];
 void func_80800000_chhoneycarrier(Actor *actor, unkStructHoneyCarrier *info)
 {
     if ((func_800F4B4C((u32) info->unk1A >> 5) != 0) &&
-        (func_800DA298(FLAG2_663_EMPTY_HONEYCOMB_COLLISION) == 0)) {
+        (flag_getValue(FLAG2_663_EMPTY_HONEYCOMB_COLLISION) == 0)) {
         if (actor->unk6C_0 != 0) {
             func_800C8B84(actor->unk6C_0);
         }
         // mark collected in registry (category 2)
-        func_800D0BD4(actor->unk50, 2);
+        collectable_collectItem(actor->unk50, 2);
         func_800FC63C(9, 0x6D60);
         func_800C9E20(2.0f, &_sudialog_entrypoint_0, FLAG_032_FTT_ITEM_EMPTY_HONEYCOMB, 0);
         // add empty honeycomb to inventory
-        func_800D1844(0x49);
+        inventory_incrementValue(0x49);
         _fxsparkle_entrypoint_1(actor->position, 0);
         func_800FFA88(actor->unk0);
     }
@@ -42,7 +42,7 @@ s32 func_808000C4_chhoneycarrier(Actor *actor, s32 msg, s32 data)
             func_800C8CB8(actor->unk6C_0, actor->position);
             func_800C8D4C(actor->unk6C_0, D_808003EC_chhoneycarrier);
             func_800C8E84(actor->unk6C_0, D_808003E0_chhoneycarrier);
-            func_800EE7F8(light_pos, actor->position);
+            ml_vec3f_copy(light_pos, actor->position);
             light_pos[1] += 150.0f;
             func_800C8CB8(actor->unk6C_0, light_pos);
             break;
@@ -57,7 +57,7 @@ s32 func_808000C4_chhoneycarrier(Actor *actor, s32 msg, s32 data)
 void func_80800210_chhoneycarrier(Actor *actor)
 {
     // random spin direction
-    if (func_800DC298(0.5f) != 0) {
+    if (rand_percentChance(0.5f) != 0) {
         actor->unk58 = 200.0f;
         return;
     }
@@ -70,15 +70,15 @@ void func_80800260_chhoneycarrier(Actor *actor)
     f32 pos[3];
 
     // spin about Y
-    actor->rotation[1] += func_800D8FF8() * actor->unk58;
-    actor->rotation[1] = func_800136E4(actor->rotation[1]);
+    actor->rotation[1] += time_getDelta() * actor->unk58;
+    actor->rotation[1] = ml_normalizeAngle_f(actor->rotation[1]);
     if (actor->unk7C_12) {
         i = 0;
         do {
             // up to 4 chances per frame for a twinkle
-            if (func_800DC298(0.03f) != 0) {
+            if (rand_percentChance(0.03f) != 0) {
                 func_80103DFC(actor, pos);
-                func_800EF214(pos, func_800DC178(0.0f, 360.0f), func_800DC178(0.0f, 360.0f),
+                ml_translateAngleDist_3D(pos, rand_fBounded(0.0f, 360.0f), rand_fBounded(0.0f, 360.0f),
                               60.0f);
                 _fxtwinkle_entrypoint_0(pos);
             }

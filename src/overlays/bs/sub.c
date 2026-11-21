@@ -7,9 +7,9 @@
 
 extern void func_8009FFD8(s32, s32, s32, s32, s32);
 extern f32 bastick_getX(PlayerState *);
-extern f32 func_800D8FF8(void);
-extern f32 func_8009BB94(PlayerState *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern f32 baphysics_get_velocity(PlayerState *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void baroll_setIdeal(PlayerState *, f32);
 extern f32 _bafpctrl_entrypoint_3(PlayerState *);
 extern f32 yaw_getIdeal(PlayerState *);
@@ -44,12 +44,12 @@ extern u8 D_808017A0_bssub[];
 extern u8 D_808017CC_bssub[];
 extern void func_8009DB04(void *, s32, f32, s32);
 extern void func_8009D9D4(void *);
-extern void func_8009C128(void *, f32 *);
+extern void player_getCoords(void *, f32 *);
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
 extern s32 func_800B53A4(s32);
 extern void func_800BA670(s32, s32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern f32 func_800964DC(void *);
+extern f32 player_getWaterHeight(void *);
 extern s32 _fxairbub_entrypoint_1(f32 *, f32, f32, f32);
 extern void func_800BA22C(s32, s32);
 extern void _basudie_entrypoint_10(void);
@@ -64,21 +64,21 @@ extern s32 D_808018E0_bssub[];
 extern s32 D_808018F0_bssub[];
 extern AnimCtrl *baanim_getAnimCtrlPtr(PlayerState *);
 extern s32 D_80801900_bssub[];
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void baroll_setAngularVelocity(PlayerState *, f32, f32);
 extern void yaw_setVelocityBounded(PlayerState *, f32, f32);
 extern void func_8009BFE4(PlayerState *, f32, f32);
 extern s32 D_808016E0_bssub[];
-extern f32 func_800A3048(void);
+extern f32 player_getSpeedModifier(void);
 extern f32 _basub_entrypoint_2(PlayerState *);
-extern f32 func_800F0D50(f32, f32, f32);
+extern f32 ml_clamp_f(f32, f32, f32);
 extern f32 yaw_get(PlayerState *);
 extern f32 func_800F1DCC(f32, f32);
 extern f32 mlAbsF(f32);
 extern f32 func_8009BFD8(PlayerState *);
 extern f32 func_800F1344(f32, f32, f32, f32, f32);
 extern s32 _basub_entrypoint_12(PlayerState *, f32);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern s32 func_800914FC(PlayerState *, f32, s32);
 extern int player_inWater(PlayerState *);
 extern f32 bastick_getY(PlayerState *);
@@ -118,7 +118,7 @@ void func_80800064_bssub(PlayerState *player)
 // Matching: the line breaks in this function are needed for the match.
 void func_808000F0_bssub(player) PlayerState *player;
 {
-    f32 speed_t = func_800F10B4(func_8009BB94(player), 0.0f, 225.0f, 0.0f, 1.0f);
+    f32 speed_t = ml_map_f(baphysics_get_velocity(player), 0.0f, 225.0f, 0.0f, 1.0f);
     f32 accel;
     f32 rate;
     f32 roll_accel;
@@ -126,8 +126,8 @@ void func_808000F0_bssub(player) PlayerState *player;
     f32 roll_rate;
     if (player_inWater(player))
     {
-        rate = func_800F1214(speed_t, 50.0f, 150.0f);
-        accel = func_800F1214(speed_t, 0.5f, 2.0f); roll_rate = func_800F1214(speed_t, 40.0f, 150.0f); roll_accel = func_800F1214(speed_t, 0.6f, 3.0f); baroll_setAngularVelocity(player, roll_rate, roll_accel); yaw_setVelocityBounded(player, 250, 20);
+        rate = ml_mapNormal_f(speed_t, 50.0f, 150.0f);
+        accel = ml_mapNormal_f(speed_t, 0.5f, 2.0f); roll_rate = ml_mapNormal_f(speed_t, 40.0f, 150.0f); roll_accel = ml_mapNormal_f(speed_t, 0.6f, 3.0f); baroll_setAngularVelocity(player, roll_rate, roll_accel); yaw_setVelocityBounded(player, 250, 20);
     }
     else
     {
@@ -137,7 +137,7 @@ void func_808000F0_bssub(player) PlayerState *player;
         yaw_setVelocityBounded(player, 300.0f, 3.0f);
     }
     fp_scale = _bafpctrl_entrypoint_3(player);
-    rate *= func_800F10B4(fp_scale, 0.1f, 1.0f, fp_scale * fp_scale, 1.0f);
+    rate *= ml_map_f(fp_scale, 0.1f, 1.0f, fp_scale * fp_scale, 1.0f);
     func_8009BFE4(player, rate, accel);
 }
 
@@ -152,8 +152,8 @@ void func_80800254_bssub(player) PlayerState *player;
     f32 pos[3];
     s32 emitter;
 
-    max_speed = func_800A3048() * 90.0f;
-    frame_dt = func_800D8FF8();
+    max_speed = player_getSpeedModifier() * 90.0f;
+    frame_dt = time_getDelta();
     in_water = player_inWater(player);
     if (in_water) {
         baphysics_set_gravity(player, 0.0f);
@@ -173,14 +173,14 @@ void func_80800254_bssub(player) PlayerState *player;
     }
     if (_basub_entrypoint_2(player) != 0.0f) {
         player->unk16C =
-            func_800F0D50(player->unk16C + accel, 0.0f, _basub_entrypoint_2(player));
+            ml_clamp_f(player->unk16C + accel, 0.0f, _basub_entrypoint_2(player));
     } else {
-        player->unk16C = func_800F0D50(player->unk16C + accel, 0, max_speed);
+        player->unk16C = ml_clamp_f(player->unk16C + accel, 0, max_speed);
     }
-    _basub_entrypoint_13(player, func_800F10B4(player->unk16C, 0.0f, max_speed, 200.0f, 1350.0f));
-    scale = func_800F10B4(player->unk16C, 0.0f, max_speed, 0.8f, 1.1f);
+    _basub_entrypoint_13(player, ml_map_f(player->unk16C, 0.0f, max_speed, 200.0f, 1350.0f));
+    scale = ml_map_f(player->unk16C, 0.0f, max_speed, 0.8f, 1.1f);
     angle = mlAbsF(func_800F1DCC(yaw_getIdeal(player), yaw_get(player))) / frame_dt;
-    scale += func_800F10B4(angle, 0.0f, 128.0f, 0.0f, -0.12f);
+    scale += ml_map_f(angle, 0.0f, 128.0f, 0.0f, -0.12f);
     if (!in_water) {
         scale += 0.7f;
     }
@@ -196,13 +196,13 @@ void func_80800254_bssub(player) PlayerState *player;
         } else {
             func_800914FC(
                 player,
-                func_800F10B4(player->unk16C, 0.0f, max_speed, func_800DC178(1.0f, 3.0f), 40.0f), 0);
+                ml_map_f(player->unk16C, 0.0f, max_speed, rand_fBounded(1.0f, 3.0f), 40.0f), 0);
         }
     } else if (player->unk16C > 0.0f && player_isStable(player)) {
-        func_8009C128(player, pos);
+        player_getCoords(player, pos);
         emitter = func_800B5BE4(8);
         func_800BABB8(emitter, pos, 0, 1.0f, D_808016E0_bssub);
-        func_800BA77C(emitter, 0, 0, (s16) func_800DC178(0.0f, 359.0f));
+        func_800BA77C(emitter, 0, 0, (s16) rand_fBounded(0.0f, 359.0f));
         func_800BA22C(emitter, 1);
     }
     func_808000F0_bssub(player);
@@ -217,16 +217,16 @@ void func_80800634_bssub(PlayerState *player)
     f32 stick_x;
 
     stick_x = bastick_getX(player);
-    frame_dt = func_800D8FF8();
-    max_roll = func_800F10B4(func_8009BB94(player), 0.0f, 225.0f, 11.25f, 45.0f);
-    baroll_setIdeal(player, func_800F10B4(stick_x, -1.0f, 1.0f, -max_roll, max_roll));
+    frame_dt = time_getDelta();
+    max_roll = ml_map_f(baphysics_get_velocity(player), 0.0f, 225.0f, 11.25f, 45.0f);
+    baroll_setIdeal(player, ml_map_f(stick_x, -1.0f, 1.0f, -max_roll, max_roll));
     if (player_inWater(player)) {
         turn_rate =
-            func_800F10B4(func_8009BB94(player), 0.0f, 225.0f, 42.666667938232421875f, 128.0f);
+            ml_map_f(baphysics_get_velocity(player), 0.0f, 225.0f, 42.666667938232421875f, 128.0f);
     } else {
         turn_rate = 300.0f;
     }
-    yaw_delta = func_800F10B4(stick_x, -1.0f, 1.0f, turn_rate, -turn_rate) * frame_dt;
+    yaw_delta = ml_map_f(stick_x, -1.0f, 1.0f, turn_rate, -turn_rate) * frame_dt;
     yaw_delta *= _bafpctrl_entrypoint_3(player);
     yaw_setIdeal(player, yaw_getIdeal(player) + yaw_delta);
 }
@@ -247,10 +247,10 @@ void func_80800768_bssub(player) PlayerState *player;
     }
     stick_y = bastick_getY(player);
     if (stick_y < 0.0f) {
-        pitch = func_800F10B4(stick_y, -1.0f, 0.0f, max_down, 360.0f);
+        pitch = ml_map_f(stick_y, -1.0f, 0.0f, max_down, 360.0f);
         func_8009BF5C(player, pitch);
     } else {
-        pitch = func_800F10B4(stick_y, 0.0f, 1.0f, 0.0f, max_up);
+        pitch = ml_map_f(stick_y, 0.0f, 1.0f, 0.0f, max_up);
         func_8009BF5C(player, pitch);
     }
 }
@@ -260,7 +260,7 @@ void func_80800834_bssub(PlayerState *player)
     if (bakey_pressed(player, 2))
         _basub_entrypoint_1(player);
     if (bakey_pressed(player, 1))
-        _basub_entrypoint_8(player, func_8009BB94(player));
+        _basub_entrypoint_8(player, baphysics_get_velocity(player));
     if (bakey_pressed(player, 9)) {
         if (func_800EA068(0x40))
             _basub_entrypoint_3(player, 160.0f, 1.0f);
@@ -347,7 +347,7 @@ int func_80800BD8_bssub(Actor *player)
 {
     _baspin_entrypoint_3();
     if (_batimer_decrement(player, 9) != 0) {
-        func_80101180(0x2C4, 0x71, *(u32 *) ((char *) player + 0x184));
+        event_sendToActorsOfType(0x2C4, 0x71, *(u32 *) ((char *) player + 0x184));
     }
 }
 
@@ -370,7 +370,7 @@ void func_80800C60_bssub(void *player)
 
     func_8009DB04(player, 0x413, 1.0, 0x7FFF);
     func_8009D9D4(player);
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_800BBCB8(pos, NULL, 1.0f, 1, D_808017A0_bssub);
     for (i = 0; i < 10; i++) {
         emitters[i] = func_800B53A4(D_80801840_bssub[i].type);
@@ -379,7 +379,7 @@ void func_80800C60_bssub(void *player)
             func_800BABB8(emitters[i], pos, pos, 1.0f, D_8080172C_bssub);
     }
     if (player_inWater(player)) {
-        func_800BABB8(_fxairbub_entrypoint_1(pos, 100.0f, func_800964DC(player), 1.0f),
+        func_800BABB8(_fxairbub_entrypoint_1(pos, 100.0f, player_getWaterHeight(player), 1.0f),
                       pos, pos, 1.0f, D_808017CC_bssub);
         for (i = 0; i < 10; i++) {
             emitters[i] =
@@ -481,7 +481,7 @@ void func_8080102C_bssub(player) PlayerState *player;
     anim_ctrl = baanim_getAnimCtrlPtr(player);
     anim_id = anctrl_getIndex(anim_ctrl);
     func_8008CA4C(player, 2);
-    if (func_8009BB94(player) < 300.0f) {
+    if (baphysics_get_velocity(player) < 300.0f) {
         if (anim_id != 0x12E) {
             baanim_playForDuration_loopSmooth(player, 0x12E, 6.0f);
             func_8008B1C8(anim_ctrl, 0.4f);

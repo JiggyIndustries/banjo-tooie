@@ -8,10 +8,10 @@
 
 extern f32 func_800F1DCC(f32, f32);
 extern f32 func_800FF060(f32, f32 *, f32, f32, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 mlAbsF(f32);
 extern f32 func_800F1344(f32, f32, f32, u32, f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 // Yaw rotation component at camera+0x60.
 typedef struct {
     u8 pad_0[12];
@@ -23,7 +23,7 @@ typedef struct {
     State112A84 *state;
 } Actor112A84;
 extern void func_801107F0(Actor112A84 *, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern void func_800F1A88(f32 *, f32 *);
 extern void func_801160DC(Actor112A84 *, f32);
 typedef struct {
@@ -66,12 +66,12 @@ void func_801127C8(f32 target_yaw, f32 *yaw, f32 *speed, f32 unk_0, f32 unk_1)
     diff = func_800F1DCC(target_yaw, *yaw);
     abs_diff = mlAbsF(diff);
     if (0.1f < abs_diff) {
-        step = func_800FF060(diff, speed, 1000.0f, -560.0f, 75.0f, func_800D8FF8());
+        step = func_800FF060(diff, speed, 1000.0f, -560.0f, 75.0f, time_getDelta());
         if (abs_diff < mlAbsF(step) && *speed * diff > 0.0f) {
             step = diff;
             *speed = 0.0f;
         }
-        *yaw = func_800136E4(*yaw + step);
+        *yaw = ml_normalizeAngle_f(*yaw + step);
     } else {
         *speed = 0.0f;
         *yaw = target_yaw;
@@ -91,7 +91,7 @@ void func_801128D4(f32 target_yaw, f32 *yaw, f32 *speed, f32 accel, f32 max_spee
         *speed = 0.0f;
         return;
     }
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     diff = func_800F1DCC(target_yaw, *yaw);
     if (mlAbsF(diff) < slow_range) {
         *speed = func_800F1344(diff, 0.0f, slow_range, 0x41200000, max_speed);
@@ -118,7 +118,7 @@ void func_801128D4(f32 target_yaw, f32 *yaw, f32 *speed, f32 accel, f32 max_spee
         step = 0.0f;
         *yaw = *target_ptr2;
     }
-    *yaw = func_800136E4(*yaw + step);
+    *yaw = ml_normalizeAngle_f(*yaw + step);
 }
 
 void func_80112A84(Actor112A84 *camera)
@@ -133,10 +133,10 @@ void func_80112A84(Actor112A84 *camera)
     s32 arrived;
     if (camera->state->mode) {
         limit_mode = 5;
-        camera->state->elapsed += func_800D8FF8();
+        camera->state->elapsed += time_getDelta();
         func_801127A8(camera, target_pos);
         func_801107F0(camera, cam_pos);
-        func_800EFB24(dir, cam_pos, target_pos);
+        ml_getdiff_vec3f(dir, cam_pos, target_pos);
         func_800F1A88(dir, angles);
         if (camera->state->elapsed > camera->state->duration)
             angles[1] = camera->state->target_yaw;
@@ -198,7 +198,7 @@ void func_80112D2C(s32 camera)
 
     func_801107F0(camera, cam_pos);
     func_801127A8(camera, target_pos);
-    func_800EFB24(dir, cam_pos, target_pos);
+    ml_getdiff_vec3f(dir, cam_pos, target_pos);
     func_800F1EA4(dir, *(u8 **) (camera + 0x60) + 0x14);
     *(f32 *) ((char *) *(u8 **) (camera + 0x60) + 0x18) = 0.0f;
 }

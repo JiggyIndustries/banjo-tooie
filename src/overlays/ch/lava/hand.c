@@ -32,16 +32,16 @@ typedef struct {
 } LavaHandFlags;
 extern f32 func_80101F24(Actor *);
 extern void func_800C4140(s32, f32 *, s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_80013970(f32);
-extern f32 func_800DC178(f32, f32);
-extern f32 func_800DC0C0(void);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern f32 rand_f(void);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern f32 func_800F15F8(f32, f32, f32);
 extern s32 func_80101E14(Actor *, f32);
 extern void _subaddieaudioloop_entrypoint_0(Actor *, f32);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern s32 func_800EEB9C(f32 *, f32, f32);
+extern s32 ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 typedef union {
     u32 local_0;
     s16 local_1[2];
@@ -70,7 +70,7 @@ void func_80800024_chlavahand(Actor *actor)
     f32 side;
 
     ((LavaHandContactState *) actor)->local_0 = 1;
-    func_800F5A00(func_800F54E4(), player_pos);
+    character_getCoords(character_getActiveIndex(), player_pos);
     side = func_800F1F0C(actor->position, player_pos, actor->rotation[1]);
     if (side >= -90.0f && side <= 0.0f) {
         func_80103140(actor, 0x925, actor->unk0->unk16);
@@ -79,7 +79,7 @@ void func_80800024_chlavahand(Actor *actor)
         func_80103140(actor, 0x92C, actor->unk0->unk16);
         func_80102424(actor, 3);
     }
-    func_8010A590(actor);
+    actor_enableCollision(actor);
 }
 
 void func_80800A30_chlavahand();
@@ -104,7 +104,7 @@ void func_80800124_chlavahand(Actor *actor)
                 if (_subaddiejoy_entrypoint_6(actor, 1)) {
                     func_80800024_chlavahand(actor);
                 }
-            } else if (func_800D90A4((char *) actor + 0x58)) {
+            } else if (timer_reachedZero_dupe((char *) actor + 0x58)) {
                 if (func_8010C9FC((char *) actor + 4, (s32) ((f32) actor->unk74_7 * 10.0f), 200,
                                   -200)) {
                     func_80800024_chlavahand(actor);
@@ -121,10 +121,10 @@ void func_80800124_chlavahand(Actor *actor)
 
             if (anim_progress <= 0.09f) {
                 *(f32 *) ((char *) actor + 0x38) =
-                    func_800F10B4(anim_progress, 0.0f, 0.09f, 0.1f, *(f32 *) ((char *) actor + 0x54));
+                    ml_map_f(anim_progress, 0.0f, 0.09f, 0.1f, *(f32 *) ((char *) actor + 0x54));
             } else if (anim_progress >= 0.80f) {
                 *(f32 *) ((char *) actor + 0x38) =
-                    func_800F10B4(anim_progress, 0.80f, 1.0f, *(f32 *) ((char *) actor + 0x54), 0.1f);
+                    ml_map_f(anim_progress, 0.80f, 1.0f, *(f32 *) ((char *) actor + 0x54), 0.1f);
             } else {
                 *(f32 *) ((char *) actor + 0x38) = *(f32 *) ((char *) actor + 0x54);
             }
@@ -132,7 +132,7 @@ void func_80800124_chlavahand(Actor *actor)
             _subaddieaudioloop_entrypoint_4(actor, (char *) actor + 4, distance < 1000,
                                             D_80801324_chlavahand);
 
-            factor = func_800F10B4((f32) distance, 1000.0f, 0.0f, 0.8f, 1.2f);
+            factor = ml_map_f((f32) distance, 1000.0f, 0.0f, 0.8f, 1.2f);
 
             _subaddieaudioloop_entrypoint_0(actor, factor);
 
@@ -141,11 +141,11 @@ void func_80800124_chlavahand(Actor *actor)
             _subaddieaudioloop_entrypoint_1(actor, (s32) (factor * 16000.0f));
 
             if (func_80101E14(actor, 0.2f)) {
-                func_800C4140(((u16) (u32) (func_800DC178(0.95f, 1.05f) * 1023.0f) << 21) +
+                func_800C4140(((u16) (u32) (rand_fBounded(0.95f, 1.05f) * 1023.0f) << 21) +
                                   0x1B5E01,
                               (char *) actor + 4, 0x04B000FA);
             } else if (func_80101E14(actor, 0.52f)) {
-                func_800C4140(((u16) (u32) (func_800DC178(1.15f, 1.25f) * 1023.0f) << 21) +
+                func_800C4140(((u16) (u32) (rand_fBounded(1.15f, 1.25f) * 1023.0f) << 21) +
                                   0x1B5E01,
                               (char *) actor + 4, 0x04B000FA);
             } else if (func_80101DDC(actor)) {
@@ -168,14 +168,14 @@ void func_80800124_chlavahand(Actor *actor)
         case 5:
             progress = func_80101F24(actor);
 
-            if (func_800DC0C0() < 0.1f) {
+            if (rand_f() < 0.1f) {
                 func_80800A30_chlavahand(actor);
             }
 
             _subaddieaudioloop_entrypoint_4(actor, (char *) actor + 4, 1,
                                             D_80801324_chlavahand);
 
-            factor = func_800F1214(progress, 0.8f, 1.2f);
+            factor = ml_mapNormal_f(progress, 0.8f, 1.2f);
 
             _subaddieaudioloop_entrypoint_0(actor, factor);
 
@@ -185,7 +185,7 @@ void func_80800124_chlavahand(Actor *actor)
                 *(f32 *) ((char *) actor + 0x38), *(f32 *) ((char *) actor + 0x54), 0.1f);
 
             if (func_80101E14(actor, 0.02f)) {
-                func_800C4140(((u16) (u32) (func_800DC178(1.4f, 1.5f) * 1023.0f) << 21) + 0x1D4E05,
+                func_800C4140(((u16) (u32) (rand_fBounded(1.4f, 1.5f) * 1023.0f) << 21) + 0x1D4E05,
                               (char *) actor + 4, 0x04B000FA);
             } else if (func_80101E14(actor, 0.7f)) {
                 func_800C4140(0x665F4601, (char *) actor + 4, 0x04B000FA);
@@ -223,13 +223,13 @@ void func_80800124_chlavahand(Actor *actor)
             _subaddieaudioloop_entrypoint_4(actor, (char *) actor + 4, 1,
                                             D_80801324_chlavahand);
 
-            factor = func_800F1214(fade, 0.8f, 1.2f);
+            factor = ml_mapNormal_f(fade, 0.8f, 1.2f);
 
             _subaddieaudioloop_entrypoint_0(actor, factor);
 
             _subaddieaudioloop_entrypoint_1(actor, (s32) (fade * 16000.0f));
 
-            if (func_800DC0C0() < fade) {
+            if (rand_f() < fade) {
                 func_80800A30_chlavahand(actor);
             }
 
@@ -284,7 +284,7 @@ void func_80800A30_chlavahand(Actor *actor)
 {
     f32 pos[3];
     if (actor->unk7C_12 && _subaddieskeleton_entrypoint_0(
-                                 actor, D_808013A0_chlavahand[func_800DC128(0, 0xD)], pos)) {
+                                 actor, D_808013A0_chlavahand[rand_iBounded(0, 0xD)], pos)) {
         func_800BABB8(0, pos, NULL, actor->scale, D_80801330_chlavahand);
     }
 }
@@ -315,7 +315,7 @@ s32 func_80800AAC_chlavahand(Actor *actor, s32 event, Mass64LavaHandEvent event_
                 func_80102424(actor, 5);
             }
             *((u8 *) actor + 0x7A) = (*((u8 *) actor + 0x7A) & ~0xC0) | 0x80;
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             return 1;
         case 1:
             func_80102424(actor, 1);
@@ -330,7 +330,7 @@ s32 func_80800AAC_chlavahand(Actor *actor, s32 event, Mass64LavaHandEvent event_
             return 1;
         case 0x97:
             height = (1.0f / actor->scale) * 200.0f;
-            func_800EEB9C(offset, actor->rotation[1], height);
+            ml_vec3f_getVecFromYaw(offset, actor->rotation[1], height);
             offset[1] += height;
             func_80101010(offset);
             return 1;
@@ -377,13 +377,13 @@ void func_80800E0C_chlavahand(Actor *this)
                 case 5:
                     t = func_80101F24(parent);
                     if (t < 0.99f) {
-                        this->scale = func_800F10B4(t, 0.0f, 1.0f, 1.0f, 2.0f) * parent->scale;
+                        this->scale = ml_map_f(t, 0.0f, 1.0f, 1.0f, 2.0f) * parent->scale;
                     }
                     this->alpha = 0xFF;
                     break;
                 case 6:
                 case 7:
-                    this->scale = func_800F10B4((u32) parent->alpha, 255.0f, 0.0f, 2.0f, 0.0f) *
+                    this->scale = ml_map_f((u32) parent->alpha, 255.0f, 0.0f, 2.0f, 0.0f) *
                                   parent->scale;
                     this->alpha = parent->alpha;
                     break;
@@ -403,7 +403,7 @@ s32 position;
     s32 rotation;
     s32 skeleton;
 
-    rotation = func_800D674C(actor->unk0->unk14);
+    rotation = asset_load(actor->unk0->unk14);
     skeleton = func_80106790(*(s32 *) ((u8 *) actor + 0x3C));
     func_801015D0(actor);
     if (actor->unk0->unk14 == 0x927) {

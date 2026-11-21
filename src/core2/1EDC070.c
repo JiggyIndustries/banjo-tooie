@@ -11,19 +11,19 @@ typedef struct {
     f32 target_yaw;
 } S_1028C4;
 extern void func_800F2094(f32, f32);
-extern f32 func_800136E4(f32);
-f32 func_800DC0C0(void);
+extern f32 ml_normalizeAngle_f(f32);
+f32 rand_f(void);
 typedef struct {
     u8 pad[0x74];
     u32 pad74_0 : 27;
     u32 snap : 1;
     u32 pad74_28 : 4;
 } Actor102A04;
-extern f32 func_80013728(f32);
+extern f32 ml_absNormalizeAngle_f(f32);
 extern f32 func_800F1FF0(f32, f32, f32, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 func_800F20BC(f32, f32, f32);
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 void func_80102924(void *param_0, f32 param_1);
 void func_80102B2C(void *param_0, f32 param_1);
 s32 func_80102CF4(s32, f32);
@@ -40,9 +40,9 @@ int func_80102780(f32 actor[3], f32 rotation[3])
 // Writes the actor rotation, normalising each angle.
 void func_8010279C(f32 *actor, f32 *rotation)
 {
-    actor[17] = func_800136E4(rotation[0]);
-    actor[18] = func_800136E4(rotation[1]);
-    actor[19] = func_800136E4(rotation[2]);
+    actor[17] = ml_normalizeAngle_f(rotation[0]);
+    actor[18] = ml_normalizeAngle_f(rotation[1]);
+    actor[19] = ml_normalizeAngle_f(rotation[2]);
 }
 
 // Returns the actor rotation, mirrored when the actor is flipped.
@@ -81,13 +81,13 @@ void func_801028C4(S_1028C4 *actor, s32 target, f32 param_2, f32 param_3, f32 pa
 // Sets the target yaw.
 void func_80102924(void *actor, f32 yaw)
 {
-    *(f32 *) ((u8 *) actor + 0x54) = func_800136E4(yaw);
+    *(f32 *) ((u8 *) actor + 0x54) = ml_normalizeAngle_f(yaw);
 }
 
 // Sets the target pitch.
 void func_80102950(void *actor, f32 pitch)
 {
-    *(f32 *) ((u8 *) actor + 0x50) = func_800136E4(pitch);
+    *(f32 *) ((u8 *) actor + 0x50) = ml_normalizeAngle_f(pitch);
 }
 
 // Sets the target yaw to a random offset from `yaw`.
@@ -95,7 +95,7 @@ void func_8010297C(s32 actor, f32 yaw, f32 min_offset, f32 max_offset)
 {
     f32 offset;
 
-    offset = 2.0f * ((func_800DC0C0() - 0.5f) * (max_offset - min_offset));
+    offset = 2.0f * ((rand_f() - 0.5f) * (max_offset - min_offset));
     func_80102924(actor, (offset >= 0.0f ? min_offset : -min_offset) + (yaw + offset));
 }
 
@@ -105,13 +105,13 @@ f32 func_80102A04(Actor102A04 *actor, f32 current, f32 target, s32 max_step)
     f32 diff;
     if (target == current)
         return current;
-    diff = func_80013728(target - current);
+    diff = ml_absNormalizeAngle_f(target - current);
     if (actor->snap && (diff >= 50.0f || diff < -50.0f))
         return target;
     diff = (diff > 0.0f) ? ((diff < max_step) ? diff : max_step)
                                : ((diff > -max_step) ? diff : -max_step);
     diff += current;
-    return func_800136E4(diff);
+    return ml_normalizeAngle_f(diff);
 }
 
 // Turns yaw toward the target yaw.
@@ -140,7 +140,7 @@ void func_80102BF8(u8 *actor, f32 param_1, f32 param_2, f32 param_3)
 {
     f32 unk_0;
 
-    unk_0 = func_800D8FF8();
+    unk_0 = time_getDelta();
     *(f32 *) ((s8 *) actor + 0x48) =
         func_800F1FF0(*(f32 *) ((s8 *) actor + 0x48), *(f32 *) ((s8 *) actor + 0x54), param_1,
                       unk_0 * param_2, unk_0 * param_3);
@@ -192,7 +192,7 @@ s32 func_80102D98(u8 *actor, s32 param_1, s32 param_2, f32 chance, f32 min_offse
 {
     if (func_8001210C(((u32) *(u16 *) ((u8 *) *(u8 **) actor + 0x12) >> 1) & param_1) ==
         param_2) {
-        if (func_800DC298(chance) != 0) {
+        if (rand_percentChance(chance) != 0) {
             func_8010297C(actor, *(f32 *) ((u8 *) actor + 0x48), min_offset, max_offset);
             return 1;
         }
@@ -210,8 +210,8 @@ s32 func_80102E08(u8 *actor)
     f32 angles[3];
 
     aligned = 0;
-    func_800EE7F8(ray_start, actor + 4);
-    func_800EE7F8(ray_end, actor + 4);
+    ml_vec3f_copy(ray_start, actor + 4);
+    ml_vec3f_copy(ray_end, actor + 4);
     ray_start[1] += 50.0f;
     ray_end[1] -= 50.0f;
     if (func_800BEF00(ray_start, ray_end, normal, *(s32 **) ((char *) actor + 0x14)) != 0) {

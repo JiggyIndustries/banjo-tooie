@@ -4,8 +4,8 @@
 
 extern s16 D_80800120_chsparkle[];
 extern u8 D_8080012C_chsparkle[];
-extern f32 func_800DC178(f32, f32);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern int D_80800164_chsparkle[];
 
@@ -18,16 +18,16 @@ void func_80800000_chsparkle(Actor *actor)
     f32 angles[2];
     s32 sprite_index;
     s32 particle;
-    sprite_index = func_800DC128(0, 5);
+    sprite_index = rand_iBounded(0, 5);
     particle = func_800B53A4(1);
     func_800BA3FC(particle, D_80800120_chsparkle[sprite_index]);
     func_800E3980(cam_pos);
-    func_800EE7F8(end_pos, actor->position);
+    ml_vec3f_copy(end_pos, actor->position);
     end_pos[1] -= 200.0f;
     func_800F18FC(actor->position, cam_pos, angles);
-    func_800EEB9C(spawn_pos, angles[1] + func_800DC178(-90.0f, 90.0f), 40.0f);
-    func_800EF04C(spawn_pos, actor->position);
-    spawn_pos[1] += func_800DC178(0.0f, 120.0f);
+    ml_vec3f_getVecFromYaw(spawn_pos, angles[1] + rand_fBounded(-90.0f, 90.0f), 40.0f);
+    ml_vec3f_add(spawn_pos, actor->position);
+    spawn_pos[1] += rand_fBounded(0.0f, 120.0f);
     func_800BABB8(particle, spawn_pos, end_pos, 1.0f, D_8080012C_chsparkle);
 }
 

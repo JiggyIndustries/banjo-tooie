@@ -18,12 +18,12 @@ int func_80800030_chdrawbridgeswitches(s32 actor, s32 msg, s32 arg, s32 bridge_m
 {
     switch (msg) {
         case 7:
-            func_80101180(0x49F, bridge_msg_7, 0);
+            event_sendToActorsOfType(0x49F, bridge_msg_7, 0);
             _chswitch_entrypoint_10(actor, msg, arg);
             return;
 
         case 8:
-            func_80101180(0x49F, bridge_msg_8, 0);
+            event_sendToActorsOfType(0x49F, bridge_msg_8, 0);
             _chswitch_entrypoint_10(actor, msg, arg);
             return;
 
@@ -72,7 +72,7 @@ s32 func_80800180_chdrawbridgeswitches(s32 actor)
 int func_808001B0_chdrawbridgeswitches(s32 actor, s32 msg, s32 arg)
 {
     if (msg == 7) {
-        func_80101180(0x395, 7, 0);
+        event_sendToActorsOfType(0x395, 7, 0);
     }
     _chswitch_entrypoint_10(actor, msg | msg, arg);
 }

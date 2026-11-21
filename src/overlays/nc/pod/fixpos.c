@@ -4,7 +4,7 @@
 
 extern void func_8001B754();
 extern void func_8001B798();
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 typedef struct {
     f32 cam_pos[3];
     f32 cam_rot[3];
@@ -16,7 +16,7 @@ typedef struct {
     u32 pad_38;
     s32 state;
 } FixedCameraPod;
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void _ncpod_entrypoint_9(s32, f32);
 extern void _ncpod_entrypoint_11(s32, f32);
 s32 ncpodfixpos_entrypoint_2();
@@ -41,9 +41,9 @@ s16 ncpodfixpos_entrypoint_0(void)
     handle = func_8001B668(0, 0x44);
     cam = ncpodfixpos_entrypoint_2(handle);
     *(s32 *) ((u8 *) cam + 0x18) = 0;
-    func_800EFD24(cam + 0x20);
-    func_800EFD24(cam);
-    func_800EFD24(cam + 0xC);
+    ml_vec3f_clear(cam + 0x20);
+    ml_vec3f_clear(cam);
+    ml_vec3f_clear(cam + 0xC);
     *(s16 *) ((u8 *) cam + 0x2C) = 0;
     *(s16 *) ((u8 *) cam + 0x38) = -1;
     *(u8 *) ((u8 *) cam + 0x40) = 0;
@@ -119,29 +119,29 @@ if (flags & 1) {
     if (func_80800000_ncpodfixpos(*(s32 *) (cam + 0x18), *(s32 *) (cam + 0x1C))) {
         func_80103DFC(func_80106790(*(s32 *) (cam + 0x18)), pos);
         if ((*(s16 *) (cam + 0x2C) & 0x400) && cam[0x42]) {
-            func_800EFB24(delta_actor, pos, (f32 *) (cam + 0x20));
-            func_800EF334(delta_actor, 0.3f);
-            func_800EF04C((f32 *) (cam + 0x20), delta_actor);
+            ml_getdiff_vec3f(delta_actor, pos, (f32 *) (cam + 0x20));
+            ml_vec3f_apply_scale(delta_actor, 0.3f);
+            ml_vec3f_add((f32 *) (cam + 0x20), delta_actor);
             return 1;
         }
-        func_800EE7F8(cam + 0x20, pos);
+        ml_vec3f_copy(cam + 0x20, pos);
         cam[0x42] = 1;
     }
     return 1;
 }
 
 if (flags & 0x40) {
-    func_800F5BC4(func_800F54E4(), unk_0);
-    func_800F5A00(func_800F54E4(), pos);
-    func_800EF04C(pos, unk_0);
+    func_800F5BC4(character_getActiveIndex(), unk_0);
+    character_getCoords(character_getActiveIndex(), pos);
+    ml_vec3f_add(pos, unk_0);
     if ((*(s16 *) (cam + 0x2C) & 0x400) && cam[0x42]) {
-        func_800EFB24(delta_player, pos, (f32 *) (cam + 0x20));
-        func_800EF334(delta_player, 0.3f);
-        func_800EF04C((f32 *) (cam + 0x20), delta_player);
+        ml_getdiff_vec3f(delta_player, pos, (f32 *) (cam + 0x20));
+        ml_vec3f_apply_scale(delta_player, 0.3f);
+        ml_vec3f_add((f32 *) (cam + 0x20), delta_player);
         return 1;
     }
     cam[0x42] = 1;
-    func_800EE7F8(cam + 0x20, pos);
+    ml_vec3f_copy(cam + 0x20, pos);
     return 1;
 }
 
@@ -169,7 +169,7 @@ if (mode != 0 && mode == 1) {
     out_cam = func_80110024(ctx);
     if (func_808001A8_ncpodfixpos(cam)) {
         func_800F18FC(cam->target_pos, cam->cam_pos, cam->cam_rot);
-        cam->cam_rot[0] = func_800136E4(-cam->cam_rot[0]);
+        cam->cam_rot[0] = ml_normalizeAngle_f(-cam->cam_rot[0]);
     }
     _ncpod_entrypoint_8(out_cam, cam->cam_pos, cam->cam_rot);
     _ncpod_entrypoint_9(out_cam, cam->fov);

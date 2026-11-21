@@ -6,8 +6,8 @@ extern f32 func_8010CD28(Actor *);
 extern f32 func_800F1DCC(f32, f32);
 extern f32 mlAbsF(f32);
 extern f32 func_800F1DF4(f32 *, f32 *);
-extern f32 func_80013728(f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern f32 ml_absNormalizeAngle_f(f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern void func_8008F990(f32 *, f32);
 extern void func_8010D5DC();
 typedef struct {
@@ -33,7 +33,7 @@ typedef struct {
     u16 rest : 10;
 } MoleState;
 extern u8 func_800D731C(s32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800DBE60(u8, s32, s32);
 
 // Returns 1 when the player's yaw is within 5 degrees of the hill's facing.
@@ -56,14 +56,14 @@ void func_80800088_chmolehill(Actor *actor)
     if (actor->unk64_20) {
         func_8010D254(player_pos);
         yaw = func_800F1DF4(actor->position, player_pos);
-        yaw_offset = func_80013728(func_800F1DCC(yaw, actor->rotation[1] + 15.0f));
+        yaw_offset = ml_absNormalizeAngle_f(func_800F1DCC(yaw, actor->rotation[1] + 15.0f));
         if (yaw_offset < -15.0f)
             yaw_offset = -15.0f;
         if (yaw_offset > 15.0f)
             yaw_offset = 15.0f;
         yaw -= yaw_offset;
-        func_800EE7F8(walk_to, actor->position);
-        func_800EF1B8(walk_to, yaw, 150.0f);
+        ml_vec3f_copy(walk_to, actor->position);
+        ml_translateAngleDist(walk_to, yaw, 150.0f);
         func_8008F964(walk_to);
     }
 }
@@ -200,14 +200,14 @@ void func_8080058C_chmolehill(Actor *actor)
     if (!func_80800000_chmolehill(actor)) {
         func_8010D254(player_pos);
         yaw = func_800F1DF4(actor->position, player_pos);
-        yaw_offset = func_80013728(func_800F1DCC(yaw, actor->rotation[1] + 15.0f));
+        yaw_offset = ml_absNormalizeAngle_f(func_800F1DCC(yaw, actor->rotation[1] + 15.0f));
         if (yaw_offset < -15.0f)
             yaw_offset = -15.0f;
         if (yaw_offset > 15.0f)
             yaw_offset = 15.0f;
         yaw -= yaw_offset;
-        func_800EE7F8(walk_to, actor->position);
-        func_800EF1B8(walk_to, yaw, 150.0f);
+        ml_vec3f_copy(walk_to, actor->position);
+        ml_translateAngleDist(walk_to, yaw, 150.0f);
         func_8008F8B0();
         func_8008F8D8(1);
         func_8008F938(1);
@@ -272,13 +272,13 @@ s32 chmolehill_entrypoint_3(MoleState *hill)
 // Shared int slot (used by su/mole): set.
 int chmolehill_entrypoint_4(s32 actor, s32 value)
 {
-    *(s32 *) func_80100094(actor, 0) = value;
+    *(s32 *) actor_getAdditionalMem(actor, 0) = value;
 }
 
 // Shared int slot (used by su/mole): get.
 int chmolehill_entrypoint_5(s32 actor)
 {
-    s32 ret = func_80100094(actor, 0);
+    s32 ret = actor_getAdditionalMem(actor, 0);
     return *(s32 *) ret;
 }
 
@@ -289,13 +289,13 @@ void func_80800884_chmolehill(actor) Actor *actor;
 
     tex_id = func_800D731C(actor->unk0->unk14);
     if (actor->unk74_30) {
-        *(f32 *) ((u8 *) actor + 0x28) += 15.0f * func_800D8FF8();
+        *(f32 *) ((u8 *) actor + 0x28) += 15.0f * time_getDelta();
         if (8.49f <= *(f32 *) ((u8 *) actor + 0x28)) {
             *(f32 *) ((u8 *) actor + 0x28) = 8.49f;
             actor->unk74_30 = 0;
         }
     } else {
-        *(f32 *) ((u8 *) actor + 0x28) -= 15.0f * func_800D8FF8();
+        *(f32 *) ((u8 *) actor + 0x28) -= 15.0f * time_getDelta();
         if (*(f32 *) ((u8 *) actor + 0x28) <= 0.0f) {
             *(f32 *) ((u8 *) actor + 0x28) = 0.0f;
             actor->unk74_30 = 1;

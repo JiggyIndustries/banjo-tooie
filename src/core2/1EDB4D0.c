@@ -38,21 +38,21 @@ typedef struct {
     u8 pad0[8];
     void *anim_table;
 } R_102394;
-extern s32 func_8010108C(S_102394 *, s32, s32);
+extern s32 event_sendToActor(S_102394 *, s32, s32);
 extern void *func_80101080(void);
-extern R_102394 *func_80100368(S_102394 *);
+extern R_102394 *actor_getActorData(S_102394 *);
 typedef struct {
     s16 unk_0, unk_2, unk_4;
     u16 flags;
 } LocalConfig;
 extern void func_8008B4A8(AnimCtrl *, s32);
-extern s32 func_800DC298(f32);
-extern f32 func_800DC0C0(void);
+extern s32 rand_percentChance(f32);
+extern f32 rand_f(void);
 extern void *func_800AE080(s16);
 extern Unkfunc_800E0960_1 *func_800AE6BC(void *);
 extern s32 func_800E09B8(s32);
 extern void func_800AE6FC();
-extern s32 func_800D3E40(u32);
+extern s32 cheat_isActive(u32);
 void *func_80102394();
 
 int func_80101BE0(void *actor, u32 index)
@@ -267,7 +267,7 @@ if (anim_ctrl != NULL) {
 
 s32 func_80102128(s32 actor, s32 param_1, s32 param_2, f32 chance, s32 index)
 {
-    if ((func_8001210C(param_1) == param_2) && (func_800DC298(chance) != 0)) {
+    if ((func_8001210C(param_1) == param_2) && (rand_percentChance(chance) != 0)) {
         if (index != -1) {
             func_80102424(actor, index);
         }
@@ -373,11 +373,11 @@ void *func_80102394(actor)
 S_102394 *actor;
 {
     if (actor->uses_message) {
-        func_8010108C(actor, 0x99, 0);
+        event_sendToActor(actor, 0x99, 0);
         return func_80101080();
     }
 
-return func_80100368(actor)->anim_table;
+return actor_getActorData(actor)->anim_table;
 }
 
 int func_801023E4(s32 actor, s32 index)
@@ -425,13 +425,13 @@ if (anim_ctrl) {
     if (flags & 0x10)
         func_8008B188(anim_ctrl, 0);
     if (flags & 0x800)
-        func_8008B188(anim_ctrl, func_800DC298(0.5f) ? 1 : 0);
+        func_8008B188(anim_ctrl, rand_percentChance(0.5f) ? 1 : 0);
     if (flags & 0x40)
         func_8008B10C(anim_ctrl, 0);
     if (flags & 0x80)
         func_8008B10C(anim_ctrl, 0.999f);
     if (flags & 0x400)
-        func_8008B10C(anim_ctrl, func_800DC0C0());
+        func_8008B10C(anim_ctrl, rand_f());
     func_80102190(actor, flags & 0x20 ? 1 : 0);
 }
 
@@ -464,7 +464,7 @@ return (s32) result;
 void func_801026CC(Actor *actor, Vec3f params, f32 value)
 {
     f32 duration;
-    if (func_800D3E40(8))
+    if (cheat_isActive(8))
         value *= 1.5f;
     if (value < 100.0f)
         duration = params.pos.x;

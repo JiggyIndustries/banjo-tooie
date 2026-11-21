@@ -161,10 +161,10 @@ void func_80800544_bskazglide(PlayerState *self)
     func_80800090_bskazglide(self);
     baanim_playForDuration_once(self, 0x11C, 1.1);
     func_8009D9D4(self);
-    func_8009C128(self, unk_0);
+    player_getCoords(self, unk_0);
     func_800A32C4(self, unk_1);
     func_800F1E6C(unk_1, unk_0, &yaw);
-    yaw_setIdeal(self, func_800136E4(yaw + 180.0f));
+    yaw_setIdeal(self, ml_normalizeAngle_f(yaw + 180.0f));
     yaw_applyIdeal(self);
     baphysics_set_target_horizontal_velocity(self, 400);
     baphysics_set_target_yaw(self, yaw);
@@ -230,13 +230,13 @@ void func_80800780_bskazglide(PlayerState *self)
     // Matching: the extra copy of the timer is needed for the match.
     time_left = timer;
     // Terminal velocity and anim duration ramp with the remaining time.
-    baphysics_set_terminal_velocity(self, func_800F10B4(timer, 0, 1.2, -1000, -10.0f));
-    anctrl_setDuration(anim_ctrl, func_800F10B4(time_left, 0, 1.2, 0.7, 0.2f));
+    baphysics_set_terminal_velocity(self, ml_map_f(timer, 0, 1.2, -1000, -10.0f));
+    anctrl_setDuration(anim_ctrl, ml_map_f(time_left, 0, 1.2, 0.7, 0.2f));
     if (anctrl_isAt(anim_ctrl, 0.65) != 0) {
-        func_8009DF94(self, 0x3FF, func_800DC178(0.92f, 1.08f), 9000);
+        func_8009DF94(self, 0x3FF, rand_fBounded(0.92f, 1.08f), 9000);
     }
     if (anctrl_isAt(anim_ctrl, 0.72) != 0) {
-        func_8009DF18(self, 0x4431, func_800DC178(0.95f, 1.05f), 17000);
+        func_8009DF18(self, 0x4431, rand_fBounded(0.95f, 1.05f), 17000);
     }
     if ((time_left < 1.2f) && (bakey_released(self, 8) != 0)) {
         next_state = BS_STATE_DF;

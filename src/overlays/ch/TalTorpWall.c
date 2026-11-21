@@ -15,7 +15,7 @@ int func_80800008_chTalTorpWall(s32 actor, s32 msg, s32 param_2)
     if (msg == 0x40) {
         _chexploder_entrypoint_3(actor, actor + 4, 0xE);
         _subaddieaudioquick_entrypoint_2(actor, actor + 4, &D_80800080_chTalTorpWall);
-        func_800DA544(0x3AA);
+        flag_setValueTrue(0x3AA);
         return 1;
     }
     return 0;

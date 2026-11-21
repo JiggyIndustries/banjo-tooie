@@ -4,7 +4,7 @@
 #include "common.h"
 #include "maps.h"
 
-MapId func_800EA05C(void);
+MapId map_getCurrent(void);
 s32 func_800EA090(void);
 s32 func_800EA170();
 void func_800EA334(s32);

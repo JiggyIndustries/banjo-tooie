@@ -7,11 +7,11 @@ extern void *func_80110014(void *);
 extern void _ncbadeflect_entrypoint_0(void *, s32, s32, s32, f32, f32);
 extern void _ncbadeflect_entrypoint_1(s32, s32, s32, s32, f32);
 extern void func_801110EC(s32, s32, s32);
-extern f32 func_800EEAA4(f32 *, f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
 extern void func_80110848(void *, s32, s32);
 extern u8 D_80800510_plcamera[];
 extern void *_gccubesearch_entrypoint_6(void *, f32 *);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 
 // Reset the camera behind the player.
 void plcamera_entrypoint_0(void)
@@ -31,7 +31,7 @@ int plcamera_entrypoint_1(s32 unk_0)
 {
     s32 unk_1;
     s32 unk_2;
-    unk_1 = func_800F53E4();
+    unk_1 = character_getPlayerStateBounded();
     if (unk_1 == 0) {
         return 0;
     }
@@ -141,7 +141,7 @@ f32 *point;
     if (cube == NULL)
         return 0;
     _gspropctrl_entrypoint_11(cube, point);
-    return func_800EEB40(origin, point) < 4000000.0f;
+    return ml_vec3f_distance_sq(origin, point) < 4000000.0f;
 }
 
 // Look-at "goto" that probes the cube grid.
@@ -158,11 +158,11 @@ void plcamera_entrypoint_11(s32 player, f32 *pos)
 
     controller = (s32) func_800F5EF8((void *) player);
     camera = func_80110014(controller);
-    func_800F5A00(player, player_pos);
+    character_getCoords(player, player_pos);
     func_801107F0(camera, cam_pos);
-    func_800EFB24(cam_rel, cam_pos, player_pos);
-    func_800EFB24(pos_rel, pos, player_pos);
-    dot = func_800EEAA4(cam_rel, pos_rel);
+    ml_getdiff_vec3f(cam_rel, cam_pos, player_pos);
+    ml_getdiff_vec3f(pos_rel, pos, player_pos);
+    dot = ml_vec3f_dot_product(cam_rel, pos_rel);
     func_80110720(camera, 0);
     if (dot > 0.0f && func_80800300_plcamera(player_pos, cam_pos)) {
         func_800A516C(delta, pos, cam_pos);

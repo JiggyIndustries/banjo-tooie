@@ -18,10 +18,10 @@ extern int D_80800220_chboggyfish[];
 void func_80800000_chboggyfish(s32 *handle, u8 *msg_data)
 {
     if ((*(u32 *) ((u8 *) msg_data + 0x24) >> 22) == 0) {
-        func_800F6388(func_800F54E4(), 0x4BA);
-        func_800D1844(0x51);
+        func_800F6388(character_getActiveIndex(), 0x4BA);
+        inventory_incrementValue(0x51);
         func_800FC6B0(0xE);
-        func_800DA544(0x438);
+        flag_setValueTrue(0x438);
         func_800FFA88(*handle);
     }
 }
@@ -48,8 +48,8 @@ s32 func_80800064_chboggyfish(Actor *actor, s32 msg, BoggyFishPayload31 payload)
             }
             break;
         case 0x95:
-            if (func_800DA298(0x438) && !_glcutDll_entrypoint_20()) {
-                func_800FFAB0(actor);
+            if (flag_getValue(0x438) && !_glcutDll_entrypoint_20()) {
+                actor_mark_delete(actor);
                 return 0;
             } else {
                 *(f32 *) ((u8 *) actor + 0x28) = 0.0f;

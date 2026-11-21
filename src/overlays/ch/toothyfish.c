@@ -10,7 +10,7 @@ typedef struct {
     u8 tooth_gone[5];
     u8 unk_4[5];
 } ToothyFishState;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern u8 D_80801778_chtoothyfish[];
 extern u8 D_80801760_chtoothyfish[];
 extern u8 D_8080178C_chtoothyfish[];
@@ -33,7 +33,7 @@ extern Actor *func_80106790(Unk80132ED0 *);
 extern u8 D_808017C4_chtoothyfish[];
 extern f32 func_800F1DF4(f32 *, f32 *);
 extern void func_800EFCD8(f32 *, f32, f32);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern Actor *func_801084B0(s32, Actor **);
 extern int D_80801914_chtoothyfish[];
 extern u8 D_80801814_chtoothyfish[];
@@ -51,7 +51,7 @@ typedef struct {
 } ToothyData_808004A4_chtoothyfish;
 extern void func_8010A624(Actor *);
 extern void func_8010A63C(Actor *);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_80105A9C(Actor *, f32);
 extern void func_80105834(Actor *);
 extern f32 func_800F1DCC(f32, f32);
@@ -59,24 +59,24 @@ extern s32 func_8010262C(Unk80132ED0 *, s32);
 extern void func_800E0AFC(s32, u8, f32, f32, f32, f32);
 extern s32 func_80101E14(Actor *, f32);
 extern void func_800EEC30(f32 *, f32, f32, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
 extern s32 func_8010CAC0(f32 *, s32);
-extern s32 func_800F8B88(void);
+extern s32 bs_getSplitStatus(void);
 extern void func_800E39A8(ToothyData_808004A4_chtoothyfish *, f32 *);
 extern void _gcgoto_entrypoint_5(s32, s32, f32);
 extern void func_80090358(f32 *, f32, s32, s32);
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern void _subaddieskeleton_entrypoint_2(Unk80132ED0 *, s32, f32 *);
 typedef struct {
     u8 pad0[0x30];
     f32 unk30;
     u8 unk34[5];
 } ToothyData_80800B68_chtoothyfish;
-extern s32 func_800F54E4(void);
+extern s32 character_getActiveIndex(void);
 extern void func_8010573C(Actor *, f32);
 extern void func_80103014(Actor *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800F8294(s32, f32 *);
 extern void func_800F832C(s32, f32 *);
 extern void func_800F608C(s32, s32);
@@ -97,7 +97,7 @@ typedef struct {
     u32 unk7C_14 : 1;
     u32 pad7C_0 : 14;
 } ToothyBits;
-extern void func_800EFA20(f32 *, f32 *, f32);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
 extern s32 _subaddie3d_entrypoint_0(f32 *, f32, f32, f32 *);
 extern s32 func_80102D4C(Actor *, f32);
 extern void func_80102B6C(Actor *, f32);
@@ -111,10 +111,10 @@ void func_80800000_chtoothyfish(Actor *actor)
     s32 i;
     s32 teeth_left;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     teeth_left = 0;
     for (i = 0; i < 5; i++) {
-        data->tooth_gone[i] = func_800DA298(0x4F6 + i);
+        data->tooth_gone[i] = flag_getValue(0x4F6 + i);
         if (data->tooth_gone[i] == 0) {
             teeth_left++;
         }
@@ -160,7 +160,7 @@ void func_80800188_chtoothyfish(f32 *pos, f32 y_offset, f32 scale, f32 yaw)
 {
     s32 unk_0;
     s32 unk_1;
-    unk_0 = func_800DC128(0, 5);
+    unk_0 = rand_iBounded(0, 5);
     unk_1 = func_800B53A4(unk_0);
     func_800BABB8(unk_1, pos, 0, 1.0f, D_80801814_chtoothyfish);
     func_800BA568(unk_1, (s16) (s32) (pos[1] + y_offset));
@@ -242,13 +242,13 @@ void func_808004A4_chtoothyfish(Actor *actor)
     f32 front_pos[3];
     f32 bone_pos[3];
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (actor->unk64_19) {
         func_8010A624(actor);
     } else {
         func_8010A63C(actor);
         if (data->unk30 < 1.0f) {
-            data->unk30 += 0.3f * func_800D8FF8();
+            data->unk30 += 0.3f * time_getDelta();
         }
     }
     *(f32 *) &actor->actorData[3] = data->unk30 * 200.0f;
@@ -285,9 +285,9 @@ void func_808004A4_chtoothyfish(Actor *actor)
         case 4:
             func_800EEC30(mouth_pos, -actor->rotation[0] - 30.0f, actor->rotation[1],
                           actor->scale * 80.0f);
-            func_800EF04C(mouth_pos, actor->position);
+            ml_vec3f_add(mouth_pos, actor->position);
             _sudeflect_entrypoint_0(mouth_pos, actor->scale * 70.0f, actor->scale * 80.0f, 4);
-            if (func_8010CAC0(mouth_pos, actor->scale * 70.0f) && func_800F8B88() != 3) {
+            if (func_8010CAC0(mouth_pos, actor->scale * 70.0f) && bs_getSplitStatus() != 3) {
                 func_800E39A8(data, data->unkC);
                 _gcgoto_entrypoint_5(0xF8, 1, actor->rotation[1] + 180.0f);
                 actor->unk64_20 = 1;
@@ -301,14 +301,14 @@ void func_808004A4_chtoothyfish(Actor *actor)
         case 5:
             func_800EEC30(front_pos, -actor->rotation[0] - 20.0f, actor->rotation[1],
                           actor->scale * 80.0f);
-            func_800EF04C(front_pos, actor->position);
+            ml_vec3f_add(front_pos, actor->position);
             if (!func_8010CAC0(front_pos, actor->scale * 150.0f)) {
                 func_808000E8_chtoothyfish(actor, 4);
             }
     }
     func_808002DC_chtoothyfish(actor);
     if (actor->unk7C_12) {
-        if (func_800DC298(0.03f) || (actor->unk70_10 == 2 && func_800DC298(0.1f))) {
+        if (rand_percentChance(0.03f) || (actor->unk70_10 == 2 && rand_percentChance(0.1f))) {
             _subaddieskeleton_entrypoint_2(actor->unk0, 6, bone_pos);
             func_80800188_chtoothyfish(bone_pos, 1000.0f, actor->scale, actor->rotation[1]);
         }
@@ -344,7 +344,7 @@ void func_8080096C_chtoothyfish(Actor *actor, u8 *egg)
     s32 prev;
     s32 next;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     valid = 1;
     points = 0;
     if (actor->unk7C_12 && egg != NULL) {
@@ -405,17 +405,17 @@ s32 func_80800B68_chtoothyfish(Actor *actor, s32 msg, s32 msg_data)
     s32 player;
     s32 i;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x49:
             if (actor->unk64_20) {
-                player = func_800F54E4();
+                player = character_getActiveIndex();
                 func_8010573C(actor, 0.73f);
                 func_80103014(actor);
                 func_800EEC30(pos, -actor->rotation[0], actor->rotation[1],
                               actor->scale * 150.0f);
-                func_800EF04C(pos, actor->position);
-                func_800EFA4C(rot, 0.0f, actor->rotation[1], 0.0f);
+                ml_vec3f_add(pos, actor->position);
+                ml_vec3f_assign_value(rot, 0.0f, actor->rotation[1], 0.0f);
                 func_800F8294(player, pos);
                 func_800F832C(player, rot);
                 func_800F608C(player, 5);
@@ -426,7 +426,7 @@ s32 func_80800B68_chtoothyfish(Actor *actor, s32 msg, s32 msg_data)
                 func_800F49D4(player, func_8010D5DC, actor->unk0);
                 func_800EEC30(pos, -actor->rotation[0], actor->rotation[1],
                               actor->scale * 350.0f);
-                func_800EF04C(pos, actor->position);
+                ml_vec3f_add(pos, actor->position);
                 func_800F4A8C(player, pos, 2.0f);
                 data->unk30 = 0.0f;
                 actor->unk79_4 = 0xF;
@@ -492,10 +492,10 @@ void func_80800EE4_chtoothyfish(Actor *actor, s32 state)
     func_80101FDC(actor, state);
     switch (state) {
         case 2:
-            actor->unk50 = func_800DC178(165.0f, 195.0f);
+            actor->unk50 = rand_fBounded(165.0f, 195.0f);
             break;
         case 4:
-            actor->unk50 = func_800DC178(45.0f, 135.0f);
+            actor->unk50 = rand_fBounded(45.0f, 135.0f);
     }
 }
 
@@ -504,7 +504,7 @@ void func_80800F6C_chtoothyfish(f32 *pos, f32 y_offset, f32 scale)
     s32 unk_0;
     s32 unk_1;
 
-    unk_0 = func_800DC128(0, 5);
+    unk_0 = rand_iBounded(0, 5);
     unk_1 = func_800B53A4(unk_0);
     func_800BABB8(unk_1, pos, NULL, 1.0f, D_808018B8_chtoothyfish);
     func_800BA568(unk_1, (s16) (pos[1] + y_offset));
@@ -519,11 +519,11 @@ void func_8080106C_chtoothyfish(Actor *actor)
     f32 delta[3];
     f32 dt;
 
-    dt = func_800D8FF8();
-    func_800EFA20(delta, (f32 *) &actor->actorData[4], dt);
+    dt = time_getDelta();
+    ml_getScaledVec3f(delta, (f32 *) &actor->actorData[4], dt);
     switch (actor->unk70_10) {
         case 1:
-            func_800EF04C(actor->position, delta);
+            ml_vec3f_add(actor->position, delta);
             ((f32 *) actor->actorData)[4] *= 0.7f;
             ((f32 *) actor->actorData)[6] *= 0.7f;
             ((f32 *) actor->actorData)[5] += ((f32 *) actor->actorData)[7] * dt;
@@ -532,12 +532,12 @@ void func_8080106C_chtoothyfish(Actor *actor)
             }
             actor->rotation[0] += 400.0f * dt;
             actor->rotation[1] += 200.0f * dt;
-            if (func_800DC298(0.2f)) {
+            if (rand_percentChance(0.2f)) {
                 func_80800F6C_chtoothyfish(actor->position, 200.0f, actor->scale);
             }
             break;
         case 2:
-            func_800EF04C(actor->position, delta);
+            ml_vec3f_add(actor->position, delta);
             ((f32 *) actor->actorData)[4] *= 0.7f;
             ((f32 *) actor->actorData)[6] *= 0.7f;
             ((f32 *) actor->actorData)[5] += ((f32 *) actor->actorData)[7] * dt;
@@ -554,7 +554,7 @@ void func_8080106C_chtoothyfish(Actor *actor)
             } else {
                 func_80102B6C(actor, 4.0f);
             }
-            if (func_800DC298(0.2f)) {
+            if (rand_percentChance(0.2f)) {
                 func_80800F6C_chtoothyfish(actor->position, 200.0f, actor->scale);
             }
             break;
@@ -581,13 +581,13 @@ void func_8080106C_chtoothyfish(Actor *actor)
             if (!func_80102CF4(actor, 3.0f)) {
                 func_80102B2C(actor, 3.0f);
             }
-            if (func_800DC298(0.1f)) {
-                actor->unk50 = func_800DC178(140.0f, 220.0f);
+            if (rand_percentChance(0.1f)) {
+                actor->unk50 = rand_fBounded(140.0f, 220.0f);
             }
-            if (func_800DC298(0.1f)) {
-                actor->unk54 = actor->rotation[1] + func_800DC178(-90.0f, 90.0f);
+            if (rand_percentChance(0.1f)) {
+                actor->unk54 = actor->rotation[1] + rand_fBounded(-90.0f, 90.0f);
             }
-            if (func_800DC298(0.2f)) {
+            if (rand_percentChance(0.2f)) {
                 func_80800F6C_chtoothyfish(actor->position, 200.0f, actor->scale);
             }
             break;
@@ -621,9 +621,9 @@ void func_80801588_chtoothyfish(Actor *actor, s32 tooth)
     Actor *tooth_actor;
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     tooth_actor = func_801084B0(0x310, &actor);
-    func_800DA544(tooth + 0x4F6);
+    flag_setValueTrue(tooth + 0x4F6);
     data[tooth + 0x34] = 1;
     tooth_actor->unk3C = actor->unk0;
     tooth_actor->unk6C_0 = tooth;

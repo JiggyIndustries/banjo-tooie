@@ -22,14 +22,14 @@ void __baroll_update(PlayerState *self, f32 limit, f32 rate)
     f32 dt;
     f32 max_step;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     max_step = limit * dt;
     diff = self->roll->ideal - self->roll->value;
     if (180.0f < mlAbsF(diff)) {
         diff += (diff < 0.0f) ? 360.0f : -360.0f;
     }
     step = diff * rate * dt;
-    step = (step < 0.0f) ? func_800F0D50(step, -max_step, -0.1f) : func_800F0D50(step, 0.1f, max_step);
+    step = (step < 0.0f) ? ml_clamp_f(step, -max_step, -0.1f) : ml_clamp_f(step, 0.1f, max_step);
     if (mlAbsF(step) <= mlAbsF(diff)) {
         self->roll->value = self->roll->value + step;
     } else {
@@ -59,12 +59,12 @@ void baroll_update(PlayerState *self)
 
 void baroll_setIdeal(PlayerState *self, f32 angle)
 {
-    self->roll->ideal = func_800136E4(angle);
+    self->roll->ideal = ml_normalizeAngle_f(angle);
 }
 
 void baroll_set(PlayerState *self, f32 angle)
 {
-    self->roll->value = func_800136E4(angle);
+    self->roll->value = ml_normalizeAngle_f(angle);
 }
 
 void baroll_applyIdeal(PlayerState *self)

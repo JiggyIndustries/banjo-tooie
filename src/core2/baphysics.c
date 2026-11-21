@@ -14,14 +14,14 @@ typedef struct {
     u8 pad_0[0xC8];
     Physics9AE08 *physics;
 } Player9AE08;
-extern void func_800EEB9C(f32 *, f32, f32);
-extern void func_800EF410(f32 *, f32 *);
-extern void func_800EF3DC(f32 *, f32 *);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern void ml_vec3f_getNormalized(f32 *, f32 *);
+extern void ml_vec3f_subtract(f32 *, f32 *);
 extern void func_800F2168(f32 *, f32);
-extern f32 func_800EEAA4(f32 *, f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
 extern f32 func_800A3378(PlayerState *);
 extern f32 func_80094E98(PlayerState *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 func_80096518(PlayerState *);
 extern s32 func_8008E1C4(PlayerState *);
 extern void func_800963C0(PlayerState *, f32 *);
@@ -31,7 +31,7 @@ typedef struct {
     u8 pad_34[0x10];
     f32 rate;
 } LocalState_8009B08C;
-extern void func_800EFA20(f32 *, f32 *, f32, ...);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32, ...);
 struct Actor {
     char _pad[0xC8];
     struct ActorLocal_CC_1 *local_1;
@@ -51,10 +51,10 @@ extern void func_80098590(Actor9B27C *, f32 *);
 extern s32 func_8009861C(Actor9B27C *);
 extern f32 func_80098610(Actor9B27C *);
 extern f32 func_80098628(Actor9B27C *);
-extern f32 func_800136E4(f32);
-extern void func_800EF334(f32 *, f32);
-extern void func_800EE7F8();
-extern void func_800EF04C(s32 arg0, s32 arg1);
+extern f32 ml_normalizeAngle_f(f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern void ml_vec3f_copy();
+extern void ml_vec3f_add(s32 arg0, s32 arg1);
 typedef struct {
     u8 pad_0[8];
     f32 pos_y;
@@ -62,20 +62,20 @@ typedef struct {
     f32 base_y;
     f32 phase;
 } S_9B450;
-extern f32 func_800D8FF8();
+extern f32 time_getDelta();
 extern f32 func_800F0F9C(f32, f32);
 extern f32 func_80013970(f32);
-extern void func_800EFA4C(s32 param_1, f32 param_2, s32 param_3, f32 param_4);
+extern void ml_vec3f_assign_value(s32 param_1, f32 param_2, s32 param_3, f32 param_4);
 typedef struct {
     s32 mode;
     f32 position[3];
     u8 pad_10[0x40];
     f32 scale;
 } LocalState_8009B590;
-extern f32 func_800A3048(PlayerState *);
+extern f32 player_getSpeedModifier(PlayerState *);
 extern f32 bastick_distance(PlayerState *);
 extern f32 bastick_getAngleRelativeToBanjo(PlayerState *);
-extern void func_800EFD24(void *param_0);
+extern void ml_vec3f_clear(void *param_0);
 extern f32 D_80117EF0;
 extern f32 D_80117EF4;
 
@@ -132,46 +132,46 @@ void func_8009AE08(PlayerState *player)
     f32 target_scaled[3], velocity_scaled[3], horiz_velocity[3], horiz_target[3], unk_0[3], unk_1[3];
     f32 unk_2, unk_3;
     f32 one;
-    func_800EEB9C(
+    ml_vec3f_getVecFromYaw(
         ((Player9AE08 *) player)->physics->target_velocity, ((Player9AE08 *) player)->physics->target_yaw,
         ((Player9AE08 *) player)->physics->target_speed * ((Player9AE08 *) player)->physics->scale);
     horiz_velocity[0] = ((Player9AE08 *) player)->physics->velocity[0];
     horiz_velocity[1] = 0.0f;
     horiz_velocity[2] = ((Player9AE08 *) player)->physics->velocity[2];
-    func_800EE7F8(horiz_target, ((Player9AE08 *) player)->physics->target_velocity);
+    ml_vec3f_copy(horiz_target, ((Player9AE08 *) player)->physics->target_velocity);
     horiz_target[1] = 0.0f;
     if (func_80096518(player)) {
         func_800963C0(player, unk_0);
-        func_800EF410(unk_1, horiz_target);
-        unk_2 = func_800EEAA4(unk_1, unk_0);
+        ml_vec3f_getNormalized(unk_1, horiz_target);
+        unk_2 = ml_vec3f_dot_product(unk_1, unk_0);
         unk_3 = func_800A3378(player);
         if (unk_2 != 0.0f) {
             if (unk_2 < 0.0f) {
                 if (func_8008E1C4(player))
-                    unk_3 = func_800F10B4(unk_3, 0.0f, 1.0f, unk_2 * 0.5f, -1.0f);
+                    unk_3 = ml_map_f(unk_3, 0.0f, 1.0f, unk_2 * 0.5f, -1.0f);
                 else
                     unk_3 = unk_2 * 0.5f;
-                func_800EF334(horiz_target, 1.0f + unk_3);
+                ml_vec3f_apply_scale(horiz_target, 1.0f + unk_3);
             } else {
                 // Matching: the assignment to `one` is needed for the match.
-                func_800EF334(horiz_target, (one = 1.0f) + unk_2 * 0.2f);
+                ml_vec3f_apply_scale(horiz_target, (one = 1.0f) + unk_2 * 0.2f);
             }
         }
     }
-    func_800EFA20(target_scaled, horiz_target, func_80094E98(player));
-    func_800EFA20(velocity_scaled, horiz_velocity, func_80094E98(player));
-    func_800EF3DC(target_scaled, velocity_scaled);
-    func_800EF334(target_scaled, func_800D8FF8() * 30.0f);
-    func_800EF04C(((Player9AE08 *) player)->physics->velocity, target_scaled);
+    ml_getScaledVec3f(target_scaled, horiz_target, func_80094E98(player));
+    ml_getScaledVec3f(velocity_scaled, horiz_velocity, func_80094E98(player));
+    ml_vec3f_subtract(target_scaled, velocity_scaled);
+    ml_vec3f_apply_scale(target_scaled, time_getDelta() * 30.0f);
+    ml_vec3f_add(((Player9AE08 *) player)->physics->velocity, target_scaled);
     ((Player9AE08 *) player)->physics->velocity[1] +=
-        ((Player9AE08 *) player)->physics->gravity * func_800D8FF8();
+        ((Player9AE08 *) player)->physics->gravity * time_getDelta();
     if (((Player9AE08 *) player)->physics->velocity[1] <
         ((Player9AE08 *) player)->physics->terminal_velocity)
         ((Player9AE08 *) player)->physics->velocity[1] =
             ((Player9AE08 *) player)->physics->terminal_velocity;
-    func_800EFA20(((Player9AE08 *) player)->physics->delta,
-                  ((Player9AE08 *) player)->physics->velocity, func_800D8FF8());
-    func_800EF04C(((Player9AE08 *) player)->physics->position,
+    ml_getScaledVec3f(((Player9AE08 *) player)->physics->delta,
+                  ((Player9AE08 *) player)->physics->velocity, time_getDelta());
+    ml_vec3f_add(((Player9AE08 *) player)->physics->position,
                   ((Player9AE08 *) player)->physics->delta);
     func_800F2168(((Player9AE08 *) player)->physics->velocity, 0.0001f);
 }
@@ -181,19 +181,19 @@ void func_8009B08C(void *player)
 {
     f32 blend[3];
     f32 dt;
-    dt = func_800D8FF8();
-    func_800EFB24(blend, (*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->target,
+    dt = time_getDelta();
+    ml_getdiff_vec3f(blend, (*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->target,
                   (*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->velocity);
-    func_800EF334(blend, (*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->rate * dt);
+    ml_vec3f_apply_scale(blend, (*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->rate * dt);
     if ((blend[0] * blend[0] + blend[1] * blend[1]) + blend[2] * blend[2] < 0.02f) {
-        func_800EE7F8((*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->velocity,
+        ml_vec3f_copy((*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->velocity,
                       (*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->target);
     } else {
-        func_800EF04C((*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->velocity, blend);
+        ml_vec3f_add((*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->velocity, blend);
     }
-    func_800EFA20((*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->delta,
+    ml_getScaledVec3f((*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->delta,
                   (*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->velocity, dt);
-    func_800EF04C((*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->position,
+    ml_vec3f_add((*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->position,
                   (*(LocalState_8009B08C **) ((u8 *) player + 0xC8))->delta);
 }
 
@@ -203,21 +203,21 @@ void func_8009B170(u8 *player)
 {
     f32 dt;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     *(f32 *) (*(u8 **) (player + 0xC8) + 0x14) +=
         *(f32 *) (*(u8 **) (player + 0xC8) + 0x34) * dt;
     if (*(f32 *) (*(u8 **) (player + 0xC8) + 0x14) < *(f32 *) (*(u8 **) (player + 0xC8) + 0x38)) {
         *(f32 *) (*(u8 **) (player + 0xC8) + 0x14) = *(f32 *) (*(u8 **) (player + 0xC8) + 0x38);
     }
-    func_800EFA20((f32 *) (*(u8 **) (player + 0xC8) + 0x28),
+    ml_getScaledVec3f((f32 *) (*(u8 **) (player + 0xC8) + 0x28),
                   (f32 *) (*(u8 **) (player + 0xC8) + 0x10), dt, player);
-    func_800EF04C(*(u8 **) (player + 0xC8) + 4, *(u8 **) (player + 0xC8) + 0x28);
+    ml_vec3f_add(*(u8 **) (player + 0xC8) + 4, *(u8 **) (player + 0xC8) + 0x28);
 }
 
 // Same as func_8009B170, written with locals.
 void func_8009B1FC(struct Actor *player)
 {
-    f32 dt = func_800D8FF8();
+    f32 dt = time_getDelta();
     struct ActorLocal_CC_1 *physics;
     f32 vel_y;
     f32 terminal;
@@ -244,10 +244,10 @@ void func_8009B27C(Actor9B27C *player)
     player->state->position[0] = unk_0[0];
     player->state->position[2] = unk_0[2];
     if (func_8009861C(player) == 2) {
-        func_800EEB9C(offset, func_800136E4(func_80098610(player) + 180.0f),
+        ml_vec3f_getVecFromYaw(offset, ml_normalizeAngle_f(func_80098610(player) + 180.0f),
                       -func_80098628(player));
     } else {
-        func_800EEB9C(offset, yaw_get(player), -func_80098628(player));
+        ml_vec3f_getVecFromYaw(offset, yaw_get(player), -func_80098628(player));
     }
     player->state->position[0] += offset[0];
     player->state->position[1] += offset[1];
@@ -260,9 +260,9 @@ void func_8009B27C(Actor9B27C *player)
 // Integrates the position from the velocity.
 void func_8009B3B8(s32 *player)
 {
-    func_800EE7F8(player[50] + 0x28, player[50] + 0x10);
-    func_800EF334(player[50] + 0x28, func_800D8FF8());
-    func_800EF04C(player[50] + 4, player[50] + 0x28);
+    ml_vec3f_copy(player[50] + 0x28, player[50] + 0x10);
+    ml_vec3f_apply_scale(player[50] + 0x28, time_getDelta());
+    ml_vec3f_add(player[50] + 4, player[50] + 0x28);
 }
 
 void func_8009B414(u8 *player)
@@ -272,31 +272,31 @@ void func_8009B414(u8 *player)
     s32 pos;
     s32 physics;
 
-    func_8009C128(player, &pos);
+    player_getCoords(player, &pos);
     physics = *(s32 *) ((s8 *) player + 0xC8);
-    func_800EFB24(physics + 0x28, physics + 4, &pos);
+    ml_getdiff_vec3f(physics + 0x28, physics + 4, &pos);
 }
 
 // Hover bobbing: advances the phase and offsets the height from the base height.
 void func_8009B450(void *param_0)
 {
-    QQ->phase += func_800D8FF8(param_0);
+    QQ->phase += time_getDelta(param_0);
     QQ->pos_y = QQ->base_y + func_80013970(func_800F0F9C(QQ->phase, 1.2f) * 360.0f) * 5.0f;
 }
 
 void func_8009B4D0(u8 *player, s32 out)
 {
-    func_800EE7F8(out, *(s32 *) ((s8 *) player + 0xC8) + 0x28);
+    ml_vec3f_copy(out, *(s32 *) ((s8 *) player + 0xC8) + 0x28);
 }
 
 void func_8009B4FC(u8 *player)
 {
     *(s32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xC8) + 0) = 0;
     *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xC8) + 0x50) = 1.0f;
-    func_800EFA4C(*(u8 **) ((s8 *) player + 0xC8) + 0x10, 0.0f, 0xBF800000, 0.0f);
-    func_800EFD24(*(u8 **) ((s8 *) player + 0xC8) + 0x1C);
-    func_800EFD24(*(u8 **) ((s8 *) player + 0xC8) + 0x28);
-    func_800EFD24(*(u8 **) ((s8 *) player + 0xC8) + 4);
+    ml_vec3f_assign_value(*(u8 **) ((s8 *) player + 0xC8) + 0x10, 0.0f, 0xBF800000, 0.0f);
+    ml_vec3f_clear(*(u8 **) ((s8 *) player + 0xC8) + 0x1C);
+    ml_vec3f_clear(*(u8 **) ((s8 *) player + 0xC8) + 0x28);
+    ml_vec3f_clear(*(u8 **) ((s8 *) player + 0xC8) + 4);
     *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xC8) + 0x44) = 2.0f;
     func_8009BC34(player);
 }
@@ -305,8 +305,8 @@ void func_8009B4FC(u8 *player)
 // position back.
 s32 func_8009B590(PlayerState *player)
 {
-    func_8009C128(player, (*(LocalState_8009B590 **) ((u8 *) player + 0xC8))->position);
-    (*(LocalState_8009B590 **) ((u8 *) player + 0xC8))->scale *= func_800A3048(player);
+    player_getCoords(player, (*(LocalState_8009B590 **) ((u8 *) player + 0xC8))->position);
+    (*(LocalState_8009B590 **) ((u8 *) player + 0xC8))->scale *= player_getSpeedModifier(player);
     switch ((*(LocalState_8009B590 **) ((u8 *) player + 0xC8))->mode) {
         case 0:
             break;
@@ -330,7 +330,7 @@ s32 func_8009B590(PlayerState *player)
             func_8009AE08(player);
             break;
         case 5:
-            baphysics_set_target_yaw(player, func_800136E4(yaw_getIdeal(player) + 180.0f));
+            baphysics_set_target_yaw(player, ml_normalizeAngle_f(yaw_getIdeal(player) + 180.0f));
             func_8009AE08(player);
             break;
         case 3:
@@ -370,7 +370,7 @@ s32 func_8009B590(PlayerState *player)
             _bamovehover_entrypoint_2(player);
             break;
     }
-    func_8009C0F8(player, (*(LocalState_8009B590 **) ((u8 *) player + 0xC8))->position);
+    player_setCoords(player, (*(LocalState_8009B590 **) ((u8 *) player + 0xC8))->position);
     (*(LocalState_8009B590 **) ((u8 *) player + 0xC8))->scale = 1.0f;
 }
 
@@ -442,15 +442,15 @@ void baphysics_set_type(PlayerState *player, BaPhysicsType type)
 void func_8009B94C(void *player, s32 flag)
 {
     if (flag) {
-        func_800EE7F8(*(s32 *) ((char *) player + 0xC8) + 0x1c);
+        ml_vec3f_copy(*(s32 *) ((char *) player + 0xC8) + 0x1c);
     } else {
-        func_800EFD24(*(s32 *) ((char *) player + 0xC8) + 0x1c);
+        ml_vec3f_clear(*(s32 *) ((char *) player + 0xC8) + 0x1c);
     }
 }
 
 void func_8009B98C(void *player)
 {
-    func_800EE7F8(*(s32 *) ((char *) player + 0xC8) + 4);
+    ml_vec3f_copy(*(s32 *) ((char *) player + 0xC8) + 4);
 }
 
 void baphysics_set_target_horizontal_velocity(PlayerState *player, f32 speed)
@@ -460,13 +460,13 @@ void baphysics_set_target_horizontal_velocity(PlayerState *player, f32 speed)
 
 void baphysics_set_target_yaw(PlayerState *player, f32 yaw)
 {
-    *(f32 *) (*(s32 *) ((char *) player + 0xC8) + 0x40) = func_800136E4(yaw);
+    *(f32 *) (*(s32 *) ((char *) player + 0xC8) + 0x40) = ml_normalizeAngle_f(yaw);
 }
 
 void func_8009B9F0(PlayerState *player, f32 speed)
 {
     baphysics_set_target_horizontal_velocity(player, speed);
-    func_800EEB9C(*(f32 **) ((u8 *) player + 0xC8) + 7, (*(f32 **) ((u8 *) player + 0xC8))[16],
+    ml_vec3f_getVecFromYaw(*(f32 **) ((u8 *) player + 0xC8) + 7, (*(f32 **) ((u8 *) player + 0xC8))[16],
                   (*(f32 **) ((u8 *) player + 0xC8))[15]);
     (*(f32 **) ((u8 *) player + 0xC8))[8] = 0.0f;
     (*(f32 **) ((u8 *) player + 0xC8))[4] = (*(f32 **) ((u8 *) player + 0xC8))[7];
@@ -480,15 +480,15 @@ void baphysics_set_vertical_velocity(PlayerState *player, f32 velocity)
 
 void baphysics_set_horizontal_velocity(PlayerState *player, f32 yaw, f32 vel)
 {
-    func_800EEB9C((char *) *(s32 *) ((char *) player + 0xC8) + 0x10, yaw, vel);
+    ml_vec3f_getVecFromYaw((char *) *(s32 *) ((char *) player + 0xC8) + 0x10, yaw, vel);
 }
 
 void func_8009BA9C(PlayerState *player, f32 *src)
 {
     if (src) {
-        func_800EE7F8(*(s32 *) ((char *) player + 0xC8) + 0x10);
+        ml_vec3f_copy(*(s32 *) ((char *) player + 0xC8) + 0x10);
     } else {
-        func_800EFD24(*(s32 *) ((char *) player + 0xC8) + 0x10);
+        ml_vec3f_clear(*(s32 *) ((char *) player + 0xC8) + 0x10);
     }
 }
 
@@ -529,7 +529,7 @@ void func_8009BB24(PlayerState *player, f32 *out)
     if (1) {
         ptr = out;
     }
-    func_800EE7F8(ptr,
+    ml_vec3f_copy(ptr,
                   ptr = (char *) *(struct ba_unknown_C0_s **) ((char *) player + 0xC8) + 16);
 }
 
@@ -539,7 +539,7 @@ f32 baphysics_get_vertical_velocity(PlayerState *player)
 }
 
 // Horizontal speed.
-f32 func_8009BB5C(PlayerState *player)
+f32 baphysics_get_horizontal_velocity(PlayerState *player)
 {
     // Matching: the temporary pointer and the `0;` statement are needed for the match.
     f32 *vel;
@@ -550,9 +550,9 @@ f32 func_8009BB5C(PlayerState *player)
                  (*(f32 *) ((char *) physics + 24) * *(f32 *) ((char *) physics + 24)));
 }
 
-f32 func_8009BB94(PlayerState *player)
+f32 baphysics_get_velocity(PlayerState *player)
 {
-    func_800EEF94(*(s32 *) ((char *) player + 200) + 16);
+    ml_vec3f_magnitude(*(s32 *) ((char *) player + 200) + 16);
 }
 
 // Horizontal speed as a fraction of the target speed, at most 1.
@@ -562,7 +562,7 @@ f32 func_8009BBB8(struct PlayerState *player)
     f32 max_speed;
     f32 ratio;
 
-    speed = func_8009BB5C(player);
+    speed = baphysics_get_horizontal_velocity(player);
     max_speed = baphysics_get_target_horizontal_velocity(player);
     if (speed < max_speed) {
         ratio = speed / max_speed;
@@ -574,7 +574,7 @@ f32 func_8009BBB8(struct PlayerState *player)
 
 void func_8009BC08(u8 *player, s32 out)
 {
-    func_800EE7F8(out, *(s32 *) ((s8 *) player + 0xC8) + 4);
+    ml_vec3f_copy(out, *(s32 *) ((s8 *) player + 0xC8) + 4);
 }
 
 void func_8009BC34(PlayerState *player)

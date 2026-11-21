@@ -10,11 +10,11 @@ typedef struct {
     u16 bits_hi : 7;
     u16 bits_lo : 9;
 } SquitsState;
-extern f32 func_800DC178(f32, f32);
-extern s32 func_800D90A4(f32 *);
+extern f32 rand_fBounded(f32, f32);
+extern s32 timer_reachedZero_dupe(f32 *);
 extern s16 D_808006C4_chsquits[];
-extern int func_800DC128(int a, int b);
-extern s32 func_800DC298(f32);
+extern int rand_iBounded(int a, int b);
+extern s32 rand_percentChance(f32);
 extern u8 D_80800720_chsquits[];
 typedef struct {
     s16 unk_0;
@@ -28,7 +28,7 @@ typedef struct {
     f32 duration;
 } SquitsSequence37;
 extern SquitsSequence37 D_80800694_chsquits[];
-extern s32 func_800D91EC(f32 *, f32);
+extern s32 timer_reachedValueInc(f32 *, f32);
 extern void func_800C4B64(f32);
 s32 func_808001A4_chsquits();
 void func_80800358_chsquits();
@@ -43,7 +43,7 @@ int *chsquits_entrypoint_0()
 void func_8080000C_chsquits(SquitsState *state)
 {
     state->bits_lo = 1;
-    state->timer = func_800DC178(5.0f, 8.0f);
+    state->timer = rand_fBounded(5.0f, 8.0f);
 }
 
 // Speaks a random line when the player is within 400 units.
@@ -52,12 +52,12 @@ void func_80800054_chsquits(Actor *actor)
     s32 unk_0;
 
     if (actor->unk70_10 == 1) {
-        if (func_800D90A4(&actor->unk58) && func_8010CAC0(actor->position, 0x190)) {
+        if (timer_reachedZero_dupe(&actor->unk58) && func_8010CAC0(actor->position, 0x190)) {
             if (_subaddiedialog_entrypoint_11(actor->unk0, func_808001A4_chsquits(actor), 0,
                                               actor->position, 0x8F)) {
                 func_80101FDC(actor, 2);
             }
-            actor->unk58 = func_800DC178(5.0f, 8.0f);
+            actor->unk58 = rand_fBounded(5.0f, 8.0f);
         }
     }
     func_80800358_chsquits(actor);
@@ -71,9 +71,9 @@ s32 func_80800108_chsquits(Actor *actor, s32 message, s32 unk_2)
             func_80101FDC(actor, 1);
             break;
         case 0x95:
-            if (!func_800DC298(0.2f)) {
+            if (!rand_percentChance(0.2f)) {
                 func_800BF744(1, 0);
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
                 break;
             }
             func_800BF744(1, 1);
@@ -102,7 +102,7 @@ Actor *actor;
         actor->actorData[6] = 0;
         remaining = 10;
     }
-    pick = func_800DC128(0, remaining);
+    pick = rand_iBounded(0, remaining);
     seen = 0;
     for (i = 0; i < 10; i++) {
         if (!(actor->actorData[6] & (1 << i))) {
@@ -120,7 +120,7 @@ void func_80800358_chsquits(actor) Actor *actor;
 {
     switch (actor->unk6C_0) {
         case 1:
-            if (func_800D90A4((f32 *) &actor->actorData[5])) {
+            if (timer_reachedZero_dupe((f32 *) &actor->actorData[5])) {
                 actor->unk6C_0 = 0;
                 func_80800564_chsquits(actor);
             }
@@ -137,7 +137,7 @@ void func_808003C4_chsquits(actor) Actor *actor;
 {
     SquitsSequence37 *seq = &D_80800694_chsquits[actor->actorData[4]];
     f32 prev_time = *(f32 *) &actor->actorData[5];
-    s32 finished = func_800D91EC((f32 *) &actor->actorData[5], seq->duration);
+    s32 finished = timer_reachedValueInc((f32 *) &actor->actorData[5], seq->duration);
     s32 i;
     s32 offset;
     SquitsCue37 *cue;
@@ -148,13 +148,13 @@ void func_808003C4_chsquits(actor) Actor *actor;
         if (func_80800528_chsquits(*(f32 *) &actor->actorData[5], prev_time, cue->time)) {
             func_800C4B7C(cue->unk_0);
             func_800C4B70(cue->unk_2);
-            func_800C4B64(func_800DC178(-0.05f, 0.05f) + cue->pitch);
+            func_800C4B64(rand_fBounded(-0.05f, 0.05f) + cue->pitch);
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800720_chsquits);
         }
     }
     if (finished) {
         actor->unk6C_0 = 1;
-        *(f32 *) &actor->actorData[5] = func_800DC178(5.0f, 8.0f);
+        *(f32 *) &actor->actorData[5] = rand_fBounded(5.0f, 8.0f);
     }
 }
 
@@ -168,7 +168,7 @@ s32 func_80800528_chsquits(f32 now, f32 prev, f32 cue_time)
 
 void func_80800564_chsquits(actor) Actor *actor;
 {
-    *(s32 *) ((char *) actor + 0x28) = func_800DC128(0, 4);
+    *(s32 *) ((char *) actor + 0x28) = rand_iBounded(0, 4);
     *(f32 *) ((char *) actor + 0x2C) = 0.0f;
 }
 

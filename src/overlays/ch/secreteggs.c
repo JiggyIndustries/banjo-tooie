@@ -38,11 +38,11 @@ void func_80800000_chsecreteggs(Actor *actor)
 void func_808000C0_chsecreteggs(Actor *actor)
 {
     if (actor->unk7A_5) {
-        if (func_800DA298(FLAG_3E7_SNS_EGG_HATCHED_YELLOW) != 0) {
+        if (flag_getValue(FLAG_3E7_SNS_EGG_HATCHED_YELLOW) != 0) {
             func_800FFA88(actor->unk0);
             return;
         }
-        func_8010A570(actor);
+        actor_disableCollision(actor);
     }
 }
 
@@ -73,13 +73,13 @@ void func_80800118_chsecreteggs(Actor *actor)
             if (func_80101E14(actor, 0.4f) != 0) {
                 func_80800000_chsecreteggs(actor);
                 if (actor->unk7A_5) {
-                    func_800F7700(func_800F54E4(), 9, actor->position);
+                    func_800F7700(character_getActiveIndex(), 9, actor->position);
                 }
             } else if (func_80101DDC(actor) != 0) {
-                if (actor->unk7A_5 && (func_800DA298(FLAG_3E7_SNS_EGG_HATCHED_YELLOW) == 0)) {
-                    func_800DA544(FLAG_3E7_SNS_EGG_HATCHED_YELLOW);
+                if (actor->unk7A_5 && (flag_getValue(FLAG_3E7_SNS_EGG_HATCHED_YELLOW) == 0)) {
+                    flag_setValueTrue(FLAG_3E7_SNS_EGG_HATCHED_YELLOW);
 
-                    func_80101180(0x514, 0x18, actor->unk7A_5 ? 1 : 0);
+                    event_sendToActorsOfType(0x514, 0x18, actor->unk7A_5 ? 1 : 0);
                 }
                 _subaddiefade_entrypoint_3(actor);
             }
@@ -111,17 +111,17 @@ s32 func_80800328_chsecreteggs(Actor *actor, s32 msg, s32 arg2)
             dialog_id = 0;
             if (actor->unk0->unk14 != 0x974) {
                 if (actor->unk0->unk14 == 0x975) {
-                    func_800DA544(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE);
+                    flag_setValueTrue(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE);
                     dialog_id = 0x1551;
                 }
             } else {
-                func_800DA544(FLAG_3E5_SNS_EGG_ACQUIRED_PINK);
+                flag_setValueTrue(FLAG_3E5_SNS_EGG_ACQUIRED_PINK);
                 dialog_id = 0x1552;
             }
             if (dialog_id != 0) {
                 _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 4, actor->position, 0x6F);
             }
-            func_800D1844(0x52);
+            inventory_incrementValue(0x52);
             func_80800000_chsecreteggs(actor);
             func_800FC660(0xE);
             func_800FFA88(actor->unk0);

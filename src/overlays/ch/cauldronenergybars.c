@@ -25,14 +25,14 @@ void func_80800000_chcauldronenergybars(Actor *actor)
         cheat_id = 0x83;
     }
     if (_sujiggy_entrypoint_20(challenge) != 0) {
-        func_800DA544(flag);
+        flag_setValueTrue(flag);
     }
-    if (func_800DA298(flag) != 0) {
-        func_800FFAB0(actor);
+    if (flag_getValue(flag) != 0) {
+        actor_mark_delete(actor);
         return;
     }
-    if ((func_800D3E40(0xB) != 0) && (_glcutDll_entrypoint_19(cheat_id) == 0)) {
-        func_800FFAB0(actor);
+    if ((cheat_isActive(0xB) != 0) && (_glcutDll_entrypoint_19(cheat_id) == 0)) {
+        actor_mark_delete(actor);
     }
 }
 
@@ -41,22 +41,22 @@ void func_808000B8_chcauldronenergybars(Actor *actor)
 {
     switch (actor->unk70_10) {
         case 1:
-            if (func_800D9078(&CAULDRONENERGYBARS_DATA(actor)->unk10) != 0) {
-                func_8010A590(actor);
+            if (timer_reachedZero(&CAULDRONENERGYBARS_DATA(actor)->unk10) != 0) {
+                actor_enableCollision(actor);
             }
             _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                             &D_808002C0_chcauldronenergybars);
             return;
         case 2:
-            if (func_800D90A4(&actor->unk58) != 0) {
-                func_800FFAB0(actor);
+            if (timer_reachedZero_dupe(&actor->unk58) != 0) {
+                actor_mark_delete(actor);
             }
             _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                             &D_808002C0_chcauldronenergybars);
             _subaddieaudioloop_entrypoint_0(
                 actor,
-                func_800F10B4(actor->unk58, CAULDRONENERGYBARS_DATA(actor)->unk1C, 0.0f, 1.4f, 0.7f));
-            actor->alpha = (u8) (s32) func_800F10B4(
+                ml_map_f(actor->unk58, CAULDRONENERGYBARS_DATA(actor)->unk1C, 0.0f, 1.4f, 0.7f));
+            actor->alpha = (u8) (s32) ml_map_f(
                 actor->unk58, CAULDRONENERGYBARS_DATA(actor)->unk1C, 0.0f, 255.0f, 0.0f);
     }
 }
@@ -77,8 +77,8 @@ s32 func_808001C4_chcauldronenergybars(Actor *actor, s32 msg, s32 data)
             actor->unk58 = fade.f;
             func_80101FDC(actor, 2);
             _subaddieDll_entrypoint_4(actor, 1);
-            func_8010A570(actor);
-            func_800DA544((actor->unk74_7 == 0x32) ? 0x39A : 0x39B);
+            actor_disableCollision(actor);
+            flag_setValueTrue((actor->unk74_7 == 0x32) ? 0x39A : 0x39B);
             return 1;
 
         case 0x3F:
@@ -86,7 +86,7 @@ s32 func_808001C4_chcauldronenergybars(Actor *actor, s32 msg, s32 data)
             func_800EC75C(raw[0], shock_pos);
             _chelectricfence_entrypoint_1(actor, shock_pos);
             CAULDRONENERGYBARS_DATA(actor)->unk10 = 0.2f;
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             return 1;
     }
 

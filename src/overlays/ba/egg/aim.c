@@ -11,7 +11,7 @@ extern PlayerState *func_800A4CA8(PlayerState *);
 extern void _ncba1p_entrypoint_8(PlayerState *, f32 *);
 extern void _ncba1p_entrypoint_7(PlayerState *, f32 *);
 extern f32 _bafpctrl_entrypoint_3(PlayerState *);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 _bsdronelook_entrypoint_2(f32);
 extern u32 func_800D8FEC(void);
 extern f32 func_800F0DC0(f32, f32);
@@ -82,7 +82,7 @@ void func_80800264_baeggaim(PlayerState *player, PlayerState *cursor)
     _ncba1p_entrypoint_8(camera, cam_rot);
     scale = _bafpctrl_entrypoint_3(player) * 70.0f;
     func_80800170_baeggaim(cursor, turn, scale);
-    scale = func_800D8FF8();
+    scale = time_getDelta();
     cam_rot[1] += turn[0] * scale;
     if (!baflag_isTrue(player, 0x3A)) {
         cam_rot[0] += turn[1] * scale;

@@ -4,9 +4,9 @@
 #include "overlays/ba/playerstate.h"
 
 extern void *func_800A4C68(void *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EF368(f32 *, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_set_length(f32 *, f32);
 typedef struct {
     u8 pad_0[0x10];
     u8 egg_type;
@@ -65,7 +65,7 @@ void func_80800040_baeggfire(u8 *player)
 
 void baeggfire_entrypoint_1()
 {
-    s32 player = func_800F53D0();
+    s32 player = character_getPlayerState();
     // Matching: the redundant masks are needed for the match.
     s32 fire = (((((*((s32 *) (player + 0x6C))) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) &
                     0xFFFFFFFFFFFFFFFFu) &
@@ -77,7 +77,7 @@ void baeggfire_entrypoint_1()
 
 void baeggfire_entrypoint_2(void)
 {
-    (*(s8 *) ((s8 *) ((*(u8 **) ((s8 *) (func_800F53D0()) + (0x6C)))) + (0x13))) = 0;
+    (*(s8 *) ((s8 *) ((*(u8 **) ((s8 *) (character_getPlayerState()) + (0x6C)))) + (0x13))) = 0;
 }
 
 // Starts the next queued follow-up shot and schedules its timed callback.
@@ -168,13 +168,13 @@ else
     (*(s32 *) ((u8 *) (*(void **) ((u8 *) player + 0x6C)) + 4))++;
 *(s32 *) ((u8 *) (*(void **) ((u8 *) player + 0x6C)) + 0xC) = 0;
 baeggfire_entrypoint_3(player, origin, dir);
-func_800EF368(dir, 100.0f);
-func_800EE780(spawn_pos, origin, dir);
+ml_vec3f_set_length(dir, 100.0f);
+ml_vec3f_sum(spawn_pos, origin, dir);
 if (((u8 *) (*(void **) ((u8 *) player + 0x6C)))[0x10] == 7)
     speed = 5000.0f;
 else
     speed = 3000.0f;
-func_800EF368(dir, speed);
+ml_vec3f_set_length(dir, speed);
 _baeggsetup_entrypoint_6(player, ((u8 *) (*(void **) ((u8 *) player + 0x6C)))[0x10], origin,
                          spawn_pos, dir);
 _baeggcursor_entrypoint_8(player);
@@ -197,11 +197,11 @@ void baeggfire_entrypoint_3(void *player, f32 origin[3], f32 dir[3])
 
 }
 func_800C5008(func_800A4C68(player), cursor, unk_0);
-func_800EFA4C(unk_1, unk_0[0], unk_0[1], 100.0f);
+ml_vec3f_assign_value(unk_1, unk_0[0], unk_0[1], 100.0f);
 func_800C4E58(func_800A4C68(player), unk_1, world_point);
 func_800A4CE8(player, origin);
-func_800EFB24(dir, world_point, origin);
-func_800EF368(dir, 1.0f);
+ml_getdiff_vec3f(dir, world_point, origin);
+ml_vec3f_set_length(dir, 1.0f);
 }
 
 void baeggfire_entrypoint_4(s32 player)
@@ -233,14 +233,14 @@ void baeggfire_entrypoint_6(PlayerState *player)
 break;
 
 case 2:
-    if (func_800D9078(*(void **) ((u8 *) player + 0x6C))) {
+    if (timer_reachedZero(*(void **) ((u8 *) player + 0x6C))) {
         func_80800180_baeggfire(player, 3);
     }
 
 break;
 
 case 3:
-    if (func_800D9078(*(void **) ((u8 *) player + 0x6C))) {
+    if (timer_reachedZero(*(void **) ((u8 *) player + 0x6C))) {
         func_80800180_baeggfire(player, 1);
     }
 
@@ -251,7 +251,7 @@ if (*(s32 *) (*(u8 **) ((u8 *) player + 0x6C) + 0xC)) {
 break;
 
 case 4:
-    if (func_800D9078(*(void **) ((u8 *) player + 0x6C))) {
+    if (timer_reachedZero(*(void **) ((u8 *) player + 0x6C))) {
         func_80800180_baeggfire(player, 1);
     }
 

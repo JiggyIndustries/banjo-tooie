@@ -19,9 +19,9 @@ extern void func_800F49D4(s32, void (*)(void), s32);
 extern f32 D_80800AC8_chkingjinjobits[];
 extern Actor *func_80106790(Unk80132ED0 *);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern void func_800EE88C(f32 *, Vtx *);
-extern f32 func_800EEAD4(f32 *, f32 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern void ml_vec3s_to_vec3f(f32 *, Vtx *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 int func_80800744_chkingjinjobits();
 void func_80800354_chkingjinjobits();
 
@@ -42,7 +42,7 @@ void func_80800014_chkingjinjobits(Actor *actor)
     switch (actor->unk70_10) {
         case 2:
             if ((func_8010D23C() != 0) && (func_8010C500(actor) != 0)) {
-                func_800DA544(0x367);
+                flag_setValueTrue(0x367);
                 _subaddiedialog_entrypoint_11(*(s32 *) ((s8 *) actor + 0), 0x1537, 0x44, 0, 0x97);
                 _capod_entrypoint_13(*(s32 *) ((s8 *) actor + 0), 0, 9, 0x10);
                 func_80101FDC(actor, 1);
@@ -52,7 +52,7 @@ void func_80800014_chkingjinjobits(Actor *actor)
 
         case 3:
             if (actor->unk64_19 && actor->unk64_20) {
-                func_800F82D4(func_800F54E4(), 0);
+                func_800F82D4(character_getActiveIndex(), 0);
                 _capod_entrypoint_14();
                 _glcutDll_entrypoint_0();
                 _glcutDll_entrypoint_7(0x18E);
@@ -63,25 +63,25 @@ void func_80800014_chkingjinjobits(Actor *actor)
             break;
 
         case 4:
-            if (func_800DA298(0x67A) != 0) {
+            if (flag_getValue(0x67A) != 0) {
                 func_800BF744(3, 1);
-                func_800DA544(0x360);
+                flag_setValueTrue(0x360);
                 func_80101FDC(actor, 5);
             }
             break;
 
         case 5:
-            unk_0 = func_800D9078(&actor->unk58);
+            unk_0 = timer_reachedZero(&actor->unk58);
             _glid_entrypoint_0(func_800BEA88(0), 1, &_chkingjinjobits_entrypoint_1,
                                *(s32 *) ((s8 *) actor + 0));
             if (unk_0 != 0) {
                 func_800BF744(3, 0);
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
             break;
 
         case 6:
-            if (func_800DA298(0x67B) != 0) {
+            if (flag_getValue(0x67B) != 0) {
                 func_80101FDC(actor, 7);
                 func_800BF744(3, 1);
             }
@@ -90,17 +90,17 @@ void func_80800014_chkingjinjobits(Actor *actor)
             return;
 
         case 7:
-            unk_1 = func_800D9078(&actor->unk58);
+            unk_1 = timer_reachedZero(&actor->unk58);
             _glid_entrypoint_0(func_800BEA88(0), 1, &_chkingjinjobits_entrypoint_1,
                                *(s32 *) ((s8 *) actor + 0));
             if (unk_1 != 0) {
                 func_800BF744(1, 1);
                 func_800BF744(2, 0);
                 func_800BF744(3, 0);
-                func_800DA524(0x360);
-                func_800DA544(0x3B);
-                func_800DA524(0x1A5);
-                func_800FFAB0(actor);
+                flag_setValueFalse(0x360);
+                flag_setValueTrue(0x3B);
+                flag_setValueFalse(0x1A5);
+                actor_mark_delete(actor);
             }
     }
 }
@@ -116,11 +116,11 @@ int func_8080029C_chkingjinjobits(Actor *actor, s32 msg, s32 msg_data)
             break;
         case 0x32:
             actor->unk64_20 = 1;
-            func_800F82D4(func_800F54E4(), 1);
+            func_800F82D4(character_getActiveIndex(), 1);
             break;
         case 0xB:
-            if (func_800EA05C() == 0x14F) {
-                func_800FFAB0(actor);
+            if (map_getCurrent() == 0x14F) {
+                actor_mark_delete(actor);
             }
             return 3;
         default:
@@ -141,10 +141,10 @@ void func_80800354_chkingjinjobits(actor) Actor *actor;
     s32 unk_6;
 
     keep = 0;
-    life_sapped = func_800DA298(0x360);
-    unk_2 = func_800DA298(0x3B);
-    has_jiggy = func_800D0B68(0x5A, 1);
-    switch (func_800EA05C()) {
+    life_sapped = flag_getValue(0x360);
+    unk_2 = flag_getValue(0x3B);
+    has_jiggy = collectable_isCollected(0x5A, 1);
+    switch (map_getCurrent()) {
         case 0x142:
             if (_glcutDll_entrypoint_19(0x66)) {
                 unk_4 = 0x900;
@@ -156,7 +156,7 @@ void func_80800354_chkingjinjobits(actor) Actor *actor;
                 keep = 1;
             } else if (!func_800DB9B0() && !life_sapped && !unk_2 && func_800EA090() == 1 &&
                        has_jiggy) {
-                unk_6 = func_800F54E4();
+                unk_6 = character_getActiveIndex();
                 _subaddiemarker_entrypoint_1(actor, 0x154, 0x32, marker_pos, 1);
                 func_800F497C(unk_6);
                 func_800F49A8(unk_6, 1);
@@ -187,7 +187,7 @@ void func_80800354_chkingjinjobits(actor) Actor *actor;
             }
             break;
         case 0x14F:
-            keep = !func_800DA298(0x367);
+            keep = !flag_getValue(0x367);
             func_80101FDC(actor, 2);
             _subaddieDll_entrypoint_1(actor);
             break;
@@ -222,7 +222,7 @@ void func_80800354_chkingjinjobits(actor) Actor *actor;
             break;
     }
     if (!keep) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     }
 }
 
@@ -237,7 +237,7 @@ int func_80800744_chkingjinjobits(Actor *actor, s32 msg, KingJinjoEvent event)
             break;
         case 0x14D7:
             _capod_entrypoint_3(0);
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
 }
 
@@ -258,14 +258,14 @@ void chkingjinjobits_entrypoint_1(s32 unk_0, Vtx *src, Vtx *dst, s32 count, Unk8
         radius = func_800F12D4(actor->unk58, 0.0f, 12.0f, 3000.0f, 10.0f);
     }
     for (end = src + count; src < end; src++, dst++) {
-        func_800EE88C(vertex_pos, src);
-        dist = func_800EEAD4(vertex_pos, D_80800AC8_chkingjinjobits);
+        ml_vec3s_to_vec3f(vertex_pos, src);
+        dist = ml_vec3f_distance(vertex_pos, D_80800AC8_chkingjinjobits);
         if (dist < radius) {
             dst->v.cn[3] = 0;
         } else if (radius + 200.0f < dist) {
             dst->v.cn[3] = 0xFF;
         } else {
-            dst->v.cn[3] = func_800F10B4(dist - radius, 0.0f, 200.0f, 0, 255.0f);
+            dst->v.cn[3] = ml_map_f(dist - radius, 0.0f, 200.0f, 0, 255.0f);
         }
     }
 }

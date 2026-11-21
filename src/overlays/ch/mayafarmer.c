@@ -24,7 +24,7 @@ typedef struct {
     u32 pad_2 : 4;
 } FarmerRouteKeys;
 extern void func_800EEC30(f32 *, f32, f32, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern s32 func_80102CF4(Actor *, f32);
 extern void func_80102B2C(Actor *, f32);
 extern s32 D_808012E8_chmayafarmer[];
@@ -36,9 +36,9 @@ typedef union {
 } MayaFarmerEvent;
 extern u8 D_8080125C_chmayafarmer[];
 extern Vec3f D_8080126C_chmayafarmer;
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void _suexpression_entrypoint_12(s32, f32, f32);
 extern void _gcdialogcamera_entrypoint_3(void *, f32);
 extern u8 D_80801210_chmayafarmer[];
@@ -47,17 +47,17 @@ extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
 extern s32 func_80101E14(Actor *, f32);
 extern u8 D_8080123C_chmayafarmer[];
 extern void *func_80106790(void *);
-extern s32 func_800EFFB4(f32 *, f32, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void _chbadshad_entrypoint_1(Actor *, f32 *, f32);
 typedef struct {
     f32 pos[3];
     s16 radius;
 } FarmerScatterOrigin;
 extern FarmerScatterOrigin *func_800CC63C(s32, s32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern void func_80102424();
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern f32 func_800F1828(f32 *, f32 *);
 extern s32 func_80102D4C(Actor *, f32);
 extern void func_80102B6C(Actor *, f32);
@@ -141,7 +141,7 @@ s32 func_80800228_chmayafarmer(Actor *actor, s32 event, MayaFarmerEvent data)
     switch (event) {
         case 0x95:
             _suexpression_entrypoint_7(actor, 1, 0x2A);
-            _suexpression_entrypoint_12(func_80100094(actor, 1), 80.0f, 30.0f);
+            _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 80.0f, 30.0f);
             func_80108B04(actor, 0);
             break;
         case 0x11:
@@ -155,7 +155,7 @@ s32 func_80800228_chmayafarmer(Actor *actor, s32 event, MayaFarmerEvent data)
                 case 0xF07:
                     func_800C01A8(0x64, 0);
                     func_808000B0_chmayafarmer(actor, 4, 0x2010, actor->unk0);
-                    func_800D1000(4, 1, 0, 1, 0);
+                    collectable_spawnItem(4, 1, 0, 1, 0);
                     break;
                 case 0xF06:
                     func_80800138_chmayafarmer(actor);
@@ -163,7 +163,7 @@ s32 func_80800228_chmayafarmer(Actor *actor, s32 event, MayaFarmerEvent data)
             break;
         case 0x2F:
             if (data.half[0] == 0xF06 && !func_800C07F4()) {
-                func_800DA544(5);
+                flag_setValueTrue(5);
             }
             break;
         case 0xB:
@@ -195,7 +195,7 @@ s32 func_80800228_chmayafarmer(Actor *actor, s32 event, MayaFarmerEvent data)
             }
             for (i = 0; i < (s32) actor->unk74_7; i++) {
                 func_800CD08C(zone_id, D_8080126C_chmayafarmer.f);
-                func_80108528(0x2F8, D_8080126C_chmayafarmer.f, (s32) func_800DC178(0.0f, 360.0f),
+                func_80108528(0x2F8, D_8080126C_chmayafarmer.f, (s32) rand_fBounded(0.0f, 360.0f),
                               &actor)
                     ->unk3C = actor->unk0;
             }
@@ -223,10 +223,10 @@ void func_80800540_chmayafarmer(Actor *actor)
         return;
     }
     actor->unk64_16 = 1;
-    _suexpression_entrypoint_10(func_80100094(actor, 1), actor->unk0, 0);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
     pos = actor->position;
     _sudeflect_entrypoint_1(pos, 140.0f, 0.0f, 110.0f, 14);
-    if (!actor->unk74_30 && func_80090178(1) && !func_800D0A9C(4, 1)) {
+    if (!actor->unk74_30 && activePlayer_includedInTransformMask(1) && !collectable_isSpawned(4, 1)) {
         if (_subaddiedialog_entrypoint_3(pos, (s32) actor->rotation[1], 0x15E, 0x46, 6) &&
             !func_800DA9E4(0x4D, 1)) {
             func_80800000_chmayafarmer(actor, 2, 0);
@@ -248,7 +248,7 @@ void func_80800540_chmayafarmer(Actor *actor)
                 _subaddieaudioquick_entrypoint_2(actor, pos, D_80801210_chmayafarmer);
             }
             if (func_80101E14(actor, 0.999f)) {
-                _suexpression_entrypoint_12((s32) func_80100094(actor, 1), 80.0f, 30.0f);
+                _suexpression_entrypoint_12((s32) actor_getAdditionalMem(actor, 1), 80.0f, 30.0f);
                 if ((s32) actor->unk74_7 <= 0) {
                     func_808001CC_chmayafarmer(actor, 4);
                     return;
@@ -275,7 +275,7 @@ void func_80800540_chmayafarmer(Actor *actor)
 void func_8080085C_chmayafarmer(Actor *actor)
 {
     actor->scale = 0.375f;
-    if (func_800D0A9C(4, 1)) {
+    if (collectable_isSpawned(4, 1)) {
         actor->unk74_7 = 0;
         func_808001CC_chmayafarmer(actor, 5);
     }
@@ -302,7 +302,7 @@ s32 func_808008F8_chmayafarmer(Actor *actor, s32 event, s32 data)
                           25.0f);
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80801230_chmayafarmer);
             func_80102424(actor, 3);
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             func_8010114C(actor->unk3C, event, data);
             break;
         default:
@@ -331,7 +331,7 @@ void func_808009A0_chmayafarmer(Actor *actor)
     } else {
         actor->unk64_16 = 1;
         bovina = func_80106790(actor->unk3C);
-        if (func_800EFFB4(actor->position, 500.0f, (f32 *) ((u8 *) bovina + 4))) {
+        if (position_isWithinRangeOf(actor->position, 500.0f, (f32 *) ((u8 *) bovina + 4))) {
             func_8010114C(actor->unk3C, 0x11, 0);
         }
         switch (actor->unk70_10) {
@@ -341,7 +341,7 @@ void func_808009A0_chmayafarmer(Actor *actor)
                     func_808000B0_chmayafarmer(bovina, 0xF, 0x418, actor->unk0);
                 }
                 func_80800D60_chmayafarmer(actor, bovina);
-                func_800EF04C(actor->position, (f32 *) ((u8 *) actor + 0x28));
+                ml_vec3f_add(actor->position, (f32 *) ((u8 *) actor + 0x28));
                 func_808010DC_chmayafarmer(actor);
                 break;
             case 3:
@@ -350,7 +350,7 @@ void func_808009A0_chmayafarmer(Actor *actor)
                     func_808010DC_chmayafarmer(actor);
                 } else {
                     ((f32 *) actor->actorData)[5] = 0.0f;
-                    func_800EF04C(actor->position, (f32 *) ((u8 *) actor + 0x28));
+                    ml_vec3f_add(actor->position, (f32 *) ((u8 *) actor + 0x28));
                     _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                      D_8080123C_chmayafarmer);
                     func_80102424(actor, 4);
@@ -361,7 +361,7 @@ void func_808009A0_chmayafarmer(Actor *actor)
                     _subaddiefade_entrypoint_3(actor);
                 }
         }
-        func_800EE7F8(shadow_pos, actor->position);
+        ml_vec3f_copy(shadow_pos, actor->position);
         shadow_pos[1] = 2608.0f;
         _chbadshad_entrypoint_1(actor, shadow_pos, actor->scale * 1.4f);
     }
@@ -374,10 +374,10 @@ void func_80800B9C_chmayafarmer(Actor *actor)
     f32 angle;
     origin = func_800CC63C(((FarmerRouteKeys *) actor)->zone - 1,
                             ((FarmerRouteKeys *) actor)->point - 1);
-    func_800EE7F8(actor->position, origin->pos);
-    angle = func_800DC178(0.0f, 360.0f);
-    distance = func_800DC178(origin->radius * 0.3f, origin->radius);
-    func_800EF1B8(actor->position, angle, distance);
+    ml_vec3f_copy(actor->position, origin->pos);
+    angle = rand_fBounded(0.0f, 360.0f);
+    distance = rand_fBounded(origin->radius * 0.3f, origin->radius);
+    ml_translateAngleDist(actor->position, angle, distance);
     actor->unk58 = 2605.0f;
     actor->scale = 0.5f;
 }
@@ -388,7 +388,7 @@ s32 func_80800C58_chmayafarmer(Actor *actor)
     s32 point_idx;
 
     func_800EEC30(target, actor->rotation[0], actor->rotation[1], 200.0f);
-    func_800EF04C(target, actor->position);
+    ml_vec3f_add(target, actor->position);
     if (target[1] < actor->unk58 + 250.0f)
         return 0;
     point_idx = func_800CC338(target, ((FarmerRouteKeys *) actor)->zone - 1,
@@ -411,7 +411,7 @@ void func_80800D18_chmayafarmer(u8 *actor)
     point_idx = ((keys << 22) >> 26) - 1;
     zone_idx = (keys >> 25) - 1;
     pos = func_800CC63C(zone_idx, point_idx);
-    func_800EE7F8(actor + 0x18, pos);
+    ml_vec3f_copy(actor + 0x18, pos);
 }
 
 // Fly wandering movement around the cow.
@@ -427,11 +427,11 @@ Actor *bovina;
                 func_80800D18_chmayafarmer(actor);
                 func_80102424(actor, 2);
             }
-            if (func_800DC0C0() < 0.05f) {
-                actor->unk50 = func_800DC178(-25.0f, 25.0f);
+            if (rand_f() < 0.05f) {
+                actor->unk50 = rand_fBounded(-25.0f, 25.0f);
             }
-            if (func_800DC0C0() < 0.05f) {
-                actor->unk54 += func_800DC178(-90.0f, 90.0f);
+            if (rand_f() < 0.05f) {
+                actor->unk54 += rand_fBounded(-90.0f, 90.0f);
             }
             break;
         case 2:
@@ -475,7 +475,7 @@ void func_80801040_chmayafarmer(Actor *actor)
         *(f32 *) &actor->actorData[4] = 0.0f;
         *(f32 *) &actor->actorData[6] = 0.0f;
     }
-    func_800EF04C(actor->position, (f32 *) &actor->actorData[4]);
+    ml_vec3f_add(actor->position, (f32 *) &actor->actorData[4]);
     *(f32 *) &actor->actorData[5] -= 5.0f;
     if (actor->position[1] < actor->unk58)
         actor->position[1] = actor->unk58;

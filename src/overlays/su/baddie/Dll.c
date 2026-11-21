@@ -19,7 +19,7 @@ typedef struct {
 extern int func_800CC338(f32 *, s32, s32);
 extern s32 func_8001210C(s32);
 extern void _gccubesearch_entrypoint_7();
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 s32 subaddieDll_entrypoint_2();
 
 // One-time freeze: marks the actor collidable and syncs its marker.
@@ -82,7 +82,7 @@ void subaddieDll_entrypoint_4(u8 *actor, s32 clear)
         *(u16 *) ((char *) actor + 0x7C) = 0;
         return;
     }
-    *(u16 *) ((char *) actor + 0x7C) = *(u16 *) ((char *) func_80100368() + 0x18);
+    *(u16 *) ((char *) actor + 0x7C) = *(u16 *) ((char *) actor_getActorData() + 0x18);
 }
 
 // Returns 1 if the player is riding (state 0xB) on the target of the actor.
@@ -125,7 +125,7 @@ void func_80800260_subaddieDll(rect, amount) f32 *rect;
 int subaddieDll_entrypoint_6(s32 rect[3], s32 amount)
 {
     s32 player;
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     // Matching: `| 0` is needed for the match.
     if (func_800F52B8(player | 0, rect[0]) != 0xB) {
         return 1;
@@ -148,14 +148,14 @@ s32 subaddieDll_entrypoint_8()
 
     actor = func_80106790();
     // Matching: `| 0` is needed for the match.
-    func_8010A570(actor | 0);
+    actor_disableCollision(actor | 0);
     return actor;
 }
 
 // Sets the flag, then despawns the actor of the current marker.
 s32 subaddieDll_entrypoint_9(Actor *actor, s32 flag)
 {
-    func_800DA544(flag);
+    flag_setValueTrue(flag);
     subaddieDll_entrypoint_8(actor);
 }
 
@@ -188,8 +188,8 @@ int subaddieDll_entrypoint_11(Actor *actor, s32 offset_a, s32 offset_b)
 
     if ((*(u32 *) ((u8 *) actor + 0x70) >> 25) == 0)
         return 1;
-    func_800EE7F8(point, actor->position);
-    func_800EF1B8(point, (f32) offset_a, (f32) offset_b);
+    ml_vec3f_copy(point, actor->position);
+    ml_translateAngleDist(point, (f32) offset_a, (f32) offset_b);
     bits = *(u32 *) ((u8 *) actor + 0x70);
     if (func_800CC338(point, (bits >> 25) - 1, ((bits << 22) >> 26) - 1) == -1)
         return 0;
@@ -199,8 +199,8 @@ int subaddieDll_entrypoint_11(Actor *actor, s32 offset_a, s32 offset_b)
 // Random point inside a rectangle: out[0] in x range, out[1] in y range.
 int subaddieDll_entrypoint_12(s16 rect[3], s16 *out)
 {
-    out[0] = func_800DC128(rect[0], rect[2]);
-    out[1] = func_800DC128(rect[1], rect[3]);
+    out[0] = rand_iBounded(rect[0], rect[2]);
+    out[1] = rand_iBounded(rect[1], rect[3]);
 }
 
 // TU-NOTE: the .data of this overlay (formerly asm/data/overlays/su/baddie/Dll.data.s) is defined in C, with values taken from the ROM.

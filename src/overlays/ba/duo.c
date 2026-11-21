@@ -4,19 +4,19 @@
 #include "common.h"
 #include "playerstate.h"
 
-extern s32 func_800EE7F8(s32);
+extern s32 ml_vec3f_copy(s32);
 extern f32 yaw_get(PlayerState *);
 extern f32 func_800F1F0C(f32 *, f32 *, f32);
 extern f32 mlAbsF(f32);
-extern PlayerState *func_800F53D0(s32);
+extern PlayerState *character_getPlayerState(s32);
 extern f32 yaw_getIdeal(PlayerState *);
 extern void yaw_set(PlayerState *, f32);
 extern void yaw_setIdeal(PlayerState *, f32);
 extern void yaw_applyIdeal(PlayerState *);
 extern void func_800F90EC(f32);
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern void func_8009DB04(PlayerState *, s32, f32, s32);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 void baduo_entrypoint_7();
 void baduo_entrypoint_10();
 void baduo_entrypoint_11();
@@ -44,15 +44,15 @@ s32 baduo_entrypoint_1(s32 player)
 }
 
 // Returns the slot of the other of Banjo/Kazooie, 0 if neither is active.
-int baduo_entrypoint_2()
+int duo_getOtherCharacter()
 {
     // Matching: no return on the Banjo/Kazooie paths, needed for the match.
-    switch (func_800A3274()) {
+    switch (player_getTransformation()) {
         case 0xA:
-            _plsu_entrypoint_1(0xB);
+            _character_findCharOfTransform(0xB);
             break;
         case 0xB:
-            _plsu_entrypoint_1(0xA);
+            _character_findCharOfTransform(0xA);
             break;
         default:
             return 0;
@@ -80,11 +80,11 @@ void baduo_entrypoint_6(u8 *player)
     *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x58) + 1) = 0;
     baduo_entrypoint_11(player, 0);
     *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x58) + 4) = 0.0f;
-    func_800EFD24(*(u8 **) ((s8 *) player + 0x58) + 8);
+    ml_vec3f_clear(*(u8 **) ((s8 *) player + 0x58) + 8);
     *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x58) + 0) = 0;
-    xform = func_800A3274(player);
+    xform = player_getTransformation(player);
     if ((xform == 0xA) || (xform == 0xB)) {
-        if (func_800F8B88() == 2) {
+        if (bs_getSplitStatus() == 2) {
             baduo_entrypoint_7(player, 3);
             return;
         }
@@ -122,13 +122,13 @@ int state;
 
         case 4:
             _bashoes_entrypoint_6(player, 1);
-            func_800F82D4(func_800F54E4(), 2);
+            func_800F82D4(character_getActiveIndex(), 2);
     }
 }
 
 s32 baduo_entrypoint_8(s32 player)
 {
-    return func_800EE7F8(*(s32 *) (player + 0x58) + 0x8);
+    return ml_vec3f_copy(*(s32 *) (player + 0x58) + 0x8);
 }
 
 void baduo_entrypoint_9(s32 player, f32 value)
@@ -167,17 +167,17 @@ void baduo_entrypoint_13(PlayerState *player)
     f32 player_pos[3];
     f32 other_pos[3];
     s32 other_slot;
-    cur_slot = func_800F54E4();
+    cur_slot = character_getActiveIndex();
     switch (**(u8 **) ((u8 *) player + 0x58)) {
         case 3:
-            if (func_800A3274(player) == 0xA && func_8008D40C(player))
+            if (player_getTransformation(player) == 0xA && player_shouldRejoin(player))
                 baduo_entrypoint_7(player, 4);
             return;
         case 4:
             if (func_800F5B0C(cur_slot) == 2) {
-                other_slot = baduo_entrypoint_2(player);
+                other_slot = duo_getOtherCharacter(player);
                 if (cur_slot == player->unk184)
-                    func_800F8EBC(_plsu_entrypoint_1(0xB));
+                    func_800F8EBC(_character_findCharOfTransform(0xB));
                 else
                     func_800F8EBC(player->unk184);
                 if (cur_slot == player->unk184)
@@ -189,15 +189,15 @@ void baduo_entrypoint_13(PlayerState *player)
                 _bapackctrl_entrypoint_5(player, 1);
                 func_800F911C(1);
                 func_800F80D8(player->unk184);
-                func_800D5034(func_800A3274(player), 1);
-                func_800A3410(player, 1);
+                func_800D5034(player_getTransformation(player), 1);
+                player_setTransformation(player, 1);
                 func_800F8268(player->unk184, 0, 1);
                 if (cur_slot != player->unk184) {
-                    func_80800008_baduo(func_800F53D0(other_slot), func_800F53D0(player->unk184));
+                    func_80800008_baduo(character_getPlayerState(other_slot), character_getPlayerState(player->unk184));
                 }
                 yaw = yaw_get(player);
-                func_800F5A00(other_slot, other_pos);
-                func_8009C128(player, player_pos);
+                character_getCoords(other_slot, other_pos);
+                player_getCoords(player, player_pos);
                 func_800F759C(other_slot);
                 func_800A38F0(player, 1, 1);
                 func_800A91A8(player->unk184);
@@ -206,7 +206,7 @@ void baduo_entrypoint_13(PlayerState *player)
                     bs_setState(player, 0x69);
                 else
                     bs_setState(player, 0x6A);
-                func_80101180(0x158, 0x17, 0);
+                event_sendToActorsOfType(0x158, 0x17, 0);
             }
     }
 }
@@ -215,10 +215,10 @@ void baduo_entrypoint_14(PlayerState *player, s32 pos)
 {
     s32 partner_idx;
     PlayerState *partner;
-    partner_idx = func_800F6224(*(s32 *) ((u8 *) player + 0x184));
-    partner = func_800F53D0(partner_idx);
+    partner_idx = character_createNew(*(s32 *) ((u8 *) player + 0x184));
+    partner = character_getPlayerState(partner_idx);
     func_800F452C(partner, pos);
-    func_800A3410(partner, 0x11);
+    player_setTransformation(partner, 0x11);
     func_80092778(partner);
     func_80800008_baduo(player, partner);
     _bababykaz_entrypoint_8(partner);
@@ -239,16 +239,16 @@ void baduo_entrypoint_15(PlayerState *player, f32 *pos)
     s32 i;
     Vec3f player_pos;
 
-    partner_idx = func_800F6224(*(void **) ((u8 *) player + 0x184));
-    partner = (PlayerState *) func_800F53D0(partner_idx);
+    partner_idx = character_createNew(*(void **) ((u8 *) player + 0x184));
+    partner = (PlayerState *) character_getPlayerState(partner_idx);
     func_800F452C(partner, pos);
-    func_800A3410(partner, 0x11);
+    player_setTransformation(partner, 0x11);
     func_80092778(partner);
     _bababykaz_entrypoint_8(partner);
     func_80800008_baduo(player, partner);
     unk_0 = func_800A4CA8(partner);
-    func_800F3BB0(player, player_pos.f);
-    if (func_800EEB40(pos, player_pos.f) > 1000000.0f) {
+    player_getCoords_Dupe(player, player_pos.f);
+    if (ml_vec3f_distance_sq(pos, player_pos.f) > 1000000.0f) {
         i = 0;
         do {
             func_80110588(unk_0);
@@ -271,8 +271,8 @@ void baduo_entrypoint_16(PlayerState *player)
     s32 partner_idx;
     PlayerState *partner;
 
-    partner_idx = func_800F6224(player->unk184);
-    partner = func_800F53D0(partner_idx);
+    partner_idx = character_createNew(player->unk184);
+    partner = character_getPlayerState(partner_idx);
     yaw_setIdeal(player, yaw_get(player));
     yaw_setIdeal(partner, yaw_get(player));
     yaw_applyIdeal(partner);
@@ -287,7 +287,7 @@ void baduo_entrypoint_16(PlayerState *player)
     func_800D5034(1, 11);
     func_800F8EE4(partner_idx);
     func_800F8128(player->unk184);
-    func_80101180(0x158, 0x16, 0);
+    event_sendToActorsOfType(0x158, 0x16, 0);
 }
 
 void baduo_entrypoint_17(PlayerState *player, s32 pos)
@@ -296,9 +296,9 @@ void baduo_entrypoint_17(PlayerState *player, s32 pos)
     PlayerState *partner;
     f32 player_pos[3];
 
-    func_8009C128(player, player_pos);
-    partner_idx = func_800F6224(*(s32 *) ((u8 *) player + 0x184));
-    partner = func_800F53D0(partner_idx);
+    player_getCoords(player, player_pos);
+    partner_idx = character_createNew(*(s32 *) ((u8 *) player + 0x184));
+    partner = character_getPlayerState(partner_idx);
     func_800F452C(partner, pos);
     bs_setState(partner, 1);
     func_800F45B0(partner, 2, player_pos);
@@ -309,10 +309,10 @@ void baduo_entrypoint_18(PlayerState *player, s32 pos)
     s32 partner_idx;
     PlayerState *partner;
 
-    partner_idx = func_800F6224(*(s32 *) ((u8 *) player + 0x184));
-    partner = func_800F53D0(partner_idx);
+    partner_idx = character_createNew(*(s32 *) ((u8 *) player + 0x184));
+    partner = character_getPlayerState(partner_idx);
     func_800F452C(partner, pos);
-    func_800A3410(partner, 13);
+    player_setTransformation(partner, 13);
     func_80092778(partner);
     bs_setState(partner, 0xE5);
     func_80800008_baduo(player, partner);
@@ -331,13 +331,13 @@ void baduo_entrypoint_19(u8 *player)
 {
     s32 slot;
 
-    slot = _plsu_entrypoint_1(0xD);
+    slot = _character_findCharOfTransform(0xD);
     func_800F457C(player, 0);
     func_800A38F0(player, 1, 1);
     func_800F8EBC(*(s32 *) ((s8 *) player + 0x184));
-    func_80800008_baduo(func_800F53D0(slot), player);
+    func_80800008_baduo(character_getPlayerState(slot), player);
     func_800F8128(*(s32 *) ((s8 *) player + 0x184));
-    func_80800CA8_baduo(func_800F53D0(slot), player);
+    func_80800CA8_baduo(character_getPlayerState(slot), player);
     func_800F759C(slot);
     func_80800C78_baduo(player, 1);
     func_8009DB04(player, 0x5A4, 0.9f, 0x6D60);
@@ -350,12 +350,12 @@ void baduo_entrypoint_20(u8 *player, s32 pos, f32 yaw)
     s32 partner_idx;
     s32 partner;
 
-    partner_idx = func_800F6224(*(s32 *) ((s8 *) player + 0x184));
+    partner_idx = character_createNew(*(s32 *) ((s8 *) player + 0x184));
     idx_copy = partner_idx; // Matching: extra copy needed for the match.
-    partner = func_800F53D0(partner_idx);
+    partner = character_getPlayerState(partner_idx);
     func_800F452C(partner, pos);
     func_80800008_baduo(player, partner);
-    func_800A3410(partner, 0xE);
+    player_setTransformation(partner, 0xE);
     func_80092778(partner);
     yaw_setIdeal(partner, yaw);
     yaw_applyIdeal(partner);
@@ -377,12 +377,12 @@ void baduo_entrypoint_21(PlayerState *player)
     PlayerState *partner;
     f32 player_pos[3];
     func_800F911C(3);
-    partner_idx = func_800F6224(player->unk184);
-    partner = func_800F53D0(partner_idx);
-    func_8009C128(player, player_pos);
+    partner_idx = character_createNew(player->unk184);
+    partner = character_getPlayerState(partner_idx);
+    player_getCoords(player, player_pos);
     func_800F452C(partner, player_pos);
-    func_800A3410(player, 10);
-    func_800A3410(partner, 11);
+    player_setTransformation(player, 10);
+    player_setTransformation(partner, 11);
     func_80092778(partner);
     yaw_setIdeal(player, yaw_get(player));
     yaw_setIdeal(partner, yaw_get(player));
@@ -415,7 +415,7 @@ s32 player_b;
 {
     s32 xform_b;
     s32 xform_a;
-    xform_a = func_800A3274(player_a);
-    xform_b = func_800A3274(player_b);
+    xform_a = player_getTransformation(player_a);
+    xform_b = player_getTransformation(player_b);
     func_800D5034(xform_a, xform_b);
 }

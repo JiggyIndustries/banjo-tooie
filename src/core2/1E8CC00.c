@@ -38,9 +38,9 @@ extern void *func_800C878C(void *, s32, s32);
 extern void func_800C8800(void *, f32 *);
 extern void func_800C8898(void *, f32 *);
 extern void func_800C8900(void *, s32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EE830();
-extern f32 func_800EEF94(f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3i_copy();
+extern f32 ml_vec3f_magnitude(f32 *);
 typedef struct {
     u8 pad_0[0x1C];
 } local_entry;
@@ -123,8 +123,8 @@ void func_800B3494(CollectionB3494 *set, f32 *pos, f32 range)
     for (light = func_800C8760(0, 1); light; light = func_800C878C(light, 0, 1)) {
         func_800C8800(light, light_pos);
         func_800C8898(light, radii);
-        func_800EFB24(delta, light_pos, pos);
-        dist = func_800EEF94(delta);
+        ml_getdiff_vec3f(delta, light_pos, pos);
+        dist = ml_vec3f_magnitude(delta);
         if (dist >= radii[1] + range)
             continue;
         slot = func_800B3390(set, dist);
@@ -138,7 +138,7 @@ void func_800B3494(CollectionB3494 *set, f32 *pos, f32 range)
         dist -= range;
         func_800C8900(light, light_color);
         if (dist <= radii[0]) {
-            func_800EE830(slot->color, light_color);
+            ml_vec3i_copy(slot->color, light_color);
         } else {
             scale = 1.0f - (dist - radii[0]) * radii[2];
             for (i = 0; i < 3; i++)
@@ -153,8 +153,8 @@ int func_800B36C0(s32 *set, s32 dir, s32 *color, f32 distance)
 {
     s32 cursor = set[4];
     if ((u32) cursor < (u32) set[5]) {
-        func_800EE7F8((void *) cursor, dir);
-        func_800EE830((void *) ((u32) set[4] + 0xC), color);
+        ml_vec3f_copy((void *) cursor, dir);
+        ml_vec3i_copy((void *) ((u32) set[4] + 0xC), color);
         *(f32 *) ((u32) set[4] + 0x18) = distance;
         set[4] += 0x1C;
         return 1;
@@ -188,7 +188,7 @@ int func_800B37A4(s32 set[5], s32 *out_first, s32 *out_end)
 int func_800B37B8(s32 src, s32 dst)
 {
     // Matching: the "| 0" operands are needed for the match.
-    func_800EE830(dst | 0, src | 0);
+    ml_vec3i_copy(dst | 0, src | 0);
 }
 
 // Copies the entries of src that fit, and its ambient color, into dst.
@@ -207,7 +207,7 @@ void func_800B37E4(u8 *dst, u8 *src)
                      (*(u32 *) (dst + 0x10) < *(u32 *) (dst + 0x14)));
         }
     }
-    func_800EE830(dst, src);
+    ml_vec3i_copy(dst, src);
 }
 
 // Limits the set to count entries by moving the end pointer.
@@ -219,7 +219,7 @@ int func_800B388C(s32 *set, s32 count)
 // Sets the ambient color of a set.
 void func_800B38A8()
 {
-    func_800EE830();
+    ml_vec3i_copy();
 }
 
 // Sets the ambient color of a set to the global ambient light.

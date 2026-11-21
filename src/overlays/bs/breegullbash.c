@@ -13,7 +13,7 @@ extern void _babackpack_entrypoint_5();
 extern s32 D_80800560_bsbreegullbash[];
 extern void func_800EFCD8(f32 *, f32, f32);
 extern void _badust_entrypoint_2(PlayerState *, f32 *, f32 *, f32, f32, f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 
 // Spawns one dust puff at the backpack, flying out along angle.
 void func_80800000_bsbreegullbash(PlayerState *player, f32 angle, f32 speed, f32 vy)
@@ -36,7 +36,7 @@ void func_808000A4_bsbreegullbash(player) PlayerState *player;
         func_80800000_bsbreegullbash(player, angle, 730.0f, 100.0f);
     }
     for (angle = 0.0f; angle < 359.0f; angle += 60.0f) {
-        func_80800000_bsbreegullbash(player, func_800136E4(angle + 30.0f), 430.0f, 40.0f);
+        func_80800000_bsbreegullbash(player, ml_normalizeAngle_f(angle + 30.0f), 430.0f, 40.0f);
     }
 }
 

@@ -4,10 +4,10 @@
 
 extern void *D_80800640_chvandoor;
 extern s32 D_80800688_chvandoor[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
-extern void func_800F5A00(s32, f32 *);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern void character_getCoords(s32, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 void func_80800388_chvandoor();
 s32 func_8080044C_chvandoor();
 
@@ -21,21 +21,21 @@ void func_8080000C_chvandoor(Actor *actor)
     s32 unk_0;
 
     unk_0 = actor->unk74_7 + 0xA08;
-    func_800EE7F8((f32 *) ((u8 *) actor + 0x18), actor->position);
-    func_800EE7F8((f32 *) ((u8 *) actor + 0x28), actor->position);
+    ml_vec3f_copy((f32 *) ((u8 *) actor + 0x18), actor->position);
+    ml_vec3f_copy((f32 *) ((u8 *) actor + 0x28), actor->position);
     *(f32 *) ((u8 *) actor + 0x2C) += actor->scale * 300.0f;
     *(s32 *) ((u8 *) actor + 0x50) = unk_0;
-    if (!func_800F64A4(func_800F54E4(), 0x8000)) {
-        func_800DA524(unk_0);
+    if (!character_includedInTransformMask(character_getActiveIndex(), 0x8000)) {
+        flag_setValueFalse(unk_0);
     }
-    if (func_800DA298(unk_0)) {
+    if (flag_getValue(unk_0)) {
         func_80800388_chvandoor(actor, 3);
-        func_800EE7F8(actor->position, (f32 *) ((u8 *) actor + 0x28));
+        ml_vec3f_copy(actor->position, (f32 *) ((u8 *) actor + 0x28));
     } else {
         func_80800388_chvandoor(actor, 1);
     }
     func_8010A800(actor, 0);
-    if (func_800EA05C() == 0xE7) {
+    if (map_getCurrent() == 0xE7) {
         _subaddieDll_entrypoint_0(actor);
     }
 }
@@ -54,25 +54,25 @@ void func_80800104_chvandoor(Actor *actor)
             pos = actor->position;
             break;
         case 2:
-            finished = func_800D9078((u8 *) actor + 0x58);
+            finished = timer_reachedZero((u8 *) actor + 0x58);
             pos = actor->position;
             func_800EFE50(pos, (f32 *) actor->actorData, (f32 *) ((u8 *) actor + 0x28),
-                          func_800F10B4(*(f32 *) ((u8 *) actor + 0x58), 0.0f, 2.0f, 1.0f, 0.0f));
+                          ml_map_f(*(f32 *) ((u8 *) actor + 0x58), 0.0f, 2.0f, 1.0f, 0.0f));
             if (finished)
                 func_80800388_chvandoor(actor, 3);
             in_progress = !finished;
             break;
         case 3:
             if (func_8080044C_chvandoor(actor))
-                func_80101180(0x3CC, 8, (u32) *(u16 *) ((u8 *) actor + 0x76) >> 7);
+                event_sendToActorsOfType(0x3CC, 8, (u32) *(u16 *) ((u8 *) actor + 0x76) >> 7);
             pos = actor->position;
             break;
         case 4: {
             s32 finished_2;
-            finished_2 = func_800D9078((u8 *) actor + 0x58);
+            finished_2 = timer_reachedZero((u8 *) actor + 0x58);
             pos = actor->position;
             func_800EFE50(pos, (f32 *) actor->actorData, (f32 *) ((u8 *) actor + 0x28),
-                          func_800F10B4(*(f32 *) ((u8 *) actor + 0x58), 0.0f, 2.0f, 0.0f, 1.0f));
+                          ml_map_f(*(f32 *) ((u8 *) actor + 0x58), 0.0f, 2.0f, 0.0f, 1.0f));
             if (finished_2)
                 func_80800388_chvandoor(actor, 1);
             in_progress = !finished_2;
@@ -88,9 +88,9 @@ int func_80800280_chvandoor(Actor *actor, s32 msg, s32 id)
     switch (msg) {
         case 0x19:
             if (actor->unk70_10 == 1) {
-                func_800F5A00(id, pos);
-                if (func_800EEB40(pos, actor->position) < 250000.0f) {
-                    func_80101180(0x3CC, 7, actor->unk74_7);
+                character_getCoords(id, pos);
+                if (ml_vec3f_distance_sq(pos, actor->position) < 250000.0f) {
+                    event_sendToActorsOfType(0x3CC, 7, actor->unk74_7);
                 }
             }
             break;
@@ -121,12 +121,12 @@ s32 state;
 switch (state) {
     case 1:
         func_80103110(actor, 0);
-        func_800DA524(*(s32 **) ((char *) actor + 0x50));
+        flag_setValueFalse(*(s32 **) ((char *) actor + 0x50));
         return;
     case 2:
         func_80103110(actor, 1);
         *(f32 *) ((char *) actor + 0x58) = 2.0f;
-        func_800DA544(*(s32 **) ((char *) actor + 0x50));
+        flag_setValueTrue(*(s32 **) ((char *) actor + 0x50));
         return;
     case 3:
         func_80103110(actor, 1);
@@ -164,7 +164,7 @@ if (target_id == -1) {
     return 0;
 }
 
-func_800F5A00(target_id, target_pos);
+character_getCoords(target_id, target_pos);
 other = _subaddiefind_entrypoint_2(0x3CC, find_state);
 
 if (other != 0) {
@@ -173,8 +173,8 @@ if (other != 0) {
 
 for (i = 1; i < count; i++) {
     for (j = i;
-         j > 0 && func_800EEB40((f32 *) (B_80800690_chvandoor[j] + 4), target_pos) <
-                            func_800EEB40((f32 *) (B_80800690_chvandoor[j - 1] + 4), target_pos);
+         j > 0 && ml_vec3f_distance_sq((f32 *) (B_80800690_chvandoor[j] + 4), target_pos) <
+                            ml_vec3f_distance_sq((f32 *) (B_80800690_chvandoor[j - 1] + 4), target_pos);
          j--) {
         other = B_80800690_chvandoor[j];
         B_80800690_chvandoor[j] = B_80800690_chvandoor[j - 1];
@@ -184,7 +184,7 @@ for (i = 1; i < count; i++) {
 if (door != B_80800690_chvandoor[0]) {
     return 0;
 }
-return func_800EEB40((f32 *) (B_80800690_chvandoor[0] + 4), target_pos) > 2250000.0f;
+return ml_vec3f_distance_sq((f32 *) (B_80800690_chvandoor[0] + 4), target_pos) > 2250000.0f;
 }
 
 // TU-NOTE: .data is defined here in C. Its tables hold pointers to functions of this file; IDO's

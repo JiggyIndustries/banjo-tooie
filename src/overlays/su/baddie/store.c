@@ -3,8 +3,8 @@
 // unique id, despawning those without an entry and respawning stored ones that no longer exist.
 #include "common.h"
 
-extern Actor *func_801067C4(int *);
-extern Actor *func_8010682C(int *);
+extern Actor *actorList_getLast(int *);
+extern Actor *actorList_getNext(int *);
 extern u8 *func_80108474();
 void typedef struct {
     u8 pad[0x70];
@@ -14,7 +14,7 @@ void typedef struct {
 } Bit70;
 extern s32 func_800DB9B0();
 extern s32 func_80102F74();
-extern s32 func_800EA05C();
+extern s32 map_getCurrent();
 extern s32 _glcutDll_entrypoint_8();
 extern s32 func_8001B7B8();
 typedef struct {
@@ -127,7 +127,7 @@ extern void anctrl_setIndex();
 extern void func_8008B188();
 extern void anctrl_setSmoothTransition();
 extern void anctrl_setDuration(u8 *, f32);
-extern f32 func_800F0D50(f32, f32, f32);
+extern f32 ml_clamp_f(f32, f32, f32);
 extern void func_8008B10C(u8 *, f32);
 extern void anctrl_setSubrange(u8 *, f32, f32);
 extern void anctrl_start();
@@ -221,11 +221,11 @@ u8 *subaddiestore_entrypoint_0(u8 *blob, u8 *blob_end)
     *(s16 *) (write + 0) = full_count;
     *(s16 *) (write + 2) = id_count;
     write += 4;
-    for (actor = func_801067C4(&iter); actor; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor; actor = actorList_getNext(&iter)) {
         write = func_808004FC_subaddiestore(actor, write);
     }
     id_write = write;
-    for (actor = func_801067C4(&iter); actor; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor; actor = actorList_getNext(&iter)) {
         id_write = func_80800AD8_subaddiestore(actor, id_write);
     }
     return blob;
@@ -241,7 +241,7 @@ subaddiestore_entrypoint_1(s32 unk_0, s16 *blob)
     s32 i;
     s16 *counts = blob;
 
-    for (actor = func_801067C4(&iter); actor != 0; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor != 0; actor = actorList_getNext(&iter)) {
         // Matching: empty block steers IDO's register allocation.
         if (1) {
         }
@@ -252,7 +252,7 @@ subaddiestore_entrypoint_1(s32 unk_0, s16 *blob)
                     func_80800B24_subaddiestore(record, actor);
                 }
             } else if (!((Bit70 *) actor)->f17 && func_80102F74(actor, 0x80000) == 0) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
         }
     }
@@ -280,7 +280,7 @@ Actor *actor;
         return 0;
     }
     if (((Bit70 *) actor)->f17) {
-        active = func_800DB9B0() && _glcutDll_entrypoint_8() != func_800EA05C();
+        active = func_800DB9B0() && _glcutDll_entrypoint_8() != map_getCurrent();
         return active ? 1 : 0;
     }
     if (func_80102F74(actor, 0x80) != 0) {
@@ -304,7 +304,7 @@ Actor *actor;
     if (unique_id == 0) {
         return 1;
     }
-    for (other = func_801067C4(&iter); other; other = func_8010682C(&iter)) {
+    for (other = actorList_getLast(&iter); other; other = actorList_getNext(&iter)) {
         if (unique_id == other->pad6C_21) {
             return 0;
         }
@@ -328,7 +328,7 @@ s32 *out_id_count;
     full_count = 0;
     id_count = 0;
     size = 4;
-    for (actor = func_801067C4(&iter); actor; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor; actor = actorList_getNext(&iter)) {
         has_data = 0;
         switch (func_80800260_subaddiestore(actor)) {
             case 0:
@@ -550,9 +550,9 @@ u8 *actor;
             range_start = (f32) *(u16 *) (record + 0xA8) * scale;
             range_end = (f32) *(u16 *) (record + 0xAA) * scale;
             timer = (f32) *(u16 *) (record + 0xA4) * scale;
-            timer = func_800F0D50(timer, range_start, range_end);
+            timer = ml_clamp_f(timer, range_start, range_end);
             unk_3 = (f32) *(u16 *) (record + 0xA6) * scale;
-            unk_3 = func_800F0D50(unk_3, range_start, range_end);
+            unk_3 = ml_clamp_f(unk_3, range_start, range_end);
 
             func_8008B10C(tmp, timer);
             anctrl_setSubrange(tmp, range_start, range_end);

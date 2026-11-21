@@ -4,7 +4,7 @@
 #include "overlays/ba/playerstate.h"
 
 extern s32 func_80096544(PlayerState *);
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern void func_80092C00(PlayerState *, f32[3]);
 extern void func_80092C24(PlayerState *, f32[3]);
 extern s32 func_8009FBB0(PlayerState *, f32[3], f32);
@@ -12,13 +12,13 @@ extern void func_800BA930(s32, s32, s32, s32, s32, s32, s32);
 extern void func_800BA22C(s32, s32);
 extern f32 bastick_getZonePosition(PlayerState *);
 extern s32 bastick_getZone(PlayerState *);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void baphysics_set_gravity(PlayerState *, f32);
 extern void baphysics_set_terminal_velocity(PlayerState *, f32);
 extern void baphysics_set_vertical_velocity(PlayerState *, f32);
 extern void func_8009BC5C(PlayerState *, f32);
 extern f32 func_800A3298(PlayerState *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 D_808009B0_bstntswim[];
 extern void *baanim_getAnimCtrlPtr();
 extern s32 anctrl_isAt(void *, f32);
@@ -27,9 +27,9 @@ extern int D_808009C0_bstntswim[];
 extern s32 D_808009D0_bstntswim[];
 extern s32 D_808009E0_bstntswim[];
 extern s32 D_808009F0_bstntswim[];
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern f32 mlAbsF(f32);
-extern f32 func_800F0E00(f32, f32);
+extern f32 ml_max_f(f32, f32);
 extern f32 baphysics_get_vertical_velocity(PlayerState *);
 extern void func_8008CA4C(PlayerState *, s32);
 extern void baanim_setDurationRange(PlayerState *, f32, f32);
@@ -44,7 +44,7 @@ void func_80800000_bstntswim(PlayerState *player)
     s32 hitbox;
 
     if (func_80096544(player)) {
-        if (func_800DC0C0() > 0.5f) {
+        if (rand_f() > 0.5f) {
             func_80092C00(player, pos);
         } else {
             func_80092C24(player, pos);
@@ -65,7 +65,7 @@ void func_808000B0_bstntswim(PlayerState *player)
     if (bastick_getZone(player) == 0) {
         baphysics_set_target_horizontal_velocity(player, 0.0f);
     } else {
-        baphysics_set_target_horizontal_velocity(player, func_800F1214(stick_pos, 30.0f, 200.0f));
+        baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(stick_pos, 30.0f, 200.0f));
     }
 }
 
@@ -115,7 +115,7 @@ void func_80800200_bstntswim(PlayerState *player)
     func_800A046C(player);
     water_depth = func_800A3298(player);
     baanim_playForDuration_loopSmooth(player, 0xE7, 0x40D00000);
-    sink_velocity = func_800F10B4(water_depth, 40.0f, 1000.0f, -300.0f, -1200.0f);
+    sink_velocity = ml_map_f(water_depth, 40.0f, 1000.0f, -300.0f, -1200.0f);
     player->unk16C = sink_velocity;
     baphysics_set_vertical_velocity(player, sink_velocity);
     func_8009FFD8(player, 1, 3, 3, 6);
@@ -128,13 +128,13 @@ void func_808002D0_bstntswim(PlayerState *player)
     f32 pos[3];
     s32 hitbox;
 
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     pos[1] += 60.0f;
     hitbox = func_8009FBB0(player, pos, 20.0f);
     func_800BA930(hitbox, -30, -30, -30, 30, 30, 30);
     func_800BA22C(hitbox, 1);
     if (player->unk16C < 0.0f) {
-        player->unk16C += func_800F0E00(mlAbsF(player->unk16C) * 0.1f, 50.0f);
+        player->unk16C += ml_max_f(mlAbsF(player->unk16C) * 0.1f, 50.0f);
         baphysics_set_vertical_velocity(player, player->unk16C);
     }
     if (player_isStable(player))
@@ -172,9 +172,9 @@ void func_8080049C_bstntswim(PlayerState *player)
     s32 next_state = 0;
     void *anim_ctrl = baanim_getAnimCtrlPtr(player);
 
-    if (!func_8001210C(7) && func_800DC0C0() < 0.5f)
+    if (!func_8001210C(7) && rand_f() < 0.5f)
         func_8009FC34(player, 1);
-    if (!func_8001210C(7) && func_800DC0C0() < 0.5f)
+    if (!func_8001210C(7) && rand_f() < 0.5f)
         func_80800000_bstntswim(player);
     if (anctrl_isAt(anim_ctrl, 0.01f))
         func_8009DEC0(player, 0x46F, 0.85f, 1.15f, 16000, 16000);
@@ -184,7 +184,7 @@ void func_8080049C_bstntswim(PlayerState *player)
         next_state = 0x10C;
     if (_bstnt_entrypoint_8(player))
         next_state = 0x10E;
-    if (func_80096500(player) && bakey_pressed(player, 8))
+    if (player_atWaterSurface(player) && bakey_pressed(player, 8))
         next_state = 0x107;
     _bstnt_entrypoint_4(player);
     bs_setState(player, next_state);
@@ -244,7 +244,7 @@ void func_808006E4_bstntswim(s32 player)
     if (_bstnt_entrypoint_8(player) != 0) {
         next_state = 0x10E;
     }
-    if ((func_80096500(player) != 0) && (bakey_pressed(player, 8) != 0)) {
+    if ((player_atWaterSurface(player) != 0) && (bakey_pressed(player, 8) != 0)) {
         next_state = 0x107;
     }
     _bstnt_entrypoint_4(player);

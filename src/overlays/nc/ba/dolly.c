@@ -3,10 +3,10 @@
 #include "common.h"
 
 extern void func_801124D0();
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern f32 func_800EEFFC(f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern f32 ml_vec2f_magnitude(f32 *);
 extern void func_800EFA98(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 typedef struct {
     u8 pad_0[0xC];
     f32 unk_C[3];
@@ -54,21 +54,21 @@ void ncbadolly_entrypoint_3(u8 *camera)
     if (!(*(u8 **) (camera + 0x1C))[0x21]) {
         func_80112524(camera, target);
         func_801107F0(camera, cam_pos);
-        func_800EFB24(offset, cam_pos, target);
+        ml_getdiff_vec3f(offset, cam_pos, target);
         offset[1] = 0.0f;
-        distance = func_800EEFFC(offset);
+        distance = ml_vec2f_magnitude(offset);
         data = *(u8 **) (camera + 0x1C);
         if (distance < *(f32 *) (data + 0x1C))
             distance = *(f32 *) (data + 0x1C);
         if (*(f32 *) (data + 0x18) < distance)
             distance = *(f32 *) (data + 0x18);
-        func_800EFB24(to_track, (f32 *) data, target);
+        ml_getdiff_vec3f(to_track, (f32 *) data, target);
         to_track[1] = 0.0f;
-        track_dist = func_800EEFFC(to_track);
+        track_dist = ml_vec2f_magnitude(to_track);
         if (track_dist < distance)
             distance = track_dist;
         func_800EFA98(offset, to_track, distance);
-        func_800EF04C(offset, target);
+        ml_vec3f_add(offset, target);
         offset[1] = ((f32 *) *(u8 **) (camera + 0x1C))[1];
         func_80111AE0(camera, offset);
         if ((*(u8 **) (camera + 0x1C))[0x20])

@@ -22,14 +22,14 @@ extern void func_800C7A68(s32, f32, f32 *);
 extern void _gspropctrl_entrypoint_11(void *, f32 *);
 extern void *_gccubesearch_entrypoint_14(s32, s32 *);
 extern f32 func_800C7B28(s32, f32, f32, s32);
-extern f32 func_800EEAD4(f32 *, f32 *);
-extern void func_800EF368(f32 *, f32);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
+extern void ml_vec3f_set_length(f32 *, f32);
 extern f32 func_800C7FD4(s32, f32, f32);
 extern f32 mlAbsF(f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800D8FF8(void);
-extern void func_800EF334(f32 *, f32);
-extern void func_800EE780();
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern void ml_vec3f_sum();
 extern void func_80110770();
 extern void func_80110790();
 extern void func_801107F0();
@@ -59,8 +59,8 @@ void func_8080002C_ncbaspline(cam) u8 *cam;
     (*(u8 *) ((s8 *) ((*(u8 **) ((s8 *) (cam) + (0x44)))) + (0x2F))) = 0U;
     state = (*(u8 **) ((s8 *) (cam) + (0x44)));
     (*(u8 *) ((s8 *) (state) + (0x2E))) = (u8) (*(u8 *) ((s8 *) (state) + (0x2F)));
-    func_800EFD24((*(u8 **) ((s8 *) (cam) + (0x44))) + 0xC, cam);
-    func_800EFD24((*(u8 **) ((s8 *) (cam) + (0x44))) + 0x1C, cam);
+    ml_vec3f_clear((*(u8 **) ((s8 *) (cam) + (0x44))) + 0xC, cam);
+    ml_vec3f_clear((*(u8 **) ((s8 *) (cam) + (0x44))) + 0x1C, cam);
     (*(f32 *) ((s8 *) ((*(u8 **) ((s8 *) (cam) + (0x44)))) + (0x18))) = 0.0f;
 }
 
@@ -107,11 +107,11 @@ if (near_t == 0.0f || near_t == 1.0f) {
     } else {
         func_800C7A68(path, near_t - 0.001f, step_pos);
     }
-    func_800EFB24(dir, step_pos, near_pos);
-    func_800EF368(dir, 400.0f);
-    func_800EE780(step_pos, dir, near_pos);
+    ml_getdiff_vec3f(dir, step_pos, near_pos);
+    ml_vec3f_set_length(dir, 400.0f);
+    ml_vec3f_sum(step_pos, dir, near_pos);
     func_800F018C(proj_pos, near_pos, step_pos, focus);
-    return func_800EEAD4(proj_pos, cam_pos);
+    return ml_vec3f_distance(proj_pos, cam_pos);
 }
 
 func_800C7A68(path, near_t, proj_pos);
@@ -151,16 +151,16 @@ f32 *cam_pos;
     behind_t = func_800C7FD4(path, (*(f32 **) (cam + 0x44))[2], -1000.0f);
     func_800C7A68(path, ahead_t, ahead_pos.f);
     func_800C7A68(path, behind_t, behind_pos.f);
-    ahead_dist = func_800EEAD4(focus.f, ahead_pos.f);
-    behind_dist = func_800EEAD4(focus.f, behind_pos.f);
+    ahead_dist = ml_vec3f_distance(focus.f, ahead_pos.f);
+    behind_dist = ml_vec3f_distance(focus.f, behind_pos.f);
     speed = 0.0f;
 
 if (mlAbsF(ahead_dist - behind_dist) > 3.0f) {
     dir = ahead_dist < behind_dist ? 1.0f : -1.0f;
     if (rail_dist > 550.0f) {
-        speed = func_800F10B4(rail_dist, 550.0f, 650.0f, 0.0, 1500.0f) * dir;
+        speed = ml_map_f(rail_dist, 550.0f, 650.0f, 0.0, 1500.0f) * dir;
     } else if (rail_dist < 500.0f) {
-        speed = func_800F10B4(rail_dist, 4e+02f, 500.0f, 1500.0f, 0.0f) * -dir;
+        speed = ml_map_f(rail_dist, 4e+02f, 500.0f, 1500.0f, 0.0f) * -dir;
     }
     if (mlAbsF((*(f32 **) (cam + 0x44))[1]) < mlAbsF(speed)) {
         (*(f32 **) (cam + 0x44))[1] += (speed - (*(f32 **) (cam + 0x44))[1]) * 0.08f;
@@ -211,12 +211,12 @@ if (*(s32 *) (*(u8 **) (cam + 0x44) + 0x28) == -1 ||
 func_800C7A68(func_80800008_ncbaspline(cam), *(f32 *) (*(u8 **) (cam + 0x44) + 8), cam_pos);
 
 if (*(f32 *) (*(u8 **) (cam + 0x44) + 0x18) < 1.0f) {
-    fade = func_800F10B4(*(f32 *) (*(u8 **) (cam + 0x44) + 0x18), 0.5f, 1.0f, 0.05f, 0.01f);
-    *(f32 *) (*(u8 **) (cam + 0x44) + 0x18) += (30.0f * func_800D8FF8()) * fade;
+    fade = ml_map_f(*(f32 *) (*(u8 **) (cam + 0x44) + 0x18), 0.5f, 1.0f, 0.05f, 0.01f);
+    *(f32 *) (*(u8 **) (cam + 0x44) + 0x18) += (30.0f * time_getDelta()) * fade;
     if (*(f32 *) (*(u8 **) (cam + 0x44) + 0x18) < 1.0f) {
-        func_800EFB24(offset, cam_pos, *(u8 **) (cam + 0x44) + 0xC);
-        func_800EF334(offset, *(f32 *) (*(u8 **) (cam + 0x44) + 0x18));
-        func_800EE780(cam_pos, *(u8 **) (cam + 0x44) + 0xC, offset);
+        ml_getdiff_vec3f(offset, cam_pos, *(u8 **) (cam + 0x44) + 0xC);
+        ml_vec3f_apply_scale(offset, *(f32 *) (*(u8 **) (cam + 0x44) + 0x18));
+        ml_vec3f_sum(cam_pos, *(u8 **) (cam + 0x44) + 0xC, offset);
     }
 }
 
@@ -260,7 +260,7 @@ if (func_800F5C94(player) != 4) {
     if (id != (*(SplineState48 **) (cam + 0x44))->trigger_id &&
         (*(SplineState48 **) (cam + 0x44))->trigger_id != -1) {
         func_801107B0(cam, pos);
-        func_800EE904(cube, pos);
+        ml_vec3f_to_vec3i(cube, pos);
         prop = _gccubesearch_entrypoint_14(id, cube);
         if (prop != NULL) {
             _gspropctrl_entrypoint_11(prop, pos);
@@ -284,7 +284,7 @@ if (func_800F5C94(player) != 4) {
             }
             (*(SplineState48 **) (cam + 0x44))->unk_2D = func_801106A0(cam);
             func_801107F0(cam, cam_pos);
-            func_800EE7F8((*(SplineState48 **) (cam + 0x44))->start_pos, cam_pos);
+            ml_vec3f_copy((*(SplineState48 **) (cam + 0x44))->start_pos, cam_pos);
             (*(SplineState48 **) (cam + 0x44))->blend = 0.0f;
             (*(SplineState48 **) (cam + 0x44))->trigger_id = id;
             (*(SplineState48 **) (cam + 0x44))->path_id = _glsplinefind_entrypoint_3(pos);

@@ -12,7 +12,7 @@ typedef struct {
     u8 pad64 : 7;
     u8 flag : 1;
 } GargS;
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_80105010(GargS *);
 extern int D_80800D7C_chlavagargoyle[];
 typedef struct {
@@ -32,11 +32,11 @@ extern int D_80800F20_chlavagargoyle[];
 extern u8 D_80800D2C_chlavagargoyle[];
 extern f32 func_80101F24(Actor *);
 extern f32 func_800F1DF4(f32 *, f32 *);
-extern f32 func_80013728(f32);
-extern f32 func_800F0D50(f32, f32, f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_absNormalizeAngle_f(f32);
+extern f32 ml_clamp_f(f32, f32, f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern f32 func_800F1FF0(f32, f32, f32, f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 func_80101E14(Actor *, f32);
 extern s32 _subaddieaudioloop_entrypoint_0(Actor *, f32);
 extern s32 func_800E0AFC(s32, s32, f32, f32, f32, f32);
@@ -51,18 +51,18 @@ typedef struct {
     u32 pad_5 : 2;
 } Mass63GargoyleFlags;
 extern Actor *func_80108528(s32, f32[3], s32, Actor **);
-extern f32 func_800EEAD4(f32[3], f32[3]);
-extern void func_800EEB9C(f32[3], f32, f32);
+extern f32 ml_vec3f_distance(f32[3], f32[3]);
+extern void ml_vec3f_getVecFromYaw(f32[3], f32, f32);
 extern void func_800EEBF0(f32[3], f32[3], f32);
 extern void func_800BBCB8(f32[3], f32[3], f32, s32, void *);
 extern int func_8010D12C(s32, f32[3], f32, s32);
 extern u8 D_80800D3C_chlavagargoyle[];
-extern f32 func_800D8FF8(void);
-extern int func_800D91EC(f32 *, f32);
+extern f32 time_getDelta(void);
+extern int timer_reachedValueInc(f32 *, f32);
 extern f32 func_80013970(f32);
-extern int func_800EE7F8(f32 *, f32 *);
-extern int func_800EF174(f32 *, f32 *, f32);
-extern int func_800EFA4C(f32 *, f32, f32, f32);
+extern int ml_vec3f_copy(f32 *, f32 *);
+extern int ml_vec3f_translate_scale(f32 *, f32 *, f32);
+extern int ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern int func_800BF340(f32 *, f32 *, f32 *, s32, f32);
 extern u8 D_80800DD0_chlavagargoyle[];
 extern u8 D_80800DC4_chlavagargoyle[];
@@ -73,7 +73,7 @@ s32 func_8080064C_chlavagargoyle();
 void func_80800000_chlavagargoyle(GargS *state)
 {
     state->flag = 1;
-    state->f58 = func_800DC178(5.0f, 8.0f);
+    state->f58 = rand_fBounded(5.0f, 8.0f);
     func_80105010(state);
     state->f54 = state->f48;
 }
@@ -92,7 +92,7 @@ void func_80800054_chlavagargoyle(Actor *actor)
                         _subaddiejoy_entrypoint_6(actor, 1)) {
                         func_80102424(actor, 2);
                     }
-                } else if (func_800D90A4(&actor->unk58) &&
+                } else if (timer_reachedZero_dupe(&actor->unk58) &&
                            func_8080064C_chlavagargoyle(actor)) {
                     func_80102424(actor, 2);
                 }
@@ -103,7 +103,7 @@ void func_80800054_chlavagargoyle(Actor *actor)
                     if (((Mass63GargoyleFlags *) actor)->unk_0) {
                         actor->unk58 = 4.0f;
                     } else {
-                        actor->unk58 = func_800DC178(5.0f, 8.0f);
+                        actor->unk58 = rand_fBounded(5.0f, 8.0f);
                     }
                     func_80102424(actor, 1);
                     _subaddieaudioloop_entrypoint_2(actor);
@@ -111,12 +111,12 @@ void func_80800054_chlavagargoyle(Actor *actor)
                     _subaddieaudioloop_entrypoint_5(actor, actor->position, 1, 2500,
                                                     D_80800D2C_chlavagargoyle);
                     _subaddieaudioloop_entrypoint_0(
-                        actor, func_800F10B4(anim_progress, 0.0f, 0.35f, 0.8f, 0.9f));
+                        actor, ml_map_f(anim_progress, 0.0f, 0.35f, 0.8f, 0.9f));
                 } else if (anim_progress >= 0.65f) {
                     _subaddieaudioloop_entrypoint_5(actor, actor->position, 1, 2500,
                                                     D_80800D2C_chlavagargoyle);
                     _subaddieaudioloop_entrypoint_0(
-                        actor, func_800F10B4(anim_progress, 0.65f, 1.0f, 0.9f, 0.8f));
+                        actor, ml_map_f(anim_progress, 0.65f, 1.0f, 0.9f, 0.8f));
                 } else {
                     _subaddieaudioloop_entrypoint_2(actor);
                 }
@@ -131,11 +131,11 @@ void func_80800054_chlavagargoyle(Actor *actor)
     head_bone = func_8010262C(actor->unk0, 2);
     // Turn the head bone toward the player.
     if (head_bone) {
-        func_800F5A00(func_800F54E4(), player_pos);
+        character_getCoords(character_getActiveIndex(), player_pos);
         actor->unk54 =
-            func_80013728(func_800F1DF4(actor->position, player_pos) - actor->rotation[1]);
-        actor->unk54 = func_800136E4(
-            func_800F0D50(actor->unk54, func_80013728(-75.0f), func_80013728(75.0f)));
+            ml_absNormalizeAngle_f(func_800F1DF4(actor->position, player_pos) - actor->rotation[1]);
+        actor->unk54 = ml_normalizeAngle_f(
+            ml_clamp_f(actor->unk54, ml_absNormalizeAngle_f(-75.0f), ml_absNormalizeAngle_f(75.0f)));
         actor->unk50 = func_800F1FF0(actor->unk50, actor->unk54, 0.5f, 1.0f, 7.0f);
         func_800E0AFC(head_bone, 0x12, -1.0f, 0.0f, actor->unk50, 0.0f);
     }
@@ -155,21 +155,21 @@ s32 func_80800394_chlavagargoyle(Actor *actor, s32 msg, s32 arg)
         // Fire: spawn the fireball (actor 0x402) aimed at the player.
         case 0x3D:
             fireball = func_80108528(0x402, actor->position, 0, &actor);
-            func_800F5A00(func_800F54E4(), player_pos);
+            character_getCoords(character_getActiveIndex(), player_pos);
             fireball_pos = fireball->position;
-            fireball->unk58 = func_800EEAD4(fireball_pos, player_pos) / 1100.0f;
-            func_8010D12C(func_800F54E4(), player_pos, fireball->unk58, 0);
-            len = func_800EEAD4(fireball_pos, player_pos);
+            fireball->unk58 = ml_vec3f_distance(fireball_pos, player_pos) / 1100.0f;
+            func_8010D12C(character_getActiveIndex(), player_pos, fireball->unk58, 0);
+            len = ml_vec3f_distance(fireball_pos, player_pos);
             fireball->unk58 = len / 1100.0f;
             ((f32 *) fireball->actorData)[7] =
-                func_800F10B4(len, 300.0f, 3000.0f, 100.0f, 600.0f);
+                ml_map_f(len, 300.0f, 3000.0f, 100.0f, 600.0f);
             func_800F18FC(fireball_pos, player_pos, dir);
             func_800EEBF0(&((f32 *) fireball->actorData)[4], dir, 1100.0f);
             return 1;
         // Hit by egg: gargoyle is destroyed via skeletonexplode.
         case 0x40:
-            func_800EEB9C(offset, actor->rotation[1] - 180.0f, 400.0f);
-            func_800EF04C(offset, actor->position);
+            ml_vec3f_getVecFromYaw(offset, actor->rotation[1] - 180.0f, 400.0f);
+            ml_vec3f_add(offset, actor->position);
             _chskeletonexplode_entrypoint_6(actor, offset, 0x902, actor->unk0->unk16);
             func_80107070(actor, 2);
             func_80102424(actor, 3);
@@ -183,7 +183,7 @@ s32 func_80800394_chlavagargoyle(Actor *actor, s32 msg, s32 arg)
             return 1;
         case 0x97:
             len = func_80103EAC(actor);
-            func_800EEB9C(push, actor->rotation[1], len);
+            ml_vec3f_getVecFromYaw(push, actor->rotation[1], len);
             push[1] += 2.0f * len;
             func_80101010(push);
             return 1;
@@ -215,7 +215,7 @@ if (range >= 9000000.0f || range < 90000.0f) {
     return 0;
 }
 
-return func_800F6478(func_800F54E4());
+return func_800F6478(character_getActiveIndex());
 }
 
 int chlavagargoyle_entrypoint_0()
@@ -233,53 +233,53 @@ void func_808006EC_chlavagargoyle(Actor *actor)
 
     dist = func_8010C754();
 
-if (func_800D91EC(&((f32 *) actor->actorData)[3], 3.0f)) {
+if (timer_reachedValueInc(&((f32 *) actor->actorData)[3], 3.0f)) {
     func_80800B8C_chlavagargoyle(actor, (s32) actor->position, (s32) actor->position);
     return;
 }
 
-func_800EE7F8(prev_pos, actor->position);
+ml_vec3f_copy(prev_pos, actor->position);
 
 if (((f32 *) actor->actorData)[3] <= actor->unk58) {
-    func_800EF174((f32 *) actor->actorData, &((f32 *) actor->actorData)[4], func_800D8FF8());
-    func_800EFA4C(actor->position, ((f32 *) actor->actorData)[0],
+    ml_vec3f_translate_scale((f32 *) actor->actorData, &((f32 *) actor->actorData)[4], time_getDelta());
+    ml_vec3f_assign_value(actor->position, ((f32 *) actor->actorData)[0],
                   ((f32 *) actor->actorData)[1] +
                       ((f32 *) actor->actorData)[7] *
-                          func_80013970(func_800F10B4(((f32 *) actor->actorData)[3], 0.0f,
+                          func_80013970(ml_map_f(((f32 *) actor->actorData)[3], 0.0f,
                                                       actor->unk58, 0.0f, 180.0f)),
                   ((f32 *) actor->actorData)[2]);
 } else {
 
-((f32 *) actor->actorData)[5] += -2000.0f * func_800D8FF8();
-func_800EF174(actor->position, &((f32 *) actor->actorData)[4], func_800D8FF8());
+((f32 *) actor->actorData)[5] += -2000.0f * time_getDelta();
+ml_vec3f_translate_scale(actor->position, &((f32 *) actor->actorData)[4], time_getDelta());
 }
 func_8080099C_chlavagargoyle(actor, actor->position);
 _subaddieaudioloop_entrypoint_4(actor, actor->position, dist < 1000,
                                 D_80800DC4_chlavagargoyle);
-_subaddieaudioloop_entrypoint_0(actor, func_800F10B4((f32) dist, 1000.0f, 0.0f, 0.8f, 1.1f));
+_subaddieaudioloop_entrypoint_0(actor, ml_map_f((f32) dist, 1000.0f, 0.0f, 0.8f, 1.1f));
 if (func_8001210C(1)) {
     func_800BBCB8(actor->position, NULL, actor->scale, 1, D_80800DD0_chlavagargoyle);
     func_800BBCB8(actor->position, NULL, actor->scale, 1, D_80800E08_chlavagargoyle);
 }
 if (func_800BF340(prev_pos, actor->position, hit_normal, 0x20020, func_80103EAC(actor))) {
-    func_800EFA4C(((f32 *) actor->actorData), actor->position[0], actor->position[1] + 50.0f,
+    ml_vec3f_assign_value(((f32 *) actor->actorData), actor->position[0], actor->position[1] + 50.0f,
                   actor->position[2]);
     func_800C8CB8(actor->unk14, ((f32 *) actor->actorData));
-    func_800EFB24(((f32 *) actor->actorData), actor->position, prev_pos);
+    ml_getdiff_vec3f(((f32 *) actor->actorData), actor->position, prev_pos);
     func_800EFDE8(((f32 *) actor->actorData), ((f32 *) actor->actorData), hit_normal);
-    func_800EFB24(((f32 *) actor->actorData), actor->position, ((f32 *) actor->actorData));
+    ml_getdiff_vec3f(((f32 *) actor->actorData), actor->position, ((f32 *) actor->actorData));
     func_80800B8C_chlavagargoyle(actor, (s32) actor->position,
                                  (s32) ((f32 *) actor->actorData));
 }
-actor->rotation[1] += actor->unk54 * func_800D8FF8();
-actor->rotation[0] += actor->unk50 * func_800D8FF8();
+actor->rotation[1] += actor->unk54 * time_getDelta();
+actor->rotation[0] += actor->unk50 * time_getDelta();
 }
 
 void func_8080099C_chlavagargoyle(Actor *actor, f32 *pos)
 {
     s32 flicker;
     GargoyleLightColor color = D_80800E44_chlavagargoyle;
-    flicker = func_800DC128(0, 10);
+    flicker = rand_iBounded(0, 10);
     func_800C8CB8(actor->unk14, pos);
     color.rgb[0] -= flicker;
     color.rgb[1] -= flicker;
@@ -294,7 +294,7 @@ s32 func_80800A2C_chlavagargoyle(Actor *actor, s32 msg, GargoyleMessage37 arg)
     switch (msg) {
         case 0x3E:
             pos = (f32 *) actor->actorData;
-            func_800F5A00(func_800F54E4(), pos);
+            character_getCoords(character_getActiveIndex(), pos);
             func_80800B8C_chlavagargoyle(actor, actor->position, pos);
             return 1;
         case 0x40:
@@ -302,10 +302,10 @@ s32 func_80800A2C_chlavagargoyle(Actor *actor, s32 msg, GargoyleMessage37 arg)
             return 1;
         case 0x95:
             actor->scale = 0.5f;
-            actor->unk54 = func_800DC178(180.0f, 360.0f);
-            actor->unk50 = func_800DC178(180.0f, 360.0f);
+            actor->unk54 = rand_fBounded(180.0f, 360.0f);
+            actor->unk50 = rand_fBounded(180.0f, 360.0f);
             pos = actor->position;
-            func_800EE7F8((f32 *) actor->actorData, pos);
+            ml_vec3f_copy((f32 *) actor->actorData, pos);
             *(f32 *) &actor->actorData[3] = 0.0f;
             light_size[0] = func_80103EAC(actor) * 10.0f;
             light_size[1] = func_80103EAC(actor) * 15.0f;

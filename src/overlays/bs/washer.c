@@ -14,11 +14,11 @@ extern void baphysics_set_target_horizontal_velocity(Actor *a0, f32 a1);
 
 extern f32 bastick_getZonePosition(PlayerState *);
 extern s32 bastick_getZone(PlayerState *);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void func_80092864(Actor *, f32);
 extern s32 D_80801D60_bswasher;
 extern void _basudie_entrypoint_2(u8 *, f32, f32, f32);
-extern f32 func_800F0E00(f32, f32);
+extern f32 ml_max_f(f32, f32);
 extern s32 D_80801E10_bswasher[];
 extern void _batimer_set(s32, s32, f32);
 extern s32 D_80801E20_bswasher[];
@@ -55,7 +55,7 @@ extern void func_8009D7A4(PlayerState *, f32, f32);
 extern s32 bakey_released(PlayerState *, s32);
 extern void baphysics_reset_gravity(PlayerState *);
 extern void func_8009D2D8(PlayerState *, s32);
-extern f32 func_8009BB5C(PlayerState *);
+extern f32 baphysics_get_horizontal_velocity(PlayerState *);
 extern s32 bakey_pressed(PlayerState *, s32);
 extern void bs_setState(PlayerState *, s32);
 extern s32 D_80801E40_bswasher[];
@@ -74,8 +74,8 @@ extern s32 D_80801EA0_bswasher[];
 extern s32 D_80801EC4_bswasher[];
 extern s32 D_80801ED4_bswasher[];
 extern f32 func_800F1DCC(f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800F13F0(f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 ml_min_f(f32, f32);
 extern void _bawasher_entrypoint_4(PlayerState *, f32);
 extern void _bawasher_entrypoint_5(PlayerState *, f32);
 extern void func_800C31DC(u8, f32);
@@ -92,7 +92,7 @@ extern void func_8009DB04(PlayerState *, s32, f32, s32);
 extern void _bawasher_entrypoint_3(PlayerState *, f32 *);
 extern void _chfactoryworkerdirty_entrypoint_2(void *, f32 *, f32);
 extern void _chfactoryworkerdirty_entrypoint_3(void *, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void _bawasher_entrypoint_7(PlayerState *);
 extern int baanim_isStopped(PlayerState *);
 
@@ -105,7 +105,7 @@ void func_80800000_bswasher(PlayerState *param_0)
     if (bastick_getZone(param_0) == 0) {
         baphysics_set_target_horizontal_velocity(param_0, 0.0f);
     } else {
-        baphysics_set_target_horizontal_velocity(param_0, func_800F1214(zone_pos, 30.0f, 900.0f));
+        baphysics_set_target_horizontal_velocity(param_0, ml_mapNormal_f(zone_pos, 30.0f, 900.0f));
     }
 }
 
@@ -173,7 +173,7 @@ void bswasher_entrypoint_0(s32 param_0)
     s32 preset;
 
     preset = func_800B5BE4(8);
-    func_8009C128(param_0, pos);
+    player_getCoords(param_0, pos);
     func_800BABB8(preset, pos, 0, 0x3F800000, &D_80801D60_bswasher);
 }
 
@@ -183,21 +183,21 @@ void func_80800300_bswasher(param_0) PlayerState *param_0;
     f32 speed;
 
     _bawasher_entrypoint_4(param_0, func_800F1DCC(yaw_getIdeal(param_0), yaw_get(param_0)));
-    speed = func_8009BB5C(param_0);
+    speed = baphysics_get_horizontal_velocity(param_0);
     if (speed > 1.0f) {
-        speed = func_800F10B4(speed, 30.0f, 900.0f, 45.0f, 1350.0f);
+        speed = ml_map_f(speed, 30.0f, 900.0f, 45.0f, 1350.0f);
     } else {
         speed = 0.0f;
     }
     _bawasher_entrypoint_5(param_0, speed);
-    speed = func_8009BB5C(param_0);
+    speed = baphysics_get_horizontal_velocity(param_0);
     if (speed > 0.0f) {
-        wobble_scale = func_800F10B4(speed, 30.0f, 900.0f, 0.8f, 1.25f);
+        wobble_scale = ml_map_f(speed, 30.0f, 900.0f, 0.8f, 1.25f);
     } else {
         wobble_scale = 0.8f;
     }
     if (!player_isStable(param_0)) {
-        func_800F13F0(1.9f, wobble_scale + 0.3f);
+        ml_min_f(1.9f, wobble_scale + 0.3f);
     }
     _bawasher_entrypoint_9(param_0);
 }
@@ -273,7 +273,7 @@ void func_80800608_bswasher(PlayerState *param_0)
         case 4:
             if (*(f32 *) ((u8 *) param_0 + 0x16C) > 0.0f) {
                 *(f32 *) ((u8 *) param_0 + 0x16C) =
-                    func_800F0E00(0.0f, *(f32 *) ((u8 *) param_0 + 0x16C) - 10.0f);
+                    ml_max_f(0.0f, *(f32 *) ((u8 *) param_0 + 0x16C) - 10.0f);
             }
     }
     func_80800300_bswasher(param_0);
@@ -466,7 +466,7 @@ void func_80800C70_bswasher(PlayerState *this)
         case 3:
             func_8009D2D8(this, 3);
             func_8009D3A8(this, 0);
-            if (0.0f < func_8009BB5C(this)) {
+            if (0.0f < baphysics_get_horizontal_velocity(this)) {
                 next = 0x33;
             } else if (anctrl_isStopped(aCtrl)) {
                 next = 0x32;
@@ -527,10 +527,10 @@ void func_80800F88_bswasher(param_0) PlayerState *param_0;
     Vec3f local_1;
 
     if (param_0->unk164.bytes[1] != 0) {
-        local_0 = func_8009BB5C(param_0);
-        func_8009C128(param_0, local_1.f);
+        local_0 = baphysics_get_horizontal_velocity(param_0);
+        player_getCoords(param_0, local_1.f);
         func_800C35E8(param_0->unk164.bytes[1], local_1.f);
-        local_2 = func_800F10B4(local_0, 0.0f, 900.0f, 0.9f, 1.2f);
+        local_2 = ml_map_f(local_0, 0.0f, 900.0f, 0.9f, 1.2f);
         func_800C31DC(param_0->unk164.bytes[1], local_2);
     }
 }
@@ -807,7 +807,7 @@ void func_808017A0_bswasher(PlayerState *param_0)
             _bawasher_entrypoint_3(param_0, local_1.f);
             _chfactoryworkerdirty_entrypoint_2(
                 *(void **) ((u8 *) param_0 + 0x160), local_1.f,
-                func_800F10B4(baanim_getTimer(param_0), 0.07f, 0.12f, 0.0f, 1.0f));
+                ml_map_f(baanim_getTimer(param_0), 0.07f, 0.12f, 0.0f, 1.0f));
             if (baanim_isAt(param_0, 0.12f)) {
                 func_808015EC_bswasher(param_0, 3);
             }
@@ -818,14 +818,14 @@ void func_808017A0_bswasher(PlayerState *param_0)
             }
             local_2 = baanim_getTimer(param_0);
             if (local_2 < 0.77f) {
-                local_3 = func_800F10B4(local_2, 0.2949f, 0.77f, 0.0f, 1400.0f);
+                local_3 = ml_map_f(local_2, 0.2949f, 0.77f, 0.0f, 1400.0f);
             } else {
-                local_3 = func_800F10B4(local_2, 0.84f, 0.77f, 0.0f, 1400.0f);
+                local_3 = ml_map_f(local_2, 0.84f, 0.77f, 0.0f, 1400.0f);
             }
             _chfactoryworkerdirty_entrypoint_3(*(void **) ((u8 *) param_0 + 0x160), local_3);
             if (((u8 *) param_0)[0x164]) {
                 func_800C31DC(((u8 *) param_0)[0x164],
-                              func_800F10B4(local_3, 0.0f, 800.0f, 0.8f, 1.9f));
+                              ml_map_f(local_3, 0.0f, 800.0f, 0.8f, 1.9f));
             }
             if (baanim_isAt(param_0, 0.89f)) {
                 func_808015EC_bswasher(param_0, 4);
@@ -835,7 +835,7 @@ void func_808017A0_bswasher(PlayerState *param_0)
             _bawasher_entrypoint_3(param_0, local_1.f);
             _chfactoryworkerdirty_entrypoint_2(
                 *(void **) ((u8 *) param_0 + 0x160), local_1.f,
-                func_800F10B4(baanim_getTimer(param_0), 0.89f, 0.94f, 1.0f, 0.0f));
+                ml_map_f(baanim_getTimer(param_0), 0.89f, 0.94f, 1.0f, 0.0f));
             if (baanim_isAt(param_0, 0.94f)) {
                 func_808015EC_bswasher(param_0, 5);
             }
@@ -878,7 +878,7 @@ void func_80801BA4_bswasher(PlayerState *param_0)
 
     local_0 = 0;
     local_1 = baphysics_get_target_horizontal_velocity(param_0);
-    local_2 = 0.028f / func_800D8FF8();
+    local_2 = 0.028f / time_getDelta();
     baphysics_set_target_horizontal_velocity(param_0, local_2 * local_1);
     if (baanim_isAt(param_0, 0.1309f)) {
         func_8009DBB0(param_0, 0x573, 1.05f, 1.15f, 20000);

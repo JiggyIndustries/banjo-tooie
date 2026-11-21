@@ -10,10 +10,10 @@ void func_80800000_chmayaentrydoor(Unk80800000MayaEntryDoor *door)
 {
     s32 flag;
     if ((_glcutDll_entrypoint_19(0x67) == 0) && (_sujiggy_entrypoint_20(0) != 0)) {
-        func_800DA544(FLAG_392_PROGRESS_OPENED_WORLD_MT);
+        flag_setValueTrue(FLAG_392_PROGRESS_OPENED_WORLD_MT);
     }
 
-    if ((func_800D3E40(0xB) != 0) && (_glcutDll_entrypoint_19(0x7A) == 0)) {
+    if ((cheat_isActive(0xB) != 0) && (_glcutDll_entrypoint_19(0x7A) == 0)) {
         flag = -1;
         func_80101FDC(door, 4U);
     } else {

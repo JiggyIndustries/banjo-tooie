@@ -5,16 +5,16 @@
 extern s16 D_80800EA0_chblackeye[];
 extern u8 D_80800E68_chblackeye[];
 extern u8 D_80800E80_chblackeye[];
-extern f32 func_800D8FF8(void);
-extern f32 func_800DC178(f32, f32);
+extern f32 time_getDelta(void);
+extern f32 rand_fBounded(f32, f32);
 extern f32 D_80800EAC_chblackeye[];
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern void func_800EF934(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void func_80102424(Actor *, s32);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern u8 D_80800E20_chblackeye[];
 extern s32 D_80800F18_chblackeye[];
 extern s32 D_80800F6C_chblackeye[];
@@ -56,7 +56,7 @@ extern void func_8008FB10(f32 *, f32, f32, f32);
 
 s32 func_80800000_chblackeye(Actor *this, s32 sound)
 {
-    if (!func_800DA298(0)) {
+    if (!flag_getValue(0)) {
         _subaddieaudioquick_entrypoint_2(this, this->position, sound);
     }
 }
@@ -65,19 +65,19 @@ void func_8080003C_chblackeye(Actor *actor)
 {
     f32 dt;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (0.0f < *(f32 *) ((u8 *) actor + 0x24)) {
         *(f32 *) ((u8 *) actor + 0x24) -= dt;
     } else {
-        func_800C4B7C(D_80800EA0_chblackeye[func_800DC128(0, 5)]);
+        func_800C4B7C(D_80800EA0_chblackeye[rand_iBounded(0, 5)]);
         func_80800000_chblackeye(actor, D_80800E68_chblackeye);
-        *(f32 *) ((u8 *) actor + 0x24) = func_800DC178(2.5f, 5.0f);
+        *(f32 *) ((u8 *) actor + 0x24) = rand_fBounded(2.5f, 5.0f);
     }
     if (0.0f < *(f32 *) ((u8 *) actor + 0x34)) {
         *(f32 *) ((u8 *) actor + 0x34) -= dt;
     } else {
         func_80800000_chblackeye(actor, D_80800E80_chblackeye);
-        *(f32 *) ((u8 *) actor + 0x34) = func_800DC178(2.5f, 5.0f);
+        *(f32 *) ((u8 *) actor + 0x34) = rand_fBounded(2.5f, 5.0f);
     }
 }
 
@@ -90,7 +90,7 @@ void func_80800128_chblackeye(Actor *actor, s32 is_close)
     if (!func_800DA9E4(0xE4, 1)) {
         dialog_id = 0x100C;
         unk_0 = 12;
-    } else if (is_close && !func_800D0B68(0x19, 7)) {
+    } else if (is_close && !collectable_isCollected(0x19, 7)) {
         dialog_id = actor->unk6C_0 + 0x1010;
         unk_0 = 12;
         if (actor->unk6C_0 < 2) {
@@ -99,7 +99,7 @@ void func_80800128_chblackeye(Actor *actor, s32 is_close)
             actor->unk6C_0 = 0;
         }
     } else {
-        dialog_id = func_800DC128(0x100D, 0x1010);
+        dialog_id = rand_iBounded(0x100D, 0x1010);
     }
     _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, unk_0, D_80800EAC_chblackeye, 0x6E);
     actor->unk74_30 = 1;
@@ -111,16 +111,16 @@ void func_80800224_chblackeye(Actor *actor)
     f32 tmp;
     s32 i;
 
-    func_800EFA4C((f32 *) ((u8 *) actor + 0x18), -250.0f, 0.0f, -200.0f);
-    func_800EFA4C((f32 *) ((u8 *) actor + 0x28), 250.0f, 450.0f, -950.0f);
-    func_800EF334((f32 *) ((u8 *) actor + 0x18), actor->scale);
-    func_800EF334((f32 *) ((u8 *) actor + 0x28), actor->scale);
+    ml_vec3f_assign_value((f32 *) ((u8 *) actor + 0x18), -250.0f, 0.0f, -200.0f);
+    ml_vec3f_assign_value((f32 *) ((u8 *) actor + 0x28), 250.0f, 450.0f, -950.0f);
+    ml_vec3f_apply_scale((f32 *) ((u8 *) actor + 0x18), actor->scale);
+    ml_vec3f_apply_scale((f32 *) ((u8 *) actor + 0x28), actor->scale);
     func_800EF934((f32 *) ((u8 *) actor + 0x18), (f32 *) ((u8 *) actor + 0x18),
                   actor->rotation[1]);
     func_800EF934((f32 *) ((u8 *) actor + 0x28), (f32 *) ((u8 *) actor + 0x28),
                   actor->rotation[1]);
-    func_800EF04C((f32 *) ((u8 *) actor + 0x28), actor->position);
-    func_800EF04C((f32 *) ((u8 *) actor + 0x18), actor->position);
+    ml_vec3f_add((f32 *) ((u8 *) actor + 0x28), actor->position);
+    ml_vec3f_add((f32 *) ((u8 *) actor + 0x18), actor->position);
     for (i = 0; i < 3; i++) {
         if (((f32 *) ((u8 *) actor + 0x18))[i] < ((f32 *) ((u8 *) actor + 0x28))[i]) {
             tmp = ((f32 *) ((u8 *) actor + 0x28))[i];
@@ -135,8 +135,8 @@ void func_80800314_chblackeye(Actor *actor, s32 mode)
     func_80102424(actor, mode);
     switch (mode) {
         case 1:
-            func_800EE7F8((f32 *) actor->actorData, actor->position);
-            func_800EF1B8((f32 *) actor->actorData, actor->rotation[1] + 180.0f,
+            ml_vec3f_copy((f32 *) actor->actorData, actor->position);
+            ml_translateAngleDist((f32 *) actor->actorData, actor->rotation[1] + 180.0f,
                           actor->scale * 350.0f);
             break;
         case 2:
@@ -148,7 +148,7 @@ void func_80800314_chblackeye(Actor *actor, s32 mode)
 void func_808003C0_chblackeye(Actor *actor)
 {
     actor->unk64_20 = 1;
-    actor->unk64_19 = func_800D0B68(0x19, 7, actor);
+    actor->unk64_19 = collectable_isCollected(0x19, 7, actor);
     if (!actor->unk64_19) {
         func_80800314_chblackeye(actor, 1);
     } else {
@@ -158,7 +158,7 @@ void func_808003C0_chblackeye(Actor *actor)
 
 void func_80800444_chblackeye(Actor *actor)
 {
-    if (func_80100094(actor, 1) != 0) {
+    if (actor_getAdditionalMem(actor, 1) != 0) {
         _suexpression_entrypoint_8(actor, 1);
     }
 }
@@ -198,10 +198,10 @@ void func_80800774_chblackeye(Actor *actor)
 {
     f32 pos[3];
 
-    func_800EFA4C(pos, 0.0f, 40.0f, -800.0f);
-    func_800EF334(pos, actor->scale);
+    ml_vec3f_assign_value(pos, 0.0f, 40.0f, -800.0f);
+    ml_vec3f_apply_scale(pos, actor->scale);
     func_800EF934(pos, pos, actor->rotation[1]);
-    func_800EF04C(pos, actor->position);
+    ml_vec3f_add(pos, actor->position);
     func_800BBCB8(pos, pos, 1.0f, 3, D_80800F18_chblackeye);
     func_800BBCB8(pos, pos, 1.0f, 1, D_80800F6C_chblackeye);
     func_80800000_chblackeye(actor, D_80800E20_chblackeye);
@@ -215,7 +215,7 @@ void func_80800838_chblackeye(Actor *actor)
     f32 check_pos[3];
 
     if (((BlackeyeExpression521 *) actor)->local_0) {
-        _suexpression_entrypoint_10(func_80100094(actor, 1), actor->unk0, 0);
+        _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
         func_8080003C_chblackeye(actor);
         switch (actor->unk70_10) {
             case 1:
@@ -266,7 +266,7 @@ void func_80800838_chblackeye(Actor *actor)
             }
         }
         if (actor->unk58 > 0.0f && !actor->unk74_30) {
-            actor->unk58 -= func_800D8FF8();
+            actor->unk58 -= time_getDelta();
         }
     }
 }
@@ -278,7 +278,7 @@ s32 func_80800BC4_chblackeye(Actor *actor, s32 event, s32 arg)
     switch (event) {
         case 0x29:
             _suexpression_entrypoint_7(actor, 1, 0x6E);
-            _suexpression_entrypoint_12(func_80100094(actor, 1), 60.0f, 15.0f);
+            _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 60.0f, 15.0f);
             break;
         case 0x2A:
             _suexpression_entrypoint_8(actor, 1);
@@ -287,9 +287,9 @@ s32 func_80800BC4_chblackeye(Actor *actor, s32 event, s32 arg)
             *((u8 *) actor + 0x74) &= ~0x40;
             // Dialog 0x1012: player accepts, Blackeye takes 2 doubloons.
             if (((s16 *) &arg)[0] == 0x1012) {
-                func_800D175C(0x4E, 2);
-                func_800D0BD4(0x19, 7);
-                func_800D0BD4(0x1A, 7);
+                inventory_addValue(0x4E, 2);
+                collectable_collectItem(0x19, 7);
+                collectable_collectItem(0x1A, 7);
                 func_800FC660(14);
                 actor->unk64_19 = 1;
                 func_80800314_chblackeye(actor, 2);
@@ -300,14 +300,14 @@ s32 func_80800BC4_chblackeye(Actor *actor, s32 event, s32 arg)
             switch (actor->unk70_10) {
                 case 1:
                 case 2:
-                    func_800EE7F8(cam_pos, actor->position);
-                    func_800EF1B8(cam_pos, actor->rotation[1], -150.0f);
+                    ml_vec3f_copy(cam_pos, actor->position);
+                    ml_translateAngleDist(cam_pos, actor->rotation[1], -150.0f);
                     _gcdialogcamera_entrypoint_3(&D_8080102C_chblackeye, actor->scale);
                     _gcdialogcamera_entrypoint_4(cam_pos);
                     break;
                 case 3:
-                    func_800EE7F8(cam_pos_far, actor->position);
-                    func_800EF1B8(cam_pos_far, actor->rotation[1], -450.0f);
+                    ml_vec3f_copy(cam_pos_far, actor->position);
+                    ml_translateAngleDist(cam_pos_far, actor->rotation[1], -450.0f);
                     _gcdialogcamera_entrypoint_3(&D_8080103C_chblackeye, actor->scale);
                     _gcdialogcamera_entrypoint_4(cam_pos_far);
             }

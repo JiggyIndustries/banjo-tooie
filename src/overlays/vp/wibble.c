@@ -24,8 +24,8 @@ typedef struct {
     u8 pad_0[0x1C];
     s32 offset;
 } WibbleModel;
-extern f32 func_800D8FF8(void);
-extern f32 func_800EEF94(f32 *);
+extern f32 time_getDelta(void);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 func_800136D0(f32);
 extern f32 func_800137D4(f32);
 extern f32 func_80013788(f32);
@@ -98,8 +98,8 @@ u8 *vpwibble_entrypoint_0(u8 *model, u8 *def)
     u8 *state;
     state = heap_alloc((*(s32 *) ((char *) model + 0x14) * 2) + 0x38);
     first = (u32) def + 0x14;
-    do { item = (u8 *) first; end = ((*(s32 *) ((char *) model + 0x14) * 4) + (u32) def) + 0x14; *(s32 *) ((char *) state + 0x34) = 0; if ((0 && 0) && 0) {} if (first < end) { do { if (*(u16 *) ((char *) item + 2) != 0) { *(s16 *) ((char *) (state + (*(s32 *) ((char *) state + 0x34) * 2)) + 0x38) = (s16) ((s32) (item - (u8 *) first) >> 2); *(s32 *) ((char *) state + 0x34) = (s32) (*(s32 *) ((char *) state + 0x34) + 1); } item = item + 4; } while (item < (u8 *) end); } func_800EE88C(state, def + 8); } while (0);
-    func_800EE88C(state + 0xC, def + 14);
+    do { item = (u8 *) first; end = ((*(s32 *) ((char *) model + 0x14) * 4) + (u32) def) + 0x14; *(s32 *) ((char *) state + 0x34) = 0; if ((0 && 0) && 0) {} if (first < end) { do { if (*(u16 *) ((char *) item + 2) != 0) { *(s16 *) ((char *) (state + (*(s32 *) ((char *) state + 0x34) * 2)) + 0x38) = (s16) ((s32) (item - (u8 *) first) >> 2); *(s32 *) ((char *) state + 0x34) = (s32) (*(s32 *) ((char *) state + 0x34) + 1); } item = item + 4; } while (item < (u8 *) end); } ml_vec3s_to_vec3f(state, def + 8); } while (0);
+    ml_vec3s_to_vec3f(state + 0xC, def + 14);
     func_808000B0_vpwibble(state, *(s32 *) def);
     return state;
 }
@@ -115,7 +115,7 @@ void vpwibble_entrypoint_2(WibbleState *state, WibbleModel *model)
     WibbleVertex *dirty;
     s32 i;
     s16 *indices;
-    state->phase += func_800D8FF8() * state->speed;
+    state->phase += time_getDelta() * state->speed;
     dirty = (WibbleVertex *) ((u8 *) model + model->offset);
     indices = (s16 *) (state + 1);
     for (i = 0; i < state->count;) {
@@ -138,7 +138,7 @@ f32 *uv_out;
     pos[0] = vtx[0];
     pos[1] = vtx[1];
     pos[2] = vtx[2];
-    dist = func_800EEF94(pos);
+    dist = ml_vec3f_magnitude(pos);
     wave = *(s16 *) (state + 0x1A) *
            func_800137D4(
                func_800136D0((dist - *(f32 *) (state + 0x24)) * *(f32 *) (state + 0x28)));

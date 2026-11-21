@@ -19,9 +19,9 @@ typedef struct {
     f32 max_dist;
 } S801154A4;
 extern void func_801107F0();
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern f32 func_800EEF94(f32 *);
-f32 func_800EEB40(void *, s32);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
+f32 ml_vec3f_distance_sq(void *, s32);
 void func_80115428(s32 *param_0, f32 param_1, f32 param_2);
 
 s32 func_80115350()
@@ -104,8 +104,8 @@ void func_801154A4(u8 *camera)
     if ((*(S801154A4 **) (camera + 0x14))->cur_min < (*(S801154A4 **) (camera + 0x14))->min_dist) {
         func_80115484(camera, pos_a);
         func_801107F0(camera, pos_b);
-        func_800EFB24(delta, pos_b, pos_a);
-        dist = func_800EEF94(delta);
+        ml_getdiff_vec3f(delta, pos_b, pos_a);
+        dist = ml_vec3f_magnitude(delta);
         if ((*(S801154A4 **) (camera + 0x14))->min_dist < dist) {
             (*(S801154A4 **) (camera + 0x14))->cur_min = (*(S801154A4 **) (camera + 0x14))->min_dist;
         } else if ((*(S801154A4 **) (camera + 0x14))->cur_min < dist) {
@@ -141,7 +141,7 @@ s32 func_80115580(u8 *camera, s32 target)
     s32 cam_pos;
 
     func_801107F0(camera, &cam_pos);
-    dist_sq = func_800EEB40(&cam_pos, target);
+    dist_sq = ml_vec3f_distance_sq(&cam_pos, target);
     limit = *(f32 *) ((u8 *) *(u8 **) (camera + 0x14) + 0x10) * 1.5f;
     return (limit * limit) < dist_sq;
 }

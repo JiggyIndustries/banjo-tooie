@@ -8,9 +8,9 @@
 extern int D_80801328_chterryegg[];
 extern int D_80801370_chterryegg[];
 extern s32 D_808013B8_chterryegg[];
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
-extern void *func_80100094(Actor *, u32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern Actor *func_80106790(Unk80132ED0 *);
 extern Unk80132ED0 *func_80101080(void);
 extern void func_80102FDC(Actor *, f32);
@@ -35,7 +35,7 @@ typedef union {
     s32 local_0;
     void *local_1;
 } TerryEggEvent60;
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern void func_80101EE4(Actor *, f32);
 extern u8 _subaddietaxi_entrypoint_16[];
 typedef struct {
@@ -49,16 +49,16 @@ typedef struct {
     float unk58;
 } ChTerryEgg;
 extern ChTerryEgg D_80801410_chterryegg[];
-int func_800D9078(int param_0);
+int timer_reachedZero(int param_0);
 void _subaddieaudioquick_entrypoint_2(ChTerryEgg *param_0, float *param_1, ChTerryEgg *param_2);
-float func_800DC178(float param_0, float param_1);
+float rand_fBounded(float param_0, float param_1);
 extern s32 D_80801424_chterryegg[];
 extern s32 D_8080126C_chterryegg[];
 extern s32 D_80801438_chterryegg[];
 extern void _subaddieaudioquick_entrypoint_4(s32, s32, s32 *, s32 *);
 extern s32 D_80801450_chterryegg[];
 extern void _subaddieaudioquick_entrypoint_3(u8 *, u8 *, void *, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 func_80101E14(Actor *, f32);
 typedef struct {
     u32 pad : 19;
@@ -118,9 +118,9 @@ int chterryegg_entrypoint_3()
 
 int func_80800030_chterryegg(Actor *param_0)
 {
-    if (func_800DA298(((u32) *(u16 *) ((char *) param_0 + 0x76) >> 7) + 0x143) ||
+    if (flag_getValue(((u32) *(u16 *) ((char *) param_0 + 0x76) >> 7) + 0x143) ||
         func_80801138_chterryegg(param_0)) {
-        func_800FFAB0(param_0);
+        actor_mark_delete(param_0);
     } else {
         _glsplinefind_entrypoint_0(0x357, (void *) ((char *) param_0 + 0x4));
         func_80103014(param_0);
@@ -144,19 +144,19 @@ void func_808000A8_chterryegg(Actor *actor)
             break;
         case 3:
             if (((TerryEggBits *) ((u8 *) actor + 0x7C))->flag &&
-                func_800D9078(&actor->unk58)) {
-                _subaddiepalette_entrypoint_2(actor, func_80100094(actor, 1), 0x7BE,
+                timer_reachedZero(&actor->unk58)) {
+                _subaddiepalette_entrypoint_2(actor, actor_getAdditionalMem(actor, 1), 0x7BE,
                                               0x40200000);
                 func_80102424(actor, 4);
                 actor->unk58 = 2.5f;
             }
             break;
         case 4:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80102424(actor, 5);
                 _subaddieDll_entrypoint_4(actor, 0);
             }
-            *(f32 *) ((u8 *) actor + 0x28) = func_800F10B4(actor->unk58, 0.0f, 2.5f, 0, 255.0f);
+            *(f32 *) ((u8 *) actor + 0x28) = ml_map_f(actor->unk58, 0.0f, 2.5f, 0, 255.0f);
             break;
         case 5:
             player_b = _plsu_entrypoint_3(actor->unk0);
@@ -171,7 +171,7 @@ void func_808000A8_chterryegg(Actor *actor)
                 func_80102424(actor, 7);
             }
     }
-    _subaddiepalette_entrypoint_1(actor, func_80100094(actor, 1));
+    _subaddiepalette_entrypoint_1(actor, actor_getAdditionalMem(actor, 1));
 }
 
 s32 func_8080023C_chterryegg(Actor *actor, s32 event, s32 arg)
@@ -184,17 +184,17 @@ s32 func_8080023C_chterryegg(Actor *actor, s32 event, s32 arg)
     switch (event) {
         case 0x18:
             actor_pos = actor->position;
-            func_800EE7F8(pos, actor_pos);
-            func_800EF1B8(pos, actor->rotation[1] - 40.0f, 150.0f);
-            func_800F77E8(func_800F54E4(), pos);
-            func_800F8300(func_800F54E4(), 2, actor_pos);
+            ml_vec3f_copy(pos, actor_pos);
+            ml_translateAngleDist(pos, actor->rotation[1] - 40.0f, 150.0f);
+            func_800F77E8(character_getActiveIndex(), pos);
+            func_800F8300(character_getActiveIndex(), 2, actor_pos);
             func_80102424(actor, 6);
             target = func_80106790(actor->unk3C);
             func_80102424(target, 2);
             func_80102FDC(target, func_80801188_chterryegg(target, 1));
             break;
         case 0xA0:
-            not_defeated = !func_800DA298(0xE5);
+            not_defeated = !flag_getValue(0xE5);
             if (arg && not_defeated) {
                 if (!func_800DA9E4(0x39, 1)) {
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x180B, 14, NULL, 0x57);
@@ -216,24 +216,24 @@ s32 func_8080023C_chterryegg(Actor *actor, s32 event, s32 arg)
         case 0x1F:
             func_801015D0(actor);
             func_800DF6BC((s32) *(f32 *) &actor->actorData[4], 255);
-            _subaddiepalette_entrypoint_3(actor, func_80100094(actor, 1), arg);
+            _subaddiepalette_entrypoint_3(actor, actor_getAdditionalMem(actor, 1), arg);
             break;
         case 0x29:
-            _subaddiepalette_entrypoint_4(actor, func_80100094(actor, 1));
+            _subaddiepalette_entrypoint_4(actor, actor_getAdditionalMem(actor, 1));
             break;
         case 0x95:
             if (_glcutDll_entrypoint_19(0x33)) {
-                _subaddiepalette_entrypoint_0(actor, func_80100094(actor, 1), 0x7BD);
+                _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 1), 0x7BD);
                 func_80102424(actor, 3);
                 _subaddieDll_entrypoint_4(actor, 1);
                 actor->unk58 = 3.0f;
                 *(f32 *) &actor->actorData[4] = 255.0f;
-            } else if (func_800DA298(0xE5)) {
+            } else if (flag_getValue(0xE5)) {
                 func_80102424(actor, 5);
-                _subaddiepalette_entrypoint_0(actor, func_80100094(actor, 1), 0x7BE);
+                _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 1), 0x7BE);
                 *(f32 *) &actor->actorData[4] = 0.0f;
             } else {
-                _subaddiepalette_entrypoint_0(actor, func_80100094(actor, 1), 0x7BD);
+                _subaddiepalette_entrypoint_0(actor, actor_getAdditionalMem(actor, 1), 0x7BD);
                 *(f32 *) &actor->actorData[4] = 255.0f;
             }
             _subaddiefind_entrypoint_7(actor, 0x3D6, 100);
@@ -270,7 +270,7 @@ void func_808005C4_chterryegg(Actor *actor)
         case 1:
         draw_shadow = 0;
         actor->unk64_16 = 0; EGGBIT(actor) = 0;
-        if (func_800DA298(0xE5)) {
+        if (flag_getValue(0xE5)) {
             func_80800FE0_chterryegg(actor);
         }
         break;
@@ -279,15 +279,15 @@ void func_808005C4_chterryegg(Actor *actor)
         ((EggW74 *)actor)->f1 = actor->unk64_16;
         draw_shadow = 0;
         if (func_80101DDC(actor)) {
-            func_800F82D4(func_800F54E4(), 0);
+            func_800F82D4(character_getActiveIndex(), 0);
             if (func_808010DC_chterryegg() == k0) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x17FE, 0xF, actor->position, 0);
-                func_800DA7A8(0x361, actor->unk74_7 - 0x31, 3);
+                flag_setMultipleValue(0x361, actor->unk74_7 - 0x31, 3);
                 func_80102424(actor, 4);
-                func_8010A590(actor);
+                actor_enableCollision(actor);
             } else {
-                spline = func_80100094(actor, 0);
-                func_800DA544(actor->unk74_7 + 0x143);
+                spline = actor_getAdditionalMem(actor, 0);
+                flag_setValueTrue(actor->unk74_7 + 0x143);
                 func_800CB698(actor->unk74_7 - 0x2B, 6);
                 func_80102424(actor, 5);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x17E1, 0x44, actor->position, 0);
@@ -306,7 +306,7 @@ void func_808005C4_chterryegg(Actor *actor)
         func_80801050_chterryegg(actor);
         break;
         case 5:
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         break;
         case 6:
         func_80801050_chterryegg(actor);
@@ -322,8 +322,8 @@ void func_808005C4_chterryegg(Actor *actor)
         func_80801080_chterryegg(actor);
         if (_subaddietaxi_entrypoint_1(actor, actor->unk74_7 - 0x2B)) {
             func_80102424(actor, 0xB);
-            func_800DA544(actor->unk74_7 + 0x143);
-            func_80101180(0x36F, 0x31, actor->unk74_7 - 0x32);
+            flag_setValueTrue(actor->unk74_7 + 0x143);
+            event_sendToActorsOfType(0x36F, 0x31, actor->unk74_7 - 0x32);
         }
         break;
         case 10:
@@ -337,7 +337,7 @@ void func_808005C4_chterryegg(Actor *actor)
         draw_shadow = _subaddietaxi_entrypoint_12(actor, actor->unk74_7 - 0x2B);
         break;
         case 11:
-        func_800EFD24(target_pos);
+        ml_vec3f_clear(target_pos);
         actor->unk54 = func_80102D78(actor, target_pos);
         func_80102BF8(actor, 0.1f, 4.0f, 80.0f);
         func_80801080_chterryegg(actor);
@@ -345,14 +345,14 @@ void func_808005C4_chterryegg(Actor *actor)
         case 12:
         if (_subaddietaxi_entrypoint_15(actor, actor->unk74_7 - 0x2B)) {
             func_80102424(actor, 6);
-            func_8010A590(actor);
+            actor_enableCollision(actor);
         }
     }
 
     _subaddietaxi_entrypoint_9(actor, actor->unk74_7 - 0x2B);
 
     if (draw_shadow) {
-        func_800F4F34(func_800F54E4(), actor->position, actor->scale * 20.0f,
+        func_800F4F34(character_getActiveIndex(), actor->position, actor->scale * 20.0f,
         actor->scale * 20.0f);
     }
 
@@ -367,7 +367,7 @@ void func_808009B4_chterryegg(param_0) u8 *param_0;
         _subaddieaudioquick_entrypoint_3(param_0, param_0 + 4, &D_80801400_chterryegg, 0.25f);
         if (func_80105A5C(param_0) != 0) {
             _capod_entrypoint_14();
-            func_800FFAB0(param_0);
+            actor_mark_delete(param_0);
         }
     }
 }
@@ -401,12 +401,12 @@ s32 param_2;
                     ((TerryEggFlags *) param_0)->unk74_20 = ((TerryEggFlags *) param_0)->unk64_16;
                     func_80102424(param_0, 6);
                 } else {
-                    func_8010A570(param_0);
+                    actor_disableCollision(param_0);
                     ((TerryEggFlags *) param_0)->unk64_16 = 0;
                     ((TerryEggFlags *) param_0)->unk74_20 = ((TerryEggFlags *) param_0)->unk64_16;
                 }
             } else if (((TerryEggFlags *) param_0)->unk78_5) {
-                func_800FFAB0(param_0);
+                actor_mark_delete(param_0);
             }
             break;
         default:
@@ -433,7 +433,7 @@ s32 func_80800C08_chterryegg(param_0)
 s32 param_0;
 {
     s32 *local_0;
-    local_0 = func_80100094(param_0, 0);
+    local_0 = actor_getAdditionalMem(param_0, 0);
     *local_0 = _glsplinefind_entrypoint_0(0x357, param_0 + 4);
 }
 
@@ -447,9 +447,9 @@ s32 func_80800C70_chterryegg(Actor *param_0, s32 param_1, TerryEggEvent60 param_
 {
     if (param_1 == 0x95) {
         func_80800CF4_chterryegg(param_0, func_80801188_chterryegg(param_0, 0));
-        func_80101EE4(param_0, func_800DC0C0());
-        if (!func_800DA298(param_0->unk74_7 + 0x143)) {
-            func_800FFAB0(param_0);
+        func_80101EE4(param_0, rand_f());
+        if (!flag_getValue(param_0->unk74_7 + 0x143)) {
+            actor_mark_delete(param_0);
         }
         return 1;
     }
@@ -465,7 +465,7 @@ s32 func_80800CF4_chterryegg(s32 param_0, f32 param_1)
 
 int func_80800D20_chterryegg(s32 param_0, s32 *param_1, s32 param_2, s32 param_3)
 {
-    if (!func_800DA298(param_0 + 0x16E)) {
+    if (!flag_getValue(param_0 + 0x16E)) {
         _chbaddiesetup_entrypoint_6(&_subaddietaxi_entrypoint_16, param_0, param_1[0], param_1[1],
                                     param_1[2], param_2, param_3);
     }
@@ -481,7 +481,7 @@ void func_80800D88_chterryegg(s32 egg_id, f32 *out_pos)
     count = _gccubesearch_entrypoint_9(0x3D7, B_80801460_chterryegg, 4);
     for (i = 0; i < count; i++) {
         if (egg_id + 0x2B == B_80801460_chterryegg[i]->unk6_7) {
-            func_800EE88C(out_pos, B_80801460_chterryegg[i]);
+            ml_vec3s_to_vec3f(out_pos, B_80801460_chterryegg[i]);
             return;
         }
     }
@@ -490,7 +490,7 @@ void func_80800D88_chterryegg(s32 egg_id, f32 *out_pos)
 int func_80800E0C_chterryegg(s32 param_0, s32 param_1, s32 param_2)
 {
     int new_var;
-    if (func_800EA05C() == 0x113) {
+    if (map_getCurrent() == 0x113) {
         if (func_800CBD84(param_1) != -1) {
             func_80800D88_chterryegg(param_0, param_2);
             return 2;
@@ -510,13 +510,13 @@ s32 param_1;
     func_80800CF4_chterryegg(param_0, func_80801188_chterryegg(param_0, 0));
     switch (func_800CB3E0(param_1)) {
         case 1:
-            if (func_800DA298(param_0->unk74_7 + 0x143) || func_80801138_chterryegg(param_0)) {
+            if (flag_getValue(param_0->unk74_7 + 0x143) || func_80801138_chterryegg(param_0)) {
                 func_80102424(param_0, 6);
-                func_8010A590(param_0);
+                actor_enableCollision(param_0);
             } else {
                 func_80800C08_chterryegg(param_0);
                 func_80102424(param_0, 1);
-                func_8010A570(param_0);
+                actor_disableCollision(param_0);
                 param_0->unk64_16 = 0;
                 ((TerryEggFlags36 *) param_0)->local_1 = *(u16 *) ((u8 *) param_0 + 0x64);
             }
@@ -526,22 +526,22 @@ s32 param_1;
             break;
         case 4:
             func_80800D88_chterryegg(param_1, local_0);
-            func_8010A570(param_0);
+            actor_disableCollision(param_0);
             _subaddietaxi_entrypoint_0(param_0, param_1, local_0, 9);
             break;
         case 6:
             func_80102424(param_0, 11);
-            func_8010A570(param_0);
+            actor_disableCollision(param_0);
     }
 }
 
 void func_80800FE0_chterryegg(ChTerryEgg *param_0)
 {
-    func_800D9078(((int) param_0) + 0x58);
+    timer_reachedZero(((int) param_0) + 0x58);
     if ((*(f32 *) ((char *) (param_0) + 88)) <= 0.0f) {
         _subaddieaudioquick_entrypoint_2(param_0, (float *) ((char *) param_0 + 4),
                                          &D_80801410_chterryegg);
-        (*(f32 *) ((char *) (param_0) + 88)) = func_800DC178(1.5f, 2.5f);
+        (*(f32 *) ((char *) (param_0) + 88)) = rand_fBounded(1.5f, 2.5f);
     }
 }
 
@@ -568,7 +568,7 @@ s32 func_808010DC_chterryegg()
     s32 returned_bits;
     s32 returned_count;
 
-    returned_bits = func_800DA564(0x175, 4);
+    returned_bits = flag_getMultipleValue(0x175, 4);
     returned_count = 0;
     if (returned_bits & 1) {
         returned_count++;
@@ -590,7 +590,7 @@ u8 *param_0;
 {
     s32 local_0;
 
-    local_0 = func_800DA564(0x361, 3);
+    local_0 = flag_getMultipleValue(0x361, 3);
     if (local_0 == 0) {
         return 0;
     }

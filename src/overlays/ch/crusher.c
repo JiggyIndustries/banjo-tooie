@@ -10,7 +10,7 @@ extern int D_80800B98_chcrusher[];
 extern s32 D_80800B30_chcrusher[];
 extern f32 D_80800B48_chcrusher[][4];
 extern s32 D_80800BE0_chcrusher[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 func_80101E14(Actor *, f32);
 extern s32 func_800E1610(s32, f32, f32, f32 *);
 extern s32 func_80018820(s32, f32, f32);
@@ -27,7 +27,7 @@ typedef struct {
     s32 xyz[3];
 } local_struct;
 extern int D_80800CC8_chcrusher[];
-extern void func_800EFA4C(u8 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(u8 *, f32, f32, f32);
 extern s32 D_80800D20_chcrusher[];
 extern int D_80800D68_chcrusher[];
 extern void func_800BABB8(int, void *, int, float, void *);
@@ -83,7 +83,7 @@ void func_808000D4_chcrusher(Actor *actor)
             pos = actor->position;
             break;
         case 1:
-            if (!func_800DA298(0x4FB)) {
+            if (!flag_getValue(0x4FB)) {
                 func_80101FDC(actor, 3);
             }
             pos = actor->position;
@@ -101,7 +101,7 @@ void func_808000D4_chcrusher(Actor *actor)
             }
             pos = actor->position;
             if (func_80101E14(actor, 0.48f)) {
-                if (func_800DA298(0x4FB)) {
+                if (flag_getValue(0x4FB)) {
                     func_80101FDC(actor, 1);
                 } else {
                     func_80101FDC(actor, 3);
@@ -111,7 +111,7 @@ void func_808000D4_chcrusher(Actor *actor)
             break;
         case 3:
             actor->unk64_20 = 0;
-            actor->unk58 += func_800D8FF8();
+            actor->unk58 += time_getDelta();
             if (D_80800B48_chcrusher[actor->unk6C_0][(s32) ((f32 *) actor->actorData)[7]] <=
                 actor->unk58) {
                 if ((s32) ((f32 *) actor->actorData)[7] < 3) {
@@ -119,7 +119,7 @@ void func_808000D4_chcrusher(Actor *actor)
                 } else {
                     ((f32 *) actor->actorData)[7] = 0.0f;
                 }
-                if (func_800DA298(0x4FB)) {
+                if (flag_getValue(0x4FB)) {
                     func_80101FDC(actor, 1);
                 } else {
                     func_80101FDC(actor, 2);
@@ -136,7 +136,7 @@ void func_808000D4_chcrusher(Actor *actor)
     _subaddieaudioloop_entrypoint_4(actor, pos, ((f32 *) actor->actorData)[3] > 0.0f,
                                     D_80800BE0_chcrusher);
     if (((f32 *) actor->actorData)[3] > 0.0f) {
-        ((f32 *) actor->actorData)[3] -= func_800D8FF8();
+        ((f32 *) actor->actorData)[3] -= time_getDelta();
     }
 }
 
@@ -255,7 +255,7 @@ void func_80800734_chcrusher(u8 *actor)
     local_struct bounds_min;
     local_struct bounds_max;
 
-    switch_on = func_800DA298(0x4FB);
+    switch_on = flag_getValue(0x4FB);
     if (((u32) (u16) *(u16 *) ((s8 *) actor + 0x76) >> 7) == 0x32) {
         _subaddieaudioloop_entrypoint_4(actor, actor + 4, switch_on, D_80800CA0_chcrusher);
         bounds_min = *(local_struct *) D_80800C88_chcrusher;
@@ -279,12 +279,12 @@ void func_80800734_chcrusher(u8 *actor)
 void func_80800838_chcrusher(Actor *actor)
 {
     if (actor->unk74_7 != 0x32) {
-        actor->unk54 = func_800D8FF8() * -240.0f;
+        actor->unk54 = time_getDelta() * -240.0f;
         actor->position[1] = 350.0f;
         actor->rotation[2] += 22.5f;
         actor->position[2] = -635.0f;
     } else {
-        actor->unk54 = func_800D8FF8() * 240.0f;
+        actor->unk54 = time_getDelta() * 240.0f;
         actor->position[1] = 100.0f;
         actor->position[2] = -660.0f;
     }
@@ -301,7 +301,7 @@ void func_808008FC_chcrusher(Actor *actor)
 {
     s32 switch_on;
     f32 player_pos[3];
-    switch_on = func_800DA298(0x4FB);
+    switch_on = flag_getValue(0x4FB);
     _subaddieaudioloop_entrypoint_4(actor, actor->position, switch_on, D_80800D10_chcrusher);
     switch (actor->unk70_10) {
         case 1:
@@ -318,14 +318,14 @@ void func_808008FC_chcrusher(Actor *actor)
             func_8010D254(player_pos);
             if (func_80090248() && player_pos[0] < 2000.0f && player_pos[0] > -2300.0f &&
                 player_pos[2] < 0.0f) {
-                if (func_800DA298(0)) {
-                    player_pos[0] -= 144.0f * func_800D8FF8();
+                if (flag_getValue(0)) {
+                    player_pos[0] -= 144.0f * time_getDelta();
                 } else {
-                    player_pos[0] -= 504.0f * func_800D8FF8();
+                    player_pos[0] -= 504.0f * time_getDelta();
                 }
                 func_800907C0(player_pos);
             }
-            if (func_800DA298(0)) {
+            if (flag_getValue(0)) {
                 func_80101CDC(actor, 33.0f);
             } else {
                 func_80101CDC(actor, 9.4285717f);
@@ -335,7 +335,7 @@ void func_808008FC_chcrusher(Actor *actor)
 
 void func_80800A98_chcrusher(u8 *actor)
 {
-    func_800EFA4C(actor + 4, 0.0f, -10.0f, 0.0f);
+    ml_vec3f_assign_value(actor + 4, 0.0f, -10.0f, 0.0f);
 }
 
 void func_80800ACC_chcrusher(s32 arg0)

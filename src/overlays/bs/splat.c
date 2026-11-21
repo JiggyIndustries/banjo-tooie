@@ -9,7 +9,7 @@ extern void baanim_playForDuration_once(PlayerState *, s32, f32);
 extern void func_8009DF18(PlayerState *, s32, f32, s32);
 extern void *baanim_getAnimCtrlPtr(PlayerState *);
 extern f32 baphysics_get_target_horizontal_velocity(PlayerState *);
-extern f32 func_800F0E00(f32, f32);
+extern f32 ml_max_f(f32, f32);
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
 extern s32 anctrl_isAt(void *, f32);
 extern void baanim_playForDuration_onceSmooth(PlayerState *, s32, f32);
@@ -20,7 +20,7 @@ void bssplat_entrypoint_0(PlayerState *player)
 {
     s32 damage;
     func_800954E8(player, &damage);
-    func_800A17A8(player, -damage);
+    player_affectCurrentHealth(player, -damage);
     // Matching: both branches are identical but the branch is needed for the match.
     if (func_80096694(player) == 3) {
         func_8009DB04(player, 0x417, 0.8f, 0x7FFF);
@@ -49,7 +49,7 @@ void func_80800114_bssplat(PlayerState *player)
     void *anim_ctrl = baanim_getAnimCtrlPtr(player);
 
     baphysics_set_target_horizontal_velocity(
-        player, func_800F0E00(0.0f, baphysics_get_target_horizontal_velocity(player) - 15.0f));
+        player, ml_max_f(0.0f, baphysics_get_target_horizontal_velocity(player) - 15.0f));
     switch (*(s32 *) ((u8 *) player + 0x15C)) {
         case 0:
             if (baphysics_get_target_horizontal_velocity(player) > 140.0f)
@@ -71,7 +71,7 @@ void func_80800114_bssplat(PlayerState *player)
     }
     if (!player_isStable(player) && player_inWater(player))
         next_state = 0x2D;
-    if (!func_800A1718(player))
+    if (!player_getCurrentHealth(player))
         next_state = 0x41;
     bs_setState(player, next_state);
 }

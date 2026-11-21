@@ -10,7 +10,7 @@ extern s32 _badialog_entrypoint_2;
 int badialog_entrypoint_0(void *dialog, s32 unk_1, s32 unk_2)
 {
     s32 player;
-    player = func_800F53D0((*(u16 *) ((char *) dialog + 0x1A) & 0xFFFFFFFFu) >> 5);
+    player = character_getPlayerState((*(u16 *) ((char *) dialog + 0x1A) & 0xFFFFFFFFu) >> 5);
     func_8009AD20(player, unk_1);
     func_8009AD2C(player, unk_2);
     func_8009E7C8(player, 0x81);
@@ -30,7 +30,7 @@ int badialog_entrypoint_3(s32 player, s32 unk_1, s32 unk_2)
 {
     s32 pos[3];
     s32 unk_0;
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     // Matching: the "| 0" is needed for the match.
     unk_0 = func_8008E938(player) | 0;
     func_800C0534(unk_1, unk_2, pos, unk_0, &_badialog_entrypoint_0,
@@ -41,11 +41,11 @@ int badialog_entrypoint_3(s32 player, s32 unk_1, s32 unk_2)
 int badialog_entrypoint_4(s32 player, s32 unk_1, s32 unk_2, s32 flag)
 {
     // Matching: needed for the match.
-    if (func_800DA298(flag | 0) != 0) {
+    if (flag_getValue(flag | 0) != 0) {
         return 0;
     }
     if (badialog_entrypoint_3(player, unk_1, unk_2)) {
-        func_800DA3B8(flag, 1);
+        flag_setValue(flag, 1);
     }
-    return func_800DA298(flag);
+    return flag_getValue(flag);
 }

@@ -60,7 +60,7 @@ typedef struct {
     u8 count;
     s32 pad_8;
 } MorphPreset_808000EC_suexpressmorph;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 
 // Returns the preset index for a preset id, or -1 if unknown.
 s32 func_80800000_suexpressmorph(s32 id)
@@ -141,7 +141,7 @@ u8 *block;
                                     .values +
                                 off + 4);
         } else {
-            *hold -= func_800D8FF8();
+            *hold -= time_getDelta();
             // Matching: empty block steers register allocation.
             if (target) {
             }

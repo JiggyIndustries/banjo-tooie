@@ -38,7 +38,7 @@ void bsjig_entrypoint_1(u8 *player)
     func_8009FFD8(player, 1, 1, 3, 2);
     // Matching: the constant product and mask are needed for the match.
     baphysics_set_target_horizontal_velocity(player, (0 * 23) * (2 & 0xFFFFFFFFFFFFFFFFu));
-    unk_0 = func_800D0018(1, D_8012762C) != 0;
+    unk_0 = collectable_getCollectedInLevel(1, D_8012762C) != 0;
     // Matching: redundant reassignment needed for the match.
     if (unk_0 == 0) {
         unk_0 = 0;
@@ -62,7 +62,7 @@ void bsjig_entrypoint_2(void)
     s32 unk_0;
     s32 unk_1;
 
-    unk_1 = func_800F53D0();
+    unk_1 = character_getPlayerState();
     // Matching: the copy is needed for the match.
     unk_0 = unk_1;
     if (func_800A32F8(unk_1) != 0) {

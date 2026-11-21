@@ -6,23 +6,23 @@ extern f32 bastick_distance(s32);
 extern f32 func_8009BFCC(s32);
 extern f32 yaw_get(s32);
 extern f32 baroll_get(s32);
-extern f32 func_800964DC(s32);
-extern f32 func_80096364(s32);
+extern f32 player_getWaterHeight(s32);
+extern f32 player_getGroundHeight(s32);
 extern s32 func_8009E674();
 extern s32 func_8008E124();
 extern s32 func_8008E974();
 extern s32 func_800F8004();
 extern s32 func_8008DAA8();
-extern s32 func_800F54E4(void);
-extern s32 func_800F5410(s32);
+extern s32 character_getActiveIndex(void);
+extern s32 character_getTransform(s32);
 extern s32 func_800F6D24(s32);
 typedef struct {
     s32 cached_size;
     s32 (*size_fn)(void);
 } SizeF;
 extern SizeF D_801235D0[];
-extern void func_8009C128();
-extern void func_800EFB24();
+extern void player_getCoords();
+extern void ml_getdiff_vec3f();
 extern void func_8009C1F8();
 extern void func_80099544(void *);
 extern void *defrag(void *);
@@ -33,7 +33,7 @@ void func_800F44DC();
 // PlayerState lifecycle and queries. PlayerState is one heap block: a 0x19C-byte header
 // followed by 0x56 subsystem sub-blocks. Header: +0x17C active flag, +0x180 second flag,
 // +0x184 character index.
-void func_800F3880(s32 block)
+void player_destroy(s32 block)
 {
     func_80098E64();
     heap_free(block);
@@ -76,11 +76,11 @@ if ((player_isStable(player) == 0) && (class_match == 0)) {
     return 0;
 }
 
-if (func_800F64A4(*(s32 *) ((s8 *) player + 0x184), 0x12000) != 0) {
+if (character_includedInTransformMask(*(s32 *) ((s8 *) player + 0x184), 0x12000) != 0) {
     return 0;
 }
 
-if (func_800F64A4(*(s32 *) ((s8 *) player + 0x184), allowed_transform) == 0) {
+if (character_includedInTransformMask(*(s32 *) ((s8 *) player + 0x184), allowed_transform) == 0) {
     return 0;
 }
 
@@ -144,9 +144,9 @@ void func_800F3B90(s32 player, s32 param_1)
     func_800F3B3C(player, param_1, 0);
 }
 
-void func_800F3BB0()
+void player_getCoords_Dupe()
 {
-    func_8009C128();
+    player_getCoords();
 
 }
 
@@ -170,8 +170,8 @@ void func_800F3BD0(s32 player, s32 anchor_id, f32 *out_pos)
             func_80092C48(player, out_pos);
             break;
         case 5:
-            func_8009C128(player, out_pos);
-            switch (func_800A3274(player)) {
+            player_getCoords(player, out_pos);
+            switch (player_getTransformation(player)) {
                 case 2:
                     out_pos[1] += 85.0f;
                     break;
@@ -228,7 +228,7 @@ void func_800F3BD0(s32 player, s32 anchor_id, f32 *out_pos)
             break;
         case 0:
         default:
-            func_800F3BB0(player, out_pos);
+            player_getCoords_Dupe(player, out_pos);
             break;
     }
 
@@ -342,7 +342,7 @@ s32 player;
     f32 val2;
     state = bs_getCurrentState();
 
-if (func_800A3274(player) != 0xC) {
+if (player_getTransformation(player) != 0xC) {
     goto block_5;
 }
 
@@ -350,8 +350,8 @@ if (func_80096544(player) == 0) {
     return 0;
 }
 
-val1 = func_800964DC(player);
-val2 = func_80096364(player);
+val1 = player_getWaterHeight(player);
+val2 = player_getGroundHeight(player);
 
 if ((val1 - val2) < 50.0f) {
     return 0;
@@ -383,9 +383,9 @@ int func_800F4200(s32 player, s32 param_1)
 {
     f32 pos[3];
     f32 unk_1[3];
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_8009C1CC(player, unk_1);
-    func_800EE780(param_1, pos, unk_1);
+    ml_vec3f_sum(param_1, pos, unk_1);
 }
 
 s32 func_800F4244(Actor *player)
@@ -425,10 +425,10 @@ if (func_800F8004(*(s32 *) ((s8 *) player + 0x184)) != 0) {
 }
 
 if (func_8008DAA8(player) == 0) {
-    unk_0 = func_800F54E4();
+    unk_0 = character_getActiveIndex();
     if (unk_0 != -1) {
         unk_1 = unk_0;
-        unk_2 = func_800F5410(unk_0) == 0x11;
+        unk_2 = character_getTransform(unk_0) == 0x11;
         unk_3 = func_800F6D24(unk_1);
         if ((unk_2 != 0) && (unk_3 != 0)) {
             return 0;
@@ -557,8 +557,8 @@ s32 func_800F4648(s32 player, s32 param_1)
     f32 pos[3];
     f32 unk_1[3];
 
-    func_8009C128(player, pos);
-    func_800EFB24(unk_1, param_1, pos);
+    player_getCoords(player, pos);
+    ml_getdiff_vec3f(unk_1, param_1, pos);
     func_8009C1F8(player, unk_1);
 }
 

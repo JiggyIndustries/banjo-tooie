@@ -5,17 +5,17 @@
 #include "core2/anctrl.h"
 
 extern f32 _basnowball_entrypoint_3(PlayerState *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800F13C4(f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 ml_remainder_f(f32, f32);
 extern void func_8008C990(PlayerState *, f32);
 extern f32 bastick_getZonePosition(PlayerState *);
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void func_80092864(PlayerState *, f32);
 extern void _basnowball_entrypoint_12(void *);
 extern void _basnowball_entrypoint_8(void *, s32);
 extern void _basnowball_entrypoint_9(void *, f32);
-extern s32 func_800A3274(void);
+extern s32 player_getTransformation(void);
 extern s32 D_80800F30_bssnowball[];
 extern s32 D_80800F84_bssnowball[];
 extern s32 D_80801028_bssnowball[];
@@ -47,7 +47,7 @@ extern s32 _bsrest_entrypoint_13(s32);
 extern void bs_setState(s32, s32);
 extern s32 D_808010C4_bssnowball[];
 extern s32 D_808010D4_bssnowball[];
-extern f32 func_8009BB5C(PlayerState *);
+extern f32 baphysics_get_horizontal_velocity(PlayerState *);
 extern void func_8009DBB0(PlayerState *, s32, f32, f32, s32);
 
 extern void func_8009FFD8(Actor *a0, s32 a1, s32 a2, s32 a3, s32 a4);
@@ -57,8 +57,8 @@ f32 func_80800000_bssnowball(PlayerState *player)
     f32 unk_0;
     f32 unk_1;
 
-    unk_0 = func_800F10B4(_basnowball_entrypoint_3(player), 0.0f, 360.0f, 0.0f, 1.0f);
-    unk_1 = func_800F13C4(unk_0, 1.0f);
+    unk_0 = ml_map_f(_basnowball_entrypoint_3(player), 0.0f, 360.0f, 0.0f, 1.0f);
+    unk_1 = ml_remainder_f(unk_0, 1.0f);
     func_8008C990(player, unk_1);
     return unk_1;
 }
@@ -73,7 +73,7 @@ void func_80800064_bssnowball(PlayerState *player, s32 allow_boost)
     } else if (bastick_getZone(player) == 0) {
         baphysics_set_target_horizontal_velocity(player, 0.0f);
     } else {
-        baphysics_set_target_horizontal_velocity(player, func_800F1214(stick_pos, 30.0f, 700.0f));
+        baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(stick_pos, 30.0f, 700.0f));
     }
 }
 
@@ -129,11 +129,11 @@ void bssnowball_entrypoint_1(player) u8 *player;
 
 void bssnowball_entrypoint_2(u8 *player)
 {
-    if (func_800A3274() == 2) {
+    if (player_getTransformation() == 2) {
         if (*(u8 *) ((s8 *) player + 0x165) != 0) {
             _basnowball_entrypoint_9(player, 0.0f);
         } else {
-            _basnowball_entrypoint_9(player, func_8009BB5C(player));
+            _basnowball_entrypoint_9(player, baphysics_get_horizontal_velocity(player));
         }
         if ((*(u8 *) ((s8 *) player + 0x165) != 0) ||
             (baphysics_get_target_horizontal_velocity(player) == 0.0f)) {
@@ -159,7 +159,7 @@ void func_808003D8_bssnowball(Actor *player)
     unk_0 = func_800B53A4(0x32);
     bssnowball_entrypoint_1(player);
     _basudie_entrypoint_9(player, 0x42B40000);
-    func_8009C128(player, &pos);
+    player_getCoords(player, &pos);
     func_8009DB04(player, 0x694, 0x3F800000, 0x7FFF);
     func_8009D9D4(player);
     func_800BBCB8(&pos, 0, 0x3F800000, 1, &D_80801028_bssnowball);
@@ -327,7 +327,7 @@ void func_808009B0_bssnowball(PlayerState *player)
     func_80800064_bssnowball(player, 1);
     unk_0 = func_80800000_bssnowball(player);
     if (unk_0 > 0.67f && *(f32 *) ((u8 *) player + 0x174) < 0.67f) {
-        pitch_base = func_800F10B4(func_8009BB5C(player), 0.0f, 700.0f, 0.9f, 1.1f);
+        pitch_base = ml_map_f(baphysics_get_horizontal_velocity(player), 0.0f, 700.0f, 0.9f, 1.1f);
         if (*(u8 *) ((u8 *) player + 0x164)) {
             pitch = pitch_base - 0.1f;
         } else {

@@ -5,7 +5,7 @@
 // D_80127090 is a byte block of health HUD state; it decides when to show/hide HUD items
 // 0xCF/0xCD/0xC9.
 extern u8 D_80127090[];
-extern s32 func_800D5210(void);
+extern s32 transformation_getIcon(void);
 extern void func_800D2748();
 extern u8 D_80127094;
 extern u8 D_80127097;
@@ -13,16 +13,16 @@ extern void func_800D284C(u32);
 extern u8 D_80127092;
 extern u8 D_80127099;
 extern void func_800F9EC0(s32, s32);
-extern s32 func_800A3274(PlayerState *);
-extern u8 func_800D4EB8(s32);
-extern void func_800D4E18(s32, s32);
+extern s32 player_getTransformation(PlayerState *);
+extern u8 transformation_getMaxHealth(s32);
+extern void transformation_affectCurrentHealth(s32, s32);
 extern void _batimer_set(PlayerState *, s32, f32);
 int func_800A1624();
 
 // Health HUD visibility: show on damage, low health or level entry, with suppression counters.
 void func_800A1240(s32 param_0)
 {
-    D_80127090[9] = func_800D5210();
+    D_80127090[9] = transformation_getIcon();
     D_80127090[6] = (u8) param_0;
     func_800D2748(0xcf, D_80127090[9]);
     func_800D2748(0xcd, D_80127090[9]);
@@ -33,14 +33,14 @@ void func_800A1294(s32 param_0)
     s32 character;
     s32 max_health;
 
-    if ((D_80127094 == 0) && (func_800D3948() == 0) && (func_800DA298(0x6B6) == 0) &&
-        (func_800D3E40(9) == 0) && (D_80127097 == 0) &&
-        (character = func_8008FD48(), max_health = func_800D4EB8(character), (max_health != 0))) {
+    if ((D_80127094 == 0) && (func_800D3948() == 0) && (flag_getValue(0x6B6) == 0) &&
+        (cheat_isActive(9) == 0) && (D_80127097 == 0) &&
+        (character = activePlayer_getTransformation(), max_health = transformation_getMaxHealth(character), (max_health != 0))) {
         if (param_0 != 0) {
-            func_800D2498(0xCF, func_800D4E7C(character), max_health);
+            func_800D2498(0xCF, transformation_getCurrentHealth(character), max_health);
             return;
         }
-        func_800D24E8(0xCF, func_800D4E7C(character), max_health);
+        func_800D24E8(0xCF, transformation_getCurrentHealth(character), max_health);
     }
 }
 
@@ -48,7 +48,7 @@ void func_800A1364()
 {
     ((unsigned char *) D_80127090)[1] = 0;
     ((unsigned char *) D_80127090)[0] = 0;
-    func_800D517C();
+    transformation_setAllMaxHealth();
     func_800A1240(func_8009E958());
 }
 
@@ -87,7 +87,7 @@ void func_800A1450(void)
 
     show_hud = 0;
     if (D_80127090[3] != 0) {
-        func_800D5034(0, func_8008FD48());
+        func_800D5034(0, activePlayer_getTransformation());
         D_80127090[3] = 0;
     }
     if (D_80127090[0] != 0) {
@@ -97,7 +97,7 @@ void func_800A1450(void)
         D_80127090[0] = 0;
     }
     if (D_80127090[4] != 0) {
-        func_800A1240(func_8008FD48());
+        func_800A1240(activePlayer_getTransformation());
         D_80127090[4] = 0;
     }
     if (D_80127090[1] != 0) {
@@ -106,7 +106,7 @@ void func_800A1450(void)
             D_80127090[1] = 0;
         }
     } else {
-        health = func_800D4E7C(func_8008FD48());
+        health = transformation_getCurrentHealth(activePlayer_getTransformation());
         if (health != 0 && health < 3) {
             show_hud = 1;
         }
@@ -191,56 +191,56 @@ int func_800A16F4(int player)
     _batimer_set(player, 0xE, 3.0f);
 }
 
-s32 func_800A1718(PlayerState *player)
+s32 player_getCurrentHealth(PlayerState *player)
 {
     if (*(s32 *) ((char *) player + 0x158) != 0) {
         func_800F9F04(*(s32 *) ((char *) player + 0x184));
     } else {
-        func_800D4E7C(func_800A3274((s32) player));
+        transformation_getCurrentHealth(player_getTransformation((s32) player));
     }
 }
 
-int func_800A1760(Actor *player)
+int player_getMaxHealth(Actor *player)
 {
     if (*(s32 *) ((char *) player + 0x158)) {
         func_800F9F18(*(s32 *) ((char *) player + 0x184), player);
     } else {
-        func_800D4EB8(func_800A3274(player));
+        transformation_getMaxHealth(player_getTransformation(player));
     }
 }
 
 // Health change entry: delta is negative for damage (-0x3E7 kills). Cheat 9 forces full health.
-void func_800A17A8(PlayerState *player, s32 delta)
+void player_affectCurrentHealth(PlayerState *player, s32 delta)
 {
     s32 character;
     if (*(s32 *) ((char *) player + 0x158) != 0) {
         func_800F9EC0(*(s32 *) ((char *) player + 0x184), delta);
     } else {
-        character = func_800A3274(player);
+        character = player_getTransformation(player);
         if (delta < 0 && D_80127092 != 0) {
             return;
         }
-        if (func_800D4EB8(character)) {
-            if (func_800D3E40(9)) {
-                delta = func_800D4EB8(character);
+        if (transformation_getMaxHealth(character)) {
+            if (cheat_isActive(9)) {
+                delta = transformation_getMaxHealth(character);
             }
-            func_800D4E18(character, delta);
+            transformation_affectCurrentHealth(character, delta);
             func_800A1294(0);
-            if (func_800D3E40(4)) {
+            if (cheat_isActive(4)) {
                 _batimer_set(player, 0xE, 3.0f);
             }
         }
     }
 }
 
-int func_800A1870(Actor *player, s32 param_1)
+int player_setCurrentHealth(Actor *player, s32 param_1)
 {
     s32 slot;
     if (*(s32 *) ((char *) player + 0x158)) {
         slot = *(s32 *) ((char *) player + 0x184);
         func_800F9F2C(slot);
     } else {
-        func_800D4FB8(func_800A3274(player), param_1);
+        transformation_setCurrentHealth(player_getTransformation(player), param_1);
         // Matching: empty test steers IDO's register allocation.
         if ((!param_1 && !param_1) && !param_1) {
         }
@@ -260,12 +260,12 @@ void func_800A18E8(s32 player)
     s32 health;
 
     if (_batimer_decrement(player, 0xE) != 0) {
-        character = func_800A3274(player);
-        health = func_800D4E7C(character);
+        character = player_getTransformation(player);
+        health = transformation_getCurrentHealth(character);
         if (health != 0) {
-            if (health < func_800D4EB8(character)) {
+            if (health < transformation_getMaxHealth(character)) {
                 func_800FC660(8);
-                func_800A17A8(player, 1);
+                player_affectCurrentHealth(player, 1);
             }
         }
     }

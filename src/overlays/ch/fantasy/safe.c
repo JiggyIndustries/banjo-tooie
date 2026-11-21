@@ -3,10 +3,10 @@
 #include "common.h"
 
 extern f32 D_80800998_chfantasysafe[];
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 func_800DB9B0(void);
 extern void func_80101FDC(Actor *, s32);
-extern s32 func_800DA298(s32);
+extern s32 flag_getValue(s32);
 extern void _capod_entrypoint_13(Unk80132ED0 *, s32, s32, s32);
 extern void func_801015D0(Actor *);
 extern s32 _glcutDll_entrypoint_20(void);
@@ -26,18 +26,18 @@ extern u8 D_808009FC_chfantasysafe[];
 extern SafeKey D_80800A08_chfantasysafe[];
 extern u8 D_80800A98_chfantasysafe[];
 extern void _subaddiedialog_entrypoint_8();
-extern s32 func_800D90A4(f32 *);
+extern s32 timer_reachedZero_dupe(f32 *);
 extern void _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, f32 *, s32);
 extern void _subaddieaudioloop_entrypoint_2(Actor *);
 extern void func_800FC6B0(s32);
 extern void _subaddieaudioloop_entrypoint_4();
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void _subaddieaudioquick_entrypoint_2();
 extern void func_80103110(Actor *, s32);
-extern void func_800D91B8(f32 *);
+extern void timer_countUp(f32 *);
 extern void func_800C3F48(s32);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern s32 func_8010262C(Unk80132ED0 *, s32);
 extern void func_800E0AFC(s32, s32, f32, f32, f32, f32);
 extern void func_801018A4(), func_80105834(), func_80107C2C(), func_80108ED0(),
@@ -52,7 +52,7 @@ void func_80800000_chfantasysafe(actor) Actor *actor;
     s32 hit_9;
     s32 hit_8;
 
-    func_800EFA4C(actor->position, 4539.4f, -748.6f, 2277.6f);
+    ml_vec3f_assign_value(actor->position, 4539.4f, -748.6f, 2277.6f);
     if (_glcutDll_entrypoint_20()) {
         actor->actorData[4] = 0;
         actor->unk79_4 = 0;
@@ -62,17 +62,17 @@ void func_80800000_chfantasysafe(actor) Actor *actor;
         func_80101FDC(actor, 6);
         return;
     }
-    if (func_800DA298(0x38D)) {
+    if (flag_getValue(0x38D)) {
         actor->rotation[1] = 360.0f;
         actor->unk50 = 0.0f;
         actor->unk54 = 110.0f;
         func_80101FDC(actor, 5);
         return;
     }
-    hit_8 = func_800DA298(0x38B) ? 1 : 0;
-    hit_9 = func_800DA298(0x38A) ? 1 : 0;
-    hit_1 = func_800DA298(0x389) ? 1 : 0;
-    hit_4 = func_800DA298(0x38C) ? 1 : 0;
+    hit_8 = flag_getValue(0x38B) ? 1 : 0;
+    hit_9 = flag_getValue(0x38A) ? 1 : 0;
+    hit_1 = flag_getValue(0x389) ? 1 : 0;
+    hit_4 = flag_getValue(0x38C) ? 1 : 0;
     actor->unk50 = ((f32 *) actor->actorData)[3] = ((f32 *) actor->actorData)[7] =
         D_80800998_chfantasysafe[hit_4 + hit_1 + hit_9 + hit_8];
     actor->unk54 = 0.0f;
@@ -98,11 +98,11 @@ void func_808001A0_chfantasysafe(actor) Actor *actor;
                                          D_808009AC_chfantasysafe, 5);
             break;
         case 2:
-            if (func_800D90A4(&actor->unk58)) {
-                hit_8 = func_800DA298(0x38B) ? 1 : 0;
-                hit_9 = func_800DA298(0x38A) ? 1 : 0;
-                hit_1 = func_800DA298(0x389) ? 1 : 0;
-                hit_4 = func_800DA298(0x38C) ? 1 : 0;
+            if (timer_reachedZero_dupe(&actor->unk58)) {
+                hit_8 = flag_getValue(0x38B) ? 1 : 0;
+                hit_9 = flag_getValue(0x38A) ? 1 : 0;
+                hit_1 = flag_getValue(0x389) ? 1 : 0;
+                hit_4 = flag_getValue(0x38C) ? 1 : 0;
                 if (hit_4 + hit_1 + hit_9 + hit_8 >= 3) {
                     actor->unk58 = 1.0f;
                     func_80101FDC(actor, 3);
@@ -112,7 +112,7 @@ void func_808001A0_chfantasysafe(actor) Actor *actor;
                     func_80101FDC(actor, 1);
                     unk_1 = 0xE;
                 }
-                func_800DA544(actor->unk6C_0 + 0x389);
+                flag_setValueTrue(actor->unk6C_0 + 0x389);
                 _subaddieaudioloop_entrypoint_2(actor);
                 func_800FC6B0(unk_1);
                 actor->unk50 = ((f32 *) actor->actorData)[7] = ((f32 *) actor->actorData)[3];
@@ -120,13 +120,13 @@ void func_808001A0_chfantasysafe(actor) Actor *actor;
                 _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                                 D_808009F4_chfantasysafe);
                 actor->unk50 =
-                    func_800F10B4(actor->unk58, 2.0f, 0, ((f32 *) actor->actorData)[7],
+                    ml_map_f(actor->unk58, 2.0f, 0, ((f32 *) actor->actorData)[7],
                                   ((f32 *) actor->actorData)[3]);
             }
             break;
         case 3:
-            actor->unk54 = func_800F10B4(actor->unk58, 1.0f, 0, 0, 110.0f);
-            if (func_800D90A4(&actor->unk58)) {
+            actor->unk54 = ml_map_f(actor->unk58, 1.0f, 0, 0, 110.0f);
+            if (timer_reachedZero_dupe(&actor->unk58)) {
                 actor->unk54 = 110.0f;
                 actor->unk58 = 3.0f;
                 func_80101FDC(actor, 4);
@@ -135,9 +135,9 @@ void func_808001A0_chfantasysafe(actor) Actor *actor;
             }
             break;
         case 4:
-            if (func_800D90A4(&actor->unk58)) {
+            if (timer_reachedZero_dupe(&actor->unk58)) {
                 func_80101FDC(actor, 5);
-                func_800DA544(0x38D);
+                flag_setValueTrue(0x38D);
                 _subaddieaudioloop_entrypoint_2(actor);
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_808009D4_chfantasysafe);
@@ -145,13 +145,13 @@ void func_808001A0_chfantasysafe(actor) Actor *actor;
                 _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                                 D_808009FC_chfantasysafe);
             }
-            actor->rotation[1] = func_800F10B4(actor->unk58, 3.0f, 0, 228.0f, 360.0f);
+            actor->rotation[1] = ml_map_f(actor->unk58, 3.0f, 0, 228.0f, 360.0f);
             break;
         case 5:
             func_80103110(actor, 0);
             break;
         case 6:
-            func_800D91B8(&actor->unk58);
+            timer_countUp(&actor->unk58);
             next_time = D_80800A08_chfantasysafe[actor->actorData[4] + 1].time;
             if (next_time < actor->unk58) {
                 actor->actorData[4]++;
@@ -168,9 +168,9 @@ void func_808001A0_chfantasysafe(actor) Actor *actor;
                               D_80800A08_chfantasysafe[actor->actorData[4] + 1].time,
                               D_80800A08_chfantasysafe[actor->actorData[4]].blend,
                               D_80800A08_chfantasysafe[actor->actorData[4] + 1].blend);
-            actor->rotation[1] = func_800F1214(blend, 228.0f, 360.0f);
-            actor->unk54 = func_800F1214(blend, 0.0f, 110.0f);
-            actor->unk50 = func_800F1214(blend, 0.0f, 360.0f);
+            actor->rotation[1] = ml_mapNormal_f(blend, 228.0f, 360.0f);
+            actor->unk54 = ml_mapNormal_f(blend, 0.0f, 110.0f);
+            actor->unk50 = ml_mapNormal_f(blend, 0.0f, 360.0f);
             _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                             D_80800A98_chfantasysafe);
     }
@@ -210,10 +210,10 @@ s32 arg;
                 angles = &D_80800998_chfantasysafe[index];
                 ((f32 *) actor->actorData)[7] = actor->unk50 = angles[0];
                 ((f32 *) actor->actorData)[3] = angles[1];
-                hit_8 = func_800DA298(0x38B) ? 1 : 0;
-                hit_9 = func_800DA298(0x38A) ? 1 : 0;
-                hit_1 = func_800DA298(0x389) ? 1 : 0;
-                msg = func_800DA298(0x38C) ? 1 : 0;
+                hit_8 = flag_getValue(0x38B) ? 1 : 0;
+                hit_9 = flag_getValue(0x38A) ? 1 : 0;
+                hit_1 = flag_getValue(0x389) ? 1 : 0;
+                msg = flag_getValue(0x38C) ? 1 : 0;
                 if (msg + hit_1 + hit_9 + hit_8 >= 3) {
                     _capod_entrypoint_13(actor->unk0, 0, 0, flags[0]);
                     return 1;
@@ -230,10 +230,10 @@ s32 arg;
                 func_800DF744(3, (actor->unk79_4 & 4) ? 1 : 0);
                 func_800DF744(4, (actor->unk79_4 & 8) ? 1 : 0);
             } else {
-                func_800DF744(1, func_800DA298(0x389) ? 1 : 0);
-                func_800DF744(2, func_800DA298(0x38A) ? 1 : 0);
-                func_800DF744(3, func_800DA298(0x38B) ? 1 : 0);
-                func_800DF744(4, func_800DA298(0x38C) ? 1 : 0);
+                func_800DF744(1, flag_getValue(0x389) ? 1 : 0);
+                func_800DF744(2, flag_getValue(0x38A) ? 1 : 0);
+                func_800DF744(3, flag_getValue(0x38B) ? 1 : 0);
+                func_800DF744(4, flag_getValue(0x38C) ? 1 : 0);
             }
             return 1;
         default:

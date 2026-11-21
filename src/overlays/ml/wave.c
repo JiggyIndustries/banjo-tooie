@@ -2,10 +2,10 @@
 // speed, can be randomised, and maps sin(phase) into a [lo, hi] range.
 #include "common.h"
 
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern f32 func_8001395C(f32);
-extern f32 func_800F13C4(f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_remainder_f(f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 f32 mlwave_entrypoint_6();
 
 // Wave layout (f32[7]): [0] phase, [1] 2pi / period, [2] period, [3] speed,
@@ -27,11 +27,11 @@ void mlwave_entrypoint_0(f32 *wave, f32 period, f32 speed)
 
 void mlwave_entrypoint_1(f32 *wave)
 {
-    extern f32 func_800D8FF8(void);
+    extern f32 time_getDelta(void);
     extern f32 func_800F15F8(f32, f32, f32);
     f32 dt;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     wave[6] = mlwave_entrypoint_6(wave);
     wave[3] = func_800F15F8(wave[3], wave[4], wave[5] * dt);
     wave[0] += wave[3] * dt;
@@ -40,7 +40,7 @@ void mlwave_entrypoint_1(f32 *wave)
 // Randomises the phase
 void mlwave_entrypoint_2(f32 *wave, f32 lo, f32 hi)
 {
-    wave[0] = func_800DC178(lo, hi) * wave[2];
+    wave[0] = rand_fBounded(lo, hi) * wave[2];
     wave[6] = mlwave_entrypoint_6(wave);
 }
 
@@ -56,7 +56,7 @@ void mlwave_entrypoint_3(Actor *wave, f32 rate, f32 accel)
 // Maps sin(phase) into [lo, hi]
 f32 mlwave_entrypoint_4(f32 *wave, f32 time, f32 lo, f32 hi)
 {
-    return func_800F10B4(func_8001395C((time - wave[0]) * wave[1]), -1.0f, 1.0f, lo,
+    return ml_map_f(func_8001395C((time - wave[0]) * wave[1]), -1.0f, 1.0f, lo,
                          hi);
 }
 
@@ -72,13 +72,13 @@ f32 *wave;
     f32 wrapped;
     f32 limit;
 
-    wrapped = func_800F13C4(wave[0], wave[2]);
+    wrapped = ml_remainder_f(wave[0], wave[2]);
     if (wave[0] < 0) {
         limit = -wave[2];
     } else {
         limit = wave[2];
     }
-    return func_800F10B4(wrapped, 0.0f, limit, 0.0f, 1.0f);
+    return ml_map_f(wrapped, 0.0f, limit, 0.0f, 1.0f);
 }
 
 int mlwave_entrypoint_7(f32 wave[3], f32 norm)

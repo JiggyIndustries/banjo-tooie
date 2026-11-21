@@ -4,13 +4,13 @@
 
 extern void func_80111094(void *, f32 *);
 extern void func_801110C4(void *, f32 *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern f32 func_800D8FF8(void);
-extern f32 func_800F13F0(f32, f32);
-extern f32 func_800DC0C0(void);
-extern void func_800EF368(f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_min_f(f32, f32);
+extern f32 rand_f(void);
+extern void ml_vec3f_set_length(f32 *, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 
 // Push the camera out of a vertical cylinder (plus an 80-unit margin).
 void ncbadeflect_entrypoint_0(void *camera, f32 *center, f32 top, f32 bottom, f32 radius,
@@ -29,20 +29,20 @@ void ncbadeflect_entrypoint_0(void *camera, f32 *center, f32 top, f32 bottom, f3
         return;
     if (center[1] + top < cam_pos[1] - 40.0f)
         return;
-    func_800EFA4C(offset, cam_pos[0] - center[0], 0.0f, cam_pos[2] - center[2]);
+    ml_vec3f_assign_value(offset, cam_pos[0] - center[0], 0.0f, cam_pos[2] - center[2]);
     dist = offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2];
     reach = radius + 80.0f;
     if (reach * reach < dist)
         return;
     dist = sqrtf(dist);
-    push = func_800F13F0(func_800D8FF8() * speed, reach - dist);
+    push = ml_min_f(time_getDelta() * speed, reach - dist);
     // exactly at the centre: push in a random direction
     if (dist == 0.0f) {
-        dist = func_800DC0C0();
-        func_800EFA4C(offset, dist, 0.0f, func_800DC0C0());
+        dist = rand_f();
+        ml_vec3f_assign_value(offset, dist, 0.0f, rand_f());
     }
-    func_800EF368(offset, push);
-    func_800EF04C(cam_pos, offset);
+    ml_vec3f_set_length(offset, push);
+    ml_vec3f_add(cam_pos, offset);
     func_801110C4(camera, cam_pos);
 }
 
@@ -58,22 +58,22 @@ void ncbadeflect_entrypoint_1(s32 camera, f32 *center, f32 height, f32 radius, f
     f32 reach;
     f32 rand_y;
 
-    func_800EFA4C(center_pos, center[0], center[1] + height, center[2]);
+    ml_vec3f_assign_value(center_pos, center[0], center[1] + height, center[2]);
     func_80111094(camera, cam_pos);
-    func_800EFB24(offset, cam_pos, center_pos);
+    ml_getdiff_vec3f(offset, cam_pos, center_pos);
     dist = (offset[0] * offset[0] + offset[1] * offset[1]) + offset[2] * offset[2];
     reach = radius + 80.0f;
     if (!(reach * reach < dist)) {
         dist = sqrtf(dist);
-        push = func_800F13F0(func_800D8FF8() * speed, reach - dist);
+        push = ml_min_f(time_getDelta() * speed, reach - dist);
         // exactly at the centre: push in a random direction
         if (dist == 0.0f) {
-            dist = func_800DC0C0();
-            rand_y = func_800DC0C0();
-            func_800EFA4C(offset, dist, rand_y, func_800DC0C0());
+            dist = rand_f();
+            rand_y = rand_f();
+            ml_vec3f_assign_value(offset, dist, rand_y, rand_f());
         }
-        func_800EF368(offset, push);
-        func_800EF04C(cam_pos, offset);
+        ml_vec3f_set_length(offset, push);
+        ml_vec3f_add(cam_pos, offset);
         func_801110C4(camera, cam_pos);
     }
 }

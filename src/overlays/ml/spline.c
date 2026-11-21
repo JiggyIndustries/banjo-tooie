@@ -2,9 +2,9 @@
 // B-spline positions with derivatives, plus Simpson and Newton arc-length stepping.
 #include "common.h"
 
-extern f32 func_800F0D50(f32, f32, f32);
-extern void func_800EE7F8(f32 *, f32 *);
-extern f32 func_800EEF94(f32[3]);
+extern f32 ml_clamp_f(f32, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern f32 ml_vec3f_magnitude(f32[3]);
 typedef void (*SplineFn)(f32, s32, f32 *, f32 *);
 extern f32 mlAbsF(f32);
 
@@ -88,7 +88,7 @@ void mlspline_entrypoint_4(f32 t, s32 count, f32 points[][3], volatile f32 *out)
     f32 p1_tmp;
     f32 p0_tmp;
     last = count - 1;
-    scaled = func_800F0D50(t, 0.0f, 1.0f) * last;
+    scaled = ml_clamp_f(t, 0.0f, 1.0f) * last;
     idx = scaled;
     t = scaled - idx;
 
@@ -110,7 +110,7 @@ void mlspline_entrypoint_4(f32 t, s32 count, f32 points[][3], volatile f32 *out)
         idx--;
         if (count == idx + k0) {
             points = (f32(*)[3])((f32 *) points + (count - 1) * 3);
-            func_800EE7F8(out, (f32 *) points);
+            ml_vec3f_copy(out, (f32 *) points);
             return;
         }
         points = (f32(*)[3])((f32 *) points + idx * 3);
@@ -166,7 +166,7 @@ void mlspline_entrypoint_5(f32 t, s32 count, f32 points[][3], volatile f32 *out)
     s32 j;
     f32 sum;
 
-    scaled = func_800F0D50(t, 0.0f, 1.0f) * last;
+    scaled = ml_clamp_f(t, 0.0f, 1.0f) * last;
     idx = scaled;
     t = scaled - idx;
     if (idx == 0) {
@@ -190,7 +190,7 @@ void mlspline_entrypoint_5(f32 t, s32 count, f32 points[][3], volatile f32 *out)
     }
     idx--;
     if (count - 2 == idx) {
-        func_800EE7F8(out, &((f32 *) points)[(count - 1) * 3]);
+        ml_vec3f_copy(out, &((f32 *) points)[(count - 1) * 3]);
         return;
     }
     points = (f32(*)[3])((f32 *) points + idx * 3);
@@ -233,7 +233,7 @@ void mlspline_entrypoint_5(f32 t, s32 count, f32 points[][3], volatile f32 *out)
 int mlspline_entrypoint_6(f32 t, s32 count, s32 points, s32 out)
 {
     // Matching: `| 0` is needed for the match.
-    func_800EFB24(out | 0, points + 0xC);
+    ml_getdiff_vec3f(out | 0, points + 0xC);
 }
 
 // Derivative of the quadratic 3D evaluator.
@@ -282,7 +282,7 @@ void mlspline_entrypoint_8(f32 t, s32 count, f32 *points, volatile f32 *out)
     s32 k1 = 3;
 
     last = count - 1;
-    scaled = func_800F0D50(t, 0.0f, 1.0f) * last;
+    scaled = ml_clamp_f(t, 0.0f, 1.0f) * last;
     idx = scaled;
     t = scaled - idx;
     if (idx == 0) {
@@ -348,7 +348,7 @@ void mlspline_entrypoint_9(f32 t, s32 count, f32 points[][1], volatile f32 *out)
     f32 p1_tmp;
     f32 p0_tmp;
     last = count - 1;
-    scaled = func_800F0D50(t, 0.0f, 1.0f) * last;
+    scaled = ml_clamp_f(t, 0.0f, 1.0f) * last;
     idx = scaled;
     t = scaled - idx;
 
@@ -420,7 +420,7 @@ void mlspline_entrypoint_10(f32 t, int count, f32 *points, volatile f32 *out)
     f32 p1;
     f32 p2;
     f32 p3;
-    scaled = func_800F0D50(t, 0.0f, 1.0f) * last;
+    scaled = ml_clamp_f(t, 0.0f, 1.0f) * last;
     idx = scaled;
     t = scaled - idx;
     if (idx == 0) {
@@ -482,7 +482,7 @@ f32 func_8080145C_mlspline(f32 t, s32 count, f32 *points,
     f32 vec[3];
 
     fn(t, count, points, vec);
-    return func_800EEF94(vec);
+    return ml_vec3f_magnitude(vec);
 }
 
 // Adaptive Simpson integration of the speed over [lo, hi] (arc length).
@@ -574,7 +574,7 @@ f32 mlspline_entrypoint_13(s32 count, s32 points, f32 start_t, f32 arc_len, f32 
         return start_t;
     }
     deriv_fn(start_t, count, points, vec);
-    step = arc_len / (func_800EEF94(vec) * (f32) n);
+    step = arc_len / (ml_vec3f_magnitude(vec) * (f32) n);
     target = mlAbsF(arc_len);
     cur = start_t + step;
     do {
@@ -624,7 +624,7 @@ f32 mlspline_entrypoint_13(s32 count, s32 points, f32 start_t, f32 arc_len, f32 
         }
         if (!done && (mlAbsF(val - target) > 0.01f)) {
             deriv_fn(t, count, points, vec);
-            d = (val - arc_len) / (func_800EEF94(vec) * (f32) n);
+            d = (val - arc_len) / (ml_vec3f_magnitude(vec) * (f32) n);
             cur = t - d;
             if (mlAbsF(d) < 0.000001f) {
                 done = 1;

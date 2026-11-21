@@ -14,8 +14,8 @@ typedef struct {
     u8 local_0 : 6;
     u8 pad_1 : 2;
 } FireGeneratorMode;
-extern f32 func_800DC178(f32, f32);
-extern s32 func_800DC298(f32);
+extern f32 rand_fBounded(f32, f32);
+extern s32 rand_percentChance(f32);
 extern int D_808017BC_chfiregen[];
 extern s32 D_80801804_chfiregen[];
 extern int D_8080184C_chfiregen[];
@@ -30,8 +30,8 @@ extern s32 D_80801A8C_chfiregen[];
 extern void *D_80801AD4_chfiregen;
 extern void *_idworld_entrypoint_3(s32);
 extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800DC0C0(void);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 rand_f(void);
 extern void func_80101CDC(Actor *, f32);
 extern s32 func_80101E14(Actor *, f32);
 extern void func_800C31DC(u8, f32);
@@ -41,7 +41,7 @@ extern f32 func_80101D0C(Actor *);
 extern u8 D_80801784_chfiregen[];
 extern void *func_800B53A4(s32);
 extern void *func_800BABB8(void *, f32 *, f32 *, f32, void *);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800EDDDC(void *, f32 *, f32 *, f32);
 void func_80800978_chfiregen();
 void func_80800B4C_chfiregen();
@@ -129,7 +129,7 @@ void func_808000EC_chfiregen(Actor *actor)
         }
     }
 
-    actor->unk79_4 = (s32) func_800F10B4(((f32 *) actor->actorData)[0], 0.0, 0.3f, 0.0f, 4.49f);
+    actor->unk79_4 = (s32) ml_map_f(((f32 *) actor->actorData)[0], 0.0, 0.3f, 0.0f, 4.49f);
 
     if (dt < actor->unk58) {
         actor->unk58 -= dt;
@@ -175,7 +175,7 @@ void func_808000EC_chfiregen(Actor *actor)
                 actor->unk70_10 = 1;
             }
 
-            if (func_800DC0C0() < 0.005f) {
+            if (rand_f() < 0.005f) {
                 actor->unk70_10 = 3;
 
                 actor->rotation[0] = 1.0f;
@@ -184,13 +184,13 @@ void func_808000EC_chfiregen(Actor *actor)
                 func_80101CDC(actor, 0.7f);
             }
 
-            if (func_800DC0C0() < 0.08f && func_80101E14(actor, 0.1f)) {
+            if (rand_f() < 0.08f && func_80101E14(actor, 0.1f)) {
                 func_80800B4C_chfiregen(actor, 3);
 
                 _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80801570_chfiregen);
             }
 
-            if (func_800DC0C0() < 0.25f) {
+            if (rand_f() < 0.25f) {
                 func_80800B4C_chfiregen(actor, 1);
             }
             break;
@@ -228,7 +228,7 @@ void func_808000EC_chfiregen(Actor *actor)
 
                 func_800C4350(actor->unk5F, 0, 0);
 
-                flare_timer += func_800DC178(0.05f, 0.15f);
+                flare_timer += rand_fBounded(0.05f, 0.15f);
 
                 if (flare_timer > 4.0f) {
                     func_80800B4C_chfiregen(actor, 3);
@@ -253,7 +253,7 @@ void func_808000EC_chfiregen(Actor *actor)
                 ((f32 *) actor->actorData)[7] -= 0.16f;
             }
 
-            if (func_800DC0C0() < 0.03f && func_80101E14(actor, 0.1f)) {
+            if (rand_f() < 0.03f && func_80101E14(actor, 0.1f)) {
                 _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80801570_chfiregen);
             }
 
@@ -340,11 +340,11 @@ void func_808008F4_chfiregen(s32 *actor, s32 state)
 {
     s32 cutscene;
 
-    func_800DA3B8(func_80800824_chfiregen((Actor *) actor), state);
-    if ((state != 0) && (func_800DA298(0x678) == 0)) {
+    flag_setValue(func_80800824_chfiregen((Actor *) actor), state);
+    if ((state != 0) && (flag_getValue(0x678) == 0)) {
         cutscene = func_80800890_chfiregen(actor);
         if (cutscene != -1) {
-            func_800DA3B8(0x678, 1);
+            flag_setValue(0x678, 1);
             _capod_entrypoint_13(*actor, 0, cutscene, 0x10);
         }
     }
@@ -376,10 +376,10 @@ void func_80800A78_chfiregen(Actor *actor)
     actor->scale = 3.0f;
     actor->unk50 = -1.0f;
     actor->unk64_20 = 0;
-    ((f32 *) actor->actorData)[3] = func_800DC178(0.0f, 0.25f);
-    ((f32 *) actor->actorData)[0] = func_800DC178(0.0f, 1.0f);
-    actor->unk64_19 = func_800DC298(0.5f);
-    if (func_800DA298(func_80800824_chfiregen(actor))) {
+    ((f32 *) actor->actorData)[3] = rand_fBounded(0.0f, 0.25f);
+    ((f32 *) actor->actorData)[0] = rand_fBounded(0.0f, 1.0f);
+    actor->unk64_19 = rand_percentChance(0.5f);
+    if (flag_getValue(func_80800824_chfiregen(actor))) {
         actor->unk58 = (s32) actor->unk74_7 - 0x32;
         ((FireGeneratorMode *) actor)->local_0 = 2;
     }
@@ -396,7 +396,7 @@ s32 param_1;
         func_800DBEFC(actor->unk0->unk4, 4, pos);
         pos[1] -= 100.0f;
         emitter = func_800B53A4(param_1);
-        func_800BA3FC(emitter, func_800DC298(0.7f) ? 0x9DC : 0x9CA);
+        func_800BA3FC(emitter, rand_percentChance(0.7f) ? 0x9DC : 0x9CA);
         func_800BABB8(emitter, pos, NULL, 1.0f, D_80801784_chfiregen);
         func_800BA22C(emitter, param_1);
     }
@@ -439,12 +439,12 @@ void func_80800C44_chfiregen(Actor *actor)
     s32 i;
     s32 color[3];
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (*(f32 *) &actor->actorData[3] > 0.0f) {
         *(f32 *) &actor->actorData[3] -= dt;
         return;
     }
-    if (func_800DA298(actor->unk6C_0)) {
+    if (flag_getValue(actor->unk6C_0)) {
         if (actor->unk70_10 != 3) {
             actor->unk70_10 = 2;
         }
@@ -483,7 +483,7 @@ void func_80800E54_chfiregen(Actor *actor)
 {
     f32 color[3];
     if ((s32) actor->unk50 != -1) {
-        func_800EE904(color, (u8 *) actor + 0x18);
+        ml_vec3f_to_vec3i(color, (u8 *) actor + 0x18);
         func_800C8E84((s32) actor->unk50, color);
     }
 }
@@ -495,7 +495,7 @@ void func_80800EB8_chfiregen(Actor *actor)
     f32 light_color[3];
     s32 color[3];
 
-    *(f32 *) &actor->actorData[3] = func_800DC178(0.0f, 0.15f);
+    *(f32 *) &actor->actorData[3] = rand_fBounded(0.0f, 0.15f);
     actor->unk50 = -1.0f;
     switch (actor->unk6C_9) {
         case 0x1AB:
@@ -520,10 +520,10 @@ void func_80800EB8_chfiregen(Actor *actor)
     light = func_800C9128(actor->position);
     actor->unk50 = (f32) light;
     func_800C8800(light, light_color);
-    func_800EE7F8((f32 *) actor->actorData, light_color);
+    ml_vec3f_copy((f32 *) actor->actorData, light_color);
     func_800C8900(light, color);
-    func_800EE84C((f32 *) actor->actorData, color);
-    func_800EFA88(color, 0, 0, 0);
+    ml_vec3i_to_vec3f((f32 *) actor->actorData, color);
+    ml_vec3i_assign_value(color, 0, 0, 0);
     func_800C8E84((s32) actor->unk50, color);
 }
 
@@ -598,11 +598,11 @@ void func_8080110C_chfiregen(Actor *actor)
     void *mesh;
     f32 glow[4];
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (((f32 *) actor->actorData)[3] > 0.0f) {
         ((f32 *) actor->actorData)[3] -= dt;
     } else {
-        if (func_800DA298(actor->unk6C_0)) {
+        if (flag_getValue(actor->unk6C_0)) {
             if (actor->unk70_10 != 3) {
                 actor->unk70_10 = 2;
             }
@@ -656,7 +656,7 @@ void func_80801300_chfiregen(Actor *actor)
     glow[1] = *(f32 *) ((u8 *) actor + 0x30);
     glow[2] = *(f32 *) ((u8 *) actor + 0x30);
     glow[3] = *(f32 *) ((u8 *) actor + 0x30);
-    *(f32 *) ((u8 *) actor + 0x24) = func_800DC178(0.0f, 0.15f);
+    *(f32 *) ((u8 *) actor + 0x24) = rand_fBounded(0.0f, 0.15f);
     switch (actor->unk6C_9) {
         case 0x2A7:
             actor->unk6C_0 = 0;

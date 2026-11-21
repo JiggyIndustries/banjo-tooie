@@ -2,7 +2,7 @@
 // camera and spawns a camera-facing splash sprite (emitter slot 4).
 #include "common.h"
 
-extern void func_800EF368(f32 *, f32);
+extern void ml_vec3f_set_length(f32 *, f32);
 extern void func_800BABB8(s32, f32 *, s32, f32, void *);
 extern u8 D_80800110_fxsplash25d[];
 int func_8080002C_fxsplash25d();
@@ -24,15 +24,15 @@ f32 *pos;
     s32 emitter;
     s32 surface;
 
-    func_800EE7F8(splash_pos, pos);
+    ml_vec3f_copy(splash_pos, pos);
     func_800FB350(splash_pos, &surface, &surface_y);
     splash_pos[1] = surface_y + 14.0f;
     func_800E3980(cam_pos);
-    func_800EFB24(to_camera, cam_pos, splash_pos);
+    ml_getdiff_vec3f(to_camera, cam_pos, splash_pos);
     to_camera[1] = 0.0f;
     // Move the splash 20 units towards the camera.
-    func_800EF368(to_camera, 20.0f);
-    func_800EF04C(splash_pos, to_camera);
+    ml_vec3f_set_length(to_camera, 20.0f);
+    ml_vec3f_add(splash_pos, to_camera);
     emitter = func_800B5BE4(4);
     if (surface)
         func_800BA660(emitter, surface, (s16) splash_pos[1]);

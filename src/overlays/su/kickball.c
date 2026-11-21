@@ -9,15 +9,15 @@ extern Vec3f D_8080120C_sukickball;
 extern void func_801015D0(void);
 extern void func_800DF47C(void (*)(void), Actor *);
 extern f32 func_800138D0(f32);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern s32 D_80801218_sukickball[];
 extern void *func_80104248(Actor *);
 extern void anctrl_setIndex(void *, s32);
 extern void anctrl_start(void *);
 extern void func_80101CDC(Actor *, f32);
 extern int func_80101E14(Actor *, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern int func_800DC298(f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern int rand_percentChance(f32);
 typedef struct {
     f32 sound_timer[2];
     u8 pad_8[0x18];
@@ -35,7 +35,7 @@ typedef struct {
     u8 unk_30[8];
     u8 unk_38;
 } KickballScores;
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern s32 func_800BF340(f32 *, f32 *, f32 *, u32, f32);
 extern s32 func_800EFA98(f32 *, f32 *, f32);
 typedef struct {
@@ -43,7 +43,7 @@ typedef struct {
 } KickBallVector;
 extern u8 D_80801228_sukickball[];
 extern s32 func_800F0064(f32 *, f32, f32 *);
-extern void func_800EF368(f32 *, f32);
+extern void ml_vec3f_set_length(f32 *, f32);
 float sukickball_entrypoint_15();
 
 void func_80800000_sukickball(Actor *actor, void *unused, f32 *position, f32 scale)
@@ -60,7 +60,7 @@ void sukickball_entrypoint_0(Actor *actor, void *unk_1)
     s32 blend;
     f32 spawn_pos[3];
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     // Matching: empty loop is needed for the match.
     do {
     } while (0);
@@ -112,14 +112,14 @@ void sukickball_entrypoint_2(Actor *actor, f32 unk_1, f32 unk_2)
 {
     f32 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (*(f32 *) &actor->actorData[3] > 0.5f) {
         if (func_801022E4(actor) == 0x63) {
             anctrl_setIndex(func_80104248(actor), 0x1D7);
             anctrl_start(func_80104248(actor));
         }
         func_80101CDC(actor,
-                      func_800F10B4(*(f32 *) &actor->actorData[3], unk_1, unk_2, 1.0f, 0.5f));
+                      ml_map_f(*(f32 *) &actor->actorData[3], unk_1, unk_2, 1.0f, 0.5f));
     } else if (func_801022E4(actor) != 0x63) {
         anctrl_setIndex(func_80104248(actor), 0x63);
         func_80101CDC(actor, 8.0f);
@@ -134,7 +134,7 @@ void sukickball_entrypoint_2(Actor *actor, f32 unk_1, f32 unk_2)
 // Returns the arena id for the current map.
 s32 sukickball_entrypoint_3(void)
 {
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0xC6:
         case 0x12E:
             return 0;
@@ -161,21 +161,21 @@ void sukickball_entrypoint_4(s32 goal, f32 *pos)
         case 0:
             pos[0] = 846.0f;
             if (pos[2] < -108.0f || pos[2] > 108.0f)
-                pos[2] = func_800DC178(-108.0f, 108.0f);
+                pos[2] = rand_fBounded(-108.0f, 108.0f);
             break;
         case 2:
             if (pos[0] < -108.0f || pos[0] > 108.0f)
-                pos[0] = func_800DC178(-108.0f, 108.0f);
+                pos[0] = rand_fBounded(-108.0f, 108.0f);
             pos[2] = 846.0f;
             break;
         case 1:
             pos[0] = -846.0f;
             if (pos[2] < -108.0f || pos[2] > 108.0f)
-                pos[2] = func_800DC178(-108.0f, 108.0f);
+                pos[2] = rand_fBounded(-108.0f, 108.0f);
             break;
         case 3:
             if (pos[0] < -108.0f || pos[0] > 108.0f)
-                pos[0] = func_800DC178(-108.0f, 108.0f);
+                pos[0] = rand_fBounded(-108.0f, 108.0f);
             pos[2] = -846.0f;
     }
 }
@@ -190,14 +190,14 @@ s32 sukickball_entrypoint_5(Actor *actor, f32 *prev_pos)
     f32 unused;
     f32 push[3];
 
-    func_800EFB24(delta, actor->position, prev_pos);
-    func_800EE7F8(pos, actor->position);
+    ml_getdiff_vec3f(delta, actor->position, prev_pos);
+    ml_vec3f_copy(pos, actor->position);
     if (func_800BF340(prev_pos, pos, hit, 0x20020, 30.0f)) {
         func_800EFDE8(push, delta, hit);
         push[1] = 0.0f;
         func_800EFA98(push, push, 5.0f);
-        func_800EE780(actor->position, pos, push);
-        func_800EE7F8(prev_pos, actor->position);
+        ml_vec3f_sum(actor->position, pos, push);
+        ml_vec3f_copy(prev_pos, actor->position);
         return 1;
     }
     if (actor->position[2] > 690.0f) {
@@ -245,26 +245,26 @@ s32 sukickball_entrypoint_5(Actor *actor, f32 *prev_pos)
         }
     }
     if (clamped) {
-        func_800EE7F8(actor->position, prev_pos);
+        ml_vec3f_copy(actor->position, prev_pos);
     }
     return clamped;
 }
 
 s32 sukickball_entrypoint_6(s32 actor, s32 slot)
 {
-    return *(u8 *) (((s32) func_80100094(actor, 0) + slot) + 0xA) == 2;
+    return *(u8 *) (((s32) actor_getAdditionalMem(actor, 0) + slot) + 0xA) == 2;
 }
 
 s32 sukickball_entrypoint_7(s32 actor, s32 slot)
 {
-    return *(u8 *) ((s8 *) ((s32) func_80100094(actor, 0) + slot) + 0xA) == 1;
+    return *(u8 *) ((s8 *) ((s32) actor_getAdditionalMem(actor, 0) + slot) + 0xA) == 1;
 }
 
 int sukickball_entrypoint_8(s32 actor, s32 slot)
 {
     s32 value;
     s32 entry;
-    s32 *data = func_80100094(actor, 0);
+    s32 *data = actor_getAdditionalMem(actor, 0);
     data++;
     value = (entry = data[slot + 3]);
     return entry;
@@ -275,14 +275,14 @@ void sukickball_entrypoint_9(Actor *actor, s32 team, s32 event)
 {
     Broad51KickballData *data;
     s32 goal_sound;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     goal_sound = 0;
     if (4 == (s32) actor->unk70_10) {
         switch (event) {
             case 1:
                 data->scores[team] += 2;
                 if ((!team && data->arena != 4) ||
-                    (data->arena == 4 && func_800DC298(0.5f))) {
+                    (data->arena == 4 && rand_percentChance(0.5f))) {
                     goal_sound = 2;
                 } else {
                     goal_sound = 1;
@@ -291,7 +291,7 @@ void sukickball_entrypoint_9(Actor *actor, s32 team, s32 event)
             case 5:
                 data->scores[team] += 4;
                 if ((!team && data->arena != 4) ||
-                    (data->arena == 4 && func_800DC298(0.5f))) {
+                    (data->arena == 4 && rand_percentChance(0.5f))) {
                     goal_sound = 2;
                 } else {
                     goal_sound = 1;
@@ -303,7 +303,7 @@ void sukickball_entrypoint_9(Actor *actor, s32 team, s32 event)
                     data->scores[team] = 0;
                 }
                 if ((!team && data->arena != 4) ||
-                    (data->arena == 4 && func_800DC298(0.5f))) {
+                    (data->arena == 4 && rand_percentChance(0.5f))) {
                     goal_sound = 1;
                 } else {
                     goal_sound = 2;
@@ -315,7 +315,7 @@ void sukickball_entrypoint_9(Actor *actor, s32 team, s32 event)
                     data->scores[team] = 0;
                 }
                 if ((!team && data->arena != 4) ||
-                    (data->arena == 4 && func_800DC298(0.5f))) {
+                    (data->arena == 4 && rand_percentChance(0.5f))) {
                     goal_sound = 1;
                 } else {
                     goal_sound = 2;
@@ -340,19 +340,19 @@ void sukickball_entrypoint_9(Actor *actor, s32 team, s32 event)
 void sukickball_entrypoint_10(s32 actor, s32 slot, s32 value)
 {
     s32 data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     *(s8 *) ((s8 *) (data + slot) + 0x34) = (s8) value;
 }
 
 void sukickball_entrypoint_11(s32 actor, s32 slot)
 {
-    *(s8 *) ((s8 *) ((s32) func_80100094(actor, 0) + slot) + 0x34) = 0;
+    *(s8 *) ((s8 *) ((s32) actor_getAdditionalMem(actor, 0) + slot) + 0x34) = 0;
 }
 
 int sukickball_entrypoint_12(s32 actor, s32 slot)
 {
     u8 *entry;
-    entry = (s32) func_80100094(actor, 0) + slot;
+    entry = (s32) actor_getAdditionalMem(actor, 0) + slot;
     return entry[0x34];
 }
 
@@ -368,18 +368,18 @@ int sukickball_entrypoint_13(f32 *ball_a, f32 *ball_b, f32 radius)
         diff = *(KickBallVector *) D_80801228_sukickball;
         b_y = ball_b[1];
         a_y = ball_a[1];
-        func_800EE7F8(saved_a, ball_a);
-        func_800EE7F8(saved_b, ball_b);
+        ml_vec3f_copy(saved_a, ball_a);
+        ml_vec3f_copy(saved_b, ball_b);
         if (ball_b[0] == ball_a[0] && ball_b[2] == ball_a[2]) {
-            ball_b[0] += func_800DC178(-5.0f, 5.0f);
-            ball_b[2] += func_800DC178(-5.0f, 5.0f);
+            ball_b[0] += rand_fBounded(-5.0f, 5.0f);
+            ball_b[2] += rand_fBounded(-5.0f, 5.0f);
         }
         diff.value[0] = ball_a[0] - ball_b[0];
         diff.value[1] = ball_a[1] - ball_b[1];
         diff.value[2] = ball_a[2] - ball_b[2];
-        func_800EF368(diff.value, radius * 1.1f);
-        func_800EFB24(ball_b, saved_a, diff.value);
-        func_800EE780(ball_a, saved_b, diff.value);
+        ml_vec3f_set_length(diff.value, radius * 1.1f);
+        ml_getdiff_vec3f(ball_b, saved_a, diff.value);
+        ml_vec3f_sum(ball_a, saved_b, diff.value);
         ball_b[1] = b_y;
         ball_a[1] = a_y;
         return 1;
@@ -437,7 +437,7 @@ s32 sukickball_entrypoint_17(s32 actor)
     s32 unused;
     f32 pos[3];
     s32 *data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if ((u8) *(u8 *) ((char *) data + 0x39) != 3) {
         for (i = 0; i < 4; i++) {
             if (sukickball_entrypoint_6(actor, i)) {
@@ -452,7 +452,7 @@ s32 sukickball_entrypoint_17(s32 actor)
 void sukickball_entrypoint_18(Actor *actor)
 {
     u8 *data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (data[0x39]) {
         case 0:
         case 1:
@@ -474,7 +474,7 @@ void sukickball_entrypoint_19(Actor *actor, s32 unk_1, s32 count)
     s32 i;
     s32 item_id;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     i = 0;
     if (count > 0) {
         do {

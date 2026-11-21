@@ -14,7 +14,7 @@ extern f32 D_80801068_basnowball[][2];
 extern void func_800959C8(PlayerState *, f32, f32);
 extern void func_8009590C(PlayerState *, f32);
 extern void func_800A4D6C(PlayerState *, f32, f32);
-extern f32 func_800F0E00(f32, f32);
+extern f32 ml_max_f(f32, f32);
 typedef struct {
     u8 unused[0xC];
     f32 size;
@@ -46,23 +46,23 @@ typedef struct {
     u8 pad114[0x70];
     s32 unk184;
 } SnowPlayer;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 func_800EA068(s32);
 extern s32 func_8009E674(SnowPlayer *, s32);
 extern void _basnowball_entrypoint_11();
 extern void func_8009919C(SnowPlayer *, void *, s32);
-extern void func_800A17A8(SnowPlayer *, s32);
+extern void player_affectCurrentHealth(SnowPlayer *, s32);
 extern s32 func_8008DE50(SnowPlayer *);
 extern s32 player_isStable(SnowPlayer *);
-extern s32 func_800A1760(SnowPlayer *);
+extern s32 player_getMaxHealth(SnowPlayer *);
 extern void func_80096394(SnowPlayer *, f32 *);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern void func_800FC660(s32);
 extern s32 func_800958A4(SnowPlayer *, s32, s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern s32 func_800D9078(f32 *);
-extern f32 func_800136E4(f32);
-extern f32 func_800F13F0(f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern s32 timer_reachedZero(f32 *);
+extern f32 ml_normalizeAngle_f(f32);
+extern f32 ml_min_f(f32, f32);
 extern s32 func_80092AD8(SnowPlayer *);
 extern void func_800E0AF0(s32, f32);
 extern void func_800E0AFC(s32, s32, f32, f32, f32, f32);
@@ -77,7 +77,7 @@ typedef struct {
     f32 unk24;
     u8 unk28;
 } SnowballRoll;
-extern s32 func_800A1718();
+extern s32 player_getCurrentHealth();
 extern void _bawobble_entrypoint_7(PlayerState *);
 extern void _bawobble_entrypoint_1(PlayerState *);
 extern void _bawobble_entrypoint_4(PlayerState *, f32, f32);
@@ -91,12 +91,12 @@ extern void func_800BA7C4(s32, f32, f32);
 extern void func_800BA7FC(s32, f32, f32);
 extern void func_800BA8F8(s32, f32, f32);
 extern f32 yaw_get(PlayerState *);
-extern f32 func_800DC178(f32, f32);
-extern void func_800EF214(void *, f32, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_translateAngleDist_3D(void *, f32, f32, f32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern u8 D_8080110C_basnowball[];
 extern s32 func_800B5BE4(s32);
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern void func_800BA730(s32, s16, s16, s32, s32);
 extern void func_800BA930(s32, s16, s16, s16, s32, s32, s32);
 extern void func_800BA77C(s32, s16, s16, s16);
@@ -139,7 +139,7 @@ int func_808000C0_basnowball(Actor *param_0)
     f32 radius;
     f32 height;
     s32 level;
-    level = func_800A1718();
+    level = player_getCurrentHealth();
     func_80800098_basnowball(param_0, level, &radius, &height);
     func_800959C8(param_0, radius, height);
     func_8009590C(param_0, radius);
@@ -149,7 +149,7 @@ s32 func_80800110_basnowball(s32 param_0)
 {
     f32 *cam;
 
-    cam = D_80801068_basnowball[func_800A1718()];
+    cam = D_80801068_basnowball[player_getCurrentHealth()];
     func_800A4D6C(param_0, cam[0], cam[1]);
 }
 
@@ -161,7 +161,7 @@ void func_80800150_basnowball(PlayerState *param_0, s32 param_1)
                 break;
             case 2:
                 (*(SnowballStateView **) ((u8 *) param_0 + 0x110))->saved =
-                    func_800F0E00((*(SnowballStateView **) ((u8 *) param_0 + 0x110))->size, 300.0f);
+                    ml_max_f((*(SnowballStateView **) ((u8 *) param_0 + 0x110))->size, 300.0f);
         }
         (*(SnowballStateView **) ((u8 *) param_0 + 0x110))->state = param_1;
     }
@@ -174,7 +174,7 @@ s32 state;
 
     switch (SB->unk28) {
         case 0:
-            SB->unk24 = func_80800084_basnowball(func_800A1718(this));
+            SB->unk24 = func_80800084_basnowball(player_getCurrentHealth(this));
             break;
         case 2:
             _bawobble_entrypoint_7(this);
@@ -190,10 +190,10 @@ s32 state;
         case 2:
             SB->unk18 = 1.0f;
             SB->unk20 = SB->unk1C;
-            SB->unk24 = func_80800084_basnowball(func_800A1718(this));
+            SB->unk24 = func_80800084_basnowball(player_getCurrentHealth(this));
             _bawobble_entrypoint_1(this);
             _bawobble_entrypoint_4(this, 0.2f, 0.2f);
-            pitch = func_800F10B4(SB->unk24, 1.0, 3.0f, 0.0f, -0.5f) + 1.2f;
+            pitch = ml_map_f(SB->unk24, 1.0, 3.0f, 0.0f, -0.5f) + 1.2f;
             if (SB->unk20 < SB->unk24) {
                 _bawobble_entrypoint_5(this, 1.0, 1.2);
                 func_8009DB04(this, 0x65A, pitch, 14000);
@@ -253,12 +253,12 @@ float basnowball_entrypoint_4(void *param_0)
 
 void basnowball_entrypoint_5(void)
 {
-    func_800F10B4(func_800A1718(), 1.0f, 5.0f, 0.0f, 1.0f);
+    ml_map_f(player_getCurrentHealth(), 1.0f, 5.0f, 0.0f, 1.0f);
 }
 
 int basnowball_entrypoint_6()
 {
-    return func_800A1718() >= 5;
+    return player_getCurrentHealth() >= 5;
 }
 
 void basnowball_entrypoint_7(s32 param_0)
@@ -296,14 +296,14 @@ void basnowball_entrypoint_10(PlayerState *param_0)
 
     emitter_type = func_800B5BE4(7);
     scale = *(f32 *) ((u8 *) *(void **) ((u8 *) param_0 + 0x110) + 0x1C);
-    func_8009C128(param_0, pos);
+    player_getCoords(param_0, pos);
     pos[1] += 50.0f * scale;
     emitter = func_800BABB8(emitter_type, pos, NULL, 1.0f, D_80801098_basnowball);
     func_800BA7C4(emitter, 0.5f * scale, 0.5f * scale);
     func_800BA7FC(emitter, 1.1f * scale, 1.1f * scale);
     func_800BA8F8(emitter, 0.175f * scale + 0.6f, 0.175f * scale + 0.6f);
     for (i = 0; i < 4; i++) {
-        func_800EE7F8(spawn_pos, pos);
+        ml_vec3f_copy(spawn_pos, pos);
         spawn_pos[0] += D_808010C0_basnowball[i][0] * scale;
         spawn_pos[2] += D_808010C0_basnowball[i][1] * scale;
         func_800BA75C(emitter, spawn_pos);
@@ -324,17 +324,17 @@ void func_808007CC_basnowball(param_0) PlayerState *param_0;
     s32 emitter;
     s32 i;
     emitter = func_800B5BE4(9);
-    func_8009C128(param_0, pos);
+    player_getCoords(param_0, pos);
     height = *(f32 *) ((u8 *) *(void **) ((u8 *) param_0 + 0x110) + 0x1C) * 58.0f;
     pos[1] += height;
     scale = *(f32 *) ((u8 *) *(void **) ((u8 *) param_0 + 0x110) + 0x1C) * 0.15f + 0.3f;
     func_800BA7C4(emitter, scale, scale);
     yaw = yaw_get(param_0) + 90.0f;
-    count = func_800A1718(param_0) + 1;
+    count = player_getCurrentHealth(param_0) + 1;
     for (i = 0; i < count; i++) {
-        func_800EE7F8(spawn_pos, pos);
-        angle = func_800DC178(0, 90);
-        func_800EF214(spawn_pos, angle, func_800136E4(func_800DC178(0, 180) + yaw), height);
+        ml_vec3f_copy(spawn_pos, pos);
+        angle = rand_fBounded(0, 90);
+        ml_translateAngleDist_3D(spawn_pos, angle, ml_normalizeAngle_f(rand_fBounded(0, 180) + yaw), height);
         func_800BABB8(emitter, spawn_pos, 0, 1.0f, (s32 *) D_808010F0_basnowball);
     }
 }
@@ -348,14 +348,14 @@ void func_8080099C_basnowball(PlayerState *param_0)
     f32 pos[3];
 
     emitter = func_800B5BE4(7);
-    func_8009C128(param_0, pos);
+    player_getCoords(param_0, pos);
     size_min = *(f32 *) (*(u8 **) ((u8 *) param_0 + 0x110) + 0x1C) * 30.0f + 5.0f;
     speed_min = *(f32 *) (*(u8 **) ((u8 *) param_0 + 0x110) + 0x1C) * 100.0f + 200.0f;
     scale = *(f32 *) (*(u8 **) ((u8 *) param_0 + 0x110) + 0x1C) * 0.5f + 0.6f;
     func_800BA730(emitter, size_min, size_min + 10.0f, 0x41, 0x3C);
     func_800BA930(emitter, -10, speed_min, -10, 10, speed_min + 50.0f, 10);
     func_800BA7FC(emitter, scale, scale);
-    func_800BA77C(emitter, 0, 0, func_800DC178(0.0f, 359.0f));
+    func_800BA77C(emitter, 0, 0, rand_fBounded(0.0f, 359.0f));
     func_800BABB8(emitter, pos, NULL, 1.0f, D_8080110C_basnowball);
 }
 
@@ -376,9 +376,9 @@ void basnowball_entrypoint_12(SnowPlayer *param_0)
     s32 height;
     s32 needs_change;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (func_800EA068(1) && !func_8009E674(param_0, 0x10)) {
-        level = func_800A1718(param_0);
+        level = player_getCurrentHealth(param_0);
         if (level > 0 && param_0->unk110->unk28 == 1) {
             param_0->unk110->unk4 -= dt;
             if (param_0->unk110->unk4 < 0.0f) {
@@ -386,26 +386,26 @@ void basnowball_entrypoint_12(SnowPlayer *param_0)
                     func_8009919C(param_0, _basnowball_entrypoint_11, param_0->unk184);
                 } else {
                     param_0->unk110->unk4 = 7.5f;
-                    func_800A17A8(param_0, -1);
+                    player_affectCurrentHealth(param_0, -1);
                 }
             }
         }
     } else if (func_8008DE50(param_0) && player_isStable(param_0) &&
                100.0f < param_0->unk110->unkC) {
         func_8080099C_basnowball(param_0);
-        if (func_800A1718(param_0) < func_800A1760(param_0) && param_0->unk110->unk28 == 1) {
+        if (player_getCurrentHealth(param_0) < player_getMaxHealth(param_0) && param_0->unk110->unk28 == 1) {
             func_80096394(param_0, step);
-            param_0->unk110->unk0 += func_800EEF94(step);
+            param_0->unk110->unk0 += ml_vec3f_magnitude(step);
             if (1000.0f < param_0->unk110->unk0) {
                 param_0->unk110->unk0 = 0.0f;
-                func_800A17A8(param_0, 1);
+                player_affectCurrentHealth(param_0, 1);
                 func_800FC660(8);
             }
         }
     }
     switch (param_0->unk110->unk28) {
         case 1:
-            cur_level = func_800A1718(param_0);
+            cur_level = player_getCurrentHealth(param_0);
             target_scale = func_80800084_basnowball(cur_level);
             if (target_scale != param_0->unk110->unk1C) {
                 func_80800098_basnowball(param_0, cur_level, &radius, &height);
@@ -421,17 +421,17 @@ void basnowball_entrypoint_12(SnowPlayer *param_0)
             }
             break;
         case 2:
-            param_0->unk110->unk1C = func_800F10B4(param_0->unk110->unk18, 0.0f, 1.0f,
+            param_0->unk110->unk1C = ml_map_f(param_0->unk110->unk18, 0.0f, 1.0f,
                                                    param_0->unk110->unk24, param_0->unk110->unk20);
             func_8009E55C(param_0, 0, param_0->unk110->unk1C * 50.0f);
-            if (func_800D9078(&param_0->unk110->unk18)) {
+            if (timer_reachedZero(&param_0->unk110->unk18)) {
                 func_808001B8_basnowball(param_0, 1);
             }
             break;
     }
     switch (param_0->unk110->unk14) {
         case 1:
-            param_0->unk110->unk8 = func_800136E4(
+            param_0->unk110->unk8 = ml_normalizeAngle_f(
                 param_0->unk110->unk8 + param_0->unk110->unkC / param_0->unk110->unk1C * dt);
             break;
         case 2: {
@@ -440,10 +440,10 @@ void basnowball_entrypoint_12(SnowPlayer *param_0)
             f32 delta;
             start_angle = param_0->unk110->unk8;
             if (param_0->unk110->unk8 != 0.0f) {
-                decel = func_800F13F0(param_0->unk110->unk10 / param_0->unk110->unk1C,
+                decel = ml_min_f(param_0->unk110->unk10 / param_0->unk110->unk1C,
                                          (360.0f - start_angle) * 7.0f);
-                delta = func_800F0E00(decel * dt, 1.5f);
-                param_0->unk110->unk8 = func_800136E4(delta + param_0->unk110->unk8);
+                delta = ml_max_f(decel * dt, 1.5f);
+                param_0->unk110->unk8 = ml_normalizeAngle_f(delta + param_0->unk110->unk8);
                 if (param_0->unk110->unk8 < start_angle) {
                     param_0->unk110->unk8 = 0.0f;
                 }

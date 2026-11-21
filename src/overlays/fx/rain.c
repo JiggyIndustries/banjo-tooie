@@ -11,7 +11,7 @@ typedef struct {
     u8 pad_0[0x20];
     void *drops;
 } RainState1517;
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 extern void *vector_begin(void *);
 extern void *vector_end(void *);
 extern void func_800DF830(s32);
@@ -34,13 +34,13 @@ extern void *vector_push_back(void **);
 extern void func_800E3980(f32 *);
 extern void func_800E3958(f32 *);
 extern void func_800E3A58(f32 *);
-extern f32 func_800DC178(f32, f32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern f32 func_800EEFD4(f32 *);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern f32 ml_vec3f_magnitude_sq(f32 *);
 extern void func_800EF934(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern s32 func_800E3F8C(f32, f32, f32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 typedef struct {
     u8 pad_0[0x28];
     s32 mode;
@@ -53,7 +53,7 @@ typedef struct {
 } RainState61;
 extern void *heap_alloc(int);
 extern void *vector_new(int, int);
-extern void func_800EFD24(void *);
+extern void ml_vec3f_clear(void *);
 // Rain object (0x4C bytes): 'mode' 1 = on, 2 = stopping; 'phase' 0 = no cycle, 1-4 = cycle phase.
 typedef struct {
     int unk_0;
@@ -70,12 +70,12 @@ typedef struct {
     float spawn_timer;
     int phase;
 } FxRain;
-extern f32 func_800D8FF8(void);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern f32 time_getDelta(void);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern void func_800C37E0(u8, f32, f32, f32);
 extern void func_800C316C();
-extern f32 func_800EEB40();
-extern s32 func_800F1574(f32 *, f32);
+extern f32 ml_vec3f_distance_sq();
+extern s32 ml_timer_update(f32 *, f32);
 extern u8 *vector_at(s32, s32);
 
 // Spawns a drop around the player in view, falling at 1500-1600 u/s.
@@ -96,21 +96,21 @@ void func_80800000_fxrain(RainSystem *rain)
     func_800E3958(cam_dir);
     func_800E3A58(cam_rot);
     drop = vector_push_back(&rain->drops);
-    dist = func_800DC178(50.0f, 2000.0f);
-    func_800EFA4C(pos, 0.0f, func_800DC178(200.0f, 300.0f), -dist);
-    if (func_800EEFD4(rain->delta) < 25.0f) {
-        func_800EF934(pos, pos, func_800DC178(0.0f, 360.0f));
+    dist = rand_fBounded(50.0f, 2000.0f);
+    ml_vec3f_assign_value(pos, 0.0f, rand_fBounded(200.0f, 300.0f), -dist);
+    if (ml_vec3f_magnitude_sq(rain->delta) < 25.0f) {
+        func_800EF934(pos, pos, rand_fBounded(0.0f, 360.0f));
     } else {
-        func_800EF934(pos, pos, cam_rot[1] + func_800DC178(-70.0f, 70.0f));
+        func_800EF934(pos, pos, cam_rot[1] + rand_fBounded(-70.0f, 70.0f));
     }
-    func_800EF04C(pos, cam_pos);
+    ml_vec3f_add(pos, cam_pos);
     if (dist < 1000.0f) {
         for (i = 0; i < 10 && func_800E3F8C(pos[0], pos[1] - 10.0f, pos[2]); i++) {
             pos[1] += 100.0f;
         }
     }
-    func_800EE7F8(drop->pos, pos);
-    func_800EFA4C(drop->velocity, 0.0f, func_800DC178(-1600.0f, -1500.0f), 0.0f);
+    ml_vec3f_copy(drop->pos, pos);
+    ml_vec3f_assign_value(drop->velocity, 0.0f, rand_fBounded(-1600.0f, -1500.0f), 0.0f);
 }
 
 void func_808001E8_fxrain(s32 rain, s32 mode)
@@ -131,7 +131,7 @@ void fxrain_entrypoint_1(void *rain)
     RainElement1517 *end;
     void *model;
 
-    model = func_800D674C(0x9EC);
+    model = asset_load(0x9EC);
     begin = vector_begin(((RainState1517 *) rain)->drops);
     end = vector_end(((RainState1517 *) rain)->drops);
     for (rain = begin; (RainElement1517 *) rain < end;
@@ -182,8 +182,8 @@ int fxrain_entrypoint_5(s32 max_count)
 {
     FxRain *rain;
     rain = heap_alloc(0x4C);
-    func_800EFD24((u8 *) rain + 4);
-    func_800EFD24(&rain->delta);
+    ml_vec3f_clear((u8 *) rain + 4);
+    ml_vec3f_clear(&rain->delta);
     *(u8 *) ((char *) rain + 0x0) = 0;
     *(u8 *) ((char *) rain + 0x1C) = 0;
     *(u8 *) ((char *) rain + 0x30) = 0;
@@ -232,10 +232,10 @@ void fxrain_entrypoint_9(u8 *rain)
     s32 phase;
     f32 max_dist;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     func_800E3980(cam_pos);
-    func_800EFB24((f32 *) (rain + 0x10), cam_pos, (f32 *) (rain + 4));
-    func_800EE7F8((f32 *) (rain + 4), cam_pos);
+    ml_getdiff_vec3f((f32 *) (rain + 0x10), cam_pos, (f32 *) (rain + 4));
+    ml_vec3f_copy((f32 *) (rain + 4), cam_pos);
     if (func_800A5490() != 0) {
         vector_clear(*(s32 *) (rain + 0x20));
     }
@@ -272,7 +272,7 @@ void fxrain_entrypoint_9(u8 *rain)
     rain[0x1C] = rain[0x1C] + 1;
     if (rain[0x1C] < vector_size(*(s32 *) (rain + 0x20))) {
         max_dist = 2200.0f;
-        if (max_dist * max_dist < func_800EEB40(vector_at(*(s32 *) (rain + 0x20), rain[0x1C]), cam_pos)) {
+        if (max_dist * max_dist < ml_vec3f_distance_sq(vector_at(*(s32 *) (rain + 0x20), rain[0x1C]), cam_pos)) {
             vector_erase(*(s32 *) (rain + 0x20), rain[0x1C]);
         }
     } else {
@@ -305,7 +305,7 @@ void fxrain_entrypoint_9(u8 *rain)
             *(f32 *) (rain + 0x38) = 0.01f;
         }
     }
-    if (func_800F1574((f32 *) (rain + 0x2C), dt) != 0) {
+    if (ml_timer_update((f32 *) (rain + 0x2C), dt) != 0) {
         if (*(s32 *) (rain + 0x28) == 1 && func_800A5490() == 0 && rain[0x30] != 4) {
             func_80800000_fxrain(rain);
         }

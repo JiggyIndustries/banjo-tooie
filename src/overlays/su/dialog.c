@@ -25,16 +25,16 @@ s32 func_80800000_sudialog(DialogEntry *entries, s32 flag_id)
 int sudialog_entrypoint_0(s32 flag_id, s32 unk_0)
 {
     s32 index;
-    if (func_800DA298(flag_id)) {
+    if (flag_getValue(flag_id)) {
         return 0;
     }
     index = func_80800000_sudialog(&D_808000E0_sudialog, flag_id);
     if (index != -1) {
         if (func_800C05B8(*(s16 *) ((char *) D_808000E2_sudialog + index * 4), unk_0, 0, 0, 0,
                           0, 0)) {
-            func_800DA544(flag_id);
+            flag_setValueTrue(flag_id);
         }
-        func_800DA298(flag_id);
+        flag_getValue(flag_id);
     } else {
         return 0;
     }

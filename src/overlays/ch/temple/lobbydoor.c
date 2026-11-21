@@ -5,7 +5,7 @@
 extern void *D_808003A0_chtemplelobbydoor;
 extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
 extern void _chdoormake_entrypoint_5(Actor *, f32);
-extern s32 func_800C6E38(s32);
+extern s32 ability_getValue(s32);
 extern void _subaddiedialog_entrypoint_7(s32, s32, void *);
 extern void func_800F7B9C(s32, u32);
 extern void _bsfirstp_entrypoint_18();
@@ -23,7 +23,7 @@ void func_8080000C_chtemplelobbydoor(Actor *actor)
     s32 not_banjo_kazooie;
     if (func_800EA090() == 1) {
         too_few_statues = func_800D035C(5) < 20;
-        not_banjo_kazooie = func_800F5410(0) != 1;
+        not_banjo_kazooie = character_getTransform(0) != 1;
         if (too_few_statues || not_banjo_kazooie)
             func_80101FDC(actor, 1);
     }
@@ -81,7 +81,7 @@ void func_808000E4_chtemplelobbydoor(s32 actor)
     } D_808003E8_chtemplelobbydoor = {0x190, 0xF37, 0xF38, 0,   0x101, 0x120A,
                                       0,     0xB2,  0,     0xA, 0x4000};
 
-    if (func_800C6E38(0x15)) {
+    if (ability_getValue(0x15)) {
         D_808003E8_chtemplelobbydoor.a = 0xF39;
         D_808003E8_chtemplelobbydoor.b = 0xF39;
     }
@@ -92,18 +92,18 @@ void func_80800134_chtemplelobbydoor(actor, msg_data) Actor *actor;
 s32 msg_data;
 {
     u8 *state;
-    state = (u8 *) func_80100094(actor, 0);
+    state = (u8 *) actor_getAdditionalMem(actor, 0);
     *state = 0;
     switch (func_800EA090()) {
         case 1:
-            if (func_800C6E38(0x15) && func_8009E958() == 1 && !func_800DA9E4(0x6B8, 1)) {
+            if (ability_getValue(0x15) && func_8009E958() == 1 && !func_800DA9E4(0x6B8, 1)) {
                 *state = 1;
                 _capod_entrypoint_13(actor->unk0, 0, 3, 0x2020);
-                func_800F49D4(func_800F54E4(), _bsfirstp_entrypoint_18, 0);
+                func_800F49D4(character_getActiveIndex(), _bsfirstp_entrypoint_18, 0);
             }
             break;
         case 2:
-            if (!func_800DA298(0x36F)) {
+            if (!flag_getValue(0x36F)) {
                 func_800C9CD0(0.8f, actor->unk0, 0xF50, 2, 0, 0xB2);
                 _capod_entrypoint_13(actor->unk0, 0, 1, 0x2020);
             }
@@ -116,7 +116,7 @@ s32 func_80800248_chtemplelobbydoor(Actor *actor, s32 msg, s32 msg_data)
     u8 *state;
     s32 player;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x49:
             func_80800134_chtemplelobbydoor(actor, msg_data);
@@ -124,13 +124,13 @@ s32 func_80800248_chtemplelobbydoor(Actor *actor, s32 msg, s32 msg_data)
         case 0x2E:
             switch (*(s16 *) &msg_data) {
                 case 0xF39:
-                    func_8010108C(actor, 7, 0);
+                    event_sendToActor(actor, 7, 0);
                     return 1;
                 case 0xF50:
-                    func_800F7B9C(func_800F54E4(), 0x73);
-                    func_800F7F98(func_800F54E4(), 0);
+                    func_800F7B9C(character_getActiveIndex(), 0x73);
+                    func_800F7F98(character_getActiveIndex(), 0);
                     _capod_entrypoint_14();
-                    func_800F7B9C(func_800F54E4(), 0x99);
+                    func_800F7B9C(character_getActiveIndex(), 0x99);
                     return 1;
             }
         case 0x77:
@@ -139,7 +139,7 @@ s32 func_80800248_chtemplelobbydoor(Actor *actor, s32 msg, s32 msg_data)
                 state[0] = 0;
                 func_800F7B9C(player, 0x73);
                 _capod_entrypoint_14();
-                func_800F7B9C(func_800F54E4(), 0x99);
+                func_800F7B9C(character_getActiveIndex(), 0x99);
                 return 1;
             }
     }

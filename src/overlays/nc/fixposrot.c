@@ -2,10 +2,10 @@
 // target or a camera-database node; on exit it restores the dynamic camera and the letterbox.
 #include "common.h"
 
-extern void func_800EFD24(void *);
+extern void ml_vec3f_clear(void *);
 extern void *heap_alloc(int);
 extern void func_800F18FC();
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void func_800C53EC(int, int);
 extern void func_8010F9C0(s32, int);
 extern void *func_8011001C();
@@ -15,8 +15,8 @@ void *ncfixposrot_entrypoint_0()
 {
     void *state;
     state = heap_alloc(0x1C);
-    func_800EFD24(state);
-    func_800EFD24((char *) state + 0xC);
+    ml_vec3f_clear(state);
+    ml_vec3f_clear((char *) state + 0xC);
     *(s16 *) ((char *) state + 0x18) = 0;
     return state;
 }
@@ -30,23 +30,23 @@ void ncfixposrot_entrypoint_1(void *state)
 void ncfixposrot_entrypoint_2(u8 *state, s32 target)
 {
     func_800F18FC(target, state, state + 0xC, target);
-    *(f32 *) (state + 0xC) = func_800136E4(-*(f32 *) (state + 0xC));
+    *(f32 *) (state + 0xC) = ml_normalizeAngle_f(-*(f32 *) (state + 0xC));
     *(f32 *) (state + 0x14) = 0.0f;
 }
 
 void ncfixposrot_entrypoint_3(void *state, f32 roll)
 {
-    *(f32 *) ((u8 *) state + 0x14) = func_800136E4(roll);
+    *(f32 *) ((u8 *) state + 0x14) = ml_normalizeAngle_f(roll);
 }
 
 int ncfixposrot_entrypoint_4(s32 state[3])
 {
-    func_800EE7F8(&state[3]);
+    ml_vec3f_copy(&state[3]);
 }
 
 void ncfixposrot_entrypoint_5()
 {
-    func_800EE7F8();
+    ml_vec3f_copy();
 }
 
 s32 ncfixposrot_entrypoint_6(s32 state, s32 camera)
@@ -87,8 +87,8 @@ s32 ncfixposrot_entrypoint_10(s32 camera, s32 pos, s32 rot)
 
     func_8010F9C0(camera, 3);
     state = func_8011001C(camera);
-    func_800EE7F8(state, pos);
-    func_800EE7F8(state + 0xC, rot);
+    ml_vec3f_copy(state, pos);
+    ml_vec3f_copy(state + 0xC, rot);
 }
 
 s32 ncfixposrot_entrypoint_11(s32 camera, s32 pos, s32 target)
@@ -97,20 +97,20 @@ s32 ncfixposrot_entrypoint_11(s32 camera, s32 pos, s32 target)
 
     func_8010F9C0(camera, 3);
     state = func_8011001C(camera);
-    func_800EE7F8(state, pos);
+    ml_vec3f_copy(state, pos);
     ncfixposrot_entrypoint_2(state, target);
 }
 
 s32 ncfixposrot_entrypoint_12(s32 state, s32 out_pos)
 {
     // Matching: `| 0` is needed for the match.
-    func_800EE7F8(out_pos | 0, state | 0);
+    ml_vec3f_copy(out_pos | 0, state | 0);
 }
 
 int ncfixposrot_entrypoint_13(s32 state, s32 out_rot)
 {
     // Matching: `| 0` is needed for the match.
-    func_800EE7F8(out_rot | 0, state + 0xC);
+    ml_vec3f_copy(out_rot | 0, state + 0xC);
 }
 
 // Starts the letterbox.

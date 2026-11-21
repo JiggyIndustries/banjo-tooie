@@ -15,9 +15,9 @@ void func_80800000_bskazwingwhack(PlayerState *self, f32 wing_pos[3], f32 arg2, 
     f32 self_pos[3];
 
     emitter = func_800B5BE4(0xA);
-    func_8009C128(self, self_pos);
-    func_800BA77C(emitter, 0, func_800136E4(func_800F1DF4(self_pos, wing_pos) + arg2), arg3);
-    if (func_8009EA2C() != 0) {
+    player_getCoords(self, self_pos);
+    func_800BA77C(emitter, 0, ml_normalizeAngle_f(func_800F1DF4(self_pos, wing_pos) + arg2), arg3);
+    if (bs_getDragonKazooieState() != 0) {
         func_800BA670(emitter, 0x619);
     } else {
         func_800BA670(emitter, 0x618);
@@ -46,8 +46,8 @@ void func_80800148_bskazwingwhack(PlayerState *self)
     yaw_setVelocityBounded(self, 400.0f, 7.5f);
     baflag_set(self, BA_FLAG_36);
     baflag_set(self, BA_FLAG_5_HAS_PECKED);
-    self->unk16C = func_8009BB5C(self);
-    self->unk16C = func_800F13F0(self->unk16C, 1200.0f);
+    self->unk16C = baphysics_get_horizontal_velocity(self);
+    self->unk16C = ml_min_f(self->unk16C, 1200.0f);
     baphysics_set_target_horizontal_velocity(self, self->unk16C);
     func_800931AC(self, 3);
     func_8009328C(self, yaw_get(self));
@@ -72,9 +72,9 @@ void func_80800278_bskazwingwhack(PlayerState *self)
     baphysics_set_target_yaw(self, yaw_get(self));
     anim_time = baanim_getTimer(self);
     if (anim_time < 0.5f) {
-        radius = func_800F10B4(anim_time, 0.0f, 0.15f, self->unk170, 80.0f);
+        radius = ml_map_f(anim_time, 0.0f, 0.15f, self->unk170, 80.0f);
     } else {
-        radius = func_800F10B4(anim_time, 0.8f, 0.6f, self->unk170, 80.0f);
+        radius = ml_map_f(anim_time, 0.8f, 0.6f, self->unk170, 80.0f);
     }
     // Matching: extra copy of the anim timer.
     timer = anim_time;
@@ -178,7 +178,7 @@ void func_80800580_bskazwingwhack(PlayerState *self)
         baflag_set(self, BA_FLAG_36);
     } else if ((anim_timer > 0.317f) && (anim_timer < 0.4f)) {
         func_800F3BD0(self, 9, wing_pos);
-        func_80800000_bskazwingwhack(self, wing_pos, func_800136E4(295.0f), 180.0f);
+        func_80800000_bskazwingwhack(self, wing_pos, ml_normalizeAngle_f(295.0f), 180.0f);
         baflag_set(self, BA_FLAG_36);
     } else if ((anim_timer > 0.58f) && (anim_timer < 0.7f)) {
         func_800F3BD0(self, 7, wing_pos);

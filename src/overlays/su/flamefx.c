@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern void func_80100074(s32, s32, s32);
-extern u8 *func_80100094(s32, s32);
+extern u8 *actor_getAdditionalMem(s32, s32);
 // Component data layout: 0x20-byte header (settings), then particles of 0x30 bytes each.
 typedef struct FlameFxSettings {
     f32 spread;
@@ -24,10 +24,10 @@ typedef struct FlameFxParticle {
     f32 scale;
     u8 frame;
 } FlameFxParticle;
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern f32 func_800F1DF4(f32 *, f32 *);
 extern void func_800EFCD8(f32 *, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 typedef struct FlameEffectNode {
     u8 pad_0[0x18];
     f32 pos[3];
@@ -45,8 +45,8 @@ typedef struct FlameEffectDrawState {
     FlameEffectNode particles[1];
 } FlameEffectDrawState;
 extern s32 func_800E3E8C(f32 *, f32);
-extern void *func_800D674C(s32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void *asset_load(s32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800E2720(void *, s32, s32, f32 *, f32 *, s32);
 
 void suflamefx_entrypoint_0(actor, unk_1, count, sprite_id) s32 actor;
@@ -56,7 +56,7 @@ s16 sprite_id;
 {
     u8 *fx;
     func_80100074(actor, unk_1, count * 0x30 + 0x20);
-    fx = func_80100094(actor, unk_1);
+    fx = actor_getAdditionalMem(actor, unk_1);
     *(s16 *) (fx + 0x18) = sprite_id;
     fx[0x1B] = count;
 }
@@ -76,7 +76,7 @@ void suflamefx_entrypoint_2(u8 *fx, s32 pos)
     s32 frame;
     u8 *particle;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     particle = fx + 0x20;
     for (i = 0; i < fx[0x1B]; i++, particle += 0x30) {
 
@@ -102,7 +102,7 @@ if (fx[0x1A] == 0xFF) {
         particle[0x2C] = frame + 1;
 
 }
-func_800EE780(particle + 0x18, particle, particle + 0xC);
+ml_vec3f_sum(particle + 0x18, particle, particle + 0xC);
 }
 }
 
@@ -116,12 +116,12 @@ void suflamefx_entrypoint_3(FlameEffectDrawState *fx, void *gfx)
 
     particle = fx->particles;
     if (func_800E3E8C(particle->pos, 250.0f)) {
-        sprite = func_800D674C(fx->sprite_id);
+        sprite = asset_load(fx->sprite_id);
         func_800E2588(1);
         func_800E2594(gfx, sprite);
         for (i = 0; i < fx->count; i++, particle++) {
             if (particle->scale > 0.05f) {
-                func_800EFA4C(scale_vec, particle->scale, particle->scale, particle->scale);
+                ml_vec3f_assign_value(scale_vec, particle->scale, particle->scale, particle->scale);
                 func_800E2720(gfx, particle->frame, 0, particle->pos, scale_vec, 255);
             }
 
@@ -168,7 +168,7 @@ void suflamefx_entrypoint_7(u8 *fx, f32 *pos, f32 min_scale, f32 max_scale, f32 
     *(f32 *) (fx + 0x14) = -0.03f;
     fx[0x1C] = 0;
     if (fx[0x1A] == 0xFF) {
-        fx[0x1D] = func_800AF5A0(func_800D674C(*(s16 *) (fx + 0x18))) - 1;
+        fx[0x1D] = func_800AF5A0(asset_load(*(s16 *) (fx + 0x18))) - 1;
     } else {
         fx[0x1D] = 0xFF;
     }
@@ -176,7 +176,7 @@ void suflamefx_entrypoint_7(u8 *fx, f32 *pos, f32 min_scale, f32 max_scale, f32 
     for (i = 0; i < fx[0x1B]; i++, particle += 0x30) {
         func_80800428_suflamefx((struct FlameFxSettings *) fx,
                                 (struct FlameFxParticle *) particle, pos);
-        *(f32 *) (particle + 0x28) = func_800DC178(0.0f, *(f32 *) (fx + 4));
+        *(f32 *) (particle + 0x28) = rand_fBounded(0.0f, *(f32 *) (fx + 4));
     }
 }
 
@@ -186,16 +186,16 @@ void func_80800428_suflamefx(FlameFxSettings *fx, FlameFxParticle *particle, f32
     f32 cam_pos[3];
     f32 angle;
 
-    particle->offset[1] = func_800DC178(0.0f, 20.0f);
-    particle->rise_accel = func_800DC178(fx->rise_min, fx->rise_max);
-    particle->scale = func_800DC178(fx->min_scale, fx->max_scale);
+    particle->offset[1] = rand_fBounded(0.0f, 20.0f);
+    particle->rise_accel = rand_fBounded(fx->rise_min, fx->rise_max);
+    particle->scale = rand_fBounded(fx->min_scale, fx->max_scale);
     if (fx->frame == 0xFF) {
-        particle->frame = func_800DC128(0, fx->max_frame);
+        particle->frame = rand_iBounded(0, fx->max_frame);
     } else {
         particle->frame = fx->frame;
     }
-    func_800EE7F8(particle->origin, pos);
+    ml_vec3f_copy(particle->origin, pos);
     func_800E3980(cam_pos);
     angle = func_800F1DF4(particle->origin, cam_pos);
-    func_800EFCD8(particle->offset, func_800DC178(-90.0f, 90.0f) + angle, fx->spread);
+    func_800EFCD8(particle->offset, rand_fBounded(-90.0f, 90.0f) + angle, fx->spread);
 }

@@ -22,7 +22,7 @@ extern s32 D_808007C4_chamazonstadiumguard[];
 extern s32 D_808007D0_chamazonstadiumguard[];
 extern u8 D_80800748_chamazonstadiumguard[];
 extern u8 D_80800754_chamazonstadiumguard[];
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern void _suexpression_entrypoint_10(void *, Unk80132ED0 *, s32);
 extern s32 func_80101DDC(Actor *);
 extern void func_80102424(Actor *, s32);
@@ -32,7 +32,7 @@ extern s32 _subaddieskeleton_entrypoint_2(Unk80132ED0 *, s32, f32 *);
 extern void func_80103014(Actor *);
 extern void func_801020DC(Actor *, s32);
 extern s32 func_800DB9B0(void);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern s32 _chbadshad_entrypoint_2(Actor *, s32, f32, f32 *);
 extern s32 _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
 extern void _sudeflect_entrypoint_4(s32, f32 *);
@@ -67,8 +67,8 @@ void func_80800028_chamazonstadiumguard(Actor *actor)
     f32 *pos;
 
     solid = 0;
-    if (func_80100094(actor, 1)) {
-        _suexpression_entrypoint_10(func_80100094(actor, 1), actor->unk0, 0);
+    if (actor_getAdditionalMem(actor, 1)) {
+        _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
     }
     switch (actor->unk70_10) {
         case 1:
@@ -113,7 +113,7 @@ void func_80800028_chamazonstadiumguard(Actor *actor)
             func_80800648_chamazonstadiumguard(actor);
             pos = actor->position;
             if (!func_800DB9B0() && !func_8010CAC0(pos, 3000) && !actor->unk7C_12) {
-                func_800EE7F8(pos, (f32 *) &actor->actorData[4]);
+                ml_vec3f_copy(pos, (f32 *) &actor->actorData[4]);
                 func_80103014(actor);
                 func_80102424(actor, 1);
             }
@@ -145,7 +145,7 @@ void func_80800028_chamazonstadiumguard(Actor *actor)
 
 void func_808002F4_chamazonstadiumguard(Actor *arg0)
 {
-    if (func_80100094(arg0, 1) != 0) {
+    if (actor_getAdditionalMem(arg0, 1) != 0) {
         _suexpression_entrypoint_8(arg0, 1);
     }
 }
@@ -173,10 +173,10 @@ s32 func_80800328_chamazonstadiumguard(Actor *actor, s32 msg, AmazonGuardMessage
             break;
         case 0x29:
             _suexpression_entrypoint_7(actor, 1, 0x30);
-            _suexpression_entrypoint_12((void *) func_80100094(actor, 1), 65.0f, 15.0f);
+            _suexpression_entrypoint_12((void *) actor_getAdditionalMem(actor, 1), 65.0f, 15.0f);
             break;
         case 0x2A:
-            if (func_80100094(actor, 1))
+            if (actor_getAdditionalMem(actor, 1))
                 _suexpression_entrypoint_8(actor, 1);
             break;
         default:
@@ -227,7 +227,7 @@ void func_80800530_chamazonstadiumguard(s32 actor)
         }
         state = func_8010D278();
         if (state == 8) {
-            if (func_800DA298(0x59) != 0) {
+            if (flag_getValue(0x59) != 0) {
                 state = 5;
             } else {
                 state = 2;

@@ -2,8 +2,8 @@
 // all other players and was not the last one used.
 #include "common.h"
 
-extern f32 func_800DC0C0(void);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_f(void);
+extern f32 rand_fBounded(f32, f32);
 extern f32 func_800EFC7C(f32 *, f32 *);
 
 void *B_80800300_sudeathmatch[40];
@@ -28,9 +28,9 @@ s32 sudeathmatch_entrypoint_0(s32 player, f32 *out_pos, f32 *out_rot)
 
     i = 0;
     other_count = 0;
-    for (; i < func_800F5898(); i++) {
+    for (; i < character_getMaxCharacters(); i++) {
         if (i != player && (alive = func_800F6438(i))) {
-            func_800F5A00(i, other_pos[other_count++].f);
+            character_getCoords(i, other_pos[other_count++].f);
         }
     }
     spawn_count = _gccubesearch_entrypoint_9(0x2B7, B_80800300_sudeathmatch, 40);
@@ -43,7 +43,7 @@ s32 sudeathmatch_entrypoint_0(s32 player, f32 *out_pos, f32 *out_rot)
     spawn_count--;
     B_808003A0_sudeathmatch[B_808003C8_sudeathmatch] = B_808003A0_sudeathmatch[spawn_count];
     while (spawn_count > 0) {
-        pick = func_800DC0C0() * (spawn_count - 0.5f);
+        pick = rand_f() * (spawn_count - 0.5f);
         spawn_idx = B_808003A0_sudeathmatch[pick];
         prop = B_80800300_sudeathmatch[spawn_idx];
         _gspropctrl_entrypoint_11(prop, spawn_pos.f);
@@ -60,10 +60,10 @@ s32 sudeathmatch_entrypoint_0(s32 player, f32 *out_pos, f32 *out_rot)
         if (i == other_count) {
             radius = _gspropctrl_entrypoint_8(prop);
             yaw = _gspropctrl_entrypoint_12(prop);
-            offset.pos.x = func_800DC178(-1.0f, 1.0f) * radius;
+            offset.pos.x = rand_fBounded(-1.0f, 1.0f) * radius;
             offset.pos.y = 0.0f;
-            offset.pos.z = func_800DC178(-1.0f, 1.0f) * radius;
-            func_800EE780(out_pos, spawn_pos.f, offset.f);
+            offset.pos.z = rand_fBounded(-1.0f, 1.0f) * radius;
+            ml_vec3f_sum(out_pos, spawn_pos.f, offset.f);
             out_rot[0] = out_rot[2] = 0.0f;
             out_rot[1] = yaw;
             B_808003C8_sudeathmatch = spawn_idx;

@@ -5,7 +5,7 @@
 
 extern void func_80115870(s32, f32);
 extern f32 _ncbawaypoint_entrypoint_3(void *, f32 *, f32 *);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 func_80113978(void *, s32, s32);
 extern f32 func_80115358(void *, f32);
 extern f32 _baswim_entrypoint_14(PlayerState *);
@@ -13,11 +13,11 @@ extern f32 func_800EEBF0(f32 *, f32 *, f32);
 extern f32 func_8009BFCC(PlayerState *);
 extern f32 func_800F1DCC(f32, f32);
 extern f32 yaw_get(PlayerState *);
-extern f32 func_80013728(f32);
+extern f32 ml_absNormalizeAngle_f(f32);
 extern f32 func_80115750(void *, f32);
 extern f32 func_80112C3C(void *, f32);
 extern f32 func_801155E8(void *);
-extern PlayerState *func_800F53D0(s32);
+extern PlayerState *character_getPlayerState(s32);
 
 s32 ncbaswim_entrypoint_0()
 {
@@ -61,19 +61,19 @@ void ncbaswim_entrypoint_3(u8 *cam)
     } else {
         waypoint_dist = 0.0f;
     }
-    func_800EFB24(offset.f, cam_pos.f, focus.f);
-    total_dist = func_800EEF94(offset.f) + waypoint_dist;
+    ml_getdiff_vec3f(offset.f, cam_pos.f, focus.f);
+    total_dist = ml_vec3f_magnitude(offset.f) + waypoint_dist;
     func_800F1A88(offset.f, angles);
     angles[0] += func_80113978(cam, 1, 1);
     dist = func_80115358(cam, total_dist);
-    player = func_800F53D0(func_80110840(cam));
+    player = character_getPlayerState(func_80110840(cam));
     func_80110818(cam, cam_rot.f);
     speed = _baswim_entrypoint_14(player);
     player_pitch = func_800F1DCC(180.0f, func_8009BFCC(player));
     // Matching: empty block steers IDO's register allocation.
     if (cam) {
     }
-    yaw_diff = func_80013728(cam_rot.pos.y - yaw_get(player) - 180.0f);
+    yaw_diff = ml_absNormalizeAngle_f(cam_rot.pos.y - yaw_get(player) - 180.0f);
     // Matching: empty block steers IDO's register allocation.
     if (player_pitch) {
     }
@@ -82,7 +82,7 @@ void ncbaswim_entrypoint_3(u8 *cam)
     } else if (yaw_diff < -90.0f) {
         yaw_diff = -180.0f - yaw_diff;
     }
-    pitch_diff = func_80013728(cam_rot.pos.x - player_pitch);
+    pitch_diff = ml_absNormalizeAngle_f(cam_rot.pos.x - player_pitch);
     if (pitch_diff > 90.0f) {
         pitch_diff = 180.0f - pitch_diff;
     } else if (pitch_diff < -90.0f) {
@@ -95,7 +95,7 @@ void ncbaswim_entrypoint_3(u8 *cam)
     angles[1] = func_80112C3C(cam, angles[1]);
     dist -= waypoint_dist;
     func_800EEBF0(offset.f, angles, dist);
-    func_800EE780(cam_pos.f, focus.f, offset.f);
+    ml_vec3f_sum(cam_pos.f, focus.f, offset.f);
     if (func_80111CC8(cam, cam_pos.f)) {
         if (func_801138A0(cam)) {
             if (func_801138F4(cam)) {

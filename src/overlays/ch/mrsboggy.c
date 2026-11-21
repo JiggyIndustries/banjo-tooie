@@ -40,11 +40,11 @@ int chmrsboggy_entrypoint_0()
 void func_8080000C_chmrsboggy(actor) Actor *actor;
 {
     if (func_800DA980(0x8C, 3) == 3) {
-        if (func_800DA298(0x1CD)) {
-            func_800FFAB0(actor);
+        if (flag_getValue(0x1CD)) {
+            actor_mark_delete(actor);
             return;
         }
-        func_800DA524(0x8B);
+        flag_setValueFalse(0x8B);
         func_80102424(actor, 6);
     }
     func_80105A9C(actor, 350.0f);
@@ -83,7 +83,7 @@ void func_80800088_chmrsboggy(actor) Actor *actor;
             break;
         case 5:
             if (func_80101DDC(actor)) {
-                func_800F82D4(func_800F54E4(), 0);
+                func_800F82D4(character_getActiveIndex(), 0);
                 if (func_800DA980(0x8C, 3) == 3) {
                     func_80800910_chmrsboggy(actor, 0x4B, 0x10);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x109E, 0x4E, pos, 0x3E);
@@ -100,7 +100,7 @@ void func_80800088_chmrsboggy(actor) Actor *actor;
             func_80105230(actor, 0);
             if (func_80105A5C(actor)) {
                 func_80800790_chmrsboggy(actor);
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
     }
 }
@@ -128,11 +128,11 @@ int func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
         case 0x31:
             if (actor->unk70_10 == 2)
                 return 0;
-            func_800DA544(0x8B);
+            flag_setValueTrue(0x8B);
             func_80102424(actor, 3);
             func_808007CC_chmrsboggy(actor, 3, 1);
             _subaddiedialog_entrypoint_11(actor->unk0, 0x109D, 6, actor->position, 0x3E);
-            func_800F82D4(func_800F54E4(), 2);
+            func_800F82D4(character_getActiveIndex(), 2);
             return 1;
         case 0x29:
             func_808004F4_chmrsboggy(actor);
@@ -156,7 +156,7 @@ int func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
             break;
         case 0x23:
             if (func_800DA980(0x8C, 3) == 3) {
-                func_800DA524(0x8B);
+                flag_setValueFalse(0x8B);
                 func_80102424(actor, 6);
             }
             break;
@@ -209,12 +209,12 @@ void func_808005D8_chmrsboggy(u8 *actor, s32 dialog_id, s32 unk_2)
         func_80102FE8(actor, 0);
         func_80102424(actor, 8);
         _subaddieDll_entrypoint_4(actor, 1);
-        func_800D1000(0x1B, 1, actor + 4, 0, 0);
-        func_800DA544(0x1CD);
-        func_800DA524(0xB8);
-        func_800DA524(0xB9);
-        func_800DA524(0xBA);
-        func_800DA524(0x8B);
+        collectable_spawnItem(0x1B, 1, actor + 4, 0, 0);
+        flag_setValueTrue(0x1CD);
+        flag_setValueFalse(0xB8);
+        flag_setValueFalse(0xB9);
+        flag_setValueFalse(0xBA);
+        flag_setValueFalse(0x8B);
         func_80800878_chmrsboggy(actor, 0xE, 0x31, 0);
         return;
     }

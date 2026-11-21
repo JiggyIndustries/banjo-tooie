@@ -19,7 +19,7 @@ typedef struct {
     u8 timed;
     u8 unk_23;
 } DeathmatchFlags1312;
-extern s16 func_800F0D90();
+extern s16 ml_clamp_i();
 typedef struct {
     u8 pad_0[0x20];
     u8 current;
@@ -112,7 +112,7 @@ void badeathmatch_entrypoint_3(PlayerState *player)
     DeathmatchFlags1312 *state;
     u8 unk_1;
 
-    if (func_800A3274() != 0x11 && bs_getCurrentState(player) != 0xD7) {
+    if (player_getTransformation() != 0x11 && bs_getCurrentState(player) != 0xD7) {
         state = *(DeathmatchFlags1312 **) ((u8 *) player + 0x158);
         if (!state->unlimited) {
             unk_1 = state->unk_23;
@@ -164,7 +164,7 @@ s16 badeathmatch_entrypoint_5(u8 *player, s32 egg, s32 delta)
     }
     value = *(s16 *) (entry + 0x10) + delta;
     *(s16 *) (*(u8 **) (player + 0x158) + egg * 2 + 0x10) =
-        func_800F0D90(value, 0, max_ammo, player);
+        ml_clamp_i(value, 0, max_ammo, player);
     if (delta > 0) {
         state = *(u8 **) (player + 0x158);
         value = egg * 16;
@@ -208,7 +208,7 @@ void badeathmatch_entrypoint_8(PlayerState *player, f32 duration)
         (*(u8 **) ((u8 *) player + 0x158))[0x22] = 0;
     _batimer_set(player, 0xD, duration);
     if (!(*(u8 **) ((u8 *) player + 0x158))[0x21])
-        func_80101180(0x1CD, 0x76, 0);
+        event_sendToActorsOfType(0x1CD, 0x76, 0);
 }
 
 s32 badeathmatch_entrypoint_9(DeathmatchPlayer1446 *player, s32 egg)

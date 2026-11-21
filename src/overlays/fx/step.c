@@ -7,7 +7,7 @@ extern void func_800C35E8(u8, void *);
 extern void func_800C3BDC(u8);
 extern int func_800C3058(u8, unsigned int);
 extern void func_800C31DC(u8, f32);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 typedef struct {
     s32 unk_0;
     f32 pos[3];
@@ -76,7 +76,7 @@ void func_80800078_fxstep(u8 *state, s32 sound_id, f32 pitch, f32 pitch_range, s
     u8 source;
 
     half_range = pitch_range * 0.5f;
-    rand_pitch = func_800DC178(pitch - half_range, pitch + half_range);
+    rand_pitch = rand_fBounded(pitch - half_range, pitch + half_range);
     if (state[0x26])
         source = state[0x24];
     else
@@ -100,7 +100,7 @@ void func_8080012C_fxstep(FxStepState *state, s32 sound_a, s32 sound_b, f32 pitc
 
     pitch = state->foot ? pitch_a : pitch_b;
     half_range = pitch_range * 0.5f;
-    pitch = func_800DC178(pitch - half_range, pitch + half_range);
+    pitch = rand_fBounded(pitch - half_range, pitch + half_range);
     sound = state->foot ? sound_a : sound_b;
     source = state->foot ? state->source_a : state->source_b;
     func_800C35E8(source, state->pos);
@@ -194,7 +194,7 @@ void *fxstep_entrypoint_1(void)
     state[0x25] = func_800C2E04();
     func_800C330C(state[0x25], 3);
     func_800C3418(state[0x25], 0);
-    func_800EFD24((f32 *) (state + 4));
+    ml_vec3f_clear((f32 *) (state + 4));
     fxstep_entrypoint_4(state, 0, 0);
     fxstep_entrypoint_5(state, 0, 0.0f);
     fxstep_entrypoint_7(state, 0, 0);
@@ -233,7 +233,7 @@ s32 fxstep_entrypoint_6(s32 *state)
     offset = 1;
     {
         pos = state + offset;
-        func_800EE7F8(pos);
+        ml_vec3f_copy(pos);
     }
 }
 
@@ -290,7 +290,7 @@ if (fxstep_entrypoint_15(surface, variant, &sound, &volume, &pitch)) {
     func_800C330C(source, 1);
     func_800C35E8(source, pos);
     func_800C301C(source, sound);
-    func_800C31DC(source, func_800DC178(-0.05f, 0.05f) + pitch);
+    func_800C31DC(source, rand_fBounded(-0.05f, 0.05f) + pitch);
     func_800C3058(source, volume);
     func_800C3584(source, (f32) range_min, (f32) range_max);
     func_800C3BDC(source);
@@ -317,7 +317,7 @@ if (surface == D_80800830_fxstep[i].id) {
         *out_pitch = D_80800830_fxstep[i].high;
         *out_sound = D_80800830_fxstep[i].second;
     }
-    *out_pitch += func_800DC178(-0.05f, 0.05f);
+    *out_pitch += rand_fBounded(-0.05f, 0.05f);
     *out_volume = D_80800830_fxstep[i].count;
     return 1;
 }

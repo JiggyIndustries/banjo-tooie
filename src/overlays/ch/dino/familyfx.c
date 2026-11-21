@@ -3,12 +3,12 @@
 #include "common.h"
 
 extern void func_800EEC30(f32 *, f32, f32, f32);
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern s32 func_801022E4(Actor *);
 extern s32 func_80101E14(Actor *, f32);
-extern s32 func_800EA05C(void);
-extern f32 func_800DC178(f32, f32);
+extern s32 map_getCurrent(void);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800C4140(s32, f32 *, s32);
 extern void _subaddieskeleton_entrypoint_0(Actor *, s32, f32 *);
 typedef struct {
@@ -47,7 +47,7 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
             }
 
             if (func_80101E14(actor, 0.4f)) {
-                in_cave = func_800EA05C() == 0x118;
+                in_cave = map_getCurrent() == 0x118;
 
                 _subaddieskeleton_entrypoint_0(actor, 0x10, foot_pos);
 
@@ -106,7 +106,7 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
             }
 
             if (func_80101E14(actor, 0.76f)) {
-                func_800C4140(((u16) (u32) (func_800DC178(1.0f, 1.1f) * 1023.0f) << 21) + 0xDAD33,
+                func_800C4140(((u16) (u32) (rand_fBounded(1.0f, 1.1f) * 1023.0f) << 21) + 0xDAD33,
                               (char *) actor + 4, 0x07D0012C);
             }
             break;
@@ -118,8 +118,8 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
             f32 pos_bone_14[3];
             f32 pos_bone_10[3];
             f32 pos_bone_6[3];
-            in_cave = func_800EA05C() == 0x118;
-            has_dust_map = func_800EA05C() == 0x114 || in_cave;
+            in_cave = map_getCurrent() == 0x118;
+            has_dust_map = map_getCurrent() == 0x114 || in_cave;
 
             if (func_80101E14(actor, 0.49f)) {
                 _subaddieskeleton_entrypoint_0(actor, 0x1E, pos_bone_1e);
@@ -210,7 +210,7 @@ void chdinofamilyfx_entrypoint_0(Actor *actor)
             }
 
             if (sound_variant != 0) {
-                in_cave = func_800EA05C() == 0x118;
+                in_cave = map_getCurrent() == 0x118;
 
                 _subaddieskeleton_entrypoint_0(actor, 0x10, bone_pos);
 
@@ -277,8 +277,8 @@ void func_80800A28_chdinofamilyfx(f32 *pos, f32 param_1, s32 param_2, void *part
     func_800EEC30(range_b, 25.0f, param_1, 300.0f);
     func_800BA930(emitter, (s16) (s32) range_a[0], (s16) (s32) range_a[1], (s16) (s32) range_a[2],
                   (s32) range_b[0], (s32) range_b[1], (s32) range_b[2]);
-    func_800EF334(range_a, -0.5f);
-    func_800EF334(range_b, -0.5f);
+    ml_vec3f_apply_scale(range_a, -0.5f);
+    ml_vec3f_apply_scale(range_b, -0.5f);
     func_800BA450(emitter, (s16) (s32) range_a[0], -200, (s16) (s32) range_a[2], (s32) range_b[0],
                   -400, (s32) range_b[2]);
     func_800BABB8(emitter, pos, NULL, 1.0f, particle_cfg);

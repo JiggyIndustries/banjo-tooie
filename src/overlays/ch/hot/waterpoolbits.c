@@ -12,7 +12,7 @@ extern void _chdoormake_entrypoint_5(Actor *, f32);
 extern void _chdoormake_entrypoint_6(Actor *, f32);
 extern u8 D_80800A5C_chhotwaterpoolbits[];
 extern u8 D_80800A50_chhotwaterpoolbits[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern void func_800F3214(f32 *, void *, void *, f32);
 extern u8 D_80800A68_chhotwaterpoolbits[];
@@ -29,12 +29,12 @@ typedef struct {
     u16 subtype : 9;
     u16 pad_76 : 7;
 } PoolS;
-extern void func_800FFAB0(PoolS *);
-extern void func_800EE7F8();
+extern void actor_mark_delete(PoolS *);
+extern void ml_vec3f_copy();
 extern s32 D_80800A88_chhotwaterpoolbits[];
 extern s32 D_80800AC0_chhotwaterpoolbits[];
 extern s32 D_80800AD8_chhotwaterpoolbits[];
-extern f32 func_800F5628(s32);
+extern f32 character_getGroundHeight(s32);
 // Registers the vertex recolour callback on the map layer.
 void func_80800528_chhotwaterpoolbits();
 extern void func_80102EC0(), func_80107C2C(), func_8010A730(), func_80800204_chhotwaterpoolbits();
@@ -71,11 +71,11 @@ s32 func_80800030_chhotwaterpoolbits(Actor *this)
 s32 func_80800078_chhotwaterpoolbits(Actor *actor, s32 msg)
 {
     if (msg == 7) {
-        if (!func_800DA298(0x31B)) {
+        if (!flag_getValue(0x31B)) {
             _subaddiedialog_entrypoint_11(actor->unk0, 0x12B0, 15, actor->position, 0);
         } else {
-            func_80101180(0x428, msg, 0);
-            func_80101180(0x439, 10, 0x427);
+            event_sendToActorsOfType(0x428, msg, 0);
+            event_sendToActorsOfType(0x439, 10, 0x427);
             func_80103110(actor, 0);
             _chswitch_entrypoint_9(actor);
         }
@@ -102,7 +102,7 @@ s32 func_808001A8_chhotwaterpoolbits(s32 actor, s32 msg, s32 unk_2)
     if ((msg == 0xb) && (unk_2 == 0xd)) {
         _capod_entrypoint_14();
         _glcutDll_entrypoint_6(0x1a7, 0x29);
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return 4;
     }
     return _chdoor_entrypoint_1(actor);
@@ -110,7 +110,7 @@ s32 func_808001A8_chhotwaterpoolbits(s32 actor, s32 msg, s32 unk_2)
 
 void func_80800204_chhotwaterpoolbits(actor) s32 actor;
 {
-    func_800F2E60(actor + 0x28, (int *) D_80800A50_chhotwaterpoolbits, actor);
+    ml_vec3i_copy_dupe(actor + 0x28, (int *) D_80800A50_chhotwaterpoolbits, actor);
     *(f32 *) ((char *) actor + 0x1C) = 0.0f;
     *(f32 *) ((char *) actor + 0x18) = 127.0f;
 }
@@ -119,22 +119,22 @@ void func_8080024C_chhotwaterpoolbits(Actor *actor)
 {
     switch (actor->unk70_10) {
         case 2:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80101FDC(actor, 3);
                 func_80103110(actor, 0);
             }
             func_800F3214((f32 *) ((u8 *) actor + 0x28), D_80800A50_chhotwaterpoolbits,
                           D_80800A5C_chhotwaterpoolbits,
-                          func_800F10B4(actor->unk58, 0.0f, 4.0f, 1.0f, 0.0f));
+                          ml_map_f(actor->unk58, 0.0f, 4.0f, 1.0f, 0.0f));
             ((f32 *) actor->actorData)[1] = 0.0;
             break;
         case 3:
-            func_800F2E60((u8 *) actor + 0x28, D_80800A5C_chhotwaterpoolbits);
+            ml_vec3i_copy_dupe((u8 *) actor + 0x28, D_80800A5C_chhotwaterpoolbits);
             ((f32 *) actor->actorData)[1] = 0.0;
             ((f32 *) actor->actorData)[0] = 100.0f;
             break;
         case 4:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80101FDC(actor, 3);
                 func_80103110(actor, 0);
             }
@@ -142,13 +142,13 @@ void func_8080024C_chhotwaterpoolbits(Actor *actor)
                 func_800F12D4(actor->unk58, 0.0f, 10.0f, -800.0f, 0.0f);
             ((f32 *) actor->actorData)[0] =
                 func_800F12D4(actor->unk58, 0.0f, 10.0f, 100.0f, 127.0f);
-            func_800F2E60((u8 *) actor + 0x28, D_80800A5C_chhotwaterpoolbits);
+            ml_vec3i_copy_dupe((u8 *) actor + 0x28, D_80800A5C_chhotwaterpoolbits);
             break;
         case 5:
-            func_800F2E60((u8 *) actor + 0x28, D_80800A5C_chhotwaterpoolbits);
+            ml_vec3i_copy_dupe((u8 *) actor + 0x28, D_80800A5C_chhotwaterpoolbits);
             ((f32 *) actor->actorData)[0] = 100.0f;
             ((f32 *) actor->actorData)[1] = -800.0f;
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
     func_80800528_chhotwaterpoolbits(actor);
 }
@@ -175,14 +175,14 @@ u32 payload;
             break;
 
         case 0x95:
-            if (func_800DA298(0x167)) {
-                func_800F2E60(actor + 0x28, D_80800A5C_chhotwaterpoolbits);
+            if (flag_getValue(0x167)) {
+                ml_vec3i_copy_dupe(actor + 0x28, D_80800A5C_chhotwaterpoolbits);
                 *(f32 *) ((char *) actor + 0x18) = 100.0f;
                 *(f32 *) ((char *) actor + 0x1C) = -800.0f;
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             } else {
-                if (func_800DA298(0x31B)) {
-                    func_800F2E60(actor + 0x28, D_80800A5C_chhotwaterpoolbits);
+                if (flag_getValue(0x31B)) {
+                    ml_vec3i_copy_dupe(actor + 0x28, D_80800A5C_chhotwaterpoolbits);
                     *(f32 *) ((char *) actor + 0x1C) = 0.0f;
                     *(f32 *) ((char *) actor + 0x18) = 100.0f;
                     func_80101FDC(actor, 3);
@@ -236,10 +236,10 @@ void chhotwaterpoolbits_entrypoint_4(void *unk_0, HotWaterVertex1805 *src_vtx,
 
 void func_808006BC_chhotwaterpoolbits(PoolS *pool)
 {
-    if (pool->subtype == 0x33 && func_800DA298(0x31B)) {
-        func_800FFAB0(pool);
+    if (pool->subtype == 0x33 && flag_getValue(0x31B)) {
+        actor_mark_delete(pool);
     } else {
-        func_800EE7F8((u8 *) pool + 0x18, (u8 *) pool + 4);
+        ml_vec3f_copy((u8 *) pool + 0x18, (u8 *) pool + 4);
     }
 }
 
@@ -255,14 +255,14 @@ void func_80800718_chhotwaterpoolbits(Actor *actor)
     f32 player_pos[3];
     switch (actor->unk70_10) {
         case 1:
-            player = func_800F54E4();
+            player = character_getActiveIndex();
             if (func_800F6A38(player)) {
                 form = func_800F5C94(player);
                 unk_0 = func_800F5D18(player);
-                unk_1 = func_800F64A4(player, 2);
+                unk_1 = character_includedInTransformMask(player, 2);
 
 if (form != 0xC && form != 0xE && (unk_0 || unk_1) &&
-    func_800D9078((u8 *) actor + 0x58)) {
+    timer_reachedZero((u8 *) actor + 0x58)) {
     func_800F7D90(player, 0x52, actor->actorData, 1);
     func_80101FDC(actor, 2);
     chhotwaterpoolbits_entrypoint_5(actor, 0x3F800000);
@@ -272,15 +272,15 @@ if (form != 0xC && form != 0xE && (unk_0 || unk_1) &&
 }
 else
 {
-    func_800F5A00(player, player_pos);
-    player_pos[1] = func_800F5628(player);
+    character_getCoords(player, player_pos);
+    player_pos[1] = character_getGroundHeight(player);
     if (func_800F55FC(player) & 0x08000000)
-        func_800EE7F8(actor->actorData, player_pos);
+        ml_vec3f_copy(actor->actorData, player_pos);
     *(f32 *) ((u8 *) actor + 0x58) = 0.04f;
 }
 return;
 case 2:
-    if (func_800D9078((u8 *) actor + 0x58) && func_800F5578(func_800F54E4()) > 0) {
+    if (timer_reachedZero((u8 *) actor + 0x58) && character_getCurrentHealth(character_getActiveIndex()) > 0) {
         func_80101FDC(actor, 1);
         *(f32 *) ((u8 *) actor + 0x58) = 0.04f;
     }
@@ -294,10 +294,10 @@ case 2:
         f32 pos[3];
         s32 player;
 
-        player = func_800F54E4();
+        player = character_getActiveIndex();
         func_800F7620(player, 0x3F800000, 0x3F000000, 0x3ECCCCCD);
-        func_800F5A00(player, pos);
-        func_800EE780(dir, pos, &D_80800AD8_chhotwaterpoolbits);
+        character_getCoords(player, pos);
+        ml_vec3f_sum(dir, pos, &D_80800AD8_chhotwaterpoolbits);
         func_800BABB8(0, pos, dir, scale, &D_80800A88_chhotwaterpoolbits);
         _subaddieaudioquick_entrypoint_2(actor, pos, &D_80800AC0_chhotwaterpoolbits);
     }

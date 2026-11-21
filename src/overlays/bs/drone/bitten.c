@@ -6,7 +6,7 @@
 extern f32 bastick_getZonePosition(s32);
 extern s32 bastick_getZone(s32);
 extern void baphysics_set_target_horizontal_velocity(s32, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void _badata_entrypoint_4(PlayerState *, s32 *, f32 *);
 extern void baanim_playForDuration_loopSmooth(PlayerState *, s32, f32);
 extern void baphysics_set_vertical_velocity(PlayerState *, f32);
@@ -23,10 +23,10 @@ extern void func_8008E95C();
 extern void func_800961A0();
 extern void _bsdronebitten_entrypoint_4(void);
 extern void _bsdronebitten_entrypoint_5(void);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void _bamovegoto_entrypoint_8(void *, f32);
 extern void _bamovegoto_entrypoint_7(void *, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 typedef struct _AnCtrl AnCtrl;
 extern void func_8009DB04(PlayerState *, s32, f32, s32);
 
@@ -37,7 +37,7 @@ void func_80800000_bsdronebitten(s32 player)
     if (bastick_getZone(player) == 0) {
         baphysics_set_target_horizontal_velocity(player, 0.0f);
     } else {
-        baphysics_set_target_horizontal_velocity(player, func_800F1214(stick_pos, 30.0f, 500.0f));
+        baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(stick_pos, 30.0f, 500.0f));
     }
 }
 
@@ -78,7 +78,7 @@ void bsdronebitten_entrypoint_3(PlayerState *player)
     s32 falling;
     next_state = 0;
     func_80800000_bsdronebitten(player);
-    if (func_800F64A4(player->unk184, 0x201) && func_8008DA24(player))
+    if (character_includedInTransformMask(player->unk184, 0x201) && player_canGripGrab(player))
         next_state = 0xA8;
     falling = baphysics_get_vertical_velocity(player) < 0.0f;
     if (func_8008DF8C(player, 0x96) || (falling && player_inWater(player)))
@@ -137,14 +137,14 @@ void bsdronebitten_entrypoint_7(u8 *player)
     _badata_entrypoint_4(player, &anim_id, &unk_0);
     baanim_playForDuration_loopSmooth(player, anim_id, unk_0);
     func_8009FFD8(player, 1, 1, 3, 2);
-    func_8009C128(player, start_pos);
-    distance = func_800EEAD4(start_pos, (f32 *) (*(u8 **) (player + 0x54) + 0x34));
+    player_getCoords(player, start_pos);
+    distance = ml_vec3f_distance(start_pos, (f32 *) (*(u8 **) (player + 0x54) + 0x34));
     player[0x191] = (*(u8 **) (player + 0x54))[0x30];
     _bamovegoto_entrypoint_0(player);
     if (player[0x191] == 1) {
         _bamovegoto_entrypoint_8(player, 2400.0f);
     } else {
-        unk_0 = func_800F10B4(distance, 100.0f, 5000.0f, 0.4f, 4.5f);
+        unk_0 = ml_map_f(distance, 100.0f, 5000.0f, 0.4f, 4.5f);
         _bamovegoto_entrypoint_7(player, unk_0);
     }
     _bamovegoto_entrypoint_12(player, *(u8 **) (player + 0x54) + 0x34);
@@ -209,10 +209,10 @@ void bsdronebitten_entrypoint_9(PlayerState *player)
                 func_8009DB04(player, 0x417, 0.8f, 0x4650);
                 _bashake_entrypoint_0(player, 3, 1);
                 _badust_entrypoint_8(player);
-                if (!func_800A1718(player)) {
+                if (!player_getCurrentHealth(player)) {
                     next_state = _badata_entrypoint_20(player);
                 } else {
-                    switch (func_800A3274(player)) {
+                    switch (player_getTransformation(player)) {
                         case 1:
                         case 10:
                             func_808004C4_bsdronebitten(player, 0xD2, 2.25f);

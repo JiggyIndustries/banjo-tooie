@@ -80,7 +80,7 @@ void func_808001D8_bsbflap(PlayerState *self)
 void func_80800210_bsbflap(PlayerState *self)
 {
     self->unk16C = self->unk170;
-    self->unk170 += func_800D8FF8();
+    self->unk170 += time_getDelta();
 }
 
 // True if time was crossed between the previous and current flap timer.
@@ -101,7 +101,7 @@ void func_80800294_bsbflap(PlayerState *self)
         func_8009DF18(self, 0x4431, 1.0f, 22000);
     }
     if ((anctrl_getIndex(anctrl) == 0x17) && anctrl_isAt(anctrl, 0.02f)) {
-        func_8009DF94(self, 0x3FF, func_800DC178(0.92f, 1.02f), 16000);
+        func_8009DF94(self, 0x3FF, rand_fBounded(0.92f, 1.02f), 16000);
     }
 }
 
@@ -190,7 +190,7 @@ void bsbflap_update(PlayerState *self)
         next_state = BS_STATE_F_BBUSTER;
     }
 
-    if (func_8008DA24(self)) {
+    if (player_canGripGrab(self)) {
         next_state = BS_STATE_A8;
     }
 

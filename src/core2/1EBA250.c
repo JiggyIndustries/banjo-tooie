@@ -183,7 +183,7 @@ void func_800E0CB4(Unkfunc_800E0960_1 *list, u8 bone, f32 quat[4])
                 quat[2] = blended[2];
                 quat[3] = blended[3];
             } else if (weight > 0.0f) {
-                func_800EF334(euler, weight);
+                ml_vec3f_apply_scale(euler, weight);
                 func_800D952C(entry_quat, euler);
                 func_800D9470(quat, quat, entry_quat);
             }

@@ -50,20 +50,20 @@ void func_800DFB7C(s32 *pose, unsigned int index, unsigned long rotation_out, s3
     func_800D9600(rotation_out, bone);
     base_or_out = translation_out;
     bone_copy = bone;
-    func_800EE7F8(scale_out, bone_copy + 0x10);
-    func_800EE7F8(base_or_out, bone + 0x1C);
+    ml_vec3f_copy(scale_out, bone_copy + 0x10);
+    ml_vec3f_copy(base_or_out, bone + 0x1C);
 }
 
 // Copies the scale of a bone to out.
 void func_800DFBE0(s32 *pose, s32 index, s32 out)
 {
-    func_800EE7F8(out, *pose + (index * 0x28) + 0x10, out, pose);
+    ml_vec3f_copy(out, *pose + (index * 0x28) + 0x10, out, pose);
 }
 
 // Copies the translation of a bone to out.
 void func_800DFC20(s32 *pose, s32 index, s32 out)
 {
-    func_800EE7F8(out, *pose + (index * 0x28) + 0x1C, out, pose);
+    ml_vec3f_copy(out, *pose + (index * 0x28) + 0x1C, out, pose);
 }
 
 void func_800DFC60(void *pose)
@@ -163,8 +163,8 @@ void func_800DFEA8(u8 *src, s32 *dst)
         scale_offset = 0x10;
         do {
             func_800D9600(dst_bone, src_bone);
-            func_800EE7F8(dst_bone + scale_offset, src_bone + scale_offset);
-            func_800EE7F8(dst_bone + 0x1C, src_bone + 0x1C);
+            ml_vec3f_copy(dst_bone + scale_offset, src_bone + scale_offset);
+            ml_vec3f_copy(dst_bone + 0x1C, src_bone + 0x1C);
             dst_bone += 0x28;
             src_bone += 0x28;
         } while (src_bone < src_end);
@@ -180,7 +180,7 @@ void func_800DFF2C(s32 pose, s32 index, f32 rotation[4])
 // Sets the scale of a bone.
 void func_800DFF64(s32 *pose, s32 index, s32 scale)
 {
-    func_800EE7F8(pose[0] + (index * 0x28) + 0x10, scale);
+    ml_vec3f_copy(pose[0] + (index * 0x28) + 0x10, scale);
 }
 
 // Sets the translation of a bone.
@@ -188,7 +188,7 @@ void func_800DFFA0(s32 *pose, unsigned int index, s32 translation)
 {
     unsigned int bone_index;
     bone_index = index;
-    func_800EE7F8((*pose + (bone_index * 0x28)) + 0x1C, translation);
+    ml_vec3f_copy((*pose + (bone_index * 0x28)) + 0x1C, translation);
 }
 
 int func_800DFFDC(s32 pose, s32 index, s32 param_2)

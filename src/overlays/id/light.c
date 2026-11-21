@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern void _glid_entrypoint_0(s32, s32, void *, f32 *);
-extern f32 func_800DC264(f32, f32);
+extern f32 rand2_fBounded(f32, f32);
 extern f32 _idlight_entrypoint_0;
 
 // Scales vertex RGB by the brightness level.
@@ -36,7 +36,7 @@ void idlight_entrypoint_3(f32 *level, s32 unk_1, s32 unk_2)
 {
     f32 value;
     f32 clamped;
-    *level += func_800DC264(-0.04f, 0.04f);
+    *level += rand2_fBounded(-0.04f, 0.04f);
     value = *level;
     if (value > 1.0f) {
         *level = 1.0f;

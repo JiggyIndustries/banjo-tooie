@@ -18,8 +18,8 @@ extern int _glcutDll_entrypoint_20(void);
 extern int _chcredits_entrypoint_1(void);
 extern void _gccubesearch_entrypoint_3(s32, f32 *);
 extern int func_800CBC3C(f32 *);
-extern int func_800DA298(s32);
-extern void func_800DA544(s32);
+extern int flag_getValue(s32);
+extern void flag_setValueTrue(s32);
 extern f32 func_800F5F24(s32);
 extern f32 func_800F1DF4(f32 *, f32 *);
 extern s32 func_800F20BC(f32, f32, f32);
@@ -69,9 +69,9 @@ extern u8 D_80801734_chdippy[];
 extern void _chdippy_entrypoint_2(void);
 extern void _chdippy_entrypoint_3(void);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800DC178(f32, f32);
-extern f32 func_800DC0C0(void);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern f32 rand_f(void);
 extern void func_8010D930();
 typedef struct DippyVisibilityFlags {
     u16 pad_0 : 15;
@@ -112,8 +112,8 @@ void func_80800018_chdippy(Actor *actor)
     _gccubesearch_entrypoint_3(0x3AD, pos);
     ((DippyState1548 *) actor)->unk_70 = func_800CBC3C(pos) + 1;
     ((DippyState1548 *) actor)->unk_72 = 1;
-    if (func_800DA298(0x327))
-        func_800DA544(0x328);
+    if (flag_getValue(0x327))
+        flag_setValueTrue(0x328);
     func_80800654_chdippy(actor, unk_1 ? 14 : 1);
 }
 
@@ -149,7 +149,7 @@ void func_808000D8_chdippy(u8 *actor)
         case 4:
             func_80800948_chdippy(actor);
             if (func_80101DDC(actor) != 0) {
-                if (func_800DA298(0x327) != 0) {
+                if (flag_getValue(0x327) != 0) {
                     func_80800654_chdippy(actor, 0xA);
                     return;
                 }
@@ -278,10 +278,10 @@ void func_80800530_chdippy(u8 *actor)
 {
     s32 player;
     f32 pos[3];
-    player = func_800F54E4();
-    if (func_8010D23C() && func_800F6C5C(player) && func_800F64A4(player, 0x601) &&
+    player = character_getActiveIndex();
+    if (func_8010D23C() && character_isStable(player) && character_includedInTransformMask(player, 0x601) &&
         func_8010C500(actor)) {
-        if (!func_800DA298(0x328)) {
+        if (!flag_getValue(0x328)) {
             func_80800654_chdippy(actor, 3);
             return;
         }
@@ -292,7 +292,7 @@ void func_80800530_chdippy(u8 *actor)
                 func_800F5FE0(player);
                 return;
             }
-            if (func_800DA298(0x327))
+            if (flag_getValue(0x327))
                 func_80800654_chdippy(actor, 11);
             else
                 func_80800654_chdippy(actor, 4);
@@ -313,7 +313,7 @@ s32 state;
             actor->unk64_16 = 0;
             break;
         case 3:
-            func_800DA544(0x328);
+            flag_setValueTrue(0x328);
             func_80800CBC_chdippy(actor, 0x29, 0x30);
             break;
         case 4:
@@ -407,7 +407,7 @@ void func_808009D8_chdippy(actor) Actor *actor;
         func_800BBCB8(pos, 0, 1.5f, 1, (s32 *) &D_808014B0_chdippy);
     }
     if (anim_progress > 0.3f && actor->unk7C_12 && mouth_pos[1] > 1500.0f) {
-        pair_idx = func_800DC128(0, 3);
+        pair_idx = rand_iBounded(0, 3);
         for (i = 0; i < 4; i++) {
             _subaddieskeleton_entrypoint_2(actor->unk0, i + 5, bone_pos[i]);
         }
@@ -469,36 +469,36 @@ void func_80800D9C_chdippy(Actor *actor)
 
     switch (((DippyState *) actor)->st) {
         case 2:
-            func_800D9078(&actor->unk58);
+            timer_reachedZero(&actor->unk58);
             AF(actor, 0) = func_800F12D4(actor->unk58, 0.0f, 6.0f, 0.0f, -2000.0f);
             actor->position[1] = AF(actor, 1) + AF(actor, 0);
             if (1.0f < actor->unk58) {
                 func_800BBCB8(actor->position, actor->position, 1.0f, 2, D_808016F0_chdippy);
             } else {
-                actor->alpha = (s32) func_800F10B4(actor->unk58, 1.0f, 0.0f, 255.0f, 0.0f);
+                actor->alpha = (s32) ml_map_f(actor->unk58, 1.0f, 0.0f, 255.0f, 0.0f);
             }
             actor->unk64_16 = 1;
-            result = func_800D90A4(&actor->actorData[2]);
+            result = timer_reachedZero_dupe(&actor->actorData[2]);
             if (result) {
                 actor->unk64_16 = 0;
                 func_80101FDC(actor, 3);
             } else {
-                if (func_800D90A4(&actor->actorData[3])) {
-                    AF(actor, 3) = func_800DC178(0.2f, 0.5f);
+                if (timer_reachedZero_dupe(&actor->actorData[3])) {
+                    AF(actor, 3) = rand_fBounded(0.2f, 0.5f);
                     func_8010D930(9, -1, actor->position, D_80801734_chdippy);
                 }
                 if (AF(actor, 2) < 15.0f) {
-                    if (func_800DC0C0() < func_800F10B4(AF(actor, 2), 15.0f, 0.0f, 1.0f, 0.0f)) {
+                    if (rand_f() < ml_map_f(AF(actor, 2), 15.0f, 0.0f, 1.0f, 0.0f)) {
                         count = 1;
                     } else {
                         count = 0;
                     }
                 } else {
-                    count = func_800F10B4(AF(actor, 2), 30.0f, 0.0f, 3.0f, 1.0f);
+                    count = ml_map_f(AF(actor, 2), 30.0f, 0.0f, 3.0f, 1.0f);
                 }
                 if (count != 0) {
                     emitter = func_800B53A4(count);
-                    func_800EE7F8(spawn_pos, actor->position);
+                    ml_vec3f_copy(spawn_pos, actor->position);
                     spawn_pos[1] += 6000.0f;
                     func_800BA5A8(emitter, 0x200);
                     func_800BA714(emitter, 0x1F4, 0x1F4);
@@ -517,7 +517,7 @@ void func_80800D9C_chdippy(Actor *actor)
             if (1) {
             }
             if (((DippyCnt *) actor)->cnt-- == 0) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
     }
 
@@ -545,7 +545,7 @@ s32 func_80801110_chdippy(Actor *actor, s32 msg, DippyEvent data)
                 func_800E3980(cam_pos);
                 actor->rotation[1] = func_800F1DF4(actor->position, cam_pos);
                 if (actor->unk58 < 3.0f) {
-                    func_800DF500(1.0f, func_800F10B4(actor->unk58, 3.0f, 0.0f, 5.0f, 0.001f),
+                    func_800DF500(1.0f, ml_map_f(actor->unk58, 3.0f, 0.0f, 5.0f, 0.001f),
                                   1.0f);
                 } else {
                     func_800DF500(1.0f, 5.0f, 1.0f);
@@ -570,10 +570,10 @@ void func_80801200_chdippy(actor) Actor *actor;
         func_80101FDC(actor, 2);
         actor->unk64_16 = 1;
         *(f32 *) &actor->actorData[2] = 30.0f;
-        *(f32 *) &actor->actorData[3] = func_800DC178(0.2f, 0.5f);
+        *(f32 *) &actor->actorData[3] = rand_fBounded(0.2f, 0.5f);
 
     } else {
-        if (!func_800DA298(0x327)) {
+        if (!flag_getValue(0x327)) {
             actor->unk79_4 = 2;
             *(f32 *) &actor->actorData[0] = -2000.0f;
             func_80101FDC(actor, 1);

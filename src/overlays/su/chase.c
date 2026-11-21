@@ -24,7 +24,7 @@ extern s32 *func_800BE444(f32 *);
 extern ChaseActorEntry *func_800E9E88(s32);
 extern ChaseActorEntry *func_800E9EB4(s32);
 extern Actor *func_80106790(Unk80132ED0 *);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 void func_808000A8_suchase();
 
 // Returns the nearest chaser (0 if none); refreshed once per frame.
@@ -74,7 +74,7 @@ f32 *pos;
                     actor = func_80106790(obj);
                     if (!((ChaseActorFlags *) actor)->dead &&
                         ((ChaseActorFlags *) actor)->chasing) {
-                        dist = func_800EEB40(actor->position, pos);
+                        dist = ml_vec3f_distance_sq(actor->position, pos);
                         if (dist < best_dist) {
                             cache->marker = (s32) obj;
                             best_dist = dist;

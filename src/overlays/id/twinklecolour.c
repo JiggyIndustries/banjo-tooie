@@ -27,7 +27,7 @@ typedef struct {
     s16 count;
     IdTwinkle_idtwinklecolour_entrypoint_0 *sparkles;
 } IdTwinkleColour_idtwinklecolour_entrypoint_0;
-extern s32 func_800DC214(s32, s32);
+extern s32 rand2_iBounded(s32, s32);
 typedef struct {
     f32 f;
     s16 x;
@@ -65,7 +65,7 @@ typedef struct {
 extern void _glidmake_entrypoint_2();
 extern s16 _glidmake_entrypoint_3(s32, s32);
 extern void *heap_alloc(s32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void _idtwinklecolour_entrypoint_2(void);
 extern void _glid_entrypoint_0(s32, s32, void (*)(void), void *);
 
@@ -100,7 +100,7 @@ void idtwinklecolour_entrypoint_0(s32 arg0, s16 *pos, s32 arg2,
     this->sparkles[this->cur].rate = 10;
     this->sparkles[this->cur].unk_A = 1;
     this->sparkles[this->cur].done = 0;
-    this->sparkles[this->cur].palette_idx = func_800DC214(0, 1);
+    this->sparkles[this->cur].palette_idx = rand2_iBounded(0, 1);
 }
 
 // Callback: counts vertices and stores the position of the randomly chosen one as centre.
@@ -149,12 +149,12 @@ void func_80800574_idtwinklecolour(s32 param_0, s32 arg1, s32 arg2, s32 index)
     s32 *this;
     int value;
     this = (s32 *) param_0;
-    value = func_800DC214(0, *(s16 *) ((char *) this + 0xC));
+    value = rand2_iBounded(0, *(s16 *) ((char *) this + 0xC));
     *(s16 *) ((char *) this + 0x1E) = value;
     *(s16 *) ((char *) this + 0x1C) = 0;
     *(s16 *) ((char *) this + 0x20) = index;
     _glid_entrypoint_2(arg1, arg2, &_idtwinklecolour_entrypoint_1, this);
-    value = func_800DC214(*(s16 *) ((char *) this + 0x18), *(s16 *) ((char *) this + 0x1A));
+    value = rand2_iBounded(*(s16 *) ((char *) this + 0x18), *(s16 *) ((char *) this + 0x1A));
     *(s32 *) ((char *) this + 0x14) = value * value;
     _glid_entrypoint_2(arg1, arg2, &_idtwinklecolour_entrypoint_0, this);
 }
@@ -201,7 +201,7 @@ void idtwinklecolour_entrypoint_5(u8 *this, s32 arg1, s32 arg2)
     s32 i;
     s32 offset;
     u8 *sparkle;
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (func_800E3DC0(this, this + 6)) {
         // Fade each sparkle in, then back out; finished ones are flagged for re-seeding.
         for (i = 0; i < *(s16 *) (this + 0x22); i++) {

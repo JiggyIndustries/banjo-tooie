@@ -21,8 +21,8 @@ extern f32 D_801282F4[4][4];
 extern f32 D_80128384[];
 extern f32 D_80128378[];
 extern void *heap_alloc(s32);
-extern f32 func_800EEAA4(f32 *, f32 *);
-extern void func_800EFA20(f32 *, f32 *, f32);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
 extern s32 D_80128390;
 extern s32 D_8012839C;
 extern char D_801282ED;
@@ -36,7 +36,7 @@ void func_800BC690(void)
     s32 map_id;
     s32 i;
     f32 normal[3];
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     for (i = 0; i < 3; i++) {
         if (map_id == D_8011A760[i].map)
             break;
@@ -50,7 +50,7 @@ void func_800BC690(void)
         D_801282E0.mode = D_8011A760[i].mode;
         D_801282E0.dl_buf[0] = heap_alloc(0x5DC0);
         D_801282E0.dl_buf[1] = heap_alloc(0x5DC0);
-        func_800EF410(normal, D_8011A760[i].normal);
+        ml_vec3f_getNormalized(normal, D_8011A760[i].normal);
         D_801282E0.matrix[0][0] = 1.0f - (2.0f * normal[0]) * normal[0];
         D_801282E0.matrix[1][0] = (2.0f * -normal[1]) * normal[0];
         D_801282E0.matrix[2][0] = (2.0f * -normal[2]) * normal[0];
@@ -61,12 +61,12 @@ void func_800BC690(void)
         D_801282E0.matrix[1][2] = (2.0f * -normal[1]) * normal[2];
         D_801282E0.matrix[2][2] = 1.0f - (2.0f * normal[2]) * normal[2];
         D_801282E0.matrix[0][3] = D_801282E0.matrix[1][3] = D_801282E0.matrix[2][3] = 0.0f;
-        func_800EFA20(D_80128324, normal,
-                      2.0f * func_800EEAA4(D_8011A760[i].origin, normal));
+        ml_getScaledVec3f(D_80128324, normal,
+                      2.0f * ml_vec3f_dot_product(D_8011A760[i].origin, normal));
         D_801282E0.matrix[3][3] = 1.0f;
         guMtxF2L(D_801282F4, (Mtx *) &D_80128338);
-        func_800EE7F8(D_80128384, normal);
-        func_800EE7F8(D_80128378, D_8011A760[i].origin);
+        ml_vec3f_copy(D_80128384, normal);
+        ml_vec3f_copy(D_80128378, D_8011A760[i].origin);
     }
 }
 
@@ -164,7 +164,7 @@ void func_800BC948(u8 **gfx)
             *(s32 *) geo_cmd2 = 0xD9FFF9FF;
             func_800E7FF8(gfx, 0x400);
             if (D_801282E0.model_id != 0) {
-                model = func_800D674C(D_801282E0.model_id);
+                model = asset_load(D_801282E0.model_id);
                 if (D_801282E0.unk_F == 0) {
                     func_800B21CC(func_800B2840(model), &D_80128390, &D_8012839C);
                     D_801282E0.unk_F = (D_801282E0.unk_E = 1);

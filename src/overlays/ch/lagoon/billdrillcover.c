@@ -3,18 +3,18 @@
 #include "common.h"
 
 extern int D_80800330_chlagoonbilldrillcover[];
-extern void func_800EE7F8(void *param_0, void *param_1);
+extern void ml_vec3f_copy(void *param_0, void *param_1);
 extern void _chexploder_entrypoint_3(Actor *param_0, void *param_1, int param_2);
 extern void func_800BBCB8(void *param_0, void *param_1, int param_2, int param_3, void *param_4);
 extern void _subaddieaudioquick_entrypoint_2(Actor *param_0, void *param_1, void *param_2);
 extern void func_8010A624(Actor *param_0);
 extern void func_80108B04(Actor *param_0, int param_1);
-extern void func_800DA544(int param_0);
+extern void flag_setValueTrue(int param_0);
 extern int D_80800378_chlagoonbilldrillcover[];
 extern int D_808003B0_chlagoonbilldrillcover[];
 extern s32 func_80101080(void);
 extern void _chexploder_entrypoint_12();
-extern void func_800FFAB0();
+extern void actor_mark_delete();
 extern void func_80101FDC();
 void func_8080024C_chlagoonbilldrillcover();
 
@@ -25,15 +25,15 @@ int *chlagoonbilldrillcover_entrypoint_0()
 
 void func_8080000C_chlagoonbilldrillcover(u8 *actor)
 {
-    if (func_800DA298(((u32) (u16) *(u16 *) ((s8 *) actor + 0x76) >> 7) + 0x3C2) != 0) {
+    if (flag_getValue(((u32) (u16) *(u16 *) ((s8 *) actor + 0x76) >> 7) + 0x3C2) != 0) {
         if ((s32) ((u32) (u16) *(u16 *) ((s8 *) actor + 0x76) >> 7) >= 0x35) {
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             func_8010A624(actor);
             *(u8 *) ((s8 *) actor + 0x65) = (u8) (*(u8 *) ((s8 *) actor + 0x65) & 0xFFFE);
             func_80108B04(actor, 0);
             return;
         }
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     }
 }
 
@@ -65,9 +65,9 @@ int func_808000DC_chlagoonbilldrillcover(Actor *actor, s32 msg, s32 arg)
             break;
         case 0x3D:
             variant = actor->unk74_7 - 0x32;
-            func_800EE7F8(spawn_pos, actor->position);
+            ml_vec3f_copy(spawn_pos, actor->position);
             spawn_pos[1] -= 100.0f;
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             switch (variant) {
                 case 0:
                 case 1:
@@ -91,7 +91,7 @@ int func_808000DC_chlagoonbilldrillcover(Actor *actor, s32 msg, s32 arg)
 void func_8080024C_chlagoonbilldrillcover(actor) Actor *actor;
 {
     f32 spawn_pos[3];
-    func_800EE7F8(spawn_pos, (char *) actor + 4);
+    ml_vec3f_copy(spawn_pos, (char *) actor + 4);
     spawn_pos[1] -= 200.0f;
     _chexploder_entrypoint_3(actor, spawn_pos, 5);
     func_800BBCB8((char *) actor + 4, spawn_pos, 0x3F800000, 3, &D_80800378_chlagoonbilldrillcover);
@@ -100,7 +100,7 @@ void func_8080024C_chlagoonbilldrillcover(actor) Actor *actor;
     func_8010A624(actor);
     *(u8 *) ((char *) actor + 0x65) &= ~1;
     func_80108B04(actor, 0);
-    func_800DA544(((u32) (u16) *(u16 *) ((char *) actor + 0x76) >> 7) + 0x3C2);
+    flag_setValueTrue(((u32) (u16) *(u16 *) ((char *) actor + 0x76) >> 7) + 0x3C2);
 }
 
 extern void func_80105834();

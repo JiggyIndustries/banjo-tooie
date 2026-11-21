@@ -23,7 +23,7 @@ typedef struct {
 } BounceCastleFlags29;
 extern void *func_801039E4(Unk80132ED0 *);
 extern void *func_80104248(Actor *, void *);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 typedef struct {
     s32 local_0;
 } BounceTransform;
@@ -59,7 +59,7 @@ extern s32 func_800BF744(s32, s32);
 extern s32 func_8010D278(s32);
 extern s32 D_80800A5C_chbouncycastle[];
 extern u8 D_80800A50_chbouncycastle[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800C3868(u8, f32, f32, f32, f32);
 void func_8080051C_chbouncycastle();
 
@@ -90,7 +90,7 @@ void chbouncycastle_entrypoint_4(Actor *actor)
     s32 *saved_ptr;
     void *mesh;
     model = func_801039E4(actor->unk0);
-    saved_ptr = func_80100094(actor, 0);
+    saved_ptr = actor_getAdditionalMem(actor, 0);
     func_80103D48(actor);
     *saved_ptr = *(s32 *) (model + 0x28);
     if (*(s16 *) ((u8 *) actor + 0x8C) &&
@@ -124,7 +124,7 @@ void func_80800148_chbouncycastle(u8 **actor)
 void func_80800198_chbouncycastle(Actor *actor, s32 unk_1)
 {
     BounceTransform *transform;
-    transform = func_80100094(actor, 0);
+    transform = actor_getAdditionalMem(actor, 0);
     func_800DF47C(_chbouncycastle_entrypoint_4, actor);
     func_800DE448(0, 0, actor->scale, 0, func_8010347C(actor->unk0));
     if (actor->unk7C_12) {
@@ -146,7 +146,7 @@ void func_80800254_chbouncycastle(Actor *actor)
         func_8080051C_chbouncycastle();
         if (func_80101DDC(actor)) {
             func_80102424(actor, 3);
-            func_800DA544(0xB2);
+            flag_setValueTrue(0xB2);
             actor->unk79_4 = 3;
         }
         state = actor->unk70_10;
@@ -182,7 +182,7 @@ s32 func_80800308_chbouncycastle(Actor *actor, s32 msg, s32 arg)
             }
             return 0;
         case 0x3D:
-            checkpoint = func_80100094(actor, 0);
+            checkpoint = actor_getAdditionalMem(actor, 0);
             jump_pad = func_80108528(0x210, (f32 *) (checkpoint + 4), (s32) *(f32 *) (checkpoint + 0x14),
                                     &actor);
             ((BccBits *) jump_pad)->hi = *(s32 *) (checkpoint + 0x10);
@@ -198,9 +198,9 @@ void func_8080045C_chbouncycastle(Actor *actor)
 {
     BounceCastleCheckpoint *checkpoint;
 
-    checkpoint = (BounceCastleCheckpoint *) func_80100094(actor, 0);
+    checkpoint = (BounceCastleCheckpoint *) actor_getAdditionalMem(actor, 0);
     _subaddiemarker_entrypoint_0(actor, 0x154, checkpoint->local_0, 1);
-    if (!func_800DA298(0xB2)) {
+    if (!flag_getValue(0xB2)) {
         func_80102424(actor, 1);
         func_80101EE4(actor, 0.2159091f);
     } else {
@@ -208,7 +208,7 @@ void func_8080045C_chbouncycastle(Actor *actor)
         func_80102424(actor, 3);
     }
     actor->unk79_4 = 3;
-    if (func_800EA05C() != 0xE1)
+    if (map_getCurrent() != 0xE1)
         func_8010A624(actor);
 }
 
@@ -223,7 +223,7 @@ void func_8080051C_chbouncycastle(Actor *actor)
     for (i = 0, flag_ptr = D_80800A5C_chbouncycastle; i < count;
          i++, flag_ptr++) {
         if (func_80101E14(actor, *flag_ptr)) {
-            pitch = func_800F10B4((f32) i, 0.0f, (f32) (count - 1), 0.3f, 0.5f);
+            pitch = ml_map_f((f32) i, 0.0f, (f32) (count - 1), 0.3f, 0.5f);
             sound = _subaddieaudioquick_entrypoint_1(actor, actor->position);
             func_800C3868(sound, 0.15f, 0.25f, pitch, pitch + 0.12f);
             func_800C4350((u8) (s32) sound, actor->position, D_80800A50_chbouncycastle);
@@ -238,7 +238,7 @@ void func_80800670_chbouncycastle(s32 data[3])
     data[10] = handle;
     if (handle != -1) {
         // Matching: "| 0" is needed for the match.
-        func_800CBB80(data[10], func_800DA298(0xB2) | 0);
+        func_800CBB80(data[10], flag_getValue(0xB2) | 0);
     }
 }
 
@@ -248,15 +248,15 @@ int func_808006C4_chbouncycastle(Actor *actor)
     bits = *(u16 *) ((char *) actor + 0x72);
     switch ((bits & 0xFFFFu) >> 10) {
         case 2:
-            if (func_800D9078((void *) ((char *) actor + 0x58))) {
-                func_800D1000(0x19, 1, 0, 1, 0);
+            if (timer_reachedZero((void *) ((char *) actor + 0x58))) {
+                collectable_spawnItem(0x19, 1, 0, 1, 0);
                 func_80101FDC(actor, 1);
             }
             break;
 
         case 3:
-            if (func_800D9078((void *) ((char *) actor + 0x58))) {
-                func_800D1000(0x15, 1, 0, 1, 0);
+            if (timer_reachedZero((void *) ((char *) actor + 0x58))) {
+                collectable_spawnItem(0x15, 1, 0, 1, 0);
                 func_80101FDC(actor, 1);
             }
     }

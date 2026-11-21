@@ -19,7 +19,7 @@ extern void _ncpod_entrypoint_12(void *, s32);
 extern void _ncpod_entrypoint_22(void *, s32, f32 *);
 extern void _ncpod_entrypoint_23(void *, s32, f32 *);
 extern f32 func_8010CD50(Actor *, s32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void _ncpod_entrypoint_24(void *, s32, f32 *);
 extern void _ncpod_entrypoint_21(void *, s32, s32);
 extern void func_8010D5DC();
@@ -120,7 +120,7 @@ s32 flags;
                     _ncpod_entrypoint_22(pod, 0, scaled);
                     _ncpod_entrypoint_23(pod, 0, actor->position);
                     if (SG->flags & 1) {
-                        func_800EFA4C(vec, 0.0f, func_8010CD50(actor, i), 0.0f);
+                        ml_vec3f_assign_value(vec, 0.0f, func_8010CD50(actor, i), 0.0f);
                         _ncpod_entrypoint_24(pod, 0, vec);
                     } else {
                         _ncpod_entrypoint_24(pod, 0, actor->rotation);
@@ -154,7 +154,7 @@ void susubgame_entrypoint_6(s32 *actor, u8 *sg, s32 param_2, s32 flags, s32 scri
             *sg = 1;
             // fallthrough
         case 1:
-            _ncpod_entrypoint_20(func_800A93E4(func_800F54E4()), script, param_2, flags | 0x800);
+            _ncpod_entrypoint_20(func_800A93E4(character_getActiveIndex()), script, param_2, flags | 0x800);
     }
 }
 
@@ -233,7 +233,7 @@ int susubgame_entrypoint_10(Actor *actor, s32 param_1, s32 param_2, s32 param_3)
     f32 rot[3];
 
     scripted = !func_800DA9E4(param_3, 1);
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     if (!_subaddiemarker_entrypoint_0(actor, param_2, marker, 1))
         return 0;
     if (scripted) {
@@ -243,7 +243,7 @@ int susubgame_entrypoint_10(Actor *actor, s32 param_1, s32 param_2, s32 param_3)
         func_800F49D4(player, func_8010D5DC, actor->unk0);
         func_800F4A58(player, marker, 200.0f);
     } else {
-        func_800EFA4C(rot, 0.0f, marker[4], 0.0f);
+        ml_vec3f_assign_value(rot, 0.0f, marker[4], 0.0f);
         func_800F608C(player, param_1);
         func_800F8294(player, marker);
         func_800F832C(player, rot);
@@ -269,7 +269,7 @@ s32 player;
     s32 pod;
 
     pod = func_80110024(func_800A93E4(player));
-    func_800F5A00(player, pos);
+    character_getCoords(player, pos);
     func_800F5DC8(player, rot);
     _ncpod_entrypoint_23(pod, 1, pos);
     _ncpod_entrypoint_24(pod, 1, rot);
@@ -302,7 +302,7 @@ u32 flags;
         *(u8 *) ((char *) state + 0x1) = 1;
     }
     if (*(u8 *) ((char *) state + 0x1) != 0) {
-        _glcutDll_entrypoint_6(func_800EA05C(), 0x79);
+        _glcutDll_entrypoint_6(map_getCurrent(), 0x79);
     }
 }
 
@@ -312,7 +312,7 @@ s32 player;
     if (func_800D3948()) {
         return func_800F6438(player) != 0 && func_800A9420(player) != 0;
     }
-    return func_800F54E4() == player;
+    return character_getActiveIndex() == player;
 }
 
 void susubgame_entrypoint_12(dst, src) float dst[4];

@@ -10,8 +10,8 @@ typedef struct {
 } RiceCubeMsg;
 extern u8 D_808009A8_chmricecube[];
 extern u8 D_808008B0_chmricecube[];
-extern void func_800EE7F8();
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_copy();
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern void _gcdialogcamera_entrypoint_3(void *, f32);
 extern s32 D_808009B8_chmricecube[];
 extern void _subaddiedialog_entrypoint_8(s32, s32, s32 *, s32 *, s32);
@@ -21,7 +21,7 @@ extern f32 D_80800980_chmricecube[];
 extern f32 D_80800990_chmricecube[];
 extern s32 func_80101DDC(Actor *);
 extern void func_80102424(Actor *, s32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F15F8(f32, f32, f32);
 extern f32 func_800EFC7C(f32 *, f32 *);
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, f32 *);
@@ -29,16 +29,16 @@ extern void _capod_entrypoint_14(void);
 extern void _glcutDll_entrypoint_6(s32, s32);
 extern void _subaddieaudioloop_entrypoint_4(Actor *, f32 *, s32, f32 *);
 extern void func_800C4AF0(f32 *, f32 *);
-extern void func_80101180(s32, s32, s32);
-extern s32 func_800D9078(f32 *);
+extern void event_sendToActorsOfType(s32, s32, s32);
+extern s32 timer_reachedZero(f32 *);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern void func_80102FDC(Actor *, f32);
 extern void _subaddiefade_entrypoint_1(Actor *, s32);
-extern void func_800DA544(s32);
+extern void flag_setValueTrue(s32);
 extern void _glcutDll_entrypoint_17(void);
-extern s32 func_800D90A4(f32 *);
+extern s32 timer_reachedZero_dupe(f32 *);
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern u8 D_808009C8_chmricecube[];
 void func_808007B0_chmricecube();
 
@@ -51,17 +51,17 @@ void func_8080000C_chmricecube(void *actor)
 {
     f32 *actor_copy;
     actor_copy = (char *) actor;
-    func_800EE7F8((void *) (actor_copy + 6), (void *) ((char *) actor + 4));
+    ml_vec3f_copy((void *) (actor_copy + 6), (void *) ((char *) actor + 4));
     *(f32 *) ((char *) actor + 0x2C) = 0.f;
     *(f32 *) ((char *) actor + 0x54) = *(f32 *) ((char *) actor + 0x48);
-    func_8010A5B0(actor, func_800DA298(0x1C9));
+    actor_setCollision(actor, flag_getValue(0x1C9));
     if (_glcutDll_entrypoint_20() != 0) {
         *(f32 *) ((char *) actor + 0x48) = (f32) (*(f32 *) ((char *) actor + 0x48) - 180.0f);
         func_80102424(actor, 6);
         return;
     }
-    if (func_800DA298(0x31B) != 0) {
-        func_800FFAB0(actor_copy);
+    if (flag_getValue(0x31B) != 0) {
+        actor_mark_delete(actor_copy);
     }
 }
 
@@ -90,10 +90,10 @@ void func_808000AC_chmricecube(Actor *actor)
             }
             break;
         case 5:
-            dt_slide = func_800D8FF8();
+            dt_slide = time_getDelta();
             ((f32 *) actor->actorData)[3] =
                 func_800F15F8(((f32 *) actor->actorData)[3], 200.0f, dt_slide * 150.0f);
-            func_800EF1B8(actor->position, actor->unk54,
+            ml_translateAngleDist(actor->position, actor->unk54,
                           -(((f32 *) actor->actorData)[3] * dt_slide));
             actor->unk64_19 = 1;
             ((f32 *) actor->actorData)[6] =
@@ -118,7 +118,7 @@ void func_808000AC_chmricecube(Actor *actor)
             }
             break;
         case 8:
-            dt_fall = func_800D8FF8();
+            dt_fall = time_getDelta();
             ((f32 *) actor->actorData)[6] =
                 func_800F15F8(((f32 *) actor->actorData)[6], 100.0f, dt_fall * 120.0f);
             ((f32 *) actor->actorData)[5] += dt_fall * 800.0f;
@@ -129,12 +129,12 @@ void func_808000AC_chmricecube(Actor *actor)
                 func_800C4AF0(actor->position, D_80800990_chmricecube);
                 func_80102424(actor, 9);
                 actor->unk58 = 4.0f;
-                func_80101180(0x439, 10, 999);
+                event_sendToActorsOfType(0x439, 10, 999);
             }
             break;
         case 9:
-            timer_done = func_800D9078(&actor->unk58);
-            dt_melt = func_800D8FF8();
+            timer_done = timer_reachedZero(&actor->unk58);
+            dt_melt = time_getDelta();
             actor->position[1] = func_800F12D4(actor->unk58, 0.0f, 4.0f, 400.0f, 600.0f);
             func_80102FDC(actor, func_800F12D4(actor->unk58, 0.0f, 4.0f, 0.5f, 1.0f));
             _subaddiefade_entrypoint_1(actor,
@@ -147,7 +147,7 @@ void func_808000AC_chmricecube(Actor *actor)
             actor->rotation[1] += ((f32 *) actor->actorData)[6] * dt_melt;
             if (timer_done) {
                 // Melted: lava pool cooled flag.
-                func_800DA544(0x31B);
+                flag_setValueTrue(0x31B);
                 _glcutDll_entrypoint_17();
             }
             break;
@@ -171,7 +171,7 @@ int func_8080050C_chmricecube(Actor *actor, s32 msg, s32 msg_arg)
         case 0x2E:
             dialog_id = ((s16 *) &msg_arg)[0];
             if (_subaddiedialog_entrypoint_9(actor, dialog_id, D_808008B0_chmricecube, 5) == 1) {
-                func_8010A590(actor);
+                actor_enableCollision(actor);
             }
             state = actor->unk70_10;
             if (state == 3 || state == 2) {
@@ -181,17 +181,17 @@ int func_8080050C_chmricecube(Actor *actor, s32 msg, s32 msg_arg)
         case 0x40:
             msg_data = (u8 *) msg_arg;
             func_8010A624(actor);
-            func_800EE7F8(pos.f, actor->position);
-            func_800EF1B8(pos.f, actor->rotation[1], 300.0f);
+            ml_vec3f_copy(pos.f, actor->position);
+            ml_translateAngleDist(pos.f, actor->rotation[1], 300.0f);
             func_800F77E8(((RiceCubeMsg *) msg_data)->val, pos.f);
             _capod_entrypoint_13(actor->unk0, 0, 0, 0x831);
             func_80102424(actor, 5);
             _subaddieDll_entrypoint_4(actor, 1);
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             func_800FC660(14);
             break;
         case 0x49:
-            if (func_800EA05C() == 0x127 && _glcutDll_entrypoint_19(0x49)) {
+            if (map_getCurrent() == 0x127 && _glcutDll_entrypoint_19(0x49)) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x13CC, 4, 0, 0xA9);
                 func_80102424(actor, 8);
                 _subaddieDll_entrypoint_4(actor, 1);
@@ -205,8 +205,8 @@ int func_8080050C_chmricecube(Actor *actor, s32 msg, s32 msg_arg)
             _gcdialogcamera_entrypoint_3(D_808009A8_chmricecube, actor->scale);
             break;
         case 0x95:
-            if (func_800EA05C() == 0x127 && !_glcutDll_entrypoint_19(0x49)) {
-                func_800FFAB0(actor);
+            if (map_getCurrent() == 0x127 && !_glcutDll_entrypoint_19(0x49)) {
+                actor_mark_delete(actor);
             }
             break;
         default:
@@ -233,13 +233,13 @@ void func_808007B0_chmricecube(actor) Actor *actor;
 {
     f32 pos_low[3];
     f32 pos_high[3];
-    if (func_800D90A4((f32 *) &actor->actorData[4])) {
-        func_800EE7F8(pos_low, actor->position);
+    if (timer_reachedZero_dupe((f32 *) &actor->actorData[4])) {
+        ml_vec3f_copy(pos_low, actor->position);
         pos_low[1] = 200.0f;
-        func_800EE7F8(pos_high, actor->position);
+        ml_vec3f_copy(pos_high, actor->position);
         pos_high[1] = 600.0f;
         func_800BBCB8(pos_high, pos_low, actor->scale, 5, D_808009C8_chmricecube);
-        *(f32 *) &actor->actorData[4] = func_800DC178(0.1f, 0.15f);
+        *(f32 *) &actor->actorData[4] = rand_fBounded(0.1f, 0.15f);
     }
 }
 

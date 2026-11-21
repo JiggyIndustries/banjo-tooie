@@ -8,7 +8,7 @@ extern f32 func_8010CD28(void);
 extern int func_80102CF4(void *arg0, float arg1);
 extern void func_80102B2C(void *arg0, float arg1);
 extern u8 D_808003C8_chstoneballcoach[];
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern void func_80101EE4(s32, f32);
 extern int D_808003D4_chstoneballcoach[];
 
@@ -64,7 +64,7 @@ void func_80800140_chstoneballcoach(Actor *actor)
         func_80800100_chstoneballcoach(actor);
     }
     if (actor->unk70_10 == 1) {
-        if (func_80090178(0x80)) {
+        if (activePlayer_includedInTransformMask(0x80)) {
             if (func_8010CAC0(D_808003C8_chstoneballcoach, 150)) {
                 if (!func_800DA9E4(0x428, 1)) {
                     func_80800090_chstoneballcoach(actor, 0xF23, 6);
@@ -73,18 +73,18 @@ void func_80800140_chstoneballcoach(Actor *actor)
                 dialog_flags = 6;
                 dialog_id = 0;
                 if (!func_800DA9E4(actor->unk74_7 + 0x3F3, 1)) {
-                    if (func_800DA298(0x5F)) {
+                    if (flag_getValue(0x5F)) {
                         dialog_id = actor->unk74_7 + 0xEF8;
-                    } else if (func_800DA298(0x5E)) {
+                    } else if (flag_getValue(0x5E)) {
                         dialog_id = actor->unk74_7 + 0xEF5;
                     } else {
                         dialog_id = actor->unk74_7 + 0xEF2;
                     }
                     dialog_flags = 0xE;
                 } else if (func_80090080() && func_80016B30(0, 1)) {
-                    if (func_800DA298(0x5F)) {
+                    if (flag_getValue(0x5F)) {
                         dialog_id = actor->unk74_7 + 0xF18;
-                    } else if (func_800DA298(0x5E)) {
+                    } else if (flag_getValue(0x5E)) {
                         dialog_id = actor->unk74_7 + 0xF15;
                     } else {
                         dialog_id = actor->unk74_7 + 0xF12;
@@ -102,7 +102,7 @@ void func_80800140_chstoneballcoach(Actor *actor)
 
 void func_8080035C_chstoneballcoach(s32 param_0)
 {
-    func_80101EE4(param_0, func_800DC0C0());
+    func_80101EE4(param_0, rand_f());
 }
 
 int *chstoneballcoach_entrypoint_0()

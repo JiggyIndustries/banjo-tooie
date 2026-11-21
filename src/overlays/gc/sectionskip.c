@@ -14,8 +14,8 @@
 
 extern f32 mlAbsF(f32);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
-extern f32 func_800D8FF8(void);
-extern s32 func_800DC298(f32);
+extern f32 time_getDelta(void);
+extern s32 rand_percentChance(f32);
 int func_80800D3C_gcsectionskip();
 
 // Pushes pos out of the trigger volume (square or round, by shape).
@@ -29,7 +29,7 @@ int func_80800000_gcsectionskip(f32 *pos, f32 *center, f32 radius, s32 shape)
     f32 dist;
     f32 rel_x;
     f32 rel_z;
-    func_800EE7F8(prev_pos, pos);
+    ml_vec3f_copy(prev_pos, pos);
     if (!shape) {
         dx = (center[0] + radius) - pos[0];
         if (dx > radius) {
@@ -54,7 +54,7 @@ int func_80800000_gcsectionskip(f32 *pos, f32 *center, f32 radius, s32 shape)
         pos[0] = center[0] + rel_x;
         pos[2] = center[2] + rel_z;
     }
-    if (func_800EECE0(prev_pos, pos)) {
+    if (ml_vec3f_is_equal(prev_pos, pos)) {
         return 0;
     }
     return 1;
@@ -68,7 +68,7 @@ void func_8080019C_gcsectionskip(f32 *target, f32 *pos, f32 *center, f32 radius,
     s32 step;
     f32 step_count;
 
-    func_800EE7F8(safe_pos, pos);
+    ml_vec3f_copy(safe_pos, pos);
     shape = shape_f;
     step = 0;
     step_count = 4.0f;
@@ -80,10 +80,10 @@ void func_8080019C_gcsectionskip(f32 *target, f32 *pos, f32 *center, f32 radius,
         if (!func_80800000_gcsectionskip(test_pos, center, radius, shape)) {
             break;
         }
-        func_800EE7F8(safe_pos, test_pos);
+        ml_vec3f_copy(safe_pos, test_pos);
         step++;
     } while (step != 4);
-    func_800EE7F8(pos, safe_pos);
+    ml_vec3f_copy(pos, safe_pos);
 }
 
 // Pushes the player back out of the trigger prop's volume.
@@ -101,9 +101,9 @@ void func_808002A0_gcsectionskip(s32 player, u8 *trigger)
         radius = (f32) ((u32) *(u16 *) (trigger + 6) >> 7);
         func_800F5D9C(player, pos);
         func_800F5D70(player, velocity);
-        func_800EF334(velocity, func_800D8FF8());
-        func_800EFB24(target, pos, velocity);
-        func_800EE88C(center, trigger);
+        ml_vec3f_apply_scale(velocity, time_getDelta());
+        ml_getdiff_vec3f(target, pos, velocity);
+        ml_vec3s_to_vec3f(center, trigger);
         func_8080019C_gcsectionskip(target, pos, center, radius, (f32) shape);
         func_800F8418(player, pos);
     }
@@ -118,7 +118,7 @@ s32 func_80800374_gcsectionskip(s32 player, s32 trigger)
 s32 gcsectionskip_entrypoint_0(s32 unk_0, s32 unk_1, s32 unk_2)
 {
     if (unk_1 == 0xDAA) {
-        func_800DA524(0x6C9);
+        flag_setValueFalse(0x6C9);
     }
 }
 
@@ -145,23 +145,23 @@ s32 gcsectionskip_entrypoint_1(s32 prop, s32 map_id, s32 exit_id, s32 type, void
         return 0;
     }
 
-    player = func_800F54E4();
+    player = character_getActiveIndex();
 
     if (actor != 0 && player != ((u32) *(u16 *) ((char *) actor + 0x1A) >> 5)) {
         return 0;
     }
 
-    form = func_800F5410(player);
+    form = character_getTransform(player);
 
     _gcgoto_entrypoint_0(&map_id, &exit_id);
 
     if (func_800F6D24(player) || func_800F8004(player) || func_800F6CC8(player) ||
-        func_800F66F0(player) || func_800F70BC(func_800F54E4())) {
+        func_800F66F0(player) || func_800F70BC(character_getActiveIndex())) {
         func_808002A0_gcsectionskip(player, prop);
         return 0;
     }
 
-    if (func_800F8B88() == 3 && form == 0xB) {
+    if (bs_getSplitStatus() == 3 && form == 0xB) {
         func_800F7B9C(player, 0x88);
         return 0;
     }
@@ -188,7 +188,7 @@ s32 gcsectionskip_entrypoint_1(s32 prop, s32 map_id, s32 exit_id, s32 type, void
             break;
 
         case 3:
-            if (!func_800DA298(0xB2)) {
+            if (!flag_getValue(0xB2)) {
                 return 0;
             }
             break;
@@ -224,27 +224,27 @@ s32 gcsectionskip_entrypoint_1(s32 prop, s32 map_id, s32 exit_id, s32 type, void
             break;
 
         case 7:
-            if (func_800DA298(0xB6)) {
+            if (flag_getValue(0xB6)) {
                 return 0;
             }
             break;
 
         case 8:
-            if (func_800DA564(0xA34, 3)) {
+            if (flag_getMultipleValue(0xA34, 3)) {
                 return 0;
             }
             break;
 
         case 14:
             // falls through
-            exit_id = D_80801040_gcsectionskip[func_800DA564(0x3A4, 4)];
+            exit_id = D_80801040_gcsectionskip[flag_getMultipleValue(0x3A4, 4)];
 
         case 10:
         case 15:
             break;
 
         case 11:
-            if (func_800DA298(0x327)) {
+            if (flag_getValue(0x327)) {
                 exit_id++;
             }
             break;
@@ -252,19 +252,19 @@ s32 gcsectionskip_entrypoint_1(s32 prop, s32 map_id, s32 exit_id, s32 type, void
         case 12:
             // Cloud Cuckooland: Mumbo / Mingy Jongo redirect by skull flag
             if (!func_800DA9E4(0x409, 1)) {
-                func_800DA3B8(0x40A, func_800DC298(0.5f) ? 0 : 1);
+                flag_setValue(0x40A, rand_percentChance(0.5f) ? 0 : 1);
             }
 
-            switch (func_800EA05C()) {
+            switch (map_getCurrent()) {
                 case 0x136:
                     switch (map_id) {
                         case 0x13E:
-                            if (!func_800DA298(0x40A)) {
+                            if (!flag_getValue(0x40A)) {
                                 map_id = 0x13F;
                             }
                             break;
                         case 0x13F:
-                            if (!func_800DA298(0x40A)) {
+                            if (!flag_getValue(0x40A)) {
                                 map_id = 0x13E;
                             }
                             break;
@@ -273,12 +273,12 @@ s32 gcsectionskip_entrypoint_1(s32 prop, s32 map_id, s32 exit_id, s32 type, void
                     }
                     break;
                 case 0x13E:
-                    if (!func_800DA298(0x40A)) {
+                    if (!flag_getValue(0x40A)) {
                         exit_id = 9;
                     }
                     break;
                 case 0x13F:
-                    if (!func_800DA298(0x40A)) {
+                    if (!flag_getValue(0x40A)) {
                         exit_id = 0x16;
                     }
             }
@@ -296,7 +296,7 @@ s32 gcsectionskip_entrypoint_1(s32 prop, s32 map_id, s32 exit_id, s32 type, void
                 func_808002A0_gcsectionskip(player, prop);
                 return 0;
             }
-            if (!func_800C6E38(0x1B)) {
+            if (!ability_getValue(0x1B)) {
                 func_808002A0_gcsectionskip(player, prop);
                 func_80800EF8_gcsectionskip(0x10FB, 0x22);
                 return 0;
@@ -345,32 +345,32 @@ s32 gcsectionskip_entrypoint_1(s32 prop, s32 map_id, s32 exit_id, s32 type, void
                 return 0;
             }
 
-            if (!func_800C6E38(0x15)) {
+            if (!ability_getValue(0x15)) {
                 func_808002A0_gcsectionskip(player, prop);
                 func_80800EF8_gcsectionskip(0x1227, 0x22);
                 return 0;
             }
 
-            if (!func_800C6E38(0x2E)) {
+            if (!ability_getValue(0x2E)) {
                 func_808002A0_gcsectionskip(player, prop);
                 func_80800EF8_gcsectionskip(0x122A, 0x22);
                 return 0;
             }
 
-            if (func_800DA298(0x44) && !func_800DA298(0x43)) {
+            if (flag_getValue(0x44) && !flag_getValue(0x43)) {
                 map_id = 0x19A;
                 exit_id = 1;
             }
             break;
 
         case 21:
-            if (func_800DA298(0x360)) {
+            if (flag_getValue(0x360)) {
                 map_id = 0x19B;
             }
             break;
 
         case 22:
-            if (!func_800F64A4(player, 0x601)) {
+            if (!character_includedInTransformMask(player, 0x601)) {
                 func_80800EF8_gcsectionskip(0x1211, 0x6F);
                 func_808002A0_gcsectionskip(player, prop);
                 return 0;
@@ -378,13 +378,13 @@ s32 gcsectionskip_entrypoint_1(s32 prop, s32 map_id, s32 exit_id, s32 type, void
             break;
 
         case 23:
-            if (!func_800F64A4(player, 0x801)) {
+            if (!character_includedInTransformMask(player, 0x801)) {
                 func_80800EF8_gcsectionskip(0x1223, 0x6F);
                 func_808002A0_gcsectionskip(player, prop);
                 return 0;
             }
 
-            if (!func_800C6E38(0x1F) || !func_800C6E38(0x2D)) {
+            if (!ability_getValue(0x1F) || !ability_getValue(0x2D)) {
                 func_80800EF8_gcsectionskip(0x1226, 0x6F);
                 func_808002A0_gcsectionskip(player, prop);
                 return 0;
@@ -399,25 +399,25 @@ s32 gcsectionskip_entrypoint_1(s32 prop, s32 map_id, s32 exit_id, s32 type, void
             break;
 
         case 25:
-            cur_player = func_800F54E4();
+            cur_player = character_getActiveIndex();
 
             if (form == 0x11) {
                 func_80800374_gcsectionskip(player, prop);
                 return 0;
             }
 
-            func_800F7C9C(cur_player, 0x95, func_800EA05C(), 2);
+            func_800F7C9C(cur_player, 0x95, map_getCurrent(), 2);
             break;
 
         case 26:
-            cur_player2 = func_800F54E4();
+            cur_player2 = character_getActiveIndex();
 
             if (form == 0x11) {
                 func_80800374_gcsectionskip(player, prop);
                 return 0;
             }
 
-            func_800F7C9C(cur_player2, 0x95, func_800EA05C(), 2);
+            func_800F7C9C(cur_player2, 0x95, map_getCurrent(), 2);
             func_800F7B9C(cur_player2, 0x96);
             break;
 
@@ -436,7 +436,7 @@ s32 gcsectionskip_entrypoint_1(s32 prop, s32 map_id, s32 exit_id, s32 type, void
                 return 0;
             }
 
-            if (!func_800C6E38(0x2D)) {
+            if (!ability_getValue(0x2D)) {
                 if (func_800F7E3C(player, 0x122B)) {
                     _chmrtannoy_entrypoint_0();
                 }
@@ -463,7 +463,7 @@ s32 gcsectionskip_entrypoint_1(s32 prop, s32 map_id, s32 exit_id, s32 type, void
             break;
 
         case 31:
-            if (!func_800DA298(0x360) && !func_800DA298(0x3B)) {
+            if (!flag_getValue(0x360) && !flag_getValue(0x3B)) {
                 func_800F7E3C(player, 0x1566);
                 func_808002A0_gcsectionskip(player, prop);
                 return 0;
@@ -471,7 +471,7 @@ s32 gcsectionskip_entrypoint_1(s32 prop, s32 map_id, s32 exit_id, s32 type, void
             break;
 
         case 32:
-            if (!func_800C6E38(0x2F)) {
+            if (!ability_getValue(0x2F)) {
                 func_800F7E3C(player, 0x122C);
                 func_808002A0_gcsectionskip(player, prop);
                 return 0;
@@ -508,46 +508,46 @@ int func_80800D3C_gcsectionskip(map_out, exit_out)
 s32 *map_out;
 s32 *exit_out;
 {
-    if (func_800F5410(func_800F54E4()) != 1)
+    if (character_getTransform(character_getActiveIndex()) != 1)
         return 0;
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0xAF:
-            if (func_800DA298(0x318)) {
+            if (flag_getValue(0x318)) {
                 *map_out = 0x142;
                 *exit_out = 3;
             }
             break;
         case 0x142:
-            if (func_800DA298(0x318)) {
+            if (flag_getValue(0x318)) {
                 *map_out = 0xAF;
                 *exit_out = 3;
             } else
                 *exit_out = 1;
             break;
         case 0x15A:
-            if (func_800DA298(0x319)) {
+            if (flag_getValue(0x319)) {
                 *map_out = 0x154;
                 *exit_out = 3;
             } else
                 *exit_out = 1;
             break;
         case 0x154:
-            if (func_800DA298(0x319)) {
+            if (flag_getValue(0x319)) {
                 *map_out = 0x15A;
                 *exit_out = 1;
             }
             break;
         case 0x15D:
-            if (func_800DA298(0x31A)) {
+            if (flag_getValue(0x31A)) {
                 *map_out = 0x15F;
-                if (func_800DA298(0x441))
+                if (flag_getValue(0x441))
                     *exit_out = 3;
                 else
                     *exit_out = 1;
             }
             break;
         case 0x15F:
-            if (func_800DA298(0x31A)) {
+            if (flag_getValue(0x31A)) {
                 *map_out = 0x15D;
                 *exit_out = 2;
             } else

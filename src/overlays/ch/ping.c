@@ -3,16 +3,16 @@
 #include "common.h"
 
 extern void *D_80800410_chping;
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern s32 func_801039E4(void *);
 extern void func_800E3A58(f32 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_800F0F9C(f32, f32);
 extern f32 func_80013970(f32);
 extern void func_800DF410(s32);
 extern void func_800DF830(s32);
 extern void func_800DE448(f32 *, f32 *, f32, s32, s32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800C4B90(s32, f32, f32);
 extern void func_80109CC4(f32 *, f32, void *);
 
@@ -27,7 +27,7 @@ void func_80800000_chping(Actor *this, s32 arg1)
     f32 a;
     f32 b;
 
-    data = func_80100094(this, 0);
+    data = actor_getAdditionalMem(this, 0);
     sp = func_801039E4(*(void **) this);
     func_800E3A58(pos);
     for (i = 0; i < 3; i++) {
@@ -37,8 +37,8 @@ void func_80800000_chping(Actor *this, s32 arg1)
             continue;
         if (3.0f < t)
             continue;
-        a = func_800F10B4(t, 0.0f, 3.0f, 0.5f, 30.0f);
-        b = func_800F10B4(data[1], 0.0f, 3.0f, 40.0f, 0.0f);
+        a = ml_map_f(t, 0.0f, 3.0f, 0.5f, 30.0f);
+        b = ml_map_f(data[1], 0.0f, 3.0f, 40.0f, 0.0f);
         t = func_80013970(func_800F0F9C(data[1], 0.5) * 360.0f);
         func_800DF410(10.0f + b + b * t);
         func_800DF830(2);
@@ -59,26 +59,26 @@ void func_808001B8_chping(Actor *actor)
     s32 player;
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     player = *(s32 *) data;
-    func_800F5A00(player, pos);
+    character_getCoords(player, pos);
     pos[1] += 60.0f;
-    func_800EE7F8(actor->position, pos);
+    ml_vec3f_copy(actor->position, pos);
     age = *(f32 *) (data + 4);
     phase = func_800F0F9C(age, 0.5f);
     pan_left = func_80013970(phase * 360.0f);
     pan_right = func_80013970(phase * 360.0f + 180.0f);
-    pan_scale = func_800F10B4(age, 0.0f, 3.0f, 3.0f, 0.01f);
+    pan_scale = ml_map_f(age, 0.0f, 3.0f, 3.0f, 0.01f);
     func_800C4B90(func_800A940C(player), pan_left * pan_scale, pan_right * pan_scale);
     if (age < 3.0f) {
-        radius = func_800F10B4(age, 0.0f, 3.0f, 14.0f, 840.0f);
-        func_8010A590(actor);
+        radius = ml_map_f(age, 0.0f, 3.0f, 14.0f, 840.0f);
+        actor_enableCollision(actor);
         func_800CB840(5, actor);
         func_80109CC4(actor->position, radius, actor->unk0);
         func_800CB870();
-        func_8010A570(actor);
+        actor_disableCollision(actor);
     }
-    *(f32 *) (data + 4) += func_800D8FF8();
+    *(f32 *) (data + 4) += time_getDelta();
     if (*(f32 *) (data + 4) > 4.2f)
         func_800FFA88(actor->unk0);
 }
@@ -91,13 +91,13 @@ int chping_entrypoint_0(s32 player)
     s32 *actor;
     u8 *data;
 
-    func_800F5A00(player, &pos);
+    character_getCoords(player, &pos);
     actor = func_80108474(0x169, &pos, 0);
     actor_out = actor;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     *(f32 *) ((char *) data + 4) = 0.0f;
     *(s32 *) ((char *) data + 0) = player;
-    func_8010A570(actor_out);
+    actor_disableCollision(actor_out);
     return *actor_out;
 }
 

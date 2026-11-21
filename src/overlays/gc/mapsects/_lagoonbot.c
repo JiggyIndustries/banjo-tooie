@@ -18,8 +18,8 @@ extern s16 D_808002F4_gcmapsects_lagoonbot[];
 extern void _gcmapsects_lagoonbot_entrypoint_1();
 extern void _gcmapsects_entrypoint_0(s32, s32, f32 *, f32 *, void *, f32);
 extern void func_800E39A8(f32 *, f32 *);
-extern f32 func_80013728(f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_absNormalizeAngle_f(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern s32 func_800E3E8C(void *, f32);
 
 // Registers the 4 map sections, their neighbour pairs and flags, and the per-frame callback.
@@ -58,8 +58,8 @@ void gcmapsects_lagoonbot_entrypoint_1(u8 *map)
     f32 rot[3];
     u8 layer_on;
     func_800E39A8(pos, rot);
-    rot[0] = func_80013728(rot[0]);
-    rot[1] = func_800136E4(rot[1]);
+    rot[0] = ml_absNormalizeAngle_f(rot[0]);
+    rot[1] = ml_normalizeAngle_f(rot[1]);
     layer_on = map[0x7E];
     if (layer_on && ((pos[1] < 8000.0f && rot[0] < -20.0f) ||
                     (pos[1] < 6000.0f && rot[0] < 0.0f))) {

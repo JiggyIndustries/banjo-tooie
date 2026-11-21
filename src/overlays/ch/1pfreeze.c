@@ -9,10 +9,10 @@ typedef struct {
     u16 pad72 : 10;
 } FreezeState;
 extern int func_800F7B9C();
-extern s32 *func_80100094(FreezeState *, s32);
-extern f32 func_800D8FF8(void);
-extern s32 func_800F1574(f32 *, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern s32 *actor_getAdditionalMem(FreezeState *, s32);
+extern f32 time_getDelta(void);
+extern s32 ml_timer_update(f32 *, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern s32 func_800A89F8(void);
 extern s32 func_800F5ECC(u32);
 extern f32 func_800F5794(u32, f32 *, s32);
@@ -35,7 +35,7 @@ typedef struct {
     f32 fade;
 } ChFreezeState;
 extern Actor *func_80108474(s32, f32 *, s32);
-extern void func_800F5A00(u32, f32 *);
+extern void character_getCoords(u32, f32 *);
 extern f32 func_800F5F24(u32);
 void func_808002D0_ch1pfreeze();
 
@@ -51,7 +51,7 @@ void func_8080000C_ch1pfreeze(s32 unk_0)
 void func_80800014_ch1pfreeze(FreezeState *actor)
 {
     if (actor->f72 < 4) {
-        func_800F7B9C(*func_80100094(actor, 0), 0xF);
+        func_800F7B9C(*actor_getAdditionalMem(actor, 0), 0xF);
     }
 }
 
@@ -59,23 +59,23 @@ void func_80800054_ch1pfreeze(Actor *actor)
 {
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 2:
-            if (func_800F1574((f32 *) (data + 0x14), func_800D8FF8())) {
+            if (ml_timer_update((f32 *) (data + 0x14), time_getDelta())) {
                 func_808002D0_ch1pfreeze(actor, 3);
             }
             *(f32 *) (data + 0x1C) =
                 1.0f - *(f32 *) (data + 0x14) / *(f32 *) (data + 0x18);
             break;
         case 4:
-            if (func_800F1574((f32 *) (data + 0x14), func_800D8FF8())) {
-                func_800FFAB0(actor);
+            if (ml_timer_update((f32 *) (data + 0x14), time_getDelta())) {
+                actor_mark_delete(actor);
                 return;
             }
             *(f32 *) (data + 0x1C) = *(f32 *) (data + 0x14) / *(f32 *) (data + 0x18);
     }
-    *(s32 *) (data + 0x10) = func_800F1214(*(f32 *) (data + 0x1C), 0.0f, 128.0f);
+    *(s32 *) (data + 0x10) = ml_mapNormal_f(*(f32 *) (data + 0x1C), 0.0f, 128.0f);
 }
 
 // Other viewports: three scaled ice passes. Own viewport: full-screen tint.
@@ -88,7 +88,7 @@ void func_8080014C_ch1pfreeze(Actor *actor, s32 gfx)
     f32 size;
     s32 i;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     viewport = func_800A89F8();
     if (func_800F5ECC(data->player) != viewport) {
         sum = 0;
@@ -130,10 +130,10 @@ s32 state;
 {
     ChFreezeState *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (state) {
         case 2:
-            func_800EFA88(data->tint, 0x80, 0xC0, 0xFF);
+            ml_vec3i_assign_value(data->tint, 0x80, 0xC0, 0xFF);
             data->alpha = 0;
             data->timer = 0.25f;
             data->duration = 0.25f;
@@ -157,9 +157,9 @@ Unk80132ED0 *ch1pfreeze_entrypoint_1(u32 player)
     Actor *actor;
     f32 pos[3];
 
-    func_800F5A00(player, pos);
+    character_getCoords(player, pos);
     actor = func_80108474(0x2C5, pos, 0);
-    *(u32 *) func_80100094(actor, 0) = player;
+    *(u32 *) actor_getAdditionalMem(actor, 0) = player;
     actor->rotation[1] = func_800F5F24(player);
     func_808002D0_ch1pfreeze(actor, 2);
     return actor->unk0;

@@ -15,7 +15,7 @@ void func_80090B98(PlayerState *self)
     self->unk2C->unk0 = self->unk2C->unk4 = -1;
     self->unk2C->unk18 = 0;
     self->unk2C->unk8 = -1;
-    func_8009C128(self, self->unk2C->unkC);
+    player_getCoords(self, self->unk2C->unkC);
     self->unk2C->unk19 = self->unk2C->unk1A = 0;
 }
 
@@ -51,7 +51,7 @@ void func_80090C34(u8 *player)
           (unk_3 != 0)) ||
          (func_800F3ED0(player) == 5)) ||
         (bs_getCurrentState(player) == 0xB)) {
-        func_8009C128(player, *(u8 **) (player + 0x2C) + 0xC);
+        player_getCoords(player, *(u8 **) (player + 0x2C) + 0xC);
     }
     if (func_800F3ED0(player) == 0xA) {
         *(s32 *) (*(u8 **) (player + 0x2C) + 8) = -1;

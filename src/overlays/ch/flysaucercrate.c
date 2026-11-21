@@ -28,13 +28,13 @@ extern u8 D_80800D00_chflysaucercrate[];
 extern u8 D_80800DE4_chflysaucercrate[];
 extern u8 D_80800D0C_chflysaucercrate[];
 extern u8 D_80800E04_chflysaucercrate[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 func_80101E14(Actor *, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_8008FAC8(f32 *, f32, f32, f32);
 extern s32 _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
-extern f32 func_800DC0C0(void);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_f(void);
+extern f32 rand_fBounded(f32, f32);
 extern void func_80102B6C(Actor *, f32);
 extern void func_80102B2C(Actor *, f32);
 void func_80800904_chflysaucercrate();
@@ -58,11 +58,11 @@ void func_8080000C_chflysaucercrate(actor) u8 *actor;
             return;
 
         case 3:
-            func_800DA544(0x91);
+            flag_setValueTrue(0x91);
             return;
 
         case 5:
-            func_800DA544(0x93);
+            flag_setValueTrue(0x93);
             _capod_entrypoint_13(*(s32 *) actor, 0, 4, 0x2810);
             return;
 
@@ -73,7 +73,7 @@ void func_8080000C_chflysaucercrate(actor) u8 *actor;
 
         case 8:
             _subaddieaudioquick_entrypoint_2(actor, actor + 4, &D_80800CF0_chflysaucercrate);
-            func_800DA544(0x94);
+            flag_setValueTrue(0x94);
             func_80108B04(actor, 0);
     }
 }
@@ -85,11 +85,11 @@ int func_808000E4_chflysaucercrate(Actor *actor, s32 msg, u32 arg)
         case 0xB:
             switch (arg) {
                 case 6:
-                    if (func_800DA298(0x80)) {
+                    if (flag_getValue(0x80)) {
                         _capod_entrypoint_14();
                         func_8080000C_chflysaucercrate(actor, 2);
                         _subaddieDll_entrypoint_4(actor, 1);
-                        if (func_800DA298(0xB3)) {
+                        if (flag_getValue(0xB3)) {
                             _glcutDll_entrypoint_6(0xCA, 0x17);
                             _capod_entrypoint_13(actor->unk0, 0, 2, 0x2810);
                             return 4;
@@ -127,7 +127,7 @@ int func_808000E4_chflysaucercrate(Actor *actor, s32 msg, u32 arg)
             break;
         case 0x3D:
             if (arg == 1) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
             func_801084B0(0x2A2, &actor);
             break;
@@ -170,7 +170,7 @@ void func_80800348_chflysaucercrate(Actor *actor)
     switch (((FSCState *) actor)->st) {
         case 1:
             if (!actor->unk74_30 && func_8010C9B0(actor->position, 0x15E) &&
-                func_8008FA60(0x4001, 0) && !func_800DA298(0x80)) {
+                func_8008FA60(0x4001, 0) && !flag_getValue(0x80)) {
                 if (!func_800DA9E4(0x90, 1)) {
                     func_8080028C_chflysaucercrate(actor, 0xF92, 8);
                 } else if (func_80016B30(0, 1)) {
@@ -184,24 +184,24 @@ void func_80800348_chflysaucercrate(Actor *actor)
         case 2:
             func_80800904_chflysaucercrate(actor);
             if (actor->position[1] < 525.0f) {
-                actor->position[1] += 250.0f * func_800D8FF8();
+                actor->position[1] += 250.0f * time_getDelta();
             } else {
                 func_8080000C_chflysaucercrate(actor, 3);
             }
             func_808002D8_chflysaucercrate(
-                actor, func_800F10B4(actor->position[1], 478.0f, 525.0f, 0.1f, 0.3f));
+                actor, ml_map_f(actor->position[1], 478.0f, 525.0f, 0.1f, 0.3f));
             return;
         case 3:
             func_80800904_chflysaucercrate(actor);
             if (actor->position[0] < 4750.0f) {
-                actor->position[0] += 375.0f * func_800D8FF8();
-            } else if (func_800DA298(0xB3)) {
+                actor->position[0] += 375.0f * time_getDelta();
+            } else if (flag_getValue(0xB3)) {
                 func_8080000C_chflysaucercrate(actor, 5);
             } else {
                 func_8080000C_chflysaucercrate(actor, 4);
             }
             func_808002D8_chflysaucercrate(
-                actor, func_800F10B4(actor->position[1], 478.0f, 525.0f, 0.1f, 0.3f));
+                actor, ml_map_f(actor->position[1], 478.0f, 525.0f, 0.1f, 0.3f));
             return;
         case 4:
             func_80800904_chflysaucercrate(actor);
@@ -214,23 +214,23 @@ void func_80800348_chflysaucercrate(Actor *actor)
                 }
             }
             func_808002D8_chflysaucercrate(
-                actor, func_800F10B4(actor->position[1], 478.0f, 525.0f, 0.1f, 0.3f));
+                actor, ml_map_f(actor->position[1], 478.0f, 525.0f, 0.1f, 0.3f));
             return;
         case 5:
             func_80800904_chflysaucercrate(actor);
             if (actor->position[0] < 6300.0f) {
-                actor->position[0] += 375.0f * func_800D8FF8();
+                actor->position[0] += 375.0f * time_getDelta();
             }
             func_808002D8_chflysaucercrate(
-                actor, func_800F10B4(actor->position[1], 478.0f, 525.0f, 0.1f, 0.3f));
+                actor, ml_map_f(actor->position[1], 478.0f, 525.0f, 0.1f, 0.3f));
             return;
         case 6:
             actor->position[1] =
-                func_800F10B4(actor->position[2], -4000.0f, -3500.0f, 1600.0f, 1800.0f);
+                ml_map_f(actor->position[2], -4000.0f, -3500.0f, 1600.0f, 1800.0f);
             func_808002D8_chflysaucercrate(actor, 0.3f);
             func_80800904_chflysaucercrate(actor);
             if (actor->position[2] < -2900.0f) {
-                actor->position[2] += 375.0f * func_800D8FF8();
+                actor->position[2] += 375.0f * time_getDelta();
                 break;
             }
             func_8080000C_chflysaucercrate(actor, 7);
@@ -238,13 +238,13 @@ void func_80800348_chflysaucercrate(Actor *actor)
         case 7:
             func_80800A2C_chflysaucercrate(actor);
             if (1700.0f < actor->position[1]) {
-                actor->position[1] -= 250.0f * func_800D8FF8();
+                actor->position[1] -= 250.0f * time_getDelta();
             } else {
                 actor->position[1] = 1700.0f;
                 func_8080000C_chflysaucercrate(actor, 8);
             }
             func_808002D8_chflysaucercrate(
-                actor, func_800F10B4(actor->position[1], 1700.0f, 1800.0f, 0.1f, 0.3f));
+                actor, ml_map_f(actor->position[1], 1700.0f, 1800.0f, 0.1f, 0.3f));
             return;
         case 8:
             func_80800A2C_chflysaucercrate(actor);
@@ -258,31 +258,31 @@ void func_80800348_chflysaucercrate(Actor *actor)
             return;
         case 9:
             func_80800A2C_chflysaucercrate(actor);
-            actor->unk58 += func_800D8FF8();
+            actor->unk58 += time_getDelta();
             if (1.5f < actor->unk58) {
                 _subaddiefade_entrypoint_5(actor);
             }
             return;
         case 10:
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
 }
 
 void func_80800904_chflysaucercrate(actor) Actor *actor;
 {
-    if (func_800DC0C0() < 0.2f) {
-        actor->unk50 = func_800DC178(-10.0f, 10.0f);
+    if (rand_f() < 0.2f) {
+        actor->unk50 = rand_fBounded(-10.0f, 10.0f);
     }
     func_80102B6C(actor, 1.0f);
-    if (func_800DC0C0() < 0.2f) {
-        actor->unk54 = func_800DC178(-10.0f, 10.0f);
+    if (rand_f() < 0.2f) {
+        actor->unk54 = rand_fBounded(-10.0f, 10.0f);
     }
     func_80102B2C(actor, 1.0f);
     if (actor->rotation[2] < 10.0f) {
-        actor->rotation[2] += func_800DC178(0.0f, 2.0f);
+        actor->rotation[2] += rand_fBounded(0.0f, 2.0f);
     }
     if (actor->rotation[2] > -10.0f) {
-        actor->rotation[2] += func_800DC178(-2.0f, 0.0f);
+        actor->rotation[2] += rand_fBounded(-2.0f, 0.0f);
     }
 }
 
@@ -301,17 +301,17 @@ void func_80800A88_chflysaucercrate(Actor *actor)
     s32 map_id;
 
     *(f32 *) ((char *) actor + 0x38) = 1.25f;
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     switch (map_id) {
         case 0xCA:
-            if (func_800DA298(0x93) != 0) {
-                func_800FFAB0(actor);
+            if (flag_getValue(0x93) != 0) {
+                actor_mark_delete(actor);
                 return;
             }
-            if (func_800DA298(0x91) != 0) {
+            if (flag_getValue(0x91) != 0) {
                 *(f32 *) ((char *) actor + 4) = 4750.0f;
                 *(f32 *) ((char *) actor + 8) = 525.0f;
-                if (func_800DA298(0xB3) != 0) {
+                if (flag_getValue(0xB3) != 0) {
                     func_8080000C_chflysaucercrate(actor, 5);
                     return;
                 }
@@ -319,12 +319,12 @@ void func_80800A88_chflysaucercrate(Actor *actor)
             }
             return;
         case 0xD6:
-            if (func_800DA298(0x94) != 0) {
-                func_800FFAB0(actor);
+            if (flag_getValue(0x94) != 0) {
+                actor_mark_delete(actor);
                 *(u8 *) ((char *) actor + 0x65) &= ~1;
                 return;
             }
-            if ((_glcutDll_entrypoint_19(0x23) != 0) || (func_800DA298(0x93) != 0)) {
+            if ((_glcutDll_entrypoint_19(0x23) != 0) || (flag_getValue(0x93) != 0)) {
                 *(f32 *) ((char *) actor + 4) = -7800.0f;
                 *(f32 *) ((char *) actor + 8) = 1600.0f;
                 *(f32 *) ((char *) actor + 12) = -4500.0f;
@@ -337,7 +337,7 @@ void func_80800A88_chflysaucercrate(Actor *actor)
                 _capod_entrypoint_13(*(s32 *) ((char *) actor + 0), 0, 0xC, 0x2010);
                 return;
             }
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
 }
 

@@ -8,15 +8,15 @@ extern int D_80800974_chstarspinnerctrl[];
 extern s32 D_80800900_chstarspinnerctrl[];
 extern s32 D_8080090C_chstarspinnerctrl[3];
 extern s32 D_80800918_chstarspinnerctrl[];
-extern void *func_80100094(Actor *, u32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 func_800F3214(s32 *, s32 *, s32 *, f32);
 extern s32 _chpowerhut_entrypoint_4(Actor *, f32, void *);
 extern u8 _chstarspinnerctrl_entrypoint_2[];
 extern Actor *func_80106790();
 extern void func_800F2FD0(u8 *, u8 *, f32);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern s32 func_800BBCB8(f32 *, f32 *, f32, s32, s32 *);
 extern s32 D_808009BC_chstarspinnerctrl[];
 extern void func_801015D0(void);
@@ -29,7 +29,7 @@ typedef struct {
     u8 pad_0[0x14];
     f32 blend;
 } StarSpinnerColor1506;
-extern void func_800F2E60(s32 *, s32 *);
+extern void ml_vec3i_copy_dupe(s32 *, s32 *);
 extern Actor *_subaddiefind_entrypoint_2(s32, s32 *);
 extern Actor *_subaddiefind_entrypoint_3(s32, s32 *);
 extern void _subaddiefade_entrypoint_11(Actor *, s32 *);
@@ -66,20 +66,20 @@ void func_8080003C_chstarspinnerctrl(Actor *actor)
         case 1:
             break;
         case 3:
-            if (*(s16 *) ((u8 *) func_80100094(actor, 0) + 0xC) == 2) {
+            if (*(s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0xC) == 2) {
                 func_800BF744(2, 0);
                 func_800BF744(1, 1);
             }
-            if (*(s16 *) ((u8 *) func_80100094(actor, 0) + 0xC) == 3) {
-                *(f32 *) ((u8 *) func_80100094(actor, 0) + 0x18) = func_800F10B4(
-                    *(f32 *) ((u8 *) func_80100094(actor, 0) + 0x14), 0.0f, 1.0f, 0.3f, 1.0f);
+            if (*(s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0xC) == 3) {
+                *(f32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x18) = ml_map_f(
+                    *(f32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x14), 0.0f, 1.0f, 0.3f, 1.0f);
                 func_800F3214(color, D_80800900_chstarspinnerctrl, D_8080090C_chstarspinnerctrl,
-                              *(f32 *) ((u8 *) func_80100094(actor, 0) + 0x18));
+                              *(f32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x18));
                 func_800C8F08(color, 0);
                 func_808002B4_chstarspinnerctrl(actor);
             }
             if (_chpowerhut_entrypoint_4(actor, 10.75f, D_80800918_chstarspinnerctrl))
-                func_800DA544(0);
+                flag_setValueTrue(0);
     }
     func_8080069C_chstarspinnerctrl(actor);
 }
@@ -89,16 +89,16 @@ s32 func_80800184_chstarspinnerctrl(Actor *actor, s32 msg, s32 arg)
     s32 powered;
 
     if (msg == 0x95) {
-        powered = func_800DA298(0xEA) != 0 || _glcutDll_entrypoint_20() != 0;
+        powered = flag_getValue(0xEA) != 0 || _glcutDll_entrypoint_20() != 0;
         func_800BF744(2, !powered);
         func_800BF744(1, powered);
-        *(f32 *) ((u8 *) func_80100094(actor, 0) + 0x18) = func_800F10B4(
-            *(f32 *) ((u8 *) func_80100094(actor, 0) + 0x14), 0.0f, 1.0f, 0.3f, 1.0f);
+        *(f32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x18) = ml_map_f(
+            *(f32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x14), 0.0f, 1.0f, 0.3f, 1.0f);
         if (!powered) {
             func_808002B4_chstarspinnerctrl(actor);
             func_800C8F08(D_80800900_chstarspinnerctrl, 0);
         } else {
-            func_800DA544(0);
+            flag_setValueTrue(0);
         }
         _chpowerhut_entrypoint_3(actor, msg, arg, D_80800918_chstarspinnerctrl);
         func_80103110(actor, 1);
@@ -116,7 +116,7 @@ void chstarspinnerctrl_entrypoint_2(void *unk_0, Vtx *param_1, Vtx *param_2, s32
                                     Unk80132ED0 *param_4)
 {
     f32 blend;
-    blend = *(f32 *) ((u8 *) func_80100094(func_80106790(param_4), 0) + 0x18);
+    blend = *(f32 *) ((u8 *) actor_getAdditionalMem(func_80106790(param_4), 0) + 0x18);
 
 while (param_3 > 0) {
     func_800F2FD0(param_2->v.cn, param_1->v.cn, blend);
@@ -131,8 +131,8 @@ while (param_3 > 0) {
 // Egg target hit effect (flag 0x679 set: stars move slower).
 void func_80800374_chstarspinnerctrl(u8 *actor)
 {
-    if (func_800DA298(0x679) != 0) {
-        func_8010A570(actor);
+    if (flag_getValue(0x679) != 0) {
+        actor_disableCollision(actor);
         actor[0x65] = 0x10 | (actor[0x65] & 0xFF);
     }
 
@@ -143,8 +143,8 @@ void func_808003B8_chstarspinnerctrl(Actor *actor)
     f32 pos[3];
 
 if (actor->unk64_20 && !func_8001210C(3)) {
-    func_800EE7F8(pos, actor->position);
-    func_800EF1B8(pos, actor->rotation[1], 40.0f);
+    ml_vec3f_copy(pos, actor->position);
+    ml_translateAngleDist(pos, actor->rotation[1], 40.0f);
     pos[1] += 30.0f;
     func_800BBCB8(pos, pos, 0.8f, 1, D_808009BC_chstarspinnerctrl);
 }
@@ -164,9 +164,9 @@ int func_808004CC_chstarspinnerctrl(Actor *actor, s32 msg, s32 arg)
 {
     switch (msg) {
         case 0x40:
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             actor->unk64_20 = 1;
-            func_800DA544(0x679);
+            flag_setValueTrue(0x679);
             func_80800554_chstarspinnerctrl(actor);
             func_800FC660(14);
             _subaddiedialog_entrypoint_11(actor->unk0, 0x10F4, 4, actor->position, 0x22);
@@ -192,7 +192,7 @@ int chstarspinnerctrl_entrypoint_3(s32 unk_0, s32 arg)
 {
     s32 handle;
 
-if (!func_800DA298(0xEA) && !_glcutDll_entrypoint_20()) {
+if (!flag_getValue(0xEA) && !_glcutDll_entrypoint_20()) {
     return 0;
 }
 
@@ -215,16 +215,16 @@ void func_8080069C_chstarspinnerctrl(actor) Actor *actor;
 switch (actor->unk70_10) {
     case 1:
     case 2:
-        func_800F2E60(color, &D_808008E8_chstarspinnerctrl);
+        ml_vec3i_copy_dupe(color, &D_808008E8_chstarspinnerctrl);
         break;
     case 3:
-        blend = ((StarSpinnerColor1506 *) func_80100094(actor, 0))->blend;
+        blend = ((StarSpinnerColor1506 *) actor_getAdditionalMem(actor, 0))->blend;
         func_800F3214(color, &D_808008E8_chstarspinnerctrl, &D_808008F4_chstarspinnerctrl,
                       blend);
         break;
     case 4:
     case 5:
-        func_800F2E60(color, &D_808008F4_chstarspinnerctrl);
+        ml_vec3i_copy_dupe(color, &D_808008F4_chstarspinnerctrl);
 }
 
 star = _subaddiefind_entrypoint_2(0x336, &iter);
@@ -241,7 +241,7 @@ s32 chstarspinnerctrl_entrypoint_4(Actor *actor, s32 msg, s32 arg)
     Actor *ctrl;
     s32 powered;
 
-    powered = func_800DA298(0xEA) || _glcutDll_entrypoint_20();
+    powered = flag_getValue(0xEA) || _glcutDll_entrypoint_20();
 
 if (!actor->unk3C) {
     return 0;

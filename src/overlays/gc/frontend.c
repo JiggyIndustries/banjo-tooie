@@ -45,7 +45,7 @@ typedef struct {
     u8 pad_E[2];
 } FrontendEntry;
 extern FrontendEntry D_80800C9C_gcfrontend[];
-extern void func_800DA544(s32);
+extern void flag_setValueTrue(s32);
 typedef struct {
     u8 first;
     u8 count;
@@ -72,7 +72,7 @@ extern void func_800D3A88(void);
 extern void func_800D3AF0(s32);
 extern void func_800D3A14(s32);
 extern void func_800D3A20(s32);
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 u8 gcfrontend_entrypoint_4();
 u8 gcfrontend_entrypoint_5();
 void gcfrontend_entrypoint_9();
@@ -111,7 +111,7 @@ s32 gcfrontend_entrypoint_1(s32 group)
     flag = info->flag_base;
     end_flag = info->count + flag;
     for (; flag < end_flag; flag++) {
-        if (func_800DA298(flag)) {
+        if (flag_getValue(flag)) {
             return 1;
         }
     }
@@ -129,7 +129,7 @@ int gcfrontend_entrypoint_2(void)
 s32 gcfrontend_entrypoint_3(s32 offset)
 {
     FrontEnt *group = &((FrontEnt *) D_80800D80_gcfrontend)[func_80800450_gcfrontend()];
-    return func_800DA298(group->flag_base + offset - group->first);
+    return flag_getValue(group->flag_base + offset - group->first);
 }
 
 // Returns the entry count of a group.
@@ -199,7 +199,7 @@ s32 gcfrontend_entrypoint_8(s32 item, s32 param_1)
 void gcfrontend_entrypoint_9(item) s32 item;
 {
     FrontEnt *group = &((FrontEnt *) D_80800D80_gcfrontend)[func_80800450_gcfrontend()];
-    func_800DA544(group->flag_base + item - group->first);
+    flag_setValueTrue(group->flag_base + item - group->first);
 }
 
 s32 gcfrontend_entrypoint_10(void)
@@ -276,7 +276,7 @@ switch (script->cmds[i].type) {
         func_800D3A54(arg, 0);
         continue;
     case 7:
-        if (func_800DC298(0.5f)) {
+        if (rand_percentChance(0.5f)) {
             func_800D3A20(arg);
         } else {
             func_800D3A20(arg + 1);

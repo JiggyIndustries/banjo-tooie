@@ -48,8 +48,8 @@ int *chcheato_entrypoint_0()
 
 s32 func_8080000C_chcheato(Actor *this)
 {
-    _subaddieitem_entrypoint_0(func_80100094(this, 1), 0x4E3, -1, 3);
-    _subaddieitem_entrypoint_1(func_80100094(this, 1), 0x5);
+    _subaddieitem_entrypoint_0(actor_getAdditionalMem(this, 1), 0x4E3, -1, 3);
+    _subaddieitem_entrypoint_1(actor_getAdditionalMem(this, 1), 0x5);
     func_8010A828(this, 0x9);
 }
 
@@ -69,7 +69,7 @@ void func_80800068_chcheato(Actor *actor)
     _sudeflect_entrypoint_0(actor->position, 150.0f, 150.0f, 0xA);
     func_808006B8_chcheato(actor);
     func_8080078C_chcheato(actor);
-    func_800D1824(0x4A);
+    inventory_showValue(0x4A);
     switch (actor->unk70_10) {
         case 1:
             if (!actor->unk64_19 && func_8010D23C()) {
@@ -80,7 +80,7 @@ void func_80800068_chcheato(Actor *actor)
             break;
         case 3:
             func_80103DFC(actor, item_pos);
-            if (_subaddieitem_entrypoint_3(actor, item_pos, func_80100094(actor, 1))) {
+            if (_subaddieitem_entrypoint_3(actor, item_pos, actor_getAdditionalMem(actor, 1))) {
                 func_80102424(actor, 2);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x115D, 0xE, actor->position, 0x37);
             }
@@ -92,7 +92,7 @@ void func_80800068_chcheato(Actor *actor)
             }
             break;
         case 5:
-            _gcnewoption_entrypoint_0(func_80100094(actor, 0));
+            _gcnewoption_entrypoint_0(actor_getAdditionalMem(actor, 0));
             break;
         case 6:
             _gcnewoption_entrypoint_6(actor, 0);
@@ -138,7 +138,7 @@ void func_8080035C_chcheato(Actor *actor, s32 param_1)
 {
     if (func_800EB854() == 3) {
         if ((((*(u16 *) ((u8 *) actor + 0x72) & 0xFFFFFFFFu) & 0xFFFFFFFFu) >> 10) == 5) {
-            _gcnewoption_entrypoint_1(func_80100094(actor, 0), param_1);
+            _gcnewoption_entrypoint_1(actor_getAdditionalMem(actor, 0), param_1);
         }
     } else {
         func_80101870(actor, param_1);
@@ -169,7 +169,7 @@ s32 param_2;
 
     switch (dialog_id) {
         case 0x1144:
-            _subaddieitem_entrypoint_2(func_80100094(actor, 1));
+            _subaddieitem_entrypoint_2(actor_getAdditionalMem(actor, 1));
             func_80102424(actor, 3);
             return;
         case 0x115D:
@@ -177,7 +177,7 @@ s32 param_2;
                                           0x37);
             return;
         case 0x1142:
-            if (func_800D1A04(0x4A) != 0) {
+            if (inventory_getValue(0x4A) != 0) {
                 dialog_arg = 0xE;
                 _subaddiedialog_entrypoint_11(*actor, func_80800824_chcheato(&dialog_arg), dialog_arg,
                                               actor + 1, 0x37);
@@ -200,7 +200,7 @@ s32 param_2;
             func_80102424(actor, 4);
             return;
         case 0x1148:
-            func_800DA544(0x69);
+            flag_setValueTrue(0x69);
             if (func_80800C0C_chcheato() != 0) {
                 func_80102424(actor, 4);
                 return;
@@ -213,12 +213,12 @@ s32 param_2;
         case 0x114D:;
         case 0x114E:
         case 0x114F:
-            if ((func_800D1A04(0x4A) >= 5) && (func_80800BB8_chcheato() != -1)) {
-                _subaddieitem_entrypoint_2(func_80100094(actor, 1));
+            if ((inventory_getValue(0x4A) >= 5) && (func_80800BB8_chcheato() != -1)) {
+                _subaddieitem_entrypoint_2(actor_getAdditionalMem(actor, 1));
                 func_80102424(actor, 3);
                 return;
             }
-            if (func_800DA298(0x69) == 0) {
+            if (flag_getValue(0x69) == 0) {
                 _subaddiedialog_entrypoint_11(*actor, 0x1148, 0xE, actor + 1, 0x37);
                 return;
             }
@@ -279,7 +279,7 @@ u32 *flags;
 {
     s32 pages;
 
-    pages = func_800D1A04(0x4A);
+    pages = inventory_getValue(0x4A);
     if (func_80800BB8_chcheato() == -1) {
         return 0x1147;
     }
@@ -368,8 +368,8 @@ void func_80800B00_chcheato(Actor *actor)
     count = func_80800C0C_chcheato();
     _gcnewoption_entrypoint_4(actor, 0, &_gcnewoption_entrypoint_16, &_gcnewoption_entrypoint_35,
                               0x1849);
-    menu = func_80100094(actor, 0);
-    _gcnewoption_entrypoint_8(menu, func_800F1418(5, count));
+    menu = actor_getAdditionalMem(actor, 0);
+    _gcnewoption_entrypoint_8(menu, ml_min_i(5, count));
     _gcnewoption_entrypoint_9(menu, count);
     _gcnewoption_entrypoint_10(menu, 1);
     func_8080098C_chcheato(actor, menu);

@@ -21,13 +21,13 @@ s32 func_800F4B8C(u32, u32, s32);
 s32 func_800F4BB8(u32, u32, s32);
 void func_800F4CC0(s32);
 void func_800F4CEC(s32, u32);
-PlayerState* func_800F53D0(s32 arg0);
-PlayerState* func_800F53E4(s32 arg0);
+PlayerState* character_getPlayerState(s32 arg0);
+PlayerState* character_getPlayerStateBounded(s32 arg0);
 //Get the character control index
-u32 func_800F54E4(void);
-s32 func_800F5578(s32);
+u32 character_getActiveIndex(void);
+s32 character_getCurrentHealth(s32);
 Unk80132ED0* func_800F56D8(s32 arg0);
-void func_800F5A00(s32, f32[3]);
+void character_getCoords(s32, f32[3]);
 void func_800F5D44(s32, f32*);
 f32 func_800F5F24(u32);
 s32 func_800F5FE0(s32);
@@ -58,7 +58,7 @@ typedef enum
 }AllowedTransformation;
 
 //Does the character match the given transformation type
-s32 func_800F64A4(s32 characterIndex, AllowedTransformation transformationType);
+s32 character_includedInTransformMask(s32 characterIndex, AllowedTransformation transformationType);
 s32 func_800F7700(u32, s32, f32*);
 //The moving object is moved towards/away from the target
 s32 func_800F78EC(s32 moving, f32* target, f32 verticalSpeed, f32 horizontalSpeed);

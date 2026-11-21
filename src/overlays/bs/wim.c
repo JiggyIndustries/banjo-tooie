@@ -54,8 +54,8 @@ extern s32 D_80801EF0_bsbswim[];
 extern void anctrl_setDuration(void *, f32);
 extern void anctrl_setStart(void *, f32);
 extern f32 func_800A3298(PlayerState *);
-extern f32 func_800F0E00(f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_max_f(f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 D_80801F00_bsbswim[];
 extern s32 D_80801F10_bsbswim[];
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
@@ -86,7 +86,7 @@ void func_80800030_bsbswim(player) Actor *player;
             baroll_setAngularVelocity(player, 0x43020000, 0x3F666666);
             baphysics_set_gravity(player, 0 & 0xFFFFFFFFFFFFFFFFu);
             baphysics_set_terminal_velocity(player, 0xC3C7FEB8);
-            if (func_800F8B88() != 3) {
+            if (bs_getSplitStatus() != 3) {
                 player_alias = player;
                 func_800A0CF4(player_alias, 1);
             }
@@ -146,7 +146,7 @@ void func_808001C8_bsbswim(s32 player)
     func_80800030_bsbswim(player);
     func_8009BC5C(player, 0.4f);
     _baswim_entrypoint_8(player, 0x43960000);
-    if (func_8008E23C(player) != 0) {
+    if (player_isSplitUp(player) != 0) {
         func_800A0CF4(player, 0);
     }
 }
@@ -158,7 +158,7 @@ void func_80800288_bsbswim(s32 player)
     _baswim_entrypoint_11(player);
     _baswim_entrypoint_12(player);
     _baswim_entrypoint_13(player);
-    if (func_8008E23C(player)) {
+    if (player_isSplitUp(player)) {
         if (bakey_held(player, 8) || bakey_held(player, 9)) {
             next_state = 0x81;
         }
@@ -312,7 +312,7 @@ void func_808006DC_bsbswim(PlayerState *player)
         player->unk164.bytes[2] = 1;
     }
     if (!func_8001210C(1)) {
-        func_8009C128(player, &pos);
+        player_getCoords(player, &pos);
         pos[1] += 60.0f;
         hitbox = func_8009FBB0(player, &pos, 40.0f);
         func_800BA930(hitbox, -60, -50, -60, 60, 100, 60);
@@ -443,7 +443,7 @@ void func_80800B10_bsbswim(PlayerState *player)
     _bareact_entrypoint_1(player, func_80099A58(player));
     baanim_playForDuration_once(player, 0x14, 1.4f);
     func_8009D89C(player, 1.0f);
-    func_8009C128(player, player_pos);
+    player_getCoords(player, player_pos);
     func_800A32C4(player, other_pos);
     func_800F1E6C(other_pos, player_pos, &yaw);
     yaw_setIdeal(player, yaw);
@@ -465,7 +465,7 @@ void func_80800C0C_bsbswim(PlayerState *player)
     s32 hitbox;
 
     next_state = 0;
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     pos[1] += 60.0f;
     hitbox = func_8009FBB0(player, pos, 25.0f);
     func_800BA930(hitbox, -60, -50, -60, 60, 100, 60);
@@ -667,7 +667,7 @@ void func_808011C0_bsbswim(void *player)
     }
     flag = func_8001210C(1);
     if (!flag) {
-        func_8009C128(player, pos);
+        player_getCoords(player, pos);
         pos[1] += 60.0f;
         hitbox = func_8009FBB0(player, pos, 25.0f);
         func_800BA930(hitbox, -60, -50, -60, 60, 100, 60);
@@ -754,7 +754,7 @@ void func_80801538_bsbswim(PlayerState *player)
     func_800A046C(player);
     velocity = func_800A3298(player);
     if (bs_getPreviousState(player) == 15)
-        velocity = func_800F0E00(velocity, 600.0f);
+        velocity = ml_max_f(velocity, 600.0f);
     if (velocity > 80.0f) {
         anctrl_reset(anim_ctrl);
         anctrl_setIndex(anim_ctrl, 0xEA);
@@ -770,7 +770,7 @@ void func_80801538_bsbswim(PlayerState *player)
         anctrl_setStart(anim_ctrl, 0.6412f);
         anctrl_start(anim_ctrl);
     }
-    velocity = func_800F10B4(velocity, 40.0f, 1000.0f, -300.0f, -1200.0f);
+    velocity = ml_map_f(velocity, 40.0f, 1000.0f, -300.0f, -1200.0f);
     *(f32 *) ((u8 *) player + 0x178) = velocity;
     baphysics_set_vertical_velocity(player, velocity);
     func_8009FFD8(player, 1, 3, 3, 9);
@@ -784,14 +784,14 @@ void func_808016B8_bsbswim(u8 *player)
     s32 hitbox;
 
     next_state = 0;
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     pos[1] += 60.0f;
     hitbox = func_8009FBB0(player, pos, 20.0f);
     func_800BA930(hitbox, -30, -30, -30, 30, 30, 30);
     func_800BA22C(hitbox, 1);
     if (*(f32 *) (player + 0x178) < 0.0f) {
         *(f32 *) (player + 0x178) +=
-            func_800F0E00(mlAbsF(*(f32 *) (player + 0x178)) * 0.1f, 50.0f);
+            ml_max_f(mlAbsF(*(f32 *) (player + 0x178)) * 0.1f, 50.0f);
         baphysics_set_vertical_velocity(player, *(f32 *) (player + 0x178));
     }
     if (player_isStable(player)) {
@@ -886,9 +886,9 @@ void func_808019E0_bsbswim(PlayerState *player)
     if (baanim_isAt(player, 0.21f)) {
         func_800A0CF4(player, 0);
         _baduo_entrypoint_21(player);
-        func_800A3410(player, 10);
+        player_setTransformation(player, 10);
         *(u8 *) ((u8 *) player + 0x165) = 1;
-        func_8009C128(player, pos);
+        player_getCoords(player, pos);
         pos[1] += 60.0f;
         hitbox = func_8009FBB0(player, pos, 70.0f);
         func_800BABB8(hitbox, pos, pos, 1.0f, D_80801F20_bsbswim);

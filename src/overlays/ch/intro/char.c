@@ -7,7 +7,7 @@ typedef struct {
     s16 local_0;
 } IntroExpressionBuffer1506;
 extern u8 D_80804790_chintrochar[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void _suexpression_entrypoint_7();
 extern void _suexpression_entrypoint_12(void *, f32, f32);
 extern void _suexpression_entrypoint_3();
@@ -79,7 +79,7 @@ typedef struct {
     u8 pad_0[8];
     void *local_0;
 } IntroContact;
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern IntroContact *func_800C6A7C(f32 *, f32 *, f32 *, void *);
 extern s32 func_800C84B0(void *);
 typedef struct {
@@ -95,10 +95,10 @@ extern u8 func_8080416C_chintrochar[];
 extern u8 D_80805308_chintrochar[];
 extern u8 D_80805310_chintrochar[];
 extern void func_800E0AFC(s32, s32, f32, f32, f32, f32);
-extern void func_800B8C50(void);
+extern void graphics_resetTextParams(void);
 extern s32 _subaddiefade_entrypoint_0(Actor *);
-extern void func_800B8C8C(s32);
-extern void func_800B8C98(s32);
+extern void graphics_setTextAlpha(s32);
+extern void graphics_setTextFont(s32);
 extern void func_800B8CB0(s32);
 extern void func_800B7F14(Gfx **);
 extern void func_800B8F88(Gfx **, s32, void *);
@@ -169,10 +169,10 @@ typedef struct {
     f32 local_5[3];
     f32 local_6;
 } IntroTextureScroll1210;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800EF934(f32 *, void *, f32);
-extern void func_800EF04C(f32 *, f32 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern f32 func_800F1DCC(f32, f32);
 void func_80803E98_chintrochar();
 void func_80803F24_chintrochar();
@@ -193,13 +193,13 @@ void func_80800000_chintrochar(Actor *actor)
     u8 *entry;
     s16 unk_3;
 
-    expr_buf = func_80100094(actor, 2);
+    expr_buf = actor_getAdditionalMem(actor, 2);
     entry = D_80804790_chintrochar + actor->unk74_7 * 0x20;
     unk_3 = *(s16 *) (entry - 0x63A);
     flags = *(s32 *) (entry - 0x630);
     _suexpression_entrypoint_7(actor, 1, unk_3);
     if (flags & 0x40000)
-        _suexpression_entrypoint_12(func_80100094(actor, 1), 160.0f, 120.0f);
+        _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 160.0f, 120.0f);
     if (flags & 0x2000) {
         _suexpression_entrypoint_3(0x7B, &unk_0, &unk_1, &unk_2);
         total = unk_0 + unk_1 + unk_2;
@@ -276,17 +276,17 @@ void func_80800398_chintrochar(Actor *actor)
     u8 *text_buf;
     s32 text_bank;
 
-    text_buf = func_80100094(actor, 2);
+    text_buf = actor_getAdditionalMem(actor, 2);
     text_bank = _gldbstring_entrypoint_0(0, 0x186C);
     switch (actor->unk74_7 - 0x32) {
         case 12:
-            func_800E715C(text_buf, _gldbstring_entrypoint_1(text_bank, 0));
-            func_800E715C(text_buf + 0x40, _gldbstring_entrypoint_1(text_bank, 1));
+            string_copy(text_buf, _gldbstring_entrypoint_1(text_bank, 0));
+            string_copy(text_buf + 0x40, _gldbstring_entrypoint_1(text_bank, 1));
             break;
         case 3:
-            func_800E715C(text_buf, _gldbstring_entrypoint_1(text_bank, 2));
-            func_800E715C(text_buf + 0x40, _gldbstring_entrypoint_1(text_bank, 4));
-            func_800E715C(text_buf + 0x80, _gldbstring_entrypoint_1(text_bank, 5));
+            string_copy(text_buf, _gldbstring_entrypoint_1(text_bank, 2));
+            string_copy(text_buf + 0x40, _gldbstring_entrypoint_1(text_bank, 4));
+            string_copy(text_buf + 0x80, _gldbstring_entrypoint_1(text_bank, 5));
     }
     _gldbstring_entrypoint_2(0x186C);
 }
@@ -311,7 +311,7 @@ void func_80800484_chintrochar(u8 *actor)
         func_80803E98_chintrochar(actor);
     }
     if (flags & 0x80000) {
-        func_800DA544(0xD);
+        flag_setValueTrue(0xD);
     }
 }
 
@@ -326,7 +326,7 @@ void func_80800540_chintrochar(Actor *actor)
     flags = *(u32 *) (D_80804790_chintrochar - 0x630 + subtype * 0x20);
     _chanim_entrypoint_7(actor, *(s16 *) (D_80804790_chintrochar - 0x63C + subtype * 0x20));
     func_80100074(actor, 2, 0x10C);
-    state = func_80100094(actor, 2);
+    state = actor_getAdditionalMem(actor, 2);
     *(s16 *) (state + 0xC0) = _anseq_entrypoint_6();
     *(s32 *) (state + 0xC8) = 0;
     func_80800484_chintrochar(actor);
@@ -347,7 +347,7 @@ void func_80800648_chintrochar(Actor *actor)
     u8 *state;
     u32 flags;
 
-    state = func_80100094(actor, 2);
+    state = actor_getAdditionalMem(actor, 2);
     flags = func_80804158_chintrochar[actor->unk74_7].flags & 0x3FFFFFFF;
     if ((flags & 0x20) && *(s16 *) &actor->unk0->unk10 != 0) {
         func_800ADFE0(*(s16 *) &actor->unk0->unk10);
@@ -387,7 +387,7 @@ void func_8080071C_chintrochar(Actor *actor, s32 anim_id)
     s16 *seq;
     void *model;
 
-    state = (char *) func_80100094(actor, 2);
+    state = (char *) actor_getAdditionalMem(actor, 2);
     seq = _anseq_entrypoint_9(*(s16 *) (state + 0xC0));
     model = actor->unk0;
     _anseq_entrypoint_0(seq);
@@ -1169,8 +1169,8 @@ void func_80803388_chintrochar(Actor *actor, IntroContactState *contact_state)
     f32 bottom[3];
     f32 hit_pos[3];
     IntroContact *contact;
-    func_800EE7F8(bottom, actor->position);
-    func_800EE7F8(top, actor->position);
+    ml_vec3f_copy(bottom, actor->position);
+    ml_vec3f_copy(top, actor->position);
     bottom[1] -= 100.0f;
     top[1] += 100.0f;
     contact = func_800C6A7C(top, bottom, hit_pos, actor->unk14);
@@ -1185,7 +1185,7 @@ void func_80803418_chintrochar(Actor *actor, s32 mode)
     f32 unk_1;
     s32 unk_2;
 
-    state = func_80100094(actor, 2);
+    state = actor_getAdditionalMem(actor, 2);
     func_80803388_chintrochar(actor, state);
     if (_fxstep_entrypoint_15(state->step, mode == 0 ? 0 : 1, &unk_0, &unk_2, &unk_1)) {
         func_800C4B64(unk_1);
@@ -1206,7 +1206,7 @@ void func_808034C4_chintrochar(Actor *actor)
     Vec3f cam_pos;
     Vec3f unk_0;
     s32 anim_id;
-    state = (u8 *) func_80100094(actor, 2);
+    state = (u8 *) actor_getAdditionalMem(actor, 2);
     seq = _anseq_entrypoint_9(*(s16 *) (state + 0xC0));
     flags = *(s32 *) (func_80804160_chintrochar + actor->unk74_7 * 0x20);
     func_8010588C(actor);
@@ -1236,14 +1236,14 @@ void func_808034C4_chintrochar(Actor *actor)
     }
     _chanim_entrypoint_9(actor);
     if (flags & 0x80000) {
-        _chanim_entrypoint_1(actor->unk0, 0xD, func_800DA298(0xD));
+        _chanim_entrypoint_1(actor->unk0, 0xD, flag_getValue(0xD));
     }
     if (flags & 0x40) {
         if (flags & 0x40000) {
             func_8010FFB0(func_8008FFE8(), cam_pos.f, unk_0.f);
-            _suexpression_entrypoint_10(func_80100094(actor, 1), actor->unk0, cam_pos.f);
+            _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, cam_pos.f);
         } else {
-            _suexpression_entrypoint_10(func_80100094(actor, 1), actor->unk0, 0);
+            _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
         }
     }
     if (*(s16 *) (state + 0xC6)) {
@@ -1267,14 +1267,14 @@ void func_8080374C_chintrochar(Actor *actor, s32 unused)
     s32 i;
     u8 *state2;
 
-    state = func_80100094(actor, 2);
+    state = actor_getAdditionalMem(actor, 2);
     if (*(s16 *) (state + 0xC6)) {
         _suexpression_entrypoint_19(func_8001B798(*(s16 *) (state + 0xC6)), actor);
     }
     if ((*(s32 *) (func_80804160_chintrochar + actor->unk74_7 * 32) << 15) < 0) {
         unk_0 = func_8010262C(actor->unk0, 6);
         if (unk_0) {
-            state2 = func_80100094(actor, 2);
+            state2 = actor_getAdditionalMem(actor, 2);
             for (i = 0; i < 3; i++) {
                 func_800E0AFC(unk_0, ((u8(*)[2]) D_80805308_chintrochar)[i][1], -1.0f,
                               *(f32 *) (state2 + 0xD0), 0.0f, 0.0f);
@@ -1295,7 +1295,7 @@ void func_80803888_chintrochar(u8 *actor)
     s16 blink_b;
     s16 expression_id;
 
-    state = func_80100094(actor, 2);
+    state = actor_getAdditionalMem(actor, 2);
     flags = *(s32 *) ((char *) &func_80804160_chintrochar +
                      (((u32) *(u16 *) ((u8 *) actor + 0x76) >> 7) << 5));
     func_80103D48(actor);
@@ -1328,10 +1328,10 @@ void func_80803990_chintrochar(Actor *actor, Gfx **gfx)
     u8 *state;
     u8 *base;
 
-    state = func_80100094(actor, 2);
-    func_800B8C50();
-    func_800B8C8C(_subaddiefade_entrypoint_0(actor));
-    func_800B8C98(0);
+    state = actor_getAdditionalMem(actor, 2);
+    graphics_resetTextParams();
+    graphics_setTextAlpha(_subaddiefade_entrypoint_0(actor));
+    graphics_setTextFont(0);
     func_800B8CB0(1);
     func_800B7F14(gfx);
     switch (actor->unk74_7 - 50) {
@@ -1349,7 +1349,7 @@ void func_80803990_chintrochar(Actor *actor, Gfx **gfx)
 
 void func_80803A78_chintrochar(Actor *actor, s32 gfx)
 {
-    extern void func_800EFA4C(f32 *, f32, f32, f32);
+    extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
     extern void func_800EF5A0(f32 *, f32 *, f32, f32, f32);
     extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
     extern void *func_800DF944(s32, f32 *, f32, f32, f32 *, s32, void *);
@@ -1370,7 +1370,7 @@ void func_80803A78_chintrochar(Actor *actor, s32 gfx)
                 pair.local_0[1] -= 20.0f;
             }
             if (!(flags & 4) && actor->rotation[1] != 0) {
-                func_800EFA4C(rot, 0.0f, actor->rotation[1], 0.0f);
+                ml_vec3f_assign_value(rot, 0.0f, actor->rotation[1], 0.0f);
                 func_800DF4CC(rot);
             }
             func_800DF47C(func_801017D0, actor);
@@ -1379,7 +1379,7 @@ void func_80803A78_chintrochar(Actor *actor, s32 gfx)
         } else {
             func_800E39A8(unk_0, unk_1);
             func_800EF5A0(unk_2, unk_1, 0, 0, -1000.0f);
-            func_800EF04C(unk_2, unk_0);
+            ml_vec3f_add(unk_2, unk_0);
             func_800DF47C(func_801017D0, actor);
             if (flags & 4) {
                 func_800DE448(unk_2, unk_1, actor->scale, 0, func_801039E4(actor->unk0));
@@ -1429,7 +1429,7 @@ int func_80803D0C_chintrochar(Actor *actor, s32 cmd, s32 arg)
         case 0x3D:
             flags = *(s32 *) (func_80804160_chintrochar + actor->unk74_7 * 32);
             if ((flags << 14) < 0) {
-                state = (u8 *) func_80100094(actor, 2);
+                state = (u8 *) actor_getAdditionalMem(actor, 2);
                 for (i = 0; i != 2; i++) {
                     spawned = (Actor *) func_80108528(0x50A, actor->position, 10, &actor);
                     ((void **) (state + 0x104))[i] = spawned->unk0;
@@ -1454,12 +1454,12 @@ void func_80803E98_chintrochar(actor) Actor *actor;
     IntroInterpolation1257 *state;
     s32 i;
 
-    state = func_80100094(actor, 2);
+    state = actor_getAdditionalMem(actor, 2);
     for (i = 0; i < 2; i++) {
         state->local_0[i] = 0.0f;
     }
-    func_800EE7F8(state->local_1[1].local_0, actor->position);
-    func_800EE7F8(state->local_1[0].local_0, actor->position);
+    ml_vec3f_copy(state->local_1[1].local_0, actor->position);
+    ml_vec3f_copy(state->local_1[0].local_0, actor->position);
     state->local_1[1].local_1 = actor->rotation[1];
     state->local_1[0].local_1 = actor->rotation[1];
 }
@@ -1480,7 +1480,7 @@ void func_80803F7C_chintrochar(actor) Actor *actor;
 {
     IntroPairedPose *pose;
     f32 unk_0[3];
-    pose = func_80100094(actor, 2);
+    pose = actor_getAdditionalMem(actor, 2);
 
 if (actor->unk7C_12) {
     func_800DBEFC(actor->unk0->unk4, 7, pose->local_0);
@@ -1491,7 +1491,7 @@ if (actor->unk7C_12) {
 func_80804054_chintrochar(actor, 0, -1.0f, D_80805388_chintrochar);
 func_80804054_chintrochar(actor, 1, 1.0f, D_8080537C_chintrochar);
 func_80804238_chintrochar(actor);
-func_800EE7F8(pose->local_2, pose->local_0);
+ml_vec3f_copy(pose->local_2, pose->local_0);
 pose->local_3 = pose->local_1;
 }
 
@@ -1507,15 +1507,15 @@ void func_80804054_chintrochar(Actor *actor, s32 index, f32 direction, void *axi
     f32 unk_1;
     s32 pos_int;
 
-    scroll = func_80100094(actor, 2);
-    dt = func_800D8FF8();
+    scroll = actor_getAdditionalMem(actor, 2);
+    dt = time_getDelta();
     func_800EF934(vec_a, axis, scroll->local_4);
-    func_800EF04C(vec_a, scroll->local_3);
+    ml_vec3f_add(vec_a, scroll->local_3);
     func_800EF934(vec_b, axis, scroll->local_6);
-    func_800EF04C(vec_b, scroll->local_5);
-    dist = func_800EEAD4(vec_a, vec_b);
+    ml_vec3f_add(vec_b, scroll->local_5);
+    dist = ml_vec3f_distance(vec_a, vec_b);
 
-if (func_800EECE0(actor->position, scroll->local_5)) {
+if (ml_vec3f_is_equal(actor->position, scroll->local_5)) {
     sign = (func_800F1DCC(scroll->local_6, scroll->local_4) <= 0.0f ? 1.0f : -1.0f) * direction;
 } else {
 
@@ -1550,7 +1550,7 @@ void chintrochar_entrypoint_1(s32 which, VertexShiftRecord *src, VertexShiftReco
     s32 offset;
     VertexShiftRecord *end;
 
-    state = func_80100094(func_80106790(owner), 2);
+    state = actor_getAdditionalMem(func_80106790(owner), 2);
     switch (which) {
         case 1:
             offset = *(s16 *) (state + 0xE0);

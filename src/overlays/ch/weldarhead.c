@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern void *D_808004F0_chweldarhead;
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern u8 D_808004E0_chweldarhead[];
 extern void func_8010D5DC(void);
 extern void func_800F4A58(s32, f32 *, f32);
@@ -44,20 +44,20 @@ void *chweldarhead_entrypoint_0()
 
 void func_8080000C_chweldarhead(Actor *head)
 {
-    u8 *data = func_80100094(head, 0);
+    u8 *data = actor_getAdditionalMem(head, 0);
     WeldarMarker37 player_marker;
     WeldarMarker37 look_marker;
     s32 player;
 
     _susubgame_entrypoint_0(head, data + 0x18, 0);
     _susubgame_entrypoint_12(data + 0x18, D_808004E0_chweldarhead);
-    if (!func_800DA298(0x18C)) {
-        func_800FFAB0(head);
+    if (!flag_getValue(0x18C)) {
+        actor_mark_delete(head);
         return;
     }
     _subaddiemarker_entrypoint_1(head, 0x320, 0x32, data, 1);
     if (func_800DA9E4(0x9C9, 0)) {
-        player = func_800F54E4();
+        player = character_getActiveIndex();
         _subaddiemarker_entrypoint_1(head, 0x320, 0x33, &player_marker, 1);
         _subaddiemarker_entrypoint_1(head, 0x320, 0x34, &look_marker, 1);
         func_800F8294(player, player_marker.pos);
@@ -77,7 +77,7 @@ void func_80800170_chweldarhead(Actor *head)
     extern void _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
 
     if (head->unk70_10 == 1) {
-        D_8080053E_chweldarhead = func_800DC128(0, 4) + 0x1361;
+        D_8080053E_chweldarhead = rand_iBounded(0, 4) + 0x1361;
         _subaddiedialog_entrypoint_7(head, head->position, &D_80800538_chweldarhead);
     }
     _sudeflect_entrypoint_0(head->position, 20.0f, 120.0f, 10);
@@ -90,7 +90,7 @@ s32 func_808001E4_chweldarhead(Actor *this, s32 msg, WeldarHeadArg arg)
     WeldarHeadLocal *data;
     Actor *pad;
 
-    data = func_80100094(this, 0);
+    data = actor_getAdditionalMem(this, 0);
     switch (msg) {
         case 0x2E:
             func_8080038C_chweldarhead(this, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
@@ -126,7 +126,7 @@ s32 func_808001E4_chweldarhead(Actor *this, s32 msg, WeldarHeadArg arg)
 void func_8080038C_chweldarhead(Actor *head, s32 dialog_id, s32 arg)
 {
     u8 *data;
-    data = func_80100094(head, 0);
+    data = actor_getAdditionalMem(head, 0);
     switch (dialog_id) {
         case 0x1360:
             _susubgame_entrypoint_6(head, data + 0x18, 0x48, 0x30, 0);

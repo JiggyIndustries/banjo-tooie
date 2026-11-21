@@ -34,24 +34,24 @@ typedef struct {
     u8 pad_0[0x18C];
     DroneScaleData *mem;
 } DroneScalePlayer;
-extern void *func_800F53D0(s32);
+extern void *character_getPlayerState(s32);
 extern f32 func_800F1074(f32, f32);
 extern void _bsdronexform_entrypoint_0(void);
 extern void func_8008C9D8();
-extern f32 func_800D8FF8();
+extern f32 time_getDelta();
 extern void baanim_playForDuration_loopSmooth(PlayerState *, s32, f32);
 extern void func_8009BF5C(PlayerState *, f32);
 extern void baroll_setIdeal(PlayerState *, f32);
 extern f32 _batimer_get(s32, s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_800F0F9C(f32, f32);
-extern f32 func_800F1214(f32, f32, f32);
-extern f32 func_800F13C4(f32, f32);
-extern f32 func_800137F4(f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
+extern f32 ml_remainder_f(f32, f32);
+extern f32 ml_sin2f(f32);
 extern f32 func_80013788(void);
 extern f32 func_80013970(f32);
 extern f32 func_800138D0(f32);
-extern f32 func_8009C150(PlayerState *);
+extern f32 player_getCoordVertical(PlayerState *);
 extern void _batimer_set(PlayerState *, s32, f32);
 extern void func_8009DF18(PlayerState *, s32, f32, s32);
 extern void func_8009DE38(PlayerState *, s32, f32);
@@ -66,7 +66,7 @@ typedef struct {
     u8 phase;
 } DroneXformData;
 extern s32 _batimer_decrement(PlayerState *, s32);
-extern void func_8009C118(PlayerState *, f32);
+extern void player_setCoordVertical(PlayerState *, f32);
 extern void func_800C59F0(s32, s32, s32);
 extern s32 _badata_entrypoint_34(PlayerState *);
 extern void bs_setState(PlayerState *, s32);
@@ -99,22 +99,22 @@ void func_808000E4_bsdronexform(void *player)
     f32 time;
     f32 pos[3];
 
-    func_8008FE68(&pos);
+    activePlayer_getCoords(&pos);
     time = *(f32 *) (*(u8 **) ((u8 *) player + 0x18C) + 8);
     phase = func_800F0F9C(time, 0.38f);
-    dir_x = func_800137F4(360.0f * phase);
+    dir_x = ml_sin2f(360.0f * phase);
     dir_z = func_80013788();
     pos[0] += dir_x * *(f32 *) (*(u8 **) ((u8 *) player + 0x18C) + 0x18);
-    pos[1] += func_800F1214(func_800F0F9C(time, 1.14f), 0.0f, 130.0f);
+    pos[1] += ml_mapNormal_f(func_800F0F9C(time, 1.14f), 0.0f, 130.0f);
     pos[2] += dir_z * *(f32 *) (*(u8 **) ((u8 *) player + 0x18C) + 0x18);
     func_80800050_bsdronexform(player, *(s32 *) (*(u8 **) ((u8 *) player + 0x18C) + 4), dir_x,
                                dir_z);
     func_800BA75C(*(s32 *) (*(u8 **) ((u8 *) player + 0x18C) + 4), &pos);
     func_800BA22C(*(s32 *) (*(u8 **) ((u8 *) player + 0x18C) + 4), 1);
-    func_8008FE68(&pos);
-    angle = (1.0f - func_800F13C4(phase + 0.5f, 1.0f)) * 360.0f;
+    activePlayer_getCoords(&pos);
+    angle = (1.0f - ml_remainder_f(phase + 0.5f, 1.0f)) * 360.0f;
     pos[0] -= func_80013970(angle) * *(f32 *) (*(u8 **) ((u8 *) player + 0x18C) + 0x18);
-    pos[1] += func_800F1214(func_800F0F9C(time, 1.14f), 130.0f, 0.0f);
+    pos[1] += ml_mapNormal_f(func_800F0F9C(time, 1.14f), 130.0f, 0.0f);
     pos[2] -= func_800138D0(angle) * *(f32 *) (*(u8 **) ((u8 *) player + 0x18C) + 0x18);
     func_80800050_bsdronexform(player, **(s32 **) ((u8 *) player + 0x18C), dir_x, dir_z);
     func_800BA75C(**(s32 **) ((u8 *) player + 0x18C), &pos);
@@ -177,7 +177,7 @@ void func_808003EC_bsdronexform(void *player, f32 *pos)
 // Advances the spiral in fixed 0.017 s steps until the accumulator catches up.
 void func_8080051C_bsdronexform(void *player)
 {
-    (*(f32 **) ((u8 *) player + 0x18C))[4] -= func_800D8FF8();
+    (*(f32 **) ((u8 *) player + 0x18C))[4] -= time_getDelta();
 
 if ((*(f32 **) ((u8 *) player + 0x18C))[4] < 0.0f) {
     do {
@@ -197,7 +197,7 @@ void bsdronexform_entrypoint_0(s32 unk_0, s32 unk_1)
     s32 i;
     DroneScalePlayer *player;
 
-    player = func_800F53D0(unk_1);
+    player = character_getPlayerState(unk_1);
     i = 0;
     out = axis_scale;
     do {
@@ -235,7 +235,7 @@ void func_80800714_bsdronexform(s32 player, f32 value)
 
 void func_80800724_bsdronexform(u8 *player)
 {
-    *(f32 *) (*(u8 **) (player + 0x18C) + 0x20) += func_800D8FF8(player);
+    *(f32 *) (*(u8 **) (player + 0x18C) + 0x20) += time_getDelta(player);
 }
 
 // Enters a phase of the transformation sequence (1-9) and sets up its timer.
@@ -250,7 +250,7 @@ s32 next_phase;
 switch (next_phase) {
     case 1:
         *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x18C) + 0x1C) = 1;
-        *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x18C) + 0x2C) = func_8009C150(player);
+        *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x18C) + 0x2C) = player_getCoordVertical(player);
         func_808003BC_bsdronexform(player, 0.28f);
         func_808003CC_bsdronexform(player, 180.0f);
         func_808003DC_bsdronexform(player, 0.04f);
@@ -274,7 +274,7 @@ switch (next_phase) {
         return;
 
     case 5:
-        func_8009C128(player, pos);
+        player_getCoords(player, pos);
         pos[1] += 30.0f;
         func_800CA3F4(func_800A4C48(player), pos, 80.0f);
         func_808003EC_bsdronexform(player, pos);
@@ -283,11 +283,11 @@ switch (next_phase) {
 
     case 6:
         // The actual form switch happens in this phase.
-        func_8009C128(player, pos);
+        player_getCoords(player, pos);
         func_800E1610(2, 80.0f, 0.85f, pos);
         func_8009DE38(player, 0x490, 1.0f);
-        func_800D5034(func_800A3274(player), func_800A33F8(player));
-        func_800A3410(player, func_800A33F8(player));
+        func_800D5034(player_getTransformation(player), func_800A33F8(player));
+        player_setTransformation(player, func_800A33F8(player));
         func_80092778(player);
         _badata_entrypoint_5(player, &anim_id, &duration);
         baanim_playForDuration_loopSmooth(player, anim_id, duration);
@@ -339,7 +339,7 @@ void bsdronexform_entrypoint_2(PlayerState *player)
     func_800961AC(player, 6);
     func_80800304_bsdronexform(player);
     func_808006BC_bsdronexform(player);
-    (*(u8 **) ((u8 *) player + 0x18C))[0x31] = func_800A3274(player);
+    (*(u8 **) ((u8 *) player + 0x18C))[0x31] = player_getTransformation(player);
     (*(u8 **) ((u8 *) player + 0x18C))[0x30] = func_800A33F8(player);
     baflag_set(player, 0x1B);
     (*(u8 **) ((u8 *) player + 0x18C))[0x32] = 0;
@@ -348,7 +348,7 @@ void bsdronexform_entrypoint_2(PlayerState *player)
 
 f32 func_80800B5C_bsdronexform(s32 player, s32 timer_id, f32 duration, f32 from, f32 to)
 {
-    return func_800F10B4(_batimer_get(player, timer_id), duration, 0.0f, from, to);
+    return ml_map_f(_batimer_get(player, timer_id), duration, 0.0f, from, to);
 }
 
 // Update: runs the 9 timed phases (squash/stretch, red screen tint, form switch in phase 6).
@@ -364,7 +364,7 @@ void bsdronexform_entrypoint_3(PlayerState *this)
 switch (DXF->phase) {
     case 1:
         timer_done = _batimer_decrement(this, 0);
-        func_8009C118(this, DXF->unk_2C + func_80800B5C_bsdronexform(this, 0, 2.8f, 0.0f, 90.0f));
+        player_setCoordVertical(this, DXF->unk_2C + func_80800B5C_bsdronexform(this, 0, 2.8f, 0.0f, 90.0f));
         func_808003BC_bsdronexform(this, func_80800B5C_bsdronexform(this, 0, 2.8f, 0.28f, 1.0f));
         func_808003CC_bsdronexform(this, func_80800B5C_bsdronexform(this, 0, 2.8f, 180.0f, 55.0f));
         func_808003DC_bsdronexform(this, func_80800B5C_bsdronexform(this, 0, 2.8f, 0.04f, 0.35f));
@@ -431,7 +431,7 @@ switch (DXF->phase) {
 
     case 9:
         timer_done = _batimer_decrement(this, 0);
-        func_8009C118(this, DXF->unk_2C + func_80800B5C_bsdronexform(this, 0, 0.7f, 90.0f, 0.0f));
+        player_setCoordVertical(this, DXF->unk_2C + func_80800B5C_bsdronexform(this, 0, 0.7f, 90.0f, 0.0f));
         if (timer_done)
             bs_setState(this, _badata_entrypoint_34(this));
 }

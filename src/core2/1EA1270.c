@@ -25,15 +25,15 @@ typedef struct {
     s32 unk_10;
     f32 points[1][3];
 } LocalSpline;
-extern float func_800D8FF8(void);
+extern float time_getDelta(void);
 extern float _glintrosyncDll_entrypoint_5(void);
 typedef void (*FN_C810C)(f32, u8, void *, f32 *);
 extern void func_800F1A88(f32 *, f32 *);
-extern f32 func_800136E4(f32);
-extern void func_800EF2A0(f32 *);
-extern f32 func_800F0E00(f32, f32);
-extern f32 func_800F13F0(f32, f32);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_normalizeAngle_f(f32);
+extern void ml_vec3f_normalizeMagnitude(f32 *);
+extern f32 ml_max_f(f32, f32);
+extern f32 ml_min_f(f32, f32);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 
 // Spline evaluation and dispatch, direction angles, arc-length stepping, nearest-parameter search.
 // Pick the evaluator by point count: linear (2), quadratic (3), cubic or closed cubic.
@@ -177,7 +177,7 @@ f32 func_800C7FD4(unsigned char *path, f32 t, float speed)
     if (*(unsigned char *) ((signed char *) path + 4) != 0) {
         frame_dt = _glintrosyncDll_entrypoint_5();
     } else {
-        frame_dt = func_800D8FF8();
+        frame_dt = time_getDelta();
     }
     loop_t = func_800C7E28(path);
     return _mlspline_entrypoint_13(*(unsigned char *) ((signed char *) path + 2),
@@ -208,10 +208,10 @@ void func_800C810C(void *path, f32 t, f32 *tangent, f32 *angles)
     FN_C810C eval = func_800C7980(path);
     eval(t, *(u8 *) ((u8 *) path + 2), (u8 *) path + 0x14, tangent);
     func_800F1A88(tangent, angles);
-    angles[0] = func_800136E4(angles[0]);
-    angles[1] = func_800136E4(angles[1] + 180.0f);
+    angles[0] = ml_normalizeAngle_f(angles[0]);
+    angles[1] = ml_normalizeAngle_f(angles[1] + 180.0f);
     angles[2] = 0.0f;
-    func_800EF2A0(tangent);
+    ml_vec3f_normalizeMagnitude(tangent);
 }
 
 // Sample t from `from` to `to` in steps of `step`; return the t whose position is
@@ -224,14 +224,14 @@ f32 func_800C8198(Unk800C7A68 *path, f32 *point, f32 from, f32 to, f32 step)
     f32 best_dist;
     f32 best_t;
     f32 dist;
-    from = func_800F0E00(0.0f, from);
-    to = func_800F13F0(1.0f, to);
+    from = ml_max_f(0.0f, from);
+    to = ml_min_f(1.0f, to);
     best_dist = 1e+08f;
     best_t = from;
     t = from;
     while (1) {
         func_800C7A68(path, t, pos);
-        func_800EFB24(diff, point, pos);
+        ml_getdiff_vec3f(diff, point, pos);
         dist = diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2];
         if (dist < best_dist) {
             best_dist = dist;
@@ -284,7 +284,7 @@ f32 func_800C82CC(Unk800C7A68 *path, f32 *point)
     func_800C7A68(path, t, best_pos);
     func_800C7A68(path, 1.0f, end_pos);
     // Keep t only if it is closer to `point` than the path end.
-    if (func_800EEB40(point, best_pos) < func_800EEB40(point, end_pos))
+    if (ml_vec3f_distance_sq(point, best_pos) < ml_vec3f_distance_sq(point, end_pos))
         return t;
     return 1.0f;
 }

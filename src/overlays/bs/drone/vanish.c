@@ -22,10 +22,10 @@ extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
 extern void func_800BA3FC(void *, f32 *);
 extern void *D_80800578_bsdronevanish;
 extern f32 _batimer_get(PlayerState *, s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_80092778();
 extern void func_800961AC();
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 
 // Enters a vanish phase: 1 wait, 2 fade out with loop sound, 3 hidden for 2 s.
 void func_80800000_bsdronevanish(PlayerState *player, s32 next_phase)
@@ -52,7 +52,7 @@ void func_808000CC_bsdronevanish(void *player)
 {
     f32 pos[3];
 
-    func_800F3BB0(player, pos);
+    player_getCoords_Dupe(player, pos);
     func_800BABB8(((DroneVanishEffectsPlayer *) player)->emitters->emitter_b, pos, NULL, 1.0f,
                   D_80800560_bsdronevanish);
     func_800BABB8(((DroneVanishEffectsPlayer *) player)->emitters->emitter_a, pos, NULL, 1.0f,
@@ -92,7 +92,7 @@ void func_8080021C_bsdronevanish(u8 *player)
 // Runs the sparkle spawning in fixed 0.02 s steps until the accumulator catches up.
 void func_808002A4_bsdronevanish(player) void *player;
 {
-    (*(f32 **) ((u8 *) player + 0x188))[4] -= func_800D8FF8();
+    (*(f32 **) ((u8 *) player + 0x188))[4] -= time_getDelta();
     if ((*(f32 **) ((u8 *) player + 0x188))[4] < 0.0f) {
         do {
             func_808000CC_bsdronevanish(player);
@@ -135,7 +135,7 @@ void bsdronevanish_entrypoint_1(PlayerState *player)
             func_808002A4_bsdronevanish(player);
             timer_done = _batimer_decrement(player, 0);
             func_80092EBC(player,
-                          (s32) func_800F10B4(_batimer_get(player, 0), 0.0f, 0.4f, 0.0f, 255.0f));
+                          (s32) ml_map_f(_batimer_get(player, 0), 0.0f, 0.4f, 0.0f, 255.0f));
             if (timer_done)
                 func_80800000_bsdronevanish(player, 3);
             break;

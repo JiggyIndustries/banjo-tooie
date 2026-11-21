@@ -33,11 +33,11 @@ void bskazdie_entrypoint_0(PlayerState *self)
     anctrl_start(anim_ctrl);
     _basudie_entrypoint_1(self);
     func_8009D820(self, 1.8);
-    func_8009C128(self, &unk_0);
+    player_getCoords(self, &unk_0);
     func_800A32C4(self, &unk_1);
     func_800F1E6C(&unk_1, &unk_0, &target_yaw);
     self->unk16C = 250;
-    yaw_setIdeal(self, func_800136E4(target_yaw + 180.0f));
+    yaw_setIdeal(self, ml_normalizeAngle_f(target_yaw + 180.0f));
     yaw_applyIdeal(self);
     baphysics_set_target_horizontal_velocity(self, self->unk16C);
     baphysics_set_target_yaw(self, target_yaw);
@@ -84,7 +84,7 @@ void bskazdie_entrypoint_1(PlayerState *self)
             }
             break;
         case 2:
-            self->unk16C = func_800F0E00(self->unk16C - 12.0f, 0);
+            self->unk16C = ml_max_f(self->unk16C - 12.0f, 0);
             if (self->unk16C > 140.0f) {
                 _badust_entrypoint_9(self);
             }

@@ -3,7 +3,7 @@
 #include "overlays/ba/playerstate.h"
 
 extern f32 bastick_getZonePosition(PlayerState *);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void baanim_playForDuration_onceSmooth(PlayerState *, s32, f32);
 extern void func_8009FFD8(PlayerState *, s32, s32, s32, s32);
 extern void bainput_enable(PlayerState *, s32, s32);
@@ -82,7 +82,7 @@ void func_80800128_bsbansnooze(PlayerState *player, f32 speed_scale)
         baphysics_set_target_horizontal_velocity(player, 0.0f);
     } else {
         baphysics_set_target_horizontal_velocity(player,
-                                                 func_800F1214(stick_pos, 50.0f, 100.0f) * speed_scale);
+                                                 ml_mapNormal_f(stick_pos, 50.0f, 100.0f) * speed_scale);
     }
 }
 
@@ -287,9 +287,9 @@ void func_80800794_bsbansnooze(PlayerState *player)
     baphysics_set_target_horizontal_velocity(player, 0.0f);
     func_8009514C(player);
     _batimer_set(player, 0, 1.0f);
-    health = func_800A1718(player);
-    if (func_800A1760(player) == health)
-        func_800A17A8(player, 0);
+    health = player_getCurrentHealth(player);
+    if (player_getMaxHealth(player) == health)
+        player_affectCurrentHealth(player, 0);
     if (bs_getPreviousState(player) == 0x170)
         player->unk15C.bytes[0] = 0;
     else
@@ -305,10 +305,10 @@ void func_808008A4_bsbansnooze(PlayerState *player)
     next_state = 0;
     if (_batimer_decrement(player, 0)) {
         _batimer_set(player, 0, 1.0f);
-        health = func_800A1718(player);
-        if (health < func_800A1760(player)) {
+        health = player_getCurrentHealth(player);
+        if (health < player_getMaxHealth(player)) {
             func_800FC660(8);
-            func_800A17A8(player, 1);
+            player_affectCurrentHealth(player, 1);
         }
     }
     if (player->unk15C.bytes[0]) {

@@ -5,13 +5,13 @@
 extern f32 func_80013AAC(f32);
 extern f32 func_80013B7C(f32, f32);
 extern f32 func_80013B70(f32, f32, f32);
-extern void func_800EFD24(f32 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800EEF94(s32);
-extern s32 func_800EE97C(s32 *, s32, s32 *);
+extern void ml_vec3f_clear(f32 *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 ml_vec3f_magnitude(s32);
+extern s32 ml_vec3f_cross_product(s32 *, s32, s32 *);
 extern f32 mlAbsF(f32);
-extern void func_80013728(f32);
-f32 func_800136E4(f32 param_0);
+extern void ml_absNormalizeAngle_f(f32);
+f32 ml_normalizeAngle_f(f32 param_0);
 
 // Absolute value of the arc function (func_80013AAC) of the input.
 f32 func_800F1800(f32 value)
@@ -109,17 +109,17 @@ int func_800F1B78(f32 *out_vel, f32 *stick, f32 facing_yaw, f32 scale)
     f32 abs_diff;
     f32 yaw_diff;
     s32 has_dir;
-    func_800EFD24(out_vel);
+    ml_vec3f_clear(out_vel);
     has_dir = func_800F1988(stick, &mag, &stick_yaw);
     mag *= scale;
     if (has_dir) {
         yaw_diff = func_800F1DCC(facing_yaw, stick_yaw);
         abs_diff = mlAbsF(yaw_diff);
-        out_vel[0] = func_800F10B4(abs_diff, 0.0f, 180.0f, mag, -mag);
+        out_vel[0] = ml_map_f(abs_diff, 0.0f, 180.0f, mag, -mag);
         if (abs_diff < 90.0f)
-            out_vel[2] = func_800F10B4(abs_diff, 0.0f, 90.0f, 0.0f, mag);
+            out_vel[2] = ml_map_f(abs_diff, 0.0f, 90.0f, 0.0f, mag);
         else
-            out_vel[2] = func_800F10B4(abs_diff, 90.0f, 180.0f, mag, 0.0f);
+            out_vel[2] = ml_map_f(abs_diff, 90.0f, 180.0f, mag, 0.0f);
         if (yaw_diff < 0.0f)
             out_vel[2] = -out_vel[2];
     }
@@ -134,10 +134,10 @@ f32 func_800F1C98(s32 a, s32 *b)
     s8 _sfpad[8];
     s32 cross;
 
-    len_a = func_800EEF94(a);
-    len_b = func_800EEF94((s32) b);
-    func_800EE97C(&cross, a, b);
-    return func_800EEF94((s32) &cross) / (len_a * len_b);
+    len_a = ml_vec3f_magnitude(a);
+    len_b = ml_vec3f_magnitude((s32) b);
+    ml_vec3f_cross_product(&cross, a, b);
+    return ml_vec3f_magnitude((s32) &cross) / (len_a * len_b);
 }
 
 // Sine of the angle between two vectors in the XZ plane (signed); 0 for near-zero lengths.
@@ -165,7 +165,7 @@ f32 func_800F1CF0(f32 *a, f32 *b)
     return 0.0f;
 }
 
-// Signed shortest angle from `from` to `to`, wrapped by func_80013728.
+// Signed shortest angle from `from` to `to`, wrapped by ml_absNormalizeAngle_f.
 // Matching: no return statement, the callee's result is passed through; the copies and chained assignments are needed for the match.
 f32 func_800F1DCC(f32 to, f32 from)
 {
@@ -176,7 +176,7 @@ f32 func_800F1DCC(f32 to, f32 from)
     from_copy = from;
 
     from_copy = (delta = (1.0f * to_copy) - (delta = (delta = from_copy)));
-    func_80013728(delta);
+    ml_absNormalizeAngle_f(delta);
 }
 
 // Yaw from one point to another.
@@ -203,7 +203,7 @@ void func_800F1E28(u8 *from, u8 *to)
 s32 func_800F1E6C(f32 from[3], f32 to[3], f32 *out_yaw)
 {
     f32 delta[3];
-    func_800EFB24(delta, to, from);
+    ml_getdiff_vec3f(delta, to, from);
     func_800F1EA4(delta, out_yaw);
 }
 
@@ -236,7 +236,7 @@ f32 func_800F1F38(f32 current, f32 target, f32 max_step)
     delta = func_800F1DCC(target, current);
     delta = delta > 0.0f ? (delta < max_step ? delta : max_step)
                          : (-max_step < delta ? delta : -max_step);
-    return func_800136E4(current + delta);
+    return ml_normalizeAngle_f(current + delta);
 }
 
 // Turns `current` toward `target` by factor * difference, capped at `max_step`; snaps to `target` inside the dead zone.
@@ -257,7 +257,7 @@ f32 func_800F1FF0(f32 current, f32 target, f32 factor, f32 dead_zone, f32 max_st
             step = max_step;
         }
     }
-    return func_800136E4(current + step);
+    return ml_normalizeAngle_f(current + step);
 }
 
 // Absolute angle difference.

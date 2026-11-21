@@ -5,7 +5,7 @@
 // Load and pin a text asset; returns a pointer past its first byte.
 s32 gldbstring_entrypoint_0(s32 unk_0, s32 asset_id)
 {
-    unk_0 = func_800D674C(asset_id);
+    unk_0 = asset_load(asset_id);
     func_800D70D0(1);
     func_800D71F4(1);
     return unk_0 + 1;

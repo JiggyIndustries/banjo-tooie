@@ -76,7 +76,7 @@ void baboost_entrypoint_5(PlayerState *state)
     f32 pending;
     if (state->boost->unk0) {
         for (i = 0; i < 5; i++) {
-            func_800D9078(&state->boost->unk8[i]);
+            timer_reachedZero(&state->boost->unk8[i]);
         }
         if (state->boost->unk4 != 0.0f) {
             pending = state->boost->unk4;

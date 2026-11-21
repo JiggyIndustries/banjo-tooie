@@ -12,8 +12,8 @@ extern s32 D_80800508_chbottlesparty[];
 extern f32 func_800F0F9C(f32, f32);
 extern f32 func_800F3780(f32, s32 *, s32);
 extern int func_800F3214(s32 *, s32 *, s32 *, f32);
-extern f32 func_800D8FF8(void);
-extern f32 func_800DC178(f32, f32);
+extern f32 time_getDelta(void);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800C8E54(s32, f32, f32);
 int func_80800138_chbottlesparty();
 void func_80800170_chbottlesparty();
@@ -30,8 +30,8 @@ int chbottlesparty_entrypoint_1()
 
 s32 func_80800018_chbottlesparty(s32 actor)
 {
-    if (func_800DA298(0x3B) == 0) {
-        func_800FFAB0(actor);
+    if (flag_getValue(0x3B) == 0) {
+        actor_mark_delete(actor);
     } else {
         func_8010A800(actor, 0);
     }
@@ -78,11 +78,11 @@ Actor *actor;
 // Guest dialog: before the quiz (FLAG2_67C unset) starts the idle dialog; afterwards triggers 0x154F when the player is near.
 void func_80800170_chbottlesparty(actor) Actor *actor;
 {
-    if (!func_800DA298(0x43)) {
-        if (!func_800DA298(0x67C))
+    if (!flag_getValue(0x43)) {
+        if (!flag_getValue(0x67C))
             _subaddiedialog_entrypoint_7(actor, actor->position, D_808004B0_chbottlesparty);
-        else if (func_800F64A4(func_800F54E4(), 0x601) && func_8010CAC0(actor->position, 500) &&
-                 func_800D90A4((f32 *) &actor->actorData[4])) {
+        else if (character_includedInTransformMask(character_getActiveIndex(), 0x601) && func_8010CAC0(actor->position, 500) &&
+                 timer_reachedZero_dupe((f32 *) &actor->actorData[4])) {
             _subaddiedialog_entrypoint_11(actor->unk0, 0x154F, 4, 0, 15);
             func_80101FDC(actor, 2);
         }
@@ -96,11 +96,11 @@ void func_8080022C_chbottlesparty(s32 arg0)
 // Despawns unless the Tower of Tragedy is finished and Hag 1 is alive; otherwise creates the point light.
 void func_80800234_chbottlesparty(Actor *actor)
 {
-    if (!func_800DA298(0x3B) || func_800DA298(0x43)) {
-        func_800FFAB0(actor);
+    if (!flag_getValue(0x3B) || flag_getValue(0x43)) {
+        actor_mark_delete(actor);
     } else {
-        *(f32 *) &actor->actorData[5] = func_800DC178(0.4f, 0.6f);
-        actor->unk58 = func_800DC178(0.0f, *(f32 *) &actor->actorData[5]);
+        *(f32 *) &actor->actorData[5] = rand_fBounded(0.4f, 0.6f);
+        actor->unk58 = rand_fBounded(0.0f, *(f32 *) &actor->actorData[5]);
         actor->unk6C_0 = actor->unk74_7 - 0x32;
         if (actor->unk6C_0 >= 5) {
             actor->unk6C_0 = 0;
@@ -125,7 +125,7 @@ void func_80800330_chbottlesparty(Actor *actor)
         func_800F3214(color, D_808004FC_chbottlesparty,
                       D_808004CC_chbottlesparty[actor->unk6C_0], blend);
         func_800C8E84(actor->actorData[4], color);
-        actor->unk58 += func_800D8FF8();
+        actor->unk58 += time_getDelta();
     }
 }
 

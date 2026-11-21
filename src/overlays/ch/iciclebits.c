@@ -9,13 +9,13 @@ typedef struct {
     u16 pad_0;
 } IciclePlacement;
 extern IciclePlacement D_808003E8_chiciclebits[];
-extern void func_800EE88C();
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3s_to_vec3f();
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern u8 D_808003EE_chiciclebits[];
 extern s32 D_80800430_chiciclebits[];
 extern s32 D_80800468_chiciclebits[];
 extern s32 D_808004A8_chiciclebits[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
 extern void func_80018820(s32, f32, f32);
 extern u16 D_808003F0_chiciclebits[][5];
@@ -33,15 +33,15 @@ void func_8080000C_chiciclebits(Actor *actor)
     s32 index;
 
     index = actor->unk74_7 - 0x32;
-    func_800EE88C(actor->position, (&D_808003E8_chiciclebits[index])->pos);
-    func_800EF334(actor->position, 100.0f);
+    ml_vec3s_to_vec3f(actor->position, (&D_808003E8_chiciclebits[index])->pos);
+    ml_vec3f_apply_scale(actor->position, 100.0f);
     actor->actorData[4] = index;
     *(f32 *) &actor->actorData[5] = actor->position[1];
     *(f32 *) &actor->actorData[7] = 600.0f;
     actor->position[1] += 2500.0f;
-    if (func_800DA298((&D_808003E8_chiciclebits[index])->flag)) {
+    if (flag_getValue((&D_808003E8_chiciclebits[index])->flag)) {
         actor->position[1] = *(f32 *) &actor->actorData[5];
-        func_8010A570(actor);
+        actor_disableCollision(actor);
         func_80101FDC(actor, 4);
     }
 }
@@ -56,7 +56,7 @@ void func_808000D0_chiciclebits(Actor *actor)
             break;
         case 2:
             _subaddieDll_entrypoint_7(actor, 8);
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_800BBCB8(actor->position, actor->position, 1.0f, 6,
                               &D_80800430_chiciclebits);
                 func_800BBCB8(actor->position, actor->position, 1.0f, 8,
@@ -65,7 +65,7 @@ void func_808000D0_chiciclebits(Actor *actor)
             }
             break;
         case 3:
-            dt = func_800D8FF8();
+            dt = time_getDelta();
             actor->position[1] -= *(f32 *) ((u8 *) actor + 0x34) * dt;
             *(f32 *) ((u8 *) actor + 0x34) += 2500.0f * dt;
             if (actor->position[1] < *(f32 *) ((u8 *) actor + 0x2C)) {
@@ -75,7 +75,7 @@ void func_808000D0_chiciclebits(Actor *actor)
                                                  &D_808004A8_chiciclebits);
                 func_80101FDC(actor, 4);
                 func_80103110(actor, 0);
-                func_800DA544(
+                flag_setValueTrue(
                     *(u16 *) (D_808003EE_chiciclebits + *(s32 *) ((u8 *) actor + 0x28) * 10));
                 func_80018820(0, 5.0f, 0.4f);
             }
@@ -88,10 +88,10 @@ s32 func_80800240_chiciclebits(Actor *actor, s32 msg, s32 msg_data)
     s32 show_dialog;
     switch (msg) {
         case 0x40:
-            show_dialog = !func_80101180(0x41C, 0x43, 0);
+            show_dialog = !event_sendToActorsOfType(0x41C, 0x43, 0);
             _subaddieaudioquick_entrypoint_2(actor, NULL, D_808004B8_chiciclebits);
             _subaddieaudioquick_entrypoint_2(actor, NULL, D_808004C8_chiciclebits);
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             func_80101FDC(actor, 2);
             func_80103110(actor, 1);
             func_80018820(0, 3.0f, 0.5f);

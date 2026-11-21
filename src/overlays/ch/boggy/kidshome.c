@@ -30,7 +30,7 @@ extern u8 D_80800408_chboggykidshome[];
 extern s32 func_801022E4(Actor *);
 extern s32 func_80101E14(Actor *, f32);
 extern s32 func_80101E4C(Actor *, f32 *);
-extern s32 func_800DC128(s32, s32);
+extern s32 rand_iBounded(s32, s32);
 extern void func_800C4B7C(s32);
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
 extern s16 D_808005A0_chboggykidshome[];
@@ -60,7 +60,7 @@ int chboggykidshome_entrypoint_2()
 int func_80800024_chboggykidshome(s32 actor)
 {
     // Despawn while flag 0x1CD is clear outside cutscenes.
-    if (!func_800DA298(0x1CD) && !_glcutDll_entrypoint_20() && !func_800FFAB0(actor)) {
+    if (!flag_getValue(0x1CD) && !_glcutDll_entrypoint_20() && !actor_mark_delete(actor)) {
     }
 }
 
@@ -151,7 +151,7 @@ void func_80800300_chboggykidshome(actor) Actor *actor;
 {
     if (func_801022E4(actor) == 0x246) {
         if (func_80101E14(actor, 0.0f)) {
-            func_800C4B7C(D_808005A0_chboggykidshome[func_800DC128(0, 5)]);
+            func_800C4B7C(D_808005A0_chboggykidshome[rand_iBounded(0, 5)]);
             _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                              D_808005BC_chboggykidshome);
         }

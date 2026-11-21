@@ -10,7 +10,7 @@ typedef struct {
     s32 light;
 } CodexEggSplodeData;
 extern u32 D_808009DC_cheggsplode[];
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 typedef struct {
     u8 pad_0[0x10];
     s32 light;
@@ -21,7 +21,7 @@ extern s32 D_80800980_cheggsplode[];
 extern void func_800E1610(s32, f32, f32, f32 *);
 extern void func_800187B4(s32, f32, f32, f32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern s32 func_800F6BE4(s32);
+extern s32 character_existsAtIndex(s32);
 extern s32 func_800F693C(s32);
 extern Actor *func_801084B0(s32, f32 *);
 typedef struct {
@@ -49,7 +49,7 @@ typedef struct {
 extern u8 D_80800820_cheggsplode[];
 extern u8 D_80800868_cheggsplode[];
 extern u8 D_808008E0_cheggsplode[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 func_8010CC10(f32 *, f32);
 extern void func_80109C4C(f32 *, f32, s32, s32, s32, s32, s32);
 extern void func_800C8E54(s32, f32, f32);
@@ -76,9 +76,9 @@ s32 unk_0;
     s32 player;
 
     // Matching: needed for the match.
-    data = func_80100094(*(Actor **) &actor, 0);
+    data = actor_getAdditionalMem(*(Actor **) &actor, 0);
     prev_time = data->time;
-    data->time += func_800D8FF8();
+    data->time += time_getDelta();
     progress = data->time * 2.2222223f;
     // Smoke and fire particles, once at 0.12 s.
     if (0.12f < data->time && prev_time < 0.12f) {
@@ -93,7 +93,7 @@ s32 unk_0;
         actor->unk70_10 = 5;
     }
     radius = (data->max_radius - 50.0f) * progress + 50.0f;
-    if (data->unk_6 == 0 && func_800F6BE4(data->owner) && func_8010CC10(actor->position, radius)) {
+    if (data->unk_6 == 0 && character_existsAtIndex(data->owner) && func_8010CC10(actor->position, radius)) {
         owner = data->owner;
         unk_1 = _gcegg_entrypoint_7(data->kind);
         func_8010CCE0();
@@ -118,7 +118,7 @@ s32 func_808002A8_cheggsplode(Actor *actor, s32 msg, s32 unk_0)
 {
     CodexEggSplodeData *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x9F:
             if (!func_800D3948()) {
@@ -141,7 +141,7 @@ void func_8080035C_cheggsplode(Actor *actor)
 {
     ExplosiveEggLight *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 2:
         case 3:
@@ -153,7 +153,7 @@ void func_8080035C_cheggsplode(Actor *actor)
         case 5:
             if (data->light)
                 data->light = _chlightfader_entrypoint_1(data->light, 1.0f, 2);
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
 }
 
@@ -163,14 +163,14 @@ void func_8080041C_cheggsplode(Actor *actor)
     u8 *data;
     s32 owner;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     owner = *(s32 *) data;
-    if (!func_800F6BE4(owner)) {
-        owner = func_800F54E4();
+    if (!character_existsAtIndex(owner)) {
+        owner = character_getActiveIndex();
     }
     *(f32 *) (data + 8) = 0.0f;
     func_800E1610(0, 20.0f, 0.6f, actor->position);
-    func_800187B4(func_800F54F0(owner), 0.85f, 0.45f, 0.6f);
+    func_800187B4(character_getControllerIndex(owner), 0.85f, 0.45f, 0.6f);
     actor->position[1] += 60.0f;
     func_800BABB8(0, actor->position, 0, 1.0f, &D_808008B0_cheggsplode);
     if (*(s16 *) (data + 4) != 5) {
@@ -178,7 +178,7 @@ void func_8080041C_cheggsplode(Actor *actor)
     }
     func_8010D930(6, -1, actor->position, &D_80800980_cheggsplode);
     *(s32 *) (data + 0x10) = 0;
-    if (func_800F6BE4(owner)) {
+    if (character_existsAtIndex(owner)) {
         func_80800778_cheggsplode(actor, owner);
     }
 }
@@ -187,7 +187,7 @@ void func_8080041C_cheggsplode(Actor *actor)
 f32 func_80800548_cheggsplode(s32 owner)
 {
     f32 radius;
-    if (func_800F6BE4(owner)) {
+    if (character_existsAtIndex(owner)) {
         if (func_800F693C(owner)) {
             radius = 250.0f;
         } else {
@@ -205,7 +205,7 @@ void cheggsplode_entrypoint_1(f32 *pos, s32 owner, s32 kind)
     EggExplosion *data;
 
     actor = func_801084B0(0x2B2, pos);
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     data->unk_6 = 0;
     data->kind = kind;
     data->owner = owner;
@@ -227,7 +227,7 @@ void cheggsplode_entrypoint_2(f32 *pos, f32 unk_0, s32 owner, s32 kind, s32 unk_
     EggExplosion *data;
 
     actor = func_80108474(0x2B2, pos, (s32) unk_0);
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     data->owner = owner;
     data->kind = kind;
     data->unk_6 = unk_1 == 0;
@@ -258,8 +258,8 @@ void func_80800778_cheggsplode(actor, player) s32 actor;
 s32 player;
 {
     if (func_800D3948() == 0) {
-        if (func_800F6BE4(player) && func_800F6CC8(player)) {
-            void *data = func_80100094(actor, 0);
+        if (character_existsAtIndex(player) && func_800F6CC8(player)) {
+            void *data = actor_getAdditionalMem(actor, 0);
             *(u16 *) ((char *) data + 6) = 1;
         }
     }

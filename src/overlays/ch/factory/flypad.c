@@ -49,12 +49,12 @@ void func_80800088_chfactoryflypad(Actor *actor)
         func_80108B04(actor, 0);
         shown = 1;
     }
-    if (_glcutDll_entrypoint_19(0x42) == 0 && func_800DA298(0x16B) != 0) {
+    if (_glcutDll_entrypoint_19(0x42) == 0 && flag_getValue(0x16B) != 0) {
         func_80108B04(actor, 0);
         shown = 1;
     }
     if (shown == 0 && _glcutDll_entrypoint_19(0x42) == 0) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     }
 }
 
@@ -67,7 +67,7 @@ s32 func_80800130_chfactoryflypad(Actor *actor, s32 msg, FlypadMessage29 data)
             spawned = func_801084B0(0x234, &actor);
             if (_glcutDll_entrypoint_19(0x42))
                 _chappearfx_entrypoint_1(spawned, 0x22, 2, 1.0f);
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             break;
         // Camera goes to the cutscene pod.
         case 0x49:

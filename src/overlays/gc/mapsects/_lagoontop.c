@@ -79,8 +79,8 @@ typedef struct {
     u8 f7E;
 } LagoonCtx;
 extern void func_800E39A8(f32 *, f32 *);
-extern f32 func_80013728(f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_absNormalizeAngle_f(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern s32 func_800E3E8C(void *, f32);
 extern f32 D_80800720_gcmapsects_lagoontop[];
 extern f32 D_8080072C_gcmapsects_lagoontop[];
@@ -123,8 +123,8 @@ void gcmapsects_lagoontop_entrypoint_1(LagoonCtx *ctx)
     u8 visible;
 
     func_800E39A8(cam_pos, cam_rot);
-    cam_rot[0] = func_80013728(cam_rot[0]);
-    cam_rot[1] = func_800136E4(cam_rot[1]);
+    cam_rot[0] = ml_absNormalizeAngle_f(cam_rot[0]);
+    cam_rot[1] = ml_normalizeAngle_f(cam_rot[1]);
 
     if ((*(u32 *) (ctx->obj + 0xA4) >> 31) != 0) {
         if (cam_pos[1] < 5100.0f) {

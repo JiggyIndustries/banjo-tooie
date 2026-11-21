@@ -8,12 +8,12 @@
 
 extern f32 func_800962D4(PlayerState *);
 extern f32 baphysics_get_vertical_velocity(PlayerState *);
-extern f32 func_800F13F0(f32, f32);
-extern void func_8009C128(PlayerState *, f32 *);
+extern f32 ml_min_f(f32, f32);
+extern void player_getCoords(PlayerState *, f32 *);
 extern s32 func_80099B94;
 extern s32 _bsdrone_entrypoint_3;
 extern int bainput_should_enter_first_person(PlayerState *);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern int baanim_isStopped(PlayerState *);
 extern s32 D_80801990_bstrexlarge[];
 extern s32 func_8009E74C(PlayerState *, s32);
@@ -42,7 +42,7 @@ extern void baphysics_set_target_yaw(PlayerState *, f32);
 extern f32 baphysics_get_target_horizontal_velocity(PlayerState *);
 extern void baphysics_set_horizontal_velocity(PlayerState *, f32, f32);
 extern void baphysics_set_vertical_velocity(PlayerState *, f32);
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern void func_8009FFD8(PlayerState *, s32, s32, s32, s32);
 extern void func_8009DBB0(PlayerState *, s32, s32, s32, s32);
 extern void func_8009BB24(PlayerState *, f32 *);
@@ -71,7 +71,7 @@ extern s32 func_8008DAE8(PlayerState *, f32 *, f32);
 extern void bs_setState(void *bs, s32 state);
 extern s32 func_80092AD8(void *param_0);
 extern void func_800E0AF0(void *param_0, f32 param_1);
-extern f32 func_800F10B4(f32 param_0, f32 param_1, f32 param_2, f32 param_3, f32 param_4);
+extern f32 ml_map_f(f32 param_0, f32 param_1, f32 param_2, f32 param_3, f32 param_4);
 extern void func_800E0AFC(void *param_0, s32 param_1, f32 param_2, f32 param_3, f32 param_4,
                           f32 param_5);
 extern s32 func_800DB9B0(void);
@@ -135,7 +135,7 @@ void func_80800044_bstrexlarge(PlayerState *param_0)
     s32 unk_5;
     f32 next_count;
 
-    func_8009C128(param_0, unk_2);
+    player_getCoords(param_0, unk_2);
     func_80096394(param_0, unk_3);
     unk_0 = func_800962D4(param_0);
     unk_4 = !func_80096518(param_0);
@@ -144,7 +144,7 @@ void func_80800044_bstrexlarge(PlayerState *param_0)
 
     if (unk_5 && unk_4 && unk_0 < 70.0f && unk_3[1] < 5.0f && vertical_velocity < -100.0f) {
         next_count = *(s32 *) ((u8 *) param_0 + 0x164) + 1;
-        *(s32 *) ((u8 *) param_0 + 0x164) = func_800F13F0(next_count, 100.0f);
+        *(s32 *) ((u8 *) param_0 + 0x164) = ml_min_f(next_count, 100.0f);
     } else {
         *(s32 *) ((u8 *) param_0 + 0x164) = 0;
     }
@@ -289,11 +289,11 @@ void func_808004B4_bstrexlarge(PlayerState *param_0)
             break;
         case 1:
             baphysics_set_target_horizontal_velocity(param_0,
-                                                     func_800F1214(zone_pos, 100.0f, 400.0f));
+                                                     ml_mapNormal_f(zone_pos, 100.0f, 400.0f));
             break;
         case 2:
             baphysics_set_target_horizontal_velocity(param_0,
-                                                     func_800F1214(zone_pos, 400.0f, 1000.0f));
+                                                     ml_mapNormal_f(zone_pos, 400.0f, 1000.0f));
     }
 }
 
@@ -496,7 +496,7 @@ s32 bstrexlarge_entrypoint_7(PlayerState *param_0, f32 *param_1)
     f32 dist_sq;
     f32 pos[3];
 
-    func_8009C128(param_0, pos);
+    player_getCoords(param_0, pos);
     dist_sq = func_800EFC7C(pos, param_1);
     if (dist_sq < 160000.0f) {
         return 1;
@@ -543,7 +543,7 @@ void func_80800BC4_bstrexlarge(PlayerState *param_0, s32 param_1)
             baphysics_set_vertical_velocity(param_0, 900.0f);
             baphysics_set_gravity(param_0, -1350.0f);
 
-            if (func_800DC0C0() > 0.5f) {
+            if (rand_f() > 0.5f) {
                 func_8009DBB0(param_0, 0x4D8, 0x3F000000, 0x3F0CCCCD, 25000);
             } else {
                 func_8009DBB0(param_0, 0x4D9, 0x3F000000, 0x3F0CCCCD, 25000);
@@ -684,7 +684,7 @@ int bstrexlarge_entrypoint_11(int param_0)
 void func_80801110_bstrexlarge(PlayerState *param_0)
 {
     f32 local_0[3];
-    func_8009C128(param_0, local_0);
+    player_getCoords(param_0, local_0);
     param_0->unk160.word = func_800E1610(0, 30.0f, 1.0f, local_0);
     func_8009DF18(param_0, 0x56C, 1.0f, 0x7FFF);
     func_8009E5A4(param_0, 2, 1);
@@ -750,7 +750,7 @@ void func_808012EC_bstrexlarge(u8 *param_0)
     if ((*(u8 *) ((s8 *) param_0 + 0x15E)) != 0) {
         bone_override = func_80092AD8(param_0);
         func_800E0AF0((void *) bone_override, 1.0f);
-        head_angle = func_800F10B4(anim_timer, 0.75f, 1.0f, -25.0f, 0.0f);
+        head_angle = ml_map_f(anim_timer, 0.75f, 1.0f, -25.0f, 0.0f);
         func_800E0AFC((void *) bone_override, 1, 1.0f, head_angle, 0.0f, 0.0f);
         func_800E0AFC((void *) bone_override, 0x12, 1.0f, head_angle, 0.0f, 0.0f);
     }
@@ -759,7 +759,7 @@ void func_808012EC_bstrexlarge(u8 *param_0)
     }
     // Roar message 0x1B to nearby actors.
     if ((anim_timer >= 0.3f) && (anim_timer <= 0.7f)) {
-        func_8009C128(param_0, pos);
+        player_getCoords(param_0, pos);
         func_801013A8(pos, 0x1B, (*(s32 *) ((s8 *) param_0 + 388)));
     }
     if (baanim_isAt(param_0, 0x3E051EB8) != 0) {

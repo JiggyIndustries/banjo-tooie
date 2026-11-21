@@ -55,15 +55,15 @@ extern void baanim_setDurationRange(PlayerState *, f32, f32);
 extern void func_8008C9F0(PlayerState *, f32, f32, f32, f32);
 extern void func_8008CA30(PlayerState *, f32);
 extern void yaw_setVelocityBounded(PlayerState *, f32, f32);
-extern f32 func_800DC0C0(void);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_f(void);
+extern f32 rand_fBounded(f32, f32);
 extern void func_8009DB04(PlayerState *, s32, f32, s32);
 extern void func_800A2D2C(PlayerState *, f32, s32);
 extern s32 baanim_isAt(PlayerState *, f32);
 extern s32 bakey_pressed(PlayerState *, s32);
 extern void bs_setState(PlayerState *, s32);
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 void func_80800BEC_bsstatue();
 void func_8080147C_bsstatue();
 
@@ -328,7 +328,7 @@ void func_8080084C_bsstatue(u8 *arg0)
     bsstatue_entrypoint_0(arg0);
     func_8009BB24(arg0, unk_0);
 
-if (((bakey_released(arg0, 8) != 0) && (unk_0[1] > 0.0f)) || (func_8008D544(arg0) == 0)) {
+if (((bakey_released(arg0, 8) != 0) && (unk_0[1] > 0.0f)) || (player_canFullJump(arg0) == 0)) {
     baphysics_reset_gravity(arg0);
 }
 
@@ -444,7 +444,7 @@ switch (bastick_getZone(param_0)) {
         baphysics_set_target_horizontal_velocity(param_0, 0.0f);
         break;
     case 1:
-        baphysics_set_target_horizontal_velocity(param_0, func_800F1214(zone_pos, 100.0f, 650.0f));
+        baphysics_set_target_horizontal_velocity(param_0, ml_mapNormal_f(zone_pos, 100.0f, 650.0f));
 }
 
 }
@@ -687,9 +687,9 @@ void func_808012E8_bsstatue(PlayerState *param_0)
     func_800A2D2C(param_0, 0.9917f, 4);
 
 if (baanim_isAt(param_0, 0.4917f) || baanim_isAt(param_0, 0.9917f)) {
-    if (param_0->unk160.word == 0 && func_800DC0C0() < 0.55f) {
+    if (param_0->unk160.word == 0 && rand_f() < 0.55f) {
         param_0->unk160.word = 1;
-        func_8009DB04(param_0, 0x4A1, func_800DC178(0.88f, 0.96f), 5000);
+        func_8009DB04(param_0, 0x4A1, rand_fBounded(0.88f, 0.96f), 5000);
     } else
         param_0->unk160.word = 0;
 }

@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern s32 D_80800270_chcolldoors[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void *D_80800280_chcolldoors;
 
 // Variant 0x33/0x34/0x35 watches flags 0x577/0x368/0x369; starts open if already set.
@@ -13,13 +13,13 @@ void func_80800000_chcolldoors(Actor *actor)
 
     switch (actor->unk74_7) {
         case 0x33:
-            flag_set = func_800DA298(0x577);
+            flag_set = flag_getValue(0x577);
             break;
         case 0x34:
-            flag_set = func_800DA298(0x368);
+            flag_set = flag_getValue(0x368);
             break;
         case 0x35:
-            flag_set = func_800DA298(0x369);
+            flag_set = flag_getValue(0x369);
     }
     if (flag_set) {
         actor->unk70_10 = 3;
@@ -37,17 +37,17 @@ void func_808000B8_chcolldoors(Actor *actor)
             flag_set = 0;
             switch (actor->unk74_7) {
                 case 0x33:
-                    flag_set = func_800DA298(0x577);
+                    flag_set = flag_getValue(0x577);
                     actor->unk58 = 1.5f;
                     _gcfrontend_entrypoint_9(0x6E);
                     break;
                 case 0x34:
-                    flag_set = func_800DA298(0x368);
+                    flag_set = flag_getValue(0x368);
                     actor->unk58 = 1.5f;
                     _gcfrontend_entrypoint_9(0x6F);
                     break;
                 case 0x35:
-                    flag_set = func_800DA298(0x369);
+                    flag_set = flag_getValue(0x369);
                     actor->unk58 = 1.5f;
                     _gcfrontend_entrypoint_9(0x70);
             }
@@ -61,12 +61,12 @@ void func_808000B8_chcolldoors(Actor *actor)
                 _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                                 &D_80800270_chcolldoors);
                 if (actor->position[1] < *(f32 *) &actor->actorData[1]) {
-                    actor->position[1] += 150.0f * func_800D8FF8();
+                    actor->position[1] += 150.0f * time_getDelta();
                 } else {
                     actor->unk70_10 = 3;
                 }
             } else {
-                actor->unk58 -= func_800D8FF8();
+                actor->unk58 -= time_getDelta();
             }
     }
 }

@@ -4,10 +4,10 @@
 
 extern int D_80800290_chlavaexplodbuild[];
 extern s32 D_808002A4_chlavaexplodbuild[];
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EEB9C(f32 *, f32, f32);
-extern void func_800EF04C(f32 *, f32 *);
-extern f32 func_800DC178(f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern f32 rand_fBounded(f32, f32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
 extern int D_808002E0_chlavaexplodbuild[];
 void func_80800138_chlavaexplodbuild();
@@ -16,7 +16,7 @@ int func_80800000_chlavaexplodbuild(Actor *actor)
 {
     f32 *pos = (f32 *) ((char *) actor + 4);
     *(f32 *) ((char *) pos + 68) = 45.0f;
-    func_800EFA4C(pos, 0xC6115000, 0x42480000, 0xC3FA0000);
+    ml_vec3f_assign_value(pos, 0xC6115000, 0x42480000, 0xC3FA0000);
     func_80103014(actor);
 }
 
@@ -24,12 +24,12 @@ int func_80800000_chlavaexplodbuild(Actor *actor)
 s32 func_80800048_chlavaexplodbuild(s32 actor)
 {
     s32 inside = func_8010CB0C(actor + 4, 0x708, 0x7D0, -0x1F4);
-    func_800DA3B8(0xA24, inside);
+    flag_setValue(0xA24, inside);
 }
 
 void func_80800084_chlavaexplodbuild(s32 arg0)
 {
-    func_800DA524(FLAG3_A24_UNK);
+    flag_setValueFalse(FLAG3_A24_UNK);
 }
 
 // Egg hit (message 0x40): explode the building and set the broken flag.
@@ -43,7 +43,7 @@ int func_808000A8_chlavaexplodbuild(s32 actor, s32 msg, s32 param_2)
         func_800C4AF0(pos, &D_80800290_chlavaexplodbuild);
         func_800E15CC(0, 0x42A00000, 0x3F733333);
         func_80018820(0, 0x40800000, 0x3EE66666);
-        func_800DA544(0x49);
+        flag_setValueTrue(0x49);
     } else {
         return 0;
     }
@@ -58,12 +58,12 @@ void func_80800138_chlavaexplodbuild(actor) Actor *actor;
     Vec3f origin;
     s32 i;
 
-    func_800EE7F8(origin.f, actor->position);
+    ml_vec3f_copy(origin.f, actor->position);
     emitter = func_800B53A4(10);
     for (i = 0; i != 10; i++) {
-        func_800EEB9C(velocity.f, (f32) i * 36.0f, func_800DC178(300.0f, 400.0f));
-        func_800EF04C(velocity.f, actor->position);
-        velocity.f[1] += func_800DC178(400.0f, 600.0f);
+        ml_vec3f_getVecFromYaw(velocity.f, (f32) i * 36.0f, rand_fBounded(300.0f, 400.0f));
+        ml_vec3f_add(velocity.f, actor->position);
+        velocity.f[1] += rand_fBounded(400.0f, 600.0f);
         func_800BABB8(emitter, velocity.f, origin.f, 2.25f, D_808002A4_chlavaexplodbuild);
     }
 }

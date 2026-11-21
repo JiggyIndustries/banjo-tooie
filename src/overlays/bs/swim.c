@@ -4,7 +4,7 @@
 #include "overlays/ba/playerstate.h"
 
 extern s32 func_80096544(PlayerState *);
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern void func_80092C00(PlayerState *, f32[3]);
 extern void func_80092C24(PlayerState *, f32[3]);
 extern s32 func_8009FBB0(PlayerState *, f32[3], f32);
@@ -16,7 +16,7 @@ extern void anctrl_setStart(void *, f32);
 extern f32 bastick_getZonePosition(PlayerState *);
 extern s32 bastick_getZone(PlayerState *);
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern int func_8001210C(int);
 extern int func_8009FC34(Actor *, int);
 extern void func_8009DEC0(Actor *, int, float, float, int, int);
@@ -24,7 +24,7 @@ extern int player_inWater(Actor *);
 extern int bainput_should_enter_first_person(Actor *);
 extern int _badrone_entrypoint_24(Actor *);
 extern int bainput_should_dive(Actor *);
-extern int func_80096500(Actor *);
+extern int player_atWaterSurface(Actor *);
 extern int bakey_pressed(Actor *, int);
 extern int baflag_isTrue(Actor *, int);
 extern void bs_setState(Actor *, int);
@@ -37,21 +37,21 @@ extern void func_8008B1C8(void *, f32);
 extern void anctrl_setDuration(void *, f32);
 extern void yaw_setVelocityBounded(PlayerState *, f32, f32);
 extern f32 func_800CF67C(void);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_8009DF18(PlayerState *, s32, f32, s32);
 extern void bainput_setDiveCooldown(PlayerState *, s32, f32);
 extern void baanim_setDurationRange(PlayerState *, f32, f32);
 extern void func_8008C9F0(PlayerState *, f32, f32, f32, f32);
 extern s32 anctrl_isAt(void *, f32);
 extern void func_8009DE74(void *, s32, f32, f32);
-extern f32 func_800964DC(void *);
-extern f32 func_8009C150(void *);
+extern f32 player_getWaterHeight(void *);
+extern f32 player_getCoordVertical(void *);
 
 // Returns the dive state (0x6D or 0x30).
 int func_80800000_bsswim()
 {
     s32 next_state;
-    if (func_8008E23C()) {
+    if (player_isSplitUp()) {
         next_state = 0x6D;
     } else {
         next_state = 0x30;
@@ -67,7 +67,7 @@ void func_80800030_bsswim(PlayerState *player)
     s32 emitter;
 
     if (func_80096544(player)) {
-        if (func_800DC0C0() > 0.5f) {
+        if (rand_f() > 0.5f) {
             func_80092C00(player, pos);
         } else {
             func_80092C24(player, pos);
@@ -100,7 +100,7 @@ void func_80800178_bsswim(PlayerState *player)
     if (bastick_getZone(player) == 0) {
         baphysics_set_target_horizontal_velocity(player, 0.0f);
     } else {
-        baphysics_set_target_horizontal_velocity(player, func_800F1214(stick_pos, 30.0f, 300.0f));
+        baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(stick_pos, 30.0f, 300.0f));
     }
 }
 
@@ -155,7 +155,7 @@ void func_808002E0_bsswim(PlayerState *player)
             func_8009DF18(player, 0x461, 1.0f, 30000);
         } else if (last_state != 0x4C) {
             func_8009DF18(player, 0x461, 1.0f,
-                          (s32) func_800F10B4(func_800CF67C(), 1.0f, 0.0f, 8000.0f, 30000.0f));
+                          (s32) ml_map_f(func_800CF67C(), 1.0f, 0.0f, 8000.0f, 30000.0f));
         }
         bainput_setDiveCooldown(player, 4, 0.7f);
     }
@@ -184,10 +184,10 @@ void func_808004C4_bsswim(Actor *actor)
     s32 anim_ctrl;
     next_state = 0;
     anim_ctrl = baanim_getAnimCtrlPtr();
-    if ((func_8001210C(7) == 0) && (func_800DC0C0() < 0.5f)) {
+    if ((func_8001210C(7) == 0) && (rand_f() < 0.5f)) {
         func_8009FC34(actor, 1);
     }
-    if ((func_8001210C(7) == 0) && (func_800DC0C0() < 0.5f)) {
+    if ((func_8001210C(7) == 0) && (rand_f() < 0.5f)) {
         func_80800030_bsswim(actor);
     }
     if (anctrl_isAt(anim_ctrl, 0.01f) != 0) {
@@ -208,7 +208,7 @@ void func_808004C4_bsswim(Actor *actor)
     if (bainput_should_dive(actor) != 0) {
         next_state = func_80800000_bsswim(actor);
     }
-    if ((func_80096500(actor) != 0) && (bakey_pressed(actor, 8) != 0)) {
+    if ((player_atWaterSurface(actor) != 0) && (bakey_pressed(actor, 8) != 0)) {
         next_state = 5;
     }
     if ((baflag_isTrue(actor, 6) != 0) || (baflag_isTrue(actor, 0x14) != 0)) {
@@ -287,11 +287,11 @@ void func_808007F8_bsswim(PlayerState *player)
     if (!player_inWater(player)) {
         next_state = 1;
     }
-    if (func_8009650C(player) && func_8008D214(player)) {
+    if (func_8009650C(player) && player_canDive(player)) {
         func_80096440(player, &unk_0);
         if (unk_0[1] < -0.7f) {
-            unk_1 = func_800964DC(player);
-            if (unk_1 - func_8009C150(player) > 90.0f) {
+            unk_1 = player_getWaterHeight(player);
+            if (unk_1 - player_getCoordVertical(player) > 90.0f) {
                 next_state = func_80800000_bsswim(player);
             }
         }
@@ -299,7 +299,7 @@ void func_808007F8_bsswim(PlayerState *player)
     if (bainput_should_dive(player)) {
         next_state = func_80800000_bsswim(player);
     }
-    if (func_80096500(player) && bakey_pressed(player, 8)) {
+    if (player_atWaterSurface(player) && bakey_pressed(player, 8)) {
         next_state = 5;
     }
     if (baflag_isTrue(player, 6) || baflag_isTrue(player, 0x14)) {

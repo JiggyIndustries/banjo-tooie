@@ -152,7 +152,7 @@ s32 glglobalsettings_entrypoint_2(void)
     s32 slot;
     s32 buf;
 
-    if (func_800DA298(0xD54) == 0) {
+    if (flag_getValue(0xD54) == 0) {
         return 0;
     }
     buf = func_80800084_glglobalsettings();
@@ -169,7 +169,7 @@ loop_3:
     ret = func_80800278_glglobalsettings(slot, buf);
     if (ret == 0) {
         func_80800114_glglobalsettings(slot);
-        func_800DA524(0xD54);
+        flag_setValueFalse(0xD54);
     }
     heap_free(buf);
     return ret;
@@ -178,7 +178,7 @@ loop_3:
 // Widescreen flag.
 s32 glglobalsettings_entrypoint_3()
 {
-    return func_800DA298(GFLAG_BB9_WIDESCREEN_ENABLED);
+    return flag_getValue(GFLAG_BB9_WIDESCREEN_ENABLED);
 }
 
 // Sets widescreen on/off.
@@ -186,7 +186,7 @@ s32 glglobalsettings_entrypoint_4(enabled)
 int enabled;
 {
     set_widescreen(enabled);
-    func_800DA3B8(0xBB9, enabled ? 1 : 0);
+    flag_setValue(0xBB9, enabled ? 1 : 0);
 }
 
 // Reads the screen position; flags hold it with a bias of 0x20 (x) and 0x28 (y).
@@ -195,9 +195,9 @@ s32 *out_x;
 s32 *out_y;
 {
     s32 raw_x;
-    raw_x = func_800DA564(0xBBA, 6);
+    raw_x = flag_getMultipleValue(0xBBA, 6);
     out_x[0] = raw_x - 0x20;
-    out_y[0] = func_800DA564(0xBC0, 6) - 0x28;
+    out_y[0] = flag_getMultipleValue(0xBC0, 6) - 0x28;
 }
 
 // Sets the screen position, clamped to the 6-bit flag range.
@@ -216,14 +216,14 @@ if (pos_y >= 0x40) {
     pos_y = 0x3F;
 }
 
-func_800DA7A8(0xBBA, pos_x, 6);
-func_800DA7A8(0xBC0, pos_y, 6);
+flag_setMultipleValue(0xBBA, pos_x, 6);
+flag_setMultipleValue(0xBC0, pos_y, 6);
 }
 
 // Sound mode (0..3).
 s32 glglobalsettings_entrypoint_7(void)
 {
-    func_800DA564(0xBC6, 2);
+    flag_getMultipleValue(0xBC6, 2);
 }
 
 // Sets the sound mode.
@@ -232,7 +232,7 @@ void glglobalsettings_entrypoint_8(mode) s32 mode;
     func_80012F0C(D_80800560_glglobalsettings[mode][0]);
     func_80012F34(0, D_80800560_glglobalsettings[mode][1]);
     func_80012F34(1, D_80800560_glglobalsettings[mode][1]);
-    func_800DA7A8(0xBC6, mode, 2);
+    flag_setMultipleValue(0xBC6, mode, 2);
 }
 
 // TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.

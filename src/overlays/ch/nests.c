@@ -6,7 +6,7 @@ typedef struct {
     s16 unk0;
     u8 pad2[0xC];
 } NestRecord_80800000_chnests;
-extern void func_800FFAB0(Actor *);
+extern void actor_mark_delete(Actor *);
 extern s32 _subaddiesect_entrypoint_1(Actor *);
 extern void _subaddiesect_entrypoint_2(Actor *, s32, s32);
 typedef struct {
@@ -26,18 +26,18 @@ typedef struct {
     u16 padC;
 } NestRecord_80800144_chnests;
 extern s16 D_808011DC_chnests[][2];
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void _subaddiefade_entrypoint_2();
 extern void _subaddieDll_entrypoint_4(void *param_0, int param_1);
 extern void func_80101FDC(void *param_0, void *param_1);
 extern void func_80103110(void *param_0, int param_1);
-extern void func_8010A590(void *param_0);
+extern void actor_enableCollision(void *param_0);
 typedef struct {
     u8 pad[0x72];
     u16 f72 : 6;
     u16 rest : 10;
 } NestState;
-extern s32 func_800D9078();
+extern s32 timer_reachedZero();
 typedef struct {
     u8 pad0[0x1A];
     u16 unk1A_5 : 11;
@@ -54,8 +54,8 @@ typedef struct {
     u32 local_0 : 1;
     u32 pad_2 : 27;
 } NestFlags1367;
-extern f32 func_800D8FF8(void);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
 typedef struct {
     u8 unk0;
@@ -70,7 +70,7 @@ typedef struct {
     s16 flag;
     u8 pad4[0xA];
 } NestEntry;
-extern s32 func_800C6E38(s32);
+extern s32 ability_getValue(s32);
 typedef struct {
     s16 unk0;
     u8 pad2[0xC];
@@ -109,7 +109,7 @@ typedef struct {
 } NestRecord_chnests_entrypoint_13;
 extern NestRecord_chnests_entrypoint_13 D_80801118_chnests[];
 extern u8 D_8012762C;
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 void func_808002E0_chnests();
 int func_80800670_chnests();
 s32 func_80800898_chnests(Actor *param_0, s32 param_1, f32 param_2);
@@ -138,7 +138,7 @@ void func_80800000_chnests(actor) Actor *actor;
         record++;
     } while (index < count);
     if (index == 14) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
     *(s32 *) ((u8 *) actor + 0x1C) = index;
@@ -151,7 +151,7 @@ void func_80800000_chnests(actor) Actor *actor;
 void func_80800098_chnests(s32 actor)
 {
     func_80800000_chnests();
-    if ((func_800D3948() == 0) && (func_800F7150(func_800F54E4()) != 0)) {
+    if ((func_800D3948() == 0) && (func_800F7150(character_getActiveIndex()) != 0)) {
         func_808002E0_chnests(actor);
     }
 }
@@ -159,7 +159,7 @@ void func_80800098_chnests(s32 actor)
 void func_808000E8_chnests(u8 *actor)
 {
     NestEnt *entry = &((NestEnt *) D_80801118_chnests)[*(s32 *) (actor + 0x1C)];
-    if (entry->f8 != 0 && func_800DA298(entry->f8) == 0) {
+    if (entry->f8 != 0 && flag_getValue(entry->f8) == 0) {
         _sudialog_entrypoint_0(entry->f8, 0);
     }
 }
@@ -193,10 +193,10 @@ void func_808001F0_chnests(actor) Actor *actor;
         case 1:
         case 2:
         case 3:
-            actor->unk58 = func_800DC178(D_808011DC_chnests[variant - 1][0],
+            actor->unk58 = rand_fBounded(D_808011DC_chnests[variant - 1][0],
                                            D_808011DC_chnests[variant - 1][1]);
             actor->unk64_16 = 0;
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             func_80103110(actor, 1);
             _subaddieDll_entrypoint_4(actor, 1);
             *(s32 *) ((u8 *) actor + 0x18) = actor->unk70_10;
@@ -211,7 +211,7 @@ void func_808001F0_chnests(actor) Actor *actor;
 void func_808002E0_chnests(actor) u8 *actor;
 {
     actor[0x65] &= 0xFFFE;
-    func_8010A570();
+    actor_disableCollision();
     *(u32 *) (actor + 0x18) = (u32) *(u16 *) (actor + 0x72) >> 0xA;
     func_80101FDC(actor, 4);
 }
@@ -226,7 +226,7 @@ void func_8080034C_chnests(void *actor)
     _subaddiefade_entrypoint_2();
     func_80103110(actor, 0);
     _subaddieDll_entrypoint_4(actor, 0);
-    func_8010A590(actor);
+    actor_enableCollision(actor);
     ((u8 *) actor)[0x65] = (((u8 *) actor)[0x65] & 0xFF) | 1;
     func_80101FDC(actor, *((s32 *) (((char *) actor) + 0x18)));
 
@@ -234,7 +234,7 @@ void func_8080034C_chnests(void *actor)
 
 void func_808003AC_chnests(NestState *actor)
 {
-    if (actor->f72 == 4 && func_800D9078((u8 *) actor + 0x58, actor) != 0) {
+    if (actor->f72 == 4 && timer_reachedZero((u8 *) actor + 0x58, actor) != 0) {
         func_8080034C_chnests(actor);
     }
 
@@ -321,10 +321,10 @@ Actor *actor;
     func_808000E8_chnests(actor);
 
 if ((_gleeprom_entrypoint_0() >> 0x18) == 0x10) {
-    func_800D0BD4(*(u8 **) ((char *) actor + 0x20), 6);
+    collectable_collectItem(*(u8 **) ((char *) actor + 0x20), 6);
 }
 
-func_800FFAB0(actor);
+actor_mark_delete(actor);
 }
 
 // Registry nest (category 6): picks its type from the actor marker and randomizes the spin.
@@ -336,29 +336,29 @@ void func_808006C4_chnests(Actor *actor)
     nest_index = (s32) actor->unk74_7 - 50;
 
 if (nest_index <= 0 || nest_index >= 18) {
-    func_800FFAB0(actor);
+    actor_mark_delete(actor);
     return;
 }
 
 actor->actorData[2] = func_800D13E8(6, D_8012762C) + actor->unk74_7 - 50;
 
-if (func_800D0B68(actor->actorData[2], 6)) {
-    func_800FFAB0(actor);
+if (collectable_isCollected(actor->actorData[2], 6)) {
+    actor_mark_delete(actor);
     return;
 }
 
 func_80800000_chnests(actor);
 *(f32 *) &actor->actorData[4] = actor->rotation[1];
-spin_sign = func_800DC298(0.5f) ? -1.0f : 1.0f;
-*(f32 *) &actor->actorData[5] = func_800DC178(540.0f, 630.0f) * spin_sign;
-actor->rotation[1] = func_800DC178(0.0f, 360.0f);
+spin_sign = rand_percentChance(0.5f) ? -1.0f : 1.0f;
+*(f32 *) &actor->actorData[5] = rand_fBounded(540.0f, 630.0f) * spin_sign;
+actor->rotation[1] = rand_fBounded(0.0f, 360.0f);
 
 }
 
 void func_808007C8_chnests(Actor *actor)
 {
     if (actor->unk70_10 == 2 && ((NestFlags1367 *) actor)->local_0) {
-        actor->rotation[1] += *(f32 *) ((u8 *) actor + 0x2C) * func_800D8FF8();
+        actor->rotation[1] += *(f32 *) ((u8 *) actor + 0x2C) * time_getDelta();
         func_80103110(actor, 0);
     }
 
@@ -379,12 +379,12 @@ s32 func_80800898_chnests(Actor *actor, s32 gfx, f32 rot_y)
 {
     f32 rotation[3];
     s32 model;
-    model = func_800D674C(0x85C);
+    model = asset_load(0x85C);
     func_80101970(actor);
     func_80106A98(actor, model);
     func_800DF830(1);
     func_800DF410(_subaddiefade_entrypoint_0(actor));
-    func_800EFA4C(rotation, 0.0f, rot_y, 0.0f);
+    ml_vec3f_assign_value(rotation, 0.0f, rot_y, 0.0f);
     return (s32) func_800DE448(actor->position, rotation, actor->scale,
                                (f32 *) func_801018D8(actor), model);
 }
@@ -449,7 +449,7 @@ while (start_id != ((NestEntry *) D_80801118_chnests)[index].id) {
         } while (index > 0 && ((NestEntry *) D_80801118_chnests)[index - 1].id != -1);
     }
     if (((NestEntry *) D_80801118_chnests)[index].flag == 0 ||
-        func_800C6E38(((NestEntry *) D_80801118_chnests)[index].flag) != 0) {
+        ability_getValue(((NestEntry *) D_80801118_chnests)[index].flag) != 0) {
         break;
     }
     index++;
@@ -461,7 +461,7 @@ return index;
 // Restarts the type-change timer.
 void func_80800B4C_chnests(u8 *actor)
 {
-    *(f32 *) (actor + 0x58) = func_800DC178(*(f32 *) (actor + 0x28), *(f32 *) (actor + 0x2C));
+    *(f32 *) (actor + 0x58) = rand_fBounded(*(f32 *) (actor + 0x28), *(f32 *) (actor + 0x2C));
     *(s32 *) (actor + 0x30) = 0;
 }
 
@@ -510,7 +510,7 @@ void func_80800C3C_chnests(Actor *actor)
     switch (actor->actorData[6]) {
         case 0:
             if (!(*(u16 *) ((u8 *) actor + 0x78) & 3) &&
-                func_800D9078((f32 *) ((u8 *) actor + 0x58))) {
+                timer_reachedZero((f32 *) ((u8 *) actor + 0x58))) {
                 actor->unk6C_0 = func_80800A74_chnests(actor->actorData[1]);
                 if (actor->unk6C_0 == actor->actorData[1]) {
                     func_80800B4C_chnests(actor);
@@ -521,16 +521,16 @@ void func_80800C3C_chnests(Actor *actor)
             }
             break;
         case 1:
-            if (func_800D9078((f32 *) ((u8 *) actor + 0x58))) {
+            if (timer_reachedZero((f32 *) ((u8 *) actor + 0x58))) {
                 func_80800BA0_chnests(actor, actor->unk6C_0);
                 func_80800B4C_chnests(actor);
                 func_8010A828(actor, 1);
             }
             break;
         case 2:
-            if (func_800D9078((f32 *) ((u8 *) actor + 0x58))) {
+            if (timer_reachedZero((f32 *) ((u8 *) actor + 0x58))) {
                 _subaddiefade_entrypoint_2(actor);
-                func_8010A590(actor);
+                actor_enableCollision(actor);
                 _subaddieDll_entrypoint_4(actor, 0);
                 actor->unk64_16 = 1;
                 func_80101FDC(actor, actor->actorData[0]);

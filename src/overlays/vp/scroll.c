@@ -32,7 +32,7 @@ typedef struct {
     u8 dirty;
     u8 pad_1[16];
 } ScrollDirty1446;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 
 typedef struct {
     s16 pos[3];
@@ -84,7 +84,7 @@ void vpscroll_entrypoint_2(ScrollState1446 *state, ScrollMesh1446 *mesh)
     ScrollDirty1446 *dirty;
     s16 *index;
 
-    state->value += state->speed * 64.0f * func_800D8FF8();
+    state->value += state->speed * 64.0f * time_getDelta();
     offset = (s32) state->value;
     if (offset >= 0x2001) {
         state->value -= 8192.0f;

@@ -18,7 +18,7 @@ typedef struct {
     u32 b11 : 1;
     u32 pad28c : 11;
 } BoilerFlags;
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern void func_801015D0(Actor *);
 typedef struct {
     u8 pad_0[0x28];
@@ -43,9 +43,9 @@ typedef struct {
     u8 used;
     u8 phase;
 } BoilerWaitState;
-extern void func_800EE7F8(f32 *, f32 *);
-extern f32 func_800136E4(f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern f32 ml_normalizeAngle_f(f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern Actor *func_801084B0(s32, Actor **);
 extern void func_80102FDC(Actor *, f32);
 extern void func_80105A9C(Actor *, f32);
@@ -120,7 +120,7 @@ typedef struct {
     s32 state;
 } BoilerBossState;
 extern void func_80109FE8(Actor *, s32);
-extern u32 func_800F54E4(void);
+extern u32 character_getActiveIndex(void);
 extern s32 _plcamera_entrypoint_10(u32);
 extern void _plcamera_entrypoint_9(u32, f32 *, f32);
 extern s32 func_800F5EF8(u32);
@@ -163,9 +163,9 @@ extern BoilerPair D_80802B5C_chboilerboss[];
 extern u8 D_80802D2C_chboilerboss[];
 extern u8 D_80802D38_chboilerboss[];
 extern u8 D_80802D60_chboilerboss[];
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern s32 func_80101E14(Actor *, f32);
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern void func_800F4EC8(s32, f32 *, f32, f32, f32);
 extern void _subaddieaudioquick_entrypoint_2();
 extern void _subaddieaudioloop_entrypoint_4(Actor *, f32 *, s32, u8 *);
@@ -176,7 +176,7 @@ typedef struct {
     u32 pad_2 : 11;
 } BoilerMarkerFlags;
 extern f32 func_80101F24(Actor *);
-extern f32 func_800F0E00(f32, f32);
+extern f32 ml_max_f(f32, f32);
 typedef struct {
     u8 pad_0[0x28];
     u32 pad_1 : 20;
@@ -256,11 +256,11 @@ void func_80800030_chboilerboss(actor) Actor *actor;
     s32 j;
     s32 marker_count;
     s32 player;
-    boss = func_80100094(actor, 0);
-    func_800DA524(0x670);
-    if (func_800DA298(0x86) && !_glcutDll_entrypoint_20()) {
+    boss = actor_getAdditionalMem(actor, 0);
+    flag_setValueFalse(0x670);
+    if (flag_getValue(0x86) && !_glcutDll_entrypoint_20()) {
         _chintrotext_entrypoint_2(1);
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
     actor->pad5E = (*(s32 *) &actor->actorData[5] = 0x32);
@@ -285,16 +285,16 @@ void func_80800030_chboilerboss(actor) Actor *actor;
                     j++;
                 } while (j != marker_count);
             }
-            func_800EE88C((boss + 0x68) + (i * 0xC), markers[j]);
+            ml_vec3s_to_vec3f((boss + 0x68) + (i * 0xC), markers[j]);
             i++;
         } while (i < marker_count);
     }
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     if (_glcutDll_entrypoint_20()) {
         func_80102424(actor, 0x11);
         return;
     }
-    if (func_800DA298(0x179)) {
+    if (flag_getValue(0x179)) {
         *(s32 *) (boss + 0x60) = 1;
         *(s16 *) (boss + 0x66) = 1;
         *(u8 *) (boss + 0x56) = 1;
@@ -348,8 +348,8 @@ void func_80800324_chboilerboss(actor) Actor *actor;
     f32 effect_pos_b[3];
     f32 effect_pos_c[3];
 
-    boss = func_80100094(actor, 0);
-    _suexpression_entrypoint_10(func_80100094(actor, 1), actor->unk0, 0);
+    boss = actor_getAdditionalMem(actor, 0);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), actor->unk0, 0);
     _subaddieskeleton_entrypoint_3(actor->unk0, 4, boss);
     _subaddieskeleton_entrypoint_3(actor->unk0, 5, boss + 0xC);
     _subaddieskeleton_entrypoint_3(actor->unk0, 6, boss + 0x18);
@@ -373,7 +373,7 @@ void func_80800324_chboilerboss(actor) Actor *actor;
             break;
         case 3:
             if (func_80101DDC(actor)) {
-                func_800F82D4(func_800F54E4(), 0);
+                func_800F82D4(character_getActiveIndex(), 0);
                 func_8080238C_chboilerboss(actor, 0xF97, 0x10E);
                 func_80800F34_chboilerboss(actor, 4);
             }
@@ -388,7 +388,7 @@ void func_80800324_chboilerboss(actor) Actor *actor;
             func_80801CE8_chboilerboss(actor);
             if (func_80101E14(actor, 0.2f)) {
                 _subaddieaudioquick_entrypoint_2(actor, boss + 0x3C,
-                                                 func_800DC298(0.5f) ? D_80802B34_chboilerboss
+                                                 rand_percentChance(0.5f) ? D_80802B34_chboilerboss
                                                                      : D_80802B40_chboilerboss);
             }
             if (func_80101DDC(actor)) {
@@ -403,19 +403,19 @@ void func_80800324_chboilerboss(actor) Actor *actor;
                 parts_left = 3 - ((BoilerBits *) actor->unk0)->b11 -
                           ((BoilerBits *) actor->unk0)->b12 - ((BoilerBits *) actor->unk0)->b13;
                 if (func_800CEAD0(0)) {
-                    func_800DA544(0x670);
+                    flag_setValueTrue(0x670);
                     func_8080221C_chboilerboss(actor, 1, 0x501502F9);
                 } else {
                     func_8080221C_chboilerboss(actor, 1, 0x40A00000);
                 }
-                *(f32 *) (boss + 0x48) = func_800DC178(D_80802B5C_chboilerboss[parts_left].a,
+                *(f32 *) (boss + 0x48) = rand_fBounded(D_80802B5C_chboilerboss[parts_left].a,
                                                           D_80802B5C_chboilerboss[parts_left].b);
             }
             _subaddieaudioquick_entrypoint_3(actor, boss + 0x3C, D_80802D2C_chboilerboss,
                                              0.2f);
             break;
         case 7:
-            _suexpression_entrypoint_9(func_80100094(actor, 1));
+            _suexpression_entrypoint_9(actor_getAdditionalMem(actor, 1));
             if (func_80101E14(actor, 0.5f)) {
                 func_80801464_chboilerboss(actor, effect_pos_a, 40.0f);
                 func_800BBCB8(effect_pos_a, (f32 *) (boss + 0x18), actor->scale, 8,
@@ -430,7 +430,7 @@ void func_80800324_chboilerboss(actor) Actor *actor;
                                              0.2f);
             break;
         case 8:
-            _suexpression_entrypoint_9(func_80100094(actor, 1));
+            _suexpression_entrypoint_9(actor_getAdditionalMem(actor, 1));
             if (func_80101E14(actor, 0.5f)) {
                 func_808014F4_chboilerboss(actor, effect_pos_b, 40.0f);
                 func_800BBCB8(effect_pos_b, (f32 *) (boss + 0x18), actor->scale, 8,
@@ -445,9 +445,9 @@ void func_80800324_chboilerboss(actor) Actor *actor;
                                              0.2f);
             break;
         case 9:
-            _suexpression_entrypoint_9(func_80100094(actor, 1));
+            _suexpression_entrypoint_9(actor_getAdditionalMem(actor, 1));
             if (func_80101E14(actor, 0.3f)) {
-                func_800EE7F8(effect_pos_c, (f32 *) (boss + 0x18));
+                ml_vec3f_copy(effect_pos_c, (f32 *) (boss + 0x18));
                 effect_pos_c[1] -= 120.0f;
                 func_800BBCB8((f32 *) (boss + 0x18), effect_pos_c, actor->scale, 0x10,
                               D_80802D38_chboilerboss);
@@ -461,7 +461,7 @@ void func_80800324_chboilerboss(actor) Actor *actor;
                                              0.0f);
             break;
         case 11:
-            func_800F4EC8(func_800F54E4(), actor->position, 340.0f, 0.0f, 300.0f);
+            func_800F4EC8(character_getActiveIndex(), actor->position, 340.0f, 0.0f, 300.0f);
             _subaddieDll_entrypoint_7(actor, 8);
             _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80802D60_chboilerboss);
     }
@@ -483,7 +483,7 @@ s32 func_808008B0_chboilerboss(Actor *actor, s32 msg, s32 arg)
     char *boss;
     s16 *halves;
 
-    boss = (char *) func_80100094(actor, 0);
+    boss = (char *) actor_getAdditionalMem(actor, 0);
 
     switch (msg) {
         case 0x3F:
@@ -509,7 +509,7 @@ s32 func_808008B0_chboilerboss(Actor *actor, s32 msg, s32 arg)
 
         case 0x32:
             *(s16 *) (boss + 0x64) = 1;
-            func_800F8300(func_800F54E4(), 2, (char *) actor + 4);
+            func_800F8300(character_getActiveIndex(), 2, (char *) actor + 4);
             return 1;
 
         case 0x1F:
@@ -525,13 +525,13 @@ s32 func_808008B0_chboilerboss(Actor *actor, s32 msg, s32 arg)
                         _gcfrontend_entrypoint_10();
                     } else {
                         func_808027E4_chboilerboss(actor, 0x14, 0x30, 0);
-                        func_80101180(0x46D, 7, 0);
+                        event_sendToActorsOfType(0x46D, 7, 0);
                     }
                     return 4;
 
                 case 0x14:
                     func_808026F0_chboilerboss(actor);
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                     return 4;
 
                 case 0x13:
@@ -618,7 +618,7 @@ void func_80800D50_chboilerboss(actor, arg) Actor *actor;
 s32 arg;
 {
     u8 *boss;
-    boss = (u8 *) func_80100094(actor, 0);
+    boss = (u8 *) actor_getAdditionalMem(actor, 0);
     func_80801B88_chboilerboss(actor, arg);
     if ((s32) actor->unk70_10 < 5 || (s32) actor->unk70_10 >= 11)
         return;
@@ -637,7 +637,7 @@ s32 arg;
             if (((BoilerMarkerFlags *) actor->unk0)->touching)
                 func_80800F34_chboilerboss((u8 *) actor, 6);
             else
-                func_800C4AF0(boss + 0x3C, func_800DC298(0.5f) ? D_80802B34_chboilerboss
+                func_800C4AF0(boss + 0x3C, rand_percentChance(0.5f) ? D_80802B34_chboilerboss
                                                                   : D_80802B40_chboilerboss);
             break;
     }
@@ -654,11 +654,11 @@ void func_80800E90_chboilerboss(u8 *actor)
     if (func_800CEAA8(0) != 0) {
         func_800CE88C(0, 0);
     }
-    *(s8 *) ((s8 *) func_80100094(actor, 0) + 0x55) = 0;
+    *(s8 *) ((s8 *) actor_getAdditionalMem(actor, 0) + 0x55) = 0;
     func_8080238C_chboilerboss(actor, 0xF98, 2);
     func_808027E4_chboilerboss(actor, 0x1F, 0x430, 0);
     func_80800F34_chboilerboss(actor, 0xB);
-    func_8010A570(actor);
+    actor_disableCollision(actor);
     *(s8 *) ((s8 *) actor + 0x5E) = 0;
     func_80800E64_chboilerboss(actor);
     func_8080221C_chboilerboss(actor, 0, 0x40A00000);
@@ -674,7 +674,7 @@ s32 phase;
     u8 *boss;
     s32 camera_flag;
 
-    boss = func_80100094(actor, 0);
+    boss = actor_getAdditionalMem(actor, 0);
     camera_flag = 0;
     func_80102424(actor, phase);
     func_80802594_chboilerboss(actor);
@@ -726,7 +726,7 @@ void func_808010F4_chboilerboss(actor) Actor *actor;
     BoilerMorph61 morph;
 
     if (((Mass45BoilerRenderFlags *) actor->unk0)->local_0 && actor->unk64_16) {
-        boss = func_80100094(actor, 0);
+        boss = actor_getAdditionalMem(actor, 0);
         morph.local_4 = func_801039E4(actor->unk0);
         morph.local_3 = func_80101F24(actor);
         switch (actor->unk70_10) {
@@ -757,7 +757,7 @@ void func_808010F4_chboilerboss(actor) Actor *actor;
                 *(f32 *) (boss + 0x50) = *(f32 *) (boss + 0x4C);
                 break;
             default:
-                morph.local_2 = func_800F0E00(*(f32 *) (boss + 0x4C) - 0.2f, 0.0f);
+                morph.local_2 = ml_max_f(*(f32 *) (boss + 0x4C) - 0.2f, 0.0f);
                 *(f32 *) (boss + 0x4C) = morph.local_2;
                 *(f32 *) (boss + 0x50) = morph.local_2;
         }
@@ -796,7 +796,7 @@ void func_808012C8_chboilerboss(Actor *actor)
 void func_808013C4_chboilerboss(Actor *actor)
 {
     BoilerWaitState *boss;
-    boss = func_80100094(actor, 0);
+    boss = actor_getAdditionalMem(actor, 0);
 
     if (boss->phase != 3 && boss->timer == 0.0f && !func_800C0638()) {
         func_80800F34_chboilerboss((u8 *) actor, 10);
@@ -809,17 +809,17 @@ void func_808013C4_chboilerboss(Actor *actor)
 
 void func_80801464_chboilerboss(Actor *actor, f32 *out, f32 distance)
 {
-    func_800EE7F8(out, (f32 *) ((u8 *) func_80100094(actor, 0) + 0));
-    func_800EF1B8(out, func_800136E4(actor->rotation[1] + 90.0f), 15.0f);
-    func_800EF1B8(out, actor->rotation[1], distance);
+    ml_vec3f_copy(out, (f32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0));
+    ml_translateAngleDist(out, ml_normalizeAngle_f(actor->rotation[1] + 90.0f), 15.0f);
+    ml_translateAngleDist(out, actor->rotation[1], distance);
     out[1] -= 10.0f;
 }
 
 void func_808014F4_chboilerboss(Actor *actor, f32 *out, f32 distance)
 {
-    func_800EE7F8(out, (f32 *) ((u8 *) func_80100094(actor, 0) + 0xC));
-    func_800EF1B8(out, func_800136E4(actor->rotation[1] - 90.0f), 15.0f);
-    func_800EF1B8(out, actor->rotation[1], distance);
+    ml_vec3f_copy(out, (f32 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0xC));
+    ml_translateAngleDist(out, ml_normalizeAngle_f(actor->rotation[1] - 90.0f), 15.0f);
+    ml_translateAngleDist(out, actor->rotation[1], distance);
     out[1] -= 10.0f;
 }
 
@@ -849,7 +849,7 @@ void func_80801628_chboilerboss(actor) Actor *actor;
     u32 bit11;
     f32 pos[3];
 
-    boss = func_80100094(actor, 0);
+    boss = actor_getAdditionalMem(actor, 0);
     bit13 = ((BoilerThresholdFlags_80801628_chboilerboss *) actor->unk0)->local_0;
     bit12 = ((BoilerThresholdFlags_80801628_chboilerboss *) actor->unk0)->local_1;
     bit11 = ((BoilerThresholdFlags_80801628_chboilerboss *) actor->unk0)->local_2;
@@ -862,29 +862,29 @@ void func_80801628_chboilerboss(actor) Actor *actor;
         }
         if (bit11 && !bit13) {
             if (actor->unk70_10 == 5) {
-                if (func_800DC298(0.5f)) {
+                if (rand_percentChance(0.5f)) {
                     func_80801464_chboilerboss(actor, pos, 75.0f);
                     func_808019C8_chboilerboss(actor, pos);
                 }
-            } else if (func_800DC298(0.15f)) {
+            } else if (rand_percentChance(0.15f)) {
                 func_80801464_chboilerboss(actor, pos, 75.0f);
                 func_808019C8_chboilerboss(actor, pos);
             }
         }
         if (bit11 && !bit12) {
             if (actor->unk70_10 == 5) {
-                if (func_800DC298(0.5f)) {
+                if (rand_percentChance(0.5f)) {
                     func_808014F4_chboilerboss(actor, pos, 75.0f);
                     func_808019C8_chboilerboss(actor, pos);
                 }
-            } else if (func_800DC298(0.15f)) {
+            } else if (rand_percentChance(0.15f)) {
                 func_808014F4_chboilerboss(actor, pos, 75.0f);
                 func_808019C8_chboilerboss(actor, pos);
             }
         }
-        if (!bit11 && actor->unk70_10 != 9 && func_800DC298(0.4f)) {
-            func_800EE7F8(pos, boss + 0x18);
-            func_800EF1B8(pos, actor->rotation[1], 75.0f);
+        if (!bit11 && actor->unk70_10 != 9 && rand_percentChance(0.4f)) {
+            ml_vec3f_copy(pos, boss + 0x18);
+            ml_translateAngleDist(pos, actor->rotation[1], 75.0f);
             func_80801A08_chboilerboss(actor, pos);
         }
     }
@@ -900,38 +900,38 @@ void func_808017F0_chboilerboss(actor) Actor *actor;
     f32 pos[3];
     f32 part_pos[3];
 
-    boss = func_80100094(actor, 0);
+    boss = actor_getAdditionalMem(actor, 0);
 
-    if (func_80101F24(actor) < 0.7f && func_800DC298(0.4f)) {
-        func_800EE7F8(pos, actor->position);
+    if (func_80101F24(actor) < 0.7f && rand_percentChance(0.4f)) {
+        ml_vec3f_copy(pos, actor->position);
         pos[1] += 30.0f;
         func_80801B00_chboilerboss(actor, pos);
     }
 
     if (func_80101E14(actor, 0.0f)) {
-        func_800EE7F8(pos, actor->position);
+        ml_vec3f_copy(pos, actor->position);
         pos[1] -= 250.0f;
         func_80801A74_chboilerboss(actor, actor->position, pos, 0);
     }
 
     if (func_80101E14(actor, 0.45f)) {
-        func_800EE7F8(part_pos, boss + 0x24);
+        ml_vec3f_copy(part_pos, boss + 0x24);
         part_pos[1] = actor->position[1];
-        func_800EE7F8(pos, part_pos);
+        ml_vec3f_copy(pos, part_pos);
         pos[1] -= 100.0f;
         func_80801A74_chboilerboss(actor, part_pos, pos, 1);
     }
 
     if (func_80101E14(actor, 0.65f)) {
-        func_800EE7F8(part_pos, boss + 0x30);
+        ml_vec3f_copy(part_pos, boss + 0x30);
         part_pos[1] = actor->position[1];
-        func_800EE7F8(pos, part_pos);
+        ml_vec3f_copy(pos, part_pos);
         pos[1] -= 100.0f;
         func_80801A74_chboilerboss(actor, part_pos, pos, 1);
     }
 
     if (func_80101E14(actor, 0.85f)) {
-        func_800EE7F8(part_pos, boss + 0x30);
+        ml_vec3f_copy(part_pos, boss + 0x30);
         part_pos[1] = actor->position[1] + 25.0f;
         func_80801B44_chboilerboss(actor, part_pos);
     }
@@ -981,7 +981,7 @@ s32 src;
     func_800EC398(src, start);
     func_800F18FC(start, actor + 4, dir);
     func_800EEBF0(end, dir, 0x42200000);
-    func_800EF04C(end, start);
+    ml_vec3f_add(end, start);
     func_800BBCB8(start, end, 0.7f, 6, &D_80802E44_chboilerboss);
     func_800BBCB8(start, end, 1.0f, 3, &D_80802E6C_chboilerboss);
 }
@@ -990,7 +990,7 @@ void func_80801C24_chboilerboss(Actor *actor)
 {
     BoilerBossQuickSounds *boss;
 
-    boss = func_80100094(actor, 0);
+    boss = actor_getAdditionalMem(actor, 0);
 
     if (!_subaddieaudioquick_entrypoint_3(actor, boss->local_2, D_80802EA4_chboilerboss,
                                           0.1f)) {
@@ -1007,7 +1007,7 @@ void func_80801C24_chboilerboss(Actor *actor)
 void func_80801CE8_chboilerboss(s32 actor)
 {
     s32 boss;
-    boss = func_80100094(actor, 0);
+    boss = actor_getAdditionalMem(actor, 0);
 
     if (_subaddieaudioquick_entrypoint_3(actor, boss + 0x24, (u32 *) D_80802B20_chboilerboss,
                                          0) != 0 ||
@@ -1066,8 +1066,8 @@ void func_80801EB4_chboilerboss(BoilerS *actor)
 
 s32 func_80801F10_chboilerboss(s32 actor)
 {
-    if (func_800DA298(0x86) != 0) {
-        func_800FFAB0(actor);
+    if (flag_getValue(0x86) != 0) {
+        actor_mark_delete(actor);
     }
 }
 
@@ -1119,13 +1119,13 @@ void func_80802114_chboilerboss(Actor *actor)
 {
     u8 *boss;
 
-    boss = func_80100094(actor, 0);
+    boss = actor_getAdditionalMem(actor, 0);
 
-    if (func_800D9078(boss + 0x5C)) {
+    if (timer_reachedZero(boss + 0x5C)) {
         func_80109EF4(actor, 0x40);
     }
 
-    func_800D9078(boss + 0x48);
+    timer_reachedZero(boss + 0x48);
 
     switch (boss[0x55]) {
         case 0:
@@ -1171,7 +1171,7 @@ void func_8080221C_chboilerboss(Actor *actor, s32 stoke, volatile s32 arg)
     else {
         _chboilerid_entrypoint_5(furnace);
     }
-    func_800EE7F8((f32 *) furnace->actorData, pos);
+    ml_vec3f_copy((f32 *) furnace->actorData, pos);
 }
 
 void func_808022BC_chboilerboss(u8 *actor)
@@ -1187,11 +1187,11 @@ void func_808022BC_chboilerboss(u8 *actor)
     func_800BABB8(0, pos, pos, *(f32 *) (actor + 0x38), &D_80802EF8_chboilerboss);
 
     if (func_800D395C() == 0) {
-        func_800D1000(0xB, 1, pos, 1, 0);
+        collectable_spawnItem(0xB, 1, pos, 1, 0);
     }
 
-    func_800DA544(0x86);
-    func_800DA524(0x670);
+    flag_setValueTrue(0x86);
+    flag_setValueFalse(0x670);
 }
 
 void func_8080238C_chboilerboss(actor, text_id, flags) Actor *actor;
@@ -1206,7 +1206,7 @@ s32 func_808023C8_chboilerboss(s32 actor)
 {
     s32 *boss;
 
-    boss = func_80100094(actor, 0);
+    boss = actor_getAdditionalMem(actor, 0);
 
     if ((boss[0x18] == 0) && (((s16 *) boss)[0x32] != 0)) {
         func_80800F34_chboilerboss(actor, 2);
@@ -1218,7 +1218,7 @@ s32 func_808023C8_chboilerboss(s32 actor)
 void func_80802414_chboilerboss(Actor *actor)
 {
     BoilerBossState *boss;
-    boss = (BoilerBossState *) func_80100094(actor, 0);
+    boss = (BoilerBossState *) actor_getAdditionalMem(actor, 0);
     func_808026F0_chboilerboss(actor);
     func_800A51C0();
     func_80800F34_chboilerboss(actor, 5);
@@ -1226,9 +1226,9 @@ void func_80802414_chboilerboss(Actor *actor)
     boss->active = 1;
     boss->time = (*((f32 *) D_80802B5C_chboilerboss)) * 0.5f;
     boss->state = 2;
-    func_800DA544(0x179);
+    flag_setValueTrue(0x179);
     _gcfrontend_entrypoint_9(0x24);
-    func_8010A590(actor);
+    actor_enableCollision(actor);
     func_800FDC28(3);
 }
 
@@ -1240,7 +1240,7 @@ void func_808024B8_chboilerboss(s32 actor)
 void func_808024DC_chboilerboss(Actor *actor)
 {
     u8 *boss;
-    boss = func_80100094(actor, 0);
+    boss = actor_getAdditionalMem(actor, 0);
 
     if (boss[0x57] == 0 && boss[0x58] != 0 && boss[0x59] == 0) {
         func_80802538_chboilerboss(actor);
@@ -1252,10 +1252,10 @@ int func_80802538_chboilerboss(actor)
 Actor *actor;
 {
     Actor *boss;
-    boss = func_80100094(actor, 0);
+    boss = actor_getAdditionalMem(actor, 0);
 
     if (*(u8 *) ((char *) boss + 0x57) == 0) {
-        func_800F4AF4(func_800F54E4(), 0x14);
+        func_800F4AF4(character_getActiveIndex(), 0x14);
         *(u8 *) ((char *) boss + 0x57) = 1;
     }
 
@@ -1267,11 +1267,11 @@ void func_80802594_chboilerboss(s32 actor)
     u8 *state_copy;
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     state_copy = state;  // Matching: redundant copy needed for the match.
 
     if (*(u8 *) ((s8 *) state + 0x57) != 0) {
-        func_800F4B20(func_800F54E4());
+        func_800F4B20(character_getActiveIndex());
         *(s8 *) ((s8 *) state_copy + 0x57) = 0;
     }
 }
@@ -1281,24 +1281,24 @@ void func_808025DC_chboilerboss(actor) Actor *actor;
     u8 *state;
     f32 cam_pos[3];
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
 
     if (*(u8 *) (state + 0x57)) {
-        if (_plcamera_entrypoint_10(func_800F54E4()) != 20) {
+        if (_plcamera_entrypoint_10(character_getActiveIndex()) != 20) {
             *(u8 *) (state + 0x57) = 0;
             return;
         }
-        func_800EE7F8(cam_pos, actor->position);
+        ml_vec3f_copy(cam_pos, actor->position);
         cam_pos[1] += 400.0f;
-        _plcamera_entrypoint_9(func_800F54E4(), cam_pos, 0.0f);
-        func_80116088(func_80110014(func_800F5EF8(func_800F54E4())), cam_pos);
+        _plcamera_entrypoint_9(character_getActiveIndex(), cam_pos, 0.0f);
+        func_80116088(func_80110014(func_800F5EF8(character_getActiveIndex())), cam_pos);
     }
 }
 
 int func_80802690_chboilerboss(s32 actor, s32 dialog_id, s32 dialog_arg)
 {
     if (_gcdialogcamera_entrypoint_0(dialog_id, dialog_arg) != 0) {
-        if (*(u8 *) ((s8 *) func_80100094(actor, 0) + 0x59) != 2) {
+        if (*(u8 *) ((s8 *) actor_getAdditionalMem(actor, 0) + 0x59) != 2) {
             func_80802730_chboilerboss(actor, 2, 1);
         }
         return 2;
@@ -1311,7 +1311,7 @@ void func_808026F0_chboilerboss(actor) s32 actor;
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
 
     if (*(u8 *) (state + 0x59) != 0) {
         _capod_entrypoint_3(0);
@@ -1325,7 +1325,7 @@ s32 arg_b;
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
 
     switch (*(u8 *) (state + 0x59)) {
         case 0:
@@ -1348,7 +1348,7 @@ s32 arg_b;
 Unk80132ED0 *target;
 {
     BoilerCameraState *state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (target == NULL)
         target = actor->unk0;
 

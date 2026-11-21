@@ -4,7 +4,7 @@
 
 extern int D_80800B58_chphlegm[];
 extern int D_80800BA0_chphlegm[];
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 typedef struct {
     u8 pad0[0x24];
     u32 unk24_22 : 10;
@@ -17,8 +17,8 @@ typedef struct {
     u32 unk64_0 : 20;
 } PhlegmBits;
 extern s32 func_801084B0(s32, Actor **);
-extern void func_8010A570(Actor *);
-extern void func_800FFAB0(Actor *);
+extern void actor_disableCollision(Actor *);
+extern void actor_mark_delete(Actor *);
 extern void func_80103140(Actor *, u16, s32);
 typedef struct {
     u8 local_0[0x64];
@@ -31,11 +31,11 @@ extern f32 D_80800C30_chphlegm[];
 extern f32 _subaddiejoy_entrypoint_9(Actor *, f32 *, s32);
 extern f32 func_8010CD28(Actor *);
 extern void func_80102BF8(Actor *, f32, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_80101F24(Actor *);
 extern f32 func_800F3780(f32, f32 *, s32);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 typedef union {
     s32 word;
     Actor **actors;
@@ -51,19 +51,19 @@ extern s32 D_80800C5C_chphlegm[];
 extern u8 D_80800C88_chphlegm[];
 extern u8 D_80800C98_chphlegm[];
 extern void func_8010D254();
-extern f32 func_800DC178(f32, f32);
-extern s32 func_800EFFB4(f32 *, f32, f32 *);
+extern f32 rand_fBounded(f32, f32);
+extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
 typedef union {
     s32 local_0;
     void *local_1;
 } PhlegmEvent9DC;
-extern f32 func_800136E4(f32);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_normalizeAngle_f(f32);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern u8 D_80800CD8_chphlegm[];
 extern u8 D_80800CC4_chphlegm[];
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 extern void func_80102FDC(Actor *, f32);
-extern void func_800EF368(f32 *, f32);
+extern void ml_vec3f_set_length(f32 *, f32);
 void func_80800748_chphlegm(Actor *actor, f32 y_offset, s32 particle_id);
 void func_80800A58_chphlegm();
 
@@ -87,16 +87,16 @@ void *chphlegm_entrypoint_2(void)
 
 void func_80800024_chphlegm(Actor *actor)
 {
-    if (func_800DC298(0.5f))
+    if (rand_percentChance(0.5f))
         actor->unk50 = 600.0f;
     else
         actor->unk50 = -600.0f;
-    if (func_800DC298(0.5f))
+    if (rand_percentChance(0.5f))
         actor->unk54 = 50.0f;
     else
         actor->unk54 = -50.0f;
     if (actor->unk64_20)
-        func_8010A570(actor);
+        actor_disableCollision(actor);
 }
 
 void func_808000C4_chphlegm(Actor *actor)
@@ -107,14 +107,14 @@ void func_808000C4_chphlegm(Actor *actor)
     switch (actor->unk70_10) {
         case 1:
             hit_flags = func_8010B990(actor, 0x404007);
-            frame_time = func_800D8FF8();
+            frame_time = time_getDelta();
             particle_id = actor->unk64_20 ? 0x95C : 0x95D;
             func_808007EC_chphlegm(actor, particle_id);
-            actor->rotation[0] = func_800136E4(actor->rotation[0] + frame_time * actor->unk50);
-            actor->rotation[1] = func_800136E4(actor->rotation[1] + frame_time * actor->unk54);
+            actor->rotation[0] = ml_normalizeAngle_f(actor->rotation[0] + frame_time * actor->unk50);
+            actor->rotation[1] = ml_normalizeAngle_f(actor->rotation[1] + frame_time * actor->unk54);
             if (hit_flags & 0x28) {
                 func_80800748_chphlegm(actor, -20.0f, particle_id);
-                func_8010A570(actor);
+                actor_disableCollision(actor);
                 func_80101FDC(actor, 2);
                 _subaddiefade_entrypoint_3(actor);
                 if (actor->unk64_20) {
@@ -122,12 +122,12 @@ void func_808000C4_chphlegm(Actor *actor)
                 }
             }
             if (!actor->unk64_19 &&
-                (actor->position[1] < -2000.0f || func_800EEF94(actor->position) > 20000.0f)) {
-                func_800FFAB0(actor);
+                (actor->position[1] < -2000.0f || ml_vec3f_magnitude(actor->position) > 20000.0f)) {
+                actor_mark_delete(actor);
             }
             break;
         case 2:
-            actor->position[1] -= (actor->scale * func_800D8FF8()) * 25.0f;
+            actor->position[1] -= (actor->scale * time_getDelta()) * 25.0f;
     }
 }
 
@@ -142,10 +142,10 @@ s32 func_8080026C_chphlegm(Actor *actor, s32 msg, s32 msg_data)
             return 1;
         case 0x40:
             hit_info = *(PhlegmData **) &msg_data;
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             func_80800748_chphlegm(actor, 0.0f, 0x95D);
             if (hit_info->unk24_22 != 0) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
             break;
         case 0x95:
@@ -161,7 +161,7 @@ void func_80800354_chphlegm(u8 *actor)
 {
     *(f32 *) (actor + 0x48) = *(f32 *) (actor + 0x54) = func_8010CD28(actor);
     *(f32 *) (actor + 0x24) = *(f32 *) (actor + 0x38) * 150.0f;
-    *(f32 *) (actor + 0x58) = func_800DC178(0.8f, 1.0f);
+    *(f32 *) (actor + 0x58) = rand_fBounded(0.8f, 1.0f);
 }
 
 void func_808003B4_chphlegm(Actor *actor)
@@ -178,7 +178,7 @@ void func_808003B4_chphlegm(Actor *actor)
     switch (actor->unk70_10) {
         case 1:
             if (func_80101DDC(actor)) {
-                func_8010A590(actor);
+                actor_enableCollision(actor);
                 func_80102424(actor, 2);
             }
             break;
@@ -191,7 +191,7 @@ void func_808003B4_chphlegm(Actor *actor)
                     actor->unk54 = func_8010CD28(actor);
                 }
                 func_80102BF8(actor, 0.15f, 120.0f, 360.0f);
-                if (func_800DA298(0) && func_800D90A4(&actor->unk58)) {
+                if (flag_getValue(0) && timer_reachedZero_dupe(&actor->unk58)) {
                     blob_count = _subaddiefind_entrypoint_4(0x399, blobs, 10);
                     active_count = blob_count;
                     for (i = 0; i < blob_count; i++) {
@@ -201,15 +201,15 @@ void func_808003B4_chphlegm(Actor *actor)
                     if (!((PhlegmFlags49 *) actor)->local_3 && active_count >= 4 &&
                         !_suchase_entrypoint_1(actor))
                         return;
-                    distance = (func_800D8FF8() * (*(f32 *) &actor->actorData[3] * speed_scale)) *
+                    distance = (time_getDelta() * (*(f32 *) &actor->actorData[3] * speed_scale)) *
                               func_800F3780(func_80101F24(actor), D_80800C30_chphlegm, 4);
-                    func_800EE7F8(target_pos, actor->position);
-                    func_800EF1B8(target_pos, actor->rotation[1], distance);
+                    ml_vec3f_copy(target_pos, actor->position);
+                    ml_translateAngleDist(target_pos, actor->rotation[1], distance);
                     target_pos[1] -= 80.0f;
-                    func_800EE7F8(probe_pos, target_pos);
+                    ml_vec3f_copy(probe_pos, target_pos);
                     probe_pos[1] = actor->position[1] + 100.0f;
                     if (func_800C6A7C(probe_pos, target_pos, unk_0, actor->unk14))
-                        func_800EE7F8(actor->position, target_pos);
+                        ml_vec3f_copy(actor->position, target_pos);
                 }
             }
     }
@@ -254,7 +254,7 @@ void func_80800748_chphlegm(Actor *actor, f32 y_offset, s32 particle_id)
 {
     f32 end_pos[3];
     s32 emitter;
-    func_800EE7F8(end_pos, actor->position);
+    ml_vec3f_copy(end_pos, actor->position);
     end_pos[1] += actor->scale * y_offset;
     emitter = func_800B53A4(10);
     func_800BA3FC(emitter, particle_id);
@@ -289,26 +289,26 @@ void func_80800850_chphlegm(Actor *actor)
             }
             return;
         case 2:
-            player_state = func_800F55FC(func_800F54E4());
-            if (!func_800DA298(0x1A6) &&
-                func_800EFFB4(actor->position, 1000.0f, (f32 *) actor->actorData)) {
-                func_800DA544(0x1A6);
+            player_state = func_800F55FC(character_getActiveIndex());
+            if (!flag_getValue(0x1A6) &&
+                position_isWithinRangeOf(actor->position, 1000.0f, (f32 *) actor->actorData)) {
+                flag_setValueTrue(0x1A6);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1800, 4, 0, 0x57);
             }
             if ((s32) ((u32) player_state << 4) < 0 && func_80090150()) {
-                if (!func_800DA298(0x170)) {
-                    func_800DA544(0x170);
+                if (!flag_getValue(0x170)) {
+                    flag_setValueTrue(0x170);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x17FF, 4, 0, 0x57);
                     func_80101FDC(actor, 4);
                     return;
                 }
                 func_80108B04(actor, 0);
                 func_80101FDC(actor, 3);
-                actor->unk58 = func_800DC178(3.0f, 4.0f);
+                actor->unk58 = rand_fBounded(3.0f, 4.0f);
             }
             break;
         case 3:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80101FDC(actor, 2);
             }
     }
@@ -341,14 +341,14 @@ void func_80800A58_chphlegm(actor) Actor *actor;
     Actor *ball;
 
     _subaddieaudioquick_entrypoint_2(actor, D_80800CD8_chphlegm, D_80800CC4_chphlegm);
-    func_8008FE68(player_pos);
-    func_800EE7F8(target_pos, player_pos);
-    func_800EE7F8(spawn_pos, player_pos);
+    activePlayer_getCoords(player_pos);
+    ml_vec3f_copy(target_pos, player_pos);
+    ml_vec3f_copy(spawn_pos, player_pos);
     spawn_pos[1] += 2500.0f;
     ball = func_80108528(0x398, spawn_pos, 0, &actor);
-    func_80102FDC(ball, func_800DC178(3.0f, 4.0f));
-    func_800EFB24((f32 *) &ball->actorData[4], target_pos, spawn_pos);
-    func_800EF368((f32 *) &ball->actorData[4], 3500.0f);
+    func_80102FDC(ball, rand_fBounded(3.0f, 4.0f));
+    ml_getdiff_vec3f((f32 *) &ball->actorData[4], target_pos, spawn_pos);
+    ml_vec3f_set_length((f32 *) &ball->actorData[4], 3500.0f);
     ball->unk64_19 = 1;
 }
 

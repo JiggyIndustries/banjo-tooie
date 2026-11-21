@@ -7,7 +7,7 @@ f32 func_800FF060(f32 param_0, f32 *param_1, f32 param_2, f32 param_3, f32 param
 f32 mlAbsF(f32 param_0);
 extern void func_800F2388();
 extern f32 func_800F22EC(f32 *);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 typedef struct {
     u8 pad_0[0x28];
     f32 ref_yaw;
@@ -32,8 +32,8 @@ typedef struct {
 } State116218;
 extern s32 func_80110840(State116218 *);
 extern f32 func_800F5F50(s32);
-extern f32 func_800136E4(f32);
-extern f32 func_800137AC(f32);
+extern f32 ml_normalizeAngle_f(f32);
+extern f32 ml_cosf(f32);
 extern f32 func_800137C4(void);
 void func_80116218();
 
@@ -55,7 +55,7 @@ void func_80115EA8(f32 target, f32 *value, f32 *velocity, f32 unk_3, f32 unk_4, 
     diff = target - *value;
     dist = mlAbsF(diff);
     if (0.001f < dist) {
-        step = func_800FF060(diff, velocity, unk_4, unk_5, unk_3, func_800D8FF8());
+        step = func_800FF060(diff, velocity, unk_4, unk_5, unk_3, time_getDelta());
         if (dist < mlAbsF(step)) {
             *velocity = 0.0f;
             *value = target;
@@ -153,7 +153,7 @@ void func_80116120(f32 *target, f32 *value, f32 *velocity, f32 unk_3, f32 unk_4,
     func_800F2388(delta, target, value);
     dist = func_800F22EC(delta);
     if (0.01f < dist) {
-        step = func_800FF060(dist, velocity, unk_4, unk_5, unk_3, func_800D8FF8());
+        step = func_800FF060(dist, velocity, unk_4, unk_5, unk_3, time_getDelta());
         if (dist < step) {
             ratio = 1.0f;
             *velocity = 0.0f;
@@ -176,7 +176,7 @@ void func_80116218(State116218 *camera, f32 *rot)
     f32 dir[3];
     yaw = camera->sway->has_ref_yaw ? camera->sway->ref_yaw
                                         : func_800F5F50(func_80110840(camera));
-    yaw = func_800136E4(rot[1] - yaw + 180.0f);
+    yaw = ml_normalizeAngle_f(rot[1] - yaw + 180.0f);
     if (camera->sway->enabled) {
         if (camera->sway->override_set)
             value = camera->sway->override_target;
@@ -186,7 +186,7 @@ void func_80116218(State116218 *camera, f32 *rot)
         value = 0.0f;
     func_80115EA8(value, &camera->sway->offset, &camera->sway->offset_vel, 20.0f, 40.0f,
                   -10.0f);
-    sin_yaw = func_800137AC(yaw);
+    sin_yaw = ml_cosf(yaw);
     value = func_800137C4();
     dir[0] = -value * camera->sway->offset;
     dir[1] = sin_yaw * camera->sway->offset;

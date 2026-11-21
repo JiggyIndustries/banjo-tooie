@@ -12,10 +12,10 @@ extern int D_80800228_chmumboskullfakearchpanellava[];
 // Returns the "Mumbo's skull wall smashed" flag of the current map (HFP 0x39C, JRL 0x39D).
 int func_80800000_chmumboskullfakearchpanellava()
 {
-    if (func_800EA05C() == 0x134) {
+    if (map_getCurrent() == 0x134) {
         return 0x39C;
     }
-    if (func_800EA05C() == 0xEF) {
+    if (map_getCurrent() == 0xEF) {
         return 0x39D;
     }
     return 0;
@@ -24,8 +24,8 @@ int func_80800000_chmumboskullfakearchpanellava()
 // Despawns the panel if the wall is already smashed.
 int func_80800054_chmumboskullfakearchpanellava(s32 actor)
 {
-    if (func_800DA298(func_80800000_chmumboskullfakearchpanellava(actor))) {
-        func_800FFAB0(actor);
+    if (flag_getValue(func_80800000_chmumboskullfakearchpanellava(actor))) {
+        actor_mark_delete(actor);
     }
 }
 
@@ -41,7 +41,7 @@ s32 func_8080008C_chmumboskullfakearchpanellava(Actor *actor, s32 msg, s32 paylo
             func_800BABB8(0, pos, pos, actor->scale,
                           D_80800160_chmumboskullfakearchpanellava);
             func_800C4AF0(pos, D_808001CC_chmumboskullfakearchpanellava);
-            func_800DA544(func_80800000_chmumboskullfakearchpanellava());
+            flag_setValueTrue(func_80800000_chmumboskullfakearchpanellava());
             break;
         default:
             return 0;
@@ -56,7 +56,7 @@ void *chmumboskullfakearchpanellava_entrypoint_0(void)
 
 s32 func_8080012C_chmumboskullfakearchpanellava(s32 actor)
 {
-    func_800EFD24(actor + 4);
+    ml_vec3f_clear(actor + 4);
 }
 
 int chmumboskullfakearchpanellava_entrypoint_1()

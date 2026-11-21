@@ -24,7 +24,7 @@ s32 func_80800000_chlavaentrydoor(Actor *actor, s32 msg, s32 unk_2)
             func_800BABB8(0, actor->position, actor->position, actor->scale,
                           &D_80800150_chlavaentrydoor);
             func_800C4AF0(actor->position, &D_80800190_chlavaentrydoor);
-            func_800DA544(FLAG_398_PROGRESS_OPENED_WORLD_HFP);
+            flag_setValueTrue(FLAG_398_PROGRESS_OPENED_WORLD_HFP);
             return 1;
         default:
             return 0;
@@ -36,12 +36,12 @@ s32 func_80800000_chlavaentrydoor(Actor *actor, s32 msg, s32 unk_2)
 void func_808000CC_chlavaentrydoor(Actor *actor)
 {
     if (_sujiggy_entrypoint_20(6U) != 0) {
-        func_800DA544(FLAG_398_PROGRESS_OPENED_WORLD_HFP);
-        func_800FFAB0(actor);
+        flag_setValueTrue(FLAG_398_PROGRESS_OPENED_WORLD_HFP);
+        actor_mark_delete(actor);
         return;
     }
-    if ((func_800D3E40(0xBU) != 0) && (_glcutDll_entrypoint_19(0x80U) == 0)) {
-        func_800FFAB0(actor);
+    if ((cheat_isActive(0xBU) != 0) && (_glcutDll_entrypoint_19(0x80U) == 0)) {
+        actor_mark_delete(actor);
     }
 }
 

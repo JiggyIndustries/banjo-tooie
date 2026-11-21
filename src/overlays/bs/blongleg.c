@@ -6,7 +6,7 @@
 
 extern f32 bastick_getZonePosition(PlayerState *);
 extern s32 bastick_getZone(PlayerState *);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern f32 bastatetimer_getPrevious(PlayerState *, s32);
 extern f32 bastatetimer_get(PlayerState *, s32);
 extern void _baalarm_entrypoint_3(PlayerState *, f32, f32);
@@ -38,7 +38,7 @@ extern void func_8009BFE4(PlayerState *, f32, f32);
 extern void baroll_setAngularVelocity(PlayerState *, f32, f32);
 extern void _batimer_set(PlayerState *, s32, f32);
 extern f32 func_8009BFD8(PlayerState *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800F1EA4(f32 *, f32 *);
 extern s32 D_808014C0_bsblongleg[];
 extern s32 _bsrest_entrypoint_20(s32);
@@ -51,8 +51,8 @@ extern f32 bastick_getAngleRelativeToBanjo(PlayerState *);
 extern void yaw_setIdeal(PlayerState *, f32);
 extern void baphysics_set_vertical_velocity(PlayerState *, f32);
 extern void baphysics_set_gravity(PlayerState *, f32);
-extern f32 func_8009C150(PlayerState *);
-extern f32 func_80096364(PlayerState *);
+extern f32 player_getCoordVertical(PlayerState *);
+extern f32 player_getGroundHeight(PlayerState *);
 
 // Wading boots (BK "long leg" shoes). State timer 2 runs the shoes out; step sound 0x41D loops.
 
@@ -81,7 +81,7 @@ void func_80800064_bsblongleg(PlayerState *player)
     if (bastick_getZone(player) == 0) {
         baphysics_set_target_horizontal_velocity(player, 0.0f);
     } else {
-        baphysics_set_target_horizontal_velocity(player, func_800F1214(zone_pos, 80.0f, 500.0f));
+        baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(zone_pos, 80.0f, 500.0f));
     }
 }
 
@@ -469,8 +469,8 @@ void bsblongleg_entrypoint_17(PlayerState *player)
         baphysics_reset_gravity(player);
     }
 
-    unk_1 = func_8009C150(player);
-    unk_0 = unk_1 - func_80096364(player);
+    unk_1 = player_getCoordVertical(player);
+    unk_0 = unk_1 - player_getGroundHeight(player);
 
     switch (player->unk15C.word) {
         case 0:
@@ -494,7 +494,7 @@ void bsblongleg_entrypoint_17(PlayerState *player)
             break;
         case 2:
             func_8008B10C(anim_ctrl,
-                          func_800F10B4(unk_0, player->unk170, 1.0f, player->unk16C, 0.6703f));
+                          ml_map_f(unk_0, player->unk170, 1.0f, player->unk16C, 0.6703f));
             func_8009D2F0(player, 1, 0.5f);
             if (player_isStable(player)) {
                 func_8009FE58(player);
@@ -572,7 +572,7 @@ void bsblongleg_entrypoint_21(PlayerState *player)
         func_800F1EA4(vec, &yaw);
         func_8009D2F0(player, 1, 0.5f);
         baphysics_set_target_horizontal_velocity(
-            player, func_800F10B4(func_8009BFD8(player), 20.0f, 60.0f, 550.0f, 700.0f));
+            player, ml_map_f(func_8009BFD8(player), 20.0f, 60.0f, 550.0f, 700.0f));
         baphysics_set_target_yaw(player, yaw);
         _badust_entrypoint_1(player);
     } else

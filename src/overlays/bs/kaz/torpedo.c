@@ -23,7 +23,7 @@ extern s32 D_808018A4_bskaztorpedo[];
 // Current speed as a percentage of the 1500 maximum.
 f32 func_80800000_bskaztorpedo(PlayerState *self)
 {
-    return (func_8009BB94(self) * 100.0f) / 1500.0f;
+    return (baphysics_get_velocity(self) * 100.0f) / 1500.0f;
 }
 
 // Ends the torpedo on request, B press or expiry.
@@ -66,15 +66,15 @@ void func_8080016C_bskaztorpedo(PlayerState *self) {
     f32 yaw;
 
     stick_x = bastick_getX(self);
-    delta_time = func_800D8FF8();
-    baroll_setIdeal(self, func_800F10B4(stick_x, -1.0f, 1.0f, -45.0f, 45.0f));
+    delta_time = time_getDelta();
+    baroll_setIdeal(self, ml_map_f(stick_x, -1.0f, 1.0f, -45.0f, 45.0f));
     if (player_inWater(self) != 0) {
         turn_speed = 260.0f;
     } else {
         turn_speed = 350.0f;
     }
     yaw = yaw_getIdeal(self); \
-        yaw_setIdeal(self, (func_800F10B4(stick_x, -1.0f, 1.0f, turn_speed, -turn_speed) * delta_time) + yaw);
+        yaw_setIdeal(self, (ml_map_f(stick_x, -1.0f, 1.0f, turn_speed, -turn_speed) * delta_time) + yaw);
 }
 
 void func_8080024C_bskaztorpedo(PlayerState *self)
@@ -83,10 +83,10 @@ void func_8080024C_bskaztorpedo(PlayerState *self)
 
     stick_y = bastick_getY(self);
     if (stick_y < 0.0f) {
-        func_8009BF5C(self, func_800F10B4(stick_y, -1.0f, 0.0f, 275.0f, 360.0f));
+        func_8009BF5C(self, ml_map_f(stick_y, -1.0f, 0.0f, 275.0f, 360.0f));
         return;
     }
-    func_8009BF5C(self, func_800F10B4(stick_y, 0.0f, 1.0f, 0.0f, 85.0f));
+    func_8009BF5C(self, ml_map_f(stick_y, 0.0f, 1.0f, 0.0f, 85.0f));
 }
 
 void func_808002E0_bskaztorpedo(PlayerState *self)
@@ -122,14 +122,14 @@ void func_808002E0_bskaztorpedo(PlayerState *self)
     }
     func_808000CC_bskaztorpedo(self);
     _bakaztorpedo_entrypoint_7(self,
-                               func_800F10B4(func_8009BB94(self), 0.0f, 1500.0f, 300.0f, 1200.0f));
+                               ml_map_f(baphysics_get_velocity(self), 0.0f, 1500.0f, 300.0f, 1200.0f));
     ideal_pitch[2] = func_8009BFD8(self);
-    pitch_delta = func_80013728(ideal_pitch[2] - func_8009BFCC(self));
+    pitch_delta = ml_absNormalizeAngle_f(ideal_pitch[2] - func_8009BFCC(self));
     ideal_yaw[0] = yaw_getIdeal(self);
-    _bakaztorpedo_entrypoint_5(self, pitch_delta * 0.75f, func_80013728(ideal_yaw[0] - yaw_get(self)) * 0.75f);
+    _bakaztorpedo_entrypoint_5(self, pitch_delta * 0.75f, ml_absNormalizeAngle_f(ideal_yaw[0] - yaw_get(self)) * 0.75f);
     if (in_water != 0) {
         func_80091290(self,
-                      func_800F10B4(self->unk16C, 0.0f, 225.0f, func_800DC178(5.0f, 10.0f), 60.0f),
+                      ml_map_f(self->unk16C, 0.0f, 225.0f, rand_fBounded(5.0f, 10.0f), 60.0f),
                       0, 0xD);
     }
 }
@@ -203,16 +203,16 @@ void func_8080078C_bskaztorpedo(PlayerState *self)
     f32 dist_sq;
     s32 was_far;
 
-    banjo = _plsu_entrypoint_1(0xA);
+    banjo = _character_findCharOfTransform(0xA);
     if ((player_isStable(self) != 0) && (player_inWater(self) == 0)) {
         self->unk15C.word = 1;
     }
     if (banjo != -1) {
-        func_800F5A00(banjo, banjo_pos);
-        func_8009C128(self, kazooie_pos);
+        character_getCoords(banjo, banjo_pos);
+        player_getCoords(self, kazooie_pos);
         banjo_pos[1] += 50.0f;
         kazooie_pos[1] += 50.0f;
-        dist_sq = func_800EEB40(banjo_pos, kazooie_pos);
+        dist_sq = ml_vec3f_distance_sq(banjo_pos, kazooie_pos);
         was_far = self->unk160.word;
         // Distance hysteresis: flag set beyond 150 units, cleared within 120.
         if (was_far != 0) {
@@ -245,7 +245,7 @@ void func_808008D4_bskaztorpedo(PlayerState *self)
 
     switch (interrupt_id) {
         case 0x50:
-            func_800F7B9C(_plsu_entrypoint_1(0xA), 0x71);
+            func_800F7B9C(_character_findCharOfTransform(0xA), 0x71);
             func_80099A7C(self, pos);
             func_800F452C(self, pos);
             bs_setState(self, 0x158);
@@ -431,7 +431,7 @@ void func_80800E98_bskaztorpedo(PlayerState *self)
 {
     f32 banjo_pos[3];
 
-    func_800F5A00(_plsu_entrypoint_1(0xA), banjo_pos);
+    character_getCoords(_character_findCharOfTransform(0xA), banjo_pos);
     banjo_pos[1] += 50.0f;
     _bamovegoto_entrypoint_12(self, banjo_pos);
 }
@@ -471,18 +471,18 @@ void func_80800FB4_bskaztorpedo(PlayerState *self)
     if ((baanim_isAt(self, 0.0001f) != 0) || (baanim_isAt(self, 0.5f) != 0)) {
         func_8009DF18(self, 0x3FF, 1.0f, 0x3E80);
     }
-    self->unk174 += 1200.0f * func_800D8FF8();
+    self->unk174 += 1200.0f * time_getDelta();
     func_80091290(self, 40.0f, 0, 0xD);
     if (_bamovegoto_entrypoint_4(self) != 0) {
         // Reached Banjo: re-attach Kazooie and restore party mode.
-        func_8009C128(self, pos);
-        func_800EFA4C(below_pos, pos[0], pos[1] - 50.0f, pos[2]);
+        player_getCoords(self, pos);
+        ml_vec3f_assign_value(below_pos, pos[0], pos[1] - 50.0f, pos[2]);
         func_800BABB8(func_8009FBB0(self, pos, 80.0f), pos, below_pos, 1.0f, D_80801770_bskaztorpedo);
         func_800F82C0(self->unk184);
         func_800F911C(1);
-        banjo = func_800F53D0(_plsu_entrypoint_1(0xA));
+        banjo = character_getPlayerState(_character_findCharOfTransform(0xA));
         _baduo_entrypoint_7(banjo, 1);
-        func_800A3410(banjo, 1);
+        player_setTransformation(banjo, 1);
         func_800A3904(banjo, 1);
         func_800D5234(0);
         func_800A16BC(0);
@@ -613,7 +613,7 @@ void func_808014F8_bskaztorpedo(PlayerState *self)
     _bareact_entrypoint_1(self, func_80099A58(self));
     baanim_playForDuration_once(self, 0x134, 1.1f);
     func_8009DA40(self);
-    func_8009C128(self, &self_pos);
+    player_getCoords(self, &self_pos);
     func_800A32C4(self, &target_pos);
     func_800F1E6C(&target_pos, &self_pos, &yaw);
     yaw_setIdeal(self, yaw);

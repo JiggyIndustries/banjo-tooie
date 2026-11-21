@@ -14,7 +14,7 @@ typedef union {
     s32 value;
     s16 halves[2];
 } ExploderMessage1483;
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern Unk80132ED0 *func_80101080(void);
 extern void func_801018A4(Actor *, Unk80132ED0 *);
 extern void func_80103140();
@@ -28,8 +28,8 @@ typedef struct {
     u8 pad_1[0x3F];
     f32 dust_scale;
 } ExploderInit;
-extern f32 func_800DC178(f32, f32);
-extern void func_800EF368(f32 *, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_vec3f_set_length(f32 *, f32);
 typedef struct {
     s16 a, b;
 } S16Pair;
@@ -65,17 +65,17 @@ typedef struct {
 } ActorFlags74b;
 extern Actor *func_80108474(s32, f32 *, s32);
 extern Actor *func_80106790();
-extern void func_800EE7F8();
+extern void ml_vec3f_copy();
 extern void func_80101074();
-extern s32 func_8010108C(Actor *, s32, s32);
+extern s32 event_sendToActor(Actor *, s32, s32);
 extern void func_80101038(f32 *);
 extern void func_80108944(Actor *, Actor *);
 extern s32 func_801039E4(Unk80132ED0 *);
 extern s32 func_80104248(Actor *);
 extern s32 _chexploder_entrypoint_1[];
-extern void func_800EE88C(f32 *, s32);
+extern void ml_vec3s_to_vec3f(f32 *, s32);
 extern s32 _chexploder_entrypoint_2;
-extern void func_8010A570();
+extern void actor_disableCollision();
 extern void _chbaddiesetup_entrypoint_6(void *, s32, s32, s32, s32, s32, s32);
 typedef struct {
     u8 pad_0[0xE];
@@ -128,13 +128,13 @@ typedef struct {
     u8 pad12[0x5C - 0x12];
     f32 sound_timer;
 } ExplHead;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 func_8001210C(s32);
-extern void func_800EFA20(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern s32 func_800BF340(f32 *, f32 *, f32 *, u32, f32);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern void func_800EFDE8(f32 *, f32 *, f32 *);
 typedef struct {
     s16 sound_id;
@@ -148,7 +148,7 @@ extern s32 D_80801BA0_chexploder[];
 extern void func_800C4B7C(s32);
 extern void func_800C4B64(f32);
 extern void func_800C4B70(s32);
-extern f32 func_800EEFD4();
+extern f32 ml_vec3f_magnitude_sq();
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern u8 D_80801BB0_chexploder[];
 extern u8 D_80801BD8_chexploder[];
@@ -169,7 +169,7 @@ typedef struct {
     u8 pad_2[2];
 } CodexExploderPiece65;
 extern int func_800EF5A0(f32[3], f32[3], f32, f32, f32);
-extern int func_800EF334(f32[3], f32);
+extern int ml_vec3f_apply_scale(f32[3], f32);
 extern int func_800EEBF0(f32[3], f32[2], f32);
 typedef struct {
     u8 pad_0[0x36];
@@ -224,7 +224,7 @@ s32 func_808000C0_chexploder(Actor *actor, s32 msg, ExploderMessage1483 data)
             func_80800154_chexploder(actor, data.value);
             break;
         case 0x95:
-            anim = func_80100094(actor, 0);
+            anim = actor_getAdditionalMem(actor, 0);
             func_80103140(actor, anim->unk_14, anim->unk_16);
             break;
         default:
@@ -246,8 +246,8 @@ s32 model_id;
     u8 *cursor;
     u8 *head;
     skeleton = func_800B27E0(model_id);
-    cursor = func_80100094(actor, 1);
-    head = func_80100094(actor, 0);
+    cursor = actor_getAdditionalMem(actor, 1);
+    head = actor_getAdditionalMem(actor, 0);
     func_801015D0(actor);
     func_800ADD80(*(s16 *) ((u8 *) actor->unk0 + 0x10), skeleton);
     model = func_800AE080(*(s16 *) ((u8 *) actor->unk0 + 0x10));
@@ -292,10 +292,10 @@ Actor *actor;
     f32 ray_to[3];
     s32 i;
 
-    head = func_80100094(actor, 0);
-    piece = func_80100094(actor, 1);
+    head = actor_getAdditionalMem(actor, 0);
+    piece = actor_getAdditionalMem(actor, 1);
     alive = 0;
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     frame_parity = func_8001210C(1);
     head->sound_timer += dt;
     for (i = 0; i < head->piece_count; i++, piece++) {
@@ -305,15 +305,15 @@ Actor *actor;
         piece->rot_x += piece->spin_x * dt;
         piece->rot_z += piece->spin_z * dt;
         piece->vel[1] += dt * piece->gravity;
-        func_800EFA20(lookahead, piece->vel, 2.0f * dt);
-        func_800EFA20(step, piece->vel, dt);
-        func_800EFA20(world, piece->rest, actor->scale);
-        func_800EF04C(world, piece->pos);
-        func_800EF04C(world, actor->position);
-        func_800EE7F8(ray_from, world);
-        func_800EE7F8(ray_to, world);
-        func_800EF04C(ray_to, lookahead);
-        if (func_800EEB40(ray_to, actor->position) > 12250000.0f) {
+        ml_getScaledVec3f(lookahead, piece->vel, 2.0f * dt);
+        ml_getScaledVec3f(step, piece->vel, dt);
+        ml_getScaledVec3f(world, piece->rest, actor->scale);
+        ml_vec3f_add(world, piece->pos);
+        ml_vec3f_add(world, actor->position);
+        ml_vec3f_copy(ray_from, world);
+        ml_vec3f_copy(ray_to, world);
+        ml_vec3f_add(ray_to, lookahead);
+        if (ml_vec3f_distance_sq(ray_to, actor->position) > 12250000.0f) {
             piece->active = 0;
             continue;
         }
@@ -325,9 +325,9 @@ Actor *actor;
             }
             if (hit) {
                 if (piece->can_bounce) {
-                    speed = func_800EEF94(piece->vel);
+                    speed = ml_vec3f_magnitude(piece->vel);
                     func_800EFDE8(piece->vel, piece->vel, normal);
-                    func_800EF368(piece->vel, speed * 0.35f);
+                    ml_vec3f_set_length(piece->vel, speed * 0.35f);
                     piece->spin_x = piece->spin_x * 0.35f;
                     piece->spin_z = piece->spin_z * 0.35f;
                     piece->bounces++;
@@ -341,7 +341,7 @@ Actor *actor;
                 piece->can_bounce = 1;
             }
         }
-        func_800EF04C(piece->pos, step);
+        ml_vec3f_add(piece->pos, step);
         func_80800834_chexploder(actor, piece, ray_to);
         alive++;
     }
@@ -360,13 +360,13 @@ s32 pos;
     f32 pitch;
     f32 pitch_step;
 
-    head = func_80100094(actor, 0);
+    head = actor_getAdditionalMem(actor, 0);
     if (!(*(f32 *) (head + 0x5C) < 0.1f)) {
         if (head[0x12] != 0 && head[0x56] == 0) {
             idx = head[0x12] - 1;
             sound_id = D_80801B28_chexploder[idx].sound_id;
             volume = D_80801B28_chexploder[idx].volume;
-            pitch = func_800DC178(D_80801B28_chexploder[idx].pitch_min * 0.00390625f,
+            pitch = rand_fBounded(D_80801B28_chexploder[idx].pitch_min * 0.00390625f,
                                     D_80801B28_chexploder[idx].pitch_max * 0.00390625f);
             pitch_step = D_80801B28_chexploder[idx].pitch_step * 0.00390625f;
             func_800C4B7C(sound_id);
@@ -392,8 +392,8 @@ f32 *pos;
     s32 emitter_3;
     s32 emitter_4;
 
-    head = func_80100094(actor, 0);
-    if (piece[0x38] < 3 && !(func_800EEFD4((f32 *) (piece + 0x18)) < 90000.0f)) {
+    head = actor_getAdditionalMem(actor, 0);
+    if (piece[0x38] < 3 && !(ml_vec3f_magnitude_sq((f32 *) (piece + 0x18)) < 90000.0f)) {
         switch (head[0x13]) {
             case 1:
                 emitter_1 = func_800B5BE4(0x18);
@@ -430,7 +430,7 @@ void func_80800A18_chexploder(Actor *actor)
 {
     ExploderInit *head;
 
-    head = func_80100094(actor, 0);
+    head = actor_getAdditionalMem(actor, 0);
     head->cfg[0] = 0x320;
     head->cfg[1] = 0x3E8;
     head->cfg[2] = 0xC8;
@@ -463,7 +463,7 @@ s32 options;
     f32 angles[2];
     f32 world_pos[3];
 
-    head = func_80100094(actor, 0);
+    head = actor_getAdditionalMem(actor, 0);
     skeleton = func_800B27E0(func_801039E4(actor->unk0));
     anim = func_80104248(source);
     func_8008C238(((s16 *) actor->unk0)[8], skeleton, func_8008AEDC(anim));
@@ -474,7 +474,7 @@ s32 options;
         piece->bone = _dbskeleton_entrypoint_4(skeleton, i);
         func_800F2C1C(func_800ADE50(model, skeleton, piece->bone), piece->rot);
     }
-    piece = func_80100094(actor, 1);
+    piece = actor_getAdditionalMem(actor, 1);
     func_8008C200(((s16 *) actor->unk0)[8], skeleton, func_8008AEDC(anim));
     model = func_800AE080(((s16 *) actor->unk0)[8]);
     rotation = actor->rotation;
@@ -482,10 +482,10 @@ s32 options;
         func_800AE630(model, skeleton, piece->bone, piece->rest);
         func_800EF5A0(world_pos, rotation, piece->rest[0], piece->rest[1],
                       piece->rest[2]);
-        func_800EF334(world_pos, actor->scale);
-        func_800EF04C(world_pos, actor->position);
+        ml_vec3f_apply_scale(world_pos, actor->scale);
+        ml_vec3f_add(world_pos, actor->position);
         func_800F18FC(center, world_pos, angles);
-        func_800EFD24(piece->pos);
+        ml_vec3f_clear(piece->pos);
         func_800EEBF0(piece->vel, angles, 1000.0f);
         if (options & 0x10) {
             piece->no_collide = 1;
@@ -503,8 +503,8 @@ s32 options;
         }
     }
     *(f32 *) (head + 0x5C) = 1e10f;
-    func_800EFD24(actor->rotation);
-    func_80100094(actor, 1);
+    ml_vec3f_clear(actor->rotation);
+    actor_getAdditionalMem(actor, 1);
 }
 
 // Creates pieces from the skeleton's rest pose, one per bone.
@@ -520,15 +520,15 @@ s32 options;
     f32 angles[3];
     f32 world_pos[3];
 
-    head = func_80100094(actor, 0);
+    head = actor_getAdditionalMem(actor, 0);
     skeleton = func_800B27E0(func_801039E4(actor->unk0));
     *(s16 *) (head + 0xE) = _dbskeleton_entrypoint_0(skeleton);
     piece = func_80100074(actor, 1, *(s16 *) (head + 0xE) * 60);
     for (i = 0; i < *(s16 *) (head + 0xE); i++, piece += 60) {
         piece[0x39] = _dbskeleton_entrypoint_4(skeleton, i);
         _dbskeleton_entrypoint_2(skeleton, piece[0x39], piece + 0xC);
-        func_800EFD24(piece);
-        func_800EE780(world_pos, piece + 0xC, actor->position);
+        ml_vec3f_clear(piece);
+        ml_vec3f_sum(world_pos, piece + 0xC, actor->position);
         func_800F18FC(center, world_pos, angles);
         func_800EEBF0((f32 *) (piece + 0x18), angles, 1000.0f);
         *(f32 *) (piece + 0x24) = 0.0f;
@@ -550,7 +550,7 @@ s32 options;
         }
     }
     *(f32 *) (head + 0x5C) = 1e10f;
-    func_800EFD24(actor->rotation);
+    ml_vec3f_clear(actor->rotation);
 }
 
 // Gives each active piece a random speed, spin and gravity.
@@ -564,16 +564,16 @@ void func_80800F74_chexploder(Actor *actor, s32 source)
     f32 spin_x;
     f32 spin_z;
 
-    cfg = func_80100094(actor, 0);
-    piece = (u8 *) func_80100094(actor, 1);
+    cfg = actor_getAdditionalMem(actor, 0);
+    piece = (u8 *) actor_getAdditionalMem(actor, 1);
     for (i = 0; i < cfg[7]; i++, piece += 0x3C) {
         if ((*(u32 *) (piece + 0x34) << 17) >> 31) {
-            speed = func_800DC178(cfg[0], cfg[1]);
-            gravity = func_800DC178(cfg[4], cfg[5]);
-            spin_x = func_800DC178(cfg[2], cfg[3]);
-            spin_z = func_800DC178(cfg[2], cfg[3]);
-            func_800EF368((f32 *) (piece + 0x18), speed);
-            func_800EF368((f32 *) (piece + 0x18), speed);
+            speed = rand_fBounded(cfg[0], cfg[1]);
+            gravity = rand_fBounded(cfg[4], cfg[5]);
+            spin_x = rand_fBounded(cfg[2], cfg[3]);
+            spin_z = rand_fBounded(cfg[2], cfg[3]);
+            ml_vec3f_set_length((f32 *) (piece + 0x18), speed);
+            ml_vec3f_set_length((f32 *) (piece + 0x18), speed);
             *(s16 *) (piece + 0x34) = (s16) gravity;
             *(s16 *) (piece + 0x30) = (s16) spin_x;
             *(s16 *) (piece + 0x32) = (s16) spin_z;
@@ -591,7 +591,7 @@ void func_808010E0_chexploder(void *actor, s32 source, u32 options)
         func_80018820(0, 0x40400000, 0x3E800000);
     }
     if ((source != 0) && (options & 8)) {
-        func_800FFAB0(source);
+        actor_mark_delete(source);
     }
     if (options & 0x40) {
         *(u8 *) ((char *) actor + 0x65) = (u8) (*((char *) actor + 0x65) & 0xFFFE);
@@ -619,11 +619,11 @@ void chexploder_entrypoint_1(s32 marker, f32 x, f32 y, f32 z, s32 options)
 
     source = func_80106790();
     actor = func_801084B0(0x1FF, &source);
-    head = func_80100094(actor, 0);
+    head = actor_getAdditionalMem(actor, 0);
     (*(f32 *) ((s8 *) (actor) + (0x18))) = x;
     (*(f32 *) ((s8 *) (actor) + (0x1C))) = y;
     (*(f32 *) ((s8 *) (actor) + (0x20))) = z;
-    func_800EE7F8(actor + 0x44, source + 0x44);
+    ml_vec3f_copy(actor + 0x44, source + 0x44);
     (*(f32 *) ((s8 *) (actor) + (0x38))) = (f32) (*(f32 *) ((s8 *) (source) + (0x38)));
 
 if (*(s16 *) ((s8 *) *(u8 **) ((s8 *) actor + 0) + 0x10) == 0) {
@@ -650,7 +650,7 @@ if (func_80104248(source) != 0) {
 func_80800D7C_chexploder(actor, source, actor + 0x18, options);
 }
 func_80101074((*(u8 **) ((s8 *) (actor) + (0))));
-func_8010108C(source, 0x90, (*(u16 *) ((s8 *) (head) + (0x14))));
+event_sendToActor(source, 0x90, (*(u16 *) ((s8 *) (head) + (0x14))));
 func_80800F74_chexploder(actor, source);
 func_808010E0_chexploder(actor, source, options);
 }
@@ -678,18 +678,18 @@ void chexploder_entrypoint_2(Unk80132ED0 *marker, ExploderSpawn args)
     // Matching: empty test forces marker to be stored to its home slot.
     if (&marker) {
     }
-    head = func_80100094(actor, 0);
+    head = actor_getAdditionalMem(actor, 0);
     if (source) {
         source = func_80106790((Unk80132ED0 *) source);
     } else {
         source = NULL;
     }
     actor->scale = scale;
-    func_800EE7F8((f32 *) actor->actorData, actor->position);
+    ml_vec3f_copy((f32 *) actor->actorData, actor->position);
     if (source) {
         func_80101074(actor->unk0);
 
-if (func_8010108C(source, 0x8D, id) > 0) {
+if (event_sendToActor(source, 0x8D, id) > 0) {
     func_80101038((f32 *) actor->actorData);
 }
 
@@ -711,7 +711,7 @@ if (source && (args.flags & 0x80) && func_80104248(source)) {
 }
 if (source) {
     func_80101074(actor->unk0);
-    func_8010108C(source, 0x90, head->unk_14);
+    event_sendToActor(source, 0x90, head->unk_14);
 }
 func_80800F74_chexploder(actor, source);
 func_808010E0_chexploder(actor, source, args.flags);
@@ -722,12 +722,12 @@ void chexploder_entrypoint_3(s32 *source, s32 position, s32 options)
     s32 pos[3];
 
     if (position != 0) {
-        func_800EE7F8(pos);
+        ml_vec3f_copy(pos);
     } else {
         func_80103DFC(source, pos);
     }
     if (options & 4) {
-        func_8010A570(source);
+        actor_disableCollision(source);
     }
     _chbaddiesetup_entrypoint_5(&_chexploder_entrypoint_1, *source, pos[0], pos[1], pos[2],
                                 options);
@@ -737,7 +737,7 @@ void chexploder_entrypoint_4(s32 source, s32 param_1, s32 options)
 {
     f32 pos[3];
 
-    func_800EE88C(pos, param_1);
+    ml_vec3s_to_vec3f(pos, param_1);
     chexploder_entrypoint_3(source, pos, options);
 }
 
@@ -754,7 +754,7 @@ void chexploder_entrypoint_5(s32 *source, s32 id, f32 *pos, s32 yaw, s32 scale,
     y_z[0] = pos[1];
     y_z[1] = pos[2];
     if (options & 4) {
-        func_8010A570();
+        actor_disableCollision();
     }
     _chbaddiesetup_entrypoint_6(&_chexploder_entrypoint_2, marker[0], *(s32 *) id_x, *(s32 *) y_z,
                                 yaw, scale, options);
@@ -763,7 +763,7 @@ void chexploder_entrypoint_5(s32 *source, s32 id, f32 *pos, s32 yaw, s32 scale,
 int chexploder_entrypoint_6(f32 actor[3], f32 speed_min, f32 speed_max)
 {
     s16 *cfg;
-    cfg = func_80100094(actor, 0);
+    cfg = actor_getAdditionalMem(actor, 0);
     cfg[0] = speed_min;
     cfg[1] = speed_max;
 }
@@ -771,7 +771,7 @@ int chexploder_entrypoint_6(f32 actor[3], f32 speed_min, f32 speed_max)
 void chexploder_entrypoint_7(s32 actor, f32 gravity_min, f32 gravity_max)
 {
     void *head;
-    head = func_80100094(actor, 0);
+    head = actor_getAdditionalMem(actor, 0);
     *(s16 *) ((char *) head + 8) = (s16) gravity_min;
     *(s16 *) ((char *) head + 10) = (s16) gravity_max;
 }
@@ -779,7 +779,7 @@ void chexploder_entrypoint_7(s32 actor, f32 gravity_min, f32 gravity_max)
 int chexploder_entrypoint_8(f32 actor[3], f32 spin_min, f32 spin_max)
 {
     s16 *cfg;
-    cfg = func_80100094(actor, 0);
+    cfg = actor_getAdditionalMem(actor, 0);
     *(s16 *) ((s8 *) cfg + 4) = (s16) (s32) spin_min;
     cfg[3] = spin_max;
 }
@@ -788,7 +788,7 @@ void chexploder_entrypoint_9(actor, idx, value) s32 actor;
 s32 idx;
 s32 value;
 {
-    u8 *head = func_80100094(actor, 0);
+    u8 *head = actor_getAdditionalMem(actor, 0);
     head[idx + 0x18] = value;
     if (head[0x18] < idx) {
         head[0x18] = idx;
@@ -803,8 +803,8 @@ void chexploder_entrypoint_10(Actor *actor, s16 *ids)
     s32 j;
     s32 found;
 
-    head = func_80100094(actor, 0);
-    piece = func_80100094(actor, 1);
+    head = actor_getAdditionalMem(actor, 0);
+    piece = actor_getAdditionalMem(actor, 1);
     for (i = 0; i < head->count; i++) {
         found = 0;
         for (j = 0; ids[j] != -1; j++) {
@@ -827,8 +827,8 @@ void chexploder_entrypoint_11(Actor *actor, s16 *ids)
     s32 i;
     s16 *entry;
 
-    head = func_80100094(actor, 0);
-    piece = func_80100094(actor, 1);
+    head = actor_getAdditionalMem(actor, 0);
+    piece = actor_getAdditionalMem(actor, 1);
     for (i = 0; i < head->count; i++, piece++) {
         if (*ids != -1) {
             entry = ids;
@@ -846,27 +846,27 @@ void chexploder_entrypoint_11(Actor *actor, s16 *ids)
 int chexploder_entrypoint_12(s32 actor, s32 radius)
 {
     Actor *head;
-    head = func_80100094(actor, 0);
+    head = actor_getAdditionalMem(actor, 0);
     *(s16 *) ((char *) (head) + 0xC) = radius * (*(f32 *) ((char *) (actor) + 0x38));
 }
 
 void chexploder_entrypoint_13(s32 actor, s32 sound)
 {
     s8 *head;
-    head = func_80100094(actor, 0);
+    head = actor_getAdditionalMem(actor, 0);
     head[0x12] = (s8) sound;
 }
 
 s32 chexploder_entrypoint_14(s32 actor, s32 max_bounces)
 {
-    *(s16 *) ((char *) func_80100094(actor, 0) + 0x10) = max_bounces;
+    *(s16 *) ((char *) actor_getAdditionalMem(actor, 0) + 0x10) = max_bounces;
 }
 
 void chexploder_entrypoint_15(Actor *actor, s32 dust_kind, f32 dust_scale)
 {
     u8 *head;
 
-    head = func_80100094(actor, 0);
+    head = actor_getAdditionalMem(actor, 0);
     *(s8 *) (head + 0x13) = dust_kind;
     *(f32 *) (head + 0x58) = dust_scale;
 }
@@ -875,7 +875,7 @@ void chexploder_entrypoint_16(Actor *actor, s32 value)
 {
     ExploderAnimation1246 *anim;
 
-    anim = func_80100094(actor, 0);
+    anim = actor_getAdditionalMem(actor, 0);
     anim->unk_14 = value;
     func_80103140(actor, anim->unk_14, anim->unk_16);
 }

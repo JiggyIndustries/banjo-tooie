@@ -3,7 +3,7 @@
 #include "nc/ba/suck.h"
 
 extern void func_80115870(s32, f32);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 func_80115358(s32, f32);
 extern f32 func_80115750(s32, f32);
 extern f32 func_80112C3C(s32, f32);
@@ -37,14 +37,14 @@ void ncbasuck_entrypoint_1(s32 cam)
 // Matching: the `| 0` is needed for the match.
 int func_80800094_ncbasuck()
 {
-    func_80092BC4(func_800F53D0(func_80110840()) | 0);
+    func_80092BC4(character_getPlayerState(func_80110840()) | 0);
 }
 
 // Angle (+0xC8) of the player model component.
 // Matching: the `| 0` is needed for the match.
 f32 func_808000C4_ncbasuck()
 {
-    func_80092BD0(func_800F53D0(func_80110840()) | 0);
+    func_80092BD0(character_getPlayerState(func_80110840()) | 0);
 }
 
 // Pitch is limited to -60..60; while the flag is set, yaw is held within +-45 deg of the stored angle.
@@ -61,8 +61,8 @@ void ncbasuck_entrypoint_2(s32 cam)
     locked = func_80800094_ncbasuck(cam);
     func_80800020_ncbasuck(cam, focus);
     func_801107F0(cam, cam_pos);
-    func_800EFB24(offset, cam_pos, focus);
-    dist = func_800EEF94(offset);
+    ml_getdiff_vec3f(offset, cam_pos, focus);
+    dist = ml_vec3f_magnitude(offset);
     func_800F1A88(offset, angles);
     if (!locked)
         func_80113978(cam, 1, 0);
@@ -77,7 +77,7 @@ void ncbasuck_entrypoint_2(s32 cam)
         angles[1] = func_80112C3C(cam, angles[1]);
     }
     func_800EEBF0(offset, angles, dist);
-    func_800EE780(cam_pos, focus, offset);
+    ml_vec3f_sum(cam_pos, focus, offset);
     if (func_80111CC8(cam, cam_pos) &&
         (func_801138A0(cam) || func_80115580(cam, focus)) && func_801138F4(cam))
         func_80110F44(cam);

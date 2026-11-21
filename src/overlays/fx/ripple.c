@@ -6,7 +6,7 @@ extern s32 func_800FB2AC(f32 *, f32);
 extern s32 func_800FB338(f32 *, s32, s32 *, f32 *);
 extern u8 *D_80800320_fxripple[];
 extern u8 D_80800334_fxripple[];
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void func_800BA660();
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
 extern void func_800BA22C(s32, s32);
@@ -35,7 +35,7 @@ f32 *pos;
     f32 ripple_pos[3];
     s32 emitter;
 
-    func_800EE7F8(ripple_pos, pos);
+    ml_vec3f_copy(ripple_pos, pos);
     if (!func_80800000_fxripple(ripple_pos, &surface, water))
         return 0;
     ripple_pos[1] += 3.0f;

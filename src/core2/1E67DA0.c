@@ -43,7 +43,7 @@ typedef struct {
     u8 local_1[20];
     s32 local_2;
 } local_record;
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern local_marker_8008E618 *func_800EBFD4(f32 *, s32, s32);
 extern void baflag_clear(PlayerState *, s32);
 extern f32 D_80126D08[];
@@ -92,16 +92,16 @@ typedef struct {
 } LocalActorInfo;
 extern s32 func_800D3948();
 extern Actor *func_80106790(LocalMarker *);
-extern PlayerState *func_800F53D0(s32);
+extern PlayerState *character_getPlayerState(s32);
 extern void baflag_set(PlayerState *, s32);
 extern s32 func_8009BD44();
-extern void func_800A17A8(PlayerState *, s32);
-extern s32 func_800A1718(PlayerState *);
+extern void player_affectCurrentHealth(PlayerState *, s32);
+extern s32 player_getCurrentHealth(PlayerState *);
 extern void func_8009AD14();
-extern s32 func_800F0D90();
+extern s32 ml_clamp_i();
 extern void func_800F76B0();
 extern void _bamotor_entrypoint_1(PlayerState *, f32, f32, f32);
-extern LocalActorInfo *func_80100368(Actor *);
+extern LocalActorInfo *actor_getActorData(Actor *);
 extern void func_801096C8(Actor *, void *);
 extern s32 D_80117CAC[];
 int func_8008ED70();
@@ -144,7 +144,7 @@ void func_8008E530(PlayerState *player, Unk80132ED0 *marker)
 void func_8008E618(PlayerState *param_0)
 {
     f32 pos[3];
-    func_8009C128(param_0, pos);
+    player_getCoords(param_0, pos);
     LOCAL_RECORD->local_0 = func_800EBFD4(pos, 1, 0);
     LOCAL_RECORD->local_0->local_8 = 1;
     LOCAL_RECORD->local_0->local_1 = func_8008ED70;
@@ -184,15 +184,15 @@ void func_8008E6F0(PlayerState *player)
     s32 unk_8;
     s32 i;
     f32 unk_9;
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_800EC0EC(pos, *(u8 **) *(u8 **) ((char *) player + 0xC));
     baflag_clear(player, 8);
     if (((local_10 *) *(u8 **) ((char *) player + 0xC))->local_0->local_1) {
         if (func_80091E80(player, 8) != 0) {
             if (func_800EA068(0x20) == 0) {
                 if (func_8008DAA8(player) == 0) {
-                    unk_8 = func_800F54E4();
-                    unk_5 = func_800F5410(unk_8);
+                    unk_8 = character_getActiveIndex();
+                    unk_5 = character_getTransform(unk_8);
                     if (unk_5 == 9) {
                         goto block_16;
                     }
@@ -203,7 +203,7 @@ void func_8008E6F0(PlayerState *player)
                             }
                             goto block_16;
                         }
-                    } else if (func_800F8B88() == 3) {
+                    } else if (bs_getSplitStatus() == 3) {
                         if (func_800F6D24(unk_8) != 0) {
                             return;
                         }
@@ -313,12 +313,12 @@ void func_8008E9E4(LocalMarker *player_marker, LocalMarker *hit_marker, s32 hit)
     s32 unk_0;
     s32 unk_1;
 
-    unk_0 = (!func_800D3948() || func_800F6774(func_800F54E4())) && !func_800F9184();
+    unk_0 = (!func_800D3948() || func_800F6774(character_getActiveIndex())) && !func_800F9184();
     damage = _glhittableDll_entrypoint_8(hit);
     reaction = 0;
     hitter = func_80106790(hit_marker);
     player_id = player_marker->id;
-    player = func_800F53D0(player_id);
+    player = character_getPlayerState(player_id);
     if (_glhittableDll_entrypoint_9(hit))
         baflag_set(player, 8);
     if ((func_8009BD44(player) != 3 && func_800F6C1C(player_id)) || !damage) {
@@ -335,11 +335,11 @@ void func_8008E9E4(LocalMarker *player_marker, LocalMarker *hit_marker, s32 hit)
         }
         if (damage && unk_0) {
             if (_glhittableDll_entrypoint_8(hit) == 3)
-                func_800A17A8(player, -999);
+                player_affectCurrentHealth(player, -999);
             else
-                func_800A17A8(player, -damage);
+                player_affectCurrentHealth(player, -damage);
         }
-        if (!func_800A1718(player))
+        if (!player_getCurrentHealth(player))
             reaction = 2;
         if (reaction != 2 || unk_0) {
             switch (reaction) {
@@ -348,21 +348,21 @@ void func_8008E9E4(LocalMarker *player_marker, LocalMarker *hit_marker, s32 hit)
                     func_8009E7C8(player, 0x72);
                     break;
                 case 1:
-                    hit_type = func_800F0D90(hit_type, 7, 11) - 7;
-                    unk_1 = func_8010108C(hitter, 0x50, (hit_type << 16) | (player_id & 0xFFFF));
+                    hit_type = ml_clamp_i(hit_type, 7, 11) - 7;
+                    unk_1 = event_sendToActor(hitter, 0x50, (hit_type << 16) | (player_id & 0xFFFF));
                     if (unk_1 > 0)
-                        hit_type = func_800F0D90(unk_1 - 1, 0, 4);
+                        hit_type = ml_clamp_i(unk_1 - 1, 0, 4);
                     func_800F76B0(player_id, hit_type + 8, hit_marker);
                     _bamotor_entrypoint_1(player, 0.8f, (f32) hit_type + 0.2f, 0.3f);
                     break;
                 case 2:
-                    hit_type = func_800F0D90(hit_type, 1, 5) - 1;
-                    unk_1 = func_8010108C(hitter, 0x50, (hit_type << 16) | (player_id & 0xFFFF));
+                    hit_type = ml_clamp_i(hit_type, 1, 5) - 1;
+                    unk_1 = event_sendToActor(hitter, 0x50, (hit_type << 16) | (player_id & 0xFFFF));
                     if (unk_1 > 0)
-                        hit_type = func_800F0D90(unk_1 - 1, 0, 4);
+                        hit_type = ml_clamp_i(unk_1 - 1, 0, 4);
                     func_800F79DC(player_id, hit_type + 3, hit_marker);
                     _bamotor_entrypoint_1(player, 1.0f, (f32) hit_type + 0.3f, 0.5f);
-                    if (func_80100368(hitter)->flags & 0x3000000) {
+                    if (actor_getActorData(hitter)->flags & 0x3000000) {
                         func_801096C8(hitter, **(void ***) ((u8 *) player + 0xC));
                     }
             }

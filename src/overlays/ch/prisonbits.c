@@ -12,7 +12,7 @@ typedef struct {
     u8 rows[3][5];
 } PrisonOrder30;
 extern PrisonOrder30 D_808010F0_chprisonbits;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 typedef struct {
     u8 code[6];
     u8 index;
@@ -20,7 +20,7 @@ typedef struct {
 extern u8 D_80801098_chprisonbits[];
 extern f32 func_8010CD28(Actor *);
 extern void _gcdialogcamera_entrypoint_3(u8 *, f32);
-extern void func_800EFA4C(Vec3f *, f32, f32, f32);
+extern void ml_vec3f_assign_value(Vec3f *, f32, f32, f32);
 extern void _suexpression_entrypoint_12(void *, f32, f32);
 extern void _suexpression_entrypoint_14(void *, f32, f32);
 extern u8 D_80801100_chprisonbits[];
@@ -32,7 +32,7 @@ extern void _subaddieaudioquick_entrypoint_4(Actor *, f32[3], void *, void *);
 extern void _subaddieaudioquick_entrypoint_3(Actor *, f32[3], void *, f32);
 extern s32 func_80090128(void);
 extern s32 func_8010C500(s32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_80102128(u8 *, s32, s32, f32, s32);
 extern void func_8010CE70();
 extern s32 func_8010BF4C(u8 *, u8 *, f32, s32, s32);
@@ -92,17 +92,17 @@ void func_808000C0_chprisonbits(Actor *actor)
     u8 *state;
     u8 *order;
     s32 i;
-    state = func_80100094(actor, 1);
+    state = actor_getAdditionalMem(actor, 1);
     state[6] = 0;
     state[0] = 0;
-    if (!func_800DA564(0x32B, 2))
-        func_800DA7A8(0x32B, func_800DC128(0, 3) + 1, 2);
-    order = orders.rows[func_800DA564(0x32B, 2) - 1];
+    if (!flag_getMultipleValue(0x32B, 2))
+        flag_setMultipleValue(0x32B, rand_iBounded(0, 3) + 1, 2);
+    order = orders.rows[flag_getMultipleValue(0x32B, 2) - 1];
     for (i = 0; i < 5; i++)
         state[i] = order[i];
     state[5] = 0;
     func_8080005C_chprisonbits(actor, 0, -0xAF);
-    actor->unk64_19 = func_800DA298(0xD5);
+    actor->unk64_19 = flag_getValue(0xD5);
 }
 
 void func_808001E0_chprisonbits(s32 actor)
@@ -126,20 +126,20 @@ int func_80800224_chprisonbits(Actor *actor)
 
 int func_80800280_chprisonbits()
 {
-    func_800DA298();
+    flag_getValue();
 }
 
 s32 func_808002A0_chprisonbits(Actor *actor, s32 msg, s32 data)
 {
     switch (msg) {
         case 7:
-            func_80101180(0x11F, 10, 0);
+            event_sendToActorsOfType(0x11F, 10, 0);
             break;
         case 10:
             func_80800344_chprisonbits(actor);
             break;
         case 0x91:
-            if (func_800DA298(0xD5))
+            if (flag_getValue(0xD5))
                 return 0;
         default:
             return _chswitch_entrypoint_10(actor, msg, data);
@@ -153,7 +153,7 @@ void func_80800344_chprisonbits(actor) Actor *actor;
     PrisonCode *state;
     s32 pressed;
 
-    state = func_80100094(actor, 1);
+    state = actor_getAdditionalMem(actor, 1);
     if (state->code[state->index]) {
         pressed = func_80800280_chprisonbits(state->code[state->index] - 1);
         if (!pressed) {
@@ -163,12 +163,12 @@ void func_80800344_chprisonbits(actor) Actor *actor;
             }
         }
         if (pressed) {
-            if (func_800DA298(0xD5)) {
+            if (flag_getValue(0xD5)) {
                 state->index = 0;
             } else {
                 if (!state->code[++state->index]) {
-                    func_800DA544(0xD5);
-                    func_80101180(0x11E, 7, 0);
+                    flag_setValueTrue(0xD5);
+                    event_sendToActorsOfType(0x11E, 7, 0);
                 }
             }
         } else if (func_80800280_chprisonbits(0) || func_80800280_chprisonbits(1) ||
@@ -182,15 +182,15 @@ void func_80800344_chprisonbits(actor) Actor *actor;
 void func_8080044C_chprisonbits(s32 actor)
 {
     s32 state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     _susubgame_entrypoint_0(actor, state + 0x1C, 1);
     _susubgame_entrypoint_12(state + 0x1C, (int *) D_80801098_chprisonbits);
     if (_glcutDll_entrypoint_20() != 0) {
         func_80102424(actor, 0xA);
         return;
     }
-    if ((func_800DA298(0x5C) != 0) && (func_800EA05C() == 0xB9)) {
-        func_800FFAB0(actor);
+    if ((flag_getValue(0x5C) != 0) && (map_getCurrent() == 0xB9)) {
+        actor_mark_delete(actor);
         return;
     }
     func_80800DAC_chprisonbits(actor);
@@ -210,10 +210,10 @@ void func_80800518_chprisonbits(u8 *actor)
     u8 *home;
     f32 target[3];
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     func_8010C820(actor, 0x28, 0x1E);
-    if (func_80100094(actor, 1) != 0) {
-        _suexpression_entrypoint_10(func_80100094(actor, 1), *(s32 *) actor, 0);
+    if (actor_getAdditionalMem(actor, 1) != 0) {
+        _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), *(s32 *) actor, 0);
     }
     switch ((u32) *(u16 *) (actor + 0x72) >> 10) {
         case 3:
@@ -226,7 +226,7 @@ void func_80800518_chprisonbits(u8 *actor)
         case 2:
             if (func_80800DFC_chprisonbits(actor) != 0) {
                 *(f32 *) (actor + 0x24) = 450.0f;
-                func_8010CE70(actor, (s32) (func_800D8FF8() * 350.0f), -1);
+                func_8010CE70(actor, (s32) (time_getDelta() * 350.0f), -1);
                 func_8010B990(actor, 0x300105);
                 func_80800BB4_chprisonbits(actor);
                 break;
@@ -235,7 +235,7 @@ void func_80800518_chprisonbits(u8 *actor)
                 func_80800C84_chprisonbits(actor) == 0) {
                 func_80102128(actor, 0x1F, 7, 0.3f, 3);
             }
-            if ((func_8010BF4C(actor, state, 420.0f, (s32) (func_800D8FF8() * 350.0f), 0x300105) &
+            if ((func_8010BF4C(actor, state, 420.0f, (s32) (time_getDelta() * 350.0f), 0x300105) &
                  0x24) &&
                 func_80102CF4(actor, 20.0f) != 0) {
                 func_80800DAC_chprisonbits(actor);
@@ -253,11 +253,11 @@ void func_80800518_chprisonbits(u8 *actor)
             break;
         case 7:
             *(f32 *) (actor + 0x24) = 350.0f;
-            func_80102844(actor, func_800D8FF8() * 350.0f, -1, home = state + 0x10);
+            func_80102844(actor, time_getDelta() * 350.0f, -1, home = state + 0x10);
             func_8010B990(actor, 5);
             if (func_800F0064((f32 *) home, 120.0f, (f32 *) (actor + 4)) != 0) {
                 _capod_entrypoint_22();
-                func_800F7F98(func_800F54E4(), 0);
+                func_800F7F98(character_getActiveIndex(), 0);
                 _susubgame_entrypoint_5(actor, state + 0x1C, 3, 1, 0x2000);
                 _subaddiedialog_entrypoint_11(*(s32 *) actor, 0xF18, 0xE, (actor + 4), 0x32);
                 func_80102424(actor, 4);
@@ -292,18 +292,18 @@ void func_8080090C_chprisonbits(Actor *actor)
 
     func_80105834(actor);
     if (func_80105A5C(actor)) {
-        state = func_80100094(actor, 0);
-        func_800DA544(0x5C);
+        state = actor_getAdditionalMem(actor, 0);
+        flag_setValueTrue(0x5C);
         _susubgame_entrypoint_4(actor, state + 0x1C);
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     }
 }
 
 int func_80800970_chprisonbits(Actor *actor)
 {
     s32 state;
-    state = func_80100094(actor, 0);
-    if (func_80100094(actor, 1)) {
+    state = actor_getAdditionalMem(actor, 0);
+    if (actor_getAdditionalMem(actor, 1)) {
         _suexpression_entrypoint_8(actor, 1);
     }
     _susubgame_entrypoint_4(actor, state + 0x1C);
@@ -315,14 +315,14 @@ s32 func_808009C4_chprisonbits(Actor *actor, s32 msg, s32 data)
     void *state;
     Vec3f focus;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x2E:
             func_80800CC4_chprisonbits(actor, ((s16 *) &data)[0], ((s16 *) &data)[1]);
             break;
         case 0x49:
             if (data == 0xC) {
-                _susubgame_entrypoint_6(actor, (u8 *) func_80100094(actor, 0) + 0x1C, 0x11,
+                _susubgame_entrypoint_6(actor, (u8 *) actor_getAdditionalMem(actor, 0) + 0x1C, 0x11,
                                         0x2820, 0);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xF42, 0x44, &actor->position, 0x32);
                 func_80102424(actor, 9);
@@ -331,8 +331,8 @@ s32 func_808009C4_chprisonbits(Actor *actor, s32 msg, s32 data)
             return 0;
         case 0x29:
             _suexpression_entrypoint_7(actor, 1, 0x32);
-            _suexpression_entrypoint_12(func_80100094(actor, 1), 45.0f, 15.0f);
-            _suexpression_entrypoint_14(func_80100094(actor, 1), 1.0f, 1.0f);
+            _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 45.0f, 15.0f);
+            _suexpression_entrypoint_14(actor_getAdditionalMem(actor, 1), 1.0f, 1.0f);
             break;
         case 0x2A:
             _suexpression_entrypoint_8(actor, 1, msg);
@@ -341,7 +341,7 @@ s32 func_808009C4_chprisonbits(Actor *actor, s32 msg, s32 data)
             return _susubgame_entrypoint_3(actor, (u8 *) state + 0x1C, data & 0xFFFF,
                                            (u32) (data & 0xFFFF0000) >> 16);
         case 0x52:
-            func_800EFA4C(&focus, 0.0f, func_8010CD28(actor), 0.0f);
+            ml_vec3f_assign_value(&focus, 0.0f, func_8010CD28(actor), 0.0f);
             _gcdialogcamera_entrypoint_3(D_80801098_chprisonbits, actor->scale);
             _gcdialogcamera_entrypoint_5(&focus);
             break;
@@ -357,7 +357,7 @@ s32 func_80800BB4_chprisonbits(Actor *actor)
 
     dialog_result = _subaddiedialog_entrypoint_7(actor, actor->position, D_80801100_chprisonbits);
     if (dialog_result != 0 && dialog_result != 0x1208) {
-        _susubgame_entrypoint_5(actor, (u8 *) func_80100094(actor, 0) + 0x1C, 4, 0, 0);
+        _susubgame_entrypoint_5(actor, (u8 *) actor_getAdditionalMem(actor, 0) + 0x1C, 4, 0, 0);
     }
     return dialog_result;
 }
@@ -372,7 +372,7 @@ void func_80800C18_chprisonbits(Actor *actor)
 
 s32 func_80800C84_chprisonbits(s32 actor)
 {
-    if (func_800DA298(0x514) != 0) {
+    if (flag_getValue(0x514) != 0) {
         func_80102424(actor, 7);
         return 1;
     }
@@ -386,7 +386,7 @@ s32 unk_2;
 {
     u32 state;
     int state_copy;
-    state = (s32) func_80100094(actor | 0, 0) | 0;
+    state = (s32) actor_getAdditionalMem(actor | 0, 0) | 0;
     switch (dialog_id) {
         case 0xF18:
             state_copy = state;
@@ -414,14 +414,14 @@ int func_80800DAC_chprisonbits(actor)
 Actor *actor;
 {
     s32 *state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     func_800CD08C(((u32) *(s32 *) ((char *) actor + 0x70) >> 25) - 1, state);
     *(f32 *) ((char *) state + 0x4) = *(f32 *) ((char *) actor + 0x8);
 }
 
 int func_80800DFC_chprisonbits(s32 actor)
 {
-    return func_800DA298(0x5B) == 0 && func_80090128() != 0 && func_8010C500(actor) != 0;
+    return flag_getValue(0x5B) == 0 && func_80090128() != 0 && func_8010C500(actor) != 0;
 }
 
 // Starts the Dilberta dialog.
@@ -430,11 +430,11 @@ void chprisonbits_entrypoint_5(s32 unk_0, s32 unk_1)
     s32 *dilberta;
 
     dilberta = _subaddiefind_entrypoint_2(0x117, 0);
-    if ((dilberta != NULL) && (func_800DA298(0x6A4) == 0)) {
-        _susubgame_entrypoint_6(dilberta, (s32) func_80100094(dilberta, 0) + 0x1C, 2, 0x430, 0);
+    if ((dilberta != NULL) && (flag_getValue(0x6A4) == 0)) {
+        _susubgame_entrypoint_6(dilberta, (s32) actor_getAdditionalMem(dilberta, 0) + 0x1C, 2, 0x430, 0);
         _subaddiedialog_entrypoint_11(*dilberta, 0xF4F, 0x44, dilberta + 1, 0x32);
         func_80102424(dilberta, 9);
-        func_800DA544(0x6A4);
+        flag_setValueTrue(0x6A4);
     }
 }
 

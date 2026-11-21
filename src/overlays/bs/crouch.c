@@ -14,15 +14,15 @@ void baphysics_set_target_yaw(PlayerState *, f32 target_yaw);
 
 extern s32 D_80800990_bscrouch[];
 extern void *_bapackctrl_entrypoint_1(PlayerState *);
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern s32 func_800CB7C4(void *, f32 *, f32 *);
 extern f32 func_800F1DF4(f32 *, f32 *);
 extern s32 bakey_released(PlayerState *, s32);
 extern s32 bakey_pressed(PlayerState *, s32);
-extern s32 func_800A055C(PlayerState *, s32);
+extern s32 bs_getTypeOfGroundedAttack(PlayerState *, s32);
 extern s32 bs_getTypeOfJump(PlayerState *);
-extern s32 func_8008E23C(PlayerState *);
-extern s32 func_800C6E38(s32);
+extern s32 player_isSplitUp(PlayerState *);
+extern s32 ability_getValue(s32);
 extern s32 func_8008E0C8(PlayerState *);
 extern s32 bainput_should_wonderwing(PlayerState *);
 extern void _suinv_entrypoint_0(s32 *, s32, s32, s32, s32);
@@ -32,7 +32,7 @@ extern s32 func_80094B14(PlayerState *);
 extern s32 bainput_should_shoot_egg(PlayerState *);
 extern s32 bainput_should_flap_flip(PlayerState *);
 extern s32 bainput_should_beak_barge(PlayerState *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 func_800F1EA4(f32 *, f32 *);
 extern void func_8009CFD8(PlayerState *, f32);
 extern void _badust_entrypoint_9(PlayerState *);
@@ -67,7 +67,7 @@ void func_80800068_bscrouch(Actor *player)
 // Turn-in-place anim speed from turn rate.
 void func_808000B4_bscrouch(s32 anim_ctrl, f32 turn_rate)
 {
-    anctrl_setDuration(anim_ctrl, func_800F10B4(turn_rate, 0.0f, 180.0f, 0.5f, 0.2f));
+    anctrl_setDuration(anim_ctrl, ml_map_f(turn_rate, 0.0f, 180.0f, 0.5f, 0.2f));
 }
 
 int func_808000FC_bscrouch(s32 player, s32 anim_ctrl)
@@ -128,7 +128,7 @@ void bscrouch_entrypoint_1(PlayerState *player)
     anim_ctrl = baanim_getAnimCtrlPtr(player);
     _batimer_decrement(player, 0);
     _batimer_decrement(player, 1);
-    target_speed = func_800F10B4(_batimer_get(player, 0), 0.0f, 0.3f, 0.0f, player->unk16C);
+    target_speed = ml_map_f(_batimer_get(player, 0), 0.0f, 0.3f, 0.0f, player->unk16C);
     baphysics_set_target_horizontal_velocity(player, target_speed);
     if (220.0f < target_speed)
         _badust_entrypoint_9(player);
@@ -225,7 +225,7 @@ s32 func_808006A4_bscrouch(PlayerState *player)
     s32 result;
 
     pack_ctrl = _bapackctrl_entrypoint_1(player);
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     result = func_800CB7C4(pack_ctrl, pos, target_pos);
     if (result == 2) {
         yaw_setIdeal(player, func_800F1DF4(pos, target_pos));
@@ -239,21 +239,21 @@ s32 bscrouch_entrypoint_4(PlayerState *player, s32 next_state)
     if (bakey_released(player, 1)) {
         next_state = 1;
         if (bakey_pressed(player, 9)) {
-            next_state = func_800A055C(player, next_state);
+            next_state = bs_getTypeOfGroundedAttack(player, next_state);
         }
         if (bakey_pressed(player, 8)) {
             next_state = bs_getTypeOfJump(player);
         }
         return next_state;
     }
-    if (func_8008E23C(player)) {
-        if (bakey_pressed(player, 0xB) && func_800C6E38(0x21)) {
+    if (player_isSplitUp(player)) {
+        if (bakey_pressed(player, 0xB) && ability_getValue(0x21)) {
             next_state = 0x16A;
-        } else if (bakey_pressed(player, 0xC) && func_800C6E38(0x2A)) {
+        } else if (bakey_pressed(player, 0xC) && ability_getValue(0x2A)) {
             next_state = 0x163;
-        } else if (bakey_pressed(player, 0xD) && func_800C6E38(0x23)) {
+        } else if (bakey_pressed(player, 0xD) && ability_getValue(0x23)) {
             next_state = 0x171;
-        } else if (bakey_pressed(player, 0xA) && func_800C6E38(0x27)) {
+        } else if (bakey_pressed(player, 0xA) && ability_getValue(0x27)) {
             if (!func_8008E0C8(player)) {
                 next_state = 0x122;
             } else {

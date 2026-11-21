@@ -11,12 +11,12 @@ typedef struct {
     s16 state;
     f32 timer;
 } ToxicPoolSwitchState;
-extern void *func_80100094(Actor *, u32);
-extern s32 func_800D9078(f32 *);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern s32 timer_reachedZero(f32 *);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern s32 D_80800A18_chfactorytoxicpools[];
 extern void func_80103110();
-extern void func_8010A570(Actor *);
+extern void actor_disableCollision(Actor *);
 extern void _capod_entrypoint_13(void *, s32, s32, s32);
 extern void func_800C4AF0(f32 *, s32 *);
 extern s32 func_800BEA88(s32);
@@ -47,7 +47,7 @@ typedef struct ToxicPoolNodes {
     s16 count;
     ToxicPoolItem items[8];
 } ToxicPoolNodes;
-extern f32 func_800F5628(void *);
+extern f32 character_getGroundHeight(void *);
 extern s32 func_800CC338(f32 *, s32, s32);
 typedef struct {
     s16 sel;
@@ -81,8 +81,8 @@ void func_80800024_chfactorytoxicpools(s32 actor)
     u8 *data;
     s32 switch_on;
 
-    data = func_80100094(actor, 1);
-    switch_on = func_800DA298(0x18E);
+    data = actor_getAdditionalMem(actor, 1);
+    switch_on = flag_getValue(0x18E);
     if (_chswitch_entrypoint_7(actor, 0x18E) != 0) {
         func_80103110(actor, 0, switch_on);
     }
@@ -98,7 +98,7 @@ void func_80800024_chfactorytoxicpools(s32 actor)
         *(s16 *) (data + 2) = 0;
     }
     if (switch_on != 0) {
-        func_8010A570(actor);
+        actor_disableCollision(actor);
     }
 }
 
@@ -108,13 +108,13 @@ void func_808000D0_chfactorytoxicpools(Actor *actor)
     ToxicPoolSwitchState *sw;
     s32 finished;
 
-    sw = func_80100094(actor, 1);
+    sw = actor_getAdditionalMem(actor, 1);
     switch (sw->state) {
         case 0:
             _chswitch_entrypoint_6(actor);
             break;
         case 1:
-            finished = func_800D9078(&sw->timer);
+            finished = timer_reachedZero(&sw->timer);
             sw->level = (s32) func_800F12D4(sw->timer, 0.0f, 8.0f, 900.0f, 0.0f);
             if (finished) {
                 sw->state = 2;
@@ -130,9 +130,9 @@ s32 func_80800190_chfactorytoxicpools(Actor *actor, s32 event, s32 param_2)
 
     switch (event) {
         case 7:
-            data = func_80100094(actor, 1);
+            data = actor_getAdditionalMem(actor, 1);
             func_80103110(actor, 1);
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             data[1] = 1;
             _capod_entrypoint_13(actor->unk0, 0, 0, 0x10);
             func_800C4AF0(actor->position, &D_80800A18_chfactorytoxicpools);
@@ -151,7 +151,7 @@ s32 actor;
 {
     s16 *data;
 
-    data = func_80100094(actor, 1);
+    data = actor_getAdditionalMem(actor, 1);
     _idwibble_entrypoint_5(_idworld_entrypoint_4(func_800BEA88(1), 1), *data);
 }
 
@@ -161,8 +161,8 @@ void func_808002B8_chfactorytoxicpools(s32 actor)
     u8 *data;
     s32 switch_on;
 
-    data = func_80100094(actor, 1);
-    switch_on = func_800DA298(0x166);
+    data = actor_getAdditionalMem(actor, 1);
+    switch_on = flag_getValue(0x166);
     _chswitch_entrypoint_14(actor, 0x166);
     *(f32 *) (data + 4) = 1.0f;
     if (switch_on != 0) {
@@ -171,7 +171,7 @@ void func_808002B8_chfactorytoxicpools(s32 actor)
         *(s16 *) (data + 2) = 0;
     }
     if (switch_on != 0) {
-        func_8010A570(actor);
+        actor_disableCollision(actor);
     }
     func_80105010(actor);
 }
@@ -179,16 +179,16 @@ void func_808002B8_chfactorytoxicpools(s32 actor)
 void func_80800338_chfactorytoxicpools(Actor *actor)
 {
     ToxicPoolState *data;
-    data = func_80100094(actor, 1);
+    data = actor_getAdditionalMem(actor, 1);
     switch (data->state) {
         case 0:
             _chswitch_entrypoint_13(actor);
             break;
         case 1:
-            if (func_800D9078(&data->timer)) {
+            if (timer_reachedZero(&data->timer)) {
                 func_80103110(actor, 0);
                 data->state = 2;
-                func_800F82D4(func_800F54E4(), 0);
+                func_800F82D4(character_getActiveIndex(), 0);
                 _capod_entrypoint_13(actor->unk0, 0, 0x12, 0x2030);
             }
     }
@@ -204,11 +204,11 @@ s32 func_808003DC_chfactorytoxicpools(Actor *actor, s32 event, s32 param_2)
             func_808004A4_chfactorytoxicpools(actor);
             break;
         case 7:
-            data = func_80100094(actor, 1);
+            data = actor_getAdditionalMem(actor, 1);
             func_80103110(actor, 1);
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             data->state = 1;
-            func_800F8300(func_800F54E4(), 2, actor->position);
+            func_800F8300(character_getActiveIndex(), 2, actor->position);
             break;
         case 11:
             _capod_entrypoint_14();
@@ -235,7 +235,7 @@ void chfactorytoxicpools_entrypoint_3(void *param_0, Vtx *src, Vtx *dst, s32 cou
 {
     s32 offset;
     Vtx *end;
-    if (func_800DA298(0x166))
+    if (flag_getValue(0x166))
         offset = -300;
     else
         offset = 0;
@@ -253,13 +253,13 @@ void func_8080057C_chfactorytoxicpools(Actor *actor)
     s32 i;
     f32 pos[3];
 
-    nodes = func_80100094(actor, 0);
+    nodes = actor_getAdditionalMem(actor, 0);
     nodes->count = _gccubesearch_entrypoint_9(0x154, markers, 8);
     for (i = 0; i < nodes->count; i++) {
-        func_800EE88C(pos, markers[i]);
+        ml_vec3s_to_vec3f(pos, markers[i]);
         nodes->items[i].zone = func_800CBC3C(pos);
-        func_800EFD24(nodes->items[i].unk_10);
-        func_800EE7F8(nodes->items[i].pos, pos);
+        ml_vec3f_clear(nodes->items[i].unk_10);
+        ml_vec3f_copy(nodes->items[i].pos, pos);
     }
     nodes->unk_0 = -1;
     actor->unk58 = 1.2f;
@@ -279,14 +279,14 @@ void func_80800670_chfactorytoxicpools(Actor *actor)
     void *player;
     s32 has_floor;
 
-    entries = func_80100094(actor, 0);
+    entries = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 1:
-            player = func_800F54E4();
+            player = character_getActiveIndex();
             if (func_800F6A38(player)) {
                 unk_0 = func_800F5C94(player);
                 unk_1 = func_800F5D18(player);
-                if (unk_0 != 12 && unk_0 != 14 && unk_1 && func_800D9078(&actor->unk58)) {
+                if (unk_0 != 12 && unk_0 != 14 && unk_1 && timer_reachedZero(&actor->unk58)) {
                     func_800F7D90(player, 0x52, entries[entries->sel].dst, 1);
                     func_80101FDC(actor, 2);
                     func_80800898_chfactorytoxicpools(actor);
@@ -294,9 +294,9 @@ void func_80800670_chfactorytoxicpools(Actor *actor)
                 }
                 return;
             }
-            func_800F5A00(player, pos);
+            character_getCoords(player, pos);
             for (i = 0; i < entries->cnt; i++) {
-                floor_y = func_800F5628(player);
+                floor_y = character_getGroundHeight(player);
                 has_floor = floor_y != -18000.0f;
                 if (has_floor) {
                     pos[1] = floor_y;
@@ -305,9 +305,9 @@ void func_80800670_chfactorytoxicpools(Actor *actor)
                 }
                 if (func_800CC338(pos, entries[i].id, 0) != -1) {
                     if (!has_floor) {
-                        func_800EE7F8(entries[i].dst, entries[i].src);
+                        ml_vec3f_copy(entries[i].dst, entries[i].src);
                     } else {
-                        func_800EE7F8(entries[i].dst, pos);
+                        ml_vec3f_copy(entries[i].dst, pos);
                     }
                     entries->sel = i;
                 }
@@ -315,7 +315,7 @@ void func_80800670_chfactorytoxicpools(Actor *actor)
             actor->unk58 = 1.2f;
             return;
         case 2:
-            if (func_800D9078(&actor->unk58) && func_800F5578(func_800F54E4()) > 0) {
+            if (timer_reachedZero(&actor->unk58) && character_getCurrentHealth(character_getActiveIndex()) > 0) {
                 func_80101FDC(actor, 1);
                 actor->unk58 = 1.2f;
             }
@@ -327,9 +327,9 @@ void func_80800898_chfactorytoxicpools(s32 actor)
     f32 puff_pos[3];
     f32 player_pos[3];
 
-    func_800F5A00(func_800F54E4(), player_pos);
+    character_getCoords(character_getActiveIndex(), player_pos);
     func_800BBCB8(player_pos, NULL, 0x3F800000, 8, &D_80800A38_chfactorytoxicpools);
-    func_800EE780(puff_pos, player_pos, &D_80800AC8_chfactorytoxicpools);
+    ml_vec3f_sum(puff_pos, player_pos, &D_80800AC8_chfactorytoxicpools);
     func_800BBCB8(player_pos, puff_pos, 0x3F800000, 4, &D_80800A74_chfactorytoxicpools);
     _subaddieaudioquick_entrypoint_2(actor, player_pos, &D_80800AB0_chfactorytoxicpools);
 }

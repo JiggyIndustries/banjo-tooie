@@ -26,7 +26,7 @@ void bsdronefired_entrypoint_1(PlayerState *player)
     _babounce_entrypoint_4(player, 2);
     yaw_setIdeal(player, yaw_getIdeal(player) + 180.0f);
     yaw_applyIdeal(player);
-    switch (func_800A3274(player)) {
+    switch (player_getTransformation(player)) {
         case 1:
         case 10:
             yelp_id = 0x420;

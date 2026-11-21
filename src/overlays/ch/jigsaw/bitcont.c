@@ -21,7 +21,7 @@ typedef struct {
     u32 pad74_0 : 21;
 } JigsawActor;
 extern void _chjigsawcollect_entrypoint_1(Actor **, s32, s32);
-extern s32 func_800DA298(s32);
+extern s32 flag_getValue(s32);
 extern void func_80100120(Actor *);
 typedef struct {
     u8 pad_0[0x24];
@@ -45,25 +45,25 @@ typedef struct JigsawBitSettings {
 extern JigsawBitSettings D_808009A8_chjigsawbitcont[];
 extern s16 D_808009B6_chjigsawbitcont[][8];
 extern Actor *func_80106790(Unk80132ED0 *);
-extern void *func_80100094(Actor *, u32);
-extern void func_800DA544(s32);
-extern void func_800D0BD4(s32, s32);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern void flag_setValueTrue(s32);
+extern void collectable_collectItem(s32, s32);
 extern void func_800FC660(s32);
 extern void func_800FCAE0(s32, s32, s32);
 extern int D_808009B8_chjigsawbitcont[];
-extern f32 func_800DC178(f32, f32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern u8 D_808009A0_chjigsawbitcont[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern Actor *func_801084B0(s32, Actor **);
 extern int D_80800A28_chjigsawbitcont[];
 extern s32 D_80800A00_chjigsawbitcont[];
-f32 func_800DC0C0(void);
+f32 rand_f(void);
 s32 func_800E3E8C(s32, s32);
 s32 func_8001211C(void);
 s32 func_800BBCB8(s32, s32, s32, s32, s32 *);
 s32 func_8010C9B0(s32, s32);
-void func_800FFAB0(s32);
+void actor_mark_delete(s32);
 void func_80800890_chjigsawbitcont();
 extern void func_80105834(), func_80107C2C(), func_8010A730(), func_808002E4_chjigsawbitcont();
 
@@ -71,9 +71,9 @@ void func_80800000_chjigsawbitcont(u8 *actor, s32 mode)
 {
     func_80101FDC();
     if ((mode == 2) &&
-        (func_800DA298(*(s16 *) ((u8 *) &D_808009B4_chjigsawbitcont +
+        (flag_getValue(*(s16 *) ((u8 *) &D_808009B4_chjigsawbitcont +
                                  (((u32) *(u16 *) ((u8 *) actor + 0x76) >> 7) * 0x10))) == 0)) {
-        func_800DA544(*(s16 *) ((u8 *) &D_808009B4_chjigsawbitcont +
+        flag_setValueTrue(*(s16 *) ((u8 *) &D_808009B4_chjigsawbitcont +
                                 (((u32) *(u16 *) ((u8 *) actor + 0x76) >> 7) * 0x10)));
         func_80108B04(actor, 0);
     }
@@ -88,7 +88,7 @@ s32 arg;
     JigsawData *data;
     s32 i;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x3D:
             if (arg == -1) {
@@ -98,7 +98,7 @@ s32 arg;
             } else {
                 for (i = 0; i < ((JigsawInfo *) D_808009A8_chjigsawbitcont)[actor->unk74_7].piece_count;
                      i++) {
-                    if (!func_800DA298(
+                    if (!flag_getValue(
                             ((JigsawInfo *) D_808009A8_chjigsawbitcont)[actor->unk74_7].flag_base +
                             i)) {
                         func_80800890_chjigsawbitcont(actor, i, arg);
@@ -113,7 +113,7 @@ s32 arg;
                 func_80100120(actor);
             }
             if (arg == actor->unk74_7 &&
-                !func_800DA298(
+                !flag_getValue(
                     ((JigsawInfo *) D_808009A8_chjigsawbitcont)[actor->unk74_7].unk_C)) {
                 func_80800000_chjigsawbitcont(actor, 2);
             }
@@ -129,12 +129,12 @@ void func_80800214_chjigsawbitcont(Actor *actor)
 {
     JigsawBitCounter *counter;
 
-    counter = func_80100094(actor, 0);
+    counter = actor_getAdditionalMem(actor, 0);
     // Matching: empty triple test burns temporaries.
     if (actor->unk74_7 && actor->unk74_7 && actor->unk74_7) {
     }
     if (actor->unk64_20) {
-        ((f32 *) actor->actorData)[4] -= func_800D8FF8();
+        ((f32 *) actor->actorData)[4] -= time_getDelta();
         if (((f32 *) actor->actorData)[4] < 0.0f) {
             ((f32 *) actor->actorData)[4] = 0.0f;
             actor->unk64_20 = 0;
@@ -155,24 +155,24 @@ void func_808002E4_chjigsawbitcont(actor) Actor *actor;
     s32 count;
     s32 i;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     actor->unk74_7 = actor->unk74_7 - 50;
     if (actor->unk74_7 != 0) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
-    if (func_800D0B68(*(s16 *) ((u8 *) (struct JigsawBitSettings *) D_808009A8_chjigsawbitcont +
+    if (collectable_isCollected(*(s16 *) ((u8 *) (struct JigsawBitSettings *) D_808009A8_chjigsawbitcont +
                                 actor->unk74_7 * 0x10),
                       1, actor->unk74_7)) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
     *(s16 *) (data + 0x24) = 0;
     count = _gccubesearch_entrypoint_9(0x312, marker_pos, 3);
     for (i = 0; i < count; i++) {
-        func_800EE88C((f32 *) (data + i * 0xC), marker_pos[i]);
+        ml_vec3s_to_vec3f((f32 *) (data + i * 0xC), marker_pos[i]);
     }
-    if (func_800DA298(*(s16 *) ((u8 *) &D_808009B4_chjigsawbitcont + actor->unk74_7 * 0x10))) {
+    if (flag_getValue(*(s16 *) ((u8 *) &D_808009B4_chjigsawbitcont + actor->unk74_7 * 0x10))) {
         func_80108B04(actor, 1);
     }
 }
@@ -187,16 +187,16 @@ void func_8080040C_chjigsawbitcont(Actor *piece)
     f32 ratio;
 
     container = func_80106790(piece->unk3C);
-    counter = func_80100094(container, 0);
+    counter = actor_getAdditionalMem(container, 0);
     counter->collected++;
-    func_800DA544(D_808009B6_chjigsawbitcont[container->unk74_7][0] + piece->unk6C_0);
+    flag_setValueTrue(D_808009B6_chjigsawbitcont[container->unk74_7][0] + piece->unk6C_0);
     collected = counter->collected;
     settings = &D_808009A8_chjigsawbitcont[container->unk74_7];
     // Matching: empty block needed for the match.
     if (settings) {
     }
     if (collected == D_808009A8_chjigsawbitcont[container->unk74_7].piece_count) {
-        func_800D0BD4((&D_808009A8_chjigsawbitcont[container->unk74_7])->jiggy_index, 1);
+        collectable_collectItem((&D_808009A8_chjigsawbitcont[container->unk74_7])->jiggy_index, 1);
         func_800FC660(5);
         func_80108B04(container, -1);
         return;
@@ -224,16 +224,16 @@ void func_80800570_chjigsawbitcont(Actor *actor, s32 state)
     switch (actor->unk70_10) {
         case 2:
             actor->unk79_4 = 3;
-            *(f32 *) &actor->actorData[3] = func_800DC178(0.0f, 250.0f);
+            *(f32 *) &actor->actorData[3] = rand_fBounded(0.0f, 250.0f);
             _subaddiebounce_entrypoint_0(actor);
             actor->unk64_16 = 1;
             break;
         case 3:
-            func_800EE7F8(actor->position, (f32 *) actor->actorData);
+            ml_vec3f_copy(actor->position, (f32 *) actor->actorData);
             _subaddieDll_entrypoint_4(actor, 0);
             break;
         case 4:
-            func_800EE7F8(actor->position, (f32 *) actor->actorData);
+            ml_vec3f_copy(actor->position, (f32 *) actor->actorData);
             actor->unk64_16 = 1;
     }
 }
@@ -249,13 +249,13 @@ void func_80800634_chjigsawbitcont(actor) s32 actor;
     pos = pos_addr;
 
 if ((func_800E3E8C(pos_addr, 0x42480000) != 0) && !(func_8001211C() & 3) &&
-    (func_800DC0C0() < 0.1f)) {
+    (rand_f() < 0.1f)) {
     func_800BBCB8(pos, 0, 0x3F800000, 2, &D_80800A00_chjigsawbitcont);
 }
 
 if (func_8010C9B0(pos, 0x32) != 0) {
     func_8080040C_chjigsawbitcont(actor);
-    func_800FFAB0(actor);
+    actor_mark_delete(actor);
 }
 
 }
@@ -270,13 +270,13 @@ switch (actor->unk70_10) {
     case 1:
         *(u8 *) ((u8 *) actor + 0x65) &= ~1;
         if (actor->unk58 > 0.0f) {
-            actor->unk58 -= func_800D8FF8();
+            actor->unk58 -= time_getDelta();
         } else {
             func_80800570_chjigsawbitcont(actor, 2);
         }
         return;
     case 2:
-        dt = func_800D8FF8();
+        dt = time_getDelta();
         func_80800634_chjigsawbitcont(actor);
         if (actor->unk79_4 >= 3) {
             if (_subaddiebounce_entrypoint_1(actor)) {
@@ -319,11 +319,11 @@ s32 mode;
     f32(*positions)[3];
 
     piece = func_801084B0(0x17F, &container);
-    positions = func_80100094(container, 0);
+    positions = actor_getAdditionalMem(container, 0);
     piece->unk6C_0 = index;
-    func_800EE7F8((f32 *) ((u8 *) piece + 0x18), positions[piece->unk6C_0]);
+    ml_vec3f_copy((f32 *) ((u8 *) piece + 0x18), positions[piece->unk6C_0]);
     piece->unk3C = container->unk0;
-    piece->unk58 = func_800DC178(D_808009A8_chjigsawbitcont[container->unk74_7].delay_min,
+    piece->unk58 = rand_fBounded(D_808009A8_chjigsawbitcont[container->unk74_7].delay_min,
                                    D_808009A8_chjigsawbitcont[container->unk74_7].delay_max);
 
 switch (mode) {

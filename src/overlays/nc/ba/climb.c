@@ -3,7 +3,7 @@
 #include "nc/ba/climb.h"
 
 void func_80115870(s32, f32);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 func_80115358(void *, f32);
 extern f32 func_80115750(void *, f32);
 extern f32 func_80112C3C(void *, f32);
@@ -51,13 +51,13 @@ void ncbaclimb_entrypoint_3(void *camera)
     f32 player_yaw;
     s32 is_type_2;
 
-    is_type_2 = func_8009861C(func_800F53D0(func_80110840(camera))) == 2;
+    is_type_2 = func_8009861C(character_getPlayerState(func_80110840(camera))) == 2;
     if (!is_type_2)
         func_80113978(camera, 1, 0);
     func_80800028_ncbaclimb(camera, target);
     func_801107F0(camera, cam_pos);
-    func_800EFB24(offset, cam_pos, target);
-    orbit[2] = func_800EEF94(offset);
+    ml_getdiff_vec3f(offset, cam_pos, target);
+    orbit[2] = ml_vec3f_magnitude(offset);
     func_800F1A88(offset, orbit);
     orbit[2] = func_80115358(camera, orbit[2]);
     orbit[0] = func_80115750(camera, orbit[0]);
@@ -70,7 +70,7 @@ void ncbaclimb_entrypoint_3(void *camera)
         orbit[1] = func_80112C3C(camera, orbit[1]);
     }
     func_800EEBF0(offset, orbit, orbit[2]);
-    func_800EE780(cam_pos, target, offset);
+    ml_vec3f_sum(cam_pos, target, offset);
     if (func_80111CC8(camera, cam_pos) &&
         (func_801138A0(camera) || func_80115580(camera, target))) {
         if (func_801138F4(camera))

@@ -9,7 +9,7 @@
 #include "core2/1EEC090.h"
 #include <types.h>
 
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 typedef struct {
     u8 pad[12];
     s16 unk_C, unk_E;
@@ -20,7 +20,7 @@ typedef struct {
     State112A84 *unk_60;
 } Actor112A84;
 extern void func_801107F0(Actor112A84 *, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern void func_800F1A88(f32 *, f32 *);
 typedef struct {
     u8 pad[0xC];
@@ -38,11 +38,11 @@ typedef struct {
 extern Table112E98 D_80124A38;
 extern Table112E98 D_80124A40;
 extern Table112E98 D_80124A48;
-extern f32 func_800F0E00(f32, f32);
-extern f32 func_800EEAD4(f32 *, f32 *);
-extern void func_800EFA20(f32 *, f32 *, f32);
+extern f32 ml_max_f(f32, f32);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
 extern void func_800EF934(f32 *, f32 *, f32);
-extern void func_800EE780(f32 *, f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 extern void func_80110770(void *, f32 *);
 extern void func_801113B8(void *);
 typedef struct {
@@ -54,28 +54,28 @@ typedef struct {
     LocalSearch *search;
 } LocalOwner;
 extern f32 func_800F5B64(s32, f32 *);
-extern void func_800EF410(f32 *, f32 *);
-extern void func_800EE7F8();
-extern void func_800EFD24(f32 *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_getNormalized(f32 *, f32 *);
+extern void ml_vec3f_copy();
+extern void ml_vec3f_clear(f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 s32 func_800E8714(s32 param_0);
 void func_800E8870(s32 param_0, f32 param_1);
 extern s32 func_800C6C94(f32 *, f32, f32 *, s32);
-extern f32 func_800EEFD4(f32 *);
-extern void func_800EF174(s32 param_0, s32 param_1, f32 param_2);
+extern f32 ml_vec3f_magnitude_sq(f32 *);
+extern void ml_vec3f_translate_scale(s32 param_0, s32 param_1, f32 param_2);
 typedef struct {
     s32 pad[2];
     s32 unk_8;
 } Hit113688;
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern Hit113688 *func_800FAB50(f32 *, f32 *, f32 *, s32, f32);
 extern Hit113688 *func_800FB3C0(f32 *, f32 *, f32, f32 *, s32, s32);
 extern void func_800AAD28(f32[3][3]);
 extern s32 func_80110060(s32);
 f32 func_80013A7C(f32 param_0);
 s32 func_800C6A7C(s32 param_0, s32 param_1, f32 *param_2, s32 param_3);
-void func_800EF2A0(f32 *param_0);
-extern float func_800EEF94(s32 *);
+void ml_vec3f_normalizeMagnitude(f32 *param_0);
+extern float ml_vec3f_magnitude(s32 *);
 typedef struct {
     u8 pad0[0x14];
     u8 disabled;
@@ -118,8 +118,8 @@ extern void func_80019224(f32 *, f32 *);
 extern void func_800E8830(s32, f32 *);
 extern s32 func_800E8918(s32, void *, f32 *, s32);
 extern s32 func_8001211C(void);
-extern f32 func_800EEAA4(f32 *, f32 *);
-extern void func_800EF04C(f32 *, f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 void func_80113688();
 void func_80114CF4();
 void func_80112D90(Actor112D90 *param_0, f32 param_1, f32 param_2, s32 param_3, s32 param_4);
@@ -141,7 +141,7 @@ s32 func_80112E98(void *camera, f32 *target, f32 *dir, f32 dist, s32 sweep, u32 
     f32 candidate[3];
     f32 *entry;
     Table112E98 *table;
-    min_dist = func_800F0E00(150.0f, dist - 100.0f);
+    min_dist = ml_max_f(150.0f, dist - 100.0f);
     switch (sweep) {
         case 1:
             table = &D_80124A40;
@@ -160,12 +160,12 @@ s32 func_80112E98(void *camera, f32 *target, f32 *dir, f32 dist, s32 sweep, u32 
         angle = *entry;
         if (sweep == 3)
             angle = -angle;
-        func_800EFA20(offset, dir, -dist);
+        ml_getScaledVec3f(offset, dir, -dist);
         func_800EF934(offset, offset, angle);
-        func_800EE780(candidate, target, offset);
+        ml_vec3f_sum(candidate, target, offset);
         func_800FAB50(target, candidate, hit, flags, 50.0f);
         func_800FB3C0(target, candidate, 50.0f, hit, 4, flags);
-        if (func_800EEAD4(target, candidate) > min_dist) {
+        if (ml_vec3f_distance(target, candidate) > min_dist) {
             func_80110770(camera, candidate);
             func_801113B8(camera);
             return 1;
@@ -188,34 +188,34 @@ s32 func_8011309C(LocalOwner *camera, s32 sweep)
     f32 unk_0;
     unk_0 = func_800F5B64(func_80110840(camera), target_pos);
     func_801107F0(camera, cam_pos);
-    func_800EFB24(delta, target_pos, cam_pos);
-    func_800EF410(dir, delta);
-    func_800EE7F8(anchor, target_pos);
-    dist = func_800EEF94(delta);
+    ml_getdiff_vec3f(delta, target_pos, cam_pos);
+    ml_vec3f_getNormalized(dir, delta);
+    ml_vec3f_copy(anchor, target_pos);
+    dist = ml_vec3f_magnitude(delta);
     if (1.5e+03f < dist) {
-        func_800EFA20(delta, dir, 1.5e+03f);
-        func_800EE780(anchor, cam_pos, delta);
+        ml_getScaledVec3f(delta, dir, 1.5e+03f);
+        ml_vec3f_sum(anchor, cam_pos, delta);
     }
     switch (camera->search->mode) {
         case 0:
-            func_800EFD24(side_offset);
+            ml_vec3f_clear(side_offset);
             break;
         case 1:
-            func_800EFA20(side_offset, dir, unk_0);
+            ml_getScaledVec3f(side_offset, dir, unk_0);
             func_800EF934(side_offset, side_offset, -90.0f);
             break;
         case 2:
-            func_800EFA20(side_offset, dir, unk_0);
+            ml_getScaledVec3f(side_offset, dir, unk_0);
             func_800EF934(side_offset, side_offset, 90.0f);
             break;
         case 3:
-            func_800EFA4C(side_offset, 0.0f, unk_0, 0.0f);
+            ml_vec3f_assign_value(side_offset, 0.0f, unk_0, 0.0f);
             break;
         case 4:
-            func_800EFD24(side_offset);
+            ml_vec3f_clear(side_offset);
             break;
     }
-    func_800EE780(ray_end, side_offset, anchor);
+    ml_vec3f_sum(ray_end, side_offset, anchor);
     if (func_800C6A7C(cam_pos, ray_end, hit, 0x860020)) {
         camera->search->mode++;
         if (camera->search->mode >= 5) {
@@ -238,10 +238,10 @@ int func_8011329C(s32 camera)
         return 0;
     }
     func_801107F0(camera, &pos);
-    func_800EE7F8(&prev_pos, &pos);
+    ml_vec3f_copy(&prev_pos, &pos);
     func_80113688(camera, *(s32 *) (camera + 0x28), &pos);
     func_80110770(camera, &pos);
-    return !func_800EECE0(&prev_pos, &pos);
+    return !ml_vec3f_is_equal(&prev_pos, &pos);
 }
 
 int func_80113320(s32 camera)
@@ -251,7 +251,7 @@ int func_80113320(s32 camera)
     f32 hit[3];
     f32 end[3];
     s32 result;
-    func_800EE7F8(end);
+    ml_vec3f_copy(end);
     unk_0 = func_800F5B64(func_80110840(camera), target_pos);
     // Matching: the dead reassignment and the extra temporary are needed for the match.
     unk_0 = 0;
@@ -306,7 +306,7 @@ s32 func_8011349C(f32 *from, f32 *to)
     f32 end[3];
     f32 hit[3];
 
-    func_800EE7F8(end, to);
+    ml_vec3f_copy(end, to);
     if (func_800FAB50(from, end, hit, 0x820020, 50.0f) != 0) {
         return 0;
     }
@@ -322,9 +322,9 @@ void func_801134F0(f32 *pos, f32 radius)
     if (func_800C6C94(pos, radius, push, 0x820020)) {
         min_len = 0.01f;
         for (;;) {
-            if (func_800EEFD4(push) < min_len)
+            if (ml_vec3f_magnitude_sq(push) < min_len)
                 return;
-            func_800EF174(pos, push, 1.5f);
+            ml_vec3f_translate_scale(pos, push, 1.5f);
             iter++;
             if (!func_800C6C94(pos, radius, push, 0x820020))
                 break;
@@ -341,11 +341,11 @@ void func_801135D0(s32 *old_start, s32 *old_end, s32 *start, s32 end, s32 normal
     s32 diff[3];
     f32 neg_val;
 
-    func_800EFB24(cur_delta, end, start);
-    func_800EFB24(old_delta, old_end, old_start);
-    func_800EFB24(diff, cur_delta, old_delta);
-    neg_val = -func_800EEAA4(normal, diff);
-    func_800EF174(end, normal, neg_val);
+    ml_getdiff_vec3f(cur_delta, end, start);
+    ml_getdiff_vec3f(old_delta, old_end, old_start);
+    ml_getdiff_vec3f(diff, cur_delta, old_delta);
+    neg_val = -ml_vec3f_dot_product(normal, diff);
+    ml_vec3f_translate_scale(end, normal, neg_val);
 }
 
 void func_80113640(s32 camera, s32 from, s32 to)
@@ -367,10 +367,10 @@ f32 *end;
     Hit113688 *sweep_hit;
     f32 mtx[3][3];
     func_801134F0(start, 45.0f);
-    if (func_800EEB40(start, end) < 0.0001f)
+    if (ml_vec3f_distance_sq(start, end) < 0.0001f)
         return;
-    func_800EE7F8(orig_start, start);
-    func_800EE7F8(orig_end, end);
+    ml_vec3f_copy(orig_start, start);
+    ml_vec3f_copy(orig_end, end);
     hit = func_800FAB50(orig_start, orig_end, normal, 0x820020, 45.0f);
     if (!hit)
         sweep_hit = func_800FB3C0(orig_start, orig_end, 45.0f, normal, 3, 0x820020);
@@ -392,9 +392,9 @@ int func_801137E4(void *camera, f32 *target_pos, f32 *cam_pos, f32 *point, f32 *
     f32 dot;
 
     if (func_800C6A7C(target_pos, point, &hit, 0x860020)) {
-        func_800EFB24(&dir, point, cam_pos);
-        func_800EF2A0(&dir);
-        dot = func_800EEAA4(&dir, &hit);
+        ml_getdiff_vec3f(&dir, point, cam_pos);
+        ml_vec3f_normalizeMagnitude(&dir);
+        dot = ml_vec3f_dot_product(&dir, &hit);
         if (dot < 0.0f) {
             return 0;
         }
@@ -435,9 +435,9 @@ void func_801138F4(s32 camera)
 
     func_80112550(camera, target_pos);
     func_801107F0(camera, cam_pos);
-    func_800EFB24(delta, target_pos, cam_pos);
-    func_800EF410(dir, delta);
-    func_80112E98(camera, target_pos, dir, func_800EEF94(delta), 0, 0x20020);
+    ml_getdiff_vec3f(delta, target_pos, cam_pos);
+    ml_vec3f_getNormalized(dir, delta);
+    func_80112E98(camera, target_pos, dir, ml_vec3f_magnitude(delta), 0, 0x20020);
 }
 
 // Sets the disabled flag of the component.
@@ -499,13 +499,13 @@ f32 func_80113978(LocalState *camera, s32 do_yaw, s32 do_pitch)
         }
 
         if (found) {
-            func_800EFB24(to_cam, cam_pos, target_pos);
+            ml_getdiff_vec3f(to_cam, cam_pos, target_pos);
             func_800F1A88(to_cam, angles);
             turn = (side < 0 ? -1.0f : 1.0f) * angle;
             func_800EF934(new_pos, to_cam, turn * 0.2f);
-            func_800EF04C(new_pos, target_pos);
+            ml_vec3f_add(new_pos, target_pos);
             if (func_8011349C(cam_pos, new_pos)) {
-                func_80112D90(camera, func_800136E4(angles[1] + turn), angle * 0.25f, 1, 1);
+                func_80112D90(camera, ml_normalizeAngle_f(angles[1] + turn), angle * 0.25f, 1, 1);
                 camera->controls->direction7C = side;
             }
         } else if (camera->controls->direction7C) {
@@ -571,27 +571,27 @@ void func_80113D30(Owner113D30 *camera)
     unk_0 = func_800A940C(target_obj);
     dist = func_80112550((PlayerState *) camera, target_pos);
     func_800CA7E4(cam_obj, cam_pos);
-    func_800EFB24(delta, target_pos, cam_pos);
-    func_800EF410(dir, delta);
-    func_800EE7F8(origin, target_pos);
+    ml_getdiff_vec3f(delta, target_pos, cam_pos);
+    ml_vec3f_getNormalized(dir, delta);
+    ml_vec3f_copy(origin, target_pos);
     mlMtxSet(func_800CA7A4(cam_obj));
     for (i = 0; i < 4; i++) {
         switch (i) {
             case 0:
-                func_800EFA4C(offset, 0.0f, -dist, 0.0f);
+                ml_vec3f_assign_value(offset, 0.0f, -dist, 0.0f);
                 break;
             case 1:
-                func_800EFA4C(offset, dist, 0.0f, 0.0f);
+                ml_vec3f_assign_value(offset, dist, 0.0f, 0.0f);
                 break;
             case 2:
-                func_800EFA4C(offset, 0.0f, dist, 0.0f);
+                ml_vec3f_assign_value(offset, 0.0f, dist, 0.0f);
                 break;
             case 3:
-                func_800EFA4C(offset, -dist, 0.0f, 0.0f);
+                ml_vec3f_assign_value(offset, -dist, 0.0f, 0.0f);
         }
 
         func_80019224(offset, offset);
-        func_800EE780(probe_pos, offset, origin);
+        ml_vec3f_sum(probe_pos, offset, origin);
         func_800E8830(camera->state->probe_id[i], probe_pos);
         camera->state->probe_result[i] = func_800E8918(
             camera->state->probe_id[i], unk_0, camera->state->unk_4C[i], 0);

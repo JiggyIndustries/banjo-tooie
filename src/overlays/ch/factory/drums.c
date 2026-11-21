@@ -4,13 +4,13 @@
 
 extern s32 _subaddiefind_entrypoint_4(s32, Actor **, s32);
 extern s32 func_800CC338(f32 *, s32, s32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 typedef struct FactoryDrumFlags {
     u32 pad_0 : 2;
     u32 stick_driven : 1;
     u32 pad_1 : 29;
 } FactoryDrumFlags;
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern u8 D_808011CC_chfactorydrums[];
 extern void func_800BBCB8(s32, s32, f32, s32, void *);
 extern s32 D_80801208_chfactorydrums[];
@@ -29,15 +29,15 @@ typedef struct {
 extern void func_8010C93C(s32, s32, f32);
 extern void func_800C4140(s32, f32 *, s32);
 extern f32 _subaddiejoy_entrypoint_3(Actor *);
-extern f32 func_800D8FF8(void);
-extern f32 func_800F1198(f32, f32, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_mapRange_f(f32, f32, f32, f32, f32);
 extern f32 func_800F15F8(f32, f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern f32 func_800F3780(f32, f32 *, s32);
 extern f32 func_80101F24(Actor *);
 extern f32 func_8010CD50(Actor *, s32);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern s32 _subaddieaudioquick_entrypoint_3(Actor *, f32 *, void *, f32);
 extern void _subaddieaudioloop_entrypoint_0(Actor *, f32);
 extern void func_80102BAC(Actor *, f32, f32, f32);
@@ -98,13 +98,13 @@ s32 func_80800130_chfactorydrums(Actor *drum)
     for (i = 0; i < found; i++) {
         if ((drums[i]->unk70_10 == 3 || drums[i]->unk70_10 == 5) &&
             drum != drums[i]) {
-            func_800F5A00(func_800F54E4(), player_pos);
-            func_800EE7F8(other_vec, drums[i]->position);
-            func_800EE7F8(drum_vec, drum->position);
-            func_800EF3DC(other_vec, player_pos);
-            func_800EF3DC(drum_vec, player_pos);
-            func_800EF2A0(other_vec);
-            func_800EF2A0(drum_vec);
+            character_getCoords(character_getActiveIndex(), player_pos);
+            ml_vec3f_copy(other_vec, drums[i]->position);
+            ml_vec3f_copy(drum_vec, drum->position);
+            ml_vec3f_subtract(other_vec, player_pos);
+            ml_vec3f_subtract(drum_vec, player_pos);
+            ml_vec3f_normalizeMagnitude(other_vec);
+            ml_vec3f_normalizeMagnitude(drum_vec);
             result &= ((other_vec[0] * drum_vec[0] + other_vec[1] * drum_vec[1]) +
                         other_vec[2] * drum_vec[2]) <= 0.0f;
             if (result == 0)
@@ -123,11 +123,11 @@ void func_808002B8_chfactorydrums(Actor *drum)
                 func_80102424(drum, 5);
             }
         }
-    } else if (func_800D90A4(&drum->unk58) && func_8001210C(7)) {
+    } else if (timer_reachedZero_dupe(&drum->unk58) && func_8001210C(7)) {
         if (drum->unk74_7 != 0x32 && func_80800000_chfactorydrums(drum)) {
             func_80102424(drum, 5);
         }
-        drum->unk58 = func_800DC178(3.0f, 5.0f);
+        drum->unk58 = rand_fBounded(3.0f, 5.0f);
     }
 }
 
@@ -135,7 +135,7 @@ int func_808003A8_chfactorydrums(actor)
 s32 actor;
 {
     s32 route;
-    route = func_80100094(actor, 0);
+    route = actor_getAdditionalMem(actor, 0);
     // Matching: `| 0` is needed for the match.
     _subaddierouteDll_entrypoint_3(actor, route | 0, actor + 4);
 }
@@ -188,7 +188,7 @@ void func_808003DC_chfactorydrums(Actor *drum)
                 return;
             }
 
-            if (func_800D90A4((char *) drum + 0x58) && func_8010C500(drum) &&
+            if (timer_reachedZero_dupe((char *) drum + 0x58) && func_8010C500(drum) &&
                 func_80800130_chfactorydrums(drum)) {
                 func_80800CD0_chfactorydrums(drum, 2);
             }
@@ -201,7 +201,7 @@ void func_808003DC_chfactorydrums(Actor *drum)
             if (func_80101DDC(drum)) {
                 func_80800CD0_chfactorydrums(drum, 3);
 
-                *(f32 *) ((char *) drum + 0x58) = func_800DC178(3.0f, 5.0f);
+                *(f32 *) ((char *) drum + 0x58) = rand_fBounded(3.0f, 5.0f);
             }
 
             if (((FactoryDrumStateFlags *) drum)->stick_driven) {
@@ -215,7 +215,7 @@ void func_808003DC_chfactorydrums(Actor *drum)
             dir = D_8080108C_chfactorydrums;
 
             if (func_80101E4C(drum, &dir)) {
-                func_800C4140(((u16) (u32) (func_800DC178(1.0f, 1.1f) * 1023.0f) << 21) + 0xFA45A,
+                func_800C4140(((u16) (u32) (rand_fBounded(1.0f, 1.1f) * 1023.0f) << 21) + 0xFA45A,
                               (char *) drum + 4, 0x4B000FA);
             }
 
@@ -229,7 +229,7 @@ void func_808003DC_chfactorydrums(Actor *drum)
 
                 func_8010BA80(drum, 0x201015, 0x20);
 
-                unk_0 = func_800F1198(*(f32 *) ((char *) drum + 0x24), 500.0f, 600.0f,
+                unk_0 = ml_mapRange_f(*(f32 *) ((char *) drum + 0x24), 500.0f, 600.0f,
                                         0.467000008f, 0.350250006f);
 
                 func_80101CDC(drum, unk_0);
@@ -237,11 +237,11 @@ void func_808003DC_chfactorydrums(Actor *drum)
                 return;
             }
 
-            ptr = (char *) func_80100094(drum, 0);
+            ptr = (char *) actor_getAdditionalMem(drum, 0);
 
             if (_subaddierouteDll_entrypoint_4(drum)) {
                 if (func_8010C500(drum) && func_80800130_chfactorydrums(drum)) {
-                    *(f32 *) ((char *) drum + 0x54) = func_8010CD50(drum, func_800F54E4());
+                    *(f32 *) ((char *) drum + 0x54) = func_8010CD50(drum, character_getActiveIndex());
                 } else {
                     func_80800CD0_chfactorydrums(drum, 4);
                 }
@@ -254,7 +254,7 @@ void func_808003DC_chfactorydrums(Actor *drum)
 
             *(f32 *) ((char *) drum + 0x24) =
                 func_800F15F8(*(f32 *) ((char *) drum + 0x24),
-                              *(f32 *) ((char *) drum + 0x50), func_800D8FF8() * 500.0f);
+                              *(f32 *) ((char *) drum + 0x50), time_getDelta() * 500.0f);
 
             _subaddierouteDll_entrypoint_5(drum, ptr, drum->unk6C_0, 0.3f, 1.0f, 200.0f);
 
@@ -288,9 +288,9 @@ void func_808003DC_chfactorydrums(Actor *drum)
 
             value = func_80101F24(drum);
 
-            value = func_800F10B4(value, 0.3f, 1.0f, 0.0f, 1.0f);
+            value = ml_map_f(value, 0.3f, 1.0f, 0.0f, 1.0f);
 
-            value = func_800F1214(value, 1.2f, 0.9f);
+            value = ml_mapNormal_f(value, 1.2f, 0.9f);
 
             _subaddieaudioloop_entrypoint_0(drum, value);
 
@@ -378,9 +378,9 @@ void func_80800CD0_chfactorydrums(Actor *drum, s32 state)
 {
     switch (state) {
         case 1:
-            func_8010A590(drum);
+            actor_enableCollision(drum);
             drum->unk64_16 = 1;
-            drum->unk58 = func_800DC178(0.5f, 2.0f);
+            drum->unk58 = rand_fBounded(0.5f, 2.0f);
             *(f32 *) &drum->actorData[3] = 0.0f;
             break;
         case 3:

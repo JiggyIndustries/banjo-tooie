@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern void _subaddiedraw25d_entrypoint_0(void);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800E24E4(void (*)(), Actor *);
 typedef struct {
     u32 pad : 30;
@@ -42,7 +42,7 @@ void subaddiedraw25d_entrypoint_1(Actor *actor, s32 unk_0)
     obj = actor->unk0;
     model = func_80103AE4(obj);
     scale[0] = scale[1] = scale[2] = actor->scale;
-    func_800EFA4C(rot, actor->rotation[0], actor->rotation[1], 0.0f);
+    ml_vec3f_assign_value(rot, actor->rotation[0], actor->rotation[1], 0.0f);
     if (*(u16 *) ((u8 *) actor + 0x78) & 3) {
         func_800E257C(*((u8 *) actor + 0x9B));
         func_800E2588(1);
@@ -95,7 +95,7 @@ void subaddiedraw25d_entrypoint_3(actor) u8 *actor;
     u16 light;
 
     func_800E24C0((u32) ((*(s32 *) ((s8 *) (actor) + (0x70))) << 0xB) >> 0x1F);
-    light = (*(u16 *) ((s8 *) (func_80100368(actor)) + (0x1A)));
+    light = (*(u16 *) ((s8 *) (actor_getActorData(actor)) + (0x1A)));
 
 if (light != 0) {
     func_800E249C(light);

@@ -55,7 +55,7 @@ void bsthrow_entrypoint_1(void *player)
     if (*(s32 *) ((u8 *) player + 0x15C) == 0 && held != NULL) {
         _bahold_entrypoint_6(player, held);
     }
-    func_8009C128(player, player_pos);
+    player_getCoords(player, player_pos);
     func_800A33CC(player, target_pos);
     func_800F1E6C(player_pos, target_pos, &yaw);
     yaw_setIdeal(player, yaw);

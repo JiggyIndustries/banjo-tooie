@@ -45,14 +45,14 @@ void func_80800068_chjiggypost(Actor *actor)
         }
     }
     if (actor->unk70_10 == 1) {
-        if (!func_800DA298(0x4E8)) {
+        if (!flag_getValue(0x4E8)) {
             func_80800014_chjiggypost(actor, 0x1512);
             return;
         }
         if (_subaddiedialog_entrypoint_5(actor->position, 250, 60, 0)) {
             if ((s32) (actor->unk74_7 - 0x33) < _sujiggy_entrypoint_0())
                 text_id = 0x1517;
-            else if (func_800D3E40(11))
+            else if (cheat_isActive(11))
                 text_id = 0x155A;
             else
                 text_id = _sujiggy_entrypoint_2(actor->unk74_7 - 0x33) == 1 ? 0x1513 : 0x1514;
@@ -68,9 +68,9 @@ void func_808001C4_chjiggypost(Actor *actor, s32 text_id, s32 response)
     switch (text_id) {
         case 0x1513:
         case 0x1514:
-            if (func_800DA298(FLAG_35B_FTT_CS_JIGGYWIGGY) != 0) {
+            if (flag_getValue(FLAG_35B_FTT_CS_JIGGYWIGGY) != 0) {
                 if (func_800D035C(1) >= _sujiggy_entrypoint_2(actor->unk74_7 - 0x33)) {
-                    if (func_8008FD48() == TRANSFORM_1_BK) {
+                    if (activePlayer_getTransformation() == TRANSFORM_1_BK) {
                         next_text = 0x1515;
                     } else {
                         next_text = 0x152E;
@@ -87,7 +87,7 @@ void func_808001C4_chjiggypost(Actor *actor, s32 text_id, s32 response)
             break;
 
         case 0x1512:
-            func_800DA544(FLAG_4E8_FTT_ALTAR_OF_KNOWLEDGE);
+            flag_setValueTrue(FLAG_4E8_FTT_ALTAR_OF_KNOWLEDGE);
         default:
             func_80101FDC(actor, 1U);
     }

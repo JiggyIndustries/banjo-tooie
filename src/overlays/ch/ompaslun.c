@@ -20,7 +20,7 @@ extern s32 D_80800468_chchompaslunch[];
 extern f32 D_80800478_chchompaslunch[];
 extern s16 D_80800488_chchompaslunch[];
 extern s16 D_80800490_chchompaslunch[];
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800C31DC(u8, f32);
 // Draw: applies the variant's model render channels.
 void func_8080017C_chchompaslunch();
@@ -37,10 +37,10 @@ int chchompaslunch_entrypoint_0()
 void func_8080000C_chchompaslunch(Actor *actor)
 {
     if (!_glcutDll_entrypoint_20()) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     }
     actor->unk58 = 8.0f;
-    actor->unk6C_0 = func_800DC128(0, 3);
+    actor->unk6C_0 = rand_iBounded(0, 3);
 }
 
 void func_80800070_chchompaslunch(u8 *actor)
@@ -51,7 +51,7 @@ void func_80800070_chchompaslunch(u8 *actor)
     switch (state) {
         case 1:
             func_80800250_chchompaslunch(actor);
-            if (func_800D9078(actor + 0x58) != 0) {
+            if (timer_reachedZero(actor + 0x58) != 0) {
                 func_80102424(actor, 2);
             }
             return;
@@ -75,7 +75,7 @@ s32 func_80800118_chchompaslunch(Actor *actor, s32 msg, ChompaLunchEventPayload 
             func_8080017C_chchompaslunch(actor);
             break;
         case 0xBC:
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             break;
         default:
             return 0;
@@ -106,7 +106,7 @@ void func_80800250_chchompaslunch(actor) Actor *actor;
         if (func_80101E14(actor, D_80800468_chchompaslunch[i])) {
             func_800C301C(actor->unk5F, D_80800488_chchompaslunch[i]);
             func_800C31DC(actor->unk5F,
-                          D_80800478_chchompaslunch[i] + func_800DC178(-0.02f, 0.02f));
+                          D_80800478_chchompaslunch[i] + rand_fBounded(-0.02f, 0.02f));
             func_800C3058(actor->unk5F, D_80800490_chchompaslunch[i]);
             func_800C3BDC(actor->unk5F);
             break;

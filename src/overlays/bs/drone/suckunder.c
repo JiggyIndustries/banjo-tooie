@@ -3,7 +3,7 @@
 #include "common.h"
 #include "overlays/ba/playerstate.h"
 
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_8009BA9C(s32, f32 *);
 extern f32 _batimer_get(PlayerState *, s32);
 
@@ -12,7 +12,7 @@ void func_80800000_bsdronesuckunder(s32 player)
 {
     f32 velocity[3];
 
-    func_800EFA4C(velocity, 0.0f, -333.3333f, 0.0f);
+    ml_vec3f_assign_value(velocity, 0.0f, -333.3333f, 0.0f);
     func_8009BA9C(player, velocity);
 }
 

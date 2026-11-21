@@ -50,7 +50,7 @@ int func_808000D8_chlightdemon(s32 actor)
 {
     s32 player;
     s32 state;
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     state = func_800F581C(player);
     if ((state << 4) < 0) {
         func_800F796C(player, 3);

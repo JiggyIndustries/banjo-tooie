@@ -2,10 +2,10 @@
 #include "common.h"
 #include "playerstate.h"
 
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern void func_800A32C4(PlayerState *, f32 *);
 extern void func_800F1E6C(f32 *, f32 *, f32 *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void yaw_setIdeal(PlayerState *, f32);
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
 extern void baphysics_set_target_yaw(PlayerState *, f32);
@@ -15,12 +15,12 @@ extern void baphysics_set_vertical_velocity(PlayerState *, f32);
 extern void baphysics_set_gravity(PlayerState *, f32);
 extern void _ncbadie_entrypoint_3(void *, f32);
 extern void _batimer_set(PlayerState *, s32, f32);
-extern f32 func_800964DC(void *);
-extern f32 func_80096364(void *);
+extern f32 player_getWaterHeight(void *);
+extern f32 player_getGroundHeight(void *);
 extern f32 _batimer_get(void *, s32);
 extern s32 func_80096544(void *);
 extern s32 player_inWater();
-extern f32 func_8009C150(void *);
+extern f32 player_getCoordVertical(void *);
 void basudie_entrypoint_4(PlayerState *param_0, f32 param_1, f32 param_2, f32 param_3, f32 param_4,
                           f32 param_5);
 
@@ -59,10 +59,10 @@ void basudie_entrypoint_4(PlayerState *player, f32 speed, f32 vertical_velocity,
 
     basudie_entrypoint_1(player);
     func_8009FFD8(player, 1, 1, 2, 3);
-    func_8009C128(player, player_pos);
+    player_getCoords(player, player_pos);
     func_800A32C4(player, attacker_pos);
     func_800F1E6C(attacker_pos, player_pos, &knock_yaw);
-    yaw_setIdeal(player, func_800136E4(knock_yaw + 180.0f));
+    yaw_setIdeal(player, ml_normalizeAngle_f(knock_yaw + 180.0f));
     yaw_applyIdeal(player);
     baphysics_set_target_horizontal_velocity(player, speed);
     baphysics_set_target_yaw(player, knock_yaw);
@@ -101,10 +101,10 @@ int basudie_entrypoint_7(void *player)
     f32 unk_0;
     f32 unk_1;
 
-    unk_0 = func_800964DC(player);
-    unk_1 = func_80096364(player);
+    unk_0 = player_getWaterHeight(player);
+    unk_1 = player_getGroundHeight(player);
     return _batimer_get(player, 9) != 0.0f && func_80096544(player) != 0 &&
-           player_inWater(player) != 0 && func_8009C150(player) < unk_0 - 150.0f &&
+           player_inWater(player) != 0 && player_getCoordVertical(player) < unk_0 - 150.0f &&
            unk_0 - unk_1 > 100.0f;
 }
 

@@ -3,14 +3,14 @@
 #include "common.h"
 
 extern int D_808001C0_chcaveofhorrorsdoors[];
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern s32 D_80800208_chcaveofhorrorsdoors[];
 extern s32 func_80101080();
 extern s32 func_80106790(s32);
 extern void _chexploder_entrypoint_12(s32, s32);
 extern void func_800C4AF0();
-extern void func_800DA544(s32);
-extern void func_800FFAB0();
+extern void flag_setValueTrue(s32);
+extern void actor_mark_delete();
 typedef struct {
     u8 pad[0x76];
     u16 f76 : 9;
@@ -32,8 +32,8 @@ int func_8080000C_chcaveofhorrorsdoors(s32 actor)
     int flag_alias;
     flag_id = func_808001A4_chcaveofhorrorsdoors(actor);
     flag_copy = flag_id | flag_id;
-    if (func_800DA298(flag_alias = flag_copy)) {
-        func_800FFAB0(actor);
+    if (flag_getValue(flag_alias = flag_copy)) {
+        actor_mark_delete(actor);
     } else {
         func_80109EEC(actor, 0x40);
         _subaddiefade_entrypoint_14(actor);
@@ -47,12 +47,12 @@ s32 func_8080006C_chcaveofhorrorsdoors(Actor *actor, s32 msg, s32 data)
 
     switch (msg) {
         case 0x40:
-            func_800EE7F8(pos, actor->position);
+            ml_vec3f_copy(pos, actor->position);
             pos[1] += 150.0f;
-            func_800EF1B8(pos, actor->rotation[1], -80.0f);
+            ml_translateAngleDist(pos, actor->rotation[1], -80.0f);
             _chexploder_entrypoint_3(actor, pos, 7);
             if ((s32) actor->unk74_7 < 0x34)
-                func_800F8300(func_800F54E4(), 2, actor->position);
+                func_800F8300(character_getActiveIndex(), 2, actor->position);
             break;
         case 0x90:
             func_80800144_chcaveofhorrorsdoors(actor);
@@ -67,8 +67,8 @@ void func_80800144_chcaveofhorrorsdoors(actor) u8 *actor;
 {
     _chexploder_entrypoint_12(func_80106790(func_80101080(actor)), 0x3C);
     func_800C4AF0(actor + 4, &D_80800208_chcaveofhorrorsdoors);
-    func_800DA544(func_808001A4_chcaveofhorrorsdoors(actor));
-    func_800FFAB0(actor);
+    flag_setValueTrue(func_808001A4_chcaveofhorrorsdoors(actor));
+    actor_mark_delete(actor);
 }
 
 // Broken flag id of this door: 0x65 + actor parameter.

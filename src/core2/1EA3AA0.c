@@ -5,7 +5,7 @@
 
 extern void func_800EF8BC(void *, void *, f32);
 extern void func_800EF934(void *, void *, f32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 typedef struct {
     u8 pad_0[0xE8];
     f32 aspect;
@@ -17,16 +17,16 @@ typedef struct {
     f32 unk_120;
     f32 unk_124;
 } S_CA2A8;
-extern f32 func_800137F4(f32);
+extern f32 ml_sin2f(f32);
 extern f32 func_80013788(void);
-extern void func_800EF2A0(f32 *);
+extern void ml_vec3f_normalizeMagnitude(f32 *);
 typedef struct {
     u8 pad_0[0x18];
     s32 pitch;
     s32 yaw;
 } S_CA3A4;
 extern void func_800EF4E4(f32 *, s32, s32, f32, f32, f32);
-extern void func_800EF04C(S_CA3A4 *, f32 *);
+extern void ml_vec3f_add(S_CA3A4 *, f32 *);
 typedef struct Actor {
     char pad_0[0xE4];
     f32 fov;
@@ -47,8 +47,8 @@ typedef struct {
     u8 pad_0[0x24];
     f32 planes[4][4];
 } StateCAB70;
-f32 func_800EEAA4();
-void func_800136E4(f32);
+f32 ml_vec3f_dot_product();
+void ml_normalizeAngle_f(f32);
 typedef struct {
     f32 pos[3], forward[3], rot[3];
     f32 world_plane_0[4], world_plane_1[4], world_plane_2[4], world_plane_3[4];
@@ -87,16 +87,16 @@ void func_800CA1B0(u8 *view)
     if (0) {
     }
     vec = base;
-    func_800EFA4C(vec, -1.0f, 0.0f, 0.0f);
+    ml_vec3f_assign_value(vec, -1.0f, 0.0f, 0.0f);
     func_800EF934(vec, vec,
                   *(f32 *) (view + 0xE8) * (*(f32 *) ((base = view) + 0xE4) * 0.5f));
 }
 
 void func_800CA218(u8 *view, f32 half_fov)
 {
-    func_800EFA4C((f32 *) (view + 0x104), 0.0f, 1.0f, 0.0f);
+    ml_vec3f_assign_value((f32 *) (view + 0x104), 0.0f, 1.0f, 0.0f);
     func_800EF8BC((f32 *) (view + 0x104), (f32 *) (view + 0x104), half_fov);
-    func_800EFA4C((f32 *) (view + 0xF8), -1.0f, 0.0f, 0.0f);
+    ml_vec3f_assign_value((f32 *) (view + 0xF8), -1.0f, 0.0f, 0.0f);
     func_800EF934((f32 *) (view + 0xF8), (f32 *) (view + 0xF8),
                   ((f32 *) view)[0xE8 / 4] * half_fov);
 }
@@ -106,14 +106,14 @@ void func_800CA2A8(S_CA2A8 *view, f32 half_fov)
     f32 s;
     f32 c;
     view->unk_110 = 0.0f;
-    s = func_800137F4(half_fov);
+    s = ml_sin2f(half_fov);
     view->unk_120 = s;
     view->unk_114 = -s;
     c = func_80013788();
     view->unk_124 = -c;
     view->unk_118 = -c;
     view->unk_11C = view->unk_120 * view->aspect;
-    func_800EF2A0(&view->unk_11C);
+    ml_vec3f_normalizeMagnitude(&view->unk_11C);
 }
 
 void func_800CA314(s32 dst, s32 src)
@@ -144,16 +144,16 @@ void func_800CA3A4(S_CA3A4 *view, f32 distance)
 {
     f32 delta[3];
     func_800EF4E4(delta, view->pitch, view->yaw, 0.0f, 0.0f, distance);
-    func_800EF04C(view, delta);
+    ml_vec3f_add(view, delta);
 }
 
 int func_800CA3F4(s32 param_0, s32 view, f32 param_2[3])
 {
     f32 offset[3];
     // Matching: `| 0` is needed for the match.
-    func_800EFB24(offset, param_0 | 0, view);
-    func_800EF368(offset, param_2);
-    func_800EF04C(view, offset);
+    ml_getdiff_vec3f(offset, param_0 | 0, view);
+    ml_vec3f_set_length(offset, param_2);
+    ml_vec3f_add(view, offset);
 }
 
 // Sets the defaults: FOV 40, aspect 4:3, near 1, far 10000.
@@ -193,18 +193,18 @@ void func_800CA558(void *view, f32 fov)
 
 void func_800CA5B8()
 {
-    func_800EE7F8();
+    ml_vec3f_copy();
 }
 
 void func_800CA5D8()
 {
-    func_800EE84C();
+    ml_vec3i_to_vec3f();
 }
 
 // Sets the position.
 void func_800CA5F8(s32 view, f32 x, f32 y, f32 z)
 {
-    func_800EFA4C(view, x, y, z);
+    ml_vec3f_assign_value(view, x, y, z);
 }
 
 // Sets position and rotation.
@@ -219,13 +219,13 @@ func_800CA628(f32 view[3], f32 pos[3], f32 rot[3])
 
 int func_800CA668(s32 view)
 {
-    func_800EE7F8(view + 0x18);
+    ml_vec3f_copy(view + 0x18);
 }
 
 // Sets the rotation.
 int func_800CA688(s32 view[3], f32 pitch, f32 yaw, f32 roll)
 {
-    func_800EFA4C(&view[6], pitch, yaw, roll);
+    ml_vec3f_assign_value(&view[6], pitch, yaw, roll);
 }
 
 // Sets near and far.
@@ -267,20 +267,20 @@ f32 func_800CA6FC(f32 *view)
 
 void func_800CA704(s32 view, s32 point, s32 delta)
 {
-    func_800EFB24(delta, point, view);
-    func_800EEAA4(view + 0xC, delta);
+    ml_getdiff_vec3f(delta, point, view);
+    ml_vec3f_dot_product(view + 0xC, delta);
 }
 
 int func_800CA740(s32 view, s32 dst)
 {
     // Matching: `| 0` is needed for the match.
-    func_800EE7F8(dst | 0, view + 0xC);
+    ml_vec3f_copy(dst | 0, view + 0xC);
 }
 
 int func_800CA768(s32 param_0, s32 param_1)
 {
     // Matching: `| 0` is needed for the match.
-    func_800EEAD4(param_1 | 0, param_0 | 0);
+    ml_vec3f_distance(param_1 | 0, param_0 | 0);
 }
 
 // Returns the FOV.
@@ -324,7 +324,7 @@ int func_800CA7BC(f32 view[4], f32 *fov, f32 *aspect, f32 *near, f32 *far)
 int func_800CA7E4(s32 view, s32 dst)
 {
     // Matching: `| 0` is needed for the match.
-    func_800EE7F8(dst | 0, view | 0);
+    ml_vec3f_copy(dst | 0, view | 0);
 }
 
 // Truncates the position to 1/500 steps.
@@ -369,7 +369,7 @@ void func_800CA9D8(f32 *view, s32 *dst)
     // Matching: the extra copies of the parameters are needed for the match.
     s32 dst_copy = dst;
     s32 view_addr = view;
-    func_800EE7F8(dst, view_addr + 0x18);
+    ml_vec3f_copy(dst, view_addr + 0x18);
 }
 
 // Gets the rotation.
@@ -444,7 +444,7 @@ s32 func_800CACEC(u8 *view, u8 *center, f32 radius)
     delta_y = (*(f32 *) ((s8 *) center + 4)) - (*(f32 *) ((s8 *) view + 4));
     delta_z = (*(f32 *) ((s8 *) center + 8)) - (*(f32 *) ((s8 *) view + 8));
 loop_1:
-    if (radius <= func_800EEAA4(&delta_x, plane)) {
+    if (radius <= ml_vec3f_dot_product(&delta_x, plane)) {
         return 0;
     }
     offset += 0x10;
@@ -479,7 +479,7 @@ int func_800CAEA4(f32 view[3], f32 x, f32 y, f32 z)
 
 f32 func_800CAF00(f32 view[3], f32 offset)
 {
-    func_800136E4(view[7] + offset + 90.0f);
+    ml_normalizeAngle_f(view[7] + offset + 90.0f);
 }
 
 // Rebuilds the matrices and frustum planes from position and rotation.
@@ -492,17 +492,17 @@ void func_800CAF34(view) ViewCAF34 *view;
     func_800D9624(quat_1, quat_0);
     func_800D965C(quat_1, view->unk_A4);
     mlMtxSet(view->unk_64);
-    func_800EFA4C(view->forward, 0.0f, 0.0f, -1.0f);
+    ml_vec3f_assign_value(view->forward, 0.0f, 0.0f, -1.0f);
     func_80019224(view->forward, view->forward);
     func_80019224(view->world_plane_0, view->unk_F8);
     func_80019480(view->world_plane_1, -view->unk_F8[0], view->unk_F8[1], view->unk_F8[2]);
     func_80019224(view->world_plane_2, view->unk_104);
     func_80019480(view->world_plane_3, view->unk_104[0], -view->unk_104[1],
                   view->unk_104[2]);
-    view->world_plane_0[3] = -func_800EEAA4(view->pos, view->world_plane_0);
-    view->world_plane_1[3] = -func_800EEAA4(view->pos, view->world_plane_1);
-    view->world_plane_2[3] = -func_800EEAA4(view->pos, view->world_plane_2);
-    view->world_plane_3[3] = -func_800EEAA4(view->pos, view->world_plane_3);
+    view->world_plane_0[3] = -ml_vec3f_dot_product(view->pos, view->world_plane_0);
+    view->world_plane_1[3] = -ml_vec3f_dot_product(view->pos, view->world_plane_1);
+    view->world_plane_2[3] = -ml_vec3f_dot_product(view->pos, view->world_plane_2);
+    view->world_plane_3[3] = -ml_vec3f_dot_product(view->pos, view->world_plane_3);
     func_80019480(view->unk_128, -view->unk_11C[0], -view->unk_11C[1],
                   view->unk_11C[2]);
     func_80019224(view->unk_134, view->unk_11C);
@@ -515,7 +515,7 @@ void func_800CAF34(view) ViewCAF34 *view;
 
 void func_800CB0E8(s32 view, u32 dst, s32 index)
 {
-    func_800EE7F8(dst, (void *) ((char *) view + 0x128 + index * 0xC));
+    ml_vec3f_copy(dst, (void *) ((char *) view + 0x128 + index * 0xC));
 }
 
 // guPerspectiveF equivalent; returns perspNorm.

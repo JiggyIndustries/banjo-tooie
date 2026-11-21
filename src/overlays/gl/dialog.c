@@ -10,7 +10,7 @@ typedef struct {
     s32 asset_id;
 } DialogAsset59;
 extern DialogAsset59 D_801275E0;
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 
 // Language index; hard-wired to 0 in this build.
 s32 gldialog_entrypoint_0(void)
@@ -42,7 +42,7 @@ u8 *gldialog_entrypoint_4(s32 asset_id)
     s32 offset;
     u8 *block;
 
-    D_801275E0.data = func_800D674C(asset_id);
+    D_801275E0.data = asset_load(asset_id);
     func_800D70D0(1);
     func_800D71F4(1);
     cursor = D_801275E0.data;

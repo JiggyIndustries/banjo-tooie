@@ -25,7 +25,7 @@ void func_80800008_babee(f32 muzzle[3], f32 dir[3], f32 offset)
 {
     f32 pos[3];
     func_800EFA98(pos, dir, offset);
-    func_800EF04C(pos, muzzle);
+    ml_vec3f_add(pos, muzzle);
     func_800BBCB8(pos, 0, 1.0f, 1, &D_80800390_babee);
 }
 
@@ -41,7 +41,7 @@ void babee_entrypoint_1(s32 player_index)
     BaBee *bee;
     f32 pitch;
 
-    self = func_800F53D0(player_index);
+    self = character_getPlayerState(player_index);
     bee = self->bee;
     has_target = func_80092CDC(self, muzzle, 4);
     unk_0 = func_80092EB0(self);
@@ -52,9 +52,9 @@ void babee_entrypoint_1(s32 player_index)
         func_80800008_babee(muzzle, dir, 0.0f);
     } else {
         _baeggfire_entrypoint_3(self, aim_pos, dir);
-        func_800EF368(dir, 100.0f);
-        func_800EE780(muzzle, aim_pos, dir);
-        func_800EF368(dir, bee->unk0[bee->index].unk0);
+        ml_vec3f_set_length(dir, 100.0f);
+        ml_vec3f_sum(muzzle, aim_pos, dir);
+        ml_vec3f_set_length(dir, bee->unk0[bee->index].unk0);
         _baeggcursor_entrypoint_8(self);
         func_80800008_babee(muzzle, dir, 80.0f);
     }
@@ -69,7 +69,7 @@ void babee_entrypoint_2(PlayerState *self)
 
     if (!(0.0f < bee->cooldown)) {
         bee->cooldown += bee->unk0[bee->index].cooldown_time;
-        func_8009C128(self, sfx_pos);
+        player_getCoords(self, sfx_pos);
         func_8010D930(0xB, -1, sfx_pos, &D_808003BC_babee);
         _chbaddiesetup_entrypoint_1(_babee_entrypoint_1, self->unk184);
     }
@@ -113,7 +113,7 @@ void babee_entrypoint_8(PlayerState *self)
 {
     BaBee *bee = self->bee;
     if (0.0f < bee->cooldown) {
-        bee->cooldown -= func_800D8FF8();
+        bee->cooldown -= time_getDelta();
     }
 }
 

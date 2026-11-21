@@ -8,7 +8,7 @@ f32 func_800DF428(f32);
 extern void func_800E24C0(s32);
 extern void func_800E249C(s32);
 extern s32 func_800D2F20(void);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800E2AA4(s32, s32, s32, s32, s32, f32 *);
 
 // Draw a model prop or a sprite prop by asset id.
@@ -35,7 +35,7 @@ void func_800BFB58(s32 param_0, s32 param_1, f32 scale_factor, s32 asset_id, s32
     s32 blend_mode;
 
     asset = func_800BFC94(asset_id);
-    func_800EFA4C(scale, scale_factor, scale_factor, scale_factor);
+    ml_vec3f_assign_value(scale, scale_factor, scale_factor, scale_factor);
     func_800E249C(func_800D2F20());
     func_800E24C0(1);
     func_800E24F8(0xFF - (tint_r * 0x10), 0xFF - (tint_g * 0x10), 0xFF - (tint_b * 0x10));
@@ -52,7 +52,7 @@ void func_800BFB58(s32 param_0, s32 param_1, f32 scale_factor, s32 asset_id, s32
 // Acquires the asset.
 s32 func_800BFC34(s32 arg0)
 {
-    return func_800D674C(arg0);
+    return asset_load(arg0);
 }
 
 // Releases the asset (pair of func_800BFC34).
@@ -68,7 +68,7 @@ void func_800BFC74()
 
 s32 func_800BFC94(s32 arg0)
 {
-    return func_800D674C(arg0);
+    return asset_load(arg0);
 }
 
 // Empty stubs (func_800BFCC4 still has call sites in 1EC3810.c and 1E83680.c).

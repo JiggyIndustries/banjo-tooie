@@ -19,7 +19,7 @@ void __yaw_update_limitless(PlayerState *self, f32 speed)
     f32 diff;
     f32 step;
 
-    speed *= func_800D8FF8();
+    speed *= time_getDelta();
     diff = self->yaw->ideal - self->yaw->value;
     if (mlAbsF(diff) > 180.0f) {
         diff += (diff < 0.0f) ? 360.0f : -360.0f;
@@ -53,18 +53,18 @@ void __yaw_update_limited(PlayerState *self, f32 limit, f32 rate)
     f32 diff;
     f32 dt;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     yaw = self->yaw;
-    diff = func_80013728(yaw->ideal - yaw->value);
+    diff = ml_absNormalizeAngle_f(yaw->ideal - yaw->value);
 
     speed = diff * rate;
     if (speed != 0) {
-        speed = (speed < 0) ? func_800F0D50(speed, -limit, -3.0f)
-                            : func_800F0D50(speed, 3.0f, limit);
+        speed = (speed < 0) ? ml_clamp_f(speed, -limit, -3.0f)
+                            : ml_clamp_f(speed, 3.0f, limit);
     }
     yaw->unk8 = speed;
     yaw->value += func_800F212C(speed * dt, diff);
-    yaw->value = func_800136E4(yaw->value);
+    yaw->value = ml_normalizeAngle_f(yaw->value);
 }
 
 void yaw_init(PlayerState *self)
@@ -100,12 +100,12 @@ void yaw_setUpdateType(PlayerState *self, YawType type)
 
 void yaw_setIdeal(PlayerState *self, f32 angle)
 {
-    self->yaw->ideal = func_800136E4(angle);
+    self->yaw->ideal = ml_normalizeAngle_f(angle);
 }
 
 void yaw_set(PlayerState *self, f32 angle)
 {
-    self->yaw->value = func_800136E4(angle);
+    self->yaw->value = ml_normalizeAngle_f(angle);
 }
 
 void yaw_applyIdeal(PlayerState *self)

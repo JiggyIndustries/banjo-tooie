@@ -9,8 +9,8 @@
 // hold pointers to functions of this file; IDO's assembler schedules some of them differently
 // unless the tables are in the same unit. Values are taken from the ROM.
 
-extern f32 func_800D8FF8(void);
-extern f32 func_800F0E00(f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_max_f(f32, f32);
 extern f32 baphysics_get_target_horizontal_velocity(PlayerState *);
 extern f32 bastick_distance(void *);
 extern f32 yaw_get(void *);
@@ -19,17 +19,17 @@ extern void yaw_setIdeal(PlayerState *, f32);
 extern s32 func_8009BCD4(PlayerState *, f32);
 extern s32 D_80801520_bswalk[];
 extern s32 D_80801530_bswalk[];
-extern f32 func_8009BB5C(PlayerState *);
+extern f32 baphysics_get_horizontal_velocity(PlayerState *);
 extern s32 D_80801540_bswalk[];
 extern void func_8009BF5C(s32, f32);
 extern void baroll_setIdeal(s32, f32);
 extern s32 D_80801550_bswalk[];
 extern s32 D_80801560_bswalk[];
 extern f32 bastick_getZonePosition(PlayerState *);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
 extern f32 func_8009BBB8(PlayerState *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_8008CA30(PlayerState *, f32);
 extern AnimCtrl *baanim_getAnimCtrlPtr(PlayerState *);
 extern void *func_8008AEDC(AnimCtrl *);
@@ -56,7 +56,7 @@ void func_80800000_bswalk(player) PlayerState *player;
             baphysics_set_target_horizontal_velocity(player, 0.0f);
         else
             baphysics_set_target_horizontal_velocity(
-                player, func_800F1214(bastick_distance(player), 30.0f, 150.0f));
+                player, ml_mapNormal_f(bastick_distance(player), 30.0f, 150.0f));
         return;
     }
     switch (zone) {
@@ -64,19 +64,19 @@ void func_80800000_bswalk(player) PlayerState *player;
             baphysics_set_target_horizontal_velocity(player, 0.0f);
             break;
         case 1:
-            baphysics_set_target_horizontal_velocity(player, func_800F1214(zone_pos, 30.0f, 80.0f));
+            baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(zone_pos, 30.0f, 80.0f));
             break;
         case 2:
             baphysics_set_target_horizontal_velocity(player,
-                                                     func_800F1214(zone_pos, 80.0f, 150.0f));
+                                                     ml_mapNormal_f(zone_pos, 80.0f, 150.0f));
             break;
         case 3:
             baphysics_set_target_horizontal_velocity(player,
-                                                     func_800F1214(zone_pos, 150.0f, 225.0f));
+                                                     ml_mapNormal_f(zone_pos, 150.0f, 225.0f));
             break;
         case 4:
             baphysics_set_target_horizontal_velocity(player,
-                                                     func_800F1214(zone_pos, 225.0f, 500.0f));
+                                                     ml_mapNormal_f(zone_pos, 225.0f, 500.0f));
             break;
     }
 }
@@ -84,7 +84,7 @@ void func_80800000_bswalk(player) PlayerState *player;
 void func_8080016C_bswalk(player) PlayerState *player;
 {
     if (func_8008E1A0(player)) {
-        func_8008CA30(player, func_800F10B4(func_8009BBB8(player), 0.0f, 1.0f, 0.5f, 0.9f));
+        func_8008CA30(player, ml_map_f(func_8009BBB8(player), 0.0f, 1.0f, 0.5f, 0.9f));
     } else {
         func_8008CA30(player, 1.0f);
     }
@@ -97,8 +97,8 @@ void func_808001D8_bswalk(void *player, f32 value)
 
 void func_808001E4_bswalk(u8 *player)
 {
-    f32 delta_time = func_800D8FF8();
-    *(f32 *) (player + 0x16C) = func_800F0E00(0.0f, *(f32 *) (player + 0x16C) - delta_time);
+    f32 delta_time = time_getDelta();
+    *(f32 *) (player + 0x16C) = ml_max_f(0.0f, *(f32 *) (player + 0x16C) - delta_time);
 }
 
 int func_80800220_bswalk(struct Actor *actor)
@@ -112,7 +112,7 @@ s32 func_80800248_bswalk(PlayerState *player, s32 next_state)
         if (baphysics_get_target_horizontal_velocity(player) > 225.0f) {
             next_state = func_800A04F4(player, next_state);
         } else
-            next_state = func_800A055C(player, next_state);
+            next_state = bs_getTypeOfGroundedAttack(player, next_state);
     }
     return next_state;
 }
@@ -207,9 +207,9 @@ void bswalk_entrypoint_4(void *player)
     if (bakey_pressed(player, 8)) {
         next_state = bs_getTypeOfJump(player);
         if (baphysics_get_target_horizontal_velocity(player) == 0.0f) {
-            if (func_8008D714(player)) {
+            if (player_canSplitUp(player)) {
                 next_state = 0xB8;
-            } else if (func_8008D790(player)) {
+            } else if (player_canSwap(player)) {
                 _baduo_entrypoint_12(player);
                 return;
             }
@@ -295,9 +295,9 @@ void bswalk_entrypoint_7(void *player)
     if (bakey_pressed(player, 8)) {
         next_state = bs_getTypeOfJump(player);
         if (baphysics_get_target_horizontal_velocity(player) == 0.0f) {
-            if (func_8008D714(player)) {
+            if (player_canSplitUp(player)) {
                 next_state = 0xB8;
-            } else if (func_8008D790(player)) {
+            } else if (player_canSwap(player)) {
                 _baduo_entrypoint_12(player);
                 return;
             }
@@ -377,7 +377,7 @@ void bswalk_entrypoint_11(PlayerState *player)
     if (func_8008DE24(player)) {
         next_state = 0x7A;
     }
-    if (func_8008E300(player) && func_8009BB5C(player) > 125.0f) {
+    if (func_8008E300(player) && baphysics_get_horizontal_velocity(player) > 125.0f) {
         next_state = 12;
     }
     if (bainput_should_enter_first_person(player)) {
@@ -393,9 +393,9 @@ void bswalk_entrypoint_11(PlayerState *player)
     if (bakey_pressed(player, 8)) {
         next_state = bs_getTypeOfJump(player);
         if (baphysics_get_target_horizontal_velocity(player) == 0.0f) {
-            if (func_8008D714(player)) {
+            if (player_canSplitUp(player)) {
                 next_state = 0xB8;
-            } else if (func_8008D790(player)) {
+            } else if (player_canSwap(player)) {
                 _baduo_entrypoint_12(player);
                 return;
             }
@@ -434,7 +434,7 @@ void bswalk_entrypoint_14(PlayerState *player)
     switch (bs_getPreviousState(player)) {
         case 1:
         case 2:
-            if (func_8009BB5C(player) < 200.0f)
+            if (baphysics_get_horizontal_velocity(player) < 200.0f)
                 _badust_entrypoint_3(player, 0.0f, 0.0f);
             break;
         case 12:
@@ -503,7 +503,7 @@ void bswalk_entrypoint_15(PlayerState *player)
     if (func_8008DE24(player)) {
         next_state = 0x7A;
     }
-    if (func_8008E300(player) && func_8009BB5C(player) > 125.0f) {
+    if (func_8008E300(player) && baphysics_get_horizontal_velocity(player) > 125.0f) {
         next_state = 0xC;
     }
     if (func_8008DD04(player)) {
@@ -516,9 +516,9 @@ void bswalk_entrypoint_15(PlayerState *player)
     if (bakey_pressed(player, 8)) {
         next_state = bs_getTypeOfJump(player);
         if (baphysics_get_target_horizontal_velocity(player) == 0.0f) {
-            if (func_8008D714(player)) {
+            if (player_canSplitUp(player)) {
                 next_state = 0xB8;
-            } else if (func_8008D790(player)) {
+            } else if (player_canSwap(player)) {
                 _baduo_entrypoint_12(player);
                 return;
             }

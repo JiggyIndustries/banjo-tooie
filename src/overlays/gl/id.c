@@ -150,7 +150,7 @@ s32 arg;
     s32 i;
     u8 *normals;
     verts = (u8 *) func_800B2190(*(s32 *) (inst + 0x14));
-    normal_src = (u8 *) func_800B27A0(func_800D674C(*(s32 *) inst));
+    normal_src = (u8 *) func_800B27A0(asset_load(*(s32 *) inst));
     chunk = inst + 0x1C;
     for (i = 0; i < *(s32 *) (inst + 4); i++) {
         if (*(s16 *) chunk == group_id) {

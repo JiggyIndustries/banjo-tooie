@@ -7,9 +7,9 @@ extern void *D_80800350_chfairgroundworker;
 extern int D_80800398_chfairgroundworker[];
 extern s32 D_808003E0_chfairgroundworker[];
 extern u8 D_80800430_chfairgroundworker[];
-extern void func_800EF1B8(f32 *, f32, f32);
-extern void func_800EEB9C(f32 *, f32, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern void func_80102FDC(Actor *, f32);
 extern void func_8010A3E8(Actor *, f32);
@@ -75,12 +75,12 @@ void func_8080013C_chfairgroundworker(param_0) Actor *param_0;
     f32 ring_pos[3];
     f32 front[3];
     s32 i;
-    func_800EE7F8(front, param_0->position);
-    func_800EF1B8(front, param_0->rotation[1], param_0->scale * 300.0f);
+    ml_vec3f_copy(front, param_0->position);
+    ml_translateAngleDist(front, param_0->rotation[1], param_0->scale * 300.0f);
     emitter = func_800B53A4(5);
     for (i = 0; i < 5; i++) {
-        func_800EEB9C(ring_pos, (f32) i * 72.0f, 5.0f);
-        func_800EF04C(ring_pos, front);
+        ml_vec3f_getVecFromYaw(ring_pos, (f32) i * 72.0f, 5.0f);
+        ml_vec3f_add(ring_pos, front);
         func_800BABB8(emitter, ring_pos, front, 1.0f, D_80800430_chfairgroundworker);
     }
 }

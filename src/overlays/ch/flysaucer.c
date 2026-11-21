@@ -3,9 +3,9 @@
 #include "common.h"
 #include "core2/anctrl.h"
 
-extern void *func_80100094(Actor *, s32);
-extern s32 func_800DA564(s32, s32);
-extern void func_800DA7A8(s32, s32, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
+extern s32 flag_getMultipleValue(s32, s32);
+extern void flag_setMultipleValue(s32, s32, s32);
 typedef struct {
     u16 local_0;
     u8 pad_0[6];
@@ -25,7 +25,7 @@ extern void _suspline_entrypoint_20(Actor *, s32, s32, s32, s32, s32);
 extern f32 *_suspline_entrypoint_10(void *, s32);
 extern f32 *_suspline_entrypoint_11(void *, s32);
 extern void func_800A5800();
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void _cadbfunc_entrypoint_0(f32 *);
 extern void _cadbfunc_entrypoint_2(f32 *);
 extern void _cadbfunc_entrypoint_10(f32 *);
@@ -44,8 +44,8 @@ typedef struct {
     u32 b : 20;
 } Fs74;
 extern void func_800BF4A4();
-extern void func_800EF04C(f32 *, f32 *);
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern f32 _suspline_entrypoint_6(void *);
 extern void _suspline_entrypoint_8(void *, f32);
 extern Actor *func_80106790(Unk80132ED0 *);
@@ -74,7 +74,7 @@ typedef struct {
     u8 pad20[4];
     u8 unk24;
 } SaucerCam;
-extern s32 func_800F54E4(void);
+extern s32 character_getActiveIndex(void);
 extern void func_800F81D4(s32, f32 *);
 extern void func_800EF6A8(f32 *, f32 *, f32, f32, f32);
 extern void func_800EF4E4(f32 *, f32, f32, f32, f32, f32);
@@ -93,7 +93,7 @@ extern s32 D_808046C4_chflysaucer[];
 extern void func_80102424(Actor *, s32);
 extern void func_8010A800(Actor *param_0, int param_1);
 extern void _subaddiefade_entrypoint_3(Actor *param_0);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern int D_808046DC_chflysaucer[];
 extern void _chscorepoints_entrypoint_2(s32, s32, f32 *, s32);
 extern s16 D_801275C8;
@@ -138,15 +138,15 @@ typedef struct {
     u8 local_4;
 } SaucerControls;
 extern void func_80016068(s32, f32 *);
-extern s32 func_800DA298(s32);
+extern s32 flag_getValue(s32);
 extern f32 func_800F1DCC(f32, f32);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern f32 func_80101F24(Actor *);
 extern void _suspline_entrypoint_9(void *, f32);
 extern s32 func_80101E14(Actor *, f32);
-extern void *func_800D674C(s32);
+extern void *asset_load(s32);
 extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern s32 D_808046B0_chflysaucer[];
 extern void func_80103140();
 void func_808017D0_chflysaucer();
@@ -165,15 +165,15 @@ u8 func_80800000_chflysaucer(Actor *actor)
 {
     u8 *data;
 
-    data = func_80100094(actor, 0);
-    data[0x26] = func_800DA564(0xA34, 3);
+    data = actor_getAdditionalMem(actor, 0);
+    data[0x26] = flag_getMultipleValue(0xA34, 3);
     return data[0x26];
 }
 
 void func_8080003C_chflysaucer(s32 actor, s32 stage)
 {
-    u8 *data = func_80100094(actor, 0);
-    func_800DA7A8(0xA34, stage, 3);
+    u8 *data = actor_getAdditionalMem(actor, 0);
+    flag_setMultipleValue(0xA34, stage, 3);
     data[0x26] = stage;
 }
 
@@ -183,7 +183,7 @@ Actor *param_0;
 void **param_1;
 {
     SaucerCourse *course;
-    course = func_80100094(param_0, 0);
+    course = actor_getAdditionalMem(param_0, 0);
     switch (course->local_0) {
         case 1:
             *param_1 = D_808042D4_chflysaucer;
@@ -209,7 +209,7 @@ void func_8080013C_chflysaucer(Actor *param_0, s32 param_1)
     FlySaucerData *local_0;
     FlySaucerRecord *local_1;
     s32 local_2;
-    local_0 = func_80100094(param_0, 0);
+    local_0 = actor_getAdditionalMem(param_0, 0);
     local_1 = NULL;
     local_2 = func_80800080_chflysaucer(param_0, &local_1);
     if (local_2 && local_0->local_0 < local_2) {
@@ -226,7 +226,7 @@ void func_808001B4_chflysaucer(Actor *param_0, s32 param_1)
     s32 local_2;
     s32 local_3;
 
-    local_0 = func_80100094(param_0, 0);
+    local_0 = actor_getAdditionalMem(param_0, 0);
     local_1 = NULL;
     local_2 = func_80800080_chflysaucer(param_0, &local_1);
     while (*(s16 *) (local_0 + 0x2A) < local_2 &&
@@ -253,7 +253,7 @@ void func_80800388_chflysaucer(s32 *param_0, s32 param_1, s32 param_2)
     u8 local_1;
     u8 *local_2;
 
-    local_2 = func_80100094(param_0, 0);
+    local_2 = actor_getAdditionalMem(param_0, 0);
     local_0 = local_2;
     local_1 = *(u8 *) ((char *) local_2 + 0x28);
     switch (local_1) {
@@ -273,7 +273,7 @@ void func_80800424_chflysaucer(Actor *param_0, s32 param_1, s32 param_2, s32 par
 {
     u8 *local_0;
 
-    local_0 = func_80100094(param_0, 0);
+    local_0 = actor_getAdditionalMem(param_0, 0);
     switch (*(u8 *) (local_0 + 0x28)) {
         case 0:
             _capod_entrypoint_2(param_0->unk0, 5, param_2);
@@ -288,7 +288,7 @@ void func_808004B0_chflysaucer(s32 param_0)
 {
     u8 *sp1C;
 
-    sp1C = func_80100094(param_0, 0);
+    sp1C = actor_getAdditionalMem(param_0, 0);
     if (*(u8 *) (sp1C + 0x28) != 0) {
         _capod_entrypoint_3(0);
         *(u8 *) (sp1C + 0x28) = 0;
@@ -306,7 +306,7 @@ void func_80800514_chflysaucer(Actor *param_0)
 {
     u8 *stage_data;
 
-    stage_data = func_80100094(param_0, 0);
+    stage_data = actor_getAdditionalMem(param_0, 0);
     param_0->unk64_19 = 1;
     func_800FE850();
     switch (stage_data[0x26]) {
@@ -333,7 +333,7 @@ void func_80800514_chflysaucer(Actor *param_0)
 
 void func_808005FC_chflysaucer(param_0) Actor *param_0;
 {
-    switch (*(u8 *) ((u8 *) func_80100094(param_0, 0) + 0x26)) {
+    switch (*(u8 *) ((u8 *) actor_getAdditionalMem(param_0, 0) + 0x26)) {
         case 0:
             func_808012A4_chflysaucer(param_0, 1);
             func_808009DC_chflysaucer(param_0, 3);
@@ -369,7 +369,7 @@ void func_808005FC_chflysaucer(param_0) Actor *param_0;
 
 int func_80800728_chflysaucer(int param_0)
 {
-    return D_808045DA_chflysaucer[*(unsigned char *) ((u8 *) func_80100094(param_0, 0) + 0x26)];
+    return D_808045DA_chflysaucer[*(unsigned char *) ((u8 *) actor_getAdditionalMem(param_0, 0) + 0x26)];
 }
 
 int func_80800758_chflysaucer(param_0)
@@ -397,7 +397,7 @@ void func_808007C4_chflysaucer(Actor *this, s16 id)
     s16 i;
     s32 tmp;
 
-    local = func_80100094(this, 0);
+    local = actor_getAdditionalMem(this, 0);
     count = func_80800758_chflysaucer(id);
     if (local->local_0 == 1) {
         first = 1;
@@ -405,7 +405,7 @@ void func_808007C4_chflysaucer(Actor *this, s16 id)
         first = 0;
     }
     _suspline_entrypoint_20(this, count, 2, 3, 0, 0);
-    spl = func_80100094(this, 1);
+    spl = actor_getAdditionalMem(this, 1);
     for (i = 0; i < 2; i++) {
         pos[i] = _suspline_entrypoint_10(spl, i);
     }
@@ -416,7 +416,7 @@ void func_808007C4_chflysaucer(Actor *this, s16 id)
     while (id != -1) {
         func_800A5800(id);
         if (i == 0 && first) {
-            func_800EE7F8(pos[0], this->position);
+            ml_vec3f_copy(pos[0], this->position);
             pos[0][1] += 175.0f;
         } else {
             _cadbfunc_entrypoint_0(pos[0]);
@@ -446,7 +446,7 @@ int func_808009DC_chflysaucer(Actor *param_0, s32 param_1)
     s32 local_2;
     s32 local_3;
 
-    local_0 = func_80100094(param_0, 0);
+    local_0 = actor_getAdditionalMem(param_0, 0);
     if (param_1 != local_0[0x24]) {
         switch (local_0[0x24]) {
             case 0:
@@ -454,14 +454,14 @@ int func_808009DC_chflysaucer(Actor *param_0, s32 param_1)
                     func_800904F4(0x27, param_0->unk0, param_1);
                     func_80104268(local_0);
                     func_80801428_chflysaucer(param_0);
-                    func_800F4CEC(func_800F54E4(), 0x71);
+                    func_800F4CEC(character_getActiveIndex(), 0x71);
                     func_80802CF0_chflysaucer(param_0);
                 }
                 break;
             case 2:
                 if (param_1 == 1 || param_1 == 3) {
                     func_800904C8(0x4B);
-                    func_800F4CC0(func_800F54E4());
+                    func_800F4CC0(character_getActiveIndex());
                     func_800BF4A4(0, 1);
                     func_800BF4A4(1, 1);
                     ((Fs74 *) param_0)->f = 1;
@@ -477,7 +477,7 @@ int func_808009DC_chflysaucer(Actor *param_0, s32 param_1)
             case 3:
                 if (param_1 != 0) {
                     if (param_1 == 2) {
-                        func_800F4CEC(func_800F54E4(), 0x60);
+                        func_800F4CEC(character_getActiveIndex(), 0x60);
                         func_800BF4A4(0, 0);
                         func_800BF4A4(1, 0);
                         ((Fs74 *) param_0)->f = 0;
@@ -495,7 +495,7 @@ int func_808009DC_chflysaucer(Actor *param_0, s32 param_1)
                     }
                 } else {
                     func_800904C8(0x28);
-                    func_800F4CC0(func_800F54E4());
+                    func_800F4CC0(character_getActiveIndex());
                     func_8080149C_chflysaucer(param_0);
                 }
         }
@@ -509,8 +509,8 @@ int func_80800C3C_chflysaucer(Actor *param_0)
     void *local_1;
     s32 local_2;
     f32 local_3[3];
-    local_0 = func_80100094(param_0, 0);
-    local_1 = func_80100094(param_0, 1);
+    local_0 = actor_getAdditionalMem(param_0, 0);
+    local_1 = actor_getAdditionalMem(param_0, 1);
     local_2 = 0;
     _suspline_entrypoint_14(local_1);
     _suspline_entrypoint_17(local_1);
@@ -532,11 +532,11 @@ int func_80800C3C_chflysaucer(Actor *param_0)
     }
     _suspline_entrypoint_16(local_1);
     if (param_0->unk74_29) {
-        func_800EFB24(local_3, (f32 *) &param_0->actorData[4], param_0->position);
-        func_800EF334(local_3, 0.3f);
-        func_800EF04C(param_0->position, local_3);
+        ml_getdiff_vec3f(local_3, (f32 *) &param_0->actorData[4], param_0->position);
+        ml_vec3f_apply_scale(local_3, 0.3f);
+        ml_vec3f_add(param_0->position, local_3);
     } else {
-        func_800EE7F8(param_0->position, (f32 *) &param_0->actorData[4]);
+        ml_vec3f_copy(param_0->position, (f32 *) &param_0->actorData[4]);
         param_0->unk74_29 = 1;
     }
     return local_2;
@@ -546,7 +546,7 @@ s32 func_80800DAC_chflysaucer(Actor *param_0, f32 *param_1, f32 *param_2, s32 pa
 {
     void *local_0;
     f32 local_1;
-    local_0 = func_80100094(param_0, 1);
+    local_0 = actor_getAdditionalMem(param_0, 1);
     local_1 = _suspline_entrypoint_6(local_0);
     _suspline_entrypoint_15(local_0, param_3);
     _suspline_entrypoint_17(local_0);
@@ -568,7 +568,7 @@ if (func_800D395C() != 0) {
     return 5;
 }
 
-if ((func_800D0A9C(0x18, 1) == 0) && (func_800D0A9C(9, 4) == 0)) {
+if ((collectable_isSpawned(0x18, 1) == 0) && (collectable_isSpawned(9, 4) == 0)) {
     if ((*(s16 *) ((s8 *) (s32 *) D_80127194 + 0x434) >= 0x1F4) &&
         (*(s16 *) ((s8 *) (s32 *) D_80127194 + 0x434) >= 0x190)) {
         return 3;
@@ -582,14 +582,14 @@ if ((func_800D0A9C(0x18, 1) == 0) && (func_800D0A9C(9, 4) == 0)) {
     return 0;
 }
 
-if (func_800D0A9C(0x18, 1) == 0) {
+if (collectable_isSpawned(0x18, 1) == 0) {
     if (*(s16 *) ((s8 *) (s32 *) D_80127194 + 0x434) >= 0x1F4) {
         return 1;
     }
     return 0;
 }
 
-if (func_800D0A9C(9, 4) == 0) {
+if (collectable_isSpawned(9, 4) == 0) {
     if (*(s16 *) ((s8 *) (s32 *) D_80127194 + 0x434) >= 0x190) {
         return 2;
     }
@@ -624,7 +624,7 @@ int func_80800F98_chflysaucer()
 int func_80800FF0_chflysaucer(s32 param_0)
 {
     u8 local_0;
-    Actor *local_1 = func_80100094(param_0, 0);
+    Actor *local_1 = actor_getAdditionalMem(param_0, 0);
     local_0 = *(u8 *) ((char *) local_1 + 0x24);
 
 if (local_0 == 1 || local_0 == 2 || local_0 == 3) {
@@ -732,7 +732,7 @@ void func_808012A4_chflysaucer(param_0, param_1) Actor *param_0;
 s32 param_1;
 {
     u8 *local_0;
-    local_0 = (u8 *) func_80100094(param_0, 0);
+    local_0 = (u8 *) actor_getAdditionalMem(param_0, 0);
 
 switch (local_0[0x25]) {
     case 2:
@@ -774,7 +774,7 @@ void func_808013B4_chflysaucer(s32 param_0)
 {
     void *temp_v0;
 
-    temp_v0 = func_80104200(*(s16 *) ((char *) func_80100094(param_0, 0) + 2));
+    temp_v0 = func_80104200(*(s16 *) ((char *) actor_getAdditionalMem(param_0, 0) + 2));
     anctrl_reset(temp_v0);
     anctrl_setPlaybackType(temp_v0, 3);
     anctrl_setIndex(temp_v0, 0x481);
@@ -787,7 +787,7 @@ void func_80801428_chflysaucer(param_0) s32 param_0;
 {
     void *temp_v0;
 
-    temp_v0 = func_80104200(*(s16 *) ((char *) func_80100094(param_0, 0) + 0));
+    temp_v0 = func_80104200(*(s16 *) ((char *) actor_getAdditionalMem(param_0, 0) + 0));
     anctrl_reset(temp_v0);
     anctrl_setPlaybackType(temp_v0, 3);
     anctrl_setIndex(temp_v0, 0x486);
@@ -800,7 +800,7 @@ void func_8080149C_chflysaucer(param_0) s32 param_0;
 {
     s16 *temp_v0;
 
-    temp_v0 = func_80100094(param_0, 0);
+    temp_v0 = actor_getAdditionalMem(param_0, 0);
 
 if (*temp_v0 != 0) {
     func_801042D8(temp_v0);
@@ -814,7 +814,7 @@ void chflysaucer_entrypoint_0(Unk80132ED0 *param_0, f32 param_1)
     s16 *local_0;
     AnimCtrl *local_1;
 
-    local_0 = func_80100094(func_80106790(param_0), 0);
+    local_0 = actor_getAdditionalMem(func_80106790(param_0), 0);
 
 if (local_0[0] != 0) {
     local_1 = func_80104200(local_0[0]);
@@ -829,7 +829,7 @@ void func_80801534_chflysaucer(s32 param_0)
 {
     u8 *temp_v0;
 
-    temp_v0 = func_80100094(param_0, 0);
+    temp_v0 = actor_getAdditionalMem(param_0, 0);
 
 if (*(s16 *) ((s8 *) temp_v0 + 2) != 0) {
     func_801042D8(temp_v0 + 2);
@@ -840,11 +840,11 @@ if (*(s16 *) ((s8 *) temp_v0 + 2) != 0) {
 // Matching: the line breaks in this function are needed for the match.
 void func_80801568_chflysaucer(param_0, param_1) Actor *param_0; s32 param_1;
 {   u8 *local_0; for (;;) {
-        local_0 = func_80100094(param_0, 0);
+        local_0 = actor_getAdditionalMem(param_0, 0);
 
 switch ((s32) param_0->unk70_10) {
     case 5:
-        func_800F7C0C(func_800F54E4(), 0x5F, 0.0f);
+        func_800F7C0C(character_getActiveIndex(), 0x5F, 0.0f);
         func_80801534_chflysaucer(param_0);
         break;
     case 4:
@@ -864,7 +864,7 @@ switch ((s32) param_0->unk70_10) {
         func_808009DC_chflysaucer(param_0, 3);
         return;
     case 4:
-        if (!func_800D395C() && (!func_800D0A9C(0x18, 1) || !func_800D0A9C(9, 4))) {
+        if (!func_800D395C() && (!collectable_isSpawned(0x18, 1) || !collectable_isSpawned(9, 4))) {
             if (!func_800DA9E4(0x417, 1)) {
                 func_8080105C_chflysaucer(param_0, 0x10C5, 1);
                 _gcfrontend_entrypoint_9(0x69);
@@ -890,7 +890,7 @@ switch ((s32) param_0->unk70_10) {
         func_808012A4_chflysaucer(param_0, 1);
         func_808009DC_chflysaucer(param_0, 1);
         func_80800C3C_chflysaucer(param_0);
-        func_800F7C0C(func_800F54E4(), 0x5F, -1.0f);
+        func_800F7C0C(character_getActiveIndex(), 0x5F, -1.0f);
         func_80104268(local_0 + 2);
         func_808013B4_chflysaucer(param_0);
 }
@@ -903,7 +903,7 @@ void func_808017D0_chflysaucer(param_0) Actor *param_0;
 {
     s32 local_1;
     s32 local_0;
-    local_0 = ((u8 *) func_80100094(param_0, 0))[0x26];
+    local_0 = ((u8 *) actor_getAdditionalMem(param_0, 0))[0x26];
     func_80801568_chflysaucer(param_0, 5);
     local_1 = D_808045E8_chflysaucer[local_0];
     if (local_1 != -1)
@@ -923,7 +923,7 @@ s32 func_8080185C_chflysaucer(Actor *param_0, s32 param_1, FlySaucerMessage para
     s16 *local_1;
     s32 local_2;
 
-    local_0 = func_80100094(param_0, 0);
+    local_0 = actor_getAdditionalMem(param_0, 0);
     local_2 = param_2.local_0;
     switch (param_1) {
         default:
@@ -995,7 +995,7 @@ else
             switch (param_2.local_1.local_0) {
                 case 0x10C5:
                 case 0x1102:
-                    if (!func_800D0A9C(9, 4)) {
+                    if (!collectable_isSpawned(9, 4)) {
                         func_8080105C_chflysaucer(param_0, 0x1103, 1);
                     } else {
                         func_8080105C_chflysaucer(param_0, 0x1104, 1);
@@ -1042,11 +1042,11 @@ case 0x2F:
     switch (param_2.local_1.local_0) {
         case 0x10C8:
         case 0x10E6:
-            func_800D1000(0x18, 1, 0, 1, param_0->unk0);
+            collectable_spawnItem(0x18, 1, 0, 1, param_0->unk0);
             break;
         case 0x10C9:
         case 0x10E5:
-            func_800D1000(9, 4, D_80804618_chflysaucer, 1, param_0->unk0);
+            collectable_spawnItem(9, 4, D_80804618_chflysaucer, 1, param_0->unk0);
     }
     break;
 
@@ -1079,7 +1079,7 @@ case 0x70:
             func_8080105C_chflysaucer(param_0, 0x10E6, 1);
             return 4;
         case 8:
-            if (func_800D0A9C(0x18, 1)) {
+            if (collectable_isSpawned(0x18, 1)) {
                 func_8080105C_chflysaucer(param_0, 0x10E8, 1);
             } else {
                 func_8080105C_chflysaucer(param_0, 0x10E7, 1);
@@ -1092,7 +1092,7 @@ break;
 case 0x72:
     switch (local_0[0x25]) {
         case 7:
-            if (func_800D0A9C(9, 4)) {
+            if (collectable_isSpawned(9, 4)) {
                 func_8080105C_chflysaucer(param_0, 0x10E8, 1);
             } else {
                 func_8080105C_chflysaucer(param_0, 0x10E7, 1);
@@ -1142,17 +1142,17 @@ void func_80801E98_chflysaucer(Actor *actor)
     f32 check_pos[3];
     if (!actor->unk74_30 && func_8010CAC0(actor->position, 250) && !func_800DB9B0()) {
         if (actor->unk64_20) {
-            if (!func_800DA298(0x414)) {
+            if (!flag_getValue(0x414)) {
                 if (func_8008FA2C(1, 0)) {
-                    func_800DA544(0x414);
+                    flag_setValueTrue(0x414);
                     func_8080105C_chflysaucer(actor, 0x10DB, 1);
                 }
                 return;
             }
 
-if (!func_80090178(1))
+if (!activePlayer_includedInTransformMask(1))
     return;
-func_800EE7F8(check_pos, actor->position);
+ml_vec3f_copy(check_pos, actor->position);
 check_pos[1] += 150.0f;
 if (func_8010CAC0(check_pos, 120))
     func_808012A4_chflysaucer(actor, 5);
@@ -1182,8 +1182,8 @@ void func_80802044_chflysaucer(Actor *actor)
 
     u8 course_id;
 
-    course = func_80100094(actor, 0);
-    spline = func_80100094(actor, 1);
+    course = actor_getAdditionalMem(actor, 0);
+    spline = actor_getAdditionalMem(actor, 1);
     course_id = course->local_0;
     dialog = &D_80804624_chflysaucer[course_id];
     if (D_80804274_chflysaucer[course_id] == -1.0f || *dialog == -1)
@@ -1250,7 +1250,7 @@ void func_80802290_chflysaucer(Actor *actor)
     f32 abs_dy;
     s32 dir;
 
-    controls = func_80100094(actor, 0);
+    controls = actor_getAdditionalMem(actor, 0);
     if (controls->local_3 == 2) {
         anim_a = func_80104200(controls->local_1);
         anim_b = func_80104200(controls->local_0);
@@ -1325,9 +1325,9 @@ void func_808024E0_chflysaucer(actor) Actor *actor;
     s32 course;
     s32 phase;
 
-    data = (char *) func_80100094(actor, 0);
+    data = (char *) actor_getAdditionalMem(actor, 0);
 
-    if (!actor->unk64_20 && func_800DA298(0xEB)) {
+    if (!actor->unk64_20 && flag_getValue(0xEB)) {
         actor->unk64_20 = 1;
     }
 
@@ -1356,17 +1356,17 @@ void func_808024E0_chflysaucer(actor) Actor *actor;
                             func_800906DC(player_rot);
                             func_8010D254(player_pos);
 
-                            func_800EE7F8(target_pos, (char *) actor + 4);
+                            ml_vec3f_copy(target_pos, (char *) actor + 4);
 
                             target_pos[1] += 90.0f;
 
-                            func_800EFB24(delta, target_pos, player_pos);
+                            ml_getdiff_vec3f(delta, target_pos, player_pos);
 
-                            func_800EF334(delta, 0.45f);
-                            func_800EF04C(player_pos, delta);
+                            ml_vec3f_apply_scale(delta, 0.45f);
+                            ml_vec3f_add(player_pos, delta);
                             func_800906B0(player_pos);
 
-if (func_800EEB40(player_pos, target_pos) < 2500.0f && yaw_diff > -5.0f && yaw_diff < 5.0f) {
+if (ml_vec3f_distance_sq(player_pos, target_pos) < 2500.0f && yaw_diff > -5.0f && yaw_diff < 5.0f) {
     func_800904C8(0x28);
     func_808005FC_chflysaucer(actor);
 }
@@ -1472,14 +1472,14 @@ case 5:
     phase = *(u8 *) (data + 0x25);
     switch (phase) {
         case 3:
-            *(f32 *) ((char *) actor + 0x58) -= func_800D8FF8();
+            *(f32 *) ((char *) actor + 0x58) -= time_getDelta();
 
             if (*(f32 *) ((char *) actor + 0x58) <= 0.0f) {
                 func_808005FC_chflysaucer(actor);
             }
             break;
         default:
-            spline = (char *) func_80100094(actor, 1);
+            spline = (char *) actor_getAdditionalMem(actor, 1);
 
             _suspline_entrypoint_13(spline);
 
@@ -1521,7 +1521,7 @@ case 5:
         f32 tmp[3];
         f32 h;
 
-        local = func_80100094(this, 0);
+        local = actor_getAdditionalMem(this, 0);
         rot[0] = this->rotation[0];
         rot[1] = this->rotation[1];
         rot[2] = this->rotation[2] - local->unk1C;
@@ -1533,27 +1533,27 @@ case 5:
                 rot[1] += 180.0f;
                 rot[0] = -rot[0];
                 rot[2] = this->rotation[2];
-                func_800F81D4(func_800F54E4(), rot);
+                func_800F81D4(character_getActiveIndex(), rot);
                 rot[1] -= 180.0f;
                 rot[0] = -rot[0];
                 break;
             case 1:
-                func_800EE7F8(tmp, this->rotation);
+                ml_vec3f_copy(tmp, this->rotation);
                 tmp[2] = -tmp[2];
                 func_800EF6A8(pos, tmp, 0.0f, -70.0f, 0.0f);
-                func_800EF04C(pos, this->position);
+                ml_vec3f_add(pos, this->position);
                 rot[2] = -rot[2];
                 break;
             case 0:
                 func_800EF4E4(pos, this->rotation[0], this->rotation[1], 0.0f, 90.0f, 0.0f);
-                func_800EF04C(pos, this->position);
+                ml_vec3f_add(pos, this->position);
                 rot[2] = -rot[2];
                 break;
             case 3:
                 h = local->unk10;
                 h += 40.0f;
                 func_800EF4E4(pos, this->rotation[0], this->rotation[1], 0.0f, h, 0.0f);
-                func_800EF04C(pos, this->position);
+                ml_vec3f_add(pos, this->position);
                 rot[2] = -rot[2];
         }
         func_800906B0(pos);
@@ -1563,17 +1563,17 @@ case 5:
     // Init: decides what to do from the ride course and the current map.
     void func_80802ED8_chflysaucer(actor) Actor *actor;
     {
-        extern void func_800EFA4C(f32 *, f32, f32, f32);
-        extern s32 func_800DC298(f32);
+        extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+        extern s32 rand_percentChance(f32);
         u8 *data;
         s32 map_id;
-        data = (u8 *) func_80100094(actor, 0);
-        map_id = func_800EA05C();
+        data = (u8 *) actor_getAdditionalMem(actor, 0);
+        map_id = map_getCurrent();
         data[0x2D] = 3;
         if (func_800D211C(0x8D) < 0x226) {
             func_800D2054(0, 0x8D, 0x226);
         }
-        func_800EFA4C((f32 *) (data + 0xC), 0.0f, 110.0f, 0.0f);
+        ml_vec3f_assign_value((f32 *) (data + 0xC), 0.0f, 110.0f, 0.0f);
         switch (func_80800000_chflysaucer(actor)) {
             case 0:
                 if (_glcutDll_entrypoint_20()) {
@@ -1582,10 +1582,10 @@ case 5:
                     func_80801034_chflysaucer(actor);
                     func_808005FC_chflysaucer(actor);
                     func_80801568_chflysaucer(actor, 2);
-                } else if (map_id == 0xD6 && func_800DA298(0x94)) {
+                } else if (map_id == 0xD6 && flag_getValue(0x94)) {
                     func_80801034_chflysaucer(actor);
                 } else {
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                 }
                 break;
             case 6:
@@ -1593,40 +1593,40 @@ case 5:
                     func_80801034_chflysaucer(actor);
                     func_80801130_chflysaucer(actor);
                 } else {
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                 }
                 break;
             case 2:
                 if (map_id == 0x13C) {
                     func_808017D0_chflysaucer(actor);
                 } else {
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                 }
                 break;
             case 3:
                 if (map_id == 0x124) {
                     func_808017D0_chflysaucer(actor);
                 } else {
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                 }
                 break;
             case 4:
                 if (map_id == 0x13B) {
                     func_808017D0_chflysaucer(actor);
                 } else {
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                 }
                 break;
             case 5:
                 if (map_id == 0x124) {
                     func_808017D0_chflysaucer(actor);
                 } else {
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                 }
                 break;
             case 1:
                 if (map_id == 0x124) {
-                    func_800DA3B8(0x6E9, func_800DC298(0.001f) ? 1 : 0);
+                    flag_setValue(0x6E9, rand_percentChance(0.001f) ? 1 : 0);
                     func_80801568_chflysaucer(actor, 2);
                 }
         }
@@ -1635,7 +1635,7 @@ case 5:
     void func_80803150_chflysaucer(actor) Actor *actor;
     {
         void *sound;
-        sound = func_80100094(actor, 0);
+        sound = actor_getAdditionalMem(actor, 0);
         func_8080149C_chflysaucer(actor);
         func_80801534_chflysaucer(actor);
         if (!actor->unk64_19)
@@ -1682,21 +1682,21 @@ case 5:
         Vec3f pos_c;
         s32 anim_c;
 
-        data = func_80100094(actor, 0);
-        shadow_a = func_800D674C(0x829);
-        shadow_b = func_800D674C(0x82A);
+        data = actor_getAdditionalMem(actor, 0);
+        shadow_a = asset_load(0x829);
+        shadow_b = asset_load(0x82A);
         func_800D70F8(0x829, 1);
         func_800D70F8(0x82A, 1);
         height = func_80803224_chflysaucer(actor);
         *(f32 *) (data + 0x1C) = height;
-        func_800EE7F8(offset.f, rot);
+        ml_vec3f_copy(offset.f, rot);
         offset.pos.z += height;
         switch (data[0x24]) {
             case 2:
                 if (shadow_b) {
                     anim_a = func_80104200(*(s16 *) data);
                     func_800EF6A8(pos_a.f, rot, 0.0f, 105.0f, 8.0f);
-                    func_800EF04C(pos_a.f, pos);
+                    ml_vec3f_add(pos_a.f, pos);
                     func_8008B304(anim_a);
                     func_800DF41C(func_8008C27C(func_8008AEDC(anim_a)));
                     func_800DF440(0);
@@ -1711,7 +1711,7 @@ case 5:
                     anim_b = func_80104200(*(s16 *) data);
                     func_800EF6A8(pos_b.f, rot, 0.0f, *(f32 *) (data + 0x10) + 35.0f,
                                   15.0f);
-                    func_800EF04C(pos_b.f, pos);
+                    ml_vec3f_add(pos_b.f, pos);
                     func_8008B304(anim_b);
                     func_800DF41C(func_8008C27C(func_8008AEDC(anim_b)));
                     func_800DF440(0);
@@ -1723,7 +1723,7 @@ case 5:
         if (data[0x24] == 2 && shadow_a) {
             anim_c = func_80104200(*(s16 *) (data + 2));
             func_800EF6A8(pos_c.f, rot, 0.0f, 105.0f, 11.0f);
-            func_800EF04C(pos_c.f, pos);
+            ml_vec3f_add(pos_c.f, pos);
             func_8008B304(anim_c);
             func_800DF41C(func_8008C27C(func_8008AEDC(anim_c)));
             func_800DF440(0);
@@ -1737,7 +1737,7 @@ case 5:
     void func_808035C4_chflysaucer(actor, gfx) Actor *actor;
     u32 *gfx;
     {
-        extern void func_800EFA4C(f32 *, f32, f32, f32);
+        extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
         f32 pos[3];
         f32 rot[3];
         f32 focus[3];
@@ -1745,35 +1745,35 @@ case 5:
         u8 *data;
         f32 mirror[3];
         s32 model;
-        data = (u8 *) func_80100094(actor, 0);
+        data = (u8 *) actor_getAdditionalMem(actor, 0);
         func_800DF744(1, 0);
         if (1) {
         }
         switch (data[0x24]) {
             case 2:
                 func_800E41CC();
-                func_800EFA4C(focus, 0.0f, 0.0f, 300.0f);
-                func_800EFD24(up);
+                ml_vec3f_assign_value(focus, 0.0f, 0.0f, 300.0f);
+                ml_vec3f_clear(up);
                 func_800E3BAC(focus);
                 func_800E3C30(up);
                 func_800E3CE8();
                 func_800E44FC(gfx);
-                func_800EFA4C(rot, -10.0f, -180.0f, 0.0f);
-                func_800EFA4C(pos, 0, -180.0f, 163.0f);
+                ml_vec3f_assign_value(rot, -10.0f, -180.0f, 0.0f);
+                ml_vec3f_assign_value(pos, 0, -180.0f, 163.0f);
                 break;
             case 1:
-                func_800EE7F8(rot, actor->rotation);
-                func_800EE7F8(mirror, actor->rotation);
+                ml_vec3f_copy(rot, actor->rotation);
+                ml_vec3f_copy(mirror, actor->rotation);
                 mirror[2] = -mirror[2];
                 func_800EF6A8(pos, mirror, 0, -180.0f, 0);
-                func_800EF04C(pos, actor->position);
+                ml_vec3f_add(pos, actor->position);
                 rot[2] = -rot[2];
                 break;
             case 0:
                 func_800DF744(1, 1);
             case 3:
-                func_800EE7F8(pos, actor->position);
-                func_800EE7F8(rot, actor->rotation);
+                ml_vec3f_copy(pos, actor->position);
+                ml_vec3f_copy(rot, actor->rotation);
                 rot[2] = -rot[2];
         }
         if (!actor->unk64_20) {
@@ -1806,8 +1806,8 @@ case 5:
     {
         f32 roll;
 
-        roll = func_800DC0C0();
-        if (func_800DA298(0x6E9))
+        roll = rand_f();
+        if (flag_getValue(0x6E9))
             return 2;
         if (roll < 0.5f)
             return 0;
@@ -1831,8 +1831,8 @@ case 5:
         target->rotation[0] = -dir[0];
         target->unk79_4 = tier;
         func_800EF6A8(target->position, dir, 0.0f, 150.0f, 1000.0f);
-        func_800EF04C(target->position, origin);
-        func_800EE7F8((f32 *) ((u8 *) target + 0x28), origin);
+        ml_vec3f_add(target->position, origin);
+        ml_vec3f_copy((f32 *) ((u8 *) target + 0x28), origin);
         target->unk58 = timer;
     }
 
@@ -1916,7 +1916,7 @@ case 5:
         switch (actor->unk70_10) {
             case 1:
                 if (actor->unk58 > 0.0f)
-                    actor->unk58 -= func_800D8FF8();
+                    actor->unk58 -= time_getDelta();
                 else
                     func_80803BF0_chflysaucer(actor, 2);
                 break;
@@ -1949,7 +1949,7 @@ case 5:
                     score = &D_801275C8;
                     *score = *score + actor->unk79_4 + 1;
                     func_80803BF0_chflysaucer(actor, 2);
-                    func_8010A570(actor);
+                    actor_disableCollision(actor);
                 }
                 if (*(u16 *) ((u8 *) sender + 0x18) & 1) {
                     func_8010114C(sender, 0x98, 0);

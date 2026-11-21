@@ -8,7 +8,7 @@
 // Probably checks whether Kazooie can attack (B pressed).
 int func_80800000_bsledge(u8 *self)
 {
-    return func_8008E23C(self) == 0 && bakey_pressed(self, 9) != 0;
+    return player_isSplitUp(self) == 0 && bakey_pressed(self, 9) != 0;
 }
 
 #else
@@ -31,7 +31,7 @@ s32 func_80800000_bsledge(0)
 
         stick_distance = bastick_distance(self);
         if (stick_distance == 0.0f) {
-            func_800EFD24(move_dir);
+            ml_vec3f_clear(move_dir);
             return;
         }
         angle = bastick_getAngleRelativeToBanjo(self);
@@ -42,12 +42,12 @@ s32 func_80800000_bsledge(0)
             abs_diff = 180.0f - abs_diff;
         }
         if (mlAbsF(abs_diff) < 10.0f) {
-            func_800EFD24(move_dir);
+            ml_vec3f_clear(move_dir);
             return;
         }
         self->unk15C.word = angle_diff < 0.0f ? 1 : -1;
         angle_diff = -self->unk15C.word * 90.0f;
-        speed = func_800F1214(stick_distance, 40.0f, 200.0f);
+        speed = ml_mapNormal_f(stick_distance, 40.0f, 200.0f);
         move_dir[1] = 0.0f;
         func_800EFCD8(move_dir, ledge_dir + angle_diff, speed);
     }
@@ -107,13 +107,13 @@ s32 func_80800000_bsledge(0)
         unk_0 = self->unk168.bytes[0];
         self->unk168.bytes[0]--;
         if (unk_0 == 0) {
-            self->unk168.bytes[0] = func_800DC128(1, 3);
+            self->unk168.bytes[0] = rand_iBounded(1, 3);
             unk_0 = D_80801340_bsledge[self->unk168.bytes[1]];
             self->unk168.bytes[1]++;
             if (self->unk168.bytes[1] >= 3U) {
                 self->unk168.bytes[1] = 0U;
             }
-            func_8009DF18(self, unk_0, func_800DC178(0.8f, 1.0f), 10000);
+            func_8009DF18(self, unk_0, rand_fBounded(0.8f, 1.0f), 10000);
         }
     }
 
@@ -140,7 +140,7 @@ s32 func_808003D0_bsledge(0)
 
     s32 func_80800450_bsledge(PlayerState * self)
     {
-        return func_8009BB5C(self) > 0.0f;
+        return baphysics_get_horizontal_velocity(self) > 0.0f;
     }
 
     void func_80800488_bsledge(PlayerState * self, f32 move_dir[3])
@@ -201,7 +201,7 @@ s32 func_808003D0_bsledge(0)
         }
         if (baanim_getTimer(self) > 0.6329f) {
             func_80800040_bsledge(self, move_dir);
-            if (func_800EEF24(move_dir) != 0) {
+            if (ml_vec3f_is_not_zero(move_dir) != 0) {
                 next_state = BS_STATE_A7;
             }
             if (func_808003D0_bsledge(self) != 0) {
@@ -396,7 +396,7 @@ s32 func_808003D0_bsledge(0)
     // Next fidget id; Banjo alone uses a different table.
     s32 func_80800D24_bsledge(PlayerState * self)
     {
-        if (func_800A3274(self) == TRANSFORM_A_BANJO) {
+        if (player_getTransformation(self) == TRANSFORM_A_BANJO) {
             return func_80800CF4_bsledge(self, D_80801390_bsledge, 5);
         }
 

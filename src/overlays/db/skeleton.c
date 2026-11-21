@@ -13,8 +13,8 @@ typedef struct {
     s16 unk_6;
     DbSkeletonJoint joints[1];
 } DbSkeleton;
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EFD24(f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_clear(f32 *);
 
 typedef struct {
     u8 pad_0[0xC];
@@ -49,11 +49,11 @@ s32 dbskeleton_entrypoint_2(DbSkeleton *skeleton, s32 bone_id, f32 *out_pos)
     end = (DbSkeletonJoint *) (skeleton->joint_count * sizeof(DbSkeletonJoint) + (u8 *) skeleton + 8);
     for (; joint < end; joint++) {
         if (bone_id == joint->bone_id) {
-            func_800EE7F8(out_pos, joint->pos);
+            ml_vec3f_copy(out_pos, joint->pos);
             return 1;
         }
     }
-    func_800EFD24(out_pos);
+    ml_vec3f_clear(out_pos);
     return 0;
 }
 

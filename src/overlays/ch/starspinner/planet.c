@@ -5,9 +5,9 @@
 
 extern void *D_80800260_chstarspinnerplanet;
 extern int D_808002A8_chstarspinnerplanet[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F15F8(f32, f32, f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern u8 D_808002F0_chstarspinnerplanet[];
 extern void func_80108A30(s32, void *, f32, s32);
 
@@ -26,29 +26,29 @@ void func_80800018_chstarspinnerplanet(Actor *actor)
 {
     f32 dt;
 
-    if (func_800DA298(0)) {
-        dt = func_800D8FF8();
+    if (flag_getValue(0)) {
+        dt = time_getDelta();
         *(f32 *) &actor->actorData[5] =
             func_800F15F8(*(f32 *) &actor->actorData[5], 20.0f, 0.5f);
         *(f32 *) &actor->actorData[4] =
             func_800F15F8(*(f32 *) &actor->actorData[4], 40.0f, 0.8f);
         actor->rotation[1] =
-            func_800136E4(actor->rotation[1] + *(f32 *) &actor->actorData[5] * dt);
+            ml_normalizeAngle_f(actor->rotation[1] + *(f32 *) &actor->actorData[5] * dt);
         actor->rotation[0] =
-            func_800136E4(actor->rotation[0] + *(f32 *) &actor->actorData[4] * dt);
+            ml_normalizeAngle_f(actor->rotation[0] + *(f32 *) &actor->actorData[4] * dt);
     }
-    _subaddieaudioloop_entrypoint_4(actor, actor->position, func_800DA298(0),
+    _subaddieaudioloop_entrypoint_4(actor, actor->position, flag_getValue(0),
                                     D_808002F0_chstarspinnerplanet);
 }
 
 // Init: grey tint, culled outside the Star Spinner map.
 int func_808000E4_chstarspinnerplanet(s32 actor)
 {
-    if (func_800DA298(0xEA) != 0 || _glcutDll_entrypoint_20() != 0) {
-        func_800DA544(0);
+    if (flag_getValue(0xEA) != 0 || _glcutDll_entrypoint_20() != 0) {
+        flag_setValueTrue(0);
     }
     func_80108A30(0x335, actor + 4, 0, 0x32);
-    if (func_800EA05C() != 0xE6) {
+    if (map_getCurrent() != 0xE6) {
         func_8010A624(actor);
     }
     _subaddiefade_entrypoint_12(actor, 0xA0, 0xA0, 0xA0);
@@ -58,21 +58,21 @@ int func_808000E4_chstarspinnerplanet(s32 actor)
 void func_80800170_chstarspinnerplanet(Actor *actor)
 {
     f32 dt;
-    if (func_800DA298(0)) {
-        dt = func_800D8FF8();
+    if (flag_getValue(0)) {
+        dt = time_getDelta();
         *(f32 *) &actor->actorData[5] =
             func_800F15F8(*(f32 *) &actor->actorData[5], 25.0f, 0.6f);
         actor->rotation[1] =
-            func_800136E4(actor->rotation[1] - *(f32 *) &actor->actorData[5] * dt);
+            ml_normalizeAngle_f(actor->rotation[1] - *(f32 *) &actor->actorData[5] * dt);
     }
 }
 
 void func_808001E8_chstarspinnerplanet(s32 actor)
 {
-    if ((func_800DA298(0xEA) != 0) || (_glcutDll_entrypoint_20() != 0)) {
-        func_800DA544(0);
+    if ((flag_getValue(0xEA) != 0) || (_glcutDll_entrypoint_20() != 0)) {
+        flag_setValueTrue(0);
     }
-    if (func_800EA05C() != 0xE6) {
+    if (map_getCurrent() != 0xE6) {
         func_8010A624(actor);
     }
     _subaddiefade_entrypoint_12(actor, 0xA0, 0xA0, 0xA0);

@@ -23,7 +23,7 @@ void bavan_entrypoint_1(PlayerState *self)
 {
     f32 horn_pos[3];
     func_8009DE38(self, 0x505, 1.0f);
-    func_8009C128(self, horn_pos);
+    player_getCoords(self, horn_pos);
     func_801013A8(horn_pos, 0x19, self->unk184);
 }
 
@@ -73,7 +73,7 @@ void bavan_entrypoint_8(PlayerState *self)
     f32 pos[3];
     f32 dt;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     self->van->unk8 += self->van->unkC * dt;
     self->van->unk0 = func_800F15F8(self->van->unk0, self->van->unk4, dt * 200.0f);
     model = func_80092AD8(self);
@@ -82,7 +82,7 @@ void bavan_entrypoint_8(PlayerState *self)
     func_800E0AFC(model, 0x2B, 1.0f, self->van->unk8, self->van->unk0, 0.0f);
     func_800E0AFC(model, 0x2C, 1.0f, self->van->unk8, 0.0f, 0.0f);
     func_800E0AFC(model, 0x2D, 1.0f, self->van->unk8, 0.0f, 0.0f);
-    func_8009C128(self, pos);
+    player_getCoords(self, pos);
     func_800C368C(self->van->unk10, 0);
     func_800C334C(self->van->unk10, 0x40);
     func_800C31DC(self->van->unk10, self->van->unk14);

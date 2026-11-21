@@ -18,8 +18,8 @@ typedef struct {
     u8 visible;
     u32 pad_18;
 } LightEntry29;
-extern void func_800EE88C(f32 *, s32 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern void ml_vec3s_to_vec3f(f32 *, s32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 s32 gclightsDll_entrypoint_4();
 s32 gclightsDll_entrypoint_5();
 
@@ -120,8 +120,8 @@ s32 gclightsDll_entrypoint_3(Vector **lights, f32 *pos)
     nearest = 0;
     for (light = begin; light < end; light++) {
         if (light->active && light->enabled && light->visible) {
-            func_800EE88C(light_pos, light->position);
-            dist = func_800EEAD4(pos, light_pos);
+            ml_vec3s_to_vec3f(light_pos, light->position);
+            dist = ml_vec3f_distance(pos, light_pos);
             if (!nearest || dist < nearest_dist) {
                 nearest = light;
                 nearest_dist = dist;
@@ -165,7 +165,7 @@ s32 gclightsDll_entrypoint_4(void)
 s32 gclightsDll_entrypoint_5(color)
 s32 color;
 {
-    func_800EE830(func_800C911C() + 0x10, color);
+    ml_vec3i_copy(func_800C911C() + 0x10, color);
 }
 
 // TU-NOTE: the overlay .data is defined here in C. Values are taken from the ROM.

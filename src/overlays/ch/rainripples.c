@@ -3,13 +3,13 @@
 #include "common.h"
 
 extern u32 D_80800290_chrainripples[];
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern s32 func_800BEF00(f32 *, f32 *, f32 *, s32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern s32 D_808002D8_chrainripples[];
-extern f32 func_800D8FF8(void);
-extern f32 func_800DC178(f32, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern f32 time_getDelta(void);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 f32 func_808001FC_chrainripples();
 
 char *chrainripples_entrypoint_0()
@@ -36,7 +36,7 @@ void func_80800040_chrainripples(Actor *actor)
     f32 tmp;
     weather = func_800B7C98();
     if (weather && _fxrain_entrypoint_3(weather)) {
-        tmp = func_800D8FF8();
+        tmp = time_getDelta();
         count = (s32) ((f32) actor->unk74_7 * tmp);
         point_count = func_800CC5F4((*(u32 *) ((u8 *) actor + 0x70) >> 25) - 1);
         emitter = 0;
@@ -45,9 +45,9 @@ void func_80800040_chrainripples(Actor *actor)
         for (i = 0; i < count; i++) {
             point = (u8 *) func_800CC63C((*(u32 *) ((u8 *) actor + 0x70) >> 25) - 1,
                                          actor->actorData[4]);
-            func_800EE7F8(pos, point);
-            tmp = func_800DC178(0.0f, 359.0f);
-            func_800EF1B8(pos, tmp, func_800DC178(0.0f, *(s16 *) (point + 0xC)));
+            ml_vec3f_copy(pos, point);
+            tmp = rand_fBounded(0.0f, 359.0f);
+            ml_translateAngleDist(pos, tmp, rand_fBounded(0.0f, *(s16 *) (point + 0xC)));
             pos[1] = ((f32 *) actor->actorData)[5];
             func_800BABB8(emitter, pos, 0, 1.0f, &D_808002D8_chrainripples);
             actor->actorData[4]++;
@@ -64,8 +64,8 @@ Actor *actor;
     f32 start[3];
     f32 end[3];
     f32 hit[3];
-    func_800EE7F8(start, actor->position);
-    func_800EE7F8(end, actor->position);
+    ml_vec3f_copy(start, actor->position);
+    ml_vec3f_copy(end, actor->position);
     start[1] += 100.0f;
     end[1] -= 100.0f;
     if (func_800BEF00(start, end, hit, 0x1F00)) {

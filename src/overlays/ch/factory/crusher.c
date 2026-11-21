@@ -4,14 +4,14 @@
 
 extern int D_80800A50_chfactorycrusher[];
 extern int D_80800A98_chfactorycrusher[];
-extern void *func_80100094(Actor *, u32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern void func_800EF934(f32 *, f32 *, f32);
-extern f32 func_800F13F0(f32, f32);
-extern f32 func_800F0E00(f32, f32);
-extern s32 func_800F54E4(void);
+extern f32 ml_min_f(f32, f32);
+extern f32 ml_max_f(f32, f32);
+extern s32 character_getActiveIndex(void);
 extern Actor *_subaddiefind_entrypoint_1(Actor *, s32, s32, s32);
-extern void func_800EE780(f32 *, f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 extern void func_800F4D18(u32, f32 *, f32 *);
 extern void func_800EFE50(u8 *, u8 *, u8 *, f32);
 extern u8 D_80800AE0_chfactorycrusher[];
@@ -43,18 +43,18 @@ void func_80800018_chfactorycrusher(Actor *actor)
     f32 box_max[3];
     f32 *bounds;
 
-    func_800EE7F8(actor->actorData, actor->position);
-    func_800EE7F8((u8 *) actor + 0x28, actor->position);
-    func_800EF1B8((f32 *) ((u8 *) actor + 0x28), actor->rotation[1], 500.0f);
+    ml_vec3f_copy(actor->actorData, actor->position);
+    ml_vec3f_copy((u8 *) actor + 0x28, actor->position);
+    ml_translateAngleDist((f32 *) ((u8 *) actor + 0x28), actor->rotation[1], 500.0f);
     actor->unk58 = 0.0f;
     func_8010A63C(actor);
-    bounds = func_80100094(actor, 0);
+    bounds = actor_getAdditionalMem(actor, 0);
     if (func_80104004(actor, box_min, box_max)) {
         func_800EF934(box_min, box_min, actor->rotation[1]);
         func_800EF934(box_max, box_max, actor->rotation[1]);
         for (i = 0; i < 3; i++) {
-            bounds[i] = func_800F13F0(box_min[i], box_max[i]);
-            bounds[i + 3] = func_800F0E00(box_min[i], box_max[i]);
+            bounds[i] = ml_min_f(box_min[i], box_max[i]);
+            bounds[i + 3] = ml_max_f(box_min[i], box_max[i]);
         }
     }
     if (actor->unk74_7 != 0x32) {
@@ -82,25 +82,25 @@ void func_80800150_chfactorycrusher(Actor *actor)
     f32 shake_scale;
     s32 retract_done;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     partner = func_80800898_chfactorycrusher(actor);
     switch (actor->unk70_10) {
         case 1:
-            if (!func_800DA298(0x329) && !actor->unk64_19 && !*(s32 *) (data + 0x18) &&
-                func_800D90A4(&actor->unk58)) {
+            if (!flag_getValue(0x329) && !actor->unk64_19 && !*(s32 *) (data + 0x18) &&
+                timer_reachedZero_dupe(&actor->unk58)) {
                 actor->unk64_20 = 0;
                 in_corridor = func_80800738_chfactorycrusher(actor, player_pos);
                 if (in_corridor) {
-                    if (func_800F64A4(func_800F54E4(), 0x10000) ||
-                        func_800F5578(func_800F54E4()) >= 2) {
+                    if (character_includedInTransformMask(character_getActiveIndex(), 0x10000) ||
+                        character_getCurrentHealth(character_getActiveIndex()) >= 2) {
                         cutscene_id = ((f32 *) actor->actorData)[0] < player_pos[0] ? 0x22 : 0x1E;
                         _capod_entrypoint_13(actor->unk0, 0, cutscene_id, 0);
                         actor->unk64_19 = 1;
                     }
-                    player = func_800F54E4();
+                    player = character_getActiveIndex();
                     func_800F7F98(player, 1);
                     actor->unk64_20 = 1;
-                    func_80101180(0x3EE, 0xB9, 0);
+                    event_sendToActorsOfType(0x3EE, 0xB9, 0);
                     func_8010A624(actor);
                     func_8010A624(partner);
                 }
@@ -110,7 +110,7 @@ void func_80800150_chfactorycrusher(Actor *actor)
             ((f32 *) actor->actorData)[7] = 0.0f;
             break;
         case 2:
-            slam_done = func_800D9078(&actor->unk58);
+            slam_done = timer_reachedZero(&actor->unk58);
             ((f32 *) actor->actorData)[7] =
                 func_800F12D4(actor->unk58, 0.0f, 0.25f, 1.0f, 0.0f);
             func_808008B8_chfactorycrusher(actor, ((f32 *) actor->actorData)[7]);
@@ -124,7 +124,7 @@ void func_80800150_chfactorycrusher(Actor *actor)
                                   2000.0f, 8000.0f);
                     func_8010D640(cam_pos);
                     shake_scale =
-                        (800.0f / func_800F0E00(800.0f, mlAbsF(cam_pos[2] - 4000.0f))) * 2.75f;
+                        (800.0f / ml_max_f(800.0f, mlAbsF(cam_pos[2] - 4000.0f))) * 2.75f;
                     if (shake_scale > 0.25f) {
                         func_80018820(0, shake_scale, 0.35f);
                     }
@@ -137,14 +137,14 @@ void func_80800150_chfactorycrusher(Actor *actor)
             }
             break;
         case 3:
-            if (func_800D90A4(&actor->unk58)) {
+            if (timer_reachedZero_dupe(&actor->unk58)) {
                 func_80101FDC(actor, 4);
                 actor->unk58 = 1.5f;
             }
             ((f32 *) actor->actorData)[7] = 1.0f;
             break;
         case 4:
-            retract_done = func_800D9078(&actor->unk58);
+            retract_done = timer_reachedZero(&actor->unk58);
             ((f32 *) actor->actorData)[7] = func_800F12D4(actor->unk58, 0.0f, 1.5f, 0.0f, 1.0f);
             func_808008B8_chfactorycrusher(actor, ((f32 *) actor->actorData)[7]);
             func_808008B8_chfactorycrusher(partner, ((f32 *) actor->actorData)[7]);
@@ -173,7 +173,7 @@ s32 func_80800580_chfactorycrusher(Actor *actor, s32 msg, s32 arg)
     u8 *data;
     Actor *partner;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x95:
             partner = _subaddiefind_entrypoint_1(actor, 0x3BA, -1, 0);
@@ -187,8 +187,8 @@ s32 func_80800580_chfactorycrusher(Actor *actor, s32 msg, s32 arg)
                 partner = func_80800898_chfactorycrusher(actor);
                 actor->unk64_19 = 0;
                 partner->unk64_19 = actor->unk64_19;
-                func_800F7F98(func_800F54E4(), 0);
-                func_80101180(0x3EE, 0xBA, 0);
+                func_800F7F98(character_getActiveIndex(), 0);
+                event_sendToActorsOfType(0x3EE, 0xBA, 0);
             }
             return 3;
         default:
@@ -213,10 +213,10 @@ void func_808006CC_chfactorycrusher(Actor *actor)
     f32 box_min[3];
     f32 box_max[3];
 
-    bounds = func_80100094(actor, 0);
-    func_800EE780(box_min, bounds, actor->position);
-    func_800EE780(box_max, bounds + 3, actor->position);
-    func_800F4D18(func_800F54E4(), box_min, box_max);
+    bounds = actor_getAdditionalMem(actor, 0);
+    ml_vec3f_sum(box_min, bounds, actor->position);
+    ml_vec3f_sum(box_max, bounds + 3, actor->position);
+    func_800F4D18(character_getActiveIndex(), box_min, box_max);
 }
 
 // Is the player in the crusher corridor?
@@ -224,9 +224,9 @@ s32 func_80800738_chfactorycrusher(actor, player_pos)
 Actor *actor;
 f32 *player_pos;
 {
-    if (!func_800F6478(func_800F54E4()))
+    if (!func_800F6478(character_getActiveIndex()))
         return 0;
-    func_800F5A00(func_800F54E4(), player_pos);
+    character_getCoords(character_getActiveIndex(), player_pos);
     if (player_pos[0] > -2350.0f && player_pos[0] < 3550.0f && player_pos[2] > 3400.0f &&
         player_pos[2] < 4600.0f)
         return 1;
@@ -238,10 +238,10 @@ int func_80800800_chfactorycrusher(Actor *actor)
 {
     s32 *data;
     s32 player;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (actor->unk64_20) {
-        player = func_800F54E4();
-        if (func_800F5578(player) == 1 && !func_800F64A4(player, 0x10000)) {
+        player = character_getActiveIndex();
+        if (character_getCurrentHealth(player) == 1 && !character_includedInTransformMask(player, 0x10000)) {
             func_800F7F98(player, 0);
             data[6] = 1;
         }
@@ -269,11 +269,11 @@ void func_808008F0_chfactorycrusher(Actor *actor)
     s32 player;
     Actor *partner;
 
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     partner = (Actor *) func_80800898_chfactorycrusher(actor);
     own_z = actor->position[2];
     partner_z = partner->position[2];
-    func_800F5A00(player, player_pos);
+    character_getCoords(player, player_pos);
 
 if (player_pos[2] < partner_z) {
     player_pos[2] = partner_z;

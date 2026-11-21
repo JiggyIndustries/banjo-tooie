@@ -14,11 +14,11 @@ extern Actor *func_80108474(s32, f32 *, s32);
 extern int D_80800FB0_chtoxicroombits[];
 extern int D_80801004_chtoxicroombits[];
 extern u8 D_80801005_chtoxicroombits[];
-extern void func_800DA7A8();
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void flag_setMultipleValue();
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void _chmrtannoy_entrypoint_0();
 extern Actor *func_80106790(Unk80132ED0 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 D_80801028_chtoxicroombits[];
 extern int D_80801034_chtoxicroombits[];
 extern void func_800E2588();
@@ -26,8 +26,8 @@ extern void func_800E2AA4();
 extern f32 func_800138D0(f32);
 extern f32 mlAbsF(f32);
 extern s32 _subaddiefind_entrypoint_4(s32, Actor **, s32);
-extern f32 func_800D91B8(f32 *);
-extern f32 func_800D8FF8(void);
+extern f32 timer_countUp(f32 *);
+extern f32 time_getDelta(void);
 extern f32 func_80103EF4(Actor *);
 extern f32 func_80103EAC(Actor *);
 extern void _subaddieaudioloop_entrypoint_0(Actor *, f32);
@@ -54,20 +54,20 @@ s32 func_80800000_chtoxicroombits(Actor *actor, s32 msg, s32 arg)
             _subaddieaudioquick_entrypoint_2(actor, pos, &D_80800FA0_chtoxicroombits);
             if (*(u16 *) ((u8 *) actor->unk0 + 0x14) == 0x884) {
                 func_800BBCB8(pos, NULL, 1.0f, 5, &D_80800F54_chtoxicroombits);
-                if (!func_800DA298(0x1BD)) {
-                    func_800DA544(0x1BD);
+                if (!flag_getValue(0x1BD)) {
+                    flag_setValueTrue(0x1BD);
                     func_80108B04(actor, 0);
-                    func_80101180(0x3A7, 10, 1);
-                    func_80101180(0x3EB, 0x34, 0);
+                    event_sendToActorsOfType(0x3A7, 10, 1);
+                    event_sendToActorsOfType(0x3EB, 0x34, 0);
                 }
             } else {
                 func_800BBCB8(pos, NULL, 1.0f, 5, &D_80800F0C_chtoxicroombits);
-                if (!func_800D0A9C(0x38, 1)) {
+                if (!collectable_isSpawned(0x38, 1)) {
                     func_808004C8_chtoxicroombits(func_808004F0_chtoxicroombits() - 1);
                     if (!func_808004F0_chtoxicroombits()) {
                         func_800FC6B0(0x10);
-                        func_800D1000(0x38, 1, pos, 5, 0);
-                        func_80101180(0x3EB, 0x34, 1);
+                        collectable_spawnItem(0x38, 1, pos, 5, 0);
+                        event_sendToActorsOfType(0x3EB, 0x34, 1);
                     } else {
                         func_800FC6B0(0xE);
                     }
@@ -94,7 +94,7 @@ void func_808001D4_chtoxicroombits(Actor *actor, s32 unk_1)
     f32 vec[3];
     f32 blend;
 
-    t = func_800F10B4(actor->position[2], 2000.0f, -2000.0f, 0.0f, 1.0f);
+    t = ml_map_f(actor->position[2], 2000.0f, -2000.0f, 0.0f, 1.0f);
     actor->position[1] = func_800138D0(t * 360.0f * 18.0f) * 3.0f + 395.0f;
     *(f32 *) ((u8 *) actor + 0x44) = func_800138D0(t * 360.0f * 18.0f);
     func_80101870(actor, unk_1);
@@ -112,9 +112,9 @@ void func_808001D4_chtoxicroombits(Actor *actor, s32 unk_1)
         } else {
             return;
         }
-        func_800EFA4C(vec, 1.0f - blend, 1.0f - blend, 1.0f);
+        ml_vec3f_assign_value(vec, 1.0f - blend, 1.0f - blend, 1.0f);
         func_800E2588(1);
-        func_800E2AA4(unk_1, func_800D674C(0x9DE), 0, 0, bone_pos, vec);
+        func_800E2AA4(unk_1, asset_load(0x9DE), 0, 0, bone_pos, vec);
     }
 }
 
@@ -139,15 +139,15 @@ f32 func_80800458_chtoxicroombits(void)
 s32 func_808004C8_chtoxicroombits(count)
 s32 count;
 {
-    func_800DA7A8(0x6DF, count, 3);
+    flag_setMultipleValue(0x6DF, count, 3);
 
 }
 
 int func_808004F0_chtoxicroombits()
 {
-    if (!func_800D0A9C(0x38, 1)) {
+    if (!collectable_isSpawned(0x38, 1)) {
         if (_glcutDll_entrypoint_19(0x41) == 0) {
-            return func_800DA564(0x6DF, 3);
+            return flag_getMultipleValue(0x6DF, 3);
         }
     }
 
@@ -159,9 +159,9 @@ void func_80800540_chtoxicroombits(Actor *conveyor)
     s32 i;
     f32 num_steps = 16.0f;
 
-if (!func_800DA298(0x6E2)) {
+if (!flag_getValue(0x6E2)) {
     func_808004C8_chtoxicroombits(6);
-    func_800DA544(0x6E2);
+    flag_setValueTrue(0x6E2);
 }
 
 *(f32 *) ((u8 *) conveyor + 0x34) = func_80800458_chtoxicroombits();
@@ -207,16 +207,16 @@ void func_80800630_chtoxicroombits(Actor *conveyor)
         *(f32 *) &conveyor->actorData[7] = func_80800458_chtoxicroombits();
     }
     _subaddieaudioloop_entrypoint_0(
-        conveyor, func_800F10B4(func_808004F0_chtoxicroombits(), 6.0f, 1.0f, 0.45f, 0.7f));
+        conveyor, ml_map_f(func_808004F0_chtoxicroombits(), 6.0f, 1.0f, 0.45f, 0.7f));
     func_800E3980(player_pos.f);
-    if (player_pos.pos.x > -200.0f && !func_800DA298(0xA04) && func_800DA298(0x1BD)) {
+    if (player_pos.pos.x > -200.0f && !flag_getValue(0xA04) && flag_getValue(0x1BD)) {
         _subaddieaudioloop_entrypoint_1(conveyor, 0x1F40);
     } else {
         _subaddieaudioloop_entrypoint_1(conveyor, 0x55F0);
     }
     _subaddieaudioloop_entrypoint_4(conveyor, conveyor->position, 1,
                                     ((u8 *) D_80801004_chtoxicroombits));
-    if (*(f32 *) &conveyor->actorData[7] / 16 <= func_800D91B8(&conveyor->unk58)) {
+    if (*(f32 *) &conveyor->actorData[7] / 16 <= timer_countUp(&conveyor->unk58)) {
         conveyor->unk58 -= *(f32 *) &conveyor->actorData[7] / 16;
 
 if (--conveyor->unk79_4 == 0) {
@@ -225,12 +225,12 @@ if (--conveyor->unk79_4 == 0) {
 
 }
 in_push_zone = func_80800BE4_chtoxicroombits(conveyor);
-step = (func_800D8FF8() / (*(f32 *) &conveyor->actorData[7] / 16)) * 250.0f;
+step = (time_getDelta() / (*(f32 *) &conveyor->actorData[7] / 16)) * 250.0f;
 for (i = 0; i < product_count; i++) {
     products[i]->position[2] -= step;
 
 if (products[i]->position[2] < -2000.0f) {
-    func_800FFAB0(products[i]);
+    actor_mark_delete(products[i]);
 } else if (in_push_zone) {
 
 unk_0 = func_80103EF4(products[i]);
@@ -238,12 +238,12 @@ _sudeflect_entrypoint_1(products[i]->position, unk_0, 0.0f, func_80103EAC(produc
                         30);
 }
 }
-if (*(f32 *) &conveyor->actorData[0] != 0.0f && func_800D90A4((f32 *) &conveyor->actorData[0])) {
+if (*(f32 *) &conveyor->actorData[0] != 0.0f && timer_reachedZero_dupe((f32 *) &conveyor->actorData[0])) {
     if (conveyor->unk64_19) {
         _capod_entrypoint_13(conveyor->unk0, 0, 5, 0x90);
         *(f32 *) &conveyor->actorData[1] = func_80106790(func_800D0634(0x38, 1))->position[1];
-    } else if (!func_800DA298(0x1BE)) {
-        func_800DA544(0x1BE);
+    } else if (!flag_getValue(0x1BE)) {
+        flag_setValueTrue(0x1BE);
         _capod_entrypoint_13(conveyor->unk0, 0, 3, 0x10);
     }
 }
@@ -273,14 +273,14 @@ void func_80800A2C_chtoxicroombits(Actor *conveyor, void *unk_1)
     s32 i;
     Mass43ToxicVector_80800A2C_chtoxicroombits rot;
     pos.local_0[2] +=
-        func_800F10B4(conveyor->unk58, 0.0f, ((f32 *) conveyor->actorData)[7] / 16, 250.0f, 0.0f);
+        ml_map_f(conveyor->unk58, 0.0f, ((f32 *) conveyor->actorData)[7] / 16, 250.0f, 0.0f);
     for (i = 0; i < 16; i++) {
-        t = func_800F10B4(pos.local_0[2], -2000.0f, 2000.0f, 0.0f, 1.0f);
+        t = ml_map_f(pos.local_0[2], -2000.0f, 2000.0f, 0.0f, 1.0f);
         rot = D_8080101C_chtoxicroombits;
         pos.local_0[1] = func_800138D0((t * 360.0f) * 18.0f) * 3.0f + 395.0f;
         rot.local_0[0] = func_800138D0((t * 360.0f) * 18.0f);
         func_800DF830(1);
-        func_800DE498(unk_1, pos.local_0, rot.local_0, 1.0f, 0, func_800D674C(0x882));
+        func_800DE498(unk_1, pos.local_0, rot.local_0, 1.0f, 0, asset_load(0x882));
         pos.local_0[2] += 250.0f;
     }
 }
@@ -290,11 +290,11 @@ s32 func_80800BE4_chtoxicroombits(Actor *conveyor)
 {
     f32 player_pos[3];
 
-    func_800F5A00(func_800F54E4(), player_pos);
+    character_getCoords(character_getActiveIndex(), player_pos);
     if (-600.0f <= player_pos[0] && player_pos[0] <= -200.0f) {
-        if (func_800F6C5C(func_800F54E4())) {
-            func_800EFA4C(player_pos, 0.0f, 0.0f, -(4000.0f / *(f32 *) &conveyor->actorData[7]));
-            func_800F48BC(func_800F54E4(), player_pos);
+        if (character_isStable(character_getActiveIndex())) {
+            ml_vec3f_assign_value(player_pos, 0.0f, 0.0f, -(4000.0f / *(f32 *) &conveyor->actorData[7]));
+            func_800F48BC(character_getActiveIndex(), player_pos);
         }
         return 1;
     }
@@ -315,10 +315,10 @@ s32 func_80800CB0_chtoxicroombits(Actor *conveyor, s32 msg, s32 arg)
 }
 else
 {
-    if (func_800DA298(0x6AB) == 0) {
+    if (flag_getValue(0x6AB) == 0) {
         _chmrtannoy_entrypoint_0();
         _subaddiedialog_entrypoint_11(conveyor->unk0, 0x133E, 7, conveyor->position, 0xA3);
-        func_800DA544(0x6AB);
+        flag_setValueTrue(0x6AB);
     } else {
 
 func_800CF2D4(4);
@@ -329,7 +329,7 @@ conveyor->unk64_19 = 0;
 return 1;
 case 0xE:
     if (arg == 5) {
-        func_800EE7F8(pos, func_80106790(func_800D0634(0x38, 1))->position);
+        ml_vec3f_copy(pos, func_80106790(func_800D0634(0x38, 1))->position);
         if ((*(f32 *) &conveyor->actorData[1]) < pos[1]) {
             pos[1] = (*(f32 *) &conveyor->actorData[1]);
         } else {
@@ -352,7 +352,7 @@ case 0x3D:
     } else {
         func_80103140(product, 0x884, product->unk0->unk16);
     }
-    product->position[2] -= func_800F10B4((f32) arg, 0.0f, 16.0f, 0.0f, 4000.0f);
+    product->position[2] -= ml_map_f((f32) arg, 0.0f, 16.0f, 0.0f, 4000.0f);
     return 1;
 default:
     return 0;

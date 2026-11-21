@@ -31,9 +31,9 @@ typedef struct {
     s16 count;
 } RouteEntry;
 extern void func_8001B754();
-extern void func_800EE88C(f32 *, void *);
+extern void ml_vec3s_to_vec3f(f32 *, void *);
 extern f32 func_800F1DF4(f32 *, f32 *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern s32 func_80102CF4(Actor *, f32);
 extern void func_80102BF8(Actor *, f32, f32, f32);
 extern s32 func_80102D98(Actor *, s32, s32, s32, f32, f32);
@@ -46,15 +46,15 @@ typedef struct {
     u16 flags;
 } RouteResult1506;
 extern s32 func_800CC61C(s32);
-extern void func_800EEB9C(f32 *, f32, f32);
-extern f32 func_800F13F0(f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern f32 ml_min_f(f32, f32);
 typedef struct {
     u8 center[0xC];
     s16 radius;
 } RoutePlane49;
 extern int func_800F05F8(f32 *, f32 *, RoutePlane49 *, f32, f32 *);
-extern f32 func_800F0E00(f32, f32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern f32 ml_max_f(f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern s32 *func_800BE444(f32 *);
 extern f32 func_800F1DCC(f32, f32);
 typedef struct {
@@ -97,7 +97,7 @@ typedef struct {
 } RouteContactActor;
 extern Actor *func_80106790(Unk80132ED0 *);
 extern f32 func_800EC708(Unk80132ED0 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 typedef struct {
     s32 marker;
     s32 unk_4;
@@ -107,11 +107,11 @@ typedef struct {
     f32 center[3];
     f32 radius;
 } Broad42RouteSphere;
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern Broad42RouteRecord *func_800E9E88(s32);
 extern Broad42RouteRecord *func_800E9EB4(s32);
 extern f32 func_8008FE3C(f32 *);
-extern void func_800EF11C(f32 *, void *);
+extern void ml_vec3f_add_3s(f32 *, void *);
 extern f32 func_800EFBFC(f32 *, f32 *);
 typedef struct {
     u8 pad_0[0x60];
@@ -308,8 +308,8 @@ void func_808005B0_subaddierouteDll(Actor *actor, void *target, f32 unk_2, f32 u
                                     f32 unk_4)
 {
     f32 target_pos[3];
-    func_800EE88C(target_pos, target);
-    actor->unk54 = func_800136E4(func_800F1DF4(actor->position, target_pos) + 180.0f);
+    ml_vec3s_to_vec3f(target_pos, target);
+    actor->unk54 = ml_normalizeAngle_f(func_800F1DF4(actor->position, target_pos) + 180.0f);
     if (!func_80102CF4(actor, 40.0f)) {
         func_80102BF8(actor, unk_2, unk_3, unk_4);
     }
@@ -350,13 +350,13 @@ s32 func_808006D0_subaddierouteDll(Actor *actor, s32 result, f32 yaw, f32 dist,
     count = func_800CC61C(route);
     if (!count)
         return 1;
-    func_800EEB9C(step, yaw, dist);
+    ml_vec3f_getVecFromYaw(step, yaw, dist);
     for (i = count - 1; i >= 0; i--) {
         zone = (RouteSphere1506 *) func_800CC684(route, i);
         if (func_800F05F8(actor->position, step, zone->center, zone->radius,
                           t) == 2 &&
             t[0] >= 0.0f && t[1] >= 0.0f &&
-            func_800F13F0(t[0], t[1]) < 1.0f) {
+            ml_min_f(t[0], t[1]) < 1.0f) {
             ((RouteResult1506 *) result)->flags |= 2;
             return 0;
         }
@@ -381,9 +381,9 @@ s32 func_80800828_subaddierouteDll(Actor *actor, u8 *result, f32 yaw, f32 dist,
     RoutePlane49 *zone;
     node = ((*(u32 *) ((u8 *) actor + 0x70) << 22) >> 26) - 1;
     route = (*(u32 *) ((u8 *) actor + 0x70) >> 25) - 1;
-    func_800EE7F8(pos, actor->position);
-    func_800EEB9C(step, yaw, dist);
-    func_800EE7F8(pos, actor->position);
+    ml_vec3f_copy(pos, actor->position);
+    ml_vec3f_getVecFromYaw(step, yaw, dist);
+    ml_vec3f_copy(pos, actor->position);
     end[0] = pos[0] + step[0];
     end[2] = pos[2] + step[2];
     B_808018E0_subaddierouteDll[0] = node;
@@ -400,7 +400,7 @@ s32 func_80800828_subaddierouteDll(Actor *actor, u8 *result, f32 yaw, f32 dist,
                     return 1;
                 break;
             case 2:
-                t[0] = func_800F0E00(t[0], t[1]);
+                t[0] = ml_max_f(t[0], t[1]);
                 if (t[0] < 0.0f)
                     return 1;
                 break;
@@ -434,9 +434,9 @@ s32 func_80800A74_subaddierouteDll(Actor *actor, u8 *result, f32 yaw, f32 dist,
                        ((*(u32 *) ((u8 *) actor + 0x70) << 22) >> 26) - 1)) {
         return 1;
     }
-    func_800EE7F8(from, actor->position);
-    func_800EE7F8(to, actor->position);
-    func_800EF1B8(to, yaw, dist);
+    ml_vec3f_copy(from, actor->position);
+    ml_vec3f_copy(to, actor->position);
+    ml_translateAngleDist(to, yaw, dist);
     from[1] += 0.6f * func_800EC708(actor->unk0);
     to[1] = from[1];
     if (func_800BEF00(from, to, hit, actor->unk14)) {
@@ -490,11 +490,11 @@ s32 subaddierouteDll_entrypoint_7(Actor *actor, s32 result, f32 yaw, f32 target,
     angle_b = angle_a;
     i = 4;
     do {
-        angle_a = func_800136E4(angle_a + step_a);
+        angle_a = ml_normalizeAngle_f(angle_a + step_a);
         if (func_8080160C_subaddierouteDll(actor, result, angle_a, dist, flags, cubes)) {
             return 1;
         }
-        angle_b = func_800136E4(angle_b + step_b);
+        angle_b = ml_normalizeAngle_f(angle_b + step_b);
         if (func_8080160C_subaddierouteDll(actor, result, angle_b, dist, flags, cubes)) {
             return 1;
         }
@@ -516,9 +516,9 @@ s32 func_80800D88_subaddierouteDll(Actor *actor, u8 *result, f32 yaw, s32 flags,
     s32 *cube;
 
     radius = func_800EC708(actor->unk0) * 0.7f;
-    func_800EE7F8(pos, actor->position);
-    func_800EF11C(pos, (u8 *) actor->unk0 + 0x1E);
-    func_800EF1B8(pos, yaw, 0.6f * radius);
+    ml_vec3f_copy(pos, actor->position);
+    ml_vec3f_add_3s(pos, (u8 *) actor->unk0 + 0x1E);
+    ml_translateAngleDist(pos, yaw, 0.6f * radius);
     cube = cubes;
     if (cube == NULL) {
         cube = func_800BE444(actor->position);
@@ -530,9 +530,9 @@ s32 func_80800D88_subaddierouteDll(Actor *actor, u8 *result, f32 yaw, s32 flags,
             if (record->flags & 1) {
                 marker = record->marker;
                 if (func_80801784_subaddierouteDll(actor, marker, flags, &sphere)) {
-                    dist_sq = func_800EEB40(pos, sphere.center);
+                    dist_sq = ml_vec3f_distance_sq(pos, sphere.center);
                     if (dist_sq < (radius + sphere.radius) * (radius + sphere.radius)) {
-                        func_800EE940(result, &sphere);
+                        ml_vec3f_to_vec3s(result, &sphere);
                         *(s32 *) (result + 8) = marker;
                         *(u16 *) (result + 6) |= 4;
                         return 1;
@@ -601,7 +601,7 @@ s32 subaddierouteDll_entrypoint_8(Actor *actor, f32 *pos, s32 unk_2, s32 unk_3)
         if (zone->center[1] - zone->half_height < actor->position[1] &&
             actor->position[1] < zone->center[1] + zone->half_height &&
             func_800F0064(zone->center, zone->radius, actor->position)) {
-            func_800EE7F8(actor->position, pos);
+            ml_vec3f_copy(actor->position, pos);
             return 1;
         }
     }
@@ -624,7 +624,7 @@ s32 subaddierouteDll_entrypoint_8(Actor *actor, f32 *pos, s32 unk_2, s32 unk_3)
             return 0;
         }
     }
-    func_800EE7F8(actor->position, pos);
+    ml_vec3f_copy(actor->position, pos);
     return 1;
 }
 
@@ -649,7 +649,7 @@ s32 subaddierouteDll_entrypoint_9(Actor *actor, f32 *pos, s32 unk_2, s32 flags)
         if (func_800F00A4(zone, (f32) *(s16 *) (zone + 0xC), (f32) *(s16 *) (zone + 0xE),
                           (f32) - *(s16 *) (zone + 0xE), actor->position)) {
             if (flags & 2) {
-                func_800EE7F8(actor->position, pos);
+                ml_vec3f_copy(actor->position, pos);
                 return 1;
             }
             if (!func_8010BFA4(actor->position, pos, zone,
@@ -660,7 +660,7 @@ s32 subaddierouteDll_entrypoint_9(Actor *actor, f32 *pos, s32 unk_2, s32 flags)
                 zone = func_800CC684(route, j);
                 if (j != i &&
                     func_800F0064(zone, (f32) *(s16 *) (zone + 0xC), actor->position)) {
-                    func_800EE7F8(actor->position, pos);
+                    ml_vec3f_copy(actor->position, pos);
                     return 1;
                 }
             }
@@ -684,7 +684,7 @@ s32 subaddierouteDll_entrypoint_9(Actor *actor, f32 *pos, s32 unk_2, s32 flags)
             return 0;
         }
     }
-    func_800EE7F8(actor->position, pos);
+    ml_vec3f_copy(actor->position, pos);
     return 1;
 }
 
@@ -701,7 +701,7 @@ s32 func_8080160C_subaddierouteDll(Actor *actor, s32 result, f32 yaw, f32 dist,
         return 0;
     }
     if (!(flags & 0x400) &&
-        !func_80800A74_subaddierouteDll(actor, result, (f32) func_800DC128(-20, 20) + yaw,
+        !func_80800A74_subaddierouteDll(actor, result, (f32) rand_iBounded(-20, 20) + yaw,
                                         dist, flags)) {
         return 0;
     }
@@ -737,8 +737,8 @@ f32 *sphere;
             other_actor = func_80106790((Unk80132ED0 *) other);
             radius = func_800EC708((Unk80132ED0 *) *owner) * 0.7f;
             sphere[3] = radius;
-            func_800EE7F8(sphere, other_actor->position);
-            func_800EF11C(sphere, (u8 *) other + 0x1E);
+            ml_vec3f_copy(sphere, other_actor->position);
+            ml_vec3f_add_3s(sphere, (u8 *) other + 0x1E);
             return 1;
         case 1:
             sphere[3] = func_8008FE3C(sphere) * 4.0f;
@@ -751,8 +751,8 @@ f32 *sphere;
 f32 func_8080183C_subaddierouteDll(Actor *actor, f32 dist)
 {
     f32 value;
-    value = func_800F13F0(dist, func_800EFBFC(actor->position, (f32 *) actor->actorData));
-    return func_800F0E00(value, (actor->scale * 1.2f) * ((RouteClampFlags *) actor)->unk_62);
+    value = ml_min_f(dist, func_800EFBFC(actor->position, (f32 *) actor->actorData));
+    return ml_max_f(value, (actor->scale * 1.2f) * ((RouteClampFlags *) actor)->unk_62);
 }
 
 // TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.

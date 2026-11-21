@@ -115,9 +115,9 @@ typedef struct {
     s16 unk28;
     s16 unk2A;
 } PrintState_800B60C0;
-extern s32 func_800D674C(s32);
+extern s32 asset_load(s32);
 extern void func_800AF5B0(s32, s32 *, s32 *);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800E257C(s32);
 extern void func_800E24F8(s32, s32, s32);
 extern void func_800E2568(s32, s32);
@@ -251,7 +251,7 @@ extern void *vector_end(void *);
 extern s32 vector_size(void *);
 extern void vector_clear(void *);
 extern s32 func_800D3724(s32);
-extern s32 func_800E7188();
+extern s32 string_length();
 extern void func_800E79E8(Gfx **);
 extern void func_800E7A4C(Gfx **);
 extern u8 D_8011A620[];
@@ -536,7 +536,7 @@ void func_800B60C0(Gfx **gfx, f32 *cursor_x, f32 *cursor_y, f32 scale)
     s32 sprite;
     s32 pos[2];
 
-    sprite = func_800D674C(D_80128180.PrintState_800B60C0.unk28);
+    sprite = asset_load(D_80128180.PrintState_800B60C0.unk28);
     func_800AF5B0(sprite, &w, &h);
     quarter_w = w / 4;
     quarter_h = h / 4;
@@ -547,8 +547,8 @@ void func_800B60C0(Gfx **gfx, f32 *cursor_x, f32 *cursor_y, f32 scale)
     x = *cursor_x;
     y = *cursor_y;
     if (D_80128180.PrintState_800B60C0.jitter != 0) {
-        x += func_800DC178(-1.0f, 1.0f) * scale;
-        y += func_800DC178(-1.0f, 1.0f) * scale;
+        x += rand_fBounded(-1.0f, 1.0f) * scale;
+        y += rand_fBounded(-1.0f, 1.0f) * scale;
     }
     y -= (f32) quarter_h * 0.5f * scale;
     pos[0] = (s32) (x * 4.0f);
@@ -604,8 +604,8 @@ void func_800B62CC(Gfx **gfx, u8 ch, f32 *cursor_x, f32 *cursor_y, f32 scale)
         draw_x = *cursor_x;
         draw_y = *cursor_y;
         if (D_80128180.B62CCState.jitter != 0) {
-            draw_x += func_800DC178(-1.0f, 1.0f) * scale;
-            draw_y += func_800DC178(-1.0f, 1.0f) * scale;
+            draw_x += rand_fBounded(-1.0f, 1.0f) * scale;
+            draw_y += rand_fBounded(-1.0f, 1.0f) * scale;
         }
         base_y = draw_y; // jittered baseline, used for the gradient
         draw_x += (advance - glyph->x) * 0.5f * scale;
@@ -751,7 +751,7 @@ void func_800B7448(Gfx **gfx)
                 y = (f32) entry->y;
                 if (entry->background) { // filled box behind the text
                     font_width = func_800D35BC(entry->font);
-                    width = (f32) ((func_800E7188(entry->string) - 1) * font_width);
+                    width = (f32) ((string_length(entry->string) - 1) * font_width);
                     func_800E7828(gfx, D_8011A620);
                     func_800E7778(gfx, 0);
                     func_800E76A4(gfx, 2);

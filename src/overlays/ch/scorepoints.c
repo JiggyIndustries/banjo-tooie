@@ -5,9 +5,9 @@
 extern int D_808003C0_chscorepoints[];
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern f32 func_80013970(f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void *func_800A89F8(void);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern s32 func_800C4C34(void *, f32 *, f32 *, s32 *);
 extern s32 _subaddiefade_entrypoint_0(Actor *);
 typedef struct {
@@ -18,7 +18,7 @@ typedef struct {
     s32 color_id;
     s32 unk_54;
 } ScoreDisplay1581;
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void *func_80108474(s32, f32 *, s32);
 extern int func_800D3DA4(s32);
 extern s32 _chscorepoints_entrypoint_1;
@@ -34,11 +34,11 @@ void func_8080000C_chscorepoints(u8 *popup)
     char text[0x20];
     s32 len;
 
-    func_800E73D4(text);
-    func_800E6DB4(text, *(s32 **) (popup + 0x28));
-    len = func_800E7188(text);
+    string_setNull(text);
+    string_IToA(text, *(s32 **) (popup + 0x28));
+    len = string_length(text);
     func_80100074(popup, 0, len + 1);
-    rare_memcpy(func_80100094(popup, 0), text, len + 1);
+    rare_memcpy(actor_getAdditionalMem(popup, 0), text, len + 1);
     *(f32 *) ((s8 *) popup + 0x58) = 0.8f;
     if (*(s32 *) ((s8 *) popup + 0x2C) & 1) {
         if (*(s32 *) ((s8 *) popup + 0x28) < 0) {
@@ -56,7 +56,7 @@ void func_808000BC_chscorepoints(Actor *actor)
 
     switch (actor->unk70_10) {
         case 1:
-            finished = func_800D9078(&actor->unk58);
+            finished = timer_reachedZero(&actor->unk58);
             ((f32 *) actor->actorData)[6] =
                 func_80013970(func_800F12D4(actor->unk58, 0.0f, 0.8f, 0.0f, 720.0f)) * 50.0f;
             if (finished) {
@@ -66,7 +66,7 @@ void func_808000BC_chscorepoints(Actor *actor)
             break;
         case 2:
             ((f32 *) actor->actorData)[6] = 0.0f;
-            actor->position[1] += func_800D8FF8() * 120.0f;
+            actor->position[1] += time_getDelta() * 120.0f;
     }
 }
 
@@ -83,17 +83,17 @@ void func_8080019C_chscorepoints(Actor *actor, void *gfx)
 
     unk_0 = *(s32 *) &actor->unk54;
     unk_1 = func_800A89F8();
-    func_800B8C50();
-    func_800B8C8C(_subaddiefade_entrypoint_0(actor));
-    func_800B8C98(1);
-    func_800B8CE0(*(s32 *) &actor->unk50);
+    graphics_resetTextParams();
+    graphics_setTextAlpha(_subaddiefade_entrypoint_0(actor));
+    graphics_setTextFont(1);
+    graphics_setTextPattern(*(s32 *) &actor->unk50);
     func_800B7F14(gfx);
     if (unk_0 == -1 || (void *) func_800A940C(unk_0) == unk_1) {
-        func_800EE7F8(world, actor->position);
+        ml_vec3f_copy(world, actor->position);
         world[1] += *(f32 *) &actor->actorData[6];
         projected = func_800C4C34(unk_1, world, screen, &on_screen);
         if (on_screen && projected) {
-            text = func_80100094(actor, 0);
+            text = actor_getAdditionalMem(actor, 0);
             func_800B8E28(gfx, (s32) screen[0], (s32) screen[1], text);
         }
     }
@@ -107,7 +107,7 @@ void chscorepoints_entrypoint_1(s32 value, s32 unk_1, s32 x, s32 y, s32 z,
     f32 pos[3];
     ScoreDisplay1581 *popup;
 
-    func_800EFA4C(pos, (f32) x, (f32) y, (f32) z);
+    ml_vec3f_assign_value(pos, (f32) x, (f32) y, (f32) z);
     popup = func_80108474(0x14E, pos, 0);
     popup->value = value;
     popup->flags = flags;

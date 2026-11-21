@@ -20,11 +20,11 @@ extern void func_800EB800(void);
 extern void func_800E3980(f32 *);
 extern void func_800E3958(f32 *);
 extern void func_800BD64C(s32 *, f32 *);
-extern void func_800EFB58(s32 *, s32 *, s32 *);
-extern void func_800EFD3C(s32 *);
-extern void func_800EFA88(s32 *, s32, s32, s32);
+extern void ml_getdiff_vec3i(s32 *, s32 *, s32 *);
+extern void ml_vec3i_clear(s32 *);
+extern void ml_vec3i_assign_value(s32 *, s32, s32, s32);
 extern s32 func_800BCC58(void);
-extern s32 func_800F0E28(s32, s32);
+extern s32 ml_max_i(s32, s32);
 extern s32 func_800BDC5C(void);
 extern s32 func_800E9DCC();
 extern f32 mlAbsF(f32);
@@ -107,9 +107,9 @@ void func_800D3104(void *unk_0, GridD31 *grid)
     func_800E3980(cam_pos);
     func_800E3958(cam_dir);
     func_800BD64C(cam_cube, cam_pos);
-    func_800EFB58(cam_cube, cam_cube, grid->origin);
-    func_800EFD3C(min_cube);
-    func_800EFA88(max_cube, grid->size[0] - 1, grid->size[1] - 1,
+    ml_getdiff_vec3i(cam_cube, cam_cube, grid->origin);
+    ml_vec3i_clear(min_cube);
+    ml_vec3i_assign_value(max_cube, grid->size[0] - 1, grid->size[1] - 1,
                   grid->size[2] - 1);
     if (!func_800BCC58()) {
         // Along the dominant view axis, trim the range on the side behind the camera.
@@ -126,7 +126,7 @@ void func_800D3104(void *unk_0, GridD31 *grid)
         if (cam_dir[axis] < 0.0f)
             max_cube[axis] = cam_cube[axis];
         else if (axis == 1)
-            min_cube[axis] = func_800F0E28(0, cam_cube[axis] - 1);
+            min_cube[axis] = ml_max_i(0, cam_cube[axis] - 1);
         else
             min_cube[axis] = cam_cube[axis];
     }
@@ -163,7 +163,7 @@ void func_800D34A0()
     s32 ch;
     int index;
 
-    charset_len = func_800E7188(D_8011B580);
+    charset_len = string_length(D_8011B580);
     for (ch = 0; ch != 0x80; ch += 1) {
         index = 0;
         if (charset_len > 0) {
@@ -181,13 +181,13 @@ void func_800D34A0()
     }
 }
 
-s32 func_800D674C(s32 a0);
+s32 asset_load(s32 a0);
 
 // Returns the font texture, loading it on first use.
 s32 func_800D3524(s32 font)
 {
     if (D_8011B560[font].texture == 0) {
-        D_8011B560[font].texture = func_800D674C(D_8011B560[font].asset_id);
+        D_8011B560[font].texture = asset_load(D_8011B560[font].asset_id);
     }
     return D_8011B560[font].texture;
 }

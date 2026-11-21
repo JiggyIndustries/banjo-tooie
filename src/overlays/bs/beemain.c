@@ -5,7 +5,7 @@
 
 extern f32 bastick_getZonePosition(PlayerState *);
 extern s32 bastick_getZone(PlayerState *);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern s32 D_80801260_bsbeemain[];
 extern s32 D_80801270_bsbeemain[];
 extern void _bsbee_entrypoint_1();
@@ -31,7 +31,7 @@ extern s32 _babounce_entrypoint_9(s32);
 extern void bs_setState(s32, s32);
 extern s32 D_808012A0_bsbeemain[];
 extern s32 D_808012B0_bsbeemain[];
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern s32 func_800F1E6C(f32 *, f32 *, f32 *);
 extern void yaw_setIdeal(PlayerState *, f32);
 extern void baphysics_set_target_yaw(PlayerState *, f32);
@@ -44,7 +44,7 @@ extern void func_8009D820(PlayerState *, f32);
 extern void _batimer_set(PlayerState *, s32, f32);
 extern void _ncbadie_entrypoint_3(PlayerState *, f32);
 extern void baanim_setEnd(PlayerState *, f32);
-extern f32 func_800F0E00(f32, f32);
+extern f32 ml_max_f(f32, f32);
 extern void func_8009D3A8(PlayerState *, s32);
 extern void func_8009DF18(PlayerState *, s32, f32, s32);
 extern f32 func_80099A34(Actor *);
@@ -81,7 +81,7 @@ void func_80800058_bsbeemain(PlayerState *param_0)
     if (bastick_getZone(param_0) == 0) {
         baphysics_set_target_horizontal_velocity(param_0, 0.0f);
     } else {
-        baphysics_set_target_horizontal_velocity(param_0, func_800F1214(stick_pos, 30.0f, 375.0f));
+        baphysics_set_target_horizontal_velocity(param_0, ml_mapNormal_f(stick_pos, 30.0f, 375.0f));
     }
 }
 
@@ -460,10 +460,10 @@ void func_80800C28_bsbeemain(PlayerState *param_0)
     anctrl_setPlaybackType(local_0, 1);
     anctrl_start(local_0);
     func_8009FFD8(param_0, 1, 1, 2, 3);
-    func_8009C128(param_0, local_2);
+    player_getCoords(param_0, local_2);
     func_800A32C4(param_0, local_3);
     func_800F1E6C(local_3, local_2, &local_1);
-    yaw_setIdeal(param_0, func_800136E4(local_1 + 180.0f));
+    yaw_setIdeal(param_0, ml_normalizeAngle_f(local_1 + 180.0f));
     yaw_applyIdeal(param_0);
     param_0->unk16C = 250.0f;
     baphysics_set_target_horizontal_velocity(param_0, param_0->unk16C);
@@ -507,11 +507,11 @@ void func_80800E0C_bsbeemain(PlayerState *param_0)
         case 3:
             if (*(f32 *) ((u8 *) param_0 + 0x16C) > 0.0f)
                 *(f32 *) ((u8 *) param_0 + 0x16C) =
-                    func_800F0E00(0.0f, *(f32 *) ((u8 *) param_0 + 0x16C) - 10.0f);
+                    ml_max_f(0.0f, *(f32 *) ((u8 *) param_0 + 0x16C) - 10.0f);
     }
     if (_batimer_decrement(param_0, 0)) {
         if (*(s32 *) ((u8 *) param_0 + 0x160))
-            func_80101180(0x2C4, 0x71, *(s32 *) ((u8 *) param_0 + 0x184));
+            event_sendToActorsOfType(0x2C4, 0x71, *(s32 *) ((u8 *) param_0 + 0x184));
         else
             _basudie_entrypoint_0(param_0);
     }

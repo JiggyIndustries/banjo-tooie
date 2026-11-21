@@ -5,14 +5,14 @@
 extern void *D_80800438_chfactoryworkerwear;
 extern f32 D_80800480_chfactoryworkerwear[];
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
-extern f32 func_800F1214(f32, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 ml_mapNormal_f(f32, f32, f32);
+extern f32 time_getDelta(void);
 extern f32 func_80013970(f32);
 extern void func_800BBCB8(f32 *, s32, f32, s32, void *);
-extern u8 *func_80100094(s32, s32);
+extern u8 *actor_getAdditionalMem(s32, s32);
 extern void func_80101038();
 extern f32 func_80101068(void);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 
 void *chfactoryworkerwear_entrypoint_0()
 {
@@ -24,16 +24,16 @@ s32 mode;
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (mode) {
         case 2:
             *(f32 *) state = actor->scale;
-            func_800EE7F8((f32 *) (state + 4), actor->position);
+            ml_vec3f_copy((f32 *) (state + 4), actor->position);
             func_8010A800(actor, 1);
             break;
         case 3:
-            func_800EE7F8(actor->position, (f32 *) (state + 0x10));
-            actor->rotation[1] = func_800136E4(actor->rotation[1] + 180.0f);
+            ml_vec3f_copy(actor->position, (f32 *) (state + 0x10));
+            actor->rotation[1] = ml_normalizeAngle_f(actor->rotation[1] + 180.0f);
             actor->scale = 1.0f;
             break;
         case 4:
@@ -47,7 +47,7 @@ s32 mode;
 // Despawn handler: clears the stage byte.
 void func_80800100_chfactoryworkerwear(s32 actor)
 {
-    *(u8 *) (func_80100094(actor, 0) + 0x24) = 0;
+    *(u8 *) (actor_getAdditionalMem(actor, 0) + 0x24) = 0;
 }
 
 void func_80800124_chfactoryworkerwear(s32 arg0)
@@ -58,31 +58,31 @@ void func_8080012C_chfactoryworkerwear(Actor *actor)
 {
     u8 *state;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 1:
             break;
         case 2:
             func_800EFE50(actor->position, (f32 *) (state + 4), (f32 *) (state + 0x10),
                           *(f32 *) (state + 0x1C));
-            actor->scale = func_800F1214(*(f32 *) (state + 0x1C), *(f32 *) state, 0.4f);
+            actor->scale = ml_mapNormal_f(*(f32 *) (state + 0x1C), *(f32 *) state, 0.4f);
             break;
         case 3:
-            actor->rotation[2] += *(f32 *) (state + 0x20) * func_800D8FF8();
+            actor->rotation[2] += *(f32 *) (state + 0x20) * time_getDelta();
             break;
         case 4:
             func_800BBCB8(actor->position, 0, 1.0f, 5, D_80800480_chfactoryworkerwear);
             func_800EFE50(actor->position, (f32 *) (state + 4), (f32 *) (state + 0x10),
                           *(f32 *) (state + 0x1C));
             actor->position[1] += func_80013970(*(f32 *) (state + 0x1C) * 180.0f) * 30.0f;
-            actor->scale = func_800F1214(*(f32 *) (state + 0x1C), *(f32 *) state, 0.4f);
+            actor->scale = ml_mapNormal_f(*(f32 *) (state + 0x1C), *(f32 *) state, 0.4f);
     }
 }
 
 int func_80800260_chfactoryworkerwear(Actor *actor, s32 sub_cmd)
 {
     Actor *state;
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     *(u8 *) ((char *) state + 0x24) = sub_cmd;
     switch (sub_cmd) {
         case 1:
@@ -98,14 +98,14 @@ int func_80800260_chfactoryworkerwear(Actor *actor, s32 sub_cmd)
 
 void func_808002E4_chfactoryworkerwear(s32 actor)
 {
-    u8 *state = func_80100094(actor, 0);
+    u8 *state = actor_getAdditionalMem(actor, 0);
     func_80101038(state + 0x10);
     *(f32 *) (state + 0x1C) = func_80101068();
 }
 
 void func_80800320_chfactoryworkerwear(s32 actor)
 {
-    u8 *state = func_80100094(actor, 0);
+    u8 *state = actor_getAdditionalMem(actor, 0);
     *(f32 *) (state + 0x20) = func_80101068();
 }
 

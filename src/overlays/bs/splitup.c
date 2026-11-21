@@ -12,14 +12,14 @@ extern void _baduo_entrypoint_16(s32);
 extern s32 D_80800720_bssplitup[];
 extern void baanim_playForDuration_once(PlayerState *, s32, f32);
 extern f32 yaw_get(PlayerState *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void baphysics_set_horizontal_velocity(PlayerState *, f32, f32);
 extern void func_8009DF18(PlayerState *, s32, f32, s32);
 extern s32 baanim_isStopped();
 extern void bs_setState(s32, s32);
 extern s32 D_80800730_bssplitup[];
 extern s32 D_80800740_bssplitup[];
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern void baanim_playForDuration_onceSmooth(PlayerState *, s32, f32);
 extern void _subaddiefind_entrypoint_5(s32, Actor **, s32, f32 *, f32, f32 (*)(f32 *, f32 *));
 extern f32 baanim_getTimer(PlayerState *);
@@ -28,7 +28,7 @@ extern void _bamovegoto_entrypoint_7(PlayerState *, f32);
 // Banjo split: switch control to Banjo and close the backpack.
 void bssplitup_entrypoint_0(s32 player)
 {
-    func_800A3410(player, 0xA);
+    player_setTransformation(player, 0xA);
     _bapackctrl_entrypoint_5(player, 3);
     baanim_playForDuration_onceSmooth(player, 0xA2, 2.2f);
     func_8009FFD8(player, 1, 1, 3, 2);
@@ -43,7 +43,7 @@ void bssplitup_entrypoint_1(u8 *player)
     next_state = 0;
     if (baanim_isStopped() != 0) {
         next_state = 1;
-        if (func_800F54E4() != *(s32 *) ((s8 *) player + 0x184)) {
+        if (character_getActiveIndex() != *(s32 *) ((s8 *) player + 0x184)) {
             func_800F457C(player, 2);
         }
     }
@@ -81,9 +81,9 @@ s32 phase;
             func_8009DF18(player, 0x4592, 1.0f, 0x6D60);
             break;
         case 2:
-            func_8009C128(player, &pos[1]);
-            _subaddiefind_entrypoint_5(0x156, &pad, 2, &pos[1], 800.0f, func_800EEB40);
-            func_800EE7F8(&pos[1], pad->position);
+            player_getCoords(player, &pos[1]);
+            _subaddiefind_entrypoint_5(0x156, &pad, 2, &pos[1], 800.0f, ml_vec3f_distance_sq);
+            ml_vec3f_copy(&pos[1], pad->position);
             _bamovegoto_entrypoint_0(player);
             _bamovegoto_entrypoint_12(player, &pos[1]);
             _bamovegoto_entrypoint_7(player, (0.51f - baanim_getTimer(player)) * 2.2f);
@@ -100,7 +100,7 @@ void bssplitup_entrypoint_4(s32 player)
 {
     s32 actor;
     actor = player | 0;
-    func_800A3410(actor, 11);
+    player_setTransformation(actor, 11);
     func_800A38F0(actor, 0, 0);
     func_80092778(actor);
     bastick_func_8009F258(actor);
@@ -131,7 +131,7 @@ void bssplitup_entrypoint_5(u8 *player)
     }
     if (baanim_isStopped(player) != 0) {
         next_state = 0xBB;
-        if (func_800F54E4() != *(s32 *) ((s8 *) player + 0x184)) {
+        if (character_getActiveIndex() != *(s32 *) ((s8 *) player + 0x184)) {
             func_800F457C(player, 2);
         }
     }
@@ -184,7 +184,7 @@ void bssplitup_entrypoint_12(PlayerState *player)
     baanim_playForDuration_once(player, 0x296, 0.8f);
     func_8009FFD8(player, 1, 1, 3, 2);
     func_8009B94C(player, 0);
-    baphysics_set_horizontal_velocity(player, func_800136E4(yaw_get(player) + 180.0f), 800.0f);
+    baphysics_set_horizontal_velocity(player, ml_normalizeAngle_f(yaw_get(player) + 180.0f), 800.0f);
     func_800A0CF4(player, 1);
     func_8009DF18(player, 0x3EA, 1.0f, 0x6D60);
 }

@@ -31,25 +31,25 @@ typedef struct {
 } CreditsLines;
 extern CreditsLines D_808012BC_chcredits[];
 extern CreditsLines D_80801204_chcredits[];
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern void *_gldbstring_entrypoint_0(s32, s32);
 extern char *_gldbstring_entrypoint_1(void *, s16);
 extern void _gldbstring_entrypoint_2(s32);
-extern void func_800E715C(char *, char *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void string_copy(char *, char *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern f32 D_80801578_chcredits[][3];
 extern f32 D_80801560_chcredits[][3];
 extern f32 D_8080155C_chcredits;
 extern f32 D_80801548_chcredits[3];
 extern f32 D_80801554_chcredits[3];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800E3C8C(f32, f32);
 extern void func_800E7CF4(void *);
 extern void func_800DE498(void *, f32 *, f32 *, f32, s32, void *);
-extern u8 *func_800B8C50(void);
+extern u8 *graphics_resetTextParams(void);
 extern void func_800B7F14(void *);
 extern void func_800B8CB0(s32);
-extern s32 func_800E7188();
+extern s32 string_length();
 extern void func_800B811C(void *);
 extern u8 D_80801590_chcredits[];
 extern void *D_8080159C_chcredits[];
@@ -58,10 +58,10 @@ typedef struct {
     u16 st : 6;
     u16 rest : 10;
 } CreditsState_80800800_chcredits;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_80015ECC(s32, s32 *);
 extern s32 func_800DA9E4(s32, s32);
-extern void func_800B8CF0(f32);
+extern void graphics_setTextScale(f32);
 
 void func_80800710_chcredits();
 
@@ -156,7 +156,7 @@ void chcredits_entrypoint_0(u32 start_arg)
     state[1] = 0;
     state[2] = start_arg;
     func_808000E8_chcredits();
-    func_800DA544(0x650);
+    flag_setValueTrue(0x650);
     _glcutDll_entrypoint_0();
     _glcutDll_entrypoint_7(func_80800000_chcredits(-1));
     _glcutDll_entrypoint_22(0x8C);
@@ -195,7 +195,7 @@ void func_80800300_chcredits(Actor *actor)
         map_id = func_80800000_chcredits((*((u8 *) D_80127610)));
         state = ((u8 *) D_80127610);
         (*state)++;
-        if (func_800EA05C() != map_id)
+        if (map_getCurrent() != map_id)
             _glcutDll_entrypoint_24(map_id, -1, -1);
 
 else
@@ -210,7 +210,7 @@ void func_8080038C_chcredits(void)
 {
     s32 map_id;
 
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     if (map_id == 0x19C || map_id == 0x19D) {
         if (func_800D395C()) {
             _gcfrontend_entrypoint_10();
@@ -246,7 +246,7 @@ void func_80800464_chcredits(Actor *this)
     char *s;
     s32 i;
 
-    buf = func_80100094(this, 0);
+    buf = actor_getAdditionalMem(this, 0);
     if ((*((CreditsState_80800464_chcredits *) D_80127610)).mode == 2) {
         if (D_808012BC_chcredits[(*((CreditsState_80800464_chcredits *) D_80127610)).shot].unk_0 >=
             0) {
@@ -258,10 +258,10 @@ void func_80800464_chcredits(Actor *this)
                 s = _gldbstring_entrypoint_1(db, i);
 
 if (s) {
-    func_800E715C(buf + i * 0x80, s);
+    string_copy(buf + i * 0x80, s);
 } else {
 
-func_800E715C(buf + i * 0x80, "");
+string_copy(buf + i * 0x80, "");
 }
 }
 _gldbstring_entrypoint_2(id);
@@ -269,12 +269,12 @@ _gldbstring_entrypoint_2(id);
 else
 {
     for (i = 0; i != 2; i++) {
-        func_800E715C(buf + i * 0x80, "");
+        string_copy(buf + i * 0x80, "");
     }
 }
 id = D_808012BC_chcredits[(*((CreditsState_80800464_chcredits *) D_80127610)).shot].unk_1 + 0x1B88;
 db = _gldbstring_entrypoint_0(0, id);
-func_800E715C(
+string_copy(
     buf + 0x100,
     _gldbstring_entrypoint_1(
         db, D_808012BC_chcredits[(*((CreditsState_80800464_chcredits *) D_80127610)).shot].unk_2));
@@ -289,15 +289,15 @@ else
         for (i = 0; i != 2; i++) {
             s = _gldbstring_entrypoint_1(db, i);
             if (s) {
-                func_800E715C(buf + i * 0x80, s);
+                string_copy(buf + i * 0x80, s);
             } else {
-                func_800E715C(buf + i * 0x80, "");
+                string_copy(buf + i * 0x80, "");
             }
         }
         _gldbstring_entrypoint_2(id);
     } else {
         for (i = 0; i != 2; i++) {
-            func_800E715C(buf + i * 0x80, "");
+            string_copy(buf + i * 0x80, "");
         }
     }
     id = (*((CreditsState_80800464_chcredits *) D_80127610)).shot + 0x1B6F;
@@ -305,9 +305,9 @@ else
     for (i = 0; i != 3; i++) {
         s = _gldbstring_entrypoint_1(db, i);
         if (s) {
-            func_800E715C(buf + 0x100 + i * 0x80, s);
+            string_copy(buf + 0x100 + i * 0x80, s);
         } else {
-            func_800E715C(buf + 0x100 + i * 0x80, "");
+            string_copy(buf + 0x100 + i * 0x80, "");
         }
     }
     _gldbstring_entrypoint_2(id);
@@ -329,7 +329,7 @@ s32 phase;
             break;
         case 4:
             actor->unk64_19 = 0;
-            if (func_800EA05C() == 0x116) {
+            if (map_getCurrent() == 0x116) {
                 actor->unk58 = 10.0f;
             } else {
                 actor->unk58 = 7.0f;
@@ -351,7 +351,7 @@ void func_80800800_chcredits(Actor *actor)
     f32 dt;
     s32 input[6];
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (((CreditsState_80800800_chcredits *) actor)->st >= 3 &&
         ((CreditsState_80800800_chcredits *) actor)->st < 6) {
         func_80015ECC(0, input);
@@ -374,7 +374,7 @@ void func_80800800_chcredits(Actor *actor)
                 break;
             }
             actor->unk58 = actor->unk58 - dt;
-            actor->unk6C_0 = (u32) func_800F10B4(actor->unk58, 0.75f, 0.0f, 0.0f, 255.0f);
+            actor->unk6C_0 = (u32) ml_map_f(actor->unk58, 0.75f, 0.0f, 0.0f, 255.0f);
             break;
         case 4:
             if (actor->unk58 <= 0) {
@@ -390,13 +390,13 @@ void func_80800800_chcredits(Actor *actor)
                 break;
             }
             actor->unk58 = actor->unk58 - dt;
-            actor->unk6C_0 = (u32) func_800F10B4(actor->unk58, 0.75f, 0.0f, 255.0f, 0.0f);
+            actor->unk6C_0 = (u32) ml_map_f(actor->unk58, 0.75f, 0.0f, 255.0f, 0.0f);
             break;
         case 7:
             if (func_800C954C()) {
                 return;
             }
-            switch (func_800EA05C()) {
+            switch (map_getCurrent()) {
                 case 0x19C:
                     if (func_800DA9E4(0x650, 0)) {
                         func_8080038C_chcredits();
@@ -432,8 +432,8 @@ void func_80800BD4_chcredits(actor) Actor *actor;
     s32 map_id;
 
     ((u8 *) actor)[0x7A] &= ~0xC0;
-    func_800EFA4C(actor->position, 0.0f, 0.0f, 0.0f);
-    map_id = func_800EA05C();
+    ml_vec3f_assign_value(actor->position, 0.0f, 0.0f, 0.0f);
+    map_id = map_getCurrent();
     if (map_id == 0x19C || map_id == 0x19D) {
         if (func_800DA9E4(0x650, 0))
             func_80800710_chcredits(actor, 6);
@@ -461,11 +461,11 @@ void func_80800C84_chcredits(Actor *actor, void *dl)
     func_800E7CF4(dl);
     switch (actor->unk70_10) {
         case 2:
-            logo_scale = func_800F10B4(((f32 *) actor->actorData)[7], 1.0f, 0.0f, 1.0f, 0.0f);
+            logo_scale = ml_map_f(((f32 *) actor->actorData)[7], 1.0f, 0.0f, 1.0f, 0.0f);
             D_8080155C_chcredits = logo_scale * 360.0f;
             break;
         case 6:
-            logo_scale = func_800F10B4(((f32 *) actor->actorData)[7], 1.0f, 0.0f, 0.0f, 1.0f);
+            logo_scale = ml_map_f(((f32 *) actor->actorData)[7], 1.0f, 0.0f, 0.0f, 1.0f);
             D_8080155C_chcredits = logo_scale * 360.0f;
             break;
         case 7:
@@ -476,7 +476,7 @@ void func_80800C84_chcredits(Actor *actor, void *dl)
     if (logo_scale > 0.0f) {
         func_800DF830(1);
         func_800DE498(dl, D_80801548_chcredits, D_80801554_chcredits, logo_scale, 0,
-                      (void *) func_800D674C(0x9A1));
+                      (void *) asset_load(0x9A1));
     }
     func_80101870(actor, dl);
     func_800E4208();
@@ -496,14 +496,14 @@ s32 alpha;
 
     scale = _glglobalsettings_entrypoint_3() ? 0.95f : 1.0f;
     x = (304.0f - func_800B8CFC(text) * scale) / two;
-    func_800B8C8C(alpha);
-    func_800B8CBC(0, 0, 0);
-    func_800B8CF0(scale);
+    graphics_setTextAlpha(alpha);
+    graphics_setTextColors(0, 0, 0);
+    graphics_setTextScale(scale);
     func_800B80D0(dl);
     shadow_y = y + 1;
     func_800B8E28(dl, x + 1, shadow_y, text);
-    func_800B8CBC(255, 255, 255);
-    func_800B8CF0(scale);
+    graphics_setTextColors(255, 255, 255);
+    graphics_setTextScale(scale);
     func_800B80D0(dl);
     func_800B8E28(dl, x, shadow_y, text);
 }
@@ -516,22 +516,22 @@ void func_80800F50_chcredits(u8 *actor, u8 *dl)
     s32 role_y;
     s32 k;
 
-    lines = func_80100094(actor, 0);
-    func_800B8C50();
+    lines = actor_getAdditionalMem(actor, 0);
+    graphics_resetTextParams();
     func_800B7F14(dl);
     func_800B8CB0(1);
     if (D_8012760D[4] == 2) {
         name_y = 0xA0;
         role_y = 0xAF;
-        if (func_800E7188(lines + 0x80)) {
+        if (string_length(lines + 0x80)) {
             name_y = 0x91;
         }
     } else {
         name_y = 0x55;
         role_y = 0x78;
     }
-    if (func_800E7188(lines)) {
-        if (func_800E7188((lines + 0x80))) {
+    if (string_length(lines)) {
+        if (string_length((lines + 0x80))) {
             func_80800E4C_chcredits(lines, (s32) ((f32) name_y - 7.5f), dl,
                                     *(s32 *) (actor + 0x6C) & 0x1FF);
             func_80800E4C_chcredits((lines + 0x80), (s32) ((f32) name_y + 7.5f), dl,
@@ -541,7 +541,7 @@ void func_80800F50_chcredits(u8 *actor, u8 *dl)
         }
     }
     for (k = 0; k != 3; k++) {
-        if (func_800E7188(lines + 0x100 + k * 0x80)) {
+        if (string_length(lines + 0x100 + k * 0x80)) {
             func_80800E4C_chcredits(lines + 0x100 + k * 0x80, k * 15 + role_y, dl,
                                     *(s32 *) (actor + 0x6C) & 0x1FF);
         }

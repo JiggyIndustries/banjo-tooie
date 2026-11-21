@@ -44,8 +44,8 @@ typedef struct {
 } ChFactoryProp;
 extern void _glid_entrypoint_0(void *param_0, int param_1, f32 *param_2, void *param_3);
 extern void _subaddieaudioloop_entrypoint_2(ChFactoryProp *param_0);
-extern f32 func_800136E4(f32 param_0);
-extern f32 func_800D8FF8(void);
+extern f32 ml_normalizeAngle_f(f32 param_0);
+extern f32 time_getDelta(void);
 extern void func_80101FDC(ChFactoryProp *param_0, int param_1);
 extern s32 func_801065A4(ChFactoryProp *param_0);
 extern void _chfactoryprop_entrypoint_3(void);
@@ -53,22 +53,22 @@ extern Actor *func_80106790(Unk80132ED0 *);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern u8 D_80800D24_chfactoryprop[];
 extern s32 func_800DB9B0(void);
-extern void func_8008FE68(f32 *);
+extern void activePlayer_getCoords(f32 *);
 extern void func_800E3980(f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern s32 func_800C4350();
-extern s32 func_800EA05C(void);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern s32 map_getCurrent(void);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800C3058();
 extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
 extern void _chdoormake_entrypoint_6(Actor *, f32);
 extern void func_800907C0(f32 *);
 extern u8 D_80800CF8_chfactoryprop[];
 extern f32 func_800F15F8(f32, f32, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern u8 D_80800D08_chfactoryprop[];
 extern u8 D_80800D14_chfactoryprop[];
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800C31DC(s32, f32);
 extern void func_800C4B64(f32);
 extern s32 func_800D9154(f32 *, f32);
@@ -111,7 +111,7 @@ void func_80800070_chfactoryprop(ChFactoryProp *prop)
     f32 dt;
     f32 speed;
     u32 state;
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (prop->unk28 > 0.0f) {
         if (((u32) (prop->unk6C << 0xB) >> 0x14) == 0x3B2) {
             func_80800674_chfactoryprop(prop);
@@ -125,14 +125,14 @@ void func_80800070_chfactoryprop(ChFactoryProp *prop)
     state = state >> 0xA;
     switch (state) {
         case 1:
-            prop->unk44 = func_800136E4((prop->unk28 * dt) + prop->unk44);
+            prop->unk44 = ml_normalizeAngle_f((prop->unk28 * dt) + prop->unk44);
             func_80800324_chfactoryprop(prop);
             break;
 
         case 2:
             speed = func_800F15F8(prop->unk28, 0, 40.0f * dt);
             prop->unk28 = speed;
-            prop->unk44 = func_800136E4((speed * dt) + prop->unk44);
+            prop->unk44 = ml_normalizeAngle_f((speed * dt) + prop->unk44);
             if (prop->unk28 == 0.0f) {
                 func_80101FDC(prop, 3);
             }
@@ -171,7 +171,7 @@ s32 func_80800214_chfactoryprop(u8 *prop, s32 msg, s32 param_2)
         case 0x95:
             *(s8 *) ((s8 *) prop + 0x1C) = 0;
             *(s8 *) ((s8 *) prop + 0x18) = 0;
-            if ((func_800DA298(0x18C) != 0) && (_glcutDll_entrypoint_19(0x45) == 0) &&
+            if ((flag_getValue(0x18C) != 0) && (_glcutDll_entrypoint_19(0x45) == 0) &&
                 (_glcutDll_entrypoint_20() == 0)) {
                 func_80101FDC(prop, 3);
                 *(f32 *) ((s8 *) prop + 0x28) = 0.0f;
@@ -195,25 +195,25 @@ void func_80800324_chfactoryprop(actor) Actor *actor;
     s32 volume;
     if (actor->unk6C_9 != 0x3B2)
         return;
-    func_8008FE68(player_pos);
+    activePlayer_getCoords(player_pos);
     if (player_pos[2] > 1700.0f || player_pos[2] < -1700.0f)
         return;
     dx = player_pos[0] - actor->position[0];
     if (dx <= -100.0f)
-        wind = func_800F10B4(dx, -500.0f, -100.0f, 0.0f, 800.0f);
+        wind = ml_map_f(dx, -500.0f, -100.0f, 0.0f, 800.0f);
     else
-        wind = func_800F10B4(dx, -100.0f, 4000.0f, 800.0f, 0.0f);
-    dt = func_800D8FF8();
+        wind = ml_map_f(dx, -100.0f, 4000.0f, 800.0f, 0.0f);
+    dt = time_getDelta();
     *(f32 *) &actor->actorData[5] =
         func_800F15F8(*(f32 *) &actor->actorData[5], 0.0f, dt * 400.0f);
     if (player_pos[0] < 1300.0f && player_pos[0] > 0.0f && player_pos[1] < actor->position[1])
         *(f32 *) &actor->actorData[5] = 600.0f;
     func_80090794(velocity);
-    func_800EF1B8(velocity, 90.0f, (*(f32 *) &actor->actorData[5] + wind) * dt);
+    ml_translateAngleDist(velocity, 90.0f, (*(f32 *) &actor->actorData[5] + wind) * dt);
     func_800907C0(velocity);
     active = *(f32 *) &actor->actorData[5] + wind > 240.0000153f;
     if (active || (!active && *((u8 *) actor + 0x1C))) {
-        volume = func_800F10B4(*(f32 *) &actor->actorData[5] + wind, 0.0f, 800.0f, 8000.0f,
+        volume = ml_map_f(*(f32 *) &actor->actorData[5] + wind, 0.0f, 800.0f, 8000.0f,
                                 22000.0f);
         *((u8 *) actor + 0x1C) = _subaddieaudioloop_entrypoint_7(
             *((u8 *) actor + 0x1C), player_pos, active, D_80800CF8_chfactoryprop,
@@ -252,13 +252,13 @@ void func_80800674_chfactoryprop(actor) Actor *actor;
     s32 flags;
 
     if (!func_800DB9B0()) {
-        flags = func_800F55FC(func_800F54E4());
-        func_8008FE68(player_pos.f);
+        flags = func_800F55FC(character_getActiveIndex());
+        activePlayer_getCoords(player_pos.f);
         if (flags & 0x08000000) {
             ((f32 *) actor->actorData)[7] = 0.3f;
         } else if (flags & 0x30000000) {
             ((f32 *) actor->actorData)[7] =
-                func_800F10B4(player_pos.pos.z, -1200.0f, -2400.0f, 1.0f, 0.3f);
+                ml_map_f(player_pos.pos.z, -1200.0f, -2400.0f, 1.0f, 0.3f);
         } else {
             ((f32 *) actor->actorData)[7] = 1.0f;
         }
@@ -267,12 +267,12 @@ void func_80800674_chfactoryprop(actor) Actor *actor;
         func_800E3980(player_pos.f);
     }
     ((f32 *) actor->actorData)[3] = func_800F15F8(
-        ((f32 *) actor->actorData)[3], ((f32 *) actor->actorData)[7], func_800D8FF8());
+        ((f32 *) actor->actorData)[3], ((f32 *) actor->actorData)[7], time_getDelta());
     dx = actor->position[0] - player_pos.pos.x;
     if (dx < 0.0f) {
-        volume = func_800F10B4(dx, 0.0f, -8000.0f, 32767.0f, 14000.0f);
+        volume = ml_map_f(dx, 0.0f, -8000.0f, 32767.0f, 14000.0f);
     } else {
-        volume = func_800F10B4(dx, 0.0f, 2000.0f, 32767.0f, 0);
+        volume = ml_map_f(dx, 0.0f, 2000.0f, 32767.0f, 0);
     }
     if (actor->unk5F == 0) {
         actor->unk5F = func_800C4350(0, actor->position, D_80800D08_chfactoryprop);
@@ -285,13 +285,13 @@ void func_80800674_chfactoryprop(actor) Actor *actor;
     func_800C3058(actor->unk5F, volume);
     func_800C4350(actor->unk5F, pos, NULL);
     if (func_800D9154((f32 *) &actor->actorData[6],
-                      func_800F10B4(((f32 *) actor->actorData)[4], 0.0f, 400.0f, 0.8f, 0.3f)) &&
+                      ml_map_f(((f32 *) actor->actorData)[4], 0.0f, 400.0f, 0.8f, 0.3f)) &&
         ((f32 *) actor->actorData)[4] > 80.0f && volume != 0) {
         if (*(u8 *) actor->actorData == 0) {
             *(u8 *) actor->actorData = _subaddieaudioquick_entrypoint_1(actor, pos);
         }
         pitch = func_800F12D4(((f32 *) actor->actorData)[4], 0.0f, 400.0f, 0.2f, 0.5f) +
-                  func_800DC178(-0.05f, 0.05f);
+                  rand_fBounded(-0.05f, 0.05f);
         func_800C4B70((s32) (((f32 *) actor->actorData)[3] * volume));
         func_800C4B64(pitch);
         func_800C4350(*(u8 *) actor->actorData, pos, D_80800D14_chfactoryprop);
@@ -307,20 +307,20 @@ void func_80800988_chfactoryprop(param_0) Actor *param_0;
     s32 volume;
 
     if (!func_800DB9B0()) {
-        func_8008FE68(player_pos);
+        activePlayer_getCoords(player_pos);
     } else {
         func_800E3980(player_pos);
     }
-    func_800EE7F8(pos, P->position);
+    ml_vec3f_copy(pos, P->position);
     pos[0] = player_pos[0];
     if (P->unk5F == 0) {
         P->unk5F = func_800C4350(0, pos, D_80800D24_chfactoryprop);
     }
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case 0x10F:
             dist = -1200.0f - player_pos[0];
             if (dist < 0) {
-                volume = func_800F10B4(dist, 0.0f, -800.0f, 20000.0f, 0.0f);
+                volume = ml_map_f(dist, 0.0f, -800.0f, 20000.0f, 0.0f);
             } else {
                 volume = 20000;
             }
@@ -328,7 +328,7 @@ void func_80800988_chfactoryprop(param_0) Actor *param_0;
         case 0x110:
             dist = P->position[1] - player_pos[1];
             if (0 < dist) {
-                volume = func_800F10B4(dist, 0.0f, 4000.0f, 20000.0f, 0.0f);
+                volume = ml_map_f(dist, 0.0f, 4000.0f, 20000.0f, 0.0f);
             } else {
                 volume = 20000;
             }
@@ -347,8 +347,8 @@ void func_80800B44_chfactoryprop(Actor *door)
         _chdoormake_entrypoint_12(door, 0, 0x45);
         _chdoormake_entrypoint_8(door, 0xC);
     }
-    if (func_800DA298(0x18C) && !_glcutDll_entrypoint_19(0x45))
-        func_800FFAB0(door);
+    if (flag_getValue(0x18C) && !_glcutDll_entrypoint_19(0x45))
+        actor_mark_delete(door);
 }
 
 extern void func_80105834();

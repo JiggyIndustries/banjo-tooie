@@ -13,8 +13,8 @@ typedef struct {
     u32 kind : 12;
     u32 rest : 9;
 } LagoonS;
-extern s32 func_800DA298();
-extern void func_800FFAB0();
+extern s32 flag_getValue();
+extern void actor_mark_delete();
 extern u8 D_808007D0_chlagoonbits[];
 extern u8 D_808009B4_chlagoonbits[];
 extern s32 D_808009CC_chlagoonbits[];
@@ -23,7 +23,7 @@ extern u8 D_808009E4_chlagoonbits[];
 extern u8 D_80800A64_chlagoonbits[];
 extern s32 D_80800A30_chlagoonbits[];
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
-extern void func_800D1000(u32, u32, f32 *, u32, Unk80132ED0 *);
+extern void collectable_spawnItem(u32, u32, f32 *, u32, Unk80132ED0 *);
 extern u8 D_80800A7C_chlagoonbits[];
 extern u8 D_80800A88_chlagoonbits[];
 typedef union LagoonMessage1601 {
@@ -75,8 +75,8 @@ void func_80800048_chlagoonbits(s32 arg0)
 
 void func_80800050_chlagoonbits(LagoonS *actor)
 {
-    if (func_800DA298(actor->kind == 0x368 ? 0xCB : 0xCC)) {
-        func_800FFAB0(actor);
+    if (flag_getValue(actor->kind == 0x368 ? 0xCB : 0xCC)) {
+        actor_mark_delete(actor);
     }
 }
 
@@ -87,7 +87,7 @@ void func_808000A4_chlagoonbits(s32 arg0)
 void func_808000AC_chlagoonbits(Actor *actor)
 {
     *(s32 **) ((char *) actor + 0x28) = _subaddiesect_entrypoint_1();
-    if (func_800DA298(0xCF) != 0) {
+    if (flag_getValue(0xCF) != 0) {
         func_80108B04(actor, 0);
         func_80101FDC(actor, 3);
         *(u8 *) ((char *) actor + 0x65) = *(u8 *) ((char *) actor + 0x65) & 0xFFFE;
@@ -103,15 +103,15 @@ void func_80800108_chlagoonbits(u8 *actor)
     *(s32 *) ((s8 *) actor + 0x28) = _subaddiesect_entrypoint_1();
     func_80102FDC(actor, 0x3F19999A);
     if (func_800DA9E4(0xD0, 1) == 0) {
-        func_800DA7A8(0xD1, func_800DC128(0, 4), 2);
+        flag_setMultipleValue(0xD1, rand_iBounded(0, 4), 2);
     }
-    chosen_spot = func_800DA564(0xD1, 2);
+    chosen_spot = flag_getMultipleValue(0xD1, 2);
     spot = ((u32) (u16) *(u16 *) ((s8 *) actor + 0x76) >> 7) - 0x32;
-    if ((func_800DA298(0x45, spot) != 0) || (chosen_spot != spot)) {
-        if ((chosen_spot == spot) && (func_800D0B68(0x14, 0) == 0)) {
-            func_800D1000(0x14, 0, actor + 4, 3, 0);
+    if ((flag_getValue(0x45, spot) != 0) || (chosen_spot != spot)) {
+        if ((chosen_spot == spot) && (collectable_isCollected(0x14, 0) == 0)) {
+            collectable_spawnItem(0x14, 0, actor + 4, 3, 0);
         }
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
     _subaddiesect_entrypoint_2(actor, *(s32 *) ((s8 *) actor + 0x28), 1);
@@ -164,13 +164,13 @@ void func_8080023C_chlagoonbits(actor) u8 *actor;
 void func_808002CC_chlagoonbits(actor) Actor *actor;
 {
     f32 pos[3];
-    func_800EE7F8(pos, (s32 *) ((char *) actor + 0x4));
-    func_800EF1B8(pos, *(s32 **) ((char *) actor + 0x48), 0xC2C80000);
+    ml_vec3f_copy(pos, (s32 *) ((char *) actor + 0x4));
+    ml_translateAngleDist(pos, *(s32 **) ((char *) actor + 0x48), 0xC2C80000);
     _chexploder_entrypoint_3(actor, pos, 0xE);
     func_800BBCB8((s32 *) ((char *) actor + 0x4), pos, 0.8f, 5, &D_808007D0_chlagoonbits);
     _subaddieaudioquick_entrypoint_2(actor, (s32 *) ((char *) actor + 0x4),
                                      &D_808009B4_chlagoonbits);
-    func_800DA544(0xCE);
+    flag_setValueTrue(0xCE);
 }
 
 void func_80800360_chlagoonbits(actor) u8 *actor;
@@ -184,24 +184,24 @@ if (((u32) (*(s32 *) ((s8 *) actor + 0x6C) << 0xB) >> 0x14) == 0x368) {
 
 flag = 0xCC;
 }
-func_800EE7F8(pos, actor + 4);
-func_800EF1B8(pos, (*(s32 *) ((s8 *) (actor) + (0x48))), 0xC2C80000);
+ml_vec3f_copy(pos, actor + 4);
+ml_translateAngleDist(pos, (*(s32 *) ((s8 *) (actor) + (0x48))), 0xC2C80000);
 _subaddieaudioquick_entrypoint_2(actor, actor + 4, &D_808009CC_chlagoonbits);
 func_800BBCB8(actor + 4, pos, 0.8f, 5, ((s32 *) D_808007D0_chlagoonbits));
 _chexploder_entrypoint_3(actor, pos, 0xE);
-func_800DA544(flag);
+flag_setValueTrue(flag);
 }
 
 int func_8080041C_chlagoonbits(actor)
 Actor *actor;
 {
     f32 pos[3];
-    func_800EE7F8(pos, (u8 *) actor + 4);
+    ml_vec3f_copy(pos, (u8 *) actor + 4);
     pos[1] -= 100.0f;
     _subaddieaudioquick_entrypoint_2(actor, (u8 *) actor + 4, D_808009E4_chlagoonbits);
     func_800BBCB8((u8 *) actor + 4, pos, 0.8f, 5, D_808009FC_chlagoonbits);
     _chexploder_entrypoint_3(actor, pos, 0xe);
-    func_800DA544(0xcd);
+    flag_setValueTrue(0xcd);
 }
 
 void func_808004B0_chlagoonbits(actor) Actor *actor;
@@ -214,23 +214,23 @@ void func_808004B0_chlagoonbits(actor) Actor *actor;
     func_80108B04(actor, 0);
     func_80101FDC(actor, 3);
     actor->unk64_16 = 0;
-    func_800DA544(0xCF);
+    flag_setValueTrue(0xCF);
 }
 
 void func_80800548_chlagoonbits(actor) Actor *actor;
 {
     f32 *pos = actor->position;
-    func_800D1000(20, 0, pos, 1, 0);
+    collectable_spawnItem(20, 0, pos, 1, 0);
     _chexploder_entrypoint_3(actor, pos, 7);
     func_800BBCB8(pos, pos, 0.8f, 5, D_808007D0_chlagoonbits);
-    func_800DA544(0x45);
-    func_800FFAB0(actor);
+    flag_setValueTrue(0x45);
+    actor_mark_delete(actor);
 }
 
 void func_808005D0_chlagoonbits(u16 *actor, s32 param_1)
 {
     if (((u32) ((u16) actor[57]) >> 10) == 3) {
-        func_800FFAB0();
+        actor_mark_delete();
     }
     if (param_1 == 0) {
         func_80102FDC(func_80108474(0x156, &D_80800A88_chlagoonbits, 0), 0x3F666666);

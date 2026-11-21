@@ -7,7 +7,7 @@ typedef union {
     s32 value;
     Actor *ptr;
 } CrystalMessage1410;
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_80102424();
 typedef struct {
     u8 pad[0x64];
@@ -19,18 +19,18 @@ extern void _chexploder_entrypoint_4(CrystS *, s32, s32);
 extern int D_808006CC_chcrystalbaddie[];
 extern int D_808006BC_chcrystalbaddie[];
 extern u8 D_808006AC_chcrystalbaddie[];
-extern void *func_80100094(Actor *, u32);
-extern u8 func_800D9078(f32 *);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern u8 timer_reachedZero(f32 *);
 extern void func_8010D254(f32 *);
 extern f32 _subaddiejoy_entrypoint_9(Actor *, f32 *, s32);
 extern f32 func_80102D78(Actor *, void *);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F15F8(f32, f32, f32);
 extern void func_80102BF8(Actor *, f32, f32, f32);
 extern void func_8010C3A8(Actor *, s32, f32);
 extern void _subaddierouteDll_entrypoint_7(Actor *, void *, f32, f32, f32, s32);
 extern void _subaddierouteDll_entrypoint_5(Actor *, void *, s32, f32, f32, f32);
-extern int func_800DC298(f32);
+extern int rand_percentChance(f32);
 typedef struct {
     u32 pad_0 : 2;
     u32 alerted : 1;
@@ -46,7 +46,7 @@ int chcrystalbaddie_entrypoint_0()
 
 void func_8080000C_chcrystalbaddie(u8 *actor)
 {
-    _subaddierouteDll_entrypoint_3(actor, func_80100094(actor, 0), actor + 4);
+    _subaddierouteDll_entrypoint_3(actor, actor_getAdditionalMem(actor, 0), actor + 4);
     *(f32 *) (actor + 0x2C) = 0.0f;
     *(f32 *) (actor + 0x24) = 0.0f;
 }
@@ -59,10 +59,10 @@ void func_80800054_chcrystalbaddie(Actor *actor)
 {
     u8 *route;
     f32 unk_1;
-    route = func_80100094(actor, 0);
+    route = actor_getAdditionalMem(actor, 0);
     // States: 1 idle, 2 wait, 3 route/chase, 4 back to idle.
     func_8010D254((f32 *) actor->actorData);
-    func_800D9078(&actor->unk58);
+    timer_reachedZero(&actor->unk58);
     switch (actor->unk70_10) {
         case 1:
             if (((Broad51CrystalFlags *) ((u8 *) actor + 0x64))->alerted) {
@@ -97,10 +97,10 @@ void func_80800054_chcrystalbaddie(Actor *actor)
                                                8.0f, 200.0f);
                 *(f32 *) ((u8 *) actor + 0x24) =
                     func_800F15F8(*(f32 *) ((u8 *) actor + 0x24),
-                                  *(f32 *) ((u8 *) actor + 0x2C), func_800D8FF8() * 400.0f);
+                                  *(f32 *) ((u8 *) actor + 0x2C), time_getDelta() * 400.0f);
                 func_8010B990(actor, 0x305115);
                 // Give up if the player is farther than 1200 units or not visible.
-                if (_subaddierouteDll_entrypoint_4(actor) && func_800DC298(0.2f) &&
+                if (_subaddierouteDll_entrypoint_4(actor) && rand_percentChance(0.2f) &&
                     (!func_8010C9B0(actor->position, 1200) || !func_8010C500(actor))) {
                     func_808003C4_chcrystalbaddie(actor, 4);
                 }
@@ -155,7 +155,7 @@ void func_808003C4_chcrystalbaddie(u8 *actor, s32 state)
         case 1:
             break;
         case 3:
-            *(f32 *) (actor + 0x2C) = func_800DC178(400.0f, 450.0f);
+            *(f32 *) (actor + 0x2C) = rand_fBounded(400.0f, 450.0f);
             *(f32 *) (actor + 0x24) = 0.0f;
     }
 }
@@ -201,7 +201,7 @@ void func_8080052C_chcrystalbaddie(actor) s32 actor;
     _subaddieaudioquick_entrypoint_2(actor, actor + 4, &D_808006BC_chcrystalbaddie);
 
 if (func_80107070(actor, 3) == 0) {
-    func_800FFAB0(actor);
+    actor_mark_delete(actor);
 }
 
 }

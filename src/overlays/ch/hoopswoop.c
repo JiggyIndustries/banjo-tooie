@@ -5,7 +5,7 @@
 extern int D_80801EC0_chhoopswoop[];
 extern int D_80801F08_chhoopswoop[];
 extern int D_80801F50_chhoopswoop[];
-extern void func_800DA544(int);
+extern void flag_setValueTrue(int);
 extern void func_80108B04(void *, int);
 typedef struct {
     s16 local_0 : 15;
@@ -18,7 +18,7 @@ typedef struct {
     u8 pad_0[0x10];
     HoopSwoopItem local_1[1];
 } HoopSwoopList;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void func_800CE8D8(s32, f32, s32);
 typedef struct {
     u8 pad_0[0x15];
@@ -29,9 +29,9 @@ extern u32 func_800FDC28(u32);
 extern void func_800FC6B0(u32);
 extern Actor *_subaddiefind_entrypoint_2(s32, s32);
 extern s32 func_800D211C(s32);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern s32 func_800D9154(f32 *, f32);
-extern s32 func_800D9078(f32 *);
+extern s32 timer_reachedZero(f32 *);
 extern void _sumultiscore_entrypoint_6();
 typedef union {
     s32 word;
@@ -39,16 +39,16 @@ typedef union {
 } PairEventPayload;
 extern void _sumultiscore_entrypoint_11(void *, s32, s32, f32);
 extern void func_8010A800(Actor *, s32);
-extern f32 func_800D8FF8(void);
-extern f32 func_800136E4(f32);
+extern f32 time_getDelta(void);
+extern f32 ml_normalizeAngle_f(f32);
 extern int D_80801F98_chhoopswoop[];
 typedef struct {
     s32 arr[16];
 } HsArr;
 extern f32 func_80103F38(Actor *, s32);
-extern f32 func_800EEFD4(f32 *);
-extern f32 func_800EEAA4(f32 *, f32 *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern f32 ml_vec3f_magnitude_sq(f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800EF934(f32 *, f32 *, f32);
 extern int D_80801FB0_chhoopswoop[];
 extern u8 D_80801FDC_chhoopswoop[];
@@ -71,12 +71,12 @@ typedef struct {
     u8 pad4[0x10];
     HoopEntry entries[1];
 } HoopList;
-extern s32 func_800DA298(s32);
-extern s32 func_800DC128(s32, s32);
-extern void func_800EE88C(f32 *, s16 *);
+extern s32 flag_getValue(s32);
+extern s32 rand_iBounded(s32, s32);
+extern void ml_vec3s_to_vec3f(f32 *, s16 *);
 extern Actor *func_80108474(s32, f32 *, s32);
 extern void _subaddiefade_entrypoint_2(Actor *);
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern s32 func_800D3948(void);
 extern void func_80103140(Actor *, u16, u16, s32);
 extern void func_80102424(Actor *, s32);
@@ -114,12 +114,12 @@ int func_80800024_chhoopswoop(param_0)
 Actor *param_0;
 {
     s32 local_0;
-    local_0 = func_800F54E4();
-    func_800946C4(func_800F53D0(local_0), 1);
-    func_800DA524(0);
-    func_800DA524(3);
-    func_800DA524(2);
-    func_800DA524(1);
+    local_0 = character_getActiveIndex();
+    func_800946C4(character_getPlayerState(local_0), 1);
+    flag_setValueFalse(0);
+    flag_setValueFalse(3);
+    flag_setValueFalse(2);
+    flag_setValueFalse(1);
     {
         unsigned short temp;
         local_0 = *(unsigned short *) ((char *) param_0 + 0x6E);
@@ -137,10 +137,10 @@ void func_80800094_chhoopswoop(param_0) Actor *param_0;
     HoopSwoopList *local_1;
     s32 local_2;
 
-    local_1 = func_80100094(param_0, 0);
+    local_1 = actor_getAdditionalMem(param_0, 0);
     local_1->local_0 = _gccubesearch_entrypoint_9(0x154, local_0, 100);
     for (local_2 = 0; local_2 < local_1->local_0; local_2++) {
-        func_800EE814(local_1->local_1[local_2].local_2, local_0[local_2]);
+        ml_vec3s_copy(local_1->local_1[local_2].local_2, local_0[local_2]);
         local_1->local_1[local_2].local_0 = local_0[local_2][3] >> 23;
         local_1->local_1[local_2].local_3 = 0.0f;
         local_1->local_1[local_2].local_1 = 0;
@@ -154,26 +154,26 @@ void func_8080016C_chhoopswoop(param_0) Actor *param_0;
     u8 *local_0;
     s32 local_1;
 
-    local_0 = func_80100094(param_0, 0);
+    local_0 = actor_getAdditionalMem(param_0, 0);
     switch (param_0->unk70_10) {
         case 3:
             local_1 = *(s32 *) (local_0 + 4);
             func_800D24E8(0xC2, local_1, 0);
             for (local_1 = 0; local_1 < *(s32 *) local_0; local_1++) {
-                func_800D90A4(local_0 + 0x1C + local_1 * 0xC);
+                timer_reachedZero_dupe(local_0 + 0x1C + local_1 * 0xC);
             }
-            if (func_800D9154(&param_0->unk58, func_800DC178(0.5f, 1.0f)))
+            if (func_800D9154(&param_0->unk58, rand_fBounded(0.5f, 1.0f)))
                 func_80108B04(param_0, -1);
             if (func_800CEAD0(param_0->unk6C_0)) {
                 *(s32 *) (local_0 + 0xC) = func_808007A4_chhoopswoop(param_0, local_0 + 0x10);
-                func_800F7ECC(func_800F54E4(), 3, 0.0f);
-                func_800F8300(func_800F54E4(), 2, 0);
+                func_800F7ECC(character_getActiveIndex(), 3, 0.0f);
+                func_800F8300(character_getActiveIndex(), 2, 0);
                 *(f32 *) (local_0 + 0x9F8) = 3.0f;
                 func_80101FDC(param_0, 4);
             }
             break;
         case 4:
-            if (_susubgame_entrypoint_9() || func_800D9078((f32 *) (local_0 + 0x9F8))) {
+            if (_susubgame_entrypoint_9() || timer_reachedZero((f32 *) (local_0 + 0x9F8))) {
                 _susubgame_entrypoint_5(param_0, local_0 + 0x4C4, 5, 1, 0);
                 func_80101FDC(param_0, 5);
                 _subaddiedialog_entrypoint_11(param_0->unk0, *(s32 *) (local_0 + 0xC),
@@ -201,7 +201,7 @@ void func_808004BC_chhoopswoop();
 int func_80800320_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
 {
     u8 *local_0;
-    local_0 = func_80100094(param_0, 0);
+    local_0 = actor_getAdditionalMem(param_0, 0);
     switch (param_1) {
         case 0x2E:
             func_80800910_chhoopswoop(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
@@ -217,7 +217,7 @@ int func_80800320_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
         case 0x32:
             _subaddiedialog_entrypoint_11(param_0->unk0, func_800D395C() ? 0x1119 : 0x10C1, 0x46,
                                           param_0->position, 0x22);
-            func_800F82D4(func_800F54E4(), 2);
+            func_800F82D4(character_getActiveIndex(), 2);
             break;
         case 0x57:
             return _susubgame_entrypoint_3(param_0, local_0 + 0x4C4, param_2 & 0xFFFF,
@@ -233,7 +233,7 @@ int func_80800320_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
 
 void func_808004BC_chhoopswoop(Actor *param_0)
 {
-    u8 *local_0 = func_80100094(param_0, 0);
+    u8 *local_0 = actor_getAdditionalMem(param_0, 0);
 
     func_800BF744(1, 0);
     func_800BF744(2, 1);
@@ -246,12 +246,12 @@ void func_808004BC_chhoopswoop(Actor *param_0)
         } else {
             _susubgame_entrypoint_5(param_0, local_0 + 0x4C4, 5, 1, 0);
             _subaddiedialog_entrypoint_11(param_0->unk0, 0xCEC, 7, param_0->position, 0x22);
-            func_800F82D4(func_800F54E4(), 2);
+            func_800F82D4(character_getActiveIndex(), 2);
         }
         func_80101FDC(param_0, 2);
         return;
     }
-    func_800F8300(func_800F54E4(), 2, 0);
+    func_800F8300(character_getActiveIndex(), 2, 0);
     _susubgame_entrypoint_5(param_0, local_0 + 0x4C4, 5, 1, 0);
     _subaddiedialog_entrypoint_11(param_0->unk0, 0xCEB, 0x46, NULL, 0x22);
 }
@@ -259,7 +259,7 @@ void func_808004BC_chhoopswoop(Actor *param_0)
 void func_80800620_chhoopswoop(param_0) s32 param_0;
 {
     s32 local_0;
-    local_0 = func_80100094(param_0, 0);
+    local_0 = actor_getAdditionalMem(param_0, 0);
     if (func_800CEAA8(*(s32 *) ((char *) param_0 + 0x6C) & 0x1FF)) {
         func_800CE88C(*(s32 *) ((char *) param_0 + 0x6C) & 0x1FF, 0);
     }
@@ -274,7 +274,7 @@ void func_808006A0_chhoopswoop(param_0) Actor *param_0;
     s32 local_1;
     f32 local_2;
 
-    local_0 = func_80100094(param_0, 0);
+    local_0 = actor_getAdditionalMem(param_0, 0);
     // Matching: empty block steers IDO's register allocation.
     if (1) {
     }
@@ -288,7 +288,7 @@ void func_808006A0_chhoopswoop(param_0) Actor *param_0;
     func_800D2770(0xC2, 0);
     func_800CE8D8(param_0->unk6C_0, local_2, (s32) local_2);
     func_800CE88C(param_0->unk6C_0, 1);
-    func_800DA524(0);
+    flag_setValueFalse(0);
     func_800FDC28(12);
 }
 
@@ -305,9 +305,9 @@ s32 func_808007A4_chhoopswoop(Actor *param_0, s32 *param_1)
     s32 replay_mode;
     s32 record_result;
 
-    data = func_80100094(param_0, 0);
+    data = actor_getAdditionalMem(param_0, 0);
     score = data[1];
-    jiggy_collected = func_800D0A9C(0x15, 1);
+    jiggy_collected = collectable_isSpawned(0x15, 1);
     replay_mode = func_800D395C();
     record_result = func_800D2054(0, 0x81, score);
     new_record_bonus = record_result == 1 && (jiggy_collected || replay_mode);
@@ -341,25 +341,25 @@ void func_80800910_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
     u8 *local_0;
     Actor *local_1;
 
-    local_0 = func_80100094(param_0, 0);
+    local_0 = actor_getAdditionalMem(param_0, 0);
     switch (param_1) {
         case 0x10C1:
         case 0x1119:
             if (param_2 > 0) {
-                func_800DA544(0);
+                flag_setValueTrue(0);
                 _susubgame_entrypoint_6(param_0, local_0 + 0x4C4, 7, 0x20, 0);
                 _subaddiedialog_entrypoint_11(param_0->unk0, 0x10C2, 0x44, 0, 0x22);
                 func_80108B04(param_0, 0);
             } else {
-                _plcamera_entrypoint_8(func_800F54E4());
+                _plcamera_entrypoint_8(character_getActiveIndex());
                 _susubgame_entrypoint_5(param_0, local_0 + 0x4C4, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(param_0->unk0, 0xCEC, 7, 0, 0x22);
             }
-            func_800DA544(0x1AD);
+            flag_setValueTrue(0x1AD);
             _gcfrontend_entrypoint_9(0x67);
             break;
         case 0x10C2:
-            _plcamera_entrypoint_8(func_800F54E4());
+            _plcamera_entrypoint_8(character_getActiveIndex());
             _susubgame_entrypoint_5(param_0, local_0 + 0x4C4, 5, 1, 0);
             _subaddiedialog_entrypoint_11(param_0->unk0, 0xCEC, 7, 0, 0x22);
             break;
@@ -370,7 +370,7 @@ void func_80800910_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
             _subaddiedialog_entrypoint_11(param_0->unk0, 0xCEB, 0x46, 0, 0x22);
             break;
         case 0xCEB:
-            func_800F82D4(func_800F54E4(), 0);
+            func_800F82D4(character_getActiveIndex(), 0);
             func_80101FDC(param_0, 6);
             if (func_800D395C()) {
                 func_800A16BC(0);
@@ -385,7 +385,7 @@ void func_80800910_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
                 local_1 = _subaddiefind_entrypoint_2(0x21A, 0);
                 if (local_1) {
                     _subaddiefade_entrypoint_3(local_1);
-                    func_8010A570(local_1);
+                    actor_disableCollision(local_1);
                 }
                 _susubgame_entrypoint_4(param_0, local_0 + 0x4C4);
             }
@@ -396,7 +396,7 @@ void func_80800910_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
             break;
         case 0x10D1:
             _susubgame_entrypoint_4(param_0, local_0 + 0x4C4);
-            func_800F82D4(func_800F54E4(), 0);
+            func_800F82D4(character_getActiveIndex(), 0);
             _glcutDll_entrypoint_6(0xE1, 0x21);
     }
 }
@@ -428,16 +428,16 @@ void func_80800C9C_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
     switch (param_2) {
         case 1:
             func_80108B04(local_0, 1);
-            func_800DA544(3);
+            flag_setValueTrue(3);
             break;
 
         case 2:
             func_80108B04(local_0, 2);
-            func_800DA544(2);
+            flag_setValueTrue(2);
             break;
 
         case 3:
-            func_800DA544(1);
+            flag_setValueTrue(1);
             *(s32 *) ((char *) param_0 + 0x3c) = 0;
     }
 }
@@ -457,11 +457,11 @@ void func_80800D28_chhoopswoop(Actor *param_0, s32 param_1)
     s32 sel;
     s32 snd;
 
-    flag = func_800DA298(0);
-    list = func_80100094(param_0, 0);
-    idx = func_800DC128(0, list->count);
+    flag = flag_getValue(0);
+    list = actor_getAdditionalMem(param_0, 0);
+    idx = rand_iBounded(0, list->count);
     if (flag) {
-        func_800EFA4C(pos, 1400.0f, 260.0f, -1400.0f);
+        ml_vec3f_assign_value(pos, 1400.0f, 260.0f, -1400.0f);
         idx = -1;
     } else {
         found = 0;
@@ -478,12 +478,12 @@ void func_80800D28_chhoopswoop(Actor *param_0, s32 param_1)
         if (!found) {
             return;
         }
-        func_800EE88C(pos, list->entries[idx].u.p.pos);
+        ml_vec3s_to_vec3f(pos, list->entries[idx].u.p.pos);
     }
     actor = func_80108474(0x356, pos, list->entries[idx].u.b.id);
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     _subaddiefade_entrypoint_2(actor);
-    r = func_800DC0C0();
+    r = rand_f();
     if (r < 0.1666f) {
         sel = 0;
     } else if (r < 0.5f) {
@@ -548,7 +548,7 @@ void func_80801130_chhoopswoop(u8 *param_0)
     s32 local_1;
     s32 local_2;
 
-    local_0 = func_80100094(param_0, 0);
+    local_0 = actor_getAdditionalMem(param_0, 0);
     *(u16 *) ((char *) param_0 + 0x6E) = (*(u16 *) ((char *) param_0 + 0x6E) & 0xFE00) | 5;
     func_80800094_chhoopswoop(param_0);
     _subaddiemulti_entrypoint_3(0xA);
@@ -558,7 +558,7 @@ void func_80801130_chhoopswoop(u8 *param_0)
     local_2 = 0;
     if (_gcstatusDll_entrypoint_11() > 0) {
         do {
-            func_800946C4(func_800F53D0(local_2), 1);
+            func_800946C4(character_getPlayerState(local_2), 1);
             local_2 += 1;
         } while (local_2 < _gcstatusDll_entrypoint_11());
     }
@@ -571,11 +571,11 @@ void func_808011DC_chhoopswoop(Actor *param_0)
     f32 *local_3;
     f32 local_1;
 
-    local_2 = func_80100094(param_0, 0);
+    local_2 = actor_getAdditionalMem(param_0, 0);
     _sumultiscore_entrypoint_6(local_2 + 0x4DC);
     switch (param_0->unk70_10) {
         case 1:
-            if (!func_800C954C() && !func_800DA298(0x6AD)) {
+            if (!func_800C954C() && !flag_getValue(0x6AD)) {
                 _subaddiedialog_entrypoint_11(param_0->unk0, 0xCEC, 7, NULL, 0x22);
                 func_80101FDC(param_0, 2);
             }
@@ -583,10 +583,10 @@ void func_808011DC_chhoopswoop(Actor *param_0)
         case 3:
             for (local_0 = 0, local_3 = (f32 *) (local_2 + 0x1C); local_0 < *(s32 *) local_2;
                  local_0++, local_3 += 3) {
-                func_800D90A4(local_3);
+                timer_reachedZero_dupe(local_3);
             }
             if (_subaddiefind_entrypoint_9(0x356) < 5) {
-                local_1 = func_800DC178(0.5f, 1.0f);
+                local_1 = rand_fBounded(0.5f, 1.0f);
                 if (func_800D9154(&param_0->unk58, local_1 / (f32) _gcstatusDll_entrypoint_11())) {
                     func_80108B04(param_0, -1);
                 }
@@ -596,7 +596,7 @@ void func_808011DC_chhoopswoop(Actor *param_0)
             }
             break;
         case 4:
-            if (_susubgame_entrypoint_9() || func_800D9078(local_2 + 0x9F8)) {
+            if (_susubgame_entrypoint_9() || timer_reachedZero(local_2 + 0x9F8)) {
                 _susubgame_entrypoint_5(param_0, local_2 + 0x4C4, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(param_0->unk0, *(s32 *) (local_2 + 0xC),
                                               *(s32 *) (local_2 + 0x10), NULL, 0x22);
@@ -607,7 +607,7 @@ void func_808011DC_chhoopswoop(Actor *param_0)
 
 s32 func_808013C4_chhoopswoop(s32 param_0, s32 param_1)
 {
-    s32 temp = func_80100094(param_0, 0);
+    s32 temp = actor_getAdditionalMem(param_0, 0);
     _sumultiscore_entrypoint_12(temp + 0x4DC, param_1, 1);
 }
 
@@ -662,7 +662,7 @@ s32 param_2;
     new_var = param_1;
     if (new_var == 0x10cd) {
         s32 local_0;
-        local_0 = func_80100094(param_0, 0);
+        local_0 = actor_getAdditionalMem(param_0, 0);
         return *(s32 *) ((char *) local_0 + 8) + 1;
     }
     return 0;
@@ -690,7 +690,7 @@ void func_808015A4_chhoopswoop(param_0) Actor *param_0;
     s32 local_5;
     s32 local_7;
 
-    local_1 = func_80100094(param_0, 0);
+    local_1 = actor_getAdditionalMem(param_0, 0);
     local_2 = -1;
     for (local_3 = 0; local_3 < _gcstatusDll_entrypoint_11(); local_3++) {
         local_0[local_3] = _sumultiscore_entrypoint_8(local_1 + 0x4DC, local_3, 7);
@@ -730,15 +730,15 @@ void func_808015A4_chhoopswoop(param_0) Actor *param_0;
 
 void func_808017C4_chhoopswoop(Actor *param_0)
 {
-    extern s32 func_800DC298(f32);
+    extern s32 rand_percentChance(f32);
     f32 local_0;
 
-    if (func_800DC298(0.5f)) {
+    if (rand_percentChance(0.5f)) {
         local_0 = 1.0f;
     } else {
         local_0 = -1.0f;
     }
-    param_0->unk50 = func_800DC178(50.0f, 100.0f) * local_0;
+    param_0->unk50 = rand_fBounded(50.0f, 100.0f) * local_0;
     func_80801D8C_chhoopswoop(param_0);
 }
 
@@ -750,36 +750,36 @@ void func_80801838_chhoopswoop(Actor *param_0)
     s32 local_3;
     s32 local_4;
 
-    local_0 = func_800D8FF8();
-    local_2 = func_800DA298(0);
+    local_0 = time_getDelta();
+    local_2 = flag_getValue(0);
     local_3 = 0;
     local_4 = 1;
     func_8010A800(param_0, (_subaddiefade_entrypoint_0(param_0) == 255) ? 1 : 0);
-    local_1 = func_800D90A4(&param_0->unk58);
+    local_1 = timer_reachedZero_dupe(&param_0->unk58);
     if (!local_2 && func_800CEAD0(param_0->unk6C_0)) {
         param_0->unk64_20 = 1;
     }
     switch (param_0->unk70_10) {
         case 4:
-            local_3 = func_800DA298(3);
+            local_3 = flag_getValue(3);
             break;
         case 3:
-            local_3 = func_800DA298(2);
+            local_3 = flag_getValue(2);
             break;
         case 2:
-            local_3 = func_800DA298(1);
+            local_3 = flag_getValue(1);
             break;
         case 5:
             local_4 = 0;
             if (!_subaddiefade_entrypoint_0(param_0)) {
                 func_80801DCC_chhoopswoop(param_0);
-                func_800FFAB0(param_0);
+                actor_mark_delete(param_0);
                 return;
             }
     }
     if (!local_2)
         func_80801AB4_chhoopswoop(param_0);
-    param_0->rotation[2] = func_800136E4(param_0->rotation[2] + param_0->unk50 * local_0);
+    param_0->rotation[2] = ml_normalizeAngle_f(param_0->rotation[2] + param_0->unk50 * local_0);
     if (local_4 && ((!local_2 && (local_1 != 0 || param_0->unk64_20)) || (local_2 && local_3))) {
         func_80801A10_chhoopswoop(param_0, 0x4F, local_1 != 0 && !local_2);
     }
@@ -821,24 +821,24 @@ Actor *param_0;
     f32 local_3[3];
     u8 *local_7;
 
-    local_2 = func_80100094(func_80106790(*(u32 *) ((u8 *) param_0 + 0x3C)), 0);
+    local_2 = actor_getAdditionalMem(func_80106790(*(u32 *) ((u8 *) param_0 + 0x3C)), 0);
     local_4 = func_80103F38(param_0, 0);
     if (param_0->unk64_20)
         return 0;
-    local_6 = func_80100094(param_0, 0);
+    local_6 = actor_getAdditionalMem(param_0, 0);
     for (local_5 = 0; local_5 < _gcstatusDll_entrypoint_11(); local_5++) {
         // Matching: empty block needed for the match.
         if (1) {
         }
         if (func_800F6438(local_5)) {
             local_7 = (u8 *) &((HsArr *) local_6)->arr[local_5];
-            func_800F5A00(local_5, local_0);
+            character_getCoords(local_5, local_0);
             local_0[1] += 50.0f;
-            func_800EF3DC(local_0, param_0->position);
-            if (*(s32 *) (local_7 + 0x20) && func_800EEFD4(local_0) < local_4 * local_4) {
-                func_800EFA4C(local_3, 0.0f, 0.0f, 1.0f);
+            ml_vec3f_subtract(local_0, param_0->position);
+            if (*(s32 *) (local_7 + 0x20) && ml_vec3f_magnitude_sq(local_0) < local_4 * local_4) {
+                ml_vec3f_assign_value(local_3, 0.0f, 0.0f, 1.0f);
                 func_800EF934(local_3, local_3, *(f32 *) ((u8 *) param_0 + 0x48));
-                local_1 = (func_800EEAA4(local_0, local_3) >= 0) ? 1 : -1;
+                local_1 = (ml_vec3f_dot_product(local_0, local_3) >= 0) ? 1 : -1;
                 if (local_1 == -*(s32 *) local_7) {
                     local_7 = (u8 *) (*(s32 *) (local_6 + 0x40) + 1);
                     if (func_800D3948()) {
@@ -887,7 +887,7 @@ Actor *param_0;
     new_var = param_0;
     local_0 = func_80106790(*local_1);
     if (*(s32 *) ((char *) new_var + 0x2C) != -1) {
-        u8 *local_2 = func_80100094(local_0, 0);
+        u8 *local_2 = actor_getAdditionalMem(local_0, 0);
         *(u8 *) ((char *) (local_2 + (*(s32 *) ((char *) new_var + 0x2C) * 0xC)) + (0, 0x15)) &=
             ~1U;
         *(f32 *) (((char *) local_2 + (*(s32 *) ((char *) param_0 + 0x2C) * 0xC)) + 0x1C) = 5.0f;

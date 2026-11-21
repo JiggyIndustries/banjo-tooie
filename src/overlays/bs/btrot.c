@@ -3,7 +3,7 @@
 #include "common.h"
 #include "overlays/ba/playerstate.h"
 #include "core2/anctrl.h"
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 
 extern s32 func_8008DE24(s32);
 extern AnimCtrl *baanim_getAnimCtrlPtr();
@@ -47,10 +47,10 @@ extern void func_8009DE38(PlayerState *, s32, f32);
 extern s32 D_80802E80_bsbtrot[];
 extern void func_8008CA4C(s32, s32);
 extern s32 D_80802E90_bsbtrot[];
-extern f32 func_800D8FF8(void);
-extern f32 func_800F0E00(f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_max_f(f32, f32);
 extern f32 func_8009BFD8(PlayerState *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800963C0(PlayerState *, f32 *);
 extern void func_800F1EA4(f32 *, f32 *);
 extern s32 D_80802EA0_bsbtrot[];
@@ -58,10 +58,10 @@ extern s32 D_80802EB0_bsbtrot[];
 extern s32 D_80802EC0_bsbtrot[];
 extern void baanim_playForDuration_once(PlayerState *, s32, f32);
 extern void func_8009D89C(PlayerState *, f32);
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern void func_800A32C4(PlayerState *, f32 *);
 extern void func_800F1E6C(f32 *, f32 *, f32 *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern f32 _bareact_entrypoint_4(PlayerState *);
 extern f32 _bareact_entrypoint_3(PlayerState *);
 extern f32 _bareact_entrypoint_5(PlayerState *);
@@ -75,7 +75,7 @@ extern s32 D_80802F00_bsbtrot[];
 extern void func_800956B8(s32);
 extern void _bashoessuck_entrypoint_4(s32);
 extern s32 func_8009BCD4(s32, f32);
-extern s32 func_8008E40C();
+extern s32 player_wearingClawClambers();
 extern s32 bakey_pressed(s32, s32);
 extern s32 player_inWater(s32);
 extern s32 _bamovespline_entrypoint_1(s32, f32);
@@ -87,7 +87,7 @@ extern s32 _badrone_entrypoint_23(s32, s32 *);
 extern void bs_setState(s32, s32);
 extern s32 D_80802F10_bsbtrot[];
 extern s32 D_80802F20_bsbtrot[];
-extern f32 func_800F13C4(f32, f32);
+extern f32 ml_remainder_f(f32, f32);
 extern void func_800A2CE8(PlayerState *, f32, s32);
 extern void func_800A2D2C(PlayerState *, f32, s32);
 extern void func_8008C9F0(PlayerState *, f32, f32, f32, f32);
@@ -100,13 +100,13 @@ extern s32 baanim_isAt(PlayerState *, f32);
 // Picks a value by shoe type: claw, turbo, springy, else normal.
 int func_80800000_bsbtrot(s32 player, s32 normal, s32 turbo, s32 springy, s32 claw)
 {
-    if (func_8008E40C(player)) {
+    if (player_wearingClawClambers(player)) {
         return claw;
     }
-    if (func_8008E3E8(player)) {
+    if (player_wearingTurboTrainers(player)) {
         return turbo;
     }
-    if (func_8008E430(player)) {
+    if (player_wearingSpringyStep(player)) {
         return springy;
     }
     return normal;
@@ -115,13 +115,13 @@ int func_80800000_bsbtrot(s32 player, s32 normal, s32 turbo, s32 springy, s32 cl
 // Float version of func_80800000_bsbtrot.
 f32 func_80800070_bsbtrot(f32 player[3], f32 normal, f32 turbo, f32 springy, f32 claw)
 {
-    if (func_8008E40C()) {
+    if (player_wearingClawClambers()) {
         return claw;
     }
-    if (func_8008E3E8(player)) {
+    if (player_wearingTurboTrainers(player)) {
         return turbo;
     }
-    if (func_8008E430(player)) {
+    if (player_wearingSpringyStep(player)) {
         return springy;
     }
     return normal;
@@ -199,7 +199,7 @@ void func_80800308_bsbtrot(Actor *actor)
             func_8009E830(actor, 2);
             return;
         case 0x58:
-            if ((*(s32 *) ((char *) actor + 0x160) == 0) && (func_8008E40C(actor) != 0)) {
+            if ((*(s32 *) ((char *) actor + 0x160) == 0) && (player_wearingClawClambers(actor) != 0)) {
                 switch (bs_getCurrentState(actor)) {
                     case 0x16:
                     case 0x95:
@@ -241,14 +241,14 @@ void func_80800438_bsbtrot(PlayerState *player)
     else {
         min_speed = func_808001B8_bsbtrot(player);
         max_speed = func_80800164_bsbtrot(player);
-        speed = func_800F1214(stick_pos, min_speed, max_speed);
+        speed = ml_mapNormal_f(stick_pos, min_speed, max_speed);
         baphysics_set_target_horizontal_velocity(player, speed);
     }
 }
 
 void func_808004B4_bsbtrot(player) void *player;
 {
-    if (func_8008E3E8(player) && bastick_getZone(player) == 1 &&
+    if (player_wearingTurboTrainers(player) && bastick_getZone(player) == 1 &&
         bastick_getZonePosition(player) > 0.8f) {
         func_800962B0(player, 1);
     } else {
@@ -318,13 +318,13 @@ int func_8080075C_bsbtrot(s32 player, s32 state)
     if (baflag_isTrue(player, 0xF)) {
         return state;
     }
-    if (func_8008D3B0(player) != 0) {
+    if (player_canFly(player) != 0) {
         return 0x23;
     }
-    if (func_8008E430(player) != 0) {
+    if (player_wearingSpringyStep(player) != 0) {
         return 0x9C;
     }
-    if (func_8008E40C(player) != 0) {
+    if (player_wearingClawClambers(player) != 0) {
         return 0x95;
     }
     return 8;
@@ -386,9 +386,9 @@ void func_808008D0_bsbtrot(player) PlayerState *player;
                 _badust_entrypoint_1(player);
             break;
     }
-    if (anctrl_isAt(anim_ctrl, func_800F13C4(phase_2 + 0.2f, 1.0f)))
+    if (anctrl_isAt(anim_ctrl, ml_remainder_f(phase_2 + 0.2f, 1.0f)))
         func_808000DC_bsbtrot(player, 1);
-    if (anctrl_isAt(anim_ctrl, func_800F13C4(phase_1 + 0.2f, 1.0f)))
+    if (anctrl_isAt(anim_ctrl, ml_remainder_f(phase_1 + 0.2f, 1.0f)))
         func_808000DC_bsbtrot(player, 0);
     if (unk_0) {
         func_800A2CE8(player, phase_2, 4);
@@ -446,11 +446,11 @@ s32 player;
 
 int bsbtrot_entrypoint_4(Actor *actor)
 {
-    if (func_8008E430(actor)) {
+    if (player_wearingSpringyStep(actor)) {
         baanim_playForDuration_loopSmooth(actor, 0x29B, 1.3f);
     }
 
-else if (func_8008E40C(actor) != 0)
+else if (player_wearingClawClambers(actor) != 0)
 {
     baanim_playForDuration_loopSmooth(actor, 0x86, 1.3f);
 }
@@ -471,7 +471,7 @@ void bsbtrot_entrypoint_5(s32 player)
     func_80800120_bsbtrot(player);
     func_808004B4_bsbtrot(player);
 
-if (func_8008E3E8(player) != 0) {
+if (player_wearingTurboTrainers(player) != 0) {
     _bashoes_entrypoint_20(player);
 }
 
@@ -509,7 +509,7 @@ void func_80800DF4_bsbtrot(player) PlayerState *player;
 
 if (func_8008E1A0(player)) {
     unk_1 = func_8009BBB8(player);
-    func_8008CA30(player, func_800F10B4(unk_1, 0.0f, 1.0f, 0.6f, 0.9f));
+    func_8008CA30(player, ml_map_f(unk_1, 0.0f, 1.0f, 0.6f, 0.9f));
 }
 
 else func_8008CA30(player, 1.0f);
@@ -615,7 +615,7 @@ void bsbtrot_entrypoint_13(PlayerState *player)
     anim_ctrl = baanim_getAnimCtrlPtr(player);
     func_808004B4_bsbtrot(player);
 
-if (func_8008E3E8(player)) {
+if (player_wearingTurboTrainers(player)) {
     _bashoes_entrypoint_20(player);
 }
 
@@ -839,17 +839,17 @@ void bsbtrot_entrypoint_21(PlayerState *player)
     f32 yaw;
 
     func_808004B4_bsbtrot();
-    if (func_8008E3E8(player))
+    if (player_wearingTurboTrainers(player))
         _bashoes_entrypoint_20(player);
     func_8009D658(player);
     *(f32 *) ((u8 *) player + 0x16C) =
-        func_800F0E00(*(f32 *) ((u8 *) player + 0x16C) - func_800D8FF8(), 0.0f);
+        ml_max_f(*(f32 *) ((u8 *) player + 0x16C) - time_getDelta(), 0.0f);
     if (func_8008DF18(player)) {
         func_800963C0(player, unk_0);
         func_800F1EA4(unk_0, &yaw);
         func_8009D3A8(player, 1);
         baphysics_set_target_horizontal_velocity(
-            player, func_800F10B4(func_8009BFD8(player), 20.0f, 60.0f, 550.0f, 700.0f));
+            player, ml_map_f(func_8009BFD8(player), 20.0f, 60.0f, 550.0f, 700.0f));
         baphysics_set_target_yaw(player, yaw);
         _badust_entrypoint_1(player);
     } else {
@@ -905,7 +905,7 @@ void bsbtrot_entrypoint_25(PlayerState *player)
     next_state = 0;
     anim_ctrl = baanim_getAnimCtrlPtr(player);
     func_808004B4_bsbtrot(player);
-    if (func_8008E3E8(player)) {
+    if (player_wearingTurboTrainers(player)) {
         _bashoes_entrypoint_20(player);
     }
     if (baflag_isTrue(player, 0xF)) {
@@ -1028,9 +1028,9 @@ void bsbtrot_entrypoint_29(s32 player)
 {
     func_80800538_bsbtrot();
     _bsrest_entrypoint_18(player);
-    if (func_8008E430(player) != 0) {
+    if (player_wearingSpringyStep(player) != 0) {
         baanim_playForDuration_loopSmooth(player, 0x29B, 1.3f);
-    } else if (func_8008E40C(player) != 0) {
+    } else if (player_wearingClawClambers(player) != 0) {
         baanim_playForDuration_loopSmooth(player, 0x86, 1.3f);
     } else {
         baanim_playForDuration_loopSmooth(player, 0x26, 1.2f);
@@ -1067,10 +1067,10 @@ void bsbtrot_entrypoint_32(PlayerState *player)
     _bareact_entrypoint_1(player, func_80099A58(player));
     baanim_playForDuration_once(player, 0x66, 1.1f);
     func_8009D89C(player, 1.0f);
-    func_8009C128(player, unk_0);
+    player_getCoords(player, unk_0);
     func_800A32C4(player, unk_1);
     func_800F1E6C(unk_1, unk_0, &yaw);
-    yaw_setIdeal(player, func_800136E4(yaw + 180.0f));
+    yaw_setIdeal(player, ml_normalizeAngle_f(yaw + 180.0f));
     yaw_applyIdeal(player);
     baphysics_set_target_horizontal_velocity(player, _bareact_entrypoint_4(player));
     baphysics_set_target_yaw(player, yaw);
@@ -1392,7 +1392,7 @@ void bsbtrot_entrypoint_49(s32 player)
     if (!bastick_getZone(player) && func_8009BCD4(player, 1.0f)) {
         next_state = 0x17B;
     }
-    if (func_80800710_bsbtrot(player) || !func_8008E40C(player)) {
+    if (func_80800710_bsbtrot(player) || !player_wearingClawClambers(player)) {
         next_state = 0x17;
     }
     if (bakey_pressed(player, 8)) {
@@ -1449,7 +1449,7 @@ int bsbtrot_entrypoint_53(Actor *player)
     func_80800120_bsbtrot(player);
     func_808004B4_bsbtrot(player);
     _bashoessuck_entrypoint_4(player);
-    if (!func_8008E40C(player)) {
+    if (!player_wearingClawClambers(player)) {
         next_state = 0x17;
     }
     bs_setState(player, func_808007E0_bsbtrot(player, next_state));

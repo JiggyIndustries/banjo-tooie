@@ -20,10 +20,10 @@ void func_8080000C_chdiggerbossdoor(Actor *actor)
     *(f32 *) ((char *) actor + 0x28) = 0.0f;
     if (func_800EA090() == 6) {
         *(f32 *) ((char *) actor + 0x28) = -500.0f;
-        if (func_800DA298(0x43) != 0) {
+        if (flag_getValue(0x43) != 0) {
             func_80800370_chdiggerbossdoor(actor);
-            func_8010108C(actor, 7, 0);
-            func_800F8294(func_800F54E4(), (f32 *) ((char *) actor + 4));
+            event_sendToActor(actor, 7, 0);
+            func_800F8294(character_getActiveIndex(), (f32 *) ((char *) actor + 4));
             _capod_entrypoint_21(*(s32 **) ((char *) actor + 0), 0, 0x55, 0x2010);
             *(u16 *) ((char *) actor + 0x6E) = (*(u16 *) ((char *) actor + 0x6E) & 0xFE00) | 1;
         }
@@ -38,11 +38,11 @@ void func_808000B0_chdiggerbossdoor(Actor *actor)
     f32 pos[3];
 
     moving = 0;
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     switch (actor->unk70_10) {
         case 2:
-            if (func_800D9078(&actor->unk58)) {
-                if (func_800DA298(0x43)) {
+            if (timer_reachedZero(&actor->unk58)) {
+                if (flag_getValue(0x43)) {
                     _capod_entrypoint_22();
                     actor->unk6C_0 = 0;
                 }
@@ -52,12 +52,12 @@ void func_808000B0_chdiggerbossdoor(Actor *actor)
             }
             ((f32 *) actor->actorData)[4] =
                 func_800F12D4(actor->unk58, 0.0f, 6.0f, 0.0f, -500.0f);
-            func_800EE7F8(pos, actor->position);
+            ml_vec3f_copy(pos, actor->position);
             pos[1] += ((f32 *) actor->actorData)[4];
             func_800F8294(player, pos);
             break;
         case 4:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 _gcgoto_entrypoint_1(0x15D, 5);
                 func_80101FDC(actor, 1);
             } else {

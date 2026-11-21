@@ -12,13 +12,13 @@ typedef struct {
 extern u8 D_808008C0_bsclimb[];
 extern s32 func_80098634(void);
 extern void func_8009DF94(s32, s32, s32, s32);
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern f32 func_8009BB0C(PlayerState *);
 extern f32 mlAbsF(f32);
 extern f32 yaw_get(PlayerState *);
 extern f32 yaw_getIdeal(PlayerState *);
 extern AnimCtrl *baanim_getAnimCtrlPtr(PlayerState *);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800956B8(PlayerState *);
 extern void baanim_playForDuration_onceSmooth(PlayerState *, s32, f32);
 extern s32 D_808008FC_bsclimb[];
@@ -104,7 +104,7 @@ s32 player;
 
 void func_80800258_bsclimb(u8 *player, f32 base, f32 range)
 {
-    *(f32 *) (player + 0x16C) = func_800DC0C0() * range + base;
+    *(f32 *) (player + 0x16C) = rand_f() * range + base;
 }
 
 int func_80800298_bsclimb(PlayerState *player)
@@ -118,7 +118,7 @@ void bsclimb_entrypoint_0(u8 *player)
     f32 unk_1[3];
     f32 unk_2[3];
 
-    func_8008FE68(unk_1);
+    activePlayer_getCoords(unk_1);
     func_80098590(player, unk_2);
     if (func_8009E77C(player, 0xA) == 0) {
         func_800F1E6C(unk_1, unk_2, &yaw);
@@ -144,7 +144,7 @@ void bsclimb_entrypoint_1(PlayerState *player)
     func_800956B8(player);
     switch (player->unk15C.word) {
         case 0:
-            player->unk16C -= func_800D8FF8();
+            player->unk16C -= time_getDelta();
             if (player->unk16C <= 0.0f) {
                 baanim_playForDuration_onceSmooth(player, 0xB1, 2.96f);
                 player->unk15C.word = 1;
@@ -210,7 +210,7 @@ void bsclimb_entrypoint_5(PlayerState *player)
     if (!func_80800298_bsclimb(player) && baphysics_get_vertical_velocity(player) < 30.0f) {
         next_state = 0x4F;
     }
-    func_8009C128(player, unk_1);
+    player_getCoords(player, unk_1);
     if (func_8009BB0C(player) < 0.0f && func_800985B8(player) == unk_1[1]) {
         next_state = 1;
     }

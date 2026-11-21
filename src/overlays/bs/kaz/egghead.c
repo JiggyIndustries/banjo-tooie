@@ -31,7 +31,7 @@ void bskazegghead_entrypoint_1(PlayerState *self)
     has_ammo = func_80094BC0(self) != 0;
     if ((bainput_should_shoot_egg(self) != 0) && (func_80094B14(self) != 0)) {
         self->unk15C.word =
-            func_800F1418(self->unk15C.word + 1, func_800944E0(self, self->unk164.word));
+            ml_min_i(self->unk15C.word + 1, func_800944E0(self, self->unk164.word));
     }
     if (has_ammo != 0) {
         if (anctrl_isAt(anim_ctrl, 0.1f) != 0) {

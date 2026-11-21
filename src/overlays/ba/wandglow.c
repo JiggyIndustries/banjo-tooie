@@ -13,7 +13,7 @@ s32 bawandglow_entrypoint_0(void)
 // Free callback of the glow actor: clears the handle.
 void bawandglow_entrypoint_1(s32 unk_0, s32 player_idx)
 {
-    PlayerState *self = func_800F53E4(player_idx);
+    PlayerState *self = character_getPlayerStateBounded(player_idx);
     if (self != NULL) {
         self->wandglow->unkC = NULL;
     }
@@ -22,7 +22,7 @@ void bawandglow_entrypoint_1(s32 unk_0, s32 player_idx)
 // Deferred spawn of the glow actor.
 void bawandglow_entrypoint_2(s32 player_idx)
 {
-    PlayerState *self = func_800F53D0(player_idx);
+    PlayerState *self = character_getPlayerState(player_idx);
     if (self->wandglow->unk10) {
         self->wandglow->unkC = _chwandglow_entrypoint_0(player_idx, _bawandglow_entrypoint_1);
     }
@@ -68,7 +68,7 @@ void bawandglow_entrypoint_3(0, s32 arg1)
     {
         self->wandglow->unk10 = 0;
         self->wandglow->unkC = NULL;
-        func_800EFD24(self->wandglow->unk0);
+        ml_vec3f_clear(self->wandglow->unk0);
     }
 
     // Starts the glow fade-out.

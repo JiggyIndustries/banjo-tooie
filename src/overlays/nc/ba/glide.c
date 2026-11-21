@@ -8,12 +8,12 @@ extern void func_80115858(void *, s32);
 extern void func_80115870(void *, f32);
 extern void func_801124D0(void *, s32);
 extern f32 func_800F5AE0(s32);
-extern f32 func_80013728(f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_absNormalizeAngle_f(f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_80115828(void *, f32, f32);
 extern f32 func_80115750(void *, f32);
 extern f32 func_801112B0(void *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void func_800EEBF0(f32 *, f32 *, f32);
 
 void ncbaglide_entrypoint_0(void *cam)
@@ -52,19 +52,19 @@ void ncbaglide_entrypoint_2(void *cam)
     func_801107F0(cam, pos);
     func_8080007C_ncbaglide(cam, target);
     func_80115444(cam, &dist, &unk_0);
-    pitch = func_80013728(func_800F5AE0(player));
+    pitch = ml_absNormalizeAngle_f(func_800F5AE0(player));
     if (pitch < 0.0f) {
-        pitch = func_800F10B4(pitch, -30.0f, -60.0f, 0.0f, 84.0f);
+        pitch = ml_map_f(pitch, -30.0f, -60.0f, 0.0f, 84.0f);
         func_80115828(cam, pitch, pitch);
     } else {
         func_80115828(cam, pitch, pitch);
     }
-    func_800EFB24(offset, pos, target);
+    ml_getdiff_vec3f(offset, pos, target);
     func_800F1A88(offset, angles);
     angles[0] = func_80115750(cam, angles[0]);
-    angles[1] = func_800136E4(func_801112B0(cam) + 180.0f);
+    angles[1] = ml_normalizeAngle_f(func_801112B0(cam) + 180.0f);
     func_800EEBF0(offset, angles, dist);
-    func_800EE780(pos, target, offset);
+    ml_vec3f_sum(pos, target, offset);
     if (func_80111CC8(cam, pos))
         func_801138F4(cam);
     func_80112524(cam, target);

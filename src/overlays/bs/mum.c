@@ -8,13 +8,13 @@ void bsmum_entrypoint_13(PlayerState *self);
 // Jump state (710 up, gravity -1350, voice clip).
 void func_80800000_bsmum(PlayerState *self)
 {
-    func_8009DE38(self, 0x511, func_800DC178(0.8f, 1.1f));
+    func_8009DE38(self, 0x511, rand_fBounded(0.8f, 1.1f));
 }
 
 // Death state (knock-back, bounces, landing sounds).
 void func_80800040_bsmum(PlayerState *self)
 {
-    if (func_800DC0C0() < 0.5f) {
+    if (rand_f() < 0.5f) {
         func_8009DE38(self, 0x50F, 1.0f);
         return;
     }
@@ -151,7 +151,7 @@ void func_80800484_bsmum(PlayerState *self)
             break;
         case 3:
             if (self->unk16C > 0.0f) {
-                self->unk16C = func_800F0E00(0.0f, self->unk16C - 10.0f);
+                self->unk16C = ml_max_f(0.0f, self->unk16C - 10.0f);
             }
     }
 }
@@ -319,7 +319,7 @@ void func_808009F8_bsmum(PlayerState *self)
         bsmum_entrypoint_13(self);
     }
     func_8009BB24(self, velocity);
-    if (((bakey_released(self, BUTTON_A) != 0) && (velocity[1] > 0.0f)) || (func_8008D544(self) == 0)) {
+    if (((bakey_released(self, BUTTON_A) != 0) && (velocity[1] > 0.0f)) || (player_canFullJump(self) == 0)) {
         baphysics_reset_gravity(self);
     }
     switch (self->unk15C.word) {
@@ -473,7 +473,7 @@ void bsmum_entrypoint_13(PlayerState *self)
             return;
         }
         baphysics_set_target_horizontal_velocity(
-            self, func_800F1214(bastick_distance(self), 30.0f, 150.0f));
+            self, ml_mapNormal_f(bastick_distance(self), 30.0f, 150.0f));
         return;
     }
     switch (stick_zone) {
@@ -483,12 +483,12 @@ void bsmum_entrypoint_13(PlayerState *self)
         case BS_STICK_ZONE_ID_1:
             min_velocity = _bsmummove_entrypoint_2(self);
             baphysics_set_target_horizontal_velocity(
-                self, func_800F1214(zone_position, min_velocity, _bsmummove_entrypoint_1(self)));
+                self, ml_mapNormal_f(zone_position, min_velocity, _bsmummove_entrypoint_1(self)));
             return;
         case BS_STICK_ZONE_ID_2:
             min_velocity = _bsmummove_entrypoint_1(self);
             baphysics_set_target_horizontal_velocity(
-                self, func_800F1214(zone_position, min_velocity, _bsmummove_entrypoint_0(self)));
+                self, ml_mapNormal_f(zone_position, min_velocity, _bsmummove_entrypoint_0(self)));
     }
 }
 

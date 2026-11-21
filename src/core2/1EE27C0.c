@@ -24,7 +24,7 @@ extern s32 _glhittableDll_entrypoint_7(s32);
 extern s32 _glhittableDll_entrypoint_9(s32);
 extern s32 _glhittableDll_entrypoint_6(s32);
 extern s32 _glhittableDll_entrypoint_8(s32);
-extern void *func_80100368(Actor *);
+extern void *actor_getActorData(Actor *);
 extern s32 func_800F70EC(s32);
 extern s32 func_800F6C1C(s32);
 extern s32 func_80102FA0(void *, u32);
@@ -37,7 +37,7 @@ extern void _chflamer_entrypoint_1(Actor *, LocalMarker_80108F08 *);
 extern void _chfreezy_entrypoint_1();
 extern void func_800EC370();
 extern f32 func_8010CD28(Actor *);
-extern void func_800EE904(s32 *, f32 *);
+extern void ml_vec3f_to_vec3i(s32 *, f32 *);
 extern void func_800DBEFC(void *, s32, f32 *);
 extern void func_800EB860();
 extern void func_800EB874(void);
@@ -45,7 +45,7 @@ extern void _chbaddiesetup_entrypoint_10(void);
 extern void _chbaddiesetup_entrypoint_5(void (*)(void), s32, s32, s32, s32, s32);
 extern f32 func_800EC708(LocalMarker_80108F08 *);
 extern s32 _gccubesearch_entrypoint_16(s32 *, void **, s32 **, s32, s32);
-extern void func_800EE88C(f32 *, s32 *);
+extern void ml_vec3s_to_vec3f(f32 *, s32 *);
 extern void func_800C4B7C(s32);
 extern void func_8010D930(s32, s32, f32 *, void *);
 extern u8 D_8012460C[];
@@ -59,12 +59,12 @@ typedef struct {
     u32 kind : 10, unused : 22;
 } LocalMarker_80109538;
 extern s32 _subaddiecustomhits_entrypoint_4(void *, f32 *, s32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern s32 func_800B53A4();
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
 extern f32 D_80124688[];
-extern f32 func_800DC178(f32, f32);
-extern u8 func_800DC128(s32, s32);
+extern f32 rand_fBounded(f32, f32);
+extern u8 rand_iBounded(s32, s32);
 extern void func_800B4470(f32 *, f32 *, f32 *, s32, f32, f32, s32, s32, s32);
 typedef struct local_marker local_marker;
 typedef struct {
@@ -82,8 +82,8 @@ struct local_marker {
     u32 unk_18_e : 1;
 };
 extern f32 func_800EC75C(local_marker *, f32 *);
-extern void func_800EF3DC(f32 *, f32 *);
-extern f32 func_800EEFD4(f32 *);
+extern void ml_vec3f_subtract(f32 *, f32 *);
+extern f32 ml_vec3f_magnitude_sq(f32 *);
 typedef struct Marker1099D0 Marker1099D0;
 struct Marker1099D0 {
     u8 pad[0x14];
@@ -182,15 +182,15 @@ typedef struct LocalActor {
     u8 pad68[0x2C];
     u32 upper94 : 14, enabled : 1, lower94 : 17;
 } LocalActor;
-extern s32 func_8010108C(Actor *, s32, s32);
+extern s32 event_sendToActor(Actor *, s32, s32);
 extern Unk80132ED0 *func_80101080(void);
 extern f32 func_800F0C68(f32 *, f32 *, f32, f32);
 extern void func_80103DFC(Actor *, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern s32 func_800F0BD0(f32 *, f32 *, f32, f32);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern u8 D_8012762C;
-int func_800DC298(f32 param_0);
+int rand_percentChance(f32 param_0);
 int func_80102F74(int param_0, int param_1);
 typedef struct {
     u8 pad0[8];
@@ -205,7 +205,7 @@ int func_80109600();
 void func_80109748(f32 *param_0, s32 param_1, s32 param_2, s32 param_3, f32 param_4, s32 param_5,
                    s32 param_6, s32 param_7);
 int func_8010A430();
-int func_8010A610();
+int actor_getCollision();
 
 // Hit application: health decrement, knockback, burn/freeze reactions, death drop chance.
 int func_80108ED0()
@@ -256,7 +256,7 @@ void func_80108F08(LocalMarker_80108F08 *victim, LocalMarker_80108F08 *attacker,
     knockback = _glhittableDll_entrypoint_7(hit);
     damage = _glhittableDll_entrypoint_9(hit);
     health_idx = _glhittableDll_entrypoint_6(hit);
-    info = func_80100368(actor);
+    info = actor_getActorData(actor);
     temp = attacker->kind == 0;
     if (temp) {
         attacker_id = attacker->id;
@@ -313,7 +313,7 @@ void func_80108F08(LocalMarker_80108F08 *victim, LocalMarker_80108F08 *attacker,
                 ((LocalHealth *) actor)->health[health_idx] = 99;
             if (health_idx == 2 && drop_type && func_8010A430(actor)) {
                 unk_2 = func_8010CD28(actor) + 180.0f;
-                func_800EE904(unk_5, actor->position);
+                ml_vec3f_to_vec3i(unk_5, actor->position);
                 if (victim->bones)
                     func_800DBEFC(victim->bones, 14, drop_pos);
                 func_800EB860(func_80108EF4, actor);
@@ -327,7 +327,7 @@ void func_80108F08(LocalMarker_80108F08 *victim, LocalMarker_80108F08 *attacker,
                            _gccubesearch_entrypoint_16(
                                unk_5, &unk_3, &unk_4, 3,
                                (s32) (unk_6 = func_800EC708(victim) * 4.0f))) {
-                    func_800EE88C(drop_pos, unk_4);
+                    ml_vec3s_to_vec3f(drop_pos, unk_4);
                     _chbaddiesetup_entrypoint_5(_chbaddiesetup_entrypoint_10, drop_type + 2,
                                                 *(s32 *) &drop_pos[0], *(s32 *) &drop_pos[1],
                                                 *(s32 *) &drop_pos[2], *(s32 *) &unk_2);
@@ -375,7 +375,7 @@ void func_80109538(void *actor, f32 *fallback_pos, LocalMarker_80109538 *attacke
     s32 variant;
     s32 emitter;
     if (!_subaddiecustomhits_entrypoint_4(actor, hit_pos, 0))
-        func_800EE7F8(hit_pos, fallback_pos);
+        ml_vec3f_copy(hit_pos, fallback_pos);
     if (attacker != NULL) {
         variant = attacker->kind == 0 ? 0 : 1;
     } else {
@@ -439,11 +439,11 @@ void func_80109748(f32 *base, s32 count, s32 y_min, s32 y_max, f32 unk_0, s32 un
     pos[0] = base[0];
     pos[2] = base[2];
     for (i = 0; i < count; i++) {
-        pos[1] = base[1] + func_800DC178(y_min, y_max);
-        velocity[1] = func_800DC178(4.0f, 10.0f);
-        velocity[0] = func_800DC178(-8.0f, 8.0f);
-        velocity[2] = func_800DC178(-8.0f, 8.0f);
-        rand_val = func_800DC128(rand_min, rand_max);
+        pos[1] = base[1] + rand_fBounded(y_min, y_max);
+        velocity[1] = rand_fBounded(4.0f, 10.0f);
+        velocity[0] = rand_fBounded(-8.0f, 8.0f);
+        velocity[2] = rand_fBounded(-8.0f, 8.0f);
+        rand_val = rand_iBounded(rand_min, rand_max);
         func_800B4470(pos, velocity, D_80124688, 1, unk_0, 50.0f, unk_1, rand_val, 0);
     }
 }
@@ -469,8 +469,8 @@ s32 func_801098D0(f32 *pos, f32 radius, local_marker *marker)
         }
     }
     reach = func_800EC75C(marker, marker_pos) + radius;
-    func_800EF3DC(marker_pos, pos);
-    return func_800EEFD4(marker_pos) < reach * reach ? 1 : 0;
+    ml_vec3f_subtract(marker_pos, pos);
+    return ml_vec3f_magnitude_sq(marker_pos) < reach * reach ? 1 : 0;
 }
 
 s32 func_801099D0(f32 *pos, f32 radius, s32 hit_type,
@@ -690,7 +690,7 @@ LocalMarker_8010A01C *func_8010A01C(f32 *origin, f32 *dir, f32 unk_0, f32 unk_1,
         mask = 1 << (func_800CB854(0) + 0x1F);
     else
         mask = 0;
-    func_800EE7F8(dir_copy, dir);
+    ml_vec3f_copy(dir_copy, dir);
     unk_2 = func_800F0C68(origin, dir_copy, unk_0, unk_1);
     best_dist_sq = 1e+08f;
     best = 0;
@@ -711,7 +711,7 @@ LocalMarker_8010A01C *func_8010A01C(f32 *origin, f32 *dir, f32 unk_0, f32 unk_1,
                 continue;
             if (actor->flags.bits.disabled || (actor->flags.halves.mask & mask))
                 continue;
-            count = func_8010108C((Actor *) actor, 0xA2, 0);
+            count = event_sendToActor((Actor *) actor, 0xA2, 0);
             if (count > 0) {
                 point = (f32 *) func_80101080();
             } else {
@@ -720,9 +720,9 @@ LocalMarker_8010A01C *func_8010A01C(f32 *origin, f32 *dir, f32 unk_0, f32 unk_1,
                 count = 1;
             }
             while (count--) {
-                func_800EE7F8(point_pos, point);
-                func_800EFB24(offset, point_pos, origin);
-                dist_sq = func_800EEFD4(offset);
+                ml_vec3f_copy(point_pos, point);
+                ml_getdiff_vec3f(offset, point_pos, origin);
+                dist_sq = ml_vec3f_magnitude_sq(offset);
                 if (dist_sq < best_dist_sq && func_800F0BD0(offset, dir_copy, unk_0, unk_2)) {
                     best_dist_sq = dist_sq;
                     best = marker;
@@ -743,15 +743,15 @@ void func_8010A2FC(void **actor, f32 *out_pos, f32 *ref_pos)
     f32 best_dist_sq;
     f32 point_pos[3];
     f32 dist_sq;
-    count = func_8010108C(actor, 0xA2, 0);
+    count = event_sendToActor(actor, 0xA2, 0);
     if (count > 0) {
         point = func_80101080();
         best_dist_sq = 1e+08f;
         while (count--) {
-            func_800EE7F8(point_pos, point);
-            dist_sq = func_800EEB40(point_pos, ref_pos);
+            ml_vec3f_copy(point_pos, point);
+            dist_sq = ml_vec3f_distance_sq(point_pos, ref_pos);
             if (dist_sq < best_dist_sq) {
-                func_800EE7F8(out_pos, point_pos);
+                ml_vec3f_copy(out_pos, point_pos);
                 best_dist_sq = dist_sq;
             }
             point += 3;
@@ -781,52 +781,52 @@ int actor;
         return 1;
     switch (D_8012762C - 0xF) {
         case 4:
-            return func_800DC298(1.0f);
+            return rand_percentChance(1.0f);
         case 1:
-            return func_800DC298(0.8999939f);
+            return rand_percentChance(0.8999939f);
         case 0:
-            return func_800DC298(0.7999878f);
+            return rand_percentChance(0.7999878f);
         case 3:
-            return func_800DC298(0.69999695f);
+            return rand_percentChance(0.69999695f);
         case 5:
-            return func_800DC298(0.59999084f);
+            return rand_percentChance(0.59999084f);
         case 6:
-            return func_800DC298(0.5f);
+            return rand_percentChance(0.5f);
         case 7:
-            return func_800DC298(0.3999939f);
+            return rand_percentChance(0.3999939f);
         case 8:
-            return func_800DC298(0.2999878f);
+            return rand_percentChance(0.2999878f);
         case 9:
-            return func_800DC298(0.19999695f);
+            return rand_percentChance(0.19999695f);
         case 10:
-            return func_800DC298(0.099990845f);
+            return rand_percentChance(0.099990845f);
         case 11:
-            return func_800DC298(0.8999939f);
+            return rand_percentChance(0.8999939f);
     }
     return 1;
 }
 
-s32 func_8010A5B0();
+s32 actor_setCollision();
 
-void func_8010A570(s32 handle)
+void actor_disableCollision(s32 handle)
 {
-    func_8010A5B0(handle, 0);
+    actor_setCollision(handle, 0);
 }
 
-void func_8010A590(s32 handle)
+void actor_enableCollision(s32 handle)
 {
-    func_8010A5B0(handle, 1);
+    actor_setCollision(handle, 1);
 }
 
 // Sets or clears a flag (bit 1 of byte 0x2A) and returns its previous value.
 // Matching: the redundant masks and casts are needed for the match.
-s32 func_8010A5B0(u8 **handle, s32 set)
+s32 actor_setCollision(u8 **handle, s32 set)
 {
     s32 old;
     u8 *data_set;
     u8 *data_clr;
     u8 **handle_alias;
-    old = func_8010A610();
+    old = actor_getCollision();
     handle_alias = &*handle;
     if (set != 0) {
         data_set = *handle_alias;
@@ -838,7 +838,7 @@ s32 func_8010A5B0(u8 **handle, s32 set)
     return old;
 }
 
-int func_8010A610(handle) void *handle;
+int actor_getCollision(handle) void *handle;
 {
     return ((u32) (*(s32 *) ((char *) ((*(s32 **) ((char *) handle + 0x0))) + 0x28)) << 0x16) >>
            31;

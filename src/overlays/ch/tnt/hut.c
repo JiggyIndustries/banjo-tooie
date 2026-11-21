@@ -3,12 +3,12 @@
 #include "common.h"
 
 extern int D_80800220_chtnthut[];
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern s32 D_808002D8_chtnthut[];
 extern s32 D_80800268_chtnthut[];
 extern void _chexploder_entrypoint_10();
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800C4104(s32, f32, s32, f32 *, f32, f32);
 void func_80800170_chtnthut();
 
@@ -24,10 +24,10 @@ void func_8080000C_chtnthut(s32 arg0)
 void func_80800014_chtnthut(Actor *actor)
 {
     if (actor->unk70_10 == 2) {
-        actor->unk58 += func_800D8FF8();
+        actor->unk58 += time_getDelta();
         if (actor->unk58 > 0.5f) {
             func_800C4104(0x43F, 0.9f, 0x6D60, actor->position, 1250.0f, 2500.0f);
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
         }
     }
 }
@@ -37,8 +37,8 @@ s32 func_808000B0_chtnthut(Actor *actor, s32 message, s32 unk_2)
     f32 pos[3];
     switch (message) {
         case 5: // explosion spawns debris
-            func_800EE7F8(pos, actor->position);
-            func_800EF1B8(pos, actor->rotation[1], -100.0f);
+            ml_vec3f_copy(pos, actor->position);
+            ml_translateAngleDist(pos, actor->rotation[1], -100.0f);
             pos[1] += 75.0f;
             _chexploder_entrypoint_3(actor, pos, 0);
             break;
@@ -66,7 +66,7 @@ void func_80800170_chtnthut(actor) Actor *actor;
                   &D_80800268_chtnthut);
     func_80101FDC(actor, 2);
     func_80103110(actor, 1);
-    func_800DA544(0x84);
+    flag_setValueTrue(0x84);
 }
 
 // TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file, and IDO schedules them differently otherwise.

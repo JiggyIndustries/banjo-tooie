@@ -5,7 +5,7 @@
 extern int D_80800648_chloggo[];
 extern int D_80800690_chloggo[];
 extern f32 *_gccubesearch_entrypoint_0(s32, Actor *);
-extern void func_800EE88C(f32 *, f32 *);
+extern void ml_vec3s_to_vec3f(f32 *, f32 *);
 extern s32 D_80800610_chloggo[];
 extern s32 D_808006D8_chloggo[];
 typedef struct {
@@ -26,15 +26,15 @@ typedef union {
 } Mass45LoggoEventArgs;
 extern u8 D_808006E8_chloggo[];
 extern u8 D_808005E0_chloggo[];
-extern int func_800F54E4(void);
-extern void func_800EE7F8(f32 *param_0, s32 *param_1);
-extern void func_800EF1B8(f32 *param_0, f32 param_1, u32 param_2);
+extern int character_getActiveIndex(void);
+extern void ml_vec3f_copy(f32 *param_0, s32 *param_1);
+extern void ml_translateAngleDist(f32 *param_0, f32 param_1, u32 param_2);
 extern int func_800F77E8(s32 param_0, f32 *param_1);
-extern s32 func_800F64A4(s32 param_0, s32 param_1);
+extern s32 character_includedInTransformMask(s32 param_0, s32 param_1);
 extern void _subaddiedialog_entrypoint_11(s32 param_0, s32 param_1, s32 param_2, s32 *param_3,
                                           s32 param_4);
 extern void func_80102424(s32 param_0, s32 param_1);
-extern void func_8010A570(s32 param_0);
+extern void actor_disableCollision(s32 param_0);
 extern void _capod_entrypoint_13(s32 param_0, s32 param_1, s32 param_2, s32 param_3);
 extern int D_808006F8_chloggo[];
 extern int D_80800740_chloggo[];
@@ -60,13 +60,13 @@ int chloggo_entrypoint_1()
 // Init: points the actor at its cube-search position and picks the state.
 void func_80800018_chloggo(Actor *actor)
 {
-    func_800EE88C((f32 *) actor->actorData, _gccubesearch_entrypoint_0(0x201, actor));
+    ml_vec3s_to_vec3f((f32 *) actor->actorData, _gccubesearch_entrypoint_0(0x201, actor));
     if (_glcutDll_entrypoint_20())
         func_80102424(actor, 4);
-    else if (func_800D0A9C(0x10, 4))
-        func_8010A570(actor);
+    else if (collectable_isSpawned(0x10, 4))
+        actor_disableCollision(actor);
     else
-        func_8010A5B0(actor, func_800DA298(0x169));
+        actor_setCollision(actor, flag_getValue(0x169));
 }
 
 void func_808000AC_chloggo(u8 *actor)
@@ -77,7 +77,7 @@ void func_808000AC_chloggo(u8 *actor)
     switch (state) {
         case 1:
             func_80800460_chloggo(actor);
-            if (func_800D0A9C(0x10, 4) != 0) {
+            if (collectable_isSpawned(0x10, 4) != 0) {
                 _subaddiedialog_entrypoint_8(actor, actor + 4, &D_808006D8_chloggo,
                                              &D_80800610_chloggo, 2);
             } else {
@@ -90,7 +90,7 @@ void func_808000AC_chloggo(u8 *actor)
             func_80800460_chloggo(actor);
             break;
         case 3:
-            if (func_800F52B8(func_800F54E4(), *(s32 *) ((s8 *) actor + 0)) != 0xB) {
+            if (func_800F52B8(character_getActiveIndex(), *(s32 *) ((s8 *) actor + 0)) != 0xB) {
                 func_80800398_chloggo(actor);
             }
     }
@@ -105,7 +105,7 @@ s32 func_808001B8_chloggo(Actor *actor, s32 event, Mass45LoggoEventArgs event_ar
             switch (*(s16 *) &event_arg) {
                 case 0x1343:
                 case 0x1380:
-                    func_800D1000(0x10, 4, actor->actorData, 1, 0);
+                    collectable_spawnItem(0x10, 4, actor->actorData, 1, 0);
                     _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                      D_808006E8_chloggo);
                     _capod_entrypoint_14();
@@ -118,7 +118,7 @@ s32 func_808001B8_chloggo(Actor *actor, s32 event, Mass45LoggoEventArgs event_ar
                 default:
                     if (_subaddiedialog_entrypoint_9(actor, *(s16 *) &event_arg, D_808005E0_chloggo,
                                                      6) == 1) {
-                        func_8010A590(actor);
+                        actor_enableCollision(actor);
                     }
                     func_80102424(actor, 1);
             }
@@ -154,18 +154,18 @@ void func_80800398_chloggo(actor) u8 *actor;
     s32 dialog_id;
     s32 player;
 
-    player = func_800F54E4();
-    func_800EE7F8(pos, actor + 4);
-    func_800EF1B8(pos, *(f32 *) ((char *) actor + 0x48) - 40.0f, 0x43480000);
+    player = character_getActiveIndex();
+    ml_vec3f_copy(pos, actor + 4);
+    ml_translateAngleDist(pos, *(f32 *) ((char *) actor + 0x48) - 40.0f, 0x43480000);
     func_800F77E8(player, pos);
-    if (func_800F64A4(player, 0x201) != 0) {
+    if (character_includedInTransformMask(player, 0x201) != 0) {
         dialog_id = 0x1343;
     } else {
         dialog_id = 0x1380;
     }
     _subaddiedialog_entrypoint_11(*(s32 *) actor, dialog_id, 6, actor + 4, 0xAD);
     func_80102424(actor, 2);
-    func_8010A570(actor);
+    actor_disableCollision(actor);
     _capod_entrypoint_13(*(s32 *) actor, 0, 3, 0x30);
 }
 
@@ -184,7 +184,7 @@ s32 actor;
 s32 func_808004F8_chloggo(s32 actor)
 {
     if (_glcutDll_entrypoint_20())
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
 }
 
 // Event handler for the breakable variant: explodes on an egg hit (FLAG_181).
@@ -194,10 +194,10 @@ s32 func_80800528_chloggo(Actor *actor, s32 event, s32 event_arg)
 
     switch (event) {
         case 0x40:
-            func_800EE7F8(pos, actor->position);
-            func_800EF1B8(pos, actor->rotation[1], 0xC3480000);
+            ml_vec3f_copy(pos, actor->position);
+            ml_translateAngleDist(pos, actor->rotation[1], 0xC3480000);
             _chexploder_entrypoint_3(actor, pos, 0xF);
-            func_800DA544(0x181);
+            flag_setValueTrue(0x181);
             break;
         case 0x90:
             _chexploder_entrypoint_13(func_80106790(func_80101080()), 1);

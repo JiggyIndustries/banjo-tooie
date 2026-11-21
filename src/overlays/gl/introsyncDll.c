@@ -8,7 +8,7 @@ extern s32 D_808004B0_glintrosyncDll;
 extern s32 D_808004B8_glintrosyncDll[];
 extern u8 D_80127194[];
 extern s32 func_800C954C(void);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800D9004(void);
 typedef struct {
     f32 pad0;
@@ -138,7 +138,7 @@ void glintrosyncDll_entrypoint_4(f32 delta)
 f32 glintrosyncDll_entrypoint_5(void)
 {
     if (func_800C954C()) {
-        return *(f32 *) (D_80127194 + 0x448) * func_800D8FF8();
+        return *(f32 *) (D_80127194 + 0x448) * time_getDelta();
     }
     return *(f32 *) (D_80127194 + 0x448) * func_800D9004();
 }

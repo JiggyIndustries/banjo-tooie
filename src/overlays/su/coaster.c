@@ -2,7 +2,7 @@
 // idle, wander routes, notice, chase, attack, hit, return home, die; with per-kind parameters.
 #include "common.h"
 
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern s32 _subaddierouteDll_entrypoint_4();
 typedef struct {
     u8 pad_0[0xC];
@@ -56,19 +56,19 @@ typedef struct {
     u32 bit19 : 1;
     u32 pad_0 : 19;
 } CoasterRide;
-extern s32 func_800F64A4(s32, s32);
+extern s32 character_includedInTransformMask(s32, s32);
 extern s32 _subaddierouteDll_entrypoint_7(Actor *, void *, f32, f32, f32, s32);
 extern void _subaddierouteDll_entrypoint_5(Actor *, void *, u8, f32, f32, f32);
 extern s32 func_8010BA80(Actor *, s32, s32);
 extern void func_8010AA54(f32 *);
 extern s32 func_800F1EA4(f32 *, f32 *);
-extern f32 func_800DC178(f32, f32);
-extern f32 func_800136E4(f32);
+extern f32 rand_fBounded(f32, f32);
+extern f32 ml_normalizeAngle_f(f32);
 typedef struct {
     s16 field_a;
     s8 field_b;
 } CoasterMessage1482;
-extern s32 func_8010108C(Actor *, s32, s32);
+extern s32 event_sendToActor(Actor *, s32, s32);
 typedef struct {
     u8 pad_0[0x19];
     u8 local_0 : 1;
@@ -85,7 +85,7 @@ typedef struct {
     u32 local_1 : 6;
     u32 pad_2 : 4;
 } CoasterRouteActor;
-extern void func_800F5A00(s32, f32 *);
+extern void character_getCoords(s32, f32 *);
 extern s32 func_800CC338(f32 *, s32, s32);
 extern s32 func_800D9058(f32);
 extern void _subaddierouteDll_entrypoint_6(Actor *, void *, u8, s32, f32, s32, s32);
@@ -99,7 +99,7 @@ extern s32 func_80101E14(Actor *, f32);
 extern int func_801072A8(int);
 extern int func_801072E4(int);
 extern void func_8010D6E0(int, int, float, float);
-extern s32 func_800EFFB4(f32 *, f32, f32 *);
+extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
 typedef struct {
     u8 pad_0[0x18];
     u32 pad_1 : 9;
@@ -120,7 +120,7 @@ typedef struct {
 } CoasterActorFlags;
 extern int _sucoasterdata_entrypoint_4(u32);
 extern f32 func_80103EAC(Actor *);
-extern f32 func_800F0E00(f32, f32);
+extern f32 ml_max_f(f32, f32);
 typedef struct {
     u8 pad0[0x14];
     u32 unk14;
@@ -139,15 +139,15 @@ typedef struct {
     u8 unk77_4 : 4;
     u8 unk77_0 : 4;
 } SuCoasterBits;
-extern void func_8010A570(SuCoasterBits *);
+extern void actor_disableCollision(SuCoasterBits *);
 extern f32 func_80102D78(Actor *, f32 *);
 extern f32 func_800F1DCC(f32, f32);
 extern f32 func_800F57F0(void *, f32 *);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F15F8(f32, f32, f32);
 extern f32 func_800EFC7C(f32 *, f32 *);
 extern f32 func_8010CD50();
-extern s32 func_800F54E4(void);
+extern s32 character_getActiveIndex(void);
 extern s32 func_8010D290(s32);
 typedef struct {
     u8 pad[0x78];
@@ -178,7 +178,7 @@ typedef struct {
     u32 local_0 : 1;
     u32 pad_2 : 3;
 } CoasterUpdateActorFlags;
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern s32 func_80102CF4(Actor *, f32);
 extern void func_80102924(Actor *, f32);
 extern s32 func_800F20BC(f32, f32, f32);
@@ -221,7 +221,7 @@ typedef struct {
 } SW2;
 extern f32 func_8010203C(Actor *, s32);
 extern void func_80101CDC(Actor *, f32);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern void func_800C4104(s32, f32, s32, f32 *, f32, f32);
 typedef struct {
     u8 pad_0[0x64];
@@ -289,7 +289,7 @@ s32 sucoaster_entrypoint_0(Actor *actor, s32 unk_1)
 
 s32 sucoaster_entrypoint_1(s32 actor)
 {
-    s32 coaster = func_80100094(actor, 0);
+    s32 coaster = actor_getAdditionalMem(actor, 0);
     func_80802728_sucoaster(actor, coaster | 0x10000000 & 0xFF);
 }
 
@@ -303,7 +303,7 @@ void sucoaster_entrypoint_2(u8 *actor)
     u8 count;
     u8 count2;
     u32 action_state;
-    coaster = func_80100094(actor, 0);
+    coaster = actor_getAdditionalMem(actor, 0);
     // Matching: empty block steers IDO's register allocation.
     if (1) {
     }
@@ -311,7 +311,7 @@ void sucoaster_entrypoint_2(u8 *actor)
         _subaddiesect_entrypoint_0(actor, *(s8 *) (coaster + 0x17), 1) != 0) {
         sucoaster_entrypoint_22(actor);
         if (!((SBits78 *) actor)->f2) {
-            func_800D9078(actor + 0x58);
+            timer_reachedZero(actor + 0x58);
             count = *(u8 *) (coaster + 0x12);
             if (count > 0) {
                 *(u8 *) (coaster + 0x12) = count - 1;
@@ -331,15 +331,15 @@ void sucoaster_entrypoint_2(u8 *actor)
             }
             node = func_80802760_sucoaster(coaster);
             if (node != -1) {
-                func_800F5A00(node, actor + 0x18);
+                character_getCoords(node, actor + 0x18);
             }
             if (((SBits64 *) actor)->f29) {
                 _sucoasterplayer_entrypoint_0(actor);
             } else {
                 func_8080027C_sucoaster(actor, coaster);
             }
-            if (func_80100094(actor, 1) != 0) {
-                _suexpression_entrypoint_10(func_80100094(actor, 1), *(s32 *) actor, 0);
+            if (actor_getAdditionalMem(actor, 1) != 0) {
+                _suexpression_entrypoint_10(actor_getAdditionalMem(actor, 1), *(s32 *) actor, 0);
             }
         }
     }
@@ -383,7 +383,7 @@ void *coaster;
 
     switch (actor->unk70_10) {
         case 1:
-            if (func_800DC298(0.5f)) {
+            if (rand_percentChance(0.5f)) {
                 state_id = 2;
             } else {
                 state_id = 3;
@@ -399,7 +399,7 @@ void *coaster;
         case 2:
             sucoaster_entrypoint_19(actor);
 
-            if (*(f32 *) ((char *) actor + 0x58) <= 0.0f && func_800DC298(0.03f)) {
+            if (*(f32 *) ((char *) actor + 0x58) <= 0.0f && rand_percentChance(0.03f)) {
                 if (((CoasterUpdateFlags *) coaster)->local_1) {
                     sucoaster_entrypoint_9(actor, 3, 2);
                     ((CoasterUpdateFlags *) coaster)->local_1 = 0;
@@ -418,8 +418,8 @@ void *coaster;
                                            0.6f, 4, 8);
 
             if ((*(u8 *) ((char *) coaster + 0x16) & 7) == 0 &&
-                *(f32 *) ((char *) actor + 0x58) <= 0.0f && func_800DC298(0.01f)) {
-                if (func_800DC298(0.3f)) {
+                *(f32 *) ((char *) actor + 0x58) <= 0.0f && rand_percentChance(0.01f)) {
+                if (rand_percentChance(0.3f)) {
                     state_id = 4;
                 } else {
                     state_id = 2;
@@ -438,7 +438,7 @@ void *coaster;
             _subaddierouteDll_entrypoint_6(actor, coaster, *(u8 *) ((char *) coaster + 0x16), 7,
                                            0.6f, 4, 8);
 
-            if (*(f32 *) ((char *) actor + 0x58) <= 0.0f && func_800DC298(0.02f)) {
+            if (*(f32 *) ((char *) actor + 0x58) <= 0.0f && rand_percentChance(0.02f)) {
                 sucoaster_entrypoint_9(actor, 3, 0);
             }
 
@@ -644,7 +644,7 @@ void *coaster;
                         sign = -1.0f;
                     }
 
-                    turn = func_800DC178(30.0f, 40.0f) * sign;
+                    turn = rand_fBounded(30.0f, 40.0f) * sign;
                     func_80102924(actor, actor->unk54 + turn);
                 }
             }
@@ -659,14 +659,14 @@ void *coaster;
 
 s32 sucoaster_entrypoint_3(s32 actor)
 {
-    return (s32) ((u8 *) func_80100094(actor, 0) + 0x1C);
+    return (s32) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x1C);
 }
 
 void sucoaster_entrypoint_4(s32 actor)
 {
     u8 *coaster;
 
-    coaster = func_80100094(actor, 0);
+    coaster = actor_getAdditionalMem(actor, 0);
     if (coaster != NULL) {
         coaster[0x19] &= 0xFFBF;
     }
@@ -676,7 +676,7 @@ void sucoaster_entrypoint_5(Actor *actor)
 {
     CoasterStateFlags *coaster;
 
-    coaster = func_80100094(actor, 0);
+    coaster = actor_getAdditionalMem(actor, 0);
     if (coaster) {
         coaster->local_0 = 1;
     }
@@ -697,7 +697,7 @@ void sucoaster_entrypoint_6(Actor *actor, f32 target_speed)
 {
     CoasterSpeedState1417 *coaster;
 
-    coaster = func_80100094(actor, 0);
+    coaster = actor_getAdditionalMem(actor, 0);
     coaster->speed = (s32) (func_80107C00() * ((f32) coaster->scale * 0.00390625f) * target_speed);
 }
 
@@ -714,12 +714,12 @@ s32 sucoaster_entrypoint_7(Actor *actor, s32 move_flags, f32 rate)
     f32 pos[3];
     f32 angle;
 
-    route = func_80100094(actor, 0);
+    route = actor_getAdditionalMem(actor, 0);
     coaster = (CoasterRide *) route;
     kind_data = _sucoasterdata_entrypoint_1(coaster->kind);
     if (!coaster->bit19) {
         node = func_80802760_sucoaster(coaster);
-        if (node != -1 && func_800F64A4(node, kind_data->unk3C)) {
+        if (node != -1 && character_includedInTransformMask(node, kind_data->unk3C)) {
             move_flags |= 1;
         }
     }
@@ -742,7 +742,7 @@ s32 sucoaster_entrypoint_7(Actor *actor, s32 move_flags, f32 rate)
             func_80802384_sucoaster(actor, coaster, angle);
         }
     } else if ((hit_flags & 4) && sucoaster_entrypoint_9(actor, 6, 1)) {
-        actor->unk54 = func_800136E4(actor->rotation[1] + func_800DC178(140.0f, 2.2e+02f));
+        actor->unk54 = ml_normalizeAngle_f(actor->rotation[1] + rand_fBounded(140.0f, 2.2e+02f));
     }
     return hit_flags & 0x24;
 }
@@ -768,7 +768,7 @@ s32 arg;
 
     msg.field_b = arg;
     msg.field_a = state_id;
-    if (func_8010108C(actor, 0x42, *(s32 *) &msg) > 0) {
+    if (event_sendToActor(actor, 0x42, *(s32 *) &msg) > 0) {
         sucoaster_entrypoint_10(actor, state_id);
         return 1;
     }
@@ -786,7 +786,7 @@ s32 state_id;
     u8 *coaster;
     s32 range;
 
-    coaster = func_80100094(actor, 0);
+    coaster = actor_getAdditionalMem(actor, 0);
     func_80102424(actor, state_id);
     ((SB1 *) (coaster + 0x19))->f = 1;
     switch (state_id) {
@@ -800,7 +800,7 @@ s32 state_id;
         case 3:
             range = _sucoasterdata_entrypoint_2(*(u32 *) (coaster + 0x18) >> 28);
             sucoaster_entrypoint_6(actor,
-                                   func_800DC178((f32) range, (f32) _sucoasterdata_entrypoint_3(
+                                   rand_fBounded((f32) range, (f32) _sucoasterdata_entrypoint_3(
                                                                  *(u32 *) (coaster + 0x18) >> 28)));
             *(f32 *) (actor + 0x58) = 4.0f;
             sucoaster_entrypoint_11(
@@ -809,7 +809,7 @@ s32 state_id;
         case 4:
             range = _sucoasterdata_entrypoint_3(*(u32 *) (coaster + 0x18) >> 28);
             sucoaster_entrypoint_6(actor,
-                                   func_800DC178((f32) range, (f32) _sucoasterdata_entrypoint_4(
+                                   rand_fBounded((f32) range, (f32) _sucoasterdata_entrypoint_4(
                                                                  *(u32 *) (coaster + 0x18) >> 28)));
             *(f32 *) (actor + 0x58) = 4.0f;
             sucoaster_entrypoint_11(
@@ -856,7 +856,7 @@ s32 state_id;
             func_80802260_sucoaster(actor, coaster);
             break;
         case 14:
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             sucoaster_entrypoint_6(actor, 0.0f);
             ((SB4 *) (coaster + 0x18))->f = 1;
             ((SB01 *) (actor + 0x64))->f = 0;
@@ -870,7 +870,7 @@ s32 state_id;
             coaster[0x14] = 0;
             break;
         case 18:
-            ((SB01 *) (coaster + 0x18))->f = func_800DC298(0.5f);
+            ((SB01 *) (coaster + 0x18))->f = rand_percentChance(0.5f);
             *(f32 *) (actor + 0x24) = 0.0f;
             sucoaster_entrypoint_6(
                 actor, (f32) _sucoasterdata_entrypoint_4(*(u32 *) (coaster + 0x18) >> 28) * 1.2f);
@@ -886,7 +886,7 @@ void sucoaster_entrypoint_11(Actor *actor, f32 speed)
     f32 base;
     f32 ratio;
 
-    coaster = (s16 *) func_80100094(actor, 0);
+    coaster = (s16 *) actor_getAdditionalMem(actor, 0);
     base = func_8010203C(actor, actor->unk70_10);
     speed *= coaster[6] * 0.00390625f;
     if (coaster[7] != 0.0f) {
@@ -901,7 +901,7 @@ void sucoaster_entrypoint_11(Actor *actor, f32 speed)
 s32 sucoaster_entrypoint_12(Actor *actor)
 {
     u8 *coaster;
-    coaster = func_80100094(actor, 0);
+    coaster = actor_getAdditionalMem(actor, 0);
     if (!((CoasterRouteFlags *) coaster)->local_0 &&
         _subaddierouteDll_entrypoint_4(actor, coaster) == 0) {
         return 0;
@@ -919,7 +919,7 @@ int func_808015F8_sucoaster(Actor *actor, CoasterRouteState *coaster)
     node = func_80802760_sucoaster(coaster);
     unk_0 = coaster->local_0;
     unk_1 = unk_0 ? unk_0 : ((CoasterRouteActor *) actor)->local_1;
-    func_800F5A00(node, pos);
+    character_getCoords(node, pos);
     coaster->local_0 =
         func_800CC338(pos, ((CoasterRouteActor *) actor)->local_0 - 1, unk_1 - 1) + 1;
     return coaster->local_0 != 0;
@@ -927,7 +927,7 @@ int func_808015F8_sucoaster(Actor *actor, CoasterRouteState *coaster)
 
 s32 sucoaster_entrypoint_13(Actor *actor)
 {
-    void *coaster = func_80100094(actor, 0);
+    void *coaster = actor_getAdditionalMem(actor, 0);
 
     if (actor->unk6C_0)
         actor->unk6C_0--;
@@ -958,31 +958,31 @@ s32 sucoaster_entrypoint_14(Actor *actor)
 {
     u8 *coaster;
 
-    coaster = func_80100094(actor, 0);
+    coaster = actor_getAdditionalMem(actor, 0);
     if (func_80802594_sucoaster(actor, coaster)) {
-        coaster[0x12] = func_800D9058(func_800DC178(5.0f, 8.0f));
+        coaster[0x12] = func_800D9058(rand_fBounded(5.0f, 8.0f));
         return 1;
     }
     if (func_8080202C_sucoaster(actor, coaster) && func_808015F8_sucoaster(actor, coaster) &&
         _suchase_entrypoint_1(actor))
         return 0;
-    coaster[0x12] = func_800D9058(func_800DC178(5.0f, 8.0f));
+    coaster[0x12] = func_800D9058(rand_fBounded(5.0f, 8.0f));
     return 1;
 }
 
 void sucoaster_entrypoint_15(Actor *actor)
 {
     u8 *coaster;
-    coaster = func_80100094(actor, 0);
+    coaster = actor_getAdditionalMem(actor, 0);
     if (func_80802594_sucoaster(actor, coaster)) {
         sucoaster_entrypoint_9(actor, 10, 0);
     } else if (actor->unk70_10 == 8) {
         sucoaster_entrypoint_9(actor, 4, 0);
-        actor->unk58 = func_800DC178(2.0f, 4.0f);
+        actor->unk58 = rand_fBounded(2.0f, 4.0f);
     } else {
         sucoaster_entrypoint_9(actor, 3, 0);
     }
-    coaster[0x12] = func_800D9058(func_800DC178(5.0f, 8.0f));
+    coaster[0x12] = func_800D9058(rand_fBounded(5.0f, 8.0f));
     actor->unk6C_0 = (u16) func_800D9058(2.0f);
     _subaddierouteDll_entrypoint_6(actor, coaster, coaster[0x16], 0, 1.0f, 40, 60);
 }
@@ -993,7 +993,7 @@ s32 sucoaster_entrypoint_16(Actor *actor, s32 event)
     s32 offset;
     f32 unk_0;
     kind_data =
-        (u8 *) _sucoasterdata_entrypoint_1(((CoasterEventKind *) func_80100094(actor, 0))->kind);
+        (u8 *) _sucoasterdata_entrypoint_1(((CoasterEventKind *) actor_getAdditionalMem(actor, 0))->kind);
     offset = event * 8;
     if (*(s16 *) (kind_data + offset + 4) == 0)
         return 0;
@@ -1014,15 +1014,15 @@ s32 event;
     s32 unk_0;
     f32 ref_pos[3];
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     data = (u8 *) _sucoasterdata_entrypoint_1(((CoasterEventKind *) data)->kind);
     if (*(s16 *) ((data + 4) + event * 8)) {
         func_8010D640(ref_pos);
-        if (func_800EEB40(ref_pos, actor->position) >= 6250000.0f) {
+        if (ml_vec3f_distance_sq(ref_pos, actor->position) >= 6250000.0f) {
             return 0;
         }
         pitch =
-            *(s16 *) ((data + 8) + event * 8) * 0.00390625f + func_800DC178(-0.05f, 0.05f);
+            *(s16 *) ((data + 8) + event * 8) * 0.00390625f + rand_fBounded(-0.05f, 0.05f);
         func_800C4104(*(s16 *) ((data + 4) + event * 8), pitch,
                       *(s16 *) ((data + 6) + event * 8), actor->position, 1250.0f, 2500.0f);
         return 1;
@@ -1037,8 +1037,8 @@ void sucoaster_entrypoint_18(s32 actor)
 
 s32 sucoaster_entrypoint_19(s32 actor)
 {
-    if (func_80100094(actor, 1)) {
-        _suexpression_entrypoint_18(func_80100094(actor, 1), 1);
+    if (actor_getAdditionalMem(actor, 1)) {
+        _suexpression_entrypoint_18(actor_getAdditionalMem(actor, 1), 1);
     }
 }
 
@@ -1078,7 +1078,7 @@ s32 sucoaster_entrypoint_21(u8 *actor, s32 msg, s32 arg)
             ((Coaster64 *) actor)->b64_0 = 1;
             break;
         case 0x2B:
-            coaster = func_80100094(actor, 0);
+            coaster = actor_getAdditionalMem(actor, 0);
             flag = arg == 0;
             ((Coaster64 *) actor)->b64_6 = flag;
             ((Coaster64 *) actor)->b64_0 = flag;
@@ -1088,7 +1088,7 @@ s32 sucoaster_entrypoint_21(u8 *actor, s32 msg, s32 arg)
             break;
         case 0x50:
             if (((u32) *(u16 *) (actor + 0x72) >> 10) == 9) {
-                msg = (s32) func_80100094(actor, 0);
+                msg = (s32) actor_getAdditionalMem(actor, 0);
                 if (((CoasterObj *) msg)->b18_21) {
                     return *(s16 *) ((u8 *) _sucoasterdata_entrypoint_1(
                                          (u32) *(u32 *) ((u8 *) msg + 0x18) >> 28) +
@@ -1105,7 +1105,7 @@ s32 sucoaster_entrypoint_21(u8 *actor, s32 msg, s32 arg)
         case 0x8F:
             switch (arg) {
                 case 0:
-                    func_8010A590(actor);
+                    actor_enableCollision(actor);
                     sucoaster_entrypoint_9(actor, 2, 8);
                 case 4:
                     ((Coaster77 *) actor)->lo77 = 1;
@@ -1113,24 +1113,24 @@ s32 sucoaster_entrypoint_21(u8 *actor, s32 msg, s32 arg)
                     goto brk;
             }
         case 0x29:
-            func_80802690_sucoaster(actor, func_80100094(actor, 0));
+            func_80802690_sucoaster(actor, actor_getAdditionalMem(actor, 0));
             return 1;
         case 0x2A:
-            func_80802728_sucoaster(actor, func_80100094(actor, 0));
+            func_80802728_sucoaster(actor, actor_getAdditionalMem(actor, 0));
             return 1;
         case 0x94:
-            if (func_80100094(actor, 1) == 0) {
+            if (actor_getAdditionalMem(actor, 1) == 0) {
                 return 0;
             }
             params.c = 0.0f;
-            _suexpression_entrypoint_13(func_80100094(actor, 1), &params.b, &params);
+            _suexpression_entrypoint_13(actor_getAdditionalMem(actor, 1), &params.b, &params);
             func_80101010(&params);
             return 1;
         case 0x95:
             _subaddierouteDll_entrypoint_1(actor);
             return 1;
         case 0x38:
-            coaster = func_80100094(actor, 0);
+            coaster = actor_getAdditionalMem(actor, 0);
             func_80101074(_sucoasterdata_entrypoint_5((u32) *(u32 *) (coaster + 0x18) >> 28,
                                                       ((Coaster6C *) actor)->f6C_9, &result));
             return result;
@@ -1155,7 +1155,7 @@ void sucoaster_entrypoint_22(s32 actor)
     f32 unk_0;
     u8 *kind_data;
     float unk_1;
-    coaster = func_80100094(actor, 0);
+    coaster = actor_getAdditionalMem(actor, 0);
     if ((func_801072A8(actor) == 0) || (func_801072E4(actor) != 0)) {
         kind_data = _sucoasterdata_entrypoint_1((u32) *(u32 *) ((s8 *) coaster + 0x18) >> 0x1C);
         scale = (f32) *(s16 *) ((s8 *) coaster + 0xC) * 0.00390625f;
@@ -1178,8 +1178,8 @@ CoasterTrackItem *coaster;
         return 0;
     if (!coaster->local_0)
         return 1;
-    func_800F5A00(node, pos);
-    return func_800EFFB4(actor->position, 1800.0f, pos);
+    character_getCoords(node, pos);
+    return position_isWithinRangeOf(actor->position, 1800.0f, pos);
 }
 
 void func_808020B8_sucoaster(Actor *actor, CoasterPropKind *coaster, f32 scale)
@@ -1233,12 +1233,12 @@ u32 flags;
         return coaster->local_2;
     unk_0 = ((f32) coaster->local_1 / (f32) _sucoasterdata_entrypoint_4(coaster->local_3)) *
               ((f32) coaster->local_0 * 0.00390625f) * (f32) coaster->local_2;
-    return func_800F0E00(func_80103EAC(actor) + 50.0f, unk_0);
+    return ml_max_f(func_80103EAC(actor) + 50.0f, unk_0);
 }
 
 void func_80802260_sucoaster(SuCoasterBits *actor, s32 coaster)
 {
-    func_8010A570(actor);
+    actor_disableCollision(actor);
     actor->unk64_24 = 0;
     actor->unk70_4 = 0;
     actor->unk70_25 = actor->unk70_4;
@@ -1254,14 +1254,14 @@ f32 func_8080230C_sucoaster(Actor *actor, s32 coaster)
     f32 angle;
 
     angle = func_80102D78(actor, (f32 *) actor->actorData);
-    return func_800136E4((func_800F1DCC(actor->rotation[1], angle) > 0.0f ? 110.0f : -110.0f) +
+    return ml_normalizeAngle_f((func_800F1DCC(actor->rotation[1], angle) > 0.0f ? 110.0f : -110.0f) +
                          angle);
 }
 
 s32 func_80802384_sucoaster(Actor *actor, u8 *coaster, f32 angle)
 {
     f32 new_angle;
-    new_angle = func_800136E4(func_800DC178(-20.0f, 20.0f) + angle);
+    new_angle = ml_normalizeAngle_f(rand_fBounded(-20.0f, 20.0f) + angle);
     if (_subaddierouteDll_entrypoint_7(actor, coaster, new_angle, new_angle,
                                        *(s16 *) (coaster + 0x10), 2) == 0) {
         return 0;
@@ -1281,7 +1281,7 @@ s32 func_80802400_sucoaster(Actor *actor, u8 *coaster)
     unk_0 = func_800F57F0((void *) func_80802760_sucoaster(coaster), node_pos);
     range = (u32) *(u16 *) (kind_data + 0x4A) * (*(s16 *) (coaster + 12) * 0.00390625f);
     speed = *(f32 *) ((u8 *) actor + 0x24);
-    unk_1 = func_800D8FF8();
+    unk_1 = time_getDelta();
     while (speed > 0.0f) {
         range += unk_1 * speed;
         speed = func_800F15F8(speed, 0.0f, func_80107C00() * 30.0f);
@@ -1310,7 +1310,7 @@ CoasterPropKind *state;
     target = func_80802760_sucoaster(state);
     if (target == -1)
         return 0;
-    if (func_800F64A4(target, *(s32 *) ((u8 *) params + 0x40)))
+    if (character_includedInTransformMask(target, *(s32 *) ((u8 *) params + 0x40)))
         return 1;
     if (func_800F5C94(target) == 3)
         return 1;
@@ -1335,11 +1335,11 @@ void func_80802690_sucoaster(s32 actor, u8 *state)
     u8 *params;
 
     params = _sucoasterdata_entrypoint_1((u32) *(u32 *) ((s8 *) state + 0x18) >> 0x1C);
-    if ((func_80100094(actor, 1) == 0) &&
+    if ((actor_getAdditionalMem(actor, 1) == 0) &&
         (_suexpression_entrypoint_1(*(u8 *) ((s8 *) params + 3)) != 0)) {
         _suexpression_entrypoint_7(actor, 1, *(s16 *) ((s8 *) params + 2));
-        _suexpression_entrypoint_12(func_80100094(actor, 1), 0x42700000, 0x42200000);
-        _suexpression_entrypoint_17(func_80100094(actor, 1), 0x960);
+        _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 0x42700000, 0x42200000);
+        _suexpression_entrypoint_17(actor_getAdditionalMem(actor, 1), 0x960);
     }
 }
 
@@ -1347,7 +1347,7 @@ s32 func_80802728_sucoaster(actor, unk_1) void *actor;
 s32 unk_1;
 {
 
-if (func_80100094(actor, 1)) {
+if (actor_getAdditionalMem(actor, 1)) {
     _suexpression_entrypoint_8(actor, 1);
 }
 
@@ -1362,7 +1362,7 @@ s32 func_80802760_sucoaster(state) void *state;
     flag_bit = state_word & 0x80000;
 
 if (flag_bit) {
-    return func_800F54E4();
+    return character_getActiveIndex();
 }
 
 return func_8010D290(*((s32 *) ((u8 *) _sucoasterdata_entrypoint_1(state_word >> 0x1C) + 0x3C)));

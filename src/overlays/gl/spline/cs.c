@@ -178,7 +178,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
     s32 base;
 
     state = func_80105494(actor);
-    base = (s32) func_800D674C(ctx->script_asset);
+    base = (s32) asset_load(ctx->script_asset);
     script = (s32 *) (ctx->script_offsets[state->script_id - 1] + base);
     if (state->cmd_index == 0) {
         state->cmd_index = 1;
@@ -274,7 +274,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                 break;
             }
             case 52:
-                func_800DA544(0);
+                flag_setValueTrue(0);
                 break;
             case 18:
                 state->unk_14 = func_800D7708(state->path_index, state->path_t,
@@ -327,7 +327,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                 break;
             }
             case 27: {
-                func_800DA3B8(
+                flag_setValue(
                     _seqdefine_entrypoint_0((script[state->cmd_index + 1] & 0xFFFF) & 0x3FFF),
                     (script[state->cmd_index + 1] & 0xFFFF) & 0x4000 ? 1 : 0);
                 break;
@@ -383,7 +383,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                 }
                 break;
             case 30:
-                func_800DA544(0x644);
+                flag_setValueTrue(0x644);
                 break;
             // Start script script_id on an actor (0 = this actor).
             case 42: {

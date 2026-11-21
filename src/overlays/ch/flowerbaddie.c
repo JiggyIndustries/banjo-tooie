@@ -5,7 +5,7 @@
 extern int D_80800C14_chflowerbaddie[];
 extern u8 D_80800CC0_chflowerbaddie[];
 extern u8 D_80800BCC_chflowerbaddie[];
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void _chexploder_entrypoint_6(s32, f32, f32);
 extern void _chexploder_entrypoint_7(s32, f32, f32);
 extern void _chexploder_entrypoint_8(s32, f32, f32);
@@ -34,7 +34,7 @@ extern s32 func_8010C668(Actor *, void *, f32, f32);
 extern void *_suchase_entrypoint_0(void);
 extern s32 func_801072A8(Actor *);
 extern u8 D_80800D28_chflowerbaddie[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 _subaddiejoy_entrypoint_9(Actor *, f32 *, s32);
 extern f32 func_80102D78(Actor *, f32 *);
 extern void func_80102B2C(Actor *, f32);
@@ -45,7 +45,7 @@ extern u8 D_80800C5C_chflowerbaddie[];
 extern u8 D_80800C68_chflowerbaddie[];
 extern u8 D_80800C94_chflowerbaddie[];
 extern u8 D_80800CA8_chflowerbaddie[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern f32 func_80101F24(Actor *);
 extern f32 func_800F3780(f32, void *, s32);
 extern void _subaddieaudioquick_entrypoint_3(Actor *, f32 *, void *, f32);
@@ -70,7 +70,7 @@ int chflowerbaddie_entrypoint_0(void)
 
 void func_8080000C_chflowerbaddie(u8 *actor)
 {
-    _subaddierouteDll_entrypoint_3(actor, func_80100094(actor, 0), actor + 4);
+    _subaddierouteDll_entrypoint_3(actor, actor_getAdditionalMem(actor, 0), actor + 4);
     *(f32 *) ((s8 *) actor + 0x24) = 600.0f;
     *(u8 *) ((s8 *) actor + 0x65) = (u8) (*(u8 *) ((s8 *) actor + 0x65) & 0xFFEF);
 }
@@ -85,10 +85,10 @@ void func_8080005C_chflowerbaddie(Actor *actor)
     u8 *route;
     s32 next_state;
 
-    route = func_80100094(actor, 0);
+    route = actor_getAdditionalMem(actor, 0);
     if (!((FlowerDisabled241 *) actor)->disabled) {
         func_8010D254((f32 *) actor->actorData);
-        func_800D9078(&actor->unk58);
+        timer_reachedZero(&actor->unk58);
         switch (actor->unk70_10) {
             case 1:
                 if (func_808007F0_chflowerbaddie(actor)) {
@@ -116,7 +116,7 @@ void func_8080005C_chflowerbaddie(Actor *actor)
                     } else {
                         actor->unk54 = func_80102D78(actor, (f32 *) actor->actorData);
                     }
-                    func_80102B2C(actor, func_800D8FF8() * 120.0f);
+                    func_80102B2C(actor, time_getDelta() * 120.0f);
                 }
                 if (func_80101DDC(actor)) {
                     func_80102424(actor, 3);
@@ -203,7 +203,7 @@ s32 func_80800380_chflowerbaddie(Actor *actor, s32 msg, FlowerArg msg_data)
             _chexploder_entrypoint_8(exploder, 80.0f, 160.0f);
             func_808006A0_chflowerbaddie(actor);
             if (!func_80107070(actor, 3)) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
             break;
         case 0x95:
@@ -213,7 +213,7 @@ s32 func_80800380_chflowerbaddie(Actor *actor, s32 msg, FlowerArg msg_data)
             func_80101074(D_80800BCC_chflowerbaddie);
             return 6;
         case 0x97:
-            func_800EFA4C(offset, 0.0f, 300.0f, 0.0f);
+            ml_vec3f_assign_value(offset, 0.0f, 300.0f, 0.0f);
             func_80101010(offset);
             break;
         case 2:
@@ -313,7 +313,7 @@ int func_80800980_chflowerbaddie(Actor *actor)
 // Moves along the route, or by stick input when controlled. Returns 0 once the flower sinks.
 s32 func_808009F0_chflowerbaddie(Actor *actor, u8 *route, f32 speed)
 {
-    f32 dt = func_800D8FF8();
+    f32 dt = time_getDelta();
     f32 stick;
 
     if ((*(u32 *) ((u8 *) actor + 0x64) << 2) >> 31) {

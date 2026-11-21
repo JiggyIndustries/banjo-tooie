@@ -58,7 +58,7 @@ typedef struct {
     u8 pad0[0x1C];
     f32 unk1C;
 } R80103040;
-extern R80103040 *func_80100368(S80103040 *);
+extern R80103040 *actor_getActorData(S80103040 *);
 extern void _chbadshad_entrypoint_1(S80103040 *, f32 *, f32);
 extern S80103040 *func_80106790(Unk80132ED0 *);
 int func_80102FA0();
@@ -114,7 +114,7 @@ s32 func_80102F44(void *param_0)
 
 int func_80102F74(s32 param_0, s32 param_1)
 {
-    func_80102FA0(func_80100368(param_0), param_1);
+    func_80102FA0(actor_getActorData(param_0), param_1);
 }
 
 // Tests ActorInfo flag bits; the high bit of the mask selects +0x3C instead of +0x24.
@@ -168,12 +168,12 @@ void func_80103040(S80103040 *actor)
     S80103040 *parent;
     if (actor->unk74_11) {
         if (actor->unk7C_19) {
-            R80103040 *info = func_80100368(actor);
+            R80103040 *info = actor_getActorData(actor);
             _chbadshad_entrypoint_1(actor, actor->pos, actor->unk38 * info->unk1C);
         } else if (actor->unk40 != NULL) {
             parent = func_80106790(actor->unk40);
             if (parent->unk7C_19 || !parent->unk64_15) {
-                R80103040 *info = func_80100368(actor);
+                R80103040 *info = actor_getActorData(actor);
                 _chbadshad_entrypoint_1(actor, actor->pos, actor->unk38 * info->unk1C);
             }
         }

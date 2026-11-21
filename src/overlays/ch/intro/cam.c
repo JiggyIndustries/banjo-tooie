@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern void _capod_entrypoint_13(s32, s32, s32, s32);
-extern s32 func_800EA05C(void);
+extern s32 map_getCurrent(void);
 extern int D_80800A20_chintrocam[];
 extern s32 _capod_entrypoint_17(f32);
 
@@ -15,7 +15,7 @@ void func_80800000_chintrocam(void *actor)
     void *actor_copy;
     flags_ptr = (u16 *) ((s8 *) actor + 0x6E);
     *(u16 *) ((s8 *) actor + 0x6E) =
-        (u16) ((*flags_ptr & 0xFE00) | ((func_800EA05C() & 0x1FF) & 0xFFFFu));
+        (u16) ((*flags_ptr & 0xFE00) | ((map_getCurrent() & 0x1FF) & 0xFFFFu));
     actor_copy = actor;
     _capod_entrypoint_13(*(s32 *) ((s8 *) actor + 0), zero = 0,
                          (s32) *(f32 *) ((s8 *) actor_copy + 0x48), 0x6822);

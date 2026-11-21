@@ -9,7 +9,7 @@ extern f32 func_8009BFCC(PlayerState *);
 extern f32 yaw_getIdeal(PlayerState *);
 extern f32 baroll_get(PlayerState *);
 extern PlayerState *func_800A4CA8(PlayerState *);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 bastick_getY(PlayerState *);
 extern f32 bastick_getX(PlayerState *);
 extern f32 _bsdronelook_entrypoint_2(f32);
@@ -33,16 +33,16 @@ extern void func_8010D930(s32, s32, s32, void *);
 extern void _baeggaim_entrypoint_1(FpOwner *);
 extern void _baeggaim_entrypoint_2(FpOwner *);
 extern s32 func_8009E71C(FpOwner *, s32);
-extern s32 func_800C6E38(s32);
+extern s32 ability_getValue(s32);
 extern void func_800F3BD0(s32, s32, f32 *);
 extern f32 yaw_get(s32);
-extern void func_800EEB9C(f32 *, f32, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern u8 D_808010B0_bafpctrl[];
 extern s32 D_808010A0_bafpctrl[];
 extern void _ncba1p_entrypoint_12(PlayerState *, f32);
 extern f32 _ncba1p_entrypoint_11(PlayerState *);
-extern void func_800F10B4(f32, f32, f32, f32, f32);
+extern void ml_map_f(f32, f32, f32, f32, f32);
 extern s32 baflag_isTrue(PlayerState *, s32);
 extern s32 bakey_held(PlayerState *, s32);
 extern f32 func_800139F8(f32);
@@ -66,7 +66,7 @@ s32 func_80800008_bafpctrl(PlayerState *player)
         !(**(u32 **) ((u8 *) player + 0x90) & 2))
         return 1;
     if (player_inWater(player)) {
-        if (func_8008FD48() == 1 && !func_8008FF94())
+        if (activePlayer_getTransformation() == 1 && !func_8008FF94())
             return 1;
     } else {
         if (!func_8008DF8C(player, 0x19)) {
@@ -93,7 +93,7 @@ void func_80800114_bafpctrl(player) PlayerState *player;
     if (baflag_isTrue(player, 0x3A)) {
         return;
     }
-    if (baflag_isTrue(player, 0x2E) || !func_800C6E38(0x2B)) {
+    if (baflag_isTrue(player, 0x2E) || !ability_getValue(0x2B)) {
         return;
     }
     fov = *(f32 *) (*(u8 **) ((u8 *) player + 0x90) + 0x18);
@@ -125,7 +125,7 @@ void func_808002A4_bafpctrl(PlayerState *player)
     if (_ncba1p_entrypoint_10(func_800A4CA8(player)) == 2) {
         _ncba1p_entrypoint_8(func_800A4CA8(player), rot);
         if (!baflag_isTrue(player, 0x25)) {
-            dt = func_800D8FF8();
+            dt = time_getDelta();
             turn_rate = bafpctrl_entrypoint_3(player) * 90.0f;
             rot[0] -= bastick_getY(player) * turn_rate * dt;
             rot[1] -= bastick_getX(player) * turn_rate * dt;
@@ -184,9 +184,9 @@ void func_80800424_bafpctrl(FpOwner *player, s32 state)
             unk_0 = func_8009E71C(player, 9);
             unk_1 = func_8009E71C(player, 0xB);
             neither = (unk_0 == 0) && (unk_1 == 0);
-            ability_1b = func_800C6E38(0x1B);
-            ability_1f = func_800C6E38(0x1F);
-            ability_16 = func_800C6E38(0x16);
+            ability_1b = ability_getValue(0x1B);
+            ability_1f = ability_getValue(0x1F);
+            ability_16 = ability_getValue(0x16);
             allowed = (unk_0 && ability_1b) || (unk_1 && ability_1f) || (neither && ability_16);
             if (prev == 0 && allowed && !(player->ctrl->flags & 4)) {
                 player->ctrl->aim_armed = 1;
@@ -201,8 +201,8 @@ void func_808005FC_bafpctrl(s32 player, f32 *pos)
 {
     f32 forward[3];
     func_800F3BD0(player, 5, pos);
-    func_800EEB9C(forward, yaw_get(player), 5.0f);
-    func_800EF04C(pos, forward);
+    ml_vec3f_getVecFromYaw(forward, yaw_get(player), 5.0f);
+    ml_vec3f_add(pos, forward);
 }
 
 // Leaves the first-person view.
@@ -274,7 +274,7 @@ void func_808008CC_bafpctrl(s32 player)
 
 int func_80800904_bafpctrl(PlayerState *player)
 {
-    return bakey_pressed(player, 0xB) && func_800C6E38(0x16) && bafpctrl_entrypoint_6(player) &&
+    return bakey_pressed(player, 0xB) && ability_getValue(0x16) && bafpctrl_entrypoint_6(player) &&
            !(**(u32 **) ((u8 *) player + 0x90) & 4);
 }
 
@@ -349,7 +349,7 @@ s32 bafpctrl_entrypoint_2(s32 player)
 f32 bafpctrl_entrypoint_3(player)
 u8 *player;
 {
-    func_800F10B4(*(f32 *) (*(u8 **) (player + 0x90) + 0x18), 10.0f, 40.0f, 0.2f, 1.0f);
+    ml_map_f(*(f32 *) (*(u8 **) (player + 0x90) + 0x18), 10.0f, 40.0f, 0.2f, 1.0f);
 }
 
 // Returns the main mode (1 = off, 2 = available, 3 = active).
@@ -377,7 +377,7 @@ void bafpctrl_entrypoint_8(u8 *player)
 {
     *(s8 *) ((char *) *(u8 **) ((char *) player + 0x90) + 0x10) = 0;
     bafpctrl_entrypoint_14(player, 1);
-    func_800EFD24(*(u8 **) ((char *) player + 0x90) + 4);
+    ml_vec3f_clear(*(u8 **) ((char *) player + 0x90) + 4);
     *(s32 *) ((char *) *(u8 **) ((char *) player + 0x90) + 0) = 0;
     bafpctrl_entrypoint_9(player, 0);
     bafpctrl_entrypoint_10(player, 0);
@@ -414,7 +414,7 @@ flags = *(int **) (player + 0x90);
 
 int bafpctrl_entrypoint_12(Actor *player)
 {
-    func_800EE7F8(*(s32 *) ((char *) player + 0x90) + 4);
+    ml_vec3f_copy(*(s32 *) ((char *) player + 0x90) + 4);
 }
 
 void bafpctrl_entrypoint_13(player, enabled) void *player;

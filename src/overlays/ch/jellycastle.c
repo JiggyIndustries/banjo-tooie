@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern s32 _plsu_entrypoint_3(void *);
-extern s32 func_800D90A4(f32 *);
+extern s32 timer_reachedZero_dupe(f32 *);
 extern void func_800C3F48(s32);
 extern int D_808000A0_chjellycastle[];
 
@@ -13,7 +13,7 @@ void func_80800000_chjellycastle(Actor *actor)
     s32 unk_0;
 
     unk_0 = _plsu_entrypoint_3(actor->unk0);
-    if (!unk_0 && func_800D90A4(&actor->unk58) && !actor->unk64_20) {
+    if (!unk_0 && timer_reachedZero_dupe(&actor->unk58) && !actor->unk64_20) {
         func_800C3F48(0x599C5699);
         actor->unk58 = 0.5f;
     }

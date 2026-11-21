@@ -139,7 +139,7 @@ void func_8010F384(void *model, s32 param_1, s32 param_2)
             entry->inner = light_range[0] * 256.0f;
             entry->radius_sq = light_range[1] * light_range[1];
             entry->falloff = 16384.0f / (light_range[1] - light_range[0]);
-            func_800EE830(entry->rgb, light_rgb);
+            ml_vec3i_copy(entry->rgb, light_rgb);
         }
     }
     (*(StateF384 *) &D_80137240).unk_4 =

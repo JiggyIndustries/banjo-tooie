@@ -30,12 +30,12 @@ typedef struct {
     u8 pad_4[6];
 } ChuffyStop;
 extern u8 D_8012762C;
-extern s32 func_800EA05C(void);
-extern s32 func_800DA298(s32);
+extern s32 map_getCurrent(void);
+extern s32 flag_getValue(s32);
 extern void func_800A7A5C(void);
 extern s32 _gcsectionDll_entrypoint_4(s32);
 extern void func_800A8230(void);
-extern void func_800DA3B8(s32, s32);
+extern void flag_setValue(s32, s32);
 typedef struct {
     s16 map;
     s16 here_flag;
@@ -51,7 +51,7 @@ typedef struct {
 } ChuffEnt;
 s32 func_8080046C_chchuffycont();
 
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void _gcnewoption_entrypoint_35();
 extern void _gcnewoption_entrypoint_14(void *, s32, s32, s32, f32);
 extern void _gcnewoption_entrypoint_40(void *, s32, s32, s32, f32, f32);
@@ -101,7 +101,7 @@ s32 state;
         case 5:
             station_count = func_8080070C_chchuffycont(actor);
             _gcnewoption_entrypoint_4(actor, 1, _gcnewoption_entrypoint_35, 0, 0x184B);
-            menu = func_80100094(actor, 1);
+            menu = actor_getAdditionalMem(actor, 1);
             func_80090708(2);
             _gcnewoption_entrypoint_8(menu, station_count >= 6 ? 5 : station_count);
             _gcnewoption_entrypoint_9(menu, station_count);
@@ -153,13 +153,13 @@ void func_808002C4_chchuffycont(Actor *actor)
     func_80800A7C_chchuffycont(actor);
     switch (actor->unk70_10) {
         case 1:
-            if (!func_800DA298(0x66D) && !func_800DA298(0x86) &&
+            if (!flag_getValue(0x66D) && !flag_getValue(0x86) &&
                 func_8010CAC0(actor->position, 250)) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xFAC, 0xE, 0, 0x42);
-                func_800DA544(0x66D);
+                flag_setValueTrue(0x66D);
             }
             if (actor->unk64_19 && _subaddiedialog_entrypoint_4(actor->position, 100, 0)) {
-                if (!func_800DA298(0x86)) {
+                if (!flag_getValue(0x86)) {
                     actor->unk74_30 = 0;
                     func_80800000_chchuffycont(actor, 2);
                 } else if (func_8080070C_chchuffycont(actor) <= 0) {
@@ -171,7 +171,7 @@ void func_808002C4_chchuffycont(Actor *actor)
             }
             break;
         case 5:
-            _gcnewoption_entrypoint_0(func_80100094(actor, 1));
+            _gcnewoption_entrypoint_0(actor_getAdditionalMem(actor, 1));
             break;
     }
     if (actor->unk64_19)
@@ -217,20 +217,20 @@ void func_80800540_chchuffycont(Actor *actor, s32 station)
     record = &D_80800B20_chchuffycont[station];
 
     // The ice train station needs Chuffy's engine cooled (flag 0x171).
-    if (record->map == 0x12A && !func_800DA298(0x171)) {
+    if (record->map == 0x12A && !flag_getValue(0x171)) {
         func_80800000_chchuffycont(actor, 6);
         return;
     }
 
-    func_800DA544(record->dest_flag);
+    flag_setValueTrue(record->dest_flag);
     // Find the station where Chuffy is now.
     for (i = 0; i < 7; i++) {
-        if (func_800DA298(D_80800B20_chchuffycont[i].here_flag))
+        if (flag_getValue(D_80800B20_chchuffycont[i].here_flag))
             break;
     }
     record = &D_80800B20_chchuffycont[i];
     if (record->map == 0xEC)
-        func_800DA544(0x6E7);
+        flag_setValueTrue(0x6E7);
     _glcutDll_entrypoint_0();
     _glcutDll_entrypoint_7(record->map);
     _glcutDll_entrypoint_10(0xD0);
@@ -282,9 +282,9 @@ int func_808006A4_chchuffycont(station)
 s32 station;
 {
     return (((ChuffyTravelRecord *) D_80800B20_chchuffycont)[station].prerequisite == -1 ||
-            func_800DA298(
+            flag_getValue(
                 ((ChuffyTravelRecord *) D_80800B20_chchuffycont)[station].prerequisite)) &&
-           !func_800DA298(((ChuffyTravelRecord *) D_80800B20_chchuffycont)[station].here_flag);
+           !flag_getValue(((ChuffyTravelRecord *) D_80800B20_chchuffycont)[station].here_flag);
 }
 
 // Number of reachable stations.
@@ -307,7 +307,7 @@ void func_80800768_chchuffycont(actor, unk_0) s32 actor;
 s32 unk_0;
 {
     if (func_800EB854() == 3) {
-        s32 menu = func_80100094(actor, 1);
+        s32 menu = actor_getAdditionalMem(actor, 1);
 
         if (menu != 0) {
             _gcnewoption_entrypoint_1(menu, unk_0);
@@ -328,15 +328,15 @@ s32 chchuffycont_entrypoint_0(s32 *map, s32 *exit)
     s32 cur_map;
 
     // In the cab: leave at the station where Chuffy is.
-    if (func_800EA05C() == 0xD0) {
+    if (map_getCurrent() == 0xD0) {
         for (i = 0; i < 7; i++) {
-            if (func_800DA298(((ChuffyStop *) D_80800B20_chchuffycont)[i].here_flag)) {
+            if (flag_getValue(((ChuffyStop *) D_80800B20_chchuffycont)[i].here_flag)) {
                 break;
             }
         }
         *map = ((ChuffyStop *) D_80800B20_chchuffycont)[i].map;
         *exit = 2;
-        if (func_800DA298(0x66B)) {
+        if (flag_getValue(0x66B)) {
             func_800A7A5C();
         } else {
             dest_section = _gcsectionDll_entrypoint_4(*map);
@@ -345,17 +345,17 @@ s32 chchuffycont_entrypoint_0(s32 *map, s32 *exit)
                 func_800A8230();
             }
         }
-        func_800DA3B8(0x66B, 0);
+        flag_setValue(0x66B, 0);
         return 1;
     }
     // At a station: enter the cab if Chuffy is here.
-    cur_map = func_800EA05C();
+    cur_map = map_getCurrent();
     for (j = 0; j < 7; j++) {
         if (cur_map == ((ChuffyStop *) D_80800B20_chchuffycont)[j].map) {
             break;
         }
     }
-    if (func_800DA298(((ChuffyStop *) D_80800B20_chchuffycont)[j].here_flag)) {
+    if (flag_getValue(((ChuffyStop *) D_80800B20_chchuffycont)[j].here_flag)) {
         *map = 0xD0;
         *exit = 1;
         if (_gcsectionDll_entrypoint_4(0xD0) != D_8012762C) {
@@ -378,16 +378,16 @@ s32 chchuffycont_entrypoint_1(s32 *map, s32 *exit)
     u8 *table_end2;
     s32 dest_section;
 
-    cur_map = func_800EA05C();
+    cur_map = map_getCurrent();
     result = 0;
     if (cur_map == 0x121) {
-        if (!func_800DA298(0x95)) {
+        if (!flag_getValue(0x95)) {
             *map = 0xD7;
             *exit = 3;
         } else {
             stop = ((TrainStop62 *) D_80800B20_chchuffycont); table_end = ((u8 *) D_80800B66_chchuffycont);
             do {
-                if (func_800DA298(stop->here_flag)) break;
+                if (flag_getValue(stop->here_flag)) break;
                 stop++;
             } while ((u8 *)stop != table_end);
             *map = stop->map;
@@ -402,7 +402,7 @@ s32 chchuffycont_entrypoint_1(s32 *map, s32 *exit)
             if (cur_stop->map == cur_map) break;
             cur_stop++;
         } while ((u8 *)cur_stop != table_end2);
-        if (func_800DA298(cur_stop->here_flag) || (cur_map == 0xD7 && !func_800DA298(0x95))) {
+        if (flag_getValue(cur_stop->here_flag) || (cur_map == 0xD7 && !flag_getValue(0x95))) {
             *map = 0x121;
             *exit = 1;
             result = 1;
@@ -431,7 +431,7 @@ void chchuffycont_entrypoint_3(void)
 {
     s32 i;
     for (i = 0; i < 7; i++) {
-        if (func_800DA298(((ChuffEnt *) D_80800B20_chchuffycont)[i].here_flag)) {
+        if (flag_getValue(((ChuffEnt *) D_80800B20_chchuffycont)[i].here_flag)) {
             break;
         }
     }

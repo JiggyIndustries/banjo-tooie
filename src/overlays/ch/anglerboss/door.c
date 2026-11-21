@@ -26,7 +26,7 @@ void func_8080000C_changlerbossdoor(Actor *actor)
     f32 offset[3];
     s32 is_open;
 
-    is_open = func_800DA298(0x1AF) != 0;
+    is_open = flag_getValue(0x1AF) != 0;
     if (!is_open) {
         is_open = _glcutDll_entrypoint_20() != 0;
     }

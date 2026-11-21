@@ -15,7 +15,7 @@ void yaw_update();
 void yaw_set(void *, f32);
 f32 func_800F1DCC(f32 a, f32 b);
 extern f32 yaw_get(PlayerState *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void func_800F1B78(f32 *, f32 *, f32, f32);
 extern void func_8009BF5C(PlayerState *, f32);
 extern void baroll_setIdeal(PlayerState *, f32);
@@ -129,7 +129,7 @@ void func_8009D2F0(PlayerState *self, s32 reversed, f32 unk_0)
     if ((func_80096628(self) & 2) == 0) {
         func_800963C0(self, normal);
         if (reversed != 0) {
-            func_800F1B78(angles, normal, func_800136E4(yaw_get(self) + 180.0f), unk_0);
+            func_800F1B78(angles, normal, ml_normalizeAngle_f(yaw_get(self) + 180.0f), unk_0);
         } else {
             func_800F1B78(angles, normal, yaw_get(self), unk_0);
         }

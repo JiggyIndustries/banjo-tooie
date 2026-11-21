@@ -229,7 +229,7 @@ void bsbshock_entrypoint_5(Actor *player)
         if (bainput_should_beak_bust(player) != 0) {
             next_state = 0xF;
         }
-        if (func_8008DA24(player) != 0) {
+        if (player_canGripGrab(player) != 0) {
             next_state = 0xA8;
         }
     }

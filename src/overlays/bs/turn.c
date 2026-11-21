@@ -5,15 +5,15 @@
 #include "core2/anctrl.h"
 
 extern f32 yaw_get(s32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void yaw_set(s32, f32);
 extern void func_8009BF5C(s32, f32);
 extern void baroll_setIdeal(s32, f32);
 extern s32 D_80800360_bsturn[];
 extern AnimCtrl *baanim_getAnimCtrlPtr();
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_8009BB18(PlayerState *);
-extern f32 func_8009BB5C(PlayerState *);
+extern f32 baphysics_get_horizontal_velocity(PlayerState *);
 extern void _badust_entrypoint_3(PlayerState *, f32, f32);
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
 
@@ -46,7 +46,7 @@ void bsturn_entrypoint_1(PlayerState *player)
     s32 next_state = 0;
 
     baphysics_set_target_horizontal_velocity(
-        player, func_800F10B4(anctrl_getAnimTimer(baanim_getAnimCtrlPtr(player)), 0.18f, 1.0f,
+        player, ml_map_f(anctrl_getAnimTimer(baanim_getAnimCtrlPtr(player)), 0.18f, 1.0f,
                               player->unk16C, 0.0f));
     player->unk15C.word++;
     if (!((s32) player->unk15C.word < 6)) {
@@ -56,21 +56,21 @@ void bsturn_entrypoint_1(PlayerState *player)
     switch ((s32) player->unk15C.word) {
         case -1:
             _badust_entrypoint_3(player, func_8009BB18(player) - 10.0f,
-                                 func_8009BB5C(player) * 0.88f);
+                                 baphysics_get_horizontal_velocity(player) * 0.88f);
             break;
         case 0:
-            _badust_entrypoint_3(player, func_8009BB18(player), func_8009BB5C(player));
+            _badust_entrypoint_3(player, func_8009BB18(player), baphysics_get_horizontal_velocity(player));
             break;
         case 1:
             _badust_entrypoint_3(player, func_8009BB18(player) + 10.0f,
-                                 func_8009BB5C(player) * 0.88f);
+                                 baphysics_get_horizontal_velocity(player) * 0.88f);
     }
     if (anctrl_isStopped(baanim_getAnimCtrlPtr(player)))
         next_state = 4;
     if (bakey_held(player, 1))
         next_state = 7;
     if (bakey_pressed(player, 9))
-        next_state = func_800A055C(player, next_state);
+        next_state = bs_getTypeOfGroundedAttack(player, next_state);
     if (bakey_pressed(player, 8))
         next_state = bs_getTypeOfJump(player);
     bs_setState(player, next_state);
@@ -79,7 +79,7 @@ void bsturn_entrypoint_1(PlayerState *player)
 // Snap yaw by 180 degrees.
 void bsturn_entrypoint_2(s32 player)
 {
-    yaw_set(player, func_800136E4(yaw_get(player) - 180.0f));
+    yaw_set(player, ml_normalizeAngle_f(yaw_get(player) - 180.0f));
     func_8009BF5C(player, 0.0f);
     baroll_setIdeal(player, 0.0f);
 }

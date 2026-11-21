@@ -6,7 +6,7 @@ extern f32 B_808002A0_fxdialog;
 extern void func_800E2554(f32, f32);
 extern void func_800E257C(s32);
 extern f32 B_808002A4_fxdialog;
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void *func_800DF944(u32, f32 *, f32, f32, f32 *, s32, s32);
 
 // TU-NOTE: .bss is defined here, ahead of its first use: IDO places .bss objects used
@@ -53,12 +53,12 @@ void fxdialog_entrypoint_3(u32 unk_0, f32 unk_1, s32 unk_2, s32 unk_3)
     unk_5 = func_801040D0(unk_0);
     unk_4[1] = -24.0f;
     unk_4[0] = 0.0f;
-    func_800EFA4C(vec, unk_1 * 0.041666667f * B_808002A4_fxdialog - 2.0f, 0.0f, 0.0f);
+    ml_vec3f_assign_value(vec, unk_1 * 0.041666667f * B_808002A4_fxdialog - 2.0f, 0.0f, 0.0f);
     func_800DFFA0(unk_5, 0x2A, vec);
     func_800DF41C(unk_5);
     func_800DF410(unk_3);
     func_800DF944(unk_0, (f32 *) (s32 *) &B_80800290_fxdialog, unk_2 * 90.0f,
-                  ((f32 *) (s32 *) &B_80800290_fxdialog)[4], unk_4, 0, func_800D674C(0x9F1));
+                  ((f32 *) (s32 *) &B_80800290_fxdialog)[4], unk_4, 0, asset_load(0x9F1));
 }
 
 void fxdialog_entrypoint_4(s32 unk_0, s32 unk_1, s32 unk_2, f32 dx, f32 dy,
@@ -74,7 +74,7 @@ void fxdialog_entrypoint_4(s32 unk_0, s32 unk_1, s32 unk_2, f32 dx, f32 dy,
     func_800E257C(unk_3);
     pos[0] = ((s32 *) &B_80800290_fxdialog)[2] + dx * 4.0f * scale_x;
     pos[1] = ((s32 *) &B_80800290_fxdialog)[3] + dy * 4.0f * scale_y;
-    func_800E30E0(unk_0, func_800D674C(unk_1), unk_2, pos);
+    draw_2D_Image(unk_0, asset_load(unk_1), unk_2, pos);
 }
 
 // TU-NOTE: the .data of this overlay is defined in C; values are taken from the ROM.

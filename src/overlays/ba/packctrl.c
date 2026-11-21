@@ -4,7 +4,7 @@
 #include "playerstate.h"
 
 extern void func_8009EA58(s32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800984F0(PlayerState *, f32 *);
 typedef struct {
     f32 unk_0;
@@ -30,9 +30,9 @@ void func_80800008_bapackctrl(player) PlayerState *player;
 {
     f32 scale[3];
     if (bapackctrl_entrypoint_1(player)) {
-        func_800EFA4C(scale, 1.7f, 1.7f, 2.6f);
+        ml_vec3f_assign_value(scale, 1.7f, 1.7f, 2.6f);
     } else {
-        func_800EFA4C(scale, 1.0f, 1.0f, 1.0f);
+        ml_vec3f_assign_value(scale, 1.0f, 1.0f, 1.0f);
     }
     func_800984F0(player, scale);
 }
@@ -65,7 +65,7 @@ void bapackctrl_entrypoint_3(u8 *player)
     *(f32 *) ((s8 *) pack + 8) = value;
     *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xD8) + 4) = value;
     *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xD8) + 0) = value;
-    func_800EFD24(*(u8 **) ((s8 *) player + 0xD8) + 0x10);
+    ml_vec3f_clear(*(u8 **) ((s8 *) player + 0xD8) + 0x10);
     func_80800008_bapackctrl(player);
     *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0xD8) + 0x1C) = 0;
     bapackctrl_entrypoint_5(player, 1);
@@ -107,7 +107,7 @@ u32 mode;
             (*(PackState48 **) (player + 0xD8))->unk_4 = 13.0f;
             (*(PackState48 **) (player + 0xD8))->unk_8 = 50.0f;
             (*(PackState48 **) (player + 0xD8))->unk_C = 40.0f;
-            func_800EFA4C((*(PackState48 **) (player + 0xD8))->offset, 0.0f, -0.2f, -0.4f);
+            ml_vec3f_assign_value((*(PackState48 **) (player + 0xD8))->offset, 0.0f, -0.2f, -0.4f);
             break;
         case 4:
             func_80098480(player, 1, 1);
@@ -115,7 +115,7 @@ u32 mode;
             (*(PackState48 **) (player + 0xD8))->unk_4 = 13.0f;
             (*(PackState48 **) (player + 0xD8))->unk_8 = 50.0f;
             (*(PackState48 **) (player + 0xD8))->unk_C = 40.0f;
-            func_800EFA4C((*(PackState48 **) (player + 0xD8))->offset, 0.0f, -0.2f, -0.4f);
+            ml_vec3f_assign_value((*(PackState48 **) (player + 0xD8))->offset, 0.0f, -0.2f, -0.4f);
             break;
         case 5:
             func_80098480(player, 1, 1);
@@ -124,7 +124,7 @@ u32 mode;
             (*(PackState48 **) (player + 0xD8))->unk_8 = value;
             (*(PackState48 **) (player + 0xD8))->unk_4 = value;
             (*(PackState48 **) (player + 0xD8))->unk_0 = value;
-            func_800EFD24((*(PackState48 **) (player + 0xD8))->offset);
+            ml_vec3f_clear((*(PackState48 **) (player + 0xD8))->offset);
     }
     func_80098494(player, (*(PackState48 **) (player + 0xD8))->unk_0,
                   (*(PackState48 **) (player + 0xD8))->unk_4,

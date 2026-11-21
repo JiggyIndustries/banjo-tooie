@@ -36,8 +36,8 @@ s32 func_80800124_chdinoroargrill(Actor *grill, s32 msg, s32 msg_arg)
     switch (msg) {
         case 0xB:
             if (msg_arg == 0x4C) {
-                func_800DA544(0xA22);
-                func_800FFAB0(grill);
+                flag_setValueTrue(0xA22);
+                actor_mark_delete(grill);
             }
             return 3;
         case 0x1D:

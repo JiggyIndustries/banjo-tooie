@@ -19,12 +19,12 @@ s32 func_80800068_chminegrilldoor(Actor *door, s32 msg, s32 arg)
 {
     s32 bits;
     s32 mask;
-    if (!func_800DA298(0x43B) && msg >= 0x79 && msg < 0x7D) {
+    if (!flag_getValue(0x43B) && msg >= 0x79 && msg < 0x7D) {
         bits = msg - 0x79;
         mask = (bits & 2) ? 2 : 1;
         door->unk6C_0 = (door->unk6C_0 & (3 - mask)) + (bits & 1) * mask;
         if (door->unk6C_0 == 3) {
-            func_800DA544(0x43B);
+            flag_setValueTrue(0x43B);
             _capod_entrypoint_13(door->unk0, 0, 8, 0x10);
         }
         return 1;

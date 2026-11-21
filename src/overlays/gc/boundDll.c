@@ -170,7 +170,7 @@ void func_808001A8_gcboundDll(u8 *builder, u8 *group, void *pos, s32 radius, s32
     BoundItemProperties *volume;
 
     volume = func_800B3CDC(builder + 0xE0, group + 0x18);
-    func_800EE88C(volume, pos);
+    ml_vec3s_to_vec3f(volume, pos);
     volume->radius = radius;
     volume->half_height = (s32) ((f32) height * 0.5f);
     volume->type = type;
@@ -648,7 +648,7 @@ s32 margin;
     BoundaryCircle *cur;
     f32 pos_f[3];
     f32 dy;
-    func_800EE88C(pos_f, pos);
+    ml_vec3s_to_vec3f(pos_f, pos);
     end = (BoundaryCircle *) func_80800654_gcboundDll(builder, group);
     cur = (BoundaryCircle *) func_80800630_gcboundDll(builder, group);
     for (; cur < end; cur++) {

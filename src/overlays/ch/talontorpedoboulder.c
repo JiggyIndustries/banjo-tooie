@@ -30,8 +30,8 @@ void func_8080000C_chtalontorpedoboulder(Actor *actor)
     s32 flag;
 
     flag = func_808001CC_chtalontorpedoboulder(actor);
-    if (flag != 0 && func_800DA298(flag)) {
-        func_800FFAB0(actor);
+    if (flag != 0 && flag_getValue(flag)) {
+        actor_mark_delete(actor);
     } else {
         func_80102FDC(actor, actor->scale + actor->scale);
     }
@@ -54,7 +54,7 @@ s32 func_80800070_chtalontorpedoboulder(u8 *actor, s32 msg, s32 param_2)
             _subaddieaudioquick_entrypoint_2(actor, actor + 4,
                                              &D_808002FC_chtalontorpedoboulder);
             if (flag != 0) {
-                func_800DA544(flag);
+                flag_setValueTrue(flag);
             }
             if (camera_id != -1) {
                 _capod_entrypoint_13(*(s32 *) ((s8 *) actor + 0), 0, camera_id, 0x10);

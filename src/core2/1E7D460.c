@@ -64,7 +64,7 @@ extern void _ncbaspiral_entrypoint_5(PlayerState *, s32);
 extern void func_800CA628(f32 *, f32 *, f32 *);
 extern void func_801108A0(PlayerState *);
 extern s32 func_80110EFC(PlayerState *, s32);
-extern s32 func_800A3274(void *);
+extern s32 player_getTransformation(void *);
 extern s32 func_800F40EC(void);
 typedef struct {
     u8 forced_type, pad0[5], mode, pad1[0x34], block_input;
@@ -527,7 +527,7 @@ s32 func_800A4978(void *player)
     if (func_800F40EC() != 2)
         return 0;
 
-switch (func_800A3274(player)) {
+switch (player_getTransformation(player)) {
     case 11:
         mode = 7;
         if ((*(u8 **) ((u8 *) player + 0x38))[3])

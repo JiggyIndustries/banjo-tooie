@@ -20,7 +20,7 @@ s32 door_msg;
 {
 
 if (msg == 7) {
-    func_80101180(0x4C2, door_msg, 0);
+    event_sendToActorsOfType(0x4C2, door_msg, 0);
     _chswitch_entrypoint_10(actor, msg, arg);
 } else {
 

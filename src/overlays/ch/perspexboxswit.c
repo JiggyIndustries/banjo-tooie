@@ -8,7 +8,7 @@ extern void *D_808000D0_chperspexboxswitch;
 int func_80800000_chperspexboxswitch(s32 actor[3], s32 msg, s32 payload)
 {
     if (msg == 7) {
-        func_80101180(0x4C0, 7, 0);
+        event_sendToActorsOfType(0x4C0, 7, 0);
         _capod_entrypoint_13(actor[0], 0, 0xE, 0x10);
         _chswitch_entrypoint_10(actor, msg, payload);
     } else {

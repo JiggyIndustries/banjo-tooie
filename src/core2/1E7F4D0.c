@@ -26,7 +26,7 @@ int func_800A5C28()
     _gccollectDll_entrypoint_4();
     _chbaddieDll_entrypoint_1((int *) &D_80127110);
     _subaddietaxi_entrypoint_4();
-    _cosectionstor_entrypoint_4(func_800EA05C());
+    _cosectionstor_entrypoint_4(map_getCurrent());
     func_80108C14();
     func_800FFB74();
     if (!func_8001E204()) {

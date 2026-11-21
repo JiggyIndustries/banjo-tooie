@@ -9,7 +9,7 @@ typedef struct {
     u16 subtype : 9;
     u16 pad_76 : 7;
 } SteamState;
-extern s32 func_800DA298(s32);
+extern s32 flag_getValue(s32);
 int func_808001E8_chhotwatersteam();
 void func_808000D8_chhotwatersteam();
 
@@ -44,7 +44,7 @@ void func_8080003C_chhotwatersteam(Actor *actor)
             return;
 
         case 2:
-            if (func_800D9078((u8 *) actor + 0x58) != 0) {
+            if (timer_reachedZero((u8 *) actor + 0x58) != 0) {
                 func_80101FDC(actor, 1);
             }
     }
@@ -60,14 +60,14 @@ s32 func_8080014C_chhotwatersteam();
 // Picks a random zone point at the actor height and tries to emit steam.
 void func_808000D8_chhotwatersteam(actor) Actor *actor;
 {
-    extern f32 func_800DC178(f32, f32);
+    extern f32 rand_fBounded(f32, f32);
     f32 point[3];
 
     func_800CD08C((*(u32 *) ((u8 *) actor + 0x70) >> 25) - 1, point);
     point[1] = actor->position[1];
     if (func_8080014C_chhotwatersteam(actor, point)) {
         func_80101FDC(actor, 2);
-        actor->unk58 = func_800DC178(0.3f, 0.4f);
+        actor->unk58 = rand_fBounded(0.3f, 0.4f);
     }
 }
 
@@ -78,9 +78,9 @@ s32 func_8080014C_chhotwatersteam(s32 actor, s32 pos)
     f32 steam_start[3];
 
     if (func_800E3E8C(pos, 0x43FA0000) != 0) {
-        func_800EE7F8(steam_end, pos);
+        ml_vec3f_copy(steam_end, pos);
         steam_end[1] -= 400.0f;
-        func_800EE7F8(steam_start, pos);
+        ml_vec3f_copy(steam_start, pos);
         steam_start[1] -= 20.0f;
         func_800BBCB8(steam_start, steam_end, 0x3F800000, 1, &D_80800288_chhotwatersteam);
         return 1;
@@ -94,7 +94,7 @@ SteamState *actor;
 {
 
 if (actor->subtype == 0x33) {
-    return !func_800DA298(0x31B);
+    return !flag_getValue(0x31B);
 }
 
 return 1;

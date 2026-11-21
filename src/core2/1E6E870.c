@@ -22,7 +22,7 @@ typedef struct {
     u8 state;
     u8 pad[3];
 } LocalEntry;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 
 s32 func_80094F80(void)
 {
@@ -122,7 +122,7 @@ void func_800951F4(void *player)
     f32 delta_time;
     f32 value;
     LocalEntry *entry;
-    delta_time = func_800D8FF8();
+    delta_time = time_getDelta();
     i = 0;
     offset = 0;
     do {

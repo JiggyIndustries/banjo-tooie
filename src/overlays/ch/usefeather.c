@@ -2,13 +2,13 @@
 // fading feather with sparkles beside the player (not in multiplayer).
 #include "common.h"
 
-extern f32 func_800DC0C0(void);
-extern f32 func_800D8FF8(void);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 rand_f(void);
+extern f32 time_getDelta(void);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
 extern void func_800BABA0(s32, f32);
 extern s32 D_80800340_chusefeather[];
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern void *_chusefeather_entrypoint_0;
 extern void _chbaddiesetup_entrypoint_2(void *, s32, s32);
 extern s32 func_800D3948(void);
@@ -26,14 +26,14 @@ void func_80800000_chusefeather(Actor *actor)
     f32 spark_pos[3];
     s32 alpha;
 
-    func_800EF1B8(actor->position, actor->rotation[1], ((f32 *) actor->actorData)[3]);
+    ml_translateAngleDist(actor->position, actor->rotation[1], ((f32 *) actor->actorData)[3]);
     if (((f32 *) actor->actorData)[1] > -100.0f)
         ((f32 *) actor->actorData)[1] -= 3.5f;
     if (actor->position[1] > -16000.0f)
         actor->position[1] += ((f32 *) actor->actorData)[1];
     if (actor->unk58 > 0.5f) {
         for (i = 0; i < 3; i++) {
-            spark_pos[i] = actor->position[i] + func_800DC0C0() * 2.0f * 25.0f -
+            spark_pos[i] = actor->position[i] + rand_f() * 2.0f * 25.0f -
                            (i == 1 ? 0 : 25);
         }
         emitter = func_800BABB8(0, spark_pos, NULL, 1.0f, D_80800340_chusefeather);
@@ -41,14 +41,14 @@ void func_80800000_chusefeather(Actor *actor)
         func_800BA75C(emitter, spark_pos);
         func_800BABA0(emitter, 0.25f);
     }
-    actor->unk58 -= func_800D8FF8();
+    actor->unk58 -= time_getDelta();
     if (actor->unk58 < 0)
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     else {
-        alpha = func_800F10B4(actor->unk58, 0.0f, 0.3f, 0.0f, 255.0f);
+        alpha = ml_map_f(actor->unk58, 0.0f, 0.3f, 0.0f, 255.0f);
         _subaddiefade_entrypoint_1(actor, alpha);
         if (alpha == 0)
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
 }
 
@@ -60,9 +60,9 @@ void chusefeather_entrypoint_0(s32 player, s32 actor_id)
     s32 side_offset;
     f32 yaw;
 
-    func_800F5A00(player, pos);
+    character_getCoords(player, pos);
     yaw = func_800F5F24(player);
-    side_offset = func_800DC0C0() > 0.5f ? 30 : -30;
+    side_offset = rand_f() > 0.5f ? 30 : -30;
     actor = func_80108474(actor_id, pos, (s32) ((f32) side_offset + yaw));
     func_80102FDC(actor, 0.45f);
     *(f32 *) &actor->actorData[3] = 22.0f;

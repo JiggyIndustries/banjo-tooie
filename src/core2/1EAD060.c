@@ -37,10 +37,10 @@ extern u8 D_8012B3F2;
 extern s16 D_8012B3FC;
 extern int func_800B2DC0(int a0, int a1);
 extern u8 D_8012B3F3;
-extern s32 func_800DA544;
-extern void func_800C70B0(void);
+extern s32 flag_setValueTrue;
+extern void ability_setValue(void);
 extern void func_800D1864();
-extern void func_800DC324();
+extern void rand_setSeed();
 typedef void (*func_ptr_t)();
 extern u8 D_8012B3F4;
 extern u8 D_8012B3F5;
@@ -185,12 +185,12 @@ void func_800D3A20(s32 arg)
     int zero;
     zero = 1 * 0;
     zero_copy = zero;
-    func_800D3B6C(1, &func_800DA544, arg, zero_copy, zero);
+    func_800D3B6C(1, &flag_setValueTrue, arg, zero_copy, zero);
 }
 
 void func_800D3A54(s32 arg0, s32 arg1)
 {
-    func_800D3B6C(2, &func_800C70B0, arg0, arg1, (s32 *) 0);
+    func_800D3B6C(2, &ability_setValue, arg0, arg1, (s32 *) 0);
 }
 
 int func_800D3A88()
@@ -213,7 +213,7 @@ int func_800D3AF0(s32 arg0)
 s32 func_800D3B24(void)
 {
     u32 seed = osGetCount();
-    func_800D3B6C(1, &func_800DC324, seed, 0, 0);
+    func_800D3B6C(1, &rand_setSeed, seed, 0, 0);
 }
 
 u8 func_800D3B60()
@@ -335,5 +335,5 @@ s32 func_800D3D58(void)
 
 int func_800D3DA4()
 {
-    func_800F54F0();
+    character_getControllerIndex();
 }

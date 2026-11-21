@@ -14,7 +14,7 @@ extern void _ncbaspline_entrypoint_1(void *);
 extern void func_8011337C(void *);
 extern void func_80115FB0(void *);
 extern void func_801125B8(void *);
-extern void func_800EFD24(void *);
+extern void ml_vec3f_clear(void *);
 extern void func_80112398(void *);
 extern void func_80113410();
 extern void heap_free(void *ptr);
@@ -24,13 +24,13 @@ typedef struct {
     char pad_0[0x68];
     void *unk68;
 } Actor;
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void func_800CA3A4(s32, f32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void func_800F5A00();
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void character_getCoords();
 extern void func_8010FE14(s32, f32 *, f32 *);
 extern s32 func_8010FF80(s32);
-extern s32 func_800F6BE4(void *);
+extern s32 character_existsAtIndex(void *);
 extern s32 func_800F6438(void *);
 extern s32 func_800F6640(void *);
 extern s32 func_800F6690(void *);
@@ -47,17 +47,17 @@ extern void func_80114D98(void *);
 extern f32 func_800F5AE0(s32);
 extern f32 func_80115E88(void *);
 extern void func_80112524(void *param_0, f32 *param_1);
-extern s32 func_800F53D0(s32 param_0);
-extern f32 func_800EEFFC(f32 *param_0);
+extern s32 character_getPlayerState(s32 param_0);
+extern f32 ml_vec2f_magnitude(f32 *param_0);
 extern void func_800A4EFC(s32 param_0, f32 param_1);
 extern void _ncbastring_entrypoint_4(void *param_0);
 extern void func_80115DEC(s32, f32, f32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern void func_800F1EA4(f32 *, f32 *);
 extern s32 func_80112E84(void *);
 extern s32 func_8011349C(f32 *, f32 *);
 extern void func_800EF934(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void func_80112D90(void *, f32, f32, s32, s32);
 extern s32 func_80092BC4(void *);
 extern f32 func_80092BD0(void *);
@@ -66,22 +66,22 @@ typedef struct {
     u8 pad[0x34];
     f32 *local_0;
 } State111410;
-extern f32 func_80013728(f32);
-extern f32 func_800D8FF8(void);
+extern f32 ml_absNormalizeAngle_f(f32);
+extern f32 time_getDelta(void);
 extern f32 func_800F212C(f32, f32);
-extern f32 func_800EEAA4(f32 *, f32 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
-extern f32 func_800EEF94(f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF2A0(f32 *);
-extern void func_800EE780(f32 *, f32 *, f32 *);
-extern void func_800EE97C(f32 *, f32 *, f32 *);
-extern void func_800EF334(f32 *, f32);
-extern void func_800EF174(f32 *, f32 *, f32);
-extern s32 func_800EEEA8(f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_normalizeMagnitude(f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
+extern void ml_vec3f_cross_product(f32 *, f32 *, f32 *);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern void ml_vec3f_translate_scale(f32 *, f32 *, f32);
+extern s32 ml_vec3f_is_zero(f32 *);
 extern s32 func_800D8FEC(void);
 extern f32 func_800FF060(f32, f32 *, f32, f32, f32, f32);
-extern f32 func_800A3048(s32 param_0);
+extern f32 player_getSpeedModifier(s32 param_0);
 void func_801106A8();
 int func_80110720();
 void func_80110790(u8 *, f32 *);
@@ -163,7 +163,7 @@ u8 *func_80110424(s32 camera, s32 player)
     *(s32 *) ((s8 *) dyn_cam + 0x6C) = 0;
     *(s8 *) ((s8 *) dyn_cam + 0x72) = 0;
     *(s8 *) ((s8 *) dyn_cam + 0x71) = 0;
-    func_800EFD24(dyn_cam + 0x8C);
+    ml_vec3f_clear(dyn_cam + 0x8C);
     return dyn_cam;
 }
 
@@ -210,9 +210,9 @@ void func_80110588(u8 *dyn_cam)
                 update_fn(dyn_cam);
             }
         }
-        func_800EFD24(dyn_cam + 0x8C);
-        func_800EE7F8(pos, dyn_cam + 0x74);
-        func_800EE7F8(rot, dyn_cam + 0x80);
+        ml_vec3f_clear(dyn_cam + 0x8C);
+        ml_vec3f_copy(pos, dyn_cam + 0x74);
+        ml_vec3f_copy(rot, dyn_cam + 0x80);
         if (*(u8 *) ((s8 *) dyn_cam + 0x71) != 0) {
             _ncba1p_entrypoint_3(dyn_cam, pos, rot);
         }
@@ -300,18 +300,18 @@ void func_80110730(u16 *dyn_cam, s32 frozen)
 // Sets the position.
 void func_80110770(u8 *dyn_cam, f32 *pos)
 {
-    func_800EE7F8(dyn_cam + 0x74, pos);
+    ml_vec3f_copy(dyn_cam + 0x74, pos);
 }
 
 // Sets the rotation.
 void func_80110790(u8 *dyn_cam, f32 *rot)
 {
-    func_800EE7F8(dyn_cam + 0x80, rot);
+    ml_vec3f_copy(dyn_cam + 0x80, rot);
 }
 
 void func_801107B0(s32 dyn_cam)
 {
-    func_800F5A00(*(s32 *) (dyn_cam + 0x68));
+    character_getCoords(*(s32 *) (dyn_cam + 0x68));
 }
 
 void func_801107D0(Actor *dyn_cam)
@@ -322,13 +322,13 @@ void func_801107D0(Actor *dyn_cam)
 // Gets the position.
 void func_801107F0(u8 *dyn_cam, f32 *out_pos)
 {
-    func_800EE7F8(out_pos, dyn_cam + 0x74);
+    ml_vec3f_copy(out_pos, dyn_cam + 0x74);
 }
 
 // Gets the rotation.
 void func_80110818(s32 dyn_cam, s32 out_rot)
 {
-    func_800EE7F8(out_rot, dyn_cam + 0x80);
+    ml_vec3f_copy(out_rot, dyn_cam + 0x80);
 }
 
 // Gets the player.
@@ -341,8 +341,8 @@ int func_80110840(dyn_cam) void *dyn_cam;
 int func_80110848(s32 dyn_cam, s32 out_pos, s32 out_rot)
 {
     // Matching: `| 0` is needed for the match.
-    func_800EE7F8(out_pos | 0, dyn_cam + 0x74);
-    func_800EE7F8(out_rot, dyn_cam + 0x80);
+    ml_vec3f_copy(out_pos | 0, dyn_cam + 0x74);
+    ml_vec3f_copy(out_rot, dyn_cam + 0x80);
 }
 
 // Gets the first-person flag.
@@ -388,7 +388,7 @@ void func_80110928(void *dyn_cam)
     s32 unk_0;
 
     func_800F5B38(*(s32 *) ((u8 *) dyn_cam + 0x68), &unk_0);
-    func_80110970(dyn_cam, func_800136E4(yaw + 180.0f));
+    func_80110970(dyn_cam, ml_normalizeAngle_f(yaw + 180.0f));
 }
 
 // Repositions the camera at the player; only modes 2, 8, 0x11 and 0x13.
@@ -399,9 +399,9 @@ void func_80110970(s32 dyn_cam, f32 yaw)
     s32 mode = *(s32 *) (dyn_cam + 0x6C);
 
     if (mode == 8 || mode == 0x11 || mode == 0x13 || mode == 2) {
-        func_800F5A00(*(s32 *) (dyn_cam + 0x68), pos);
+        character_getCoords(*(s32 *) (dyn_cam + 0x68), pos);
         pos[1] += 100.0f;
-        func_800EFA4C(rot, 0.0f, yaw, 0.0f);
+        ml_vec3f_assign_value(rot, 0.0f, yaw, 0.0f);
         func_8010FE14(*(s32 *) (dyn_cam + 0x64), pos, rot);
         func_800CA3A4(func_8010FF80(*(s32 *) (dyn_cam + 0x64)), 300.0f);
         func_801108A0(dyn_cam);
@@ -434,7 +434,7 @@ s32 func_80110A9C(void *dyn_cam, s32 point, f32 *out_dist)
     f32 delta[3];
     f32 radius;
 
-    if ((((func_800F6BE4(*(s32 *) ((u8 *) dyn_cam + 0x68)) == 0) ||
+    if ((((character_existsAtIndex(*(s32 *) ((u8 *) dyn_cam + 0x68)) == 0) ||
           (func_800F6438(*(s32 *) ((u8 *) dyn_cam + 0x68)) == 0)) ||
          (func_800F6640(*(s32 *) ((u8 *) dyn_cam + 0x68)) == 0)) ||
         (func_800F6690(*(s32 *) ((u8 *) dyn_cam + 0x68)) == 0)) {
@@ -442,7 +442,7 @@ s32 func_80110A9C(void *dyn_cam, s32 point, f32 *out_dist)
     }
 
     radius = func_80112550(dyn_cam, &center);
-    func_800EFB24(delta, point, &center);
+    ml_getdiff_vec3f(delta, point, &center);
     *out_dist = sqrtf(((delta[0] * delta[0]) + (delta[1] * delta[1])) + (delta[2] * delta[2])) - radius;
     return 1;
 }
@@ -454,16 +454,16 @@ void func_80110B68(void *dyn_cam, s32 enable)
     cam = dyn_cam;
 
     if (enable != 0) {
-        if (func_800F6BE4(*(void **) ((char *) cam + 0x68)) != 0) {
+        if (character_existsAtIndex(*(void **) ((char *) cam + 0x68)) != 0) {
             func_800F7B9C(*(void **) ((char *) cam + 0x68), 0x6C);
-            func_80093700(func_800F53D0(*(void **) ((char *) cam + 0x68)), 1);
+            func_80093700(character_getPlayerState(*(void **) ((char *) cam + 0x68)), 1);
         }
     }
 
     else {
-        if (func_800F6BE4(*(void **) ((char *) cam + 0x68)) != 0) {
+        if (character_existsAtIndex(*(void **) ((char *) cam + 0x68)) != 0) {
             func_800F7B9C(*(void **) ((char *) cam + 0x68), 0x6B);
-            func_80093700(func_800F53D0(*(void **) ((char *) cam + 0x68)), 0);
+            func_80093700(character_getPlayerState(*(void **) ((char *) cam + 0x68)), 0);
         }
     }
 }
@@ -589,10 +589,10 @@ void func_80110F44(void *dyn_cam)
     s32 unk_0;
     func_80112524(dyn_cam, focus);
     func_801107F0(dyn_cam, pos);
-    func_800EFB24(offset, pos, focus);
-    unk_0 = func_800F53D0((s32) func_80110840(dyn_cam));
+    ml_getdiff_vec3f(offset, pos, focus);
+    unk_0 = character_getPlayerState((s32) func_80110840(dyn_cam));
     // Matching: the comma expression is needed for the match.
-    func_800A4EFC((0, unk_0), func_800EEFFC(offset));
+    func_800A4EFC((0, unk_0), ml_vec2f_magnitude(offset));
 
     if (((s32 *) dyn_cam)[27] == 0x11) {
         _ncbastring_entrypoint_4(dyn_cam);
@@ -626,19 +626,19 @@ void func_80111018(s32 dyn_cam, s32 src)
 // Gets the velocity.
 void func_8011106C(s32 dyn_cam, s32 out_vel)
 {
-    func_800EE7F8(out_vel, dyn_cam + 0x8C);
+    ml_vec3f_copy(out_vel, dyn_cam + 0x8C);
 }
 
 int func_80111094(s32 dyn_cam, s32 out_pos)
 {
     // Matching: `| 0` is needed for the match.
-    func_800EE780(out_pos | 0, dyn_cam + 0x74, dyn_cam + 0x8C);
+    ml_vec3f_sum(out_pos | 0, dyn_cam + 0x74, dyn_cam + 0x8C);
 }
 
 // Sets the velocity to the vector from the position to target_pos.
 void func_801110C4(s32 dyn_cam, s32 target_pos)
 {
-    func_800EFB24(dyn_cam + 0x8C, target_pos, dyn_cam + 0x74);
+    ml_getdiff_vec3f(dyn_cam + 0x8C, target_pos, dyn_cam + 0x74);
 }
 
 int func_801110EC(s32 dyn_cam, s32 param_1, s32 param_2)
@@ -675,13 +675,13 @@ int func_8011114C()
 
 s32 func_80111154(s32 dyn_cam, f32 yaw)
 {
-    func_80112D90(dyn_cam, func_800136E4(yaw), 75.0f, 2, 2);
+    func_80112D90(dyn_cam, ml_normalizeAngle_f(yaw), 75.0f, 2, 2);
     return 1;
 }
 
 s32 func_80111198(s32 dyn_cam, f32 yaw)
 {
-    func_80115DEC(dyn_cam, func_800136E4(yaw), 75.0f);
+    func_80115DEC(dyn_cam, ml_normalizeAngle_f(yaw), 75.0f);
     return 1;
 }
 
@@ -696,12 +696,12 @@ int func_801111D0(void *dyn_cam, f32 angle)
     f32 probe[3];
     func_801107F0(dyn_cam, pos);
     func_80112550(dyn_cam, center);
-    func_800EFB24(offset, pos, center);
+    ml_getdiff_vec3f(offset, pos, center);
     func_800F1EA4(offset, &yaw);
-    new_yaw = func_800136E4(yaw + angle);
+    new_yaw = ml_normalizeAngle_f(yaw + angle);
     if (func_80112E84(dyn_cam) != 1) {
         func_800EF934(probe, offset, angle * D_80126540.x);
-        func_800EF04C(probe, center);
+        ml_vec3f_add(probe, center);
         if (!func_8011349C(pos, probe))
             return 0;
     }
@@ -711,7 +711,7 @@ int func_801111D0(void *dyn_cam, f32 angle)
 
 f32 func_801112B0(dyn_cam) void *dyn_cam;
 {
-    void *unk_0 = func_800F53D0(*(s32 *) ((u8 *) dyn_cam + 0x68));
+    void *unk_0 = character_getPlayerState(*(s32 *) ((u8 *) dyn_cam + 0x68));
     f32 yaw;
     if (func_80092BC4(unk_0) != 0) {
         yaw = func_80092BD0(unk_0) - 180.0f;
@@ -723,7 +723,7 @@ f32 func_801112B0(dyn_cam) void *dyn_cam;
 
 int func_80111310()
 {
-    func_800A509C(func_800F53D0(func_80110840()) | 0);
+    func_800A509C(character_getPlayerState(func_80110840()) | 0);
 }
 
 s32 func_80111340()
@@ -742,10 +742,10 @@ void func_80111348(dyn_cam) void *dyn_cam;
 
 void func_801113B8(dyn_cam) u8 *dyn_cam;
 {
-    func_800EFD24((*(s32 *) ((s8 *) (dyn_cam) + (0x34))) + 0x10);
-    func_800EFD24((*(s32 *) ((s8 *) (dyn_cam) + (0x34))) + 0x24);
-    func_800EFD24((*(s32 *) ((s8 *) (dyn_cam) + (0x34))) + 0x38);
-    func_800EFD24((*(s32 *) ((s8 *) (dyn_cam) + (0x34))) + 0x44);
+    ml_vec3f_clear((*(s32 *) ((s8 *) (dyn_cam) + (0x34))) + 0x10);
+    ml_vec3f_clear((*(s32 *) ((s8 *) (dyn_cam) + (0x34))) + 0x24);
+    ml_vec3f_clear((*(s32 *) ((s8 *) (dyn_cam) + (0x34))) + 0x38);
+    ml_vec3f_clear((*(s32 *) ((s8 *) (dyn_cam) + (0x34))) + 0x44);
 }
 
 // Moves pos toward target; the per-axis speeds come from the spring component, speed_z is
@@ -757,13 +757,13 @@ void func_80111410(State111410 *dyn_cam, f32 *target, f32 *pos, f32 speed_z)
     f32 dist;
     f32 step[3];
     f32 inv_dist;
-    delta[0] = func_80013728(target[0] - pos[0]);
-    delta[1] = func_80013728(target[1] - pos[1]);
-    delta[2] = func_80013728(target[2] - pos[2]);
+    delta[0] = ml_absNormalizeAngle_f(target[0] - pos[0]);
+    delta[1] = ml_absNormalizeAngle_f(target[1] - pos[1]);
+    delta[2] = ml_absNormalizeAngle_f(target[2] - pos[2]);
     dist = sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
 
     if (dist != 0.0f) {
-        dt = func_800D8FF8();
+        dt = time_getDelta();
         inv_dist = 1.0f / dist;
         step[0] = (dyn_cam->local_0[2] * dt) * (delta[0] * inv_dist);
         step[1] = (dyn_cam->local_0[3] * dt) * (delta[1] * inv_dist);
@@ -793,8 +793,8 @@ s32 func_801115C8(f32 *normal, f32 plane_dist, f32 *start, f32 *end, f32 *out_t)
     f32 start_dot;
     f32 end_dot;
 
-    start_dot = func_800EEAA4(normal, start);
-    end_dot = func_800EEAA4(normal, end);
+    start_dot = ml_vec3f_dot_product(normal, start);
+    end_dot = ml_vec3f_dot_product(normal, end);
 
     if ((((start_dot < plane_dist) && (plane_dist < end_dot)) || ((plane_dist < start_dot) && (end_dot < plane_dist))) &&
         (end_dot != start_dot)) {
@@ -831,58 +831,58 @@ void func_80111680(f32 *target, f32 *pos, f32 *anchor, f32 *vel, f32 stiffness, 
     s32 front_active = 0;
     f32 hit_t;
 
-    if (func_800EEAD4(target, pos) < 0.01f) {
-        func_800EE7F8(pos, target);
-        func_800EFD24(vel);
+    if (ml_vec3f_distance(target, pos) < 0.01f) {
+        ml_vec3f_copy(pos, target);
+        ml_vec3f_clear(vel);
     }
 
-    if (func_800EEAD4(target, last_target) < 0.01f) {
-        func_800EFB24(front, anchor, target);
-        if (func_800EEEA8(front))
-            func_800EFA4C(front, 1.0f, 0.0f, 0.0f);
-        func_800EFA4C(up, 0.0f, 1.0f, 0.0f);
-        func_800EE97C(side, front, up);
-        func_800EF2A0(side);
-        side_dist = func_800EEAA4(side, target);
-        func_800EF2A0(front);
-        front_dist = func_800EEAA4(front, target);
+    if (ml_vec3f_distance(target, last_target) < 0.01f) {
+        ml_getdiff_vec3f(front, anchor, target);
+        if (ml_vec3f_is_zero(front))
+            ml_vec3f_assign_value(front, 1.0f, 0.0f, 0.0f);
+        ml_vec3f_assign_value(up, 0.0f, 1.0f, 0.0f);
+        ml_vec3f_cross_product(side, front, up);
+        ml_vec3f_normalizeMagnitude(side);
+        side_dist = ml_vec3f_dot_product(side, target);
+        ml_vec3f_normalizeMagnitude(front);
+        front_dist = ml_vec3f_dot_product(front, target);
         side_active = front_active = 1;
     }
 
     steps = func_800D8FEC() * 5;
     half = 0.5f;
     for (i = 0; i < steps; i++) {
-        func_800EFB24(displacement, target, pos);
-        func_800EF334(displacement, stiffness);
-        func_800EFB24(accel, displacement, vel);
-        func_800EF334(accel, damping);
-        func_800EE7F8(old_vel, vel);
-        func_800EE7F8(new_vel, old_vel);
-        func_800EF174(new_vel, accel, 0.0033333334f);
-        func_800EE7F8(old_pos, pos);
-        func_800EE780(step, old_vel, new_vel);
-        func_800EF334(step, half * 0.0033333334f);
+        ml_getdiff_vec3f(displacement, target, pos);
+        ml_vec3f_apply_scale(displacement, stiffness);
+        ml_getdiff_vec3f(accel, displacement, vel);
+        ml_vec3f_apply_scale(accel, damping);
+        ml_vec3f_copy(old_vel, vel);
+        ml_vec3f_copy(new_vel, old_vel);
+        ml_vec3f_translate_scale(new_vel, accel, 0.0033333334f);
+        ml_vec3f_copy(old_pos, pos);
+        ml_vec3f_sum(step, old_vel, new_vel);
+        ml_vec3f_apply_scale(step, half * 0.0033333334f);
 
         if (side_active || front_active) {
-            func_800EE780(new_pos, old_pos, step);
+            ml_vec3f_sum(new_pos, old_pos, step);
             if (side_active && func_801115C8(side, side_dist, pos, new_pos, &hit_t)) {
-                func_800EF334(step, hit_t);
+                ml_vec3f_apply_scale(step, hit_t);
                 side_active = 0;
-                func_800EF174(new_vel, side, -func_800EEAA4(new_vel, side));
+                ml_vec3f_translate_scale(new_vel, side, -ml_vec3f_dot_product(new_vel, side));
             } else if (front_active && func_801115C8(front, front_dist, pos, new_pos, &hit_t)) {
-                func_800EF334(step, hit_t);
+                ml_vec3f_apply_scale(step, hit_t);
                 front_active = 0;
-                func_800EF174(new_vel, front, -func_800EEAA4(new_vel, side));
+                ml_vec3f_translate_scale(new_vel, front, -ml_vec3f_dot_product(new_vel, side));
             }
         }
 
-        func_800EE780(new_pos, old_pos, step);
-        unk_1 += func_800EEAD4(vel, new_vel) / steps;
-        func_800EE7F8(pos, new_pos);
-        func_800EE7F8(vel, new_vel);
-        unk_0 += func_800EEF94(step);
+        ml_vec3f_sum(new_pos, old_pos, step);
+        unk_1 += ml_vec3f_distance(vel, new_vel) / steps;
+        ml_vec3f_copy(pos, new_pos);
+        ml_vec3f_copy(vel, new_vel);
+        unk_0 += ml_vec3f_magnitude(step);
     }
-    func_800EE7F8(last_target, target);
+    ml_vec3f_copy(last_target, target);
 }
 
 void func_80111A38(u8 *dyn_cam, f32 *target, f32 *pos)
@@ -903,7 +903,7 @@ void func_80111A98(u8 *dyn_cam)
 
 void func_80111ABC(u8 *dyn_cam, f32 *target)
 {
-    func_800EE7F8((f32 *) (*(u8 **) (dyn_cam + 0x34) + 0x68), target);
+    ml_vec3f_copy((f32 *) (*(u8 **) (dyn_cam + 0x34) + 0x68), target);
 }
 
 extern void func_80113640(void *, f32 *, f32 *);
@@ -916,7 +916,7 @@ void func_80111AE0(u8 *dyn_cam, f32 *target)
     camera = func_80110898();
     func_801107F0(dyn_cam, pos);
     if (func_8010FFD0(camera) != 0) {
-        func_800EFD24((*(s32 *) ((s8 *) (dyn_cam) + (0x34))) + 0x24);
+        ml_vec3f_clear((*(s32 *) ((s8 *) (dyn_cam) + (0x34))) + 0x24);
         func_80113640(dyn_cam, pos, target);
         func_80110770(dyn_cam, target);
         return;
@@ -932,9 +932,9 @@ void func_80111B8C(u8 *dyn_cam, f32 stiffness, f32 damping)
 {
     f32 scale;
     s32 unk_0;
-    unk_0 = func_800F53E4(func_80110840());
+    unk_0 = character_getPlayerStateBounded(func_80110840());
     if (unk_0 != 0) {
-        scale = func_800A3048(unk_0);
+        scale = player_getSpeedModifier(unk_0);
     } else {
         scale = 1.0f;
     }
@@ -953,11 +953,11 @@ void func_80111C04(u8 *dyn_cam)
     f32 dot;
 
     func_801107F0(dyn_cam, (*(u8 **) (dyn_cam + 0x34)) + 0x50);
-    func_800EFB24(&dir_a, (*(u8 **) (dyn_cam + 0x34)) + 0x68, (*(u8 **) (dyn_cam + 0x34)) + 0x5C);
-    func_800EFB24(&dir_b, (*(u8 **) (dyn_cam + 0x34)) + 0x50, (*(u8 **) (dyn_cam + 0x34)) + 0x5C);
-    func_800EF2A0(&dir_a);
-    func_800EF2A0(&dir_b);
-    dot = func_800EEAA4(&dir_a, &dir_b);
+    ml_getdiff_vec3f(&dir_a, (*(u8 **) (dyn_cam + 0x34)) + 0x68, (*(u8 **) (dyn_cam + 0x34)) + 0x5C);
+    ml_getdiff_vec3f(&dir_b, (*(u8 **) (dyn_cam + 0x34)) + 0x50, (*(u8 **) (dyn_cam + 0x34)) + 0x5C);
+    ml_vec3f_normalizeMagnitude(&dir_a);
+    ml_vec3f_normalizeMagnitude(&dir_b);
+    dot = ml_vec3f_dot_product(&dir_a, &dir_b);
     if ((dot < 0.0f) || (*(f32 *) (*(u8 **) (dyn_cam + 0x34) + 0x74) < 0.0f)) {
         func_80110770(dyn_cam, (*(u8 **) (dyn_cam + 0x34)) + 0x5C);
     }
@@ -972,7 +972,7 @@ int func_80111CC8(s32 dyn_cam, s32 target)
     camera = func_80110898(dyn_cam);
     func_801107F0(dyn_cam, pos);
     if (func_8010FFD0(camera) != 0) {
-        func_800EFD24(*(u8 **) (dyn_cam + 0x34) + 0x24);
+        ml_vec3f_clear(*(u8 **) (dyn_cam + 0x34) + 0x24);
         func_80113640(dyn_cam, pos, target);
         func_80110770(dyn_cam, target);
         goto block_4;
@@ -981,7 +981,7 @@ int func_80111CC8(s32 dyn_cam, s32 target)
     func_80111ABC(dyn_cam, target);
     func_80111A38(dyn_cam, target, pos);
     func_8011106C(dyn_cam, vel);
-    func_800EF04C(pos, vel);
+    ml_vec3f_add(pos, vel);
     func_80110770(dyn_cam, pos);
     if (func_8011329C(dyn_cam) != 0) {
         func_80111C04(dyn_cam);
@@ -997,19 +997,19 @@ void func_80111DB0(u8 *dyn_cam, f32 *target, f32 *pos, f32 *speed)
     f32 delta[3];
     f32 dist;
     f32 step;
-    func_800EFB24(delta, target, pos);
-    dist = func_800EEF94(delta);
+    ml_getdiff_vec3f(delta, target, pos);
+    dist = ml_vec3f_magnitude(delta);
     if (0.01f < dist) {
         step = func_800FF060(dist, speed, *(f32 *) (*(u8 **) (dyn_cam + 0x34) + 0x80),
                              *(f32 *) (*(u8 **) (dyn_cam + 0x34) + 0x84),
-                             *(f32 *) (*(u8 **) (dyn_cam + 0x34) + 0x7C), func_800D8FF8());
+                             *(f32 *) (*(u8 **) (dyn_cam + 0x34) + 0x7C), time_getDelta());
 
         if (dist < step) {
             step = dist;
             *speed = 0.0f;
         }
 
-        func_800EF174(pos, delta, step / dist);
+        ml_vec3f_translate_scale(pos, delta, step / dist);
         return;
     }
     *speed = 0.0f;
@@ -1022,7 +1022,7 @@ void func_80111E88(f32 target, f32 *value, f32 *velocity, f32 stiffness, f32 dam
     f32 next;
     f32 target_vel;
     f32 accel;
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (target == *value) {
         *velocity = 0.0f;
         return;
@@ -1079,7 +1079,7 @@ s32 func_80111FD4(u8 *dyn_cam, s32 *target)
         func_80111F70(dyn_cam, target, &pos, spring + 0x78, spring + 0x88);
     }
     func_8011106C(dyn_cam, &vel);
-    func_800EF04C(&pos, &vel);
+    ml_vec3f_add(&pos, &vel);
     func_80110770(dyn_cam, &pos);
     if (func_8011329C(dyn_cam) != 0) {
         func_80111C04(dyn_cam);
@@ -1094,9 +1094,9 @@ void func_801120CC(u8 *dyn_cam, f32 param_1, f32 param_2, f32 param_3)
     s32 unk_0;
     f32 scale;
 
-    unk_0 = func_800F53E4(func_80110840());
+    unk_0 = character_getPlayerStateBounded(func_80110840());
     if (unk_0 != 0) {
-        scale = func_800A3048(unk_0);
+        scale = player_getSpeedModifier(unk_0);
     } else {
         scale = 1.0f;
     }

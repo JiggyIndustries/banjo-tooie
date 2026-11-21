@@ -5,10 +5,10 @@
 
 extern void *D_80802748_chstatueboss;
 extern void func_800F608C();
-extern void func_800FFAB0();
+extern void actor_mark_delete();
 extern void func_80102424();
 extern void func_80108B04();
-extern void *func_80100094();
+extern void *actor_getAdditionalMem();
 extern void func_8010D5DC(void);
 extern void func_800F4A58(s32, void *, f32);
 extern void _capod_entrypoint_13();
@@ -46,8 +46,8 @@ typedef struct {
     f32 angles[5];
     s16 start;
 } StatueBossAngles;
-extern f32 func_800D8FF8(void);
-extern f32 func_800136E4(f32);
+extern f32 time_getDelta(void);
+extern f32 ml_normalizeAngle_f(f32);
 extern f32 D_80802630_chstatueboss[];
 typedef struct {
     u8 pad_0[0x70];
@@ -61,7 +61,7 @@ extern u8 D_8080265C_chstatueboss[];
 extern void func_800E0AFC(s32, u8, f32, f32, f32, f32);
 extern void func_800E0B8C(s32, u8, f32, f32, f32, f32);
 extern void func_800E0C20(s32, u8, f32, f32, f32, f32);
-extern int func_800D9078(f32 *);
+extern int timer_reachedZero(f32 *);
 extern u8 D_80802644_chstatueboss[];
 extern u8 D_808027E0_chstatueboss[];
 extern s16 D_80802624_chstatueboss[];
@@ -78,7 +78,7 @@ extern u8 D_80802850_chstatueboss[];
 extern f32 D_8080264C_chstatueboss[];
 extern u8 D_80802668_chstatueboss[];
 extern f32 func_8010CD28(Actor *);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 typedef struct {
     f32 local_0[3];
@@ -94,7 +94,7 @@ typedef struct {
 extern Actor *func_80108474(s32, f32 *, s32);
 extern void _chappearfx_entrypoint_2(Actor *, s32, s32, f32);
 extern f32 func_800F1DF4(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
 extern void _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
 extern s32 func_80101E14(Actor *, f32);
@@ -119,8 +119,8 @@ typedef struct {
     StatueJoint joints[6];
 } StatueJointData;
 extern s16 D_808025FC_chstatueboss[][4];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
 typedef struct {
     f32 values[6];
 } StatueAudioTimes;
@@ -131,7 +131,7 @@ extern u8 D_80802804_chstatueboss[];
 extern u8 D_8080281C_chstatueboss[];
 extern u8 D_80802830_chstatueboss[];
 extern u8 D_80802844_chstatueboss[];
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800C4B64(f32);
 extern s32 D_8080285C_chstatueboss[];
 extern s32 D_80802894_chstatueboss[];
@@ -178,10 +178,10 @@ void func_8080000C_chstatueboss(actor) Actor *actor;
     u8 *data;
     s32 i;
     s32 unk_0;
-    data = func_80100094(actor, 0);
-    if (func_800DA298(0x36F) && !_glcutDll_entrypoint_20()) {
+    data = actor_getAdditionalMem(actor, 0);
+    if (flag_getValue(0x36F) && !_glcutDll_entrypoint_20()) {
         _chintrotext_entrypoint_2(1);
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
     func_80800BE0_chstatueboss(actor);
@@ -194,7 +194,7 @@ void func_8080000C_chstatueboss(actor) Actor *actor;
     }
     _subaddiemarker_entrypoint_1(actor, 0x320, 0x32, (data + 0xF4), 1);
     _subaddiemarker_entrypoint_1(actor, 0x320, 0x33, data + 0x16C, 4);
-    unk_0 = func_800F54E4();
+    unk_0 = character_getActiveIndex();
     if (_glcutDll_entrypoint_20()) {
         for (i = 0; i != 4; i++) {
             func_80801640_chstatueboss(actor, i, 1);
@@ -202,7 +202,7 @@ void func_8080000C_chstatueboss(actor) Actor *actor;
         func_80102424(actor, 0x1A);
         return;
     }
-    if (!func_800DA298(0x88)) {
+    if (!flag_getValue(0x88)) {
         func_800F608C(unk_0, 1);
         func_800F497C(unk_0);
         func_800F49A8(unk_0, 1);
@@ -252,7 +252,7 @@ void func_80800298_chstatueboss(actor) Actor *actor;
     f32 ground_pos[3];
     f32 bone_pos[3];
 
-    data = (u8 *) func_80100094(actor, 0);
+    data = (u8 *) actor_getAdditionalMem(actor, 0);
     unk_0 = 0;
     spin_mode = 0;
     unk_1 = 0;
@@ -263,7 +263,7 @@ void func_80800298_chstatueboss(actor) Actor *actor;
         func_800D2498(0xF3, 0x10 - *(s16 *) (data + 0x8A), 0);
     }
 
-    if (!func_800D0B68(1, 1)) {
+    if (!collectable_isCollected(1, 1)) {
         if (_subaddieskeleton_entrypoint_2(actor->unk0, 0xA, ground_pos)) {
             if (ground_pos[1] < actor->position[1]) {
                 ground_pos[1] = actor->position[1];
@@ -275,7 +275,7 @@ void func_80800298_chstatueboss(actor) Actor *actor;
 
     switch (actor->unk70_10) {
         case 1:
-            if (!func_800DA298(0x6AD)) {
+            if (!flag_getValue(0x6AD)) {
                 if (*(u8 *) (data + 0x1D0) == 0) {
                     *(u8 *) (data + 0x1D0) = 1;
 
@@ -285,7 +285,7 @@ void func_80800298_chstatueboss(actor) Actor *actor;
             }
 
             if (*(u8 *) (data + 0x1CF) != 0 && *(u8 *) (data + 0x1CE) != 0) {
-                func_800F82D4(func_800F54E4(), 0);
+                func_800F82D4(character_getActiveIndex(), 0);
                 func_80800DA8_chstatueboss(actor, 2);
             }
 
@@ -332,12 +332,12 @@ void func_80800298_chstatueboss(actor) Actor *actor;
 
         case 7:
             if (_subaddieskeleton_entrypoint_0(actor, 0x2D, bone_pos)) {
-                func_800EF1B8(bone_pos, func_800F1DF4(bone_pos, actor->position), 120.0f);
+                ml_translateAngleDist(bone_pos, func_800F1DF4(bone_pos, actor->position), 120.0f);
                 _sudeflect_entrypoint_0(bone_pos, 0.0f, 250.0f, 2);
             }
 
             if (_subaddieskeleton_entrypoint_0(actor, 0x2C, bone_pos)) {
-                func_800EF1B8(bone_pos, func_800F1DF4(bone_pos, actor->position), 120.0f);
+                ml_translateAngleDist(bone_pos, func_800F1DF4(bone_pos, actor->position), 120.0f);
                 _sudeflect_entrypoint_0(bone_pos, 0.0f, 250.0f, 2);
             }
 
@@ -448,13 +448,13 @@ void func_80800298_chstatueboss(actor) Actor *actor;
                                          *(f32 *) (data + 0x80), actor->scale, 0);
 
                 func_80108B04(actor, 2);
-                func_800DA544(0x36F);
+                flag_setValueTrue(0x36F);
                 func_800FDC28(0);
             }
             break;
 
         case 25:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 _gcfrontend_entrypoint_10();
             }
             break;
@@ -501,7 +501,7 @@ void func_80801320_chstatueboss();
 s32 func_80800934_chstatueboss(Actor *actor, s32 msg, u32 arg)
 {
     u8 *data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x2E:
             func_808010A0_chstatueboss(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
@@ -538,7 +538,7 @@ s32 func_80800934_chstatueboss(Actor *actor, s32 msg, u32 arg)
             break;
         case 0x32:
             data[0x1CE] = 1;
-            func_800F82D4(func_800F54E4(), 2);
+            func_800F82D4(character_getActiveIndex(), 2);
             break;
         case 0x96:
             if (!func_800D395C()) {
@@ -568,7 +568,7 @@ s32 arg;
 {
     u8 *data;
     s32 i;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     for (i = 1; i < 0x16; i++) {
         func_800DF744(i | 0, data[i]); // Matching: `| 0` is needed for the match.
     }
@@ -584,7 +584,7 @@ void func_80800BE0_chstatueboss(actor) Actor *actor;
     s32 section;
     s32 part;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     for (i = 0; i != 4; i++)
         func_80801640_chstatueboss((s32) actor, i, 0);
     func_80801640_chstatueboss((s32) actor, 4, 1);
@@ -612,7 +612,7 @@ void func_80800D30_chstatueboss(Actor *actor)
     s32 phase;
     s32 i;
     s32 part;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     phase = data->phase;
     i = 0;
     while (D_808025C0_chstatueboss[phase][i] != -1) {
@@ -632,12 +632,12 @@ s32 state;
     s32 i;
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     func_80102424(actor, state);
     switch (state) {
         case 2:
             func_80801E24_chstatueboss(actor, 16, 48);
-            func_80101180(0x450, 8, 0);
+            event_sendToActorsOfType(0x450, 8, 0);
             return;
         case 3:
             func_80801E24_chstatueboss(actor, 0, 48);
@@ -650,7 +650,7 @@ s32 state;
             }
             _chintrotext_entrypoint_1(0x18B9, 4, 1, 0);
             func_80801E24_chstatueboss(actor, 6, 48);
-            func_80101180(0x449, 7, 0);
+            event_sendToActorsOfType(0x449, 7, 0);
             func_80108B04(actor, 4);
             return;
         case 8:
@@ -681,18 +681,18 @@ s32 state;
             return;
         case 7:
             func_800FDC28(2);
-            func_800DA544(0x88);
+            flag_setValueTrue(0x88);
             _gcfrontend_entrypoint_9(0x23);
             func_80801E90_chstatueboss(actor);
         case 11:
         case 15:
         case 19:
-            func_8010A590(actor);
+            actor_enableCollision(actor);
             func_80800D30_chstatueboss(actor);
             return;
         case 20:
             *(s16 *) (data + 0x88) = 0;
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             _chexploder_entrypoint_5(actor, 0x7CB, actor->position, *(f32 *) (data + 0x7C),
                                      actor->scale, 0);
             return;
@@ -717,7 +717,7 @@ s32 arg;
 {
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (dialog_id) {
         case 0xF33:
             func_80800DA8_chstatueboss(actor, 5);
@@ -755,10 +755,10 @@ void func_808011B4_chstatueboss(Actor *actor)
 {
     StatueBossAngles *data;
     s32 i;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     for (i = data->start; i < 5; i++) {
-        data->angles[i] += func_800D8FF8() * D_80802630_chstatueboss[i];
-        data->angles[i] = func_800136E4(data->angles[i]);
+        data->angles[i] += time_getDelta() * D_80802630_chstatueboss[i];
+        data->angles[i] = ml_normalizeAngle_f(data->angles[i]);
     }
 }
 
@@ -768,14 +768,14 @@ void func_8080124C_chstatueboss(Actor *actor)
     s32 i;
     f32 delta;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     for (i = data->local_1; i < 5; i++) {
         if (!func_800F20BC(data->local_0[i], 0.0f, 5.0f)) {
-            delta = func_800D8FF8();
+            delta = time_getDelta();
             data->local_0[i] =
                 func_800F1F38(data->local_0[i], 0.0f,
                               mlAbsF(D_80802630_chstatueboss[i]) * delta);
-            data->local_0[i] = func_800136E4(data->local_0[i]);
+            data->local_0[i] = ml_normalizeAngle_f(data->local_0[i]);
         }
     }
 }
@@ -788,7 +788,7 @@ void func_80801320_chstatueboss(Actor *actor)
 
     unk_0 = func_8010262C(actor->unk0, 12);
     if (unk_0) {
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         for (i = 0; i < 5; i++) {
             func_800E0AFC(unk_0, (u8) func_808011A0_chstatueboss(i), 1.0f, 0.0f,
                           *(f32 *) (data + 0x70 + i * 4), 0.0f);
@@ -808,11 +808,11 @@ void func_80801448_chstatueboss(Actor *actor)
     s32 part;
     s32 phase;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     phase = data->phase;
     for (i = 0; D_808025C0_chstatueboss[phase][i] != -1; i++) {
         part = D_808025C0_chstatueboss[phase][i];
-        if (data->states[part] == 2 && func_800D9078(&data->timers[part])) {
+        if (data->states[part] == 2 && timer_reachedZero(&data->timers[part])) {
             data->states[part] = 1;
         }
     }
@@ -826,7 +826,7 @@ void func_80801518_chstatueboss(Actor *actor, s32 hit_arg)
     s32 phase;
     s32 hits_needed;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     phase = *(s16 *) (data + 0x84);
     hit_part = *(s16 *) (data + 0x86);
     for (i = 0; D_808025C0_chstatueboss[phase][i] != -1; i++) {
@@ -837,7 +837,7 @@ void func_80801518_chstatueboss(Actor *actor, s32 hit_arg)
             (*(s16 *) (data + 0x8A))++;
             func_800EC398(hit_arg, data + 0xE8);
             (*(s16 *) (data + 0x88))++;
-            if (!func_800DA298(0x681)) {
+            if (!flag_getValue(0x681)) {
                 hits_needed = *(s16 *) (D_80802644_chstatueboss + phase * 2);
             } else {
                 hits_needed = 100;
@@ -855,7 +855,7 @@ void func_80801640_chstatueboss(s32 actor, s32 index, volatile unsigned int valu
 {
     s32 addr;
     s16 offset;
-    addr = func_80100094(actor, 0);
+    addr = actor_getAdditionalMem(actor, 0);
     offset = D_80802624_chstatueboss[index];
     addr += offset;
     *(u8 *) addr = value;
@@ -873,7 +873,7 @@ s32 func_80801694_chstatueboss(Actor *actor)
     u32 mask;
     s32 phase;
     s32 part;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     phase = data->phase;
     mask = 0;
     for (i = 0; D_808025C0_chstatueboss[phase][i] != 0xFFFFFFFF; i++) {
@@ -893,7 +893,7 @@ s32 func_80801724_chstatueboss(u8 *obj, s32 param_1, f32 param_2, s32 param_3, s
     void *model;
 
     boss = func_80106790((s32) obj);
-    data = (u8 *) func_80100094(boss, 0);
+    data = (u8 *) actor_getAdditionalMem(boss, 0);
     unk_1 = func_80103AA0(obj);
     if (!unk_1 || !(unk_0 = func_800AE0E8(*(s16 *) (obj + 16))))
         return 0;
@@ -916,42 +916,42 @@ void func_80801804_chstatueboss(Actor *actor, s32 check_hit)
     s32 done;
     s32 joint;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     phase = data->phase;
-    if (func_800F6438(func_800F54E4())) {
+    if (func_800F6438(character_getActiveIndex())) {
         unk_0 = func_8010CD28(actor);
         for (i = 0; i < 6; i++) {
             switch (data->joints[i].local_0) {
                 case 1:
-                    done = func_800D90A4(&data->joints[i].local_1);
+                    done = timer_reachedZero_dupe(&data->joints[i].local_1);
                     data->joints[i].local_2 =
-                        func_800F10B4(data->joints[i].local_1, 0.0f, 0.6f, -2.0f, 0.0f);
+                        ml_map_f(data->joints[i].local_1, 0.0f, 0.6f, -2.0f, 0.0f);
                     if (done) {
                         data->joints[i].local_0 = 2;
                         data->joints[i].local_1 = 1.2f;
                     }
                     break;
                 case 2:
-                    done = func_800D90A4(&data->joints[i].local_1);
+                    done = timer_reachedZero_dupe(&data->joints[i].local_1);
                     data->joints[i].local_2 =
-                        func_800F10B4(data->joints[i].local_1, 0.0f, 1.2f, 0.0f, -2.0f);
+                        ml_map_f(data->joints[i].local_1, 0.0f, 1.2f, 0.0f, -2.0f);
                     if (done)
                         data->joints[i].local_0 = 0;
             }
         }
         if (check_hit && func_8010D248()) {
-            func_8008FE68(unk_1);
+            activePlayer_getCoords(unk_1);
             for (i = 0; D_808025FC_chstatueboss[phase][i] != -1; i++) {
                 if (1) { // Matching: empty block is needed for the match.
                 }
                 joint = D_808025FC_chstatueboss[phase][i] - 4;
-                func_800D9078(&data->joints[joint].local_1);
+                timer_reachedZero(&data->joints[joint].local_1);
                 if (!data->joints[joint].local_0 &&
                     _subaddieskeleton_entrypoint_2(
                         actor->unk0, D_808025FC_chstatueboss[phase][i], bone_pos) &&
                     func_800F20BC(func_800F1DF4(actor->position, bone_pos), unk_0, 25.0f)) {
                     func_80108B04(actor, 0);
-                    func_800EE7F8(data->position, bone_pos);
+                    ml_vec3f_copy(data->position, bone_pos);
                     data->angle = func_800F1DF4(bone_pos, unk_1);
                     data->joints[joint].local_1 = 0.6f;
                     data->joints[joint].local_0 = 1;
@@ -985,7 +985,7 @@ void func_80801AF0_chstatueboss(actor) Actor *actor;
     unk_1 = *(StatueAudioValues *) D_80802830_chstatueboss;
     for (i = 0; times.values[i] != -1.0f; i++) {
         if (func_80101E14(actor, times.values[i])) {
-            func_800C4B64(unk_0.values[i] + func_800DC178(-0.05f, 0.05f));
+            func_800C4B64(unk_0.values[i] + rand_fBounded(-0.05f, 0.05f));
             func_800C4B70((s32) unk_1.values[i]);
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80802844_chstatueboss);
             return;
@@ -1006,7 +1006,7 @@ void func_80801CA0_chstatueboss(actor) Actor *actor;
     u8 *data;
     Actor *explosion;
     y_offset = 0;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     explosion = func_80106790((Unk80132ED0 *) func_80101080());
     _chexploder_entrypoint_12(explosion, 40);
     _chexploder_entrypoint_6(explosion, 1200.0f, 1600.0f);
@@ -1044,7 +1044,7 @@ void func_80801E24_chstatueboss(s32 *actor, s32 param_1, s32 flags)
     s32 *data_copy;
     s32 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     data_copy = data;
     if (*(u8 *) ((char *) data + 0x1CD) != 0) {
         flags |= 0x2000;
@@ -1058,7 +1058,7 @@ void func_80801E90_chstatueboss(s32 actor)
 {
     u8 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (data[0x1CD] != 0) {
         _capod_entrypoint_14();
         data[0x1CD] = 0;
@@ -1070,10 +1070,10 @@ void func_80801ECC_chstatueboss(actor) Actor *actor;
 {
     StatueBossProjectile *data;
     Actor *dart;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     dart = func_80108528(0x448, data->position, (s32) data->angle, &actor);
     dart->rotation[1] = data->angle;
-    if (!func_800DA298(0x682))
+    if (!flag_getValue(0x682))
         *(f32 *) &dart->actorData[3] = D_8080264C_chstatueboss[data->index];
     else
         *(f32 *) &dart->actorData[3] = 10000.0f;
@@ -1088,11 +1088,11 @@ void func_80801F74_chstatueboss(Actor *actor)
     Actor *dart;
     s32 i;
     f32 pos[3];
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     angle = func_8010CD28(actor);
     for (i = 0; i < 10; i++) {
-        func_800EEB9C(pos, angle, 50.0f);
-        func_800EF04C(pos, actor->position);
+        ml_vec3f_getVecFromYaw(pos, angle, 50.0f);
+        ml_vec3f_add(pos, actor->position);
         pos[1] += 100.0f;
         dart = func_80108528(0x448, pos, (s32) angle, &actor);
         dart->rotation[1] = angle;
@@ -1104,8 +1104,8 @@ void func_80801F74_chstatueboss(Actor *actor)
     if (func_800D395C())
         func_80800DA8_chstatueboss(actor, 0x19);
     else {
-        func_80101180(0x450, 7, 0);
-        func_800FFAB0(actor);
+        event_sendToActorsOfType(0x450, 7, 0);
+        actor_mark_delete(actor);
     }
     func_800FFA88(*(void **) (data + 0x8C));
     *(void **) (data + 0x8C) = NULL;
@@ -1117,7 +1117,7 @@ void func_808020EC_chstatueboss(u8 *actor)
     s32 *piece_alias;
     s32 *piece;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     piece = func_801084B0(0x44F, &actor);
     piece_alias = piece;
     func_80102FDC(piece, *(s32 *) ((s8 *) actor + 0x38));
@@ -1132,7 +1132,7 @@ void func_80802144_chstatueboss(actor) Actor *actor;
     s32 i;
     s32 count;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     count = 1;
     switch (actor->unk70_10) {
         case 13:
@@ -1161,7 +1161,7 @@ void func_80802268_chstatueboss(Actor *actor)
     Actor *minion;
     s32 i;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 4; i++) {
         minion = func_80108474(0x1C8, data->local_0[i].local_0,
                                 (s32) data->local_0[i].local_1);
@@ -1176,12 +1176,12 @@ void func_8080232C_chstatueboss(Actor *actor)
     f32 pos[3];
 
     if (_subaddieskeleton_entrypoint_0(actor, 0x1E, pos)) {
-        func_800EF1B8(pos, func_800F1DF4(actor->position, pos), 8e+01f);
+        ml_translateAngleDist(pos, func_800F1DF4(actor->position, pos), 8e+01f);
         pos[1] = actor->position[1];
         _sudeflect_entrypoint_1(pos, 300.0f, -50.0f, 250.0f, 2);
     }
     if (_subaddieskeleton_entrypoint_0(actor, 0x10, pos)) {
-        func_800EF1B8(pos, func_800F1DF4(actor->position, pos), 80.0f);
+        ml_translateAngleDist(pos, func_800F1DF4(actor->position, pos), 80.0f);
         pos[1] = actor->position[1];
         _sudeflect_entrypoint_1(pos, 300.0f, -50.0f, 250.0f, 2);
     }

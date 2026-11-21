@@ -8,10 +8,10 @@
         local_command->word0 = (first);                                                            \
         local_command->word1 = (second);                                                           \
     }
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern void func_800EF334(f32 *, f32);
-extern void func_800EE780(f32 *, f32 *, f32 *);
-extern void *func_800D674C(s32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
+extern void *asset_load(s32);
 extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
 extern f32 func_800F554C(s32);
 extern int func_800F1988(f32 *, f32 *, f32 *);
@@ -30,14 +30,14 @@ extern void func_800DF580(struct __OSBlockInfo *, struct __OSBlockInfo *);
 typedef struct {
     u32 word0, word1;
 } A6250Command;
-extern s32 func_800F53D0(u32);
-extern s32 func_800F5410(u32);
+extern s32 character_getPlayerState(u32);
+extern s32 character_getTransform(u32);
 extern s32 _bapreload_entrypoint_1(s32, s32 *);
 extern void *func_80092B04(s32, s32);
 extern void func_800F274C(f32[4][4]);
-extern f32 func_800EEAA4(f32 *, f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
 extern f32 func_80013A7C(f32);
-extern void func_800EE97C(f32 *, f32 *, f32 *);
+extern void ml_vec3f_cross_product(f32 *, f32 *, f32 *);
 extern void func_800F254C(f32[4][4], f32 *, f32);
 extern void func_800F23D0(f32[4][4], f32 *, f32 *);
 extern void func_80019CD4(void);
@@ -58,7 +58,7 @@ extern void func_800AE708(void *, void *, void **, void *);
 extern void func_800DF72C(void *);
 extern void func_800A06E8(s32);
 extern void func_800DF540(f32[4][4]);
-extern A6250Command **func_800A7180(void);
+extern A6250Command **graphics_getGraphicsBuffer(void);
 extern void *func_8001575C(void);
 extern f32 func_80092BDC(s32);
 extern s32 func_80092738(s32);
@@ -68,13 +68,13 @@ extern void *_babackpack_entrypoint_1(s32);
 extern void func_800E7CF4(A6250Command **);
 extern void *func_800B2840(void *);
 extern f32 func_800B2354(void *);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern void func_800E4190(f32 *, f32 *, s32 *);
 extern s32 func_800C6A7C(s32 *param_0, s32 *param_1, f32 *param_2, s32 param_3);
-extern void func_800EE7F8();
+extern void ml_vec3f_copy();
 extern void func_800F5680(s32 param_0, f32 *param_1);
 extern f32 mlAbsF(f32 param_0);
-extern void func_800EF174();
+extern void ml_vec3f_translate_scale();
 typedef struct {
     u8 pad_0[0x7E];
     u8 unk_7E_a : 3;
@@ -90,9 +90,9 @@ typedef struct {
     u16 owner_bits;
 } ActorA6B24;
 extern f32 func_800F5BC4(s32, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EFD24(f32 *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_clear(f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void *func_800C8760(s32, s32);
 extern void *func_800C878C(void *, s32, s32);
 extern s32 func_800C89A8(void *);
@@ -122,8 +122,8 @@ typedef struct {
     u16 owner_idx : 9;
     u16 pad76 : 7;
 } S800A6FF0;
-extern void func_800F5A00(s32, f32 *);
-extern f32 func_800F5628(s32);
+extern void character_getCoords(s32, f32 *);
+extern f32 character_getGroundHeight(s32);
 extern s32 func_800F8874(s32);
 typedef struct {
     u8 pad0[0x65];
@@ -147,9 +147,9 @@ void func_800A5DB0(u8 *shadow)
     f32 floor_y;
     f32 floor_normal[3];
     f32 height_scale;
-    func_800EE7F8(pos, (f32 *) (shadow + 4));
+    ml_vec3f_copy(pos, (f32 *) (shadow + 4));
     floor_y = *(f32 *) (shadow + 0x24);
-    height_scale = func_800F10B4(pos[1] - floor_y, 0.0f, 300.0f, 0.43f, 0.28f);
+    height_scale = ml_map_f(pos[1] - floor_y, 0.0f, 300.0f, 0.43f, 0.28f);
     scale = func_800F554C((u32) *(u16 *) (shadow + 0x76) >> 7);
     scale *= height_scale * *(f32 *) (shadow + 0x58);
     pos[1] = floor_y;
@@ -158,10 +158,10 @@ void func_800A5DB0(u8 *shadow)
     rot[0] = *(f32 *) (shadow + 0x44);
     rot[1] = *(f32 *) (shadow + 0x48);
     rot[2] = 0.0f;
-    func_800EF334(floor_normal, 0);
-    func_800EE780((f32 *) (shadow + 4), pos, floor_normal);
+    ml_vec3f_apply_scale(floor_normal, 0);
+    ml_vec3f_sum((f32 *) (shadow + 4), pos, floor_normal);
     func_800DF830(3);
-    func_800DE448((f32 *) (shadow + 4), rot, scale, 0, (s32) func_800D674C(0x637));
+    func_800DE448((f32 *) (shadow + 4), rot, scale, 0, (s32) asset_load(0x637));
 }
 
 // Blits a rectangle of the offscreen shadow image to the screen with alpha, in texrect strips.
@@ -230,22 +230,22 @@ void func_800A6250(u8 *shadow, f32 *pos, f32 *normal, f32 *light_dir, s32 alpha)
     void *model_data;
     s32 i, j, k;
 
-    owner = func_800F53D0((u32) *(u16 *) (shadow + 0x76) >> 7);
+    owner = character_getPlayerState((u32) *(u16 *) (shadow + 0x76) >> 7);
     // Matching: kept as a separate call; nesting it creates a hidden stack temp.
-    i = func_800F5410((u32) *(u16 *) (shadow + 0x76) >> 7);
-    model = func_800D674C(_bapreload_entrypoint_1(i, &unk_0));
+    i = character_getTransform((u32) *(u16 *) (shadow + 0x76) >> 7);
+    model = asset_load(_bapreload_entrypoint_1(i, &unk_0));
     base_model = func_80092B04(owner, 0);
     func_800F274C(proj);
-    dot = func_800EEAA4(light_dir, normal);
+    dot = ml_vec3f_dot_product(light_dir, normal);
     // Reject a degenerate direction; limit shallow angles.
     if (dot < 0.01f)
         return;
     if (dot < 0.4f) {
         angle = func_80013A7C(0.4f);
-        func_800EE97C(axis, normal, light_dir);
+        ml_vec3f_cross_product(axis, normal, light_dir);
         func_800F254C(tilt.matrix, axis, angle);
         func_800F23D0(tilt.matrix, light_dir, normal);
-        dot = func_800EEAA4(light_dir, normal);
+        dot = ml_vec3f_dot_product(light_dir, normal);
     }
     // Oblique projection onto the floor: I - normal * light_dir^T / dot.
     dot = 1.0f / dot;
@@ -284,7 +284,7 @@ void func_800A6250(u8 *shadow, f32 *pos, f32 *normal, f32 *light_dir, s32 alpha)
     func_800A61D4();
     {
         A6250Command **dl;
-        dl = func_800A7180();
+        dl = graphics_getGraphicsBuffer();
         // Pipe sync, select the offscreen image as color image, set up the fill pass.
         A6250_CMD(dl, 0xE7000000, 0);
         A6250_CMD(dl, 0xFF48012F, (u32) func_8001575C() + 0x80000000);
@@ -305,7 +305,7 @@ void func_800A6250(u8 *shadow, f32 *pos, f32 *normal, f32 *light_dir, s32 alpha)
     }
     {
         A6250Command **dl;
-        dl = func_800A7180();
+        dl = graphics_getGraphicsBuffer();
         A6250_CMD(dl, 0xE7000000, 0);
         func_800E7CF4(dl);
         {
@@ -335,7 +335,7 @@ void func_800A6250(u8 *shadow, f32 *pos, f32 *normal, f32 *light_dir, s32 alpha)
             }
             for (i = 0; i < 8; i++) {
                 func_800F23D0(proj, corners[i], corners[i]);
-                func_800EF04C(corners[i], pos);
+                ml_vec3f_add(corners[i], pos);
             }
             for (i = 0; i < 8; i++) {
                 // Abort if a corner has no valid screen point.
@@ -392,7 +392,7 @@ s32 func_800A69F0(u8 *shadow, s32 *pos, u8 *light_dir, s32 alpha)
     f32 floor_y;
     f32 start[3];
 
-    func_800EE7F8(pos, shadow + 4);
+    ml_vec3f_copy(pos, shadow + 4);
     floor_y = *(f32 *) ((s8 *) shadow + 0x24);
     if ((mlAbsF(*(f32 *) ((s8 *) pos + 4) - floor_y) < 0.1f) ||
         (0.99f < *(f32 *) ((s8 *) light_dir + 4))) {
@@ -401,8 +401,8 @@ s32 func_800A69F0(u8 *shadow, s32 *pos, u8 *light_dir, s32 alpha)
         func_800A6250(shadow, pos, normal, light_dir, alpha);
         goto block_6;
     }
-    func_800EE7F8(start, pos);
-    func_800EF174(pos, light_dir, 0xC4FA0000);
+    ml_vec3f_copy(start, pos);
+    ml_vec3f_translate_scale(pos, light_dir, 0xC4FA0000);
     if (func_800C6A7C(start, pos, normal, 0x20020) == 0) {
         return 1;
     }
@@ -426,7 +426,7 @@ void func_800A6B24(ActorA6B24 *shadow)
     if (shadow->pos[1] - shadow->floor_y > 2000.0f)
         return;
     radius = func_800F5BC4((u32) shadow->owner_bits >> 7, center);
-    func_800EF04C(center, shadow->pos);
+    ml_vec3f_add(center, shadow->pos);
     count = 0;
     for (light = func_800C8760(0, 1); light && count < 2;
          light = func_800C878C(light, 0, 1)) {
@@ -435,7 +435,7 @@ void func_800A6B24(ActorA6B24 *shadow)
             continue;
         func_800C8800(light, light_pos);
         func_800C8898(light, light_range);
-        func_800EFB24(dir, light_pos, center);
+        ml_getdiff_vec3f(dir, light_pos, center);
         dist =
             sqrtf(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]);
         if (dist == 0.0f || dist >= light_range[1] + radius)
@@ -455,8 +455,8 @@ void func_800A6B24(ActorA6B24 *shadow)
         count++;
     }
     if (!count) {
-        func_800EFD24(default_pos);
-        func_800EFA4C(default_dir, 0, 1.0f, 0);
+        ml_vec3f_clear(default_pos);
+        ml_vec3f_assign_value(default_dir, 0, 1.0f, 0);
         func_800A69F0(shadow, default_pos, default_dir, 255);
     }
 }
@@ -471,12 +471,12 @@ void func_800A6DAC(u8 *shadow, s32 unk_0)
         !(func_800F55FC((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7) & 0x80000000) &&
         ((func_800F65D0((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7) != 0) ||
          (((u32) (*(s32 *) ((s8 *) shadow + 0x74) << 1) >> 31) &&
-          ((func_800F8B88() < 2) ||
-           ((func_800F5410((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7) == 0xB) &&
-            (_plsu_entrypoint_1(0x11) != -1)))))) {
-        func_800F5A00((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7, shadow + 4);
+          ((bs_getSplitStatus() < 2) ||
+           ((character_getTransform((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7) == 0xB) &&
+            (_character_findCharOfTransform(0x11) != -1)))))) {
+        character_getCoords((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7, shadow + 4);
         *(f32 *) ((s8 *) shadow + 0x24) =
-            func_800F5628((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7);
+            character_getGroundHeight((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7);
         if (((u32) (*(s32 *) ((s8 *) shadow + 0x64) << 11) >> 31)) {
             func_800A5DB0(shadow);
             return;
@@ -490,7 +490,7 @@ void func_800A6EF4(LocalActor *actor)
 {
     s32 i;
     s32 map_id;
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     func_8010A800(actor, 5);
     actor->blocked = 0;
     actor->scale = 1.0f;
@@ -508,8 +508,8 @@ void func_800A6EF4(LocalActor *actor)
 // Update: copies the owner position and floor.
 void func_800A6FF0(S800A6FF0 *shadow)
 {
-    func_800F5A00(shadow->owner_idx, shadow->pos);
-    shadow->floor_y = func_800F5628(shadow->owner_idx);
+    character_getCoords(shadow->owner_idx, shadow->pos);
+    shadow->floor_y = character_getGroundHeight(shadow->owner_idx);
     shadow->flag64 = shadow->flag74_2;
     shadow->flag74_1 = func_800F8874(shadow->owner_idx);
 }

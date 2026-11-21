@@ -14,9 +14,9 @@ typedef struct {
 } S8_D3F58;
 extern S8_D3F58 D_8011B5C0[];
 extern S8_D3F58 D_8011B608[];
-extern void func_800DA3B8(s32);
-extern void *func_800F54E4(void);
-extern void func_800F4924(void *, s32);
+extern void flag_setValue(s32);
+extern void *character_getActiveIndex(void);
+extern void character_affectCurrentHealth(void *, s32);
 extern u16 D_8011B5BE[][4];
 typedef struct {
     s16 key;
@@ -32,7 +32,7 @@ int func_800D3DD0(s32 cheat)
 {
     u16 *unlock_flag = &D_8011B5B8[cheat][0];
     if (*unlock_flag) {
-        return func_800DA298(*unlock_flag);
+        return flag_getValue(*unlock_flag);
     }
     return 0;
 }
@@ -45,15 +45,15 @@ s32 cheat;
     u16 *disabled_flag2;
     u16 *disabled_flag3;
     disabled_flag3 = (disabled_flag = (disabled_flag2 = &D_8011B5BA[cheat][0]));
-    func_800DA298(*disabled_flag);
+    flag_getValue(*disabled_flag);
 }
 
 // Matching: no return statement, needed for the match.
-int func_800D3E40(s32 cheat)
+int cheat_isActive(s32 cheat)
 {
     u16 *active_flag;
     active_flag = &D_8011B5BC[cheat][0];
-    func_800DA298(*active_flag);
+    flag_getValue(*active_flag);
 }
 
 s32 func_800D3E6C(s32 cheat)
@@ -64,7 +64,7 @@ s32 func_800D3E6C(s32 cheat)
     }
     unlock_flag = D_8011B5B8[cheat][0];
     if (unlock_flag) {
-        return func_800DA298(unlock_flag);
+        return flag_getValue(unlock_flag);
     }
     return 1;
 }
@@ -85,7 +85,7 @@ int func_800D3EF4(s32 cheat)
     u16 *unlock_flag = &D_8011B5B8[cheat][0];
     {
         if (*unlock_flag) {
-            func_800DA544(*unlock_flag);
+            flag_setValueTrue(*unlock_flag);
         }
     }
 }
@@ -97,15 +97,15 @@ int func_800D3F2C(s32 cheat)
     u16 *disabled_flag2;
     u16 *disabled_flag3;
     disabled_flag3 = (disabled_flag = (disabled_flag2 = &D_8011B5BA[cheat][0]));
-    func_800DA544(*disabled_flag);
+    flag_setValueTrue(*disabled_flag);
 }
 
 void func_800D3F58(s32 index, s32 flag)
 {
-    func_800DA3B8(D_8011B5C0[index - 1].unk_4);
+    flag_setValue(D_8011B5C0[index - 1].unk_4);
     if (D_8011B608 == &D_8011B5C0[index]) {
         if (flag != 0) {
-            func_800F4924(func_800F54E4(), 0x3E7);
+            character_affectCurrentHealth(character_getActiveIndex(), 0x3E7);
         }
     }
 }
@@ -126,7 +126,7 @@ void func_800D3FD4(s32 enable)
     has_effect = 0;
     eggs_on = 0;
     feathers_on = 0;
-    if (0 != func_800D3E40(0xA)) {
+    if (0 != cheat_isActive(0xA)) {
         func_800D42E8(0x40, enable);
         func_800D42E8(0x41, enable);
         func_800D42E8(0x42, enable);
@@ -136,7 +136,7 @@ void func_800D3FD4(s32 enable)
         func_800D42E8(0x47, enable);
         has_effect = eggs_on = feathers_on = 1;
     } else {
-        if (func_800D3E40(2) != 0) {
+        if (cheat_isActive(2) != 0) {
             func_800D4398(0x40, enable);
             func_800D4398(0x41, enable);
             func_800D4398(0x42, enable);
@@ -144,7 +144,7 @@ void func_800D3FD4(s32 enable)
             func_800D4398(0x44, enable);
             has_effect = eggs_on = 1;
         }
-        if (func_800D3E40(1) != 0) {
+        if (cheat_isActive(1) != 0) {
             func_800D4398(0x46, enable);
             has_effect = 1;
             func_800D4398(0x47, enable);
@@ -194,7 +194,7 @@ s32 value;
     s32 ability;
     ability = func_800D41D8();
 
-if ((ability != 0x3C) && (func_800C6E38(ability) == 0)) {
+if ((ability != 0x3C) && (ability_getValue(ability) == 0)) {
     value = 0;
 }
 
@@ -208,7 +208,7 @@ s32 value;
     s32 ability;
     ability = func_800D41D8();
 
-if (ability != 0x3C && func_800C6E38(ability) == 0) {
+if (ability != 0x3C && ability_getValue(ability) == 0) {
     value = 0;
 }
 
@@ -223,7 +223,7 @@ s32 value;
     ability = func_800D41D8(item);
 
 if (ability != 0x3C) {
-    ability = func_800C6E38(ability);
+    ability = ability_getValue(ability);
     if (!ability) {
         value = 0;
     }
@@ -242,7 +242,7 @@ s32 value;
     ability = func_800D41D8(item);
 
 if (ability != 0x3C) {
-    temp = func_800C6E38(ability | 0);
+    temp = ability_getValue(ability | 0);
     if (!temp) {
         value = 0;
     }

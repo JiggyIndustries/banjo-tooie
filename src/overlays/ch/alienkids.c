@@ -8,15 +8,15 @@ extern void *D_8080216C_chalienkids;
 extern s32 D_808021B4_chalienkids[];
 extern void func_80102424(Actor *, s32);
 extern void _subaddieDll_entrypoint_4(Actor *, s32);
-extern s32 func_800DA298(s32);
-extern s32 func_800D9078(f32 *);
-extern s32 func_800F54E4(void);
+extern s32 flag_getValue(s32);
+extern s32 timer_reachedZero(f32 *);
+extern s32 character_getActiveIndex(void);
 extern void _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, f32 *, s32);
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern void _capod_entrypoint_14(void);
-extern void func_80101180(s32, s32, s32);
+extern void event_sendToActorsOfType(s32, s32, s32);
 extern void func_80103110(Actor *, s32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern Actor *func_80106790(Unk80132ED0 *);
 extern Unk80132ED0 *func_80101080(void);
 extern void func_80101870(Actor *, void *);
@@ -36,14 +36,14 @@ typedef struct {
     f32 angles[4];
 } AlienRingState331;
 extern u8 D_8080223C_chalienkids[];
-extern void func_800EE780(f32 *, f32 *, f32 *);
-extern void func_800EEB9C(f32 *, f32, f32);
-extern f32 func_800D8FF8(void);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern f32 time_getDelta(void);
 extern f32 func_80103EF4(Actor *);
 extern f32 func_80103EAC(Actor *);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern f32 func_80013970(f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
 typedef struct {
     u8 pad_0[0x74];
@@ -78,7 +78,7 @@ extern void func_800F82D4(s32, s32);
 extern void func_8010A624(Actor *);
 extern Actor *func_801084B0(s32, Actor **);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern s32 _chlifeforcespell_entrypoint_1(Actor **, f32 *, s32, f32, s32);
 extern s32 _gcdialogcamera_entrypoint_3(f32 *, f32);
 typedef struct {
@@ -159,7 +159,7 @@ void func_80800058_chalienkids(Actor *actor)
 int func_8080017C_chalienkids(Actor *actor)
 {
     func_80800FA4_chalienkids(actor, 0x33, 0x373, 6);
-    if (!func_800DA298(0x373) && !_glcutDll_entrypoint_20()) {
+    if (!flag_getValue(0x373) && !_glcutDll_entrypoint_20()) {
         func_8010A85C(actor, 2);
     }
 }
@@ -180,7 +180,7 @@ void func_808001D0_chalienkids(Actor *actor)
             }
             break;
         case 7:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80102424(actor, 8);
                 ((u8 *) actor)[0x77] &= ~0x20;
             }
@@ -217,7 +217,7 @@ int func_80800370_chalienkids(s32 actor, s32 arg)
     Actor *data;
     f32 unk_1[3];
     f32 unk_0[3];
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (*(s32 *) ((char *) data + 0x2C) != 0) {
         _subaddiefade_entrypoint_9(actor, unk_0);
         _chlifeforcespell_entrypoint_2(actor, *(s32 *) ((char *) data + 0x2C), unk_1);
@@ -258,14 +258,14 @@ void func_80800454_chalienkids(Actor *actor)
             if (!_subaddiedialog_entrypoint_8(actor, actor->position, D_808021FC_chalienkids,
                                               D_80801E98_chalienkids, 2)) {
                 index = _plsu_entrypoint_3(actor->unk0);
-                if (index != -1 && func_800DA298(0x371)) {
+                if (index != -1 && flag_getValue(0x371)) {
                     func_800F7BC8(index, 0x53, actor->unk0);
                 }
             }
             break;
         case 0xB:
-            if (func_800D9078(&actor->unk58)) {
-                func_800F82D4(func_800F54E4(), 0);
+            if (timer_reachedZero(&actor->unk58)) {
+                func_800F82D4(character_getActiveIndex(), 0);
                 func_80102424(actor, 0xE);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1286, 6, actor->position, 0xB7);
                 func_8010A624(actor);
@@ -281,7 +281,7 @@ void func_80800454_chalienkids(Actor *actor)
                 _capod_entrypoint_14();
                 _subaddieDll_entrypoint_4(actor, 0);
                 func_80102424(actor, 0x10);
-                func_80101180(0x45A, 0x31, actor->unk6C_9);
+                event_sendToActorsOfType(0x45A, 0x31, actor->unk6C_9);
             }
             break;
         case 0x10:
@@ -313,7 +313,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
     s32 actor_id;
     char *info2;
 
-    info = func_80100094(actor, 0);
+    info = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x3D:
             switch (msg_arg) {
@@ -324,14 +324,14 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
                     helper->unk3C = actor->unk0;
                     *(f32 *) ((char *) helper + 0x48) = 0.0f;
                     *(s32 *) &helper->unk50 = msg_arg == 1 ? 0x6B4 : 0;
-                    if (!func_800DA298(0x376)) {
-                        func_8010A570(helper);
+                    if (!flag_getValue(0x376)) {
+                        actor_disableCollision(helper);
                     } else {
                         *((u8 *) helper + 0x65) &= ~1;
                     }
                     break;
                 case 2:
-                    func_800EE7F8(spell_pos, actor->position);
+                    ml_vec3f_copy(spell_pos, actor->position);
                     spell_pos[1] -= 120.0f;
                     *(s32 *) (info + 0x2C) =
                         _chlifeforcespell_entrypoint_1(&actor, spell_pos, 100, 4.0f, 0x12);
@@ -345,23 +345,23 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             actor_id = actor->unk6C_9;
             if (actor_id == 0x456) {
                 pos_a = D_8080220C_chalienkids;
-                func_800F77E8(func_800F54E4(), &pos_a);
+                func_800F77E8(character_getActiveIndex(), &pos_a);
                 func_80102424(actor, 5);
                 *((u8 *) actor + 0x77) &= ~0x20;
                 _capod_entrypoint_13(actor->unk0, 0, 0x60, 0x30);
             } else if (actor_id == 0x457) {
                 pos_b = D_80802218_chalienkids;
-                func_800F77E8(func_800F54E4(), &pos_b);
+                func_800F77E8(character_getActiveIndex(), &pos_b);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x12CE, 6, actor->position, 0xB7);
                 _capod_entrypoint_13(actor->unk0, 0, 0x5D, 0x30);
             }
             *(s32 *) (info + 0x30) = 0;
             break;
         case 0x18:
-            func_800EE7F8(cam_pos, actor->position);
-            func_800EF1B8(cam_pos, actor->rotation[1] + 40.0f, 150.0f);
-            func_800F77E8(func_800F54E4(), cam_pos);
-            func_800F8300(func_800F54E4(), 2, actor->position);
+            ml_vec3f_copy(cam_pos, actor->position);
+            ml_translateAngleDist(cam_pos, actor->rotation[1] + 40.0f, 150.0f);
+            func_800F77E8(character_getActiveIndex(), cam_pos);
+            func_800F8300(character_getActiveIndex(), 2, actor->position);
             _capod_entrypoint_13(actor->unk0, 0, 0x65, 0x30);
             func_80102424(actor, 0xB);
             actor->unk58 = 2.0f;
@@ -373,24 +373,24 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
         case 0x0B:
             switch (msg_arg) {
                 case 0xC:
-                    func_80101180(0x457, 0x4A, 0);
+                    event_sendToActorsOfType(0x457, 0x4A, 0);
                     return 4;
                 case 0xF:
-                    func_80101180(0x458, 0x4A, 0);
+                    event_sendToActorsOfType(0x458, 0x4A, 0);
                     return 4;
                 case 0x13:
                     func_808014B0_chalienkids(actor, 0x372);
                     _subaddieDll_entrypoint_4(actor, 0);
                     func_80102424(actor, 0x10);
                     _capod_entrypoint_14();
-                    func_80101180(0x45A, 0x31, actor->unk6C_9);
+                    event_sendToActorsOfType(0x45A, 0x31, actor->unk6C_9);
                     return 4;
                 case 0x16:
                     func_808014B0_chalienkids(actor, 0x373);
                     _subaddieDll_entrypoint_4(actor, 0);
                     func_80102424(actor, 0x10);
                     _capod_entrypoint_14();
-                    func_80101180(0x45A, 0x31, actor->unk6C_9);
+                    event_sendToActorsOfType(0x45A, 0x31, actor->unk6C_9);
                     return 4;
             }
             return 2;
@@ -423,7 +423,7 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             func_80102424(actor, 7);
             break;
         case 0x4C:
-            info2 = func_80100094(actor, 0);
+            info2 = actor_getAdditionalMem(actor, 0);
             *(s32 *) (info2 + 0x2C) = 0;
             break;
         case 0x4E:
@@ -441,16 +441,16 @@ s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
             func_80801994_chalienkids(actor);
             break;
         case 0x95:
-            info2 = func_80100094(actor, 0);
+            info2 = actor_getAdditionalMem(actor, 0);
             *(s32 *) (info2 + 0x30) = 0;
             switch (actor->unk6C_9) {
                 case 0x456:
-                    if (!func_800DA298(0x372) && !_glcutDll_entrypoint_20()) {
+                    if (!flag_getValue(0x372) && !_glcutDll_entrypoint_20()) {
                         func_80108B04(actor, 0);
                     }
                     break;
                 case 0x457:
-                    if (!func_800DA298(0x373) && !func_800DA298(0x6B4) &&
+                    if (!flag_getValue(0x373) && !flag_getValue(0x6B4) &&
                         !_glcutDll_entrypoint_20()) {
                         func_80108B04(actor, 1);
                     }
@@ -472,7 +472,7 @@ s32 arg;
 
     func_80101870(actor, (void *) arg);
     if (actor->unk7C_12) {
-        info = func_80100094(actor, 0);
+        info = actor_getAdditionalMem(actor, 0);
         if (*(Unk80132ED0 **) (info + 0x30)) {
             func_8010A764(func_80106790(*(Unk80132ED0 **) (info + 0x30)), arg);
         }
@@ -530,36 +530,36 @@ s32 default_state;
 {
     u8 *info;
     s32 all_saved;
-    info = func_80100094(actor, 0);
-    all_saved = func_800DA298(0x372) != 0;
+    info = actor_getAdditionalMem(actor, 0);
+    all_saved = flag_getValue(0x372) != 0;
     if (all_saved) {
-        all_saved = func_800DA298(0x373) != 0;
+        all_saved = flag_getValue(0x373) != 0;
         if (all_saved) {
-            all_saved = func_800DA298(0x374) != 0;
+            all_saved = flag_getValue(0x374) != 0;
         }
     }
     if (all_saved && !_glcutDll_entrypoint_20()) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
     ((BitTest15 *) ((u8 *) actor + 0x94))->flag = 1;
     _subaddiemarker_entrypoint_1(actor, 0x154, marker_id, info, 1);
     if (_glcutDll_entrypoint_20()) {
         func_8010A85C(actor, 1);
-        func_800EE7F8(actor->position, info);
+        ml_vec3f_copy(actor->position, info);
         actor->rotation[1] = *(f32 *) (info + 0x10);
         func_80102424(actor, 0x10);
         func_80103014(actor);
         return;
     }
-    if (!func_800DA298(0x376)) {
+    if (!flag_getValue(0x376)) {
         ((BitTest15 *) ((u8 *) actor + 0x64))->flag = 0;
         func_80103110(actor, 0);
         return;
     }
-    if (func_800DA298(saved_flag)) {
+    if (flag_getValue(saved_flag)) {
         func_8010A85C(actor, 1);
-        func_800EE7F8(actor->position, info);
+        ml_vec3f_copy(actor->position, info);
         actor->rotation[1] = *(f32 *) (info + 0x10);
         func_80102424(actor, 0x10);
         func_80103014(actor);
@@ -591,33 +591,33 @@ int func_80801158_chalienkids(Actor *actor, s32 arg)
     s32 i;
     AlienRingState331 *ring;
 
-    ring = func_80100094(actor, 0);
-    done = func_800D9078(&actor->unk58);
+    ring = actor_getAdditionalMem(actor, 0);
+    done = timer_reachedZero(&actor->unk58);
     if (!_subaddieskeleton_entrypoint_0(actor, 3, center)) {
-        func_800EE7F8(center, actor->position);
+        ml_vec3f_copy(center, actor->position);
     }
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     emitter = func_800B53A4(8);
     height = func_80103EF4(actor);
     radius = func_80103EAC(actor) * 1.25f;
-    func_800EE7F8(target, center);
+    ml_vec3f_copy(target, center);
     target[1] += 0.5f * height;
     y_a = func_800F12D4(actor->unk58, 0.0f, 2.0f, height, 0.5f * height);
     y_b = func_800F12D4(actor->unk58, 0.0f, 2.0f, 0.5f * height, height);
     radius = func_800F12D4(actor->unk58, 0.0f, 2.0f, 0.25f * radius, radius);
     func_800BA3FC(emitter, arg);
     for (i = 0, angle = 0.0f; i != 4; i++, angle += 90.0f) {
-        func_800EEB9C(offset, ring->angles[0] + angle, radius);
-        func_800EE780(ring_pos, center, offset);
+        ml_vec3f_getVecFromYaw(offset, ring->angles[0] + angle, radius);
+        ml_vec3f_sum(ring_pos, center, offset);
         ring_pos[1] += y_a + 10.0f * func_80013970(ring->angles[2] + angle);
         func_800BABB8(emitter, ring_pos, target, 1.0f, D_8080223C_chalienkids);
-        func_800EEB9C(offset, ring->angles[1] + angle, radius);
-        func_800EE780(ring_pos, center, offset);
+        ml_vec3f_getVecFromYaw(offset, ring->angles[1] + angle, radius);
+        ml_vec3f_sum(ring_pos, center, offset);
         ring_pos[1] += y_b + 10.0f * func_80013970(ring->angles[3] + angle);
         func_800BABB8(emitter, ring_pos, target, 1.0f, D_8080223C_chalienkids);
     }
-    ring->angles[0] = func_800136E4(ring->angles[0] - dt * 380.0f);
-    ring->angles[1] = func_800136E4(ring->angles[1] + dt * 380.0f);
+    ring->angles[0] = ml_normalizeAngle_f(ring->angles[0] - dt * 380.0f);
+    ring->angles[1] = ml_normalizeAngle_f(ring->angles[1] + dt * 380.0f);
     ring->angles[2] += dt * 100.0f;
     ring->angles[3] += dt * 150.0f;
     if (done) {
@@ -631,13 +631,13 @@ int func_80801158_chalienkids(Actor *actor, s32 arg)
 void func_808014B0_chalienkids(Actor *actor, s32 progress_flag)
 {
     f32 *info;
-    info = func_80100094(actor, 0);
-    func_800EE7F8(actor->position, info);
+    info = actor_getAdditionalMem(actor, 0);
+    ml_vec3f_copy(actor->position, info);
     actor->rotation[1] = info[4];
     ((AlienKidFlags *) actor)->flag = 1;
     func_80103014(actor);
     func_80104E78(actor);
-    func_800DA544(progress_flag);
+    flag_setValueTrue(progress_flag);
 }
 
 void func_80801520_chalienkids(void *actor, s32 progress_flag)
@@ -675,7 +675,7 @@ void func_80801628_chalienkids(actor) Actor *actor;
     AlienKidLink *link;
     Actor *marker_actor;
     if (actor->unk7C_12) {
-        link = func_80100094(actor, 0);
+        link = actor_getAdditionalMem(actor, 0);
         saved = 0;
         if (link->marker) {
             marker_actor = func_80106790(link->marker);
@@ -697,7 +697,7 @@ void func_808016D4_chalienkids(Actor *actor)
     f32 dy;
     switch (actor->unk70_10) {
         case 0x12:
-            if (func_800D9078((u8 *) actor + 0x58))
+            if (timer_reachedZero((u8 *) actor + 0x58))
                 func_80102424(actor, 0x13);
             return;
         case 0x13:
@@ -707,7 +707,7 @@ void func_808016D4_chalienkids(Actor *actor)
             }
             break;
         case 0x14:
-            if (func_800D9078((u8 *) actor + 0x58)) {
+            if (timer_reachedZero((u8 *) actor + 0x58)) {
                 func_80102424(actor, 0x15);
                 *(f32 *) ((u8 *) actor + 0x34) = 50.0f;
                 *(f32 *) ((u8 *) actor + 0x58) = 4.0f;
@@ -715,17 +715,17 @@ void func_808016D4_chalienkids(Actor *actor)
             }
             break;
         case 0x15: {
-            s32 done = func_800D9078((u8 *) actor + 0x58);
-            *(f32 *) ((u8 *) actor + 0x34) += func_800D8FF8() * 100.0f;
-            dy = func_800D8FF8();
+            s32 done = timer_reachedZero((u8 *) actor + 0x58);
+            *(f32 *) ((u8 *) actor + 0x34) += time_getDelta() * 100.0f;
+            dy = time_getDelta();
             dy *= *(f32 *) ((u8 *) actor + 0x34);
             actor->position[1] += dy;
-            if (func_800D9078((u8 *) actor + 0x28))
+            if (timer_reachedZero((u8 *) actor + 0x28))
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  &D_80802260_chalienkids);
             if (done) {
                 func_8010114C(*(s32 *) ((u8 *) actor + 0x3C), 0x4F, 0);
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
         }
     }
@@ -741,8 +741,8 @@ void func_80801884_chalienkids(Actor *actor)
     AlienKidAttachment *link;
     Actor *marker_actor;
 
-    if (func_800D9078(&actor->unk58)) {
-        link = func_80100094(actor, 0);
+    if (timer_reachedZero(&actor->unk58)) {
+        link = actor_getAdditionalMem(actor, 0);
         func_80102424(actor, 3);
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_8080227C_chalienkids);
         actor->unk64_16 = 1;
@@ -752,7 +752,7 @@ void func_80801884_chalienkids(Actor *actor)
         if (link->marker) {
             marker_actor = func_80106790(link->marker);
             marker_actor->unk64_16 = 0;
-            func_8010A590(marker_actor);
+            actor_enableCollision(marker_actor);
         }
     }
 }
@@ -761,7 +761,7 @@ s32 func_8080193C_chalienkids(s32 actor)
 {
     s32 expr;
 
-    if (!func_80100094(actor, 1)) {
+    if (!actor_getAdditionalMem(actor, 1)) {
         expr = _suexpression_entrypoint_7(actor, 1, 0xB7);
         _suexpression_entrypoint_12(expr, 0x42700000, 0x41700000);
         _suexpression_entrypoint_17(expr, 0x3E8);
@@ -770,7 +770,7 @@ s32 func_8080193C_chalienkids(s32 actor)
 
 void func_80801994_chalienkids(Actor *actor)
 {
-    if (func_80100094(actor, 1) != 0) {
+    if (actor_getAdditionalMem(actor, 1) != 0) {
         _suexpression_entrypoint_8(actor, 1);
     }
 }
@@ -783,7 +783,7 @@ void func_808019C8_chalienkids(actor) u8 *actor;
     s32 anim_id;
 
 if (*(u16 *) ((u8 *) actor + 0x64) & 1) {
-    found = func_80100094(actor, 1);
+    found = actor_getAdditionalMem(actor, 1);
     expr = found;
     if (found != 0) {
         anim_id = func_801022E4(actor);
@@ -816,8 +816,8 @@ void func_80801A88_chalienkids(Actor *actor)
 
 if (actor->unk70_10 == 2) {
     if (_subaddieDll_entrypoint_6(actor, 10)) {
-        func_8010A570(actor);
-        func_800EE7F8(pos, actor->position);
+        actor_disableCollision(actor);
+        ml_vec3f_copy(pos, actor->position);
         pos[1] -= 100.0f;
         _chexploder_entrypoint_3(actor, pos, 0);
     }
@@ -860,10 +860,10 @@ void func_80801BC4_chalienkids(actor) Actor *actor;
     flag = *(s32 *) ((u8 *) actor + 0x50);
 
 if (flag) {
-    func_800DA544(flag);
+    flag_setValueTrue(flag);
 }
 
-func_800FFAB0(actor);
+actor_mark_delete(actor);
 }
 
 // TU-NOTE: The .data of this overlay is defined in this file. Its tables point to functions

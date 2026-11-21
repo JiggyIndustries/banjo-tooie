@@ -5,7 +5,7 @@
 extern int D_80800508_chgoldsnakehead[];
 extern int D_80800550_chgoldsnakehead[];
 extern int D_80800598_chgoldsnakehead[];
-extern void func_800FFAB0();
+extern void actor_mark_delete();
 extern void func_80103014();
 extern Actor *_subaddiefind_entrypoint_2(s32, s32 *);
 extern Actor *_subaddiefind_entrypoint_3(s32, s32 *);
@@ -18,11 +18,11 @@ typedef struct {
     u32 pad_2 : 13;
 } GoldSnakeCollisionMarker961;
 extern s32 D_808004F0_chgoldsnakehead[];
-extern f32 func_800DC178(f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 rand_fBounded(f32, f32);
+extern f32 time_getDelta(void);
 extern void func_80102B2C(Actor *, f32);
 extern void func_80102B6C(Actor *, f32);
-extern void func_800EF214(f32 *, f32, f32, f32);
+extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
 extern void _chdoormake_entrypoint_8(s32, s32);
 extern void _chdoormake_entrypoint_9(s32, s32, s32, s32);
 extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
@@ -52,8 +52,8 @@ void func_80800024_chgoldsnakehead(Actor *actor)
     s32 iter;
 
     cube = _gccubesearch_entrypoint_1(0x1EA, actor->position);
-    if (func_800DA298(0x18B)) {
-        func_800FFAB0(actor);
+    if (flag_getValue(0x18B)) {
+        actor_mark_delete(actor);
         return;
     }
     _gspropctrl_entrypoint_11(cube, plane);
@@ -75,7 +75,7 @@ void func_80800024_chgoldsnakehead(Actor *actor)
         ((GoldSnakeCollisionMarker961 *) actor->unk0)->local_0 = 0;
     }
     func_80103014(actor);
-    func_800DA7A8(6, 0, 3);
+    flag_setMultipleValue(6, 0, 3);
 }
 
 void func_8080015C_chgoldsnakehead(Actor *actor)
@@ -83,17 +83,17 @@ void func_8080015C_chgoldsnakehead(Actor *actor)
     switch (actor->unk70_10) {
         case 2:
             func_800FC63C(14, 0x7FBC);
-            func_800EE7F8(actor->actorData, actor->position);
+            ml_vec3f_copy(actor->actorData, actor->position);
             _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                              &D_808004F0_chgoldsnakehead);
             func_80101FDC(actor, 3);
         case 3:
-            actor->unk50 = func_800DC178(-10.0f, 10.0f);
-            actor->unk54 = func_800DC178(-15.0f, 15.0f);
+            actor->unk50 = rand_fBounded(-10.0f, 10.0f);
+            actor->unk54 = rand_fBounded(-15.0f, 15.0f);
             func_80102B2C(actor, 5.0f);
             func_80102B6C(actor, 5.0f);
-            func_800EF214(actor->position, actor->rotation[0], actor->rotation[1] + 90.0f,
-                          func_800DC178(50.0f, 250.0f) * func_800D8FF8());
+            ml_translateAngleDist_3D(actor->position, actor->rotation[0], actor->rotation[1] + 90.0f,
+                          rand_fBounded(50.0f, 250.0f) * time_getDelta());
             if (*(f32 *) &actor->actorData[0] + 125.0f < actor->position[0])
                 _subaddiefade_entrypoint_3(actor);
         case 1:
@@ -112,14 +112,14 @@ void func_808002B4_chgoldsnakehead(Actor *actor, void *draw_arg)
 int func_80800324_chgoldsnakehead(Actor *actor, s32 param_1)
 {
     s32 hits;
-    func_8010A570(actor);
+    actor_disableCollision(actor);
     func_80101FDC(actor, 2);
     func_80102FE8(actor, 0);
     func_80103110(actor, 1);
-    hits = func_800DA564(6, 3) + 1;
-    func_800DA7A8(6, hits, 3);
+    hits = flag_getMultipleValue(6, 3) + 1;
+    flag_setMultipleValue(6, hits, 3);
     if (hits == 6) {
-        func_80101180(0x10E, 7, 0);
+        event_sendToActorsOfType(0x10E, 7, 0);
     }
 }
 
@@ -153,8 +153,8 @@ void func_80800440_chgoldsnakehead(Actor *door)
         _chdoormake_entrypoint_12(door, 0, 0xD);
         _chdoormake_entrypoint_9(door, 0, 0x2B, 0x2900);
     }
-    if (func_800DA298(0x59C) && !_glcutDll_entrypoint_19(0xD)) {
-        func_800FFAB0(door);
+    if (flag_getValue(0x59C) && !_glcutDll_entrypoint_19(0xD)) {
+        actor_mark_delete(door);
     }
 }
 

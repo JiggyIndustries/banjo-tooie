@@ -7,7 +7,7 @@ typedef union {
     s32 value;
     Actor *actor;
 } FreezyMessage1425;
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 typedef struct FreezyFlags74 {
     u8 pad_0 : 7;
     u8 unk_0 : 1;
@@ -27,7 +27,7 @@ typedef struct {
     u32 model : 10;
     u32 flags : 22;
 } FreezyMarkerView;
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void func_80103DFC(Actor *, f32 *);
 extern f32 func_800EC708(void *);
 extern void _sufreezy_entrypoint_1(void);
@@ -42,10 +42,10 @@ extern f32 func_800F15F8(f32, f32, f32);
 extern void _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
 extern void _fxtwinkle_entrypoint_1();
 extern void func_800F18FC();
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern s32 func_800D9058(f32);
 extern void func_800EEBF0(f32 *, f32 *, f32);
-extern void func_800EE780(f32 *, f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 void func_8080044C_chfreezy();
 int func_808004B8_chfreezy();
 s32 func_808006C0_chfreezy();
@@ -68,7 +68,7 @@ void func_8080003C_chfreezy(u8 *actor)
     s32 frozen;
     s32 saved_state;
 
-    frozen = _subaddielink_entrypoint_4(func_80100094(actor, 1));
+    frozen = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 1));
     saved_state = (u32) actor[0x79] >> 4;
     func_8010A828(frozen, saved_state);
 }
@@ -77,7 +77,7 @@ void func_8080003C_chfreezy(u8 *actor)
 void func_80800080_chfreezy(Actor *actor)
 {
     Actor *frozen;
-    frozen = _subaddielink_entrypoint_4((void *) func_80100094(actor, 1));
+    frozen = _subaddielink_entrypoint_4((void *) actor_getAdditionalMem(actor, 1));
     if (actor->unk64_17)
         return;
     if (!frozen || frozen->unk64_17) {
@@ -92,7 +92,7 @@ void func_80800080_chfreezy(Actor *actor)
     }
     _sudeflect_entrypoint_0(actor->position, 0.0f, actor->scale * 100.0f, 2);
     func_80800538_chfreezy(actor);
-    if (func_800D9078(&actor->unk58)) {
+    if (timer_reachedZero(&actor->unk58)) {
         _sufreezy_entrypoint_4(actor->unk0, 0x10);
         func_808006C0_chfreezy(actor);
     }
@@ -114,11 +114,11 @@ int func_80800190_chfreezy(Actor *actor, s32 msg, FreezyMessage1425 arg)
             func_8080003C_chfreezy((u8 *) actor);
             _sufreezy_entrypoint_7(actor->unk0, arg.value);
             _sufreezy_entrypoint_4(actor->unk0, 0x10);
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return 1;
         case 0x95:
-            if (!_subaddielink_entrypoint_3(func_80100094(actor, 1))) {
-                func_800FFAB0(actor);
+            if (!_subaddielink_entrypoint_3(actor_getAdditionalMem(actor, 1))) {
+                actor_mark_delete(actor);
             }
             break;
         default:
@@ -144,8 +144,8 @@ void chfreezy_entrypoint_1(Actor *actor, s16 *hit_pos)
             z = hit_pos[2];
             ((FreezyFlags78 *) ((u8 *) actor + 0x78))->spawned = 1;
             func_80102190(actor, 1);
-            func_8010A570(actor);
-            func_8010108C(actor, 3, 0);
+            actor_disableCollision(actor);
+            event_sendToActor(actor, 3, 0);
             _sufreezy_entrypoint_3(actor);
             _chbaddiesetup_entrypoint_5(_chfreezy_entrypoint_2, actor->unk0, 0, x, y,
                                         z);
@@ -165,7 +165,7 @@ void chfreezy_entrypoint_2(void *frozen_handle, s32 snap_scale, s32 x, s32 y, s3
     else
         frozen = func_80106790(frozen_handle);
     if (ice) {
-        _subaddielink_entrypoint_1(func_80100094(ice, 1), frozen_handle);
+        _subaddielink_entrypoint_1(actor_getAdditionalMem(ice, 1), frozen_handle);
         func_8080044C_chfreezy(ice, frozen, snap_scale);
         ice->unk79_4 = func_8010A848(frozen);
         func_8010A828(frozen, 1);
@@ -177,7 +177,7 @@ Actor *frozen;
 s32 snap_scale;
 {
     if (((FreezyMarkerView *) ice->unk0)->model == 0x2F6) {
-        func_800EE7F8(ice->rotation, frozen->rotation);
+        ml_vec3f_copy(ice->rotation, frozen->rotation);
         func_80103DFC(frozen, ice->position);
         func_808004B8_chfreezy(ice, frozen, snap_scale);
     }
@@ -215,11 +215,11 @@ void func_80800538_chfreezy(actor) Actor *actor;
 
         func_800F18FC(actor->position, unk_0, unk_1);
         for (i = 0; i < 2; i++)
-            unk_1[i] += func_800DC178(0.0f, 160.0f) - 80.0f;
+            unk_1[i] += rand_fBounded(0.0f, 160.0f) - 80.0f;
         func_800EEBF0(offset, unk_1, actor->scale * 100.0f);
-        func_800EE780(sparkle_pos, actor->position, offset);
+        ml_vec3f_sum(sparkle_pos, actor->position, offset);
         _fxtwinkle_entrypoint_1(sparkle_pos, 0x9E5);
-        actor->unk6C_0 = func_800D9058(func_800DC178(0.5f, 0.8f));
+        actor->unk6C_0 = func_800D9058(rand_fBounded(0.5f, 0.8f));
     }
 }
 
@@ -227,7 +227,7 @@ s32 func_808006C0_chfreezy(actor)
 s32 actor;
 {
     _sufreezy_entrypoint_2();
-    func_800FFAB0(actor);
+    actor_mark_delete(actor);
 }
 
 // TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file,

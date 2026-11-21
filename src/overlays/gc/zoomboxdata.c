@@ -29,7 +29,7 @@ extern void func_800C330C(u8, s32);
 extern void func_800C3418(u8, s32);
 extern void func_800C34CC(u8, s32);
 extern void func_800C3BDC(u8);
-extern f32 func_800DC264(f32, f32);
+extern f32 rand2_fBounded(f32, f32);
 extern void func_800C31DC(u8, f32);
 extern void func_800C3A40(u8, f32, f32, f32);
 
@@ -53,7 +53,7 @@ void gczoomboxdata_entrypoint_0(s32 portrait_id)
                 func_800FC6B0(D_80800AA8_gczoomboxdata[portrait_id].pts[0].sound_id);
         } else {
             do {
-                idx = func_800DC214(0, D_80800AA8_gczoomboxdata[portrait_id].count);
+                idx = rand2_iBounded(0, D_80800AA8_gczoomboxdata[portrait_id].count);
                 volume = D_80800AA8_gczoomboxdata[portrait_id].pts[idx].volume;
             } while (!volume);
             pitch = D_80800AA8_gczoomboxdata[portrait_id].pts[idx].pitch;
@@ -67,9 +67,9 @@ void gczoomboxdata_entrypoint_0(s32 portrait_id)
             if (source) {
                 func_800C301C(source, D_80800AA8_gczoomboxdata[portrait_id].pts[idx].sound_id);
                 func_800C3058(source,
-                              func_800DC214(volume - unk_0 < 0 ? 0 : volume - unk_0,
+                              rand2_iBounded(volume - unk_0 < 0 ? 0 : volume - unk_0,
                                             volume - unk_1 < 0 ? 0 : volume - unk_1));
-                func_800C31DC(source, func_800DC264(pitch_min, pitch_max));
+                func_800C31DC(source, rand2_fBounded(pitch_min, pitch_max));
                 func_800C330C(source, 1);
                 func_800C3418(source, 0);
                 func_800C34CC(source, 0);

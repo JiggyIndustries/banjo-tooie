@@ -31,7 +31,7 @@ int func_80800030_bsbanswim(Actor *self)
         // Matching: the long long cast is needed for the match.
         baphysics_set_gravity(self, (long long) 0);
         baphysics_set_terminal_velocity(self, 0xC3C7FEB8);
-        if (func_800F8B88() != 3) {
+        if (bs_getSplitStatus() != 3) {
             func_800A0CF4(self, 1);
         }
         func_800961AC(self, 3);

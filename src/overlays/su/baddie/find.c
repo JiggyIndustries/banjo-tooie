@@ -3,9 +3,9 @@
 #include "common.h"
 // TU-NOTE: the .data of this overlay is defined here in C; values come from the ROM.
 
-extern Actor *func_801067C4(s32 *);
-extern Actor *func_8010682C(s32 *);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern Actor *actorList_getLast(s32 *);
+extern Actor *actorList_getNext(s32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 typedef struct ActorSearchProp {
     Unk80132ED0 *marker;
     u32 pad_0;
@@ -16,7 +16,7 @@ extern void **func_800BE3F8(f32 *);
 extern void *func_800E9E88(void *);
 extern void *func_800E9EB4(void *);
 extern Actor *func_80106790(Unk80132ED0 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 Actor *subaddiefind_entrypoint_11();
 
 // Nearest live actor of a kind (kind < 0 = any) to a point; writes the distance.
@@ -32,18 +32,18 @@ Actor *subaddiefind_entrypoint_0(f32 *pos, s32 kind, s32 exclude, f32 *out_dist)
     best_dist_sq = 0.0f;
     best = NULL;
     found = 0;
-    actor = func_801067C4(&iter);
+    actor = actorList_getLast(&iter);
     while (actor) {
         if ((kind == actor->unk6C_9 || kind < 0) && exclude != actor->unk70_10 &&
             actor->unk6C_9 != 0x215 && actor->unk6C_9 != 0x243 && !actor->unk64_17) {
-            dist_sq = func_800EEB40(pos, actor->position);
+            dist_sq = ml_vec3f_distance_sq(pos, actor->position);
             if (dist_sq < best_dist_sq || !found) {
                 best_dist_sq = dist_sq;
                 best = actor;
                 found = 1;
             }
         }
-        actor = func_8010682C(&iter);
+        actor = actorList_getNext(&iter);
     }
     if (out_dist) {
         *out_dist = sqrtf(best_dist_sq);
@@ -61,18 +61,18 @@ Actor *subaddiefind_entrypoint_1(Actor *from, s32 kind, s32 exclude, f32 *out_di
 
     best = 0;
     best_dist = 1e10f;
-    actor = func_801067C4(&iter);
+    actor = actorList_getLast(&iter);
     while (actor) {
         if ((kind == actor->unk6C_9 || kind < 0) && exclude != actor->unk70_10 &&
             actor->unk6C_9 != 0x215 && actor->unk6C_9 != 0x243 && !actor->unk64_17 &&
             actor->unk0 != from->unk0) {
-            f32 dist = func_800EEAD4(from->position, actor->position);
+            f32 dist = ml_vec3f_distance(from->position, actor->position);
             if (dist < best_dist) {
                 best_dist = dist;
                 best = actor;
             }
         }
-        actor = func_8010682C(&iter);
+        actor = actorList_getNext(&iter);
     }
     if (out_dist) {
         *out_dist = best_dist;
@@ -86,7 +86,7 @@ Actor *subaddiefind_entrypoint_2(s32 kind, s32 *out_iter)
     Actor *actor;
     s32 iter;
 
-    for (actor = func_801067C4(&iter); actor != NULL; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor != NULL; actor = actorList_getNext(&iter)) {
         if (kind == actor->unk6C_9 && !actor->unk64_17) {
             if (out_iter != NULL) {
                 *out_iter = iter;
@@ -103,7 +103,7 @@ u8 *subaddiefind_entrypoint_3(s32 id, s32 iter)
 {
     Actor *actor;
     Actor *result;
-    actor = func_8010682C(iter);
+    actor = actorList_getNext(iter);
     result = actor;
     if (actor != NULL) {
     loop_1:
@@ -111,7 +111,7 @@ u8 *subaddiefind_entrypoint_3(s32 id, s32 iter)
             !actor->unk64_17) {
             return (u8 *) result;
         }
-        actor = func_8010682C(iter);
+        actor = actorList_getNext(iter);
         result = actor;
         if (actor == NULL)
             goto block_5;
@@ -130,7 +130,7 @@ s32 subaddiefind_entrypoint_4(s32 kind, Actor **out, s32 max_count)
 
     count = 0;
 
-    for (actor = func_801067C4(&iter); actor != NULL; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor != NULL; actor = actorList_getNext(&iter)) {
         if (kind == actor->unk6C_9 && !actor->unk64_17) {
             count++;
             *out++ = actor;
@@ -151,7 +151,7 @@ s32 subaddiefind_entrypoint_5(s32 kind, Actor **out, s32 max_count, f32 *center,
     s32 count = 0;
 
     radius *= radius;
-    for (actor = func_801067C4(&iter); actor != NULL; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor != NULL; actor = actorList_getNext(&iter)) {
         if (actor->unk6C_9 == kind && !actor->unk64_17 &&
             dist_fn(center, actor->position) < radius) {
             *out++ = actor;
@@ -173,7 +173,7 @@ s32 subaddiefind_entrypoint_6(s16 *kinds, Actor **out, s32 max_count)
     s16 *kind;
 
     count = 0;
-    for (actor = func_801067C4(&iter); actor; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor; actor = actorList_getNext(&iter)) {
         if (!actor->unk64_17) {
             for (kind = kinds; *kind != -1; kind++) {
                 if (actor->unk6C_9 == *kind) {
@@ -207,7 +207,7 @@ Actor *subaddiefind_entrypoint_8(s32 marker_id)
     Actor *actor;
     s32 iter;
 
-    for (actor = func_801067C4(&iter); actor != NULL; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor != NULL; actor = actorList_getNext(&iter)) {
         if (marker_id == ((u32) *(u16 *) ((u8 *) actor->unk0 + 0x12) >> 1) && !actor->unk64_17) {
             return actor;
         }
@@ -222,7 +222,7 @@ s32 subaddiefind_entrypoint_9(s32 kind)
     s32 count = 0;
     s32 iter;
 
-    for (actor = func_801067C4(&iter); actor != NULL; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor != NULL; actor = actorList_getNext(&iter)) {
         if (kind == actor->unk6C_9 && !actor->unk64_17) {
             count++;
         }
@@ -266,7 +266,7 @@ Actor *subaddiefind_entrypoint_12(s32 unique_id)
     Actor *actor;
     s32 iter;
 
-    for (actor = func_801067C4(&iter); actor != NULL; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor != NULL; actor = actorList_getNext(&iter)) {
         if (!actor->unk64_17 && unique_id == (*(u32 *) ((u8 *) actor + 0x6C) >> 21)) {
             return actor;
         }

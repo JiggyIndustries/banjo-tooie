@@ -11,22 +11,22 @@ typedef struct {
 extern Unk80132ED0 *func_80101080(void);
 extern s16 D_80800BC2_chdumbwaiterlift[][4];
 extern u8 D_80800BC6_chdumbwaiterlift[][8];
-extern int func_800F54E4(void);
+extern int character_getActiveIndex(void);
 extern int func_800EA090(void);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void _subaddieDll_entrypoint_4(Actor *, s32);
 extern void func_800F608C(s32, s32);
 extern void func_800F8294(s32, f32 *);
 extern void func_800F832C(s32, f32 *);
 extern void _capod_entrypoint_21(Unk80132ED0 *, s32, s32, s32);
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 extern void _gcnewoption_entrypoint_16(void);
 extern void _gcnewoption_entrypoint_35(void);
 typedef struct {
     s16 map;
     u8 pad_2[6];
 } LiftMapRecord;
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 typedef struct {
     s16 map;
     s16 entrance;
@@ -36,7 +36,7 @@ typedef struct {
 extern DumbwaiterDestination48 D_80800BC0_chdumbwaiterlift[];
 extern u8 D_80800C30_chdumbwaiterlift[];
 extern u8 D_80800C40_chdumbwaiterlift[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 void func_808003C4_chdumbwaiterlift();
 void func_80800608_chdumbwaiterlift();
@@ -60,7 +60,7 @@ s32 actor_addr;
 {
     s32 actor;
     actor = actor_addr | 0; // Matching: `| 0` is needed for the match.
-    func_800EE7F8(actor + 0x28, actor + 4);
+    ml_vec3f_copy(actor + 0x28, actor + 4);
     func_8010A828(actor, 2);
 }
 
@@ -80,10 +80,10 @@ void func_80800044_chdumbwaiterlift(Actor *actor)
             func_80800770_chdumbwaiterlift(actor);
             return;
         case 2:
-            arrive_done = func_800D9078(&actor->unk58);
+            arrive_done = timer_reachedZero(&actor->unk58);
             func_800EFE50(actor->position, (f32 *) &actor->actorData[4],
                           (f32 *) &actor->actorData[0],
-                          func_800F10B4(actor->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
+                          ml_map_f(actor->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
             if (arrive_done) {
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_80800C40_chdumbwaiterlift);
@@ -96,7 +96,7 @@ void func_80800044_chdumbwaiterlift(Actor *actor)
             func_80800804_chdumbwaiterlift(actor);
             return;
         case 4:
-            _gcnewoption_entrypoint_0(func_80100094(actor, 0));
+            _gcnewoption_entrypoint_0(actor_getAdditionalMem(actor, 0));
             return;
         case 5:
             _gcnewoption_entrypoint_6(actor, 0);
@@ -104,12 +104,12 @@ void func_80800044_chdumbwaiterlift(Actor *actor)
             func_8010A828(actor, 2);
             return;
         case 6:
-            depart_done = func_800D9078(&actor->unk58);
+            depart_done = timer_reachedZero(&actor->unk58);
             func_800EFE50(actor->position, (f32 *) &actor->actorData[4],
                           (f32 *) &actor->actorData[0],
-                          func_800F10B4(actor->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
+                          ml_map_f(actor->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
             if (depart_done) {
-                func_800DA544(
+                flag_setValueTrue(
                     D_80800BC0_chdumbwaiterlift[func_808008B4_chdumbwaiterlift()].flag);
                 _subaddieDll_entrypoint_4(actor, 0);
                 dest = &D_80800BC0_chdumbwaiterlift[actor->unk6C_0];
@@ -124,7 +124,7 @@ s32 actor;
     if (((u32) *(u16 *) (actor + 0x72) >> 0xA) == 6) {
         func_800C53EC(0, 0);
     }
-    if (func_80100094(actor, 0) != 0) {
+    if (actor_getAdditionalMem(actor, 0) != 0) {
         _gcnewoption_entrypoint_6(actor, 0);
     }
 }
@@ -153,7 +153,7 @@ s32 arg;
 {
     if (func_800EB854() == 3) {
         if (((unsigned int) (u16) *(u16 *) ((s8 *) actor + 0x72) >> 0xA) == 4) {
-            _gcnewoption_entrypoint_1(func_80100094(actor, 0), arg);
+            _gcnewoption_entrypoint_1(actor_getAdditionalMem(actor, 0), arg);
         }
     } else {
         func_80101870(actor, arg);
@@ -168,18 +168,18 @@ void func_808003C4_chdumbwaiterlift(actor) Actor *actor;
     s32 dest_floor;
     f32 offset_y;
 
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     entrance = func_800EA090();
     cur_floor = func_808008B4_chdumbwaiterlift();
     if (entrance == D_80800BC2_chdumbwaiterlift[cur_floor][0]) {
         dest_floor = func_8080094C_chdumbwaiterlift();
-        func_800EE7F8((f32 *) actor->actorData, actor->position);
+        ml_vec3f_copy((f32 *) actor->actorData, actor->position);
         if (dest_floor < cur_floor)
             offset_y = -150.0f;
         else
             offset_y = 150.0f;
         actor->position[1] += offset_y;
-        func_800EE7F8((f32 *) ((u8 *) actor + 0x28), actor->position);
+        ml_vec3f_copy((f32 *) ((u8 *) actor + 0x28), actor->position);
         actor->unk58 = 3.0f;
         func_80101FDC(actor, 2);
         _subaddieDll_entrypoint_4(actor, 1);
@@ -205,7 +205,7 @@ void func_80800560_chdumbwaiterlift(s32 menu)
     u8 *row = (u8 *) D_80800BC0_chdumbwaiterlift;
     s32 floor = 0;
     do {
-        if (func_800EA05C() != *(s16 *) (row + 0)) {
+        if (map_getCurrent() != *(s16 *) (row + 0)) {
             slot = item;
             _gcnewoption_entrypoint_12(menu, slot, (s16) (floor + 0xA));
             _gcnewoption_entrypoint_21(menu, item);
@@ -241,14 +241,14 @@ s32 event;
             dest_floor = func_808009B8_chdumbwaiterlift(selection);
             cur_floor = func_808008B4_chdumbwaiterlift();
             actor->unk6C_0 = dest_floor;
-            func_800EE7F8((u8 *) actor + 0x28, actor->position);
-            func_800EE7F8(actor->actorData, actor->position);
+            ml_vec3f_copy((u8 *) actor + 0x28, actor->position);
+            ml_vec3f_copy(actor->actorData, actor->position);
             offset_y = dest_floor < cur_floor ? -150.0f : 150.0f;
             *(f32 *) &actor->actorData[1] += offset_y;
             actor->unk58 = 3.0f;
             func_80101FDC(actor, 6);
-            func_800F8418(func_800F54E4(), actor->position);
-            func_800F8444(func_800F54E4(), (u8 *) actor + 0x44);
+            func_800F8418(character_getActiveIndex(), actor->position);
+            func_800F8444(character_getActiveIndex(), (u8 *) actor + 0x44);
             func_80800B40_chdumbwaiterlift(actor);
             _capod_entrypoint_21(actor->unk0, 0,
                                  ((u8 *) D_80800BC6_chdumbwaiterlift)[cur_floor * 8], 0x2010);
@@ -260,7 +260,7 @@ s32 event;
 void func_80800770_chdumbwaiterlift(Actor *actor)
 {
     if (_subaddiedialog_entrypoint_4(actor->position, 0x50, 0)) {
-        if (!func_80090178(0x40)) {
+        if (!activePlayer_includedInTransformMask(0x40)) {
             _chmrtannoy_entrypoint_0();
             func_80800A8C_chdumbwaiterlift(actor);
             _subaddiedialog_entrypoint_11(actor->unk0, 0x133F, 0xF, NULL, 0xA3);
@@ -276,7 +276,7 @@ void func_80800804_chdumbwaiterlift(Actor *actor)
 
     _gcnewoption_entrypoint_4(actor, 0, _gcnewoption_entrypoint_16, _gcnewoption_entrypoint_35,
                               0x184E);
-    menu = func_80100094(actor, 0);
+    menu = actor_getAdditionalMem(actor, 0);
     _gcnewoption_entrypoint_8(menu, 4);
     _gcnewoption_entrypoint_9(menu, 4);
     _gcnewoption_entrypoint_10(menu, 0);
@@ -292,7 +292,7 @@ s32 func_808008B4_chdumbwaiterlift(void)
 {
     s32 map;
     s32 i;
-    map = func_800EA05C();
+    map = map_getCurrent();
     for (i = 0; i < 5; i++) {
         if (map == ((LiftMapRecord *) D_80800BC0_chdumbwaiterlift)[i].map)
             return i;
@@ -309,8 +309,8 @@ s32 func_8080094C_chdumbwaiterlift(void)
     row = (s8 *) D_80800BC0_chdumbwaiterlift;
     i = 0;
 loop_1:
-    if (func_800DA298(*(s16 *) ((s8 *) row + 4)) != 0) {
-        func_800DA524(*(s16 *) ((s8 *) row + 4));
+    if (flag_getValue(*(s16 *) ((s8 *) row + 4)) != 0) {
+        flag_setValueFalse(*(s16 *) ((s8 *) row + 4));
         return i;
     }
     i += 1;
@@ -328,7 +328,7 @@ s32 selection;
     s32 i;
     s32 count;
 
-    map = func_800EA05C();
+    map = map_getCurrent();
     count = 0;
     for (i = 0; i < 5; i++) {
         if (map != D_80800BC0_chdumbwaiterlift[i].map) {
@@ -346,8 +346,8 @@ Actor *actor;
     f32 rotation[3];
 
     if (!actor->unk64_20) {
-        func_800EFA4C(rotation, 0.0f, actor->rotation[1], 0.0f);
-        func_800F8444(func_800F54E4(), rotation);
+        ml_vec3f_assign_value(rotation, 0.0f, actor->rotation[1], 0.0f);
+        func_800F8444(character_getActiveIndex(), rotation);
         _capod_entrypoint_2(actor->unk0, 0x1B, 0x10);
         _capod_entrypoint_8(1);
         _gcdialogcamera_entrypoint_8();

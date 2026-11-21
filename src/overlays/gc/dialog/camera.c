@@ -5,7 +5,7 @@
 extern Actor *func_80106790(void);
 extern int _capod_entrypoint_9(u32, f32 *);
 extern f32 D_808007C0_gcdialogcamera[][4];
-extern s32 func_800F543C(s32);
+extern s32 character_getTransformBit(s32);
 extern s32 func_800F7058(s32);
 extern s32 func_800F5D18(s32);
 extern s32 func_800F6720(s32);
@@ -155,8 +155,8 @@ s32 func_8080030C_gcdialogcamera(void)
     f32 unk_0[3];
     s32 player;
 
-    player = func_800F54E4();
-    func_800F5A00(player, pos);
+    player = character_getActiveIndex();
+    character_getCoords(player, pos);
     func_800F5DC8(player, unk_0);
     _capod_entrypoint_10(1, pos);
     _capod_entrypoint_11(1, unk_0);
@@ -169,7 +169,7 @@ void gcdialogcamera_entrypoint_7(s32 player, f32 *out)
     f32 scale;
 
     scale = 1.0f;
-    switch (func_800F543C(player)) {
+    switch (character_getTransformBit(player)) {
         case 1:
             if (func_800F7058(player)) {
                 idx = 0x10;
@@ -249,7 +249,7 @@ void gcdialogcamera_entrypoint_7(s32 player, f32 *out)
 int func_808005C0_gcdialogcamera()
 {
     f32 params[4];
-    gcdialogcamera_entrypoint_7(func_800F54E4(), params);
+    gcdialogcamera_entrypoint_7(character_getActiveIndex(), params);
     _capod_entrypoint_9(1, params);
 }
 

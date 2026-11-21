@@ -108,7 +108,7 @@ void func_800DBC68(void)
     unkfunc_800DB9FC *anim;
 
     if (D_8012C7E0 != NULL) {
-        delta = func_800D8FF8();
+        delta = time_getDelta();
         for (i = 1; i < freelist_capacity(D_8012C7E0); i++) {
             if (freelist_is_element_alive(D_8012C7E0, i) != 0) {
                 anim = freelist_at(D_8012C7E0, i);

@@ -2,8 +2,8 @@
 // flag 0x9F1 or a 5 s timeout, then fades out and deletes itself.
 #include "common.h"
 
-extern f32 func_800D8FF8(void);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 // Per-variant model id and animation id.
 typedef struct {
     u16 model;
@@ -46,14 +46,14 @@ void func_808000E0_chjamjarsdummy(Actor *actor)
     s32 alpha_in;
     s32 alpha_out;
 
-    *(f32 *) &actor->actorData[4] += func_800D8FF8();
+    *(f32 *) &actor->actorData[4] += time_getDelta();
     // Variant 2 emits the swappy particle trail every frame.
     if (actor->unk6C_0 == 2)
         _chswappy_entrypoint_0(actor, 0);
     switch (actor->unk79_4) {
         case 0:
             alpha_in =
-                func_800F10B4(*(f32 *) &actor->actorData[4], 0.0f, actor->unk58, 0.0f, 255.0f);
+                ml_map_f(*(f32 *) &actor->actorData[4], 0.0f, actor->unk58, 0.0f, 255.0f);
             _subaddiefade_entrypoint_8(actor, alpha_in);
             if (alpha_in >= 255)
                 func_80800000_chjamjarsdummy(actor, 1);
@@ -61,16 +61,16 @@ void func_808000E0_chjamjarsdummy(Actor *actor)
         case 1:
             // Temp flag 0x9F1 ends the wait early.
             if (func_800DA9E4(0x9F1, 0))
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             if (actor->unk58 < *(f32 *) &actor->actorData[4])
                 func_80800000_chjamjarsdummy(actor, 2);
             break;
         case 2:
             alpha_out =
-                func_800F10B4(*(f32 *) &actor->actorData[4], 0.0f, actor->unk58, 255.0f, 0.0f);
+                ml_map_f(*(f32 *) &actor->actorData[4], 0.0f, actor->unk58, 255.0f, 0.0f);
             _subaddiefade_entrypoint_8(actor, alpha_out);
             if (alpha_out <= 0)
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
     }
 }
 

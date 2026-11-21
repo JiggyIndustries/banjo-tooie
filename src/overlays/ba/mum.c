@@ -35,18 +35,18 @@ void func_80800018_bamum(player) PlayerState *player;
 
     emitter = func_800B5BE4(0xD);
     if (((f32 *) *(void **) ((u8 *) player + 0xD0))[1] != 0.0f) {
-        func_8009C128(player, unk_0);
+        player_getCoords(player, unk_0);
         func_8009C15C(player, unk_1);
-        func_800EFB24(dir, unk_0, unk_1);
+        ml_getdiff_vec3f(dir, unk_0, unk_1);
         func_80092C6C(player, bone_a);
         func_80092C48(player, bone_b);
-        func_800EF04C(bone_a, dir);
-        func_800EF04C(bone_b, dir);
-        func_800EFB24(dir, bone_b, bone_a);
+        ml_vec3f_add(bone_a, dir);
+        ml_vec3f_add(bone_b, dir);
+        ml_getdiff_vec3f(dir, bone_b, bone_a);
         func_800F1A88(dir, angles);
         angles[0] = -angles[0];
-        func_800EFD24(rand_vec);
-        func_800EE780(emit_pos, bone_b, rand_vec);
+        ml_vec3f_clear(rand_vec);
+        ml_vec3f_sum(emit_pos, bone_b, rand_vec);
         func_800BA994(emitter, (s16) (s32) (angles[0] - 20.0f), (s16) (s32) (angles[1] - 40.0f),
                       400, (s32) (angles[0] + 20.0f), (s32) (angles[1] + 40.0f), 400);
         func_800BABB8(emitter, emit_pos, NULL, 1.0f, D_80800280_bamum);

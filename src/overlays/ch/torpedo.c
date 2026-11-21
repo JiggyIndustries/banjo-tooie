@@ -15,7 +15,7 @@ extern s32 func_800C8A98(void);
 extern void func_800C8E54(s32, f32, f32);
 extern void func_80109BEC(f32 *, f32, s32, s32, s32, Unk80132ED0 *);
 extern s32 func_8010CC10(f32 *, f32);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void func_800F7A7C(s32, s32, s32, s32, f32 *);
 extern void _chlightfader_entrypoint_1(s32, f32, s32);
 typedef struct {
@@ -24,19 +24,19 @@ typedef struct {
     f32 last_pos[3];
     f32 age;
 } ActorLocal_Torpedo;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void _sumissilehome_entrypoint_6(Actor *, ActorLocal_Torpedo *);
 extern s32 func_8010B990(Actor *, s32);
 extern void func_8010AA78(f32 *);
-extern void func_8010A590(Actor *);
+extern void actor_enableCollision(Actor *);
 extern void func_800CB840(s32, Actor *);
 extern s32 func_800CD820(Unk80132ED0 *, f32 *, f32 *, f32);
 extern void func_800CB870(void);
-extern void func_8010A570(Actor *);
+extern void actor_disableCollision(Actor *);
 extern s32 func_8010D350(f32 *, f32 *, f32, s32);
-extern void func_800FFAB0(Actor *);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF368(f32 *, f32);
+extern void actor_mark_delete(Actor *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_set_length(f32 *, f32);
 extern void _sumissilehome_entrypoint_2(Actor *, void *, f32);
 extern void _sumissilehome_entrypoint_5(Actor *, void *, f32, f32);
 typedef struct {
@@ -66,14 +66,14 @@ void func_808000B8_chtorpedo(Actor *actor)
     u8 *local;
     f32 trail_pos[3];
 
-    local = func_80100094(actor, 0);
+    local = actor_getAdditionalMem(actor, 0);
     if (!*(s32 *) (local + 0x28)) {
         func_800E1610(0, 20.0f, 0.6f, actor->position);
         func_800EFA98(trail_pos, (f32 *) ((u8 *) actor + 0x28), -70.0f);
-        func_800EF04C(trail_pos, actor->position);
+        ml_vec3f_add(trail_pos, actor->position);
         func_800BABB8(0, trail_pos, 0, 1.0f, (s32 *) D_808008B4_chtorpedo);
         func_800EFA98(trail_pos, (f32 *) ((u8 *) actor + 0x28), -50.0f);
-        func_800EF04C(trail_pos, actor->position);
+        ml_vec3f_add(trail_pos, actor->position);
         if (actor->position[1] < *(f32 *) (local + 0x24)) {
             func_800BABB8(_fxairbub_entrypoint_1(trail_pos, 100.0f, trail_pos[1] + 200.0f, 1.0f),
                           trail_pos, actor->position, 1.0f, (s32 *) D_80800840_chtorpedo);
@@ -100,11 +100,11 @@ void func_808001E0_chtorpedo(Actor *actor, s32 new_state)
         func_80109BEC(actor->position, 150.0f, 2, 0, 0, actor->unk0);
         if (func_8010CC10(actor->position, 150.0f)) {
             func_800EFA98(knock_dir, (f32 *) ((u8 *) actor + 0x28), -200.0f);
-            func_800EF04C(knock_dir, actor->position);
+            ml_vec3f_add(knock_dir, actor->position);
             func_8010CCE0();
             target = func_8010CCEC();
             while (target != -1) {
-                func_800F7A7C(target, *(s8 *) func_80100094(actor, 0), 1, 7, knock_dir);
+                func_800F7A7C(target, *(s8 *) actor_getAdditionalMem(actor, 0), 1, 7, knock_dir);
                 target = func_8010CCEC();
             }
         }
@@ -126,7 +126,7 @@ void func_80800394_chtorpedo(s32 actor)
 {
     Actor *local;
     char *local_bytes;
-    local = func_80100094(actor, 0);
+    local = actor_getAdditionalMem(actor, 0);
     local_bytes = (char *) local;
     if (*(s32 *) ((char *) local + 0x2C) != 0) {
         (*(void (*)(s32, s32, s32)) * (s32 *) (local_bytes + 0x2C))(*(s32 *) ((char *) actor + 0x0),
@@ -144,9 +144,9 @@ void func_808003DC_chtorpedo(Actor *this)
     ActorLocal_Torpedo *local;
     s32 pad;
 
-    local = func_80100094(this, 0);
+    local = actor_getAdditionalMem(this, 0);
     timer = local->age;
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     switch (this->unk70_10) {
         case 2:
             _sumissilehome_entrypoint_6(this, local);
@@ -157,11 +157,11 @@ void func_808003DC_chtorpedo(Actor *this)
             func_80800350_chtorpedo(this);
             this->rotation[2] += dt * 1200.0f;
             func_80800000_chtorpedo(this, local);
-            func_8010A590(this);
+            actor_enableCollision(this);
             func_800CB840(6, this);
             hit = func_800CD820(this->unk0, local->last_pos, this->position, 40.0f);
             func_800CB870();
-            func_8010A570(this);
+            actor_disableCollision(this);
             done = (hit != 0);
             if (func_8010D350(local->last_pos, this->position, 40.0f, local->unk_0) != -1) {
                 done = 1;
@@ -171,10 +171,10 @@ void func_808003DC_chtorpedo(Actor *this)
             }
             break;
         case 3:
-            func_800FFAB0(this);
+            actor_mark_delete(this);
     }
     local->age = timer + dt;
-    func_800EE7F8(local->last_pos, this->position);
+    ml_vec3f_copy(local->last_pos, this->position);
 }
 
 // Spawns the torpedo (actor 0x168); callback is invoked with argument on message 0x78.
@@ -186,27 +186,27 @@ void *chtorpedo_entrypoint_0(f32 *spawn_pos, f32 *param_1, f32 *rotation, s32 ca
     u8 *local;
     f32 dir[3];
     if (func_800C6A7C(param_1, spawn_pos, hit_pos, 0x20020)) {
-        func_800EFB24(dir, param_1, spawn_pos);
-        func_800EF368(dir, 1.0f);
-        func_800EF04C(spawn_pos, dir);
+        ml_getdiff_vec3f(dir, param_1, spawn_pos);
+        ml_vec3f_set_length(dir, 1.0f);
+        ml_vec3f_add(spawn_pos, dir);
     }
     torpedo = (Actor *) func_80108474(0x168, spawn_pos, 0);
-    local = (u8 *) func_80100094(torpedo, 0);
+    local = (u8 *) actor_getAdditionalMem(torpedo, 0);
     if (1) {
     }
     *(f32 *) ((u8 *) torpedo + 0x34) = 0.0f;
-    func_800EE7F8((u8 *) torpedo + 0x28, rotation);
+    ml_vec3f_copy((u8 *) torpedo + 0x28, rotation);
     func_80800350_chtorpedo(torpedo);
-    func_800EE7F8(local + 0x14, spawn_pos);
+    ml_vec3f_copy(local + 0x14, spawn_pos);
     *(f32 *) (local + 0x20) = 0.0f;
     *(s32 *) (local + 0x2C) = callback;
     *(s32 *) (local + 0x30) = argument;
     *(f32 *) (local + 0x24) = water_level;
     *(s32 *) (local + 0x28) = 0;
-    func_8010A570(torpedo);
+    actor_disableCollision(torpedo);
     _sumissilehome_entrypoint_0(torpedo, local);
     _sumissilehome_entrypoint_3(torpedo, local, argument);
-    if (func_800EA05C() == 0x181)
+    if (map_getCurrent() == 0x181)
         _sumissilehome_entrypoint_1(torpedo, local, 0x1C7);
     else if (func_800EA068(0x20))
         _sumissilehome_entrypoint_4(torpedo, local, 1);
@@ -219,11 +219,11 @@ void *chtorpedo_entrypoint_0(f32 *spawn_pos, f32 *param_1, f32 *rotation, s32 ca
 s32 func_80800720_chtorpedo(Actor *actor, s32 msg, s32 param_2)
 {
     TorpedoEvents *events;
-    events = (TorpedoEvents *) func_80100094(actor, 0);
+    events = (TorpedoEvents *) actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x2C:
             events->callback = 0;
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return 1;
         case 5:
             func_808001E0_chtorpedo(actor, 3);
@@ -236,7 +236,7 @@ s32 func_80800720_chtorpedo(Actor *actor, s32 msg, s32 param_2)
                 events->callback(actor->unk0, 0x78, events->argument);
                 events->callback = 0;
             }
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return 1;
         case 0x98:
             events->active = 1;

@@ -24,7 +24,7 @@ extern u32 _chglowbo_entrypoint_5;
 // Pulse the point light colour between 60% and 100%.
 void func_80800000_chglowbo(Actor *actor)
 {
-    glowboStruct *glow = (glowboStruct *) func_80100094(actor, 0U);
+    glowboStruct *glow = (glowboStruct *) actor_getAdditionalMem(actor, 0U);
     s32 color[3] = D_80801460_chglowbo;
 
     if (glow->unk16 == 1) {
@@ -50,7 +50,7 @@ void func_8080013C_chglowbo(Actor *actor)
 {
     glowboStruct *glow;
 
-    glow = (glowboStruct *) func_80100094(actor, 0U);
+    glow = (glowboStruct *) actor_getAdditionalMem(actor, 0U);
     if (actor->scale == 2.0f) {
         actor->unk74_29 = 1;
     } else {
@@ -62,15 +62,15 @@ void func_8080013C_chglowbo(Actor *actor)
     } else {
         actor->scale = 0.4f;
     }
-    if (actor->unk74_29 && (func_800DA298(FLAG_056_STATE_MEGA_GLOWBO) != 0)) {
-        func_800FFAB0(actor);
+    if (actor->unk74_29 && (flag_getValue(FLAG_056_STATE_MEGA_GLOWBO) != 0)) {
+        actor_mark_delete(actor);
         return;
     }
 
     if (_subaddieDll_entrypoint_1(actor) == 0) {
         actor->unk58 = 0.0f;
         func_80101FDC(actor, 0xA);
-        func_800EE7F8(&GLOWBO_DATA(actor)->unk10, actor->position);
+        ml_vec3f_copy(&GLOWBO_DATA(actor)->unk10, actor->position);
     } else if (actor->unk74_29) {
         actor->unk58 = D_8080146C_chglowbo[0];
     } else {
@@ -78,7 +78,7 @@ void func_8080013C_chglowbo(Actor *actor)
     }
     GLOWBO_DATA(actor)->unkC = 100.0f;
 
-    switch (func_800EA05C()) {
+    switch (map_getCurrent()) {
         case MAP_1A7_JRL_JOLLY_ROGERS_LAGOON:
         case MAP_1A8_JRL_ATLANTIS:
         case MAP_1A9_JRL_SEA_BOTTOM:
@@ -86,7 +86,7 @@ void func_8080013C_chglowbo(Actor *actor)
             actor->unk64_19 = 1;
             glow->unk17 = _subaddiesect_entrypoint_1(actor);
     }
-    _subaddierouteDll_entrypoint_3(actor, func_80100094(actor, 1U), actor->position);
+    _subaddierouteDll_entrypoint_3(actor, actor_getAdditionalMem(actor, 1U), actor->position);
 }
 
 void func_808002F4_chglowbo(Actor *actor)
@@ -97,14 +97,14 @@ void func_808002F4_chglowbo(Actor *actor)
     f32 twinkle_pos[3];
     f32 light_pos[3];
     f32 light_pos2[3];
-    glow = (glowboStruct *) func_80100094(actor, 0U);
-    route = (glowboStruct2 *) func_80100094(actor, 1U);
+    glow = (glowboStruct *) actor_getAdditionalMem(actor, 0U);
+    route = (glowboStruct2 *) actor_getAdditionalMem(actor, 1U);
     if (!actor->unk64_19 || (_subaddiesect_entrypoint_0(actor, glow->unk17, 0xB) != 0)) {
-        gamespeed = func_800D8FF8();
-        if (actor->unk7C_12 && (func_800DC298(0.05f) != 0)) {
-            func_800EFA4C(twinkle_pos, actor->position[0] + func_800DC178(-30.0f, 30.0f),
-                          actor->position[1] + func_800DC178(25.0f, 55.0f),
-                          actor->position[2] + func_800DC178(-30.0f, 30.0f));
+        gamespeed = time_getDelta();
+        if (actor->unk7C_12 && (rand_percentChance(0.05f) != 0)) {
+            ml_vec3f_assign_value(twinkle_pos, actor->position[0] + rand_fBounded(-30.0f, 30.0f),
+                          actor->position[1] + rand_fBounded(25.0f, 55.0f),
+                          actor->position[2] + rand_fBounded(-30.0f, 30.0f));
             _fxtwinkle_entrypoint_1(twinkle_pos, RED_SPARKLE);
         }
         func_8010D254(GLOWBO_DATA(actor)->unk0);
@@ -114,7 +114,7 @@ void func_808002F4_chglowbo(Actor *actor)
                     if (_subaddierouteDll_entrypoint_4(actor) != 0) {
                         if ((func_80090128() != 0) &&
                             ((func_8010C500(actor) != 0) || (func_8010C710(actor) < 0x9C400))) {
-                            actor->unk54 = func_8010CD50(actor, func_800F54E4()) - 180.0f;
+                            actor->unk54 = func_8010CD50(actor, character_getActiveIndex()) - 180.0f;
                         } else {
                             _subaddierouteDll_entrypoint_6(actor, route, glow->unk14, 0x3F, 0.4f,
                                                            0x14, 0x28);
@@ -135,17 +135,17 @@ void func_808002F4_chglowbo(Actor *actor)
                     func_8010C3A8(actor, 0x305425,
                                   func_800F3780(func_80101F24(actor), D_808013B0_chglowbo, 3));
                     if (glow->unk4 != 0) {
-                        func_800EE7F8(light_pos, actor->position);
+                        ml_vec3f_copy(light_pos, actor->position);
                         light_pos[1] += 150.0f;
                         func_800C8CB8(glow->unk4, light_pos);
                         func_80800000_chglowbo(actor);
                     }
-                    if (((glow->unkC <= 0.0f) && (func_800DC298(0.1f) != 0)) &&
+                    if (((glow->unkC <= 0.0f) && (rand_percentChance(0.1f) != 0)) &&
                         (func_8010CAC0(actor->position, 0x5DCU) != 0)) {
                         glow->unkC = 4.0f;
                         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80801420_chglowbo);
                     } else {
-                        glow->unkC = (f32) (glow->unkC - func_800D8FF8());
+                        glow->unkC = (f32) (glow->unkC - time_getDelta());
                     }
                     _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80801430_chglowbo,
                                                      0.3f);
@@ -154,9 +154,9 @@ void func_808002F4_chglowbo(Actor *actor)
                     break;
 
                 case 0xa:
-                    func_800EE7F8(actor->position, &GLOWBO_DATA(actor)->unk10);
-                    func_800EF1B8(actor->position, actor->rotation[1] - 90.0f, actor->unk74_7);
-                    actor->rotation[1] += (func_800D8FF8() * 100.0f) *
+                    ml_vec3f_copy(actor->position, &GLOWBO_DATA(actor)->unk10);
+                    ml_translateAngleDist(actor->position, actor->rotation[1] - 90.0f, actor->unk74_7);
+                    actor->rotation[1] += (time_getDelta() * 100.0f) *
                                          func_800F3780(func_80101F24(actor), D_808013B0_chglowbo, 3);
                     if (glow->unk4 != 0) {
                         light_pos2[0] = actor->position[0];
@@ -177,7 +177,7 @@ void func_808002F4_chglowbo(Actor *actor)
             if (glow->unk4 != 0) {
                 func_800C8B84(glow->unk4);
             }
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
         }
     }
 }
@@ -186,24 +186,24 @@ s32 func_80800880_chglowbo(Actor *actor, s32 msg, s32 data)
 {
     glowboStruct *glow;
 
-    glow = (glowboStruct *) func_80100094(actor, 0U);
+    glow = (glowboStruct *) actor_getAdditionalMem(actor, 0U);
     switch (msg) {
         case 0x95:
             _subaddierouteDll_entrypoint_1(actor);
-            func_8010A5B0(actor, func_800DA298(FLAG2_64E_UNK));
+            actor_setCollision(actor, flag_getValue(FLAG2_64E_UNK));
             break;
         case 0x3E: // collected
             _fxsparkle_entrypoint_1(actor->position, 6U);
             if (actor->unk74_29) {
                 // Mega Glowbo: dialog, set state flag, item 0x54
                 _subaddiedialog_entrypoint_11(actor->unk0, 0xD03U, 0U, actor->position, 0U);
-                func_800DA544(FLAG_056_STATE_MEGA_GLOWBO);
-                func_800D1844(0x54U);
+                flag_setValueTrue(FLAG_056_STATE_MEGA_GLOWBO);
+                inventory_incrementValue(0x54U);
             } else {
                 // normal Glowbo: mark collected, item 0x48
                 _sudialog_entrypoint_0(0x2A, 0);
-                func_800D0BD4(glow->unk0, 3U);
-                func_800D1844(0x48U);
+                collectable_collectItem(glow->unk0, 3U);
+                inventory_incrementValue(0x48U);
             }
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80801454_chglowbo);
             func_80101FDC(actor, 1U);
@@ -238,8 +238,8 @@ void func_80800A48_chglowbo(Actor *actor)
     glowboStruct *glow;
     s32 light;
 
-    glow = (glowboStruct *) func_80100094(actor, 0U);
-    if (func_800EA05C() == MAP_157_IOH_WUMBA) {
+    glow = (glowboStruct *) actor_getAdditionalMem(actor, 0U);
+    if (map_getCurrent() == MAP_157_IOH_WUMBA) {
         actor->unk74_29 = 1;
     } else {
         actor->unk74_29 = 0;
@@ -259,7 +259,7 @@ void func_80800A48_chglowbo(Actor *actor)
 
 void func_80800B10_chglowbo(Actor *actor)
 {
-    glowboStruct *glow = (glowboStruct *) func_80100094(actor, 0U);
+    glowboStruct *glow = (glowboStruct *) actor_getAdditionalMem(actor, 0U);
     func_800BBCB8(actor->position, 0, 1.0f, 1, D_80801508_chglowbo);
     switch (actor->unk70_10) {
         case 4:
@@ -282,9 +282,9 @@ void func_80800B10_chglowbo(Actor *actor)
             func_80801258_chglowbo(actor);
             if ((GLOWBO_DATA(actor)->unk0[1] < actor->position[1]) ||
                 (GLOWBO_DATA(actor)->unk14 > 0.0f)) {
-                GLOWBO_DATA(actor)->unk14 += GLOWBO_DATA(actor)->unk1C * func_800D8FF8();
+                GLOWBO_DATA(actor)->unk14 += GLOWBO_DATA(actor)->unk1C * time_getDelta();
                 func_800EFCD8(&GLOWBO_DATA(actor)->unk10, actor->unk54, GLOWBO_DATA(actor)->unkC);
-                func_800EF04C(actor->position, &GLOWBO_DATA(actor)->unk10);
+                ml_vec3f_add(actor->position, &GLOWBO_DATA(actor)->unk10);
                 actor->unk6C_0 += 1;
             } else if (actor->unk64_19) {
                 func_80101FDC(actor, 1U);
@@ -315,7 +315,7 @@ void func_80800B10_chglowbo(Actor *actor)
             return;
         case 1:
             func_800C8B84(glow->unk4);
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
 }
 
@@ -333,7 +333,7 @@ void func_80800E28_chglowbo(Actor *actor)
 {
     f32 player_pos[3];
 
-    if (func_800EA05C() == MAP_157_IOH_WUMBA) {
+    if (map_getCurrent() == MAP_157_IOH_WUMBA) {
         actor->unk74_29 = 1;
     } else {
         actor->unk74_29 = 0;
@@ -343,10 +343,10 @@ void func_80800E28_chglowbo(Actor *actor)
     } else {
         actor->scale = 0.25f;
     }
-    actor->rotation[1] = (func_80090010() + func_800DC178(-110.0f, 110.0f));
+    actor->rotation[1] = (func_80090010() + rand_fBounded(-110.0f, 110.0f));
     func_8010D254(player_pos);
-    func_800EEB9C(GLOWBO_DATA(actor)->unk0, actor->rotation[1], 400.0f);
-    func_800EF04C(GLOWBO_DATA(actor)->unk0, actor->position);
+    ml_vec3f_getVecFromYaw(GLOWBO_DATA(actor)->unk0, actor->rotation[1], 400.0f);
+    ml_vec3f_add(GLOWBO_DATA(actor)->unk0, actor->position);
     GLOWBO_DATA(actor)->unk0[1] = (f32) (player_pos[1] + 20.0f);
     GLOWBO_DATA(actor)->unk1C = -80.0f;
     GLOWBO_DATA(actor)->unk14 = 30.0f;
@@ -361,8 +361,8 @@ void func_80800F64_chglowbo(Actor *actor)
             actor->rotation[0] = (f32) (actor->rotation[0] + 18.0f);
             if ((GLOWBO_DATA(actor)->unk0[1] < actor->position[1]) ||
                 (GLOWBO_DATA(actor)->unk14 > 0.0f)) {
-                GLOWBO_DATA(actor)->unk14 += (GLOWBO_DATA(actor)->unk1C * func_800D8FF8());
-                func_800EF1B8(actor->position, actor->rotation[1], GLOWBO_DATA(actor)->unkC);
+                GLOWBO_DATA(actor)->unk14 += (GLOWBO_DATA(actor)->unk1C * time_getDelta());
+                ml_translateAngleDist(actor->position, actor->rotation[1], GLOWBO_DATA(actor)->unkC);
                 actor->position[1] = (f32) (actor->position[1] + GLOWBO_DATA(actor)->unk14);
             }
             if ((actor->position[1] <= GLOWBO_DATA(actor)->unk0[1]) &&
@@ -371,7 +371,7 @@ void func_80800F64_chglowbo(Actor *actor)
                 actor->position[1] = (f32) GLOWBO_DATA(actor)->unk0[1];
                 GLOWBO_DATA(actor)->unk14 = 0.0f;
                 GLOWBO_DATA(actor)->unkC = 100.0f;
-                actor->rotation[0] = func_800136E4(actor->rotation[0]);
+                actor->rotation[0] = ml_normalizeAngle_f(actor->rotation[0]);
                 actor->unk58 = 6.0f;
                 func_80101FDC(actor, 9);
             }
@@ -409,14 +409,14 @@ u32 *chglowbo_entrypoint_3(void)
 
 void chglowbo_entrypoint_4(void)
 {
-    func_80108474(0x2A0, D_80801618_chglowbo, func_800DC178(0.0f, 359.0f));
+    func_80108474(0x2A0, D_80801618_chglowbo, rand_fBounded(0.0f, 359.0f));
 }
 
 void chglowbo_entrypoint_5(void)
 {
     f32 player_pos[3];
     func_8008FE94(1, player_pos);
-    func_80108474(0x2A0U, player_pos, (s32) func_800DC178(0.0f, 359.0f));
+    func_80108474(0x2A0U, player_pos, (s32) rand_fBounded(0.0f, 359.0f));
 }
 
 void chglowbo_entrypoint_6(void)
@@ -430,10 +430,10 @@ void func_80801258_chglowbo(Actor *actor)
     f32 vel_y = GLOWBO_DATA(actor)->unk14;
     s32 steps = 0;
 
-    func_800EE7F8(pos, actor->position);
+    ml_vec3f_copy(pos, actor->position);
 
     while ((GLOWBO_DATA(actor)->unk0[1] < pos[1]) || (vel_y > 0.0f)) {
-        vel_y += GLOWBO_DATA(actor)->unk1C * func_800D8FF8();
+        vel_y += GLOWBO_DATA(actor)->unk1C * time_getDelta();
         steps++;
         pos[1] = pos[1] + vel_y;
     }

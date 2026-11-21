@@ -38,11 +38,11 @@ typedef struct {
     u8 pad_B4[0xD0];
     s32 unk_184;
 } KazTorpedoUpdatePlayer;
-extern f32 func_800D8FF8(void);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800136E4(f32);
+extern f32 time_getDelta(void);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern f32 func_800F15F8(f32, f32, f32);
-extern void func_800F1574(f32 *, f32);
+extern void ml_timer_update(f32 *, f32);
 extern void *func_80092AD8(void *);
 extern void func_800E0AF0(void *, f32);
 extern void func_800E0AFC(void *, s32, f32, f32, f32, f32);
@@ -117,7 +117,7 @@ void bakaztorpedo_entrypoint_8(KazTorpedoUpdatePlayer *player)
     f32 pitch;
     Vec3f pos;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     switch (player->state->mode) {
         case 2:
             drain_rate = 1.0f;
@@ -138,23 +138,23 @@ void bakaztorpedo_entrypoint_8(KazTorpedoUpdatePlayer *player)
     unk_0 = func_800F8004(player->unk_184);
     drain = !unk_1 && !unk_2 && !unk_0;
     if (drain) {
-        func_800F1574(&player->state->time_left, dt * drain_rate);
+        ml_timer_update(&player->state->time_left, dt * drain_rate);
     }
     if (prev_time > 0.1f && player->state->time_left <= 0.1f) {
         func_800FC660(0x19);
     }
     counter = player->state->time_left > 0.0f
-                  ? (s32) func_800F10B4(player->state->time_left, 0, 20.0f, 1.0f, 20.99f)
+                  ? (s32) ml_map_f(player->state->time_left, 0, 20.0f, 1.0f, 20.99f)
                   : 0;
     func_800D2498(0xCB, counter, 0);
     player->state->spin_angle =
-        func_800136E4(player->state->spin_angle + player->state->spin_rate * dt);
+        ml_normalizeAngle_f(player->state->spin_angle + player->state->spin_rate * dt);
     bones = func_80092AD8(player);
     func_800E0AF0(bones, 1.0f);
     func_800E0AFC(bones, 0x5D, 1.0f, 0, 0, player->state->spin_angle);
     if (player_inWater(player)) {
-        func_8009C128(player, pos.f);
-        pitch = func_800F10B4(player->state->spin_rate, 300.0f, 1200.0f, 0.7f, 1.5f);
+        player_getCoords(player, pos.f);
+        pitch = ml_map_f(player->state->spin_rate, 300.0f, 1200.0f, 0.7f, 1.5f);
         func_800C35E8(player->state->sfx_handle, pos.f);
         func_800C31DC(player->state->sfx_handle, pitch);
         func_800C3BDC(player->state->sfx_handle);

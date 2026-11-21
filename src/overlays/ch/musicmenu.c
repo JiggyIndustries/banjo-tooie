@@ -8,7 +8,7 @@ typedef struct {
     u8 id;
     u8 pad[2];
 } MusicCat76;
-extern int func_800DC298(f32);
+extern int rand_percentChance(f32);
 extern void _gcnewoption_entrypoint_31(s32, s32, s32);
 extern void _gcnewoption_entrypoint_32(s32, s32);
 extern void _gcnewoption_entrypoint_33(s32);
@@ -54,11 +54,11 @@ typedef struct {
     s32 unk4;
 } MusicMenuEntry;
 extern void func_800FEC60(s32);
-extern void func_800DA544(s32);
+extern void flag_setValueTrue(s32);
 extern void func_800FCAE0(s32, s32, s32);
 extern void func_800FCA90(s32);
 extern s16 D_808012A0_chmusicmenu[];
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 typedef union {
     s32 local_0;
     struct {
@@ -99,7 +99,7 @@ void func_80800000_chmusicmenu(u8 *actor)
     s32 unk_0;
     s32 unk_1;
 
-    if (func_800DA298(0xC0) != 0) {
+    if (flag_getValue(0xC0) != 0) {
         if (*(s32 *) ((char *) actor + 0x28) != 0) {
             *(f32 *) ((char *) actor + 0x58) = 10.0f;
             _capod_entrypoint_22();
@@ -135,7 +135,7 @@ void func_808000D0_chmusicmenu(u8 *actor, s32 menu)
         case 1:
             _gcnewoption_entrypoint_32(menu, 0x6F);
             for (i = 0; i < 12; i++) {
-                if (((MusicCat76 *) D_808014F4_chmusicmenu)[i].id == 0x50 && func_800DC298(0.5f)) {
+                if (((MusicCat76 *) D_808014F4_chmusicmenu)[i].id == 0x50 && rand_percentChance(0.5f)) {
                     _gcnewoption_entrypoint_31(menu, i, 0x51);
                 } else {
                     _gcnewoption_entrypoint_31(menu, i,
@@ -245,7 +245,7 @@ void func_80800610_chmusicmenu(Actor *actor)
     if (!actor->unk64_20) {
         func_800FEC60(5);
         actor->unk64_20 = 1;
-        func_800DA544(0);
+        flag_setValueTrue(0);
     }
     unk_1 = &track_id;
     tracks = ((MusicMenuEntry *) D_808014F4_chmusicmenu)[*(s32 *) ((u8 *) actor + 0x30)].unk0;
@@ -272,7 +272,7 @@ void func_80800714_chmusicmenu(Actor *actor)
         func_800FCAE0(actor->unk74_7, 0, 0x14D);
         func_800FCA90(actor->unk74_7);
         actor->unk74_7 = 0;
-        func_800DA524(0);
+        flag_setValueFalse(0);
     }
 }
 
@@ -311,7 +311,7 @@ s32 event;
             break;
         case 5:
             if (!actor->unk64_19) {
-                _gcnewoption_entrypoint_37(func_80100094(actor, 1), 1);
+                _gcnewoption_entrypoint_37(actor_getAdditionalMem(actor, 1), 1);
             }
             break;
         case 2:
@@ -346,7 +346,7 @@ s32 mode;
             }
             break;
         case 5:
-            func_800F8300(func_800F54E4(), 2, actor->position);
+            func_800F8300(character_getActiveIndex(), 2, actor->position);
             _capod_entrypoint_21(actor->unk0, actor->unk0, 0x11, 4);
             actor->actorData[4] = 0;
             actor->unk58 = 10.0f;
@@ -355,7 +355,7 @@ s32 mode;
     switch (actor->unk70_10) {
         case 1:
             _gcnewoption_entrypoint_4(actor, 1, _gcnewoption_entrypoint_35, 0, 0x1850);
-            menu = func_80100094(actor, 1);
+            menu = actor_getAdditionalMem(actor, 1);
             _gcnewoption_entrypoint_40(menu, 0x41, 0x22, 0x20, 0.8f, 1.0f);
             _gcnewoption_entrypoint_8(menu, 5);
             _gcnewoption_entrypoint_9(menu, 12);
@@ -367,7 +367,7 @@ s32 mode;
         case 2:
             _gcnewoption_entrypoint_4(actor, 1, _gcnewoption_entrypoint_35, 0,
                                       func_808000B4_chmusicmenu(actor->actorData[6]));
-            track_menu = func_80100094(actor, 1);
+            track_menu = actor_getAdditionalMem(actor, 1);
             _gcnewoption_entrypoint_40(track_menu, 0x41, 0x22, 0x20, 0.8f, 1.0f);
             _gcnewoption_entrypoint_8(track_menu,
                                       D_808014F8_chmusicmenu[actor->actorData[6]].local_0 < 5
@@ -389,7 +389,7 @@ s32 mode;
             actor->actorData[1] = actor->actorData[2] = -1;
             break;
         case 3:
-            func_800F82D4(func_800F54E4(), 0);
+            func_800F82D4(character_getActiveIndex(), 0);
             func_80800714_chmusicmenu(actor);
             actor->actorData[2] = -1;
             actor->actorData[1] = -1;
@@ -414,9 +414,9 @@ void func_80800CBC_chmusicmenu(Actor *actor)
     *(s32 *) ((u8 *) actor + 0x18) = -1;
     i = 0;
     func_8010A828(actor, 9);
-    if (func_800D3E40(5)) {
+    if (cheat_isActive(5)) {
         func_80800930_chmusicmenu(actor, 4);
-    } else if (func_800DA298(0x344)) {
+    } else if (flag_getValue(0x344)) {
         func_80800930_chmusicmenu(actor, 6);
     } else {
         func_80800930_chmusicmenu(actor, 7);
@@ -424,7 +424,7 @@ void func_80800CBC_chmusicmenu(Actor *actor)
     while (D_808012A0_chmusicmenu[i] != 0x9A) {
         i++;
     }
-    func_800DA3B8(i + 0x53E, func_800DA298(0x43));
+    flag_setValue(i + 0x53E, flag_getValue(0x43));
 }
 
 // Jukebox main update: dialog, menu updates and music playback.
@@ -433,9 +433,9 @@ void func_80800DA4_chmusicmenu(Actor *actor)
     switch (actor->unk70_10) {
         case 4:
             if (func_8010C500(actor)) {
-                if (!func_800DA298(0x3E1)) {
+                if (!flag_getValue(0x3E1)) {
                     func_80800930_chmusicmenu(actor, 5);
-                    func_800DA544(0x3E1);
+                    flag_setValueTrue(0x3E1);
                     return;
                 }
                 if (func_80016B30(0, 1)) {
@@ -444,7 +444,7 @@ void func_80800DA4_chmusicmenu(Actor *actor)
             }
             break;
         case 2:
-            if (actor->unk64_19 && func_800D90A4((f32 *) actor->actorData + 5)) {
+            if (actor->unk64_19 && timer_reachedZero_dupe((f32 *) actor->actorData + 5)) {
                 func_80800560_chmusicmenu(actor, actor->unk74_7, 0.0f);
                 actor->unk64_19 = 0;
             }
@@ -453,11 +453,11 @@ void func_80800DA4_chmusicmenu(Actor *actor)
                 if (func_800FCCD4(actor->unk74_7) && !actor->unk64_19) {
                     func_80800400_chmusicmenu(actor);
                 }
-                if (func_800D90A4(&actor->unk58)) {
+                if (timer_reachedZero_dupe(&actor->unk58)) {
                     func_80800000_chmusicmenu(actor);
                 }
             }
-            _gcnewoption_entrypoint_0(func_80100094(actor, 1));
+            _gcnewoption_entrypoint_0(actor_getAdditionalMem(actor, 1));
             break;
         case 3:
             func_80800930_chmusicmenu(actor, 4);
@@ -465,7 +465,7 @@ void func_80800DA4_chmusicmenu(Actor *actor)
         case 7:
             if (func_8010C500(actor)) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1048, 0xF, actor->position, 0x6F);
-                func_800DA544(0x344);
+                flag_setValueTrue(0x344);
                 func_80800930_chmusicmenu(actor, 6);
             }
     }
@@ -494,7 +494,7 @@ void func_80800F98_chmusicmenu(Actor *actor, void *unk_1)
         }
         func_80101870(actor, unk_1);
     } else {
-        menu = func_80100094(actor, 1);
+        menu = actor_getAdditionalMem(actor, 1);
         if (menu != NULL)
             _gcnewoption_entrypoint_1(menu, unk_1);
     }
@@ -535,8 +535,8 @@ int func_808010C4_chmusicmenu(Actor *actor, s32 msg, s32 data)
     s32 active;
     switch (msg) {
         case 0x95:
-            if (!func_800D3E40(5) || !func_800DA298(0xC0) || _glcutDll_entrypoint_20())
-                func_800FFAB0(actor);
+            if (!cheat_isActive(5) || !flag_getValue(0xC0) || _glcutDll_entrypoint_20())
+                actor_mark_delete(actor);
             else
                 ((ByteBf65 *) actor)->f &= ~1;
             return 1;
@@ -547,18 +547,18 @@ int func_808010C4_chmusicmenu(Actor *actor, s32 msg, s32 data)
                 count = 0;
                 if ((u32) *(u16 *) ((u8 *) actor + 0x76) >> 7 != 0x33) {
                     for (i = 0; i < 14; i++) {
-                        if (!func_800DA298(i + 1))
+                        if (!flag_getValue(i + 1))
                             candidates[count++] = i;
                     }
                     if (count == 0) {
                         for (i = 0; i < 14; i++) {
-                            func_800DA524(i + 1);
+                            flag_setValueFalse(i + 1);
                         }
-                        i = func_800DC128(0, 14);
+                        i = rand_iBounded(0, 14);
                     } else
-                        i = candidates[func_800DC128(0, count)];
+                        i = candidates[rand_iBounded(0, count)];
                     anim_id = i + 1;
-                    func_800DA544(anim_id);
+                    flag_setValueTrue(anim_id);
                     func_80102424(actor, anim_id);
                 }
             }

@@ -77,7 +77,7 @@ u32 gclevel_entrypoint_3(u32 level)
     if (entry == NULL) {
         return 1;
     }
-    return func_800DA298(*(u16 *) ((u8 *) entry + 2));
+    return flag_getValue(*(u16 *) ((u8 *) entry + 2));
 }
 
 // Pushes or updates the return point after a level change.
@@ -136,11 +136,11 @@ s32 func_80800270_gclevel(s32 map, s32 exit_id, s32 level)
     }
     rule_map = rule->map;
     if (rule_map == -1) {
-        func_800DA544(rule->flag);
+        flag_setValueTrue(rule->flag);
     } else if (map == rule_map && (exit_id == rule->exit_a || exit_id == rule->exit_b)) {
-        func_800DA544(rule->flag);
+        flag_setValueTrue(rule->flag);
     } else {
-        return func_800DA298(rule->flag);
+        return flag_getValue(rule->flag);
     }
     return 1;
 }

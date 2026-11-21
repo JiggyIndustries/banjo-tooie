@@ -45,7 +45,7 @@ typedef struct {
     u8 values[32];
 } ExpressionJoint_suexpressjoint_entrypoint_3;
 extern f32 func_800F15F8(f32, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void *func_801040A8(s32);
 extern void *func_800AE6BC(void *);
 extern void func_800E0AFC(void *, s32, f32, f32, f32, f32);
@@ -144,7 +144,7 @@ void suexpressjoint_entrypoint_3(s32 unk_0, ExpressionJoint_suexpressjoint_entry
             joint->timer = 0.05f;
         }
         if (joint->timer > 0.0f) {
-            joint->timer = joint->timer - func_800D8FF8();
+            joint->timer = joint->timer - time_getDelta();
         } else if (joint->timer < 0.0f) {
             row = D_80801818_suexpressjoint[joint->preset].default_row;
             joint->timer = 0.0f;

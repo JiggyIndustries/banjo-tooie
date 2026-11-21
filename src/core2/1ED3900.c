@@ -71,7 +71,7 @@ typedef struct {
     f32 timer; // auto-hide countdown in seconds
     void *handle;
 } EntryFA2C0;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void _scinfobar_entrypoint_2(void *);
 extern s32 _scinfobar_entrypoint_21(void *);
 extern s32 D_801239B4;
@@ -259,7 +259,7 @@ void func_800FA2C0(void)
     // Matching: one-element array for the frame delta, needed for the match.
     f32 dt[1];
     s32 dist;
-    dt[0] = func_800D8FF8();
+    dt[0] = time_getDelta();
     for (i = 0; i < 48; i++) {
         if (D_80123880[i].e2.active == 1 &&
             func_800FA874(i, D_80123880[i].e2.sub_type)) {

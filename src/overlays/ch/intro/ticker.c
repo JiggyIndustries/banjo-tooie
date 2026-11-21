@@ -18,7 +18,7 @@ extern void _glintrosyncDll_entrypoint_2(f32);
 extern void _glcutDll_entrypoint_14(s32);
 extern void _glcutDll_entrypoint_24(s32, s32, s32);
 extern f32 func_800D9004(void);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void _glintrosyncDll_entrypoint_4(f32);
 typedef struct {
     s16 map;
@@ -33,7 +33,7 @@ void func_80800000_chintroticker(Actor *actor)
     s32 i;
     s32 map;
 
-    map = func_800EA05C();
+    map = map_getCurrent();
     for (i = 0; i < 15; i++) {
         if (D_80800830_chintroticker[i].map == map) {
             if (D_80800830_chintroticker[i].music != -1) {
@@ -116,20 +116,20 @@ s32 map;
             case 5:
                 break;
             case 1:
-                if (func_800167F4())
+                if (controller_getError())
                     _chattract_entrypoint_1(3);
                 break;
             case 2:
-                func_800DA544(0x578);
+                flag_setValueTrue(0x578);
                 break;
             case 3:
-                func_800DA524(0x360);
-                func_800DA524(0x3B);
+                flag_setValueFalse(0x360);
+                flag_setValueFalse(0x3B);
                 break;
             case 4:
-                func_800DA544(0x360);
-                func_800DA524(0x3B);
-                func_800DA524(0x578);
+                flag_setValueTrue(0x360);
+                flag_setValueFalse(0x3B);
+                flag_setValueFalse(0x578);
         }
     }
 }
@@ -145,19 +145,19 @@ void func_80800254_chintroticker(actor) u8 *actor;
     group = (u8) offset >> 4;
     switch (group) {
         case 2:
-            func_800DA524(0x578);
+            flag_setValueFalse(0x578);
             return;
 
         case 3:
-            func_800DA544(0x360);
-            func_800DA524(0x3B);
+            flag_setValueTrue(0x360);
+            flag_setValueFalse(0x3B);
             return;
 
         case 4:
-            func_800DA524(0x360);
-            func_800DA544(0x3B);
-            func_800DA524(0x1A5);
-            func_800DA544(0x578);
+            flag_setValueFalse(0x360);
+            flag_setValueTrue(0x3B);
+            flag_setValueFalse(0x1A5);
+            flag_setValueTrue(0x578);
 
         case 0:
 
@@ -171,14 +171,14 @@ void func_808002DC_chintroticker(Actor *actor)
     s32 i;
     s32 map;
 
-    map = func_800EA05C();
+    map = map_getCurrent();
     for (i = 0; i < 1; i++) {
         if (map == D_808008C0_chintroticker[i]) {
             _glintrosyncDll_entrypoint_2(0.0f);
         }
     }
     if (!func_808000B0_chintroticker(actor, map)) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     } else {
         func_80800188_chintroticker(actor, map);
         if (_glcutDll_entrypoint_18() == 0x68) {
@@ -272,7 +272,7 @@ void func_808005AC_chintroticker(Actor *actor)
     s32 map;
     s32 i;
 
-    map = func_800EA05C();
+    map = map_getCurrent();
     if (func_800DA9E4(0, 0)) {
         for (i = 0; i < 28; i++) {
             if (map == D_808008C4_chintroticker[i].map) {
@@ -282,7 +282,7 @@ void func_808005AC_chintroticker(Actor *actor)
     }
     switch (actor->unk79_4) {
         case 1:
-            if (func_800DA298(0xD56) && !func_800A8264() && func_80015FA0(0) == 1) {
+            if (flag_getValue(0xD56) && !func_800A8264() && func_80015FA0(0) == 1) {
                 _gcfrontend_entrypoint_10();
             }
             break;
@@ -293,7 +293,7 @@ void func_808005AC_chintroticker(Actor *actor)
     }
     _glintrosyncDll_entrypoint_4(func_800D9004());
     *(f32 *) ((u8 *) actor + 0x28) += func_800D9004();
-    *(f32 *) ((u8 *) actor + 0x2C) += func_800D8FF8();
+    *(f32 *) ((u8 *) actor + 0x2C) += time_getDelta();
 }
 
 void *chintroticker_entrypoint_0()

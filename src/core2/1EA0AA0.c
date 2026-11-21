@@ -12,7 +12,7 @@ typedef struct {
     u8 pad_0[4];
     E_C71B0 *unk_4;
 } S_C71B0;
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 D_8011A8A0[];
 extern void func_800FF000(s32);
 extern s32 _gccubesearch_entrypoint_14(s32, s32);
@@ -40,7 +40,7 @@ f32 func_800C71B0(s32 marker, f32 default_scale)
     if (param == 50) {
         scale = default_scale;
     } else {
-        scale = func_800F10B4((f32) param, 50.0f, 100.0f, 0.0f, 1.0f);
+        scale = ml_map_f((f32) param, 50.0f, 100.0f, 0.0f, 1.0f);
     }
     return scale;
 }

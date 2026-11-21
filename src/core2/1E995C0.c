@@ -15,7 +15,7 @@ extern void func_800DE448(f32 *, f32 *, f32, void *, s32);
 extern s32 func_800EA340(void);
 extern void _glid_entrypoint_6(s32, s32);
 extern void _glid_entrypoint_5(s32, s32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 D_80128778[];
 extern void func_800DBEFC(s32, s32, s32);
 
@@ -115,7 +115,7 @@ void func_800BFF4C()
 // Advances the sky timer by the frame delta.
 void func_800BFF70(void)
 {
-    ((f32 *) D_80128770.arr)[0x4D] += func_800D8FF8();
+    ((f32 *) D_80128770.arr)[0x4D] += time_getDelta();
 }
 
 int func_800BFFA0(s32 param_0)

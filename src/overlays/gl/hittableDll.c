@@ -204,7 +204,7 @@ HittableMarker *marker;
             type = marker->local_0;
             if (func_800F52B8(type) == 6)
                 return -1;
-            if (func_800F64A4(type, 0x42000))
+            if (character_includedInTransformMask(type, 0x42000))
                 return -1;
         }
         return marker->local_1;

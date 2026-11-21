@@ -89,10 +89,10 @@ void func_808001C0_bawobble(PlayerState *self, f32 weight)
     s32 i;
 
     func_800E0AF0(bone_list, 1.0f);
-    func_800D91B8(&self->wobble->unk8);
+    timer_countUp(&self->wobble->unk8);
     for (i = 0; i < 3; i++) {
         scale[i] = func_800F101C(self->wobble->unk8 + (0.2f * (f32) i) * 0.25f, 0.2f);
-        scale[i] = func_800F1214(scale[i], self->wobble->unk0, self->wobble->unk4);
+        scale[i] = ml_mapNormal_f(scale[i], self->wobble->unk0, self->wobble->unk4);
     }
     func_800E0B8C(bone_list, 3, weight, scale[0], scale[1], scale[2]);
 }
@@ -108,15 +108,15 @@ void bawobble_entrypoint_8(PlayerState *self)
 
     switch (self->wobble->unk1C) {
         case 2:
-            func_800D9078(&self->wobble->unk18);
-            weight = func_800F10B4(self->wobble->unk18, 0.0f, self->wobble->unk10, 1.0f, 0);
+            timer_reachedZero(&self->wobble->unk18);
+            weight = ml_map_f(self->wobble->unk18, 0.0f, self->wobble->unk10, 1.0f, 0);
             if ((weight == 1.0f) && self->wobble->unk1D) {
                 func_80800008_bawobble(self, 3);
             }
             break;
         case 3:
-            func_800D9078(&self->wobble->unk18);
-            weight = func_800F10B4(self->wobble->unk18, 0.0f, self->wobble->unk14, 0, 1.0f);
+            timer_reachedZero(&self->wobble->unk18);
+            weight = ml_map_f(self->wobble->unk18, 0.0f, self->wobble->unk14, 0, 1.0f);
             if ((weight == 0.0f)) {
                 func_8080004C_bawobble(self, 1);
             }

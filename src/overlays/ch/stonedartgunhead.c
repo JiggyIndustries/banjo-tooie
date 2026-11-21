@@ -18,7 +18,7 @@ extern s32 _gspropctrl_entrypoint_12(s32);
 extern s32 _gspropctrl_entrypoint_13(s32);
 extern Actor *func_801084B0(s32, Actor **);
 extern f32 func_800F1828(f32 *, f32 *);
-extern f32 func_80013728(f32);
+extern f32 ml_absNormalizeAngle_f(f32);
 extern u8 D_80800E78_chstonedartgunhead[];
 typedef struct {
     u8 pad_0[0x18];
@@ -37,13 +37,13 @@ typedef struct {
     u32 pad_2 : 13;
 } DartMarkerFlags;
 extern void *D_80800F10_chstonedartgunhead;
-extern void func_800EE7F8(int, int);
+extern void ml_vec3f_copy(int, int);
 typedef union {
     s32 word;
     Unk80132ED0 *marker;
 } DartgunEventPayload;
 extern int D_80800FB0_chstonedartgunhead[];
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void func_80101EE4(Actor *, f32);
 extern s32 func_800E3AA4(f32);
 typedef struct {
@@ -55,12 +55,12 @@ extern u8 D_80800E80_chstonedartgunhead[];
 extern u8 D_80800E8C_chstonedartgunhead[];
 extern u8 D_80800E9C_chstonedartgunhead[];
 extern u8 D_80800EAC_chstonedartgunhead[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_8010C820(Actor *, s32, s32);
 extern void func_80108B04(Actor *, s32);
-extern int func_800D9078(f32 *);
+extern int timer_reachedZero(f32 *);
 extern f32 func_8010CD28(Actor *);
-extern f32 func_800F11E4(f32, f32, f32, f32, f32);
+extern f32 ml_mapRangeUnsafe_f(f32, f32, f32, f32, f32);
 extern s32 func_80101E14(Actor *, f32);
 extern f32 func_80101F24(Actor *);
 extern s32 func_8010CB0C(f32 *, s32, s32, s32);
@@ -88,8 +88,8 @@ extern int D_80800EE0_chstonedartgunhead[];
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
 extern void func_800C4104(s32, f32, s32, f32 *, f32, f32);
-extern void func_800EF214(f32 *, f32, f32, f32);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern u8 D_80800F58_chstonedartgunhead[];
 extern u8 D_80800FA0_chstonedartgunhead[];
 extern void func_80105834(), func_80107C2C(), func_80108ED0(), func_80800000_chstonedartgunhead(),
@@ -122,7 +122,7 @@ void func_808000A8_chstonedartgunhead(Actor *actor)
     dart->position[1] += 104.0f * actor->scale;
     func_8010D254(player_pos);
     player_pos[1] += 60.0f;
-    dart->rotation[0] = func_80013728(func_800F1828(dart->position, player_pos));
+    dart->rotation[0] = ml_absNormalizeAngle_f(func_800F1828(dart->position, player_pos));
     if (dart->rotation[0] > 10.0f) {
         dart->rotation[0] = 10.0f;
     } else if (dart->rotation[0] < -10.0f) {
@@ -135,7 +135,7 @@ void func_808001B4_chstonedartgunhead(Actor *actor)
 {
     s32 prev_yaw;
     prev_yaw = actor->rotation[1];
-    actor->rotation[1] = func_800136E4(
+    actor->rotation[1] = ml_normalizeAngle_f(
         actor->rotation[1] + *(f32 *) &actor->actorData[5] * *(f32 *) &actor->actorData[6]);
     if (prev_yaw != (s32) actor->rotation[1]) {
         *(f32 *) &actor->actorData[7] = 0.2f;
@@ -286,13 +286,13 @@ void func_80800364_chstonedartgunhead(Actor *actor)
             }
     }
     if (0.0f < AF(actor, 7)) {
-        audio_pitch = func_800F11E4(AF(actor, 6), 0.0f, 87.0f, 0.7f, 1.0f);
+        audio_pitch = ml_mapRangeUnsafe_f(AF(actor, 6), 0.0f, 87.0f, 0.7f, 1.0f);
         _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
                                         D_80800EAC_chstonedartgunhead);
         _subaddieaudioloop_entrypoint_0(actor, *(s32 *) &audio_pitch);
-        AF(actor, 7) -= func_800D8FF8();
+        AF(actor, 7) -= time_getDelta();
     }
-    func_800D9078(&actor->unk58);
+    timer_reachedZero(&actor->unk58);
 }
 
 // Crumble particles in four layers, rumble sound, despawn.
@@ -306,7 +306,7 @@ s32 param_1;
     s32 particle;
     scale = actor->scale;
     func_800EC398(param_1, unk_0);
-    func_800EE7F8(pos, actor->position);
+    ml_vec3f_copy(pos, actor->position);
     pos[1] += 70.0f * scale;
     for (i = 0; i != 4; i++) {
         particle = func_800BABB8(0, pos, unk_0, scale, &D_80800EBC_chstonedartgunhead);
@@ -317,7 +317,7 @@ s32 param_1;
         scale -= 0.19f;
     }
     func_800C4104(0x413, 0.7f, 0x7D00, actor->position, 1250.0f, 2500.0f);
-    func_800FFAB0(actor);
+    actor_mark_delete(actor);
 }
 
 s32 func_80800AA4_chstonedartgunhead(Actor *actor, s32 message_id, StoneDartEvent param_2)
@@ -365,7 +365,7 @@ void func_80800BE8_chstonedartgunhead(struct Actor *actor)
 {
     int dst;
     dst = (int) actor + 0x18;
-    func_800EE7F8(dst, (int) actor + 4);
+    ml_vec3f_copy(dst, (int) actor + 4);
     actor->unk58 = 4.0f;
 }
 
@@ -373,14 +373,14 @@ void func_80800C28_chstonedartgunhead(Actor *actor)
 {
     switch (actor->unk70_10) {
         case 1:
-            func_800EF214(actor->position, actor->rotation[0], actor->rotation[1],
-                          *(f32 *) ((u8 *) actor + 0x24) * func_800D8FF8());
-            if (func_800EEB40((f32 *) actor->actorData, actor->position) > 22500.0f) {
+            ml_translateAngleDist_3D(actor->position, actor->rotation[0], actor->rotation[1],
+                          *(f32 *) ((u8 *) actor + 0x24) * time_getDelta());
+            if (ml_vec3f_distance_sq((f32 *) actor->actorData, actor->position) > 22500.0f) {
                 func_80101FDC(actor, 10);
             }
             break;
         case 10:
-            if (func_800D9078(&actor->unk58) || func_8010B990(actor, 0x100006)) {
+            if (timer_reachedZero(&actor->unk58) || func_8010B990(actor, 0x100006)) {
                 func_80102424(actor, 9);
             }
             break;
@@ -388,7 +388,7 @@ void func_80800C28_chstonedartgunhead(Actor *actor)
             func_800BBCB8(actor->position, 0, actor->scale, 2, D_80800F58_chstonedartgunhead);
             _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                              D_80800FA0_chstonedartgunhead);
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
 }
 

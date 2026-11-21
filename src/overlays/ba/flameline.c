@@ -3,12 +3,12 @@
 #include "common.h"
 
 extern s32 D_80800784_baflameline[];
-extern s32 func_800EE7F8(s32);
-extern void func_800EF2A0(int);
+extern s32 ml_vec3f_copy(s32);
+extern void ml_vec3f_normalizeMagnitude(int);
 extern s32 D_808006F0_baflameline[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800DC178(f32, f32);
-extern void func_800EFA20(f32 *, f32 *, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern void func_800BA77C();
 typedef struct {
@@ -45,12 +45,12 @@ void baflameline_entrypoint_1(u8 *player)
     u8 *beam;
     emitter = func_800B53A4(0xE);
     beam = *(u8 **) (player + 0x84);
-    func_800EFA20(end, (f32 *) (beam + 0xC), *(f32 *) (beam + 0x18));
-    func_800EF04C(end, *(void **) (player + 0x84));
+    ml_getScaledVec3f(end, (f32 *) (beam + 0xC), *(f32 *) (beam + 0x18));
+    ml_vec3f_add(end, *(void **) (player + 0x84));
     for (i = 0; i < 7; i++) {
         func_800EFE50(pos, *(void **) (player + 0x84), end,
-                      func_800F10B4((i + 0.5f) / 7.0f, 0.0f, 1.0f, 0.2f, 1.0f));
-        func_800BA77C(emitter, 0, 0, (s16) (s32) func_800DC178(0.0f, 359.0f));
+                      ml_map_f((i + 0.5f) / 7.0f, 0.0f, 1.0f, 0.2f, 1.0f));
+        func_800BA77C(emitter, 0, 0, (s16) (s32) rand_fBounded(0.0f, 359.0f));
         func_800BABB8(emitter, pos, NULL, 1.0, &D_808006F0_baflameline);
     }
 }
@@ -60,9 +60,9 @@ void func_80800184_baflameline(FlameLineOwner31 *player, f32 *pos)
 {
     f32 vel[3];
 
-    func_800EFA20(vel, player->data->dir, player->data->length / 0.3f);
+    ml_getScaledVec3f(vel, player->data->dir, player->data->length / 0.3f);
     vel[1] -= (player->data->length / 0.3f) * 0.1f;
-    func_800BA77C(player->data->emitter, 0, 0, (s16) func_800DC178(0.0f, 359.0f));
+    func_800BA77C(player->data->emitter, 0, 0, (s16) rand_fBounded(0.0f, 359.0f));
     func_800BA930(player->data->emitter, (s16) vel[0], (s16) vel[1], (s16) vel[2],
                   (s16) vel[0], (s16) vel[1], (s16) vel[2]);
     func_800BABB8(player->data->emitter, pos, 0, 1.0f, &D_80800738_baflameline);
@@ -88,8 +88,8 @@ void baflameline_entrypoint_2(u8 *player)
 // Sets up the beam data, the emitter, the light and the looping sound.
 void baflameline_entrypoint_3(u8 *player)
 {
-    func_800EFD24(*(u8 **) ((s8 *) player + 0x84));
-    func_800EFD24(*(u8 **) ((s8 *) player + 0x84) + 0xC);
+    ml_vec3f_clear(*(u8 **) ((s8 *) player + 0x84));
+    ml_vec3f_clear(*(u8 **) ((s8 *) player + 0x84) + 0xC);
     *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x84) + 0x18) = 1.0f;
     *(s32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x84) + 0x1C) = func_800B53A4(0x28);
     func_800B5534(*(s32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x84) + 0x1C));
@@ -106,13 +106,13 @@ void baflameline_entrypoint_3(u8 *player)
 
 s32 baflameline_entrypoint_4(s32 player)
 {
-    return func_800EE7F8(*(s32 *) (player + 0x84));
+    return ml_vec3f_copy(*(s32 *) (player + 0x84));
 }
 
 int baflameline_entrypoint_5(Actor *player)
 {
-    func_800EE7F8(*(int *) ((char *) player + 0x84) + 0xC);
-    func_800EF2A0(*(int *) ((char *) player + 0x84) + 0xC);
+    ml_vec3f_copy(*(int *) ((char *) player + 0x84) + 0xC);
+    ml_vec3f_normalizeMagnitude(*(int *) ((char *) player + 0x84) + 0xC);
 }
 
 // Sets the beam length.
@@ -136,10 +136,10 @@ void baflameline_entrypoint_7(u8 *player)
             func_800C8FE0(*(s32 *) (beam + 0x24), 0);
         }
     } else {
-        func_800EFA20(end, (f32 *) (beam + 0xC), *(f32 *) (beam + 0x18));
-        func_800EF04C(end, *(u8 **) (player + 0x84));
+        ml_getScaledVec3f(end, (f32 *) (beam + 0xC), *(f32 *) (beam + 0x18));
+        ml_vec3f_add(end, *(u8 **) (player + 0x84));
         func_800C3058((*(u8 **) (player + 0x84))[0x20],
-                      (s32) func_800F10B4(*(f32 *) (*(u8 **) (player + 0x84) + 0x18), 0.0f, 300.0f,
+                      (s32) ml_map_f(*(f32 *) (*(u8 **) (player + 0x84) + 0x18), 0.0f, 300.0f,
                                           5000.0f, 32000.0f));
         func_800C35E8((*(u8 **) (player + 0x84))[0x20], end);
         func_800C3BDC((*(u8 **) (player + 0x84))[0x20]);
@@ -155,9 +155,9 @@ void baflameline_entrypoint_7(u8 *player)
                           (u8 *) &D_80800798_baflameline + func_8001210C(1) * 12);
         }
         for (i = 0; i < 2; i++) {
-            func_800EFE50(pos, *(u8 **) (player + 0x84), end, func_800DC178(0.0f, 0.1f));
+            func_800EFE50(pos, *(u8 **) (player + 0x84), end, rand_fBounded(0.0f, 0.1f));
             func_80800184_baflameline(player, pos);
-            func_800EFE50(pos, *(u8 **) (player + 0x84), end, func_800DC178(0.0f, 0.1f));
+            func_800EFE50(pos, *(u8 **) (player + 0x84), end, rand_fBounded(0.0f, 0.1f));
             func_80800184_baflameline(player, pos);
         }
         for (i = 0; i < 3; i++) {

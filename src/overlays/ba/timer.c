@@ -24,7 +24,7 @@ int batimer_decrement(PlayerState *self, s32 id)
         return 0;
     }
 
-    self->timer->unk0[id] = func_800F0E00(0.0f, self->timer->unk0[id] - func_800D8FF8());
+    self->timer->unk0[id] = ml_max_f(0.0f, self->timer->unk0[id] - time_getDelta());
     return (self->timer->unk0[id] == 0.0f);
 }
 
@@ -32,7 +32,7 @@ int batimer_decrement(PlayerState *self, s32 id)
 void batimer_increment(PlayerState *self, s32 id)
 {
     self->timer->unk3C[id] = self->timer->unk0[id];
-    self->timer->unk0[id] += func_800D8FF8();
+    self->timer->unk0[id] += time_getDelta();
 }
 
 f32 batimer_get(PlayerState *self, s32 id)

@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern Actor *func_80106790(Unk80132ED0 *);
-extern s16 *func_80100368(Actor *);
+extern s16 *actor_getActorData(Actor *);
 void sueggmisc_entrypoint_2();
 
 // Is this prop/marker an egg, or an actor of the egg's own id?
@@ -23,7 +23,7 @@ s32 sueggmisc_entrypoint_0(Unk80132ED0 *prop)
             return 1;
         case 0x26F:
         case 0x270:
-            return (prop->unk24 >> 22) == *func_80100368(func_80106790(prop));
+            return (prop->unk24 >> 22) == *actor_getActorData(func_80106790(prop));
     }
     return 0;
 }
@@ -39,9 +39,9 @@ void sueggmisc_entrypoint_1(u8 *actor)
     // Matching: the extra copy of the egg type is needed for the match.
     egg_type_copy = egg_type;
     sueggmisc_entrypoint_2(actor + 4, egg_type);
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     func_800F7664(player, _gcegg_entrypoint_5(egg_type_copy), 1);
-    func_800FFAB0(actor);
+    actor_mark_delete(actor);
 }
 
 // Sparkle and jingle for the egg type.
@@ -55,5 +55,5 @@ s32 egg_type;
 // Turn off homing eggs (sets flag 0xA31).
 s32 sueggmisc_entrypoint_3(void)
 {
-    func_800DA544(0xA31);
+    flag_setValueTrue(0xA31);
 }

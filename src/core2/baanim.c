@@ -51,10 +51,10 @@ void __baanim_update_scaleToHorizontalVelocity(PlayerState *player)
     scale = player->anim->scalable_duration ? player->anim->duration_scale : 1.0f;
     func_8009BB24(player, velocity);
     speed = sqrtf(velocity[0] * velocity[0] + velocity[2] * velocity[2]);
-    relative_duration = func_800F1198(speed, player->anim->speed_min, player->anim->speed_max,
+    relative_duration = ml_mapRange_f(speed, player->anim->speed_min, player->anim->speed_max,
                          player->anim->duration_relative_min * scale,
                          player->anim->duration_relative_max * scale);
-    duration = func_800F0D50(relative_duration, player->anim->duration_min, player->anim->duration_max);
+    duration = ml_clamp_f(relative_duration, player->anim->duration_min, player->anim->duration_max);
     anctrl_setDuration(player->anim->anctrl, duration);
     func_8008ADE4(player->anim->anctrl);
 }
@@ -66,9 +66,9 @@ void __baanim_update_scaleToVerticalVelocity(PlayerState *player)
     f32 duration;
 
     speed = mlAbsF(baphysics_get_vertical_velocity(player));
-    relative_duration = func_800F1198(speed, player->anim->speed_min, player->anim->speed_max,
+    relative_duration = ml_mapRange_f(speed, player->anim->speed_min, player->anim->speed_max,
                          player->anim->duration_relative_min, player->anim->duration_relative_max);
-    duration = func_800F0D50(relative_duration, player->anim->duration_min, player->anim->duration_max);
+    duration = ml_clamp_f(relative_duration, player->anim->duration_min, player->anim->duration_max);
     anctrl_setDuration(player->anim->anctrl, duration);
     func_8008ADE4(player->anim->anctrl);
 }
@@ -97,12 +97,12 @@ void __baanim_applyBottlesBonus(s32 pose, s32 player_id)
     PlayerState *player;
     static s32 D_80126CD0;
 
-    player = func_800F53D0(player_id);
+    player = character_getPlayerState(player_id);
 
     func_80098218(player, pose);
     func_800DFC20(pose, player->anim->unkE, player->anim->unk10);
     if (player->anim->unkC) {
-        func_800EFD24(scale);
+        ml_vec3f_clear(scale);
         func_800DFFA0(pose, player->anim->unkE, scale);
     }
     phase = func_800A8258();
@@ -214,7 +214,7 @@ void __baanim_applyBottlesBonus(s32 pose, s32 player_id)
 
     void func_8008C958(PlayerState * player, f32 unk_0[3])
     {
-        func_800EE7F8(unk_0, player->anim->unk10);
+        ml_vec3f_copy(unk_0, player->anim->unk10);
     }
 
     void func_8008C984(PlayerState * player, s32 bone_index)

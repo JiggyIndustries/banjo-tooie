@@ -105,7 +105,7 @@ int func_800B46B0(s16 *emitter, f32 *particle, f32 *probe, f32 *pos)
 void func_800B4790(Struct800B4790Emitter *emitter)
 {
     Struct800B4790Particle *particle;
-    f32 dt = func_800D8FF8();
+    f32 dt = time_getDelta();
     f32 t;
     s32 i;
     f32 pos[3];
@@ -174,7 +174,7 @@ void func_800B4790(Struct800B4790Emitter *emitter)
                     particle->pos[1] =
                         _idwater_entrypoint_1(emitter->water_source) + emitter->water_offset;
                 }
-                func_800EE88C(pos, particle->pos);
+                ml_vec3s_to_vec3f(pos, particle->pos);
                 if ((emitter->flags & 0x1000) && (particle->visible_latch == 0)) {
                     rare_memcpy(particle, --emitter->live_end, sizeof(Struct800B4790Particle));
                     if (emitter->spawn_mode == 1) {
@@ -183,10 +183,10 @@ void func_800B4790(Struct800B4790Emitter *emitter)
                 } else {
                     particle->visible_latch = 0;
                     if (particle->bounces > 0) {
-                        func_800EFA4C(probe, (f32) particle->pos[0],
+                        ml_vec3f_assign_value(probe, (f32) particle->pos[0],
                                       (f32) particle->pos[1] + 50.0f, (f32) particle->pos[2]);
                         hit = func_800B46B0(emitter, particle, probe, pos);
-                        func_800EE940(particle->pos, pos);
+                        ml_vec3f_to_vec3s(particle->pos, pos);
                         if (hit != 0) {
                             if (emitter->bounce_sound != 0) {
                                 intensity = mlAbsF((f32) particle->vel[1]) * 0.1f;
@@ -197,7 +197,7 @@ void func_800B4790(Struct800B4790Emitter *emitter)
                                 if (D_80127F14 == 0.0f) {
                                     func_800C3FC0(
                                         emitter->bounce_sound,
-                                        func_800DC178(emitter->pitch_min, emitter->pitch_max),
+                                        rand_fBounded(emitter->pitch_min, emitter->pitch_max),
                                         (s32) ((f32) emitter->volume * intensity));
                                     D_80127F14 = 0.25f;
                                 }
@@ -252,7 +252,7 @@ void func_800B4790(Struct800B4790Emitter *emitter)
             case 0:
                 emitter->spawn_timer -= dt;
                 if (emitter->spawn_timer <= 0.0f) {
-                    emitter->spawn_timer = func_800DC178(emitter->interval_min, emitter->interval_max);
+                    emitter->spawn_timer = rand_fBounded(emitter->interval_min, emitter->interval_max);
                     {
                         if (emitter->live_end < emitter->spawn_limit) {
                             func_800B9B50(emitter, emitter->live_end++);
@@ -264,7 +264,7 @@ void func_800B4790(Struct800B4790Emitter *emitter)
             case 1:
                 emitter->spawn_timer -= dt;
                 if (emitter->spawn_timer <= 0.0f) {
-                    emitter->spawn_timer = func_800DC178(emitter->interval_min, emitter->interval_max);
+                    emitter->spawn_timer = rand_fBounded(emitter->interval_min, emitter->interval_max);
                     {
                         if ((emitter->spawn_limit - emitter->live_end) > 0) {
                             func_800B9B50(emitter, emitter->live_end++);
@@ -313,10 +313,10 @@ void func_800B50F0(void)
     s32 i;
     u8 *emitter;
     u8 *finished;
-    if (D_80127F14 < func_800D8FF8()) {
+    if (D_80127F14 < time_getDelta()) {
         D_80127F14 = 0.0f;
     } else {
-        D_80127F14 -= func_800D8FF8();
+        D_80127F14 -= time_getDelta();
     }
     if (D_80127F10 != 0) {
         i = 0;

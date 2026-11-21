@@ -6,17 +6,17 @@
 #include "macros.h"
 
 #define OD(n) (((f32 *) param_0->actorData)[n])
-extern void func_800EF3DC(f32 *, f32 *);
+extern void ml_vec3f_subtract(f32 *, f32 *);
 extern s32 func_800AA194(void);
 extern void _sumultiscore_entrypoint_1(s32 *, s32 *, s32);
 extern void func_800AA220(s32, s32);
 extern void _gczoombox_entrypoint_27(s32, void *);
 extern int func_80101E4C(Actor *, void *);
-extern s32 func_800D9078(f32 *);
+extern s32 timer_reachedZero(f32 *);
 extern s32 func_80016B30(s32, s32);
 extern s32 func_800AA0D0(void);
 extern void func_8010114C(Unk80132ED0 *, s32, s32);
-extern void func_800FFAB0(Actor *);
+extern void actor_mark_delete(Actor *);
 extern void func_800E39A8(f32 *, f32 *);
 extern void func_80102EC0(), func_80107C2C(), func_80800D74_chgameselect();
 typedef struct {
@@ -72,17 +72,17 @@ extern void func_800AA1A0(void);
 extern void func_800C9DAC(f32, void (*)(void));
 extern void func_800C9E20(f32, u32 *, u32, u32);
 extern void func_800C9F48(f32, void *, s32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800E3980(f32 *);
 extern void func_800E39D8(f32 *, f32 *);
-extern void func_800EE7B4(f32 *, f32 *, f32 *, f32);
-extern f32 func_800EEAA4(f32 *, f32 *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_scaled_sum(f32 *, f32 *, f32 *, f32);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 extern void func_800F16AC(f32 *, f32 *, f32 *, f32);
 extern void *func_80100074(Actor *, s32, s32);
-extern void *func_80100094(Actor *, u32);
-extern int func_80101180(s32, s32, s32);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern int event_sendToActorsOfType(s32, s32, s32);
 extern Actor *func_80106790();
 extern void heap_free();
 extern int D_80807FD8_chgameselect[];
@@ -181,7 +181,7 @@ typedef union {
 } GameSelectEvent;
 extern s32 D_80808298_chgameselect[];
 extern int D_808082E0_chgameselect[];
-extern void func_800E6A58();
+extern void string_concatChar();
 typedef struct {
     int unk18;
     int unk1C;
@@ -276,10 +276,10 @@ typedef struct {
 } GameSelectState521;
 extern f32 mlAbsF(f32);
 extern void func_80016068(s32, f32 *);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 func_800FF060(f32, f32 *, f32, f32, f32, f32);
-extern void func_800EF174(f32 *, f32 *, f32);
-extern f32 func_800DC178(f32, f32);
+extern void ml_vec3f_translate_scale(f32 *, f32 *, f32);
+extern f32 rand_fBounded(f32, f32);
 extern int func_800C3F48();
 extern int func_80101E14(Actor *, f32);
 extern u8 D_80808288_chgameselect[];
@@ -293,7 +293,7 @@ typedef struct {
     f32 local_1[4];
 } Mass63GameSelectInput;
 extern void _gczoombox_entrypoint_4();
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void func_80101FDC(Actor *, s32);
 void func_80800478_chgameselect();
 void func_808005D4_chgameselect();
@@ -410,7 +410,7 @@ void func_8080015C_chgameselect(Actor *actor)
                 _gcstatusDll_entrypoint_2(unk_0);
             break;
         case 9:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 if (D_8011A3F0)
                     func_80803C80_chgameselect();
                 func_808016E8_chgameselect(actor->actorData[4], actor->unk79_4);
@@ -775,16 +775,16 @@ void func_80800D74_chgameselect(actor) Actor *actor;
 {
     u8 *data;
 
-    data = func_80100094(actor, 0);
-    func_800EFD24(actor->position);
+    data = actor_getAdditionalMem(actor, 0);
+    ml_vec3f_clear(actor->position);
     actor->rotation[0] = 45.0f;
     actor->rotation[2] = 45.0f;
     actor->rotation[1] = 60.0f;
     func_808015DC_chgameselect(actor->unk0, 0);
     actor->unk64_20 = 0;
     ((f32 *) actor->actorData)[7] = 1.0f;
-    func_800EFA4C((f32 *) (data + 0xC8), 0.0f, 0.0f, 1.0f);
-    func_800EF2A0((f32 *) (data + 0xC8));
+    ml_vec3f_assign_value((f32 *) (data + 0xC8), 0.0f, 0.0f, 1.0f);
+    ml_vec3f_normalizeMagnitude((f32 *) (data + 0xC8));
     *(f32 *) (data + 0xD4) = 200.0f;
 }
 
@@ -797,8 +797,8 @@ void func_80800E24_chgameselect(Actor *actor)
     f32 stick[2];
     f32 scratch;
 
-    state = func_80100094(actor, 0);
-    dt = func_800D8FF8();
+    state = actor_getAdditionalMem(actor, 0);
+    dt = time_getDelta();
     if (func_80800D3C_chgameselect(actor->unk3C)) {
         if (actor->unk58 >= 0.0f) {
             actor->unk58 -= dt;
@@ -822,7 +822,7 @@ void func_80800E24_chgameselect(Actor *actor)
                 func_808013C8_chgameselect(actor, actor->unk79_4 - 4);
             }
         }
-        if (func_800DA298(0x64A)) {
+        if (flag_getValue(0x64A)) {
             if (func_80016B30(0, 1) == 1) {
                 func_8010114C(actor->unk3C, 8, actor->unk79_4);
             } else if (func_80016B30(0, 0) == 1) {
@@ -838,7 +838,7 @@ void func_80800E24_chgameselect(Actor *actor)
         if (actor->unk64_19 && !actor->unk64_20) {
             if (((f32 *) actor->actorData)[7] > 0.0f) {
                 dt = 1;
-                scratch = func_800D8FF8();
+                scratch = time_getDelta();
                 ((f32 *) actor->actorData)[7] =
                     ((f32 *) actor->actorData)[7] - dt * scratch;
                 if (((f32 *) actor->actorData)[7] < 0.0f) {
@@ -847,7 +847,7 @@ void func_80800E24_chgameselect(Actor *actor)
             }
         } else if (((f32 *) actor->actorData)[7] < 1.0f) {
             dt = 1;
-            scratch = func_800D8FF8();
+            scratch = time_getDelta();
             ((f32 *) actor->actorData)[7] = ((f32 *) actor->actorData)[7] + dt * scratch;
             if (((f32 *) actor->actorData)[7] > 1.0f) {
                 ((f32 *) actor->actorData)[7] = 1.0f;
@@ -867,7 +867,7 @@ s32 func_808011B4_chgameselect(actor, msg, arg) Actor *actor; s32 msg; s32 arg;
         default:
         return 0;
         case 0x23:
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         for (i = 0; i < 8; i++) {
             if (data[0xC0 + i] != 0) {
                 func_8080145C_chgameselect(data + 0xC8, *(f32 *)(data + 0xD4), ((GsEntry12 *)data)[i].data + 0x60, ((GsEntry12 *)data)[i].data);
@@ -877,7 +877,7 @@ s32 func_808011B4_chgameselect(actor, msg, arg) Actor *actor; s32 msg; s32 arg;
         break;
         case 0x31:
         if (((GsBits74 *)actor)->unk74_21) {
-            data2 = func_80100094(actor, 0);
+            data2 = actor_getAdditionalMem(actor, 0);
             func_80101038(((GsEntry12 *)data2)[arg].data);
             data2[0xC0 + arg] = 1;
             func_8080145C_chgameselect(data2 + 0xC8, *(f32 *)(data2 + 0xD4), ((GsEntry12 *)data2)[arg].data + 0x60, ((GsEntry12 *)data2)[arg].data);
@@ -941,11 +941,11 @@ void func_8080145C_chgameselect(f32 *plane_normal, f32 plane_dist, f32 *out_pos,
     f32 ray_dir[3];
     f32 t;
     func_800E3980(ray_dir);
-    func_800EF3DC(ray_dir, ray_origin);
-    t = func_800EEAA4(ray_dir, plane_normal);
+    ml_vec3f_subtract(ray_dir, ray_origin);
+    t = ml_vec3f_dot_product(ray_dir, plane_normal);
     if (t != 0.0f) {
-        t = (plane_dist - func_800EEAA4(ray_origin, plane_normal)) / t;
-        func_800EE7B4(out_pos, ray_origin, ray_dir, t);
+        t = (plane_dist - ml_vec3f_dot_product(ray_origin, plane_normal)) / t;
+        ml_vec3f_scaled_sum(out_pos, ray_origin, ray_dir, t);
     }
 }
 
@@ -959,12 +959,12 @@ f32 *target;
     f32 dist;
 
     _subaddieskeleton_entrypoint_1(actor, 5, current);
-    func_800EFB24(delta, target, current);
-    dist = func_800EEF94(delta);
+    ml_getdiff_vec3f(delta, target, current);
+    dist = ml_vec3f_magnitude(delta);
     if (dist != 0.0f) {
         speed = func_800FF060(dist, (f32 *) ((u8 *) actor + 0x24), 4000.0f, -4000.0f,
-                                3000.0f, func_800D8FF8());
-        func_800EF174(actor->position, delta, speed / dist);
+                                3000.0f, time_getDelta());
+        ml_vec3f_translate_scale(actor->position, delta, speed / dist);
     }
     return (dist == 0.0f || *(f32 *) ((u8 *) actor + 0x24) < 0.01f) ? 1 : 0;
 }
@@ -1045,17 +1045,17 @@ int func_8080179C_chgameselect(actor) Actor *actor;
     switch (actor->unk79_4) {
         case 4:
         if (func_80101E4C(actor, D_80808288_chgameselect)) {
-            func_800C3F48(((u16)(u32)(func_800DC178(0.7f, 0.8f) * 1023.0f) << 21) + 0xFA4D5);
+            func_800C3F48(((u16)(u32)(rand_fBounded(0.7f, 0.8f) * 1023.0f) << 21) + 0xFA4D5);
         }
         break;
         case 6:
         if (func_80101E14(actor, 0.77f)) {
-            func_800C3F48(((u16)(u32)(func_800DC178(0.9f, 1.1f) * 1023.0f) << 21) + 0xDACD5);
+            func_800C3F48(((u16)(u32)(rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21) + 0xDACD5);
         }
         break;
     }
     if (func_80101E4C(actor, D_80808110_chgameselect + actor->unk79_4 * 0x2C)) {
-        func_800C3F48(((((*((u16 *) (D_80808270_chgameselect + (actor->unk79_4 * 2)))) & 0x7FF) + ((((D_80808280_chgameselect[actor->unk79_4] * 1000) >> 5) & 0x3FF) << 11)) + ((u32)(u16)(u32)(func_800DC178(0.9f, 1.1f) * 1023.0f) << 21)));
+        func_800C3F48(((((*((u16 *) (D_80808270_chgameselect + (actor->unk79_4 * 2)))) & 0x7FF) + ((((D_80808280_chgameselect[actor->unk79_4] * 1000) >> 5) & 0x3FF) << 11)) + ((u32)(u16)(u32)(rand_fBounded(0.9f, 1.1f) * 1023.0f) << 21)));
     }
 }
 
@@ -1069,7 +1069,7 @@ void func_80801AC4_chgameselect(actor) Actor *actor;
         if ((unk_0 = func_80103C94()) != 0) {
             func_800B237C(unk_0, pos, &unk_1);
             func_80101010(pos);
-            if (func_80101180(0x4AB, 0x31, actor->unk79_4)) {
+            if (event_sendToActorsOfType(0x4AB, 0x31, actor->unk79_4)) {
                 actor->unk64_20 = 1;
             }
         }
@@ -1250,7 +1250,7 @@ s32 flag;
         event.local_3.local_2 = 1;
     else
         event.local_3.local_2 = 0;
-    func_80101180(0x4A8, 0x21, event.local_0);
+    event_sendToActorsOfType(0x4A8, 0x21, event.local_0);
 }
 
 int chgameselect_entrypoint_3()
@@ -1301,13 +1301,13 @@ void func_80802248_chgameselect(Actor *actor)
             _gczoombox_entrypoint_16(actor->actorData[4]);
             _gczoombox_entrypoint_9(actor->actorData[4]);
             _gczoombox_entrypoint_11(actor->actorData[4]);
-            func_800E73D4(actor->actorData[3]);
-            func_800E73D4(actor->actorData[7]);
+            string_setNull(actor->actorData[3]);
+            string_setNull(actor->actorData[7]);
             unk_3 = actor->unk79_4 + 1;
             if (func_80803738_chgameselect(actor->unk79_4, &unk_1, &unk_2)) {
                 func_80803E94_chgameselect(actor->actorData[3], 0x18F3, 1, 1, &unk_3);
-                func_800DB8BC(actor->actorData[3], unk_1);
-                func_800E6A58(actor->actorData[3], 0x2C);
+                time_to_string(actor->actorData[3], unk_1);
+                string_concatChar(actor->actorData[3], 0x2C);
                 unk_3 = unk_2;
                 if (unk_2 == 1) {
                     func_80803E94_chgameselect(actor->actorData[7], 0x18F3, 3, 1, &unk_3);
@@ -1485,7 +1485,7 @@ void func_808027DC_chgameselect(Actor *actor)
     u8 *items;
     s32 i;
     s8 text_index;
-    menu = func_80100094(actor, 0);
+    menu = actor_getAdditionalMem(actor, 0);
     if (!menu)
         return;
     if (actor->unk64_20 && _gcnewoption_entrypoint_48(menu)) {
@@ -1493,7 +1493,7 @@ void func_808027DC_chgameselect(Actor *actor)
     }
     switch (actor->unk70_10) {
         case 2:
-            items = func_80100094(actor, 1);
+            items = actor_getAdditionalMem(actor, 1);
             text_index = items[_gcnewoption_entrypoint_45(menu) * 6 + 3];
             if (text_index >= 0) {
                 func_808026C8_chgameselect(((Actor *) func_80106790(actor->unk3C))->actorData[3],
@@ -1522,14 +1522,14 @@ void func_808027DC_chgameselect(Actor *actor)
 
 s32 func_80802994_chgameselect(s32 actor, s32 unk_1)
 {
-    if (func_80100094(actor, 0) != 0) {
-        _gcnewoption_entrypoint_1(func_80100094(actor, 0), unk_1);
+    if (actor_getAdditionalMem(actor, 0) != 0) {
+        _gcnewoption_entrypoint_1(actor_getAdditionalMem(actor, 0), unk_1);
     }
 }
 
 s32 func_808029D8_chgameselect(s32 actor)
 {
-    if (func_80100094(actor, 0)) {
+    if (actor_getAdditionalMem(actor, 0)) {
         _gcnewoption_entrypoint_6(actor, 0);
     }
 }
@@ -1565,7 +1565,7 @@ s32 max_rows;
     void *menu;
     actor = func_80106790(handle);
     _gcnewoption_entrypoint_4(actor, 0, _gcnewoption_entrypoint_35, 0, unk_1);
-    menu = func_80100094(actor, 0);
+    menu = actor_getAdditionalMem(actor, 0);
     _gcnewoption_entrypoint_36(menu);
     if (max_rows <= 0)
         max_rows = 5;
@@ -1587,14 +1587,14 @@ void func_80802C10_chgameselect(Unk80132ED0 *handle)
 {
     Actor *actor;
     actor = func_80106790(handle);
-    _gcnewoption_entrypoint_38(func_80100094(actor, 0), 1);
+    _gcnewoption_entrypoint_38(actor_getAdditionalMem(actor, 0), 1);
 }
 
 int func_80802C48_chgameselect()
 {
     s32 actor;
     actor = func_80106790();
-    _gcnewoption_entrypoint_39(func_80100094(actor, 0));
+    _gcnewoption_entrypoint_39(actor_getAdditionalMem(actor, 0));
 }
 
 int func_80802C7C_chgameselect()
@@ -1602,7 +1602,7 @@ int func_80802C7C_chgameselect()
     u8 *actor;
     actor = func_80106790();
     actor[0x65] &= 0xFFEF;
-    _gcnewoption_entrypoint_37(func_80100094(actor, 0), 1);
+    _gcnewoption_entrypoint_37(actor_getAdditionalMem(actor, 0), 1);
 }
 
 void func_80802CC0_chgameselect()
@@ -1611,7 +1611,7 @@ void func_80802CC0_chgameselect()
 
     actor = func_80106790();
     actor[0x65] &= 0xFFEF;
-    _gcnewoption_entrypoint_37(func_80100094(actor, 0), 0);
+    _gcnewoption_entrypoint_37(actor_getAdditionalMem(actor, 0), 0);
 }
 
 void func_80802D04_chgameselect(s32 handle, s32 busy)
@@ -1639,7 +1639,7 @@ void func_80802DB4_chgameselect(void *handle, s32 unk_1, s32 unk_2, s32 unk_3, s
     GameSelectItem1213 *item;
 
     actor = (Actor *) func_80106790(handle);
-    item = func_80100094(actor, 1);
+    item = actor_getAdditionalMem(actor, 1);
     item = &item[((GameSelectActorCount1213 *) actor)->unk2C];
     item->unk0 = unk_1;
     item->unk1 = unk_2;
@@ -1661,7 +1661,7 @@ s32 max_rows;
 
     actor = (u8 *) func_80106790(handle);
     _gcnewoption_entrypoint_4(actor, 0, _gcnewoption_entrypoint_35, 0, unk_1);
-    menu = func_80100094(actor, 0);
+    menu = actor_getAdditionalMem(actor, 0);
     _gcnewoption_entrypoint_36(menu);
     if (max_rows <= 0)
         max_rows = 5;
@@ -1671,7 +1671,7 @@ s32 max_rows;
     _gcnewoption_entrypoint_10(menu, 0);
     *(s32 *) (actor + 0x30) = unk_2;
     i = 0;
-    item = (u8 *) func_80100094(actor, 1);
+    item = (u8 *) actor_getAdditionalMem(actor, 1);
     for (; i < *(s32 *) (actor + 0x2C); i++, item += 6) {
         _gcnewoption_entrypoint_31(menu, i, *(s16 *) (item + 4));
     }
@@ -1686,7 +1686,7 @@ s32 func_80802F8C_chgameselect()
     s32 result;
 
     actor = (u8 *) func_80106790();
-    result = _gcnewoption_entrypoint_37(func_80100094((int) actor, 0), 1);
+    result = _gcnewoption_entrypoint_37(actor_getAdditionalMem((int) actor, 0), 1);
     if (result != 0) {
         actor[0x65] &= 0xFFEF;
     }
@@ -1711,7 +1711,7 @@ void func_80803048_chgameselect(u8 *actor, s32 menu)
     s32 i;
     u8 *item;
 
-    item = func_80100094(actor, 1);
+    item = actor_getAdditionalMem(actor, 1);
     i = 0;
     if (*(s32 *) ((s8 *) actor + 0x2C) > 0) {
         do {
@@ -1744,11 +1744,11 @@ s32 action;
                 parent = func_80106790(*((s32 **) (((char *) actor) + 0x3C)));
                 func_808026C8_chgameselect(
                     *((s32 **) (((char *) parent) + 0x2C)),
-                    *(((s8 *) ((u8 *) func_80100094(actor, 1) + (index * 6))) + 2));
+                    *(((s8 *) ((u8 *) actor_getAdditionalMem(actor, 1) + (index * 6))) + 2));
                 return;
             }
         case 2:
-            item_id = (s32) (*((u8 *) ((u8 *) func_80100094(actor, 1) + (index * 6))));
+            item_id = (s32) (*((u8 *) ((u8 *) actor_getAdditionalMem(actor, 1) + (index * 6))));
             func_80802FE4_chgameselect(actor);
             func_80800AEC_chgameselect(*((s32 **) (((char *) actor) + 0x3C)), 0, item_id, action);
     }
@@ -1770,7 +1770,7 @@ void func_80803248_chgameselect(void *handle, s32 unk_1, s32 unk_2, s32 unk_3, s
     GameSelectItem1213 *item;
 
     actor = (Actor *) func_80106790(handle);
-    item = func_80100094(actor, 1);
+    item = actor_getAdditionalMem(actor, 1);
     item = &item[((GameSelectActorCount1213 *) actor)->unk2C];
     item->unk0 = unk_1;
     item->unk1 = unk_2;
@@ -1792,7 +1792,7 @@ s32 max_rows;
 
     actor = (u8 *) func_80106790(handle);
     _gcnewoption_entrypoint_4(actor, 0, _gcnewoption_entrypoint_35, 0, unk_1);
-    menu = func_80100094(actor, 0);
+    menu = actor_getAdditionalMem(actor, 0);
     _gcnewoption_entrypoint_36(menu);
     if (max_rows <= 0)
         max_rows = 5;
@@ -1802,7 +1802,7 @@ s32 max_rows;
     _gcnewoption_entrypoint_10(menu, 2);
     *(s32 *) (actor + 0x30) = unk_2;
     i = 0;
-    item = (u8 *) func_80100094(actor, 1);
+    item = (u8 *) actor_getAdditionalMem(actor, 1);
     for (; i < *(s32 *) (actor + 0x2C); i++, item += 6) {
         _gcnewoption_entrypoint_31(menu, i, *(s16 *) (item + 4));
     }
@@ -1816,7 +1816,7 @@ void func_80803420_chgameselect(s32 actor, s32 menu)
     s32 i;
     u8 *item;
 
-    item = func_80100094(actor, 1);
+    item = actor_getAdditionalMem(actor, 1);
     i = 0;
     if (*(s32 *) ((char *) actor + 0x2C) > 0) {
         do {
@@ -1855,7 +1855,7 @@ int func_808034BC_chgameselect(actor, menu, index, action) s32 actor; s32 menu; 
       u32 mode;
       u8 *item;
 
-      items = func_80100094(actor, 1);
+      items = actor_getAdditionalMem(actor, 1);
       func_80800AEC_chgameselect(*(s32 *)((char *)actor + 0x3C), menu, -1, 0xFC);
       i = 0;
       item = items;
@@ -2138,7 +2138,7 @@ s32 unk_1;
 
     packed.local_1.local_0 = unk_1;
     packed.local_1.local_1 = unk_0;
-    if (!func_80101180(0x4B9, 0x21, packed.local_0)) {
+    if (!event_sendToActorsOfType(0x4B9, 0x21, packed.local_0)) {
         func_800A5800(unk_0);
         _cadbfunc_entrypoint_0(pos);
         _cadbfunc_entrypoint_2(rot);
@@ -2210,7 +2210,7 @@ s32 *args;
         *out = 0;
 
         if (*src == '~') {
-            func_800E6DB4(buffer, args[arg_index++]);
+            string_IToA(buffer, args[arg_index++]);
             out = buffer;
             while (*out) {
                 out++;
@@ -2228,7 +2228,7 @@ void func_80803F90_chgameselect(s32 unk_0, s32 count, s16 *pairs)
     s32 strings;
     s32 i;
     s16 *pair;
-    func_800E73D4();
+    string_setNull();
     // Matching: empty condition is needed for the match.
     if ((unk_0 && unk_0) && unk_0) {
     }
@@ -2239,7 +2239,7 @@ void func_80803F90_chgameselect(s32 unk_0, s32 count, s16 *pairs)
             strings = _gldbstring_entrypoint_0(0, *((s16 *) (((char *) pair) + 0)));
 
             if (strings != 0) {
-                func_800E6A10(unk_0,
+                string_concat(unk_0,
                               _gldbstring_entrypoint_1(strings, *(s16 *) ((char *) pair + 2)));
             }
 
@@ -2297,7 +2297,7 @@ int func_8080413C_chgameselect(Actor *actor)
     func_8080218C_chgameselect((u32) (*(u8 *) ((char *) (actor) + 0x79)) >> 4, 1);
     func_80801658_chgameselect((*(s32 *) ((char *) (actor) + 0x28)), 1);
     func_80803D00_chgameselect(((u32) (*(u8 *) ((char *) (actor) + 0x79)) >> 4) + 8, 1);
-    func_800DA3B8(0xD69, func_80803718_chgameselect());
+    flag_setValue(0xD69, func_80803718_chgameselect());
     func_80803888_chgameselect(
         actor, func_808037C0_chgameselect((u32) (*(u8 *) ((char *) (actor) + 0x79)) >> 4), 0);
     return -1;
@@ -2992,7 +2992,7 @@ void func_8080569C_chgameselect(u8 *actor, u32 menu)
         return;
         case 4:
         player_count = _gcstatusDll_entrypoint_10();
-        input = (Mass63GameSelectInput *) func_80100094(actor, 1);
+        input = (Mass63GameSelectInput *) actor_getAdditionalMem(actor, 1);
         i = 0;
         if (player_count > 0) {
             player_state = input->local_0;
@@ -3002,7 +3002,7 @@ void func_8080569C_chgameselect(u8 *actor, u32 menu)
 
                 switch (*player_state) {
                     case 1:
-                    if (func_800D9078(&input->local_1[i])) *player_state = 0;
+                    if (timer_reachedZero(&input->local_1[i])) *player_state = 0;
                     break;
                     case 0:
                     if (1 == buttons[0]) {
@@ -3343,7 +3343,7 @@ int func_808062EC_chgameselect(s32 menu, s32 row, s32 delta)
     s32 unlocked;
     choice = _gcnewoption_entrypoint_20(menu, row) + delta;
     if (choice == 2) {
-        unlocked = func_800DA298(0xC0B);
+        unlocked = flag_getValue(0xC0B);
         if (!unlocked) {
             choice += delta;
         }
@@ -3512,7 +3512,7 @@ void func_80806744_chgameselect(actor) u8 *actor;
     (*(s16 *) ((s8 *) (&B_80808550_chgameselect) + (6))) =
         (s16) (unk_1 - _gcfrontend_entrypoint_5(3));
     func_80803F90_chgameselect((*(s32 *) ((s8 *) (actor) + (0x50))), 2, &B_80808550_chgameselect);
-    func_800E6A58((*(s32 *) ((s8 *) (actor) + (0x50))), 0x21);
+    string_concatChar((*(s32 *) ((s8 *) (actor) + (0x50))), 0x21);
     func_80802730_chgameselect((*(s32 *) ((s8 *) (actor) + (0x2C))),
                                (*(s32 *) ((s8 *) (actor) + (0x50))));
     (*(s32 *) ((s8 *) (actor) + (0x18))) = 9;
@@ -3684,7 +3684,7 @@ void func_80806C54_chgameselect(actor) Actor *actor;
     u8 *entry;
     s32 i;
     s32 unk_0;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     actor->unk6C_0 = _gcstatusDll_entrypoint_10();
     i = 0;
     unk_0 = 66;
@@ -3711,7 +3711,7 @@ void func_80806D98_chgameselect(Actor *this)
     s32 *list;
     s32 *p;
 
-    list = func_80100094(this, 0);
+    list = actor_getAdditionalMem(this, 0);
     for (i = 0; i < this->unk6C_0; i++) {
         p = list;
         _gczoombox_entrypoint_4(p[i]);
@@ -3725,7 +3725,7 @@ void func_80806D98_chgameselect(Actor *this)
             break;
         case 2:
             func_80807824_chgameselect(this);
-            if (func_800D9078(&this->unk58) || func_80016B30(0, 0)) {
+            if (timer_reachedZero(&this->unk58) || func_80016B30(0, 0)) {
                 func_808075D0_chgameselect(this, (func_800AA0D0() >= 2) ? 3 : 6);
             }
             break;
@@ -3741,7 +3741,7 @@ void func_80806D98_chgameselect(Actor *this)
             break;
         case 5:
             func_80807824_chgameselect(this);
-            if (func_800D9078(&this->unk58) || func_80016B30(0, 0) == 1) {
+            if (timer_reachedZero(&this->unk58) || func_80016B30(0, 0) == 1) {
                 func_808075D0_chgameselect(this, 6);
             } else if (func_80016B30(0, 1) == 1) {
                 func_808075D0_chgameselect(this, 3);
@@ -3750,7 +3750,7 @@ void func_80806D98_chgameselect(Actor *this)
         case 6:
             if (func_80807790_chgameselect(this, 6)) {
                 func_8010114C(this->unk3C, 0x23, 0);
-                func_800FFAB0(this);
+                actor_mark_delete(this);
             }
     }
 }
@@ -3761,7 +3761,7 @@ s32 param_1;
     void **boxes;
     s32 i;
 
-    boxes = func_80100094(actor, 0);
+    boxes = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < actor->unk6C_0; i++) {
         _gczoombox_entrypoint_2(boxes[i], param_1);
     }
@@ -3773,7 +3773,7 @@ void func_80807030_chgameselect(actor) Actor *actor;
     s32 i;
     GameSelectResources1358 *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < 4; i++) {
         if (data->local_0[i]) {
             _gczoombox_entrypoint_0(data->local_0[i]);
@@ -3795,7 +3795,7 @@ s32 index;
     void **boxes;
     switch (msg) {
         case 0x22:
-            boxes = func_80100094(actor, 0);
+            boxes = actor_getAdditionalMem(actor, 0);
             _gczoombox_entrypoint_18(boxes[index]);
             _gczoombox_entrypoint_16(boxes[index]);
             _gczoombox_entrypoint_9(boxes[index]);
@@ -3816,7 +3816,7 @@ void func_8080714C_chgameselect(Actor *actor, s32 (*get_score)(s32), s32 param_2
     s32 scores[4];
     s32 ids[4];
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     for (i = 0; i < actor->unk6C_0; i++) {
         scores[i] = get_score(i);
         ids[i] = i + 1;
@@ -3857,7 +3857,7 @@ void func_808073AC_chgameselect(u8 *actor)
     s32 unk_1;
 
     unk_0 = (*(s32 *) ((s8 *) (func_80106790((*(s32 *) ((s8 *) (actor) + (0x3C))))) + (0x2C)));
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     if (func_800AA0D0() == 1) {
         func_8080714C_chgameselect(actor, &func_800AA180, 1, 0x1E, 0x1F, 0, 0);
     } else {
@@ -3885,7 +3885,7 @@ void func_808074C8_chgameselect(Actor *actor)
         func_80802640_chgameselect(unk_0, 0x18F3, 0);
         func_808026C8_chgameselect(unk_0, 0x16);
     } else {
-        data = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 0);
         B_80808588_chgameselect[0] = func_800AA0C4() + 1;
         B_80808588_chgameselect[1] = func_800AA0D0();
         func_80803E94_chgameselect(*(s32 *) (data + 0x20), 0x18F3, 0x15, 2,
@@ -3902,7 +3902,7 @@ s32 state;
     s32 *unk_0;
     s32 *boxes;
     u32 i;
-    boxes = (s32 *) func_80100094(actor, 0);
+    boxes = (s32 *) actor_getAdditionalMem(actor, 0);
     switch (state) {
         case 5:
             if (func_800AA240() && !*(s16 *) ((u8 *) boxes + 0x26)) {
@@ -3939,7 +3939,7 @@ int func_80807790_chgameselect(s32 actor, s32 state)
 {
     s32 *boxes;
     u32 i;
-    boxes = func_80100094(actor, 0);
+    boxes = actor_getAdditionalMem(actor, 0);
     i = 0;
     // Matching: self-assignment is needed for the match.
     boxes = boxes;
@@ -3966,7 +3966,7 @@ void func_80807824_chgameselect(s32 actor)
     s32 wave;
     s32 i;
 
-    boxes = func_80100094(actor, 0);
+    boxes = actor_getAdditionalMem(actor, 0);
     phase = (func_8001211C() << 5) & 0x1FF;
     wave = phase;
     if (phase >= 0x100) {
@@ -4004,7 +4004,7 @@ void func_80807900_chgameselect(Actor *actor)
     f32 rot[3];
 
     if (actor->unk70_10 == 2) {
-        *(f32 *) &actor->actorData[7] += *(f32 *) &actor->actorData[3] * func_800D8FF8();
+        *(f32 *) &actor->actorData[7] += *(f32 *) &actor->actorData[3] * time_getDelta();
         if (*(f32 *) &actor->actorData[7] >= 1.0f) {
             *(f32 *) &actor->actorData[7] = 1.0f;
             func_80101FDC(actor, 1);
@@ -4014,7 +4014,7 @@ void func_80807900_chgameselect(Actor *actor)
         func_800F16AC(rot, actor->rotation, (f32 *) &actor->actorData[4],
                       *(f32 *) &actor->actorData[7]);
         func_800E39D8(pos, rot);
-        func_80101180(0x4AB, 0x23, 0);
+        event_sendToActorsOfType(0x4AB, 0x23, 0);
     }
 }
 
@@ -4045,7 +4045,7 @@ s32 mode;
     func_800A5800(node);
     _cadbfunc_entrypoint_0(&OD(0));
     _cadbfunc_entrypoint_2(&OD(4));
-    dist = func_800EEAD4(param_0->position, &OD(0));
+    dist = ml_vec3f_distance(param_0->position, &OD(0));
     switch (mode) {
         case 0:
             OD(7) = 1.0f;
@@ -4068,7 +4068,7 @@ s32 mode;
             func_800F16AC(&OD(4), rot, &OD(4), 0.3f);
             OD(7) = 0.0f;
             if (param_0->unk64_20) {
-                dist = func_800EEAD4(param_0->position, &OD(0));
+                dist = ml_vec3f_distance(param_0->position, &OD(0));
                 OD(3) = 320.0f / dist;
             } else {
                 OD(3) = 1.6666666f;

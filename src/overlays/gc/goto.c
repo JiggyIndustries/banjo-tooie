@@ -8,13 +8,13 @@ extern s16 D_8080072C_gcgoto[];
 extern s16 D_8080073C_gcgoto[];
 extern u8 D_80800740_gcgoto[];
 extern void *_gccubesearch_entrypoint_5(void *, void *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void func_80090358(f32 *, f32, s32, s32);
-extern void func_8008FE68(f32 *);
+extern void activePlayer_getCoords(f32 *);
 extern void _plcamera_entrypoint_11(s32, f32 *);
-extern void func_800EE88C(f32 *, f32 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3s_to_vec3f(f32 *, f32 *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern int D_801275C0[];
 void gcgoto_entrypoint_4(s32 param_0, s32 param_1, f32 param_2, f32 param_3, s32 param_4);
 
@@ -59,7 +59,7 @@ void func_8080011C_gcgoto(s32 map, s32 exit, s32 unk_0, s32 unk_1)
     if (D_80127194.warp_lock == 0) {
         // MT kickball exit 4 sets a flag.
         if ((map == 0xCE) && (exit == 4)) {
-            func_800DA544(FLAG_503_UNK);
+            flag_setValueTrue(FLAG_503_UNK);
         }
         gcgoto_entrypoint_0(&map, &exit);
         func_800A7990(map, exit, unk_1);
@@ -89,7 +89,7 @@ void func_808001E0_gcgoto(f32 *pos, s32 map, s32 exit, s32 unk_0)
 
     if (!*((u8 *) &D_80127194 + 0x42C)) {
         marker = pos ? _gccubesearch_entrypoint_5(D_80800740_gcgoto, pos) : NULL;
-        func_8008FE68(player_pos);
+        activePlayer_getCoords(player_pos);
         if (marker) {
             _gspropctrl_entrypoint_11(marker, marker_pos);
             if (unk_0) {
@@ -100,9 +100,9 @@ void func_808001E0_gcgoto(f32 *pos, s32 map, s32 exit, s32 unk_0)
             } else {
                 max_dist = 1000.0f;
             }
-            if (func_800EEAD4(pos, marker_pos) < max_dist) {
+            if (ml_vec3f_distance(pos, marker_pos) < max_dist) {
                 if (*(u16 *) (marker + 8) == 0x24D) {
-                    _plcamera_entrypoint_11(func_800F54E4(), marker_pos);
+                    _plcamera_entrypoint_11(character_getActiveIndex(), marker_pos);
                     func_8080011C_gcgoto(map, exit, 1, 1);
                     func_800A1618(1);
                     func_80090358(marker_pos, 1.0f, 0, 0);
@@ -132,7 +132,7 @@ void func_808003D0_gcgoto(s32 unk_0, s32 map_exit)
 
     if (!*(u8 *) D_801275C0) {
         if (unk_0 != 0) {
-            func_800EE88C(pos, (f32 *) unk_0);
+            ml_vec3s_to_vec3f(pos, (f32 *) unk_0);
             func_808001E0_gcgoto(pos, map_exit >> 8, map_exit & 0xFF, 0);
         } else {
             func_808001E0_gcgoto(NULL, map_exit >> 8, map_exit & 0xFF, 1);
@@ -155,15 +155,15 @@ void gcgoto_entrypoint_4(s32 map, s32 exit, f32 cam_y, f32 unk_0, s32 unk_1)
     f32 cam_pos[3];
     f32 target[3];
 
-    func_8008FE68(player_pos);
-    func_800EEB9C(target, unk_0, func_800F10B4(unk_1, 0.0f, 200.0f, 10.0f, 800.0f));
+    activePlayer_getCoords(player_pos);
+    ml_vec3f_getVecFromYaw(target, unk_0, ml_map_f(unk_1, 0.0f, 200.0f, 10.0f, 800.0f));
     target[0] += player_pos[0];
     target[1] += player_pos[1];
     target[2] += player_pos[2];
     cam_pos[0] = target[0];
     cam_pos[1] = cam_y;
     cam_pos[2] = target[2];
-    _plcamera_entrypoint_11(func_800F54E4(), cam_pos);
+    _plcamera_entrypoint_11(character_getActiveIndex(), cam_pos);
     func_8080011C_gcgoto(map, exit, 1, 1);
     func_800A1618(1);
     func_80090358(cam_pos, 1.0f, 0, 0);
@@ -172,7 +172,7 @@ void gcgoto_entrypoint_4(s32 map, s32 exit, f32 cam_y, f32 unk_0, s32 unk_1)
 void gcgoto_entrypoint_5(s32 map, s32 exit, f32 unk_0)
 {
     f32 player_pos[3];
-    func_8008FE68(player_pos);
+    activePlayer_getCoords(player_pos);
     gcgoto_entrypoint_4(map, exit, player_pos[1], unk_0, 0x25);
 }
 
@@ -198,7 +198,7 @@ s32 gcgoto_entrypoint_8(s32 unk_0, s32 unk_1)
 
 s32 gcgoto_entrypoint_9(s32 unk_0, s32 unk_1)
 {
-    if (func_8008FD48(unk_0) == 8) {
+    if (activePlayer_getTransformation(unk_0) == 8) {
         // Map 0xBC (MT code chamber), exit 2.
         func_808003D0_gcgoto(unk_0, 0xBC02);
     }
@@ -206,7 +206,7 @@ s32 gcgoto_entrypoint_9(s32 unk_0, s32 unk_1)
 
 s32 gcgoto_entrypoint_10(s32 unk_0, s32 unk_1)
 {
-    if (func_8008FD48(unk_0) == 8) {
+    if (activePlayer_getTransformation(unk_0) == 8) {
         // Map 0xC4 (MT Jade Snake Grove), exit 3.
         func_808003D0_gcgoto(unk_0, 0xC403);
     }

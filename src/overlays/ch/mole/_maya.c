@@ -38,7 +38,7 @@ void func_808000C0_chmole_maya(u8 *trigger)
 {
     if ((func_8010C500(trigger) != 0) && (func_8008FA2C(-1, 0) != 0)) {
         *(u8 *) ((s8 *) trigger + 0x7E) = (u8) (*(u8 *) ((s8 *) trigger + 0x7E) & 0xFFBF);
-        func_800DA544(0x506);
+        flag_setValueTrue(0x506);
         _subaddiedialog_entrypoint_11(*(s32 *) ((s8 *) trigger + 0), 0xDBF, 0xC, trigger + 4, 0x6F);
         _capod_entrypoint_13(*(s32 *) ((s8 *) trigger + 0), 0, 0xB, 0x20);
     }
@@ -50,8 +50,8 @@ void func_80800144_chmole_maya(s32 arg0)
 
 s32 func_8080014C_chmole_maya(s32 actor)
 {
-    if (func_800DA298(0x506)) {
-        func_800FFAB0(actor);
+    if (flag_getValue(0x506)) {
+        actor_mark_delete(actor);
     }
 }
 
@@ -59,7 +59,7 @@ int func_80800180_chmole_maya(s32 actor, s32 message, s32 param_2)
 {
     if (message == 0x2E) {
         _capod_entrypoint_14();
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
     } else {
         return 0;
     }

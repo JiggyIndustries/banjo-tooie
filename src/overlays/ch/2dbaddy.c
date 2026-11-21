@@ -49,7 +49,7 @@ extern s32 D_80800AF4_ch2dbaddy[];
 extern s16 D_80800B00_ch2dbaddy[];
 extern void func_8010A3E8(Actor *, f32);
 extern void func_80102FDC(Actor *, f32);
-extern void func_800EE940(void *, f32 *);
+extern void ml_vec3f_to_vec3s(void *, f32 *);
 typedef struct {
     u32 pad78_3 : 29;
     u32 unk78_2 : 1;
@@ -65,12 +65,12 @@ extern void _sucoaster_entrypoint_10(Actor *, s32);
 extern void _sucoaster_entrypoint_19(Actor *);
 extern f32 func_8010CD28(Actor *);
 extern void func_80102BF8(Actor *, f32, f32, f32);
-extern void func_8010A5B0(Actor *, s32);
+extern void actor_setCollision(Actor *, s32);
 extern s32 func_80101DDC(Actor *);
 extern f32 func_80101F24(Actor *);
-extern void func_8010A570(Actor *);
+extern void actor_disableCollision(Actor *);
 extern s32 _subaddierouteDll_entrypoint_4(Actor *);
-extern void func_800EE88C(f32 *, void *);
+extern void ml_vec3s_to_vec3f(f32 *, void *);
 extern f32 func_80102D78(Actor *, f32 *);
 extern void _sucoaster_entrypoint_7(Actor *, s32, f32);
 extern f32 func_800EFC7C();
@@ -103,9 +103,9 @@ void func_8080000C_ch2dbaddy(Actor *actor)
         func_80102FDC(actor, actor->scale * 0.6f);
         baddie_data = _sucoaster_entrypoint_3(actor);
         func_80800850_ch2dbaddy(actor);
-        func_800EE940(baddie_data, actor->position);
+        ml_vec3f_to_vec3s(baddie_data, actor->position);
         actor->unk64_16 = 0;
-        func_8010A570(actor);
+        actor_disableCollision(actor);
     }
 }
 
@@ -139,7 +139,7 @@ void func_808000A0_ch2dbaddy(Actor *this)
             func_80800820_ch2dbaddy(this);
             this->unk54 = func_8010CD28(this);
             func_80102BF8(this, 0.2f, 60.0f, 300.0f);
-            func_8010A5B0(this, this->unk64_20);
+            actor_setCollision(this, this->unk64_20);
             this->unk64_20 = 1;
             if (func_80101DDC(this)) {
                 _sucoaster_entrypoint_10(this,
@@ -149,7 +149,7 @@ void func_808000A0_ch2dbaddy(Actor *this)
         case 0x16:
             _sucoaster_entrypoint_19(this);
             if (0.6f < func_80101F24(this)) {
-                func_8010A570(this);
+                actor_disableCollision(this);
             }
             if (func_80101DDC(this)) {
                 func_80800700_ch2dbaddy(this, 0x13);
@@ -164,7 +164,7 @@ void func_808000A0_ch2dbaddy(Actor *this)
                     break;
                 }
                 if (_subaddierouteDll_entrypoint_4(this)) {
-                    func_800EE88C(route_pos, _sucoaster_entrypoint_3(this));
+                    ml_vec3s_to_vec3f(route_pos, _sucoaster_entrypoint_3(this));
                     this->unk54 = func_80102D78(this, route_pos);
                 }
             }
@@ -208,7 +208,7 @@ s32 func_808003C4_ch2dbaddy(actor)
 u8 *actor;
 {
     f32 route_pos[3];
-    func_800EE88C(route_pos, _sucoaster_entrypoint_3(actor));
+    ml_vec3s_to_vec3f(route_pos, _sucoaster_entrypoint_3(actor));
     return func_800EFC7C(actor + 4, route_pos) < 10000.0f;
 
 }
@@ -349,7 +349,7 @@ s32 state;
     baddie_data = _sucoaster_entrypoint_3(actor);
     switch (state) {
         case 0xC:
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             _sucoaster_entrypoint_10(actor, state);
             break;
         case 0x15:
@@ -358,7 +358,7 @@ s32 state;
             break;
         case 0x13:
             _sucoaster_entrypoint_10(actor, state);
-            func_8010A570(actor);
+            actor_disableCollision(actor);
 
 if (!((BaddyFlags30 *) actor)->flag_29) {
     func_80800850_ch2dbaddy(actor);
@@ -371,7 +371,7 @@ case 0x14:
     _sucoaster_entrypoint_10(actor, state);
     actor->unk64_16 = 1;
     actor->unk64_20 = 0;
-    func_8010A570(actor);
+    actor_disableCollision(actor);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800AE4_ch2dbaddy);
     }
     }
@@ -387,7 +387,7 @@ case 0x14:
     void func_80800850_ch2dbaddy(void)
     {
         void *baddie_data = _sucoaster_entrypoint_3();
-        *((u16 *) ((char *) baddie_data + 6)) = D_80800B00_ch2dbaddy[func_800DC128(0, 3)];
+        *((u16 *) ((char *) baddie_data + 6)) = D_80800B00_ch2dbaddy[rand_iBounded(0, 3)];
     }
 
     // TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file,

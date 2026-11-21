@@ -4,7 +4,7 @@
 
 extern void *D_80800818_chdinofoot;
 extern f32 func_8010CD28(Actor *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void func_80102FDC(Actor *, f32);
 extern u8 D_80800860_chdinofoot[];
 extern f32 func_80101F24(Actor *);
@@ -14,9 +14,9 @@ extern f32 func_800F3780(f32, void *, s32);
 extern void _chbadshad_entrypoint_1(Actor *, f32 *, f32);
 extern void func_8010D254(f32 *);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
-extern f32 func_800EEB40(f32 *, f32 *);
-extern f32 func_800D8FF8(void);
-extern void func_800EF368(f32 *, f32);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
+extern f32 time_getDelta(void);
+extern void ml_vec3f_set_length(f32 *, f32);
 extern u8 D_80800880_chdinofoot[];
 extern u8 D_80800890_chdinofoot[];
 extern u8 D_808008A0_chdinofoot[];
@@ -48,34 +48,34 @@ s32 func_8080055C_chdinofoot();
 // State machine: first-approach intro, tracking, stomp.
 void func_80800084_chdinofoot(Actor *actor)
 {
-    if (func_800F6438(func_800F54E4())) {
-        func_8010D09C(func_800F54E4(), &actor->actorData, 0.79998779296875f);
+    if (func_800F6438(character_getActiveIndex())) {
+        func_8010D09C(character_getActiveIndex(), &actor->actorData, 0.79998779296875f);
         *(f32 *) &actor->actorData[1] = actor->position[1];
     }
     switch (actor->unk70_10) {
         case 1:
             if (!func_80800480_chdinofoot(actor) && !actor->unk64_20 &&
-                func_800D90A4(&actor->unk58)) {
+                timer_reachedZero_dupe(&actor->unk58)) {
                 func_80102424(actor, 3);
             }
             break;
         case 2:
-            if (func_800D90A4(&actor->unk58)) {
+            if (timer_reachedZero_dupe(&actor->unk58)) {
                 _chintrotext_entrypoint_1(0x18B9, 7, 1, 0);
                 func_80102424(actor, 4);
-                func_8010A590(actor);
+                actor_enableCollision(actor);
             }
             break;
         case 3:
             if (actor->unk64_20 || func_8080055C_chdinofoot(actor)) {
                 func_80102424(actor, 4);
-                func_8010A590(actor);
+                actor_enableCollision(actor);
             }
             break;
         case 4:
             func_808006BC_chdinofoot(actor);
             if (func_80101E14(actor, 0.6f)) {
-                func_8010A570(actor);
+                actor_disableCollision(actor);
             }
             if (func_80101DDC(actor)) {
                 func_80102424(actor, 1);
@@ -83,7 +83,7 @@ void func_80800084_chdinofoot(Actor *actor)
             }
             break;
         case 5:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80102424(actor, 6);
             }
             break;
@@ -130,12 +130,12 @@ Unk80132ED0 *msg;
 {
     if ((msg->unk24 >> 22) == 0) {
         if (actor->unk70_10 == 4 && func_80101F24(actor) < 0.4f) {
-            func_800F7B9C(func_800F54E4(), 0x5A);
-            func_8010A570(actor);
+            func_800F7B9C(character_getActiveIndex(), 0x5A);
+            actor_disableCollision(actor);
             return;
         }
-        func_800F79DC(func_800F54E4(), 0xA, actor->unk0);
-        func_8010A570(actor);
+        func_800F79DC(character_getActiveIndex(), 0xA, actor->unk0);
+        actor_disableCollision(actor);
     }
 }
 
@@ -158,13 +158,13 @@ Actor *actor;
 {
     s32 player;
     f32 player_pos[3];
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     if (!func_800F6438(player) || !func_800F6478(player))
         return 1;
-    if (!func_800DA298(0xC5)) {
-        func_800F5A00(player, player_pos);
+    if (!flag_getValue(0xC5)) {
+        character_getCoords(player, player_pos);
         if (player_pos[2] < 4500.0f) {
-            func_800DA544(0xC5);
+            flag_setValueTrue(0xC5);
             actor->unk64_20 = 1;
             func_80102424(actor, 2);
             actor->unk58 = 21.5f;
@@ -181,7 +181,7 @@ s32 func_8080055C_chdinofoot(Actor *actor)
     if (func_80800408_chdinofoot(actor)) {
         actor->position[0] = *(f32 *) &actor->actorData[0];
         actor->position[2] = *(f32 *) &actor->actorData[2];
-        actor->rotation[1] = func_800136E4(func_8010CD28(actor) + 180.0f);
+        actor->rotation[1] = ml_normalizeAngle_f(func_8010CD28(actor) + 180.0f);
         return 1;
     }
     return 0;
@@ -195,12 +195,12 @@ void func_808005C4_chdinofoot(Actor *actor)
     f32 target[3];
 
     if (!actor->unk64_20 && !_glcutDll_entrypoint_20()) {
-        func_800F5A00(func_800F54E4(), player_pos);
+        character_getCoords(character_getActiveIndex(), player_pos);
         player_pos[1] = -200.0f;
         func_800EFE50(target, (f32 *) actor->actorData, player_pos, 0.5f);
-        if (func_800EEB40(actor->position, target) > 10000.0f) {
-            func_800EFB24(step, target, actor->position);
-            func_800EF368(step, func_800D8FF8() * 500.0f);
+        if (ml_vec3f_distance_sq(actor->position, target) > 10000.0f) {
+            ml_getdiff_vec3f(step, target, actor->position);
+            ml_vec3f_set_length(step, time_getDelta() * 500.0f);
             actor->position[0] += step[0];
             actor->position[2] += step[2];
         }

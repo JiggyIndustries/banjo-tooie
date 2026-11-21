@@ -17,12 +17,12 @@ typedef struct {
     u8 pad_0[0x54];
     DroneTransition *drone;
 } DronePlayerView;
-extern void func_800EE7F8();
+extern void ml_vec3f_copy();
 extern s32 _badata_entrypoint_21();
 extern void bs_setState(void *, s32);
-extern void func_8009C128(s32, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern f32 func_800EEFFC(f32 *);
+extern void player_getCoords(s32, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern f32 ml_vec2f_magnitude(f32 *);
 extern void _badata_entrypoint_23();
 typedef struct {
     u8 pad0[0x54];
@@ -42,7 +42,7 @@ u8 badrone_entrypoint_1(u8 *player)
 
 void badrone_entrypoint_2(s32 player, s32 out_pos)
 {
-    func_800EE7F8(out_pos, *(s32 *) (player + 0x54) + 0x24);
+    ml_vec3f_copy(out_pos, *(s32 *) (player + 0x54) + 0x24);
 }
 
 u8 badrone_entrypoint_3(s32 player)
@@ -63,7 +63,7 @@ void badrone_entrypoint_5(u8 *player)
     *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x54) + 4) = 0;
     *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x54) + 5) = 1;
     *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x54) + 8) = 1.0f;
-    func_800EFD24(*(u8 **) ((s8 *) player + 0x54) + 0x10, player);
+    ml_vec3f_clear(*(u8 **) ((s8 *) player + 0x54) + 0x10, player);
     *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x54) + 0xC) = 1.0f;
     *(s32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x54) + 0x1C) = 0;
 }
@@ -88,7 +88,7 @@ s32 badrone_entrypoint_7(s32 player)
 
 void badrone_entrypoint_8(u8 *player, s32 out_pos, f32 *out_duration, f32 *out_speed)
 {
-    func_800EE7F8(out_pos, *(u8 **) ((s8 *) player + 0x54) + 0x10);
+    ml_vec3f_copy(out_pos, *(u8 **) ((s8 *) player + 0x54) + 0x10);
     *out_duration = *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x54) + 8);
     *out_speed = *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x54) + 0xC);
 }
@@ -116,7 +116,7 @@ void badrone_entrypoint_12(void *player, s32 value)
 
 void badrone_entrypoint_13(u8 *player, s32 unk_0)
 {
-    func_800EE7F8(*(u8 **) ((s8 *) player + 0x54) + 0x10);
+    ml_vec3f_copy(*(u8 **) ((s8 *) player + 0x54) + 0x10);
     if ((**(u8 **) ((s8 *) player + 0x54) == 1) && (func_8009BAF4(player) == 0xC)) {
         _bamovegoto_entrypoint_12(player, unk_0);
     }
@@ -125,7 +125,7 @@ void badrone_entrypoint_13(u8 *player, s32 unk_0)
 // Goto request: move to target_pos at the given speed.
 void badrone_entrypoint_14(DronePlayerView *player, f32 target_pos[3], f32 speed)
 {
-    func_800EE7F8(player->drone->target_pos, target_pos);
+    ml_vec3f_copy(player->drone->target_pos, target_pos);
     player->drone->speed = speed;
     player->drone->duration = 0.0f;
     player->drone->mode = 1;
@@ -135,7 +135,7 @@ void badrone_entrypoint_14(DronePlayerView *player, f32 target_pos[3], f32 speed
 // Goto request: move to target_pos within the given duration.
 void badrone_entrypoint_15(DronePlayerView *player, f32 target_pos[3], f32 duration)
 {
-    func_800EE7F8(player->drone->target_pos, target_pos);
+    ml_vec3f_copy(player->drone->target_pos, target_pos);
     player->drone->duration = duration;
     player->drone->speed = 0.0f;
     player->drone->mode = 1;
@@ -146,9 +146,9 @@ void badrone_entrypoint_16(s32 player, f32 *target_pos, f32 speed)
 {
     f32 player_pos[3];
     f32 delta[3];
-    func_8009C128(player, player_pos);
-    func_800EFB24(delta, target_pos, player_pos);
-    badrone_entrypoint_15(player, target_pos, func_800EEFFC(delta) / speed);
+    player_getCoords(player, player_pos);
+    ml_getdiff_vec3f(delta, target_pos, player_pos);
+    badrone_entrypoint_15(player, target_pos, ml_vec2f_magnitude(delta) / speed);
 }
 
 // Sets the request mode; no return statement, the result of the call is left in v0.
@@ -178,7 +178,7 @@ void badrone_entrypoint_19(s32 player)
 void badrone_entrypoint_20(u8 *player, s32 pos, s32 value)
 {
     (*(u8 **) (player + 0x54))[0x30] = value;
-    func_800EE7F8(*(u8 **) (player + 0x54) + 0x34, pos);
+    ml_vec3f_copy(*(u8 **) (player + 0x54) + 0x34, pos);
     func_80800348_badrone(player, 8);
 }
 
@@ -190,13 +190,13 @@ void badrone_entrypoint_21(u8 *player)
 
 void badrone_entrypoint_22(Actor *player)
 {
-    func_800EE7F8(*(s32 *) &player->unk54 + 0x34);
+    ml_vec3f_copy(*(s32 *) &player->unk54 + 0x34);
     func_80800348_badrone(player, 0xb);
 }
 
 void badrone_entrypoint_23(Badrones *player)
 {
-    func_800EE7F8((void *) ((char *) player->drone + 0x34));
+    ml_vec3f_copy((void *) ((char *) player->drone + 0x34));
     func_80800348_badrone(player, 0xa);
 }
 
@@ -256,7 +256,7 @@ void badrone_entrypoint_32(u8 *player)
 
 void badrone_entrypoint_33(void *player)
 {
-    func_800EE7F8(*(int *) ((char *) player + 0x54) + 0x24);
+    ml_vec3f_copy(*(int *) ((char *) player + 0x54) + 0x24);
 }
 
 u8 D_80800630_badrone[16] = {0x0, 0x0, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0,

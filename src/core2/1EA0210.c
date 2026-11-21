@@ -36,9 +36,9 @@ int func_800C696C(f32 pos[3], f32 start_dy, f32 end_dy, s32 mask, f32 *out_y)
     f32 start[3];
     f32 end[3];
     f32 unk_0[3];
-    func_800EE7F8(start, pos);
+    ml_vec3f_copy(start, pos);
     start[1] += start_dy;
-    func_800EE7F8(end, pos);
+    ml_vec3f_copy(end, pos);
     end[1] += end_dy;
     if (func_800C6A7C(start, end, unk_0, mask)) {
         *out_y = end[1];

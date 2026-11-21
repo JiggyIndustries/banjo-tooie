@@ -17,7 +17,7 @@ void func_80800000_chhagstraindoor(Actor *actor)
     f32 yaw;
 
     yaw = 0.0f;
-    func_800EFD24(actor->position);
+    ml_vec3f_clear(actor->position);
     func_80103014(actor);
     if (actor->unk74_7 == 0x32)
         yaw = 180.0f;

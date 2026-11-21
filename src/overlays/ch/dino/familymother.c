@@ -2,8 +2,8 @@
 // children are back and healthy, and she awards the Scrotty jiggy (0x2B).
 #include "common.h"
 
-extern s32 func_800DA298(s32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern s32 flag_getValue(s32);
+extern void ml_vec3f_copy(f32 *, f32 *);
 typedef struct {
     f32 v[3];
 } DinoMotherVector;
@@ -15,8 +15,8 @@ extern s32 D_80801398_chdinofamilymother;
 extern s16 D_8080139C_chdinofamilymother[];
 extern s32 D_808013B4_chdinofamilymother;
 extern s16 D_808013B8_chdinofamilymother[];
-extern s32 func_800F5410(s32);
-extern s32 func_800F54E4(void);
+extern s32 character_getTransform(s32);
+extern s32 character_getActiveIndex(void);
 extern s32 _subaddiedialog_entrypoint_7(Actor *, void *, void *);
 extern s32 _subaddiedialog_entrypoint_4(f32 *, s32, s32);
 extern void _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, void *, s32);
@@ -30,8 +30,8 @@ extern void _gcdialogcamera_entrypoint_4(f32 *);
 extern void _gcdialogcamera_entrypoint_3(f32 *, f32);
 extern s32 _gcdialogcamera_entrypoint_0(s32, s32);
 extern s32 func_80101E14(Actor *, f32);
-extern f32 func_800DC0C0(void);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_f(void);
+extern f32 rand_fBounded(f32, f32);
 extern s32 func_800B53A4(s32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern s32 func_800BBCB8(f32 *, s32, f32, s32, void *);
@@ -55,13 +55,13 @@ void func_80800000_chdinofamilymother(actor) u8 *actor;
 
 if (_glcutDll_entrypoint_20() != 0) {
     func_808005EC_chdinofamilymother(actor, 0xA);
-} else if ((func_800DA298(0x15E) != 0) && (func_800DA298(0x189) == 0) &&
-           (func_800DA298(0x15F) != 0) && (func_800DA298(0x8A) != 0)) {
+} else if ((flag_getValue(0x15E) != 0) && (flag_getValue(0x189) == 0) &&
+           (flag_getValue(0x15F) != 0) && (flag_getValue(0x8A) != 0)) {
 
 func_808005EC_chdinofamilymother(actor, 9);
 
 }
-func_800EE7F8(actor + 0x18, actor + 4);
+ml_vec3f_copy(actor + 0x18, actor + 4);
 *(s32 *) ((s8 *) actor + 0x34) = 0;
 *(f32 *) ((s8 *) actor + 0x1C) = 0.0f;
 }
@@ -74,8 +74,8 @@ void func_808000A0_chdinofamilymother(actor) Actor *actor;
 {
     switch (actor->unk70_10) {
         case 1:
-            if (func_800DA298(0x8A)) {
-                if (func_800F5410(func_800F54E4()) == 11) {
+            if (flag_getValue(0x8A)) {
+                if (character_getTransform(character_getActiveIndex()) == 11) {
                     D_808013B8_chdinofamilymother[0] = 0x1814;
                 }
                 if (_subaddiedialog_entrypoint_7(actor, actor->actorData,
@@ -84,7 +84,7 @@ void func_808000A0_chdinofamilymother(actor) Actor *actor;
                 }
             } else {
 
-switch (func_800F5410(func_800F54E4())) {
+switch (character_getTransform(character_getActiveIndex())) {
     case 10:
         D_8080139C_chdinofamilymother[0] = 0x1812;
         break;
@@ -205,8 +205,8 @@ if (_gcdialogcamera_entrypoint_0(arg_lo, arg_hi)) {
 }
 return 1;
 case 0x33:
-    if (func_800DA298(0x15E) && !func_800DA298(0x189) && func_800DA298(0x15F) &&
-        func_800DA298(0x8A)) {
+    if (flag_getValue(0x15E) && !flag_getValue(0x189) && flag_getValue(0x15F) &&
+        flag_getValue(0x8A)) {
         func_808005EC_chdinofamilymother(actor, 6);
     } else {
         func_808005EC_chdinofamilymother(actor, 8);
@@ -245,26 +245,26 @@ s32 state;
             if (_subaddiefind_entrypoint_2(0x52D, 0) || _subaddiefind_entrypoint_2(0x291, 0)) {
                 func_80801118_chdinofamilymother((s32 *) actor, (s32) actor->unk0, 0, 0x10);
 
-if (func_800F5410(func_800F54E4()) == 10) {
+if (character_getTransform(character_getActiveIndex()) == 10) {
     _subaddiedialog_entrypoint_11(actor->unk0, 0x1815, 0xC, actor->actorData, 0x65);
 } else {
 
 _subaddiedialog_entrypoint_11(actor->unk0, 0x17BC, 0xC, actor->actorData, 0x65);
 }
-func_80101180(0x291, 0x37, 0);
+event_sendToActorsOfType(0x291, 0x37, 0);
 break;
 }
 case 3:
     state = 3;
-    if (!func_800DA298(0x15F)) {
+    if (!flag_getValue(0x15F)) {
         _subaddiedialog_entrypoint_11(actor->unk0, 0x17BD, 0xC, actor->actorData, 0x65);
         func_80801118_chdinofamilymother((s32 *) actor, (s32) actor->unk0, 2, 0x10);
         break;
     }
 case 4:
     state = 4;
-    if (!func_800DA298(0x8A)) {
-        switch (func_800F5410(func_800F54E4())) {
+    if (!flag_getValue(0x8A)) {
+        switch (character_getTransform(character_getActiveIndex())) {
             case 1:
                 dialog_id = 0x17BE;
                 break;
@@ -286,8 +286,8 @@ case 6:
     func_80801118_chdinofamilymother((s32 *) actor, (s32) actor->unk0, 0x1D, 0x30);
     break;
 case 7:
-    if (func_800F64A4(func_800F54E4(), 0x1000)) {
-        func_800D1000(0x2B, 1, 0, 1, 0);
+    if (character_includedInTransformMask(character_getActiveIndex(), 0x1000)) {
+        collectable_spawnItem(0x2B, 1, 0, 1, 0);
         func_80801118_chdinofamilymother((s32 *) actor, (s32) actor->unk0, 9, 0x10);
         _subaddiedialog_entrypoint_11(actor->unk0, 0x1818, 0xC, actor->actorData, 0x65);
     } else {
@@ -338,7 +338,7 @@ void func_8080096C_chdinofamilymother(actor) Actor *actor;
 
                 pos_b[1] -= 50.0f;
 
-                func_800BA670(emitter2, func_800DC0C0() < 0.5f ? 0x8A2 : 0x8A3);
+                func_800BA670(emitter2, rand_f() < 0.5f ? 0x8A2 : 0x8A3);
 
                 func_800BAA60(emitter2, pos_b, 100, 200);
 
@@ -361,12 +361,12 @@ void func_8080096C_chdinofamilymother(actor) Actor *actor;
 
                 _subaddieskeleton_entrypoint_0(actor, 0x10, bone_pos);
 
-                func_800EE7F8(probe_end, bone_pos);
+                ml_vec3f_copy(probe_end, bone_pos);
                 probe_end[1] -= 300.0f;
 
                 func_800BEF00(bone_pos, probe_end, hit_pos, 0);
 
-                func_800BA670(emitter, func_800DC0C0() < 0.5f ? 0x8A2 : 0x8A3);
+                func_800BA670(emitter, rand_f() < 0.5f ? 0x8A2 : 0x8A3);
 
                 func_800BA930(emitter, -350, 150, -200, -300, 200, -150);
 
@@ -387,7 +387,7 @@ void func_8080096C_chdinofamilymother(actor) Actor *actor;
 
                 _subaddieskeleton_entrypoint_0(actor, 0x10, bone_pos);
 
-                func_800EE7F8(probe_end, bone_pos);
+                ml_vec3f_copy(probe_end, bone_pos);
                 probe_end[1] -= 300.0f;
 
                 func_800BEF00(bone_pos, probe_end, hit_pos, 0);
@@ -402,7 +402,7 @@ void func_8080096C_chdinofamilymother(actor) Actor *actor;
 
                 _subaddieskeleton_entrypoint_0(actor, 0x2B, sfx_pos);
 
-                func_800C4140(((u16) (u32) (func_800DC178(0.45f, 0.55f) * 1023.0f) << 21) + 0xBBCCA,
+                func_800C4140(((u16) (u32) (rand_fBounded(0.45f, 0.55f) * 1023.0f) << 21) + 0xBBCCA,
                               sfx_pos, 0x0BB80190);
             }
 
@@ -411,7 +411,7 @@ void func_8080096C_chdinofamilymother(actor) Actor *actor;
 
                 _subaddieskeleton_entrypoint_0(actor, 0x2B, sfx_pos);
 
-                func_800C4140(((u16) (u32) (func_800DC178(0.75f, 0.85f) * 1023.0f) << 21) + 0xBBCCA,
+                func_800C4140(((u16) (u32) (rand_fBounded(0.75f, 0.85f) * 1023.0f) << 21) + 0xBBCCA,
                               sfx_pos, 0x0BB80190);
             }
         } else {
@@ -437,7 +437,7 @@ void func_8080096C_chdinofamilymother(actor) Actor *actor;
 
                 _subaddieskeleton_entrypoint_0(actor, 0x10, bone_pos);
 
-                func_800EE7F8(probe_end, bone_pos);
+                ml_vec3f_copy(probe_end, bone_pos);
                 probe_end[1] -= 300.0f;
 
                 func_800BEF00(bone_pos, probe_end, hit_pos, 0);

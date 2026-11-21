@@ -6,8 +6,8 @@ extern int D_808001F8_chfireimp[];
 extern void func_8010A3E8(void *param_0, float param_1);
 extern void *_sucoasterfly_entrypoint_1(void *param_0, int param_1);
 extern void *_sucoasterfly_entrypoint_5(void *param_0);
-extern f32 func_800DC178(f32, f32);
-extern s32 func_800EFFB4(f32 *, f32, f32 *);
+extern f32 rand_fBounded(f32, f32);
+extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
 extern s16 D_80800240_chfireimp[];
 
 int chfireimp_entrypoint_0()
@@ -46,12 +46,12 @@ void func_8080005C_chfireimp(Actor *actor)
         case 16:
             can_chatter = 0;
     }
-    if (can_chatter && func_800D90A4(chatter_timer)) {
+    if (can_chatter && timer_reachedZero_dupe(chatter_timer)) {
         // Chatter only within 1800 units of the reference position (camera/player).
         func_8010D640(ref_pos);
-        if (func_800EFFB4(actor->position, 1800.0f, ref_pos)) {
+        if (position_isWithinRangeOf(actor->position, 1800.0f, ref_pos)) {
             // Next chatter in 2.4-3.4 s.
-            *chatter_timer = func_800DC178(2.4f, 3.4f);
+            *chatter_timer = rand_fBounded(2.4f, 3.4f);
             _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800240_chfireimp);
         }
     }

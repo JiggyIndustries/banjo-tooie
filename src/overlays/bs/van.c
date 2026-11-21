@@ -7,7 +7,7 @@
 extern f32 bastick_getZonePosition(PlayerState *);
 extern s32 bastick_getZone(PlayerState *);
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void func_80092864(PlayerState *, f32);
 extern void _batimer_set(PlayerState *, s32, f32);
 extern void func_8009BFE4(PlayerState *, f32, f32);
@@ -25,7 +25,7 @@ extern void func_8009D820(PlayerState *, f32);
 extern void baphysics_set_vertical_velocity(PlayerState *, f32);
 extern void baanim_setEnd(PlayerState *, f32);
 extern void func_8009DF18(PlayerState *, s32, f32, s32);
-extern f32 func_800F0E00(f32, f32);
+extern f32 ml_max_f(f32, f32);
 extern s32 D_80801C8C_bsvan[];
 extern s32 D_80801C9C_bsvan[];
 extern void func_8009BF5C(s32, f32);
@@ -59,7 +59,7 @@ extern f32 baphysics_get_target_horizontal_velocity(PlayerState *);
 extern void baphysics_set_horizontal_velocity(PlayerState *, f32, f32);
 extern void baphysics_set_gravity(PlayerState *, f32);
 extern void func_8009D7A4(PlayerState *, f32, f32);
-extern f32 func_8009BB5C(PlayerState *);
+extern f32 baphysics_get_horizontal_velocity(PlayerState *);
 extern f32 baphysics_get_vertical_velocity(PlayerState *);
 extern s32 D_80801CBC_bsvan[];
 extern void func_80099B94(void);
@@ -72,13 +72,13 @@ extern s32 D_80801D70_bsvan[];
 extern s32 D_80801D80_bsvan[];
 extern s32 func_800B5BE4(s32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800BA77C(s32, s16, s16, s16);
 extern s32 D_80801C40_bsvan[];
 extern f32 yaw_get(PlayerState *);
 extern f32 func_800F1DCC(f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800F13F0(f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 ml_min_f(f32, f32);
 extern void _bavan_entrypoint_5(PlayerState *, f32);
 extern void _bavan_entrypoint_6(PlayerState *, f32);
 extern void _bavan_entrypoint_4(PlayerState *, f32);
@@ -93,9 +93,9 @@ extern void func_8008C9F0(PlayerState *, f32, f32, f32, f32);
 extern void func_8008CA30(PlayerState *, f32);
 extern s32 D_80801D0C_bsvan[];
 extern s32 baanim_isAt(PlayerState *, f32);
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern void func_80092C90(PlayerState *, f32 *, s32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern void func_800F1A88(f32 *, f32 *);
 extern void func_800BA994(s32, s32, s16, s32, s32, s32, s32);
 extern s32 func_8008E148(PlayerState *);
@@ -116,7 +116,7 @@ void func_80800000_bsvan(PlayerState *player)
     if (bastick_getZone(player) == 0) {
         baphysics_set_target_horizontal_velocity(player, 0.0f);
     } else {
-        baphysics_set_target_horizontal_velocity(player, func_800F1214(stick_pos, 30.0f, 900.0f));
+        baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(stick_pos, 30.0f, 900.0f));
     }
 }
 
@@ -189,7 +189,7 @@ void bsvan_entrypoint_2(s32 player)
     s32 emitter;
 
     emitter = func_800B5BE4(8);
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_800BABB8(emitter, pos, 0, 1.0f, &D_80801B90_bsvan);
 }
 
@@ -200,7 +200,7 @@ void func_8080032C_bsvan(PlayerState *player)
     func_80092C90(player, pos, 4);
     emitter = func_800B5BE4(8);
     func_800BABB8(emitter, pos, 0, 1.0f, D_80801C40_bsvan);
-    func_800BA77C(emitter, 0, 0, (s32) func_800DC178(0.0f, 359.0f));
+    func_800BA77C(emitter, 0, 0, (s32) rand_fBounded(0.0f, 359.0f));
     func_800BA22C(emitter, 1);
 }
 
@@ -210,21 +210,21 @@ void bsvan_entrypoint_3(player) PlayerState *player;
     f32 speed;
 
     _bavan_entrypoint_5(player, func_800F1DCC(yaw_getIdeal(player), yaw_get(player)));
-    speed = func_8009BB5C(player);
+    speed = baphysics_get_horizontal_velocity(player);
     if (speed > 1.0f) {
-        speed = func_800F10B4(speed, 30.0f, 900.0f, 45.0f, 1350.0f);
+        speed = ml_map_f(speed, 30.0f, 900.0f, 45.0f, 1350.0f);
     } else {
         speed = 0.0f;
     }
     _bavan_entrypoint_6(player, speed);
-    speed = func_8009BB5C(player);
+    speed = baphysics_get_horizontal_velocity(player);
     if (speed > 0.0f) {
-        factor = func_800F10B4(speed, 30.0f, 900.0f, 0.8f, 1.25f);
+        factor = ml_map_f(speed, 30.0f, 900.0f, 0.8f, 1.25f);
     } else {
         factor = 0.8f;
     }
     if (!player_isStable(player)) {
-        factor = func_800F13F0(1.9f, factor + 0.3f);
+        factor = ml_min_f(1.9f, factor + 0.3f);
     }
     _bavan_entrypoint_4(player, factor);
     _bavan_entrypoint_8(player);
@@ -282,7 +282,7 @@ void func_808005E4_bsvan(PlayerState *player)
             break;
         case 3:
             if (player->unk16C > 0.0f) {
-                player->unk16C = func_800F0E00(0.0f, player->unk16C - 10.0f);
+                player->unk16C = ml_max_f(0.0f, player->unk16C - 10.0f);
             }
     }
     bsvan_entrypoint_3(player);
@@ -458,7 +458,7 @@ void func_80800BDC_bsvan(PlayerState *player)
         case 3:
             func_8009D2D8(player, 3);
             func_8009D3A8(player, 0);
-            if (func_8009BB5C(player) > 0.0f)
+            if (baphysics_get_horizontal_velocity(player) > 0.0f)
                 next_state = 0x116;
             else if (anctrl_isStopped(anim_ctrl))
                 next_state = 0x11A;
@@ -709,14 +709,14 @@ void func_8080145C_bsvan(PlayerState *this)
     func_8009D3A8(this, 0);
     if (baanim_isAt(this, 0.0122f) || baanim_isAt(this, 0.5122f)) {
         handle = func_800B5BE4(8);
-        func_8009C128(this, pos);
+        player_getCoords(this, pos);
         func_80092C90(this, target, 4);
-        func_800EFB24(dir, target, pos);
+        ml_getdiff_vec3f(dir, target, pos);
         func_800F1A88(dir, rot);
         rot[0] = -rot[0] - 10;
         func_800BA994(handle, (s16) rot[0], rot[1] - 10.0f, 150, (s16) rot[0],
                       (s32) (rot[1] + 10.0f), 200);
-        func_800BA77C(handle, 0, 0, func_800DC178(0.0f, 359.0f));
+        func_800BA77C(handle, 0, 0, rand_fBounded(0.0f, 359.0f));
         func_800BABB8(handle, target, 0, 1.0f, &D_80801D0C_bsvan);
     }
     func_808000BC_bsvan(this);
@@ -744,7 +744,7 @@ void func_8080164C_bsvan(player, phase) PlayerState *player;
 s32 phase;
 {
     f32 pos[3];
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     switch (phase) {
         case 1:
             yaw_setIdeal(player,
@@ -798,9 +798,9 @@ void bsvan_entrypoint_15()
     f32 pos[3];
     f32 target[3];
 
-    player = func_800F53D0();
-    func_8009C128(player, pos);
-    func_800EE7F8(target, *(s32 *) ((char *) player + 0x188) + 4);
+    player = character_getPlayerState();
+    player_getCoords(player, pos);
+    ml_vec3f_copy(target, *(s32 *) ((char *) player + 0x188) + 4);
     pos[1] += 20.0f;
     target[1] += 40.0f;
     _chfaircoin_entrypoint_0(pos, target, 0x3F000000);

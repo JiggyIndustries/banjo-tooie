@@ -15,22 +15,22 @@ extern u8 D_8080090C_chbosskogsdoor[];
 extern u8 D_80800904_chbosskogsdoor[];
 extern u8 D_808008F8_chbosskogsdoor[];
 extern u8 D_808008E8_chbosskogsdoor[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
-extern s32 func_800D91EC(f32 *, f32);
+extern s32 timer_reachedValueInc(f32 *, f32);
 extern f32 func_80103EF4(Actor *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 D_80800988_chbosskogsdoor[];
 extern s32 D_80800994_chbosskogsdoor[];
 extern s32 D_808009A0_chbosskogsdoor[];
 extern s32 D_808009B0_chbosskogsdoor[];
 extern s32 func_80101E14(Actor *, f32);
 extern f32 func_80101F24(Actor *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 
 void func_80800000_chbosskogsdoor(Actor *door)
 {
-    if (func_800DA298(0x1B8)) {
+    if (flag_getValue(0x1B8)) {
         door->unk58 = door->unk74_7 / 10.0f;
         func_80101FDC(door, 9);
     } else
@@ -44,15 +44,15 @@ void func_80800090_chbosskogsdoor(Actor *door)
         case 1:
             break;
         case 2:
-            if (func_800D90A4(&door->actorData[5])) {
+            if (timer_reachedZero_dupe(&door->actorData[5])) {
                 func_80101FDC(door, 3);
-                func_800DA544(0x1B8);
+                flag_setValueTrue(0x1B8);
             }
             break;
         case 3:
             _subaddieaudioloop_entrypoint_4(door, door->position, 1,
                                             D_8080090C_chbosskogsdoor);
-            ((f32 *) door->actorData)[2] += 1200.0f * func_800D8FF8();
+            ((f32 *) door->actorData)[2] += 1200.0f * time_getDelta();
             if (((f32 *) door->actorData)[2] > -220.0f) {
                 ((f32 *) door->actorData)[2] = -220.0f;
                 func_80101FDC(door, 4);
@@ -63,7 +63,7 @@ void func_80800090_chbosskogsdoor(Actor *door)
         case 4:
             _subaddieaudioloop_entrypoint_4(door, door->position, 1,
                                             D_8080090C_chbosskogsdoor);
-            ((f32 *) door->actorData)[1] += 1200.0f * func_800D8FF8();
+            ((f32 *) door->actorData)[1] += 1200.0f * time_getDelta();
             if (((f32 *) door->actorData)[1] > 2480.0f) {
                 ((f32 *) door->actorData)[1] = 2480.0f;
                 func_80101FDC(door, 5);
@@ -74,7 +74,7 @@ void func_80800090_chbosskogsdoor(Actor *door)
         case 5:
             _subaddieaudioloop_entrypoint_4(door, door->position, 1,
                                             D_8080090C_chbosskogsdoor);
-            ((f32 *) door->actorData)[2] += 1200.0f * func_800D8FF8();
+            ((f32 *) door->actorData)[2] += 1200.0f * time_getDelta();
             if (((f32 *) door->actorData)[2] > 0.0f) {
                 ((f32 *) door->actorData)[2] = 0.0f;
                 func_80101FDC(door, 6);
@@ -85,7 +85,7 @@ void func_80800090_chbosskogsdoor(Actor *door)
         case 6:
             _subaddieaudioloop_entrypoint_4(door, door->position, 1,
                                             D_8080090C_chbosskogsdoor);
-            ((f32 *) door->actorData)[1] -= 1200.0f * func_800D8FF8();
+            ((f32 *) door->actorData)[1] -= 1200.0f * time_getDelta();
             if (((f32 *) door->actorData)[1] < 2204.0f) {
                 func_80101FDC(door, 7);
                 _subaddieaudioquick_entrypoint_2(door, door->position,
@@ -96,7 +96,7 @@ void func_80800090_chbosskogsdoor(Actor *door)
                           &D_808008B0_chbosskogsdoor);
             break;
         case 7:
-            if (func_800D91EC(&door->unk58, (f32) door->unk74_7 / 10.0f)) {
+            if (timer_reachedValueInc(&door->unk58, (f32) door->unk74_7 / 10.0f)) {
                 func_80101FDC(door, 8);
                 _subaddieaudioloop_entrypoint_2(door);
                 _subaddieaudioquick_entrypoint_2(door, door->position,
@@ -110,7 +110,7 @@ void func_80800090_chbosskogsdoor(Actor *door)
             func_80103110(door, 0);
     }
     door->position[1] = ((f32 *) door->actorData)[7] +
-                           func_800F10B4(door->unk58, 0.0f, (f32) door->unk74_7 / 10.0f, 0.0f,
+                           ml_map_f(door->unk58, 0.0f, (f32) door->unk74_7 / 10.0f, 0.0f,
                                          func_80103EF4(door));
 }
 
@@ -120,7 +120,7 @@ s32 func_80800458_chbosskogsdoor(u8 *actor, s32 event, s32 arg)
         if (arg == 0x40) {
             _capod_entrypoint_13(*(s32 *) actor, 0, 1, 0x930);
             func_80101FDC(actor, 2);
-            func_800EFA4C(actor + 0x18, -7472.0f, 2405.0f, -1.24e+03f);
+            ml_vec3f_assign_value(actor + 0x18, -7472.0f, 2405.0f, -1.24e+03f);
             *(f32 *) (actor + 0x2C) = 5.0f;
             return 1;
         }
@@ -136,7 +136,7 @@ int *chbosskogsdoor_entrypoint_0()
 
 void func_808004F4_chbosskogsdoor(BossKogsDoor *door)
 {
-    if (func_800DA298(0x1B8)) {
+    if (flag_getValue(0x1B8)) {
         func_80102424(door, 4);
         door->unk74_6 = 1;
     } else {
@@ -170,8 +170,8 @@ void func_80800544_chbosskogsdoor(Actor *door)
                               &D_808009B0_chbosskogsdoor);
             }
             if (func_80101F24(door) > 0.4f) {
-                func_800EFA4C(dust_pos, -247.0f, *(f32 *) &door->actorData[4] + 150.0f, 1720.0f);
-                *(f32 *) &door->actorData[4] += 1200.0f * func_800D8FF8();
+                ml_vec3f_assign_value(dust_pos, -247.0f, *(f32 *) &door->actorData[4] + 150.0f, 1720.0f);
+                *(f32 *) &door->actorData[4] += 1200.0f * time_getDelta();
                 func_800BBCB8(dust_pos, dust_pos, 1.0f, 2, &D_808008B0_chbosskogsdoor);
             }
             if (func_80101DDC(door)) {
@@ -188,8 +188,8 @@ s32 func_80800714_chbosskogsdoor(Actor *door, s32 event, s32 arg)
 {
     switch (event) {
         case 0x91:
-            if (func_800F64A4(func_800F54E4(), 0x40) != 0) {
-                if ((func_800DA298(0xA06) != 0) && (door->unk70_10 == 1)) {
+            if (character_includedInTransformMask(character_getActiveIndex(), 0x40) != 0) {
+                if ((flag_getValue(0xA06) != 0) && (door->unk70_10 == 1)) {
                     door->unk64_20 = 1;
                     func_80103110(door, 1);
                     _capod_entrypoint_13(door->unk0, 0, 0x18, 0x810);

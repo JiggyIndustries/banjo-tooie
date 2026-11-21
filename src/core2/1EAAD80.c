@@ -24,21 +24,21 @@ extern s16 D_8011AF52[][2];
 extern u8 D_8011AE50[11];
 
 // Inventory item counts, capacities, HUD refresh and save (de)serialization.
-// Item counts are stored XORed with code words of func_800D1A04.
-void func_800D1490(void)
+// Item counts are stored XORed with code words of inventory_getValue.
+void inventory_init(void)
 {
     s32 i;
     for (i = 0; i < 21; i++) {
-        D_8012B250.counts[i] = ((s16 *) &func_800D1A04)[i * 4];
+        D_8012B250.counts[i] = ((s16 *) &inventory_getValue)[i * 4];
     }
 }
 
 // Heap alloc/free/defrag and periodic anti-cheat relocation of the counter array.
-s32 func_800D1510(void)
+s32 inventory_setup(void)
 {
     D_8012B250.side = 0;
     D_8012B250.counts = heap_alloc_sided(42, D_8012B250.side);
-    func_800D1490();
+    inventory_init();
 }
 
 // Every 0x200 frames or so, moves the counts to the next heap side.
@@ -61,14 +61,14 @@ void func_800D154C(void)
     heap_free(old);
 }
 
-void func_800D15CC()
+void inventory_defrag()
 {
     if ((s32) D_8012B250.counts != 0) {
         D_8012B250.counts = defrag((s32) D_8012B250.counts);
     }
 }
 
-void func_800D1604(void)
+void inventory_free(void)
 {
     heap_free((s32) D_8012B250.counts);
     D_8012B250.counts = 0;
@@ -80,10 +80,10 @@ void func_800D162C(void)
     s32 counts_off;
     u8 *entry;
     s32 key_off;
-    do { entry = D_8011AF50; counts_off = 0; key_off = 0; do { func_800D2770(*(s16 *) entry, *(s16 *) ((u8 *) D_8012B250.counts + counts_off) ^ *(s16 *) ((u8 *) &func_800D1A04 + key_off)); counts_off += 2; entry += 4; key_off += 8; } while (counts_off != 0x2A); } while (0);
+    do { entry = D_8011AF50; counts_off = 0; key_off = 0; do { func_800D2770(*(s16 *) entry, *(s16 *) ((u8 *) D_8012B250.counts + counts_off) ^ *(s16 *) ((u8 *) &inventory_getValue + key_off)); counts_off += 2; entry += 4; key_off += 8; } while (counts_off != 0x2A); } while (0);
 }
 
-int func_800D16C4(item_id)
+int inventory_getIndex(item_id)
 s32 item_id;
 {
     s32 index;
@@ -92,7 +92,7 @@ s32 item_id;
 }
 
 // Stores a count, clamped to 0..capacity (-2 = infinite, stored as 999).
-void func_800D16CC(s32 index, s32 value)
+void inventory_setValue(s32 index, s32 value)
 {
     s16 capacity;
     s32 entry_off;
@@ -102,7 +102,7 @@ void func_800D16CC(s32 index, s32 value)
     capacity = *(s16 *) ((u8 *) (u8 *) D_8011AF52 + entry_off);
     if (capacity == -2) {
         *(s16 *) ((u8 *) D_8012B250.counts + index * 2) =
-            *(s16 *) ((u8 *) func_800D1A04 + entry_off * 2) ^ 0x3E7;
+            *(s16 *) ((u8 *) inventory_getValue + entry_off * 2) ^ 0x3E7;
         return;
     }
     if (value < 0) {
@@ -112,52 +112,52 @@ void func_800D16CC(s32 index, s32 value)
         value = capacity;
     }
     *(s16 *) ((u8 *) D_8012B250.counts + index * 2) =
-        *(s16 *) ((u8 *) func_800D1A04 + entry_off * 2) ^ value;
+        *(s16 *) ((u8 *) inventory_getValue + entry_off * 2) ^ value;
 }
 
-void func_800D175C(s32 item_id, s32 delta)
+void inventory_addValue(s32 item_id, s32 delta)
 {
     s32 index;
-    index = func_800D16C4(item_id);
-    func_800D16CC(index,
-                  (D_8012B250.counts[index] ^ ((s16 *) &func_800D1A04)[index * 4]) + delta);
+    index = inventory_getIndex(item_id);
+    inventory_setValue(index,
+                  (D_8012B250.counts[index] ^ ((s16 *) &inventory_getValue)[index * 4]) + delta);
     func_800D24E8(((s16(*)[2]) D_8011AF50)[index][0],
-                  D_8012B250.counts[index] ^ ((s16 *) &func_800D1A04)[index * 4], 0);
+                  D_8012B250.counts[index] ^ ((s16 *) &inventory_getValue)[index * 4], 0);
 }
 
-void func_800D1804(s32 item_id)
+void inventory_decrementValue(s32 item_id)
 {
-    func_800D175C(item_id, -1);
+    inventory_addValue(item_id, -1);
 }
 
-void func_800D1824(s32 item_id)
+void inventory_showValue(s32 item_id)
 {
-    func_800D175C(item_id, 0);
+    inventory_addValue(item_id, 0);
 }
 
-void func_800D1844(s32 item_id)
+void inventory_incrementValue(s32 item_id)
 {
-    func_800D175C(item_id, 1);
+    inventory_addValue(item_id, 1);
 }
 
 void func_800D1864(u32 item_id, u32 count, u32 unk_2)
 {
     s32 index;
-    index = func_800D16C4(item_id);
-    func_800D16CC(index, count);
+    index = inventory_getIndex(item_id);
+    inventory_setValue(index, count);
     if (unk_2 != 0) {
         func_800D2498(((S8011AF50 *) D_8011AF50)[index].hud_id,
-                      D_8012B250.counts[index] ^ ((s16 *) &func_800D1A04)[index * 4],
+                      D_8012B250.counts[index] ^ ((s16 *) &inventory_getValue)[index * 4],
                       ((S8011AF50 *) D_8011AF50)[index].capacity);
         return;
     }
     func_800D2770(((S8011AF50 *) D_8011AF50)[index].hud_id,
-                  D_8012B250.counts[index] ^ ((s16 *) &func_800D1A04)[index * 4]);
+                  D_8012B250.counts[index] ^ ((s16 *) &inventory_getValue)[index * 4]);
 }
 
 s32 func_800D192C(s32 item_id, s32 unk_1)
 {
-    s32 count = func_800D1A04(item_id);
+    s32 count = inventory_getValue(item_id);
     // Matching: `| 0` is needed for the match.
     func_800D1864(item_id, count | 0, unk_1);
 }
@@ -167,7 +167,7 @@ void func_800D1960(s32 item_id, s32 capacity, s32 fill)
 {
     s32 index;
     s32 count;
-    index = func_800D16C4();
+    index = inventory_getIndex();
     // Matching: the empty block is needed for the match.
     if (capacity > 0) {
     } else if (capacity != -2) {
@@ -177,20 +177,20 @@ void func_800D1960(s32 item_id, s32 capacity, s32 fill)
     if (fill != 0) {
         count = func_800D1A6C(item_id);
     } else {
-        count = D_8012B250.counts[index] ^ ((s16 *) &func_800D1A04)[index * 4];
+        count = D_8012B250.counts[index] ^ ((s16 *) &inventory_getValue)[index * 4];
     }
-    func_800D16CC(index, count);
+    inventory_setValue(index, count);
 }
 
 // Returns the current count of an item (999 if infinite).
-s32 func_800D1A04(item_id)
+s32 inventory_getValue(item_id)
 s32 item_id;
 {
     s32 index;
-    index = func_800D16C4(item_id);
+    index = inventory_getIndex(item_id);
     if (D_8011AF52[index][0] == -2)
         return 999;
-    return D_8012B250.counts[index] ^ ((s16 *) &func_800D1A04)[index * 4];
+    return D_8012B250.counts[index] ^ ((s16 *) &inventory_getValue)[index * 4];
 }
 
 u32 func_800D1A6C(item_id)
@@ -198,7 +198,7 @@ u32 item_id;
 {
     u32 index;
     s16 capacity;
-    index = func_800D16C4(item_id);
+    index = inventory_getIndex(item_id);
     capacity = *((s16 *) ((((char *) D_8011AF50) + (index * 4)) + 2));
 
 if (capacity != -2) {
@@ -295,10 +295,10 @@ int func_800D1B34(s32 actor_id)
 
 }
 
-s32 func_800D1C38(s32 item_id)
+s32 inventory_hasZeroItems(s32 item_id)
 {
     s32 is_empty;
-    is_empty = func_800D1A04(item_id) == 0;
+    is_empty = inventory_getValue(item_id) == 0;
     // Matching: `| 0` is needed for the match.
     return is_empty | 0;
 }
@@ -319,13 +319,13 @@ void func_800D1C78(u8 *blob, u32 size)
     s32 i;
     s32 count;
     s32 value;
-    func_800D1490();
+    inventory_init();
     count = size >> 1;
     if (count > 21)
         count = 21;
     for (i = 0; i < count; i++) {
         value = (blob[i * 2] << 8) | blob[i * 2 + 1];
-        D_8012B250.counts[i] = value ^ ((s16 *) &func_800D1A04)[i * 4];
+        D_8012B250.counts[i] = value ^ ((s16 *) &inventory_getValue)[i * 4];
     }
 }
 
@@ -335,9 +335,9 @@ void func_800D1DFC(u8 *blob)
     s32 i;
     for (i = 0; i < 21; i++) {
         blob[i * 2] =
-            (D_8012B250.counts[i] ^ ((s16 *) &func_800D1A04)[i * 4]) >> 8 & 0xFF;
+            (D_8012B250.counts[i] ^ ((s16 *) &inventory_getValue)[i * 4]) >> 8 & 0xFF;
         blob[i * 2 + 1] =
-            (D_8012B250.counts[i] ^ ((s16 *) &func_800D1A04)[i * 4]) & 0xFF;
+            (D_8012B250.counts[i] ^ ((s16 *) &inventory_getValue)[i * 4]) & 0xFF;
     }
 }
 

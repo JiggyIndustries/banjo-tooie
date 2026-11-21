@@ -14,7 +14,7 @@ void func_80800000_chdinotraindoor(Actor *actor)
     f32 yaw = actor->rotation[1];
     if (actor->unk74_7 == 50)
         yaw += 180.0f;
-    func_800EFD24(actor->position);
+    ml_vec3f_clear(actor->position);
     func_80103014(actor);
     if (_chdoormake_entrypoint_3(actor, yaw, 0.0f, actor->scale * 600.0f, 0x20, 0x164)) {
         _chdoormake_entrypoint_5(actor, 3.5f);
@@ -25,8 +25,8 @@ void func_80800000_chdinotraindoor(Actor *actor)
             _chdoormake_entrypoint_9(actor, 0, 10, 0x910);
         }
     }
-    if (func_800DA298(0x164) && !_glcutDll_entrypoint_19(0x3C))
-        func_800FFAB0(actor);
+    if (flag_getValue(0x164) && !_glcutDll_entrypoint_19(0x3C))
+        actor_mark_delete(actor);
 }
 
 s32 func_80800120_chdinotraindoor(Actor *actor, s32 msg, s32 arg)
@@ -36,7 +36,7 @@ s32 func_80800120_chdinotraindoor(Actor *actor, s32 msg, s32 arg)
             func_80103140(actor, actor->unk74_7 == 0x32 ? 0x949 : 0x94A, 0);
             break;
         case 0x9D:
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
     return _chdoor_entrypoint_1(actor, msg, arg);
 }

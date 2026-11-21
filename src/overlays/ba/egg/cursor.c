@@ -48,8 +48,8 @@ void baeggcursor_entrypoint_1(PlayerState *player)
         func_800E24CC(1);
         screen_pos[0] = *(f32 *) *(u8 **) ((u8 *) player + 0x68) * 4.0f;
         screen_pos[1] = *(f32 *) (*(u8 **) ((u8 *) player + 0x68) + 4) * 4.0f;
-        unk_0 = func_800A7180();
-        func_800E30E0(unk_0, func_800D674C(0x64E), 0, screen_pos);
+        unk_0 = graphics_getGraphicsBuffer();
+        draw_2D_Image(unk_0, asset_load(0x64E), 0, screen_pos);
     }
 }
 
@@ -162,8 +162,8 @@ void baeggcursor_entrypoint_10(s32 player, f32 x, f32 y)
 // Per-frame cursor animation (scale and alpha); changes mode when an animation ends.
 void baeggcursor_entrypoint_11(u8 *player)
 {
-    extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-    extern u8 func_800D9078(f32 *);
+    extern f32 ml_map_f(f32, f32, f32, f32, f32);
+    extern u8 timer_reachedZero(f32 *);
     f32 scale;
     f32 timer;
     s32 i;
@@ -178,23 +178,23 @@ void baeggcursor_entrypoint_11(u8 *player)
     switch (cursor->mode) {
         case 3:
             if (cursor->timer < 0.1f) {
-                scale = func_800F10B4(cursor->timer, 0.0f, 0.1f, 1.0f, 0.8f);
+                scale = ml_map_f(cursor->timer, 0.0f, 0.1f, 1.0f, 0.8f);
             } else {
-                scale = func_800F10B4(cursor->timer, 0.1f, 0.3f, 0.8f, 16.0f);
+                scale = ml_map_f(cursor->timer, 0.1f, 0.3f, 0.8f, 16.0f);
             }
             (*(EggCursorUpdateState **) (player + 0x68))->scale = scale;
-            (*(EggCursorUpdateState **) (player + 0x68))->alpha = func_800F10B4(
+            (*(EggCursorUpdateState **) (player + 0x68))->alpha = ml_map_f(
                 (*(EggCursorUpdateState **) (player + 0x68))->timer, 0.0f, 0.3f, 120.0f, 0.0f);
-            if (func_800D9078(&(*(EggCursorUpdateState **) (player + 0x68))->timer)) {
+            if (timer_reachedZero(&(*(EggCursorUpdateState **) (player + 0x68))->timer)) {
                 baeggcursor_entrypoint_7(player, 2);
             }
             break;
         case 4:
             (*(EggCursorUpdateState **) (player + 0x68))->scale =
-                func_800F10B4(cursor->timer, 0.0f, 0.2f, 16.0f, 1.0f);
-            (*(EggCursorUpdateState **) (player + 0x68))->alpha = func_800F10B4(
+                ml_map_f(cursor->timer, 0.0f, 0.2f, 16.0f, 1.0f);
+            (*(EggCursorUpdateState **) (player + 0x68))->alpha = ml_map_f(
                 (*(EggCursorUpdateState **) (player + 0x68))->timer, 0.0f, 0.2f, 0, 120.0f);
-            if (func_800D9078(&(*(EggCursorUpdateState **) (player + 0x68))->timer)) {
+            if (timer_reachedZero(&(*(EggCursorUpdateState **) (player + 0x68))->timer)) {
                 baeggcursor_entrypoint_7(player, 1);
             }
             break;
@@ -208,9 +208,9 @@ void baeggcursor_entrypoint_11(u8 *player)
                 }
             }
             (*(EggCursorUpdateState **) (player + 0x68))->scale =
-                func_800F10B4(timer, curve[i - 1].time, curve[i].time,
+                ml_map_f(timer, curve[i - 1].time, curve[i].time,
                               curve[i - 1].value, curve[i].value);
-            func_800D91B8(&(*(EggCursorUpdateState **) (player + 0x68))->timer);
+            timer_countUp(&(*(EggCursorUpdateState **) (player + 0x68))->timer);
     }
 }
 

@@ -28,5 +28,5 @@ int gcwater_entrypoint_0()
             }
         }
     }
-    func_800DA3B8(0x6B5, found ? 1 : 0);
+    flag_setValue(0x6B5, found ? 1 : 0);
 }

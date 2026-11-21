@@ -2,13 +2,13 @@
 // and an audio instrument/wave cache loaded from ROM on demand with LRU eviction.
 #include "core2/1EC2350.h"
 
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 freelist_capacity();
 extern u8 freelist_is_element_alive(void *param_0, s32 param_1);
 extern s32 D_8012D680;
 extern void *freelist_new(int, int);
 extern void *freelist_next(void **, s32 *);
-extern void *func_800D674C(u32);
+extern void *asset_load(u32);
 extern int D_80123500[];
 float func_800F3780(float arg0, s32 arg1, s32 arg2);
 extern u16 D_80132560[];
@@ -68,7 +68,7 @@ void func_800E8A60(void)
 void func_800E8A68(void)
 {
     s32 id;
-    f32 dt = func_800D8FF8();
+    f32 dt = time_getDelta();
     if ((void *) D_8012D680 != 0) {
         id = 1;
         if (freelist_capacity((void *) D_8012D680) >= 2) {
@@ -111,7 +111,7 @@ u8 func_800E8B74(u32 sprite_id)
     }
     anim = freelist_next((void **) &D_8012D680, &id);
     if (sprite_id != 0) {
-        asset = func_800D674C(sprite_id);
+        asset = asset_load(sprite_id);
         *(s16 *) anim = *(s16 *) asset;
     } else {
         bzero(anim, 0x50);

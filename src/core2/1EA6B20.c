@@ -15,10 +15,10 @@ typedef struct {
     u8 pad_0[0xC];
     s32 (*field_C)(LocalMarker *, f32 *, f32, f32 *, u32);
 } LocalCallbacks_800CD6B4;
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern f32 func_800EC75C(LocalMarker *, f32 *);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 typedef struct {
     u8 pad_0[0x10];
     s32 (*field_10)(LocalMarker *, LocalMarker *);
@@ -33,13 +33,13 @@ typedef struct {
     u32 pad_64 : 14, field_65 : 1, pad_65 : 1, field_66 : 16;
 } LocalActor;
 extern s32 func_800CB854(s32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EF410(f32 *, f32 *);
-extern f32 func_800EEF94(f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_getNormalized(f32 *, f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 extern void **func_800BE444(f32 *);
-extern void func_800EFA20(f32 *, f32 *, f32);
-extern void func_800EE88C(f32 *, s16 *);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
+extern void ml_vec3s_to_vec3f(f32 *, s16 *);
 extern LocalEntry *func_800E9E88(void *);
 extern LocalEntry *func_800E9EB4(void *);
 extern LocalActor *func_80106790(LocalMarker *);
@@ -56,8 +56,8 @@ typedef struct {
 } LocalResults;
 extern LocalResults D_8012AF70;
 extern u8 D_8012AFF0[];
-extern void func_800EF334(f32 *, f32);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 
 // TU-NOTE: the .rodata of this file starts with these constants. Each is a
 // 16-byte object; its zero words belong to it (see the ROM alignment).
@@ -173,7 +173,7 @@ s32 func_800CD6B4(LocalMarker *marker, f32 *pos, f32 radius, f32 *step, s32 coun
     f32 marker_radius;
     f32 marker_pos[3];
     callbacks = marker->field_C ? marker->field_C() : 0;
-    func_800EE7F8(sphere_pos, pos);
+    ml_vec3f_copy(sphere_pos, pos);
     for (i = 0; i < count; i++) {
         if (callbacks && callbacks->field_C) {
             hit = callbacks->field_C(marker, sphere_pos, radius, unk_0, marker->field_1B);
@@ -183,10 +183,10 @@ s32 func_800CD6B4(LocalMarker *marker, f32 *pos, f32 radius, f32 *step, s32 coun
             }
         } else {
             marker_radius = func_800EC75C(marker, marker_pos);
-            if (func_800EEB40(sphere_pos, marker_pos) < (marker_radius + radius) * (marker_radius + radius))
+            if (ml_vec3f_distance_sq(sphere_pos, marker_pos) < (marker_radius + radius) * (marker_radius + radius))
                 return 1;
         }
-        func_800EF04C(sphere_pos, step);
+        ml_vec3f_add(sphere_pos, step);
     }
     return 0;
 }
@@ -232,9 +232,9 @@ struct LocalMarker_800CD820 *func_800CD820(struct LocalMarker_800CD820 *self, f3
         attack_mask = 1 << (func_800CB854(0) + 31);
     else
         attack_mask = 0;
-    func_800EFB24(delta, end, start);
-    length = func_800EEF94(delta);
-    func_800EF410(dir, delta);
+    ml_getdiff_vec3f(delta, end, start);
+    length = ml_vec3f_magnitude(delta);
+    ml_vec3f_getNormalized(dir, delta);
     tmp_a = radius + radius;
     tmp_b = length / tmp_a;
     steps = (s32) tmp_b;
@@ -245,13 +245,13 @@ struct LocalMarker_800CD820 *func_800CD820(struct LocalMarker_800CD820 *self, f3
     cube_list = func_800BE444(center);
     closest = 0;
     closest_dist = 0.0f;
-    func_800EFA20(stride, dir, tmp_a);
-    func_800EFA20(offset, stride, (tmp_b - steps_floor) * 0.5f);
-    func_800EE7F8(step, offset);
-    func_800EE88C(sphere_pos, self->field_1E);
-    func_800EF04C(sphere_pos, start);
-    func_800EF04C(sphere_pos, step);
-    func_800EE7F8(step, stride);
+    ml_getScaledVec3f(stride, dir, tmp_a);
+    ml_getScaledVec3f(offset, stride, (tmp_b - steps_floor) * 0.5f);
+    ml_vec3f_copy(step, offset);
+    ml_vec3s_to_vec3f(sphere_pos, self->field_1E);
+    ml_vec3f_add(sphere_pos, start);
+    ml_vec3f_add(sphere_pos, step);
+    ml_vec3f_copy(step, stride);
     while (*cube_list) {
         entry = func_800E9E88(*cube_list);
         entry_end = func_800E9EB4(*cube_list);
@@ -267,9 +267,9 @@ struct LocalMarker_800CD820 *func_800CD820(struct LocalMarker_800CD820 *self, f3
                 continue;
             tmp_a = steps * radius * D_801259A0.x;
             tmp_b = _subaddiecustomhits_entrypoint_5(other_actor, other_pos);
-            if ((tmp_b + tmp_a) * (tmp_b + tmp_a) < func_800EEB40(other_pos, center))
+            if ((tmp_b + tmp_a) * (tmp_b + tmp_a) < ml_vec3f_distance_sq(other_pos, center))
                 continue;
-            tmp_a = func_800EEB40(other_pos, sphere_pos);
+            tmp_a = ml_vec3f_distance_sq(other_pos, sphere_pos);
             if (closest && closest_dist < tmp_a)
                 continue;
             other_callbacks = func_800EC3C4(other);
@@ -321,13 +321,13 @@ s32 func_800CDBA8(struct LocalMarker_800CDBA8 *self, f32 centers[][3], f32 *radi
         attack_mask = 1 << (func_800CB854(0) + 31);
     else
         attack_mask = 0;
-    func_800EE7F8(center, centers[0]);
+    ml_vec3f_copy(center, centers[0]);
     for (i = 1; i < count; i++)
-        func_800EF04C(center, centers[i]);
-    func_800EF334(center, 1.0f / count);
-    radius = radii[0] + func_800EEAD4(center, centers[0]);
+        ml_vec3f_add(center, centers[i]);
+    ml_vec3f_apply_scale(center, 1.0f / count);
+    radius = radii[0] + ml_vec3f_distance(center, centers[0]);
     for (i = 1; i < count; i++) {
-        sphere_radius = radii[i] + func_800EEAD4(center, centers[i]);
+        sphere_radius = radii[i] + ml_vec3f_distance(center, centers[i]);
         if (radius < sphere_radius)
             radius = sphere_radius;
     }
@@ -347,7 +347,7 @@ s32 func_800CDBA8(struct LocalMarker_800CDBA8 *self, f32 centers[][3], f32 *radi
             if (other_actor->field_65 || (other_actor->field_66 & attack_mask))
                 continue;
             other_radius = _subaddiecustomhits_entrypoint_5(other_actor, other_pos);
-            if ((other_radius + radius) * (other_radius + radius) < func_800EEB40(other_pos, center))
+            if ((other_radius + radius) * (other_radius + radius) < ml_vec3f_distance_sq(other_pos, center))
                 continue;
             other_callbacks = func_800EC3C4(other);
             if (other_callbacks->field_10 && !other_callbacks->field_10(other, self))
@@ -366,7 +366,7 @@ s32 func_800CDBA8(struct LocalMarker_800CDBA8 *self, f32 centers[][3], f32 *radi
                     }
                 } else {
                     other_radius = func_800EC75C(other, other_pos);
-                    if (func_800EEB40(centers[i], other_pos) <
+                    if (ml_vec3f_distance_sq(centers[i], other_pos) <
                         (radii[i] + other_radius) * (radii[i] + other_radius)) {
                         D_8012AF70.field_80[num_hits] = i;
                         D_8012AF70.field_0[num_hits] = other;

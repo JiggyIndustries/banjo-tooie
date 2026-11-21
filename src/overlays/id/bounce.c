@@ -27,7 +27,7 @@ typedef struct {
     f32 damping;
 } BounceCtx;
 extern u8 D_80135480[];
-extern s32 func_800F54E4(void);
+extern s32 character_getActiveIndex(void);
 typedef struct {
     u8 mode;
     u8 pad_1[3];
@@ -57,7 +57,7 @@ typedef struct {
 extern BounceLookupRecord D_80800E50_idbounce[];
 extern void heap_free(void *);
 extern void *heap_alloc(s32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern Actor *func_80106790(Unk80132ED0 *);
 typedef struct {
     s8 mode;
@@ -77,8 +77,8 @@ typedef struct {
     f32 inv_scale;
     f32 origin[3];
 } IdBounceInitData;
-extern f32 func_800D8FF8(void);
-extern void func_800EF334(f32 *, f32);
+extern f32 time_getDelta(void);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern u8 D_8013546C;
 extern void _idbounce_entrypoint_0(void);
 extern void _idbounce_entrypoint_1(void);
@@ -86,7 +86,7 @@ extern void _idbounce_entrypoint_2(void);
 
 f32 func_80800000_idbounce(void)
 {
-    switch (func_8008FD48()) {
+    switch (activePlayer_getTransformation()) {
         case 0x11:
             return 0.1f;
         case 0xA:
@@ -153,7 +153,7 @@ void idbounce_entrypoint_0(s32 param_0, BouncePt *rest_pt, BouncePt *pt, s32 cou
                             acc = 2000.0f;
                         } else {
                         }
-                        func_800F83E4(func_800F54E4(), acc);
+                        func_800F83E4(character_getActiveIndex(), acc);
                         D_80135480[2] = 1;
                     }
                 }
@@ -219,7 +219,7 @@ void idbounce_entrypoint_1(s32 param_0, Vtx *rest_vtx, Vtx *vtx, s32 count,
                     if (acc > 2000.0f) {
                         acc = 2000.0f;
                     }
-                    func_800F83E4(func_800F54E4(), acc);
+                    func_800F83E4(character_getActiveIndex(), acc);
                     D_80135480[2] = 1;
                 }
             }
@@ -288,7 +288,7 @@ void idbounce_entrypoint_2(Vtx *rest_vtx, Vtx *out_vtx, Vtx *src_vtx, s32 count,
                     if (acc > 2000.0f) {
                         acc = 2000.0f;
                     }
-                    func_800F83E4(func_800F54E4(), acc);
+                    func_800F83E4(character_getActiveIndex(), acc);
                     D_80135480[2] = 1;
                 }
             }
@@ -319,8 +319,8 @@ int func_808008B4_idbounce()
 {
     s32 player;
     s32 unk_1;
-    player = func_800F54E4();
-    unk_1 = func_800F6C5C(player);
+    player = character_getActiveIndex();
+    unk_1 = character_isStable(player);
     if (unk_1 == 0) {
         return 0;
     }
@@ -368,7 +368,7 @@ void idbounce_entrypoint_4(IdBounceInitData *data, s32 mesh_id, s32 param_2, s32
     if (owner_kind == 4) {
         actor = func_80106790(func_80106314());
         data->inv_scale = 1.0f / actor->scale;
-        func_800EE7F8(data->origin, actor->position);
+        ml_vec3f_copy(data->origin, actor->position);
         switch (actor->unk6C_9) {
             case 0x34C:
                 data->mode = 2;
@@ -391,7 +391,7 @@ void idbounce_entrypoint_4(IdBounceInitData *data, s32 mesh_id, s32 param_2, s32
         data->origin[2] = 0.0f;
         data->origin[1] = 0.0f;
         data->origin[0] = 0.0f;
-        map_id = func_800EA05C();
+        map_id = map_getCurrent();
         if (map_id != 0xE2 && map_id != 0xE4 && map_id != 0xE5 && map_id != 0xF8 &&
             map_id != 0x138) {
             data->inv_scale = 0.0f;
@@ -419,14 +419,14 @@ void idbounce_entrypoint_4(IdBounceInitData *data, s32 mesh_id, s32 param_2, s32
 void idbounce_entrypoint_5(u8 *data, s32 param_1, s32 param_2)
 {
     f32 player_vel[3];
-    *(f32 *) (data + 0x1C) = func_800D8FF8();
-    func_800F5A00(func_800F54E4(), (f32 *) (data + 4));
-    func_800EF3DC((f32 *) (data + 4), data + 0x54);
+    *(f32 *) (data + 0x1C) = time_getDelta();
+    character_getCoords(character_getActiveIndex(), (f32 *) (data + 4));
+    ml_vec3f_subtract((f32 *) (data + 4), data + 0x54);
     if (*(f32 *) (data + 0x50) != 0.0f)
-        func_800EF334((f32 *) (data + 4), *(f32 *) (data + 0x50));
+        ml_vec3f_apply_scale((f32 *) (data + 4), *(f32 *) (data + 0x50));
     *(f32 *) (data + 0x20) = -*(f32 *) (data + 0x30) * func_80800000_idbounce() * -2700.0f;
     if (*((u8 *) &D_8013546C + 0x14)) {
-        func_800F5D70(func_800F54E4(), player_vel);
+        func_800F5D70(character_getActiveIndex(), player_vel);
         *(f32 *) (data + 0x20) -= *(f32 *) (data + 0x30) * func_80800000_idbounce() *
                                   player_vel[1] / *(f32 *) (data + 0x1C);
     }
@@ -459,7 +459,7 @@ void idbounce_entrypoint_6(void)
 void idbounce_entrypoint_7(void)
 {
     if (D_80135480[1] != 0 && D_80135480[2] == 0) {
-        func_800F83E4(func_800F54E4(), -1.0f);
+        func_800F83E4(character_getActiveIndex(), -1.0f);
     }
 }
 

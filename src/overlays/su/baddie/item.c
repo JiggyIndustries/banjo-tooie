@@ -5,7 +5,7 @@
 
 extern void _subaddielink_entrypoint_0();
 extern void func_80090658();
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 func_800902E4(f32 *, f32, s32, Actor **);
 typedef struct {
     u8 pad0[0x64];
@@ -59,7 +59,7 @@ int subaddieitem_entrypoint_3(Actor *npc, f32 *pos, u8 *state)
     f32 pos_buf[1];
 
     done = 0;
-    *(f32 *) (state + 0x10) += func_800D8FF8();
+    *(f32 *) (state + 0x10) += time_getDelta();
     switch (state[0]) {
         case 1:
             if (func_800902E4(npc->position, (f32) *(s16 *) (state + 6),
@@ -111,14 +111,14 @@ s32 item;
         }
     }
     if ((flags & 1) && (item != 0)) {
-        func_800FFAB0(item);
+        actor_mark_delete(item);
     }
     _subaddielink_entrypoint_0(state + 8);
     // Matching: the * 0 is needed for the match.
     if (*(u8 *) ((s8 *) state + 2) != (1 * 0)) {
-        func_800D175C(func_800D1B34(*(s16 *) ((s8 *) state + 4)),
+        inventory_addValue(func_800D1B34(*(s16 *) ((s8 *) state + 4)),
                       -(s32) *(u8 *) ((s8 *) state + 2));
     }
-    func_8010108C(npc, 0x2D, *(s16 *) ((s8 *) state + 4));
+    event_sendToActor(npc, 0x2D, *(s16 *) ((s8 *) state + 4));
     *(s8 *) ((s8 *) state + 0) = 3;
 }

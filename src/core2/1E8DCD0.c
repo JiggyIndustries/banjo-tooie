@@ -9,7 +9,7 @@ extern s32 func_800B56D0(s32);
 extern void func_800BA3FC(s32, s32);
 extern void func_800BA594(s32, f32, f32);
 extern void func_800BA75C(s32, f32 *);
-extern void func_800EFA20(f32 *, f32 *, f32);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
 extern void func_800BA930();
 extern void func_800BAB80(s32, s32 *);
 extern void func_800BA5A8(s32, s32);
@@ -64,7 +64,7 @@ void func_800B4470(f32 *pos, f32 *dir, s32 *unk_0, s32 unk_1, f32 scale, f32 unk
     func_800BA594(emitter, 0.075f, 0.4f);
     func_800BA75C(emitter, pos);
     if (dir)
-        func_800EFA20(velocity, dir, 30.0f);
+        ml_getScaledVec3f(velocity, dir, 30.0f);
     else
         velocity[0] = velocity[1] = velocity[2] = 0.0f;
     if (unk_2 != 0.0f)

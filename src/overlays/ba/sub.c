@@ -18,7 +18,7 @@ typedef struct {
     u8 pad_0[0x130];
     SubmarineSequence *seq;
 } SubmarinePlayerView;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 typedef struct {
     u8 pad[0x28];
     s32 f28;
@@ -27,7 +27,7 @@ typedef struct {
 extern void _basub_entrypoint_4(void);
 extern void func_8009DB04(PlayerState *, s32, f32, s32);
 extern s32 D_80800C10_basub[];
-extern PlayerState *func_800F53D0(s32);
+extern PlayerState *character_getPlayerState(s32);
 extern s32 func_80092CDC(PlayerState *, f32 *, s32);
 extern s32 func_80092EB0(PlayerState *);
 extern void func_800F3BD0(PlayerState *, s32, f32 *);
@@ -35,19 +35,19 @@ extern f32 func_8009BFCC(PlayerState *);
 extern f32 yaw_get(PlayerState *);
 extern void func_800EEC30(f32 *, f32, f32, f32);
 extern void _baeggfire_entrypoint_3(PlayerState *, f32 *, f32 *);
-extern void func_800EF368(f32 *, f32);
-extern void func_800EE780(f32 *, f32 *, f32 *);
-extern f32 func_800964DC(PlayerState *);
+extern void ml_vec3f_set_length(f32 *, f32);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
+extern f32 player_getWaterHeight(PlayerState *);
 extern s32 _basub_entrypoint_6(s32, s32, s32);
 extern s32 _chtorpedo_entrypoint_0(f32 *, f32 *, f32 *, s32 (*)(s32, s32, s32), s32, f32);
 extern u8 D_80800C24_basub[];
 extern void _basub_entrypoint_7(void);
-extern void func_8009C128();
+extern void player_getCoords();
 extern void func_8010D930(s32, s32, f32 *, void *);
 extern void _chbaddiesetup_entrypoint_2(void (*)(void), s32, f32);
 extern s32 D_80800C30_basub[];
 extern void func_800E0AF0(s32, f32);
-extern void func_800F1574(f32 *, f32);
+extern void ml_timer_update(f32 *, f32);
 extern void func_800E0AFC(s32, s32, f32, f32, f32, f32);
 extern f32 func_800F15F8(f32, f32, f32);
 void func_80800834_basub();
@@ -96,7 +96,7 @@ void func_80800110_basub(PlayerState *player)
 {
     f32 dt;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (*(f32 *) ((SubmarinePlayerView *) player)->seq->pad_1 > 0.0f) {
         *(f32 *) ((SubmarinePlayerView *) player)->seq->pad_1 -= dt;
         if (*(f32 *) ((SubmarinePlayerView *) player)->seq->pad_1 <= 0.0f)
@@ -213,7 +213,7 @@ void basub_entrypoint_3(u8 *player, f32 param_1, f32 param_2)
 void basub_entrypoint_4(s32 player_id)
 {
     int player;
-    player = func_800F53D0(player_id);
+    player = character_getPlayerState(player_id);
     _chping_entrypoint_0(*(int *) (player + 0x184));
 }
 
@@ -235,7 +235,7 @@ int basub_entrypoint_6(s32 torpedo, s32 msg, s32 player_id)
     f32 pos[3];
     s32 player;
 
-    player = func_800F53D0(player_id);
+    player = character_getPlayerState(player_id);
     switch (msg) {
         case 5:
             func_8008F880(torpedo, pos);
@@ -256,7 +256,7 @@ void basub_entrypoint_7(s32 player_id, s32 param_1)
     s32 unk_2;
     PlayerState *player;
 
-    player = func_800F53D0(player_id);
+    player = character_getPlayerState(player_id);
     unk_1 = func_80092CDC(player, pos, 5);
     unk_2 = func_80092EB0(player);
     if (unk_1 && unk_2) {
@@ -265,15 +265,15 @@ void basub_entrypoint_7(s32 player_id, s32 param_1)
                       *(f32 *) ((u8 *) *(void **) ((u8 *) player + 0x130) + 0x68));
     } else {
         _baeggfire_entrypoint_3(player, unk_0, velocity);
-        func_800EF368(velocity, 100.0f);
-        func_800EE780(pos, unk_0, velocity);
-        func_800EF368(velocity, *(f32 *) ((u8 *) *(void **) ((u8 *) player + 0x130) + 0x68));
+        ml_vec3f_set_length(velocity, 100.0f);
+        ml_vec3f_sum(pos, unk_0, velocity);
+        ml_vec3f_set_length(velocity, *(f32 *) ((u8 *) *(void **) ((u8 *) player + 0x130) + 0x68));
         _baeggcursor_entrypoint_8(player);
     }
     (*(u8 *) ((u8 *) *(void **) ((u8 *) player + 0x130) + 0x5E))--;
     func_80800254_basub(player,
                         _chtorpedo_entrypoint_0(pos, unk_0, velocity, _basub_entrypoint_6,
-                                                player->unk184, func_800964DC(player)));
+                                                player->unk184, player_getWaterHeight(player)));
 }
 
 // Queue one more torpedo of the burst (max 10 live or queued).
@@ -294,7 +294,7 @@ void func_80800834_basub(player) u8 *player;
 {
     f32 pos[4];
     pos[3] = 0.0f;
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_8010D930(0xB, -1, pos, D_80800C24_basub);
     _chbaddiesetup_entrypoint_2(_basub_entrypoint_7, *(s32 *) (player + 0x184), pos[3]);
 }
@@ -351,10 +351,10 @@ void basub_entrypoint_14(u8 *player)
     f32 step;
     f32 pos[3];
     s32 model;
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     model = func_80092AD8(player);
     func_800E0AF0(model, 1.0f);
-    func_800F1574((f32 *) (*(u8 **) (player + 0x130) + 4), dt);
+    ml_timer_update((f32 *) (*(u8 **) (player + 0x130) + 4), dt);
     step = dt < *(f32 *) ((*(u8 **) (player + 0x130)) + 0x1C)
                   ? dt
                   : *(f32 *) ((*(u8 **) (player + 0x130)) + 0x1C);
@@ -367,7 +367,7 @@ void basub_entrypoint_14(u8 *player)
                       *(f32 *) ((*(u8 **) (player + 0x130)) + 0x18), 450.0f * dt);
     func_800E0AFC(model, 0x41, 1.0f, *(f32 *) (*(u8 **) (player + 0x130) + 0x14), 0.0f, 0.0f);
     func_800E0AFC(model, 0x43, 1.0f, *(f32 *) (*(u8 **) (player + 0x130) + 0x14), 0.0f, 0.0f);
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_800C35E8((*(u8 **) (player + 0x130))[0xC], pos);
     func_800C33DC((*(u8 **) (player + 0x130))[0xC], 0);
     func_800C368C((*(u8 **) (player + 0x130))[0xC], 0);

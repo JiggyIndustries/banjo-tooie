@@ -14,7 +14,7 @@ typedef struct TimetableEntry {
 extern s32 D_8080073C_chtimetable[];
 extern int D_80800738_chtimetable[];
 extern s32 D_8080080C_chtimetable[];
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern int D_808007CC_chtimetable[];
 extern s32 _gccubesearch_entrypoint_1();
 extern void _gspropctrl_entrypoint_11(s32, f32 *);
@@ -93,23 +93,23 @@ s32 func_8080016C_chtimetable(s32 actor, s32 chuffy_map, s32 map)
 {
     s32 index;
 
-if (!func_800DA298(0x86)) {
+if (!flag_getValue(0x86)) {
     return 0;
 }
 
-if (map == 0x12A && !func_800DA298(0x171)) {
+if (map == 0x12A && !flag_getValue(0x171)) {
     return 0;
 }
 
 index = func_808000B0_chtimetable(map);
 
 if (((TimetableEntry *) &D_80800730_chtimetable)[index].words[4] != -1) {
-    if (!func_800DA298(((TimetableEntry *) &D_80800730_chtimetable)[index].words[4])) {
+    if (!flag_getValue(((TimetableEntry *) &D_80800730_chtimetable)[index].words[4])) {
         return 0;
     }
 }
 
-if (func_800DA298(((TimetableEntry *) &D_80800730_chtimetable)[index].words[1])) {
+if (flag_getValue(((TimetableEntry *) &D_80800730_chtimetable)[index].words[1])) {
     return 0;
 }
 
@@ -120,8 +120,8 @@ return 1;
 void func_8080025C_chtimetable(s32 actor, s32 chuffy_map, s32 map)
 {
     s32 index = func_808000B0_chtimetable(map);
-    func_800DA544(*(s32 *)((u8 *)D_8080073C_chtimetable + index * 20));
-    func_800DA544(0x6B7);
+    flag_setValueTrue(*(s32 *)((u8 *)D_8080073C_chtimetable + index * 20));
+    flag_setValueTrue(0x6B7);
     _glcutDll_entrypoint_0();
     _glcutDll_entrypoint_7(chuffy_map);
     _glcutDll_entrypoint_10(map);
@@ -146,7 +146,7 @@ int func_808002D4_chtimetable()
 s32 func_80800308_chtimetable(void)
 {
     s32 *row;
-    row = &D_80800730_chtimetable; loop_1: if (func_800DA298(*((s32 *) (((s8 *) row) + 4))) != 0) {
+    row = &D_80800730_chtimetable; loop_1: if (flag_getValue(*((s32 *) (((s8 *) row) + 4))) != 0) {
         return *((s32 *) (((s8 *) row) + 0));
     }
 
@@ -166,9 +166,9 @@ int func_80800364_chtimetable(Actor *actor, s32 dialog_id, u32 flags)
     s32 map;
     flags |= 6;
     if (!dialog_id) {
-        if (func_800DA298(0x95) != 0) {
+        if (flag_getValue(0x95) != 0) {
             chuffy_map = func_80800308_chtimetable();
-            map = func_800EA05C();
+            map = map_getCurrent();
             if (chuffy_map == map) {
                 dialog_id = 0xCF4;
             } else {
@@ -195,10 +195,10 @@ void func_80800404_chtimetable(Actor *actor)
     f32 box_max[3];
     if (!actor->unk74_30) {
         func_8010D254(player_pos);
-        func_800EFA4C(box_min, -500.0f, 0.0f, -700.0f);
-        func_800EFA4C(box_max, 0.0f, 1500.0f, 700.0f);
-        func_800EF04C(box_min, (f32 *) &actor->actorData[4]);
-        func_800EF04C(box_max, (f32 *) &actor->actorData[4]);
+        ml_vec3f_assign_value(box_min, -500.0f, 0.0f, -700.0f);
+        ml_vec3f_assign_value(box_max, 0.0f, 1500.0f, 700.0f);
+        ml_vec3f_add(box_min, (f32 *) &actor->actorData[4]);
+        ml_vec3f_add(box_max, (f32 *) &actor->actorData[4]);
 
 if (func_800EFED0(box_min, box_max, player_pos)) {
     if (!actor->unk64_20) {
@@ -208,10 +208,10 @@ if (func_800EFED0(box_min, box_max, player_pos)) {
 } else
     actor->unk64_20 = 0;
 
-func_800EFA4C(box_min, 0.0f, 0.0f, -700.0f);
-func_800EFA4C(box_max, 500.0f, 1500.0f, 700.0f);
-func_800EF04C(box_min, (f32 *) actor->actorData);
-func_800EF04C(box_max, (f32 *) actor->actorData);
+ml_vec3f_assign_value(box_min, 0.0f, 0.0f, -700.0f);
+ml_vec3f_assign_value(box_max, 500.0f, 1500.0f, 700.0f);
+ml_vec3f_add(box_min, (f32 *) actor->actorData);
+ml_vec3f_add(box_max, (f32 *) actor->actorData);
 
 if (func_800EFED0(box_min, box_max, player_pos)) {
     if (!actor->unk64_19) {
@@ -237,7 +237,7 @@ switch (((s16 *) &data)[0]) {
     // Offered the train: on yes, start the cutscene.
     case 0xD06:
         if (((s16 *) &data)[1] == 1) {
-            func_8080025C_chtimetable(actor, func_80800308_chtimetable(), func_800EA05C());
+            func_8080025C_chtimetable(actor, func_80800308_chtimetable(), map_getCurrent());
         }
         break;
     // Station dialog done: offer to call the train if possible.
@@ -248,7 +248,7 @@ switch (((s16 *) &data)[0]) {
     case 0xCF9:
     case 0xCFA:
     case 0xCFB:
-        if (func_8080016C_chtimetable(actor, func_80800308_chtimetable(), func_800EA05C())) {
+        if (func_8080016C_chtimetable(actor, func_80800308_chtimetable(), map_getCurrent())) {
             func_80800364_chtimetable(actor, 0xD06, 0x48);
             return 1;
         }

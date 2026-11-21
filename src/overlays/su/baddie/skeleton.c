@@ -6,7 +6,7 @@ extern void *func_801040A8(Actor *);
 extern void *func_800B27E0(void *);
 extern s32 func_800AE630(void *, void *, s32, f32 *);
 extern s32 _dbskeleton_entrypoint_2(void *, s32, f32 *);
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern void func_800EF5A0(f32 *, f32 *, f32, f32, f32);
 extern Actor *func_80106790();
 extern int func_80102F74(Actor *, s32);
@@ -21,16 +21,16 @@ s32 subaddieskeleton_entrypoint_0(Actor *actor, s32 bone, f32 *out_pos)
     anim = func_801040A8(actor);
     if (func_800AE0D0(anim)) {
         if (func_800AE630(anim, func_800B27E0(func_801039E4(actor->unk0)), bone, bone_pos)) {
-            func_800EF334(bone_pos, actor->scale);
+            ml_vec3f_apply_scale(bone_pos, actor->scale);
             func_800EF5A0(bone_pos, actor->rotation, bone_pos[0], bone_pos[1], bone_pos[2]);
-            func_800EE780(out_pos, bone_pos, actor->position);
+            ml_vec3f_sum(out_pos, bone_pos, actor->position);
             return 1;
         }
     } else if (_dbskeleton_entrypoint_2(func_800B27E0(func_801039E4(actor->unk0)), bone,
                                         bone_pos)) {
-        func_800EF334(bone_pos, actor->scale);
+        ml_vec3f_apply_scale(bone_pos, actor->scale);
         func_800EF5A0(bone_pos, actor->rotation, bone_pos[0], bone_pos[1], bone_pos[2]);
-        func_800EE780(out_pos, bone_pos, actor->position);
+        ml_vec3f_sum(out_pos, bone_pos, actor->position);
         return 1;
     }
     return 0;
@@ -71,7 +71,7 @@ int subaddieskeleton_entrypoint_3(Unk80132ED0 *obj, s32 bone, f32 *out_pos)
             return 1;
         }
     }
-    func_800EE7F8(out_pos, actor->position);
+    ml_vec3f_copy(out_pos, actor->position);
     return 0;
 }
 

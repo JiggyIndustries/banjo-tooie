@@ -3,11 +3,11 @@
 #include "nc/ba/string.h"
 
 extern f32 _ncbawaypoint_entrypoint_3(void *, f32 *, f32 *);
-extern f32 func_800EEF94(f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern f32 func_80115358(void *, f32);
 extern f32 func_80115750(void *, f32);
 extern f32 func_80112C3C(void *, f32);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void func_800EEBF0(f32 *, f32 *, f32);
 
 typedef struct {
@@ -67,8 +67,8 @@ void ncbastring_entrypoint_3(void *cam)
     } else {
         waypoint_dist = 0.0f;
     }
-    func_800EFB24(offset, cam_pos, focus);
-    total_dist = func_800EEF94(offset) + waypoint_dist;
+    ml_getdiff_vec3f(offset, cam_pos, focus);
+    total_dist = ml_vec3f_magnitude(offset) + waypoint_dist;
     func_800F1A88(offset, angles);
     if (waypoint_dist == 0.0f) {
         func_80113978(cam, 1, 0);
@@ -78,12 +78,12 @@ void ncbastring_entrypoint_3(void *cam)
     angles[1] = func_80112C3C(cam, angles[1]);
     dist -= waypoint_dist;
     func_800EEBF0(offset, angles, dist);
-    func_800EE780(cam_pos, focus, offset);
+    ml_vec3f_sum(cam_pos, focus, offset);
     if (func_80111CC8(cam, cam_pos)) {
         if (!func_801138A0(cam)) {
             func_80115444(cam, &unk_0, &unk_1);
             func_801107F0(cam, cam_pos);
-            dist = func_800EEAD4(cam_pos, focus);
+            dist = ml_vec3f_distance(cam_pos, focus);
             if (unk_1 * 1.5f < total_dist && unk_1 * 1.5f < dist && func_801138F4(cam)) {
                 func_80110F44(cam);
             }
@@ -107,8 +107,8 @@ void ncbastring_entrypoint_4(StringCameraNode *cam)
     f32 dist;
     func_8080007C_ncbastring(cam, focus);
     func_801107F0(cam, cam_pos);
-    func_800EFB24(offset, cam_pos, focus);
-    dist = func_800EEF94(offset);
+    ml_getdiff_vec3f(offset, cam_pos, focus);
+    dist = ml_vec3f_magnitude(offset);
     cam->limits->max_dist = dist;
     cam->limits->min_dist = dist;
     func_80115444(cam, &unk_0, &unk_1);

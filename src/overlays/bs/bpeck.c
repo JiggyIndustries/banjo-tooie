@@ -25,7 +25,7 @@ extern void anctrl_setSmoothTransition(void *, int);
 extern void func_8008B188(void *, int);
 extern int anctrl_isStopped(void *);
 extern void func_8009FE58(void *);
-extern float func_800D8FF8(void);
+extern float time_getDelta(void);
 extern int player_isStable(void *);
 extern int player_inWater(void *);
 extern void bs_setState(void *, int);
@@ -119,7 +119,7 @@ void bsbpeck_entrypoint_1(void *player)
             }
             min_timer = 0.0f;
             *(float *) ((char *) player + 0x16C) =
-                *(float *) ((char *) player + 0x16C) - func_800D8FF8();
+                *(float *) ((char *) player + 0x16C) - time_getDelta();
             if (*(float *) ((char *) player + 0x16C) < min_timer) {
                 anctrl_reset(anim_ctrl);
                 anctrl_setSmoothTransition(anim_ctrl, 0);

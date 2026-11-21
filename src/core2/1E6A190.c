@@ -96,7 +96,7 @@ void func_80090A4C(u8 *player)
     u8 *state;
     u8 *state_next;
     float mlAbsF(float);
-    frame_delta = func_800D8FF8();
+    frame_delta = time_getDelta();
     time_left = frame_delta;
     if (frame_delta > 0.0f) {
     loop_1:

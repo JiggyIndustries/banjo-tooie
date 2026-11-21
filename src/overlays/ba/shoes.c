@@ -19,9 +19,9 @@ extern void func_80092E08(PlayerState *, f32 *);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
 extern void func_80092E2C(PlayerState *, f32 *);
 extern s32 D_80800BD4_bashoes[];
-extern void func_8009C128(PlayerState *, f32 *);
-extern f32 func_8009BB5C(PlayerState *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern void player_getCoords(PlayerState *, f32 *);
+extern f32 baphysics_get_horizontal_velocity(PlayerState *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_80090010(void);
 extern void func_800EFCD8(f32 *, f32, f32);
 extern void func_800BBCB8(f32 *, s32, f32, s32, void *);
@@ -110,7 +110,7 @@ void func_80800180_bashoes(u8 *player, s32 flag)
     if (!(*(u8 **) (player + 0x10C))[5]) {
         _baalarm_entrypoint_3(player, prev_time, time);
         if (time == 0.0f && prev_time != time && baflag_isFalse(player, 0x14)) {
-            if (func_800A3274(player) == 11) {
+            if (player_getTransformation(player) == 11) {
                 sfx_id = 0x459D;
             } else {
                 sfx_id = 0x3EB;
@@ -280,7 +280,7 @@ void bashoes_entrypoint_13(PlayerState *player)
             }
             break;
         case 4:
-            func_800D9078(&((Mass44Shoes *) *(void **) ((u8 *) player + 0x10C))->unk_14);
+            timer_reachedZero(&((Mass44Shoes *) *(void **) ((u8 *) player + 0x10C))->unk_14);
             func_80800180_bashoes(player, 0x37);
             if (baflag_isTrue(player, 0x10)) {
                 bashoes_entrypoint_6(player, 3);
@@ -342,7 +342,7 @@ void bashoes_entrypoint_16(s32 player)
     s32 particle;
 
     particle = func_800B53A4(6);
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_800BABB8(particle, pos, pos, 1.0f, &D_80800AD0_bashoes);
 }
 
@@ -352,7 +352,7 @@ void bashoes_entrypoint_17(s32 player)
     s32 particle;
 
     particle = func_800B53A4(0x1E);
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_800BABB8(particle, pos, pos, 1.0f, &D_80800B4C_bashoes);
 }
 
@@ -385,8 +385,8 @@ void bashoes_entrypoint_20(PlayerState *player)
     f32 unk_0;
     f32 distance;
 
-    func_8009C128(player, pos);
-    distance = func_800F10B4(func_8009BB5C(player), 0.0f, 1000.0f, 10.0f, 50.0f);
+    player_getCoords(player, pos);
+    distance = ml_map_f(baphysics_get_horizontal_velocity(player), 0.0f, 1000.0f, 10.0f, 50.0f);
     unk_0 = func_80090010();
     func_800EFCD8(offset, unk_0, distance);
     offset[1] = 0.0f;

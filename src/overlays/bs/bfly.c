@@ -4,7 +4,7 @@
 #include "overlays/ba/playerstate.h"
 
 extern u8 D_80801D20_bsbfly[];
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800BBCB8(f32 *, s32, f32, s32, void *);
 extern void baanim_playForDuration_once(PlayerState *, s32, f32);
 extern f32 bastick_distance(PlayerState *);
@@ -34,14 +34,14 @@ extern void func_8009DF94(PlayerState *, s32, f32, s32);
 extern void _batimer_set(PlayerState *, s32, f32);
 extern f32 bastick_getX(PlayerState *);
 extern f32 bastick_getY(PlayerState *);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800EF8BC(f32 *, f32 *, f32);
 extern void func_800EF934(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
 extern s32 D_80801D68_bsbfly[];
 extern void func_8009BB24(PlayerState *, f32 *);
 extern void baanim_playForDuration_onceSmoothStartingAt(PlayerState *, s32, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 D_80801D78_bsbfly[];
 extern void _badust_entrypoint_5(s32, f32, f32);
 extern void func_8009DF18(PlayerState *, s32, f32, s32);
@@ -68,18 +68,18 @@ typedef struct {
 extern void _bafly_entrypoint_10(PlayerState *, f32, f32);
 extern void _bafly_entrypoint_8(PlayerState *, f32, f32, f32, f32, f32, f32, f32);
 extern void _baboost_entrypoint_2(PlayerState *, f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern f32 func_8009BFD8(PlayerState *);
 extern void func_8009DFD4(PlayerState *, s32, f32, f32, s32, s32);
-extern f32 func_800F0E00(f32, f32);
-extern f32 func_800EEAA4(f32 *, f32 *);
+extern f32 ml_max_f(f32, f32);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
 extern f32 mlAbsF(f32);
 extern void func_8009DDDC();
 extern void anctrl_setIndex(void *, s32);
 extern void anctrl_setPlaybackType(void *, s32);
 extern void anctrl_start(void *);
-extern f32 func_800EEFD4(f32 *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_vec3f_magnitude_sq(f32 *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void _bafly_entrypoint_6(PlayerState *, f32);
 extern void anctrl_reset(void *);
 extern void func_8008B1C8(void *, f32);
@@ -90,10 +90,10 @@ extern f32 anctrl_getAnimTimer(void *);
 void func_80800000_bsbfly(PlayerState *player)
 {
     f32 pos[3];
-    func_8009C128(player, pos);
-    pos[0] += func_800DC178(-30.0f, 30.0f);
-    pos[1] += 50.0f + func_800DC178(0.0f, 30.0f);
-    pos[2] += func_800DC178(-30.0f, 30.0f);
+    player_getCoords(player, pos);
+    pos[0] += rand_fBounded(-30.0f, 30.0f);
+    pos[1] += 50.0f + rand_fBounded(0.0f, 30.0f);
+    pos[2] += rand_fBounded(-30.0f, 30.0f);
     func_800BBCB8(pos, 0, 1.0f, 1, D_80801D20_bsbfly);
 }
 
@@ -292,7 +292,7 @@ void func_80800624_bsbfly(PlayerState *player)
             break;
         case 1:
             _bafly_entrypoint_7(player, 1);
-            unk_1 = func_800136E4(func_8009BFD8(player) - 30.0f);
+            unk_1 = ml_normalizeAngle_f(func_8009BFD8(player) - 30.0f);
             unk_2 = unk_1;
             if (unk_1 > 80.0f && unk_1 < 300.0f) {
                 unk_2 = 300.0f;
@@ -316,9 +316,9 @@ void func_80800624_bsbfly(PlayerState *player)
         next_state = 0xF;
     }
     ((FlyState561 *) player->kazfly)->cooldown =
-        func_800F0E00(((FlyState561 *) player->kazfly)->cooldown - func_800D8FF8(), 0.0f);
+        ml_max_f(((FlyState561 *) player->kazfly)->cooldown - time_getDelta(), 0.0f);
     if (((FlyState561 *) player->kazfly)->cooldown == 0.0f && bakey_pressed(player, 9) &&
-        func_8008D0E0(player) && _bafly_entrypoint_12(player)) {
+        player_canBeakBomb(player) && _bafly_entrypoint_12(player)) {
         next_state = 0x2A;
     }
     if (player_inWater(player)) {
@@ -342,8 +342,8 @@ void func_808009D0_bsbfly(u8 *player)
     s8 _sfpad[8];
     s32 pos;
 
-    func_8009C128(player, &pos);
-    func_800EF04C(&pos, *(s32 *) ((s8 *) player + 0x188) + 0x10);
+    player_getCoords(player, &pos);
+    ml_vec3f_add(&pos, *(s32 *) ((s8 *) player + 0x188) + 0x10);
     func_800A34AC(player, &pos);
     func_8009DF58(player, 0x40D, 0x3F800000);
 }
@@ -374,7 +374,7 @@ void func_80800A24_bsbfly(PlayerState *player, s32 phase)
             _ncbafly_entrypoint_5(func_800A4CA8(player), 1);
             func_8009DF94(player, 0x439, 1.0f, 28000);
             baflag_clear(player, 0x1C);
-            func_8009C128(player, (u8 *) player->kazfly + 4);
+            player_getCoords(player, (u8 *) player->kazfly + 4);
             _chusefeather_entrypoint_1(player->unk184, 0);
             break;
         case 2:
@@ -396,16 +396,16 @@ void func_80800C38_bsbfly(PlayerState *player)
     f32 stick_vec[3];
     f32 aim_dir[3];
     f32 cam_angles[3];
-    func_800EE7F8(aim_dir, (f32 *) ((u8 *) player->kazfly + 0x10));
+    ml_vec3f_copy(aim_dir, (f32 *) ((u8 *) player->kazfly + 0x10));
     func_800CA9D8(func_800A4C48(player), cam_angles);
-    func_800EFA4C(stick_vec, bastick_getX(player) * 1000.0f, 0.0f, 0.0f);
+    ml_vec3f_assign_value(stick_vec, bastick_getX(player) * 1000.0f, 0.0f, 0.0f);
     func_800EF8BC(stick_vec, stick_vec, cam_angles[0]);
     func_800EF934(stick_vec, stick_vec, cam_angles[1]);
-    func_800EF04C(aim_dir, stick_vec);
-    func_800EFA4C(stick_vec, 0.0f, -bastick_getY(player) * 1000.0f, 0.0f);
+    ml_vec3f_add(aim_dir, stick_vec);
+    ml_vec3f_assign_value(stick_vec, 0.0f, -bastick_getY(player) * 1000.0f, 0.0f);
     func_800EF8BC(stick_vec, stick_vec, cam_angles[0]);
     func_800EF934(stick_vec, stick_vec, cam_angles[1]);
-    func_800EF04C(aim_dir, stick_vec);
+    ml_vec3f_add(aim_dir, stick_vec);
     func_8009BA9C(player, aim_dir);
 }
 
@@ -437,17 +437,17 @@ s32 func_80800D80_bsbfly(PlayerState *player, s32 next_state)
         func_80096440(player, normal);
         unk_0 = func_80096434(player);
     }
-    func_800EE7F8(dive_dir, *(u8 **) ((u8 *) player + 0x188) + 0x10);
-    func_800EF2A0(dive_dir);
-    dot = mlAbsF(func_800EEAA4(normal, dive_dir));
+    ml_vec3f_copy(dive_dir, *(u8 **) ((u8 *) player + 0x188) + 0x10);
+    ml_vec3f_normalizeMagnitude(dive_dir);
+    dot = mlAbsF(ml_vec3f_dot_product(normal, dive_dir));
     if (baflag_isTrue(player, 8) || (unk_0 & 0x80)) {
         func_808009D0_bsbfly(player);
         next_state = 0x18;
     } else if (dot > 0.4f) {
         if (normal[1] < 0.65f) {
             func_808009D0_bsbfly(player);
-            func_800A17A8(player, -1);
-            next_state = func_800A1718(player) ? 0x59 : 0x41;
+            player_affectCurrentHealth(player, -1);
+            next_state = player_getCurrentHealth(player) ? 0x59 : 0x41;
         } else {
             next_state = 0x58;
         }
@@ -484,11 +484,11 @@ void func_80800F10_bsbfly(PlayerState *player)
                 anctrl_setPlaybackType(anim_ctrl, 2);
                 anctrl_start(anim_ctrl);
             }
-            func_8009C128(player, delta.f);
-            func_800EF3DC(delta.f, (u8 *) player->kazfly + 4);
-            dist_sq = func_800EEFD4(delta.f);
-            _bafly_entrypoint_6(player, func_800F10B4(dist_sq, 0.0f, 16000000.0f, 0.2f, 0.7f));
-            dist_sq = func_800EEFD4(delta.f);
+            player_getCoords(player, delta.f);
+            ml_vec3f_subtract(delta.f, (u8 *) player->kazfly + 4);
+            dist_sq = ml_vec3f_magnitude_sq(delta.f);
+            _bafly_entrypoint_6(player, ml_map_f(dist_sq, 0.0f, 16000000.0f, 0.2f, 0.7f));
+            dist_sq = ml_vec3f_magnitude_sq(delta.f);
             if (dist_sq > 16000000.0f) {
                 if (bakey_held(player, 9)) {
                     func_80800A24_bsbfly(player, 3);
@@ -590,7 +590,7 @@ void func_80801334_bsbfly(PlayerState *player)
         case 1:
             break;
     }
-    *(f32 *) player->kazfly -= func_800D8FF8();
+    *(f32 *) player->kazfly -= time_getDelta();
     if (*(f32 *) player->kazfly < 0.0f) {
         player->unk15C.word = 1;
         next_state = 0x24;
@@ -628,8 +628,8 @@ void func_808014E8_bsbfly(PlayerState *player)
     func_8009DF18(player, 0x417, 0.8f, 0x7FFF);
     func_8009D820(player, 1.8f);
     _bamotor_entrypoint_1(player, 1.0f, 0.5f, 0.5f);
-    func_800A17A8(player, -1);
-    if (!func_800A1718(player))
+    player_affectCurrentHealth(player, -1);
+    if (!player_getCurrentHealth(player))
         _basudie_entrypoint_1(player);
     func_8080145C_bsbfly(player);
     func_8008E944(player);

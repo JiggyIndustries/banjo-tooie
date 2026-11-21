@@ -27,8 +27,8 @@ void sumole_entrypoint_0(Actor *actor, s32 arg1)
 
     prop = _gccubesearch_entrypoint_1(0x387U, actor->position);
     if (prop == NULL) {
-        func_800EE7F8(MOLE_DATA(actor)->unk0, actor->position);
-        func_800EF1B8(MOLE_DATA(actor)->unk0, actor->rotation[1] - 90.0f, 200.0f);
+        ml_vec3f_copy(MOLE_DATA(actor)->unk0, actor->position);
+        ml_translateAngleDist(MOLE_DATA(actor)->unk0, actor->rotation[1] - 90.0f, 200.0f);
     } else {
         _gspropctrl_entrypoint_11(prop, MOLE_DATA(actor)->unk0);
     }
@@ -42,12 +42,12 @@ void sumole_entrypoint_0(Actor *actor, s32 arg1)
 s32 sumole_entrypoint_1(Actor *actor, s32 next_state, u32 price, s32 ability)
 {
     // Only these characters can talk to Jamjars at all
-    if (func_80090178(ALLOW_BK | ALLOW_BANJO | ALLOW_KAZOOIE | ALLOW_MUMBO | ALLOW_FIRSTPERSON) ==
+    if (activePlayer_includedInTransformMask(ALLOW_BK | ALLOW_BANJO | ALLOW_KAZOOIE | ALLOW_MUMBO | ALLOW_FIRSTPERSON) ==
         0) {
         return 0;
     }
     if ((price != 0) && (func_8010CAC0(actor->position, 0x177U) != 0) &&
-        ((ability == -1) || (func_800C6E38(ability) == 0))) {
+        ((ability == -1) || (ability_getValue(ability) == 0))) {
         func_800D2498(0xD0U, func_800D035C(6), 0U);
         func_800D2498(0xEAU, price, 0U);
     }
@@ -65,8 +65,8 @@ void func_808001E0_sumole(Actor *actor, s32 preset)
 {
     f32 cam_pos[3];
 
-    func_800EE7F8(cam_pos, actor->position);
-    func_800EF1B8(cam_pos, actor->rotation[1] + 15.0f, 150.0f);
+    ml_vec3f_copy(cam_pos, actor->position);
+    ml_translateAngleDist(cam_pos, actor->rotation[1] + 15.0f, 150.0f);
     switch (preset) {
         case 1:
             _gcdialogcamera_entrypoint_3(D_80802510_sumole, actor->scale);
@@ -134,7 +134,7 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                 break;
             case 7:
             case 22:
-                func_800DA544(0x9F1);
+                flag_setValueTrue(0x9F1);
                 func_808002E0_sumole(actor, 2, 1, 2);
                 break;
             case 3:
@@ -174,8 +174,8 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                 actor = (Actor *) ((s32) actor * 1);
                 actor = (Actor *) ((s32) actor * 1);
                 actor = (Actor *) ((s32) actor * 1);
-                new_state = func_8008FC28();
-                if (func_8008FC00() < new_state) {
+                new_state = activePlayer_getMaxHealth();
+                if (activePlayer_getCurrentHealth() < new_state) {
                     if (!func_800DA9E4(0x422, 1))
                         return;
                     new_state = 20;
@@ -189,8 +189,8 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                 }
                 continue;
             case 20:
-                new_state = func_8008FC00();
-                if (new_state >= func_8008FC28()) {
+                new_state = activePlayer_getCurrentHealth();
+                if (new_state >= activePlayer_getMaxHealth()) {
                     if (_chmolehill_entrypoint_3(func_80106790(actor->unk3C))) {
                         new_state = 9;
                     } else {
@@ -203,7 +203,7 @@ void sumole_entrypoint_2(Actor *actor, s32 new_state)
                 break;
             case 1:
                 func_800C78CC(0);
-                func_800DA524(0x9F1);
+                flag_setValueFalse(0x9F1);
                 func_80800408_sumole(actor);
                 sumole_entrypoint_19(actor, 0);
                 actor->unk54 = (s32) actor->unk74_7;
@@ -314,7 +314,7 @@ s32 sumole_entrypoint_3(Actor *actor, s32 event, Arg2 event_data, MoveData *move
                 case 15:
                 case 33:
                     func_808002E0_sumole(actor, 2, 1, 2);
-                    if (func_800C6E38(0x18) != 0) {
+                    if (ability_getValue(0x18) != 0) {
                         sumole_entrypoint_2(actor, 0x11);
                         return 4;
                     }
@@ -347,7 +347,7 @@ void sumole_entrypoint_4(Actor *actor, MoveData *moves)
         if (moves[(s32) actor->unk54].AbilityToLearn != -1) {
             unk_0 = moves[(s32) actor->unk54].AbilityToLearn == 0x18;
             if (unk_0 == 0) {
-                unk_0 = func_800C6E38(moves[(s32) actor->unk54].AbilityToLearn) != 0;
+                unk_0 = ability_getValue(moves[(s32) actor->unk54].AbilityToLearn) != 0;
             }
             if (unk_0 != actor->unk74_29) {
                 hill = func_80106790(actor->unk3C);
@@ -361,12 +361,12 @@ void sumole_entrypoint_4(Actor *actor, MoveData *moves)
                                         (s32) moves[(s32) actor->unk54].AbilityToLearn) != 0) {
                     if (sumole_entrypoint_5(actor, moves[(s32) actor->unk54].charactersAllowed, -1,
                                             -1) != 0) {
-                        if (func_800DA298(FLAG_40C_FTT_JAMJARS) == 0) {
+                        if (flag_getValue(FLAG_40C_FTT_JAMJARS) == 0) {
                             sumole_entrypoint_2(actor, 3);
                             return;
                         }
                         if ((moves[(s32) actor->unk54].AbilityToLearn != -1) &&
-                            (func_800C6E38((s32) moves[(s32) actor->unk54].AbilityToLearn) == 0)) {
+                            (ability_getValue((s32) moves[(s32) actor->unk54].AbilityToLearn) == 0)) {
                             unk_0 = func_80800000_sumole(actor, moves);
                             if (unk_0 > func_800D035C(6)) {
                                 sumole_entrypoint_2(actor, 0xE);
@@ -382,9 +382,9 @@ void sumole_entrypoint_4(Actor *actor, MoveData *moves)
                         return;
                     }
                     sumole_entrypoint_2(actor, 0xE);
-                    if (func_80090178(ALLOW_BK | ALLOW_KAZOOIE | ALLOW_BANJO) != 0) {
+                    if (activePlayer_includedInTransformMask(ALLOW_BK | ALLOW_KAZOOIE | ALLOW_BANJO) != 0) {
                         if ((moves[(s32) actor->unk54].AbilityToLearn != -1) &&
-                            (func_800C6E38(moves[(s32) actor->unk54].AbilityToLearn) == 0)) {
+                            (ability_getValue(moves[(s32) actor->unk54].AbilityToLearn) == 0)) {
                             actor->unk6C_0 = 2;
                             return;
                         }
@@ -471,8 +471,8 @@ void sumole_entrypoint_4(Actor *actor, MoveData *moves)
                 sumole_entrypoint_17(actor, 0xDB7, -1, 0);
                 return;
             case 20:
-                unk_0 = func_8008FC00();
-                if (unk_0 >= func_8008FC28()) {
+                unk_0 = activePlayer_getCurrentHealth();
+                if (unk_0 >= activePlayer_getMaxHealth()) {
                     if (_chmolehill_entrypoint_3(func_80106790(actor->unk3C)) != 0) {
                         sumole_entrypoint_2(actor, 9);
                         return;
@@ -480,12 +480,12 @@ void sumole_entrypoint_4(Actor *actor, MoveData *moves)
                     sumole_entrypoint_2(actor, 0x12);
                     return;
                 }
-                MOLE_DATA(actor)->unk18 -= func_800D8FF8();
+                MOLE_DATA(actor)->unk18 -= time_getDelta();
                 if (MOLE_DATA(actor)->unk18 <= 0.0f) {
-                    pitch = func_800F10B4((f32) (func_8008FC00() + 1), 1.0f, 10.0f, 0.8f, 1.5f);
+                    pitch = ml_map_f((f32) (activePlayer_getCurrentHealth() + 1), 1.0f, 10.0f, 0.8f, 1.5f);
                     MOLE_DATA(actor)->unk18 = 0.2f;
                     func_800C3FC0(0x66C, pitch, 0x3E80);
-                    func_8008FC50();
+                    activePlayer_incrementCurrentHealth();
                 }
                 break;
             case 12:
@@ -501,7 +501,7 @@ s32 sumole_entrypoint_5(Actor *actor, s32 allowed, AllowedTransformation ok_stat
     if (ok_state != -1) {
         if (allowed == -1U) {
             actor->unk70_10 = ok_state;
-        } else if (func_80090178(allowed) != 0) {
+        } else if (activePlayer_includedInTransformMask(allowed) != 0) {
             actor->unk70_10 = ok_state;
         } else {
             actor->unk70_10 = denied_state;
@@ -512,7 +512,7 @@ s32 sumole_entrypoint_5(Actor *actor, s32 allowed, AllowedTransformation ok_stat
         if (allowed == -1U) {
             return 1;
         }
-        if (func_80090178(allowed) != 0) {
+        if (activePlayer_includedInTransformMask(allowed) != 0) {
             return 1;
         }
     }
@@ -600,38 +600,38 @@ s32 sumole_entrypoint_15(Actor *actor, s32 characters, s32 next_state)
 {
     s16 message;
 
-    message = func_800DC128(0xD7B, 0xD7D);
+    message = rand_iBounded(0xD7B, 0xD7D);
     switch (characters) {
         case ALLOW_BANJO: // Banjo moves
             if (func_8010D278() == TRANSFORM_B_KAZOOIE) {
                 // Random refusal message from Kazooie
-                message = func_800DC128(0xD71, 0xD73);
+                message = rand_iBounded(0xD71, 0xD73);
             } else {
                 if (func_8010D278() == TRANSFORM_1_BK) {
                     // Random message telling the player to get rid of Kazooie
-                    message = func_800DC128(0xD6F, 0xD71);
+                    message = rand_iBounded(0xD6F, 0xD71);
                 }
             }
             break;
         case ALLOW_KAZOOIE: // Kazooie moves
             if (func_8010D278() == TRANSFORM_A_BANJO) {
                 // Random refusal message from Banjo
-                message = func_800DC128(0xD73, 0xD75);
+                message = rand_iBounded(0xD73, 0xD75);
             } else {
                 if (func_8010D278() == TRANSFORM_1_BK) {
                     // Random message telling the player to get rid of Banjo
-                    message = func_800DC128(0xD75, 0xD77);
+                    message = rand_iBounded(0xD75, 0xD77);
                 }
             }
             break;
         case ALLOW_BK: // Banjo-Kazooie moves
             if (func_8010D278() == TRANSFORM_B_KAZOOIE) {
                 // Random refusal message from Kazooie
-                message = func_800DC128(0xD79, 0xD7B);
+                message = rand_iBounded(0xD79, 0xD7B);
             } else {
                 if (func_8010D278() == TRANSFORM_A_BANJO) {
                     // Random refusal message from Banjo
-                    message = func_800DC128(0xD77, 0xD79);
+                    message = rand_iBounded(0xD77, 0xD79);
                 }
             }
     }
@@ -649,7 +649,7 @@ void sumole_entrypoint_16(Actor *actor, s32 dialog_id)
     switch (actor->unk70_10) {
         case 16:
             if (moves[(s32) actor->unk54].AbilityToLearn != -1) {
-                if (func_800C6E38(moves[(s32) actor->unk54].AbilityToLearn) == 0) {
+                if (ability_getValue(moves[(s32) actor->unk54].AbilityToLearn) == 0) {
                     if (func_80800000_sumole(actor, moves) > func_800D035C(6)) {
                         sumole_entrypoint_2(actor, 0xF);
                         return;
@@ -665,7 +665,7 @@ void sumole_entrypoint_16(Actor *actor, s32 dialog_id)
             sumole_entrypoint_2(actor, 0xA);
             return;
         case 2:
-            if (func_80090178(ALLOW_BK | ALLOW_KAZOOIE | ALLOW_BANJO) != 0) {
+            if (activePlayer_includedInTransformMask(ALLOW_BK | ALLOW_KAZOOIE | ALLOW_BANJO) != 0) {
                 sumole_entrypoint_2(actor, 0x11);
                 return;
             }
@@ -707,7 +707,7 @@ void sumole_entrypoint_16(Actor *actor, s32 dialog_id)
             func_800FC6B0(0x10U);
             if (moves[(s32) actor->unk54].AbilityToLearn != -1) {
                 func_800C7074((s32) moves[(s32) actor->unk54].AbilityToLearn,
-                              func_800DA298(FLAG2_660_UNK));
+                              flag_getValue(FLAG2_660_UNK));
             }
             for (i = 0; i < 8; i++) {
                 if (D_808025B4_sumole[i * 2 + 0] ==
@@ -737,7 +737,7 @@ s32 sumole_entrypoint_17(Actor *actor, s16 message, s32 next_state, s32 arg3)
                 func_800C05B8(message, 7, actor->position, target_copy, 0, 0, 0);
             } else {
                 func_800C05B8(message, 7, actor->position, NULL, 0, 0,
-                              func_800DA298(FLAG_578_PROGRESS_BOTTLES_ENERGY_RESTORED) != 0 ? 0xF
+                              flag_getValue(FLAG_578_PROGRESS_BOTTLES_ENERGY_RESTORED) != 0 ? 0xF
                                                                                             : 0x84);
             }
             actor->unk58 = 1.0f;
@@ -767,13 +767,13 @@ void sumole_entrypoint_18(Actor *actor, f32 max_dist)
 
     if ((actor->unk6C_0 == 2) || (actor->unk6C_0 == 4)) {
         func_8010D254(delta);
-        func_800EF3DC(delta, actor->position);
-        dist = func_800EEF94(delta);
+        ml_vec3f_subtract(delta, actor->position);
+        dist = ml_vec3f_magnitude(delta);
         if (dist != 0.0f) {
             dist = max_dist / dist;
             if (dist < 1.0f) {
-                func_800EF334(delta, dist);
-                func_800EF04C(delta, actor->position);
+                ml_vec3f_apply_scale(delta, dist);
+                ml_vec3f_add(delta, actor->position);
                 func_800907C0(delta);
             }
         }

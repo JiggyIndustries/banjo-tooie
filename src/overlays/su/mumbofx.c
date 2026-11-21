@@ -2,9 +2,9 @@
 // coloured point light, distance-scaled screen tint and the magic music track (0x1C).
 #include "common.h"
 
-extern void *func_80100094(Actor *, u32);
-extern void func_800EE7F8();
-extern void func_800EF04C();
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern void ml_vec3f_copy();
+extern void ml_vec3f_add();
 extern void func_8010D254();
 typedef struct {
     f32 angle;
@@ -14,8 +14,8 @@ typedef struct {
     u8 pad_1C[0xC];
     f32 fade;
 } MumboEffectBlend;
-extern void func_800EEB9C(f32 *, f32, f32);
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 typedef struct {
     u8 pad_0[0x10];
     f32 time_left;
@@ -32,15 +32,15 @@ typedef struct {
     u32 pad_60 : 17;
     u8 distance_fade;
 } MumboFx;
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern void *func_800F54E4(void);
-extern void func_800F5A00(void *, f32 *);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern void *character_getActiveIndex(void);
+extern void character_getCoords(void *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern void func_800B99CC(s32, s32, u8 *);
 extern Vec3f D_808014DC_sumumbofx;
 extern void func_800F3214(f32 *, f32 *, f32 *, f32);
 extern void func_800C8E84(s32, f32 *);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 typedef struct {
     f32 angle;
     f32 offset;
@@ -57,7 +57,7 @@ typedef struct {
     u8 pad_5A[0xA];
     MumboSpark29 sparks[1];
 } MumboParticles29;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_80013970(f32);
 typedef struct {
     f32 angle;
@@ -77,7 +77,7 @@ typedef struct {
     u32 pad_0 : 25;
 } Broad51MumboFXFlags;
 extern u8 D_808014D0_sumumbofx[];
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 typedef struct {
     u8 pad_0[0x60];
     u32 mode : 7;
@@ -92,10 +92,10 @@ void sumumbofx_entrypoint_0(Actor *actor, u32 slot, s32 count, s16 sound)
 {
     u8 *fx;
     func_80100074(actor, slot, count * 44 + 0x64);
-    fx = func_80100094(actor, slot);
+    fx = actor_getAdditionalMem(actor, slot);
     *(s32 *) fx = sound;
     *(s16 *) (fx + 0x58) = count;
-    func_800EE7F8((f32 *) (fx + 0x1C), actor->position);
+    ml_vec3f_copy((f32 *) (fx + 0x1C), actor->position);
     fx[0x63] = 0;
 }
 
@@ -103,7 +103,7 @@ void sumumbofx_entrypoint_0(Actor *actor, u32 slot, s32 count, s16 sound)
 void sumumbofx_entrypoint_1(Actor *actor, u32 slot)
 {
     u8 *fx;
-    fx = func_80100094(actor, slot);
+    fx = actor_getAdditionalMem(actor, slot);
     if (*(s16 *) (fx + 0x5E)) {
         sumumbofx_entrypoint_13(fx);
     }
@@ -138,12 +138,12 @@ void sumumbofx_entrypoint_2(u8 *fx)
     for (i = 0, spark = fx + 0x64; i < *(s16 *) (fx + 0x58);
          i++, spark += 0x2C) {
         *(f32 *) (spark + 0x1C) = 0.0f;
-        *(f32 *) (spark + 0x24) = func_800DC178(0.4f, 0.8f);
-        *(f32 *) (spark + 0x20) = func_800DC178(0, *(f32 *) (spark + 0x24));
-        *(f32 *) spark = func_800DC178(0.0f, 359.0f);
+        *(f32 *) (spark + 0x24) = rand_fBounded(0.4f, 0.8f);
+        *(f32 *) (spark + 0x20) = rand_fBounded(0, *(f32 *) (spark + 0x24));
+        *(f32 *) spark = rand_fBounded(0.0f, 359.0f);
         *(f32 *) (spark + 4) = 0.0f;
-        *(f32 *) (spark + 12) = func_800DC178(8.0f, 16.0f);
-        *(f32 *) (spark + 8) = func_800DC178(8.0f, 16.0f);
+        *(f32 *) (spark + 12) = rand_fBounded(8.0f, 16.0f);
+        *(f32 *) (spark + 8) = rand_fBounded(8.0f, 16.0f);
     }
 }
 
@@ -153,12 +153,12 @@ void sumumbofx_entrypoint_3(MumboParticles29 *fx, f32 max_offset)
     s32 i;
     MumboSpark29 *spark = fx->sparks;
     for (i = 0; i < fx->count; i++, spark++) {
-        spark->period = func_800DC178(0.4f, 0.8f);
-        spark->phase = func_800DC178(0, spark->period);
-        spark->angle = func_800DC178(0.0f, 359.0f);
-        spark->offset = func_800DC178(0.0f, max_offset);
-        spark->speed = func_800DC178(8.0f, 16.0f);
-        spark->radius = func_800DC178(8.0f, 16.0f);
+        spark->period = rand_fBounded(0.4f, 0.8f);
+        spark->phase = rand_fBounded(0, spark->period);
+        spark->angle = rand_fBounded(0.0f, 359.0f);
+        spark->offset = rand_fBounded(0.0f, max_offset);
+        spark->speed = rand_fBounded(8.0f, 16.0f);
+        spark->radius = rand_fBounded(8.0f, 16.0f);
     }
 }
 
@@ -194,17 +194,17 @@ void func_808003E4_sumumbofx(MumboEffectBlend *spark, f32 max_height, f32 radius
     f32 player_pos[3];
 
     func_8010D254(player_pos);
-    func_800EEB9C(point, spark->angle, radius);
+    ml_vec3f_getVecFromYaw(point, spark->angle, radius);
     point[1] = spark->unk_4 * 0.75f;
     if (max_height < point[1]) {
         do {
             point[1] -= max_height;
         } while (max_height < point[1]);
     }
-    func_800EF04C(point, player_pos);
-    func_800EF334(point, 1.0f - spark->fade);
-    func_800EF334(spark->pos, spark->fade);
-    func_800EF04C(spark->pos, point);
+    ml_vec3f_add(point, player_pos);
+    ml_vec3f_apply_scale(point, 1.0f - spark->fade);
+    ml_vec3f_apply_scale(spark->pos, spark->fade);
+    ml_vec3f_add(spark->pos, point);
 }
 
 // Fades sparkles in one by one; returns 1 when all are fully faded in.
@@ -232,9 +232,9 @@ s32 sumumbofx_entrypoint_5(u8 *fx, f32 spawn_time)
         }
         *(f32 *) (fx + 8) += *(f32 *) (spark + 0x28);
     }
-    *(s16 *) (fx + 0x5A) = func_800F10B4(*(f32 *) (fx + 0x18), 0.0f, spawn_time, 0.0f,
+    *(s16 *) (fx + 0x5A) = ml_map_f(*(f32 *) (fx + 0x18), 0.0f, spawn_time, 0.0f,
                                          (f32) *(s16 *) (fx + 0x58));
-    *(f32 *) (fx + 0x18) += func_800D8FF8();
+    *(f32 *) (fx + 0x18) += time_getDelta();
     if (done_count < *(s16 *) (fx + 0x58))
         return 0;
     return 1;
@@ -246,7 +246,7 @@ void func_8080060C_sumumbofx(void *fx, void *spark, f32 progress)
     f32 scale;
     scale = *(f32 *) ((u8 *) spark + 0x28) * *(f32 *) ((u8 *) fx + 0xC) +
             (1.0f - *(f32 *) ((u8 *) spark + 0x28)) * 0.25f;
-    *(f32 *) ((u8 *) spark + 0x20) += func_800D8FF8();
+    *(f32 *) ((u8 *) spark + 0x20) += time_getDelta();
     if (*(f32 *) ((u8 *) spark + 0x20) >= *(f32 *) ((u8 *) spark + 0x24))
         *(f32 *) ((u8 *) spark + 0x20) -= *(f32 *) ((u8 *) spark + 0x24);
     switch (*(u32 *) ((u8 *) fx + 0x60) >> 25) {
@@ -254,7 +254,7 @@ void func_8080060C_sumumbofx(void *fx, void *spark, f32 progress)
             progress = 1.0f - progress;
         case 1:
             *(f32 *) ((u8 *) spark + 0x1C) =
-                (func_80013970(func_800F10B4(*(f32 *) ((u8 *) spark + 0x20), 0.0f,
+                (func_80013970(ml_map_f(*(f32 *) ((u8 *) spark + 0x20), 0.0f,
                                              *(f32 *) ((u8 *) spark + 0x24), 0.0f, 180.0f)) *
                      0.7f +
                  0.3f) *
@@ -266,7 +266,7 @@ void func_8080060C_sumumbofx(void *fx, void *spark, f32 progress)
                 *(f32 *) ((u8 *) spark + 0x28) = 1.0f;
         case 3:
             *(f32 *) ((u8 *) spark + 0x1C) =
-                (func_80013970(func_800F10B4(*(f32 *) ((u8 *) spark + 0x20), 0.0f,
+                (func_80013970(ml_map_f(*(f32 *) ((u8 *) spark + 0x20), 0.0f,
                                              *(f32 *) ((u8 *) spark + 0x24), 0.0f, 180.0f)) *
                      0.7f +
                  0.3f) *
@@ -305,22 +305,22 @@ void sumumbofx_entrypoint_6(u8 *fx, f32 max_height, f32 radius, s32 first, s32 l
         if (spark->angle > 359.0f) {
             spark->angle = 0.0f;
         }
-        func_800EEB9C(point, spark->angle, radius);
+        ml_vec3f_getVecFromYaw(point, spark->angle, radius);
         spark->pos[1] = spark->height;
-        func_800EF04C(point, center);
+        ml_vec3f_add(point, center);
         if (unk_0 != NULL) {
             func_800EF5A0(point, unk_0, spark->pos[0], spark->pos[1],
                           spark->pos[2]);
         }
         if (offset != NULL) {
-            func_800EF04C(point, offset);
+            ml_vec3f_add(point, offset);
         }
         if (spark->fade < 1.0f) {
             func_808003E4_sumumbofx(spark, 125.0f, 40.0f);
         }
     }
     if (offset != NULL) {
-        func_800EE7F8((f32 *) (fx + 0x1C), offset);
+        ml_vec3f_copy((f32 *) (fx + 0x1C), offset);
     }
 }
 
@@ -354,13 +354,13 @@ void sumumbofx_entrypoint_7(u8 *fx, f32 radius, s32 first, s32 last, s32 center,
             *(f32 *) spark = 0.0f;
         }
         func_800EF4E4(point, *(f32 *) (spark + 4), *(f32 *) spark, 0.0f, 0.0f, radius);
-        func_800EF04C(point, center);
+        ml_vec3f_add(point, center);
         if (unk_0) {
             func_800EF5A0(point, unk_0, *(f32 *) (spark + 0x10), *(f32 *) (spark + 0x14),
                           *(f32 *) (spark + 0x18));
         }
         if (offset) {
-            func_800EF04C(point, offset);
+            ml_vec3f_add(point, offset);
         }
         if (*(f32 *) (spark + 0x28) < 1.0f) {
             func_808003E4_sumumbofx(spark, 125.0f, 40.0f);
@@ -368,7 +368,7 @@ void sumumbofx_entrypoint_7(u8 *fx, f32 radius, s32 first, s32 last, s32 center,
         spark += 0x2C;
     }
     if (offset) {
-        func_800EE7F8((f32 *) (fx + 0x1C), offset);
+        ml_vec3f_copy((f32 *) (fx + 0x1C), offset);
     }
 }
 
@@ -383,7 +383,7 @@ void sumumbofx_entrypoint_8(u8 *fx, void *gfx)
     s32 i;
     f32 size;
     fx[0x61] = 1;
-    sprite = (void *) func_800D674C(*(s32 *) fx);
+    sprite = (void *) asset_load(*(s32 *) fx);
     func_800E2588(2);
     func_800E2594(gfx, sprite);
     func_800E24D8(1);
@@ -391,7 +391,7 @@ void sumumbofx_entrypoint_8(u8 *fx, void *gfx)
     for (i = 0; i < *(s16 *) (fx + 0x58); i++, spark += 0x2C) {
         size = *(f32 *) (spark + 0x1C);
         if (size > 0.005f) {
-            func_800EFA4C(scale_vec, size, size, size);
+            ml_vec3f_assign_value(scale_vec, size, size, size);
             func_800E2720(gfx, 0, 0, spark + 0x10, scale_vec,
                           (s32) (*(f32 *) (fx + 4) * 127.0f + 128.0f));
         }
@@ -411,23 +411,23 @@ void sumumbofx_entrypoint_9(MumboFx *fx, s32 unk_0)
     }
     switch (fx->mode) {
         case 1:
-            factor = func_800F10B4(fx->time_left, fx->duration, 0.0f, 0.0f, 1.0f);
+            factor = ml_map_f(fx->time_left, fx->duration, 0.0f, 0.0f, 1.0f);
             break;
         case 0:
         case 3:
             factor = 1.0f;
             break;
         case 2:
-            factor = func_800F10B4(fx->time_left, fx->duration, 0.0f, 1.0f, 0.0f);
+            factor = ml_map_f(fx->time_left, fx->duration, 0.0f, 1.0f, 0.0f);
     }
     if (fx->distance_fade) {
-        func_800F5A00(func_800F54E4(), cam_pos);
-        dist_sq = func_800EEB40(fx->center, cam_pos);
+        character_getCoords(character_getActiveIndex(), cam_pos);
+        dist_sq = ml_vec3f_distance_sq(fx->center, cam_pos);
         if (!(dist_sq < fx->near_sq)) {
             if (fx->far_sq < dist_sq) {
                 factor = 0.0f;
             } else {
-                factor *= func_800F10B4(dist_sq, fx->near_sq, fx->far_sq, 1.0f, 0.0f);
+                factor *= ml_map_f(dist_sq, fx->near_sq, fx->far_sq, 1.0f, 0.0f);
             }
         }
     } else { // Matching: the empty else block is needed for the match.
@@ -467,7 +467,7 @@ void func_80800F8C_sumumbofx(u8 *fx)
 void sumumbofx_entrypoint_12(s32 base, s32 unk_0, s32 unk_1, s32 color)
 {
     s32 *fx = (s32 *) base;
-    func_800EE830(base + 0x3C, color);
+    ml_vec3i_copy(base + 0x3C, color);
     *(s16 *) ((char *) fx + 0x5E) = func_800C8A98();
     func_80800F8C_sumumbofx(fx);
     sumumbofx_entrypoint_11(fx, unk_0);
@@ -505,14 +505,14 @@ void sumumbofx_entrypoint_14(u8 *fx)
     }
     if (fx[0x61] && *(f32 *) (fx + 4) > 0.1f && fx[0x62] == 2) {
         if (fx[0x63]) {
-            func_800F5A00(func_800F54E4(), cam_pos);
-            tmp = func_800EEB40((f32 *) (fx + 0x28), cam_pos);
+            character_getCoords(character_getActiveIndex(), cam_pos);
+            tmp = ml_vec3f_distance_sq((f32 *) (fx + 0x28), cam_pos);
             if (tmp < *(f32 *) (fx + 0x34)) {
                 volume_scale = 1.0f;
             } else if (*(f32 *) (fx + 0x38) < tmp) {
                 volume_scale = 0.0f;
             } else {
-                volume_scale = func_800F10B4(tmp, *(f32 *) (fx + 0x34),
+                volume_scale = ml_map_f(tmp, *(f32 *) (fx + 0x34),
                                              *(f32 *) (fx + 0x38), 1.0f, 0.0f);
             }
         } else {
@@ -521,7 +521,7 @@ void sumumbofx_entrypoint_14(u8 *fx)
         func_800FCAE0(0x1C, (s32) (*(f32 *) (fx + 4) * 20000.0f * volume_scale), 500);
     }
     fx[0x61] = 0;
-    func_800D9078(fx + 0x10);
+    timer_reachedZero(fx + 0x10);
     if (((Mass47MumboFX *) fx)->dirty) {
         ((Mass47MumboFX *) fx)->dirty = 0;
         if (*(s16 *) (fx + 0x5E)) {
@@ -589,7 +589,7 @@ void sumumbofx_entrypoint_24(void *fx, float scale)
 void sumumbofx_entrypoint_25(u8 *fx, s32 strength, s32 color)
 {
     *(s32 *) (fx + 0x54) = strength;
-    func_800EE830(fx + 0x48, color);
+    ml_vec3i_copy(fx + 0x48, color);
 }
 
 f32 sumumbofx_entrypoint_26(fx)
@@ -609,7 +609,7 @@ int sumumbofx_entrypoint_28(s32 fx, s32 center, f32 near_dist, f32 far_dist)
     u8 *enabled;
     enabled = &*(s32 *) ((char *) fx + 0x63);
     *enabled = 1;
-    func_800EE7F8(&*(s32 *) ((char *) fx + 0x28), center, fx);
+    ml_vec3f_copy(&*(s32 *) ((char *) fx + 0x28), center, fx);
     *(f32 *) ((char *) fx + 0x34) = near_dist * near_dist;
     *(f32 *) ((char *) fx + 0x38) = far_dist * far_dist;
 }

@@ -2,7 +2,7 @@
 // hands control to the player as Golden Goliath, then stands in while that form is active.
 #include "common.h"
 
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern Vec3f D_80800910_chgoldstatue;
 extern Vec3f D_8080091C_chgoldstatue;
 extern Vec3f D_80800928_chgoldstatue;
@@ -35,10 +35,10 @@ int func_80800000_chgoldstatue(s32 actor)
     s16 unk_0;
     unk_0 = _chmumbopad_entrypoint_0(2);
     fx = _sumumbofx_entrypoint_0(actor, 1, 0x2D, unk_0 | 0);
-    fx = func_80100094(actor, 1);
+    fx = actor_getAdditionalMem(actor, 1);
     _sumumbofx_entrypoint_2(fx);
     _sumumbofx_entrypoint_24(fx, 0x3F266666);
-    if (func_800DA298(0x57C) == 0) {
+    if (flag_getValue(0x57C) == 0) {
         _sumumbofx_entrypoint_15(fx, 0x40400000);
         return;
     }
@@ -55,7 +55,7 @@ void func_808000B4_chgoldstatue(s32 actor, s32 value)
     Actor *fx;
     s32 level;
 
-    fx = func_80100094(actor, 1);
+    fx = actor_getAdditionalMem(actor, 1);
     func_80101870(actor, value);
     if (fx != 0) {
         level = _sumumbofx_entrypoint_10(fx);
@@ -73,22 +73,22 @@ s32 state;
         case 2:
             _subaddieDll_entrypoint_4(actor, 1);
             func_801032B0(actor, 0x673, actor->unk0->unk16);
-            if (!func_800DA298(0x57C))
+            if (!flag_getValue(0x57C))
                 _capod_entrypoint_13(actor->unk0, 0, 2, 0x20);
             else
                 _capod_entrypoint_13(actor->unk0, 0, 8, 0x20);
-            func_80101180(0x2B0, 0xBB, 2);
+            event_sendToActorsOfType(0x2B0, 0xBB, 2);
             func_80800000_chgoldstatue(actor);
             func_80090734(2, actor->position);
             break;
         case 3:
-            func_800DA3B8(0x57C, 1);
+            flag_setValue(0x57C, 1);
             break;
         case 5:
             _capod_entrypoint_14();
             func_80800094_chgoldstatue(actor);
-            func_800F7D38(func_800F54E4(), 0x3F, actor->position, actor->rotation[1]);
-            func_800DA524(0x9DE);
+            func_800F7D38(character_getActiveIndex(), 0x3F, actor->position, actor->rotation[1]);
+            flag_setValueFalse(0x9DE);
             func_8010381C(actor);
             *((u8 *) actor + 0x65) &= ~1;
             break;
@@ -111,7 +111,7 @@ void func_808002C8_chgoldstatue(Actor *actor)
         func_80800150_chgoldstatue(actor, 6);
         return;
     }
-    func_800DA524(0x9DE);
+    flag_setValueFalse(0x9DE);
     if (_glcutDll_entrypoint_20() != 0) {
         func_80800150_chgoldstatue(actor, 7);
     }
@@ -126,7 +126,7 @@ void func_8080032C_chgoldstatue(Actor *actor)
     Vec3f offset_down = D_80800934_chgoldstatue;
     void *fx;
 
-    fx = func_80100094(actor, 1);
+    fx = actor_getAdditionalMem(actor, 1);
     if (actor->unk7C_12) {
         _subaddieskeleton_entrypoint_2(actor->unk0, 2, &bone_pos);
         _sumumbofx_entrypoint_7(fx, 175.0f, 0, 20, &offset_mid, &bone_pos, &zero);
@@ -136,7 +136,7 @@ void func_8080032C_chgoldstatue(Actor *actor)
         if (actor->unk70_10 == 2 && _sumumbofx_entrypoint_21(fx) == 0.0f &&
             _sumumbofx_entrypoint_5(fx, 2.0f)) {
             _sumumbofx_entrypoint_17(fx, 1.0f);
-            if (!func_800DA298(0x57C)) {
+            if (!flag_getValue(0x57C)) {
                 func_80800150_chgoldstatue(actor, 3);
                 return;
             }
@@ -152,11 +152,11 @@ void func_80800528_chgoldstatue(Actor *actor)
 
     play_loop = 0;
     if (!actor->unk64_17) {
-        fx = func_80100094(actor, 1);
+        fx = actor_getAdditionalMem(actor, 1);
         switch (actor->unk70_10) {
             case 1:
                 _sudeflect_entrypoint_1(actor->position, 240.0f, 0.0f, 100.0f, 14);
-                if (func_800DA298(0x9DE)) {
+                if (flag_getValue(0x9DE)) {
                     func_80800150_chgoldstatue(actor, 2);
                 }
                 break;
@@ -181,7 +181,7 @@ void func_80800528_chgoldstatue(Actor *actor)
                                                      D_808008B8_chgoldstatue);
                 }
                 if (func_80101E14(actor, 0.39f)) {
-                    func_800DA544(0x9DF);
+                    flag_setValueTrue(0x9DF);
                     _sumumbofx_entrypoint_16(fx, 3.0f);
                 }
                 func_8080032C_chgoldstatue(actor);
@@ -198,7 +198,7 @@ void func_80800528_chgoldstatue(Actor *actor)
                                                  D_80800890_chgoldstatue, 0.38f);
                 if (func_80101E14(actor, 0.34f)) {
                     _sumumbofx_entrypoint_16(fx, 0.25f);
-                    func_800DA544(0x9DF);
+                    flag_setValueTrue(0x9DF);
                 } else if (func_80101E14(actor, 0.39f)) {
                     func_80800150_chgoldstatue(actor, 5);
                 }
@@ -210,7 +210,7 @@ void func_80800528_chgoldstatue(Actor *actor)
                 break;
             case 6:
                 if (func_8010C500(actor)) {
-                    func_800F7B9C(func_800F54E4(), 0x82);
+                    func_800F7B9C(character_getActiveIndex(), 0x82);
                 }
         }
         if (play_loop) {

@@ -12,11 +12,11 @@ typedef struct {
 } Actor108C;
 extern s32 *func_80081D34(s32 *);
 extern s32 func_80081D80(s32 *);
-extern s32 *func_80100368(Actor *);
+extern s32 *actor_getActorData(Actor *);
 extern s32 func_800819B4(s32 *, s32);
 extern Actor *func_80106790(Unk80132ED0 *);
-extern Actor *func_801067C4();
-extern f32 func_800EEB40(f32 *, f32 *);
+extern Actor *actorList_getLast();
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 typedef struct {
     Unk80132ED0 *prop;
     s32 unk_4;
@@ -35,12 +35,12 @@ int func_80101010(s32 vec)
     s32 vec_copy;
     // Matching: the | 0 copy is needed for the match.
     vec_copy = vec | 0;
-    func_800EE7F8(&D_80135A70, vec_copy);
+    ml_vec3f_copy(&D_80135A70, vec_copy);
 }
 
 void func_80101038(s32 vec)
 {
-    func_800EE7F8(vec, &D_80135A70);
+    ml_vec3f_copy(vec, &D_80135A70);
 }
 
 void func_8010105C(f32 value)
@@ -65,7 +65,7 @@ Unk80132ED0 *func_80101080()
 
 // Calls the actor type's message handler (ActorInfo+0x40) with (msg, arg).
 // Returns -1 when the actor does not accept messages.
-s32 func_8010108C(Actor *actor, s32 msg, s32 arg)
+s32 event_sendToActor(Actor *actor, s32 msg, s32 arg)
 {
     s32 *info;
     s32 result;
@@ -79,7 +79,7 @@ s32 func_8010108C(Actor *actor, s32 msg, s32 arg)
         } else {
             unk_0 = 0;
         }
-        info = func_80100368(actor);
+        info = actor_getActorData(actor);
         result =
             (*(s32(**)(Actor *, s32, s32))((char *) info + 0x40))(actor, msg, arg);
         if (ovl != 0 && unk_0 == 0 && result <= 0) {
@@ -92,19 +92,19 @@ s32 func_8010108C(Actor *actor, s32 msg, s32 arg)
 
 s32 func_8010114C(s32 prop, s32 msg, s32 arg)
 {
-    return func_8010108C(func_80106790((Unk80132ED0 *) prop), msg, arg);
+    return event_sendToActor(func_80106790((Unk80132ED0 *) prop), msg, arg);
 }
 
 // Sends msg to all actors with the given type id; returns the first positive reply.
-s32 func_80101180(s32 actor_id, s32 msg, s32 arg)
+s32 event_sendToActorsOfType(s32 actor_id, s32 msg, s32 arg)
 {
     Actor *actor;
     s32 iter;
     s32 result = 0;
     s32 reply;
-    for (actor = func_801067C4(&iter); actor; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor; actor = actorList_getNext(&iter)) {
         if (!actor->unk64_17 && ((*(u32 *) ((u8 *) actor + 0x6C) << 11) >> 20) == actor_id) {
-            reply = func_8010108C(actor, msg, arg);
+            reply = event_sendToActor(actor, msg, arg);
             if (reply > 0 && !result)
                 result = reply;
         }
@@ -119,9 +119,9 @@ s32 func_80101238(s32 msg, s32 arg)
     s32 iter;
     s32 result = 0;
     s32 reply;
-    for (actor = func_801067C4(&iter); actor; actor = func_8010682C(&iter)) {
+    for (actor = actorList_getLast(&iter); actor; actor = actorList_getNext(&iter)) {
         if (!actor->unk64_17) {
-            reply = func_8010108C(actor, msg, arg);
+            reply = event_sendToActor(actor, msg, arg);
             if (reply > 0 && !result)
                 result = reply;
         }
@@ -137,9 +137,9 @@ s32 func_801012D0(f32 *pos, f32 radius, s32 msg, s32 arg)
     s32 result = 0;
     s32 reply;
     radius *= radius;
-    for (actor = func_801067C4(&iter); actor; actor = func_8010682C(&iter)) {
-        if (!actor->unk64_17 && func_800EEB40(actor->position, pos) < radius) {
-            reply = func_8010108C(actor, msg, arg);
+    for (actor = actorList_getLast(&iter); actor; actor = actorList_getNext(&iter)) {
+        if (!actor->unk64_17 && ml_vec3f_distance_sq(actor->position, pos) < radius) {
+            reply = event_sendToActor(actor, msg, arg);
             if (reply > 0 && !result)
                 result = reply;
         }
@@ -181,9 +181,9 @@ s32 func_801013A8(f32 *pos, s32 msg, s32 arg)
         if ((entry->flags & 1) &&
             (prop = entry->prop, *(u16 *) ((u8 *) prop + 0x18) & 1)) {
             actor = func_80106790(prop);
-            dist_sq = func_800EEB40(actor->position, pos);
+            dist_sq = ml_vec3f_distance_sq(actor->position, pos);
             if (dist_sq < (1.5f * func_800BDC5C()) * (func_800BDC5C() * 1.5f)) {
-                func_8010108C(actor, msg, arg);
+                event_sendToActor(actor, msg, arg);
                 if (reply > 0 && !result)
                     result = reply;
             }

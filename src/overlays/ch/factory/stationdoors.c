@@ -6,15 +6,15 @@ extern int D_80800268_chfactorystationdoors[];
 extern u8 D_80800250_chfactorystationdoors[];
 extern u8 D_8080025C_chfactorystationdoors[];
 extern f32 func_80103EF4(Actor *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800DF500(f32, f32, f32);
 extern void func_80101870(s32, s32);
 
 int func_80800000_chfactorystationdoors(s32 actor)
 {
     if (_glcutDll_entrypoint_19(0x44) == 0) {
-        if (func_800DA298(0x163)) {
-            func_800FFAB0(actor);
+        if (flag_getValue(0x163)) {
+            actor_mark_delete(actor);
         } else {
             func_80101FDC(actor, 1);
         }
@@ -28,7 +28,7 @@ void func_80800054_chfactorystationdoors(Actor *actor)
             func_80103110(actor, 0);
             break;
         case 2:
-            if (func_800D90A4(&actor->unk58)) {
+            if (timer_reachedZero_dupe(&actor->unk58)) {
                 _subaddieaudioloop_entrypoint_2(actor);
                 _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                                  D_8080025C_chfactorystationdoors);
@@ -39,7 +39,7 @@ void func_80800054_chfactorystationdoors(Actor *actor)
             }
             actor->position[1] =
                 *(f32 *) &actor->actorData[7] +
-                func_800F10B4(actor->unk58, 9.0f, 0.0f, 0.0f, func_80103EF4(actor) * 1.65f);
+                ml_map_f(actor->unk58, 9.0f, 0.0f, 0.0f, func_80103EF4(actor) * 1.65f);
             break;
         case 3:
             func_80103110(actor, 0);

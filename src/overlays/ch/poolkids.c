@@ -32,16 +32,16 @@ extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern u8 D_80801594_chpoolkids[];
 extern void _chpoolkids_entrypoint_3();
 extern Actor *func_80106790(Unk80132ED0 *);
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern u8 D_808012F8_chpoolkids[];
 extern u8 D_808014C8_chpoolkids[];
 extern u8 D_808012B0_chpoolkids[];
 extern u8 D_808012D8_chpoolkids[];
 extern f32 func_80101F24(Actor *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_80013970(f32);
 extern s32 func_8008FB58(f32 *, f32, f32);
-extern s32 func_800D9078();
+extern s32 timer_reachedZero();
 extern u8 D_808014D8_chpoolkids[];
 extern u8 D_80801318_chpoolkids[];
 extern u8 D_80801340_chpoolkids[];
@@ -50,8 +50,8 @@ extern void func_80102424();
 extern void func_80103014();
 extern f32 D_80801508_chpoolkids[];
 extern f32 D_80801514_chpoolkids[];
-extern f32 func_800DC178(f32, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern u8 D_808015A0_chpoolkids[];
 extern f32 D_808015EC_chpoolkids[];
 extern void *func_800B5BE4(s32);
@@ -99,7 +99,7 @@ void func_80800058_chpoolkids(Actor *actor)
         if (func_801022E4(actor) == 0x2B9) {
             anim_progress = func_80101F24(actor);
             *(f32 *) &actor->actorData[5] =
-                func_80013970(func_800F10B4(anim_progress, 0.75f, 0.99f, 0.0f, 180.0f));
+                func_80013970(ml_map_f(anim_progress, 0.75f, 0.99f, 0.0f, 180.0f));
             if (anim_progress > 0.33f && anim_progress < 0.52f) {
                 *((u8 *) actor + 0x77) = (*((u8 *) actor + 0x77) & ~0xF) | 2;
             } else {
@@ -124,7 +124,7 @@ void func_80800058_chpoolkids(Actor *actor)
             break;
         case 3:
             func_80800AA0_chpoolkids(actor);
-            if (func_800D9078(&actor->unk58))
+            if (timer_reachedZero(&actor->unk58))
                 _glcutDll_entrypoint_17();
             break;
         case 4:
@@ -192,8 +192,8 @@ s32 func_808003DC_chpoolkids(Actor *actor, s32 event, PK2 data)
             func_808007F0_chpoolkids(actor, data.unk_0, data.unk_2);
             break;
         case 0xC:
-            toxic_done = func_800DA298(0x166);
-            hot_done = func_800DA298(0x167);
+            toxic_done = flag_getValue(0x166);
+            hot_done = flag_getValue(0x167);
             if (toxic_done && hot_done) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1022, 6, actor->position, 0xA0);
                 return 3;
@@ -243,15 +243,15 @@ void func_80800618_chpoolkids(actor) Actor *actor;
     func_80102424(actor, 6);
     switch (actor->unk6C_9) {
         case 0x3A3:
-            func_800EE7F8(actor->position, D_80801508_chpoolkids);
+            ml_vec3f_copy(actor->position, D_80801508_chpoolkids);
             break;
         case 0x3A4:
-            func_800EE7F8(actor->position, D_80801514_chpoolkids);
+            ml_vec3f_copy(actor->position, D_80801514_chpoolkids);
             func_801020DC(actor, 0);
             func_80101DAC(actor, 0);
     }
     if (!_glcutDll_entrypoint_20()) {
-        func_800EF1B8(actor->position, func_800DC178(0.0f, 359.0f), func_800DC178(0.0f, 200.0f));
+        ml_translateAngleDist(actor->position, rand_fBounded(0.0f, 359.0f), rand_fBounded(0.0f, 200.0f));
     }
     func_80103014(actor);
 }
@@ -263,8 +263,8 @@ void func_808006F8_chpoolkids(actor) Actor *actor;
     s32 clear_flags;
 
     clear_flags = 0;
-    toxic_done = func_800DA298(0x166);
-    hot_done = func_800DA298(0x167);
+    toxic_done = flag_getValue(0x166);
+    hot_done = flag_getValue(0x167);
     if (_glcutDll_entrypoint_20() != 0) {
         func_80800618_chpoolkids(actor);
     } else if ((_glcutDll_entrypoint_19(0x2A) != 0) || (_glcutDll_entrypoint_19(0x29) != 0)) {
@@ -277,8 +277,8 @@ void func_808006F8_chpoolkids(actor) Actor *actor;
         func_80800618_chpoolkids(actor);
     }
     if (clear_flags != 0) {
-        func_800DA524(0x168);
-        func_800DA524(0x1CE);
+        flag_setValueFalse(0x168);
+        flag_setValueFalse(0x1CE);
     }
 }
 
@@ -315,10 +315,10 @@ void func_80800884_chpoolkids(u8 *actor)
 
 void func_808008DC_chpoolkids(actor) Actor *actor;
 {
-    func_800D9078(&actor->unk58);
+    timer_reachedZero(&actor->unk58);
     if (actor->unk58 <= 0.0f) {
         _fxripple_entrypoint_0(3, actor->position);
-        actor->unk58 = func_800DC178(0.6f, 1.2f);
+        actor->unk58 = rand_fBounded(0.6f, 1.2f);
     }
 }
 
@@ -328,7 +328,7 @@ void func_80800944_chpoolkids(Actor *actor, f32 unk_0)
     s32 emitter;
 
     if (func_80101E14(actor, unk_0)) {
-        func_800EE7F8(pos, actor->position);
+        ml_vec3f_copy(pos, actor->position);
         _subaddieaudioquick_entrypoint_2(actor, pos, &D_80801520_chpoolkids);
         _fxripple_entrypoint_0(3, pos);
         _fxsplash25d_entrypoint_0(pos);
@@ -371,7 +371,7 @@ void func_80800B68_chpoolkids(Actor *actor)
     s32 cold_fade_done;
     s32 mesh;
 
-    state = func_80100094(actor, 0);
+    state = actor_getAdditionalMem(actor, 0);
     if (_gcmapsects_entrypoint_5(*(s16 *) state)) {
         dirty_active = *(s16 *) (state + 0x10) == 0;
         if (dirty_active || (!dirty_active && actor->unk5F)) { // Matching: redundant re-test of dirty_active.
@@ -380,7 +380,7 @@ void func_80800B68_chpoolkids(Actor *actor)
         }
         switch (*(s16 *) (state + 2)) {
             case 1:
-                dirty_fade_done = func_800D9078((f32 *) (state + 4));
+                dirty_fade_done = timer_reachedZero((f32 *) (state + 4));
                 *(f32 *) (state + 0xC) =
                     func_800F12D4(*(f32 *) (state + 4), 0.0f, 4.0f, 1.0f, 0.0f);
                 if (dirty_fade_done) {
@@ -389,7 +389,7 @@ void func_80800B68_chpoolkids(Actor *actor)
                 }
                 break;
             case 2:
-                cold_fade_done = func_800D9078((f32 *) (state + 4));
+                cold_fade_done = timer_reachedZero((f32 *) (state + 4));
                 func_808011A8_chpoolkids(actor);
                 func_800BF744(3, 1);
                 *(f32 *) (state + 0x20) =
@@ -430,9 +430,9 @@ void func_80800D74_chpoolkids(actor) Actor *actor;
     s32 hot_done;
     void *mesh;
 
-    state = func_80100094(actor, 0);
-    toxic_done = func_800DA298(0x166);
-    hot_done = func_800DA298(0x167);
+    state = actor_getAdditionalMem(actor, 0);
+    toxic_done = flag_getValue(0x166);
+    hot_done = flag_getValue(0x167);
     *(s16 *) state = _gcmapsects_entrypoint_4(actor->position);
     *(s16 *) (state + 2) = 0;
     *(f32 *) (state + 4) = 0.0f;
@@ -488,7 +488,7 @@ void chpoolkids_entrypoint_3(s32 layer, Vtx *src, Vtx *dst, s32 count,
     Vtx *end;
     f32 alpha_scale;
 
-    state = func_80100094(func_80106790(unk_0), 0);
+    state = actor_getAdditionalMem(func_80106790(unk_0), 0);
     switch (layer) {
         case 1:
             alpha_scale = 1.0f - *(f32 *) (state + 0x20);

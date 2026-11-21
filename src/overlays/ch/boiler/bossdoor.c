@@ -18,7 +18,7 @@ void func_8080000C_chboilerbossdoor(Actor *actor)
     s32 unk_0;
     s32 should_open;
 
-    should_open = func_800DA298(0x179) != 0;
+    should_open = flag_getValue(0x179) != 0;
     if (!should_open)
         should_open = _glcutDll_entrypoint_20() != 0;
     if (should_open)
@@ -30,7 +30,7 @@ void func_8080000C_chboilerbossdoor(Actor *actor)
         _chdoormake_entrypoint_8(actor, 12);
     }
     if (!should_open)
-        func_8010108C(actor, 8, 0);
+        event_sendToActor(actor, 8, 0);
 }
 
 extern void _chdoor_entrypoint_0();

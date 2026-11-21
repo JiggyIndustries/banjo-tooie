@@ -3,11 +3,11 @@
 
 #include "core2/1E75710.h"
 
-extern f32 func_800D8FF8(void);
-extern f32 func_80013728(f32);
-extern f32 func_800F0D50(f32, f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_absNormalizeAngle_f(f32);
+extern f32 ml_clamp_f(f32, f32, f32);
 extern f32 func_800F212C(f32, f32);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 
 typedef struct {
     f32 value;
@@ -36,10 +36,10 @@ void func_8009BE28(u8 *player, f32 max_speed, f32 step_factor)
     int offset;
     f32 diff;
     f32 speed_copy;
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     pitch = *(u8 **) ((s8 *) player + 0xDC);
     offset = 0; // Matching: needed for the match.
-    diff = func_80013728(*(f32 *) ((s8 *) pitch + 4) - *(f32 *) ((s8 *) pitch + offset));
+    diff = ml_absNormalizeAngle_f(*(f32 *) ((s8 *) pitch + 4) - *(f32 *) ((s8 *) pitch + offset));
     diff_saved = diff;
     speed_copy = (speed = diff * step_factor);
     if (speed != 0.0f)
@@ -47,9 +47,9 @@ void func_8009BE28(u8 *player, f32 max_speed, f32 step_factor)
         {
             if (speed < 0.0f)
             {
-                limited = func_800F0D50(speed, -max_speed, -3.0f); } else { limited = func_800F0D50(speed, 3.0f * 1.0f, max_speed); }  } speed = limited; } 0; step = func_800F212C(speed * dt, diff_saved);
+                limited = ml_clamp_f(speed, -max_speed, -3.0f); } else { limited = ml_clamp_f(speed, 3.0f * 1.0f, max_speed); }  } speed = limited; } 0; step = func_800F212C(speed * dt, diff_saved);
     *(f32 *) pitch = *(f32 *) pitch + step;
-    *(f32 *) pitch = func_800136E4(*(f32 *) pitch);
+    *(f32 *) pitch = ml_normalizeAngle_f(*(f32 *) pitch);
 
 }
 
@@ -69,12 +69,12 @@ void func_8009BF34(u8 *player)
 
 void func_8009BF5C(PlayerState *player, f32 ideal)
 {
-    *(f32 *) (*(s32 *) ((char *) player + 0xDC) + 0x4) = func_800136E4(ideal);
+    *(f32 *) (*(s32 *) ((char *) player + 0xDC) + 0x4) = ml_normalizeAngle_f(ideal);
 }
 
 void func_8009BF8C(PlayerState *player, f32 value)
 {
-    *(f32 *) (*(s32 *) ((char *) player + 0xDC) + 0x0) = func_800136E4(value);
+    *(f32 *) (*(s32 *) ((char *) player + 0xDC) + 0x0) = ml_normalizeAngle_f(value);
 }
 
 // Snaps pitch to its ideal angle.

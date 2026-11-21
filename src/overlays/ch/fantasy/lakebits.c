@@ -12,11 +12,11 @@ extern s32 D_808009B8_chfantasylakebits[];
 extern s32 D_808009C4_chfantasylakebits[];
 extern s32 D_808009D0_chfantasylakebits[];
 extern s32 D_808009DC_chfantasylakebits[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800EFE50(f32 *, void *, void *, f32);
 extern s32 func_800BBCB8(f32 *, s32, f32, s32, s32 *);
-extern void func_800D91EC(f32 *, f32);
-extern void func_800D90A4();
+extern void timer_reachedValueInc(f32 *, f32);
+extern void timer_reachedZero_dupe();
 extern void _subaddieaudioloop_entrypoint_0(Actor *, f32);
 extern void _subaddieaudioloop_entrypoint_4(Actor *, void *, s32, void *);
 extern f32 func_800F1DF4(f32 *, f32 *);
@@ -27,7 +27,7 @@ extern s32 D_80800AB4_chfantasylakebits[];
 extern s32 D_80800ADC_chfantasylakebits[];
 extern s32 _fxairbub_entrypoint_1(f32 *, f32, f32, f32);
 extern int D_80800AF0_chfantasylakebits[];
-extern f32 func_800F5628(void *);
+extern f32 character_getGroundHeight(void *);
 extern void _chfantasylakebits_entrypoint_0(void);
 void func_80800300_chfantasylakebits();
 
@@ -57,9 +57,9 @@ void func_8080007C_chfantasylakebits(Actor *actor)
             if (!func_800DB9B0()) {
                 _capod_entrypoint_13(actor->unk0, 0, 0x23, 0x30);
             }
-            func_800D91EC(&actor->unk58, 12.0f);
+            timer_reachedValueInc(&actor->unk58, 12.0f);
             func_80800300_chfantasylakebits(
-                actor, (s16) func_800F10B4(actor->unk58, 0.0f, 12.0f, 0, -3200.0f));
+                actor, (s16) ml_map_f(actor->unk58, 0.0f, 12.0f, 0, -3200.0f));
             _subaddieaudioloop_entrypoint_4(actor, &D_80800934_chfantasylakebits, 1,
                                             &D_80800920_chfantasylakebits);
             break;
@@ -68,20 +68,20 @@ void func_8080007C_chfantasylakebits(Actor *actor)
                 func_800BBCB8(&D_80800934_chfantasylakebits, &D_80800934_chfantasylakebits, 1.0f, 2,
                               &D_80800940_chfantasylakebits);
             }
-            func_800D91EC(&actor->unk58, 12.0f);
-            height = func_800F10B4(actor->unk58, 0.0f, 12.0f, 0, -3200.0f);
+            timer_reachedValueInc(&actor->unk58, 12.0f);
+            height = ml_map_f(actor->unk58, 0.0f, 12.0f, 0, -3200.0f);
             _subaddieaudioloop_entrypoint_4(actor, &D_80800934_chfantasylakebits, 1,
                                             &D_80800920_chfantasylakebits);
             func_80800300_chfantasylakebits(actor, height);
             break;
         case 4:
             func_800BBCB8(&D_808009B8_chfantasylakebits, 0, 1.0f, 2, &D_80800980_chfantasylakebits);
-            func_800D90A4((f32 *) ((u8 *) actor + 0x34));
+            timer_reachedZero_dupe((f32 *) ((u8 *) actor + 0x34));
             func_800EFE50(actor->position, &D_808009C4_chfantasylakebits,
                           &D_808009D0_chfantasylakebits,
-                          func_800F10B4(*(f32 *) ((u8 *) actor + 0x34), 5.0f, 0.0f, 0.0f, 1.0f));
+                          ml_map_f(*(f32 *) ((u8 *) actor + 0x34), 5.0f, 0.0f, 0.0f, 1.0f));
             actor->unk54 =
-                func_800F10B4(*(f32 *) ((u8 *) actor + 0x34), 5.0f, 0.0f, 1.0f, 2.0f);
+                ml_map_f(*(f32 *) ((u8 *) actor + 0x34), 5.0f, 0.0f, 1.0f, 2.0f);
             _subaddieaudioloop_entrypoint_4(actor, &D_80800934_chfantasylakebits, 1,
                                             &D_80800928_chfantasylakebits);
             _subaddieaudioloop_entrypoint_0(actor, 1.0f);
@@ -89,7 +89,7 @@ void func_8080007C_chfantasylakebits(Actor *actor)
                 func_800BBCB8(&D_808009B8_chfantasylakebits, 0, 1.0f, 1,
                               &D_808009DC_chfantasylakebits);
             }
-            func_800F8418(func_800F54E4(), (f32 *) ((u8 *) actor + 0x28));
+            func_800F8418(character_getActiveIndex(), (f32 *) ((u8 *) actor + 0x28));
     }
 }
 
@@ -121,7 +121,7 @@ s32 state;
             *(s32 *) ((u8 *) actor + 0x24) = 0;
             _idworldmake_entrypoint_1(mesh, 0x654, 1, 1);
             _glid_entrypoint_0(mesh, 1, _chfantasylakebits_entrypoint_0, actor->unk0);
-            if (func_800EA05C() == 0x13A) {
+            if (map_getCurrent() == 0x13A) {
                 second_mesh = func_800BEA88(0);
                 *(s32 *) ((u8 *) actor + 0x24) = 0;
                 _idworldmake_entrypoint_1(second_mesh, 0x59B, 2, 1);
@@ -139,8 +139,8 @@ s32 state;
             break;
         case 3:
             func_8010A800(actor, 2);
-            func_800F5A00(func_800F54E4(), (f32 *) ((u8 *) actor + 0x28));
-            *(f32 *) ((u8 *) actor + 0x2C) = func_800F5628(func_800F54E4());
+            character_getCoords(character_getActiveIndex(), (f32 *) ((u8 *) actor + 0x28));
+            *(f32 *) ((u8 *) actor + 0x2C) = character_getGroundHeight(character_getActiveIndex());
             break;
         case 4:
             func_800BF744(1, 0);
@@ -154,11 +154,11 @@ s32 state;
             *(s32 *) ((u8 *) actor + 0x24) = -3200;
             _glid_entrypoint_0(drained_mesh, 1, _chfantasylakebits_entrypoint_0, actor->unk0);
             _idworldmake_entrypoint_1(drained_mesh, 0x654, 1, 1);
-            func_800DA544(0x327);
-            func_800DA524(0x9FC);
+            flag_setValueTrue(0x327);
+            flag_setValueFalse(0x9FC);
             actor->unk64_16 = 0;
             _subaddieaudioloop_entrypoint_2(actor);
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
     func_80101FDC(actor, state);
 }
@@ -194,7 +194,7 @@ int func_80800570_chfantasylakebits(Actor *actor, s32 message, s32 arg)
             }
             return 1;
         case 0x95:
-            if (func_800DA298(0x327))
+            if (flag_getValue(0x327))
                 func_80800344_chfantasylakebits(actor, 5);
             else
                 func_80800344_chfantasylakebits(actor, 1);
@@ -211,7 +211,7 @@ int chfantasylakebits_entrypoint_1()
 
 int func_808006F4_chfantasylakebits(s32 marker[3])
 {
-    if (!func_800DA298(0x327) && !func_800DA298(0x9FC)) {
+    if (!flag_getValue(0x327) && !flag_getValue(0x9FC)) {
         return;
     }
     func_800FFA88(marker[0]);
@@ -235,9 +235,9 @@ s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg)
                 func_800BBCB8(actor->position, actor->position, actor->scale, 8,
                               &D_80800AB4_chfantasylakebits);
                 func_800C4AF0(actor->position, &D_80800ADC_chfantasylakebits);
-                func_80101180(0x415, 0x36, 0);
+                event_sendToActorsOfType(0x415, 0x36, 0);
                 _chskeletonexplode_entrypoint_7(actor, actor->position);
-                func_800DA544(0x9FC);
+                flag_setValueTrue(0x9FC);
                 return 1;
             } else {
             }

@@ -2,7 +2,7 @@
 // helper turning the direction between two points into pitch and yaw.
 #include "core2/1E7E9A0.h"
 
-f32 func_800136E4(f32);
+f32 ml_normalizeAngle_f(f32);
 
 // Facade over the current player's camera instance.
 
@@ -40,6 +40,6 @@ void func_800A5144()
 void func_800A516C(f32 angles[3], f32 from[3], f32 to[3])
 {
     func_800F18FC(from, to, angles);
-    angles[0] = func_800136E4(-angles[0]);
+    angles[0] = ml_normalizeAngle_f(-angles[0]);
     angles[2] = 0.0f;
 }

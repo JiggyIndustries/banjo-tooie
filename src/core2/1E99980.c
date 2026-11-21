@@ -433,7 +433,7 @@ s32 func_800C0A34(void)
     s32 flags_allow;
     can_pause = D_8012762C != 0 && func_800C95D4() != 0 && !func_800C9510() && !func_800C0638();
     if (func_800D3948() == 0) {
-        player = func_800F54E4();
+        player = character_getActiveIndex();
         Struct800C06C4 = func_800F6438(player) != 0 && !func_800DB9B0();
         can_pause &= Struct800C06C4;
         if ((can_pause && (func_800F6774(player) != 0)) && (func_80015FA0(0) == 1)) {
@@ -446,7 +446,7 @@ s32 func_800C0A34(void)
         s32 player_count;
         s32 i;
         player_count = _gcstatusDll_entrypoint_11();
-        flags_allow = func_800DA298(0x6B6) != 0 && !func_800DA298(0x6E3);
+        flags_allow = flag_getValue(0x6B6) != 0 && !flag_getValue(0x6E3);
         i = 0;
         if (player_count > 0) {
         loop_15:

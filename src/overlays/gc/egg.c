@@ -91,11 +91,11 @@ u8 gcegg_entrypoint_5(s32 egg)
     return D_80800209_gcegg[egg][0];
 }
 
-// True if the egg is unlocked: ability 0x3C or func_800C6E38 says so.
+// True if the egg is unlocked: ability 0x3C or ability_getValue says so.
 int gcegg_entrypoint_6(s32 egg)
 {
     s32 ability = D_8080020A_gcegg[egg][0];
-    return ability == 0x3C || func_800C6E38(ability) != 0;
+    return ability == 0x3C || ability_getValue(ability) != 0;
 }
 
 // Returns 1 in normal mode, otherwise the per-kind flag.

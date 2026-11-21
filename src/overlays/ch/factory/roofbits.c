@@ -2,8 +2,8 @@
 // door, a switch spawning actor 0x3F3, the train-station switch and a cutscene-opened door.
 #include "ch/factory/roofbits.h"
 
-extern void func_800EE7F8(void *param_0, s32 param_1);
-extern void func_800EF1B8(void *param_0, s32 param_1, s32 param_2);
+extern void ml_vec3f_copy(void *param_0, s32 param_1);
+extern void ml_translateAngleDist(void *param_0, s32 param_1, s32 param_2);
 extern void _chexploder_entrypoint_3(void *param_0, void *param_1, s32 param_2);
 extern Actor *func_80106790();
 extern u8 D_80800920_chfactoryroofbits[];
@@ -25,21 +25,21 @@ extern Vec3f D_80800A98_chfactoryroofbits;
 extern s32 D_80800AA4_chfactoryroofbits[];
 extern int D_80800AEC_chfactoryroofbits[];
 extern int D_80800B34_chfactoryroofbits[];
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 void func_808000D4_chfactoryroofbits();
 
 // Breakable roof piece and panels with per-marker position/flag tables.
 int func_80800000_chfactoryroofbits(s32 actor)
 {
-    func_800EFA4C(actor + 4, -1124.0f, 9002.0f, 1596.0f);
+    ml_vec3f_assign_value(actor + 4, -1124.0f, 9002.0f, 1596.0f);
 }
 
 int func_8080003C_chfactoryroofbits(s32 actor, s32 msg, f32 param_2)
 {
     f32 pos[3];
     if (msg == 0x40) {
-        func_800EE7F8(pos, actor + 4);
-        func_800EF1B8(pos, *(s32 *) (actor + 0x48), 0xC3160000);
+        ml_vec3f_copy(pos, actor + 4);
+        ml_translateAngleDist(pos, *(s32 *) (actor + 0x48), 0xC3160000);
         pos[1] -= 50.0f;
         _chexploder_entrypoint_3((void *) actor, pos, 0xC);
         return 1;
@@ -54,7 +54,7 @@ int func_8080003C_chfactoryroofbits(s32 actor, s32 msg, f32 param_2)
 void func_808000D4_chfactoryroofbits(actor) Actor *actor;
 {
     _chexploder_entrypoint_6(func_80106790(func_80101080(actor)), 600.0f, 800.0f);
-    func_800DA544(0x196);
+    flag_setValueTrue(0x196);
     func_800BABB8(0, actor->position, actor->position, actor->scale,
                   D_80800920_chfactoryroofbits);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800968_chfactoryroofbits);
@@ -93,34 +93,34 @@ f32 *unk_3;
 {
     switch (marker_id) {
         case 0x4B:
-            func_800EFA4C(pos, -1397.0f, 8063.0f, -632.0f);
-            func_800EFA4C(scale, 0.94f, 0.73f, 1.0f);
+            ml_vec3f_assign_value(pos, -1397.0f, 8063.0f, -632.0f);
+            ml_vec3f_assign_value(scale, 0.94f, 0.73f, 1.0f);
             *unk_3 = 312.0f;
             break;
         case 0x4C:
-            func_800EFA4C(pos, 174.0f, 8066.0f, -1017.0f);
-            func_800EFA4C(scale, 0.94f, 0.73f, 1.0f);
+            ml_vec3f_assign_value(pos, 174.0f, 8066.0f, -1017.0f);
+            ml_vec3f_assign_value(scale, 0.94f, 0.73f, 1.0f);
             *unk_3 = 312.0f;
             break;
         case 0x4D:
-            func_800EFA4C(pos, -1138.0f, 2148.0f, 2300.0f);
-            func_800EFA4C(scale, 1.8f, 1.8f, 1.8f);
+            ml_vec3f_assign_value(pos, -1138.0f, 2148.0f, 2300.0f);
+            ml_vec3f_assign_value(scale, 1.8f, 1.8f, 1.8f);
             *unk_3 = 0.0f;
             break;
         case 0x4E:
-            func_800EFA4C(pos, 2303.0f, 2143.0f, -376.0f);
-            func_800EFA4C(scale, 1.8f, 1.8f, 1.8f);
+            ml_vec3f_assign_value(pos, 2303.0f, 2143.0f, -376.0f);
+            ml_vec3f_assign_value(scale, 1.8f, 1.8f, 1.8f);
             *unk_3 = 0.0f;
             break;
         case 0xE:
-            func_800EFA4C(pos, 2645.0f, 1494.0f, 2645.0f);
-            func_800EFA4C(scale, 1.14f, 1.0f, 1.0f);
+            ml_vec3f_assign_value(pos, 2645.0f, 1494.0f, 2645.0f);
+            ml_vec3f_assign_value(scale, 1.14f, 1.0f, 1.0f);
             *unk_3 = 0.0f;
             break;
         default:
             return 1;
     }
-    return func_800DA298(func_8080015C_chfactoryroofbits(marker_id));
+    return flag_getValue(func_8080015C_chfactoryroofbits(marker_id));
 }
 
 // Despawns if the piece flag is already set.
@@ -163,9 +163,9 @@ int func_80800414_chfactoryroofbits(
             func_800BA22C(emitter, 8);
         }
         _subaddieaudioquick_entrypoint_2(actor, pos, D_808009FC_chfactoryroofbits);
-        func_800DA544(
+        flag_setValueTrue(
             func_8080015C_chfactoryroofbits((u32) *(u32 *) ((u8 *) actor + 0x6C) >> 21));
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return 1;
     }
     return 0;

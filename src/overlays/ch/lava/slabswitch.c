@@ -8,7 +8,7 @@ extern int D_808000A0_chlavaslabswitch[];
 int func_80800000_chlavaslabswitch(s32 switch_actor[2], s32 msg)
 {
     if (msg == 7) {
-        func_80101180(0x250, 7, 0);
+        event_sendToActorsOfType(0x250, 7, 0);
         _capod_entrypoint_13(switch_actor[0], 0, 0x16, 0x10);
         return 1;
     }

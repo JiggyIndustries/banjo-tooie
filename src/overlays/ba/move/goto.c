@@ -5,7 +5,7 @@
 
 #define GD (*(GotoData **) ((u8 *) param_0 + 0xC8))
 extern void baphysics_set_target_horizontal_velocity(Actor *, f32);
-extern void func_8009C0F8(Actor *, s32);
+extern void player_setCoords(Actor *, s32);
 struct bamovegoto_unkC8 {
     u8 pad7C[0x7C];
     s32 callback;
@@ -37,19 +37,19 @@ typedef struct {
     void (*callback)(Actor *, f32 *, f32);
     f32 (*easing)(Actor *, f32);
 } GotoData;
-extern void func_8009C128(Actor *, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern f32 func_800EEFFC(f32 *);
+extern void player_getCoords(Actor *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern f32 ml_vec2f_magnitude(f32 *);
 extern void func_8009BA9C(Actor *, s32);
-extern f32 func_800D8FF8(void);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern void func_800EE7F8();
-extern f32 func_800F1214(f32, f32, f32);
-extern void func_800EF334(f32 *, f32);
-extern f32 func_800EEF94(f32 *);
-extern void func_800EF368(f32 *, f32);
-extern void func_800EFA20(f32 *, f32 *, f32);
-extern void func_800EF04C(f32 *, f32 *);
+extern f32 time_getDelta(void);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern void ml_vec3f_copy();
+extern f32 ml_mapNormal_f(f32, f32, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
+extern f32 ml_vec3f_magnitude(f32 *);
+extern void ml_vec3f_set_length(f32 *, f32);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
+extern void ml_vec3f_add(f32 *, f32 *);
 
 // Sets the mover state; idle and arrived (0, 6) also stop horizontal motion.
 void func_80800000_bamovegoto(Actor *actor, s32 state)
@@ -74,8 +74,8 @@ void bamovegoto_entrypoint_0(u8 *actor)
     *(s8 *) ((s8 *) *(u8 **) ((s8 *) actor + 0xC8) + 0x54) = 0;
     *(f32 *) ((s8 *) *(u8 **) ((s8 *) actor + 0xC8) + duration_off) = 1.0f;
     *(f32 *) ((s8 *) *(u8 **) ((s8 *) actor + 0xC8) + 0x74) = 0;
-    func_800EFD24(*(u8 **) ((s8 *) actor + 0xC8) + 0x58, actor);
-    func_800EFD24(*(u8 **) ((s8 *) actor + 0xC8) + 0x64, actor);
+    ml_vec3f_clear(*(u8 **) ((s8 *) actor + 0xC8) + 0x58, actor);
+    ml_vec3f_clear(*(u8 **) ((s8 *) actor + 0xC8) + 0x64, actor);
 }
 
 void bamovegoto_entrypoint_1(Actor *actor)
@@ -83,8 +83,8 @@ void bamovegoto_entrypoint_1(Actor *actor)
     s32 dst;
     s32 *data_ptr = (s32 *) ((char *) actor + 0xC8);
     dst = data_ptr[0] + 4;
-    func_800EE7F8(dst, data_ptr[0] + 0x64);
-    func_8009C0F8(actor, data_ptr[0] + 0x64);
+    ml_vec3f_copy(dst, data_ptr[0] + 0x64);
+    player_setCoords(actor, data_ptr[0] + 0x64);
     func_80800000_bamovegoto(actor, 6);
 }
 
@@ -98,7 +98,7 @@ void bamovegoto_entrypoint_3(u8 *actor)
     s32 data;
 
     data = *(s32 *) ((s8 *) actor + 0xC8);
-    func_800EEAD4(data + 0x58, data + 0x64);
+    ml_vec3f_distance(data + 0x58, data + 0x64);
 }
 
 s32 bamovegoto_entrypoint_4(u8 *actor)
@@ -155,7 +155,7 @@ void bamovegoto_entrypoint_12(Actor *actor)
     char *base;
     offset_ptr = (base = (char *) actor) + 0x58;
     base_copy = base;
-    func_800EE7F8(*(s32 *) ((char *) base_copy + 200) + 100);
+    ml_vec3f_copy(*(s32 *) ((char *) base_copy + 200) + 100);
 }
 
 void bamovegoto_entrypoint_13(u8 *actor)
@@ -180,10 +180,10 @@ void bamovegoto_entrypoint_14(Actor *param_0)
 
     switch (GD->state) {
         case 2:
-            func_8009C128(param_0, GD->target);
+            player_getCoords(param_0, GD->target);
             if (GD->speed != 0) {
-                func_800EFB24(delta, GD->start, GD->target);
-                GD->duration = func_800EEFFC(delta) / GD->speed;
+                ml_getdiff_vec3f(delta, GD->start, GD->target);
+                GD->duration = ml_vec2f_magnitude(delta) / GD->speed;
             }
             GD->time = 0.0f;
             func_8009BA9C(param_0, 0);
@@ -191,39 +191,39 @@ void bamovegoto_entrypoint_14(Actor *param_0)
             func_80800000_bamovegoto(param_0, 3);
             break;
         case 3:
-            GD->time += func_800D8FF8();
-            t = func_800F10B4(GD->time, 0.0f, GD->duration, 0.0f, 1.0f);
+            GD->time += time_getDelta();
+            t = ml_map_f(GD->time, 0.0f, GD->duration, 0.0f, 1.0f);
             if (GD->easing != NULL) {
                 eased = GD->easing(param_0, t);
             } else {
                 eased = t;
             }
-            func_800EE7F8(prev_pos, GD->pos);
-            GD->pos[0] = func_800F1214(eased, GD->target[0], GD->start[0]);
-            GD->pos[1] = func_800F1214(eased, GD->target[1], GD->start[1]);
-            GD->pos[2] = func_800F1214(eased, GD->target[2], GD->start[2]);
+            ml_vec3f_copy(prev_pos, GD->pos);
+            GD->pos[0] = ml_mapNormal_f(eased, GD->target[0], GD->start[0]);
+            GD->pos[1] = ml_mapNormal_f(eased, GD->target[1], GD->start[1]);
+            GD->pos[2] = ml_mapNormal_f(eased, GD->target[2], GD->start[2]);
             if (GD->callback != NULL) {
                 GD->callback(param_0, GD->pos, t);
             }
-            func_800EFB24(GD->vel, GD->pos, prev_pos);
-            func_800EF334(GD->vel, 1.0f / func_800D8FF8());
-            baphysics_set_target_horizontal_velocity(param_0, func_800EEF94(GD->vel));
+            ml_getdiff_vec3f(GD->vel, GD->pos, prev_pos);
+            ml_vec3f_apply_scale(GD->vel, 1.0f / time_getDelta());
+            baphysics_set_target_horizontal_velocity(param_0, ml_vec3f_magnitude(GD->vel));
             if (t == 1.0f) {
                 func_80800000_bamovegoto(param_0, 6);
             }
             break;
         case 4:
-            func_8009C128(param_0, GD->target);
+            player_getCoords(param_0, GD->target);
             func_80800000_bamovegoto(param_0, 5);
             break;
         case 5:
-            dt = func_800D8FF8();
-            func_800EFB24(to_start, GD->start, GD->pos);
+            dt = time_getDelta();
+            ml_getdiff_vec3f(to_start, GD->start, GD->pos);
             to_start[1] = 0;
-            if (func_800EEFFC(to_start) <= GD->speed * dt) {
+            if (ml_vec2f_magnitude(to_start) <= GD->speed * dt) {
                 func_80800000_bamovegoto(param_0, 6);
             } else {
-                func_800EF368(to_start, GD->speed);
+                ml_vec3f_set_length(to_start, GD->speed);
             }
             GD->vel[0] = to_start[0];
             GD->vel[2] = to_start[2];
@@ -233,9 +233,9 @@ void bamovegoto_entrypoint_14(Actor *param_0)
                     GD->vel[1] = GD->min_vel_y;
                 }
             }
-            func_800EFA20(GD->step, GD->vel, dt);
-            baphysics_set_target_horizontal_velocity(param_0, func_800EEF94(GD->vel));
-            func_800EF04C(GD->pos, GD->step);
+            ml_getScaledVec3f(GD->step, GD->vel, dt);
+            baphysics_set_target_horizontal_velocity(param_0, ml_vec3f_magnitude(GD->vel));
+            ml_vec3f_add(GD->pos, GD->step);
         case 0:
         case 6:
             break;

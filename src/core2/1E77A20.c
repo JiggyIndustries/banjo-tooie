@@ -21,18 +21,18 @@ typedef struct {
     Attachment9E154 *spheres;
 } Player9E154;
 extern void func_80092CDC();
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern void func_80092D18(PlayerState *, f32 *);
-extern void func_800EF04C(f32 *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern void func_800EE780(f32 *, f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 extern void func_800EF8BC(f32 *, f32 *, f32);
 extern void func_800EF934(f32 *, f32 *, f32);
-extern s32 func_800EEEA8(f32 *);
+extern s32 ml_vec3f_is_zero(f32 *);
 extern f32 func_8009BFCC(PlayerState *);
 extern f32 yaw_get(PlayerState *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void func_800EF4E4(f32 *, f32, f32, f32, f32, f32);
 extern void func_80096394(PlayerState *, f32 *);
 extern s32 func_8009CA70(void *, void *, s32);
@@ -75,32 +75,32 @@ void func_8009E154(PlayerState *player, s32 sphere, f32 *out_pos)
             .callback(player, pos, ((Player9E154 *) player)->spheres[sphere].bone);
     } else {
         func_80092CDC(player, pos, ((Player9E154 *) player)->spheres[sphere].bone);
-        func_8009C128(player, base);
+        player_getCoords(player, base);
         func_80092D18(player, unk_0);
-        func_800EF04C(base, unk_0);
-        if (func_800EEEA8(pos)) {
-            func_800EE7F8(rel_pos, ((Player9E154 *) player)->spheres[sphere].offset);
+        ml_vec3f_add(base, unk_0);
+        if (ml_vec3f_is_zero(pos)) {
+            ml_vec3f_copy(rel_pos, ((Player9E154 *) player)->spheres[sphere].offset);
             func_800EF8BC(rel_pos, rel_pos, func_8009BFCC(player));
             func_800EF934(rel_pos, rel_pos, yaw_get(player));
-            func_800EE780(pos, base, rel_pos);
+            ml_vec3f_sum(pos, base, rel_pos);
         } else {
-            func_800EFB24(rel_pos, pos, base);
+            ml_getdiff_vec3f(rel_pos, pos, base);
             func_800EF934(rel_pos, rel_pos, -yaw_get(player));
             func_800EF8BC(rel_pos, rel_pos, -func_8009BFCC(player));
-            func_800EE7F8(((Player9E154 *) player)->spheres[sphere].offset, rel_pos);
+            ml_vec3f_copy(((Player9E154 *) player)->spheres[sphere].offset, rel_pos);
         }
     }
     pos[1] += ((Player9E154 *) player)->spheres[sphere].height;
     if (((Player9E154 *) player)->spheres[sphere].unk_1C != 0.0f) {
         angle =
-            func_800136E4(yaw_get(player) + ((Player9E154 *) player)->spheres[sphere].unk_24);
+            ml_normalizeAngle_f(yaw_get(player) + ((Player9E154 *) player)->spheres[sphere].unk_24);
         func_800EF4E4(orbit, ((Player9E154 *) player)->spheres[sphere].unk_20, angle, 0.0f,
                       0.0f, ((Player9E154 *) player)->spheres[sphere].unk_1C);
-        func_800EF04C(pos, orbit);
+        ml_vec3f_add(pos, orbit);
     }
     func_80096394(player, unk_1);
-    func_800EF04C(pos, unk_1);
-    func_800EE7F8(out_pos, pos);
+    ml_vec3f_add(pos, unk_1);
+    ml_vec3f_copy(out_pos, pos);
 }
 
 void func_8009E388(s32 arg0)
@@ -123,7 +123,7 @@ void func_8009E390(u8 *player)
         *(f32 *) ((s8 *) entry + 0x24) = 0.0f;
         *(f32 *) ((s8 *) entry + 0x1C) = 0.0f;
         *(f32 *) ((s8 *) entry + 0x18) = 0.0f;
-        func_800EFD24(entry + 0xC);
+        ml_vec3f_clear(entry + 0xC);
     }
     func_8009E5A4(player, 0, 1);
     func_8009E5A4(player, 1, 2);

@@ -93,7 +93,7 @@ u8 *func_8010FB34(s32 view, s32 player)
     *(s8 *) ((char *) ctrl + 0x19) = 0;
     *(s8 *) ((char *) ctrl + 0x20) = 0;
     *(s32 **) ((char *) ctrl + 0x10) = (s32 *) func_80114BD4();
-    if (func_800DA298(0x6B5) != 0) {
+    if (flag_getValue(0x6B5) != 0) {
         *(s32 **) ((char *) ctrl + 0xC) = (s32 *) func_80115118(ctrl);
     } else {
         *(s32 **) ((char *) ctrl + 0xC) = (s32 *) 0;
@@ -180,8 +180,8 @@ void func_8010FD88()
 void func_8010FDA8(u8 *ctrl, s32 pos, u8 *rot)
 {
     *(u8 *) ((char *) ctrl + 32) = 0x28;
-    func_800EE7F8(ctrl + 0x24, pos);
-    func_800EE7F8(ctrl + 0x30, rot);
+    ml_vec3f_copy(ctrl + 0x24, pos);
+    ml_vec3f_copy(ctrl + 0x30, rot);
 }
 
 // Queues a request with code 0x29.

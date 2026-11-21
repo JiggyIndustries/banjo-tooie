@@ -2,7 +2,7 @@
 // around the flame registered through the player API, possibly a hurt zone.
 #include "common.h"
 
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void *func_80104130(void);
 extern void func_800DBEFC(void *, s32, f32 *);
 extern void func_8008FB10(s32, f32, f32, f32);
@@ -25,15 +25,15 @@ void func_80800000_chstatictorch(Actor *actor, s32 unk_1)
     if (actor->unk7C_12) {
         func_800DBEFC(func_80104130(), 5, (f32 *) actor->actorData);
         ((f32 *) actor->actorData)[1] += 10.0f;
-        if (func_80100094(actor, 1))
-            _suflamefx_entrypoint_3(func_80100094(actor, 1), unk_1);
+        if (actor_getAdditionalMem(actor, 1))
+            _suflamefx_entrypoint_3(actor_getAdditionalMem(actor, 1), unk_1);
     }
 }
 
 s32 func_80800090_chstatictorch(s32 actor)
 {
     func_8008FB10(actor + 4, 40.0f, 0.0f, 1.0f);
-    _suflamefx_entrypoint_2(func_80100094(actor, 1), actor + 0x18);
+    _suflamefx_entrypoint_2(actor_getAdditionalMem(actor, 1), actor + 0x18);
     func_80800140_chstatictorch(actor);
 }
 
@@ -43,7 +43,7 @@ void func_808000E4_chstatictorch(s32 arg0)
 
 void func_808000EC_chstatictorch(Actor *actor)
 {
-    if (func_80100094(actor, 1)) {
+    if (actor_getAdditionalMem(actor, 1)) {
         _suflamefx_entrypoint_1(actor, 1);
     }
     if (actor->unk5F != 0) {
@@ -65,7 +65,7 @@ int func_80800180_chstatictorch(Actor *actor, s32 msg, s32 unk_2)
     switch (msg) {
         case 0x95:
             _suflamefx_entrypoint_0(actor, 1, 15, 0x9EB);
-            _suflamefx_entrypoint_7(func_80100094(actor, 1), actor->position, 0.4f, 0.5f, 11.0f,
+            _suflamefx_entrypoint_7(actor_getAdditionalMem(actor, 1), actor->position, 0.4f, 0.5f, 11.0f,
                                     3, 0.95f);
             break;
         default:

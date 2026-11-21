@@ -119,7 +119,7 @@ typedef struct {
 extern unk_D_80127688 D_80127688[];
 
 // Frame draw orchestration, gfx buffer heads, split-screen viewport layout and iteration.
-s32 *func_800A7180(void)
+s32 *graphics_getGraphicsBuffer(void)
 {
     return &D_80127658;
 }
@@ -155,7 +155,7 @@ int func_800A71E0()
         func_800B4380();
         func_8008BA5C();
         func_800DA1E0();
-        func_800D15CC();
+        inventory_defrag();
     }
 }
 
@@ -316,8 +316,8 @@ void func_800A76F4(s32 mode)
     func_800A5CF0(0);
     if (!(func_800DA9E4(0x647, 0) &&
           _gcsectionDll_entrypoint_4(D_80127630.LocalState.field10) != D_8012762C) &&
-        !func_800DA298(0x650))
-        _cosectionstor_entrypoint_3(func_800EA05C());
+        !flag_getValue(0x650))
+        _cosectionstor_entrypoint_3(map_getCurrent());
     func_800A7380(1);
     func_800A72A4(map, entrance, unk_2, unk_1);
     func_800A5CF0(1);
@@ -497,7 +497,7 @@ void func_800A7BB8(s32 map)
     func_800133A0();
     func_800DF38C();
     func_8008B610();
-    func_800DC310();
+    rand_setInitSeed();
     func_8001A290();
     func_800D8F84();
     _gsattract_entrypoint_4();
@@ -534,7 +534,7 @@ s32 func_800A7D84(void)
     s32 unk_0;
     s32 warp;
 
-    D_80127630.D_80127630_unk.unk8 += func_800D8FF8();
+    D_80127630.D_80127630_unk.unk8 += time_getDelta();
 
 if (func_800C9510() == 0) {
     warp = D_80127630.D_80127630_unk.unk12;
@@ -577,7 +577,7 @@ switch (D_80127630.D_80127630_unk.unk2) {
         func_800A9A14();
         break;
     case 3:
-        D_80127630.D_80127630_unk.unkC += func_800D8FF8();
+        D_80127630.D_80127630_unk.unkC += time_getDelta();
         if ((0.6f < D_80127630.D_80127630_unk.unkC) && (func_800C0A34() != 0)) {
             func_800A759C(4, 0U);
         } else if (unk_0 == 0) {
@@ -667,7 +667,7 @@ void func_800A7FD4(void)
     func_800A5D6C();
     func_800B5E3C();
     func_800DA1E0();
-    func_800D15CC();
+    inventory_defrag();
     func_8010E030();
     func_800C075C();
 
@@ -730,7 +730,7 @@ if (D_80127630.D_80127630_unk.mapValue == 0) {
 }
 
 map_section = _gcsectionDll_entrypoint_4(D_80127630.D_80127630_unk.mapValue);
-unk_1 = _gcsectionDll_entrypoint_4(func_800EA05C());
+unk_1 = _gcsectionDll_entrypoint_4(map_getCurrent());
 return unk_1 != map_section && D_80127630.D_80127630_unk.unk6 == 0;
 }
 

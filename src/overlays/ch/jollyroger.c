@@ -19,11 +19,11 @@ extern s32 _subaddiedialog_entrypoint_8(Actor *, f32 *, void *, s32, s32);
 extern s32 _subaddiedialog_entrypoint_9(Actor *, s32, s32, s32);
 extern s32 D_80801200_chjollyroger[];
 extern s32 D_80801238_chjollyroger[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern s32 D_80801270_chjollyroger[];
 extern s32 D_80801458_chjollyroger[];
 extern void func_8010D5DC();
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern void func_8008F990(f32 *, f32);
 extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
 extern void func_800F8300(u32, s32, f32 *);
@@ -37,16 +37,16 @@ typedef struct {
     u32 pad94_0 : 30;
 } ActorFlags94;
 extern void *_suexpression_entrypoint_20(Actor *);
-extern s32 func_800DA298(s32);
+extern s32 flag_getValue(s32);
 extern s32 _glcutDll_entrypoint_20(void);
-extern void func_800D1824(s32);
+extern void inventory_showValue(s32);
 extern void _suexpression_entrypoint_10(void *, Unk80132ED0 *, s32);
 extern s32 func_801022E4(Actor *);
 extern void _suexpression_entrypoint_18(void *, s32);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern s32 _chbadshad_entrypoint_2(Actor *, s32, f32, f32 *);
 extern s32 func_80101E14(Actor *, f32);
-extern s32 func_800DC298(f32);
+extern s32 rand_percentChance(f32);
 extern void func_80102424(Actor *, s32);
 extern s32 func_80101DDC(Actor *);
 extern void func_80103DFC(Actor *, f32 *);
@@ -90,14 +90,14 @@ void func_80800024_chjollyroger(Actor *this)
     f32 item[3];
 
     expr = _suexpression_entrypoint_20(this);
-    if (!func_800DA298(0) && !_glcutDll_entrypoint_20()) {
-        func_800D1824(0x4E);
+    if (!flag_getValue(0) && !_glcutDll_entrypoint_20()) {
+        inventory_showValue(0x4E);
     }
     _suexpression_entrypoint_10(expr, this->unk0, 0);
     if (func_801022E4(this) == 0x155) {
         _suexpression_entrypoint_18(expr, 1);
     }
-    func_800EE7F8((f32 *) this->actorData, this->position);
+    ml_vec3f_copy((f32 *) this->actorData, this->position);
     if (this->unk7C_12 && _chbadshad_entrypoint_2(this, 3, 1.5, (f32 *) this->actorData)) {
         _sudeflect_entrypoint_1((f32 *) this->actorData, 250.0f, 0.0f, 80.0f, 10);
     }
@@ -110,7 +110,7 @@ void func_80800024_chjollyroger(Actor *this)
                 func_80101E14(this, 0.999f)) {
                 if (this->unk64_19) {
                     this->unk64_19 = 0;
-                } else if (func_800DA298(0xC3) && func_800DC298(0.35f)) {
+                } else if (flag_getValue(0xC3) && rand_percentChance(0.35f)) {
                     func_80102424(this, 4);
                     this->unk64_19 = 1;
                 }
@@ -132,9 +132,9 @@ void func_80800024_chjollyroger(Actor *this)
         case 7:
         case 8:
             func_80103DFC(this, item);
-            if (_subaddieitem_entrypoint_3(this, item, func_80100094(this, 0))) {
+            if (_subaddieitem_entrypoint_3(this, item, actor_getAdditionalMem(this, 0))) {
                 _subaddiedialog_entrypoint_11(this->unk0, 0x1004, 0xE, this->position, 0x55);
-                func_80102424(this, func_800DA298(0xC0) ? 5 : 2);
+                func_80102424(this, flag_getValue(0xC0) ? 5 : 2);
             }
             break;
         case 9:
@@ -152,12 +152,12 @@ int func_808002E8_chjollyroger(Actor *param_0)
     if (_glcutDll_entrypoint_20()) {
         func_80102424(param_0, 9);
     } else {
-        if (func_800DA298(0xC0)) {
+        if (flag_getValue(0xC0)) {
             func_80102424(param_0, 4);
         }
     }
-    _subaddieitem_entrypoint_0(func_80100094(param_0, 0), 0x4E4, -1, 3);
-    _subaddieitem_entrypoint_1(func_80100094(param_0, 0), 2);
+    _subaddieitem_entrypoint_0(actor_getAdditionalMem(param_0, 0), 0x4E4, -1, 3);
+    _subaddieitem_entrypoint_1(actor_getAdditionalMem(param_0, 0), 2);
 }
 
 s32 func_80800370_chjollyroger(Actor *actor, s32 msg, s32 arg)
@@ -169,8 +169,8 @@ s32 func_80800370_chjollyroger(Actor *actor, s32 msg, s32 arg)
         case 0xB:
             switch (arg) {
                 case 1:
-                    func_800F7F98(func_800F54E4(), 0);
-                    if (!func_800DA298(0xC2) && !func_800DA298(0x41)) {
+                    func_800F7F98(character_getActiveIndex(), 0);
+                    if (!flag_getValue(0xC2) && !flag_getValue(0x41)) {
                         func_80800E6C_chjollyroger(actor, 3, 1);
                         _subaddiedialog_entrypoint_11(actor->unk0, 0x1002, 0x4E,
                                                       actor->position, 0x55);
@@ -180,7 +180,7 @@ s32 func_80800370_chjollyroger(Actor *actor, s32 msg, s32 arg)
                     func_80102424(actor, 3);
                     return 4;
                 case 3:
-                    dialog_id = func_800DA298(0xC0) ? 0x1043 : 0x1042;
+                    dialog_id = flag_getValue(0xC0) ? 0x1043 : 0x1042;
                     _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0xE, actor->position,
                                                   0x55);
                 default:
@@ -241,12 +241,12 @@ s32 answer;
     switch (dialog_id) {
         case 0x1002:
             if (answer > 0) {
-                if (func_800D1A04(0x4E) < 2) {
+                if (inventory_getValue(0x4E) < 2) {
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x1005, 14, actor->position,
                                                   0x55);
                     return;
                 }
-                if (func_800F64A4(func_800F54E4(), 0x201)) {
+                if (character_includedInTransformMask(character_getActiveIndex(), 0x201)) {
                     func_80800FBC_chjollyroger(actor, 13, 0);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x1041, 14, actor->position,
                                                   0x55);
@@ -258,28 +258,28 @@ s32 answer;
             _subaddiedialog_entrypoint_11(actor->unk0, 0x1003, 14, actor->position, 0x55);
             return;
         case 0x1041:
-            _subaddieitem_entrypoint_2(func_80100094(actor, 0));
-            state = func_800DA298(0xC0) ? 8 : 7;
+            _subaddieitem_entrypoint_2(actor_getAdditionalMem(actor, 0));
+            state = flag_getValue(0xC0) ? 8 : 7;
             func_80102424(actor, state);
             return;
         case 0x1004:
-            func_80101180(0x36A, 7, 0);
+            event_sendToActorsOfType(0x36A, 7, 0);
             func_80800F3C_chjollyroger(actor, 3, 16);
             return;
         default:
-            if (func_800DA298(0xC0)) {
+            if (flag_getValue(0xC0)) {
                 choice = _subaddiedialog_entrypoint_9(actor, dialog_id,
                                                        (s32) &D_80801238_chjollyroger, 7);
                 switch (choice) {
                     case 1:
-                        if (!func_800D0A9C(0x24, 1)) {
-                            func_800F7F98(func_800F54E4(), 1);
+                        if (!collectable_isSpawned(0x24, 1)) {
+                            func_800F7F98(character_getActiveIndex(), 1);
                             func_80800F3C_chjollyroger(actor, 1, 32);
-                            func_800D1000(0x24, 1, 0, 1, 0);
+                            collectable_spawnItem(0x24, 1, 0, 1, 0);
                             return;
                         }
                     case 2:
-                        if (!func_800DA298(0xC2) && !func_800DA298(0x41)) {
+                        if (!flag_getValue(0xC2) && !flag_getValue(0x41)) {
                             _subaddiedialog_entrypoint_11(actor->unk0, 0x1002, 0x4E,
                                                           actor->position, 0x55);
                             return;
@@ -294,7 +294,7 @@ s32 answer;
                 choice = _subaddiedialog_entrypoint_9(actor, dialog_id,
                                                        (s32) &D_80801200_chjollyroger, 7);
                 if (choice == 1 || choice == 2) {
-                    if (!func_800DA298(0xC2) && !func_800DA298(0x41)) {
+                    if (!flag_getValue(0xC2) && !flag_getValue(0x41)) {
                         _subaddiedialog_entrypoint_11(actor->unk0, 0x1002, 0x4E,
                                                       actor->position, 0x55);
                         return;
@@ -316,11 +316,11 @@ void func_80800930_chjollyroger(Actor *this)
     _suexpression_entrypoint_10(_suexpression_entrypoint_20(this), this->unk0, 0);
     switch (this->unk70_10) {
         case 1:
-            if (func_800F64A4(func_800F54E4(), 0x201) && func_8010CA74(this->position, 0x4B0)) {
+            if (character_includedInTransformMask(character_getActiveIndex(), 0x201) && func_8010CA74(this->position, 0x4B0)) {
                 func_80102424(this, 2);
                 func_80800F3C_chjollyroger(this, 1, 0x220);
-                func_800EE7F8(vec, this->position);
-                func_800EF1B8(vec, this->rotation[1] + 20.0f, 250.0f);
+                ml_vec3f_copy(vec, this->position);
+                ml_translateAngleDist(vec, this->rotation[1] + 20.0f, 250.0f);
                 func_8008F8B0();
                 func_8008F8D8(1);
                 func_8008F904(func_8010D5DC, this->unk0);
@@ -336,8 +336,8 @@ void func_80800930_chjollyroger(Actor *this)
             func_80105230(this, 0);
             func_80105854(this);
             if (func_80105A5C(this)) {
-                func_800DA544(0xC0);
-                func_800DA524(0xC3);
+                flag_setValueTrue(0xC0);
+                flag_setValueFalse(0xC3);
                 func_80800E30_chjollyroger(this);
             }
             break;
@@ -351,18 +351,18 @@ void func_80800AEC_chjollyroger(Actor *actor)
 {
     s32 rescued;
 
-    rescued = func_800DA298(0xC0) || _glcutDll_entrypoint_20();
-    switch (func_800EA05C()) {
+    rescued = flag_getValue(0xC0) || _glcutDll_entrypoint_20();
+    switch (map_getCurrent()) {
         case 0xED:
             if (!rescued) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             } else {
                 func_80102424(actor, _glcutDll_entrypoint_20() ? 7 : 5);
             }
             break;
         case 0xF8:
             if (rescued) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
     }
 }
@@ -377,7 +377,7 @@ s32 func_80800BA0_chjollyroger(Actor *actor, s32 msg, s32 arg)
             break;
         case 0x32:
             actor->unk64_20 = 1;
-            func_800F8300(func_800F54E4(), 1, actor->position);
+            func_800F8300(character_getActiveIndex(), 1, actor->position);
             break;
         case 0x57:
             return func_80800DD8_chjollyroger(actor, arg & 0xFFFF,
@@ -400,8 +400,8 @@ int func_80800CC4_chjollyroger(param_0)
 s32 param_0[3];
 {
     s32 local_0;
-    local_0 = func_800F54E4();
-    if (func_800F64A4(local_0 | 0, 0x200)) {
+    local_0 = character_getActiveIndex();
+    if (character_includedInTransformMask(local_0 | 0, 0x200)) {
         local_0 = 0x1054;
     } else {
         local_0 = 0xFFB;
@@ -419,7 +419,7 @@ s32 param_2;
         func_80102424(param_0, 4);
         func_80105A9C(param_0, 0x43AF0000);
         func_80105BAC(param_0);
-        func_800F82D4(func_800F54E4(), 0);
+        func_800F82D4(character_getActiveIndex(), 0);
         func_80800F3C_chjollyroger(param_0, 4, 0x30);
         return;
     }
@@ -539,8 +539,8 @@ switch (param_1) {
         break;
     case 0x40:
         local_1 = _subaddiefind_entrypoint_2(0x360, NULL);
-        func_800EE7F8(local_0, param_0->position);
-        func_800EF1B8(local_0, param_0->rotation[1] - 90.0f, 100.0f);
+        ml_vec3f_copy(local_0, param_0->position);
+        ml_translateAngleDist(local_0, param_0->rotation[1] - 90.0f, 100.0f);
         local_0[1] += 25.0f;
         _chexploder_entrypoint_3(param_0, local_0, 40);
         _subaddiedialog_entrypoint_11(local_1->unk0, 0x1044, 0x4C, local_1->position, 0x55);
@@ -557,7 +557,7 @@ s32 func_80801194_chjollyroger(param_0)
 s32 param_0;
 {
     _chexploder_entrypoint_12(func_80106790(func_80101080()), 0x3C);
-    func_800DA544(0x41);
+    flag_setValueTrue(0x41);
 }
 
 // TU-NOTE: the .data of this overlay is defined in C. Tables holding function pointers must be in

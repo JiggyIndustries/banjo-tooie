@@ -5,8 +5,8 @@
 extern void *D_80800670_chweldarbossfusebox;
 extern void *D_808006B8_chweldarbossfusebox;
 extern void *D_80800700_chweldarbossfusebox;
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern int D_80800660_chweldarbossfusebox[];
 typedef struct {
     f32 position[3];
@@ -51,12 +51,12 @@ void *chweldarbossfusebox_entrypoint_2(void)
 // First fuse box at a fixed position; removed once Weldar is beaten.
 void func_80800024_chweldarbossfusebox(Actor *fuse_box)
 {
-    func_800BF744(2, func_800DA298(0x18C));
-    func_800EFA4C(fuse_box->position, -1800.0f, 1200.0f, -2200.0f);
+    func_800BF744(2, flag_getValue(0x18C));
+    ml_vec3f_assign_value(fuse_box->position, -1800.0f, 1200.0f, -2200.0f);
     func_80103014(fuse_box);
     _subaddiefade_entrypoint_14(fuse_box);
-    if (func_800DA298(0x18C)) {
-        func_800FFAB0(fuse_box);
+    if (flag_getValue(0x18C)) {
+        actor_mark_delete(fuse_box);
     }
 }
 
@@ -65,10 +65,10 @@ s32 func_80800098_chweldarbossfusebox(Actor *fuse_box, s32 msg, s32 arg)
     f32 explosion_pos[3];
     switch (msg) {
         case 5:
-            func_800EE7F8(explosion_pos, fuse_box->position);
-            func_800EF1B8(explosion_pos, fuse_box->rotation[1], -400.0f);
+            ml_vec3f_copy(explosion_pos, fuse_box->position);
+            ml_translateAngleDist(explosion_pos, fuse_box->rotation[1], -400.0f);
             _chexploder_entrypoint_3(fuse_box, explosion_pos, 11);
-            func_80101180(0x33D, 10, 0);
+            event_sendToActorsOfType(0x33D, 10, 0);
             break;
         case 0x90:
             func_80800140_chweldarbossfusebox(fuse_box);
@@ -96,16 +96,16 @@ void func_808001BC_chweldarbossfusebox(Actor *fuse_box)
 {
     WeldarFuseBoxMarkerPose marker;
 
-    func_800BF744(4, func_800DA298(0x18C));
-    func_800EFA4C(fuse_box->position, 0.0f, 4900.0f, -2300.0f);
+    func_800BF744(4, flag_getValue(0x18C));
+    ml_vec3f_assign_value(fuse_box->position, 0.0f, 4900.0f, -2300.0f);
     func_80103014(fuse_box);
     _subaddiefade_entrypoint_14(fuse_box);
-    if (func_800DA298(0x18C)) {
-        func_800FFAB0(fuse_box);
+    if (flag_getValue(0x18C)) {
+        actor_mark_delete(fuse_box);
         return;
     }
     if (_subaddiemarker_entrypoint_1(fuse_box, 0x320, 0x35, &marker, 1)) {
-        func_800EE7F8(fuse_box->actorData, marker.position);
+        ml_vec3f_copy(fuse_box->actorData, marker.position);
     }
 }
 
@@ -115,8 +115,8 @@ s32 func_80800268_chweldarbossfusebox(Actor *fuse_box, s32 msg, s32 arg)
         case 5:
             if (++fuse_box->unk6C_0 == 2) {
                 _chexploder_entrypoint_3(fuse_box, fuse_box->position, 0xB);
-                func_80101180(0x465, 7, 0);
-                func_80101180(0x3B3, 0x4F, 0);
+                event_sendToActorsOfType(0x465, 7, 0);
+                event_sendToActorsOfType(0x3B3, 0x4F, 0);
                 func_80800384_chweldarbossfusebox(fuse_box);
             }
             break;
@@ -143,7 +143,7 @@ Actor *fuse_box;
     extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
     f32 effect_end[3];
 
-    func_800EE7F8(effect_end, (f32 *) ((u8 *) fuse_box + 0x18));
+    ml_vec3f_copy(effect_end, (f32 *) ((u8 *) fuse_box + 0x18));
     effect_end[1] += 400.0f;
     effect_end[2] -= 100.0f;
     func_800BABB8(0, (f32 *) ((u8 *) fuse_box + 0x18), effect_end, 1.0f,
@@ -153,8 +153,8 @@ Actor *fuse_box;
 
 void func_808003F8_chweldarbossfusebox(Actor *fuse)
 {
-    if (func_800DA298(0x18C)) {
-        func_800FFAB0(fuse);
+    if (flag_getValue(0x18C)) {
+        actor_mark_delete(fuse);
     } else {
 
 if (fuse->unk74_7 == 0x32)
@@ -171,14 +171,14 @@ void func_8080049C_chweldarbossfusebox(Actor *fuse)
 {
     f32 light_pos[3];
     FuseboxLight30 light_params;
-    if (func_800D90A4(&fuse->unk58)) {
+    if (timer_reachedZero_dupe(&fuse->unk58)) {
         if (!fuse->actorData[4]) {
             light_params = *(FuseboxLight30 *) D_80800790_chweldarbossfusebox;
             fuse->actorData[4] = func_800C8A98();
             func_800C8D4C(fuse->actorData[4], &light_params);
         }
 
-func_800EE7F8(light_pos, fuse->position);
+ml_vec3f_copy(light_pos, fuse->position);
 light_pos[2] += 200.0f;
 func_800C8CB8(fuse->actorData[4], light_pos);
 func_800C8E84(fuse->actorData[4], D_80800798_chweldarbossfusebox + func_8001210C(1) * 12);
@@ -189,8 +189,8 @@ _subaddieaudioloop_entrypoint_4(fuse, fuse->position, 1, D_808007B0_chweldarboss
 if (func_80105A5C(fuse)) {
     func_800C8B84(fuse->actorData[4]);
     fuse->actorData[4] = 0;
-    func_80101180(0x3AE, 5, 0);
-    func_800FFAB0(fuse);
+    event_sendToActorsOfType(0x3AE, 5, 0);
+    actor_mark_delete(fuse);
 }
 
 }

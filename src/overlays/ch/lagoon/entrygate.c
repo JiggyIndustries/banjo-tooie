@@ -13,8 +13,8 @@ void func_80800000_chlagoonentrygate(Actor *actor)
 {
     s32 flag;
     if (_sujiggy_entrypoint_20(3))
-        func_800DA544(0x395);
-    if (func_800D3E40(0xB) && !_glcutDll_entrypoint_19(0x7D)) {
+        flag_setValueTrue(0x395);
+    if (cheat_isActive(0xB) && !_glcutDll_entrypoint_19(0x7D)) {
         flag = -1;
         func_80101FDC(actor, 4);
     } else
@@ -35,7 +35,7 @@ void func_8080008C_chlagoonentrygate(Actor *actor)
             func_800C3F48(0x66509D6D);
             door->unk64_20 = 1;
             *(f32 *) ((u8 *) door + 0x34) = 1.5f;
-        } else if (func_800D90A4((u8 *) door + 0x34) != 0) {
+        } else if (timer_reachedZero_dupe((u8 *) door + 0x34) != 0) {
             func_800C3F48(0x66509CA1);
             *(f32 *) ((u8 *) door + 0x34) = 1.0f;
         }

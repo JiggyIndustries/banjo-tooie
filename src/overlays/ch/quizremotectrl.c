@@ -3,12 +3,12 @@
 #include "common.h"
 #include "types.h"
 
-extern s32 func_800D90A4(void *arg);
-extern s32 func_800D91EC(void *arg, f32 param_1);
-extern f32 func_800F10B4(f32 param_0, f32 param_1, f32 param_2, f32 param_3, f32 param_4);
+extern s32 timer_reachedZero_dupe(void *arg);
+extern s32 timer_reachedValueInc(void *arg, f32 param_1);
+extern f32 ml_map_f(f32 param_0, f32 param_1, f32 param_2, f32 param_3, f32 param_4);
 extern f32 _suquiz_entrypoint_8(s32);
 extern void func_80102424(Actor *, s32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern int D_80800668_chquizremotectrl[];
 typedef struct Mass45QuizDisplay {
     u8 pad_0[0x24];
@@ -17,8 +17,8 @@ typedef struct Mass45QuizDisplay {
     f32 unk_54;
 } Mass45QuizDisplay;
 extern void func_800DE498(s32, void *, void *, f32, s32, void *);
-extern void *func_800D674C(s32);
-extern void func_800EF214(f32 *, f32, f32, f32);
+extern void *asset_load(s32);
+extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
 extern void func_800E3C8C(f32, f32);
 extern void func_800E39D8(f32 *, f32 *);
 extern void _suquiz_entrypoint_13(f32 *);
@@ -57,20 +57,20 @@ void func_80800068_chquizremotectrl(u8 *actor)
     state = (u32) *(u8 *) ((u8 *) actor + 0x79) >> 4;
     switch (state) {
         case 1:
-            if (func_800D90A4(actor + 0x50) != 0) {
+            if (timer_reachedZero_dupe(actor + 0x50) != 0) {
                 func_80800000_chquizremotectrl(actor, 2);
             }
-            progress = func_800F10B4(*(f32 *) ((u8 *) actor + 0x50), 0.5f, 0, 0, 1.0f);
+            progress = ml_map_f(*(f32 *) ((u8 *) actor + 0x50), 0.5f, 0, 0, 1.0f);
             *(f32 *) ((u8 *) actor + 0x54) = progress;
             // Matching: goto end is needed for the match.
             goto end;
 
         case 3:
-            if (func_800D91EC(actor + 0x50, 0.5f) != 0) {
+            if (timer_reachedValueInc(actor + 0x50, 0.5f) != 0) {
                 func_80800000_chquizremotectrl(actor, 0);
             }
             // Matching: the (double) cast is needed for the match.
-            progress = func_800F10B4(*(f32 *) ((u8 *) actor + 0x50), 0, 0.5f, 1.0f, (double) 0.0f);
+            progress = ml_map_f(*(f32 *) ((u8 *) actor + 0x50), 0, 0.5f, 1.0f, (double) 0.0f);
             *(f32 *) ((u8 *) actor + 0x54) = progress;
     }
 
@@ -139,19 +139,19 @@ void func_808002C8_chquizremotectrl(u8 *actor)
             break;
 
         case 1:
-            if (func_800D90A4(actor + 0x34) != 0) {
+            if (timer_reachedZero_dupe(actor + 0x34) != 0) {
                 func_808001BC_chquizremotectrl(actor, 2);
             }
             break;
 
         case 2:
-            if ((func_800D90A4(actor + 0x58) != 0) || (_suquiz_entrypoint_5() != 0)) {
+            if ((timer_reachedZero_dupe(actor + 0x58) != 0) || (_suquiz_entrypoint_5() != 0)) {
                 func_808001BC_chquizremotectrl(actor, 3);
             }
             break;
 
         case 3:
-            if (func_800D90A4(actor + 0x34) != 0) {
+            if (timer_reachedZero_dupe(actor + 0x34) != 0) {
                 func_808001BC_chquizremotectrl(actor, 4);
             }
             break;
@@ -170,7 +170,7 @@ void func_808003A0_chquizremotectrl(s32 arg0)
 void func_808003A8_chquizremotectrl(Actor *actor)
 {
     func_800CEA38(0, 1);
-    func_800EFA4C(actor->position, 0.0f, 0.0f, 0.0f);
+    ml_vec3f_assign_value(actor->position, 0.0f, 0.0f, 0.0f);
     actor->rotation[2] = 0.0f;
     actor->rotation[0] = 0.0f;
     actor->rotation[1] = 0.0f;
@@ -185,19 +185,19 @@ void func_80800410_chquizremotectrl(Actor *actor, s32 gfx)
 
     _suquiz_entrypoint_13(cam_pos);
     _suquiz_entrypoint_14(cam_rot);
-    func_800EF214(cam_pos, -cam_rot[0], cam_rot[1],
+    ml_translateAngleDist_3D(cam_pos, -cam_rot[0], cam_rot[1],
                   ((Mass45QuizDisplay *) actor)->unk_54 *
                       ((Mass45QuizDisplay *) actor)->unk_24);
     switch (actor->unk70_10) {
         case 1:
-            unk_0 = func_800F10B4(((f32 *) actor->actorData)[7], 1.0f, 0.0f, 1.0f, 0.0f);
+            unk_0 = ml_map_f(((f32 *) actor->actorData)[7], 1.0f, 0.0f, 1.0f, 0.0f);
             D_80800664_chquizremotectrl = unk_0 * 360.0f;
             break;
         case 2:
             unk_0 = 0.0f;
             break;
         case 3:
-            unk_0 = func_800F10B4(((f32 *) actor->actorData)[7], 1.0f, 0.0f, 0.0f, 1.0f);
+            unk_0 = ml_map_f(((f32 *) actor->actorData)[7], 1.0f, 0.0f, 0.0f, 1.0f);
             D_80800664_chquizremotectrl = unk_0 * 360.0f;
             break;
         case 4:
@@ -214,7 +214,7 @@ void func_80800410_chquizremotectrl(Actor *actor, s32 gfx)
     func_800E7CF4(gfx);
     if (unk_0 > 0.0f) {
         func_800DE498(gfx, D_80800650_chquizremotectrl, D_8080065C_chquizremotectrl, unk_0, 0,
-                      func_800D674C(0x9A1));
+                      asset_load(0x9A1));
     }
     func_80101870(actor, gfx);
     func_800E4208();

@@ -18,7 +18,7 @@ typedef struct {
 extern s32 bastick_getZone();
 extern f32 bastick_getZonePosition(PlayerState *);
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void func_8009D3A8(PlayerState *, s32);
 extern int baanim_isStopped(PlayerState *);
 extern int D_80801B08_bstrexsmall[];
@@ -39,7 +39,7 @@ extern void func_8009DF18(PlayerState *, s32, f32, s32);
 extern void _bamotor_entrypoint_1(PlayerState *, f32, f32, f32);
 extern void baanim_setEndAndDuration(PlayerState *, f32, f32);
 extern void baanim_setEnd(PlayerState *, f32);
-extern f32 func_800F0E00(f32, f32);
+extern f32 ml_max_f(f32, f32);
 extern int D_80801B18_bstrexsmall[];
 extern s32 D_80801B28_bstrexsmall[];
 extern s32 D_80801B38_bstrexsmall[];
@@ -51,7 +51,7 @@ extern void baphysics_set_target_yaw(PlayerState *, f32);
 extern f32 baphysics_get_target_horizontal_velocity(PlayerState *);
 extern void baphysics_set_horizontal_velocity(PlayerState *, f32, f32);
 extern void baphysics_set_vertical_velocity(PlayerState *, f32);
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern void func_8009FFD8(PlayerState *, s32, s32, s32, s32);
 extern void func_8009DBB0(PlayerState *, s32, f32, f32, s32);
 extern void func_8009BB24(PlayerState *, f32 *);
@@ -69,9 +69,9 @@ extern s32 D_80801BA8_bstrexsmall[];
 extern s32 D_80801BB8_bstrexsmall[];
 extern void func_800C3058();
 extern s32 func_800C3920(u8, s32, void *);
-extern f32 func_800D8FF8(void);
-extern s32 func_800F0E28(s32, s32);
-extern void func_8009C128(PlayerState *, f32 *);
+extern f32 time_getDelta(void);
+extern s32 ml_max_i(s32, s32);
+extern void player_getCoords(PlayerState *, f32 *);
 extern f32 func_800EFC7C(f32 *, f32 *);
 extern s32 func_8008DAE8(PlayerState *, f32 *, f32);
 extern void baanim_playForDuration_loopSmooth(PlayerState *, s32, f32);
@@ -84,7 +84,7 @@ void bstrexsmall_entrypoint_3();
 // B pressed and T-Rex Roar ability unlocked.
 int func_80800000_bstrexsmall(u8 *player)
 {
-    return bakey_pressed(player, 9) && func_800C6E38(0x20);
+    return bakey_pressed(player, 9) && ability_getValue(0x20);
 }
 
 int func_8080003C_bstrexsmall(PlayerState *arg0)
@@ -199,11 +199,11 @@ void func_808002B8_bstrexsmall(PlayerState *player)
             break;
         case 1:
             baphysics_set_target_horizontal_velocity(player,
-                                                     func_800F1214(stick_pos, 100.0f, 300.0f));
+                                                     ml_mapNormal_f(stick_pos, 100.0f, 300.0f));
             break;
         case 2:
             baphysics_set_target_horizontal_velocity(player,
-                                                     func_800F1214(stick_pos, 300.0f, 600.0f));
+                                                     ml_mapNormal_f(stick_pos, 300.0f, 600.0f));
     }
 }
 
@@ -285,7 +285,7 @@ void bstrexsmall_entrypoint_3(player) u8 *player;
     sfx_id = player[0x160];
     if (sfx_id != 0 && player[0x15E] == 3) {
         unk_0 = func_800C3920(sfx_id, sfx_id, player);
-        unk_1 = func_800F0E28(0, (f32) unk_0 - func_800D8FF8() * 60000.0f);
+        unk_1 = ml_max_i(0, (f32) unk_0 - time_getDelta() * 60000.0f);
         if (unk_1 != 0) {
             func_800C3058(player[0x160], unk_1);
         } else {
@@ -354,7 +354,7 @@ void func_80800818_bstrexsmall(PlayerState *player)
             }
             break;
         case 2:
-            player->unk16C = func_800F0E00(player->unk16C - 7.0f, 0.0f);
+            player->unk16C = ml_max_f(player->unk16C - 7.0f, 0.0f);
             if (player->unk16C > 140.0f)
                 _badust_entrypoint_9(player);
             if (anctrl_isStopped(anim)) {
@@ -462,7 +462,7 @@ s32 bstrexsmall_entrypoint_7(PlayerState *player, f32 *target_pos)
     f32 dist_sq;
     f32 pos[3];
 
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     dist_sq = func_800EFC7C(pos, target_pos);
     if (dist_sq < 40000.0f) {
         return 1;
@@ -504,7 +504,7 @@ void func_80800CA4_bstrexsmall(PlayerState *player, s32 substate)
             baphysics_set_horizontal_velocity(player, yaw, velocity);
             baphysics_set_vertical_velocity(player, 1100.0f);
             baphysics_set_gravity(player, -1800.0f);
-            if (func_800DC0C0() > 0.5f) {
+            if (rand_f() > 0.5f) {
                 func_8009DBB0(player, 0x4D8, 1.3f, 1.35f, 22000);
             } else {
                 func_8009DBB0(player, 0x4D9, 1.3f, 1.35f, 22000);
@@ -661,7 +661,7 @@ Actor *actor;
 s32 message;
 {
     f32 pos[3];
-    func_8009C128(actor, pos);
+    player_getCoords(actor, pos);
     func_801013A8(pos, message, *(s32 *) ((char *) actor + 0x184));
 }
 

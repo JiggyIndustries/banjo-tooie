@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern int D_808001A0_chalienbeam[];
-extern s32 func_800D9078(f32 *);
+extern s32 timer_reachedZero(f32 *);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern void func_800EFE50(f32 *, void *, void *, f32);
 
@@ -15,9 +15,9 @@ int chalienbeam_entrypoint_0()
 // Init: start/end points (end 600 units higher), 3 s timer, fade in.
 void func_8080000C_chalienbeam(void *actor)
 {
-    func_800EE7F8((char *) actor + 0x18, (char *) actor + 4, actor);
+    ml_vec3f_copy((char *) actor + 0x18, (char *) actor + 4, actor);
     *(f32 *) ((char *) actor + 0x8) = *(f32 *) ((char *) actor + 0x8) + 600.0f;
-    func_800EE7F8((char *) actor + 0x28, (char *) actor + 4, actor);
+    ml_vec3f_copy((char *) actor + 0x28, (char *) actor + 4, actor);
     *(f32 *) ((char *) actor + 0x58) = 3.0f;
     *(u8 *) ((char *) actor + 0x7A) = (u8) ((*(u8 *) ((char *) actor + 0x7A) & 0xFF3F) | 0x80);
     _subaddiefade_entrypoint_1(actor, 0xC0);
@@ -28,7 +28,7 @@ void func_80800088_chalienbeam(Actor *actor)
 {
     s32 done;
     if (actor->unk70_10 == 1) {
-        done = func_800D9078(&actor->unk58);
+        done = timer_reachedZero(&actor->unk58);
         func_800EFE50(actor->position, &actor->actorData[4], actor->actorData,
                       func_800F12D4(actor->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
         if (done)

@@ -17,14 +17,14 @@ extern f32 D_808022F8_chfactoryempspell[][3];
 extern f32 D_80802310_chfactoryempspell[][3];
 extern u8 D_80802240_chfactoryempspell[];
 extern u8 D_8080227C_chfactoryempspell[];
-extern f32 func_800DC0C0(void);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern f32 rand_f(void);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
 extern void func_800C8CB8();
 extern void func_800C8F64();
 extern void func_800C8FB0();
-extern void *func_80100094(Actor *, u32);
-extern f32 func_800DC178(f32, f32);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_800C8E54(s32, f32, f32);
 typedef struct {
     f32 pos[2];
@@ -93,7 +93,7 @@ typedef struct {
 } FactoryEMPHandlerData;
 extern f32 func_800138D0(f32);
 
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 
 extern void func_80100E18();
 extern void *func_80100A74();
@@ -145,7 +145,7 @@ extern s32 D_808023F0_chfactoryempspell[];
 extern s32 D_808023FC_chfactoryempspell[];
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 extern void func_800F3214(s32 *, s32 *, s32 *, f32);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern u8 D_80802408_chfactoryempspell[];
 extern void func_800C31DC(s32, f32);
 void func_80800A08_chfactoryempspell();
@@ -163,22 +163,22 @@ void func_80800000_chfactoryempspell(actor) Actor *actor;
             break;
         case 2: {
             void *fx;
-            if (func_800DA298(0x9DE)) {
+            if (flag_getValue(0x9DE)) {
                 func_80801F30_chfactoryempspell(actor);
-                fx = func_80100094(actor, 0);
+                fx = actor_getAdditionalMem(actor, 0);
                 _sumumbofx_entrypoint_15(fx, 3.0f);
                 _capod_entrypoint_13(actor->unk0, 0, 0xA, 0x810);
                 actor->unk64_20 = 0;
-                func_800DA544(0xA05);
-                func_80101180(0x2B0, 0xBB, 0xB);
+                flag_setValueTrue(0xA05);
+                event_sendToActorsOfType(0x2B0, 0xBB, 0xB);
                 func_80101FDC(actor, 3);
-                func_800DA544(0x57F);
+                flag_setValueTrue(0x57F);
             }
             break;
         }
         case 3: {
             void *fx;
-            fx = func_80100094(actor, 0);
+            fx = actor_getAdditionalMem(actor, 0);
             func_80801130_chfactoryempspell(actor, fx, 1.0f);
             func_80801C00_chfactoryempspell(actor, 1.0f);
             if (_sumumbofx_entrypoint_27(fx)) {
@@ -189,7 +189,7 @@ void func_80800000_chfactoryempspell(actor) Actor *actor;
         }
         case 4: {
             void *fx;
-            fx = func_80100094(actor, 0);
+            fx = actor_getAdditionalMem(actor, 0);
             func_80801130_chfactoryempspell(actor, fx, 0.75f);
             _sumumbofx_entrypoint_5(fx, 1.5f);
             func_80801C00_chfactoryempspell(actor, _sumumbofx_entrypoint_26(fx));
@@ -206,7 +206,7 @@ void func_80800000_chfactoryempspell(actor) Actor *actor;
             void *fx;
             crusher_a = _subaddiefind_entrypoint_2(0x3BA, &count);
             crusher_b = _subaddiefind_entrypoint_3(0x3BA, &count);
-            fx = func_80100094(actor, 0);
+            fx = actor_getAdditionalMem(actor, 0);
             func_80801130_chfactoryempspell(actor, fx, *(f32 *) &crusher_a->actorData[7]);
             func_80801C00_chfactoryempspell(actor, *(f32 *) &crusher_a->actorData[7]);
             if (crusher_a->unk70_10 == 3) {
@@ -221,7 +221,7 @@ void func_80800000_chfactoryempspell(actor) Actor *actor;
         }
         case 6: {
             void *fx;
-            fx = func_80100094(actor, 0);
+            fx = actor_getAdditionalMem(actor, 0);
             func_80801130_chfactoryempspell(actor, fx, 1.0f);
             func_808012C0_chfactoryempspell(0.1f, 0.1f);
             func_80801E9C_chfactoryempspell(actor, 1.0f);
@@ -241,7 +241,7 @@ void func_80800000_chfactoryempspell(actor) Actor *actor;
             f32 level;
             crusher_a = _subaddiefind_entrypoint_2(0x3BA, &count);
             crusher_b = _subaddiefind_entrypoint_3(0x3BA, &count);
-            fx = func_80100094(actor, 0);
+            fx = actor_getAdditionalMem(actor, 0);
             level = 1.0f - _sumumbofx_entrypoint_26(fx);
             *(f32 *) &crusher_a->actorData[7] = level;
             *(f32 *) &crusher_b->actorData[7] = level;
@@ -252,7 +252,7 @@ void func_80800000_chfactoryempspell(actor) Actor *actor;
             if (_sumumbofx_entrypoint_27(fx)) {
                 _chmrtannoy_entrypoint_0();
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1339, 4, actor->position, 0);
-                func_800DA544(0x9DF);
+                flag_setValueTrue(0x9DF);
                 _chglowbo_entrypoint_6();
                 func_808016AC_chfactoryempspell(actor);
                 func_80101FDC(actor, 8);
@@ -264,7 +264,7 @@ void func_80800000_chfactoryempspell(actor) Actor *actor;
             Actor *crusher_a;
             void *fx;
             crusher_a = _subaddiefind_entrypoint_2(0x3BA, &count);
-            fx = func_80100094(actor, 0);
+            fx = actor_getAdditionalMem(actor, 0);
             func_80801130_chfactoryempspell(actor, fx, *(f32 *) &crusher_a->actorData[7]);
             func_808012C0_chfactoryempspell(0.07f, 0.05f);
             func_80801844_chfactoryempspell(actor);
@@ -279,12 +279,12 @@ void func_80800000_chfactoryempspell(actor) Actor *actor;
             Actor *crusher_a;
             void *fx;
             crusher_a = _subaddiefind_entrypoint_2(0x3BA, &count);
-            fx = func_80100094(actor, 0);
+            fx = actor_getAdditionalMem(actor, 0);
             func_80801130_chfactoryempspell(actor, fx, *(f32 *) &crusher_a->actorData[7]);
             func_808012C0_chfactoryempspell(0.07f, 0.05f);
             func_80801844_chfactoryempspell(actor);
             func_80801E9C_chfactoryempspell(actor, *(f32 *) &crusher_a->actorData[7]);
-            if (!func_800DA298(0xA05) || (f32) func_800CEA84(0) < 2.0f) {
+            if (!flag_getValue(0xA05) || (f32) func_800CEA84(0) < 2.0f) {
                 *(u8 *) &actor->actorData[4] =
                     _subaddieaudioloop_entrypoint_3(*(u8 *) &actor->actorData[4]);
                 _sumumbofx_entrypoint_16(fx, 2.0f);
@@ -297,12 +297,12 @@ void func_80800000_chfactoryempspell(actor) Actor *actor;
             Actor *crusher_a;
             void *fx;
             crusher_a = _subaddiefind_entrypoint_2(0x3BA, &count);
-            fx = func_80100094(actor, 0);
+            fx = actor_getAdditionalMem(actor, 0);
             func_80801130_chfactoryempspell(actor, fx, *(f32 *) &crusher_a->actorData[7]);
             func_80801C00_chfactoryempspell(actor, *(f32 *) &crusher_a->actorData[7]);
             func_80801844_chfactoryempspell(actor);
             if (_sumumbofx_entrypoint_27(fx)) {
-                if (!func_800DA298(0x329)) {
+                if (!flag_getValue(0x329)) {
                     func_808012C0_chfactoryempspell(1.0f, 1.0f);
                 }
                 func_80801AB4_chfactoryempspell(actor);
@@ -324,7 +324,7 @@ void func_80800000_chfactoryempspell(actor) Actor *actor;
             crusher_a->unk58 = 1.2f;
             crusher_b->unk58 = 1.2f;
             _subaddieDll_entrypoint_4(actor, 0);
-            func_800DA524(0x9DE);
+            flag_setValueFalse(0x9DE);
             func_80101FDC(actor, 1);
         }
     }
@@ -336,7 +336,7 @@ s32 func_80800630_chfactoryempspell(Actor *actor, s32 msg, s32 arg)
 {
     FactoryEMPHandlerData *data;
 
-    data = func_80100094(actor, 1);
+    data = actor_getAdditionalMem(actor, 1);
     switch (msg) {
         case 0x2E:
             if (((s16 *) &arg)[0] == 0x1339) {
@@ -363,15 +363,15 @@ s32 func_80800630_chfactoryempspell(Actor *actor, s32 msg, s32 arg)
             void *fx;
             s32 j;
 
-            func_800DA3B8(0x9DE, func_800DA298(0xA06) || func_800DA298(0xA05));
-            if (func_800DA298(0xA05)) {
+            flag_setValue(0x9DE, flag_getValue(0xA06) || flag_getValue(0xA05));
+            if (flag_getValue(0xA05)) {
                 crusher_a = _subaddiefind_entrypoint_2(0x3BA, &i);
                 crusher_b = _subaddiefind_entrypoint_3(0x3BA, &i);
                 func_80801F30_chfactoryempspell(actor);
                 func_80101FDC(actor, 9);
                 func_80101FDC(crusher_a, 5);
                 func_80101FDC(crusher_b, 5);
-                fx = func_80100094(actor, 0);
+                fx = actor_getAdditionalMem(actor, 0);
                 _sumumbofx_entrypoint_17(fx, 5.0f);
                 _sumumbofx_entrypoint_4(fx);
                 _sumumbofx_entrypoint_3(fx, 10.0f);
@@ -440,44 +440,44 @@ s32 func_80800630_chfactoryempspell(Actor *actor, s32 msg, s32 arg)
 // Scrolls the conveyor belt and pushes the player along it (z 3700..4300).
 void func_80800A08_chfactoryempspell(actor) Actor *actor;
 {
-    extern f32 func_800D8FF8(void);
-    extern void func_800D91EC(f32 *, f32);
-    extern void func_800D90F8(f32 *, f32);
-    extern f32 func_800F0D50(f32, f32, f32);
+    extern f32 time_getDelta(void);
+    extern void timer_reachedValueInc(f32 *, f32);
+    extern void timer_reachedValueDec(f32 *, f32);
+    extern f32 ml_clamp_f(f32, f32, f32);
     extern f32 mlAbsF(f32);
     extern void _subaddieaudioloop_entrypoint_0(Actor *, f32);
     f32 player_pos[3];
     f32 push_speed;
     if (*(f32 *) ((u8 *) actor + 0x30) == 0.0f) {
-        func_800F5A00(func_800F54E4(), player_pos);
+        character_getCoords(character_getActiveIndex(), player_pos);
         if (actor->unk64_19) {
-            func_800D91EC((f32 *) ((u8 *) actor + 0x2C), 2.0f);
+            timer_reachedValueInc((f32 *) ((u8 *) actor + 0x2C), 2.0f);
         } else {
-            func_800D90F8((f32 *) ((u8 *) actor + 0x2C), -2.0f);
+            timer_reachedValueDec((f32 *) ((u8 *) actor + 0x2C), -2.0f);
         }
-        *(f32 *) ((u8 *) actor + 0x24) += func_800D8FF8() * *(f32 *) ((u8 *) actor + 0x2C);
+        *(f32 *) ((u8 *) actor + 0x24) += time_getDelta() * *(f32 *) ((u8 *) actor + 0x2C);
         if (*(f32 *) ((u8 *) actor + 0x24) >= 2.6666667f) {
             *(f32 *) ((u8 *) actor + 0x24) -= 2.6666667f;
         } else if (*(f32 *) ((u8 *) actor + 0x24) < 0.0f) {
             *(f32 *) ((u8 *) actor + 0x24) += 2.6666667f;
         }
         if (player_pos[2] >= 3700.0f && player_pos[2] <= 4300.0f && player_pos[1] < 0.0f &&
-            func_800F6C5C(func_800F54E4())) {
+            character_isStable(character_getActiveIndex())) {
             push_speed = *(f32 *) ((u8 *) actor + 0x2C) * 297.49997f;
-            func_800EFA4C(player_pos, push_speed,
-                          func_800138D0(func_800F10B4(player_pos[0], -5950.0f, 5950.0f, 0.0f, 1.5f) *
+            ml_vec3f_assign_value(player_pos, push_speed,
+                          func_800138D0(ml_map_f(player_pos[0], -5950.0f, 5950.0f, 0.0f, 1.5f) *
                                         360.0f * 15.0f) *
                               1.5f * 5.0f,
                           0.0f);
-            func_800F48BC(func_800F54E4(), player_pos);
+            func_800F48BC(character_getActiveIndex(), player_pos);
         }
-        player_pos[0] = func_800F0D50(player_pos[0], -5950.0f, 5950.0f);
+        player_pos[0] = ml_clamp_f(player_pos[0], -5950.0f, 5950.0f);
         player_pos[1] = -20.0f;
         player_pos[2] = 4000.0f;
         _subaddieaudioloop_entrypoint_4(actor, player_pos, 1, D_80802170_chfactoryempspell);
         _subaddieaudioloop_entrypoint_0(
             actor,
-            func_800F10B4(mlAbsF(*(f32 *) ((u8 *) actor + 0x2C)), 2.0f, 0.0f, 0.55f, 0.4f));
+            ml_map_f(mlAbsF(*(f32 *) ((u8 *) actor + 0x2C)), 2.0f, 0.0f, 0.55f, 0.4f));
     }
 }
 
@@ -488,7 +488,7 @@ s32 gfx;
     Vec3f bounds_min = D_80802180_chfactoryempspell;
     Vec3f bounds_max = D_8080218C_chfactoryempspell;
 
-    func_800F5A00(func_800F54E4(), player_pos.f);
+    character_getCoords(character_getActiveIndex(), player_pos.f);
     if (func_800EFED0(bounds_min.f, bounds_max.f, player_pos.f)) {
         FactoryEMPDrawData *data;
         void *fx;
@@ -496,17 +496,17 @@ s32 gfx;
         s32 model;
         s32 i;
 
-        data = func_80100094(actor, 1);
-        fx = func_80100094(actor, 0);
+        data = actor_getAdditionalMem(actor, 1);
+        fx = actor_getAdditionalMem(actor, 0);
         belt_pos = D_80802198_chfactoryempspell;
         model = func_801039E4(actor->unk0);
         belt_pos.f[0] +=
-            func_800F10B4(*(f32 *) &actor->actorData[3], 0.0f, 2.6666667f, 0.0f, 793.3333f);
+            ml_map_f(*(f32 *) &actor->actorData[3], 0.0f, 2.6666667f, 0.0f, 793.3333f);
         // Matching: the ^ 0 is needed for the match.
         for (i = 0; (i ^ 0) < 15; i++) {
             f32 phase;
             Vec3f belt_rot;
-            phase = func_800F10B4(belt_pos.f[0], -5950.0f, 5950.0f, 0.0f, 1.5f);
+            phase = ml_map_f(belt_pos.f[0], -5950.0f, 5950.0f, 0.0f, 1.5f);
             belt_rot = D_808021A4_chfactoryempspell;
             belt_pos.f[1] = func_800138D0(phase * 360.0f * 15.0f) * 1.5f + -20.0f;
             belt_rot.f[0] = func_800138D0(phase * 360.0f * 15.0f);
@@ -524,10 +524,10 @@ s32 gfx;
             Vec3f bolt_rot = D_808021B0_chfactoryempspell;
             Vec3f bolt_pos;
 
-            model = func_800D674C(0x8D3);
+            model = asset_load(0x8D3);
             for (i = 0; i < 3; i++) {
-                func_800EFA4C(bolt_pos.f, data->parts[i].pos[0],
-                              func_800F10B4(data->parts[i].countdown,
+                ml_vec3f_assign_value(bolt_pos.f, data->parts[i].pos[0],
+                              ml_map_f(data->parts[i].countdown,
                                             data->parts[i].period, 0.0f,
                                             data->parts[i].pos[1], 1600.0f),
                               4000.0f);
@@ -536,7 +536,7 @@ s32 gfx;
                 } else {
                     bolt_rot.f[2] = 0.0f;
                 }
-                func_800DF744(1, func_800DC128(1, 4));
+                func_800DF744(1, rand_iBounded(1, 4));
                 func_800DF830(2);
                 func_800DE498(gfx, bolt_pos.f, bolt_rot.f, 1.5f, 0, model);
             }
@@ -560,14 +560,14 @@ void func_80801038_chfactoryempspell(Actor *actor)
 
 int chfactoryempspell_entrypoint_0(s32 param_0, s32 param_1)
 {
-    if (!func_800DA298(0x329)) {
+    if (!flag_getValue(0x329)) {
         _chmrtannoy_entrypoint_0();
         func_800C0534(0x133A, 4, 0, 0, 0, 0, 0, 0xA3);
     }
-    if (func_800EA05C() != 0x10B) {
-        func_800DA524(0x9DE);
+    if (map_getCurrent() != 0x10B) {
+        flag_setValueFalse(0x9DE);
     }
-    func_800DA524(0xA05);
+    flag_setValueFalse(0xA05);
 }
 
 void func_80801130_chfactoryempspell(s32 side, s32 fx, f32 scale)
@@ -603,52 +603,52 @@ void func_808012C0_chfactoryempspell(f32 chance_a, f32 chance_b)
         side = 1;
     }
 
-    roll = func_800DC0C0();
+    roll = rand_f();
     if (roll < chance_a) {
         func_800BBCB8(D_808022C8_chfactoryempspell[side], 0, 1.0f, 1,
                       D_80802240_chfactoryempspell);
     }
     if (roll < chance_b) {
-        func_800EFA4C(offset, D_808022C8_chfactoryempspell[side][0] + 100.0f,
+        ml_vec3f_assign_value(offset, D_808022C8_chfactoryempspell[side][0] + 100.0f,
                       D_808022C8_chfactoryempspell[side][1] - 30.0f,
                       D_808022C8_chfactoryempspell[side][2] - 50.0f);
         func_800BBCB8(D_808022C8_chfactoryempspell[side], offset, 1.0f, 2,
                       D_8080227C_chfactoryempspell);
     }
 
-    roll = func_800DC0C0();
+    roll = rand_f();
     if (roll < chance_a) {
         func_800BBCB8(D_808022E0_chfactoryempspell[side], 0, 1.0f, 1,
                       D_80802240_chfactoryempspell);
     }
     if (roll < chance_b) {
-        func_800EFA4C(offset, D_808022E0_chfactoryempspell[side][0] + 100.0f,
+        ml_vec3f_assign_value(offset, D_808022E0_chfactoryempspell[side][0] + 100.0f,
                       D_808022E0_chfactoryempspell[side][1] - 30.0f,
                       D_808022E0_chfactoryempspell[side][2] - 50.0f);
         func_800BBCB8(D_808022E0_chfactoryempspell[side], offset, 1.0f, 2,
                       D_8080227C_chfactoryempspell);
     }
 
-    roll = func_800DC0C0();
+    roll = rand_f();
     if (roll < chance_a) {
         func_800BBCB8(D_808022F8_chfactoryempspell[side], 0, 1.0f, 1,
                       D_80802240_chfactoryempspell);
     }
     if (roll < chance_b) {
-        func_800EFA4C(offset, D_808022F8_chfactoryempspell[side][0] + 100.0f,
+        ml_vec3f_assign_value(offset, D_808022F8_chfactoryempspell[side][0] + 100.0f,
                       D_808022F8_chfactoryempspell[side][1] - 30.0f,
                       D_808022F8_chfactoryempspell[side][2] + 50.0f);
         func_800BBCB8(D_808022F8_chfactoryempspell[side], offset, 1.0f, 2,
                       D_8080227C_chfactoryempspell);
     }
 
-    roll = func_800DC0C0();
+    roll = rand_f();
     if (roll < chance_a) {
         func_800BBCB8(D_80802310_chfactoryempspell[side], 0, 1.0f, 1,
                       D_80802240_chfactoryempspell);
     }
     if (roll < chance_b) {
-        func_800EFA4C(offset, D_80802310_chfactoryempspell[side][0] + 100.0f,
+        ml_vec3f_assign_value(offset, D_80802310_chfactoryempspell[side][0] + 100.0f,
                       D_80802310_chfactoryempspell[side][1] - 30.0f,
                       D_80802310_chfactoryempspell[side][2] + 50.0f);
         func_800BBCB8(D_80802310_chfactoryempspell[side], offset, 1.0f, 2,
@@ -661,13 +661,13 @@ void func_808016AC_chfactoryempspell(Actor *actor)
     EmpLightRecord1081 *lights;
     s32 i;
     f32 pos[3];
-    lights = func_80100094(actor, 1);
+    lights = actor_getAdditionalMem(actor, 1);
     for (i = 0; i < 3; i++) {
-        lights[i].countdown = lights[i].period = func_800DC128(0, 9);
+        lights[i].countdown = lights[i].period = rand_iBounded(0, 9);
         lights[i].unk_8 = _subaddieaudioloop_entrypoint_3(lights[i].unk_8);
-        lights[i].pos[0] = pos[0] = func_800DC178(-2400.0f, 3600.0f);
-        lights[i].pos[1] = pos[1] = func_800DC178(200.0f, 1400.0f);
-        lights[i].flipped = func_800DC128(0, 2);
+        lights[i].pos[0] = pos[0] = rand_fBounded(-2400.0f, 3600.0f);
+        lights[i].pos[1] = pos[1] = rand_fBounded(200.0f, 1400.0f);
+        lights[i].flipped = rand_iBounded(0, 2);
         lights[i].light = func_800C8A98();
         func_800C8E54(lights[i].light, 400.0f, 500.0f);
         func_800C8FB0(lights[i].light, 200, 200, 255);
@@ -684,21 +684,21 @@ void func_80801844_chfactoryempspell(Actor *actor)
     s32 i;
     s32 period;
 
-    base = func_80100094(actor, 1);
+    base = actor_getAdditionalMem(actor, 1);
     for (i = 0, e = base; i != 0x3C; i += 0x14, e = (ES *) ((u8 *) e + 0x14)) {
         if (e->countdown-- == 0) {
-            period = func_800DC128(0, 9);
+            period = rand_iBounded(0, 9);
             e->countdown = e->period = period;
             e->unk_8 = _subaddieaudioloop_entrypoint_3(e->unk_8);
             e->x = *(f32 *) D_80802384_chfactoryempspell = *(f32 *) D_80802390_chfactoryempspell =
                 *(f32 *) D_8080239C_chfactoryempspell = *(f32 *) D_808023A8_chfactoryempspell =
-                    func_800DC178(-2400.0f, 3600.0f);
+                    rand_fBounded(-2400.0f, 3600.0f);
             e->y = *(f32 *) (D_80802384_chfactoryempspell + 4) =
                 *(f32 *) (D_80802390_chfactoryempspell + 4) =
                     *(f32 *) (D_8080239C_chfactoryempspell + 4) =
                         *(f32 *) (D_808023A8_chfactoryempspell + 4) =
-                            func_800DC178(200.0f, 1400.0f);
-            e->flipped = func_800DC128(0, 2);
+                            rand_fBounded(200.0f, 1400.0f);
+            e->flipped = rand_iBounded(0, 2);
             func_800BBCB8((f32 *) D_80802384_chfactoryempspell,
                           (f32 *) D_80802390_chfactoryempspell, 1.0f, 2,
                           D_80802328_chfactoryempspell);
@@ -708,7 +708,7 @@ void func_80801844_chfactoryempspell(Actor *actor)
             *(f32 *) (D_80802384_chfactoryempspell + 8) = 4000.0f;
             func_800C8CB8(e->light, D_80802384_chfactoryempspell);
         } else {
-            func_800EFA4C((f32 *) D_808023B4_chfactoryempspell, e->x, e->y, 4000.0f);
+            ml_vec3f_assign_value((f32 *) D_808023B4_chfactoryempspell, e->x, e->y, 4000.0f);
             func_800C8CB8(e->light, D_808023B4_chfactoryempspell);
             e->unk_8 = _subaddieaudioloop_entrypoint_7(e->unk_8, D_808023B4_chfactoryempspell, 1,
                                                     D_80802374_chfactoryempspell,
@@ -722,7 +722,7 @@ void func_80801AB4_chfactoryempspell(Actor *actor)
     EMPPart1262 *parts;
     s32 i;
 
-    parts = func_80100094(actor, 1);
+    parts = actor_getAdditionalMem(actor, 1);
     for (i = 0; i < 3; i++) {
         if (parts[i].light != 0) {
             func_800C8B84(parts[i].light);
@@ -738,9 +738,9 @@ void func_80801B2C_chfactoryempspell(Actor *actor)
     s32 i;
     f32 player_pos[3];
 
-    data = func_80100094(actor, 1);
+    data = actor_getAdditionalMem(actor, 1);
     for (i = 0; i < 4; i++) {
-        func_800F5A00(func_800F54E4(), player_pos);
+        character_getCoords(character_getActiveIndex(), player_pos);
         data->lights[i] = func_800C8A98();
         func_800C8E54(data->lights[i], 300.0f, 400.0f);
         func_800C8FB0(data->lights[i], 0x50, 0xFF, 0xFF);
@@ -759,16 +759,16 @@ void func_80801C00_chfactoryempspell(Actor *actor, f32 t)
     s32 color[3];
     s32 i;
     f32 radii[2];
-    data = func_80100094(actor, 1);
+    data = actor_getAdditionalMem(actor, 1);
     switch (actor->unk70_10) {
         case 3:
-            func_800F5A00(func_800F54E4(), pos);
+            character_getCoords(character_getActiveIndex(), pos);
             pos[1] += 200.0f;
             for (i = 0; i != 4; i++)
                 func_800C8CB8(data[15 + i], pos);
             break;
         case 4:
-            func_800F5A00(func_800F54E4(), player_pos);
+            character_getCoords(character_getActiveIndex(), player_pos);
             func_800EFE50(target, player_pos, D_808023C0_chfactoryempspell, t);
             func_800C8CB8(data[15], target);
             func_800EFE50(target, player_pos, D_808023CC_chfactoryempspell, t);
@@ -787,8 +787,8 @@ void func_80801C00_chfactoryempspell(Actor *actor, f32 t)
         case 10:
             func_800F3214(color, D_808023F0_chfactoryempspell, D_808023FC_chfactoryempspell,
                           t);
-            radii[0] = func_800F1214(t, 300.0f, 0.0f);
-            radii[1] = func_800F1214(t, 400.0f, 0.0f);
+            radii[0] = ml_mapNormal_f(t, 300.0f, 0.0f);
+            radii[1] = ml_mapNormal_f(t, 400.0f, 0.0f);
             for (j = 0; j != 4; j++) {
                 func_800C8D4C(data[15 + j], radii);
                 func_800C8E84(data[15 + j], color);
@@ -800,7 +800,7 @@ void func_80801C00_chfactoryempspell(Actor *actor, f32 t)
 
 void func_80801E48_chfactoryempspell(s32 actor)
 {
-    u8 *data = func_80100094(actor, 1);
+    u8 *data = actor_getAdditionalMem(actor, 1);
     s32 i;
     for (i = 0; i < 4; i++) {
         func_800C8B84(((s32 *) (data + 0x3C))[i]);
@@ -813,7 +813,7 @@ void func_80801E9C_chfactoryempspell(Actor *actor, f32 level)
         ((u8 *) actor->actorData)[0x10], actor->position, 1, D_80802408_chfactoryempspell,
         *(u32 *) ((u8 *) actor + 0x70) & 1);
     func_800C31DC(((u8 *) actor->actorData)[0x10],
-                  func_800F1214(level, 1.0f, 0.8f) + func_800DC0C0() * 0.1f);
+                  ml_mapNormal_f(level, 1.0f, 0.8f) + rand_f() * 0.1f);
 }
 
 void func_80801F30_chfactoryempspell(Actor *actor)
@@ -826,7 +826,7 @@ void func_80801F30_chfactoryempspell(Actor *actor)
     unk_0[1] = 0;
     unk_0[2] = 0;
     _sumumbofx_entrypoint_0(actor, 0, 0x28, (s16) _chmumbopad_entrypoint_0(0xB));
-    fx = func_80100094(actor, 0);
+    fx = actor_getAdditionalMem(actor, 0);
     _sumumbofx_entrypoint_2(fx);
     _sumumbofx_entrypoint_24(fx, 0.5f);
     _sumumbofx_entrypoint_25(fx, 0x8C, unk_0);

@@ -4,15 +4,15 @@
 
 extern int D_80800EA8_chfireicestorm[];
 extern u32 D_80800EF0_chfireicestorm[];
-extern void func_800EE7F8(f32 *, f32 *);
-extern f32 func_800DC178(f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern f32 rand_fBounded(f32, f32);
 typedef struct {
     u32 pad : 11;
     u32 flag : 1;
     u32 pad2 : 20;
 } IceStormBits;
-extern void func_800EF368(f32 *, f32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
+extern void ml_vec3f_set_length(f32 *, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 typedef struct {
     s32 f0;
     u8 pad[0x60];
@@ -22,8 +22,8 @@ typedef struct {
 } StormState;
 extern void _subaddiedialog_entrypoint_11(s32, s32, s32, s32, s32);
 extern s32 D_80800F38_chfireicestorm[];
-extern f32 func_800D8FF8(void);
-extern void func_800EFA20(f32 *, f32 *, f32);
+extern f32 time_getDelta(void);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
 typedef struct {
     u8 pad0[0x1A];
     u16 unk1A_5 : 11;
@@ -43,7 +43,7 @@ extern s32 func_800F6478(s32);
 extern void func_800F7B9C(s32, s32);
 extern s32 _capod_entrypoint_17(f32);
 extern void func_8010D930(s32, s32, f32 *, void *);
-extern void func_800FFAB0(Actor *);
+extern void actor_mark_delete(Actor *);
 typedef struct {
     u8 pad0[4];
     f32 position[3];
@@ -73,7 +73,7 @@ typedef struct Mass45StormFlags {
 } Mass45StormFlags;
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 extern void func_80102FDC(Actor *, f32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern u8 D_80800E94_chfireicestorm[];
 extern u8 D_80800E80_chfireicestorm[];
 void func_8080048C_chfireicestorm();
@@ -105,7 +105,7 @@ void func_80800018_chfireicestorm(Actor *actor)
     s32 defeated_flag;
     s32 intro_flag;
 
-    func_800DA524(0x9FB);
+    flag_setValueFalse(0x9FB);
     if (actor->unk74_7 != 0x32) {
         actor->unk64_20 = 1;
     } else {
@@ -115,11 +115,11 @@ void func_80800018_chfireicestorm(Actor *actor)
     defeated_flag = is_ice ? 0x1D5 : 0x1D6;
     intro_flag = is_ice ? 0x43E : 0x43F;
     if (func_800A9C98()) {
-        func_800DA524(defeated_flag);
-        func_800DA544(intro_flag);
+        flag_setValueFalse(defeated_flag);
+        flag_setValueTrue(intro_flag);
     }
-    if (func_800DA298(defeated_flag)) {
-        func_800FFAB0(actor);
+    if (flag_getValue(defeated_flag)) {
+        actor_mark_delete(actor);
         return;
     }
     if (func_800A9C98()) {
@@ -127,15 +127,15 @@ void func_80800018_chfireicestorm(Actor *actor)
     } else {
         actor->unk58 = 30.0f;
     }
-    if (func_800DA298(intro_flag)) {
+    if (flag_getValue(intro_flag)) {
         func_80800558_chfireicestorm(actor, 3);
     }
-    actor->unk64_19 = func_800DA298(0x49) != 0 || actor->unk64_20 != 0;
+    actor->unk64_19 = flag_getValue(0x49) != 0 || actor->unk64_20 != 0;
     if (!actor->unk64_19) {
         _subaddiemarker_entrypoint_1(actor, 0x320, 0x32, marker_pos, 1);
-        func_800EE7F8((f32 *) &actor->actorData[0], marker_pos);
+        ml_vec3f_copy((f32 *) &actor->actorData[0], marker_pos);
         _subaddiemarker_entrypoint_1(actor, 0x320, 0x33, marker_pos, 1);
-        func_800EE7F8((f32 *) &actor->actorData[4], marker_pos);
+        ml_vec3f_copy((f32 *) &actor->actorData[4], marker_pos);
     }
 }
 
@@ -143,11 +143,11 @@ void func_808001CC_chfireicestorm(Actor *actor)
 {
     s32 player;
     s32 dialog_id;
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     if (func_800F6478(player) && !((s32) ((u32) func_800F55FC(player) << 2) < 0)) {
         switch (actor->unk70_10) {
             case 1:
-                if (func_800D90A4(&actor->unk58) && _subaddiedialog_entrypoint_16()) {
+                if (timer_reachedZero_dupe(&actor->unk58) && _subaddiedialog_entrypoint_16()) {
                     if (((IceStormBits *) ((u8 *) actor + 0x64))->flag) {
                         dialog_id = 0x12D0;
                     } else {
@@ -160,21 +160,21 @@ void func_808001CC_chfireicestorm(Actor *actor)
                 }
                 break;
             case 3:
-                if (func_800D9078(&actor->unk58)) {
+                if (timer_reachedZero(&actor->unk58)) {
                     func_80800940_chfireicestorm(actor);
                     func_80800558_chfireicestorm(actor, 4);
                 }
                 break;
             case 4:
-                if (!func_800DA298(0x6CD) && !func_800A9C98()) {
-                    if (func_800D9078(&actor->unk58)) {
+                if (!flag_getValue(0x6CD) && !func_800A9C98()) {
+                    if (timer_reachedZero(&actor->unk58)) {
                         func_80800558_chfireicestorm(actor, 3);
                         return;
                     }
-                    if (func_800D9078((f32 *) ((u8 *) actor + 0x24)) &&
+                    if (timer_reachedZero((f32 *) ((u8 *) actor + 0x24)) &&
                         !func_808009C8_chfireicestorm(actor)) {
                         func_80108B04(actor, 0);
-                        *(f32 *) ((u8 *) actor + 0x24) = func_800DC178(3.0f, 4.0f);
+                        *(f32 *) ((u8 *) actor + 0x24) = rand_fBounded(3.0f, 4.0f);
                     }
                 }
         }
@@ -183,7 +183,7 @@ void func_808001CC_chfireicestorm(Actor *actor)
 
 void func_80800360_chfireicestorm(s32 arg0)
 {
-    func_800DA524(FLAG3_9FB_UNK);
+    flag_setValueFalse(FLAG3_9FB_UNK);
 }
 
 s32 func_80800384_chfireicestorm(Actor *actor, s32 msg, s32 arg)
@@ -192,10 +192,10 @@ s32 func_80800384_chfireicestorm(Actor *actor, s32 msg, s32 arg)
         case 0x2E:
             switch (*(s16 *) &arg) {
                 case 0x12CF:
-                    func_800DA544(0x43F);
+                    flag_setValueTrue(0x43F);
                     break;
                 case 0x12D0:
-                    func_800DA544(0x43E);
+                    flag_setValueTrue(0x43E);
                     break;
             }
             func_80800558_chfireicestorm(actor, 4);
@@ -203,7 +203,7 @@ s32 func_80800384_chfireicestorm(Actor *actor, s32 msg, s32 arg)
         case 0x3D:
             switch (arg) {
                 case 0:
-                    if (!func_800DA298(0x6CD)) {
+                    if (!flag_getValue(0x6CD)) {
                         func_80800608_chfireicestorm(actor);
                     }
                     break;
@@ -249,7 +249,7 @@ void func_8080048C_chfireicestorm(actor) Actor *actor;
             _idworldmake_entrypoint_1(mesh_b, 0x65E, 2, 1);
     }
     if (remove_self)
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
 }
 
 // Switches the controller state.
@@ -269,9 +269,9 @@ s32 state;
         case 4:
             flag_value = 1;
             actor->unk58 = 15.0f;
-            ((f32 *) actor->actorData)[3] = func_800DC178(3.0f, 4.0f);
+            ((f32 *) actor->actorData)[3] = rand_fBounded(3.0f, 4.0f);
     }
-    func_800DA3B8(0x9FB, flag_value);
+    flag_setValue(0x9FB, flag_value);
 }
 
 // Spawns a rock 2500 units above the player.
@@ -282,18 +282,18 @@ Actor *actor;
     f32 player_pos[3];
     f32 spawn_pos[3];
 
-    func_800F5BF0(func_800F54E4(), player_pos);
-    func_800EE7F8(spawn_pos, player_pos);
-    spawn_pos[0] += func_800DC178(-100.0f, 100.0f);
+    func_800F5BF0(character_getActiveIndex(), player_pos);
+    ml_vec3f_copy(spawn_pos, player_pos);
+    spawn_pos[0] += rand_fBounded(-100.0f, 100.0f);
     spawn_pos[1] += 2500.0f;
-    spawn_pos[2] += func_800DC178(-100.0f, 100.0f);
+    spawn_pos[2] += rand_fBounded(-100.0f, 100.0f);
     rock = func_80108528(0x4FD, spawn_pos, 0, &actor);
     rock->unk64_20 = ((Mass45StormFlags *) ((u8 *) actor + 0x64))->local_1;
-    func_80102FDC(rock, func_800DC178(0.95f, 1.25f));
-    func_800EFB24((f32 *) &rock->actorData[4], player_pos, spawn_pos);
-    func_800EF368((f32 *) &rock->actorData[4], func_800DC178(2750.0f, 3250.0f));
-    func_800EFA4C((f32 *) rock->actorData, func_800DC178(50.0f, 100.0f), 0.0f,
-                  func_800DC178(5.0f, 10.0f));
+    func_80102FDC(rock, rand_fBounded(0.95f, 1.25f));
+    ml_getdiff_vec3f((f32 *) &rock->actorData[4], player_pos, spawn_pos);
+    ml_vec3f_set_length((f32 *) &rock->actorData[4], rand_fBounded(2750.0f, 3250.0f));
+    ml_vec3f_assign_value((f32 *) rock->actorData, rand_fBounded(50.0f, 100.0f), 0.0f,
+                  rand_fBounded(5.0f, 10.0f));
     func_80103140(rock, ((Mass45StormFlags *) ((u8 *) actor + 0x64))->local_1 ? 0x814 : 0x815,
                   *(u16 *) ((u8 *) rock->unk0 + 0x16));
     func_8010D930(4, *(u32 *) ((u8 *) rock + 0x70) & 1, spawn_pos,
@@ -311,20 +311,20 @@ Actor *actor;
     f32 target_pos[2];
     f32 start_pos[3];
 
-    func_800EE7F8(start_pos, actor->actorData);
-    func_800EE7F8(target_pos, &actor->actorData[4]);
+    ml_vec3f_copy(start_pos, actor->actorData);
+    ml_vec3f_copy(target_pos, &actor->actorData[4]);
     rock = (Actor *) func_80108528(0x4FD, start_pos, 0, &actor);
     *(void **) ((u8 *) rock + 0x3C) = actor->unk0;
     rock->unk64_20 = 0;
     rock->unk64_19 = 1;
     func_80102FDC(rock, 2.0f);
-    func_8010A570(rock);
+    actor_disableCollision(rock);
     _subaddieDll_entrypoint_0(rock);
     velocity = (f32 *) &rock->actorData[4];
-    func_800EFB24(velocity, target_pos, start_pos);
-    func_800EF368(velocity, 2000.0f);
-    func_800EFA4C((f32 *) rock->actorData, func_800DC178(50.0f, 100.0f), 0.0f,
-                  func_800DC178(5.0f, 10.0f));
+    ml_getdiff_vec3f(velocity, target_pos, start_pos);
+    ml_vec3f_set_length(velocity, 2000.0f);
+    ml_vec3f_assign_value((f32 *) rock->actorData, rand_fBounded(50.0f, 100.0f), 0.0f,
+                  rand_fBounded(5.0f, 10.0f));
     func_80103140(rock, 0x815, *(u16 *) ((u8 *) rock->unk0 + 0x16));
     if (!rock->unk64_19)
         func_8010D930(4, *(u32 *) ((u8 *) rock + 0x70) & 1, start_pos,
@@ -361,7 +361,7 @@ Actor *actor;
 {
     if (actor->unk64_19)
         return 0;
-    if (func_800DA298(0xA24)) {
+    if (flag_getValue(0xA24)) {
         func_80101FDC(actor, 5);
         func_80108B04(actor, 1);
         actor->unk64_19 = 1;
@@ -389,23 +389,23 @@ void func_80800A50_chfireicestorm(Actor *actor)
     f32 dt;
 
 if (actor->unk70_10 == 1) {
-    dt = func_800D8FF8();
-    func_800EFA20(velocity, (f32 *) &actor->actorData[4], dt);
-    func_800EE780(new_pos, actor->position, velocity);
+    dt = time_getDelta();
+    ml_getScaledVec3f(velocity, (f32 *) &actor->actorData[4], dt);
+    ml_vec3f_sum(new_pos, actor->position, velocity);
     hit = func_800C6A7C(actor->position, new_pos, hit_normal, 0x20020);
-    func_800EE7F8(actor->position, new_pos);
+    ml_vec3f_copy(actor->position, new_pos);
     if (actor->unk64_19)
         _subaddieaudioloop_entrypoint_5(actor, actor->position, 1, 1500,
                                         &D_80800F38_chfireicestorm);
     if (hit) {
         if (actor->unk64_19)
-            func_80101180(0x4A4, 0x40, 0);
+            event_sendToActorsOfType(0x4A4, 0x40, 0);
         func_80800D0C_chfireicestorm(actor);
-    } else if (func_800D9078(&actor->unk58)) {
+    } else if (timer_reachedZero(&actor->unk58)) {
         _subaddiefade_entrypoint_3(actor);
     }
-    func_800EFA20(rot_delta, (f32 *) actor->actorData, dt);
-    func_800EF04C(actor->rotation, rot_delta);
+    ml_getScaledVec3f(rot_delta, (f32 *) actor->actorData, dt);
+    ml_vec3f_add(actor->rotation, rot_delta);
     if (actor->unk64_20)
         func_80800E08_chfireicestorm(actor);
     else
@@ -451,7 +451,7 @@ switch (msg) {
         return 3;
     case 0xB:
         func_80800558_chfireicestorm(func_80106790(actor->unk3C), 4);
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return 3;
     default:
         return 0;

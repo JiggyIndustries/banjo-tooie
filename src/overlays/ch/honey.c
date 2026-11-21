@@ -24,23 +24,23 @@ typedef struct {
 } HoneyS;
 extern void func_8010DCB4(s32);
 extern s32 *D_80801020_chhoney[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 typedef struct {
     u8 pad_0[0x78];
     u32 pad_1 : 26;
     u32 disabled : 1;
     u32 pad_2 : 5;
 } HoneyFlags;
-extern s32 func_800D9078(f32 *);
+extern s32 timer_reachedZero(f32 *);
 extern int D_80801048_chhoney[];
 extern void *D_80801090_chhoney;
 extern int D_808010D8_chhoney[];
 extern u8 D_8012762C;
 extern void func_800CE8D8(s32, f32, s32);
-extern s32 func_800DC298(f32);
-extern f32 func_800DC178(f32, f32);
-extern void func_800EF214(f32 *, f32, f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern s32 rand_percentChance(f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800C4B64(f32);
 extern u8 D_80801028_chhoney[];
 typedef struct {
@@ -55,14 +55,14 @@ typedef struct {
     u32 pad_2 : 3;
 } Honey78;
 extern u8 D_80801038_chhoney[];
-extern s32 func_8008FC28(void);
-extern s32 func_8008FC00(void);
+extern s32 activePlayer_getMaxHealth(void);
+extern s32 activePlayer_getCurrentHealth(void);
 extern void func_8008FBE0(s32);
 extern void func_800FA9F4(s32, s32);
 extern void func_800C3FC0(s32, f32, s32);
 extern void func_8008FC70(s32);
 extern void func_80090708(s32);
-extern void func_800FFAB0(Actor *);
+extern void actor_mark_delete(Actor *);
 extern void _subaddieaudioloop_entrypoint_4();
 void func_80800688_chhoney();
 
@@ -131,7 +131,7 @@ s32 state;
             break;
         case 4:
             func_800FA9F4(0, 0);
-            actor->unk6C_0 = func_8008FC00();
+            actor->unk6C_0 = activePlayer_getCurrentHealth();
             func_8008FC70(0);
             *(f32 *) ((u8 *) actor + 0x58) = 0.2f;
     }
@@ -156,7 +156,7 @@ void func_80800244_chhoney(Actor *actor)
             actor->unk79_4 = 1;
             *(f32 *) ((u8 *) actor + 0x2C) = func_80800000_chhoney();
     }
-    func_8010A5B0(actor, func_800DA298(0x64C));
+    actor_setCollision(actor, flag_getValue(0x64C));
 }
 
 // Collection: plays the jingle and starts the matching pickup state.
@@ -166,9 +166,9 @@ void func_80800328_chhoney(Actor *actor, Unk80132ED0 *msg)
         switch (actor->unk79_4) {
             case 0:
                 func_800C9E20(0.75f, &_sudialog_entrypoint_0, 0x2F, 0);
-                func_8008FC50();
+                activePlayer_incrementCurrentHealth();
                 func_800FC660(8);
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
                 break;
             case 2:
                 func_800FC660(0x81);
@@ -185,7 +185,7 @@ void func_80800328_chhoney(Actor *actor, Unk80132ED0 *msg)
                     func_808000C4_chhoney(actor, 2);
         }
         _fxsparkle_entrypoint_1(actor->position, 1);
-        func_8010A570(actor);
+        actor_disableCollision(actor);
         actor->unk64_16 = 0;
         ((u8 *) actor)[0x75] &= ~0x10;
     }
@@ -291,10 +291,10 @@ void func_80800754_chhoney(Actor *actor)
         case 0x22C:
             if (actor->unk7C_12) {
                 for (i = 0; i < 4; i++) {
-                    if (func_800DC298(0.03f)) {
+                    if (rand_percentChance(0.03f)) {
                         _subaddieskeleton_entrypoint_0(actor, 1, twinkle_pos);
-                        func_800EF214(twinkle_pos, func_800DC178(0.0f, 360.0f),
-                                      func_800DC178(0.0f, 360.0f), 50.0f);
+                        ml_translateAngleDist_3D(twinkle_pos, rand_fBounded(0.0f, 360.0f),
+                                      rand_fBounded(0.0f, 360.0f), 50.0f);
                         _fxtwinkle_entrypoint_0(twinkle_pos);
                     }
                 }
@@ -307,7 +307,7 @@ void func_80800870_chhoney(actor, health) Actor *actor;
 s32 health;
 {
     if (*(f32 *) &actor->actorData[6] <= 0.0f) {
-        func_800C4B64(func_800F10B4(health, 1.0f, 10.0f, 0.8f, 1.5f));
+        func_800C4B64(ml_map_f(health, 1.0f, 10.0f, 0.8f, 1.5f));
         _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80801028_chhoney);
         *(f32 *) &actor->actorData[6] = 0.1f;
     }
@@ -321,15 +321,15 @@ void func_808008F8_chhoney(Actor *actor, f32 unk_1)
     s32 health;
     s32 new_health;
 
-    delta_time = func_800D8FF8();
+    delta_time = time_getDelta();
     actor->unk58 -= delta_time;
     *(f32 *) &actor->actorData[6] -= delta_time;
     if (actor->unk58 <= 0.0f) {
-        max_health = func_8008FC28() + 1;
-        health = func_8008FC00();
-        new_health = func_800DC128(1, max_health);
+        max_health = activePlayer_getMaxHealth() + 1;
+        health = activePlayer_getCurrentHealth();
+        new_health = rand_iBounded(1, max_health);
         while (new_health == health)
-            new_health = func_800DC128(1, max_health);
+            new_health = rand_iBounded(1, max_health);
         func_8008FC70(new_health);
         func_80800870_chhoney(actor, new_health);
         actor->unk58 = *(f32 *) &actor->actorData[5];
@@ -341,12 +341,12 @@ void func_808009BC_chhoney(Actor *actor)
 {
     f32 delta_time;
     s32 health;
-    delta_time = func_800D8FF8();
+    delta_time = time_getDelta();
     actor->unk58 -= delta_time;
     *(f32 *) &actor->actorData[6] -= delta_time;
     if (actor->unk58 <= 0.0f) {
-        health = func_8008FC00() + 1;
-        if (func_8008FC28() < health)
+        health = activePlayer_getCurrentHealth() + 1;
+        if (activePlayer_getMaxHealth() < health)
             health = 1;
         func_8008FC70(health);
         func_80800870_chhoney(actor, health);
@@ -379,14 +379,14 @@ void func_80800A5C_chhoney(Actor *actor)
         actor->unk64_20 = ((Honey78 *) actor)->unk_78_3;
         actor->unk64_19 = 1;
     }
-    delta_time = func_800D8FF8();
-    max_health = func_8008FC28();
+    delta_time = time_getDelta();
+    max_health = activePlayer_getMaxHealth();
     switch (((HoneyState *) actor)->state) {
         case 1:
             if (!max_health) {
-                func_8010A570(actor);
+                actor_disableCollision(actor);
             } else {
-                func_8010A590(actor);
+                actor_enableCollision(actor);
             }
             if (actor->unk0->unk24 >> 22 == 0x22B || actor->unk0->unk24 >> 22 == 0x22C) {
                 if (func_8010CAC0(actor->position, 0x1F4) && max_health) {
@@ -454,16 +454,16 @@ void func_80800A5C_chhoney(Actor *actor)
             return;
         case 4:
             func_8008FBE0(1);
-            actor->unk58 -= func_800D8FF8();
+            actor->unk58 -= time_getDelta();
             if (actor->unk58 <= 0.0f) {
-                health = func_8008FC00();
+                health = activePlayer_getCurrentHealth();
                 actor->unk58 = 0.2f;
                 health = health + 1;
-                func_800C3FC0(0x66C, func_800F10B4((f32) health, 1.0f, 10.0f, 0.8f, 1.5f), 0x3E80);
+                func_800C3FC0(0x66C, ml_map_f((f32) health, 1.0f, 10.0f, 0.8f, 1.5f), 0x3E80);
                 func_8008FC70(health);
                 if (health == actor->unk6C_0) {
                     func_80090708(0);
-                    func_800FFAB0(actor);
+                    actor_mark_delete(actor);
                 }
             }
     }
@@ -475,7 +475,7 @@ s32 func_80800EB0_chhoney(Actor *actor)
         return 0;
     if (func_800EA068(2))
         return 0;
-    if (func_800D9078((f32 *) &actor->actorData[4])) {
+    if (timer_reachedZero((f32 *) &actor->actorData[4])) {
         if (actor->unk64_16) {
             _subaddiefade_entrypoint_3(actor);
             return 1;

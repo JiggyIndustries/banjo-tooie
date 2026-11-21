@@ -5,8 +5,8 @@
 extern void func_80095870(void *, f32 *, f32 *);
 extern s32 func_8009588C(void *);
 extern void *func_800C6C94(f32 *, f32, f32 *, u32);
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void func_800EFA20(f32 *, f32 *, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
 extern s32 func_800FAB50(f32 *, f32 *, f32 *, u32, f32);
 
 // Sweeps a sphere from the player's centre; on a hit, pushes the player out along the hit normal.
@@ -24,18 +24,18 @@ void bahitspline_entrypoint_0(void *player)
     f32 offset[3];
 
     func_80095870(player, &center_height, &radius);
-    func_8009C128(player, pos);
-    func_800EFA4C(center, pos[0], pos[1] + center_height, pos[2]);
-    func_800EE7F8(sweep_to, center);
+    player_getCoords(player, pos);
+    ml_vec3f_assign_value(center, pos[0], pos[1] + center_height, pos[2]);
+    ml_vec3f_copy(sweep_to, center);
     flags = func_8009588C(player);
     hit = func_800C6C94(sweep_to, radius, normal, flags);
     if (hit) {
-        func_800EFA20(offset, normal, radius * 1.01f);
-        func_800EE780(sweep_from, sweep_to, offset);
+        ml_getScaledVec3f(offset, normal, radius * 1.01f);
+        ml_vec3f_sum(sweep_from, sweep_to, offset);
         if (func_800FAB50(sweep_from, sweep_to, normal, flags, radius)) {
-            func_800EFB24(offset, sweep_to, center);
-            func_800EF04C(pos, offset);
-            func_8009C0F8(player, pos);
+            ml_getdiff_vec3f(offset, sweep_to, center);
+            ml_vec3f_add(pos, offset);
+            player_setCoords(player, pos);
             func_8009C21C(player);
         }
     }

@@ -11,8 +11,8 @@ extern void yaw_setIdeal(PlayerState *, f32);
 extern void yaw_applyIdeal(PlayerState *);
 extern void func_8009D89C(PlayerState *, f32);
 extern void _bamotor_entrypoint_1(PlayerState *, f32, f32, f32);
-extern f32 func_800D8FF8(void);
-extern void func_800F1574(f32 *, f32);
+extern f32 time_getDelta(void);
+extern void ml_timer_update(f32 *, f32);
 extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
 extern s32 baanim_isAt(PlayerState *, f32);
 extern s32 D_808003D0_bscrashout[];
@@ -83,12 +83,12 @@ void bscrashout_entrypoint_1(PlayerState *player)
 void bscrashout_entrypoint_2(PlayerState *player)
 {
     s32 next_state = 0;
-    func_800F1574(&player->unk16C, func_800D8FF8() * 300.0f);
+    ml_timer_update(&player->unk16C, time_getDelta() * 300.0f);
     baphysics_set_target_horizontal_velocity(player, *(f32 *) &player->unk16C);
     switch (player->unk15C.word) {
         case 1:
             func_80800000_bscrashout(player);
-            if (baanim_isAt(player, 0.2f) && !func_800A1718(player))
+            if (baanim_isAt(player, 0.2f) && !player_getCurrentHealth(player))
                 func_808000B0_bscrashout(player, 3);
             if (baanim_isStopped(player))
                 func_808000B0_bscrashout(player, 2);

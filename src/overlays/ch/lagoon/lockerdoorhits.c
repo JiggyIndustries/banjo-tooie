@@ -19,9 +19,9 @@ void func_80800000_chlagoonlockerdoorhits(u8 *actor)
     u8 *pos_entry;
 
     door_idx = ((u32) (u16) *(u16 *) ((s8 *) actor + 0x76) >> 7) - 0x33;
-    if ((func_800DA298(0x3A8) != 0) && ((func_800DA564(0x3A4, 4) + 0x32) ==
+    if ((flag_getValue(0x3A8) != 0) && ((flag_getMultipleValue(0x3A4, 4) + 0x32) ==
                                         ((u32) (u16) *(u16 *) ((s8 *) actor + 0x76) >> 7))) {
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return;
     }
     pos_entry = (u8 *) (D_808003F8_chlagoonlockerdoorhits + door_idx * 3);
@@ -38,8 +38,8 @@ void func_80800000_chlagoonlockerdoorhits(u8 *actor)
 s32 func_8080010C_chlagoonlockerdoorhits(Actor *actor, s32 message, s32 param_2)
 {
     if (message == 0x40) {
-        func_800DA3B8(0x3A8, 1);
-        func_800FFAB0(actor);
+        flag_setValue(0x3A8, 1);
+        actor_mark_delete(actor);
         func_800C4AF0(actor->position, D_808003CC_chlagoonlockerdoorhits);
         func_800BABB8(0, actor->position, actor->position, actor->scale,
                       D_808003A0_chlagoonlockerdoorhits);
@@ -58,13 +58,13 @@ void func_808001B0_chlagoonlockerdoorhits(void)
     s32 correct;
     s32 visible;
 
-    correct = func_800DA564(0x3A4, 4);
-    if (func_800DA298(0x3A8))
+    correct = flag_getMultipleValue(0x3A4, 4);
+    if (flag_getValue(0x3A8))
         visible = 0;
     else
         visible = 1;
     func_800BF744((correct * 2) + 9, visible);
-    if (func_800DA298(0x3A8))
+    if (flag_getValue(0x3A8))
         visible = 0;
     else
         visible = 0xF;
@@ -79,22 +79,22 @@ void func_8080022C_chlagoonlockerdoorhits(actor) Actor *actor;
     s32 i;
     u8 *nameplates;
     door_idx = actor->unk74_7 - 0x33;
-    correct = func_800DA564(0x3A4, 4);
+    correct = flag_getMultipleValue(0x3A4, 4);
     if (!correct) {
         while (!correct || correct >= 10) {
-            correct = func_800DC090() & 15;
-            func_800DA7A8(0x39F, func_800DC090() & 31, 5);
+            correct = rand_i() & 15;
+            flag_setMultipleValue(0x39F, rand_i() & 31, 5);
         }
-        func_800DA7A8(0x3A4, correct, 4);
+        flag_setMultipleValue(0x3A4, correct, 4);
     }
-    nameplates = D_80800430_chlagoonlockerdoorhits + func_800DA564(0x39F, 5);
+    nameplates = D_80800430_chlagoonlockerdoorhits + flag_getMultipleValue(0x39F, 5);
     for (i = 0; i < 9; i++) {
         func_800BF744(i * 2 + 11, 1);
         func_800BF744(i * 2 + 12, nameplates[i]);
     }
     func_808001B0_chlagoonlockerdoorhits();
-    if (func_800DA564(0x3A4, 4) + 0x32 == (s32) actor->unk74_7)
-        func_8010A590(actor);
+    if (flag_getMultipleValue(0x3A4, 4) + 0x32 == (s32) actor->unk74_7)
+        actor_enableCollision(actor);
     func_80103140(actor, D_808003E4_chlagoonlockerdoorhits[door_idx], 0);
 }
 

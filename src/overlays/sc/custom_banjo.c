@@ -22,7 +22,7 @@ void sccustom_banjo_entrypoint_0(s32 gfx, s32 infobar, s32 x, s32 y)
     s32 xy[2];
     s32 alpha;
 
-    sprite = func_800D674C(0xB4D);
+    sprite = asset_load(0xB4D);
     slide = _scinfobar_entrypoint_11(infobar);
     scale = _scinfobar_entrypoint_18(infobar);
     value = _scinfobar_entrypoint_19(infobar);
@@ -70,7 +70,7 @@ void sccustom_banjo_entrypoint_0(s32 gfx, s32 infobar, s32 x, s32 y)
             func_800E253C(scale);
             xy[1] = y * 4;
             xy[0] = (x + offset) * 4;
-            func_800E30E0(gfx, sprite, 0, xy);
+            draw_2D_Image(gfx, sprite, 0, xy);
             i--;
         } while (i >= 0);
     }
@@ -91,7 +91,7 @@ void sccustom_banjo_entrypoint_1(s32 gfx, s32 infobar, s32 x, s32 y)
     s32 xy[2];
     s32 alpha;
 
-    sprite = func_800D674C(0x9DA);
+    sprite = asset_load(0x9DA);
     slide = _scinfobar_entrypoint_11(infobar);
     scale = _scinfobar_entrypoint_18(infobar);
     air = func_800CF6B0();
@@ -120,7 +120,7 @@ void sccustom_banjo_entrypoint_1(s32 gfx, s32 infobar, s32 x, s32 y)
             func_800E253C(scale);
             xy[0] = x * 4;
             xy[1] = (y + offset) * 4;
-            func_800E30E0(gfx, sprite, 0, xy);
+            draw_2D_Image(gfx, sprite, 0, xy);
             i--;
         } while (i >= 0);
     }

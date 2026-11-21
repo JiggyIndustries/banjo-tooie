@@ -21,9 +21,9 @@ extern u8 _subaddieaudioloop_entrypoint_7();
 extern s32 D_808009E0_chjiggytemple[];
 extern f32 D_80800A24_chjiggytemple[];
 extern f32 D_80800A30_chjiggytemple[];
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800F3780(f32, f32 *, s32);
-extern void func_800EE780(f32 *, f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
 extern s32 func_800E15CC(s32, f32, f32);
 extern void func_800E13F0(s32, f32);
@@ -92,8 +92,8 @@ s32 func_808000B0_chjiggytemple(Actor *actor, s32 msg, s32 data)
                     }
                     break;
                 case 0x1507:
-                    if (!func_800DA298(0x532)) {
-                        func_800DA544(0x532);
+                    if (!flag_getValue(0x532)) {
+                        flag_setValueTrue(0x532);
                         _capod_entrypoint_14();
                     } else {
                         func_800C01A8(0x6B, 0);
@@ -105,8 +105,8 @@ s32 func_808000B0_chjiggytemple(Actor *actor, s32 msg, s32 data)
         case 0x30:
             return _sujiggy_entrypoint_16();
         case 0x2F:
-            if (!func_800DA298(0x532)) {
-                func_80101180(0x1E7, 7, 0);
+            if (!flag_getValue(0x532)) {
+                event_sendToActorsOfType(0x1E7, 7, 0);
                 func_800C01A8(0x6B, 0);
                 _capod_entrypoint_13(actor->unk0, 0, 5, 0x2020);
             }
@@ -143,7 +143,7 @@ void func_80800320_chjiggytemple(Actor *actor)
     s32 home_map;
     s32 cutscene;
     home_map = func_800EA090();
-    if (func_800DA298(0x532) && (home_map == 1 || _sujiggy_entrypoint_17()))
+    if (flag_getValue(0x532) && (home_map == 1 || _sujiggy_entrypoint_17()))
         func_80101FDC(actor, 4);
     _chdoormake_entrypoint_3(actor, 0, 90.0f, func_80103EF4(actor), 2, -1);
     _chdoormake_entrypoint_5(actor, 1.0f);
@@ -151,10 +151,10 @@ void func_80800320_chjiggytemple(Actor *actor)
     _chdoormake_entrypoint_7(actor, 0.5f);
     _chdoormake_entrypoint_8(actor, 5);
     _chdoormake_entrypoint_9(actor, 1, 0x12, 0x10);
-    if (func_800DA298(0x532)) {
+    if (flag_getValue(0x532)) {
         cutscene = _glcutDll_entrypoint_18();
         if (!_sujiggy_entrypoint_17() && cutscene != 0x67 && cutscene != 0x7A)
-            func_8010108C(actor, 8, 0);
+            event_sendToActor(actor, 8, 0);
     }
 }
 
@@ -187,7 +187,7 @@ void func_808004D8_chjiggytemple(Actor *actor)
     int fade_done;
     f32 emit_dir[3];
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     fade_done = 0;
     if (((f32 *) actor->actorData)[2] < 1.0f) {
         ((f32 *) actor->actorData)[2] += dt * ((f32 *) actor->actorData)[4];
@@ -197,7 +197,7 @@ void func_808004D8_chjiggytemple(Actor *actor)
         }
     }
     if (!actor->actorData[5]) {
-        func_800EE780(emit_dir, actor->position, D_80800A24_chjiggytemple);
+        ml_vec3f_sum(emit_dir, actor->position, D_80800A24_chjiggytemple);
         actor->actorData[5] = func_800B53A4(50);
         func_800B5534(actor->actorData[5]);
         actor->actorData[5] = func_800BABB8(actor->actorData[5], actor->position, emit_dir,
@@ -271,7 +271,7 @@ s32 func_808007F4_chjiggytemple(Actor *actor, s32 msg, s32 param_2)
     switch (msg) {
         case 0x95:
             if (!_glcutDll_entrypoint_19(0x67) && !_glcutDll_entrypoint_19(0x7A)) {
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             } else {
                 _capod_entrypoint_13(actor->unk0, 0, 20, 0x2820);
             }

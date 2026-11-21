@@ -5,7 +5,7 @@
 extern int D_808001A0_chproplighter[];
 extern void func_80103014();
 extern void func_80108944();
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern void func_80102FDC(Actor *, f32);
 
 typedef struct {
@@ -29,16 +29,16 @@ void func_8080000C_chproplighter(Actor *actor)
     s32 search_pos[3];
     u8 *prop;
 
-    func_800EE904(search_pos, actor->position);
+    ml_vec3f_to_vec3i(search_pos, actor->position);
     if (_gccubesearch_entrypoint_16(search_pos, &cube, &found, 2, 500)) {
         prop = found;
         // Mark the prop as replaced.
         ((PropLightFlags1001 *) prop)->unk_8A = 1;
         ((PropLightFlags1001 *) prop)->unk_8B = 0;
         // Take over position, yaw, pitch, model and scale of the prop.
-        func_800EE88C(actor->position, prop + 4);
-        *(f32 *) ((u8 *) actor + 0x48) = func_800136E4(2.0f * (f32) (u32) prop[2]);
-        *(f32 *) ((u8 *) actor + 0x44) = func_800136E4(2.0f * (f32) (u32) prop[3]);
+        ml_vec3s_to_vec3f(actor->position, prop + 4);
+        *(f32 *) ((u8 *) actor + 0x48) = ml_normalizeAngle_f(2.0f * (f32) (u32) prop[2]);
+        *(f32 *) ((u8 *) actor + 0x44) = ml_normalizeAngle_f(2.0f * (f32) (u32) prop[3]);
         func_80103140(actor, _gsproplookup_entrypoint_0(prop) & 0xFFFF, 0);
         func_80102FDC(actor, (f32) (u32) prop[0xA] * 0.01f);
         func_80103014(actor);
@@ -47,7 +47,7 @@ void func_8080000C_chproplighter(Actor *actor)
             func_80104E78(actor);
         func_8010A63C(actor);
     } else
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
 }
 
 s32 func_8080017C_chproplighter(s32 param_0)

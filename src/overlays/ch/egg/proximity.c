@@ -19,13 +19,13 @@ typedef struct {
     u8 pad_0[0xA4];
     s32 flag;
 } EggProximityExplosion;
-extern void *func_80100094(Actor *, s32);
+extern void *actor_getAdditionalMem(Actor *, s32);
 typedef struct {
     u8 unused[0x78];
     u16 unused_mode : 14;
     u16 mode : 2;
 } ProximityRenderMode;
-extern u8 func_800D9078();
+extern u8 timer_reachedZero();
 typedef struct {
     u8 pad_0[0x40];
     s32 state[8];
@@ -34,8 +34,8 @@ typedef struct {
     u8 pad_1[4];
     s32 flag;
 } EggPlayerTimers1559;
-extern int func_800F5898(void);
-extern void *func_800F53D0(s32);
+extern int character_getMaxCharacters(void);
+extern void *character_getPlayerState(s32);
 extern void _bamotor_entrypoint_0(void *, f32, f32);
 typedef struct {
     u8 pad[0x40];
@@ -44,8 +44,8 @@ typedef struct {
     s32 pad_A4;
     s32 dialog;
 } ProximityEggState;
-extern f32 func_800D8FF8(void);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void _fxegg_entrypoint_5(f32 *, f32 *, f32);
 typedef struct {
     u8 pad_0[0x38];
@@ -67,7 +67,7 @@ typedef struct {
 } ProximityEggPayload921;
 extern s32 func_800F6438(s32);
 extern s32 func_800F6CC8(s32);
-extern void func_800F5A00(s32, f32 *);
+extern void character_getCoords(s32, f32 *);
 extern f32 func_800EFC7C(f32 *, f32 *);
 typedef struct {
     f32 dy[8];
@@ -111,14 +111,14 @@ Actor *cheggproximity_entrypoint_1(s32 param_0, void *param_1, f32 *velocity, s3
 s32 func_808000A8_cheggproximity(Actor *actor, s32 msg, s32 param_2)
 {
     EggProximityState *base;
-    base = func_80100094(actor, 0);
+    base = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x4F:
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return 1;
         case 0x45:
         case 0x78:
-            ((EggProximityExplosion *) func_80100094(actor, 1))->flag = 1;
+            ((EggProximityExplosion *) actor_getAdditionalMem(actor, 1))->flag = 1;
             break;
         case 0x40:
             func_80800718_cheggproximity(actor, 6);
@@ -150,13 +150,13 @@ void func_808001CC_cheggproximity(actor) Actor *actor;
     f32 pos[3];
     f32 unk_0[3];
 
-    base = func_80100094(actor, 0);
-    *(f32 *) (base + 0x28) -= func_800D8FF8();
-    interval = func_800F10B4(*(f32 *) (base + 0x30), 0, 2.0f, 0.0333f, 0.1f);
+    base = actor_getAdditionalMem(actor, 0);
+    *(f32 *) (base + 0x28) -= time_getDelta();
+    interval = ml_map_f(*(f32 *) (base + 0x30), 0, 2.0f, 0.0333f, 0.1f);
     _suegg_entrypoint_20(actor, unk_0);
     while (0.0f >= *(f32 *) (base + 0x28)) {
         *(f32 *) (base + 0x28) += interval;
-        func_800EE7F8(pos, actor->position);
+        ml_vec3f_copy(pos, actor->position);
         _fxegg_entrypoint_5(actor->position, unk_0, actor->scale);
     }
 }
@@ -170,7 +170,7 @@ void cheggproximity_entrypoint_2(u8 *param_0)
 
     egg = func_80106790();
     egg_ref = egg;
-    owner = (s32) *(s16 *) ((s8 *) func_80100094(egg, 0) + 0x3A);
+    owner = (s32) *(s16 *) ((s8 *) actor_getAdditionalMem(egg, 0) + 0x3A);
     _cheggsplode_entrypoint_1(&egg_ref, owner,
                               _gcegg_entrypoint_0((u32) *(u32 *) ((s8 *) param_0 + 0x24) >> 0x16));
     _suegg_entrypoint_4(egg_ref, 0);
@@ -189,7 +189,7 @@ void func_80800510_cheggproximity();
 // Update: dispatches on the current state (unk70_10).
 void func_80800330_cheggproximity(Actor *actor)
 {
-    u8 *base = func_80100094(actor, 0);
+    u8 *base = actor_getAdditionalMem(actor, 0);
     u8 *prox;
 
     switch (actor->unk70_10) {
@@ -215,13 +215,13 @@ void func_80800330_cheggproximity(Actor *actor)
             break;
     }
     if (((ProximityFlags1834 *) base)->triggered && !((ProximityFlags1834 *) base)->unk_39_40) {
-        prox = func_80100094(actor, 1);
+        prox = actor_getAdditionalMem(actor, 1);
         if (*(s32 *) (prox + 0xA8))
-            func_80101180(0x2C4, 0x74, actor->unk0);
+            event_sendToActorsOfType(0x2C4, 0x74, actor->unk0);
         if (actor->unk70_10 == 6)
             _chbaddiesetup_entrypoint_1(_cheggproximity_entrypoint_2, actor->unk0);
         else
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
     }
 }
 
@@ -229,7 +229,7 @@ int func_8080048C_cheggproximity(actor, base)
 s32 actor;
 f32 base[3];
 {
-    if (func_800EEEA8(actor + 0x28) != 0) {
+    if (ml_vec3f_is_zero(actor + 0x28) != 0) {
         func_80800718_cheggproximity(actor, 3);
         return;
     }
@@ -243,7 +243,7 @@ f32 base[3];
 void func_80800510_cheggproximity(f32 actor[3], u8 *base)
 {
     int is_null;
-    if (func_800EEEA8((void *) ((char *) actor + 0x28)) != 0) {
+    if (ml_vec3f_is_zero((void *) ((char *) actor + 0x28)) != 0) {
         func_80800718_cheggproximity(actor, 3);
         return;
     }
@@ -260,10 +260,10 @@ void func_80800510_cheggproximity(f32 actor[3], u8 *base)
 
 void func_80800588_cheggproximity(Actor *actor, Actor *base)
 {
-    if (*(s32 *) ((u8 *) func_80100094(actor, 1) + 0xA4) == 0) {
+    if (*(s32 *) ((u8 *) actor_getAdditionalMem(actor, 1) + 0xA4) == 0) {
         func_80800874_cheggproximity(actor);
         if (!func_80800BF4_cheggproximity(actor) &&
-            func_800D9078((f32 *) ((u8 *) base + 0x30))) {
+            timer_reachedZero((f32 *) ((u8 *) base + 0x30))) {
             func_80800718_cheggproximity(actor, 4);
         }
     }
@@ -271,10 +271,10 @@ void func_80800588_cheggproximity(Actor *actor, Actor *base)
 
 void func_808005EC_cheggproximity(Actor *actor, Actor *base)
 {
-    if (*(s32 *) ((u8 *) func_80100094(actor, 1) + 0xA4) == 0) {
+    if (*(s32 *) ((u8 *) actor_getAdditionalMem(actor, 1) + 0xA4) == 0) {
         func_80800874_cheggproximity(actor);
         if (!func_80800BF4_cheggproximity(actor) &&
-            func_800D9078((f32 *) ((u8 *) base + 0x30))) {
+            timer_reachedZero((f32 *) ((u8 *) base + 0x30))) {
             func_80800718_cheggproximity(actor, 5);
         }
     }
@@ -303,7 +303,7 @@ void func_808006A4_cheggproximity(Actor *actor, EggProximityState *base)
     u8 *prox;
     s32 player;
 
-    prox = func_80100094(actor, 1);
+    prox = actor_getAdditionalMem(actor, 1);
     player = *(s32 *) (prox + 0xA0);
     func_80800874_cheggproximity(actor);
     func_80800AFC_cheggproximity(actor);
@@ -316,8 +316,8 @@ void func_808006A4_cheggproximity(Actor *actor, EggProximityState *base)
 void func_80800718_cheggproximity(actor, new_state) Actor *actor;
 s32 new_state;
 {
-    u8 *base = func_80100094(actor, 0);
-    ProximityEggPayload921 *prox = func_80100094(actor, 1);
+    u8 *base = actor_getAdditionalMem(actor, 0);
+    ProximityEggPayload921 *prox = actor_getAdditionalMem(actor, 1);
     s32 i;
 
     func_80101FDC(actor, new_state);
@@ -329,11 +329,11 @@ s32 new_state;
             _sueggmove_entrypoint_6(actor, -3000.0f, -22000.0f);
             break;
         case 3:
-            func_8010A590(actor);
+            actor_enableCollision(actor);
             prox->dialog = 1;
             _suegg_entrypoint_23(actor);
             *(f32 *) (base + 0x30) = 1.0f;
-            func_80101180(0x2C4, 0x73, actor->unk0);
+            event_sendToActorsOfType(0x2C4, 0x73, actor->unk0);
             break;
         case 4:
             *(f32 *) (base + 0x30) = 3.5f;
@@ -362,14 +362,14 @@ void func_80800874_cheggproximity(actor) Actor *actor;
     f32 dist;
     f32 dy;
 
-    base = func_80100094(actor, 0);
-    prox = func_80100094(actor, 1);
+    base = actor_getAdditionalMem(actor, 0);
+    prox = actor_getAdditionalMem(actor, 1);
     best = -1;
-    for (i = 0; i < func_800F5898(); i++) {
+    for (i = 0; i < character_getMaxCharacters(); i++) {
         state = -1;
         if ((actor->unk70_10 != 3 || i != base->owner) && prox->flag == 0) {
             if (func_800F6438(i) && !func_800F6CC8(i)) {
-                func_800F5A00(i, player_pos);
+                character_getCoords(i, player_pos);
                 dist = func_800EFC7C(player_pos, actor->position);
                 dy = player_pos[1] - actor->position[1];
                 prox->dist[i] = dist;
@@ -419,16 +419,16 @@ void func_80800AFC_cheggproximity(actor) Actor *actor;
     EggPlayerTimers1559 *prox;
     s32 i;
 
-    prox = func_80100094(actor, 1);
+    prox = actor_getAdditionalMem(actor, 1);
     if (prox->flag == 0) {
-        for (i = 0; i < func_800F5898(); i++) {
+        for (i = 0; i < character_getMaxCharacters(); i++) {
             if (prox->state[i] != -1) {
                 if (prox->prev_state[i] == -1) {
                     prox->rumble_timer[i] = 1.0f;
-                    _bamotor_entrypoint_0(func_800F53D0(i), 1.0f, 0.25f);
-                } else if (func_800D9078(&prox->rumble_timer[i])) {
+                    _bamotor_entrypoint_0(character_getPlayerState(i), 1.0f, 0.25f);
+                } else if (timer_reachedZero(&prox->rumble_timer[i])) {
                     prox->rumble_timer[i] = 1.0f;
-                    _bamotor_entrypoint_0(func_800F53D0(i), 1.0f, 0.25f);
+                    _bamotor_entrypoint_0(character_getPlayerState(i), 1.0f, 0.25f);
                 }
             }
         }
@@ -441,15 +441,15 @@ Actor *actor;
     ProximityEggState *prox;
     s32 player;
 
-    prox = func_80100094(actor, 1);
+    prox = actor_getAdditionalMem(actor, 1);
     player = prox->player;
     if (player >= 0 && prox->states[player] == 2) {
-        if (((ProximityEggState *) func_80100094(actor, 1))->dialog) {
-            func_80101180(0x2C4, 0x74, actor->unk0, player);
+        if (((ProximityEggState *) actor_getAdditionalMem(actor, 1))->dialog) {
+            event_sendToActorsOfType(0x2C4, 0x74, actor->unk0, player);
         }
         func_800F7664(player, 0x45, 1);
         _sueggmisc_entrypoint_2(actor->position, 6);
-        func_800FFAB0(actor);
+        actor_mark_delete(actor);
         return 1;
     }
     return 0;

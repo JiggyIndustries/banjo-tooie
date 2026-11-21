@@ -37,8 +37,8 @@ void func_80800000_chheggy(Actor *actor, Unk80100094 *path_data, s32 index)
 // Number of eggs the player has handed over.
 s32 func_8080006C_chheggy(void)
 {
-    return (func_800DA298(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE) != 0 ? 1 : 0) +
-           (func_800DA298(FLAG_3E5_SNS_EGG_ACQUIRED_PINK) != 0 ? 1 : 0);
+    return (flag_getValue(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE) != 0 ? 1 : 0) +
+           (flag_getValue(FLAG_3E5_SNS_EGG_ACQUIRED_PINK) != 0 ? 1 : 0);
 }
 
 // Walks along the current spline; returns nonzero when finished.
@@ -95,10 +95,10 @@ void func_8080015C_chheggy(Actor *actor)
             unk_0 = func_80101E14(actor, 0.46f) != 0 || func_80101E14(actor, 0.54f) != 0 ||
                    func_80101E14(actor, 0.6f) != 0;
             if (func_80101E14(actor, 0.035f) != 0) {
-                func_800EE7F8(emit_pos, actor->position);
+                ml_vec3f_copy(emit_pos, actor->position);
                 has_emit = 1;
             } else if (func_80101E14(actor, 0.92f) != 0) {
-                func_800EE7F8(emit_pos, actor->position);
+                ml_vec3f_copy(emit_pos, actor->position);
                 has_emit = 1;
             }
     }
@@ -109,8 +109,8 @@ void func_8080015C_chheggy(Actor *actor)
         func_800EEC30(vec_b, 25.0f, actor->rotation[1] - 180.0f, 150.0f);
         func_800BA930(emitter_a, (s16) vec_a[0], (s16) vec_a[1], (s16) vec_a[2], vec_b[0], vec_b[1], vec_b[2]);
         func_800BA930(emitter_b, (s16) vec_a[0], (s16) vec_a[1], (s16) vec_a[2], vec_b[0], vec_b[1], vec_b[2]);
-        func_800EF334(vec_a, -0.5f);
-        func_800EF334(vec_b, -0.5f);
+        ml_vec3f_apply_scale(vec_a, -0.5f);
+        ml_vec3f_apply_scale(vec_b, -0.5f);
         func_800BA450(emitter_a, (s16) vec_a[0], -0xC8, (s16) vec_a[2], vec_b[0], -0x190, vec_b[2]);
         func_800BA450(emitter_b, (s16) vec_a[0], -0xC8, (s16) vec_a[2], vec_b[0], -0x190, vec_b[2]);
         func_800BABB8(emitter_a, emit_pos, NULL, 1.0f, D_80801E38_chheggy);
@@ -121,7 +121,7 @@ void func_8080015C_chheggy(Actor *actor)
     }
     if (func_800C0638() == 0) {
         if (unk_0 != 0) {
-            func_800C4140(((func_800DC0C0() < 0.5f) ? 0x674 : 0x675) + 0x7FEBB800, actor->position,
+            func_800C4140(((rand_f() < 0.5f) ? 0x674 : 0x675) + 0x7FEBB800, actor->position,
                           0x0FA00064);
         }
         if (unk_1 != 0) {
@@ -180,7 +180,7 @@ void func_808007D4_chheggy(Actor *actor, s32 arg1, s32 arg2)
 
 void func_8080087C_chheggy(Actor *actor)
 {
-    if ((actor->actorData[4] != 0) && (func_800DA298(FLAG2_64B_UNK) != 0)) {
+    if ((actor->actorData[4] != 0) && (flag_getValue(FLAG2_64B_UNK) != 0)) {
         _capod_entrypoint_3(0);
         actor->actorData[4] = 0;
     }
@@ -196,7 +196,7 @@ void func_808008C4_chheggy(Actor *actor)
     s32 num_found;
     f32 spline_pos;
 
-    path_data = func_80100094(actor, 0);
+    path_data = actor_getAdditionalMem(actor, 0);
     num_found = _gccubesearch_entrypoint_9(0x299, path_props, 6);
     for (i = 0; i < num_found; i++) {
         _gspropctrl_entrypoint_11(
@@ -209,7 +209,7 @@ void func_808008C4_chheggy(Actor *actor)
         _gspropctrl_entrypoint_11(path_props[i], &spline_pos);
         path_data->unk48[path_index] = _glsplinefind_entrypoint_3(&spline_pos);
     }
-    func_800EE7F8(&path_data->unk3C, actor->position);
+    ml_vec3f_copy(&path_data->unk3C, actor->position);
 }
 
 // Per-frame update: egg-handling state machine.
@@ -226,14 +226,14 @@ void func_808009DC_chheggy(Actor *actor)
 
     switch (actor->unk70_10) {
         case 7:
-            if (func_800D90A4(&actor->unk58) != 0) {
+            if (timer_reachedZero_dupe(&actor->unk58) != 0) {
                 func_80800ECC_chheggy(actor, 8);
             }
             break;
 
         case 8:
-            aux_data = func_80100094(actor, 1U);
-            path_data = func_80100094(actor, 0U);
+            aux_data = actor_getAdditionalMem(actor, 1U);
+            path_data = actor_getAdditionalMem(actor, 0U);
             egg = _subaddiefind_entrypoint_2(actor->actorData[7], 0);
             if (egg != NULL) {
                 if (actor->unk3C != NULL) {
@@ -243,22 +243,22 @@ void func_808009DC_chheggy(Actor *actor)
             if (_subaddieitem_entrypoint_3(actor, path_data->unk0[actor->actorData[7] == 0x515 ? 3 : 4].f,
                                            aux_data) != 0) {
                 if (actor->actorData[7] == 0x515) {
-                    func_800DA524(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE);
+                    flag_setValueFalse(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE);
                     actor->unk64_20 = 1;
-                    if (func_800DA298(FLAG_3E5_SNS_EGG_ACQUIRED_PINK) != 0) {
+                    if (flag_getValue(FLAG_3E5_SNS_EGG_ACQUIRED_PINK) != 0) {
                         func_80800ECC_chheggy(actor, 6);
                     } else {
                         func_80800ECC_chheggy(actor, 9);
                     }
                 } else {
-                    func_800DA524(FLAG_3E5_SNS_EGG_ACQUIRED_PINK);
+                    flag_setValueFalse(FLAG_3E5_SNS_EGG_ACQUIRED_PINK);
                     actor->unk64_19 = 1;
                     func_80800ECC_chheggy(actor, 9);
                 }
             }
             break;
         case 10:
-            if (func_800D90A4(&actor->unk58) != 0) {
+            if (timer_reachedZero_dupe(&actor->unk58) != 0) {
                 func_80800ECC_chheggy(actor, 0xB);
             }
             break;
@@ -269,12 +269,12 @@ void func_808009DC_chheggy(Actor *actor)
             }
             break;
         case 13:
-            walk_data = func_80100094(actor, 0U);
+            walk_data = actor_getAdditionalMem(actor, 0U);
             walk_t = func_80101F24(actor);
             if (walk_t < 0.035f) {
                 walk_t = 0.0f;
             } else if (walk_t <= 0.16f) {
-                walk_t = func_800F10B4(func_80101F24(actor), 0.035f, 0.16f, 0.0f, 1.0f);
+                walk_t = ml_map_f(func_80101F24(actor), 0.035f, 0.16f, 0.0f, 1.0f);
             } else {
                 walk_t = 1.0f;
                 func_80800ECC_chheggy(actor, 0xE);
@@ -287,18 +287,18 @@ void func_808009DC_chheggy(Actor *actor)
             }
             break;
         case 15:
-            carry_data = func_80100094(actor, 0U);
+            carry_data = actor_getAdditionalMem(actor, 0U);
             if (func_80101F24(actor) <= 0.92f) {
-                carry_t = func_800F10B4(func_80101F24(actor), 0.84f, 0.92f, 0.0f, 1.0f);
+                carry_t = ml_map_f(func_80101F24(actor), 0.84f, 0.92f, 0.0f, 1.0f);
             } else {
                 carry_t = 1.0f;
                 func_80800ECC_chheggy(actor, 0x10);
             }
             func_800EFE50(actor->position, (u8 *) carry_data + 0x64, (u8 *) carry_data + 0x70, carry_t);
-            func_800D1804(0x52);
+            inventory_decrementValue(0x52);
             break;
         case 16:
-            if (func_800D90A4(&actor->unk58) != 0) {
+            if (timer_reachedZero_dupe(&actor->unk58) != 0) {
                 func_80800ECC_chheggy(actor, 0x11);
             }
             func_80102BAC(actor, 0.2f, 0.1f, 8.0f);
@@ -313,12 +313,12 @@ void func_808009DC_chheggy(Actor *actor)
                                     func_80103EAC(actor) * 0.8f, 0xE);
             if (_subaddiedialog_entrypoint_6(actor->position, (s32) actor->rotation[1], 0x258U, 0x3CU,
                                              0) != 0) {
-                if ((func_800DA298(FLAG_3E4_SNS_EGG_HATCHED_BLUE) == 0) &&
-                    (func_800DA298(FLAG_3E6_SNS_EGG_HATCHED_PINK) == 0)) {
+                if ((flag_getValue(FLAG_3E4_SNS_EGG_HATCHED_BLUE) == 0) &&
+                    (flag_getValue(FLAG_3E6_SNS_EGG_HATCHED_PINK) == 0)) {
                     dialog_id = 0x1546;
-                } else if ((func_800DA298(FLAG_3E4_SNS_EGG_HATCHED_BLUE) != 0) &&
-                           (func_800DA298(FLAG_3E6_SNS_EGG_HATCHED_PINK) != 0)) {
-                    if (func_800DA298(FLAG_3E7_SNS_EGG_HATCHED_YELLOW) != 0) {
+                } else if ((flag_getValue(FLAG_3E4_SNS_EGG_HATCHED_BLUE) != 0) &&
+                           (flag_getValue(FLAG_3E6_SNS_EGG_HATCHED_PINK) != 0)) {
+                    if (flag_getValue(FLAG_3E7_SNS_EGG_HATCHED_YELLOW) != 0) {
                         dialog_id = 0x1549;
                     } else {
                         dialog_id = 0x1548;
@@ -333,10 +333,10 @@ void func_808009DC_chheggy(Actor *actor)
             break;
     }
     func_8080015C_chheggy(actor);
-    if (((func_800DA298(FLAG_3E4_SNS_EGG_HATCHED_BLUE) == 0) ||
-         (func_800DA298(FLAG_3E6_SNS_EGG_HATCHED_PINK) == 0)) &&
+    if (((flag_getValue(FLAG_3E4_SNS_EGG_HATCHED_BLUE) == 0) ||
+         (flag_getValue(FLAG_3E6_SNS_EGG_HATCHED_PINK) == 0)) &&
         (_glcutDll_entrypoint_20() == 0)) {
-        func_800D1824(0x52);
+        inventory_showValue(0x52);
     }
 }
 
@@ -348,7 +348,7 @@ void func_80800ECC_chheggy(Actor *actor, s32 state)
 
     s32 item_handle;
 
-    path_data = func_80100094(actor, 0U);
+    path_data = actor_getAdditionalMem(actor, 0U);
     if (actor->unk70_10 == 8) {
         egg_ref = _subaddiefind_entrypoint_2(actor->actorData[7], 0);
         if (egg_ref != NULL) {
@@ -358,16 +358,16 @@ void func_80800ECC_chheggy(Actor *actor, s32 state)
     }
     switch (state) {
         case 1:
-            func_80800000_chheggy(actor, func_80100094(actor, 0U), 0);
-            func_800DA544(FLAG_3E8_FTT_IoH_HEGGY);
+            func_80800000_chheggy(actor, actor_getAdditionalMem(actor, 0U), 0);
+            flag_setValueTrue(FLAG_3E8_FTT_IoH_HEGGY);
             func_80800750_chheggy(actor, actor->unk0, 8, 0x40);
             break;
         case 3:
             _subaddiedialog_entrypoint_11(actor->unk0, 0x153CU, 0xEU, actor->position, 0xCBU);
             break;
         case 4:
-            if ((func_800DA298(FLAG_3E4_SNS_EGG_HATCHED_BLUE) != 0) ||
-                (func_800DA298(FLAG_3E6_SNS_EGG_HATCHED_PINK) != 0)) {
+            if ((flag_getValue(FLAG_3E4_SNS_EGG_HATCHED_BLUE) != 0) ||
+                (flag_getValue(FLAG_3E6_SNS_EGG_HATCHED_PINK) != 0)) {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x153EU, 0xEU, actor->position, 0xCBU);
             } else {
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x153DU, 0xEU, actor->position, 0xCBU);
@@ -377,14 +377,14 @@ void func_80800ECC_chheggy(Actor *actor, s32 state)
             _subaddiedialog_entrypoint_11(actor->unk0, 0x153FU, 0xEU, actor->position, 0xCBU);
             break;
         case 6:
-            if (func_800DA298(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE) != 0) {
+            if (flag_getValue(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE) != 0) {
                 actor->actorData[7] = 0x515;
             } else {
                 actor->actorData[7] = 0x516;
             }
             func_80800000_chheggy(actor, path_data, actor->actorData[7] == 0x515 ? 1 : 2);
             func_80800750_chheggy(actor, actor->unk0,
-                                  func_800DA298(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE) != 0 ? 3 : 1, 0x40);
+                                  flag_getValue(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE) != 0 ? 3 : 1, 0x40);
             break;
         case 7:
             func_80090734(2, path_data->unk0[actor->actorData[7] == 0x515 ? 3 : 4].f);
@@ -398,7 +398,7 @@ void func_80800ECC_chheggy(Actor *actor, s32 state)
             func_80108B04(actor, 0U);
             break;
         case 9:
-            func_80800000_chheggy(actor, func_80100094(actor, 0U), 0);
+            func_80800000_chheggy(actor, actor_getAdditionalMem(actor, 0U), 0);
             break;
         case 10:
             func_80090734(2, path_data->unk0[actor->actorData[7] == 0x515 ? 1 : 2].f);
@@ -409,9 +409,9 @@ void func_80800ECC_chheggy(Actor *actor, s32 state)
             _subaddiedialog_entrypoint_11(actor->unk0, 0x1540U, 0xEU, actor->position, 0xCBU);
             break;
         case 12:
-            func_800F82D4(func_800F54E4(), 2);
+            func_800F82D4(character_getActiveIndex(), 2);
             if (actor->unk64_20) {
-                if (func_800DA298(FLAG_3E4_SNS_EGG_HATCHED_BLUE) != 0) {
+                if (flag_getValue(FLAG_3E4_SNS_EGG_HATCHED_BLUE) != 0) {
                     actor->unk3C = path_data->unk48[6];
                     func_801058C4(actor, path_data->unk48[4], 500.0f, 1U);
                     actor->unk64_20 = 0;
@@ -431,8 +431,8 @@ void func_80800ECC_chheggy(Actor *actor, s32 state)
         case 13:
             func_80105634(actor);
             actor->unk58 = 1.0f;
-            func_800EE7F8(path_data->unk64, actor->position);
-            func_800EE7F8(path_data->unk70, func_80106790(actor->unk3C)->position);
+            ml_vec3f_copy(path_data->unk64, actor->position);
+            ml_vec3f_copy(path_data->unk70, func_80106790(actor->unk3C)->position);
             if (actor->unk64_20) {
                 func_808006C4_chheggy(actor, actor->unk0, 4, 0x30);
             } else {
@@ -442,7 +442,7 @@ void func_80800ECC_chheggy(Actor *actor, s32 state)
         case 15:
             func_8010114C(actor->unk3C, 0x18, 0);
             actor->unk58 = 1.0f;
-            func_800EE7F8(path_data->unk64, actor->position);
+            ml_vec3f_copy(path_data->unk64, actor->position);
             if (actor->unk64_20) {
                 func_800C7A68(func_800D7520(path_data->unk48[1]), 0.0f, path_data->unk70);
             } else if (actor->unk64_19) {
@@ -451,16 +451,16 @@ void func_80800ECC_chheggy(Actor *actor, s32 state)
             break;
         case 16:
             actor->unk58 = 2.0f;
-            actor->unk54 = func_8010CD50(actor, func_800F54E4());
+            actor->unk54 = func_8010CD50(actor, character_getActiveIndex());
             break;
         case 17:
-            func_800F82D4(func_800F54E4(), 0);
+            func_800F82D4(character_getActiveIndex(), 0);
             if (actor->unk64_20) {
-                func_800DA544(FLAG_3E4_SNS_EGG_HATCHED_BLUE);
+                flag_setValueTrue(FLAG_3E4_SNS_EGG_HATCHED_BLUE);
                 func_800D3EF4(0xC);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1541U, 0xEU, actor->position, 0xCBU);
             } else {
-                func_800DA544(FLAG_3E6_SNS_EGG_HATCHED_PINK);
+                flag_setValueTrue(FLAG_3E6_SNS_EGG_HATCHED_PINK);
                 func_800C7074(0x32, 1);
                 _subaddiedialog_entrypoint_11(actor->unk0, 0x1542U, 0xEU, actor->position, 0xCBU);
             }
@@ -497,9 +497,9 @@ s32 func_80801570_chheggy(Actor *actor, s32 msg, s32 param)
                 func_80800ECC_chheggy(actor, 0x14);
                 return 1;
             }
-            if (func_800DA298(FLAG_3E8_FTT_IoH_HEGGY) != 0) {
-                if ((func_800DA298(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE) != 0) ||
-                    (func_800DA298(FLAG_3E5_SNS_EGG_ACQUIRED_PINK) != 0)) {
+            if (flag_getValue(FLAG_3E8_FTT_IoH_HEGGY) != 0) {
+                if ((flag_getValue(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE) != 0) ||
+                    (flag_getValue(FLAG_3E5_SNS_EGG_ACQUIRED_PINK) != 0)) {
                     func_80800ECC_chheggy(actor, 1);
                     return 1;
                 }
@@ -513,7 +513,7 @@ s32 func_80801570_chheggy(Actor *actor, s32 msg, s32 param)
                 case 1:
                     func_808007D4_chheggy(actor, 2, 0);
                     _subaddiedialog_entrypoint_11(
-                        actor->unk0, func_800DA298(FLAG_3E8_FTT_IoH_HEGGY) != 0 ? 0x153B : 0x153A,
+                        actor->unk0, flag_getValue(FLAG_3E8_FTT_IoH_HEGGY) != 0 ? 0x153B : 0x153A,
                         0xEU, actor->position, 0xCBU);
                     return 1;
                 case 6:
@@ -557,7 +557,7 @@ s32 func_80801570_chheggy(Actor *actor, s32 msg, s32 param)
                     func_800C7074(0x32, 1);
                     return 1;
                 case 0x1543:
-                    func_800DA544(GFLAG_C0B_JINJO_IN_MULTIPLAYER);
+                    flag_setValueTrue(GFLAG_C0B_JINJO_IN_MULTIPLAYER);
                     return 1;
                 case 0x153C:
                     func_80800ECC_chheggy(actor, 0x13);
@@ -565,7 +565,7 @@ s32 func_80801570_chheggy(Actor *actor, s32 msg, s32 param)
                     return 1;
             }
         case 0x3D:
-            path_data = func_80100094(actor, 0U);
+            path_data = actor_getAdditionalMem(actor, 0U);
             egg =
                 func_80108528(0x517, &path_data->unk0[actor->actorData[7] == 0x515 ? 3 : 4], 0, &actor);
             actor->unk3C = egg->unk0;
@@ -630,9 +630,9 @@ s32 func_80801A00_chheggy(Actor *actor, s32 msg, s32 param)
             }
             break;
         case 0x3D:
-            func_800DA544(FLAG_581_PHYSICAL_IoH_HeggySplitUpCoverBroken);
+            flag_setValueTrue(FLAG_581_PHYSICAL_IoH_HeggySplitUpCoverBroken);
             _chskeletonexplode_entrypoint_7(actor, actor->position);
-            func_8010A570(actor);
+            actor_disableCollision(actor);
             func_8010A624(actor);
             return 1;
         case 0xF:

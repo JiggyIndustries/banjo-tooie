@@ -12,11 +12,11 @@ extern s32 D_80135A40;
 // Ids of the 3 aux music tracks (0 = free slot).
 extern s32 D_80135A20[];
 extern s32 func_800CBBE0();
-extern f32 func_800EEAD4(void *, void *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern s32 func_800EFFB4(void *, f32, void *);
+extern f32 ml_vec3f_distance(void *, void *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern s32 position_isWithinRangeOf(void *, f32, void *);
 extern s32 _gcmapsects_entrypoint_7(void *);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern s32 D_80123F68[];
 extern s32 D_80124004[];
 extern s32 D_8012401C[];
@@ -78,7 +78,7 @@ extern FDC58Entry *D_80135A08;
 extern u8 D_801359E8[];
 extern u8 D_801359EC[];
 extern s32 D_80135A2C;
-extern void func_8008FE68(f32 *);
+extern void activePlayer_getCoords(f32 *);
 extern s32 func_800CBC00(s32);
 extern s32 func_800CCEF4(f32 *, void *, void *, s32, s32);
 extern s32 func_800FCCD4();
@@ -144,7 +144,7 @@ typedef struct {
 } AudioRecord;
 extern s16 D_80123E5E[][4];
 extern AudioRecord D_80123E64[];
-extern s32 func_800EA05C(void);
+extern s32 map_getCurrent(void);
 extern void func_800C3648(u8, s32);
 extern void func_800C3058(u8, s32);
 extern void func_800C3A40(u8, f32, f32, f32);
@@ -270,7 +270,7 @@ void func_800FD2A0(u8 *pos, s32 variant)
         // Ambient volume scales with the distance to a fixed point.
         case 14:
             volume =
-                func_800F10B4(func_800EEAD4(pos, &D_801241F4), 2500.0f, 3500.0f, 0.8f, 0.0f);
+                ml_map_f(ml_vec3f_distance(pos, &D_801241F4), 2500.0f, 3500.0f, 0.8f, 0.0f);
             // Matching: the extra copy of the volume is needed for the match.
             volume_copy = volume;
             func_800FEDC4(0, 2, volume, 1.75f);
@@ -279,7 +279,7 @@ void func_800FD2A0(u8 *pos, s32 variant)
         case 21:
             func_800FEDC4(
                 0, 4,
-                func_800F10B4(func_800EEAD4(pos, &D_80124200), 2500.0f, 5000.0f, 1.0f, 0.0f),
+                ml_map_f(ml_vec3f_distance(pos, &D_80124200), 2500.0f, 5000.0f, 1.0f, 0.0f),
                 1.75f);
             return;
         case 23:
@@ -289,7 +289,7 @@ void func_800FD2A0(u8 *pos, s32 variant)
         case 20:
             func_800FEDC4(
                 0, 2,
-                func_800F10B4(func_800EEAD4(pos, &D_8012420C), 2500.0f, 3500.0f, 0.5f, 0.0f),
+                ml_map_f(ml_vec3f_distance(pos, &D_8012420C), 2500.0f, 3500.0f, 0.5f, 0.0f),
                 1.75f);
             return;
         // States 17-19 keep the previous map section when the query returns -1.
@@ -376,7 +376,7 @@ void func_800FD2A0(u8 *pos, s32 variant)
             (s32 *) D_80135A04 = (s32 *) &D_80124010;
             return;
         case 8:
-            if (func_800DA298(0x9F0) != 0) {
+            if (flag_getValue(0x9F0) != 0) {
                 func_800FCFB0(1, 0x50, (s32 *) D_80123E84, variant, 1.75f);
             } else {
                 func_800FCFB0(0, 0x4F, (s32 *) D_80123E84, variant, 1.75f);
@@ -398,14 +398,14 @@ void func_800FD2A0(u8 *pos, s32 variant)
         // Advances or retreats the blend by delta time inside or outside the test region.
         // This is threshold gating, not a clamp: one step may cross 0 or 0.5.
         case 15:
-            if (func_800DA298(0x360)) {
-                if (func_800EFFB4(pos, 1750.0f, &D_80124218)) {
+            if (flag_getValue(0x360)) {
+                if (position_isWithinRangeOf(pos, 1750.0f, &D_80124218)) {
                     if (D_80135A44 < 0.5f) {
-                        D_80135A44 += func_800D8FF8();
+                        D_80135A44 += time_getDelta();
                     }
                 } else {
                     if (D_80135A44 > 0.0f) {
-                        D_80135A44 -= func_800D8FF8();
+                        D_80135A44 -= time_getDelta();
                     }
                 }
                 if (D_80135A44 > 0.0f) {
@@ -463,7 +463,7 @@ void func_800FDC58(s32 variant)
     if (D_801359C0.FDC58State.value_16 == 0)
         return;
     if (D_801359C0.FDC58State.value_3C > 0.0f) {
-        D_801359C0.FDC58State.value_3C -= func_800D8FF8();
+        D_801359C0.FDC58State.value_3C -= time_getDelta();
     }
     if (func_80090200() == 0)
         return;
@@ -477,7 +477,7 @@ void func_800FDC58(s32 variant)
             D_80135A04 = &D_80123E84[D_801359C0.FDC58State.value_22];
         } else
             D_80135A04 = 0;
-        func_8008FE68(pos);
+        activePlayer_getCoords(pos);
         // Clear the in-use marks; func_800FCFB0 re-marks the slots still wanted this frame.
         for (i = 0; i < 3; i++)
             D_80135A3C[i] = 0;
@@ -506,7 +506,7 @@ void func_800FDC58(s32 variant)
                         D_80135A04 = D_80124064;
                         break;
                     case 12:
-                        if (func_800DA298(0x360))
+                        if (flag_getValue(0x360))
                             D_80135A04 = &D_801241CC;
                         break;
                     case 13:
@@ -520,14 +520,14 @@ void func_800FDC58(s32 variant)
                         D_80135A04 = D_8012419C;
                         break;
                     case 16:
-                        if (func_800DA298(0x3B) && !func_800DA298(0x43)) {
+                        if (flag_getValue(0x3B) && !flag_getValue(0x43)) {
                             func_800FCFB0(0, 0x9A, D_80123E84, variant, 1.75f);
                             D_80135A04 = &D_80124010;
                         } else
                             D_80135A04 = D_80124124;
                         break;
                     case 17:
-                        if (func_800DA298(0x3B) && !func_800DA298(0x43)) {
+                        if (flag_getValue(0x3B) && !flag_getValue(0x43)) {
                             func_800FCFB0(0, 0x9A, D_80123E84, variant, 1.75f);
                             D_80135A04 = &D_80124010;
                         }
@@ -718,7 +718,7 @@ void func_800FE740(void)
 {
     s32 unk_0;
 
-    unk_0 = func_800EA05C();
+    unk_0 = map_getCurrent();
     if (D_80135A10[6] != 0) {
         D_80135A10[6] = 0;
     }
@@ -764,12 +764,12 @@ void func_800FE844(u32 param_0)
 
 void func_800FE850()
 {
-    func_800DA544(FLAG2_674_UNK);
+    flag_setValueTrue(FLAG2_674_UNK);
 }
 
 void func_800FE870()
 {
-    func_800DA544(FLAG2_675_UNK);
+    flag_setValueTrue(FLAG2_675_UNK);
 }
 
 u8 func_800FE890()
@@ -974,7 +974,7 @@ int func_800FED90(s32 id)
 void func_800FEDC4(s32 slot, s32 sound_id, f32 volume, f32 fade_time)
 {
     if (sound_id == D_801359C0.AudioState.field_36[slot] && sound_id != 0) {
-        func_800C3648(D_801359C0.AudioState.field_34[slot], func_800EA05C());
+        func_800C3648(D_801359C0.AudioState.field_34[slot], map_getCurrent());
         func_800C3058(D_801359C0.AudioState.field_34[slot],
                       (s32) (D_80123E5E[sound_id][0] * volume));
         return;

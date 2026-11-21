@@ -33,7 +33,7 @@ typedef struct {
     u8 unk_12 : 1;
     u8 pad_2;
 } StoredPropRecord;
-extern void func_800EE8CC(f32 *, void *);
+extern void ml_vec3s_to_vec3i(f32 *, void *);
 extern s32 func_800BDBC4(f32 *);
 extern void *func_800E9A24(s32);
 typedef struct {
@@ -238,7 +238,7 @@ void gspropsDll_entrypoint_3(void *prop)
     s32 cube;
     f32 pos[3];
     StoredPropRecord *stored;
-    func_800EE8CC(pos, prop);
+    ml_vec3s_to_vec3i(pos, prop);
     cube = func_800BDBC4(pos);
     stored = func_800E9A24(cube);
     aligned4_memcpy(stored, prop, 0x14);
@@ -254,7 +254,7 @@ void gspropsDll_entrypoint_4(u8 *prop)
     f32 pos[3];
     u8 *stored;
 
-    func_800EE8CC(pos, prop + 4);
+    ml_vec3s_to_vec3i(pos, prop + 4);
     cube = func_800BDBC4(pos);
     stored = func_800E98C0(cube);
     aligned4_memcpy(stored, prop, 12);

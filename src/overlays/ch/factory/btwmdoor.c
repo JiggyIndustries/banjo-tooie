@@ -2,9 +2,9 @@
 // near a washer, otherwise stays shut, and Mr Tannoy comments on the first approach.
 #include "common.h"
 
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_80103EF4(Actor *);
-extern s32 func_800D91EC(f32 *, f32);
+extern s32 timer_reachedValueInc(f32 *, f32);
 extern s32 D_80800320_chfactorybtwmdoor[];
 extern s32 D_8080032C_chfactorybtwmdoor[];
 extern s32 D_80800338_chfactorybtwmdoor[];
@@ -13,7 +13,7 @@ extern int D_80800344_chfactorybtwmdoor[];
 void func_80800000_chfactorybtwmdoor(f32 *data)
 {
     data[13] = data[2];
-    if ((func_8010C500() != 0) && (func_800F64A4(func_800F54E4(), 0x40) != 0)) {
+    if ((func_8010C500() != 0) && (character_includedInTransformMask(character_getActiveIndex(), 0x40) != 0)) {
         // Matching: empty block needed for the match.
         if (data) {
         }
@@ -28,10 +28,10 @@ void func_80800068_chfactorybtwmdoor(Actor *door)
 {
     switch (door->unk70_10) {
         case 1:
-            if (func_800D90A4(&((f32 *) door->actorData)[3]) != 0) {
+            if (timer_reachedZero_dupe(&((f32 *) door->actorData)[3]) != 0) {
                 ((f32 *) door->actorData)[3] = 0.5f;
                 if ((func_8010C500(door) != 0) && (door->unk58 != 3.0f)) {
-                    if (func_800F64A4(func_800F54E4(), 0x40) != 0) {
+                    if (character_includedInTransformMask(character_getActiveIndex(), 0x40) != 0) {
                         if (!door->unk74_30) {
                             _subaddiedialog_entrypoint_11(door->unk0, 0x1336, 7,
                                                           door->position, 0xA3);
@@ -48,7 +48,7 @@ void func_80800068_chfactorybtwmdoor(Actor *door)
                         _chmrtannoy_entrypoint_0();
                     }
                 } else if (((func_8010C500(door) == 0) ||
-                            (func_800F64A4(func_800F54E4(), 0x40) == 0)) &&
+                            (character_includedInTransformMask(character_getActiveIndex(), 0x40) == 0)) &&
                            (door->unk58 != 0.0f)) {
                     _subaddieaudioquick_entrypoint_2(door, door->position,
                                                      &D_80800338_chfactorybtwmdoor);
@@ -57,7 +57,7 @@ void func_80800068_chfactorybtwmdoor(Actor *door)
             }
             break;
         case 2:
-            if (func_800D91EC(&door->unk58, 3.0f) != 0) {
+            if (timer_reachedValueInc(&door->unk58, 3.0f) != 0) {
                 ((f32 *) door->actorData)[3] = 0.5f;
                 _subaddieaudioloop_entrypoint_2(door);
                 _subaddieaudioquick_entrypoint_2(door, door->position,
@@ -69,7 +69,7 @@ void func_80800068_chfactorybtwmdoor(Actor *door)
             }
             break;
         case 3:
-            if (func_800D90A4(&door->unk58) != 0) {
+            if (timer_reachedZero_dupe(&door->unk58) != 0) {
                 ((f32 *) door->actorData)[3] = 0.5f;
                 _subaddieaudioloop_entrypoint_2(door);
                 _subaddieaudioquick_entrypoint_2(door, door->position,
@@ -82,7 +82,7 @@ void func_80800068_chfactorybtwmdoor(Actor *door)
     }
     *(f32 *) ((s8 *) door + 8) =
         (f32) (((f32 *) door->actorData)[7] +
-               func_800F10B4(door->unk58, 0.0f, 3.0f, 0.0f, func_80103EF4(door)));
+               ml_map_f(door->unk58, 0.0f, 3.0f, 0.0f, func_80103EF4(door)));
 }
 
 int chfactorybtwmdoor_entrypoint_0()

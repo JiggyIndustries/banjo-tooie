@@ -18,10 +18,10 @@ extern void func_8008B188(AnimCtrl *, s32);
 extern void anctrl_setSubrange(AnimCtrl *, f32, f32);
 extern s32 _gcstatusDll_entrypoint_13(s32);
 extern void _gcstatusDll_entrypoint_3(s32, s32);
-extern u8 *func_800D674C(s32);
+extern u8 *asset_load(s32);
 extern void func_800963C0(PlayerState *, f32 *);
 extern f32 sqrtf(f32);
-extern void func_800EE84C(f32 *, s32 *);
+extern void ml_vec3i_to_vec3f(f32 *, s32 *);
 extern s32 func_800F36D4(s32 *, s32 *);
 extern void baflag_clear(Actor *, s32);
 extern void baflag_set(Actor *, s32);
@@ -82,7 +82,7 @@ extern void func_800A0D94();
 extern void _bsfirstp_entrypoint_10();
 extern AnimCtrl *baanim_getAnimCtrlPtr();
 extern void bs_setState();
-extern void *func_800F53D0();
+extern void *character_getPlayerState();
 extern void func_8009B7C0();
 extern void func_8009337C();
 extern void func_800936E8();
@@ -130,7 +130,7 @@ typedef struct {
 } FirstPersonProjection;
 extern f32 func_800A8AF0(s32);
 extern f32 func_80013B7C(f32, f32);
-extern f32 func_80013728(f32);
+extern f32 ml_absNormalizeAngle_f(f32);
 extern int D_8080ABF0_bsfirstp[];
 extern int D_8080A890_bsfirstp[];
 extern s16 D_8080AFFC_bsfirstp[][4];
@@ -172,13 +172,13 @@ extern void func_80094430(u8 *, f32);
 extern void _badeathmatch_entrypoint_8(u8 *, f32);
 extern void func_80094C0C(void);
 extern void _badeathmatch_entrypoint_5(void *param_0, int param_1, int param_2);
-extern s32 func_800F1574(f32 *, f32);
+extern s32 ml_timer_update(f32 *, f32);
 extern s32 D_8080B474_bsfirstp[];
 extern s32 D_8080B484_bsfirstp[];
-extern void func_800EFA4C(f32 *, f32, f32, f32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern f32 func_800EEF94(f32 *);
-extern void func_800EF368(f32 *, f32);
+extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
+extern void ml_vec3f_set_length(f32 *, f32);
 extern u8 _bsfirstp_entrypoint_12[];
 extern s32 func_8009E6EC();
 extern s32 D_8080B494_bsfirstp[];
@@ -187,15 +187,15 @@ extern f32 D_8080B4AC_bsfirstp[];
 extern f32 D_8080B4B8_bsfirstp[];
 extern f32 D_8080B4C4_bsfirstp[];
 extern f32 func_8009BFCC(PlayerState *);
-extern void func_800EF334(f32 *, f32);
+extern void ml_vec3f_apply_scale(f32 *, f32);
 extern void func_800EF8BC(f32 *, f32 *, f32);
 extern void func_800EF934(f32 *, f32 *, f32);
 extern void _bsfirstp_entrypoint_13(void);
 extern void func_8009E4E0(PlayerState *, s32, void *);
 extern void func_8009E154(PlayerState *, s32, f32 *);
 extern f32 func_8009E138(PlayerState *, s32);
-extern PlayerState *func_800F53E4(s32);
-extern f32 func_800EEB40(f32 *, f32 *);
+extern PlayerState *character_getPlayerStateBounded(s32);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern s32 D_8080B4D0_bsfirstp[];
 typedef struct {
     s16 local_0;
@@ -230,13 +230,13 @@ extern void func_8009BDAC(PlayerState *, f32);
 extern f32 baphysics_get_target_horizontal_velocity(PlayerState *);
 extern f32 func_8009BB18(PlayerState *);
 extern f32 yaw_get();
-extern f32 func_800EEFFC(f32 *);
-extern f32 func_800F0E00(f32, f32);
+extern f32 ml_vec2f_magnitude(f32 *);
+extern f32 ml_max_f(f32, f32);
 typedef struct {
     u8 pad0[0x2C];
     f32 unk2C;
 } FirstPersonScaleView;
-extern f32 func_8009BB5C(PlayerState *);
+extern f32 baphysics_get_horizontal_velocity(PlayerState *);
 extern f32 func_800138D0(f32);
 typedef struct {
     f32 unk0;
@@ -329,7 +329,7 @@ typedef struct {
 } FirstPersonCameraOffset;
 extern void func_800E0050(u8 *, f32, s32, f32 *);
 extern s32 D_8080B5D0_bsfirstp[];
-extern f32 func_800F0D50(f32, f32, f32);
+extern f32 ml_clamp_f(f32, f32, f32);
 extern void func_800A2CE8(PlayerState *, f32, s32);
 typedef struct FirstPersonAimLimits {
     u8 pad_0[0x168];
@@ -366,7 +366,7 @@ typedef struct {
     f32 local_4;
 } FirstPersonAcceleration;
 extern f32 func_800F1CF0(f32 *, f32 *);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 extern f32 func_80013970(f32);
 typedef struct {
     u8 pad_0[0x30];
@@ -379,7 +379,7 @@ typedef struct {
 extern void *func_8009370C(PlayerState *);
 extern void func_800E0AF0(void *, f32);
 extern void *func_80092AD8(PlayerState *);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern void func_8010D930(s32, s32, s32, void *);
 extern s32 _baeggcursor_entrypoint_9(void *);
 extern s32 _baeggcursor_entrypoint_2(void *);
@@ -391,8 +391,8 @@ typedef struct {
     f32 second;
     f32 third;
 } FirstPersonValues;
-extern void func_800EF1B8(f32 *, f32, f32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void _bamotor_entrypoint_0(PlayerState *, f32, f32);
 extern f32 func_800F212C(f32, f32);
 extern f32 func_80013AA0(f32);
@@ -403,8 +403,8 @@ extern f32 func_80013A5C(f32);
 extern f32 func_800137D4(f32);
 extern f32 func_8001395C(f32);
 extern f32 func_80013788(f32);
-extern f32 func_80013788_noarg();
-extern f32 func_800137C4_noarg();
+extern f32 ml_cos2f();
+extern f32 ml_sinf();
 typedef struct {
     f32 local_0;
     f32 local_1;
@@ -421,12 +421,12 @@ typedef struct {
     f32 unk4;
     f32 unk8[3];
 } FpSpring;
-extern void func_800EF04C(f32 *, f32 *);
-extern void func_800EF3DC(f32 *, f32 *);
+extern void ml_vec3f_add(f32 *, f32 *);
+extern void ml_vec3f_subtract(f32 *, f32 *);
 extern f32 func_800FF060(f32, f32 *, f32, f32, f32, f32);
-extern f32 func_800137AC(f32);
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EFA20(f32 *, f32 *, f32);
+extern f32 ml_cosf(f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_getScaledVec3f(f32 *, f32 *, f32);
 extern f32 func_80013B70(f32, f32, f32);
 typedef struct {
     u8 pad_0[0x1F0];
@@ -435,8 +435,8 @@ typedef struct {
     f32 local_1;
     f32 local_2;
 } FirstPersonIntegrator1517;
-extern void func_8009C128(s32, f32 *);
-extern f32 func_800EEAA4(f32 *, f32 *);
+extern void player_getCoords(s32, f32 *);
+extern f32 ml_vec3f_dot_product(f32 *, f32 *);
 typedef struct {
     u8 pad_0[0x24C];
     f32 local_0;
@@ -456,9 +456,9 @@ typedef struct {
     u8 pad_2[4];
     s32 unk50;
 } FirstpAim1828;
-extern f32 func_800137F4(f32);
-extern f32 func_800EF030(f32 *);
-extern void func_800EE7B4(f32 *, f32 *, f32 *, f32);
+extern f32 ml_sin2f(f32);
+extern f32 ml_vec2f_magnitude_sq(f32 *);
+extern void ml_vec3f_scaled_sum(f32 *, f32 *, f32 *, f32);
 void func_80800858_bsfirstp();
 int func_808019B0_bsfirstp();
 void func_80801C74_bsfirstp();
@@ -623,7 +623,7 @@ void func_80800190_bsfirstp(Actor *actor)
 
     fp = *(u8 **) ((char *) actor + 0x188);
     func_80800858_bsfirstp(actor, 0);
-    func_800EFD24(fp + 0x2C);
+    ml_vec3f_clear(fp + 0x2C);
     *(f32 *) ((char *) fp + 0x50) = 0.0f;
 }
 
@@ -737,7 +737,7 @@ int func_8080053C_bsfirstp(Actor *actor)
     s32 fp;
     fp = *(s32 *) ((char *) actor + 0x188);
     func_808004F8_bsfirstp(actor);
-    func_800EFD24(fp + 0x38);
+    ml_vec3f_clear(fp + 0x38);
 }
 
 // Matching: the second parameter is dead and overwritten before use; it only acts as a holder.
@@ -752,14 +752,14 @@ void func_8080056C_bsfirstp(PlayerState *player, f32 *fp)
     fp = *(f32 **) ((u8 *) player + 0x188);
     factor = func_800D9004();
     func_8009B4D0(player, vec);
-    func_800EF3DC(vec, fp + 0x2C / 4);
+    ml_vec3f_subtract(vec, fp + 0x2C / 4);
     func_808004F8_bsfirstp(player);
-    func_800EF04C(vec, fp + 0x2C / 4);
-    func_800EF334(vec, 1.0f / factor);
+    ml_vec3f_add(vec, fp + 0x2C / 4);
+    ml_vec3f_apply_scale(vec, 1.0f / factor);
     fp[0x38 / 4] += (vec[0] - fp[0x38 / 4]) * 0.2f;
     fp[0x40 / 4] += (vec[2] - fp[0x40 / 4]) * 0.2f;
     {
-        speed = func_80806170_bsfirstp(player, func_800EEFFC(fp + 0x38 / 4));
+        speed = func_80806170_bsfirstp(player, ml_vec2f_magnitude(fp + 0x38 / 4));
         along = func_800F1CF0(fp + 0x38 / 4, fp + 0x2C / 4);
         across = sqrtf(1.0f - along * along);
         fp[0x44 / 4] = func_800F0DC0(speed * along, 1.0f);
@@ -786,7 +786,7 @@ void func_808006DC_bsfirstp(PlayerState *player)
     scaled = side * 0.75f;
     amp = scaled < fwd ? fwd : scaled;
     if (amp != 0.0f) {
-        *(f32 *) (fp + 0x54) = func_800136E4(*(f32 *) (fp + 0x54) + amp * 12.5f);
+        *(f32 *) (fp + 0x54) = ml_normalizeAngle_f(*(f32 *) (fp + 0x54) + amp * 12.5f);
         sine = func_80013970(*(f32 *) (fp + 0x54));
         *(f32 *) (fp + 0x58) = sine * amp;
     } else {
@@ -796,7 +796,7 @@ void func_808006DC_bsfirstp(PlayerState *player)
     scaled = fwd * 0.75f;
     amp = scaled < side ? side : scaled;
     if (amp != 0.0f) {
-        *(f32 *) (fp + 0x5C) = func_800136E4(*(f32 *) (fp + 0x5C) + amp * 25.0f);
+        *(f32 *) (fp + 0x5C) = ml_normalizeAngle_f(*(f32 *) (fp + 0x5C) + amp * 25.0f);
         sine = func_80013970(*(f32 *) (fp + 0x5C));
         *(f32 *) (fp + 0x60) = sine * amp;
     } else {
@@ -1020,12 +1020,12 @@ void func_80801000_bsfirstp(player) PlayerState *player;
     func_800E0ACC(pose);
     func_800E0AF0(pose, 1.0f);
     vert[0] = func_800F0DC0(func_80806130_bsfirstp(player), 80.0f);
-    rate = func_800F1214(func_8080613C_bsfirstp(player), 360.0f, 720.0f);
+    rate = ml_mapNormal_f(func_8080613C_bsfirstp(player), 360.0f, 720.0f);
     func_80805380_bsfirstp((f32 *) (fp + 0x50), vert[0], rate, rate * (1.0f / 24.0f));
     vert[0] = *(f32 *) (fp + 0x50);
-    vert[1] = func_80013728(*(f32 *) (fp + 0xCC) + vert[0]);
+    vert[1] = ml_absNormalizeAngle_f(*(f32 *) (fp + 0xCC) + vert[0]);
     horiz[0] = *(f32 *) (fp + 0x20C);
-    horiz[1] = func_80013728(*(f32 *) (fp + 0xC8) + *(f32 *) (fp + 0x20C));
+    horiz[1] = ml_absNormalizeAngle_f(*(f32 *) (fp + 0xC8) + *(f32 *) (fp + 0x20C));
     switch (*(s32 *) fp) {
         case 1:
         case 5: {
@@ -1100,7 +1100,7 @@ case 0:
         u8 *data;
         f32 heading;
         data = func_80802484_bsfirstp();
-        func_8009C128(player, out_pos);
+        player_getCoords(player, out_pos);
         *((f32 *) (((s8 *) out_pos) + 4)) =
             (f32) ((*((f32 *) (((s8 *) data) + 8))) + (*((f32 *) (((s8 *) out_pos) + 4))));
         *((f32 *) (((s8 *) out_rot) + 0)) = 0.0f;
@@ -1549,8 +1549,8 @@ case 5:
         x_offset = 152.0f - cursor[0];
         scale = aspect * 0.75f;
         x_offset *= scale;
-        proj->output[1] = func_80013728(func_80013B7C(x_offset, 152.0f));
-        proj->output[0] = func_80013728(func_80013B7C(114.0f - cursor[1], 114.0f));
+        proj->output[1] = ml_absNormalizeAngle_f(func_80013B7C(x_offset, 152.0f));
+        proj->output[0] = ml_absNormalizeAngle_f(func_80013B7C(114.0f - cursor[1], 114.0f));
     }
 
     int func_80802438_bsfirstp(player, value)
@@ -1733,7 +1733,7 @@ case 5:
 
         value = ((u8 *) D_8080AC94_bsfirstp)[row * 5 + column - 0x92];
         func_800A18C8(player, value);
-        func_800A1870(player, value);
+        player_setCurrentHealth(player, value);
     }
 
     s32 func_80802A40_bsfirstp(PlayerState *player, s32 index)
@@ -1956,20 +1956,20 @@ void func_80802F20_bsfirstp(PlayerState *player)
                     func_808030E0_bsfirstp(player, 1);
                 break;
             case 1:
-                if (func_800F1574((f32 *) (state + 0xDC), delta))
+                if (ml_timer_update((f32 *) (state + 0xDC), delta))
                     *(s16 *) (state + 0xE0) = 0;
                 if (*(s16 *) (state + 0xD4))
                     func_808030E0_bsfirstp(player, 2);
                 break;
             case 2:
-                if (func_800F1574((f32 *) (state + 0xD8), delta))
+                if (ml_timer_update((f32 *) (state + 0xD8), delta))
                     *(s16 *) (state + 0xE0) = 1;
-                if (func_800F1574((f32 *) (state + 0xDC), delta))
+                if (ml_timer_update((f32 *) (state + 0xDC), delta))
                     *(s16 *) (state + 0xE0) = 0;
                 break;
             case 3:
-                func_800F1574((f32 *) (state + 0xD8), delta);
-                func_800F1574((f32 *) (state + 0xDC), delta);
+                ml_timer_update((f32 *) (state + 0xD8), delta);
+                ml_timer_update((f32 *) (state + 0xDC), delta);
                 *(s16 *) (state + 0xD4) = 0;
 
 }
@@ -2132,14 +2132,14 @@ void bsfirstp_entrypoint_10(s32 egg)
     f32 unk_0[3];
     f32 direction[3];
 
-    player = (PlayerState *) func_800F53D0();
+    player = (PlayerState *) character_getPlayerState();
     state = (u8 *) player->kazfly;
     entry = (u8 *) func_808027A8_bsfirstp(*(s16 *) (state + 0xE8));
     func_808035EC_bsfirstp(player, origin, direction);
-    func_800EF368(direction, 90.0f);
-    func_800EE780(unk_0, origin, direction);
-    func_800EF368(direction, *(f32 *) (entry + 4));
-    func_800EF1B8(direction, yaw_get(player) - 90.0f, *(f32 *) (state + 0x1D4) * 0.33f);
+    ml_vec3f_set_length(direction, 90.0f);
+    ml_vec3f_sum(unk_0, origin, direction);
+    ml_vec3f_set_length(direction, *(f32 *) (entry + 4));
+    ml_translateAngleDist(direction, yaw_get(player) - 90.0f, *(f32 *) (state + 0x1D4) * 0.33f);
     func_8009E0AC(player, 0);
     func_80802A40_bsfirstp(player, *(s16 *) (state + 0xE8));
     func_8009E0AC(player, 1);
@@ -2160,14 +2160,14 @@ void func_808035EC_bsfirstp(PlayerState *player, f32 *out_pos, f32 *out_dir)
     table = func_80802484_bsfirstp(player);
     _baeggcursor_entrypoint_3(player, &cursor[0], &cursor[1]);
     func_800C5008(func_800A4C68(player), cursor, unk_0);
-    func_800EFA4C(unk_2, unk_0[0], unk_0[1], 100.0f);
+    ml_vec3f_assign_value(unk_2, unk_0[0], unk_0[1], 100.0f);
     func_800C4E58(func_800A4C68(player), unk_2, unk_1);
     func_800A4CE8(player, out_pos);
-    func_800EFB24(out_dir, unk_1, out_pos);
+    ml_getdiff_vec3f(out_dir, unk_1, out_pos);
     func_8009C15C(player, out_pos);
-    out_dir[1] += table[0x12] * 2.5f / func_800EEF94(out_dir);
+    out_dir[1] += table[0x12] * 2.5f / ml_vec3f_magnitude(out_dir);
     out_pos[1] += table[0x12];
-    func_800EF368(out_dir, 1.0f);
+    ml_vec3f_set_length(out_dir, 1.0f);
 }
 
 void func_808036F0_bsfirstp(u8 *player)
@@ -2232,11 +2232,11 @@ void bsfirstp_entrypoint_12(s32 unk_0)
     u8 *state;
     f32 position[3];
 
-    player = func_800F53D0();
+    player = character_getPlayerState();
     if (bs_getCurrentState(player) == 0xD9) {
         state = (*(u8 **) ((s8 *) (player) + (0x188)));
         (*(s32 *) ((s8 *) (state) + (0x114))) = _ch1pfreeze_entrypoint_1(unk_0);
-        func_8009C128(player, position);
+        player_getCoords(player, position);
         func_8010D930(7, -1, position, &D_8080B4A4_bsfirstp);
         _batimer_set(player, 0, 5.0f);
     }
@@ -2262,22 +2262,22 @@ void bsfirstp_entrypoint_13(PlayerState *player, f32 *out_vec, s16 mode)
         mode = 2;
     switch (mode) {
         case 1:
-            func_800EE7F8(out_vec, D_8080B4AC_bsfirstp);
+            ml_vec3f_copy(out_vec, D_8080B4AC_bsfirstp);
             break;
         case 2:
-            func_800EE7F8(out_vec, D_8080B4B8_bsfirstp);
+            ml_vec3f_copy(out_vec, D_8080B4B8_bsfirstp);
             break;
         case 3:
-            func_800EE780(midpoint, D_8080B4AC_bsfirstp, D_8080B4B8_bsfirstp);
-            func_800EF334(midpoint, 0.5f);
-            func_800EFB24(offset, D_8080B4C4_bsfirstp, midpoint);
-            func_800EF334(offset, func_80803B68_bsfirstp(player));
-            func_800EE780(out_vec, midpoint, offset);
+            ml_vec3f_sum(midpoint, D_8080B4AC_bsfirstp, D_8080B4B8_bsfirstp);
+            ml_vec3f_apply_scale(midpoint, 0.5f);
+            ml_getdiff_vec3f(offset, D_8080B4C4_bsfirstp, midpoint);
+            ml_vec3f_apply_scale(offset, func_80803B68_bsfirstp(player));
+            ml_vec3f_sum(out_vec, midpoint, offset);
     }
-    func_8009C128(player, player_pos);
+    player_getCoords(player, player_pos);
     func_800EF8BC(out_vec, out_vec, func_8009BFCC(player));
     func_800EF934(out_vec, out_vec, yaw_get(player));
-    func_800EF04C(out_vec, player_pos);
+    ml_vec3f_add(out_vec, player_pos);
 }
 
 void func_80803A84_bsfirstp(PlayerState *player)
@@ -2338,9 +2338,9 @@ void bsfirstp_entrypoint_14(PlayerState *player)
 
     func_8009E154(player, 0, own_pos);
     own_radius = func_8009E138(player, 0);
-    for (i = 0; i < func_800F5898(); i++) {
+    for (i = 0; i < character_getMaxCharacters(); i++) {
         if (i != player_index) {
-            other = func_800F53E4(i);
+            other = character_getPlayerStateBounded(i);
 
 if (other != NULL) {
     own_radius_sq = own_radius * own_radius;
@@ -2349,8 +2349,8 @@ if (other != NULL) {
     sphere_a_radius = func_8009E138(other, 2);
     sphere_b_radius = func_8009E138(other, 1);
     sphere_b_limit = sphere_b_radius * sphere_b_radius + own_radius_sq;
-    if (func_800EEB40(own_pos, sphere_a_pos) < sphere_a_radius * sphere_a_radius + own_radius_sq ||
-        func_800EEB40(own_pos, sphere_b_pos) < sphere_b_limit)
+    if (ml_vec3f_distance_sq(own_pos, sphere_a_pos) < sphere_a_radius * sphere_a_radius + own_radius_sq ||
+        ml_vec3f_distance_sq(own_pos, sphere_b_pos) < sphere_b_limit)
         func_800F7C58(i, 0x6D, player_index);
 }
 
@@ -2388,9 +2388,9 @@ else
 }
 else
 {
-    func_800A17A8(player, -damage);
+    player_affectCurrentHealth(player, -damage);
 
-if (func_800A1718(player)) { notify = 0; result = 1; }
+if (player_getCurrentHealth(player)) { notify = 0; result = 1; }
 
 else
 {
@@ -2399,13 +2399,13 @@ else
 }
 }
 if (notify)
-    func_80101180(0x2C4, 0x70, (*(s32 *) ((u8 *) player + 0x184) << 4) | unk_1);
-rumble = func_800F10B4(damage, 0.0f, 8.0f, 0.8f, 1.4f);
+    event_sendToActorsOfType(0x2C4, 0x70, (*(s32 *) ((u8 *) player + 0x184) << 4) | unk_1);
+rumble = ml_map_f(damage, 0.0f, 8.0f, 0.8f, 1.4f);
 _bamotor_entrypoint_0(player, rumble, 0.25f);
 *(s32 *) (state + 0xEC) = unk_0;
 *(s32 *) (state + 0xF0) = unk_1;
 *(s32 *) (state + 0xF4) = damage;
-func_800EE7F8((f32 *) (state + 0xF8), direction);
+ml_vec3f_copy((f32 *) (state + 0xF8), direction);
 return result;
 }
 
@@ -2532,7 +2532,7 @@ break;
 case 1:
     if (_batimer_decrement(player, 0) != 0) {
         if (func_800D3948() != 0) {
-            func_80101180(0x2C4, 0x71, ((s32 *) player)[0x61]);
+            event_sendToActorsOfType(0x2C4, 0x71, ((s32 *) player)[0x61]);
         } else {
             _basudie_entrypoint_0(player);
         }
@@ -2585,7 +2585,7 @@ break;
 case 1:
     if (_batimer_decrement(player, 0) != 0) {
         if (func_800D3948() != 0) {
-            func_80101180(0x2C4, 0x71, ((s32 *) player)[0x61]);
+            event_sendToActorsOfType(0x2C4, 0x71, ((s32 *) player)[0x61]);
         } else {
             _basudie_entrypoint_0(player);
         }
@@ -2763,7 +2763,7 @@ case 1:
     int bsfirstp_entrypoint_18(Actor *param_0, s32 param_1)
     {
         Actor *player;
-        player = func_800F53D0(param_1);
+        player = character_getPlayerState(param_1);
         bs_setState(player, 0xC8);
         *(s32 *) ((char *) player + 0x15c) = 1;
     }
@@ -2810,7 +2810,7 @@ int func_80804B10_bsfirstp(s32 player)
     player_copy = player | 0;
     func_80807BB8_bsfirstp();
     // Matching: `^ 0` is needed for the match.
-    func_800A3410(player_copy, 9 ^ 0);
+    player_setTransformation(player_copy, 9 ^ 0);
     func_80807DD4_bsfirstp(player_copy);
     func_800936E8(player_copy, 0);
     baanim_playForDuration_onceSmooth((PlayerState *) player_copy, 0x30C, 2.0f);
@@ -2951,7 +2951,7 @@ void func_80804FD4_bsfirstp(void *player)
         func_8009DBF0(player_copy, 0x45A5, 0x3F800000);
     }
     if (baanim_isStopped(player_copy) != 0) {
-        func_800A3410(player_copy, 1);
+        player_setTransformation(player_copy, 1);
         bs_setState(player_copy, 1);
     }
 }
@@ -3078,18 +3078,18 @@ void func_80805380_bsfirstp(f32 *angle, f32 target, f32 max_speed, f32 gain)
     f32 speed;
     steps = func_800D8FEC();
     while (steps != 0) {
-        delta = func_80013728(target - *angle);
+        delta = ml_absNormalizeAngle_f(target - *angle);
         speed = delta * gain;
         if (speed != 0.0f) {
             if (speed < 0.0f)
-                speed = func_800F0D50(speed, -max_speed, -3.0f);
+                speed = ml_clamp_f(speed, -max_speed, -3.0f);
             else
-                speed = func_800F0D50(speed, 3.0f, max_speed);
+                speed = ml_clamp_f(speed, 3.0f, max_speed);
         }
         *angle += func_800F212C(speed * (1.0f / 60.0f), delta);
         steps--;
     }
-    *angle = func_80013728(*angle);
+    *angle = ml_absNormalizeAngle_f(*angle);
 }
 
 f32 func_8080549C_bsfirstp(f32 *pos, f32 vel, f32 dist, f32 *time, f32 dt)
@@ -3385,7 +3385,7 @@ void bsfirstp_entrypoint_26(player) Actor *player;
 
         case 0x6D:
             value_6d = func_80099A58(player);
-            func_800F5A00(value_6d, temp_vec);
+            character_getCoords(value_6d, temp_vec);
 
             result = func_80803CD4_bsfirstp(player, state, value_6d, 1, temp_vec);
 
@@ -3451,7 +3451,7 @@ void bsfirstp_entrypoint_26(player) Actor *player;
             break;
 
         case 0x45:
-            func_800EFD24(temp_vec_5);
+            ml_vec3f_clear(temp_vec_5);
 
             result = func_80803CD4_bsfirstp(player, state, -1, 8, temp_vec_5);
 
@@ -3463,7 +3463,7 @@ void bsfirstp_entrypoint_26(player) Actor *player;
 
         case 0x21:
         case 0x24:
-            func_800EFD24(temp_vec_6);
+            ml_vec3f_clear(temp_vec_6);
 
             result = func_80803CD4_bsfirstp(player, state, -1, 1, temp_vec_6);
 
@@ -3538,10 +3538,10 @@ void func_80806000_bsfirstp(player) PlayerState *player;
     vec[0] = *(f32 *) (state_mem + 0x1D4);
     vec[1] = 0.0f;
     vec[2] = baphysics_get_target_horizontal_velocity(player);
-    yaw_err = -func_80013728(func_8009BB18(player) - yaw_get(player));
+    yaw_err = -ml_absNormalizeAngle_f(func_8009BB18(player) - yaw_get(player));
     func_800EF934(vec, vec, yaw_err);
-    length = func_800EEFFC(vec);
-    denom = func_800F0E00(*(f32 *) (scale_view + 0x2C), length);
+    length = ml_vec2f_magnitude(vec);
+    denom = ml_max_f(*(f32 *) (scale_view + 0x2C), length);
     inv_denom = 1.0f / denom;
     vec[0] *= inv_denom;
     vec[2] *= inv_denom;
@@ -3574,7 +3574,7 @@ f32 func_8080613C_bsfirstp(void *player)
 s32 func_80806148_bsfirstp(s32 player, s32 param_1)
 {
     s32 state_mem = *(s32 *) (player + 0x188);
-    func_800EE7F8(param_1, state_mem + 0x1b8);
+    ml_vec3f_copy(param_1, state_mem + 0x1b8);
 }
 
 f32 func_80806170_bsfirstp(void *player, f32 value)
@@ -3615,12 +3615,12 @@ s32 mode;
         case 3:
             baphysics_set_gravity(player, *(f32 *) (config + 0x24));
             if (*(s32 *) (state_mem + 0x19C) != 3) {
-                func_800F3BB0(player, state_mem + 0x1A0);
-                func_800EE7F8(state_mem + 0x1AC, state_mem + 0x1A0);
+                player_getCoords_Dupe(player, state_mem + 0x1A0);
+                ml_vec3f_copy(state_mem + 0x1AC, state_mem + 0x1A0);
                 *(f32 *) (state_mem + 0x1DC) = 0.0f;
-                unk_0 = func_8009BB5C(player);
+                unk_0 = baphysics_get_horizontal_velocity(player);
                 *(f32 *) (state_mem + 0x1E4) =
-                    -func_800138D0(func_80013728(
+                    -func_800138D0(ml_absNormalizeAngle_f(
                         (*(f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x40) - yaw_get(player)) -
                         90.0f)) *
                     unk_0;
@@ -3688,7 +3688,7 @@ void func_8080649C_bsfirstp(player) PlayerState *player;
     func_800EFCD8(offset, yaw, unk_0 + unk_1);
     offset[1] = 0.0f;
     func_8009BC08(player, pos);
-    func_800EF04C(pos, offset);
+    ml_vec3f_add(pos, offset);
     func_8009B98C(player, pos);
 }
 
@@ -3716,8 +3716,8 @@ void func_80806588_bsfirstp(player) PlayerState *player;
     pos = (f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 4);
     delta = (f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x28);
     velocity = (f32 *) (*(u8 **) ((u8 *) player + 0xC8) + 0x10);
-    func_800EF04C(&F(state_mem, 0x1A0), pos);
-    func_800EF3DC(&F(state_mem, 0x1A0), orbit);
+    ml_vec3f_add(&F(state_mem, 0x1A0), pos);
+    ml_vec3f_subtract(&F(state_mem, 0x1A0), orbit);
     spring->unk4 = F(config, 0x44) * F(state_mem, 0x12C);
     spring->unk0 += func_800FF060(spring->unk4 - spring->unk0, spring->unk8, F(config, 0x4C),
                                    F(config, 0x50), F(config, 0x48), dt);
@@ -3725,16 +3725,16 @@ void func_80806588_bsfirstp(player) PlayerState *player;
     yaw = yaw_get(player);
     speed = (6.283185f * swing);
     speed *= (F(state_mem, 0x24C) * 0.0027777778f);
-    unk_0 = func_800137AC(yaw);
-    unk_1 = func_800137C4_noarg();
+    unk_0 = ml_cosf(yaw);
+    unk_1 = ml_sinf();
     F(state_mem, 0x1AC) = F(state_mem, 0x1A0) - swing * unk_0;
     F(state_mem, 0x1B0) = pos[1];
     F(state_mem, 0x1B4) = F(state_mem, 0x1A8) + swing * unk_1;
-    func_800EFB24(delta, orbit, pos);
-    func_800EE7F8(pos, orbit);
-    func_800EFA20(velocity, delta, 1.0f / dt);
+    ml_getdiff_vec3f(delta, orbit, pos);
+    ml_vec3f_copy(pos, orbit);
+    ml_getScaledVec3f(velocity, delta, 1.0f / dt);
     if (30.0f < mlAbsF(spring->unk8[0])) {
-        speed = func_800EEFFC(velocity);
+        speed = ml_vec2f_magnitude(velocity);
         yaw = func_80013B70(velocity[0], velocity[2], speed);
     }
     baphysics_set_target_horizontal_velocity(player, speed);
@@ -3787,7 +3787,7 @@ void func_8080682C_bsfirstp(player) PlayerState *player;
             pitch_delta = func_80806928_bsfirstp(player);
             break;
     }
-    bounds->local_3 = func_80013728(bounds->local_3 + pitch_delta);
+    bounds->local_3 = ml_absNormalizeAngle_f(bounds->local_3 + pitch_delta);
     min_pitch = func_80809D94_bsfirstp(player);
     min_pitch = bounds->local_2 + min_pitch;
     max_pitch = bounds->local_1;
@@ -3825,7 +3825,7 @@ PlayerState *player;
     if (aim->local_0)
         target_pitch += func_80809D94_bsfirstp(player);
     aim->local_4 = target_pitch;
-    return func_80013728(target_pitch - aim->local_5) / 12.0f;
+    return ml_absNormalizeAngle_f(target_pitch - aim->local_5) / 12.0f;
 }
 
 f32 func_808069BC_bsfirstp(player)
@@ -3834,7 +3834,7 @@ u8 *player;
     u8 *state_mem = *(u8 **) (player + 0x188);
     f32 pitch = func_80809D94_bsfirstp(player);
     *(f32 *) (state_mem + 0x208) = pitch;
-    return func_80013728(pitch - *(f32 *) (state_mem + 0x20C)) / 6.0f;
+    return ml_absNormalizeAngle_f(pitch - *(f32 *) (state_mem + 0x20C)) / 6.0f;
 }
 
 f32 func_808069FC_bsfirstp(player)
@@ -4012,7 +4012,7 @@ void func_80806EC4_bsfirstp(PlayerState *player)
     func_8080800C_bsfirstp(player);
     if (func_800D3948()) {
         handle = *(s32 *) (state_mem + 0x68);
-        func_80101180(0x2C4, 0x75, (_bababykaz_entrypoint_12(player) << 16) | (handle & 0xFFFF));
+        event_sendToActorsOfType(0x2C4, 0x75, (_bababykaz_entrypoint_12(player) << 16) | (handle & 0xFFFF));
     }
     if (_bababykaz_entrypoint_3(player)) {
         bs_setState(player, 0xA1);
@@ -4075,7 +4075,7 @@ void func_80807024_bsfirstp(PlayerState *player)
         case 0x7D:
             if (*(s32 *) ((u8 *) player + 0x158)) {
                 state_mem = (u8 *) player->kazfly;
-                unk_2 = func_800F53D0(*(s32 *) (state_mem + 0x68));
+                unk_2 = character_getPlayerState(*(s32 *) (state_mem + 0x68));
                 unk_0 = func_80099A58(player);
                 unk_3 = _badeathmatch_entrypoint_4(unk_0);
                 unk_1 = func_80099A64(player);
@@ -4087,7 +4087,7 @@ void func_80807024_bsfirstp(PlayerState *player)
         case 0x5F:
             if (*(s32 *) ((u8 *) player + 0x158)) {
                 mem_alt = (u8 *) player->kazfly;
-                unk_4 = func_800F53D0(*(s32 *) (mem_alt + 0x68));
+                unk_4 = character_getPlayerState(*(s32 *) (mem_alt + 0x68));
                 func_80802BE8_bsfirstp(unk_4, func_80099A34(player));
             }
             break;
@@ -4357,7 +4357,7 @@ void func_808078F4_bsfirstp(PlayerState *player)
     unk_0 = (u8 *) func_80802484_bsfirstp(player);
     config = (u8 *) func_80802458_bsfirstp(player);
     if (!func_800D3948()) {
-        if (func_8009EA2C()) {
+        if (bs_getDragonKazooieState()) {
             unk_1[0] = 0x726;
             unk_1[1] = 0x725;
             unk_2[0] = 0;
@@ -4640,7 +4640,7 @@ f32 *color;
     color[2] = 255.0f;
     color[1] = 255.0f;
     color[0] = 255.0f;
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     if (!(func_80096628(player) & 0x200000)) {
         func_80096604(player, verts);
         func_800965E0(player, vert_rgba);
@@ -4653,24 +4653,24 @@ f32 *color;
             color = (f32 *) ((s32) color * 1);
         }
         if (func_800F36D4(vert_rgb, vert_rgb + 3) != 0 && func_800F36D4(vert_rgb, vert_rgb + 6) != 0) {
-            func_800EE84C(color, vert_rgb);
+            ml_vec3i_to_vec3f(color, vert_rgb);
             return;
         }
         pos[1] = 0.0f;
-        func_800EFB24(to_v0, pos, verts);
+        ml_getdiff_vec3f(to_v0, pos, verts);
         to_v0[1] = 0.0f;
-        func_800EFB24(edge, verts, verts + 3);
+        ml_getdiff_vec3f(edge, verts, verts + 3);
         edge[1] = 0.0f;
-        func_800EFB24(perp, verts + 6, verts + 3);
+        ml_getdiff_vec3f(perp, verts + 6, verts + 3);
         swap = perp[0];
         perp[1] = 0.0f;
         perp[0] = -perp[2];
         perp[2] = swap;
-        denom = func_800EEAA4(to_v0, perp);
+        denom = ml_vec3f_dot_product(to_v0, perp);
         if (denom == 0.0f) {
             denom = 0.1f;
         }
-        func_800EFA4C(
+        ml_vec3f_assign_value(
             hit,
             verts[0] +
                 (((-((perp[2] * edge[2]) + ((edge[0] * perp[0]) + (edge[1] * perp[1])))) / denom) *
@@ -4679,15 +4679,15 @@ f32 *color;
             verts[2] +
                 (((-((edge[2] * perp[2]) + ((edge[0] * perp[0]) + (edge[1] * perp[1])))) / denom) *
                  to_v0[2]));
-        func_800EFB24(offset, hit, verts + 3);
-        dist = func_800EEF94(offset);
-        weight = dist / (func_800EEF94(perp) + 0.01f);
+        ml_getdiff_vec3f(offset, hit, verts + 3);
+        dist = ml_vec3f_magnitude(offset);
+        weight = dist / (ml_vec3f_magnitude(perp) + 0.01f);
         for (i = 0; i < 3; i++) {
             color[i] = (f32) vert_rgb[3 + i] + (f32) (vert_rgb[6 + i] - vert_rgb[3 + i]) * weight;
         }
-        func_800EFB24(offset, hit, verts);
-        dist = func_800EEF94(to_v0);
-        weight = 1.0f - dist / (func_800EEF94(offset) + 0.01f);
+        ml_getdiff_vec3f(offset, hit, verts);
+        dist = ml_vec3f_magnitude(to_v0);
+        weight = 1.0f - dist / (ml_vec3f_magnitude(offset) + 0.01f);
         for (i = 0; i < 3; i++) {
             color[i] = color[i] + ((f32) vert_rgb[i] - color[i]) * weight;
         }
@@ -4702,7 +4702,7 @@ void func_808084AC_bsfirstp(f32 *color, f32 amount)
 
     average = ((color[0] + color[1]) + color[2]) * 0.3333333433f;
     for (i = 0; i != 3; i++) {
-        color[i] = func_800F1214(amount, average, color[i]);
+        color[i] = ml_mapNormal_f(amount, average, color[i]);
     }
 }
 
@@ -4747,7 +4747,7 @@ s16 *out;
 
 int func_80808630_bsfirstp(s32 player)
 {
-    if (func_800C6E38(0x1A) && bakey_pressed(player, 9)) {
+    if (ability_getValue(0x1A) && bakey_pressed(player, 9)) {
         return 1;
     }
     return 0;
@@ -4837,7 +4837,7 @@ void func_808088D0_bsfirstp(PlayerState *player)
     }
     func_80803B58_bsfirstp(
         player,
-        func_80013970((func_800F0D50(anctrl_getAnimTimer(anim_ctrl), 0.285f, 0.8f) - 0.285f) *
+        func_80013970((ml_clamp_f(anctrl_getAnimTimer(anim_ctrl), 0.285f, 0.8f) - 0.285f) *
                       1.9417477f * 180.0f));
     bs_setState(player, next_state);
 }
@@ -5016,7 +5016,7 @@ Actor *player;
 {
     f32 pos[4];
     if (bakey_pressed(player, 8)) {
-        func_8009C128(player, pos);
+        player_getCoords(player, pos);
         func_801013A8(pos, 0x6F, *(u8 **) ((char *) player + 0x184));
     }
 }
@@ -5057,7 +5057,7 @@ void func_80808F38_bsfirstp(player) PlayerState *player;
             }
         }
     }
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_800F1E6C((f32 *) (fp_state + 0xF8), pos, &yaw);
     row = D_8080A650_bsfirstp[variant];
     // Matching: needed for the match.
@@ -5104,7 +5104,7 @@ void func_80809198_bsfirstp(player) PlayerState *player;
     fp_state = (FirstPersonTimer *) player->kazfly;
     switch (fp_state->local_1) {
         case 0:
-            if (func_800F1574(&fp_state->local_2, func_800D9004()))
+            if (ml_timer_update(&fp_state->local_2, func_800D9004()))
                 func_8080911C_bsfirstp(player, 1);
             break;
         case 1:
@@ -5131,10 +5131,10 @@ void func_80809250_bsfirstp(player)PlayerState *player;
     anim_ctrl = baanim_getAnimCtrlPtr(player);
     timer = anctrl_getAnimTimer(anim_ctrl);
     anim_id = anctrl_getIndex(anim_ctrl);
-    anim_data = func_800D674C(anim_id);
+    anim_data = asset_load(anim_id);
     func_800E0050(anim_data, timer, 3, rot_sample);
     cam_offset = (FirstPersonCameraOffset *) func_80802484_bsfirstp(player);
-    func_8009C128(player, cam_pos);
+    player_getCoords(player, cam_pos);
     cam_pos[1] += cam_offset->local_1;
     cam_rot[0] = -rot_sample[0];
     cam_rot[1] = rot_sample[1] + yaw_get(player) + 180.0f;
@@ -5337,7 +5337,7 @@ PlayerState *player;
     }
     if (lo != hi) {
         rel = level - lo;
-        level = func_800F0D50(rel / (hi - lo), 0.0f, 1.0f);
+        level = ml_clamp_f(rel / (hi - lo), 0.0f, 1.0f);
     } else
         level = 1.0f;
     lo = *(f32 *) (fp_state + 0x21C);
@@ -5468,7 +5468,7 @@ void func_80809AF8_bsfirstp(PlayerState *player, f32 param_1, f32 param_2, f32 p
     func_808052A4_bsfirstp(&extra_step, &yaw_state->local_1);
     delta_yaw = step + extra_step;
     yaw = yaw_get(player);
-    new_yaw = func_800136E4(yaw + delta_yaw);
+    new_yaw = ml_normalizeAngle_f(yaw + delta_yaw);
     yaw_setIdeal(player, new_yaw);
     yaw_set(player, new_yaw);
 }
@@ -5487,7 +5487,7 @@ s32 player;
 {
     if (func_80093DF4(player, 2) != 0 && func_800936F4(player) != 0 &&
         func_8009239C(player) != 0) {
-        func_80093E18(player, func_800A7180());
+        func_80093E18(player, graphics_getGraphicsBuffer());
     }
 }
 
@@ -5610,9 +5610,9 @@ else if (unk_2 > 0.75f)
 s32 func_80809EF8_bsfirstp(f32 *pos, f32 *end, s32 unk_0)
 {
     f32 top[3];
-    func_800EE7F8(top, pos);
+    ml_vec3f_copy(top, pos);
     top[1] += 300.0f;
-    func_800EE7F8(end, pos);
+    ml_vec3f_copy(end, pos);
     end[1] += -300.0f;
     func_800BEF00(top, end, unk_0, 0x8020020);
 }
@@ -5663,21 +5663,21 @@ void func_8080A03C_bsfirstp(player) PlayerState *player;
     FirstpAim1828 *aim2;
 
     state[0] = *(u8 **) ((u8 *) player + 0x188);
-    func_800F3BB0(player, pos);
+    player_getCoords_Dupe(player, pos);
     aim = (FirstpAim1828 *) (state[0] + 0x254);
     dist = aim->unk48;
-    rot[0] = func_800137F4(yaw_get(player));
+    rot[0] = ml_sin2f(yaw_get(player));
     // Matching: second pointer variable to the same struct.
     aim2 = aim;
     rot[1] = 0.0f;
     // Matching: the target calls func_80013788 without setting f12, so it goes through a no-argument alias.
-    rot[2] = func_80013788_noarg();
-    func_800EE7B4(aim2->unk20, pos, rot, dist);
+    rot[2] = ml_cos2f();
+    ml_vec3f_scaled_sum(aim2->unk20, pos, rot, dist);
     hit = (u8 *) func_80809EF8_bsfirstp(aim2->unk20, aim2->unk2C, aim2->unk38);
     if (hit != NULL) {
         flag = *(s32 *) (hit + 8) & 0x10000000;
         aim2->unk14 = 1;
-        if (func_800EF030(aim2->unk38) > 0.01f) {
+        if (ml_vec2f_magnitude_sq(aim2->unk38) > 0.01f) {
             if (flag)
                 aim2->unk50 = 3;
             else
@@ -5692,8 +5692,8 @@ void func_8080A03C_bsfirstp(player) PlayerState *player;
         aim2->unk14 = 0;
         aim2->unk50 = 0;
     }
-    func_800EFB24(diff, aim2->unk2C, pos);
-    dist = func_80013728(func_80013B7C(diff[1], func_800EEFFC(diff)));
+    ml_getdiff_vec3f(diff, aim2->unk2C, pos);
+    dist = ml_absNormalizeAngle_f(func_80013B7C(diff[1], ml_vec2f_magnitude(diff)));
     aim2->unk44 = func_800F0DC0(dist, 30.0f);
 }
 

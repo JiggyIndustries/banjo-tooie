@@ -7,8 +7,8 @@
 // from the ROM. D_808002D0_chhotfloorsmoke is declared int[] to match the object.
 
 extern int D_808002D0_chhotfloorsmoke[];
-extern s32 func_800D9078(f32 *);
-extern f32 func_800DC178(f32, f32);
+extern s32 timer_reachedZero(f32 *);
+extern f32 rand_fBounded(f32, f32);
 extern u8 D_80800388_chhotfloorsmoke[];
 extern u8 D_80800318_chhotfloorsmoke[];
 extern u8 D_80800350_chhotfloorsmoke[];
@@ -27,7 +27,7 @@ void func_8080000C_chhotfloorsmoke(Actor *actor)
 {
     s32 map_id;
     *(u8 *) ((s8 *) actor + 0x65) = (u8) ((*(u8 *) ((s8 *) actor + 0x65) & 0xFFu) | 0x10);
-    map_id = func_800EA05C();
+    map_id = map_getCurrent();
     if (map_id != 0xD1) {
         if (map_id != 0x12B) {
             *(u16 *) ((s8 *) actor + 0x6E) = (u16) (*(u16 *) ((s8 *) actor + 0x6E) & 0xFE00);
@@ -47,7 +47,7 @@ void func_80800090_chhotfloorsmoke(Actor *actor)
             func_808000FC_chhotfloorsmoke(actor);
             break;
         case 2:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 func_80101FDC(actor, 1);
             }
     }
@@ -62,16 +62,16 @@ void func_808000FC_chhotfloorsmoke(actor) Actor *actor;
     switch (*(u32 *) ((u8 *) actor + 0x6C) & 0x1FF) {
         case 1:
             // Boiler variant only runs after flag 0x66F.
-            if (!func_800DA298(0x66F)) {
+            if (!flag_getValue(0x66F)) {
                 return;
             }
-            interval = func_800DC178(1.0f, 1.5f);
+            interval = rand_fBounded(1.0f, 1.5f);
             break;
         case 2:
-            interval = func_800DC178(1.0f, 1.5f);
+            interval = rand_fBounded(1.0f, 1.5f);
             break;
         default:
-            interval = func_800DC178(2.0f, 3.0f);
+            interval = rand_fBounded(2.0f, 3.0f);
     }
     func_800CD08C((*(u32 *) ((u8 *) actor + 0x70) >> 25) - 1, zone_pos);
     zone_pos[1] = actor->position[1];
@@ -88,15 +88,15 @@ s32 pos;
 
     // Only emit smoke when the point is on screen.
     if (func_800E3E8C(pos, 500.0f)) {
-        func_800EE7F8(low_pos, pos);
+        ml_vec3f_copy(low_pos, pos);
         low_pos[1] -= 400.0f;
-        func_800EE7F8(high_pos, pos);
+        ml_vec3f_copy(high_pos, pos);
         high_pos[1] -= 20.0f;
         func_800BABB8(0, high_pos, low_pos, 1.0f,
                       actor->unk6C_0 == 2 ? D_80800350_chhotfloorsmoke
                                           : D_80800318_chhotfloorsmoke);
     }
-    if (actor->unk64_20 && !func_800DA298(0x66F)) {
+    if (actor->unk64_20 && !flag_getValue(0x66F)) {
         _subaddieaudioquick_entrypoint_2(actor, pos, D_80800388_chhotfloorsmoke);
     }
 }

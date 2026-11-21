@@ -11,7 +11,7 @@ typedef struct {
 } BaddieJoyActorView;
 extern s32 func_80016A74(s32, s32);
 extern f32 func_800E3A80(void);
-extern f32 func_800136E4(f32);
+extern f32 ml_normalizeAngle_f(f32);
 typedef struct {
     f32 x;
     f32 y;
@@ -22,7 +22,7 @@ typedef struct {
     u32 pad_1 : 27;
 } JoyControllerSelector1408;
 extern f32 func_80013B70(f32, f32, f32);
-extern f32 func_800F13F0(f32, f32);
+extern f32 ml_min_f(f32, f32);
 extern void func_80015F28(s32, s32 *);
 extern void func_80015E80(s32, s32 *);
 typedef struct JoyControllerFlags {
@@ -50,7 +50,7 @@ s32 subaddiejoy_entrypoint_0(BaddieJoyActorView *actor, s32 fallback_yaw)
     } else {
         yaw = (s32) func_800E3A80() + yaw + 0x5A;
     }
-    return (s32) func_800136E4((f32) yaw);
+    return (s32) ml_normalizeAngle_f((f32) yaw);
 }
 
 // Tests whether the actor's controller has a button pressed.
@@ -72,7 +72,7 @@ s32 subaddiejoy_entrypoint_2(BaddieJoyActorView *actor, s32 fallback_yaw, s32 mo
     } else {
         yaw = (s32) func_800E3A80() + yaw + 0x5A;
     }
-    return (s32) func_800136E4((f32) yaw);
+    return (s32) ml_normalizeAngle_f((f32) yaw);
 }
 
 // Returns the stick magnitude clamped to 1 and writes the stick yaw into the actor.
@@ -89,8 +89,8 @@ f32 subaddiejoy_entrypoint_3(Actor *actor)
     if (magnitude != 0.0f) {
         angle = func_80013B70(stick.y, stick.x, magnitude);
         camera_yaw = func_800E3A80();
-        actor->unk54 = func_800136E4(camera_yaw + angle + 90.0f);
-        magnitude = func_800F13F0(1.0f, magnitude);
+        actor->unk54 = ml_normalizeAngle_f(camera_yaw + angle + 90.0f);
+        magnitude = ml_min_f(1.0f, magnitude);
     }
     return magnitude;
 }
@@ -160,8 +160,8 @@ f32 subaddiejoy_entrypoint_9(Actor *actor, f32 *out_yaw, s32 flags)
     magnitude = sqrtf(stick[0] * stick[0] + stick[1] * stick[1]);
     if (magnitude != 0.0f) {
         yaw =
-            func_800136E4(func_80013B70(stick[1], stick[0], magnitude) + func_800E3A80() + 90.0f);
-        magnitude = func_800F13F0(1.0f, magnitude);
+            ml_normalizeAngle_f(func_80013B70(stick[1], stick[0], magnitude) + func_800E3A80() + 90.0f);
+        magnitude = ml_min_f(1.0f, magnitude);
         if (flags & 1) {
             *out_yaw = yaw;
         }

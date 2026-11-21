@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern Actor *func_80106790(Unk80132ED0 *);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void func_80101CDC(Actor *, f32);
 typedef struct {
     f32 local_0;
@@ -1078,7 +1078,7 @@ void inantab_entrypoint_1(Unk80132ED0 *actor_ref, s32 unk_0, s32 min_value, s32 
     Actor *actor;
     actor = func_80106790(actor_ref);
     if (unk_0 == 0) {
-        func_80101CDC(actor, func_800DC178(min_value * (1.0f / 256.0f), max_value * (1.0f / 256.0f)));
+        func_80101CDC(actor, rand_fBounded(min_value * (1.0f / 256.0f), max_value * (1.0f / 256.0f)));
     }
 }
 

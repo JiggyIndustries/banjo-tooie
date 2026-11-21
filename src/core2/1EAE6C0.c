@@ -9,8 +9,8 @@ typedef struct {
     u8 unused, current, max;
 } LocalEntry;
 extern LocalEntry D_8011B640[];
-int func_800D4E7C();
-void func_800D4FB8();
+int transformation_getCurrentHealth();
+void transformation_setCurrentHealth();
 
 // With the shared-health flag set, 10 maps to 1 and 4/11 map to 0.
 s32 func_800D4DD0(s32 character)
@@ -29,7 +29,7 @@ s32 func_800D4DD0(s32 character)
     return character;
 }
 
-void func_800D4E18(s32 character, s32 delta)
+void transformation_affectCurrentHealth(s32 character, s32 delta)
 {
     if (character == 9) {
         character = 1;
@@ -37,11 +37,11 @@ void func_800D4E18(s32 character, s32 delta)
     if (delta < 0) {
         func_800FC660(0x74);
     }
-    func_800D4FB8(character, func_800D4E7C(character) + delta);
+    transformation_setCurrentHealth(character, transformation_getCurrentHealth(character) + delta);
 }
 
 // Current health.
-int func_800D4E7C(character)
+int transformation_getCurrentHealth(character)
 s32 character;
 {
     s32 idx;
@@ -53,7 +53,7 @@ s32 character;
 }
 
 // Max health.
-u8 func_800D4EB8(s32 character)
+u8 transformation_getMaxHealth(s32 character)
 {
     s32 idx;
     if (character == 9) {
@@ -64,7 +64,7 @@ u8 func_800D4EB8(s32 character)
 }
 
 // Base max health per character.
-int func_800D4EF4(s32 character)
+int transformation_getStartMaxHealth(s32 character)
 {
     switch (character - 1) {
         case 0:
@@ -101,7 +101,7 @@ int func_800D4EF4(s32 character)
     return 0;
 }
 
-func_800D4F9C(character)
+transformation_isNotSnowball(character)
 {
     if (character == 2)
         return 0;
@@ -109,7 +109,7 @@ func_800D4F9C(character)
 }
 
 // Sets current health, clamped to 0..max.
-void func_800D4FB8(character, value) s32 character;
+void transformation_setCurrentHealth(character, value) s32 character;
 s32 value;
 {
     s32 idx;
@@ -180,7 +180,7 @@ void func_800D5034(s32 param_0, s32 character)
         case 11:
             if ((param_0 == 0) != 0) {
                 new_health = max_health;
-                func_800D4FB8(character == 10 ? 11 : 10, max_health);
+                transformation_setCurrentHealth(character == 10 ? 11 : 10, max_health);
             } else {
                 new_health = (s32) D_8011B640[param_0].current / 2;
                 if (character == 10)
@@ -189,11 +189,11 @@ void func_800D5034(s32 param_0, s32 character)
                     new_health = 1;
             }
     }
-    func_800D4FB8(character, new_health);
+    transformation_setCurrentHealth(character, new_health);
 }
 
 // Initializes every entry: base health per character plus the extra honeycomb amount.
-void func_800D517C()
+void transformation_setAllMaxHealth()
 {
     u8 *entry;
     u32 *shared;
@@ -208,9 +208,9 @@ void func_800D517C()
     entry = (u8 *) D_8011B640;
     i = 0;
     do {
-        base = func_800D4EF4(i);
+        base = transformation_getStartMaxHealth(i);
         max_health = base;
-        if ((base != 0) && (func_800D4F9C(i) != 0)) {
+        if ((base != 0) && (transformation_isNotSnowball(i) != 0)) {
             max_health += extra;
         }
         i += 1;
@@ -220,7 +220,7 @@ void func_800D517C()
     } while (i != 0x14);
 }
 
-int func_800D5210(character)
+int transformation_getIcon(character)
 {
     if (character == 9) {
         character = 1;

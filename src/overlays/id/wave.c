@@ -25,7 +25,7 @@ typedef struct {
     s16 uv_t;
     f32 time;
 } WaveState48;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_800138D0(f32);
 extern f32 func_80013970(f32);
 extern void _idwave_entrypoint_0(void);
@@ -109,7 +109,7 @@ void idwave_entrypoint_3(WaveState48 *wave, s32 unk_0, s32 unk_1)
     f32 dt;
     f32 uv[2];
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     wave->time += dt;
     wave->phase_x += dt * wave->strength * 3;
     wave->phase_z += dt * (wave->strength + 0.01f) * 3;

@@ -8,15 +8,15 @@ typedef struct {
 } JigCameraState;
 extern void func_80111B8C(void *, f32, f32);
 extern void func_80115870(void *, f32);
-extern void func_800EFB24(f32 *, f32 *, f32 *);
-extern f32 func_800EEF94(f32 *);
+extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
+extern f32 ml_vec3f_magnitude(f32 *);
 extern void func_800F1A88(f32 *, f32 *);
 extern f32 func_80115358(void *, f32);
 extern void func_80115828(void *, f32, f32);
 extern f32 func_80115750(void *, f32);
 extern f32 func_80112C3C(void *, f32);
 extern void func_800EEBF0(f32 *, f32 *, f32);
-extern void func_800EE780(f32 *, f32 *, f32 *);
+extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 
 s32 ncbajig_entrypoint_0()
 {
@@ -58,8 +58,8 @@ void ncbajig_entrypoint_3(u8 *cam)
     f32 angles[2];
     func_80800028_ncbajig(cam, target);
     func_801107F0(cam, pos);
-    func_800EFB24(offset, pos, target);
-    dist = func_800EEF94(offset);
+    ml_getdiff_vec3f(offset, pos, target);
+    dist = ml_vec3f_magnitude(offset);
     func_800F1A88(offset, angles);
     dist = func_80115358(cam, dist);
     if (((f32 *) *(u8 **) (cam + 0x2C))[0] < dist)
@@ -69,7 +69,7 @@ void ncbajig_entrypoint_3(u8 *cam)
     angles[0] = func_80115750(cam, angles[0]);
     angles[1] = func_80112C3C(cam, angles[1]);
     func_800EEBF0(offset, angles, dist);
-    func_800EE780(pos, target, offset);
+    ml_vec3f_sum(pos, target, offset);
     if (func_80111CC8(cam, pos) && func_801138A0(cam) && func_801138F4(cam))
         func_80110F44(cam);
     func_80800008_ncbajig(cam, target);

@@ -10,12 +10,12 @@ s32 func_80800000_chminelightswitch(Actor *actor, s32 msg, s32 data)
 {
     switch (msg) {
         case 7:
-            if (!func_800DA298(0x673))
+            if (!flag_getValue(0x673))
                 _glcutDll_entrypoint_6(0xCF, 0x15);
             break;
         case 8:
-            if (!func_800DA298(0x673)) {
-                func_800DA544(0x673);
+            if (!flag_getValue(0x673)) {
+                flag_setValueTrue(0x673);
                 _glcutDll_entrypoint_6(0xCF, 0x15);
             }
             break;

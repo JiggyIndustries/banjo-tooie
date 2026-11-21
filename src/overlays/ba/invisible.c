@@ -20,12 +20,12 @@ void bainvisible_entrypoint_1(void *player, f32 max_speed, f32 max_turn_rate);
 
 extern void bastatetimer_clear(InvisiblePlayerView *, s32);
 extern void bastatetimer_set(InvisiblePlayerView *, s32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_8009BC08(PlayerState *, f32 *);
 extern f32 func_800EFC7C(f32 *, f32 *);
 extern void func_8009DBF0(PlayerState *, s32, f32);
 extern f32 func_800EFB8C(f32 *, f32 *);
-extern f32 func_80013728(f32);
+extern f32 ml_absNormalizeAngle_f(f32);
 extern f32 mlAbsF(f32);
 extern f32 func_800F214C(f32, f32);
 void func_808001BC_bainvisible();
@@ -95,10 +95,10 @@ void func_808001BC_bainvisible(player) u8 *player;
     u8 *part_iter;
 
     part = *(u8 **) (player + 0xA8) + 0x1C;
-    inv_dt = 1.0f / func_800D8FF8();
+    inv_dt = 1.0f / time_getDelta();
     func_8009BC08(player, &pos);
     speed_frac = func_800EFB8C(&pos, *(f32 **) (player + 0xA8)) * inv_dt;
-    func_800EE7F8(*(f32 **) (player + 0xA8), &pos);
+    ml_vec3f_copy(*(f32 **) (player + 0xA8), &pos);
     turn_frac = *(f32 *) (*(u8 **) (player + 0xA8) + 0x14);
     if (turn_frac < speed_frac) {
         speed_frac = 1.0f;
@@ -106,7 +106,7 @@ void func_808001BC_bainvisible(player) u8 *player;
         speed_frac /= turn_frac;
     }
     yaw = yaw_get(player);
-    turn_frac = mlAbsF(func_80013728(yaw - *(f32 *) (*(u8 **) (player + 0xA8) + 0xC)));
+    turn_frac = mlAbsF(ml_absNormalizeAngle_f(yaw - *(f32 *) (*(u8 **) (player + 0xA8) + 0xC)));
     *(f32 *) (*(u8 **) (player + 0xA8) + 0xC) = yaw;
     activity = turn_frac * inv_dt;
     max_turn_rate = *(f32 *) (*(u8 **) (player + 0xA8) + 0x18);
@@ -215,7 +215,7 @@ void bainvisible_entrypoint_6(void *player)
         part = *(u8 **) ((u8 *) player + 0xA8) + offset + 0x1C;
         switch (*part) {
             case 2:
-                *(f32 *) (part + 4) -= func_800D8FF8();
+                *(f32 *) (part + 4) -= time_getDelta();
                 if (*(f32 *) (part + 4) < 0.0f) {
                     func_80800000_bainvisible(player, part, 3);
                 }
@@ -227,14 +227,14 @@ void bainvisible_entrypoint_6(void *player)
                     func_8009DBF0(player, 0x65D, 1.0f);
                 }
                 if (part[0x1C]) {
-                    *(f32 *) (part + 0x18) -= func_800D8FF8();
+                    *(f32 *) (part + 0x18) -= time_getDelta();
                     if (*(f32 *) (part + 0x18) <= 0.0f) {
                         part[0x1C] = 0;
                     }
                 }
                 break;
             case 4:
-                *(f32 *) (part + 0x28) += func_800D8FF8();
+                *(f32 *) (part + 0x28) += time_getDelta();
                 progress = *(f32 *) (part + 0x28) < *(f32 *) (part + 0x2C)
                               ? *(f32 *) (part + 0x28) / *(f32 *) (part + 0x2C)
                               : 1.0f;

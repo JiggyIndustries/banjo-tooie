@@ -5,7 +5,7 @@
 typedef struct {
     f32 x, y;
 } LocalEntry;
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 
 // Evaluates a piecewise-linear curve: binary search in a sorted (x, y) table, then a
 // clamped remap between the bracketing points. Outside the table it uses the last and
@@ -32,6 +32,6 @@ f32 func_800F3780(f32 x, LocalEntry *table, s16 count)
                 hi = mid;
         }
     }
-    return func_800F10B4(x, (lo + table)->x, (hi + table)->x,
+    return ml_map_f(x, (lo + table)->x, (hi + table)->x,
                          (lo + table)->y, (hi + table)->y);
 }

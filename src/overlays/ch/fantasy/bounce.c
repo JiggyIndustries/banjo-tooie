@@ -8,7 +8,7 @@ extern int D_808000A8_chfantasybounce[];
 // Sets the actor position to a fixed world position.
 s32 func_80800000_chfantasybounce(f32 pos_out[4])
 {
-    func_800EFA4C(pos_out + 1, 0xC62C8A36, 0x4604CA00, 0xC6149236);
+    ml_vec3f_assign_value(pos_out + 1, 0xC62C8A36, 0x4604CA00, 0xC6149236);
 }
 
 int *chfantasybounce_entrypoint_0()

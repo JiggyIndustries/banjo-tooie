@@ -28,8 +28,8 @@ int func_8080003C_chspiralgrill(s32 actor, s32 msg, s32 payload)
     switch (msg) {
         case 0x40:
             unk_0 = 0x10;
-            func_800EE7F8(pos, (f32 *) ((char *) actor + 0x4));
-            func_800EF1B8(pos, *(s32 *) ((char *) actor + 0x48), 0x43960000);
+            ml_vec3f_copy(pos, (f32 *) ((char *) actor + 0x4));
+            ml_translateAngleDist(pos, *(s32 *) ((char *) actor + 0x48), 0x43960000);
             pos[1] += 120.0f;
             _chexploder_entrypoint_3(actor, pos, 0xC);
             target = _subaddiefind_entrypoint_2(0x51A, 0);
@@ -38,7 +38,7 @@ int func_8080003C_chspiralgrill(s32 actor, s32 msg, s32 payload)
             }
             _capod_entrypoint_13(target != 0 ? *target : *(s32 *) ((char *) actor + 0x0),
                                  *(s32 *) ((char *) actor + 0x0), 0x1A, unk_0);
-            func_800DA544(0x33);
+            flag_setValueTrue(0x33);
             goto block_11;
         case 0x90:
             exploder = func_80106790(func_80101080());

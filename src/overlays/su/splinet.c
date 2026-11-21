@@ -17,8 +17,8 @@ typedef struct {
     s16 count;
     u8 bits[1];
 } SplineS;
-extern f32 func_800D8FF8(void);
-extern void func_800EE7F8(f32 *, f32 *);
+extern f32 time_getDelta(void);
+extern void ml_vec3f_copy(f32 *, f32 *);
 typedef struct {
     u8 pad_0[0x44];
     f32 cur_time;
@@ -57,13 +57,13 @@ typedef struct {
     s16 unk32;
     s16 unk34;
 } SplinetHdr;
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 typedef struct {
     u8 pad[0x30];
     s16 off30;
 } SplineHdr30b;
-extern s32 func_800EEDE8(void *, void *, f32);
-extern f32 func_800EEAD4(void *, void *);
+extern s32 ml_vec3f_is_within_range(void *, void *, f32);
+extern f32 ml_vec3f_distance(void *, void *);
 extern void _mlspline_entrypoint_4(f32, s32, void *, void *);
 void func_80800D3C_susplinet_2arg();
 
@@ -128,7 +128,7 @@ s32 susplinet_entrypoint_3(SplineS *track)
 
 s32 susplinet_entrypoint_4(SplineS *track, f32 frame)
 {
-    if (track->prev_time <= frame && frame < func_800D8FF8() * 100.0f + track->cur_time) {
+    if (track->prev_time <= frame && frame < time_getDelta() * 100.0f + track->cur_time) {
         return 1;
     }
     return 0;
@@ -148,7 +148,7 @@ susplinet_entrypoint_6(u8 *track)
 
 void susplinet_entrypoint_7(f32 (*points)[3], s32 idx, f32 *out)
 {
-    func_800EE7F8(out, points[idx]);
+    ml_vec3f_copy(out, points[idx]);
 }
 
 float susplinet_entrypoint_8(float *track, int idx)
@@ -316,7 +316,7 @@ f32 func_80800620_susplinet(u8 *track, s16 *keys, f32 frame)
         keys[0] = keys[1];
     if (func_80800068_susplinet(track, keys[2]))
         keys[3] = keys[2];
-    return func_800F10B4(frame, times[keys[1]], times[keys[2]], 0.333f, 0.666f);
+    return ml_map_f(frame, times[keys[1]], times[keys[2]], 0.333f, 0.666f);
 }
 
 // Maps frame to a segment parameter through the arc-length table (30 samples) and a
@@ -351,35 +351,35 @@ f32 func_808007D0_susplinet(u8 *track, f32 frame, s16 *keys, u8 *pts)
     if (frame <= (f32) knots[keys[1]]) {
         return 0.333f;
     }
-    if (func_800EEDE8(pts + 0xC, pts + 0x18, 25.0f) != 0) {
-        return func_800F10B4(frame, (f32) knots[keys[1]], (f32) knots[keys[2]], 0.333f,
+    if (ml_vec3f_is_within_range(pts + 0xC, pts + 0x18, 25.0f) != 0) {
+        return ml_map_f(frame, (f32) knots[keys[1]], (f32) knots[keys[2]], 0.333f,
                              0.666f);
     }
     for (i = 0; i != 30; i++) {
-        _mlspline_entrypoint_4(func_800F10B4((f32) i, 0.0f, 29.0f, 0.333f, 0.666f), 4, pts,
+        _mlspline_entrypoint_4(ml_map_f((f32) i, 0.0f, 29.0f, 0.333f, 0.666f), 4, pts,
                                cur_pt);
         if (i > 0) {
-            arc_len[i] = arc_len[i - 1] + func_800EEAD4(prev_pt, cur_pt);
+            arc_len[i] = arc_len[i - 1] + ml_vec3f_distance(prev_pt, cur_pt);
         } else {
             arc_len[i] = 0.0f;
         }
-        func_800EE7F8(prev_pt, cur_pt);
+        ml_vec3f_copy(prev_pt, cur_pt);
     }
     start_speed = (f32) lens[keys[1]] * 0.01f;
     end_speed = (f32) lens[keys[2]] * 0.01f;
     duration = (f32) knots[keys[2]] - (f32) knots[keys[1]];
     mid_speed = ((((arc_len[29] * 4.0f) / duration) - start_speed) - end_speed) * 0.5f;
-    frac = func_800F10B4(frame, (f32) knots[keys[1]], (f32) knots[keys[2]], 0.0f, 1.0f);
+    frac = ml_map_f(frame, (f32) knots[keys[1]], (f32) knots[keys[2]], 0.0f, 1.0f);
     if (frac < 0.5f) {
-        speed = func_800F10B4(frame, (f32) knots[keys[1]],
+        speed = ml_map_f(frame, (f32) knots[keys[1]],
                              (f32) knots[keys[1]] + (0.5f * duration), start_speed, mid_speed);
-        half_frac = func_800F10B4(frame, (f32) knots[keys[1]], (f32) knots[keys[1]] + (0.5f * duration),
+        half_frac = ml_map_f(frame, (f32) knots[keys[1]], (f32) knots[keys[1]] + (0.5f * duration),
                           0.0f, 1.0f);
         edge_speed = start_speed;
     } else {
-        speed = func_800F10B4(frame, (f32) knots[keys[1]] + (0.5f * duration),
+        speed = ml_map_f(frame, (f32) knots[keys[1]] + (0.5f * duration),
                              (f32) knots[keys[2]], mid_speed, end_speed);
-        half_frac = func_800F10B4(frame, (f32) knots[keys[1]] + (0.5f * duration), (f32) knots[keys[2]],
+        half_frac = ml_map_f(frame, (f32) knots[keys[1]] + (0.5f * duration), (f32) knots[keys[2]],
                           0.0f, 1.0f);
         edge_speed = mid_speed;
     }
@@ -396,9 +396,9 @@ f32 func_808007D0_susplinet(u8 *track, f32 frame, s16 *keys, u8 *pts)
     while (k < 28 && arc_len[k + 1] < dist) {
         k++;
     }
-    dist = func_800F10B4(dist, arc_len[k], arc_len[k + 1], (f32) k * 0.03448275849f,
+    dist = ml_map_f(dist, arc_len[k], arc_len[k + 1], (f32) k * 0.03448275849f,
                       (f32) (k + 1) * 0.03448275849f);
-    return func_800F10B4(dist, 0.0f, 1.0f, 0.333f, 0.666f);
+    return ml_map_f(dist, 0.0f, 1.0f, 0.333f, 0.666f);
 }
 
 // Matching: `times` is a third parameter that is only written, never read on entry; it gives
@@ -447,10 +447,10 @@ void func_80800D3C_susplinet(u8 *track, f32 frame, s16 *times)
         off2 = keys[2] * 3;
         off3 = keys[3] * 3;
         for (i = 0; i < track[0x51]; i++) {
-            func_800EE7F8(pt0, (f32 *) vec_channels[i] + off0);
-            func_800EE7F8(pt1, (f32 *) vec_channels[i] + off1);
-            func_800EE7F8(pt2, (f32 *) vec_channels[i] + off2);
-            func_800EE7F8(pt3, (f32 *) vec_channels[i] + off3);
+            ml_vec3f_copy(pt0, (f32 *) vec_channels[i] + off0);
+            ml_vec3f_copy(pt1, (f32 *) vec_channels[i] + off1);
+            ml_vec3f_copy(pt2, (f32 *) vec_channels[i] + off2);
+            ml_vec3f_copy(pt3, (f32 *) vec_channels[i] + off3);
             if (i == 0 && *speeds != -1) {
                 t = func_808007D0_susplinet(track, frame, keys, pt0);
             }
@@ -541,5 +541,5 @@ void susplinet_entrypoint_19(u8 *track, s32 count, s32 vec_channels, s32 scalar_
         key_flags[i] = 0;
         speeds[i] = -1;
     }
-    func_800DA524(0x644);
+    flag_setValueFalse(0x644);
 }

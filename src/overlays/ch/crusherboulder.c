@@ -2,13 +2,13 @@
 // 0xC7), then dropped onto and ground down by the crusher inside (map 0xCB), ending in a reward.
 #include "common.h"
 
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void func_800EF5A0(f32 *, f32 *, f32, f32, f32);
 extern Vec3f D_80801388_chcrusherboulder;
 extern Vec3f D_80801394_chcrusherboulder;
 extern void _sumumbofx_entrypoint_7(void *, f32, s32, s32, f32 *, f32 *, f32 *);
 extern void func_80105A9C(Actor *, f32);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 typedef struct {
     u8 pad[0x74];
     u32 pad74 : 2;
@@ -22,15 +22,15 @@ extern void func_800BBCB8(void *param_0, int param_1, float param_2, int param_3
 extern s32 D_808014BC_chcrusherboulder[];
 extern int D_808014EC_chcrusherboulder[];
 extern f32 D_808013A0_chcrusherboulder[];
-extern s32 func_80100094(Actor *, s32);
-extern f32 func_800D8FF8(void);
-extern s32 func_800DA298(s32);
-extern void func_800DA544(s32);
+extern s32 actor_getAdditionalMem(Actor *, s32);
+extern f32 time_getDelta(void);
+extern s32 flag_getValue(s32);
+extern void flag_setValueTrue(s32);
 extern f32 _sumumbofx_entrypoint_22(s32);
 extern void _sumumbofx_entrypoint_1(Actor *, s32);
 extern void func_8010A800(Actor *, s32);
 extern void _capod_entrypoint_13(Unk80132ED0 *, s32, s32, s32);
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern u8 _subaddieaudioloop_entrypoint_7();
 extern void func_800187B4(s32, f32, f32, f32);
 extern f32 D_808013B4_chcrusherboulder[];
@@ -54,7 +54,7 @@ extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, f32 *);
 extern void func_800E1610(s32, f32, f32, f32 *);
 extern void _subaddieaudioloop_entrypoint_2(Actor *);
 extern u8 _subaddieaudioloop_entrypoint_3();
-extern void func_80101180(s32, s32, s32);
+extern void event_sendToActorsOfType(s32, s32, s32);
 extern Vec3f D_808013E0_chcrusherboulder;
 extern u8 D_808013EC_chcrusherboulder[];
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
@@ -73,7 +73,7 @@ void func_80800000_chcrusherboulder(Actor *actor, s32 arg)
     s32 unk_0;
     f32 *pos;
 
-    fx = func_80100094(actor, 1);
+    fx = actor_getAdditionalMem(actor, 1);
     rot[0] = -actor->rotation[0];
     rot[1] = actor->rotation[1];
     rot[2] = actor->rotation[2];
@@ -82,15 +82,15 @@ void func_80800000_chcrusherboulder(Actor *actor, s32 arg)
         func_800DF5D8(unk_0, 255, unk_0, 255);
     }
     pos = actor->position;
-    func_800EE7F8(saved_pos, pos);
+    ml_vec3f_copy(saved_pos, pos);
     func_800EF5A0(pos, rot, 0.0f, 150.0f, 0.0f);
-    func_800EF04C(pos, saved_pos);
+    ml_vec3f_add(pos, saved_pos);
     actor->position[1] -= 150.0f;
     if (fx) {
         _sumumbofx_entrypoint_9(fx, arg);
     }
     func_80101870(actor, arg);
-    func_800EE7F8(pos, saved_pos);
+    ml_vec3f_copy(pos, saved_pos);
     if (fx) {
         _sumumbofx_entrypoint_8(fx, arg);
     }
@@ -113,7 +113,7 @@ void func_80800100_chcrusherboulder(void *fx, f32 *pos)
 int func_808001CC_chcrusherboulder(s32 actor)
 {
     s32 fx;
-    fx = func_80100094(actor, 1);
+    fx = actor_getAdditionalMem(actor, 1);
     _sumumbofx_entrypoint_5(fx | 0, 0x40400000);
     func_80800100_chcrusherboulder(fx, actor + 4);
 }
@@ -124,13 +124,13 @@ void func_80800210_chcrusherboulder(Actor *actor)
     s32 i;
 
     if (actor->unk58 < 20.0f) {
-        func_800EE7F8(saved_rot, actor->rotation);
+        ml_vec3f_copy(saved_rot, actor->rotation);
         func_80105A9C(actor, 80.0f);
         func_80105834(actor);
-        func_800EE7F8(actor->rotation, saved_rot);
+        ml_vec3f_copy(actor->rotation, saved_rot);
     }
     for (i = 0; i < 3; i++) {
-        actor->rotation[i] += func_800DC178(-0.25f, 0.25f);
+        actor->rotation[i] += rand_fBounded(-0.25f, 0.25f);
         actor->rotation[i] =
             actor->rotation[i] < -10.0f
                 ? -10.0f
@@ -143,12 +143,12 @@ void func_80800338_chcrusherboulder(actor) Actor *actor;
     s32 fx;
     u8 audio_state;
 
-    fx = func_80100094(actor, 1);
+    fx = actor_getAdditionalMem(actor, 1);
     switch (actor->unk70_10) {
         case 2:
             func_80800100_chcrusherboulder(fx, actor->position);
             if (5.0f < actor->position[1]) {
-                actor->position[1] -= 210.0f * func_800D8FF8();
+                actor->position[1] -= 210.0f * time_getDelta();
             } else {
                 actor->unk64_20 = 0;
                 actor->unk58 = 0.0f;
@@ -159,13 +159,13 @@ void func_80800338_chcrusherboulder(actor) Actor *actor;
             func_80800100_chcrusherboulder(fx, actor->position);
             actor->position[1] = 15.0f;
             *(f32 *) &actor->actorData[7] = 0.0f;
-            if (func_800DA298(0x4FB)) {
+            if (flag_getValue(0x4FB)) {
                 func_80800A1C_chcrusherboulder(actor, 5);
             } else {
                 func_80800A1C_chcrusherboulder(actor, 4);
             }
-            func_800DA544(0x4FD);
-            func_800DA544(0x9DF);
+            flag_setValueTrue(0x4FD);
+            flag_setValueTrue(0x9DF);
             break;
         case 4:
             func_80800100_chcrusherboulder(fx, actor->position);
@@ -176,7 +176,7 @@ void func_80800338_chcrusherboulder(actor) Actor *actor;
             }
             break;
         case 6:
-            if (func_800DA298(0x4FB)) {
+            if (flag_getValue(0x4FB)) {
                 _capod_entrypoint_13(actor->unk0, 0, 4, 0x4030);
                 func_80800A1C_chcrusherboulder(actor, 7);
             }
@@ -201,29 +201,29 @@ void func_80800338_chcrusherboulder(actor) Actor *actor;
                     *(f32 *) &actor->actorData[7] -= 2.0f;
                 }
                 if (-325.0f < actor->position[2]) {
-                    if (func_800DC0C0() < 0.4f) {
-                        actor->position[2] -= func_800DC178(4.0f, 8.0f);
-                        actor->rotation[2] = -func_800DC178(2.0f, 8.0f);
+                    if (rand_f() < 0.4f) {
+                        actor->position[2] -= rand_fBounded(4.0f, 8.0f);
+                        actor->rotation[2] = -rand_fBounded(2.0f, 8.0f);
                     }
                 }
                 if (actor->position[2] < -375.0f) {
-                    if (func_800DC0C0() < 0.4f) {
-                        actor->position[2] += func_800DC178(4.0f, 8.0f);
-                        actor->rotation[2] = func_800DC178(2.0f, 8.0f);
+                    if (rand_f() < 0.4f) {
+                        actor->position[2] += rand_fBounded(4.0f, 8.0f);
+                        actor->rotation[2] = rand_fBounded(2.0f, 8.0f);
                     }
                 }
                 if (actor->unk74_30) {
-                    actor->position[0] -= 144.0f * func_800D8FF8() * func_800DC178(0.2f, 0.3f);
+                    actor->position[0] -= 144.0f * time_getDelta() * rand_fBounded(0.2f, 0.3f);
                     audio_state = _subaddieaudioloop_entrypoint_7(
                         *(u8 *) &actor->actorData[3], actor->position, 1,
                         D_808013A0_chcrusherboulder, *(u32 *) ((u8 *) actor + 0x70) & 1);
                     *(f32 *) &actor->actorData[3] = *(f32 *) &audio_state;
-                    if (func_800DC0C0() < 0.2f) {
+                    if (rand_f() < 0.2f) {
                         actor->unk74_30 = 0;
                     }
                 } else {
-                    actor->position[0] -= 144.0f * func_800D8FF8() * func_800DC178(0.9f, 1.0f);
-                    if (func_800DC0C0() < 0.2f) {
+                    actor->position[0] -= 144.0f * time_getDelta() * rand_fBounded(0.9f, 1.0f);
+                    if (rand_f() < 0.2f) {
                         actor->unk74_30 = 1;
                     }
                 }
@@ -233,7 +233,7 @@ void func_80800338_chcrusherboulder(actor) Actor *actor;
                     actor->unk64_20 = 1;
                 }
             } else {
-                actor->position[0] -= 144.0f * func_800D8FF8();
+                actor->position[0] -= 144.0f * time_getDelta();
             }
         case 1:
         case 12:
@@ -254,15 +254,15 @@ void func_8080087C_chcrusherboulder(actor) Actor *actor;
             func_80800210_chcrusherboulder(actor);
             func_808001CC_chcrusherboulder(actor);
             if (actor->unk58 > 0.0f)
-                actor->unk58 -= func_800D8FF8();
+                actor->unk58 -= time_getDelta();
             else if (!actor->unk64_19) {
                 _chglowbo_entrypoint_6();
                 actor->unk64_19 = 1;
             }
             break;
         case 11:
-            actor->unk58 -= func_800D8FF8();
-            if (actor->unk58 > 0.0f && !(func_8001211C() & 2) && func_800DC0C0() < 0.3f)
+            actor->unk58 -= time_getDelta();
+            if (actor->unk58 > 0.0f && !(func_8001211C() & 2) && rand_f() < 0.3f)
                 func_808010EC_chcrusherboulder();
     }
 }
@@ -286,13 +286,13 @@ s32 state;
     s32 fx_b;
     f32 fx_target_b[3];
 
-    fx = func_80100094(actor, 1);
+    fx = actor_getAdditionalMem(actor, 1);
     func_80101FDC(actor, state);
     switch (state) {
         case 2:
             actor->position[1] = 750.0f;
             _sumumbofx_entrypoint_0(actor, 1, 25, _chmumbopad_entrypoint_0(1));
-            fx = func_80100094(actor, 1);
+            fx = actor_getAdditionalMem(actor, 1);
             _sumumbofx_entrypoint_2(fx);
             _sumumbofx_entrypoint_4(fx);
             _sumumbofx_entrypoint_15(fx, 0.1f);
@@ -318,8 +318,8 @@ s32 state;
             actor->position[1] = 15.0f;
             break;
         case 7:
-            func_800DA544(0x4FF);
-            func_800DA544(0);
+            flag_setValueTrue(0x4FF);
+            flag_setValueTrue(0);
             actor->unk74_30 = 0;
             break;
         case 12:
@@ -329,7 +329,7 @@ s32 state;
             break;
         case 8:
             _sumumbofx_entrypoint_0(actor, 1, 45, _chmumbopad_entrypoint_0(1));
-            fx_b = func_80100094(actor, 1);
+            fx_b = actor_getAdditionalMem(actor, 1);
             _sumumbofx_entrypoint_2(fx_b);
             _sumumbofx_entrypoint_24(fx_b, 0.65f);
             _sumumbofx_entrypoint_15(fx_b, 3.0f);
@@ -349,7 +349,7 @@ s32 state;
             actor->unk64_16 = 0;
             actor->unk58 = 3.0f;
             func_808010EC_chcrusherboulder();
-            func_80101180(0x180, 10, 0);
+            event_sendToActorsOfType(0x180, 10, 0);
             _subaddieaudioquick_entrypoint_2(actor, D_808013D4_chcrusherboulder,
                                              D_80801374_chcrusherboulder);
     }
@@ -358,22 +358,22 @@ s32 state;
 void func_80800D3C_chcrusherboulder(Actor *actor)
 {
     *(f32 *) ((s8 *) actor + 0x38) = 0.7f;
-    if (func_800EA05C() == 0xCB) {
+    if (map_getCurrent() == 0xCB) {
         actor->unk74_29 = 1;
     } else {
         actor->unk74_29 = 0;
     }
     if (actor->unk74_29) {
-        if ((func_800DA298(0x4FF) != 0) || (func_800DA298(0x4FC) == 0)) {
-            func_800FFAB0(actor);
+        if ((flag_getValue(0x4FF) != 0) || (flag_getValue(0x4FC) == 0)) {
+            actor_mark_delete(actor);
             return;
         }
-        if (func_800DA298(0x4FC) != 0) {
-            if (func_800DA298(0x4FD) != 0) {
+        if (flag_getValue(0x4FC) != 0) {
+            if (flag_getValue(0x4FD) != 0) {
                 func_80800A1C_chcrusherboulder(actor, 6);
                 return;
             }
-            if (func_800DA298(0x4FB) != 0) {
+            if (flag_getValue(0x4FB) != 0) {
                 _capod_entrypoint_13(*(s32 *) ((s8 *) actor + 0), 0, 2, 0x2820);
             } else {
                 _capod_entrypoint_13(*(s32 *) ((s8 *) actor + 0), 0, 0, 0x2820);
@@ -381,20 +381,20 @@ void func_80800D3C_chcrusherboulder(Actor *actor)
             func_80800A1C_chcrusherboulder(actor, 2);
         }
     } else {
-        if (func_800DA298(0x4FF) != 0) {
+        if (flag_getValue(0x4FF) != 0) {
             if (func_800DA9E4(0x500, 1) == 0) {
                 func_80800A1C_chcrusherboulder(actor, 0xB);
                 return;
             }
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return;
         }
-        if (func_800DA298(0x4FC) != 0) {
-            func_800FFAB0(actor);
+        if (flag_getValue(0x4FC) != 0) {
+            actor_mark_delete(actor);
             return;
         }
-        if (func_800DA298(0x4FD) != 0) {
-            func_800FFAB0(actor);
+        if (flag_getValue(0x4FD) != 0) {
+            actor_mark_delete(actor);
         }
     }
 }
@@ -403,13 +403,13 @@ void func_80800ED0_chcrusherboulder(Actor *actor)
 {
     u8 audio_state;
 
-    if (func_80100094(actor, 1)) {
+    if (actor_getAdditionalMem(actor, 1)) {
         _sumumbofx_entrypoint_1(actor, 1);
     }
     _subaddieaudioloop_entrypoint_2(actor);
     audio_state = _subaddieaudioloop_entrypoint_3(*(u8 *) ((u8 *) actor + 0x24));
     *(f32 *) ((u8 *) actor + 0x24) = *(f32 *) &audio_state;
-    func_800DA524(0);
+    flag_setValueFalse(0);
 }
 
 void func_80801128_chcrusherboulder();
@@ -421,18 +421,18 @@ void func_80800F38_chcrusherboulder(actor) Actor *actor;
 
     if ((func_8001211C() & 3) == 0) {
         pos.f[2] = *(f32 *) &actor->actorData[7] + -325.0f;
-        if (func_800DC0C0() < 0.6f) {
+        if (rand_f() < 0.6f) {
             func_80801064_chcrusherboulder(pos.f, *(s32 *) &actor->scale);
         }
         pos.f[2] += 25.0f;
-        func_800DC0C0();
+        rand_f();
         func_80801128_chcrusherboulder(pos.f, *(s32 *) &actor->scale);
         pos.f[2] = -325.0f - *(f32 *) &actor->actorData[7];
-        if (func_800DC0C0() < 0.6f) {
+        if (rand_f() < 0.6f) {
             func_80801064_chcrusherboulder(pos.f, *(s32 *) &actor->scale);
         }
         pos.f[2] -= 25.0f;
-        func_800DC0C0();
+        rand_f();
         func_80801128_chcrusherboulder(pos.f, *(s32 *) &actor->scale);
     }
     _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_808013EC_chcrusherboulder);
@@ -468,7 +468,7 @@ unsigned long func_80801184_chcrusherboulder(s32 actor, u32 unk_1, u32 unk_2)
     if (unk_1 == 0xB) {
         switch (unk_2) {
             case 6:
-                func_800DA544(0x4FC);
+                flag_setValueTrue(0x4FC);
                 _glcutDll_entrypoint_6(0xCB, 0x19);
             default:
                 return 3;
@@ -491,7 +491,7 @@ unsigned long func_80801184_chcrusherboulder(s32 actor, u32 unk_1, u32 unk_2)
                     _glcutDll_entrypoint_17();
                 }
                 _capod_entrypoint_14();
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
                 return 4;
         }
     } else {

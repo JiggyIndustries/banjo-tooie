@@ -47,8 +47,8 @@ void func_8080008C_chfactoryliftdoor(Actor *actor)
     _chswitch_entrypoint_14(actor, flag);
     func_80109EEC(actor, 0x40);
     func_80105010(actor);
-    if (func_800DA298(flag)) {
-        func_8010A570(actor);
+    if (flag_getValue(flag)) {
+        actor_disableCollision(actor);
     }
 }
 
@@ -56,8 +56,8 @@ void func_8080008C_chfactoryliftdoor(Actor *actor)
 s32 func_808000F0_chfactoryliftdoor(Actor *actor, s32 msg, S16Pair data)
 {
     if (msg == 7) {
-        func_80101180(0x3B8, msg, 0);
-        func_8010A570(actor);
+        event_sendToActorsOfType(0x3B8, msg, 0);
+        actor_disableCollision(actor);
     } else {
         return 0;
     }

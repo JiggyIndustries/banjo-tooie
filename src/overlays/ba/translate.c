@@ -21,7 +21,7 @@ void func_80800008_batranslate(PlayerState *self, f32 translation[3])
 {
     f32 yaw;
 
-    func_800EF334(translation, _dbskeleton_entrypoint_1(func_800B27E0(func_80092B04(self, 0))));
+    ml_vec3f_apply_scale(translation, _dbskeleton_entrypoint_1(func_800B27E0(func_80092B04(self, 0))));
 
     yaw = yaw_get(self);
     func_800EF934(translation, translation, yaw);
@@ -33,8 +33,8 @@ void batranslate_entrypoint_1(PlayerState *self)
 
 void batranslate_entrypoint_2(PlayerState *self)
 {
-    func_800EFD24(self->translate->unk8);
-    func_800EFD24(self->translate->unk14);
+    ml_vec3f_clear(self->translate->unk8);
+    ml_vec3f_clear(self->translate->unk14);
     self->translate->unk0 = 0;
     self->translate->unk4 = 0;
     batranslate_entrypoint_3(self, 1);
@@ -50,7 +50,7 @@ void batranslate_entrypoint_3(PlayerState *self, s32 mode)
             break;
 
         case 2:
-            func_800EFD24(self->translate->unk8);
+            ml_vec3f_clear(self->translate->unk8);
             self->translate->unk0 = 2;
             func_8009ADF0(self, 6, 1);
     }
@@ -71,10 +71,10 @@ void batranslate_entrypoint_4(PlayerState *self)
         }
         func_8008C9E4(self, 1);
     }
-    func_8009C128(self, pos);
-    func_800EF3DC(pos, self->translate->unk8);
+    player_getCoords(self, pos);
+    ml_vec3f_subtract(pos, self->translate->unk8);
     func_8008C958(self, self->translate->unk8);
     func_80800008_batranslate(self, self->translate->unk8);
-    func_800EF04C(pos, self->translate->unk8);
-    func_8009C0F8(self, pos);
+    ml_vec3f_add(pos, self->translate->unk8);
+    player_setCoords(self, pos);
 }

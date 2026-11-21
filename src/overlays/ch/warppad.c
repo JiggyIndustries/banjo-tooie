@@ -24,7 +24,7 @@ void func_8080000C_chwarppad(Actor *actor, u32 arg1)
     OptionState *menu;
 
     if (func_800EB854() == 3) {
-        menu = (OptionState *) func_80100094(actor, 0U);
+        menu = (OptionState *) actor_getAdditionalMem(actor, 0U);
         if (menu != NULL) {
             _gcnewoption_entrypoint_1(menu, arg1);
         }
@@ -39,7 +39,7 @@ s32 func_80800064_chwarppad(Actor *actor, s32 pad_index)
     if ((actor->unk74_7 == (pad_index + 0x32))) {
         return 0;
     }
-    return func_800DA298((WARPPAD_DATA(actor)->unk14 * 5) + pad_index + 0x3AB);
+    return flag_getValue((WARPPAD_DATA(actor)->unk14 * 5) + pad_index + 0x3AB);
 }
 
 // Number of warp pads unlocked in the level.
@@ -82,7 +82,7 @@ void func_808001F4_chwarppad(Actor *actor, OptionState *menu)
     for (pad_index = 1; WARPPAD_DATA(actor)->unk4 >= pad_index; pad_index++) {
         if (func_80800064_chwarppad(actor, pad_index) != 0) {
             _gcnewoption_entrypoint_12(menu, item_index, (pad_index + 9));
-            if (func_80090178(D_808010B0_chwarppad[WARPPAD_DATA(actor)->unk10 + pad_index].unk8) != 0) {
+            if (activePlayer_includedInTransformMask(D_808010B0_chwarppad[WARPPAD_DATA(actor)->unk10 + pad_index].unk8) != 0) {
                 _gcnewoption_entrypoint_23(menu, item_index);
                 _gcnewoption_entrypoint_13(menu, item_index, &D_80801344_chwarppad);
             }
@@ -112,13 +112,13 @@ s32 func_808002F4_chwarppad(Actor *actor, s32 item_index)
 // Is this warp pad active?
 s32 func_80800380_chwarppad(Actor *actor)
 {
-    return func_800DA298(WARPPAD_DATA(actor)->unk14 * 5 + actor->unk74_7 + 0x379);
+    return flag_getValue(WARPPAD_DATA(actor)->unk14 * 5 + actor->unk74_7 + 0x379);
 }
 
 // Enable the warp pad.
 void func_808003B8_chwarppad(Actor *actor)
 {
-    func_800DA544(WARPPAD_DATA(actor)->unk14 * 5 + actor->unk74_7 + 0x379);
+    flag_setValueTrue(WARPPAD_DATA(actor)->unk14 * 5 + actor->unk74_7 + 0x379);
     _subaddiefade_entrypoint_4(actor);
     _chappearfx_entrypoint_1(actor, 2, 3, 0.8f);
 }
@@ -133,12 +133,12 @@ void func_80800418_chwarppad(Actor *actor, u32 new_state)
         // Leave the previous state.
         switch (actor->unk70_10) {
             case 2:
-                if (func_800DA298(FLAG_3EE_FTT_FIRST_WARP_AVAILABLE) == 0) {
+                if (flag_getValue(FLAG_3EE_FTT_FIRST_WARP_AVAILABLE) == 0) {
                     // Enable movement.
                     func_80090708(0);
                 }
                 if (func_808000B4_chwarppad(actor) > 0) {
-                    func_800DA544(FLAG_3EE_FTT_FIRST_WARP_AVAILABLE);
+                    flag_setValueTrue(FLAG_3EE_FTT_FIRST_WARP_AVAILABLE);
                 }
                 break;
             case 3:
@@ -152,7 +152,7 @@ void func_80800418_chwarppad(Actor *actor, u32 new_state)
         // Enter the new state.
         switch (new_state) {
             case 2:
-                if (func_800DA298(FLAG_3EE_FTT_FIRST_WARP_AVAILABLE) == 0) {
+                if (flag_getValue(FLAG_3EE_FTT_FIRST_WARP_AVAILABLE) == 0) {
                     // Disable movement.
                     func_80090708(1);
                     return;
@@ -164,7 +164,7 @@ void func_80800418_chwarppad(Actor *actor, u32 new_state)
                 pad_count = func_808000B4_chwarppad(actor);
                 _gcnewoption_entrypoint_4(actor, 0, &_gcnewoption_entrypoint_35, 0,
                                           WARPPAD_DATA(actor)->unk14 + 0x185A);
-                menu = func_80100094(actor, 0U);
+                menu = actor_getAdditionalMem(actor, 0U);
                 func_800C78CC(1U);
                 // Show at most 4 pads at a time.
                 _gcnewoption_entrypoint_8(menu, pad_count >= 5 ? 4 : pad_count);
@@ -181,7 +181,7 @@ void func_80800418_chwarppad(Actor *actor, u32 new_state)
                 return;
             case 4:
                 // Warp to the chosen pad.
-                func_800DA544(FLAG3_9FE_WARPING_VIA_WARPPAD);
+                flag_setValueTrue(FLAG3_9FE_WARPING_VIA_WARPPAD);
                 _gcgoto_entrypoint_1(
                     func_80800E10_chwarppad(
                         D_808010B0_chwarppad[WARPPAD_DATA(actor)->unk18 + WARPPAD_DATA(actor)->unk10]
@@ -199,7 +199,7 @@ s16 func_808006C0_chwarppad(s32 actor)
     s32 i;
 
     level_index = D_8012762C;
-    transformation = func_8008FD48();
+    transformation = activePlayer_getTransformation();
     for (i = 0; D_808010A0_chwarppad[i].unk2 != 0; i++) {
         if ((level_index == D_808010A0_chwarppad[i].unk2) &&
             (transformation == D_808010A0_chwarppad[i].unk3)) {
@@ -215,18 +215,18 @@ void func_80800748_chwarppad(Actor *actor)
     s32 player;
     s32 text_id;
 
-    func_800DA524(FLAG3_9FE_WARPING_VIA_WARPPAD);
+    flag_setValueFalse(FLAG3_9FE_WARPING_VIA_WARPPAD);
     switch (actor->unk70_10) {
         case 1:
             // Standing near the warp pad.
             if (func_8010C9FC(actor->position, 0xFA, 0xC8, -0x32) != 0) {
                 unlocked_count = func_808000B4_chwarppad(actor);
-                player = func_800F54E4();
+                player = character_getActiveIndex();
                 if (func_80800380_chwarppad(actor) == 0) {
                     // Activate the warp pad.
                     func_80800418_chwarppad(actor, 2U);
                 } else if ((unlocked_count > 0) &&
-                           (func_800F64A4(player,
+                           (character_includedInTransformMask(player,
                                           *(s32 *) &(D_80801080_chwarppad -
                                                      0x220)[(WARPPAD_DATA(actor)->unk10 * 0xC) +
                                                             (actor->unk74_7 * 0xC)]) == 0) &&
@@ -238,7 +238,7 @@ void func_80800748_chwarppad(Actor *actor)
                            (func_800F4BB8(player, -1, 4) != 0)) {
                     // B pressed near the pad.
                     if (unlocked_count > 0) {
-                        if (func_800F64A4(player,
+                        if (character_includedInTransformMask(player,
                                           *(s32 *) &(D_80801080_chwarppad -
                                                      0x220)[WARPPAD_DATA(actor)->unk10 * 0xC +
                                                             actor->unk74_7 * 0xC]) != 0) {
@@ -255,13 +255,13 @@ void func_80800748_chwarppad(Actor *actor)
             }
             break;
         case 2:
-            if ((func_800DA298(FLAG_3EE_FTT_FIRST_WARP_AVAILABLE) == 0) && !actor->unk74_30) {
+            if ((flag_getValue(FLAG_3EE_FTT_FIRST_WARP_AVAILABLE) == 0) && !actor->unk74_30) {
                 if (_subaddiedialog_entrypoint_11(
                         actor->unk0, func_808000B4_chwarppad(actor) == 0 ? 0xCED : 0xCEE, 0xA,
                         actor->position, 0) != 0) {
                     actor->unk74_30 = 1;
                     func_808003B8_chwarppad(actor);
-                    if (func_800F64A4(func_800F54E4(), ALLOW_TREXLARGE | ALLOW_GOLDENGOLIATH) ==
+                    if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_TREXLARGE | ALLOW_GOLDENGOLIATH) ==
                         0) {
                         func_80800F34_chwarppad(actor, 4, 1);
                     }
@@ -272,7 +272,7 @@ void func_80800748_chwarppad(Actor *actor)
             }
             break;
         case 3:
-            _gcnewoption_entrypoint_0(func_80100094(actor, 0U));
+            _gcnewoption_entrypoint_0(actor_getAdditionalMem(actor, 0U));
     }
     if (actor->unk64_19) {
         actor->unk64_19 = 0;
@@ -308,7 +308,7 @@ u8 func_80800ADC_chwarppad(s32 arg0)
 {
     s32 transformation;
     u32 i = 0;
-    transformation = func_8008FD48();
+    transformation = activePlayer_getTransformation();
     for (i = 0; D_80801080_chwarppad[i] != 0; i += 2) {
         if (transformation == D_80801080_chwarppad[i]) {
             return D_80801080_chwarppad[i + 1];
@@ -353,7 +353,7 @@ void func_80800C00_chwarppad(Actor *actor)
     f32 pos[3];
 
     level_index = D_8012762C;
-    player = func_800F54E4();
+    player = character_getActiveIndex();
     index = 0;
     // Find the table section of the current level.
     while (D_808010B0_chwarppad[index].unk0 != -2) {
@@ -383,16 +383,16 @@ void func_80800C00_chwarppad(Actor *actor)
     }
     func_8010A828(actor, 2);
     // Arriving through this pad: place the player on it.
-    if ((func_800DA298(FLAG3_9FE_WARPING_VIA_WARPPAD) != 0) &&
+    if ((flag_getValue(FLAG3_9FE_WARPING_VIA_WARPPAD) != 0) &&
         (func_800EA090() ==
          (D_80801080_chwarppad - 0x224)[WARPPAD_DATA(actor)->unk10 * 0xC + actor->unk74_7 * 0xC])) {
-        func_800EE7F8(pos, actor->position);
+        ml_vec3f_copy(pos, actor->position);
         pos[1] += 15.0f * actor->scale;
         func_800F608C(player, 1);
         func_800F8294(player, pos);
         func_800F497C(player);
         func_800C78CC(0U);
-        func_800DA524(FLAG3_9FE_WARPING_VIA_WARPPAD);
+        flag_setValueFalse(FLAG3_9FE_WARPING_VIA_WARPPAD);
     }
 }
 
@@ -430,7 +430,7 @@ s32 func_80800E10_chwarppad(s32 encoded)
 
 void func_80800EF8_chwarppad(Actor *actor)
 {
-    if (func_80100094(actor, 0) != 0) {
+    if (actor_getAdditionalMem(actor, 0) != 0) {
         _gcnewoption_entrypoint_6(actor, 0);
     }
     func_80801018_chwarppad(actor);
@@ -442,7 +442,7 @@ void func_80800F34_chwarppad(Actor *actor, s32 arg1, s32 arg2)
     f32 *facing;
 
     if (!actor->unk64_20) {
-        func_800EFA4C(offset, 0.0f, func_8010CD28(actor), 0.0f);
+        ml_vec3f_assign_value(offset, 0.0f, func_8010CD28(actor), 0.0f);
         _capod_entrypoint_2(actor->unk0, 0x1AU, 0);
         _capod_entrypoint_8(1);
         _capod_entrypoint_9(0, &D_8080134C_chwarppad);

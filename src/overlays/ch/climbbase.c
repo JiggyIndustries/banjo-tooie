@@ -3,13 +3,13 @@
 #include "common.h"
 
 extern f32 func_800EFB8C(f32 *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 typedef struct {
     s32 style;
     f32 scale;
 } ClimbBaseScalePreset;
 extern ClimbBaseScalePreset D_808003B0_chclimbbase[];
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void func_800F7F50(s32, f32 *, f32 *, f32, s32, s32);
 extern void func_800F7F00(s32, f32 *, f32 *, f32, s32, s32, f32);
 extern void *D_808003D0_chclimbbase;
@@ -40,10 +40,10 @@ s32 func_80800000_chclimbbase(Actor *actor, f32 *top_pos)
         }
     }
     if (found_a) {
-        func_800EE7F8(top_pos, pos_a);
+        ml_vec3f_copy(top_pos, pos_a);
         actor->unk6C_0 = 1;
     } else {
-        func_800EE7F8(top_pos, pos_b);
+        ml_vec3f_copy(top_pos, pos_b);
         actor->unk6C_0 = 2;
     }
     return 1;
@@ -73,7 +73,7 @@ void func_80800128_chclimbbase(Actor *actor)
         actor->actorData[3] = preset->style;
     }
     *(s16 *) ((u8 *) actor + 0x7C) =
-        (s32) func_800EEAD4(actor->position, (f32 *) actor->actorData) + 500;
+        (s32) ml_vec3f_distance(actor->position, (f32 *) actor->actorData) + 500;
 }
 
 // Update: start the climb when the player is inside the radius below the top
@@ -84,16 +84,16 @@ void func_80800200_chclimbbase(Actor *actor)
     f32 player_pos[3];
     radius = (s32) actor->unk74_7 + 25;
     func_8010D254(player_pos);
-    func_800EFB24(delta, actor->position, player_pos);
+    ml_getdiff_vec3f(delta, actor->position, player_pos);
     if (delta[0] * delta[0] + delta[2] * delta[2] < radius * radius &&
         actor->position[1] < player_pos[1] && player_pos[1] <= ((f32 *) actor->actorData)[1]) {
         switch (actor->unk6C_9) {
             case 0x1F9:
-                func_800F7F50(func_800F54E4(), actor->position, (f32 *) actor->actorData,
+                func_800F7F50(character_getActiveIndex(), actor->position, (f32 *) actor->actorData,
                               (f32) actor->unk74_7, actor->unk6C_0, actor->actorData[3]);
                 break;
             case 0x16E:
-                func_800F7F00(func_800F54E4(), actor->position, (f32 *) actor->actorData,
+                func_800F7F00(character_getActiveIndex(), actor->position, (f32 *) actor->actorData,
                               (f32) actor->unk74_7, actor->unk6C_0, actor->actorData[3],
                               actor->rotation[1]);
         }

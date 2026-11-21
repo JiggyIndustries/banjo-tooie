@@ -16,9 +16,9 @@ void bskazflamethrower_entrypoint_0(PlayerState *self, f32 pos[3], f32 dir[3])
 
     pitch = func_8009BFCC(self);
     func_800EEC30(dir, -pitch, yaw_get(self), 1);
-    func_8009C128(self, pos);
+    player_getCoords(self, pos);
     func_800EFA98(offset, dir, 17);
-    func_800EF04C(pos, offset);
+    ml_vec3f_add(pos, offset);
     pos[1] += 57.0f;
 }
 

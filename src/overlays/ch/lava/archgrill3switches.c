@@ -17,11 +17,11 @@ void func_80800020_chlavaarchgrill3switches(s32 actor, s32 msg, s32 data, s32 pr
 {
     switch (msg) {
         case 7:
-            func_80101180(0x288, press_msg, 0);
+            event_sendToActorsOfType(0x288, press_msg, 0);
             _chswitch_entrypoint_10(actor, msg, data);
             return;
         case 8:
-            func_80101180(0x288, release_msg, 0);
+            event_sendToActorsOfType(0x288, release_msg, 0);
             _chswitch_entrypoint_10(actor, msg, data);
             return;
         default:

@@ -25,18 +25,18 @@ extern void func_80108B04(Actor *, s32);
 extern void func_800C4140(s32, f32 *, s32);
 extern s32 func_80101DDC(Actor *);
 extern void func_800FFA88(Unk80132ED0 *);
-extern s32 func_800D90A4(f32 *);
-extern s32 func_800DA298(s32);
-extern void func_800DA544(s32);
+extern s32 timer_reachedZero_dupe(f32 *);
+extern s32 flag_getValue(s32);
+extern void flag_setValueTrue(s32);
 extern void _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, f32 *, s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_80013970(f32);
 extern f32 mlAbsF(f32);
 extern s32 func_8010262C(Unk80132ED0 *, s32);
 extern void func_800E0B8C(s32, s32, f32, f32, f32, f32);
 extern void func_8010C964(Actor *);
-extern s32 func_800F54E4(void);
-extern s32 func_800F64A4(s32, s32);
+extern s32 character_getActiveIndex(void);
+extern s32 character_includedInTransformMask(s32, s32);
 extern s32 _subaddiedialog_entrypoint_4(f32 *, s32, s32);
 extern f32 func_8010CD28(Actor *);
 extern void func_80102BAC(Actor *, f32, f32, f32);
@@ -47,7 +47,7 @@ extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 extern s32 D_80800E84_chfloaty[];
 extern f32 func_800C6920(f32 *, f32, f32, s32);
 extern void func_800F7C0C(s32, s32, f32);
-extern void func_800EEB9C(f32 *, f32, f32);
+extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 void func_808006AC_chfloaty();
 void func_80800CA0_chfloaty();
 
@@ -79,7 +79,7 @@ void func_8080007C_chfloaty(Actor *actor, f32 unk_1[3])
     result = func_800CB3E0(unk_1);
     switch (result) {
         case 1:
-            if (func_800DA298(((u32) *(u16 *) ((char *) actor + 0x76) >> 7) + 0x320) != 0) {
+            if (flag_getValue(((u32) *(u16 *) ((char *) actor + 0x76) >> 7) + 0x320) != 0) {
                 next_state = 4;
             } else {
                 next_state = 1;
@@ -120,17 +120,17 @@ void func_80800118_chfloaty(Actor *actor)
             }
             break;
         case 3:
-            if (func_800D90A4(&actor->unk50)) {
-                if (!func_800DA298(0x340)) {
-                    func_800DA544(0x340);
+            if (timer_reachedZero_dupe(&actor->unk50)) {
+                if (!flag_getValue(0x340)) {
+                    flag_setValueTrue(0x340);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x1431, 0xE, actor->position,
                                                   0x6F);
                 }
                 func_808006AC_chfloaty(actor, 4);
             } else {
-                scale = func_800F10B4(actor->unk50, 1.5f, 0.0f, 0.01f, 1.0f);
-                wobble_a = func_800F10B4(actor->unk50, 1.5f, 0.75f, 0.0f, 1.0f);
-                wobble_b = func_800F10B4(actor->unk50, 0.75f, 0.0f, 0.0f, 1.0f);
+                scale = ml_map_f(actor->unk50, 1.5f, 0.0f, 0.01f, 1.0f);
+                wobble_a = ml_map_f(actor->unk50, 1.5f, 0.75f, 0.0f, 1.0f);
+                wobble_b = ml_map_f(actor->unk50, 0.75f, 0.0f, 0.0f, 1.0f);
                 scale = mlAbsF(func_80013970(scale * 720.0f) * 0.25f) + scale;
                 wobble_a = mlAbsF(func_80013970(wobble_a * 180.0f) * 2.0f) + wobble_a;
                 wobble_b = mlAbsF(func_80013970(wobble_b * 180.0f) * 2.0f) + wobble_b;
@@ -150,17 +150,17 @@ void func_80800118_chfloaty(Actor *actor)
             func_8010C964(actor);
             break;
         case 4:
-            if (func_800F64A4(func_800F54E4(), 10)) {
-                if (!func_800DA298(0x6DD) &&
+            if (character_includedInTransformMask(character_getActiveIndex(), 10)) {
+                if (!flag_getValue(0x6DD) &&
                     _subaddiedialog_entrypoint_4(actor->position, 500, 0)) {
-                    func_800DA544(0x6DD);
+                    flag_setValueTrue(0x6DD);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x1432, 0xE, actor->position,
                                                   0x6F);
                 }
             } else {
-                if (!func_800DA298(0x6DE) &&
+                if (!flag_getValue(0x6DE) &&
                     _subaddiedialog_entrypoint_4(actor->position, 500, 0)) {
-                    func_800DA544(0x6DE);
+                    flag_setValueTrue(0x6DE);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x1433, 0xE, actor->position,
                                                   0x6F);
                 }
@@ -171,7 +171,7 @@ void func_80800118_chfloaty(Actor *actor)
             func_80800BD8_chfloaty(actor, 1);
             break;
         case 6:
-            if (func_800D90A4((f32 *) &actor->actorData[3])) {
+            if (timer_reachedZero_dupe((f32 *) &actor->actorData[3])) {
                 _subaddieDll_entrypoint_4(actor, 0);
                 _subaddietaxi_entrypoint_5(actor, actor->unk74_7 - 0x25);
                 func_808006AC_chfloaty(actor, 4);
@@ -204,10 +204,10 @@ int state;
             func_8010A63C(actor);
             break;
         case 2:
-            func_800DA544(actor->unk74_7 + 0x320);
+            flag_setValueTrue(actor->unk74_7 + 0x320);
             func_8010A624(actor);
-            func_8010A570(actor);
-            func_800F77E8(func_800F54E4(),
+            actor_disableCollision(actor);
+            func_800F77E8(character_getActiveIndex(),
                           (u8 *) &D_80800E84_chfloaty + actor->unk74_7 * 12 - 600);
             break;
         case 3:
@@ -226,15 +226,15 @@ int state;
             actor->position[1] = func_800C6920(actor->position, 1000.0f, -1000.0f, 0) + 100.0f;
             break;
         case 5:
-            func_800F7C0C(func_800F54E4(), 0x6E, func_80800B68_chfloaty((u8 *) actor));
+            func_800F7C0C(character_getActiveIndex(), 0x6E, func_80800B68_chfloaty((u8 *) actor));
             break;
         case 6:
             func_800CB698(actor->unk74_7 - 0x25, 5);
-            func_800EEB9C((f32 *) &actor->actorData[0], actor->rotation[1], 300.0f);
-            func_800EF04C((f32 *) &actor->actorData[0], actor->position);
+            ml_vec3f_getVecFromYaw((f32 *) &actor->actorData[0], actor->rotation[1], 300.0f);
+            ml_vec3f_add((f32 *) &actor->actorData[0], actor->position);
             *(f32 *) &actor->actorData[1] =
                 func_800C6920((f32 *) &actor->actorData[0], 1000.0f, -1000.0f, 0) + 100.0f;
-            func_800EE7F8((f32 *) &actor->actorData[4], actor->position);
+            ml_vec3f_copy((f32 *) &actor->actorData[4], actor->position);
             *(f32 *) &actor->actorData[3] = 8.0f;
             _subaddieDll_entrypoint_4(actor, 1);
     }
@@ -253,7 +253,7 @@ s32 func_8080090C_chfloaty(Actor *actor, s32 msg, s32 msg_arg)
             func_8080007C_chfloaty(actor, msg_arg);
             return 1;
         case 0x3E:
-            if (func_800DA298(actor->unk74_7 + 0x320) &&
+            if (flag_getValue(actor->unk74_7 + 0x320) &&
                 _subaddietaxi_entrypoint_2(actor, actor->unk74_7 - 0x25))
                 func_808006AC_chfloaty(actor, 5);
             return 1;
@@ -277,7 +277,7 @@ s32 func_8080090C_chfloaty(Actor *actor, s32 msg, s32 msg_arg)
             if (_subaddietaxi_entrypoint_13(actor, actor->unk74_7 - 0x25,
                                             _chfloaty_entrypoint_0, 1)) {
                 func_80102FDC(actor, 0x3F800000);
-                if (!func_800DA298(actor->unk74_7 + 0x320))
+                if (!flag_getValue(actor->unk74_7 + 0x320))
                     func_808006AC_chfloaty(actor, 1);
                 else
                     func_808006AC_chfloaty(actor, 4);
@@ -351,9 +351,9 @@ void func_80800CA0_chfloaty(actor) Actor *actor;
         }
     } else {
         if (actor->unk64_19) {
-            func_800FCAE0(0x1C, (s32) func_800F10B4(dist_sq, 0.0f, 250000.0f, 22000.0f, 0), 2000);
+            func_800FCAE0(0x1C, (s32) ml_map_f(dist_sq, 0.0f, 250000.0f, 22000.0f, 0), 2000);
         } else if (!actor->unk64_19) {
-            func_800FC618(0x1C, (s32) func_800F10B4(dist_sq, 0.0f, 250000.0f, 22000.0f, 0.0f));
+            func_800FC618(0x1C, (s32) ml_map_f(dist_sq, 0.0f, 250000.0f, 22000.0f, 0.0f));
             actor->unk64_19 = 1;
         }
     }

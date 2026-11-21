@@ -80,7 +80,7 @@ void func_80800148_chshockjump(Actor *pad, s32 gfx)
         ability = 13;
     else
         ability = 9;
-    if (func_800C6E38(ability) && func_800F64A4(func_800F54E4(), 0x401)) {
+    if (ability_getValue(ability) && character_includedInTransformMask(character_getActiveIndex(), 0x401)) {
         target_alpha = (s32) func_800F15F8((f32) alpha, 255.0f, 5.0f);
     } else {
         target_alpha = (s32) func_800F15F8((f32) alpha, 90.0f, 5.0f);
@@ -103,7 +103,7 @@ void func_80800228_chshockjump(void *actor)
         _subaddiesect_entrypoint_2(actor, *(s32 *) ((char *) actor + 0x28),
                                    (((u32) sect & 0xFFFFu) >> 7) != 0x33);
     }
-    func_8010A654(actor, func_800DA298(0x661));
+    func_8010A654(actor, flag_getValue(0x661));
 }
 
 extern void func_80102EC0();

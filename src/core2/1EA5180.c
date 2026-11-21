@@ -55,8 +55,8 @@ typedef struct {
     u8 set_enabled[1];
 } StateCB;
 extern s32 D_8012AE84;
-extern f32 func_800DC178(f32, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 s32 func_800CC4D4();
 
 extern StateCB D_8012AE80;
@@ -622,14 +622,14 @@ u8 *out_pos;
     volumes = func_800CB8F0(group);
     max_angle = 359.0f;
     do {
-        volume = (func_800DC128(0, volume_count) * 0x18) + volumes;
-        func_800EE7F8(out_pos, volume);
-        angle = func_800DC178(0.0f, max_angle);
-        func_800EF1B8(out_pos, angle,
-                      func_800DC178(0.0f, (f32) (*(s16 *) ((char *) volume + 0xC) - 5)));
+        volume = (rand_iBounded(0, volume_count) * 0x18) + volumes;
+        ml_vec3f_copy(out_pos, volume);
+        angle = rand_fBounded(0.0f, max_angle);
+        ml_translateAngleDist(out_pos, angle,
+                      rand_fBounded(0.0f, (f32) (*(s16 *) ((char *) volume + 0xC) - 5)));
         half_height = *(s16 *) ((char *) volume + 0xE);
         *(f32 *) ((char *) out_pos + 4) =
-            (f32) (func_800DC178((f32) (5 - half_height), (f32) (half_height - 5)) +
+            (f32) (rand_fBounded((f32) (5 - half_height), (f32) (half_height - 5)) +
                    *(f32 *) ((char *) out_pos + 4));
     } while (func_800CC4D4(out_pos, group_idx) != -1);
 }

@@ -5,7 +5,7 @@
 
 extern f32 D_80800100_bashake[][3];
 extern f32 D_8080013C_bashake[][2];
-extern void func_8009C128(PlayerState *, f32 *);
+extern void player_getCoords(PlayerState *, f32 *);
 extern void func_800E1610(s32, f32, f32, f32 *);
 extern void _bamotor_entrypoint_1(PlayerState *, f32, f32, f32);
 
@@ -13,7 +13,7 @@ extern void _bamotor_entrypoint_1(PlayerState *, f32, f32, f32);
 void bashake_entrypoint_0(PlayerState *player, s32 strength, s32 duration)
 {
     f32 pos[3];
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_800E1610(0, D_80800100_bashake[strength][0], D_8080013C_bashake[duration][0], pos);
     _bamotor_entrypoint_1(player, D_80800100_bashake[strength][1], D_80800100_bashake[strength][2],
                           D_8080013C_bashake[duration][1]);
@@ -24,7 +24,7 @@ void bashake_entrypoint_1(PlayerState *player, s32 strength, s32 duration)
 {
     f32 pos[3];
 
-    func_8009C128(player, pos);
+    player_getCoords(player, pos);
     func_800E1610(0, D_80800100_bashake[strength][0], D_8080013C_bashake[duration][0], pos);
 }
 

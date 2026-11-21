@@ -2,8 +2,8 @@
 // the next pulse.
 #include "common.h"
 
-extern f32 func_800D8FF8(void);
-extern s32 func_800F1574(f32 *, f32);
+extern f32 time_getDelta(void);
+extern s32 ml_timer_update(f32 *, f32);
 extern void _idglowa_entrypoint_0();
 
 // Kernel: scales vertex alpha by the level.
@@ -51,7 +51,7 @@ void idglowa_entrypoint_4(u8 *state, s32 param_1, s32 param_2)
 {
     f32 dt;
 
-    dt = func_800D8FF8();
+    dt = time_getDelta();
     if (*(s32 *) state == 1) {
         *(f32 *) (state + 4) += *(f32 *) (state + 8) * dt;
         if (*(f32 *) (state + 4) >= 1.0f) {
@@ -64,7 +64,7 @@ void idglowa_entrypoint_4(u8 *state, s32 param_1, s32 param_2)
             return;
         }
     }
-    if (*(s32 *) state == 2 && func_800F1574((f32 *) (state + 0xC), dt)) {
+    if (*(s32 *) state == 2 && ml_timer_update((f32 *) (state + 0xC), dt)) {
         func_808000E8_idglowa(state, 1);
     }
     _glid_entrypoint_0(param_1, param_2, _idglowa_entrypoint_0, state);

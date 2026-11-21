@@ -9,9 +9,9 @@ typedef struct {
     u8 expired : 1;
     u8 pad_39 : 7;
 } EggUpdateLocal;
-extern void *func_80100094(Actor *, u32);
-extern s32 func_800EEEA8(void *);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern void *actor_getAdditionalMem(Actor *, u32);
+extern s32 ml_vec3f_is_zero(void *);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 _suegg_entrypoint_8(Actor *);
 extern void _suegg_entrypoint_16(Actor *);
 extern s32 _suegg_entrypoint_14(Actor *);
@@ -31,7 +31,7 @@ extern void _sueggmove_entrypoint_5(Actor *, s32);
 extern void _sueggmove_entrypoint_6(Actor *, f32, f32);
 extern void _sueggmove_entrypoint_7(Actor *, s32);
 extern void _sueggmove_entrypoint_10();
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void _fxegg_entrypoint_3(f32 *, f32);
 
 // Flame trail: skipped on odd frames.
@@ -40,9 +40,9 @@ void func_80800000_cheggfire(actor) Actor *actor;
     u8 *data;
     f32 interval;
 
-    data = func_80100094(actor, 0);
-    *(f32 *) (data + 0x28) -= func_800D8FF8();
-    interval = func_800F10B4(*(f32 *) (data + 0x30), 0, 2.0f, 0.0333f, 0.1f);
+    data = actor_getAdditionalMem(actor, 0);
+    *(f32 *) (data + 0x28) -= time_getDelta();
+    interval = ml_map_f(*(f32 *) (data + 0x30), 0, 2.0f, 0.0333f, 0.1f);
     while (*(f32 *) (data + 0x28) <= 0.0f) {
         *(f32 *) (data + 0x28) += interval;
     }
@@ -55,11 +55,11 @@ void func_808000B8_cheggfire(Actor *actor)
 {
     EggUpdateLocal *data;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 1:
             if (!_suegg_entrypoint_8(actor)) {
-                if (func_800EEEA8(&actor->actorData[4])) {
+                if (ml_vec3f_is_zero(&actor->actorData[4])) {
                     data->expired = 1;
                 } else {
                     func_80800000_cheggfire(actor);
@@ -72,7 +72,7 @@ void func_808000B8_cheggfire(Actor *actor)
             break;
         case 2:
             if (!_suegg_entrypoint_8(actor)) {
-                actor->scale = func_800F10B4(data->unk_30, 0.0f, 0.134f, 0.1f, 0.25f);
+                actor->scale = ml_map_f(data->unk_30, 0.0f, 0.134f, 0.1f, 0.25f);
                 if (_sueggmove_entrypoint_3(actor)) {
                     _suegg_entrypoint_23(actor);
                 }

@@ -9,7 +9,7 @@ int func_80800000_chicekey(s32 actor[4], s32 msg, s32 param_2)
 {
     if (msg == 0x3E) {
         func_800BBCB8(actor + 1, actor + 1, 0x3F800000, 0x14, &D_808000A0_chicekey);
-        func_800D1844(0x53);
+        inventory_incrementValue(0x53);
         _subaddiedialog_entrypoint_11(actor[0], 0x1550, 4, actor + 1, 0x6F);
         func_800FC660(0xE);
         func_800FFA88(actor[0]);

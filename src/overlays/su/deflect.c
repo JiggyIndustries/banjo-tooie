@@ -14,7 +14,7 @@ typedef struct {
 extern DeflectItem31 *func_800E9E88(void *);
 extern DeflectItem31 *func_800E9EB4(void *);
 extern Actor *func_80106790();
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern s32 func_800F0008(f32 *, f32, f32 *, f32);
 typedef struct {
     Unk80132ED0 *marker;
@@ -180,7 +180,7 @@ s32 player;
     if (func_800F6720(player)) {
         return TRUE;
     }
-    if (func_800F5410(player) == 0x11) {
+    if (character_getTransform(player) == 0x11) {
         return TRUE;
     }
     switch (func_800F52B8(player, 0)) {
@@ -202,7 +202,7 @@ int func_808006A4_sudeflect(f32 *center, f32 y_offset, f32 radius)
     void **cube;
     cube = *(void ***) &B_80801020_sudeflect;
     count = 0;
-    func_800EE7F8(sphere, center);
+    ml_vec3f_copy(sphere, center);
     sphere[1] += y_offset;
     while (*cube) {
         item = func_800E9E88(*cube);
@@ -215,7 +215,7 @@ int func_808006A4_sudeflect(f32 *center, f32 y_offset, f32 radius)
                     if (!actor->unk64_17 &&
                         func_800F0008(sphere, radius, actor->position, 38.0f)) {
                         count++;
-                        func_8010108C(actor, 5, 0);
+                        event_sendToActor(actor, 5, 0);
                     }
                 }
             }
@@ -252,7 +252,7 @@ int func_808007F4_sudeflect(void *center, f32 y_max, f32 y_min, f32 radius)
                         func_80800E44_sudeflect(center, y_max, y_min, radius,
                                                 actor->position, 38.0f)) {
                         count++;
-                        func_8010108C(actor, 5, 0);
+                        event_sendToActor(actor, 5, 0);
                     }
                 }
             }
@@ -273,7 +273,7 @@ int func_80800940_sudeflect(f32 *center, f32 y_offset, f32 radius)
     void **cube;
     cube = *(void ***) &B_80801020_sudeflect;
     count = 0;
-    func_800EE7F8(sphere, center);
+    ml_vec3f_copy(sphere, center);
     sphere[1] += y_offset;
     while (*cube) {
         item = func_800E9E88(*cube);
@@ -291,7 +291,7 @@ int func_80800940_sudeflect(f32 *center, f32 y_offset, f32 radius)
                     if (!actor->unk64_17 &&
                         func_800F0008(sphere, radius, actor->position, 40.0f)) {
                         count++;
-                        func_8010108C(actor, 5, -1);
+                        event_sendToActor(actor, 5, -1);
                     }
                 }
             }
@@ -325,7 +325,7 @@ int func_80800A98_sudeflect(void *center, f32 y_max, f32 y_min, f32 radius)
                         func_80800E44_sudeflect(center, y_max, y_min, radius,
                                                 actor->position, 40.0f)) {
                         count++;
-                        func_8010108C(actor, 5, -1);
+                        event_sendToActor(actor, 5, -1);
                     }
                 }
             }
@@ -359,7 +359,7 @@ f32 *box_max;
                     if (!actor->unk64_17 &&
                         func_80800ECC_sudeflect(box_min, box_max, actor->position, 38.0f)) {
                         count++;
-                        func_8010108C(actor, 5, 0);
+                        event_sendToActor(actor, 5, 0);
                     }
                 }
             }
@@ -390,7 +390,7 @@ f32 *box_max;
                 if (!actor->unk64_17 &&
                     func_80800ECC_sudeflect(box_min, box_max, actor->position, 40.0f)) {
                     count++;
-                    func_8010108C(actor, 5, -1);
+                    event_sendToActor(actor, 5, -1);
                 }
             }
         }
@@ -419,8 +419,8 @@ s32 func_80800ECC_sudeflect(f32 *box_min, f32 *box_max, f32 *pos, f32 margin)
     f32 obj_max[3];
     s32 i;
 
-    func_800EE7F8(obj_min, pos);
-    func_800EE7F8(obj_max, pos);
+    ml_vec3f_copy(obj_min, pos);
+    ml_vec3f_copy(obj_max, pos);
     for (i = 0; i < 3; i++) {
         obj_min[i] -= margin;
         obj_max[i] += margin;

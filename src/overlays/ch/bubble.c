@@ -20,8 +20,8 @@ typedef struct {
     BubbleVertex *verts;
 } BubbleDrawContext;
 extern void func_800E3980(f32 *);
-extern f32 func_800EEB40(f32 *, f32 *);
-extern void func_800EE7F8(f32 *, f32 *);
+extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void *func_800E401C(void);
 extern void mlMtxSet(void *);
 extern void mlMtxApply(Mtx *);
@@ -52,12 +52,12 @@ s32 chbubble_entrypoint_0(BubbleDrawContext *ctx, f32 *world_pos, f32 *size, f32
     func_800E3980(cam_pos);
     // Cull when farther than max_dist.
     if (max_dist > 0.0f) {
-        if (max_dist * max_dist < func_800EEB40(world_pos, cam_pos)) {
+        if (max_dist * max_dist < ml_vec3f_distance_sq(world_pos, cam_pos)) {
             return 0;
         }
     }
     // Move to the bubble position.
-    func_800EE7F8(translate, world_pos);
+    ml_vec3f_copy(translate, world_pos);
     mlMtxSet(func_800E401C());
     func_800191F8(translate[0], translate[1], translate[2]);
     mlMtxApply(ctx->mtx);
@@ -89,7 +89,7 @@ s32 chbubble_entrypoint_0(BubbleDrawContext *ctx, f32 *world_pos, f32 *size, f32
     BUBBLE_COMMAND(gfx++, 0xFC2219FF, 0xFFFFFE38);
     BUBBLE_COMMAND(gfx++, 0xE200001C, 0x0C184A50);
     // Bubble texture asset 0x9CC.
-    func_800AF614(&gfx, func_800D674C(0x9CC), 0, 0, 0, 0, 0, &tex_w, &tex_h);
+    func_800AF614(&gfx, asset_load(0x9CC), 0, 0, 0, 0, 0, &tex_w, &tex_h);
     // Copy 32x32 of the framebuffer behind the bubble.
     framebuffer = (u16 *) func_80014F00();
     BUBBLE_COMMAND(gfx++, 0xFD10012F,
@@ -117,7 +117,7 @@ s32 chbubble_entrypoint_0(BubbleDrawContext *ctx, f32 *world_pos, f32 *size, f32
     BUBBLE_COMMAND(gfx++, 0x01008010, verts);
     BUBBLE_COMMAND(gfx++, 0x06000206, 0x604);
     // Bubble texture asset 0x9CB.
-    func_800AF614(&gfx, func_800D674C(0x9CB), 0, 0, 0, 2, 2, &tex_w, &tex_h);
+    func_800AF614(&gfx, asset_load(0x9CB), 0, 0, 0, 2, 2, &tex_w, &tex_h);
     BUBBLE_COMMAND(gfx++, 0xE7000000, 0);
     BUBBLE_COMMAND(gfx++, 0xFC109804, 0x3FFDFFF8);
     BUBBLE_COMMAND(gfx++, 0xFA000000, 0x50F0FFFF);

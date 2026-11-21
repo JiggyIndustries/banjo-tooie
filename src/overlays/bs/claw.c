@@ -36,7 +36,7 @@ void bsclaw_entrypoint_1(PlayerState *player)
     baphysics_set_target_horizontal_velocity(player, 80.0f);
     baflag_clear(player, 0x1F);
     func_800A0CF4(player, 1);
-    if (func_800C6E38(0x32))
+    if (ability_getValue(0x32))
         combo_window = 0.24f;
     else
         combo_window = 0.0f;

@@ -28,7 +28,7 @@ void func_8080000C_chhellterskeltermouth(Actor *actor)
         case 1:
             break;
         case 2:
-            open_done = func_800D9078(&actor->unk58);
+            open_done = timer_reachedZero(&actor->unk58);
             pos = actor->position;
             t = func_800F12D4(actor->unk58, 0.0f, 2.5f, 1.0f, 0.0f);
             func_800EFE50(pos, (f32 *) actor->actorData + 4, (f32 *) actor->actorData,
@@ -42,13 +42,13 @@ void func_8080000C_chhellterskeltermouth(Actor *actor)
             func_808002E4_chhellterskeltermouth(actor);
             break;
         case 3:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 actor->unk58 = 2.5f;
                 func_80101FDC(actor, 4);
             }
             break;
         case 4:
-            close_done = func_800D9078(&actor->unk58);
+            close_done = timer_reachedZero(&actor->unk58);
             pos = actor->position;
             t = func_800F12D4(actor->unk58, 0.0f, 2.5f, 0.0f, 1.0f);
             func_800EFE50(pos, (f32 *) actor->actorData + 4, (f32 *) actor->actorData,
@@ -62,7 +62,7 @@ void func_8080000C_chhellterskeltermouth(Actor *actor)
             func_808002E4_chhellterskeltermouth(actor);
             break;
         case 5:
-            if (func_800D9078(&actor->unk58)) {
+            if (timer_reachedZero(&actor->unk58)) {
                 actor->unk58 = 2.5f;
                 func_80101FDC(actor, 2);
             }
@@ -72,11 +72,11 @@ void func_8080000C_chhellterskeltermouth(Actor *actor)
 // Stays open for good if flag 0xA4 is set.
 void func_808001BC_chhellterskeltermouth(u8 *actor)
 {
-    func_800EE7F8(actor + 0x18, actor + 4);
-    func_800EE7F8(actor + 0x28, actor + 4);
+    ml_vec3f_copy(actor + 0x18, actor + 4);
+    ml_vec3f_copy(actor + 0x28, actor + 4);
     *(f32 *) ((char *) actor + 0x2C) = *(f32 *) ((char *) actor + 0x2C) - 350.0f;
-    if (func_800DA298(0xA4) != 0) {
-        func_8010A590(actor);
+    if (flag_getValue(0xA4) != 0) {
+        actor_enableCollision(actor);
         func_80102FE8(actor, 0);
         func_80101FDC(actor, 4);
         *(f32 *) ((char *) actor + 0x58) = 2.5f;
@@ -90,7 +90,7 @@ int func_80800258_chhellterskeltermouth(Actor *actor, s32 msg, s32 arg)
     switch (msg) {
         case 0xA:
             _capod_entrypoint_13(actor->unk0, 0, 0x1A, 0x2010);
-            func_8010A590(actor);
+            actor_enableCollision(actor);
             func_80103110(actor, 1);
             func_80102FE8(actor, 0);
             func_80101FDC(actor, 4);

@@ -3,8 +3,8 @@
 // afterwards, it plays a short scene and warps to the lagoon.
 #include "common.h"
 
-extern void func_800EE7F8(f32 *, f32 *);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern void ml_vec3f_copy(f32 *, f32 *);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern int D_80800480_chLagoonInnBlockedWall[];
 extern u32 D_80800570_chLagoonInnBlockedWall[];
 extern u8 D_8080046C_chLagoonInnBlockedWall[];
@@ -28,18 +28,18 @@ void func_80800000_chLagoonInnBlockedWall(Actor *actor)
 
     switch (actor->unk70_10) {
         case 3:
-            if (func_800D9078(&actor->unk58)) {
-                func_800EE7F8(pos, actor->position);
-                func_800EF1B8(pos, actor->rotation[1], -100.0f);
+            if (timer_reachedZero(&actor->unk58)) {
+                ml_vec3f_copy(pos, actor->position);
+                ml_translateAngleDist(pos, actor->rotation[1], -100.0f);
                 _chexploder_entrypoint_3(actor, pos, 3);
-                func_800DA544(0x3A9);
+                flag_setValueTrue(0x3A9);
             }
             break;
         case 2:
-            if (func_800D9078(&actor->unk58)) {
-                func_800F82D4(func_800F54E4(), 0);
+            if (timer_reachedZero(&actor->unk58)) {
+                func_800F82D4(character_getActiveIndex(), 0);
                 _glcutDll_entrypoint_6(0x1A7, 0x32);
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             }
     }
 }
@@ -64,19 +64,19 @@ int func_808000E0_chLagoonInnBlockedWall(Actor *actor, s32 msg, LagoonWallEvent 
             }
             break;
         case 5:
-            func_8010A570(actor);
-            func_800EE7F8(pos, actor->position);
-            func_800EF1B8(pos, *(f32 *) ((u8 *) actor + 0x48), 100.0f);
+            actor_disableCollision(actor);
+            ml_vec3f_copy(pos, actor->position);
+            ml_translateAngleDist(pos, *(f32 *) ((u8 *) actor + 0x48), 100.0f);
             _chexploder_entrypoint_3(actor, pos, 3);
-            func_800F8300(func_800F54E4(), 2, actor->position);
+            func_800F8300(character_getActiveIndex(), 2, actor->position);
             return 1;
         case 0x90:
-            if (func_800EA05C() == 0xED) {
+            if (map_getCurrent() == 0xED) {
                 func_80101FDC(actor, 2);
                 func_80103110(actor, 1);
                 actor->unk58 = 0.8f;
             } else
-                func_800FFAB0(actor);
+                actor_mark_delete(actor);
             func_800BABB8(0, actor->position, actor->position, actor->scale,
                           D_80800400_chLagoonInnBlockedWall);
             func_800C4AF0(actor->position, D_8080046C_chLagoonInnBlockedWall);
@@ -96,15 +96,15 @@ s32 msg;
 {
     f32 pos[3];
 
-    func_800EE7F8(pos, actor->position);
+    ml_vec3f_copy(pos, actor->position);
     pos[1] += 80.0f;
     func_800BBCB8(pos, 0, actor->scale * 1.2f, 8, D_80800528_chLagoonInnBlockedWall);
     func_800BBCB8(pos, 0, actor->scale * 1.2f, 0x10, D_808004C8_chLagoonInnBlockedWall);
     func_800BBCB8(pos, pos, actor->scale, 0xF, D_8080054C_chLagoonInnBlockedWall);
     func_80109704(actor, 8, -0x28, 0xC8, 1.85f, 0xB4, 0x3C, 0x50);
     _subaddieaudioquick_entrypoint_2(actor, pos, D_80800514_chLagoonInnBlockedWall);
-    func_800FFAB0(actor);
-    func_80101180(0x488, 5, 0);
+    actor_mark_delete(actor);
+    event_sendToActorsOfType(0x488, 5, 0);
 }
 
 s32 func_80800398_chLagoonInnBlockedWall(s32 actor, s32 msg, s32 arg)

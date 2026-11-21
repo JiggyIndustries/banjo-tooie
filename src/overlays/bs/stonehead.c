@@ -5,7 +5,7 @@
 #include "core2/anctrl.h"
 
 extern f32 bastick_getZonePosition(PlayerState *);
-extern f32 func_800F1214(f32, f32, f32);
+extern f32 ml_mapNormal_f(f32, f32, f32);
 extern AnimCtrl *baanim_getAnimCtrlPtr(PlayerState *);
 extern void baanim_setEnd(PlayerState *, f32);
 extern void func_8009DF94(PlayerState *, s32, f32, s32);
@@ -21,12 +21,12 @@ typedef struct {
     AnimCtrl *anim;
 } StoneMotion61;
 extern s32 bakey_pressed(PlayerState *, s32);
-extern s32 func_800DA298(s32);
+extern s32 flag_getValue(s32);
 extern s32 D_80801630_bsstonehead[];
 extern void _basudie_entrypoint_2(PlayerState *, f32, f32, f32);
 extern void func_8009D820(PlayerState *, f32);
 extern void func_8009DF18(PlayerState *, s32, f32, s32);
-extern f32 func_800F0E00(f32, f32);
+extern f32 ml_max_f(f32, f32);
 extern s32 D_80801640_bsstonehead[];
 extern s32 D_80801650_bsstonehead[];
 extern int func_8008DF8C(void *param_0, int param_1);
@@ -42,12 +42,12 @@ extern s32 D_80801690_bsstonehead[];
 extern s32 D_808016A0_bsstonehead[];
 extern s32 D_808016B0_bsstonehead[];
 extern f32 _batimer_get(PlayerState *, s32);
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
+extern f32 time_getDelta(void);
 extern void yaw_setIdeal(PlayerState *, f32);
 extern s32 D_808016C0_bsstonehead[];
 extern s32 D_808016D0_bsstonehead[];
-extern s32 func_800F1574(f32 *, f32);
+extern s32 ml_timer_update(f32 *, f32);
 extern f32 baanim_getTimer(PlayerState *);
 extern f32 bastick_distance(PlayerState *);
 extern f32 bastick_getAngleRelativeToBanjo(PlayerState *);
@@ -106,7 +106,7 @@ void func_808000CC_bsstonehead(PlayerState *player)
     if (!bastick_getZone(player))
         baphysics_set_target_horizontal_velocity(player, 0.0f);
     else
-        baphysics_set_target_horizontal_velocity(player, func_800F1214(stick_pos, 30.0f, max_speed));
+        baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(stick_pos, 30.0f, max_speed));
 }
 
 // Charge/dash: switches between its sub-states (1 start, 2 hold, 3 slow down, 0 exit).
@@ -168,7 +168,7 @@ switch (motion.new_state) {
 // Button 8 pressed and not blocked by flag 0x65A.
 int func_808003B8_bsstonehead(PlayerState *player)
 {
-    return (bakey_pressed(player, 8) != 0) && (func_800DA298(0x65A) == 0);
+    return (bakey_pressed(player, 8) != 0) && (flag_getValue(0x65A) == 0);
 
 }
 
@@ -223,7 +223,7 @@ switch (player->unk15C.word) {
         }
         break;
     case 3:
-        func_800F1574(&player->unk16C, 0.8f);
+        ml_timer_update(&player->unk16C, 0.8f);
         if (baanim_isStopped(player)) {
             next_state = 0xB3;
         }
@@ -291,7 +291,7 @@ switch (player->unk15C.word) {
         break;
     case 3:
         if (player->unk16C > 0.0f)
-            player->unk16C = func_800F0E00(0.0f, player->unk16C - 10.0f);
+            player->unk16C = ml_max_f(0.0f, player->unk16C - 10.0f);
 }
 
 bs_setState(player, 0);
@@ -684,8 +684,8 @@ void bsstonehead_entrypoint_38(PlayerState *player)
     f32 spin_speed;
 
     next_state = 0;
-    spin_speed = func_800F10B4(_batimer_get(player, 1), 0.0f, 3.0f, 30.0f, 800.0f);
-    spin_delta = func_800D8FF8() * spin_speed;
+    spin_speed = ml_map_f(_batimer_get(player, 1), 0.0f, 3.0f, 30.0f, 800.0f);
+    spin_delta = time_getDelta() * spin_speed;
     yaw_setIdeal(player, yaw_getIdeal(player) + spin_delta);
     yaw_applyIdeal(player);
 

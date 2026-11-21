@@ -4,7 +4,7 @@
 
 extern int D_80801424_chminisubgame[];
 extern int D_8080146C_chminisubgame[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 extern void _susubgame_entrypoint_11(s32);
 extern s32 _susubgame_entrypoint_2(Actor *, void *);
 extern void _susubgame_entrypoint_4(Actor *, void *);
@@ -22,22 +22,22 @@ typedef struct {
     u8 sub_data[1];
 } MinisubgameData;
 extern MinisubgameRecord D_80801400_chminisubgame[];
-extern void func_800EE7F8(f32 *, f32 *);
+extern void ml_vec3f_copy(f32 *, f32 *);
 extern void func_800E3980(f32 *);
 extern Actor *func_80106790(Unk80132ED0 *);
 extern f32 func_80102D78(Actor *, f32 *);
-extern f32 func_800DC178(f32, f32);
+extern f32 rand_fBounded(f32, f32);
 extern void _susubgame_entrypoint_5(Actor *, void *, s32, s32, s32);
 extern void _susubgame_entrypoint_6(Actor *, void *, s32, s32, s32);
 extern s32 _susubgame_entrypoint_3(Actor *, void *, s32, s32);
-extern void func_8008FE68(f32 *);
-extern f32 func_800EEAD4(f32 *, f32 *);
+extern void activePlayer_getCoords(f32 *);
+extern f32 ml_vec3f_distance(f32 *, f32 *);
 typedef struct MiniSubGameData {
     f32 positions[60][3];
     u8 states[60];
 } MiniSubGameData;
 extern void func_80102BF8(Actor *, f32, f32, f32);
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 func_80013970(f32);
 typedef struct {
     u8 pad[0x18];
@@ -47,7 +47,7 @@ typedef struct {
 extern s32 _subaddiemulti_entrypoint_5(Actor *);
 extern void _chscorepoints_entrypoint_2(s32, s32, f32 *, s32);
 extern void func_8010114C(Actor *, s32, s32);
-extern void func_8010A570(Actor *);
+extern void actor_disableCollision(Actor *);
 extern s32 func_8010CC10(f32 *, s32);
 extern void func_8010CCE0(void);
 extern s32 func_8010CCEC(void);
@@ -63,8 +63,8 @@ typedef union {
     } h;
     s32 w;
 } MSPair;
-extern s32 func_800DC298(f32);
-extern f32 func_800DC0C0(void);
+extern s32 rand_percentChance(f32);
+extern f32 rand_f(void);
 extern void func_800CE8D8(s32, f32, s32);
 s32 func_80801058_chminisubgame();
 void func_80801248_chminisubgame();
@@ -94,7 +94,7 @@ void func_80800018_chminisubgame(u8 *actor)
     s32 i;
     s32 dst;
 
-    base = func_80100094((Actor *) actor, 0);
+    base = actor_getAdditionalMem((Actor *) actor, 0);
     count = _gccubesearch_entrypoint_9(0x1C0, &B_80801590_chminisubgame, 0x3C);
     *(s32 *) ((s8 *) actor + 0x30) = count;
     i = 0;
@@ -135,11 +135,11 @@ void func_808000C8_chminisubgame(Actor *actor)
             if (func_800CEAD0(0) != 0) {
                 unk_0 = 4;
                 unk_1 = func_800D2054(0, 0x88, *(s32 *) ((u8 *) actor + 0x28));
-                base = func_80100094(actor, 0);
+                base = actor_getAdditionalMem(actor, 0);
                 func_800BF99C(0, 0x5AA, 1);
                 func_80090708(2);
                 _susubgame_entrypoint_5(actor, base + 0x30C, 5, 1, 0);
-                func_80101180(0x4AE, 0x3E, 0);
+                event_sendToActorsOfType(0x4AE, 0x3E, 0);
                 if (func_800D395C() != 0) {
                     if (unk_1 == 1) {
                         dialog_id = 0x104A;
@@ -151,14 +151,14 @@ void func_808000C8_chminisubgame(Actor *actor)
                         dialog_id = 0x104C;
                         jingle = 0x17;
                     }
-                } else if (func_800D0A9C(0x1F, 1) == 0 &&
+                } else if (collectable_isSpawned(0x1F, 1) == 0 &&
                            *(s32 *) ((u8 *) actor + 0x28) >= 0x3C) {
                     dialog_id = 0x1030;
                     unk_0 = 0x44;
                     jingle = 0x16;
                 } else {
                     unk_0 = 6;
-                    if (func_800D0A9C(0x1F, 1) == 0) {
+                    if (collectable_isSpawned(0x1F, 1) == 0) {
                         score = *(s32 *) ((u8 *) actor + 0x28);
                         switch (score) {
                             case 0:
@@ -189,10 +189,10 @@ void func_808000C8_chminisubgame(Actor *actor)
                 return;
             }
         case 1:
-            if (*(s32 *) ((u8 *) actor + 0x2C) < 0xF && func_800DC298(0.2f) != 0) {
+            if (*(s32 *) ((u8 *) actor + 0x2C) < 0xF && rand_percentChance(0.2f) != 0) {
                 mine_idx = func_80800AAC_chminisubgame(actor);
                 variant = 0;
-                roll = func_800DC0C0();
+                roll = rand_f();
                 if (roll < 0.1666666f) {
                     variant = 2;
                 } else if (roll < 0.5f) {
@@ -206,8 +206,8 @@ void func_808000C8_chminisubgame(Actor *actor)
             }
             break;
         case 5:
-            if (func_800D0B68(0x1F, 1) != 0 && func_800D90A4((u8 *) actor + 0x18) != 0) {
-                data = func_80100094(actor, 0);
+            if (collectable_isCollected(0x1F, 1) != 0 && timer_reachedZero_dupe((u8 *) actor + 0x18) != 0) {
+                data = actor_getAdditionalMem(actor, 0);
                 func_80090708(2);
                 _susubgame_entrypoint_5(actor, data + 0x30C, 5, 1, 0);
                 _subaddiedialog_entrypoint_11(*(s32 *) actor, 0xCEB, 0x46, 0, 0x22);
@@ -218,7 +218,7 @@ void func_808000C8_chminisubgame(Actor *actor)
 
 void func_80800430_chminisubgame(Actor *actor)
 {
-    u8 *data = func_80100094(actor, 0);
+    u8 *data = actor_getAdditionalMem(actor, 0);
     _susubgame_entrypoint_11(0);
     if (_susubgame_entrypoint_2(actor, data + 0x30C)) {
         _susubgame_entrypoint_4(actor, data + 0x30C);
@@ -242,25 +242,25 @@ s32 func_80800484_chminisubgame(Actor *actor, s32 msg, s32 arg)
     } pair;
     MinisubgameRecord *rec;
 
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     switch (msg) {
         case 0x95:
-            if (func_800D0A9C(0x1F, 1) && !func_800D0B68(0x1F, 1)) {
+            if (collectable_isSpawned(0x1F, 1) && !collectable_isCollected(0x1F, 1)) {
                 func_80101FDC(actor, 5);
                 *(f32 *) &actor->actorData[0] = 0.5f;
             } else {
                 func_80090708(2);
-                func_800DA544(0);
+                flag_setValueTrue(0);
                 if (func_800D395C()) {
                     _susubgame_entrypoint_5(actor, data->sub_data, 5, 1, 0);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x1049, 6, 0, 0x22);
-                } else if (func_800DA298(0x6E5)) {
+                } else if (flag_getValue(0x6E5)) {
                     _susubgame_entrypoint_5(actor, data->sub_data, 5, 1, 0);
                     _subaddiedialog_entrypoint_11(actor->unk0, 0x102D, 6, 0, 0x22);
                 } else {
                     _susubgame_entrypoint_6(actor, data->sub_data, 5, 0x20, 0);
                     _subaddiedialog_entrypoint_11(
-                        actor->unk0, !func_800D0A9C(0x1F, 1) ? 0x102C : 0x102D, 6, 0, 0x22);
+                        actor->unk0, !collectable_isSpawned(0x1F, 1) ? 0x102C : 0x102D, 6, 0, 0x22);
                 }
             }
             break;
@@ -268,9 +268,9 @@ s32 func_80800484_chminisubgame(Actor *actor, s32 msg, s32 arg)
             target_idx = ((s16 *) &arg)[1];
             msg_arg = ((s16 *) &arg)[0];
             if (target_idx < 0) {
-                func_800EE7F8(spawn_pos, actor->position);
+                ml_vec3f_copy(spawn_pos, actor->position);
             } else {
-                func_800EE7F8(spawn_pos, data->positions[target_idx]);
+                ml_vec3f_copy(spawn_pos, data->positions[target_idx]);
                 data->states[target_idx] = 1;
                 actor->actorData[5]++;
             }
@@ -284,8 +284,8 @@ s32 func_80800484_chminisubgame(Actor *actor, s32 msg, s32 arg)
             mine->actorData[7] = target_idx;
             rec = &D_80801400_chminisubgame[msg_arg];
             func_80103140(mine, rec->unk_0, 0);
-            *(f32 *) &mine->actorData[3] = func_800DC178(rec->unk_2, rec->unk_4);
-            mine->unk58 = func_800DC178(rec->unk_6, rec->unk_8);
+            *(f32 *) &mine->actorData[3] = rand_fBounded(rec->unk_2, rec->unk_4);
+            mine->unk58 = rand_fBounded(rec->unk_6, rec->unk_8);
             *(f32 *) &mine->actorData[5] = mine->unk58;
             *(f32 *) &mine->actorData[6] = mine->position[1];
             *(f32 *) &mine->actorData[4] = 0.0f;
@@ -350,7 +350,7 @@ s32 func_80800484_chminisubgame(Actor *actor, s32 msg, s32 arg)
                 return 0;
             }
             func_800BF99C(0, 0x5AA, 1);
-            func_80101180(0x4AE, 0x3E, 0);
+            event_sendToActorsOfType(0x4AE, 0x3E, 0);
             _subaddiedialog_entrypoint_11(actor->unk0, 0xCEB, 0x46, 0, 0x22);
             func_80101FDC(actor, 3);
             break;
@@ -363,7 +363,7 @@ s32 func_80800484_chminisubgame(Actor *actor, s32 msg, s32 arg)
 void func_80800A64_chminisubgame(void *actor, s32 slot)
 {
     s32 data;
-    data = func_80100094(actor, 0);
+    data = actor_getAdditionalMem(actor, 0);
     ((s32 *) actor)[0x2C / 4]--;
     // Matching: empty statement needed for the match.
     ;
@@ -377,11 +377,11 @@ s32 func_80800AAC_chminisubgame(Actor *actor)
     s32 i;
     s32 idx;
 
-    data = func_80100094(actor, 0);
-    func_8008FE68(ref_pos);
+    data = actor_getAdditionalMem(actor, 0);
+    activePlayer_getCoords(ref_pos);
     for (i = 0; i < (s32) actor->actorData[6]; i++) {
-        idx = func_800DC128(0, actor->actorData[6]);
-        if (func_800EEAD4(data->positions[idx], ref_pos) > 1200.0f) {
+        idx = rand_iBounded(0, actor->actorData[6]);
+        if (ml_vec3f_distance(data->positions[idx], ref_pos) > 1200.0f) {
             if (data->states[idx] == 2) {
                 data->states[idx] = 0;
             } else if (data->states[idx] == 0) {
@@ -402,7 +402,7 @@ s32 answer;
     s32 map_id;
     s32 entrance;
 
-    base = func_80100094(actor, 0);
+    base = actor_getAdditionalMem(actor, 0);
     unk_0 = 4;
     next_dialog = 0;
     switch (dialog_id) {
@@ -410,7 +410,7 @@ s32 answer;
         case 0x102D:
         case 0x1049:
             _susubgame_entrypoint_5(actor, base + 0x30C, 5, 1, 0);
-            if (func_800DA298(0x6E5) || func_800D395C()) {
+            if (flag_getValue(0x6E5) || func_800D395C()) {
                 next_dialog = 0xCEC;
             } else {
                 next_dialog = 0x102E;
@@ -446,12 +446,12 @@ s32 answer;
             func_800CE8D8(0, 60.0f, 60);
             func_800CE88C(0, 1);
             _gcfrontend_entrypoint_9(0x6A);
-            func_800DA544(0x6E5);
-            func_800DA524(0);
+            flag_setValueTrue(0x6E5);
+            flag_setValueFalse(0);
             func_800BF99C(0, 0x5AA, 0);
             break;
         case 0x1030:
-            func_800D1000(0x1F, 1, 0, 1, 0);
+            collectable_spawnItem(0x1F, 1, 0, 1, 0);
             _susubgame_entrypoint_6(actor, base + 0x30C, 1, 0, 0);
             break;
         case 0x1031:
@@ -501,7 +501,7 @@ void func_80800EC8_chminisubgame(actor) Actor *actor;
                 actor->unk54 = func_80102D78(actor, unk_0);
                 func_80102BF8(actor, 0.1f, 4.0f, 180.0f);
             }
-            if (!func_800DA298(0)) {
+            if (!flag_getValue(0)) {
                 func_80102424(actor, 1);
             }
             break;
@@ -515,10 +515,10 @@ void func_80800EC8_chminisubgame(actor) Actor *actor;
             func_80102BF8(actor, 0.1f, 4.0f, 180.0f);
             *(f32 *) ((u8 *) actor + 0x28) +=
                 (240.0f + (actor->unk58 / *(f32 *) ((u8 *) actor + 0x2C)) * -120.0f) *
-                func_800D8FF8();
+                time_getDelta();
             actor->position[1] = *(f32 *) ((u8 *) actor + 0x30) +
                                    func_80013970(*(f32 *) ((u8 *) actor + 0x28)) * actor->unk50;
-            if (func_800D9078(&actor->unk58) ||
+            if (timer_reachedZero(&actor->unk58) ||
                 func_8010C9B0(actor->position, (s32) *(f32 *) ((u8 *) actor + 0x24))) {
                 func_80801058_chminisubgame(actor, 0x3E, 0);
             }
@@ -560,8 +560,8 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, Actor *source)
             if (host == NULL) {
                 host = func_80106790(actor->unk3C);
             }
-            func_8010A570(actor);
-            if (!func_800DA298(0)) {
+            actor_disableCollision(actor);
+            if (!flag_getValue(0)) {
                 if (func_8010CC10(actor->position, *(s32 *) ((u8 *) actor + 0x24))) {
                     func_8010CCE0();
                     for (hit = func_8010CCEC(); hit != -1; hit = func_8010CCEC()) {
@@ -573,7 +573,7 @@ s32 func_80801058_chminisubgame(Actor *actor, s32 msg, Actor *source)
             if ((s32) actor->actorData[7] >= 0) {
                 func_80800A64_chminisubgame(host, actor->actorData[7]);
             }
-            func_800FFAB0(actor);
+            actor_mark_delete(actor);
             return 1;
         default:
             return 0;
@@ -603,7 +603,7 @@ void func_808011DC_chminisubgame(u8 *actor, s32 id, s32 mode)
 void func_80801248_chminisubgame(actor) u8 *actor;
 {
     u8 *pos;
-    if ((func_80090270(actor) == 0) && ((func_800DA298(0) != 0) || (func_800CEAD0(0) == 0))) {
+    if ((func_80090270(actor) == 0) && ((flag_getValue(0) != 0) || (func_800CEAD0(0) == 0))) {
         pos = actor + 4;
         func_800E1610(0, 0x41A00000, 0x3F19999A, actor + 4);
         func_800C4AF0(pos, &D_80801578_chminisubgame);

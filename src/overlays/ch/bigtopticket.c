@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern void *D_80800120_chbigtopticket;
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern void func_80101870(void);
 extern void func_80103110(void *param_0, int param_1);
 
@@ -19,7 +19,7 @@ void func_8080000C_chbigtopticket(s32 arg0)
 // Slowly sinks.
 void func_80800014_chbigtopticket(u8 *actor)
 {
-    *(f32 *) (actor + 0x48) -= func_800D8FF8() * 175.0f;
+    *(f32 *) (actor + 0x48) -= time_getDelta() * 175.0f;
     func_80103110(actor, 0);
 }
 
@@ -35,12 +35,12 @@ s32 func_8080008C_chbigtopticket(Actor *actor, s32 msg, s32 data)
     switch (msg) {
         case 0x3E:
             _sudialog_entrypoint_0(0x19F, 4);
-            func_800D0BD4(*(s32 *) &actor->unk54, 8);
-            func_800D1844(0x4D);
+            collectable_collectItem(*(s32 *) &actor->unk54, 8);
+            inventory_incrementValue(0x4D);
             func_800FC6B0(0x73);
             _fxsparkle_entrypoint_1(actor->position, 0x11);
-            func_8010A570(actor);
-            func_800FFAB0(actor);
+            actor_disableCollision(actor);
+            actor_mark_delete(actor);
             return 1;
         case 0x13:
             *(s32 *) &actor->unk54 = data;

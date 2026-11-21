@@ -3,11 +3,11 @@
 #include "common.h"
 
 extern void *D_80800190_chdummyjigsaw;
-extern f32 func_800DC0C0(void);
-extern f32 func_800DC178(f32, f32);
-extern f32 func_800D8FF8(void);
-extern f32 func_800136E4(f32);
-extern void func_800EF214(f32 *, f32, f32, f32);
+extern f32 rand_f(void);
+extern f32 rand_fBounded(f32, f32);
+extern f32 time_getDelta(void);
+extern f32 ml_normalizeAngle_f(f32);
+extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
 
 void func_80800000_chdummyjigsaw(Actor *actor)
 {
@@ -17,17 +17,17 @@ void func_80800000_chdummyjigsaw(Actor *actor)
     if (actor->unk7C_12) {
         // up to 4 chances per frame for a twinkle around the actor
         for (i = 0; i < 4; i++) {
-            if (func_800DC0C0() < 0.015f) {
+            if (rand_f() < 0.015f) {
                 func_80103DFC(actor, pos);
-                func_800EF214(pos, func_800DC178(0.0f, 360.0f), func_800DC178(0.0f, 360.0f),
+                ml_translateAngleDist_3D(pos, rand_fBounded(0.0f, 360.0f), rand_fBounded(0.0f, 360.0f),
                               40.0f);
                 _fxtwinkle_entrypoint_2(pos, 0x9E2);
             }
         }
     }
     // spin about Y, 230 deg/s
-    actor->rotation[1] += func_800D8FF8() * 230.0f;
-    actor->rotation[1] = func_800136E4(actor->rotation[1]);
+    actor->rotation[1] += time_getDelta() * 230.0f;
+    actor->rotation[1] = ml_normalizeAngle_f(actor->rotation[1]);
 }
 
 int func_80800128_chdummyjigsaw(Actor *actor, s32 msg, s32 data)

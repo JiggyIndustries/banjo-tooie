@@ -3,22 +3,22 @@
 #include "common.h"
 
 extern int D_80800500_chdiggergroundgen[];
-extern void *func_80100094(Actor *, u32);
+extern void *actor_getAdditionalMem(Actor *, u32);
 typedef union {
     s32 local_0;
     void *local_1;
 } DiggerGeneratorEvent;
 extern f32 func_8010CD28(Actor *);
-extern f32 func_800DC0C0(void);
+extern f32 rand_f(void);
 extern f32 func_800F2094(f32, f32);
-extern f32 func_800DC178(f32, f32);
-extern void func_800EF1B8(f32 *, f32, f32);
+extern f32 rand_fBounded(f32, f32);
+extern void ml_translateAngleDist(f32 *, f32, f32);
 extern Actor *func_801084B0(s32, Actor **);
 extern void func_80102FDC(Actor *, f32);
 extern f32 func_800F1DF4(f32 *, f32 *);
 extern u8 D_80800548_chdiggergroundgen[];
 extern u8 D_80800554_chdiggergroundgen[];
-extern f32 func_800F10B4(f32, f32, f32, f32, f32);
+extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 func_8001395C(f32);
 extern void func_800EFE50(f32 *, f32 *, void *, f32);
 extern void func_8008FB10(f32 *, f32, f32, f32);
@@ -35,14 +35,14 @@ int *chdiggergroundgen_entrypoint_0()
 
 int func_8080000C_chdiggergroundgen(s32 actor)
 {
-    s32 link = func_80100094(actor, 0);
+    s32 link = actor_getAdditionalMem(actor, 0);
     _subaddielink_entrypoint_0(link);
 }
 
 void func_80800034_chdiggergroundgen(Actor *actor)
 {
     void *link;
-    link = func_80100094(actor, 0);
+    link = actor_getAdditionalMem(actor, 0);
     switch (actor->unk70_10) {
         case 1:
             if (!_subaddielink_entrypoint_4(link)) {
@@ -61,7 +61,7 @@ s32 func_808000AC_chdiggergroundgen(Actor *actor, s32 msg, DiggerGeneratorEvent 
             func_808002C4_chdiggergroundgen(actor);
             break;
         case 0x95:
-            _subaddielink_entrypoint_3(func_80100094(actor, 0));
+            _subaddielink_entrypoint_3(actor_getAdditionalMem(actor, 0));
             break;
         default:
             return 0;
@@ -80,25 +80,25 @@ void func_80800118_chdiggergroundgen(actor) Actor *actor;
     f32 angle;
     f32 dist;
     u8 *link;
-    link = func_80100094(actor, 0);
+    link = actor_getAdditionalMem(actor, 0);
     player_yaw = func_8010CD28(actor);
     for (;;) {
-        angle = func_800DC0C0() * 360.0f;
+        angle = rand_f() * 360.0f;
         if (func_800F2094(angle, player_yaw) < 30.0f)
             continue;
-        dist = func_800DC178(300.0f, 500.0f);
-        func_800EE7F8(target, actor->position);
-        func_800EF1B8(target, angle, dist);
+        dist = rand_fBounded(300.0f, 500.0f);
+        ml_vec3f_copy(target, actor->position);
+        ml_translateAngleDist(target, angle, dist);
         if (func_800CC338(target, (*(u32 *) ((u8 *) actor + 0x70) >> 25) - 1, 0) != -1)
             break;
     }
-    func_800EE7F8(ray_start, target);
-    func_800EE7F8(ray_end, target);
+    ml_vec3f_copy(ray_start, target);
+    ml_vec3f_copy(ray_end, target);
     ray_start[1] += 200.0f;
     ray_end[1] -= 200.0f;
     func_800BEF00(ray_start, ray_end, ray_hit, actor->unk14);
     target[1] = ray_end[1];
-    func_800EE7F8(link + 8, target);
+    ml_vec3f_copy(link + 8, target);
     func_80108B04(actor, 0);
     func_80101FDC(actor, 2);
     actor->unk58 = 0.85f;
@@ -109,9 +109,9 @@ void func_808002C4_chdiggergroundgen(actor) Actor *actor;
 {
     u8 *link;
     Actor *minion;
-    link = func_80100094(actor, 0);
+    link = actor_getAdditionalMem(actor, 0);
     minion = func_801084B0(0x131, &actor);
-    func_80102FDC(minion, func_800DC178(0.8f, 1.2f));
+    func_80102FDC(minion, rand_fBounded(0.8f, 1.2f));
     minion->rotation[1] = func_800F1DF4(actor->position, (f32 *) (link + 8));
     _subaddielink_entrypoint_1(link, minion->unk0);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800548_chdiggergroundgen);
@@ -126,10 +126,10 @@ Actor *actor;
     s32 landed;
     f32 t;
     f32 *minion_pos;
-    link = func_80100094(actor, 0);
+    link = actor_getAdditionalMem(actor, 0);
     minion = (Actor *) _subaddielink_entrypoint_4(link);
-    landed = func_800D9078((u8 *) actor + 0x58);
-    t = func_800F10B4(*(f32 *) ((u8 *) actor + 0x58), 0.0f, 0.85f, 1.0f, 0.0f);
+    landed = timer_reachedZero((u8 *) actor + 0x58);
+    t = ml_map_f(*(f32 *) ((u8 *) actor + 0x58), 0.0f, 0.85f, 1.0f, 0.0f);
     minion_pos = minion->position;
     func_800EFE50(minion_pos, actor->position, link + 8, t);
     minion->position[1] += func_8001395C(t * 3.141592741f) * 250.0f;

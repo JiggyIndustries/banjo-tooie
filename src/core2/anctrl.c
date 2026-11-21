@@ -8,7 +8,7 @@
 // +0x1B flag bits (7 direction, 6 smooth transition, 5 default start, 4-3 timing mode),
 // +0x1C embedded Animation.
 
-extern f32 func_800D8FF8(void);
+extern f32 time_getDelta(void);
 extern f32 _glintrosyncDll_entrypoint_5(void);
 typedef struct {
     u32 pad_18 : 25;
@@ -111,13 +111,13 @@ f32 func_8008A990(u8 *ctrl)
     timing_mode = (u32) (*(s32 *) ((char *) ctrl + 0x18) << 0x1B) >> 0x1E;
     switch (timing_mode) {
         case 0:
-            return func_800D8FF8();
+            return time_getDelta();
         case 1:
             return 0.033333f;
         case 2:
             return _glintrosyncDll_entrypoint_5();
         default:
-            return func_800D8FF8();
+            return time_getDelta();
     }
 }
 

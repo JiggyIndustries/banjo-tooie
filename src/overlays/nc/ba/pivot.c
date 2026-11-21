@@ -3,7 +3,7 @@
 #include "nc/ba/pivot.h"
 
 extern f32 _ncbawaypoint_entrypoint_3(void *, Vec3f *, Vec3f *);
-extern f32 func_800EEF94(Vec3f *);
+extern f32 ml_vec3f_magnitude(Vec3f *);
 extern f32 func_80115358(void *, f32);
 extern f32 func_80115750(void *, f32);
 extern f32 func_80112C3C(void *, f32);
@@ -53,14 +53,14 @@ void ncbapivot_entrypoint_3(u8 *cam)
     func_80113978(cam, 1, 0);
     func_80800008_ncbapivot(cam, &target);
     func_801107F0(cam, &pos);
-    func_800EE7F8(&look_at, &target);
+    ml_vec3f_copy(&look_at, &target);
     if (**(s32 **) (cam + 0x5C)) {
         waypoint_dist = _ncbawaypoint_entrypoint_3(cam, &look_at, &pos);
     } else {
         waypoint_dist = 0.0f;
     }
-    func_800EFB24(&offset, &pos, &look_at);
-    total_dist = func_800EEF94(&offset) + waypoint_dist;
+    ml_getdiff_vec3f(&offset, &pos, &look_at);
+    total_dist = ml_vec3f_magnitude(&offset) + waypoint_dist;
     func_800F1A88(&offset, angles);
     dist = func_80115358(cam, total_dist);
     angles[0] = func_80115750(cam, angles[0]);
@@ -68,7 +68,7 @@ void ncbapivot_entrypoint_3(u8 *cam)
     angles[1] += func_801125E8(cam);
     dist -= waypoint_dist;
     func_800EEBF0(&offset, angles, dist);
-    func_800EE780(&pos, &look_at, &offset);
+    ml_vec3f_sum(&pos, &look_at, &offset);
     if (func_80111FD4(cam, &pos)) {
         if (func_801138A0(cam)) {
             if (func_801138F4(cam)) {
