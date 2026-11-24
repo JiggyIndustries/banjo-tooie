@@ -1,24 +1,26 @@
-// Spend-item helper for player moves (eggs, feathers, ...): subtracts the amount if the player
-// has enough, otherwise gives feedback and fails.
 #include "su/inv.h"
 
-// Spends amount_to_remove of item_type and sets the success state; otherwise plays the
-// "not enough" jingle, flashes the counter and sets the failure state (-1 = leave unchanged).
-void suinv_entrypoint_0(s32 *state, s32 failure, s32 success, s32 item_type, s32 amount_to_remove)
+void suinv_entrypoint_0(s32* arg0, s32 failure, s32 success, s32 itemType, s32 amountToRemove)
 {
-    // Not enough of the item (negative count or amount too large)
-    if ((inventory_hasZeroItems(item_type) != 0) || ((inventory_getValue(item_type) - amount_to_remove) < 0)) {
-        inventory_showValue(item_type);
+    //If we have negative amount of items or the amount we are trying to remove is too much
+    if ((inventory_hasZeroItems(itemType) != 0) || ((inventory_getValue(itemType) - amountToRemove) < 0))
+    {
+        inventory_showValue(itemType);
         func_800FC63C(0xF, 0x55F0);
-        if (failure != -1) {
-            *state = failure;
+        if (failure != -1)
+        {
+            *arg0 = failure;
         }
-    } else {
-        if (amount_to_remove != 0) {
-            inventory_addValue(item_type, -amount_to_remove);
+    }
+    else
+    {
+        if (amountToRemove != 0)
+        {
+            inventory_addValue(itemType, -amountToRemove);
         }
-        if (success != -1) {
-            *state = success;
+        if (success != -1)
+        {
+            *arg0 = success;
         }
     }
 }

@@ -1,6 +1,4 @@
-// Zoombox portrait and voice table: per portrait a sprite asset, layout bytes and voice points,
-// with getters and a function that plays a random voice blip (or a jingle) for a portrait.
-#include "common.h"
+#include "gc/zoomboxdata.h"
 
 // Voice point: sfx id (or music track when pitch == -1), volume/range, pitch.
 typedef struct {
@@ -17,126 +15,6 @@ typedef struct {
     u8 count;
     u8 pad_0[3];
 } ZoomEntry;
-typedef ZoomEntry ZoomEntry2;
-typedef ZoomEntry ZoomBox;
-extern ZoomEntry D_80800AA8_gczoomboxdata[];
-extern int D_80800AB0_gczoomboxdata[];
-extern s32 func_800D58FC(s32);
-extern u8 func_800C2E04(void);
-extern void func_800C301C(u8, s32);
-extern int func_800C3058(u8, unsigned int);
-extern void func_800C330C(u8, s32);
-extern void func_800C3418(u8, s32);
-extern void func_800C34CC(u8, s32);
-extern void func_800C3BDC(u8);
-extern f32 rand2_fBounded(f32, f32);
-extern void func_800C31DC(u8, f32);
-extern void func_800C3A40(u8, f32, f32, f32);
-
-// Plays a random voice blip for the portrait, or a jingle when pitch == -1.
-void gczoomboxdata_entrypoint_0(s32 portrait_id)
-{
-    s32 idx;
-    f32 pitch;
-    f32 pitch_down = 0.2f;
-    s32 volume;
-    s32 unk_0 = 6000;
-    s32 unk_1 = 0;
-    f32 pitch_up = 0.0f;
-    f32 pitch_min;
-    f32 pitch_max;
-    u8 source;
-
-    if (D_80800AA8_gczoomboxdata[portrait_id].pts && D_80800AA8_gczoomboxdata[portrait_id].count) {
-        if (D_80800AA8_gczoomboxdata[portrait_id].pts[0].pitch == -1.0f) {
-            if (!func_800FCCD4(D_80800AA8_gczoomboxdata[portrait_id].pts[0].sound_id))
-                func_800FC6B0(D_80800AA8_gczoomboxdata[portrait_id].pts[0].sound_id);
-        } else {
-            do {
-                idx = rand2_iBounded(0, D_80800AA8_gczoomboxdata[portrait_id].count);
-                volume = D_80800AA8_gczoomboxdata[portrait_id].pts[idx].volume;
-            } while (!volume);
-            pitch = D_80800AA8_gczoomboxdata[portrait_id].pts[idx].pitch;
-            pitch_min = pitch - pitch_down < 0.1f ? 0.1f : pitch - pitch_down;
-            if (pitch_min >= 2.0f)
-                pitch_min = 1.99f;
-            pitch_max = pitch - pitch_up < 2.0f ? pitch - pitch_up : 2.0f;
-            if (!(pitch_max > 0.1f))
-                pitch_max = 0.1f;
-            source = func_800C2E04();
-            if (source) {
-                func_800C301C(source, D_80800AA8_gczoomboxdata[portrait_id].pts[idx].sound_id);
-                func_800C3058(source,
-                              rand2_iBounded(volume - unk_0 < 0 ? 0 : volume - unk_0,
-                                            volume - unk_1 < 0 ? 0 : volume - unk_1));
-                func_800C31DC(source, rand2_fBounded(pitch_min, pitch_max));
-                func_800C330C(source, 1);
-                func_800C3418(source, 0);
-                func_800C34CC(source, 0);
-                if (func_800C42E0(D_80800AA8_gczoomboxdata[portrait_id].pts[idx].sound_id))
-                    func_800C3A40(source, 0.1f, 0.5f, 0.1f);
-                func_800C3BDC(source);
-            }
-        }
-    }
-}
-
-u16 gczoomboxdata_entrypoint_1(s32 portrait_id)
-{
-    return D_80800AA8_gczoomboxdata[portrait_id].asset_id;
-}
-
-void gczoomboxdata_entrypoint_2(s32 portrait_id, s8 *out_layout_0, s8 *out_layout_1)
-{
-    ZoomEntry2 *entry = &((ZoomEntry2 *) D_80800AA8_gczoomboxdata)[portrait_id];
-    *out_layout_0 = entry->layout_0;
-    *out_layout_1 = entry->layout_1;
-}
-
-u8 gczoomboxdata_entrypoint_3(s32 portrait_id)
-{
-    return *(u8 *) ((char *) D_80800AB0_gczoomboxdata + portrait_id * 12);
-}
-
-void gczoomboxdata_entrypoint_4(s32 portrait_id, s32 point_idx, s16 *out_sound_id, s16 *out_volume, f32 *out_pitch)
-{
-    ZoomBox *entry = &((ZoomBox *) D_80800AA8_gczoomboxdata)[portrait_id];
-    *out_sound_id = entry->pts[point_idx].sound_id;
-    *out_volume = entry->pts[point_idx].volume;
-    *out_pitch = entry->pts[point_idx].pitch;
-}
-
-// Returns the portrait asset id, or 0 if there is no portrait.
-u16 gczoomboxdata_entrypoint_5(s32 portrait_id)
-{
-    u16 asset_id;
-
-    if (portrait_id == 0x44) {
-        return 0;
-    }
-    asset_id = D_80800AA8_gczoomboxdata[portrait_id].asset_id;
-    // Matching: empty block needed for the match.
-    if (1) {
-    }
-    if (asset_id == 0 || func_800D58FC(asset_id) == 4) {
-        return 0;
-    }
-    return asset_id;
-}
-
-// "Has portrait" check used by option menus.
-s32 gczoomboxdata_entrypoint_6(s32 portrait_id)
-{
-    s32 asset_id = gczoomboxdata_entrypoint_5(portrait_id);
-
-    if ((asset_id == 0) || (asset_id == 0xBAE)) {
-        return FALSE;
-    }
-    return TRUE;
-}
-
-// TU-NOTE: the overlay .data is defined here in C (values taken from the ROM).
-// D_80800AB0_gczoomboxdata is a linker symbol at D_80800AA8_gczoomboxdata + 0x8.
 
 u32 D_808003C0_gczoomboxdata[6] = {0x4573A98,  0x3F99999A, 0x4573A98,
                                    0x3F99999A, 0x4573A98,  0x3F99999A};
@@ -274,423 +152,185 @@ u32 D_80800A30_gczoomboxdata[30] = {
     0x4633A98, 0x3F8CCCCD, 0x4643A98, 0x3F8CCCCD, 0x4623A98, 0x3F8CCCCD, 0x4633A98, 0x3F8CCCCD,
     0x4643A98, 0x3F8CCCCD, 0x4623A98, 0x3F8CCCCD, 0x4633A98, 0x3F8CCCCD, 0x4643A98, 0x3F8CCCCD,
     0x4623A98, 0x3F8CCCCD, 0x4633A98, 0x3F8CCCCD, 0x4643A98, 0x3F8CCCCD};
-ZoomEntry D_80800AA8_gczoomboxdata[210] = {0xC06, 0x0,  0x0,  (void *) &D_80800960_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBE6, 0x0,  0x0,  (void *) &D_80800968_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xB4D, 0x0,  0x0,  (void *) &D_80800978_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xC03, 0x0,  0x0,  (void *) &D_808009C0_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xC00, 0x0,  0x0,  (void *) &D_808009C8_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xB8D, 0x0,  0x0,  (void *) &D_80800990_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xB94, 0x0,  0x0,  (void *) &D_80800998_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xB92, 0x0,  0x0,  (void *) &D_808009B0_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xB95, 0x0,  0x0,  (void *) &D_808009A8_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xB8C, 0x0,  0x0,  (void *) &D_808009A0_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xC10, 0x0,  0x0,  (void *) &D_80800980_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xC0F, 0x0,  0x0,  (void *) &D_80800988_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xB89, 0x0,  0x0,  (void *) &D_808003C0_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xB8B, 0x0,  0x0,  (void *) &D_80800480_gczoomboxdata,
-                                           0x4,   0x0,  0x0,  0x0,
-                                           0xB8B, 0x0,  0x0,  (void *) &D_808004A0_gczoomboxdata,
-                                           0x4,   0x0,  0x0,  0x0,
-                                           0xB8A, 0x0,  0x0,  (void *) &D_808004C0_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBD9, 0x0,  0x0,  (void *) &D_80800530_gczoomboxdata,
-                                           0x5,   0x0,  0x0,  0x0,
-                                           0xBD0, 0x0,  0x0,  (void *) &D_80800460_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBD4, 0x0,  0x0,  (void *) &D_80800460_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBD3, 0x0,  0x0,  (void *) &D_80800460_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBD6, 0x0,  0x0,  (void *) &D_80800460_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBD5, 0x0,  0x0,  (void *) &D_80800460_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xB93, 0x0,  0x0,  (void *) &D_80800580_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBA2, -0x8, -0x8, (void *) &D_80800410_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xB99, 0x0,  0x0,  (void *) &D_80800598_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBAB, 0x0,  0x0,  (void *) &D_808008B0_gczoomboxdata,
-                                           0x4,   0x0,  0x0,  0x0,
-                                           0xB8A, 0x0,  0x0,  (void *) &D_808004C0_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBB2, 0x0,  0x0,  (void *) &D_80800608_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBD8, 0x0,  0x0,  (void *) &D_80800958_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBD5, 0x0,  0x0,  (void *) &D_80800958_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBD0, 0x0,  0x0,  (void *) &D_80800958_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBD1, 0x0,  0x0,  (void *) &D_80800958_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBA6, 0x0,  -0xA, (void *) &D_808005A8_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBA5, 0x0,  -0x7, (void *) &D_808005B8_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBB8, 0x0,  0x0,  (void *) &D_808007E0_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBAC, 0x0,  0x0,  (void *) &D_808007C8_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBAC, 0x0,  0x0,  (void *) &D_808007C8_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBAC, 0x0,  0x0,  (void *) &D_808007C8_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBB0, 0x0,  0x0,  (void *) &D_808005C8_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xB90, 0x0,  0x0,  (void *) &D_808005D8_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBE3, 0x0,  0x0,  (void *) &D_808005E8_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBC3, 0x0,  0x0,  (void *) &D_80800720_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBA8, -0xA, -0x4, (void *) &D_80800868_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBC0, 0x0,  0x0,  (void *) &D_80800640_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBC1, 0x0,  0x0,  (void *) &D_80800650_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBC2, 0x0,  0x0,  (void *) &D_80800660_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBAD, 0x0,  0x0,  (void *) &D_80800638_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBCC, 0x0,  0x0,  (void *) &D_80800890_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBA4, 0x0,  0x0,  (void *) &D_808008D0_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBED, 0x0,  0x0,  (void *) &D_80800520_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBCD, 0x0,  0x0,  (void *) &D_808005F0_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBA2, -0x8, -0x8, (void *) &D_80800410_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBAE, 0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBEC, 0x0,  0x0,  (void *) &D_808005A0_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBF5, 0x0,  0x0,  (void *) &D_80800630_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBA2, 0x0,  0x0,  (void *) &D_80800410_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBB9, 0x0,  0x0,  (void *) &D_80800850_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBB1, 0x0,  0x0,  (void *) &D_80800848_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xB9D, 0x0,  0x0,  (void *) &D_80800618_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBB4, 0x0,  0x0,  (void *) &D_80800810_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xB9F, 0x0,  0x0,  (void *) &D_80800670_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBB5, 0x0,  0x0,  (void *) &D_808006D0_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBB6, 0x0,  0x0,  (void *) &D_80800880_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBDA, 0x0,  0x0,  (void *) &D_808007E8_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBDC, 0x0,  0x0,  (void *) &D_80800858_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xB89, 0x0,  0x0,  (void *) &D_808003C0_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xB8B, 0x0,  0x0,  (void *) &D_80800480_gczoomboxdata,
-                                           0x4,   0x0,  0x0,  0x0,
-                                           0xBAE, 0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBBF, 0x0,  0x0,  (void *) &D_808007D0_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBBB, 0x0,  0x0,  (void *) &D_80800780_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBBC, 0x0,  0x0,  (void *) &D_80800828_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBA0, 0x0,  0x0,  (void *) &D_80800690_gczoomboxdata,
-                                           0x4,   0x0,  0x0,  0x0,
-                                           0xBFC, 0x0,  0x0,  (void *) &D_80800708_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBEB, 0x0,  0x0,  (void *) &D_808006B8_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBE0, 0x0,  0x0,  (void *) &D_808007A8_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBE4, 0x0,  0x0,  (void *) &D_808007B0_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBF6, 0x0,  0x0,  (void *) &D_808007B8_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xB99, 0x0,  0x0,  (void *) &D_80800A30_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBB7, 0x0,  0x0,  (void *) &D_80800678_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBAB, 0x0,  0x0,  (void *) &D_808008B0_gczoomboxdata,
-                                           0x4,   0x0,  0x0,  0x0,
-                                           0xBD7, 0x0,  0x0,  (void *) &D_80800460_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBD8, 0x0,  0x0,  (void *) &D_80800460_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBD2, 0x0,  0x0,  (void *) &D_80800460_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBD1, 0x0,  0x0,  (void *) &D_80800460_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBDF, 0x0,  0x0,  (void *) &D_80800838_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBDE, 0x0,  0x0,  (void *) &D_80800838_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBE5, 0x0,  0x0,  (void *) &D_80800558_gczoomboxdata,
-                                           0x5,   0x0,  0x0,  0x0,
-                                           0xBC7, 0x0,  0x0,  (void *) &D_808008E8_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBD9, 0x0,  0x0,  (void *) &D_80800530_gczoomboxdata,
-                                           0x5,   0x0,  0x0,  0x0,
-                                           0xB89, 0x0,  0x0,  (void *) &D_808003C0_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xB8B, 0x0,  0x0,  (void *) &D_80800480_gczoomboxdata,
-                                           0x4,   0x0,  0x0,  0x0,
-                                           0xB8A, 0x0,  0x0,  (void *) &D_808004C0_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBA1, -0x9, -0xD, (void *) &D_80800428_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBA3, 0x0,  0x0,  (void *) &D_80800440_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xB9A, 0x0,  0x0,  (void *) &D_808006E0_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBA2, -0x8, -0x8, (void *) &D_80800410_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBFD, 0x0,  0x0,  (void *) &D_808004D8_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBD4, 0x0,  0x0,  (void *) &D_80800958_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBD7, 0x0,  0x0,  (void *) &D_80800958_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBD3, 0x0,  0x0,  (void *) &D_80800958_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBD6, 0x0,  0x0,  (void *) &D_80800958_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBD2, 0x0,  0x0,  (void *) &D_80800958_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBAE, 0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBBA, 0x0,  0x0,  (void *) &D_808003D8_gczoomboxdata,
-                                           0x4,   0x0,  0x0,  0x0,
-                                           0xBBA, 0x0,  0x0,  (void *) &D_808003D8_gczoomboxdata,
-                                           0x4,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBF8, 0x0,  0x0,  (void *) &D_80800798_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xC11, 0x0,  0x0,  (void *) &D_80800908_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xC12, 0x0,  0x0,  (void *) &D_80800910_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xB99, 0x0,  0x0,  (void *) &D_808007C0_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xC11, 0x0,  0x0,  (void *) &D_80800908_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBE8, 0x0,  0x0,  (void *) &D_80800918_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xB50, 0x0,  0x0,  (void *) &D_808003C0_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBFD, 0x0,  0x0,  (void *) &D_808004D8_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xB4F, 0x0,  0x0,  (void *) &D_808009B8_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBBD, 0x0,  0x0,  (void *) &D_80800818_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBBD, 0x0,  0x0,  (void *) &D_80800820_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBDB, 0x0,  0x0,  (void *) &D_808007A0_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBAF, 0x0,  -0x3, (void *) &D_80800860_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xB9B, 0x0,  0x0,  (void *) &D_808006B0_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBCF, 0x0,  0x0,  (void *) &D_80800468_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBF7, 0x0,  0x0,  (void *) &D_808007A0_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBFA, 0x0,  0x0,  (void *) &D_808006C0_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBE2, 0x0,  0x0,  (void *) &D_80800870_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBF9, 0x0,  0x0,  (void *) &D_808006C0_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBDD, 0x0,  0x0,  (void *) &D_808008A0_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xB9A, 0x0,  0x0,  (void *) &D_808006E0_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBFB, 0x0,  0x0,  (void *) &D_808006F8_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xB8F, 0x0,  0x0,  (void *) &D_80800750_gczoomboxdata,
-                                           0x5,   0x0,  0x0,  0x0,
-                                           0xBCE, 0x0,  0x0,  (void *) &D_80800468_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBF4, 0x0,  0x0,  (void *) &D_808004F0_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBF2, 0x0,  0x0,  (void *) &D_80800508_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBF1, 0x0,  0x0,  (void *) &D_80800508_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBA7, 0x0,  -0x5, (void *) &D_80800778_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBBE, 0x0,  0x0,  (void *) &D_808008F8_gczoomboxdata,
-                                           0x2,   0x0,  0x0,  0x0,
-                                           0xBA9, -0x6, -0x6, (void *) &D_80800458_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0xBAA, -0x7, -0x3, (void *) &D_80800830_gczoomboxdata,
-                                           0x1,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBEE, 0x0,  0x0,  (void *) &D_808007F8_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBFE, 0x0,  0x0,  (void *) &D_808004D8_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0xBEF, 0x0,  0x0,  (void *) &D_808007F8_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBF0, 0x0,  0x0,  (void *) &D_808007F8_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBC5, 0x0,  0x0,  (void *) &D_80800720_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBC4, 0x0,  0x0,  (void *) &D_80800920_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBC4, 0x0,  0x0,  (void *) &D_80800720_gczoomboxdata,
-                                           0x3,   0x0,  0x0,  0x0,
-                                           0xBF3, 0x0,  0x0,  (void *) &D_80800938_gczoomboxdata,
-                                           0x4,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0,
-                                           0x0,   0x0,  0x0,  0,
-                                           0x0,   0x0,  0x0,  0x0};
+ZoomboxDataEntry D_80800AA8_gczoomboxdata[210] = {{0xC06, 0, 0, D_80800960_gczoomboxdata, 1}, {0xBE6, 0, 0, D_80800968_gczoomboxdata,
+    2}, {0xB4D, 0, 0, D_80800978_gczoomboxdata, 1}, {0xC03, 0, 0, D_808009C0_gczoomboxdata,
+    1}, {0xC00, 0, 0, D_808009C8_gczoomboxdata, 1}, {0xB8D, 0, 0, D_80800990_gczoomboxdata,
+    1}, {0xB94, 0, 0, D_80800998_gczoomboxdata, 1}, {0xB92, 0, 0, D_808009B0_gczoomboxdata,
+    1}, {0xB95, 0, 0, D_808009A8_gczoomboxdata, 1}, {0xB8C, 0, 0, D_808009A0_gczoomboxdata,
+    1}, {0xC10, 0, 0, D_80800980_gczoomboxdata, 1}, {0xC0F, 0, 0, D_80800988_gczoomboxdata,
+    1}, {0xB89, 0, 0, D_808003C0_gczoomboxdata, 3}, {0xB8B, 0, 0, D_80800480_gczoomboxdata,
+    4}, {0xB8B, 0, 0, D_808004A0_gczoomboxdata, 4}, {0xB8A, 0, 0, D_808004C0_gczoomboxdata,
+    3}, {0xBD9, 0, 0, D_80800530_gczoomboxdata, 5}, {0xBD0, 0, 0, D_80800460_gczoomboxdata,
+    1}, {0xBD4, 0, 0, D_80800460_gczoomboxdata, 1}, {0xBD3, 0, 0, D_80800460_gczoomboxdata,
+    1}, {0xBD6, 0, 0, D_80800460_gczoomboxdata, 1}, {0xBD5, 0, 0, D_80800460_gczoomboxdata,
+    1}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL,
+    0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL,
+    0}, {0, 0, 0, NULL, 0}, {0xB93, 0, 0, D_80800580_gczoomboxdata, 1}, {0, 0, 0,
+    NULL, 0}, {0, 0, 0, NULL, 0}, {0xBA2, -8, -8, D_80800410_gczoomboxdata, 3}, {0,
+    0, 0, NULL, 0}, {0xB99, 0, 0, D_80800598_gczoomboxdata, 1}, {0, 0, 0, NULL, 0},
+    {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0xBAB, 0, 0, D_808008B0_gczoomboxdata,
+    4}, {0xB8A, 0, 0, D_808004C0_gczoomboxdata, 3}, {0xBB2, 0, 0, D_80800608_gczoomboxdata,
+    2}, {0xBD8, 0, 0, D_80800958_gczoomboxdata, 1}, {0xBD5, 0, 0, D_80800958_gczoomboxdata,
+    1}, {0xBD0, 0, 0, D_80800958_gczoomboxdata, 1}, {0xBD1, 0, 0, D_80800958_gczoomboxdata,
+    1}, {0, 0, 0, NULL, 0}, {0xBA6, 0, -10, D_808005A8_gczoomboxdata, 2}, {0xBA5,
+    0, -7, D_808005B8_gczoomboxdata, 2}, {0xBB8, 0, 0, D_808007E0_gczoomboxdata,
+    1}, {0xBAC, 0, 0, D_808007C8_gczoomboxdata, 1}, {0xBAC, 0, 0, D_808007C8_gczoomboxdata,
+    1}, {0xBAC, 0, 0, D_808007C8_gczoomboxdata, 1}, {0xBB0, 0, 0, D_808005C8_gczoomboxdata,
+    2}, {0xB90, 0, 0, D_808005D8_gczoomboxdata, 2}, {0xBE3, 0, 0, D_808005E8_gczoomboxdata,
+    1}, {0xBC3, 0, 0, D_80800720_gczoomboxdata, 3}, {0xBA8, -10, -4, D_80800868_gczoomboxdata,
+    1}, {0xBC0, 0, 0, D_80800640_gczoomboxdata, 2}, {0xBC1, 0, 0, D_80800650_gczoomboxdata,
+    2}, {0xBC2, 0, 0, D_80800660_gczoomboxdata, 2}, {0xBAD, 0, 0, D_80800638_gczoomboxdata,
+    1}, {0xBCC, 0, 0, D_80800890_gczoomboxdata, 2}, {0xBA4, 0, 0, D_808008D0_gczoomboxdata,
+    3}, {0xBED, 0, 0, D_80800520_gczoomboxdata, 2}, {0xBCD, 0, 0, D_808005F0_gczoomboxdata,
+    3}, {0xBA2, -8, -8, D_80800410_gczoomboxdata, 3}, {0xBAE, 0, 0, NULL, 0}, {0,
+    0, 0, NULL, 0}, {0xBEC, 0, 0, D_808005A0_gczoomboxdata, 1}, {0xBF5, 0, 0, D_80800630_gczoomboxdata,
+    1}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL,
+    0}, {0, 0, 0, NULL, 0}, {0xBA2, 0, 0, D_80800410_gczoomboxdata, 3}, {0, 0, 0,
+    NULL, 0}, {0, 0, 0, NULL, 0}, {0xBB9, 0, 0, D_80800850_gczoomboxdata, 1}, {0xBB1,
+    0, 0, D_80800848_gczoomboxdata, 1}, {0xB9D, 0, 0, D_80800618_gczoomboxdata, 3},
+    {0xBB4, 0, 0, D_80800810_gczoomboxdata, 1}, {0xB9F, 0, 0, D_80800670_gczoomboxdata,
+    1}, {0xBB5, 0, 0, D_808006D0_gczoomboxdata, 2}, {0xBB6, 0, 0, D_80800880_gczoomboxdata,
+    2}, {0xBDA, 0, 0, D_808007E8_gczoomboxdata, 2}, {0xBDC, 0, 0, D_80800858_gczoomboxdata,
+    1}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0xB89, 0, 0, D_808003C0_gczoomboxdata,
+    3}, {0xB8B, 0, 0, D_80800480_gczoomboxdata, 4}, {0xBAE, 0, 0, NULL, 0}, {0, 0,
+    0, NULL, 0}, {0, 0, 0, NULL, 0}, {0xBBF, 0, 0, D_808007D0_gczoomboxdata, 2},
+    {0, 0, 0, NULL, 0}, {0xBBB, 0, 0, D_80800780_gczoomboxdata, 3}, {0xBBC, 0, 0,
+    D_80800828_gczoomboxdata, 1}, {0xBA0, 0, 0, D_80800690_gczoomboxdata, 4}, {0xBFC,
+    0, 0, D_80800708_gczoomboxdata, 3}, {0, 0, 0, NULL, 0}, {0xBEB, 0, 0, D_808006B8_gczoomboxdata,
+    1}, {0, 0, 0, NULL, 0}, {0xBE0, 0, 0, D_808007A8_gczoomboxdata, 1}, {0xBE4, 0,
+    0, D_808007B0_gczoomboxdata, 1}, {0xBF6, 0, 0, D_808007B8_gczoomboxdata, 1},
+    {0, 0, 0, NULL, 0}, {0xB99, 0, 0, D_80800A30_gczoomboxdata, 3}, {0xBB7, 0, 0,
+    D_80800678_gczoomboxdata, 3}, {0xBAB, 0, 0, D_808008B0_gczoomboxdata, 4}, {0xBD7,
+    0, 0, D_80800460_gczoomboxdata, 1}, {0, 0, 0, NULL, 0}, {0xBD8, 0, 0, D_80800460_gczoomboxdata,
+    1}, {0xBD2, 0, 0, D_80800460_gczoomboxdata, 1}, {0xBD1, 0, 0, D_80800460_gczoomboxdata,
+    1}, {0xBDF, 0, 0, D_80800838_gczoomboxdata, 2}, {0xBDE, 0, 0, D_80800838_gczoomboxdata,
+    2}, {0xBE5, 0, 0, D_80800558_gczoomboxdata, 5}, {0xBC7, 0, 0, D_808008E8_gczoomboxdata,
+    2}, {0xBD9, 0, 0, D_80800530_gczoomboxdata, 5}, {0xB89, 0, 0, D_808003C0_gczoomboxdata,
+    3}, {0xB8B, 0, 0, D_80800480_gczoomboxdata, 4}, {0xB8A, 0, 0, D_808004C0_gczoomboxdata,
+    3}, {0xBA1, -9, -13, D_80800428_gczoomboxdata, 3}, {0xBA3, 0, 0, D_80800440_gczoomboxdata,
+    3}, {0xB9A, 0, 0, D_808006E0_gczoomboxdata, 3}, {0xBA2, -8, -8, D_80800410_gczoomboxdata,
+    3}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0xBFD, 0, 0,
+    D_808004D8_gczoomboxdata, 3}, {0, 0, 0, NULL, 0}, {0xBD4, 0, 0, D_80800958_gczoomboxdata,
+    1}, {0xBD7, 0, 0, D_80800958_gczoomboxdata, 1}, {0xBD3, 0, 0, D_80800958_gczoomboxdata,
+    1}, {0xBD6, 0, 0, D_80800958_gczoomboxdata, 1}, {0xBD2, 0, 0, D_80800958_gczoomboxdata,
+    1}, {0xBAE, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0xBBA, 0,
+    0, D_808003D8_gczoomboxdata, 4}, {0xBBA, 0, 0, D_808003D8_gczoomboxdata, 4},
+    {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0},
+    {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0xBF8, 0, 0, D_80800798_gczoomboxdata,
+    1}, {0xC11, 0, 0, D_80800908_gczoomboxdata, 1}, {0xC12, 0, 0, D_80800910_gczoomboxdata,
+    1}, {0xB99, 0, 0, D_808007C0_gczoomboxdata, 1}, {0xC11, 0, 0, D_80800908_gczoomboxdata,
+    1}, {0xBE8, 0, 0, D_80800918_gczoomboxdata, 1}, {0, 0, 0, NULL, 0}, {0xB50, 0,
+    0, D_808003C0_gczoomboxdata, 3}, {0xBFD, 0, 0, D_808004D8_gczoomboxdata, 3},
+    {0xB4F, 0, 0, D_808009B8_gczoomboxdata, 1}, {0xBBD, 0, 0, D_80800818_gczoomboxdata,
+    1}, {0xBBD, 0, 0, D_80800820_gczoomboxdata, 1}, {0xBDB, 0, 0, D_808007A0_gczoomboxdata,
+    1}, {0xBAF, 0, -3, D_80800860_gczoomboxdata, 1}, {0xB9B, 0, 0, D_808006B0_gczoomboxdata,
+    1}, {0xBCF, 0, 0, D_80800468_gczoomboxdata, 3}, {0xBF7, 0, 0, D_808007A0_gczoomboxdata,
+    1}, {0xBFA, 0, 0, D_808006C0_gczoomboxdata, 1}, {0xBE2, 0, 0, D_80800870_gczoomboxdata,
+    2}, {0xBF9, 0, 0, D_808006C0_gczoomboxdata, 1}, {0xBDD, 0, 0, D_808008A0_gczoomboxdata,
+    2}, {0xB9A, 0, 0, D_808006E0_gczoomboxdata, 3}, {0xBFB, 0, 0, D_808006F8_gczoomboxdata,
+    2}, {0xB8F, 0, 0, D_80800750_gczoomboxdata, 5}, {0xBCE, 0, 0, D_80800468_gczoomboxdata,
+    3}, {0xBF4, 0, 0, D_808004F0_gczoomboxdata, 3}, {0xBF2, 0, 0, D_80800508_gczoomboxdata,
+    3}, {0xBF1, 0, 0, D_80800508_gczoomboxdata, 3}, {0xBA7, 0, -5, D_80800778_gczoomboxdata,
+    1}, {0xBBE, 0, 0, D_808008F8_gczoomboxdata, 2}, {0xBA9, -6, -6, D_80800458_gczoomboxdata,
+    1}, {0xBAA, -7, -3, D_80800830_gczoomboxdata, 1}, {0, 0, 0, NULL, 0}, {0xBEE,
+    0, 0, D_808007F8_gczoomboxdata, 3}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0,
+    0, 0, NULL, 0}, {0xBFE, 0, 0, D_808004D8_gczoomboxdata, 3}, {0, 0, 0, NULL, 0},
+    {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0},
+    {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0},
+    {0, 0, 0, NULL, 0}, {0xBEF, 0, 0, D_808007F8_gczoomboxdata, 3}, {0xBF0, 0, 0,
+    D_808007F8_gczoomboxdata, 3}, {0xBC5, 0, 0, D_80800720_gczoomboxdata, 3}, {0xBC4,
+    0, 0, D_80800920_gczoomboxdata, 3}, {0xBC4, 0, 0, D_80800720_gczoomboxdata, 3},
+    {0xBF3, 0, 0, D_80800938_gczoomboxdata, 4}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL,
+    0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL, 0}, {0, 0, 0, NULL,
+    0}};
+
+void gczoomboxdata_entrypoint_0(s32 arg0) {
+    s32 i;
+    ZoomboxDataEntry* entry = &D_80800AA8_gczoomboxdata[arg0];
+    f32 maxPitchDrop = 0.0f;
+    s32 unk2;
+    s32 maxVolumeDrop = 0;
+    f32 pitch;
+    s32 pad;
+    f32 min;
+    f32 max;
+    u8 id;
+
+    if (entry->sounds != NULL && entry->soundCount != 0) {
+        if (entry->sounds->unk4 == -1.0f) {
+            if (!func_800FCCD4(entry->sounds->id)) {
+                func_800FC6B0(entry->sounds->id);
+            }
+        } else {
+            do {
+                i = rand2_iBounded(0, entry->soundCount);
+            } while ((unk2 = entry->sounds[i].unk2) == 0);
+            pitch = entry->sounds[i].unk4;
+            min = (pitch - 0.2f < 0.1f) ? 0.1f : pitch - 0.2f;
+            if (2.0f <= min) {
+                min = 1.99f;
+            }
+            max = (pitch - maxPitchDrop < 2.0f) ? pitch - maxPitchDrop : 2.0f;
+            max = (0.1f < max) ? max : 0.1f;
+            id = func_800C2E04();
+            if (id) {
+                func_800C301C(id, entry->sounds[i].id);
+                func_800C3058(id, rand2_iBounded((unk2 - 6000 < 0) ? 0 : unk2 - 6000, (unk2 - maxVolumeDrop < 0) ? 0 : unk2 - maxVolumeDrop));
+                func_800C31DC(id, rand2_fBounded(min, max));
+                func_800C330C(id, 1);
+                func_800C3418(id, 0);
+                func_800C34CC(id, 0);
+                if (func_800C42E0(entry->sounds[i].id)) {
+                    func_800C3A40(id, 0.1f, 0.5f, 0.1f);
+                }
+                func_800C3BDC(id);
+            }
+        }
+    }
+}
+
+u16 gczoomboxdata_entrypoint_1(s32 arg0) {
+    return D_80800AA8_gczoomboxdata[arg0].unk0;
+}
+
+void gczoomboxdata_entrypoint_2(s32 arg0, s8* arg1, s8* arg2) {
+    *arg1 = D_80800AA8_gczoomboxdata[arg0].unk2;
+    *arg2 = D_80800AA8_gczoomboxdata[arg0].unk3;
+}
+
+u8 gczoomboxdata_entrypoint_3(s32 arg0) {
+    return D_80800AA8_gczoomboxdata[arg0].soundCount;
+}
+
+void gczoomboxdata_entrypoint_4(s32 arg0, s32 arg1, s16* id, s16* arg3, f32* arg4) {
+    *id = D_80800AA8_gczoomboxdata[arg0].sounds[arg1].id;
+    *arg3 = D_80800AA8_gczoomboxdata[arg0].sounds[arg1].unk2;
+    *arg4 = D_80800AA8_gczoomboxdata[arg0].sounds[arg1].unk4;
+}
+
+// Returns the portrait asset id, or 0 if there is no portrait.
+u16 gczoomboxdata_entrypoint_5(s32 portrait_id)
+{
+    u16 asset_id;
+
+    if (portrait_id == 0x44) {
+        return 0;
+    }
+    asset_id = ((ZoomEntry *)&D_80800AA8_gczoomboxdata)[portrait_id].asset_id;
+    // Matching: empty block needed for the match.
+    if (1) {
+    }
+    if (asset_id == 0 || func_800D58FC(asset_id) == 4) {
+        return 0;
+    }
+    return asset_id;
+}
+
+s32 gczoomboxdata_entrypoint_6(s32 arg0) {
+    s32 text = gczoomboxdata_entrypoint_5(arg0);
+
+    if (text == 0 || text == 0xBAE) {
+        return FALSE;
+    }
+    return TRUE;
+}

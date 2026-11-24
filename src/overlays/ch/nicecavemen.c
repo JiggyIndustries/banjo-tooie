@@ -1,12 +1,5 @@
-// The Oogle Boogles, the caveman tribe in Terrydactyland: three cold, hungry cavemen need their
-// fire pits lit and food handed over; once all are warm and fed, one gives jiggy 0x2D.
 #include "common.h"
 
-extern int D_80801A5C_chnicecavemen[];
-extern int D_80801AA4_chnicecavemen[];
-extern void *D_80801AEC_chnicecavemen;
-extern s32 D_80801B34_chnicecavemen[];
-extern u8 D_808018D8_chnicecavemen[];
 extern void *actor_getAdditionalMem(Actor *, u32);
 extern void _suexpression_entrypoint_12(s32, f32, f32);
 extern void _subaddiepalette_entrypoint_4();
@@ -31,12 +24,7 @@ extern void _subaddiepalette_entrypoint_3();
 extern void func_800DF6BC();
 extern void func_800DF744();
 extern void func_801015D0();
-extern u8 D_80801810_chnicecavemen[];
-extern u8 D_80801848_chnicecavemen[];
-extern u8 D_80801880_chnicecavemen[];
-extern u8 D_808018B8_chnicecavemen[];
 extern s32 _subaddiedialog_entrypoint_9(Actor *, s32, s32, s32);
-extern u8 D_808018E8_chnicecavemen[];
 extern void func_800F8300(s32, s32, f32 *);
 extern s32 rand_percentChance(f32);
 extern s32 _subaddiedialog_entrypoint_8(Actor *, f32 *, void *, s32, s32);
@@ -45,7 +33,6 @@ typedef union {
     s32 local_1;
 } CaveEvent60;
 extern int _chfirefx_entrypoint_5(Actor *, s32, void *);
-extern u8 D_80801B7C_chnicecavemen[];
 extern void func_800F4F34(s32, f32 *, f32, f32);
 typedef struct {
     s32 v[7];
@@ -55,29 +42,6 @@ typedef struct {
     u32 pad70_1 : 31;
     u32 unk70_0 : 1;
 } CavemenBits;
-extern u8 D_80801BC0_chnicecavemen[];
-extern f32 D_80801CA0_chnicecavemen[];
-extern f32 D_80801CB8_chnicecavemen[];
-extern f32 D_80801CD0_chnicecavemen[];
-extern u8 D_80801BEC_chnicecavemen[];
-extern CavemenSnd D_80801B8C_chnicecavemen;
-extern f32 D_80801C60_chnicecavemen[];
-extern u8 D_80801D1C_chnicecavemen[];
-extern u8 D_80801CEC_chnicecavemen[];
-extern u8 D_80801CF4_chnicecavemen[];
-extern u8 D_80801D08_chnicecavemen[];
-extern f32 D_80801D28_chnicecavemen[];
-extern f32 D_80801D38_chnicecavemen[];
-extern f32 D_80801D48_chnicecavemen[];
-extern f32 D_80801D5C_chnicecavemen[];
-extern f32 D_80801D70_chnicecavemen[];
-extern f32 D_80801C8C_chnicecavemen[];
-extern f32 D_80801DA8_chnicecavemen[];
-extern f32 D_80801C78_chnicecavemen[];
-extern f32 D_80801D94_chnicecavemen[];
-extern u8 D_80801C1C_chnicecavemen[];
-extern f32 D_80801DB8_chnicecavemen[];
-extern f32 D_80801BA8_chnicecavemen[];
 extern s32 func_801022E4(Actor *);
 extern f32 func_80101F24(Actor *);
 extern s32 func_80101E14(Actor *, f32);
@@ -106,28 +70,157 @@ int func_80801464_chnicecavemen();
 int func_80801508_chnicecavemen();
 int func_80801580_chnicecavemen();
 void func_80800CC8_chnicecavemen();
+s32 func_8080134C_chnicecavemen();
+// TU-NOTE: the .data of this overlay is defined in this file. The tables hold pointers to
+// functions of this file; IDO schedules some of them differently unless the tables are in the
+// same unit. D_80801A5C and D_80801AA4 are declared int[] (uses written as NAME[0]).
+extern void func_80105834();
+extern void func_801018A4();
+extern void func_80107C2C();
+extern void _chfirefx_entrypoint_3();
+extern void _chfirefx_entrypoint_4();
+extern void func_80108ED0();
+extern u8 boot_thread_stack[];
 
-// Caveman actor (three variants): dialogs, food hand-over, warm-up palette, messages, cues.
-int *chnicecavemen_entrypoint_0()
+void func_80800128_chnicecavemen(Actor *actor);
+void func_808003B8_chnicecavemen(Actor* arg0);
+void func_80800030_chnicecavemen(u8 *actor);
+int func_808003D8_chnicecavemen(Actor *actor, s32 msg, s32 arg);
+void func_80801604_chnicecavemen(u8 *actor);
+int func_808016E8_chnicecavemen(Actor *actor, s32 event, CaveEvent60 arg);
+
+u8 D_80801810_chnicecavemen[56] = {
+    0x0,  0x0,  0x0,  0x1,  0x17, 0xCF, 0x1,  0x0,  0x0,  0x0,  0x0,  0x1, 0x17, 0xD0,
+    0x2,  0x0,  0x0,  0x0,  0x2,  0x0,  0x18, 0x10, 0x1,  0x0,  0x0,  0x0, 0x2,  0x0,
+    0x17, 0xD0, 0x2,  0x0,  0x0,  0x0,  0x4,  0x0,  0x18, 0xF,  0x1,  0x0, 0x0,  0x0,
+    0x4,  0x0,  0x17, 0xD0, 0x2,  0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3,  0x0};
+u8 D_80801848_chnicecavemen[56] = {
+    0x0,  0x0,  0x0,  0x1,  0x17, 0xD1, 0x1,  0x0,  0x0,  0x0,  0x0,  0x1, 0x17, 0xD2,
+    0x2,  0x0,  0x0,  0x0,  0x2,  0x0,  0x17, 0xD1, 0x1,  0x0,  0x0,  0x0, 0x2,  0x0,
+    0x17, 0xD2, 0x2,  0x0,  0x0,  0x0,  0x4,  0x0,  0x17, 0xD1, 0x1,  0x0, 0x0,  0x0,
+    0x4,  0x0,  0x17, 0xD2, 0x2,  0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3,  0x0};
+u8 D_80801880_chnicecavemen[56] = {
+    0x0,  0x0,  0x0,  0x1,  0x17, 0xD3, 0x1,  0x0,  0x0,  0x0,  0x0,  0x1, 0x17, 0xD4,
+    0x2,  0x0,  0x0,  0x0,  0x2,  0x0,  0x17, 0xD3, 0x1,  0x0,  0x0,  0x0, 0x2,  0x0,
+    0x17, 0xD4, 0x2,  0x0,  0x0,  0x0,  0x4,  0x0,  0x17, 0xD3, 0x1,  0x0, 0x0,  0x0,
+    0x4,  0x0,  0x17, 0xD4, 0x2,  0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3,  0x0};
+u8 D_808018B8_chnicecavemen[32] = {0x0, 0x0,  0x0,  0x1,  0x17, 0xD9, 0x2,  0x0, 0x0, 0x0,  0x2,
+                                   0x0, 0x17, 0xD9, 0x2,  0x0,  0x0,  0x0,  0x4, 0x0, 0x17, 0xD9,
+                                   0x2, 0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3, 0x0};
+u8 D_808018D8_chnicecavemen[16] = {0x43, 0x2,  0x0, 0x0, 0x42, 0xF0, 0x0, 0x0,
+                                   0x42, 0xF0, 0x0, 0x0, 0x42, 0x70, 0x0, 0x0};
+u8 D_808018E8_chnicecavemen[36] = {0x0, 0x1D, 0x7, 0xE8, 0x0, 0x2B, 0x5, 0x66, 0x5, 0x66, 0x0, 0x22,
+                                   0x2, 0x0,  0x2, 0x0,  0x7, 0x80, 0x7, 0x80, 0x0, 0x15, 0x0, 0x0,
+                                   0x0, 0xC0, 0x0, 0x1E, 0x0, 0x4,  0x0, 0x4,  0x0, 0x0,  0x0, 0x0};
+u32 D_8080190C_chnicecavemen[28] = {
+    0x0,        0x0,        0x40D00000, 0x2CD0001,  0x40D00000, 0x2CD0001,  0x40C0A3D7,
+    0x2E20001,  0x406EB852, 0x2D60001,  0x40D00000, 0x2CD0001,  0x40C0A3D7, 0x2E20001,
+    0x406CCCCD, 0x2D00002,  0x40D00000, 0x2CD0001,  0x40D00000, 0x2CD0001,  0x40C0A3D7,
+    0x2E20001,  0x3EDC28F6, 0x2D50002,  0x406EB852, 0x2D60001,  0x406EB852, 0x2D60001};
+u32 D_8080197C_chnicecavemen[28] = {
+    0x0,        0x0,        0x41073333, 0x2CF0001,  0x41073333, 0x2CF0001,  0x40C4CCCD,
+    0x2E10001,  0x407CCCCD, 0x2D40001,  0x41073333, 0x2CF0001,  0x40C4CCCD, 0x2E10001,
+    0x406CCCCD, 0x2D20002,  0x41073333, 0x2CF0001,  0x41073333, 0x2CF0001,  0x40C4CCCD,
+    0x2E10001,  0x0,        0x1,        0x407CCCCD, 0x2D40001,  0x407CCCCD, 0x2D40001};
+u32 D_808019EC_chnicecavemen[28] = {
+    0x0,        0x0,        0x40EA8F5C, 0x2CE0001,  0x40EA8F5C, 0x2CE0001,  0x40C0A3D7,
+    0x2E20001,  0x40266666, 0x2D30001,  0x40EA8F5C, 0x2CE0001,  0x40C0A3D7, 0x2E20001,
+    0x406CCCCD, 0x2D10002,  0x40EA8F5C, 0x2CE0001,  0x40EA8F5C, 0x2CE0001,  0x40C0A3D7,
+    0x2E20001,  0x0,        0x1,        0x40266666, 0x2D30001,  0x40266666, 0x2D30001};
+ActorData D_80801A5C_chnicecavemen = {783, 934, 0x7E5, 1, D_8080190C_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
+    func_801018A4, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
+    NULL, 0x828, 0, func_80800030_chnicecavemen, func_80107C2C, {{-32768, 29714}},
+    func_808003D8_chnicecavemen, 0, 0};
+ActorData D_80801AA4_chnicecavemen = {783, 1067, 0x7E5, 1, D_808019EC_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
+    func_801018A4, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
+    NULL, 0x828, 0, func_80800030_chnicecavemen, func_80107C2C, {{-32768, 29714}},
+    func_808003D8_chnicecavemen, 0, 0};
+ActorData D_80801AEC_chnicecavemen = {783, 1068, 0x7E5, 1, D_8080197C_chnicecavemen, func_80800128_chnicecavemen, func_80105834,
+    func_801018A4, 0, 0, 1.0f, 0, 0, {{16512, 356}}, func_808003B8_chnicecavemen,
+    NULL, 0x828, 0, func_80800030_chnicecavemen, func_80107C2C, {{-32768, 29714}},
+    func_808003D8_chnicecavemen, 0, 0};
+s32 D_80801B34_chnicecavemen[18] = {0x31003A8,
+                                    0x6FB0001,
+                                    0x0,
+                                    (u32) _chfirefx_entrypoint_3,
+                                    (u32) func_80105834,
+                                    (u32) _chfirefx_entrypoint_4,
+                                    0xFA00000,
+                                    0x0,
+                                    0x0,
+                                    0x0,
+                                    0x0,
+                                    (u32) func_80108ED0,
+                                    0x0,
+                                    (u32) func_80801604_chnicecavemen,
+                                    (u32) func_80107C2C,
+                                    (u32) ((u8 *) boot_thread_stack + 0x1F20),
+                                    (u32) func_808016E8_chnicecavemen,
+                                    0x0};
+u8 D_80801B7C_chnicecavemen[16] = {0x1, 0x6F, 0x0, 0x0, 0x1, 0x2C, 0x0, 0xA2,
+                                   0x0, 0x0,  0x0, 0xC, 0x6, 0x3C, 0x0, 0x0};
+CavemenSnd D_80801B8C_chnicecavemen = {0x3F23D70A, 0x3F3851EC, 0x3F47AE14, 0x3F59999A,
+                                       0x3F6B851F, 0x3F7D70A4, -0x40800000};
+f32 D_80801BA8_chnicecavemen[6] = {1.746525e-39f, 1.286127e-39f, 3.746899e-38f,
+                                   2.048407e-39f, 9.2256e-41f,   1.0231503e-34f};
+u8 D_80801BC0_chnicecavemen[44] = {0x4,  0x10, 0x0,  0x1D, 0x9,  0xDD, 0x0,  0x22, 0x0,  0x33, 0x0,
+                                   0x40, 0x0,  0x4C, 0x0,  0x59, 0x0,  0x15, 0x0,  0x33, 0x0,  0xB3,
+                                   0x0,  0x2D, 0x0,  0x1E, 0x0,  0x28, 0x0,  0x2A, 0x0,  0xC,  0x0,
+                                   0x33, 0x1,  0x0,  0x1,  0x80, 0x0,  0xF,  0x0,  0x0,  0x0,  0x0};
+u8 D_80801BEC_chnicecavemen[48] = {
+    0x0, 0x1D, 0x9, 0xDD, 0x0, 0x1F, 0xDE, 0xA7, 0x71, 0x0,  0x0, 0x22, 0x0, 0x33, 0x0, 0x40,
+    0x0, 0x4C, 0x0, 0x59, 0x0, 0x15, 0x0,  0x33, 0x0,  0xB3, 0x0, 0x2D, 0x0, 0x14, 0x0, 0x1E,
+    0x0, 0x2B, 0x0, 0xCC, 0x1, 0x0,  0x0,  0xE,  0x0,  0x8,  0x0, 0xA,  0x0, 0x0,  0x0, 0x0};
+u8 D_80801C1C_chnicecavemen[68] = {
+    0x0, 0x1D, 0x6,  0xA4, 0x0,  0x16, 0x11, 0x82, 0x0, 0x1B, 0xFF, 0x38, 0xFE, 0xD4,
+    0x0, 0x27, 0xFD, 0xA8, 0xFD, 0xA8, 0x2,  0x58, 0x2, 0x58, 0x0,  0x2D, 0x0,  0x78,
+    0x0, 0x8C, 0x0,  0x22, 0x0,  0x7,  0x0,  0xA,  0x0, 0x3,  0x0,  0x5,  0x0,  0x2B,
+    0x1, 0x66, 0x1,  0xCC, 0x0,  0x15, 0x0,  0x0,  0x0, 0xB3, 0x0,  0x4,  0x0,  0x66,
+    0x0, 0x7,  0x0,  0x2,  0x0,  0xE,  0x0,  0x5,  0x0, 0xA,  0x0,  0x0};
+f32 D_80801C60_chnicecavemen[6] = {1.746312e-39f,  2.054012e-39f,  1.194202e-39f,
+                                   2.5713942e-38f, 3.1596455e-38f, 0.0f};
+f32 D_80801C78_chnicecavemen[5] = {1.746613e-39f, 1.194076e-39f, 1.6438555e-38f, 3.1596455e-38f,
+                                   0.0f};
+f32 D_80801C8C_chnicecavemen[5] = {1.746528e-39f, 1.1944e-39f, 5.620333e-38f, 3.1596455e-38f, 0.0f};
+f32 D_80801CA0_chnicecavemen[6] = {1.746818e-39f, 1.194166e-39f,  2.2316056e-38f,
+                                   13312.001f,    3.1596455e-38f, 0.0f};
+f32 D_80801CB8_chnicecavemen[6] = {1.746412e-39f,  1.19413e-39f, 1.9928304e-38f,
+                                   3.1596455e-38f, 2.0414e-39f,  0.0f};
+f32 D_80801CD0_chnicecavemen[7] = {0.01f, 0.07f, 0.12f, 0.19f, 0.25f, 0.31f, -1.0f};
+u8 D_80801CEC_chnicecavemen[8] = {0x0, 0x13, 0x5, 0xBB, 0x0, 0x2, 0x0, 0x0};
+u8 D_80801CF4_chnicecavemen[20] = {0x0,  0x13, 0x4, 0x34, 0x0, 0xA,  0x0, 0x99, 0x0, 0x16,
+                                   0x6D, 0x60, 0x0, 0x1,  0x1, 0x2C, 0x7, 0x8,  0x0, 0x0};
+u8 D_80801D08_chnicecavemen[20] = {0x0, 0x13, 0x4, 0x9C, 0x0, 0xD, 0x0, 0xC0, 0x0, 0xD9,
+                                   0x0, 0x1,  0x1, 0x2C, 0x7, 0x8, 0x0, 0x0,  0x0, 0x0};
+u8 D_80801D1C_chnicecavemen[12] = {0x3E, 0x4C, 0xCC, 0xCD, 0x3F, 0x0,
+                                   0x0,  0x0,  0xBF, 0x80, 0x0,  0x0};
+f32 D_80801D28_chnicecavemen[4] = {1.746919e-39f, 2.045604e-39f, 9.2256e-41f, 1.0231503e-34f};
+f32 D_80801D38_chnicecavemen[4] = {1.74692e-39f, 2.045604e-39f, 9.2256e-41f, 1.0231503e-34f};
+f32 D_80801D48_chnicecavemen[5] = {1.746808e-39f, 1.194094e-39f, 1.7632417e-38f, 3.1596455e-38f,
+                                   0.0f};
+f32 D_80801D5C_chnicecavemen[5] = {0.09f, 0.2f, 0.31f, 0.43f, -1.0f};
+f32 D_80801D70_chnicecavemen[9] = {0.09f, 0.23f, 0.35f, 0.48f, 0.6f, 0.73f, 0.85f, 0.97f, -1.0f};
+f32 D_80801D94_chnicecavemen[5] = {1.746412e-39f, 1.194076e-39f, 1.6438555e-38f, 3.1596455e-38f,
+                                   0.0f};
+f32 D_80801DA8_chnicecavemen[4] = {0.06f, 0.15f, 0.24f, -1.0f};
+f32 D_80801DB8_chnicecavemen[6] = {0.06f, 0.15f, 0.24f, -1.0f, 0.0f, 0.0f};
+
+ActorData* chnicecavemen_entrypoint_0()
 {
-    return D_80801A5C_chnicecavemen;
+    return &D_80801A5C_chnicecavemen;
 }
-
-int chnicecavemen_entrypoint_1()
+ActorData* chnicecavemen_entrypoint_1()
 {
-    return D_80801AA4_chnicecavemen;
+    return &D_80801AA4_chnicecavemen;
 }
-
-int chnicecavemen_entrypoint_2()
+ActorData* chnicecavemen_entrypoint_2()
 {
     return &D_80801AEC_chnicecavemen;
 }
-
-int chnicecavemen_entrypoint_3()
+ActorData* chnicecavemen_entrypoint_3()
 {
-    return (int) D_80801B34_chnicecavemen;
+    return &D_80801B34_chnicecavemen;
 }
-
 void func_80800030_chnicecavemen(u8 *actor)
 {
     s32 state;
@@ -166,8 +259,6 @@ void func_80800030_chnicecavemen(u8 *actor)
     func_80102424(actor, state);
     func_80801200_chnicecavemen(actor);
 }
-
-s32 func_8080134C_chnicecavemen();
 
 void func_80800128_chnicecavemen(Actor *actor)
 {
@@ -232,11 +323,10 @@ void func_80800128_chnicecavemen(Actor *actor)
     _subaddiepalette_entrypoint_1(actor, data + 0x14);
 }
 
-void func_808003B8_chnicecavemen(Actor *arg0)
+void func_808003B8_chnicecavemen(Actor* arg0) 
 {
     _suexpression_entrypoint_8(arg0, 1);
 }
-
 int func_808003D8_chnicecavemen(Actor *actor, s32 msg, s32 arg)
 {
     s32 expr;
@@ -793,171 +883,3 @@ int func_808016E8_chnicecavemen(Actor *actor, s32 event, CaveEvent60 arg)
     }
     return _chfirefx_entrypoint_5(actor, event, arg.local_0);
 }
-
-// TU-NOTE: the .data of this overlay is defined in this file. The tables hold pointers to
-// functions of this file; IDO schedules some of them differently unless the tables are in the
-// same unit. D_80801A5C and D_80801AA4 are declared int[] (uses written as NAME[0]).
-extern void func_80105834();
-extern void func_801018A4();
-extern void func_80107C2C();
-extern void _chfirefx_entrypoint_3();
-extern void _chfirefx_entrypoint_4();
-extern void func_80108ED0();
-extern u8 boot_thread_stack[];
-u8 D_80801810_chnicecavemen[56] = {
-    0x0,  0x0,  0x0,  0x1,  0x17, 0xCF, 0x1,  0x0,  0x0,  0x0,  0x0,  0x1, 0x17, 0xD0,
-    0x2,  0x0,  0x0,  0x0,  0x2,  0x0,  0x18, 0x10, 0x1,  0x0,  0x0,  0x0, 0x2,  0x0,
-    0x17, 0xD0, 0x2,  0x0,  0x0,  0x0,  0x4,  0x0,  0x18, 0xF,  0x1,  0x0, 0x0,  0x0,
-    0x4,  0x0,  0x17, 0xD0, 0x2,  0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3,  0x0};
-u8 D_80801848_chnicecavemen[56] = {
-    0x0,  0x0,  0x0,  0x1,  0x17, 0xD1, 0x1,  0x0,  0x0,  0x0,  0x0,  0x1, 0x17, 0xD2,
-    0x2,  0x0,  0x0,  0x0,  0x2,  0x0,  0x17, 0xD1, 0x1,  0x0,  0x0,  0x0, 0x2,  0x0,
-    0x17, 0xD2, 0x2,  0x0,  0x0,  0x0,  0x4,  0x0,  0x17, 0xD1, 0x1,  0x0, 0x0,  0x0,
-    0x4,  0x0,  0x17, 0xD2, 0x2,  0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3,  0x0};
-u8 D_80801880_chnicecavemen[56] = {
-    0x0,  0x0,  0x0,  0x1,  0x17, 0xD3, 0x1,  0x0,  0x0,  0x0,  0x0,  0x1, 0x17, 0xD4,
-    0x2,  0x0,  0x0,  0x0,  0x2,  0x0,  0x17, 0xD3, 0x1,  0x0,  0x0,  0x0, 0x2,  0x0,
-    0x17, 0xD4, 0x2,  0x0,  0x0,  0x0,  0x4,  0x0,  0x17, 0xD3, 0x1,  0x0, 0x0,  0x0,
-    0x4,  0x0,  0x17, 0xD4, 0x2,  0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3,  0x0};
-u8 D_808018B8_chnicecavemen[32] = {0x0, 0x0,  0x0,  0x1,  0x17, 0xD9, 0x2,  0x0, 0x0, 0x0,  0x2,
-                                   0x0, 0x17, 0xD9, 0x2,  0x0,  0x0,  0x0,  0x4, 0x0, 0x17, 0xD9,
-                                   0x2, 0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3, 0x0};
-u8 D_808018D8_chnicecavemen[16] = {0x43, 0x2,  0x0, 0x0, 0x42, 0xF0, 0x0, 0x0,
-                                   0x42, 0xF0, 0x0, 0x0, 0x42, 0x70, 0x0, 0x0};
-u8 D_808018E8_chnicecavemen[36] = {0x0, 0x1D, 0x7, 0xE8, 0x0, 0x2B, 0x5, 0x66, 0x5, 0x66, 0x0, 0x22,
-                                   0x2, 0x0,  0x2, 0x0,  0x7, 0x80, 0x7, 0x80, 0x0, 0x15, 0x0, 0x0,
-                                   0x0, 0xC0, 0x0, 0x1E, 0x0, 0x4,  0x0, 0x4,  0x0, 0x0,  0x0, 0x0};
-u32 D_8080190C_chnicecavemen[28] = {
-    0x0,        0x0,        0x40D00000, 0x2CD0001,  0x40D00000, 0x2CD0001,  0x40C0A3D7,
-    0x2E20001,  0x406EB852, 0x2D60001,  0x40D00000, 0x2CD0001,  0x40C0A3D7, 0x2E20001,
-    0x406CCCCD, 0x2D00002,  0x40D00000, 0x2CD0001,  0x40D00000, 0x2CD0001,  0x40C0A3D7,
-    0x2E20001,  0x3EDC28F6, 0x2D50002,  0x406EB852, 0x2D60001,  0x406EB852, 0x2D60001};
-u32 D_8080197C_chnicecavemen[28] = {
-    0x0,        0x0,        0x41073333, 0x2CF0001,  0x41073333, 0x2CF0001,  0x40C4CCCD,
-    0x2E10001,  0x407CCCCD, 0x2D40001,  0x41073333, 0x2CF0001,  0x40C4CCCD, 0x2E10001,
-    0x406CCCCD, 0x2D20002,  0x41073333, 0x2CF0001,  0x41073333, 0x2CF0001,  0x40C4CCCD,
-    0x2E10001,  0x0,        0x1,        0x407CCCCD, 0x2D40001,  0x407CCCCD, 0x2D40001};
-u32 D_808019EC_chnicecavemen[28] = {
-    0x0,        0x0,        0x40EA8F5C, 0x2CE0001,  0x40EA8F5C, 0x2CE0001,  0x40C0A3D7,
-    0x2E20001,  0x40266666, 0x2D30001,  0x40EA8F5C, 0x2CE0001,  0x40C0A3D7, 0x2E20001,
-    0x406CCCCD, 0x2D10002,  0x40EA8F5C, 0x2CE0001,  0x40EA8F5C, 0x2CE0001,  0x40C0A3D7,
-    0x2E20001,  0x0,        0x1,        0x40266666, 0x2D30001,  0x40266666, 0x2D30001};
-int D_80801A5C_chnicecavemen[18] = {0x30F03A6,
-                                    0x7E50001,
-                                    (u32) &D_8080190C_chnicecavemen,
-                                    (u32) func_80800128_chnicecavemen,
-                                    (u32) func_80105834,
-                                    (u32) func_801018A4,
-                                    0x0,
-                                    0x3F800000,
-                                    0x0,
-                                    0x40800164,
-                                    (u32) func_808003B8_chnicecavemen,
-                                    0x0,
-                                    0x8280000,
-                                    (u32) func_80800030_chnicecavemen,
-                                    (u32) func_80107C2C,
-                                    -0x7FFF8BEE,
-                                    (u32) func_808003D8_chnicecavemen,
-                                    0x0};
-int D_80801AA4_chnicecavemen[18] = {0x30F042B,
-                                    0x7E50001,
-                                    (u32) &D_808019EC_chnicecavemen,
-                                    (u32) func_80800128_chnicecavemen,
-                                    (u32) func_80105834,
-                                    (u32) func_801018A4,
-                                    0x0,
-                                    0x3F800000,
-                                    0x0,
-                                    0x40800164,
-                                    (u32) func_808003B8_chnicecavemen,
-                                    0x0,
-                                    0x8280000,
-                                    (u32) func_80800030_chnicecavemen,
-                                    (u32) func_80107C2C,
-                                    -0x7FFF8BEE,
-                                    (u32) func_808003D8_chnicecavemen,
-                                    0x0};
-void *D_80801AEC_chnicecavemen = (void *) 0x030F042C;
-static u32 D_80801AEC_chnicecavemen_rest[17] = {0x7E50001,
-                                                (u32) &D_8080197C_chnicecavemen,
-                                                (u32) func_80800128_chnicecavemen,
-                                                (u32) func_80105834,
-                                                (u32) func_801018A4,
-                                                0x0,
-                                                0x3F800000,
-                                                0x0,
-                                                0x40800164,
-                                                (u32) func_808003B8_chnicecavemen,
-                                                0x0,
-                                                0x8280000,
-                                                (u32) func_80800030_chnicecavemen,
-                                                (u32) func_80107C2C,
-                                                0x80007412,
-                                                (u32) func_808003D8_chnicecavemen,
-                                                0x0};
-s32 D_80801B34_chnicecavemen[18] = {0x31003A8,
-                                    0x6FB0001,
-                                    0x0,
-                                    (u32) _chfirefx_entrypoint_3,
-                                    (u32) func_80105834,
-                                    (u32) _chfirefx_entrypoint_4,
-                                    0xFA00000,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    (u32) func_80108ED0,
-                                    0x0,
-                                    (u32) func_80801604_chnicecavemen,
-                                    (u32) func_80107C2C,
-                                    (u32) ((u8 *) boot_thread_stack + 0x1F20),
-                                    (u32) func_808016E8_chnicecavemen,
-                                    0x0};
-u8 D_80801B7C_chnicecavemen[16] = {0x1, 0x6F, 0x0, 0x0, 0x1, 0x2C, 0x0, 0xA2,
-                                   0x0, 0x0,  0x0, 0xC, 0x6, 0x3C, 0x0, 0x0};
-CavemenSnd D_80801B8C_chnicecavemen = {0x3F23D70A, 0x3F3851EC, 0x3F47AE14, 0x3F59999A,
-                                       0x3F6B851F, 0x3F7D70A4, -0x40800000};
-f32 D_80801BA8_chnicecavemen[6] = {1.746525e-39f, 1.286127e-39f, 3.746899e-38f,
-                                   2.048407e-39f, 9.2256e-41f,   1.0231503e-34f};
-u8 D_80801BC0_chnicecavemen[44] = {0x4,  0x10, 0x0,  0x1D, 0x9,  0xDD, 0x0,  0x22, 0x0,  0x33, 0x0,
-                                   0x40, 0x0,  0x4C, 0x0,  0x59, 0x0,  0x15, 0x0,  0x33, 0x0,  0xB3,
-                                   0x0,  0x2D, 0x0,  0x1E, 0x0,  0x28, 0x0,  0x2A, 0x0,  0xC,  0x0,
-                                   0x33, 0x1,  0x0,  0x1,  0x80, 0x0,  0xF,  0x0,  0x0,  0x0,  0x0};
-u8 D_80801BEC_chnicecavemen[48] = {
-    0x0, 0x1D, 0x9, 0xDD, 0x0, 0x1F, 0xDE, 0xA7, 0x71, 0x0,  0x0, 0x22, 0x0, 0x33, 0x0, 0x40,
-    0x0, 0x4C, 0x0, 0x59, 0x0, 0x15, 0x0,  0x33, 0x0,  0xB3, 0x0, 0x2D, 0x0, 0x14, 0x0, 0x1E,
-    0x0, 0x2B, 0x0, 0xCC, 0x1, 0x0,  0x0,  0xE,  0x0,  0x8,  0x0, 0xA,  0x0, 0x0,  0x0, 0x0};
-u8 D_80801C1C_chnicecavemen[68] = {
-    0x0, 0x1D, 0x6,  0xA4, 0x0,  0x16, 0x11, 0x82, 0x0, 0x1B, 0xFF, 0x38, 0xFE, 0xD4,
-    0x0, 0x27, 0xFD, 0xA8, 0xFD, 0xA8, 0x2,  0x58, 0x2, 0x58, 0x0,  0x2D, 0x0,  0x78,
-    0x0, 0x8C, 0x0,  0x22, 0x0,  0x7,  0x0,  0xA,  0x0, 0x3,  0x0,  0x5,  0x0,  0x2B,
-    0x1, 0x66, 0x1,  0xCC, 0x0,  0x15, 0x0,  0x0,  0x0, 0xB3, 0x0,  0x4,  0x0,  0x66,
-    0x0, 0x7,  0x0,  0x2,  0x0,  0xE,  0x0,  0x5,  0x0, 0xA,  0x0,  0x0};
-f32 D_80801C60_chnicecavemen[6] = {1.746312e-39f,  2.054012e-39f,  1.194202e-39f,
-                                   2.5713942e-38f, 3.1596455e-38f, 0.0f};
-f32 D_80801C78_chnicecavemen[5] = {1.746613e-39f, 1.194076e-39f, 1.6438555e-38f, 3.1596455e-38f,
-                                   0.0f};
-f32 D_80801C8C_chnicecavemen[5] = {1.746528e-39f, 1.1944e-39f, 5.620333e-38f, 3.1596455e-38f, 0.0f};
-f32 D_80801CA0_chnicecavemen[6] = {1.746818e-39f, 1.194166e-39f,  2.2316056e-38f,
-                                   13312.001f,    3.1596455e-38f, 0.0f};
-f32 D_80801CB8_chnicecavemen[6] = {1.746412e-39f,  1.19413e-39f, 1.9928304e-38f,
-                                   3.1596455e-38f, 2.0414e-39f,  0.0f};
-f32 D_80801CD0_chnicecavemen[7] = {0.01f, 0.07f, 0.12f, 0.19f, 0.25f, 0.31f, -1.0f};
-u8 D_80801CEC_chnicecavemen[8] = {0x0, 0x13, 0x5, 0xBB, 0x0, 0x2, 0x0, 0x0};
-u8 D_80801CF4_chnicecavemen[20] = {0x0,  0x13, 0x4, 0x34, 0x0, 0xA,  0x0, 0x99, 0x0, 0x16,
-                                   0x6D, 0x60, 0x0, 0x1,  0x1, 0x2C, 0x7, 0x8,  0x0, 0x0};
-u8 D_80801D08_chnicecavemen[20] = {0x0, 0x13, 0x4, 0x9C, 0x0, 0xD, 0x0, 0xC0, 0x0, 0xD9,
-                                   0x0, 0x1,  0x1, 0x2C, 0x7, 0x8, 0x0, 0x0,  0x0, 0x0};
-u8 D_80801D1C_chnicecavemen[12] = {0x3E, 0x4C, 0xCC, 0xCD, 0x3F, 0x0,
-                                   0x0,  0x0,  0xBF, 0x80, 0x0,  0x0};
-f32 D_80801D28_chnicecavemen[4] = {1.746919e-39f, 2.045604e-39f, 9.2256e-41f, 1.0231503e-34f};
-f32 D_80801D38_chnicecavemen[4] = {1.74692e-39f, 2.045604e-39f, 9.2256e-41f, 1.0231503e-34f};
-f32 D_80801D48_chnicecavemen[5] = {1.746808e-39f, 1.194094e-39f, 1.7632417e-38f, 3.1596455e-38f,
-                                   0.0f};
-f32 D_80801D5C_chnicecavemen[5] = {0.09f, 0.2f, 0.31f, 0.43f, -1.0f};
-f32 D_80801D70_chnicecavemen[9] = {0.09f, 0.23f, 0.35f, 0.48f, 0.6f, 0.73f, 0.85f, 0.97f, -1.0f};
-f32 D_80801D94_chnicecavemen[5] = {1.746412e-39f, 1.194076e-39f, 1.6438555e-38f, 3.1596455e-38f,
-                                   0.0f};
-f32 D_80801DA8_chnicecavemen[4] = {0.06f, 0.15f, 0.24f, -1.0f};
-f32 D_80801DB8_chnicecavemen[6] = {0.06f, 0.15f, 0.24f, -1.0f, 0.0f, 0.0f};

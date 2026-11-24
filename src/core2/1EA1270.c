@@ -1,249 +1,175 @@
-// Probably an API over path/spline objects: picks the evaluator by point count, evaluates
-// position and direction at t, steps by arc length, and finds the parameter of a point.
 #include "core2/1EA1270.h"
 
-extern void _mlspline_entrypoint_6(void);
-extern void _mlspline_entrypoint_7(void);
-extern void _mlspline_entrypoint_8(void);
-extern void _mlspline_entrypoint_10(void);
-extern u8 _mlspline_entrypoint_0[];
-extern u8 _mlspline_entrypoint_5[];
-extern u8 _mlspline_entrypoint_4[];
-extern u8 _mlspline_entrypoint_2[];
-extern f32 _mlspline_entrypoint_13(s32, s32 *, f32, f32, f32, s32);
-// TU-NOTE: path header: u8 point count at +2, u8 subtype at +3, flag at +4; points start at +0x14.
-typedef struct {
-    s16 pad_0;
-    u8 point_count;
-    u8 pad_3[0x11];
-    f32 points[1][3];
-} PathC7BCC;
-typedef struct {
-    s16 unk_0;
-    u8 point_count, pad_3[9];
-    f32 loop_t;
-    s32 unk_10;
-    f32 points[1][3];
-} LocalSpline;
-extern float time_getDelta(void);
-extern float _glintrosyncDll_entrypoint_5(void);
-typedef void (*FN_C810C)(f32, u8, void *, f32 *);
-extern void func_800F1A88(f32 *, f32 *);
-extern f32 ml_normalizeAngle_f(f32);
-extern void ml_vec3f_normalizeMagnitude(f32 *);
-extern f32 ml_max_f(f32, f32);
-extern f32 ml_min_f(f32, f32);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
+void (*func_800C7980(Unk800C7A68* arg0))(f32, s32, f32[][3], f32[3]) {
+    s32 count = arg0->unk2;
+    s32 mode = arg0->unk3;
 
-// Spline evaluation and dispatch, direction angles, arc-length stepping, nearest-parameter search.
-// Pick the evaluator by point count: linear (2), quadratic (3), cubic or closed cubic.
-FN_C810C func_800C7980(path)
-u8 *path;
-{
-    short point_count;
-    u8 subtype;
-    // Matching: extra temporary needed for the match.
-    unsigned short subtype_copy;
-    point_count = path[2];
-    subtype_copy = (subtype = path[3]);
-    if (point_count < 2) {
-        return 0;
+    if (count < 2) {
+        return NULL;
     }
-    if (point_count == 2) {
+    if (count == 2) {
         return _mlspline_entrypoint_6;
     }
-    // Matching: the unsigned long cast is needed for the match.
-    if ((unsigned long) point_count == 3) {
+    if (count == 3) {
         return _mlspline_entrypoint_7;
     }
-    if (subtype == 1) {
+    if (mode == 1) {
         return _mlspline_entrypoint_10;
     }
     return _mlspline_entrypoint_8;
 }
 
-// Pick the direction evaluator by point count and subtype.
-void (*func_800C79EC(Unk800C7A68 *path))(f32, u8, s32 *, s32)
-{
-    u8 subtype;
-    short point_count;
-    point_count = *(u8 *) ((char *) path + 2);
-    subtype = *(u8 *) ((char *) path + 3);
-    if (point_count < 2) {
-        return 0;
+void (*func_800C79EC(Unk800C7A68* arg0))(f32, s32, f32[][3], f32[3]) {
+    s32 count = arg0->unk2;
+    s32 mode = arg0->unk3;
+
+    if (count < 2) {
+        return NULL;
     }
-    if (point_count == 2) {
-        return (void (*)(f32, u8, s32 *, s32)) _mlspline_entrypoint_0;
+    if (count == 2) {
+        return _mlspline_entrypoint_0;
     }
-    if (point_count == 3) {
-        return (void (*)(f32, u8, s32 *, s32)) _mlspline_entrypoint_2;
+    if (count == 3) {
+        return _mlspline_entrypoint_2;
     }
-    if (subtype == 1) {
-        return (void (*)(f32, u8, s32 *, s32)) _mlspline_entrypoint_5;
+    if (mode == 1) {
+        return _mlspline_entrypoint_5;
     }
-    return (void (*)(f32, u8, s32 *, s32)) _mlspline_entrypoint_4;
+    return _mlspline_entrypoint_4;
 }
 
-void func_800C7A58(void)
-{
+void func_800C7A58(void) {
 }
 
-void func_800C7A60(void)
-{
+void func_800C7A60(void) {
 }
 
-// Evaluate the position at t (clamped to 0..1).
-void func_800C7A68(Unk800C7A68 *path, f32 t, f32 *out_pos)
-{
-    if (t < 0.0f) {
-        t = 0.0f;
-    } else if (t > 1.0f) {
-        t = 1.0f;
+void func_800C7A68(Unk800C7A68* arg0, f32 arg1, f32 arg2[3]) {
+    if (arg1 < 0.0f) {
+        arg1 = 0.0f;
+    } else if (arg1 > 1.0f) {
+        arg1 = 1.0f;
     }
 
-    func_800C79EC(path)(t, path->unk2, &path->unk14, out_pos);
+    func_800C79EC(arg0)(arg1, arg0->unk2, arg0->unk14, arg2);
 }
 
-void func_800C7AE4(u8 *path, s32 param_1, s32 param_2)
-{
-    _mlspline_entrypoint_11(*(u8 *) ((s8 *) path + 2), path + 0x14, param_1, param_2,
-                            func_800C7980());
+f32 func_800C7AE4(Unk800C7A68* arg0, f32 arg1, f32 arg2) {
+    return _mlspline_entrypoint_11(arg0->unk2, arg0->unk14, arg1, arg2, func_800C7980(arg0));
 }
 
-int func_800C7B28(s32 path, s32 param_1, s32 param_2, volatile int param_3)
-{
-    int point_count;
-    u32 evaluator;
-    evaluator = func_800C7980();
-    point_count = *(u8 *) (path + 2);
-    _mlspline_entrypoint_12(point_count, path + 0x14, param_1, param_2, param_3 << 1, evaluator);
+f32 func_800C7B28(Unk800C7A68* arg0, f32 arg1, f32 arg2, s32 arg3) {
+    return _mlspline_entrypoint_12(arg0->unk2, arg0->unk14, arg1, arg2, arg3 * 2, func_800C7980(arg0));
 }
 
-f32 func_800C7B7C(Unk800C7A68 *path, f32 param_1, f32 param_2, f32 param_3)
-{
-    return _mlspline_entrypoint_13(path->unk2, &path->unk14, param_1, param_2, 0.0f,
-                                   func_800C7980());
+f32 func_800C7B7C(Unk800C7A68* arg0, f32 arg1, f32 arg2, f32 arg3) {
+    return _mlspline_entrypoint_13(arg0->unk2, arg0->unk14, arg1, arg2, 0.0f, func_800C7980(arg0));
 }
 
-// Parameter t of the point that exactly equals `pos`, or -1.0 if there is none.
-f32 func_800C7BCC(PathC7BCC *path, f32 *pos)
-{
-    f32(*cur)[3];
-    f32(*end)[3];
-    s32 index;
-    s32 point_count;
-    point_count = path->point_count;
-    cur = path->points;
-    end = point_count + path->points;
-    index = 0;
-    for (; cur != end; cur++) {
-        if (*cur[0] == pos[0] && (*cur)[1] == pos[1] &&
-            (*cur)[2] == pos[2]) {
-            return (f32) index / (point_count - 1);
+f32 func_800C7BCC(Unk800C7A68* arg0, f32 arg1[3]) {
+    s32 count;
+    f32 (*point)[3];
+    f32 (*end)[3];
+    s32 i;
+
+    count = arg0->unk2;
+    point = arg0->unk14;
+    end = count + arg0->unk14;
+    for (i = 0; point != end; point++, i++) {
+        if ((*point)[0] == arg1[0] && (*point)[1] == arg1[1] && (*point)[2] == arg1[2]) {
+            return (f32)i / (count - 1);
         }
-        index++;
     }
     return -1.0f;
 }
 
-// Find the loop point (first point equal to the last one) and cache its t in the path.
-f32 func_800C7E28(LocalSpline *path)
-{
-    s32 point_count;
-    s32 index;
-    f32(*cur)[3];
-    f32(*last)[3];
-    point_count = path->point_count;
-    cur = path->points;
-    last = cur + point_count - 1;
-    for (index = 0; cur != last; cur++, index++) {
-        if (*cur[0] == *last[0] && (*cur)[1] == (*last)[1] &&
-            (*cur)[2] == (*last)[2]) {
-            return path->loop_t = (f32) index / (f32) (point_count - 1);
+f32 func_800C7E28(Unk800C7A68* arg0) {
+    s32 count;
+    f32 (*point)[3];
+    f32 (*last)[3];
+    s32 i;
+
+    count = arg0->unk2;
+    point = arg0->unk14;
+    last = count - 1 + arg0->unk14;
+    for (i = 0; point != last; point++, i++) {
+        if ((*point)[0] == (*last)[0] && (*point)[1] == (*last)[1] && (*point)[2] == (*last)[2]) {
+            return arg0->unkC = (f32)i / (count - 1);
         }
     }
-    return path->loop_t = 1.0f;
+    return arg0->unkC = 1.0f;
 }
 
-// Advance along a path with game time or intro-sync time.
-// Advance t by speed * frame time; the flag at +4 selects intro-sync time over game time.
-f32 func_800C7FD4(unsigned char *path, f32 t, float speed)
-{
-    // Matching: unused local needed for the match.
-    int unk_0;
-    float loop_t;
-    float frame_dt;
+f32 func_800C7FD4(Unk800C7A68* arg0, f32 arg1, f32 arg2) {
+    s32 pad;
+    f32 end;
+    f32 dt;
 
-    if (*(unsigned char *) ((signed char *) path + 4) != 0) {
-        frame_dt = _glintrosyncDll_entrypoint_5();
+    if (arg0->unk4) {
+        dt = _glintrosyncDll_entrypoint_5();
     } else {
-        frame_dt = time_getDelta();
+        dt = time_getDelta();
     }
-    loop_t = func_800C7E28(path);
-    return _mlspline_entrypoint_13(*(unsigned char *) ((signed char *) path + 2),
-                                   (s32 *) (path + 0x14), t, frame_dt * speed, loop_t,
-                                   (s32) func_800C7980(path));
+    end = func_800C7E28(arg0);
+    return _mlspline_entrypoint_13(arg0->unk2, arg0->unk14, arg1, dt * arg2, end, func_800C7980(arg0));
 }
 
-// Advance t; *wrapped is set when t moved past the path end in the direction of travel.
-f32 func_800C8070(f32 path[3], f32 t, f32 speed, s32 *wrapped)
-{
-    f32 new_t = func_800C7FD4(path, t, speed);
-    *wrapped = 0;
-    if (speed > 0.0f) {
-        if (new_t < t) {
-            *wrapped = 1;
+f32 func_800C8070(Unk800C7A68* arg0, f32 arg1, f32 arg2, s32* arg3) {
+    f32 t;
+
+    t = func_800C7FD4(arg0, arg1, arg2);
+    *arg3 = 0;
+    if (arg2 > 0.0f) {
+        if (t < arg1) {
+            *arg3 = 1;
         }
-    } else if (speed < 0.0f) {
-        if (new_t > t) {
-            *wrapped = 1;
+    } else if (arg2 < 0.0f) {
+        if (arg1 < t) {
+            *arg3 = 1;
         }
     }
-    return new_t;
+    return t;
 }
 
-// Tangent at t and the angles derived from it.
-void func_800C810C(void *path, f32 t, f32 *tangent, f32 *angles)
-{
-    FN_C810C eval = func_800C7980(path);
-    eval(t, *(u8 *) ((u8 *) path + 2), (u8 *) path + 0x14, tangent);
-    func_800F1A88(tangent, angles);
-    angles[0] = ml_normalizeAngle_f(angles[0]);
-    angles[1] = ml_normalizeAngle_f(angles[1] + 180.0f);
-    angles[2] = 0.0f;
-    ml_vec3f_normalizeMagnitude(tangent);
+void func_800C810C(Unk800C7A68* arg0, f32 arg1, f32 arg2[3], f32 arg3[3]) {
+    func_800C7980(arg0)(arg1, arg0->unk2, arg0->unk14, arg2);
+    func_800F1A88(arg2, arg3);
+    arg3[0] = ml_normalizeAngle_f(arg3[0]);
+    arg3[1] = ml_normalizeAngle_f(arg3[1] + 180.0f);
+    arg3[2] = 0.0f;
+    ml_vec3f_normalizeMagnitude(arg2);
 }
 
-// Sample t from `from` to `to` in steps of `step`; return the t whose position is
-// closest to `point`.
-f32 func_800C8198(Unk800C7A68 *path, f32 *point, f32 from, f32 to, f32 step)
-{
+f32 func_800C8198(Unk800C7A68* arg0, f32 arg1[3], f32 min, f32 max, f32 step) {
     f32 diff[3];
     f32 pos[3];
     f32 t;
-    f32 best_dist;
-    f32 best_t;
+    f32 bestT;
+    f32 bestDist;
     f32 dist;
-    from = ml_max_f(0.0f, from);
-    to = ml_min_f(1.0f, to);
-    best_dist = 1e+08f;
-    best_t = from;
-    t = from;
-    while (1) {
-        func_800C7A68(path, t, pos);
-        ml_getdiff_vec3f(diff, point, pos);
+
+    min = ml_max_f(0.0f, min);
+    max = ml_min_f(1.0f, max);
+    bestDist = 1e+08f;
+    bestT = min;
+    t = min;
+    while (TRUE) {
+        func_800C7A68(arg0, t, pos);
+        ml_getdiff_vec3f(diff, arg1, pos);
         dist = diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2];
-        if (dist < best_dist) {
-            best_dist = dist;
-            best_t = t;
+        if (dist < bestDist) {
+            bestDist = dist;
+            bestT = t;
         }
-        if (t == to)
+        if (t == max) {
             break;
+        }
         t += step;
-        if (t > to)
-            t = to;
+        if (max < t) {
+            t = max;
+        }
     }
-    return best_t;
+    return bestT;
 }
 
 // Parameter t of `point` on the path: exact match first, otherwise a coarse 0.01 search
@@ -289,7 +215,6 @@ f32 func_800C82CC(Unk800C7A68 *path, f32 *point)
     return 1.0f;
 }
 
-void func_800C84A4(u8 *path, int subtype)
-{
-    *(s8 *) ((s8 *) path + 3) = subtype;
+void func_800C84A4(Unk800C7A68* arg0, s32 arg1) {
+    arg0->unk3 = arg1;
 }

@@ -1,5 +1,3 @@
-// Pot O' Gold minigame of Cloud Cuckooland: a 45-second game where eggs shot into the pot light
-// up its 100 cells; keeps records, awards the jiggy and a Cheato page, supports replay.
 #include "common.h"
 
 extern void collectable_spawnItem();
@@ -12,12 +10,10 @@ typedef struct {
     u8 pad_1[3];
 } Mass69PotGoldLink;
 extern void func_800FC660();
-extern u8 D_808024FC_chpotogoldgame[];
 extern void func_800BBCB8(s32, s32, f32, s32, void *);
 typedef struct {
     f32 ranges[4][2];
 } PotGoldHeightRanges;
-extern PotGoldHeightRanges D_80802558_chpotogoldgame;
 extern void func_800F1EA4(f32 *, f32 *);
 extern f32 ml_normalizeAngle_f(f32);
 extern f32 ml_remainder_f(f32, f32);
@@ -29,7 +25,6 @@ extern void _chpotogoldgame_entrypoint_3();
 extern s32 timer_reachedValueInc(f32 *, f32);
 extern f32 func_800F5F24(s32);
 extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern int D_80802578_chpotogoldgame[];
 typedef struct {
     u8 pad_0[0x64];
     u8 local_0;
@@ -41,7 +36,6 @@ extern void func_800F7C0C(s32, s32, f32);
 typedef struct {
     f32 local_0[3];
 } PotoVector1238;
-extern PotoVector1238 D_808024F0_chpotogoldgame;
 extern void _chpotogoldgame_entrypoint_0();
 typedef struct {
     u8 pad[0x72];
@@ -64,8 +58,6 @@ extern void _chappearfx_entrypoint_1(Actor *, u32, u32, f32);
 typedef struct {
     s32 value[3];
 } PotGoldVector;
-extern s32 D_80802540_chpotogoldgame[];
-extern s32 D_8080254C_chpotogoldgame[];
 extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800F3214(s32 *, s32 *, s32 *, f32);
 extern void func_800BF48C(s32, s32, s32);
@@ -86,6 +78,36 @@ s32 func_8080206C_chpotogoldgame();
 void func_80802124_chpotogoldgame();
 int func_80800434_chpotogoldgame();
 void func_80801558_chpotogoldgame();
+void func_80801244_chpotogoldgame();
+void func_8080219C_chpotogoldgame();
+s32 func_8080117C_chpotogoldgame();
+void func_808010A0_chpotogoldgame();
+// TU-NOTE: the .data of this overlay is defined here in C. The tables point to
+// functions of this file; IDO's assembler schedules some of them differently unless
+// the tables live in the same unit. Values come from the ROM.
+extern void func_80105834();
+extern void func_8010A730();
+extern void func_80108ED0();
+extern void func_80107C2C();
+
+void func_80800124_chpotogoldgame(Actor *actor);
+void func_80800000_chpotogoldgame(u8 *actor);
+s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg);
+
+PotoVector1238 D_808024F0_chpotogoldgame = {0.0f, 1075.0f, -2.7e+03f};
+u8 D_808024FC_chpotogoldgame[68] = {
+    0x0, 0x1D, 0x9, 0xE2, 0x0, 0x1B, 0xFD, 0xA8, 0xFC, 0xE0, 0x0, 0x2D, 0x0, 0xC8,
+    0x1, 0x2C, 0x0, 0xE,  0x0, 0xA,  0x0,  0x28, 0x0,  0x22, 0x0, 0x26, 0x0, 0x4C,
+    0x0, 0x19, 0x0, 0x19, 0x0, 0x15, 0x0,  0x19, 0x0,  0xE6, 0x0, 0x2B, 0x1, 0x0,
+    0x1, 0x80, 0x0, 0x2F, 0x0, 0x66, 0x0,  0x5C, 0x0,  0x51, 0x0, 0x19, 0x0, 0x14,
+    0x0, 0x1E, 0x0, 0xC0, 0x0, 0x31, 0xFF, 0xCE, 0xFF, 0x9C, 0x0, 0x0};
+s32 D_80802540_chpotogoldgame[3] = {0x50, 0x50, 0x50};
+s32 D_8080254C_chpotogoldgame[3] = {0xDC, 0xDC, 0xDC};
+PotGoldHeightRanges D_80802558_chpotogoldgame = {1825.0f, 1.57e+03f, 1475.0f, 1125.0f,
+                                                 1025.0f, 6.5e+02f,  575.0f,  2.5e+02f};
+ActorData D_80802578_chpotogoldgame = {355, 1029, 0, 1, NULL, func_80800124_chpotogoldgame, func_80105834, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 0x67, 0xF0, func_80800000_chpotogoldgame,
+    func_80107C2C, {{-32768, 9216}}, func_80800A94_chpotogoldgame, 0, 0};
 
 void func_80800000_chpotogoldgame(u8 *actor)
 {
@@ -118,8 +140,6 @@ void func_80800000_chpotogoldgame(u8 *actor)
     *(s32 *) &actor[0x34] = 0;
     _sueggmisc_entrypoint_3();
 }
-
-void func_80801244_chpotogoldgame();
 
 void func_80800124_chpotogoldgame(Actor *actor)
 {
@@ -196,10 +216,6 @@ void func_80800124_chpotogoldgame(Actor *actor)
     }
     func_80801558_chpotogoldgame(actor);
 }
-
-void func_8080219C_chpotogoldgame();
-
-s32 func_8080117C_chpotogoldgame();
 
 int func_80800434_chpotogoldgame(actor, state)
 Actor *actor;
@@ -396,8 +412,6 @@ s32 state;
 
     func_80101FDC(actor, state);
 }
-
-void func_808010A0_chpotogoldgame();
 
 s32 func_80800A94_chpotogoldgame(Actor *actor, s32 msg, s32 arg)
 {
@@ -1053,44 +1067,7 @@ if (*ptr) {
 
 }
 
-int chpotogoldgame_entrypoint_4()
+ActorData* chpotogoldgame_entrypoint_4()
 {
-    return (int) &D_80802578_chpotogoldgame;
+    return &D_80802578_chpotogoldgame;
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C. The tables point to
-// functions of this file; IDO's assembler schedules some of them differently unless
-// the tables live in the same unit. Values come from the ROM.
-extern void func_80105834();
-extern void func_8010A730();
-extern void func_80108ED0();
-extern void func_80107C2C();
-PotoVector1238 D_808024F0_chpotogoldgame = {0.0f, 1075.0f, -2.7e+03f};
-u8 D_808024FC_chpotogoldgame[68] = {
-    0x0, 0x1D, 0x9, 0xE2, 0x0, 0x1B, 0xFD, 0xA8, 0xFC, 0xE0, 0x0, 0x2D, 0x0, 0xC8,
-    0x1, 0x2C, 0x0, 0xE,  0x0, 0xA,  0x0,  0x28, 0x0,  0x22, 0x0, 0x26, 0x0, 0x4C,
-    0x0, 0x19, 0x0, 0x19, 0x0, 0x15, 0x0,  0x19, 0x0,  0xE6, 0x0, 0x2B, 0x1, 0x0,
-    0x1, 0x80, 0x0, 0x2F, 0x0, 0x66, 0x0,  0x5C, 0x0,  0x51, 0x0, 0x19, 0x0, 0x14,
-    0x0, 0x1E, 0x0, 0xC0, 0x0, 0x31, 0xFF, 0xCE, 0xFF, 0x9C, 0x0, 0x0};
-s32 D_80802540_chpotogoldgame[3] = {0x50, 0x50, 0x50};
-s32 D_8080254C_chpotogoldgame[3] = {0xDC, 0xDC, 0xDC};
-PotGoldHeightRanges D_80802558_chpotogoldgame = {1825.0f, 1.57e+03f, 1475.0f, 1125.0f,
-                                                 1025.0f, 6.5e+02f,  575.0f,  2.5e+02f};
-int D_80802578_chpotogoldgame[18] = {0x1630405,
-                                     0x1,
-                                     0x0,
-                                     (u32) func_80800124_chpotogoldgame,
-                                     (u32) func_80105834,
-                                     (u32) func_8010A730,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0x6700F0,
-                                     (u32) func_80800000_chpotogoldgame,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFDC00,
-                                     (u32) func_80800A94_chpotogoldgame,
-                                     0x0};

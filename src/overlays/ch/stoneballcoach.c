@@ -1,0 +1,106 @@
+#include "ch/stoneballcoach.h"
+
+void func_80800140_chstoneballcoach(Actor* arg0);
+void func_8080035C_chstoneballcoach(Actor* arg0);
+s32 func_80800000_chstoneballcoach(Actor* arg0, s32 msg, s32 arg2);
+
+u32 D_808003A0_chstoneballcoach[6] = {0x0, 0x0, 0x40800000, 0x7B0000, 0x40800000, 0x7B0000};
+f32 D_808003B8_chstoneballcoach[4] = {1.6e+02f, 1e+02f, 1e+02f, 4e+01f};
+f32 D_808003C8_chstoneballcoach[3] = {-1.2e+03f, -3.5e+02f, -3.5e+02f};
+ActorData D_808003D4_chstoneballcoach = {599, 371, 0x676, 1, D_808003A0_chstoneballcoach, func_80800140_chstoneballcoach,
+    func_80105834, func_801018A4, 0, 0, 0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0, 0, func_8080035C_chstoneballcoach,
+    func_80107C2C, {{-32768, 2}}, func_80800000_chstoneballcoach, 0, 0};
+
+s32 func_80800000_chstoneballcoach(Actor* arg0, s32 msg, s32 arg2)
+{
+    switch (msg) {
+        case 0x52:
+            _gcdialogcamera_entrypoint_3(D_808003B8_chstoneballcoach, arg0->scale);
+            break;
+
+        case 0x2E:
+            arg0->unk70_10 = 1;
+            break;
+
+        case 0x1F:
+            func_801015D0(arg0);
+            func_800DF744(3, 1);
+            break;
+
+        default:
+            return FALSE;
+    }
+    return TRUE;
+}
+
+void func_80800090_chstoneballcoach(Actor* arg0, s32 textId, s32 arg2)
+{
+    if (textId) {
+        func_800C05B8(textId, arg2, arg0->position, arg0->unk0, 0, 0, 0x34);
+        arg0->unk70_10 = 2;
+        arg0->unk74_30 = 1;
+    }
+}
+
+void func_80800100_chstoneballcoach(Actor* arg0)
+{
+    arg0->unk54 = func_8010CD28(arg0);
+    if (!func_80102CF4(arg0, 1.0f)) {
+        func_80102B2C(arg0, 1.0f);
+    }
+}
+
+void func_80800140_chstoneballcoach(Actor* arg0)
+{
+    s32 textId;
+    s32 arg;
+
+    if (func_80090128()) {
+        func_8010C820(arg0, 0x8C, 0x1E);
+        func_80800100_chstoneballcoach(arg0);
+    }
+    if (arg0->unk70_10 == 1) {
+        if (activePlayer_includedInTransformMask(0x80)) {
+            if (func_8010CAC0(D_808003C8_chstoneballcoach, 0x96)) {
+                if (!func_800DA9E4(FLAG_428_UNK, 1)) {
+                    func_80800090_chstoneballcoach(arg0, 0xF23, 6);
+                }
+            } else if (func_8010CAC0(arg0->position, 200) && func_8008FA60(0x80, 0)) {
+                arg = 6;
+                textId = 0;
+                if (!func_800DA9E4(arg0->unk74_7 + 0x3F3, 1)) {
+                    if (flag_getValue(FLAG_05F_UNK)) {
+                        textId = arg0->unk74_7 + 0xEF8;
+                    } else if (flag_getValue(FLAG_05E_UNK)) {
+                        textId = arg0->unk74_7 + 0xEF5;
+                    } else {
+                        textId = arg0->unk74_7 + 0xEF2;
+                    }
+                    arg = 0xE;
+                } else if (func_80090080() && func_80016B30(0, 1)) {
+                    if (flag_getValue(FLAG_05F_UNK)) {
+                        textId = arg0->unk74_7 + 0xF18;
+                    } else if (flag_getValue(FLAG_05E_UNK)) {
+                        textId = arg0->unk74_7 + 0xF15;
+                    } else {
+                        textId = arg0->unk74_7 + 0xF12;
+                    }
+                    arg = 0xE;
+                }
+                func_80800090_chstoneballcoach(arg0, textId, arg);
+            }
+        } else if (_subaddiedialog_entrypoint_6(arg0->position, arg0->rotation[1], 0x96, 0x46, 6)) {
+            func_80800090_chstoneballcoach(arg0, arg0->unk74_7 + 0xF21, 0xE);
+        }
+    }
+}
+
+void func_8080035C_chstoneballcoach(Actor* arg0)
+{
+    func_80101EE4(arg0, rand_f());
+}
+
+ActorData* chstoneballcoach_entrypoint_0()
+{
+    return &D_808003D4_chstoneballcoach;
+}

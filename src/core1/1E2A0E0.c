@@ -1,61 +1,73 @@
-// Audio manager (heap, synth, sample DMA cache, audio thread) plus cartridge ROM PI-DMA helpers.
-#include "common.h"
+#include "core1/1E2A0E0.h"
 
-extern s32 D_80046A88;
-extern s32 osViClock;
-typedef struct Struct_69A40_s {
-    struct Struct_69A40_s *next;
-    struct Struct_69A40_s *prev;
-    u8 pad_8[8];
-    void *buffer;
-} Struct_69A40;
-typedef struct Obj_s {
-    u8 *cmd_list;
-    u32 pad_4;
-    u16 unk_8;
-    u16 pad_A;
-    struct Obj_s *unk_C;
-} Obj;
 typedef struct {
-    u8 *out_bufs[2];
-    Obj *cmd_lists[3];
-    void *unk_14;
-} Struct_459E0;
+    /* 0x00 */ s16 unk0;
+    /* 0x04 */ struct AudioInfo* info;
+} AudioReplyMesg;
+
+typedef struct AudioInfo {
+    /* 0x00 */ s16* data;
+    /* 0x04 */ s16 frameSamples;
+    /* 0x08 */ AudioReplyMesg reply;
+} AudioInfo;
+
 typedef struct {
-    s32 max_vvoices;
-    s32 num_pvoices;
-    s32 max_params;
-    s32 num_aux;
-    s32 *(*dma_new)(s32 **);
-    void *heap;
-    s32 output_rate;
-    u8 fx_type;
-    u8 pad_1D[3];
-    void *fx_params;
-} Struct_6A1A8;
-extern OSMesg D_800694A0[];
+    /* 0x00 */ Acmd* cmdList[2];
+    /* 0x08 */ AudioInfo* info[3];
+} AudioBuffers;
+
+typedef struct {
+    /* 0x00 */ ALLink link;
+    /* 0x08 */ u32 addr;
+    /* 0x0C */ u32 frame;
+    /* 0x10 */ u8* buffer;
+} AudioDmaBuffer;
+
+typedef struct {
+    /* 0x00 */ u8 initialized;
+    /* 0x04 */ AudioDmaBuffer* used;
+    /* 0x08 */ AudioDmaBuffer* free;
+} AudioDmaState;
+
+extern s16 D_8006A1CE;
+extern void* D_80076958;
+extern void* D_80076978;
+extern OSMesgQueue D_800769B8;
+extern s16 D_8006A1CC;
+extern OSThread D_800459F8;
+extern ALHeap D_80046A78;
+extern s32 D_80069488;
+extern s32 D_80069568;
+extern s32 D_80045BB8;
+extern s32 D_8007695C;
+extern s32 D_80076940;
+extern AudioBuffers D_800459E0;
+extern __OSThreadOddFpStorage D_80045BA8;
+extern OSMesg D_80045BD0[8];
 extern OSMesgQueue D_80045BF0;
-extern OSMesg D_80045C08[];
-extern OSMesgQueue D_80045BB8;
-extern OSMesg D_80045BD0[];
+extern OSMesg D_80045C08[8];
+extern u8 D_80046A88[0x22A00];
+extern OSMesg D_800694A0[50];
+extern OSIoMesg D_80069580[50];
+extern AudioDmaState D_80069A30;
+extern AudioDmaBuffer D_80069A40[90];
+extern s32 D_8006A148;
+extern s32 D_8006A14C;
+extern s32 D_8006A158;
+extern ALSynConfig D_8006A1A8;
 extern u8 D_8006A1D2;
-extern Struct_6A1A8 D_8006A1A8;
-extern u8 D_8006A158[];
-extern Struct_69A40 D_80069A40[90];
-extern u8 D_8006A1D8[2][0x4E20];
+extern Acmd D_8006A1D8[2][0x9C4];
 extern s16 D_80073E18[3][0x730];
-extern Struct_459E0 D_800459E0;
-extern u8 D_800459F8[];
-extern u8 D_80045BA8[];
-extern u8 D_80046A78[];
-extern u8 D_8003CA44[];
-extern void func_80020D80(void *param_0, Struct_6A1A8 *param_1);
-extern void func_80020E40(Struct_69A40 *param_0, Struct_69A40 *param_1);
-extern void *func_80020EE4(s32 param_0, s32 param_1, void *param_2, s32 param_3, s32 param_4);
-extern void func_8001DCB0(void *param_0, void *param_1, s32 param_2, void *param_3, void *param_4,
-                          void *param_5, s32 param_6);
-extern u8 *D_8003CC5C;
-extern s32 D_8003CC60;
+extern void* D_800769CC[];
+extern s32 D_800769D0[];
+extern s32 osViClock;
+
+void func_8001268C(void);
+void func_800128C0(void* arg);
+void func_80012B74(s32 arg0);
+ALDMAproc func_80012D4C(void* state);
+void func_80012EA0(void);
+
 typedef struct {
     void *buf;
     s16 num_samples;
@@ -64,74 +76,40 @@ extern u32 D_8006A150;
 extern s32 D_80076938;
 extern s32 func_80021574(u32, s32 *, u32, s32);
 extern void func_8001A148();
-extern s32 D_8003CC64;
-typedef struct Struct80012BB4Node {
-    struct Struct80012BB4Node *next;
-    struct Struct80012BB4Node *prev;
-    u32 address;
-    u32 last_frame;
-    u8 *buffer;
-} Struct80012BB4Node;
-typedef struct {
-    u32 initialized;
-    Struct80012BB4Node *list_head;
-    Struct80012BB4Node *free_list;
-} Struct80012BB4Manager;
-typedef struct {
-    u32 pad_0[6];
-} Struct80012BB4Mesg;
-extern u32 D_8006A148;
-extern u32 D_8006A14C;
-extern Struct80012BB4Mesg D_80069580[];
-extern s32 D_80069A30;
-extern s32 D_80069488;
-extern s32 D_8003CA40;
-extern int D_80069568;
-extern u16 D_8006A1CC;
-extern u16 D_8006A1CE;
-extern OSMesgQueue D_8007695C;
-extern u32 D_8003CC70;
-extern OSMesg D_80076958;
-extern OSMesgQueue D_800769B8;
-extern OSMesgQueue D_80076978;
-extern u32 *D_800769CC[];
-extern u32 *D_800769D0[];
-extern OSPiHandle *D_80076940;
 
-void func_8001268C();
-void func_800128C0();
 s32 func_800129FC(u8 *frame, AiBuf *prev_buf);
-void func_80012B74();
-s32 *func_80012D4C(s32 **state);
-void func_80012D84();
-s32 func_80012EA0();
-void func_80012F0C();
-void func_80012F34();
+void func_80012D84(void);
 
-// Audio manager: audio heap, synth init, sample DMA cache, audio thread and frame building, volume.
-// Audio manager init: clears the heap, sets the VI clock, starts the audio thread.
-void func_800125B0(void)
-{
-    s32 *heap;
-    bzero(&D_80046A88, 0x22A00);
-    heap = &D_80046A88;
-    *(s32 **) ((s8 *) (s32 *) D_80046A78 + 4) =
-        (*(s32 **) ((s8 *) (s32 *) D_80046A78 + 0) = heap);
-    *(s32 *) ((s8 *) (s32 *) D_80046A78 + 8) = 0x22A00;
-    *(s32 **) ((s8 *) (s32 *) D_80046A78 + 4) =
-        (*(s32 **) ((s8 *) (s32 *) D_80046A78 + 0) = heap);
-    *(s32 *) (0, (s8 *) (s32 *) D_80046A78 + 0xC) = 0;
+s32 D_8003CA40 = 0;
+s32 D_8003CA44[134] = {8, 6720, 0, 192, 9830, -9830, 0, 0, 0, 0, 192, 392, 9830, -9830, 11140, 0, 0, 0,
+    880, 2816, 16384, -16384, 4587, 0, 0, 0, 1056, 2112, 8192, -8192, 0, 0, 0, 0,
+    3528, 6168, 16384, -16384, 4587, 0, 0, 0, 3704, 5288, 8192, -8192, 0, 0, 0, 0,
+    5288, 5952, 8192, -8192, 0, 0, 0, 0, 0, 6520, 13000, -13000, 0, 380, 10, 0, 0,
+    1, 2640, 0, 2200, 13108, 0, 29493, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+AudioReplyMesg* D_8003CC5C = NULL;
+AudioInfo* D_8003CC60 = NULL;
+s32 D_8003CC64 = 1;
+static u32 D_8003CC64_rest[2] = { 0x0, 0x0 };
+s32 D_8003CC70 = 0;
+static u32 D_8003CC70_rest[7] = { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
+
+void func_800125B0(void) {
+    bzero(D_80046A88, sizeof(D_80046A88));
+    D_80046A78.base = D_80046A88;
+    D_80046A78.len = sizeof(D_80046A88);
+    D_80046A78.cur = D_80046A78.base;
+    D_80046A78.count = 0;
     switch (osTvType) {
-        case 0:
-
-        case 1:
-            osViClock = 0x02E6D354;
+        case OS_TV_PAL:
+        case OS_TV_NTSC:
+            osViClock = VI_NTSC_CLOCK;
             break;
-
-        case 2:
-            osViClock = 0x02E6025C;
+        case OS_TV_MPAL:
+            osViClock = VI_MPAL_CLOCK;
+            break;
     }
-
     func_8001268C();
     func_800DC380();
     func_80016C00();
@@ -141,71 +119,59 @@ void func_800125B0(void)
     func_80012EA0();
 }
 
-// Creates the queues, initializes the synth and allocates DMA buffers, output buffers and command lists, then creates the audio thread.
-void func_8001268C(void)
-{
+void func_8001268C(void) {
     s32 i;
 
-    osCreateMesgQueue((OSMesgQueue *) &D_80069488, D_800694A0, 0x32);
+    osCreateMesgQueue((OSMesgQueue*)&D_80069488, D_800694A0, 50);
     osCreateMesgQueue(&D_80045BF0, D_80045C08, 8);
-    osCreateMesgQueue(&D_80045BB8, D_80045BD0, 8);
-
+    osCreateMesgQueue((OSMesgQueue*)&D_80045BB8, D_80045BD0, 8);
     D_8006A1D2 = 0;
-    D_8006A1A8.max_vvoices = 0x18;
-    D_8006A1A8.num_pvoices = 0x18;
-    D_8006A1A8.max_params = 0x80;
-    D_8006A1A8.num_aux = 1;
-    D_8006A1A8.dma_new = func_80012D4C;
-    D_8006A1A8.fx_type = 6;
-    D_8006A1A8.fx_params = D_8003CA44;
-    D_8006A1A8.heap = D_80046A78;
-    D_8006A1A8.output_rate = osAiSetFrequency(0x5622);
-    func_80020D80(D_8006A158, &D_8006A1A8);
-
-    D_80069A40[0].prev = NULL;
-    D_80069A40[0].next = NULL;
+    D_8006A1A8.maxVVoices = 24;
+    D_8006A1A8.maxPVoices = 24;
+    D_8006A1A8.maxUpdates = 128;
+    D_8006A1A8.maxFXbusses = 1;
+    D_8006A1A8.dmaproc = func_80012D4C;
+    D_8006A1A8.fxType = AL_FX_CUSTOM;
+    D_8006A1A8.params = D_8003CA44;
+    D_8006A1A8.heap = &D_80046A78;
+    D_8006A1A8.outputRate = osAiSetFrequency(22050);
+    func_80020D80(&D_8006A158, &D_8006A1A8);
+    D_80069A40[0].link.prev = NULL;
+    D_80069A40[0].link.next = NULL;
     for (i = 0; i < 89; i++) {
-        func_80020E40(&D_80069A40[i + 1], &D_80069A40[i]);
-        D_80069A40[i].buffer = func_80020EE4(0, 0, D_8006A1A8.heap, 1, 0x200);
+        func_80020E40(&D_80069A40[i + 1].link, &D_80069A40[i].link);
+        D_80069A40[i].buffer = func_80020EE4(NULL, 0, D_8006A1A8.heap, 1, 0x200);
     }
-    D_80069A40[i].buffer = func_80020EE4(0, 0, D_8006A1A8.heap, 1, 0x200);
-
+    D_80069A40[i].buffer = func_80020EE4(NULL, 0, D_8006A1A8.heap, 1, 0x200);
     for (i = 0; i < 2; i++) {
-        D_800459E0.out_bufs[i] = D_8006A1D8[i];
+        D_800459E0.cmdList[i] = D_8006A1D8[i];
     }
-
     for (i = 0; i < 3; i++) {
-        D_800459E0.cmd_lists[i] = func_80020EE4(0, 0, D_8006A1A8.heap, 1, 0x10);
-        D_800459E0.cmd_lists[i]->unk_8 = 0;
-        D_800459E0.cmd_lists[i]->unk_C = D_800459E0.cmd_lists[i];
-        D_800459E0.cmd_lists[i]->cmd_list = D_80073E18[i];
+        D_800459E0.info[i] = func_80020EE4(NULL, 0, D_8006A1A8.heap, 1, sizeof(AudioInfo));
+        D_800459E0.info[i]->reply.unk0 = 0;
+        D_800459E0.info[i]->reply.info = D_800459E0.info[i];
+        D_800459E0.info[i]->data = D_80073E18[i];
     }
-
-    func_8001DCB0(D_800459F8, D_80045BA8, 4, func_800128C0, NULL, D_80046A78, 0x32);
+    func_8001DCB0(&D_800459F8, &D_80045BA8, THREAD_ID_AUDIO, func_800128C0, NULL, &D_80046A78, 50);
 }
 
 // audio_thread_entry
-void func_800128C0(param_0) s32 param_0;
-{
-    s32 warmup;
+void func_800128C0(void* arg) {
+    s32 skip = 1;
 
-    warmup = 1;
-loop_1:
-    osRecvMesg(((s32 *) &D_80045BB8), NULL, 1);
-
-if (func_800129FC(*(s32 *) ((s8 *) ((s32 *) &D_800459E0 + ((s32) (s32) D_8006A148 % 3)) + 8),
-                  D_8003CC60) != 0) {
-    if (warmup == 0) {
-        osRecvMesg((s32 *) &D_80045BF0, &D_8003CC5C, 1);
-        func_80012B74(*(s32 *) ((s8 *) D_8003CC5C + 4));
-        D_8003CC60 = *(s32 *) ((s8 *) D_8003CC5C + 4);
-    } else {
-        warmup -= 1;
+    while (TRUE) {
+        osRecvMesg((OSMesgQueue*)&D_80045BB8, NULL, OS_MESG_BLOCK);
+        if (func_800129FC(D_800459E0.info[D_8006A148 % 3], D_8003CC60)) {
+            if (skip == 0) {
+                osRecvMesg(&D_80045BF0, (OSMesg*)&D_8003CC5C, OS_MESG_BLOCK);
+                func_80012B74((s32)D_8003CC5C->info);
+                D_8003CC60 = D_8003CC5C->info;
+            } else {
+                skip--;
+            }
+        }
+        func_800E96B0(1);
     }
-}
-
-func_800E96B0(1);
-goto loop_1;
 }
 
 // Queues the previous frame buffer, picks the sample count for the next frame, builds the command list and submits the audio task.
@@ -266,270 +232,209 @@ D_8006A150 ^= 1;
 return 1;
 }
 
-void func_80012B74(param_0) s32 param_0;
-{
-    int zero;
-    zero = 0;
-    if (((osAiGetLength() >> 2) == 0) && (D_8003CC64 == zero)) {
-        D_8003CC64 = zero;
+void func_80012B74(s32 arg0) {
+    int new_var;
+    new_var = 0;
+    if (((osAiGetLength() >> 2) == new_var) && (D_8003CC64 == new_var)) {
+        D_8003CC64 = new_var;
     }
 }
 
-// DMA callback: returns the physical address of the 0x200-byte sample buffer for addr, starting a PI DMA if it is not cached.
-void *func_80012BB4(u32 addr, u32 len, s32 state)
-{
-    u8 *buf;
-    u32 end;
-    u32 unk_0;
-    Struct80012BB4Node *node;
-    u32 tmp;
-    Struct80012BB4Node *prev;
-    prev = 0;
-    tmp = (u32) (*((Struct80012BB4Manager *) &D_80069A30)).list_head;
-    node = (Struct80012BB4Node *) tmp;
-    while (node != 0) {
-        end = node->address + 0x200;
-        if (addr < node->address) {
+s32 func_80012BB4(s32 addr, s32 len, void* state) {
+    u8* dest;
+    s32 temp;
+    s32 end;
+    AudioDmaBuffer* buf;
+    AudioDmaBuffer* first;
+    AudioDmaBuffer* prev;
+
+    first = D_80069A30.used;
+    prev = NULL;
+    for (buf = first; buf != NULL; buf = (AudioDmaBuffer*)buf->link.next) {
+        end = buf->addr + 0x200;
+        if (buf->addr > addr) {
             break;
         }
-        if (!(((s32) end) < ((s32) (addr + len)))) {
-            node->last_frame = D_8006A148;
-            return osVirtualToPhysical(
-                (void *) ((((u32) node->buffer) + addr) - node->address));
+        prev = buf;
+        if ((addr + len) <= end) {
+            buf->frame = D_8006A148;
+            temp = (s32)buf->buffer + addr - buf->addr;
+            return osVirtualToPhysical((void*)temp);
         }
-        prev = node;
-        node = node->next;
     }
-
-    node = (*((Struct80012BB4Manager *) &D_80069A30)).free_list;
-    if (node == 0) {
-        return osVirtualToPhysical((Struct80012BB4Node *) tmp);
+    buf = D_80069A30.free;
+    if (buf == NULL) {
+        return osVirtualToPhysical(first);
     }
-    (*((Struct80012BB4Manager *) &D_80069A30)).free_list = node->next;
-    func_80020E74(node);
-    if (prev != 0) {
-        func_80020E40(node, prev);
+    D_80069A30.free = (AudioDmaBuffer*)buf->link.next;
+    func_80020E74(&buf->link);
+    if (prev != NULL) {
+        func_80020E40(&buf->link, &prev->link);
     } else {
-        tmp = (u32) (*((Struct80012BB4Manager *) &D_80069A30)).list_head;
-        if (tmp != 0) {
-            (*((Struct80012BB4Manager *) &D_80069A30)).list_head = node;
-            node->next = (Struct80012BB4Node *) tmp;
-            node->prev = 0;
-            ((Struct80012BB4Node *) tmp)->prev = node;
+        first = D_80069A30.used;
+        if (first != NULL) {
+            D_80069A30.used = buf;
+            buf->link.next = (ALLink*)first;
+            buf->link.prev = NULL;
+            first->link.prev = (ALLink*)buf;
         } else {
-            (*((Struct80012BB4Manager *) &D_80069A30)).list_head = node;
-            node->next = 0;
-            node->prev = 0;
+            D_80069A30.used = buf;
+            buf->link.next = NULL;
+            buf->link.prev = NULL;
         }
     }
-    tmp = addr & 1;
-    addr = addr - tmp;
-    node->address = addr;
-    node->last_frame = D_8006A148;
-    buf = node->buffer;
-    osPiStartDma(&D_80069580[D_8006A14C++], 1, 0, addr, buf, 0x200, ((u32 *) &D_80069488));
-    return (void *) (((u32) osVirtualToPhysical(buf)) + tmp);
+    dest = buf->buffer;
+    temp = addr & 1;
+    addr -= temp;
+    buf->addr = addr;
+    buf->frame = D_8006A148;
+    osPiStartDma(&D_80069580[D_8006A14C++], OS_MESG_PRI_HIGH, OS_READ, addr, dest, 0x200, (OSMesgQueue*)&D_80069488);
+    return osVirtualToPhysical(dest) + temp;
 }
-typedef struct ListNode {
-    u32 pad_0[6];
 
-} DmaMesg;
-
-// Returns the DMA callback and its state; sets up the buffer lists on first use.
-s32 *func_80012D4C(s32 **state)
-{
-    if ((*(u8 *) ((s8 *) (&D_80069A30) + (0))) == 0) {
-        (*(s32 *) ((s8 *) (&D_80069A30) + (4))) = 0;
-        (*(s32 **) ((s8 *) (&D_80069A30) + (8))) = ((s32 *) D_80069A40);
-        (*(u8 *) ((s8 *) (&D_80069A30) + (0))) = 1U;
+ALDMAproc func_80012D4C(void* state) {
+    if (!D_80069A30.initialized) {
+        D_80069A30.used = NULL;
+        D_80069A30.free = D_80069A40;
+        D_80069A30.initialized = TRUE;
     }
-    *state = &D_80069A30;
-    return &func_80012BB4;
+    *(AudioDmaState**)state = &D_80069A30;
+    return func_80012BB4;
 }
 
-// Waits for pending DMAs and recycles sample buffers not used in the last frame.
-void func_80012D84(void)
-{
+void func_80012D84(void) {
     u32 i;
-    s32 msg;
-    u8 *next;
-    u8 *node;
+    OSMesg mesg = NULL;
+    AudioDmaBuffer* next;
+    AudioDmaBuffer* buf;
 
-    msg = 0;
-    i = 0;
-    if (D_8006A14C != 0) {
-        do {
-            osRecvMesg(&D_80069488, &msg, 0);
-            i += 1;
-        } while (i < (u32) D_8006A14C);
+    for (i = 0; i < D_8006A14C; i++) {
+        osRecvMesg((OSMesgQueue*)&D_80069488, &mesg, OS_MESG_NOBLOCK);
     }
-    node = (*(u8 **) ((s8 *) (&D_80069A30) + (4)));
-    if (node != NULL) {
-        do {
-            next = (*(u8 **) ((s8 *) (node) + (0)));
-
-if ((u32) (*(s32 *) ((s8 *) node + 0xC) + 1) < (u32) D_8006A148) {
-    if (node == *(u8 **) ((s8 *) &D_80069A30 + 4)) {
-        *(u8 **) ((s8 *) &D_80069A30 + 4) = *(u8 **) ((s8 *) node + 0);
+    buf = D_80069A30.used;
+    while (buf != NULL) {
+        next = (AudioDmaBuffer*)buf->link.next;
+        if (buf->frame + 1 < D_8006A148) {
+            if (buf == D_80069A30.used) {
+                D_80069A30.used = (AudioDmaBuffer*)buf->link.next;
+            }
+            func_80020E74(&buf->link);
+            if (D_80069A30.free != NULL) {
+                func_80020E40(&buf->link, &D_80069A30.free->link);
+            } else {
+                D_80069A30.free = buf;
+                buf->link.next = NULL;
+                buf->link.prev = NULL;
+            }
+        }
+        buf = next;
     }
-    func_80020E74(node);
-    if (*(u8 **) ((s8 *) &D_80069A30 + 8) != NULL) {
-        func_80020E40(node, *(u8 **) ((s8 *) &D_80069A30 + 8));
-    } else {
-        *(u8 **) ((s8 *) &D_80069A30 + 8) = node;
-        *(u8 **) ((s8 *) node + 0) = NULL;
-        *(s32 *) ((s8 *) node + 4) = 0;
-    }
+    D_8006A14C = 0;
+    D_8006A148++;
 }
 
-node = next;
-} while (next != NULL);
-}
-D_8006A14C = 0;
-D_8006A148 += 1;
-}
-
-// Starts the audio thread (once).
-s32 func_80012EA0(void){
-    if(D_8003CA40 == 0){
+void func_80012EA0(void) {
+    if (D_8003CA40 == 0) {
         D_8003CA40 = 1;
-        osStartThread(((s32 *) D_800459F8));
+        osStartThread(&D_800459F8);
     }
 }
 
-int func_80012EDC()
-{
-    return (int)((int *) D_80046A78);
+ALHeap* func_80012EDC(void) {
+    return &D_80046A78;
 }
 
-s32 func_80012EE8(void){
-    s32 addr = (s32)&D_80069488;
-    return addr;
+s32* func_80012EE8(void) {
+    return &D_80069488;
 }
 
-int func_80012EF4()
-{
+s32* func_80012EF4(void) {
     return &D_80069568;
 }
 
-int func_80012F00()
-{
-    return (int)((int *) &D_80045BB8);
+s32* func_80012F00(void) {
+    return &D_80045BB8;
 }
 
-// Sets the output mode.
-void func_80012F0C(mode) int mode;
-{
-    D_8006A1CC = mode;
-    func_80021A00(mode & 0xFF);
+void func_80012F0C(s32 arg0) {
+    D_8006A1CC = arg0;
+    func_80021A00(arg0);
 }
 
-// Sets the mode of one bus.
-void func_80012F34(bus, mode) s32 bus; long mode;
-{
-    u16 *modes = (u16 *) (&D_8006A1CE);
-    // Matching: empty block steers IDO's register allocation.
-    {
+void func_80012F34(s32 arg0, s32 arg1) {
+    *(&D_8006A1CE + arg0) = arg1;
+    func_80021AD0(arg0, arg1);
+}
+
+s32* func_80012F60(void) {
+    return &D_8007695C;
+}
+
+s32* func_80012F6C(void) {
+    return &D_80076940;
+}
+
+
+void rom_dma_read(void* dst, s32 rom_addr, s32 size) {
+    s32 blocks;
+    s32 i;
+
+    osWritebackDCache(dst, size);
+    blocks = size / 0x20000;
+    i = 0;
+    while (i < blocks) {
+        D_8003CC70++;
+        osPiStartDma((OSIoMesg*)&D_80076940, OS_MESG_PRI_NORMAL, OS_READ, rom_addr, dst, 0x20000, (OSMesgQueue*)&D_8007695C);
+        osRecvMesg((OSMesgQueue*)&D_8007695C, NULL, OS_MESG_BLOCK);
+        rom_addr += 0x20000;
+        dst = (u8*)dst + 0x20000;
+        i++;
+        D_8003CC70--;
     }
-    // Matching: ^ 0 is needed for the match.
-    modes[bus ^ 0] = mode;
-    func_80021AD0();
-}
-
-// Blocking and stacked-async PI DMA reads from cartridge ROM, PI manager init.
-int *func_80012F60()
-{
-    return ((int *) &D_8007695C);
-}
-
-int func_80012F6C()
-{
-    return (int)((int *) &D_80076940);
-}
-
-// Reads size bytes from ROM in 128 KB chunks.
-// Matching: the line breaks in this function are needed for the match.
-void rom_dma_read(void *vaddr, s32 devaddr, s32 size)
-{
-    s32 block_cnt;
-    s32 block_remainder;
-    int i;
-    osWritebackDCache(vaddr, size);
-    block_cnt = size / 0x20000; block_cnt++; block_cnt--; block_remainder = size % 0x20000; for (i = 0; i < block_cnt; i++) { ((s32) D_8003CC70)++; osPiStartDma(((OSIoMesg *) &D_80076940), 0, 0, devaddr, vaddr, 0x20000, &D_8007695C); osRecvMesg(&D_8007695C, 0, 1); devaddr += 0x20000; vaddr = ((u32 *) vaddr) + 0x8000;
-        ((s32) D_8003CC70)--;
-    }
-
-    ((s32) D_8003CC70)++;
-    osPiStartDma(((OSIoMesg *) &D_80076940), 0, 0, devaddr, vaddr, block_remainder, &D_8007695C);
-    osRecvMesg(&D_8007695C, 0, 1);
-    ((s32) D_8003CC70)--;
-    osInvalDCache(vaddr, size);
-}
-
-// Reads a fixed 0x1800 bytes from ROM.
-void func_8001311C(s32 vaddr, s32 devaddr)
-{
-    osWritebackDCache(vaddr, 0x1800);
-    D_8003CC70 += 1;
-    osPiStartDma(((OSPiHandle *) &D_80076940), 0, 0, devaddr, vaddr, 0x1800, &D_8007695C);
-    osRecvMesg(&D_8007695C, 0, 1);
-    D_8003CC70 -= 1;
-    osInvalDCache(vaddr, 0x1800);
-}
-
-// Creates the PI message queues and the PI manager.
-void func_800131C0()
-{
-    osCreateMesgQueue(&D_8007695C, &D_80076958, 1);
-    osCreateMesgQueue(&D_800769B8, &D_80076978, 16);
-    osCreatePiManager(0x96, &D_800769B8, &D_80076978, 16);
-}
-
-// Starts an asynchronous ROM read; completed by func_800132BC.
-void func_80013224(s32 devaddr, u32 *vaddr, u32 *size)
-{
-
     D_8003CC70++;
-    D_800769CC[D_8003CC70] = vaddr;
-    D_800769D0[D_8003CC70] = size;
-    osWritebackDCache(vaddr, size);
-    osPiStartDma(&D_80076940, 0, 0, devaddr, vaddr, size, ((u32 *) &D_8007695C));
+    osPiStartDma((OSIoMesg*)&D_80076940, OS_MESG_PRI_NORMAL, OS_READ, rom_addr, dst, size % 0x20000, (OSMesgQueue*)&D_8007695C);
+    osRecvMesg((OSMesgQueue*)&D_8007695C, NULL, OS_MESG_BLOCK);
+    D_8003CC70--;
+    osInvalDCache(dst, size);
 }
 
-// Waits for the oldest asynchronous ROM read and invalidates its cache range.
-void func_800132BC()
-{
-    osRecvMesg(&D_8007695C, 0, 1);
-    osInvalDCache(((u8 * *) D_800769CC)[D_8003CC70], ((u8 * *) D_800769D0)[D_8003CC70]);
+void func_8001311C(void* arg0, u32 arg1) {
+    osWritebackDCache(arg0, 0x1800);
+    D_8003CC70 += 1;
+    osPiStartDma((OSIoMesg* ) &D_80076940, 0, 0, arg1, arg0, 0x1800U, (OSMesgQueue* ) &D_8007695C);
+    osRecvMesg((OSMesgQueue* ) &D_8007695C, NULL, 1);
+    D_8003CC70 -= 1;
+    osInvalDCache(arg0, 0x1800);
+}
+
+void func_800131C0(void) {
+    osCreateMesgQueue((OSMesgQueue* ) &D_8007695C, &D_80076958, 1);
+    osCreateMesgQueue(&D_800769B8, &D_80076978, 0x10);
+    osCreatePiManager(0x96, &D_800769B8, &D_80076978, 0x10);
+}
+
+void func_80013224(s32 rom_addr, void* dst, s32 size) {
+    D_8003CC70++;
+    D_800769CC[D_8003CC70] = dst;
+    D_800769D0[D_8003CC70] = size;
+    osWritebackDCache(dst, size);
+    osPiStartDma((OSIoMesg*)&D_80076940, OS_MESG_PRI_NORMAL, OS_READ, rom_addr, dst, size, (OSMesgQueue*)&D_8007695C);
+}
+
+void func_800132BC(void) {
+    osRecvMesg((OSMesgQueue*)&D_8007695C, NULL, OS_MESG_BLOCK);
+    osInvalDCache(D_800769CC[D_8003CC70], D_800769D0[D_8003CC70]);
     D_8003CC70--;
 }
 
-// Matching: the unprototyped weak alias is needed for the match.
-#pragma weak func_80013224_unproto = func_80013224
-    extern void func_80013224_unproto();
-
-// Starts an asynchronous ROM read and waits for it.
-void func_80013324()
+void func_80013324(s32 rom_addr, void* dst, s32 size)
 {
-    func_80013224_unproto();
+    func_80013224(rom_addr, dst, size);
     func_800132BC();
 }
 
-// Waits for all pending asynchronous ROM reads.
-void func_8001334C(void)
-{
-    while (((int) D_8003CC70) > 0)
-    {
+void func_8001334C(void) {
+    while (D_8003CC70 > 0) {
         func_800132BC();
     }
 }
-
-// TU-NOTE: the .data of this file (formerly asm/data/core1/1E2A0E0.data.s) is defined here in C; values are taken from the ROM.
-s32 D_8003CA40 = 0x0;
-u8 D_8003CA44[536] = { 0x0, 0x0, 0x0, 0x8, 0x0, 0x0, 0x1A, 0x40, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xC0, 0x0, 0x0, 0x26, 0x66, 0xFF, 0xFF, 0xD9, 0x9A, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xC0, 0x0, 0x0, 0x1, 0x88, 0x0, 0x0, 0x26, 0x66, 0xFF, 0xFF, 0xD9, 0x9A, 0x0, 0x0, 0x2B, 0x84, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x3, 0x70, 0x0, 0x0, 0xB, 0x0, 0x0, 0x0, 0x40, 0x0, 0xFF, 0xFF, 0xC0, 0x0, 0x0, 0x0, 0x11, 0xEB, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x4, 0x20, 0x0, 0x0, 0x8, 0x40, 0x0, 0x0, 0x20, 0x0, 0xFF, 0xFF, 0xE0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xD, 0xC8, 0x0, 0x0, 0x18, 0x18, 0x0, 0x0, 0x40, 0x0, 0xFF, 0xFF, 0xC0, 0x0, 0x0, 0x0, 0x11, 0xEB, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xE, 0x78, 0x0, 0x0, 0x14, 0xA8, 0x0, 0x0, 0x20, 0x0, 0xFF, 0xFF, 0xE0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x14, 0xA8, 0x0, 0x0, 0x17, 0x40, 0x0, 0x0, 0x20, 0x0, 0xFF, 0xFF, 0xE0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x19, 0x78, 0x0, 0x0, 0x32, 0xC8, 0xFF, 0xFF, 0xCD, 0x38, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x7C, 0x0, 0x0, 0x0, 0xA, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0xA, 0x50, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x8, 0x98, 0x0, 0x0, 0x33, 0x34, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x73, 0x35, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
-u8 *D_8003CC5C = 0;
-s32 D_8003CC60 = 0x0;
-s32 D_8003CC64 = 0x1;
-static u32 D_8003CC64_rest[2] = { 0x0, 0x0 };
-u32 D_8003CC70 = 0x0;
-static u32 D_8003CC70_rest[7] = { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };

@@ -1,30 +1,16 @@
-// gz crash screen register pages: CPU registers and decoded Cause/SR/FPCSR, RDP/RSP status, heap.
-#include "common.h"
-#define R(i) ((u32) ctx->gpr[i])
-#define F(i) ((s32) ctx->fpr[1 + (i) * 2])
+#include "gz/reg.h"
+
+typedef struct {
+    /* 0x00 */ u32 mask;
+    /* 0x04 */ u32 value;
+    /* 0x08 */ char* name;
+} RegEntry;
 
 typedef struct {
     u32 mask;
     u32 value;
     char *name;
 } RegisterBitName;
-extern void func_8001D37C();
-typedef struct {
-    u64 gpr[29];
-    u64 lohi[2];
-    u32 sr;
-    u32 pc;
-    u32 cause;
-    u32 badvaddr;
-    u32 pad108;
-    u32 fpcsr;
-    u32 fpr[2 * 16];
-} RegCtx;
-typedef union {
-    f32 as_f32;
-    s32 as_s32;
-} RegisterFloatBits;
-extern s32 func_800F21C4(f32);
 
 // TU-NOTE: the overlay data is defined here in C; IDO places the string literals in .rodata where the original has them.
 // Bit-name tables: {mask, value, name}, terminated by a zero mask.
@@ -118,31 +104,30 @@ u32 D_808012B4_gzreg[71] = {0x1000000, 0x1000000, (u32) "FS",
                             0x0,       0x0,       (u32) "",
                             0x0,       0x0};
 
-// Prints "label: xVALUE <NAME,NAME,...>" for each table entry whose masked bits match.
-void func_80800000_gzreg(u32 reg_value, char *label, RegisterBitName *table)
+void func_80800000_gzreg(u32 val, char* name, RegEntry* entry)
 {
     s32 first;
 
-    first = 1;
-    func_8001D37C("%s: x%08X ", label, reg_value);
+    first = TRUE;
+    func_8001D37C("%s: x%08X ", name, val);
     func_8001D37C("<");
-    for (; table->mask; table++) {
-        if ((table->mask & reg_value) == table->value) {
-            if (first)
-                first = 0;
-            else
+    while (entry->mask != 0) {
+        if ((entry->mask & val) == entry->value) {
+            if (first) {
+                first = FALSE;
+            } else {
                 func_8001D37C(",");
-            func_8001D37C("%s", table->name);
+            }
+            func_8001D37C("%s", entry->name);
         }
+        entry++;
     }
     func_8001D37C(">\n");
 }
 
-// Prints a float register as S.NaN/Q.NaN/INF, a decimal number, or the raw integer for denormals.
-void func_808000CC_gzreg(buf, val) char *buf;
-RegisterFloatBits val;
+void func_808000CC_gzreg(char* buf, f32 val)
 {
-    switch (func_800F21C4(val.as_f32)) {
+    switch (func_800F21C4(val)) {
         case 0:
             sprintf(buf, "S.NaN");
             break;
@@ -159,82 +144,74 @@ RegisterFloatBits val;
         case 5:
         case 8:
         case 9:
-            sprintf(buf, "%.6e", (f64) val.as_f32);
+            sprintf(buf, "%.6e", val);
             break;
         case 6:
         case 7:
-            sprintf(buf, "%d", val.as_s32);
+            sprintf(buf, "%d", *(s32*)&val);
+            break;
     }
 }
 
-// First page: PC, cause, GPRs, FPCSR, FPRs, SR.
-void gzreg_entrypoint_0(u8 *thread)
+void gzreg_entrypoint_0(OSThread* thread)
 {
-    char buf_a[24];
-    char buf_b[16];
-    char buf_c[16];
-    RegCtx *ctx;
+    __OSThreadContext* ctx = &thread->context;
+    s32 pad;
+    char buf0[16];
+    char buf1[16];
+    char buf2[16];
 
-    ctx = (RegCtx *) (thread + 0x20);
-    func_8001D37C("pc:x%08X\n", *(s32 *) (thread + 0x11C));
+    func_8001D37C("pc:x%08X\n", thread->context.pc);
     func_80800000_gzreg(ctx->cause, "cause", D_80800FF0_gzreg);
     func_8001D37C("\n");
-    func_8001D37C("at:x%08X v0:x%08X v1:x%08X a0:x%08X\n", R(0), R(1), R(2), R(3));
-    func_8001D37C("a1:x%08X a2:x%08X a3:x%08X t0:x%08X\n", R(4), R(5), R(6), R(7));
-    func_8001D37C("t1:x%08X t2:x%08X t3:x%08X t4:x%08X\n", R(8), R(9), R(10), R(11));
-    func_8001D37C("t5:x%08X t6:x%08X t7:x%08X s0:x%08X\n", R(12), R(13), R(14), R(15));
-    func_8001D37C("s1:x%08X s2:x%08X s3:x%08X s4:x%08X\n", R(16), R(17), R(18), R(19));
-    func_8001D37C("s5:x%08X s6:x%08X s7:x%08X t8:x%08X\n", R(20), R(21), R(22), R(23));
-    func_8001D37C("t9:x%08X gp:x%08X sp:x%08X s8:x%08X\n", R(24), R(25), R(26), R(27));
-    func_8001D37C("ra:x%08X %s          badvaddr:x%08X\n", R(28), "          ", ctx->badvaddr);
+    func_8001D37C("at:x%08X v0:x%08X v1:x%08X a0:x%08X\n", (u32)ctx->at, (u32)ctx->v0, (u32)ctx->v1, (u32)ctx->a0);
+    func_8001D37C("a1:x%08X a2:x%08X a3:x%08X t0:x%08X\n", (u32)ctx->a1, (u32)ctx->a2, (u32)ctx->a3, (u32)ctx->t0);
+    func_8001D37C("t1:x%08X t2:x%08X t3:x%08X t4:x%08X\n", (u32)ctx->t1, (u32)ctx->t2, (u32)ctx->t3, (u32)ctx->t4);
+    func_8001D37C("t5:x%08X t6:x%08X t7:x%08X s0:x%08X\n", (u32)ctx->t5, (u32)ctx->t6, (u32)ctx->t7, (u32)ctx->s0);
+    func_8001D37C("s1:x%08X s2:x%08X s3:x%08X s4:x%08X\n", (u32)ctx->s1, (u32)ctx->s2, (u32)ctx->s3, (u32)ctx->s4);
+    func_8001D37C("s5:x%08X s6:x%08X s7:x%08X t8:x%08X\n", (u32)ctx->s5, (u32)ctx->s6, (u32)ctx->s7, (u32)ctx->t8);
+    func_8001D37C("t9:x%08X gp:x%08X sp:x%08X s8:x%08X\n", (u32)ctx->t9, (u32)ctx->gp, (u32)ctx->sp, (u32)ctx->s8);
+    func_8001D37C("ra:x%08X %s          badvaddr:x%08X\n", (u32)ctx->ra, "          ", ctx->badvaddr);
     func_8001D37C("\n");
     func_80800000_gzreg(ctx->fpcsr, "fpcsr", D_808012B4_gzreg);
     func_8001D37C("\n");
-    func_808000CC_gzreg(buf_a, F(0));
-    func_808000CC_gzreg(buf_b, F(1));
-    func_808000CC_gzreg(buf_c, F(2));
-    func_8001D37C("f0  %-13s f2  %-13s f4  %-13s\n", buf_a, buf_b, buf_c);
-    func_808000CC_gzreg(buf_a, F(3));
-    func_808000CC_gzreg(buf_b, F(4));
-    func_808000CC_gzreg(buf_c, F(5));
-    func_8001D37C("f6  %-13s f8  %-13s f10 %-13s\n", buf_a, buf_b, buf_c);
-    func_808000CC_gzreg(buf_a, F(6));
-    func_808000CC_gzreg(buf_b, F(7));
-    func_808000CC_gzreg(buf_c, F(8));
-    func_8001D37C("f12 %-13s f14 %-13s f16 %-13s\n", buf_a, buf_b, buf_c);
-    func_808000CC_gzreg(buf_a, F(9));
-    func_808000CC_gzreg(buf_b, F(10));
-    func_808000CC_gzreg(buf_c, F(11));
-    func_8001D37C("f18 %-13s f20 %-13s f22 %-13s\n", buf_a, buf_b, buf_c);
-    func_808000CC_gzreg(buf_a, F(12));
-    func_808000CC_gzreg(buf_b, F(13));
-    func_808000CC_gzreg(buf_c, F(14));
-    func_8001D37C("f24 %-13s f26 %-13s f28 %-13s\n", buf_a, buf_b, buf_c);
-    func_808000CC_gzreg(buf_a, F(15));
-    func_8001D37C("f30 %-13s\n", buf_a);
+    func_808000CC_gzreg(buf0, ctx->fp0.f.f_even);
+    func_808000CC_gzreg(buf1, ctx->fp2.f.f_even);
+    func_808000CC_gzreg(buf2, ctx->fp4.f.f_even);
+    func_8001D37C("f0  %-13s f2  %-13s f4  %-13s\n", buf0, buf1, buf2);
+    func_808000CC_gzreg(buf0, ctx->fp6.f.f_even);
+    func_808000CC_gzreg(buf1, ctx->fp8.f.f_even);
+    func_808000CC_gzreg(buf2, ctx->fp10.f.f_even);
+    func_8001D37C("f6  %-13s f8  %-13s f10 %-13s\n", buf0, buf1, buf2);
+    func_808000CC_gzreg(buf0, ctx->fp12.f.f_even);
+    func_808000CC_gzreg(buf1, ctx->fp14.f.f_even);
+    func_808000CC_gzreg(buf2, ctx->fp16.f.f_even);
+    func_8001D37C("f12 %-13s f14 %-13s f16 %-13s\n", buf0, buf1, buf2);
+    func_808000CC_gzreg(buf0, ctx->fp18.f.f_even);
+    func_808000CC_gzreg(buf1, ctx->fp20.f.f_even);
+    func_808000CC_gzreg(buf2, ctx->fp22.f.f_even);
+    func_8001D37C("f18 %-13s f20 %-13s f22 %-13s\n", buf0, buf1, buf2);
+    func_808000CC_gzreg(buf0, ctx->fp24.f.f_even);
+    func_808000CC_gzreg(buf1, ctx->fp26.f.f_even);
+    func_808000CC_gzreg(buf2, ctx->fp28.f.f_even);
+    func_8001D37C("f24 %-13s f26 %-13s f28 %-13s\n", buf0, buf1, buf2);
+    func_808000CC_gzreg(buf0, ctx->fp30.f.f_even);
+    func_8001D37C("f30 %-13s\n", buf0);
     func_8001D37C("\n");
     func_80800000_gzreg(ctx->sr, "sr", D_80801140_gzreg);
 }
 
-// Second page: RDP and RSP registers, free heap size.
 void gzreg_entrypoint_1(void)
 {
-    func_8001D37C("RDP current = 0x%08X   (0x%016llx) \n",
-                  *(volatile u32 *) 0xA4100008 + 0x80000000,
-                  *(u64 *) (*(volatile u32 *) 0xA4100008 + 0x80000000));
-    func_8001D37C("RDP start   = 0x%08X   (0x%016llx) \n",
-                  *(volatile u32 *) 0xA4100000 + 0x80000000,
-                  *(u64 *) (*(volatile u32 *) 0xA4100000 + 0x80000000));
-    func_8001D37C("RDP end     = 0x%08X   (0x%016llx) \n",
-                  *(volatile u32 *) 0xA4100004 + 0x80000000,
-                  *(u64 *) (*(volatile u32 *) 0xA4100004 + 0x80000000));
-    func_80800000_gzreg(*(volatile u32 *) 0xA410000C, "\nRDP status:", D_80800EA0_gzreg);
-    func_80800000_gzreg(*(volatile u32 *) 0xA4040010, "\nRSP status:", D_80800F30_gzreg);
+    func_8001D37C("RDP current = 0x%08X   (0x%016llx) \n", IO_READ(DPC_CURRENT_REG) + K0BASE, *(u64*)(IO_READ(DPC_CURRENT_REG) + K0BASE));
+    func_8001D37C("RDP start   = 0x%08X   (0x%016llx) \n", IO_READ(DPC_START_REG) + K0BASE, *(u64*)(IO_READ(DPC_START_REG) + K0BASE));
+    func_8001D37C("RDP end     = 0x%08X   (0x%016llx) \n", IO_READ(DPC_END_REG) + K0BASE, *(u64*)(IO_READ(DPC_END_REG) + K0BASE));
+    func_80800000_gzreg(IO_READ(DPC_STATUS_REG), "\nRDP status:", D_80800EA0_gzreg);
+    func_80800000_gzreg(IO_READ(SP_STATUS_REG), "\nRSP status:", D_80800F30_gzreg);
     func_8001D37C("\nFree memory was %d bytes.\n", heap_bytes_free());
 }
 
-// Returns the faulted thread's saved PC.
-int gzreg_entrypoint_2(union U *thread)
+u32 gzreg_entrypoint_2(OSThread* thread)
 {
-    return *(s32 *) ((char *) thread + 0x11C);
+    return thread->context.pc;
 }

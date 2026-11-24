@@ -1,5 +1,3 @@
-// Probably a school of piranhas: one actor simulating N fish with spring-based steering. It guards
-// a nearby object and bites a swimming player. Kinds 0x2C1, 0x2C2 and the default share the code.
 #include "common.h"
 
 typedef struct {
@@ -37,9 +35,6 @@ typedef struct {
     u32 unk_18;
 } PiranhaPlacement49;
 extern void ml_vec3f_copy(f32 *, f32 *);
-extern int D_80801B60_chpiranha[];
-extern int D_80801BA8_chpiranha[];
-extern int D_80801BF0_chpiranha[];
 extern void func_800DE448(f32 *, f32 *, f32, s32, s32);
 extern Actor *func_80106790(Unk80132ED0 *);
 extern void ml_getScaledVec3f(f32 *, f32 *, f32);
@@ -53,6 +48,37 @@ typedef struct {
 } PiranhaPathTop50;
 void func_80801420_chpiranha();
 void func_8080154C_chpiranha();
+s32 func_80801638_chpiranha();
+s32 func_80801508_chpiranha();
+void func_80801250_chpiranha(f32 *param_0, f32 *param_1, f32 *param_2, f32 param_3, f32 param_4,
+                             f32 *param_5, f32 *param_6);
+void func_80800EFC_chpiranha(u8 *param_0, f32 *param_1, f32 param_2);
+f32 func_80800CAC_chpiranha();
+// TU-NOTE: the overlay .data is defined here in C. Its tables point to functions of this
+// file, and IDO schedules some of them differently unless they are in the same unit.
+// Values come from the ROM; the externs of these tables were retyped to f32[]/int[].
+extern void func_80107C2C();
+
+void func_808002A0_chpiranha(Actor *actor);
+void func_8080003C_chpiranha(Actor *actor, s32 param_1);
+int func_80800000_chpiranha(Actor *actor);
+void func_80800280_chpiranha(PiranhaState *actor);
+s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2);
+
+f32 D_80801B10_chpiranha[20] = {2.665463e-39f,   2.020384e-39f,  3.67521e-40f,   6.42853e-40f,
+                                7.3497e-40f,     2.3509895e-38f, 1.7767901e-36f, 3.857091e-39f,
+                                1.84388e-40f,    1.8807957e-37f, 2.33e-43f,      2.568872e-39f,
+                                -4.0240387e+34f, 5.877526e-39f,  -2.807842e+37f, 1.5869846e-37f,
+                                4.132177e-39f,   3.511722e-37f,  3.1593933e-38f, 3.159141e-38f};
+ActorData D_80801B60_chpiranha = {705, 764, 0x73F, 1, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
+    0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
+    func_80107C2C, {{-32768, 2}}, func_8080182C_chpiranha, 0, 0};
+ActorData D_80801BA8_chpiranha = {706, 765, 0x73F, 7, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
+    0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
+    func_80107C2C, {{-32768, 2}}, func_8080182C_chpiranha, 0, 0};
+ActorData D_80801BF0_chpiranha = {707, 766, 0x73F, 7, NULL, func_808002A0_chpiranha, NULL, func_8080003C_chpiranha,
+    0xFA0, 0, 1.0f, 0, 0, {{0, 1}}, func_80800000_chpiranha, NULL, 0, 0, func_80800280_chpiranha,
+    func_80107C2C, {{-32768, 2}}, func_8080182C_chpiranha, 0, 0};
 
 int func_80800000_chpiranha(Actor *actor)
 {
@@ -111,17 +137,6 @@ void func_80800280_chpiranha(PiranhaState *actor)
     actor->f6E = actor->f76;
 }
 
-s32 func_80801638_chpiranha();
-
-s32 func_80801508_chpiranha();
-
-void func_80801250_chpiranha(f32 *param_0, f32 *param_1, f32 *param_2, f32 param_3, f32 param_4,
-                             f32 *param_5, f32 *param_6);
-
-void func_80800EFC_chpiranha(u8 *param_0, f32 *param_1, f32 param_2);
-
-f32 func_80800CAC_chpiranha();
-
 // Per-frame update: wall bounce, guard following and the state machine (7 = guarding,
 // 3/4 = chase and bite the player).
 void func_808002A0_chpiranha(Actor *actor)
@@ -149,7 +164,7 @@ void func_808002A0_chpiranha(Actor *actor)
 
     if (actor->unk3C != 0) {
         Actor *guard;
-        if ((actor->unk3C->unk24 >> 22) == 0x22F) {
+        if (((*(u32 *)((u8 *)(actor->unk3C) + 0x24)) >> 22) == 0x22F) {
             guard = func_80106790(actor->unk3C);
             ml_vec3f_copy(school + 4, guard->position);
             *(f32 *) (school + 8) += 250.0f;
@@ -193,7 +208,7 @@ void func_808002A0_chpiranha(Actor *actor)
             if (actor->unk3C != 0) {
                 guard = func_80106790(actor->unk3C);
 
-                if ((actor->unk3C->unk24 >> 22) == 0x22F) {
+                if (((*(u32 *)((u8 *)(actor->unk3C) + 0x24)) >> 22) == 0x22F) {
                     ml_vec3f_copy((char *) actor + 0x18, school + 4);
 
                     ml_vec3f_copy(actor->position, school + 4);
@@ -224,7 +239,7 @@ void func_808002A0_chpiranha(Actor *actor)
             }
 
             if (actor->unk3C != 0) {
-                if ((actor->unk3C->unk24 >> 22) == 0x22F) {
+                if (((*(u32 *)((u8 *)(actor->unk3C) + 0x24)) >> 22) == 0x22F) {
                     ml_vec3f_copy((char *) actor + 0x18, school + 4);
 
                     ml_vec3f_copy(actor->position, school + 4);
@@ -249,7 +264,7 @@ void func_808002A0_chpiranha(Actor *actor)
 
             *(f32 *) ((char *) actor + 0x1C) += 50.0f;
 
-            if ((actor->unk0->unk24 >> 22) == 0x2C2) {
+            if (((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) == 0x2C2) {
                 actor->unk58 += dt;
 
                 if (dist_sq < 2500.0f && actor->unk58 > 0.5f && (actor->unk6C_0 > 0.0f) &&
@@ -305,7 +320,7 @@ void func_808002A0_chpiranha(Actor *actor)
 
             actor->unk58 += dt;
 
-            if ((actor->unk0->unk24 >> 22) == 0x2C2) {
+            if (((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) == 0x2C2) {
                 if (actor->unk58 > 0.5f && (actor->unk6C_0 > 0.0f) && func_8010D284() != 3 &&
                     func_80800CAC_chpiranha() > 5000.0f) {
                     func_80090434(0xD);
@@ -350,7 +365,7 @@ void func_808002A0_chpiranha(Actor *actor)
         case 5:
             ml_vec3f_copy((char *) actor + 0x18, school + 4);
 
-            if ((actor->unk0->unk24 >> 22) != 0x2C2) {
+            if (((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) != 0x2C2) {
                 if (dist_sq < 2500.0f) {
                     func_80800218_chpiranha(actor, 2);
                 }
@@ -411,7 +426,7 @@ void func_80800DD0_chpiranha(Actor *actor, f32 *fish)
     f32 speed_max;
 
     if (actor->unk70_10 != 7) {
-        radius = actor->unk70_10 == 4 ? ((actor->unk0->unk24 >> 22) == 0x2C2 ? 150.0f : 50.0f)
+        radius = actor->unk70_10 == 4 ? (((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) == 0x2C2 ? 150.0f : 50.0f)
                                          : (actor->unk70_10 == 3 ? 100.0f : 150.0f);
         speed_min = actor->unk70_10 == 1 ? 20.0f : 40.0f;
         speed_max = actor->unk70_10 == 1 ? 40.0f : 80.0f;
@@ -575,7 +590,7 @@ void func_8080154C_chpiranha(actor) Actor *actor;
     if (!func_8010C500(actor)) {
         give_up = 1;
     }
-    if (actor->unk0->unk24 >> 22 != 0x2C2) {
+    if ((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22 != 0x2C2) {
         if (!func_8010C9B0(actor->position, 900)) {
             give_up = 1;
         }
@@ -651,7 +666,7 @@ s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2)
         guard = func_808016D0_chpiranha(actor);
         school->floor_y = actor->position[1];
         ml_vec3f_copy(school->target, actor->unk3C ? guard->position : actor->position);
-        if ((actor->unk0->unk24 >> 22) == 0x2C1)
+        if (((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) == 0x2C1)
             school->target[1] += 250.0f;
         else
             school->target[1] += 100.0f;
@@ -670,7 +685,7 @@ s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2)
         school->drawn = 1;
         if (actor->unk3C)
             flag_setValue(0x34, 1);
-        if ((actor->unk0->unk24 >> 22) == 0x2C1)
+        if (((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) == 0x2C1)
             func_80800218_chpiranha(actor, actor->unk3C ? 1 : 2);
         else
             func_80800218_chpiranha(actor, actor->unk3C ? 7 : 2);
@@ -682,86 +697,15 @@ s32 func_8080182C_chpiranha(Actor *actor, s32 event, s32 param_2)
     return 1;
 }
 
-int chpiranha_entrypoint_0()
+ActorData* chpiranha_entrypoint_0()
 {
-    return (int) &D_80801B60_chpiranha;
+    return &D_80801B60_chpiranha;
 }
-
-int chpiranha_entrypoint_1()
+ActorData* chpiranha_entrypoint_1()
 {
-    return (int) &D_80801BA8_chpiranha;
+    return &D_80801BA8_chpiranha;
 }
-
-int chpiranha_entrypoint_2()
+ActorData* chpiranha_entrypoint_2()
 {
-    return (int) &D_80801BF0_chpiranha;
+    return &D_80801BF0_chpiranha;
 }
-
-// TU-NOTE: the overlay .data is defined here in C. Its tables point to functions of this
-// file, and IDO schedules some of them differently unless they are in the same unit.
-// Values come from the ROM; the externs of these tables were retyped to f32[]/int[].
-extern void func_80107C2C();
-f32 D_80801B10_chpiranha[20] = {2.665463e-39f,   2.020384e-39f,  3.67521e-40f,   6.42853e-40f,
-                                7.3497e-40f,     2.3509895e-38f, 1.7767901e-36f, 3.857091e-39f,
-                                1.84388e-40f,    1.8807957e-37f, 2.33e-43f,      2.568872e-39f,
-                                -4.0240387e+34f, 5.877526e-39f,  -2.807842e+37f, 1.5869846e-37f,
-                                4.132177e-39f,   3.511722e-37f,  3.1593933e-38f, 3.159141e-38f};
-// Actor 0x2C1 (wider school).
-int D_80801B60_chpiranha[18] = {0x2C102FC,
-                                0x73F0001,
-                                0x0,
-                                (u32) func_808002A0_chpiranha,
-                                0x0,
-                                (u32) func_8080003C_chpiranha,
-                                0xFA00000,
-                                0x3F800000,
-                                0x0,
-                                0x1,
-                                (u32) func_80800000_chpiranha,
-                                0x0,
-                                0x0,
-                                (u32) func_80800280_chpiranha,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                (u32) func_8080182C_chpiranha,
-                                0x0};
-// Actor 0x2C2 (aggressive).
-int D_80801BA8_chpiranha[18] = {0x2C202FD,
-                                0x73F0007,
-                                0x0,
-                                (u32) func_808002A0_chpiranha,
-                                0x0,
-                                (u32) func_8080003C_chpiranha,
-                                0xFA00000,
-                                0x3F800000,
-                                0x0,
-                                0x1,
-                                (u32) func_80800000_chpiranha,
-                                0x0,
-                                0x0,
-                                (u32) func_80800280_chpiranha,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                (u32) func_8080182C_chpiranha,
-                                0x0};
-// Actor 0x2C3 (default).
-int D_80801BF0_chpiranha[20] = {0x2C302FE,
-                                0x73F0007,
-                                0x0,
-                                (u32) func_808002A0_chpiranha,
-                                0x0,
-                                (u32) func_8080003C_chpiranha,
-                                0xFA00000,
-                                0x3F800000,
-                                0x0,
-                                0x1,
-                                (u32) func_80800000_chpiranha,
-                                0x0,
-                                0x0,
-                                (u32) func_80800280_chpiranha,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                (u32) func_8080182C_chpiranha,
-                                0x0,
-                                0x0,
-                                0x0};

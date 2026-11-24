@@ -1,52 +1,35 @@
-// Probably environment-map (reflection) texture coordinates for models: builds a view-relative
-// basis, then writes per-vertex S/T from the transformed normals (sphere-map look).
-#include "common.h"
+#include "core2/1EE8860.h"
 
-// TU-NOTE: D_80137220 / D_8013722C hold the right / up basis vectors.
-extern s32 D_80137210;
-extern s32 D_80137214;
+extern void* D_80137210;
+extern f32 D_80137214[3];
+extern f32 D_80137220[3];
+extern f32 D_8013722C[3];
 extern u8 D_80137238;
-extern void ml_vec3f_assign_value(s32 *param_0, float param_1, float param_2, float param_3);
+
 typedef struct {
     s16 pos[4];
     s16 st[2];
     u8 pad[4];
 } Vertex10F070;
-typedef struct {
-    u8 pad[0x18];
-    Vertex10F070 vertices[1];
-} Mesh10F070;
-extern f32 D_80137220[3];
-extern f32 D_8013722C[3];
-extern u32 *func_800DF8CC(void *);
-extern Mesh10F070 *func_800DF8B4(void *);
-extern void *func_80100480(s32, s32);
-extern void func_800F24D0(void *, f32 *, f32 *);
-extern void ml_vec3f_normalizeMagnitude();
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void func_801164E0(f32 *, u32 *, f32 (*)[3], f32 *, s32);
-extern void func_8011649C(f32 *, f32 (*)[3], s32);
 
-// Builds the view-relative right/up basis used for environment mapping.
-void func_8010EF70(s32 model, s32 param_1, s32 param_2, s32 param_3)
-{
-    D_80137210 = model;
-    D_80137238 = func_800DF8D4();
-    ml_getdiff_vec3f(&D_80137214, func_800DF8F8(model), param_3);
-    ml_vec3f_set_length(&D_80137214, 0xBF800000);
-    ml_vec3f_assign_value((s32 *) D_8013722C, 0.0f, 1.0f, 0.0f);
-    ml_vec3f_cross_product((s32 *) D_80137220, (s32 *) D_8013722C, &D_80137214);
-    ml_vec3f_normalizeMagnitude((s32 *) D_80137220);
-    ml_vec3f_cross_product((s32 *) D_8013722C, &D_80137214, (s32 *) D_80137220);
-    ml_vec3f_normalizeMagnitude((s32 *) D_8013722C);
-    if (D_80137238 == 0) {
-        func_800192FC((s32 *) D_8013722C, (s32 *) D_8013722C);
-        func_800192FC((s32 *) D_80137220, (s32 *) D_80137220);
+void func_8010EF70(void* arg0, s32 arg1, s32 arg2, f32 arg3[3]) {
+    D_80137210 = arg0;
+    D_80137238 = func_800DF8D4(arg0);
+    ml_getdiff_vec3f(D_80137214, func_800DF8F8(arg0), arg3);
+    ml_vec3f_set_length(D_80137214, -1.0f);
+    ml_vec3f_assign_value(D_8013722C, 0.0f, 1.0f, 0.0f);
+    ml_vec3f_cross_product(D_80137220, D_8013722C, D_80137214);
+    ml_vec3f_normalizeMagnitude(D_80137220);
+    ml_vec3f_cross_product(D_8013722C, D_80137214, D_80137220);
+    ml_vec3f_normalizeMagnitude(D_8013722C);
+    if (!D_80137238) {
+        func_800192FC(D_8013722C, D_8013722C);
+        func_800192FC(D_80137220, D_80137220);
     }
 }
 
 // Transforms vertex normals and writes S/T = dot * 992 + 992 (sphere-map look).
-void func_8010F070(void *param_0, s32 *offset, s32 count)
+void func_8010F070(MtxF* param_0, s32* offset, s32 count)
 {
     u32 *normals;
     Vertex10F070 *vertex;
@@ -66,9 +49,9 @@ void func_8010F070(void *param_0, s32 *offset, s32 count)
     t_buf = func_80100480(2, count);
     s_buf = func_80100480(1, count);
     if (D_80137238) {
-        func_800F24D0(param_0, right, D_80137220);
+        func_800F24D0(((void *)param_0), right, D_80137220);
         ml_vec3f_normalizeMagnitude(right);
-        func_800F24D0(param_0, up, D_8013722C);
+        func_800F24D0(((void *)param_0), up, D_8013722C);
         ml_vec3f_normalizeMagnitude(up);
     } else {
         ml_vec3f_copy(right, D_80137220);
@@ -82,8 +65,6 @@ void func_8010F070(void *param_0, s32 *offset, s32 count)
     }
 }
 
-// Clears the environment-map state.
-int func_8010F270()
-{
-    D_80137210 = 0;
+void func_8010F270(void) {
+    D_80137210 = NULL;
 }

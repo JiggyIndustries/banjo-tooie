@@ -1,123 +1,92 @@
-// Probably the egg type table: 14-byte records per egg kind (item, actor, model, ability, flags)
-// with lookups by actor or projectile id, field getters and an "egg unlocked" check.
-#include "common.h"
+#include "gc/egg.h"
 
-extern u8 D_80800200_gcegg[];
-extern u8 D_8080020C_gcegg[];
-extern int D_80800202_gcegg[];
-extern int D_80800206_gcegg[];
-extern u8 D_80800209_gcegg[][14];
-extern u8 D_8080020A_gcegg[][14];
-extern u8 D_8080020B_gcegg[];
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    u8 unk8;
+    u8 inventoryId;
+    u8 abilityId;
+    u8 unkB;
+    u8 unkC;
+    u8 unkD;
+} eggStruct;
 
-// Searches the 14-byte egg records, unrolled by 4.
-// Matching: the line breaks in this function are needed for the match.
-u8 gcegg_entrypoint_0(s32 id)
+eggStruct D_80800200_gcegg[] = {
+    {0x0158,0x0071,0x0000,0x0004,0x0,0x40,0x3C,0x01,0x03,0x00},
+    {0x026C,0x0071,0x015A,0x0004,0x01,0x40,ABILITY_31_EGGS_BLUE,0x01,0x03,0x00},
+    {0x026D,0x006E,0x015B,0x006A,0x02,0x41,ABILITY_2C_EGGS_FIRE,0x02,0x04,0x00},
+    {0x026E,0x006F,0x015C,0x006B,0x03,0x42,ABILITY_2F_EGGS_ICE,0x00,0x03,0x00},
+    {0x026F,0x0070,0x015D,0x006C,0x04,0x43,ABILITY_2D_EGGS_GRENADE,0x04,0x0C,0x00},
+    {0x0270,0x006D,0x015E,0x0069,0x05,0x44,ABILITY_2E_EGGS_CLOCKWORK,0x04,0x04,0x00},
+    {0x016D,0x0079,0x0160,0x0078,0x06,0x45,0x3C,0x04,0x03,0x00},
+    {0x0271,0x0071,0x015F,0x0004,0x07,0x40,0x3C,0x01,0x05,0x00}
+};
+
+s32 gcegg_entrypoint_0(s32 arg0)
 {
-    int field_offset;
-    u8 *rec;
-    u8 *end;
-    field_offset = 0x32; rec = D_80800200_gcegg; loop_1: if (id == *(s16 *) (rec + 0)) {
-        return rec[8];
-    }
-
-    if (id == *(s16 *) (rec + 0xE))
+    s32 eggType;
+    for (eggType = 0; eggType < 8; eggType++)
     {
-        return rec[0x16];
+        if (arg0 == D_80800200_gcegg[eggType].unk0)
+        {
+            return D_80800200_gcegg[eggType].unk8;
+        }
     }
-    if (id == *(s16 *) (rec + 0x1C))
-    {
-        return rec[0x24];
-    }
-    if (id == *(s16 *) (rec + 0x2A))
-    {
-        return rec[field_offset];
-    }
-    end = D_8080020C_gcegg + 0x64;
-    rec += 0x38;
-    if (rec == end)
-    {
-        return 0U;
-    }
-    goto loop_1;
+    return 0;
 }
 
-// Searches the 14-byte egg records, unrolled by 4.
-// Matching: the line breaks in this function are needed for the match.
-u8 gcegg_entrypoint_1(s32 id)
+s32 gcegg_entrypoint_1(s32 arg0)
 {
-    u8 *rec;
-    u8 *rec_copy;
-    s16 *id_ptr;
-    rec = &D_80800200_gcegg; loop_1: if (id == *(s16 *) (rec + 4)) { return *(rec + 8); }
-    if (id == *(s16 *) (rec + 0x12))
+    s32 eggType;
+    for (eggType = 0; eggType < 8; eggType++)
     {
-        return *(rec + 0x16);
+        if (arg0 == D_80800200_gcegg[eggType].unk4)
+        {
+            return D_80800200_gcegg[eggType].unk8;
+        }
     }
-    id_ptr = (s16 *) (rec + 0x20);
-    if (id == *id_ptr)
+    return 0;
+}
+
+s32 gcegg_entrypoint_2(s32 eggType)
+{
+    return D_80800200_gcegg[eggType].unk2;
+}
+
+s32 gcegg_entrypoint_3(s32 eggType)
+{
+    return D_80800200_gcegg[eggType].unk6;
+}
+
+s32 gcegg_entrypoint_4(s32 eggType)
+{
+    return D_80800200_gcegg[eggType].unkC;
+}
+
+s32 gcegg_entrypoint_5(s32 eggType)
+{
+    return D_80800200_gcegg[eggType].inventoryId;
+}
+
+int gcegg_entrypoint_6(s32 eggType)
+{
+    s32 returnValue;
+    returnValue = D_80800200_gcegg[eggType].abilityId;
+    return  returnValue == 0x3C || ability_getValue(returnValue);
+}
+
+int gcegg_entrypoint_7(s32 arg0)
+{
+    s32 returnValue;
+    if (!func_800D3948())
     {
-        return *(rec + 0x24);
-    }
-    if (id == *(s16 *) (rec + 0x2E))
-    {
-        return *(rec + 0x32);
-    }
-    rec += 0x38;
-    if ((rec_copy = rec) == (D_8080020C_gcegg + 0x64))
-    {
-        return 0U;
-    }
-    goto loop_1;
-}
-
-short gcegg_entrypoint_2(s32 egg)
-{
-    return *(s16 *) ((char *) D_80800202_gcegg + egg * 14);
-}
-
-s16 gcegg_entrypoint_3(s32 egg)
-{
-    return *(s16 *) ((char *) D_80800206_gcegg + egg * 14);
-}
-
-s32 gcegg_entrypoint_4(s32 egg)
-{
-    return D_8080020C_gcegg[egg * 14];
-}
-
-u8 gcegg_entrypoint_5(s32 egg)
-{
-    return D_80800209_gcegg[egg][0];
-}
-
-// True if the egg is unlocked: ability 0x3C or ability_getValue says so.
-int gcegg_entrypoint_6(s32 egg)
-{
-    s32 ability = D_8080020A_gcegg[egg][0];
-    return ability == 0x3C || ability_getValue(ability) != 0;
-}
-
-// Returns 1 in normal mode, otherwise the per-kind flag.
-u8 gcegg_entrypoint_7(s32 egg)
-{
-    // Matching: the temporary is needed for the match.
-    u8 flag;
-    if (func_800D3948() == 0U) {
         return 1;
     }
-    return flag = D_8080020B_gcegg[egg * 0xE];
+    else
+    {
+        returnValue = D_80800200_gcegg[arg0].unkB;
+    }
+    return returnValue;
 }
-
-// TU-NOTE: the overlay .data (formerly asm/data/overlays/gc/egg.data.s) is defined here in C.
-// Values are from the ROM. Linker aliases (undefined_syms.us.txt) into D_80800200_gcegg:
-// D_80800202 = +0x2, D_80800206 = +0x6, D_80800209 = +0x9, D_8080020A = +0xA, D_8080020B = +0xB.
-u8 D_80800200_gcegg[12] = {0x1, 0x58, 0x0, 0x71, 0x0, 0x0, 0x0, 0x4, 0x0, 0x40, 0x3C, 0x1};
-u8 D_8080020C_gcegg[100] = {
-    0x3,  0x0,  0x2,  0x6C, 0x0,  0x71, 0x1,  0x5A, 0x0,  0x4,  0x1,  0x40, 0x31, 0x1,  0x3,
-    0x0,  0x2,  0x6D, 0x0,  0x6E, 0x1,  0x5B, 0x0,  0x6A, 0x2,  0x41, 0x2C, 0x2,  0x4,  0x0,
-    0x2,  0x6E, 0x0,  0x6F, 0x1,  0x5C, 0x0,  0x6B, 0x3,  0x42, 0x2F, 0x0,  0x3,  0x0,  0x2,
-    0x6F, 0x0,  0x70, 0x1,  0x5D, 0x0,  0x6C, 0x4,  0x43, 0x2D, 0x4,  0xC,  0x0,  0x2,  0x70,
-    0x0,  0x6D, 0x1,  0x5E, 0x0,  0x69, 0x5,  0x44, 0x2E, 0x4,  0x4,  0x0,  0x1,  0x6D, 0x0,
-    0x79, 0x1,  0x60, 0x0,  0x78, 0x6,  0x45, 0x3C, 0x4,  0x3,  0x0,  0x2,  0x71, 0x0,  0x71,
-    0x1,  0x5F, 0x0,  0x4,  0x7,  0x40, 0x3C, 0x1,  0x5,  0x0};

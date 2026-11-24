@@ -1,42 +1,33 @@
-// printf front-end for the on-screen debug text console (_Printf callback, console_printf[_at]).
-#include "common.h"
+#include "core1/1E34E70.h"
+
+/* the original va_start rounds the pointer up to a word */
+#define VA_START(ap, last) (ap = (va_list)(((s32)&last + sizeof(last) + 3) & ~3))
+
+int _Printf(s32 (*out)(s32, s32, s32), void* arg, const char* fmt, va_list args);
 
 extern s32 D_8007D160;
-extern void func_8001DA00(s32, s32);
-extern void _Printf(void *param_0, ...);
-extern void func_8001D9CC();
 
-// _Printf output callback: forwards the formatted chunk to the console buffer.
-int func_8001D340(s32 ctx, s32 buf, s32 len)
-{
+s32 func_8001D340(s32 arg0, s32 arg1, s32 arg2) {
     if (D_8007D160 & 1) {
-        // Matching: the `| 0` operands are needed for the match.
-        func_8001DA00(buf | 0, len | 0);
+        func_8001DA00(arg1, arg2);
     }
     return 1;
 }
 
-// printf to the on-screen console. The va_list is built by hand from the first argument.
-void func_8001D37C(s32 fmt, ...)
-{
-    s32 args;
 
+void func_8001D37C(const char* fmt, ...) {
+    va_list args;
+
+    VA_START(args, fmt);
     D_8007D160 = 1;
-    args = (s32) &fmt;
-    args += 7;
-    args &= ~3;
-    _Printf(&func_8001D340, 0, fmt, args);
+    _Printf(func_8001D340, NULL, fmt, args);
 }
 
-// printf at console position (x, y).
-void func_8001D3D8(s16 x, s16 y, s32 fmt, ...)
-{
-    s32 args;
+void func_8001D3D8(s16 x, s16 y, const char* fmt, ...) {
+    va_list args;
 
     D_8007D160 = 1;
-    func_8001D9CC((u16) x, (u16) y);
-    args = (s32) &fmt;
-    args += 7;
-    args &= ~3;
-    _Printf(&func_8001D340, 0, fmt, args);
+    func_8001D9CC(x, y);
+    VA_START(args, fmt);
+    _Printf(func_8001D340, NULL, fmt, args);
 }

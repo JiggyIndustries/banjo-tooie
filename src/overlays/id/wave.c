@@ -1,125 +1,90 @@
-// Wave map-mesh effect: travelling sine/cosine waves in X and Z move vertex heights, shade
-// the colours by height (205..255) and scroll the UVs.
-#include "common.h"
+#include "id/wave.h"
 
-extern f32 func_800136D0(f32);
-extern f32 func_8001395C(f32);
-extern f32 func_800138BC(f32);
-typedef struct {
-    f32 strength;
-    f32 pad_0[2];
-    f32 center[3];
-    u8 pad_1[8];
-    f32 amplitude;
-    f32 diameter;
-    s16 state;
-    s16 counter;
-    f32 phase;
-} IdWave30;
-typedef struct {
-    f32 strength;
-    f32 phase_x;
-    f32 phase_z;
-    u8 pad_0[0x1C];
-    s16 uv_s;
-    s16 uv_t;
-    f32 time;
-} WaveState48;
-extern f32 time_getDelta(void);
-extern f32 func_800138D0(f32);
-extern f32 func_80013970(f32);
-extern void _idwave_entrypoint_0(void);
-
-// Vertex kernel: travelling sine/cosine waves in X and Z displace Y and shade the
-// vertex colour by wave height (BK water-wave effect); the UV offsets are added to tc.
-void idwave_entrypoint_0(s32 unk_0, Vtx *src, Vtx *dst, s32 count, u8 *state)
+void idwave_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdWave* wave)
 {
-    f32 sin_x;
-    f32 angle_z;
-    f32 angle_x;
-    f32 center_z;
-    f32 base_y;
-    f32 phase_x;
-    f32 phase_z;
-    f32 height;
-    f32 center_x;
-    s16 uv_s;
-    s16 uv_t;
+    f32 phaseX;
+    f32 phaseZ;
+    f32 originX;
+    f32 originZ;
+    f32 centerY;
+    Vtx* end;
+    s16 scrollS;
+    s16 scrollT;
+    f32 a;
+    f32 b;
+    f32 h;
     s32 shade;
-    Vtx *end;
-    Vtx *in;
-    Vtx *out;
 
-    phase_x = *(f32 *) (state + 4);
-    phase_z = *(f32 *) (state + 8);
-    center_x = *(f32 *) (state + 0x10);
-    center_z = *(f32 *) (state + 0x14);
-    base_y = *(f32 *) (state + 0xC);
-    out = dst;
-    in = src;
-    uv_s = *(s16 *) (state + 0x28);
-    uv_t = *(s16 *) (state + 0x2A);
-    end = src + count;
-
-    while (in < end) {
-        angle_x = func_800136D0((out->v.ob[0] - center_x) * 200.0f + phase_x);
-        angle_z = func_800136D0((out->v.ob[2] - center_z) * 200.0f + phase_z);
-        sin_x = func_8001395C(angle_x);
-        height = *(f32 *) (state + 0x20) * (func_800138BC(angle_z) + sin_x);
-        out->v.ob[1] = base_y + height;
-        shade = (height / *(f32 *) (state + 0x24)) * 50.0f + 205.0f;
-        out->v.cn[0] = (s32) (in->v.cn[0] * shade) / 255;
-        out->v.cn[1] = (s32) (in->v.cn[1] * shade) / 255;
-        out->v.cn[2] = (s32) (in->v.cn[2] * shade) / 255;
-        out->v.tc[0] = in->v.tc[0] + uv_s;
-        out->v.tc[1] = in->v.tc[1] + uv_t;
-        in++;
-        out++;
+    phaseX = wave->phaseX;
+    phaseZ = wave->phaseZ;
+    originX = wave->originX;
+    originZ = wave->originZ;
+    centerY = wave->centerY;
+    scrollS = wave->scrollS;
+    scrollT = wave->scrollT;
+    for (end = src + count; src < end; src++, dst++) {
+        a = func_800136D0((dst->v.ob[0] - originX) * 200.0f + phaseX);
+        b = func_800136D0((dst->v.ob[2] - originZ) * 200.0f + phaseZ);
+        a = func_8001395C(a);
+        h = (func_800138BC(b) + a) * wave->amplitude;
+        dst->v.ob[1] = centerY + h;
+        shade = h / wave->range * 50.0f + 205.0f;
+        dst->v.cn[0] = src->v.cn[0] * shade / 255;
+        dst->v.cn[1] = src->v.cn[1] * shade / 255;
+        dst->v.cn[2] = src->v.cn[2] * shade / 255;
+        dst->v.tc[0] = src->v.tc[0] + scrollS;
+        dst->v.tc[1] = src->v.tc[1] + scrollT;
     }
 }
 
-void idwave_entrypoint_1(s32 unk_0)
+void idwave_entrypoint_1(s32 arg0) 
 {
 }
-
-// Init from the mesh bounding box; param 0..10 sets the wave strength (param * 0.1).
-void idwave_entrypoint_2(IdWave30 *wave, s32 param, s32 unk_0, s32 unk_1)
+void idwave_entrypoint_2(IdWave* wave, s32 speed, s32 arg2, s32 arg3)
 {
-    s16 bb_min[3];
-    s16 bb_max[3];
-    _glidmake_entrypoint_2(unk_0, unk_1, bb_min, bb_max);
-    wave->pad_0[0] = 0.0f;
-    wave->pad_0[1] = 0.0f;
-    wave->strength = 1.0f;
-    wave->center[0] = bb_min[1] + (bb_max[1] - bb_min[1]) * 0.5f;
-    wave->center[1] = bb_min[0];
-    wave->center[2] = bb_min[2];
-    wave->amplitude = (bb_max[1] - bb_min[1]) * 0.25f;
-    wave->state = 0;
-    wave->counter = 0;
-    wave->phase = 0.0f;
-    wave->diameter = wave->amplitude + wave->amplitude;
-    if (param >= 0 && param < 11)
-        wave->strength = param * 0.1f;
+    s16 lo[3];
+    s16 hi[3];
+
+    _glidmake_entrypoint_2(arg2, arg3, lo, hi);
+    wave->phaseX = 0.0f;
+    wave->phaseZ = 0.0f;
+    wave->speed = 1.0f;
+    wave->centerY = lo[1] + (hi[1] - lo[1]) * 0.5f;
+    wave->originX = lo[0];
+    wave->originZ = lo[2];
+    wave->amplitude = (hi[1] - lo[1]) * 0.25f;
+    wave->scrollS = 0;
+    wave->scrollT = 0;
+    wave->time = 0.0f;
+    wave->range = wave->amplitude + wave->amplitude;
+    if (speed >= 0 && speed < 11) {
+        wave->speed = speed * 0.1f;
+    }
 }
 
-// Advances the wave phases and the UV scroll (same formula as id/water.c).
-void idwave_entrypoint_3(WaveState48 *wave, s32 unk_0, s32 unk_1)
+void idwave_entrypoint_3(IdWave* wave, s32 arg1, s32 arg2)
 {
     f32 dt;
-    f32 uv[2];
+    f32 scroll[2];
+    f32 a;
 
     dt = time_getDelta();
     wave->time += dt;
-    wave->phase_x += dt * wave->strength * 3;
-    wave->phase_z += dt * (wave->strength + 0.01f) * 3;
-    uv[0] = ((150.0f * func_800138D0(wave->time * 0.2f * 180.0f)) +
-             (func_80013970(wave->time * 0.08f * 180.0f) * 100.0f)) *
-            0.8f;
-    uv[1] = ((50.0f * func_80013970(wave->time * 0.5f * 180.0f)) +
-             (func_800138D0(wave->time * 0.22f * 180.0f) * 100.0f)) *
-            0.8f;
-    wave->uv_s = (uv[0] >= 0.0f) ? (uv[0] + 0.5f) : (uv[0] - 0.5f);
-    wave->uv_t = (uv[1] >= 0.0f) ? (uv[1] + 0.5f) : (uv[1] - 0.5f);
-    _glid_entrypoint_0(unk_0, unk_1, _idwave_entrypoint_0, wave);
+    wave->phaseX += dt * wave->speed * 3.0f;
+    wave->phaseZ += dt * (wave->speed + 0.01f) * 3.0f;
+    a = func_800138D0(wave->time * 0.2f * 180.0f);
+    scroll[0] = (func_80013970(wave->time * 0.08f * 180.0f) * 100.0f + 150.0f * a) * 0.8f;
+    a = func_80013970(wave->time * 0.5f * 180.0f);
+    scroll[1] = (func_800138D0(wave->time * 0.22f * 180.0f) * 100.0f + 50.0f * a) * 0.8f;
+    if (scroll[0] >= 0.0f) {
+        wave->scrollS = scroll[0] + 0.5f;
+    } else {
+        wave->scrollS = scroll[0] - 0.5f;
+    }
+    if (scroll[1] >= 0.0f) {
+        wave->scrollT = scroll[1] + 0.5f;
+    } else {
+        wave->scrollT = scroll[1] - 0.5f;
+    }
+    _glid_entrypoint_0(arg1, arg2, _idwave_entrypoint_0, wave);
 }

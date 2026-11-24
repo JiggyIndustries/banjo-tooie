@@ -1,20 +1,5 @@
-// Probably the camera clip-plane state: far plane from the map bounds, near plane from far/128,
-// shrunk when walls, other cameras or marker actors are close. Also allocates and frees it.
-// TU-NOTE: third of the three units of the former 1EEC090 (from func_80113FF0 on); func_80113FF0 is only called from
-// func_80114184, and this unit is only used by 1EE92B0 (1EEC780 is also used by 1EE9AB0 and the ba overlays).
-// Functions of the earlier units are declared as their definitions are written (prototype for ANSI, empty list for
-// K&R), so every call compiles as it did in the combined file.
 #include "core2/1EEC090.h"
-#include <types.h>
 
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern f32 ml_max_f(f32, f32);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern void ml_vec3f_copy();
-s32 func_800C6A7C(s32 param_0, s32 param_1, f32 *param_2, s32 param_3);
-extern void *func_8010FF80(void *);
-extern void *func_800A940C(void *);
 typedef struct {
     s32 pad_0;
     f32 dist;
@@ -45,17 +30,7 @@ typedef struct {
     u8 pad_0[8];
     u32 flags;
 } Surface114184;
-extern f32 ml_vec3f_dot_product(f32 *, f32 *);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern void ml_vec3f_subtract(f32 *, f32 *);
 extern void func_800CA8F4(void *, f32 *, f32 *);
-extern s32 func_800CACEC(void *, f32 *, f32);
-extern PlayerState *func_80110014(PlayerState *);
-extern PlayerState *func_800F5EF8(s32);
-extern s32 character_getMaxCharacters(void);
-extern s32 character_existsAtIndex(s32);
-extern s32 func_800F6438(s32);
-extern s32 func_800F6640(s32);
 extern s32 func_800F6690(s32);
 typedef struct {
     u8 pad_0[0x14];
@@ -82,12 +57,6 @@ typedef struct {
     u32 unk_94_14 : 1;
     u32 pad_94_0 : 14;
 } Actor11458C;
-extern void **func_800BE444(f32 *);
-extern Entry11458C *func_800E9E88(void *);
-extern Entry11458C *func_800E9EB4(void *);
-extern Actor11458C *func_80106790(Marker11458C *);
-extern s32 func_801072A8(Actor11458C *);
-extern f32 func_800EC75C(Marker11458C *, f32 *);
 typedef struct {
     u8 pad_0[2];
     u8 unk_2;
@@ -96,9 +65,7 @@ typedef struct {
     u8 pad_10[0x3C];
     f32 hit_dist[1][3];
 } Bounds114774;
-extern f32 ml_min_f(f32, f32);
 extern f32 func_800C9588(void);
-extern s32 func_800C954C(void);
 typedef struct {
     u8 pad_0[3];
     u8 has_hit;
@@ -106,12 +73,7 @@ typedef struct {
     u8 pad_5[3];
     f32 near_override, near_plane, far_plane;
 } State149;
-extern void func_800BED18(s32 *, s32 *);
-extern s32 func_800BCC58(void);
 extern s32 func_800E36D0(s32 *, s32 *, f32 *, f32 *);
-extern void ml_vec3i_to_vec3f(f32 *, s32 *);
-extern void func_800BCC28(f32 *, f32 *);
-extern f32 func_800C5190(void *);
 typedef struct {
     s32 flags;
     f32 dist;
@@ -126,7 +88,18 @@ typedef struct {
     u8 pad_C[60];
     local_record hits[7];
 } local_type;
-extern void *heap_alloc(s32);
+
+s32 func_80113FF0(State113FF0 *state);
+int func_8011413C(s32 cam, f32 *out, f32 length, s32 dir_index);
+s32 func_80114184(State114184 *state, s32 cam, f32 length, s32 trace, u32 ray_mask);
+s32 func_801143A4(void *cam, f32 *center, f32 radius, f32 *min_dist);
+f32 func_80114444();
+int func_8011447C(PlayerState *cam, PlayerState *min_dist);
+s32 func_8011458C(f32 *cam, f32 *pos, f32 *min_dist);
+f32 func_80114774(Bounds114774 *state, void *cam, s32 camera, void *pos);
+void func_80114CF4();
+s32 character_getTransform_noarg();
+f32 func_80112550_raw(PlayerState*, f32[3]);
 
 // Returns the index of the nearest valid hit, or -1.
 s32 func_80113FF0(State113FF0 *state)
@@ -234,7 +207,7 @@ s32 func_801143A4(void *cam, f32 *center, f32 radius, f32 *min_dist)
 
 f32 func_80114444()
 {
-    if (character_getTransform() == 0xD) {
+    if (character_getTransform_noarg() == 0xD) {
         return 1.1f;
     }
     return 0.8f;
@@ -253,7 +226,7 @@ int func_8011447C(PlayerState *cam, PlayerState *min_dist)
         if ((((character_existsAtIndex(i) && character_existsAtIndex(i)) && func_800F6438(i)) &&
              func_800F6640(i)) &&
             func_800F6690(i)) {
-            radius = func_80112550(func_80110014(func_800F5EF8(i)), pos);
+            radius = func_80112550_raw(func_80110014(func_800F5EF8(i)), pos);
             found |= func_801143A4(cam, pos, radius * func_80114444(i), min_dist);
         }
     }
@@ -342,7 +315,7 @@ f32 func_80114774(Bounds114774 *state, void *cam, s32 camera, void *pos)
 }
 
 // Computes the far plane from the map bounds seen from the camera, then the near plane.
-void func_8011490C(State149 *state, s32 camera, s32 unk_2)
+void func_8011490C_impl(State149 *state, s32 camera, s32 unk_2)
 {
     f32 cam_pos[3];
     f32 cam_dir[3];
@@ -398,7 +371,7 @@ void func_8011490C(State149 *state, s32 camera, s32 unk_2)
 }
 
 // Allocates and initializes the clip-plane state.
-local_type *func_80114BD4(void)
+void* func_80114BD4(void)
 {
     local_type *state;
     s32 i;
@@ -415,35 +388,35 @@ local_type *func_80114BD4(void)
     }
 }
 
-void func_80114C7C(void *state)
+void func_80114C7C(void* arg0) 
 {
-    heap_free(state);
+    heap_free(arg0);
 }
 
 // Returns the near and far plane.
-int func_80114C9C(f32 state[3], f32 *near_out, f32 *far_out)
+int func_80114C9C_impl(f32 state[3], f32 *near_out, f32 *far_out)
 {
     *near_out = *(f32 *) ((s8 *) state + 12);
     *far_out = state[4];
 }
 
 // Sets the near-plane override.
-func_80114CB0(s32 state, f32 value)
+func_80114CB0_impl(s32 state, f32 value)
 {
     *(s8 *) (state + 4) = 0;
     *(f32 *) (state + 8) = value;
 }
 
 // Sets a one-shot near-plane override.
-func_80114CC0(s32 *state, f32 value)
+func_80114CC0_impl(s32 *state, f32 value)
 {
     *(s8 *) ((char *) state + 4) = 1;
     *(f32 *) ((char *) state + 8) = value;
 }
 
-void *func_80114CD4(void *state)
+void* func_80114CD4(void* arg0) 
 {
-    return defrag(state);
+    return defrag(arg0);
 }
 
 // Records a collision-triangle hit (vertices, flags, normal).

@@ -1,27 +1,5 @@
-// Camera collision component of the dynamic camera: line-of-sight tests against map collision,
-// push-out of geometry, alternative position search, side-wall probes and auto-rotation.
-// TU-NOTE: second of three units split from the former 1EEC090 (func_80112E90..func_80113D30).
-// Its .rodata (0x1EFFEA0..0x1EFFEC4) holds the constants and jump table of func_8011309C and
-// the constants of func_801134F0, func_80113688 and func_80113978.
-// TU-NOTE: functions defined in 1EEC090 are declared below exactly as defined there
-// (prototype for ANSI, empty parameter list for K&R), so calls compile as in the combined file.
-// Camera collision component of the dynamic camera (state at camera+0x28, size 0x80).
 #include "core2/1EEC090.h"
-#include <types.h>
 
-extern f32 ml_normalizeAngle_f(f32);
-typedef struct {
-    u8 pad[12];
-    s16 unk_C, unk_E;
-    f32 unk_10, unk_14, unk_18, unk_1C, unk_20;
-} State112A84;
-typedef struct {
-    u8 pad[0x60];
-    State112A84 *unk_60;
-} Actor112A84;
-extern void func_801107F0(Actor112A84 *, f32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void func_800F1A88(f32 *, f32 *);
 typedef struct {
     u8 pad[0xC];
     s16 unk_C, unk_E;
@@ -35,15 +13,6 @@ typedef struct {
     f32 *values;
     s32 count;
 } Table112E98;
-extern Table112E98 D_80124A38;
-extern Table112E98 D_80124A40;
-extern Table112E98 D_80124A48;
-extern f32 ml_max_f(f32, f32);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern void ml_getScaledVec3f(f32 *, f32 *, f32);
-extern void func_800EF934(f32 *, f32 *, f32);
-extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
-extern void func_80110770(void *, f32 *);
 extern void func_801113B8(void *);
 typedef struct {
     u8 pad00[0x10];
@@ -54,28 +23,10 @@ typedef struct {
     LocalSearch *search;
 } LocalOwner;
 extern f32 func_800F5B64(s32, f32 *);
-extern void ml_vec3f_getNormalized(f32 *, f32 *);
-extern void ml_vec3f_copy();
-extern void ml_vec3f_clear(f32 *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-s32 func_800E8714(s32 param_0);
-void func_800E8870(s32 param_0, f32 param_1);
-extern s32 func_800C6C94(f32 *, f32, f32 *, s32);
-extern f32 ml_vec3f_magnitude_sq(f32 *);
-extern void ml_vec3f_translate_scale(s32 param_0, s32 param_1, f32 param_2);
 typedef struct {
     s32 pad[2];
     s32 unk_8;
 } Hit113688;
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern Hit113688 *func_800FAB50(f32 *, f32 *, f32 *, s32, f32);
-extern Hit113688 *func_800FB3C0(f32 *, f32 *, f32, f32 *, s32, s32);
-extern void func_800AAD28(f32[3][3]);
-extern s32 func_80110060(s32);
-f32 func_80013A7C(f32 param_0);
-s32 func_800C6A7C(s32 param_0, s32 param_1, f32 *param_2, s32 param_3);
-void ml_vec3f_normalizeMagnitude(f32 *param_0);
-extern float ml_vec3f_magnitude(s32 *);
 typedef struct {
     u8 pad0[0x14];
     u8 disabled;
@@ -91,7 +42,6 @@ typedef struct {
     LocalControls *controls;
 } LocalState;
 extern s32 func_800F711C(s32);
-extern f32 func_800F0DC0(f32, f32);
 typedef struct {
     u8 pad0[0xC];
     s16 blocked_count;
@@ -107,26 +57,52 @@ typedef struct {
     u8 pad0[0x28];
     State113D30 *state;
 } Owner113D30;
-extern void *func_80110840(Owner113D30 *);
-extern void *func_80110898(Owner113D30 *);
-extern void *func_8010FF80(void *);
-extern void *func_800A940C(void *);
-extern void func_800CA7E4(void *, f32 *);
-extern void *func_800CA7A4(void *);
-extern void mlMtxSet(void *);
-extern void func_80019224(f32 *, f32 *);
-extern void func_800E8830(s32, f32 *);
-extern s32 func_800E8918(s32, void *, f32 *, s32);
-extern s32 func_8001211C(void);
-extern f32 ml_vec3f_dot_product(f32 *, f32 *);
-extern void ml_vec3f_add(f32 *, f32 *);
 void func_80113688();
 void func_80114CF4();
 void func_80112D90(Actor112D90 *param_0, f32 param_1, f32 param_2, s32 param_3, s32 param_4);
-void func_80112E50(u8 *param_0, f32 param_1, s32 param_2);
 
-// Size of the component state.
-s32 func_80112E90()
+s32 func_80112E98(void *camera, f32 *target, f32 *dir, f32 dist, s32 sweep, u32 flags);
+int func_80113320(s32 camera);
+void func_8011337C(u8 *camera);
+void func_80113410(u8 *camera);
+void func_8011347C(void *camera);
+s32 func_8011349C(f32 *from, f32 *to);
+void func_801134F0(f32 *pos, f32 radius);
+void func_801135D0(s32 *old_start, s32 *old_end, s32 *start, s32 end, s32 normal);
+void func_80113640(s32 camera, s32 from, s32 to);
+int func_801137E4(void *camera, f32 *target_pos, f32 *cam_pos, f32 *point, f32 *out_angle);
+void func_8011396C(void *camera, s32 value);
+void func_80113D30(Owner113D30 *camera);
+s32 func_800E8714_raw(s32 param_0);
+s32 func_800E87E0_raw();
+void func_800E8830_raw(s32, f32 *);
+void func_800E8870_raw(s32 param_0, f32 param_1);
+s32 func_800E8918_raw(s32, void *, f32 *, s32);
+void func_800EF934_raw(f32 *, f32 *, f32);
+Hit113688 * func_800FAB50_raw(f32 *, f32 *, f32 *, s32, f32);
+Hit113688 * func_800FB3C0_raw(f32 *, f32 *, f32, f32 *, s32, s32);
+s32 func_80110060_raw(s32);
+void func_80110770_raw(void *, f32 *);
+void * func_80110898_raw(Owner113D30 *);
+f32 func_80112550_raw(PlayerState*, f32[3]);
+void ml_vec3f_copy_1arg();
+void ml_vec3f_copy_raw();
+f32 ml_vec3f_distance_raw(f32 *, f32 *);
+f32 ml_vec3f_distance_sq_raw(f32 *, f32 *);
+void ml_vec3f_sum_raw(f32 *, f32 *, f32 *);
+
+// TU-NOTE: the .data of this file is defined here in C; values taken from the ROM.
+u32 D_801249C0[1] = {0x0};
+u32 D_801249C4[11] = {0x0,        0xC1C80000, 0x41C80000, 0xC2480000, 0x42480000, 0xC2A00000,
+                      0x42A00000, 0xC2F00000, 0x42F00000, 0xC30C0000, 0x430C0000};
+u32 D_801249F0[18] = {0x0,        0x41A00000, 0x42200000, 0x42700000, 0x42A00000, 0x42C80000,
+                      0x42F00000, 0x430C0000, 0x43200000, 0x43340000, 0x43480000, 0x435C0000,
+                      0x43700000, 0x43820000, 0x438C0000, 0x43960000, 0x43A00000, 0x43AA0000};
+Table112E98 D_80124A38 = {(void *) &D_801249C0, 0x1};
+Table112E98 D_80124A40 = {(void *) &D_801249C4, 0xB};
+Table112E98 D_80124A48 = {(void *) &D_801249F0, 0x12};
+
+s32 func_80112E90() 
 {
     return 0x80;
 }
@@ -161,12 +137,12 @@ s32 func_80112E98(void *camera, f32 *target, f32 *dir, f32 dist, s32 sweep, u32 
         if (sweep == 3)
             angle = -angle;
         ml_getScaledVec3f(offset, dir, -dist);
-        func_800EF934(offset, offset, angle);
-        ml_vec3f_sum(candidate, target, offset);
-        func_800FAB50(target, candidate, hit, flags, 50.0f);
-        func_800FB3C0(target, candidate, 50.0f, hit, 4, flags);
-        if (ml_vec3f_distance(target, candidate) > min_dist) {
-            func_80110770(camera, candidate);
+        func_800EF934_raw(offset, offset, angle);
+        ml_vec3f_sum_raw(candidate, target, offset);
+        func_800FAB50_raw(target, candidate, hit, flags, 50.0f);
+        func_800FB3C0_raw(target, candidate, 50.0f, hit, 4, flags);
+        if (ml_vec3f_distance_raw(target, candidate) > min_dist) {
+            func_80110770_raw(camera, candidate);
             func_801113B8(camera);
             return 1;
         }
@@ -174,7 +150,7 @@ s32 func_80112E98(void *camera, f32 *target, f32 *dir, f32 dist, s32 sweep, u32 
     return 0;
 }
 
-s32 func_8011309C(LocalOwner *camera, s32 sweep)
+s32 func_8011309C(PlayerState* camera, s32 sweep)
 {
     f32 hit[3];
     f32 dir[3];
@@ -186,8 +162,8 @@ s32 func_8011309C(LocalOwner *camera, s32 sweep)
     f32 ray_end[3];
     f32 dist;
     f32 unk_0;
-    unk_0 = func_800F5B64(func_80110840(camera), target_pos);
-    func_801107F0(camera, cam_pos);
+    unk_0 = func_800F5B64(func_80110840(((LocalOwner *)camera)), target_pos);
+    func_801107F0(((LocalOwner *)camera), cam_pos);
     ml_getdiff_vec3f(delta, target_pos, cam_pos);
     ml_vec3f_getNormalized(dir, delta);
     ml_vec3f_copy(anchor, target_pos);
@@ -196,7 +172,7 @@ s32 func_8011309C(LocalOwner *camera, s32 sweep)
         ml_getScaledVec3f(delta, dir, 1.5e+03f);
         ml_vec3f_sum(anchor, cam_pos, delta);
     }
-    switch (camera->search->mode) {
+    switch (((LocalOwner *)camera)->search->mode) {
         case 0:
             ml_vec3f_clear(side_offset);
             break;
@@ -217,30 +193,30 @@ s32 func_8011309C(LocalOwner *camera, s32 sweep)
     }
     ml_vec3f_sum(ray_end, side_offset, anchor);
     if (func_800C6A7C(cam_pos, ray_end, hit, 0x860020)) {
-        camera->search->mode++;
-        if (camera->search->mode >= 5) {
-            camera->search->mode = 0;
-            return func_80112E98(camera, target_pos, dir, dist, sweep, 0x860020);
+        ((LocalOwner *)camera)->search->mode++;
+        if (((LocalOwner *)camera)->search->mode >= 5) {
+            ((LocalOwner *)camera)->search->mode = 0;
+            return func_80112E98(((LocalOwner *)camera), target_pos, dir, dist, sweep, 0x860020);
         }
     } else {
-        camera->search->mode = 0;
+        ((LocalOwner *)camera)->search->mode = 0;
     }
     return 0;
 }
 
-int func_8011329C(s32 camera)
+s32 func_8011329C(PlayerState* camera)
 {
     f32 prev_pos[3];
     f32 pos[3];
     s32 unk_0;
-    unk_0 = func_8010FFD0(func_80110898(camera));
+    unk_0 = func_8010FFD0(func_80110898(((s32)camera)));
     if (unk_0 != 0) {
         return 0;
     }
-    func_801107F0(camera, &pos);
+    func_801107F0(((s32)camera), &pos);
     ml_vec3f_copy(&prev_pos, &pos);
-    func_80113688(camera, *(s32 *) (camera + 0x28), &pos);
-    func_80110770(camera, &pos);
+    func_80113688(((s32)camera), *(s32 *) (((s32)camera) + 0x28), &pos);
+    func_80110770(((s32)camera), &pos);
     return !ml_vec3f_is_equal(&prev_pos, &pos);
 }
 
@@ -251,7 +227,7 @@ int func_80113320(s32 camera)
     f32 hit[3];
     f32 end[3];
     s32 result;
-    ml_vec3f_copy(end);
+    ml_vec3f_copy_1arg(end);
     unk_0 = func_800F5B64(func_80110840(camera), target_pos);
     // Matching: the dead reassignment and the extra temporary are needed for the match.
     unk_0 = 0;
@@ -272,8 +248,8 @@ void func_8011337C(u8 *camera)
     i = 0;
     *(s8 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x28) + 0x14) = 0;
     do {
-        *(u8 *) ((s8 *) (*(u8 **) ((s8 *) camera + 0x28) + i) + 0x34) = func_800E8714(1);
-        func_800E8870(*(u8 *) ((s8 *) (*(u8 **) ((s8 *) camera + 0x28) + i) + 0x34), 10.0f);
+        *(u8 *) ((s8 *) (*(u8 **) ((s8 *) camera + 0x28) + i) + 0x34) = func_800E8714_raw(1);
+        func_800E8870_raw(*(u8 *) ((s8 *) (*(u8 **) ((s8 *) camera + 0x28) + i) + 0x34), 10.0f);
         i += 1;
     } while (i != 4);
 }
@@ -288,7 +264,7 @@ void func_80113410(u8 *camera)
     do {
         probe_id = *(u8 *) ((s8 *) (*(s32 *) ((s8 *) camera + 0x28) + i) + 0x34);
         if (probe_id != 0) {
-            func_800E87E0(probe_id);
+            func_800E87E0_raw(probe_id);
             *(s8 *) ((s8 *) (*(s32 *) ((s8 *) camera + 0x28) + i) + 0x34) = 0;
         }
         i += 1;
@@ -367,20 +343,20 @@ f32 *end;
     Hit113688 *sweep_hit;
     f32 mtx[3][3];
     func_801134F0(start, 45.0f);
-    if (ml_vec3f_distance_sq(start, end) < 0.0001f)
+    if (ml_vec3f_distance_sq_raw(start, end) < 0.0001f)
         return;
-    ml_vec3f_copy(orig_start, start);
-    ml_vec3f_copy(orig_end, end);
-    hit = func_800FAB50(orig_start, orig_end, normal, 0x820020, 45.0f);
+    ml_vec3f_copy_raw(orig_start, start);
+    ml_vec3f_copy_raw(orig_end, end);
+    hit = func_800FAB50_raw(orig_start, orig_end, normal, 0x820020, 45.0f);
     if (!hit)
-        sweep_hit = func_800FB3C0(orig_start, orig_end, 45.0f, normal, 3, 0x820020);
+        sweep_hit = func_800FB3C0_raw(orig_start, orig_end, 45.0f, normal, 3, 0x820020);
 
     if (hit || sweep_hit) {
         func_800AAD28(mtx);
-        func_80114CF4(func_80110060(func_80110898(camera)), mtx,
+        func_80114CF4(func_80110060_raw(func_80110898_raw(camera)), mtx,
                       hit ? hit->unk_8 : sweep_hit->unk_8, normal);
         func_801135D0(orig_start, orig_end, start, end, normal);
-        func_800FAB50(start, end, normal, 0x820020, 45.0f);
+        func_800FAB50_raw(start, end, normal, 0x820020, 45.0f);
     }
 }
 
@@ -408,11 +384,11 @@ int func_801137E4(void *camera, f32 *target_pos, f32 *cam_pos, f32 *point, f32 *
 }
 
 // True after 5 consecutive frames with the blocked-probe count at 4.
-s32 func_801138A0(u8 *camera)
+s32 func_801138A0(PlayerState* camera)
 {
     u8 *state;
 
-    state = (*(u8 **) ((s8 *) (camera) + (0x28)));
+    state = (*(u8 **) ((s8 *) (((u8 *)camera)) + (0x28)));
 
     if (*(u8 *) ((s8 *) state + 0x14) != 0) {
         return 0;
@@ -423,21 +399,21 @@ s32 func_801138A0(u8 *camera)
     } else {
         (*(s16 *) ((s8 *) (state) + (0xE))) = 0;
     }
-    return (*(s16 *) ((s8 *) ((*(u8 **) ((s8 *) (camera) + (0x28)))) + (0xE))) >= 5;
+    return (*(s16 *) ((s8 *) ((*(u8 **) ((s8 *) (((u8 *)camera)) + (0x28)))) + (0xE))) >= 5;
 }
 
-void func_801138F4(s32 camera)
+s32 func_801138F4(PlayerState* camera)
 {
     s32 target_pos[3];
     s32 cam_pos[3];
     s32 delta[3];
     s32 dir[3];
 
-    func_80112550(camera, target_pos);
-    func_801107F0(camera, cam_pos);
+    func_80112550(((s32)camera), target_pos);
+    func_801107F0(((s32)camera), cam_pos);
     ml_getdiff_vec3f(delta, target_pos, cam_pos);
     ml_vec3f_getNormalized(dir, delta);
-    func_80112E98(camera, target_pos, dir, ml_vec3f_magnitude(delta), 0, 0x20020);
+    func_80112E98(((s32)camera), target_pos, dir, ml_vec3f_magnitude(delta), 0, 0x20020);
 }
 
 // Sets the disabled flag of the component.
@@ -447,19 +423,19 @@ void func_8011396C(void *camera, s32 value)
 }
 
 // Rotates the camera away from side walls; returns a pitch correction.
-f32 func_80113978(LocalState *camera, s32 do_yaw, s32 do_pitch)
+f32 func_80113978(PlayerState* camera, s32 do_yaw, s32 do_pitch)
 {
     f32 target_pos[3];
     f32 cam_pos[3];
     s32 target_obj;
     f32 pitch;
     s32 cam_obj;
-    target_obj = func_80110840(camera);
+    target_obj = func_80110840(((LocalState *)camera));
     pitch = 0.0f;
-    cam_obj = func_8010FF80(func_80110898(camera));
-    if (!func_800F711C(target_obj) || camera->controls->disabled)
+    cam_obj = func_8010FF80(func_80110898(((LocalState *)camera)));
+    if (!func_800F711C(target_obj) || ((LocalState *)camera)->controls->disabled)
         return 0.0f;
-    func_80112550((PlayerState *) camera, target_pos);
+    func_80112550((PlayerState *) ((LocalState *)camera), target_pos);
     func_800CA7E4(cam_obj, cam_pos);
     if (do_yaw) {
         s32 side;
@@ -474,12 +450,12 @@ f32 func_80113978(LocalState *camera, s32 do_yaw, s32 do_pitch)
         side = 0;
         found = 0;
 
-        if (camera->controls->count40 >= 4) {
+        if (((LocalState *)camera)->controls->count40 >= 4) {
             hits++;
             side--;
         }
 
-        if (camera->controls->count48 >= 4) {
+        if (((LocalState *)camera)->controls->count48 >= 4) {
             hits++;
             side++;
         }
@@ -488,12 +464,12 @@ f32 func_80113978(LocalState *camera, s32 do_yaw, s32 do_pitch)
 
         if (hits) {
             if (!side)
-                side = camera->controls->value24 < camera->controls->value1C ? 1 : -1;
+                side = ((LocalState *)camera)->controls->value24 < ((LocalState *)camera)->controls->value1C ? 1 : -1;
             if (side < 0) {
-                if (func_801137E4(camera, target_pos, cam_pos, camera->controls->point58, &angle))
+                if (func_801137E4(((LocalState *)camera), target_pos, cam_pos, ((LocalState *)camera)->controls->point58, &angle))
                     found = 1;
             } else {
-                if (func_801137E4(camera, target_pos, cam_pos, camera->controls->point70, &angle))
+                if (func_801137E4(((LocalState *)camera), target_pos, cam_pos, ((LocalState *)camera)->controls->point70, &angle))
                     found = 1;
             }
         }
@@ -505,12 +481,12 @@ f32 func_80113978(LocalState *camera, s32 do_yaw, s32 do_pitch)
             func_800EF934(new_pos, to_cam, turn * 0.2f);
             ml_vec3f_add(new_pos, target_pos);
             if (func_8011349C(cam_pos, new_pos)) {
-                func_80112D90(camera, ml_normalizeAngle_f(angles[1] + turn), angle * 0.25f, 1, 1);
-                camera->controls->direction7C = side;
+                func_80112D90(((LocalState *)camera), ml_normalizeAngle_f(angles[1] + turn), angle * 0.25f, 1, 1);
+                ((LocalState *)camera)->controls->direction7C = side;
             }
-        } else if (camera->controls->direction7C) {
-            func_80112E50(camera, camera->controls->direction7C * 2.5f, 1);
-            camera->controls->direction7C = 0;
+        } else if (((LocalState *)camera)->controls->direction7C) {
+            func_80112E50(((LocalState *)camera), ((LocalState *)camera)->controls->direction7C * 2.5f, 1);
+            ((LocalState *)camera)->controls->direction7C = 0;
         }
     }
     if (do_pitch) {
@@ -521,12 +497,12 @@ f32 func_80113978(LocalState *camera, s32 do_yaw, s32 do_pitch)
         hits = 0;
         side = 0;
         found = 0;
-        if (camera->controls->count44 >= 4) {
+        if (((LocalState *)camera)->controls->count44 >= 4) {
             hits++;
             side--;
         }
 
-        if (camera->controls->count3C >= 4) {
+        if (((LocalState *)camera)->controls->count3C >= 4) {
             hits++;
             side++;
         }
@@ -535,12 +511,12 @@ f32 func_80113978(LocalState *camera, s32 do_yaw, s32 do_pitch)
 
         if (hits) {
             if (!side)
-                side = camera->controls->value18 < camera->controls->value20 ? 1 : -1;
+                side = ((LocalState *)camera)->controls->value18 < ((LocalState *)camera)->controls->value20 ? 1 : -1;
             if (side < 0) {
-                if (func_801137E4(camera, target_pos, cam_pos, camera->controls->point64, &angle))
+                if (func_801137E4(((LocalState *)camera), target_pos, cam_pos, ((LocalState *)camera)->controls->point64, &angle))
                     found = 1;
             } else {
-                if (func_801137E4(camera, target_pos, cam_pos, camera->controls->point4C, &angle))
+                if (func_801137E4(((LocalState *)camera), target_pos, cam_pos, ((LocalState *)camera)->controls->point4C, &angle))
                     found = 1;
             }
         }
@@ -569,7 +545,7 @@ void func_80113D30(Owner113D30 *camera)
     target_obj = func_80110840(camera);
     cam_obj = func_8010FF80(func_80110898(camera));
     unk_0 = func_800A940C(target_obj);
-    dist = func_80112550((PlayerState *) camera, target_pos);
+    dist = func_80112550_raw((PlayerState *) camera, target_pos);
     func_800CA7E4(cam_obj, cam_pos);
     ml_getdiff_vec3f(delta, target_pos, cam_pos);
     ml_vec3f_getNormalized(dir, delta);
@@ -592,8 +568,8 @@ void func_80113D30(Owner113D30 *camera)
 
         func_80019224(offset, offset);
         ml_vec3f_sum(probe_pos, offset, origin);
-        func_800E8830(camera->state->probe_id[i], probe_pos);
-        camera->state->probe_result[i] = func_800E8918(
+        func_800E8830_raw(camera->state->probe_id[i], probe_pos);
+        camera->state->probe_result[i] = func_800E8918_raw(
             camera->state->probe_id[i], unk_0, camera->state->unk_4C[i], 0);
 
         if (camera->state->probe_result[i] == 0) {
@@ -615,14 +591,3 @@ void func_80113D30(Owner113D30 *camera)
         }
     }
 }
-
-// TU-NOTE: the .data of this file is defined here in C; values taken from the ROM.
-u32 D_801249C0[1] = {0x0};
-u32 D_801249C4[11] = {0x0,        0xC1C80000, 0x41C80000, 0xC2480000, 0x42480000, 0xC2A00000,
-                      0x42A00000, 0xC2F00000, 0x42F00000, 0xC30C0000, 0x430C0000};
-u32 D_801249F0[18] = {0x0,        0x41A00000, 0x42200000, 0x42700000, 0x42A00000, 0x42C80000,
-                      0x42F00000, 0x430C0000, 0x43200000, 0x43340000, 0x43480000, 0x435C0000,
-                      0x43700000, 0x43820000, 0x438C0000, 0x43960000, 0x43A00000, 0x43AA0000};
-Table112E98 D_80124A38 = {(void *) &D_801249C0, 0x1};
-Table112E98 D_80124A40 = {(void *) &D_801249C4, 0xB};
-Table112E98 D_80124A48 = {(void *) &D_801249F0, 0x12};

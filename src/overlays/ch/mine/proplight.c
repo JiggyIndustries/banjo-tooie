@@ -1,98 +1,60 @@
-// Probably a mine lamp prop: on init it takes over the nearest static prop, and when drawn it
-// shows either the normal model or a lit version with two glow models.
-#include "common.h"
+#include "ch/mine/proplight.h"
 
-extern int D_80800240_chmineproplight[];
-extern void actor_mark_delete();
-extern void func_80103014();
-extern void func_80108944();
-extern void func_8010A828();
-extern f32 ml_normalizeAngle_f(f32);
-extern void func_80102FDC(Actor *, f32);
+void func_80800228_chmineproplight(s32 arg0);
+void func_80800168_chmineproplight(Actor* arg0, GraphicsBuffers* arg1);
+void func_8080000C_chmineproplight(Actor* arg0);
 
-typedef struct {
-    u8 pad_0[8];
-    u32 pad_1 : 26;
-    u32 local_0 : 1;
-    u32 local_1 : 1;
-    u32 pad_2 : 4;
-} MinePropLightFlags1081;
+ActorData D_80800240_chmineproplight = {344, 588, 0xFFFF, 1, NULL, func_80800228_chmineproplight, func_80105834, func_80800168_chmineproplight,
+    0, 0, 0.0f, 0, 0, {{10, 2052}}, NULL, NULL, 0, 0, func_8080000C_chmineproplight,
+    func_80107C2C, {{-32760, 10258}}, NULL, 0, 0};
 
-int chmineproplight_entrypoint_0()
+ActorData* chmineproplight_entrypoint_0()
 {
-    return (int) &D_80800240_chmineproplight;
+    return &D_80800240_chmineproplight;
 }
 
-// Takes over the nearest static prop's transform and model, then removes that prop.
-void func_8080000C_chmineproplight(Actor *actor)
+void func_8080000C_chmineproplight(Actor* arg0)
 {
-    s32 unk_0;
-    u8 *found;
-    s32 cell_pos[3];
-    u8 *prop;
+    s32 sp44;
+    PropLightRecord* sp40;
+    s32 pos[3];
+    PropLightRecord* record;
 
-    ml_vec3f_to_vec3i(cell_pos, actor->position);
-    if (_gccubesearch_entrypoint_16(cell_pos, &unk_0, &found, 2, 500)) {
-        prop = found;
-        ((MinePropLightFlags1081 *) prop)->local_0 = 1;
-        ((MinePropLightFlags1081 *) prop)->local_1 = 0;
-        ml_vec3s_to_vec3f(actor->position, prop + 4);
-        actor->rotation[1] = ml_normalizeAngle_f(2.0f * (f32) (u32) prop[2]);
-        actor->rotation[0] = ml_normalizeAngle_f(2.0f * (f32) (u32) prop[3]);
-        func_80103140(actor, _gsproplookup_entrypoint_0(prop) & 0xFFFF, 0);
-        func_80102FDC(actor, (f32) (u32) prop[10] * 0.01f);
-        func_80103014(actor);
-        func_80108944(actor, actor);
-        func_8010A828(actor, 5);
+    ml_vec3f_to_vec3i(pos, arg0->position);
+    if (_gccubesearch_entrypoint_16(pos, &sp44, &sp40, 2, 500)) {
+        record = sp40;
+        record->unkB_5 = 1;
+        record->unkB_4 = 0;
+        ml_vec3s_to_vec3f(arg0->position, record->position);
+        arg0->rotation[1] = ml_normalizeAngle_f(record->unk2 * 2.0f);
+        arg0->rotation[0] = ml_normalizeAngle_f(record->unk3 * 2.0f);
+        func_80103140(arg0, (u16)_gsproplookup_entrypoint_0(record), 0);
+        func_80102FDC(arg0, record->unkA * 0.01f);
+        func_80103014(arg0);
+        func_80108944(arg0, arg0);
+        func_8010A828(arg0, 5);
     } else {
-        actor_mark_delete(actor);
+        actor_mark_delete(arg0);
     }
 }
 
-// Draws the normal model, or the lit one with two extra glow models (0x695/0x696).
-void func_80800168_chmineproplight(u8 *actor, s32 unk_1)
+void func_80800168_chmineproplight(Actor* arg0, GraphicsBuffers* arg1)
 {
-    s32 light_state;
+    switch (func_800EB854()) {
+        case 2:
+            func_800DF830(1);
+            func_800DE498(arg1, arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x695));
+            func_800DF7E8(func_800D731C(0x696));
+            func_800DF830(1);
+            func_800DE498(arg1, arg0->position, arg0->rotation, arg0->scale, NULL, asset_load(0x696));
+            break;
 
-    light_state = func_800EB854();
-    if (light_state != 0) {
-        if (light_state == 2) {
-            func_800DF830(1);
-            func_800DE498(unk_1, actor + 4, actor + 0x44, *(s32 **) (actor + 0x38), 0,
-                          asset_load(0x695));
-            func_800DF7E8(func_800D731C(0x696) & 0xFF);
-            func_800DF830(1);
-            func_800DE498(unk_1, actor + 4, actor + 0x44, *(s32 **) (actor + 0x38), 0,
-                          asset_load(0x696));
-        }
-    } else {
-        func_80101870(actor, unk_1);
+        case 0:
+            func_80101870(arg0, arg1);
+            break;
     }
 }
 
-void func_80800228_chmineproplight(s32 arg0)
+void func_80800228_chmineproplight(s32 arg0) 
 {
 }
-
-extern void func_80105834();
-extern void func_80107C2C();
-int D_80800240_chmineproplight[20] = {0x158024C,
-                                      -0xFFFF,
-                                      0x0,
-                                      (u32) func_80800228_chmineproplight,
-                                      (u32) func_80105834,
-                                      (u32) func_80800168_chmineproplight,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0xA0804,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_8080000C_chmineproplight,
-                                      (u32) func_80107C2C,
-                                      -0x7FF7D7EE,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x0};

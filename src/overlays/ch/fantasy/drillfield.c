@@ -1,66 +1,65 @@
-// The eight Cloud Cuckooland dirt piles broken with Bill Drill. A per-save seed shuffles which
-// pile hides which item; a broken pile spawns its item, sets its flag and bursts into debris.
-#include "common.h"
+#include "ch/fantasy/drillfield.h"
 
 typedef struct {
-    f32 pos[3];
-    f32 yaw;
-} DrillfieldPlacement;
-extern DrillfieldPlacement D_808008D0_chfantasydrillfield[];
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+    /* 0x00 */ u8 pad0[0x1C];
+    /* 0x1C */ s32 index;
+} DrillFieldData;
+
+#define DRILLFIELD_DATA(a) ((DrillFieldData*)(a)->actorData)
+
+typedef struct {
+    /* 0x00 */ f32 position[3];
+    /* 0x0C */ f32 yaw;
+} DrillFieldSpot;
+
+typedef struct {
+    /* 0x00 */ s32 id;
+    /* 0x04 */ s32 index;
+} DrillFieldPile;
+
 typedef struct {
     s32 key;
     s32 val;
 } DrillEnt;
-extern s32 _gccubesearch_entrypoint_9(s32, void *, s32);
-extern s32 flag_getValue(s32);
-extern void flag_setValue(s32, s32);
-extern void flag_setValueTrue(s32);
-extern s32 rand_iBounded(s32, s32);
-extern s32 rand_i(void);
-extern void rand_setSeed(s32);
-typedef struct {
-    s32 unused;
-    s32 value;
-} DrillFieldRecord;
-extern void flag_setValueFalse(s32);
-extern s32 D_808008B0_chfantasydrillfield[];
-extern u8 D_80800950_chfantasydrillfield[];
-extern u8 D_80800988_chfantasydrillfield[];
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern s32 func_800BEF00(f32 *, f32 *, f32 *, s32);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern f32 func_80103EAC(Actor *);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern Actor *func_80106790(Unk80132ED0 *);
-extern Unk80132ED0 *func_800D10D4(u32, u32, f32 *, s32, Unk80132ED0 *);
-extern s32 func_800BBCB8(f32 *, f32 *, f32, s32, void *);
-extern s32 _subaddiefind_entrypoint_5(s32, Actor **, s32, f32 *, f32, f32 (*)(f32 *, f32 *));
-extern int D_808009C4_chfantasydrillfield[];
-s32 func_80800360_chfantasydrillfield();
 
-// Places a pile by its rank among all piles.
-void func_80800000_chfantasydrillfield(pile) Actor *pile;
+void func_808000C4_chfantasydrillfield(s32 param_0);
+s32 func_80800360_chfantasydrillfield(void);
+void func_808004E8_chfantasydrillfield(Actor* arg0);
+void func_8080048C_chfantasydrillfield(Actor* arg0);
+s32 func_8080054C_chfantasydrillfield(Actor* arg0, s32 msg, s32 arg2);
+
+DrillFieldPile B_80800A10_chfantasydrillfield[8];
+s32 D_808008B0_chfantasydrillfield[8] = {1037, 1037, 553, 987, 503, 489, 1190, 0};
+DrillFieldSpot D_808008D0_chfantasydrillfield[8] = {{{4845.53f, 2.54e+03f, -5329.37f}, 0.0f}, {{3727.57f, 2.54e+03f, -5898.67f}, 45.0f},
+    {{3982.39f, 2.54e+03f, -6356.72f}, 335.0f}, {{4253.13f, 2.54e+03f, -5679.16f},
+    345.0f}, {{4760.04f, 2.54e+03f, -5970.08f}, 0.0f}, {{5161.16f, 2.54e+03f, -5691.5f},
+    25.0f}, {{4477.09f, 2.54e+03f, -6476.48f}, 6e+01f}, {{5202.73f, 2.54e+03f, -6440.36f},
+    -2e+01f}};
+s32 D_80800950_chfantasydrillfield[14] = {0x1D0929, 0x140016, 0x1006002D, 0x2580320, 0x2B0100, 0x200001B, 0xFC18FCE0, 0x220100,
+    0xCC00C0, 0xC00007, 0x2000D, 0x640031, 0xFFCEFFE7, 0};
+s32 D_80800988_chfantasydrillfield[15] = {0x1D09DD, 0x2B0400, 0x5000016, 0x10000022, 0x1800200, 0x4800600, 0x150000, 0x260019,
+    7, 0x2D0032, 0x640020, 0xDEA771C0, 0xD0064, 0x31FFCE, 0xFFE70000};
+ActorData D_808009C4_chfantasydrillfield = {852, 1034, 0x82C, 1, NULL, func_808004E8_chfantasydrillfield, func_80105834, func_80101870,
+    0x7D0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_8080048C_chfantasydrillfield,
+    func_80107C2C, {{-32768, 9216}}, func_8080054C_chfantasydrillfield, 0, 0};
+
+void func_80800000_chfantasydrillfield(Actor* arg0)
 {
-    Actor *piles[8];
+    Actor* piles[8];
     s32 i;
-    s32 rank;
+    s32 count;
 
     i = _subaddiefind_entrypoint_4(0x40A, piles, 8) - 1;
-    rank = 0;
-    while (i >= 0) {
-        if (piles[i]->pad6C_21 < pile->pad6C_21)
-            rank++;
-        i--;
+    count = 0;
+    for (; i >= 0; i--) {
+        if (piles[i]->unk6C_21 < arg0->unk6C_21) {
+            count++;
+        }
     }
-    ml_vec3f_assign_value(pile->position, D_808008D0_chfantasydrillfield[rank].pos[0],
-                  D_808008D0_chfantasydrillfield[rank].pos[1],
-                  D_808008D0_chfantasydrillfield[rank].pos[2]);
-    pile->rotation[1] = D_808008D0_chfantasydrillfield[rank].yaw;
-    func_80103014(pile);
+    ml_vec3f_assign_value(arg0->position, D_808008D0_chfantasydrillfield[count].position[0], D_808008D0_chfantasydrillfield[count].position[1], D_808008D0_chfantasydrillfield[count].position[2]);
+    arg0->rotation[1] = D_808008D0_chfantasydrillfield[count].yaw;
+    func_80103014(arg0);
 }
-
-DrillFieldRecord B_80800A10_chfantasydrillfield[8];
 
 // Assigns an item to each pile; the shuffle seed is stored in flags 0x1DD-0x1E0.
 void func_808000C4_chfantasydrillfield(s32 param_0)
@@ -130,191 +129,154 @@ void func_808000C4_chfantasydrillfield(s32 param_0)
     rand_setSeed(saved_seed);
 }
 
-// Returns 1 once every pile has an item.
 s32 func_80800360_chfantasydrillfield(void)
 {
-    s32 all_set = 1;
     s32 i;
+    s32 done;
 
+    done = TRUE;
     for (i = 0; i < 8; i++) {
-        all_set &= B_80800A10_chfantasydrillfield[i].value != -1;
+        done &= (B_80800A10_chfantasydrillfield[i].index != -1);
     }
-    return all_set;
+    return done;
 }
 
-// Takes the item of the pile with this key; sets flag 0xA0F once every pile is taken.
-s32 func_808003C8_chfantasydrillfield(s32 key)
+s32 func_808003C8_chfantasydrillfield(s32 id)
 {
-    s32 pad;
-    s32 result = 0;
-    s32 all_taken;
     s32 i;
+    s32 index;
+    s32 done;
 
+    index = 0;
     for (i = 0; i < 8; i++) {
-        if (key == B_80800A10_chfantasydrillfield[i].unused) {
-            result = B_80800A10_chfantasydrillfield[i].value;
-            B_80800A10_chfantasydrillfield[i].unused = 0;
+        if (id == B_80800A10_chfantasydrillfield[i].id) {
+            index = B_80800A10_chfantasydrillfield[i].index;
+            B_80800A10_chfantasydrillfield[i].id = 0;
             break;
         }
     }
-    all_taken = 1;
+    done = TRUE;
     for (i = 0; i <= 8; i++) {
-        all_taken &= B_80800A10_chfantasydrillfield[i].unused == 0;
+        done &= (B_80800A10_chfantasydrillfield[i].id == 0);
     }
-    if (all_taken) {
-        flag_setValueFalse(0xA0F);
+    if (done) {
+        flag_setValueFalse(FLAG3_A0F_CCL_DIRT_PILE_PATTERN_APPLIED);
     }
-    return result;
+    return index;
 }
 
-void func_8080048C_chfantasydrillfield(Actor *pile)
+void func_8080048C_chfantasydrillfield(Actor* arg0)
 {
-    func_80800000_chfantasydrillfield();
-    if (flag_getValue(0xA0F) == 0) {
-        flag_setValueTrue(0xA0F);
-        func_808000C4_chfantasydrillfield(pile);
+    func_80800000_chfantasydrillfield(arg0);
+    if (!flag_getValue(FLAG3_A0F_CCL_DIRT_PILE_PATTERN_APPLIED)) {
+        flag_setValueTrue(FLAG3_A0F_CCL_DIRT_PILE_PATTERN_APPLIED);
+        func_808000C4_chfantasydrillfield(arg0);
     }
-    *(s32 *) ((char *) pile + 0x34) =
-        func_808003C8_chfantasydrillfield(*(u32 *) ((char *) pile + 0x6C) >> 0x15);
+    DRILLFIELD_DATA(arg0)->index = func_808003C8_chfantasydrillfield(arg0->unk6C_21);
 }
 
-void func_808004E8_chfantasydrillfield(Actor *pile)
+void func_808004E8_chfantasydrillfield(Actor* arg0)
 {
-    switch (pile->unk70_10) {
+    switch (arg0->unk70_10) {
         case 1:
-            func_80103110(pile, 0);
+            func_80103110(arg0, 0);
             break;
+
         case 2:
-            if (_subaddieDll_entrypoint_6(pile, 0xB)) {
-                func_80108B04(pile, 1);
+            if (_subaddieDll_entrypoint_6(arg0, 0xB)) {
+                func_80108B04(arg0, 1);
             }
+            break;
     }
 }
 
-// Message handler: 0x40 hit, 0x3D break open (spawn item), 0xF debris effects, 0x95 init.
-s32 func_8080054C_chfantasydrillfield(Actor *pile, s32 msg, s32 arg)
+s32 func_8080054C_chfantasydrillfield(Actor* arg0, s32 msg, s32 arg2)
 {
-    f32 ray_top[3];
-    f32 spawn_pos[3];
-    f32 unk_0[3];
-    Actor *spawned;
-    Actor *found;
+    f32 from[3];
+    f32 to[3];
+    f32 hit[3];
+    Actor* other;
+    Actor* found;
 
     switch (msg) {
         case 0x40:
-            if (_subaddieDll_entrypoint_5(pile, arg)) {
-                func_80103110(pile, 1);
-                func_80101FDC(pile, 2);
+            if (_subaddieDll_entrypoint_5(arg0, arg2)) {
+                func_80103110(arg0, 1);
+                func_80101FDC(arg0, 2);
             }
-            return 1;
+            return TRUE;
+
         case 0x3D:
-            ml_vec3f_copy(spawn_pos, pile->position);
-            ml_vec3f_copy(ray_top, pile->position);
-            ray_top[1] += 200.0f;
-            spawn_pos[1] -= 200.0f;
-            func_800BEF00(ray_top, spawn_pos, unk_0, 0);
-            switch (D_808008B0_chfantasydrillfield[pile->actorData[7]]) {
+            ml_vec3f_copy(to, arg0->position);
+            ml_vec3f_copy(from, arg0->position);
+            from[1] += 200.0f;
+            to[1] -= 200.0f;
+            func_800BEF00(from, to, hit, 0);
+            switch (D_808008B0_chfantasydrillfield[DRILLFIELD_DATA(arg0)->index]) {
                 case 0:
-                    func_800FFA88(pile->unk0);
+                    func_800FFA88(arg0->unk0);
                     break;
-                case 0x1F7:
-                    func_80106790(func_800D10D4(0x16, 2, spawn_pos, 3, NULL));
+
+                case PROP_1F7_HONEYCOMB_SPAWN:
+                    func_80106790(func_800D10D4(0x16, TYPE_2_EMPTY_HONEYCOMB, to, 3, NULL));
                     break;
+
                 default:
-                    spawned = func_80108528(D_808008B0_chfantasydrillfield[pile->actorData[7]],
-                                            spawn_pos, 0, &pile);
-                    if (spawned->unk6C_9 == 0x3DB) {
-                        spawned->rotation[1] = 20.0f;
-                    } else if (spawned->unk6C_9 == 0x40D) {
-                        spawned->unk74_7 = pile->actorData[7];
+                    other = func_80108528(D_808008B0_chfantasydrillfield[DRILLFIELD_DATA(arg0)->index], to, 0, &arg0);
+                    if (other->unk6C_9 == 0x3DB) {
+                        other->rotation[1] = 20.0f;
+                    } else if (other->unk6C_9 == 0x40D) {
+                        other->unk74_7 = DRILLFIELD_DATA(arg0)->index;
                     }
+                    break;
             }
-            if (arg) {
-                flag_setValueTrue(pile->actorData[7] + 0x335);
-                _chskeletonexplode_entrypoint_7(pile, pile->position);
-                actor_disableCollision(pile);
-                func_8010A624(pile);
-                func_800FFA88(pile->unk0);
+            if (arg2) {
+                flag_setValueTrue(DRILLFIELD_DATA(arg0)->index + FLAG_335_PHYSICAL_CCL_DirtPileBroken_1);
+                _chskeletonexplode_entrypoint_7(arg0, arg0->position);
+                actor_disableCollision(arg0);
+                func_8010A624(arg0);
+                func_800FFA88(arg0->unk0);
             }
-            return 1;
+            return TRUE;
+
         case 0xF:
-            func_800C4140(0x59919413, pile->position, 0x04B000FA);
-            func_800BBCB8(pile->position, pile->position, 1.0f, 6,
-                          D_80800950_chfantasydrillfield);
-            func_800BBCB8(pile->position, pile->position, 1.0f, 3,
-                          D_80800988_chfantasydrillfield);
-            return 1;
+            func_800C4140(0x59919413, arg0->position, 0x4B000FA);
+            func_800BBCB8(arg0->position, arg0->position, 1.0f, 6, D_80800950_chfantasydrillfield);
+            func_800BBCB8(arg0->position, arg0->position, 1.0f, 3, D_80800988_chfantasydrillfield);
+            return TRUE;
+
         case 0x95:
-            if (flag_getValue(pile->actorData[7] + 0x335)) {
-                pile->unk64_16 = 0;
-                actor_disableCollision(pile);
-                func_8010A624(pile);
-                switch (D_808008B0_chfantasydrillfield[pile->actorData[7]]) {
+            if (flag_getValue(DRILLFIELD_DATA(arg0)->index + FLAG_335_PHYSICAL_CCL_DirtPileBroken_1)) {
+                arg0->unk64_16 = FALSE;
+                actor_disableCollision(arg0);
+                func_8010A624(arg0);
+                switch (D_808008B0_chfantasydrillfield[DRILLFIELD_DATA(arg0)->index]) {
                     case 0:
-                        func_800FFA88(pile->unk0);
+                        func_800FFA88(arg0->unk0);
                         break;
-                    case 0x1F7:
-                        if (collectable_isCollected(0x16, 2)) {
-                            func_800FFA88(pile->unk0);
+
+                    case PROP_1F7_HONEYCOMB_SPAWN:
+                        if (collectable_isCollected(0x16, TYPE_2_EMPTY_HONEYCOMB)) {
+                            func_800FFA88(arg0->unk0);
                         } else {
-                            func_80108B04(pile, 0);
+                            func_80108B04(arg0, 0);
                         }
                         break;
+
                     default:
-                        if (!_subaddiefind_entrypoint_5(
-                                D_808008B0_chfantasydrillfield[pile->actorData[7]], &found, 1,
-                                pile->position, func_80103EAC(pile), ml_vec3f_distance_sq)) {
-                            func_80108B04(pile, 0);
+                        if (!_subaddiefind_entrypoint_5(D_808008B0_chfantasydrillfield[DRILLFIELD_DATA(arg0)->index], &found, 1, arg0->position, func_80103EAC(arg0), ml_vec3f_distance_sq)) {
+                            func_80108B04(arg0, 0);
                         }
+                        break;
                 }
             }
-            flag_setValueFalse(0xA0F);
-            return 1;
+            flag_setValueFalse(FLAG3_A0F_CCL_DIRT_PILE_PATTERN_APPLIED);
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-int chfantasydrillfield_entrypoint_0()
+ActorData* chfantasydrillfield_entrypoint_0()
 {
-    return (int) &D_808009C4_chfantasydrillfield;
+    return &D_808009C4_chfantasydrillfield;
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-s32 D_808008B0_chfantasydrillfield[8] = {0x40D, 0x40D, 0x229, 0x3DB, 0x1F7, 0x1E9, 0x4A6, 0x0};
-DrillfieldPlacement D_808008D0_chfantasydrillfield[8] = {
-    4845.53f, 2.54e+03f, -5329.37f, 0.0f,   3727.57f, 2.54e+03f, -5898.67f, 45.0f,
-    3982.39f, 2.54e+03f, -6356.72f, 335.0f, 4253.13f, 2.54e+03f, -5679.16f, 345.0f,
-    4760.04f, 2.54e+03f, -5970.08f, 0.0f,   5161.16f, 2.54e+03f, -5691.5f,  25.0f,
-    4477.09f, 2.54e+03f, -6476.48f, 6e+01f, 5202.73f, 2.54e+03f, -6440.36f, -2e+01f};
-u8 D_80800950_chfantasydrillfield[56] = {
-    0x0, 0x1D, 0x9, 0x29, 0x0, 0x14, 0x0,  0x16, 0x10, 0x6,  0x0,  0x2D, 0x2,  0x58,
-    0x3, 0x20, 0x0, 0x2B, 0x1, 0x0,  0x2,  0x0,  0x0,  0x1B, 0xFC, 0x18, 0xFC, 0xE0,
-    0x0, 0x22, 0x1, 0x0,  0x0, 0xCC, 0x0,  0xC0, 0x0,  0xC0, 0x0,  0x7,  0x0,  0x2,
-    0x0, 0xD,  0x0, 0x64, 0x0, 0x31, 0xFF, 0xCE, 0xFF, 0xE7, 0x0,  0x0,  0x0,  0x0};
-u8 D_80800988_chfantasydrillfield[60] = {
-    0x0,  0x1D, 0x9,  0xDD, 0x0, 0x2B, 0x4,  0x0,  0x5,  0x0,  0x0,  0x16, 0x10, 0x0,  0x0,
-    0x22, 0x1,  0x80, 0x2,  0x0, 0x4,  0x80, 0x6,  0x0,  0x0,  0x15, 0x0,  0x0,  0x0,  0x26,
-    0x0,  0x19, 0x0,  0x0,  0x0, 0x7,  0x0,  0x2D, 0x0,  0x32, 0x0,  0x64, 0x0,  0x20, 0xDE,
-    0xA7, 0x71, 0xC0, 0x0,  0xD, 0x0,  0x64, 0x0,  0x31, 0xFF, 0xCE, 0xFF, 0xE7, 0x0,  0x0};
-int D_808009C4_chfantasydrillfield[19] = {0x354040A,
-                                          0x82C0001,
-                                          0x0,
-                                          (u32) func_808004E8_chfantasydrillfield,
-                                          (u32) func_80105834,
-                                          (u32) func_80101870,
-                                          0x7D00000,
-                                          0x0,
-                                          0x0,
-                                          0x800,
-                                          0x0,
-                                          (u32) func_80108ED0,
-                                          0x0,
-                                          (u32) func_8080048C_chfantasydrillfield,
-                                          (u32) func_80107C2C,
-                                          -0x7FFFDC00,
-                                          (u32) func_8080054C_chfantasydrillfield,
-                                          0x0,
-                                          0x0};

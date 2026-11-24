@@ -1,65 +1,58 @@
-// Probably the cheat-code handling: activation helpers for the cheat table, plus cheat effects on
-// egg/feather capacities (infinite, doubled or normal), gated by the matching learned ability.
-#include "common.h"
+#include "core2/1EAD6C0.h"
+
+typedef struct {
+    /* 0x0 */ u16 unk0;
+    /* 0x2 */ u16 unk2;
+    /* 0x4 */ u16 unk4;
+    /* 0x6 */ u16 unk6;
+} CheatEntry;
+
+typedef struct {
+    /* 0x0 */ s16 inventoryId;
+    /* 0x2 */ s16 ability;
+} CheatItemEntry;
 
 // TU-NOTE: D_8011B5B8 is the cheat table, 4 x u16 per cheat: unlock flag, disabled flag, active flag, value.
 extern u16 D_8011B5B8[][4];
-extern u16 D_8011B5BA[][4];
-extern u16 D_8011B5BC[][4];
 typedef struct {
     u16 unk_0;
     u16 unk_2;
     u16 unk_4;
     u16 unk_6;
 } S8_D3F58;
-extern S8_D3F58 D_8011B5C0[];
-extern S8_D3F58 D_8011B608[];
-extern void flag_setValue(s32);
-extern void *character_getActiveIndex(void);
-extern void character_affectCurrentHealth(void *, s32);
-extern u16 D_8011B5BE[][4];
-typedef struct {
-    s16 key;
-    s16 val;
-} P8011B620;
-extern P8011B620 D_8011B620[];
-void func_800D4298();
-int func_800D42E8();
-int func_800D433C();
-int func_800D4398();
 
-int func_800D3DD0(s32 cheat)
+CheatEntry D_8011B5C0[9] = {{0x6C, 0x71, 0x534, 0xA}, {0x6D, 0x72, 0x535, 5}, {0x6E, 0x73, 0x536, 2}, {0x6F,
+    0x74, 0x537, 2}, {0x70, 0x75, 0x538, 0x55}, {0x76, 0x77, 0x539, 1}, {0, 0x78,
+    0x53A, 0xC}, {0, 0x79, 0x53B, 0x22}, {0, 0x7A, 0x53C, 2}};
+S8_D3F58 D_8011B608[3] = {0x0, 0x42, 0x53D, 0xB, 0x0, 0x4B, 0x4C, 0x97, 0x5A4, 0x446, 0x5A3, 0xCB};
+CheatItemEntry D_8011B620[1] = {{64, 6}};
+u32 D_8011B624[1] = {0x41002C};
+u32 D_8011B628[6] = {0x42002F, 0x43002D, 0x44002E, 0x460009, 0x470012, 0x0};
+
+s32 func_800D3DD0(s32 arg0)
 {
-    u16 *unlock_flag = &D_8011B5B8[cheat][0];
-    if (*unlock_flag) {
-        return flag_getValue(*unlock_flag);
+    u16 flag = D_8011B5C0[arg0 - 1].unk0;
+
+    if (flag != 0) {
+        return flag_getValue(flag);
     }
-    return 0;
+    return FALSE;
 }
 
-// Matching: K&R parameter list, chained pointer copies and missing return are needed for the match.
-s32 func_800D3E14(cheat)
-s32 cheat;
+s32 func_800D3E14(s32 arg0)
 {
-    u16 *disabled_flag;
-    u16 *disabled_flag2;
-    u16 *disabled_flag3;
-    disabled_flag3 = (disabled_flag = (disabled_flag2 = &D_8011B5BA[cheat][0]));
-    flag_getValue(*disabled_flag);
+    return flag_getValue(D_8011B5C0[arg0 - 1].unk2);
 }
 
-// Matching: no return statement, needed for the match.
-int cheat_isActive(s32 cheat)
+s32 cheat_isActive(u32 arg0)
 {
-    u16 *active_flag;
-    active_flag = &D_8011B5BC[cheat][0];
-    flag_getValue(*active_flag);
+    return flag_getValue(D_8011B5C0[arg0 - 1].unk4);
 }
 
 s32 func_800D3E6C(s32 cheat)
 {
     u16 unlock_flag;
-    if (func_800D3E14()) {
+    if (func_800D3E14(cheat)) {
         return 0;
     }
     unlock_flag = D_8011B5B8[cheat][0];
@@ -69,197 +62,143 @@ s32 func_800D3E6C(s32 cheat)
     return 1;
 }
 
-// Matching: `| 0` and the extra block are needed for the match.
-int func_800D3EC8()
+s32 func_800D3EC8(s32 arg0)
 {
-    if (func_800D3E14()) {
-        return 0 | 0;
+    if (func_800D3E14(arg0)) {
+        return FALSE;
     }
-    {
-        return 1;
-    }
+    return TRUE;
 }
 
-int func_800D3EF4(s32 cheat)
+void func_800D3EF4(s32 arg0)
 {
-    u16 *unlock_flag = &D_8011B5B8[cheat][0];
-    {
-        if (*unlock_flag) {
-            flag_setValueTrue(*unlock_flag);
-        }
+    u16 flag = D_8011B5C0[arg0 - 1].unk0;
+
+    if (flag != 0) {
+        flag_setValueTrue(flag);
     }
 }
 
-// Matching: chained pointer copies and missing return are needed for the match.
-int func_800D3F2C(s32 cheat)
+void func_800D3F2C(s32 arg0)
 {
-    u16 *disabled_flag;
-    u16 *disabled_flag2;
-    u16 *disabled_flag3;
-    disabled_flag3 = (disabled_flag = (disabled_flag2 = &D_8011B5BA[cheat][0]));
-    flag_setValueTrue(*disabled_flag);
+    flag_setValueTrue(D_8011B5C0[arg0 - 1].unk2);
 }
 
-void func_800D3F58(s32 index, s32 flag)
+void func_800D3F58(s32 arg0, s32 arg1)
 {
-    flag_setValue(D_8011B5C0[index - 1].unk_4);
-    if (D_8011B608 == &D_8011B5C0[index]) {
-        if (flag != 0) {
-            character_affectCurrentHealth(character_getActiveIndex(), 0x3E7);
-        }
+    flag_setValue(D_8011B5C0[arg0 - 1].unk4, arg1);
+    if (arg0 == CHEAT_9_HONEYKING && arg1) {
+        character_affectCurrentHealth(character_getActiveIndex(), 999);
     }
 }
 
-unsigned short func_800D3FC0(s32 cheat)
+u16 func_800D3FC0(s32 arg0)
 {
-    unsigned short *value;
-    value = &D_8011B5BE[cheat][0];
-    return *value;
+    return D_8011B5C0[arg0 - 1].unk6;
 }
 
-// Apply cheat effects (infinite or doubled capacity) to eggs and feathers.
-void func_800D3FD4(s32 enable)
+void func_800D3FD4(u32 arg0)
 {
-    s32 has_effect;
-    s32 eggs_on;
-    s32 feathers_on;
-    has_effect = 0;
-    eggs_on = 0;
-    feathers_on = 0;
-    if (0 != cheat_isActive(0xA)) {
-        func_800D42E8(0x40, enable);
-        func_800D42E8(0x41, enable);
-        func_800D42E8(0x42, enable);
-        func_800D42E8(0x43, enable);
-        func_800D42E8(0x44, enable);
-        func_800D42E8(0x46, enable);
-        func_800D42E8(0x47, enable);
-        has_effect = eggs_on = feathers_on = 1;
+    s32 sp2C = FALSE;
+    s32 sp28 = FALSE;
+    s32 sp24 = FALSE;
+
+    if (cheat_isActive(CHEAT_A_NESTKING)) {
+        func_800D42E8(0x40, arg0);
+        func_800D42E8(0x41, arg0);
+        func_800D42E8(0x42, arg0);
+        func_800D42E8(0x43, arg0);
+        func_800D42E8(0x44, arg0);
+        func_800D42E8(0x46, arg0);
+        func_800D42E8(0x47, arg0);
+        sp2C = sp28 = sp24 = TRUE;
     } else {
-        if (cheat_isActive(2) != 0) {
-            func_800D4398(0x40, enable);
-            func_800D4398(0x41, enable);
-            func_800D4398(0x42, enable);
-            func_800D4398(0x43, enable);
-            func_800D4398(0x44, enable);
-            has_effect = eggs_on = 1;
+        if (cheat_isActive(CHEAT_2_EGGS)) {
+            func_800D4398(0x40, arg0);
+            func_800D4398(0x41, arg0);
+            func_800D4398(0x42, arg0);
+            func_800D4398(0x43, arg0);
+            func_800D4398(0x44, arg0);
+            sp2C = sp28 = TRUE;
         }
-        if (cheat_isActive(1) != 0) {
-            func_800D4398(0x46, enable);
-            has_effect = 1;
-            func_800D4398(0x47, enable);
-            feathers_on = 1;
+        if (cheat_isActive(CHEAT_1_FEATHERS)) {
+            func_800D4398(0x46, arg0);
+            func_800D4398(0x47, arg0);
+            sp2C = TRUE;
+            sp24 = TRUE;
         }
     }
-    if (has_effect == 0) {
-        func_800D433C(0x40, enable);
-        eggs_on = 1;
-        feathers_on = 1;
-        func_800D433C(0x41, enable);
-        func_800D433C(0x42, enable);
-        func_800D433C(0x43, enable);
-        func_800D433C(0x44, enable);
-        func_800D433C(0x46, enable);
-        func_800D433C(0x47, enable);
+    if (!sp2C) {
+        func_800D433C(0x40, arg0);
+        func_800D433C(0x41, arg0);
+        func_800D433C(0x42, arg0);
+        func_800D433C(0x43, arg0);
+        func_800D433C(0x44, arg0);
+        func_800D433C(0x46, arg0);
+        func_800D433C(0x47, arg0);
+        sp28 = sp24 = TRUE;
     }
-    if (enable == 0) {
-        feathers_on = 0;
-        eggs_on = 0;
+    if (!arg0) {
+        sp24 = FALSE;
+        sp28 = FALSE;
     }
-    func_800D4298(0x40, eggs_on);
-    func_800D4298(0x41, eggs_on);
-    func_800D4298(0x42, eggs_on);
-    func_800D4298(0x43, eggs_on);
-    func_800D4298(0x44, eggs_on);
-    func_800D4298(0x46, feathers_on);
-    func_800D4298(0x47, 0);
+    func_800D4298(0x40, sp28);
+    func_800D4298(0x41, sp28);
+    func_800D4298(0x42, sp28);
+    func_800D4298(0x43, sp28);
+    func_800D4298(0x44, sp28);
+    func_800D4298(0x46, sp24);
+    func_800D4298(0x47, FALSE);
 }
 
-// Ability required for an item, 0x3C if none.
-s16 func_800D41D8(item)
-s32 item;
+s32 func_800D41D8(s32 arg0)
 {
     s32 i;
+
     for (i = 0; i < 7; i++) {
-        if (item == D_8011B620[i].key) {
-            return D_8011B620[i].val;
+        if (arg0 == D_8011B620[i].inventoryId) {
+            return D_8011B620[i].ability;
         }
     }
     return 0x3C;
 }
 
-void func_800D4298(item, value) s32 item;
-s32 value;
+void func_800D4298(s32 arg0, s32 arg1)
 {
-    s32 ability;
-    ability = func_800D41D8();
+    s32 ability = func_800D41D8(arg0);
 
-if ((ability != 0x3C) && (ability_getValue(ability) == 0)) {
-    value = 0;
-}
-
-func_800D192C(item, value);
-}
-
-int func_800D42E8(item, value)
-s32 item;
-s32 value;
-{
-    s32 ability;
-    ability = func_800D41D8();
-
-if (ability != 0x3C && ability_getValue(ability) == 0) {
-    value = 0;
-}
-
-func_800D1960(item, -2, value);
-}
-
-int func_800D433C(item, value)
-s32 item;
-s32 value;
-{
-    s32 ability;
-    ability = func_800D41D8(item);
-
-if (ability != 0x3C) {
-    ability = ability_getValue(ability);
-    if (!ability) {
-        value = 0;
+    if (ability != 0x3C && !ability_getValue(ability)) {
+        arg1 = FALSE;
     }
+    func_800D192C(arg0, arg1);
 }
 
-func_800D1960(item, func_800D1ACC(item), value);
-}
-
-// Matching: `| 0` is needed for the match.
-int func_800D4398(item, value)
-s32 item;
-s32 value;
+void func_800D42E8(s32 arg0, s32 arg1)
 {
-    s32 ability;
-    s32 temp;
-    ability = func_800D41D8(item);
+    s32 ability = func_800D41D8(arg0);
 
-if (ability != 0x3C) {
-    temp = ability_getValue(ability | 0);
-    if (!temp) {
-        value = 0;
+    if (ability != 0x3C && !ability_getValue(ability)) {
+        arg1 = FALSE;
     }
+    func_800D1960(arg0, -2, arg1);
 }
 
-temp = func_800D1ACC(item);
-func_800D1960(item, temp << 1, value);
+void func_800D433C(s32 arg0, s32 arg1)
+{
+    s32 ability = func_800D41D8(arg0);
+
+    if (ability != 0x3C && !ability_getValue(ability)) {
+        arg1 = FALSE;
+    }
+    func_800D1960(arg0, func_800D1ACC(arg0), arg1);
 }
 
-// TU-NOTE: the .data of this file (formerly asm/data/core2/1EAD6C0.data.s) is defined here in C, values from the ROM.
-// Labels inside an object are linker symbols in undefined_syms.us.txt: D_8011B622 = D_8011B620 + 0x2,
-// D_8011B626 = D_8011B624 + 0x2, D_8011B62A = D_8011B628 + 0x2.
-// The extern for D_8011B608 is S8_D3F58[] (same address, uses written as NAME[0]).
-S8_D3F58 D_8011B5C0[9] = {0x6C, 0x71, 0x534, 0xA, 0x6D, 0x72, 0x535, 0x5,  0x6E, 0x73, 0x536, 0x2,
-                          0x6F, 0x74, 0x537, 0x2, 0x70, 0x75, 0x538, 0x55, 0x76, 0x77, 0x539, 0x1,
-                          0x0,  0x78, 0x53A, 0xC, 0x0,  0x79, 0x53B, 0x22, 0x0,  0x7A, 0x53C, 0x2};
-S8_D3F58 D_8011B608[3] = {0x0, 0x42, 0x53D, 0xB, 0x0, 0x4B, 0x4C, 0x97, 0x5A4, 0x446, 0x5A3, 0xCB};
-P8011B620 D_8011B620[1] = {0x40, 0x6};
-u32 D_8011B624[1] = {0x41002C};
-u32 D_8011B628[6] = {0x42002F, 0x43002D, 0x44002E, 0x460009, 0x470012, 0x0};
+void func_800D4398(s32 arg0, s32 arg1)
+{
+    s32 ability = func_800D41D8(arg0);
+
+    if (ability != 0x3C && !ability_getValue(ability)) {
+        arg1 = FALSE;
+    }
+    func_800D1960(arg0, func_800D1ACC(arg0) * 2, arg1);
+}

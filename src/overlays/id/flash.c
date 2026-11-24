@@ -1,56 +1,48 @@
-// Probably the flash map-mesh effect: brightens a mesh's vertex colours in step with the matching
-// flasha (random lightning flash) entry, so lightning also lights up surrounding geometry.
+#include "id/flash.h"
 
-#include "common.h"
-
-extern s32 _idflash_entrypoint_0;
-
-// Kernel: brightens vertex colours by level * 50, clamped to 255.
-void idflash_entrypoint_0(s32 param_0, Vtx *src, Vtx *dst, s32 count, f32 *state)
+void idflash_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdFlash* flash)
 {
-    s32 boost;
-    s32 value;
-    Vtx *end;
+    Vtx* end;
+    s32 add;
+    s32 c;
 
-    boost = state[0] * 50.0f;
+    add = flash->intensity * 50.0f;
     for (end = src + count; src < end; src++, dst++) {
-        value = src->v.cn[0] + boost;
-        if (value >= 256) {
-            value = 255;
+        c = src->v.cn[0] + add;
+        if (c >= 0x100) {
+            c = 0xFF;
         }
-        dst->v.cn[0] = value;
-        value = src->v.cn[1] + boost;
-        if (value >= 256) {
-            value = 255;
+        dst->v.cn[0] = c;
+        c = src->v.cn[1] + add;
+        if (c >= 0x100) {
+            c = 0xFF;
         }
-        dst->v.cn[1] = value;
-        value = src->v.cn[2] + boost;
-        if (value >= 256) {
-            value = 255;
+        dst->v.cn[1] = c;
+        c = src->v.cn[2] + add;
+        if (c >= 0x100) {
+            c = 0xFF;
         }
-        dst->v.cn[2] = value;
+        dst->v.cn[2] = c;
     }
 }
 
-void idflash_entrypoint_1(s32 arg0)
+void idflash_entrypoint_1(s32 arg0) 
 {
 }
-
-s32 idflash_entrypoint_2(f32 *state, s32 param_1, s32 param_2, s32 param_3)
+void idflash_entrypoint_2(IdFlash* flash, s32 arg1, s32 arg2, s32 arg3)
 {
-    *state = 0.0f;
+    flash->intensity = 0.0f;
 }
 
-// Reads the level of the flasha entry with mesh id 100 lower.
-void idflash_entrypoint_3(f32 *state, s32 param_1, s32 param_2)
+void idflash_entrypoint_3(IdFlash* flash, s32 arg1, s32 arg2)
 {
-    s32 flasha;
+    IdFlasha* flasha;
 
-    flasha = _idworld_entrypoint_1(param_2 - 0x64);
-    if (flasha != 0) {
-        *state = (f32) _idflasha_entrypoint_1(flasha) * 0.003921569f;
+    flasha = _idworld_entrypoint_1(arg2 - 100);
+    if (flasha != NULL) {
+        flash->intensity = _idflasha_entrypoint_1(flasha) * 0.003921569f;
     } else {
-        *state = 0.0f;
+        flash->intensity = 0.0f;
     }
-    _glid_entrypoint_0(param_1, param_2, &_idflash_entrypoint_0, state);
+    _glid_entrypoint_0(arg1, arg2, _idflash_entrypoint_0, flash);
 }

@@ -1,166 +1,165 @@
-// Fire egg projectile: leaves a flame trail (skipped on odd frames) and uses the shared egg
-// burn/impact routine on impact.
-#include "common.h"
+#include "ch/egg/fire.h"
+
+s32 D_808003B0_cheggfire[3] = {0xE0,0xC0,0x64};
+void func_808000B8_cheggfire(Actor* arg0);
+void func_80800228_cheggfire(Actor* arg0);
+ActorData D_808003BC_cheggfire =
+{
+    /*0x0*/ 0x26D,
+    /*0x2*/ 0x15B,
+    /*0x4*/ 0x9C1,
+    /*0x6*/ 0x1,
+    /*0x8*/ 0,
+    /*0xC*/ func_808000B8_cheggfire,
+    /*0x10*/ func_80105834,
+    /*0x14*/ _subaddiedraw25d_entrypoint_2,
+    /*0x18*/ 0x0000,
+    /*0x1A*/ 0x0000,
+    /*0x1C*/ 1.0f,
+    /*0x20*/ 0x0000,
+    /*0x22*/ 0x0000,
+    /*0x24*/ 0x0000,
+    /*0x26*/ 0x4,
+    /*0x28*/ _suegg_entrypoint_2,
+    /*0x2C*/ _suegg_entrypoint_0,
+    /*0x30*/ 0x4C,
+    /*0x32*/ 0,
+    /*0x34*/ func_80800228_cheggfire,
+    /*0x38*/ func_80107C2C,
+    /*0x3C*/ 0x8800,
+    /*0x3E*/ 0,
+    /*0x40*/ _suegg_entrypoint_17,
+    /*0x44*/ 0x0000,
+    /*0x46*/ 0x0000
+};
 
 typedef struct {
-    u8 pad_0[0x30];
-    f32 unk_30;
-    u8 pad_34[5];
-    u8 expired : 1;
-    u8 pad_39 : 7;
-} EggUpdateLocal;
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern s32 ml_vec3f_is_zero(void *);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern s32 _suegg_entrypoint_8(Actor *);
-extern void _suegg_entrypoint_16(Actor *);
-extern s32 _suegg_entrypoint_14(Actor *);
-extern s32 _sueggmove_entrypoint_3(Actor *);
-extern void _suegg_entrypoint_23(Actor *);
-extern s32 _suegg_entrypoint_13(Actor *);
-extern s32 _suegg_entrypoint_12(Actor *);
-extern void _sueggmisc_entrypoint_1(Actor *);
-extern void _suegg_entrypoint_3(Actor *);
-extern void _suegg_entrypoint_5(void);
-extern void _suegg_entrypoint_21(Actor *param_0, void *param_1);
-extern u8 D_808003B0_cheggfire[];
-extern int D_808003BC_cheggfire[];
-extern Actor *_suegg_entrypoint_11(s32, s32, s32);
-extern void _suegg_entrypoint_1(Actor *, f32);
-extern void _sueggmove_entrypoint_5(Actor *, s32);
-extern void _sueggmove_entrypoint_6(Actor *, f32, f32);
-extern void _sueggmove_entrypoint_7(Actor *, s32);
-extern void _sueggmove_entrypoint_10();
-extern f32 time_getDelta(void);
-extern void _fxegg_entrypoint_3(f32 *, f32);
+    s32 unk0[10];
+    f32 unk28;
+    f32 unk2C;
+    f32 unk30;
+    f32 unk34;
+    s8 unk38;
+    u8 unk39_7 : 1;
+    u8 unk39_6 : 1;
+    u8 unk39_5 : 1;
+    u8 unk39_4 : 1;
+    u8 unk39_3 : 1;
+    u8 unk39_2 : 1;
+    u8 unk39_1 : 1;
+    u8 unk39_0 : 1;
+} EggNormalData;
 
-// Flame trail: skipped on odd frames.
-void func_80800000_cheggfire(actor) Actor *actor;
+void func_80800000_cheggfire(Actor* arg0)
 {
-    u8 *data;
-    f32 interval;
+    EggNormalData* sp24;
+    f32 temp_f0;
 
-    data = actor_getAdditionalMem(actor, 0);
-    *(f32 *) (data + 0x28) -= time_getDelta();
-    interval = ml_map_f(*(f32 *) (data + 0x30), 0, 2.0f, 0.0333f, 0.1f);
-    while (*(f32 *) (data + 0x28) <= 0.0f) {
-        *(f32 *) (data + 0x28) += interval;
+    sp24 = (EggNormalData*)actor_getAdditionalMem(arg0, 0U);
+    sp24->unk28 = (f32)(sp24->unk28 - time_getDelta());
+    temp_f0 = ml_map_f(sp24->unk30, 0.0f, 2.0f, 0.0333f, 0.1f);
+
+    while (sp24->unk28 <= 0)
+    {
+        sp24->unk28 = (f32)(sp24->unk28 + temp_f0);
     }
-    if (!func_8001210C(1)) {
-        _fxegg_entrypoint_3(actor->position, actor->scale);
+
+    if (func_8001210C(1) == 0)
+    {
+        _fxegg_entrypoint_3(arg0->position, arg0->scale);
     }
 }
 
-void func_808000B8_cheggfire(Actor *actor)
+void func_808000B8_cheggfire(Actor* arg0)
 {
-    EggUpdateLocal *data;
+    EggNormalData* sp2C;
 
-    data = actor_getAdditionalMem(actor, 0);
-    switch (actor->unk70_10) {
-        case 1:
-            if (!_suegg_entrypoint_8(actor)) {
-                if (ml_vec3f_is_zero(&actor->actorData[4])) {
-                    data->expired = 1;
-                } else {
-                    func_80800000_cheggfire(actor);
-                    _suegg_entrypoint_16(actor);
-                    if (_suegg_entrypoint_14(actor)) {
-                        data->expired = 1;
-                    }
+    sp2C = (EggNormalData*)actor_getAdditionalMem(arg0, 0U);
+    switch (arg0->unk70_10)
+    {
+    case 1:
+        if (_suegg_entrypoint_8(arg0) == 0)
+        {
+            if (ml_vec3f_is_zero(&arg0->actorData[4]) != 0)
+            {
+                sp2C->unk39_7 = 1;
+            }
+            else
+            {
+                func_80800000_cheggfire(arg0);
+                _suegg_entrypoint_16(arg0);
+                if (_suegg_entrypoint_14(arg0) != 0)
+                {
+                    sp2C->unk39_7 = 1;
                 }
             }
-            break;
-        case 2:
-            if (!_suegg_entrypoint_8(actor)) {
-                actor->scale = ml_map_f(data->unk_30, 0.0f, 0.134f, 0.1f, 0.25f);
-                if (_sueggmove_entrypoint_3(actor)) {
-                    _suegg_entrypoint_23(actor);
-                }
-                if (_suegg_entrypoint_13(actor)) {
-                    data->expired = 1;
-                } else if (_suegg_entrypoint_12(actor)) {
-                    _sueggmisc_entrypoint_1(actor);
-                } else {
-                    func_80800000_cheggfire(actor);
-                    _suegg_entrypoint_16(actor);
-                }
+        }
+        break;
+    case 2:
+        if (_suegg_entrypoint_8(arg0) == 0)
+        {
+            arg0->scale = ml_map_f(sp2C->unk30, 0.0f, 0.134f, 0.1f, 0.25f);
+            if (_sueggmove_entrypoint_3(arg0) != 0)
+            {
+                _suegg_entrypoint_23(arg0);
             }
-            break;
+            if (_suegg_entrypoint_13(arg0) != 0)
+            {
+                sp2C->unk39_7 = 1;
+            }
+            else if (_suegg_entrypoint_12(arg0) != 0)
+            {
+                _sueggmisc_entrypoint_1(arg0);
+            }
+            else
+            {
+                func_80800000_cheggfire(arg0);
+                _suegg_entrypoint_16(arg0);
+            }
+        }
+        break;
     }
-    if (data->expired) {
-        _suegg_entrypoint_3(actor);
+    if (sp2C->unk39_7)
+    {
+        _suegg_entrypoint_3(arg0);
     }
 }
 
-// Impact: shared egg burn routine with this egg's own data table.
-void func_80800228_cheggfire(Actor *actor)
+void func_80800228_cheggfire(Actor* arg0)
 {
     _suegg_entrypoint_5();
-    _suegg_entrypoint_21(actor, &D_808003B0_cheggfire);
+    _suegg_entrypoint_21(arg0, D_808003B0_cheggfire);
 }
 
-int cheggfire_entrypoint_0()
+ActorData* cheggfire_entrypoint_0(void) {
+    return &D_808003BC_cheggfire;
+}
+
+Actor* cheggfire_entrypoint_1(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
 {
-    return (int) &D_808003BC_cheggfire;
+    Actor* temp_v0;
+    EggNormalData* temp_v0_2;
+    _sueggmove_entrypoint_10(arg0);
+    temp_v0 = _suegg_entrypoint_11(0x15B, arg1, arg3);
+    temp_v0->scale = 0.134f;
+    _suegg_entrypoint_1(temp_v0, 30.0f);
+    _sueggmove_entrypoint_5(temp_v0, 1);
+    _sueggmove_entrypoint_6(temp_v0, -2200.0f, -22000.0f);
+    _sueggmove_entrypoint_7(temp_v0, arg2);
+    temp_v0->unk70_10 = 2;
+    return temp_v0;
 }
 
-u8 *cheggfire_entrypoint_1(Actor *unk_0, s32 unk_1, f32 unk_2[3], s32 unk_3)
-{
-    Actor *egg;
+Actor* cheggfire_entrypoint_2(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3) {
+    Actor* temp_v0;
 
-    _sueggmove_entrypoint_10(unk_0);
-    egg = _suegg_entrypoint_11(0x15B, unk_1, unk_3);
-    *(f32 *) ((char *) egg + 0x38) = 0.134f;
-    _suegg_entrypoint_1(egg, 3e+01f);
-    _sueggmove_entrypoint_5(egg, 1);
-    _sueggmove_entrypoint_6(egg, -2.2e+03f, -22000.0f);
-    _sueggmove_entrypoint_7(egg, unk_2);
-    *(u8 *) ((char *) egg + 0x72) = (*(u8 *) ((char *) egg + 0x72) & 0xFF03) | 8;
-    return egg;
+    _sueggmove_entrypoint_10(arg0);
+    temp_v0 = _suegg_entrypoint_11(0x15B, arg1, arg3);
+    temp_v0->scale = 0.25f;
+    _sueggmove_entrypoint_5(temp_v0, 0);
+    _sueggmove_entrypoint_6(temp_v0, 0.0f, -100000.0f);
+    _suegg_entrypoint_1(temp_v0, 30.0f);
+    _sueggmove_entrypoint_7(temp_v0, arg2);
+    temp_v0->unk70_10 = 1;
+    return temp_v0;
 }
-
-Actor *cheggfire_entrypoint_2(s32 unk_0, s32 unk_1, s32 unk_2, s32 unk_3)
-{
-    Actor *egg;
-
-    _sueggmove_entrypoint_10(unk_0, unk_1);
-    egg = _suegg_entrypoint_11(0x15B, unk_1, unk_3);
-    egg->scale = 0.25f;
-    _sueggmove_entrypoint_5(egg, 0);
-    _sueggmove_entrypoint_6(egg, 0.0f, -100000.0f);
-    _suegg_entrypoint_1(egg, 30.0f);
-    _sueggmove_entrypoint_7(egg, unk_2);
-    egg->unk70_10 = 1;
-    return egg;
-}
-
-// TU-NOTE: .data is defined in C (values from the ROM). The tables point to functions of this file; IDO's
-// assembler schedules them differently unless they are in the same unit. D_808003BC_cheggfire is int[].
-extern void func_80105834();
-extern void _subaddiedraw25d_entrypoint_2();
-extern void _suegg_entrypoint_2();
-extern void _suegg_entrypoint_0();
-extern void func_80107C2C();
-extern void _suegg_entrypoint_17();
-u8 D_808003B0_cheggfire[12] = {0x0, 0x0, 0x0, 0xE0, 0x0, 0x0, 0x0, 0xC0, 0x0, 0x0, 0x0, 0x64};
-int D_808003BC_cheggfire[21] = {0x26D015B,
-                                0x9C10001,
-                                0x0,
-                                (u32) func_808000B8_cheggfire,
-                                (u32) func_80105834,
-                                (u32) _subaddiedraw25d_entrypoint_2,
-                                0x0,
-                                0x3F800000,
-                                0x0,
-                                0x4,
-                                (u32) _suegg_entrypoint_2,
-                                (u32) _suegg_entrypoint_0,
-                                0x4C0000,
-                                (u32) func_80800228_cheggfire,
-                                (u32) func_80107C2C,
-                                -0x78000000,
-                                (u32) _suegg_entrypoint_17,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x0};

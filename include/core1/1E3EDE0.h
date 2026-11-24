@@ -1,0 +1,49 @@
+#ifndef __CORE1_1E3EDE0_H__
+#define __CORE1_1E3EDE0_H__
+
+#include "common.h"
+#include "core1/seqevent.h"
+#include "core1/1E2B200.h"
+#include "core1/1E389F0.h"
+#include "core1/1E42810.h"
+
+typedef struct {
+    /* 0x00 */ u8 pad0[0x14];
+    /* 0x14 */ RESAMPLE_STATE* state[2];
+    /* 0x1C */ u8 pad1C[0x24 - 0x1C];
+    /* 0x24 */ f32 delta;
+    /* 0x28 */ s32 first;
+    /* 0x2C */ u8 pad2C[0x38 - 0x2C];
+} ReverbResampler;
+
+typedef struct {
+    /* 0x00 */ u32 input;
+    /* 0x04 */ u32 output;
+    /* 0x08 */ s16 ffcoef;
+    /* 0x0A */ s16 fbcoef;
+    /* 0x0C */ s16 gain;
+    /* 0x10 */ f32 rsinc;
+    /* 0x14 */ f32 rsval;
+    /* 0x18 */ s32 rsdelta;
+    /* 0x1C */ f32 rsgain;
+    /* 0x20 */ PoleFilter* lp;
+    /* 0x24 */ ReverbResampler* rs;
+} ReverbDelay;
+
+typedef struct {
+    /* 0x00 */ u32 length;
+    /* 0x04 */ ReverbDelay* delay;
+    /* 0x08 */ u8 section_count;
+    /* 0x09 */ u8 pad9[0x20 - 0x9];
+    /* 0x20 */ s16* base[2];
+    /* 0x28 */ s16* input[2];
+} ReverbFx;
+
+Acmd* func_800272B0(s32, Acmd*, s32);
+s32 func_80027AF0(void*, s32, void*);
+f32 func_80028B74(s32);
+void func_80028C04(PoleFilter*, f32);
+void func_80028DF0(ReverbFx**, AudioSynthConfig*, s16, ALHeap*);
+void func_800293B4(SndVoice*, ALDMANew, ALHeap*);
+
+#endif

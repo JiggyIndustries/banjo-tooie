@@ -2,8 +2,22 @@
 #define __CORE2_1EDC7B0_H__
 
 #include "common.h"
+#include "core2/1EA5180.h"
+#include "core2/1EC4CC0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDFED0.h"
+#include "ch/bad/shad.h"
 
+void func_80102EC0(s32);
+s32 func_80102EC8(Actor*, f32[3]);
+s32 func_80102F14(Actor*);
+s32 func_80102F44(Actor*);
+s32 func_80102F74(Actor*, s32);
+s32 func_80102FA0(ActorData*, s32);
 void func_80102FDC(Actor*, f32);
+void func_80102FE8(Actor*, s32);
+void func_80103014(Actor*);
+void func_80103040(Actor*);
 void func_80103110(Actor*, u32);
 
 #endif

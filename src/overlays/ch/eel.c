@@ -1,61 +1,45 @@
-// Probably an electric eel: swims around its home point (wander, return, chase), periodically
-// electrifies with spark beams, can be stunned or killed, and can be joystick-controlled.
-#include "common.h"
+#include "ch/eel.h"
 
-extern void *actor_getAdditionalMem(Actor *, s32);
 typedef struct {
-    s32 pad_0;
-    f32 unk_4[6][9];
-} EelMotion;
+    /* 0x00 */ f32 target[3];
+    /* 0x0C */ f32 speed;
+    /* 0x10 */ f32 unk10[3];
+    /* 0x1C */ f32 unk1C;
+} EelData;
+
 typedef struct {
-    u8 pad_0[0x70];
-    u32 pad_1 : 31;
-    u32 unk_70_0 : 1;
-} EelActorFlags;
-extern void ml_vec3f_copy(f32 *, f32 *);
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4[9];
+    /* 0x28 */ f32 unk28[9];
+    /* 0x4C */ f32 unk4C[9];
+    /* 0x70 */ f32 unk70[9];
+    /* 0x94 */ f32 unk94[9];
+    /* 0xB8 */ f32 unkB8[9];
+    /* 0xDC */ s32 unkDC;
+} EelMem;
+
 typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_1 : 2;
-    u32 enabled : 1;
-    u32 pad_2 : 29;
-} EelEnabledState;
-extern void func_80102B6C(Actor *, f32);
-extern void func_80102B2C(Actor *, f32);
-typedef struct {
-    u8 pad_0[0x70];
-    u32 pad_70_10 : 22;
-    u32 unk70_4 : 6;
-    u32 pad_70_0 : 4;
-} EelRouteActor;
-extern void func_800EEC30(f32[3], f32, f32, f32);
-extern void ml_vec3f_add(f32[3], f32[3]);
-extern s32 func_800CC338(f32[3], s32, s32);
-extern f32 func_800F1DCC(f32, f32);
-extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
-typedef struct {
-    f32 pos[3];
-    s16 pad_0;
-    s16 height_range;
-    f32 radius;
-} EelHomePoint;
-extern void *func_800CC63C(s32, s32);
-extern f32 ml_vec3f_distance_sq(f32 *, void *);
+    /* 0x00 */ f32 position[3];
+    /* 0x0C */ u8 padC[2];
+    /* 0x0E */ s16 unkE;
+    /* 0x10 */ f32 unk10;
+} EelArea;
+
+#define EEL_DATA(a) ((EelData*)(a)->actorData)
+
+void func_80800168_cheel(Actor* arg0);
+s32 func_8080020C_cheel(Actor* arg0);
+s32 func_808002A0_cheel(Actor* arg0);
+void func_80800D60_cheel(Actor* arg0);
+void func_80801120_cheel(Actor* arg0);
+void func_80801200_cheel(Actor* arg0, s32 state);
+
 typedef struct {
     u8 pad0[0x24];
     u32 unk24_22 : 10;
     u32 pad24 : 22;
 } EelHit;
-extern u8 D_808015F4_cheel[];
-extern u8 D_80801638_cheel[];
-extern void func_80101010(void *);
-extern void func_800DF744(s32, s32);
-extern void func_800DF5D8(s32, s32, s32, s32);
-extern void func_801015D0(Actor *);
-extern s32 activePlayer_getTransformation(void);
-extern void func_800904C8(s32);
 extern void func_80090460(s32, s32);
-extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
-extern u32 D_80801644_cheel[];
 typedef struct {
     f32 blend;
 } EelBlendTop50;
@@ -65,119 +49,128 @@ typedef struct {
     u32 joystick : 1;
     u32 pad_2 : 29;
 } EelControl441;
-extern f32 time_getDelta(void);
-extern void *func_8010262C(Unk80132ED0 *, s32);
-extern void func_800E0AF0(void *, f32);
-extern void func_800E0AFC(void *, s32, f32, f32, f32, f32);
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern f32 func_800F1828(f32 *, f32 *);
-extern f32 _subaddiejoy_entrypoint_9(Actor *, f32 *, s32);
-extern f32 rand_fBounded(f32, f32);
-extern s32 rand_percentChance(f32);
-typedef struct {
-    u8 pad_0[0xDC];
-    s32 light;
-} EelEmitter441;
-extern u8 D_808015DC_cheel[];
-extern u8 D_80801608_cheel[];
-extern f32 rand_f(void);
-extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern void func_800C8E54(s32, f32, f32);
-extern void func_80102424(Actor *, s32);
-void func_80800D60_cheel();
-int func_80801200_cheel();
-extern void func_801018A4(), func_80105834(), func_80107C2C(), func_80108ED0(),
-    func_808000B4_cheel(), func_80800128_cheel();
 
-// Clears the body wave state.
-void func_80800000_cheel(Actor *param_0)
+void func_8080031C_cheel(Actor *param_0);
+void func_80800128_cheel(Actor* arg0);
+void func_808000B4_cheel(Actor* arg0);
+s32 func_80801330_cheel();
+
+u8 D_80801560_cheel[104] = {
+    0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7E, 0x0,
+    0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7E, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7D,
+    0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7D, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,
+    0x7E, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7E, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66,
+    0x1,  0x7E, 0x0,  0x0,  0x3E, 0xCC, 0xCC, 0xCD, 0x4,  0xAB, 0x0,  0x2,  0x3F, 0x40, 0x0,
+    0x0,  0x4,  0xAC, 0x0,  0x2,  0x3F, 0x40, 0x0,  0x0,  0x4,  0xAC, 0x0,  0x84, 0x3F, 0x26,
+    0x66, 0x66, 0x1,  0x7E, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7E, 0x0,  0x0};
+u8 D_808015C8_cheel[20] = {0x0, 0x1, 0x0, 0x0, 0x0, 0xA, 0x0, 0x0, 0x0, 0xA,
+                           0x0, 0x0, 0x0, 0xB, 0x0, 0x0, 0x0, 0xC, 0x0, 0x0};
+u32 D_808015DC_cheel[6] = {0x13052E, 0xD0133, 0x1660001, 0x1F407D0, 0x164650, 0};
+u8 D_808015F4_cheel[20] = {0x0,  0x13, 0x5, 0xE1, 0x0, 0xA,  0x2,  0x0,  0x0, 0x16,
+                           0xFF, 0xFF, 0x0, 0x1,  0x9, 0xC4, 0x13, 0x88, 0x0, 0x0};
+s32 D_80801608_cheel[12] = {0x2B0026, 0x330022, 0x8000B3, 0x60013, 0x26FF4C, 0xFF4CFF4C, 0x88400B4, 0xB4002C,
+    0xFED4FED4, 0xFED4012C, 0x12C012C, 0};
+u8 D_80801638_cheel[12] = {0x0, 0x0, 0x0, 0x0, 0x43, 0x48, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+u32 D_80801644_cheel[19] = {0x2E3031E,
+                            0x6CB0001,
+                            (u32) &D_80801560_cheel,
+                            (u32) func_8080031C_cheel,
+                            (u32) func_80105834,
+                            (u32) func_801018A4,
+                            0x1D4C0000,
+                            0x0,
+                            0x0,
+                            0x10069,
+                            (u32) func_80800128_cheel,
+                            (u32) func_80108ED0,
+                            0xE00000,
+                            (u32) func_808000B4_cheel,
+                            (u32) func_80107C2C,
+                            0x80600003,
+                            (u32) func_80801330_cheel,
+                            (u32) &D_808015C8_cheel,
+                            0x0};
+
+void func_80800000_cheel(Actor* arg0)
 {
-    EelMotion *motion;
+    EelMem* mem;
     s32 i;
 
-    motion = actor_getAdditionalMem(param_0, 0);
+    mem = actor_getAdditionalMem(arg0, 0);
     for (i = 0; i < 9; i++) {
-        motion->unk_4[1][i] = 0.0f;
-        motion->unk_4[0][i] = 0.0f;
-        motion->unk_4[4][i] = 0.0f;
-        motion->unk_4[3][i] = 0.0f;
-        motion->unk_4[2][i] = 0.0f;
-        motion->unk_4[5][i] = 0.0f;
+        mem->unk28[i] = 0.0f;
+        mem->unk4[i] = 0.0f;
+        mem->unk94[i] = 0.0f;
+        mem->unk70[i] = 0.0f;
+        mem->unk4C[i] = 0.0f;
+        mem->unkB8[i] = 0.0f;
     }
 }
 
-void func_808000B4_cheel(param_0) Actor *param_0;
+void func_808000B4_cheel(Actor* arg0)
 {
-    func_80800000_cheel(param_0);
-    *(f32 *) ((u8 *) param_0 + 0x34) = 0.0f;
-    func_80801200_cheel(param_0, 1);
-    ml_vec3f_copy((f32 *) ((u8 *) param_0 + 0x28), param_0->position);
-    *(f32 *) ((u8 *) param_0 + 0x24) = param_0->scale * 1000.0f;
-    ((EelActorFlags *) param_0)->unk_70_0 = 1;
-    param_0->unk64_25 = 1;
+    func_80800000_cheel(arg0);
+    EEL_DATA(arg0)->unk1C = 0.0f;
+    func_80801200_cheel(arg0, 1);
+    ml_vec3f_copy(EEL_DATA(arg0)->unk10, arg0->position);
+    arg0->unk70_0 = 1;
+    arg0->unk64_25 = 1;
+    EEL_DATA(arg0)->speed = arg0->scale * 1000.0f;
 }
 
-void func_80800128_cheel(param_0) s32 param_0;
+void func_80800128_cheel(Actor* arg0)
 {
-    u8 *state;
+    EelMem* mem;
 
-    state = actor_getAdditionalMem(param_0, 0);
-
-if (*(s32 *) ((s8 *) state + 0xDC) != 0) {
-    func_800C8B84(*(s32 *) ((s8 *) state + 0xDC));
-    *(s32 *) ((s8 *) state + 0xDC) = 0;
+    mem = actor_getAdditionalMem(arg0, 0);
+    if (mem->unkDC != 0) {
+        func_800C8B84(mem->unkDC);
+        mem->unkDC = 0;
+    }
 }
 
-}
-
-// Sets speed limits depending on the charged state.
-void func_80800168_cheel(Actor *param_0)
+void func_80800168_cheel(Actor* arg0)
 {
-    if (((EelEnabledState *) param_0)->enabled) {
-        func_80102B6C(param_0, 8.0f);
-        func_80102B2C(param_0, 4.0f);
+    if (arg0->unk64_29) {
+        func_80102B6C(arg0, 8.0f);
+        func_80102B2C(arg0, 4.0f);
     } else {
+        func_80102B6C(arg0, 5.0f);
+        func_80102B2C(arg0, 3.0f);
+    }
+    if ((func_8010B990(arg0, 0x500006) & 0x24) && arg0->unk70_10 != 2) {
+        func_80801200_cheel(arg0, 2);
+    }
+}
 
-func_80102B6C(param_0, 5.0f);
-func_80102B2C(param_0, 3.0f);
-}
-if ((func_8010B990(param_0, 0x500006) & 0x24) && param_0->unk70_10 != 2) {
-    func_80801200_cheel(param_0, 2);
-}
-}
-
-// Checks whether a point ahead is still inside the home zone.
-s32 func_8080020C_cheel(Actor *param_0)
+s32 func_8080020C_cheel(Actor* arg0)
 {
-    f32 ahead[3];
-    s32 section;
+    f32 pos[3];
+    s32 index;
 
-    func_800EEC30(ahead, param_0->rotation[0], param_0->rotation[1], 200.0f);
-    ml_vec3f_add(ahead, param_0->position);
-    section = func_800CC338(ahead, (*(u32 *) ((u8 *) param_0 + 0x70) >> 25) - 1,
-                            ((*(u32 *) ((u8 *) param_0 + 0x70) << 22) >> 26) - 1);
-    if (section != -1) {
-        ((EelRouteActor *) param_0)->unk70_4 = section + 1;
-        return 1;
-
-}
-return 0;
+    func_800EEC30(pos, arg0->rotation[0], arg0->rotation[1], 200.0f);
+    ml_vec3f_add(pos, arg0->position);
+    index = func_800CC338(pos, arg0->unk70_25 - 1, arg0->unk70_4 - 1);
+    if (index != -1) {
+        arg0->unk70_4 = index + 1;
+        return TRUE;
+    }
+    return FALSE;
 }
 
-// True when facing the target or the home point is reached.
-int func_808002A0_cheel(Actor *param_0)
+s32 func_808002A0_cheel(Actor* arg0)
 {
-    f32 angle_diff;
-    angle_diff = func_800F1DCC(param_0->rotation[1], param_0->unk54);
-    if (angle_diff < 0.0f)
-        angle_diff = -angle_diff;
-    if (angle_diff < 30.0f || position_isWithinRangeOf((f32 *) param_0->actorData, 200.0f, param_0->position))
-        return 1;
-    return 0;
-}
+    f32 diff;
 
-void func_80801120_cheel();
+    diff = func_800F1DCC(arg0->rotation[1], arg0->unk54);
+    if (diff < 0.0f) {
+        diff = -diff;
+    }
+    if (diff < 30.0f || position_isWithinRangeOf(EEL_DATA(arg0)->target, 200.0f, arg0->position)) {
+        return TRUE;
+    }
+    return FALSE;
+}
 
 // Update: body wave on the bones and the movement state machine.
 void func_8080031C_cheel(Actor *param_0)
@@ -485,136 +478,124 @@ case 9:
     }
     }
 
-    void func_80800D60_cheel(param_0) Actor *param_0;
-    {
-        EelEmitter441 *state;
-        f32 bone_pos[3];
-        s32 beam_a;
-        s32 beam_b;
+void func_80800D60_cheel(Actor* arg0)
+{
+    EelMem* mem;
+    f32 bone[3];
+    s32 spark1;
+    s32 spark2;
 
-        state = actor_getAdditionalMem(param_0, 0);
-        if (actor_getCollision(param_0)) {
-            _subaddieaudioloop_entrypoint_4(param_0, param_0->position, 1, D_808015DC_cheel);
-            if (!((EelControl441 *) param_0)->joystick) {
-                if (rand_f() < 0.5f && param_0->unk70_10 != 3) {
-                    actor_disableCollision(param_0);
-                    param_0->unk64_19 = 0;
-                }
-            } else if (!_subaddiejoy_entrypoint_6(param_0, 1)) {
-                actor_disableCollision(param_0);
-                param_0->unk64_19 = 0;
+    mem = actor_getAdditionalMem(arg0, 0);
+    if (actor_getCollision(arg0)) {
+        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808015DC_cheel);
+        if (!arg0->unk64_29) {
+            if (rand_f() < 0.5f && arg0->unk70_10 != 3) {
+                actor_disableCollision(arg0);
+                arg0->unk64_19 = 0;
             }
-            if (!actor_getCollision(param_0)) {
-                if (state->light) {
-                    func_800C8B84(state->light);
-                    state->light = 0;
-                }
-            } else {
-                if (rand_f() < 0.5f) {
-                    param_0->unk64_19 = (s32) param_0->unk64_19 ^ 1;
-                }
-                if (param_0->unk58 > -0.15f) {
-                    param_0->unk58 -= time_getDelta();
-                } else {
-                    param_0->unk58 = rand_fBounded(0.15f, 0.5f);
-
-if (param_0->unk7C_12) {
-    beam_a = func_800B53A4(4);
-    beam_b = func_800B53A4(4);
-    func_800DBEFC(param_0->unk0->unk4, 4, bone_pos);
-    func_800DBEFC(param_0->unk0->unk4, 5, (f32 *) &param_0->actorData[4]);
-    func_800BABB8(beam_a, param_0->position, NULL, 1.0f, D_80801608_cheel);
-    func_800BA3FC(beam_a, 0x9E7);
-    func_800BA1D0(beam_a, param_0->position, (f32 *) &param_0->actorData[4], 4);
-    func_800BABB8(beam_b, (f32 *) &param_0->actorData[4], NULL, 1.0f, D_80801608_cheel);
-    func_800BA3FC(beam_b, 0x9E7);
-    func_800BA1D0(beam_b, (f32 *) &param_0->actorData[4], bone_pos, 4);
-}
-
-}
-if (state->light) {
-    if (param_0->unk64_19) {
-        func_800C8FB0(state->light, 0x60, 0x60, 0x80);
-    } else {
-
-func_800C8FB0(state->light, 0x40, 0x40, 0x60);
-}
-func_800C8CB8(state->light, (f32 *) &param_0->actorData[4]);
-}
-}
-}
-else
-{
-    if (((EelControl441 *) param_0)->joystick) {
-        if (_subaddiejoy_entrypoint_6(param_0, 1)) {
-            actor_enableCollision(param_0);
+        } else if (!_subaddiejoy_entrypoint_6(arg0, 1)) {
+            actor_disableCollision(arg0);
+            arg0->unk64_19 = 0;
         }
-    } else if (rand_f() < 0.5f || (param_0->unk70_10 == 3 && rand_f() < 0.2f)) {
-        actor_enableCollision(param_0);
+        if (!actor_getCollision(arg0)) {
+            if (mem->unkDC != 0) {
+                func_800C8B84(mem->unkDC);
+                mem->unkDC = 0;
+            }
+            return;
+        }
+        if (rand_f() < 0.5f) {
+            arg0->unk64_19 = (s32)arg0->unk64_19 ^ 1;
+        }
+        if (arg0->unk58 > -0.15f) {
+            arg0->unk58 -= time_getDelta();
+        } else {
+            arg0->unk58 = rand_fBounded(0.15f, 0.5f);
+            if (arg0->unk7C_12) {
+                spark1 = func_800B53A4(4);
+                spark2 = func_800B53A4(4);
+                func_800DBEFC((void*)arg0->unk0->unk4, 4, bone);
+                func_800DBEFC((void*)arg0->unk0->unk4, 5, EEL_DATA(arg0)->unk10);
+                func_800BABB8(spark1, arg0->position, 0, 1.0f, D_80801608_cheel);
+                func_800BA3FC(spark1, 0x9E7);
+                func_800BA1D0(spark1, arg0->position, EEL_DATA(arg0)->unk10, 4);
+                func_800BABB8(spark2, EEL_DATA(arg0)->unk10, 0, 1.0f, D_80801608_cheel);
+                func_800BA3FC(spark2, 0x9E7);
+                func_800BA1D0(spark2, EEL_DATA(arg0)->unk10, bone, 4);
+            }
+        }
+        if (mem->unkDC != 0) {
+            if (arg0->unk64_19) {
+                func_800C8FB0(mem->unkDC, 0x60, 0x60, 0x80);
+            } else {
+                func_800C8FB0(mem->unkDC, 0x40, 0x40, 0x60);
+            }
+            func_800C8CB8(mem->unkDC, EEL_DATA(arg0)->unk10);
+        }
+    } else {
+        if (arg0->unk64_29) {
+            if (_subaddiejoy_entrypoint_6(arg0, 1)) {
+                actor_enableCollision(arg0);
+            }
+        } else if (rand_f() < 0.5f || (arg0->unk70_10 == 3 && rand_f() < 0.2f)) {
+            actor_enableCollision(arg0);
+        }
+        if (actor_getCollision(arg0) && mem->unkDC == 0) {
+            mem->unkDC = func_800C8A98();
+            func_800C8E54(mem->unkDC, 200.0f, 500.0f);
+            func_800C8CB8(mem->unkDC, EEL_DATA(arg0)->unk10);
+        }
     }
-    if (actor_getCollision(param_0) && !state->light) {
-        state->light = func_800C8A98();
-        func_800C8E54(state->light, 200.0f, 500.0f);
-        func_800C8CB8(state->light, (f32 *) &param_0->actorData[4]);
-    }
-}
 }
 
-// Clamps the home point to the water zone.
-void func_80801120_cheel(Actor *param_0)
+void func_80801120_cheel(Actor* arg0)
 {
-    EelHomePoint *zone;
-    f32 center_y;
+    EelArea* area;
 
-    zone = func_800CC63C((*(u32 *) ((u8 *) param_0 + 0x70) >> 25) - 1,
-                            ((*(u32 *) ((u8 *) param_0 + 0x70) << 22) >> 26) - 1);
-    center_y = zone->pos[1];
-    if (center_y + zone->height_range <= param_0->position[1] ||
-        param_0->position[1] <= center_y - zone->height_range) {
-        ((f32 *) param_0->actorData)[1] = center_y;
+    area = func_800CC63C(arg0->unk70_25 - 1, arg0->unk70_4 - 1);
+    if (area->position[1] + area->unkE <= arg0->position[1] || arg0->position[1] <= area->position[1] - area->unkE) {
+        EEL_DATA(arg0)->target[1] = area->position[1];
     }
-    if ((f32) (ml_vec3f_distance_sq(param_0->position, zone) == 0.0f) < zone->radius) {
-        ((f32 *) param_0->actorData)[0] = zone->pos[0];
-        ((f32 *) param_0->actorData)[2] = zone->pos[2];
+    if ((ml_vec3f_distance_sq(arg0->position, area->position) == 0.0f) < area->unk10) {
+        EEL_DATA(arg0)->target[0] = area->position[0];
+        EEL_DATA(arg0)->target[2] = area->position[2];
     }
 }
 
-// Enters a new state.
-int func_80801200_cheel(param_0, param_1)
-Actor *param_0;
-s32 param_1;
+void func_80801200_cheel(Actor* arg0, s32 state)
 {
-    param_0->unk64_20 = 1;
-    func_80102424(param_0, param_1);
-    switch (param_1) {
+    arg0->unk64_20 = 1;
+    func_80102424(arg0, state);
+    switch (state) {
         case 1:
-            param_0->unk54 = param_0->rotation[1] + rand_fBounded(-90.0f, 90.0f);
-            param_0->unk50 = param_0->rotation[0] + rand_fBounded(-90.0f, 90.0f);
+            arg0->unk54 = arg0->rotation[1] + rand_fBounded(-90.0f, 90.0f);
+            arg0->unk50 = arg0->rotation[0] + rand_fBounded(-90.0f, 90.0f);
             break;
         case 2:
-            func_80801120_cheel(param_0);
+            func_80801120_cheel(arg0);
             break;
         case 3:
-            if (activePlayer_getTransformation() == 12) {
-                param_0->unk70_10 = 5;
+            if (activePlayer_getTransformation() == TRANSFORM_C_SUB) {
+                arg0->unk70_10 = 5;
             }
             break;
         case 4:
-            func_80801120_cheel(param_0);
+            func_80801120_cheel(arg0);
             break;
         case 8:
-            actor_disableCollision(param_0);
+            actor_disableCollision(arg0);
             break;
         case 6:
-            actor_disableCollision(param_0);
-            param_0->unk64_19 = 0;
+            actor_disableCollision(arg0);
+            arg0->unk64_19 = 0;
             break;
         case 9:
         case 10:
         case 11:
         case 12:
-            actor_disableCollision(param_0);
-            param_0->unk64_20 = 0;
+            actor_disableCollision(arg0);
+            arg0->unk64_20 = 0;
+            break;
     }
 }
 
@@ -671,46 +652,7 @@ s32 param_2;
     return 1;
 }
 
-char *cheel_entrypoint_0()
+ActorData* cheel_entrypoint_0()
 {
     return &D_80801644_cheel;
 }
-
-u8 D_80801560_cheel[104] = {
-    0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7E, 0x0,
-    0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7E, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7D,
-    0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7D, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,
-    0x7E, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7E, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66,
-    0x1,  0x7E, 0x0,  0x0,  0x3E, 0xCC, 0xCC, 0xCD, 0x4,  0xAB, 0x0,  0x2,  0x3F, 0x40, 0x0,
-    0x0,  0x4,  0xAC, 0x0,  0x2,  0x3F, 0x40, 0x0,  0x0,  0x4,  0xAC, 0x0,  0x84, 0x3F, 0x26,
-    0x66, 0x66, 0x1,  0x7E, 0x0,  0x0,  0x3F, 0x26, 0x66, 0x66, 0x1,  0x7E, 0x0,  0x0};
-u8 D_808015C8_cheel[20] = {0x0, 0x1, 0x0, 0x0, 0x0, 0xA, 0x0, 0x0, 0x0, 0xA,
-                           0x0, 0x0, 0x0, 0xB, 0x0, 0x0, 0x0, 0xC, 0x0, 0x0};
-u8 D_808015DC_cheel[24] = {0x0, 0x13, 0x5, 0x2E, 0x0, 0xD,  0x1,  0x33, 0x1, 0x66, 0x0, 0x1,
-                           0x1, 0xF4, 0x7, 0xD0, 0x0, 0x16, 0x46, 0x50, 0x0, 0x0,  0x0, 0x0};
-u8 D_808015F4_cheel[20] = {0x0,  0x13, 0x5, 0xE1, 0x0, 0xA,  0x2,  0x0,  0x0, 0x16,
-                           0xFF, 0xFF, 0x0, 0x1,  0x9, 0xC4, 0x13, 0x88, 0x0, 0x0};
-u8 D_80801608_cheel[48] = {0x0,  0x2B, 0x0, 0x26, 0x0, 0x33, 0x0,  0x22, 0x0,  0x80, 0x0,  0xB3,
-                           0x0,  0x6,  0x0, 0x13, 0x0, 0x26, 0xFF, 0x4C, 0xFF, 0x4C, 0xFF, 0x4C,
-                           0x8,  0x84, 0x0, 0xB4, 0x0, 0xB4, 0x0,  0x2C, 0xFE, 0xD4, 0xFE, 0xD4,
-                           0xFE, 0xD4, 0x1, 0x2C, 0x1, 0x2C, 0x1,  0x2C, 0x0,  0x0,  0x0,  0x0};
-u8 D_80801638_cheel[12] = {0x0, 0x0, 0x0, 0x0, 0x43, 0x48, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-u32 D_80801644_cheel[19] = {0x2E3031E,
-                            0x6CB0001,
-                            (u32) &D_80801560_cheel,
-                            (u32) func_8080031C_cheel,
-                            (u32) func_80105834,
-                            (u32) func_801018A4,
-                            0x1D4C0000,
-                            0x0,
-                            0x0,
-                            0x10069,
-                            (u32) func_80800128_cheel,
-                            (u32) func_80108ED0,
-                            0xE00000,
-                            (u32) func_808000B4_cheel,
-                            (u32) func_80107C2C,
-                            0x80600003,
-                            (u32) func_80801330_cheel,
-                            (u32) &D_808015C8_cheel,
-                            0x0};

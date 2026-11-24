@@ -1,152 +1,107 @@
-// Looping sound helpers for actors: start/stop/update a loop kept in the actor's sound handle,
-// optionally only within a distance of the camera, set volume/pitch, and a fade-in variant.
-#include "common.h"
+#include "su/baddieaudioloop.h"
 
-extern void func_800C31DC(u8, f32);
-extern void func_800C2FDC(u8);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern s32 func_800C4350(u8, f32 *, s16 *);
-extern s16 D_808003C0_subaddieaudioloop[];
-extern void _subaddieaudioquick_entrypoint_0(u8, s32);
-extern void func_800C3BDC(u8);
-extern s16 D_808003CC_subaddieaudioloop[];
-extern s32 func_800D9154(f32 *, f32);
-u8 subaddieaudioloop_entrypoint_3();
-u8 subaddieaudioloop_entrypoint_7();
+s16 D_808003C0_subaddieaudioloop[6] = {518, 1, 200, 3000, 7, 0};
+s16 D_808003CC_subaddieaudioloop[18] = {774, 7, 19, 1376, 1, 1000, 4000, 22, 25000, 17, 0, 0, 0, 0, 0, 0, 0, 0};
 
-// Set the volume/pitch of the actor's loop sound.
-void subaddieaudioloop_entrypoint_0(u8 *actor, f32 value)
+void subaddieaudioloop_entrypoint_0(Actor* arg0, f32 arg1)
 {
-    u8 sound = actor[0x5F];
-    if (sound != 0) {
-        func_800C31DC(sound, value);
+    if (arg0->unk5F) {
+        func_800C31DC(arg0->unk5F, arg1);
     }
 }
 
-void subaddieaudioloop_entrypoint_1(Actor *actor)
+void subaddieaudioloop_entrypoint_1(Actor* arg0, s32 arg1)
 {
-    // Matching: the goto and the `* 0` are needed for the match.
-    unsigned int sound_reload;
-    u8 sound;
-    sound = actor->unk5F;
-    goto dummy_label_322467;
-dummy_label_322467:;
-    sound_reload = actor->unk5F;
-    if (sound != (sound_reload * 0)) {
-        func_800C3058(sound & 0xFF);
+    if (arg0->unk5F) {
+        func_800C3058(arg0->unk5F, arg1);
     }
 }
 
-// Stop the actor's loop sound and clear the handle.
-s32 subaddieaudioloop_entrypoint_2(Actor *actor)
+void subaddieaudioloop_entrypoint_2(Actor* arg0)
 {
-    u8 sound = subaddieaudioloop_entrypoint_3(actor->unk5F);
-    actor->unk5F = sound;
+    arg0->unk5F = subaddieaudioloop_entrypoint_3(arg0->unk5F);
 }
 
-// Stop a loop sound; returns 0.
-u8 subaddieaudioloop_entrypoint_3(sound)
-u8 sound;
+u8 subaddieaudioloop_entrypoint_3(u8 id)
 {
-
-if (sound) {
-    func_800C2FDC(sound);
-    sound = 0;
+    if (id) {
+        func_800C2FDC(id);
+        id = 0;
+    }
+    return id;
 }
 
-return sound;
-}
-
-// Start/update the actor's loop sound; returns whether it is playing.
-int subaddieaudioloop_entrypoint_4(Actor *actor, f32 *pos, u32 enable, u32 *desc)
+s32 subaddieaudioloop_entrypoint_4(Actor* arg0, f32* position, s32 arg2, s16* arg3)
 {
-    actor->unk5F = subaddieaudioloop_entrypoint_7(actor->unk5F, pos, enable, desc,
-                                                  *(u32 *) ((u8 *) actor + 0x70) & 1);
-    return actor->unk5F != 0;
+    arg0->unk5F = subaddieaudioloop_entrypoint_7(arg0->unk5F, position, arg2, arg3, arg0->unk70_0);
+    return arg0->unk5F != 0;
 }
 
-// Like entrypoint_4, but only within max_dist of the camera (-1 = 3000).
-void subaddieaudioloop_entrypoint_5(Actor *actor, f32 *pos, u32 enable, s32 max_dist,
-                                    u32 *desc)
+void subaddieaudioloop_entrypoint_5(Actor* arg0, f32* position, s32 arg2, s32 range, s16* arg4)
 {
-    f32 listener_pos[3];
+    f32 playerPos[3];
 
-if (enable != 0) {
-    func_8010D640(listener_pos);
-    if (max_dist == -1)
-        max_dist = 3000;
-    if (max_dist * max_dist < ml_vec3f_distance_sq(listener_pos, pos))
-        enable = 0;
-}
-
-subaddieaudioloop_entrypoint_4(actor, pos, enable, desc);
-}
-
-u8 subaddieaudioloop_entrypoint_6(u8 sound, f32 *pos, u32 enable, s32 max_dist, u32 *desc,
-                                  s32 mode_3d)
-{
-    f32 listener_pos[3];
-
-if (enable) {
-    func_8010D640(listener_pos);
-    if (max_dist == -1)
-        max_dist = 3000;
-    if (ml_vec3f_distance_sq(listener_pos, pos) > max_dist * max_dist)
-        enable = 0;
-}
-
-return subaddieaudioloop_entrypoint_7(sound, pos, enable, desc, mode_3d);
-
-}
-
-u8 subaddieaudioloop_entrypoint_7(sound, pos, enable, desc, mode_3d)
-u8 sound;
-f32 *pos;
-u32 enable;
-u32 *desc;
-s32 mode_3d;
-{
-    if (enable) {
-        if (!sound) {
-            sound = func_800C4350(sound, pos, D_808003C0_subaddieaudioloop);
-            func_800C4350(sound, pos, (s16 *) desc);
+    if (arg2) {
+        func_8010D640(playerPos);
+        if (range == -1) {
+            range = 3000;
         }
-        if (sound) {
-            _subaddieaudioquick_entrypoint_0(sound, mode_3d);
-            func_800C4350(sound, pos, NULL);
-            func_800C3BDC(sound);
+        if (ml_vec3f_distance_sq(playerPos, position) > range * range) {
+            arg2 = FALSE;
         }
-    } else if (sound) {
-
-func_800C2FDC(sound);
-sound = 0;
-
-}
-return sound;
+    }
+    subaddieaudioloop_entrypoint_4(arg0, position, arg2, arg4);
 }
 
-// Fade-in variant (0.7 s); returns the timer.
-f32 subaddieaudioloop_entrypoint_8(Actor *actor, s32 unk_0, s32 enable, f32 timer)
+s32 subaddieaudioloop_entrypoint_6(u8 id, f32* position, s32 arg2, s32 range, s16* arg4, s32 arg5)
 {
-    if (enable) {
-        if (!actor->unk5F) {
-            actor->unk5F = func_800C4350(0, actor->position, D_808003CC_subaddieaudioloop);
-            timer = 0.7f;
-        } else if (func_800D9154(&timer, 0.7f)) {
+    f32 playerPos[3];
 
-if (actor->unk5F)
-    func_800C3BDC(actor->unk5F);
+    if (arg2) {
+        func_8010D640(playerPos);
+        if (range == -1) {
+            range = 3000;
+        }
+        if (ml_vec3f_distance_sq(playerPos, position) > range * range) {
+            arg2 = FALSE;
+        }
+    }
+    return subaddieaudioloop_entrypoint_7(id, position, arg2, arg4, arg5);
 }
-}
-else if (actor->unk5F)
+
+s32 subaddieaudioloop_entrypoint_7(u8 id, f32* position, s32 arg2, s16* arg3, s32 arg4)
 {
-    func_800C2FDC(actor->unk5F);
-    actor->unk5F = 0;
-}
-return timer;
+    if (arg2) {
+        if (!id) {
+            id = func_800C4350(id, position, D_808003C0_subaddieaudioloop);
+            func_800C4350(id, position, arg3);
+        }
+        if (id) {
+            _subaddieaudioquick_entrypoint_0(id, arg4);
+            func_800C4350(id, position, NULL);
+            func_800C3BDC(id);
+        }
+    } else if (id) {
+        func_800C2FDC(id);
+        id = 0;
+    }
+    return id;
 }
 
-// TU-NOTE: the overlay .data is defined here in C (values from the ROM).
-s16 D_808003C0_subaddieaudioloop[6] = {0x206, 0x1, 0xC8, 0xBB8, 0x7, 0x0};
-s16 D_808003CC_subaddieaudioloop[18] = {0x306, 0x7, 0x13, 0x560, 0x1, 0x3E8, 0xFA0, 0x16, 0x61A8,
-                                        0x11,  0x0, 0x0,  0x0,   0x0, 0x0,   0x0,   0x0,  0x0};
+f32 subaddieaudioloop_entrypoint_8(Actor* arg0, f32* position, s32 arg2, f32 arg3)
+{
+    if (arg2) {
+        if (!arg0->unk5F) {
+            arg0->unk5F = func_800C4350(0, arg0->position, D_808003CC_subaddieaudioloop);
+            arg3 = 0.7f;
+        } else if (func_800D9154(&arg3, 0.7f)) {
+            if (arg0->unk5F) {
+                func_800C3BDC(arg0->unk5F);
+            }
+        }
+    } else if (arg0->unk5F) {
+        func_800C2FDC(arg0->unk5F);
+        arg0->unk5F = 0;
+    }
+    return arg3;
+}

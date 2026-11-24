@@ -1,100 +1,5 @@
-// Actor construction and spawning: the generic actor constructor (func_80107C2C), spawn-by-id
-// variants for different position types, and despawn of actors by ActorInfo game flag.
-#include "common.h"
+#include "core2/1EE1510.h"
 
-#define reinterpret_cast(type, var) (*((type *) &var))
-extern s32 D_80124580[];
-extern void func_8010A3E8(void *, f32);
-typedef struct {
-    u32 top : 30;
-    u32 flag : 1;
-    u32 tail : 1;
-} CtorTailSource;
-typedef struct {
-    u32 top : 15;
-    u32 flag : 1;
-    u32 tail : 16;
-} CtorDestFlag;
-typedef struct {
-    u32 top : 11;
-    u32 flag : 1;
-    u32 tail : 20;
-} CtorCopyFlag;
-typedef struct {
-    u32 node : 11;
-    u32 id : 12;
-    u32 rest : 9;
-} ActorIdBits;
-typedef struct {
-    u8 state : 6;
-    u8 rest : 2;
-} ActorStateBits;
-typedef struct {
-    u8 rest : 4;
-    u8 mode : 4;
-} ActorModeBits;
-typedef struct {
-    u8 mode : 2;
-    u8 rest : 6;
-} ActorDrawBits;
-typedef union {
-    u8 raw;
-    struct {
-        u8 bit_7 : 1, bit_6 : 1, bit_5 : 1, bit_4 : 1, bit_3 : 1, bit_2 : 1, bit_1 : 1, bit_0 : 1;
-    } bits;
-} CtorFlagByte;
-typedef union {
-    u32 raw;
-    u16 half[2];
-    CtorFlagByte byte[4];
-    ActorIdBits id;
-} CtorFlagWord;
-typedef struct {
-    u8 *marker;
-    f32 position[3];
-    s32 entry;
-    s32 render;
-    u8 data18[0x1C];
-    f32 value34;
-    f32 scale;
-    u8 data3C[0xC];
-    f32 yaw;
-    u8 data4C[8];
-    f32 ideal_yaw;
-    u32 data58;
-    s8 color[3];
-    u8 data5F[5];
-    CtorFlagByte flags64[8];
-    CtorFlagWord flags6C;
-    CtorFlagByte flags70[4];
-    CtorFlagWord flags74;
-    CtorFlagByte flags78[4];
-    u16 value7C;
-    CtorFlagByte flags7E[2];
-    u8 data80[0x14];
-    CtorFlagWord flags94;
-    u8 color98[4];
-} CtorActor;
-typedef struct {
-    s16 marker_id, actor_id;
-    u16 model_id;
-    s16 state;
-    u8 data08[0x10];
-    u16 value18;
-    u8 data1A[2];
-    f32 scale;
-    u8 data20[2];
-    u16 value22;
-    s32 flags;
-    u8 data28[4];
-    s32 *draw;
-    u16 value30, value32;
-    u8 data34[8];
-    s32 flags3C;
-    s32 value40;
-} CtorInfo;
-void ml_vec3f_to_vec3i(f32 *param_0, s32 param_1);
-s32 func_80106790(s32);
 typedef struct {
     u8 b70_a : 7;
     u8 f70_01 : 1;
@@ -175,17 +80,6 @@ typedef struct {
     u32 unk10_3 : 2;
     u32 unk10_c : 2;
 } NodeE1510;
-extern void func_8010381C(void);
-extern s32 func_800BF8E4(ObjE1510 *);
-extern void _subaddiefade_entrypoint_9(ObjE1510 *, f32 *);
-extern void _subaddiefade_entrypoint_11(ObjE1510 *, f32 *);
-typedef struct {
-    u8 pad00[0x48];
-    f32 unk48;
-    u8 pad4C[0x2A];
-    u16 unk76 : 9;
-    u16 unk76b : 7;
-} ActorA8C;
 typedef struct {
     u8 pad00[4];
     u32 unk04 : 31;
@@ -195,302 +89,291 @@ typedef struct {
     u32 unk10_19 : 11;
     u32 unk10_b : 10;
 } NodePropE1510;
-extern NodePropE1510 *_gccubesearch_entrypoint_17(s32, s32);
-typedef struct {
-    u8 pad00[0x77];
-    u8 unk77_a : 3;
-    u8 unk77_4 : 1;
-    u8 unk77_b : 4;
-} ActorE1510;
-typedef struct {
-    u8 pad00[2];
-    s16 unk2_a : 5;
-    s16 index : 10;
-    s16 unk2_b : 1;
-    u8 pad04[8];
-    f32 unk0C;
-} PropE1510;
-extern void _gspropctrl_entrypoint_9(void *, s32 *);
-extern s32 _glsplinefind_entrypoint_4(s32 *, s32 *);
-extern s32 _glsplinefind_entrypoint_2(s32 *);
-extern PropE1510 *func_8010556C(ActorE1510 *);
-extern s32 func_800D7520(s32);
-extern f32 func_800C82CC(s32, f32 *);
-void func_80108658(ObjE1510 *p, s32 flags, s32 flags2, NodeE1510 *np);
-void func_80108A8C();
-int func_80108B44(u16 *param_0, u32 param_1, int param_2);
-int func_80108C90(s32 param_0, s32 param_1, s32 param_2, void *param_3);
-ActorE1510 *func_80108DC0(s32 arg0, s32 *position, s32 yaw, s32 arg3, s32 arg4, s32 arg5);
+// TU-NOTE: the .data of this file is defined here in C (formerly asm/data/core2/1EE1510.data.s).
+// Its tables point to functions of this file; IDO schedules some of them differently unless the
+// tables are defined in the same unit. Values are taken from the ROM. D_80124580 is declared as
+// s32[] to match the object (same address).
+extern void func_80108F08();
 
-int func_80107C20()
+CallbackTable D_80124580 = {NULL, NULL, NULL, func_80108F08, NULL};
+
+CallbackTable* func_80107C20(void)
 {
-    return (int) D_80124580;
+    return &D_80124580;
 }
 
-// Generic actor constructor: allocates an actor slot, creates its marker and fills it from an ActorInfo.
-u8 *func_80107C2C(u8 *pos, s32 yaw, u8 *info, s32 entry, u8 *node)
+Actor* func_80107C2C(s32 coords[3], s32 arg1, ActorData* actorData, s32 arg3, Prop* prop)
 {
-    u8 *actor;
-    s32 actor_index;
+    Actor* actor;
+    s32 sp38;
     s32 i;
-    actor = actorList_pushback(&actor_index);
-    ((CtorActor *) actor)->entry = entry;
-    ((ActorStateBits *) (actor + 0x72))->state = *(s16 *) (info + 6);
-    ((CtorActor *) actor)->position[0] = (f32) ((s32 *) pos)[0];
-    ((CtorActor *) actor)->position[1] = (f32) ((s32 *) pos)[1];
-    ((CtorActor *) actor)->position[2] = (f32) ((s32 *) pos)[2];
-    ((CtorActor *) actor)->yaw = (f32) yaw;
-    ((CtorActor *) actor)->ideal_yaw = (f32) yaw;
-    ((CtorActor *) actor)->flags64[1].bits.bit_0 = 1;
-    ((CtorActor *) actor)->scale = 1.0f;
-    ((ActorIdBits *) (actor + 0x6C))->id = *(s16 *) (info + 2);
-    ((CtorActor *) actor)->value34 = 0.f;
-    ((ActorModeBits *) (actor + 0x77))->mode = 0;
-    ((ActorDrawBits *) (actor + 0x7A))->mode = 1;
-    ((CtorActor *) actor)->flags64[1].bits.bit_2 = 1;
-    ((CtorActor *) actor)->value7C = (u16) ((CtorInfo *) info)->value18;
-    if (((CtorInfo *) info)->scale != 0.0f) {
-        ((CtorFlagByte *) (actor + 0x75))->bits.bit_4 = 1;
-    } else {
-        ((CtorFlagByte *) (actor + 0x75))->bits.bit_4 = 0;
+
+    actor = actorList_pushback(&sp38);
+    actor->pointerToSyscallEntry = arg3;
+    actor->unk70_10 = actorData->unk6;
+    actor->position[0] = coords[0];
+    actor->position[1] = coords[1];
+    actor->position[2] = coords[2];
+    actor->rotation[1] = arg1;
+    actor->unk64_16 = 1;
+    actor->scale = 1.0f;
+    actor->unk54 = arg1;
+    actor->unk6C_9 = actorData->unk2;
+    ((f32*)actor->actorData)[7] = 0/*.0f*/;
+    actor->unk74_0 = 0;
+    actor->unk7A_14 = 1;
+    actor->unk64_18 = 1;
+    actor->unk7C = actorData->unk18;
+    if (actorData->unk1C != 0.0f)
+    {
+        actor->unk74_20 = 1;
     }
-    ((CtorDestFlag *) (actor + 0x94))->flag = ((CtorCopyFlag *) (actor + 0x74))->flag;
-    func_80100074(actor, 0, ((CtorInfo *) info)->value30);
-    func_80100074(actor, 1, ((CtorInfo *) info)->value32);
-    // Select the marker representation from the model asset type.
-    if (((CtorInfo *) info)->model_id == 0xFFFF) {
-        *(u8 **) ((s8 *) actor + 0) =
-            func_800EBED4(pos, 1, ((CtorInfo *) info)->marker_id,
-                          (((CtorInfo *) info)->flags & 0x400) ? 1 : 0);
-    } else {
-        *(u8 **) ((s8 *) actor + 0) = func_800EBED4(
-            pos, (func_800D738C(((CtorInfo *) info)->model_id) == 7) ? 0 : 1,
-            ((CtorInfo *) info)->marker_id, (((CtorInfo *) info)->flags & 0x400) ? 1 : 0);
+    else
+    {
+        actor->unk74_20 = 0;
     }
-    ((CtorDestFlag *) (*(u8 **) actor + 0x18))->flag = 1;
-    if (*(s32 **) ((s8 *) info + 0x2C) != 0) {
-        *(s32 **) ((s8 *) *(u8 **) ((s8 *) actor + 0) + 8) = *(s32 **) ((s8 *) info + 0x2C);
-    } else {
-        *(s32 **) ((s8 *) *(u8 **) ((s8 *) actor + 0) + 8) = &func_80107C20;
+    actor->unk94_16 = actor->unk74_20;
+    func_80100074(actor, 0U, actorData->unk30);
+    func_80100074(actor, 1U, actorData->unk32);
+    if (actorData->Model == 0xFFFF)
+    {
+        actor->unk0 = func_800EBED4(coords, 1, actorData->unk0, (actorData->unk24w & 0x400) ? 1 : 0);
     }
-    func_800EC340(*(u8 **) ((s8 *) actor + 0), actor_index);
-    func_800EC360(*(u8 **) ((s8 *) actor + 0), ((CtorInfo *) info)->model_id);
-    func_800EC368(*(u8 **) ((s8 *) actor + 0), ((CtorInfo *) info)->value22);
-    ((CtorFlagByte *) (actor + 0x75))->bits.bit_0 = 1;
-    ((CtorFlagByte *) (actor + 0x75))->bits.bit_3 = *(u16 *) (actor + 0x74);
-    // Transfer ActorInfo options into actor and marker bitfields; high-bit selectors are
-    // passed to func_80102FA0 unchanged.
-    if (func_80102FA0(info, 1) != 0) {
+    else
+    {
+        actor->unk0 = func_800EBED4(coords, func_800D738C(actorData->Model) == 7 ? 0 : 1, actorData->unk0, (actorData->unk24w & 0x400) ? 1 : 0);
+    }
+    actor->unk0->unk18_16 = 1;
+    if (actorData->unk2C_func != NULL)
+    {
+        actor->unk0->unk8 = actorData->unk2C_func;
+    }
+    else
+    {
+        actor->unk0->unk8 = func_80107C20;
+    }
+    func_800EC340(actor->unk0, sp38);
+    func_800EC360(actor->unk0, actorData->Model);
+    func_800EC368(actor->unk0, actorData->unk22);
+    actor->unk74_16 = 1;
+    actor->unk74_19 = ((u16*)actor)[0x74 / 2];
+    if (func_80102FA0(actorData, 1) != 0) {
         _subaddieDll_entrypoint_1(actor);
     }
-    if (func_80102FA0(info, 0x800000) != 0) {
-        ((CtorFlagByte *) (actor + 0x71))->bits.bit_5 = 1;
+    if (func_80102FA0(actorData, 0x800000) != 0) {
+        actor->unk70_21 = 1;
     }
-    if (func_80102FA0(info, 8) != 0) {
-        ((CtorFlagByte *) (actor + 0x70))->bits.bit_0 = 1;
+    if (func_80102FA0(actorData, 8) != 0) {
+        actor->unk70_24 = 1;
     }
-    if (func_80102FA0(info, 0x100) != 0) {
-        ((ActorModeBits *) (actor + 0x77))->mode = 1;
+    if (func_80102FA0(actorData, 0x100) != 0) {
+        actor->unk74_0 = 1;
     }
-    if (func_80102FA0(info, 0x200000) != 0) {
-        ((CtorFlagByte *) (actor + 0x64))->bits.bit_1 = 1;
+    if (func_80102FA0(actorData, 0x200000) != 0) {
+        actor->unk64_25 = 1;
     }
-    if (func_80102FA0(info, 0x04000000) != 0) {
-        ((CtorFlagByte *) (actor + 0x71))->bits.bit_6 = 1;
+    if (func_80102FA0(actorData, 0x04000000) != 0) {
+        actor->unk70_22 = 1;
     }
-    if (func_80102FA0(info, 4) == 0) {
-        ((CtorFlagByte *) (actor + 0x75))->bits.bit_1 = 1;
+    if (func_80102FA0(actorData, 4) == 0) {
+        actor->unk74_17 = 1;
     }
-    if (func_80102FA0(info, 0x100000) == 0) {
-        ((CtorFlagByte *) (actor + 0x71))->bits.bit_4 = 1;
+    if (func_80102FA0(actorData, 0x100000) == 0) {
+        actor->unk70_20 = 1;
     }
-    if (func_80102FA0(info, 0x08000000) != 0) {
-        ((CtorFlagByte *) (actor + 0x71))->bits.bit_2 = 1;
+    if (func_80102FA0(actorData, 0x08000000) != 0) {
+        actor->unk70_18 = 1;
     }
-    if (func_80102FA0(info, 0x80000002) != 0) {
-        *(u8 *) ((s8 *) *(u8 **) ((s8 *) actor + 0) + 0x2A) =
-            (u8) (*(u8 *) ((s8 *) *(u8 **) ((s8 *) actor + 0) + 0x2A) & 0xFFFD);
+    if (func_80102FA0(actorData, 0x80000002) != 0) {
+        actor->unk0->unk28_9 = 0;
     }
-    if (func_80102FA0(info, 0x80000004) != 0) {
-        ((CtorFlagByte *) (actor + 0x64))->bits.bit_7 = 1;
+    if (func_80102FA0(actorData, 0x80000004) != 0) {
+        actor->unk64_31 = 1;
     }
-    if (func_80102FA0(info, 0x80000008) != 0) {
-        ((CtorFlagByte *) (actor + 0x64))->bits.bit_6 = 1;
+    if (func_80102FA0(actorData, 0x80000008) != 0) {
+        actor->unk64_30 = 1;
     }
-    if (func_80102FA0(info, 0x80000400) != 0) {
-        ((CtorFlagByte *) (actor + 0x71))->bits.bit_1 = 1;
+    if (func_80102FA0(actorData, 0x80000400) != 0) {
+        actor->unk70_17 = 1;
     }
-    if (func_80102FA0(info, 0x80001000) != 0) {
-        ((CtorFlagByte *) (actor + 0x71))->bits.bit_0 = 1;
+    if (func_80102FA0(actorData, 0x80001000) != 0) {
+        actor->unk70_16 = 1;
     }
-    if (func_80102FA0(info, 0x80002000) != 0) {
-        ((CtorFlagByte *) (actor + 0x77))->bits.bit_5 = 1;
+    if (func_80102FA0(actorData, 0x80002000) != 0) {
+        actor->unk74_5 = 1;
     }
-    if (func_80102FA0(info, 0x80004000) != 0) {
-        ((CtorFlagByte *) (actor + 0x7E))->bits.bit_5 = 1;
+    if (func_80102FA0(actorData, 0x80004000) != 0) {
+        actor->unk7C_13 = 1;
     }
-    if (func_80102FA0(info, 0x80000100) != 0) {
-        ((CtorFlagByte *) (actor + 0x74))->bits.bit_2 = 1;
+    if (func_80102FA0(actorData, 0x80000100) != 0) {
+        actor->unk74_26 = 1;
     }
-    if (func_80102FA0(info, 0x80100000) != 0) {
-        ((CtorFlagByte *) (actor + 0x75))->bits.bit_7 = 1;
+    if (func_80102FA0(actorData, 0x80100000) != 0) {
+        actor->unk74_23 = 1;
     }
-    if (func_80102FA0(info, 0x80000001) != 0) {
-        ((CtorFlagByte *) (actor + 0x64))->bits.bit_0 = 1;
+    if (func_80102FA0(actorData, 0x80000001) != 0) {
+        actor->unk64_24 = 1;
     }
-    if (func_80102FA0(info, 0x80000010) != 0) {
-        ((CtorFlagByte *) (actor + 0x7B))->bits.bit_1 = 1;
+    if (func_80102FA0(actorData, 0x80000010) != 0) {
+        actor->unk7A_1 = 1;
     }
-    if (func_80102FA0(info, 0x80400000) != 0) {
-        ((CtorFlagByte *) (actor + 0x94))->bits.bit_7 = 1;
+    if (func_80102FA0(actorData, 0x80400000) != 0) {
+        actor->unk94_31 = 1;
     }
-    if (func_80102FA0(info, 0x80800000) != 0) {
-        ((CtorFlagByte *) (actor + 0x94))->bits.bit_6 = 1;
+    if (func_80102FA0(actorData, 0x80800000) != 0) {
+        actor->unk94_30 = 1;
     }
-    if (func_80102FA0(info, 0x80000040) != 0) {
-        ((CtorFlagByte *) (actor + 0x73))->bits.bit_2 = 1;
+    if (func_80102FA0(actorData, 0x80000040) != 0) {
+        actor->unk70_2 = 1;
     }
-    if (func_80102FA0(info, 0x80040000) != 0) {
-        ((CtorFlagByte *) (actor + 0x79))->bits.bit_3 = 1;
+    if (func_80102FA0(actorData, 0x80040000) != 0) {
+        actor->unk79_3 = 1;
     }
-    if (func_80102FA0(info, 0x80200000) != 0) {
-        ((CtorFlagByte *) (actor + 0x95))->bits.bit_1 = 1;
+    if (func_80102FA0(actorData, 0x80200000) != 0) {
+        actor->unk94_17 = 1;
     }
-    if (func_80102FA0(info, 0x84000000) != 0) {
-        ((CtorFlagByte *) (actor + 0x96))->bits.bit_6 = 1;
+    if (func_80102FA0(actorData, 0x84000000) != 0) {
+        actor->unk94_14 = 1;
     }
-    if (func_80102FA0(info, 0x80000080) != 0) {
-        ((CtorFlagByte *) (actor + 0x71))->bits.bit_3 = 1;
+    if (func_80102FA0(actorData, 0x80000080) != 0) {
+        actor->unk70_19 = 1;
     }
-    if (func_80102FA0(info, 0x82000000) != 0) {
-        ((CtorDestFlag *) (actor + 0x94))->flag = 0;
+    if (func_80102FA0(actorData, 0x82000000) != 0) {
+        actor->unk94_16 = 0;
     }
     func_8010A800(actor, 0);
-    if (func_80102FA0(info, 0x800) != 0) {
+    if (func_80102FA0(actorData, 0x800) != 0) {
         func_8010A800(actor, 1);
         func_8010A63C(actor);
     }
-    if (func_80102FA0(info, 0x20000) != 0) {
+    if (func_80102FA0(actorData, 0x20000) != 0)
+    {
         func_8010A800(actor, 2);
-    } else if (func_80102FA0(info, 0x400000) != 0) {
+    }
+    else if (func_80102FA0(actorData, 0x400000) != 0)
+    {
         func_8010A800(actor, 3);
-    } else if (func_80102FA0(info, 0x80008000) != 0) {
+    }
+    else if (func_80102FA0(actorData, 0x80008000) != 0)
+    {
         func_8010A800(actor, 4);
     }
-    if (func_80102FA0(info, 0x80000800) != 0) {
-        ((CtorFlagByte *) (actor + 0x7E))->bits.bit_6 = 0;
-    } else {
-        ((CtorFlagByte *) (actor + 0x7E))->bits.bit_6 = 1;
+    if (func_80102FA0(actorData, 0x80000800) != 0)
+    {
+        actor->unk7C_14 = 0;
     }
-    if (func_80102FA0(info, 0x80000200) != 0) {
-        ((CtorFlagByte *) (actor + 0x65))->bits.bit_0 = 0;
-    } else {
-        ((CtorFlagByte *) (actor + 0x65))->bits.bit_0 = 1;
+    else
+    {
+        actor->unk7C_14 = 1;
     }
-    // Placement node supplies an 11-bit node index and an extra flag.
-    if (node != 0) {
-        ((ActorIdBits *) (actor + 0x6C))->node = ((ActorIdBits *) (node + 0x10))->node;
-        ((CtorFlagByte *) (actor + 0x73))->bits.bit_0 =
-            ((CtorTailSource *) (node + 0x10))->flag;
+    if (func_80102FA0(actorData, 0x80000200) != 0)
+    {
+        actor->unk64_16 = 0;
     }
-    func_80108658(actor, ((CtorInfo *) info)->flags, ((CtorInfo *) info)->flags3C,
-                  node);
-    // Install render and color defaults.
-    ((CtorActor *) actor)->render = 0x4A0021;
-    for (i = 0; i < 3; i++) {
-        ((CtorActor *) actor)->color[i] = 0x63;
+    else
+    {
+        actor->unk64_16 = 1;
     }
-    func_800F31FC(actor + 0x98, 0xFF, 0xFF, 0xFF, 0xFF);
-    if (((CtorInfo *) info)->value40 != 0) {
-        ((CtorFlagByte *) (actor + 0x74))->bits.bit_4 = 1;
-    } else {
-        ((CtorFlagByte *) (actor + 0x74))->bits.bit_4 = 0;
+    if (prop != NULL)
+    {
+        actor->unk6C_21 = prop->unk10_5;
+        actor->unk70_0 = (s32)prop->unk12_1;
     }
-    ((CtorFlagByte *) (actor + 0x74))->bits.bit_3 = 1;
-    func_80102424(actor, (u32) *(u16 *) ((s8 *) actor + 0x72) >> 0xA);
+    func_80108658(actor, actorData->unk24w, actorData->unk3Cw, prop);
+    actor->unk14 = 0x4A0021;
+    for (i = 0; i < 3; i++)
+    {
+        actor->unk5C[i] = 0x63;
+    }
+    func_800F31FC(&actor->unk98, 0xFF, 0xFF, 0xFF, 0xFF);
+    actor->unk74_28 = actorData->eventHandler != 0 ? 1 : 0;
+    actor->unk74_27 = 1;
+    func_80102424(actor, actor->unk70_10);
     func_80103930(actor);
     func_8010A3E8(actor, 1.0f);
     func_80106E88(actor);
-    func_80104F2C(actor, func_80102FA0(info, 0x40000000), func_80102FA0(info, 0x10));
-    if (func_800BEC1C() != 0) {
+    func_80104F2C(actor, func_80102FA0(actorData, 0x40000000), func_80102FA0(actorData, 0x10));
+    if (func_800BEC1C() != 0)
+    {
         _subaddiezone_entrypoint_0(actor);
     }
+
     return actor;
 }
 
-s32 func_80108454(s32 actor_id, s32 pos, s32 yaw)
+Actor* func_80108454(PropId arg0, s32* arg1, s32 arg2)
 {
-    func_80108C90(actor_id, pos, yaw, 0);
+	return func_80108C90(arg0, arg1, (u32)arg2, NULL);
 }
 
-int func_80108474(s32 actor_id, s32 src_pos, s32 yaw)
+Actor* func_80108474(u32 arg0, f32* arg1, s32 arg2)
 {
-    f32 pos[3];
-    ml_vec3f_to_vec3i(pos, src_pos);
-    func_80108C90(actor_id, pos, yaw, 0);
+    s32 coords[3];
+
+    ml_vec3f_to_vec3i(coords, arg1);
+    return func_80108C90(arg0, coords, arg2, NULL);
 }
 
-s32 func_801084B0(s32 actor_id, s32 **ref)
+Actor* func_801084B0(s32 arg0, Actor** arg1)
 {
-    s32 result;
-    s32 saved;
-    f32 pos[3];
-    s32 *p;
+    Actor* actor;
+    Unk80132ED0* marker;
+    s32 coords[3];
 
-    p = *ref;
-    saved = *p;
-    ml_vec3f_to_vec3i(pos, p + 1);
-    result = func_80108C90(actor_id, pos, (s32) *(f32 *) ((s8 *) *ref + 0x48), 0);
-    *ref = (s32 *) func_80106790(saved);
-    return result;
+    marker = (*arg1)->unk0;
+    ml_vec3f_to_vec3i(coords, (*arg1)->position);
+    actor = func_80108C90(arg0, coords, (s32)(*arg1)->rotation[1], NULL);
+    *arg1 = func_80106790(marker);
+    return actor;
 }
 
-s32 func_80108528(s32 actor_id, s32 src_pos, s32 yaw, s32 **ref)
+Actor* func_80108528(s32 arg0, f32 arg1[3], s32 arg2, Actor** arg3)
 {
-    s32 saved;
-    s32 result;
+    Unk80132ED0* marker;
+    Actor* actor;
 
-    saved = **ref;
-    result = func_80108474(actor_id, src_pos, yaw);
-    *ref = (s32 *) func_80106790(saved);
-    return result;
+    marker = (*arg3)->unk0;
+    actor = func_80108474(arg0, arg1, arg2);
+    *arg3 = func_80106790(marker);
+    return actor;
 }
 
-void func_8010856C(s32 actor_id, u8 *src_pos, u8 *params)
+Actor* func_8010856C(s32 arg0, f32 arg1[3], f32* arg2)
 {
-    s8 unk_0[8];
-    s32 unk_1;
+    Actor* actor;
+    s32 coords[3];
 
-    ml_vec3f_to_vec3i((s32 *) ((u8 *) &unk_1 - 4), src_pos);
-    *(f32 *) ((u8 *) func_80108DC0(actor_id, (s32 *) ((u8 *) &unk_1 - 4),
-                                   (s32) *(f32 *) (params + 4), 0, 0, 0) +
-              0x44) = *(f32 *) params;
+    ml_vec3f_to_vec3i(coords, arg1);
+    actor = func_80108DC0(arg0, coords, (s32)arg2[1], 0, 0, NULL);
+    actor->rotation[0] = arg2[0];
+    return actor;
 }
 
-int func_801085CC(enum actor_e actor_id, s16 src_pos[3], s32 yaw)
+Actor* func_801085CC(s32 arg0, s16 arg1[3], s32 arg2)
 {
-    s32 pos[3];
-    int i;
-    for (i = 0; i < 3; i++) {
-        pos[i] = src_pos[i];
+    s32 coords[3];
+    s32 i;
+
+    for (i = 0; i < 3; i++)
+    {
+        coords[i] = arg1[i];
     }
-
-    return func_80108C90(actor_id, &pos, yaw, 0);
+    return func_80108C90(arg0, coords, arg2, NULL);
 }
 
-int func_80108618(s32 actor, s32 game_flag)
+s32 func_80108618(Actor* arg0, s32 arg1)
 {
-    // Matching: "| 0" needed for the match.
-    if (flag_getValue(game_flag | 0)) {
-        actor_mark_delete(actor);
-        return 1;
+    if (flag_getValue(arg1))
+    {
+        actor_mark_delete(arg0);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 // Sets the f7B bits from the spawn flags and the placement node.
 // Matching: the line breaks in this function are needed for the match.
-void func_80108658(ObjE1510 *p, s32 flags, s32 flags2, NodeE1510 *np)
+void func_80108658_impl(ObjE1510 *p, s32 flags, s32 flags2, NodeE1510 *np)
 {
     p->f96 = 0;
     p->u74.b.f74 = p->f96; p->u74.b.f77 = p->f96; p->u78.b.f7B = p->f96;
@@ -532,150 +415,143 @@ void func_80108658(ObjE1510 *p, s32 flags, s32 flags2, NodeE1510 *np)
         }
     }
     if (p->u78.b.f7B != 0 && p->u70.w.f73_08) {
-        func_8010381C();
+        func_8010381C(p);
     }
 }
 
 // Matching: the line breaks in this function are needed for the match.
-void func_801088A8(ObjE1510 *actor, s32 flags, s32 flags2, s32 node)
+void func_801088A8(Actor* actor, s32 flags, s32 flags2, Prop* node)
 {
-    actor->f96 = 0;
-    actor->u74.b.f74 = actor->f96; actor->u74.b.f77 = actor->f96; actor->u78.b.f7B = actor->f96;
-    if (func_800BF8E4(actor) != 0) {
-        func_80108658(actor, flags, flags2, node);
+    ((ObjE1510 *)actor)->f96 = 0;
+    ((ObjE1510 *)actor)->u74.b.f74 = ((ObjE1510 *)actor)->f96; ((ObjE1510 *)actor)->u74.b.f77 = ((ObjE1510 *)actor)->f96; ((ObjE1510 *)actor)->u78.b.f7B = ((ObjE1510 *)actor)->f96;
+    if (func_800BF8E4(((ObjE1510 *)actor)) != 0) {
+        func_80108658(((ObjE1510 *)actor), flags, flags2, ((s32)node));
     }
 }
 
-void func_80108944(ObjE1510 *dst, ObjE1510 *src)
+void func_80108944(Actor* arg0, Actor* arg1)
 {
-    s32 mode;
-    s32 extra;
-    f32 tmp[3];
+    s32 flags;
+    s32 flags2;
+    s32 color[3];
 
-    extra = 0;
-    mode = 0;
-    switch (src->u78.b.f7B) {
+    flags2 = 0;
+    flags = 0;
+    switch (arg1->unk7A_6)
+    {
         case 1:
-            mode = 0x10000000;
+            flags = 0x10000000;
             break;
         case 2:
-            mode = 0x20000000;
+            flags = 0x20000000;
             break;
         case 3:
-            mode = 0x30000000;
+            flags = 0x30000000;
+            break;
     }
-    if (src->u74.w.f77) {
-        mode |= 0x2000;
+    if (arg1->unk74_6)
+    {
+        flags |= 0x2000;
     }
-    if (src->u78.w.g7B) {
-        dst->u78.b.g7B = 1;
-        _subaddiefade_entrypoint_9(src, tmp);
-        _subaddiefade_entrypoint_11(dst, tmp);
+    if (arg1->unk78_1)
+    {
+        arg0->unk78_1 = 1;
+        _subaddiefade_entrypoint_9(arg1, color);
+        _subaddiefade_entrypoint_11(arg0, color);
     }
-    if (src->f96) {
-        extra = 0x80080000;
+    if (arg1->unk94_15)
+    {
+        flags2 = 0x80080000;
     }
-    func_80108658(dst, mode, extra, 0);
+    func_80108658(arg0, flags, flags2, NULL);
 }
 
-int func_80108A30(s32 actor_id, s32 *pos, s32 yaw, s32 unk_0)
+void func_80108A30(s32 arg0, s32* arg1, f32 arg2, s32 arg3)
 {
-    // Matching: "| 0" needed for the match.
-    _chbaddiesetup_entrypoint_6(&func_80108A8C, actor_id | 0, pos[0], pos[1], pos[2],
-                                yaw, unk_0);
+    _chbaddiesetup_entrypoint_6(func_80108A8C, arg0, arg1[0], arg1[1], arg1[2], *(s32*)&arg2, arg3);
 }
 
-void func_80108A8C(actor_id, x, y, z, yaw, unk_0) s32 actor_id;
-s32 x;
-s32 y;
-s32 z;
-s32 yaw;
-s32 unk_0;
+void func_80108A8C(s32 arg0, s32 x, s32 y, s32 z, s32 arg4, s32 arg5)
 {
     f32 pos[3];
-    f32 yaw_f;
-    ActorA8C *actor;
-    pos[0] = reinterpret_cast(f32, x);
-    pos[1] = reinterpret_cast(f32, y);
-    pos[2] = reinterpret_cast(f32, z);
-    yaw_f = reinterpret_cast(f32, yaw);
-    actor = func_80108474(actor_id, pos, (s32) yaw_f);
-    if (actor != NULL) {
-        actor->unk48 = yaw_f;
-        actor->unk76 = unk_0;
+    f32 yaw;
+    Actor* actor;
+
+    yaw = *(f32*)&arg4;
+    pos[0] = *(f32*)&x;
+    pos[1] = *(f32*)&y;
+    pos[2] = *(f32*)&z;
+    actor = func_80108474(arg0, pos, yaw);
+    if (actor != NULL)
+    {
+        actor->rotation[1] = yaw;
+        actor->unk74_7 = arg5;
     }
 }
 
-void func_80108B04(u8 **setup, s32 arg)
+void func_80108B04(Actor* arg0, u32 arg1)
 {
-    u8 **setup_copy;
-    setup_copy = setup;
-    // Matching: if (1) wrapper needed for the match.
-    if (1) {
-        _chbaddiesetup_entrypoint_3(&func_80108B44, *setup_copy, arg,
-                                    (u32) *(u16 *) (*setup + 0x12) >> 1);
-    }
+    _chbaddiesetup_entrypoint_3(func_80108B44, *(s32*)&arg0->unk0, arg1, arg0->unk0->unk12_1);
 }
 
-int func_80108B44(u16 *actor, u32 arg, int id)
+void func_80108B44(Unk80132ED0* arg0, s32 arg1, s32 arg2)
 {
-    if (((u32) actor[9] >> 1) == id && func_801069A4(actor)) {
-        func_8010114C(actor, 0x3D, arg);
+    if (arg2 == arg0->unk12_1)
+    {
+        if (func_801069A4(arg0))
+        {
+            func_8010114C(arg0, 0x3D, arg1);
+        }
     }
 }
 
-int func_80108B8C(u16 *actor, u32 arg, int id)
+void func_80108B8C(Unk80132ED0* arg0, s32 arg1, s32 arg2)
 {
-    if (((u32) actor[9] >> 1) == id && func_801069A4(actor)) {
-        func_8010114C(actor, 0x59, arg);
+    if (arg2 == arg0->unk12_1)
+    {
+        if (func_801069A4(arg0))
+        {
+            func_8010114C(arg0, 0x59, arg1);
+        }
     }
 }
 
-void func_80108BD4(u8 **setup, s32 arg)
+void func_80108BD4(Actor* arg0, s32 arg1)
 {
-    u8 **setup_copy;
-    setup_copy = setup;
-    // Matching: if (1) wrapper needed for the match.
-    if (1) {
-        _chbaddiesetup_entrypoint_3(&func_80108B8C, *setup_copy, arg,
-                                    (u32) *(u16 *) (*setup + 0x12) >> 1);
-    }
+    _chbaddiesetup_entrypoint_3(func_80108B8C, *(s32*)&arg0->unk0, arg1, arg0->unk0->unk12_1);
 }
 
-// Despawns every actor whose ActorInfo game flag is set.
 void func_80108C14(void)
 {
-    s32 iter;
-    u16 flag_id;
-    s32 *actor;
-    actor = actorList_getLast(&iter);
-    if (actor != 0) {
-        do {
-            // Matching: ^ 0 needed for the match.
-            flag_id = *(u16 *) ((char *) actor_getActorData(actor) + 0x20) ^ 0;
-            if ((flag_id != 0) && (flag_getValue(flag_id & 0xFFFF) != 0)) {
-                actor_mark_delete(actor);
-                func_800819B4(*(s32 *) ((char *) actor + 0x10));
-            }
-            actor = actorList_getNext(&iter);
-        } while (actor != 0);
+    s32 index;
+    Actor* actor;
+    ActorData* data;
+
+    for (actor = actorList_getLast(&index); actor != NULL; actor = actorList_getNext(&index))
+    {
+        data = actor_getActorData(actor);
+        if (data->unk20 != 0 && flag_getValue(data->unk20))
+        {
+            actor_mark_delete(actor);
+            func_800819B4(actor->pointerToSyscallEntry);
+        }
     }
 }
 
-// Spawns an actor by id through the spawn callback (+0x38) of its descriptor.
-int func_80108C90(s32 actor_id, s32 pos, s32 yaw, void *arg)
+Actor* func_80108C90(PropId prop, s32* coords, u32 arg2, Prop* arg3)
 {
-    s32 info_getter;
-    s32 info;
-    info_getter = _gemarkersDll_entrypoint_0(actor_id);
-    if (!info_getter)
-        return 0;
-    info = ((s32(*)(void)) info_getter)();
-    return ((s32(*)(s32, s32, s32, s32, void *)) *
-            (s32 **) ((char *) info + 0x38))(pos, yaw, info, info_getter, arg);
+	ActorData* (*temp_v0_2)(void);
+	ActorData* actorData;
+	temp_v0_2 = (ActorData * (*)(void))_gemarkersDll_entrypoint_0(prop);
+	if (temp_v0_2 == NULL)
+	{
+		return NULL;
+	}
+	actorData = temp_v0_2();
+	return actorData->unk38_func(coords, arg2, actorData, temp_v0_2, arg3);
 }
 
-NodePropE1510 *func_80108CF4(s32 node_id)
+Prop* func_80108CF4(s32 node_id)
 {
     NodePropE1510 *node;
     u32 first;
@@ -691,41 +567,38 @@ NodePropE1510 *func_80108CF4(s32 node_id)
     return ((first == 1) || (node == NULL) || (node->bit0 == 1)) ? NULL : node;
 }
 
-// Spawns an actor by id and attaches it to a spline.
-ActorE1510 *func_80108DC0(s32 actor_id, s32 *position, s32 yaw, s32 node_id, s32 unk_0, s32 arg)
+Actor* func_80108DC0(PropId arg0, s32* arg1, u32 arg2, s32 arg3, s32 arg4, Prop* arg5)
 {
-    ActorE1510 *actor;
+    Actor* actor;
     s32 index;
-    void *node;
-    s32 node_pos[3];
-    f32 pos_f[3];
-    PropE1510 *prop;
+    Prop* prop;
+    s32 propPos[3];
+    f32 pos[3];
+    Unk80105494* record;
 
-    actor = func_80108C90(actor_id, position, yaw, arg);
-    if (actor != NULL) {
-        node = func_80108CF4(node_id);
-        if (node != NULL) {
-            _gspropctrl_entrypoint_9(node, node_pos);
-            index = _glsplinefind_entrypoint_4(position, node_pos);
-        } else {
-            index = _glsplinefind_entrypoint_2(position);
+    actor = func_80108C90(arg0, arg1, arg2, arg5);
+    if (actor != NULL)
+    {
+        prop = func_80108CF4(arg3);
+        if (prop != NULL)
+        {
+            _gspropctrl_entrypoint_9(prop, propPos);
+            index = _glsplinefind_entrypoint_4(arg1, propPos);
         }
-        if (index >= 0) {
-            prop = func_8010556C(actor);
-            prop->index = index;
-            pos_f[0] = (f32) position[0];
-            pos_f[1] = (f32) position[1];
-            pos_f[2] = (f32) position[2];
-            prop->unk0C = func_800C82CC(func_800D7520(index), pos_f);
-            actor->unk77_4 = 1;
+        else
+        {
+            index = _glsplinefind_entrypoint_2(arg1);
+        }
+        if (index >= 0)
+        {
+            record = func_8010556C(actor);
+            record->unk2_1 = index;
+            pos[0] = arg1[0];
+            pos[1] = arg1[1];
+            pos[2] = arg1[2];
+            record->unkC = func_800C82CC(func_800D7520(index), pos);
+            actor->unk74_4 = 1;
         }
     }
     return actor;
 }
-
-// TU-NOTE: the .data of this file is defined here in C (formerly asm/data/core2/1EE1510.data.s).
-// Its tables point to functions of this file; IDO schedules some of them differently unless the
-// tables are defined in the same unit. Values are taken from the ROM. D_80124580 is declared as
-// s32[] to match the object (same address).
-extern void func_80108F08();
-s32 D_80124580[8] = {0x0, 0x0, 0x0, (u32) func_80108F08, 0x0, 0x0, 0x0, 0x0};

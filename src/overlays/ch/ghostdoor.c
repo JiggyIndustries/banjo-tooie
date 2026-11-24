@@ -1,123 +1,85 @@
-// Witchyworld train-station door (the 'ghost' door): a two-leaf door that opens when flag 0x96
-// is set, plus its switch, which sets the flag and on message 7 notifies the door (actor 0x344).
 #include "ch/ghostdoor.h"
 
-extern int D_80800220_chghostdoor[];
-extern int D_80800268_chghostdoor[];
-extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
-extern void _chdoormake_entrypoint_5(Actor *, f32);
-extern void _chdoormake_entrypoint_6(Actor *, f32);
-extern void func_80103140(Actor *, u16, u16);
-extern void _capod_entrypoint_13(Unk80132ED0 *, Unk80132ED0 *, u32, u32);
+extern u8 D_8011A248[];
 
-int *chghostdoor_entrypoint_0()
+void func_80800018_chghostdoor(Actor* arg0);
+s32 func_808000F4_chghostdoor(Actor* arg0, s32 msg, s32 arg2);
+void func_80800190_chghostdoor(s32 arg0);
+s32 func_808001BC_chghostdoor(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800220_chghostdoor = {172, 836, 0xFFFF, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800018_chghostdoor, func_80107C2C,
+    {{-32760, 11266}}, func_808000F4_chghostdoor, 0, 0};
+ActorData D_80800268_chghostdoor = {835, 840, 0x86D, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, NULL, 0, 0, func_80800190_chghostdoor,
+    func_80107C2C, {{-32760, 11282}}, func_808001BC_chghostdoor, 0, 0};
+
+ActorData* chghostdoor_entrypoint_0()
 {
     return &D_80800220_chghostdoor;
 }
-
-int chghostdoor_entrypoint_1()
+ActorData* chghostdoor_entrypoint_1()
 {
-    return (int) &D_80800268_chghostdoor;
+    return &D_80800268_chghostdoor;
 }
 
-// Witchyworld station door: two leaves, opens when flag 0x96 is set.
-void func_80800018_chghostdoor(Actor *actor)
+void func_80800018_chghostdoor(Actor* arg0)
 {
-    f32 yaw;
-    s32 mirrored;
-    yaw = actor->rotation[1];
-    mirrored = 0;
-    if (((u32) *(u16 *) ((u8 *) actor + 0x76) >> 7) == 50) {
-        mirrored = 1;
-        yaw += 180.0f;
+    f32 angle;
+    s32 isAlt;
+
+    angle = arg0->rotation[1];
+    isAlt = FALSE;
+    if (arg0->unk74_7 == 0x32) {
+        isAlt = TRUE;
+        angle += 180.0f;
     }
-    ml_vec3f_clear(actor->position);
-    func_80103014(actor);
-    if (_chdoormake_entrypoint_3(actor, yaw, 0.0f, 650.0f, 0x20, 0x96)) {
-        _chdoormake_entrypoint_5(actor, 3.5f);
-        _chdoormake_entrypoint_6(actor, 2.0f);
-        if (mirrored)
-            _chdoormake_entrypoint_8(actor, 15);
+    ml_vec3f_clear(arg0->position);
+    func_80103014(arg0);
+    if (_chdoormake_entrypoint_3(arg0, angle, 0.0f, 650.0f, 0x20, 0x96)) {
+        _chdoormake_entrypoint_5(arg0, 3.5f);
+        _chdoormake_entrypoint_6(arg0, 2.0f);
+        if (isAlt) {
+            _chdoormake_entrypoint_8(arg0, 0xF);
+        }
     }
-    if (flag_getValue(0x96))
-        actor_mark_delete(actor);
+    if (flag_getValue(FLAG_096_STATION_UNLOCKED_WW)) {
+        actor_mark_delete(arg0);
+    }
 }
 
-s32 func_808000F4_chghostdoor(Actor *actor, s32 msg, s32 payload)
+s32 func_808000F4_chghostdoor(Actor* arg0, s32 msg, s32 arg2)
 {
-    s32 model_id;
+    s32 sfx;
+
     switch (msg) {
         case 0x95:
-            model_id = actor->unk74_7 == 0x32 ? 0x782 : 0x783;
-            func_80103140(actor, model_id, *(u16 *) ((u8 *) actor->unk0 + 0x16));
+            sfx = (arg0->unk74_7 == 0x32) ? 0x782 : 0x783;
+            func_80103140(arg0, (u16)sfx, arg0->unk0->unk16);
             break;
+
         case 0x9D:
-            actor_mark_delete(actor);
-            return 1;
+            actor_mark_delete(arg0);
+            return TRUE;
     }
-    return _chdoor_entrypoint_1(actor, msg, payload);
+    return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
 
-// Switch that sets FLAG_096_STATION_UNLOCKED_WW.
-void func_80800190_chghostdoor(s32 actor)
+void func_80800190_chghostdoor(s32 arg0)
 {
-    _chswitch_entrypoint_7(actor, FLAG_096_STATION_UNLOCKED_WW);
-    _chswitch_entrypoint_9(actor);
+    _chswitch_entrypoint_7(arg0,FLAG_096_STATION_UNLOCKED_WW);
+    _chswitch_entrypoint_9(arg0);
 }
 
-// Switch pressed: camera shot and tells the door (actor 0x344).
-s32 func_808001BC_chghostdoor(Actor *actor, s32 msg, s32 payload)
+s32 func_808001BC_chghostdoor(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 7:
-            _capod_entrypoint_13(actor->unk0, NULL, 5, 0x10);
+            _capod_entrypoint_13(arg0->unk0, NULL, 5, 0x10);
             event_sendToActorsOfType(0x344, 7, 0);
             break;
         default:
-            return _chswitch_entrypoint_10(actor, msg, payload);
+            return _chswitch_entrypoint_10(arg0, msg, arg2);
     }
-    return 1;
+    return TRUE;
 }
-
-extern void _chdoor_entrypoint_0();
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-extern u8 D_8011A248[];
-extern void _chswitch_entrypoint_6();
-int D_80800220_chghostdoor[18] = {0xAC0344,
-                                  -0xFFFF,
-                                  0x0,
-                                  (u32) _chdoor_entrypoint_0,
-                                  (u32) func_80105834,
-                                  (u32) func_80101870,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0xC00,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  (u32) func_80800018_chghostdoor,
-                                  (u32) func_80107C2C,
-                                  -0x7FF7D3FE,
-                                  (u32) func_808000F4_chghostdoor,
-                                  0x0};
-int D_80800268_chghostdoor[18] = {0x3430348,
-                                  0x86D0001,
-                                  (u32) &D_8011A248,
-                                  (u32) _chswitch_entrypoint_6,
-                                  (u32) func_80105834,
-                                  (u32) func_80101870,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0x4000080C,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  (u32) func_80800190_chghostdoor,
-                                  (u32) func_80107C2C,
-                                  -0x7FF7D3EE,
-                                  (u32) func_808001BC_chghostdoor,
-                                  0x0};

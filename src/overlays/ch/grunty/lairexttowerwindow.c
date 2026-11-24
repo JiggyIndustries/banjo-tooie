@@ -1,79 +1,50 @@
-// Possibly a window of the tower outside Gruntilda's lair: it breaks apart on message 0x40 and
-// emits a particle burst and sound on message 0x90; no update logic of its own.
-#include "common.h"
+#include "ch/grunty/lairexttowerwindow.h"
 
-extern u8 D_808000D0_chgruntylairexttowerwindow[];
-extern u8 D_8080013C_chgruntylairexttowerwindow[];
-extern int D_80800150_chgruntylairexttowerwindow[];
-int func_80800070_chgruntylairexttowerwindow();
+void func_80800070_chgruntylairexttowerwindow(Actor* arg0);
 
-void func_80800000_chgruntylairexttowerwindow(s32 arg0)
+void func_80800000_chgruntylairexttowerwindow(s32 arg0);
+s32 func_80800008_chgruntylairexttowerwindow(Actor* arg0, s32 arg1, s32 arg2);
+
+s32 D_808000D0_chgruntylairexttowerwindow = 0x610001D;
+s32 D_808000D4_chgruntylairexttowerwindow[26] = {0x9DD002B, 0x2000300, 0x220180,
+    0x2000480, 0x6000015, 0x26, 0x190000, 0x7002D, 0x320064, 0x20DEA7, 0x71C0000A,
+    0xFF9C0019, 0xFF9C0064, 0x4B0064, 0x61A1910, 0x1D06A0, 0x14002D, 0x1900258, 0x1BFCE0,
+    0xFDA80022, 0xB300CC, 0xB300B3, 0x1E0032, 0x32000D, 0x4B191A, 0};
+s32 D_8080013C_chgruntylairexttowerwindow = 0x130413;
+s32 D_80800140_chgruntylairexttowerwindow[4] = {0xA00E6, 0x166D60, 0x104E2, 0x9C40000};
+ActorData D_80800150_chgruntylairexttowerwindow = {172, 907, 0x682, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
+    0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800000_chgruntylairexttowerwindow,
+    func_80107C2C, {{-32768, 10240}}, func_80800008_chgruntylairexttowerwindow, 0,
+    0};
+
+void func_80800000_chgruntylairexttowerwindow(s32 arg0) 
 {
 }
 
-// Message 0x40 blows the window apart; 0x90 emits a particle burst and a sound.
-s32 func_80800008_chgruntylairexttowerwindow(Actor *actor, s32 message, s32 unk_2)
+s32 func_80800008_chgruntylairexttowerwindow(Actor* arg0, s32 arg1, s32 arg2)
 {
-    switch (message) {
-        case 0x40:
-            _chexploder_entrypoint_3(actor, actor->position, 0xC);
-            break;
-        case 0x90:
-            func_80800070_chgruntylairexttowerwindow(actor);
-            break;
-        default:
-            return 0;
+    switch (arg1)
+    {
+    case 0x40:
+        _chexploder_entrypoint_3(arg0, arg0->position, 0xCU);
+        break;
+    case 0x90:
+        func_80800070_chgruntylairexttowerwindow(arg0);
+        break;
+    default:
+        return 0;
     }
     return 1;
 }
 
-// Particle burst and sound at the window position.
-int func_80800070_chgruntylairexttowerwindow(actor)
-Actor *actor;
+void func_80800070_chgruntylairexttowerwindow(Actor* arg0)
 {
-    func_800BABB8(0, (s32 *) ((char *) actor + 0x4), (s32 *) ((char *) actor + 0x4),
-                  *(s32 *) ((char *) actor + 0x38), &D_808000D0_chgruntylairexttowerwindow);
-    func_800C4AF0((s32 *) ((char *) actor + 0x4), &D_8080013C_chgruntylairexttowerwindow);
+    func_800BABB8(0, arg0->position, arg0->position, arg0->scale, &D_808000D0_chgruntylairexttowerwindow);
+    func_800C4AF0(arg0->position, &D_8080013C_chgruntylairexttowerwindow);
 }
 
-int chgruntylairexttowerwindow_entrypoint_0()
+
+ActorData* chgruntylairexttowerwindow_entrypoint_0()
 {
     return &D_80800150_chgruntylairexttowerwindow;
 }
-
-extern void func_80102EC0();
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-u8 D_808000D0_chgruntylairexttowerwindow[108] = {
-    0x6,  0x10, 0x0, 0x1D, 0x9,  0xDD, 0x0,  0x2B, 0x2, 0x0,  0x3,  0x0,  0x0,  0x22, 0x1,  0x80,
-    0x2,  0x0,  0x4, 0x80, 0x6,  0x0,  0x0,  0x15, 0x0, 0x0,  0x0,  0x26, 0x0,  0x19, 0x0,  0x0,
-    0x0,  0x7,  0x0, 0x2D, 0x0,  0x32, 0x0,  0x64, 0x0, 0x20, 0xDE, 0xA7, 0x71, 0xC0, 0x0,  0xA,
-    0xFF, 0x9C, 0x0, 0x19, 0xFF, 0x9C, 0x0,  0x64, 0x0, 0x4B, 0x0,  0x64, 0x6,  0x1A, 0x19, 0x10,
-    0x0,  0x1D, 0x6, 0xA0, 0x0,  0x14, 0x0,  0x2D, 0x1, 0x90, 0x2,  0x58, 0x0,  0x1B, 0xFC, 0xE0,
-    0xFD, 0xA8, 0x0, 0x22, 0x0,  0xB3, 0x0,  0xCC, 0x0, 0xB3, 0x0,  0xB3, 0x0,  0x1E, 0x0,  0x32,
-    0x0,  0x32, 0x0, 0xD,  0x0,  0x4B, 0x19, 0x1A, 0x0, 0x0,  0x0,  0x0};
-u8 D_8080013C_chgruntylairexttowerwindow[20] = {0x0,  0x13, 0x4,  0x13, 0x0,  0xA, 0x0,
-                                                0xE6, 0x0,  0x16, 0x6D, 0x60, 0x0, 0x1,
-                                                0x4,  0xE2, 0x9,  0xC4, 0x0,  0x0};
-int D_80800150_chgruntylairexttowerwindow[20] = {0xAC038B,
-                                                 0x6820001,
-                                                 0x0,
-                                                 (u32) func_80102EC0,
-                                                 (u32) func_80105834,
-                                                 (u32) func_80101870,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0,
-                                                 0x800,
-                                                 0x0,
-                                                 (u32) func_80108ED0,
-                                                 0x0,
-                                                 (u32) func_80800000_chgruntylairexttowerwindow,
-                                                 (u32) func_80107C2C,
-                                                 -0x7FFFD800,
-                                                 (u32) func_80800008_chgruntylairexttowerwindow,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0};

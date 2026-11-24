@@ -1,273 +1,262 @@
-// Degree-based yaw/pitch math: angles from vectors, shortest signed angle difference,
-// turning toward a target (max step or damped), XZ cross/sin, and a facing-relative velocity map.
 #include "core2/1ECB0F0.h"
 
-extern f32 func_80013AAC(f32);
-extern f32 func_80013B7C(f32, f32);
-extern f32 func_80013B70(f32, f32, f32);
-extern void ml_vec3f_clear(f32 *);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 ml_vec3f_magnitude(s32);
-extern s32 ml_vec3f_cross_product(s32 *, s32, s32 *);
-extern f32 mlAbsF(f32);
-extern void ml_absNormalizeAngle_f(f32);
-f32 ml_normalizeAngle_f(f32 param_0);
-
-// Absolute value of the arc function (func_80013AAC) of the input.
-f32 func_800F1800(f32 value)
+f32 func_800F1800(f32 a0)
 {
-    return mlAbsF(func_80013AAC(value));
+    return mlAbsF(func_80013AAC(a0));
 }
 
-// Pitch from one point to another.
-f32 func_800F1828(f32 *from, f32 *to)
-{
-    float xz_dist_sq;
-    f32 dy;
-    f32 dx;
-    f32 dz;
-    dx = to[0] - from[0];
-    dy = to[1] - from[1];
-    dz = to[2] - from[2];
-    xz_dist_sq = (dx * dx) + (dz * dz);
-    return func_80013B7C(dy, sqrtf(xz_dist_sq));
+f32 func_800F1828(f32* arg0, f32* arg1) {
+    f32 temp_f0;
+    f32 sp18;
+    f32 temp_f2;
+
+    temp_f0 = arg1[0] - arg0[0];
+    sp18 = arg1[1] - arg0[1];
+    temp_f2 = arg1[2] - arg0[2];
+    return func_80013B7C(sp18, sqrtf(SQ(temp_f0) + SQ(temp_f2)));
 }
 
-// Pitch of a vector; returns 0 (and pitch 0) when it has no XZ length.
-s32 func_800F1884(u8 *vec, f32 *out_pitch)
+s32 func_800F1884(f32* arg0, f32* arg1)
 {
-    f32 z;
-    f32 xz_len;
-    f32 x;
-    z = *(f32 *) ((s8 *) vec + 8);
-    x = *(f32 *) ((s8 *) vec + 0);
-    xz_len = sqrtf((z * z) + (x * x));
-    if (xz_len == 0.0f) {
-        *out_pitch = 0.0f;
+    f32 temp_f0_2;
+
+    temp_f0_2 = sqrtf(SQ(arg0[0]) + SQ(arg0[2]));
+    if (temp_f0_2 == 0.0f)
+    {
+        arg1[0] = 0.0f;
         return 0;
     }
-    *out_pitch = func_80013B7C(*(f32 *) ((s8 *) vec + 4), xz_len);
+    arg1[0] = func_80013B7C(arg0[1], temp_f0_2);
     return 1;
 }
 
-// Pitch (angles[0]) and yaw (angles[1]) from one point to another.
-void func_800F18FC(f32 *from, f32 *to, f32 *angles)
-{
-    f32 dx, dy, dz;
-    f32 dist;
+void func_800F18FC(f32* arg0, f32* arg1, f32* arg2) {
+    f32 sp24;
+    f32 sp20;
+    f32 sp1C;
+    f32 sp18;
 
-    dx = to[0] - from[0];
-    dy = to[1] - from[1];
-    dz = to[2] - from[2];
-
-    dist = sqrtf(dx * dx + dz * dz);
-
-    angles[1] = func_80013B70(dx, dz, dist);
-    angles[0] = func_80013B7C(dy, dist);
+    sp24 = arg1[0] - arg0[0];
+    sp20 = arg1[1] - arg0[1];
+    sp1C = arg1[2] - arg0[2];
+    sp18 = sqrtf(SQ(sp24) + SQ(sp1C));
+    arg2[1] = func_80013B70(sp24, sp1C, sp18);
+    arg2[0] = func_80013B7C(sp20, sp18);
 }
 
-// Splits a vector into yaw and magnitude; returns 0 when the XZ length is below 0.01.
-int func_800F1988(f32 *vec, f32 *out_mag, f32 *out_yaw)
+s32 func_800F1988(f32* arg0, f32* arg1, f32* arg2)
 {
-    f32 xz_len;
-    *out_mag = 0.0f;
-    *out_yaw = 0.0f;
-    xz_len = sqrtf(vec[2] * vec[2] + vec[0] * vec[0]);
-    if (xz_len < 0.01f)
+    f32 sp1C;
+
+    arg1[0] = 0.0f;
+    arg2[0] = 0.0f;
+    sp1C = sqrtf(SQ(arg0[2]) + SQ(arg0[0]));
+    if (sp1C < 0.01f)
+    {
         return 0;
-    *out_yaw = func_800F1800(vec[0] / xz_len);
-    if (vec[2] < 0.0f)
-        *out_yaw = 180.0f - *out_yaw;
-    if (vec[0] < 0)
-        *out_yaw = 360.0f - *out_yaw;
-    *out_mag = func_800F1800(xz_len);
+    }
+    arg2[0] = func_800F1800(arg0[0] / sp1C);
+    if (arg0[2] < 0)
+    {
+        arg2[0] = 180.0f - arg2[0];
+    }
+    if (arg0[0] < 0.0f)
+    {
+        arg2[0] = 360.0f - arg2[0];
+    }
+    arg1[0] = func_800F1800(sp1C);
     return 1;
 }
 
-// Yaw (angles[1]) and pitch (angles[0]) of a vector.
-void func_800F1A88(f32 *vec, f32 *angles)
+void func_800F1A88(f32* arg0, f32* arg1)
 {
-    f32 len = sqrtf(vec[0] * vec[0] + vec[2] * vec[2]);
-    angles[1] = func_80013B70(vec[0], vec[2], len);
-    angles[0] = func_80013B7C(vec[1], len);
+    f32 sp1C;
+    f32 temp_f0;
+    f32 temp_f2;
+
+    temp_f0 = arg0[2];
+    temp_f2 = arg0[0];
+    sp1C = sqrtf((SQ(temp_f0)) + (SQ(temp_f2)));
+    arg1[1] = func_80013B70(arg0[0], arg0[2], sp1C);
+    arg1[0] = func_80013B7C(arg0[1], sp1C);
 }
 
-// Same as func_800F1A88, and sets angles[2] to 0.
-void func_800F1AFC(f32 *vec, f32 *angles)
-{
-    f32 len = sqrtf(vec[0] * vec[0] + vec[2] * vec[2]);
-    angles[1] = func_80013B70(vec[0], vec[2], len);
-    angles[0] = func_80013B7C(vec[1], len);
-    angles[2] = 0.0f;
+void func_800F1AFC(f32* arg0, f32* arg1) {
+    f32 sp1C;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f2;
+
+    temp_f0 = arg0[2];
+    temp_f2 = arg0[0];
+    temp_f0_2 = sqrtf((temp_f0 * temp_f0) + (temp_f2 * temp_f2));
+    sp1C = temp_f0_2;
+    arg1[1] = func_80013B70(arg0[0], arg0[2], temp_f0_2);
+    arg1[0] = func_80013B7C(arg0[1], sp1C);
+    arg1[2] = 0.0f;
 }
 
-// Maps a stick-like vector into a velocity relative to the facing yaw.
-int func_800F1B78(f32 *out_vel, f32 *stick, f32 facing_yaw, f32 scale)
-{
-    f32 mag;
-    f32 stick_yaw;
-    f32 abs_diff;
-    f32 yaw_diff;
-    s32 has_dir;
-    ml_vec3f_clear(out_vel);
-    has_dir = func_800F1988(stick, &mag, &stick_yaw);
-    mag *= scale;
-    if (has_dir) {
-        yaw_diff = func_800F1DCC(facing_yaw, stick_yaw);
-        abs_diff = mlAbsF(yaw_diff);
-        out_vel[0] = ml_map_f(abs_diff, 0.0f, 180.0f, mag, -mag);
-        if (abs_diff < 90.0f)
-            out_vel[2] = ml_map_f(abs_diff, 0.0f, 90.0f, 0.0f, mag);
-        else
-            out_vel[2] = ml_map_f(abs_diff, 90.0f, 180.0f, mag, 0.0f);
-        if (yaw_diff < 0.0f)
-            out_vel[2] = -out_vel[2];
-    }
-    return has_dir;
-}
+s32 func_800F1B78(f32* arg0, f32* arg1, f32 arg2, f32 arg3) {
+    f32 sp3C;
+    f32 sp38;
+    f32 sp34;
+    f32 sp30;
+    s32 sp2C;
 
-// Sine of the angle between two vectors.
-f32 func_800F1C98(s32 a, s32 *b)
-{
-    f32 len_a;
-    f32 len_b;
-    s8 _sfpad[8];
-    s32 cross;
+    ml_vec3f_clear(arg0);
+    sp2C = func_800F1988(arg1, &sp3C, &sp38);
+    sp3C *= arg3;
+    if (sp2C != 0)
+    {
 
-    len_a = ml_vec3f_magnitude(a);
-    len_b = ml_vec3f_magnitude((s32) b);
-    ml_vec3f_cross_product(&cross, a, b);
-    return ml_vec3f_magnitude((s32) &cross) / (len_a * len_b);
-}
-
-// Sine of the angle between two vectors in the XZ plane (signed); 0 for near-zero lengths.
-f32 func_800F1CF0(f32 *a, f32 *b)
-{
-    f32 prod;
-    f32 cross_z;
-    f32 abs_cross;
-    f32 len0;
-    f32 denom;
-    f32 len1;
-    len0 = sqrtf((a[2] * a[2]) + (a[0] * a[0]));
-    len1 = sqrtf((b[0] * b[0]) + (b[2] * b[2]));
-    prod = len1 * len0;
-    if (1e-06f < prod) {
-        cross_z = (a[2] * b[0]) - (a[0] * b[2]);
-        abs_cross = mlAbsF(cross_z);
-        // Matching: the redundant assignments to denom are needed for the match.
-        if (prod < abs_cross) {
-            denom = (prod = abs_cross);
+        sp30 = func_800F1DCC(arg2, sp38);
+        sp34 = mlAbsF(sp30);
+        arg0[0] = ml_map_f(sp34, 0.0f, 180.0f, sp3C, -sp3C);
+        if (sp34 < 90.0f)
+        {
+            arg0[2] = ml_map_f(sp34, 0.0f, 90.0f, 0.0f, sp3C);
         }
-        denom = prod;
-        return cross_z / denom;
+        else
+        {
+            arg0[2] = ml_map_f(sp34, 90.0f, 180.0f, sp3C, 0.0f);
+        }
+        if (sp30 < 0.0f)
+        {
+            arg0[2] = -arg0[2];
+        }
+    }
+    return sp2C;
+}
+
+f32 func_800F1C98(f32* arg0, f32* arg1) {
+    f32 sp2C;
+    f32 sp28;
+    f32 sp1C[3];
+
+    sp2C = ml_vec3f_magnitude(arg0);
+    sp28 = ml_vec3f_magnitude(arg1);
+    ml_vec3f_cross_product(sp1C, arg0, arg1);
+    return ml_vec3f_magnitude(sp1C) / (sp2C * sp28);
+}
+
+f32 func_800F1CF0(f32* arg0, f32* arg1) {
+    f32 sp24;
+    f32 sp20;
+    f32 temp_f0_2;
+    f32 sp18;
+
+    sp18 = sqrtf(SQ(arg0[2]) + SQ(arg0[0]));
+    sp24 = sqrtf(SQ(arg1[0]) + SQ(arg1[2])) * sp18;
+    if (sp24 > 0.000001f)
+    {
+        sp20 = (arg0[2] * arg1[0]) - (arg0[0] * arg1[2]);
+        temp_f0_2 = mlAbsF(sp20);
+        if (sp24 < temp_f0_2)
+        {
+            sp24 = temp_f0_2;
+        }
+        return sp20 / sp24;
     }
     return 0.0f;
 }
 
-// Signed shortest angle from `from` to `to`, wrapped by ml_absNormalizeAngle_f.
-// Matching: no return statement, the callee's result is passed through; the copies and chained assignments are needed for the match.
-f32 func_800F1DCC(f32 to, f32 from)
+f32 func_800F1DCC(f32 arg0, f32 arg1)
 {
-    f32 delta;
-    f32 to_copy;
-    f32 from_copy;
-    to_copy = to;
-    from_copy = from;
-
-    from_copy = (delta = (1.0f * to_copy) - (delta = (delta = from_copy)));
-    ml_absNormalizeAngle_f(delta);
+    return ml_absNormalizeAngle_f(arg0 - arg1);
 }
 
-// Yaw from one point to another.
-// Matching: the line breaks in this function are needed for the match.
-f32 func_800F1DF4(f32 from[3], f32 to[3])
+f32 func_800F1DF4(f32* arg0, f32* arg1)
 {
-    f32 dz;
-    float dx;
-    f32 dx_copy;
-    dx = to[0] - from[0]; dz = to[2] - from[2]; dx_copy = dx;
-    return func_80013B7C(dx_copy, dz);
+    return func_80013B7C(arg1[0] - arg0[0], arg1[2] - arg0[2]);
 }
 
-// Yaw between two s16 points (x at +0, z at +4).
-// Matching: no return statement, the callee's result is passed through.
-void func_800F1E28(u8 *from, u8 *to)
+void func_800F1E28(s16* arg0, s16* arg1)
 {
-    func_80013B7C((f32) (*(s16 *) ((s8 *) to + 0) - *(s16 *) ((s8 *) from + 0)),
-                  (f32) (*(s16 *) ((s8 *) to + 4) - *(s16 *) ((s8 *) from + 4)));
+    func_80013B7C((arg1[0] - arg0[0]), (arg1[2] - arg0[2]));
 }
 
-// Yaw from one point to another; returns whether they differ in XZ.
-// Matching: no return statement, the callee's result is passed through.
-s32 func_800F1E6C(f32 from[3], f32 to[3], f32 *out_yaw)
+s32 func_800F1E6C(f32* arg0, f32* arg1, f32* target_yaw)
 {
-    f32 delta[3];
-    ml_getdiff_vec3f(delta, to, from);
-    func_800F1EA4(delta, out_yaw);
+    f32 sp1C[3];
+
+    ml_getdiff_vec3f(sp1C, arg1, arg0);
+    return func_800F1EA4(sp1C, target_yaw);
 }
 
-// Yaw of a vector in the XZ plane; yaw 0 and return 0 for a zero vector.
-s32 func_800F1EA4(f32 vec[3], f32 *out_yaw)
+s32 func_800F1EA4(f32* arg0, f32* arg1)
 {
-    if ((vec[0] != 0.0f) || (vec[2] != 0.0f)) {
-        *out_yaw = func_80013B7C(vec[0], vec[2]);
+    if ((arg0[0] != 0.0f) || ((arg0[2] != 0.0f)))
+    {
+        arg1[0] = func_80013B7C(arg0[0], arg0[2]);
         return 1;
-    } else {
-        *out_yaw = 0.0f;
+    }
+    else
+    {
+        arg1[0] = 0.0f;
         return 0;
     }
 }
 
-// Angle from `ref_yaw` to the yaw from one point to another.
-// Matching: no return statement, the callee's result is passed through.
-void func_800F1F0C(s32 from, s32 to, f32 ref_yaw)
+f32 func_800F1F0C(f32* arg0, f32* arg1, f32 arg2)
 {
-    f32 yaw = func_800F1DF4(from, to);
-    func_800F1DCC(yaw, ref_yaw);
+    return func_800F1DCC(func_800F1DF4(arg0, arg1), arg2);
 }
 
-// Turns `current` toward `target` by at most `max_step`.
-f32 func_800F1F38(f32 current, f32 target, f32 max_step)
+f32 func_800F1F38(f32 arg0, f32 arg1, f32 arg2)
 {
-    f32 delta;
-    if (target == current)
-        return target;
-    delta = func_800F1DCC(target, current);
-    delta = delta > 0.0f ? (delta < max_step ? delta : max_step)
-                         : (-max_step < delta ? delta : -max_step);
-    return ml_normalizeAngle_f(current + delta);
-}
+    f32 var_f0;
+    f32 var_f2;
+    f32 var_f12;
 
-// Turns `current` toward `target` by factor * difference, capped at `max_step`; snaps to `target` inside the dead zone.
-f32 func_800F1FF0(f32 current, f32 target, f32 factor, f32 dead_zone, f32 max_step)
-{
-    f32 step;
-    f32 abs_step;
-
-    step = func_800F1DCC(target, current) * factor;
-    abs_step = mlAbsF(step);
-    if (abs_step < dead_zone) {
-        return target;
+    if (arg1 == arg0)
+    {
+        return arg1;
     }
-    if (max_step < abs_step) {
-        if (step < 0.0f) {
-            step = -max_step;
-        } else {
-            step = max_step;
+    var_f0 = func_800F1DCC(arg1, arg0);
+    if (var_f0 > 0.0f)
+    {
+        var_f2 = MIN(var_f0, arg2);
+        var_f0 = var_f2;
+    }
+    else
+    {
+        var_f12 = MAX(var_f0, -arg2);
+        var_f0 = var_f12;
+    }
+    return ml_normalizeAngle_f(arg0 + var_f0);
+}
+
+f32 func_800F1FF0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
+{
+    f32 sp1C;
+    f32 temp_f0;
+
+    sp1C = func_800F1DCC(arg1, arg0) * arg2;
+    temp_f0 = mlAbsF(sp1C);
+    if (temp_f0 < arg3)
+    {
+        return arg1;
+    }
+    if (arg4 < temp_f0)
+    {
+        if (sp1C < 0.0f)
+        {
+            sp1C = -arg4;
+        }
+        else
+        {
+            sp1C = arg4;
         }
     }
-    return ml_normalizeAngle_f(current + step);
+    return ml_normalizeAngle_f(arg0 + sp1C);
 }
 
-// Absolute angle difference.
-f32 func_800F2094(f32 to, f32 from)
+f32 func_800F2094(f32 arg0, f32 arg1)
 {
-    return mlAbsF(func_800F1DCC(to, from));
+    return mlAbsF(func_800F1DCC(arg0, arg1));
 }
 
-// True when the angle difference is below `tolerance`.
-s32 func_800F20BC(f32 to, f32 from, f32 tolerance)
+s32 func_800F20BC(f32 arg0, f32 arg1, f32 arg2)
 {
-    return func_800F2094(to, from) < tolerance;
+    return func_800F2094(arg0, arg1) < arg2;
 }

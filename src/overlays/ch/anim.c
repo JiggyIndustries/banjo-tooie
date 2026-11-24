@@ -1,133 +1,104 @@
-// Probably an animation-sequence helper for scripted intro/cutscene characters: allocates 60 event
-// slots, plays an/seq sequences and re-triggers the in/antab hook when the animation changes.
-#include "common.h"
+#include "ch/anim.h"
 
-extern void _chanim_entrypoint_0(Unk80132ED0 *, s32);
-typedef union {
-    s32 value;
-    Unk80132ED0 *ptr;
-    f32 fvalue;
-} ChAnimCallbackWord;
-extern void _anseq_entrypoint_2(Actor *, f32, void (*)(Unk80132ED0 *, s32), s32, s32);
-extern void _chanim_entrypoint_1(Unk80132ED0 *, s32, s32);
-extern void _anseq_entrypoint_3(void *, f32, void (*)(Unk80132ED0 *, s32, s32), s32, s32, s32);
-extern void _chanim_entrypoint_2(Unk80132ED0 *, s32, s32);
-extern void _anseq_entrypoint_5(s32);
-typedef struct {
-    s16 seq_handle;
-    s16 pad_2;
-    s32 slots[60];
-    s32 unk_F4;
-    s32 unk_F8;
-} AnimSeqData;
-extern void func_80100074(Actor *, s32, s32);
-extern s16 *actor_getAdditionalMem(s32, s32);
-extern s16 _anseq_entrypoint_6();
-extern void func_800DF758(void *);
-extern void *func_80104248(Actor *);
-
-typedef struct {
-    s16 seq_handle;
-    u8 pad_2[0xF2];
-    s32 antab;
-    s32 anim_id;
-} CodexActorAnimation;
-
-void chanim_entrypoint_0(s32 unused, s32 slot)
+void chanim_entrypoint_0(s32 arg0, s32 arg1)
 {
-    *(s32 *) ((char *) actor_getAdditionalMem(func_80106790(), 0) + (slot * 4) + 4) = 0;
+    AnimData* data;
+
+    data = actor_getAdditionalMem(func_80106790(*(Unk80132ED0**)&arg0), 0);
+    data->unk4[arg1] = 0;
 }
 
-void chanim_entrypoint_1(s32 unused, s32 slot, s32 value)
+void chanim_entrypoint_1(s32 arg0, s32 arg1, s32 arg2)
 {
-    *(s32 *) ((s8 *) actor_getAdditionalMem(func_80106790(), 0) + (slot * 4) + 4) = value;
+    AnimData* data;
+
+    data = actor_getAdditionalMem(func_80106790(*(Unk80132ED0**)&arg0), 0);
+    data->unk4[arg1] = arg2;
 }
 
-void chanim_entrypoint_2(s32 unused, s32 slot, s32 anim_id)
+void chanim_entrypoint_2(s32 arg0, s32 arg1, s32 arg2)
 {
-    s32 actor;
-    s32 *data;
+    Actor* actor;
+    AnimData* data;
 
-    actor = func_80106790();
+    actor = func_80106790(*(Unk80132ED0**)&arg0);
     data = actor_getAdditionalMem(actor, 0);
-    data[slot + 1] = rand_iBounded(0, anim_id + 1);
+    data->unk4[arg1] = rand_iBounded(0, arg2 + 1);
 }
 
-void chanim_entrypoint_3(Actor *actor, f32 anim_time, ChAnimCallbackWord word, s32 arg)
+void chanim_entrypoint_3(s16* arg0, f32 arg1, Unk80132ED0* arg2, s32 arg3)
 {
-    _anseq_entrypoint_2(actor, anim_time, _chanim_entrypoint_0, word.value, arg);
+    _anseq_entrypoint_2(arg0, arg1, _chanim_entrypoint_0, *(s32*)&arg2, arg3);
 }
 
-void chanim_entrypoint_4(void *seq, f32 anim_time, ChAnimCallbackWord word, s32 arg0,
-                         s32 arg1)
+void chanim_entrypoint_4(s16* arg0, f32 arg1, Unk80132ED0* arg2, s32 arg3, s32 arg4)
 {
-    _anseq_entrypoint_3(seq, anim_time, _chanim_entrypoint_1, word.value, arg0, arg1);
+    _anseq_entrypoint_3(arg0, arg1, _chanim_entrypoint_1, *(s32*)&arg2, arg3, arg4);
 }
 
-void chanim_entrypoint_5(void *seq, f32 anim_time, ChAnimCallbackWord word, s32 arg0,
-                         s32 arg1)
+void chanim_entrypoint_5(s16* arg0, f32 arg1, Unk80132ED0* arg2, s32 arg3, s32 arg4)
 {
-    _anseq_entrypoint_3(seq, anim_time, _chanim_entrypoint_2, word.value, arg0, arg1);
+    _anseq_entrypoint_3(arg0, arg1, _chanim_entrypoint_2, *(s32*)&arg2, arg3, arg4);
 }
 
-void chanim_entrypoint_6(s32 actor)
+void chanim_entrypoint_6(Actor* arg0)
 {
-    s16 *data = actor_getAdditionalMem(actor, 0);
-    if (*data != 0) {
-        _anseq_entrypoint_5(*data);
+    AnimData* data;
+
+    data = actor_getAdditionalMem(arg0, 0);
+    if (data->seq != 0) {
+        _anseq_entrypoint_5(data->seq);
     }
-    *data = 0;
+    data->seq = 0;
 }
 
-void chanim_entrypoint_7(Actor *actor, s32 use_seq)
+void chanim_entrypoint_7(Actor* arg0, s32 arg1)
 {
     s32 i;
-    AnimSeqData *data;
+    AnimData* data;
 
-    func_80100074(actor, 0, sizeof(AnimSeqData));
-    data = actor_getAdditionalMem(actor, 0);
-    data->seq_handle = 0;
-    data->unk_F8 = 0;
-    data->unk_F4 = use_seq;
-    for (i = 0; i < 60; i++) {
-        data->slots[i] = 0;
+    func_80100074(arg0, 0, sizeof(AnimData));
+    data = actor_getAdditionalMem(arg0, 0);
+    data->seq = 0;
+    data->unkF8 = 0;
+    data->unkF4 = arg1;
+    for (i = 0; i < 0x3C; i++) {
+        data->unk4[i] = 0;
     }
-    if (data->unk_F4) {
-        data->seq_handle = _anseq_entrypoint_6();
+    if (data->unkF4 != 0) {
+        data->seq = _anseq_entrypoint_6();
     }
 }
 
-void chanim_entrypoint_8(Actor *actor)
+void chanim_entrypoint_8(Actor* arg0)
 {
-    void *data;
-    if (func_80104248(actor) != 0) {
-        data = actor_getAdditionalMem(actor, 0);
-        if (*(short *) data != 0) {
-            func_800DF758((char *) data + 4);
+    AnimData* data;
+
+    if (func_80104248(arg0)) {
+        data = actor_getAdditionalMem(arg0, 0);
+        if (data->seq != 0) {
+            func_800DF758(data->unk4);
         }
     }
 }
 
-// Plays the sequence and re-triggers the antab hook when the anim id changes.
-void chanim_entrypoint_9(Actor *actor)
+void chanim_entrypoint_9(Actor* arg0)
 {
-    int anim_id;
-    CodexActorAnimation *data;
-    int seq;
+    s32 state;
+    AnimData* data;
+    s16* seq;
 
-    data = actor_getAdditionalMem(actor, 0);
-    if (func_80104248(actor)) {
-        if (data->seq_handle) {
-            seq = _anseq_entrypoint_9(data->seq_handle);
-            anim_id = func_801022E4(actor);
-            if (anim_id != data->anim_id) {
-                data->anim_id = anim_id;
-                _anseq_entrypoint_0(seq);
-                if (data->antab) {
-                    _inantab_entrypoint_4(data->antab, actor->unk0, seq, (s16) anim_id);
-                }
+    data = actor_getAdditionalMem(arg0, 0);
+    if (func_80104248(arg0) && data->seq != 0) {
+        seq = _anseq_entrypoint_9(data->seq);
+        state = func_801022E4(arg0);
+        if (state != data->unkF8) {
+            data->unkF8 = state;
+            _anseq_entrypoint_0(seq);
+            if (data->unkF4 != 0) {
+                _inantab_entrypoint_4(data->unkF4, arg0->unk0, seq, state);
             }
-            _anseq_entrypoint_8(seq, func_80104248(actor));
         }
+        _anseq_entrypoint_8(seq, func_80104248(arg0));
     }
 }

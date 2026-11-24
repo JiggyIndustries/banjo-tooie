@@ -1,93 +1,4 @@
-// Banjo-Kazooie skid-turn state: brakes from the previous speed, kicks up dust and snaps the yaw
-// by 180 degrees on exit; jump, crouch and attack inputs can cancel it.
-#include "common.h"
-#include "overlays/ba/playerstate.h"
-#include "core2/anctrl.h"
-
-extern f32 yaw_get(s32);
-extern f32 ml_normalizeAngle_f(f32);
-extern void yaw_set(s32, f32);
-extern void func_8009BF5C(s32, f32);
-extern void baroll_setIdeal(s32, f32);
-extern s32 D_80800360_bsturn[];
-extern AnimCtrl *baanim_getAnimCtrlPtr();
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 func_8009BB18(PlayerState *);
-extern f32 baphysics_get_horizontal_velocity(PlayerState *);
-extern void _badust_entrypoint_3(PlayerState *, f32, f32);
-extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
-
-void bsturn_entrypoint_0(void *player)
-{
-    void *anim_ctrl;
-    float velocity[3];
-
-    anim_ctrl = baanim_getAnimCtrlPtr();
-    anctrl_reset(anim_ctrl);
-    anctrl_setIndex(anim_ctrl, 0xE);
-    anctrl_setDuration(anim_ctrl, 0.3f);
-    func_8008B1C8(anim_ctrl, 0.1f);
-    anctrl_setPlaybackType(anim_ctrl, 1);
-    anctrl_start(anim_ctrl);
-    func_8008CA4C(player, 1);
-    yaw_setUpdateType(player, 1);
-    func_8009D2D8(player, 2);
-    baphysics_set_type(player, 3);
-    func_8009BB24(player, velocity);
-    // Remember the horizontal speed at entry.
-    *(float *) ((char *) player + 0x16C) =
-        sqrtf((velocity[0] * velocity[0]) + (velocity[2] * velocity[2]));
-    func_8009DEC0(player, 0x411, 0x3F733333, 0x3F866666, 0x7530, 0x7D00);
-    *(int *) ((char *) player + 0x15C) = 0;
-}
-
-void bsturn_entrypoint_1(PlayerState *player)
-{
-    s32 next_state = 0;
-
-    baphysics_set_target_horizontal_velocity(
-        player, ml_map_f(anctrl_getAnimTimer(baanim_getAnimCtrlPtr(player)), 0.18f, 1.0f,
-                              player->unk16C, 0.0f));
-    player->unk15C.word++;
-    if (!((s32) player->unk15C.word < 6)) {
-        player->unk15C.word = -1;
-    }
-    // Dust puffs on alternating frames.
-    switch ((s32) player->unk15C.word) {
-        case -1:
-            _badust_entrypoint_3(player, func_8009BB18(player) - 10.0f,
-                                 baphysics_get_horizontal_velocity(player) * 0.88f);
-            break;
-        case 0:
-            _badust_entrypoint_3(player, func_8009BB18(player), baphysics_get_horizontal_velocity(player));
-            break;
-        case 1:
-            _badust_entrypoint_3(player, func_8009BB18(player) + 10.0f,
-                                 baphysics_get_horizontal_velocity(player) * 0.88f);
-    }
-    if (anctrl_isStopped(baanim_getAnimCtrlPtr(player)))
-        next_state = 4;
-    if (bakey_held(player, 1))
-        next_state = 7;
-    if (bakey_pressed(player, 9))
-        next_state = bs_getTypeOfGroundedAttack(player, next_state);
-    if (bakey_pressed(player, 8))
-        next_state = bs_getTypeOfJump(player);
-    bs_setState(player, next_state);
-}
-
-// Snap yaw by 180 degrees.
-void bsturn_entrypoint_2(s32 player)
-{
-    yaw_set(player, ml_normalizeAngle_f(yaw_get(player) - 180.0f));
-    func_8009BF5C(player, 0.0f);
-    baroll_setIdeal(player, 0.0f);
-}
-
-int bsturn_entrypoint_3(s32 index)
-{
-    return D_80800360_bsturn[index];
-}
+#include "bs/turn.h"
 
 // TU-NOTE: the overlay .data is defined here in C. The table holds pointers to functions of this
 // file; IDO's assembler schedules some of them differently unless it is in the same unit. Values
@@ -95,6 +6,86 @@ int bsturn_entrypoint_3(s32 index)
 extern void _bsturn_entrypoint_2();
 extern void _bsturn_entrypoint_0();
 extern void _bsturn_entrypoint_1();
-extern void func_8009AB78();
-s32 D_80800360_bsturn[4] = {(u32) _bsturn_entrypoint_2, (u32) _bsturn_entrypoint_0,
-                            (u32) _bsturn_entrypoint_1, (u32) func_8009AB78};
+
+s32 D_80800360_bsturn[4] = {(s32)_bsturn_entrypoint_2, (s32)_bsturn_entrypoint_0, (s32)_bsturn_entrypoint_1,
+    (s32)func_8009AB78};
+
+void bsturn_entrypoint_0(PlayerState* self)
+{
+    AnimCtrl* temp_v0;
+    f32 sp28[3];
+
+    temp_v0 = baanim_getAnimCtrlPtr(self);
+    anctrl_reset(temp_v0);
+    anctrl_setIndex(temp_v0, 0xE);
+    anctrl_setDuration(temp_v0, 0.3f);
+    func_8008B1C8(temp_v0, 0.1f);
+    anctrl_setPlaybackType(temp_v0, 1);
+    anctrl_start(temp_v0);
+    func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
+    yaw_setUpdateType(self, YAW_TYPE_1_DEFAULT);
+    func_8009D2D8(self, 2);
+    baphysics_set_type(self, BA_PHYSICS_3_LOCKED_ROTATION);
+    func_8009BB24(self, &sp28);
+    self->unk16C = sqrtf((sp28[0] * sp28[0]) + (sp28[2] * sp28[2]));
+    func_8009DEC0(self, 0x411, 0.95f, 1.05f, 0x7530, 0x7D00);
+    self->unk15C.word = 0;
+}
+
+void bsturn_entrypoint_1(PlayerState* self)
+{
+    BanjoStateId nextState;
+    f32 sp2C[3];
+
+    nextState = BS_STATE_0_INVALID;
+    baphysics_set_target_horizontal_velocity(self, ml_map_f(anctrl_getAnimTimer(baanim_getAnimCtrlPtr(self)), 0.18f, 1.0f, self->unk16C, 0.0f));
+    self->unk15C.word++;
+    if (self->unk15C.word >= 6)
+    {
+        self->unk15C.word = -1;
+    }
+    switch (self->unk15C.word)
+    {
+        case -1:
+            sp2C[1] = func_8009BB18(self);
+            _badust_entrypoint_3(self, sp2C[1] - 10.0f, baphysics_get_horizontal_velocity(self) * 0.88f);
+            break;
+        case 0:
+            sp2C[1] = func_8009BB18(self);
+            _badust_entrypoint_3(self, sp2C[1], baphysics_get_horizontal_velocity(self));
+            break;
+        case 1:
+            sp2C[1] = func_8009BB18(self);
+            _badust_entrypoint_3(self, sp2C[1] + 10.0f, baphysics_get_horizontal_velocity(self) * 0.88f);
+            break;
+    }
+    if (anctrl_isStopped(baanim_getAnimCtrlPtr(self)) != 0)
+    {
+        nextState = BS_STATE_4_RUN;
+    }
+    if (bakey_held(self, BUTTON_Z) != 0)
+    {
+        nextState = BS_STATE_7_CROUCH;
+    }
+    if (bakey_pressed(self, BUTTON_B) != 0)
+    {
+        nextState = bs_getTypeOfGroundedAttack(self, nextState);
+    }
+    if (bakey_pressed(self, BUTTON_A) != 0)
+    {
+        nextState = bs_getTypeOfJump(self);
+    }
+    bs_setState(self, nextState);
+}
+
+void bsturn_entrypoint_2(PlayerState* self)
+{
+    yaw_set(self, ml_normalizeAngle_f(yaw_get(self) - 180.0f));
+    func_8009BF5C(self, 0.0f);
+    baroll_setIdeal(self, 0.0f);
+}
+
+s32 bsturn_entrypoint_3(s32 arg0)
+{
+    return D_80800360_bsturn[arg0];
+}

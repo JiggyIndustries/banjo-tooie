@@ -1,186 +1,187 @@
-// The Jiggy collectible actor: spins, twinkles, carries a light and is registered in the
-// collectible registry. On collection it spawns the jiggy-collect sequence and deletes itself.
-// A second small actor shows a one-shot text and unlocks a front-end entry.
-#include "common.h"
+#include "ch/jigsaw.h"
 
-extern s32 func_8010A6B0(Actor *, s32);
-extern void func_80108B04(Actor *, s32);
-extern f32 time_getDelta(void);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void func_801015D0(Actor *);
-extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
-extern int D_80800770_chjigsaw[];
-extern int D_808007B8_chjigsaw[];
-extern f32 rand_f(void);
-extern f32 rand_fBounded(f32, f32);
-extern void ml_vec3f_copy(f32[3], f32[3]);
-extern void ml_translateAngleDist_3D(f32[3], f32, f32, f32);
-extern void func_800BABB8(s32, f32[3], f32[3], f32, void *);
-extern void *_fxgenlist_entrypoint_1(void);
+void func_808001F8_chjigsaw(Actor* arg0);
+void func_808001D0_chjigsaw(Actor* arg0);
+void func_808004A0_chjigsaw(Actor* arg0, s32 arg1);
+void func_8080017C_chjigsaw(Actor* arg0);
+void func_80800070_chjigsaw(Actor* arg0);
+s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2);
+void func_808006CC_chjigsaw(Actor* arg0);
 
-typedef struct {
-    u32 pad_0 : 28;
-    u32 unk_78 : 1;
-    u32 pad_1 : 3;
-} CodexJigsawFlags65;
+ActorData D_80800770_chjigsaw = {82, 543, 0x610, 1, NULL, func_808001F8_chjigsaw, func_808001D0_chjigsaw, func_808004A0_chjigsaw,
+    0xDAC, 0, 0.9f, 0, 0, {{32, 4}}, func_8080017C_chjigsaw, func_80108ED0, 0, 0,
+    func_80800070_chjigsaw, func_80107C2C, {{-30720, 28676}}, func_80800518_chjigsaw,
+    0, 0};
+ActorData D_808007B8_chjigsaw = {344, 1316, 0, 1, NULL, func_808006CC_chjigsaw, NULL, func_8010A730, 0, 0, 0.9f,
+    0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{0, 0}}, NULL, 0, 0};
 
-// Jiggy actor: registry, spin, twinkle, light, collect message.
-// Message 0x3E handler: calls suautobaddies unless flag 0x665 is set.
-void func_80800000_chjigsaw(Actor *actor, void *msg)
+void func_80800000_chjigsaw(Actor* arg0, Unk80132ED0* arg1)
 {
-    if (func_8010A6B0(actor, (u32) *(u16 *) ((u8 *) msg + 0x1A) >> 5)) {
-        if (!flag_getValue(0x665)) {
-            func_80108B04(actor, 0);
-            collectable_collectItem((s32) actor->unk50, 1);
-            _suautobaddies_entrypoint_3();
-        }
+    if ((func_8010A6B0(arg0, arg1->unk18_5) != 0) && (flag_getValue(FLAG2_665_UNK) == 0))
+    {
+        func_80108B04(arg0, 0U);
+        collectable_collectItem((s32)arg0->unk50, 1U);
+        _suautobaddies_entrypoint_3();
     }
 }
 
-void func_80800070_chjigsaw(u8 *actor)
+void func_80800070_chjigsaw(Actor* arg0)
 {
-    if (collectable_isCollected((s32) *(f32 *) ((s8 *) actor + 0x50), 1) != 0) {
-        actor_mark_delete(actor);
+    if (collectable_isCollected((u32)(s32)arg0->unk50, 1U) != 0)
+    {
+        actor_mark_delete(arg0);
         return;
     }
-    func_800D05E4((s32) *(f32 *) ((s8 *) actor + 0x50), 1, *(s32 *) ((s8 *) actor + 0));
-    if (*(f32 *) ((s8 *) actor + 0x58) != 0.0f) {
-        func_800FC6B0(0x18);
+    func_800D05E4((s32)arg0->unk50, 1, arg0->unk0);
+    if (arg0->unk58 != 0.0f)
+    {
+        func_800FC6B0(0x18U);
     }
-    func_800D0778((s32) *(f32 *) ((s8 *) actor + 0x50), 1, actor + 4);
+    func_800D0778((s32)arg0->unk50, 1, arg0->position);
 }
 
-// Spin at 230 deg/s, wrapping at 360.
-void func_8080011C_chjigsaw(u8 *actor)
+void func_8080011C_chjigsaw(Actor* arg0)
 {
-    *(f32 *) (actor + 0x54) += time_getDelta() * 230.0f;
-    if (*(f32 *) (actor + 0x54) >= 360.0f) {
-        *(f32 *) (actor + 0x54) -= 360.0f;
-    }
-}
+    f32 temp_f2;
 
-// Cleanup: collectible registry entry and light.
-int func_8080017C_chjigsaw(Actor *actor)
-{
-    s32 registry_index;
-    s32 flags;
-    unsigned short light_id;
-    registry_index = *(f32 *) ((char *) actor + 0x50);
-    func_800D05E4(registry_index, 1, 0);
-    flags = *(s32 *) ((char *) actor + 0x6C);
-    light_id = flags & 0x1FF;
-    if (light_id) {
-        // Matching: "| 0" is needed for the match.
-        func_800C8B84(light_id | 0);
+    arg0->unk54 += time_getDelta() * 230.0f;
+    temp_f2 = arg0->unk54;
+    if (temp_f2 >= 360.0f)
+    {
+        arg0->unk54 = temp_f2 - 360.0f;
     }
 }
 
-void func_808001D0_chjigsaw(s32 actor)
+void func_8080017C_chjigsaw(Actor* arg0)
 {
-    func_80105834();
-    func_8080011C_chjigsaw(actor);
+    func_800D05E4((s32)arg0->unk50, 1, NULL);
+    if (arg0->unk6C_0 != 0)
+    {
+        func_800C8B84(arg0->unk6C_0);
+    }
 }
 
-// Update: drop to the floor, twinkle, spawn particles, move the light.
-void func_808001F8_chjigsaw(Actor *actor)
+void func_808001D0_chjigsaw(Actor* arg0)
 {
-    s32 i;
-    f32 delta_time;
-    f32 probe_top[3];
-    f32 probe_bottom[3];
-    f32 floor_hit[3];
-    f32 twinkle_pos[3];
-    f32 angle;
-    f32 light_pos[3];
-    s32 emitter;
-
-    delta_time = time_getDelta();
-    if (((CodexJigsawFlags65 *) ((u8 *) actor + 0x78))->unk_78) {
-        func_800D0778((s32) actor->unk50, 1, actor->position);
-    } else if (actor->unk64_19) {
-        ml_vec3f_copy(probe_top, actor->position);
-        probe_top[1] += 100.0f;
-        ml_vec3f_copy(probe_bottom, actor->position);
-        probe_bottom[1] -= 100.0f;
-        if (func_800BEF00(probe_top, probe_bottom, floor_hit, actor->unk14)) {
-            actor->position[1] = probe_bottom[1];
-        } else {
-            actor->position[1] += ((f32 *) actor->actorData)[7] * delta_time;
-        }
+    func_80105834(arg0);
+    func_8080011C_chjigsaw(arg0);
+}
+void func_808001F8_chjigsaw(Actor* arg0)
+{
+    s32 temp_s1;
+    f32 spA0;
+    f32 sp94[3];
+    f32 sp88[3];
+    f32 sp7C[3];
+    f32 sp70[3];
+    s32 var_s1;
+    f32 sp60[3];
+    spA0 = time_getDelta();
+    if (arg0->unk7A_3)
+    {
+        func_800D0778((s32)arg0->unk50, 1, arg0->position);
     }
-    if (actor->unk7C_12) {
-        for (i = 0; i != 4; i++) {
-            if (rand_f() < 0.015f) {
-                func_80103DFC(actor, twinkle_pos);
-                angle = rand_fBounded(0.0f, 360.0f);
-                ml_translateAngleDist_3D(twinkle_pos, angle, rand_fBounded(0.0f, 360.0f), 40.0f);
-                _fxtwinkle_entrypoint_0(twinkle_pos);
+    else
+    {
+        if (arg0->unk64_19)
+        {
+            ml_vec3f_copy(sp94, arg0->position);
+            sp94[1] += 100.0f;
+            ml_vec3f_copy(sp88, arg0->position);
+            sp88[1] -= 100.0f;
+            if (func_800BEF00(sp94, sp88, sp7C, arg0->unk14) != 0)
+            {
+                arg0->position[1] = sp88[1];
+            }
+            else
+            {
+                arg0->position[1] += *(f32*)&arg0->actorData[7] * spA0;
             }
         }
-        if (actor->unk58 > 0.0f) {
-            if (rand_f() < 2.0f * (actor->unk58 / 3.0f)) {
-                emitter = func_800B5BE4(0x10);
-                func_800BABB8(emitter, actor->position, actor->position, 1.0f,
-                              _fxgenlist_entrypoint_1());
-                func_800BA22C(emitter, 1);
+    }
+    if (arg0->unk7C_12)
+    {
+        for (var_s1 = 0; var_s1 < 4; var_s1++)
+        {
+            if (rand_f() < 0.015f)
+            {
+                func_80103DFC(arg0, sp70);
+                ml_translateAngleDist_3D(sp70, rand_fBounded(0.0f, 360.0f), rand_fBounded(0.0f, 360.0f), 40.0f);
+                _fxtwinkle_entrypoint_0(sp70);
             }
-            actor->unk58 -= delta_time;
+        }
+        if (arg0->unk58 > 0.0f)
+        {
+            if (rand_f() < (2.0f * (arg0->unk58 / 3.0f)))
+            {
+                temp_s1 = func_800B5BE4(0x10);
+                func_800BABB8(temp_s1, arg0->position, arg0->position, 1.0f, _fxgenlist_entrypoint_1());
+                func_800BA22C(temp_s1, 1);
+            }
+            arg0->unk58 -= spA0;
         }
     }
-    if (actor->unk70_10 == 1) {
-        // Matching: empty block steers IDO's register allocation.
-        if (1) {
+    if (arg0->unk70_10 == 1)
+    {
+        // FAKE
+        if (arg0->unk7A_3) {}
+        if (arg0->unk7A_3 && arg0->unk6C_0)
+        {
+            ml_vec3f_copy(sp60, arg0->position);
+            sp60[1] += 100.0f;
+            func_800C8CB8(arg0->unk6C_0, sp60);
         }
-        if (((CodexJigsawFlags65 *) ((u8 *) actor + 0x78))->unk_78 && actor->unk6C_0) {
-            ml_vec3f_copy(light_pos, actor->position);
-            light_pos[1] += 100.0f;
-            func_800C8CB8(actor->unk6C_0, light_pos);
-        }
-        func_8080011C_chjigsaw(actor);
+        func_8080011C_chjigsaw(arg0);
     }
 }
 
-void func_808004A0_chjigsaw(Actor *actor, void *unk_1)
+void func_808004A0_chjigsaw(Actor* arg0, s32 arg1)
 {
-    f32 rotation[3];
-    ml_vec3f_assign_value(rotation, 0.0f, actor->unk54, 0.0f);
-    func_80101970(actor);
-    func_800DF47C(func_801015D0, actor);
-    func_800DE448(actor->position, rotation, actor->scale, NULL, func_8010347C(actor->unk0));
+    f32 sp2C[3];
+
+    ml_vec3f_assign_value(sp2C, 0.0f, arg0->unk54, 0.0f);
+    func_80101970(arg0);
+    func_800DF47C(func_801015D0, arg0);
+    func_800DE448(arg0->position, sp2C, arg0->scale, NULL, func_8010347C(arg0->unk0));
 }
 
-s32 func_80800518_chjigsaw(Actor *actor, s32 msg_id, s32 data)
+s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2)
 {
-    f32 light_pos[3];
+    f32 sp1C[3];
 
-    switch (msg_id) {
-        case 0x3E:
-            func_80800000_chjigsaw(actor, *(s32 *) &data);
+    // FAKE
+    if (&arg2) {}
+    switch (eventId)
+    {
+        case EVENT_3E_ACTOR_TOUCHED:
+            func_80800000_chjigsaw(arg0, (Unk80132ED0*)arg2);
             break;
         case 0x12:
-            actor->unk64_19 = data;
+            arg0->unk64_19 = (u32)arg2;
             break;
         case 0x13:
-            actor->unk50 = data;
+            arg0->unk50 = (f32)arg2;
             break;
         case 0x14:
-            if (data) {
-                actor->unk58 = 3.0f;
-            } else {
-                actor->unk58 = 0.0f;
+            if (arg2 != NULL)
+            {
+                arg0->unk58 = 3.0f;
+            }
+            else
+            {
+                arg0->unk58 = 0.0f;
             }
             break;
         case 0x3D:
-            _chjigsawcollect_entrypoint_1(&actor, (s32) actor->unk50,
-                                          (*(u32 *) ((u8 *) actor + 0x70) & 1));
-            actor_mark_delete(actor);
+            _chjigsawcollect_entrypoint_1(&arg0, (s32)arg0->unk50, arg0->unk70_0);
+            actor_mark_delete(arg0);
             break;
         case 0x55:
-            actor->unk6C_0 = func_800C8A98();
-            func_800CF9E4((s32) actor->unk50, 1, actor->unk6C_0);
-            ml_vec3f_copy(light_pos, actor->position);
-            light_pos[1] += 100.0f;
-            func_800C8CB8(actor->unk6C_0, light_pos);
+            arg0->unk6C_0 = func_800C8A98();
+            func_800CF9E4((s32)arg0->unk50, 1, arg0->unk6C_0);
+            ml_vec3f_copy(&sp1C, arg0->position);
+            sp1C[1] += 100.0f;
+            func_800C8CB8(arg0->unk6C_0, &sp1C);
             break;
         default:
             return 0;
@@ -188,71 +189,26 @@ s32 func_80800518_chjigsaw(Actor *actor, s32 msg_id, s32 data)
     return 1;
 }
 
-int chjigsaw_entrypoint_0()
+ActorData* chjigsaw_entrypoint_0()
 {
-    return (int) &D_80800770_chjigsaw;
+    return &D_80800770_chjigsaw;
 }
 
-// One-shot text and front-end unlock (skipped in replay mode).
-// Second actor: shows text 0xD0A once and unlocks replay entry 0x85, except in replay mode.
-int func_808006CC_chjigsaw(s32 actor)
+void func_808006CC_chjigsaw(Actor* arg0)
 {
-    if (func_800D395C()) {
-        actor_mark_delete(actor);
-    } else {
-        if (_subaddiedialog_entrypoint_16()) {
-            if (_subaddiedialog_entrypoint_11(0, 0xD0A, 0, actor + 4, 0x6F) != 0) {
-                _gcfrontend_entrypoint_9(0x85);
-                actor_mark_delete(actor);
-            }
-        }
+    if (func_800D395C() != 0)
+    {
+        actor_mark_delete(arg0);
+        return;
+    }
+    if ((_subaddiedialog_entrypoint_16() != 0) && (_subaddiedialog_entrypoint_11(NULL, 0xD0AU, 0U, arg0->position, 0x6FU) != 0))
+    {
+        _gcfrontend_entrypoint_9(0x85);
+        actor_mark_delete(arg0);
     }
 }
 
-int chjigsaw_entrypoint_1()
+ActorData* chjigsaw_entrypoint_1()
 {
-    return (int) &D_808007B8_chjigsaw;
+    return &D_808007B8_chjigsaw;
 }
-
-// TU-NOTE: this overlay's .data is defined here in C. Its tables point to functions of this file,
-// and IDO's assembler schedules some of them differently unless they share the unit.
-// D_80800770_chjigsaw and D_808007B8_chjigsaw are declared as int[].
-extern void func_80108ED0();
-extern void func_80107C2C();
-extern void func_8010A730();
-int D_80800770_chjigsaw[18] = {0x52021F,
-                               0x6100001,
-                               0x0,
-                               (u32) func_808001F8_chjigsaw,
-                               (u32) func_808001D0_chjigsaw,
-                               (u32) func_808004A0_chjigsaw,
-                               0xDAC0000,
-                               0x3F666666,
-                               0x0,
-                               0x200004,
-                               (u32) func_8080017C_chjigsaw,
-                               (u32) func_80108ED0,
-                               0x0,
-                               (u32) func_80800070_chjigsaw,
-                               (u32) func_80107C2C,
-                               -0x77FF8FFC,
-                               (u32) func_80800518_chjigsaw,
-                               0x0};
-int D_808007B8_chjigsaw[18] = {0x1580524,
-                               0x1,
-                               0x0,
-                               (u32) func_808006CC_chjigsaw,
-                               0x0,
-                               (u32) func_8010A730,
-                               0x0,
-                               0x3F666666,
-                               0x0,
-                               0x4,
-                               0x0,
-                               0x0,
-                               0x0,
-                               0x0,
-                               (u32) func_80107C2C,
-                               0x0,
-                               0x0,
-                               0x0};

@@ -1,225 +1,33 @@
-// Sun lens flare actor: checks that the map has a flare and an active sky, registers a z-buffer
-// occlusion probe and draws the flare while the sun point is visible.
-#include "common.h"
+#include "ch/lensflare.h"
 
 typedef struct {
-    s32 map_id;
-    s32 flare_table;
-} LensFlareMap59;
-extern LensFlareMap59 D_808008F0_chlensflare[];
-extern int D_80800928_chlensflare[];
-extern void ml_vec3i_assign_value();
+    /* 0x00 */ u8 r;
+    /* 0x01 */ u8 g;
+    /* 0x02 */ u8 b;
+    /* 0x03 */ u8 a;
+    /* 0x04 */ f32 size;
+    /* 0x08 */ f32 distance;
+    /* 0x0C */ u8 type;
+} LensFlareSprite;
+
 typedef struct {
-    u32 r : 8;
-    u32 g : 8;
-    u32 b : 8;
-    u32 a : 8;
-    f32 unk_4;
-    f32 unk_8;
-    u8 unk_C;
-    u8 pad_D[3];
-} FlareElem;
+    /* 0x00 */ s32 map;
+    /* 0x04 */ LensFlareSprite* sprites;
+} LensFlareMap;
+
 typedef struct {
-    FlareElem *elems;
-    s32 unk_4;
-} FlareDef;
-extern FlareDef D_808008F4_chlensflare[];
-extern s32 func_800BFFB4(s32, s32, f32 *);
-extern void func_800E8830(s32, f32 *);
-extern s32 func_800E88AC(s32, f32 *);
-extern f32 mlAbsF(f32);
-extern void func_800E40DC(f32, f32, f32 *, f32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void func_800B99CC(Gfx **, s32, f32 *);
-extern void func_800E2588(s32);
-extern void func_800E24F8(s32, s32, s32);
-extern s32 asset_load(s32);
-extern void func_800E2594(Gfx **, s32);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_vec3f_translate_scale(f32 *, f32 *, f32);
-extern void func_800E3980(f32 *);
-extern f32 ml_vec3f_magnitude_sq(f32 *);
-extern void func_800EFA98(f32 *, f32 *, f32);
-extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
-extern void func_800E2530(f32);
-extern void func_800E2720(Gfx **, s32, s32, f32 *, f32 *, s32);
-extern void func_800E2A14(Gfx **);
-typedef struct {
-    u8 pad_0[0x24];
-    s32 flare_index;
-    u8 pad_28[0xC];
-    f32 occlusion;
-    u8 pad_38[0x18];
-    u8 probe_id;
-    u8 pad_51[0x13];
-    u32 pad_64_21 : 11;
-    u32 unk_64_20 : 1;
-    u32 pad_64_0 : 20;
-} LensFlare;
-extern void func_80105834(), func_80107C2C(), func_80800084_chlensflare();
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ s32 index;
+    /* 0x10 */ u8 pad10[0xC];
+    /* 0x1C */ f32 intensity;
+} LensFlareData;
 
-// Called by su/autobaddies: 1 if the current map is in the map table and the sky is active.
-s32 chlensflare_entrypoint_0(void)
-{
-    s32 i = 0;
-    s32 map;
+#define LENSFLARE_DATA(a) ((LensFlareData*)(a)->actorData)
+#define LENSFLARE_PROBE(a) (*(u8*)&(a)->unk50)
 
-    map = map_getCurrent();
-    if (!_gcskyDll_entrypoint_3())
-        return 0;
-    for (; D_808008F0_chlensflare[i].map_id != -1; i++) {
-        if (map == D_808008F0_chlensflare[i].map_id)
-            return 1;
-    }
-    return 0;
-}
-
-// Init: look up the current map in the table and store its index.
-void func_80800084_chlensflare(actor) Actor *actor;
-{
-    s32 cur_map;
-    s32 index;
-    LensFlareMap59 *entry;
-    cur_map = map_getCurrent();
-    entry = D_808008F0_chlensflare;
-    index = 0;
-    while (1) {
-        if (entry->map_id == -1) {
-            actor_mark_delete(actor);
-            return;
-        }
-        if (cur_map == entry->map_id) {
-            actor->actorData[3] = index;
-            break;
-        }
-        entry++;
-        index++;
-    }
-    *(f32 *) &actor->actorData[7] = 1.01f;
-}
-
-// Draw: fade the flare by the sun's screen distance and occlusion, then draw its elements.
-void func_808000FC_chlensflare(LensFlare *flare, Gfx **gfx)
-{
-    f32 unk_0[3];
-    f32 unk_1[3];
-    f32 unk_2[3];
-    f32 screen_pos[2];
-    f32 fade;
-    FlareElem *elems;
-    FlareElem *end_elem;
-    s32 i;
-    f32 color[3];
-    f32 elem_pos[3];
-    s32 alpha;
-    f32 unk_3[3];
-    f32 unk_4[3];
-    s32 prev_alpha;
-
-    if (!func_800BFFB4(0, 4, unk_0)) {
-        return;
-    }
-    func_800E8830(flare->probe_id, unk_0);
-    if (func_800E88AC(flare->probe_id, screen_pos) == 1 || flare->unk_64_20) {
-        fade = (mlAbsF(screen_pos[0] - 152.0f) * mlAbsF(screen_pos[0] - 152.0f) +
-                mlAbsF(screen_pos[1] - 114.0f) * mlAbsF(screen_pos[1] - 114.0f)) /
-               19602.0f;
-        if (flare->occlusion < fade) {
-            flare->occlusion *= 1.35f;
-            if (fade < flare->occlusion) {
-                flare->occlusion = fade;
-            } else {
-                fade = flare->occlusion;
-            }
-        } else {
-            flare->occlusion /= 1.35f;
-            if (flare->occlusion < fade) {
-                flare->occlusion = fade;
-            } else {
-                fade = flare->occlusion;
-            }
-        }
-    } else {
-        if (flare->occlusion < 1.01f) {
-            flare->occlusion *= 1.35f;
-        }
-        if (1.0f < flare->occlusion) {
-            flare->occlusion = 1.01f;
-            return;
-        }
-        fade = flare->occlusion;
-    }
-    if (1.0f < fade) {
-        return;
-    }
-    screen_pos[0] = 304.0f - screen_pos[0];
-    screen_pos[1] = 228.0f - screen_pos[1];
-    func_800E40DC(screen_pos[0], screen_pos[1], unk_1, unk_2);
-    ml_getdiff_vec3f(unk_2, unk_1, unk_0);
-    elems = D_808008F4_chlensflare[flare->flare_index].elems;
-    for (i = 0; elems[i].unk_C != 0; i++) {
-    }
-    end_elem = (FlareElem *) ((u8 *) elems + i * 16);
-    if (end_elem->r) {
-        ml_vec3i_assign_value(color, end_elem->r, end_elem->g, end_elem->b);
-        func_800B99CC(gfx, end_elem->a * (1 - fade), color);
-    }
-    prev_alpha = 0;
-    func_800E2588(0);
-    func_800E24F8(elems->r, elems->g, elems->b);
-    func_800E2594(gfx, asset_load(0x9D2));
-    for (i = 0; elems[i].unk_C != 0; i++) {
-        alpha = elems[i].a * (1.0f - fade);
-        if (alpha == prev_alpha) {
-            alpha++;
-        }
-        prev_alpha = alpha;
-        func_800E24F8(elems[i].r, elems[i].g, elems[i].b);
-        ml_vec3f_assign_value(unk_1, elems[i].unk_4 + fade, elems[i].unk_4 + fade,
-                      elems[i].unk_4 + fade);
-        ml_vec3f_copy(elem_pos, unk_0);
-        ml_vec3f_translate_scale(elem_pos, unk_2, elems[i].unk_8);
-        func_800E3980(unk_4);
-        ml_getdiff_vec3f(unk_3, elem_pos, unk_4);
-        if (400000000.0f < ml_vec3f_magnitude_sq(unk_3)) {
-            func_800EFA98(unk_3, unk_3, 20000.0f);
-            ml_vec3f_sum(elem_pos, unk_4, unk_3);
-        }
-        switch (elems[i].unk_C) {
-            case 1:
-                func_800E2530(0.0f);
-                func_800E2720(gfx, 0, 0, elem_pos, unk_1, alpha);
-                break;
-            case 2:
-                func_800E2530(45.0f);
-                func_800E2720(gfx, 0, 0, elem_pos, unk_1, alpha);
-                break;
-            case 3:
-                func_800E2720(gfx, 1, 0, elem_pos, unk_1, alpha);
-        }
-    }
-    func_800E2A14(gfx);
-    flare->unk_64_20 = 0;
-}
-
-// Message 0x95 registers the z-buffer occlusion probe.
-int func_80800634_chlensflare(actor, msg, unk_2)
-s32 *actor;
-s32 msg;
-s32 unk_2;
-{
-    if (msg == 0x95) {
-        *(u8 *) ((char *) actor + 0x50) = func_800E8714(0);
-        return 1;
-    }
-    return 0;
-}
-
-int *chlensflare_entrypoint_1()
-{
-    return &D_80800928_chlensflare;
-}
+void func_808000FC_chlensflare(Actor* arg0, GraphicsBuffers* arg1);
+void func_80800084_chlensflare(Actor* arg0);
+s32 func_80800634_chlensflare(Actor* arg0, s32 arg1, s32 arg2);
 
 // TU-NOTE: the .data of this overlay is defined here in C, values taken from the ROM.
 // Its tables hold pointers to functions of this file; IDO's assembler schedules some of these
@@ -250,26 +58,154 @@ u32 D_80800880_chlensflare[28] = {
     0x2000000,  0xFFFF9696, 0x3F8E147B, 0x3F68F5C3, 0x3000000,  0xFFFFC8E6, 0x3F8147AE,
     0x3F75C28F, 0x1000000,  0xC8E64600, 0x3F800000, 0x3F666666, 0x3000000,  0xAAE6E600,
     0x3F4CCCCD, 0x3F733333, 0x1000000,  0xFFFF9B64, 0x3F35C28F, 0x0,        0x0};
-LensFlareMap59 D_808008F0_chlensflare[7] = {
-    0xB8,  (u32) &D_80800730_chlensflare, 0x100, (u32) &D_80800800_chlensflare,
-    0x136, (u32) &D_80800880_chlensflare, 0x161, (u32) &D_80800880_chlensflare,
-    0xA7,  (u32) &D_80800880_chlensflare, 0x1A7, (u32) &D_808007A0_chlensflare,
-    -0x1,  (u32) &D_808006B0_chlensflare};
-int D_80800928_chlensflare[18] = {0x11703FE,
-                                  -0xFFFF,
-                                  0x0,
-                                  0x0,
-                                  (u32) func_80105834,
-                                  (u32) func_808000FC_chlensflare,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0x20400,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  (u32) func_80800084_chlensflare,
-                                  (u32) func_80107C2C,
-                                  -0x7FFFFBFE,
-                                  (u32) func_80800634_chlensflare,
-                                  0x0};
+LensFlareMap D_808008F0_chlensflare[7] = {{184, D_80800730_chlensflare}, {256, D_80800800_chlensflare}, {310, D_80800880_chlensflare},
+    {353, D_80800880_chlensflare}, {167, D_80800880_chlensflare}, {423, D_808007A0_chlensflare},
+    {-1, D_808006B0_chlensflare}};
+ActorData D_80800928_chlensflare = {279, 1022, 0xFFFF, 1, NULL, NULL, func_80105834, func_808000FC_chlensflare, 0, 0,
+    0.0f, 0, 0, {{2, 1024}}, NULL, NULL, 0, 0, func_80800084_chlensflare, func_80107C2C,
+    {{-32768, 1026}}, func_80800634_chlensflare, 0, 0};
+
+s32 chlensflare_entrypoint_0(void) {
+    s32 i = 0;
+    s32 map = map_getCurrent();
+
+    if (!_gcskyDll_entrypoint_3()) {
+        return 0;
+    }
+    while (D_808008F0_chlensflare[i].map != -1) {
+        if (map == D_808008F0_chlensflare[i].map) {
+            return 1;
+        }
+        i++;
+    }
+    return 0;
+}
+
+void func_80800084_chlensflare(Actor* arg0) {
+    s32 map = map_getCurrent();
+    s32 i;
+
+    for (i = 0; TRUE; i++) {
+        if (D_808008F0_chlensflare[i].map == -1) {
+            actor_mark_delete(arg0);
+            return;
+        }
+        if (map == D_808008F0_chlensflare[i].map) {
+            LENSFLARE_DATA(arg0)->index = i;
+            break;
+        }
+    }
+    LENSFLARE_DATA(arg0)->intensity = 1.01f;
+}
+
+void func_808000FC_chlensflare(Actor* arg0, GraphicsBuffers* arg1) {
+    f32 pos[3];
+    f32 scale[3];
+    f32 dir[3];
+    f32 screen[2];
+    f32 t;
+    f32 pad;
+    s32 i;
+    s32 alpha;
+    s32 color[3];
+    f32 point[3];
+    s32 prev;
+    f32 diff[3];
+    f32 cam[3];
+    LensFlareSprite* sprites;
+
+    if (!func_800BFFB4(0, 4, pos)) {
+        return;
+    }
+    func_800E8830(LENSFLARE_PROBE(arg0), pos);
+    if (func_800E88AC(LENSFLARE_PROBE(arg0), screen) == 1 || arg0->unk64_20) {
+        t = (mlAbsF(screen[0] - 152.0f) * mlAbsF(screen[0] - 152.0f) + mlAbsF(screen[1] - 114.0f) * mlAbsF(screen[1] - 114.0f)) / 19602.0f;
+        if (LENSFLARE_DATA(arg0)->intensity < t) {
+            LENSFLARE_DATA(arg0)->intensity *= 1.35f;
+            if (t < LENSFLARE_DATA(arg0)->intensity) {
+                LENSFLARE_DATA(arg0)->intensity = t;
+            } else {
+                t = LENSFLARE_DATA(arg0)->intensity;
+            }
+        } else {
+            LENSFLARE_DATA(arg0)->intensity /= 1.35f;
+            if (LENSFLARE_DATA(arg0)->intensity < t) {
+                LENSFLARE_DATA(arg0)->intensity = t;
+            } else {
+                t = LENSFLARE_DATA(arg0)->intensity;
+            }
+        }
+    } else {
+        if (LENSFLARE_DATA(arg0)->intensity < 1.01f) {
+            LENSFLARE_DATA(arg0)->intensity *= 1.35f;
+        }
+        if (1.0f < LENSFLARE_DATA(arg0)->intensity) {
+            LENSFLARE_DATA(arg0)->intensity = 1.01f;
+            return;
+        }
+        t = LENSFLARE_DATA(arg0)->intensity;
+    }
+    if (1.0f < t) {
+        return;
+    }
+    screen[0] = 304.0f - screen[0];
+    screen[1] = 228.0f - screen[1];
+    func_800E40DC(screen[0], screen[1], scale, dir);
+    ml_getdiff_vec3f(dir, scale, pos);
+    sprites = D_808008F0_chlensflare[LENSFLARE_DATA(arg0)->index].sprites;
+    for (i = 0; sprites[i].type != 0; i++) {
+    }
+    if (sprites[i].r != 0) {
+        ml_vec3i_assign_value(color, sprites[i].r, sprites[i].g, sprites[i].b);
+        func_800B99CC(arg1, sprites[i].a * (1.0f - t), color);
+    }
+    prev = 0;
+    func_800E2588(0);
+    func_800E24F8(sprites[0].r, sprites[0].g, sprites[0].b);
+    func_800E2594(arg1, asset_load(0x9D2));
+    for (i = 0; sprites[i].type != 0; i++) {
+        alpha = sprites[i].a * (1.0f - t);
+        if (alpha == prev) {
+            alpha++;
+        }
+        prev = alpha;
+        func_800E24F8(sprites[i].r, sprites[i].g, sprites[i].b);
+        ml_vec3f_assign_value(scale, sprites[i].size + t, sprites[i].size + t, sprites[i].size + t);
+        ml_vec3f_copy(point, pos);
+        ml_vec3f_translate_scale(point, dir, sprites[i].distance);
+        func_800E3980(cam);
+        ml_getdiff_vec3f(diff, point, cam);
+        if (400000000.0f < ml_vec3f_magnitude_sq(diff)) {
+            func_800EFA98(diff, diff, 20000.0f);
+            ml_vec3f_sum(point, cam, diff);
+        }
+        switch (sprites[i].type) {
+        case 1:
+            func_800E2530(0.0f);
+            func_800E2720(arg1, 0, 0, point, scale, alpha);
+            break;
+        case 2:
+            func_800E2530(45.0f);
+            func_800E2720(arg1, 0, 0, point, scale, alpha);
+            break;
+        case 3:
+            func_800E2720(arg1, 1, 0, point, scale, alpha);
+            break;
+        }
+    }
+    func_800E2A14(arg1);
+    arg0->unk64_20 = FALSE;
+}
+
+s32 func_80800634_chlensflare(Actor* arg0, s32 arg1, s32 arg2) {
+    if (arg1 == 0x95) {
+        LENSFLARE_PROBE(arg0) = func_800E8714(0);
+        return 1;
+    }
+    return 0;
+}
+
+ActorData* chlensflare_entrypoint_1()
+{
+    return &D_80800928_chlensflare;
+}

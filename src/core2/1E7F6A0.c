@@ -1,6 +1,13 @@
-// Player shadow: a blob shadow and a real-time projected shadow rendered to an offscreen image,
-// plus the shadow actor (init, update, draw gate) and the setters the player model code uses.
-#include "common.h"
+#include "core2/1E7F6A0.h"
+
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 groundHeight;
+} ShadowData;
+
+typedef struct {
+    /* 0x00 */ s32 unk0[4];
+} Struct_1E7F6A0_0;
 
 #define A6250_CMD(head, first, second)                                                             \
     {                                                                                              \
@@ -8,79 +15,18 @@
         local_command->word0 = (first);                                                            \
         local_command->word1 = (second);                                                           \
     }
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
-extern void *asset_load(s32);
-extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
-extern f32 func_800F554C(s32);
-extern int func_800F1988(f32 *, f32 *, f32 *);
-extern void func_800DF830(s32);
-extern Gfx D_8011A2F8[];
-extern Gfx D_8011A350[];
-struct __OSBlockInfo {
-    u32 field0;
-    u32 field4;
-    u32 field8;
-    u32 fieldC;
-};
-extern struct __OSBlockInfo D_8011A380;
-extern struct __OSBlockInfo D_8011A390;
-extern void func_800DF580(struct __OSBlockInfo *, struct __OSBlockInfo *);
 typedef struct {
     u32 word0, word1;
 } A6250Command;
-extern s32 character_getPlayerState(u32);
-extern s32 character_getTransform(u32);
 extern s32 _bapreload_entrypoint_1(s32, s32 *);
-extern void *func_80092B04(s32, s32);
-extern void func_800F274C(f32[4][4]);
-extern f32 ml_vec3f_dot_product(f32 *, f32 *);
-extern f32 func_80013A7C(f32);
-extern void ml_vec3f_cross_product(f32 *, f32 *, f32 *);
 extern void func_800F254C(f32[4][4], f32 *, f32);
-extern void func_800F23D0(f32[4][4], f32 *, f32 *);
-extern void func_80019CD4(void);
-extern f32 func_80092BE8(s32);
-extern f32 func_8009BFCC(s32);
-extern f32 baroll_get(s32);
-extern void mlMtxRotYaw(f32);
-extern void mlMtxRotPitch(f32);
-extern void mlMtxRotRoll(f32);
-extern void mlMtxGet(f32[4][4]);
 extern void func_800F27D4(f32[4][4], f32[4][4], f32[4][4]);
-extern void *func_8008CA74(s32);
-extern void func_800DF41C(void *);
 extern void **func_800DF330(void);
-extern void *func_800B27E0(void *);
 extern void *func_80092E80(s32);
-extern void func_800AE708(void *, void *, void **, void *);
-extern void func_800DF72C(void *);
 extern void func_800A06E8(s32);
-extern void func_800DF540(f32[4][4]);
-extern A6250Command **graphics_getGraphicsBuffer(void);
 extern void *func_8001575C(void);
-extern f32 func_80092BDC(s32);
 extern s32 func_80092738(s32);
-extern void _babackpack_entrypoint_2(s32);
-extern f32 _babackpack_get_scale(s32);
-extern void *_babackpack_entrypoint_1(s32);
-extern void func_800E7CF4(A6250Command **);
-extern void *func_800B2840(void *);
-extern f32 func_800B2354(void *);
-extern void ml_vec3f_add(f32 *, f32 *);
 extern void func_800E4190(f32 *, f32 *, s32 *);
-extern s32 func_800C6A7C(s32 *param_0, s32 *param_1, f32 *param_2, s32 param_3);
-extern void ml_vec3f_copy();
-extern void func_800F5680(s32 param_0, f32 *param_1);
-extern f32 mlAbsF(f32 param_0);
-extern void ml_vec3f_translate_scale();
-typedef struct {
-    u8 pad_0[0x7E];
-    u8 unk_7E_a : 3;
-    u8 unk_7E_b : 1;
-    u8 unk_7E_c : 4;
-} Struct800A69F0;
 typedef struct {
     s32 pad_0;
     f32 pos[3];
@@ -89,79 +35,48 @@ typedef struct {
     u8 pad_28[0x4E];
     u16 owner_bits;
 } ActorA6B24;
-extern f32 func_800F5BC4(s32, f32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void ml_vec3f_clear(f32 *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void *func_800C8760(s32, s32);
-extern void *func_800C878C(void *, s32, s32);
-extern s32 func_800C89A8(void *);
-extern void func_800C8800(void *, f32 *);
-extern void func_800C8898(void *, f32 *);
-typedef struct {
-    u8 pad[0x58];
-    f32 scale;
-    u8 pad1[0x18];
-    u32 unk_74 : 2, blocked : 1, pad_74 : 29;
-} LocalActor;
-extern s16 D_8011A2E0[];
-typedef struct {
-    u8 pad0[4];
-    f32 pos[3];
-    u8 pad10[0x14];
-    f32 floor_y;
-    u8 pad28[0x3C];
-    u32 pad64 : 11;
-    u32 flag64 : 1;
-    u32 pad64b : 20;
-    u8 pad68[0xC];
-    u32 pad74 : 1;
-    u32 flag74_1 : 1;
-    u32 flag74_2 : 1;
-    u32 pad74b : 13;
-    u16 owner_idx : 9;
-    u16 pad76 : 7;
-} S800A6FF0;
-extern void character_getCoords(s32, f32 *);
-extern f32 character_getGroundHeight(s32);
-extern s32 func_800F8874(s32);
-typedef struct {
-    u8 pad0[0x65];
-    u8 unk_65 : 7;
-    u8 enabled : 1;
-    u8 pad66[0x10];
-    u16 owner_idx : 9;
-    u16 unk_76 : 7;
-} S_A70D0;
-extern S_A70D0 *func_80106790(s32);
-extern s32 D_8011A3A0[];
 
-// Blob and projected (render-to-texture) shadow drawing, light-based shadow direction.
-// Cheap blob shadow: model 0x637 scaled by the height above the floor.
-void func_800A5DB0(u8 *shadow)
+void func_800A6FF0(Actor* actor);
+void func_800A6DAC(Actor* actor, GraphicsBuffers* gfx);
+void func_800A7088(Actor* actor);
+void func_800A6EF4(Actor* actor);
+
+s16 D_8011A2E0[12] = {222, 223, 224, 198, 200, 201, 302, 303, 304, -1, 0, 0};
+Gfx D_8011A2F8[11] = {{{0xE7000000, 0}}, {{0xD9C0FFFA, 0}}, {{0xD7000002, 0xFFFFFFFF}}, {{0xE200001C,
+    0x504240}}, {{0xE3000A01, 0}}, {{0xFCFFE7FF, 0xFFCF9FCF}}, {{0xE3001201, 0}},
+    {{0xE3000C00, 0}}, {{0xE3001801, 0xC0}}, {{0xE2001E01, 1}}, {{0xDF000000, 0}}};
+Gfx D_8011A350[6] = {{{0xE7000000, 0}}, {{0xE3001201, 0x2000}}, {{0xE3000C00, 0x80000}}, {{0xE3001801,
+    0}}, {{0xE2001E01, 0}}, {{0xDF000000, 0}}};
+Struct_1E7F6A0_0 D_8011A380 = {{0, 0, 0, 255}};
+Struct_1E7F6A0_0 D_8011A390 = {{0, 0, 0, 0}};
+ActorData D_8011A3A0 = {50, 533, 0xFFFF, 1, NULL, func_800A6FF0, func_80102EC0, func_800A6DAC, 0, 0, 0.0f,
+    0, 0, {{2048, 4}}, func_800A7088, NULL, 0, 0, func_800A6EF4, func_80107C2C, {{-32768,
+    2}}, NULL, 0, 0};
+
+void func_800A5DB0(Actor* actor)
 {
-    s32 unk_0;
+    s32 pad;
     f32 pos[3];
     f32 rot[3];
     f32 scale;
-    f32 floor_y;
-    f32 floor_normal[3];
-    f32 height_scale;
-    ml_vec3f_copy(pos, (f32 *) (shadow + 4));
-    floor_y = *(f32 *) (shadow + 0x24);
-    height_scale = ml_map_f(pos[1] - floor_y, 0.0f, 300.0f, 0.43f, 0.28f);
-    scale = func_800F554C((u32) *(u16 *) (shadow + 0x76) >> 7);
-    scale *= height_scale * *(f32 *) (shadow + 0x58);
-    pos[1] = floor_y;
-    func_800F5680((u32) *(u16 *) (shadow + 0x76) >> 7, floor_normal);
-    func_800F1988(floor_normal, (f32 *) (shadow + 0x44), (f32 *) (shadow + 0x48));
-    rot[0] = *(f32 *) (shadow + 0x44);
-    rot[1] = *(f32 *) (shadow + 0x48);
+    f32 height;
+    f32 normal[3];
+    f32 sp34;
+
+    ml_vec3f_copy(pos, actor->position);
+    height = ((ShadowData*)actor->actorData)->groundHeight;
+    sp34 = ml_map_f(pos[1] - height, 0.0f, 300.0f, 0.43f, 0.28f);
+    scale = func_800F554C(actor->unk74_7) * (sp34 * actor->unk58);
+    pos[1] = height;
+    func_800F5680(actor->unk74_7, normal);
+    func_800F1988(normal, &actor->rotation[0], &actor->rotation[1]);
+    rot[0] = actor->rotation[0];
+    rot[1] = actor->rotation[1];
     rot[2] = 0.0f;
-    ml_vec3f_apply_scale(floor_normal, 0);
-    ml_vec3f_sum((f32 *) (shadow + 4), pos, floor_normal);
+    ml_vec3f_apply_scale(normal, 0);
+    ml_vec3f_sum(actor->position, pos, normal);
     func_800DF830(3);
-    func_800DE448((f32 *) (shadow + 4), rot, scale, 0, (s32) asset_load(0x637));
+    func_800DE448(actor->position, rot, scale, NULL, (s32)asset_load(0x637));
 }
 
 // Blits a rectangle of the offscreen shadow image to the screen with alpha, in texrect strips.
@@ -203,14 +118,15 @@ void func_800A5EC4(Gfx **gfx, void *image, s32 x, s32 y, s32 width, s32 height, 
 
 void func_800A61D4(void)
 {
-    struct __OSBlockInfo unk_0 = D_8011A380;
-    struct __OSBlockInfo unk_1 = D_8011A390;
-    func_800DF580(&unk_0, &unk_1);
+    Struct_1E7F6A0_0 sp28 = D_8011A380;
+    Struct_1E7F6A0_0 sp18 = D_8011A390;
+
+    func_800DF580(sp28.unk0, sp18.unk0);
     func_800DF830(3);
 }
 
 // Renders the projected shadow of the player (and backpack) into the offscreen image, then blits its screen bounds.
-void func_800A6250(u8 *shadow, f32 *pos, f32 *normal, f32 *light_dir, s32 alpha)
+void func_800A6250(Actor* shadow, f32* pos, f32* normal, f32* light_dir, s32 alpha)
 {
     f32 proj[4][4];
     f32 rot_mtx[4][4];
@@ -230,9 +146,9 @@ void func_800A6250(u8 *shadow, f32 *pos, f32 *normal, f32 *light_dir, s32 alpha)
     void *model_data;
     s32 i, j, k;
 
-    owner = character_getPlayerState((u32) *(u16 *) (shadow + 0x76) >> 7);
+    owner = character_getPlayerState((u32) *(u16 *) (((u8 *)shadow) + 0x76) >> 7);
     // Matching: kept as a separate call; nesting it creates a hidden stack temp.
-    i = character_getTransform((u32) *(u16 *) (shadow + 0x76) >> 7);
+    i = character_getTransform((u32) *(u16 *) (((u8 *)shadow) + 0x76) >> 7);
     model = asset_load(_bapreload_entrypoint_1(i, &unk_0));
     base_model = func_80092B04(owner, 0);
     func_800F274C(proj);
@@ -385,35 +301,32 @@ void func_800A6250(u8 *shadow, f32 *pos, f32 *normal, f32 *light_dir, s32 alpha)
     }
 }
 
-// Draws one projected shadow along light_dir; raycasts for the floor normal unless the actor is on the floor.
-s32 func_800A69F0(u8 *shadow, s32 *pos, u8 *light_dir, s32 alpha)
+s32 func_800A69F0(Actor* actor, f32* arg1, f32* arg2, s32 arg3)
 {
     f32 normal[3];
-    f32 floor_y;
+    f32 height;
     f32 start[3];
 
-    ml_vec3f_copy(pos, shadow + 4);
-    floor_y = *(f32 *) ((s8 *) shadow + 0x24);
-    if ((mlAbsF(*(f32 *) ((s8 *) pos + 4) - floor_y) < 0.1f) ||
-        (0.99f < *(f32 *) ((s8 *) light_dir + 4))) {
-        func_800F5680((u32) *(u16 *) ((s8 *) shadow + 0x76) >> 7, normal);
-        *(f32 *) ((s8 *) pos + 4) = floor_y;
-        func_800A6250(shadow, pos, normal, light_dir, alpha);
-        goto block_6;
+    ml_vec3f_copy(arg1, actor->position);
+    height = ((ShadowData*)actor->actorData)->groundHeight;
+    if (mlAbsF(arg1[1] - height) < 0.1f || 0.99f < arg2[1]) {
+        func_800F5680(actor->unk74_7, normal);
+        arg1[1] = height;
+        func_800A6250(actor, arg1, normal, arg2, arg3);
+    } else {
+        ml_vec3f_copy(start, arg1);
+        ml_vec3f_translate_scale(arg1, arg2, -2000.0f);
+        if (!func_800C6A7C(start, arg1, normal, 0x20020)) {
+            return TRUE;
+        }
+        func_800A6250(actor, arg1, normal, arg2, arg3);
     }
-    ml_vec3f_copy(start, pos);
-    ml_vec3f_translate_scale(pos, light_dir, 0xC4FA0000);
-    if (func_800C6A7C(start, pos, normal, 0x20020) == 0) {
-        return 1;
-    }
-    func_800A6250(shadow, pos, normal, light_dir, alpha);
-block_6:
-    ((Struct800A69F0 *) shadow)->unk_7E_b = 1;
-    return 1;
+    actor->unk7C_12 = TRUE;
+    return TRUE;
 }
 
 // Draws up to two shadows from nearby point lights (distance fade), else one from the default light.
-void func_800A6B24(ActorA6B24 *shadow)
+void func_800A6B24(Actor* shadow)
 {
     void *light;
     s32 count;
@@ -423,10 +336,10 @@ void func_800A6B24(ActorA6B24 *shadow)
     s32 unk_0;
     s32 alpha;
     f32 default_pos[3], default_dir[3];
-    if (shadow->pos[1] - shadow->floor_y > 2000.0f)
+    if (((ActorA6B24 *)shadow)->pos[1] - ((ActorA6B24 *)shadow)->floor_y > 2000.0f)
         return;
-    radius = func_800F5BC4((u32) shadow->owner_bits >> 7, center);
-    ml_vec3f_add(center, shadow->pos);
+    radius = func_800F5BC4((u32) ((ActorA6B24 *)shadow)->owner_bits >> 7, center);
+    ml_vec3f_add(center, ((ActorA6B24 *)shadow)->pos);
     count = 0;
     for (light = func_800C8760(0, 1); light && count < 2;
          light = func_800C878C(light, 0, 1)) {
@@ -451,144 +364,86 @@ void func_800A6B24(ActorA6B24 *shadow)
             factor = 1.0f - (dist - light_range[0]) * light_range[2];
             alpha = 255.0f * factor;
         }
-        func_800A69F0(shadow, light_pos, dir, alpha);
+        func_800A69F0(((ActorA6B24 *)shadow), light_pos, dir, alpha);
         count++;
     }
     if (!count) {
         ml_vec3f_clear(default_pos);
         ml_vec3f_assign_value(default_dir, 0, 1.0f, 0);
-        func_800A69F0(shadow, default_pos, default_dir, 255);
+        func_800A69F0(((ActorA6B24 *)shadow), default_pos, default_dir, 255);
     }
 }
 
-// Player shadow actor: init, update, draw gate, owner/scale/flag setters, despawn, descriptor.
-// Draw: updates position/floor from the owner, then draws the blob or projected shadow.
-void func_800A6DAC(u8 *shadow, s32 unk_0)
+void func_800A6DAC(Actor* actor, GraphicsBuffers* gfx)
 {
-    if ((func_800F6438((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7) != 0) &&
-        (func_800F6640((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7) != 0) &&
-        (func_800F6E80((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7) != 0) &&
-        !(func_800F55FC((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7) & 0x80000000) &&
-        ((func_800F65D0((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7) != 0) ||
-         (((u32) (*(s32 *) ((s8 *) shadow + 0x74) << 1) >> 31) &&
-          ((bs_getSplitStatus() < 2) ||
-           ((character_getTransform((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7) == 0xB) &&
-            (_character_findCharOfTransform(0x11) != -1)))))) {
-        character_getCoords((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7, shadow + 4);
-        *(f32 *) ((s8 *) shadow + 0x24) =
-            character_getGroundHeight((u32) (u16) *(u16 *) ((s8 *) shadow + 0x76) >> 7);
-        if (((u32) (*(s32 *) ((s8 *) shadow + 0x64) << 11) >> 31)) {
-            func_800A5DB0(shadow);
-            return;
+    if (func_800F6438(actor->unk74_7) && func_800F6640(actor->unk74_7) && func_800F6E80(actor->unk74_7)
+        && !(func_800F55FC(actor->unk74_7) & 0x80000000)
+        && (func_800F65D0(actor->unk74_7) || (actor->unk74_30 && (bs_getSplitStatus() < SPLIT_STATE_SPLIT
+            || (character_getTransform(actor->unk74_7) == TRANSFORM_B_KAZOOIE && _character_findCharOfTransform(TRANSFORM_11_CLOCKWORK) != -1))))) {
+        character_getCoords(actor->unk74_7, actor->position);
+        ((ShadowData*)actor->actorData)->groundHeight = character_getGroundHeight(actor->unk74_7);
+        if (actor->unk64_20) {
+            func_800A5DB0(actor);
+        } else {
+            func_800A6B24(actor);
         }
-        func_800A6B24(shadow);
     }
 }
 
-// Init: the shadow is blocked on maps in D_8011A2E0, in some demo/challenge modes and with 2+ cameras.
-void func_800A6EF4(LocalActor *actor)
+void func_800A6EF4(Actor* actor)
 {
     s32 i;
-    s32 map_id;
-    map_id = map_getCurrent();
+    MapId map;
+
+    map = map_getCurrent();
     func_8010A800(actor, 5);
-    actor->blocked = 0;
-    actor->scale = 1.0f;
+    actor->unk74_29 = FALSE;
+    actor->unk58 = 1.0f;
     for (i = 0; D_8011A2E0[i] != -1; i++) {
-        if (map_id == D_8011A2E0[i]) {
-            actor->blocked = 1;
+        if (map == D_8011A2E0[i]) {
+            actor->unk74_29 = TRUE;
             break;
         }
     }
-    if ((func_800A9C98() && func_800A9CD0() != 2) || func_800BCC84() || func_800D3948() ||
-        func_800A946C() >= 2)
-        actor->blocked = 1;
+    if ((func_800A9C98() && func_800A9CD0() != 2) || func_800BCC84() || func_800D3948() || func_800A946C() >= 2) {
+        actor->unk74_29 = TRUE;
+    }
 }
 
-// Update: copies the owner position and floor.
-void func_800A6FF0(S800A6FF0 *shadow)
+void func_800A6FF0(Actor* actor)
 {
-    character_getCoords(shadow->owner_idx, shadow->pos);
-    shadow->floor_y = character_getGroundHeight(shadow->owner_idx);
-    shadow->flag64 = shadow->flag74_2;
-    shadow->flag74_1 = func_800F8874(shadow->owner_idx);
+    character_getCoords(actor->unk74_7, actor->position);
+    ((ShadowData*)actor->actorData)->groundHeight = character_getGroundHeight(actor->unk74_7);
+    actor->unk64_20 = actor->unk74_29;
+    actor->unk74_30 = func_800F8874(actor->unk74_7);
 }
 
-int func_800A7088(Actor *actor)
+void func_800A7088(Actor* actor)
 {
-    // Matching: the copies of actor and the divisor 2 are needed for the match.
-    Actor *actor_copy;
-    int divisor;
-    s32 owner;
-    Actor *actor_alias;
-    divisor = 2;
-    actor_copy = actor;
-    actor_alias = actor_copy;
-    owner = (((u16 *) actor_alias)[0x76 / divisor] & 0xFFFFFFFFu) >> 7;
-    func_800F7364(owner);
+    func_800F7364(actor->unk74_7);
 }
 
-void func_800A70B0()
+void func_800A70B0(s32 arg0)
 {
-    func_800FFA88();
+    func_800FFA88((Unk80132ED0*)arg0);
 }
 
-// Setter: owner index.
-void func_800A70D0(s32 handle, s32 owner)
+void func_800A70D0(s32 arg0, s32 arg1)
 {
-    func_80106790(handle)->owner_idx = owner;
+    func_80106790((Unk80132ED0*)arg0)->unk74_7 = arg1;
 }
 
-// Setter: scale.
-int func_800A7108(s32 handle, f32 scale)
+void func_800A7108(s32 arg0, f32 arg1)
 {
-    Actor *actor;
-    actor = func_80106790(handle);
-    actor->unk58 = scale;
+    func_80106790((Unk80132ED0*)arg0)->unk58 = arg1;
 }
 
-// Setter: enable bit.
-void func_800A7130(s32 handle, s32 enable)
+void func_800A7130(s32 arg0, s32 arg1)
 {
-    func_80106790(handle)->enabled = enable;
+    func_80106790((Unk80132ED0*)arg0)->unk64_16 = arg1;
 }
 
-int func_800A7168()
+ActorData* func_800A7168(void)
 {
-    return (int) D_8011A3A0;
+    return &D_8011A3A0;
 }
-
-// TU-NOTE: the .data of this file is defined here in C (formerly asm/data/core2/1E7F6A0.data.s).
-// Its tables hold pointers to functions of this file; IDO's assembler schedules some of them
-// differently unless the tables are in the same unit. D_8011A3A0 is declared s32[] (uses written as NAME[0]).
-extern void func_80102EC0();
-extern void func_80107C2C();
-s16 D_8011A2E0[12] = {0xDE, 0xDF, 0xE0, 0xC6, 0xC8, 0xC9, 0x12E, 0x12F, 0x130, -0x1, 0x0, 0x0};
-Gfx D_8011A2F8[11] = {0xE7000000, 0x0,      0xD9C0FFFA, 0x0, 0xD7000002, 0xFFFFFFFF,
-                      0xE200001C, 0x504240, 0xE3000A01, 0x0, 0xFCFFE7FF, 0xFFCF9FCF,
-                      0xE3001201, 0x0,      0xE3000C00, 0x0, 0xE3001801, 0xC0,
-                      0xE2001E01, 0x1,      0xDF000000, 0x0};
-Gfx D_8011A350[6] = {0xE7000000, 0x0, 0xE3001201, 0x2000, 0xE3000C00, 0x80000,
-                     0xE3001801, 0x0, 0xE2001E01, 0x0,    0xDF000000, 0x0};
-struct __OSBlockInfo D_8011A380 = {0x0, 0x0, 0x0, 0xFF};
-struct __OSBlockInfo D_8011A390 = {0x0, 0x0, 0x0, 0x0};
-s32 D_8011A3A0[20] = {0x320215,
-                      -0xFFFF,
-                      0x0,
-                      (u32) func_800A6FF0,
-                      (u32) func_80102EC0,
-                      (u32) func_800A6DAC,
-                      0x0,
-                      0x0,
-                      0x0,
-                      0x8000004,
-                      (u32) func_800A7088,
-                      0x0,
-                      0x0,
-                      (u32) func_800A6EF4,
-                      (u32) func_80107C2C,
-                      -0x7FFFFFFE,
-                      0x0,
-                      0x0,
-                      0x0,
-                      0x0};

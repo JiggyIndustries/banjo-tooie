@@ -1,58 +1,14 @@
-// Generic drone state dispatcher: looks up the current drone mode and forwards to its sub-state.
-#include "common.h"
-
-// Drone mode table entry: mode id and the enter/update/exit/interrupt callbacks.
-typedef struct {
-    u8 id;
-    u8 pad_1[3];
-    void *fn[4];
-} DroneEnt;
-extern DroneEnt D_80800180_bsdrone[];
-extern s32 _badrone_entrypoint_3(void);
-extern void (*D_80800184_bsdrone[][5])(s32);
-extern void _badrone_entrypoint_4(s32);
-extern void (*D_80800188_bsdrone[][5])(s32);
-extern void (*D_8080018C_bsdrone[][5])(s32);
-extern s32 D_80800190_bsdrone;
-
-// Returns the table index of the current drone mode, 0 if it is not listed.
-s32 func_80800000_bsdrone()
-{
-    s32 mode = _badrone_entrypoint_3();
-    s32 i;
-    for (i = 0; D_80800180_bsdrone[i].id != 0; i++) {
-        if (mode == D_80800180_bsdrone[i].id) {
-            return i;
-        }
-    }
-    return 0;
-}
-
-void bsdrone_entrypoint_0(s32 player)
-{
-    _badrone_entrypoint_4(player);
-    D_80800184_bsdrone[func_80800000_bsdrone(player)][0](player);
-}
-
-void bsdrone_entrypoint_1(s32 player)
-{
-    D_80800188_bsdrone[func_80800000_bsdrone()][0](player);
-}
-
-void bsdrone_entrypoint_2(s32 player)
-{
-    D_8080018C_bsdrone[func_80800000_bsdrone()][0](player);
-}
-
-void bsdrone_entrypoint_3(s32 player)
-{
-    s32 (*interrupt)(s32);
-
-    interrupt = *(s32(**)(s32))((char *) &D_80800190_bsdrone + func_80800000_bsdrone() * 0x14);
-    if (interrupt != NULL) {
-        interrupt(player);
-    }
-}
+#include "bs/drone.h"
+typedef struct unkbsdrone {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    void* (*unk4)(PlayerState*);
+    void* (*unk8)(PlayerState*);
+    void* (*unkC)(PlayerState*);
+    void* (*unk10)(PlayerState*);
+} UNKBSDRONE;
 
 // TU-NOTE: the overlay's .data is defined here, taken from the ROM. The table points to functions
 // of other bs/drone units; IDO schedules some functions differently unless it is in this unit.
@@ -73,21 +29,12 @@ extern void _bsdronesuckunder_entrypoint_2();
 extern void _bsdronexform_entrypoint_2();
 extern void _bsdronexform_entrypoint_3();
 extern void _bsdronexform_entrypoint_1();
-extern void func_80099AA8();
 extern void _bsdronevanish_entrypoint_0();
 extern void _bsdronevanish_entrypoint_1();
 extern void _bsdronevanish_entrypoint_2();
-extern void _bsdronebitten_entrypoint_1();
-extern void _bsdronebitten_entrypoint_3();
-extern void _bsdronebitten_entrypoint_0();
-extern void _bsdronebitten_entrypoint_7();
-extern void _bsdronebitten_entrypoint_9();
-extern void _bsdronebitten_entrypoint_6();
-extern void _bsdronebitten_entrypoint_8();
 extern void _bsdroneslide_entrypoint_0();
 extern void _bsdroneslide_entrypoint_1();
 extern void _bsdroneslide_entrypoint_2();
-extern void func_80099B94();
 extern void _bsdronejump_entrypoint_2();
 extern void _bsdronejump_entrypoint_4();
 extern void _bsdronejump_entrypoint_1();
@@ -112,131 +59,66 @@ extern void _bsdronefalldie_entrypoint_1();
 extern void _bsdronefalldie_entrypoint_3();
 extern void _bsdronefalldie_entrypoint_0();
 extern void _bsdronefalldie_entrypoint_2();
-DroneEnt D_80800180_bsdrone[16] = {0x1,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (void *) _bsdronegoto_entrypoint_0,
-                                   (void *) _bsdronegoto_entrypoint_1,
-                                   (void *) _bsdronegoto_entrypoint_2,
-                                   (void *) _bsdronegoto_entrypoint_3,
-                                   0x2,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (void *) _bsdronelook_entrypoint_1,
-                                   (void *) _bsdronelook_entrypoint_3,
-                                   (void *) _bsdronelook_entrypoint_0,
-                                   (void *) _bsdronelook_entrypoint_4,
-                                   0x3,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (void *) _bsdronesuckunder_entrypoint_1,
-                                   (void *) _bsdronesuckunder_entrypoint_3,
-                                   (void *) _bsdronesuckunder_entrypoint_0,
-                                   (void *) _bsdronesuckunder_entrypoint_2,
-                                   0x4,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (void *) _bsdronexform_entrypoint_2,
-                                   (void *) _bsdronexform_entrypoint_3,
-                                   (void *) _bsdronexform_entrypoint_1,
-                                   (void *) func_80099AA8,
-                                   0x5,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0x6,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (void *) _bsdronevanish_entrypoint_0,
-                                   (void *) _bsdronevanish_entrypoint_1,
-                                   (void *) _bsdronevanish_entrypoint_2,
-                                   (void *) func_80099AA8,
-                                   0x7,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (void *) _bsdronebitten_entrypoint_1,
-                                   (void *) _bsdronebitten_entrypoint_3,
-                                   (void *) _bsdronebitten_entrypoint_0,
-                                   (void *) func_80099AA8,
-                                   0x8,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (void *) _bsdronebitten_entrypoint_7,
-                                   (void *) _bsdronebitten_entrypoint_9,
-                                   (void *) _bsdronebitten_entrypoint_6,
-                                   (void *) _bsdronebitten_entrypoint_8,
-                                   0x9,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (void *) _bsdroneslide_entrypoint_0,
-                                   (void *) _bsdroneslide_entrypoint_1,
-                                   (void *) _bsdroneslide_entrypoint_2,
-                                   (void *) func_80099B94,
-                                   0xA,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (void *) _bsdronejump_entrypoint_2,
-                                   (void *) _bsdronejump_entrypoint_4,
-                                   (void *) _bsdronejump_entrypoint_1,
-                                   (void *) _bsdronejump_entrypoint_3,
-                                   0xB,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (void *) _bsdronefired_entrypoint_1,
-                                   (void *) _bsdronefired_entrypoint_3,
-                                   (void *) _bsdronefired_entrypoint_0,
-                                   (void *) _bsdronefired_entrypoint_2,
-                                   0xC,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (void *) _bsdronebubbled_entrypoint_1,
-                                   (void *) _bsdronebubbled_entrypoint_3,
-                                   (void *) _bsdronebubbled_entrypoint_0,
-                                   (void *) _bsdronebubbled_entrypoint_2,
-                                   0xD,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (void *) _bsdronebubbled_entrypoint_5,
-                                   (void *) _bsdronebubbled_entrypoint_7,
-                                   (void *) _bsdronebubbled_entrypoint_4,
-                                   (void *) _bsdronebubbled_entrypoint_6,
-                                   0xE,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (void *) _bsdronewaitbabykaz_entrypoint_1,
-                                   (void *) _bsdronewaitbabykaz_entrypoint_3,
-                                   (void *) _bsdronewaitbabykaz_entrypoint_0,
-                                   (void *) _bsdronewaitbabykaz_entrypoint_2,
-                                   0xF,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (void *) _bsdronefalldie_entrypoint_1,
-                                   (void *) _bsdronefalldie_entrypoint_3,
-                                   (void *) _bsdronefalldie_entrypoint_0,
-                                   (void *) _bsdronefalldie_entrypoint_2,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0,
-                                   0,
-                                   0,
-                                   0};
+
+UNKBSDRONE D_80800180_bsdrone[16] = {{1, 0, 0, 0, _bsdronegoto_entrypoint_0, _bsdronegoto_entrypoint_1, _bsdronegoto_entrypoint_2,
+    _bsdronegoto_entrypoint_3}, {2, 0, 0, 0, _bsdronelook_entrypoint_1, _bsdronelook_entrypoint_3,
+    _bsdronelook_entrypoint_0, _bsdronelook_entrypoint_4}, {3, 0, 0, 0, _bsdronesuckunder_entrypoint_1,
+    _bsdronesuckunder_entrypoint_3, _bsdronesuckunder_entrypoint_0, _bsdronesuckunder_entrypoint_2},
+    {4, 0, 0, 0, _bsdronexform_entrypoint_2, _bsdronexform_entrypoint_3, _bsdronexform_entrypoint_1,
+    func_80099AA8}, {5, 0, 0, 0, NULL, NULL, NULL, NULL}, {6, 0, 0, 0, _bsdronevanish_entrypoint_0,
+    _bsdronevanish_entrypoint_1, _bsdronevanish_entrypoint_2, func_80099AA8}, {7,
+    0, 0, 0, _bsdronebitten_entrypoint_1, _bsdronebitten_entrypoint_3, _bsdronebitten_entrypoint_0,
+    func_80099AA8}, {8, 0, 0, 0, _bsdronebitten_entrypoint_7, _bsdronebitten_entrypoint_9,
+    _bsdronebitten_entrypoint_6, _bsdronebitten_entrypoint_8}, {9, 0, 0, 0, _bsdroneslide_entrypoint_0,
+    _bsdroneslide_entrypoint_1, _bsdroneslide_entrypoint_2, func_80099B94}, {0xA,
+    0, 0, 0, _bsdronejump_entrypoint_2, _bsdronejump_entrypoint_4, _bsdronejump_entrypoint_1,
+    _bsdronejump_entrypoint_3}, {0xB, 0, 0, 0, _bsdronefired_entrypoint_1, _bsdronefired_entrypoint_3,
+    _bsdronefired_entrypoint_0, _bsdronefired_entrypoint_2}, {0xC, 0, 0, 0, _bsdronebubbled_entrypoint_1,
+    _bsdronebubbled_entrypoint_3, _bsdronebubbled_entrypoint_0, _bsdronebubbled_entrypoint_2},
+    {0xD, 0, 0, 0, _bsdronebubbled_entrypoint_5, _bsdronebubbled_entrypoint_7, _bsdronebubbled_entrypoint_4,
+    _bsdronebubbled_entrypoint_6}, {0xE, 0, 0, 0, _bsdronewaitbabykaz_entrypoint_1,
+    _bsdronewaitbabykaz_entrypoint_3, _bsdronewaitbabykaz_entrypoint_0, _bsdronewaitbabykaz_entrypoint_2},
+    {0xF, 0, 0, 0, _bsdronefalldie_entrypoint_1, _bsdronefalldie_entrypoint_3, _bsdronefalldie_entrypoint_0,
+    _bsdronefalldie_entrypoint_2}, {0, 0, 0, 0, NULL, NULL, NULL, NULL}};
+
+s32 func_80800000_bsdrone(PlayerState* self)
+{
+    s32 temp_v0;
+    s32 var_a1;
+
+    temp_v0 = _badrone_entrypoint_3(self);
+    var_a1 = 0;
+    while (D_80800180_bsdrone[var_a1].unk0 != 0)
+    {
+        if (D_80800180_bsdrone[var_a1].unk0 == temp_v0)
+            return var_a1;
+        var_a1++;
+    }
+    return 0;
+}
+
+void bsdrone_entrypoint_0(PlayerState* self)
+{
+    _badrone_entrypoint_4(self);
+    D_80800180_bsdrone[func_80800000_bsdrone(self)].unk4(self);
+}
+
+void bsdrone_entrypoint_1(PlayerState* self)
+{
+    D_80800180_bsdrone[func_80800000_bsdrone(self)].unk8(self);
+}
+
+void bsdrone_entrypoint_2(PlayerState* self)
+{
+    D_80800180_bsdrone[func_80800000_bsdrone(self)].unkC(self);
+}
+
+void bsdrone_entrypoint_3(PlayerState* self)
+{
+    void* (*temp_v1)(PlayerState*);
+
+    temp_v1 = D_80800180_bsdrone[func_80800000_bsdrone(self)].unk10;
+    if (temp_v1 != NULL) {
+        temp_v1(self);
+    }
+}

@@ -2,6 +2,7 @@
 #define __CH_WITCHY_ENTRY_GATES_H__
 
 #include "common.h"
+#include "ch/door.h"
 #include "ch/doormake.h"
 #include "gl/cutDll.h"
 #include "su/jiggy.h"

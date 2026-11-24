@@ -1,25 +1,19 @@
-// Possibly planar texture-coordinate projection: projects listed vertices onto a plane around a
-// moving point and writes their S/T. Perhaps a scrolling or shifted texture, such as a light spot.
-#include "common.h"
+#include "db/shift.h"
 
-extern f32 func_800F2290(f32 *, f32 *);
-extern void func_800F2388(f32 *, f32 *, f32 *);
-
-// Computes S and T of point relative to entry along the two axes.
-void func_80800000_dbshift(f32 *entry, f32 *axis_u, f32 *point, f32 *axis_v, f32 *out)
+void func_80800000_dbshift(f32 p[2], f32 a[2], f32 b[2], f32 c[2], f32 dst[2])
 {
-    f32 denom;
-    f32 rel[2];
-    denom = func_800F2290(axis_u, axis_v);
-    func_800F2388(rel, point, entry);
-    out[0] = func_800F2290(rel, axis_v) / denom;
-    out[1] = func_800F2290(rel, axis_u) / denom;
+    f32 det;
+    f32 d[2];
+
+    det = func_800F2290(a, c);
+    func_800F2388(d, b, p);
+    dst[0] = func_800F2290(d, c) / det;
+    dst[1] = func_800F2290(d, a) / det;
 }
 
-// Returns the record count.
-int dbshift_entrypoint_0(s32 section[1])
+s32 dbshift_entrypoint_0(DbShift* shift)
 {
-    return section[0];
+    return shift->count;
 }
 
 // Writes projected S/T coordinates (x64 fixed point) for the vertices of one shift record.

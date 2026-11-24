@@ -1,41 +1,35 @@
-// Probably the model texture list loader for the map, map-section and sky models, plus its free.
-#include "common.h"
+#include "db/tex.h"
 
-// If the texture header has flag 0x100, copy it to a new heap block and load every listed
-// texture asset (id + 0x1EF6) behind it. Returns the block, or 0.
-u8 *dbtex_entrypoint_0(u8 *header)
+DbTexList* dbtex_entrypoint_0(DbTexList* src)
 {
-    s32 *entry;
-    s32 header_size;
-    u8 *end;
-    u8 *block;
-    u8 *dst;
-    if (header == 0) {
-        return 0;
+    DbTexList* dst;
+    DbTexEntry* entry;
+    DbTexEntry* end;
+    u8* data;
+    s32 size;
+
+    if (src == NULL) {
+        return NULL;
     }
-    if (!(*(s16 *) ((char *) header + 6) & 0x100)) {
-        return 0;
+    if (!(src->flags & 0x100)) {
+        return NULL;
     }
-    header_size = (*(s16 *) ((char *) header + 4) * 8) + 8;
-    block = heap_alloc_sided(*(s32 *) ((char *) header + 0) + header_size, 1);
-    rare_memcpy(block, header, header_size);
-    entry = (s32 *) (block + 8);
-    end = 8 + ((*(s16 *) ((char *) block + 4) * 8) + block);
-    dst = end;
-    if ((u32) entry < (u32) end) {
-        do {
-            func_800E6950(*entry + 0x1EF6, 0, dst);
-            dst += func_800D5944();
-            entry += 2;
-        } while ((u32) entry < (u32) end);
+    size = src->count * 8 + 8;
+    dst = heap_alloc_sided(src->dataSize + size, 1);
+    rare_memcpy(dst, src, size);
+    entry = dst->entries;
+    end = entry + dst->count;
+    data = (u8*)end;
+    for (; entry < end; entry++) {
+        func_800E6950(entry->unk0 + 0x1EF6, 0, data);
+        data += func_800D5944();
     }
-    return block;
+    return dst;
 }
 
-// Free the block.
-s32 dbtex_entrypoint_1(void *texture)
+void dbtex_entrypoint_1(DbTexList* arg0)
 {
-    if (texture != 0) {
-        heap_free(texture);
+    if (arg0 != NULL) {
+        heap_free(arg0);
     }
 }

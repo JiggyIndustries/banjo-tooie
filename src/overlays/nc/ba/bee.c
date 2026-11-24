@@ -1,67 +1,51 @@
-// Probably the camera mode for the Bee transformation: chase camera behind the player with pitch
-// from the player pitch, wide distance limits and collision push-out.
 #include "nc/ba/bee.h"
 
-extern f32 func_800F5AE0(s32);
-extern f32 ml_absNormalizeAngle_f(f32);
-extern f32 ml_normalizeAngle_f(f32);
-extern void func_80115828(void *, f32, f32);
-extern f32 func_80115750(void *, f32);
-extern f32 func_801112B0(void *);
-extern void func_800EEBF0(f32 *, f32 *, f32);
-
-int ncbabee_entrypoint_0(Actor *cam)
+void ncbabee_entrypoint_0(PlayerState* self)
 {
-    extern void func_80115870(Actor * a0, f32 a1);
-    int zero;
-    func_801120CC(cam, 0x44FA0000, 0x457A0000, 0xC57A0000);
-    func_80111B8C(cam, 0x40800000, 0x41000000);
-    // Matching: extra temporary needed for the match.
-    zero = 0;
-    func_80115858(cam, zero);
-    func_80115870(cam, 0);
-    func_801124D0(cam, 1);
+    func_801120CC(self, 2000.0f, 4000.0f, -4000.0f);
+    func_80111B8C(self, 4.0f, 8.0f);
+    func_80115858(self, 0);
+    func_80115870(self, 0.0f);
+    func_801124D0(self, 1);
 }
 
 void ncbabee_entrypoint_1(s32 arg0)
 {
 }
-
-void func_80800070_ncbabee(PlayerState *arg0, f32 *arg1)
+void func_80800070_ncbabee(PlayerState* arg0, f32* arg1)
 {
-    func_80112550(arg0, arg1);
+    func_80112550(arg0,arg1);
 }
 
-// Bee chase camera: behind the player (yaw + 180), pitch from the player, with collision push-out.
-void ncbabee_entrypoint_2(void *cam)
+void ncbabee_entrypoint_2(PlayerState* self)
 {
-    f32 target[3];
-    f32 cam_pos[3];
-    f32 rotation[3];
-    f32 distance;
-    f32 angles[3];
-    s32 unk_0;
-    f32 offset[3];
-    s32 player;
-    f32 pitch;
+    f32 sp64[3];
+    f32 sp58[3];
+    f32 sp4C[3];
+    f32 sp48;
+    f32 sp3C[3];
+    f32 sp38;
+    f32 sp2C[3];
+    s32 sp28;
+    f32 angle;
 
-    player = func_80110840();
-    func_8011607C(cam, 1);
-    func_801107F0(cam, cam_pos);
-    func_80800070_ncbabee(cam, target);
-    func_80115444(cam, &distance, &unk_0);
-    pitch = ml_absNormalizeAngle_f(func_800F5AE0(player));
-    func_80115828(cam, pitch, pitch);
-    ml_getdiff_vec3f(offset, cam_pos, target);
-    func_800F1A88(offset, angles);
-    angles[0] = func_80115750(cam, angles[0]);
-    angles[1] = ml_normalizeAngle_f(func_801112B0(cam) + 180.0f);
-    func_800EEBF0(offset, angles, distance);
-    ml_vec3f_sum(cam_pos, target, offset);
-    if (func_80111FD4(cam, cam_pos)) {
-        func_801138F4(cam);
+    sp28 = func_80110840(self);
+    func_8011607C(self, 1);
+    func_801107F0(self, sp58);
+    func_80800070_ncbabee(self, sp64);
+    func_80115444(self, &sp48, &sp38);
+    angle = ml_absNormalizeAngle_f(func_800F5AE0(sp28));
+    func_80115828(self, angle, angle);
+    ml_getdiff_vec3f(sp2C, sp58, sp64);
+    func_800F1A88(sp2C, sp3C);
+    sp3C[0] = func_80115750(self, sp3C[0]);
+    sp3C[1] = ml_normalizeAngle_f(func_801112B0(self) + 180.0f);
+    func_800EEBF0(sp2C, sp3C, sp48);
+    ml_vec3f_sum(sp58, sp64, sp2C);
+    if (func_80111FD4(self, sp58)) {
+        func_801138F4(self);
     }
-    func_80112524(cam, target);
-    func_80110A68(cam, rotation, target);
-    func_80110790(cam, rotation);
+    func_80112524(self, sp64);
+    func_80110A68(self, sp4C, sp64);
+    func_80110790(self, sp4C);
 }

@@ -1,64 +1,36 @@
-// Ambient sound emitter: probably a placed actor that plays one of two looping sound sets.
-#include "common.h"
+#include "ch/sounder.h"
 
-extern u8 D_808000A0_chsounder[];
-extern u8 D_808000AC_chsounder[];
-extern int D_808000BC_chsounder[];
+void func_80800000_chsounder(Actor* arg0);
+void func_80800078_chsounder(s32 arg0);
+void func_80800080_chsounder(s32 arg0);
 
-// Plays one of two looping sound sets at the actor's position, depending on its index.
-void func_80800000_chsounder(Actor *actor)
+s32 D_808000A0_chsounder = 0x13062C;
+s32 D_808000A4_chsounder[2] = {0x164650, 0};
+s32 D_808000AC_chsounder = 0x13062C;
+s32 D_808000B0_chsounder[3] = {0x162328, 0x10096, 0x5DC0000};
+ActorData D_808000BC_chsounder = {344, 373, 0, 1, NULL, func_80800000_chsounder, func_80105834, func_8010A730, 0xBB8,
+    0, 0.0f, 0, 0, {{8, 4}}, func_80800078_chsounder, NULL, 0, 0, func_80800080_chsounder,
+    func_80107C2C, {{-32768, 514}}, NULL, 0, 0};
+
+void func_80800000_chsounder(Actor* arg0)
 {
-    switch (actor->unk74_7) {
+    switch (arg0->unk74_7) {
         case 0x32:
-            _subaddieaudioloop_entrypoint_5(actor, actor->position, 1, -1,
-                                            D_808000A0_chsounder);
+            _subaddieaudioloop_entrypoint_5(arg0, arg0->position, 1, -1, &D_808000A0_chsounder);
             break;
         case 0x33:
-            _subaddieaudioloop_entrypoint_5(actor, actor->position, 1, -1,
-                                            D_808000AC_chsounder);
+            _subaddieaudioloop_entrypoint_5(arg0, arg0->position, 1, -1, &D_808000AC_chsounder);
+            break;
     }
 }
 
-void func_80800078_chsounder(s32 arg0)
+void func_80800078_chsounder(s32 arg0) 
 {
 }
-
-void func_80800080_chsounder(s32 arg0)
+void func_80800080_chsounder(s32 arg0) 
 {
 }
-
-int chsounder_entrypoint_0()
+ActorData* chsounder_entrypoint_0()
 {
-    return (int) &D_808000BC_chsounder;
+    return &D_808000BC_chsounder;
 }
-
-// TU-NOTE: the overlay .data is defined here in C (values taken from the ROM). Its tables
-// point to functions of this file; IDO schedules some of them differently unless the tables
-// are in the same unit. D_808000BC_chsounder is declared as int[] (same address).
-extern void func_80105834();
-extern void func_8010A730();
-extern void func_80107C2C();
-u8 D_808000A0_chsounder[12] = {0x0, 0x13, 0x6, 0x2C, 0x0, 0x16, 0x46, 0x50, 0x0, 0x0, 0x0, 0x0};
-u8 D_808000AC_chsounder[16] = {0x0, 0x13, 0x6, 0x2C, 0x0, 0x16, 0x23, 0x28,
-                               0x0, 0x1,  0x0, 0x96, 0x5, 0xDC, 0x0,  0x0};
-int D_808000BC_chsounder[21] = {0x1580175,
-                                0x1,
-                                0x0,
-                                (u32) func_80800000_chsounder,
-                                (u32) func_80105834,
-                                (u32) func_8010A730,
-                                0xBB80000,
-                                0x0,
-                                0x0,
-                                0x80004,
-                                (u32) func_80800078_chsounder,
-                                0x0,
-                                0x0,
-                                (u32) func_80800080_chsounder,
-                                (u32) func_80107C2C,
-                                -0x7FFFFDFE,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x0};

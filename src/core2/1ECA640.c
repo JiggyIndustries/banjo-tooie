@@ -1,332 +1,261 @@
-// Scalar math helpers: clamps, angle wrapping, remap and lerp, easing, periodic waves,
-// power, approach-by-step and countdown timer.
 #include "core2/1ECA640.h"
 
-extern f32 func_80013970(f32);
-extern f32 func_800138D0(f32);
-extern f32 func_800F2108(void);
-extern f32 func_8001395C(f32);
-extern f32 func_800F1DCC(f32, f32);
-f32 ml_remainder_f(f32 param_0, f32 param_1);
-f32 func_800F1434(f32 param_0);
-void func_800F14AC(f32 param_0);
-
-// Clamp/min/max, angle wrapping, remap/lerp/ease/smoothstep, fmod, pow, approach.
-// Clamp value to [min, max].
-f32 ml_clamp_f(f32 value, f32 min, f32 max)
+//ml_clamp_f
+f32 ml_clamp_f(f32 val, f32 min, f32 max)
 {
-    if (value < min) {
+    if (val < min)
         return min;
-    } else if (max < value) {
+
+    if (val > max)
         return max;
-    } else {
-        return value;
+
+    return val;
+}
+
+//ml_clamp_w
+s32 ml_clamp_i(s32 val, s32 min, s32 max)
+{
+    if (val < min)
+        return min;
+
+    if (val > max)
+        return max;
+
+    return val;
+}
+
+f32 func_800F0DC0(f32 arg0, f32 arg1)
+{
+    if (arg0 > arg1)
+        return arg1;
+
+    if (arg0 < -arg1)
+        return -arg1;
+
+    return arg0;
+}
+
+//ml_max_f
+f32 ml_max_f(f32 arg0, f32 arg1)
+{
+    return arg0 > arg1 ? arg0 : arg1;
+}
+
+//ml_max_w
+s32 ml_max_i(s32 arg0, s32 arg1)
+{
+    return arg0 > arg1 ? arg0 : arg1;
+}
+
+s32 ml_normalizeAngle_i(s32 arg0)
+{
+    while (arg0 < 0)
+    {
+        arg0 += 360;
     }
+    while (arg0 >= 360)
+    {
+        arg0 -= 360;
+    }
+    return arg0;
 }
 
-// Clamp value to [min, max] (integer).
-ml_clamp_i(s32 value, s32 min, s32 max)
+f32 func_800F0E7C(f32 arg0, f32 arg1)
 {
-    if (value < min)
-        return min;
-    if (max < value)
-        return max;
-    return value;
+    while (arg1 + 180.0f < arg0)
+    {
+        arg0 -= 360.0f;
+    }
+    while (arg0 < arg1 - 180.0f)
+    {
+        arg0 += 360.0f;
+    }
+    return arg0;
 }
 
-// Clamp value to [-limit, limit].
-f32 func_800F0DC0(f32 value, f32 limit)
+void func_800F0EF0(s32 arg0, f32* arg1)
 {
-    if (limit < value) {
-        return limit;
-    } else {
-        f32 neg_limit = -limit;
-        if (neg_limit > value) {
-            return neg_limit;
-        } else {
-            return value;
+    s32 var_v0;
+    for (var_v0 = 0; var_v0 < (arg0 * 3) - 3; var_v0++)
+    {
+        while ((arg1[var_v0 + 3] + 180.0f) <= arg1[var_v0 + 0])
+        {
+            arg1[var_v0 + 3] += 360.0f;
+        }
+        while (arg1[var_v0 + 0] <= (arg1[var_v0 + 3] - 180.0f))
+        {
+            arg1[var_v0 + 3] -= 360.0f;
         }
     }
 }
 
-// Float max.
-f32 ml_max_f(f32 a, f32 b)
+f32 func_800F0F9C(f32 val1, f32 val2)
 {
-    f32 second;
-    int is_less;
-    f32 first;
-    f32 result;
-    // Matching: the copies and the comma expression are needed for the match.
-    second = b;
-    first = a;
-    is_less = second < (0, first);
-    if (is_less) {
-        result = first;
-    } else {
-        result = second;
-    }
-    return result;
+    return ml_remainder_f(val1, val2) / val2;
 }
 
-// Integer max.
-ml_max_i(s32 a, s32 b)
-{
-    return (b < a) ? a : b;
+f32 func_800F0FC4(f32 arg0, f32 arg1) {
+    return (func_80013970((ml_remainder_f(arg0, arg1) / arg1) * 360.0f) + 1.0f) * 0.5f;
 }
 
-// Wraps an angle in degrees into [0, 360).
-ml_normalizeAngle_i(angle)
-{
-    while (angle < 0) {
-        angle += 0x168;
-    }
-
-    while (angle >= 0x168) {
-        angle -= 0x168;
-    }
-
-    // Matching: the no-op "| 0" is needed for the match.
-    return angle | 0;
+f32 func_800F101C(f32 arg0, f32 arg1) {
+    return (func_800138D0((ml_remainder_f(arg0, arg1) / arg1) * 360.0f) + 1.0f) * 0.5f;
 }
 
-// Wraps angle by 360 degree steps to within 180 degrees of reference.
-f32 func_800F0E7C(f32 angle, f32 reference)
+f32 func_800F1074(f32 arg0, f32 arg1)
 {
-    if (reference + 180.0f < angle) {
-        do {
-            angle -= 360.0f;
-        } while (reference + 180.0f < angle);
-    }
-    if (angle < reference - 180.0f) {
-        do {
-            angle += 360.0f;
-        } while (angle < reference - 180.0f);
-    }
-    return angle;
+    return func_80013970((ml_remainder_f(arg0, arg1) / arg1) * 360.0f);
 }
 
-// Unwraps an array of keyframes (3 angles each) so every angle is within 180 degrees of the
-// same angle in the previous keyframe.
-void func_800F0EF0(s32 count, f32 *angles)
-{
-    f32 prev;
-    s32 i;
-    f32 *cur;
-    i = 0;
-    if (((count * 3) - 3) > 0) {
-        cur = angles;
-        do {
-            prev = cur[0];
-            i += 1;
-            if ((cur[3] + 180.0f) <= prev) {
-                do {
-                    cur[3] = (f32) (cur[3] + 360.0f);
-                } while ((cur[3] + 180.0f) <= prev);
-            }
-            if (prev <= (cur[3] - 180.0f)) {
-                do {
-                    cur[3] = (f32) (cur[3] - 360.0f);
-                } while (prev <= (cur[3] - 180.0f));
-            }
-            cur += 1;
-        } while (i != ((count * 3) - 3));
-    }
-}
-
-// Position within the period as a fraction.
-f32 func_800F0F9C(f32 time, f32 period)
-{
-    f32 rem;
-    rem = ml_remainder_f(time, period);
-    return rem / period;
-}
-
-// Periodic wave over the period, scaled to 0..1.
-f32 func_800F0FC4(f32 time, f32 period)
-{
-    return (func_80013970(ml_remainder_f(time, period) / period * 360.0f) + 1.0f) * 0.5f;
-}
-
-// Periodic wave over the period, scaled to 0..1.
-f32 func_800F101C(f32 time, f32 period)
-{
-    return (func_800138D0(ml_remainder_f(time, period) / period * 360.0f) + 1.0f) * 0.5f;
-}
-
-// Periodic wave over the period.
-f32 func_800F1074(f32 time, f32 period)
-{
-    return func_80013970(ml_remainder_f(time, period) / period * 360.0f);
-}
-
-// Linear remap from [in_min, in_max] to [out_min, out_max], clamped to the output range.
-f32 ml_map_f(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
+//ml_map_f
+f32 ml_map_f(f32 val, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
 {
     f32 result;
-    if (in_max != in_min) {
-        if (out_min < out_max) {
-            result = (value - in_min) / (in_max - in_min) * (out_max - out_min) + out_min;
-            if (result > out_max) {
+
+    if (in_max != in_min)
+    {
+        if (out_min < out_max)
+        {
+            result = (((val - in_min) / (in_max - in_min)) * (out_max - out_min)) + out_min;
+
+            if (result > out_max)
                 return out_max;
-            } else if (result < out_min) {
+
+            if (result < out_min)
                 return out_min;
-            }
-        } else {
-            result = (value - in_min) / (in_max - in_min) * (out_max - out_min) + out_min;
-            if (result < out_max) {
-                return out_max;
-            } else if (result > out_min) {
-                return out_min;
-            }
         }
+        else
+        {
+            result = (((val - in_min) / (in_max - in_min)) * (out_max - out_min)) + out_min;
+
+            if (result < out_max)
+                return out_max;
+
+            if (result > out_min)
+                return out_min;
+        }
+
         return result;
     }
+
     return out_max;
 }
 
-// Linear remap without clamping.
-f32 ml_mapRange_f(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
+//ml_mapRange_f
+f32 ml_mapRange_f(f32 val, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
 {
-    if (in_max != in_min) {
-        return (((value - in_min) / (in_max - in_min)) * (out_max - out_min)) + out_min;
-    }
+    if (in_max != in_min)
+        return ((val - in_min) / (in_max - in_min)) * (out_max - out_min) + out_min;
+
     return out_max;
 }
 
-// Linear remap without clamping or the zero-range check.
-f32 ml_mapRangeUnsafe_f(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
+//No divide by 0 protection
+f32 ml_mapRangeUnsafe_f(f32 val, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
 {
-    f32 offset;
-    f32 range;
-
-    offset = value - in_min;
-    range = in_max - in_min;
-    return ((offset / range) * (out_max - out_min)) + out_min;
+    return (((val - in_min) / (in_max - in_min)) * (out_max - out_min)) + out_min;
 }
 
-// Lerp from min to max by t.
-f32 ml_mapNormal_f(f32 t, f32 min, f32 max)
-{
-    return ((max - min) * t) + min;
+f32 ml_mapNormal_f(f32 value, f32 min, f32 max) {
+    return ((max - min) * value) + min;
 }
 
-f32 func_800F122C(f32 param_0, f32 param_1, f32 param_2)
+f32 func_800F122C(f32 arg0, f32 arg1, f32 arg2)
 {
-    f32 rnd = func_800F2108();
-    param_0 *= rnd;
-    rnd *= (param_2 - param_1) * param_0 + param_1;
-    return rnd;
-}
-
-// Remaps value to 0..1, applies the easing function, then maps the result to [out_min, out_max].
-f32 func_800F1274(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max, f32 (*ease)(f32))
-{
-    f32 t = ml_map_f(value, in_min, in_max, 0.0f, 1.0f);
-    t = ease(t);
-    ml_map_f(t, 0.0f, 1.0f, out_min, out_max);
-}
-
-// Remap with cosine easing.
-f32 func_800F12D4(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
-{
-    return func_800F1274(value, in_min, in_max, out_min, out_max, func_800F1434);
-}
-
-// Remap with the cosine easing applied twice.
-f32 func_800F130C(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
-{
-    return func_800F1274(value, in_min, in_max, out_min, out_max, func_800F14AC);
-}
-
-// Clamped remap that mirrors the ranges for negative values.
-void func_800F1344(f32 value, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
-{
-    if (value < 0.0f) {
-        ml_map_f(value, -in_min, -in_max, -out_min, -out_max);
-    } else {
-        ml_map_f(value, in_min, in_max, out_min, out_max);
-    }
-}
-
-// fmod
-f32 ml_remainder_f(f32 value, f32 divisor)
-{
-    f32 quotient;
-
-    quotient = value / divisor;
-    return (quotient - (f32) (s32) quotient) * divisor;
-}
-
-// Float min.
-f32 ml_min_f(f32 a, f32 b)
-{
+    f32 sign = func_800F2108(arg0);
     f32 result;
-    if (a < b)
-        result = a;
+
+    arg0 *= sign;
+    result = ((arg2 - arg1) * arg0) + arg1;
+    return sign * result;
+}
+
+//ml_mapFunction_f
+f32 func_800F1274(f32 a, f32 b, f32 c, f32 d, f32 e, f32(*func)(f32))
+{
+    f32 val = func(ml_map_f(a, b, c, 0.f, 1.f));
+
+    return ml_map_f(val, 0, 1, d, e);
+}
+
+f32 func_800F12D4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
+    return func_800F1274(arg0, arg1, arg2, arg3, arg4, func_800F1434);
+}
+
+f32 func_800F130C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) 
+{
+    return func_800F1274(arg0, arg1, arg2, arg3, arg4, func_800F14AC);
+}
+
+//ml_mapAbsRange_f
+f32 func_800F1344(f32 val, f32 in_min, f32 in_max, f32 out_min, f32 out_max)
+{
+    if (val < 0)
+        return ml_map_f(val, -in_min, -in_max, -out_min, -out_max);
     else
-        result = b;
-
-    return result;
+        return ml_map_f(val, in_min, in_max, out_min, out_max);
 }
 
-// Integer min.
-s32 ml_min_i(s32 a, s32 b)
+//ml_remainder_f
+f32 ml_remainder_f(f32 arg0, f32 arg1)
 {
-    return a < b ? a : b;
+    f32 val = arg0 / arg1;
+
+    return (val - (s32)val) * arg1;
 }
 
-// Cosine ease in/out for t in 0..1.
-f32 func_800F1434(f32 t)
+//ml_min_f
+f32 ml_min_f(f32 arg0, f32 arg1)
 {
-    return (func_8001395C(t * 3.1415927f + -1.5707964f) + 1.0f) * 0.5f;
+    return arg1 > arg0 ? arg0 : arg1;
 }
 
-int func_800F1480(f32 t)
+//ml_min_w
+s32 ml_min_i(s32 arg0, s32 arg1)
 {
-    func_80013970(t * 90.0f);
+    return arg1 > arg0 ? arg0 : arg1;
 }
 
-void func_800F14AC(f32 t)
-{
-    f32 eased;
-    eased = func_800F1434(t);
-    func_800F1434(eased);
+f32 func_800F1434(f32 arg0) {
+    return (func_8001395C((arg0 * 3.141592741f) + -1.570796371f) + 1.0f) * 0.5f;
 }
 
-// Float min.
-f32 func_800F14D4(f32 a, f32 b)
-{
-    f32 result;
-    if (a <= b) {
-        result = a;
-    } else {
-        result = b;
-    }
-    return result;
+void func_800F1480(f32 arg0) {
+    func_80013970(arg0 * 90.0f);
 }
 
-// Smoothstep.
-f32 func_800F14FC(f32 edge_min, f32 edge_max, f32 x)
+f32 func_800F14AC(f32 val)
 {
-    f32 t;
-    if (x < edge_min) {
+    return func_800F1434(func_800F1434(val));
+}
+
+f32 func_800F14D4(f32 arg0, f32 arg1)
+{
+    return arg0 <= arg1 ? arg0 : arg1;
+}
+
+f32 func_800F14FC(f32 arg0, f32 arg1, f32 arg2)
+{
+    f32 temp_f2;
+
+    if (arg2 < arg0) {
         return 0.0f;
     }
-    if (edge_max <= x) {
+    if (arg1 <= arg2) {
         return 1.0f;
     }
-    t = (x - edge_min) / (edge_max - edge_min);
-    return (t * t) * (3.0f - (2.0f * t));
+    temp_f2 = (arg2 - arg0) / (arg1 - arg0);
+    return temp_f2 * temp_f2 * (3.0f - (2.0f * temp_f2));
 }
 
-// Generic countdown.
-// Counts the timer down by delta; returns TRUE once it reaches zero.
-int ml_timer_update(f32 *timer, f32 delta)
-{
-    if (*timer > 0) {
+//ml_timer_update
+int ml_timer_update(f32* timer, f32 delta) {
+    if (*timer > 0) 
+    {
         *timer -= delta;
 
-        if (*timer <= 0) {
+        if (*timer <= 0) 
+        {
             *timer = 0;
             return TRUE;
         }
@@ -335,76 +264,84 @@ int ml_timer_update(f32 *timer, f32 delta)
     return FALSE;
 }
 
-// Power by squaring.
-f32 func_800F15C4(f32 base, u32 power)
+f32 func_800F15C4(f32 arg0, s32 arg1)
 {
-    f32 result;
-    result = 1.0f;
-    while (power != 0) {
-        if (power & 1) {
-            result *= base;
+    f32 var_f2;
+
+    var_f2 = 1.0f;
+
+    while (arg1 != 0)
+    {
+
+        if (arg1 & 1)
+        {
+            var_f2 *= arg0;
         }
-        base *= base;
-        // Matching: the cast on the shift target is needed for the match.
-        (s32) power >>= 1;
+        arg1 = arg1 >> 1;
+        arg0 *= arg0;
     }
-    return result;
+
+    return var_f2;
 }
 
-// Moves value toward target by at most step.
-f32 func_800F15F8(f32 value, f32 target, f32 step)
-{
-    if (value < target) {
-        return ml_min_f(value + step, target);
+f32 func_800F15F8(f32 arg0, f32 arg1, f32 arg2) {
+    if (arg0 < arg1) {
+        return ml_min_f(arg0 + arg2, arg1);
     }
-    if (target < value) {
-        return ml_max_f(value - step, target);
+    if (arg1 < arg0) {
+        return ml_max_f(arg0 - arg2, arg1);
     }
-    return value;
+    return arg0;
 }
 
-// Returns whether |a| > |b|.
-s32 func_800F1660(f32 a, f32 b)
+s32 func_800F1660(f32 arg0, f32 arg1)
 {
-    if (a < 0.0f)
-        a = -a;
-    if (b < 0.0f)
-        b = -b;
-    return b < a;
+    if (arg0 < 0.0f)
+    {
+        arg0 = -arg0;
+    }
+    if (arg1 < 0.0f)
+    {
+        arg1 = -arg1;
+    }
+    return arg1 < arg0;
 }
 
-// Per-component angle interpolation from from_angles toward to_angles.
-void func_800F16AC(f32 *out, f32 *from_angles, f32 *to_angles, f32 factor)
+void func_800F16AC(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
 {
-    f32 *src = from_angles;
-    s32 i = 0;
-    f32 *target = to_angles;
-    f32 *dst = out;
-    for (; i < 3; i++) {
-        *dst = *src - func_800F1DCC(*src, *target) * factor;
-        src++;
-        target++;
-        dst++;
+    s32 var_s1;
+    for (var_s1 = 0; var_s1 < 3; var_s1++)
+    {
+        arg0[var_s1] = arg1[var_s1] - func_800F1DCC(arg1[var_s1], arg2[var_s1]) * arg3;
     }
 }
 
-// Clamps angle to the arc from range_start to range_end.
-f32 func_800F1738(f32 angle, f32 range_start, f32 range_end)
+f32 func_800F1738(f32 arg0, f32 arg1, f32 arg2)
 {
-    f32 angle_offset;
-    f32 end_offset;
-    angle_offset = func_800F1DCC(angle, range_start);
-    end_offset = func_800F1DCC(range_end, range_start);
-    if (end_offset > 0.0f) {
-        if (angle_offset < 0.0f)
-            angle = range_start;
-        else if (end_offset < angle_offset)
-            angle = range_end;
-    } else {
-        if (angle_offset > 0.0f)
-            angle = range_start;
-        else if (angle_offset < end_offset)
-            angle = range_end;
+    f32 a = func_800F1DCC(arg0, arg1);
+    f32 b = func_800F1DCC(arg2, arg1);
+
+    if (b > 0.0f)
+    {
+        if (a < 0.0f)
+        {
+            arg0 = arg1;
+        }
+        else if (a > b)
+        {
+            arg0 = arg2;
+        }
     }
-    return angle;
+    else
+    {
+        if (a > 0.0f)
+        {
+            arg0 = arg1;
+        }
+        else if (a < b)
+        {
+            arg0 = arg2;
+        }
+    }
+    return arg0;
 }

@@ -1,333 +1,252 @@
-// Probably the Hellter Skelter ride: a controller that spawns riders sliding down a spline path,
-// a shock-jump-pad spawner, and the switch that enables it.
-
 #include "ch/hellterskelter.h"
 
-extern int D_808007C8_chhellterskelter[];
-extern int D_80800810_chhellterskelter[];
-extern int D_80800858_chhellterskelter[];
-extern f32 rand_fBounded(f32, f32);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern u8 D_808008F4_chhellterskelter[];
-extern u8 D_80800924_chhellterskelter[];
-extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
-extern u8 D_80800938_chhellterskelter[];
-extern u8 D_80800974_chhellterskelter[];
-extern Actor *func_8010856C(s32, f32 *, f32 *);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern Actor *func_80106790(Unk80132ED0 *);
-extern void func_80102FDC(Actor *, f32);
-extern void func_80105A9C(Actor *, f32);
-extern void _chappearfx_entrypoint_1(Actor *, s32, s32, f32);
-extern s32 _capod_entrypoint_17(f32);
-typedef struct Mass45HelterFlags {
-    u32 unk_0 : 11;
-    u32 sound_played : 1;
-    u32 unk_2 : 20;
-} Mass45HelterFlags;
-extern f32 *func_80105494(Actor *);
-extern s32 func_800F4F34(s32, f32 *, f32, f32);
-extern s32 func_80105998(Actor *, f32);
-extern s32 D_808008A0_chhellterskelter[];
-extern s32 D_808008AC_chhellterskelter[];
-extern s32 rand_percentChance(f32);
-extern void func_800BBCB8(f32 *, s32, f32, s32, void *);
-extern u8 D_808008C0_chhellterskelter[];
-void func_808004D0_chhellterskelter();
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[4];
+    /* 0x10 */ f32 unk10[3];
+} HellterSkelterData;
 
-int *chhellterskelter_entrypoint_0()
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 unkC;
+} HellterSkelterPath;
+
+#define HS_DATA(a) ((HellterSkelterData*)(a)->actorData)
+
+void func_808004D0_chhellterskelter(Actor* arg0);
+void func_80800540_chhellterskelter(Actor* arg0);
+void func_808005E0_chhellterskelter(Actor* arg0);
+void func_80800680_chhellterskelter(Actor* arg0, s32 arg1);
+
+extern u8 D_8011A270[];
+
+void func_808000A8_chhellterskelter(Actor* arg0);
+void func_80800024_chhellterskelter(Actor* arg0);
+s32 func_80800158_chhellterskelter(Actor* arg0, s32 msg, s32 arg2);
+void func_80800274_chhellterskelter(s32 arg0);
+void func_80800294_chhellterskelter(Actor* arg0, s32 arg1, s32 arg2);
+void func_808002F0_chhellterskelter(Actor* arg0);
+void func_808002E8_chhellterskelter(s32 arg0);
+
+u32 D_808007B0_chhellterskelter[6] = {0x0, 0x0, 0x41287AE1, 0x1000400, 0x41287AE1, 0x1000000};
+ActorData D_808007C8_chhellterskelter = {672, 825, 0, 1, NULL, func_808000A8_chhellterskelter, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800024_chhellterskelter,
+    func_80107C2C, {{-32768, 1538}}, func_80800158_chhellterskelter, 0, 0};
+ActorData D_80800810_chhellterskelter = {835, 827, 0x752, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800274_chhellterskelter,
+    func_80107C2C, {{-32768, 11266}}, func_80800294_chhellterskelter, 0, 0};
+ActorData D_80800858_chhellterskelter = {673, 826, 0x6B8, 1, D_808007B0_chhellterskelter, func_80102EC0, func_808002F0_chhellterskelter,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{2, 4384}}, NULL, func_80108ED0, 0, 0, func_808002E8_chhellterskelter,
+    func_80107C2C, {{-32768, 1024}}, NULL, 0, 0};
+s32 D_808008A0_chhellterskelter[3] = {0x13063C, 0xD00F3, 0x10C0000};
+s32 D_808008AC_chhellterskelter[5] = {0x130410, 0xD00C0, 0xD90018, 0x1012C, 0x4B00000};
+s32 D_808008C0_chhellterskelter[13] = {0x1D09DD, 0x1B0096, 0xFA0020, 0xC0C0C07F, 0x160008, 0x220099, 0xB300D9, 0xE60015,
+    128, 0x1E0005, 0xA002B, 0xC00133, 0};
+s32 D_808008F4_chhellterskelter[12] = {0x1D09D3, 0x140016, 7, 0x10016, 0x1000002D, 0x1900258, 0x220019, 0x33000C, 0x19000B,
+    0xA0028, 0xAFFF6, 0};
+s32 D_80800924_chhellterskelter[5] = {0x13060F, 0xD00F3, 0x10C0001, 0x1F407D0, 0};
+s32 D_80800938_chhellterskelter[15] = {0x810001D, 0x9DD002D, 0x2580320, 0xB0014, 0x32000A, 31, 0xC0C0C000, 0x220099, 0x1000200,
+    0x2800015, 153, 0x2A0000, 0xA00CC, 0x100000F, 0};
+s32 D_80800974_chhellterskelter[7] = {0x1304DC, 0xD00CC, 0xE60015, 0x800066, 0x330001, 0x1F407D0, 0};
+
+ActorData* chhellterskelter_entrypoint_0()
 {
     return &D_808007C8_chhellterskelter;
 }
-
-int chhellterskelter_entrypoint_1()
+ActorData* chhellterskelter_entrypoint_1()
 {
-    return (int) &D_80800810_chhellterskelter;
+    return &D_80800810_chhellterskelter;
 }
-
-int *chhellterskelter_entrypoint_2()
+ActorData* chhellterskelter_entrypoint_2()
 {
     return &D_80800858_chhellterskelter;
 }
-
-int func_80800024_chhellterskelter(s32 actor)
+void func_80800024_chhellterskelter(Actor* arg0)
 {
-    s32 marker_a;
-    s32 marker_b;
-    marker_a = _gccubesearch_entrypoint_0(0x154, actor);
-    marker_b = _gccubesearch_entrypoint_0(0x320, actor);
-    ml_vec3s_to_vec3f(actor + (char) 0x18, marker_a);
-    ml_vec3s_to_vec3f(actor + 0x28, marker_b);
-    if (flag_getValue(0xA4B)) {
-        // Switch already set: show the shock jump pad.
-        *((char *) actor + 0x65) &= ~0x10;
-        func_80108B04(actor, 0x210);
+    Prop* propA;
+    Prop* propB;
+
+    propA = _gccubesearch_entrypoint_0(0x154, arg0);
+    propB = _gccubesearch_entrypoint_0(0x320, arg0);
+    ml_vec3s_to_vec3f(HS_DATA(arg0)->unk0, propA->position);
+    ml_vec3s_to_vec3f(HS_DATA(arg0)->unk10, propB->position);
+    if (flag_getValue(FLAG3_A4B_UNK)) {
+        arg0->unk64_20 = FALSE;
+        func_80108B04(arg0, 0x210);
     }
 }
 
-// Controller: spawns riders periodically; the jump pad is shown once the switch is set.
-void func_808000A8_chhellterskelter(Actor *actor)
+void func_808000A8_chhellterskelter(Actor* arg0)
 {
-    if (actor->unk64_19 && !flag_getValue(0xA4B)) {
-        if (!func_800DA9E4(0x6A2, 1)) {
-            _capod_entrypoint_13(actor->unk0, 0, 5, 0x10);
+    if (arg0->unk64_19 && !flag_getValue(FLAG3_A4B_UNK)) {
+        if (!func_800DA9E4(FLAG2_6A2_UNK, 1)) {
+            _capod_entrypoint_13(arg0->unk0, NULL, 5, 0x10);
         }
-        _chshockjump_entrypoint_2(actor->unk3C);
-        actor->unk3C = NULL;
-        actor->unk64_19 = 0;
+        _chshockjump_entrypoint_2(arg0->unk3C);
+        arg0->unk3C = NULL;
+        arg0->unk64_19 = FALSE;
     }
-    if (timer_reachedZero_dupe(&actor->unk58)) {
-        func_80108B04(actor, 0x33A);
-        actor->unk58 = rand_fBounded(6.0f, 8.0f);
+    if (timer_reachedZero_dupe(&arg0->unk58)) {
+        func_80108B04(arg0, 0x33A);
+        arg0->unk58 = rand_fBounded(6.0f, 8.0f);
     }
 }
 
-void func_80800680_chhellterskelter();
-
-s32 func_80800158_chhellterskelter(Actor *actor, s32 msg, s32 arg)
+s32 func_80800158_chhellterskelter(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x3D:
-            func_80800680_chhellterskelter(actor, arg);
+            func_80800680_chhellterskelter(arg0, arg2);
             break;
+
         case 0xE:
-            if (arg == 1 && _capod_entrypoint_17(0.9f)) {
-                actor->unk64_20 = 1;
-                func_80108B04(actor, 0x210);
+            if (arg2 == 1 && _capod_entrypoint_17(0.9f)) {
+                arg0->unk64_20 = TRUE;
+                func_80108B04(arg0, 0x210);
             }
             return 3;
+
         case 0xA:
-            if (!func_800DA9E4(0x6A1, 1))
-                _capod_entrypoint_13(actor->unk0, 0, 1, 0x10);
-            else {
-                actor->unk64_20 = 0;
-                func_80108B04(actor, 0x210);
+            if (!func_800DA9E4(FLAG2_6A1_UNK, 1)) {
+                _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x10);
+            } else {
+                arg0->unk64_20 = FALSE;
+                func_80108B04(arg0, 0x210);
             }
             break;
+
         case 0x95:
-            if (!actor->unk3C)
-                _subaddiefind_entrypoint_10(actor, 0x210, 0);
+            if (arg0->unk3C == NULL) {
+                _subaddiefind_entrypoint_10(arg0, 0x210, 0);
+            }
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_80800274_chhellterskelter(s32 actor)
+void func_80800274_chhellterskelter(s32 arg0)
 {
-    _chswitch_entrypoint_7(actor, FLAG3_A4B_UNK);
+    _chswitch_entrypoint_7(arg0,FLAG3_A4B_UNK);
 }
 
-int func_80800294_chhellterskelter(s32 actor, s32 msg, s32 arg)
+void func_80800294_chhellterskelter(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (msg == 7) {
+    if (arg1 == 7) {
         event_sendToActorsOfType(0x339, 0xA, 0);
     }
-    // Matching: `msg | msg` is needed for the match.
-    _chswitch_entrypoint_10(actor, msg | msg, arg);
+    _chswitch_entrypoint_10(arg0, arg1, arg2);
 }
 
 void func_808002E8_chhellterskelter(s32 arg0)
 {
 }
-
-void func_808005E0_chhellterskelter();
-
-void func_80800540_chhellterskelter();
-
-void func_808002F0_chhellterskelter(Actor *actor)
+void func_808002F0_chhellterskelter(Actor* arg0)
 {
-    f32 prev_y;
+    f32 prevY;
     s32 player;
-    s32 in_range;
-    f32 *path_data;
+    s32 inRange;
+    HellterSkelterPath* path;
 
-    prev_y = actor->position[1];
+    prevY = arg0->position[1];
     player = character_getActiveIndex();
     if (character_includedInTransformMask(player, 0x8000) || !func_800F6478(player)) {
-        func_800F4F34(player, actor->position, 50.0f, 80.0f);
+        func_800F4F34(player, arg0->position, 50.0f, 80.0f);
     }
-    func_80105834(actor);
-    func_808004D0_chhellterskelter(actor);
-    if (!((Mass45HelterFlags *) ((u8 *) actor + 0x64))->sound_played) {
-        if (func_8010CAC0(actor->position, 400)) {
-            _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                             &D_808008A0_chhellterskelter);
-            actor->unk64_20 = 1;
-        }
+    func_80105834(arg0);
+    func_808004D0_chhellterskelter(arg0);
+    if (!arg0->unk64_20 && func_8010CAC0(arg0->position, 400)) {
+        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808008A0_chhellterskelter);
+        arg0->unk64_20 = TRUE;
     }
-    switch (actor->unk70_10) {
+    switch (arg0->unk70_10) {
         case 1:
-            in_range = func_8010CAC0(actor->position, 1500);
-            path_data = func_80105494(actor);
-            if (in_range || (!in_range && actor->unk5F)) {
-                _subaddieaudioloop_entrypoint_5(actor, actor->position, in_range, 1200,
-                                                &D_808008AC_chhellterskelter);
+            inRange = func_8010CAC0(arg0->position, 0x5DC);
+            path = func_80105494(arg0);
+            if (inRange || (!inRange && arg0->unk5F)) {
+                _subaddieaudioloop_entrypoint_5(arg0, arg0->position, inRange, 0x4B0, D_808008AC_chhellterskelter);
             }
-            if (path_data[3] > 0.94f) {
-                func_80101FDC(actor, 2);
+            if (path->unkC > 0.94f) {
+                func_80101FDC(arg0, 2);
             }
             break;
+
         case 2:
-            if (prev_y > -110.0f && actor->position[1] <= -110.0f) {
-                func_80800540_chhellterskelter(actor);
+            if (-110.0f < prevY && arg0->position[1] <= -110.0f) {
+                func_80800540_chhellterskelter(arg0);
             }
-            if (func_80105998(actor, 0.985f)) {
-                func_808005E0_chhellterskelter(actor);
+            if (func_80105998(arg0, 0.985f)) {
+                func_808005E0_chhellterskelter(arg0);
             }
-            if (func_80105A5C(actor)) {
-                actor_mark_delete(actor);
+            if (func_80105A5C(arg0)) {
+                actor_mark_delete(arg0);
             }
-    }
-}
-
-void func_808004D0_chhellterskelter(actor) Actor *actor;
-{
-    f32 *path_data;
-    path_data = func_80105494(actor);
-    if (!(path_data[3] > 0.9f) && rand_percentChance(0.1f)) {
-        func_800BBCB8(actor->position, 0, 1.0f, 1, D_808008C0_chhellterskelter);
-    }
-}
-
-// Particles and sound when a rider hits the water at y=-110.
-void func_80800540_chhellterskelter(Actor *actor)
-{
-    f32 pos[3];
-
-    ml_vec3f_copy(pos, actor->position);
-    pos[1] -= 100.0f;
-    ml_translateAngleDist(pos, actor->rotation[1] + 180.0f, 50.0f);
-    func_800BBCB8(actor->position, (s32) pos, 1.0f, 10, D_808008F4_chhellterskelter);
-    _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800924_chhellterskelter);
-}
-
-void func_808005E0_chhellterskelter(Actor *actor)
-{
-    f32 pos[3];
-
-    ml_vec3f_copy(pos, actor->position);
-    pos[1] -= 100.0f;
-    ml_translateAngleDist(pos, actor->rotation[1] + 180.0f, 50.0f);
-    func_800BABB8(0, actor->position, pos, 1.0f, (s32 *) D_80800938_chhellterskelter);
-    _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800974_chhellterskelter);
-}
-
-void func_80800680_chhellterskelter(Actor *actor, s32 actor_id)
-{
-    f32 rot[2];
-    Actor *rider;
-    Unk80132ED0 *handle;
-    Actor *jump_pad;
-    switch (actor_id) {
-        case 0x33A:
-            handle = actor->unk0;
-            rot[0] = 0.0f;
-            rot[1] = actor->rotation[1];
-            rider = func_8010856C(actor_id, (f32 *) actor->actorData, rot);
-            actor = func_80106790(handle);
-            func_80102FDC(rider, actor->scale);
-            func_80105A9C(rider, 700.0f);
             break;
-        case 0x210:
-            jump_pad = func_80108528(actor_id, (f32 *) ((u8 *) actor + 0x28), 0, &actor);
-            func_80102FDC(jump_pad, 0.7f);
-            if (actor->unk64_20) {
-                _subaddiefade_entrypoint_2(jump_pad);
-                _chappearfx_entrypoint_1(jump_pad, 0x22, 1, 1.0f);
-            }
-            actor->unk64_20 = 0;
-            actor->unk64_19 = 1;
-            actor->unk3C = jump_pad->unk0;
     }
 }
 
-// TU-NOTE: the .data of this overlay is defined here in C. Its tables hold pointers to
-// functions of this file; IDO assembler schedules some of them differently unless the
-// tables are in the same unit. Values are taken from the ROM.
-extern int func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-extern u8 D_8011A270[];
-extern void _chswitch_entrypoint_6();
-extern void func_80102EC0();
-extern void func_80108ED0();
-u32 D_808007B0_chhellterskelter[6] = {0x0, 0x0, 0x41287AE1, 0x1000400, 0x41287AE1, 0x1000000};
-int D_808007C8_chhellterskelter[18] = {0x2A00339,
-                                       0x1,
-                                       0x0,
-                                       (u32) func_808000A8_chhellterskelter,
-                                       (u32) func_80105834,
-                                       (u32) func_80101870,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_80800024_chhellterskelter,
-                                       (u32) func_80107C2C,
-                                       -0x7FFFF9FE,
-                                       (u32) func_80800158_chhellterskelter,
-                                       0x0};
-int D_80800810_chhellterskelter[18] = {0x343033B,
-                                       0x7520001,
-                                       (u32) &D_8011A270,
-                                       (u32) _chswitch_entrypoint_6,
-                                       (u32) func_80105834,
-                                       (u32) func_80101870,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x808,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_80800274_chhellterskelter,
-                                       (u32) func_80107C2C,
-                                       -0x7FFFD3FE,
-                                       (u32) func_80800294_chhellterskelter,
-                                       0x0};
-int D_80800858_chhellterskelter[18] = {0x2A1033A,
-                                       0x6B80001,
-                                       (u32) &D_808007B0_chhellterskelter,
-                                       (u32) func_80102EC0,
-                                       (u32) func_808002F0_chhellterskelter,
-                                       (u32) func_80101870,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x21120,
-                                       0x0,
-                                       (u32) func_80108ED0,
-                                       0x0,
-                                       (u32) func_808002E8_chhellterskelter,
-                                       (u32) func_80107C2C,
-                                       -0x7FFFFC00,
-                                       0x0,
-                                       0x0};
-s32 D_808008A0_chhellterskelter[3] = {0x13063C, 0xD00F3, 0x10C0000};
-s32 D_808008AC_chhellterskelter[5] = {0x130410, 0xD00C0, 0xD90018, 0x1012C, 0x4B00000};
-u8 D_808008C0_chhellterskelter[52] = {
-    0x0,  0x1D, 0x9,  0xDD, 0x0,  0x1B, 0x0,  0x96, 0x0,  0xFA, 0x0,  0x20, 0xC0,
-    0xC0, 0xC0, 0x7F, 0x0,  0x16, 0x0,  0x8,  0x0,  0x22, 0x0,  0x99, 0x0,  0xB3,
-    0x0,  0xD9, 0x0,  0xE6, 0x0,  0x15, 0x0,  0x0,  0x0,  0x80, 0x0,  0x1E, 0x0,
-    0x5,  0x0,  0xA,  0x0,  0x2B, 0x0,  0xC0, 0x1,  0x33, 0x0,  0x0,  0x0,  0x0};
-u8 D_808008F4_chhellterskelter[48] = {
-    0x0,  0x1D, 0x9, 0xD3, 0x0, 0x14, 0x0, 0x16, 0x0, 0x0,  0x0,  0x7,  0x0, 0x1,  0x0, 0x16,
-    0x10, 0x0,  0x0, 0x2D, 0x1, 0x90, 0x2, 0x58, 0x0, 0x22, 0x0,  0x19, 0x0, 0x33, 0x0, 0xC,
-    0x0,  0x19, 0x0, 0xB,  0x0, 0xA,  0x0, 0x28, 0x0, 0xA,  0xFF, 0xF6, 0x0, 0x0,  0x0, 0x0};
-u8 D_80800924_chhellterskelter[20] = {0x0, 0x13, 0x6, 0xF,  0x0, 0xD,  0x0, 0xF3, 0x1, 0xC,
-                                      0x0, 0x1,  0x1, 0xF4, 0x7, 0xD0, 0x0, 0x0,  0x0, 0x0};
-u8 D_80800938_chhellterskelter[60] = {
-    0x8,  0x10, 0x0,  0x1D, 0x9, 0xDD, 0x0,  0x2D, 0x2,  0x58, 0x3,  0x20, 0x0, 0xB,  0x0,
-    0x14, 0x0,  0x32, 0x0,  0xA, 0x0,  0x0,  0x0,  0x1F, 0xC0, 0xC0, 0xC0, 0x0, 0x0,  0x22,
-    0x0,  0x99, 0x1,  0x0,  0x2, 0x0,  0x2,  0x80, 0x0,  0x15, 0x0,  0x0,  0x0, 0x99, 0x0,
-    0x2A, 0x0,  0x0,  0x0,  0xA, 0x0,  0xCC, 0x1,  0x0,  0x0,  0xF,  0x0,  0x0, 0x0,  0x0};
-u8 D_80800974_chhellterskelter[28] = {0x0, 0x13, 0x4, 0xDC, 0x0, 0xD,  0x0, 0xCC, 0x0, 0xE6,
-                                      0x0, 0x15, 0x0, 0x80, 0x0, 0x66, 0x0, 0x33, 0x0, 0x1,
-                                      0x1, 0xF4, 0x7, 0xD0, 0x0, 0x0,  0x0, 0x0};
+void func_808004D0_chhellterskelter(Actor* arg0)
+{
+    if (((HellterSkelterPath*)func_80105494(arg0))->unkC > 0.9f) {
+        return;
+    }
+    if (rand_percentChance(0.1f)) {
+        func_800BBCB8(arg0->position, NULL, 1.0f, 1, D_808008C0_chhellterskelter);
+    }
+}
+
+void func_80800540_chhellterskelter(Actor* arg0)
+{
+    f32 pos[3];
+
+    ml_vec3f_copy(pos, arg0->position);
+    pos[1] -= 100.0f;
+    ml_translateAngleDist(pos, arg0->rotation[1] + 180.0f, 50.0f);
+    func_800BBCB8(arg0->position, pos, 1.0f, 10, D_808008F4_chhellterskelter);
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800924_chhellterskelter);
+}
+
+void func_808005E0_chhellterskelter(Actor* arg0)
+{
+    f32 pos[3];
+
+    ml_vec3f_copy(pos, arg0->position);
+    pos[1] -= 100.0f;
+    ml_translateAngleDist(pos, arg0->rotation[1] + 180.0f, 50.0f);
+    func_800BABB8(0, arg0->position, pos, 1.0f, D_80800938_chhellterskelter);
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800974_chhellterskelter);
+}
+
+void func_80800680_chhellterskelter(Actor* arg0, s32 arg1)
+{
+    f32 rotation[2];
+    Actor* child;
+    Unk80132ED0* marker;
+    Actor* spawned;
+
+    switch (arg1) {
+        case 0x33A:
+            marker = arg0->unk0;
+            rotation[0] = 0.0f;
+            rotation[1] = arg0->rotation[1];
+            child = func_8010856C(arg1, HS_DATA(arg0)->unk0, rotation);
+            arg0 = func_80106790(marker);
+            func_80102FDC(child, arg0->scale);
+            func_80105A9C(child, 700.0f);
+            break;
+
+        case 0x210:
+            spawned = func_80108528(arg1, HS_DATA(arg0)->unk10, 0, &arg0);
+            func_80102FDC(spawned, 0.7f);
+            if (arg0->unk64_20) {
+                _subaddiefade_entrypoint_2(spawned);
+                _chappearfx_entrypoint_1(spawned, 0x22, 1, 1.0f);
+            }
+            arg0->unk64_20 = FALSE;
+            arg0->unk64_19 = TRUE;
+            arg0->unk3C = spawned->unk0;
+            break;
+    }
+}

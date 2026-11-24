@@ -1,72 +1,52 @@
-// One-shot positional sound helpers for actors: create a source at a position, set 3D or 2D mode
-// from the actor's flag, and play it. Variants play only once the actor's animation passes a given
-// time (or any time in a -1-terminated list).
-#include "common.h"
+#include "su/baddieaudioquick.h"
 
-extern void func_800C3418(u8, s32);
-extern void func_800C32C4(u8, s32);
-extern u8 D_808001D0_subaddieaudioquick[];
-extern s32 func_80101E14(Actor *, f32);
+s16 D_808001D0_subaddieaudioquick[8] = {262, 1, 200, 3000, 7, 0, 0, 0};
 
-// Select 3D or 2D mode for a sound source.
-void subaddieaudioquick_entrypoint_0(sound, mode_3d) u8 sound;
-s32 mode_3d;
+void subaddieaudioquick_entrypoint_0(u8 id, s32 arg1)
 {
-
-if (mode_3d) {
-    func_800C3418(sound, 1);
-    func_800C32C4(sound, 0x40);
-} else {
-
-func_800C3418(sound, 2);
-}
+    if (arg1) {
+        func_800C3418(id, 1);
+        func_800C32C4(id, 0x40);
+    } else {
+        func_800C3418(id, 2);
+    }
 }
 
-// Create a one-shot sound source at pos; mode taken from the actor flag.
-int subaddieaudioquick_entrypoint_1(actor, pos)
-Actor *actor;
-s32 pos;
+u8 subaddieaudioquick_entrypoint_1(Actor* arg0, f32* position)
 {
-    u8 sound;
-    sound = func_800C4350(0, pos, D_808001D0_subaddieaudioquick);
-    return subaddieaudioquick_entrypoint_0(sound, (*(s32 *) ((char *) (actor) + 0x70)) & 1),
-           sound;
+    u8 id;
+
+    id = func_800C4350(0, position, D_808001D0_subaddieaudioquick);
+    subaddieaudioquick_entrypoint_0(id, arg0->unk70_0);
+    return id;
 }
 
-// Create and play a one-shot sound.
-int subaddieaudioquick_entrypoint_2(s32 actor, s32 pos, s32 desc)
+void subaddieaudioquick_entrypoint_2(Actor* arg0, f32* position, s16* arg2)
 {
-    u8 sound;
-    sound = subaddieaudioquick_entrypoint_1(actor);
-    func_800C4350(sound, pos, desc);
-    func_800C3BDC(sound);
+    u8 id;
+
+    id = subaddieaudioquick_entrypoint_1(arg0, position);
+    func_800C4350(id, position, arg2);
+    func_800C3BDC(id);
 }
 
-// Play the sound once the actor's animation has passed anim_time.
-s32 subaddieaudioquick_entrypoint_3(s32 actor, s32 pos, s32 desc, f32 anim_time)
+s32 subaddieaudioquick_entrypoint_3(Actor* arg0, f32* position, s16* arg2, f32 arg3)
 {
-    if (func_80101E14(actor, anim_time)) {
-        subaddieaudioquick_entrypoint_2(actor, pos, desc);
-        return 1;
-
+    if (func_80101E14(arg0, arg3)) {
+        subaddieaudioquick_entrypoint_2(arg0, position, arg2);
+        return TRUE;
+    }
+    return FALSE;
 }
-return 0;
-}
 
-// Like entrypoint_3, for a list of times terminated by -1.0.
-s32 subaddieaudioquick_entrypoint_4(Actor *actor, f32 *pos, void *desc, f32 *times)
+s32 subaddieaudioquick_entrypoint_4(Actor* arg0, f32* position, s16* arg2, f32* arg3)
 {
-    while (-1.0f != *times) {
-        if (func_80101E14(actor, *times)) {
-            subaddieaudioquick_entrypoint_2((s32) actor, (s32) pos, (s32) desc);
-            return 1;
+    while (*arg3 != -1.0f) {
+        if (func_80101E14(arg0, *arg3)) {
+            subaddieaudioquick_entrypoint_2(arg0, position, arg2);
+            return TRUE;
         }
-
-times++;
+        arg3++;
+    }
+    return FALSE;
 }
-return 0;
-}
-
-// TU-NOTE: the overlay .data is defined here in C (values from the ROM).
-u8 D_808001D0_subaddieaudioquick[16] = {0x1, 0x6, 0x0, 0x1, 0x0, 0xC8, 0xB, 0xB8,
-                                        0x0, 0x7, 0x0, 0x0, 0x0, 0x0,  0x0, 0x0};

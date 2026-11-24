@@ -1,53 +1,41 @@
-// Builds a packed per-vertex colour buffer for a model (optionally palette-remapped and tinted),
-// and frees it. Used by the per-actor model instance cache for tinted models.
-#include "common.h"
+#include "gl/packvtx.h"
 
-extern void _dbpalette_entrypoint_0();
-
-typedef struct Mass44PackedVertex {
-    s16 unk_0[3];
-    u8 color[3];
-    u8 unk_9;
-} Mass44PackedVertex;
-
-// Builds a packed vertex-colour buffer for the model: vertex colour, optionally remapped
-// through the palette and multiplied by the tint (skipped for white).
-void *glpackvtx_entrypoint_0(s32 model, s32 palette, s32 *tint)
+GlPackVtx* glpackvtx_entrypoint_0(void* model, u32* palette, s32 tint[3])
 {
-    s32 pad0;
-    Mass44PackedVertex *buf;
-    Mass44PackedVertex *out;
-    Mass44PackedVertex *end;
-    u8 *vtx;
-    s32 rgb[4];
+    GlPackVtx* end;
+    GlPackVtx* buf;
+    GlPackVtx* p;
+    Vtx* vtx;
     s32 count;
+    s32 color[4];
+
     count = func_800B2344(model);
-    buf = heap_alloc(count * sizeof(Mass44PackedVertex));
+    buf = heap_alloc(count * sizeof(GlPackVtx));
     end = buf + count;
-    vtx = (u8 *) func_800B2190(model);
-    for (out = buf; out < end; out++, vtx += 16) {
-        if (palette) {
-            _dbpalette_entrypoint_0(palette, *(u16 *) (vtx + 6) & 0x1FF, rgb);
-            out->color[0] = (vtx[12] * rgb[0]) >> 8;
-            out->color[1] = (vtx[13] * rgb[1]) >> 8;
-            out->color[2] = (vtx[14] * rgb[2]) >> 8;
+    vtx = func_800B2190(model);
+    for (p = buf; p < end; p++) {
+        if (palette != NULL) {
+            _dbpalette_entrypoint_0(palette, vtx->v.flag & 0x1FF, color);
+            p->color[0] = (vtx->v.cn[0] * color[0]) >> 8;
+            p->color[1] = (vtx->v.cn[1] * color[1]) >> 8;
+            p->color[2] = (vtx->v.cn[2] * color[2]) >> 8;
         } else {
-            out->color[0] = vtx[12];
-            out->color[1] = vtx[13];
-            out->color[2] = vtx[14];
+            p->color[0] = vtx->v.cn[0];
+            p->color[1] = vtx->v.cn[1];
+            p->color[2] = vtx->v.cn[2];
         }
-        if (tint && (tint[0] != 255 || tint[1] != 255 || tint[2] != 255)) {
-            out->color[0] = (out->color[0] * tint[0]) >> 8;
-            out->color[1] = (out->color[1] * tint[1]) >> 8;
-            out->color[2] = (out->color[2] * tint[2]) >> 8;
+        vtx++;
+        if (tint != NULL && (tint[0] != 0xFF || tint[1] != 0xFF || tint[2] != 0xFF)) {
+            p->color[0] = (p->color[0] * tint[0]) >> 8;
+            p->color[1] = (p->color[1] * tint[1]) >> 8;
+            p->color[2] = (p->color[2] * tint[2]) >> 8;
         }
-        out->unk_0[0] = out->unk_0[1] = out->unk_0[2] = 0;
+        p->unk0 = p->unk2 = p->unk4 = 0;
     }
     return buf;
 }
 
-// Frees a buffer from entrypoint_0.
-s32 glpackvtx_entrypoint_1(void *buf)
+void glpackvtx_entrypoint_1(void* arg0)
 {
-    heap_free(buf);
+    heap_free(arg0);
 }

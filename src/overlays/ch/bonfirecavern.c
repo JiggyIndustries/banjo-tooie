@@ -1,110 +1,80 @@
-// Bonfire in Terrydactyland's Bonfire Caverns, built on the shared fire effect: a hit puts it out
-// for 6 seconds, then it relights.
-#include "common.h"
+#include "ch/bonfirecavern.h"
 
-extern int D_80800200_chbonfirecavern[];
-extern u8 D_808002A0_chbonfirecavern[];
-extern u8 D_80800248_chbonfirecavern[];
-extern void func_800BABB8(s32, f32 *, s32, f32, void *);
+typedef struct {
+    u8 pad0[0xC];
+    f32 timer;  /* Actor 0x24: relight countdown */
+} BonfireCavernData;
 
-typedef union {
-    u8 *ptr;
-    s32 value;
-} BonfireEvent;
+#define BONFIRE_DATA(a) ((BonfireCavernData*)(a)->actorData)
 
-int chbonfirecavern_entrypoint_0()
+extern void _chfirefx_entrypoint_4();
+
+void func_80800190_chbonfirecavern(Actor* arg0);
+void func_8080000C_chbonfirecavern(Actor* arg0);
+s32 func_80800080_chbonfirecavern(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800200_chbonfirecavern = {785, 937, 0x6FB, 2, NULL, func_80800190_chbonfirecavern, func_80105834, _chfirefx_entrypoint_4,
+    0, 0, 0.0f, 0, 0, {{0, 1024}}, NULL, func_80108ED0, 0, 0, func_8080000C_chbonfirecavern,
+    func_80107C2C, {{-32768, 17408}}, func_80800080_chbonfirecavern, 0, 0};
+s32 D_80800248_chbonfirecavern[22] = {0x1010001D, 0x9DD0016, 0x200002C, 250, 0, 0x15E0000, 0x1B0064, 0x96000B, 300, 0x32FFF6,
+    0x20C0C0, 0xC0C00022, 0x2000299, 0x1330166, 0x150019, 0x99002A, 0xC0019, 0xCC0100,
+    0x27FF9C, 0xFF9C0064, 0x640028, 0x1CC0000};
+s32 D_808002A0_chbonfirecavern = 0x1304DC;
+s32 D_808002A4_chbonfirecavern[7] = {0xD00B3, 0xCC0015, 0x80, 0x660001, 0x3200FA0, 0, 0};
+
+ActorData* chbonfirecavern_entrypoint_0()
 {
-    return (int) &D_80800200_chbonfirecavern;
+    return &D_80800200_chbonfirecavern;
 }
 
-void func_8080000C_chbonfirecavern(Actor *actor)
+void func_8080000C_chbonfirecavern(Actor* arg0)
 {
-    extern void _chfirefx_entrypoint_2(Actor *, f32, f32, s32, s32);
-    extern void func_80102FDC(Actor *, f32);
-
-    _chfirefx_entrypoint_2(actor, actor->scale, (f32) actor->unk74_7, 30, 5);
-    _chfirefx_entrypoint_6(actor, 500, 4000);
-    func_80102FDC(actor, 1.0f);
+    _chfirefx_entrypoint_2(arg0, arg0->scale, arg0->unk74_7, 0x1E, 5);
+    _chfirefx_entrypoint_6(arg0, 500, 4000);
+    func_80102FDC(arg0, 1.0f);
 }
 
-// Message 0x3F (hit) puts the fire out for 6 seconds; 0x40 relights it at once.
-s32 func_80800080_chbonfirecavern(Actor *actor, s32 msg, BonfireEvent event)
+s32 func_80800080_chbonfirecavern(Actor* arg0, s32 msg, s32 arg2)
 {
-    Actor *unk_0;
-    f32 *pos;
+    Unk80132ED0* sender;
+    s32 pad;
+
     switch (msg) {
         case 0x40:
-            if (*(u16 *) (event.ptr + 0x18) & 1)
-                func_8010114C(event.ptr, 0x92, 0);
-            // Matching: empty block is needed for the match.
-            if (event.ptr) {
+            sender = *(Unk80132ED0**)&arg2;
+            if (sender->unk18_16) {
+                func_8010114C(sender, 0x92, 0);
             }
-            func_80101FDC(actor, 2);
+            func_80101FDC(arg0, 2);
             break;
+
         case 0x3F:
-            if (*(u16 *) (event.ptr + 0x18) & 1)
-                func_8010114C(event.ptr, 0x92, 0);
-            // Matching: empty block is needed for the match.
-            if (event.ptr) {
+            sender = *(Unk80132ED0**)&arg2;
+            if (sender->unk18_16) {
+                func_8010114C(sender, 0x92, 0);
             }
-            if (actor->unk70_10 == 2) {
-                pos = actor->position;
-                _subaddieaudioquick_entrypoint_2(actor, pos, D_808002A0_chbonfirecavern);
-                func_800BABB8(0, pos, 0, 1.0f, D_80800248_chbonfirecavern);
+            if (arg0->unk70_10 == 2) {
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_808002A0_chbonfirecavern);
+                func_800BABB8(0, arg0->position, NULL, 1.0f, D_80800248_chbonfirecavern);
             }
-            func_80101FDC(actor, 1);
-            actor_disableCollision(actor);
-            ((f32 *) actor->actorData)[3] = 6.0f;
+            func_80101FDC(arg0, 1);
+            actor_disableCollision(arg0);
+            BONFIRE_DATA(arg0)->timer = 6.0f;
             break;
+
         default:
-            return _chfirefx_entrypoint_5(actor, msg, event.ptr);
+            return _chfirefx_entrypoint_5(arg0, msg, *(Unk80132ED0**)&arg2);
     }
-    return 1;
+    return TRUE;
 }
 
-// Relights the fire when the extinguish countdown has run out.
-void func_80800190_chbonfirecavern(u8 *actor)
+void func_80800190_chbonfirecavern(Actor* arg0)
 {
-    s32 expired;
+    s32 relit = timer_reachedZero(&BONFIRE_DATA(arg0)->timer);
 
-    expired = timer_reachedZero(actor + 0x24);
-    _chfirefx_entrypoint_3(actor);
-    if ((expired != 0) && (((u32) (u16) *(u16 *) ((s8 *) actor + 0x72) >> 0xA) == 1)) {
-        func_80101FDC(actor, 2);
-        actor_enableCollision(actor);
+    _chfirefx_entrypoint_3(arg0);
+    if (relit && arg0->unk70_10 == 1) {
+        func_80101FDC(arg0, 2);
+        actor_enableCollision(arg0);
     }
 }
-
-// TU-NOTE: the .data below is defined in C; its tables point to functions of this file, and IDO schedules them differently otherwise.
-extern void func_80105834();
-extern void _chfirefx_entrypoint_4();
-extern void func_80108ED0();
-extern void func_80107C2C();
-int D_80800200_chbonfirecavern[18] = {0x31103A9,
-                                      0x6FB0002,
-                                      0x0,
-                                      (u32) func_80800190_chbonfirecavern,
-                                      (u32) func_80105834,
-                                      (u32) _chfirefx_entrypoint_4,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x400,
-                                      0x0,
-                                      (u32) func_80108ED0,
-                                      0x0,
-                                      (u32) func_8080000C_chbonfirecavern,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFBC00,
-                                      (u32) func_80800080_chbonfirecavern,
-                                      0x0};
-u8 D_80800248_chbonfirecavern[88] = {
-    0x10, 0x10, 0x0,  0x1D, 0x9,  0xDD, 0x0,  0x16, 0x2,  0x0,  0x0,  0x2C, 0x0,  0x0,  0x0,
-    0xFA, 0x0,  0x0,  0x0,  0x0,  0x1,  0x5E, 0x0,  0x0,  0x0,  0x1B, 0x0,  0x64, 0x0,  0x96,
-    0x0,  0xB,  0x0,  0x0,  0x1,  0x2C, 0x0,  0x32, 0xFF, 0xF6, 0x0,  0x20, 0xC0, 0xC0, 0xC0,
-    0xC0, 0x0,  0x22, 0x2,  0x0,  0x2,  0x99, 0x1,  0x33, 0x1,  0x66, 0x0,  0x15, 0x0,  0x19,
-    0x0,  0x99, 0x0,  0x2A, 0x0,  0xC,  0x0,  0x19, 0x0,  0xCC, 0x1,  0x0,  0x0,  0x27, 0xFF,
-    0x9C, 0xFF, 0x9C, 0x0,  0x64, 0x0,  0x64, 0x0,  0x28, 0x1,  0xCC, 0x0,  0x0};
-u8 D_808002A0_chbonfirecavern[32] = {0x0,  0x13, 0x4, 0xDC, 0x0,  0xD, 0x0,  0xB3, 0x0, 0xCC, 0x0,
-                                     0x15, 0x0,  0x0, 0x0,  0x80, 0x0, 0x66, 0x0,  0x1, 0x3,  0x20,
-                                     0xF,  0xA0, 0x0, 0x0,  0x0,  0x0, 0x0,  0x0,  0x0, 0x0};

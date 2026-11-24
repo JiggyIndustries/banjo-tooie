@@ -163,35 +163,35 @@ segments:
       - [0x1E35DD0, c, 1E35DD0]
       - [0x1E36310, c, 1E36310]
       - [0x1E36370, c, crc]
-      - [0x1E36640, c, 1E36640]
-      - [0x1E38970, c, 1E38970]
-      - [0x1E389F0, c, 1E389F0]
-      - [0x1E38AA0, c, 1E38AA0]
-      - [0x1E39740, c, 1E39740]
-      - [0x1E39CE0, c, 1E39CE0]
-      - [0x1E3C9C0, c, 1E3C9C0]
-      - [0x1E3CA10, c, 1E3CA10]
-      - [0x1E3D9B0, c, 1E3D9B0]
-      - [0x1E3DAA0, c, 1E3DAA0]
-      - [0x1E3DBE0, c, 1E3DBE0]
-      - [0x1E3DC30, c, 1E3DC30]
-      - [0x1E3DE60, c, 1E3DE60]
-      - [0x1E3DEF0, c, 1E3DEF0]
-      - [0x1E3E710, c, 1E3E710]
-      - [0x1E3E7E0, c, 1E3E7E0]
-      - [0x1E3E910, c, 1E3E910]
-      - [0x1E3ECA0, c, 1E3ECA0]
-      - [0x1E3ED50, c, 1E3ED50]
-      - [0x1E3EDE0, c, 1E3EDE0]
-      - [0x1E41100, c, 1E41100]
-      - [0x1E411A0, c, 1E411A0]
-      - [0x1E42660, c, 1E42660]
-      - [0x1E42810, c, 1E42810]
-      - [0x1E43D60, c, 1E43D60]
-      - [0x1E440D0, c, 1E440D0]
-      - [0x1E440F0, c, 1E440F0]
-      - [0x1E44B60, c, 1E44B60]
-      - [0x1E44F80, c, 1E44F80]
+      - [0x1E36640, c, n_audio/1E36640]
+      - [0x1E38970, c, n_audio/1E38970]
+      - [0x1E389F0, c, n_audio/1E389F0]
+      - [0x1E38AA0, c, n_audio/1E38AA0]
+      - [0x1E39740, c, n_audio/1E39740]
+      - [0x1E39CE0, c, n_audio/1E39CE0]
+      - [0x1E3C9C0, c, n_audio/1E3C9C0]
+      - [0x1E3CA10, c, n_audio/1E3CA10]
+      - [0x1E3D9B0, c, n_audio/1E3D9B0]
+      - [0x1E3DAA0, c, n_audio/1E3DAA0]
+      - [0x1E3DBE0, c, n_audio/1E3DBE0]
+      - [0x1E3DC30, c, n_audio/1E3DC30]
+      - [0x1E3DE60, c, n_audio/1E3DE60]
+      - [0x1E3DEF0, c, n_audio/1E3DEF0]
+      - [0x1E3E710, c, n_audio/1E3E710]
+      - [0x1E3E7E0, c, n_audio/1E3E7E0]
+      - [0x1E3E910, c, n_audio/1E3E910]
+      - [0x1E3ECA0, c, n_audio/1E3ECA0]
+      - [0x1E3ED50, c, n_audio/1E3ED50]
+      - [0x1E3EDE0, c, n_audio/1E3EDE0]
+      - [0x1E41100, c, n_audio/1E41100]
+      - [0x1E411A0, c, n_audio/1E411A0]
+      - [0x1E42660, c, n_audio/1E42660]
+      - [0x1E42810, c, n_audio/1E42810]
+      - [0x1E43D60, c, n_audio/1E43D60]
+      - [0x1E440D0, c, n_audio/1E440D0]
+      - [0x1E440F0, c, n_audio/1E440F0]
+      - [0x1E44B60, c, n_audio/1E44B60]
+      - [0x1E44F80, c, n_audio/1E44F80]
       - [0x1E45210, hasm, ../../src/core1/core1bss1_0]
       - [0x1E45210, hasm, ../../src/core1/core1bss1_0b]
       - [0x1E45210, hasm, ../../src/core1/core1bss1_1]
@@ -325,9 +325,9 @@ segments:
       - [0x1E572A0, .data, 1E34F80]
       - [0x1E58CB0, .data, 1E35DD0]
       - [0x1E58CC0, .data, crc]
-      - [0x1E58D00, .data, 1E36640]
-      - [0x1E58D90, .data, 1E3EDE0]
-      - [0x1E58DC0, .data, 1E42810]
+      - [0x1E58D00, .data, n_audio/1E36640]
+      - [0x1E58D90, .data, n_audio/1E3EDE0]
+      - [0x1E58DC0, .data, n_audio/1E42810]
       - [0x1E58EC0, lib, libultra_rom, initialize, .data]
       - [0x1E58EE0, lib, libultra_rom, aisetnextbuf, .data]
       - [0x1E58EF0, lib, libultra_rom, pimgr, .data]
@@ -354,18 +354,18 @@ segments:
       - [0x1E59270, .rodata, mlmtx]
       - [0x1E59280, rodata, 1E33E20]
       - [0x1E59370, .rodata, 1E35DD0]
-      - [0x1E59470, .rodata, 1E36640]
-      - [0x1E594B0, .rodata, 1E38AA0]
-      - [0x1E594C0, .rodata, 1E39740]
-      - [0x1E594D0, .rodata, 1E39CE0]
-      - [0x1E59800, .rodata, 1E3ECA0]
-      - [0x1E59810, .rodata, 1E3EDE0]
-      - [0x1E59840, .rodata, 1E41100]
-      - [0x1E59860, .rodata, 1E411A0]
-      - [0x1E59870, .rodata, 1E42810]
-      - [0x1E598C0, .rodata, 1E43D60]
-      - [0x1E598D0, .rodata, 1E44B60]
-      - [0x1E598E0, .rodata, 1E44F80]
+      - [0x1E59470, .rodata, n_audio/1E36640]
+      - [0x1E594B0, .rodata, n_audio/1E38AA0]
+      - [0x1E594C0, .rodata, n_audio/1E39740]
+      - [0x1E594D0, .rodata, n_audio/1E39CE0]
+      - [0x1E59800, .rodata, n_audio/1E3ECA0]
+      - [0x1E59810, .rodata, n_audio/1E3EDE0]
+      - [0x1E59840, .rodata, n_audio/1E41100]
+      - [0x1E59860, .rodata, n_audio/1E411A0]
+      - [0x1E59870, .rodata, n_audio/1E42810]
+      - [0x1E598C0, .rodata, n_audio/1E43D60]
+      - [0x1E598D0, .rodata, n_audio/1E44B60]
+      - [0x1E598E0, .rodata, n_audio/1E44F80]
       - [0x1E598F0, lib, libultra_rom, setintmask, .rodata]
       - [0x1E59970, lib, libultra_rom, xprintf, .rodata]
       - [0x1E59A70, lib, libultra_rom, exceptasm, .rodata]
@@ -414,7 +414,7 @@ segments:
       - { start: 0x1E5BE30, type: hasm, name: overlay_syscalls, extract: False}
       - [0x1E64280, c, anctrl]
       - [0x1E64F00, c, 1E64F00]
-      - [0x1E65B90, c, baanim]
+      - [0x1E65B90, c, ba/anim]
       - [0x1E66990, c, 1E66990]
       - [0x1E67DA0, c, 1E67DA0]
       - [0x1E68670, c, 1E68670]
@@ -422,26 +422,26 @@ segments:
       - [0x1E6A190, c, 1E6A190]
       - [0x1E6A480, c, 1E6A480]
       - [0x1E6A730, c, 1E6A730]
-      - [0x1E6AE20, c, bastatetimer]
-      - [0x1E6B1E0, c, bakey]
+      - [0x1E6AE20, c, ba/statetimer]
+      - [0x1E6B1E0, c, ba/key]
       - [0x1E6B700, c, 1E6B700]
       - [0x1E6B900, c, 1E6B900]
       - [0x1E6E760, c, 1E6E760]
       - [0x1E6E870, c, 1E6E870]
       - [0x1E6EC70, c, 1E6EC70]
-      - [0x1E6EFD0, c, baflag]
+      - [0x1E6EFD0, c, ba/flag]
       - [0x1E6F080, c, 1E6F080]
       - [0x1E700B0, c, 1E700B0]
-      - [0x1E71260, c, bainput]
+      - [0x1E71260, c, ba/input]
       - [0x1E71B00, c, 1E71B00]
       - [0x1E72180, c, 1E72180]
       - [0x1E72EA0, c, 1E72EA0]
-      - [0x1E74660, c, baphysics]
+      - [0x1E74660, c, ba/physics]
       - [0x1E75620, c, 1E75620]
       - [0x1E75710, c, 1E75710]
       - [0x1E75920, c, 1E75920]
       - [0x1E75B90, c, 1E75B90]
-      - [0x1E75BC0, c, baroll]
+      - [0x1E75BC0, c, ba/roll]
       - [0x1E75E90, c, yaw]
       - [0x1E76360, c, 1E76360]
       - [0x1E76500, c, 1E76500]
@@ -449,7 +449,7 @@ segments:
       - [0x1E76CC0, c, 1E76CC0] #basfx
       - [0x1E77A20, c, 1E77A20]
       - [0x1E78170, c, 1E78170]
-      - [0x1E785F0, c, bastick]
+      - [0x1E785F0, c, ba/stick]
       - [0x1E78BF0, c, 1E78BF0]
       - [0x1E79FD0, c, 1E79FD0]
       - [0x1E7AB30, c, 1E7AB30]
@@ -534,7 +534,7 @@ segments:
       - [0x1EB45C0, c, 1EB45C0]
       - [0x1EB52C0, c, 1EB52C0]
       - [0x1EB57A0, c, 1EB57A0]
-      - [0x1EB5980, c, 1EB5980]
+      - [0x1EB5980, c, rand]
       - [0x1EB5C70, c, 1EB5C70]
       - [0x1EB5E70, c, 1EB5E70]
       - [0x1EB93C0, c, 1EB93C0]
@@ -632,7 +632,7 @@ segments:
       - [0x1EF1550, hasm, ../../src/core2/core2bss2_80132560_80132EA0]
       - [0x1EF1550, hasm, ../../src/core2/core2bss2_80132560_80132EA0_80135A20]
       - [0x1EF1550, .data, overlays]
-      - [0x1EF1560, .data, baanim]
+      - [0x1EF1560, .data, ba/anim]
       - [0x1EF1590, .data, 1E67DA0]
       - [0x1EF15B0, .data, 1E6A190]
       - [0x1EF16A0, .data, 1E6A730]
@@ -640,7 +640,7 @@ segments:
       - [0x1EF1750, .data, 1E6EC70]
       - [0x1EF1780, .data, 1E71B00]
       - [0x1EF17B0, .data, 1E72180]
-      - [0x1EF17E0, .data, baphysics]
+      - [0x1EF17E0, .data, ba/physics]
       - [0x1EF17F0, .data, 1E75B90]
       - [0x1EF1820, .data, 1E76360]
       - [0x1EF2AF0, .data, 1E76CC0]
@@ -682,7 +682,7 @@ segments:
       - [0x1EF5200, .data, 1EAF950]
       - [0x1EF5250, .data, 1EB2130]
       - [0x1EF5280, .data, 1EB3750]
-      - [0x1EF5290, .data, 1EB5980]
+      - [0x1EF5290, .data, rand]
       - [0x1EF52A0, .data, 1EB5E70]
       - [0x1EFCAA0, .data, 1EBB4F0]
       - [0x1EFCAE0, .data, 1EBE020]
@@ -715,7 +715,7 @@ segments:
       - [0x1EFE360, data, 1EF0140]
       - [0x1EFE370, .data, 1EF01E0]
       - [0x1EFE380, .rodata, anctrl]
-      - [0x1EFE3A0, .rodata, baanim]
+      - [0x1EFE3A0, .rodata, ba/anim]
       - [0x1EFE3C0, .rodata, 1E66990]
       - [0x1EFE460, .rodata, 1E67DA0]
       - [0x1EFE470, .rodata, 1E68670]
@@ -728,8 +728,8 @@ segments:
       - [0x1EFE710, .rodata, 1E71B00]
       - [0x1EFE720, .rodata, 1E72180]
       - [0x1EFE760, .rodata, 1E72EA0]
-      - [0x1EFEB90, .rodata, baphysics]
-      - [0x1EFEC30, .rodata, baroll]
+      - [0x1EFEB90, .rodata, ba/physics]
+      - [0x1EFEC30, .rodata, ba/roll]
       - [0x1EFEC40, .rodata, 1E76880]
       - [0x1EFEC70, .rodata, 1E76CC0]
       - [0x1EFEC90, .rodata, 1E78BF0]
@@ -810,7 +810,7 @@ segments:
       - [0x1F00020, .bss, ../../src/core2/core2bss1]
       - [0x1F00020, .bss, 1E64F00]
       - [0x1F00020, .bss, ../../src/core2/core2bss1_80126CD0]
-      - [0x1F00020, .bss, baanim]
+      - [0x1F00020, .bss, ba/anim]
       - [0x1F00020, .bss, ../../src/core2/core2bss1_80126CD0_80126CE0]
       - [0x1F00020, .bss, 1E78170]
       - [0x1F00020, .bss, ../../src/core2/core2bss1_80126CD0_80127080]
@@ -1289,10 +1289,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F12280, c, hock]
-      - [0x01F12AE0, .rodata, hock]
-      - [0x01F12AF0, .data, hock]
-      - [0x01F12B10, .bss, hock]
+      - [0x01F12280, c, bshock]
+      - [0x01F12AE0, .rodata, bshock]
+      - [0x01F12AF0, .data, bshock]
+      - [0x01F12B10, .bss, bshock]
   - name: bsbswim_header
     dir: overlays/bsbswim
     type: bin
@@ -1308,10 +1308,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F12D00, c, wim]
-      - [0x01F14A70, .rodata, wim]
-      - [0x01F14B60, .data, wim]
-      - [0x01F14CB0, .bss, wim]
+      - [0x01F12D00, c, bswim]
+      - [0x01F14A70, .rodata, bswim]
+      - [0x01F14B60, .data, bswim]
+      - [0x01F14CB0, .bss, bswim]
   - name: bsbtrot_header
     dir: overlays/bsbtrot
     type: bin
@@ -3597,10 +3597,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F6AE20, c, snowll]
-      - [0x01F6BE10, .rodata, snowll]
-      - [0x01F6BE40, .data, snowll]
-      - [0x01F6BF60, .bss, snowll]
+      - [0x01F6AE20, c, snowball]
+      - [0x01F6BE10, .rodata, snowball]
+      - [0x01F6BE40, .data, snowball]
+      - [0x01F6BF60, .bss, snowball]
   - name: baspin_header
     dir: overlays/baspin
     type: bin
@@ -4029,10 +4029,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F74220, c, swit]
-      - [0x01F74FC0, .rodata, swit]
-      - [0x01F74FD0, .data, swit]
-      - [0x01F75010, .bss, swit]
+      - [0x01F74220, c, switch]
+      - [0x01F74FC0, .rodata, switch]
+      - [0x01F74FD0, .data, switch]
+      - [0x01F75010, .bss, switch]
   - name: chpickups_header
     dir: overlays/chpickups
     type: bin
@@ -4846,10 +4846,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F9EB90, c, eato]
-      - [0x01F9F950, .rodata, eato]
-      - [0x01F9F9E0, .data, eato]
-      - [0x01F9FAC0, .bss, eato]
+      - [0x01F9EB90, c, cheato]
+      - [0x01F9F950, .rodata, cheato]
+      - [0x01F9F9E0, .data, cheato]
+      - [0x01F9FAC0, .bss, cheato]
   - name: chcheatopage_header
     dir: overlays/chcheatopage
     type: bin
@@ -4865,10 +4865,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F9FB30, c, eatopage]
-      - [0x01F9FE60, .rodata, eatopage]
-      - [0x01F9FE60, .data, eatopage]
-      - [0x01F9FEB0, .bss, eatopage]
+      - [0x01F9FB30, c, cheatopage]
+      - [0x01F9FE60, .rodata, cheatopage]
+      - [0x01F9FE60, .data, cheatopage]
+      - [0x01F9FEB0, .bss, cheatopage]
   - name: chwarriorbaddy_header
     dir: overlays/chwarriorbaddy
     type: bin
@@ -5454,10 +5454,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01FB4850, c, pumproomswit]
-      - [0x01FB4BC0, .rodata, pumproomswit]
-      - [0x01FB4BD0, .data, pumproomswit]
-      - [0x01FB4C90, .bss, pumproomswit]
+      - [0x01FB4850, c, pumproomswitch]
+      - [0x01FB4BC0, .rodata, pumproomswitch]
+      - [0x01FB4BD0, .data, pumproomswitch]
+      - [0x01FB4C90, .bss, pumproomswitch]
   - name: chbouncycastle_header
     dir: overlays/chbouncycastle
     type: bin
@@ -5853,10 +5853,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01FC8760, c, powerhutwity]
-      - [0x01FC9260, .rodata, powerhutwity]
-      - [0x01FC9260, .data, powerhutwity]
-      - [0x01FC93B0, .bss, powerhutwity]
+      - [0x01FC8760, c, powerhutwitchy]
+      - [0x01FC9260, .rodata, powerhutwitchy]
+      - [0x01FC9260, .data, powerhutwitchy]
+      - [0x01FC93B0, .bss, powerhutwitchy]
   - name: chboilerid_header
     dir: overlays/chboilerid
     type: bin
@@ -7525,10 +7525,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x02014740, c, castleshockpadswit]
-      - [0x020148B0, .rodata, castleshockpadswit]
-      - [0x020148B0, .data, castleshockpadswit]
-      - [0x02014900, .bss, castleshockpadswit]
+      - [0x02014740, c, castleshockpadswitch]
+      - [0x020148B0, .rodata, castleshockpadswitch]
+      - [0x020148B0, .data, castleshockpadswitch]
+      - [0x02014900, .bss, castleshockpadswitch]
   - name: chtalontorpedoboulder_header
     dir: overlays/chtalontorpedoboulder
     type: bin
@@ -7563,10 +7563,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x02014D10, c, explodingainlinks]
-      - [0x02014E80, .rodata, explodingainlinks]
-      - [0x02014E80, .data, explodingainlinks]
-      - [0x02014F00, .bss, explodingainlinks]
+      - [0x02014D10, c, explodingchainlinks]
+      - [0x02014E80, .rodata, explodingchainlinks]
+      - [0x02014E80, .data, explodingchainlinks]
+      - [0x02014F00, .bss, explodingchainlinks]
   - name: chlagoonbilldrillcover_header
     dir: overlays/chlagoonbilldrillcover
     type: bin
@@ -8076,10 +8076,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x0202BC70, c, ompaslun]
-      - [0x0202C020, .rodata, ompaslun]
-      - [0x0202C030, .data, ompaslun]
-      - [0x0202C130, .bss, ompaslun]
+      - [0x0202BC70, c, chompaslunch]
+      - [0x0202C020, .rodata, chompaslunch]
+      - [0x0202C030, .data, chompaslunch]
+      - [0x0202C130, .bss, chompaslunch]
   - name: chdiggerbossdeflect_header
     dir: overlays/chdiggerbossdeflect
     type: bin
@@ -8399,10 +8399,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x020408B0, c, stoneballcoa]
-      - [0x02040C50, .rodata, stoneballcoa]
-      - [0x02040C50, .data, stoneballcoa]
-      - [0x02040CD0, .bss, stoneballcoa]
+      - [0x020408B0, c, stoneballcoach]
+      - [0x02040C50, .rodata, stoneballcoach]
+      - [0x02040C50, .data, stoneballcoach]
+      - [0x02040CD0, .bss, stoneballcoach]
   - name: chfog_header
     dir: overlays/chfog
     type: bin
@@ -8798,10 +8798,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x0205DEB0, c, uffy]
-      - [0x02060160, .rodata, uffy]
-      - [0x020601D0, .data, uffy]
-      - [0x020605F0, .bss, uffy]
+      - [0x0205DEB0, c, chuffy]
+      - [0x02060160, .rodata, chuffy]
+      - [0x020601D0, .data, chuffy]
+      - [0x020605F0, .bss, chuffy]
   - name: chchuffycont_header
     dir: overlays/chchuffycont
     type: bin
@@ -8817,10 +8817,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x020606C0, c, uffycont]
-      - [0x020611D0, .rodata, uffycont]
-      - [0x020611E0, .data, uffycont]
-      - [0x02061290, .bss, uffycont]
+      - [0x020606C0, c, chuffycont]
+      - [0x020611D0, .rodata, chuffycont]
+      - [0x020611E0, .data, chuffycont]
+      - [0x02061290, .bss, chuffycont]
   - name: chcheatomenu_header
     dir: overlays/chcheatomenu
     type: bin
@@ -8836,10 +8836,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x02061320, c, eatomenu]
-      - [0x02061B90, .rodata, eatomenu]
-      - [0x02061BA0, .data, eatomenu]
-      - [0x02061C20, .bss, eatomenu]
+      - [0x02061320, c, cheatomenu]
+      - [0x02061B90, .rodata, cheatomenu]
+      - [0x02061BA0, .data, cheatomenu]
+      - [0x02061C20, .bss, cheatomenu]
   - name: chstatictorch_header
     dir: overlays/chstatictorch
     type: bin
@@ -8855,10 +8855,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x02061C90, c, statictor]
-      - [0x02061EB0, .rodata, statictor]
-      - [0x02061EC0, .data, statictor]
-      - [0x02061F20, .bss, statictor]
+      - [0x02061C90, c, statictorch]
+      - [0x02061EB0, .rodata, statictorch]
+      - [0x02061EC0, .data, statictorch]
+      - [0x02061F20, .bss, statictorch]
   - name: chfloorbubbles_header
     dir: overlays/chfloorbubbles
     type: bin
@@ -9140,10 +9140,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x02073FC0, c, uffyglow]
-      - [0x020744E0, .rodata, uffyglow]
-      - [0x020744F0, .data, uffyglow]
-      - [0x020745C0, .bss, uffyglow]
+      - [0x02073FC0, c, chuffyglow]
+      - [0x020744E0, .rodata, chuffyglow]
+      - [0x020744F0, .data, chuffyglow]
+      - [0x020745C0, .bss, chuffyglow]
   - name: chtoothyfish_header
     dir: overlays/chtoothyfish
     type: bin
@@ -9691,10 +9691,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x020926C0, c, crackarwall]
-      - [0x020927B0, .rodata, crackarwall]
-      - [0x020927B0, .data, crackarwall]
-      - [0x02092850, .bss, crackarwall]
+      - [0x020926C0, c, crackarchwall]
+      - [0x020927B0, .rodata, crackarchwall]
+      - [0x020927B0, .data, crackarchwall]
+      - [0x02092850, .bss, crackarchwall]
   - name: chtntbox_header
     dir: overlays/chtntbox
     type: bin
@@ -10109,10 +10109,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x020999B0, c, hagstraindoorswit]
-      - [0x02099A30, .rodata, hagstraindoorswit]
-      - [0x02099A30, .data, hagstraindoorswit]
-      - [0x02099A80, .bss, hagstraindoorswit]
+      - [0x020999B0, c, hagstraindoorswitch]
+      - [0x02099A30, .rodata, hagstraindoorswitch]
+      - [0x02099A30, .data, hagstraindoorswitch]
+      - [0x02099A80, .bss, hagstraindoorswitch]
   - name: chlavaentrancebridge_header
     dir: overlays/chlavaentrancebridge
     type: bin
@@ -10508,10 +10508,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x0209D7B0, c, drawbridgeswites]
-      - [0x0209D9C0, .rodata, drawbridgeswites]
-      - [0x0209D9C0, .data, drawbridgeswites]
-      - [0x0209DAA0, .bss, drawbridgeswites]
+      - [0x0209D7B0, c, drawbridgeswitches]
+      - [0x0209D9C0, .rodata, drawbridgeswitches]
+      - [0x0209D9C0, .data, drawbridgeswitches]
+      - [0x0209DAA0, .bss, drawbridgeswitches]
   - name: chdinoroargrill_header
     dir: overlays/chdinoroargrill
     type: bin
@@ -10660,10 +10660,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x0209F4E0, c, perspexboxswit]
-      - [0x0209F5B0, .rodata, perspexboxswit]
-      - [0x0209F5B0, .data, perspexboxswit]
-      - [0x0209F600, .bss, perspexboxswit]
+      - [0x0209F4E0, c, perspexboxswitch]
+      - [0x0209F5B0, .rodata, perspexboxswitch]
+      - [0x0209F5B0, .data, perspexboxswitch]
+      - [0x0209F600, .bss, perspexboxswitch]
   - name: chminegrilldoor_header
     dir: overlays/chminegrilldoor
     type: bin
@@ -13719,10 +13719,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x0211D530, c, obaldata]
-      - [0x0211D760, .rodata, obaldata]
-      - [0x0211D760, .data, obaldata]
-      - [0x0211D770, .bss, obaldata]
+      - [0x0211D530, c, globaldata]
+      - [0x0211D760, .rodata, globaldata]
+      - [0x0211D760, .data, globaldata]
+      - [0x0211D770, .bss, globaldata]
   - name: glintrosyncDll_header
     dir: overlays/glintrosyncDll
     type: bin
@@ -13814,10 +13814,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x02121620, c, obalsettings]
-      - [0x02121B80, .rodata, obalsettings]
-      - [0x02121B80, .data, obalsettings]
-      - [0x02121B90, .bss, obalsettings]
+      - [0x02121620, c, globalsettings]
+      - [0x02121B80, .rodata, globalsettings]
+      - [0x02121B80, .data, globalsettings]
+      - [0x02121B90, .bss, globalsettings]
   - name: glcrc_header
     dir: overlays/glcrc
     type: bin
@@ -16379,10 +16379,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x0216BC50, c, bgame]
-      - [0x0216C5C0, .rodata, bgame]
-      - [0x0216C5C0, .data, bgame]
-      - [0x0216C5D0, .bss, bgame]
+      - [0x0216BC50, c, subgame]
+      - [0x0216C5C0, .rodata, subgame]
+      - [0x0216C5C0, .data, subgame]
+      - [0x0216C5D0, .bss, subgame]
   - name: sucoasterplayer_header
     dir: overlays/sucoasterplayer
     type: bin

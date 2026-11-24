@@ -1,118 +1,75 @@
-// Probably the flash source map-mesh effect: a random lightning-flash timer that idles, then fires
-// bursts of quick flashes and writes the level into the mesh's vertex alpha for other effects.
+#include "id/flasha.h"
 
-#include "common.h"
-
-typedef struct {
-    s16 level;
-    s16 peak;
-    s32 flash_count;
-    s32 burst_size;
-    s32 state;
-    f32 timer;
-    f32 duration;
-} FlashCycleState;
-extern f32 rand2_fBounded(f32, f32);
-extern f32 time_getDelta(void);
-extern s32 ml_timer_update(f32 *, f32);
-extern void _idflasha_entrypoint_0(void);
-
-// Kernel: writes the flash level into the alpha byte of each vertex.
-void idflasha_entrypoint_0(s32 param_0, u32 src, u8 *dst, s32 count, s16 *level_ptr)
+void idflasha_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdFlasha* flash)
 {
-    u32 end;
+    Vtx* end;
     s32 alpha;
 
-    alpha = *level_ptr;
-    end = src + count * 0x10;
-    while (src < end) {
-        src += 0x10;
-        dst += 0x10;
-        dst[-1] = alpha;
+    alpha = flash->alpha;
+    for (end = src + count; src < end; src++, dst++) {
+        dst->v.cn[3] = alpha;
     }
 }
 
-// State 1 starts a flash with a random peak; state 0 schedules the next flash or burst.
-void func_80800038_idflasha(flash, new_state) FlashCycleState *flash;
-s32 new_state;
+void func_80800038_idflasha(IdFlasha* flash, s32 state)
 {
-    f32 time;
-
-    if (new_state == 1) {
-        flash->level = 0;
+    if (state == 1) {
+        flash->alpha = 0;
         flash->peak = rand2_iBounded(200, 255);
-        flash->flash_count++;
-        time = rand2_fBounded(0.08f, 0.12f);
-        flash->timer = time;
-        flash->duration = time;
+        flash->count++;
+        flash->duration = flash->timer = rand2_fBounded(0.08f, 0.12f);
     }
-    if (new_state == 0) {
-        flash->level = 0;
-        if (flash->flash_count > 0 && flash->flash_count < flash->burst_size) {
+    if (state == 0) {
+        flash->alpha = 0;
+        if (flash->count > 0 && flash->count < flash->maxCount) {
             flash->timer = rand2_fBounded(0.1f, 0.2f);
         } else {
-            flash->flash_count = 0;
-            flash->burst_size = rand2_iBounded(1, 4);
+            flash->count = 0;
+            flash->maxCount = rand2_iBounded(1, 4);
             flash->timer = rand2_fBounded(4.0f, 6.0f);
         }
     }
-    flash->state = new_state;
+    flash->state = state;
 }
 
-// Returns the current flash level.
-s32 idflasha_entrypoint_1(s16 *state)
+s32 idflasha_entrypoint_1(IdFlasha* flash)
 {
-    s16 level;
-    level = *state;
-    return level;
+    return flash->alpha;
 }
 
-void idflasha_entrypoint_2(s32 arg0)
+void idflasha_entrypoint_2(s32 arg0) 
 {
 }
-
-void idflasha_entrypoint_3(void *state, s32 param_1, s32 param_2, s32 param_3)
+void idflasha_entrypoint_3(IdFlasha* flash, s32 arg1, s32 arg2, s32 arg3)
 {
-    int idx;
-    void *self;
-    *(u16 *) ((char *) state + 0x0) = 0;
-
-    ((s32 *) state)[1] = 0;
-    // Matching: idx is used both as value and as index.
-    idx = 2;
-    ((s32 *) state)[idx] = idx;
-    ((s32 *) state)[3] = 0;
-    self = state;
-    func_80800038_idflasha(self, 0);
+    flash->alpha = 0;
+    flash->count = 0;
+    flash->maxCount = 2;
+    flash->state = 0;
+    func_80800038_idflasha(flash, 0);
 }
 
-// Counts down the idle/flash timers, fades the level in and out, then runs the kernel.
-void idflasha_entrypoint_4(u8 *state, s32 param_1, s32 param_2)
+void idflasha_entrypoint_4(IdFlasha* flash, s32 arg1, s32 arg2)
 {
     f32 dt;
 
-    f32 duration;
-
     dt = time_getDelta();
-    if (*(s32 *) (state + 0xC) == 0 && ml_timer_update((f32 *) (state + 0x10), dt)) {
-        func_80800038_idflasha(state, 1);
+    if (flash->state == 0) {
+        if (ml_timer_update(&flash->timer, dt)) {
+            func_80800038_idflasha(flash, 1);
+        }
     }
-    if (*(s32 *) (state + 0xC) == 1) {
-        if (*(f32 *) (state + 0x10) <= 0.04f) {
-            *(s16 *) state =
-                (s32) ((f32) *(s16 *) (state + 2) * (*(f32 *) (state + 0x10) / 0.04f));
+    if (flash->state == 1) {
+        if (flash->timer <= 0.04f) {
+            flash->alpha = flash->timer / 0.04f * flash->peak;
+        } else if (flash->timer < flash->duration - 0.04f) {
+            flash->alpha = flash->peak;
         } else {
-            duration = *(f32 *) (state + 0x14);
-            if (*(f32 *) (state + 0x10) < duration - 0.04f) {
-                *(s16 *) state = *(s16 *) (state + 2);
-            } else {
-                *(s16 *) state = (s32) ((f32) *(s16 *) (state + 2) *
-                                          ((duration - *(f32 *) (state + 0x10)) / 0.04f));
-            }
+            flash->alpha = (flash->duration - flash->timer) / 0.04f * flash->peak;
         }
-        if (ml_timer_update((f32 *) (state + 0x10), dt)) {
-            func_80800038_idflasha(state, 0);
+        if (ml_timer_update(&flash->timer, dt)) {
+            func_80800038_idflasha(flash, 0);
         }
     }
-    _glid_entrypoint_0(param_1, param_2, _idflasha_entrypoint_0, state);
+    _glid_entrypoint_0(arg1, arg2, _idflasha_entrypoint_0, flash);
 }

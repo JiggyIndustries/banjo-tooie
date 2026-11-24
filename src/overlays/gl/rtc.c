@@ -1,94 +1,83 @@
-// Block texture decompressor: 4x4 tiles of two endpoints plus 2-bit indices, S3TC-like.
-#include "common.h"
+#include "gl/rtc.h"
 
-void func_80800170_glrtc();
-void func_808002C8_glrtc();
-void func_8080031C_glrtc();
-void func_80800474_glrtc();
+void func_80800170_glrtc(u8** src, u16* dst, s32 width);
+void func_808002C8_glrtc(u16* pal, u16 mask);
+
 void func_808005B0_glrtc();
 
-// Decode a block-compressed texture: 3-byte header {format, tiles across, tiles down},
-// then 4x4 tiles. `out` gets 16-bit (format 0) or 32-bit (formats 1, 2) pixels.
-void glrtc_entrypoint_0(u8 *data, u8 *out)
-{
-    u8 *header;
-    u8 *src;
-    s32 stride;
-    s32 i;
-    s32 j;
-    // Matching: the unused locals are needed for the match.
-    s32 unused0;
-    s32 unused1;
-    s32 unused2;
-    s32 unused3;
+void func_80800474_glrtc();
+void func_8080031C_glrtc();
 
-    header = data;
-    src = data + 3;
-    stride = data[1] * 4;
-    for (i = 0; i < header[2]; i++) {
-        for (j = 0; j < header[1]; j++) {
-            switch (data[0]) {
-                case 0:
-                    func_80800170_glrtc(&src, (u16 *) out + i * 4 * stride + j * 4,
-                                        stride);
-                    break;
-                case 1:
-                    func_8080031C_glrtc(&src, (u32 *) out + i * 4 * stride + j * 4,
-                                        stride);
-                    break;
-                case 2:
-                    func_80800474_glrtc(&src, (u32 *) out + i * 4 * stride + j * 4,
-                                        stride);
+void glrtc_entrypoint_0(u8* arg0, void* dst)
+{
+    u8* header = arg0;
+    u8* src = arg0 + 3;
+    s32 width = header[1] * 4;
+    s32 y;
+    s32 x;
+    u16* out16;
+    u32* out32;
+    s32 pad[2];
+
+    for (y = 0; y < header[2]; y++) {
+        for (x = 0; x < header[1]; x++) {
+            switch (header[0]) {
+            case 0:
+                out16 = (u16*)dst + y * 4 * width + x * 4;
+                func_80800170_glrtc(&src, out16, width);
+                break;
+            case 1:
+                out32 = (u32*)dst + y * 4 * width + x * 4;
+                func_8080031C_glrtc(&src, out32, width);
+                break;
+            case 2:
+                out32 = (u32*)dst + y * 4 * width + x * 4;
+                func_80800474_glrtc(&src, out32, width);
+                break;
             }
         }
     }
 }
 
-// Format 0 tile: two RGBA5551 endpoints, one 2-bit index plane.
-void func_80800170_glrtc(src, out, stride) u8 **src;
-u16 *out;
-s32 stride;
+void func_80800170_glrtc(u8** src, u16* dst, s32 width)
 {
-    u16 endpoints[2];
-    u32 indices;
-    u16 palette[4];
-    u8 *cursor = *src;
-    s32 y;
-    s32 x;
+    u16 colors[2];
+    u32 bits;
+    u16 pal[4];
+    u8* p;
+    s32 i;
+    s32 j;
 
-    bcopy(cursor, endpoints, 4);
-    cursor += 4;
-    palette[0] = endpoints[0];
-    palette[1] = 1;
-    palette[2] = 1;
-    palette[3] = endpoints[1];
-    func_808002C8_glrtc(palette, 0xF800);
-    func_808002C8_glrtc(palette, 0x7C0);
-    func_808002C8_glrtc(palette, 0x3E);
-    bcopy(cursor, &indices, 4);
-    cursor += 4;
-    for (y = 0; y < 4; y++) {
-        for (x = 0; x < 4; x++) {
-            out[x] = palette[indices & 3];
-            indices >>= 2;
+    p = *src;
+    bcopy(p, colors, 4);
+    p += 4;
+    pal[0] = colors[0];
+    pal[1] = 1;
+    pal[2] = 1;
+    pal[3] = colors[1];
+    func_808002C8_glrtc(pal, 0xF800);
+    func_808002C8_glrtc(pal, 0x7C0);
+    func_808002C8_glrtc(pal, 0x3E);
+    bcopy(p, &bits, 4);
+    p += 4;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            dst[j] = pal[bits & 3];
+            bits >>= 2;
         }
-        out += stride;
+        dst += width;
     }
-    *src = cursor;
+    *src = p;
 }
 
-// Fill palette[1], palette[2] with the 1/3 and 2/3 interpolation of one colour channel.
-void func_808002C8_glrtc(palette, mask) u16 *palette;
-u16 mask;
+void func_808002C8_glrtc(u16* pal, u16 mask)
 {
-    u16 lo;
-    u16 hi;
-    u16 step;
-    lo = palette[0] & mask;
-    hi = palette[3] & mask;
-    step = ((hi - lo) / 3) & (int) mask;
-    palette[1] |= lo + step;
-    palette[2] |= hi - step;
+    u16 c0 = pal[0] & mask;
+    u16 c3 = pal[3] & mask;
+    u16 d = ((c3 - c0) / 3) & mask;
+
+    pal[1] |= c0 + d;
+    pal[2] |= c3 - d;
 }
 
 // Format 1 tile: two RGBA5551 endpoints, one index plane per colour channel (alpha 255).

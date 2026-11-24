@@ -1,207 +1,231 @@
-// Prison Compound of Mayahem Temple: three code switches pressed in a random order open the
-// compound door; also Dilberta, the prisoner, who talks to the player and leaves once it is open.
-#include "common.h"
+#include "ch/prisonbits.h"
 
-extern int D_80800F78_chprisonbits[];
-extern int D_80800FC0_chprisonbits[];
-extern int D_80801008_chprisonbits[];
-extern s32 D_80801050_chprisonbits[];
-extern int D_808010A8_chprisonbits[];
-extern Actor *_subaddiefind_entrypoint_2(s32, s32 *);
 typedef struct {
-    u8 rows[3][5];
-} PrisonOrder30;
-extern PrisonOrder30 D_808010F0_chprisonbits;
-extern void *actor_getAdditionalMem(Actor *, u32);
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 unkC;
+} PrisonBitsData;
+
 typedef struct {
-    u8 code[6];
-    u8 index;
-} PrisonCode;
-extern u8 D_80801098_chprisonbits[];
-extern f32 func_8010CD28(Actor *);
-extern void _gcdialogcamera_entrypoint_3(u8 *, f32);
-extern void ml_vec3f_assign_value(Vec3f *, f32, f32, f32);
-extern void _suexpression_entrypoint_12(void *, f32, f32);
-extern void _suexpression_entrypoint_14(void *, f32, f32);
-extern u8 D_80801100_chprisonbits[];
-extern s32 D_8080111C_chprisonbits[];
-extern s32 D_80801144_chprisonbits[];
-extern s32 D_8080112C_chprisonbits[];
-extern s32 D_80801138_chprisonbits[];
-extern void _subaddieaudioquick_entrypoint_4(Actor *, f32[3], void *, void *);
-extern void _subaddieaudioquick_entrypoint_3(Actor *, f32[3], void *, f32);
-extern s32 func_80090128(void);
-extern s32 func_8010C500(s32);
-extern f32 time_getDelta(void);
-extern void func_80102128(u8 *, s32, s32, f32, s32);
-extern void func_8010CE70();
-extern s32 func_8010BF4C(u8 *, u8 *, f32, s32, s32);
-extern s32 func_80102CF4(u8 *, f32);
-extern s32 func_800F0064(f32 *, f32, f32 *);
-extern void func_80102844(u8 *, f32, s32, u8 *);
-extern void func_801058C4(u8 *, s32, f32, s32);
-void func_80800344_chprisonbits();
-int func_80800CC4_chprisonbits();
-int func_80800DAC_chprisonbits();
+    /* 0x00 */ u8 code[6];
+    /* 0x06 */ u8 index;
+} PrisonBitsSwitchMem;
 
-// Code lock: random code, three switches pressed in order, then the compound door opens.
-int chprisonbits_entrypoint_0()
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[4];
+    /* 0x10 */ f32 unk10[3];
+    /* 0x1C */ SubGame game;
+} PrisonBitsMem;
+
+typedef struct {
+    /* 0x00 */ u8 code[3][5];
+} PrisonBitsCodes;
+
+#define PRISONBITS_DATA(a) ((PrisonBitsData*)(a)->actorData)
+
+void func_80800344_chprisonbits(Actor* arg0);
+s32 func_80800BB4_chprisonbits(Actor* arg0);
+void func_80800C18_chprisonbits(Actor* arg0);
+s32 func_80800C84_chprisonbits(Actor* arg0);
+void func_80800CC4_chprisonbits(Actor* arg0, s32 text, s32 arg2);
+void func_80800DAC_chprisonbits(Actor* arg0);
+int func_80800DFC_chprisonbits(Actor* arg0);
+
+extern void _chdoor_entrypoint_0();
+extern void _chdoor_entrypoint_1();
+extern u8 D_8011A270[];
+
+void func_80800224_chprisonbits(Actor* arg0);
+void func_808000C0_chprisonbits(Actor* arg0);
+s32 func_808002A0_chprisonbits(Actor* arg0, s32 msg, s32 arg2);
+void func_808001E0_chprisonbits(Actor* arg0);
+void func_80800200_chprisonbits(Actor* arg0);
+void func_80800518_chprisonbits(u8 *actor);
+void func_8080090C_chprisonbits(Actor* arg0);
+void func_80800970_chprisonbits(Actor* arg0);
+void func_8080044C_chprisonbits(Actor* arg0);
+s32 func_808009C4_chprisonbits(Actor* arg0, s32 msg, s32 arg2);
+
+u32 D_80800F20_chprisonbits[22] = {
+    0x0,        0x0,       0x0,        0x0,       0x3ECCCCCD, 0x1DA0001, 0x40A66666, 0x1D90001,
+    0x40066666, 0x1DB0001, 0x3E99999A, 0x1DA0001, 0x40A66666, 0x1D90001, 0x3E99999A, 0x1DA0001,
+    0x3E99999A, 0x1DA0001, 0x40A66666, 0x1D90001, 0x40A66666, 0x1D90001};
+ActorData D_80800F78_chprisonbits = {14, 286, 0x647, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800224_chprisonbits, func_80107C2C,
+    {{-32768, 11266}}, _chdoor_entrypoint_1, 0, 0};
+ActorData D_80800FC0_chprisonbits = {15, 287, 0x644, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 7, func_808000C0_chprisonbits,
+    func_80107C2C, {{-32768, 11266}}, func_808002A0_chprisonbits, 0, 0};
+ActorData D_80801008_chprisonbits = {19, 288, 0x645, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_808001E0_chprisonbits,
+    func_80107C2C, {{-32768, 11266}}, func_808002A0_chprisonbits, 0, 0};
+ActorData D_80801050_chprisonbits = {21, 289, 0x646, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800200_chprisonbits,
+    func_80107C2C, {{-32768, 11266}}, func_808002A0_chprisonbits, 0, 0};
+f32 D_80801098_chprisonbits[4] = {8e+01f, 8e+01f, 8e+01f, 1e+01f};
+ActorData D_808010A8_chprisonbits = {54, 279, 0x66D, 3, D_80800F20_chprisonbits, func_80800518_chprisonbits, func_8080090C_chprisonbits,
+    func_80101870, 0x9C4, 0, 1.0f, 0, 0, {{0, 289}}, func_80800970_chprisonbits,
+    NULL, 0x34, 0, func_8080044C_chprisonbits, func_80107C2C, {{-32768, 17538}},
+    func_808009C4_chprisonbits, 0, 0};
+PrisonBitsCodes D_808010F0_chprisonbits = {{{3, 2, 1, 2, 3}, {1, 3, 1, 2, 2}, {2, 1, 3, 1, 1}}};
+s32 D_80801100_chprisonbits[7] = {0x5B015E, 0xF160F17, 641, 0x12080000, 0x320000, 0xC0000, 0x6000000};
+u32 D_8080111C_chprisonbits[4] = {0x130402, 0x1636B0, 0xA0119, 0};
+u32 D_8080112C_chprisonbits[3] = {0x13044C, 0x163A98, 0};
+u32 D_80801138_chprisonbits[3] = {0x13043A, 0xD01CC, 0x1FD0000};
+u32 D_80801144_chprisonbits[3] = {0x3E8A3D71, 0x3F000000, 0xBF800000};
+
+ActorData* chprisonbits_entrypoint_0()
 {
-    return (int) &D_80800F78_chprisonbits;
+    return &D_80800F78_chprisonbits;
 }
-
-int chprisonbits_entrypoint_1()
+ActorData* chprisonbits_entrypoint_1()
 {
-    return (int) &D_80800FC0_chprisonbits;
+    return &D_80800FC0_chprisonbits;
 }
-
-int *chprisonbits_entrypoint_2()
+ActorData* chprisonbits_entrypoint_2()
 {
     return &D_80801008_chprisonbits;
 }
-
-int chprisonbits_entrypoint_3()
+ActorData* chprisonbits_entrypoint_3()
 {
-    return (int) D_80801050_chprisonbits;
+    return &D_80801050_chprisonbits;
 }
-
-int *chprisonbits_entrypoint_4()
+ActorData* chprisonbits_entrypoint_4()
 {
     return &D_808010A8_chprisonbits;
 }
-
-void func_8080003C_chprisonbits()
+void func_8080003C_chprisonbits(Actor* arg0, enum flag_e flag)
 {
-    _chswitch_entrypoint_7();
+    _chswitch_entrypoint_7(arg0, flag);
 }
 
-void func_8080005C_chprisonbits(Actor *actor, s32 unk_1, s32 x_offset)
+void func_8080005C_chprisonbits(Actor* arg0, enum flag_e flag, s32 offset)
 {
-    Actor *anchor;
+    Actor* center;
 
-    anchor = _subaddiefind_entrypoint_2(0x120, NULL);
-    actor->position[0] = anchor->position[0] + x_offset;
-    actor->position[2] = anchor->position[2];
-    func_8080003C_chprisonbits(actor, unk_1);
+    center = _subaddiefind_entrypoint_2(0x120, NULL);
+    arg0->position[0] = center->position[0] + offset;
+    arg0->position[2] = center->position[2];
+    func_8080003C_chprisonbits(arg0, flag);
 }
 
-// Chooses the random switch code (flag 0x32B) and places the switch.
-void func_808000C0_chprisonbits(Actor *actor)
+void func_808000C0_chprisonbits(Actor* arg0)
 {
-    PrisonOrder30 orders = D_808010F0_chprisonbits;
-    u8 *state;
-    u8 *order;
+    PrisonBitsCodes codes = D_808010F0_chprisonbits;
+    PrisonBitsSwitchMem* mem;
     s32 i;
-    state = actor_getAdditionalMem(actor, 1);
-    state[6] = 0;
-    state[0] = 0;
-    if (!flag_getMultipleValue(0x32B, 2))
-        flag_setMultipleValue(0x32B, rand_iBounded(0, 3) + 1, 2);
-    order = orders.rows[flag_getMultipleValue(0x32B, 2) - 1];
-    for (i = 0; i < 5; i++)
-        state[i] = order[i];
-    state[5] = 0;
-    func_8080005C_chprisonbits(actor, 0, -0xAF);
-    actor->unk64_19 = flag_getValue(0xD5);
+    s32 j;
+
+    mem = actor_getAdditionalMem(arg0, 1);
+    mem->index = 0;
+    mem->code[0] = 0;
+    if (!flag_getMultipleValue(FLAG_32B_RANDOMISER_MT_PRISON_CODE_1, 2)) {
+        flag_setMultipleValue(FLAG_32B_RANDOMISER_MT_PRISON_CODE_1, rand_iBounded(0, 3) + 1, 2);
+    }
+    i = flag_getMultipleValue(FLAG_32B_RANDOMISER_MT_PRISON_CODE_1, 2) - 1;
+    for (j = 0; j < 5; j++) {
+        mem->code[j] = codes.code[i][j];
+    }
+    mem->code[5] = 0;
+    func_8080005C_chprisonbits(arg0, FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG, -175);
+    arg0->unk64_19 = flag_getValue(FLAG_0D5_PROGRESS_MT_PRISON_COMPOUND_OPEN);
 }
 
-void func_808001E0_chprisonbits(s32 actor)
+void func_808001E0_chprisonbits(Actor* arg0)
 {
-    func_8080003C_chprisonbits(actor, 1);
+    func_8080003C_chprisonbits(arg0, FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN);
 }
 
-void func_80800200_chprisonbits(s32 actor)
+void func_80800200_chprisonbits(Actor* arg0)
 {
-    func_8080005C_chprisonbits(actor, 2, 0xAF);
+    func_8080005C_chprisonbits(arg0, FLAG0_002_UNK, 175);
 }
 
-int func_80800224_chprisonbits(Actor *actor)
+void func_80800224_chprisonbits(Actor* arg0)
 {
-    if (_chdoormake_entrypoint_0(actor, 0x42B40000, 0x60, 0xD5)) {
-        _chdoormake_entrypoint_8(actor, 5);
-        _chdoormake_entrypoint_5(actor, 0x40400000);
-        _chdoormake_entrypoint_9(actor, 0, 0, 0x10);
+    if (_chdoormake_entrypoint_0(arg0, 90.0f, 0x60, FLAG_0D5_PROGRESS_MT_PRISON_COMPOUND_OPEN)) {
+        _chdoormake_entrypoint_8(arg0, 5);
+        _chdoormake_entrypoint_5(arg0, 3.0f);
+        _chdoormake_entrypoint_9(arg0, 0, 0, 0x10);
     }
 }
 
-int func_80800280_chprisonbits()
+s32 func_80800280_chprisonbits(enum flag_e flag)
 {
-    flag_getValue();
+    return flag_getValue(flag);
 }
 
-s32 func_808002A0_chprisonbits(Actor *actor, s32 msg, s32 data)
+s32 func_808002A0_chprisonbits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 7:
-            event_sendToActorsOfType(0x11F, 10, 0);
+            event_sendToActorsOfType(0x11F, 0xA, 0);
             break;
-        case 10:
-            func_80800344_chprisonbits(actor);
+
+        case 0xA:
+            func_80800344_chprisonbits(arg0);
             break;
+
         case 0x91:
-            if (flag_getValue(0xD5))
-                return 0;
+            if (flag_getValue(FLAG_0D5_PROGRESS_MT_PRISON_COMPOUND_OPEN)) {
+                return FALSE;
+            }
         default:
-            return _chswitch_entrypoint_10(actor, msg, data);
+            return _chswitch_entrypoint_10(arg0, msg, arg2);
     }
-    return 1;
+    return TRUE;
 }
 
-// Advances the code when the correct switch is pressed.
-void func_80800344_chprisonbits(actor) Actor *actor;
+void func_80800344_chprisonbits(Actor* arg0)
 {
-    PrisonCode *state;
-    s32 pressed;
+    PrisonBitsSwitchMem* mem;
+    s32 hit;
 
-    state = actor_getAdditionalMem(actor, 1);
-    if (state->code[state->index]) {
-        pressed = func_80800280_chprisonbits(state->code[state->index] - 1);
-        if (!pressed) {
-            pressed = func_80800280_chprisonbits(state->code[0] - 1);
-            if (pressed) {
-                state->index = 0;
-            }
-        }
-        if (pressed) {
-            if (flag_getValue(0xD5)) {
-                state->index = 0;
-            } else {
-                if (!state->code[++state->index]) {
-                    flag_setValueTrue(0xD5);
-                    event_sendToActorsOfType(0x11E, 7, 0);
-                }
-            }
-        } else if (func_80800280_chprisonbits(0) || func_80800280_chprisonbits(1) ||
-                   func_80800280_chprisonbits(2)) {
-            state->index = 0;
-        }
-    }
-}
-
-// Dilberta, the prisoner: paces, talks, walks out once the door is open and leaves along a spline.
-void func_8080044C_chprisonbits(s32 actor)
-{
-    s32 state;
-    state = actor_getAdditionalMem(actor, 0);
-    _susubgame_entrypoint_0(actor, state + 0x1C, 1);
-    _susubgame_entrypoint_12(state + 0x1C, (int *) D_80801098_chprisonbits);
-    if (_glcutDll_entrypoint_20() != 0) {
-        func_80102424(actor, 0xA);
+    mem = actor_getAdditionalMem(arg0, 1);
+    if (mem->code[mem->index] == 0) {
         return;
     }
-    if ((flag_getValue(0x5C) != 0) && (map_getCurrent() == 0xB9)) {
-        actor_mark_delete(actor);
-        return;
+    hit = func_80800280_chprisonbits(mem->code[mem->index] - 1);
+    if (!hit) {
+        hit = func_80800280_chprisonbits(mem->code[0] - 1);
+        if (hit) {
+            mem->index = 0;
+        }
     }
-    func_80800DAC_chprisonbits(actor);
-    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_0(0x127, actor), state + 0x10);
+    if (hit) {
+        if (flag_getValue(FLAG_0D5_PROGRESS_MT_PRISON_COMPOUND_OPEN)) {
+            mem->index = 0;
+            return;
+        }
+        if (mem->code[++mem->index] == 0) {
+            flag_setValueTrue(FLAG_0D5_PROGRESS_MT_PRISON_COMPOUND_OPEN);
+            event_sendToActorsOfType(0x11E, 7, 0);
+        }
+    } else if (func_80800280_chprisonbits(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)
+               || func_80800280_chprisonbits(FLAG0_001_STATE_CANARY_MARY_CAGE_BROKEN)
+               || func_80800280_chprisonbits(FLAG0_002_UNK)) {
+        mem->index = 0;
+    }
 }
 
-s32 func_80800C84_chprisonbits();
+void func_8080044C_chprisonbits(Actor* arg0)
+{
+    PrisonBitsMem* mem;
 
-void func_80800C18_chprisonbits();
-
-s32 func_80800BB4_chprisonbits();
+    mem = actor_getAdditionalMem(arg0, 0);
+    _susubgame_entrypoint_0(arg0, &mem->game, 1);
+    _susubgame_entrypoint_12(&mem->game, D_80801098_chprisonbits);
+    if (_glcutDll_entrypoint_20()) {
+        func_80102424(arg0, 0xA);
+        return;
+    }
+    if (flag_getValue(FLAG_05C_PROGRESS_DilbertaInGGM) && map_getCurrent() == MAP_B9_MT_PRISON_COMPOUND) {
+        actor_mark_delete(arg0);
+        return;
+    }
+    func_80800DAC_chprisonbits(arg0);
+    _gspropctrl_entrypoint_11(_gccubesearch_entrypoint_0(0x127, arg0), mem->unk10);
+}
 
 // Dilberta's main behaviour.
 void func_80800518_chprisonbits(u8 *actor)
@@ -285,268 +309,154 @@ void func_80800518_chprisonbits(u8 *actor)
     }
 }
 
-// Dilberta walking out along the spline; flag 0x5C is set at the end.
-void func_8080090C_chprisonbits(Actor *actor)
+void func_8080090C_chprisonbits(Actor* arg0)
 {
-    u8 *state;
+    PrisonBitsMem* mem;
 
-    func_80105834(actor);
-    if (func_80105A5C(actor)) {
-        state = actor_getAdditionalMem(actor, 0);
-        flag_setValueTrue(0x5C);
-        _susubgame_entrypoint_4(actor, state + 0x1C);
-        actor_mark_delete(actor);
+    func_80105834(arg0);
+    if (func_80105A5C(arg0)) {
+        mem = actor_getAdditionalMem(arg0, 0);
+        flag_setValueTrue(FLAG_05C_PROGRESS_DilbertaInGGM);
+        _susubgame_entrypoint_4(arg0, &mem->game);
+        actor_mark_delete(arg0);
     }
 }
 
-int func_80800970_chprisonbits(Actor *actor)
+void func_80800970_chprisonbits(Actor* arg0)
 {
-    s32 state;
-    state = actor_getAdditionalMem(actor, 0);
-    if (actor_getAdditionalMem(actor, 1)) {
-        _suexpression_entrypoint_8(actor, 1);
+    PrisonBitsMem* mem;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    if (actor_getAdditionalMem(arg0, 1)) {
+        _suexpression_entrypoint_8(arg0, 1);
     }
-    _susubgame_entrypoint_4(actor, state + 0x1C);
+    _susubgame_entrypoint_4(arg0, &mem->game);
 }
 
-s32 func_808009C4_chprisonbits(Actor *actor, s32 msg, s32 data)
+s32 func_808009C4_chprisonbits(Actor* arg0, s32 msg, s32 arg2)
 {
-    s32 pad0;
-    void *state;
-    Vec3f focus;
+    PrisonBitsMem* mem;
+    s32 pad;
+    f32 pos[3];
 
-    state = actor_getAdditionalMem(actor, 0);
+    mem = actor_getAdditionalMem(arg0, 0);
     switch (msg) {
         case 0x2E:
-            func_80800CC4_chprisonbits(actor, ((s16 *) &data)[0], ((s16 *) &data)[1]);
+            func_80800CC4_chprisonbits(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
+
         case 0x49:
-            if (data == 0xC) {
-                _susubgame_entrypoint_6(actor, (u8 *) actor_getAdditionalMem(actor, 0) + 0x1C, 0x11,
-                                        0x2820, 0);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0xF42, 0x44, &actor->position, 0x32);
-                func_80102424(actor, 9);
+            if (arg2 == 0xC) {
+                _susubgame_entrypoint_6(arg0, &((PrisonBitsMem*)actor_getAdditionalMem(arg0, 0))->game, 0x11, 0x2820, NULL);
+                _subaddiedialog_entrypoint_11(arg0->unk0, 0xF42, 0x44, arg0->position, 0x32);
+                func_80102424(arg0, 9);
                 break;
             }
-            return 0;
+            return FALSE;
+
         case 0x29:
-            _suexpression_entrypoint_7(actor, 1, 0x32);
-            _suexpression_entrypoint_12(actor_getAdditionalMem(actor, 1), 45.0f, 15.0f);
-            _suexpression_entrypoint_14(actor_getAdditionalMem(actor, 1), 1.0f, 1.0f);
+            _suexpression_entrypoint_7(arg0, 1, 0x32);
+            _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1), 45.0f, 15.0f);
+            _suexpression_entrypoint_14(actor_getAdditionalMem(arg0, 1), 1.0f, 1.0f);
             break;
+
         case 0x2A:
-            _suexpression_entrypoint_8(actor, 1, msg);
+            _suexpression_entrypoint_8(arg0, 1);
             break;
+
         case 0x57:
-            return _susubgame_entrypoint_3(actor, (u8 *) state + 0x1C, data & 0xFFFF,
-                                           (u32) (data & 0xFFFF0000) >> 16);
+            return _susubgame_entrypoint_3(arg0, &mem->game, arg2 & 0xFFFF, (u32)(arg2 & 0xFFFF0000) >> 0x10);
+
         case 0x52:
-            ml_vec3f_assign_value(&focus, 0.0f, func_8010CD28(actor), 0.0f);
-            _gcdialogcamera_entrypoint_3(D_80801098_chprisonbits, actor->scale);
-            _gcdialogcamera_entrypoint_5(&focus);
+            ml_vec3f_assign_value(pos, 0.0f, func_8010CD28(arg0), 0.0f);
+            _gcdialogcamera_entrypoint_3(D_80801098_chprisonbits, arg0->scale);
+            _gcdialogcamera_entrypoint_5(pos);
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_80800BB4_chprisonbits(Actor *actor)
+s32 func_80800BB4_chprisonbits(Actor* arg0)
 {
-    s32 dialog_result;
+    s32 text;
 
-    dialog_result = _subaddiedialog_entrypoint_7(actor, actor->position, D_80801100_chprisonbits);
-    if (dialog_result != 0 && dialog_result != 0x1208) {
-        _susubgame_entrypoint_5(actor, (u8 *) actor_getAdditionalMem(actor, 0) + 0x1C, 4, 0, 0);
+    text = _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, D_80801100_chprisonbits);
+    if (text != 0 && text != 0x1208) {
+        _susubgame_entrypoint_5(arg0, &((PrisonBitsMem*)actor_getAdditionalMem(arg0, 0))->game, 4, 0, 0);
     }
-    return dialog_result;
+    return text;
 }
 
-void func_80800C18_chprisonbits(Actor *actor)
+void func_80800C18_chprisonbits(Actor* arg0)
 {
-    _subaddieaudioquick_entrypoint_4(actor, actor->position, &D_8080111C_chprisonbits,
-                                     &D_80801144_chprisonbits);
-    _subaddieaudioquick_entrypoint_3(actor, actor->position, &D_8080112C_chprisonbits, 0.75f);
-    _subaddieaudioquick_entrypoint_3(actor, actor->position, &D_80801138_chprisonbits, 0.6f);
+    _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_8080111C_chprisonbits, D_80801144_chprisonbits);
+    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_8080112C_chprisonbits, 0.75f);
+    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80801138_chprisonbits, 0.6f);
 }
 
-s32 func_80800C84_chprisonbits(s32 actor)
+s32 func_80800C84_chprisonbits(Actor* arg0)
 {
-    if (flag_getValue(0x514) != 0) {
-        func_80102424(actor, 7);
-        return 1;
+    if (flag_getValue(FLAG_514_UNK)) {
+        func_80102424(arg0, 7);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-int func_80800CC4_chprisonbits(actor, dialog_id, unk_2)
-s32 actor;
-s32 dialog_id;
-s32 unk_2;
+void func_80800CC4_chprisonbits(Actor* arg0, s32 text, s32 arg2)
 {
-    u32 state;
-    int state_copy;
-    state = (s32) actor_getAdditionalMem(actor | 0, 0) | 0;
-    switch (dialog_id) {
+    PrisonBitsMem* mem;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    switch (text) {
         case 0xF18:
-            state_copy = state;
-            func_80102424(actor | 0, 8, dialog_id);
-            _susubgame_entrypoint_6(actor | 0, state_copy + 0x1C, 0xE, 0x2030, 0);
-            return;
+            func_80102424(arg0, 8);
+            _susubgame_entrypoint_6(arg0, &mem->game, 0xE, 0x2030, NULL);
+            break;
 
         case 0xF42:
-            _susubgame_entrypoint_4(actor | 0, state + 0x1C, dialog_id);
+            _susubgame_entrypoint_4(arg0, &mem->game);
             _glcutDll_entrypoint_17();
-            return;
+            break;
 
         case 0xF4F:
-            _susubgame_entrypoint_4(actor | 0, state + 0x1C, dialog_id);
-            func_80102424(actor | 0, 3);
-            return;
+            _susubgame_entrypoint_4(arg0, &mem->game);
+            func_80102424(arg0, 3);
+            break;
 
         default:
-            _susubgame_entrypoint_4(actor | 0, state + 0x1C, dialog_id);
-            func_80102424(actor | 0, 3);
+            _susubgame_entrypoint_4(arg0, &mem->game);
+            func_80102424(arg0, 3);
+            break;
     }
 }
 
-int func_80800DAC_chprisonbits(actor)
-Actor *actor;
+void func_80800DAC_chprisonbits(Actor* arg0)
 {
-    s32 *state;
-    state = actor_getAdditionalMem(actor, 0);
-    func_800CD08C(((u32) *(s32 *) ((char *) actor + 0x70) >> 25) - 1, state);
-    *(f32 *) ((char *) state + 0x4) = *(f32 *) ((char *) actor + 0x8);
+    PrisonBitsMem* mem;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    func_800CD08C(arg0->unk70_25 - 1, mem->unk0);
+    mem->unk0[1] = arg0->position[1];
 }
 
-int func_80800DFC_chprisonbits(s32 actor)
+int func_80800DFC_chprisonbits(Actor* arg0)
 {
-    return flag_getValue(0x5B) == 0 && func_80090128() != 0 && func_8010C500(actor) != 0;
+    return !flag_getValue(FLAG_05B_FTT_MT_DilbertaIntro) && func_80090128() != 0 && func_8010C500(arg0) != 0;
 }
 
-// Starts the Dilberta dialog.
-void chprisonbits_entrypoint_5(s32 unk_0, s32 unk_1)
+void chprisonbits_entrypoint_5(s32 arg0, s32 arg1)
 {
-    s32 *dilberta;
+    Actor* actor;
 
-    dilberta = _subaddiefind_entrypoint_2(0x117, 0);
-    if ((dilberta != NULL) && (flag_getValue(0x6A4) == 0)) {
-        _susubgame_entrypoint_6(dilberta, (s32) actor_getAdditionalMem(dilberta, 0) + 0x1C, 2, 0x430, 0);
-        _subaddiedialog_entrypoint_11(*dilberta, 0xF4F, 0x44, dilberta + 1, 0x32);
-        func_80102424(dilberta, 9);
-        flag_setValueTrue(0x6A4);
+    actor = _subaddiefind_entrypoint_2(0x117, NULL);
+    if (actor != NULL && !flag_getValue(FLAG2_6A4_UNK)) {
+        _susubgame_entrypoint_6(actor, &((PrisonBitsMem*)actor_getAdditionalMem(actor, 0))->game, 2, 0x430, NULL);
+        _subaddiedialog_entrypoint_11(actor->unk0, 0xF4F, 0x44, actor->position, 0x32);
+        func_80102424(actor, 9);
+        flag_setValueTrue(FLAG2_6A4_UNK);
     }
 }
-
-extern void _chdoor_entrypoint_0();
-extern int func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-extern void _chdoor_entrypoint_1();
-extern u8 D_8011A270[];
-extern void _chswitch_entrypoint_6();
-u32 D_80800F20_chprisonbits[22] = {
-    0x0,        0x0,       0x0,        0x0,       0x3ECCCCCD, 0x1DA0001, 0x40A66666, 0x1D90001,
-    0x40066666, 0x1DB0001, 0x3E99999A, 0x1DA0001, 0x40A66666, 0x1D90001, 0x3E99999A, 0x1DA0001,
-    0x3E99999A, 0x1DA0001, 0x40A66666, 0x1D90001, 0x40A66666, 0x1D90001};
-int D_80800F78_chprisonbits[18] = {0xE011E,
-                                   0x6470001,
-                                   0x0,
-                                   (u32) _chdoor_entrypoint_0,
-                                   (u32) func_80105834,
-                                   (u32) func_80101870,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x800,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_80800224_chprisonbits,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFD3FE,
-                                   (u32) _chdoor_entrypoint_1,
-                                   0x0};
-int D_80800FC0_chprisonbits[18] = {0xF011F,
-                                   0x6440001,
-                                   (u32) &D_8011A270,
-                                   (u32) _chswitch_entrypoint_6,
-                                   (u32) func_80105834,
-                                   (u32) func_80101870,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x808,
-                                   0x0,
-                                   0x0,
-                                   0x7,
-                                   (u32) func_808000C0_chprisonbits,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFD3FE,
-                                   (u32) func_808002A0_chprisonbits,
-                                   0x0};
-int D_80801008_chprisonbits[18] = {0x130120,
-                                   0x6450001,
-                                   (u32) &D_8011A270,
-                                   (u32) _chswitch_entrypoint_6,
-                                   (u32) func_80105834,
-                                   (u32) func_80101870,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x808,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_808001E0_chprisonbits,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFD3FE,
-                                   (u32) func_808002A0_chprisonbits,
-                                   0x0};
-s32 D_80801050_chprisonbits[18] = {0x150121,
-                                   0x6460001,
-                                   (u32) &D_8011A270,
-                                   (u32) _chswitch_entrypoint_6,
-                                   (u32) func_80105834,
-                                   (u32) func_80101870,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x808,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_80800200_chprisonbits,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFD3FE,
-                                   (u32) func_808002A0_chprisonbits,
-                                   0x0};
-u8 D_80801098_chprisonbits[16] = {0x42, 0xA0, 0x0, 0x0, 0x42, 0xA0, 0x0, 0x0,
-                                  0x42, 0xA0, 0x0, 0x0, 0x41, 0x20, 0x0, 0x0};
-int D_808010A8_chprisonbits[18] = {0x360117,
-                                   0x66D0003,
-                                   (u32) &D_80800F20_chprisonbits,
-                                   (u32) func_80800518_chprisonbits,
-                                   (u32) func_8080090C_chprisonbits,
-                                   (u32) func_80101870,
-                                   0x9C40000,
-                                   0x3F800000,
-                                   0x0,
-                                   0x121,
-                                   (u32) func_80800970_chprisonbits,
-                                   0x0,
-                                   0x340000,
-                                   (u32) func_8080044C_chprisonbits,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFBB7E,
-                                   (u32) func_808009C4_chprisonbits,
-                                   0x0};
-PrisonOrder30 D_808010F0_chprisonbits = {0x3, 0x2, 0x1, 0x2, 0x3, 0x1, 0x3, 0x1,
-                                         0x2, 0x2, 0x2, 0x1, 0x3, 0x1, 0x1};
-u8 D_80801100_chprisonbits[28] = {0x0, 0x5B, 0x1,  0x5E, 0xF, 0x16, 0xF, 0x17, 0x0, 0x0,
-                                  0x2, 0x81, 0x12, 0x8,  0x0, 0x0,  0x0, 0x32, 0x0, 0x0,
-                                  0x0, 0xC,  0x0,  0x0,  0x6, 0x0,  0x0, 0x0};
-s32 D_8080111C_chprisonbits[4] = {0x130402, 0x1636B0, 0xA0119, 0x0};
-s32 D_8080112C_chprisonbits[3] = {0x13044C, 0x163A98, 0x0};
-s32 D_80801138_chprisonbits[3] = {0x13043A, 0xD01CC, 0x1FD0000};
-s32 D_80801144_chprisonbits[3] = {0x3E8A3D71, 0x3F000000, -0x40800000};

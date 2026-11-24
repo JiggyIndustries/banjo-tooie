@@ -1,68 +1,55 @@
-// Dive camera mode: the look-at point blends from a stored point toward the player over time,
-// with long distance limits. Keeps a 16-byte state (point and timer).
 #include "nc/ba/dive.h"
 
-extern void ml_vec3f_getNormalized(int param_0);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 time_getDelta(void);
-extern void ml_getScaledVec3f(f32 *, f32 *, f32);
-
-s32 ncbadive_entrypoint_0()
+s32 ncbadive_entrypoint_0() 
 {
     return 0x10;
 }
 
-void ncbadive_entrypoint_1(u8 *camera)
+void ncbadive_entrypoint_1(PlayerState* self)
 {
-    ml_vec3f_clear(*(u8 **) (camera + 0x18));
-    *(f32 *) ((u8 *) *(u8 **) (camera + 0x18) + 0xC) = 0.0f;
-    func_801120CC(camera, 0x45834000, 0x46034000, 0xC6034000);
+    ml_vec3f_clear(self->dive->direction);
+    self->dive->time = 0.0f;
+    func_801120CC(self, 4200.0f, 8400.0f, -8400.0f);
 }
 
-void ncbadive_entrypoint_2(int camera)
+void ncbadive_entrypoint_2(PlayerState* self)
 {
-    func_801120CC(camera, 0x44FA0000, 0x457A0000, 0xC57A0000);
+    func_801120CC(self, 2000.0f, 4000.0f, -4000.0f);
 }
 
-void func_80800080_ncbadive(PlayerState *camera, f32 *target)
+void func_80800080_ncbadive(PlayerState* arg0, f32* arg1)
 {
-    func_80112524(camera, target);
+    func_80112524(arg0,arg1);
 }
 
-// Per-frame update: the look-at point blends from the stored point toward the player.
-void ncbadive_entrypoint_3(u8 *camera)
+void ncbadive_entrypoint_3(PlayerState* self)
 {
     f32 target[3];
+    f32 pos[3];
+    f32 diff[3];
     f32 offset[3];
-    f32 to_player[3];
-    f32 look_at[3];
-    f32 cam_pos[3];
-    f32 rotation[3];
-    f32 distance;
-    f32 blend;
+    f32 oldPos[3];
+    f32 sp38[3];
+    f32 dist;
+    f32 scale;
 
-    func_801107F0(camera, cam_pos);
-    func_80800080_ncbadive(camera, target);
-    ml_getdiff_vec3f(to_player, cam_pos, target);
-    distance = ml_vec3f_magnitude(to_player);
-    blend =
-        ml_map_f(*(f32 *) (*(u8 **) (camera + 0x18) + 0xC), 0.2f, 0.5f, distance, 300.0f);
-    *(f32 *) (*(u8 **) (camera + 0x18) + 0xC) += time_getDelta();
-    ml_getScaledVec3f(look_at, *(f32 **) (camera + 0x18), blend);
-    ml_getdiff_vec3f(offset, target, look_at);
-    if (func_80111FD4(camera, offset)) {
-        func_8011309C(camera, 0);
+    func_801107F0(self, oldPos);
+    func_80800080_ncbadive(self, target);
+    ml_getdiff_vec3f(diff, oldPos, target);
+    dist = ml_vec3f_magnitude(diff);
+    scale = ml_map_f(self->dive->time, 0.2f, 0.5f, dist, 300.0f);
+    self->dive->time += time_getDelta();
+    ml_getScaledVec3f(offset, self->dive->direction, scale);
+    ml_getdiff_vec3f(pos, target, offset);
+    if (func_80111FD4(self, pos)) {
+        func_8011309C(self, 0);
     }
-    func_80800080_ncbadive(camera, target);
-    func_80110A68(camera, rotation, target);
-    func_80110790(camera, rotation);
+    func_80800080_ncbadive(self, target);
+    func_80110A68(self, sp38, target);
+    func_80110790(self, sp38);
 }
 
-// Resets the stored point.
-void ncbadive_entrypoint_4(int camera)
+void ncbadive_entrypoint_4(PlayerState* self, f32* arg1)
 {
-    ml_vec3f_getNormalized(*(int *) (camera + 0x18));
+    ml_vec3f_getNormalized(self->dive->direction, arg1);
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.

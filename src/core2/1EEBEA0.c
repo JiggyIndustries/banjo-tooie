@@ -1,85 +1,57 @@
-// Probably the camera roll/bank component: derives a roll from the player's heading and tilt,
-// and zeroes it when the player is not moving or not in the right state.
-#include "common.h"
+#include "core2/1EEBEA0.h"
 
-extern s32 func_80110840(void);
-extern f32 func_800F5CC0(s32);
-extern f32 ml_absNormalizeAngle_f(f32);
-extern f32 func_800F5CEC(s32);
-extern void func_800F5D70(s32, f32 *);
-extern f32 ml_vec2f_magnitude(f32 *);
-extern s32 func_800F5B0C(s32);
+s32 character_getPlayerState_noarg();
 
-s32 func_801125B0()
+s32 func_801125B0() 
 {
     return 0x10;
 }
 
-void func_801125B8(Actor *camera)
-{
-    // Matching: the comma expression is needed for the match.
-    **(f32 **) ((u8 *) camera + 0x4C) = (0, 0.0f);
-    *(*(f32 **) ((u8 *) camera + 0x4C) + 1) = 0.0f;
-    *(*(f32 **) ((u8 *) camera + 0x4C) + 2) = 0.0f;
+void func_801125B8(PlayerState* self) {
+    self->ncUnk4C->unk0 = 0.0f;
+    self->ncUnk4C->unk4 = 0.0f;
+    self->ncUnk4C->unk8 = 0.0f;
 }
 
-// Sets the roll factor.
-int func_801125D8(s32 camera, f32 factor)
-{
-    s32 offset;
-    // Matching: the negated offset is needed for the match.
-    offset = -0x4C;
-    *(f32 *) (*(s32 *) (camera - offset) + 8) = factor;
+void func_801125D8(PlayerState* self, f32 arg1) {
+    self->ncUnk4C->unk8 = arg1;
 }
 
-f32 func_801125E8(void *camera)
-{
-    return *(f32 *) ((char *) *(void **) ((char *) camera + 0x4C) + 0xC);
+f32 func_801125E8(PlayerState* self) {
+    return self->ncUnk4C->unkC;
 }
 
-int func_801125F4()
+int func_801125F4_impl()
 {
     s32 player;
     s32 unk_0;
     s32 unk_1;
 
-    player = character_getPlayerState();
+    player = character_getPlayerState_noarg();
     unk_0 = func_8009D2E4(player);
     unk_1 = func_8009BAF4(player);
     return unk_0 == 1 && unk_1 == 2;
 }
 
-void func_80112648(u8 *camera)
-{
-    f32 angle;
-    f32 velocity[3];
-    s32 player;
-    u8 *slot;
-    f32 *state;
+void func_80112648(PlayerState* self) {
+    s32 character;
+    f32 sp30[3];
 
-    player = func_80110840();
-    // Heading + 90 deg, folded to +-90.
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x4C) + 0) =
-        ml_absNormalizeAngle_f(func_800F5CC0(player) + 90.0f);
-    slot = *(u8 **) ((s8 *) camera + 0x4C);
-    angle = *(f32 *) ((s8 *) slot + 0);
-    if (angle > 90.0f) {
-        *(f32 *) ((s8 *) slot + 0) = (f32) (180.0f - angle);
-    } else if (angle < -90.0f) {
-        *(f32 *) ((s8 *) slot + 0) = (f32) (-180.0f - angle);
+    character = func_80110840(self);
+    self->ncUnk4C->unk0 = ml_absNormalizeAngle_f(func_800F5CC0(character) + 90.0f);
+    if (90.0f < self->ncUnk4C->unk0) {
+        self->ncUnk4C->unk0 = 180.0f - self->ncUnk4C->unk0;
+    } else if (self->ncUnk4C->unk0 < -90.0f) {
+        self->ncUnk4C->unk0 = -180.0f - self->ncUnk4C->unk0;
     }
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x4C) + 4) = func_800F5CEC(player);
-    func_800F5D70(player, velocity);
-    // Tilt is zeroed when the player is not moving or not in the required state.
-    if ((ml_vec2f_magnitude(velocity) < 0.01f) || (func_800F5B0C(player) != 0) ||
-        (func_801125F4(player) == 0)) {
-        *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x4C) + 4) = 0.0f;
+    self->ncUnk4C->unk4 = func_800F5CEC(character);
+    func_800F5D70(character, sp30);
+    if (ml_vec2f_magnitude(sp30) < 0.01f || func_800F5B0C(character) || !func_801125F4(character)) {
+        self->ncUnk4C->unk4 = 0.0f;
     }
-    state = *(f32 **) (camera + 0x4C);
-    state[3] = state[2] * (state[1] * -state[0]);
+    self->ncUnk4C->unkC = -self->ncUnk4C->unk0 * self->ncUnk4C->unk4 * self->ncUnk4C->unk8;
 }
 
-f32 func_80112788(u8 *camera)
-{
-    return *(f32 *) (*(u32 *) (camera + 0x4c) + 8);
+f32 func_80112788(PlayerState* self) {
+    return self->ncUnk4C->unk8;
 }

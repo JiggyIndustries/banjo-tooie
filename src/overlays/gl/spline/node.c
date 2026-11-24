@@ -1,6 +1,4 @@
-// Spline node events, called by the path follower for every node an actor passes: event nodes
-// start scripts, set flags or open dialogs; control nodes change speed, animation or direction.
-#include "common.h"
+#include "gl/spline/node.h"
 
 typedef struct {
     u32 script_id : 8;
@@ -123,34 +121,15 @@ typedef struct {
     f32 unk_0;
     f32 unk_4;
 } SplineNodeActorMotionData;
-extern void *func_80105494(Actor *);
-extern s32 _glsplinefuncs_entrypoint_0(s32, s32 *, f32 *, f32 *, s32, f32 *, f32 *);
-extern void _glsplinenode_entrypoint_0();
-extern s16 D_808009B0_glsplinenode[];
-extern void *func_80104248(Actor *);
-extern void *func_801042B8(Actor *);
-extern void anctrl_reset(void *);
-extern void anctrl_setIndex(void *, s32);
-extern void anctrl_setDuration(void *, f32);
-extern void anctrl_start(void *);
-extern void func_8008B188(void *, s32);
-extern void func_800D7754(Actor *, s32);
-extern void func_80101D4C(Actor *);
-extern void func_80101D7C(Actor *);
-extern void flag_setValue(s32, s32);
-extern void func_800C04C8(s32, s32, s32, s32, void (*)());
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern f32 func_800D7708(s32, f32, s32);
-extern f32 func_800C7AE4(s32, f32, f32);
-
 // Matching: needed for the match.
 typedef union {
     Actor *ptr;
     s32 word;
 } SplineActorArg;
 
-// Jiggy-count dialog callback.
-s32 glsplinenode_entrypoint_0(s32 unk_0, s32 unk_1, s32 unk_2)
+s16 D_808009B0_glsplinenode[8] = {0, 5, 6, 7, 0, 0, 0, 0};
+
+void glsplinenode_entrypoint_0(s32 arg0, s32 arg1, s32 arg2)
 {
     func_800D035C(1);
 }
@@ -345,6 +324,3 @@ s32 glsplinenode_entrypoint_1(SplineNodeContext *set, SplineActorArg actor,
     }
     return result;
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.
-s16 D_808009B0_glsplinenode[8] = {0x0, 0x5, 0x6, 0x7, 0x0, 0x0, 0x0, 0x0};

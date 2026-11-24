@@ -1,0 +1,105 @@
+#include "ch/pumproomswitch.h"
+
+s32 func_8080016C_chpumproomswitch(Actor* arg0);
+
+void func_80800018_chpumproomswitch(Actor* arg0);
+s32 func_808000BC_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2);
+void func_808001E4_chpumproomswitch(Actor* arg0);
+void func_80800194_chpumproomswitch(Actor* arg0);
+s32 func_808002A0_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800380_chpumproomswitch = {835, 843, 0x7B8, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{16384, 2060}}, NULL, NULL, 0, 0, func_80800018_chpumproomswitch,
+    func_80107C2C, {{-32760, 11282}}, func_808000BC_chpumproomswitch, 0, 0};
+ActorData D_808003C8_chpumproomswitch = {816, 978, 0, 1, NULL, func_808001E4_chpumproomswitch, func_80105834, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800194_chpumproomswitch,
+    func_80107C2C, {{-32768, 1538}}, func_808002A0_chpumproomswitch, 0, 0};
+s16 D_80800410_chpumproomswitch[10] = {518, 19, 1204, 22, 12000, 1, 500, 3500, 0, 0};
+s16 D_80800424_chpumproomswitch[14] = {518, 19, 1204, 22, 8000, 1, 800, 4500, 0, 0, 0, 0, 0, 0};
+
+ActorData* chpumproomswitch_entrypoint_0()
+{
+    return &D_80800380_chpumproomswitch;
+}
+
+ActorData* chpumproomswitch_entrypoint_1()
+{
+    return &D_808003C8_chpumproomswitch;
+}
+
+void func_80800018_chpumproomswitch(Actor* arg0)
+{
+    if (flag_getValue(FLAG_0B2_UNK)) {
+        flag_setValueTrue(func_8080016C_chpumproomswitch(arg0));
+    }
+    _chswitch_entrypoint_7(arg0, func_8080016C_chpumproomswitch(arg0));
+    _chswitch_entrypoint_8(arg0, (arg0->unk74_7 == 0x32) ? 0x400 : 0x200);
+    if (flag_getValue(FLAG_0B2_UNK)) {
+        _chswitch_entrypoint_9(arg0);
+        func_80103110(arg0, 0);
+    }
+}
+
+s32 func_808000BC_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2)
+{
+    switch (msg) {
+        case 0x95:
+            func_801032B0(arg0, (arg0->unk74_7 == 0x32) ? 0x7B9 : 0x7B8, arg0->unk0->unk16);
+            if (flag_getValue(FLAG_0B2_UNK)) {
+                func_80103110(arg0, 0);
+            }
+            break;
+
+        case 7:
+            event_sendToActorsOfType(0x3D2, 10, 0);
+            break;
+    }
+    return _chswitch_entrypoint_10(arg0, msg, arg2);
+}
+
+s32 func_8080016C_chpumproomswitch(Actor* arg0)
+{
+    return (arg0->unk74_7 == 0x32) ? FLAG3_9E6_UNK : FLAG3_9E7_UNK;
+}
+
+void func_80800194_chpumproomswitch(Actor* arg0)
+{
+    arg0->unk58 = 0.0f;
+    if (flag_getValue(FLAG_0B2_UNK) || _glcutDll_entrypoint_19(0x20)) {
+        func_80101FDC(arg0, 2);
+    }
+}
+
+void func_808001E4_chpumproomswitch(Actor* arg0)
+{
+    if (arg0->unk70_10 == 2) {
+        if (arg0->unk5F == 0) {
+            arg0->unk5F = func_800C4350(0, arg0->position, (map_getCurrent() == MAP_E3_WW_CASTLE_PUMP_ROOM) ? D_80800410_chpumproomswitch : D_80800424_chpumproomswitch);
+        }
+        timer_reachedZero(&arg0->unk58);
+        func_800C31DC(arg0->unk5F, func_800F12D4(arg0->unk58, 0.0f, 3.5f, 1.0f, 0.3f));
+        func_800C4350(arg0->unk5F, NULL, NULL);
+    }
+}
+
+s32 func_808002A0_chpumproomswitch(Actor* arg0, s32 msg, s32 arg2)
+{
+    switch (msg) {
+        case 10:
+            if (arg0->unk70_10 == 1 && flag_getValue(FLAG3_9E6_UNK) && flag_getValue(FLAG3_9E7_UNK)) {
+                arg0->unk58 = 3.5f;
+                func_80101FDC(arg0, 2);
+                _capod_entrypoint_13(arg0->unk0, NULL, 0, 0x10);
+            }
+            break;
+
+        case 11:
+            _capod_entrypoint_14();
+            _glcutDll_entrypoint_6(0xE1, 0x20);
+            return 4;
+
+        default:
+            return FALSE;
+    }
+    return TRUE;
+}

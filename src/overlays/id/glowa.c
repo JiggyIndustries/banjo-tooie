@@ -1,71 +1,61 @@
-// Alpha glow map-mesh effect: fades vertex alpha up to 1 and down to 0, then waits before
-// the next pulse.
-#include "common.h"
+#include "id/glowa.h"
 
-extern f32 time_getDelta(void);
-extern s32 ml_timer_update(f32 *, f32);
-extern void _idglowa_entrypoint_0();
-
-// Kernel: scales vertex alpha by the level.
-void idglowa_entrypoint_0(s32 param_0, Vtx *src, Vtx *dst, s32 count, f32 *state)
+void idglowa_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdGlowa* glow)
 {
-    Vtx *end;
-    f32 level;
+    Vtx* end;
+    f32 alpha;
 
-    level = state[1];
-    end = src + count;
-    for (; src < end; src++, dst++) {
-        dst->v.cn[3] = (u32) ((u32) src->v.cn[3] * level);
+    alpha = glow->alpha;
+    for (end = src + count; src < end; src++, dst++) {
+        dst->v.cn[3] = (u32)src->v.cn[3] * alpha;
     }
 }
 
-// Returns the current level.
-f32 idglowa_entrypoint_1(Actor *state)
+f32 idglowa_entrypoint_1(IdGlowa* glow)
 {
-    return *(f32 *) ((char *) state + 0x4);
+    return glow->alpha;
 }
 
-// State 2 is the pause between pulses.
-void func_808000E8_idglowa(u8 *state, s32 new_state)
+void func_808000E8_idglowa(IdGlowa* glow, s32 state)
 {
-    if (new_state == 2) {
-        *(f32 *) ((s8 *) state + 0xC) = 1.0f;
+    if (state == 2) {
+        glow->timer = 1.0f;
     }
-    *(s32 *) ((s8 *) state + 0) = new_state;
+    glow->state = state;
 }
 
-void idglowa_entrypoint_2(s32 arg0)
+void idglowa_entrypoint_2(s32 arg0) 
 {
 }
-
-void idglowa_entrypoint_3(u8 *state, s32 mesh_param, f32 param_2, f32 param_3)
+void idglowa_entrypoint_3(IdGlowa* glow, s32 speed, s32 arg2, s32 arg3)
 {
-    *(s32 *) state = 0;
-    *(f32 *) (state + 4) = 0.5f;
-    *(f32 *) (state + 8) = (mesh_param + 1) * 0.01f;
-    func_808000E8_idglowa(state, 1);
+    glow->state = 0;
+    glow->alpha = 0.5f;
+    glow->speed = (speed + 1) * 0.01f;
+    func_808000E8_idglowa(glow, 1);
 }
 
-// Pulses the level up to 1 and down to 0, then pauses; runs the kernel.
-void idglowa_entrypoint_4(u8 *state, s32 param_1, s32 param_2)
+void idglowa_entrypoint_4(IdGlowa* glow, s32 arg1, s32 arg2)
 {
     f32 dt;
 
     dt = time_getDelta();
-    if (*(s32 *) state == 1) {
-        *(f32 *) (state + 4) += *(f32 *) (state + 8) * dt;
-        if (*(f32 *) (state + 4) >= 1.0f) {
-            *(f32 *) (state + 4) = 1.0f;
-            *(f32 *) (state + 8) = -*(f32 *) (state + 8);
-        } else if (*(f32 *) (state + 4) < 0.0f) {
-            *(f32 *) (state + 4) = 0.0f;
-            *(f32 *) (state + 8) = -*(f32 *) (state + 8);
-            func_808000E8_idglowa(state, 2);
+    if (glow->state == 1) {
+        glow->alpha += glow->speed * dt;
+        if (glow->alpha >= 1.0f) {
+            glow->alpha = 1.0f;
+            glow->speed = -glow->speed;
+        } else if (glow->alpha < 0.0f) {
+            glow->alpha = 0.0f;
+            glow->speed = -glow->speed;
+            func_808000E8_idglowa(glow, 2);
             return;
         }
     }
-    if (*(s32 *) state == 2 && ml_timer_update((f32 *) (state + 0xC), dt)) {
-        func_808000E8_idglowa(state, 1);
+    if (glow->state == 2) {
+        if (ml_timer_update(&glow->timer, dt)) {
+            func_808000E8_idglowa(glow, 1);
+        }
     }
-    _glid_entrypoint_0(param_1, param_2, _idglowa_entrypoint_0, state);
+    _glid_entrypoint_0(arg1, arg2, _idglowa_entrypoint_0, glow);
 }

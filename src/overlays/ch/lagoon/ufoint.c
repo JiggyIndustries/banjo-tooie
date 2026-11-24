@@ -1,58 +1,96 @@
-// Probably the inside of the Jolly Roger's Lagoon UFO: a timed controller, three talking and
-// dancing aliens, and generators that must be hit to power the ship (lights, hum, music).
 #include "common.h"
 
-extern int D_80801948_chlagoonufoint[];
-extern int D_808019C0_chlagoonufoint[];
-extern int D_80801A28_chlagoonufoint[];
-extern s32 D_80801A90_chlagoonufoint[];
-extern s32 D_80801AF4_chlagoonufoint[];
-extern s32 D_80801AD8_chlagoonufoint[];
 extern f32 rand_f(void);
 extern void func_80101EE4(Actor *, f32);
-extern s16 D_80801B10_chlagoonufoint[];
 extern s32 func_800C4350(u8, f32 *, s16 *);
 extern void func_800C4104(s32, f32, s32, u8 *, f32, f32);
-extern s32 D_80801B58_chlagoonufoint[];
-extern int D_80801B68_chlagoonufoint[];
 extern void _glid_entrypoint_0(s32, s32, void *, void *);
 extern void func_800C8D4C(s32, f32 *);
 extern void func_800C8E84(s32, f32 *);
 extern f32 time_getDelta(void);
 extern int func_800F3214(s32 *, s32 *, s32 *, f32);
-extern s32 D_80801BB0_chlagoonufoint[3];
-extern s32 D_80801BBC_chlagoonufoint[3];
 extern void _chlagoonufoint_entrypoint_6();
-extern s16 D_80801940_chlagoonufoint[];
 extern void func_800CE8D8(s32, f32, s32);
 extern void *actor_getAdditionalMem(Actor *, u32);
-extern u8 D_80801990_chlagoonufoint[];
 extern void _chlagoonufoint_entrypoint_5();
 extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800C3FC0(s32, f32, s32);
 extern Actor *func_80106790(Unk80132ED0 *);
-extern u8 D_80801B1C_chlagoonufoint[];
-extern u8 D_80801B2C_chlagoonufoint[];
-extern u8 D_80801B38_chlagoonufoint[];
-extern u8 D_80801B44_chlagoonufoint[];
-extern u8 D_80801B50_chlagoonufoint[];
 extern void func_8008FB10(f32 *, f32, f32, f32);
 extern f32 func_80101F24(Actor *);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
-
 // Only the 6-bit state field at 0x72 is used.
 typedef struct {
     u8 pad_0[0x72];
     u8 state : 6;
     u8 pad_1 : 2;
 } LagoonUfoState;
+// TU-NOTE: the .data tables below are defined in this file; they point to functions here,
+// and IDO schedules some of these functions differently otherwise. Values are from the ROM.
+extern void func_80102EC0();
+extern void func_8010A730();
+extern void func_80107C2C();
+extern void func_80108ED0();
 
-// Puzzle controller: timer, power level, hum, music and dialogs.
-int chlagoonufoint_entrypoint_0()
+void func_80800294_chlagoonufoint(Actor *actor);
+void func_80800240_chlagoonufoint(s32 actor);
+void func_808001A0_chlagoonufoint(u8 *actor);
+s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg);
+void func_808008C8_chlagoonufoint(Actor *actor);
+void func_80800CD4_chlagoonufoint(u8 *actor, s32 gfx);
+void func_808007B4_chlagoonufoint(Actor *actor);
+s32 func_80800E00_chlagoonufoint(Actor *actor, s32 msg, s32 arg);
+void func_80800FD4_chlagoonufoint(Actor *actor);
+void func_80800F48_chlagoonufoint(u8 *actor);
+s32 func_8080135C_chlagoonufoint(s32 actor, s32 msg, s32 arg);
+
+s16 D_80801940_chlagoonufoint[4] = {0x1, 0x1, 0x1, 0x1};
+ActorData D_80801948_chlagoonufoint = {344, 453, 0, 1, NULL, func_80800294_chlagoonufoint, func_80102EC0, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800240_chlagoonufoint, NULL, 0x18, 0, func_808001A0_chlagoonufoint,
+    func_80107C2C, {{-32768, 1026}}, func_808005D0_chlagoonufoint, 0, 0};
+u8 D_80801990_chlagoonufoint[16] = {0x0, 0x13, 0x4, 0xA9, 0x0, 0x1E, 0x0, 0xA,
+                                    0x1, 0x0,  0x0, 0x2,  0x0, 0x0,  0x0, 0x0};
+u32 D_808019A0_chlagoonufoint[8] = {0x0,        0x0,       0x4120CCCD, 0x17C0009,
+                                    0x4120CCCD, 0x17C0009, 0x40351EB8, 0x17B0109};
+ActorData D_808019C0_chlagoonufoint = {344, 451, 0x6CD, 1, D_808019A0_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
+    func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0,
+    func_808007B4_chlagoonufoint, func_80107C2C, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
+    0, 0};
+u32 D_80801A08_chlagoonufoint[8] = {0x0,        0x0,       0x40A28F5C, 0x17A0009,
+                                    0x40A28F5C, 0x17A0009, 0x4017AE14, 0x1710109};
+ActorData D_80801A28_chlagoonufoint = {344, 454, 0x6CD, 1, D_80801A08_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
+    func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 256}}, NULL, NULL, 0, 0,
+    func_808007B4_chlagoonufoint, func_80107C2C, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
+    0, 0};
+u32 D_80801A70_chlagoonufoint[8] = {0x0,        0x0,       0x40F00000, 0x1790009,
+                                    0x40F00000, 0x1790009, 0x40F00000, 0x1730109};
+ActorData D_80801A90_chlagoonufoint = {344, 455, 0x6CD, 1, D_80801A70_chlagoonufoint, func_808008C8_chlagoonufoint, func_80102EC0,
+    func_80800CD4_chlagoonufoint, 0, 0, 1.5f, 0, 0, {{0, 4416}}, NULL, NULL, 4, 0,
+    func_808007B4_chlagoonufoint, func_80107C2C, {{-31744, 1026}}, func_80800E00_chlagoonufoint,
+    0, 0};
+s32 D_80801AD8_chlagoonufoint[7] = {0x9ED012C, 0xFF10FF2, 0x1,      0x106A0000,
+                                    0x620000,  0x80628,   0x2000000};
+s32 D_80801AF4_chlagoonufoint[7] = {0x12C, 0x1069, -0x1, 0x0, 0x620000, 0x80628, 0x2000000};
+s16 D_80801B10_chlagoonufoint[6] = {0x206, 0x13, 0x50C, 0xA, 0x14C, 0x0};
+u8 D_80801B1C_chlagoonufoint[16] = {0x3D, 0xB8, 0x51, 0xEC, 0x3E, 0xDC, 0x28, 0xF6,
+                                    0x3F, 0xF,  0x5C, 0x29, 0xBF, 0x80, 0x0,  0x0};
+u8 D_80801B2C_chlagoonufoint[12] = {0x3E, 0xCC, 0xCC, 0xCD, 0x3F, 0x19,
+                                    0x99, 0x9A, 0xBF, 0x80, 0x0,  0x0};
+u8 D_80801B38_chlagoonufoint[12] = {0x3D, 0xA3, 0xD7, 0xA,  0x3E, 0xE6,
+                                    0x66, 0x66, 0xBF, 0x80, 0x0,  0x0};
+u8 D_80801B44_chlagoonufoint[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0x0};
+u8 D_80801B50_chlagoonufoint[8] = {0x43, 0x96, 0x0, 0x0, 0x43, 0xC8, 0x0, 0x0};
+s32 D_80801B58_chlagoonufoint[4] = {0x43870000, 0x43160000, 0x43340000, 0x43340000};
+ActorData D_80801B68_chlagoonufoint = {459, 452, 0x6FB, 1, NULL, func_80800FD4_chlagoonufoint, func_80102EC0, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, func_80108ED0, 4, 0, func_80800F48_chlagoonufoint,
+    func_80107C2C, {{-32768, 1024}}, func_8080135C_chlagoonufoint, 0, 0};
+s32 D_80801BB0_chlagoonufoint[3] = {0x64, 0x64, 0x64};
+s32 D_80801BBC_chlagoonufoint[3] = {0xFF, 0xFF, 0xFF};
+
+ActorData* chlagoonufoint_entrypoint_0()
 {
     return &D_80801948_chlagoonufoint;
 }
-
 // Controller state change: 1 idle, 2 timer running, 3 lights ramping down, 4 all powered.
 void func_8080000C_chlagoonufoint(actor, state) Actor *actor;
 s32 state;
@@ -209,22 +247,18 @@ s32 func_808005D0_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
     return 1;
 }
 
-// Three alien NPC variants: talk, dance with a flashing antenna light, follow the controller.
-int chlagoonufoint_entrypoint_1()
+ActorData* chlagoonufoint_entrypoint_1()
 {
-    return (int) &D_808019C0_chlagoonufoint;
+    return &D_808019C0_chlagoonufoint;
 }
-
-int chlagoonufoint_entrypoint_2(void)
+ActorData* chlagoonufoint_entrypoint_2()
 {
-    return (int) &D_80801A28_chlagoonufoint;
+    return &D_80801A28_chlagoonufoint;
 }
-
-int chlagoonufoint_entrypoint_3()
+ActorData* chlagoonufoint_entrypoint_3()
 {
-    return D_80801A90_chlagoonufoint;
+    return &D_80801A90_chlagoonufoint;
 }
-
 void func_80800744_chlagoonufoint(s32 actor)
 {
     s32 *script;
@@ -403,12 +437,10 @@ s32 func_80800E00_chlagoonufoint(Actor *actor, s32 msg, s32 arg)
     return 1;
 }
 
-// Generators hit N times to power up (point light, texture scroll, vertex-colour callbacks).
-int chlagoonufoint_entrypoint_4()
+ActorData* chlagoonufoint_entrypoint_4()
 {
-    return (int) &D_80801B68_chlagoonufoint;
+    return &D_80801B68_chlagoonufoint;
 }
-
 // Generator state change.
 void func_80800E80_chlagoonufoint(actor, state) Actor *actor;
 s32 state;
@@ -563,124 +595,3 @@ void chlagoonufoint_entrypoint_6(s32 index, Vtx *src, Vtx *dst, s32 count,
         dst->v.tc[1] = src->v.tc[1] + v_offset;
     }
 }
-
-// TU-NOTE: the .data tables below are defined in this file; they point to functions here,
-// and IDO schedules some of these functions differently otherwise. Values are from the ROM.
-extern void func_80102EC0();
-extern void func_8010A730();
-extern void func_80107C2C();
-extern void func_80108ED0();
-s16 D_80801940_chlagoonufoint[4] = {0x1, 0x1, 0x1, 0x1};
-int D_80801948_chlagoonufoint[18] = {0x15801C5,
-                                     0x1,
-                                     0x0,
-                                     (u32) func_80800294_chlagoonufoint,
-                                     (u32) func_80102EC0,
-                                     (u32) func_8010A730,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80800240_chlagoonufoint,
-                                     0x0,
-                                     0x180000,
-                                     (u32) func_808001A0_chlagoonufoint,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFFBFE,
-                                     (u32) func_808005D0_chlagoonufoint,
-                                     0x0};
-u8 D_80801990_chlagoonufoint[16] = {0x0, 0x13, 0x4, 0xA9, 0x0, 0x1E, 0x0, 0xA,
-                                    0x1, 0x0,  0x0, 0x2,  0x0, 0x0,  0x0, 0x0};
-u32 D_808019A0_chlagoonufoint[8] = {0x0,        0x0,       0x4120CCCD, 0x17C0009,
-                                    0x4120CCCD, 0x17C0009, 0x40351EB8, 0x17B0109};
-int D_808019C0_chlagoonufoint[18] = {0x15801C3,
-                                     0x6CD0001,
-                                     (u32) &D_808019A0_chlagoonufoint,
-                                     (u32) func_808008C8_chlagoonufoint,
-                                     (u32) func_80102EC0,
-                                     (u32) func_80800CD4_chlagoonufoint,
-                                     0x0,
-                                     0x3FC00000,
-                                     0x0,
-                                     0x100,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_808007B4_chlagoonufoint,
-                                     (u32) func_80107C2C,
-                                     -0x7BFFFBFE,
-                                     (u32) func_80800E00_chlagoonufoint,
-                                     0x0};
-u32 D_80801A08_chlagoonufoint[8] = {0x0,        0x0,       0x40A28F5C, 0x17A0009,
-                                    0x40A28F5C, 0x17A0009, 0x4017AE14, 0x1710109};
-int D_80801A28_chlagoonufoint[18] = {0x15801C6,
-                                     0x6CD0001,
-                                     (u32) &D_80801A08_chlagoonufoint,
-                                     (u32) func_808008C8_chlagoonufoint,
-                                     (u32) func_80102EC0,
-                                     (u32) func_80800CD4_chlagoonufoint,
-                                     0x0,
-                                     0x3FC00000,
-                                     0x0,
-                                     0x100,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_808007B4_chlagoonufoint,
-                                     (u32) func_80107C2C,
-                                     -0x7BFFFBFE,
-                                     (u32) func_80800E00_chlagoonufoint,
-                                     0x0};
-u32 D_80801A70_chlagoonufoint[8] = {0x0,        0x0,       0x40F00000, 0x1790009,
-                                    0x40F00000, 0x1790009, 0x40F00000, 0x1730109};
-s32 D_80801A90_chlagoonufoint[18] = {0x15801C7,
-                                     0x6CD0001,
-                                     (u32) &D_80801A70_chlagoonufoint,
-                                     (u32) func_808008C8_chlagoonufoint,
-                                     (u32) func_80102EC0,
-                                     (u32) func_80800CD4_chlagoonufoint,
-                                     0x0,
-                                     0x3FC00000,
-                                     0x0,
-                                     0x1140,
-                                     0x0,
-                                     0x0,
-                                     0x40000,
-                                     (u32) func_808007B4_chlagoonufoint,
-                                     (u32) func_80107C2C,
-                                     -0x7BFFFBFE,
-                                     (u32) func_80800E00_chlagoonufoint,
-                                     0x0};
-s32 D_80801AD8_chlagoonufoint[7] = {0x9ED012C, 0xFF10FF2, 0x1,      0x106A0000,
-                                    0x620000,  0x80628,   0x2000000};
-s32 D_80801AF4_chlagoonufoint[7] = {0x12C, 0x1069, -0x1, 0x0, 0x620000, 0x80628, 0x2000000};
-s16 D_80801B10_chlagoonufoint[6] = {0x206, 0x13, 0x50C, 0xA, 0x14C, 0x0};
-u8 D_80801B1C_chlagoonufoint[16] = {0x3D, 0xB8, 0x51, 0xEC, 0x3E, 0xDC, 0x28, 0xF6,
-                                    0x3F, 0xF,  0x5C, 0x29, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80801B2C_chlagoonufoint[12] = {0x3E, 0xCC, 0xCC, 0xCD, 0x3F, 0x19,
-                                    0x99, 0x9A, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80801B38_chlagoonufoint[12] = {0x3D, 0xA3, 0xD7, 0xA,  0x3E, 0xE6,
-                                    0x66, 0x66, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80801B44_chlagoonufoint[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0x0};
-u8 D_80801B50_chlagoonufoint[8] = {0x43, 0x96, 0x0, 0x0, 0x43, 0xC8, 0x0, 0x0};
-s32 D_80801B58_chlagoonufoint[4] = {0x43870000, 0x43160000, 0x43340000, 0x43340000};
-int D_80801B68_chlagoonufoint[18] = {0x1CB01C4,
-                                     0x6FB0001,
-                                     0x0,
-                                     (u32) func_80800FD4_chlagoonufoint,
-                                     (u32) func_80102EC0,
-                                     (u32) func_8010A730,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0x40000,
-                                     (u32) func_80800F48_chlagoonufoint,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFFC00,
-                                     (u32) func_8080135C_chlagoonufoint,
-                                     0x0};
-s32 D_80801BB0_chlagoonufoint[3] = {0x64, 0x64, 0x64};
-s32 D_80801BBC_chlagoonufoint[3] = {0xFF, 0xFF, 0xFF};

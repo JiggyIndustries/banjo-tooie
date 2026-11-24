@@ -1,132 +1,99 @@
-// Sonar ping of the submarine in Jolly Roger's Lagoon: follows the sub for 4.2 s, draws expanding
-// rings, pans the sound, and sends a growing hit sphere to nearby actors.
-#include "common.h"
+#include "ch/ping.h"
 
-extern void *D_80800410_chping;
-extern void *actor_getAdditionalMem(Actor *, s32);
-extern s32 func_801039E4(void *);
-extern void func_800E3A58(f32 *);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 func_800F0F9C(f32, f32);
-extern f32 func_80013970(f32);
-extern void func_800DF410(s32);
-extern void func_800DF830(s32);
-extern void func_800DE448(f32 *, f32 *, f32, s32, s32);
-extern f32 time_getDelta(void);
-extern void func_800C4B90(s32, f32, f32);
-extern void func_80109CC4(f32 *, f32, void *);
+typedef struct {
+    /* 0x00 */ s32 character;
+    /* 0x04 */ f32 timer;
+} PingData;
 
-// Draw three staggered expanding rings.
-void func_80800000_chping(Actor *this, s32 arg1)
+void func_808001B8_chping(Actor* arg0);
+void func_80800000_chping(Actor* arg0, GraphicsBuffers* arg1);
+
+ActorData D_80800410_chping = {635, 361, 0x6DF, 1, NULL, func_808001B8_chping, func_80105834, func_80800000_chping,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 8, 0, NULL, func_80107C2C, {{0,
+    0}}, NULL, 0, 0};
+
+void func_80800000_chping(Actor* arg0, GraphicsBuffers* arg1)
 {
-    f32 *data;
-    s32 sp;
+    PingData* data;
+    s32 model;
     s32 i;
     f32 t;
-    f32 pos[3];
-    f32 a;
-    f32 b;
+    Vec3f rotation;
+    f32 scale;
+    f32 size;
+    f32 wave;
 
-    data = actor_getAdditionalMem(this, 0);
-    sp = func_801039E4(*(void **) this);
-    func_800E3A58(pos);
+    data = actor_getAdditionalMem(arg0, 0);
+    model = func_801039E4(arg0->unk0);
+    func_800E3A58(&rotation);
     for (i = 0; i < 3; i++) {
-        t = data[1];
+        t = data->timer;
         t -= i * 0.4f;
-        if (t < 0.0f)
+        if (t < 0.0f || 3.0f < t) {
             continue;
-        if (3.0f < t)
-            continue;
-        a = ml_map_f(t, 0.0f, 3.0f, 0.5f, 30.0f);
-        b = ml_map_f(data[1], 0.0f, 3.0f, 40.0f, 0.0f);
-        t = func_80013970(func_800F0F9C(data[1], 0.5) * 360.0f);
-        func_800DF410(10.0f + b + b * t);
+        }
+        scale = ml_map_f(t, 0.0f, 3.0f, 0.5f, 30.0f);
+        size = ml_map_f(data->timer, 0.0f, 3.0f, 40.0f, 0.0f);
+        wave = func_80013970(func_800F0F9C(data->timer, 0.5) * 360.0f);
+        func_800DF410(10.0f + size + size * wave);
         func_800DF830(2);
-        func_800DE448(this->position, pos, a, 0, sp);
+        func_800DE448(arg0->position, rotation.f, scale, NULL, model);
     }
 }
 
-// Per-frame update: follow the sub, pan the sound, send the growing hit sphere, despawn at 4.2 s.
-void func_808001B8_chping(Actor *actor)
+void func_808001B8_chping(Actor* arg0)
 {
-    f32 phase;
-    f32 pan_left;
-    f32 pan_right;
-    f32 pan_scale;
+    f32 sp5C;
+    f32 sp58;
+    f32 sp54;
+    f32 sp50;
     f32 radius;
-    f32 age;
+    f32 timer;
     f32 pos[3];
-    s32 player;
-    u8 *data;
+    s32 character;
+    PingData* data;
 
-    data = actor_getAdditionalMem(actor, 0);
-    player = *(s32 *) data;
-    character_getCoords(player, pos);
+    data = actor_getAdditionalMem(arg0, 0);
+    character = data->character;
+    character_getCoords(character, pos);
     pos[1] += 60.0f;
-    ml_vec3f_copy(actor->position, pos);
-    age = *(f32 *) (data + 4);
-    phase = func_800F0F9C(age, 0.5f);
-    pan_left = func_80013970(phase * 360.0f);
-    pan_right = func_80013970(phase * 360.0f + 180.0f);
-    pan_scale = ml_map_f(age, 0.0f, 3.0f, 3.0f, 0.01f);
-    func_800C4B90(func_800A940C(player), pan_left * pan_scale, pan_right * pan_scale);
-    if (age < 3.0f) {
-        radius = ml_map_f(age, 0.0f, 3.0f, 14.0f, 840.0f);
-        actor_enableCollision(actor);
-        func_800CB840(5, actor);
-        func_80109CC4(actor->position, radius, actor->unk0);
+    ml_vec3f_copy(arg0->position, pos);
+    timer = data->timer;
+    sp5C = func_800F0F9C(timer, 0.5f);
+    sp58 = func_80013970(sp5C * 360.0f);
+    sp54 = func_80013970(sp5C * 360.0f + 180.0f);
+    sp50 = ml_map_f(timer, 0.0f, 3.0f, 3.0f, 0.01f);
+    func_800C4B90(func_800A940C(character), sp58 * sp50, sp54 * sp50);
+    if (timer < 3.0f) {
+        radius = ml_map_f(timer, 0.0f, 3.0f, 14.0f, 840.0f);
+        actor_enableCollision(arg0);
+        func_800CB840(5, (s32)arg0);
+        func_80109CC4(arg0->position, radius, arg0->unk0);
         func_800CB870();
-        actor_disableCollision(actor);
+        actor_disableCollision(arg0);
     }
-    *(f32 *) (data + 4) += time_getDelta();
-    if (*(f32 *) (data + 4) > 4.2f)
-        func_800FFA88(actor->unk0);
+    data->timer += time_getDelta();
+    if (4.2f < data->timer) {
+        func_800FFA88(arg0->unk0);
+    }
 }
 
-// Spawn the ping actor (0x169) at the player.
-int chping_entrypoint_0(s32 player)
+Unk80132ED0* chping_entrypoint_0(s32 character)
 {
-    s32 *actor_out;
-    s32 pos[3];
-    s32 *actor;
-    u8 *data;
+    Actor* actor;
+    f32 pos[3];
+    PingData* data;
 
-    character_getCoords(player, &pos);
-    actor = func_80108474(0x169, &pos, 0);
-    actor_out = actor;
+    character_getCoords(character, pos);
+    actor = func_80108474(0x169, pos, 0);
     data = actor_getAdditionalMem(actor, 0);
-    *(f32 *) ((char *) data + 4) = 0.0f;
-    *(s32 *) ((char *) data + 0) = player;
-    actor_disableCollision(actor_out);
-    return *actor_out;
+    data->timer = 0.0f;
+    data->character = character;
+    actor_disableCollision(actor);
+    return actor->unk0;
 }
 
-int chping_entrypoint_1()
+ActorData* chping_entrypoint_1()
 {
-    return (int) &D_80800410_chping;
+    return &D_80800410_chping;
 }
-
-extern void func_80105834();
-extern void func_80108ED0();
-extern void func_80107C2C();
-// TU-NOTE: the .data of this overlay is defined here in C. Its tables hold pointers to functions of this file; IDO schedules some of them differently unless the tables are in the same unit. Values are taken from the ROM.
-void *D_80800410_chping = (void *) 0x027B0169;
-static u32 D_80800410_chping_rest[19] = {0x6DF0001,
-                                         0x0,
-                                         (u32) func_808001B8_chping,
-                                         (u32) func_80105834,
-                                         (u32) func_80800000_chping,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x4,
-                                         0x0,
-                                         (u32) func_80108ED0,
-                                         0x80000,
-                                         0x0,
-                                         (u32) func_80107C2C,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x0};

@@ -1,8 +1,5 @@
-// Hit and stun reactions of the walking baddie: hurt/knock/freeze touch callbacks, the dizzy
-// state with a particle ring, a looped hit sound and a heavy-stomp effect.
 #include "common.h"
 
-extern int D_80800CB0_sucoasterhit[];
 extern u8 *func_80106790(void *);
 extern u8 *actor_getAdditionalMem(u8 *, s32);
 extern s32 func_800D9058(f32);
@@ -44,7 +41,6 @@ typedef struct {
     u32 rest : 22;
 } CoasterHitMsg;
 extern s32 ml_max_i();
-extern s32 D_80800CC4_sucoasterhit[];
 extern s32 _chbaddiesetup_entrypoint_10;
 extern s32 func_80108EF4;
 extern f32 ml_normalizeAngle_f(f32);
@@ -66,8 +62,6 @@ typedef struct {
     u8 b5 : 1;
     u8 rest : 5;
 } HitFlags;
-extern u8 D_80800CE8_sucoasterhit[];
-extern u8 D_80800D14_sucoasterhit[];
 extern s32 _subaddievolume_entrypoint_0(void *, f32 (*)[3], s32, s32, s32 *);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern void func_80103F38(Actor *, f32 *);
@@ -81,13 +75,34 @@ typedef struct {
     u32 header;
     CoasterHitSoundEntry entries[1];
 } CoasterHitSoundTable;
-extern s16 D_80800CDC_sucoasterhit[];
 extern void func_800C31DC(u8, f32);
 extern s32 func_800C4350(u8, f32 *, s16 *);
 extern void func_800C301C(u8, s32);
 extern void func_800C3058(u8, s32);
 extern void func_800C3BDC(u8);
 extern void func_800C2FDC(u8);
+s32 func_80800AEC_sucoasterhit();
+
+void func_8080000C_sucoasterhit(Unk80132ED0 *collider, u8 *other);
+void func_80800114_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other);
+void func_808001C8_sucoasterhit(s32 collider, s32 other);
+void func_80800294_sucoasterhit(void *collider, u8 *other, s32 hit);
+
+// TU-NOTE: the .data of this overlay is defined here in C; its tables hold pointers to functions
+// of this file, and IDO's assembler schedules some of them differently otherwise. Values are taken
+// from the ROM.
+int D_80800CB0_sucoasterhit[5] = {
+    (u32) func_8080000C_sucoasterhit, (u32) func_80800114_sucoasterhit,
+    (u32) func_808001C8_sucoasterhit, (u32) func_80800294_sucoasterhit, 0x0};
+s32 D_80800CC4_sucoasterhit[6] = {0x130417, 0xD010C, 0x1260016, 0x65900001, 0x3201388, 0x0};
+s16 D_80800CDC_sucoasterhit[6] = {0x206, 0x1, 0x4E2, 0x9C4, 0x7, 0x0};
+u8 D_80800CE8_sucoasterhit[44] = {0x0,  0x1D, 0x9,  0xCD, 0x0,  0x15, 0x0,  0x0, 0x0,  0x4C, 0x0,
+                                  0x22, 0x0,  0x19, 0x0,  0x26, 0x0,  0x4C, 0x0, 0x59, 0x0,  0x16,
+                                  0x10, 0x0,  0x0,  0x18, 0x0,  0x0,  0x0,  0x4, 0x1E, 0x0,  0x23,
+                                  0x0,  0x0,  0x2B, 0x0,  0x40, 0x0,  0x59, 0x0, 0x0,  0x0,  0x0};
+u8 D_80800D14_sucoasterhit[28] = {0x0, 0x2D, 0x0, 0xAF, 0x0, 0xFA, 0x0, 0x17, 0x0, 0x80,
+                                  0x1, 0x1A, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,
+                                  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};
 
 int sucoasterhit_entrypoint_0()
 {
@@ -121,7 +136,7 @@ void func_80800114_sucoasterhit(Unk80132ED0 *collider, Unk80132ED0 *other)
     actor = func_80106790(collider);
     if (!((CoasterHitActor *) actor)->unk_78) {
         state = actor_getAdditionalMem(actor, 0);
-        if (other->unk24 >> 22 == 0x27D) {
+        if ((*(u32 *)((u8 *)(other) + 0x24)) >> 22 == 0x27D) {
             if (actor->unk70_10 != 0xF)
                 _sucoaster_entrypoint_9(actor, 0xF, 4);
             state->stunned = 1;
@@ -336,8 +351,6 @@ void func_80800870_sucoasterhit(Actor *actor, u32 *state, s32 sound_idx, s32 pla
     }
 }
 
-s32 func_80800AEC_sucoasterhit();
-
 // Update of the stunned (dizzy) state.
 s32 sucoasterhit_entrypoint_1(Actor *actor)
 {
@@ -408,19 +421,3 @@ void sucoasterhit_entrypoint_2(s32 actor)
         event_sendToActor(actor, 0xB6, 0);
     }
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; its tables hold pointers to functions
-// of this file, and IDO's assembler schedules some of them differently otherwise. Values are taken
-// from the ROM.
-int D_80800CB0_sucoasterhit[5] = {
-    (u32) func_8080000C_sucoasterhit, (u32) func_80800114_sucoasterhit,
-    (u32) func_808001C8_sucoasterhit, (u32) func_80800294_sucoasterhit, 0x0};
-s32 D_80800CC4_sucoasterhit[6] = {0x130417, 0xD010C, 0x1260016, 0x65900001, 0x3201388, 0x0};
-s16 D_80800CDC_sucoasterhit[6] = {0x206, 0x1, 0x4E2, 0x9C4, 0x7, 0x0};
-u8 D_80800CE8_sucoasterhit[44] = {0x0,  0x1D, 0x9,  0xCD, 0x0,  0x15, 0x0,  0x0, 0x0,  0x4C, 0x0,
-                                  0x22, 0x0,  0x19, 0x0,  0x26, 0x0,  0x4C, 0x0, 0x59, 0x0,  0x16,
-                                  0x10, 0x0,  0x0,  0x18, 0x0,  0x0,  0x0,  0x4, 0x1E, 0x0,  0x23,
-                                  0x0,  0x0,  0x2B, 0x0,  0x40, 0x0,  0x59, 0x0, 0x0,  0x0,  0x0};
-u8 D_80800D14_sucoasterhit[28] = {0x0, 0x2D, 0x0, 0xAF, 0x0, 0xFA, 0x0, 0x17, 0x0, 0x80,
-                                  0x1, 0x1A, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,
-                                  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};

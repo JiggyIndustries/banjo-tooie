@@ -1,110 +1,69 @@
-// Player pitch angle (PlayerState+0xDC): value, ideal, max speed and step factor,
-// approached at a limited rate (default 500 deg/s, 0.8), with getters and setters.
-
 #include "core2/1E75710.h"
 
-extern f32 time_getDelta(void);
-extern f32 ml_absNormalizeAngle_f(f32);
-extern f32 ml_clamp_f(f32, f32, f32);
-extern f32 func_800F212C(f32, f32);
-extern f32 ml_normalizeAngle_f(f32);
-
-typedef struct {
-    f32 value;
-    f32 ideal;
-} Struct8009BF04Local;
-typedef struct {
-    u8 pad_0[0xDC];
-    Struct8009BF04Local *pitch; // {value, ideal, max_speed, step_factor}
-} Struct8009BF04;
-
-s32 func_8009BE20()
+s32 func_8009BE20() 
 {
-    return 0x10;
+    return sizeof(ba_unknown_DC_s);
 }
 
-// Moves pitch toward its ideal angle at a limited rate (same as the yaw limited mode).
-// Matching: the line breaks in this function are needed for the match.
-void func_8009BE28(u8 *player, f32 max_speed, f32 step_factor)
+void func_8009BE28(PlayerState* self, f32 arg1, f32 arg2)
 {
-    f32 speed;
-    f32 limited;
-    f32 diff_saved;
-    f32 dt;
-    u8 *pitch;
-    f32 step;
-    int offset;
-    f32 diff;
-    f32 speed_copy;
-    dt = time_getDelta();
-    pitch = *(u8 **) ((s8 *) player + 0xDC);
-    offset = 0; // Matching: needed for the match.
-    diff = ml_absNormalizeAngle_f(*(f32 *) ((s8 *) pitch + 4) - *(f32 *) ((s8 *) pitch + offset));
-    diff_saved = diff;
-    speed_copy = (speed = diff * step_factor);
-    if (speed != 0.0f)
-    {
-        {
-            if (speed < 0.0f)
-            {
-                limited = ml_clamp_f(speed, -max_speed, -3.0f); } else { limited = ml_clamp_f(speed, 3.0f * 1.0f, max_speed); }  } speed = limited; } 0; step = func_800F212C(speed * dt, diff_saved);
-    *(f32 *) pitch = *(f32 *) pitch + step;
-    *(f32 *) pitch = ml_normalizeAngle_f(*(f32 *) pitch);
+	ba_unknown_DC_s* temp2;
+	f32 temp_f2;
+	f32 sp2C;
+	f32 gameSpeed;
 
+
+	gameSpeed = time_getDelta();
+	temp2 = self->unkDC;
+	sp2C = ml_absNormalizeAngle_f(temp2->unk4 - temp2->unk0);
+	temp_f2 = sp2C * arg2;
+	if (temp_f2 != 0.0f)
+	{
+		temp_f2 = temp_f2 < 0.0f ? ml_clamp_f(temp_f2, -arg1, -3.0f) : ml_clamp_f(temp_f2, 3.0f, arg1);
+	}
+	temp2->unk0 += func_800F212C(temp_f2 * gameSpeed, sp2C);
+	temp2->unk0 = ml_normalizeAngle_f(temp2->unk0);
 }
 
-void func_8009BF04(Struct8009BF04 *player)
+void func_8009BF04(PlayerState* self)
 {
-    player->pitch->value = 0.0f;
-    player->pitch->ideal = 0.0f;
-    func_8009C000(player);
+    self->unkDC->unk0 = 0.0f;
+    self->unkDC->unk4 = 0.0f;
+    func_8009C000(self);
 }
 
-void func_8009BF34(u8 *player)
+void func_8009BF34(PlayerState* self)
 {
-    u8 **pitch;
-    pitch = *(u8 ***) (player + 0xDC);
-    func_8009BE28(player, *(f32 *) (pitch + 2), *(f32 *) (pitch + 3));
+    func_8009BE28(self, self->unkDC->unk8, self->unkDC->unkC);
 }
 
-void func_8009BF5C(PlayerState *player, f32 ideal)
-{
-    *(f32 *) (*(s32 *) ((char *) player + 0xDC) + 0x4) = ml_normalizeAngle_f(ideal);
+void func_8009BF5C(PlayerState* self, f32 arg1) {
+    self->unkDC->unk4 = ml_normalizeAngle_f(arg1);
 }
 
-void func_8009BF8C(PlayerState *player, f32 value)
-{
-    *(f32 *) (*(s32 *) ((char *) player + 0xDC) + 0x0) = ml_normalizeAngle_f(value);
+void func_8009BF8C(PlayerState* self, f32 arg1) {
+    self->unkDC->unk0 = ml_normalizeAngle_f(arg1);
 }
 
-// Snaps pitch to its ideal angle.
-void func_8009BFBC(void *player)
-{
-    f32 *pitch = *(f32 **) ((char *) player + 0xDC);
-    pitch[0] = pitch[1];
+void func_8009BFBC(PlayerState* self) {
+    self->unkDC->unk0 = self->unkDC->unk4;
 }
 
-f32 func_8009BFCC(PlayerState *player)
-{
-    return *(f32 *) ((char *) *(struct ba_unknown_c_s **) ((u8 *) player + 0xDC) + 0x0);
+f32 func_8009BFCC(PlayerState* self) {
+    return self->unkDC->unk0;
 }
 
-f32 func_8009BFD8(PlayerState *player)
+f32 func_8009BFD8(PlayerState* self)
 {
-    return *(f32 *) ((char *) *(struct ba_unknown_c_s **) ((char *) player + 0xDC) + 0x4);
+    return self->unkDC->unk4;
 }
 
-void func_8009BFE4(PlayerState *player, f32 max_speed, f32 step_factor)
+void func_8009BFE4(PlayerState* self, f32 arg1, f32 arg2)
 {
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xDC) + 8) = max_speed;
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xDC) + 0xC) = step_factor;
+    self->unkDC->unk8 = arg1;
+    self->unkDC->unkC = arg2;
 }
 
-// Default rate: 500 deg/s, step factor 0.8.
-void func_8009C000(PlayerState *player)
-{
-    // Matching: needed for the match.
-    float max_speed;
-    max_speed = 500.0f;
-    func_8009BFE4(player, max_speed, 0.8f);
+void func_8009C000(PlayerState* self) {
+    func_8009BFE4(self, 500.0f, 0.8f);
 }

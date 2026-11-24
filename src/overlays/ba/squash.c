@@ -1,77 +1,60 @@
-// Player squash and stretch: when crushed the model is flattened for 5 s via per-bone scales,
-// then springs back with a wobble and sounds.
-#include "common.h"
+#include "ba/squash.h"
 
-typedef struct {
-    u8 unk_0;
-    u8 state;
-    u8 pad_2[2];
-    f32 time;
-    f32 scale;
-} SquashState1559;
-extern void func_8009ADF0(void *, s32, s32);
 typedef struct {
     u8 index;
     u8 pad_1[3];
     f32 time;
     f32 scale;
 } SquashState30;
-extern u8 D_808006B0_basquash[];
-extern u8 D_808006C4_basquash[];
-extern s32 func_8009D454();
-extern f32 ml_remainder_f(f32, f32);
-extern f32 func_800F0F9C(f32, f32);
-extern f32 func_80013970(f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_800E0AF0(s32, f32);
-extern void func_800E0B8C(s32, s32, f32, f32, f32, f32);
-extern f32 ml_mapRange_f(f32, f32, f32, f32, f32);
-extern f32 ml_max_f(f32, f32);
 
-s32 basquash_entrypoint_0()
+void func_80800140_basquash();
+
+s32 D_808006B0_basquash[5] = {0x13041D, 0x1B0016, 0x7FFF0001, 0x12C157C, 0};
+u8 D_808006C4_basquash[44] = {0x0,  0xB, 0x1, 0x0, 0x1,  0x80, 0x2,  0x0, 0x0, 0x11, 0x0,
+                              0x0,  0x0, 0xB, 0x0, 0xC0, 0x1,  0x40, 0x2, 0x0, 0x0,  0x11,
+                              0x0,  0x0, 0x0, 0xB, 0x0,  0x80, 0x1,  0x0, 0x2, 0x0,  0x0,
+                              0x11, 0x0, 0x0, 0x0, 0x0,  0x0,  0x0,  0x0, 0x0, 0x0,  0x0};
+
+s32 basquash_entrypoint_0() 
 {
     return 0xC;
 }
 
-// Sets the squash state: 1 idle, 2 squashed (5 s), 3 springing back.
-void func_80800008_basquash(player, new_state) u8 *player;
-s32 new_state;
+void func_80800008_basquash(PlayerState* self, s32 state)
 {
-    switch (new_state) {
-        case 1:
-            ((SquashState1559 *) *(void **) (player + 0x11C))->time = 0.0;
-            ((SquashState1559 *) *(void **) (player + 0x11C))->scale = 0.0f;
-            func_8009ADF0(player, 10, 0);
-            break;
-        case 2:
-            ((SquashState1559 *) *(void **) (player + 0x11C))->unk_0 = 0;
-            ((SquashState1559 *) *(void **) (player + 0x11C))->time = 5.0f;
-            ((SquashState1559 *) *(void **) (player + 0x11C))->scale = 1.0f;
-            func_8009ADF0(player, 10, 1);
-            break;
-        case 3:
-            ((SquashState1559 *) *(void **) (player + 0x11C))->time = 1.7f;
+    switch (state)
+    {
+    case 1:
+        self->squash->unk4 = 0.0f;
+        self->squash->unk8 = 0;
+        func_8009ADF0(self, 0xA, 0);
+        break;
+    case 2:
+        self->squash->unk0 = 0;
+        self->squash->unk4 = 5.0f;
+        self->squash->unk8 = 1.0f;
+        func_8009ADF0(self, 0xA, 1);
+        break;
+    case 3:
+        self->squash->unk4 = 1.7f;
+        break;
     }
-    ((SquashState1559 *) *(void **) (player + 0x11C))->state = new_state;
+    self->squash->state = state;
 }
 
-void basquash_entrypoint_1(s32 arg0)
+void basquash_entrypoint_1(s32 arg0) {}
+
+void basquash_entrypoint_2(PlayerState* self)
 {
+    self->squash->unk2 = 0;
+    self->squash->state = 0;
+    func_80800008_basquash(self, 1);
 }
 
-// Resets to idle.
-void basquash_entrypoint_2(u8 *player)
+void basquash_entrypoint_3(PlayerState* self, s32 arg1)
 {
-    *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x11C) + 2) = 0;
-    *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x11C) + 1) = 0;
-    func_80800008_basquash(player, 1);
-}
-
-// Starts the squash.
-void basquash_entrypoint_3(u8 *player, s32 kind)
-{
-    (*(u8 **) (player + 0x11C))[2] = kind;
-    func_80800008_basquash(player, 2);
+    self->squash->unk2 = arg1;
+    func_80800008_basquash(self, 2);
 }
 
 // Spring-back phase: plays a sound at each step and computes the wobbling scale.
@@ -87,7 +70,7 @@ void func_80800140_basquash(player) u8 *player;
     squash = *(SquashState30 **) (player + 0x11C);
     step = (s32) (squash->time / 0.5666666627f);
     if (step != squash->index) {
-        func_8009D454(player, (u8) func_8009D454(player, 0, D_808006B0_basquash),
+        func_8009D454(player, (u8) func_8009D454(player, 0, ((u8 *)&D_808006B0_basquash)),
                       D_808006C4_basquash + step * 12);
         squash = *(SquashState30 **) (player + 0x11C);
     }
@@ -99,90 +82,95 @@ void func_80800140_basquash(player) u8 *player;
     (*(SquashState30 **) (player + 0x11C))->scale = wave * amplitude + (f32) step / 3.0f;
 }
 
-// Applies the per-bone scale overrides; which bones depends on the model.
-void func_80800260_basquash(player) u8 *player;
+void func_80800260_basquash(PlayerState* self)
 {
-    f32 scale;
-    f32 inv_scale;
-    s32 bones;
-    s32 unk_0;
-    s32 unk_1;
-    s32 unk_2;
+    f32 sp44;
+    f32 sp40;
+    Unkfunc_800E0960_1* model;
+    s32 sp38;
+    s32 sp34;
+    s32 sp30;
 
-    unk_0 = unk_1 = unk_2 = 0;
-    bones = func_80092AD8(player);
-    func_800E0AF0(bones, 1.0);
-    scale = ml_max_f(ml_mapRange_f((*(f32 **) (player + 0x11C))[2], 0.0f, 1.0f, 1.0, 0.08f),
-                            0.08f);
-    inv_scale = 1 / scale;
-    switch (func_80092B80(player)) {
-        case 0x607:
-        case 0x608:
-        case 0x61F:
-            unk_0 = 1;
-            break;
-        case 0x61C:
-        case 0x83A:
-            unk_1 = 1;
-            break;
-        case 0x60C:
-            unk_2 = 1;
+    sp30 = 0;
+    sp34 = 0;
+    sp38 = 0;
+    model = func_80092AD8(self);
+    func_800E0AF0(model, 1);
+    sp44 = ml_max_f(ml_mapRange_f(self->squash->unk8, 0.0f, 1.0f, 1, 0.08f), 0.08f);
+    sp40 = 1 / sp44;
+    switch (func_80092B80(self))
+    {
+    case 0x607:
+    case 0x608:
+    case 0x61F:
+        sp38 = 1;
+        break;
+    case 0x61C:
+    case 0x83A:
+        sp34 = 1;
+        break;
+    case 0x60C:
+        sp30 = 1;
+        break;
     }
-    switch ((*(u8 **) (player + 0x11C))[2]) {
-        case 1:
-            if (unk_2) {
-                func_800E0B8C(bones, 0x43, 1.0f, 1.0f, scale, 1.0f);
-            } else if (unk_1) {
-                func_800E0B8C(bones, 0x6B, 1.0f, 1.0f, scale, 1.0f);
-            } else if (unk_0) {
-                func_800E0B8C(bones, 1, 1.0f, 1.0f, scale, 1.0f);
-                func_800E0B8C(bones, 0x1C, 1.0f, 1.0f, inv_scale, 1.0f);
-                func_800E0B8C(bones, 0xE, 1.0f, 1.0f, inv_scale, 1.0f);
-            } else {
-                func_800E0B8C(bones, 1, 1.0f, 1.0f, scale, 1.0f);
-                func_800E0B8C(bones, 0x1C, 1.0f, 1.0f, inv_scale, 1.0f);
-                func_800E0B8C(bones, 0xE, 1.0f, 1.0f, inv_scale, 1.0f);
-            }
-            break;
-        case 2:
-            func_800E0B8C(bones, 3, 1.0f, scale, 1.0f, 1.0f);
-            if (unk_0 || unk_1) {
-                func_800E0B8C(bones, 0xA, 1.0f, inv_scale, scale, 1.0f);
-                func_800E0B8C(bones, 0x18, 1.0f, inv_scale, scale, 1.0f);
-                func_800E0B8C(bones, 0xE, 1.0f, inv_scale, scale, 1.0f);
-                func_800E0B8C(bones, 0x1C, 1.0f, inv_scale, scale, 1.0f);
-            }
+    switch (self->squash->unk2)
+    {
+    case 1:
+        if (sp30)
+        {
+            func_800E0B8C(model, 0x43, 1.0f, 1.0f, sp44, 1.0f);
+        }
+        else if (sp34)
+        {
+            func_800E0B8C(model, 0x6B, 1.0f, 1.0f, sp44, 1.0f);
+        }
+        else if (sp38)
+        {
+            func_800E0B8C(model, 1, 1.0f, 1.0f, sp44, 1.0f);
+            func_800E0B8C(model, 0x1C, 1.0f, 1.0f, sp40, 1.0f);
+            func_800E0B8C(model, 0xE, 1.0f, 1.0f, sp40, 1.0f);
+        }
+        else
+        {
+            func_800E0B8C(model, 1, 1.0f, 1.0f, sp44, 1.0f);
+            func_800E0B8C(model, 0x1C, 1.0f, 1.0f, sp40, 1.0f);
+            func_800E0B8C(model, 0xE, 1.0f, 1.0f, sp40, 1.0f);
+        }
+        break;
+    case 2:
+        func_800E0B8C(model, 3, 1.0f, sp44, 1.0f, 1.0f);
+        if (sp38 || sp34)
+        {
+            func_800E0B8C(model, 0xA, 1.0f, sp40, sp44, 1.0f);
+            func_800E0B8C(model, 0x18, 1.0f, sp40, sp44, 1.0f);
+            func_800E0B8C(model, 0xE, 1.0f, sp40, sp44, 1.0f);
+            func_800E0B8C(model, 0x1C, 1.0f, sp40, sp44, 1.0f);
+        }
+        break;
     }
 }
 
-// Per-frame update.
-void basquash_entrypoint_4(u8 *player)
+void basquash_entrypoint_4(PlayerState* self)
 {
-    u8 state;
-
-    timer_reachedZero(*(u8 **) ((s8 *) player + 0x11C) + 4);
-    state = *(u8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x11C) + 1);
-    switch (state) {
-        case 2:
-            func_80800260_basquash(player);
-            if (*(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x11C) + 4) == 0.0f) {
-                func_80800008_basquash(player, 3);
-            }
-        case 1:
-            return;
-        case 3:
-            func_80800140_basquash(player);
-            func_80800260_basquash(player);
-            if (*(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x11C) + 4) == 0.0f) {
-                func_80800008_basquash(player, 1);
-            }
+    timer_reachedZero(&self->squash->unk4);
+    switch (self->squash->state)
+    {
+    case 1:
+        break;
+    case 2:
+        func_80800260_basquash(self);
+        if (self->squash->unk4 == 0.0f)
+        {
+            func_80800008_basquash(self, 3);
+        }
+        break;
+    case 3:
+        func_80800140_basquash(self);
+        func_80800260_basquash(self);
+        if (self->squash->unk4 == 0.0f)
+        {
+            func_80800008_basquash(self, 1);
+        }
+        break;
     }
 }
-
-// TU-NOTE: this overlay's .data (formerly squash.data.s) is defined here in C; values are from the ROM.
-u8 D_808006B0_basquash[20] = {0x0, 0x13, 0x4, 0x1D, 0x0,  0x1B, 0x0, 0x16, 0x7F, 0xFF,
-                              0x0, 0x1,  0x1, 0x2C, 0x15, 0x7C, 0x0, 0x0,  0x0,  0x0};
-u8 D_808006C4_basquash[44] = {0x0,  0xB, 0x1, 0x0, 0x1,  0x80, 0x2,  0x0, 0x0, 0x11, 0x0,
-                              0x0,  0x0, 0xB, 0x0, 0xC0, 0x1,  0x40, 0x2, 0x0, 0x0,  0x11,
-                              0x0,  0x0, 0x0, 0xB, 0x0,  0x80, 0x1,  0x0, 0x2, 0x0,  0x0,
-                              0x11, 0x0, 0x0, 0x0, 0x0,  0x0,  0x0,  0x0, 0x0, 0x0,  0x0};

@@ -1,22 +1,14 @@
-// Probably a guLookAtReflect equivalent: builds a reflection look-at from eye/at/up vectors.
-#include "common.h"
-#include "core2/1EC8070.h"
+#include "core1/1E2B7B0.h"
 
-extern void func_800F2984(f32 param_0[4][4], f32 *param_1, f32 param_2[3], f32 param_3[3],
-                          f32 param_4[3]);
-
-// guLookAtReflect equivalent.
-void func_80013C80(Mtx *mtx, f32 *look_at, f32 eye_x, f32 eye_y, f32 eye_z, f32 at_x,
-                   f32 at_y, f32 at_z, f32 up_x, f32 up_y, f32 up_z)
-{
-    f32 mtx_f[4][4];
+void func_80013C80(Mtx* m, LookAt* arg1, f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ, f32 upX, f32 upY, f32 upZ) {
+    f32 mf[4][4];
     f32 eye[3];
     f32 at[3];
     f32 up[3];
 
-    ml_vec3f_assign_value(eye, eye_x, eye_y, eye_z);
-    ml_vec3f_assign_value(at, at_x, at_y, at_z);
-    ml_vec3f_assign_value(up, up_x, up_y, up_z);
-    func_800F2984(mtx_f, look_at, eye, at, up);
-    guMtxF2L(mtx_f, mtx);
+    ml_vec3f_assign_value(eye, eyeX, eyeY, eyeZ);
+    ml_vec3f_assign_value(at, atX, atY, atZ);
+    ml_vec3f_assign_value(up, upX, upY, upZ);
+    func_800F2984(mf, arg1, eye, at, up);
+    guMtxF2L(mf, m);
 }

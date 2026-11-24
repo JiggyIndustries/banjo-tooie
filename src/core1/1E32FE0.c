@@ -1,170 +1,117 @@
-// Handle table for movable heap blocks (up to 249 handles): alloc, realloc, free, get, plus
-// incremental defragmentation that fixes up pointers of blocks that moved.
-#include "common.h"
+#include "core1/1E32FE0.h"
 
-typedef struct {
-    s32 *ptr;
-    s32 type;
-} Ent8001B4B0;
-extern Ent8001B4B0 D_8007BF18[];
-typedef struct {
-    u8 unk0[0x20];
-} Cell8001B4E8;
-extern Cell8001B4E8 D_8007BF20[];
-extern Cell8001B4E8 D_8007C6E0[];
-typedef struct {
-    s32 *ptr;
-    s32 type;
-} Struct8001B518;
+typedef struct
+{
+    void* unk0;
+    s32 unk4;
+} UNKD_8007BF10;
+
+extern UNKD_8007BF10 D_8007BF10[];
+extern s32 D_8007C6E0;
 extern s32 D_8007C6E4;
-extern s32 *defrag(s32 *param_0);
-typedef struct {
-    void *ptr;
-    s32 type;
-} Struct8001B668;
-extern void *heap_alloc_sided(s32, s32);
-extern void func_8001B3A0(void *);
-typedef union {
-    s32 pair[2];
-    double value;
-} Union8007BF10;
-extern Union8007BF10 D_8007BF10[];
 
 void func_8001B4B0(void)
 {
-    s32 i;
-    for (i = 0; i < 249; i++) {
-        D_8007BF18[i].ptr = NULL;
+    s32 index;
+
+    for (index = 1; index < 0xFA; index++)
+    {
+        D_8007BF10[index].unk0 = 0;
     }
 }
 
-void func_8001B4E8(void)
-{
-    s32 i;
-
-    i = 0;
-    do {
-        i++;
-    } while (D_8007C6E0 != &D_8007BF20[i]);
-}
-
-void func_8001B50C()
-{
-    *(int *) D_8007C6E0 = 0;
-}
-
-// Defragments handle blocks round-robin (20 steps, or all 250 if full_pass) and fixes
-// pointers by block type.
-void func_8001B518(s32 full_pass)
-{
-    s32 *new_ptr;
-    s32 *ptr;
-    s32 type;
-    s32 step;
-    s32 steps;
-    s32 *old_ptr;
+void func_8001B4E8(void) {
     s32 index;
-    Struct8001B518 *entry;
-    if ((*(s32 *) D_8007C6E0 == 0) || (full_pass != 0)) {
-        step = full_pass != 0;
-        *(s32 *) D_8007C6E0 = 1;
-        steps = step ? 0xFA : 0x14;
-        step = 1;
-        if (steps >= 2) {
-            do {
-                index = ++D_8007C6E4;
-                if (index >= 0xFA) {
-                    D_8007C6E4 = 0;
-                    index = 0;
-                }
-                if ((ptr = ((Struct8001B518 *) D_8007BF10)[index].ptr) != 0) {
-                    new_ptr = defrag(old_ptr = ptr);
-                    ptr = new_ptr;
-                    entry = &((Struct8001B518 *) D_8007BF10)[D_8007C6E4];
-                    entry->ptr = ptr;
-                    if (new_ptr != old_ptr) {
-                        type = entry->type;
-                        if (type != 0) {
-                            switch (type) {
-                                case 1:
-                                    func_800E0040(entry->ptr);
-                                    break;
 
-                                case 3:
-                                    func_800E0AC0(entry->ptr);
-                                    break;
-
-                                case 5:
-                                    vector_update_pointers(entry->ptr);
-                            }
-                        }
-                    }
-                }
-                step += 1;
-            } while (step != steps);
+    for (index = 1; index < 0xFA; index++) {
+        if (D_8007BF10[index].unk0 != NULL) {
         }
     }
 }
 
-// Allocates a movable block and returns its handle, or 0 if the table is full.
-s16 func_8001B668(s32 type, s32 size)
+void func_8001B50C(void)
 {
-    s32 handle;
+    D_8007C6E0 = 0;
+}
 
-    handle = 1;
-    if (*(s32 *) D_8007BF18 != 0) {
-        do {
-            handle++;
-        } while (((Struct8001B668 *) D_8007BF10)[handle].ptr != NULL);
+void func_8001B518(s32 full) {
+    s32 i;
+    s32 count;
+    void* old;
+    void* new;
+
+    if (D_8007C6E0 && !full) {
+        return;
     }
-
-    if (handle < 0xFA) {
-        ((Struct8001B668 *) D_8007BF10)[handle].ptr = heap_alloc_sided(size, 2);
-        ((Struct8001B668 *) D_8007BF10)[handle].type = type;
-        func_8001B3A0(((Struct8001B668 *) D_8007BF10)[handle].ptr);
-        return handle;
+    D_8007C6E0 = 1;
+    count = full ? 0xFA : 0x14;
+    for (i = 1; i < count; i++) {
+        if (++D_8007C6E4 >= 0xFA) {
+            D_8007C6E4 = 0;
+        }
+        if (D_8007BF10[D_8007C6E4].unk0 != NULL) {
+            old = D_8007BF10[D_8007C6E4].unk0;
+            new = defrag(D_8007BF10[D_8007C6E4].unk0);
+            D_8007BF10[D_8007C6E4].unk0 = new;
+            if (new != old) {
+                switch (D_8007BF10[D_8007C6E4].unk4) {
+                    case 0:
+                        break;
+                    case 1:
+                        func_800E0040(D_8007BF10[D_8007C6E4].unk0);
+                        break;
+                    case 3:
+                        func_800E0AC0(D_8007BF10[D_8007C6E4].unk0);
+                        break;
+                    case 5:
+                        vector_update_pointers(D_8007BF10[D_8007C6E4].unk0);
+                        break;
+                }
+            }
+        }
     }
+}
 
+s16 func_8001B668(s32 arg0, s32 arg1)
+{
+    s32 index = 1;
+    while (D_8007BF10[index].unk0 != 0)
+    {
+        index++;
+    }
+    if (index < 0xFA)
+    {
+        D_8007BF10[index].unk0 = heap_alloc_sided(arg1, 2);
+        D_8007BF10[index].unk4 = arg0;
+        func_8001B3A0(D_8007BF10[index].unk0);
+        return index;
+    }
     return 0;
 }
 
-// Matching: param_1 is passed through in $a1 untouched, so IDO uses $a2 as scratch for the
-// s16 sign extension. No locals: one would move the base pointer spill from 0x1C to 0x18.
-void func_8001B710(handle, size) s16 handle;
-s32 size;
+void* func_8001B710(s16 arg0, s32 arg1)
 {
-    *(void **) &D_8007BF10[handle].value =
-        heap_realloc(*(void **) &D_8007BF10[handle].value, size);
+    D_8007BF10[arg0].unk0 = heap_realloc(D_8007BF10[arg0].unk0, arg1);
+    return D_8007BF10[arg0].unk0;
 }
 
-void func_8001B754(handle) s16 handle;
+void func_8001B754(s16 arg0)
 {
-    heap_free((void *) D_8007BF10[handle].pair[0]);
-    D_8007BF10[handle].pair[0] = 0;
+    heap_free(D_8007BF10[arg0].unk0);
+    D_8007BF10[arg0].unk0 = NULL;
 }
 
-s32 func_8001B798(handle)
-s16 handle;
+void* func_8001B798(s16 arg0)
 {
-    return D_8007BF10[handle].pair[0];
+    return D_8007BF10[arg0].unk0;
 }
 
-void func_8001B7B8(handle) s16 handle;
+s32 func_8001B7B8(s16 arg0) 
 {
-    heap_get_allocation_size(D_8007BF10[handle].pair[0]);
+    return heap_get_allocation_size(D_8007BF10[arg0].unk0);
 }
 
-void func_8001B7F0(handle, value, size) s16 handle;
-u8 value;
-s32 size;
+void func_8001B7F0(s16 arg0, u8 arg1, s32 arg2)
 {
-    u8 *ptr;
-    u32 fill;
-    u32 index;
-
-    fill = value;
-    index = handle;
-    ptr = (u8 *) &((s64 *) D_8007BF10)[index];
-    ptr = (u8 *) *(s32 *) ptr;
-    rare_memset(ptr, fill, size);
+    rare_memset(D_8007BF10[arg0].unk0, arg1, arg2);
 }

@@ -1,366 +1,342 @@
-// Camera shake: a pool of 10 shake slots (decaying oscillation or curve-driven, optional world
-// position with falloff). func_800E1804 ticks them, func_800E1A58 applies the sum to the camera.
-#include "common.h"
-#include "types.h"
+#include "core2/1EBAA10.h"
 
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void func_800EF8BC(f32 *, f32 *, f32);
-extern void func_800EF934(f32 *, f32 *, f32);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern float D_8012CFB8[12];
-extern u8 D_8012D004[1124];
-extern float D_8012CFAC[16];
-extern float D_8012CFA4[16];
-typedef struct {
-    u8 pad[0x74];
-    u8 state, type, has_pos, phase;
-    u8 tail[4];
-} LocalEffect;
-typedef union {
-    u8 raw[1];
-    LocalEffect fx[1];
-} Union_D_8012CF90;
-extern Union_D_8012CF90 D_8012CF90;
-extern s32 rand_iBounded(s32, s32);
-// One shake slot is 0x7C bytes; the structs below are partial views of it.
-typedef struct {
-    u8 pad0[0x18];
-    f32 duration;
-    u8 pad1C[4];
-    f32 peak;
-    u8 pad24[8];
-    f32 sign;
-    f32 timer;
-    u8 pad34[0x40];
-    u8 state;
-    u8 pad75[7];
-} S8012CF90;
-typedef struct {
-    u8 pad0[0x74];
-    u8 state;
-    u8 pad75;
-    u8 has_pos;
-    u8 pad77[5];
-} E124_E1720;
-typedef struct {
-    f32 pos[3], falloff[3];
-    f32 duration, decay, peak, amp_end, amplitude, sign, timer;
-    f32 curve[16];
-    u8 state, axis, unk_76, phase, curve_count, pad[3];
-} EffectE1804;
-extern f32 time_getDelta(void);
-extern f32 ml_max_f(f32, f32);
-extern f32 ml_min_f(f32, f32);
-extern f32 mlAbsF(f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 func_800F3780(f32, f32 *, s32);
-typedef struct {
-    f32 pos[3], near_dist, far_dist, min_scale;
-    u8 pad0[16];
-    f32 amplitude, sign;
-    u8 pad1[0x44];
-    u8 state, axis, has_pos, pad2[5];
-} EntryE1A58;
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-void func_800E13F0(s32 param_0, f32 param_1);
-void func_800E144C(s32 param_0, f32 param_1);
-void func_800E146C(s32 param_0, f32 param_1);
-void func_800E148C(s32 param_0, f32 param_1, f32 param_2);
+extern u8 D_8012D004;
 
-// Shake offset along the rotated Y axis.
-void func_800E1120(f32 *out, f32 *rot, f32 amount)
-{
+typedef struct {
+    f32 unk0[3];
+    f32 unkC;
+    f32 unk10;
+    f32 unk14;
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+    f32 unk24;
+    f32 unk28;
+    f32 unk2C;
+    f32 unk30;
+    s32 unk34[3];
+    u8 pad40[0x30];
+    s8 unk70;
+    s8 unk71;
+    s8 unk72;
+    s8 unk73;
+    u8 unk74;
+    u8 unk75;
+    u8 unk76;
+    u8 unk77;
+    u8 unk78;
+    s8 unk79;
+    s8 unk7A;
+    s8 unk7B;
+} UNKD_8012CF90;
+
+extern UNKD_8012CF90 D_8012CF90[];
+
+//ml_translate_y_local
+void func_800E1120(f32 dst[3], f32 src[3], f32 dy) {
     f32 vec[3];
-    ml_vec3f_assign_value(vec, 0.0f, amount, 0.0f);
-    func_800EF8BC(vec, vec, rot[0]);
-    func_800EF934(vec, vec, rot[1]);
-    ml_vec3f_add(out, vec);
+
+    ml_vec3f_assign_value(vec, 0.0f, dy, 0.0f);
+    func_800EF8BC(vec, vec, src[0]);
+    func_800EF934(vec, vec, src[1]);
+    ml_vec3f_add(dst, vec);
 }
 
-// Shake offset along the rotated Z axis.
-void func_800E119C(f32 *out, f32 *rot, f32 amount)
-{
+//ml_translate_z_local
+void func_800E119C(f32 dst[3], f32 src[3], f32 dz) {
     f32 vec[3];
-    ml_vec3f_assign_value(vec, 0.0f, 0.0f, amount);
-    func_800EF8BC(vec, vec, rot[0]);
-    func_800EF934(vec, vec, rot[1]);
-    ml_vec3f_add(out, vec);
+
+    ml_vec3f_assign_value(vec, 0.0f, 0.0f, dz);
+    func_800EF8BC(vec, vec, src[0]);
+    func_800EF934(vec, vec, src[1]);
+    ml_vec3f_add(dst, vec);
 }
 
-// Shake offset along the rotated X axis.
-void func_800E1218(f32 *out, f32 *rot, f32 amount)
-{
+//ml_translate_x_local
+void func_800E1218(f32 dst[3], f32 src[3], f32 dx) {
     f32 vec[3];
-    ml_vec3f_assign_value(vec, amount, 0.0f, 0.0f);
-    func_800EF8BC(vec, vec, rot[0]);
-    func_800EF934(vec, vec, rot[1]);
-    ml_vec3f_add(out, vec);
+
+    ml_vec3f_assign_value(vec, dx, 0.0f, 0.0f);
+    func_800EF8BC(vec, vec, src[0]);
+    func_800EF934(vec, vec, src[1]);
+    ml_vec3f_add(dst, vec);
 }
 
-void func_800E1294(s32 axis, f32 *out, f32 *rot, f32 amount)
+void func_800E1294(s32 arg0, f32 position[3], f32 rotation[3], f32 delta)
 {
-    switch (axis) {
-        case 1:
-            func_800E1218(out, rot, amount);
-            break;
-        case 0:
-            func_800E1120(out, rot, amount);
-            break;
-        case 2:
-            func_800E119C(out, rot, amount);
-            break;
-        case 3:
-            out[1] += amount;
-    }
-}
-
-f32 func_800E1338(s32 slot)
-{
-    return *(f32 *) ((u8 *) D_8012CFB8 + slot * 124);
-}
-
-int func_800E1354(s32 slot)
-{
-    return D_8012D004[slot * 124] != 1;
-}
-
-void func_800E1378(s32 slot)
-{
-    func_800E13F0(slot, 30.0f);
-    func_800E144C(slot, 0.65f);
-    func_800E148C(slot, 1000.0f, 2000.0f);
-    if (func_800EA068(0x20) != 0) {
-        func_800E146C(slot, 0.0f);
+    switch (arg0) {
+    case 1:
+        func_800E1218(position, rotation, delta);
+        return;
+    case 0:
+        func_800E1120(position, rotation, delta);
+        return;
+    case 2:
+        func_800E119C(position, rotation, delta);
+        return;
+    case 3:
+        position[1] += delta;
         return;
     }
-    func_800E146C(slot, 0.5f);
 }
 
-void func_800E13F0(s32 slot, f32 amplitude)
+f32 func_800E1338(s32 arg0)
 {
-    *(f32 *) ((u8 *) D_8012CFB8 + slot * 124) = amplitude;
+    return D_8012CF90[arg0].unk28;
 }
 
-void func_800E1410(s32 slot, f32 amp_delta, f32 duration)
+s32 func_800E1354(s32 arg0)
 {
-    float target;
-    f32 current;
-    u8 *entry;
-    f32 *amp_ptr;
-    entry = (u8 *) ((slot * 0x7C) + D_8012CF90.raw);
-    amp_ptr = (f32 *) (entry + 0x28);
-    current = *amp_ptr;
-    target = current + amp_delta;
-    *(f32 *) (entry + 0x24) = current;
-    *(f32 *) (entry + 0x30) = duration;
-    *(f32 *) (entry + 0x20) = target;
-    *(f32 *) (entry + 0x18) = duration;
+    return D_8012CF90[arg0].unk74 != 1;
 }
 
-void func_800E144C(s32 slot, f32 decay)
+void func_800E1378(s32 arg0)
 {
-    *(f32 *) ((u8 *) D_8012CFAC + slot * 124) = decay;
+    func_800E13F0(arg0, 30.0f);
+    func_800E144C(arg0, 0.65f);
+    func_800E148C(arg0, 1000.0f, 2000.0f);
+    if (func_800EA068(0x20) != 0)
+    {
+        func_800E146C(arg0, 0.0f);
+        return;
+    }
+    func_800E146C(arg0, 0.5f);
 }
 
-void func_800E146C(s32 slot, f32 min_scale)
+void func_800E13F0(s32 arg0, f32 arg1)
 {
-    *(f32 *) ((u8 *) D_8012CFA4 + slot * 124) = min_scale;
+    D_8012CF90[arg0].unk28 = arg1;
 }
 
-// Sets the near/far distances for position-based falloff.
-void func_800E148C(s32 slot, f32 near_dist, f32 far_dist)
+void func_800E1410(s32 arg0, f32 arg1, f32 arg2)
 {
-    f32 *entry = (f32 *) ((char *) (f32 *) D_8012CF90.raw + slot * 124);
-    entry[3] = near_dist;
-    entry[4] = far_dist;
+    D_8012CF90[arg0].unk24 = D_8012CF90[arg0].unk28;
+    D_8012CF90[arg0].unk20 = (arg1 + D_8012CF90[arg0].unk28);
+    D_8012CF90[arg0].unk30 = arg2;
+    D_8012CF90[arg0].unk18 = arg2;
 }
 
-void func_800E14B8(s32 slot, f32 *pos)
+void func_800E144C(s32 arg0, f32 arg1)
 {
-    ml_vec3f_copy((f32 *) &D_8012CF90.raw[slot * 124], pos);
-    D_8012CF90.raw[slot * 124 + 0x76] = 1;
+    D_8012CF90[arg0].unk1C = arg1;
 }
 
-void func_800E14F8(s32 slot, u8 *curve, s16 count)
+void func_800E146C(s32 arg0, f32 arg1)
 {
-    u8 *entry = (u8 *) (int *) D_8012CF90.raw;
-    entry += slot * 124;
-    entry[120] = count;
-    rare_memcpy(entry + 52, curve, (u32) count << 3);
+    D_8012CF90[arg0].unk14 = arg1;
 }
 
-// Picks a free slot (random one if all are in use) and starts it.
-s32 func_800E1540(s32 axis)
+void func_800E148C(s32 arg0, f32 arg1, f32 arg2)
+{
+    D_8012CF90[arg0].unkC = arg1;
+    D_8012CF90[arg0].unk10 = arg2;
+}
+
+void func_800E14B8(s32 arg0, f32* arg1)
+{
+    ml_vec3f_copy(D_8012CF90[arg0].unk0, arg1);
+    D_8012CF90[arg0].unk76 = 1;
+}
+
+void func_800E14F8(s32 arg0, void* arg1, s32 arg2)
+{
+    UNKD_8012CF90* obj;
+    s16 num;
+
+    obj = &D_8012CF90[arg0];
+    num = ((s16*)&arg2)[1];
+
+    obj->unk78 = num;
+    rare_memcpy(obj->unk34, arg1, 8 * num);
+}
+
+s32 func_800E1540(s32 arg0)
 {
     s32 i;
-    LocalEffect *entry;
-    for (i = 0; i < 10; i++) {
-        if (D_8012CF90.fx[i].state == 1)
+
+    for (i = 0; i < 0xA; i++)
+    {
+        if (D_8012CF90[i].unk74 == 1)
+        {
             break;
+        }
     }
-    if (i == 10) {
-        i = rand_iBounded(0, 10);
+    if (i == 0xA)
+    {
+        i = rand_iBounded(0, 0xA);
     }
-    entry = &D_8012CF90.fx[i];
-    entry->type = axis;
-    entry->state = 2;
-    entry->phase = 0;
+    D_8012CF90[i].unk75 = arg0;
+    D_8012CF90[i].unk74 = 2;
+    D_8012CF90[i].unk77 = 0;
     return i;
 }
 
-s32 func_800E15CC(s32 axis, f32 amplitude, f32 decay)
+s32 func_800E15CC(s32 arg0, f32 arg1, f32 arg2)
 {
-    s32 slot;
+    s32 temp_v0;
 
-    slot = func_800E1540(axis);
-    func_800E13F0(slot, amplitude);
-    func_800E144C(slot, decay);
-    return slot;
+    temp_v0 = func_800E1540(arg0);
+    func_800E13F0(temp_v0, arg1);
+    func_800E144C(temp_v0, arg2);
+    return temp_v0;
 }
 
-s32 func_800E1610(s32 axis, f32 amplitude, f32 decay, f32 *pos)
+s32 func_800E1610(s32 arg0, f32 arg1, f32 arg2, f32* arg3)
 {
-    s32 slot;
-    slot = func_800E1540(axis);
-    func_800E13F0(slot, amplitude);
-    func_800E144C(slot, decay);
-    func_800E14B8(slot, pos);
-    return slot;
+    s32 temp_v0;
+
+    temp_v0 = func_800E1540(arg0);
+    func_800E13F0(temp_v0, arg1);
+    func_800E144C(temp_v0, arg2);
+    func_800E14B8(temp_v0, arg3);
+    return temp_v0;
 }
 
-// Starts a curve-driven shake (state 4).
-s32 func_800E1664(s32 axis, f32 peak, f32 duration, s32 pos, s32 curve, s16 count)
+s32 func_800E1664(s32 arg0, f32 arg1, f32 arg2, f32* arg3, void* arg4, s16 arg5)
 {
-    s32 slot;
-    S8012CF90 *entry;
-    slot = func_800E1540(axis);
-    func_800E14F8(slot, curve, count);
-    entry = &((S8012CF90 *) D_8012CF90.raw)[slot];
-    entry->state = 4;
-    entry->peak = peak;
-    entry->timer = 0.0f;
-    entry->duration = duration;
-    if (peak >= 0.0f) {
-        entry->sign = 1.0f;
-    } else {
-        entry->sign = -1.0f;
+    s32 temp_v0;
+
+    temp_v0 = func_800E1540(arg0);
+    func_800E14F8(temp_v0, arg4, (s32)arg5);
+    D_8012CF90[temp_v0].unk74 = 4;
+    D_8012CF90[temp_v0].unk20 = arg1;
+    D_8012CF90[temp_v0].unk30 = 0.0f;
+    D_8012CF90[temp_v0].unk18 = arg2;
+    if (arg1 >= 0.0f)
+    {
+        D_8012CF90[temp_v0].unk2C = 1.0f;
     }
-    if (pos != 0) {
-        func_800E14B8(slot, pos);
+    else
+    {
+        D_8012CF90[temp_v0].unk2C = -1.0f;
     }
-    return slot;
+    if (arg3 != NULL)
+    {
+        func_800E14B8(temp_v0, arg3);
+    }
+    return temp_v0;
 }
 
-// Stops a shake slot.
-void func_800E1720(s32 slot)
+void func_800E1720(s32 arg0)
 {
-    ((E124_E1720 *) D_8012CF90.raw)[slot].state = 1;
-    ((E124_E1720 *) D_8012CF90.raw)[slot].has_pos = 0;
+    D_8012CF90[arg0].unk74 = 1;
+    D_8012CF90[arg0].unk76 = 0;
 }
 
-int func_800E1748()
+void func_800E1748(void)
 {
-    s32 i;
-    for (i = 0; i < 10; i++) {
-        func_800E1720(i);
+    s32 var_s0;
+    for (var_s0 = 0; var_s0 < 0xA; var_s0++)
+    {
+        func_800E1720(var_s0);
     }
 }
 
 void func_800E1788(void)
 {
-    s8 *entry;
-    s32 i;
-
-    entry = (s32 *) D_8012CF90.raw;
-    i = 0;
-    do {
-        *(s8 *) ((s8 *) entry + 0x74) = 1;
-        *(f32 *) ((s8 *) entry + 0x30) = 0.0f;
-        *(s8 *) ((s8 *) entry + 0x76) = 0;
-        ml_vec3f_clear(entry);
-        func_800E1378(i);
-        i += 1;
-        entry += 0x7C;
-    } while (i != 0xA);
+    s32 var_s0;
+    for (var_s0 = 0; var_s0 < 0xA; var_s0++)
+    {
+        D_8012CF90[var_s0].unk74 = 1;
+        D_8012CF90[var_s0].unk30 = 0.0f;
+        D_8012CF90[var_s0].unk76 = 0;
+        ml_vec3f_clear(D_8012CF90[var_s0].unk0);
+        func_800E1378(var_s0);
+    }
 }
 
-// Per-frame update of all shake slots.
 void func_800E1804(void)
 {
-    EffectE1804 *entry;
     s32 i;
     f32 dt;
+
     dt = time_getDelta();
-    for (i = 0; i < 10; i++) {
-        entry = &((EffectE1804 *) D_8012CF90.raw)[i];
-        switch (entry->state) {
-            case 2:
-                if (entry->amplitude >= 0.0f)
-                    entry->sign = 1.0f;
-                else
-                    entry->sign = -1.0f;
-                entry->state = 3;
-                entry->phase = 0;
-                break;
-            case 3:
-                if (entry->timer != 0.0f) {
-                    entry->timer = ml_max_f(0.0f, entry->timer - dt);
-                    if (entry->phase)
-                        entry->amplitude = ml_map_f(entry->timer, entry->duration, 0.0f,
-                                                         entry->amp_end, entry->peak);
-                } else if (entry->phase) {
-                    entry->amplitude *= entry->decay * entry->decay;
+    for (i = 0; i < 0xA; i++)
+    {
+        switch (D_8012CF90[i].unk74)
+        {
+        case 2:
+            if (D_8012CF90[i].unk28 >= 0.0f)
+            {
+                D_8012CF90[i].unk2C = 1.0f;
+            }
+            else
+            {
+                D_8012CF90[i].unk2C = -1.0f;
+            }
+            D_8012CF90[i].unk74 = 3;
+            D_8012CF90[i].unk77 = 0;
+            break;
+        case 3:
+            if (D_8012CF90[i].unk30 != 0.0f)
+            {
+                D_8012CF90[i].unk30 = ml_max_f(0.0f, D_8012CF90[i].unk30 - dt);
+                if (D_8012CF90[i].unk77)
+                {
+                    D_8012CF90[i].unk28 = ml_map_f(D_8012CF90[i].unk30, D_8012CF90[i].unk18, 0.0f, D_8012CF90[i].unk24, D_8012CF90[i].unk20);
                 }
-                entry->phase ^= 1;
-                entry->sign = -entry->sign;
-                if (entry->decay != 1 && mlAbsF(entry->amplitude) < 0.001f)
+            }
+            else if (D_8012CF90[i].unk77)
+            {
+                D_8012CF90[i].unk28 *= D_8012CF90[i].unk1C * D_8012CF90[i].unk1C;
+            }
+            D_8012CF90[i].unk77 ^= 1;
+            D_8012CF90[i].unk2C = -D_8012CF90[i].unk2C;
+            if (D_8012CF90[i].unk1C != 1)
+            {
+                if (mlAbsF(D_8012CF90[i].unk28) < 0.001f)
+                {
                     func_800E1720(i);
-                break;
-            case 4:
-                if (entry->timer < entry->duration) {
-                    entry->timer = ml_min_f(entry->duration, entry->timer + dt);
-                    entry->amplitude = func_800F3780(entry->timer / entry->duration,
-                                                     entry->curve, entry->curve_count) *
-                                       entry->peak;
-                    entry->sign = -entry->sign;
-                } else
-                    func_800E1720(i);
+                }
+            }
+            break;
+        case 4:
+            if (D_8012CF90[i].unk30 < D_8012CF90[i].unk18)
+            {
+                D_8012CF90[i].unk30 = ml_min_f(D_8012CF90[i].unk18, D_8012CF90[i].unk30 + dt);
+                D_8012CF90[i].unk28 = D_8012CF90[i].unk20 * func_800F3780(D_8012CF90[i].unk30 / D_8012CF90[i].unk18, D_8012CF90[i].unk34, D_8012CF90[i].unk78);
+                D_8012CF90[i].unk2C = -D_8012CF90[i].unk2C;
+            }
+            else
+            {
+                func_800E1720(i);
+            }
+            break;
         }
     }
 }
 
-// Applies the summed shake of all active slots to the camera position/rotation.
-void func_800E1A58(f32 *pos, f32 *rot)
+void func_800E1A58(f32 position[3], f32 rotation[3])
 {
-    f32 scale;
-    f32 cam_pos[3];
     s32 i;
-    ml_vec3f_copy(cam_pos, pos);
-    for (i = 0; i < 10; i++) {
-        scale = 1;
-        if (((EntryE1A58 *) D_8012CF90.raw)[i].state == 1)
+    f32 sp80[3];
+    f32 scale;
+
+    ml_vec3f_copy(sp80, position);
+    for (i = 0; i < 0xA; i++)
+    {
+        scale = 1.0f;
+        if (D_8012CF90[i].unk74 == 1)
+        {
             continue;
-        if (((EntryE1A58 *) D_8012CF90.raw)[i].has_pos) {
-            scale = ml_max_f(
-                ml_map_f(
-                    ml_vec3f_distance(cam_pos, ((EntryE1A58 *) D_8012CF90.raw)[i].pos),
-                    ((EntryE1A58 *) D_8012CF90.raw)[i].near_dist,
-                    ((EntryE1A58 *) D_8012CF90.raw)[i].far_dist, 1.0f, 0.0f),
-                ((EntryE1A58 *) D_8012CF90.raw)[i].min_scale);
-            if (scale == 0)
-                continue;
         }
-        switch (((EntryE1A58 *) D_8012CF90.raw)[i].state) {
-            case 2:
-                func_800E1294(((EntryE1A58 *) D_8012CF90.raw)[i].axis, pos, rot,
-                              ((EntryE1A58 *) D_8012CF90.raw)[i].amplitude * scale);
-                break;
-            case 3:
-            case 4:
-                func_800E1294(((EntryE1A58 *) D_8012CF90.raw)[i].axis, pos, rot,
-                              ((EntryE1A58 *) D_8012CF90.raw)[i].sign *
-                                  ((EntryE1A58 *) D_8012CF90.raw)[i].amplitude * scale);
+        if (D_8012CF90[i].unk76)
+        {
+            scale = ml_max_f(ml_map_f(ml_vec3f_distance(sp80, D_8012CF90[i].unk0), D_8012CF90[i].unkC, D_8012CF90[i].unk10, 1, 0), D_8012CF90[i].unk14);
+            if (scale == 0.0f)
+            {
+                continue;
+            }
+        }
+        switch (D_8012CF90[i].unk74)
+        {
+        case 2:
+            func_800E1294(D_8012CF90[i].unk75, position, rotation, D_8012CF90[i].unk28 * scale);
+            break;
+        case 3:
+        case 4:
+            func_800E1294(D_8012CF90[i].unk75, position, rotation, D_8012CF90[i].unk2C * D_8012CF90[i].unk28 * scale);
+            break;
         }
     }
 }

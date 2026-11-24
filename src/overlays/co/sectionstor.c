@@ -1,49 +1,51 @@
-// Per-map section storage: heap blocks that keep a map's flags, collectibles and actor snapshot
-// while the player is elsewhere, saved on map exit and restored at map start.
+#include "co/sectionstor.h"
 
-#include "common.h"
+typedef struct
+{
+    void* unk0[0x10B];
+    u8 unk42C;
+} UNKD_80127194;
 
-extern s32 D_80127194[];
-extern s32 defrag(s32);
-extern void *heap_alloc(s32);
+extern UNKD_80127194 D_80127194;
+
 extern u8 *_gccollectDll_entrypoint_6(u8 *, s32 *);
 extern u8 *_subaddiestore_entrypoint_0(u8 *, u8 *);
 extern u8 *D_80127198[];
-extern u8 *_gccollectDll_entrypoint_7();
-extern void _subaddiestore_entrypoint_1();
+extern s32 func_800DAA28_raw(s32);
 
-// TU-NOTE: D_80127194[1..0x10A] holds one heap block per map 0xA0..0x1A9; D_80127198[slot] is the
-// same table accessed with slot = map - 0xA0.
+void cosectionstor_entrypoint_3(s32 map_id);
+void cosectionstor_entrypoint_4(s32 map_id);
 
-// Clears the table.
 void cosectionstor_entrypoint_0(void)
 {
     s32 i;
-
-    for (i = 1; i < 0x10B; i++) {
-        D_80127194[i] = 0;
+    for (i = 1; i < 0x10B; i += 1)
+    {
+        D_80127194.unk0[i] = 0;
     }
 }
 
-// Frees all blocks.
-void cosectionstor_entrypoint_1(void)
-{
+void cosectionstor_entrypoint_1(void) {
     s32 i;
-    for (i = 1; i < 0x10B; i++) {
-        if (D_80127194[i] != 0) {
-            heap_free(D_80127194[i]);
-            D_80127194[i] = 0;
+
+    for (i = 1; i < 0x10B; i++) 
+    {
+        if (D_80127194.unk0[i] != NULL) 
+        {
+            heap_free(D_80127194.unk0[i]);
+            D_80127194.unk0[i] = NULL;
         }
     }
 }
 
-// Defragments all blocks.
-void cosectionstor_entrypoint_2(void)
-{
+void cosectionstor_entrypoint_2(void) {
     s32 i;
-    for (i = 1; i < 0x10B; i++) {
-        if (D_80127194[i] != 0) {
-            D_80127194[i] = defrag(D_80127194[i]);
+
+    for (i = 1; i < 0x10B; i++)
+    {
+        if (D_80127194.unk0[i] != NULL)
+        {
+            D_80127194.unk0[i] = defrag(D_80127194.unk0[i]);
         }
     }
 }
@@ -91,7 +93,7 @@ void cosectionstor_entrypoint_4(s32 map_id)
         map_id -= 0xA0;
         if (*(s32 *) &D_80127198[map_id]) {
             flags_ptr = (u32 *) D_80127198[map_id];
-            func_800DAA28(*flags_ptr);
+            func_800DAA28_raw(*flags_ptr);
             bit_pos += 8 * sizeof(u32);
             word_pos = bit_pos >> 5;
             D_80127198[map_id] = _gccollectDll_entrypoint_7(D_80127198[map_id], &word_pos);

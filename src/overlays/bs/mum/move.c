@@ -1,33 +1,36 @@
-// Mumbo walking and running states, and the three stick-speed constants (80/120/600).
-#include "overlays/bs/mum/move.h"
+#include "bs/mum/move.h"
 
-// Stick-speed constants: 600 (run), 120 (walk), 80 (slow).
-f32 bsmummove_entrypoint_0(PlayerState *self)
-{
+void func_80800030_bsmummove(PlayerState *self);
+void func_80800068_bsmummove(PlayerState *self);
+void func_808001D8_bsmummove(PlayerState *self);
+void func_80800318_bsmummove(PlayerState *self);
+void func_80800338_bsmummove(PlayerState *self);
+void func_80800444_bsmummove(PlayerState *self);
+
+s32 D_808005B0_bsmummove[4] = {(s32)func_80800030_bsmummove, (s32)func_80800068_bsmummove, (s32)func_808001D8_bsmummove,
+    (s32)_bsmum_entrypoint_0};
+s32 D_808005C0_bsmummove[4] = {(s32)func_80800318_bsmummove, (s32)func_80800338_bsmummove, (s32)func_80800444_bsmummove,
+    (s32)_bsmum_entrypoint_0};
+
+f32 bsmummove_entrypoint_0(PlayerState *self) {
     return 600.0f;
 }
 
-f32 bsmummove_entrypoint_1(PlayerState *self)
-{
+f32 bsmummove_entrypoint_1(PlayerState *self) {
     return 120.0f;
 }
 
-f32 bsmummove_entrypoint_2(PlayerState *self)
-{
+f32 bsmummove_entrypoint_2(PlayerState *self) {
     return 80.0f;
 }
 
-// Run: init.
-void func_80800030_bsmummove(PlayerState *self)
-{
+void func_80800030_bsmummove(PlayerState *self) {
     _bsmum_entrypoint_1(self);
     func_8009BF5C(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
 }
 
-// Run: enter.
-void func_80800068_bsmummove(PlayerState *self)
-{
+void func_80800068_bsmummove(PlayerState *self) {
     AnimCtrl *anim_ctrl;
     f32 anim_start;
 
@@ -55,10 +58,8 @@ void func_80800068_bsmummove(PlayerState *self)
     baroll_setAngularVelocity(self, 1000.0f, 12.0f);
 }
 
-// Run: update.
-void func_808001D8_bsmummove(PlayerState *self)
-{
-    enum bs_state_e next_state;
+void func_808001D8_bsmummove(PlayerState *self) {
+    BanjoStateId next_state;
 
     next_state = BS_STATE_0_INVALID;
     func_8009D2F0(self, 0, 0.5f);
@@ -75,6 +76,7 @@ void func_808001D8_bsmummove(PlayerState *self)
             if (func_8009BCD4(self, 120.0f) != 0) {
                 next_state = BS_STATE_E6;
             }
+            break;
     }
     if (func_8008DD04(self) != 0) {
         next_state = BS_STATE_E9;
@@ -94,20 +96,15 @@ void func_808001D8_bsmummove(PlayerState *self)
     bs_setState(self, next_state);
 }
 
-s32 bsmummove_entrypoint_3(s32 idx)
-{
+s32 bsmummove_entrypoint_3(s32 idx) {
     return D_808005B0_bsmummove[idx];
 }
 
-// Walk: init.
-void func_80800318_bsmummove(PlayerState *self)
-{
+void func_80800318_bsmummove(PlayerState *self) {
     _bsmum_entrypoint_1(self);
 }
 
-// Walk: enter.
-void func_80800338_bsmummove(PlayerState *self)
-{
+void func_80800338_bsmummove(PlayerState *self) {
     AnimCtrl *anim_ctrl;
     f32 anim_start;
 
@@ -130,10 +127,9 @@ void func_80800338_bsmummove(PlayerState *self)
     func_8008CA30(self, 1.0f);
 }
 
-// Walk: update.
-void func_80800444_bsmummove(PlayerState *self)
-{
-    enum bs_state_e next_state;
+void func_80800444_bsmummove(PlayerState *self) {
+    BanjoStateId next_state;
+    s32 temp_v0;
 
     next_state = BS_STATE_0_INVALID;
     if (bastick_distance(self) == 0.0f) {
@@ -150,6 +146,7 @@ void func_80800444_bsmummove(PlayerState *self)
             break;
         case BS_STICK_ZONE_ID_2:
             next_state = BS_STATE_E7;
+            break;
     }
     if (func_8008DD04(self) != 0) {
         next_state = BS_STATE_E9;
@@ -169,14 +166,6 @@ void func_80800444_bsmummove(PlayerState *self)
     bs_setState(self, next_state);
 }
 
-s32 bsmummove_entrypoint_4(s32 idx)
-{
+s32 bsmummove_entrypoint_4(s32 idx) {
     return D_808005C0_bsmummove[idx];
 }
-
-// TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file,
-// and IDO's assembler schedules some of them differently unless they share the unit.
-s32 D_808005B0_bsmummove[4] = {(u32) func_80800030_bsmummove, (u32) func_80800068_bsmummove,
-                               (u32) func_808001D8_bsmummove, (u32) _bsmum_entrypoint_0};
-s32 D_808005C0_bsmummove[4] = {(u32) func_80800318_bsmummove, (u32) func_80800338_bsmummove,
-                               (u32) func_80800444_bsmummove, (u32) _bsmum_entrypoint_0};

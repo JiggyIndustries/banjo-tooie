@@ -1,9 +1,5 @@
-// Zubbas' Nest minigame in Cloud Cuckooland: the game controller (dialogs, 60 s timer, score,
-// spawning, rewards) and the Zubba actor that flies, dives and falls when shot.
 #include "common.h"
 
-extern void *D_80801F80_chwaspnestgame;
-extern void *D_80801FC8_chwaspnestgame;
 extern void func_800CE8D8(s32, f32, s32);
 typedef struct {
     f32 positions[2][3];
@@ -21,7 +17,6 @@ typedef struct {
 extern s16 D_80801F76_chwaspnestgame[];
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 extern void func_80103140();
-extern u16 D_80801F70_chwaspnestgame[];
 extern void activePlayer_getCoords(f32 *);
 extern f32 func_80090010(void);
 extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
@@ -34,8 +29,6 @@ extern f32 func_80102D78();
 extern void func_80102BF8(u8 *, f32, f32, f32);
 extern void ml_vec3f_apply_scale(s32, f32);
 extern f32 time_getDelta(void);
-extern u8 D_80802044_chwaspnestgame[];
-extern u8 D_80802068_chwaspnestgame[];
 extern f32 ml_vec3f_magnitude(f32 *);
 extern int func_800BABB8(s32, f32 *, s32, f32, void *);
 extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
@@ -49,7 +42,6 @@ typedef struct {
     u16 pad72 : 10;
 } WaspState;
 extern void func_8010DCB4(s32);
-extern u8 D_8080207C_chwaspnestgame[];
 typedef struct {
     f32 position[2][3];
     f32 distance[2];
@@ -62,7 +54,6 @@ typedef struct {
     u8 pad22[2];
     u8 unk24[1];
 } WaspNestLocal;
-extern u8 D_80802010_chwaspnestgame[];
 extern void *actor_getAdditionalMem(Actor *, s32);
 extern u8 func_800C4350(s32, f32 *, void *);
 extern void func_800C3224(s32, f32, f32, f32);
@@ -80,8 +71,6 @@ extern void _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, s32, s32);
 extern void func_80101FDC(Actor *, s32);
 extern void ml_vec3f_scaled_sum(f32 *, f32 *, f32 *, f32);
 extern s32 func_800F0734(f32 *, f32 *, f32 *, f32, f32, f32 *, f32 *);
-extern u8 D_80802024_chwaspnestgame[];
-extern u8 D_80802038_chwaspnestgame[];
 extern void func_800C4AF0(f32 *, void *);
 void func_80800B80_chwaspnestgame();
 void func_80800D7C_chwaspnestgame();
@@ -89,19 +78,58 @@ s32 func_80800DE4_chwaspnestgame();
 void func_80800C7C_chwaspnestgame();
 s32 func_80800EB8_chwaspnestgame();
 void func_80800F98_chwaspnestgame();
+void func_80801D28_chwaspnestgame();
+// TU-NOTE: the .data of this overlay is defined here in C so IDO schedules the functions
+// that the tables point to as in the original. Values are taken from the ROM.
+// D_80801F76_chwaspnestgame = D_80801F70_chwaspnestgame + 0x6 (linker symbol in undefined_syms.us.txt).
+extern void func_80102EC0();
+extern void func_8010A730();
+extern void func_80107C2C();
+extern void func_801018A4();
+extern void func_80108ED0();
 
-// Minigame controller: state changes, update (timer, spawn waves), messages, dialogs, scoring.
-void *chwaspnestgame_entrypoint_0()
+void func_8080047C_chwaspnestgame(Actor *this);
+void func_80800400_chwaspnestgame(Actor *actor);
+void func_808002EC_chwaspnestgame(Actor *actor);
+s32 func_80800724_chwaspnestgame(Actor *actor, s32 msg, s32 arg);
+void func_80801A10_chwaspnestgame(u8 *actor);
+void func_808019D4_chwaspnestgame(WaspState *actor);
+void func_80801954_chwaspnestgame(Actor *actor);
+s32 func_80801B9C_chwaspnestgame(Actor *actor, s32 msg, s32 arg);
+
+u32 D_80801F30_chwaspnestgame[16] = {0x0,        0x0,       0x3F266666, 0x3CB0001, 0x0, 0x0,
+                                     0x3E4CCCCD, 0x3CD0001, 0x3F800000, 0x3CE0002, 0x0, 0x0,
+                                     0x3F266666, 0x3CB0001, 0x3F800000, 0x3CE0084};
+u16 D_80801F70_chwaspnestgame[8] = {0x85F, 0x76B, 0x76C, 0x76D, 0x18, 0x14, 0x10, 0x0};
+ActorData D_80801F80_chwaspnestgame = {344, 483, 0, 1, NULL, func_8080047C_chwaspnestgame, func_80102EC0, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800400_chwaspnestgame, NULL, 0x60, 0, func_808002EC_chwaspnestgame,
+    func_80107C2C, {{-32768, 9218}}, func_80800724_chwaspnestgame, 0, 0};
+ActorData D_80801FC8_chwaspnestgame = {450, 484, 0x85F, 1, D_80801F30_chwaspnestgame, func_80801A10_chwaspnestgame, func_80102EC0,
+    func_801018A4, 0, 0, 1.0f, 0, 0, {{0, 260}}, func_808019D4_chwaspnestgame, func_80108ED0,
+    0, 0, func_80801954_chwaspnestgame, func_80107C2C, {{-32736, 0}}, func_80801B9C_chwaspnestgame,
+    0, 0};
+u8 D_80802010_chwaspnestgame[20] = {0x2,  0x6,  0x0, 0x13, 0x4,  0x9B, 0x0, 0x1, 0x3, 0xE8,
+                                    0x17, 0x70, 0x0, 0x16, 0x27, 0x10, 0x0, 0x7, 0x0, 0x0};
+u8 D_80802024_chwaspnestgame[20] = {0x0, 0x13, 0x6, 0xE,  0x0, 0x1,  0x3, 0xE8, 0x17, 0x70,
+                                    0x0, 0xD,  0x1, 0x99, 0x1, 0xB3, 0x0, 0x0,  0x0,  0x0};
+u8 D_80802038_chwaspnestgame[12] = {0x0, 0x13, 0x4,  0x1F, 0x0, 0x1,
+                                    0x3, 0xE8, 0x17, 0x70, 0x0, 0x0};
+u8 D_80802044_chwaspnestgame[36] = {0x1, 0x10, 0x0, 0x1D, 0x8, 0x21, 0x0, 0x2B, 0x2, 0x0, 0x2, 0x80,
+                                    0x0, 0x22, 0x1, 0x80, 0x2, 0x0,  0x4, 0x80, 0x5, 0x0, 0x0, 0x15,
+                                    0x0, 0x0,  0x0, 0x80, 0x0, 0x33, 0x0, 0x3,  0x0, 0x0, 0x0, 0x0};
+u8 D_80802068_chwaspnestgame[20] = {0x0, 0x13, 0x6, 0xF,  0x0, 0x1,  0x3, 0xE8, 0x17, 0x70,
+                                    0x0, 0xD,  0x0, 0xD9, 0x0, 0xF3, 0x0, 0x0,  0x0,  0x0};
+u8 D_8080207C_chwaspnestgame[20] = {0x0, 0x13, 0x6, 0x10, 0x0, 0x1,  0x3, 0xE8, 0x17, 0x70,
+                                    0x0, 0xD,  0x0, 0xF3, 0x1, 0x19, 0x0, 0x0,  0x0,  0x0};
+
+ActorData* chwaspnestgame_entrypoint_0()
 {
     return &D_80801F80_chwaspnestgame;
 }
-
-// Spawned Zubba actor: fly, dive, hit and fall, land and fade state machine.
-void *chwaspnestgame_entrypoint_1()
+ActorData* chwaspnestgame_entrypoint_1()
 {
     return &D_80801FC8_chwaspnestgame;
 }
-
 // Controller state change: sets up the game, ends it with the result dialog, or restarts.
 void func_80800018_chwaspnestgame(Actor *actor, s32 state)
 {
@@ -609,10 +637,9 @@ void func_8080129C_chwaspnestgame(s32 id)
     (*(s32 *) (func_80106790(id) + 0x34))--;
 }
 
-void func_808012C8_chwaspnestgame(s32 arg0)
+void func_808012C8_chwaspnestgame(s32 arg0) 
 {
 }
-
 void func_808012D0_chwaspnestgame(u8 *zubba)
 {
     f32 target_pos[3];
@@ -782,8 +809,6 @@ void func_808019D4_chwaspnestgame(WaspState *actor)
     }
 }
 
-void func_80801D28_chwaspnestgame();
-
 void func_80801A10_chwaspnestgame(u8 *actor)
 {
     switch ((u32) (u16) *(u16 *) ((s8 *) actor + 0x72) >> 0xA) {
@@ -903,65 +928,3 @@ void func_80801D28_chwaspnestgame(Actor *actor)
         closest->distance[i] = dist;
     }
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C so IDO schedules the functions
-// that the tables point to as in the original. Values are taken from the ROM.
-// D_80801F76_chwaspnestgame = D_80801F70_chwaspnestgame + 0x6 (linker symbol in undefined_syms.us.txt).
-extern void func_80102EC0();
-extern void func_8010A730();
-extern void func_80107C2C();
-extern void func_801018A4();
-extern void func_80108ED0();
-u32 D_80801F30_chwaspnestgame[16] = {0x0,        0x0,       0x3F266666, 0x3CB0001, 0x0, 0x0,
-                                     0x3E4CCCCD, 0x3CD0001, 0x3F800000, 0x3CE0002, 0x0, 0x0,
-                                     0x3F266666, 0x3CB0001, 0x3F800000, 0x3CE0084};
-u16 D_80801F70_chwaspnestgame[8] = {0x85F, 0x76B, 0x76C, 0x76D, 0x18, 0x14, 0x10, 0x0};
-void *D_80801F80_chwaspnestgame = (void *) 0x015801E3;
-static u32 D_80801F80_chwaspnestgame_rest[17] = {0x1,
-                                                 0x0,
-                                                 (u32) func_8080047C_chwaspnestgame,
-                                                 (u32) func_80102EC0,
-                                                 (u32) func_8010A730,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0,
-                                                 (u32) func_80800400_chwaspnestgame,
-                                                 0x0,
-                                                 0x600000,
-                                                 (u32) func_808002EC_chwaspnestgame,
-                                                 (u32) func_80107C2C,
-                                                 0x80002402,
-                                                 (u32) func_80800724_chwaspnestgame,
-                                                 0x0};
-void *D_80801FC8_chwaspnestgame = (void *) 0x01C201E4;
-static u32 D_80801FC8_chwaspnestgame_rest[17] = {0x85F0001,
-                                                 (u32) &D_80801F30_chwaspnestgame,
-                                                 (u32) func_80801A10_chwaspnestgame,
-                                                 (u32) func_80102EC0,
-                                                 (u32) func_801018A4,
-                                                 0x0,
-                                                 0x3F800000,
-                                                 0x0,
-                                                 0x104,
-                                                 (u32) func_808019D4_chwaspnestgame,
-                                                 (u32) func_80108ED0,
-                                                 0x0,
-                                                 (u32) func_80801954_chwaspnestgame,
-                                                 (u32) func_80107C2C,
-                                                 0x80200000,
-                                                 (u32) func_80801B9C_chwaspnestgame,
-                                                 0x0};
-u8 D_80802010_chwaspnestgame[20] = {0x2,  0x6,  0x0, 0x13, 0x4,  0x9B, 0x0, 0x1, 0x3, 0xE8,
-                                    0x17, 0x70, 0x0, 0x16, 0x27, 0x10, 0x0, 0x7, 0x0, 0x0};
-u8 D_80802024_chwaspnestgame[20] = {0x0, 0x13, 0x6, 0xE,  0x0, 0x1,  0x3, 0xE8, 0x17, 0x70,
-                                    0x0, 0xD,  0x1, 0x99, 0x1, 0xB3, 0x0, 0x0,  0x0,  0x0};
-u8 D_80802038_chwaspnestgame[12] = {0x0, 0x13, 0x4,  0x1F, 0x0, 0x1,
-                                    0x3, 0xE8, 0x17, 0x70, 0x0, 0x0};
-u8 D_80802044_chwaspnestgame[36] = {0x1, 0x10, 0x0, 0x1D, 0x8, 0x21, 0x0, 0x2B, 0x2, 0x0, 0x2, 0x80,
-                                    0x0, 0x22, 0x1, 0x80, 0x2, 0x0,  0x4, 0x80, 0x5, 0x0, 0x0, 0x15,
-                                    0x0, 0x0,  0x0, 0x80, 0x0, 0x33, 0x0, 0x3,  0x0, 0x0, 0x0, 0x0};
-u8 D_80802068_chwaspnestgame[20] = {0x0, 0x13, 0x6, 0xF,  0x0, 0x1,  0x3, 0xE8, 0x17, 0x70,
-                                    0x0, 0xD,  0x0, 0xD9, 0x0, 0xF3, 0x0, 0x0,  0x0,  0x0};
-u8 D_8080207C_chwaspnestgame[20] = {0x0, 0x13, 0x6, 0x10, 0x0, 0x1,  0x3, 0xE8, 0x17, 0x70,
-                                    0x0, 0xD,  0x0, 0xF3, 0x1, 0x19, 0x0, 0x0,  0x0,  0x0};

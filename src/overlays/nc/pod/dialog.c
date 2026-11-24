@@ -1,5 +1,3 @@
-// Conversation camera of the pod system: frames player and NPC from their bounding boxes in one of
-// shot types 0..9, refines framing iteratively, keeps line of sight and moves along an eased arc.
 #include "common.h"
 
 typedef struct {
@@ -53,7 +51,6 @@ typedef struct {
     f32 unk4;
     f32 unk8;
 } PodDialogEntry;
-extern PodDialogEntry D_80802A40_ncpoddialog[];
 typedef struct {
     u8 pad_0[0x211];
     s8 local_0;
@@ -174,6 +171,12 @@ s32 ncpoddialog_entrypoint_11();
 s32 func_808015CC_ncpoddialog();
 extern void func_8080189C_ncpoddialog(f32 *);
 void func_808023B4_ncpoddialog();
+
+// TU-NOTE: this overlay's .data is defined here in C; values are taken from the ROM.
+// Camera offsets (x, y, z) per framing step: 1/2 shift x, 3/4 shift y, 5/6 zoom z.
+PodDialogEntry D_80802A40_ncpoddialog[8] ={0.0f, 0.0f,    0.0f, 5.0f, 0.0f,   0.0f,  -5.0f, 0.0f,
+                                            0.0f, 0.0f,    5.0f, 0.0f, 0.0f,   -5.0f, 0.0f,  0.0f,
+                                            0.0f, -2e+01f, 0.0f, 0.0f, 2e+01f, 0.0f,  0.0f,  0.0f};
 
 // Writes the aim point of participant idx (position plus a height offset) to out.
 void func_80800000_ncpoddialog(PodDialogPositions *dialog, s32 idx, f32 *out)
@@ -1179,9 +1182,3 @@ s32 query;
     }
     return 0;
 }
-
-// TU-NOTE: this overlay's .data is defined here in C; values are taken from the ROM.
-// Camera offsets (x, y, z) per framing step: 1/2 shift x, 3/4 shift y, 5/6 zoom z.
-PodDialogEntry D_80802A40_ncpoddialog[8] ={0.0f, 0.0f,    0.0f, 5.0f, 0.0f,   0.0f,  -5.0f, 0.0f,
-                                            0.0f, 0.0f,    5.0f, 0.0f, 0.0f,   -5.0f, 0.0f,  0.0f,
-                                            0.0f, -2e+01f, 0.0f, 0.0f, 2e+01f, 0.0f,  0.0f,  0.0f};

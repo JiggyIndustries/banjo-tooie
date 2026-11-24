@@ -1,78 +1,57 @@
-// Drone mode "slide": the player is forced down a slippery slope with limited steering and
-// dust; it ends on non-slippery ground or in water, and A jumps off after a 1 s lock.
-#include "common.h"
-#include "overlays/ba/playerstate.h"
-extern void baphysics_set_target_horizontal_velocity(Actor *a0, f32 a1);
-extern void func_8009D658(Actor *a0);
+#include "bs/drone/slide.h"
 
-extern f32 yaw_get(PlayerState *);
-extern f32 ml_normalizeAngle_f(f32);
-extern void baphysics_set_target_yaw(PlayerState *, f32);
-extern f32 bastick_distance(PlayerState *);
-extern f32 bastick_getAngleRelativeToBanjo(PlayerState *);
-extern f32 func_800F1DCC(f32, f32);
-extern f32 func_800F0DC0(f32, f32);
-extern f32 func_8009BB18(PlayerState *);
-extern f32 time_getDelta(void);
-extern void func_800A4DA4(PlayerState *, s32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void yaw_setIdeal(void *, f32);
-extern void func_8009BF5C(void *, f32);
+void func_808001F4_bsdroneslide(PlayerState *player, f32 slope_yaw);
 
-int func_80800000_bsdroneslide(Actor *player, s32 anim_id, f32 anim_duration)
-{
-    extern void baanim_playForDuration_loopSmooth(Actor * a0, s32 a1, f32 a2);
-    extern void func_8009BFE4(Actor * a0, s32 a1, s32 a2);
-    extern void func_8009FFD8(Actor * a0, s32 a1, s32 a2, s32 a3, s32 a4);
-    baanim_playForDuration_loopSmooth(player, anim_id, anim_duration);
-    func_8009FFD8(player, 1, 1, 3, 3);
-    func_8009BFE4(player, 0x44480000, 0x41000000);
-    baphysics_set_target_horizontal_velocity(player, 0);
-    func_8009D658(player);
-    _batimer_set(player, 10, 0x3F800000);
+void func_80800000_bsdroneslide(PlayerState *self, s32 anim, f32 duration) {
+    baanim_playForDuration_loopSmooth(self, anim, duration);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
+    func_8009BFE4(self, 800.0f, 8.0f);
+    baphysics_set_target_horizontal_velocity(self, 0.0f);
+    func_8009D658(self);
+    _batimer_set(self, 0xA, 1.0f);
 }
 
-void func_80800080_bsdroneslide(Actor *player, s32 facing)
-{
-    f32 anim_duration;
-    s32 anim_id;
+void func_80800080_bsdroneslide(PlayerState *self, s32 arg1) {
+    f32 duration;
+    s32 anim;
 
-    switch (facing) {
+    switch (arg1) {
         case 1:
-            _badata_entrypoint_13(player, &anim_id, &anim_duration);
-            func_80800000_bsdroneslide(player, anim_id, anim_duration);
+            _badata_entrypoint_13(self, &anim, &duration);
+            func_80800000_bsdroneslide(self, anim, duration);
             break;
         case 2:
-            _badata_entrypoint_12(player, &anim_id, &anim_duration);
-            func_80800000_bsdroneslide(player, anim_id, anim_duration);
+            _badata_entrypoint_12(self, &anim, &duration);
+            func_80800000_bsdroneslide(self, anim, duration);
+            break;
     }
-    *(s8 *) ((char *) player + 0x190) = (s8) facing;
+    self->unk190.bytes[0] = arg1;
 }
 
-int func_80800110_bsdroneslide(s32 player, s32 slope_angle, s32 slope_yaw)
-{
-    f32 normal[3];
-    func_800963C0(player, normal);
-    func_800F1988(normal, slope_angle, slope_yaw);
+s32 func_80800110_bsdroneslide(PlayerState *self, f32 *arg1, f32 *arg2) {
+    f32 sp1C[3];
+
+    func_800963C0(self, sp1C);
+    return func_800F1988(sp1C, arg1, arg2);
 }
 
-// Start sliding: face up or down the slope depending on the player yaw.
-void bsdroneslide_entrypoint_0(PlayerState *player)
-{
-    f32 yaw_diff;
-    s32 slope_angle;
-    f32 slope_yaw;
-    s32 facing;
-    *((u8 *) player + 0x190) = 0;
-    facing = 1;
-    if (func_8008E148(player)) {
-        func_80800110_bsdroneslide(player, &slope_angle, &slope_yaw);
-        yaw_diff = ml_normalizeAngle_f(yaw_get(player) - slope_yaw);
-        if (yaw_diff < 90.0f || yaw_diff > 270.0f)
-            facing = 2;
-        baphysics_set_target_yaw(player, slope_yaw);
+void bsdroneslide_entrypoint_0(PlayerState *self) {
+    f32 angle;
+    f32 sp30;
+    f32 yaw;
+    s32 mode;
+
+    self->unk190.bytes[0] = 0;
+    mode = 1;
+    if (func_8008E148(self) != 0) {
+        func_80800110_bsdroneslide(self, &sp30, &yaw);
+        angle = ml_normalizeAngle_f(yaw_get(self) - yaw);
+        if ((angle < 90.0f) || (270.0f < angle)) {
+            mode = 2;
+        }
+        baphysics_set_target_yaw(self, yaw);
     }
-    func_80800080_bsdroneslide(player, facing);
+    func_80800080_bsdroneslide(self, mode);
 }
 
 // Steer the slide yaw with the stick (max 60 degrees).
@@ -99,43 +78,42 @@ void func_808001F4_bsdroneslide(PlayerState *player, f32 slope_yaw)
     func_800A4DA4(player, 8);
 }
 
-void bsdroneslide_entrypoint_1(void *player)
-{
-    s32 next_state;
-    f32 slope_yaw;
-    f32 slope_angle;
-    next_state = 0;
-    func_8009D658(player);
-    _batimer_decrement(player, 10);
-    if (func_8008E148(player)) {
-        if (func_80800110_bsdroneslide(player, &slope_angle, &slope_yaw)) {
-            if (*((u8 *) player + 0x190) == 1) {
-                yaw_setIdeal(player, slope_yaw + 180.0f);
-                func_8009BF5C(player, -slope_angle);
+void bsdroneslide_entrypoint_1(PlayerState *self) {
+    BanjoStateId next_state;
+    f32 yaw;
+    f32 sp2C;
+
+    next_state = BS_STATE_0_INVALID;
+    func_8009D658(self);
+    _batimer_decrement(self, 0xA);
+    if (func_8008E148(self) != 0) {
+        if (func_80800110_bsdroneslide(self, &sp2C, &yaw) != 0) {
+            if (self->unk190.bytes[0] == 1) {
+                yaw_setIdeal(self, yaw + 180.0f);
+                func_8009BF5C(self, -sp2C);
             } else {
-                yaw_setIdeal(player, slope_yaw);
-                func_8009BF5C(player, slope_angle);
+                yaw_setIdeal(self, yaw);
+                func_8009BF5C(self, sp2C);
             }
-            baphysics_set_target_horizontal_velocity(
-                player, ml_map_f(slope_angle, 20.0f, 60.0f, 550.0f, 700.0f));
-            func_808001F4_bsdroneslide(player, slope_yaw);
-        } else
-            baphysics_set_target_horizontal_velocity(player, 500.0f);
-        _badust_entrypoint_7(player);
-    } else
-        next_state = _badata_entrypoint_24(player);
-    if (player_inWater(player))
-        next_state = _badata_entrypoint_24(player);
-    if (_batimer_isZero(player, 10) && bakey_pressed(player, 8))
-        next_state = _badata_entrypoint_25(player);
-    bs_setState(player, next_state);
+            baphysics_set_target_horizontal_velocity(self, ml_map_f(sp2C, 20.0f, 60.0f, 550.0f, 700.0f));
+            func_808001F4_bsdroneslide(self, yaw);
+        } else {
+            baphysics_set_target_horizontal_velocity(self, 500.0f);
+        }
+        _badust_entrypoint_7(self);
+    } else {
+        next_state = _badata_entrypoint_24(self);
+    }
+    if (player_inWater(self) != 0) {
+        next_state = _badata_entrypoint_24(self);
+    }
+    if ((_batimer_isZero(self, 0xA) != 0) && (bakey_pressed(self, BUTTON_A) != 0)) {
+        next_state = _badata_entrypoint_25(self);
+    }
+    bs_setState(self, next_state);
 }
 
-s32 bsdroneslide_entrypoint_2(Actor *this)
-{
-    Actor *actor;
-    func_8009BF5C(this, 0);
-    // Matching: extra copy of this is needed for the match.
-    actor = this;
-    func_800A4E30(actor);
+void bsdroneslide_entrypoint_2(PlayerState *self) {
+    func_8009BF5C(self, 0.0f);
+    func_800A4E30(self);
 }

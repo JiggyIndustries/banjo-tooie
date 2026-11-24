@@ -1,332 +1,297 @@
-// Binary stream reader/writer for level setup files: tag matching and typed value/array reads.
-#include "common.h"
+#include "gs/maker.h"
 
-// Level setup stream. Modes: 2 = asset, 3 = memory, 4 = growable write buffer.
-extern s32 *heap_alloc(s32);
-typedef struct {
-    s32 pad_0;
-    u8 *source;
-    u8 *start;
-    u8 *current;
-    u8 *end;
-    s32 mode;
-} MakerStream30;
-extern void *heap_realloc(void *, s32);
-
-typedef struct {
-    u8 pad_0[0x14];
-    s32 mode;
-    s32 peeked_tag;
-} MakerSelectionState;
-
-// Free the stream; asset streams release their asset.
-int gsmaker_entrypoint_0(Actor *stream)
-{
-    if (*(s32 *) ((char *) stream + 0x14) == 2) {
-        func_800D721C(*(s16 *) ((char *) stream + 0x20), 0);
-        func_800D70F8(*(s16 *) ((char *) stream + 0x20), 0);
-        func_800D6CEC(*(s16 *) ((char *) stream + 0x20));
+//file close
+void gsmaker_entrypoint_0(File* arg0) {
+    if (arg0->mode == FILE_MODE_2_FROM_ASSET) {
+        func_800D721C(arg0->unk20, 0);
+        func_800D70F8(arg0->unk20, 0);
+        func_800D6CEC(arg0->unk20);
     }
-    heap_free(stream);
+    heap_free(arg0);
 }
 
-// Open an asset stream (mode 2); NULL if the asset does not load.
-u8 *gsmaker_entrypoint_1(s32 asset_id)
-{
-    s32 data;
-    u8 *stream;
+//File open
+File* gsmaker_entrypoint_1(s32 asset_id) {
+    File* this;
 
-    stream = heap_alloc(0x24);
-    if (stream == NULL) {
+    this = (File*)heap_alloc(sizeof(File));
+
+    if (this == NULL) {
         return NULL;
     }
-    *(s32 *) ((s8 *) stream + 0x14) = 2;
-    *(s32 *) ((s8 *) stream + 0x18) = -1;
-    *(s32 *) ((s8 *) stream + 0x1C) = -1;
-    *(s16 *) ((s8 *) stream + 0x20) = (s16) asset_id;
-    data = asset_load(*(s16 *) ((s8 *) stream + 0x20));
-    *(s32 *) ((s8 *) stream + 0) = data;
-    *(s32 *) ((s8 *) stream + 4) = data;
+
+    this->mode = FILE_MODE_2_FROM_ASSET;
+    this->last_expected = -1;
+    this->unk1C = -1;
+    this->unk20 = asset_id;
+    this->asset_base_ptr = asset_load(this->unk20);
+    this->asset_current_ptr = this->asset_base_ptr;
     func_800D70D0(1);
     func_800D71F4(1);
-    if (*(s32 *) ((s8 *) stream + 0) != 0) {
-        return stream;
+    if (this->asset_base_ptr != NULL) {
+        return this;
     }
-    heap_free(stream);
+
+    heap_free(this);
     return NULL;
 }
 
-// Open the setup stream of a map (asset id map + 0x955).
-s32 gsmaker_entrypoint_2(s32 map)
-{
-    gsmaker_entrypoint_1(map + 0x955);
+//file_openMap
+File* gsmaker_entrypoint_2(s32 map_id) {
+    return gsmaker_entrypoint_1(map_id + 0x955);
 }
 
-s32 gsmaker_entrypoint_3(s32 base, s32 offset)
+//file_openWithBaseIndex
+File* gsmaker_entrypoint_3(s32 arg0, s32 arg1)
 {
-    s32 asset_id = base + offset;
-    gsmaker_entrypoint_1(asset_id);
+    return gsmaker_entrypoint_1(arg0 + arg1);
 }
 
-// Open a read stream over a memory block (mode 3).
-s32 *gsmaker_entrypoint_4(s32 data, s32 size)
-{
-    s32 *stream = heap_alloc(0x24);
-    stream[5] = 3;
-    stream[6] = -1;
-    stream[7] = -1;
-    stream[2] = data;
-    stream[3] = data;
-    stream[4] = data + size;
+//file_openFromMem
+File* gsmaker_entrypoint_4(void* ptr, s32 size) {
+    File* this;
+
+    this = (File*)heap_alloc(sizeof(File));
+    this->mode = FILE_MODE_3_FROM_MEMORY;
+    this->last_expected = -1;
+    this->unk1C = -1;
+    this->base_ptr = ptr;
+    this->current_ptr = this->base_ptr;
+    this->end_ptr = (u8*)this->base_ptr + size;
+
+    return this;
 }
 
-// Open a growable write stream (mode 4), initial buffer 0x20 bytes.
-u8 *gsmaker_entrypoint_5(void)
-{
-    u8 *stream;
-    u8 *buffer;
+//file_allocNew
+File* gsmaker_entrypoint_5(void) {
+    File* this;
 
-    stream = heap_alloc(0x24);
-    *(s32 *) ((s8 *) stream + 0x14) = 4;
-    *(s32 *) ((s8 *) stream + 0x18) = -1;
-    *(s32 *) ((s8 *) stream + 0x1C) = -1;
-    buffer = heap_alloc(0x20);
-    *(u8 **) ((s8 *) stream + 8) = buffer;
-    *(u8 **) ((s8 *) stream + 0xC) = buffer;
-    *(s32 *) ((s8 *) stream + 0x10) = (s32) (buffer + 0x20);
-    return stream;
+    this = (File*)heap_alloc(sizeof(File));
+    this->mode = FILE_MODE_4_ALLOCATED;
+    this->last_expected = -1;
+    this->unk1C = -1;
+    this->base_ptr = heap_alloc(0x20);
+    this->current_ptr = this->base_ptr;
+    this->end_ptr = (u8*)this->base_ptr + FILE_DEFAULT_SIZE;
+
+    return this;
 }
 
-// Take the written data out of a write stream and free the stream.
-void gsmaker_entrypoint_6(void *stream, void **out_data, s32 *out_size)
-{
-    s32 size;
-    // Matching: the 64-bit mask is needed for the match.
-    size = (*(s32 *) ((char *) stream + 0xC) - *(s32 *) ((char *) stream + 0x8)) &
-           0xFFFFFFFFFFFFFFFFu;
-    *out_size = size;
-    *out_data = heap_realloc(*(void **) ((char *) stream + 0x8), size);
-    *(s32 *) ((char *) stream + 0x8) = 0;
-    gsmaker_entrypoint_0(stream);
+//File Realloc
+void gsmaker_entrypoint_6(File* file, void** arg1, s32* size) {
+    *size = ((u32)file->current_ptr - (u32)file->base_ptr);
+    *arg1 = heap_realloc(file->base_ptr, *size);
+    file->base_ptr = NULL;
+    gsmaker_entrypoint_0(file);
 }
 
-void gsmaker_entrypoint_13();
-
-// Read (modes 2, 3) or write (mode 4) one byte.
-void gsmaker_entrypoint_7(s32 stream, s32 buf)
+//File Get Byte
+void gsmaker_entrypoint_7(File* file, u8* dst)
 {
-    gsmaker_entrypoint_13(stream, buf, 0x1);
+    gsmaker_entrypoint_13(file, dst,0x1);
 }
 
-int gsmaker_entrypoint_8(int stream, int buf, int count)
+//File getNum Bytes
+void gsmaker_entrypoint_8(File* file, u8* dst, s32 cnt)
 {
-    while (count > 0) {
-        gsmaker_entrypoint_7(stream, buf);
-        count--;
-        buf++;
+    while (cnt > 0) {
+        gsmaker_entrypoint_7(file, dst);
+        cnt--;
+        dst++;
+    }
+}
+//File Get Float
+void gsmaker_entrypoint_9(File* file,f32* dst)
+{
+    gsmaker_entrypoint_13(file, dst,0x4);
+}
+
+//FilegetNumFloat
+void gsmaker_entrypoint_10(File* file, f32* dst, s32 cnt) {
+    while (cnt > 0) {
+        gsmaker_entrypoint_9(file, dst);
+        cnt--;
+        dst++;
     }
 }
 
-void gsmaker_entrypoint_9(s32 stream, s32 buf)
+//file_getWord
+void gsmaker_entrypoint_11(File* file, s32* dst)
 {
-    gsmaker_entrypoint_13(stream, buf, 0x4);
+    gsmaker_entrypoint_13(file, dst,0x4);
 }
 
-void gsmaker_entrypoint_10(s32 stream, s32 buf, s32 count)
-{
-    while (count > 0) {
-        gsmaker_entrypoint_9(stream, buf);
-        count--;
-        buf += 4;
+//File Get NumWords
+void gsmaker_entrypoint_12(File* file, s32* dst, s32 cnt) {
+    while (cnt > 0) {
+        gsmaker_entrypoint_11(file, dst);
+        cnt--;
+        dst++;
     }
 }
 
-void gsmaker_entrypoint_11(s32 stream, s32 buf)
-{
-    gsmaker_entrypoint_13(stream, buf, 0x4);
-}
+//File Read
+void gsmaker_entrypoint_13(File* file, void* dst, s32 len) {
+    u32 curr_offset;
+    u32 capacity;
+    void* new_base_ptr;
 
-s32 gsmaker_entrypoint_12(s32 stream, s32 buf, s32 count)
-{
-    while (count > 0) {
-        gsmaker_entrypoint_11(stream, buf);
-        count--;
-        buf += 4;
+    if (file->mode == FILE_MODE_2_FROM_ASSET) {
+        rare_memcpy(dst, file->asset_current_ptr, len);
+        file->asset_current_ptr = (void*)((u32)file->asset_current_ptr + len);
     }
-}
+    else if (file->mode == FILE_MODE_3_FROM_MEMORY) {
+        rare_memcpy(dst, file->current_ptr, len);
+        file->current_ptr = (void*)((u32)file->current_ptr + len);
+    }
+    else if (file->mode == FILE_MODE_4_ALLOCATED) { // why does it write in read function?
+        if ((u8*)file->end_ptr < (u8*)file->current_ptr + len) {
+            curr_offset = (u8*)file->current_ptr - (u8*)file->base_ptr;
+            capacity = ((u8*)file->end_ptr - (u8*)file->base_ptr) * 2;
 
-// Copy size bytes between buf and the stream; mode 4 doubles its buffer until the data fits.
-void gsmaker_entrypoint_13(MakerStream30 *stream, u8 *buf, s32 size)
-{
-    s32 used;
-    s32 capacity;
-    if (stream->mode == 2) {
-        rare_memcpy(buf, stream->source, size);
-        stream->source += size;
-    } else if (stream->mode == 3) {
-        rare_memcpy(buf, stream->current, size);
-        stream->current += size;
-    } else if (stream->mode == 4) {
-        if (stream->end < stream->current + size) {
-            capacity = (stream->end - stream->start) * 2;
-            used = stream->current - stream->start;
-            while (stream->start + capacity < stream->current + size)
+            while (((u8*)file->base_ptr + capacity) < ((u8*)file->current_ptr + len)) {
                 capacity *= 2;
-            stream->start = heap_realloc(stream->start, capacity);
-            stream->current = stream->start + used;
-            stream->end = stream->start + capacity;
+            }
+
+            new_base_ptr = heap_realloc(file->base_ptr, capacity);
+            file->base_ptr = new_base_ptr;
+            file->current_ptr = (u8*)new_base_ptr + curr_offset;
+            file->end_ptr = (u8*)new_base_ptr + capacity;
         }
-        rare_memcpy(stream->current, buf, size);
-        stream->current += size;
+
+        rare_memcpy(file->current_ptr, dst, len);
+        file->current_ptr = (u8*)file->current_ptr + len;
     }
 }
 
-void gsmaker_entrypoint_14(s32 stream, s32 buf)
+//file get short
+void gsmaker_entrypoint_14(File* file, void* dst)
 {
-    gsmaker_entrypoint_13(stream, buf, 0x2);
+    gsmaker_entrypoint_13(file, dst,0x2);
 }
-
-void gsmaker_entrypoint_15(int stream, int buf, int count)
+//File get num shorts
+void gsmaker_entrypoint_15(File* file, s16* dst, s32 cnt)
 {
-    while (count > 0) {
-        gsmaker_entrypoint_14(stream, buf);
-        count--;
-        buf += 2;
-    }
-}
-
-// Tag match with one-tag lookahead. Returns 1 if the next tag is `tag`.
-// Matching: old-style (K&R) definition.
-s32 gsmaker_entrypoint_16(stream, tag)
-MakerSelectionState *stream;
-s32 tag;
-{
-    u8 read_tag;
-    read_tag = tag;
-    if (stream->mode == 1 || stream->mode == 4) {
-        gsmaker_entrypoint_7(stream, &read_tag);
-        return 1;
-    }
-    if (stream->peeked_tag == -1) {
-        gsmaker_entrypoint_7(stream, &read_tag);
-        if (tag == read_tag)
-            return 1;
-        stream->peeked_tag = read_tag;
-        return 0;
-    }
-    if (tag == stream->peeked_tag) {
-        stream->peeked_tag = -1;
-        return 1;
-    }
-    return 0;
-}
-
-// 17..25: expect `tag`, then read/write a value (17, 19, 21, 24) or an array (18, 20, 22, 23, 25).
-int gsmaker_entrypoint_17(s32 stream, s32 tag, s32 buf)
-{
-    if (!gsmaker_entrypoint_16(stream, tag)) {
-        return 0;
-    }
+    while (cnt > 0)
     {
-        gsmaker_entrypoint_7(stream, buf);
-        return 1;
+        gsmaker_entrypoint_14(file, dst);
+        cnt--;
+        dst++;
     }
 }
+//file_isNextByteExpected
+s32 gsmaker_entrypoint_16(File* file, s32 expected) {
+    u8 saved_expected;
 
-s32 gsmaker_entrypoint_18(enum gsworld_map_e stream, enum gsworld_exit_e tag, s32 buf,
-                          s32 count)
+    saved_expected = expected;
+
+    if ((file->mode == FILE_MODE_1_UNKNOWN) || (file->mode == FILE_MODE_4_ALLOCATED)) {
+        gsmaker_entrypoint_7(file, &saved_expected);
+        return TRUE;
+    }
+
+    if (file->last_expected == -1) {
+        gsmaker_entrypoint_7(file, &saved_expected);
+
+        if (expected == saved_expected) {
+            return TRUE;
+        }
+
+        file->last_expected = saved_expected;
+        return FALSE;
+    }
+
+    if (expected == file->last_expected) {
+        file->last_expected = -1;
+        return TRUE;
+    }
+
+    return FALSE;
+}
+//file_getByte_ifExpected
+s32 gsmaker_entrypoint_17(File* file, s32 expected, u8* dst)
 {
-    // Matching: the extra copy of buf is needed for the match.
-    s32 buf_copy;
-    buf_copy = buf;
-    if (!gsmaker_entrypoint_16(stream, tag, buf_copy, count)) {
+    if (gsmaker_entrypoint_16(file, expected) == 0) {
         return 0;
     }
-    gsmaker_entrypoint_8(stream, buf_copy, count);
+    gsmaker_entrypoint_7(file, dst);
     return 1;
 }
 
-int gsmaker_entrypoint_19(s32 stream, s32 tag, s32 buf)
+//file_getNBytes_ifExpected
+s32 gsmaker_entrypoint_18(File* file, s32 expected, void* dst, s32 cnt)
 {
-    if (!gsmaker_entrypoint_16(stream, tag)) {
+    if (gsmaker_entrypoint_16(file, expected) == 0) {
         return 0;
     }
+    gsmaker_entrypoint_8(file, dst, cnt);
+    return 1;
+}
+//file_getFloat_ifExpected
+s32 gsmaker_entrypoint_19(File* file, s32 expected, f32* dst)
+{
+    if (gsmaker_entrypoint_16(file, expected) == 0)
     {
-        gsmaker_entrypoint_9(stream, buf);
-        return 1;
-    }
-}
-
-s32 gsmaker_entrypoint_20(enum gsworld_map_e stream, enum gsworld_exit_e tag, s32 buf,
-                          s32 count)
-{
-    // Matching: the extra copy of buf is needed for the match.
-    s32 buf_copy;
-    buf_copy = buf;
-    if (!gsmaker_entrypoint_16(stream, tag, buf_copy, count)) {
         return 0;
     }
-    gsmaker_entrypoint_10(stream, buf_copy, count);
+    gsmaker_entrypoint_9(file, dst);
+    return 1;
+}
+//file_getNFloats_ifExpected
+s32 gsmaker_entrypoint_20(File* file, s32 expected, f32* dst, s32 cnt)
+{
+    if (gsmaker_entrypoint_16(file, expected) == 0) {
+        return 0;
+    }
+    gsmaker_entrypoint_10(file, dst, cnt);
+    return 1;
+}
+//file_getWord_ifExpected
+s32 gsmaker_entrypoint_21(File* file, s32 expected, void* dst)
+{
+    if (gsmaker_entrypoint_16(file, expected) == 0) {
+        return 0;
+    }
+    gsmaker_entrypoint_11(file, dst);
     return 1;
 }
 
-int gsmaker_entrypoint_21(s32 stream, s32 tag, s32 buf)
+//file_getNWords_ifExpected
+s32 gsmaker_entrypoint_22(File* file, s32 expected, s32* dst, s32 cnt)
 {
-    if (!gsmaker_entrypoint_16(stream, tag)) {
+    if (gsmaker_entrypoint_16(file, expected) == 0) {
         return 0;
     }
-    {
-        gsmaker_entrypoint_11(stream, buf);
-        return 1;
-    }
-}
-
-s32 gsmaker_entrypoint_22(enum gsworld_map_e stream, enum gsworld_exit_e tag, s32 buf,
-                          s32 count)
-{
-    // Matching: the extra copy of buf is needed for the match.
-    s32 buf_copy;
-    buf_copy = buf;
-    if (!gsmaker_entrypoint_16(stream, tag, buf_copy, count)) {
-        return 0;
-    }
-    gsmaker_entrypoint_12(stream, buf_copy, count);
+    gsmaker_entrypoint_12(file, dst, cnt);
     return 1;
 }
 
-s32 gsmaker_entrypoint_23(enum gsworld_map_e stream, enum gsworld_exit_e tag, s32 buf,
-                          s32 size)
+//file_get_ifExpected
+s32 gsmaker_entrypoint_23(File* file, s32 expected, void* dst, s32 len)
 {
-    // Matching: the extra copy of buf is needed for the match.
-    s32 buf_copy;
-    buf_copy = buf;
-    if (!gsmaker_entrypoint_16(stream, tag, buf_copy, size)) {
+    if (gsmaker_entrypoint_16(file, expected) == 0) {
         return 0;
     }
-    gsmaker_entrypoint_13(stream, buf_copy, size);
+    gsmaker_entrypoint_13(file, dst, len);
+    return 1;
+}
+//file_getShort_ifExpected
+s32 gsmaker_entrypoint_24(File* file, s32 expected, s16* dst)
+{
+    if (gsmaker_entrypoint_16(file, expected) == 0) {
+        return 0;
+    }
+    gsmaker_entrypoint_14(file, dst);
     return 1;
 }
 
-int gsmaker_entrypoint_24(s32 stream, s32 tag, s32 buf)
-{
-    if (!gsmaker_entrypoint_16(stream, tag)) {
-        return 0;
+//file_getNShorts_ifExpected
+s32 gsmaker_entrypoint_25(File* file, s32 expected, s16* dst, s32 cnt) {
+    if (!gsmaker_entrypoint_16(file, expected)) {
+        return FALSE;
     }
-    {
-        gsmaker_entrypoint_14(stream, buf);
-        return 1;
+    else {
+        gsmaker_entrypoint_15(file, dst, cnt);
+        return TRUE;
     }
-}
-
-s32 gsmaker_entrypoint_25(enum gsworld_map_e stream, enum gsworld_exit_e tag, s32 buf,
-                          s32 count)
-{
-    // Matching: the extra copy of buf is needed for the match.
-    s32 buf_copy;
-    buf_copy = buf;
-    if (!gsmaker_entrypoint_16(stream, tag, buf_copy, count)) {
-        return 0;
-    }
-    gsmaker_entrypoint_15(stream, buf_copy, count);
-    return 1;
 }

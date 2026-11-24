@@ -1,8 +1,4 @@
-// Lifecycle hooks of the baddie population (chbaddie DLL, called from core2/1E7F4D0): init, map
-// start (zone bounds, cube props, actor pools, auto-baddies), free, and the deferred-call flush.
-#include "common.h"
-
-// TU-NOTE: the overlay's .data is defined in C here, values taken from the ROM.
+#include "ch/bad/dieDll.h"
 
 typedef struct {
     void *func;
@@ -14,34 +10,31 @@ typedef struct {
     u8 count;
 } BaddieCallQueue;
 
-// Init: clears the state.
-void chbaddieDll_entrypoint_0(s32 state)
+void chbaddieDll_entrypoint_0(D_80127110_Data* arg0)
 {
-    *(u8 *) (state + 4) = 0;
-    *(u8 *) (state + 5) = 1;
+    arg0->unk4 = 0;
+    arg0->unk5 = 1;
 }
 
-// Map start: sets up zone bounds, cube grid and actor pools; spawns auto-baddies.
-void chbaddieDll_entrypoint_1(u8 *state)
+void chbaddieDll_entrypoint_1(D_80127110_Data* arg0)
 {
-    *(s8 *) ((s8 *) state + 4) = 0;
+    arg0->unk4 = 0;
     func_800CB9B4();
     func_800BDD00();
     func_800FF390();
-    if (func_8001E204() == 0) {
+    if (!func_8001E204()) {
         func_800BDCB8();
         _suautobaddies_entrypoint_0();
     }
 }
 
-// Frees the actor pools and the heap block held in the state.
-void chbaddieDll_entrypoint_2(u8 *state)
+void chbaddieDll_entrypoint_2(D_80127110_Data* arg0)
 {
     func_800FF564();
     func_800CB9D8();
-    heap_free(*(s32 *) ((s8 *) state + 0));
-    *(s32 *) ((s8 *) state + 0) = 0;
-    *(s8 *) ((s8 *) state + 4) = 0;
+    heap_free(arg0->unk0);
+    arg0->unk0 = NULL;
+    arg0->unk4 = 0;
 }
 
 // Runs the deferred calls queued by diesetup.c (up to 6 int args each), then empties the queue.

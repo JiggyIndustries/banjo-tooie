@@ -1,409 +1,385 @@
-// 3D geometry helpers on top of vec3: containment and overlap tests, closest points, plane
-// projection, and ray/segment intersections.
-#include "common.h"
+#include "core2/1EC9740.h"
 
-f32 func_800EFC7C(f32 *param_0, f32 *param_1);
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 z;
-} V_F0130;
-extern float ml_vec3f_magnitude_sq(float *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_getScaledVec3f(f32 *, f32 *, f32);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern f32 ml_vec3f_distance_sq(f32 *param_0, f32 (*param_1)[3]);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-f32 ml_vec3f_magnitude(s32);
-s32 ml_vec3f_is_zero(void);
-extern f32 ml_vec3f_dot_product(s32 param_0, s32 param_1);
-extern void ml_vec3f_translate_scale(s32 param_0, s32 param_1, f32 param_2);
+extern f32 D_80125EB4;
 
-// Vec3 lerp: dst = start + t * (end - start).
-func_800EFE50(f32 *dst, f32 *start, f32 *end, f32 t)
+void func_800EFE50(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
 {
     s32 i;
-    for (i = 0; i < 3; i++) {
-        dst[i] = start[i] + t * (end[i] - start[i]);
+
+	//Loop through all axis
+    for (i = 0; i < 3; i++)
+    {
+        arg0[i] = arg1[i] + ((arg2[i] - arg1[i]) * arg3);
     }
 }
 
-// Point-in-AABB test (strict bounds).
-s32 func_800EFED0(f32 box_min[3], f32 box_max[3], f32 point[3])
+int func_800EFED0(f32* arg0, f32* arg1, f32* arg2)
 {
-    f32 x;
-    s32 inside_copy;
-    f32 y;
-    f32 z;
-    unsigned char inside;
-    x = point[0];
-    inside = 0;
-    if (box_min[0] < x) {
-        inside = 1;
-    }
-    if (inside != 0) {
-        inside = 0;
-        if (x < box_max[0]) {
-            inside = 1;
-        }
-        if (inside != 0) {
-            y = point[1];
-            inside = 0;
-            if (box_min[1] < y) {
-                inside = 1;
-            }
-            if (inside != 0) {
-                inside = 0;
-                if (y < box_max[1]) {
-                    inside = 1;
-                }
-                // Matching: the extra copy is needed for the match.
-                inside_copy = inside;
-                if (inside_copy != 0) {
-                    z = point[2];
-                    inside = 0;
-                    if (box_min[2] < z) {
-                        inside = 1;
-                    }
-                    if (inside != 0) {
-                        inside = 0;
-                        if (z < box_max[2]) {
-                            inside = 1;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    // Matching: needed for the match.
-    if (inside) {
-    }
+    return arg0[0] < arg2[0]
+        && arg2[0] < arg1[0]
+        && arg0[1] < arg2[1]
+        && arg2[1] < arg1[1]
+        && arg0[2] < arg2[2]
+        && arg2[2] < arg1[2];
 }
 
-// Point-in-sphere test.
-s32 position_isWithinRangeOf(f32 *center, f32 radius, f32 *point)
+int position_isWithinRangeOf(f32* arg0, f32 arg1, f32* arg2)
 {
-    f32 delta[3];
-    ml_getdiff_vec3f(delta, point, center);
-    return ml_vec3f_magnitude_sq(delta) <= radius * radius;
+    f32 diff[3];
+    //Get Diff
+    ml_getdiff_vec3f(diff, arg2, arg0);
+    //Compare squared length
+    return ml_vec3f_magnitude_sq(diff) <= (arg1 * arg1);
 }
 
-// Sphere-sphere overlap test.
-s32 func_800F0008(s32 center_a, f32 radius_a, s32 center_b, f32 radius_b)
+int func_800F0008(f32* arg0, f32 arg1, f32* arg2, f32 arg3)
 {
-    f32 delta[3];
+    f32 diff[3];
+    f32 temp_f2;
 
-    ml_getdiff_vec3f(delta, center_a, center_b);
-    return ml_vec3f_magnitude_sq(delta) <= ((radius_a + radius_b) * (radius_a + radius_b));
+    ml_getdiff_vec3f(diff, arg0, arg2);
+    temp_f2 = arg1 + arg3;
+    return ml_vec3f_magnitude_sq(diff) <= (temp_f2 * temp_f2);
 }
 
-// Point-in-circle test in the XZ plane.
-s32 func_800F0064(s32 center, f32 radius, s32 point)
+int func_800F0064(f32* arg0, f32 arg1, f32* arg2)
 {
-    return func_800EFC7C(center, point) < radius * radius;
+    s32 var_v0;
+
+    var_v0 = 0;
+    return func_800EFC7C(arg0, arg2) < (arg1 * arg1);
 }
 
-// Point-in-vertical-cylinder test; the y offsets are relative to center.
-int func_800F00A4(f32 center[3], f32 radius, f32 y_top, f32 y_bottom, f32 point[3])
+int func_800F00A4(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32* arg4)
 {
-    if ((point[1] < (center[1] + y_bottom)) || ((center[1] + y_top) < point[1])) {
+    if ((arg4[1] < (arg0[1] + arg3)) || ((arg0[1] + arg2) < arg4[1]))
+    {
         return 0;
     }
-    return (func_800EFC7C(center, point) < (radius * radius));
+    return func_800EFC7C(arg0, arg4) < (arg1 * arg1);
 }
 
-s32 func_800F0130(V_F0130 *center, s32 radius, V_F0130 *point)
+//ml_vec3w_within_horizontal_distance
+int func_800F0130(s32* arg0, s32 arg1, s32* arg2)
 {
-    s32 d[3];
-    d[0] = point->x - center->x;
-    d[2] = point->z - center->z;
-    return ((d[0] * d[0]) + (d[2] * d[2])) < (radius * radius);
+    s32 diff[3];
+
+    diff[0] = arg2[0] - arg0[0];
+    diff[2] = arg2[2] - arg0[2];
+    return ((diff[0] * diff[0]) + (diff[2] * diff[2])) < (arg1 * arg1);
 }
 
-// Closest point on the infinite line through line_start and line_end.
-void func_800F018C(s32 out, s32 line_start, s32 line_end, float point[3])
+void func_800F018C(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
 {
-    float dir[3];
-    float to_point[3];
-    float len_sq;
-    ml_getdiff_vec3f(dir, line_end, line_start);
-    len_sq = ml_vec3f_magnitude_sq(dir);
-    if (len_sq < 0.01f) {
-        ml_vec3f_copy(out, line_start);
-    } else {
-        len_sq = 1.0f / sqrtf(len_sq);
-        dir[0] *= len_sq;
-        dir[1] *= len_sq;
-        dir[2] *= len_sq;
-        ml_getdiff_vec3f(to_point, point, line_start);
-        ml_getScaledVec3f(out, dir, ml_vec3f_dot_product(to_point, dir));
-        ml_vec3f_add(out, line_start);
+    f32 sp34[3];
+    f32 sp28[3];
+    f32 temp_f0;
+    f32 temp_f2;
+
+    ml_getdiff_vec3f(sp34, arg2, arg1);
+    temp_f0 = ml_vec3f_magnitude_sq(sp34);
+    if (temp_f0 < 0.009999999776f)
+    {
+        ml_vec3f_copy(arg0, arg1);
+        return;
+    }
+    temp_f2 = 1.0f / sqrtf(temp_f0);
+    sp34[0] *= temp_f2;
+    sp34[1] *= temp_f2;
+    sp34[2] *= temp_f2;
+    ml_getdiff_vec3f(sp28, arg3, arg1);
+    ml_getScaledVec3f(arg0, sp34, ml_vec3f_dot_product(sp28, sp34));
+    ml_vec3f_add(arg0, arg1);
+}
+
+void func_800F0274(f32* dst, f32* arg1, f32* arg2, f32* arg3)
+{
+    f32 diff[3];
+    f32 diff2[3];
+    f32 length;
+    f32 dotProduct;
+
+    ml_getdiff_vec3f(diff, arg2, arg1);
+    length = ml_vec3f_magnitude_sq(diff);
+    if (length < 0.009999999776f)
+    {
+        //Copy arg1 into dst
+        ml_vec3f_copy(dst, arg1);
+    }
+    else
+    {
+        length = sqrtf(length);
+        diff[0] *= (1.0f / length);
+        diff[1] *= (1.0f / length);
+        diff[2] *= (1.0f / length);
+        ml_getdiff_vec3f(diff2, arg3, arg1);
+        dotProduct = ml_vec3f_dot_product(diff2, diff);
+        if (dotProduct <= 0.0f)
+        {
+            //Copy arg1 into dst
+            ml_vec3f_copy(dst, arg1);
+            return;
+        }
+        if (length <= dotProduct)
+        {
+            //Copy arg2 into dst
+            ml_vec3f_copy(dst, arg2);
+            return;
+        }
+        //Store Diff*DotProduct in dst
+        ml_getScaledVec3f(dst, diff, dotProduct);
+        //Add arg1 to dst
+        ml_vec3f_add(dst, arg1);
     }
 }
 
-// Closest point on the segment seg_start..seg_end.
-void func_800F0274(f32 *out, f32 *seg_start, f32 *seg_end, f32 *point)
+void func_800F03AC(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
 {
-    f32 dir[3];
-    f32 to_point[3];
-    f32 len;
-    f32 proj;
-    ml_getdiff_vec3f(dir, seg_end, seg_start);
-    len = ml_vec3f_magnitude_sq(dir);
-    if (len < 0.01f) {
-        ml_vec3f_copy(out, seg_start);
-    } else {
-        len = sqrtf(len);
-        proj = 1.0f / len;
-        dir[0] *= proj;
-        dir[1] *= proj;
-        dir[2] *= proj;
-        ml_getdiff_vec3f(to_point, point, seg_start);
-        proj = ml_vec3f_dot_product(to_point, dir);
-        if (proj <= 0.0f) {
-            ml_vec3f_copy(out, seg_start);
-        } else if (len <= proj) {
-            ml_vec3f_copy(out, seg_end);
-        } else {
-            ml_getScaledVec3f(out, dir, proj);
-            ml_vec3f_add(out, seg_start);
+    f32 sp1C[3];
+
+    ml_getdiff_vec3f(sp1C, arg3, arg1);
+    ml_getScaledVec3f(sp1C, arg2, ml_vec3f_dot_product(arg2, sp1C));
+    ml_getdiff_vec3f(arg0, arg3, sp1C);
+}
+
+void func_800F0410(f32* arg0, f32* arg1, f32* arg2)
+{
+    f32 sp54;
+    f32 sp50;
+    f32 temp_f0;
+    f32 sp40[3];
+    f32 sp34[3];
+    f32 sp28[3];
+
+    func_800F0274(sp40, arg1, &arg1[3], arg2);
+    func_800F0274(sp34, &arg1[3], &arg1[6], arg2);
+    func_800F0274(sp28, &arg1[6], arg1, arg2);
+    sp54 = ml_vec3f_distance_sq(sp40, arg2);
+    sp50 = ml_vec3f_distance_sq(sp34, arg2);
+    temp_f0 = ml_vec3f_distance_sq(sp28, arg2);
+    if (sp54 < sp50)
+    {
+        if (temp_f0 < sp54)
+        {
+            ml_vec3f_copy(arg0, sp28);
+        }
+        else
+        {
+            ml_vec3f_copy(arg0, sp40);
         }
     }
-}
-
-// Projects point onto the plane through plane_point with the given normal.
-void func_800F03AC(s32 *out, s32 *plane_point, s32 normal, s32 point)
-{
-    s8 _sfpad[8];
-    s32 offset;
-
-    ml_getdiff_vec3f(&offset, point, plane_point);
-    ml_getScaledVec3f(&offset, normal, ml_vec3f_dot_product(normal, &offset));
-    ml_getdiff_vec3f(out, point, &offset);
-}
-
-// Closest point on the triangle's edges.
-void func_800F0410(f32 *out, f32 *tri, f32 (*point)[3])
-{
-    f32 dist_ab;
-    f32 dist_bc;
-    f32 dist_ca;
-    f32 closest_ab[3];
-    f32 closest_bc[3];
-    f32 closest_ca[3];
-    func_800F0274(closest_ab, tri, tri + 3, point);
-    func_800F0274(closest_bc, tri + 3, tri + 6, point);
-    func_800F0274(closest_ca, tri + 6, tri, point);
-    dist_ab = ml_vec3f_distance_sq(closest_ab, point);
-    dist_bc = ml_vec3f_distance_sq(closest_bc, point);
-    dist_ca = ml_vec3f_distance_sq(closest_ca, point);
-    if (dist_ab < dist_bc) {
-        if (dist_ca < dist_ab) {
-            ml_vec3f_copy(out, closest_ca);
-        } else {
-            ml_vec3f_copy(out, closest_ab);
-        }
-    } else if (dist_ca < dist_bc) {
-        ml_vec3f_copy(out, closest_ca);
-    } else {
-        ml_vec3f_copy(out, closest_bc);
+    else if (temp_f0 < sp50)
+    {
+        ml_vec3f_copy(arg0, sp28);
+    }
+    else
+    {
+        ml_vec3f_copy(arg0, sp34);
     }
 }
 
-// Projects point onto the triangle's plane.
-int func_800F0524(s32 out, s32 tri, s32 point)
+void func_800F0524(f32* arg0, f32* arg1, f32* arg2)
 {
-    f32 edge1[3];
-    f32 edge2[3];
-    f32 normal[3];
-    ml_getdiff_vec3f(edge1, tri + 0xC, tri);
-    ml_getdiff_vec3f(edge2, tri + 0x18, tri);
-    ml_vec3f_cross_product(normal, edge1, edge2);
-    ml_vec3f_normalizeMagnitude(normal);
-    func_800F03AC(out, tri, normal, point);
+    f32 sp3C[3];
+    f32 sp30[3];
+    f32 sp24[3];
+
+    ml_getdiff_vec3f(sp3C, &arg1[3], arg1);
+    ml_getdiff_vec3f(sp30, &arg1[6], arg1);
+    ml_vec3f_cross_product(sp24, sp3C, sp30);
+    ml_vec3f_normalizeMagnitude(sp24);
+    func_800F03AC(arg0, arg1, sp24, arg2);
 }
 
-// Reflects vec about normal.
-void func_800F059C(void *out, void *vec, void *normal)
+void func_800F059C(f32* arg0, f32* arg1, f32* arg2)
 {
-    f32 scaled_normal[3];
-    f32 dot;
-    ml_getScaledVec3f(out, vec, -1.0f);
-    dot = ml_vec3f_dot_product(out, normal);
-    ml_getScaledVec3f(scaled_normal, normal, dot + dot);
-    ml_getdiff_vec3f(out, scaled_normal, out);
+    f32 sp1C[3];
+
+    ml_getScaledVec3f(arg0, arg1, -1.0f);
+    ml_getScaledVec3f(sp1C, arg2, 2.0f * ml_vec3f_dot_product(arg0, arg2));
+    ml_getdiff_vec3f(arg0, sp1C, arg0);
 }
 
-// Ray vs circle in XZ: solves a*t^2 + b*t + c = 0, stores the t values in out_t and
-// returns how many there are.
-int func_800F05F8(f32 *origin, f32 *dir, f32 *center, f32 radius, f32 *out_t)
+s32 func_800F05F8(Vec3f* arg0, Vec3f* arg1, Vec3f* arg2, f32 arg3, f32* arg4)
 {
-    f32 offset[3];
+    Vec3f sp3C;
+    f32 temp_f2; // sp38
+    f32 temp_f14; // sp34
+    f32 temp_f0;
+    f32 var_f18;
+
+    sp3C.f[0] = arg0->f[0] - arg2->f[0];
+    sp3C.f[2] = arg0->f[2] - arg2->f[2];
+    temp_f2 = SQ(arg1->f[0]) + SQ(arg1->f[2]);
+    if (temp_f2 == 0.0f)
+    {
+        return 0;
+    }
+    temp_f14 = 2.0f * (arg1->f[0] * sp3C.f[0] + arg1->f[2] * sp3C.f[2]);
+    var_f18 = SQ(sp3C.f[0]) + SQ(sp3C.f[2]) - SQ(arg3);
+
+    if (SQ(temp_f14) < 4.0f * temp_f2 * (var_f18))
+    {
+        return 0;
+    }
+    temp_f0 = sqrtf(SQ(temp_f14) - 4.0f * temp_f2 * (var_f18));
+    temp_f2 = 0.5f / temp_f2;
+    arg4[0] = (temp_f0 - temp_f14) * temp_f2;
+    if (temp_f0 != 0.0f)
+    {
+        arg4[1] = -(temp_f14 + temp_f0) * temp_f2;
+        return 2;
+    }
+    else
+        return 1;
+}
+
+s32 func_800F0734(f32* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32* arg5, f32* arg6) {
+    f32 sp74[3];
+    f32 sp68[3];
+    f32 sp5C[3];
+    f32 sp50[3];
+    s32 pad;
+    f32 sp48;
+    f32 sp44;
+    f32 sp40;
+    f32 temp_f16;
+    f32 sp38;
+    f32 temp_f2;
+    f32 sp30;
+    f32 sp2C;
+    f32 temp_fv1;
+
+    ml_getdiff_vec3f(sp74, arg0, arg2);
+    ml_getdiff_vec3f(sp68, arg1, arg2);
+    ml_getdiff_vec3f(sp5C, sp68, sp74);
+    sp48 = (sp74[0] * sp5C[0]) + (sp74[2] * sp5C[2]);
+    sp44 = (sp5C[0] * sp5C[0]) + (sp5C[2] * sp5C[2]);
+    if (sp44 != 0.0f)
+    {
+        if (-sp48 / sp44 < 0.0f)
+        {
+            ml_vec3f_copy(sp50, sp74);
+        }
+        else if (-sp48 / sp44 < 1.0f)
+        {
+            ml_getScaledVec3f(sp50, sp5C, -sp48 / sp44);
+            ml_vec3f_add(sp50, sp74);
+        }
+        else
+        {
+            ml_vec3f_copy(sp50, sp68);
+        }
+        temp_f2 = arg3 * arg3;
+        sp40 = (sp50[0] * sp50[0]) + (sp50[2] * sp50[2]);
+        if (temp_f2 < sp40)
+        {
+            return 0;
+        }
+        temp_f16 = -sp48 / sp44;
+        sp38 = sqrtf(sp44);
+        temp_f2 = sqrtf(temp_f2 - sp40) / sp38;
+
+        sp30 = temp_f2 < temp_f16 ? temp_f16 - temp_f2 : 0.0f;
+        sp2C = temp_f16 + temp_f2 < 1.0f ? temp_f16 + temp_f2 : 1.f;
+        func_800EFE50(arg5, arg0, arg1, sp30);
+        func_800EFE50(arg6, arg0, arg1, sp2C);
+        temp_fv1 = arg2[1] + arg4;
+        if ((arg2[1] <= arg5[1]) && (arg5[1] < temp_fv1))
+        {
+            return 1;
+        }
+        if ((arg2[1] <= arg6[1]) && (arg6[1] < temp_fv1))
+        {
+            return 1;
+        }
+        return 0;
+    }
+    if (func_800F0064(arg0, arg3, arg2) != 0)
+    {
+        if ((arg0[1] < arg2[1]) && (arg2[1] < arg1[1]))
+        {
+            ml_vec3f_copy(arg5, arg2);
+            ml_vec3f_assign_value(arg6, arg2[0], arg2[1] + arg4, arg2[2]);
+            return 1;
+        }
+
+        if ((arg2[1] + arg4 < arg0[1]) && (arg1[1] < arg2[1] + arg4))
+        {
+            ml_vec3f_assign_value(arg5, arg2[0], arg2[1] + arg4, arg2[2]);
+            ml_vec3f_copy(arg6, arg2);
+            return 1;
+        }
+        if (1) {}
+    }
+    return 0;
+}
+
+s32 func_800F0AA4(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
+{
     f32 a;
     f32 b;
     f32 c;
-    f32 b_sq;
-    offset[0] = origin[0] - center[0];
-    offset[2] = origin[2] - center[2];
-    a = dir[0] * dir[0] + dir[2] * dir[2];
-    if (a == 0.0f)
+    f32 side1;
+    f32 side2;
+
+    a = arg1[2] - arg0[2];
+    b = arg0[0] - arg1[0];
+    c = arg1[0] * arg0[2] - arg0[0] * arg1[2];
+    side1 = a * arg2[0] + b * arg2[2] + c;
+    side2 = a * arg3[0] + b * arg3[2] + c;
+    if (side1 * side2 > 0.0f)
+    {
         return 0;
-    b = 2.0f * (dir[0] * offset[0] + dir[2] * offset[2]);
-    c = offset[0] * offset[0] + offset[2] * offset[2] - radius * radius;
-    b_sq = b * b;
-    radius = 4.0f * a * c;
-    if (b_sq < radius)
+    }
+    a = arg3[2] - arg2[2];
+    b = arg2[0] - arg3[0];
+    c = arg3[0] * arg2[2] - arg2[0] * arg3[2];
+    side1 = a * arg0[0] + b * arg0[2] + c;
+    side2 = a * arg1[0] + b * arg1[2] + c;
+    if (side1 * side2 > 0.0f)
+    {
         return 0;
-    c = sqrtf(b_sq - radius);
-    a = 0.5f / a;
-    out_t[0] = (c - b) * a;
-    if (c != 0.0f) {
-        out_t[1] = -(b + c) * a;
-        return 2;
     }
     return 1;
 }
 
-// Segment vs vertical cylinder (base center plus height); writes the entry and exit points
-// and returns 1 on a hit.
-s32 func_800F0734(f32 *seg_start, f32 *seg_end, f32 *base, f32 radius, f32 height, f32 *out_enter,
-                  f32 *out_exit)
+s32 func_800F0BD0(f32* arg0, f32* arg1, f32 arg2, f32 arg3)
 {
-    f32 rel_start[3];
-    f32 rel_end[3];
-    f32 seg_dir[3];
-    f32 closest[3];
-    f32 radius_sq;
-    f32 dot;
-    f32 len_sq;
-    f32 dist_sq;
-    f32 top;
-    f32 len;
-    f32 t_closest;
-    f32 t_half;
-    f32 t_exit;
-    f32 t_enter;
-    ml_getdiff_vec3f(rel_start, seg_start, base);
-    ml_getdiff_vec3f(rel_end, seg_end, base);
-    ml_getdiff_vec3f(seg_dir, rel_end, rel_start);
-    dot = rel_start[0] * seg_dir[0] + rel_start[2] * seg_dir[2];
-    len_sq = seg_dir[0] * seg_dir[0] + seg_dir[2] * seg_dir[2];
-    if (len_sq != 0.0f) {
-        if (-dot / len_sq < 0.0f) {
-            ml_vec3f_copy(closest, rel_start);
-        } else if (-dot / len_sq < 1.0f) {
-            ml_getScaledVec3f(closest, seg_dir, -dot / len_sq);
-            ml_vec3f_add(closest, rel_start);
-        } else {
-            ml_vec3f_copy(closest, rel_end);
-        }
-        radius_sq = radius * radius;
-        dist_sq = closest[0] * closest[0] + closest[2] * closest[2];
-        if (radius_sq < dist_sq)
-            return 0;
-        t_closest = -dot / len_sq;
-        len = sqrtf(len_sq);
-        t_half = sqrtf(radius_sq - dist_sq) / len;
-        t_enter = t_closest - t_half > 0.0f ? t_closest - t_half : 0.0f;
-        t_exit = t_closest + t_half < 1.0f ? t_closest + t_half : 1;
-        func_800EFE50(out_enter, seg_start, seg_end, t_enter);
-        func_800EFE50(out_exit, seg_start, seg_end, t_exit);
-        top = base[1] + height;
-        if (base[1] <= out_enter[1] && out_enter[1] < top)
-            return 1;
-        if (base[1] <= out_exit[1] && out_exit[1] < top)
-            return 1;
-        return 0;
-    } else {
-        if (func_800F0064(seg_start, radius, base)) {
-            if (seg_start[1] < base[1] && base[1] < seg_end[1]) {
-                ml_vec3f_copy(out_enter, base);
-                ml_vec3f_assign_value(out_exit, base[0], base[1] + height, base[2]);
-                return 1;
-            }
-            top = base[1] + height;
-            if (top < seg_start[1] && seg_end[1] < top) {
-                ml_vec3f_assign_value(out_enter, base[0], top, base[2]);
-                ml_vec3f_copy(out_exit, base);
-                return 1;
-            }
-        }
+    f32 temp_f0;
+
+    if (ml_vec3f_is_zero(arg0) != 0)
+    {
         return 0;
     }
-}
-
-// 2D (XZ) segment-segment intersection test.
-int func_800F0AA4(f32 *a_start, f32 *a_end, f32 *b_start, f32 *b_end)
-{
-    f32 line_a;
-    f32 line_b;
-    f32 line_c;
-    f32 side_start;
-    f32 side_end;
-    line_a = a_end[2] - a_start[2];
-    line_b = a_start[0] - a_end[0];
-    line_c = a_end[0] * a_start[2] - a_start[0] * a_end[2];
-    side_start = line_a * b_start[0] + line_b * b_start[2] + line_c;
-    side_end = line_a * b_end[0] + line_b * b_end[2] + line_c;
-    if (side_start * side_end > 0.0f)
+    temp_f0 = ml_vec3f_dot_product(arg1, arg0);
+    if (arg2 < temp_f0)
+    {
         return 0;
-    line_a = b_end[2] - b_start[2];
-    line_b = b_start[0] - b_end[0];
-    line_c = b_end[0] * b_start[2] - b_start[0] * b_end[2];
-    side_start = line_a * a_start[0] + line_b * a_start[2] + line_c;
-    side_end = line_a * a_end[0] + line_b * a_end[2] + line_c;
-    if (side_start * side_end > 0.0f)
+    }
+    temp_f0 /= ml_vec3f_magnitude(arg0);
+    if (temp_f0 < arg3)
+    {
         return 0;
+    }
     return 1;
 }
 
-s32 func_800F0BD0(s32 dir, s32 vec, f32 max_dot, f32 min_ratio)
+f32 func_800F0C68(s32 arg0, f32* arg1, f32 arg2, f32 arg3)
 {
-    f32 dot;
-    f32 dir_len;
-    float ratio;
-    s32 result;
-    if (ml_vec3f_is_zero() != 0) {
-        return 0;
-    }
-    dot = ml_vec3f_dot_product(vec, dir);
-    if (max_dot < dot) {
-        return 0;
-    }
-    dir_len = ml_vec3f_magnitude(dir);
-    // Matching: the extra temporaries and the same-type cast are needed for the match.
-    ratio = dot / dir_len;
-    result = 1;
-    dot = ratio;
-    if ((float) dot < min_ratio) {
-        return 0;
-    }
-    return result;
+    ml_vec3f_normalizeMagnitude(arg1);
+    return arg2 / sqrtf((arg2 * arg2) + (arg3 * arg3));
 }
 
-f32 func_800F0C68(s32 unk_0, s32 vec, f32 x, f32 y)
+s32 func_800F0CB4(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
 {
-    ml_vec3f_normalizeMagnitude(vec);
-    return x / sqrtf((x * x) + (y * y));
-}
+    f32 temp_f0;
 
-// Ray-plane intersection; returns 0 when the ray is parallel to the plane.
-s32 func_800F0CB4(s32 origin, s32 dir, s32 plane_point, s32 normal)
-{
-    f32 denom;
-    f32 origin_dist;
-    f32 plane_dist;
-    f32 t;
-
-    denom = ml_vec3f_dot_product(dir, normal);
-    if (denom == 0.0f) {
+    temp_f0 = ml_vec3f_dot_product(arg1, arg3);
+    if (temp_f0 == 0.0f)
+    {
         return 0;
     }
-    plane_dist = ml_vec3f_dot_product(normal, plane_point);
-    origin_dist = ml_vec3f_dot_product(origin, normal);
-    t = plane_dist - origin_dist;
-    t = t / denom;
-    ml_vec3f_translate_scale(origin, dir, t);
+    ml_vec3f_translate_scale(arg0, arg1, (ml_vec3f_dot_product(arg3, arg2) - ml_vec3f_dot_product(arg0, arg3)) / temp_f0);
     return 1;
 }

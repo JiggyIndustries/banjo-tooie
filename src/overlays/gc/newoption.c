@@ -1,5 +1,3 @@
-// Generic option/choice menu built from zoomboxes: title box, up to 5 visible items over a list
-// of up to 30, wrap-around selection, open/close animations and callbacks. Used by many menus.
 #include "gc/newoption.h"
 
 extern s16 _gczoombox_entrypoint_29();
@@ -20,8 +18,6 @@ typedef struct {
     u8 pad_5[0x1C2];
     s16 local_7;
 } NewOptionDrawState;
-extern void func_80100074();
-extern s32 actor_getAdditionalMem();
 typedef struct {
     s16 local_0;
     u8 pad_0[0xA];
@@ -82,7 +78,6 @@ typedef struct {
 } CodexOptionVisibility;
 extern u16 _gczoomboxdata_entrypoint_5(s32);
 extern s32 _gczoombox_entrypoint_32(void *);
-extern void *_gldbstring_entrypoint_1(void *, s16);
 extern s32 _gczoombox_entrypoint_8(void *, void *);
 typedef struct {
     u8 unused[0x1D];
@@ -105,7 +100,6 @@ typedef struct {
     u8 pad_5[0x1C8];
     u8 local_6[30];
 } NewOptionUpdateState;
-extern void _gczoombox_entrypoint_4(void *);
 typedef struct {
     s16 local_0[4];
     u8 pad_0[0x34];
@@ -145,7 +139,6 @@ typedef struct {
     u8 pad_3[0x208];
     void *local_7;
 } NewOptionScroll27;
-extern f32 time_getDelta(void);
 extern void _gczoombox_entrypoint_41(void *, f32);
 typedef struct NewOptionMainState {
     s16 local_s;
@@ -174,9 +167,6 @@ typedef struct NewOptionMainState {
     s32 local_13;
     s8 local_14;
 } NewOptionMainState;
-extern void func_80015E80(s32, s32 *);
-extern void func_80016068(s32, f32 *);
-extern f32 mlAbsF(f32);
 extern void *_gczoombox_entrypoint_5(s32, s32, s32, s32, s32);
 extern void _gczoombox_entrypoint_42(void *, f32);
 extern void _gczoombox_entrypoint_20(void *, f32, s32, s32, f32, s32, s32);
@@ -285,7 +275,6 @@ s32 func_808020C4_gcnewoption();
 s32 func_808022E0_gcnewoption();
 s32 func_8080241C_gcnewoption();
 s32 func_80802674_gcnewoption();
-
 s32 func_80801114_gcnewoption(s16 *param_0);
 int func_80801190_gcnewoption(OptionState *param_0);
 union U;
@@ -295,10 +284,47 @@ s32 func_80801E68_gcnewoption(u8 *param_0);
 int func_80802534_gcnewoption(NewOptionBoxes *param_0);
 void func_80802998_gcnewoption(NewOptionScroll27 *param_0);
 void func_80802A9C_gcnewoption(void *param_0);
-void func_80802B24_gcnewoption(u8 *param_0, s32 param_1);
-void gcnewoption_entrypoint_40(u8 *param_0, s32 param_1, s32 param_2, s32 param_3, f32 param_4,
-                               f32 param_5);
-void gcnewoption_entrypoint_42(OptionState *param_0, f32 param_1);
+
+s32 func_80800070_gcnewoption(OptionState* arg0, s32 arg1);
+void func_80802B24_gcnewoption(OptionState* arg0, s32 arg1);
+void gcnewoption_entrypoint_40(OptionState* arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5);
+void gcnewoption_entrypoint_42(OptionState* arg0, f32 arg1);
+s32 func_80800000_gcnewoption(u8 *menu, s32 delta);
+int func_80800038_gcnewoption(s16 *menu, s32 item);
+void gcnewoption_entrypoint_0(NewOptionMainState *menu);
+void gcnewoption_entrypoint_1(NewOptionDrawState *menu, void *gfx);
+int gcnewoption_entrypoint_3(Actor *actor);
+void gcnewoption_entrypoint_4();
+void gcnewoption_entrypoint_6();
+void func_808010E0_gcnewoption(s16 *menu, s32 item);
+void gcnewoption_entrypoint_13(s32 menu, s32 item, s16 *color);
+int func_808012C8_gcnewoption(s32 value);
+void gcnewoption_entrypoint_15(s32 unk_0, u8 *menu, s32 item, s32 event);
+void gcnewoption_entrypoint_16(s32 unk_0, u8 *menu, s32 item, s32 event);
+s32 gcnewoption_entrypoint_17(s32 menu, unsigned int item);
+int gcnewoption_entrypoint_18(s16 *menu, int item);
+int gcnewoption_entrypoint_19(s16 *menu, int item);
+int gcnewoption_entrypoint_20(s16 *menu, int item);
+void gcnewoption_entrypoint_21(s16 *menu, int item);
+void gcnewoption_entrypoint_22(union U *menu, int item);
+void gcnewoption_entrypoint_23(s16 *menu, int item);
+void gcnewoption_entrypoint_24(s16 *menu, s32 item, s32 value);
+int gcnewoption_entrypoint_25(u8 *menu, s32 flag);
+void gcnewoption_entrypoint_26(u8 *menu, s32 flag);
+void gcnewoption_entrypoint_27(u8 *menu, s32 item, s32 value);
+void gcnewoption_entrypoint_28(OptionState *menu);
+void gcnewoption_entrypoint_30(u8 *menu, s16 *exclude);
+int gcnewoption_entrypoint_32(Actor *menu, s16 title_font);
+int gcnewoption_entrypoint_33(void *menu);
+void gcnewoption_entrypoint_34(OptionState *menu, u32 text_id);
+void gcnewoption_entrypoint_35(s32 param_0, s32 param_1, s32 param_2, s32 param_3);
+s32 gcnewoption_entrypoint_38(u8 *menu, s32 param_1);
+s32 gcnewoption_entrypoint_39(OptionState *menu);
+s32 gcnewoption_entrypoint_43(void *menu, s32 param_1, s32 param_2);
+void gcnewoption_entrypoint_44(OptionTitleControl *menu, s32 param_1);
+s32 _gczoombox_entrypoint_0_raw();
+s32 func_800FC6B0_2arg();
+void func_80100074_raw();
 
 // Returns the box index `delta` entries after the first box, wrapped around the item count.
 s32 func_80800000_gcnewoption(u8 *menu, s32 delta)
@@ -330,10 +356,8 @@ func_80800038_gcnewoption(s16 *menu, s32 item)
     return slot;
 }
 
-// Returns the item index shown in a visible slot.
-s32 func_80800070_gcnewoption(s32 *menu, s32 slot)
-{
-    return *(s16 volatile *) (menu + 2) + slot;
+s32 func_80800070_gcnewoption(OptionState* arg0, s32 arg1) {
+	return arg0->unk8 + arg1;
 }
 
 // Per-frame update; steps the menu state machine.
@@ -580,10 +604,9 @@ void gcnewoption_entrypoint_1(NewOptionDrawState *menu, void *gfx)
     }
 }
 
-// Returns the state size in bytes.
 int gcnewoption_entrypoint_2(void)
 {
-    return 0x260;
+	return 0x260;
 }
 
 int gcnewoption_entrypoint_3(Actor *actor)
@@ -607,7 +630,7 @@ s32 unk_2;
 s32 callback;
 s32 strings_id;
 {
-    func_80100074(owner, storage_slot, 0x260);
+    func_80100074_raw(owner, storage_slot, 0x260);
     gcnewoption_entrypoint_5(actor_getAdditionalMem(owner, storage_slot), unk_2, callback, strings_id,
                              owner[0]);
 }
@@ -659,42 +682,34 @@ void gcnewoption_entrypoint_6(owner, storage_slot) s32 owner;
 s16 storage_slot;
 {
     gcnewoption_entrypoint_7(actor_getAdditionalMem(owner, storage_slot));
-    func_80100074(owner, storage_slot, 0);
+    func_80100074_raw(owner, storage_slot, 0);
 
 }
 
 // Destroys the boxes and releases the string table.
-void gcnewoption_entrypoint_7(menu) OptionState *menu;
+void gcnewoption_entrypoint_7(OptionState *menu)
 {
-    if (*(s16 *) menu != 0xD || *(u32 *) (menu->data + 0x20)) {
+    if (menu->unk0 != 0xD || ((NewOptionUpdateState *) menu)->local_3 != NULL) {
         func_8080103C_gcnewoption(menu);
     }
 
-_gldbstring_entrypoint_2(*(s16 *) (menu->data + 0x240));
+_gldbstring_entrypoint_2(((NewOptionInitState *) menu)->local_20);
 }
 
-void gcnewoption_entrypoint_8(s16 *menu, unsigned int count)
-{
-    menu[1] = count;
+void gcnewoption_entrypoint_8(OptionState* arg0, s32 arg1) {
+	arg0->unk2 = arg1;
 }
 
-int gcnewoption_entrypoint_9(Actor *menu, long value)
-{
-    *((u16 *) (((char *) menu) + 0x4)) = value;
+void gcnewoption_entrypoint_9(OptionState* arg0, s32 arg1) {
+	arg0->unk4 = arg1;
 }
 
-void gcnewoption_entrypoint_10(u8 *menu, u32 mode)
-{
-    unsigned char mode_byte; // Matching: extra temporary needed for the match.
-    menu[0x1c] = (u8) ((menu[0x1c] & 0xfff8) | ((mode_byte = (unsigned char) mode) & 7));
+void gcnewoption_entrypoint_10(OptionState* arg0, s32 arg1) {
+	arg0->unk1C_0 = arg1;
 }
 
-// Starts the menu (state 1).
-s32 gcnewoption_entrypoint_11(s16 *menu)
-{
-    s32 new_state;
-    new_state = 1;
-    *menu = new_state;
+void gcnewoption_entrypoint_11(OptionState* arg0) {
+	arg0->unk0 = 1;
 }
 
 // Creates the item zoomboxes and the title zoombox.
@@ -761,14 +776,14 @@ void func_8080103C_gcnewoption(menu) OptionBoxes *menu;
     s32 i;
     for (i = 0; i < menu->count; i++) {
         if (menu->items[i]) {
-            _gczoombox_entrypoint_0(menu->items[i]);
+            _gczoombox_entrypoint_0_raw(menu->items[i]);
             menu->items[i] = NULL;
             menu->states[i] = -1;
         }
 
 }
 if (menu->title) {
-    _gczoombox_entrypoint_0(menu->title);
+    _gczoombox_entrypoint_0_raw(menu->title);
     menu->title = NULL;
     menu->title_state = 0xFF;
 }
@@ -819,8 +834,8 @@ int func_80801190_gcnewoption(OptionState *menu)
 
 void gcnewoption_entrypoint_12(OptionState *menu, u32 item, s16 value)
 {
-    if (*(s16 *) (menu->data + 0xEC + item * 2) != value) {
-        *(s16 *) (menu->data + 0xEC + item * 2) = value;
+    if (((NewOptionContentState *) menu)->local_5[item] != value) {
+        ((NewOptionContentState *) menu)->local_5[item] = value;
     }
 }
 
@@ -835,13 +850,12 @@ void gcnewoption_entrypoint_13(s32 menu, s32 item, s16 *color)
     }
 }
 
-void gcnewoption_entrypoint_14(u8 *menu, s16 unk_1, s16 unk_2, s16 unk_3, f32 unk_4)
-{
-    *(s16 *) (menu + 0x26) = unk_1;
-    *(s16 *) (menu + 0x28) = unk_2;
-    *(s16 *) (menu + 0x2A) = unk_3;
-    *(f32 *) (menu + 0x2C) = unk_4;
-    *(f32 *) (menu + 0x30) = unk_4;
+void gcnewoption_entrypoint_14(OptionState* arg0, s16 arg1, s16 arg2, s16 arg3, f32 arg4) {
+	arg0->unk26 = arg1;
+	arg0->unk28 = arg2;
+	arg0->unk2A = arg3;
+	arg0->unk2C = arg4;
+	arg0->unk30 = arg4;
 }
 
 // Plays the sound for a toggle value (0, 1 or -1).
@@ -864,7 +878,7 @@ int func_808012C8_gcnewoption(s32 value)
 
     if (sfx_id != 0) {
         // Matching: the mask and the extra argument are needed for the match.
-        func_800FC6B0(sfx_id & 0xFFFFFFFF, sfx_id);
+        func_800FC6B0_2arg(sfx_id & 0xFFFFFFFF, sfx_id);
     }
 }
 
@@ -1010,14 +1024,8 @@ void gcnewoption_entrypoint_28(OptionState *menu)
     }
 }
 
-void gcnewoption_entrypoint_29(u8 *menu, u32 flag)
-{
-    // Matching: the extra temporaries are needed for the match.
-    int flags_offset;
-    char shifted;
-    menu[flags_offset = 0x1d] = (u8) ((menu[flags_offset] & 0xfff7) | ((shifted = flag * 8) & 8));
-    {
-    }
+void gcnewoption_entrypoint_29(OptionState* arg0, s32 arg1) {
+	arg0->unk1D_3 = arg1;
 }
 
 void gcnewoption_entrypoint_30(u8 *menu, s16 *exclude)
@@ -1305,7 +1313,7 @@ case 3:
     return all_ready;
     }
 
-    s32 func_808020C4_gcnewoption(menu)
+s32 func_808020C4_gcnewoption(menu)
     NewOptionTransitionState *menu;
     {
         s32 i;
@@ -1383,7 +1391,7 @@ case 3:
         return all_settled;
     }
 
-    s32 func_808022E0_gcnewoption(menu)
+s32 func_808022E0_gcnewoption(menu)
     u8 *menu;
     {
         s32 i;
@@ -1427,7 +1435,7 @@ case 3:
         return settled;
     }
 
-    s32 func_8080241C_gcnewoption(menu)
+s32 func_8080241C_gcnewoption(menu)
     OptionBoxes29 *menu;
     {
         s32 i;
@@ -1460,7 +1468,7 @@ case 3:
         return settled;
     }
 
-    int func_80802534_gcnewoption(NewOptionBoxes *menu)
+int func_80802534_gcnewoption(NewOptionBoxes *menu)
     {
         s32 i;
         s32 slot;
@@ -1492,7 +1500,7 @@ case 3:
         return settled;
     }
 
-    s32 func_80802674_gcnewoption(menu)
+s32 func_80802674_gcnewoption(menu)
     u8 *menu;
     {
         s32 settled;
@@ -1578,7 +1586,7 @@ case 3:
         }
     }
 
-    void func_80802998_gcnewoption(NewOptionScroll27 *menu)
+void func_80802998_gcnewoption(NewOptionScroll27 *menu)
     {
         s16 next_index;
 
@@ -1611,7 +1619,7 @@ case 3:
         *(u8 *) ((char *) menu + 0x24) = 0xFF;
     }
 
-    void gcnewoption_entrypoint_35(s32 param_0, s32 param_1, s32 param_2, s32 param_3)
+void gcnewoption_entrypoint_35(s32 param_0, s32 param_1, s32 param_2, s32 param_3)
     {
         union {
             struct {
@@ -1627,28 +1635,21 @@ case 3:
         func_8010114C(param_0, 0x20, packed.local_1);
     }
 
-    void gcnewoption_entrypoint_36(s32 menu)
-    {
-        u8 *flags;
-        flags = (u8 *) (menu + 0x1C);
-        *flags = ((*flags) & 0xFF) | 0x10;
-    }
+void gcnewoption_entrypoint_36(OptionState* arg0) {
+	arg0->unk1C_4 = 1;
+}
 
-    void func_80802B24_gcnewoption(u8 *menu, s32 on)
-    {
-        // Matching: the extra copy and the empty block are needed for the match.
-        int flag;
-        flag = on;
-        if (flag) {
-            if (((!(flag & 0xFF)) && (!flag)) && (!flag)) {
-            }
-            menu[28] |= (long) 0x8;
-        } else {
-            menu[28] &= 0xFFF7;
-        }
-    }
+void func_80802B24_gcnewoption(OptionState* arg0, s32 arg1)
+{
+	if (arg1 != 0)
+	{
+		arg0->unk1C_3 = 1;
+		return;
+	}
+	arg0->unk1C_3 = 0;
+}
 
-    u32 gcnewoption_entrypoint_37(OptionState *menu, u32 on)
+u32 gcnewoption_entrypoint_37(OptionState *menu, u32 on)
     {
         // Matching: the extra copies and the empty block are needed for the match.
         s16 *state_ptr;
@@ -1676,7 +1677,7 @@ case 3:
         return 0;
     }
 
-    s32 gcnewoption_entrypoint_38(u8 *menu, s32 param_1)
+s32 gcnewoption_entrypoint_38(u8 *menu, s32 param_1)
     {
         s32 slot;
         s16 state;
@@ -1698,7 +1699,7 @@ case 3:
         return 0;
     }
 
-    s32 gcnewoption_entrypoint_39(OptionState *menu)
+s32 gcnewoption_entrypoint_39(OptionState *menu)
     {
         s32 slot;
         if (((s16 *) menu)[0] == 5 || ((s16 *) menu)[0] == 9) {
@@ -1712,15 +1713,13 @@ case 3:
         return 0;
     }
 
-    void gcnewoption_entrypoint_40(u8 *menu, s32 param_1, s32 param_2, s32 param_3, f32 param_4,
-                                   f32 param_5)
-    {
-        *(s16 *) (menu + 0x254) = param_1;
-        *(s16 *) (menu + 0x256) = param_2;
-        *(f32 *) (menu + 0x14) = param_3;
-        *(f32 *) (menu + 0x258) = param_4;
-        *(f32 *) (menu + 0x25C) = param_5;
-    }
+void gcnewoption_entrypoint_40(OptionState* arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
+	arg0->unk254 = arg1;
+	arg0->unk256 = arg2;
+	arg0->unk14 = arg3;
+	arg0->unk258 = arg4;
+	arg0->unk25C = arg5;
+}
 
     // HEADER-CHANGE: include/gc/newoption.h declares gcnewoption_entrypoint_41 (and _gcnewoption_entrypoint_41)
     // with an s32 second parameter (was u8); the target does not mask it on entry.
@@ -1739,15 +1738,11 @@ case 3:
         func_808010E0_gcnewoption(menu, index);
     }
 
-    void gcnewoption_entrypoint_42(OptionState *menu, f32 value)
-    {
-        // Matching: extra temporary for the index.
-        int field_index;
-        field_index = 6;
-        ((f32 *) menu)[field_index] = value;
-    }
+void gcnewoption_entrypoint_42(OptionState* arg0, f32 arg1) {
+	arg0->unk18 = arg1;
+}
 
-    s32 gcnewoption_entrypoint_43(void *menu, s32 param_1, s32 param_2)
+s32 gcnewoption_entrypoint_43(void *menu, s32 param_1, s32 param_2)
     {
         s32 slot;
 
@@ -1760,7 +1755,7 @@ case 3:
         return 0;
     }
 
-    void gcnewoption_entrypoint_44(OptionTitleControl *menu, s32 param_1)
+void gcnewoption_entrypoint_44(OptionTitleControl *menu, s32 param_1)
     {
         menu->local_2 = param_1;
         if (param_1) {
@@ -1780,33 +1775,22 @@ case 3:
         }
     }
 
-    // Returns the selected index.
-    s16 gcnewoption_entrypoint_45(u8 *menu)
-    {
-        return *(s16 *) (menu + 6);
-    }
+s32 gcnewoption_entrypoint_45(OptionState* arg0) {
+	return arg0->unk6;
+}
 
-    void gcnewoption_entrypoint_46(void *menu, int param_1)
-    {
-        ((u8 *) menu)[0x250] = param_1;
-    }
+void gcnewoption_entrypoint_46(OptionState* arg0, s32 arg1) {
+	arg0->unk250 = arg1;
+}
 
-    s32 gcnewoption_entrypoint_47(s32 menu)
-    {
-        return *(u8 *) (menu + 0x24) == 3;
-    }
+s32 gcnewoption_entrypoint_47(OptionState* arg0) {
+	return arg0->unk24 == 3;
+}
 
-    // True while the menu is in state 3 to 10.
-    int gcnewoption_entrypoint_48(s16 *menu)
-    {
-        s16 state = *menu;
-        return state >= 3 && state < 11;
-    }
+int gcnewoption_entrypoint_48(OptionState* arg0) {
+	return arg0->unk0 >= 3 && arg0->unk0 < 0xB;
+}
 
-    void gcnewoption_entrypoint_49(u8 *menu, u32 param_1)
-    {
-        // Matching: extra temporary and redundant masks are needed for the match.
-        int flags;
-        flags = menu[0x1D] & 0xFFFF;
-        menu[0x1D] = (u8) (((param_1 << 1) & 2) | ((flags & 0xFFFF) & 0xFFFD));
-    }
+void gcnewoption_entrypoint_49(OptionState* arg0, s32 arg1) {
+	arg0->unk1D_1 = arg1;
+}

@@ -1,84 +1,9 @@
-// Intro text data: a 199-entry table from map id to text id and style, an exclusion list of
-// maps, and the progress flag (0x6CB) that disables the title cards, with a query for it.
 #include "gc/introtext.h"
 
-typedef struct {
-    u32 map : 10;
-    u32 text_id : 16;
-    u32 style : 6;
-} IntroTextRecord;
-extern IntroTextRecord D_80800250_gcintrotext[];
-extern u16 D_8080056C_gcintrotext[];
-extern u16 D_8080056E_gcintrotext;
-extern u16 D_80800570_gcintrotext[24];
-IntroTextRecord *func_808000C8_gcintrotext();
-int func_808001AC_gcintrotext();
+IntroTextEntry* func_808000C8_gcintrotext(s32 map);
+s32 func_808001AC_gcintrotext(s32 map);
 
-// Sets the progress flag that disables the intro text cards.
-void gcintrotext_entrypoint_0()
-{
-    flag_setValueTrue(FLAG2_6CB_UNK);
-}
-
-// Tests the progress flag.
-s32 gcintrotext_entrypoint_1(void)
-{
-    s32 out;
-    // Matching: the wide temporary and the empty if are needed for the match.
-    unsigned long long is_set;
-    out = (is_set = func_800DA9E4(0x6CB, 0) ? 1 : 0);
-    if (!out) {
-    }
-}
-
-// Looks up text id and style for a map (-1 = current map); returns -1 if none, else 0 when excluded, 1 otherwise.
-s32 gcintrotext_entrypoint_2(s32 map, s32 *out_text, s32 *out_style)
-{
-    IntroTextRecord *record;
-    if (map == -1)
-        map = map_getCurrent();
-    record = func_808000C8_gcintrotext(map);
-    if (record == NULL)
-        return -1;
-    *out_text = record->text_id;
-    *out_style = record->style;
-    return func_808001AC_gcintrotext(map);
-}
-
-// Finds the table entry of a map.
-IntroTextRecord *func_808000C8_gcintrotext(map)
-s32 map;
-{
-    s32 i;
-
-    for (i = 0; i < 199; i++) {
-        if (map == D_80800250_gcintrotext[i].map) {
-            return &D_80800250_gcintrotext[i];
-        }
-    }
-    return NULL;
-}
-
-// Returns 0 if the map is in the exclusion list.
-int func_808001AC_gcintrotext(map)
-s32 map;
-{
-    s32 i;
-    if (map == D_8080056C_gcintrotext[0])
-        return 0;
-    if (map == D_8080056E_gcintrotext)
-        return 0;
-    for (i = 0; i < 24; i++) {
-        if (map == D_80800570_gcintrotext[i])
-            return 0;
-    }
-    return 1;
-}
-
-// TU-NOTE: the .data of this overlay is defined here in C. Values are taken from the ROM. The 199-entry
-// table is defined as consecutive arrays. Linker symbol inside an object:
-// D_8080056E_gcintrotext = D_8080056C_gcintrotext + 0x2. D_8080056C_gcintrotext is declared u16[] (used as NAME[0]).
-IntroTextRecord D_80800250_gcintrotext[1] = {0xA1, 0x18AD, 0x0};
+IntroTextEntry D_80800250_gcintrotext[1] = {{0xA1, 0x18AD, 0}};
 u32 D_80800254_gcintrotext[1] = {0x28862B40};
 u32 D_80800258_gcintrotext[1] = {0x28C62B40};
 u32 D_8080025C_gcintrotext[196] = {
@@ -111,3 +36,52 @@ u16 D_8080056C_gcintrotext[2] = {0xE5, 0xE4};
 u16 D_80800570_gcintrotext[24] = {0x123, 0x10A, 0xF9,  0xD1,  0xFC,  0x110, 0x141, 0x15B,
                                   0x15E, 0x17A, 0x113, 0xC6,  0xC8,  0xC9,  0xDE,  0xDF,
                                   0xE0,  0x12E, 0x12F, 0x130, 0x19A, 0x12B, 0x12C, 0x13F};
+
+void gcintrotext_entrypoint_0()
+{
+    flag_setValueTrue(FLAG2_6CB_UNK);
+}
+
+s32 gcintrotext_entrypoint_1(void) {
+    if (func_800DA9E4(FLAG2_6CB_UNK, 0)) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+s32 gcintrotext_entrypoint_2(s32 map, s32* arg1, s32* arg2) {
+    IntroTextEntry* entry;
+
+    if (map == -1) {
+        map = map_getCurrent();
+    }
+    entry = func_808000C8_gcintrotext(map);
+    if (entry == NULL) {
+        return -1;
+    }
+    *arg1 = entry->unk0_6;
+    *arg2 = entry->unk0_0;
+    return func_808001AC_gcintrotext(map);
+}
+
+IntroTextEntry* func_808000C8_gcintrotext(s32 map) {
+    s32 i;
+
+    for (i = 0; i < 199; i++) {
+        if (map == D_80800250_gcintrotext[i].map) {
+            return &D_80800250_gcintrotext[i];
+        }
+    }
+    return NULL;
+}
+
+s32 func_808001AC_gcintrotext(s32 map) {
+    s32 i;
+
+    for (i = 0; i < 26; i++) {
+        if (map == D_8080056C_gcintrotext[i]) {
+            return FALSE;
+        }
+    }
+    return TRUE;
+}

@@ -1,0 +1,26 @@
+#ifndef __CORE1_1E2A0E0_H__
+#define __CORE1_1E2A0E0_H__
+
+#include "common.h"
+#include "core2/1EC2350.h"
+#include "core1/1E38AA0.h"
+#include "core1/1E2E730.h"
+#include "core1/1E36640.h"
+#include "core1/1E38970.h"
+#include "core1/1E389F0.h"
+#include "core2/1EB5C70.h"
+#include "threads.h"
+
+void func_800125B0();
+ALHeap* func_80012EDC(void);
+s32* func_80012EE8(void);
+s32* func_80012EF4(void);
+void func_80012F0C(s32);
+void func_80012F34(s32, s32);
+s32* func_80012F60(void);
+s32* func_80012F6C(void);
+void rom_dma_read(void* dst, s32 rom_addr, s32 size);
+void func_8001311C(void*, u32);
+
+#endif 
+

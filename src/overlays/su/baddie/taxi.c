@@ -1,5 +1,3 @@
-// Most likely Taxi Pack passenger logic: pickup tests, flights into and out of the backpack,
-// restoring passengers after a map change, falling to the floor, and the drop-off.
 #include "common.h"
 
 extern void func_8010D254(f32 *);
@@ -9,7 +7,6 @@ extern f32 func_800F1DCC(f32, f32);
 extern f32 mlAbsF(f32);
 extern f32 func_800CB45C(s32, f32 *, s32 *, s32 *);
 extern void ml_vec3f_copy(f32 *, f32 *);
-extern u8 D_80800D5C_subaddietaxi[];
 extern void func_800DFF64();
 extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 typedef union {
@@ -34,8 +31,6 @@ extern s32 map_getCurrent(void);
 extern void func_800CB6B4();
 extern void _subaddieaudioquick_entrypoint_2(s32, s32, void *);
 extern void func_800BBCB8(s32, s32, f32, s32, void *);
-extern s32 D_80800D50_subaddietaxi[];
-extern s32 D_80800D74_subaddietaxi[];
 typedef struct {
     s32 unk_0;
     s32 passenger_id;
@@ -44,7 +39,6 @@ typedef struct {
 } TaxiSpawn62;
 extern Actor *func_80108474(s32, f32 *, s32);
 extern void event_sendToActor(Actor *, s32, s32);
-extern s16 D_80800DB4_subaddietaxi[];
 extern void *func_8010410C();
 extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 ml_mapNormal_f(f32, f32, f32);
@@ -56,8 +50,20 @@ extern f32 func_800F2094(f32, f32);
 extern int func_800F1884(f32[3], f32 *);
 extern int func_800C696C(f32[3], f32, f32, u32, f32 *);
 extern int func_800E1610(s32, f32, f32, f32[3]);
-extern u8 D_80800D68_subaddietaxi[];
 s32 func_80800CF0_subaddietaxi();
+void func_80800C00_subaddietaxi();
+
+// TU-NOTE: the overlay .data is defined here in C (values from the ROM). The externs of
+// D_80800D50_subaddietaxi and D_80800D74_subaddietaxi are declared as s32[] to match the object.
+s32 D_80800D50_subaddietaxi[3] = {0x130417, 0x164650, 0x0};
+u8 D_80800D5C_subaddietaxi[12] = {0x0, 0x13, 0x4, 0xED, 0x0, 0x1, 0x3, 0xE8, 0x13, 0x88, 0x0, 0x0};
+u8 D_80800D68_subaddietaxi[12] = {0x0, 0x13, 0x4, 0xEE, 0x0, 0x1, 0x3, 0xE8, 0x13, 0x88, 0x0, 0x0};
+s32 D_80800D74_subaddietaxi[16] = {0x1D09DD,    0x2B00CC, 0x1000022, 0x800099, 0xCC0100, 0x150000,
+                                   0x260019,    0x7,      0x2D0096,  0xC8001E, 0x1E001E, 0x208080,
+                                   -0x7F3FFFF5, 0x140032, 0x50000,   0x0};
+s16 D_80800DB4_subaddietaxi[22] = {-0x1,  0x142, 0x291, 0x28C, 0x28C, 0x28C, 0x28C, 0x3D6,
+                                   0x3D6, 0x3D6, 0x3D6, 0x346, 0x291, 0x486, 0x486, 0x486,
+                                   0x0,   0x0,   0x0,   0x0,   0x0,   0x0};
 
 // Init flight data: start[3], target[3], saved scale, timer. Actor shrinks to 0.05.
 void subaddietaxi_entrypoint_0(u8 *actor, s32 unk_1, u8 *target, s32 unk_3)
@@ -74,8 +80,6 @@ void subaddietaxi_entrypoint_0(u8 *actor, s32 unk_1, u8 *target, s32 unk_3)
     *(f32 *) ((char *) actor + 0x38) = 0.05f;
     *(f32 *) ((char *) flight + 0x1C) = 0.5f;
 }
-
-void func_80800C00_subaddietaxi();
 
 // Per-frame flight along an arc with scale change and sparkles; returns 1 when done.
 s32 subaddietaxi_entrypoint_1(Actor *actor, s32 slot)
@@ -143,8 +147,7 @@ int subaddietaxi_entrypoint_2(s32 *actor, s32 slot)
     return func_8008FCC8(*actor) == 0x13 && func_800905C4(*actor, slot) != 0;
 }
 
-void subaddietaxi_entrypoint_3(void)
-{
+void subaddietaxi_entrypoint_3(void) {
 }
 
 // Map start: re-place stored passengers in the registry whose stored map is the current map.
@@ -431,15 +434,3 @@ s32 index;
 {
     return D_80800DB4_subaddietaxi[index];
 }
-
-// TU-NOTE: the overlay .data is defined here in C (values from the ROM). The externs of
-// D_80800D50_subaddietaxi and D_80800D74_subaddietaxi are declared as s32[] to match the object.
-s32 D_80800D50_subaddietaxi[3] = {0x130417, 0x164650, 0x0};
-u8 D_80800D5C_subaddietaxi[12] = {0x0, 0x13, 0x4, 0xED, 0x0, 0x1, 0x3, 0xE8, 0x13, 0x88, 0x0, 0x0};
-u8 D_80800D68_subaddietaxi[12] = {0x0, 0x13, 0x4, 0xEE, 0x0, 0x1, 0x3, 0xE8, 0x13, 0x88, 0x0, 0x0};
-s32 D_80800D74_subaddietaxi[16] = {0x1D09DD,    0x2B00CC, 0x1000022, 0x800099, 0xCC0100, 0x150000,
-                                   0x260019,    0x7,      0x2D0096,  0xC8001E, 0x1E001E, 0x208080,
-                                   -0x7F3FFFF5, 0x140032, 0x50000,   0x0};
-s16 D_80800DB4_subaddietaxi[22] = {-0x1,  0x142, 0x291, 0x28C, 0x28C, 0x28C, 0x28C, 0x3D6,
-                                   0x3D6, 0x3D6, 0x3D6, 0x346, 0x291, 0x486, 0x486, 0x486,
-                                   0x0,   0x0,   0x0,   0x0,   0x0,   0x0};

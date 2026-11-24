@@ -1,89 +1,81 @@
-// Most likely the TDL grill that opens when the T-Rex roars the right small/big roar sequence
-// at it; a wrong roar resets, the right one plays a jingle and sets flag 0xA22.
-#include "common.h"
+#include "ch/dino/roargrill.h"
 
-extern u8 D_80800250_chdinoroargrill[];
-extern int D_80800258_chdinoroargrill[];
-extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
+typedef struct {
+    u8 pad0[0x10];
+    f32 progress;  /* Actor 0x28: index of the next roar in D_80800250 */
+} RoarGrillData;
 
-void func_80800000_chdinoroargrill(u8 *grill)
+#define ROARGRILL_DATA(a) ((RoarGrillData*)(a)->actorData)
+
+void func_80800028_chdinoroargrill(Actor* arg0);
+void func_80800000_chdinoroargrill(Actor* arg0);
+s32 func_80800124_chdinoroargrill(Actor* arg0, s32 msg, s32 arg2);
+
+/* roar messages to send in order (0x1D, 0x1E), 0-terminated */
+u8 D_80800250_chdinoroargrill[8] = {0x1D, 0x1D, 0x1E, 0x1D, 0x1E, 0x1E, 0, 0};
+ActorData D_80800258_chdinoroargrill = {172, 1186, 0x7C4, 1, NULL, func_80800028_chdinoroargrill, func_80105834, func_80101870,
+    0, 0, 0.0f, 0xA22, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800000_chdinoroargrill,
+    func_80107C2C, {{-32768, 9234}}, func_80800124_chdinoroargrill, 0, 0};
+
+void func_80800000_chdinoroargrill(Actor* arg0)
 {
-    *(f32 *) ((char *) grill + 0x28) = 0.0f;
-    func_8010A800(grill, 0);
+    ROARGRILL_DATA(arg0)->progress = 0.0f;
+    func_8010A800(arg0, 0);
 }
 
-// Opens the grill once the roar sequence is complete (actorData[4] is the table index).
-void func_80800028_chdinoroargrill(Actor *grill)
+void func_80800028_chdinoroargrill(Actor* arg0)
 {
-    if (!D_80800250_chdinoroargrill[(s32) *(f32 *) &grill->actorData[4]]) {
-        if (!func_80102F44(grill)) {
-            func_80101FDC(grill, 3);
-            grill->unk58 = 1.9f;
-            _capod_entrypoint_13(grill->unk0, grill->unk0, 0x4C, 0x810);
-            if (_chdoormake_entrypoint_3(grill, 0.0f, 90.0f, grill->scale * 170.0f, 0, -1)) {
-                _chdoormake_entrypoint_8(grill, 14);
+    if (D_80800250_chdinoroargrill[(s32)ROARGRILL_DATA(arg0)->progress] == 0) {
+        if (!func_80102F44(arg0)) {
+            func_80101FDC(arg0, 3);
+            arg0->unk58 = 1.9f;
+            _capod_entrypoint_13(arg0->unk0, arg0->unk0, 0x4C, 0x810);
+            if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, arg0->scale * 170.0f, 0, -1)) {
+                _chdoormake_entrypoint_8(arg0, 0xE);
             }
         }
-        _chdoor_entrypoint_0(grill);
-    } else if (func_8010C710(grill) >= 0xC5C11) {
-        *(f32 *) &grill->actorData[4] = 0.0f;
+        _chdoor_entrypoint_0(arg0);
+    } else if (func_8010C710(arg0) >= 0xC5C11) {
+        ROARGRILL_DATA(arg0)->progress = 0.0f;
     }
 }
 
-// Roar sequence: msgs 0x1D/0x1E must match the table in order; a wrong one resets it.
-s32 func_80800124_chdinoroargrill(Actor *grill, s32 msg, s32 msg_arg)
+s32 func_80800124_chdinoroargrill(Actor* arg0, s32 msg, s32 arg2)
 {
+    s32 expected;
+
     switch (msg) {
         case 0xB:
-            if (msg_arg == 0x4C) {
-                flag_setValueTrue(0xA22);
-                actor_mark_delete(grill);
+            if (arg2 == 0x4C) {
+                flag_setValueTrue(FLAG3_A22_UNK);
+                actor_mark_delete(arg0);
             }
             return 3;
+
         case 0x1D:
         case 0x1E:
-            if (D_80800250_chdinoroargrill[(s32) *(f32 *) &grill->actorData[4]]) {
-                if (msg == D_80800250_chdinoroargrill[(s32) *(f32 *) &grill->actorData[4]]) {
-                    *(f32 *) &grill->actorData[4] += 1.0f;
-                    if (!D_80800250_chdinoroargrill[(s32) *(f32 *) &grill->actorData[4]]) {
+            expected = D_80800250_chdinoroargrill[(s32)ROARGRILL_DATA(arg0)->progress];
+            if (expected != 0) {
+                if (msg == expected) {
+                    ROARGRILL_DATA(arg0)->progress += 1.0f;
+                    if (D_80800250_chdinoroargrill[(s32)ROARGRILL_DATA(arg0)->progress] == 0) {
                         func_800FC63C(0x10, -1);
+                        return TRUE;
                     }
                 } else {
-                    *(f32 *) &grill->actorData[4] = 0.0f;
+                    ROARGRILL_DATA(arg0)->progress = 0.0f;
                 }
             }
-            return 1;
+            return TRUE;
+
         case 0x95:
-            grill->unk79_2 = 0;
-            return 1;
+            arg0->unk79_2 = FALSE;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-int *chdinoroargrill_entrypoint_0()
+ActorData* chdinoroargrill_entrypoint_0()
 {
     return &D_80800258_chdinoroargrill;
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-u8 D_80800250_chdinoroargrill[8] = {0x1D, 0x1D, 0x1E, 0x1D, 0x1E, 0x1E, 0x0, 0x0};
-int D_80800258_chdinoroargrill[18] = {0xAC04A2,
-                                      0x7C40001,
-                                      0x0,
-                                      (u32) func_80800028_chdinoroargrill,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x0,
-                                      0x0,
-                                      0xA220000,
-                                      0x40000800,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80800000_chdinoroargrill,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFDBEE,
-                                      (u32) func_80800124_chdinoroargrill,
-                                      0x0};

@@ -1,5 +1,3 @@
-// Time-keyed spline track: keys with frame times, hold/cut/branch flags and speed percentages,
-// vec3 and scalar channels, looping, and cubic evaluation of the current time.
 #include "common.h"
 
 typedef struct {
@@ -66,10 +64,6 @@ extern s32 ml_vec3f_is_within_range(void *, void *, f32);
 extern f32 ml_vec3f_distance(void *, void *);
 extern void _mlspline_entrypoint_4(f32, s32, void *, void *);
 void func_80800D3C_susplinet_2arg();
-
-// TU-NOTE: func_80800D3C_susplinet is also called with two arguments from susplinet_entrypoint_17,
-// through the second name func_80800D3C_susplinet_2arg (undefined_syms.us.txt); no prototype, so the
-// f32 argument is passed as its bit pattern.
 
 // Sets or clears flag bits of a key.
 void susplinet_entrypoint_0(SplineFlagsView *track, s32 key, s32 mask, s32 set)

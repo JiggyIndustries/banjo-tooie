@@ -1,90 +1,77 @@
-// Most likely the panning camera mode: orbits with a stored yaw that only changes when
-// collision or clamping moves the camera, otherwise it keeps the yaw and pans to follow.
 #include "nc/ba/pan.h"
 
-extern void func_801107F0();
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern s32 func_800F1EA4(f32 *, s32);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern f32 func_80115358(Actor *, f32);
-extern f32 func_80115750(Actor *, f32);
-extern f32 func_80112C3C(Actor *, f32);
-extern void func_800EEBF0(f32 *, f32 *, f32);
-
-s32 ncbapan_entrypoint_0()
+s32 ncbapan_entrypoint_0() 
 {
     return 0x4;
 }
 
-void func_80800008_ncbapan(PlayerState *arg0, f32 *arg1)
+void func_80800008_ncbapan(PlayerState* arg0, f32* arg1)
 {
-    func_80112524(arg0, arg1);
+    func_80112524(arg0,arg1);
 }
 
-void func_80800028_ncbapan(PlayerState *arg0, f32 *arg1)
+void func_80800028_ncbapan(PlayerState* arg0, f32* arg1)
 {
-    func_80112524(arg0, arg1);
+    func_80112524(arg0,arg1);
 }
 
-// Stores the current yaw (camera to target) into the camera state at 0x38.
-void func_80800048_ncbapan(u8 *cam)
+void func_80800048_ncbapan(PlayerState* self)
 {
     f32 pos[3];
-    f32 offset[3];
+    f32 diff[3];
     f32 target[3];
-    func_801107F0(cam, pos);
-    func_80800028_ncbapan(cam, target);
-    ml_getdiff_vec3f(offset, pos, target);
-    func_800F1EA4(offset, *(s32 *) (cam + 0x38));
+
+    func_801107F0(self, pos);
+    func_80800028_ncbapan(self, target);
+    ml_getdiff_vec3f(diff, pos, target);
+    func_800F1EA4(diff, &self->pan->yaw);
 }
 
-s32 ncbapan_entrypoint_1(s32 cam)
+void ncbapan_entrypoint_1(PlayerState* self)
 {
-    func_801120CC(cam, 0x44FA0000, 0x457A0000, 0xC57A0000);
-    func_80111B8C(cam, 0x40800000, 0x41000000);
-    func_801124D0(cam, 1);
-    func_80115858(cam, 1);
-    func_80115870(cam, 0x40A00000);
-    func_80800048_ncbapan(cam);
+    func_801120CC(self, 2000.0f, 4000.0f, -4000.0f);
+    func_80111B8C(self, 4.0f, 8.0f);
+    func_801124D0(self, 1);
+    func_80115858(self, 1);
+    func_80115870(self, 5.0f);
+    func_80800048_ncbapan(self);
 }
 
-void ncbapan_entrypoint_2(s32 arg0)
+void ncbapan_entrypoint_2(s32 arg0) 
 {
 }
-
-// The stored yaw only changes when collision or clamping moves the camera.
-void ncbapan_entrypoint_3(Actor *cam)
+void ncbapan_entrypoint_3(PlayerState* self)
 {
     f32 target[3];
-    f32 offset[3];
+    f32 diff[3];
     f32 pos[3];
-    f32 rot[3];
+    f32 sp30[3];
     f32 dist;
     f32 angles[2];
-    f32 new_yaw;
+    f32 yaw;
 
-    func_80800028_ncbapan(cam, target);
-    func_801107F0(cam, pos);
-    ml_getdiff_vec3f(offset, pos, target);
-    dist = ml_vec3f_magnitude(offset);
-    func_800F1A88(offset, angles);
-    func_80113978(cam, 1, 0);
-    dist = func_80115358(cam, dist);
-    angles[0] = func_80115750(cam, angles[0]);
-    new_yaw = func_80112C3C(cam, angles[1]);
-    if (new_yaw != angles[1])
-        **(f32 **) ((u8 *) cam + 0x38) = new_yaw;
-    angles[1] = **(f32 **) ((u8 *) cam + 0x38);
-    func_800EEBF0(offset, angles, dist);
-    ml_vec3f_sum(pos, target, offset);
-    if (func_80111FD4(cam, pos)) {
-        if ((func_801138A0(cam) || func_80115580(cam, target)) && func_801138F4(cam))
-            func_80110F44(cam);
-        func_80800048_ncbapan(cam);
+    func_80800028_ncbapan(self, target);
+    func_801107F0(self, pos);
+    ml_getdiff_vec3f(diff, pos, target);
+    dist = ml_vec3f_magnitude(diff);
+    func_800F1A88(diff, angles);
+    func_80113978(self, 1, 0);
+    dist = func_80115358(self, dist);
+    angles[0] = func_80115750(self, angles[0]);
+    yaw = func_80112C3C(self, angles[1]);
+    if (yaw != angles[1]) {
+        self->pan->yaw = yaw;
     }
-    func_80800008_ncbapan(cam, target);
-    func_80110A68(cam, rot, target);
-    func_80110790(cam, rot);
+    angles[1] = self->pan->yaw;
+    func_800EEBF0(diff, angles, dist);
+    ml_vec3f_sum(pos, target, diff);
+    if (func_80111FD4(self, pos)) {
+        if ((func_801138A0(self) || func_80115580(self, target)) && func_801138F4(self)) {
+            func_80110F44(self);
+        }
+        func_80800048_ncbapan(self);
+    }
+    func_80800008_ncbapan(self, target);
+    func_80110A68(self, sp30, target);
+    func_80110790(self, sp30);
 }
-
-// TU-NOTE: the overlay .data (formerly asm/data/overlays/nc/ba/pan.data.s) is defined in C; values come from the ROM.

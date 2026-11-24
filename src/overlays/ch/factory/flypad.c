@@ -1,134 +1,93 @@
-// Most likely the GI flight-pad unlock: a floor switch plays a cutscene, and the flight pad
-// actor stays hidden until the switch was used or the cutscene runs.
 #include "ch/factory/flypad.h"
 
-extern void *D_80800250_chfactoryflypad;
-extern int D_80800298_chfactoryflypad[];
-typedef union {
-    s32 word;
-    void *pointer;
-} FlypadMessage29;
-extern Actor *func_801084B0(s32, Actor **);
-extern Actor *_subaddiefind_entrypoint_1(Actor *, s32, s32, s32);
-extern void _chappearfx_entrypoint_1(Actor *, s32, s32, f32);
+extern u8 D_8011A270[];
 
-int chfactoryflypad_entrypoint_0()
+void func_80800018_chfactoryflypad(Actor* arg0);
+s32 func_80800044_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2);
+void func_80800080_chfactoryflypad(s32 arg0);
+s32 func_80800130_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800250_chfactoryflypad = {835, 1070, 0x7BA, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800018_chfactoryflypad,
+    func_80107C2C, {{-32760, 11282}}, func_80800044_chfactoryflypad, 0, 0};
+ActorData D_80800298_chfactoryflypad = {834, 1071, 0, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
+    0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800080_chfactoryflypad, func_80107C2C,
+    {{-32768, 1538}}, func_80800130_chfactoryflypad, 0, 0};
+
+ActorData* chfactoryflypad_entrypoint_0()
 {
     return &D_80800250_chfactoryflypad;
 }
-
-int *chfactoryflypad_entrypoint_1()
+ActorData* chfactoryflypad_entrypoint_1()
 {
     return &D_80800298_chfactoryflypad;
 }
-
-void func_80800018_chfactoryflypad(s32 actor)
+void func_80800018_chfactoryflypad(Actor* arg0)
 {
-    _chswitch_entrypoint_7(actor, FLAG_16B_UNK);
-    _chswitch_entrypoint_9(actor);
+    _chswitch_entrypoint_7(arg0,FLAG_16B_UNK);
+    _chswitch_entrypoint_9(arg0);
 }
 
-int func_80800044_chfactoryflypad(s32 actor, s32 msg)
+s32 func_80800044_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 7) {
         _glcutDll_entrypoint_6(0x100, 0x42);
-        return 1;
+        return TRUE;
     }
-    return _chswitch_entrypoint_10(actor, msg);
+    return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-void func_80800080_chfactoryflypad(s32 actor)
+void func_80800080_chfactoryflypad(s32 arg0) 
 {
 }
-
-void func_80800088_chfactoryflypad(Actor *actor)
+void func_80800088_chfactoryflypad(Actor* arg0)
 {
-    s32 shown = 0;
-    if (((u32) *(u16 *) ((char *) actor + 0x76) >> 7) == 0x32 &&
-        _glcutDll_entrypoint_19(0x42) != 0) {
-        func_80108B04(actor, 0);
-        shown = 1;
+    s32 used;
+
+    used = FALSE;
+    if (arg0->unk74_7 == 0x32 && _glcutDll_entrypoint_19(0x42)) {
+        func_80108B04(arg0, 0);
+        used = TRUE;
     }
-    if (_glcutDll_entrypoint_19(0x42) == 0 && flag_getValue(0x16B) != 0) {
-        func_80108B04(actor, 0);
-        shown = 1;
+    if (!_glcutDll_entrypoint_19(0x42) && flag_getValue(FLAG_16B_UNK)) {
+        func_80108B04(arg0, 0);
+        used = TRUE;
     }
-    if (shown == 0 && _glcutDll_entrypoint_19(0x42) == 0) {
-        actor_mark_delete(actor);
+    if (!used && !_glcutDll_entrypoint_19(0x42)) {
+        actor_mark_delete(arg0);
     }
 }
 
-s32 func_80800130_chfactoryflypad(Actor *actor, s32 msg, FlypadMessage29 data)
+s32 func_80800130_chfactoryflypad(Actor* arg0, s32 msg, s32 arg2)
 {
-    Actor *spawned;
+    Actor* other;
+
     switch (msg) {
-        // Spawn the pad with the appear effect.
         case 0x3D:
-            spawned = func_801084B0(0x234, &actor);
-            if (_glcutDll_entrypoint_19(0x42))
-                _chappearfx_entrypoint_1(spawned, 0x22, 2, 1.0f);
-            actor_mark_delete(actor);
-            break;
-        // Camera goes to the cutscene pod.
-        case 0x49:
-            if (actor->unk74_7 == 0x32 && _glcutDll_entrypoint_19(0x42)) {
-                _capod_entrypoint_13(actor->unk0,
-                                     _subaddiefind_entrypoint_1(actor, 0x42F, -1, 0)->unk0, 5,
-                                     0x900);
-                break;
+            other = func_801084B0(0x234, &arg0);
+            if (_glcutDll_entrypoint_19(0x42)) {
+                _chappearfx_entrypoint_1(other, 0x22, 2, 1.0f);
             }
-            return 0;
-        case 0xC:
-            func_80108B04(actor, 0);
-            return 3;
-        case 0x95:
-            func_80800088_chfactoryflypad(actor);
+            actor_mark_delete(arg0);
             break;
-        default:
-            return 0;
-    }
-    return 1;
-}
 
-extern u8 D_8011A270[];
-extern void _chswitch_entrypoint_6();
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-extern void func_80102EC0();
-void *D_80800250_chfactoryflypad = (void *) 0x0343042E;
-static u32 D_80800250_chfactoryflypad_rest[17] = {0x7BA0001,
-                                                  (u32) &D_8011A270,
-                                                  (u32) _chswitch_entrypoint_6,
-                                                  (u32) func_80105834,
-                                                  (u32) func_80101870,
-                                                  0x0,
-                                                  0x0,
-                                                  0x0,
-                                                  0x40000808,
-                                                  0x0,
-                                                  0x0,
-                                                  0x0,
-                                                  (u32) func_80800018_chfactoryflypad,
-                                                  (u32) func_80107C2C,
-                                                  0x80082C12,
-                                                  (u32) func_80800044_chfactoryflypad,
-                                                  0x0};
-int D_80800298_chfactoryflypad[18] = {0x342042F,
-                                      0x1,
-                                      0x0,
-                                      (u32) func_80102EC0,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80800080_chfactoryflypad,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFF9FE,
-                                      (u32) func_80800130_chfactoryflypad,
-                                      0x0};
+        case 0x49:
+            if (arg0->unk74_7 == 0x32 && _glcutDll_entrypoint_19(0x42)) {
+                _capod_entrypoint_13(arg0->unk0, _subaddiefind_entrypoint_1(arg0, 0x42F, -1, 0)->unk0, 5, 0x900);
+                return TRUE;
+            }
+            return FALSE;
+
+        case 0xC:
+            func_80108B04(arg0, 0);
+            return 3;
+
+        case 0x95:
+            func_80800088_chfactoryflypad(arg0);
+            break;
+
+        default:
+            return FALSE;
+    }
+    return TRUE;
+}

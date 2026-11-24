@@ -1,17 +1,5 @@
-// Camera yaw component of the dynamic camera: prioritised timed yaw requests, angular approach
-// with acceleration and speed limit, yaw limit clamping and nudge offsets.
-// TU-NOTE: first of three objects split from the 0x1EEC090..0x1EEE680 range
-// (1EEC090, 1EEC780, 1EED8E0). The .rodata shows the object boundaries; the next
-// object starts at func_80112E90.
 #include "core2/1EEC090.h"
-#include <types.h>
 
-extern f32 func_800F1DCC(f32, f32);
-extern f32 func_800FF060(f32, f32 *, f32, f32, f32, f32);
-extern f32 time_getDelta(void);
-extern f32 mlAbsF(f32);
-extern f32 func_800F1344(f32, f32, f32, u32, f32);
-extern f32 ml_normalizeAngle_f(f32);
 // Yaw rotation component at camera+0x60.
 typedef struct {
     u8 pad_0[12];
@@ -22,10 +10,6 @@ typedef struct {
     u8 pad_0[0x60];
     State112A84 *state;
 } Actor112A84;
-extern void func_801107F0(Actor112A84 *, f32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void func_800F1A88(f32 *, f32 *);
-extern void func_801160DC(Actor112A84 *, f32);
 typedef struct {
     f32 unk_0, unk_4;
     s32 limit_mode;
@@ -34,7 +18,6 @@ typedef struct {
     u8 pad_0[0x60];
     LocalAngle *limits;
 } LocalActor;
-extern f32 func_800F1738(f32, f32, f32);
 typedef struct {
     u8 pad_0[0xC];
     s16 mode, priority;
@@ -44,17 +27,23 @@ typedef struct {
     u8 pad_0[0x60];
     Motion112D90 *state;
 } Actor112D90;
-void func_80112D08(u8 *param_0, s32 param_1, f32 param_2, f32 param_3);
 
-// Camera yaw component: rotation requests with priority, update and limits.
-s32 func_801127A0()
+void func_801127A8(PlayerState* arg0, f32* arg1);
+void func_801128D4(f32 arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5);
+void func_801127C8(f32 target_yaw, f32 *yaw, f32 *speed, f32 unk_0, f32 unk_1);
+void func_80112A84(Actor112A84 *camera);
+void func_80112D2C(s32 camera);
+void func_80112D90(Actor112D90 *camera, f32 target_yaw, f32 rate, s32 mode, s32 priority);
+short func_80112E84(s16 *camera);
+
+s32 func_801127A0() 
 {
     return 0x24;
 }
 
-void func_801127A8(PlayerState *camera, f32 *out)
+void func_801127A8(PlayerState* arg0, f32* arg1)
 {
-    func_80112550(camera, out);
+    func_80112550(arg0, arg1);
 }
 
 // Generic angular approach helpers (accelerate toward a target angle with a speed limit).
@@ -78,47 +67,44 @@ void func_801127C8(f32 target_yaw, f32 *yaw, f32 *speed, f32 unk_0, f32 unk_1)
     }
 }
 
-void func_801128D4(f32 target_yaw, f32 *yaw, f32 *speed, f32 accel, f32 max_speed, f32 slow_range)
-{
-    f32 *target_ptr;
-    f32 diff;
-    f32 *target_ptr2;
-    f32 dt;
-    f32 step;
-    f32 abs_step;
-    f32 delta;
-    if (target_yaw == *yaw) {
-        *speed = 0.0f;
+void func_801128D4(f32 arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5) {
+    f32 phi_f0;
+    f32 sp38;
+    s32 pad34;
+    f32 sp30;
+    f32 sp2C;
+
+    if (arg0 == *arg1) {
+        *arg2 = 0.0f;
         return;
     }
-    dt = time_getDelta();
-    diff = func_800F1DCC(target_yaw, *yaw);
-    if (mlAbsF(diff) < slow_range) {
-        *speed = func_800F1344(diff, 0.0f, slow_range, 0x41200000, max_speed);
-    } else {
-        delta = accel * dt;
-        if (diff < 0.0f) {
-            delta = -delta;
+    sp30 = time_getDelta();
+    sp38 = func_800F1DCC(arg0, *arg1);
+    if (mlAbsF(sp38) < arg5) {
+        *arg2 = func_800F1344(sp38, 0.0f, arg5, 10.0f, arg4);
+    }
+    else {
+        phi_f0 = arg3 * sp30;
+        if (sp38 < 0.0f) {
+            phi_f0 = -phi_f0;
         }
-        *speed += delta;
-        if (*speed < 0.0f) {
-            if (*speed < -max_speed) {
-                *speed = -max_speed;
+        *arg2 += phi_f0;
+        if (*arg2 < 0.0f) {
+            if (*arg2 < -arg4) {
+                *arg2 = -arg4;
             }
-        } else if (max_speed < *speed) {
-            *speed = max_speed;
+        }
+        else if (arg4 < *arg2) {
+            *arg2 = arg4;
         }
     }
-    step = *speed * dt;
-    abs_step = mlAbsF(step);
-    if ((mlAbsF(diff) < abs_step) && ((step * diff) > 0.0f)) {
-        *speed = 0.0f;
-        // Matching: the pointer aliasing of target_yaw is needed for the match.
-        target_ptr2 = &*(target_ptr = &target_yaw);
-        step = 0.0f;
-        *yaw = *target_ptr2;
+    sp2C = *arg2 * sp30;
+    if ((mlAbsF(sp2C) > mlAbsF(sp38)) && ((sp2C * sp38) > 0.0f)) {
+        *arg2 = 0.0f;
+        *arg1 = arg0;
+        sp2C = 0.0f;
     }
-    *yaw = ml_normalizeAngle_f(*yaw + step);
+    *arg1 = ml_normalizeAngle_f(*arg1 + sp2C);
 }
 
 void func_80112A84(Actor112A84 *camera)
@@ -164,30 +150,30 @@ void func_80112A84(Actor112A84 *camera)
     func_80112D08(camera, limit_mode, limit_yaw, limit_target);
 }
 
-f32 func_80112C3C(LocalActor *camera, f32 yaw)
+f32 func_80112C3C(PlayerState* camera, f32 yaw)
 {
-    switch (camera->limits->limit_mode) {
+    switch (((LocalActor *)camera)->limits->limit_mode) {
         case 1:
         case 2:
         case 5:
-            yaw = func_800F1738(yaw, camera->limits->unk_0, camera->limits->unk_4);
+            yaw = func_800F1738(yaw, ((LocalActor *)camera)->limits->unk_0, ((LocalActor *)camera)->limits->unk_4);
             break;
         case 3:
-            if (func_800F1DCC(yaw, camera->limits->unk_0) < 0.0f)
-                yaw = camera->limits->unk_0;
+            if (func_800F1DCC(yaw, ((LocalActor *)camera)->limits->unk_0) < 0.0f)
+                yaw = ((LocalActor *)camera)->limits->unk_0;
             break;
         case 4:
-            if (func_800F1DCC(yaw, camera->limits->unk_0) > 0.0f)
-                yaw = camera->limits->unk_0;
+            if (func_800F1DCC(yaw, ((LocalActor *)camera)->limits->unk_0) > 0.0f)
+                yaw = ((LocalActor *)camera)->limits->unk_0;
     }
     return yaw;
 }
 
-void func_80112D08(u8 *camera, s32 limit_mode, f32 unk_0, f32 unk_4)
+void func_80112D08(PlayerState* camera, s32 limit_mode, f32 unk_0, f32 unk_4)
 {
-    *(s32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x60) + 8) = limit_mode;
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x60) + 0) = unk_0;
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x60) + 4) = unk_4;
+    *(s32 *) ((s8 *) *(u8 **) ((s8 *) ((u8 *)camera) + 0x60) + 8) = limit_mode;
+    *(f32 *) ((s8 *) *(u8 **) ((s8 *) ((u8 *)camera) + 0x60) + 0) = unk_0;
+    *(f32 *) ((s8 *) *(u8 **) ((s8 *) ((u8 *)camera) + 0x60) + 4) = unk_4;
 }
 
 void func_80112D2C(s32 camera)
@@ -220,11 +206,11 @@ void func_80112D90(Actor112D90 *camera, f32 target_yaw, f32 rate, s32 mode, s32 
 }
 
 // Offsets the target yaw of the active request with the given priority.
-void func_80112E50(u8 *camera, f32 offset, s32 priority)
+void func_80112E50(PlayerState* camera, f32 offset, s32 priority)
 {
     u8 *state;
 
-    state = *(u8 **) ((s8 *) camera + 0x60);
+    state = *(u8 **) ((s8 *) ((u8 *)camera) + 0x60);
     if ((*(s16 *) ((s8 *) state + 0xC) != 0) && (priority == *(s16 *) ((s8 *) state + 0xE))) {
         *(f32 *) ((s8 *) state + 0x10) = (f32) (*(f32 *) ((s8 *) state + 0x14) + offset);
     }

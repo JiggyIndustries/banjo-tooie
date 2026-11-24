@@ -2,10 +2,38 @@
 #define __GC_NEWPAUSE_H__
 
 #include "common.h"
+#include "core2/1EAF950.h"
+#include "core2/1EAAD80.h"
+
+#include "core2/1EB45C0.h"
 #include "memory.h"
 #include "maps.h"
-
 #include "gc/newoption.h"
+#include "gl/dbstring.h"
+#include "fx/kern.h"
+#include "core1/1E2F380.h"
+#include "core2/1E91790.h"
+#include "core2/1EAD060.h"
+#include "core2/1EC2350.h"
+#include "core2/1EC3810.h"
+#include "core2/1ED4E30.h"
+#include "core2/1ED68A0.h"
+#include "core2/1E99980.h"
+#include "core2/1EABAC0.h"
+#include "core2/1ED3900.h"
+#include "core1/1E2D890.h"
+#include "core2/1E691A0.h"
+#include "core2/1E82660.h"
+#include "core2/1E9A960.h"
+#include "core2/1EA78C0.h"
+#include "core2/1EA0690.h"
+#include "core2/1EA9160.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EB2840.h"
+#include "core2/1EBB4F0.h"
+#include "core2/1EB3750.h"
+#include "gc/level.h"
+#include "gc/audiolist.h"
 
 typedef struct {
 	u8 PageIndex; //0x0
@@ -20,7 +48,7 @@ typedef struct {
 	u8 unkC; //0xC
 	s8 ActivePauseMenuVariant;//0xD
 	u8 unkE;
-	s8 SoundEffectTimerPageOpen;
+	u8 SoundEffectTimerPageOpen;
 	u8 ConfirmTextStart;
 	u8 unk11;
 	u8 ConfirmTextEnd;
@@ -47,7 +75,7 @@ typedef struct {
 } PauseState;
 
 typedef struct {
-	s16 ItemID;
+	s16 PropID;
 	u8 uiPosition;
 	u8 AbilityID;
 } InventoryDisplay;
@@ -106,8 +134,8 @@ void gcnewpause_entrypoint_1(PauseState* a0);
 void _gcnewpause_entrypoint_1(PauseState* a0);
 u32 gcnewpause_entrypoint_2(PauseState* a0);
 u32 _gcnewpause_entrypoint_2(PauseState* a0);
-void gcnewpause_entrypoint_3(u32 arg0, PauseState* pauseMenu);
-void _gcnewpause_entrypoint_3(u32 arg0, PauseState* pauseMenu);
+void gcnewpause_entrypoint_3(GraphicsBuffers* arg0, PauseState* pauseMenu);
+void _gcnewpause_entrypoint_3(GraphicsBuffers* arg0, PauseState* pauseMenu);
 void gcnewpause_entrypoint_4(u32 arg0, OptionState* arg1, u32 arg2, u32 arg3);
 void _gcnewpause_entrypoint_4(u32 arg0, OptionState* arg1, u32 arg2, u32 arg3);
 
@@ -124,10 +152,10 @@ s32 func_8080105C_gcnewpause(s32 a0, s32 a1, u32 a2, u32 a3);
 u32 func_808011BC_gcnewpause(void);
 u8 func_80801248_gcnewpause(s16* a0, u8* a1, u32 a2);
 
-void func_808012CC_gcnewpause(PauseState* a0, u32* a1);
+void func_808012CC_gcnewpause(PauseState* a0, GraphicsBuffers* a1);
 u8 func_80801330_gcnewpause(PauseState* a0, u32 a1, u32 a2);
 void func_8080136C_gcnewpause(PauseState* pauseMenu);
-void func_80801410_gcnewpause(PauseState* pauseMenu, s32 arg1);
+void func_80801410_gcnewpause(PauseState* pauseMenu, GraphicsBuffers* arg1);
 void func_8080152C_gcnewpause(PauseState* pauseMenu);
 void func_80801580_gcnewpause(PauseState* pauseMenu);
 void func_808015F8_gcnewpause(PauseState* pauseMenu, u32 a1);

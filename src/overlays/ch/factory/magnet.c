@@ -1,6 +1,3 @@
-// Electromagnet hazard of the Electromagnetic Chamber: it pulls the player in, cycles charge and
-// discharge with sparks and swings a hanging plate. Also holds Mumbo's EMP spell from pad 0xA,
-// which switches it off for 90 s, and the final off state.
 #include "common.h"
 
 extern s32 func_800B53A4(s32);
@@ -18,7 +15,6 @@ typedef union {
     s32 local_0;
     s16 local_1[2];
 } FactoryMagnetEvent;
-extern Vec3f D_80802910_chfactorymagnet;
 extern void _chfactorymagnet_entrypoint_0(void);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 extern f32 rand_fBounded(f32, f32);
@@ -29,13 +25,8 @@ extern void _sumumbofx_entrypoint_3(void *, f32);
 extern void *actor_getAdditionalMem(Actor *, s32);
 extern void _sumumbofx_entrypoint_24(void *, f32);
 extern void _sumumbofx_entrypoint_28(void *, f32 *, f32, f32);
-extern Vec3f D_8080291C_chfactorymagnet;
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
-extern u8 D_80802940_chfactorymagnet[];
-extern u8 D_80802954_chfactorymagnet[];
-extern u8 D_80802934_chfactorymagnet[];
-extern u8 D_8080294C_chfactorymagnet[];
 extern Actor *func_80106790(Unk80132ED0 *);
 extern f32 func_80103EF4(Actor *);
 extern f32 func_800138D0(f32);
@@ -46,10 +37,6 @@ extern s32 timer_reachedValueDec(f32 *, f32);
 extern s32 timer_reachedValueInc(f32 *, f32);
 extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
-extern s32 D_8080298C_chfactorymagnet[];
-extern s32 D_80802998_chfactorymagnet[];
-extern Vec3f D_808029A4_chfactorymagnet;
-extern Vec3f D_808029B0_chfactorymagnet;
 typedef struct {
     f32 local_0[3];
     f32 local_1;
@@ -59,17 +46,10 @@ typedef struct {
     u8 local_5;
     u8 pad_0[2];
 } FactoryMagnetBurstParticle;
-extern s32 D_808029BC_chfactorymagnet[];
 extern void func_800BAA9C(s32, f32);
 extern void func_800BA5B0(s32, int, int);
-extern int D_80802A04_chfactorymagnet[];
-extern int D_80802A4C_chfactorymagnet[];
 extern void func_800187B4(s32, f32, f32, f32);
-extern s32 D_80802AB4_chfactorymagnet[];
 extern s32 func_800BBCB8(f32 *, f32 *, f32, s32, void *);
-extern u8 D_80802AFC_chfactorymagnet[];
-extern u8 D_80802B50_chfactorymagnet[];
-extern u8 D_80802B58_chfactorymagnet[];
 extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void func_800DF744(s32, s32);
 extern s32 _gspropctrl_entrypoint_8(s32);
@@ -77,7 +57,6 @@ extern f32 rand_f(void);
 extern void func_800F18FC(f32 *, f32 *, f32 *);
 extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void actor_mark_delete(Actor *);
-extern int D_80802B68_chfactorymagnet[];
 typedef struct {
     f32 local_0;
     f32 local_1;
@@ -115,8 +94,6 @@ extern void func_800E2588(u32);
 extern s32 func_800E2720(void *, s32, s32, f32 *, f32 *, s32);
 extern void func_800E2A14(s32);
 extern void func_800F4D74(s32, f32 *, f32, f32, f32);
-extern u8 D_80802A94_chfactorymagnet[];
-extern u8 D_80802AA4_chfactorymagnet[];
 extern void func_80018820(s32, f32, f32);
 extern void func_800C31DC(s32, f32);
 void *func_80800E40_chfactorymagnet();
@@ -126,6 +103,80 @@ void func_80800898_chfactorymagnet();
 void func_80801460_chfactorymagnet();
 void func_80801508_chfactorymagnet();
 void func_808016A4_chfactorymagnet();
+void func_80801B74_chfactorymagnet();
+void func_80801368_chfactorymagnet();
+s32 func_808012E4_chfactorymagnet(Actor *param_0, f32 param_1);
+void func_80800FE8_chfactorymagnet();
+void func_8080083C_chfactorymagnet();
+void func_80801CD8_chfactorymagnet();
+void func_808019F4_chfactorymagnet();
+// TU-NOTE: the .data of this overlay is defined here in C. Its tables hold pointers to
+// functions of this file; IDO's assembler schedules some functions differently unless the
+// tables are in the same unit. Values are taken from the ROM. The extern declarations of
+// D_8080298C, D_80802998, D_808029BC (s32[]) and D_80802A04, D_80802A4C, D_80802B68 (int[])
+// are adjusted to the object (same addresses).
+extern void func_80105834();
+extern void func_80107C2C();
+extern int func_80101870();
+extern void func_801018A4();
+
+void func_80800224_chfactorymagnet(Actor *actor);
+void func_80800EF0_chfactorymagnet(Actor *actor, s32 gfx);
+void func_80801E84_chfactorymagnet(s32 actor);
+void func_80800000_chfactorymagnet(Actor *actor);
+s32 func_80800B20_chfactorymagnet(Actor *actor, s32 msg, FactoryMagnetEvent msg_data);
+void func_80801EBC_chfactorymagnet(Actor *actor);
+void func_80801FB8_chfactorymagnet(Actor *actor);
+s32 func_808022D8_chfactorymagnet(Actor *actor, s32 msg, s32 msg_data);
+void func_80802390_chfactorymagnet(Actor *actor);
+int func_8080281C_chfactorymagnet(Actor *actor);
+s32 func_808025B4_chfactorymagnet(Actor *this, s32 msg, s32 arg2);
+
+Vec3f D_80802910_chfactorymagnet = {-2.5e+02f, 0.0f, -1.1e+03f};
+Vec3f D_8080291C_chfactorymagnet = {0.0f, 0.0f, 0.0f};
+static u32 D_8080291C_chfactorymagnet_rest[3] = {0x130528, 0xA00C0, 0x0};
+u8 D_80802934_chfactorymagnet[12] = {0x0, 0x13, 0x4, 0xA0, 0x0, 0xA, 0x0, 0x99, 0x0, 0x0, 0x0, 0x0};
+u8 D_80802940_chfactorymagnet[12] = {0x0, 0x13, 0x4, 0xBF, 0x0, 0xA, 0x1, 0x33, 0x0, 0x0, 0x0, 0x0};
+u8 D_8080294C_chfactorymagnet[8] = {0x0, 0x13, 0x4, 0xC7, 0x0, 0x0, 0x0, 0x0};
+u8 D_80802954_chfactorymagnet[56] = {
+    0x0, 0x1D, 0x9, 0xC9, 0x0, 0x2B, 0x2,  0x0,  0x3,  0x0,  0x0, 0x22, 0x2, 0x0,
+    0x2, 0x80, 0x6, 0x0,  0x8, 0x0,  0x0,  0x15, 0x0,  0x0,  0x0, 0x33, 0x0, 0x19,
+    0x0, 0x0,  0x0, 0x7,  0x0, 0x2C, 0xFF, 0xEC, 0x0,  0x14, 0x0, 0x14, 0x0, 0x14,
+    0x0, 0x28, 0x0, 0x14, 0x0, 0x20, 0x60, 0x60, 0x60, 0x80, 0x0, 0x0,  0x0, 0x0};
+s32 D_8080298C_chfactorymagnet[3] = {-0x3C860000, 0x43160000, -0x3B2B8000};
+s32 D_80802998_chfactorymagnet[3] = {-0x3C860000, 0x43160000, -0x3B768000};
+Vec3f D_808029A4_chfactorymagnet = {-4e+02f, 2e+02f, -7e+02f};
+Vec3f D_808029B0_chfactorymagnet = {-75.0f, 2e+02f, -7e+02f};
+s32 D_808029BC_chfactorymagnet[18] = {
+    0x1D09D8, 0x1BF830,  -0x5DBFFEA, 0x20027, -0x1F301F4, 0x1F401F4, 0x240066,  0x660015, 0xC0,
+    0x2B0200, 0x2800004, 0x800007,   0x40003, 0x6295DC0,  0x8014C,   0x1660005, 0x1E011A, 0x0};
+ActorData D_80802A04_chfactorymagnet = {344, 1013, 0x70A, 1, NULL, func_80800224_chfactorymagnet, func_80105834, func_80800EF0_chfactorymagnet,
+    0, 0, 0.0f, 0, 0, {{8320, 3136}}, func_80801E84_chfactorymagnet, NULL, 0, 0x350,
+    func_80800000_chfactorymagnet, func_80107C2C, {{-32760, 1026}}, func_80800B20_chfactorymagnet,
+    0, 0};
+ActorData D_80802A4C_chfactorymagnet = {344, 1014, 0x70B, 1, NULL, func_80801EBC_chfactorymagnet, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{8320, 10244}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32760,
+    2}}, NULL, 0, 0};
+u8 D_80802A94_chfactorymagnet[16] = {0x0, 0x13, 0x6, 0x16, 0x0, 0x16, 0x7D, 0x0,
+                                     0x0, 0xA,  0x1, 0x0,  0x0, 0x0,  0x0,  0x0};
+u8 D_80802AA4_chfactorymagnet[16] = {0x0, 0x13, 0x5, 0x2E, 0x0, 0x16, 0x61, 0xA8,
+                                     0x0, 0xA,  0x1, 0x0,  0x0, 0x0,  0x0,  0x0};
+ActorData D_80802AB4_chfactorymagnet = {344, 1295, 0x88E, 1, NULL, func_80801FB8_chfactorymagnet, func_80105834, func_801018A4,
+    0xFA0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
+    2}}, func_808022D8_chfactorymagnet, 0, 0};
+u8 D_80802AFC_chfactorymagnet[84] = {
+    0x0, 0x1D, 0x9,  0xCD, 0x0,  0x18, 0x0, 0x0,  0x0,  0x1,  0xF, 0x0,  0x1E, 0x0,
+    0x0, 0x1B, 0xFD, 0x44, 0xFD, 0xA8, 0x0, 0x2D, 0x1,  0x61, 0x2, 0x91, 0x0,  0xE,
+    0x0, 0x0,  0x0,  0x19, 0x0,  0x22, 0x0, 0x19, 0x0,  0x26, 0x0, 0xC,  0x0,  0x19,
+    0x0, 0x15, 0x0,  0x0,  0x0,  0xE6, 0x0, 0x2B, 0x0,  0xB3, 0x1, 0x33, 0x0,  0x2F,
+    0x0, 0x0,  0x0,  0x99, 0x0,  0x0,  0x0, 0x0,  0x0,  0x0,  0x0, 0x0,  0x0,  0x57,
+    0x0, 0x31, 0xFF, 0xE2, 0xFF, 0xE2, 0x0, 0x16, 0x10, 0x0,  0x0, 0x0,  0x0,  0x0};
+u8 D_80802B50_chfactorymagnet[8] = {0x43, 0x48, 0x0, 0x0, 0x43, 0x96, 0x0, 0x0};
+u8 D_80802B58_chfactorymagnet[16] = {0x0, 0x13, 0x5, 0x2E, 0x0,  0xD,  0x0, 0xD9,
+                                     0x1, 0x26, 0x0, 0x16, 0x55, 0xF0, 0x0, 0x0};
+ActorData D_80802B68_chfactorymagnet = {344, 1327, 0x939, 1, NULL, func_80802390_chfactorymagnet, func_80105834, func_801018A4,
+    0, 0, 0.0f, 0, 0, {{2, 0}}, func_8080281C_chfactorymagnet, NULL, 0, 0, NULL,
+    func_80107C2C, {{-32704, 1026}}, func_808025B4_chfactorymagnet, 0, 0};
 
 void func_80800000_chfactorymagnet(Actor *actor)
 {
@@ -170,16 +221,6 @@ void func_80800000_chfactorymagnet(Actor *actor)
         func_80801508_chfactorymagnet(actor, i);
     }
 }
-
-void func_80801B74_chfactorymagnet();
-
-void func_80801368_chfactorymagnet();
-
-s32 func_808012E4_chfactorymagnet(Actor *param_0, f32 param_1);
-
-void func_80800FE8_chfactorymagnet();
-
-void func_8080083C_chfactorymagnet();
 
 // Electromagnet state machine.
 void func_80800224_chfactorymagnet(Actor *actor)
@@ -353,8 +394,6 @@ void func_8080083C_chfactorymagnet(Actor *actor)
     ml_vec3f_copy(target_pos, _subaddiefind_entrypoint_2(0x3FC, 0)->position);
     func_800F4EC8(character_getActiveIndex(), target_pos, 500.0f, 0.0f, 200.0f);
 }
-
-void func_80801CD8_chfactorymagnet();
 
 void func_80800898_chfactorymagnet(actor, state) Actor *actor;
 s32 state;
@@ -667,8 +706,6 @@ s32 index;
     }
 }
 
-void func_808019F4_chfactorymagnet();
-
 void func_808016A4_chfactorymagnet(actor, gfx) Actor *actor;
 s32 gfx;
 {
@@ -843,11 +880,10 @@ void func_80801E84_chfactorymagnet(s32 actor)
     }
 }
 
-int chfactorymagnet_entrypoint_1()
+ActorData* chfactorymagnet_entrypoint_1()
 {
     return &D_80802A04_chfactorymagnet;
 }
-
 void func_80801EBC_chfactorymagnet(Actor *actor)
 {
     f32 pos[3];
@@ -864,11 +900,10 @@ void func_80801EBC_chfactorymagnet(Actor *actor)
         func_800F12D4(func_80106790(actor->unk3C)->unk58, 0.0f, 0.75f, 0.0f, 90.0f);
 }
 
-int chfactorymagnet_entrypoint_2()
+ActorData* chfactorymagnet_entrypoint_2()
 {
-    return (int) &D_80802A4C_chfactorymagnet;
+    return &D_80802A4C_chfactorymagnet;
 }
-
 void func_80801FB8_chfactorymagnet(Actor *actor)
 {
     switch (actor->unk70_10) {
@@ -933,11 +968,10 @@ s32 func_808022D8_chfactorymagnet(Actor *actor, s32 msg, s32 msg_data)
 return 0;
 }
 
-int chfactorymagnet_entrypoint_3()
+ActorData* chfactorymagnet_entrypoint_3()
 {
-    return D_80802AB4_chfactorymagnet;
+    return &D_80802AB4_chfactorymagnet;
 }
-
 void func_80802390_chfactorymagnet(Actor *actor)
 {
     s32 bright;
@@ -1037,121 +1071,7 @@ int func_8080281C_chfactorymagnet(Actor *actor)
     }
 }
 
-int chfactorymagnet_entrypoint_4()
+ActorData* chfactorymagnet_entrypoint_4()
 {
     return &D_80802B68_chfactorymagnet;
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C. Its tables hold pointers to
-// functions of this file; IDO's assembler schedules some functions differently unless the
-// tables are in the same unit. Values are taken from the ROM. The extern declarations of
-// D_8080298C, D_80802998, D_808029BC (s32[]) and D_80802A04, D_80802A4C, D_80802B68 (int[])
-// are adjusted to the object (same addresses).
-extern void func_80105834();
-extern void func_80107C2C();
-extern int func_80101870();
-extern void func_801018A4();
-Vec3f D_80802910_chfactorymagnet = {-2.5e+02f, 0.0f, -1.1e+03f};
-Vec3f D_8080291C_chfactorymagnet = {0.0f, 0.0f, 0.0f};
-static u32 D_8080291C_chfactorymagnet_rest[3] = {0x130528, 0xA00C0, 0x0};
-u8 D_80802934_chfactorymagnet[12] = {0x0, 0x13, 0x4, 0xA0, 0x0, 0xA, 0x0, 0x99, 0x0, 0x0, 0x0, 0x0};
-u8 D_80802940_chfactorymagnet[12] = {0x0, 0x13, 0x4, 0xBF, 0x0, 0xA, 0x1, 0x33, 0x0, 0x0, 0x0, 0x0};
-u8 D_8080294C_chfactorymagnet[8] = {0x0, 0x13, 0x4, 0xC7, 0x0, 0x0, 0x0, 0x0};
-u8 D_80802954_chfactorymagnet[56] = {
-    0x0, 0x1D, 0x9, 0xC9, 0x0, 0x2B, 0x2,  0x0,  0x3,  0x0,  0x0, 0x22, 0x2, 0x0,
-    0x2, 0x80, 0x6, 0x0,  0x8, 0x0,  0x0,  0x15, 0x0,  0x0,  0x0, 0x33, 0x0, 0x19,
-    0x0, 0x0,  0x0, 0x7,  0x0, 0x2C, 0xFF, 0xEC, 0x0,  0x14, 0x0, 0x14, 0x0, 0x14,
-    0x0, 0x28, 0x0, 0x14, 0x0, 0x20, 0x60, 0x60, 0x60, 0x80, 0x0, 0x0,  0x0, 0x0};
-s32 D_8080298C_chfactorymagnet[3] = {-0x3C860000, 0x43160000, -0x3B2B8000};
-s32 D_80802998_chfactorymagnet[3] = {-0x3C860000, 0x43160000, -0x3B768000};
-Vec3f D_808029A4_chfactorymagnet = {-4e+02f, 2e+02f, -7e+02f};
-Vec3f D_808029B0_chfactorymagnet = {-75.0f, 2e+02f, -7e+02f};
-s32 D_808029BC_chfactorymagnet[18] = {
-    0x1D09D8, 0x1BF830,  -0x5DBFFEA, 0x20027, -0x1F301F4, 0x1F401F4, 0x240066,  0x660015, 0xC0,
-    0x2B0200, 0x2800004, 0x800007,   0x40003, 0x6295DC0,  0x8014C,   0x1660005, 0x1E011A, 0x0};
-int D_80802A04_chfactorymagnet[18] = {0x15803F5,
-                                      0x70A0001,
-                                      0x0,
-                                      (u32) func_80800224_chfactorymagnet,
-                                      (u32) func_80105834,
-                                      (u32) func_80800EF0_chfactorymagnet,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x20800C40,
-                                      (u32) func_80801E84_chfactorymagnet,
-                                      0x0,
-                                      0x350,
-                                      (u32) func_80800000_chfactorymagnet,
-                                      (u32) func_80107C2C,
-                                      -0x7FF7FBFE,
-                                      (u32) func_80800B20_chfactorymagnet,
-                                      0x0};
-int D_80802A4C_chfactorymagnet[18] = {0x15803F6,
-                                      0x70B0001,
-                                      0x0,
-                                      (u32) func_80801EBC_chfactorymagnet,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x20802804,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80107C2C,
-                                      -0x7FF7FFFE,
-                                      0x0,
-                                      0x0};
-u8 D_80802A94_chfactorymagnet[16] = {0x0, 0x13, 0x6, 0x16, 0x0, 0x16, 0x7D, 0x0,
-                                     0x0, 0xA,  0x1, 0x0,  0x0, 0x0,  0x0,  0x0};
-u8 D_80802AA4_chfactorymagnet[16] = {0x0, 0x13, 0x5, 0x2E, 0x0, 0x16, 0x61, 0xA8,
-                                     0x0, 0xA,  0x1, 0x0,  0x0, 0x0,  0x0,  0x0};
-s32 D_80802AB4_chfactorymagnet[18] = {0x158050F,
-                                      0x88E0001,
-                                      0x0,
-                                      (u32) func_80801FB8_chfactorymagnet,
-                                      (u32) func_80105834,
-                                      (u32) func_801018A4,
-                                      0xFA00000,
-                                      0x0,
-                                      0x0,
-                                      0x21004,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFFFFE,
-                                      (u32) func_808022D8_chfactorymagnet,
-                                      0x0};
-u8 D_80802AFC_chfactorymagnet[84] = {
-    0x0, 0x1D, 0x9,  0xCD, 0x0,  0x18, 0x0, 0x0,  0x0,  0x1,  0xF, 0x0,  0x1E, 0x0,
-    0x0, 0x1B, 0xFD, 0x44, 0xFD, 0xA8, 0x0, 0x2D, 0x1,  0x61, 0x2, 0x91, 0x0,  0xE,
-    0x0, 0x0,  0x0,  0x19, 0x0,  0x22, 0x0, 0x19, 0x0,  0x26, 0x0, 0xC,  0x0,  0x19,
-    0x0, 0x15, 0x0,  0x0,  0x0,  0xE6, 0x0, 0x2B, 0x0,  0xB3, 0x1, 0x33, 0x0,  0x2F,
-    0x0, 0x0,  0x0,  0x99, 0x0,  0x0,  0x0, 0x0,  0x0,  0x0,  0x0, 0x0,  0x0,  0x57,
-    0x0, 0x31, 0xFF, 0xE2, 0xFF, 0xE2, 0x0, 0x16, 0x10, 0x0,  0x0, 0x0,  0x0,  0x0};
-u8 D_80802B50_chfactorymagnet[8] = {0x43, 0x48, 0x0, 0x0, 0x43, 0x96, 0x0, 0x0};
-u8 D_80802B58_chfactorymagnet[16] = {0x0, 0x13, 0x5, 0x2E, 0x0,  0xD,  0x0, 0xD9,
-                                     0x1, 0x26, 0x0, 0x16, 0x55, 0xF0, 0x0, 0x0};
-int D_80802B68_chfactorymagnet[18] = {0x158052F,
-                                      0x9390001,
-                                      0x0,
-                                      (u32) func_80802390_chfactorymagnet,
-                                      (u32) func_80105834,
-                                      (u32) func_801018A4,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x20000,
-                                      (u32) func_8080281C_chfactorymagnet,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80107C2C,
-                                      -0x7FBFFBFE,
-                                      (u32) func_808025B4_chfactorymagnet,
-                                      0x0};

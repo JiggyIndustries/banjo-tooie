@@ -1,7 +1,3 @@
-// Most likely the spline "cutscene script" interpreter: each actor on a spline runs a timed
-// command list of about 40 opcodes (animation, movement, spawns, flags, sound, camera, waits).
-// A script is { type, (time, opcode << 16 | arg, extra words...)..., 2 }.
-// type 0x10005: times in frames, type 0x10006: times in 1/4000000 units.
 #include "common.h"
 
 typedef struct {
@@ -258,7 +254,7 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
                 func_80105BE0(actor, script[state->cmd_index + 1] & 0xFFFF);
                 break;
             case 54:
-                actor->unk7A_11 = script[state->cmd_index + 1] & 0xFFFF;
+                actor->unk7A_9 = script[state->cmd_index + 1] & 0xFFFF;
                 break;
             case 55:
                 ((SplineScriptActorFlags *) actor)->unk_77 =
@@ -564,5 +560,3 @@ void glsplinecs_entrypoint_1(SplineScriptContext *ctx, Actor *actor)
         state->saved_elapsed = 0;
     }
 }
-
-// TU-NOTE: the .data of this overlay (formerly asm/data/overlays/gl/spline/cs.data.s) is defined here in C; values taken from the ROM.

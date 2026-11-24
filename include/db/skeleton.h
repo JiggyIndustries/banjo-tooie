@@ -1,0 +1,25 @@
+#ifndef __DB_SKELETON_H__
+#define __DB_SKELETON_H__
+
+#include "common.h"
+#include "core2/1EC8070.h"
+
+typedef struct {
+    /* 0x00 */ f32 position[3];
+    /* 0x0C */ s16 id;
+    /* 0x0E */ s16 unkE;
+} DbSkeletonBone;
+
+typedef struct {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ s16 count;
+    /* 0x08 */ DbSkeletonBone bones[1];
+} DbSkeleton;
+
+s32 _dbskeleton_entrypoint_0(void *);
+f32 _dbskeleton_entrypoint_1(void *);
+s32 _dbskeleton_entrypoint_2(void *, s32, f32[3]);
+s32 _dbskeleton_entrypoint_3(void *, s32);
+s32 _dbskeleton_entrypoint_4(void *, s32);
+
+#endif // __DB_SKELETON_H__

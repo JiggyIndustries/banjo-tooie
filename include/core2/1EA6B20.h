@@ -1,0 +1,19 @@
+#ifndef __CORE2_1EA6B20_H__
+#define __CORE2_1EA6B20_H__
+
+#include "common.h"
+#include "core2/1EC2FD0.h"
+#include "core2/1EC4CC0.h"
+#include "core2/1EC8070.h"
+#include "core2/1EDFED0.h"
+#include "su/baddiecustomhits.h"
+
+void func_800CD230(f32);
+s32 func_800CD23C(f32*, f32*, f32*, s32);
+s32 func_800CD3A8(f32*, f32*, f32, s32, s32, s32);
+s32 func_800CD544(f32*, f32, f32*, s32);
+Unk80132ED0* func_800CD820(Unk80132ED0*, f32[3], f32[3], f32);
+s32 func_800CDBA8(Unk80132ED0*, f32[][3], f32*, s32);
+Unk80132ED0* func_800CDFA8(s32, s32*);
+
+#endif

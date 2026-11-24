@@ -1,6 +1,6 @@
-// Most likely CPU point-light vertex lighting for models: keeps the nearest world lights in a
-// sorted buffer, then shades each vertex with ambient plus falloff-weighted light colour.
-#include "common.h"
+#include "core2/1EE8100.h"
+
+extern Unk80137080 D_80137080;
 
 // Light buffer entry (0x28 bytes) as seen by the sorted insertion.
 typedef struct {
@@ -14,20 +14,9 @@ typedef struct {
     s32 position[3], inner, radius2, inverse, color[3];
     f32 distance;
 } LocalLight;
-extern void func_800C8800(void *, f32 *);
-extern void func_800C883C(void *, f32 *);
-extern void func_800C8900(void *, s32 *);
-extern void func_800193C4(f32 *, f32 *);
 typedef struct {
     u8 pad_0[40];
 } Entry10EACC;
-extern s32 func_800DF8B4(s32);
-extern f32 func_800DF8C4(s32);
-extern void func_800DF900(s32);
-extern void func_800B237C(s32, f32 *, f32 *);
-extern void func_80019224(f32 *, f32 *);
-extern s32 func_800C8760(s32, s32);
-extern s32 func_800C878C(s32, s32, s32);
 // Draw state (D_80137080): entries follow the header (D_8013709C).
 typedef struct {
     s32 model;
@@ -45,7 +34,6 @@ typedef struct {
     } limit; // end of the buffer for this model
     Entry10EACC entries[1];
 } Struct80137080;
-extern Struct80137080 D_80137080;
 typedef struct {
     s16 position[3];
     u8 color[4];
@@ -56,110 +44,119 @@ typedef struct {
     s16 texture[2];
     u8 color[4];
 } LocalVertex;
-extern s32 func_800B2344(void *);
-extern s32 D_80137084;
 
-// Returns the lighting state.
-int func_8010E810()
+Unk80137080* func_8010E810(void)
 {
-    return (int) &D_80137080;
+    return &D_80137080;
 }
 
-// Reserves the slot for a light at the given distance in the buffer, keeping it
-// sorted by distance. Farther entries move up; the farthest is dropped when the
-// buffer is full. Returns 0 if there is no room.
-LocalEntry *func_8010E81C(f32 distance)
+Unk8010E924* func_8010E81C(f32 dist)
 {
-    u32 entry;
-    s32 *dst;
-    s32 *src;
-    s32 bytes;
-    entry = (u32) D_8013709C;
-    for (; (u32) entry < (u32) D_80137080.cursor.addr; entry += sizeof(LocalEntry)) {
-        if (distance < ((LocalEntry *) entry)->distance)
+    Unk8010E924* entry;
+    s32 size;
+    s32* dst;
+    s32* src;
+
+    for (entry = D_80137080.unk1C; entry < D_80137080.unk14; entry++)
+    {
+        if (dist < entry->unk24)
+        {
             break;
-    }
-    if (entry == (u32) D_80137080.cursor.addr) {
-        if (D_80137080.cursor.addr < D_80137080.limit.addr) {
-            D_80137080.cursor.addr = D_80137080.cursor.addr + sizeof(LocalEntry);
-            return (LocalEntry *) entry;
         }
-        return 0;
     }
-    if (D_80137080.cursor.addr == D_80137080.limit.addr)
-        D_80137080.cursor.addr -= sizeof(LocalEntry);
-    dst = (s32 *) (D_80137080.cursor.addr + sizeof(LocalEntry));
-    bytes = ((LocalEntry *) D_80137080.cursor.addr - (LocalEntry *) entry) * sizeof(LocalEntry);
+    if (entry == D_80137080.unk14)
+    {
+        if (D_80137080.unk14 < D_80137080.unk18)
+        {
+            D_80137080.unk14++;
+            return entry;
+        }
+        return NULL;
+    }
+    if (D_80137080.unk14 == D_80137080.unk18)
+    {
+        D_80137080.unk14--;
+    }
+    dst = (s32*)(D_80137080.unk14 + 1);
+    size = (D_80137080.unk14 - entry) * sizeof(Unk8010E924);
+    src = (s32*)D_80137080.unk14;
     dst--;
-    src = (s32 *) (D_80137080.cursor.addr - 4);
-    while (bytes > 0) {
-        *dst-- = *src--;
-        bytes -= 4;
+    src--;
+    while (size > 0)
+    {
+        *dst = *src;
+        dst--;
+        src--;
+        size -= 4;
     }
-    D_80137080.cursor.addr += sizeof(LocalEntry);
-    return (LocalEntry *) entry;
+    D_80137080.unk14++;
+    return entry;
 }
 
-// Adds a world light if it reaches the model's bounding sphere (center pos, radius),
-// converted to model space. scale is the model scale.
-LocalLight *func_8010E924(void *light, f32 *pos, f32 radius, f32 scale)
+Unk8010E924* func_8010E924(s32 light, f32* position, f32 range, f32 scale)
 {
-    LocalLight *slot;
+    Unk8010E924* entry;
     f32 dist;
-    f32 delta[3];
-    f32 light_pos[3];
-    f32 radii[2]; // inner, outer
-    func_800C8800(light, light_pos);
-    func_800C883C(light, radii);
-    delta[0] = light_pos[0] - pos[0];
-    delta[1] = light_pos[1] - pos[1];
-    delta[2] = light_pos[2] - pos[2];
-    dist = sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
-    if (dist >= radii[1] + radius)
-        return 0;
-    slot = func_8010E81C(dist);
-    if (!slot)
-        return 0;
-    slot->distance = dist;
-    func_800193C4(delta, light_pos);
-    slot->position[0] = delta[0];
-    slot->position[1] = delta[1];
-    slot->position[2] = delta[2];
-    radii[0] /= scale;
-    radii[1] /= scale;
-    slot->inner = radii[0] * 256.0f;
-    slot->radius2 = radii[1] * radii[1];
-    slot->inverse = 16384.0f / (radii[1] - radii[0]);
-    func_800C8900(light, slot->color);
-    return slot;
+    f32 diff[3];
+    f32 lightPosition[3];
+    f32 sp18[2];
+
+    func_800C8800(light, lightPosition);
+    func_800C883C(light, sp18);
+    diff[0] = lightPosition[0] - position[0];
+    diff[1] = lightPosition[1] - position[1];
+    diff[2] = lightPosition[2] - position[2];
+    dist = sqrtf(diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2]);
+    if (sp18[1] + range <= dist)
+    {
+        return NULL;
+    }
+    entry = func_8010E81C(dist);
+    if (entry == NULL)
+    {
+        return NULL;
+    }
+    entry->unk24 = dist;
+    func_800193C4(diff, lightPosition);
+    entry->position[0] = diff[0];
+    entry->position[1] = diff[1];
+    entry->position[2] = diff[2];
+    sp18[0] /= scale;
+    sp18[1] /= scale;
+    entry->unkC = sp18[0] * 256.0f;
+    entry->unk10 = sp18[1] * sp18[1];
+    entry->unk14 = 16384.0f / (sp18[1] - sp18[0]);
+    func_800C8900(light, entry->color);
+    return entry;
 }
 
-// Collects the world lights reaching the model's bounding sphere (at most |limit|)
-// and stores their count.
-void func_8010EACC(s32 model, s32 limit, f32 *param_2)
+void func_8010EACC(void* arg0, s32 arg1, s32 arg2)
 {
-    s32 unk_0;
-    f32 center[3];
-    f32 radius;
+    s32 count;
+    f32 position[3];
+    f32 range;
     f32 scale;
     s32 light;
-    D_80137080.limit.entry = (limit < 0 ? -limit : limit) + D_80137080.cursor.entry;
-    func_800B237C(func_800DF8B4(model), center, &radius);
-    scale = func_800DF8C4(model);
-    func_80019224(center, center);
-    radius *= scale;
-    func_800DF900(model);
-    for (light = func_800C8760(0, 1); light; light = func_800C878C(light, 0, 1)) {
-        func_8010E924(light, center, radius, scale);
+
+    count = (arg1 < 0) ? -arg1 : arg1;
+    D_80137080.unk18 = &D_80137080.unk14[count];
+    func_800B237C(func_800DF8B4(arg0), position, &range);
+    scale = func_800DF8C4(arg0);
+    func_80019224(position, position);
+    range *= scale;
+    func_800DF900(arg0);
+    for (light = func_800C8760(0, 1); light != 0; light = func_800C878C(light, 0, 1))
+    {
+        func_8010E924(light, position, range, scale);
     }
-    D_80137080.flags[1] = D_80137080.cursor.entry - D_80137080.entries;
+    D_80137080.unk11 = D_80137080.unk14 - D_80137080.unk1C;
     mlMtxPop();
 }
 
 // Shades every vertex: ambient plus the falloff-weighted color of each light, times
 // the vertex base color, clamped to 255 (fixed point). Vertices with flag 0x1000 are
 // skipped. Without lights only the ambient color is applied.
-void func_8010EBE4(void *vertex_buf, void *param_1, LocalPackedVertex *colors)
+void func_8010EBE4_impl(void *vertex_buf, void *param_1, LocalPackedVertex *colors)
 {
     LocalVertex *vertex;
     LocalPackedVertex *colors_end;
@@ -171,14 +168,14 @@ void func_8010EBE4(void *vertex_buf, void *param_1, LocalPackedVertex *colors)
     dist_sq = func_800B2344(vertex_buf); // vertex count, reused as squared distance below
     vertex = (LocalVertex *) ((u8 *) vertex_buf + 0x18);
     colors_end = colors + dist_sq;
-    if (D_80137080.flags[1]) {
+    if ((*(Struct80137080 *)&D_80137080).flags[1]) {
         for (; colors < colors_end; colors++, vertex++) {
             if (!(vertex->flags & 0x1000)) {
-                acc_r = D_80137080.ambient[0];
-                acc_g = D_80137080.ambient[1];
-                acc_b = D_80137080.ambient[2];
+                acc_r = (*(Struct80137080 *)&D_80137080).ambient[0];
+                acc_g = (*(Struct80137080 *)&D_80137080).ambient[1];
+                acc_b = (*(Struct80137080 *)&D_80137080).ambient[2];
                 light = (LocalLight *) D_8013709C;
-                for (; (u32) light < (u32) D_80137080.cursor.light; light++) {
+                for (; (u32) light < (u32) (*(Struct80137080 *)&D_80137080).cursor.light; light++) {
                     dx = light->position[0] - vertex->position[0];
                     dy = light->position[1] - vertex->position[1];
                     dz = light->position[2] - vertex->position[2];
@@ -213,9 +210,9 @@ void func_8010EBE4(void *vertex_buf, void *param_1, LocalPackedVertex *colors)
         }
     } else {
         s32 ambient_r, ambient_g, ambient_b;
-        ambient_r = D_80137080.ambient[0];
-        ambient_g = D_80137080.ambient[1];
-        ambient_b = D_80137080.ambient[2];
+        ambient_r = (*(Struct80137080 *)&D_80137080).ambient[0];
+        ambient_g = (*(Struct80137080 *)&D_80137080).ambient[1];
+        ambient_b = (*(Struct80137080 *)&D_80137080).ambient[2];
         for (; colors < colors_end; colors++, vertex++) {
             if (!(vertex->flags & 0x1000)) {
                 vertex->color[0] = (colors->color[0] * ambient_r) >> 8;
@@ -226,19 +223,12 @@ void func_8010EBE4(void *vertex_buf, void *param_1, LocalPackedVertex *colors)
     }
 }
 
-// Begin callback: gathers the lights for the model, takes the global ambient color and
-// shades the model's vertices.
-void func_8010EECC(s32 model, s32 limit, s32 param_2, s32 param_3)
+void func_8010EECC(void* arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    s32 pad;
-    s32 normals;
-    s32 vertices;
-    D_80137080.model = model;
-    D_80137080.flags[0] = func_800DF8D4();
-    D_80137080.cursor.addr = (u32) D_8013709C;
-    func_8010EACC(model, limit, param_3);
-    func_800C87B8(&D_80137084);
-    vertices = func_800DF8B4(model);
-    normals = func_800DF8CC(model);
-    func_8010EBE4(vertices, normals, func_800DF8BC(model));
+    D_80137080.unk0 = arg0;
+    D_80137080.unk10 = func_800DF8D4(arg0);
+    D_80137080.unk14 = D_80137080.unk1C;
+    func_8010EACC(arg0, arg1, arg3);
+    func_800C87B8(D_80137080.unk4);
+    func_8010EBE4(func_800DF8B4(arg0), func_800DF8CC(arg0), func_800DF8BC(arg0));
 }

@@ -1,20 +1,11 @@
-// Most likely Bottles' move training in Spiral Mountain: opens a move-category menu, checks the
-// chosen move is known and runs the practice through the mole entrypoints.
-#include "common.h"
+#include "ch/mole_training.h"
 
 typedef struct {
     u8 pad[0x72];
     u16 f72 : 6;
     u16 rest : 10;
 } MoleS;
-extern void _gcnewoption_entrypoint_1(void *, s32);
-extern void _gcnewoption_entrypoint_32(void *, s16);
-extern void _gcnewoption_entrypoint_31(void *, s32, s16);
-extern void *actor_getAdditionalMem(Actor *, u32);
 extern void _chmole_training_entrypoint_0(void);
-extern void _gcnewoption_entrypoint_14(void *, s32, s32, s32, f32);
-extern int D_80800F30_chmole_training[];
-extern u8 D_80800E34_chmole_training[];
 extern u8 D_80800E32_chmole_training[];
 extern s32 _sumole_entrypoint_6(Actor *, s32, f32);
 typedef struct MoleTrainingState {
@@ -22,23 +13,57 @@ typedef struct MoleTrainingState {
     u8 local_0 : 6;
     u8 pad_1 : 2;
 } MoleTrainingState;
-extern s16 D_80800F08_chmole_training[];
-extern s16 D_80800F10_chmole_training[];
-extern s16 D_80800F18_chmole_training[];
-extern s16 D_80800F20_chmole_training[];
-extern s16 D_80800F24_chmole_training[];
-extern s16 D_80800F28_chmole_training[];
-extern s16 D_80800F2C_chmole_training[];
-extern Actor *func_80106790(Unk80132ED0 *);
 void func_80800270_chmole_training();
 void func_808003D4_chmole_training();
 void func_80800A48_chmole_training();
 void func_80800BA8_chmole_training();
+void func_80800C3C_chmole_training();
+void func_80800C28_chmole_training();
 
-s32 func_80800000_chmole_training(Actor *actor)
+void func_80800034_chmole_training(MoleS *actor, s32 unk_1);
+void func_80800088_chmole_training(Actor *actor);
+volatile int func_808004D0_chmole_training(Actor *actor, u32 menu);
+void chmole_training_entrypoint_0(Unk80132ED0 *menu, s32 unk_1, s32 index, s32 event);
+void func_808008E4_chmole_training(Actor *actor, void *menu, s32 count);
+void func_80800988_chmole_training(Actor *actor, s32 unk_1, s32 count);
+void func_80800C70_chmole_training(Actor *actor);
+void func_80800000_chmole_training(Actor* arg0);
+s32 _gcnewoption_entrypoint_10_raw();
+s32 _gcnewoption_entrypoint_12_raw();
+void _gcnewoption_entrypoint_32_raw(void *, s16);
+
+u32 D_80800E30_chmole_training[1] = {0xFFFFFFFF};
+u8 D_80800E34_chmole_training[212] = {
+    0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF,
+    0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF,
+    0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF,
+    0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF,
+    0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x59, 0xD,  0x59,
+    0xA,  0x3C, 0x0, 0x0, 0xD,  0x5A, 0xD,  0x5A, 0x5,  0x40, 0x0, 0x0, 0xD,  0x5D, 0xD,  0x5D,
+    0xD,  0x45, 0x0, 0x0, 0xD,  0x62, 0xD,  0x62, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x5B, 0xD,  0x5B,
+    0xFF, 0xFF, 0x0, 0x0, 0xD,  0x5C, 0xD,  0x5C, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x60, 0xD,  0x60,
+    0xFF, 0xFF, 0x0, 0x0, 0xD,  0x61, 0xD,  0x61, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x5E, 0xD,  0x5E,
+    0xFF, 0xFF, 0x0, 0x0, 0xD,  0x5F, 0xD,  0x5F, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x52, 0xD,  0x52,
+    0xFF, 0xFF, 0x0, 0x0, 0xD,  0x53, 0xD,  0x53, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x54, 0xD,  0x54,
+    0xFF, 0xFF, 0x0, 0x0, 0xD,  0x55, 0xD,  0x55, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x56, 0xD,  0x56,
+    0xFF, 0xFF, 0x0, 0x0, 0xD,  0x57, 0xD,  0x57, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x58, 0xD,  0x58,
+    0xFF, 0xFF, 0x0, 0x0};
+s16 D_80800F08_chmole_training[4] = {0xA, 0x15, 0x16, 0x0};
+s16 D_80800F10_chmole_training[4] = {0xB, 0xC, 0x1A, 0x0};
+s16 D_80800F18_chmole_training[4] = {0x17, 0x18, 0x19, 0x0};
+s16 D_80800F20_chmole_training[2] = {0x14, 0xD};
+s16 D_80800F24_chmole_training[2] = {0xE, 0xF};
+s16 D_80800F28_chmole_training[2] = {0x10, 0x11};
+s16 D_80800F2C_chmole_training[2] = {0x12, 0x13};
+ActorData D_80800F30_chmole_training = {746, 425, 0xFFFF, 1, NULL, func_80800088_chmole_training, NULL, func_80800034_chmole_training,
+    0x1F4, 0, 0.0f, 0, 0, {{10, 4}}, func_80800000_chmole_training, NULL, 0, 0, func_80800C70_chmole_training,
+    func_80107C2C, {{-32768, 8194}}, NULL, 0, 0};
+
+void func_80800000_chmole_training(Actor* arg0)
 {
-    if (actor_getAdditionalMem(actor, 0)) {
-        _gcnewoption_entrypoint_6(actor, 0);
+    if (actor_getAdditionalMem(arg0, 0U) != NULL)
+    {
+        _gcnewoption_entrypoint_6((OptionState*)arg0, 0U);
     }
 }
 
@@ -49,10 +74,6 @@ void func_80800034_chmole_training(MoleS *actor, s32 unk_1)
         _gcnewoption_entrypoint_1(actor_getAdditionalMem(actor, 0), unk_1);
     }
 }
-
-void func_80800C3C_chmole_training();
-
-void func_80800C28_chmole_training();
 
 void func_80800088_chmole_training(Actor *actor)
 {
@@ -161,41 +182,41 @@ volatile int func_808004D0_chmole_training(Actor *actor, u32 menu)
     u32 menu_ref = menu | 0U;
     switch ((u32) actor->unk54) {
         case 1:
-            _gcnewoption_entrypoint_12(menu_ref, 0, 0xa);
-            _gcnewoption_entrypoint_12(menu_ref, 1, 0x15);
-            _gcnewoption_entrypoint_12(menu_ref, 2, 0x16);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 0, 0xa);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 1, 0x15);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 2, 0x16);
             break;
 
         case 2:
-            _gcnewoption_entrypoint_12(menu_ref, 0, 0xb);
-            _gcnewoption_entrypoint_12(menu_ref, 1, 0xc);
-            _gcnewoption_entrypoint_12(menu_ref, 2, 0x1a);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 0, 0xb);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 1, 0xc);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 2, 0x1a);
             break;
 
         case 4:
-            _gcnewoption_entrypoint_12(menu_ref, 0, 0x17);
-            _gcnewoption_entrypoint_12(menu_ref, 1, 0x18);
-            _gcnewoption_entrypoint_12(menu_ref, 2, 0x19);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 0, 0x17);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 1, 0x18);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 2, 0x19);
             break;
 
         case 0:
-            _gcnewoption_entrypoint_12(menu_ref, 0, 0x14);
-            _gcnewoption_entrypoint_12(menu_ref, 1, 0xd);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 0, 0x14);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 1, 0xd);
             break;
 
         case 3:
-            _gcnewoption_entrypoint_12(menu_ref, 0, 0xe);
-            _gcnewoption_entrypoint_12(menu_ref, 1, 0xf);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 0, 0xe);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 1, 0xf);
             break;
 
         case 7:
-            _gcnewoption_entrypoint_12(menu_ref, 0, 0x10);
-            _gcnewoption_entrypoint_12(menu_ref, 1, 0x11);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 0, 0x10);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 1, 0x11);
             break;
 
         case 5:
-            _gcnewoption_entrypoint_12(menu_ref, 0, 0x12);
-            _gcnewoption_entrypoint_12(menu_ref, 1, 0x13);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 0, 0x12);
+            _gcnewoption_entrypoint_12_raw(menu_ref, 1, 0x13);
     }
 }
 
@@ -242,7 +263,7 @@ void chmole_training_entrypoint_0(Unk80132ED0 *menu, s32 unk_1, s32 index, s32 e
 void func_808008E4_chmole_training(Actor *actor, void *menu, s32 count)
 {
     s32 i;
-    _gcnewoption_entrypoint_32(menu, flag_getValue(0x578) ? 0xF : 0x9E);
+    _gcnewoption_entrypoint_32_raw(menu, flag_getValue(0x578) ? 0xF : 0x9E);
     for (i = 0; i < count; i++) {
         _gcnewoption_entrypoint_31(menu, i, (i & 1) ? 0xD : 0xC);
     }
@@ -257,7 +278,7 @@ void func_80800988_chmole_training(Actor *actor, s32 unk_1, s32 count)
     menu = actor_getAdditionalMem(actor, 0);
     _gcnewoption_entrypoint_8(menu, unk_1);
     _gcnewoption_entrypoint_9(menu, count);
-    _gcnewoption_entrypoint_10(menu, 0);
+    _gcnewoption_entrypoint_10_raw(menu, 0);
     func_808008E4_chmole_training(actor, menu, count);
     _gcnewoption_entrypoint_14(menu, 0, 1, 3, 4.0f);
     _gcnewoption_entrypoint_11(menu);
@@ -357,52 +378,7 @@ void func_80800C70_chmole_training(Actor *actor)
     _sumole_entrypoint_0(actor, 1);
 }
 
-int chmole_training_entrypoint_1()
+ActorData* chmole_training_entrypoint_1()
 {
-    return (int) &D_80800F30_chmole_training;
+    return &D_80800F30_chmole_training;
 }
-
-extern void func_80107C2C();
-u32 D_80800E30_chmole_training[1] = {0xFFFFFFFF};
-u8 D_80800E34_chmole_training[212] = {
-    0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF,
-    0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF,
-    0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF,
-    0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF,
-    0xFF, 0xFF, 0x0, 0x0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x59, 0xD,  0x59,
-    0xA,  0x3C, 0x0, 0x0, 0xD,  0x5A, 0xD,  0x5A, 0x5,  0x40, 0x0, 0x0, 0xD,  0x5D, 0xD,  0x5D,
-    0xD,  0x45, 0x0, 0x0, 0xD,  0x62, 0xD,  0x62, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x5B, 0xD,  0x5B,
-    0xFF, 0xFF, 0x0, 0x0, 0xD,  0x5C, 0xD,  0x5C, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x60, 0xD,  0x60,
-    0xFF, 0xFF, 0x0, 0x0, 0xD,  0x61, 0xD,  0x61, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x5E, 0xD,  0x5E,
-    0xFF, 0xFF, 0x0, 0x0, 0xD,  0x5F, 0xD,  0x5F, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x52, 0xD,  0x52,
-    0xFF, 0xFF, 0x0, 0x0, 0xD,  0x53, 0xD,  0x53, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x54, 0xD,  0x54,
-    0xFF, 0xFF, 0x0, 0x0, 0xD,  0x55, 0xD,  0x55, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x56, 0xD,  0x56,
-    0xFF, 0xFF, 0x0, 0x0, 0xD,  0x57, 0xD,  0x57, 0xFF, 0xFF, 0x0, 0x0, 0xD,  0x58, 0xD,  0x58,
-    0xFF, 0xFF, 0x0, 0x0};
-s16 D_80800F08_chmole_training[4] = {0xA, 0x15, 0x16, 0x0};
-s16 D_80800F10_chmole_training[4] = {0xB, 0xC, 0x1A, 0x0};
-s16 D_80800F18_chmole_training[4] = {0x17, 0x18, 0x19, 0x0};
-s16 D_80800F20_chmole_training[2] = {0x14, 0xD};
-s16 D_80800F24_chmole_training[2] = {0xE, 0xF};
-s16 D_80800F28_chmole_training[2] = {0x10, 0x11};
-s16 D_80800F2C_chmole_training[2] = {0x12, 0x13};
-int D_80800F30_chmole_training[20] = {0x2EA01A9,
-                                      -0xFFFF,
-                                      0x0,
-                                      (u32) func_80800088_chmole_training,
-                                      0x0,
-                                      (u32) func_80800034_chmole_training,
-                                      0x1F40000,
-                                      0x0,
-                                      0x0,
-                                      0xA0004,
-                                      (u32) func_80800000_chmole_training,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80800C70_chmole_training,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFDFFE,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x0};

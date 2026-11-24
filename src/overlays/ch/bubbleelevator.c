@@ -1,335 +1,352 @@
-// Bubble elevator between Isle o' Hags' Wasteland and Cloud Cuckooland: only Banjo and Kazooie may
-// enter; it captures the player, rises with a camera and warps to the other map.
 #include "ch/bubbleelevator.h"
 
-#define ELEVATOR_DATA(arg0) ((BubbleElevatorActorData *) (arg0->actorData))
+#define ELEVATOR_DATA(arg0) ((BubbleElevatorActorData*)(arg0->actorData))
 
 extern f32 func_80013970(f32);
 extern f32 func_800138D0(f32);
-extern BubbleWarpData D_80800C20_chbubbleelevator[2];
-extern u32 D_80800C50_chbubbleelevator[2];
-extern u32 D_80800C58_chbubbleelevator[];
 
-// Setup
-void func_80800000_chbubbleelevator(Actor *actor)
+void func_80800124_chbubbleelevator(Actor* arg0);
+void func_80800A10_chbubbleelevator(Actor* arg0, s32 arg1);
+void func_80800000_chbubbleelevator(Actor* arg0);
+s32 func_8080090C_chbubbleelevator(Actor* arg0, s32 arg1, s32 arg2);
+
+BubbleWarpData D_80800C20_chbubbleelevator[2] = {{0, 2, 0, 0, 0x14, 0x136, 3e+03f, 0.5f, 1.0f}, {0x1F, 0x21, 0, 0, 5, 0x15A, -3e+03f, 1.5f, 1.0f}};
+u32 D_80800C50_chbubbleelevator[2] = {0x130486, 0x20000};
+ActorData D_80800C58_chbubbleelevator = {854, 1042, 0xFFFF, 1, NULL, func_80800124_chbubbleelevator, func_80105834, func_80800A10_chbubbleelevator,
+    0x3E8, 0, 0.0f, 0, 0, {{2, 1}}, NULL, func_80108ED0, 0, 0, func_80800000_chbubbleelevator,
+    func_80107C2C, {{-32768, 1024}}, func_8080090C_chbubbleelevator, 0, 0};
+
+//Setup
+void func_80800000_chbubbleelevator(Actor* arg0)
 {
-    s32 unk_0;
-    Prop *prop;
-    s32 unk_1;
-    MapId map_id;
+    s32 sp24;
+    Prop* temp_v0;
+    s32 var_a1;
+    MapId temp_v0_2;
 
-    ELEVATOR_DATA(actor)->unkC = actor->position[1];
-    prop = _gccubesearch_entrypoint_0(0x299, actor);
-    if (prop != 0) {
-        _gspropctrl_entrypoint_11(prop, ELEVATOR_DATA(actor)->unk0);
+    ELEVATOR_DATA(arg0)->unkC = arg0->position[1];
+    temp_v0 = _gccubesearch_entrypoint_0(0x299, arg0);
+    if (temp_v0 != 0)
+    {
+        _gspropctrl_entrypoint_11(temp_v0, ELEVATOR_DATA(arg0)->unk0);
     }
-    map_id = map_getCurrent();
-    // Selects the warp table entry: 1 in CCL, 0 in the Wasteland
-    if (map_id != MAP_136_CCL_CLOUD_CUCKOOLAND) {
-        if (map_id == MAP_15A_IOH_WASTELAND) {
-            actor->unk79_4 = 0;
+    temp_v0_2 = map_getCurrent();
+    if (temp_v0_2 != MAP_136_CCL_CLOUD_CUCKOOLAND) //If Map is not CCL
+    {
+        if (temp_v0_2 == MAP_15A_IOH_WASTELAND) //If Map is Wasteland
+        {
+            arg0->unk79_4 = 0;
         }
-    } else {
-        actor->unk79_4 = 1;
     }
-    // World 7 unlocked
-    if (_sujiggy_entrypoint_20(7) != 0) {
+    else //If Map is CCL
+    {
+        arg0->unk79_4 = 1;
+    }
+    //If world 7 is unlocked
+    if (_sujiggy_entrypoint_20(7) != 0)
+    {
         flag_setValueTrue(FLAG_399_PROGRESS_OPENED_WORLD_CCL);
     }
-    // World-open cheat
-    unk_1 = cheat_isActive(0xB) != 0;
-    if (unk_1 != 0) {
-        unk_1 = _glcutDll_entrypoint_19(0x81) == 0;
+    //Check if the World Open Cheat is active
+    var_a1 = cheat_isActive(0xB) != 0;
+    if (var_a1 != 0)
+    {
+        var_a1 = _glcutDll_entrypoint_19(0x81) == 0;
     }
-    if ((flag_getValue(FLAG_399_PROGRESS_OPENED_WORLD_CCL) == 0) && (unk_1 == 0)) {
-        func_808004DC_chbubbleelevator(actor, 8);
-    } else if (flag_getValue(FLAG2_6CA_USING_BUBBLEELEVATOR) != 0) {
-        // Flag is set while the player is riding the elevator
-        func_808004DC_chbubbleelevator(actor, 1);
-    } else {
-        func_808004DC_chbubbleelevator(actor, 4);
+    sp24 = var_a1;
+    //Check the world 7 unlock flag if false
+    if ((flag_getValue(FLAG_399_PROGRESS_OPENED_WORLD_CCL) == 0) && (var_a1 == 0))
+    {
+        func_808004DC_chbubbleelevator(arg0, 8);
     }
-    actor->unk50 = 0.0f;
-    actor->unk54 = 0.0f;
+    //0x6CA Controls whether the elevator is used when entering a level with an elevator
+    else if (flag_getValue(FLAG2_6CA_USING_BUBBLEELEVATOR) != 0)
+    {
+        func_808004DC_chbubbleelevator(arg0, 1);
+    }
+    else
+    {
+        func_808004DC_chbubbleelevator(arg0, 4);
+    }
+    arg0->unk50 = 0.0f;
+    arg0->unk54 = 0.0f;
 }
 
-// Update
-void func_80800124_chbubbleelevator(Actor *actor)
+//Functionality Update
+void func_80800124_chbubbleelevator(Actor* arg0) 
 {
-    s32 push_player;
-    f32 player_pos[3];
+    s32 sp44;
+    f32 sp38[3];
 
-    func_808008A8_chbubbleelevator(actor);
-    switch (actor->unk70_10) {
-        case 1:
-            if (timer_reachedZero_dupe(&actor->unk58) != 0) {
-                func_808004DC_chbubbleelevator(actor, 2);
-            }
-            _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80800C50_chbubbleelevator);
-            _subaddieaudioloop_entrypoint_0(
-                actor, func_800F12D4(actor->unk58, 0.0f, 5.0f,
-                                    D_80800C20_chbubbleelevator[(u32) actor->unk79_4].unk10,
-                                    D_80800C20_chbubbleelevator[(u32) actor->unk79_4].unk14));
-            func_800F8294(character_getActiveIndex(), actor->position);
-            return;
-        case 2:
-            func_800F8294(character_getActiveIndex(), actor->position);
-            return;
-        case 3:
-            if (ELEVATOR_DATA(actor)->unk1C < 1.0f) {
-                _sudeflect_entrypoint_0(actor->position, 75.0f, 140.0f, 0x1E);
-            }
-            if (timer_reachedZero_dupe(&ELEVATOR_DATA(actor)->unk1C) != 0) {
-                func_808004DC_chbubbleelevator(actor, 4);
-            }
-            return;
-        case 4:
-            push_player = 0;
-            // Player touching the bubble
-            if (func_8010C500(actor) != 0) {
-                // Only Banjo and Kazooie may enter
-                if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_BK) != 0) {
-                    func_808004DC_chbubbleelevator(actor, 5);
-                } else {
-                    // Warn once
-                    if (flag_getValue(FLAG2_6EA_BUBBLE_AS_BK_WARNING) == 0) {
-                        flag_setValueTrue(FLAG2_6EA_BUBBLE_AS_BK_WARNING);
-                        _subaddiedialog_entrypoint_11(actor->unk0, 0x1229, 3, actor->position, 0x6F);
-                    }
-                    push_player = 1;
-                }
-            } else {
-                push_player = 1;
-            }
-            // Repel everyone who cannot enter
-            if (push_player != 0) {
-                _sudeflect_entrypoint_0(actor->position, 75.0f, 140.0f, 0x1E);
-            }
-            break;
-        case 5:
-            // Pull-in animation: wait until the player is near the bubble
-            character_getCoords(character_getActiveIndex(), player_pos);
-            if (position_isWithinRangeOf(actor->position, 50.0f, player_pos) != 0) {
-                func_808004DC_chbubbleelevator(actor, 6);
-            }
-            break;
-        case 6:
-            if (timer_reachedValueInc(&actor->unk58, 4.75f) != 0) {
-                func_808004DC_chbubbleelevator(actor, 7);
-            }
-            _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80800C50_chbubbleelevator);
-            _subaddieaudioloop_entrypoint_0(
-                actor, func_800F12D4(actor->unk58, 0.0f, 5.0f,
-                                    D_80800C20_chbubbleelevator[(u32) actor->unk79_4].unk10,
-                                    D_80800C20_chbubbleelevator[(u32) actor->unk79_4].unk14));
-            func_800F8294(character_getActiveIndex(), actor->position);
-            return;
-        case 7:
-            timer_reachedValueInc(&actor->unk58, 5.0f);
-            func_808004DC_chbubbleelevator(actor, 1);
-            _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80800C50_chbubbleelevator);
-            _subaddieaudioloop_entrypoint_0(
-                actor, func_800F12D4(actor->unk58, 0.0f, 5.0f,
-                                    D_80800C20_chbubbleelevator[(u32) actor->unk79_4].unk10,
-                                    D_80800C20_chbubbleelevator[(u32) actor->unk79_4].unk14));
-            func_800F8294(character_getActiveIndex(), actor->position);
-            return;
-        case 9:
-            if (timer_reachedZero_dupe(&ELEVATOR_DATA(actor)->unk10) != 0) {
-                // Mark the world as unlocked
-                flag_setValueTrue(FLAG_399_PROGRESS_OPENED_WORLD_CCL);
-                func_808004DC_chbubbleelevator(actor, 4);
-            }
-            actor->scale = func_800F12D4(ELEVATOR_DATA(actor)->unk10, ELEVATOR_DATA(actor)->unk14,
-                                        0.0f, 0.05f, 1.0f);
-    }
-}
-
-// Enter a new state: set up timers, camera and player.
-void func_808004DC_chbubbleelevator(Actor *actor, s32 state)
-{
-    int zero;
-    Actor *actor_copy;
-    f32 vec;
-    switch (state) {
-        case 1:
-            actor->unk58 = 5.0f;
-            func_808008A8_chbubbleelevator(actor);
-            func_800F7B9C(character_getActiveIndex(), 0x7C);
-            func_800F8294(character_getActiveIndex(), actor->position);
-            ml_vec3f_assign_value(&vec, 0.0f, func_800F1DF4(actor->position, ELEVATOR_DATA(actor)->unk0),
-                          0.0f);
-            func_800F832C(character_getActiveIndex(), &vec);
-            func_800F80E4(character_getActiveIndex(), 0);
-            _capod_entrypoint_13(actor->unk0, actor->unk0,
-                                 D_80800C20_chbubbleelevator[(u32) actor->unk79_4].unk0, 0x2001);
-            actor->unk6C_0 = func_80015184();
-            func_80015178(3);
-            // Matching: extra temporary for the zero.
-            zero = 0;
-            ELEVATOR_DATA(actor)->unk1C = zero;
-            _subaddieDll_entrypoint_4(actor, 1U);
-            func_800FC6B0(0x4A);
-            break;
-
-        case 3:
-            func_800C3F48(0x665F44B1);
-            flag_setValueFalse(FLAG2_6CA_USING_BUBBLEELEVATOR);
-            actor->unk58 = 0.0f;
-            func_808008A8_chbubbleelevator(actor);
-            func_800F78EC(character_getActiveIndex(), ELEVATOR_DATA(actor)->unk0, 840.0f, -1500.0f);
-            ELEVATOR_DATA(actor)->unk1C = 2.0f;
-            actor->unk50 = 3.0f;
-            _subaddieaudioloop_entrypoint_2(actor);
-            func_800FC74C(0x4A);
-            func_800F80E4(character_getActiveIndex(), 1);
-            break;
-
-        case 4:
-            ELEVATOR_DATA(actor)->unk1C = 0.0f;
-            actor->unk58 = 0.0f;
-            _subaddieDll_entrypoint_4(actor, 0U);
-            if (actor->unk6C_0 != 0) {
-                func_80015178(actor->unk6C_0);
-            }
-            break;
-
-        case 5:
-            func_800C3F48(0x7FF194D5);
-            func_800F78EC(character_getActiveIndex(), actor->position, 840.0f, -1500.0f);
-            // Matching: pointless copy of the actor.
-            actor_copy = actor;
-            _subaddieDll_entrypoint_4(actor_copy, 1U);
-            break;
-
-        case 6:
-            func_800C3F48(0x665F44B1);
-            func_800FC6B0(0x4A);
-            flag_setValueTrue(FLAG2_6CA_USING_BUBBLEELEVATOR);
-            actor->unk58 = 0.0f;
-            func_808008A8_chbubbleelevator(actor);
-            func_800F7B9C(character_getActiveIndex(), 0x7C);
-            func_800F80E4(character_getActiveIndex(), 0);
-            func_800F8294(character_getActiveIndex(), actor->position);
-            _capod_entrypoint_13(actor->unk0, actor->unk0,
-                                 D_80800C20_chbubbleelevator[(u32) actor->unk79_4].unk1, 0x4001);
-            actor->unk6C_0 = func_80015184();
-            func_80015178(3);
-            actor->unk50 = 3.0f;
-            break;
-
-        case 7:
-            _gcgoto_entrypoint_1(D_80800C20_chbubbleelevator[(u32) actor->unk79_4].mapId,
-                                 D_80800C20_chbubbleelevator[(u32) actor->unk79_4].entranceId);
-            _subaddieaudioloop_entrypoint_2(actor);
-            func_800FC74C(0x4A);
-            break;
-
-        case 8:
-            func_80103110(actor, 0);
-            break;
-
-        case 9:
-            func_80103110(actor, 1);
-            _subaddieDll_entrypoint_4(actor, 1U);
-            actor->scale = 0.05f;
-            actor->unk50 = 3.0f;
-            ELEVATOR_DATA(actor)->unk10 = ELEVATOR_DATA(actor)->unk14;
-            func_800C3F48(0x7FFF468B);
-    }
-    func_80101FDC(actor, (u32) state);
-}
-
-// Raise the bubble along its route.
-void func_808008A8_chbubbleelevator(Actor *actor)
-{
-    actor->position[1] = func_800F12D4(actor->unk58, 0.0f, 5.0f, 0.0f,
-                                      D_80800C20_chbubbleelevator[actor->unk79_4].unkC) +
-                        ELEVATOR_DATA(actor)->unkC;
-}
-
-// Message handler
-s32 func_8080090C_chbubbleelevator(Actor *actor, s32 msg, s32 param)
-{
-    switch (msg) {
-        case 7:
-            ELEVATOR_DATA(actor)->unk14 = param;
-            func_808004DC_chbubbleelevator(actor, 9);
-            return 1;
-        case 11:
-            if (param == D_80800C20_chbubbleelevator[(u32) actor->unk79_4].unk0) {
-                func_808004DC_chbubbleelevator(actor, 3);
-            }
-            if ((map_getCurrent() == MAP_136_CCL_CLOUD_CUCKOOLAND) &&
-                (param == D_80800C20_chbubbleelevator[(u32) actor->unk79_4].unk0 &&
-                 (flag_getValue(FLAG_504_PROGRESS_CANARY_MARY_IN_CCL) == 0))) {
-                return event_sendToActorsOfType(0x383, 0xB, param);
-            }
-            return 2;
-        default:
-            return 0;
-    }
-}
-
-// Draw: wobbling bubble
-void func_80800A10_chbubbleelevator(Actor *actor, s32 unk_0)
-{
-    f32 angle;
-    f32 wobble;
-    f32 pos[3];
-    f32 dir[3];
-    f32 scale_xy[2];
-
-    if (actor->unk70_10 != 8) {
-        timer_reachedZero_dupe(&actor->unk50);
-        actor->unk54 += (time_getDelta() * ml_map_f(actor->unk50, 0.0f, 3.0f, 1.0f, 3.0f));
-        if (actor->unk54 > 1.0f) {
-            actor->unk54 = (actor->unk54 - 1.0f);
+    func_808008A8_chbubbleelevator(arg0);
+    switch (arg0->unk70_10)
+    {
+    case 1:
+        if (timer_reachedZero_dupe(&arg0->unk58) != 0)
+        {
+            func_808004DC_chbubbleelevator(arg0, 2);
         }
-        angle = actor->unk54 * 360.0f;
-        wobble = ml_map_f(actor->unk50, 0.0f, 3.0f, 0.075f, 0.200000003f);
-        ml_vec3f_copy(pos, actor->position);
-        pos[1] += 75.0f;
-        func_800E3980(dir);
-        func_800F18FC(pos, dir, scale_xy);
-        func_800EEBF0(dir, scale_xy, 75.0f);
-        ml_vec3f_add(pos, dir);
-        scale_xy[0] = (func_80013970(angle) * wobble) + 1.0f;
-        scale_xy[1] = (func_800138D0(angle) * wobble) + 1.0f;
-        actor->unk7C_12 = _chbubble_entrypoint_0(unk_0, pos, scale_xy, actor->scale, 4000.0f);
+        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800C50_chbubbleelevator);
+        _subaddieaudioloop_entrypoint_0(arg0, func_800F12D4(arg0->unk58, 0.0f, 5.0f, D_80800C20_chbubbleelevator[(u32)arg0->unk79_4].unk10, D_80800C20_chbubbleelevator[(u32)arg0->unk79_4].unk14));
+        func_800F8294(character_getActiveIndex(), arg0->position);
+        return;
+    case 2:
+        func_800F8294(character_getActiveIndex(), arg0->position);
+        return;
+    case 3:
+        if (ELEVATOR_DATA(arg0)->unk1C < 1.0f)
+        {
+            _sudeflect_entrypoint_0(arg0->position, 75.0f, 140.0f, 0x1E);
+        }
+        if (timer_reachedZero_dupe(&ELEVATOR_DATA(arg0)->unk1C) != 0)
+        {
+            func_808004DC_chbubbleelevator(arg0, 4);
+            return;
+        }
+    default:
+        return;
+    case 4:
+        sp44 = 0;
+        //Are we touching the bubble
+        if (func_8010C500(arg0) != 0)
+        {
+            //Check if we're banjo and kazooie
+            if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_BK) != 0)
+            {
+                func_808004DC_chbubbleelevator(arg0, 5);
+            }
+            else
+            {
+                //Have we been told about the bubble only being accessible as banjo and kazooie
+                if (flag_getValue(FLAG2_6EA_BUBBLE_AS_BK_WARNING) == 0)
+                {
+                    //Set the listened to flag and talk to player
+                    flag_setValueTrue(FLAG2_6EA_BUBBLE_AS_BK_WARNING);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x1229, 3, arg0->position, 0x6F);
+                }
+                sp44 = 1;
+            }
+        }
+        else
+        {
+            sp44 = 1;
+        }
+        //Repel the player if they're not banjo and kazooie
+        if (sp44 != 0)
+        {
+            _sudeflect_entrypoint_0(arg0->position, 75.0f, 140.0f, 0x1E);
+            return;
+        }
+        break;
+    case 5:
+        //Used when doing the little popup animation when getting into the bubble
+        //Get Player Coordinates
+        character_getCoords(character_getActiveIndex(), sp38);
+        //If the player coordinates is within 50.0f of the bubble start moving bubble
+        if (position_isWithinRangeOf(arg0->position, 50.0f, sp38) != 0)
+        {
+            func_808004DC_chbubbleelevator(arg0, 6);
+            return;
+        }
+        break;
+    case 6:
+        //Wait for a few seconds before initiating warp
+        if (timer_reachedValueInc(&arg0->unk58, 4.75f) != 0)
+        {
+            func_808004DC_chbubbleelevator(arg0, 7);
+        }
+        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800C50_chbubbleelevator);
+        _subaddieaudioloop_entrypoint_0(arg0, func_800F12D4(arg0->unk58, 0.0f, 5.0f, D_80800C20_chbubbleelevator[(u32)arg0->unk79_4].unk10, D_80800C20_chbubbleelevator[(u32)arg0->unk79_4].unk14));
+        //Set Player Position to the bubble's position
+        func_800F8294(character_getActiveIndex(), arg0->position);
+        return;
+    case 7:
+        timer_reachedValueInc(&arg0->unk58, 5.0f);
+        func_808004DC_chbubbleelevator(arg0, 1);
+        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800C50_chbubbleelevator);
+        _subaddieaudioloop_entrypoint_0(arg0, func_800F12D4(arg0->unk58, 0.0f, 5.0f, D_80800C20_chbubbleelevator[(u32)arg0->unk79_4].unk10, D_80800C20_chbubbleelevator[(u32)arg0->unk79_4].unk14));
+        //Set Player Position to the bubble's position
+        func_800F8294(character_getActiveIndex(), arg0->position);
+        return;
+    case 9:
+        if (timer_reachedZero_dupe(&ELEVATOR_DATA(arg0)->unk10) != 0)
+        {
+            //Set World Unlocked True
+            flag_setValueTrue(FLAG_399_PROGRESS_OPENED_WORLD_CCL);
+            func_808004DC_chbubbleelevator(arg0, 4);
+        }
+        arg0->scale = func_800F12D4(ELEVATOR_DATA(arg0)->unk10, ELEVATOR_DATA(arg0)->unk14, 0.0f, 0.05f, 1.0f);
+        break;
     }
 }
 
-u32 *chbubbleelevator_entrypoint_0(void)
+void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
+{
+  int new_var2;
+  Actor *new_var;
+  f32 sp2C;
+  switch (arg1)
+  {
+    case 1:
+        arg0->unk58 = 5.0f;
+        func_808008A8_chbubbleelevator(arg0);
+        func_800F7B9C(character_getActiveIndex(), 0x7C);
+        func_800F8294(character_getActiveIndex(), arg0->position);
+        ml_vec3f_assign_value(&sp2C, 0.0f, func_800F1DF4(arg0->position, ELEVATOR_DATA(arg0)->unk0), 0.0f);
+        func_800F832C(character_getActiveIndex(), &sp2C);
+        func_800F80E4(character_getActiveIndex(), 0);
+        _capod_entrypoint_13(arg0->unk0, arg0->unk0, D_80800C20_chbubbleelevator[(u32) arg0->unk79_4].unk0, 0x2001);
+        arg0->unk6C_0 = func_80015184();
+        func_80015178(3);
+        new_var2 = 0;
+        ELEVATOR_DATA(arg0)->unk1C = new_var2;
+        _subaddieDll_entrypoint_4(arg0, 1U);
+        func_800FC6B0(0x4A);
+        break;
+
+    case 3:
+        func_800C3F48(0x665F44B1);
+        //Set Bubble Flag False
+        flag_setValueFalse(FLAG2_6CA_USING_BUBBLEELEVATOR);
+        arg0->unk58 = 0.0f;
+        func_808008A8_chbubbleelevator(arg0);
+        func_800F78EC(character_getActiveIndex(), ELEVATOR_DATA(arg0)->unk0, 840.0f, -1500.0f);
+        ELEVATOR_DATA(arg0)->unk1C = 2.0f;
+        arg0->unk50 = 3.0f;
+        _subaddieaudioloop_entrypoint_2(arg0);
+        func_800FC74C(0x4A);
+        func_800F80E4(character_getActiveIndex(), 1);
+        break;
+
+    case 4:
+        ELEVATOR_DATA(arg0)->unk1C = 0.0f;
+        arg0->unk58 = 0.0f;
+        _subaddieDll_entrypoint_4(arg0, 0U);
+        if (arg0->unk6C_0 != 0)
+        {
+            func_80015178(arg0->unk6C_0);
+        }
+        break;
+
+    case 5:
+        //Entering Bubble
+        func_800C3F48(0x7FF194D5);
+        //Move the character towards the bubble
+        func_800F78EC(character_getActiveIndex(), arg0->position, 840.0f, -1500.0f);
+        new_var = arg0;
+        _subaddieDll_entrypoint_4(new_var, 1U);
+        break;
+
+    case 6:
+        //Moving Bubble
+        func_800C3F48(0x665F44B1);
+        func_800FC6B0(0x4A);
+        //Set Bubbled Flag True
+        flag_setValueTrue(FLAG2_6CA_USING_BUBBLEELEVATOR);
+        arg0->unk58 = 0.0f;
+        func_808008A8_chbubbleelevator(arg0);
+        //Set Bubbled Animation State
+        func_800F7B9C(character_getActiveIndex(), 0x7C);
+        func_800F80E4(character_getActiveIndex(), 0);
+        //Move Player to bubble position
+        func_800F8294(character_getActiveIndex(), arg0->position);
+        //Set Cutscene camera
+        _capod_entrypoint_13(arg0->unk0, arg0->unk0, D_80800C20_chbubbleelevator[(u32) arg0->unk79_4].unk1, 0x4001);
+        arg0->unk6C_0 = func_80015184();
+        func_80015178(3);
+        arg0->unk50 = 3.0f;
+        break;
+
+    case 7:
+        //Reached end of bubble route
+        //Warp the player
+        _gcgoto_entrypoint_1(D_80800C20_chbubbleelevator[(u32) arg0->unk79_4].mapId, D_80800C20_chbubbleelevator[(u32) arg0->unk79_4].entranceId);
+        _subaddieaudioloop_entrypoint_2(arg0);
+        func_800FC74C(0x4A);
+        break;
+
+    case 8:
+        //The world is not unlocked
+        func_80103110(arg0, 0);
+        break;
+
+    case 9:
+        func_80103110(arg0, 1);
+        _subaddieDll_entrypoint_4(arg0, 1U);
+        arg0->scale = 0.05f;
+        arg0->unk50 = 3.0f;
+        ELEVATOR_DATA(arg0)->unk10 = ELEVATOR_DATA(arg0)->unk14;
+        func_800C3F48(0x7FFF468B);
+        break;
+
+  }
+  //Delete The Bubble
+  func_80101FDC(arg0, (u32) arg1);
+}
+
+//Update bubble vertical position
+void func_808008A8_chbubbleelevator(Actor* arg0)
+{
+    arg0->position[1] = func_800F12D4(arg0->unk58, 0.0f, 5.0f, 0.0f, D_80800C20_chbubbleelevator[arg0->unk79_4].unkC) + ELEVATOR_DATA(arg0)->unkC;
+}
+
+s32 func_8080090C_chbubbleelevator(Actor* arg0, s32 arg1, s32 arg2)
+{
+    switch (arg1)
+    {
+    case 7:
+        ELEVATOR_DATA(arg0)->unk14 = arg2;
+        func_808004DC_chbubbleelevator(arg0, 9);
+        return 1;
+    case 11:
+        //Triggered on bubble reaching the destination
+        if (arg2 == D_80800C20_chbubbleelevator[(u32)arg0->unk79_4].unk0)
+        {
+            //Exit Bubble
+            func_808004DC_chbubbleelevator(arg0, 3);
+        }
+        //If we're in CCL and Canary Mary is not in CCL
+        if ((map_getCurrent() == MAP_136_CCL_CLOUD_CUCKOOLAND) && (arg2 == D_80800C20_chbubbleelevator[(u32)arg0->unk79_4].unk0 && (flag_getValue(FLAG_504_PROGRESS_CANARY_MARY_IN_CCL) == 0)))
+        {
+            return event_sendToActorsOfType(0x383, 0xB, arg2);
+        }
+        return 2;
+    default:
+        return 0;
+    }
+}
+
+//Draw Update
+void func_80800A10_chbubbleelevator(Actor* arg0, s32 arg1) {
+    f32 sp5C;
+    f32 sp58;
+    f32 sp4C[3];
+    f32 sp40[3];
+    f32 sp38[2];
+
+    if (arg0->unk70_10 != 8)
+    {
+        timer_reachedZero_dupe(&arg0->unk50);
+        arg0->unk54 += (time_getDelta() * ml_map_f(arg0->unk50, 0.0f, 3.0f, 1.0f, 3.0f));
+        if (arg0->unk54 > 1.0f)
+        {
+            arg0->unk54 = (arg0->unk54 - 1.0f);
+        }
+        sp5C = arg0->unk54 * 360.0f;
+        sp58 = ml_map_f(arg0->unk50, 0.0f, 3.0f, 0.075f, 0.200000003f);
+        ml_vec3f_copy(sp4C, arg0->position);
+        sp4C[1] += 75.0f;
+        func_800E3980(sp40);
+        func_800F18FC(sp4C, sp40, sp38);
+        func_800EEBF0(sp40, sp38, 75.0f);
+        ml_vec3f_add(sp4C, sp40);
+        sp38[0] = (func_80013970(sp5C) * sp58) + 1.0f;
+        sp38[1] = (func_800138D0(sp5C) * sp58) + 1.0f;
+        arg0->unk7C_12 = _chbubble_entrypoint_0(arg1, sp4C, sp38, arg0->scale, 4000.0f);
+    }
+}
+
+ActorData* chbubbleelevator_entrypoint_0(void)
 {
     return &D_80800C58_chbubbleelevator;
 }
-
-// TU-NOTE: the data tables below are defined in this file because they point to its
-// functions; IDO schedules those differently otherwise. Values are from the ROM.
-// D_80800C21_chbubbleelevator = D_80800C20_chbubbleelevator + 0x1, D_80800C2C_chbubbleelevator = D_80800C20_chbubbleelevator + 0xC (linker symbols).
-extern void func_80105834();
-extern void func_80108ED0();
-extern void func_80107C2C();
-BubbleWarpData D_80800C20_chbubbleelevator[2] = {0x0,    0x2,  0x0,   0x0,     0x14, 0x136,
-                                                 3e+03f, 0.5f, 1.0f,  0x1F,    0x21, 0x0,
-                                                 0x0,    0x5,  0x15A, -3e+03f, 1.5f, 1.0f};
-u32 D_80800C50_chbubbleelevator[2] = {0x130486, 0x20000};
-u32 D_80800C58_chbubbleelevator[18] = {0x3560412,
-                                       0xFFFF0001,
-                                       0x0,
-                                       (u32) func_80800124_chbubbleelevator,
-                                       (u32) func_80105834,
-                                       (u32) func_80800A10_chbubbleelevator,
-                                       0x3E80000,
-                                       0x0,
-                                       0x0,
-                                       0x20001,
-                                       0x0,
-                                       (u32) func_80108ED0,
-                                       0x0,
-                                       (u32) func_80800000_chbubbleelevator,
-                                       (u32) func_80107C2C,
-                                       0x80000400,
-                                       (u32) func_8080090C_chbubbleelevator,
-                                       0x0};

@@ -1,99 +1,74 @@
-// Hut in Glitter Gulch Mine blown up by a linked TNT detonator: explodes with debris and a big
-// sound, and sets flag 0x84.
-#include "common.h"
+#include "ch/tnt/hut.h"
 
-extern int D_80800220_chtnthut[];
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern s32 D_808002D8_chtnthut[];
-extern s32 D_80800268_chtnthut[];
-extern void _chexploder_entrypoint_10();
-extern f32 time_getDelta(void);
-extern void func_800C4104(s32, f32, s32, f32 *, f32, f32);
-void func_80800170_chtnthut();
+void func_80800170_chtnthut(Actor* arg0);
 
-int *chtnthut_entrypoint_0()
+void func_80800014_chtnthut(Actor* arg0);
+void func_8080000C_chtnthut(s32 arg0);
+s32 func_808000B0_chtnthut(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800220_chtnthut = {344, 330, 0x6A8, 1, NULL, func_80800014_chtnthut, func_80105834, func_80101870,
+    0, 0xBB8, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080000C_chtnthut,
+    func_80107C2C, {{-32768, 11266}}, func_808000B0_chtnthut, 0, 0};
+s32 D_80800268_chtnthut[28] = {0x410001D, 0x9DD002B, 0x8000A00, 0x220200, 0x2800600, 0x8000015, 38, 0x190000, 0x7002C,
+    0xFFEC0014, 0xFFEC0014, 0x280014, 0x20DEA7, 0x71C0000A, 0xFF060032, 0xFF0600FA,
+    0xC800FA, 0x41A0F10, 0x1D06A3, 0x14002D, 0x1F402EE, 0x2200B3, 0xCC0066, 0x99001E,
+    0x500050, 0xD0064, 0x5FEA7, 0xF1A0000};
+s16 D_808002D8_chtnthut[12] = {42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, -1};
+
+ActorData* chtnthut_entrypoint_0()
 {
     return &D_80800220_chtnthut;
 }
-
-void func_8080000C_chtnthut(s32 arg0)
+void func_8080000C_chtnthut(s32 arg0) 
 {
 }
-
-void func_80800014_chtnthut(Actor *actor)
+void func_80800014_chtnthut(Actor* arg0)
 {
-    if (actor->unk70_10 == 2) {
-        actor->unk58 += time_getDelta();
-        if (actor->unk58 > 0.5f) {
-            func_800C4104(0x43F, 0.9f, 0x6D60, actor->position, 1250.0f, 2500.0f);
-            actor_mark_delete(actor);
+    if (arg0->unk70_10 == 2)
+    {
+        arg0->unk58 += time_getDelta();
+        if (arg0->unk58 > 0.5f)
+        {
+            func_800C4104(0x43F, 0.9f, 0x6D60, arg0->position, 1250.0f, 2500.0f);
+            actor_mark_delete(arg0);
         }
     }
 }
 
-s32 func_808000B0_chtnthut(Actor *actor, s32 message, s32 unk_2)
+s32 func_808000B0_chtnthut(Actor* arg0, s32 msg, s32 arg2)
 {
     f32 pos[3];
-    switch (message) {
-        case 5: // explosion spawns debris
-            ml_vec3f_copy(pos, actor->position);
-            ml_translateAngleDist(pos, actor->rotation[1], -100.0f);
-            pos[1] += 75.0f;
-            _chexploder_entrypoint_3(actor, pos, 0);
-            break;
-        case 0x90:
-            func_80800170_chtnthut(actor);
-            break;
-        case 0x95:
-            _chtntdetonator_entrypoint_1(actor, 0x84);
-            break;
-        default:
-            return 0;
+
+    switch (msg)
+    {
+    case 5:
+        ml_vec3f_copy(pos, arg0->position);
+        ml_translateAngleDist(pos, arg0->rotation[1], -100.0f);
+        pos[1] += 75.0f;
+        _chexploder_entrypoint_3(arg0, pos, 0);
+        break;
+    case 0x90:
+        func_80800170_chtnthut(arg0);
+        break;
+    case EVENT_95_ACTOR_SPAWNED:
+        _chtntdetonator_entrypoint_1(arg0, FLAG_084_UNK);
+        break;
+    default:
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_80800170_chtnthut(actor) Actor *actor;
+void func_80800170_chtnthut(Actor* arg0)
 {
-    s32 exploder;
+    Actor* exploder;
 
-    exploder =func_80106790(func_80101080());
+    exploder = func_80106790(func_80101080());
     _chexploder_entrypoint_12(exploder, 0x3C);
-    _chexploder_entrypoint_13(exploder, 4);
-    _chexploder_entrypoint_10(exploder, &D_808002D8_chtnthut);
-    func_800BABB8(0, (u8 *) actor + 4, exploder + 0x18, *(s32 **) ((u8 *) actor + 0x38),
-                  &D_80800268_chtnthut);
-    func_80101FDC(actor, 2);
-    func_80103110(actor, 1);
-    flag_setValueTrue(0x84);
+    _chexploder_entrypoint_13((s32)exploder, 4);
+    _chexploder_entrypoint_10(exploder, D_808002D8_chtnthut);
+    func_800BABB8(0, arg0->position, (f32*)exploder->actorData, arg0->scale, D_80800268_chtnthut);
+    func_80101FDC(arg0, 2);
+    func_80103110(arg0, 1);
+    flag_setValueTrue(FLAG_084_UNK);
 }
-
-// TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file, and IDO schedules them differently otherwise.
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-int D_80800220_chtnthut[18] = {0x158014A,
-                               0x6A80001,
-                               0x0,
-                               (u32) func_80800014_chtnthut,
-                               (u32) func_80105834,
-                               (u32) func_80101870,
-                               0xBB8,
-                               0x0,
-                               0x0,
-                               0x800,
-                               0x0,
-                               0x0,
-                               0x0,
-                               (u32) func_8080000C_chtnthut,
-                               (u32) func_80107C2C,
-                               -0x7FFFD3FE,
-                               (u32) func_808000B0_chtnthut,
-                               0x0};
-s32 D_80800268_chtnthut[28] = {0x410001D, 0x9DD002B,  0x8000A00, 0x220200,  0x2800600, 0x8000015,
-                               0x26,      0x190000,   0x7002C,   -0x13FFEC, -0x13FFEC, 0x280014,
-                               0x20DEA7,  0x71C0000A, -0xF9FFCE, -0xF9FF06, 0xC800FA,  0x41A0F10,
-                               0x1D06A3,  0x14002D,   0x1F402EE, 0x2200B3,  0xCC0066,  0x99001E,
-                               0x500050,  0xD0064,    0x5FEA7,   0xF1A0000};
-s32 D_808002D8_chtnthut[6] = {0x2A002B, 0x2C002D, 0x2E002F, 0x300031, 0x320033, 0x34FFFF};

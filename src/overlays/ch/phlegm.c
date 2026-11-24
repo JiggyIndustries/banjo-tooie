@@ -1,428 +1,340 @@
-// Probably Terry's phlegm attack: a controller warns the player, then drops a phlegm ball
-// (actor 0x398) every 3-4 s. It splats into goo and spawns a blob (0x399) that chases the player.
-#include "common.h"
+#include "ch/phlegm.h"
 
-extern int D_80800B58_chphlegm[];
-extern int D_80800BA0_chphlegm[];
-extern s32 rand_percentChance(f32);
 typedef struct {
-    u8 pad0[0x24];
-    u32 unk24_22 : 10;
-    u32 unk24_0 : 22;
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 speed;
+    /* 0x10 */ f32 velocity[3];
 } PhlegmData;
-typedef struct {
-    u8 pad0[0x64];
-    u32 unk64_21 : 11;
-    u32 unk64_20 : 1;
-    u32 unk64_0 : 20;
-} PhlegmBits;
-extern s32 func_801084B0(s32, Actor **);
-extern void actor_disableCollision(Actor *);
-extern void actor_mark_delete(Actor *);
-extern void func_80103140(Actor *, u16, s32);
-typedef struct {
-    u8 local_0[0x64];
-    u32 local_1 : 1;
-    u32 local_2 : 1;
-    u32 local_3 : 1;
-    u32 local_4 : 29;
-} PhlegmFlags49;
-extern f32 D_80800C30_chphlegm[];
-extern f32 _subaddiejoy_entrypoint_9(Actor *, f32 *, s32);
-extern f32 func_8010CD28(Actor *);
-extern void func_80102BF8(Actor *, f32, f32, f32);
-extern f32 time_getDelta(void);
-extern f32 func_80101F24(Actor *);
-extern f32 func_800F3780(f32, f32 *, s32);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-typedef union {
-    s32 word;
-    Actor **actors;
-} PhlegmEvent30;
-extern u8 D_80800C50_chphlegm[];
-extern void _chbaddiesetup_entrypoint_10();
-extern void _chbaddiesetup_entrypoint_5(void *, s32, s32, s32, s32, s32);
-extern Actor *func_80106790();
-extern void _subaddiefade_entrypoint_3();
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
-extern s32 func_800B53A4(s32);
-extern s32 D_80800C5C_chphlegm[];
-extern u8 D_80800C88_chphlegm[];
-extern u8 D_80800C98_chphlegm[];
-extern void func_8010D254();
-extern f32 rand_fBounded(f32, f32);
-extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
-typedef union {
-    s32 local_0;
-    void *local_1;
-} PhlegmEvent9DC;
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern u8 D_80800CD8_chphlegm[];
-extern u8 D_80800CC4_chphlegm[];
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern void func_80102FDC(Actor *, f32);
-extern void ml_vec3f_set_length(f32 *, f32);
-void func_80800748_chphlegm(Actor *actor, f32 y_offset, s32 particle_id);
-void func_80800A58_chphlegm();
 
-// Phlegm ball and goo blob (max 4 active, burst when hit), with shared splat/trail particles.
-int chphlegm_entrypoint_0()
+#define PHLEGM_DATA(a) ((PhlegmData*)(a)->actorData)
+
+void func_80800748_chphlegm(Actor* arg0, f32 arg1, s32 arg2);
+void func_808007EC_chphlegm(Actor* arg0, s32 arg1);
+void func_80800A58_chphlegm(Actor* arg0);
+
+void func_808000C4_chphlegm(Actor* arg0);
+void func_80800024_chphlegm(Actor* arg0);
+s32 func_8080026C_chphlegm(Actor* arg0, s32 msg, s32 arg2);
+void func_808003B4_chphlegm(Actor* arg0);
+void func_80800704_chphlegm(Actor* arg0, GraphicsBuffers* arg1);
+void func_80800354_chphlegm(Actor* arg0);
+s32 func_808005E4_chphlegm(Actor* arg0, s32 msg, s32 arg2);
+void func_80800850_chphlegm(Actor* arg0);
+void func_80800848_chphlegm(s32 arg0);
+s32 func_808009DC_chphlegm(Actor* arg0, s32 msg, s32 arg2);
+
+u32 D_80800B40_chphlegm[6] = {0x0, 0x0, 0x3F5EB852, 0x1BC0002, 0x3F0CCCCD, 0x1BD0001};
+ActorData D_80800B58_chphlegm = {763, 920, 0xFFFF, 1, NULL, func_808000C4_chphlegm, func_80105834, func_80101870,
+    0, 0x752F, 0.8f, 0, 0, {{20, 1028}}, NULL, func_80108ED0, 0, 0, func_80800024_chphlegm,
+    func_80107C2C, {{-32704, 0}}, func_8080026C_chphlegm, 0, 0};
+ActorData D_80800BA0_chphlegm = {764, 921, 0x6DD, 1, D_80800B40_chphlegm, func_808003B4_chphlegm, func_80105834,
+    func_80800704_chphlegm, 0, 0, 0.8f, 0, 0, {{788, 1316}}, NULL, func_80108ED0,
+    0, 0, func_80800354_chphlegm, func_80107C2C, {{-32736, 15}}, func_808005E4_chphlegm,
+    0, 0};
+ActorData D_80800BE8_chphlegm = {778, 928, 0, 1, NULL, func_80800850_chphlegm, func_80105834, func_8010A730, 0, 0,
+    0.0f, 0xE5, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800848_chphlegm, func_80107C2C,
+    {{-32768, 1538}}, func_808009DC_chphlegm, 0, 0};
+s32 D_80800C30_chphlegm[8] = {0, 0x3F400000, 0x3E99999A, 0x3F000000, 0x3F4CCCCD, 0x3F800000, 0x3F800000, 0x3F400000};
+s16 D_80800C50_chphlegm[6] = {68, 69, 70, 71, 72, -1};
+s32 D_80800C5C_chphlegm[11] = {0x140016, 0x17820022, 0x190033, 0xC0019, 0x2B0099, 0xCC002D, 0x2580320, 0x70000,
+    0xE000A, 0x140A1A, 0};
+s32 D_80800C88_chphlegm[4] = {0x13041F, 0x2000D, 0xF3010C, 0};
+s32 D_80800C98_chphlegm[11] = {0x161200, 0x220019, 0x33000C, 0x19002B, 0x4C0066, 0x150019, 0x99000E, 0xA001E, 0x1BFE70,
+    0xFED4021A, 0};
+s32 D_80800CC4_chphlegm[5] = {0x130538, 0x20016, 0x7530000D, 0xF3010C, 0};
+f32 D_80800CD8_chphlegm[3] = {0.0f, 8e+03f, -1.5e+03f};
+
+ActorData* chphlegm_entrypoint_0()
 {
-    return (int) &D_80800B58_chphlegm;
+    return &D_80800B58_chphlegm;
 }
-
-int chphlegm_entrypoint_1()
+ActorData* chphlegm_entrypoint_1()
 {
-    return (int) &D_80800BA0_chphlegm;
+    return &D_80800BA0_chphlegm;
 }
-
-// Spitter controller: warning dialogs, 3-4 s spit timer, spawns a ball aimed at the player.
-void *chphlegm_entrypoint_2(void)
+ActorData* chphlegm_entrypoint_2()
 {
-    extern void *D_80800BE8_chphlegm;
     return &D_80800BE8_chphlegm;
 }
 
-void func_80800024_chphlegm(Actor *actor)
+void func_80800024_chphlegm(Actor* arg0)
 {
-    if (rand_percentChance(0.5f))
-        actor->unk50 = 600.0f;
-    else
-        actor->unk50 = -600.0f;
-    if (rand_percentChance(0.5f))
-        actor->unk54 = 50.0f;
-    else
-        actor->unk54 = -50.0f;
-    if (actor->unk64_20)
-        actor_disableCollision(actor);
-}
-
-void func_808000C4_chphlegm(Actor *actor)
-{
-    s32 hit_flags;
-    f32 frame_time;
-    s32 particle_id;
-    switch (actor->unk70_10) {
-        case 1:
-            hit_flags = func_8010B990(actor, 0x404007);
-            frame_time = time_getDelta();
-            particle_id = actor->unk64_20 ? 0x95C : 0x95D;
-            func_808007EC_chphlegm(actor, particle_id);
-            actor->rotation[0] = ml_normalizeAngle_f(actor->rotation[0] + frame_time * actor->unk50);
-            actor->rotation[1] = ml_normalizeAngle_f(actor->rotation[1] + frame_time * actor->unk54);
-            if (hit_flags & 0x28) {
-                func_80800748_chphlegm(actor, -20.0f, particle_id);
-                actor_disableCollision(actor);
-                func_80101FDC(actor, 2);
-                _subaddiefade_entrypoint_3(actor);
-                if (actor->unk64_20) {
-                    func_80108B04(actor, 0);
-                }
-            }
-            if (!actor->unk64_19 &&
-                (actor->position[1] < -2000.0f || ml_vec3f_magnitude(actor->position) > 20000.0f)) {
-                actor_mark_delete(actor);
-            }
-            break;
-        case 2:
-            actor->position[1] -= (actor->scale * time_getDelta()) * 25.0f;
+    if (rand_percentChance(0.5f)) {
+        arg0->unk50 = 600.0f;
+    } else {
+        arg0->unk50 = -600.0f;
+    }
+    if (rand_percentChance(0.5f)) {
+        arg0->unk54 = 50.0f;
+    } else {
+        arg0->unk54 = -50.0f;
+    }
+    if (arg0->unk64_20) {
+        actor_disableCollision(arg0);
     }
 }
 
-s32 func_8080026C_chphlegm(Actor *actor, s32 msg, s32 msg_data)
+void func_808000C4_chphlegm(Actor* arg0)
+{
+    s32 flags;
+    f32 dt;
+    s32 asset;
+
+    switch (arg0->unk70_10) {
+        case 1:
+            flags = func_8010B990(arg0, 0x404007);
+            dt = time_getDelta();
+            asset = arg0->unk64_20 ? 0x95C : 0x95D;
+            func_808007EC_chphlegm(arg0, asset);
+            arg0->rotation[0] = ml_normalizeAngle_f(arg0->rotation[0] + dt * arg0->unk50);
+            arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] + dt * arg0->unk54);
+            if (flags & 0x28) {
+                func_80800748_chphlegm(arg0, -20.0f, asset);
+                actor_disableCollision(arg0);
+                func_80101FDC(arg0, 2);
+                _subaddiefade_entrypoint_3(arg0);
+                if (arg0->unk64_20) {
+                    func_80108B04(arg0, 0);
+                }
+            }
+            if (!arg0->unk64_19 && (arg0->position[1] < -2000.0f || ml_vec3f_magnitude(arg0->position) > 20000.0f)) {
+                actor_mark_delete(arg0);
+            }
+            break;
+
+        case 2:
+            arg0->position[1] -= arg0->scale * time_getDelta() * 25.0f;
+            break;
+    }
+}
+
+s32 func_8080026C_chphlegm(Actor* arg0, s32 msg, s32 arg2)
 {
     s32 pad;
-    PhlegmData *hit_info;
+    Unk80132ED0* other;
 
     switch (msg) {
         case 0x3D:
-            func_80102FDC(func_801084B0(0x399, &actor), *(f32 *) ((u8 *) actor + 0x38));
-            return 1;
+            func_80102FDC(func_801084B0(0x399, &arg0), arg0->scale);
+            break;
+
         case 0x40:
-            hit_info = *(PhlegmData **) &msg_data;
-            actor_disableCollision(actor);
-            func_80800748_chphlegm(actor, 0.0f, 0x95D);
-            if (hit_info->unk24_22 != 0) {
-                actor_mark_delete(actor);
+            other = *(Unk80132ED0**)&arg2;
+            actor_disableCollision(arg0);
+            func_80800748_chphlegm(arg0, 0.0f, 0x95D);
+            if (other->unk24_22) {
+                actor_mark_delete(arg0);
             }
             break;
-        case 0x95:
-            func_80103140(actor, (PhlegmBits *) actor->unk64_20 ? 0x6DC : 0x876, 0);
-            return 1;
+
+        case EVENT_95_ACTOR_SPAWNED:
+            func_80103140(arg0, arg0->unk64_20 ? 0x6DC : 0x876, 0);
+            break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_80800354_chphlegm(u8 *actor)
+void func_80800354_chphlegm(Actor* arg0)
 {
-    *(f32 *) (actor + 0x48) = *(f32 *) (actor + 0x54) = func_8010CD28(actor);
-    *(f32 *) (actor + 0x24) = *(f32 *) (actor + 0x38) * 150.0f;
-    *(f32 *) (actor + 0x58) = rand_fBounded(0.8f, 1.0f);
+    arg0->rotation[1] = arg0->unk54 = func_8010CD28(arg0);
+    PHLEGM_DATA(arg0)->speed = arg0->scale * 150.0f;
+    arg0->unk58 = rand_fBounded(0.8f, 1.0f);
 }
 
-void func_808003B4_chphlegm(Actor *actor)
+void func_808003B4_chphlegm(Actor* arg0)
 {
-    f32 probe_pos[3];
-    f32 target_pos[3];
-    f32 unk_0[3];
-    f32 distance;
-    Actor *blobs[10];
+    f32 above[3];
+    f32 next[3];
+    f32 hit[3];
+    f32 dist;
+    Actor* list[10];
+    s32 count;
     s32 i;
-    s32 blob_count;
-    s32 active_count;
-    f32 speed_scale;
-    switch (actor->unk70_10) {
+    s32 n;
+    f32 factor;
+
+    switch (arg0->unk70_10) {
         case 1:
-            if (func_80101DDC(actor)) {
-                actor_enableCollision(actor);
-                func_80102424(actor, 2);
+            if (func_80101DDC(arg0)) {
+                actor_enableCollision(arg0);
+                func_80102424(arg0, 2);
             }
             break;
+
         case 2:
             if (func_8010D248()) {
-                if (((PhlegmFlags49 *) actor)->local_3)
-                    speed_scale = _subaddiejoy_entrypoint_9(actor, &actor->unk54, 3);
-                else {
-                    speed_scale = 1.0f;
-                    actor->unk54 = func_8010CD28(actor);
+                if (arg0->unk64_29) {
+                    factor = _subaddiejoy_entrypoint_9(arg0, &arg0->unk54, 3);
+                } else {
+                    factor = 1.0f;
+                    arg0->unk54 = func_8010CD28(arg0);
                 }
-                func_80102BF8(actor, 0.15f, 120.0f, 360.0f);
-                if (flag_getValue(0) && timer_reachedZero_dupe(&actor->unk58)) {
-                    blob_count = _subaddiefind_entrypoint_4(0x399, blobs, 10);
-                    active_count = blob_count;
-                    for (i = 0; i < blob_count; i++) {
-                        if (!((PhlegmFlags49 *) blobs[i])->local_2)
-                            active_count--;
+                func_80102BF8(arg0, 0.15f, 120.0f, 360.0f);
+                if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG) && timer_reachedZero_dupe(&arg0->unk58)) {
+                    n = _subaddiefind_entrypoint_4(0x399, list, 10);
+                    count = n;
+                    for (i = 0; i < n; i++) {
+                        if (!list[i]->unk64_30) {
+                            count--;
+                        }
                     }
-                    if (!((PhlegmFlags49 *) actor)->local_3 && active_count >= 4 &&
-                        !_suchase_entrypoint_1(actor))
-                        return;
-                    distance = (time_getDelta() * (*(f32 *) &actor->actorData[3] * speed_scale)) *
-                              func_800F3780(func_80101F24(actor), D_80800C30_chphlegm, 4);
-                    ml_vec3f_copy(target_pos, actor->position);
-                    ml_translateAngleDist(target_pos, actor->rotation[1], distance);
-                    target_pos[1] -= 80.0f;
-                    ml_vec3f_copy(probe_pos, target_pos);
-                    probe_pos[1] = actor->position[1] + 100.0f;
-                    if (func_800C6A7C(probe_pos, target_pos, unk_0, actor->unk14))
-                        ml_vec3f_copy(actor->position, target_pos);
+                    if (arg0->unk64_29 || count < 4 || _suchase_entrypoint_1(arg0)) {
+                        dist = time_getDelta() * (PHLEGM_DATA(arg0)->speed * factor) * func_800F3780(func_80101F24(arg0), D_80800C30_chphlegm, 4);
+                        ml_vec3f_copy(next, arg0->position);
+                        ml_translateAngleDist(next, arg0->rotation[1], dist);
+                        next[1] -= 80.0f;
+                        ml_vec3f_copy(above, next);
+                        above[1] = arg0->position[1] + 100.0f;
+                        if (func_800C6A7C(above, next, hit, arg0->unk14)) {
+                            ml_vec3f_copy(arg0->position, next);
+                        }
+                    }
                 }
             }
+            break;
     }
 }
 
-s32 func_808005E4_chphlegm(Actor *actor, s32 msg, PhlegmEvent30 msg_data)
+s32 func_808005E4_chphlegm(Actor* arg0, s32 msg, s32 arg2)
 {
-    f32 drop_pos[3];
-    Actor *fx_actor;
+    s32 pos[3];
+    Actor* other;
+
     switch (msg) {
         case 0x40:
-            if (_subaddiefind_entrypoint_9(actor->unk6C_9) == 1) {
-                func_80103DFC(actor, drop_pos);
-                _chbaddiesetup_entrypoint_5(_chbaddiesetup_entrypoint_10, 3, ((s32 *) drop_pos)[0],
-                                            ((s32 *) drop_pos)[1], ((s32 *) drop_pos)[2],
-                                            *(s32 *) &actor->rotation[1]);
+            if (_subaddiefind_entrypoint_9(arg0->unk6C_9) == 1) {
+                func_80103DFC(arg0, (f32*)pos);
+                _chbaddiesetup_entrypoint_5((s32)_chbaddiesetup_entrypoint_10, 3, pos[0], pos[1], pos[2], *(s32*)&arg0->rotation[1]);
             }
-            func_80800748_chphlegm(actor, -10.0f, 0x95C);
-            _chexploder_entrypoint_4(actor, (*msg_data.actors)->position, 0x1C);
+            func_80800748_chphlegm(arg0, -10.0f, 0x95C);
+            _chexploder_entrypoint_4(arg0, &((Unk80132ED0*)arg2)->unk0->unk4, 0x1C);
             break;
+
         case 0x90:
-            fx_actor = func_80106790(func_80101080());
-            _chexploder_entrypoint_9(fx_actor, 3, 0);
-            _chexploder_entrypoint_9(fx_actor, 4, 1);
-            _chexploder_entrypoint_10(fx_actor, D_80800C50_chphlegm);
-            _subaddiefade_entrypoint_3(fx_actor);
+            other = func_80106790(func_80101080());
+            _chexploder_entrypoint_9(other, 3, 0);
+            _chexploder_entrypoint_9(other, 4, 1);
+            _chexploder_entrypoint_10(other, D_80800C50_chphlegm);
+            _subaddiefade_entrypoint_3(other);
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_80800704_chphlegm(s32 arg0, s32 arg1)
+void func_80800704_chphlegm(Actor* arg0, GraphicsBuffers* arg1)
 {
     func_800DF744(3, 1);
     func_800DF744(4, 0);
     func_80101870(arg0, arg1);
 }
 
-void func_80800748_chphlegm(Actor *actor, f32 y_offset, s32 particle_id)
+void func_80800748_chphlegm(Actor* arg0, f32 arg1, s32 arg2)
 {
-    f32 end_pos[3];
-    s32 emitter;
-    ml_vec3f_copy(end_pos, actor->position);
-    end_pos[1] += actor->scale * y_offset;
-    emitter = func_800B53A4(10);
-    func_800BA3FC(emitter, particle_id);
-    func_800BABB8(emitter, actor->position, end_pos, actor->scale, D_80800C5C_chphlegm);
-    _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800C88_chphlegm);
+    f32 vec[3];
+    s32 handle;
+
+    ml_vec3f_copy(vec, arg0->position);
+    vec[1] += arg0->scale * arg1;
+    handle = func_800B53A4(0xA);
+    func_800BA3FC(handle, arg2);
+    func_800BABB8(handle, arg0->position, vec, arg0->scale, D_80800C5C_chphlegm);
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800C88_chphlegm);
 }
 
-int func_808007EC_chphlegm(Actor *actor, s32 particle_id)
+void func_808007EC_chphlegm(Actor* arg0, s32 arg1)
 {
-    s32 *emitter;
-    emitter = func_800B53A4(2);
-    func_800BA3FC(emitter, particle_id);
-    // Matching: empty loop needed for the match.
-    do {
-    } while (0);
-    func_800BABB8(emitter, (char *) actor + 4, 0, *(f32 *) ((char *) actor + 0x38),
-                  D_80800C98_chphlegm);
+    s32 handle;
+
+    handle = func_800B53A4(2);
+    func_800BA3FC(handle, arg1);
+    func_800BABB8(handle, arg0->position, NULL, arg0->scale, D_80800C98_chphlegm);
 }
 
-void func_80800848_chphlegm(s32 arg0)
+void func_80800848_chphlegm(s32 arg0) 
 {
 }
 
-void func_80800850_chphlegm(Actor *actor)
+void func_80800850_chphlegm(Actor* arg0)
 {
-    s32 player_state;
-    func_8010D254(actor->actorData);
-    switch ((u32) *(u16 *) ((u8 *) actor + 0x72) >> 10) {
+    s32 status;
+
+    func_8010D254(PHLEGM_DATA(arg0)->unk0);
+    switch (arg0->unk70_10) {
         case 1:
             if (!func_800C954C()) {
-                func_80101FDC(actor, 2);
-            }
-            return;
-        case 2:
-            player_state = func_800F55FC(character_getActiveIndex());
-            if (!flag_getValue(0x1A6) &&
-                position_isWithinRangeOf(actor->position, 1000.0f, (f32 *) actor->actorData)) {
-                flag_setValueTrue(0x1A6);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1800, 4, 0, 0x57);
-            }
-            if ((s32) ((u32) player_state << 4) < 0 && func_80090150()) {
-                if (!flag_getValue(0x170)) {
-                    flag_setValueTrue(0x170);
-                    _subaddiedialog_entrypoint_11(actor->unk0, 0x17FF, 4, 0, 0x57);
-                    func_80101FDC(actor, 4);
-                    return;
-                }
-                func_80108B04(actor, 0);
-                func_80101FDC(actor, 3);
-                actor->unk58 = rand_fBounded(3.0f, 4.0f);
+                func_80101FDC(arg0, 2);
             }
             break;
-        case 3:
-            if (timer_reachedZero(&actor->unk58)) {
-                func_80101FDC(actor, 2);
+
+        case 2:
+            status = func_800F55FC(character_getActiveIndex());
+            if (!flag_getValue(FLAG_1A6_UNK) && position_isWithinRangeOf(arg0->position, 1000.0f, PHLEGM_DATA(arg0)->unk0)) {
+                flag_setValueTrue(FLAG_1A6_UNK);
+                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1800, 4, NULL, 0x57);
             }
+            if ((status & 0x08000000) && func_80090150()) {
+                if (!flag_getValue(FLAG_170_UNK)) {
+                    flag_setValueTrue(FLAG_170_UNK);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x17FF, 4, NULL, 0x57);
+                    func_80101FDC(arg0, 4);
+                } else {
+                    func_80108B04(arg0, 0);
+                    func_80101FDC(arg0, 3);
+                    arg0->unk58 = rand_fBounded(3.0f, 4.0f);
+                }
+            }
+            break;
+
+        case 3:
+            if (timer_reachedZero(&arg0->unk58)) {
+                func_80101FDC(arg0, 2);
+            }
+            break;
     }
 }
 
-s32 func_808009DC_chphlegm(Actor *actor, s32 msg, PhlegmEvent9DC msg_data)
+s32 func_808009DC_chphlegm(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x3D:
-            func_80800A58_chphlegm(actor);
+            func_80800A58_chphlegm(arg0);
             break;
-        case 0x2E:
-            func_80101FDC(actor, 2);
+
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
+            func_80101FDC(arg0, 2);
             break;
-        case 0x95:
-            func_80101FDC(actor, 1);
+
+        case EVENT_95_ACTOR_SPAWNED:
+            func_80101FDC(arg0, 1);
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-// Drops a phlegm ball (0x398) from above the player.
-void func_80800A58_chphlegm(actor) Actor *actor;
+void func_80800A58_chphlegm(Actor* arg0)
 {
-    f32 spawn_pos[3];
-    f32 target_pos[3];
-    f32 player_pos[3];
-    Actor *ball;
+    f32 start[3];
+    f32 target[3];
+    f32 playerPos[3];
+    Actor* spawned;
 
-    _subaddieaudioquick_entrypoint_2(actor, D_80800CD8_chphlegm, D_80800CC4_chphlegm);
-    activePlayer_getCoords(player_pos);
-    ml_vec3f_copy(target_pos, player_pos);
-    ml_vec3f_copy(spawn_pos, player_pos);
-    spawn_pos[1] += 2500.0f;
-    ball = func_80108528(0x398, spawn_pos, 0, &actor);
-    func_80102FDC(ball, rand_fBounded(3.0f, 4.0f));
-    ml_getdiff_vec3f((f32 *) &ball->actorData[4], target_pos, spawn_pos);
-    ml_vec3f_set_length((f32 *) &ball->actorData[4], 3500.0f);
-    ball->unk64_19 = 1;
+    _subaddieaudioquick_entrypoint_2(arg0, D_80800CD8_chphlegm, D_80800CC4_chphlegm);
+    activePlayer_getCoords(playerPos);
+    ml_vec3f_copy(target, playerPos);
+    ml_vec3f_copy(start, playerPos);
+    start[1] += 2500.0f;
+    spawned = func_80108528(0x398, start, 0, &arg0);
+    func_80102FDC(spawned, rand_fBounded(3.0f, 4.0f));
+    ml_getdiff_vec3f(PHLEGM_DATA(spawned)->velocity, target, start);
+    ml_vec3f_set_length(PHLEGM_DATA(spawned)->velocity, 3500.0f);
+    spawned->unk64_19 = TRUE;
 }
-
-extern void func_80105834();
-extern int func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-extern void func_8010A730();
-u32 D_80800B40_chphlegm[6] = {0x0, 0x0, 0x3F5EB852, 0x1BC0002, 0x3F0CCCCD, 0x1BD0001};
-int D_80800B58_chphlegm[18] = {0x2FB0398,
-                               -0xFFFF,
-                               0x0,
-                               (u32) func_808000C4_chphlegm,
-                               (u32) func_80105834,
-                               (u32) func_80101870,
-                               0x752F,
-                               0x3F4CCCCD,
-                               0x0,
-                               0x140404,
-                               0x0,
-                               (u32) func_80108ED0,
-                               0x0,
-                               (u32) func_80800024_chphlegm,
-                               (u32) func_80107C2C,
-                               -0x7FC00000,
-                               (u32) func_8080026C_chphlegm,
-                               0x0};
-int D_80800BA0_chphlegm[18] = {0x2FC0399,
-                               0x6DD0001,
-                               (u32) &D_80800B40_chphlegm,
-                               (u32) func_808003B4_chphlegm,
-                               (u32) func_80105834,
-                               (u32) func_80800704_chphlegm,
-                               0x0,
-                               0x3F4CCCCD,
-                               0x0,
-                               0x3140524,
-                               0x0,
-                               (u32) func_80108ED0,
-                               0x0,
-                               (u32) func_80800354_chphlegm,
-                               (u32) func_80107C2C,
-                               -0x7FDFFFF1,
-                               (u32) func_808005E4_chphlegm,
-                               0x0};
-void *D_80800BE8_chphlegm = (void *) 0x030A03A0;
-static u32 D_80800BE8_chphlegm_rest[17] = {0x1,
-                                           0x0,
-                                           (u32) func_80800850_chphlegm,
-                                           (u32) func_80105834,
-                                           (u32) func_8010A730,
-                                           0x0,
-                                           0x0,
-                                           0xE50000,
-                                           0x0,
-                                           0x0,
-                                           0x0,
-                                           0x0,
-                                           (u32) func_80800848_chphlegm,
-                                           (u32) func_80107C2C,
-                                           0x80000602,
-                                           (u32) func_808009DC_chphlegm,
-                                           0x0};
-f32 D_80800C30_chphlegm[8] = {0.0f, 0.75f, 0.3f, 0.5f, 0.8f, 1.0f, 1.0f, 0.75f};
-u8 D_80800C50_chphlegm[12] = {0x0, 0x44, 0x0, 0x45, 0x0, 0x46, 0x0, 0x47, 0x0, 0x48, 0xFF, 0xFF};
-s32 D_80800C5C_chphlegm[11] = {0x140016,  0x17820022, 0x190033, 0xC0019,  0x2B0099, 0xCC002D,
-                               0x2580320, 0x70000,    0xE000A,  0x140A1A, 0x0};
-u8 D_80800C88_chphlegm[16] = {0x0, 0x13, 0x4, 0x1F, 0x0, 0x2, 0x0, 0xD,
-                              0x0, 0xF3, 0x1, 0xC,  0x0, 0x0, 0x0, 0x0};
-u8 D_80800C98_chphlegm[44] = {0x0,  0x16, 0x12, 0x0,  0x0,  0x22, 0x0,  0x19, 0x0,  0x33, 0x0,
-                              0xC,  0x0,  0x19, 0x0,  0x2B, 0x0,  0x4C, 0x0,  0x66, 0x0,  0x15,
-                              0x0,  0x19, 0x0,  0x99, 0x0,  0xE,  0x0,  0xA,  0x0,  0x1E, 0x0,
-                              0x1B, 0xFE, 0x70, 0xFE, 0xD4, 0x2,  0x1A, 0x0,  0x0,  0x0,  0x0};
-u8 D_80800CC4_chphlegm[20] = {0x0, 0x13, 0x5, 0x38, 0x0, 0x2, 0x0, 0x16, 0x75, 0x30,
-                              0x0, 0xD,  0x0, 0xF3, 0x1, 0xC, 0x0, 0x0,  0x0,  0x0};
-u8 D_80800CD8_chphlegm[24] = {0x0, 0x0, 0x0, 0x0, 0x45, 0xFA, 0x0, 0x0, 0xC4, 0xBB, 0x80, 0x0,
-                              0x0, 0x0, 0x0, 0x0, 0x0,  0x0,  0x0, 0x0, 0x0,  0x0,  0x0,  0x0};

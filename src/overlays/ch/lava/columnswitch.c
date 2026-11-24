@@ -1,51 +1,30 @@
-// Switch for the Hailfire Peaks rising columns (FLAG_390): when pressed it plays cutscene 0x4E.
 #include "ch/lavacolumnswitch.h"
 
-extern int D_80800080_chlavacolumnswitch[];
+extern u8 D_8011A270[];
 
-// On message 7 (pressed) plays the columns cutscene.
-s32 func_80800000_chlavacolumnswitch(void *this, s32 message)
+void func_8080003C_chlavacolumnswitch(Actor* arg0);
+s32 func_80800000_chlavacolumnswitch(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800080_chlavacolumnswitch = {835, 638, 0x8D6, 1, D_8011A270, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_8080003C_chlavacolumnswitch,
+    func_80107C2C, {{-32760, 11266}}, func_80800000_chlavacolumnswitch, 0, 0};
+
+s32 func_80800000_chlavacolumnswitch(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (message == 7) {
-        _glcutDll_entrypoint_6(0x127, 0x4e);
-        return 1 ^ 0;
+    if (msg == 7) {
+        _glcutDll_entrypoint_6(MAP_127_HP_LAVA_SIDE, 0x4E);
+        return TRUE;
     }
-    return _chswitch_entrypoint_10(this, message);
+    return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-void func_8080003C_chlavacolumnswitch(s32 actor)
+void func_8080003C_chlavacolumnswitch(Actor* arg0)
 {
-    _chswitch_entrypoint_7(actor, FLAG_390_UNK);
-    _chswitch_entrypoint_9(actor);
+    _chswitch_entrypoint_7(arg0,FLAG_390_UNK);
+    _chswitch_entrypoint_9(arg0);
 }
 
-int chlavacolumnswitch_entrypoint_0()
+ActorData* chlavacolumnswitch_entrypoint_0()
 {
     return &D_80800080_chlavacolumnswitch;
 }
-
-extern u8 D_8011A270[];
-extern void _chswitch_entrypoint_6();
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-int D_80800080_chlavacolumnswitch[20] = {0x343027E,
-                                         0x8D60001,
-                                         (u32) &D_8011A270,
-                                         (u32) _chswitch_entrypoint_6,
-                                         (u32) func_80105834,
-                                         (u32) func_80101870,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x808,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         (u32) func_8080003C_chlavacolumnswitch,
-                                         (u32) func_80107C2C,
-                                         -0x7FF7D3FE,
-                                         (u32) func_80800000_chlavacolumnswitch,
-                                         0x0,
-                                         0x0,
-                                         0x0};

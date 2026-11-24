@@ -1,81 +1,72 @@
-// Pool of per-actor animation controllers (AnimCtrl freelist, s16 handle at actor+0x8C):
-// init, free, defrag, get, acquire and release.
-#include "common.h"
+#include "core2/1EDDA60.h"
 
-extern s32 D_80136E70;
+extern FreeList* D_80136E70;
 
-// Creates the AnimCtrl freelist (initial capacity 0x20).
-int func_80104170()
+void func_80104170(void)
 {
-    s32 elem_size;
-    elem_size = func_8008B4F4();
-    // Matching: `| 0` needed for the match.
-    D_80136E70 = freelist_new(elem_size | 0, 0x20);
+	D_80136E70 = freelist_new(func_8008B4F4(), 0x20);
 }
 
-s32 func_801041A0(void)
+void func_801041A0(void)
 {
     freelist_free(D_80136E70);
-    D_80136E70 = 0;
+    D_80136E70 = NULL;
 }
 
 void func_801041C8()
 {
-    if (D_80136E70 != 0) {
-        D_80136E70 = freelist_defrag(D_80136E70);
+    if(D_80136E70)
+    {
+       D_80136E70 = freelist_defrag(D_80136E70);
     }
 }
 
-// Returns the controller for a handle, or 0 for handle 0.
-s32 func_80104200(handle)
-s16 handle;
+
+AnimCtrl* func_80104200(s16 index)
 {
-    s32 ctrl;
-    ctrl = (handle) ? freelist_at(D_80136E70, handle) : 0;
-    return ctrl;
+    AnimCtrl* anctrl;
+
+    if (index != 0) {
+        anctrl = freelist_at(D_80136E70, index);
+    } else {
+        anctrl = NULL;
+    }
+    return anctrl;
 }
 
-// Returns the actor's controller (handle at actor+0x8C).
-int func_80104248(s32 actor)
+AnimCtrl* func_80104248(Actor* arg0)
 {
-    s16 handle;
-    handle = *(s16 *) ((char *) actor + 0x8c);
-    func_80104200(handle);
+    return func_80104200(arg0->unk8C);
 }
 
-// Acquires and initialises a controller; stores its handle in *handle_out.
-int func_80104268(s16 *handle_out)
+AnimCtrl* func_80104268(s16* index)
 {
-    s32 handle;
-    s32 ctrl;
-    handle = 0;
-    ctrl = freelist_next(&D_80136E70, &handle);
-    // Matching: `| 0` needed for the match.
-    func_8008B518(ctrl | 0, 0 | 0);
-    *handle_out = handle;
-    return ctrl;
+    s32 next = 0;
+    AnimCtrl* anctrl;
+
+    anctrl = freelist_next(&D_80136E70, &next);
+    func_8008B518(anctrl, 0);
+    *index = next;
+    return anctrl;
 }
 
-int func_801042B8(s32 actor)
+AnimCtrl* func_801042B8(Actor* arg0)
 {
-    func_80104268(actor + 0x8C);
+    return func_80104268(&arg0->unk8C);
 }
 
-// Tears down and releases the controller for *handle_ptr.
-void func_801042D8(s16 *handle_ptr)
+void func_801042D8(s16* index)
 {
-    s32 ctrl;
-    ctrl = func_80104200(*handle_ptr);
+    AnimCtrl* anctrl = func_80104200(*index);
 
-if (ctrl != 0) {
-    func_8008B5E8(ctrl);
-    freelist_erase((int) D_80136E70, *handle_ptr);
-    *handle_ptr = 0;
+    if (anctrl != NULL) {
+        func_8008B5E8(anctrl);
+        freelist_erase(D_80136E70, *index);
+        *index = 0;
+    }
 }
 
-}
-
-int func_80104328(s32 actor)
+void func_80104328(Actor* arg0)
 {
-    func_801042D8(actor + 0x8C);
+    func_801042D8(&arg0->unk8C);
 }

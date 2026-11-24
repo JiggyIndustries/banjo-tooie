@@ -1,6 +1,4 @@
-// Spline script helpers: find the node with a given event id and return its path, t and
-// position; plus the callback handed to the baddie setup when a script spawns a baddie.
-#include "common.h"
+#include "gl/spline/funcs.h"
 
 typedef struct {
     u8 pad_0[0x77];
@@ -16,94 +14,60 @@ typedef struct {
     u8 pad_3[8];
     f32 path_t;
 } SplineSpawnState;
-extern void *func_80105494(Actor *);
-extern Actor *func_80108474(s32, f32 *, s32);
-typedef struct {
-    f32 t;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 event_word;
-} SplineLookupNode;
-typedef struct {
-    s32 count;
-    SplineLookupNode nodes[1];
-} SplineLookupTable;
-typedef struct {
-    u8 pad_0[0x186];
-    s16 unk_186;
-    s32 path_count;
-} SplineLookupLevel;
-extern SplineLookupLevel *func_800D7400(void);
-extern void *func_8001B798(s32);
-extern void func_800C7A68(s32, f32, f32 *);
 
-// Finds the node with the given event id, on cur_path first, then on the other paths.
-// Returns 1 and fills the outputs on success. The extra values stay -9999.0 when the node has none.
-s32 glsplinefuncs_entrypoint_0(event_id, out_path, out_t, out_pos, cur_path, out_extra_a, out_extra_b)
-s32 event_id;
-s32 *out_path;
-f32 *out_t;
-f32 *out_pos;
-s32 cur_path;
-f32 *out_extra_a;
-f32 *out_extra_b;
+s32 glsplinefuncs_entrypoint_0(s32 id, s32* index, f32* dist, f32 pos[3], s32 hint, f32* yaw, f32* pitch)
 {
-    SplineLookupLevel *level;
-    s16 *path_ids;
-    SplineLookupTable *table;
-    f32 missing;
-    SplineLookupNode *node;
-    SplineLookupNode *end;
+    s32 pad;
+    GlSplines* splines;
+    s16* list;
+    GlSplineNodes* nodes;
+    GlSplineNode* node;
+    GlSplineNode* end;
     s32 i;
 
-    level = func_800D7400();
-    path_ids = func_8001B798(level->unk_186);
-    missing = -9999.0f;
-    *out_extra_b = *out_extra_a = missing;
-    if (cur_path != -1) {
-        table = func_8001B798(path_ids[cur_path]);
-        node = table->nodes;
-        end = table->count + table->nodes;
-        while ((node->event_word >> 21) != event_id && node < end) {
+    splines = func_800D7400();
+    list = func_8001B798(splines->unk186);
+    *yaw = -9999.0f;
+    *pitch = -9999.0f;
+    if (hint != -1) {
+        nodes = func_8001B798(list[hint]);
+        node = nodes->nodes;
+        end = nodes->count + nodes->nodes;
+        while (node->id != id && node < end) {
             node++;
         }
         if (node < end) {
-            if ((node->unk_4 & 1) == 1) {
-                if (!(node->unk_C & 1) && (node->unk_4 << 25 >> 29) == 7) {
-                    *out_extra_a = node->unk_C >> 23;
-                    *out_extra_b = (u32) *(u16 *) ((u8 *) node + 6) >> 7;
-                }
+            if (node->unk4_0 == 1 && node->unkC_0 == 0 && node->unk4_4 == 7) {
+                *yaw = node->unkC_23;
+                *pitch = node->unk4_7;
             }
-            *out_path = cur_path;
-            *out_t = node->t;
-            func_800C7A68(func_800D7520(cur_path), node->t, out_pos);
-            return 1;
+            *index = hint;
+            *dist = node->unk0;
+            func_800C7A68(func_800D7520(hint), node->unk0, (s32)pos);
+            return TRUE;
         }
     }
-    for (i = 0; i < level->path_count; i++) {
-        if (i != cur_path) {
-            table = func_8001B798(path_ids[i]);
-            node = table->nodes;
-            end = table->count + table->nodes;
-            while ((node->event_word >> 21) != event_id && node < end) {
+    for (i = 0; i < splines->unk188; i++) {
+        if (i != hint) {
+            nodes = func_8001B798(list[i]);
+            node = nodes->nodes;
+            end = nodes->count + nodes->nodes;
+            while (node->id != id && node < end) {
                 node++;
             }
             if (node < end) {
-                if ((node->unk_4 & 1) == 1) {
-                    if (!(node->unk_C & 1) && (node->unk_4 << 25 >> 29) == 7) {
-                        *out_extra_a = node->unk_C >> 23;
-                        *out_extra_b = (u32) *(u16 *) ((u8 *) node + 6) >> 7;
-                    }
+                if (node->unk4_0 == 1 && node->unkC_0 == 0 && node->unk4_4 == 7) {
+                    *yaw = node->unkC_23;
+                    *pitch = node->unk4_7;
                 }
-                *out_path = i;
-                *out_t = node->t;
-                func_800C7A68(func_800D7520(i), node->t, out_pos);
-                return 1;
+                *index = i;
+                *dist = node->unk0;
+                func_800C7A68(func_800D7520(i), node->unk0, (s32)pos);
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 // Callback for chbaddiesetup: spawns the actor at the node and starts it on the spline.
@@ -145,5 +109,3 @@ void glsplinefuncs_entrypoint_1(s32 spawn_id, s32 packed, s32 path_arg)
     if (slot)
         func_800D87D4(actor, slot);
 }
-
-// TU-NOTE: the .data of this overlay (formerly asm/data/overlays/gl/spline/funcs.data.s) is defined here in C; values taken from the ROM.

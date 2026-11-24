@@ -1,15 +1,31 @@
-// Boggy's daughter (Soggy), lost in Witchyworld: walks a spline route, asks for a food item,
-// is sent home and tells Boggy.
 #include "ch/boggy/girl.h"
 
-extern int D_80800CF0_chboggygirl[];
-extern void *actor_getAdditionalMem(Actor *, u32);
 typedef struct {
-    u8 pad_0[0x14];
-    u32 pad_1 : 17;
-    u32 local_0 : 1;
-    u32 pad_2 : 14;
-} BoggyGirlFlags;
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 unkC;
+} BoggyGirlData;
+
+typedef struct {
+    /* 0x00 */ s16 unk0[3];
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ u8 unk8[6];
+    /* 0x0E */ u16 unkE;
+    /* 0x10 */ u8 pad10[4];
+    /* 0x14 */ s16 unk14;
+    /* 0x14 */ u32 pad14_15 : 1;
+    /* 0x14 */ u32 unk14_14 : 1;
+    /* 0x14 */ u32 pad14_0 : 14;
+    /* 0x18 */ u8 unk18[0x14];
+} BoggyGirlMem;
+
+#define BOGGY_GIRL_DATA(a) ((BoggyGirlData*)((a)->actorData))
+
+void func_80800708_chboggygirl(Actor* arg0, s32 arg1, s32 arg2);
+void func_8080093C_chboggygirl(Actor* arg0);
+void func_80800A4C_chboggygirl(Actor* arg0);
+void func_80800ABC_chboggygirl(Actor* arg0);
+s32 func_80800B5C_chboggygirl(s32 arg0);
+
 typedef struct {
     u8 pad[0x74];
     u8 b7 : 1;
@@ -21,55 +37,58 @@ typedef struct {
     u8 b1 : 1;
     u8 b0 : 1;
 } BitS116;
-extern f32 rand_fBounded(f32, f32);
-extern f32 func_801028C4(void *, f32 *, f32, f32, f32);
-extern f32 func_80102D78(void *, f32 *);
-extern void func_80102BF8(void *, f32, f32, f32);
-extern s32 func_80102CF4(void *, f32);
-extern void func_80102424(void *, s32);
-extern void _subaddierouteDll_entrypoint_6(void *, void *, s32, s32, f32, s32, s32);
-extern void _subaddierouteDll_entrypoint_7(void *, void *, f32, f32, f32, s32);
-extern s32 _subaddierouteDll_entrypoint_4(void *);
-extern s32 func_8010B990(void *, s32);
-extern void func_801058C4(void *, s32, f32, s32);
-extern s32 func_800F0064(void *, f32, f32 *);
-extern void _sudeflect_entrypoint_0();
-extern u8 D_80800D58_chboggygirl[];
-extern u8 D_80800D48_chboggygirl[];
-extern void _gcdialogcamera_entrypoint_3(void *, f32);
-extern void func_800C9C70(f32, s32, f32, s32, f32 *, f32, f32);
-extern u8 D_80800C50_chboggygirl[];
-extern void func_80102924(Actor *, f32);
-void func_8080093C_chboggygirl();
-void func_80800708_chboggygirl();
-extern void func_80101870(), func_80107C2C(), func_8080000C_chboggygirl(),
-    func_8080091C_chboggygirl(), func_8080097C_chboggygirl();
 
-// Boggy's daughter (Soggy), lost in Witchyworld: walks a spline route, asks for a food item, is sent home.
-int *chboggygirl_entrypoint_0()
+void func_808000A8_chboggygirl(Actor *actor);
+void func_8080097C_chboggygirl(Actor* arg0);
+void func_8080091C_chboggygirl(Actor* arg0);
+void func_8080000C_chboggygirl(Actor* arg0);
+s32 func_80800508_chboggygirl(Actor* arg0, s32 msg, s32 arg2);
+void _subaddierouteDll_entrypoint_7_raw(void *, void *, f32, f32, f32, s32);
+void _sudeflect_entrypoint_0_raw();
+s32 func_8010CE70_raw();
+
+subaddiedialog_UnkStruct1 D_80800C50_chboggygirl[3] = {{0x601, -1, 1, 0}, {0x601, -2, 2, 0}, {0xFFFEDFFF, 4642, 3, 0}};
+u8 D_80800C68_chboggygirl[136] = {
+    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1,
+    0x3F, 0x19, 0x99, 0x9A, 0x2, 0x45, 0x0, 0x1, 0x3F, 0x19, 0x99, 0x9A, 0x2, 0x45, 0x0, 0x1,
+    0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1, 0x3F, 0x19, 0x99, 0x9A, 0x2, 0x45, 0x0, 0x1,
+    0x3F, 0x19, 0x99, 0x9A, 0x2, 0x45, 0x0, 0x1, 0x3F, 0x19, 0x99, 0x9A, 0x2, 0x45, 0x0, 0x1,
+    0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1, 0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1,
+    0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1, 0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1,
+    0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1, 0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1,
+    0x3F, 0x4C, 0xCC, 0xCD, 0x0, 0xB7, 0x0, 0x2, 0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1,
+    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0};
+ActorData D_80800CF0_chboggygirl = {403, 321, 0x75A, 2, D_80800C68_chboggygirl, func_808000A8_chboggygirl, func_8080097C_chboggygirl,
+    func_80101870, 0x9C4, 0, 1.0f, 0x8D, 0, {{16388, 296}}, func_8080091C_chboggygirl,
+    NULL, 0x30, 0, func_8080000C_chboggygirl, func_80107C2C, {{-32752, 20502}}, func_80800508_chboggygirl,
+    0, 0};
+subaddiedialog_UnkStruct2 D_80800D38_chboggygirl = {0, 0, 0x190, 60, 0, 0xE, 0x40, 0, 4};
+f32 D_80800D48_chboggygirl[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};
+s32 D_80800D58_chboggygirl[6] = {0x1304A4, 0xA0140, 0, 0, 0, 0};
+
+ActorData* chboggygirl_entrypoint_0()
 {
     return &D_80800CF0_chboggygirl;
 }
-
-void func_8080000C_chboggygirl(actor) Actor *actor;
+void func_8080000C_chboggygirl(Actor* arg0)
 {
-    u8 *girl_data;
-    girl_data = actor_getAdditionalMem(actor, 0);
-    if (!_chboggykids_entrypoint_0(actor)) {
-        actor_mark_delete(actor);
-    } else {
-        *(f32 *) &actor->actorData[3] = 240.0f;
-        _subaddieDll_entrypoint_1(actor);
-        _subaddierouteDll_entrypoint_3(actor, girl_data + 8, actor->position);
-        _subaddieitem_entrypoint_0(girl_data + 0x18, 0x3CB, 0x190, 1);
-        *(s16 *) (girl_data + 0x14) = 0;
-        func_8080093C_chboggygirl(actor);
+    BoggyGirlMem* mem;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    if (!_chboggykids_entrypoint_0(arg0)) {
+        actor_mark_delete(arg0);
+        return;
     }
+    BOGGY_GIRL_DATA(arg0)->unkC = 240.0f;
+    _subaddieDll_entrypoint_1(arg0);
+    _subaddierouteDll_entrypoint_3(arg0, mem->unk8, arg0->position);
+    _subaddieitem_entrypoint_0(mem->unk18, 0x3CB, 400, 1);
+    mem->unk14 = 0;
+    func_8080093C_chboggygirl(arg0);
 }
 
 void func_808000A8_chboggygirl(Actor *actor)
 {
-    extern u16 D_80800D38_chboggygirl[];
 
     char *girl_data;
     s32 unk_0;
@@ -98,8 +117,8 @@ void func_808000A8_chboggygirl(Actor *actor)
 
     switch (((u32) *(u16 *) ((char *) actor + 0x72) >> 10)) {
         case 1:
-            if (!_subaddiedialog_entrypoint_8(actor, (char *) actor + 4, D_80800D38_chboggygirl,
-                                              D_80800C50_chboggygirl, 3) &&
+            if (!_subaddiedialog_entrypoint_8(actor, (char *) actor + 4, ((u16 *)&D_80800D38_chboggygirl),
+                                              ((u8 *)&D_80800C50_chboggygirl), 3) &&
                 unk_0) {
                 func_80102924(actor,
                               *(f32 *) ((char *) actor + 0x48) + rand_fBounded(90.0f, 270.0f));
@@ -110,7 +129,7 @@ void func_808000A8_chboggygirl(Actor *actor)
             break;
 
         case 4:
-            func_8010CE70(actor, 10, -1);
+            func_8010CE70_raw(actor, 10, -1);
             break;
 
         case 3:
@@ -122,20 +141,20 @@ void func_808000A8_chboggygirl(Actor *actor)
                 func_80102424(actor, 2);
             }
 
-            _subaddiedialog_entrypoint_8(actor, (char *) actor + 4, D_80800D38_chboggygirl,
-                                         D_80800C50_chboggygirl, 3);
+            _subaddiedialog_entrypoint_8(actor, (char *) actor + 4, ((u16 *)&D_80800D38_chboggygirl),
+                                         ((u8 *)&D_80800C50_chboggygirl), 3);
             break;
 
         case 2:
             func_80105230(actor, 0);
 
-            if (!_subaddiedialog_entrypoint_8(actor, (char *) actor + 4, D_80800D38_chboggygirl,
-                                              D_80800C50_chboggygirl, 3)) {
+            if (!_subaddiedialog_entrypoint_8(actor, (char *) actor + 4, ((u16 *)&D_80800D38_chboggygirl),
+                                              ((u8 *)&D_80800C50_chboggygirl), 3)) {
                 _subaddierouteDll_entrypoint_6(actor, girl_data + 8, *(s16 *) (girl_data + 0x14), 7,
                                                0.7f, 8, 12);
 
                 if (_subaddierouteDll_entrypoint_4(actor)) {
-                    _subaddierouteDll_entrypoint_7(
+                    _subaddierouteDll_entrypoint_7_raw(
                         actor, girl_data + 8, *(f32 *) ((char *) actor + 0x48),
                         *(f32 *) ((char *) actor + 0x54), 200.0f, 0x4000);
 
@@ -191,240 +210,195 @@ void func_808000A8_chboggygirl(Actor *actor)
             }
     }
 
-    _sudeflect_entrypoint_0((char *) actor + 4, 0x42C80000, 0x42480000, 10);
+    _sudeflect_entrypoint_0_raw((char *) actor + 4, 0x42C80000, 0x42480000, 10);
 }
 
-s32 func_80800ABC_chboggygirl();
-
-s32 func_80800508_chboggygirl(actor, msg, arg)
-Actor *actor;
-s32 msg;
-s32 arg;
+s32 func_80800508_chboggygirl(Actor* arg0, s32 msg, s32 arg2)
 {
-    f32 *pos;
-    s32 dialog_id;
+    s16* temp;
+    s32 id;
 
     switch (msg) {
-        case 0x2E:
-            func_80800708_chboggygirl(actor, ((s16 *) &arg)[0], ((s16 *) &arg)[1]);
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
+            temp = (s16*)&arg2;
+            func_80800708_chboggygirl(arg0, temp[0], temp[1]);
             break;
-        case 0x95:
-            _subaddierouteDll_entrypoint_1(actor);
-            actor->unk74_30 = flag_getValue(0xB9);
+
+        case EVENT_95_ACTOR_SPAWNED:
+            _subaddierouteDll_entrypoint_1(arg0);
+            arg0->unk74_30 = flag_getValue(FLAG_0B9_FTT_WW_SOGGY);
             break;
+
         case 0x29:
-            func_80800ABC_chboggygirl(actor);
+            func_80800ABC_chboggygirl(arg0);
             break;
+
         case 0x52:
-            _gcdialogcamera_entrypoint_3(D_80800D48_chboggygirl, actor->scale);
+            _gcdialogcamera_entrypoint_3(D_80800D48_chboggygirl, arg0->scale);
             break;
+
         case 0xB8:
-            switch (arg & 0xFFFF) {
+            id = arg2 & 0xFFFF;
+            switch (id) {
                 case 1:
-                    if (flag_getValue(0xB9)) {
-                        dialog_id = func_80800B5C_chboggygirl(0x3CB) ? 0x108E : 0x108C;
-                        return dialog_id;
+                    if (flag_getValue(FLAG_0B9_FTT_WW_SOGGY)) {
+                        return func_80800B5C_chboggygirl(0x3CB) ? 0x108E : 0x108C;
                     }
                     return 0x108C;
+
                 case 2:
-                    dialog_id = func_80800B5C_chboggygirl(0x3CB) ? 0x108E : 0x108C;
-                    return dialog_id;
+                    return func_80800B5C_chboggygirl(0x3CB) ? 0x108E : 0x108C;
             }
             break;
+
         case 0x2D:
-            pos = actor->position;
-            _subaddieaudioquick_entrypoint_2(actor, pos, D_80800D58_chboggygirl);
-            func_800C9C70(1.0f, 0x525, 1.05f, 22000, pos, 200.0f, 3000.0f);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800D58_chboggygirl);
+            func_800C9C70(1.0f, 0x525, 1.05f, 0x55F0, arg0->position, 200.0f, 3000.0f);
             break;
+
         case 0x30:
-            return 3 - func_800DA980(0x8C, 3);
+            return 3 - func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3);
+
         case 0x2A:
-            func_80800B28_chboggygirl(actor);
+            func_80800B28_chboggygirl(arg0);
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_80800A4C_chboggygirl();
-
-void func_80800708_chboggygirl(actor, dialog_id, arg) Actor *actor;
-s32 dialog_id;
-s32 arg;
+void func_80800708_chboggygirl(Actor* arg0, s32 arg1, s32 arg2)
 {
-    u8 *girl_data;
-    girl_data = actor_getAdditionalMem(actor, 0);
-    switch (dialog_id) {
+    BoggyGirlMem* mem;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    switch (arg1) {
         case 0x1090:
-            func_80102424(actor, 5);
-            _subaddieDll_entrypoint_4(actor, 1);
-            flag_setValueTrue(0x8D);
-            func_80800A4C_chboggygirl(actor);
+            func_80102424(arg0, 5);
+            _subaddieDll_entrypoint_4(arg0, 1);
+            flag_setValueTrue(FLAG_08D_PROGRESS_WW_SOGGY_RETURNED);
+            func_80800A4C_chboggygirl(arg0);
             event_sendToActorsOfType(0x13F, 0x23, 0);
             break;
+
         case 0x108F:
-            func_80102924(actor, actor->rotation[1] + 180.0f);
-            func_80102424(actor, 3);
-            *(s16 *) (girl_data + 0x14) = 0;
+            func_80102924(arg0, arg0->rotation[1] + 180.0f);
+            func_80102424(arg0, 3);
+            mem->unk14 = 0;
             break;
+
         case 0x108E:
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x108B, 0x4E, actor->position, 0x3C);
+            _subaddiedialog_entrypoint_11(arg0->unk0, 0x108B, 0x4E, arg0->position, 0x3C);
             break;
+
         case 0x108B:
-            if (arg > 0) {
-                func_80102424(actor, 0xF);
-                _subaddieitem_entrypoint_2(girl_data + 0x18);
+            if (arg2 > 0) {
+                func_80102424(arg0, 0xF);
+                _subaddieitem_entrypoint_2(mem->unk18);
             } else {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x108F, 0xE, actor->position, 0x3C);
+                _subaddiedialog_entrypoint_11(arg0->unk0, 0x108F, 0xE, arg0->position, 0x3C);
             }
             break;
+
         case 0x1098:
         case 0x1099:
-            girl_data[0x16] &= ~0x40;
+            mem->unk14_14 = FALSE;
             break;
+
         default:
-            switch (_subaddiedialog_entrypoint_9(actor, dialog_id, D_80800C50_chboggygirl, 3)) {
+            switch (_subaddiedialog_entrypoint_9(arg0, arg1, D_80800C50_chboggygirl, 3)) {
                 case 1:
-                    flag_setValueTrue(0xB9);
+                    flag_setValueTrue(FLAG_0B9_FTT_WW_SOGGY);
                     if (func_80800B5C_chboggygirl(0x3CB)) {
-                        _subaddiedialog_entrypoint_11(actor->unk0, 0x108E, 0xE, actor->position,
-                                                      0x3C);
-                        return;
+                        _subaddiedialog_entrypoint_11(arg0->unk0, 0x108E, 0xE, arg0->position, 0x3C);
+                        break;
                     }
-                    func_800C01A8(100, 0);
+                    func_800C01A8(0x64, 0);
                     func_800C0850();
                 case 2:
-                    func_80102924(actor, actor->rotation[1] + 180.0f);
-                    func_80102424(actor, 3);
-                    *(s16 *) (girl_data + 0x14) = 0;
+                    func_80102924(arg0, arg0->rotation[1] + 180.0f);
+                    func_80102424(arg0, 3);
+                    mem->unk14 = 0;
                     break;
+
                 default:
-                    func_80102424(actor, 1);
+                    func_80102424(arg0, 1);
+                    break;
             }
+            break;
     }
 }
 
-void func_8080091C_chboggygirl(Actor *arg0)
+void func_8080091C_chboggygirl(Actor* arg0)
 {
     func_80800B28_chboggygirl(arg0);
 }
 
-void func_8080093C_chboggygirl(actor) s32 actor;
+void func_8080093C_chboggygirl(Actor* arg0)
 {
-    u8 *sp24;
-    s8 _sfpad[8];
-    s32 sp18;
+    BoggyGirlMem* mem;
+    f32 pos[3];
 
-    sp24 = actor_getAdditionalMem(actor, 0);
-    (*(s16 *) ((s8 *) (sp24) + (6))) = _glsplinefind_entrypoint_0(0x3A1, &sp18);
-    ml_vec3f_to_vec3s(sp24, &sp18);
+    mem = actor_getAdditionalMem(arg0, 0);
+    mem->unk6 = _glsplinefind_entrypoint_0(0x3A1, pos);
+    ml_vec3f_to_vec3s(mem->unk0, pos);
 }
 
-void func_8080097C_chboggygirl(actor) Actor *actor;
+void func_8080097C_chboggygirl(Actor* arg0)
 {
-    BoggyGirlFlags *flags;
+    BoggyGirlMem* mem;
 
-    flags = actor_getAdditionalMem(actor, 0);
-
-if (actor->unk70_10 == 0x10) {
-    if (!flags->local_0)
-        actor_mark_delete(actor);
-} else {
-
-func_80105834(actor);
-_sudeflect_entrypoint_0(actor->position, 0x42C80000, 0x42480000, 10);
-func_80105230(actor, 0);
-
-if (func_80105A5C(actor)) {
-    if (flags->local_0) {
-        func_80102424(actor, 0x10);
-        actor->unk64_16 = 0;
+    mem = actor_getAdditionalMem(arg0, 0);
+    if (arg0->unk70_10 == 0x10) {
+        if (!mem->unk14_14) {
+            actor_mark_delete(arg0);
+        }
     } else {
-        actor_mark_delete(actor);
+        func_80105834(arg0);
+        _sudeflect_entrypoint_0(arg0->position, 100.0f, 50.0f, 0xA);
+        func_80105230(arg0, NULL);
+        if (func_80105A5C(arg0)) {
+            if (mem->unk14_14) {
+                func_80102424(arg0, 0x10);
+                arg0->unk64_16 = FALSE;
+            } else {
+                actor_mark_delete(arg0);
+            }
+        }
     }
 }
 
-}
+void func_80800A4C_chboggygirl(Actor* arg0)
+{
+    _subaddiedialog_entrypoint_11(arg0->unk0, (func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3) == 3) ? 0x1099 : 0x1098, 0xF, arg0->position, 0x3C);
+    ((BoggyGirlMem*)actor_getAdditionalMem(arg0, 0))->unk14_14 = TRUE;
 }
 
-void func_80800A4C_chboggygirl(Actor *actor)
+void func_80800ABC_chboggygirl(Actor* arg0)
 {
-    Actor *new_var;
-    s32 var_a1;
-    u8 *temp_v0;
-    new_var = actor;
-    if (func_800DA980(0x8C, 3) == 3) {
-        var_a1 = 0x1099;
-    } else {
-        var_a1 = 0x1098;
-    }
-    _subaddiedialog_entrypoint_11(*((s32 *) (((char *) new_var) + 0x0)), var_a1, 0xF,
-                                  (u32 *) new_var + 1, 0x3c);
-    temp_v0 = actor_getAdditionalMem(new_var, 0);
-    *((u8 *) (((char *) temp_v0) + 0x16)) = ((*((u8 *) (((char *) temp_v0) + 0x16))) & 0xFF) | 0x40;
-}
-
-s32 func_80800ABC_chboggygirl(Actor *this)
-{
-    if (!actor_getAdditionalMem(this, 1)) {
-        _suexpression_entrypoint_7(this, 1, 0x3C);
-        _suexpression_entrypoint_12(actor_getAdditionalMem(this, 1), 0x42700000, 0x41A00000);
-        _suexpression_entrypoint_17(actor_getAdditionalMem(this, 1), 0x3E8);
+    if (!actor_getAdditionalMem(arg0, 1)) {
+        _suexpression_entrypoint_7(arg0, 1, 0x3C);
+        _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1), 60.0f, 20.0f);
+        _suexpression_entrypoint_17((s32)actor_getAdditionalMem(arg0, 1), 1000);
     }
 }
 
-void func_80800B28_chboggygirl(Actor *arg0)
+void func_80800B28_chboggygirl(Actor* arg0)
 {
-    if (actor_getAdditionalMem(arg0, 1) != 0) {
+    if (actor_getAdditionalMem(arg0,1) != 0)
+    {
         _suexpression_entrypoint_8(arg0, 1);
     }
 }
-int func_80800B5C_chboggygirl(s32 item_id)
+s32 func_80800B5C_chboggygirl(s32 arg0)
 {
-    s32 inventory;
-    inventory = character_getActiveIndex();
-    if (!character_includedInTransformMask(inventory | 0, 0x201)) {
-        return 0;
-    }
-    {
-        return func_800F640C(inventory, item_id) > 0;
-    }
-}
+    s32 character;
 
-u8 D_80800C50_chboggygirl[24] = {0x0,  0x0,  0x6,  0x1,  0xFF, 0xFF, 0x1, 0x0,
-                                 0x0,  0x0,  0x6,  0x1,  0xFF, 0xFE, 0x2, 0x0,
-                                 0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0x22, 0x3, 0x0};
-u8 D_80800C68_chboggygirl[136] = {
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1,
-    0x3F, 0x19, 0x99, 0x9A, 0x2, 0x45, 0x0, 0x1, 0x3F, 0x19, 0x99, 0x9A, 0x2, 0x45, 0x0, 0x1,
-    0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1, 0x3F, 0x19, 0x99, 0x9A, 0x2, 0x45, 0x0, 0x1,
-    0x3F, 0x19, 0x99, 0x9A, 0x2, 0x45, 0x0, 0x1, 0x3F, 0x19, 0x99, 0x9A, 0x2, 0x45, 0x0, 0x1,
-    0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1, 0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1,
-    0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1, 0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1,
-    0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1, 0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1,
-    0x3F, 0x4C, 0xCC, 0xCD, 0x0, 0xB7, 0x0, 0x2, 0x40, 0x13, 0x33, 0x33, 0x2, 0x44, 0x0, 0x1,
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0};
-int D_80800CF0_chboggygirl[18] = {0x1930141,
-                                  0x75A0002,
-                                  (u32) &D_80800C68_chboggygirl,
-                                  (u32) func_808000A8_chboggygirl,
-                                  (u32) func_8080097C_chboggygirl,
-                                  (u32) func_80101870,
-                                  0x9C40000,
-                                  0x3F800000,
-                                  0x8D0000,
-                                  0x40040128,
-                                  (u32) func_8080091C_chboggygirl,
-                                  0x0,
-                                  0x300000,
-                                  (u32) func_8080000C_chboggygirl,
-                                  (u32) func_80107C2C,
-                                  -0x7FEFAFEA,
-                                  (u32) func_80800508_chboggygirl,
-                                  0x0};
-u16 D_80800D38_chboggygirl[8] = {0x0, 0x0, 0x190, 0x3C, 0x0, 0xE, 0x4000, 0x400};
-u8 D_80800D48_chboggygirl[16] = {0x43, 0x20, 0x0, 0x0, 0x43, 0xC,  0x0, 0x0,
-                                 0x43, 0xC,  0x0, 0x0, 0x42, 0x8C, 0x0, 0x0};
-u8 D_80800D58_chboggygirl[24] = {0x0, 0x13, 0x4, 0xA4, 0x0, 0xA, 0x1, 0x40, 0x0, 0x0, 0x0, 0x0,
-                                 0x0, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0};
+    character = character_getActiveIndex();
+    if (!character_includedInTransformMask(character, 0x201)) {
+        return FALSE;
+    }
+    return func_800F640C(character, arg0) > 0;
+}

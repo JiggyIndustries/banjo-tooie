@@ -1,411 +1,288 @@
-// Probably a grab-bag of GI roof/outside actors: breakable roof piece and panels, a double
-// door, a switch spawning actor 0x3F3, the train-station switch and a cutscene-opened door.
 #include "ch/factory/roofbits.h"
 
-extern void ml_vec3f_copy(void *param_0, s32 param_1);
-extern void ml_translateAngleDist(void *param_0, s32 param_1, s32 param_2);
-extern void _chexploder_entrypoint_3(void *param_0, void *param_1, s32 param_2);
-extern Actor *func_80106790();
-extern u8 D_80800920_chfactoryroofbits[];
-extern u8 D_80800968_chfactoryroofbits[];
-extern void _chexploder_entrypoint_6(Actor *, f32, f32);
-extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern int D_80800974_chfactoryroofbits[];
-extern u8 D_808009FC_chfactoryroofbits[];
-extern u8 D_808009BC_chfactoryroofbits[];
-extern void func_800DF500(f32, f32, s32);
-extern void func_80101870();
-extern int D_80800A08_chfactoryroofbits[];
-extern f32 func_80103EF4(Actor *);
-extern int _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
-extern void _chdoormake_entrypoint_5(Actor *, f32);
-extern void _chdoormake_entrypoint_6(Actor *, f32);
-extern int D_80800A50_chfactoryroofbits[];
-extern Vec3f D_80800A98_chfactoryroofbits;
-extern s32 D_80800AA4_chfactoryroofbits[];
-extern int D_80800AEC_chfactoryroofbits[];
-extern int D_80800B34_chfactoryroofbits[];
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-void func_808000D4_chfactoryroofbits();
+typedef struct {
+    /* 0x18 */ u8 pad18[0x10];
+    /* 0x28 */ f32 scale[3];
+} RoofBitsData;
 
-// Breakable roof piece and panels with per-marker position/flag tables.
-int func_80800000_chfactoryroofbits(s32 actor)
+#define ROOFBITS_DATA(a) ((RoofBitsData*)(a)->actorData)
+
+void func_808000D4_chfactoryroofbits(Actor* arg0);
+s32 func_8080015C_chfactoryroofbits(s32 arg0);
+
+extern u8 D_8011A248[];
+
+void func_80800000_chfactoryroofbits(Actor* arg0);
+s32 func_8080003C_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2);
+void func_808005DC_chfactoryroofbits(Actor* arg0, GraphicsBuffers* arg1);
+void func_808003C4_chfactoryroofbits(Actor* arg0);
+s32 func_80800414_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2);
+void func_80800624_chfactoryroofbits(Actor* arg0);
+void func_808006E8_chfactoryroofbits(s32 arg0);
+s32 func_80800708_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2);
+void func_808007B8_chfactoryroofbits(s32 arg0);
+s32 func_808007E4_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2);
+void func_80800840_chfactoryroofbits(Actor* arg0);
+s32 func_80800890_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2);
+
+s32 D_80800920_chfactoryroofbits = 0x510001D;
+s32 D_80800924_chfactoryroofbits[17] = {0x9DD002B, 0x6000800, 0x220200, 0x2800600,
+    0x8000015, 0x26, 0x190000, 0x7002C, 0xFFEC0014, 0xFFEC0014, 0x280014, 0x206060,
+    0x6080000A, 0xFFECFFCE, 0xFFEC0014, 0x320014, 0x51A0000};
+s32 D_80800968_chfactoryroofbits = 0x1304A0;
+s32 D_8080096C_chfactoryroofbits[2] = {0x166D60, 0};
+ActorData D_80800974_chfactoryroofbits = {291, 651, 0x710, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
+    0x196, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chfactoryroofbits,
+    func_80107C2C, {{-32768, 11264}}, func_8080003C_chfactoryroofbits, 0, 0};
+s32 D_808009BC_chfactoryroofbits = 0x1D070F;
+s32 D_808009C0_chfactoryroofbits[15] = {0x161000, 0x2B0400, 0x600001B, 0xFE70FE70,
+    0x220066, 0x800066, 0x800027, 0xFE70FE70, 0x1900190, 0xAFFB5, 0xFFFB5, 0x4B0032,
+    0x4B0015, 0xCC, 0};
+s32 D_808009FC_chfactoryroofbits = 0x13048D;
+s32 D_80800A00_chfactoryroofbits[2] = {0x166D60, 0};
+ActorData D_80800A08_chfactoryroofbits = {309, 1010, 0x70E, 1, NULL, func_80102EC0, func_80105834, func_808005DC_chfactoryroofbits,
+    0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808003C4_chfactoryroofbits,
+    func_80107C2C, {{-32768, 11264}}, func_80800414_chfactoryroofbits, 0, 0};
+ActorData D_80800A50_chfactoryroofbits = {172, 1011, 0x70D, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    0, 0.0f, 0, 0, {{0, 3076}}, NULL, NULL, 0, 0, func_80800624_chfactoryroofbits,
+    func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, 0, 0};
+Vec3f D_80800A98_chfactoryroofbits = {{-2.26e+03f, 5.5e+03f, -1139.0f}};
+ActorData D_80800AA4_chfactoryroofbits = {835, 1012, 0x889, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0, 0, 0, func_808006E8_chfactoryroofbits,
+    func_80107C2C, {{-32768, 11266}}, func_80800708_chfactoryroofbits, 0, 0};
+ActorData D_80800AEC_chfactoryroofbits = {835, 1140, 0x86D, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_808007B8_chfactoryroofbits,
+    func_80107C2C, {{-32768, 11282}}, func_808007E4_chfactoryroofbits, 0, 0};
+ActorData D_80800B34_chfactoryroofbits = {172, 1241, 0x8CD, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_80800840_chfactoryroofbits,
+    func_80107C2C, {{-32768, 11282}}, func_80800890_chfactoryroofbits, 0, 0};
+
+void func_80800000_chfactoryroofbits(Actor* arg0)
 {
-    ml_vec3f_assign_value(actor + 4, -1124.0f, 9002.0f, 1596.0f);
+    ml_vec3f_assign_value(arg0->position, -1124.0f, 9002.0f, 1596.0f);
 }
 
-int func_8080003C_chfactoryroofbits(s32 actor, s32 msg, f32 param_2)
+s32 func_8080003C_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
 {
     f32 pos[3];
+
     if (msg == 0x40) {
-        ml_vec3f_copy(pos, actor + 4);
-        ml_translateAngleDist(pos, *(s32 *) (actor + 0x48), 0xC3160000);
+        ml_vec3f_copy(pos, arg0->position);
+        ml_translateAngleDist(pos, arg0->rotation[1], -150.0f);
         pos[1] -= 50.0f;
-        _chexploder_entrypoint_3((void *) actor, pos, 0xC);
-        return 1;
-    } else if (msg == 0x90) {
-        func_808000D4_chfactoryroofbits(actor);
-        return 1;
+        _chexploder_entrypoint_3(arg0, pos, 0xC);
+        return TRUE;
+    }
+    if (msg == 0x90) {
+        func_808000D4_chfactoryroofbits(arg0);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void func_808000D4_chfactoryroofbits(Actor* arg0)
+{
+    _chexploder_entrypoint_6(func_80106790(func_80101080()), 600.0f, 800.0f);
+    flag_setValueTrue(FLAG_196_UNK);
+    func_800BABB8(0, arg0->position, arg0->position, arg0->scale, &D_80800920_chfactoryroofbits);
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800968_chfactoryroofbits);
+}
+
+ActorData* chfactoryroofbits_entrypoint_0()
+{
+    return &D_80800974_chfactoryroofbits;
+}
+s32 func_8080015C_chfactoryroofbits(s32 arg0)
+{
+    switch (arg0) {
+        case 0x4B:
+            return FLAG_197_UNK;
+
+        case 0x4C:
+            return FLAG_198_UNK;
+
+        case 0x4D:
+            return FLAG_199_UNK;
+
+        case 0x4E:
+            return FLAG_19A_UNK;
+
+        case 0xE:
+            return FLAG_19B_UNK;
     }
     return 0;
 }
 
-// Roof piece breaks: explosion, flag 0x196 and debris.
-void func_808000D4_chfactoryroofbits(actor) Actor *actor;
+s32 func_808001C0_chfactoryroofbits(s32 arg0, f32* pos, f32* scale, f32* rot)
 {
-    _chexploder_entrypoint_6(func_80106790(func_80101080(actor)), 600.0f, 800.0f);
-    flag_setValueTrue(0x196);
-    func_800BABB8(0, actor->position, actor->position, actor->scale,
-                  D_80800920_chfactoryroofbits);
-    _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800968_chfactoryroofbits);
-}
-
-int chfactoryroofbits_entrypoint_0()
-{
-    return (int) &D_80800974_chfactoryroofbits;
-}
-
-// Maps marker id to the flag of the breakable piece.
-s32 func_8080015C_chfactoryroofbits(s32 marker_id)
-{
-    switch (marker_id) {
-        case 0x4B:
-            return 0x197;
-        case 0x4C:
-            return 0x198;
-        case 0x4D:
-            return 0x199;
-        case 0x4E:
-            return 0x19A;
-        case 0xE:
-            return 0x19B;
-        default:
-            return 0;
-    }
-}
-
-// Hard-coded position and scale per breakable piece; returns its flag state.
-s32 func_808001C0_chfactoryroofbits(marker_id, pos, scale, unk_3)
-s32 marker_id;
-f32 *pos;
-f32 *scale;
-f32 *unk_3;
-{
-    switch (marker_id) {
+    switch (arg0) {
         case 0x4B:
             ml_vec3f_assign_value(pos, -1397.0f, 8063.0f, -632.0f);
             ml_vec3f_assign_value(scale, 0.94f, 0.73f, 1.0f);
-            *unk_3 = 312.0f;
+            *rot = 312.0f;
             break;
+
         case 0x4C:
             ml_vec3f_assign_value(pos, 174.0f, 8066.0f, -1017.0f);
             ml_vec3f_assign_value(scale, 0.94f, 0.73f, 1.0f);
-            *unk_3 = 312.0f;
+            *rot = 312.0f;
             break;
+
         case 0x4D:
             ml_vec3f_assign_value(pos, -1138.0f, 2148.0f, 2300.0f);
             ml_vec3f_assign_value(scale, 1.8f, 1.8f, 1.8f);
-            *unk_3 = 0.0f;
+            *rot = 0.0f;
             break;
+
         case 0x4E:
             ml_vec3f_assign_value(pos, 2303.0f, 2143.0f, -376.0f);
             ml_vec3f_assign_value(scale, 1.8f, 1.8f, 1.8f);
-            *unk_3 = 0.0f;
+            *rot = 0.0f;
             break;
+
         case 0xE:
             ml_vec3f_assign_value(pos, 2645.0f, 1494.0f, 2645.0f);
             ml_vec3f_assign_value(scale, 1.14f, 1.0f, 1.0f);
-            *unk_3 = 0.0f;
+            *rot = 0.0f;
             break;
+
         default:
-            return 1;
+            return TRUE;
     }
-    return flag_getValue(func_8080015C_chfactoryroofbits(marker_id));
+    return flag_getValue(func_8080015C_chfactoryroofbits(arg0));
 }
 
-// Despawns if the piece flag is already set.
-int func_808003C4_chfactoryroofbits(Actor *actor)
+void func_808003C4_chfactoryroofbits(Actor* arg0)
 {
-    if (func_808001C0_chfactoryroofbits(
-            (u32) *(s32 *) ((char *) actor + 0x6C) >> 0x15, (s32 *) ((char *) actor + 0x4),
-            (s32 *) ((char *) actor + 0x28), (s32 *) ((char *) actor + 0x44))) {
-        func_800FFA88(*(s32 *) actor);
+    if (func_808001C0_chfactoryroofbits(arg0->unk6C_21, arg0->position, ROOFBITS_DATA(arg0)->scale, arg0->rotation)) {
+        func_800FFA88(arg0->unk0);
     }
 }
 
-// Hit handler: spawns debris, sets the piece flag and despawns.
-int func_80800414_chfactoryroofbits(
-    Actor *actor, s32 msg, struct { Unk80132ED0 *p; } hit)
+s32 func_80800414_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
 {
-    s32 emitter;
-    f32 *pos;
+    s32 temp;
+    Unk80132ED0* marker;
+
     if (msg == 0x40) {
-        if (*(u16 *) ((u8 *) hit.p + 0x18) & 1) {
-            if ((((u32) *(u32 *) ((u8 *) func_80106790(hit.p) + 0x6C) << 11) >> 20) == 0x15D) {
-                emitter = func_800B53A4(32);
-                pos = actor->position;
-                func_800BABB8(emitter, pos, 0, ((f32 *) actor->actorData)[6] * 0.5f,
-                              D_808009BC_chfactoryroofbits);
-                func_800BA930(emitter, -200, 400, -200, 200, 800, 200);
-                func_800BA22C(emitter, 32);
+        marker = *(Unk80132ED0**)&arg2;
+        if (marker->unk18_16) {
+            if (func_80106790(marker)->unk6C_9 == 0x15D) {
+                temp = func_800B53A4(0x20);
+                func_800BABB8(temp, arg0->position, NULL, ROOFBITS_DATA(arg0)->scale[2] * 0.5f, &D_808009BC_chfactoryroofbits);
+                func_800BA930((unkStruct800BA198*)temp, -200, 400, -200, 200, 800, 200);
+                func_800BA22C(temp, 0x20);
             } else {
-                emitter = func_800B53A4(16);
-                pos = actor->position;
-                func_800BABB8(emitter, pos, 0, ((f32 *) actor->actorData)[6],
-                              D_808009BC_chfactoryroofbits);
-                func_800BA22C(emitter, 16);
+                temp = func_800B53A4(0x10);
+                func_800BABB8(temp, arg0->position, NULL, ROOFBITS_DATA(arg0)->scale[2], &D_808009BC_chfactoryroofbits);
+                func_800BA22C(temp, 0x10);
             }
         } else {
-            emitter = func_800B53A4(8);
-            pos = actor->position;
-            func_800BABB8(emitter, pos, 0, ((f32 *) actor->actorData)[6] * 1.25f,
-                          D_808009BC_chfactoryroofbits);
-            func_800BA22C(emitter, 8);
+            temp = func_800B53A4(8);
+            func_800BABB8(temp, arg0->position, NULL, ROOFBITS_DATA(arg0)->scale[2] * 1.25f, &D_808009BC_chfactoryroofbits);
+            func_800BA22C(temp, 8);
         }
-        _subaddieaudioquick_entrypoint_2(actor, pos, D_808009FC_chfactoryroofbits);
-        flag_setValueTrue(
-            func_8080015C_chfactoryroofbits((u32) *(u32 *) ((u8 *) actor + 0x6C) >> 21));
-        actor_mark_delete(actor);
-        return 1;
+        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_808009FC_chfactoryroofbits);
+        flag_setValueTrue(func_8080015C_chfactoryroofbits(arg0->unk6C_21));
+        actor_mark_delete(arg0);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_808005DC_chfactoryroofbits(u8 *actor, s32 gfx)
+void func_808005DC_chfactoryroofbits(Actor* arg0, GraphicsBuffers* arg1)
 {
-    func_800DF500(*(f32 *) (actor + 0x28), *(f32 *) (actor + 0x2C), *(s32 *) (actor + 0x30));
-    func_80101870(actor, gfx);
+    func_800DF500(ROOFBITS_DATA(arg0)->scale[0], ROOFBITS_DATA(arg0)->scale[1], ROOFBITS_DATA(arg0)->scale[2]);
+    func_80101870(arg0, arg1);
 }
 
-int *chfactoryroofbits_entrypoint_1()
+ActorData* chfactoryroofbits_entrypoint_1()
 {
     return &D_80800A08_chfactoryroofbits;
 }
-
-// Roof doors and switches (0xA08 double door, station switch 0x163, door 0x355).
-// Double door (flags 0x19C/0x19D, 0xA08).
-void func_80800624_chfactoryroofbits(Actor *door)
+void func_80800624_chfactoryroofbits(Actor* arg0)
 {
-    _chdoormake_entrypoint_3(door, door->rotation[1], 90.0f, func_80103EF4(door), 0x20AE,
-                             0xA08);
-    _chdoormake_entrypoint_5(door, 3.0f);
-    _chdoormake_entrypoint_6(door, 7.0f);
-    _chdoormake_entrypoint_8(door, 4);
-    _chdoormake_entrypoint_9(door, 0, 1, 0x10);
-    _chdoormake_entrypoint_10(door, 0, 0x19C);
-    _chdoormake_entrypoint_9(door, 1, 0xB, 0x10);
-    _chdoormake_entrypoint_10(door, 1, 0x19D);
+    _chdoormake_entrypoint_3(arg0, arg0->rotation[1], 90.0f, func_80103EF4(arg0), 0x20AE, FLAG3_A08_UNK);
+    _chdoormake_entrypoint_5(arg0, 3.0f);
+    _chdoormake_entrypoint_6(arg0, 7.0f);
+    _chdoormake_entrypoint_8(arg0, 4);
+    _chdoormake_entrypoint_9(arg0, 0, 1, 0x10);
+    _chdoormake_entrypoint_10(arg0, 0, FLAG_19C_UNK);
+    _chdoormake_entrypoint_9(arg0, 1, 0xB, 0x10);
+    _chdoormake_entrypoint_10(arg0, 1, FLAG_19D_UNK);
 }
 
-int *chfactoryroofbits_entrypoint_2()
+ActorData* chfactoryroofbits_entrypoint_2()
 {
     return &D_80800A50_chfactoryroofbits;
 }
-
 void func_808006E8_chfactoryroofbits(s32 arg0)
 {
-    _chswitch_entrypoint_7(arg0, FLAG3_A08_UNK);
+    _chswitch_entrypoint_7(arg0,FLAG3_A08_UNK);
 }
 
-// Switch handler: spawns actor 0x3F3.
-s32 func_80800708_chfactoryroofbits(Actor *actor, s32 msg, s32 msg_arg)
+s32 func_80800708_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
 {
-    Vec3f spawn_pos;
+    Vec3f pos;
+
     switch (msg) {
         case 0x3D:
-            spawn_pos = D_80800A98_chfactoryroofbits;
-            func_80108528(0x3F3, spawn_pos.f, 0x10E, &actor);
+            pos = D_80800A98_chfactoryroofbits;
+            func_80108528(0x3F3, pos.f, 0x10E, &arg0);
             break;
+
         case 0x95:
-            if (!_subaddiefind_entrypoint_2(0x3F3, 0))
-                func_80108B04(actor, 0);
+            if (_subaddiefind_entrypoint_2(0x3F3, 0) == NULL) {
+                func_80108B04(arg0, 0);
+            }
+            break;
     }
-    return _chswitch_entrypoint_10(actor, msg, msg_arg);
+    return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-int chfactoryroofbits_entrypoint_3()
+ActorData* chfactoryroofbits_entrypoint_3()
 {
-    return D_80800AA4_chfactoryroofbits;
+    return &D_80800AA4_chfactoryroofbits;
 }
-
 void func_808007B8_chfactoryroofbits(s32 arg0)
 {
-    _chswitch_entrypoint_7(arg0, FLAG_163_STATION_UNLOCKED_GI);
+    _chswitch_entrypoint_7(arg0,FLAG_163_STATION_UNLOCKED_GI);
     _chswitch_entrypoint_9(arg0);
 }
 
-// Starts the GI train-station cutscene when pressed.
-int func_808007E4_chfactoryroofbits(Actor *actor, s32 msg, s32 msg_arg)
+s32 func_808007E4_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 7) {
-        _glcutDll_entrypoint_6(0x102, 0x44);
+        _glcutDll_entrypoint_6(MAP_102_GI_TRAIN_STATION, 0x44);
     }
-    // Matching: `msg | msg` is needed for the match.
-    _chswitch_entrypoint_10(actor, msg | msg, msg_arg);
+    return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-int chfactoryroofbits_entrypoint_4()
+ActorData* chfactoryroofbits_entrypoint_4()
 {
-    return (int) &D_80800AEC_chfactoryroofbits;
+    return &D_80800AEC_chfactoryroofbits;
 }
-
-// Door opened by a cutscene (flag 0x355).
-s32 func_80800840_chfactoryroofbits(Actor *this)
+void func_80800840_chfactoryroofbits(Actor* arg0)
 {
-    _chdoormake_entrypoint_0(this, 0x42b40000, 0x80, 0x355);
-    _chdoormake_entrypoint_5(this, 3.0f);
-    _chdoormake_entrypoint_6(this, 1.0f);
-    _chdoormake_entrypoint_8(this, 4);
+    _chdoormake_entrypoint_0(arg0, 90.0f, 0x80, FLAG_355_UNK);
+    _chdoormake_entrypoint_5(arg0, 3.0f);
+    _chdoormake_entrypoint_6(arg0, 1.0f);
+    _chdoormake_entrypoint_8(arg0, 4);
 }
 
-// Opens on cutscene message 0x86; other 0x49 messages are ignored.
-s32 func_80800890_chfactoryroofbits(Actor *actor, s32 msg, s32 msg_arg)
+s32 func_80800890_chfactoryroofbits(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 0x49) {
-        if (msg_arg == 0x86) {
-            _capod_entrypoint_13(actor->unk0, 0, 0x12, 0x910);
-            return _chdoor_entrypoint_1(actor, 7, 0);
+        if (arg2 == 0x86) {
+            _capod_entrypoint_13(arg0->unk0, NULL, 0x12, 0x910);
+            return _chdoor_entrypoint_1(arg0, 7, 0);
         }
-        return 0;
+        return FALSE;
     }
-    return _chdoor_entrypoint_1(actor, msg, msg_arg);
+    return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
 
-int *chfactoryroofbits_entrypoint_5()
+ActorData* chfactoryroofbits_entrypoint_5()
 {
     return &D_80800B34_chfactoryroofbits;
 }
-
-extern void func_80102EC0();
-extern void func_80105834();
-extern void func_80108ED0();
-extern void func_80107C2C();
-extern void _chdoor_entrypoint_0();
-extern int _chdoor_entrypoint_1();
-extern void _chswitch_entrypoint_6();
-extern u8 D_8011A248[];
-u8 D_80800920_chfactoryroofbits[72] = {
-    0x5,  0x10, 0x0,  0x1D, 0x9,  0xDD, 0x0,  0x2B, 0x6,  0x0,  0x8,  0x0,  0x0,  0x22, 0x2,
-    0x0,  0x2,  0x80, 0x6,  0x0,  0x8,  0x0,  0x0,  0x15, 0x0,  0x0,  0x0,  0x26, 0x0,  0x19,
-    0x0,  0x0,  0x0,  0x7,  0x0,  0x2C, 0xFF, 0xEC, 0x0,  0x14, 0xFF, 0xEC, 0x0,  0x14, 0x0,
-    0x28, 0x0,  0x14, 0x0,  0x20, 0x60, 0x60, 0x60, 0x80, 0x0,  0xA,  0xFF, 0xEC, 0xFF, 0xCE,
-    0xFF, 0xEC, 0x0,  0x14, 0x0,  0x32, 0x0,  0x14, 0x5,  0x1A, 0x0,  0x0};
-u8 D_80800968_chfactoryroofbits[12] = {0x0,  0x13, 0x4, 0xA0, 0x0, 0x16,
-                                       0x6D, 0x60, 0x0, 0x0,  0x0, 0x0};
-int D_80800974_chfactoryroofbits[18] = {0x123028B,
-                                        0x7100001,
-                                        0x0,
-                                        (u32) func_80102EC0,
-                                        (u32) func_80105834,
-                                        (u32) func_80101870,
-                                        0x0,
-                                        0x0,
-                                        0x1960000,
-                                        0xC00,
-                                        0x0,
-                                        (u32) func_80108ED0,
-                                        0x0,
-                                        (u32) func_80800000_chfactoryroofbits,
-                                        (u32) func_80107C2C,
-                                        -0x7FFFD400,
-                                        (u32) func_8080003C_chfactoryroofbits,
-                                        0x0};
-u8 D_808009BC_chfactoryroofbits[64] = {
-    0x0,  0x1D, 0x7,  0xF,  0x0, 0x16, 0x10, 0x0,  0x0, 0x2B, 0x4,  0x0,  0x6, 0x0,  0x0,  0x1B,
-    0xFE, 0x70, 0xFE, 0x70, 0x0, 0x22, 0x0,  0x66, 0x0, 0x80, 0x0,  0x66, 0x0, 0x80, 0x0,  0x27,
-    0xFE, 0x70, 0xFE, 0x70, 0x1, 0x90, 0x1,  0x90, 0x0, 0xA,  0xFF, 0xB5, 0x0, 0xF,  0xFF, 0xB5,
-    0x0,  0x4B, 0x0,  0x32, 0x0, 0x4B, 0x0,  0x15, 0x0, 0x0,  0x0,  0xCC, 0x0, 0x0,  0x0,  0x0};
-u8 D_808009FC_chfactoryroofbits[12] = {0x0,  0x13, 0x4, 0x8D, 0x0, 0x16,
-                                       0x6D, 0x60, 0x0, 0x0,  0x0, 0x0};
-int D_80800A08_chfactoryroofbits[18] = {0x13503F2,
-                                        0x70E0001,
-                                        0x0,
-                                        (u32) func_80102EC0,
-                                        (u32) func_80105834,
-                                        (u32) func_808005DC_chfactoryroofbits,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x800,
-                                        0x0,
-                                        (u32) func_80108ED0,
-                                        0x0,
-                                        (u32) func_808003C4_chfactoryroofbits,
-                                        (u32) func_80107C2C,
-                                        -0x7FFFD400,
-                                        (u32) func_80800414_chfactoryroofbits,
-                                        0x0};
-int D_80800A50_chfactoryroofbits[18] = {0xAC03F3,
-                                        0x70D0001,
-                                        0x0,
-                                        (u32) _chdoor_entrypoint_0,
-                                        (u32) func_80105834,
-                                        (u32) func_80101870,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0xC04,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        (u32) func_80800624_chfactoryroofbits,
-                                        (u32) func_80107C2C,
-                                        -0x7FFFDBFE,
-                                        (u32) _chdoor_entrypoint_1,
-                                        0x0};
-Vec3f D_80800A98_chfactoryroofbits = {-2.26e+03f, 5.5e+03f, -1139.0f};
-s32 D_80800AA4_chfactoryroofbits[18] = {0x34303F4,
-                                        0x8890001,
-                                        -0x7FEE5DE0,
-                                        (u32) _chswitch_entrypoint_6,
-                                        (u32) func_80105834,
-                                        (u32) func_80101870,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x808,
-                                        0x0,
-                                        (u32) func_80108ED0,
-                                        0x0,
-                                        (u32) func_808006E8_chfactoryroofbits,
-                                        (u32) func_80107C2C,
-                                        -0x7FFFD3FE,
-                                        (u32) func_80800708_chfactoryroofbits,
-                                        0x0};
-int D_80800AEC_chfactoryroofbits[18] = {0x3430474,
-                                        0x86D0001,
-                                        (u32) &D_8011A248,
-                                        (u32) _chswitch_entrypoint_6,
-                                        (u32) func_80105834,
-                                        (u32) func_80101870,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x40000808,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        (u32) func_808007B8_chfactoryroofbits,
-                                        (u32) func_80107C2C,
-                                        -0x7FFFD3EE,
-                                        (u32) func_808007E4_chfactoryroofbits,
-                                        0x0};
-int D_80800B34_chfactoryroofbits[19] = {0xAC04D9,
-                                        0x8CD0001,
-                                        0x0,
-                                        (u32) _chdoor_entrypoint_0,
-                                        (u32) func_80105834,
-                                        (u32) func_80101870,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x40000C00,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        (u32) func_80800840_chfactoryroofbits,
-                                        (u32) func_80107C2C,
-                                        -0x7FFFD3EE,
-                                        (u32) func_80800890_chfactoryroofbits,
-                                        0x0,
-                                        0x0};

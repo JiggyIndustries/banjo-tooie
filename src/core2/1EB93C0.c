@@ -1,212 +1,168 @@
-// Probably the bone pose list: 109 bones of rotation, scale and translation, on the heap or via
-// the core1 handle table. Reset, per-bone set/get, copy, and blend of two poses.
 #include "core2/1EB93C0.h"
 
-void func_800D9600(s32, s32);
-s32 func_800D97E8(void *param_0, void *param_1);
-void func_800D9AD4(s32 param_0, void *param_1, void *param_2, f32 param_3);
-
-// Bone pose: {s32 bones; s32 count; bone data[109]}, 0x28 bytes per bone:
-// quaternion rotation (0x00), scale vec3 (0x10), translation vec3 (0x1C).
-
-// Resets every bone to identity: rotation (0,0,0,1), scale (1,1,1), translation (0,0,0).
-void func_800DFAD0(u8 *pose)
+void func_800DFAD0(BoneTransformList* this)
 {
-    u32 end;
-    u32 bone;
+    BoneTransform* end_ptr;
+    BoneTransform* i_ptr;
 
-    bone = *(u32 *) ((s8 *) pose + 0);
-    end = (*(s32 *) ((s8 *) pose + 4) * 0x28) + bone;
-    if (bone < end) {
-        do {
-            bone += 0x28;
-            *(f32 *) (bone - 0x28) = *(f32 *) (bone - 0x24) = *(f32 *) (bone - 0x20) = 0.0f;
-            *(f32 *) (bone - 0x1C) = 1.0f;
-            *(f32 *) (bone - 0x18) = *(f32 *) (bone - 0x14) = *(f32 *) (bone - 0x10) =
-                (f32) 1;
-            *(f32 *) (bone - 0xC) = *(f32 *) (bone - 0x8) = *(f32 *) (bone - 0x4) = 0.0f;
-        } while (bone < end);
+    i_ptr = this->ptr;
+    end_ptr = i_ptr + this->count;
+    for (; i_ptr < end_ptr; i_ptr++) {
+        i_ptr->unk0[0] = i_ptr->unk0[1] = i_ptr->unk0[2] = 0.0f;
+        i_ptr->unk0[3] = 1.0f;
+        i_ptr->scale[0] = i_ptr->scale[1] = i_ptr->scale[2] = 1;
+        i_ptr->unk1C[0] = i_ptr->unk1C[1] = i_ptr->unk1C[2] = 0.0f;
     }
 }
 
-// Copies the rotation of a bone to out.
-void func_800DFB40(s32 pose, s32 index, s32 out)
+void func_800DFB40(BoneTransformList* this, s32 bone_id, f32 arg2[4])
 {
-    s32 *pose_ptr;
-    pose_ptr = (s32 *) pose;
-    func_800D9600(out, *pose_ptr + index * 40);
+    func_800D9600(arg2, this->ptr[bone_id].unk0);
 }
 
 // Copies rotation, scale and translation of a bone to the three outputs.
-void func_800DFB7C(s32 *pose, unsigned int index, unsigned long rotation_out, s32 scale_out,
-                   s32 translation_out)
+void func_800DFB7C(BoneTransformList* this, s32 bone_id, f32 arg2[4], f32 scale[3], f32 arg4[3])
 {
     volatile s32 unk_0; // Matching: unused volatile local, needed for the match.
-    s32 bone;
-    s32 bone_copy;
-    s32 base_or_out; // Matching: reused for the pose base and the translation output.
-    base_or_out = *pose;
-    bone = base_or_out + ((10 * index) * 4);
-    func_800D9600(rotation_out, bone);
-    base_or_out = translation_out;
+    BoneTransform* bone;
+    BoneTransform* bone_copy;
+    void* base_or_out; // Matching: reused for the pose base and the translation output.
+    base_or_out = this->ptr;
+    bone = (BoneTransform*)base_or_out + bone_id;
+    func_800D9600(arg2, bone->unk0);
+    base_or_out = arg4;
     bone_copy = bone;
-    ml_vec3f_copy(scale_out, bone_copy + 0x10);
-    ml_vec3f_copy(base_or_out, bone + 0x1C);
+    ml_vec3f_copy(scale, bone_copy->scale);
+    ml_vec3f_copy(base_or_out, bone->unk1C);
 }
 
-// Copies the scale of a bone to out.
-void func_800DFBE0(s32 *pose, s32 index, s32 out)
+void func_800DFBE0(BoneTransformList* this, s32 bone_id, f32 scale[3])
 {
-    ml_vec3f_copy(out, *pose + (index * 0x28) + 0x10, out, pose);
+    ml_vec3f_copy(scale, this->ptr[bone_id].scale);
 }
 
-// Copies the translation of a bone to out.
-void func_800DFC20(s32 *pose, s32 index, s32 out)
+void func_800DFC20(BoneTransformList* this, s32 bone_id, f32 arg2[3])
 {
-    ml_vec3f_copy(out, *pose + (index * 0x28) + 0x1C, out, pose);
+    ml_vec3f_copy(arg2, this->ptr[bone_id].unk1C);
 }
 
-void func_800DFC60(void *pose)
+void func_800DFC60(void* arg0) 
 {
-    heap_free(pose);
+    heap_free(arg0);
 }
 
-// Allocates an identity pose on the heap.
-int func_800DFC80()
+BoneTransformList* func_800DFC80(void)
 {
-    s32 *pose;
-    pose = heap_alloc(0x1110);
-    pose[0] = &pose[2];
-    pose[1] = 0x6D;
-    func_800DFAD0(pose);
-    return pose;
+    BoneTransformList* list;
+
+    list = heap_alloc(sizeof(BoneTransformList) + 0x6D * sizeof(BoneTransform));
+    list->ptr = (BoneTransform*)(list + 1);
+    list->count = 0x6D;
+    func_800DFAD0(list);
+    return list;
 }
 
-int func_800DFCC0(handle)
-s16 handle;
+void func_800DFCC0(s16 arg0)
 {
-    func_8001B754(handle);
+    func_8001B754(arg0);
 }
 
-int func_800DFCE8(handle)
-s16 handle;
+BoneTransformList* func_800DFCE8(s16 arg0)
 {
-    func_8001B798(handle);
+    return func_8001B798(arg0);
 }
 
-// Allocates an identity pose through the handle table and returns its handle.
 s16 func_800DFD10(void)
 {
     s16 handle;
-    u8 *pose;
+    BoneTransformList* list;
 
-    handle = func_8001B668(1, 0x1110);
-    pose = func_8001B798(handle);
-    *(s32 *) ((s8 *) pose + 0) = (s32) (pose + 8);
-    *(s32 *) ((s8 *) pose + 4) = 0x6D;
-    func_800DFAD0(pose);
+    handle = func_8001B668(1, sizeof(BoneTransformList) + 0x6D * sizeof(BoneTransform));
+    list = func_8001B798(handle);
+    list->ptr = (BoneTransform*)(list + 1);
+    list->count = 0x6D;
+    func_800DFAD0(list);
     return handle;
 }
 
-// Blends two poses into dst: slerp rotation, lerp scale and translation.
-void func_800DFD64(void *dst, void **pose_a, void **pose_b, f32 blend)
+void func_800DFD64(BoneTransformList* this, BoneTransformList* start_xform_list, BoneTransformList* end_xform_list, f32 arg3)
 {
-    u32 dst_bone;
-    u8 *bone_a, *bone_b;
-    s32 dst_end;
+    BoneTransform* end_ptr;
+    BoneTransform* i_xform;
+    BoneTransform* start_xform;
+    BoneTransform* end_xform;
 
-    dst_bone = *(u32 *) dst;
-    dst_end = ((s32) *((u32 *) dst + 1) * 40) + dst_bone;
-    bone_a = *(u8 **) pose_a;
-    bone_b = *(u8 **) pose_b;
-
-    if (dst_bone < dst_end) {
-        do {
-            if (func_800D97E8(bone_a, bone_b)) {
-                func_800D9600(dst_bone, bone_a);
-            } else {
-                func_800D9AD4(dst_bone, bone_a, bone_b, blend);
-            }
-            dst_bone += 0x28;
-            *(f32 *) (dst_bone - 0x18) =
-                *(f32 *) (bone_a + 0x10) +
-                (*(f32 *) (bone_b + 0x10) - *(f32 *) (bone_a + 0x10)) * blend;
-            bone_a += 0x28;
-            bone_b += 0x28;
-            *(f32 *) (dst_bone - 0x14) =
-                *(f32 *) (bone_a - 0x14) +
-                (*(f32 *) (bone_b - 0x14) - *(f32 *) (bone_a - 0x14)) * blend;
-            *(f32 *) (dst_bone - 0x10) =
-                *(f32 *) (bone_a - 0x10) +
-                (*(f32 *) (bone_b - 0x10) - *(f32 *) (bone_a - 0x10)) * blend;
-            *(f32 *) (dst_bone - 0xC) = *(f32 *) (bone_a - 0xC) +
-                                      (*(f32 *) (bone_b - 0xC) - *(f32 *) (bone_a - 0xC)) * blend;
-            *(f32 *) (dst_bone - 8) =
-                *(f32 *) (bone_a - 8) + (*(f32 *) (bone_b - 8) - *(f32 *) (bone_a - 8)) * blend;
-            *(f32 *) (dst_bone - 4) =
-                *(f32 *) (bone_a - 4) + (*(f32 *) (bone_b - 4) - *(f32 *) (bone_a - 4)) * blend;
-        } while (dst_bone < dst_end);
+    i_xform = this->ptr;
+    start_xform = start_xform_list->ptr;
+    end_xform = end_xform_list->ptr;
+    end_ptr = i_xform + this->count;
+    for (; i_xform < end_ptr; i_xform++, start_xform++, end_xform++) {
+        if (func_800D97E8(start_xform->unk0, end_xform->unk0)) {
+            func_800D9600(i_xform->unk0, start_xform->unk0);
+        } else {
+            func_800D9AD4(i_xform->unk0, start_xform->unk0, end_xform->unk0, arg3);
+        }
+        i_xform->scale[0] = start_xform->scale[0] + ((end_xform->scale[0] - start_xform->scale[0]) * arg3);
+        i_xform->scale[1] = start_xform->scale[1] + ((end_xform->scale[1] - start_xform->scale[1]) * arg3);
+        i_xform->scale[2] = start_xform->scale[2] + ((end_xform->scale[2] - start_xform->scale[2]) * arg3);
+        i_xform->unk1C[0] = start_xform->unk1C[0] + ((end_xform->unk1C[0] - start_xform->unk1C[0]) * arg3);
+        i_xform->unk1C[1] = start_xform->unk1C[1] + ((end_xform->unk1C[1] - start_xform->unk1C[1]) * arg3);
+        i_xform->unk1C[2] = start_xform->unk1C[2] + ((end_xform->unk1C[2] - start_xform->unk1C[2]) * arg3);
     }
 }
 
-// Copies all bones of src to *dst.
-void func_800DFEA8(u8 *src, s32 *dst)
+void func_800DFEA8(BoneTransformList* this, BoneTransformList* dst)
 {
-    int scale_offset; // Matching: holds 0x10 in a register.
-    s32 dst_bone;
-    u32 src_end;
-    u32 src_bone;
-    src_bone = *(u32 *) src;
-    dst_bone = *dst;
-    src_end = (*(u32 *) (src + 4) * 0x28) + src_bone;
-    if (src_bone < src_end) {
-        scale_offset = 0x10;
-        do {
-            func_800D9600(dst_bone, src_bone);
-            ml_vec3f_copy(dst_bone + scale_offset, src_bone + scale_offset);
-            ml_vec3f_copy(dst_bone + 0x1C, src_bone + 0x1C);
-            dst_bone += 0x28;
-            src_bone += 0x28;
-        } while (src_bone < src_end);
+    BoneTransform* i_ptr;
+    BoneTransform* end_ptr;
+    BoneTransform* dst_ptr;
+
+    i_ptr = this->ptr;
+    dst_ptr = dst->ptr;
+    end_ptr = i_ptr + this->count;
+    for (; i_ptr < end_ptr; i_ptr++, dst_ptr++) {
+        func_800D9600(dst_ptr->unk0, i_ptr->unk0);
+        ml_vec3f_copy(dst_ptr->scale, i_ptr->scale);
+        ml_vec3f_copy(dst_ptr->unk1C, i_ptr->unk1C);
     }
 }
 
-// Sets the rotation of a bone.
-void func_800DFF2C(s32 pose, s32 index, f32 rotation[4])
+void func_800DFF2C(BoneTransformList* this, s32 bone_id, f32 arg2[4])
 {
-    func_800D9600(*(s32 *) pose + index * 40, rotation);
+    func_800D9600(this->ptr[bone_id].unk0, arg2);
 }
 
-// Sets the scale of a bone.
-void func_800DFF64(s32 *pose, s32 index, s32 scale)
+void func_800DFF64(BoneTransformList* this, s32 bone_id, f32 scale[3])
 {
-    ml_vec3f_copy(pose[0] + (index * 0x28) + 0x10, scale);
+    ml_vec3f_copy(this->ptr[bone_id].scale, scale);
 }
 
 // Sets the translation of a bone.
-void func_800DFFA0(s32 *pose, unsigned int index, s32 translation)
+void func_800DFFA0(BoneTransformList* pose, s32 index, f32* translation)
 {
     unsigned int bone_index;
-    bone_index = index;
-    ml_vec3f_copy((*pose + (bone_index * 0x28)) + 0x1C, translation);
+    bone_index = ((unsigned int)index);
+    ml_vec3f_copy(pose->ptr[bone_index].unk1C, translation);
 }
 
-int func_800DFFDC(s32 pose, s32 index, s32 param_2)
+void func_800DFFDC(BoneTransformList* this, s32 bone_id, f32 arg2[3])
 {
-    s32 pad;
-    f32 converted[3];
-    func_800D93A0(converted, param_2 | 0);
-    func_800DFF2C(pose, index, converted);
+    f32 sp18[4];
+
+    func_800D93A0(sp18, arg2);
+    func_800DFF2C(this, bone_id, sp18);
 }
 
-int func_800E0018()
+BoneTransformList* func_800E0018(BoneTransformList* this)
 {
-    s32 *pose;
-    pose = defrag();
-    pose[0] = pose + 2;
+    BoneTransformList* list;
+
+    list = defrag(this);
+    list->ptr = (BoneTransform*)(list + 1);
+    return list;
 }
 
-func_800E0040(pose)
+void func_800E0040(BoneTransformList* this)
 {
-    *(s32 *) pose = (s32) (pose + 8);
+    this->ptr = (BoneTransform*)(this + 1);
 }

@@ -1,91 +1,7 @@
-// Water-ripple preset: finds the water surface near a position (or uses a given height) and spawns a
-// ripple ring of one of several sizes (emitter slot 3); also a height-only variant.
-#include "common.h"
+#include "fx/ripple.h"
 
-extern s32 func_800FB2AC(f32 *, f32);
-extern s32 func_800FB338(f32 *, s32, s32 *, f32 *);
-extern u8 *D_80800320_fxripple[];
-extern u8 D_80800334_fxripple[];
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void func_800BA660();
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
-extern void func_800BA22C(s32, s32);
-
-// Finds the water surface at pos and sets pos[1] to its height.
-int func_80800000_fxripple(f32 *pos, s32 *surface, s32 water)
-{
-    f32 height;
-    *surface = 0;
-    if (water) {
-        pos[1] += 1.0f;
-    } else {
-        water = func_800FB2AC(pos, 50.0f);
-        if (!water)
-            return 0;
-    }
-    if (func_800FB338(pos, water, surface, &height))
-        pos[1] = height;
-    return 1;
-}
-
-s32 func_80800094_fxripple(size, pos, water)
-f32 *pos;
-{
-    s32 surface;
-    f32 ripple_pos[3];
-    s32 emitter;
-
-    ml_vec3f_copy(ripple_pos, pos);
-    if (!func_80800000_fxripple(ripple_pos, &surface, water))
-        return 0;
-    ripple_pos[1] += 3.0f;
-    emitter = func_800B5BE4(3);
-    if (surface != 0)
-        func_800BA660(emitter, surface, (s16) (s32) ripple_pos[1]);
-    else
-        func_800BA660(emitter, 0, 0);
-    func_800BABB8(emitter, ripple_pos, 0, 1.0f, D_80800334_fxripple);
-    func_800BABB8(emitter, 0, 0, 1.0f, D_80800320_fxripple[size]);
-    return emitter;
-}
-
-void fxripple_entrypoint_0(s32 size, s32 pos)
-{
-    s32 emitter = func_80800094_fxripple(size, pos, 0);
-    if (emitter != 0) {
-        func_800BA22C(emitter, 1);
-    }
-}
-
-s32 fxripple_entrypoint_1(s32 position[3])
-{
-    Actor *actor = func_80800094_fxripple(position);
-    if (actor) {
-        func_800BA22C(actor, 1);
-    }
-}
-
-void fxripple_entrypoint_2(s32 size, s32 pos)
-{
-    func_80800094_fxripple(size, pos, 0);
-}
-
-void fxripple_entrypoint_3()
-{
-    func_80800094_fxripple();
-}
-
-// Only sets the emitter height.
-s32 fxripple_entrypoint_4(f32 height)
-{
-    s32 emitter;
-    s32 height_s16;
-
-    emitter = func_800B5BE4(3);
-    height_s16 = (s16) height;
-    // Matching: `| 0` is needed for the match.
-    func_800BA5D0(emitter | 0, height_s16);
-}
+s32 func_80800000_fxripple(f32*, s32*, s32);
+s32 func_80800094_fxripple(s32, f32[3], s32);
 
 // TU-NOTE: the .data of this overlay is defined here in C; values taken from the ROM.
 u32 D_80800280_fxripple[8] = {0x2B00B3, 0xE60015, 0x80,       0x220019,
@@ -98,7 +14,93 @@ u32 D_808002E0_fxripple[8] = {0x2B00B3, 0xB30015,  0x80,       0x220066,
                               0x6601CC, 0x1E6001F, 0xFFFFFE00, 0x0};
 u32 D_80800300_fxripple[8] = {0x2B0180, 0x1800015, 0x80,       0x220019,
                               0x190C00, 0xC00001F, 0xFFFFFE00, 0x0};
-u8 *D_80800320_fxripple[5] = {(void *) &D_80800280_fxripple, (void *) &D_808002A0_fxripple,
-                              (void *) &D_808002C0_fxripple, (void *) &D_808002E0_fxripple,
-                              (void *) &D_80800300_fxripple};
-u8 D_80800334_fxripple[12] = {0x0, 0x1D, 0x9, 0xDB, 0x0, 0x16, 0x10, 0x1, 0x0, 0x0, 0x0, 0x0};
+s32 D_80800320_fxripple[5] = {(s32)D_80800280_fxripple, (s32)D_808002A0_fxripple, (s32)D_808002C0_fxripple, (s32)D_808002E0_fxripple,
+    (s32)D_80800300_fxripple};
+s32 D_80800334_fxripple = 0x1D09DB;
+s32 D_80800338_fxripple[2] = {0x161001, 0};
+
+s32 func_80800000_fxripple(f32* arg0, s32* arg1, s32 arg2)
+{
+    f32 sp1C;
+
+    *arg1 = 0;
+    if (arg2 != 0)
+    {
+        arg0[1] += 1.0f;
+    }
+    else
+    {
+        arg2 = func_800FB2AC(arg0, 50.0f);
+        if (arg2 == 0)
+        {
+            return 0;
+        }
+    }
+    if (func_800FB338(arg0, arg2, arg1, &sp1C) != 0)
+    {
+        arg0[1] = sp1C;
+    }
+    return 1;
+}
+
+s32 func_80800094_fxripple(s32 arg0, f32* arg1, s32 arg2)
+{
+    s32 sp3C;
+    f32 sp30[3];
+    s32 temp_v0;
+
+    ml_vec3f_copy(sp30, arg1);
+    if (func_80800000_fxripple(sp30, &sp3C, arg2) == 0)
+    {
+        return 0;
+    }
+    sp30[1] += 3.0f;
+    temp_v0 = func_800B5BE4(3);
+    if (sp3C != 0)
+    {
+        func_800BA660(temp_v0, sp3C, sp30[1]);
+    }
+    else
+    {
+        func_800BA660(temp_v0, 0, 0);
+    }
+    func_800BABB8(temp_v0, sp30, NULL, 1.0f, &D_80800334_fxripple);
+    func_800BABB8(temp_v0, NULL, NULL, 1.0f, D_80800320_fxripple[arg0]);
+    return temp_v0;
+}
+
+void fxripple_entrypoint_0(s32 a0, f32* a1)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_80800094_fxripple(a0, a1, 0);
+    if (temp_v0 != 0)
+    {
+        func_800BA22C(temp_v0, 1);
+    }
+}
+
+void fxripple_entrypoint_1(s32 arg0, f32* arg1, s32 arg2)
+{
+    s32 temp_v0;
+    temp_v0 = func_80800094_fxripple(arg0, arg1, arg2);
+    if (temp_v0 != 0)
+    {
+        func_800BA22C(temp_v0, 1);
+    }
+}
+
+void fxripple_entrypoint_2(s32 arg0, f32* arg1)
+{
+    func_80800094_fxripple(arg0, arg1, 0);
+}
+
+void fxripple_entrypoint_3(s32 arg0,f32* arg1,s32 arg2)
+{
+    func_80800094_fxripple(arg0,arg1,arg2);
+}
+
+void fxripple_entrypoint_4(f32 arg0)
+{
+    func_800BA5D0(func_800B5BE4(3), (s16)(s32)arg0);
+}

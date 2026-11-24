@@ -1,149 +1,111 @@
-// The Shock Spring Pad and the Flight Pad. Standing on one and sending message 0x91 puts
-// Banjo-Kazooie into shock-jump or flight take-off. They glow when the move is learned
-// and can be shattered.
-#include "common.h"
+#include "ch/shockjump.h"
 
-extern int D_808002B0_chshockjump[];
-extern int D_808002F8_chshockjump[];
-extern void func_800F7B9C();
-extern void _chexploder_entrypoint_5(void *param_0, int param_1, void *param_2, int param_3,
-                                     float param_4, int param_5);
-extern void _subaddieaudioquick_entrypoint_2(void *param_0, void *param_1, void *param_2);
-extern u8 *func_80106790();
-extern int D_80800340_chshockjump[];
-extern f32 func_800F15F8(f32, f32, f32);
+void func_80800148_chshockjump(Actor* arg0, void* arg1);
+void func_80800228_chshockjump(Actor* arg0);
+s32 func_80800018_chshockjump(s32 arg0, s32 arg1, s32 arg2);
+s32 func_808000AC_chshockjump(s32 arg0, s32 arg1, s32 arg2);
 
-int chshockjump_entrypoint_0()
+ActorData D_808002B0_chshockjump = {212, 528, 0x635, 1, NULL, func_80102EC0, func_80105834, func_80800148_chshockjump,
+    0, 0, 0.0f, 0, 0, {{16512, 6144}}, NULL, func_80108ED0, 0, 0, func_80800228_chshockjump,
+    func_80107C2C, {{-32760, 11282}}, func_80800018_chshockjump, 0, 0};
+ActorData D_808002F8_chshockjump = {69, 564, 0x636, 1, NULL, func_80102EC0, func_80105834, func_80800148_chshockjump,
+    0, 0, 0.0f, 0, 0, {{16512, 6144}}, NULL, func_80108ED0, 0, 0, func_80800228_chshockjump,
+    func_80107C2C, {{-32760, 11282}}, func_808000AC_chshockjump, 0, 0};
+s32 D_80800340_chshockjump = 0x13048D;
+s32 D_80800344_chshockjump[7] = {0xD00D9, 0xF30018, 0x11388, 0x2EE00000, 0, 0, 0};
+
+ActorData* chshockjump_entrypoint_0() //Shock Spring Pad
 {
-    return (int) &D_808002B0_chshockjump;
+    return &D_808002B0_chshockjump;
+}
+ActorData* chshockjump_entrypoint_1() //Flight Pad
+{
+    return &D_808002F8_chshockjump;
+}
+s32 func_80800018_chshockjump(s32 arg0, s32 arg1, s32 arg2)
+{
+	Actor* temp_v0;
+
+	switch (arg1)
+	{
+	case 0x90:
+		temp_v0 = func_80106790(func_80101080());
+		_chexploder_entrypoint_6(temp_v0, 400.0f, 600.0f);
+		_chexploder_entrypoint_7(temp_v0, -600.0f, -400.0f);
+		break;
+	case EVENT_91_ACTOR_STOOD_ON:
+		func_800F7B9C(arg2, 0x49U);
+		break;
+	default:
+		return 0;
+	}
+	return 1;
 }
 
-int chshockjump_entrypoint_1()
+s32 func_808000AC_chshockjump(s32 arg0, s32 arg1, s32 arg2)
 {
-    return (int) &D_808002F8_chshockjump;
+	switch (arg1)
+	{
+	case EVENT_91_ACTOR_STOOD_ON:
+		func_800F7B9C(arg2, 0x4AU);
+		break;
+	default:
+		return 0;
+	}
+	return 1;
 }
 
-// Shock Spring Pad messages: 0x90 shatter, 0x91 start shock jump (interrupt 0x49).
-int func_80800018_chshockjump(char unk_0, s32 msg_id, s32 sender)
+void chshockjump_entrypoint_2(Unk80132ED0* arg0)
 {
-    s32 exploder;
-    switch (msg_id) {
-        case 0x90:
-            exploder = func_80106790(func_80101080(sender));
-            _chexploder_entrypoint_6(exploder, 0x43C80000, 0x44160000);
-            _chexploder_entrypoint_7(exploder, 0xC4160000, 0xC3C80000);
-            goto block_6;
+	Actor* temp_v0;
 
-        case 0x91:
-            func_800F7B9C(sender, 0x49);
-            goto block_6;
-
-        default:
-            return 0;
-    }
-block_6:
-    return 1;
+	temp_v0 = func_80106790(arg0);
+	_chexploder_entrypoint_5(temp_v0, 0x756, temp_v0->position, temp_v0->rotation[1], temp_v0->scale, 0xC);
+	_subaddieaudioquick_entrypoint_2(temp_v0, temp_v0->position, &D_80800340_chshockjump);
 }
 
-// Flight Pad: message 0x91 starts the flight take-off (interrupt 0x4A).
-s32 func_808000AC_chshockjump(s32 unk_0, s32 msg_id, s32 sender)
+void func_80800148_chshockjump(Actor* arg0, void* arg1)
 {
-    if (msg_id == 0x91) {
-        func_800F7B9C(sender, 0x4A);
-    } else {
-        return 0;
-    }
-    return 1;
+	AbilityId var_a0;
+	s32 sp18;
+	s32 var_a1;
+
+	sp18 = _subaddiefade_entrypoint_0(arg0);
+	if (arg0->unk6C_9 == PROP_210_SHOCK_SPRING_PAD)
+	{
+		var_a0 = ABILITY_0D_BK_SHOCK_SPRING_JUMP;
+	}
+	else
+	{
+		var_a0 = ABILITY_09_BK_FLYING;
+	}
+	if ((ability_getValue(var_a0) != 0) && (character_includedInTransformMask(character_getActiveIndex(), ALLOW_BK | ALLOW_KAZOOIE) != 0))
+	{
+		var_a1 = (s32)func_800F15F8((f32)sp18, 255.0f, 5.0f);
+	}
+	else
+	{
+		var_a1 = (s32)func_800F15F8((f32)sp18, 90.0f, 5.0f);
+	}
+	_subaddiefade_entrypoint_8(arg0, var_a1);
+	func_80101870(arg0, arg1);
 }
 
-void chshockjump_entrypoint_2(void)
+void func_80800228_chshockjump(Actor* arg0)
 {
-    u8 *actor_copy;
-    u8 *actor;
-
-    actor = func_80106790();
-    actor_copy = actor;
-    _chexploder_entrypoint_5(actor, 0x756, actor + 4, *(int *) (actor + 0x48),
-                             *(float *) (actor + 0x38), 0xC);
-    _subaddieaudioquick_entrypoint_2(actor_copy, actor_copy + 4, &D_80800340_chshockjump);
+	u32 temp_v0;
+	temp_v0 = _subaddiesect_entrypoint_1(arg0);
+	arg0->actorData[4] = temp_v0;
+	if (temp_v0 == -1U)
+	{
+		if (arg0->unk74_7 != 0x33)
+		{
+			func_80102E08(arg0);
+		}
+	}
+	else
+	{
+		_subaddiesect_entrypoint_2(arg0, (s32)arg0->actorData[4], arg0->unk74_7 != 0x33);
+	}
+	func_8010A654(arg0, flag_getValue(FLAG2_661_UNK));
 }
-
-// Draw: glow brighter when the move is learned and the player is Banjo-Kazooie.
-void func_80800148_chshockjump(Actor *pad, s32 gfx)
-{
-    s32 ability;
-    s32 alpha;
-    s32 target_alpha;
-
-    alpha = _subaddiefade_entrypoint_0(pad);
-    if (pad->unk6C_9 == 0x210)
-        ability = 13;
-    else
-        ability = 9;
-    if (ability_getValue(ability) && character_includedInTransformMask(character_getActiveIndex(), 0x401)) {
-        target_alpha = (s32) func_800F15F8((f32) alpha, 255.0f, 5.0f);
-    } else {
-        target_alpha = (s32) func_800F15F8((f32) alpha, 90.0f, 5.0f);
-    }
-    _subaddiefade_entrypoint_8(pad, target_alpha);
-    func_80101870(pad, gfx);
-}
-
-void func_80800228_chshockjump(void *actor)
-{
-    s32 sect;
-    sect = _subaddiesect_entrypoint_1(actor);
-    *(s32 *) ((char *) actor + 0x28) = sect;
-    if (sect == -1) {
-        if (((u32) *(u16 *) ((char *) actor + 0x76) >> 7) != 0x33) {
-            func_80102E08(actor);
-        }
-    } else {
-        sect = *(u16 *) ((char *) actor + 0x76);
-        _subaddiesect_entrypoint_2(actor, *(s32 *) ((char *) actor + 0x28),
-                                   (((u32) sect & 0xFFFFu) >> 7) != 0x33);
-    }
-    func_8010A654(actor, flag_getValue(0x661));
-}
-
-extern void func_80102EC0();
-extern void func_80105834();
-extern void func_80108ED0();
-extern void func_80107C2C();
-int D_808002B0_chshockjump[18] = {0xD40210,
-                                  0x6350001,
-                                  0x0,
-                                  (u32) func_80102EC0,
-                                  (u32) func_80105834,
-                                  (u32) func_80800148_chshockjump,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0x40801800,
-                                  0x0,
-                                  (u32) func_80108ED0,
-                                  0x0,
-                                  (u32) func_80800228_chshockjump,
-                                  (u32) func_80107C2C,
-                                  -0x7FF7D3EE,
-                                  (u32) func_80800018_chshockjump,
-                                  0x0};
-int D_808002F8_chshockjump[18] = {0x450234,
-                                  0x6360001,
-                                  0x0,
-                                  (u32) func_80102EC0,
-                                  (u32) func_80105834,
-                                  (u32) func_80800148_chshockjump,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0x40801800,
-                                  0x0,
-                                  (u32) func_80108ED0,
-                                  0x0,
-                                  (u32) func_80800228_chshockjump,
-                                  (u32) func_80107C2C,
-                                  -0x7FF7D3EE,
-                                  (u32) func_808000AC_chshockjump,
-                                  0x0};
-int D_80800340_chshockjump[8] = {0x13048D, 0xD00D9, 0xF30018, 0x11388, 0x2EE00000, 0x0, 0x0, 0x0};

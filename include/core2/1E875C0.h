@@ -1,0 +1,51 @@
+#ifndef __CORE2_1E875C0_H__
+#define __CORE2_1E875C0_H__
+
+#include "common.h"
+#include "memory.h"
+#include "core1/1E32FE0.h"
+#include "core1/heap.h"
+#include "core1/mlmtx.h"
+#include "core2/1E88110.h"
+#include "core2/1EB2EF0.h"
+#include "core2/1EB93C0.h"
+#include "core2/1EBA250.h"
+#include "core2/1ECBCC0.h"
+#include "core2/1EEF790.h"
+#include "db/skeleton.h"
+
+typedef struct {
+    /* 0x00 */ s32 count;
+    /* 0x04 */ s32 capacity;
+    /* 0x08 */ Unkfunc_800E0960_1* unk8;
+    /* 0x0C */ s16 unkC;
+    /* 0x10 */ MtxF unk10;
+    /* 0x50 */ MtxF data[];
+} AnimMtxList;
+
+void func_800ADCD0(AnimMtxList**, DbSkeleton*);
+void func_800ADD80(s16, DbSkeleton*);
+MtxF* func_800ADE2C(AnimMtxList*, s32);
+MtxF* func_800ADE50(AnimMtxList*, DbSkeleton*, s32);
+void func_800ADEC4(AnimMtxList*, DbSkeleton*, s32, MtxF*);
+void func_800ADF5C(AnimMtxList*);
+AnimMtxList* func_800ADF98(void);
+void func_800ADFE0(s16);
+s32 func_800AE020();
+AnimMtxList* func_800AE080(s16);
+s32 func_800AE0B8(AnimMtxList*);
+s32 func_800AE0D0(AnimMtxList*);
+s32 func_800AE0E8(s16);
+s32 func_800AE124(s16);
+void func_800AE160(AnimMtxList**, DbSkeleton*, BoneTransformList*);
+void func_800AE1E8(s16, DbSkeleton*, BoneTransformList*);
+void func_800AE290(s16, DbSkeleton*, BoneTransformList*);
+void func_800AE40C(s16, DbSkeleton*, BoneTransformList*);
+void func_800AE598(AnimMtxList*, Mtx**);
+AnimMtxList* func_800AE5F0(AnimMtxList*);
+s32 func_800AE630(AnimMtxList*, DbSkeleton*, s32, f32[3]);
+Unkfunc_800E0960_1* func_800AE6BC(AnimMtxList*);
+void func_800AE6FC(AnimMtxList*, s16);
+s32 func_800AE708(AnimMtxList*, DbSkeleton*, AnimMtxList**, DbSkeleton*);
+
+#endif

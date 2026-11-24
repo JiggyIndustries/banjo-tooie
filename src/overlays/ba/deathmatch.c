@@ -1,9 +1,7 @@
-// Probably the egg ammo of the multiplayer shoot-out: ammo and maximum per egg type, current egg
-// with cycling, timed unlimited mode, pickup messages, plus setters for the controller and HUD.
-#include "common.h"
-#include "playerstate.h"
+#include "ba/deathmatch.h"
 
-extern u8 D_80800550_badeathmatch[];
+void badeathmatch_entrypoint_8(PlayerState* self, f32 arg1);
+
 typedef struct {
     s16 max_ammo[8];
     s16 ammo[8];
@@ -13,47 +11,24 @@ typedef struct {
     u8 pad_0[0x158];
     DeathmatchEggState *eggs;
 } DeathmatchEggPlayer;
-typedef struct {
-    u8 pad_0[0x21];
-    u8 unlimited;
-    u8 timed;
-    u8 unk_23;
-} DeathmatchFlags1312;
-extern s16 ml_clamp_i();
-typedef struct {
-    u8 pad_0[0x20];
-    u8 current;
-    u8 unlimited;
-} DeathmatchStateView;
-typedef struct {
-    u8 pad_0[0x158];
-    DeathmatchStateView *egg_state;
-} DeathmatchPlayerView;
-extern void _batimer_set(PlayerState *, s32, f32);
-typedef struct {
-    s16 states[8];
-    s16 scores[8];
-    u8 pad_0, countdown;
-} DeathmatchScores1446;
-typedef struct {
-    u8 pad_0[0x158];
-    DeathmatchScores1446 *scores;
-} DeathmatchPlayer1446;
-extern f32 _batimer_get(void *, s32);
-void badeathmatch_entrypoint_8(PlayerState *player, f32 duration);
 
-void func_80800000_badeathmatch(void *player)
+s32 badeathmatch_entrypoint_0(DeathmatchEggPlayer *player);
+int func_80800028_badeathmatch(s32 index);
+
+u8 D_80800550_badeathmatch[16] = {2, 4, 5, 3, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+
+void func_80800000_badeathmatch(PlayerState* self)
 {
-    *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x158) + 0x20) = 1;
-    *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x158) + 0x21) = 0;
-    *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x158) + 0x22) = 0;
-    *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x158) + 0x23) = 0;
+    self->deathmatch->unk20 = 1;
+    self->deathmatch->unk21 = 0;
+    self->deathmatch->unk22 = 0;
+    self->deathmatch->unk23 = 0;
 }
 
 int func_80800028_badeathmatch(s32 index)
 {
     u8 *table;
-    table = &D_80800550_badeathmatch;
+    table = ((u8 *)&D_80800550_badeathmatch);
     table--;
     return table[index];
 }
@@ -80,178 +55,154 @@ s32 badeathmatch_entrypoint_0(DeathmatchEggPlayer *player)
     return type;
 }
 
-// Allocates the egg ammo state, only on maps with flag 0x40.
-void badeathmatch_entrypoint_1(u8 *player)
+void badeathmatch_entrypoint_1(PlayerState* self)
 {
-    s32 state;
+    BaDeathmatch* temp_v0;
 
-    if (func_800EA068(0x40) != 0) {
-        state = heap_alloc(0x30);
-        *(s32 *) ((s8 *) player + 0x158) = state;
-        aligned8_memset(state, 0, 0x30);
-        func_80800000_badeathmatch(player);
+    if (func_800EA068(0x40) != 0)
+    {
+        temp_v0 = heap_alloc(0x30);
+        self->deathmatch = temp_v0;
+        aligned8_memset(temp_v0, 0U, 0x30);
+        func_80800000_badeathmatch(self);
     }
 }
 
-void badeathmatch_entrypoint_2(u8 *player)
+void badeathmatch_entrypoint_2(PlayerState* self)
 {
-    unsigned int state_copy;
-    s32 state;
-    state = *(s32 *) ((s8 *) player + 0x158);
-    // Matching: extra temporary copy for the match.
-    state_copy = state;
-    if (state != 0) {
-        heap_free(state_copy, player, *(s32 *) ((s8 *) player + 0x158));
-        *(s32 *) ((s8 *) player + 0x158) = 0;
-        func_800C968C(func_800A4C68(player), 9);
+    if (self->deathmatch != NULL)
+    {
+        heap_free(self->deathmatch);
+        self->deathmatch = NULL;
+        func_800C968C(func_800A4C68(self), 9);
     }
 }
 
-void badeathmatch_entrypoint_3(PlayerState *player)
+void badeathmatch_entrypoint_3(PlayerState* self)
 {
-    DeathmatchFlags1312 *state;
-    u8 unk_1;
-
-    if (player_getTransformation() != 0x11 && bs_getCurrentState(player) != 0xD7) {
-        state = *(DeathmatchFlags1312 **) ((u8 *) player + 0x158);
-        if (!state->unlimited) {
-            unk_1 = state->unk_23;
-            if (((unk_1 == 0) & 1) && bainput_func_80097D28(player)) {
-                badeathmatch_entrypoint_0(player);
+    if ((player_getTransformation(self) != TRANSFORM_11_CLOCKWORK) && (bs_getCurrentState(self) != 0xD7))
+    {
+        if (self->deathmatch->unk21 == 0)
+        {
+            if (((!self->deathmatch->unk23) & 1) && (bainput_func_80097D28(self) != 0))
+            {
+                badeathmatch_entrypoint_0(self);
             }
-        } else if (state->timed && _batimer_decrement(player, 0xD)) {
-            badeathmatch_entrypoint_8(player, 0.0f);
+        }
+        else if ((self->deathmatch->unk22 != 0) && (_batimer_decrement(self, 0xD) != 0))
+        {
+            badeathmatch_entrypoint_8(self, 0.0f);
         }
     }
 }
 
-int badeathmatch_entrypoint_4(int item_id)
+s32 badeathmatch_entrypoint_4(s32 arg0)
 {
-    switch (item_id - 0x40) {
-        case 0:
-            return 1;
-
-        case 1:
-            return 2;
-
-        case 2:
-            return 3;
-
-        case 3:
-            return 4;
-
-        case 4:
-            return 5;
-
-        case 5:
-            return 6;
+    switch (arg0)
+    {
+    case 0x40:
+        return 1;
+    case 0x41:
+        return 2;
+    case 0x42:
+        return 3;
+    case 0x43:
+        return 4;
+    case 0x44:
+        return 5;
+    case 0x45:
+        return 6;
+    default:
+        return 0;
     }
-
-    return 0;
 }
 
-s16 badeathmatch_entrypoint_5(u8 *player, s32 egg, s32 delta)
+s32 badeathmatch_entrypoint_5(PlayerState* self, s32 arg1, s32 arg2)
 {
-    s16 max_ammo;
-    s32 value;
-    u8 *entry;
-    u8 *state;
+    s16 max = self->deathmatch->unk0[arg1];
+    s32 count;
+    s32 msg;
 
-    entry = (u8 *) (egg * 2 + (s32) *(u8 **) (player + 0x158));
-    max_ammo = *(s16 *) entry;
-    if (max_ammo < 0) {
+    if (max < 0)
+    {
         return 1;
     }
-    value = *(s16 *) (entry + 0x10) + delta;
-    *(s16 *) (*(u8 **) (player + 0x158) + egg * 2 + 0x10) =
-        ml_clamp_i(value, 0, max_ammo, player);
-    if (delta > 0) {
-        state = *(u8 **) (player + 0x158);
-        value = egg * 16;
-        value += *(s32 *) (player + 0x184);
-        if (*((s16 *) state + state[0x20] + 8) == 0) {
-            state[0x20] = egg;
+    count = self->deathmatch->unk10[arg1] + arg2;
+    self->deathmatch->unk10[arg1] = ml_clamp_i(count, 0, max);
+    if (arg2 > 0)
+    {
+        msg = (arg1 << 4) + self->unk184;
+        if (self->deathmatch->unk10[self->deathmatch->unk20] == 0)
+        {
+            self->deathmatch->unk20 = arg1;
         }
-        func_80101238(0x72, value);
+        func_80101238(0x72, msg);
     }
-    return *(s16 *) (*(u8 **) (player + 0x158) + egg * 2 + 0x10);
+    return self->deathmatch->unk10[arg1];
 }
 
-u8 badeathmatch_entrypoint_6(DeathmatchPlayerView *player)
+int badeathmatch_entrypoint_6(PlayerState* self)
 {
-    DeathmatchStateView *state;
-    u8 egg;
+    return self->deathmatch->unk21 ? 7 : self->deathmatch->unk20;
+}
 
-    state = player->egg_state;
-    if (state->unlimited) {
-        egg = 7;
-    } else {
-        egg = state->current;
+void badeathmatch_entrypoint_7(PlayerState* self, s32 arg1)
+{
+    self->deathmatch->unk20 = arg1;
+}
+
+void badeathmatch_entrypoint_8(PlayerState* self, f32 arg1)
+{
+    if (arg1 != 0.0f)
+    {
+        self->deathmatch->unk21 = 1;
     }
-    return egg;
-}
-
-void badeathmatch_entrypoint_7(s32 player, s32 egg)
-{
-    *(u8 *) (*(s32 *) (player + 0x158) + 0x20) = egg;
-}
-
-void badeathmatch_entrypoint_8(PlayerState *player, f32 duration)
-{
-    if (duration != 0.0f)
-        (*(u8 **) ((u8 *) player + 0x158))[0x21] = 1;
     else
-        (*(u8 **) ((u8 *) player + 0x158))[0x21] = 0;
-    if (duration > 0.0f)
-        (*(u8 **) ((u8 *) player + 0x158))[0x22] = 1;
+    {
+        self->deathmatch->unk21 = 0;
+    }
+    if (arg1 > 0.0f)
+    {
+        self->deathmatch->unk22 = 1;
+    }
     else
-        (*(u8 **) ((u8 *) player + 0x158))[0x22] = 0;
-    _batimer_set(player, 0xD, duration);
-    if (!(*(u8 **) ((u8 *) player + 0x158))[0x21])
+    {
+        self->deathmatch->unk22 = 0;
+    }
+    _batimer_set(self, 0xD, arg1);
+    if (self->deathmatch->unk21 == 0)
+    {
         event_sendToActorsOfType(0x1CD, 0x76, 0);
-}
-
-s32 badeathmatch_entrypoint_9(DeathmatchPlayer1446 *player, s32 egg)
-{
-    DeathmatchScores1446 *view;
-    s32 value;
-    s32 score;
-    s16 *slot;
-
-    view = player->scores;
-    slot = view->states + egg;
-    if (view->countdown) {
-        return (s32) (_batimer_get(player, 0xD) + 0.5f);
     }
-    value = slot[0];
-    score = slot[8];
-    if (value < 0) {
-        value = 1;
-    } else {
-        value = score;
+}
+
+s32 badeathmatch_entrypoint_9(PlayerState* self, s32 arg1)
+{
+    BaDeathmatch* dm = self->deathmatch;
+    s32 max;
+    s32 count;
+
+    if (dm->unk21)
+    {
+        return _batimer_get(self, 0xD) + 0.5f;
     }
-    return value;
+    max = dm->unk0[arg1];
+    count = dm->unk10[arg1];
+    return (max < 0) ? 1 : count;
 }
 
-void badeathmatch_entrypoint_10(u8 *player, s32 egg, s32 ammo, s32 max_ammo)
+void badeathmatch_entrypoint_10(PlayerState* self, s32 arg1, s32 arg2, s32 arg3)
 {
-    (*(s16 **) (player + 0x158))[egg + 8] = ammo;
-    (*(s16 **) (player + 0x158))[egg] = max_ammo;
+    self->deathmatch->unk10[arg1] = arg2;
+    self->deathmatch->unk0[arg1] = arg3;
 }
 
-void badeathmatch_entrypoint_11(u8 *player, s32 mask, s32 set)
+void badeathmatch_entrypoint_11(PlayerState* self, s32 arg1, s32 arg2)
 {
-    u8 *state_set;
-    u8 *state_clear;
-
-    if (set != 0) {
-        state_set = *(u8 **) ((s8 *) player + 0x158);
-        *(u8 *) ((s8 *) state_set + 0x23) = (u8) (*(u8 *) ((s8 *) state_set + 0x23) | mask);
+    if (arg2 != 0)
+    {
+        self->deathmatch->unk23 = (self->deathmatch->unk23 | arg1);
         return;
     }
-    state_clear = *(u8 **) ((s8 *) player + 0x158);
-    *(u8 *) ((s8 *) state_clear + 0x23) = (u8) (*(u8 *) ((s8 *) state_clear + 0x23) & ~mask);
+    self->deathmatch->unk23 = (self->deathmatch->unk23 & ~arg1);
 }
-
-u8 D_80800550_badeathmatch[16] = {0x2, 0x4, 0x5, 0x3, 0x6, 0x1, 0x0, 0x0,
-                                  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};

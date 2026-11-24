@@ -1,80 +1,54 @@
-// Mumbo's wand-glow helper: spawns the glow actor while he charges, keeps it at the wand tip
-// each frame, and releases it when the attack ends.
-#include "overlays/ba/wandglow.h"
-#include "wandglow.h"
+#include "ba/wandglow.h"
 
-extern void func_8008EEC4(PlayerState *, f32 *, s32, s32);
-
-s32 bawandglow_entrypoint_0(void)
-{
+s32 bawandglow_entrypoint_0(void) {
     return sizeof(BaWandGlow);
 }
 
-// Free callback of the glow actor: clears the handle.
-void bawandglow_entrypoint_1(s32 unk_0, s32 player_idx)
-{
-    PlayerState *self = character_getPlayerStateBounded(player_idx);
+void bawandglow_entrypoint_1(s32 arg0, s32 arg1) {
+    PlayerState *self = character_getPlayerStateBounded(arg1);
     if (self != NULL) {
         self->wandglow->unkC = NULL;
     }
 }
 
-// Deferred spawn of the glow actor.
-void bawandglow_entrypoint_2(s32 player_idx)
-{
-    PlayerState *self = character_getPlayerState(player_idx);
+
+void bawandglow_entrypoint_2(s32 arg0) {
+    PlayerState *self = character_getPlayerState(arg0);
     if (self->wandglow->unk10) {
-        self->wandglow->unkC = _chwandglow_entrypoint_0(player_idx, _bawandglow_entrypoint_1);
+        self->wandglow->unkC = _chwandglow_entrypoint_0(arg0, _bawandglow_entrypoint_1);
     }
 }
 
-#ifndef NONMATCHING
+void bawandglow_entrypoint_3(PlayerState *self, f32 arg1) {
+    Unk80132ED0 *obj = self->wandglow->unkC;
 
-// Moves the glow to the wand tip bone (0x27D).
-void bawandglow_entrypoint_3(PlayerState *self, s32 unk_0)
-{
-    void *glow = self->wandglow->unkC;
-    if (glow != NULL) {
-        func_8008F880(glow);
+    if (obj != NULL) {
+        func_8008F880(obj, self->wandglow->unk0);
     }
-    // Matching: the float argument is passed as raw bits.
-    func_8008EEC4(self, self->wandglow->unk0, *(s32 *) &unk_0, 0x27D);
+    func_8008EEC4(self, self->wandglow->unk0, arg1, 0x27D);
 }
 
-#else
-void bawandglow_entrypoint_3(0, s32 arg1)
-{
-#endif
+void bawandglow_entrypoint_4(PlayerState *self) {
+    self->wandglow->unk10 = 1;
+    _chbaddiesetup_entrypoint_1(_bawandglow_entrypoint_2, self->unk184);
+}
 
-    // Schedules the deferred glow spawn.
-    void bawandglow_entrypoint_4(PlayerState * self)
-    {
-        self->wandglow->unk10 = 1;
-        _chbaddiesetup_entrypoint_1(_bawandglow_entrypoint_2, self->unk184);
+void bawandglow_entrypoint_5(PlayerState *self) {
+    if(self->wandglow->unkC != NULL) {
+        _chwandglow_entrypoint_1(self->wandglow->unkC, self);
     }
+    self->wandglow->unk10 = 0;
+    self->wandglow->unkC = NULL;
+}
 
-    // Releases the glow actor.
-    void bawandglow_entrypoint_5(PlayerState * self)
-    {
-        if (self->wandglow->unkC != NULL) {
-            _chwandglow_entrypoint_1(self->wandglow->unkC, self);
-        }
-        self->wandglow->unk10 = 0;
-        self->wandglow->unkC = NULL;
-    }
+void bawandglow_entrypoint_6(PlayerState *self) {
+    self->wandglow->unk10 = 0;
+    self->wandglow->unkC = NULL;
+    ml_vec3f_clear(self->wandglow->unk0);
+}
 
-    // Resets the glow state.
-    void bawandglow_entrypoint_6(PlayerState * self)
-    {
-        self->wandglow->unk10 = 0;
-        self->wandglow->unkC = NULL;
-        ml_vec3f_clear(self->wandglow->unk0);
+void bawandglow_entrypoint_7(PlayerState *self) {
+    if (self->wandglow->unkC != NULL) {
+        _chwandglow_entrypoint_2(self->wandglow->unkC);
     }
-
-    // Starts the glow fade-out.
-    void bawandglow_entrypoint_7(PlayerState * self)
-    {
-        if (self->wandglow->unkC != NULL) {
-            _chwandglow_entrypoint_2(self->wandglow->unkC);
-        }
-    }
+}

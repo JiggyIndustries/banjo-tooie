@@ -1,361 +1,36 @@
-// Probably a generic flower enemy: hides, pops up near the player, follows along its route,
-// sinks back when they escape, and bursts into model parts on death.
-#include "common.h"
+#include "ch/flowerbaddie.h"
 
-extern int D_80800C14_chflowerbaddie[];
-extern u8 D_80800CC0_chflowerbaddie[];
-extern u8 D_80800BCC_chflowerbaddie[];
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void _chexploder_entrypoint_6(s32, f32, f32);
-extern void _chexploder_entrypoint_7(s32, f32, f32);
-extern void _chexploder_entrypoint_8(s32, f32, f32);
 typedef struct {
-    u32 pad_0 : 29;
-    u32 disabled : 1;
-    u32 pad_1 : 2;
-} Broad51FlowerFlags;
+    /* 0x00 */ f32 target[3];
+    /* 0x0C */ f32 unkC;
+} FlowerBaddieData;
+
 typedef struct {
-    Actor **actors;
-} FlowerArg;
-extern u8 D_80800CCC_chflowerbaddie[];
-extern u8 D_80800D18_chflowerbaddie[];
-extern u8 D_80800CF0_chflowerbaddie[];
-extern u8 D_80800D04_chflowerbaddie[];
-extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_64_30 : 2;
-    u32 joy_control : 1;
-    u32 pad_64_0 : 29;
-} PlantActorFlags;
-extern s32 _subaddierouteDll_entrypoint_4(Actor *);
-extern s32 func_8010C9FC(void *, s32, s32, s32);
-extern s32 func_8010C668(Actor *, void *, f32, f32);
-extern void *_suchase_entrypoint_0(void);
-extern s32 func_801072A8(Actor *);
-extern u8 D_80800D28_chflowerbaddie[];
-extern f32 time_getDelta(void);
-extern f32 _subaddiejoy_entrypoint_9(Actor *, f32 *, s32);
-extern f32 func_80102D78(Actor *, f32 *);
-extern void func_80102B2C(Actor *, f32);
-extern void func_8010C3A8(Actor *, s32, f32);
-extern void _subaddierouteDll_entrypoint_7(Actor *, void *, f32, f32, f32, s32);
-extern u8 D_80800C80_chflowerbaddie[];
-extern u8 D_80800C5C_chflowerbaddie[];
-extern u8 D_80800C68_chflowerbaddie[];
-extern u8 D_80800C94_chflowerbaddie[];
-extern u8 D_80800CA8_chflowerbaddie[];
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern f32 func_80101F24(Actor *);
-extern f32 func_800F3780(f32, void *, s32);
-extern void _subaddieaudioquick_entrypoint_3(Actor *, f32 *, void *, f32);
-typedef struct {
-    u8 pad_0[0x78];
-    u32 pad_1 : 29;
-    u32 disabled : 1;
-    u32 pad_2 : 2;
-} FlowerDisabled241;
-typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_1 : 2;
-    u32 joy_control : 1;
-    u32 pad_2 : 29;
-} FlowerJoy241;
-void func_808006A0_chflowerbaddie();
+    /* 0x00 */ u8 pad0[6];
+    /* 0x06 */ u16 unk6;
+    /* 0x08 */ u8 pad8[4];
+    /* 0x0C */ s32 unkC;
+} FlowerBaddieRoute;
 
-int chflowerbaddie_entrypoint_0(void)
-{
-    return (int) &D_80800C14_chflowerbaddie;
-}
+#define FLOWERBADDIE_DATA(a) ((FlowerBaddieData*)(a)->actorData)
 
-void func_8080000C_chflowerbaddie(u8 *actor)
-{
-    _subaddierouteDll_entrypoint_3(actor, actor_getAdditionalMem(actor, 0), actor + 4);
-    *(f32 *) ((s8 *) actor + 0x24) = 600.0f;
-    *(u8 *) ((s8 *) actor + 0x65) = (u8) (*(u8 *) ((s8 *) actor + 0x65) & 0xFFEF);
-}
+void func_808006A0_chflowerbaddie(Actor* arg0);
+s32 func_808007F0_chflowerbaddie(Actor* arg0);
+void func_80800980_chflowerbaddie(Actor* arg0, f32* frames);
+s32 func_808009F0_chflowerbaddie(Actor* arg0, FlowerBaddieRoute* route, f32 arg2);
 
-s32 func_808009F0_chflowerbaddie(Actor *actor, u8 *route, f32 speed);
+void func_8080005C_chflowerbaddie(Actor* arg0);
+void func_80800610_chflowerbaddie(Actor* arg0, GraphicsBuffers* arg1);
+void func_8080000C_chflowerbaddie(Actor* arg0);
+s32 func_80800380_chflowerbaddie(Actor* arg0, s32 msg, s32 arg2);
 
-s32 func_808007F0_chflowerbaddie();
-
-// Update: waits hidden, rises when the player is near, chases along the route, sinks back.
-void func_8080005C_chflowerbaddie(Actor *actor)
-{
-    u8 *route;
-    s32 next_state;
-
-    route = actor_getAdditionalMem(actor, 0);
-    if (!((FlowerDisabled241 *) actor)->disabled) {
-        func_8010D254((f32 *) actor->actorData);
-        timer_reachedZero(&actor->unk58);
-        switch (actor->unk70_10) {
-            case 1:
-                if (func_808007F0_chflowerbaddie(actor)) {
-                    func_80102424(actor, 2);
-                }
-                break;
-            case 2:
-                if (func_80101F24(actor) > 0.1f) {
-                    actor->unk64_20 = 1;
-                } else {
-                    actor->unk64_20 = 0;
-                }
-                func_80800980_chflowerbaddie(actor, D_80800C80_chflowerbaddie);
-                _subaddieaudioquick_entrypoint_3(actor, actor->position,
-                                                 D_80800C5C_chflowerbaddie, 0.15f);
-                if (func_80101F24(actor) > 0.5f) {
-                    if (!func_808009F0_chflowerbaddie(
-                            actor, route,
-                            func_800F3780(func_80101F24(actor), D_80800C68_chflowerbaddie, 3))) {
-                        return;
-                    }
-                } else {
-                    if (((FlowerJoy241 *) actor)->joy_control) {
-                        _subaddiejoy_entrypoint_9(actor, &actor->unk54, 3);
-                    } else {
-                        actor->unk54 = func_80102D78(actor, (f32 *) actor->actorData);
-                    }
-                    func_80102B2C(actor, time_getDelta() * 120.0f);
-                }
-                if (func_80101DDC(actor)) {
-                    func_80102424(actor, 3);
-                }
-                break;
-            case 3:
-                func_80800980_chflowerbaddie(actor, D_80800C94_chflowerbaddie);
-                if (!(actor->unk58 > 0.0f)) {
-                    func_808009F0_chflowerbaddie(
-                        actor, route,
-                        func_800F3780(func_80101F24(actor), D_80800CA8_chflowerbaddie, 3));
-                }
-                break;
-            case 4:
-                _subaddieaudioquick_entrypoint_3(actor, actor->position,
-                                                 D_80800C5C_chflowerbaddie, 0.08f);
-                if (func_80101F24(actor) > 0.7f) {
-                    actor->unk64_20 = 0;
-                } else {
-                    actor->unk64_20 = 1;
-                }
-                if (func_80101DDC(actor)) {
-                    func_80102424(actor, 1);
-                }
-                break;
-            case 5:
-                if (func_80101DDC(actor)) {
-                    if (!func_808007F0_chflowerbaddie(actor)) {
-                        next_state = actor->unk64_20 ? 4 : 1;
-                        func_80102424(actor, next_state);
-                    } else {
-                        next_state = actor->unk64_20 ? 3 : 2;
-                        func_80102424(actor, next_state);
-                    }
-                }
-        }
-    }
-}
-
-// Message handler; 0x90 breaks the flower into model parts.
-s32 func_80800380_chflowerbaddie(Actor *actor, s32 msg, FlowerArg msg_data)
-{
-    s16 *unk_0;
-    s16 bone_ids[18];
-    s32 exploder;
-    s32 i;
-    f32 offset[3];
-    switch (msg) {
-        case 0x3E:
-            actor->unk58 = 1.0f;
-            break;
-        case 0x3F:
-            if (actor->unk70_10 != 5 &&
-                !((Broad51FlowerFlags *) ((u8 *) actor + 0x78))->disabled) {
-                _subaddieaudioloop_entrypoint_2(actor);
-                func_80102424(actor, 5);
-                actor->unk58 = 1.0f;
-            }
-            break;
-        case 0x40:
-            _chexploder_entrypoint_4(actor, msg_data.actors[0]->position, 4);
-            _subaddieaudioloop_entrypoint_2(actor);
-            _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800CC0_chflowerbaddie);
-            break;
-        case 0x90:
-            exploder = func_80106790(func_80101080());
-            // Matching: "^ 0" and the empty block below are needed for the match.
-            for (i = 0x44; (i ^ 0) < 0x53; i++) {
-                bone_ids[i - 0x44] = i;
-                if (msg_data.actors) {
-                }
-            }
-            bone_ids[i++ - 0x44] = 0x5B;
-            bone_ids[i++ - 0x44] = 0x5C;
-            bone_ids[i - 0x44] = -1;
-            _chexploder_entrypoint_9(exploder, 2, 0);
-            _chexploder_entrypoint_9(exploder, 3, 0);
-            _chexploder_entrypoint_9(exploder, 4, 1);
-            _chexploder_entrypoint_9(exploder, 5, 2);
-            _chexploder_entrypoint_9(exploder, 6, 1);
-            _chexploder_entrypoint_10(exploder, bone_ids);
-            _chexploder_entrypoint_6(exploder, 600.0f, 800.0f);
-            _chexploder_entrypoint_7(exploder, -800.0f, -600.0f);
-            _chexploder_entrypoint_8(exploder, 80.0f, 160.0f);
-            func_808006A0_chflowerbaddie(actor);
-            if (!func_80107070(actor, 3)) {
-                actor_mark_delete(actor);
-            }
-            break;
-        case 0x95:
-            _subaddierouteDll_entrypoint_1(actor);
-            break;
-        case 0x38:
-            func_80101074(D_80800BCC_chflowerbaddie);
-            return 6;
-        case 0x97:
-            ml_vec3f_assign_value(offset, 0.0f, 300.0f, 0.0f);
-            func_80101010(offset);
-            break;
-        case 2:
-            if (!_subaddieDll_entrypoint_3(actor)) {
-                func_80107070(actor, 1);
-                actor->unk64_20 = 0;
-            }
-            break;
-        default:
-            return 0;
-    }
-    return 1;
-}
-
-void func_80800610_chflowerbaddie(Actor *actor, s32 param_1)
-{
-    func_800DF744(3, actor->unk64_20 ? 1 : 0);
-    func_800DF744(4, actor->unk64_20 ? 2 : 1);
-    func_800DF744(5, 1);
-    func_800DF744(6, 0);
-    func_80101870(actor, param_1);
-}
-
-void func_808006A0_chflowerbaddie(actor) Actor *actor;
-{
-    f32 pos[3];
-    s32 emitter;
-    func_80103DFC(actor, pos);
-    emitter = func_800B53A4(1);
-    func_800BABB8(emitter, pos, pos, actor->scale, D_80800CCC_chflowerbaddie);
-    func_800BABB8(emitter, pos, pos, actor->scale, D_80800D18_chflowerbaddie);
-    func_800BA22C(emitter, 1);
-    emitter = func_800B53A4(2);
-    func_800BABB8(emitter, pos, pos, actor->scale, D_80800CCC_chflowerbaddie);
-    func_800BABB8(emitter, pos, pos, actor->scale, D_80800CF0_chflowerbaddie);
-    func_800BA22C(emitter, 2);
-    emitter = func_800B53A4(4);
-    func_800BABB8(emitter, pos, pos, actor->scale, D_80800CCC_chflowerbaddie);
-    func_800BABB8(emitter, pos, pos, actor->scale, D_80800D04_chflowerbaddie);
-    func_800BA22C(emitter, 4);
-    actor->unk64_20 = 0;
-}
-
-// Returns 1 when the flower should rise: player in range and this actor is the chase target.
-s32 func_808007F0_chflowerbaddie(Actor *actor)
-{
-    if (actor->unk58 > 0.0f) {
-        return 0;
-    }
-    if (((PlantActorFlags *) actor)->joy_control) {
-        return 1;
-    }
-    if (func_801072A8(actor)) {
-        return 0;
-    }
-    if (!_subaddierouteDll_entrypoint_4(actor)) {
-        return 0;
-    }
-    if (!func_8010C9FC(actor->position, 1000, 500, -50)) {
-        return 0;
-    }
-    if (!func_8010C668(actor, actor->position, 1000.0f, -200.0f)) {
-        return 0;
-    }
-    return _suchase_entrypoint_0() == actor->unk0;
-}
-
-// Returns 1 when the flower should sink back (player out of range or not the chase target).
-s32 func_808008D4_chflowerbaddie(Actor *actor)
-{
-    if (((PlantActorFlags *) actor)->joy_control) {
-        return 0;
-    }
-    if (!_subaddierouteDll_entrypoint_4(actor)) {
-        return 0;
-    }
-    if (!func_8010C9FC(actor->position, 1000, 500, -50)) {
-        return 1;
-    }
-    if (!func_8010C668(actor, actor->position, 1000.0f, -200.0f)) {
-        return 1;
-    }
-    return _suchase_entrypoint_0() != actor->unk0;
-}
-
-int func_80800980_chflowerbaddie(Actor *actor)
-{
-    if (func_80101E4C(actor)) {
-        if (actor->unk5F == 0) {
-            actor->unk5F = _subaddieaudioquick_entrypoint_1(actor, &actor->position);
-            func_800C4350(actor->unk5F, &actor->position, &D_80800D28_chflowerbaddie);
-        }
-        func_800C3BDC(actor->unk5F);
-    }
-}
-
-// Moves along the route, or by stick input when controlled. Returns 0 once the flower sinks.
-s32 func_808009F0_chflowerbaddie(Actor *actor, u8 *route, f32 speed)
-{
-    f32 dt = time_getDelta();
-    f32 stick;
-
-    if ((*(u32 *) ((u8 *) actor + 0x64) << 2) >> 31) {
-        stick = _subaddiejoy_entrypoint_9(actor, &actor->unk54, 3);
-        func_80102B2C(actor, dt * 120.0f);
-        func_8010C3A8(actor, 0x205025, stick * speed);
-    } else {
-        if (_subaddierouteDll_entrypoint_4(actor)) {
-            actor->unk54 = func_80102D78(actor, (f32 *) actor->actorData);
-            _subaddierouteDll_entrypoint_7(actor, route, actor->rotation[1], actor->unk54,
-                                           350.0f, 0x5000);
-            *(s32 *) (route + 12) = *(u16 *) (route + 6);
-        }
-        func_80102B2C(actor, dt * 120.0f);
-        func_8010C3A8(actor, 0x5325, speed);
-    }
-    if (func_808008D4_chflowerbaddie(actor)) {
-        _subaddieaudioloop_entrypoint_2(actor);
-        func_80102424(actor, 4);
-        return 0;
-    }
-    return 1;
-}
-
-// TU-NOTE: the overlay .data is defined here in C (values from the ROM). Its tables point to
-// functions of this file, and IDO's assembler schedules some of them differently otherwise.
-// Externs are declared to match the object: D_80800C14_chflowerbaddie is int[],
-// D_80800D28_chflowerbaddie is u8[].
-extern void func_80105834();
-extern void func_80108ED0();
-extern void func_80107C2C();
 u32 D_80800B70_chflowerbaddie[18] = {0x0,        0x0,        0x3FF33333, 0x39D0001,  0x3FF33333,
                                      0x39E0002,  0x3F547AE1, 0x39F0301,  0x3F400000, 0x3A00002,
                                      0x3F75C28F, 0x3A10002,  0x3FF33333, 0x39D0001,  0x0,
                                      0x0,        0x3FF33333, 0x39D0001};
 u32 D_80800BB8_chflowerbaddie[5] = {0x10000, 0x60000, 0x60000, 0x70000, 0x80000};
-u8 D_80800BCC_chflowerbaddie[72] = {
-    0x0,  0x0,  0x0,  0x12, 0x3F, 0xC0, 0x0,  0x0,  0x0,  0xFD, 0x0,  0x0,  0x0,  0x0,  0x0,
-    0x1,  0x3F, 0xB3, 0x33, 0x33, 0x2,  0x3,  0x0,  0x0,  0x0,  0x0,  0x0,  0x45, 0x3F, 0xE6,
-    0x66, 0x66, 0x0,  0x46, 0x0,  0x0,  0x0,  0x0,  0x0,  0x51, 0x3F, 0xE6, 0x66, 0x66, 0x0,
-    0x52, 0x0,  0x0,  0x0,  0x0,  0x0,  0x4D, 0x3F, 0xE6, 0x66, 0x66, 0x0,  0x4E, 0x0,  0x0,
-    0x0,  0x0,  0x0,  0x49, 0x3F, 0xE6, 0x66, 0x66, 0x0,  0x4A, 0x0,  0x0};
+s32 D_80800BCC_chflowerbaddie[18] = {18, 0x3FC00000, 0xFD0000, 1, 0x3FB33333, 0x2030000, 69, 0x3FE66666, 0x460000, 81,
+    0x3FE66666, 0x520000, 77, 0x3FE66666, 0x4E0000, 73, 0x3FE66666, 0x4A0000};
 int D_80800C14_chflowerbaddie[18] = {0x1A9046B,
                                      0x8950001,
                                      (u32) &D_80800B70_chflowerbaddie,
@@ -374,28 +49,284 @@ int D_80800C14_chflowerbaddie[18] = {0x1A9046B,
                                      -0x7FDDABE3,
                                      (u32) func_80800380_chflowerbaddie,
                                      (u32) &D_80800BB8_chflowerbaddie};
-u8 D_80800C5C_chflowerbaddie[12] = {0x0, 0x13, 0x4, 0xD5, 0x0, 0xD, 0x0, 0xF3, 0x1, 0xC, 0x0, 0x0};
-u8 D_80800C68_chflowerbaddie[24] = {0x3F, 0x0,  0x0, 0x0, 0x3F, 0x80, 0x0,  0x0,
-                                    0x3F, 0x40, 0x0, 0x0, 0x3E, 0x4C, 0xCC, 0xCD,
-                                    0x3F, 0x80, 0x0, 0x0, 0x3F, 0x80, 0x0,  0x0};
-u8 D_80800C80_chflowerbaddie[20] = {0x3F, 0xF,  0x5C, 0x29, 0x3F, 0x2E, 0x14, 0x7B, 0x3F, 0x4A,
-                                    0x3D, 0x71, 0x3F, 0x63, 0xD7, 0xA,  0xBF, 0x80, 0x0,  0x0};
-u8 D_80800C94_chflowerbaddie[20] = {0x0, 0x0, 0x0,  0x0,  0x3E, 0x80, 0x0,  0x0,  0x3F, 0x0,
-                                    0x0, 0x0, 0x3F, 0x40, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0};
-u8 D_80800CA8_chflowerbaddie[24] = {0x0,  0x0,  0x0, 0x0, 0x3F, 0x80, 0x0,  0x0,
-                                    0x3F, 0x0,  0x0, 0x0, 0x3E, 0x4C, 0xCC, 0xCD,
-                                    0x3F, 0x80, 0x0, 0x0, 0x3F, 0x80, 0x0,  0x0};
-u8 D_80800CC0_chflowerbaddie[12] = {0x0, 0x13, 0x4, 0x84, 0x0, 0xD, 0x0, 0xF3, 0x1, 0xC, 0x0, 0x0};
-u8 D_80800CCC_chflowerbaddie[36] = {0x0,  0x1D, 0x9,  0xDD, 0x0,  0x22, 0x1,  0x80, 0x2,
-                                    0x0,  0x2,  0x0,  0x2,  0x80, 0x0,  0x15, 0x0,  0x0,
-                                    0x0,  0x99, 0x0,  0x19, 0x0,  0x0,  0x0,  0x7,  0x0,
-                                    0x2D, 0x0,  0x32, 0x0,  0x64, 0x0,  0x0,  0x0,  0x0};
-u8 D_80800CF0_chflowerbaddie[20] = {0x0, 0x2B, 0x1, 0x66, 0x1,  0x99, 0x0,  0xE,  0x0, 0x1E,
-                                    0x0, 0x3C, 0x0, 0x20, 0xFF, 0x80, 0xFF, 0xBE, 0x0, 0x0};
-u8 D_80800D04_chflowerbaddie[20] = {0x0, 0x2B, 0x1, 0x99, 0x1,  0xCC, 0x0,  0xE,  0x0, 0x3C,
-                                    0x0, 0x64, 0x0, 0x20, 0x80, 0xC0, 0xFF, 0xBE, 0x0, 0x0};
-u8 D_80800D18_chflowerbaddie[16] = {0x0,  0x2B, 0x1,  0x33, 0x1, 0x66, 0x0, 0x20,
-                                    0xFF, 0xFF, 0x40, 0xE0, 0x0, 0x0,  0x0, 0x0};
-u8 D_80800D28_chflowerbaddie[24] = {0x3, 0x6,  0x0, 0x13, 0x3, 0xFF, 0x0,  0xD,
-                                    0x1, 0x26, 0x1, 0x40, 0x0, 0x16, 0x3A, 0x98,
-                                    0x0, 0x3,  0x0, 0x0,  0x0, 0x0,  0x0,  0x0};
+u32 D_80800C5C_chflowerbaddie[3] = {0x1304D5, 0xD00F3, 0x10C0000};
+s32 D_80800C68_chflowerbaddie[6] = {0x3F000000, 0x3F800000, 0x3F400000, 0x3E4CCCCD, 0x3F800000, 0x3F800000};
+f32 D_80800C80_chflowerbaddie[5] = {0.56f, 0.68f, 0.79f, 0.89f, -1.0f};
+f32 D_80800C94_chflowerbaddie[5] = {0.0f, 0.25f, 0.5f, 0.75f, -1.0f};
+s32 D_80800CA8_chflowerbaddie[6] = {0, 0x3F800000, 0x3F000000, 0x3E4CCCCD, 0x3F800000, 0x3F800000};
+s32 D_80800CC0_chflowerbaddie[3] = {0x130484, 0xD00F3, 0x10C0000};
+s32 D_80800CCC_chflowerbaddie[9] = {0x1D09DD, 0x220180, 0x2000200, 0x2800015, 153, 0x190000, 0x7002D, 0x320064, 0};
+s32 D_80800CF0_chflowerbaddie[5] = {0x2B0166, 0x199000E, 0x1E003C, 0x20FF80, 0xFFBE0000};
+s32 D_80800D04_chflowerbaddie[5] = {0x2B0199, 0x1CC000E, 0x3C0064, 0x2080C0, 0xFFBE0000};
+s32 D_80800D18_chflowerbaddie[4] = {0x2B0133, 0x1660020, 0xFFFF40E0, 0};
+s16 D_80800D28_chflowerbaddie[12] = {774, 19, 1023, 13, 294, 320, 22, 15000, 3, 0, 0, 0};
+
+ActorData* chflowerbaddie_entrypoint_0()
+{
+    return &D_80800C14_chflowerbaddie;
+}
+void func_8080000C_chflowerbaddie(Actor* arg0)
+{
+    _subaddierouteDll_entrypoint_3(arg0, actor_getAdditionalMem(arg0, 0), arg0->position);
+    FLOWERBADDIE_DATA(arg0)->unkC = 600.0f;
+    arg0->unk64_20 = FALSE;
+}
+
+void func_8080005C_chflowerbaddie(Actor* arg0)
+{
+    FlowerBaddieRoute* route;
+
+    route = actor_getAdditionalMem(arg0, 0);
+    if (arg0->unk78_2) {
+        return;
+    }
+    func_8010D254(FLOWERBADDIE_DATA(arg0)->target);
+    timer_reachedZero(&arg0->unk58);
+    switch (arg0->unk70_10) {
+        case 1:
+            if (func_808007F0_chflowerbaddie(arg0)) {
+                func_80102424(arg0, 2);
+            }
+            break;
+
+        case 2:
+            if (func_80101F24(arg0) > 0.1f) {
+                arg0->unk64_20 = TRUE;
+            } else {
+                arg0->unk64_20 = FALSE;
+            }
+            func_80800980_chflowerbaddie(arg0, D_80800C80_chflowerbaddie);
+            _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80800C5C_chflowerbaddie, 0.15f);
+            if (func_80101F24(arg0) > 0.5f) {
+                if (!func_808009F0_chflowerbaddie(arg0, route, func_800F3780(func_80101F24(arg0), D_80800C68_chflowerbaddie, 3))) {
+                    break;
+                }
+            } else {
+                if (arg0->unk64_29) {
+                    _subaddiejoy_entrypoint_9(arg0, &arg0->unk54, 3);
+                } else {
+                    arg0->unk54 = func_80102D78(arg0, FLOWERBADDIE_DATA(arg0)->target);
+                }
+                func_80102B2C(arg0, time_getDelta() * 120.0f);
+            }
+            if (func_80101DDC(arg0)) {
+                func_80102424(arg0, 3);
+            }
+            break;
+
+        case 3:
+            func_80800980_chflowerbaddie(arg0, D_80800C94_chflowerbaddie);
+            if (arg0->unk58 > 0.0f) {
+                break;
+            }
+            func_808009F0_chflowerbaddie(arg0, route, func_800F3780(func_80101F24(arg0), D_80800CA8_chflowerbaddie, 3));
+            break;
+
+        case 4:
+            _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80800C5C_chflowerbaddie, 0.08f);
+            if (func_80101F24(arg0) > 0.7f) {
+                arg0->unk64_20 = FALSE;
+            } else {
+                arg0->unk64_20 = TRUE;
+            }
+            if (func_80101DDC(arg0)) {
+                func_80102424(arg0, 1);
+            }
+            break;
+
+        case 5:
+            if (func_80101DDC(arg0)) {
+                if (!func_808007F0_chflowerbaddie(arg0)) {
+                    func_80102424(arg0, arg0->unk64_20 ? 4 : 1);
+                } else {
+                    func_80102424(arg0, arg0->unk64_20 ? 3 : 2);
+                }
+            }
+            break;
+    }
+}
+
+s32 func_80800380_chflowerbaddie(Actor* arg0, s32 msg, s32 arg2)
+{
+    s32 i;
+    s16 ids[18];
+    Actor* exploder;
+    Unk80132ED0* other;
+    f32 pos[3];
+
+    switch (msg) {
+        case 0x3E:
+            arg0->unk58 = 1.0f;
+            break;
+
+        case 0x3F:
+            if (arg0->unk70_10 != 5 && !arg0->unk78_2) {
+                _subaddieaudioloop_entrypoint_2(arg0);
+                func_80102424(arg0, 5);
+                arg0->unk58 = 1.0f;
+            }
+            break;
+
+        case 0x40:
+            other = *(Unk80132ED0**)&arg2;
+            _chexploder_entrypoint_4(arg0, &other->unk0->unk4, 4);
+            _subaddieaudioloop_entrypoint_2(arg0);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800CC0_chflowerbaddie);
+            break;
+
+        case 0x90:
+            exploder = func_80106790(func_80101080());
+            for (i = 0x44; i < 0x53; i++) {
+                ids[i - 0x44] = i;
+            }
+            ids[i++ - 0x44] = 0x5B;
+            ids[i++ - 0x44] = 0x5C;
+            ids[i - 0x44] = -1;
+            _chexploder_entrypoint_9(exploder, 2, 0);
+            _chexploder_entrypoint_9(exploder, 3, 0);
+            _chexploder_entrypoint_9(exploder, 4, 1);
+            _chexploder_entrypoint_9(exploder, 5, 2);
+            _chexploder_entrypoint_9(exploder, 6, 1);
+            _chexploder_entrypoint_10(exploder, ids);
+            _chexploder_entrypoint_6(exploder, 600.0f, 800.0f);
+            _chexploder_entrypoint_7(exploder, -800.0f, -600.0f);
+            _chexploder_entrypoint_8(exploder, 80.0f, 160.0f);
+            func_808006A0_chflowerbaddie(arg0);
+            if (!func_80107070(arg0, 3)) {
+                actor_mark_delete(arg0);
+            }
+            break;
+
+        case EVENT_95_ACTOR_SPAWNED:
+            _subaddierouteDll_entrypoint_1(arg0);
+            break;
+
+        case 0x38:
+            func_80101074(D_80800BCC_chflowerbaddie);
+            return 6;
+
+        case 0x97:
+            ml_vec3f_assign_value(pos, 0.0f, 300.0f, 0.0f);
+            func_80101010(pos);
+            break;
+
+        case 2:
+            if (!_subaddieDll_entrypoint_3(arg0)) {
+                func_80107070(arg0, 1);
+                arg0->unk64_20 = FALSE;
+            }
+            break;
+
+        default:
+            return FALSE;
+    }
+    return TRUE;
+}
+
+void func_80800610_chflowerbaddie(Actor* arg0, GraphicsBuffers* arg1)
+{
+    func_800DF744(3, arg0->unk64_20 ? 1 : 0);
+    func_800DF744(4, arg0->unk64_20 ? 2 : 1);
+    func_800DF744(5, 1);
+    func_800DF744(6, 0);
+    func_80101870(arg0, arg1);
+}
+
+void func_808006A0_chflowerbaddie(Actor* arg0)
+{
+    f32 pos[3];
+    s32 fx;
+
+    func_80103DFC(arg0, pos);
+    fx = func_800B53A4(1);
+    func_800BABB8(fx, pos, pos, arg0->scale, D_80800CCC_chflowerbaddie);
+    func_800BABB8(fx, pos, pos, arg0->scale, D_80800D18_chflowerbaddie);
+    func_800BA22C(fx, 1);
+    fx = func_800B53A4(2);
+    func_800BABB8(fx, pos, pos, arg0->scale, D_80800CCC_chflowerbaddie);
+    func_800BABB8(fx, pos, pos, arg0->scale, D_80800CF0_chflowerbaddie);
+    func_800BA22C(fx, 2);
+    fx = func_800B53A4(4);
+    func_800BABB8(fx, pos, pos, arg0->scale, D_80800CCC_chflowerbaddie);
+    func_800BABB8(fx, pos, pos, arg0->scale, D_80800D04_chflowerbaddie);
+    func_800BA22C(fx, 4);
+    arg0->unk64_20 = FALSE;
+}
+
+s32 func_808007F0_chflowerbaddie(Actor* arg0)
+{
+    if (arg0->unk58 > 0.0f) {
+        return FALSE;
+    }
+    if (arg0->unk64_29) {
+        return TRUE;
+    }
+    if (func_801072A8(arg0)) {
+        return FALSE;
+    }
+    if (!_subaddierouteDll_entrypoint_4(arg0)) {
+        return FALSE;
+    }
+    if (!func_8010C9FC(arg0->position, 1000, 500, -50)) {
+        return FALSE;
+    }
+    if (!func_8010C668(arg0, arg0->position, 1000.0f, -200.0f)) {
+        return FALSE;
+    }
+    return _suchase_entrypoint_0() == arg0->unk0;
+}
+
+s32 func_808008D4_chflowerbaddie(Actor* arg0)
+{
+    if (arg0->unk64_29) {
+        return FALSE;
+    }
+    if (!_subaddierouteDll_entrypoint_4(arg0)) {
+        return FALSE;
+    }
+    if (!func_8010C9FC(arg0->position, 1000, 500, -50)) {
+        return TRUE;
+    }
+    if (!func_8010C668(arg0, arg0->position, 1000.0f, -200.0f)) {
+        return TRUE;
+    }
+    return _suchase_entrypoint_0() != arg0->unk0;
+}
+
+void func_80800980_chflowerbaddie(Actor* arg0, f32* frames)
+{
+    if (func_80101E4C(arg0, frames)) {
+        if (arg0->unk5F == 0) {
+            arg0->unk5F = _subaddieaudioquick_entrypoint_1(arg0, arg0->position);
+            func_800C4350(arg0->unk5F, arg0->position, D_80800D28_chflowerbaddie);
+        }
+        func_800C3BDC(arg0->unk5F);
+    }
+}
+
+s32 func_808009F0_chflowerbaddie(Actor* arg0, FlowerBaddieRoute* route, f32 arg2)
+{
+    f32 dt;
+    f32 joy;
+
+    dt = time_getDelta();
+    if (arg0->unk64_29) {
+        joy = _subaddiejoy_entrypoint_9(arg0, &arg0->unk54, 3);
+        func_80102B2C(arg0, dt * 120.0f);
+        func_8010C3A8(arg0, 0x205025, joy * arg2);
+    } else {
+        if (_subaddierouteDll_entrypoint_4(arg0)) {
+            arg0->unk54 = func_80102D78(arg0, FLOWERBADDIE_DATA(arg0)->target);
+            _subaddierouteDll_entrypoint_7(arg0, route, arg0->rotation[1], arg0->unk54, 350.0f, 0x5000);
+            route->unkC = route->unk6;
+        }
+        func_80102B2C(arg0, dt * 120.0f);
+        func_8010C3A8(arg0, 0x5325, arg2);
+    }
+    if (func_808008D4_chflowerbaddie(arg0)) {
+        _subaddieaudioloop_entrypoint_2(arg0);
+        func_80102424(arg0, 4);
+        return FALSE;
+    }
+    return TRUE;
+}

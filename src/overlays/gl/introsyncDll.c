@@ -1,15 +1,7 @@
-// Intro timing sync. Most likely it busy-waits until real time matches the scripted time of the
-// current step, so the intro stays in step with its music, and returns the scaled delta time.
-#include "common.h"
+#include "gl/introsyncDll.h"
 
-extern s32 D_808004A0_glintrosyncDll;
-extern s32 D_808004A8_glintrosyncDll;
-extern s32 D_808004B0_glintrosyncDll;
-extern s32 D_808004B8_glintrosyncDll[];
-extern u8 D_80127194[];
-extern s32 func_800C954C(void);
-extern f32 time_getDelta(void);
-extern f32 func_800D9004(void);
+extern IntroSyncState D_80127194;
+
 typedef struct {
     f32 pad0;
     f32 pad4;
@@ -18,19 +10,11 @@ typedef struct {
     u8 flag;
 } IntroSync90;
 typedef struct {
-    s32 key;
-    f32 value;
-} IntroKey90;
-extern IntroKey90 D_808004F8_glintrosyncDll[27];
-extern s32 _gcsectionDll_entrypoint_4(void);
-extern f32 D_808004A4_glintrosyncDll[][2];
-typedef struct {
     s32 a;
     s32 idx;
     f32 f;
 } IntroSyncCtx;
 extern IntroSyncCtx D_801275D0;
-
 typedef struct {
     f32 pad0;
     f32 pad4;
@@ -38,64 +22,50 @@ typedef struct {
     f32 val;
 } IntroSync78;
 
-s32 func_80800000_glintrosyncDll(s32 seq_id)
-{
-    s8 *entry;
-    s32 index;
+u32 func_808000BC_glintrosyncDll(u32 start);
+void glintrosyncDll_entrypoint_1(void);
+void glintrosyncDll_entrypoint_4(f32 delta);
+void glintrosyncDll_entrypoint_6(s32 map_id);
 
-    if (seq_id == D_808004A0_glintrosyncDll) {
-        return 0;
+IntroSyncEntry D_808004A0_glintrosyncDll[11] = {{168, 64.6f}, {162, 118.0f}, {169, 152.0f}, {163, 180.25f}, {170, 252.0f}, {164,
+    292.15f}, {171, 435.25f}, {165, 4.6e+02f}, {172, 473.5f}, {166, 508.0f}, {167,
+    566.0f}};
+IntroSyncEntry D_808004F8_glintrosyncDll[27] = {{161, 1.02f}, {168, 0.94f}, {162, 0.98f}, {169, 0.98f}, {163, 0.88f}, {170, 0.9f},
+    {164, 0.92f}, {171, 1.0f}, {165, 0.95f}, {172, 1.0f}, {166, 0.89f}, {167, 0.97f},
+    {398, 1.0f}, {396, 1.0f}, {399, 0.95f}, {400, 0.8f}, {382, 0.95f}, {397, 0.95f},
+    {404, 0.95f}, {407, 0.95f}, {408, 0.95f}, {409, 0.95f}, {405, 0.95f}, {403, 0.9f},
+    {402, 0.94f}, {401, 1.0f}, {406, 1.0f}};
+
+s32 func_80800000_glintrosyncDll(s32 map)
+{
+    s32 i;
+
+    for (i = 0; i < 11; i++) {
+        if (map == D_808004A0_glintrosyncDll[i].map) {
+            return i;
+        }
     }
-    if (seq_id == D_808004A8_glintrosyncDll) {
-        return 1;
-    }
-    entry = &D_808004B8_glintrosyncDll;
-    index = 3;
-    if (seq_id == D_808004B0_glintrosyncDll) {
-        return 2;
-    }
-loop_7:
-    if (seq_id == *(s32 *) ((s8 *) entry + 0)) {
-        return index;
-    }
-    if (seq_id == *(s32 *) ((s8 *) entry + 0x8)) {
-        return index + 1;
-    }
-    if (seq_id == *(s32 *) ((s8 *) entry + 0x10)) {
-        return index + 2;
-    }
-    if (seq_id == *(s32 *) ((s8 *) entry + 0x18)) {
-        return index + 3;
-    }
-    index += 4;
-    entry += 0x20;
-    if (index == 0xB) {
-        return -1;
-    }
-    goto loop_7;
+    return -1;
 }
 
-// Microseconds since the sequence start was recorded.
-u32 func_808000BC_glintrosyncDll(s32 seq_id)
+u32 func_808000BC_glintrosyncDll(u32 start)
 {
-    s32 delta;
     u32 now;
+    s32 diff;
 
     now = osGetCount();
-    if (now >= *(u32 *) (D_80127194 + 0x43C)) {
-        delta = now - *(u32 *) (D_80127194 + 0x43C);
+    if (now >= D_80127194.startCount) {
+        diff = now - D_80127194.startCount;
     } else {
-        delta = (0xFFFFFFFFU - *(u32 *) (D_80127194 + 0x43C)) + now + 1;
+        diff = now - D_80127194.startCount;
     }
-    return (u32) ((f32) delta * 0.0213333331f);
+    return diff * 0.021333333f;
 }
 
-int glintrosyncDll_entrypoint_0(s32 seq_id)
+void glintrosyncDll_entrypoint_0(s32 map)
 {
-    s32 index;
-    ((int *) D_80127194)[0x10F] = osGetCount();
-    index = func_80800000_glintrosyncDll(seq_id);
-    ((int *) D_80127194)[0x110] = index;
+    D_80127194.startCount = osGetCount();
+    D_80127194.cue = func_80800000_glintrosyncDll(map);
 }
 
 // Busy-waits until real time catches up with the scripted time of the current step.
@@ -105,7 +75,7 @@ void glintrosyncDll_entrypoint_1(void)
     if (step >= 0) {
         f32 target_time;
         u32 target_us;
-        target_time = D_808004A4_glintrosyncDll[step][0] - D_801275D0.f;
+        target_time = D_808004A0_glintrosyncDll[step].value - D_801275D0.f;
         target_time = target_time * 1000000.0f;
         target_us = target_time < 0.0f ? 0 : (u32) target_time;
         while (func_808000BC_glintrosyncDll(D_801275D0.a) < target_us) {
@@ -114,14 +84,14 @@ void glintrosyncDll_entrypoint_1(void)
     }
 }
 
-void glintrosyncDll_entrypoint_2(f32 value)
+void glintrosyncDll_entrypoint_2(f32 time)
 {
-    *(f32 *) ((u8 *) (u8 *) D_80127194 + 0x444) = value;
+    D_80127194.time = time;
 }
 
-float glintrosyncDll_entrypoint_3()
+f32 glintrosyncDll_entrypoint_3(void)
 {
-    return ((f32 *) D_80127194)[0x111];
+    return D_80127194.time;
 }
 
 // Advances the intro clock; the speed factor drops to 0.86 from 364.5 s on.
@@ -134,20 +104,19 @@ void glintrosyncDll_entrypoint_4(f32 delta)
     (*(IntroSync78 *) &D_801275D0).time = time + delta;
 }
 
-// Scaled frame delta time.
 f32 glintrosyncDll_entrypoint_5(void)
 {
     if (func_800C954C()) {
-        return *(f32 *) (D_80127194 + 0x448) * time_getDelta();
+        return time_getDelta() * D_80127194.speed;
     }
-    return *(f32 *) (D_80127194 + 0x448) * func_800D9004();
+    return func_800D9004() * D_80127194.speed;
 }
 
 void glintrosyncDll_entrypoint_6(s32 map_id)
 {
     s32 i;
 
-    if (_gcsectionDll_entrypoint_4() == 0xD) {
+    if (_gcsectionDll_entrypoint_4(map_id) == 0xD) {
         (*(IntroSync90 *) &D_801275D0).flag = 1;
     } else {
         (*(IntroSync90 *) &D_801275D0).flag = 0;
@@ -155,25 +124,10 @@ void glintrosyncDll_entrypoint_6(s32 map_id)
     (*(IntroSync90 *) &D_801275D0).val = 1.0f;
     if ((*(IntroSync90 *) &D_801275D0).flag) {
         for (i = 0; i < 27; i++) {
-            if (map_id == D_808004F8_glintrosyncDll[i].key) {
+            if (map_id == D_808004F8_glintrosyncDll[i].map) {
                 (*(IntroSync90 *) &D_801275D0).val = D_808004F8_glintrosyncDll[i].value;
                 break;
             }
         }
     }
 }
-
-s32 D_808004A0_glintrosyncDll = 0xA8;
-f32 D_808004A4_glintrosyncDll[1][2] = {64.6f, 2.27e-43f};
-static u32 D_808004A4_glintrosyncDll_rest[1] = {0x42EC0000};
-s32 D_808004B0_glintrosyncDll = 0xA9;
-static u32 D_808004B0_glintrosyncDll_rest[1] = {0x43180000};
-s32 D_808004B8_glintrosyncDll[16] = {0xA3, 0x43344000, 0xAA, 0x437C0000, 0xA4, 0x43921333,
-                                     0xAB, 0x43D9A000, 0xA5, 0x43E60000, 0xAC, 0x43ECC000,
-                                     0xA6, 0x43FE0000, 0xA7, 0x440D8000};
-IntroKey90 D_808004F8_glintrosyncDll[27] = {
-    0xA1,  1.02f, 0xA8,  0.94f, 0xA2,  0.98f, 0xA9,  0.98f, 0xA3,  0.88f, 0xAA,
-    0.9f,  0xA4,  0.92f, 0xAB,  1.0f,  0xA5,  0.95f, 0xAC,  1.0f,  0xA6,  0.89f,
-    0xA7,  0.97f, 0x18E, 1.0f,  0x18C, 1.0f,  0x18F, 0.95f, 0x190, 0.8f,  0x17E,
-    0.95f, 0x18D, 0.95f, 0x194, 0.95f, 0x197, 0.95f, 0x198, 0.95f, 0x199, 0.95f,
-    0x195, 0.95f, 0x193, 0.9f,  0x192, 0.94f, 0x191, 1.0f,  0x196, 1.0f};

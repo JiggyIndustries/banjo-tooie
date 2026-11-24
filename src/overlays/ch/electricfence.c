@@ -1,176 +1,125 @@
-// Probably the electric fence: crackles with random spark arcs and shocks the player on contact.
-// Its zap effect and spark-arc helper are reused by about nine other actors.
-#include "common.h"
+#include "ch/electricfence.h"
 
-extern int D_808004C0_chelectricfence[];
-extern void func_800BBCB8(s32, s32, float, s32, void *);
-extern void _subaddieaudioquick_entrypoint_2(s32, s32, void *);
-extern s32 func_800C8A98(void);
-extern void func_800C8CB8(s32, s32);
-extern void func_800C8E84(s32, void *);
-extern void func_800C8E54(s32, s32, s32);
-extern void _chlightfader_entrypoint_1(s32, s32, int);
-extern void *D_80800558_chelectricfence;
-extern void *D_8080051C_chelectricfence;
-extern void *D_8080058C_chelectricfence;
-extern void *D_80800598_chelectricfence;
-extern u8 D_808005A4_chelectricfence[];
-extern s32 rand_percentChance(f32);
-extern f32 rand_fBounded(f32, f32);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void func_800EF934(f32 *, f32 *, f32);
-extern void ml_vec3f_set_length(f32 *, f32);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern void func_800BABB8(s32, void *, s32, f32, void *);
-extern void func_800BA8F8(s32, f32, f32);
-extern u8 D_80800508_chelectricfence[];
-extern f32 func_800EC75C(void *, f32 *);
+void func_80800060_chelectricfence(Actor* arg0);
+void func_8080000C_chelectricfence(Actor* arg0);
+s32 func_8080010C_chelectricfence(Actor* arg0, s32 arg1, s32 arg2);
 
-// Fence actor: init, update and hit/visibility messages.
-int *chelectricfence_entrypoint_0()
+ActorData D_808004C0_chelectricfence = {817, 979, 0x79D, 1, NULL, func_80800060_chelectricfence, func_80105834, func_80101870,
+    0x1770, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_chelectricfence,
+    func_80107C2C, {{-32768, 8192}}, func_8080010C_chelectricfence, 0, 0};
+s32 D_80800508_chelectricfence[5] = {0x1305B7, 0xE00F3, 0x10C0019, 0x164650, 0};
+s32 D_8080051C_chelectricfence[1] = {0x1D09CD};
+static u32 D_8080051C_chelectricfence_rest[14] = {
+    0x1BFC18,  0xFCE0002D, 0x12C0190, 0xE0014,  0x140016, 0x11000018, 0x1,
+    0xA000F00, 0x220040,   0x590019,  0x330015, 0xCC,     0x2B0119,   0x14C0000};
+s32 D_80800558_chelectricfence[1] = {0x1D09DD};
+static u32 D_80800558_chelectricfence_rest[12] = {0x2D000A,   0x1E000E, 0x140014,  0x20C0C0,
+                                                  0xC0C00016, 0x80022,  0xCC0100,  0x1330166,
+                                                  0x150000,   0x99002B, 0x119014C, 0x0};
+s32 D_8080058C_chelectricfence[1] = {0x1304B0};
+static u32 D_8080058C_chelectricfence_rest[2] = {0xA014C, 0x180000};
+u32 D_80800598_chelectricfence[3] = {0xE0, 0xE0, 0xFF};
+s32 D_808005A4_chelectricfence[15] = {0x34001D, 0x9CD0016, 0x12000018, 4, 0x1E002300, 0x220040, 0x590019, 0x330015, 0x1900E6,
+    0x10000, 0, 0, 0, 0, 0};
+
+ActorData* chelectricfence_entrypoint_0()
 {
     return &D_808004C0_chelectricfence;
 }
 
-// Switches the fence off at the Saucer of Peril map (0x124).
-int func_8080000C_chelectricfence(s32 actor)
+void func_8080000C_chelectricfence(Actor* arg0)
 {
-    if (map_getCurrent() == 0x124) {
-        func_8010A624(actor);
-        actor_disableCollision(actor);
+    if (map_getCurrent() == MAP_124_WW_SAUCER_OF_PERIL)
+    {
+        func_8010A624(arg0);
+        actor_disableCollision(arg0);
     }
-    func_80104004(actor, actor + 0x18, actor + 0x28);
+    func_80104004(arg0, (f32*)&arg0->actorData[0], (f32*)&arg0->actorData[4]);
 }
 
-void chelectricfence_entrypoint_2();
-
-void func_80800060_chelectricfence(Actor *actor)
+void func_80800060_chelectricfence(Actor* arg0)
 {
-    if (timer_reachedZero(&actor->unk58))
-        actor_enableCollision(actor);
-    _subaddieaudioloop_entrypoint_5(actor, actor->position, actor->unk70_10 == 1, -1,
-                                    D_80800508_chelectricfence);
-    if (actor->unk70_10 == 1 && actor->unk7C_12 && rand_percentChance(0.2f)) {
-        chelectricfence_entrypoint_2(actor, (f32 *) &actor->actorData[0],
-                                     (f32 *) &actor->actorData[4]);
+    if (timer_reachedZero(&arg0->unk58))
+    {
+        actor_enableCollision(arg0);
+    }
+    _subaddieaudioloop_entrypoint_5(arg0, arg0->position, arg0->unk70_10 == 1, -1, D_80800508_chelectricfence);
+    if (arg0->unk70_10 == 1 && arg0->unk7C_12 && rand_percentChance(0.2f))
+    {
+        chelectricfence_entrypoint_2(arg0, (f32*)&arg0->actorData[0], (f32*)&arg0->actorData[4]);
     }
 }
 
-void chelectricfence_entrypoint_1();
-
-s32 func_8080010C_chelectricfence(Actor *actor, s32 message, u32 *data)
+s32 func_8080010C_chelectricfence(Actor* arg0, s32 arg1, s32 arg2)
 {
-    f32 hit_pos[3];
-    u32 *hit;
+    f32 sp2C[3];
+    Unk80132ED0* marker;
 
-    switch (message) {
-        case 0x3F:
-            hit = *(u32 **) &data;
-            func_800EC75C(hit, hit_pos);
-            chelectricfence_entrypoint_1((s32) actor, (s32) hit_pos);
-            actor->unk58 = 0.2f;
-            actor_disableCollision(actor);
-            if (hit[0x24 / 4] >> 22 == 0) {
-            }
-            break;
-        case 0x95:
-            actor_setCollision(actor, func_800F6438(character_getActiveIndex()) &&
-                                       !character_includedInTransformMask(character_getActiveIndex(), 0x8000));
-            break;
-        default:
-            return 0;
+    switch (arg1)
+    {
+    case 0x3F:
+        marker = *(Unk80132ED0**)&arg2;
+        func_800EC75C(marker, sp2C);
+        chelectricfence_entrypoint_1(arg0, sp2C);
+        arg0->unk58 = 0.2f;
+        actor_disableCollision(arg0);
+        if (marker->unk24_22 == 0)
+        {
+            return 1;
+        }
+        break;
+    case EVENT_95_ACTOR_SPAWNED:
+        actor_setCollision(arg0, func_800F6438(character_getActiveIndex()) && !character_includedInTransformMask(character_getActiveIndex(), 0x8000));
+        break;
+    default:
+        return 0;
     }
     return 1;
 }
 
-// Reusable zap burst (particles, sound, light) and spark arc between two box corners.
-// Shared electric zap effect: spark bursts, sound and a fading light.
-void chelectricfence_entrypoint_1(s32 actor, s32 pos)
+void chelectricfence_entrypoint_1(Actor* arg0, f32* arg1)
 {
     s32 light;
-    s32 light_id;
 
-    func_800BBCB8(pos, pos, 1.0f, 3, &D_80800558_chelectricfence);
-    func_800BBCB8(pos, pos, 1.0f, 12, &D_8080051C_chelectricfence);
-    _subaddieaudioquick_entrypoint_2(actor, pos, &D_8080058C_chelectricfence);
-    light_id = func_800C8A98();
-    light = light_id;
-    func_800C8CB8(light_id, pos);
-    func_800C8E84(light, &D_80800598_chelectricfence);
-    func_800C8E54(light, 0x43960000, 0x44160000);
-    _chlightfader_entrypoint_1(light, 0x3F4CCCCD, 5);
+    func_800BBCB8(arg1, arg1, 1.0f, 3, D_80800558_chelectricfence);
+    func_800BBCB8(arg1, arg1, 1.0f, 0xC, D_8080051C_chelectricfence);
+    _subaddieaudioquick_entrypoint_2(arg0, arg1, D_8080058C_chelectricfence);
+    light = func_800C8A98();
+    func_800C8CB8(light, arg1);
+    func_800C8E84(light, D_80800598_chelectricfence);
+    func_800C8E54(light, 300.0f, 600.0f);
+    _chlightfader_entrypoint_1(light, 0.8f, 5);
 }
 
-// Spark arc between two random points on the fence bounding box.
-void chelectricfence_entrypoint_2(Actor *actor, f32 *box_min, f32 *box_max)
+void chelectricfence_entrypoint_2(Actor* arg0, f32* arg1, f32* arg2)
 {
-    f32 from[3];
-    f32 to[3];
-    f32 dir[3];
+    f32 sp5C[3];
+    f32 sp50[3];
+    f32 sp44[3];
     f32 z;
-    s32 emitter;
+    s32 particle;
     f32 scale;
 
-    z = rand_percentChance(0.5f) ? box_min[2] : box_max[2];
-    ml_vec3f_assign_value(from, rand_fBounded(box_min[0], box_max[0]),
-                  rand_fBounded(box_min[1], box_max[1]), z);
-    ml_vec3f_assign_value(to, rand_fBounded(box_min[0], box_max[0]),
-                  rand_fBounded(box_min[1], box_max[1]), z);
-    func_800EF934(from, from, actor->rotation[1]);
-    ml_vec3f_add(from, actor->position);
-    func_800EF934(to, to, actor->rotation[1]);
-    ml_vec3f_add(to, actor->position);
-    ml_getdiff_vec3f(dir, to, from);
-    ml_vec3f_set_length(dir, 400.0f);
-    scale = ml_vec3f_distance(to, from) / 500.0f;
-    emitter = func_800B5BE4(0x12);
-    func_800BABB8(emitter, from, 0, 1.8f, D_808005A4_chelectricfence);
-    func_800BA930(emitter, (s16) dir[0], (s16) dir[1], (s16) dir[2], (s16) dir[0],
-                  (s16) dir[1], (s16) dir[2]);
-    func_800BA8F8(emitter, scale, scale);
-    func_800BA22C(emitter, 1);
+    if (rand_percentChance(0.5f))
+    {
+        z = arg1[2];
+    }
+    else
+    {
+        z = arg2[2];
+    }
+    ml_vec3f_assign_value(sp5C, rand_fBounded(arg1[0], arg2[0]), rand_fBounded(arg1[1], arg2[1]), z);
+    ml_vec3f_assign_value(sp50, rand_fBounded(arg1[0], arg2[0]), rand_fBounded(arg1[1], arg2[1]), z);
+    func_800EF934(sp5C, sp5C, arg0->rotation[1]);
+    ml_vec3f_add(sp5C, arg0->position);
+    func_800EF934(sp50, sp50, arg0->rotation[1]);
+    ml_vec3f_add(sp50, arg0->position);
+    ml_getdiff_vec3f(sp44, sp50, sp5C);
+    ml_vec3f_set_length(sp44, 400.0f);
+    scale = ml_vec3f_distance(sp50, sp5C) / 500.0f;
+    particle = func_800B5BE4(0x12);
+    func_800BABB8(particle, sp5C, NULL, 1.8f, D_808005A4_chelectricfence);
+    func_800BA930(particle, sp44[0], sp44[1], sp44[2], sp44[0], sp44[1], sp44[2]);
+    func_800BA8F8(particle, scale, scale);
+    func_800BA22C(particle, 1);
 }
-
-// TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file and
-// IDO's assembler schedules them differently otherwise. Values are taken from the ROM.
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-int D_808004C0_chelectricfence[18] = {0x33103D3,
-                                      0x79D0001,
-                                      0x0,
-                                      (u32) func_80800060_chelectricfence,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x17700000,
-                                      0x0,
-                                      0x0,
-                                      0xC00,
-                                      0x0,
-                                      (u32) func_80108ED0,
-                                      0x0,
-                                      (u32) func_8080000C_chelectricfence,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFE000,
-                                      (u32) func_8080010C_chelectricfence,
-                                      0x0};
-u8 D_80800508_chelectricfence[20] = {0x0, 0x13, 0x5, 0xB7, 0x0,  0xE,  0x0, 0xF3, 0x1, 0xC,
-                                     0x0, 0x19, 0x0, 0x16, 0x46, 0x50, 0x0, 0x0,  0x0, 0x0};
-void *D_8080051C_chelectricfence = (void *) 0x001D09CD;
-static u32 D_8080051C_chelectricfence_rest[14] = {
-    0x1BFC18,  0xFCE0002D, 0x12C0190, 0xE0014,  0x140016, 0x11000018, 0x1,
-    0xA000F00, 0x220040,   0x590019,  0x330015, 0xCC,     0x2B0119,   0x14C0000};
-void *D_80800558_chelectricfence = (void *) 0x001D09DD;
-static u32 D_80800558_chelectricfence_rest[12] = {0x2D000A,   0x1E000E, 0x140014,  0x20C0C0,
-                                                  0xC0C00016, 0x80022,  0xCC0100,  0x1330166,
-                                                  0x150000,   0x99002B, 0x119014C, 0x0};
-void *D_8080058C_chelectricfence = (void *) 0x001304B0;
-static u32 D_8080058C_chelectricfence_rest[2] = {0xA014C, 0x180000};
-void *D_80800598_chelectricfence = (void *) 0x000000E0;
-static u32 D_80800598_chelectricfence_rest[2] = {0xE0, 0xFF};
-u8 D_808005A4_chelectricfence[60] = {
-    0x0, 0x34, 0x0, 0x1D, 0x9, 0xCD, 0x0,  0x16, 0x12, 0x0, 0x0,  0x18, 0x0,  0x0, 0x0,
-    0x4, 0x1E, 0x0, 0x23, 0x0, 0x0,  0x22, 0x0,  0x40, 0x0, 0x59, 0x0,  0x19, 0x0, 0x33,
-    0x0, 0x15, 0x0, 0x19, 0x0, 0xE6, 0x0,  0x1,  0x0,  0x0, 0x0,  0x0,  0x0,  0x0, 0x0,
-    0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0,  0x0,  0x0, 0x0};

@@ -1,5 +1,3 @@
-// Seems to mix actor-triggered prop volumes, a 9-slot gameplay timer table with HUD display,
-// and the underwater air meter built on timer slot 1 (water types, drain, refill, drowning).
 #include "core2/1EA78C0.h"
 
 typedef struct {
@@ -20,7 +18,6 @@ extern s32 func_800E9DD4(void *);
 extern s32 _gspropctrl_entrypoint_0(PropCDFD0 *);
 extern s32 _gspropctrl_entrypoint_1(PropCDFD0 *, s32 *);
 extern void func_800D5318(PropCDFD0 *, ActorCDFD0 *);
-extern u16 D_8011AA10[7][2];
 extern void func_800DAA8C(void *, s32, s32);
 extern void func_800BE52C(s32 *, s32 *);
 extern void func_800DAAF8();
@@ -57,7 +54,6 @@ typedef struct {
 typedef struct {
     s16 hud_id, has_tick_sfx, gate_flags;
 } LocalConfig_800CE628;
-extern LocalConfig_800CE628 D_8011AA30[];
 extern s32 func_800EA09C(void);
 extern s32 func_800DB9B0(void);
 extern f32 func_800D9004(void);
@@ -87,7 +83,6 @@ typedef struct {
     u8 pad_0[0x120];
     u8 sfx_handle, tick_sfx_on;
 } AudioCEC94;
-extern s16 D_8011AA68[];
 extern void func_800FC6B0(u32);
 extern void func_800FC74C(u32);
 extern void func_800FCD14(s32, s32);
@@ -112,7 +107,6 @@ typedef struct {
     u8 pad_D[3];
     f32 saved_air;
 } StateCEF7C;
-StateCEF7C D_8012B160;
 typedef struct {
     s32 pad_0;
     s16 unk_4, unk_6;
@@ -143,7 +137,6 @@ typedef struct {
     u8 pad_E[2];
     f32 unk_10;
 } LocalConfig_800CF734;
-extern LocalConfig_800CF734 D_8011AA80[];
 int func_800CE1A8();
 int func_800CE21C();
 void func_800CEC94();
@@ -151,22 +144,62 @@ void func_800CEC94();
 s32 func_800CF580();
 // Water type on top of the air stack, 0 if none.
 s32 func_800CF640();
-f32 func_800CF67C();
-// Air capacity: 10 with flag 0x1BF (upgraded air), else 6.
-// Matching: the "| 0" in the return is needed for the match.
-int func_800CF6D0();
 void func_800CF734();
 
+u8 *func_800CE3E0();
+void func_800CE3F4(void *timer, s32 slot);
+void func_800CE438();
+void func_800CE49C(u8 *timer, s32 slot, s32 update_hud);
+s32 func_800CE59C(s32 slot, s32 cond_4, s32 cond_1, s32 cond_2, s32 cond_8);
+void func_800CE628(void);
+void func_800CE83C(s32 slot, s32 paused);
+int func_800CE980(s32 slot, f32 time, s32 skip_hud);
+int func_800CE9E8(s32 slot, s32 display);
+f32 func_800CEA60();
+s32 func_800CEB08(f32 *timer, f32 threshold);
+int func_800CEB54(s32 slot, f32 threshold);
+int func_800CEB80(s32 slot, s32 value);
+f32 func_800CEF00(s32 water_type);
+f32 func_800CEF48(s32 water_type);
+void func_800CF01C(void);
+void func_800CF160(f32 interval, s32 damage_arg);
+void func_800CF184();
+void func_800CF190(void);
+void func_800CF264(void);
+void func_800CF40C(s32 amount);
+
+StateCEF7C D_8012B160;
 // TU-NOTE: .rodata starts with these 16-byte constants (formerly asm/data/core2/1EA78C0.rodata.s);
 // the zero words belong to the object, as the ROM alignment shows.
 const struct {
     f32 x;
     f32 pad[3];
 } D_801259B0 = {1.4142135f};
+// TU-NOTE: .data is defined here in C, values taken from the ROM (formerly asm/data/core2/1EA78C0.data.s).
+// Linker symbols inside these objects (undefined_syms.us.txt): D_8011AA12 = D_8011AA10 + 0x2,
+// D_8011AA14 = +0x4, D_8011AA16 = +0x6, D_8011AA18 = +0x8, D_8011AA1A = +0xA,
+// D_8011AA34 = D_8011AA30 + 0x4, D_8011AA8E = D_8011AA80 + 0xE.
+u16 D_8011AA10[7][2] = {0x0, 0x0,   0x15D, 0x1,   0x26C, 0x2,   0x26D,
+                        0x3, 0x26E, 0x4,   0x26F, 0x5,   0x270, 0x6};
+static u32 D_8011AA10_rest[1] = {0x0};
+LocalConfig_800CE628 D_8011AA30[9] = {0xCC,  0x0, 0xF, 0xCD,  0x0, 0xC, 0xCE, 0x0, 0xC,
+                                      0xC9,  0x0, 0xC, 0xF4,  0x0, 0x4, 0xF6, 0x0, 0x4,
+                                      0x104, 0x0, 0x4, 0x117, 0x0, 0x0, 0xCC, 0x0, 0x0};
+s16 D_8011AA68[12] = {0x206, 0x13, 0x414, 0x1B, 0x2, 0x16, 0x7FFF, 0x0, 0x0, 0x0, 0x0, 0x0};
+LocalConfig_800CF734 D_8011AA80[8] = {
+    0x3D, 0xCC, 0xCC, 0xCD, 0x3, 0xE9, 0x46, 0x50, 0x3F, 0x99, 0x99, 0x9A, 0x0,  0x0, 0x0, 0.0f,
+    0x41, 0x20, 0x0,  0x0,  0x0, 0x46, 0x6D, 0x60, 0xBF, 0x80, 0x0,  0x0,  0x11, 0x0, 0x0, 2.0f,
+    0x40, 0xC0, 0x0,  0x0,  0x0, 0x46, 0x6D, 0x60, 0xBF, 0x80, 0x0,  0x0,  0x45, 0x0, 0x1, 2.0f,
+    0x40, 0x40, 0x0,  0x0,  0x0, 0x46, 0x6D, 0x60, 0xBF, 0x80, 0x0,  0x0,  0x45, 0x0, 0x1, 2.0f,
+    0x3F, 0x0,  0x0,  0x0,  0x0, 0x46, 0x6D, 0x60, 0xBF, 0x80, 0x0,  0x0,  0x45, 0x0, 0x1, 1.0f,
+    0x41, 0x70, 0x0,  0x0,  0x0, 0x46, 0x6D, 0x60, 0xBF, 0x80, 0x0,  0x0,  0x45, 0x0, 0x1, 3.0f,
+    0x41, 0x40, 0x0,  0x0,  0x0, 0x46, 0x6D, 0x60, 0xBF, 0x80, 0x0,  0x0,  0x45, 0x0, 0x1, 3.0f,
+    0x40, 0x0,  0x0,  0x0,  0x0, 0x46, 0x6D, 0x60, 0xBF, 0x80, 0x0,  0x0,  0x45, 0x0, 0x1, 2.0f};
+static u32 D_8011AA80_rest[4] = {0x40C00000, 0x466D60, 0xBF800000, 0x450001};
 
 // Group: actor-in-trigger-prop detection and per-map trigger-type presence bitset.
 // Dispatches to func_800D5318 for each trigger prop whose area contains the actor.
-void func_800CDFD0(ActorCDFD0 *actor)
+void func_800CDFD0(Unk80132ED0* actor)
 {
     s32 unused;
     s32 actor_pos[3];
@@ -177,12 +210,12 @@ void func_800CDFD0(ActorCDFD0 *actor)
     PropCDFD0 *prop;
     PropCDFD0 *props_end;
     void **cube;
-    trigger_type = func_800CE21C(actor->unk_24 >> 22);
+    trigger_type = func_800CE21C(((ActorCDFD0 *)actor)->unk_24 >> 22);
     if (trigger_type == -1)
         return;
     if (func_800DAB54(D_8012B020, trigger_type) != 1)
         return;
-    func_800EC370(actor, pos_s16);
+    func_800EC370(((ActorCDFD0 *)actor), pos_s16);
     actor_pos[0] = pos_s16[0];
     actor_pos[1] = pos_s16[1];
     actor_pos[2] = pos_s16[2];
@@ -195,14 +228,14 @@ void func_800CDFD0(ActorCDFD0 *actor)
                 if (prop_pos[1] - radius < actor_pos[1] && actor_pos[1] < prop_pos[1] + radius) {
                     if (prop->is_diamond) {
                         if (func_800CE1A8(actor_pos, prop_pos, radius)) {
-                            func_800D5318(prop, actor);
+                            func_800D5318(prop, ((ActorCDFD0 *)actor));
                         }
                     } else {
                         if (prop_pos[0] - radius < actor_pos[0] &&
                             actor_pos[0] < prop_pos[0] + radius &&
                             prop_pos[2] - radius < actor_pos[2] &&
                             actor_pos[2] < prop_pos[2] + radius) {
-                            func_800D5318(prop, actor);
+                            func_800D5318(prop, ((ActorCDFD0 *)actor));
                         }
                     }
                 }
@@ -421,13 +454,13 @@ void func_800CE83C(s32 slot, s32 paused)
     *(u8 *) (func_800CE3E0(slot) + 0x13) = paused;
 }
 
-void func_800CE864()
+void func_800CE864(s32 slot)
 {
-    s8 *timer = func_800CE3E0();
+    s8 *timer = func_800CE3E0(slot);
     timer[0x14] = 1;
 }
 
-void func_800CE88C(void *slot, s32 enable)
+void func_800CE88C(s32 slot, s32 enable)
 {
     s8 *timer;
 
@@ -441,7 +474,7 @@ void func_800CE88C(void *slot, s32 enable)
     }
 }
 
-void func_800CE8D8(void *slot, f32 time, s32 display)
+void func_800CE8D8(s32 slot, f32 time, s32 display)
 {
     S_CE8D8 *timer = func_800CE3E0(slot);
     timer->unk_15 = 0;
@@ -450,11 +483,11 @@ void func_800CE8D8(void *slot, f32 time, s32 display)
     timer->time = timer->prev_time = timer->max_time = time;
 }
 
-int func_800CE928(s32 slot, s32 callback, s32 callback_arg)
+void func_800CE928(s32 slot, void *callback, s32 callback_arg)
 {
     typedef struct {
         char pad_0[0x18];
-        s32 callback;
+        void *callback;
         s32 callback_arg;
     } Actor;
     Actor *timer;
@@ -463,9 +496,9 @@ int func_800CE928(s32 slot, s32 callback, s32 callback_arg)
     timer->callback_arg = callback_arg;
 }
 
-s32 func_800CE95C(void)
+void *func_800CE95C(s32 slot)
 {
-    return *(s32 *) ((s8 *) func_800CE3E0() + 0x18);
+    return *(void **) ((s8 *) func_800CE3E0(slot) + 0x18);
 }
 
 int func_800CE980(s32 slot, f32 time, s32 skip_hud)
@@ -495,7 +528,7 @@ int func_800CE9E8(s32 slot, s32 display)
     func_800CE438(timer, slot, display);
 }
 
-void func_800CEA38(s32 slot, int flag)
+void func_800CEA38(s32 slot, s32 flag)
 {
     s32 timer;
     timer = func_800CE3E0(slot);
@@ -508,22 +541,22 @@ f32 func_800CEA60()
     return *timer;
 }
 
-int func_800CEA84()
+s32 func_800CEA84(s32 slot)
 {
     s16 *timer;
-    timer = func_800CE3E0();
+    timer = func_800CE3E0(slot);
     return *(s16 *) ((s8 *) timer + 0xA);
 }
 
-s32 func_800CEAA8()
+s32 func_800CEAA8(s32 slot)
 {
-    return *(s8 *) ((s8 *) func_800CE3E0() + 0x12) > 0;
+    return *(s8 *) ((s8 *) func_800CE3E0(slot) + 0x12) > 0;
 }
 
-s32 func_800CEAD0(void)
+s32 func_800CEAD0(s32 slot)
 {
     f32 time;
-    time = func_800CEA60();
+    time = func_800CEA60(slot);
     return time == 0.0f;
 }
 
@@ -640,7 +673,7 @@ timer->sfx_active = tick_sfx || alarm_sfx;
 // Full air value for a water type.
 f32 func_800CEF00(s32 water_type)
 {
-    return ((E_CEF00 *) D_8011AA80)[water_type].unk_0 * (f32) func_800CF6D0(water_type);
+    return ((E_CEF00 *) D_8011AA80)[water_type].unk_0 * (f32) func_800CF6D0();
 }
 
 f32 func_800CEF48(s32 water_type)
@@ -654,7 +687,7 @@ void func_800CEF6C()
 }
 
 // Initializes the air meter on timer slot 1.
-s32 func_800CEF7C(void)
+void func_800CEF7C(void)
 {
     s32 capacity;
     s32 display;
@@ -888,19 +921,19 @@ f32 func_800CF67C(void)
     return func_800CEA60(1) / func_800CEF00(func_800CF640());
 }
 
-void func_800CF6B0()
+s32 func_800CF6B0(void)
 {
-    func_800CEA84(0x1);
+    return func_800CEA84(0x1);
 }
 
-int func_800CF6D0()
+s32 func_800CF6D0(void)
 {
     s32 capacity;
     capacity = flag_getValue(0x1BF) ? 0xA : 0x6;
     return capacity | 0;
 }
 
-int func_800CF700()
+void func_800CF700(void)
 {
     s32 capacity;
     flag_setValueTrue(0x1BF);
@@ -933,30 +966,8 @@ void func_800CF7F4(show) u32 show;
     }
 }
 
-int func_800CF840(s32 paused)
+void func_800CF840(s32 paused)
 {
     // Matching: "| 0" is needed for the match.
     func_800CE83C(1, paused | 0);
 }
-
-// TU-NOTE: .data is defined here in C, values taken from the ROM (formerly asm/data/core2/1EA78C0.data.s).
-// Linker symbols inside these objects (undefined_syms.us.txt): D_8011AA12 = D_8011AA10 + 0x2,
-// D_8011AA14 = +0x4, D_8011AA16 = +0x6, D_8011AA18 = +0x8, D_8011AA1A = +0xA,
-// D_8011AA34 = D_8011AA30 + 0x4, D_8011AA8E = D_8011AA80 + 0xE.
-u16 D_8011AA10[7][2] = {0x0, 0x0,   0x15D, 0x1,   0x26C, 0x2,   0x26D,
-                        0x3, 0x26E, 0x4,   0x26F, 0x5,   0x270, 0x6};
-static u32 D_8011AA10_rest[1] = {0x0};
-LocalConfig_800CE628 D_8011AA30[9] = {0xCC,  0x0, 0xF, 0xCD,  0x0, 0xC, 0xCE, 0x0, 0xC,
-                                      0xC9,  0x0, 0xC, 0xF4,  0x0, 0x4, 0xF6, 0x0, 0x4,
-                                      0x104, 0x0, 0x4, 0x117, 0x0, 0x0, 0xCC, 0x0, 0x0};
-s16 D_8011AA68[12] = {0x206, 0x13, 0x414, 0x1B, 0x2, 0x16, 0x7FFF, 0x0, 0x0, 0x0, 0x0, 0x0};
-LocalConfig_800CF734 D_8011AA80[8] = {
-    0x3D, 0xCC, 0xCC, 0xCD, 0x3, 0xE9, 0x46, 0x50, 0x3F, 0x99, 0x99, 0x9A, 0x0,  0x0, 0x0, 0.0f,
-    0x41, 0x20, 0x0,  0x0,  0x0, 0x46, 0x6D, 0x60, 0xBF, 0x80, 0x0,  0x0,  0x11, 0x0, 0x0, 2.0f,
-    0x40, 0xC0, 0x0,  0x0,  0x0, 0x46, 0x6D, 0x60, 0xBF, 0x80, 0x0,  0x0,  0x45, 0x0, 0x1, 2.0f,
-    0x40, 0x40, 0x0,  0x0,  0x0, 0x46, 0x6D, 0x60, 0xBF, 0x80, 0x0,  0x0,  0x45, 0x0, 0x1, 2.0f,
-    0x3F, 0x0,  0x0,  0x0,  0x0, 0x46, 0x6D, 0x60, 0xBF, 0x80, 0x0,  0x0,  0x45, 0x0, 0x1, 1.0f,
-    0x41, 0x70, 0x0,  0x0,  0x0, 0x46, 0x6D, 0x60, 0xBF, 0x80, 0x0,  0x0,  0x45, 0x0, 0x1, 3.0f,
-    0x41, 0x40, 0x0,  0x0,  0x0, 0x46, 0x6D, 0x60, 0xBF, 0x80, 0x0,  0x0,  0x45, 0x0, 0x1, 3.0f,
-    0x40, 0x0,  0x0,  0x0,  0x0, 0x46, 0x6D, 0x60, 0xBF, 0x80, 0x0,  0x0,  0x45, 0x0, 0x1, 2.0f};
-static u32 D_8011AA80_rest[4] = {0x40C00000, 0x466D60, 0xBF800000, 0x450001};

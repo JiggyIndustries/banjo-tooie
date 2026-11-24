@@ -1,118 +1,82 @@
-// Rubble blockage in Glitter Gulch Mine blown up by a linked TNT detonator: it explodes, emits
-// debris, sets its flag (0x7E + variant) and disappears.
-#include "common.h"
+#include "ch/tnt/blockage.h"
 
-extern int D_80800240_chtntblockage[];
-extern f32 time_getDelta(void);
-extern u8 D_80800288_chtntblockage[];
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern u8 D_8080029C_chtntblockage[];
-int func_80800184_chtntblockage();
+void func_80800184_chtntblockage(Actor* arg0);
 
-void *chtntblockage_entrypoint_0()
+void func_8080000C_chtntblockage(Actor* arg0);
+void func_80800088_chtntblockage(Actor* arg0);
+s32 func_808000B8_chtntblockage(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800240_chtntblockage = {344, 325, 0x692, 1, NULL, func_8080000C_chtntblockage, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800088_chtntblockage,
+    func_80107C2C, {{-32760, 11266}}, func_808000B8_chtntblockage, 0, 0};
+s32 D_80800288_chtntblockage[5] = {0x13043F, 0xA00E6, 0x166D60, 0x104E2, 0x9C40000};
+s32 D_8080029C_chtntblockage[29] = {0x510001D, 0x9DD002B, 0x8000A00, 0x220180, 0x2000480, 0x6000015, 38, 0x190000, 0x7002D,
+    0x32004B, 0x20DEA7, 0x71C0000A, 0xFF9C0019, 0xFF9C0064, 0x4B0064, 0x51A0F10,
+    0x160002, 0x1D0688, 0x14002D, 0x2580320, 0x1BFCE0, 0xFDA80022, 0x3800600, 0x2000300,
+    0x1E0064, 0x64000D, 0x640F1A, 0, 0};
+
+ActorData* chtntblockage_entrypoint_0()
 {
     return &D_80800240_chtntblockage;
 }
-
-void func_8080000C_chtntblockage(Actor *actor)
+void func_8080000C_chtntblockage(Actor* arg0)
 {
-    if (actor->unk70_10 == 2) {
-        actor->unk58 += time_getDelta();
-        if (actor->unk58 > 0.5f) {
-            func_800C4AF0(actor->position, D_80800288_chtntblockage, actor);
-            actor_mark_delete(actor);
+    if (arg0->unk70_10 == 2)
+    {
+        arg0->unk58 += time_getDelta();
+        if (arg0->unk58 > 0.5f)
+        {
+            func_800C4AF0(arg0->position, D_80800288_chtntblockage);
+            actor_mark_delete(arg0);
         }
     }
 }
 
-void func_80800088_chtntblockage()
+void func_80800088_chtntblockage(Actor* arg0)
 {
-    _subaddiefade_entrypoint_14();
+    _subaddiefade_entrypoint_14(arg0);
 }
 
-// Game flag for this variant (0x7E for the Canary Cave entrance).
-s32 func_808000A8_chtntblockage(u8 *actor)
+s32 func_808000A8_chtntblockage(Actor* arg0)
 {
-    return ((u32) *(u16 *) (actor + 0x76) >> 7) + 0x4C;
+    return arg0->unk74_7 + 0x4C;
 }
 
-// Message 5: the detonator fired.
-s32 func_808000B8_chtntblockage(Actor *actor, s32 msg, s32 param_2)
+s32 func_808000B8_chtntblockage(Actor* arg0, s32 msg, s32 arg2)
 {
     f32 pos[3];
 
-    switch (msg) {
-        case 5:
-            // Explode 300 units behind and 110 lower
-            ml_vec3f_copy(pos, actor->position);
-            ml_translateAngleDist(pos, actor->rotation[1], -300.0f);
-            pos[1] -= 110.0f;
-            _chexploder_entrypoint_3(actor, pos, 0);
-            break;
-        case 0x90:
-            func_80800184_chtntblockage(actor);
-            break;
-        // 0x95 (on load): link to the nearest detonator
-        case 0x95:
-            _chtntdetonator_entrypoint_1(actor, func_808000A8_chtntblockage(actor));
-            break;
-        default:
-            return 0;
+    switch (msg)
+    {
+    case 5:
+        ml_vec3f_copy(pos, arg0->position);
+        ml_translateAngleDist(pos, arg0->rotation[1], -300.0f);
+        pos[1] -= 110.0f;
+        _chexploder_entrypoint_3(arg0, pos, 0);
+        break;
+    case 0x90:
+        func_80800184_chtntblockage(arg0);
+        break;
+    case EVENT_95_ACTOR_SPAWNED:
+        _chtntdetonator_entrypoint_1(arg0, func_808000A8_chtntblockage(arg0));
+        break;
+    default:
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-// Message 0x90: debris, set the flag and disappear.
-int func_80800184_chtntblockage(actor)
-Actor *actor;
+void func_80800184_chtntblockage(Actor* arg0)
 {
-    s32 exploder;
-    u8 *debris_data;
+    Actor* exploder;
+
     exploder = func_80106790(func_80101080());
     _chexploder_entrypoint_12(exploder, 0x32);
-    _chexploder_entrypoint_6(exploder, 0x44960000, 0x44AF0000);
-    _chexploder_entrypoint_13(exploder, 4);
-    _chexploder_entrypoint_15(exploder, 1, 0x3F99999A);
-    debris_data = &D_8080029C_chtntblockage;
-    func_800BABB8(0, (u8 *) actor + 4, exploder + 0x18, *(s32 *) ((char *) actor + 0x38),
-                  debris_data);
-    flag_setValueTrue(func_808000A8_chtntblockage(actor));
-    func_80101FDC(actor, 2);
-    func_80103110(actor, 1);
+    _chexploder_entrypoint_6(exploder, 1200.0f, 1400.0f);
+    _chexploder_entrypoint_13((s32)exploder, 4);
+    _chexploder_entrypoint_15((s32)exploder, 1, 1.2f);
+    func_800BABB8(0, arg0->position, (f32*)exploder->actorData, arg0->scale, D_8080029C_chtntblockage);
+    flag_setValueTrue(func_808000A8_chtntblockage(arg0));
+    func_80101FDC(arg0, 2);
+    func_80103110(arg0, 1);
 }
-
-// TU-NOTE: the overlay .data is defined here in C because its tables point to functions of this file;
-// IDO schedules some of them differently otherwise. Values are taken from the ROM.
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-int D_80800240_chtntblockage[18] = {0x1580145,
-                                    0x6920001,
-                                    0x0,
-                                    (u32) func_8080000C_chtntblockage,
-                                    (u32) func_80105834,
-                                    (u32) func_80101870,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x804,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    (u32) func_80800088_chtntblockage,
-                                    (u32) func_80107C2C,
-                                    -0x7FF7D3FE,
-                                    (u32) func_808000B8_chtntblockage,
-                                    0x0};
-u8 D_80800288_chtntblockage[20] = {0x0,  0x13, 0x4, 0x3F, 0x0, 0xA,  0x0, 0xE6, 0x0, 0x16,
-                                   0x6D, 0x60, 0x0, 0x1,  0x4, 0xE2, 0x9, 0xC4, 0x0, 0x0};
-u8 D_8080029C_chtntblockage[116] = {
-    0x5,  0x10, 0x0,  0x1D, 0x9,  0xDD, 0x0,  0x2B, 0x8,  0x0,  0xA,  0x0,  0x0,  0x22, 0x1,
-    0x80, 0x2,  0x0,  0x4,  0x80, 0x6,  0x0,  0x0,  0x15, 0x0,  0x0,  0x0,  0x26, 0x0,  0x19,
-    0x0,  0x0,  0x0,  0x7,  0x0,  0x2D, 0x0,  0x32, 0x0,  0x4B, 0x0,  0x20, 0xDE, 0xA7, 0x71,
-    0xC0, 0x0,  0xA,  0xFF, 0x9C, 0x0,  0x19, 0xFF, 0x9C, 0x0,  0x64, 0x0,  0x4B, 0x0,  0x64,
-    0x5,  0x1A, 0xF,  0x10, 0x0,  0x16, 0x0,  0x2,  0x0,  0x1D, 0x6,  0x88, 0x0,  0x14, 0x0,
-    0x2D, 0x2,  0x58, 0x3,  0x20, 0x0,  0x1B, 0xFC, 0xE0, 0xFD, 0xA8, 0x0,  0x22, 0x3,  0x80,
-    0x6,  0x0,  0x2,  0x0,  0x3,  0x0,  0x0,  0x1E, 0x0,  0x64, 0x0,  0x64, 0x0,  0xD,  0x0,
-    0x64, 0xF,  0x1A, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0};

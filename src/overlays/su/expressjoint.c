@@ -1,224 +1,4 @@
-// Joint part of the expression component: per-model joint presets whose weights ease toward the
-// pose the dialog box requests for the speaker, written as bone overrides at draw time.
-#include "common.h"
-
-#define ENT D_80801818_suexpressjoint[*(s16 *) (param_0 + 6)]
-extern s16 D_80801820_suexpressjoint;
-extern s16 D_80801830_suexpressjoint[];
-extern s32 D_80801838_suexpressjoint[];
-extern int D_80801824_suexpressjoint;
-typedef struct {
-    u8 pad_0[4];
-    s16 id;
-    s16 preset;
-    u8 intensity;
-    u8 pad_9[0x17];
-    u8 values[32];
-} ExpressionJoint_suexpressjoint_entrypoint_2;
-// One bone override: bone index, sign flags, pose (9 floats per weight).
-typedef struct {
-    u8 bone;
-    u8 sign_flags;
-    u8 pad_2[2];
-    f32 *pose;
-} SejItem;
-typedef u8 SejRow[4];
-// One joint preset.
-typedef struct {
-    SejItem *list;
-    SejRow *data;
-    u16 id;
-    u8 default_row;
-    u8 item_count;
-    u8 weight_count;
-    u8 pad_D[3];
-} SejEnt;
-extern SejEnt D_80801818_suexpressjoint[];
-typedef struct {
-    f32 timer;
-    s16 id;
-    s16 preset;
-    u8 intensity;
-    u8 pad_9[3];
-    f32 w[4];
-    f32 sum;
-    u8 values[32];
-} ExpressionJoint_suexpressjoint_entrypoint_3;
-extern f32 func_800F15F8(f32, f32, f32);
-extern f32 time_getDelta(void);
-extern void *func_801040A8(s32);
-extern void *func_800AE6BC(void *);
-extern void func_800E0AFC(void *, s32, f32, f32, f32, f32);
-extern void func_800E0C20(void *, s32, f32, f32, f32, f32);
-extern void func_800E0B8C(void *, s32, f32, f32, f32, f32);
-
-// Returns the preset index for a preset id, or -1 if unknown.
-s32 func_80800000_suexpressjoint(s32 id)
-{
-    s8 *entry;
-    s32 index;
-
-    if (id == D_80801820_suexpressjoint) {
-        return 0;
-    }
-    entry = D_80801838_suexpressjoint;
-    index = 2;
-    if (id == D_80801830_suexpressjoint[0]) {
-        return 1;
-    }
-loop_5:
-    if (id == *(s16 *) ((s8 *) entry + 8)) {
-        return index;
-    }
-    if (id == *(s16 *) ((s8 *) entry + 0x18)) {
-        return index + 1;
-    }
-    if (id == *(s16 *) ((s8 *) entry + 0x28)) {
-        return index + 2;
-    }
-    if (id == *(s16 *) ((s8 *) entry + 0x38)) {
-        return index + 3;
-    }
-    index += 4;
-    entry += 0x40;
-    if (index == 0x16) {
-        return -1;
-    }
-    goto loop_5;
-}
-
-// Returns the block size for a preset id (weight count + 0x20).
-int suexpressjoint_entrypoint_0(id)
-s16 id;
-{
-    s32 index;
-    int size;
-    index = func_80800000_suexpressjoint(id);
-    if (index == -1) {
-        return 0;
-    }
-    size = ((u8 *) &D_80801824_suexpressjoint)[index * 0x10] + 0x20;
-    return size;
-}
-
-void suexpressjoint_entrypoint_1(s16 *block, s16 id)
-{
-    block[2] = id;
-    block[3] = func_80800000_suexpressjoint(block[2]);
-}
-
-// Initialises the block from the preset's default pose.
-void suexpressjoint_entrypoint_2(ExpressionJoint_suexpressjoint_entrypoint_2 *block, s16 id)
-{
-    u8 *dst;
-    s32 i;
-    dst = block->values;
-    suexpressjoint_entrypoint_1((s16 *) block, id);
-    block->intensity = 0;
-    for (i = 0; i < D_80801818_suexpressjoint[block->preset].weight_count; i++) {
-        *dst++ = D_80801818_suexpressjoint[block->preset]
-                     .data[D_80801818_suexpressjoint[block->preset].default_row][i];
-    }
-}
-
-// Per-frame update: eases the weights toward the pose row requested by the dialog box.
-void suexpressjoint_entrypoint_3(s32 unk_0, ExpressionJoint_suexpressjoint_entrypoint_3 *joint,
-                                 s32 unk_2)
-{
-    f32 target[4];
-    s32 row;
-    f32 unk_1;
-    u8 *cur;
-    f32 step;
-    s32 i;
-
-    joint->sum = 0.0f;
-    cur = joint->values;
-    row = D_80801818_suexpressjoint[joint->preset].default_row;
-    if (unk_2 != 0 && func_800D52F4() == joint->id) {
-        row = func_800D52A4() - 1;
-        if (row < 0) {
-            row = D_80801818_suexpressjoint[joint->preset].default_row;
-        }
-        if (func_800D5298() != 0) {
-            joint->timer = 0.05f;
-        }
-        if (joint->timer > 0.0f) {
-            joint->timer = joint->timer - time_getDelta();
-        } else if (joint->timer < 0.0f) {
-            row = D_80801818_suexpressjoint[joint->preset].default_row;
-            joint->timer = 0.0f;
-        }
-        step = (100 - joint->intensity) * 0.2f;
-        if (step < 2.0f) {
-            step = 2.0f;
-        }
-        joint->intensity = (u32) func_800F15F8((f32) (u32) joint->intensity, 100.0f, step);
-    } else {
-        joint->intensity = (u32) ((f32) (u32) joint->intensity - (f32) (u32) joint->intensity * 0.2f);
-    }
-    for (i = 0; i < D_80801818_suexpressjoint[joint->preset].weight_count; i++) {
-        target[i] = (f32) (u32) D_80801818_suexpressjoint[joint->preset].data[row][i];
-        *cur = (u32) ((target[i] - (f32) *cur) * 0.15f + (f32) *cur);
-        joint->w[i] = (f32) (u32) *cur * 0.01f;
-        cur++;
-        joint->sum += joint->w[i];
-    }
-    if (joint->sum != 0.0f) {
-        for (i = 0; i < D_80801818_suexpressjoint[joint->preset].weight_count; i++) {
-            joint->w[i] = joint->w[i] / joint->sum;
-        }
-    }
-}
-
-// Draw time: writes the weighted bone overrides, scaled by the block's intensity.
-void suexpressjoint_entrypoint_4(u8 *param_0, s32 unk_1)
-{
-    s32 k;
-    f32 intensity;
-    void *bones;
-    f32 trans[3];
-    f32 rot[3];
-    f32 scl[3];
-    s32 item;
-    s32 j;
-
-    intensity = (f32) (u32) param_0[8] * 0.01f;
-    bones = func_800AE6BC(func_801040A8(unk_1));
-    for (item = 0; item < ENT.item_count; item++) {
-        for (j = 0; j < 3; j++) {
-            rot[j] = 0.0f;
-            trans[j] = 0.0f;
-            scl[j] = 0.0f;
-            for (k = 0; k < ENT.weight_count; k++) {
-                rot[j] = (((f32(*)[9]) ENT.list[item].pose)[k][j] *
-                          ((f32 *) (param_0 + 0xC))[k]) +
-                         rot[j];
-                trans[j] = (((f32(*)[9]) ENT.list[item].pose)[k][j + 3] *
-                            ((f32 *) (param_0 + 0xC))[k]) +
-                           trans[j];
-                scl[j] = (((f32(*)[9]) ENT.list[item].pose)[k][j + 6] *
-                          ((f32 *) (param_0 + 0xC))[k]) +
-                         scl[j];
-            }
-        }
-        if (ENT.list[item].sign_flags & 1) {
-            func_800E0AFC(bones, ENT.list[item].bone, intensity, trans[0], trans[1], trans[2]);
-        } else {
-            func_800E0AFC(bones, ENT.list[item].bone, -intensity, trans[0], trans[1], trans[2]);
-        }
-        if (ENT.list[item].sign_flags & 2) {
-            func_800E0C20(bones, ENT.list[item].bone, intensity, rot[0], rot[1], rot[2]);
-        } else {
-            func_800E0C20(bones, ENT.list[item].bone, -intensity, rot[0], rot[1], rot[2]);
-        }
-        if (ENT.list[item].sign_flags & 4) {
-            func_800E0B8C(bones, ENT.list[item].bone, intensity, scl[0], scl[1], scl[2]);
-        } else {
-            func_800E0B8C(bones, ENT.list[item].bone, -intensity, scl[0], scl[1], scl[2]);
-        }
-    }
-}
+#include "su/expressjoint.h"
 
 // TU-NOTE: the overlay .data is defined here in C, values taken from the ROM.
 // D_80801820 = D_80801818 + 0x8 and D_80801824 = D_80801818 + 0xC are linker
@@ -380,16 +160,7 @@ u32 D_8080176C_suexpressjoint[36] = {
 u32 D_808017FC_suexpressjoint[4] = {0x12010000, (u32) &D_808016DC_suexpressjoint, 0x2A000000,
                                     (u32) &D_8080176C_suexpressjoint};
 u32 D_8080180C_suexpressjoint[3] = {0x64000000, 0x640000, 0x6400};
-// Preset table: the first entry is D_80801818, the rest continues at D_80801830/D_80801838.
-SejEnt D_80801818_suexpressjoint[1] = {(void *) &D_80800F18_suexpressjoint,
-                                       (void *) &D_80800F30_suexpressjoint,
-                                       0xC,
-                                       0x0,
-                                       0x3,
-                                       0x4,
-                                       0x0,
-                                       0x0,
-                                       0x0};
+ExpressJointInfo D_80801818_suexpressjoint[1] = {{D_80800F18_suexpressjoint, D_80800F30_suexpressjoint, 12, 0, 3, 4}};
 static u32 D_80801818_suexpressjoint_rest[2] = {(u32) &D_80800F18_suexpressjoint,
                                                 (u32) &D_80800F30_suexpressjoint};
 s16 D_80801830_suexpressjoint[4] = {0xD, 0x3, 0x400, 0x0};
@@ -475,3 +246,137 @@ s32 D_80801838_suexpressjoint[82] = {(u32) &D_80800F18_suexpressjoint,
                                      0x4000000,
                                      0x0,
                                      0x0};
+
+s32 func_80800000_suexpressjoint(s32 id)
+{
+    s32 i;
+
+    for (i = 0; i < 22; i++) {
+        if (id == D_80801818_suexpressjoint[i].id) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+s32 suexpressjoint_entrypoint_0(s16 id)
+{
+    s32 index;
+    s32 count;
+
+    index = func_80800000_suexpressjoint(id);
+    if (index == -1) {
+        return 0;
+    }
+    count = D_80801818_suexpressjoint[index].shapeCount;
+    return count + 0x20;
+}
+
+void suexpressjoint_entrypoint_1(ExpressJoint* joint, s16 id)
+{
+    joint->id = id;
+    joint->index = func_80800000_suexpressjoint(joint->id);
+}
+
+void suexpressjoint_entrypoint_2(ExpressJoint* joint, s16 id)
+{
+    u8* levels;
+    s32 i;
+
+    levels = joint->levels;
+    suexpressjoint_entrypoint_1(joint, id);
+    joint->amount = 0;
+    for (i = 0; i < D_80801818_suexpressjoint[joint->index].shapeCount; i++) {
+        *levels++ = D_80801818_suexpressjoint[joint->index].presets[D_80801818_suexpressjoint[joint->index].defaultPreset][i];
+    }
+}
+
+void suexpressjoint_entrypoint_3(Actor* actor, ExpressJoint* joint, s32 arg2)
+{
+    f32 target[4];
+    s32 preset;
+    s32 pad;
+    u8* levels;
+    s32 i;
+    f32 step;
+
+    joint->total = 0.0f;
+    levels = joint->levels;
+    preset = D_80801818_suexpressjoint[joint->index].defaultPreset;
+    if (arg2 && func_800D52F4() == joint->id) {
+        preset = func_800D52A4() - 1;
+        if (preset < 0) {
+            preset = D_80801818_suexpressjoint[joint->index].defaultPreset;
+        }
+        if (func_800D5298()) {
+            joint->timer = 0.05f;
+        }
+        if (joint->timer > 0.0f) {
+            joint->timer -= time_getDelta();
+        } else if (joint->timer < 0.0f) {
+            preset = D_80801818_suexpressjoint[joint->index].defaultPreset;
+            joint->timer = 0.0f;
+        }
+        step = (100 - joint->amount) * 0.2f;
+        if (step < 2.0f) {
+            step = 2.0f;
+        }
+        joint->amount = func_800F15F8(joint->amount, 100.0f, step);
+    } else {
+        joint->amount -= joint->amount * 0.2f;
+    }
+    for (i = 0; i < D_80801818_suexpressjoint[joint->index].shapeCount; i++) {
+        target[i] = D_80801818_suexpressjoint[joint->index].presets[preset][i];
+        *levels += (target[i] - *levels) * 0.15f;
+        joint->weights[i] = *levels * 0.01f;
+        joint->total += joint->weights[i];
+        levels++;
+    }
+    if (joint->total != 0.0f) {
+        for (i = 0; i < D_80801818_suexpressjoint[joint->index].shapeCount; i++) {
+            joint->weights[i] /= joint->total;
+        }
+    }
+}
+
+void suexpressjoint_entrypoint_4(ExpressJoint* joint, Actor* actor)
+{
+    Unkfunc_800E0960_1* model;
+    f32 amount;
+    s32 j;
+    f32 pos[3];
+    f32 rot[3];
+    f32 scale[3];
+    s32 c;
+    s32 k;
+
+    amount = joint->amount * 0.01f;
+    model = (Unkfunc_800E0960_1*)func_800AE6BC(func_801040A8(actor));
+    for (j = 0; j < D_80801818_suexpressjoint[joint->index].boneCount; j++) {
+        for (c = 0; c < 3; c++) {
+            rot[c] = 0.0f;
+            pos[c] = 0.0f;
+            scale[c] = 0.0f;
+            for (k = 0; k < D_80801818_suexpressjoint[joint->index].shapeCount; k++) {
+                rot[c] += D_80801818_suexpressjoint[joint->index].bones[j].shapes[k][0][c] * joint->weights[k];
+                pos[c] += D_80801818_suexpressjoint[joint->index].bones[j].shapes[k][1][c] * joint->weights[k];
+                scale[c] += D_80801818_suexpressjoint[joint->index].bones[j].shapes[k][2][c] * joint->weights[k];
+            }
+        }
+        if (D_80801818_suexpressjoint[joint->index].bones[j].flags & 1) {
+            func_800E0AFC(model, D_80801818_suexpressjoint[joint->index].bones[j].id, amount, pos[0], pos[1], pos[2]);
+        } else {
+            func_800E0AFC(model, D_80801818_suexpressjoint[joint->index].bones[j].id, -amount, pos[0], pos[1], pos[2]);
+        }
+        if (D_80801818_suexpressjoint[joint->index].bones[j].flags & 2) {
+            func_800E0C20(model, D_80801818_suexpressjoint[joint->index].bones[j].id, amount, rot[0], rot[1], rot[2]);
+        } else {
+            func_800E0C20(model, D_80801818_suexpressjoint[joint->index].bones[j].id, -amount, rot[0], rot[1], rot[2]);
+        }
+        if (D_80801818_suexpressjoint[joint->index].bones[j].flags & 4) {
+            func_800E0B8C(model, D_80801818_suexpressjoint[joint->index].bones[j].id, amount, scale[0], scale[1], scale[2]);
+        } else {
+            func_800E0B8C(model, D_80801818_suexpressjoint[joint->index].bones[j].id, -amount, scale[0], scale[1], scale[2]);
+        }
+    }
+}

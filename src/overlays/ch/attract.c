@@ -1,178 +1,127 @@
-// Probably the attract-mode (title/demo) actor 0x4B5, one per scripted step. A data table gives
-// model, start position, scale, spin and fade timings; the actor plays that and despawns.
-#include "common.h"
+#include "ch/attract.h"
 
-extern void *D_808004F4_chattract;
-extern u8 D_8080046A_chattract[];
-extern u8 D_8080046C_chattract[];
-extern u8 D_80800470_chattract[];
-extern f32 time_getDelta(void);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void func_801015D0(void);
-extern void func_800DF944(void *, f32 *, f32, f32, s32, s32, s32);
 typedef struct {
-    u16 unk_0;
-    u8 unk_2;
-    u8 pad_3;
-    f32 unk_4;
-    f32 unk_8;
-    f32 scale;
-    s16 pos_x;
-    s16 pos_y;
-    f32 rot_speed;
-    u8 unk_18;
-    u8 pad_19[3];
-} AttractEntry26;
-typedef struct {
-    u8 pad_0[0x7A];
-    u8 unk_7A : 2;
-    u8 pad_7A : 6;
-} AttractFlags26;
-extern AttractEntry26 D_80800468_chattract[];
-extern void _subaddiefade_entrypoint_2(Actor *);
-extern void _chattract_entrypoint_2(void);
-extern void _chbaddiesetup_entrypoint_1(void *, s32);
-typedef struct {
-    u8 pad_0[0x12];
-    u16 type : 15;
-    u16 enabled : 1;
-} AttractMarkerType;
-extern Actor *func_80108454(s32, f32 *, s32);
+    /* 0x00 */ u16 unk0;
+    /* 0x02 */ u8 unk2;
+    /* 0x03 */ u8 unk3;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ u8 unk18;
+} AttractInfo;
 
-void *chattract_entrypoint_0()
+void chattract_entrypoint_2(s32);
+
+void func_80800014_chattract(Actor* arg0);
+void func_80800204_chattract(Actor* arg0, GraphicsBuffers* arg1);
+void func_8080000C_chattract(s32 arg0);
+s32 func_808002AC_chattract(Actor* arg0, s32 msg, s32 arg2);
+
+s32 B_80800540_chattract;
+u32 D_80800440_chattract[10] = {0x0,       0x0, 0x0, 0x0,        0x3FCCCCCD,
+                                0x284004A, 0x0, 0x0, 0x3F8CCCCD, 0x286004A};
+AttractInfo D_80800468_chattract[5] = {{0, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0.0f, 0}, {0x8A8, 1, 1, 2.5f, 0.0f, 0.14f, 152,
+    94, 0.0f, 1}, {0x85A, 0, 1, 5.0f, 2.0f, 0.2f, 152, 171, 0.0f, 0}, {0x859, 1,
+    0, 0.0f, 0.0f, 0.1f, 274, 198, 2.8e+02f, 0}, {0x85B, 0, 1, 5.0f, 2.0f, 0.2f,
+    152, 171, 0.0f, 0}};
+ActorData D_808004F4_chattract = {344, 1205, 0, 2, D_80800440_chattract, func_80800014_chattract, func_80102EC0, func_80800204_chattract,
+    0, 0, 0.0f, 0, 0, {{2112, 1028}}, NULL, NULL, 0, 0, func_8080000C_chattract,
+    func_80107C2C, {{-32768, 2}}, func_808002AC_chattract, 0, 0};
+
+ActorData* chattract_entrypoint_0()
 {
     return &D_808004F4_chattract;
 }
-
-void func_8080000C_chattract(s32 unk_0)
+void func_8080000C_chattract(s32 arg0) 
 {
 }
-
-void func_80800014_chattract(Actor *actor)
+void func_80800014_chattract(Actor* arg0)
 {
-    u8 *entry;
-
-    if (actor->unk54 != 0.0f) {
-        actor->rotation[1] += actor->unk54 * time_getDelta();
+    if (arg0->unk54 != 0.0f) {
+        arg0->rotation[1] += arg0->unk54 * time_getDelta();
     }
-    if (actor->unk79_4) {
-        if ((*(u16 *) ((u8 *) actor + 0x78) & 3) == 0 && timer_reachedZero(&actor->unk58)) {
-            if (D_8080046A_chattract[actor->unk74_7 * 28]) {
-                _subaddiefade_entrypoint_2(actor);
+    if (arg0->unk79_4) {
+        if (!arg0->unk79_0 && timer_reachedZero(&arg0->unk58)) {
+            if (D_80800468_chattract[arg0->unk74_7].unk2) {
+                _subaddiefade_entrypoint_2(arg0);
             } else {
-                _subaddiefade_entrypoint_1(actor, 255);
+                _subaddiefade_entrypoint_1(arg0, 0xFF);
             }
-            actor->unk58 = *(f32 *) (D_8080046C_chattract + actor->unk74_7 * 28);
-            actor->unk79_4 = 0;
-            func_80102424(actor, actor->unk70_10);
+            arg0->unk58 = D_80800468_chattract[arg0->unk74_7].unk4;
+            arg0->unk79_4 = 0;
+            func_80102424(arg0, arg0->unk70_10);
         }
     } else {
-        if ((*(u16 *) ((u8 *) actor + 0x78) & 3) == 0 && timer_reachedZero(&actor->unk58)) {
-            entry = (u8 *) D_80800468_chattract + actor->unk74_7 * 28;
-            if (*(f32 *) (entry + 8) != 0.0f) {
-                if (entry[3]) {
-                    _subaddiefade_entrypoint_5(actor);
+        if (!arg0->unk79_0 && timer_reachedZero(&arg0->unk58)) {
+            if (D_80800468_chattract[arg0->unk74_7].unk8 != 0.0f) {
+                if (D_80800468_chattract[arg0->unk74_7].unk3) {
+                    _subaddiefade_entrypoint_5(arg0);
                 } else {
-                    _subaddiefade_entrypoint_1(actor, 0);
+                    _subaddiefade_entrypoint_1(arg0, 0);
                 }
-                actor->unk58 = *(f32 *) (D_80800470_chattract + actor->unk74_7 * 28);
-                actor->unk79_4 = 1;
-            } else if (entry[3]) {
-                _subaddiefade_entrypoint_3(actor);
+                arg0->unk58 = D_80800468_chattract[arg0->unk74_7].unk8;
+                arg0->unk79_4 = 1;
+            } else if (D_80800468_chattract[arg0->unk74_7].unk3) {
+                _subaddiefade_entrypoint_3(arg0);
             } else {
-                actor_mark_delete(actor);
+                actor_mark_delete(arg0);
             }
         }
     }
 }
 
-void func_80800204_chattract(Actor *actor, void *unk_1)
+void func_80800204_chattract(Actor* arg0, GraphicsBuffers* arg1)
 {
-    f32 rot[3];
-    if (actor->rotation[1] != 0) {
-        ml_vec3f_assign_value(rot, 0.0f, actor->rotation[1], 0.0f);
-        func_800DF4CC(rot);
+    f32 rotation[3];
+
+    if (arg0->rotation[1] != 0.0f) {
+        ml_vec3f_assign_value(rotation, 0, arg0->rotation[1], 0);
+        func_800DF4CC(rotation);
     }
-    func_800DF410(actor->alpha);
-    func_800DF47C(func_801015D0, actor);
-    func_800DF944(unk_1, actor->position, 0.0f, actor->scale, 0, 1,
-                  func_8010347C(actor->unk0));
+    func_800DF410(arg0->alpha);
+    func_800DF47C(func_801015D0, arg0);
+    func_800DF944(arg1, arg0->position, 0.0f, arg0->scale, 0, 1, func_8010347C(arg0->unk0));
 }
 
-s32 func_808002AC_chattract(Actor *actor, s32 event, s32 unk_2)
+s32 func_808002AC_chattract(Actor* arg0, s32 msg, s32 arg2)
 {
-    AttractEntry26 *entry;
+    AttractInfo* info;
 
-    if (event == 0x95) {
-        entry = &D_80800468_chattract[actor->unk74_7];
-        func_80103140(actor, entry->unk_0, 0);
-        func_80102424(actor, actor->unk74_7);
-        actor->unk58 = entry->unk_4;
-        actor->scale = entry->scale;
-        ((AttractFlags26 *) actor)->unk_7A = entry->unk_18;
-        if (entry->unk_2) {
-            _subaddiefade_entrypoint_2(actor);
+    if (msg == EVENT_95_ACTOR_SPAWNED) {
+        info = &D_80800468_chattract[arg0->unk74_7];
+        func_80103140(arg0, info->unk0, 0);
+        func_80102424(arg0, arg0->unk74_7);
+        arg0->unk58 = info->unk4;
+        arg0->scale = info->unkC;
+        arg0->unk7A_14 = info->unk18;
+        if (info->unk2) {
+            _subaddiefade_entrypoint_2(arg0);
         }
-        actor->position[0] = entry->pos_x;
-        actor->position[1] = entry->pos_y;
-        actor->unk54 = entry->rot_speed;
-        actor->unk79_4 = 0;
-        return 1;
+        arg0->position[0] = info->unk10;
+        arg0->position[1] = info->unk12;
+        arg0->unk54 = info->unk14;
+        arg0->unk79_4 = 0;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void chattract_entrypoint_1(s32 unk_0)
-{
-    _chbaddiesetup_entrypoint_1(_chattract_entrypoint_2, unk_0);
+void chattract_entrypoint_1(s32 arg0) {
+    _chbaddiesetup_entrypoint_1(&_chattract_entrypoint_2, arg0);
 }
 
-// TU-NOTE: .bss is defined in C ahead of its first use; IDO places bss objects used before
-// their definition first, the rest in definition order.
-f32 B_80800540_chattract[4];
-
-void chattract_entrypoint_2(s32 index)
+void chattract_entrypoint_2(s32 arg0)
 {
-    Actor *marker;
+    Actor* temp_v0;
 
-    marker = func_80108454(0x4B5, B_80800540_chattract, 0);
-    if (marker != NULL) {
-        marker->unk74_7 = index + 1;
-        ((AttractMarkerType *) marker->unk0)->type = 1;
+    temp_v0 = func_80108454(0x4B5, &B_80800540_chattract, 0);
+    if (temp_v0 != 0)
+    {
+        temp_v0->unk74_7 = arg0 + 1;
+        temp_v0->unk0->unk12_1 = 1;
         func_800EC828();
     }
 }
-
-// TU-NOTE: .data is defined here in C (values from the ROM). The tables point to functions
-// of this file, and IDO's assembler schedules some of them differently unless the tables are
-// in the same unit. Linker symbols (undefined_syms.us.txt) inside D_80800468_chattract:
-// D_8080046A_chattract = +0x2, D_8080046C_chattract = +0x4, D_80800470_chattract = +0x8.
-extern void func_80102EC0();
-extern void func_80107C2C();
-u32 D_80800440_chattract[10] = {0x0,       0x0, 0x0, 0x0,        0x3FCCCCCD,
-                                0x284004A, 0x0, 0x0, 0x3F8CCCCD, 0x286004A};
-AttractEntry26 D_80800468_chattract[5] = {
-    0x0,   0x0, 0x0, 0.0f, 0.0f, 0.0f,  0x0,   0x0,  0.0f,     0x0, 0x0, 0x0, 0x0,
-    0x8A8, 0x1, 0x1, 2.5f, 0.0f, 0.14f, 0x98,  0x5E, 0.0f,     0x1, 0x0, 0x0, 0x0,
-    0x85A, 0x0, 0x1, 5.0f, 2.0f, 0.2f,  0x98,  0xAB, 0.0f,     0x0, 0x0, 0x0, 0x0,
-    0x859, 0x1, 0x0, 0.0f, 0.0f, 0.1f,  0x112, 0xC6, 2.8e+02f, 0x0, 0x0, 0x0, 0x0,
-    0x85B, 0x0, 0x1, 5.0f, 2.0f, 0.2f,  0x98,  0xAB, 0.0f,     0x0, 0x0, 0x0, 0x0};
-void *D_808004F4_chattract = (void *) 0x015804B5;
-static u32 D_808004F4_chattract_rest[18] = {0x2,
-                                            (u32) &D_80800440_chattract,
-                                            (u32) func_80800014_chattract,
-                                            (u32) func_80102EC0,
-                                            (u32) func_80800204_chattract,
-                                            0x0,
-                                            0x0,
-                                            0x0,
-                                            0x8400404,
-                                            0x0,
-                                            0x0,
-                                            0x0,
-                                            (u32) func_8080000C_chattract,
-                                            (u32) func_80107C2C,
-                                            0x80000002,
-                                            (u32) func_808002AC_chattract,
-                                            0x0,
-                                            0x0};

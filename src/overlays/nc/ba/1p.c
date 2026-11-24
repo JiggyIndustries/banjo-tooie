@@ -1,301 +1,225 @@
-// First-person camera mode: keeps current/target position and rotation, blends in from and out to
-// the third-person camera, and exposes look-angle and sub-state accessors to the first-person code.
-#include "common.h"
-
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern void func_800F7B9C(s32, s32);
-extern s32 func_80110840(void);
-typedef struct {
-    f32 position[3];
-    f32 rotation[3];
-    f32 head_position[3];
-    f32 head_rotation[3];
-    f32 start_position[3];
-    f32 start_rotation[3];
-    f32 timer;
-} CameraTransitionData1202;
-typedef struct {
-    CameraTransitionData1202 *data;
-} CameraTransition1202;
-extern void func_801163A0(void *, f32);
-extern f32 func_800F130C(f32, f32, f32, f32, f32);
-extern f32 func_800F1DCC(f32, f32);
-extern f32 ml_normalizeAngle_f(f32);
-typedef struct {
-    f32 position[3];
-    f32 rotation[3];
-    f32 target_position[3];
-    f32 target_rotation[3];
-    u8 pad_30[0x20];
-    u8 smooth;
-} BaCameraTransform;
-extern void func_80111410(void *, f32 *, f32 *, f32);
-typedef struct {
-    f32 vectors[6][3];
-    u8 pad_48[4];
-    s32 sub_state;
-    u8 smooth;
-    u8 msg_sent;
-} FirstPersonCameraData;
-typedef struct {
-    FirstPersonCameraData *data;
-} FirstPersonCamera;
-extern void func_80111590(void *, f32, f32, f32, f32);
-extern void func_80110728();
-extern void func_801107F0();
-extern void func_80110818();
-extern void ml_vec3f_copy();
-typedef struct {
-    u8 unused[0x24];
-    f32 angles[3];
-} BaCameraOrientation;
-void ncba1p_entrypoint_3();
-void ncba1p_entrypoint_5();
+#include "nc/ba/1p.h"
 
 void *D_exp_ncba1p_entrypoint_5[] = {(void *) ncba1p_entrypoint_5};
 
-s32 ncba1p_entrypoint_0()
+s32 ncba1p_entrypoint_0() 
 {
     return 0x54;
 }
 
-// True when the two positions are closer than 40 units.
-int func_80800008_ncba1p(void *cam, f32 *pos_a, f32 *pos_b)
+s32 func_80800008_ncba1p(PlayerState* self, f32 arg1[3], f32 arg2[3])
 {
-    return ml_vec3f_distance(pos_a, pos_b) < 40.0f;
+    return ml_vec3f_distance(arg1, arg2) < 40.0f;
 }
 
-// Sends a player message once per transition.
-void func_8080004C_ncba1p(u8 **cam, s32 msg)
+void func_8080004C_ncba1p(PlayerState* self, s32 arg1)
 {
-    s32 player;
-    player = func_80110840();
-    if ((*cam)[0x51] == 0) {
-        func_800F7B9C(player, msg);
-        player = 1;
-        (*cam)[0x51] = player;
+    s32 temp_v0;
+
+    temp_v0 = func_80110840(self);
+    if (!self->firstperson->unk51) {
+        func_800F7B9C(temp_v0, arg1);
+        self->firstperson->unk51 = TRUE;
     }
 }
 
-void func_808000A0_ncba1p(CameraTransition1202 *cam, f32 *out_pos, f32 *out_rot)
+void func_808000A0_ncba1p(PlayerState* self, f32 arg1[3], f32 arg2[3])
 {
     s32 i;
-    f32 angle;
-    f32 scale;
+    f32 duration = 1.0f;
+    f32 t;
 
-    timer_reachedZero(&cam->data->timer);
-    scale = cam->data->timer * 1;
-    func_801163A0(cam, scale);
+    timer_reachedZero(&self->firstperson->transitionTimer);
+    t = self->firstperson->transitionTimer * duration;
+    func_801163A0(self, t);
     for (i = 0; i < 3; i++) {
-        cam->data->position[i] =
-            func_800F130C(cam->data->timer, 1, 0, cam->data->start_position[i],
-                          cam->data->head_position[i]);
-        angle = func_800F130C(
-            cam->data->timer, 0.5f, 0.0f, 0.0f,
-            func_800F1DCC(cam->data->head_rotation[i], cam->data->start_rotation[i]));
-        angle += cam->data->start_rotation[i];
-        cam->data->rotation[i] = ml_normalizeAngle_f(angle);
+        self->firstperson->position[i] = func_800F130C(self->firstperson->transitionTimer, duration, 0.0f, self->firstperson->zoomedOutPosition[i], self->firstperson->zoomedInPosition[i]);
+        self->firstperson->rotation[i] = ml_normalizeAngle_f(self->firstperson->zoomedOutRotation[i] + func_800F130C(self->firstperson->transitionTimer, 0.5f, 0, 0, func_800F1DCC(self->firstperson->zoomedInRotation[i], self->firstperson->zoomedOutRotation[i])));
     }
-    if (0 == cam->data->timer)
-        ncba1p_entrypoint_5(cam, 2);
-    if (func_80800008_ncba1p(cam, cam->data->position, cam->data->head_position))
-        func_8080004C_ncba1p(cam, 0x62);
-    ml_vec3f_copy(out_pos, cam->data->position);
-    ml_vec3f_copy(out_rot, cam->data->rotation);
+    if (self->firstperson->transitionTimer == 0.0f) {
+        ncba1p_entrypoint_5(self, 2);
+    }
+    if (func_80800008_ncba1p(self, self->firstperson->position, self->firstperson->zoomedInPosition)) {
+        func_8080004C_ncba1p(self, 0x62);
+    }
+    ml_vec3f_copy(arg1, self->firstperson->position);
+    ml_vec3f_copy(arg2, self->firstperson->rotation);
 }
 
-void func_80800230_ncba1p(CameraTransition1202 *cam, f32 *out_pos, f32 *out_rot)
+void func_80800230_ncba1p(PlayerState* self, f32 arg1[3], f32 arg2[3])
 {
     s32 i;
-    f32 angle;
-    f32 scale;
+    f32 duration = 1.0f;
+    f32 t;
 
-    timer_reachedZero(&cam->data->timer);
-    scale = 1 - cam->data->timer * 1;
-    func_801163A0(cam, scale);
+    timer_reachedZero(&self->firstperson->transitionTimer);
+    t = 1.0f - self->firstperson->transitionTimer * duration;
+    func_801163A0(self, t);
     for (i = 0; i < 3; i++) {
-        cam->data->position[i] =
-            func_800F130C(cam->data->timer, 1, 0.0f, cam->data->head_position[i],
-                          out_pos[i]);
-        angle =
-            func_800F130C(cam->data->timer, 1, 0.5f, 0.0f,
-                          func_800F1DCC(out_rot[i], cam->data->head_rotation[i]));
-        angle += cam->data->head_rotation[i];
-        cam->data->rotation[i] = ml_normalizeAngle_f(angle);
+        self->firstperson->position[i] = func_800F130C(self->firstperson->transitionTimer, duration, 0.0f, self->firstperson->zoomedInPosition[i], arg1[i]);
+        self->firstperson->rotation[i] = ml_normalizeAngle_f(self->firstperson->zoomedInRotation[i] + func_800F130C(self->firstperson->transitionTimer, duration, 0.5f, 0.0f, func_800F1DCC(arg2[i], self->firstperson->zoomedInRotation[i])));
     }
-    if (0.0f == cam->data->timer)
-        ncba1p_entrypoint_5(cam, 4);
-    if (!func_80800008_ncba1p(cam, cam->data->head_position, cam->data->position))
-        func_8080004C_ncba1p(cam, 0x63);
-    ml_vec3f_copy(out_pos, cam->data->position);
-    ml_vec3f_copy(out_rot, cam->data->rotation);
+    if (self->firstperson->transitionTimer == 0.0f) {
+        ncba1p_entrypoint_5(self, 4);
+    }
+    if (!func_80800008_ncba1p(self, self->firstperson->zoomedInPosition, self->firstperson->position)) {
+        func_8080004C_ncba1p(self, 0x63);
+    }
+    ml_vec3f_copy(arg1, self->firstperson->position);
+    ml_vec3f_copy(arg2, self->firstperson->rotation);
 }
 
-void func_808003DC_ncba1p(BaCameraTransform **cam, f32 *out_pos, f32 *out_rot)
+void func_808003DC_ncba1p(PlayerState* self, f32 arg1[3], f32 arg2[3])
 {
-    func_801163A0(cam, 0.0f);
-    ml_vec3f_copy((*cam)->position, (*cam)->target_position);
-    if ((*cam)->smooth) {
-        func_80111410(cam, (*cam)->target_rotation, (*cam)->rotation, 120.0f);
+    func_801163A0(self, 0.0f);
+    ml_vec3f_copy(self->firstperson->position, self->firstperson->zoomedInPosition);
+    if (self->firstperson->unk50) {
+        func_80111410(self, self->firstperson->zoomedInRotation, self->firstperson->rotation, 120.0f);
     } else {
-        ml_vec3f_copy((*cam)->rotation, (*cam)->target_rotation);
+        ml_vec3f_copy(self->firstperson->rotation, self->firstperson->zoomedInRotation);
     }
-    ml_vec3f_copy(out_pos, (*cam)->position);
-    ml_vec3f_copy(out_rot, (*cam)->rotation);
+    ml_vec3f_copy(arg1, self->firstperson->position);
+    ml_vec3f_copy(arg2, self->firstperson->rotation);
 }
 
-void ncba1p_entrypoint_1(FirstPersonCamera *cam)
+void ncba1p_entrypoint_1(PlayerState* self)
 {
-    if (!_plcamera_entrypoint_1(func_80110840())) {
-        ml_vec3f_clear(cam->data->vectors[0]);
-        ml_vec3f_clear(cam->data->vectors[1]);
-        ml_vec3f_clear(cam->data->vectors[2]);
-        ml_vec3f_clear(cam->data->vectors[3]);
-        ml_vec3f_clear(cam->data->vectors[4]);
-        ml_vec3f_clear(cam->data->vectors[5]);
-        cam->data->sub_state = 0;
-        cam->data->smooth = 1;
-        cam->data->msg_sent = 0;
-        func_80111590(cam, 10.0f, 20.0f, 120.0f, 300.0f);
+    if (!_plcamera_entrypoint_1(func_80110840(self))) {
+        ml_vec3f_clear(self->firstperson->position);
+        ml_vec3f_clear(self->firstperson->rotation);
+        ml_vec3f_clear(self->firstperson->zoomedInPosition);
+        ml_vec3f_clear(self->firstperson->zoomedInRotation);
+        ml_vec3f_clear(self->firstperson->zoomedOutPosition);
+        ml_vec3f_clear(self->firstperson->zoomedOutRotation);
+        self->firstperson->state = 0;
+        self->firstperson->unk50 = TRUE;
+        self->firstperson->unk51 = FALSE;
+        func_80111590(self, 10.0f, 20.0f, 120.0f, 300.0f);
     }
 }
 
-void ncba1p_entrypoint_2(s32 *cam)
+void ncba1p_entrypoint_2(PlayerState* self)
 {
-    f32 pos[3];
-    f32 rot[3];
+    f32 position[3];
+    f32 rotation[3];
 
-    ((s32 *) cam[0])[0x13] = 2;
-    ((u8 *) cam[0])[0x50] = 0;
-    ncba1p_entrypoint_3(cam, pos, rot);
+    self->firstperson->state = 2;
+    self->firstperson->unk50 = FALSE;
+    ncba1p_entrypoint_3(self, position, rotation);
 }
 
-void ncba1p_entrypoint_3(cam, out_pos, out_rot) u8 **cam;
-s32 out_pos;
-s32 out_rot;
+void ncba1p_entrypoint_3(PlayerState* self, f32 arg1[3], f32 arg2[3])
 {
-    s32 sub_state;
-
-    sub_state = *(s32 *) (*cam + 0x4C);
-    if (sub_state != 4 && sub_state != 0) {
-        func_8011607C(cam, 0);
-        sub_state = *(s32 *) (*cam + 0x4C);
+    if (self->firstperson->state != 4 && self->firstperson->state != 0) {
+        func_8011607C(self, 0);
     }
-    switch (sub_state) {
+    switch (self->firstperson->state) {
         case 1:
-            func_808000A0_ncba1p(cam, out_pos, out_rot);
+            func_808000A0_ncba1p(self, arg1, arg2);
             break;
         case 2:
-            func_808003DC_ncba1p(cam, out_pos, out_rot);
+            func_808003DC_ncba1p(self, arg1, arg2);
             break;
         case 3:
-            func_80800230_ncba1p(cam, out_pos, out_rot);
+            func_80800230_ncba1p(self, arg1, arg2);
             break;
         case 4:
             break;
     }
 }
 
-void ncba1p_entrypoint_4(void *arg, s32 v)
+void ncba1p_entrypoint_4(PlayerState* self, s32 arg1)
 {
-    ((s8 *) *(void **) ((char *) arg + 0x0))[80] = v;
+    self->firstperson->unk50 = arg1;
 }
 
-void ncba1p_entrypoint_5(cam, new_state) u8 **cam;
-s32 new_state;
+void ncba1p_entrypoint_5(PlayerState* cam, s32 new_state)
 {
     u8 *data;
 
-    switch (*(s32 *) (*cam + 0x4C)) {
+    switch (*(s32 *) (*((u8 **)cam) + 0x4C)) {
         case 1:
             if (new_state == 1)
                 break;
-            func_8080004C_ncba1p(cam, 0x62);
+            func_8080004C_ncba1p(((u8 **)cam), 0x62);
             break;
         case 3:
             if (new_state == 3)
                 break;
-            func_8080004C_ncba1p(cam, 0x63);
+            func_8080004C_ncba1p(((u8 **)cam), 0x63);
     }
     switch (new_state) {
         case 1:
-            func_80110728(cam, 1);
-            data = *cam;
+            func_80110728(((u8 **)cam), 1);
+            data = *((u8 **)cam);
             if (*(u32 *) (data + 0x4C) == 3) {
-                ml_vec3f_copy(*cam + 0x30, *cam);
-                ml_vec3f_copy(*cam + 0x3C, *cam + 0xC);
+                ml_vec3f_copy(*((u8 **)cam) + 0x30, *((u8 **)cam));
+                ml_vec3f_copy(*((u8 **)cam) + 0x3C, *((u8 **)cam) + 0xC);
             } else {
-                func_801107F0(cam, *cam);
-                func_80110818(cam, *cam + 0xC);
-                func_801107F0(cam, *cam + 0x30);
-                func_80110818(cam, *cam + 0x3C);
+                func_801107F0(((u8 **)cam), *((u8 **)cam));
+                func_80110818(((u8 **)cam), *((u8 **)cam) + 0xC);
+                func_801107F0(((u8 **)cam), *((u8 **)cam) + 0x30);
+                func_80110818(((u8 **)cam), *((u8 **)cam) + 0x3C);
             }
-            *(f32 *) (*cam + 0x48) = 1.0f;
-            (*cam)[0x51] = 0;
+            *(f32 *) (*((u8 **)cam) + 0x48) = 1.0f;
+            (*((u8 **)cam))[0x51] = 0;
             break;
 
         case 3:
-            *(f32 *) (*cam + 0x48) = 1.0f;
-            (*cam)[0x51] = 0;
+            *(f32 *) (*((u8 **)cam) + 0x48) = 1.0f;
+            (*((u8 **)cam))[0x51] = 0;
             break;
 
         case 4:
-            func_801163A0(cam, 1.0f);
-            func_80110728(cam, 0);
+            func_801163A0(((u8 **)cam), 1.0f);
+            func_80110728(((u8 **)cam), 0);
             break;
 
         case 2:
             break;
     }
-    *(s32 *) (*cam + 0x4C) = new_state;
+    *(s32 *) (*((u8 **)cam) + 0x4C) = new_state;
 }
 
-void ncba1p_entrypoint_6(Actor *param_0)
+void ncba1p_entrypoint_6(PlayerState* self, f32 arg1[3])
 {
-    s32 *base;
-    s32 *base_copy;
-    // Matching: the double assignment through temporaries is needed for the match.
-    base_copy = (s32 *) ((base = (char *) param_0) + 0);
-    ml_vec3f_copy(*base + 24);
+    ml_vec3f_copy(self->firstperson->zoomedInPosition, arg1);
 }
 
-void ncba1p_entrypoint_7(BaCameraOrientation **cam, f32 *angles)
+void ncba1p_entrypoint_7(PlayerState* self, f32 arg1[3])
 {
-    (*cam)->angles[0] = ml_normalizeAngle_f(angles[0]);
-    (*cam)->angles[1] = ml_normalizeAngle_f(angles[1]);
-    (*cam)->angles[2] = ml_normalizeAngle_f(angles[2]);
+    self->firstperson->zoomedInRotation[0] = ml_normalizeAngle_f(arg1[0]);
+    self->firstperson->zoomedInRotation[1] = ml_normalizeAngle_f(arg1[1]);
+    self->firstperson->zoomedInRotation[2] = ml_normalizeAngle_f(arg1[2]);
 }
 
-void ncba1p_entrypoint_8(s32 *cam, s32 out_angles)
+void ncba1p_entrypoint_8(PlayerState* self, f32 arg1[3])
 {
-    ml_vec3f_copy(out_angles, *(s32 *) (cam + 0) + 0x24);
+    ml_vec3f_copy(arg1, self->firstperson->zoomedInRotation);
 }
 
-f32 ncba1p_entrypoint_9(u8 **cam)
+f32 ncba1p_entrypoint_9(PlayerState* self)
 {
-    return *(f32 *) ((s8 *) *cam + 0x10);
+    return self->firstperson->rotation[1];
 }
 
-s32 ncba1p_entrypoint_10(u8 **cam)
+s32 ncba1p_entrypoint_10(PlayerState* self)
 {
-    return *(s32 *) ((s8 *) *cam + 0x4C);
+    return self->firstperson->state;
 }
 
-f32 ncba1p_entrypoint_11(u8 **cam)
+f32 ncba1p_entrypoint_11(PlayerState* self)
 {
-    return *(f32 *) ((char *) *cam + 0x48);
+    return self->firstperson->transitionTimer;
 }
 
-int ncba1p_entrypoint_12(s32 cam, f32 value)
+void ncba1p_entrypoint_12(PlayerState* self, f32 arg1)
 {
-    int offset;
-    // Matching: the offset goes through a temporary assignment.
-    *(f32 *) (*(u8 **) cam + (offset = 0x48)) = value;
+    self->firstperson->transitionTimer = arg1;
 }
 
-int ncba1p_entrypoint_13(s32 cam[3], s32 out_pos, s32 out_rot)
+void ncba1p_entrypoint_13(PlayerState* self, f32 arg1[3], f32 arg2[3])
 {
-    // Matching: `| 0` is needed for the match.
-    ml_vec3f_copy(out_pos | 0, cam[0]);
-    ml_vec3f_copy(out_rot, cam[0] + 0xC);
+    ml_vec3f_copy(arg1, self->firstperson->position);
+    ml_vec3f_copy(arg2, self->firstperson->rotation);
 }

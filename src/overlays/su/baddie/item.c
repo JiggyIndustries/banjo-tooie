@@ -1,124 +1,98 @@
-// "Give me an item" exchange for NPCs: waits until the player holds out the requested item near the
-// actor, then deletes it, plays a jingle, takes it from the inventory and messages the NPC.
-#include "common.h"
-// TU-NOTE: the .data of this overlay is defined here in C; values come from the ROM.
+#include "su/baddieitem.h"
 
-extern void _subaddielink_entrypoint_0();
-extern void func_80090658();
-extern f32 time_getDelta(void);
-extern s32 func_800902E4(f32 *, f32, s32, Actor **);
 typedef struct {
-    u8 pad0[0x64];
-    u32 padH : 9;
-    u32 f : 1;
-    u32 padL : 22;
-} ShiftBf64_22_0;
-typedef struct {
-    u8 pad0[0x65];
-    u8 f : 1;
-    u8 pad : 7;
-} SignBf65_0;
-void func_80800224_subaddieitem();
+    u8 state;
+    u8 flags;
+    u8 cost;
+    u8 unk3;
+    s16 item;
+    s16 range;
+    s32 link[2];
+    f32 timer;
+} BaddieItem;
 
-// Initializes the exchange state: item id, radius and flags (2 = play jingle, 1 = delete the item).
-void subaddieitem_entrypoint_0(void *state, long item_id, int radius, unsigned int flags)
+void func_80800224_subaddieitem(Actor* arg0, BaddieItem* item, Actor* arg2);
+
+void subaddieitem_entrypoint_0(BaddieItem* arg0, s32 item, s32 range, s32 flags)
 {
-    *(u8 *) ((char *) state + 0x0) = 0;
-    *(s16 *) ((char *) state + 0x4) = item_id;
-    *(s16 *) ((char *) state + 0x6) = radius;
-    *(u8 *) ((char *) state + 0x1) = flags;
-    *(u8 *) ((char *) state + 0x2) = 0;
-    *(u8 *) ((char *) state + 0x3) = 0;
-    *(f32 *) ((char *) state + 0x10) = 0.0f;
-    _subaddielink_entrypoint_0((char *) state + 0x8);
+    arg0->state = 0;
+    arg0->item = item;
+    arg0->range = range;
+    arg0->flags = flags;
+    arg0->cost = 0;
+    arg0->unk3 = FALSE;
+    arg0->timer = 0.0f;
+    _subaddielink_entrypoint_0(arg0->link);
 }
 
-// Sets how many items are removed from the inventory.
-s32 subaddieitem_entrypoint_1(u8 *state, s32 count)
+void subaddieitem_entrypoint_1(BaddieItem* arg0, s32 cost)
 {
-    state[2] = count;
+    arg0->cost = cost;
 }
 
-// Starts waiting for the player to hold out the item.
-void subaddieitem_entrypoint_2(u8 *state)
+void subaddieitem_entrypoint_2(BaddieItem* arg0)
 {
-    func_80090658(1, state);
-    *(s8 *) ((s8 *) state + 3) = 1;
-    *(s8 *) ((s8 *) state + 0) = 1;
-    *(f32 *) ((s8 *) state + 0x10) = 0.0f;
-    _subaddielink_entrypoint_0(state + 8, state);
+    func_80090658(1);
+    arg0->unk3 = TRUE;
+    arg0->state = 1;
+    arg0->timer = 0.0f;
+    _subaddielink_entrypoint_0(arg0->link);
 }
 
-// Per-frame update. State 1 waits for the item, 2 waits for the handover, 3 finishes.
-// Returns 1 when finished.
-int subaddieitem_entrypoint_3(Actor *npc, f32 *pos, u8 *state)
+s32 subaddieitem_entrypoint_3(Actor* arg0, f32* arg1, BaddieItem* arg2)
 {
-    s32 done;
-    s32 pad0;
-    Actor *item;
-    f32 pos_buf[1];
+    s32 result = FALSE;
+    f32 position[3];
+    Actor* actor;
 
-    done = 0;
-    *(f32 *) (state + 0x10) += time_getDelta();
-    switch (state[0]) {
+    arg2->timer += time_getDelta();
+    switch (arg2->state) {
         case 1:
-            if (func_800902E4(npc->position, (f32) *(s16 *) (state + 6),
-                              *(s16 *) (state + 4), &npc) &&
-                func_8008FE14() == *(s16 *) (state + 4) && func_80090818()) {
-                if (!pos) {
-                    pos = pos_buf;
-                    func_80103DFC(npc, pos);
+            if (func_800902E4(arg0->position, arg2->range, arg2->item, &arg0) && func_8008FE14() == arg2->item && func_80090818()) {
+                if (arg1 == NULL) {
+                    arg1 = position;
+                    func_80103DFC(arg0, arg1);
                 }
-                _subaddielink_entrypoint_1(state + 8, func_8008FDEC());
-                func_80090768(pos);
-                state[0] = 2;
+                _subaddielink_entrypoint_1(arg2->link, (s32)func_8008FDEC());
+                func_80090768(arg1);
+                arg2->state = 2;
             }
             break;
         case 2:
-            if (!_subaddielink_entrypoint_2(state + 8)) {
-                func_80800224_subaddieitem(npc, state, 0);
+            if (!_subaddielink_entrypoint_2(arg2->link)) {
+                func_80800224_subaddieitem(arg0, arg2, NULL);
             } else {
-                item = (Actor *) _subaddielink_entrypoint_4(state + 8);
-                if (!((ShiftBf64_22_0 *) item)->f && !((SignBf65_0 *) item)->f) {
-                    func_80800224_subaddieitem(npc, state, item);
+                actor = (Actor*)_subaddielink_entrypoint_4(arg2->link);
+                if (!actor->unk64_22 && !actor->unk64_23) {
+                    func_80800224_subaddieitem(arg0, arg2, actor);
                 }
             }
             break;
         case 3:
-            if (state[3]) {
+            if (arg2->unk3) {
                 func_80090658(0);
-                state[3] = 0;
+                arg2->unk3 = FALSE;
             }
-            _subaddielink_entrypoint_0(state + 8);
-            state[0] = 0;
-            done = 1;
+            _subaddielink_entrypoint_0(arg2->link);
+            arg2->state = 0;
+            result = TRUE;
+            break;
     }
-    return done;
+    return result;
 }
 
-// Completes the handover: jingle, delete item, remove from inventory, notify the NPC.
-void func_80800224_subaddieitem(npc, state, item) s32 npc;
-u8 *state;
-s32 item;
+void func_80800224_subaddieitem(Actor* arg0, BaddieItem* item, Actor* arg2)
 {
-    unsigned long flags;
-    flags = *(u8 *) ((s8 *) state + 1);
-    if (flags & 2) {
+    if (item->flags & 2) {
         func_800FC660(0xE);
-        // Matching: the always-true if is needed for the match.
-        if (1) {
-            flags = *(u8 *) ((s8 *) state + 1);
-        }
     }
-    if ((flags & 1) && (item != 0)) {
-        actor_mark_delete(item);
+    if ((item->flags & 1) && arg2 != NULL) {
+        actor_mark_delete(arg2);
     }
-    _subaddielink_entrypoint_0(state + 8);
-    // Matching: the * 0 is needed for the match.
-    if (*(u8 *) ((s8 *) state + 2) != (1 * 0)) {
-        inventory_addValue(func_800D1B34(*(s16 *) ((s8 *) state + 4)),
-                      -(s32) *(u8 *) ((s8 *) state + 2));
+    _subaddielink_entrypoint_0(item->link);
+    if (item->cost) {
+        inventory_addValue(func_800D1B34(item->item), -item->cost);
     }
-    event_sendToActor(npc, 0x2D, *(s16 *) ((s8 *) state + 4));
-    *(s8 *) ((s8 *) state + 0) = 3;
+    event_sendToActor(arg0, 0x2D, item->item);
+    item->state = 3;
 }

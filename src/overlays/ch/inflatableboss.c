@@ -1,11 +1,6 @@
-// Mr. Patch, the inflatable boss of Witchyworld's Big Top. Init picks the intro phase; 12 patches
-// burst on hits (message 0x40), each shrinking and speeding him up. He wanders, throws balls and
-// summons helpers, and deflates when all are gone (jiggy 0x17), with retry flags and replay exit.
 #include "common.h"
 
-extern void *D_80802E50_chinflatableboss;
 struct anctrl_s;
-extern s16 D_80802D8C_chinflatableboss[];
 extern void *actor_getAdditionalMem(Actor *, u32);
 extern void *func_80104248(Actor *);
 extern void func_8008B1C8(struct anctrl_s *, f32);
@@ -15,7 +10,6 @@ typedef struct {
     u32 section : 4;
     u32 pad_2 : 17;
 } InflatableBossMarker;
-extern u8 D_80802F08_chinflatableboss[];
 typedef struct {
     u8 local_0[0x10];
     f32 local_1[3];
@@ -25,7 +19,6 @@ typedef struct {
     u8 local_3;
 } InflatableBossDestination;
 extern f32 rand_fBounded(f32, f32);
-extern u8 D_80802F68_chinflatableboss[];
 extern void ml_vec3f_copy(f32 *, f32 *);
 extern f32 func_80102D78(Actor *, void *);
 extern f32 time_getDelta(void);
@@ -37,7 +30,6 @@ extern void func_8010C3A8(Actor *, s32, f32);
 extern s32 func_800F0064(f32 *, f32, f32 *);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 extern void func_80102FDC(Actor *, f32);
-extern f32 D_80802D98_chinflatableboss[];
 typedef struct {
     u8 pad_0[0x254];
     f32 local_0[3];
@@ -58,15 +50,12 @@ typedef struct {
 } InflatableBossSpawnList;
 extern Actor *func_80108474(s32, f32 *, s32);
 extern void _chappearfx_entrypoint_2(Actor *, s32, s32, f32);
-extern s32 D_80802F90_chinflatableboss[];
-extern s32 D_80802FC4_chinflatableboss[];
 typedef struct {
     u8 pad_0[0x40];
     f32 local_0;
     u8 pad_1[0x453];
     u8 local_1;
 } InflatableBossAttackDuration;
-extern s16 D_80802D80_chinflatableboss[];
 extern void func_80101CDC(Actor *, f32);
 extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 func_800B0D80(s32, s32, f32 *, f32 *, f32, s32, s32, f32 *, f32 *);
@@ -82,13 +71,6 @@ typedef struct {
     u32 b : 1;
     u32 rest : 30;
 } BF74;
-extern s32 D_80802E98_chinflatableboss[];
-extern s32 D_80802EA0_chinflatableboss[];
-extern s32 D_80802EB4_chinflatableboss[];
-extern s32 D_80802EC4_chinflatableboss[];
-extern s32 D_80802ED0_chinflatableboss[];
-extern s32 D_80802EDC_chinflatableboss[];
-extern s32 D_80802EE8_chinflatableboss[];
 extern s32 func_80102CF4(u8 *, f32);
 extern f32 func_8010CD28();
 extern f32 ml_map_f(f32, f32, f32, f32, f32);
@@ -135,7 +117,6 @@ extern void func_800F49A8(s32, s32);
 extern void func_800FDC28(s32);
 extern s32 func_800D395C(void);
 extern void func_80101074(BalloonEntry *);
-extern s32 D_80802F2C_chinflatableboss[];
 extern s16 D_80802F0E_chinflatableboss[];
 extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 extern void ml_vec3f_set_length(f32 *, f32);
@@ -155,10 +136,8 @@ extern void ml_vec3f_apply_scale(f32 *, f32);
 extern void func_800EF5A0(f32 *, f32 *, f32, f32, f32);
 extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
 extern void func_800BC358();
-extern s32 D_80802FF8_chinflatableboss[];
 extern void func_800BBD18(s32, f32 *, f32 *, f32, s32);
 extern u8 func_800C4350(u8, f32 *, void *);
-extern u8 D_80803008_chinflatableboss[];
 extern void func_800C3868(u8, f32, f32, f32, f32);
 typedef struct {
     u8 pad_0[0x487];
@@ -183,17 +162,80 @@ void func_80802264_chinflatableboss(Actor *param_0, f32 param_1, f32 param_2, s3
                                     s16 param_4);
 extern void func_80105834(), func_80107C2C(), func_80108ED0(), func_80800408_chinflatableboss(),
     func_808004A0_chinflatableboss(), func_80801554_chinflatableboss();
+void func_8080183C_chinflatableboss();
+void func_80800F84_chinflatableboss();
+void func_80802910_chinflatableboss();
+s32 func_8080272C_chinflatableboss();
+void func_808024BC_chinflatableboss();
+void func_80802450_chinflatableboss();
+int func_8080200C_chinflatableboss();
+void func_80801B04_chinflatableboss();
+void func_80801DE0_chinflatableboss();
+void func_80801D38_chinflatableboss();
+s32 func_80801AD8_chinflatableboss();
+void func_80801418_chinflatableboss();
+void func_80801164_chinflatableboss();
+void func_808010BC_chinflatableboss();
 
-// Returns the actor class table.
-int chinflatableboss_entrypoint_0()
+void func_808004A0_chinflatableboss();
+void func_80801554_chinflatableboss();
+void func_80800408_chinflatableboss();
+void func_8080000C_chinflatableboss();
+s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, BalloonArg arg);
+
+BalloonEntry B_80803020_chinflatableboss[12];
+s16 D_80802D80_chinflatableboss[6] = {0x190, 0x1F4, 0x258, 0x2BC, 0x320, 0x384};
+s16 D_80802D8C_chinflatableboss[6] = {0x1, 0x1, 0x2, 0x2, 0x3, 0x3};
+f32 D_80802D98_chinflatableboss[6] = {3.0f, 2.8f, 2.6f, 2.4f, 2.2f, 2.0f};
+u8 D_80802DB0_chinflatableboss[160] = {
+    0x0,  0x0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x41, 0x10, 0x0,  0x0,  0x2, 0x4, 0x0, 0x44,
+    0x41, 0x10, 0x0, 0x0, 0x2, 0x4, 0x0, 0x2, 0x40, 0x90, 0x0,  0x0,  0x2, 0x8, 0x0, 0x1,
+    0x40, 0xF0, 0x0, 0x0, 0x2, 0x5, 0x0, 0x2, 0x40, 0x90, 0x0,  0x0,  0x2, 0x2, 0x0, 0x1,
+    0x40, 0xA0, 0x0, 0x0, 0x2, 0x3, 0x0, 0x1, 0x40, 0x90, 0x0,  0x0,  0x2, 0x2, 0x0, 0x1,
+    0x40, 0xA0, 0x0, 0x0, 0x2, 0x3, 0x0, 0x1, 0x40, 0x90, 0x0,  0x0,  0x2, 0x2, 0x0, 0x1,
+    0x40, 0x90, 0x0, 0x0, 0x2, 0x2, 0x0, 0x1, 0x3F, 0xE6, 0x66, 0x66, 0x2, 0x9, 0x0, 0x1,
+    0x40, 0x0,  0x0, 0x0, 0x2, 0x6, 0x0, 0x2, 0x40, 0x40, 0x0,  0x0,  0x2, 0x2, 0x0, 0x2,
+    0x40, 0x90, 0x0, 0x0, 0x2, 0x2, 0x0, 0x1, 0x40, 0xCC, 0xCC, 0xCD, 0x2, 0xA, 0x0, 0x2,
+    0x0,  0x0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,  0x0,  0x0,  0x0,  0x0, 0x0, 0x0, 0x0,
+    0x40, 0xF0, 0x0, 0x0, 0x2, 0x5, 0x0, 0x2, 0x40, 0x90, 0x0,  0x0,  0x2, 0x2, 0x0, 0x1};
+ActorData D_80802E50_chinflatableboss = {398, 316, 0x794, 1, D_80802DB0_chinflatableboss, func_808004A0_chinflatableboss,
+    func_80105834, func_80801554_chinflatableboss, 0, 0, 0.0f, 0, 0, {{12288, 1066}},
+    func_80800408_chinflatableboss, func_80108ED0, 0x4A0, 0, func_8080000C_chinflatableboss,
+    func_80107C2C, {{-32736, 1026}}, func_80800A98_chinflatableboss, 0, 0};
+s32 D_80802E98_chinflatableboss[2] = {0x3D4CCCCD, 0x3E6147AE};
+s32 D_80802EA0_chinflatableboss[5] = {0x3EB33333, 0x3EDC28F6, 0x3F0CCCCD, 0x3F23D70A, 0x3F3D70A4};
+s32 D_80802EB4_chinflatableboss[4] = {0x3C23D70A, 0x3E19999A, 0x3ECCCCCD, 0x3F333333};
+s32 D_80802EC4_chinflatableboss[3] = {0x1304FF, 0x18001D, 0x20000};
+s32 D_80802ED0_chinflatableboss[3] = {0x1304FE, 0x18001D, 0x20000};
+s32 D_80802EDC_chinflatableboss[3] = {0x1304B1, 0x180002, 0x0};
+s32 D_80802EE8_chinflatableboss[8] = {0x1304FD,  0x176D60, 0x7D0001F4, 0x150000,
+                                      0x33300A3, 0xE0100,  0x14C0180,  0x20000};
+u8 D_80802F08_chinflatableboss[36] = {0x0,  0x13, 0x4,  0xFB, 0x0,  0x18, 0x0,  0x2,  0x0,
+                                      0x0,  0x0,  0x0,  0x7,  0x9A, 0x7,  0x98, 0x7,  0x99,
+                                      0x7,  0x98, 0x7,  0x97, 0x7,  0x97, 0x7,  0x99, 0x7,
+                                      0x97, 0x7,  0x97, 0x7,  0x98, 0x7,  0x99, 0x7,  0x9A};
+s32 D_80802F2C_chinflatableboss[15] = {0x1130810,  0x2200C0,   0xD90073,  0x8C0015,  0x99,
+                                       0x27FE0C,   -0x1F3FE0C, 0x1F4002D, 0x6A40898, 0x1BFC18,
+                                       -0x4AFFFFB, 0x16,       0x204002B, 0x4000500, 0x0};
+u8 D_80802F68_chinflatableboss[40] = {0x0,  0x0,  0x0,  0x0,  0x3F, 0x19, 0x99, 0x9A, 0x3E, 0x80,
+                                      0x0,  0x0,  0x3F, 0x80, 0x0,  0x0,  0x3F, 0x0,  0x0,  0x0,
+                                      0x3F, 0x19, 0x99, 0x9A, 0x3F, 0x40, 0x0,  0x0,  0x3F, 0x80,
+                                      0x0,  0x0,  0x3F, 0x80, 0x0,  0x0,  0x3F, 0x19, 0x99, 0x9A};
+s32 D_80802F90_chinflatableboss[13] = {0x1130A1C, 0x1D09DD,  0x160200, 0x2D05DC, 0x7080022,
+                                       0x2800300, 0x7000880, 0x150000, 0x99002A, 0x0,
+                                       0xCC00E6,  0x280500,  0x0};
+s32 D_80802FC4_chinflatableboss[13] = {0x113141C, 0x1D09DD,  0x160200, 0x2D04B0, 0x5DC0022,
+                                       0x1800200, 0x4000500, 0x150000, 0x99002A, 0x0,
+                                       0x660080,  0x28051E,  0x0};
+s32 D_80802FF8_chinflatableboss[4] = {0x1304DC, 0x18000D, 0x1190133, 0x20000};
+u8 D_80803008_chinflatableboss[24] = {0x0, 0xF, 0x0, 0x13, 0x4, 0xFA, 0x0, 0x18,
+                                      0x0, 0x2, 0x0, 0x11, 0x0, 0x0,  0x0, 0x0,
+                                      0x0, 0x0, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0};
+
+ActorData* chinflatableboss_entrypoint_0()
 {
     return &D_80802E50_chinflatableboss;
 }
-
-void func_8080183C_chinflatableboss();
-
-void func_80800F84_chinflatableboss();
-
 void func_8080000C_chinflatableboss(actor) Actor *actor;
 {
     u8 *boss;
@@ -315,18 +357,6 @@ void func_80800408_chinflatableboss(actor) s32 actor;
         *(s32 *) ((s8 *) boss + 0x434) = func_800BA2C4(jet_fx);
     }
 }
-
-void func_80802910_chinflatableboss();
-
-s32 func_8080272C_chinflatableboss();
-
-void func_808024BC_chinflatableboss();
-
-void func_80802450_chinflatableboss();
-
-int func_8080200C_chinflatableboss();
-
-void func_80801B04_chinflatableboss();
 
 void func_808004A0_chinflatableboss(actor) u8 *actor;
 {
@@ -471,20 +501,6 @@ void func_808004A0_chinflatableboss(actor) u8 *actor;
 
     func_8080267C_chinflatableboss(actor);
 }
-
-void func_80801DE0_chinflatableboss();
-
-void func_80801D38_chinflatableboss();
-
-s32 func_80801AD8_chinflatableboss();
-
-void func_80801418_chinflatableboss();
-
-void func_80801164_chinflatableboss();
-
-void func_808010BC_chinflatableboss();
-
-BalloonEntry B_80803020_chinflatableboss[12];
 
 s32 func_80800A98_chinflatableboss(Actor *actor, s32 msg, BalloonArg arg)
 {
@@ -1311,65 +1327,3 @@ s32 value;
         data[0x478 + index] = value;
     }
 }
-
-s16 D_80802D80_chinflatableboss[6] = {0x190, 0x1F4, 0x258, 0x2BC, 0x320, 0x384};
-s16 D_80802D8C_chinflatableboss[6] = {0x1, 0x1, 0x2, 0x2, 0x3, 0x3};
-f32 D_80802D98_chinflatableboss[6] = {3.0f, 2.8f, 2.6f, 2.4f, 2.2f, 2.0f};
-u8 D_80802DB0_chinflatableboss[160] = {
-    0x0,  0x0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x41, 0x10, 0x0,  0x0,  0x2, 0x4, 0x0, 0x44,
-    0x41, 0x10, 0x0, 0x0, 0x2, 0x4, 0x0, 0x2, 0x40, 0x90, 0x0,  0x0,  0x2, 0x8, 0x0, 0x1,
-    0x40, 0xF0, 0x0, 0x0, 0x2, 0x5, 0x0, 0x2, 0x40, 0x90, 0x0,  0x0,  0x2, 0x2, 0x0, 0x1,
-    0x40, 0xA0, 0x0, 0x0, 0x2, 0x3, 0x0, 0x1, 0x40, 0x90, 0x0,  0x0,  0x2, 0x2, 0x0, 0x1,
-    0x40, 0xA0, 0x0, 0x0, 0x2, 0x3, 0x0, 0x1, 0x40, 0x90, 0x0,  0x0,  0x2, 0x2, 0x0, 0x1,
-    0x40, 0x90, 0x0, 0x0, 0x2, 0x2, 0x0, 0x1, 0x3F, 0xE6, 0x66, 0x66, 0x2, 0x9, 0x0, 0x1,
-    0x40, 0x0,  0x0, 0x0, 0x2, 0x6, 0x0, 0x2, 0x40, 0x40, 0x0,  0x0,  0x2, 0x2, 0x0, 0x2,
-    0x40, 0x90, 0x0, 0x0, 0x2, 0x2, 0x0, 0x1, 0x40, 0xCC, 0xCC, 0xCD, 0x2, 0xA, 0x0, 0x2,
-    0x0,  0x0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,  0x0,  0x0,  0x0,  0x0, 0x0, 0x0, 0x0,
-    0x40, 0xF0, 0x0, 0x0, 0x2, 0x5, 0x0, 0x2, 0x40, 0x90, 0x0,  0x0,  0x2, 0x2, 0x0, 0x1};
-void *D_80802E50_chinflatableboss = (void *) 0x018E013C;
-static u32 D_80802E50_chinflatableboss_rest[17] = {0x7940001,
-                                                   (u32) &D_80802DB0_chinflatableboss,
-                                                   (u32) func_808004A0_chinflatableboss,
-                                                   (u32) func_80105834,
-                                                   (u32) func_80801554_chinflatableboss,
-                                                   0x0,
-                                                   0x0,
-                                                   0x0,
-                                                   0x3000042A,
-                                                   (u32) func_80800408_chinflatableboss,
-                                                   (u32) func_80108ED0,
-                                                   0x4A00000,
-                                                   (u32) func_8080000C_chinflatableboss,
-                                                   (u32) func_80107C2C,
-                                                   0x80200402,
-                                                   (u32) func_80800A98_chinflatableboss,
-                                                   0x0};
-s32 D_80802E98_chinflatableboss[2] = {0x3D4CCCCD, 0x3E6147AE};
-s32 D_80802EA0_chinflatableboss[5] = {0x3EB33333, 0x3EDC28F6, 0x3F0CCCCD, 0x3F23D70A, 0x3F3D70A4};
-s32 D_80802EB4_chinflatableboss[4] = {0x3C23D70A, 0x3E19999A, 0x3ECCCCCD, 0x3F333333};
-s32 D_80802EC4_chinflatableboss[3] = {0x1304FF, 0x18001D, 0x20000};
-s32 D_80802ED0_chinflatableboss[3] = {0x1304FE, 0x18001D, 0x20000};
-s32 D_80802EDC_chinflatableboss[3] = {0x1304B1, 0x180002, 0x0};
-s32 D_80802EE8_chinflatableboss[8] = {0x1304FD,  0x176D60, 0x7D0001F4, 0x150000,
-                                      0x33300A3, 0xE0100,  0x14C0180,  0x20000};
-u8 D_80802F08_chinflatableboss[36] = {0x0,  0x13, 0x4,  0xFB, 0x0,  0x18, 0x0,  0x2,  0x0,
-                                      0x0,  0x0,  0x0,  0x7,  0x9A, 0x7,  0x98, 0x7,  0x99,
-                                      0x7,  0x98, 0x7,  0x97, 0x7,  0x97, 0x7,  0x99, 0x7,
-                                      0x97, 0x7,  0x97, 0x7,  0x98, 0x7,  0x99, 0x7,  0x9A};
-s32 D_80802F2C_chinflatableboss[15] = {0x1130810,  0x2200C0,   0xD90073,  0x8C0015,  0x99,
-                                       0x27FE0C,   -0x1F3FE0C, 0x1F4002D, 0x6A40898, 0x1BFC18,
-                                       -0x4AFFFFB, 0x16,       0x204002B, 0x4000500, 0x0};
-u8 D_80802F68_chinflatableboss[40] = {0x0,  0x0,  0x0,  0x0,  0x3F, 0x19, 0x99, 0x9A, 0x3E, 0x80,
-                                      0x0,  0x0,  0x3F, 0x80, 0x0,  0x0,  0x3F, 0x0,  0x0,  0x0,
-                                      0x3F, 0x19, 0x99, 0x9A, 0x3F, 0x40, 0x0,  0x0,  0x3F, 0x80,
-                                      0x0,  0x0,  0x3F, 0x80, 0x0,  0x0,  0x3F, 0x19, 0x99, 0x9A};
-s32 D_80802F90_chinflatableboss[13] = {0x1130A1C, 0x1D09DD,  0x160200, 0x2D05DC, 0x7080022,
-                                       0x2800300, 0x7000880, 0x150000, 0x99002A, 0x0,
-                                       0xCC00E6,  0x280500,  0x0};
-s32 D_80802FC4_chinflatableboss[13] = {0x113141C, 0x1D09DD,  0x160200, 0x2D04B0, 0x5DC0022,
-                                       0x1800200, 0x4000500, 0x150000, 0x99002A, 0x0,
-                                       0x660080,  0x28051E,  0x0};
-s32 D_80802FF8_chinflatableboss[4] = {0x1304DC, 0x18000D, 0x1190133, 0x20000};
-u8 D_80803008_chinflatableboss[24] = {0x0, 0xF, 0x0, 0x13, 0x4, 0xFA, 0x0, 0x18,
-                                      0x0, 0x2, 0x0, 0x11, 0x0, 0x0,  0x0, 0x0,
-                                      0x0, 0x0, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0};

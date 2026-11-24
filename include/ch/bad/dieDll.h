@@ -1,0 +1,13 @@
+#ifndef __CH_BAD_DIEDLL_H__
+#define __CH_BAD_DIEDLL_H__
+
+#include "common.h"
+#include "core1/1E35920.h"
+#include "core1/heap.h"
+#include "core2/1E7F4D0.h"
+#include "core2/1E96E60.h"
+#include "core2/1EA5180.h"
+#include "core2/1ED8C80.h"
+#include "su/autobaddies.h"
+
+#endif

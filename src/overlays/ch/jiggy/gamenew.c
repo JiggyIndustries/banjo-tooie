@@ -1,8 +1,4 @@
-// Jiggywiggy's jigsaw challenge: a board of 20 pieces rotated in 90-degree steps with a cursor,
-// a time limit, and result dialogs that open the next world.
 #include "common.h"
-extern s32 D_80803BD0_chjiggygamenew[][3];
-extern s32 D_80803AE0_chjiggygamenew[][3];
 
 #define JIGGY_DISTANCE49                                                                           \
     (((local_0[0] - local_1[0]) * (local_0[0] - local_1[0])) +                                     \
@@ -85,17 +81,8 @@ extern s32 _sujiggy_entrypoint_12(void);
 extern void *_gldbstring_entrypoint_0(s32, s32);
 extern u8 *_gldbstring_entrypoint_1(void *, s32);
 extern void _gldbstring_entrypoint_2(s32);
-extern f32 D_80803D10_chjiggygamenew[];
-extern f32 D_80803D1C_chjiggygamenew[];
-extern f32 D_80803D28_chjiggygamenew;
 extern void func_800E3C8C(f32, f32);
-extern s32 D_80803DCC_chjiggygamenew[];
-extern s32 D_80803DD8_chjiggygamenew[];
-extern u8 D_80803DF8_chjiggygamenew[];
-extern u8 D_80803DE4_chjiggygamenew[];
 extern u16 *func_80014F00(void);
-extern s32 D_80803E50_chjiggygamenew[];
-extern int D_80803EBC_chjiggygamenew[];
 extern u32 _sujiggy_entrypoint_24(void);
 extern void func_800C9C34(f32, s32, s32, s32);
 extern void func_800C9DE4(f32, void (*)(s32), s32);
@@ -126,9 +113,6 @@ typedef struct {
     f32 unk8;
     f32 unkC[3];
 } JiggyPieceRecord;
-extern f32 D_80803D8C_chjiggygamenew[][4];
-extern u8 D_80803DBC_chjiggygamenew[];
-extern u8 D_80803DAC_chjiggygamenew[];
 typedef struct {
     u8 pad_0[0x90];
     s16 local_0;
@@ -181,19 +165,12 @@ extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 extern void func_800C3F14(s32, f32);
 extern void func_800C3E88(s32);
 extern void _subaddieaudioquick_entrypoint_3(Actor *, f32 *, u32 *, f32);
-extern u32 D_80803E98_chjiggygamenew[];
-extern f32 D_80803EA4_chjiggygamenew[3];
-extern f32 D_80803EB0_chjiggygamenew[3];
 extern void ml_vec3f_add(f32 *, f32 *);
 extern void func_800E7DE4(void *, s32, s32, s32, s32);
 extern void func_80101870(Actor *, void *);
-extern u8 D_80803F04_chjiggygamenew[];
-extern u8 D_80803F14_chjiggygamenew[];
 extern void func_800EDE54(void *, void *, void *, f32);
 void func_80803668_chjiggygamenew();
 extern void func_80102EC0(), func_80107C2C();
-extern void *D_80803D44_chjiggygamenew[];
-
 void func_808007E4_chjiggygamenew();
 void func_80800B88_chjiggygamenew(Actor *param_0);
 void func_8080356C_chjiggygamenew(Unk80132ED0 *param_0);
@@ -202,12 +179,91 @@ void func_808035C4_chjiggygamenew();
 int func_808035FC_chjiggygamenew(s32 param_0, f32 *param_1);
 int func_8080363C_chjiggygamenew(Unk80132ED0 *param_0);
 s32 func_80803928_chjiggygamenew(s32 param_0, s32 *param_1);
+extern void func_8010A730();
 
-int chjiggygamenew_entrypoint_0()
+void func_80802030_chjiggygamenew();
+void func_808024F0_chjiggygamenew();
+void func_8080245C_chjiggygamenew(s32 arg0);
+void func_80801EE8_chjiggygamenew();
+s32 func_80802858_chjiggygamenew();
+void func_80802F3C_chjiggygamenew(Actor *actor);
+void func_80803564_chjiggygamenew(s32 arg0);
+void func_80802E80_chjiggygamenew(u8 *actor);
+void func_8080377C_chjiggygamenew(Actor *actor);
+
+s32 D_80803AE0_chjiggygamenew[20][3] = {
+        0x440F2666,  0x43BEA3D7,  -0x3CE991EC, 0x440F2666,  0x43BEA3D7,  -0x3CC707AE, 0x440F2666,
+        0x43AD8666,  -0x3D0B47AE, 0x440F2666,  0x438AB70A,  -0x3CE991EC, 0x440F2666,  0x438AB70A,
+        -0x3CA47D71, 0x440F2666,  0x438AB70A,  -0x3C81F333, 0x440F2666,  0x438AB70A,  -0x3D0B47AE,
+        0x440F2666,  0x43BEA3D7,  -0x3CA47D71, 0x440F2666,  0x439C4148,  -0x3D0B47AE, 0x440F2666,
+        0x43AD8666,  -0x3CA47D71, 0x440F2666,  0x439C4148,  -0x3CE991EC, 0x440F2666,  0x43AD8666,
+        -0x3C81F333, 0x440F2666,  0x438AB70A,  -0x3CC707AE, 0x440F2666,  0x43AD8666,  -0x3CE991EC,
+        0x440F2666,  0x439C4148,  -0x3C81F333, 0x440F2666,  0x439C4148,  -0x3CC707AE, 0x440F2666,
+        0x439C4148,  -0x3CA47D71, 0x440F2666,  0x43AD8666,  -0x3CC707AE, 0x440F2666,  0x43BEA3D7,
+        -0x3C81F333, 0x440F2666,  0x43BEA3D7,  -0x3D0B47AE};
+s32 D_80803BD0_chjiggygamenew[20][3] = {
+        0x441090A4,  0x43D5F1EC,  -0x3CE23D71, 0x441090A4,  0x43D5F1EC,  -0x3CBB2148, 0x440C8666,
+        0x43AFEB85,  -0x3D6C999A, 0x44067CCD,  0x436E3AE1,  -0x3D02C7AE, 0x44066852,  0x436CB5C3,
+        -0x3CB32B85, 0x44066852,  0x436CB5C3,  -0x3C728F5C, 0x44067CCD,  0x436E3AE1,  -0x3D4D70A4,
+        0x44107C29,  0x43D52E14,  -0x3C94051F, 0x440A928F,  0x439D8E14,  -0x3D697AE1, 0x440C8666,
+        0x43AFEB85,  -0x3C662E14, 0x440877AE,  0x4389BEB8,  -0x3D760F5C, 0x440EA148,  0x43C3BAE1,
+        -0x3C661852, 0x44066852,  0x436CB5C3,  -0x3CDA47AE, 0x440E8C29,  0x43C2F70A,  -0x3D760F5C,
+        0x440A7E14,  0x439CCA3D,  -0x3C6551EC, 0x44067148,  0x436D6666,  -0x3C8C63D7, 0x440877AE,
+        0x4389BEB8,  -0x3C656666, 0x4410928F,  0x43D603D7,  -0x3D120A3D, 0x44107C29,  0x43D52E14,
+        -0x3C75ACCD, 0x441090A4,  0x43D5F1EC,  -0x3D5D051F};
+u8 D_80803CC0_chjiggygamenew[20][4] = {
+        0x0, 0x0, 0x0, 0x3C, 0x0, 0x0, 0x0, 0x3D, 0x0, 0x0, 0x0, 0x3F, 0x0, 0x0, 0x0, 0x40,
+        0x0, 0x0, 0x0, 0x42, 0x0, 0x0, 0x0, 0x41, 0x0, 0x0, 0x0, 0x43, 0x0, 0x0, 0x0, 0x3A,
+        0x0, 0x0, 0x0, 0x32, 0x0, 0x0, 0x0, 0x30, 0x0, 0x0, 0x0, 0x2E, 0x0, 0x0, 0x0, 0x3E,
+        0x0, 0x0, 0x0, 0x2A, 0x0, 0x0, 0x0, 0x33, 0x0, 0x0, 0x0, 0x2F, 0x0, 0x0, 0x0, 0x31,
+        0x0, 0x0, 0x0, 0x2D, 0x0, 0x0, 0x0, 0x34, 0x0, 0x0, 0x0, 0x3B, 0x0, 0x0, 0x0, 0x39};
+f32 D_80803D10_chjiggygamenew[3] = {222.38f, 328.9f, -186.4f};
+f32 D_80803D1C_chjiggygamenew[3] = {0.0f, 2.7e+02f, 0.0f};
+f32 D_80803D28_chjiggygamenew = 0.996982f;
+static u32 D_80803D28_chjiggygamenew_rest[2] = {0x64, 0x64};
+u8 D_80803D34_chjiggygamenew[16] = {0x0,  0x0, 0x0, 0x0, 0x0, 0x0,  0x0, 0x0,
+                                        0x40, 0x0, 0x0, 0x0, 0x3, 0xD7, 0x0, 0x44};
+ActorData D_80803D44_chjiggygamenew = {344, 479, 0x863, 1, D_80803D34_chjiggygamenew, func_80802030_chjiggygamenew, func_80102EC0,
+    func_808024F0_chjiggygamenew, 0, 0, 0.0f, 0, 0, {{64, 5156}}, func_8080245C_chjiggygamenew,
+    NULL, 0x278, 0, func_80801EE8_chjiggygamenew, func_80107C2C, {{-32768, 8194}},
+    func_80802858_chjiggygamenew, 0, 0};
+f32 D_80803D8C_chjiggygamenew[2][4] = {62.0f, 2.4e+02f, 48.0f, 183.0f,
+                                           85.0f, 2.2e+02f, 48.0f, 183.0f};
+u8 D_80803DAC_chjiggygamenew[16] = {0x0, 0x0, 0x0, 0xD8, 0x0, 0x0, 0x0, 0xD8,
+                                        0x0, 0x0, 0x0, 0xD8, 0x0, 0x0, 0x0, 0xFF};
+u8 D_80803DBC_chjiggygamenew[16] = {0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0x60,
+                                        0x0, 0x0, 0x0, 0x50, 0x0, 0x0, 0x0, 0xFF};
+s32 D_80803DCC_chjiggygamenew[3] = {0x3F333333, 0x0, -0x40E66666};
+s32 D_80803DD8_chjiggygamenew[3] = {0x44048000, 0x43A47333, -0x3CC5999A};
+u8 D_80803DE4_chjiggygamenew[4] = {0xC6, 0x5F, 0xD6, 0x68};
+u32 D_80803DE8_chjiggygamenew[4] = {0xD967968D, 0x88A588A6, 0x88A86DA8, 0x6B7D768D};
+u8 D_80803DF8_chjiggygamenew[4] = {0x76, 0x5F, 0x94, 0x67};
+u32 D_80803DFC_chjiggygamenew[3] = {0x9F708CA5, 0x8CA68CA8, 0x95640000};
+u32 D_80803E08_chjiggygamenew[18] = {0x0,        0x0,        0x3F800000, 0x3D00049,  0x3F800000,
+                                         0x3D30049,  0x3ECCCCCD, 0x3D2004A,  0x3ECCCCCD, 0x3D1004A,
+                                         0x3E99999A, 0x3CF0049,  0x3ECCCCCD, 0x3D5004A,  0x40266666,
+                                         0x3D4004A,  0x40266666, 0x3D6004A};
+ActorData D_80803E50_chjiggygamenew = {344, 482, 0x862, 1, D_80803E08_chjiggygamenew, func_80802F3C_chjiggygamenew, func_80102EC0,
+    func_8010A730, 0, 0, 0.0f, 0, 0, {{64, 1092}}, func_80803564_chjiggygamenew,
+    NULL, 0x44, 0, func_80802E80_chjiggygamenew, func_80107C2C, {{-32768, 2}}, NULL,
+    0, 0};
+u32 D_80803E98_chjiggygamenew[3] = {0x130448, 0x165DC0, 0x1B0000};
+f32 D_80803EA4_chjiggygamenew[3] = {-1e+01f, 15.0f, -35.0f};
+f32 D_80803EB0_chjiggygamenew[3] = {-1e+01f, 5.0f, -5e+01f};
+ActorData D_80803EBC_chjiggygamenew = {344, 478, 0x864, 1, NULL, func_8080377C_chjiggygamenew, func_80102EC0, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{64, 5124}}, NULL, NULL, 0x14, 0, NULL, func_80107C2C, {{-32768,
+    8194}}, NULL, 0, 0};
+u8 D_80803F04_chjiggygamenew[16] = {0x0, 0x0, 0x0, 0x60, 0x0, 0x0, 0x0, 0x60,
+                                        0x0, 0x0, 0x0, 0x60, 0x0, 0x0, 0x0, 0xFF};
+u8 D_80803F14_chjiggygamenew[28] = {0x0, 0x0,  0x0, 0xFF, 0x0, 0x0,  0x0, 0xFF, 0x0, 0x0,
+                                        0x0, 0xFF, 0x0, 0x0,  0x0, 0xFF, 0x0, 0x0,  0x0, 0x0,
+                                        0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};
+u8 D_80803F30[16];
+
+ActorData* chjiggygamenew_entrypoint_0()
 {
     return &D_80803D44_chjiggygamenew;
 }
-
 int func_8080000C_chjiggygamenew(Unk80132ED0 *param_0)
 {
     int *data;
@@ -1104,8 +1160,9 @@ if (func_80801C20_chjiggygamenew(param_0) && !func_800C0638()) {
 func_80800CC0_chjiggygamenew(param_0);
 }
 
-void func_8080245C_chjiggygamenew(s32 arg0)
-{}
+void func_8080245C_chjiggygamenew(s32 arg0) 
+{
+}
 f32 func_80802464_chjiggygamenew(s32 param_0)
 {
     func_800E41CC(param_0);
@@ -1336,7 +1393,7 @@ default:
         func_800EC828();
     }
 
-    void chjiggygamenew_entrypoint_2(void)
+void chjiggygamenew_entrypoint_2(void)
     {
         u16 *fb;
         s32 i;
@@ -1359,11 +1416,10 @@ default:
         }
     }
 
-    int chjiggygamenew_entrypoint_3()
-    {
-        return D_80803E50_chjiggygamenew;
-    }
-
+ActorData* chjiggygamenew_entrypoint_3()
+{
+    return &D_80803E50_chjiggygamenew;
+}
     // Sets up the cursor actor and its render state.
     void func_80802E80_chjiggygamenew(u8 *actor)
     {
@@ -1527,29 +1583,29 @@ default:
     }
     }
 
-    void func_80803564_chjiggygamenew(s32 arg0)
-    {
-    }
-    void func_8080356C_chjiggygamenew(Unk80132ED0 *handle)
+void func_80803564_chjiggygamenew(s32 arg0) 
+{
+}
+void func_8080356C_chjiggygamenew(Unk80132ED0 *handle)
     {
         s32 actor = (s32) func_80106790(handle);
 
         func_80102424(actor | 0, 8);
     }
 
-    void func_80803598_chjiggygamenew(Unk80132ED0 *handle)
+void func_80803598_chjiggygamenew(Unk80132ED0 *handle)
     {
         s32 actor = (s32) func_80106790(handle);
         func_80102424(actor, 7);
     }
 
-    void func_808035C4_chjiggygamenew(handle, out) Unk80132ED0 *handle;
+void func_808035C4_chjiggygamenew(handle, out) Unk80132ED0 *handle;
     f32 *out;
     {
         ml_vec3f_copy(out, (f32 *) ((u8 *) actor_getAdditionalMem(func_80106790(handle), 0) + 0xC));
     }
 
-    int func_808035FC_chjiggygamenew(s32 handle, f32 *out)
+int func_808035FC_chjiggygamenew(s32 handle, f32 *out)
     {
         s32 actor;
         f32 *data;
@@ -1559,7 +1615,7 @@ default:
         out[1] = data[7];
     }
 
-    int func_8080363C_chjiggygamenew(Unk80132ED0 *handle)
+int func_8080363C_chjiggygamenew(Unk80132ED0 *handle)
     {
         s32 *actor = (s32 *) func_80106790(handle);
         // Matching: val is an unused extra read.
@@ -1569,7 +1625,7 @@ default:
         return (bits >> 10) == 1;
     }
 
-    void func_80803668_chjiggygamenew(handle, gfx) Unk80132ED0 *handle;
+void func_80803668_chjiggygamenew(handle, gfx) Unk80132ED0 *handle;
     void *gfx;
     {
         Actor *actor;
@@ -1593,12 +1649,11 @@ default:
         func_800E4140((f32 *) (data + 0xC), (f32 *) (data + 0x18));
     }
 
-    int *chjiggygamenew_entrypoint_4()
-    {
-        return &D_80803EBC_chjiggygamenew;
-    }
-
-    void func_8080377C_chjiggygamenew(Actor *actor)
+ActorData* chjiggygamenew_entrypoint_4()
+{
+    return &D_80803EBC_chjiggygamenew;
+}
+void func_8080377C_chjiggygamenew(Actor *actor)
     {
         u8 *states;
         u8 *state;
@@ -1638,7 +1693,7 @@ default:
         }
     }
 
-    s32 func_80803928_chjiggygamenew(s32 handle, s32 *gfx)
+s32 func_80803928_chjiggygamenew(s32 handle, s32 *gfx)
     {
         u32 offscreen_buf;
         s32 *cmd;
@@ -1653,117 +1708,3 @@ default:
             func_80101870(func_80106790(handle), gfx);
         }
     }
-
-    extern void func_8010A730();
-    s32 D_80803AE0_chjiggygamenew[20][3] = {
-        0x440F2666,  0x43BEA3D7,  -0x3CE991EC, 0x440F2666,  0x43BEA3D7,  -0x3CC707AE, 0x440F2666,
-        0x43AD8666,  -0x3D0B47AE, 0x440F2666,  0x438AB70A,  -0x3CE991EC, 0x440F2666,  0x438AB70A,
-        -0x3CA47D71, 0x440F2666,  0x438AB70A,  -0x3C81F333, 0x440F2666,  0x438AB70A,  -0x3D0B47AE,
-        0x440F2666,  0x43BEA3D7,  -0x3CA47D71, 0x440F2666,  0x439C4148,  -0x3D0B47AE, 0x440F2666,
-        0x43AD8666,  -0x3CA47D71, 0x440F2666,  0x439C4148,  -0x3CE991EC, 0x440F2666,  0x43AD8666,
-        -0x3C81F333, 0x440F2666,  0x438AB70A,  -0x3CC707AE, 0x440F2666,  0x43AD8666,  -0x3CE991EC,
-        0x440F2666,  0x439C4148,  -0x3C81F333, 0x440F2666,  0x439C4148,  -0x3CC707AE, 0x440F2666,
-        0x439C4148,  -0x3CA47D71, 0x440F2666,  0x43AD8666,  -0x3CC707AE, 0x440F2666,  0x43BEA3D7,
-        -0x3C81F333, 0x440F2666,  0x43BEA3D7,  -0x3D0B47AE};
-    s32 D_80803BD0_chjiggygamenew[20][3] = {
-        0x441090A4,  0x43D5F1EC,  -0x3CE23D71, 0x441090A4,  0x43D5F1EC,  -0x3CBB2148, 0x440C8666,
-        0x43AFEB85,  -0x3D6C999A, 0x44067CCD,  0x436E3AE1,  -0x3D02C7AE, 0x44066852,  0x436CB5C3,
-        -0x3CB32B85, 0x44066852,  0x436CB5C3,  -0x3C728F5C, 0x44067CCD,  0x436E3AE1,  -0x3D4D70A4,
-        0x44107C29,  0x43D52E14,  -0x3C94051F, 0x440A928F,  0x439D8E14,  -0x3D697AE1, 0x440C8666,
-        0x43AFEB85,  -0x3C662E14, 0x440877AE,  0x4389BEB8,  -0x3D760F5C, 0x440EA148,  0x43C3BAE1,
-        -0x3C661852, 0x44066852,  0x436CB5C3,  -0x3CDA47AE, 0x440E8C29,  0x43C2F70A,  -0x3D760F5C,
-        0x440A7E14,  0x439CCA3D,  -0x3C6551EC, 0x44067148,  0x436D6666,  -0x3C8C63D7, 0x440877AE,
-        0x4389BEB8,  -0x3C656666, 0x4410928F,  0x43D603D7,  -0x3D120A3D, 0x44107C29,  0x43D52E14,
-        -0x3C75ACCD, 0x441090A4,  0x43D5F1EC,  -0x3D5D051F};
-    u8 D_80803CC0_chjiggygamenew[20][4] = {
-        0x0, 0x0, 0x0, 0x3C, 0x0, 0x0, 0x0, 0x3D, 0x0, 0x0, 0x0, 0x3F, 0x0, 0x0, 0x0, 0x40,
-        0x0, 0x0, 0x0, 0x42, 0x0, 0x0, 0x0, 0x41, 0x0, 0x0, 0x0, 0x43, 0x0, 0x0, 0x0, 0x3A,
-        0x0, 0x0, 0x0, 0x32, 0x0, 0x0, 0x0, 0x30, 0x0, 0x0, 0x0, 0x2E, 0x0, 0x0, 0x0, 0x3E,
-        0x0, 0x0, 0x0, 0x2A, 0x0, 0x0, 0x0, 0x33, 0x0, 0x0, 0x0, 0x2F, 0x0, 0x0, 0x0, 0x31,
-        0x0, 0x0, 0x0, 0x2D, 0x0, 0x0, 0x0, 0x34, 0x0, 0x0, 0x0, 0x3B, 0x0, 0x0, 0x0, 0x39};
-    f32 D_80803D10_chjiggygamenew[3] = {222.38f, 328.9f, -186.4f};
-    f32 D_80803D1C_chjiggygamenew[3] = {0.0f, 2.7e+02f, 0.0f};
-    f32 D_80803D28_chjiggygamenew = 0.996982f;
-    static u32 D_80803D28_chjiggygamenew_rest[2] = {0x64, 0x64};
-    u8 D_80803D34_chjiggygamenew[16] = {0x0,  0x0, 0x0, 0x0, 0x0, 0x0,  0x0, 0x0,
-                                        0x40, 0x0, 0x0, 0x0, 0x3, 0xD7, 0x0, 0x44};
-    void *D_80803D44_chjiggygamenew[18] = {(void *) 0x015801DF,
-                                           (void *) 0x08630001,
-                                           (void *) &D_80803D34_chjiggygamenew,
-                                           (void *) func_80802030_chjiggygamenew,
-                                           (void *) func_80102EC0,
-                                           (void *) func_808024F0_chjiggygamenew,
-                                           0,
-                                           0,
-                                           0,
-                                           (void *) 0x00401424,
-                                           (void *) func_8080245C_chjiggygamenew,
-                                           0,
-                                           (void *) 0x02780000,
-                                           (void *) func_80801EE8_chjiggygamenew,
-                                           (void *) func_80107C2C,
-                                           (void *) 0x80002002,
-                                           (void *) func_80802858_chjiggygamenew,
-                                           0};
-    f32 D_80803D8C_chjiggygamenew[2][4] = {62.0f, 2.4e+02f, 48.0f, 183.0f,
-                                           85.0f, 2.2e+02f, 48.0f, 183.0f};
-    u8 D_80803DAC_chjiggygamenew[16] = {0x0, 0x0, 0x0, 0xD8, 0x0, 0x0, 0x0, 0xD8,
-                                        0x0, 0x0, 0x0, 0xD8, 0x0, 0x0, 0x0, 0xFF};
-    u8 D_80803DBC_chjiggygamenew[16] = {0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0x60,
-                                        0x0, 0x0, 0x0, 0x50, 0x0, 0x0, 0x0, 0xFF};
-    s32 D_80803DCC_chjiggygamenew[3] = {0x3F333333, 0x0, -0x40E66666};
-    s32 D_80803DD8_chjiggygamenew[3] = {0x44048000, 0x43A47333, -0x3CC5999A};
-    u8 D_80803DE4_chjiggygamenew[4] = {0xC6, 0x5F, 0xD6, 0x68};
-    u32 D_80803DE8_chjiggygamenew[4] = {0xD967968D, 0x88A588A6, 0x88A86DA8, 0x6B7D768D};
-    u8 D_80803DF8_chjiggygamenew[4] = {0x76, 0x5F, 0x94, 0x67};
-    u32 D_80803DFC_chjiggygamenew[3] = {0x9F708CA5, 0x8CA68CA8, 0x95640000};
-    u32 D_80803E08_chjiggygamenew[18] = {0x0,        0x0,        0x3F800000, 0x3D00049,  0x3F800000,
-                                         0x3D30049,  0x3ECCCCCD, 0x3D2004A,  0x3ECCCCCD, 0x3D1004A,
-                                         0x3E99999A, 0x3CF0049,  0x3ECCCCCD, 0x3D5004A,  0x40266666,
-                                         0x3D4004A,  0x40266666, 0x3D6004A};
-    s32 D_80803E50_chjiggygamenew[18] = {0x15801E2,
-                                         0x8620001,
-                                         (u32) &D_80803E08_chjiggygamenew,
-                                         (u32) func_80802F3C_chjiggygamenew,
-                                         (u32) func_80102EC0,
-                                         (u32) func_8010A730,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x400444,
-                                         (u32) func_80803564_chjiggygamenew,
-                                         0x0,
-                                         0x440000,
-                                         (u32) func_80802E80_chjiggygamenew,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFFFFE,
-                                         0x0,
-                                         0x0};
-    u32 D_80803E98_chjiggygamenew[3] = {0x130448, 0x165DC0, 0x1B0000};
-    f32 D_80803EA4_chjiggygamenew[3] = {-1e+01f, 15.0f, -35.0f};
-    f32 D_80803EB0_chjiggygamenew[3] = {-1e+01f, 5.0f, -5e+01f};
-    int D_80803EBC_chjiggygamenew[18] = {0x15801DE,
-                                         0x8640001,
-                                         0x0,
-                                         (u32) func_8080377C_chjiggygamenew,
-                                         (u32) func_80102EC0,
-                                         (u32) func_8010A730,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x401404,
-                                         0x0,
-                                         0x0,
-                                         0x140000,
-                                         0x0,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFDFFE,
-                                         0x0,
-                                         0x0};
-    u8 D_80803F04_chjiggygamenew[16] = {0x0, 0x0, 0x0, 0x60, 0x0, 0x0, 0x0, 0x60,
-                                        0x0, 0x0, 0x0, 0x60, 0x0, 0x0, 0x0, 0xFF};
-    u8 D_80803F14_chjiggygamenew[28] = {0x0, 0x0,  0x0, 0xFF, 0x0, 0x0,  0x0, 0xFF, 0x0, 0x0,
-                                        0x0, 0xFF, 0x0, 0x0,  0x0, 0xFF, 0x0, 0x0,  0x0, 0x0,
-                                        0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};
-
-    u8 D_80803F30[16];

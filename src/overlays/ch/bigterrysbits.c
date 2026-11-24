@@ -1,190 +1,126 @@
-// Probably pieces of Terry's nest arena in Terrydactyland: two doors/blockers (ch/doormake)
-// that open by boss state and cutscenes, and a breakable piece an egg or Bill Drill blows up.
-#include "common.h"
+#include "ch/bigterrysbits.h"
 
-extern int D_80800380_chbigterrysbits[];
-extern int D_808003C8_chbigterrysbits[];
-extern int D_80800410_chbigterrysbits[];
-extern void func_80101FDC(Actor *, s32);
-extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
-extern void _chdoormake_entrypoint_5(Actor *, f32);
-extern void _chdoormake_entrypoint_6(Actor *, f32);
-typedef union {
-    s32 word;
-    void *pointer;
-} ActorCallbackData;
-extern s32 _subaddieDll_entrypoint_5(Actor *, void *);
-extern void func_80103110(Actor *, s32);
-extern void _chexploder_entrypoint_3(void *param_0, f32 *local_0, int param_2);
-extern void _subaddieaudioquick_entrypoint_2(void *param_0, void *param_1, void *param_2);
-extern void flag_setValueTrue(int param_0);
-extern void ml_vec3f_copy(f32 *param_0, void *param_1);
-extern u8 D_80800458_chbigterrysbits[];
-void func_8080022C_chbigterrysbits();
+void func_8080022C_chbigterrysbits(Actor* arg0);
 
-int chbigterrysbits_entrypoint_0()
+extern void _chdoor_entrypoint_0();
+extern void _chdoor_entrypoint_1();
+
+void func_80800024_chbigterrysbits(Actor* arg0);
+void func_80800160_chbigterrysbits(Actor* arg0);
+void func_80800130_chbigterrysbits(Actor* arg0);
+s32 func_808001A8_chbigterrysbits(Actor* arg0, s32 msg, s32 arg2);
+void func_8080029C_chbigterrysbits(Actor* arg0);
+
+ActorData D_80800380_chbigterrysbits = {172, 1121, 0x7C4, 4, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    0x752F, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800024_chbigterrysbits,
+    func_80107C2C, {{-32768, 11266}}, _chdoor_entrypoint_1, 0, 0};
+ActorData D_808003C8_chbigterrysbits = {767, 869, 0x753, 1, NULL, func_80800160_chbigterrysbits, func_80105834, func_80101870,
+    0, 0x752F, 0.0f, 0x173, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800130_chbigterrysbits,
+    func_80107C2C, {{-32768, 11264}}, func_808001A8_chbigterrysbits, 0, 0};
+ActorData D_80800410_chbigterrysbits = {172, 1129, 0x7C4, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    0x752F, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_8080029C_chbigterrysbits,
+    func_80107C2C, {{-32768, 11266}}, _chdoor_entrypoint_1, 0, 0};
+s32 D_80800458_chbigterrysbits[6] = {0x1304F4, 0xA00CC, 0x166D60, 0x104E2, 0x1F400000, 0};
+
+ActorData* chbigterrysbits_entrypoint_0()
 {
-    return (int) &D_80800380_chbigterrysbits;
+    return &D_80800380_chbigterrysbits;
+}
+ActorData* chbigterrysbits_entrypoint_1()
+{
+    return &D_808003C8_chbigterrysbits;
+}
+ActorData* chbigterrysbits_entrypoint_2()
+{
+    return &D_80800410_chbigterrysbits;
 }
 
-int chbigterrysbits_entrypoint_1()
+void func_80800024_chbigterrysbits(Actor* arg0)
 {
-    return (int) &D_808003C8_chbigterrysbits;
-}
+    s32 sp2C;
+    s32 retry;
 
-int chbigterrysbits_entrypoint_2()
-{
-    return (int) &D_80800410_chbigterrysbits;
-}
-
-void func_80800024_chbigterrysbits(Actor *actor)
-{
-    s32 is_replay;
-    s32 retry_flag;
-
-    is_replay = func_800D395C();
-    retry_flag = flag_getValue(0x172);
-    if (character_includedInTransformMask(character_getActiveIndex(), 0x1000) || _glcutDll_entrypoint_20()) {
-        func_80101FDC(actor, 1);
+    sp2C = func_800D395C();
+    retry = flag_getValue(FLAG_172_RETRY_BOSS_TERRY);
+    if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_MUMBO) || _glcutDll_entrypoint_20()) {
+        func_80101FDC(arg0, 1);
     }
-    actor->rotation[0] = -50.0f;
-    func_8010A800(actor, 0);
-    if (_chdoormake_entrypoint_3(actor, 0.0f, actor->rotation[0] + 90.0f, -400.0f, 0x802, -1)) {
-        _chdoormake_entrypoint_5(actor, 3.0f);
-        _chdoormake_entrypoint_6(actor, 0.8f);
-        _chdoormake_entrypoint_8(actor, 0xE);
+    arg0->rotation[0] = -50.0f;
+    func_8010A800(arg0, 0);
+    if (_chdoormake_entrypoint_3(arg0, 0.0f, arg0->rotation[0] + 90.0f, -400.0f, 0x802, -1)) {
+        _chdoormake_entrypoint_5(arg0, 3.0f);
+        _chdoormake_entrypoint_6(arg0, 0.8f);
+        _chdoormake_entrypoint_8(arg0, 0xE);
     }
-    if (!_glcutDll_entrypoint_20() && is_replay && !retry_flag) {
-        event_sendToActor(actor, 8, 0);
+    if (!_glcutDll_entrypoint_20() && sp2C && !retry) {
+        event_sendToActor(arg0, 8, 0);
     }
 }
 
-s32 func_80800130_chbigterrysbits(Actor *this)
+void func_80800130_chbigterrysbits(Actor* arg0)
 {
-    if (_glcutDll_entrypoint_20())
-        actor_mark_delete(this);
-}
-
-void func_80800160_chbigterrysbits(void *actor)
-{
-    if ((2 == ((*(u16 *) ((u8 *) actor + 0x72) & 0xFFFFFFFFu) >> 10)) &&
-        _subaddieDll_entrypoint_6(actor, 11)) {
-        func_8080022C_chbigterrysbits(actor);
+    if (_glcutDll_entrypoint_20()) {
+        actor_mark_delete(arg0);
     }
 }
 
-s32 func_808001A8_chbigterrysbits(Actor *actor, s32 msg, ActorCallbackData msg_data)
+void func_80800160_chbigterrysbits(Actor* arg0)
+{
+    if (arg0->unk70_10 == 2 && _subaddieDll_entrypoint_6(arg0, 0xB)) {
+        func_8080022C_chbigterrysbits(arg0);
+    }
+}
+
+s32 func_808001A8_chbigterrysbits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x3F:
-            if (_subaddieDll_entrypoint_5(actor, msg_data.pointer)) {
-                func_80103110(actor, 1);
-                func_80101FDC(actor, 2);
+            if (_subaddieDll_entrypoint_5(arg0, *(s32*)&arg2)) {
+                func_80103110(arg0, 1);
+                func_80101FDC(arg0, 2);
+                return TRUE;
             }
             break;
+
         case 0x40:
-            func_8080022C_chbigterrysbits(actor);
-            return 1;
+            func_8080022C_chbigterrysbits(arg0);
+            return TRUE;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-// Breakable piece explodes; sets flag 0x173.
-void func_8080022C_chbigterrysbits(actor) Actor *actor;
+void func_8080022C_chbigterrysbits(Actor* arg0)
 {
     f32 pos[3];
-    ml_vec3f_copy(pos, (u8 *) actor + 4);
+
+    ml_vec3f_copy(pos, arg0->position);
     pos[1] -= 80.0f;
-    _chexploder_entrypoint_3(actor, pos, 0xc);
-    _subaddieaudioquick_entrypoint_2(actor, (u8 *) actor + 4,
-                                     (void *) &D_80800458_chbigterrysbits);
-    flag_setValueTrue(0x173);
+    _chexploder_entrypoint_3(arg0, pos, 0xC);
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800458_chbigterrysbits);
+    flag_setValueTrue(FLAG_173_UNK);
 }
 
-void func_8080029C_chbigterrysbits(Actor *actor)
+void func_8080029C_chbigterrysbits(Actor* arg0)
 {
-    s32 boss_defeated;
-    s32 is_replay;
+    s32 defeated;
+    s32 sp28;
 
-    boss_defeated = flag_getValue(0xE5);
-    is_replay = func_800D395C();
+    defeated = flag_getValue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED);
+    sp28 = func_800D395C();
     if (_glcutDll_entrypoint_20()) {
-        actor_mark_delete(actor);
-    } else {
-        if (boss_defeated && !is_replay)
-            func_80101FDC(actor, 4);
-        actor->rotation[0] = -90.0f;
-        func_8010A800(actor, 0);
-        if (_chdoormake_entrypoint_3(actor, actor->rotation[1], actor->rotation[0] + 90.0f,
-                                     -400.0f, 3, -1)) {
-            _chdoormake_entrypoint_5(actor, 3.0f);
-            _chdoormake_entrypoint_6(actor, 0.8f);
-        }
+        actor_mark_delete(arg0);
+        return;
+    }
+    if (defeated && !sp28) {
+        func_80101FDC(arg0, 4);
+    }
+    arg0->rotation[0] = -90.0f;
+    func_8010A800(arg0, 0);
+    if (_chdoormake_entrypoint_3(arg0, arg0->rotation[1], arg0->rotation[0] + 90.0f, -400.0f, 3, -1)) {
+        _chdoormake_entrypoint_5(arg0, 3.0f);
+        _chdoormake_entrypoint_6(arg0, 0.8f);
     }
 }
-
-extern void _chdoor_entrypoint_0();
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-extern void _chdoor_entrypoint_1();
-extern void func_80108ED0();
-int D_80800380_chbigterrysbits[18] = {0xAC0461,
-                                      0x7C40004,
-                                      0x0,
-                                      (u32) _chdoor_entrypoint_0,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x752F,
-                                      0x0,
-                                      0x0,
-                                      0x400,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80800024_chbigterrysbits,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFD3FE,
-                                      (u32) _chdoor_entrypoint_1,
-                                      0x0};
-int D_808003C8_chbigterrysbits[18] = {0x2FF0365,
-                                      0x7530001,
-                                      0x0,
-                                      (u32) func_80800160_chbigterrysbits,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x752F,
-                                      0x0,
-                                      0x1730000,
-                                      0xC00,
-                                      0x0,
-                                      (u32) func_80108ED0,
-                                      0x0,
-                                      (u32) func_80800130_chbigterrysbits,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFD400,
-                                      (u32) func_808001A8_chbigterrysbits,
-                                      0x0};
-int D_80800410_chbigterrysbits[18] = {0xAC0469,
-                                      0x7C40001,
-                                      0x0,
-                                      (u32) _chdoor_entrypoint_0,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x752F,
-                                      0x0,
-                                      0x0,
-                                      0xC00,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_8080029C_chbigterrysbits,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFD3FE,
-                                      (u32) _chdoor_entrypoint_1,
-                                      0x0};
-u8 D_80800458_chbigterrysbits[24] = {0x0,  0x13, 0x4,  0xF4, 0x0, 0xA, 0x0, 0xCC,
-                                     0x0,  0x16, 0x6D, 0x60, 0x0, 0x1, 0x4, 0xE2,
-                                     0x1F, 0x40, 0x0,  0x0,  0x0, 0x0, 0x0, 0x0};

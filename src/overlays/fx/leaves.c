@@ -1,235 +1,173 @@
-// Falling-leaves weather: leaf models spawn around the player in view, drift with random velocity
-// and spin, are removed below the player or when too far, and are drawn as models.
-#include "common.h"
-#include "vector.h"
+#include "fx/leaves.h"
 
-extern f32 rand_fBounded(f32, f32);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern f32 ml_vec3f_magnitude_sq();
-extern void func_800EF934(f32 *, f32 *, f32);
-extern s32 func_800E3F8C(f32, f32, f32);
-extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
-typedef struct {
-    u8 pad_0[0x24];
-    s32 model_ids[4];
-} Broad51LeafTextures;
-typedef struct {
-    s32 model;
-    f32 position[3];
-    u8 pad_10[0xC];
-    f32 rotation[3];
-    u8 pad_28[0xC];
-    u8 state;
-    u8 pad_35[3];
-} LeafParticle;
-typedef struct {
-    u8 pad_0[0x1C];
-    Vector *particles;
-} LeafParticles;
-extern s32 func_800DF350(void);
-extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
-// Emitter: 'mode' 1 = spawning, 2 = stopping (leaves finish falling).
-typedef struct {
-    f32 player_pos[3];
-    f32 player_delta[3];
-    s32 check_index;
-    Vector *particles;
-    s16 max_count;
-    u8 mode;
-    u8 pad_23;
-    s32 model_ids[4];
-    u8 model_index;
-    u8 pad_35[3];
-    f32 spawn_timer;
-} LeafEmitter61;
-extern void *heap_alloc(s32);
-extern f32 time_getDelta(void);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern s32 ml_timer_update(f32 *, f32);
-
-typedef struct {
-    s32 model;
-    f32 position[3];
-    f32 velocity[3];
-    f32 rotation[3];
-    f32 angular_velocity[3];
-    u8 state;
-    u8 pad_35[3];
-} Mass63Leaf;
-
-// Spawns a leaf around the player in the camera view direction, lifted above ground.
-void func_80800000_fxleaves(u8 *emitter)
+void func_80800000_fxleaves(FxLeaves* this)
 {
-    f32 player_pos[3];
-    f32 cam_dir[3];
-    f32 cam_rot[3];
-    f32 spin_x;
-    f32 spin_y;
-    u8 *leaf;
-    f32 spawn_pos[3];
+    f32 playerPos[3];
+    f32 sp68[3];
+    Vec3f rotation;
     f32 dist;
     s32 i;
+    FxLeaf* leaf;
+    f32 position[3];
 
-    if (vector_size(*(Vector **) (emitter + 0x1C)) < *(s16 *) (emitter + 0x20)) {
-        activePlayer_getCoords(player_pos);
-        func_800E3958(cam_dir);
-        func_800E3A58(cam_rot);
-        leaf = vector_push_back((Vector **) (emitter + 0x1C));
+    if (vector_size(this->leaves) < this->maxCount)
+    {
+        activePlayer_getCoords(playerPos);
+        func_800E3958(sp68);
+        func_800E3A58(&rotation);
+        leaf = vector_push_back(&this->leaves);
         dist = rand_fBounded(50.0f, 1200.0f);
-        ml_vec3f_assign_value(spawn_pos, 0.0f, rand_fBounded(200.0f, 500.0f), -dist);
-        if (ml_vec3f_magnitude_sq((f32 *) (emitter + 0xC)) < 25.0f) {
-            func_800EF934(spawn_pos, spawn_pos, rand_fBounded(0.0f, 360.0f));
-        } else {
-            func_800EF934(spawn_pos, spawn_pos, cam_rot[1] + rand_fBounded(-70.0f, 70.0f));
+        ml_vec3f_assign_value(position, 0.0f, rand_fBounded(200.0f, 500.0f), -dist);
+        if (ml_vec3f_magnitude_sq(this->playerDelta) < 25.0f)
+        {
+            func_800EF934(position, position, rand_fBounded(0.0f, 360.0f));
         }
-        ml_vec3f_sum(spawn_pos, player_pos, spawn_pos);
-        if (dist < 600.0f) {
-            for (i = 0;
-                 i < 10 && func_800E3F8C(spawn_pos[0], spawn_pos[1] - 10.0f, spawn_pos[2]);
-                 i++) {
-                spawn_pos[1] += 100.0f;
+        else
+        {
+            func_800EF934(position, position, rotation.f[1] + rand_fBounded(-70.0f, 70.0f));
+        }
+        ml_vec3f_sum(position, playerPos, position);
+        if (dist < 600.0f)
+        {
+            for (i = 0; i < 10 && func_800E3F8C(position[0], position[1] - 10.0f, position[2]); i++)
+            {
+                position[1] += 100.0f;
             }
         }
-        ml_vec3f_copy((f32 *) (leaf + 4), spawn_pos);
-        ml_vec3f_assign_value((f32 *) (leaf + 0x10), 0.0f, -100.0f, 0.0f);
-        ml_vec3f_clear((f32 *) (leaf + 0x1C));
-        spin_x = rand_fBounded(-300.0f, 300.0f);
-        spin_y = rand_fBounded(-300.0f, 300.0f);
-        ml_vec3f_assign_value((f32 *) (leaf + 0x28), spin_x, spin_y, rand_fBounded(-300.0f, 300.0f));
-        emitter[0x34]++;
-        if (emitter[0x34] >= 4) {
-            emitter[0x34] = 0;
+        ml_vec3f_copy(leaf->position, position);
+        ml_vec3f_assign_value(leaf->velocity, 0.0f, -100.0f, 0.0f);
+        ml_vec3f_clear(leaf->rotation);
+        ml_vec3f_assign_value(leaf->angularVelocity, rand_fBounded(-300.0f, 300.0f), rand_fBounded(-300.0f, 300.0f), rand_fBounded(-300.0f, 300.0f));
+        this->assetIndex++;
+        if (this->assetIndex >= 4)
+        {
+            this->assetIndex = 0;
         }
-        *(s32 *) leaf = ((Broad51LeafTextures *) emitter)->model_ids[emitter[0x34]];
+        leaf->assetId = this->assetIds[this->assetIndex];
     }
 }
 
-int func_80800288_fxleaves(u8 *emitter, int mode)
+void func_80800288_fxleaves(FxLeaves* this, s32 state)
 {
-    emitter[0x22] = mode;
+    this->state = state;
 }
 
-void fxleaves_entrypoint_0(void *emitter)
+void fxleaves_entrypoint_0(FxLeaves* this)
 {
-    vector_clear(*(void **) ((char *) emitter + 0x1C));
+    vector_clear(this->leaves);
 }
 
-void fxleaves_entrypoint_1(LeafParticles *emitter)
+void fxleaves_entrypoint_1(FxLeaves* this)
 {
-    LeafParticle *begin;
-    LeafParticle *end;
-    LeafParticle *leaf;
-    begin = vector_begin(emitter->particles);
-    end = vector_end(emitter->particles);
-    for (leaf = begin; leaf < end; leaf++) {
+    FxLeaf* begin;
+    FxLeaf* end;
+    FxLeaf* leaf;
+
+    begin = vector_begin(this->leaves);
+    end = vector_end(this->leaves);
+    for (leaf = begin; leaf < end; leaf++)
+    {
         func_800DF830(2);
-        func_800DE448(leaf->position, leaf->rotation, 1.0f, NULL,
-                      (s32) asset_load(leaf->model));
-        leaf->state = func_800DF350();
+        func_800DE448(leaf->position, leaf->rotation, 1.0f, NULL, asset_load(leaf->assetId));
+        leaf->unk34 = func_800DF350();
     }
 }
 
-// Returns 1 once spawning is off and all leaves are gone.
-s32 fxleaves_entrypoint_2(u8 *emitter)
+int fxleaves_entrypoint_2(FxLeaves* this)
 {
-    // Matching: the extra temporaries are needed for the match.
-    char *base;
-    int offset;
-    s32 done;
-    u8 *emitter_copy;
-    done = *(u8 *) ((char *) emitter - -0x22) != 1;
-    if (done != 0) {
-        offset = 0x1C;
-        emitter_copy = emitter;
-        done = vector_size(*(s32 *) ((base = (char *) emitter_copy) + offset)) == 0;
-        return done;
-    }
+    return this->state != 1 && vector_size(this->leaves) == 0;
 }
 
-int fxleaves_entrypoint_3(s32 emitter)
+void fxleaves_entrypoint_3(FxLeaves* this)
 {
-    vector_free(*(s32 *) ((char *) emitter + 0x1C));
-    heap_free(emitter);
+    vector_free(this->leaves);
+    heap_free(this);
 }
 
-LeafEmitter61 *fxleaves_entrypoint_4(s32 max_count)
+FxLeaves* fxleaves_entrypoint_4(s32 count)
 {
-    LeafEmitter61 *emitter;
+    FxLeaves* this;
 
-    emitter = heap_alloc(sizeof(LeafEmitter61));
-    emitter->check_index = 0;
-    emitter->player_pos[0] = emitter->player_pos[1] = emitter->player_pos[2] = 0.0f;
-    emitter->player_delta[0] = emitter->player_delta[1] = emitter->player_delta[2] = 0.0f;
-    emitter->particles = vector_new(0x38, max_count);
-    emitter->max_count = max_count;
-    emitter->mode = 0;
-    emitter->model_ids[0] = 0x9ED;
-    emitter->model_ids[1] = 0x9EE;
-    emitter->model_ids[2] = 0x9EF;
-    emitter->model_ids[3] = 0x9F0;
-    emitter->model_index = 0;
-    emitter->spawn_timer = 0.1f;
-    return emitter;
+    this = heap_alloc(sizeof(FxLeaves));
+    this->index = 0;
+    this->playerPos[0] = this->playerPos[1] = this->playerPos[2] = 0.0f;
+    this->playerDelta[0] = this->playerDelta[1] = this->playerDelta[2] = 0.0f;
+    this->leaves = vector_new(sizeof(FxLeaf), count);
+    this->maxCount = count;
+    this->state = 0;
+    this->assetIds[0] = 0x9ED;
+    this->assetIds[1] = 0x9EE;
+    this->assetIds[2] = 0x9EF;
+    this->assetIds[3] = 0x9F0;
+    this->assetIndex = 0;
+    this->timer = 0.1f;
+    return this;
 }
 
-void fxleaves_entrypoint_5(s32 emitter)
+void fxleaves_entrypoint_5(FxLeaves* this)
 {
-    func_80800288_fxleaves(emitter, 1);
+    func_80800288_fxleaves(this,1);
 }
 
-void fxleaves_entrypoint_6(s32 emitter)
+void fxleaves_entrypoint_6(FxLeaves* this)
 {
-    func_80800288_fxleaves(emitter, 0x2);
+    func_80800288_fxleaves(this,0x2);
 }
 
-// Per-frame update: moves leaves, removes far or low ones, spawns new ones on a timer.
-void fxleaves_entrypoint_7(u8 *emitter)
+void fxleaves_entrypoint_7(FxLeaves* this)
 {
-    f32 player_pos[3];
+    f32 playerPos[3];
     f32 dt;
     s32 i;
-    Mass63Leaf *leaf;
+    FxLeaf* leaf;
 
     dt = time_getDelta();
-    activePlayer_getCoords(player_pos);
-    ml_getdiff_vec3f((f32 *) (emitter + 0xC), player_pos, (f32 *) emitter);
-    ml_vec3f_copy((f32 *) emitter, player_pos);
-    if (func_800A5490()) {
-        vector_clear(*(Vector **) (emitter + 0x1C));
+    activePlayer_getCoords(playerPos);
+    ml_getdiff_vec3f(this->playerDelta, playerPos, this->playerPos);
+    ml_vec3f_copy(this->playerPos, playerPos);
+    if (func_800A5490())
+    {
+        vector_clear(this->leaves);
     }
-    for (i = 0; i < vector_size(*(Vector **) (emitter + 0x1C)); i++) {
-        leaf = vector_at(*(Vector **) (emitter + 0x1C), i);
+    for (i = 0; i < vector_size(this->leaves); i++)
+    {
+        leaf = vector_at(this->leaves, i);
         leaf->position[0] += leaf->velocity[0] * dt;
         leaf->position[1] += leaf->velocity[1] * dt;
         leaf->position[2] += leaf->velocity[2] * dt;
         leaf->velocity[0] += rand_fBounded(-400.0f, 400.0f) * dt;
         leaf->velocity[2] += rand_fBounded(-400.0f, 400.0f) * dt;
-        leaf->rotation[0] += leaf->angular_velocity[0] * dt;
-        leaf->rotation[1] += leaf->angular_velocity[1] * dt;
-        leaf->rotation[2] += leaf->angular_velocity[2] * dt;
-        leaf->angular_velocity[0] += rand_fBounded(-300.0f, 300.0f) * dt;
-        leaf->angular_velocity[1] += rand_fBounded(-300.0f, 300.0f) * dt;
-        leaf->angular_velocity[2] += rand_fBounded(-300.0f, 300.0f) * dt;
-        if (leaf->position[1] < player_pos[1] - 500.0f && !leaf->state) {
-            vector_erase(*(Vector **) (emitter + 0x1C), i);
+        leaf->rotation[0] += leaf->angularVelocity[0] * dt;
+        leaf->rotation[1] += leaf->angularVelocity[1] * dt;
+        leaf->rotation[2] += leaf->angularVelocity[2] * dt;
+        leaf->angularVelocity[0] += rand_fBounded(-300.0f, 300.0f) * dt;
+        leaf->angularVelocity[1] += rand_fBounded(-300.0f, 300.0f) * dt;
+        leaf->angularVelocity[2] += rand_fBounded(-300.0f, 300.0f) * dt;
+        if (leaf->position[1] < playerPos[1] - 500.0f && !leaf->unk34)
+        {
+            vector_erase(this->leaves, i);
             i--;
         }
     }
-    // One leaf per frame is checked against the 1320 distance limit.
-    (*(s32 *) (emitter + 0x18))++;
-    if (*(s32 *) (emitter + 0x18) < vector_size(*(Vector **) (emitter + 0x1C))) {
-        leaf = vector_at(*(Vector **) (emitter + 0x1C), *(s32 *) (emitter + 0x18));
-        if (ml_vec3f_distance(leaf->position, player_pos) > 1320.0f) {
-            vector_erase(*(Vector **) (emitter + 0x1C), *(s32 *) (emitter + 0x18));
+    this->index++;
+    if (this->index < vector_size(this->leaves))
+    {
+        leaf = vector_at(this->leaves, this->index);
+        if (ml_vec3f_distance(leaf->position, playerPos) > 1320.0f)
+        {
+            vector_erase(this->leaves, this->index);
         }
-    } else {
-        *(s32 *) (emitter + 0x18) = 0;
     }
-    if (ml_timer_update((f32 *) (emitter + 0x38), dt)) {
-        if (emitter[0x22] == 1 && !func_800A5490()) {
-            func_80800000_fxleaves(emitter);
+    else
+    {
+        this->index = 0;
+    }
+    if (ml_timer_update(&this->timer, dt))
+    {
+        if (this->state == 1 && !func_800A5490())
+        {
+            func_80800000_fxleaves(this);
         }
-        *(f32 *) (emitter + 0x38) = 0.1f;
+        this->timer = 0.1f;
     }
 }

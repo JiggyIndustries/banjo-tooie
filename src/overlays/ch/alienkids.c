@@ -1,18 +1,11 @@
-// Probably the three alien kids of Hailfire Peaks plus a helper actor: each has a rescue
-// sequence with dialog, camera and beam-up, then sets its saved flag and notifies Dad and the UFO.
 #include "ch/alienkids.h"
 
-extern int D_808020DC_chalienkids[];
-extern int D_80802124_chalienkids[];
-extern void *D_8080216C_chalienkids;
-extern s32 D_808021B4_chalienkids[];
 extern void func_80102424(Actor *, s32);
 extern void _subaddieDll_entrypoint_4(Actor *, s32);
 extern s32 flag_getValue(s32);
 extern s32 timer_reachedZero(f32 *);
 extern s32 character_getActiveIndex(void);
 extern void _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, f32 *, s32);
-extern void *actor_getAdditionalMem(Actor *, s32);
 extern void _capod_entrypoint_14(void);
 extern void event_sendToActorsOfType(s32, s32, s32);
 extern void func_80103110(Actor *, s32);
@@ -21,11 +14,6 @@ extern Actor *func_80106790(Unk80132ED0 *);
 extern Unk80132ED0 *func_80101080(void);
 extern void func_80101870(Actor *, void *);
 extern void func_8010A764(Actor *, s32);
-extern u8 D_80801E60_chalienkids[];
-extern u8 D_80801E80_chalienkids[];
-extern u8 D_80801E98_chalienkids[];
-extern u8 D_80801EA8_chalienkids[];
-extern u8 D_80802234_chalienkids[];
 typedef struct {
     u32 pad : 15;
     u32 flag : 1;
@@ -35,7 +23,6 @@ typedef struct {
     u8 pad_0[0x1C];
     f32 angles[4];
 } AlienRingState331;
-extern u8 D_8080223C_chalienkids[];
 extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
 extern f32 time_getDelta(void);
@@ -53,15 +40,12 @@ typedef struct {
 } AlienKidFlags;
 extern f32 func_8010A40C(Actor *);
 extern void func_8008FB58(f32 *, f32, f32);
-extern s32 D_80802260_chalienkids[];
 extern f32 func_80800D68_chalienkids[];
-extern u8 D_8080226C_chalienkids[];
 extern s32 _subaddiedialog_entrypoint_8(Actor *, f32 *, void *, void *, s32);
 typedef struct {
     u8 pad_0[0x30];
     Unk80132ED0 *marker;
 } AlienKidAttachment;
-extern u8 D_8080227C_chalienkids[];
 extern void func_80109F08(void *param_0, int param_1);
 typedef union {
     s32 word;
@@ -69,9 +53,7 @@ typedef union {
 } ActorCallbackData;
 extern s32 _subaddieDll_entrypoint_5(Actor *, void *);
 extern void func_80101FDC(Actor *, s32);
-extern u8 D_80802284_chalienkids[];
 extern int func_80101E14(Actor *, f32);
-extern u8 D_808021FC_chalienkids[];
 extern s32 _plsu_entrypoint_3(Unk80132ED0 *);
 extern void func_800F7BC8(s32, s32, Unk80132ED0 *);
 extern void func_800F82D4(s32, s32);
@@ -91,39 +73,118 @@ void func_80800FA4_chalienkids();
 void func_80801BC4_chalienkids();
 void func_80801628_chalienkids();
 void func_808019C8_chalienkids();
+void func_80801884_chalienkids();
+void func_8080184C_chalienkids();
+void func_808016D4_chalienkids();
+void func_8080158C_chalienkids();
+void func_80801520_chalienkids();
+s32 func_8080193C_chalienkids();
+void func_808014B0_chalienkids();
+void func_80800DB8_chalienkids();
+// TU-NOTE: The .data of this overlay is defined in this file. Its tables point to functions
+// of this file, and IDO's assembler schedules some of them differently unless the tables
+// share the unit. Values come from the ROM.
+extern void func_80105834();
+extern void func_80107C2C();
+extern void func_80108ED0();
 
-int *chalienkids_entrypoint_0()
-{
+void func_80800058_chalienkids(Actor *actor);
+void func_80801138_chalienkids(Actor* arg0);
+int func_80800030_chalienkids(int actor);
+s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg);
+void func_808001D0_chalienkids(Actor *actor);
+int func_80800370_chalienkids(s32 actor, s32 arg);
+int func_8080017C_chalienkids(Actor *actor);
+void func_80800454_chalienkids(Actor *actor);
+void func_80800408_chalienkids(Actor *actor);
+void func_80801A88_chalienkids(Actor *actor);
+s32 func_80801B08_chalienkids(s32 actor, s32 arg);
+int func_80801A50_chalienkids(Actor *actor);
+s32 func_80801B40_chalienkids(Actor *actor, s32 msg, ActorCallbackData data);
+
+u8 D_80801E60_chalienkids[32] = {0x0, 0x0,  0x2,  0x1,  0x12, 0xAB, 0x2,  0x0,  0x0, 0x0,  0x4,
+                                 0x0, 0x12, 0xD6, 0x2,  0x0,  0x0,  0x0,  0x10, 0x0, 0x12, 0xD7,
+                                 0x2, 0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xF,  0x3, 0x0};
+u8 D_80801E80_chalienkids[24] = {0x0,  0x0,  0x6,  0x1,  0x12, 0xD6, 0x2, 0x0,
+                                 0x0,  0x0,  0x10, 0x0,  0x12, 0xAC, 0x2, 0x0,
+                                 0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xF,  0x3, 0x0};
+u8 D_80801E98_chalienkids[16] = {0x0, 0x0, 0x4, 0x0, 0x12, 0x82, 0x1, 0x0,
+                                 0x0, 0x0, 0x4, 0x0, 0x12, 0x83, 0x2, 0x0};
+u8 D_80801EA8_chalienkids[36] = {0x0,  0x0,  0x6,  0x1,  0x12, 0xAD, 0x2,  0x0,  0x0,
+                                 0x0,  0x10, 0x0,  0x12, 0xD7, 0x2,  0x0,  0xFF, 0xFE,
+                                 0xDF, 0xFF, 0x12, 0xF,  0x3,  0x0,  0x3F, 0x80, 0x0,
+                                 0x0,  0x3F, 0x4C, 0xCC, 0xCD, 0x3F, 0x99, 0x99, 0x9A};
+u32 D_80801ECC_chalienkids[44] = {
+    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x40E947AE, 0x32A0001,
+    0x40E947AE, 0x32A0001, 0x3FE00000, 0x32B0002, 0x0,        0x0,       0x0,        0x0,
+    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x0,        0x0,
+    0x40D8A3D7, 0x32C0001, 0x40D8A3D7, 0x32C0001, 0x40D8A3D7, 0x32C0201, 0x3F000000, 0x3290001,
+    0x40D8A3D7, 0x32C0401, 0x40D8A3D7, 0x32C0001, 0x40D8A3D7, 0x32C0001, 0x40566666, 0x3280042,
+    0x40566666, 0x3280084, 0x40566666, 0x3280084};
+u32 D_80801F7C_chalienkids[44] = {
+    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x41200000, 0x3230044,
+    0x0,        0x0,       0x0,        0x0,       0x41200000, 0x3230044, 0x41200000, 0x3230044,
+    0x41200000, 0x3240002, 0x0,        0x0,       0x0,        0x0,       0x0,        0x0,
+    0x40D8A3D7, 0x3250001, 0x40D8A3D7, 0x3250001, 0x40D8A3D7, 0x3250201, 0x3F000000, 0x3260001,
+    0x40D8A3D7, 0x3250001, 0x40D8A3D7, 0x3250001, 0x40D8A3D7, 0x3250001, 0x40566666, 0x3270042,
+    0x40566666, 0x3270084, 0x40566666, 0x3270084};
+u32 D_8080202C_chalienkids[44] = {
+    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x40C00000, 0x32E0001,
+    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x0,        0x0,
+    0x0,        0x0,       0x40C00000, 0x32E0001, 0x40C00000, 0x32E0001, 0x4018F5C3, 0x32F0001,
+    0x4018F5C3, 0x32F0001, 0x40AA8F5C, 0x32C0001, 0x4018F5C3, 0x32F0001, 0x0,        0x0,
+    0x40AA8F5C, 0x32C0401, 0x40AA8F5C, 0x32C0001, 0x40AA8F5C, 0x32C0001, 0x40566666, 0x3270042,
+    0x40566666, 0x3270084, 0x40566666, 0x3270084};
+ActorData D_808020DC_chalienkids = {344, 1110, 0x7F6, 1, D_80801ECC_chalienkids, func_80800058_chalienkids, func_80105834,
+    func_80800D58_chalienkids, 0x7D0, 0, 0.0f, 0, 0, {{16388, 352}}, func_80801138_chalienkids,
+    NULL, 0x34, 0, func_80800030_chalienkids, func_80107C2C, {{-32768, 29714}}, func_80800648_chalienkids,
+    0, 0};
+ActorData D_80802124_chalienkids = {344, 1111, 0x7F5, 1, D_80801F7C_chalienkids, func_808001D0_chalienkids, func_80105834,
+    func_80800370_chalienkids, 0x7D0, 0, 0.0f, 0, 0, {{16388, 352}}, func_80801138_chalienkids,
+    NULL, 0x34, 0, func_8080017C_chalienkids, func_80107C2C, {{-32768, 29714}}, func_80800648_chalienkids,
+    0, 0};
+ActorData D_8080216C_chalienkids = {344, 1112, 0x7F7, 1, D_8080202C_chalienkids, func_80800454_chalienkids, func_80105834,
+    func_80800D58_chalienkids, 0x7D0, 0, 1.4f, 0, 0, {{16388, 288}}, func_80801138_chalienkids,
+    NULL, 0x34, 0, func_80800408_chalienkids, func_80107C2C, {{-32768, 29714}}, func_80800648_chalienkids,
+    0, 0};
+ActorData D_808021B4_chalienkids = {168, 1113, 0x7F8, 1, NULL, func_80801A88_chalienkids, func_80105834, func_80801B08_chalienkids,
+    0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, func_80108ED0, 0, 0, func_80801A50_chalienkids,
+    func_80107C2C, {{-32768, 10240}}, func_80801B40_chalienkids, 0, 0};
+u8 D_808021FC_chalienkids[16] = {0x3, 0x71, 0x0, 0x0, 0x0, 0xFA, 0x0, 0xB7,
+                                 0x0, 0x0,  0x0, 0xC, 0x6, 0x3C, 0xA, 0x0};
+Vec3f D_8080220C_chalienkids = {-6.3e+03f, -1.8e+02f, -4.8e+03f};
+Vec3f D_80802218_chalienkids = {-3.35e+03f, -3.4e+02f, -1.5e+02f};
+f32 D_80802224_chalienkids[4] = {115.0f, 115.0f, 115.0f, 57.5f};
+u8 D_80802234_chalienkids[8] = {0x0, 0x13, 0x4, 0xEE, 0x0, 0x2, 0x0, 0x0};
+u8 D_8080223C_chalienkids[36] = {0x0, 0x16, 0x11, 0x4,  0x0, 0x22, 0x0, 0x40, 0x0, 0x59, 0x0, 0xA,
+                                 0x0, 0xF,  0x0,  0x15, 0x0, 0x0,  0x0, 0x99, 0x0, 0x2B, 0x0, 0x26,
+                                 0x0, 0x33, 0x0,  0x2D, 0x0, 0x32, 0x0, 0x64, 0x1, 0x1A, 0x0, 0x0};
+s32 D_80802260_chalienkids[3] = {0x1305F1, 0xD00F3, 0x10C0000};
+u8 D_8080226C_chalienkids[16] = {0x0, 0x0, 0x0, 0x0, 0x1, 0x5E, 0x0,  0xB7,
+                                 0x0, 0x0, 0x0, 0xC, 0x6, 0x3C, 0x11, 0x0};
+u8 D_8080227C_chalienkids[8] = {0x0, 0x13, 0x4, 0xED, 0x0, 0x2, 0x0, 0x0};
+u8 D_80802284_chalienkids[28] = {0x0, 0x13, 0x4, 0x8D, 0x0, 0x18, 0x0, 0xD, 0x1, 0x33,
+                                 0x1, 0x4C, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0,
+                                 0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};
+
+ActorData* chalienkids_entrypoint_0(void) {
     return &D_808020DC_chalienkids;
 }
 
-int *chalienkids_entrypoint_1()
-{
+ActorData* chalienkids_entrypoint_1(void) {
     return &D_80802124_chalienkids;
 }
 
-void *chalienkids_entrypoint_2(void)
-{
+ActorData* chalienkids_entrypoint_2(void) {
     return &D_8080216C_chalienkids;
 }
-
-int chalienkids_entrypoint_3()
-{
-    return D_808021B4_chalienkids;
+ActorData* chalienkids_entrypoint_3(void) {
+    return &D_808021B4_chalienkids;
 }
-
 int func_80800030_chalienkids(int actor)
 {
     func_80800FA4_chalienkids(actor, 0x32, 0x372, 4);
 }
-
-void func_80801884_chalienkids();
-
-void func_8080184C_chalienkids();
-
-void func_808016D4_chalienkids();
-
-void func_8080158C_chalienkids();
 
 void func_80800058_chalienkids(Actor *actor)
 {
@@ -237,8 +298,6 @@ void func_80800408_chalienkids(Actor *actor)
     }
 }
 
-void func_80801520_chalienkids();
-
 void func_80800454_chalienkids(Actor *actor)
 {
     s32 index;
@@ -290,12 +349,6 @@ void func_80800454_chalienkids(Actor *actor)
     func_808016D4_chalienkids(actor);
     func_8080158C_chalienkids(actor);
 }
-
-s32 func_8080193C_chalienkids();
-
-void func_808014B0_chalienkids();
-
-void func_80800DB8_chalienkids();
 
 s32 func_80800648_chalienkids(Actor *actor, s32 msg, s32 msg_arg)
 {
@@ -568,9 +621,9 @@ s32 default_state;
     func_80102424(actor, default_state);
 }
 
-void func_80801138_chalienkids(Actor *actor)
+void func_80801138_chalienkids(Actor* arg0)
 {
-    func_80801994_chalienkids(actor);
+    func_80801994_chalienkids(arg0);
 }
 
 // Spawns the rotating ring of particles around the kid during beam-up; returns the timer-done flag.
@@ -768,13 +821,13 @@ s32 func_8080193C_chalienkids(s32 actor)
     }
 }
 
-void func_80801994_chalienkids(Actor *actor)
+void func_80801994_chalienkids(Actor* arg0) 
 {
-    if (actor_getAdditionalMem(actor, 1) != 0) {
-        _suexpression_entrypoint_8(actor, 1);
+    if (actor_getAdditionalMem(arg0,1) != 0)
+    {
+        _suexpression_entrypoint_8(arg0, 1);
     }
 }
-
 void func_808019C8_chalienkids(actor) u8 *actor;
 {
     // Matching: the extra temporary copies the expression handle.
@@ -865,131 +918,3 @@ if (flag) {
 
 actor_mark_delete(actor);
 }
-
-// TU-NOTE: The .data of this overlay is defined in this file. Its tables point to functions
-// of this file, and IDO's assembler schedules some of them differently unless the tables
-// share the unit. Values come from the ROM.
-extern void func_80105834();
-extern void func_80107C2C();
-extern void func_80108ED0();
-u8 D_80801E60_chalienkids[32] = {0x0, 0x0,  0x2,  0x1,  0x12, 0xAB, 0x2,  0x0,  0x0, 0x0,  0x4,
-                                 0x0, 0x12, 0xD6, 0x2,  0x0,  0x0,  0x0,  0x10, 0x0, 0x12, 0xD7,
-                                 0x2, 0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xF,  0x3, 0x0};
-u8 D_80801E80_chalienkids[24] = {0x0,  0x0,  0x6,  0x1,  0x12, 0xD6, 0x2, 0x0,
-                                 0x0,  0x0,  0x10, 0x0,  0x12, 0xAC, 0x2, 0x0,
-                                 0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xF,  0x3, 0x0};
-u8 D_80801E98_chalienkids[16] = {0x0, 0x0, 0x4, 0x0, 0x12, 0x82, 0x1, 0x0,
-                                 0x0, 0x0, 0x4, 0x0, 0x12, 0x83, 0x2, 0x0};
-u8 D_80801EA8_chalienkids[36] = {0x0,  0x0,  0x6,  0x1,  0x12, 0xAD, 0x2,  0x0,  0x0,
-                                 0x0,  0x10, 0x0,  0x12, 0xD7, 0x2,  0x0,  0xFF, 0xFE,
-                                 0xDF, 0xFF, 0x12, 0xF,  0x3,  0x0,  0x3F, 0x80, 0x0,
-                                 0x0,  0x3F, 0x4C, 0xCC, 0xCD, 0x3F, 0x99, 0x99, 0x9A};
-u32 D_80801ECC_chalienkids[44] = {
-    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x40E947AE, 0x32A0001,
-    0x40E947AE, 0x32A0001, 0x3FE00000, 0x32B0002, 0x0,        0x0,       0x0,        0x0,
-    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x0,        0x0,
-    0x40D8A3D7, 0x32C0001, 0x40D8A3D7, 0x32C0001, 0x40D8A3D7, 0x32C0201, 0x3F000000, 0x3290001,
-    0x40D8A3D7, 0x32C0401, 0x40D8A3D7, 0x32C0001, 0x40D8A3D7, 0x32C0001, 0x40566666, 0x3280042,
-    0x40566666, 0x3280084, 0x40566666, 0x3280084};
-u32 D_80801F7C_chalienkids[44] = {
-    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x41200000, 0x3230044,
-    0x0,        0x0,       0x0,        0x0,       0x41200000, 0x3230044, 0x41200000, 0x3230044,
-    0x41200000, 0x3240002, 0x0,        0x0,       0x0,        0x0,       0x0,        0x0,
-    0x40D8A3D7, 0x3250001, 0x40D8A3D7, 0x3250001, 0x40D8A3D7, 0x3250201, 0x3F000000, 0x3260001,
-    0x40D8A3D7, 0x3250001, 0x40D8A3D7, 0x3250001, 0x40D8A3D7, 0x3250001, 0x40566666, 0x3270042,
-    0x40566666, 0x3270084, 0x40566666, 0x3270084};
-u32 D_8080202C_chalienkids[44] = {
-    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x40C00000, 0x32E0001,
-    0x0,        0x0,       0x0,        0x0,       0x0,        0x0,       0x0,        0x0,
-    0x0,        0x0,       0x40C00000, 0x32E0001, 0x40C00000, 0x32E0001, 0x4018F5C3, 0x32F0001,
-    0x4018F5C3, 0x32F0001, 0x40AA8F5C, 0x32C0001, 0x4018F5C3, 0x32F0001, 0x0,        0x0,
-    0x40AA8F5C, 0x32C0401, 0x40AA8F5C, 0x32C0001, 0x40AA8F5C, 0x32C0001, 0x40566666, 0x3270042,
-    0x40566666, 0x3270084, 0x40566666, 0x3270084};
-int D_808020DC_chalienkids[18] = {0x1580456,
-                                  0x7F60001,
-                                  (u32) &D_80801ECC_chalienkids,
-                                  (u32) func_80800058_chalienkids,
-                                  (u32) func_80105834,
-                                  (u32) func_80800D58_chalienkids,
-                                  0x7D00000,
-                                  0x0,
-                                  0x0,
-                                  0x40040160,
-                                  (u32) func_80801138_chalienkids,
-                                  0x0,
-                                  0x340000,
-                                  (u32) func_80800030_chalienkids,
-                                  (u32) func_80107C2C,
-                                  -0x7FFF8BEE,
-                                  (u32) func_80800648_chalienkids,
-                                  0x0};
-int D_80802124_chalienkids[18] = {0x1580457,
-                                  0x7F50001,
-                                  (u32) &D_80801F7C_chalienkids,
-                                  (u32) func_808001D0_chalienkids,
-                                  (u32) func_80105834,
-                                  (u32) func_80800370_chalienkids,
-                                  0x7D00000,
-                                  0x0,
-                                  0x0,
-                                  0x40040160,
-                                  (u32) func_80801138_chalienkids,
-                                  0x0,
-                                  0x340000,
-                                  (u32) func_8080017C_chalienkids,
-                                  (u32) func_80107C2C,
-                                  -0x7FFF8BEE,
-                                  (u32) func_80800648_chalienkids,
-                                  0x0};
-void *D_8080216C_chalienkids = (void *) 0x01580458;
-static u32 D_8080216C_chalienkids_rest[17] = {0x7F70001,
-                                              (u32) &D_8080202C_chalienkids,
-                                              (u32) func_80800454_chalienkids,
-                                              (u32) func_80105834,
-                                              (u32) func_80800D58_chalienkids,
-                                              0x7D00000,
-                                              0x3FB33333,
-                                              0x0,
-                                              0x40040120,
-                                              (u32) func_80801138_chalienkids,
-                                              0x0,
-                                              0x340000,
-                                              (u32) func_80800408_chalienkids,
-                                              (u32) func_80107C2C,
-                                              0x80007412,
-                                              (u32) func_80800648_chalienkids,
-                                              0x0};
-s32 D_808021B4_chalienkids[18] = {0xA80459,
-                                  0x7F80001,
-                                  0x0,
-                                  (u32) func_80801A88_chalienkids,
-                                  (u32) func_80105834,
-                                  (u32) func_80801B08_chalienkids,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0x804,
-                                  0x0,
-                                  (u32) func_80108ED0,
-                                  0x0,
-                                  (u32) func_80801A50_chalienkids,
-                                  (u32) func_80107C2C,
-                                  -0x7FFFD800,
-                                  (u32) func_80801B40_chalienkids,
-                                  0x0};
-u8 D_808021FC_chalienkids[16] = {0x3, 0x71, 0x0, 0x0, 0x0, 0xFA, 0x0, 0xB7,
-                                 0x0, 0x0,  0x0, 0xC, 0x6, 0x3C, 0xA, 0x0};
-Vec3f D_8080220C_chalienkids = {-6.3e+03f, -1.8e+02f, -4.8e+03f};
-Vec3f D_80802218_chalienkids = {-3.35e+03f, -3.4e+02f, -1.5e+02f};
-f32 D_80802224_chalienkids[4] = {115.0f, 115.0f, 115.0f, 57.5f};
-u8 D_80802234_chalienkids[8] = {0x0, 0x13, 0x4, 0xEE, 0x0, 0x2, 0x0, 0x0};
-u8 D_8080223C_chalienkids[36] = {0x0, 0x16, 0x11, 0x4,  0x0, 0x22, 0x0, 0x40, 0x0, 0x59, 0x0, 0xA,
-                                 0x0, 0xF,  0x0,  0x15, 0x0, 0x0,  0x0, 0x99, 0x0, 0x2B, 0x0, 0x26,
-                                 0x0, 0x33, 0x0,  0x2D, 0x0, 0x32, 0x0, 0x64, 0x1, 0x1A, 0x0, 0x0};
-s32 D_80802260_chalienkids[3] = {0x1305F1, 0xD00F3, 0x10C0000};
-u8 D_8080226C_chalienkids[16] = {0x0, 0x0, 0x0, 0x0, 0x1, 0x5E, 0x0,  0xB7,
-                                 0x0, 0x0, 0x0, 0xC, 0x6, 0x3C, 0x11, 0x0};
-u8 D_8080227C_chalienkids[8] = {0x0, 0x13, 0x4, 0xED, 0x0, 0x2, 0x0, 0x0};
-u8 D_80802284_chalienkids[28] = {0x0, 0x13, 0x4, 0x8D, 0x0, 0x18, 0x0, 0xD, 0x1, 0x33,
-                                 0x1, 0x4C, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0,
-                                 0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};

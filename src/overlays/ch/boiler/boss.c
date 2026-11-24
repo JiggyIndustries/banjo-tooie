@@ -1,12 +1,5 @@
-// Old King Coal, the boss inside Chuffy's boiler (Glitter Gulch Mine): intro text, a multi-phase
-// fight with attacks and hit reactions, health HUD, camera pods, defeat explosion and flag.
 #include "common.h"
 
-extern int D_80802C0C_chboilerboss[];
-extern int D_80802C54_chboilerboss[];
-extern int D_80802C9C_chboilerboss[];
-extern int D_80802CE4_chboilerboss[];
-extern f32 D_80802B4C_chboilerboss;
 extern void *func_8010D5DC;
 extern void func_800F4A58(s32, u8 *, f32);
 typedef struct {
@@ -58,15 +51,8 @@ typedef struct {
     u32 pad_2 : 11;
 } BoilerProgress;
 extern void *func_800B53A4(int);
-extern s32 D_80802D68_chboilerboss[6];
 extern int func_800BABB8(void *, s32, s32, f32, void *);
-extern s32 D_80802D88_chboilerboss[];
-extern s32 D_80802DA4_chboilerboss[];
-extern s32 D_80802DB0_chboilerboss[];
-extern u8 D_80802DBC_chboilerboss[];
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
-extern int D_80802E44_chboilerboss[];
-extern int D_80802E6C_chboilerboss[];
 typedef struct {
     u8 pad_0[0x24];
     f32 local_0[3];
@@ -76,14 +62,11 @@ typedef struct {
 extern s32 _subaddieaudioquick_entrypoint_3(Actor *, void *, void *, f32);
 extern void func_800E1610(s32, f32, f32, f32 *);
 extern void func_80018820(s32, f32, f32);
-extern u8 D_80802EA4_chboilerboss[];
-extern u8 D_80802B20_chboilerboss[];
 typedef struct {
     u8 pad[0x72];
     u16 f72 : 6;
     u16 rest : 10;
 } BoilerS;
-extern f32 D_80802B58_chboilerboss;
 extern f32 func_8010203C(BoilerS *, s32);
 extern f32 func_80105AC4(BoilerS *);
 extern void func_80101CDC(BoilerS *, f32);
@@ -102,15 +85,9 @@ typedef struct {
 extern Actor *func_80106790(Unk80132ED0 *);
 extern s32 func_80101DDC(Actor *);
 extern void _subaddiefade_entrypoint_3(Actor *);
-extern u32 D_80802EB0_chboilerboss[];
-extern void *D_80802EC4_chboilerboss;
-extern void *D_80802ED0_chboilerboss;
 extern void _subaddieaudioquick_entrypoint_4(void *, void *, void *, void *);
 extern void func_800CE8D8(s32, f32, s32);
-extern u8 D_80802EE4_chboilerboss[];
 extern Actor *_subaddiefind_entrypoint_0(f32 *, s32, s32, s32);
-extern u8 D_80802EF8_chboilerboss[];
-extern u8 D_80802F60_chboilerboss[];
 typedef struct {
     u8 pad_0[0x48];
     f32 time;
@@ -154,15 +131,6 @@ typedef struct {
     f32 a;
     f32 b;
 } BoilerPair;
-extern u8 D_80802AB0_chboilerboss[];
-extern u8 D_80802B08_chboilerboss[];
-extern u8 D_80802B14_chboilerboss[];
-extern u8 D_80802B34_chboilerboss[];
-extern u8 D_80802B40_chboilerboss[];
-extern BoilerPair D_80802B5C_chboilerboss[];
-extern u8 D_80802D2C_chboilerboss[];
-extern u8 D_80802D38_chboilerboss[];
-extern u8 D_80802D60_chboilerboss[];
 extern f32 rand_fBounded(f32, f32);
 extern s32 func_80101E14(Actor *, f32);
 extern s32 rand_percentChance(f32);
@@ -222,32 +190,145 @@ void func_808017F0_chboilerboss();
 void func_80801D80_chboilerboss();
 extern void func_801018A4(), func_80102EC0(), func_80107C2C(), func_80108ED0(),
     func_80800030_chboilerboss(), func_80800304_chboilerboss(), func_80800324_chboilerboss();
+s32 func_808023C8_chboilerboss();
+void func_80802114_chboilerboss();
+void func_80801CE8_chboilerboss();
+void func_80801C24_chboilerboss();
+void func_808014F4_chboilerboss(Actor *param_0, f32 *param_1, f32 param_2);
+void func_80801464_chboilerboss(Actor *param_0, f32 *param_1, f32 param_2);
+void func_808013C4_chboilerboss();
+void func_808012C8_chboilerboss();
+void func_808024DC_chboilerboss();
+void func_808022BC_chboilerboss();
+void func_80801584_chboilerboss();
+void func_80800E90_chboilerboss();
+void func_80800B94_chboilerboss();
+void func_80802594_chboilerboss();
+void func_80801EB4_chboilerboss();
+void func_80801A08_chboilerboss();
+void func_808019C8_chboilerboss();
+void func_80801B00_chboilerboss();
+void func_80801A74_chboilerboss();
+void func_80802414_chboilerboss();
+// TU-NOTE: the .data of this overlay is defined here in C. The tables hold pointers to functions
+// of this file, and IDO's assembler schedules some of them differently unless they share the unit.
+extern int func_80105834();
+extern void func_80101870();
 
-extern u8 D_80802AA0_chboilerboss[];
-extern f32 D_80802ACC_chboilerboss[];
+void func_808024B8_chboilerboss(s32 arg0);
+void func_80800030_chboilerboss();
+void func_80800324_chboilerboss();
+s32 func_808008B0_chboilerboss(Actor *actor, s32 msg, s32 arg);
+void func_80800E64_chboilerboss(s32 actor);
+int func_80801B44_chboilerboss(Actor *actor, s32 pos);
+s32 func_80801F10_chboilerboss(s32 actor);
+void func_80801F44_chboilerboss(Actor *actor);
+int func_80802690_chboilerboss(s32 actor, s32 dialog_id, s32 dialog_arg);
+void func_80800304_chboilerboss(Actor* arg0);
 
-int chboilerboss_entrypoint_0()
+u8 D_80802AA0_chboilerboss[16] = {0x43, 0xBE, 0x0, 0x0, 0x44, 0x16, 0x0, 0x0,
+                                  0x43, 0x48, 0x0, 0x0, 0x43, 0x34, 0x0, 0x0};
+u8 D_80802AB0_chboilerboss[28] = {0x0, 0x1D, 0x7, 0x92, 0x0, 0x14, 0x0, 0x22, 0x0, 0x2E,
+                                  0x0, 0x40, 0x0, 0x26, 0x0, 0x2B, 0x0, 0x2D, 0x1, 0x90,
+                                  0x2, 0x58, 0x0, 0xC,  0x0, 0x4B, 0x0, 0x0};
+f32 D_80802ACC_chboilerboss[15] = {2.666768e-39f,  2.021098e-39f,  3.00356e-39f,  -3.576291e-07f,
+                                   2.3510747e-38f, 3.122478e-39f,  6.980036e-39f, 9.403978e-38f,
+                                   2.86e-43f,      2.295887e-39f,  6.4291e-40f,   1.4e-43f,
+                                   0.0f,           1.8367099e-38f, 0.0f};
+u8 D_80802B08_chboilerboss[12] = {0x0, 0x13, 0x4, 0xF8, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
+u8 D_80802B14_chboilerboss[12] = {0x0, 0x13, 0x4, 0xB5, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
+u8 D_80802B20_chboilerboss[20] = {0x0, 0x13, 0x4, 0x17, 0x0, 0x16, 0x36, 0xB0, 0x0, 0xD,
+                                  0x0, 0xC0, 0x0, 0xD9, 0x0, 0x2,  0x0,  0x0,  0x0, 0x0};
+u8 D_80802B34_chboilerboss[12] = {0x0, 0x13, 0x4, 0xF5, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
+u8 D_80802B40_chboilerboss[12] = {0x0, 0x13, 0x4, 0xF6, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
+f32 D_80802B4C_chboilerboss = 3e+02f;
+static u32 D_80802B4C_chboilerboss_rest[2] = {0x43C80000, 0x43FA0000};
+f32 D_80802B58_chboilerboss = 6e+02f;
+BoilerPair D_80802B5C_chboilerboss[4] = {14.0f, 16.0f, 12.0f, 14.0f, 1e+01f, 12.0f, 8.0f, 1e+01f};
+u8 D_80802B7C_chboilerboss[144] = {
+    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0x3F, 0x80, 0x0,  0x0,  0x0, 0xC5, 0x0, 0x44,
+    0x40, 0x93, 0x33, 0x33, 0x0, 0xC5, 0x0, 0x2, 0x3F, 0xD9, 0x99, 0x9A, 0x2, 0xC5, 0x0, 0x2,
+    0x3F, 0x99, 0x99, 0x9A, 0x2, 0xC6, 0x0, 0x1, 0x3F, 0x40, 0x0,  0x0,  0x0, 0xC6, 0x0, 0x1,
+    0x3F, 0x40, 0x0,  0x0,  0x0, 0xC7, 0x0, 0x2, 0x40, 0x40, 0x0,  0x0,  0x0, 0xC3, 0x0, 0x2,
+    0x40, 0x40, 0x0,  0x0,  0x0, 0xC2, 0x0, 0x2, 0x40, 0x40, 0x0,  0x0,  0x0, 0xBF, 0x0, 0x2,
+    0x40, 0x40, 0x0,  0x0,  0x0, 0xC4, 0x0, 0x2, 0x3F, 0x99, 0x99, 0x9A, 0x2, 0xC6, 0x0, 0x1,
+    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,
+    0x3F, 0xC0, 0x0,  0x0,  0x0, 0xC1, 0x0, 0x2, 0x3F, 0xC0, 0x0,  0x0,  0x0, 0xC0, 0x0, 0x2,
+    0x3F, 0xCC, 0xCC, 0xCD, 0x0, 0xBE, 0x0, 0x2, 0x3F, 0x99, 0x99, 0x9A, 0x2, 0xC6, 0x0, 0x1};
+ActorData D_80802C0C_chboilerboss = {7, 280, 0x650, 1, D_80802B7C_chboilerboss, func_80102EC0, func_80800324_chboilerboss,
+    func_801018A4, 0, 0, 0.0f, 0, 0, {{1, 5480}}, func_80800304_chboilerboss, func_80108ED0,
+    0x80, 0, func_80800030_chboilerboss, func_80107C2C, {{-32768, 1058}}, func_808008B0_chboilerboss,
+    0, 0};
+ActorData D_80802C54_chboilerboss = {43, 547, 0x64D, 14, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 1036}}, NULL, NULL, 0, 0, func_80801F10_chboilerboss,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_80802C9C_chboilerboss = {44, 548, 0x64C, 15, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 1036}}, NULL, NULL, 0, 0, func_80801F10_chboilerboss,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_80802CE4_chboilerboss = {45, 549, 0x64F, 16, D_80802B7C_chboilerboss, func_80801F44_chboilerboss, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 1036}}, NULL, NULL, 0, 0, func_80801F10_chboilerboss,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+u8 D_80802D2C_chboilerboss[12] = {0x0, 0x13, 0x4, 0xF7, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
+u8 D_80802D38_chboilerboss[40] = {0x0, 0x1D, 0x7, 0x92, 0x0,  0x14, 0x0, 0x22, 0x0,  0x2E,
+                                  0x0, 0x40, 0x0, 0x26, 0x0,  0x2B, 0x0, 0x2D, 0x1,  0x90,
+                                  0x2, 0x58, 0x0, 0xA,  0xFF, 0x6A, 0x0, 0x14, 0xFF, 0x6A,
+                                  0x0, 0x96, 0x0, 0x14, 0x0,  0x96, 0x0, 0x0,  0x0,  0x0};
+u8 D_80802D60_chboilerboss[8] = {0x0, 0x13, 0x4, 0xA9, 0x0, 0x2, 0x0, 0x0};
+s32 D_80802D68_chboilerboss[6] = {0x2C0000, 0x320000, 0x64, 0xA, -0x960000, -0x95FF6A};
+static u32 D_80802D68_chboilerboss_rest[2] = {0x96, 0x11A0000};
+s32 D_80802D88_chboilerboss[7] = {0x1010001D, 0x7920014, 0x22002E, 0x400019,
+                                  0x26002D,   0x1900258, 0x0};
+s32 D_80802DA4_chboilerboss[3] = {0xB002D, 0x37000A, 0x0};
+s32 D_80802DB0_chboilerboss[3] = {0xB0064, 0x820032, 0x1E0000};
+u8 D_80802DBC_chboilerboss[68] = {
+    0x0, 0x1D, 0x9, 0xDD, 0x0, 0x16, 0x2, 0x0,  0x0,  0x20, 0x96, 0x96, 0x96, 0xB4,
+    0x0, 0x2B, 0x1, 0x0,  0x1, 0x33, 0x0, 0x22, 0x0,  0x33, 0x0,  0x4C, 0x1,  0x80,
+    0x2, 0x0,  0x0, 0x15, 0x0, 0x0,  0x0, 0xCC, 0x0,  0x19, 0x0,  0x0,  0x0,  0x7,
+    0x0, 0x2C, 0x0, 0x0,  0x0, 0x32, 0x0, 0x0,  0x0,  0x0,  0x0,  0x64, 0x0,  0x0,
+    0x0, 0xB,  0x0, 0xB4, 0x0, 0xB4, 0x0, 0xA,  0xFF, 0xFB, 0x0,  0x0};
+u32 D_80802E00_chboilerboss[17] = {0x1D09DD, 0x160200,  0x209696, 0x96B4002B, 0x1000133, 0x220033,
+                                   0x4C0180, 0x2000015, 0xCC,     0x190000,   0x7002C,   0x32,
+                                   0x0,      0x640000,  0xB0064,  0x64000A,   0xFFFB0000};
+int D_80802E44_chboilerboss[10] = {0x1D0792, 0x140005, 0x1E002B, 0x1330180, 0x22002E,
+                                   0x400026, 0x2B002D, 0xC80190, 0xE0023,   0x2D0000};
+int D_80802E6C_chboilerboss[14] = {0x1D09DD, 0x160200, 0x20B4B4,  -0x4B3FFFD5, 0x1000133,
+                                   0x220033, 0x4C0180, 0x2000015, 0xCC,        0x190000,
+                                   0x7002D,  0x6400C8, 0xE000A,   0x140000};
+u8 D_80802EA4_chboilerboss[12] = {0x0, 0x13, 0x4, 0xF9, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
+u32 D_80802EB0_chboilerboss[5] = {0x130416, 0x163A98, 0xD00F3, 0x10C0002, 0x0};
+void *D_80802EC4_chboilerboss = (void *) 0x3EB33333;
+static u32 D_80802EC4_chboilerboss_rest[2] = {0x3F333333, 0xBF800000};
+void *D_80802ED0_chboilerboss = (void *) 0x3E99999A;
+static u32 D_80802ED0_chboilerboss_rest[4] = {0x3F000000, 0x3F2B851F, 0x3F400000, 0xBF800000};
+u8 D_80802EE4_chboilerboss[20] = {0x0, 0x13, 0x4, 0xDC, 0x0, 0x16, 0x3A, 0x98, 0x0, 0x15,
+                                  0x0, 0x0,  0x3, 0x0,  0x0, 0x33, 0x0,  0x14, 0x0, 0x0};
+u8 D_80802EF8_chboilerboss[104] = {
+    0x8,  0x10, 0x0,  0x1D, 0x9,  0xDD, 0x0,  0x16, 0x2,  0x0,  0x0,  0x2B, 0x8,  0x0,  0xA,
+    0x0,  0x0,  0x22, 0x2,  0x0,  0x2,  0x80, 0x6,  0x0,  0x8,  0x0,  0x0,  0x15, 0x0,  0x0,
+    0x0,  0x26, 0x0,  0x19, 0x0,  0x0,  0x0,  0x7,  0x0,  0x2D, 0x0,  0xA0, 0x0,  0xC8, 0x0,
+    0x20, 0xC0, 0xC0, 0xC0, 0x80, 0x0,  0xA,  0xFF, 0x38, 0x0,  0x4B, 0xFF, 0x38, 0x0,  0xC8,
+    0x0,  0x96, 0x0,  0xC8, 0x8,  0x1A, 0x10, 0x10, 0x0,  0x1D, 0x7,  0x92, 0x0,  0x14, 0x0,
+    0x2D, 0x3,  0x84, 0x4,  0x4C, 0x0,  0x22, 0x0,  0x4C, 0x0,  0x66, 0x0,  0x33, 0x0,  0x40,
+    0x0,  0x1E, 0x0,  0x14, 0x0,  0x14, 0x0,  0xD,  0x0,  0x4B, 0x10, 0x1A, 0x0,  0x0};
+u8 D_80802F60_chboilerboss[16] = {0x0, 0x13, 0x4, 0x13, 0x0, 0x18, 0x0, 0x2,
+                                  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};
+
+ActorData* chboilerboss_entrypoint_0()
 {
-    return (int) &D_80802C0C_chboilerboss;
+    return &D_80802C0C_chboilerboss;
 }
-
-int chboilerboss_entrypoint_1()
+ActorData* chboilerboss_entrypoint_1()
 {
-    return (int) &D_80802C54_chboilerboss;
+    return &D_80802C54_chboilerboss;
 }
-
-int *chboilerboss_entrypoint_2()
+ActorData* chboilerboss_entrypoint_2()
 {
     return &D_80802C9C_chboilerboss;
 }
-
-int *chboilerboss_entrypoint_3()
+ActorData* chboilerboss_entrypoint_3()
 {
     return &D_80802CE4_chboilerboss;
 }
-
-void func_808024B8_chboilerboss();
-
 void func_80800030_chboilerboss(actor) Actor *actor;
 {
     u8 *boss;
@@ -263,7 +344,7 @@ void func_80800030_chboilerboss(actor) Actor *actor;
         actor_mark_delete(actor);
         return;
     }
-    actor->pad5E = (*(s32 *) &actor->actorData[5] = 0x32);
+    (*(u8 *)((u8 *)(actor) + 0x5e)) = (*(s32 *) &actor->actorData[5] = 0x32);
     *(f32 *) &actor->actorData[4] = actor->rotation[1];
     ((BoilerFlags *) actor->unk0)->b11 = 1;
     ((BoilerFlags *) actor->unk0)->b13 = ((BoilerFlags *) actor->unk0)->b12 =
@@ -319,27 +400,10 @@ void func_80800030_chboilerboss(actor) Actor *actor;
     func_808027E4_chboilerboss(actor, 0x13, 0x20, 0);
 }
 
-void func_80800304_chboilerboss(Actor *arg0)
+void func_80800304_chboilerboss(Actor* arg0) 
 {
     _suexpression_entrypoint_8(arg0, 1);
 }
-
-s32 func_808023C8_chboilerboss();
-
-void func_80802114_chboilerboss();
-
-void func_80801CE8_chboilerboss();
-
-void func_80801C24_chboilerboss();
-
-void func_808014F4_chboilerboss(Actor *param_0, f32 *param_1, f32 param_2);
-
-void func_80801464_chboilerboss(Actor *param_0, f32 *param_1, f32 param_2);
-
-void func_808013C4_chboilerboss();
-
-void func_808012C8_chboilerboss();
-
 void func_80800324_chboilerboss(actor) Actor *actor;
 {
     u8 *boss;
@@ -467,16 +531,6 @@ void func_80800324_chboilerboss(actor) Actor *actor;
     }
     func_808025DC_chboilerboss(actor);
 }
-
-void func_808024DC_chboilerboss();
-
-void func_808022BC_chboilerboss();
-
-void func_80801584_chboilerboss();
-
-void func_80800E90_chboilerboss();
-
-void func_80800B94_chboilerboss();
 
 s32 func_808008B0_chboilerboss(Actor *actor, s32 msg, s32 arg)
 {
@@ -664,10 +718,6 @@ void func_80800E90_chboilerboss(u8 *actor)
     func_8080221C_chboilerboss(actor, 0, 0x40A00000);
 }
 
-void func_80802594_chboilerboss();
-
-void func_80801EB4_chboilerboss();
-
 void func_80800F34_chboilerboss(actor, phase) u8 *actor;
 s32 phase;
 {
@@ -774,8 +824,8 @@ void func_808012C8_chboilerboss(Actor *actor)
         if ((s32) actor->unk70_10 >= 5)
             func_80800E64_chboilerboss(actor);
         if (actor->unk70_10 != 7 && actor->unk70_10 != 8 && actor->unk70_10 != 9) {
-            if (actor->pad5E < (s32) actor->actorData[5]) {
-                actor->actorData[5] = actor->pad5E;
+            if ((*(u8 *)((u8 *)(actor) + 0x5e)) < (s32) actor->actorData[5]) {
+                actor->actorData[5] = (*(u8 *)((u8 *)(actor) + 0x5e));
                 if (((BoilerThresholdFlags_808012C8_chboilerboss *) actor->unk0)->local_0 &&
                     (s32) actor->actorData[5] < 41) {
                     func_80800F34_chboilerboss(actor, 7);
@@ -837,10 +887,6 @@ void func_80801584_chboilerboss(Actor *actor, s32 spawn_id)
     func_80105A9C(actor, ((f32 *) &D_80802B4C_chboilerboss)[parts_left]);
 }
 
-void func_80801A08_chboilerboss();
-
-void func_808019C8_chboilerboss();
-
 void func_80801628_chboilerboss(actor) Actor *actor;
 {
     u8 *boss;
@@ -889,10 +935,6 @@ void func_80801628_chboilerboss(actor) Actor *actor;
         }
     }
 }
-
-void func_80801B00_chboilerboss();
-
-void func_80801A74_chboilerboss();
 
 void func_808017F0_chboilerboss(actor) Actor *actor;
 {
@@ -964,8 +1006,6 @@ void func_80801B00_chboilerboss(Actor *actor, s32 pos)
     func_800BBCB8(pos, 0, *(f32 *) ((char *) actor + 0x38), 4, &D_80802DBC_chboilerboss);
 }
 
-extern u32 D_80802E00_chboilerboss[];
-
 int func_80801B44_chboilerboss(Actor *actor, s32 pos)
 {
     func_800BBCB8(pos, 0, *(f32 *) ((char *) actor + 0x38), 8, D_80802E00_chboilerboss);
@@ -1017,8 +1057,6 @@ void func_80801CE8_chboilerboss(s32 actor)
         func_80018820(0, 0.5f, 0.2f);
     }
 }
-
-void func_80802414_chboilerboss();
 
 void func_80801D80_chboilerboss(actor, text_id, choice) Actor *actor;
 s32 text_id;
@@ -1232,7 +1270,7 @@ void func_80802414_chboilerboss(Actor *actor)
     func_800FDC28(3);
 }
 
-void func_808024B8_chboilerboss(s32 actor)
+void func_808024B8_chboilerboss(s32 arg0)
 {
     func_800FDC28(0x1);
 }
@@ -1361,153 +1399,3 @@ Unk80132ED0 *target;
             _capod_entrypoint_6(target, arg_a, arg_b);
     }
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C. The tables hold pointers to functions
-// of this file, and IDO's assembler schedules some of them differently unless they share the unit.
-extern int func_80105834();
-extern void func_80101870();
-u8 D_80802AA0_chboilerboss[16] = {0x43, 0xBE, 0x0, 0x0, 0x44, 0x16, 0x0, 0x0,
-                                  0x43, 0x48, 0x0, 0x0, 0x43, 0x34, 0x0, 0x0};
-u8 D_80802AB0_chboilerboss[28] = {0x0, 0x1D, 0x7, 0x92, 0x0, 0x14, 0x0, 0x22, 0x0, 0x2E,
-                                  0x0, 0x40, 0x0, 0x26, 0x0, 0x2B, 0x0, 0x2D, 0x1, 0x90,
-                                  0x2, 0x58, 0x0, 0xC,  0x0, 0x4B, 0x0, 0x0};
-f32 D_80802ACC_chboilerboss[15] = {2.666768e-39f,  2.021098e-39f,  3.00356e-39f,  -3.576291e-07f,
-                                   2.3510747e-38f, 3.122478e-39f,  6.980036e-39f, 9.403978e-38f,
-                                   2.86e-43f,      2.295887e-39f,  6.4291e-40f,   1.4e-43f,
-                                   0.0f,           1.8367099e-38f, 0.0f};
-u8 D_80802B08_chboilerboss[12] = {0x0, 0x13, 0x4, 0xF8, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
-u8 D_80802B14_chboilerboss[12] = {0x0, 0x13, 0x4, 0xB5, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
-u8 D_80802B20_chboilerboss[20] = {0x0, 0x13, 0x4, 0x17, 0x0, 0x16, 0x36, 0xB0, 0x0, 0xD,
-                                  0x0, 0xC0, 0x0, 0xD9, 0x0, 0x2,  0x0,  0x0,  0x0, 0x0};
-u8 D_80802B34_chboilerboss[12] = {0x0, 0x13, 0x4, 0xF5, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
-u8 D_80802B40_chboilerboss[12] = {0x0, 0x13, 0x4, 0xF6, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
-f32 D_80802B4C_chboilerboss = 3e+02f;
-static u32 D_80802B4C_chboilerboss_rest[2] = {0x43C80000, 0x43FA0000};
-f32 D_80802B58_chboilerboss = 6e+02f;
-BoilerPair D_80802B5C_chboilerboss[4] = {14.0f, 16.0f, 12.0f, 14.0f, 1e+01f, 12.0f, 8.0f, 1e+01f};
-u8 D_80802B7C_chboilerboss[144] = {
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0x3F, 0x80, 0x0,  0x0,  0x0, 0xC5, 0x0, 0x44,
-    0x40, 0x93, 0x33, 0x33, 0x0, 0xC5, 0x0, 0x2, 0x3F, 0xD9, 0x99, 0x9A, 0x2, 0xC5, 0x0, 0x2,
-    0x3F, 0x99, 0x99, 0x9A, 0x2, 0xC6, 0x0, 0x1, 0x3F, 0x40, 0x0,  0x0,  0x0, 0xC6, 0x0, 0x1,
-    0x3F, 0x40, 0x0,  0x0,  0x0, 0xC7, 0x0, 0x2, 0x40, 0x40, 0x0,  0x0,  0x0, 0xC3, 0x0, 0x2,
-    0x40, 0x40, 0x0,  0x0,  0x0, 0xC2, 0x0, 0x2, 0x40, 0x40, 0x0,  0x0,  0x0, 0xBF, 0x0, 0x2,
-    0x40, 0x40, 0x0,  0x0,  0x0, 0xC4, 0x0, 0x2, 0x3F, 0x99, 0x99, 0x9A, 0x2, 0xC6, 0x0, 0x1,
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,
-    0x3F, 0xC0, 0x0,  0x0,  0x0, 0xC1, 0x0, 0x2, 0x3F, 0xC0, 0x0,  0x0,  0x0, 0xC0, 0x0, 0x2,
-    0x3F, 0xCC, 0xCC, 0xCD, 0x0, 0xBE, 0x0, 0x2, 0x3F, 0x99, 0x99, 0x9A, 0x2, 0xC6, 0x0, 0x1};
-int D_80802C0C_chboilerboss[18] = {0x70118,
-                                   0x6500001,
-                                   (u32) &D_80802B7C_chboilerboss,
-                                   (u32) func_80102EC0,
-                                   (u32) func_80800324_chboilerboss,
-                                   (u32) func_801018A4,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x11568,
-                                   (u32) func_80800304_chboilerboss,
-                                   (u32) func_80108ED0,
-                                   0x800000,
-                                   (u32) func_80800030_chboilerboss,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFFBDE,
-                                   (u32) func_808008B0_chboilerboss,
-                                   0x0};
-int D_80802C54_chboilerboss[18] = {0x2B0223,
-                                   0x64D000E,
-                                   (u32) &D_80802B7C_chboilerboss,
-                                   (u32) func_80801F44_chboilerboss,
-                                   (u32) func_80105834,
-                                   (u32) func_80101870,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x40C,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_80801F10_chboilerboss,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFFFFE,
-                                   0x0,
-                                   0x0};
-int D_80802C9C_chboilerboss[18] = {0x2C0224,
-                                   0x64C000F,
-                                   (u32) &D_80802B7C_chboilerboss,
-                                   (u32) func_80801F44_chboilerboss,
-                                   (u32) func_80105834,
-                                   (u32) func_80101870,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x40C,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_80801F10_chboilerboss,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFFFFE,
-                                   0x0,
-                                   0x0};
-int D_80802CE4_chboilerboss[18] = {0x2D0225,
-                                   0x64F0010,
-                                   (u32) &D_80802B7C_chboilerboss,
-                                   (u32) func_80801F44_chboilerboss,
-                                   (u32) func_80105834,
-                                   (u32) func_80101870,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x40C,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_80801F10_chboilerboss,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFFFFE,
-                                   0x0,
-                                   0x0};
-u8 D_80802D2C_chboilerboss[12] = {0x0, 0x13, 0x4, 0xF7, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
-u8 D_80802D38_chboilerboss[40] = {0x0, 0x1D, 0x7, 0x92, 0x0,  0x14, 0x0, 0x22, 0x0,  0x2E,
-                                  0x0, 0x40, 0x0, 0x26, 0x0,  0x2B, 0x0, 0x2D, 0x1,  0x90,
-                                  0x2, 0x58, 0x0, 0xA,  0xFF, 0x6A, 0x0, 0x14, 0xFF, 0x6A,
-                                  0x0, 0x96, 0x0, 0x14, 0x0,  0x96, 0x0, 0x0,  0x0,  0x0};
-u8 D_80802D60_chboilerboss[8] = {0x0, 0x13, 0x4, 0xA9, 0x0, 0x2, 0x0, 0x0};
-s32 D_80802D68_chboilerboss[6] = {0x2C0000, 0x320000, 0x64, 0xA, -0x960000, -0x95FF6A};
-static u32 D_80802D68_chboilerboss_rest[2] = {0x96, 0x11A0000};
-s32 D_80802D88_chboilerboss[7] = {0x1010001D, 0x7920014, 0x22002E, 0x400019,
-                                  0x26002D,   0x1900258, 0x0};
-s32 D_80802DA4_chboilerboss[3] = {0xB002D, 0x37000A, 0x0};
-s32 D_80802DB0_chboilerboss[3] = {0xB0064, 0x820032, 0x1E0000};
-u8 D_80802DBC_chboilerboss[68] = {
-    0x0, 0x1D, 0x9, 0xDD, 0x0, 0x16, 0x2, 0x0,  0x0,  0x20, 0x96, 0x96, 0x96, 0xB4,
-    0x0, 0x2B, 0x1, 0x0,  0x1, 0x33, 0x0, 0x22, 0x0,  0x33, 0x0,  0x4C, 0x1,  0x80,
-    0x2, 0x0,  0x0, 0x15, 0x0, 0x0,  0x0, 0xCC, 0x0,  0x19, 0x0,  0x0,  0x0,  0x7,
-    0x0, 0x2C, 0x0, 0x0,  0x0, 0x32, 0x0, 0x0,  0x0,  0x0,  0x0,  0x64, 0x0,  0x0,
-    0x0, 0xB,  0x0, 0xB4, 0x0, 0xB4, 0x0, 0xA,  0xFF, 0xFB, 0x0,  0x0};
-u32 D_80802E00_chboilerboss[17] = {0x1D09DD, 0x160200,  0x209696, 0x96B4002B, 0x1000133, 0x220033,
-                                   0x4C0180, 0x2000015, 0xCC,     0x190000,   0x7002C,   0x32,
-                                   0x0,      0x640000,  0xB0064,  0x64000A,   0xFFFB0000};
-int D_80802E44_chboilerboss[10] = {0x1D0792, 0x140005, 0x1E002B, 0x1330180, 0x22002E,
-                                   0x400026, 0x2B002D, 0xC80190, 0xE0023,   0x2D0000};
-int D_80802E6C_chboilerboss[14] = {0x1D09DD, 0x160200, 0x20B4B4,  -0x4B3FFFD5, 0x1000133,
-                                   0x220033, 0x4C0180, 0x2000015, 0xCC,        0x190000,
-                                   0x7002D,  0x6400C8, 0xE000A,   0x140000};
-u8 D_80802EA4_chboilerboss[12] = {0x0, 0x13, 0x4, 0xF9, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
-u32 D_80802EB0_chboilerboss[5] = {0x130416, 0x163A98, 0xD00F3, 0x10C0002, 0x0};
-void *D_80802EC4_chboilerboss = (void *) 0x3EB33333;
-static u32 D_80802EC4_chboilerboss_rest[2] = {0x3F333333, 0xBF800000};
-void *D_80802ED0_chboilerboss = (void *) 0x3E99999A;
-static u32 D_80802ED0_chboilerboss_rest[4] = {0x3F000000, 0x3F2B851F, 0x3F400000, 0xBF800000};
-u8 D_80802EE4_chboilerboss[20] = {0x0, 0x13, 0x4, 0xDC, 0x0, 0x16, 0x3A, 0x98, 0x0, 0x15,
-                                  0x0, 0x0,  0x3, 0x0,  0x0, 0x33, 0x0,  0x14, 0x0, 0x0};
-u8 D_80802EF8_chboilerboss[104] = {
-    0x8,  0x10, 0x0,  0x1D, 0x9,  0xDD, 0x0,  0x16, 0x2,  0x0,  0x0,  0x2B, 0x8,  0x0,  0xA,
-    0x0,  0x0,  0x22, 0x2,  0x0,  0x2,  0x80, 0x6,  0x0,  0x8,  0x0,  0x0,  0x15, 0x0,  0x0,
-    0x0,  0x26, 0x0,  0x19, 0x0,  0x0,  0x0,  0x7,  0x0,  0x2D, 0x0,  0xA0, 0x0,  0xC8, 0x0,
-    0x20, 0xC0, 0xC0, 0xC0, 0x80, 0x0,  0xA,  0xFF, 0x38, 0x0,  0x4B, 0xFF, 0x38, 0x0,  0xC8,
-    0x0,  0x96, 0x0,  0xC8, 0x8,  0x1A, 0x10, 0x10, 0x0,  0x1D, 0x7,  0x92, 0x0,  0x14, 0x0,
-    0x2D, 0x3,  0x84, 0x4,  0x4C, 0x0,  0x22, 0x0,  0x4C, 0x0,  0x66, 0x0,  0x33, 0x0,  0x40,
-    0x0,  0x1E, 0x0,  0x14, 0x0,  0x14, 0x0,  0xD,  0x0,  0x4B, 0x10, 0x1A, 0x0,  0x0};
-u8 D_80802F60_chboilerboss[16] = {0x0, 0x13, 0x4, 0x13, 0x0, 0x18, 0x0, 0x2,
-                                  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};

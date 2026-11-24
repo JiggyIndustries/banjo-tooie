@@ -1,299 +1,313 @@
-// Actor search helpers: nearest or first actor of a kind, find by marker, kind, instance or unique
-// id, collect up to N matches (by radius or kind list), and gather actors in nearby cube cells.
-#include "common.h"
-// TU-NOTE: the .data of this overlay is defined here in C; values come from the ROM.
+#include "su/baddiefind.h"
 
-extern Actor *actorList_getLast(s32 *);
-extern Actor *actorList_getNext(s32 *);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-typedef struct ActorSearchProp {
-    Unk80132ED0 *marker;
-    u32 pad_0;
-    u32 flags;
-} ActorSearchProp;
-extern Actor **func_8010413C(void);
-extern void **func_800BE3F8(f32 *);
-extern void *func_800E9E88(void *);
-extern void *func_800E9EB4(void *);
-extern Actor *func_80106790(Unk80132ED0 *);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-Actor *subaddiefind_entrypoint_11();
+Actor* subaddiefind_entrypoint_11(s32, s32);
 
-// Nearest live actor of a kind (kind < 0 = any) to a point; writes the distance.
-Actor *subaddiefind_entrypoint_0(f32 *pos, s32 kind, s32 exclude, f32 *out_dist)
+Actor* subaddiefind_entrypoint_0(f32* arg0, s32 propId, s32 arg2, f32* arg3)
 {
-    f32 dist_sq;
-    f32 best_dist_sq;
+    Actor* var_v0;
+    Actor* var_s3;
+    f32 temp_f0;
+    f32 var_f20;
+    s32 sp54;
+    //Set to True after finding the first object matching the necessary parameters
     s32 found;
-    Actor *best;
-    s32 iter;
-    Actor *actor;
-
-    best_dist_sq = 0.0f;
-    best = NULL;
+    var_s3 = NULL;
+    var_f20 = 0.0f;
     found = 0;
-    actor = actorList_getLast(&iter);
-    while (actor) {
-        if ((kind == actor->unk6C_9 || kind < 0) && exclude != actor->unk70_10 &&
-            actor->unk6C_9 != 0x215 && actor->unk6C_9 != 0x243 && !actor->unk64_17) {
-            dist_sq = ml_vec3f_distance_sq(pos, actor->position);
-            if (dist_sq < best_dist_sq || !found) {
-                best_dist_sq = dist_sq;
-                best = actor;
+    var_v0 = actorList_getLast(&sp54);
+    while (var_v0 != NULL)
+    {
+        if (((propId == var_v0->unk6C_9) || (propId < 0)) && (arg2 != (var_v0->unk70_10)) && (var_v0->unk6C_9 != 0x215) && (var_v0->unk6C_9 != 0x243) && !(var_v0->unk64_17))
+        {
+            //Get Distance between given coords and actor coords with matching propId
+            temp_f0 = ml_vec3f_distance_sq(arg0, var_v0->position);
+            //If this object is closer than the last stored distance
+            if (temp_f0 < var_f20 || found == 0)
+            {
+                var_f20 = temp_f0;
+                var_s3 = var_v0;
                 found = 1;
             }
         }
-        actor = actorList_getNext(&iter);
+        var_v0 = actorList_getNext(&sp54);
     }
-    if (out_dist) {
-        *out_dist = sqrtf(best_dist_sq);
+    if (arg3 != NULL)
+    {
+        arg3[0] = sqrtf(var_f20);
     }
-    return best;
+    return var_s3;
 }
 
-// Nearest live actor of a kind to another actor, skipping actors sharing its marker.
-Actor *subaddiefind_entrypoint_1(Actor *from, s32 kind, s32 exclude, f32 *out_dist)
+Actor* subaddiefind_entrypoint_1(Actor* arg0, s32 arg1, s32 arg2, f32* arg3)
 {
-    f32 best_dist;
-    Actor *best;
-    Actor *actor;
-    s32 iter;
+    Actor* var_s5;
+    Actor* var_v0;
+    f32 temp_f0;
+    s32 sp48;
+    f32 var_f20;
 
-    best = 0;
-    best_dist = 1e10f;
-    actor = actorList_getLast(&iter);
-    while (actor) {
-        if ((kind == actor->unk6C_9 || kind < 0) && exclude != actor->unk70_10 &&
-            actor->unk6C_9 != 0x215 && actor->unk6C_9 != 0x243 && !actor->unk64_17 &&
-            actor->unk0 != from->unk0) {
-            f32 dist = ml_vec3f_distance(from->position, actor->position);
-            if (dist < best_dist) {
-                best_dist = dist;
-                best = actor;
+    var_s5 = NULL;
+    var_f20 = 1e10f;
+    var_v0 = actorList_getLast(&sp48);
+    while (var_v0 != NULL)
+    {
+        if (((arg1 == var_v0->unk6C_9) || (arg1 < 0)) && (arg2 != var_v0->unk70_10) && (var_v0->unk6C_9 != 0x215) && (var_v0->unk6C_9 != 0x243) && !(var_v0->unk64_17) && (var_v0->unk0 != arg0->unk0))
+        {
+            temp_f0 = ml_vec3f_distance(arg0->position, var_v0->position);
+            if (temp_f0 < var_f20)
+            {
+                var_f20 = temp_f0;
+                var_s5 = var_v0;
             }
         }
-        actor = actorList_getNext(&iter);
+        var_v0 = actorList_getNext(&sp48);
     }
-    if (out_dist) {
-        *out_dist = best_dist;
+    if (arg3 != NULL)
+    {
+        *arg3 = var_f20;
     }
-    return best;
+    return var_s5;
 }
 
-// First live actor of a kind; optionally writes the iterator state.
-Actor *subaddiefind_entrypoint_2(s32 kind, s32 *out_iter)
+Actor* subaddiefind_entrypoint_2(s32 propId, s32* arg1)
 {
-    Actor *actor;
-    s32 iter;
+    Actor* var_v0;
+    s32 sp20;
 
-    for (actor = actorList_getLast(&iter); actor != NULL; actor = actorList_getNext(&iter)) {
-        if (kind == actor->unk6C_9 && !actor->unk64_17) {
-            if (out_iter != NULL) {
-                *out_iter = iter;
+    var_v0 = actorList_getLast(&sp20);
+    while (var_v0 != NULL)
+    {
+        if ((propId == var_v0->unk6C_9) && !(var_v0->unk64_17))
+        {
+            if (arg1 != NULL)
+            {
+                arg1[0] = sp20;
             }
-            return actor;
+            return var_v0;
         }
+        var_v0 = actorList_getNext(&sp20);
     }
     return NULL;
 }
 
-// Continues an iteration to the next live actor with a matching id.
-// Matching: needed for the match.
-u8 *subaddiefind_entrypoint_3(s32 id, s32 iter)
+Actor* subaddiefind_entrypoint_3(s32 propId, s32* arg1)
 {
-    Actor *actor;
-    Actor *result;
-    actor = actorList_getNext(iter);
-    result = actor;
-    if (actor != NULL) {
-    loop_1:
-        if ((id == ((u32) (*(s32 *) ((u8 *) actor + 0x6C) << 11) >> 20)) &&
-            !actor->unk64_17) {
-            return (u8 *) result;
+    Actor* var_v0;
+
+    var_v0 = actorList_getNext(arg1);
+    while (var_v0 != NULL)
+    {
+        if ((propId == var_v0->unk6C_9) && !(var_v0->unk64_17))
+        {
+            return var_v0;
         }
-        actor = actorList_getNext(iter);
-        result = actor;
-        if (actor == NULL)
-            goto block_5;
-        goto loop_1;
+        var_v0 = actorList_getNext(arg1);
     }
-block_5:
     return NULL;
 }
 
-// Collects up to max_count live actors of a kind into out.
-s32 subaddiefind_entrypoint_4(s32 kind, Actor **out, s32 max_count)
+s32 subaddiefind_entrypoint_4(s32 propId, Actor** arg1, s32 arg2)
 {
-    Actor *actor;
-    s32 iter;
-    s32 count;
+    Actor* var_v0;
+    s32 sp38;
+    s32 var_s1;
 
-    count = 0;
-
-    for (actor = actorList_getLast(&iter); actor != NULL; actor = actorList_getNext(&iter)) {
-        if (kind == actor->unk6C_9 && !actor->unk64_17) {
-            count++;
-            *out++ = actor;
-            if (count == max_count) {
-                return count;
+    var_s1 = 0;
+    var_v0 = actorList_getLast(&sp38);
+    while (var_v0 != NULL)
+    {
+        if ((propId == var_v0->unk6C_9) && !(var_v0->unk64_17))
+        {
+            var_s1++;
+            *arg1 = var_v0;
+            arg1++;
+            if (var_s1 == arg2)
+            {
+                return var_s1;
             }
         }
+        var_v0 = actorList_getNext(&sp38);
     }
-    return count;
+    return var_s1;
 }
 
-// Like entry 4, but only actors within radius of center by dist_fn.
-s32 subaddiefind_entrypoint_5(s32 kind, Actor **out, s32 max_count, f32 *center, f32 radius,
-                              f32 (*dist_fn)(f32 *, f32 *))
+s32 subaddiefind_entrypoint_5(s32 propId, Actor** arg1, s32 arg2, f32* arg3, f32 arg4, f32 (*arg5)(f32*, f32*))
 {
-    Actor *actor;
-    s32 iter;
-    s32 count = 0;
+    Actor* var_v0;
+    s32 sp48;
+    s32 var_s1;
 
-    radius *= radius;
-    for (actor = actorList_getLast(&iter); actor != NULL; actor = actorList_getNext(&iter)) {
-        if (actor->unk6C_9 == kind && !actor->unk64_17 &&
-            dist_fn(center, actor->position) < radius) {
-            *out++ = actor;
-            count++;
-            if (count == max_count) {
-                return count;
+    var_s1 = 0;
+    arg4 *= arg4;
+    var_v0 = actorList_getLast(&sp48);
+    while (var_v0 != NULL)
+    {
+        if ((propId == var_v0->unk6C_9) && !(var_v0->unk64_17) && (arg5(arg3, var_v0->position) < arg4))
+        {
+            var_s1++;
+            *arg1 = var_v0;
+            arg1++;
+            if (var_s1 == arg2)
+            {
+                return var_s1;
             }
         }
+        var_v0 = actorList_getNext(&sp48);
     }
-    return count;
+    return var_s1;
 }
 
-// Collects live actors whose kind is in the -1-terminated list.
-s32 subaddiefind_entrypoint_6(s16 *kinds, Actor **out, s32 max_count)
+s32 subaddiefind_entrypoint_6(s16* arg0, Actor** arg1, s32 arg2)
 {
-    s32 count;
-    Actor *actor;
-    s32 iter;
-    s16 *kind;
+    Actor* var_v0;
+    s32 var_s1;
+    s32 sp3C;
+    s16* var_v1;
 
-    count = 0;
-    for (actor = actorList_getLast(&iter); actor; actor = actorList_getNext(&iter)) {
-        if (!actor->unk64_17) {
-            for (kind = kinds; *kind != -1; kind++) {
-                if (actor->unk6C_9 == *kind) {
-                    count++;
-                    *out++ = actor;
-                    if (count == max_count)
-                        return count;
+    var_s1 = 0;
+    var_v0 = actorList_getLast(&sp3C);
+    while (var_v0 != NULL)
+    {
+        if (!(var_v0->unk64_17))
+        {
+            for (var_v1 = arg0; *var_v1 != -1; var_v1++)
+            {
+                if (var_v0->unk6C_9 == *var_v1)
+                {
+                    var_s1++;
+                    *arg1 = var_v0;
+                    arg1++;
+                    if (var_s1 == arg2)
+                    {
+                        return var_s1;
+                    }
                 }
             }
         }
+        var_v0 = actorList_getNext(&sp3C);
     }
-    return count;
+    return var_s1;
 }
 
-// Targets the nearest actor of a kind within max_dist; returns the distance or -1.
-s32 subaddiefind_entrypoint_7(Actor *actor, s32 kind, s32 max_dist)
+s32 subaddiefind_entrypoint_7(Actor* arg0, s32 propId, s32 arg2)
 {
-    f32 dist;
-    Actor *nearest;
-    nearest = subaddiefind_entrypoint_0(actor->position, kind, -1, &dist);
-    if (nearest && dist < max_dist)
-        actor->unk3C = nearest->unk0;
+    f32 sp24;
+    Actor* temp_v0;
+
+    temp_v0 = subaddiefind_entrypoint_0(arg0->position, propId, -1, &sp24);
+    if ((temp_v0 != NULL) && (sp24 < (f32)arg2))
+    {
+        arg0->unk3C = temp_v0->unk0;
+    }
     else
-        actor->unk3C = NULL;
-    return actor->unk3C ? dist : -1.0f;
+    {
+        arg0->unk3C = 0;
+    }
+    return (s32)arg0->unk3C != 0 ? sp24 : -1.0f;
 }
 
-// Finds a live actor by marker id.
-Actor *subaddiefind_entrypoint_8(s32 marker_id)
+Actor* subaddiefind_entrypoint_8(s32 arg0)
 {
-    Actor *actor;
-    s32 iter;
+    Actor* var_v0;
+    s32 sp20;
 
-    for (actor = actorList_getLast(&iter); actor != NULL; actor = actorList_getNext(&iter)) {
-        if (marker_id == ((u32) *(u16 *) ((u8 *) actor->unk0 + 0x12) >> 1) && !actor->unk64_17) {
-            return actor;
+    var_v0 = actorList_getLast(&sp20);
+    while (var_v0 != NULL)
+    {
+        if ((arg0 == var_v0->unk0->unk12_1) && !(var_v0->unk64_17))
+        {
+            return var_v0;
         }
+        var_v0 = actorList_getNext(&sp20);
     }
     return NULL;
 }
 
-// Counts live actors of a kind.
-s32 subaddiefind_entrypoint_9(s32 kind)
+s32 subaddiefind_entrypoint_9(s32 propId)
 {
-    Actor *actor;
-    s32 count = 0;
-    s32 iter;
+    Actor* var_v0;
+    s32 var_s0;
+    s32 sp2C;
 
-    for (actor = actorList_getLast(&iter); actor != NULL; actor = actorList_getNext(&iter)) {
-        if (kind == actor->unk6C_9 && !actor->unk64_17) {
-            count++;
+    var_s0 = 0;
+    var_v0 = actorList_getLast(&sp2C);
+    while (var_v0 != NULL)
+    {
+        if (propId == var_v0->unk6C_9 && !var_v0->unk64_17)
+        {
+            var_s0 += 1;
         }
+        var_v0 = actorList_getNext(&sp2C);
     }
-    return count;
+    return var_s0;
 }
 
-// Links the actor to the first instance of a kind with the given id.
-s32 subaddiefind_entrypoint_10(u8 *actor, s32 kind, s32 id)
+s32 subaddiefind_entrypoint_10(Actor* arg0, s32 propId, s32 arg2)
 {
-    s32 *found = subaddiefind_entrypoint_11(kind, id);
-    if (found != NULL) {
-        *(s32 *) (actor + 0x3C) = *found;
-    } else {
-        *(s32 *) (actor + 0x3C) = 0;
-    }
-    return (*(s32 *) (actor + 0x3C) != 0) ? 1 : 0;
+    Actor* temp_v0;
+    temp_v0 = subaddiefind_entrypoint_11(propId, arg2);
+    arg0->unk3C = (temp_v0 != NULL) ? temp_v0->unk0 : 0;
+    return arg0->unk3C != 0 ? 1 : 0;
 }
 
-// Finds a live actor of a kind by instance id.
-Actor *subaddiefind_entrypoint_11(kind, id)
-s32 kind;
-s32 id;
+Actor* subaddiefind_entrypoint_11(s32 propId, s32 arg1)
 {
-    Actor *actors[20];
+    Actor* sp28[20];
     s32 count;
     s32 i;
 
-    count = subaddiefind_entrypoint_4(kind, actors, 20);
-    for (i = 0; i < count; i++) {
-        if (actors[i]->unk74_7 == id) {
-            return actors[i];
+    count = subaddiefind_entrypoint_4(propId, sp28, 20);
+    for (i = 0; i < count; i++)
+    {
+        if (arg1 == sp28[i]->unk74_7)
+        {
+            return sp28[i];
         }
     }
     return NULL;
 }
 
-// Finds a live actor by unique id.
-Actor *subaddiefind_entrypoint_12(s32 unique_id)
+Actor* subaddiefind_entrypoint_12(s32 arg0)
 {
-    Actor *actor;
-    s32 iter;
+    Actor* var_v0;
+    s32 sp20;
 
-    for (actor = actorList_getLast(&iter); actor != NULL; actor = actorList_getNext(&iter)) {
-        if (!actor->unk64_17 && unique_id == (*(u32 *) ((u8 *) actor + 0x6C) >> 21)) {
-            return actor;
+    var_v0 = actorList_getLast(&sp20);
+    while (var_v0 != NULL)
+    {
+        if (!(var_v0->unk64_17) && (arg0 == var_v0->unk6C_21))
+        {
+            return var_v0;
         }
+        var_v0 = actorList_getNext(&sp20);
     }
     return NULL;
 }
 
-// Collects all live actors in the cube cells around a point (NULL-terminated).
-Actor **subaddiefind_entrypoint_13(f32 *pos)
+Actor** subaddiefind_entrypoint_13(f32* arg0)
 {
-    ActorSearchProp *entry;
+    Actor** list;
     s32 count;
-    ActorSearchProp *end;
-    Actor **list;
-    void **cell;
-    Actor *actor;
+    s16** cube;
+    Unk80132ED0_2* prop;
+    Unk80132ED0_2* end;
+    Actor* actor;
 
     list = func_8010413C();
     count = 0;
-    for (cell = func_800BE3F8(pos); *cell; cell++) {
-        entry = func_800E9E88(*cell);
-        end = func_800E9EB4(*cell);
-        for (; entry < end; entry++) {
-            if ((entry->flags & 1) && (*(u16 *) ((u8 *) entry->marker + 0x18) & 1)) {
-                actor = func_80106790(entry->marker);
-                if (!actor->unk64_17) {
-                    list[count++] = actor;
+    for (cube = func_800BE3F8(arg0); *cube != NULL; cube++)
+    {
+        prop = func_800E9E88(*cube);
+        end = func_800E9EB4(*cube);
+        for (prop; prop < end; prop++)
+        {
+            if ((prop->unkA_0) && (((Unk80132ED0*)prop->unk0)->unk18_16))
+            {
+                actor = func_80106790((Unk80132ED0*)prop->unk0);
+                if (!(actor->unk64_17))
+                {
+                    list[count] = actor;
+                    count++;
                 }
             }
         }

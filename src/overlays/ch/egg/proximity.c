@@ -1,8 +1,5 @@
-// Proximity egg (mine): lands, arms, waits for a player or actor to come near (with rumble), then
-// explodes; messages can detonate or remove it.
-#include "common.h"
+#include "ch/egg/proximity.h"
 
-extern int D_80800CE0_cheggproximity[];
 extern Actor *_suegg_entrypoint_11(s32, void *, s32);
 extern f32 func_80013B7C(f32, f32);
 extern void _sueggmove_entrypoint_5(Actor *, s32);
@@ -57,7 +54,6 @@ typedef struct {
 extern void _cheggproximity_entrypoint_2(void);
 extern void _suegg_entrypoint_23();
 extern void func_80101FDC();
-extern s32 D_80800D28_cheggproximity[];
 typedef struct {
     u8 pad_0[0x40];
     s32 state[8];
@@ -87,12 +83,33 @@ s32 func_80800BF4_cheggproximity();
 int func_8080048C_cheggproximity();
 void func_80800718_cheggproximity();
 void func_80800874_cheggproximity();
+void func_808006A4_cheggproximity();
+void func_80800650_cheggproximity();
+void func_808005EC_cheggproximity();
+void func_80800588_cheggproximity();
+void func_80800510_cheggproximity();
+// TU-NOTE: the overlay .data (formerly asm/data/overlays/ch/egg/proximity.data.s) is defined here in
+// C; IDO schedules some functions differently unless the tables are in the same unit. Values are
+// from the ROM. Externs adjusted: D_80800CE0_cheggproximity -> int[], D_80800D28_cheggproximity -> s32[].
+extern void func_80105834();
+extern void _suegg_entrypoint_2();
+extern void func_80108ED0();
+extern void _suegg_entrypoint_5();
+extern void func_80107C2C();
 
-int *cheggproximity_entrypoint_0()
+void func_80800330_cheggproximity(Actor *actor);
+void func_80800164_cheggproximity(Actor *actor);
+s32 func_808000A8_cheggproximity(Actor *actor, s32 msg, s32 param_2);
+
+ActorData D_80800CE0_cheggproximity = {365, 352, 0x9C5, 1, NULL, func_80800330_cheggproximity, func_80105834, func_80800164_cheggproximity,
+    0, 0, 1.0f, 0, 0, {{0, 4}}, _suegg_entrypoint_2, func_80108ED0, 0x4C, 0xAC, _suegg_entrypoint_5,
+    func_80107C2C, {{-32768, 16}}, func_808000A8_cheggproximity, 0, 0};
+s32 D_80800D28_cheggproximity[6] = {0x13065E, 0x1636B0, 0x1012C, 0x7D00000, 0x0, 0x0};
+
+ActorData* cheggproximity_entrypoint_0()
 {
     return &D_80800CE0_cheggproximity;
 }
-
 Actor *cheggproximity_entrypoint_1(s32 param_0, void *param_1, f32 *velocity, s32 param_3)
 {
     Actor *egg;
@@ -175,16 +192,6 @@ void cheggproximity_entrypoint_2(u8 *param_0)
                               _gcegg_entrypoint_0((u32) *(u32 *) ((s8 *) param_0 + 0x24) >> 0x16));
     _suegg_entrypoint_4(egg_ref, 0);
 }
-
-void func_808006A4_cheggproximity();
-
-void func_80800650_cheggproximity();
-
-void func_808005EC_cheggproximity();
-
-void func_80800588_cheggproximity();
-
-void func_80800510_cheggproximity();
 
 // Update: dispatches on the current state (unk70_10).
 void func_80800330_cheggproximity(Actor *actor)
@@ -454,31 +461,3 @@ Actor *actor;
     }
     return 0;
 }
-
-// TU-NOTE: the overlay .data (formerly asm/data/overlays/ch/egg/proximity.data.s) is defined here in
-// C; IDO schedules some functions differently unless the tables are in the same unit. Values are
-// from the ROM. Externs adjusted: D_80800CE0_cheggproximity -> int[], D_80800D28_cheggproximity -> s32[].
-extern void func_80105834();
-extern void _suegg_entrypoint_2();
-extern void func_80108ED0();
-extern void _suegg_entrypoint_5();
-extern void func_80107C2C();
-int D_80800CE0_cheggproximity[18] = {0x16D0160,
-                                     0x9C50001,
-                                     0x0,
-                                     (u32) func_80800330_cheggproximity,
-                                     (u32) func_80105834,
-                                     (u32) func_80800164_cheggproximity,
-                                     0x0,
-                                     0x3F800000,
-                                     0x0,
-                                     0x4,
-                                     (u32) _suegg_entrypoint_2,
-                                     (u32) func_80108ED0,
-                                     0x4C00AC,
-                                     (u32) _suegg_entrypoint_5,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFFFF0,
-                                     (u32) func_808000A8_cheggproximity,
-                                     0x0};
-s32 D_80800D28_cheggproximity[6] = {0x13065E, 0x1636B0, 0x1012C, 0x7D00000, 0x0, 0x0};

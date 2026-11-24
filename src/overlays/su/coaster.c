@@ -1,5 +1,3 @@
-// Probably the shared brain of generic ground baddies (hillbillies, bigfoot, pirates, ...):
-// idle, wander routes, notice, chase, attack, hit, return home, die; with per-kind parameters.
 #include "common.h"
 
 extern void *actor_getAdditionalMem(Actor *, u32);
@@ -266,6 +264,50 @@ s32 sucoaster_entrypoint_10();
 void sucoaster_entrypoint_11(Actor *param_0, f32 param_1);
 int sucoaster_entrypoint_17();
 void sucoaster_entrypoint_2(u8 *param_0);
+void sucoaster_entrypoint_22();
+f32 func_8080264C_sucoaster();
+s32 func_80802400_sucoaster();
+f32 func_8080230C_sucoaster();
+void func_808020B8_sucoaster(Actor *param_0, CoasterPropKind *param_1, f32 param_2);
+s32 sucoaster_entrypoint_19();
+s32 sucoaster_entrypoint_16();
+void sucoaster_entrypoint_15();
+s32 sucoaster_entrypoint_14();
+s32 sucoaster_entrypoint_13();
+void sucoaster_entrypoint_8();
+s32 sucoaster_entrypoint_7(Actor *this, s32 arg1, f32 arg2);
+void func_80802260_sucoaster();
+void func_80802690_sucoaster();
+typedef struct CoasterPropSize {
+    u8 pad_0[0x10];
+    s16 local_0;
+    u8 pad_1[7];
+    u8 pad_2 : 3;
+    u8 local_1 : 1;
+} CoasterPropSize;
+typedef struct CoasterRadius1548 {
+    u8 pad_0[12];
+    s16 local_0;
+    s16 local_1;
+    s16 local_2;
+    u8 pad_1[6];
+    u32 local_3 : 4;
+    u32 pad_2 : 7;
+    u32 local_4 : 1;
+} CoasterRadius1548;
+
+void sucoaster_entrypoint_18(Actor* arg0);
+s32 sucoaster_entrypoint_0(Actor *actor, s32 unk_1);
+s32 sucoaster_entrypoint_1(s32 actor);
+s32 sucoaster_entrypoint_3(s32 actor);
+void sucoaster_entrypoint_4(s32 actor);
+void sucoaster_entrypoint_5(Actor *actor);
+void func_80800C68_sucoaster(Actor *actor, u8 *coaster, f32 rate);
+void sucoaster_entrypoint_6(Actor *actor, f32 target_speed);
+s32 sucoaster_entrypoint_12(Actor *actor);
+int func_808015F8_sucoaster(Actor *actor, CoasterRouteState *coaster);
+s32 sucoaster_entrypoint_21(u8 *actor, s32 msg, s32 arg);
+int func_80802550_sucoaster(s32 actor, s32 coaster);
 
 void *D_exp_sucoaster_entrypoint_2[] = {(void *) sucoaster_entrypoint_2};
 void *D_exp_sucoaster_entrypoint_11[] = {(void *) sucoaster_entrypoint_11};
@@ -292,8 +334,6 @@ s32 sucoaster_entrypoint_1(s32 actor)
     s32 coaster = actor_getAdditionalMem(actor, 0);
     func_80802728_sucoaster(actor, coaster | 0x10000000 & 0xFF);
 }
-
-void sucoaster_entrypoint_22();
 
 // Per-frame update.
 void sucoaster_entrypoint_2(u8 *actor)
@@ -344,28 +384,6 @@ void sucoaster_entrypoint_2(u8 *actor)
         }
     }
 }
-
-f32 func_8080264C_sucoaster();
-
-s32 func_80802400_sucoaster();
-
-f32 func_8080230C_sucoaster();
-
-void func_808020B8_sucoaster(Actor *param_0, CoasterPropKind *param_1, f32 param_2);
-
-s32 sucoaster_entrypoint_19();
-
-s32 sucoaster_entrypoint_16();
-
-void sucoaster_entrypoint_15();
-
-s32 sucoaster_entrypoint_14();
-
-s32 sucoaster_entrypoint_13();
-
-void sucoaster_entrypoint_8();
-
-s32 sucoaster_entrypoint_7(Actor *this, s32 arg1, f32 arg2);
 
 // Per-frame state machine, one case per state.
 void func_8080027C_sucoaster(actor, coaster) Actor *actor;
@@ -701,8 +719,6 @@ void sucoaster_entrypoint_6(Actor *actor, f32 target_speed)
     coaster->speed = (s32) (func_80107C00() * ((f32) coaster->scale * 0.00390625f) * target_speed);
 }
 
-void sucoaster_entrypoint_18();
-
 s32 sucoaster_entrypoint_7(Actor *actor, s32 move_flags, f32 rate)
 {
     s32 pad;
@@ -774,8 +790,6 @@ s32 arg;
     }
     return 0;
 }
-
-void func_80802260_sucoaster();
 
 // Enters a state and sets up its per-state values.
 s32 sucoaster_entrypoint_10(actor, state_id)
@@ -1030,9 +1044,9 @@ s32 event;
     return 0;
 }
 
-void sucoaster_entrypoint_18(s32 actor)
+void sucoaster_entrypoint_18(Actor* arg0)
 {
-    func_80105230(actor, 0);
+    func_80105230(arg0,0);
 }
 
 s32 sucoaster_entrypoint_19(s32 actor)
@@ -1046,8 +1060,6 @@ void sucoaster_entrypoint_20()
 {
     func_80101870();
 }
-
-void func_80802690_sucoaster();
 
 // Message handler.
 s32 sucoaster_entrypoint_21(u8 *actor, s32 msg, s32 arg)
@@ -1190,14 +1202,6 @@ void func_808020B8_sucoaster(Actor *actor, CoasterPropKind *coaster, f32 scale)
                   kind_data->unk52 * scale);
 }
 
-typedef struct CoasterPropSize {
-    u8 pad_0[0x10];
-    s16 local_0;
-    u8 pad_1[7];
-    u8 pad_2 : 3;
-    u8 local_1 : 1;
-} CoasterPropSize;
-
 void func_80802130_sucoaster(actor, coaster, size) Actor *actor;
 CoasterPropSize *coaster;
 s16 size;
@@ -1210,17 +1214,6 @@ s16 size;
         coaster->local_1 = 0;
     }
 }
-
-typedef struct CoasterRadius1548 {
-    u8 pad_0[12];
-    s16 local_0;
-    s16 local_1;
-    s16 local_2;
-    u8 pad_1[6];
-    u32 local_3 : 4;
-    u32 pad_2 : 7;
-    u32 local_4 : 1;
-} CoasterRadius1548;
 
 f32 func_808021A8_sucoaster(actor, coaster, flags)
 Actor *actor;

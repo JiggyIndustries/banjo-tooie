@@ -1,166 +1,134 @@
-// Accessors for the model binary header: each returns the model base plus a section offset.
-#include "common.h"
+#include "core2/1E8BFE0.h"
 
-// Model header accessors.
-
-// Model base + section offset at +0x28, or 0 if absent.
-s32 func_800B26F0(s32 model)
+void* func_800B26F0(ModelBin* arg0)
 {
-    s32 offset = *(s32 *) (model + 0x28);
-    if (offset == 0) {
-        return 0;
+    if (arg0->unk28 == 0)
+    {
+        return NULL;
     }
-    return model + offset;
+    return (void*)((s32)arg0 + arg0->unk28);
 }
 
-// Returns the s16 field at +0xA.
-func_800B270C(s16 *model)
+s16 func_800B270C(ModelBin* arg0)
 {
-    return model[5];
+    return arg0->unkA;
 }
 
-// Model base + section offset at +0xC (no zero check).
-s32 func_800B2714(s32 model)
+void* func_800B2714(ModelBin* arg0)
 {
-    s32 offset_copy;
-    s32 offset;
-    // Matching: the 64-bit mask and the extra copy are needed for the match.
-    offset = *(s32 *) (model + 0xc) & 0xFFFFFFFFFFFFFFFF;
-    offset_copy = offset;
-    return model + offset_copy;
+    return (void*)((s32)arg0 + arg0->unkC);
 }
 
-// Model base + section offset at +0x1C, or 0 if absent.
-s32 func_800B2720(s32 model)
+void* func_800B2720(ModelBin* arg0)
 {
-    s32 offset;
-    if (model == 0) {
-        return 0;
+    if (arg0 == NULL)
+    {
+        return NULL;
     }
-    offset = *(s32 *) (model + 0x1C);
-    if (offset == 0) {
-        return 0;
+    if (arg0->unk1C == 0)
+    {
+        return NULL;
     }
-    return model + offset;
+    return (void*)((s32)arg0 + arg0->unk1C);
 }
 
-// Model base + section offset at +0x24, or 0 if absent.
-func_800B274C(model)
+void* func_800B274C(ModelBin* arg0)
 {
-    s32 offset = *(s32 *) (model + 0x24);
-    if (offset == 0) {
-        return 0;
+    if (arg0->unk24 == 0)
+    {
+        return NULL;
     }
-    return model + offset;
+    return (void*)((s32)arg0 + arg0->unk24);
 }
 
-// Model base + section offset at +0x40, or 0 if absent.
-func_800B2768(model)
+void* func_800B2768(ModelBin* arg0)
 {
-    s32 offset = *(s32 *) (model + 0x40);
-    if (offset == 0) {
-        return 0;
+    if (arg0->unk40 == 0)
+    {
+        return NULL;
     }
-    return model + offset;
+    return (void*)((s32)arg0 + arg0->unk40);
 }
 
-// Model base + section offset at +0x3C, or 0 if absent.
-func_800B2784(model)
+void* func_800B2784(ModelBin* arg0)
 {
-    s32 offset = *(s32 *) (model + 0x3c);
-    if (offset == 0) {
-        return 0;
+    if (arg0->unk3C == 0)
+    {
+        return NULL;
     }
-    return model + offset;
+    return (void*)((s32)arg0 + arg0->unk3C);
 }
 
-// Model base + section offset at +0x38, or 0 if absent.
-func_800B27A0(model)
+void* func_800B27A0(ModelBin* arg0)
 {
-    s32 offset = *(s32 *) (model + 0x38);
-    if (offset == 0) {
-        return 0;
+    if (arg0->unk38 == 0)
+    {
+        return NULL;
     }
-    return model + offset;
+    return (void*)((s32)arg0 + arg0->unk38);
 }
 
-// Model base + section offset at +0x30, or 0 if absent.
-func_800B27BC(model)
+void* func_800B27BC(ModelBin* arg0)
 {
-    s32 offset = *(s32 *) (model + 0x30);
-    if (offset == 0) {
-        return 0;
+    if (arg0->unk30 == 0)
+    {
+        return NULL;
     }
-    return model + offset;
+    return (void*)((s32)arg0 + arg0->unk30);
 }
 
-// Returns the f32 field at +0x48.
-f32 func_800B27D8(f32 *model)
+f32 func_800B27D8(ModelBin* arg0)
 {
-    return model[18];
+    return arg0->unk48;
 }
 
-// Model base + section offset at +0x18, or 0 if absent.
-func_800B27E0(model)
+void* func_800B27E0(ModelBin* arg0)
 {
-    s32 offset = *(s32 *) (model + 0x18);
-    if (offset == 0) {
-        return 0;
+    if (arg0->unk18 == 0)
+    {
+        return NULL;
     }
-    return model + offset;
+    return (void*)((s32)arg0 + arg0->unk18);
 }
 
-// Model base + s16 offset at +0x8 (no zero check).
-int func_800B27FC(s32 model)
+void* func_800B27FC(ModelBin* arg0)
 {
-    s16 *offset_ptr;
-    offset_ptr = (s16 *) ((int) model + 0x8);
-    // Matching: the comma expression is needed for the match.
-    return *offset_ptr + (0, model);
+    return (void*)((s32)arg0 + arg0->unk8);
 }
 
-// Model base + section offset at +0x2C, or 0 if absent.
-func_800B2808(s32 model)
+void* func_800B2808(ModelBin* arg0)
 {
-    s32 offset;
-    offset = *(s32 *) (model + 0x2C);
-    if (offset == 0) {
-        return 0;
+    if (arg0->unk2C == 0)
+    {
+        return NULL;
     }
-    return model + offset;
+    return (void*)((s32)arg0 + arg0->unk2C);
 }
 
-// Model base + section offset at +0x14, or 0 if absent.
-s32 func_800B2824(Actor *this)
+void* func_800B2824(ModelBin* arg0)
 {
-    if (this->unk14 == 0)
-        return 0;
-    return (Actor *) ((s32) this + this->unk14);
-}
-
-// Model base + section offset at +0x10 (vertex list; no zero check).
-s32 func_800B2840(s32 model)
-{
-    s32 base;
-    base = model;
-    // Matching: volatile read and ^ (0, 0) are needed for the match.
-    return (base + *(volatile s32 *) (base + 0x10)) ^ (0, 0);
-}
-
-// Model base + section offset at +0x20, or 0 if absent.
-s32 func_800B284C(s32 *model)
-{
-    s32 offset = model[8];
-    return offset == 0 ? 0 : (s32) model + offset;
-}
-
-// Model base + section offset at +0x34, or 0 if absent.
-func_800B2868(s32 model)
-{
-    s32 offset;
-    offset = *(s32 *) (model + 0x34);
-    if (offset == 0) {
-        return 0;
+    if (arg0->unk14 == 0)
+    {
+        return NULL;
     }
-    return model + offset;
+    return (void*)((s32)arg0 + arg0->unk14);
+}
+
+s32 func_800B2840(ModelBin* arg0)
+{
+    return (s32)arg0 + arg0->unk10;
+}
+
+void* func_800B284C(ModelBin* arg0)
+{
+    return (arg0->unk20 == 0) ? NULL : (void*)((s32)arg0 + arg0->unk20);
+}
+
+void* func_800B2868(ModelBin* arg0)
+{
+    if (arg0->unk34 == 0)
+    {
+        return NULL;
+    }
+    return (void*)((s32)arg0 + arg0->unk34);
 }

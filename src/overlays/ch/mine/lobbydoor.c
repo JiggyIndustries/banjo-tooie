@@ -1,68 +1,38 @@
-// Entrance door of Glitter Gulch Mine's Ordnance Storage; may start open on entry via exit 1.
-// Its approach dialog depends on the learned Breegull Blaster / Beak Bayonet moves, and
-// finishing the last one opens the door.
-#include "common.h"
+#include "ch/mine/lobbydoor.h"
 
-extern int D_808001F0_chminelobbydoor[];
-extern int _chdoormake_entrypoint_3(s32, f32, s32, s32, s32, s32);
-extern s32 ability_getValue(s32);
-extern void _subaddiedialog_entrypoint_7(Actor *, f32 *, void *);
-typedef union {
-    s32 word;
-    s16 half[2];
-} DoorEventData;
-extern void event_sendToActor(Actor *, s32, s32);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+extern s32 D_80800238_chminelobbydoor;
+extern s16 D_8080023C_chminelobbydoor;
+extern u16 D_8080023E_chminelobbydoor;
 
-int chminelobbydoor_entrypoint_0()
+void func_808000D0_chminelobbydoor(Actor *door);
+void func_808000A8_chminelobbydoor(Actor* arg0);
+void func_8080000C_chminelobbydoor(Actor* arg0);
+s32 func_8080018C_chminelobbydoor(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_808001F0_chminelobbydoor = {172, 697, 0x850, 4, NULL, func_808000A8_chminelobbydoor, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{16386, 2048}}, NULL, NULL, 0, 0, func_8080000C_chminelobbydoor,
+    func_80107C2C, {{-32760, 9234}}, func_8080018C_chminelobbydoor, 0, 0};
+
+ActorData* chminelobbydoor_entrypoint_0()
 {
-    return (int) &D_808001F0_chminelobbydoor;
+    return &D_808001F0_chminelobbydoor;
 }
 
-// Entrance door of Ordnance Storage: starts open on entry via exit 1 unless the jiggy is missing.
-void func_8080000C_chminelobbydoor(s32 door)
+void func_8080000C_chminelobbydoor(Actor* arg0)
 {
-    if ((func_800EA090() == 1) && ((collectable_isSpawned(0xF, 1) == 0) || (func_8009E958() != 1))) {
-        func_80101FDC(door, 1);
+    if (func_800EA090() == 1 && (!collectable_isSpawned(0xF, TYPE_1_JIGGY) || func_8009E958() != 1)) {
+        func_80101FDC(arg0, 1);
     }
-    if (_chdoormake_entrypoint_3(door, 0, 0x42B40000, 0x43480000, 8, -1) != 0) {
-        _chdoormake_entrypoint_5(door, 0x3FC00000);
-        _chdoormake_entrypoint_8(door, 0xE);
+    if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 200.0f, 8, -1)) {
+        _chdoormake_entrypoint_5(arg0, 1.5f);
+        _chdoormake_entrypoint_8(arg0, 0xE);
     }
 }
 
-// TU-NOTE: the overlay .data is defined here in C; the table precedes func_808000D0_chminelobbydoor,
-// whose static fills the rest of the .data (source order).
-void func_808000A8_chminelobbydoor();
-extern int func_80105834();
-extern int func_80101870();
-extern int func_80107C2C();
-s32 func_8080018C_chminelobbydoor();
-int D_808001F0_chminelobbydoor[18] = {0xAC02B9,
-                                      0x8500004,
-                                      0x0,
-                                      (u32) func_808000A8_chminelobbydoor,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x40020800,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_8080000C_chminelobbydoor,
-                                      (u32) func_80107C2C,
-                                      -0x7FF7DBEE,
-                                      (u32) func_8080018C_chminelobbydoor,
-                                      0x0};
-
-void func_808000D0_chminelobbydoor();
-
-void func_808000A8_chminelobbydoor(s32 door)
+void func_808000A8_chminelobbydoor(Actor* arg0)
 {
-    func_808000D0_chminelobbydoor();
-    _chdoor_entrypoint_0(door);
+    func_808000D0_chminelobbydoor(arg0);
+    _chdoor_entrypoint_0(arg0);
 }
 
 // Picks the talk dialogs from the learned moves (bit 0 = 0x15, bit 1 = 0x1A).
@@ -93,15 +63,15 @@ void func_808000D0_chminelobbydoor(Actor *door)
     _subaddiedialog_entrypoint_7(door, door->position, &D_80800238_chminelobbydoor);
 }
 
-// Message 0x2E: finishing dialog 0xFA1 opens the door (message 7 to itself).
-s32 func_8080018C_chminelobbydoor(Actor *door, s32 message, DoorEventData data)
+s32 func_8080018C_chminelobbydoor(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (message == 0x2E) {
-        if (data.half[0] == 0xFA1) {
-            event_sendToActor(door, 7, 0);
-            return 1;
-        }
-        return 1;
+    switch (msg) {
+        case 0x2E:
+            if (*(s16*)&arg2 == 0xFA1) {
+                event_sendToActor(arg0, 7, 0);
+                return TRUE;
+            }
+            return TRUE;
     }
-    return _chdoor_entrypoint_1(door, message, data.word);
+    return _chdoor_entrypoint_1(arg0, msg, arg2);
 }

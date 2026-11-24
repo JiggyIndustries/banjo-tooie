@@ -1,65 +1,7 @@
-// Driver for map-mesh vertex effects: creates light/wibble/flicker/glow/scroll effects per
-// map layer, updates them each frame, applies them to dirty visible vertex groups while
-// drawing, and toggles them by id.
-#include "common.h"
+#include "vp/module.h"
 
-// Layer effect data from the map model.
-typedef struct {
-    u8 pad_0[0x20];
-    s16 vtx_count;
-    s16 unk_22;
-    u8 pad_1[8];
-    s32 effect_count;
-    s32 effect_offsets[1];
-} VpInput62;
-// Module header; the entries follow it. Offsets are relative to the module.
-typedef struct {
-    s32 base_vtx_off;
-    s32 scratch_off;
-} VpOutput62;
-typedef struct {
-    u8 type;
-    u8 enabled;
-    u16 idx;
-    void *payload;
-} VpEntry62;
-typedef struct {
-    void *(*create)(VpInput62 *, void *);
-    s32 unk_4[4];
-} VpCallback62;
-typedef struct {
-    u8 type;
-    u8 pad_0[3];
-    void *payload;
-} ViewModuleEntry;
-typedef struct {
-    u8 pad_0[8];
-    ViewModuleEntry entries[1];
-} ViewModuleEntries;
-typedef struct {
-    u8 pad_0[0x2C];
-    s32 effect_count;
-} ViewModuleHeader;
-typedef struct {
-    void *pad_0[2];
-    void (*destroy)(void *);
-    void *pad_1[2];
-} ViewModuleType;
-typedef struct {
-    u8 type;
-    u8 enabled;
-    u8 pad_0[2];
-    void *payload;
-} ViewModuleUpdateEntry;
-typedef struct {
-    u8 pad_0[8];
-    ViewModuleUpdateEntry entries[1];
-} ViewModuleUpdateList;
-typedef struct {
-    void *pad_0;
-    void (*update)(void *, ViewModuleHeader *);
-    void *pad_1[3];
-} ViewModuleUpdateType;
+void func_808005C4_vpmodule(VpModule* mod, DbVpl* vpl, void* vtxList);
+
 typedef struct {
     u8 type;
     u8 enabled;
@@ -91,109 +33,122 @@ typedef struct {
     u16 key_off;
     u16 key_count;
 } VMSub;
-typedef struct {
-    void *pad0[3];
-    void (*apply)(void *, s32, void *, s32);
-    void *pad10;
-} VMType_vpmodule_entrypoint_3;
-extern VMType_vpmodule_entrypoint_3 D_808008C0_vpmodule[];
-extern s32 func_800E3DC0(void *, void *);
-extern void aligned8_memcpy(void *, void *, s32);
-typedef struct {
-    void *pad0[4];
-    void (*init)(void *, s32);
-} VMType_808005C4_vpmodule;
-typedef struct {
-    u8 type;
-    u8 enabled;
-    s16 idx;
-    u32 payload;
-} ModuleEntry1279;
-void func_808005C4_vpmodule();
+// TU-NOTE: the overlay's .data is defined here in C. The table holds pointers to functions of
+// this file, and IDO's assembler schedules some of them differently unless it is in the same
+// unit. Values taken from the ROM. Records of 5 callbacks: create, update, destroy, apply, init.
+extern void _vplight_entrypoint_0();
+extern void _vplight_entrypoint_2();
+extern void _vplight_entrypoint_1();
+extern void _vplight_entrypoint_3();
+extern void _vplight_entrypoint_4();
+extern void _vpwibble_entrypoint_0();
+extern void _vpwibble_entrypoint_2();
+extern void _vpwibble_entrypoint_1();
+extern void _vpwibble_entrypoint_3();
+extern void _vpflicker_entrypoint_0();
+extern void _vpflicker_entrypoint_2();
+extern void _vpflicker_entrypoint_1();
+extern void _vpflicker_entrypoint_3();
+extern void _vpglow_entrypoint_0();
+extern void _vpglow_entrypoint_2();
+extern void _vpglow_entrypoint_1();
+extern void _vpglow_entrypoint_3();
+extern void _vpscroll_entrypoint_0();
+extern void _vpscroll_entrypoint_2();
+extern void _vpscroll_entrypoint_1();
+extern void _vpscroll_entrypoint_3();
 
-// Maps an effect id to its kind: 0 light, 1 wibble, 2 flicker, 3 glow, 4 scroll.
-int func_80800000_vpmodule(s32 effect_id)
+VpModuleType D_808008C0_vpmodule[5] = {{_vplight_entrypoint_0, _vplight_entrypoint_2, _vplight_entrypoint_1, _vplight_entrypoint_3,
+    _vplight_entrypoint_4}, {_vpwibble_entrypoint_0, _vpwibble_entrypoint_2, _vpwibble_entrypoint_1,
+    _vpwibble_entrypoint_3, NULL}, {_vpflicker_entrypoint_0, _vpflicker_entrypoint_2,
+    _vpflicker_entrypoint_1, _vpflicker_entrypoint_3, NULL}, {_vpglow_entrypoint_0,
+    _vpglow_entrypoint_2, _vpglow_entrypoint_1, _vpglow_entrypoint_3, NULL}, {_vpscroll_entrypoint_0,
+    _vpscroll_entrypoint_2, _vpscroll_entrypoint_1, _vpscroll_entrypoint_3, NULL}};
+
+s32 func_80800000_vpmodule(s32 id)
 {
-    if (effect_id == 0) {
+    if (id == 0) {
         return 0;
     }
-    if (((effect_id >= 0x4B0) && (effect_id < 0x6A4)) || ((effect_id >= 0x834) && (effect_id < 0x898))) {
+    if ((id >= 1200 && id < 1700) || (id >= 2100 && id < 2200)) {
         return 1;
     }
-    if ((effect_id >= 0xC8) && (effect_id < 0x12C)) {
+    if (id >= 200 && id < 300) {
         return 2;
     }
-    if ((effect_id >= 0x1F4) && (effect_id < 0x258)) {
+    if (id >= 500 && id < 600) {
         return 3;
     }
-    if ((effect_id >= 0x64) && (effect_id < 0xC8)) {
+    if (id >= 100 && id < 200) {
         return 4;
     }
     return -1;
 }
 
-// Creates the module for one layer: one state per effect, then runs the per-vertex init.
-VpOutput62 *vpmodule_entrypoint_0(VpInput62 *fx_data, s32 out, s32 arg2)
+VpModule* vpmodule_entrypoint_0(DbVpl* vpl, void* vtxList, s32 rgb[3])
 {
-    VpOutput62 *module;
-    VpEntry62 *entry;
-    u8 *def;
-    u8 *vtx_base;
-    s32 i;
-    s32 size;
+    VpModule* mod;
     s32 count;
-    s32 kind;
+    s32 size;
+    s32 i;
+    s32 type;
+    VpModuleEntry* entry;
+    DbVplEntry* vplEntry;
+    u8* vtx;
 
-    count = fx_data->effect_count;
-    if (count == 0)
+    count = vpl->count;
+    if (count == 0) {
         return NULL;
-    size = count * 8 + 8;
-    while (size & 0xF)
+    }
+    size = count * sizeof(VpModuleEntry) + 8;
+    while (size & 0xF) {
         size++;
-    size += fx_data->vtx_count * 16 + fx_data->unk_22 * 16;
-    module = heap_alloc(size);
-    entry = (VpEntry62 *) (module + 1);
+    }
+    size = size + vpl->unk20 * sizeof(Vtx) + vpl->unk22 * sizeof(Vtx);
+    mod = heap_alloc(size);
+    entry = mod->entries;
     for (i = 0; i < count; i++, entry++) {
-        def = (u8 *) fx_data + fx_data->effect_offsets[i];
-        kind = func_80800000_vpmodule(*(s32 *) def);
-        entry->type = kind;
-        entry->enabled = 1;
-        entry->idx = i;
-        entry->payload =
-            ((VpCallback62 *) D_808008C0_vpmodule)[kind].create(fx_data, def);
+        vplEntry = (DbVplEntry*)(vpl->offsets[i] + (s32)vpl);
+        type = func_80800000_vpmodule(vplEntry->id);
+        entry->type = type;
+        entry->active = TRUE;
+        entry->index = i;
+        entry->data = D_808008C0_vpmodule[type].init(vpl, vplEntry);
     }
-    vtx_base = (u8 *) entry;
-    while ((u32) vtx_base & 0xF)
-        vtx_base++;
-    module->base_vtx_off = vtx_base - (u8 *) module;
-    _dbvpl_entrypoint_1(fx_data, vtx_base, out, arg2);
-    module->scratch_off = module->base_vtx_off + fx_data->vtx_count * 16;
-    func_808005C4_vpmodule(module, fx_data, out);
-    return module;
+    vtx = (u8*)entry;
+    while ((s32)vtx & 0xF) {
+        vtx++;
+    }
+    mod->vtxOffset = vtx - (u8*)mod;
+    _dbvpl_entrypoint_1((s32)vpl, (Vtx*)vtx, vtxList, rgb);
+    mod->bufOffset = mod->vtxOffset + vpl->unk20 * sizeof(Vtx);
+    func_808005C4_vpmodule(mod, vpl, vtxList);
+    return mod;
 }
 
-void vpmodule_entrypoint_1(ViewModuleEntries *list, ViewModuleHeader *hdr)
+void vpmodule_entrypoint_1(VpModule* mod, DbVpl* vpl)
 {
-    ViewModuleEntry *entry;
-    ViewModuleEntry *end;
-    entry = list->entries;
-    end = entry + hdr->effect_count;
+    VpModuleEntry* entry;
+    VpModuleEntry* end;
+
+    entry = mod->entries;
+    end = vpl->count + mod->entries;
     for (; entry < end; entry++) {
-        ((ViewModuleType *) D_808008C0_vpmodule)[entry->type].destroy(entry->payload);
+        D_808008C0_vpmodule[entry->type].free(entry->data);
     }
-    heap_free(list);
+    heap_free(mod);
 }
 
-void vpmodule_entrypoint_2(ViewModuleUpdateList *list, ViewModuleHeader *hdr)
+void vpmodule_entrypoint_2(VpModule* mod, DbVpl* vpl)
 {
-    ViewModuleUpdateEntry *entry;
-    ViewModuleUpdateEntry *end;
-    end = (ViewModuleUpdateEntry *) ((hdr->effect_count * sizeof(ViewModuleUpdateEntry)) +
-                                     (u8 *) list + 8);
-    for (entry = list->entries; entry < end; entry++) {
-        if (entry->enabled)
-            ((ViewModuleUpdateType *) D_808008C0_vpmodule)[entry->type].update(entry->payload,
-                                                                               hdr);
+    VpModuleEntry* entry;
+    VpModuleEntry* end;
+
+    end = vpl->count + mod->entries;
+    for (entry = mod->entries; entry < end; entry++) {
+        if (entry->active) {
+            D_808008C0_vpmodule[entry->type].update(entry->data, vpl);
+        }
     }
 }
 
@@ -250,126 +205,69 @@ void vpmodule_entrypoint_3(VMList *mod, VMHeader *hdr, u8 *out)
     }
 }
 
-// Runs each effect's optional per-vertex init over all groups, then scatters the vertices.
-void func_808005C4_vpmodule(mod, hdr, out) VMList *mod;
-VMHeader *hdr;
-u8 *out;
+void func_808005C4_vpmodule(VpModule* mod, DbVpl* vpl, void* vtxList)
 {
+    VpModuleEntry* entry;
+    VpModuleEntry* entriesEnd;
+    DbVplBlock* blocks;
+    DbVplBlock* block;
+    DbVplBlock* blocksEnd;
+    DbVplEntry* vplEntry;
+    DbVplRange* range;
+    Vtx* buf;
+    Vtx* bufEnd;
+    Vtx* dst;
+    u8* p;
+    u8* pEnd;
+    s32 count;
+    s32 idx;
     s32 pad;
-    VMEntry *fx_end;
-    VMTrack *groups;
-    VMTrack *group;
-    VMTrack *groups_end;
-    VMEntry *fx;
-    u8 *scratch;
-    u8 *scratch_end;
-    u8 *def;
-    VMSub *sub;
-    u8 *key;
-    u8 *key_end;
-    u8 *dst;
-    s32 group_idx;
-    s32 v;
 
-    groups = (VMTrack *) ((u8 *) hdr + hdr->groups_off);
-    groups_end = groups + hdr->group_count;
-    fx_end = (VMEntry *) ((hdr->effect_count * sizeof(VMEntry)) + (u8 *) mod + 8);
-    for (group = groups; group < groups_end; group++) {
-        scratch = (u8 *) mod + mod->scratch_off;
-        aligned8_memcpy(scratch, (u8 *) mod + mod->base_vtx_off + group->first_vtx * 16, group->vtx_count * 16);
-        for (fx = mod->entries; fx < fx_end; fx++) {
-            if (((VMType_808005C4_vpmodule *) D_808008C0_vpmodule)[fx->type].init == NULL) {
+    blocks = (DbVplBlock*)((s32)vpl + vpl->blockOffset);
+    blocksEnd = vpl->blockCount + blocks;
+    entriesEnd = vpl->count + mod->entries;
+    for (block = blocks; block < blocksEnd; block++) {
+        buf = (Vtx*)((s32)mod + mod->bufOffset);
+        aligned8_memcpy(buf, (Vtx*)((s32)mod + mod->vtxOffset) + block->unk0, block->unk2 * sizeof(Vtx));
+        for (entry = mod->entries; entry < entriesEnd; entry++) {
+            if (D_808008C0_vpmodule[entry->type].bake == NULL) {
                 continue;
             }
-            def = (u8 *) hdr + *((s32 *) ((u8 *) hdr + 0x30) + fx->idx);
-            group_idx = group - groups;
-            sub = (VMSub *) (def + 0x14) + group_idx;
-            if (sub->key_count == 0) {
-                continue;
-            }
-            key = (u8 *) ((s32 *) def + hdr->group_count) + sub->key_off + 0x14;
-            key_end = key + sub->key_count;
-            for (; key < key_end; key++) {
-                v = key[1];
-                ((VMType_808005C4_vpmodule *) D_808008C0_vpmodule)[fx->type].init(scratch + v * 16,
-                                                                                  *key++);
+            vplEntry = (DbVplEntry*)(vpl->offsets[entry->index] + (s32)vpl);
+            range = &vplEntry->ranges[(block - blocks)];
+            if (range->unk2 != 0) {
+                p = (u8*)&vplEntry->ranges[vpl->blockCount] + range->unk0;
+                pEnd = p + range->unk2;
+                for (; p < pEnd; p++) {
+                    count = *p++;
+                    idx = *p;
+                    D_808008C0_vpmodule[entry->type].bake(&buf[idx], count);
+                }
             }
         }
-        aligned8_memcpy((u8 *) mod + mod->base_vtx_off + group->first_vtx * 16, scratch, group->vtx_count * 16);
-        dst = out + 0x18;
-        scratch_end = scratch + group->vtx_count * 16;
-        for (; scratch < scratch_end; scratch += 16) {
-            aligned8_memcpy(dst + (*(u16 *) (scratch + 6) & 0x7FFF) * 16, scratch, 16);
+        aligned8_memcpy((Vtx*)((s32)mod + mod->vtxOffset) + block->unk0, buf, block->unk2 * sizeof(Vtx));
+        dst = (Vtx*)((s32)vtxList + 0x18);
+        bufEnd = buf + block->unk2;
+        for (; buf < bufEnd; buf++) {
+            aligned8_memcpy(&dst[buf->v.flag & 0x7FFF], buf, sizeof(Vtx));
         }
     }
 }
 
-// Enables or disables the effect with the given id. Returns 1 if found.
-s32 vpmodule_entrypoint_4(u8 *list, u8 *hdr, s32 id, int enabled)
+s32 vpmodule_entrypoint_4(VpModule* mod, DbVpl* vpl, s32 id, s32 active)
 {
-    ModuleEntry1279 *entry;
-    ModuleEntry1279 *end;
-    s32 *def;
+    VpModuleEntry* entry;
+    VpModuleEntry* end;
+    DbVplEntry* vplEntry;
 
-    entry = (ModuleEntry1279 *) (list + 8);
-    end = entry + *(s32 *) (hdr + 0x2C);
-    while (entry < end) {
-        def = (s32 *) (hdr + *((s32 *) (hdr + 0x30) + entry->idx));
-        if (*def == id) {
-            entry->enabled = enabled;
-            return 1;
+    entry = mod->entries;
+    end = vpl->count + mod->entries;
+    for (; entry < end; entry++) {
+        vplEntry = (DbVplEntry*)(vpl->offsets[entry->index] + (s32)vpl);
+        if (id == vplEntry->id) {
+            entry->active = active;
+            return TRUE;
         }
-        entry++;
     }
-    return 0;
+    return FALSE;
 }
-
-// TU-NOTE: the overlay's .data is defined here in C. The table holds pointers to functions of
-// this file, and IDO's assembler schedules some of them differently unless it is in the same
-// unit. Values taken from the ROM. Records of 5 callbacks: create, update, destroy, apply, init.
-extern void _vplight_entrypoint_0();
-extern void _vplight_entrypoint_2();
-extern void _vplight_entrypoint_1();
-extern void _vplight_entrypoint_3();
-extern void _vplight_entrypoint_4();
-extern void _vpwibble_entrypoint_0();
-extern void _vpwibble_entrypoint_2();
-extern void _vpwibble_entrypoint_1();
-extern void _vpwibble_entrypoint_3();
-extern void _vpflicker_entrypoint_0();
-extern void _vpflicker_entrypoint_2();
-extern void _vpflicker_entrypoint_1();
-extern void _vpflicker_entrypoint_3();
-extern void _vpglow_entrypoint_0();
-extern void _vpglow_entrypoint_2();
-extern void _vpglow_entrypoint_1();
-extern void _vpglow_entrypoint_3();
-extern void _vpscroll_entrypoint_0();
-extern void _vpscroll_entrypoint_2();
-extern void _vpscroll_entrypoint_1();
-extern void _vpscroll_entrypoint_3();
-VMType_vpmodule_entrypoint_3 D_808008C0_vpmodule[5] = {(void *) _vplight_entrypoint_0,
-                                                       (void *) _vplight_entrypoint_2,
-                                                       (void *) _vplight_entrypoint_1,
-                                                       (void *) _vplight_entrypoint_3,
-                                                       (void *) _vplight_entrypoint_4,
-                                                       (void *) _vpwibble_entrypoint_0,
-                                                       (void *) _vpwibble_entrypoint_2,
-                                                       (void *) _vpwibble_entrypoint_1,
-                                                       (void *) _vpwibble_entrypoint_3,
-                                                       0,
-                                                       (void *) _vpflicker_entrypoint_0,
-                                                       (void *) _vpflicker_entrypoint_2,
-                                                       (void *) _vpflicker_entrypoint_1,
-                                                       (void *) _vpflicker_entrypoint_3,
-                                                       0,
-                                                       (void *) _vpglow_entrypoint_0,
-                                                       (void *) _vpglow_entrypoint_2,
-                                                       (void *) _vpglow_entrypoint_1,
-                                                       (void *) _vpglow_entrypoint_3,
-                                                       0,
-                                                       (void *) _vpscroll_entrypoint_0,
-                                                       (void *) _vpscroll_entrypoint_2,
-                                                       (void *) _vpscroll_entrypoint_1,
-                                                       (void *) _vpscroll_entrypoint_3,
-                                                       0};

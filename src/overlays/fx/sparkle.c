@@ -1,43 +1,4 @@
-// Collectible sparkle presets: spawns one of several sparkle kinds from the shared gold-sparkle
-// emitter (owned by fx/spgold), plus init/release helpers. Used by almost every collectible.
-#include "common.h"
-
-extern u32 D_808003AC_fxsparkle[];
-extern void func_800BABB8(u32, s32, s32, f32, u32);
-extern u32 _fxspgold_entrypoint_2(void);
-int fxsparkle_entrypoint_1();
-
-int fxsparkle_entrypoint_0(s32 src_pos, s32 kind)
-{
-    f32 pos[3];
-    // Matching: `| 0` is needed for the match.
-    ml_vec3s_to_vec3f(pos, src_pos | 0);
-    fxsparkle_entrypoint_1(pos, kind);
-}
-
-int fxsparkle_entrypoint_1(pos, kind)
-s32 pos;
-s32 kind;
-{
-    u32 emitter;
-    u32 *preset = &D_808003AC_fxsparkle[kind];
-    emitter = _fxspgold_entrypoint_2();
-    if (*preset != 0) {
-        // Matching: `| 0` is needed for the match.
-        func_800BABB8(emitter | 0, pos, 0, 1.0f, *preset);
-    }
-}
-
-// Releases the shared gold-sparkle emitter.
-void fxsparkle_entrypoint_2()
-{
-    _fxspgold_entrypoint_0();
-}
-
-s32 fxsparkle_entrypoint_3(s32 param_0, f32 position[3], s32 param_2, s32 param_3)
-{
-    _fxspgold_entrypoint_1(param_0, position, param_2, param_3);
-}
+#include "fx/sparkle.h"
 
 // TU-NOTE: the .data of this overlay is defined here in C; values taken from the ROM.
 // D_808003AC_fxsparkle is the table of sparkle presets, indexed by kind.
@@ -79,11 +40,40 @@ u32 D_80800368_fxsparkle[10] = {0x1D09E2, 0x1E0032, 0x32002C, 0xFF9C0064, 0xFF9C
                                 0xFA0064, 0xE0014,  0x1E0024, 0x510051,   0x11A0000};
 u32 D_80800390_fxsparkle[7] = {0x1D09E3,   0x1E0007, 0x7002C,  0xFFBA0064,
                                0xFFBA0046, 0xFA0046, 0x51A0000};
-u32 D_808003AC_fxsparkle[21] = {
-    (u32) &D_808000D0_fxsparkle, (u32) &D_808000F8_fxsparkle, (u32) &D_80800120_fxsparkle,
-    (u32) &D_8080013C_fxsparkle, (u32) &D_80800158_fxsparkle, (u32) &D_8080017C_fxsparkle,
-    (u32) &D_808001A0_fxsparkle, (u32) &D_808001CC_fxsparkle, (u32) &D_808001FC_fxsparkle,
-    (u32) &D_80800224_fxsparkle, (u32) &D_80800234_fxsparkle, (u32) &D_80800294_fxsparkle,
-    (u32) &D_808002AC_fxsparkle, (u32) &D_808002C8_fxsparkle, (u32) &D_808002F0_fxsparkle,
-    (u32) &D_80800318_fxsparkle, (u32) &D_80800340_fxsparkle, (u32) &D_808000F8_fxsparkle,
-    (u32) &D_80800368_fxsparkle, (u32) &D_808000F8_fxsparkle, (u32) &D_80800390_fxsparkle};
+s32* D_808003AC_fxsparkle[21] = {D_808000D0_fxsparkle, D_808000F8_fxsparkle, D_80800120_fxsparkle, D_8080013C_fxsparkle,
+    D_80800158_fxsparkle, D_8080017C_fxsparkle, D_808001A0_fxsparkle, D_808001CC_fxsparkle,
+    D_808001FC_fxsparkle, D_80800224_fxsparkle, D_80800234_fxsparkle, D_80800294_fxsparkle,
+    D_808002AC_fxsparkle, D_808002C8_fxsparkle, D_808002F0_fxsparkle, D_80800318_fxsparkle,
+    D_80800340_fxsparkle, D_808000F8_fxsparkle, D_80800368_fxsparkle, D_808000F8_fxsparkle,
+    D_80800390_fxsparkle};
+
+void fxsparkle_entrypoint_0(s16 arg0[3], u32 arg1)
+{
+    f32 sp1C[3];
+
+    ml_vec3s_to_vec3f(sp1C, arg0);
+    fxsparkle_entrypoint_1(sp1C, arg1);
+}
+
+void fxsparkle_entrypoint_1(f32* arg0, u32 arg1)
+{
+    s32 temp_v0;
+    s32* temp_v1;
+
+    temp_v0 = _fxspgold_entrypoint_2(arg0);
+    temp_v1 = D_808003AC_fxsparkle[arg1];
+    if (temp_v1 != NULL)
+    {
+        func_800BABB8(temp_v0, arg0, NULL, 1.0f, temp_v1);
+    }
+}
+
+void fxsparkle_entrypoint_2()
+{
+    _fxspgold_entrypoint_0();
+}
+
+void fxsparkle_entrypoint_3()
+{
+    _fxspgold_entrypoint_1();
+}

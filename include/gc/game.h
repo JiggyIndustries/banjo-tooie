@@ -13,7 +13,7 @@
 #include "core2/1EAB8B0.h"
 #include "core2/1EAD6C0.h"
 #include "core2/1EB3750.h"
-#include "core2/1EB5980.h"
+#include "core2/rand.h"
 #include "core2/1EC4CC0.h"
 #include "core2/1EB45C0.h"
 #include "core2/1ECE0B0.h"
@@ -22,5 +22,8 @@
 #include "core2/1EAD060.h"
 #include "core2/1E7AB30.h"
 #include "core2/1ED68A0.h"
+
+void _gcgame_entrypoint_0(s32);
+void _gcgame_entrypoint_1(void);
 
 #endif

@@ -1,11 +1,26 @@
-// Probably a generic floating prop: snaps to the nearest cube node prop (within 500 units),
-// takes its model, yaw, pitch and scale, then bobs and rocks as if on water.
-#include "common.h"
+#include "ch/floater.h"
 
-extern void *D_808002A0_chfloater;
-extern void *actor_getAdditionalMem(Actor *, s32);
-extern f32 _mlwave_entrypoint_5(void *, f32, f32);
-extern f32 ml_normalizeAngle_f(f32);
+typedef struct {
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+} FloaterData;
+
+typedef struct {
+    /* 0x00 */ u16 unk0;
+    /* 0x02 */ u32 unk2 : 8;
+    /* 0x03 */ u32 unk3 : 8;
+    /* 0x04 */ s16 position[3];
+    /* 0x0A */ u32 unkA : 8;
+    /* 0x0B */ u32 unkB_6 : 2;
+    /* 0x0B */ u32 unkB_5 : 1;
+    /* 0x0B */ u32 unkB_4 : 1;
+    /* 0x0B */ u32 unkB_0 : 4;
+} FloaterRecord;
+
+#define FLOATER_DATA(a) ((FloaterData*)(a)->actorData)
+
 typedef struct {
     u8 pad_0[8];
     u32 pad_8 : 26;
@@ -13,30 +28,32 @@ typedef struct {
     u32 unk_8_1 : 1;
     u32 pad_8_2 : 4;
 } FloaterNodeFlags;
-extern void func_80102FDC(Actor *, f32);
-extern void _mlwave_entrypoint_0(void *, f32, f32);
-extern void _mlwave_entrypoint_2(void *, f32, f32);
 
-int chfloater_entrypoint_0()
+void func_808000C0_chfloater(Actor *actor);
+void func_8080000C_chfloater(Actor* arg0);
+s32 _gsproplookup_entrypoint_0_raw();
+s32 func_80103140_raw();
+
+ActorData D_808002A0_chfloater = {683, 841, 0xFFFF, 1, NULL, func_8080000C_chfloater, func_80102EC0, func_80101870,
+    0x28A, 0, 0.0f, 0, 0, {{0, 18436}}, NULL, NULL, 0x54, 0, func_808000C0_chfloater,
+    func_80107C2C, {{-32768, 17426}}, NULL, 0, 0};
+
+ActorData* chfloater_entrypoint_0()
 {
     return &D_808002A0_chfloater;
 }
 
-// Update: advance the three wave oscillators and apply roll, pitch and bobbing height.
-void func_8080000C_chfloater(Actor *actor)
+void func_8080000C_chfloater(Actor* arg0)
 {
-    u8 *waves;
+    MlWave* waves;
 
-    waves = actor_getAdditionalMem(actor, 0);
-    _mlwave_entrypoint_1(waves);
-    _mlwave_entrypoint_1(waves + 0x1C);
-    _mlwave_entrypoint_1(waves + 0x38);
-    actor->rotation[2] = ml_normalizeAngle_f(((f32 *) actor->actorData)[4] +
-                                         _mlwave_entrypoint_5(waves + 0x1C, -7.5f, 7.5f));
-    actor->rotation[0] =
-        ml_normalizeAngle_f(((f32 *) actor->actorData)[5] + _mlwave_entrypoint_5(waves, -3.0f, 3.0f));
-    actor->position[1] =
-        ((f32 *) actor->actorData)[6] + _mlwave_entrypoint_5(waves + 0x38, -20.0f, 20.0f);
+    waves = actor_getAdditionalMem(arg0, 0);
+    _mlwave_entrypoint_1(&waves[0]);
+    _mlwave_entrypoint_1(&waves[1]);
+    _mlwave_entrypoint_1(&waves[2]);
+    arg0->rotation[2] = ml_normalizeAngle_f(_mlwave_entrypoint_5(&waves[1], -7.5f, 7.5f) + FLOATER_DATA(arg0)->unk10);
+    arg0->rotation[0] = ml_normalizeAngle_f(_mlwave_entrypoint_5(&waves[0], -3.0f, 3.0f) + FLOATER_DATA(arg0)->unk14);
+    arg0->position[1] = _mlwave_entrypoint_5(&waves[2], -20.0f, 20.0f) + FLOATER_DATA(arg0)->unk18;
 }
 
 // Init: snap to the nearest cube node prop within 500 units and take model, yaw, pitch and scale from it.
@@ -60,7 +77,7 @@ void func_808000C0_chfloater(Actor *actor)
         ((f32 *) actor->actorData)[4] = 0.0f;
         ((f32 *) actor->actorData)[6] = actor->position[1];
         func_80102FDC(actor, (f32) (u32) prop[0xA] * 0.01f);
-        func_80103140(actor, _gsproplookup_entrypoint_0(prop) & 0xFFFF, 0);
+        func_80103140_raw(actor, _gsproplookup_entrypoint_0_raw(prop) & 0xFFFF, 0);
         _mlwave_entrypoint_0(waves, 100.0f, 30.0f);
         prop = waves + 0x1C;
         _mlwave_entrypoint_0(prop, 100.0f, 20.0f);
@@ -72,30 +89,3 @@ void func_808000C0_chfloater(Actor *actor)
         func_80104E78(actor);
     }
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C, values taken from the ROM.
-// Its tables hold pointers to functions of this file; IDO's assembler schedules some of these
-// functions differently unless the tables are defined in the same unit.
-extern void func_80102EC0();
-extern void func_80101870();
-extern void func_80107C2C();
-void *D_808002A0_chfloater = (void *) 0x02AB0349;
-static u32 D_808002A0_chfloater_rest[19] = {0xFFFF0001,
-                                            0x0,
-                                            (u32) func_8080000C_chfloater,
-                                            (u32) func_80102EC0,
-                                            (u32) func_80101870,
-                                            0x28A0000,
-                                            0x0,
-                                            0x0,
-                                            0x4804,
-                                            0x0,
-                                            0x0,
-                                            0x540000,
-                                            (u32) func_808000C0_chfloater,
-                                            (u32) func_80107C2C,
-                                            0x80004412,
-                                            0x0,
-                                            0x0,
-                                            0x0,
-                                            0x0};

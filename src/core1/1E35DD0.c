@@ -1,240 +1,189 @@
-// Crash handler: records the fault reason, then starts a crash thread that enters the gz debugger.
-#include "common.h"
+#include "core1/1E35DD0.h"
 
-extern s32 D_8007E950;
-extern void func_8001D96C();
-extern void func_8001D37C();
-extern void func_8001D3D8();
-extern int D_8007E948;
-extern void _gzpublic_entrypoint_0(void *);
-extern s32 D_8007E958;
-extern s32 D_8007E94C;
-// TU-NOTE: D_8007E948 starts a Struct_E948 (crash state); D_8007E94C, D_8007E950, D_8007E958 and
-// D_8007E95C alias its culprit, culprit_id, caller_id and saved_pri.
 typedef struct {
-    s32 crash_reason;
-    OSThread *culprit;
-    s32 culprit_id;
-    s32 culprit_pri;
-    s32 caller_id;
-    s32 saved_pri[10];
-} Struct_E948;
-extern u8 D_80041180[];
-extern s32 D_8011A3F0;
+    /* 0x00 */ s32 type;
+    /* 0x04 */ OSThread* thread;  /* the thread being reported */
+    /* 0x08 */ s32 threadId;
+    /* 0x0C */ s32 threadPri;
+    /* 0x10 */ s32 callerId;
+    /* 0x14 */ s32 pri[10];       /* priorities before the crash */
+} CrashState;
+
+extern CrashState D_8007E948;
+extern s16 D_8007DB80;           /* crash thread running */
+extern s32 D_8011A3F0;           /* crash screen enabled */
 extern OSThread D_8007E788;
-extern u8 D_8007E938[];
-extern OSThread *__osFaultedThread;
-extern OSThread *__osRunningThread;
-extern OSThread *func_8001DDA4(s32);
-extern OSThread *func_80012598(void);
-extern s32 D_8007E95C[];
-extern s16 D_8007DB80;
+extern __OSThreadOddFpStorage D_8007E938;
+extern OSThread* __osFaultedThread;
+extern OSThread* __osRunningThread;
 
-void func_8001E7B4();
+void func_8001E2A0(void);
+void func_8001E380(void);
 
-// Draws the debug console into the current framebuffer.
+/* priorities while the crash page is up */
+u8 D_80041180[10] = {0, 1, 0, 0, 0, 0, 0, 0, 0, 1};
+
 void func_8001E2A0()
 {
     func_8001DA60(func_80014F00());
 }
 
-// Crash reason 0: CPU exception.
-void func_8001E2C8(void)
-{
+void func_8001E2C8(void) {
     func_8001D96C();
-    func_8001D37C("\nFault: CPU exception in thread %d!\n", D_8007E950);
+    func_8001D37C("\nFault: CPU exception in thread %d!\n", D_8007E948.threadId);
     func_8001E2A0();
 }
 
-// Crash reason 1.
-void func_8001E304()
-{
+void func_8001E304(void) {
     func_8001D96C();
     func_8001D37C("\nFault: WATCH GFX!\n");
-    func_8001D9CC(0, 0xa);
+    func_8001D9CC(0, 10);
     _gzreg_entrypoint_1();
     func_8001E2A0();
 }
 
-// Crash reason 2: hang detected.
-s32 func_8001E34C(void)
-{
+void func_8001E34C(void) {
     func_8001D96C();
     func_8001D37C("\nWe seem to be stuck in an infinite loop!\n");
     func_8001E2A0();
 }
 
-// Crash reason 3: no message, only draws the console.
 void func_8001E380()
 {
     func_8001E2A0();
 }
 
-// Any other crash reason.
-void func_8001E3A0()
-{
-    s32 ret;
-    ret = func_8001211C();
-    func_8001D37C("\n[%d] Crash of unknown origin! (type = %d)\n", ret, (s32) D_8007E948);
+void func_8001E3A0(void) {
+    func_8001D37C("\n[%d] Crash of unknown origin! (type = %d)\n", func_8001211C(), D_8007E948.type);
     func_8001E2A0();
 }
 
-// Crash reason 5: out of memory.
-s32 func_8001E3E0(void)
-{
+void func_8001E3E0(void) {
     func_8001D37C("\n[%d] Out of Memory!\n", func_8001211C());
     func_8001E2A0();
 }
 
-// Crash reason 4: halt.
-s32 func_8001E418(void)
-{
+void func_8001E418(void) {
     func_8001D96C();
     func_8001D37C("\nFault: Halt!\n");
     func_8001E2A0();
 }
 
-// Crash reason 6: software lock.
-s32 func_8001E44C(void)
-{
+void func_8001E44C(void) {
     func_8001D96C();
-    func_8001D3D8(0x11, 0x18, "Error: Software lock in thread %d!\n", D_8007E950);
+    func_8001D3D8(0x11, 0x18, "Error: Software lock in thread %d!\n", D_8007E948.threadId);
     func_8001E2A0();
 }
 
-// Crash reason 7: destroys the current thread.
-int func_8001E490()
-{
-    osDestroyThread(0);
+void func_8001E490(void) {
+    osDestroyThread(NULL);
 }
 
 // Shows the message for the recorded crash reason.
-void func_8001E4B0()
-{
-    switch (D_8007E948) {
+void func_8001E4B0(void) {
+    switch (D_8007E948.type) {
         case 0:
             func_8001E2C8();
             break;
-
         case 1:
             func_8001E304();
             break;
-
         case 2:
             func_8001E34C();
             break;
-
         case 3:
             func_8001E380();
             break;
-
         case 4:
             func_8001E418();
             break;
-
         case 5:
             func_8001E3E0();
             break;
-
         case 6:
             func_8001E44C();
             break;
-
         case 7:
             func_8001E490();
             break;
-
         default:
             func_8001E3A0();
+            break;
     }
 }
 
-// Entry of the crash thread: shows the message, then enters the gz overlay.
-void func_8001E578(s32 arg)
-{
+void func_8001E578(void* arg) {
     func_8001E7B4(1);
-    osSetThreadPri(func_8001DDA4(D_8007E958), 0);
+    osSetThreadPri(func_8001DDA4(D_8007E948.callerId), 0);
     osSetThreadPri(func_8001DDA4(7), 0x5B);
     func_8001E4B0();
-    _gzpublic_entrypoint_0(D_8007E94C);
+    _gzpublic_entrypoint_0(D_8007E948.thread);
 }
 
-// Records the crash (reason, culprit thread, thread priorities) and starts the crash thread.
-void func_8001E5DC(s32 reason)
-{
+/* type: 0 CPU exception, 1 WATCH GFX, 2 infinite loop, 3 CPU exception, 4 halt, 5 out of memory,
+   6 software lock, 7 none */
+void func_8001E5DC(s32 type) {
     s32 i;
-    OSThread *thread;
-    s32 id;
+    OSThread* t;
 
-    if (D_8011A3F0 != 0) {
+    if (D_8011A3F0) {
         func_8001559C(0);
-        (*(Struct_E948 *) &D_8007E948).caller_id = osGetThreadId(NULL);
+        D_8007E948.callerId = osGetThreadId(NULL);
         for (i = 0; i != 10; i++) {
-            thread = func_8001DDA4(i);
-            if (thread != NULL) {
-                (*(Struct_E948 *) &D_8007E948).saved_pri[i] = osGetThreadPri(thread);
+            t = func_8001DDA4(i);
+            if (t != NULL) {
+                D_8007E948.pri[i] = osGetThreadPri(t);
             } else {
-                (*(Struct_E948 *) &D_8007E948).saved_pri[i] = 0;
+                D_8007E948.pri[i] = 0;
             }
         }
-        for (i = 0; i != 10; i++) {
-            if (i != (*(Struct_E948 *) &D_8007E948).caller_id) {
-                thread = func_8001DDA4(i);
-                if (thread != NULL) {
-                    osSetThreadPri(thread, D_80041180[i]);
-                }
+        for (i = 0; i < 10; i++) {
+            if (i == D_8007E948.callerId) {
+                continue;
+            }
+            t = func_8001DDA4(i);
+            if (t != NULL) {
+                osSetThreadPri(t, D_80041180[i]);
             }
         }
-        osSetThreadPri(NULL, 0xA);
-        switch (reason) {
+        osSetThreadPri(NULL, 10);
+        switch (type) {
             default:
-                (*(Struct_E948 *) &D_8007E948).culprit = __osRunningThread;
+                D_8007E948.thread = __osRunningThread;
                 break;
             case 1:
-                (*(Struct_E948 *) &D_8007E948).culprit = func_8001DDA4(6);
+                D_8007E948.thread = func_8001DDA4(6);
                 break;
             case 2:
-                (*(Struct_E948 *) &D_8007E948).culprit = func_80012598();
+                D_8007E948.thread = (OSThread*)func_80012598();
                 break;
             case 0:
-                (*(Struct_E948 *) &D_8007E948).culprit = __osFaultedThread;
+                D_8007E948.thread = __osFaultedThread;
                 break;
             case 7:
-                (*(Struct_E948 *) &D_8007E948).culprit = __osFaultedThread;
+                D_8007E948.thread = __osFaultedThread;
+                break;
         }
-        id = osGetThreadId((*(Struct_E948 *) &D_8007E948).culprit);
-        (*(Struct_E948 *) &D_8007E948).culprit_id = id;
-        (*(Struct_E948 *) &D_8007E948).culprit_pri =
-            (*(Struct_E948 *) &D_8007E948).saved_pri[(*(Struct_E948 *) &D_8007E948).culprit_id];
-        (*(Struct_E948 *) &D_8007E948).crash_reason = reason;
-        func_8001DCB0(&D_8007E788, D_8007E938, 9, func_8001E578, NULL,
-                      (OSThread *) (D_8007E938 - 0x1B0), 0x5A);
+        D_8007E948.threadId = osGetThreadId(D_8007E948.thread);
+        D_8007E948.threadPri = D_8007E948.pri[D_8007E948.threadId];
+        D_8007E948.type = type;
+        func_8001DCB0(&D_8007E788, &D_8007E938, 9, func_8001E578, NULL, (u8*)&D_8007DB80 + 0xC08, 0x5A);
         osStartThread(&D_8007E788);
     }
 }
 
-// Returns the saved priority of thread index.
-int func_8001E7A0(s32 index)
-{
-    return D_8007E95C[index];
+s32 func_8001E7A0(s32 id) {
+    return D_8007E948.pri[id];
 }
 
-void func_8001E7B4(flag) s32 flag;
-{
-    D_8007DB80 = flag;
+void func_8001E7B4(s32 active) {
+    D_8007DB80 = active;
 }
 
-int func_8001E7C0()
-{
+s32 func_8001E7C0(void) {
     return D_8007DB80;
 }
 
-// Returns the recorded crash reason.
-int func_8001E7CC()
-{
-    return D_8007E948;
+s32 func_8001E7CC(void) {
+    return D_8007E948.type;
 }
-
-// TU-NOTE: the .data of this file is defined here in C; values are from the ROM.
-u8 D_80041180[16] = {0x0, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
-                     0x0, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};

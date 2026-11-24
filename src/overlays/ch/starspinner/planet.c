@@ -1,122 +1,72 @@
-// The rotating planets of the Witchyworld Star Spinner: they spin only while the ride is powered,
-// and are tinted grey and culled outside the Star Spinner map.
+#include "ch/starspinner/planet.h"
 
-#include "common.h"
+void func_80800018_chstarspinnerplanet(Actor* arg0);
+void func_808000E4_chstarspinnerplanet(Actor* arg0);
+void func_80800170_chstarspinnerplanet(Actor* arg0);
+void func_808001E8_chstarspinnerplanet(Actor* arg0);
 
-extern void *D_80800260_chstarspinnerplanet;
-extern int D_808002A8_chstarspinnerplanet[];
-extern f32 time_getDelta(void);
-extern f32 func_800F15F8(f32, f32, f32);
-extern f32 ml_normalizeAngle_f(f32);
-extern u8 D_808002F0_chstarspinnerplanet[];
-extern void func_80108A30(s32, void *, f32, s32);
+ActorData D_80800260_chstarspinnerplanet = {431, 820, 0x777, 1, NULL, func_80800018_chstarspinnerplanet, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{12416, 19456}}, NULL, NULL, 0, 0, func_808000E4_chstarspinnerplanet,
+    func_80107C2C, {{-32760, 1026}}, NULL, 0, 0};
+ActorData D_808002A8_chstarspinnerplanet = {438, 821, 0x778, 1, NULL, func_80800170_chstarspinnerplanet, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{12416, 19456}}, NULL, NULL, 0, 0, func_808001E8_chstarspinnerplanet,
+    func_80107C2C, {{-32760, 1026}}, NULL, 0, 0};
+u32 D_808002F0_chstarspinnerplanet[8] = {0x1304CB, 0x167530, 0x105DC, 0xFA0000A, 0x660000, 0, 0, 0};
 
-int chstarspinnerplanet_entrypoint_0()
+ActorData* chstarspinnerplanet_entrypoint_0()
 {
     return &D_80800260_chstarspinnerplanet;
 }
-
-int chstarspinnerplanet_entrypoint_1()
+ActorData* chstarspinnerplanet_entrypoint_1()
 {
-    return (int) &D_808002A8_chstarspinnerplanet;
+    return &D_808002A8_chstarspinnerplanet;
 }
 
-// Spins on two axes (with hum loop) only while the ride is powered (map flag 0).
-void func_80800018_chstarspinnerplanet(Actor *actor)
+/* flag 0 is set while the star spinner is powered; actorData[4]/[5] are the X/Y turn speeds */
+void func_80800018_chstarspinnerplanet(Actor* arg0)
+{
+    f32 dt;
+
+    if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+        dt = time_getDelta();
+        ((f32*)arg0->actorData)[5] = func_800F15F8(((f32*)arg0->actorData)[5], 20.0f, 0.5f);
+        ((f32*)arg0->actorData)[4] = func_800F15F8(((f32*)arg0->actorData)[4], 40.0f, 0.8f);
+        arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] + ((f32*)arg0->actorData)[5] * dt);
+        arg0->rotation[0] = ml_normalizeAngle_f(arg0->rotation[0] + ((f32*)arg0->actorData)[4] * dt);
+    }
+    _subaddieaudioloop_entrypoint_4(arg0, arg0->position, flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG), D_808002F0_chstarspinnerplanet);
+}
+
+void func_808000E4_chstarspinnerplanet(Actor* arg0)
+{
+    if (flag_getValue(FLAG_0EA_MAGIC_POWER_STAR_SPINNER) || _glcutDll_entrypoint_20()) {
+        flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
+    }
+    func_80108A30(0x335, arg0->position, 0.0f, 0x32);
+    if (map_getCurrent() != 0xE6) {
+        func_8010A624(arg0);
+    }
+    _subaddiefade_entrypoint_12(arg0, 0xA0, 0xA0, 0xA0);
+}
+
+void func_80800170_chstarspinnerplanet(Actor* arg0)
 {
     f32 dt;
 
-    if (flag_getValue(0)) {
+    if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
         dt = time_getDelta();
-        *(f32 *) &actor->actorData[5] =
-            func_800F15F8(*(f32 *) &actor->actorData[5], 20.0f, 0.5f);
-        *(f32 *) &actor->actorData[4] =
-            func_800F15F8(*(f32 *) &actor->actorData[4], 40.0f, 0.8f);
-        actor->rotation[1] =
-            ml_normalizeAngle_f(actor->rotation[1] + *(f32 *) &actor->actorData[5] * dt);
-        actor->rotation[0] =
-            ml_normalizeAngle_f(actor->rotation[0] + *(f32 *) &actor->actorData[4] * dt);
-    }
-    _subaddieaudioloop_entrypoint_4(actor, actor->position, flag_getValue(0),
-                                    D_808002F0_chstarspinnerplanet);
-}
-
-// Init: grey tint, culled outside the Star Spinner map.
-int func_808000E4_chstarspinnerplanet(s32 actor)
-{
-    if (flag_getValue(0xEA) != 0 || _glcutDll_entrypoint_20() != 0) {
-        flag_setValueTrue(0);
-    }
-    func_80108A30(0x335, actor + 4, 0, 0x32);
-    if (map_getCurrent() != 0xE6) {
-        func_8010A624(actor);
-    }
-    _subaddiefade_entrypoint_12(actor, 0xA0, 0xA0, 0xA0);
-}
-
-// Spins around Y in the opposite direction while the ride is powered.
-void func_80800170_chstarspinnerplanet(Actor *actor)
-{
-    f32 dt;
-    if (flag_getValue(0)) {
-        dt = time_getDelta();
-        *(f32 *) &actor->actorData[5] =
-            func_800F15F8(*(f32 *) &actor->actorData[5], 25.0f, 0.6f);
-        actor->rotation[1] =
-            ml_normalizeAngle_f(actor->rotation[1] - *(f32 *) &actor->actorData[5] * dt);
+        ((f32*)arg0->actorData)[5] = func_800F15F8(((f32*)arg0->actorData)[5], 25.0f, 0.6f);
+        arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] - ((f32*)arg0->actorData)[5] * dt);
     }
 }
 
-void func_808001E8_chstarspinnerplanet(s32 actor)
+void func_808001E8_chstarspinnerplanet(Actor* arg0)
 {
-    if ((flag_getValue(0xEA) != 0) || (_glcutDll_entrypoint_20() != 0)) {
-        flag_setValueTrue(0);
+    if (flag_getValue(FLAG_0EA_MAGIC_POWER_STAR_SPINNER) || _glcutDll_entrypoint_20()) {
+        flag_setValueTrue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG);
     }
     if (map_getCurrent() != 0xE6) {
-        func_8010A624(actor);
+        func_8010A624(arg0);
     }
-    _subaddiefade_entrypoint_12(actor, 0xA0, 0xA0, 0xA0);
+    _subaddiefade_entrypoint_12(arg0, 0xA0, 0xA0, 0xA0);
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-void *D_80800260_chstarspinnerplanet = (void *) 0x01AF0334;
-static u32 D_80800260_chstarspinnerplanet_rest[17] = {0x7770001,
-                                                      0x0,
-                                                      (u32) func_80800018_chstarspinnerplanet,
-                                                      (u32) func_80105834,
-                                                      (u32) func_80101870,
-                                                      0x0,
-                                                      0x0,
-                                                      0x0,
-                                                      0x30804C00,
-                                                      0x0,
-                                                      0x0,
-                                                      0x0,
-                                                      (u32) func_808000E4_chstarspinnerplanet,
-                                                      (u32) func_80107C2C,
-                                                      0x80080402,
-                                                      0x0,
-                                                      0x0};
-int D_808002A8_chstarspinnerplanet[18] = {0x1B60335,
-                                          0x7780001,
-                                          0x0,
-                                          (u32) func_80800170_chstarspinnerplanet,
-                                          (u32) func_80105834,
-                                          (u32) func_80101870,
-                                          0x0,
-                                          0x0,
-                                          0x0,
-                                          0x30804C00,
-                                          0x0,
-                                          0x0,
-                                          0x0,
-                                          (u32) func_808001E8_chstarspinnerplanet,
-                                          (u32) func_80107C2C,
-                                          -0x7FF7FBFE,
-                                          0x0,
-                                          0x0};
-u8 D_808002F0_chstarspinnerplanet[32] = {
-    0x0, 0x13, 0x4, 0xCB, 0x0, 0x16, 0x75, 0x30, 0x0, 0x1, 0x5, 0xDC, 0xF, 0xA0, 0x0, 0xA,
-    0x0, 0x66, 0x0, 0x0,  0x0, 0x0,  0x0,  0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0};

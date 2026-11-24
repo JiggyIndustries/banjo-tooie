@@ -1,0 +1,26 @@
+#ifndef __DB_TEX_H__
+#define __DB_TEX_H__
+
+#include "common.h"
+
+typedef struct {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 unk4;
+} DbTexEntry;
+
+typedef struct {
+    /* 0x00 */ s32 dataSize;
+    /* 0x04 */ s16 count;
+    /* 0x06 */ s16 flags;
+    /* 0x08 */ DbTexEntry entries[1];
+} DbTexList;
+
+#include "memory.h"
+#include "core1/heap.h"
+#include "core2/1EAED30.h"
+#include "core2/1EBE020.h"
+
+DbTexList* _dbtex_entrypoint_0(DbTexList*);
+void _dbtex_entrypoint_1(DbTexList*);
+
+#endif

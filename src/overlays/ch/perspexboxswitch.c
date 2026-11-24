@@ -1,0 +1,32 @@
+#include "ch/perspexboxswitch.h"
+
+void func_80800080_chperspexboxswitch(Actor* arg0);
+s32 func_80800000_chperspexboxswitch(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_808000D0_chperspexboxswitch = {835, 1217, 0x7B8, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, _chswitch_entrypoint_2,
+    0, 0, func_80800080_chperspexboxswitch, func_80107C2C, {{-32760, 11282}}, func_80800000_chperspexboxswitch,
+    0, 0};
+
+s32 func_80800000_chperspexboxswitch(Actor* arg0, s32 msg, s32 arg2)
+{
+    if (msg == 7) {
+        event_sendToActorsOfType(0x4C0, 7, 0);
+        _capod_entrypoint_13(arg0->unk0, NULL, 0xE, 0x10);
+        return _chswitch_entrypoint_10(arg0, msg, arg2);
+    }
+    return _chswitch_entrypoint_10(arg0, msg, arg2);
+}
+
+void func_80800080_chperspexboxswitch(Actor* arg0)
+{
+    _chswitch_entrypoint_7(arg0, FLAG_43A_UNK);
+    _chswitch_entrypoint_8(arg0, 0x201);
+    _chswitch_entrypoint_9(arg0);
+    func_80104E78(arg0);
+}
+
+ActorData* chperspexboxswitch_entrypoint_0()
+{
+    return &D_808000D0_chperspexboxswitch;
+}

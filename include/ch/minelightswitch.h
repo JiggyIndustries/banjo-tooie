@@ -3,6 +3,8 @@
 
 #include "common.h"
 #include "core2/1EB3750.h"
+#include "ch/switch.h"
+#include "gl/cutDll.h"
 
 
 #endif

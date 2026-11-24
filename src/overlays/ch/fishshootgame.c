@@ -1,19 +1,11 @@
-// Chris P. Bacon's fish-shooting minigame in Jolly Roger's Lagoon: he bobs out of the water,
-// talks, and spawns fish targets under a timer; the jiggy is awarded on success.
 #include "common.h"
 
-extern int D_808018C0_chfishshootgame[];
-extern u8 D_808018B0_chfishshootgame[];
 extern void *actor_getAdditionalMem(Actor *, u32);
 extern f32 func_800BED50(f32 *);
 extern f32 _dbskeleton_entrypoint_1(s32);
-extern u8 D_80801910_chfishshootgame[];
-extern u8 D_80801934_chfishshootgame[];
-extern u8 D_80801908_chfishshootgame[];
 extern void func_800BBCB8(f32 *, s32, f32, s32, u8 *);
 extern void func_800BABB8(s32, u8 *, s32, f32, void *);
 extern void _fxsplash_entrypoint_0();
-extern int D_80801978_chfishshootgame[];
 extern void func_800C4B64(f32);
 extern void ml_vec3f_copy(f32 *param_0, s32 param_1);
 extern s32 flag_getValue(s32);
@@ -21,7 +13,6 @@ extern void _subaddiedialog_entrypoint_7(s32, s32, void *);
 extern void func_800DFC20(s32 *, s32, f32 *);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 extern f32 rand_fBounded(f32, f32);
-extern u8 D_808019A8_chfishshootgame[];
 typedef struct {
     u32 pad_0;
     f32 local_0;
@@ -34,19 +25,13 @@ typedef struct {
 extern f32 time_getDelta(void);
 extern Actor *func_80106790();
 extern void _gcdialogcamera_entrypoint_3(void *, s32);
-extern int D_80801A00_chfishshootgame[];
 extern s32 _fxairbub_entrypoint_1(u8 *, f32, s32, f32);
 extern void _subaddieaudioquick_entrypoint_2(u8 *, u8 *, void *);
 extern void _subaddiefade_entrypoint_3(u8 *);
 extern void func_80102424(u8 *, s32);
 extern void actor_disableCollision(u8 *);
-extern u8 D_80801A48_chfishshootgame[];
-extern u8 D_80801A64_chfishshootgame[];
-extern u8 D_80801A6C_chfishshootgame[];
-extern u8 D_80801A74_chfishshootgame[];
 extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern s32 func_80101E14(Actor *, f32);
-extern int D_80801A7C_chfishshootgame[];
 extern void func_800CE8D8(s32, f32, s32);
 typedef struct {
     u8 pad_0[0x72];
@@ -60,24 +45,72 @@ typedef struct {
     s16 s32;
     s16 s34;
 } FishShootRec;
-extern u8 D_808019C8_chfishshootgame[];
-extern u8 D_808019B8_chfishshootgame[];
 extern f32 func_800CEA60(s32);
 extern f32 func_80101F24(Actor *);
 extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_8010C788(f32 *, f32, f32, f32);
 extern void func_8008FB10(f32 *, f32, f32, f32);
-
 typedef struct {
     u16 h[10];
     u16 f;
     u16 rest[3];
 } FishShootLevel;
-int chfishshootgame_entrypoint_0()
-{
-    return (int) &D_808018C0_chfishshootgame;
-}
+void func_80800A90_chfishshootgame();
+void func_80800D48_chfishshootgame();
+int func_80801110_chfishshootgame();
+extern void func_80102EC0();
+extern void func_80101870();
+extern void func_80107C2C();
+extern void func_80108ED0();
 
+void func_8080000C_chfishshootgame(Actor *actor);
+void func_80800178_chfishshootgame(Actor *actor);
+void func_808001F0_chfishshootgame(Actor *actor);
+void func_808002E8_chfishshootgame(s32 param_0, f32 param_1);
+void func_80800320_chfishshootgame(Actor *actor);
+void func_808003B0_chfishshootgame();
+void func_8080076C_chfishshootgame();
+void func_808009C0_chfishshootgame(s32 param_0);
+void func_80800A28_chfishshootgame(Actor *actor);
+void func_80800AF0_chfishshootgame(void *param_0);
+void func_80800B30_chfishshootgame(Actor *actor);
+int func_80800C24_chfishshootgame(Actor *param_0);
+void func_80800C78_chfishshootgame(Actor *param_0, s32 param_1, f32 param_2);
+int func_80801358_chfishshootgame(Actor *param_0);
+void func_808013B8_chfishshootgame(Actor *param_0);
+void func_80801424_chfishshootgame(u8 *param_0, s32 param_1);
+void func_80801568_chfishshootgame(Actor *param_0);
+void func_808015DC_chfishshootgame(Actor *param_0);
+s32 func_80801768_chfishshootgame(Actor *this, s32 param_1, s32 param_2);
+
+u32 D_80801840_chfishshootgame[28] = {
+    0x0,        0x0,        0x41400000, 0x1700000,  0x41400000, 0x1700000,  0x40955810,
+    0x16F0002,  0x40AEB852, 0x16E0000,  0x3F99999A, 0x16D0002,  0x40AEB852, 0x16E0000,
+    0x3FA66666, 0x16B0002,  0x40800000, 0x16C0000,  0x40800000, 0x16C0000,  0x40AEB852,
+    0x16E0000,  0x40AEB852, 0x16E0000,  0x40AEB852, 0x16E0000,  0x0,        0x0};
+u8 D_808018B0_chfishshootgame[16] = {0x43, 0x3E, 0x0, 0x0, 0x43, 0x20, 0x0, 0x0,
+                                     0x43, 0x20, 0x0, 0x0, 0x42, 0xC8, 0x0, 0x0};
+ActorData D_808018C0_chfishshootgame = {344, 446, 0x6D1, 1, D_80801840_chfishshootgame, func_80800D48_chfishshootgame, func_80102EC0,
+    func_80101870, 0x1388, 0, 2.0f, 0, 0, {{0, 256}}, func_80800178_chfishshootgame,
+    NULL, 0xC8, 0, NULL, func_80107C2C, {{-32768, 1026}}, func_80801110_chfishshootgame,
+    0, 0};
+u8 D_80801908_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5B, 0x0, 0x1B, 0x0, 0x0};
+u8 D_80801910_chfishshootgame[36] = {
+    0x0, 0x1D, 0x9, 0xDB, 0x0, 0x16, 0x10, 0x1,  0x0, 0x2A, 0x0, 0x0, 0x0, 0x0, 0x2, 0x0, 0x2, 0x80,
+    0x0, 0x15, 0x0, 0x0,  0x0, 0x80, 0x0,  0x22, 0x2, 0x0,  0x2, 0x0, 0x6, 0x0, 0x6, 0x0, 0x0, 0x0};
+u8 D_80801934_chfishshootgame[68] = {
+    0x0,  0x1D, 0x9,  0xDA, 0x0, 0x20, 0xFF, 0xFF, 0xFE, 0xB4, 0x0, 0x1B, 0xFA, 0xEC,
+    0xFA, 0xEC, 0x0,  0x7,  0x0, 0x1,  0x0,  0x15, 0x0,  0x0,  0x0, 0xCC, 0x0,  0x22,
+    0x0,  0x5,  0x0,  0xA,  0x0, 0x2,  0x0,  0x2,  0x0,  0x2B, 0x2, 0x0,  0x2,  0x0,
+    0x0,  0x16, 0x10, 0x0,  0x0, 0x2D, 0x1,  0x90, 0x2,  0xBC, 0x0, 0xB,  0x0,  0x64,
+    0x0,  0x78, 0x0,  0x0,  0x0, 0x0,  0x1E, 0x1A, 0x0,  0x0,  0x0, 0x0};
+int D_80801978_chfishshootgame[3] = {0x13055A, 0x1D001B, 0x0};
+u8 D_80801984_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5E, 0x0, 0x1B, 0x0, 0x0};
+
+ActorData* chfishshootgame_entrypoint_0()
+{
+    return &D_808018C0_chfishshootgame;
+}
 void func_8080000C_chfishshootgame(Actor *actor)
 {
     u8 *data;
@@ -157,8 +190,6 @@ void func_80800320_chfishshootgame(Actor *actor)
     collectable_spawnItem(0x21, 1, (u32 *) actor + 1, 4, actor->unk0);
     _susubgame_entrypoint_6(actor, data + 0xB0, 0, 0x2090, 0);
 }
-
-void func_80800A90_chfishshootgame();
 
 void func_808003B0_chfishshootgame(actor, new_state) Actor *actor;
 s32 new_state;
@@ -396,51 +427,6 @@ s32 param_2;
     }
 }
 
-void func_80800D48_chfishshootgame();
-int func_80801110_chfishshootgame();
-extern void func_80102EC0();
-extern void func_80101870();
-extern void func_80107C2C();
-extern void func_80108ED0();
-
-u32 D_80801840_chfishshootgame[28] = {
-    0x0,        0x0,        0x41400000, 0x1700000,  0x41400000, 0x1700000,  0x40955810,
-    0x16F0002,  0x40AEB852, 0x16E0000,  0x3F99999A, 0x16D0002,  0x40AEB852, 0x16E0000,
-    0x3FA66666, 0x16B0002,  0x40800000, 0x16C0000,  0x40800000, 0x16C0000,  0x40AEB852,
-    0x16E0000,  0x40AEB852, 0x16E0000,  0x40AEB852, 0x16E0000,  0x0,        0x0};
-u8 D_808018B0_chfishshootgame[16] = {0x43, 0x3E, 0x0, 0x0, 0x43, 0x20, 0x0, 0x0,
-                                     0x43, 0x20, 0x0, 0x0, 0x42, 0xC8, 0x0, 0x0};
-int D_808018C0_chfishshootgame[18] = {0x15801BE,
-                                      0x6D10001,
-                                      (u32) &D_80801840_chfishshootgame,
-                                      (u32) func_80800D48_chfishshootgame,
-                                      (u32) func_80102EC0,
-                                      (u32) func_80101870,
-                                      0x13880000,
-                                      0x40000000,
-                                      0x0,
-                                      0x100,
-                                      (u32) func_80800178_chfishshootgame,
-                                      0x0,
-                                      0xC80000,
-                                      0x0,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFFBFE,
-                                      (u32) func_80801110_chfishshootgame,
-                                      0x0};
-u8 D_80801908_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5B, 0x0, 0x1B, 0x0, 0x0};
-u8 D_80801910_chfishshootgame[36] = {
-    0x0, 0x1D, 0x9, 0xDB, 0x0, 0x16, 0x10, 0x1,  0x0, 0x2A, 0x0, 0x0, 0x0, 0x0, 0x2, 0x0, 0x2, 0x80,
-    0x0, 0x15, 0x0, 0x0,  0x0, 0x80, 0x0,  0x22, 0x2, 0x0,  0x2, 0x0, 0x6, 0x0, 0x6, 0x0, 0x0, 0x0};
-u8 D_80801934_chfishshootgame[68] = {
-    0x0,  0x1D, 0x9,  0xDA, 0x0, 0x20, 0xFF, 0xFF, 0xFE, 0xB4, 0x0, 0x1B, 0xFA, 0xEC,
-    0xFA, 0xEC, 0x0,  0x7,  0x0, 0x1,  0x0,  0x15, 0x0,  0x0,  0x0, 0xCC, 0x0,  0x22,
-    0x0,  0x5,  0x0,  0xA,  0x0, 0x2,  0x0,  0x2,  0x0,  0x2B, 0x2, 0x0,  0x2,  0x0,
-    0x0,  0x16, 0x10, 0x0,  0x0, 0x2D, 0x1,  0x90, 0x2,  0xBC, 0x0, 0xB,  0x0,  0x64,
-    0x0,  0x78, 0x0,  0x0,  0x0, 0x0,  0x1E, 0x1A, 0x0,  0x0,  0x0, 0x0};
-int D_80801978_chfishshootgame[3] = {0x13055A, 0x1D001B, 0x0};
-u8 D_80801984_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5E, 0x0, 0x1B, 0x0, 0x0};
-
 void func_808009C0_chfishshootgame(s32 param_0)
 {
     static FishShootLevel D_8080198C_chfishshootgame = {
@@ -452,6 +438,28 @@ void func_808009C0_chfishshootgame(s32 param_0)
     }
     _subaddiedialog_entrypoint_7(param_0, param_0 + 4, &D_8080198C_chfishshootgame);
 }
+
+u8 D_808019A8_chfishshootgame[16] = {0x2,  0x6,  0x0, 0x13, 0x5, 0x16, 0x0, 0x16,
+                                     0x4E, 0x20, 0x0, 0x1B, 0x0, 0x0,  0x0, 0x0};
+u8 D_808019B8_chfishshootgame[16] = {0x3E, 0x23, 0xD7, 0xA,  0x3E, 0x8F, 0x5C, 0x29,
+                                     0x3E, 0xCC, 0xCC, 0xCD, 0xBF, 0x80, 0x0,  0x0};
+u8 D_808019C8_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5F, 0x0, 0x0, 0x0, 0x0};
+u32 D_808019D0_chfishshootgame[12] = {0x0,        0x0,       0x3F800000, 0x1C20000,
+                                      0x3F1C28F6, 0x1C20000, 0x3F1C28F6, 0x1C30002,
+                                      0x400A3D71, 0x1C40002, 0x3F800000, 0x1C20000};
+ActorData D_80801A00_chfishshootgame = {456, 447, 0x6DE, 1, D_808019D0_chfishshootgame, func_808015DC_chfishshootgame, func_80102EC0,
+    func_80101870, 0x1388, 0, 3.0f, 0, 0, {{0, 268}}, NULL, func_80108ED0, 0, 0,
+    func_80801568_chfishshootgame, func_80107C2C, {{-32736, 0}}, func_80801768_chfishshootgame,
+    0, 0};
+u8 D_80801A48_chfishshootgame[28] = {0x0, 0x2C, 0xFF, 0xD8, 0xFF, 0xD8, 0xFF, 0xD8, 0x0, 0x28,
+                                     0x0, 0x28, 0x0,  0x28, 0x0,  0x22, 0x0,  0xC,  0x0, 0x17,
+                                     0x0, 0xC,  0x0,  0x17, 0x14, 0x1A, 0x0,  0x0};
+u8 D_80801A64_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5D, 0x0, 0x1B, 0x0, 0x0};
+u8 D_80801A6C_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5C, 0x0, 0x1B, 0x0, 0x0};
+u8 D_80801A74_chfishshootgame[8] = {0x0, 0x13, 0x4, 0x9C, 0x0, 0x1B, 0x0, 0x0};
+ActorData D_80801A7C_chfishshootgame = {344, 464, 0x6F3, 1, D_80801840_chfishshootgame, func_80102EC0, func_80102EC0, func_80101870,
+    0x1388, 0, 0.0f, 0, 0, {{0, 1028}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
+    2}}, NULL, 0, 0};
 
 void func_80800A28_chfishshootgame(Actor *actor)
 {
@@ -690,11 +698,10 @@ int func_80801110_chfishshootgame(Actor *actor, s32 msg, s32 arg)
     return 1;
 }
 
-int chfishshootgame_entrypoint_1()
+ActorData* chfishshootgame_entrypoint_1()
 {
-    return (int) &D_80801A00_chfishshootgame;
+    return &D_80801A00_chfishshootgame;
 }
-
 int func_80801358_chfishshootgame(Actor *param_0)
 {
     f32 local_0[2];
@@ -812,61 +819,7 @@ s32 func_80801768_chfishshootgame(Actor *this, s32 param_1, s32 param_2)
     }
 }
 
-int *chfishshootgame_entrypoint_2()
+ActorData* chfishshootgame_entrypoint_2()
 {
     return &D_80801A7C_chfishshootgame;
 }
-
-u8 D_808019A8_chfishshootgame[16] = {0x2,  0x6,  0x0, 0x13, 0x5, 0x16, 0x0, 0x16,
-                                     0x4E, 0x20, 0x0, 0x1B, 0x0, 0x0,  0x0, 0x0};
-u8 D_808019B8_chfishshootgame[16] = {0x3E, 0x23, 0xD7, 0xA,  0x3E, 0x8F, 0x5C, 0x29,
-                                     0x3E, 0xCC, 0xCC, 0xCD, 0xBF, 0x80, 0x0,  0x0};
-u8 D_808019C8_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5F, 0x0, 0x0, 0x0, 0x0};
-u32 D_808019D0_chfishshootgame[12] = {0x0,        0x0,       0x3F800000, 0x1C20000,
-                                      0x3F1C28F6, 0x1C20000, 0x3F1C28F6, 0x1C30002,
-                                      0x400A3D71, 0x1C40002, 0x3F800000, 0x1C20000};
-int D_80801A00_chfishshootgame[18] = {0x1C801BF,
-                                      0x6DE0001,
-                                      (u32) &D_808019D0_chfishshootgame,
-                                      (u32) func_808015DC_chfishshootgame,
-                                      (u32) func_80102EC0,
-                                      (u32) func_80101870,
-                                      0x13880000,
-                                      0x40400000,
-                                      0x0,
-                                      0x10C,
-                                      0x0,
-                                      (u32) func_80108ED0,
-                                      0x0,
-                                      (u32) func_80801568_chfishshootgame,
-                                      (u32) func_80107C2C,
-                                      -0x7FE00000,
-                                      (u32) func_80801768_chfishshootgame,
-                                      0x0};
-u8 D_80801A48_chfishshootgame[28] = {0x0, 0x2C, 0xFF, 0xD8, 0xFF, 0xD8, 0xFF, 0xD8, 0x0, 0x28,
-                                     0x0, 0x28, 0x0,  0x28, 0x0,  0x22, 0x0,  0xC,  0x0, 0x17,
-                                     0x0, 0xC,  0x0,  0x17, 0x14, 0x1A, 0x0,  0x0};
-u8 D_80801A64_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5D, 0x0, 0x1B, 0x0, 0x0};
-u8 D_80801A6C_chfishshootgame[8] = {0x0, 0x13, 0x5, 0x5C, 0x0, 0x1B, 0x0, 0x0};
-u8 D_80801A74_chfishshootgame[8] = {0x0, 0x13, 0x4, 0x9C, 0x0, 0x1B, 0x0, 0x0};
-int D_80801A7C_chfishshootgame[21] = {0x15801D0,
-                                      0x6F30001,
-                                      (u32) &D_80801840_chfishshootgame,
-                                      (u32) func_80102EC0,
-                                      (u32) func_80102EC0,
-                                      (u32) func_80101870,
-                                      0x13880000,
-                                      0x0,
-                                      0x0,
-                                      0x404,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFFFFE,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x0};

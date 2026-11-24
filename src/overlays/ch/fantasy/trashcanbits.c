@@ -1,115 +1,72 @@
-// Most likely the Cloud Cuckooland trash can: a lid (chdoormake door, opens at entrance 0x11) and
-// the chswitch that opens it, setting flag 0x9FF and notifying actor 0x40C.
-#include "common.h"
+#include "ch/fantasy/trashcanbits.h"
 
-extern int D_80800240_chfantasytrashcanbits[];
-extern int D_80800288_chfantasytrashcanbits[];
-extern void _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
-extern void _chdoormake_entrypoint_5(Actor *, f32);
-extern f32 func_800EFC7C(f32 *, f32 *);
+void func_808000EC_chfantasytrashcanbits(Actor* arg0);
+void func_80800000_chfantasytrashcanbits(Actor* arg0);
+void func_808001A8_chfantasytrashcanbits(Actor* arg0);
+s32 func_808001D8_chfantasytrashcanbits(Actor* arg0, s32 msg, s32 arg2);
 
-// Trash can lid init, built on the door framework; starts open if entered via entrance 0x11.
-void func_80800000_chfantasytrashcanbits(Actor *actor)
+ActorData D_80800240_chfantasytrashcanbits = {172, 1036, 0x8CC, 1, NULL, func_808000EC_chfantasytrashcanbits, func_80105834, func_80101870,
+    0x9C4, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800000_chfantasytrashcanbits,
+    func_80107C2C, {{-32768, 9218}}, _chdoor_entrypoint_1, 0, 0};
+ActorData D_80800288_chfantasytrashcanbits = {835, 1035, 0x7B9, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_808001A8_chfantasytrashcanbits,
+    func_80107C2C, {{-32768, 11266}}, func_808001D8_chfantasytrashcanbits, 0, 0};
+
+void func_80800000_chfantasytrashcanbits(Actor* arg0)
 {
-    if (func_800EA090(actor) == 0x11) {
-        func_80101FDC(actor, 4);
+    if (func_800EA090() == 0x11) {
+        func_80101FDC(arg0, 4);
     } else {
-        func_80101FDC(actor, 1);
+        func_80101FDC(arg0, 1);
     }
-    _chdoormake_entrypoint_3(actor, actor->rotation[1], 90.0f, actor->scale * 325.0f, 0x80A,
-                             0);
-    _chdoormake_entrypoint_8(actor, 2);
-    _chdoormake_entrypoint_5(actor, 2.0f);
-    _chdoormake_entrypoint_9(actor, 0, 7, 16);
-    if (!character_includedInTransformMask(character_getActiveIndex(), 0x400) && actor->unk70_10 == 4) {
-        event_sendToActor(actor, 8, 0);
+    _chdoormake_entrypoint_3(arg0, arg0->rotation[1], 90.0f, arg0->scale * 325.0f, 0x80A, 0);
+    _chdoormake_entrypoint_8(arg0, 2);
+    _chdoormake_entrypoint_5(arg0, 2.0f);
+    _chdoormake_entrypoint_9(arg0, 0, 7, 0x10);
+    if (!character_includedInTransformMask(character_getActiveIndex(), ALLOW_KAZOOIE) && arg0->unk70_10 == 4) {
+        event_sendToActor(arg0, 8, 0);
     }
 }
 
-void func_808000EC_chfantasytrashcanbits(Actor *actor)
+void func_808000EC_chfantasytrashcanbits(Actor* arg0)
 {
-    f32 player_pos[3];
+    f32 playerPos[3];
 
-    switch (actor->unk70_10) {
+    switch (arg0->unk70_10) {
         case 4:
-            character_getCoords(character_getActiveIndex(), player_pos);
-            _subaddieDll_entrypoint_4(actor, 1);
-            if (func_800EFC7C(actor->position, player_pos) > 4000000.0f) {
-                event_sendToActor(actor, 8, 0);
+            character_getCoords(character_getActiveIndex(), playerPos);
+            _subaddieDll_entrypoint_4(arg0, 1);
+            if (func_800EFC7C(arg0->position, playerPos) > 4000000.0f) {
+                event_sendToActor(arg0, 8, 0);
             }
             break;
+
         case 1:
-            _subaddieDll_entrypoint_4(actor, 0);
+            _subaddieDll_entrypoint_4(arg0, 0);
+            break;
     }
-    _chdoor_entrypoint_0(actor);
+    _chdoor_entrypoint_0(arg0);
 }
 
-int chfantasytrashcanbits_entrypoint_0()
+ActorData* chfantasytrashcanbits_entrypoint_0()
 {
-    return (int) &D_80800240_chfantasytrashcanbits;
+    return &D_80800240_chfantasytrashcanbits;
 }
-
-// Switch that opens the lid.
-s32 func_808001A8_chfantasytrashcanbits(Actor *this)
+void func_808001A8_chfantasytrashcanbits(Actor* arg0)
 {
-    _chswitch_entrypoint_7(this, 0x9FF);
-    _chswitch_entrypoint_8(this, 0x400);
+    _chswitch_entrypoint_7(arg0, FLAG3_9FF_UNK);
+    _chswitch_entrypoint_8(arg0, 0x400);
 }
 
-s32 func_808001D8_chfantasytrashcanbits(s32 actor, s32 msg, s32 arg)
+s32 func_808001D8_chfantasytrashcanbits(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 7) {
-        event_sendToActorsOfType(0x40C);
+        event_sendToActorsOfType(0x40C, msg, arg2);
     }
-    _chswitch_entrypoint_10(actor, msg, arg);
+    return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-int chfantasytrashcanbits_entrypoint_1()
+ActorData* chfantasytrashcanbits_entrypoint_1()
 {
-    return (int) &D_80800288_chfantasytrashcanbits;
+    return &D_80800288_chfantasytrashcanbits;
 }
-
-// TU-NOTE: the overlay .data is defined here in C (from the ROM); its tables point to functions of
-// this file, and IDO's assembler schedules them differently otherwise.
-// D_80800240_chfantasytrashcanbits and D_80800288_chfantasytrashcanbits are int[].
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-extern void _chdoor_entrypoint_1();
-extern void _chswitch_entrypoint_6();
-int D_80800240_chfantasytrashcanbits[18] = {0xAC040C,
-                                            0x8CC0001,
-                                            0x0,
-                                            (u32) func_808000EC_chfantasytrashcanbits,
-                                            (u32) func_80105834,
-                                            (u32) func_80101870,
-                                            0x9C40000,
-                                            0x0,
-                                            0x0,
-                                            0x800,
-                                            0x0,
-                                            0x0,
-                                            0x0,
-                                            (u32) func_80800000_chfantasytrashcanbits,
-                                            (u32) func_80107C2C,
-                                            -0x7FFFDBFE,
-                                            (u32) _chdoor_entrypoint_1,
-                                            0x0};
-int D_80800288_chfantasytrashcanbits[18] = {0x343040B,
-                                            0x7B90001,
-                                            -0x7FEE5DE0,
-                                            (u32) _chswitch_entrypoint_6,
-                                            (u32) func_80105834,
-                                            (u32) func_80101870,
-                                            0x0,
-                                            0x0,
-                                            0x0,
-                                            0x808,
-                                            0x0,
-                                            0x0,
-                                            0x0,
-                                            (u32) func_808001A8_chfantasytrashcanbits,
-                                            (u32) func_80107C2C,
-                                            -0x7FFFD3FE,
-                                            (u32) func_808001D8_chfantasytrashcanbits,
-                                            0x0};

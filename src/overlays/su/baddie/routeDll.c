@@ -1,5 +1,3 @@
-// Most likely zone-graph navigation for walking and flying actors: builds a refcounted neighbour
-// graph of a zone group's volumes, picks nodes, and steers actors to a goal inside the zones.
 #include "common.h"
 
 typedef struct {
@@ -126,6 +124,10 @@ s32 func_80800D88_subaddierouteDll(Actor *actor, u8 *result, f32 yaw, s32 flags,
                                    s32 *cubes);
 s32 func_80801784_subaddierouteDll();
 f32 func_8080183C_subaddierouteDll(Actor *actor, f32 dist);
+
+// TU-NOTE: the .bss of this file is defined here in C, ahead of its first use: IDO places .bss objects
+// used before their definition first, the rest in definition order.
+s16 B_808018E0_subaddierouteDll[32];
 
 // Build the table of route slots, one per zone group.
 void func_80800000_subaddierouteDll(void)
@@ -363,10 +365,6 @@ s32 func_808006D0_subaddierouteDll(Actor *actor, s32 result, f32 yaw, f32 dist,
     }
     return 1;
 }
-
-// TU-NOTE: the .bss of this file is defined here in C, ahead of its first use: IDO places .bss objects
-// used before their definition first, the rest in definition order.
-s16 B_808018E0_subaddierouteDll[32];
 
 // Walk the step through the neighbouring zones; returns 0 and sets result flag 1 if it leaves them.
 s32 func_80800828_subaddierouteDll(Actor *actor, u8 *result, f32 yaw, f32 dist,
@@ -754,5 +752,3 @@ f32 func_8080183C_subaddierouteDll(Actor *actor, f32 dist)
     value = ml_min_f(dist, func_800EFBFC(actor->position, (f32 *) actor->actorData));
     return ml_max_f(value, (actor->scale * 1.2f) * ((RouteClampFlags *) actor)->unk_62);
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.

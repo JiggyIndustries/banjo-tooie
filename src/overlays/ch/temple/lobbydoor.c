@@ -1,49 +1,15 @@
-// Most likely the door from the Targitzan temple lobby to the boss: shut until 20 jade statues
-// are broken and only opens for Banjo-Kazooie, with a dialog and camera while Targitzan lives.
-#include "common.h"
+#include "ch/temple/lobbydoor.h"
 
-extern void *D_808003A0_chtemplelobbydoor;
-extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
-extern void _chdoormake_entrypoint_5(Actor *, f32);
-extern s32 ability_getValue(s32);
-extern void _subaddiedialog_entrypoint_7(s32, s32, void *);
-extern void func_800F7B9C(s32, u32);
-extern void _bsfirstp_entrypoint_18();
-extern void func_800C9CD0(f32, Unk80132ED0 *, s32, s32, s32, s32);
+extern s32 D_808003E8_chtemplelobbydoor[];
+extern s16 D_808003EC_chtemplelobbydoor;
+extern s16 D_808003EE_chtemplelobbydoor;
 
-int chtemplelobbydoor_entrypoint_0()
-{
-    return &D_808003A0_chtemplelobbydoor;
-}
+void func_808000E4_chtemplelobbydoor(s32 actor);
+void func_808000BC_chtemplelobbydoor(Actor* arg0);
+void func_808000B4_chtemplelobbydoor(s32 arg0);
+void func_8080000C_chtemplelobbydoor(Actor* arg0);
+s32 func_80800248_chtemplelobbydoor(Actor* arg0, s32 msg, s32 arg2);
 
-// Stays shut until 20 jade statues are broken and only opens for Banjo-Kazooie.
-void func_8080000C_chtemplelobbydoor(Actor *actor)
-{
-    s32 too_few_statues;
-    s32 not_banjo_kazooie;
-    if (func_800EA090() == 1) {
-        too_few_statues = func_800D035C(5) < 20;
-        not_banjo_kazooie = character_getTransform(0) != 1;
-        if (too_few_statues || not_banjo_kazooie)
-            func_80101FDC(actor, 1);
-    }
-    if (_chdoormake_entrypoint_3(actor, 0.0f, 90.0f, 180.0f, 8, -1)) {
-        _chdoormake_entrypoint_5(actor, 1.5f);
-        _chdoormake_entrypoint_8(actor, 5);
-    }
-}
-
-void func_808000B4_chtemplelobbydoor(s32 arg0)
-{
-}
-
-void func_808000BC_chtemplelobbydoor();
-extern int func_80105834();
-extern int func_80101870();
-extern int func_80107C2C();
-// TU-NOTE: the overlay .data is defined here in C; the table precedes func_808000E4_chtemplelobbydoor,
-// whose static fills the rest of the .data (source order).
-s32 func_80800248_chtemplelobbydoor();
 void *D_808003A0_chtemplelobbydoor = (void *) 0x00AC02B5;
 static u32 D_808003A0_chtemplelobbydoor_rest[17] = {0x8490004,
                                                     0x0,
@@ -63,14 +29,39 @@ static u32 D_808003A0_chtemplelobbydoor_rest[17] = {0x8490004,
                                                     (u32) func_80800248_chtemplelobbydoor,
                                                     0x0};
 
-void func_808000E4_chtemplelobbydoor();
-
-void func_808000BC_chtemplelobbydoor(s32 arg0)
+ActorData* chtemplelobbydoor_entrypoint_0()
 {
-    func_808000E4_chtemplelobbydoor();
-    _chdoor_entrypoint_0(arg0);
+    return &D_808003A0_chtemplelobbydoor;
+}
+void func_8080000C_chtemplelobbydoor(Actor* arg0)
+{
+    s32 lowCount;
+    s32 notBanjo;
+
+    if (func_800EA090() == 1)
+    {
+        lowCount = func_800D035C(5) < 0x14;
+        notBanjo = character_getTransform(0) != TRANSFORM_1_BK;
+        if (lowCount || notBanjo)
+        {
+            func_80101FDC(arg0, 1);
+        }
+    }
+    if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 180.0f, 8, -1))
+    {
+        _chdoormake_entrypoint_5(arg0, 1.5f);
+        _chdoormake_entrypoint_8(arg0, 5);
+    }
 }
 
+void func_808000B4_chtemplelobbydoor(s32 arg0) 
+{
+}
+void func_808000BC_chtemplelobbydoor(Actor* arg0)
+{
+    func_808000E4_chtemplelobbydoor(arg0);
+    _chdoor_entrypoint_0(arg0);
+}
 void func_808000E4_chtemplelobbydoor(s32 actor)
 {
     static struct {
@@ -88,60 +79,70 @@ void func_808000E4_chtemplelobbydoor(s32 actor)
     _subaddiedialog_entrypoint_7(actor, actor + 4, &D_808003E8_chtemplelobbydoor);
 }
 
-void func_80800134_chtemplelobbydoor(actor, msg_data) Actor *actor;
-s32 msg_data;
+void func_80800134_chtemplelobbydoor(Actor* arg0, s32 arg1)
 {
-    u8 *state;
-    state = (u8 *) actor_getAdditionalMem(actor, 0);
-    *state = 0;
-    switch (func_800EA090()) {
-        case 1:
-            if (ability_getValue(0x15) && func_8009E958() == 1 && !func_800DA9E4(0x6B8, 1)) {
-                *state = 1;
-                _capod_entrypoint_13(actor->unk0, 0, 3, 0x2020);
+    u8* mem;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    *mem = 0;
+    switch (func_800EA090())
+    {
+    case 1:
+        if (ability_getValue(ABILITY_15_BREEGULL_BLASTER))
+        {
+            if ((func_8009E958() == 1) && !func_800DA9E4(FLAG2_6B8_UNK, 1))
+            {
+                *mem = 1;
+                _capod_entrypoint_13(arg0->unk0, NULL, 3, 0x2020);
                 func_800F49D4(character_getActiveIndex(), _bsfirstp_entrypoint_18, 0);
             }
-            break;
-        case 2:
-            if (!flag_getValue(0x36F)) {
-                func_800C9CD0(0.8f, actor->unk0, 0xF50, 2, 0, 0xB2);
-                _capod_entrypoint_13(actor->unk0, 0, 1, 0x2020);
-            }
+        }
+        break;
+    case 2:
+        if (!flag_getValue(FLAG_36F_UNK))
+        {
+            func_800C9CD0(0.8f, arg0->unk0, 0xF50, 2, NULL, 0xB2);
+            _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x2020);
+        }
+        break;
     }
 }
 
-// Message 0x49: setup; 0x2E: dialog finished; 0x77: first-person view ended.
-s32 func_80800248_chtemplelobbydoor(Actor *actor, s32 msg, s32 msg_data)
+s32 func_80800248_chtemplelobbydoor(Actor* arg0, s32 msg, s32 arg2)
 {
-    u8 *state;
+    u8* mem;
     s32 player;
 
-    state = actor_getAdditionalMem(actor, 0);
-    switch (msg) {
-        case 0x49:
-            func_80800134_chtemplelobbydoor(actor, msg_data);
-            return 1;
-        case 0x2E:
-            switch (*(s16 *) &msg_data) {
-                case 0xF39:
-                    event_sendToActor(actor, 7, 0);
-                    return 1;
-                case 0xF50:
-                    func_800F7B9C(character_getActiveIndex(), 0x73);
-                    func_800F7F98(character_getActiveIndex(), 0);
-                    _capod_entrypoint_14();
-                    func_800F7B9C(character_getActiveIndex(), 0x99);
-                    return 1;
-            }
-        case 0x77:
-            if (state[0] == 1) {
-                player = msg_data;
-                state[0] = 0;
-                func_800F7B9C(player, 0x73);
-                _capod_entrypoint_14();
-                func_800F7B9C(character_getActiveIndex(), 0x99);
-                return 1;
-            }
+    mem = actor_getAdditionalMem(arg0, 0);
+    switch (msg)
+    {
+    case 0x49:
+        func_80800134_chtemplelobbydoor(arg0, arg2);
+        return TRUE;
+    case EVENT_2E_ACTOR_DIALOG_ENDED:
+        switch (*(s16*)&arg2)
+        {
+        case 0xF39:
+            event_sendToActor(arg0, 7, 0);
+            return TRUE;
+        case 0xF50:
+            func_800F7B9C(character_getActiveIndex(), 0x73);
+            func_800F7F98(character_getActiveIndex(), 0);
+            _capod_entrypoint_14();
+            func_800F7B9C(character_getActiveIndex(), 0x99);
+            return TRUE;
+        }
+    case 0x77:
+        if (*mem == 1)
+        {
+            player = arg2;
+            *mem = 0;
+            func_800F7B9C(player, 0x73);
+            _capod_entrypoint_14();
+            func_800F7B9C(character_getActiveIndex(), 0x99);
+            return TRUE;
+        }
+        break;
     }
-    return _chdoor_entrypoint_1(actor, msg, msg_data);
+    return _chdoor_entrypoint_1(arg0, msg, arg2);
 }

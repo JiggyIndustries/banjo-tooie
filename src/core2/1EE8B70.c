@@ -1,37 +1,29 @@
-// This seems to be additive point-light vertex lighting for models: the brightest lights are
-// ranked in a sorted buffer and added onto vertex colours; original colours are restored later.
-#include "common.h"
+#include "core2/1EE8B70.h"
+
+typedef struct {
+    /* 0x00 */ s32 unk0[3];
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ s32 unk18[3];
+    /* 0x24 */ s32 unk24;
+} Unk80137250;
+
+typedef struct {
+    /* 0x00 */ void* unk0;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ Unk80137250* unk8;
+    /* 0x0C */ Unk80137250* unkC;
+    /* 0x10 */ Unk80137250 unk10[1];
+} Unk80137240;
+
+extern Unk80137240 D_80137240;
 
 typedef struct {
     u8 pad_0[0x24];
     s32 brightness;
 } LocalEntry;
-typedef struct {
-    u8 pad_0[8];
-    u32 end, limit;
-} LocalBuffer_8010F280;
-// TU-NOTE: D_80137240 is the light buffer state; D_80137250 is the start of its sorted entries.
-extern LocalBuffer_8010F280 D_80137240;
 extern LocalEntry D_80137250[];
-typedef struct {
-    s32 dir[3];
-    s32 inner, radius_sq, falloff;
-    s32 rgb[3];
-    s32 brightness;
-} LightF384;
-typedef struct {
-    s32 pad_0;
-    s32 unk_4;
-    LightF384 *unk_8, *unk_C;
-    LightF384 entries[1];
-} StateF384;
-extern void *func_800DF8B4(void *);
-extern void func_800B237C(void *, f32 *, f32 *);
-extern f32 func_800DF8C4(void *);
-extern void func_80019224();
-extern void *func_800C8760();
-extern void func_800C8800();
-extern void func_800193C4();
 typedef struct {
     s16 xyz[3];
     u16 flags;
@@ -53,102 +45,99 @@ typedef struct {
 } LocalLight;
 extern s32 D_80137244;
 extern LocalLight *D_80137248;
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    u8 *unk8;
-} S80137240;
-extern s32 func_800DF8BC(s32);
 
-// Inserts a light into the buffer sorted by descending brightness; NULL if full.
-LocalEntry *func_8010F280(s32 key)
+Unk80137250* func_8010F280(s32 arg0)
 {
-    u32 slot;
-    s32 *dst;
-    s32 *src;
-    s32 bytes;
-    slot = (u32) D_80137250;
-    for (; (u32) slot < (u32) D_80137240.end; slot += sizeof(LocalEntry)) {
-        if (((LocalEntry *) slot)->brightness < key)
+    Unk80137250* entry;
+    s32* dst;
+    s32* src;
+    s32 n;
+
+    for (entry = D_80137240.unk10; entry < D_80137240.unk8; entry++) {
+        if (entry->unk24 < arg0) {
             break;
-    }
-    if (slot == (u32) D_80137240.end) {
-        if (D_80137240.end < D_80137240.limit) {
-            D_80137240.end = D_80137240.end + sizeof(LocalEntry);
-            return (LocalEntry *) slot;
         }
-        return 0;
     }
-    if (D_80137240.end == D_80137240.limit)
-        D_80137240.end -= sizeof(LocalEntry);
-    dst = (s32 *) (D_80137240.end + sizeof(LocalEntry));
-    bytes = ((LocalEntry *) D_80137240.end - (LocalEntry *) slot) * sizeof(LocalEntry);
+    if (entry == D_80137240.unk8) {
+        if (D_80137240.unk8 < D_80137240.unkC) {
+            D_80137240.unk8++;
+            return entry;
+        }
+        return NULL;
+    }
+    if (D_80137240.unk8 == D_80137240.unkC) {
+        D_80137240.unk8--;
+    }
+    dst = (s32*)(D_80137240.unk8 + 1);
+    n = (D_80137240.unk8 - entry) * sizeof(Unk80137250);
+    src = (s32*)D_80137240.unk8;
     dst--;
-    src = (s32 *) (D_80137240.end - 4);
-    while (bytes > 0) {
-        *dst-- = *src--;
-        bytes -= 4;
+    src--;
+    while (n > 0) {
+        *dst = *src;
+        dst--;
+        src--;
+        n -= 4;
     }
-    D_80137240.end += sizeof(LocalEntry);
-    return (LocalEntry *) slot;
+    D_80137240.unk8++;
+    return entry;
 }
 
-// Collects the type-2 world lights that reach the model, ranked by brightness.
-void func_8010F384(void *model, s32 param_1, s32 param_2)
+void func_8010F384(void* arg0, s32 arg1, s32 arg2)
 {
     f32 scale;
-    f32 model_pos[3];
+    f32 center[3];
     f32 radius;
-    void *light;
-    LightF384 *entry;
+    s32 light;
     f32 dist;
-    s32 brightness;
-    f32 delta[3];
-    f32 light_pos[3];
-    f32 light_range[2];
-    s32 light_rgb[4];
-    (*(StateF384 *) &D_80137240).unk_C =
-        (*(StateF384 *) &D_80137240).unk_8 + (param_1 < 0 ? -param_1 : param_1);
-    func_800B237C(func_800DF8B4(model), model_pos, &radius);
-    scale = func_800DF8C4(model);
-    func_80019224(model_pos, model_pos);
+    s32 key;
+    s32 count;
+    f32 diff[3];
+    f32 pos[3];
+    f32 radii[2];
+    Unk80137250* entry;
+    s32 color[3];
+
+    count = (arg1 < 0) ? -arg1 : arg1;
+    D_80137240.unkC = D_80137240.unk8 + count;
+    func_800B237C(func_800DF8B4(arg0), center, &radius);
+    scale = func_800DF8C4(arg0);
+    func_80019224(center, center);
     radius *= scale;
-    func_800DF900(model);
-    for (light = func_800C8760(0, 2); light; light = func_800C878C(light, 0, 2)) {
-        func_800C8800(light, light_pos);
-        func_800C883C(light, light_range);
-        delta[0] = light_pos[0] - model_pos[0];
-        delta[1] = light_pos[1] - model_pos[1];
-        delta[2] = light_pos[2] - model_pos[2];
-        dist =
-            sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
-        if (dist >= light_range[1] + radius)
+    func_800DF900(arg0);
+    for (light = func_800C8760(0, 2); light != 0; light = func_800C878C(light, 0, 2)) {
+        func_800C8800(light, pos);
+        func_800C883C(light, radii);
+        diff[0] = pos[0] - center[0];
+        diff[1] = pos[1] - center[1];
+        diff[2] = pos[2] - center[2];
+        dist = sqrtf(diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2]);
+        if (dist >= radii[1] + radius) {
             continue;
-        func_800C8900(light, light_rgb);
-        brightness =
-            (light_rgb[0] + light_rgb[1] + light_rgb[2]) * (1.0f - dist / (light_range[1] + radius));
-        entry = func_8010F280(brightness);
-        if (entry) {
-            entry->brightness = brightness;
-            func_800193C4(delta, light_pos);
-            entry->dir[0] = delta[0];
-            entry->dir[1] = delta[1];
-            entry->dir[2] = delta[2];
-            light_range[0] /= scale;
-            light_range[1] /= scale;
-            entry->inner = light_range[0] * 256.0f;
-            entry->radius_sq = light_range[1] * light_range[1];
-            entry->falloff = 16384.0f / (light_range[1] - light_range[0]);
-            ml_vec3i_copy(entry->rgb, light_rgb);
+        }
+        func_800C8900(light, color);
+        key = (color[0] + color[1] + color[2]) * (1.0f - dist / (radii[1] + radius));
+        entry = func_8010F280(key);
+        if (entry != NULL) {
+            entry->unk24 = key;
+            func_800193C4(diff, pos);
+            entry->unk0[0] = diff[0];
+            entry->unk0[1] = diff[1];
+            entry->unk0[2] = diff[2];
+            radii[0] /= scale;
+            radii[1] /= scale;
+            entry->unkC = radii[0] * 256.0f;
+            entry->unk10 = radii[1] * radii[1];
+            entry->unk14 = 16384.0f / (radii[1] - radii[0]);
+            ml_vec3i_copy(entry->unk18, color);
         }
     }
-    (*(StateF384 *) &D_80137240).unk_4 =
-        (*(StateF384 *) &D_80137240).unk_8 - (*(StateF384 *) &D_80137240).entries;
+    D_80137240.unk4 = D_80137240.unk8 - D_80137240.unk10;
     mlMtxPop();
 }
 
 // Adds the light contributions onto the base colours; restores them when no light applies.
-void func_8010F68C(LocalBuffer_8010F68C *buffer, LocalColor *colors)
+void func_8010F68C(void* buffer, void* colors)
 {
     LocalVertex *vertex;
     LocalColor *colors_end;
@@ -156,16 +145,16 @@ void func_8010F68C(LocalBuffer_8010F68C *buffer, LocalColor *colors)
     s32 r, g, b;
     s32 dx, dy, dz;
     s32 dist_sq, weight, dist, falloff_term;
-    colors_end = colors + func_800B2344(buffer);
-    vertex = buffer->vertices;
+    colors_end = ((LocalColor *)colors) + func_800B2344(((LocalBuffer_8010F68C *)buffer));
+    vertex = ((LocalBuffer_8010F68C *)buffer)->vertices;
     if (D_80137244) {
-        for (; colors < colors_end; colors++, vertex++) {
+        for (; ((LocalColor *)colors) < colors_end; ((LocalColor *)colors)++, vertex++) {
             if (vertex->flags & 0x1000)
                 continue;
             {
-                r = colors->rgb[0];
-                g = colors->rgb[1];
-                b = colors->rgb[2];
+                r = ((LocalColor *)colors)->rgb[0];
+                g = ((LocalColor *)colors)->rgb[1];
+                b = ((LocalColor *)colors)->rgb[2];
                 for (light = (LocalLight *) D_80137250; (u32) light < (u32) D_80137248;
                      light++) {
                     dx = light->xyz[0] - vertex->xyz[0];
@@ -200,26 +189,25 @@ void func_8010F68C(LocalBuffer_8010F68C *buffer, LocalColor *colors)
                 vertex->rgb[2] = b;
             }
         }
-        buffer->dirty = 1;
-    } else if (buffer->dirty) {
-        for (; colors < colors_end; colors++, vertex++) {
+        ((LocalBuffer_8010F68C *)buffer)->dirty = 1;
+    } else if (((LocalBuffer_8010F68C *)buffer)->dirty) {
+        for (; ((LocalColor *)colors) < colors_end; ((LocalColor *)colors)++, vertex++) {
             if (vertex->flags & 0x1000)
                 continue;
             {
-                vertex->rgb[0] = colors->rgb[0];
-                vertex->rgb[1] = colors->rgb[1];
-                vertex->rgb[2] = colors->rgb[2];
+                vertex->rgb[0] = ((LocalColor *)colors)->rgb[0];
+                vertex->rgb[1] = ((LocalColor *)colors)->rgb[1];
+                vertex->rgb[2] = ((LocalColor *)colors)->rgb[2];
             }
         }
-        buffer->dirty = 0;
+        ((LocalBuffer_8010F68C *)buffer)->dirty = 0;
     }
 }
 
-void func_8010F950(s32 model, s32 arg1, s32 arg2, s32 arg3)
+void func_8010F950(void* arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    (*(S80137240 *) &D_80137240).unk0 = model;
-    (*(S80137240 *) &D_80137240).unk8 = (u8 *) D_80137250;
-    func_8010F384(model, arg1, arg3);
-    func_8010F68C(func_800DF8B4((*(S80137240 *) &D_80137240).unk0),
-                  func_800DF8BC((*(S80137240 *) &D_80137240).unk0));
+    D_80137240.unk0 = arg0;
+    D_80137240.unk8 = D_80137240.unk10;
+    func_8010F384(arg0, arg1, arg3);
+    func_8010F68C(func_800DF8B4(D_80137240.unk0), (void*)func_800DF8BC(D_80137240.unk0));
 }

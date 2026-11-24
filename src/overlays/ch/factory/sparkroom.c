@@ -1,17 +1,9 @@
-// Quality Control electricity: sparks run along up to 16 wires, and the electrified floor zaps
-// the player. A second actor is the light switch (flag 0x1BD) with cutscene or Tannoy dialog.
 #include "common.h"
-// TU-NOTE: the .data tables at the end are defined in this file because IDO's assembler
-// schedules the functions they point to differently otherwise. Values come from the ROM.
 
 extern void *actor_getAdditionalMem(Actor *, u32);
 typedef struct SparkRoomColor {
     f32 rgb[3];
 } SparkRoomColor;
-extern SparkRoomColor D_80801094_chfactorysparkroom;
-extern f32 D_808010A8_chfactorysparkroom[4][3];
-extern u8 D_808010A0_chfactorysparkroom[];
-extern f32 D_808010D8_chfactorysparkroom[3];
 extern void func_800C8B84();
 typedef struct {
     f32 idle_timer;
@@ -43,7 +35,6 @@ typedef struct {
     void *p18;
     s32 h1C;
 } FsrRec;
-extern FsrTbl D_808010FC_chfactorysparkroom;
 typedef struct {
     FactorySpark sparks[16];
     s32 light_0;
@@ -51,12 +42,9 @@ typedef struct {
     s32 light_2;
     s32 light_3;
 } FactorySparkPool;
-extern int D_80801108_chfactorysparkroom[];
 extern void func_8010A63C();
 extern void func_80108B04();
-extern u8 D_80801150_chfactorysparkroom[];
 extern s32 _chswitch_entrypoint_10(Actor *, s32, s32);
-extern int D_8080115C_chfactorysparkroom[];
 typedef struct {
     f32 v[3];
 } SparkVec;
@@ -74,10 +62,6 @@ typedef struct {
     u32 pad70_1 : 31;
     u32 unk70_0 : 1;
 } SparkBits;
-extern SparkVec D_8080107C_chfactorysparkroom;
-extern SparkVec D_80801088_chfactorysparkroom;
-extern f32 D_80801060_chfactorysparkroom[];
-extern f32 D_80801070_chfactorysparkroom[];
 extern s32 timer_reachedZero_dupe(f32 *);
 extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 character_getActiveIndex(void);
@@ -98,8 +82,6 @@ extern void _subaddieaudioloop_entrypoint_4(Actor *, f32 *, s32, f32 *);
 typedef struct {
     s32 color[3];
 } SparkRoomBlendColor;
-extern SparkRoomBlendColor D_808010E4_chfactorysparkroom;
-extern SparkRoomBlendColor D_808010F0_chfactorysparkroom;
 typedef struct {
     f32 total_time;
     f32 time_left;
@@ -119,6 +101,43 @@ void func_80800DC8_chfactorysparkroom();
 void func_808006D0_chfactorysparkroom(Actor *actor, f32 param_1);
 extern void func_80105834(), func_80107C2C(), func_80108ED0(), func_80800000_chfactorysparkroom(),
     func_80800838_chfactorysparkroom(), func_80800D30_chfactorysparkroom();
+void func_80800BE0_chfactorysparkroom();
+void func_80800B60_chfactorysparkroom();
+void func_808007E0_chfactorysparkroom();
+void func_808005E0_chfactorysparkroom();
+extern void _chswitch_entrypoint_6();
+extern void func_80101870();
+
+void func_8080013C_chfactorysparkroom();
+void func_80800838_chfactorysparkroom();
+void func_80800D30_chfactorysparkroom();
+void func_80800000_chfactorysparkroom();
+int func_80800D90_chfactorysparkroom();
+s32 func_80800E94_chfactorysparkroom(s32 actor);
+s32 func_80800EC8_chfactorysparkroom(Actor *actor, s32 event, s32 param_2);
+
+f32 D_80801060_chfactorysparkroom[4] = {1.746733e-39f, 2.048407e-39f, 1.194184e-39f,
+                                            2.8101662e-38f};
+f32 D_80801070_chfactorysparkroom[3] = {1.746733e-39f, 2.059617e-39f, 0.0f};
+SparkVec D_8080107C_chfactorysparkroom = {0.0f, 0.0f, 0.0f};
+SparkVec D_80801088_chfactorysparkroom = {3.57e-43f, 3.57e-43f, 3.57e-43f};
+SparkRoomColor D_80801094_chfactorysparkroom = {3.57e-43f, 3.57e-43f, 3.57e-43f};
+u8 D_808010A0_chfactorysparkroom[8] = {0x44, 0x5A, 0xC0, 0x0, 0x44, 0xD4, 0x80, 0x0};
+f32 D_808010A8_chfactorysparkroom[4][3] = {875.0f,  5e+02f, 875.0f, 875.0f,  5e+02f, -875.0f,
+                                               -875.0f, 5e+02f, 875.0f, -875.0f, 5e+02f, -875.0f};
+f32 D_808010D8_chfactorysparkroom[3] = {0.0f, 0.0f, 0.0f};
+SparkRoomBlendColor D_808010E4_chfactorysparkroom = {0x0, 0x0, 0x0};
+SparkRoomBlendColor D_808010F0_chfactorysparkroom = {0xFF, 0xFF, 0xFF};
+FsrTbl D_808010FC_chfactorysparkroom = {0xFF, 0xFF, 0xFF};
+ActorData D_80801108_chfactorysparkroom = {344, 1043, 0x6B9, 1, NULL, func_8080013C_chfactorysparkroom, func_80105834, func_80800838_chfactorysparkroom,
+    0, 0, 0.0f, 0, 0, {{2, 1024}}, func_80800D30_chfactorysparkroom, func_80108ED0,
+    0x210, 0, func_80800000_chfactorysparkroom, func_80107C2C, {{-32768, 1024}},
+    func_80800D90_chfactorysparkroom, 0, 0};
+u8 D_80801150_chfactorysparkroom[12] = {0xC5, 0x1C, 0x40, 0x0, 0x0, 0x0,
+                                            0x0,  0x0,  0x0,  0x0, 0x0, 0x0};
+ActorData D_8080115C_chfactorysparkroom = {835, 1005, 0x883, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 8}}, NULL, NULL, 0, 0, func_80800E94_chfactorysparkroom,
+    func_80107C2C, {{-32760, 11282}}, func_80800EC8_chfactorysparkroom, 0, 0};
 
 // Controller init: finds the wire props and attaches a spline to each.
 void func_80800000_chfactorysparkroom(actor) Actor *actor;
@@ -148,14 +167,6 @@ void func_80800000_chfactorysparkroom(actor) Actor *actor;
         ((u8 *) actor)[0x50], actor->position, 0, (u8 *) D_80801070_chfactorysparkroom,
         *(u32 *) ((u8 *) actor + 0x70) & 1);
 }
-
-void func_80800BE0_chfactorysparkroom();
-
-void func_80800B60_chfactorysparkroom();
-
-void func_808007E0_chfactorysparkroom();
-
-void func_808005E0_chfactorysparkroom();
 
 // Controller update: sparks along the wires, buzz loop, zap on the electrified floor.
 void func_8080013C_chfactorysparkroom(actor) Actor *actor;
@@ -435,11 +446,10 @@ pool->light_3 = 0;
 pool->light_0 = 0;
 }
 
-int *chfactorysparkroom_entrypoint_0()
+ActorData* chfactorysparkroom_entrypoint_0()
 {
     return &D_80801108_chfactorysparkroom;
 }
-
 s32 func_80800E94_chfactorysparkroom(s32 actor)
 {
     _subaddiefade_entrypoint_14();
@@ -482,64 +492,7 @@ default:
     }
     }
 
-    int *chfactorysparkroom_entrypoint_1()
-    {
-        return &D_8080115C_chfactorysparkroom;
-    }
-
-    extern void _chswitch_entrypoint_6();
-    extern void func_80101870();
-    f32 D_80801060_chfactorysparkroom[4] = {1.746733e-39f, 2.048407e-39f, 1.194184e-39f,
-                                            2.8101662e-38f};
-    f32 D_80801070_chfactorysparkroom[3] = {1.746733e-39f, 2.059617e-39f, 0.0f};
-    SparkVec D_8080107C_chfactorysparkroom = {0.0f, 0.0f, 0.0f};
-    SparkVec D_80801088_chfactorysparkroom = {3.57e-43f, 3.57e-43f, 3.57e-43f};
-    SparkRoomColor D_80801094_chfactorysparkroom = {3.57e-43f, 3.57e-43f, 3.57e-43f};
-    u8 D_808010A0_chfactorysparkroom[8] = {0x44, 0x5A, 0xC0, 0x0, 0x44, 0xD4, 0x80, 0x0};
-    f32 D_808010A8_chfactorysparkroom[4][3] = {875.0f,  5e+02f, 875.0f, 875.0f,  5e+02f, -875.0f,
-                                               -875.0f, 5e+02f, 875.0f, -875.0f, 5e+02f, -875.0f};
-    f32 D_808010D8_chfactorysparkroom[3] = {0.0f, 0.0f, 0.0f};
-    SparkRoomBlendColor D_808010E4_chfactorysparkroom = {0x0, 0x0, 0x0};
-    SparkRoomBlendColor D_808010F0_chfactorysparkroom = {0xFF, 0xFF, 0xFF};
-    FsrTbl D_808010FC_chfactorysparkroom = {0xFF, 0xFF, 0xFF};
-    int D_80801108_chfactorysparkroom[18] = {0x1580413,
-                                             0x6B90001,
-                                             0x0,
-                                             (u32) func_8080013C_chfactorysparkroom,
-                                             (u32) func_80105834,
-                                             (u32) func_80800838_chfactorysparkroom,
-                                             0x0,
-                                             0x0,
-                                             0x0,
-                                             0x20400,
-                                             (u32) func_80800D30_chfactorysparkroom,
-                                             (u32) func_80108ED0,
-                                             0x2100000,
-                                             (u32) func_80800000_chfactorysparkroom,
-                                             (u32) func_80107C2C,
-                                             -0x7FFFFC00,
-                                             (u32) func_80800D90_chfactorysparkroom,
-                                             0x0};
-    u8 D_80801150_chfactorysparkroom[12] = {0xC5, 0x1C, 0x40, 0x0, 0x0, 0x0,
-                                            0x0,  0x0,  0x0,  0x0, 0x0, 0x0};
-    int D_8080115C_chfactorysparkroom[21] = {0x34303ED,
-                                             0x8830001,
-                                             -0x7FEE5DE0,
-                                             (u32) _chswitch_entrypoint_6,
-                                             (u32) func_80105834,
-                                             (u32) func_80101870,
-                                             0x0,
-                                             0x0,
-                                             0x0,
-                                             0x8,
-                                             0x0,
-                                             0x0,
-                                             0x0,
-                                             (u32) func_80800E94_chfactorysparkroom,
-                                             (u32) func_80107C2C,
-                                             -0x7FF7D3EE,
-                                             (u32) func_80800EC8_chfactorysparkroom,
-                                             0x0,
-                                             0x0,
-                                             0x0,
-                                             0x0};
+ActorData* chfactorysparkroom_entrypoint_1()
+{
+    return &D_8080115C_chfactorysparkroom;
+}

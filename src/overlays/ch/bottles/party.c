@@ -1,184 +1,131 @@
-// Probably the revival party at Bottles' house: guest actors that despawn before the quiz or
-// after Hag 1, start a dialog when the player comes near, and coloured cycling point lights.
-#include "common.h"
+#include "ch/bottles/party.h"
 
-extern void *D_80800410_chbottlesparty;
-extern int D_80800458_chbottlesparty[];
-extern u8 D_808004A0_chbottlesparty[];
-extern u8 D_808004B0_chbottlesparty[];
-extern s32 D_808004CC_chbottlesparty[][3];
-extern s32 D_808004FC_chbottlesparty[];
-extern s32 D_80800508_chbottlesparty[];
-extern f32 func_800F0F9C(f32, f32);
-extern f32 func_800F3780(f32, s32 *, s32);
-extern int func_800F3214(s32 *, s32 *, s32 *, f32);
-extern f32 time_getDelta(void);
-extern f32 rand_fBounded(f32, f32);
-extern void func_800C8E54(s32, f32, f32);
-int func_80800138_chbottlesparty();
-void func_80800170_chbottlesparty();
+void func_80800138_chbottlesparty(Actor* arg0);
+void func_80800170_chbottlesparty(Actor* arg0);
+void func_8080022C_chbottlesparty(Actor* arg0);
 
-int chbottlesparty_entrypoint_0()
+void func_8080005C_chbottlesparty(Actor* arg0);
+void func_80800018_chbottlesparty(Actor* arg0);
+s32 func_8080009C_chbottlesparty(Actor* arg0, s32 msg, s32 arg2);
+void func_80800330_chbottlesparty(Actor* arg0);
+void func_80800234_chbottlesparty(Actor* arg0);
+s32 func_808003E4_chbottlesparty(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800410_chbottlesparty = {172, 1272, 0x781, 1, NULL, func_8080005C_chbottlesparty, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_80800018_chbottlesparty,
+    func_80107C2C, {{-32760, 9218}}, func_8080009C_chbottlesparty, 0, 0};
+ActorData D_80800458_chbottlesparty = {344, 1273, 0, 1, NULL, func_80800330_chbottlesparty, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800234_chbottlesparty, func_80107C2C,
+    {{-32768, 9218}}, func_808003E4_chbottlesparty, 0, 0};
+f32 D_808004A0_chbottlesparty[4] = {267.0f, 267.0f, 267.0f, 133.5f};
+s32 D_808004B0_chbottlesparty[7] = {0x67C01F4, 0x154E0000, 1537, 0, 0xF0000, 0xC0000, 0x2000000};
+s32 D_808004CC_chbottlesparty[4][3] = {{255, 0, 0}, {0, 255, 0}, {0, 0, 255}, {255, 255, 0}};
+s32 D_808004FC_chbottlesparty[3] = {32, 32, 32};
+s32 D_80800508_chbottlesparty[6] = {0, 0, 0x3F000000, 0x3F800000, 0x3F800000, 0};
+
+ActorData* chbottlesparty_entrypoint_0()
 {
     return &D_80800410_chbottlesparty;
 }
-
-int chbottlesparty_entrypoint_1()
+ActorData* chbottlesparty_entrypoint_1()
 {
     return &D_80800458_chbottlesparty;
 }
-
-s32 func_80800018_chbottlesparty(s32 actor)
+void func_80800018_chbottlesparty(Actor* arg0)
 {
-    if (flag_getValue(0x3B) == 0) {
-        actor_mark_delete(actor);
+    if (!flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY)) {
+        actor_mark_delete(arg0);
     } else {
-        func_8010A800(actor, 0);
+        func_8010A800(arg0, 0);
     }
 }
 
-void func_8080022C_chbottlesparty();
-
-void func_8080005C_chbottlesparty(u8 *actor)
+void func_8080005C_chbottlesparty(Actor* arg0)
 {
-    func_8080022C_chbottlesparty();
-    if (((u32) (u16) *(u16 *) ((char *) actor + 0x72) >> 0xA) == 1) {
-        func_80800170_chbottlesparty(actor);
+    func_8080022C_chbottlesparty(arg0);
+    if (arg0->unk70_10 == 1) {
+        func_80800170_chbottlesparty(arg0);
     }
 }
 
-s32 func_8080009C_chbottlesparty(Actor *actor, s32 msg, s32 param_2)
+s32 func_8080009C_chbottlesparty(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x2E:
-            *(f32 *) &actor->actorData[4] = 6.0f;
-            func_80101FDC(actor, 1);
+            ((f32*)arg0->actorData)[4] = 6.0f;
+            func_80101FDC(arg0, 1);
             break;
+
         case 0x52:
-            _gcdialogcamera_entrypoint_3(D_808004A0_chbottlesparty, *(s32 *) &actor->scale);
+            _gcdialogcamera_entrypoint_3(D_808004A0_chbottlesparty, arg0->scale);
             break;
+
         case 0x95:
-            func_80800138_chbottlesparty(actor);
+            func_80800138_chbottlesparty(arg0);
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-// Message 0x95 (init): only for guests with world index 0x32 (unk74_7).
-int func_80800138_chbottlesparty(actor)
-Actor *actor;
+void func_80800138_chbottlesparty(Actor* arg0)
 {
-    if (((u32) *(u16 *) ((char *) actor + 0x76) >> 7) == 0x32) {
-        func_80103140(actor, 0x653, 0);
+    if (arg0->unk74_7 == 0x32) {
+        func_80103140(arg0, 0x653, 0);
     }
 }
 
-// Guest dialog: before the quiz (FLAG2_67C unset) starts the idle dialog; afterwards triggers 0x154F when the player is near.
-void func_80800170_chbottlesparty(actor) Actor *actor;
+void func_80800170_chbottlesparty(Actor* arg0)
 {
-    if (!flag_getValue(0x43)) {
-        if (!flag_getValue(0x67C))
-            _subaddiedialog_entrypoint_7(actor, actor->position, D_808004B0_chbottlesparty);
-        else if (character_includedInTransformMask(character_getActiveIndex(), 0x601) && func_8010CAC0(actor->position, 500) &&
-                 timer_reachedZero_dupe((f32 *) &actor->actorData[4])) {
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x154F, 4, 0, 15);
-            func_80101FDC(actor, 2);
+    if (!flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1)) {
+        if (!flag_getValue(FLAG2_67C_UNK)) {
+            _subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, D_808004B0_chbottlesparty);
+        } else if (character_includedInTransformMask(character_getActiveIndex(), 0x601) && func_8010CAC0(arg0->position, 0x1F4) && timer_reachedZero_dupe(&((f32*)arg0->actorData)[4])) {
+            _subaddiedialog_entrypoint_11(arg0->unk0, 0x154F, 4, NULL, 0xF);
+            func_80101FDC(arg0, 2);
         }
     }
 }
 
-void func_8080022C_chbottlesparty(s32 arg0)
+void func_8080022C_chbottlesparty(Actor* arg0)
 {
 }
-
-// Despawns unless the Tower of Tragedy is finished and Hag 1 is alive; otherwise creates the point light.
-void func_80800234_chbottlesparty(Actor *actor)
+void func_80800234_chbottlesparty(Actor* arg0)
 {
-    if (!flag_getValue(0x3B) || flag_getValue(0x43)) {
-        actor_mark_delete(actor);
+    if (!flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY) || flag_getValue(FLAG_043_PROGRESS_DEFEATED_HAG_1)) {
+        actor_mark_delete(arg0);
     } else {
-        *(f32 *) &actor->actorData[5] = rand_fBounded(0.4f, 0.6f);
-        actor->unk58 = rand_fBounded(0.0f, *(f32 *) &actor->actorData[5]);
-        actor->unk6C_0 = actor->unk74_7 - 0x32;
-        if (actor->unk6C_0 >= 5) {
-            actor->unk6C_0 = 0;
+        ((f32*)arg0->actorData)[5] = rand_fBounded(0.4f, 0.6f);
+        arg0->unk58 = rand_fBounded(0.0f, ((f32*)arg0->actorData)[5]);
+        arg0->unk6C_0 = arg0->unk74_7 - 0x32;
+        if (arg0->unk6C_0 >= 5) {
+            arg0->unk6C_0 = 0;
         }
-        actor->actorData[4] = func_800C8A98();
-        func_800C8E54(actor->actorData[4], actor->scale * 300.0f, actor->scale * 600.0f);
-        func_800C8CB8(actor->actorData[4], actor->position);
+        arg0->actorData[4] = func_800C8A98();
+        func_800C8E54(arg0->actorData[4], arg0->scale * 300.0f, arg0->scale * 600.0f);
+        func_800C8CB8(arg0->actorData[4], arg0->position);
     }
 }
 
-// Cycles the light colour through the palette indexed by the actor param.
-void func_80800330_chbottlesparty(Actor *actor)
+void func_80800330_chbottlesparty(Actor* arg0)
 {
     s32 color[3];
-    Vec3f light_pos;
-    s32 pad0;
-    f32 blend;
-    if (actor->actorData[4] != 0) {
-        blend = func_800F3780(func_800F0F9C(actor->unk58, *(f32 *) &actor->actorData[5]),
-                                D_80800508_chbottlesparty, 3);
-        func_80103DFC(actor, light_pos.f);
-        func_800F3214(color, D_808004FC_chbottlesparty,
-                      D_808004CC_chbottlesparty[actor->unk6C_0], blend);
-        func_800C8E84(actor->actorData[4], color);
-        actor->unk58 += time_getDelta();
+    f32 pos[3];
+    f32 pad;
+    f32 t;
+
+    if (arg0->actorData[4] != 0) {
+        t = func_800F3780(func_800F0F9C(arg0->unk58, ((f32*)arg0->actorData)[5]), D_80800508_chbottlesparty, 3);
+        func_80103DFC(arg0, pos);
+        func_800F3214(color, D_808004FC_chbottlesparty, D_808004CC_chbottlesparty[arg0->unk6C_0], t);
+        func_800C8E84(arg0->actorData[4], (u32*)color);
+        arg0->unk58 += time_getDelta();
     }
 }
 
-s32 func_808003E4_chbottlesparty(s32 actor, s32 msg, s32 param_2)
+s32 func_808003E4_chbottlesparty(Actor* arg0, s32 msg, s32 arg2)
 {
-    return 0;
+    return FALSE;
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-void *D_80800410_chbottlesparty = (void *) 0x00AC04F8;
-static u32 D_80800410_chbottlesparty_rest[17] = {0x7810001,
-                                                 0x0,
-                                                 (u32) func_8080005C_chbottlesparty,
-                                                 (u32) func_80105834,
-                                                 (u32) func_80101870,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0,
-                                                 0x804,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0,
-                                                 (u32) func_80800018_chbottlesparty,
-                                                 (u32) func_80107C2C,
-                                                 0x80082402,
-                                                 (u32) func_8080009C_chbottlesparty,
-                                                 0x0};
-int D_80800458_chbottlesparty[18] = {0x15804F9,
-                                     0x1,
-                                     0x0,
-                                     (u32) func_80800330_chbottlesparty,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x4,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80800234_chbottlesparty,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFDBFE,
-                                     (u32) func_808003E4_chbottlesparty,
-                                     0x0};
-u8 D_808004A0_chbottlesparty[16] = {0x43, 0x85, 0x80, 0x0, 0x43, 0x85, 0x80, 0x0,
-                                    0x43, 0x85, 0x80, 0x0, 0x43, 0x5,  0x80, 0x0};
-u8 D_808004B0_chbottlesparty[28] = {0x6, 0x7C, 0x1, 0xF4, 0x15, 0x4E, 0x0, 0x0, 0x0, 0x0,
-                                    0x6, 0x1,  0x0, 0x0,  0x0,  0x0,  0x0, 0xF, 0x0, 0x0,
-                                    0x0, 0xC,  0x0, 0x0,  0x2,  0x0,  0x0, 0x0};
-s32 D_808004CC_chbottlesparty[4][3] = {0xFF, 0x0, 0x0,  0x0,  0xFF, 0x0,
-                                       0x0,  0x0, 0xFF, 0xFF, 0xFF, 0x0};
-s32 D_808004FC_chbottlesparty[3] = {0x20, 0x20, 0x20};
-s32 D_80800508_chbottlesparty[6] = {0x0, 0x0, 0x3F000000, 0x3F800000, 0x3F800000, 0x0};

@@ -1,0 +1,42 @@
+#ifndef __SU_EXPRESSMORPH_H__
+#define __SU_EXPRESSMORPH_H__
+
+#include "common.h"
+#include "core2/1E875C0.h"
+#include "core2/1E8BFE0.h"
+#include "core2/1EAEB40.h"
+#include "core2/1EB2840.h"
+#include "core2/1EDCA30.h"
+#include "db/morph.h"
+
+typedef struct {
+    /* 0x00 */ s16 id;
+    /* 0x04 */ f32 target[4];
+    /* 0x14 */ f32 delay[4];
+} ExpressMorphFrame;
+
+typedef struct {
+    /* 0x00 */ ExpressMorphFrame* frames;
+    /* 0x04 */ s16 id;
+    /* 0x06 */ u8 frameCount;
+    /* 0x07 */ u8 valueCount;
+    /* 0x08 */ u8 flags;
+} ExpressMorphInfo;
+
+typedef struct {
+    /* 0x00 */ s16 id;
+    /* 0x02 */ s16 index;
+    /* 0x04 */ u8 pad4;
+    /* 0x05 */ u8 frame;
+    /* 0x06 */ u8 unk6;
+    /* 0x08 */ f32 values[1];
+} ExpressMorph;
+
+s32 _suexpressmorph_entrypoint_0(s16);
+void _suexpressmorph_entrypoint_1(ExpressMorph*);
+void _suexpressmorph_entrypoint_2(ExpressMorph*, Actor*);
+void _suexpressmorph_entrypoint_3(ExpressMorph*, s16);
+void _suexpressmorph_entrypoint_4(ExpressMorph*, s32);
+void _suexpressmorph_entrypoint_5(ExpressMorph*, s16);
+
+#endif

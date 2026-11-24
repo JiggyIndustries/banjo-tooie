@@ -1,148 +1,148 @@
-// Actor message dispatch: sends a message to one actor, all actors, by type id, by radius or to
-// prop-attached actors near a point, plus small global mailbox registers for replies.
 #include "core2/1EDA900.h"
 
-extern s32 D_80135A70;
-extern float D_80135A7C;
-typedef struct {
-    u8 pad_0[0x74];
-    u32 pad_74_0 : 3;
-    u32 msg_enabled : 1;
-    u32 pad_74_4 : 28;
-} Actor108C;
-extern s32 *func_80081D34(s32 *);
-extern s32 func_80081D80(s32 *);
-extern s32 *actor_getActorData(Actor *);
-extern s32 func_800819B4(s32 *, s32);
-extern Actor *func_80106790(Unk80132ED0 *);
-extern Actor *actorList_getLast();
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
+extern f32 D_80135A70[3];
+extern f32 D_80135A7C;
+extern void* D_80135A80;
+
 typedef struct {
     Unk80132ED0 *prop;
     s32 unk_4;
     u32 flags;
 } Entry1013;
-extern void **func_800BE3F8(void);
-extern void *func_800BDC44(void);
-extern s32 func_800BDC5C(void);
-extern Entry1013 *func_800E9E88();
-extern Unk80132ED0 *D_80135A80;
 
-// Mailbox registers (vec3, float, pointer): message handlers use them to return
-// data to the sender.
-int func_80101010(s32 vec)
+s32 func_800819B4_2arg(Syscall *, s32);
+void **func_800BE3F8_noarg(void);
+
+void func_80101010(f32* arg0)
 {
-    s32 vec_copy;
-    // Matching: the | 0 copy is needed for the match.
-    vec_copy = vec | 0;
-    ml_vec3f_copy(&D_80135A70, vec_copy);
+    ml_vec3f_copy(D_80135A70, arg0);
 }
 
-void func_80101038(s32 vec)
+void func_80101038(f32* arg0)
 {
-    ml_vec3f_copy(vec, &D_80135A70);
+    ml_vec3f_copy(arg0, D_80135A70);
 }
 
-void func_8010105C(f32 value)
-{
-    D_80135A7C = value;
+void func_8010105C(f32 arg0) {
+    D_80135A7C = arg0;
 }
 
-float func_80101068()
-{
+f32 func_80101068(void) {
     return D_80135A7C;
 }
 
-void func_80101074(s32 value)
-{
-    D_80135A80 = value;
+void func_80101074(void* arg0) {
+    D_80135A80 = arg0;
 }
 
-Unk80132ED0 *func_80101080()
+void* func_80101080()
 {
     return D_80135A80;
 }
 
 // Calls the actor type's message handler (ActorInfo+0x40) with (msg, arg).
 // Returns -1 when the actor does not accept messages.
-s32 event_sendToActor(Actor *actor, s32 msg, s32 arg)
+s32 event_sendToActor(Actor* actor, ActorEventId msg, s32 arg)
 {
-    s32 *info;
+    ActorData *info;
     s32 result;
     s32 unk_0;
-    s32 *ovl;
+    s32 ovl;
 
-    if (((Actor108C *) actor)->msg_enabled) {
-        ovl = func_80081D34(*(s32 **) ((char *) actor + 0x10));
+    if (actor->unk74_28) {
+        ovl = func_80081D34(actor->pointerToSyscallEntry);
         if (ovl != 0) {
             unk_0 = func_80081D80(ovl);
         } else {
             unk_0 = 0;
         }
         info = actor_getActorData(actor);
-        result =
-            (*(s32(**)(Actor *, s32, s32))((char *) info + 0x40))(actor, msg, arg);
+        result = info->eventHandler(actor, msg, arg);
         if (ovl != 0 && unk_0 == 0 && result <= 0) {
-            func_800819B4(*(s32 **) ((char *) actor + 0x10), result);
+            func_800819B4_2arg((Syscall *) actor->pointerToSyscallEntry, result);
         }
         return result;
     }
     return -1;
 }
 
-s32 func_8010114C(s32 prop, s32 msg, s32 arg)
+s32 func_8010114C(Unk80132ED0* prop, ActorEventId msg, s32 arg)
 {
-    return event_sendToActor(func_80106790((Unk80132ED0 *) prop), msg, arg);
+    return event_sendToActor(func_80106790(prop), msg, arg);
 }
 
-// Sends msg to all actors with the given type id; returns the first positive reply.
-s32 event_sendToActorsOfType(s32 actor_id, s32 msg, s32 arg)
+s32 event_sendToActorsOfType(s32 propId, ActorEventId eventId, s32 arg2)
 {
-    Actor *actor;
-    s32 iter;
-    s32 result = 0;
-    s32 reply;
-    for (actor = actorList_getLast(&iter); actor; actor = actorList_getNext(&iter)) {
-        if (!actor->unk64_17 && ((*(u32 *) ((u8 *) actor + 0x6C) << 11) >> 20) == actor_id) {
-            reply = event_sendToActor(actor, msg, arg);
-            if (reply > 0 && !result)
-                result = reply;
+    Actor* actorToCheck;
+    s32 LastIndex;
+    s32 temp_v0;
+    s32 var_s0;
+
+    var_s0 = 0;
+    actorToCheck = actorList_getLast(&LastIndex);
+    //Loop through the actors to find matching propIds to send events to
+    while (actorToCheck != NULL)
+    {
+        if (!(actorToCheck->unk64_17) && (propId == actorToCheck->unk6C_9))
+        {
+            //Send the event to the actor's event handler
+            temp_v0 = event_sendToActor(actorToCheck, eventId, arg2);
+            if ((temp_v0 > 0) && (var_s0 == 0))
+            {
+                var_s0 = temp_v0;
+            }
         }
+        //Get the next Actor in the list
+        actorToCheck = actorList_getNext(&LastIndex);
+    }
+    return var_s0;
+}
+
+s32 func_80101238(s32 eventId, s32 arg2)
+{
+    Actor* actor;
+    s32 index;
+    s32 ret;
+    s32 result;
+
+    result = 0;
+    actor = actorList_getLast(&index);
+    while (actor != NULL)
+    {
+        if (!(actor->unk64_17))
+        {
+            ret = event_sendToActor(actor, eventId, arg2);
+            if ((ret > 0) && (result == 0))
+            {
+                result = ret;
+            }
+        }
+        actor = actorList_getNext(&index);
     }
     return result;
 }
 
-// Sends msg to all actors; returns the first positive reply.
-s32 func_80101238(s32 msg, s32 arg)
+s32 func_801012D0(f32* position, f32 radius, s32 eventId, s32 arg2)
 {
-    Actor *actor;
-    s32 iter;
-    s32 result = 0;
-    s32 reply;
-    for (actor = actorList_getLast(&iter); actor; actor = actorList_getNext(&iter)) {
-        if (!actor->unk64_17) {
-            reply = event_sendToActor(actor, msg, arg);
-            if (reply > 0 && !result)
-                result = reply;
-        }
-    }
-    return result;
-}
+    Actor* actor;
+    s32 index;
+    s32 ret;
+    s32 result;
 
-// Sends msg to all actors within radius of pos; returns the first positive reply.
-s32 func_801012D0(f32 *pos, f32 radius, s32 msg, s32 arg)
-{
-    Actor *actor;
-    s32 iter;
-    s32 result = 0;
-    s32 reply;
+    result = 0;
     radius *= radius;
-    for (actor = actorList_getLast(&iter); actor; actor = actorList_getNext(&iter)) {
-        if (!actor->unk64_17 && ml_vec3f_distance_sq(actor->position, pos) < radius) {
-            reply = event_sendToActor(actor, msg, arg);
-            if (reply > 0 && !result)
-                result = reply;
+    actor = actorList_getLast(&index);
+    while (actor != NULL)
+    {
+        if (!(actor->unk64_17) && (ml_vec3f_distance_sq(actor->position, position) < radius))
+        {
+            ret = event_sendToActor(actor, eventId, arg2);
+            if ((ret > 0) && (result == 0))
+            {
+                result = ret;
+            }
         }
+        actor = actorList_getNext(&index);
     }
     return result;
 }
@@ -160,15 +160,15 @@ s32 func_801013A8(f32 *pos, s32 msg, s32 arg)
     f32 dist_sq;
     Entry1013 *cube_end;
     Unk80132ED0 *prop;
-    cubes = func_800BE3F8();
+    cubes = func_800BE3F8_noarg();
     result = 0;
     for (; *cubes; cubes++) {
         entry = func_800E9E88(*cubes);
         entry_end = func_800E9EB4(*cubes);
         for (; entry < entry_end; entry++) {
             if ((entry->flags & 1) &&
-                (prop = entry->prop, *(u16 *) ((u8 *) prop + 0x18) & 1)) {
-                reply = func_8010114C((s32) prop, msg, arg);
+                (prop = entry->prop, prop->unk18_16)) {
+                reply = func_8010114C(prop, msg, arg);
                 if (reply > 0 && !result)
                     result = reply;
             }
@@ -179,7 +179,7 @@ s32 func_801013A8(f32 *pos, s32 msg, s32 arg)
     cube_end = func_800E9EB4(cube);
     for (; entry < cube_end; entry++) {
         if ((entry->flags & 1) &&
-            (prop = entry->prop, *(u16 *) ((u8 *) prop + 0x18) & 1)) {
+            (prop = entry->prop, prop->unk18_16)) {
             actor = func_80106790(prop);
             dist_sq = ml_vec3f_distance_sq(actor->position, pos);
             if (dist_sq < (1.5f * func_800BDC5C()) * (func_800BDC5C() * 1.5f)) {

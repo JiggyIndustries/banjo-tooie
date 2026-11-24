@@ -1,102 +1,77 @@
-// Probably the Hailfire Peaks Lava Side columns: they rise from -400 to 0 during cutscene 0x4E
-// with sounds, moving a map-mesh part along, and stay up afterwards (FLAG_390).
-#include "common.h"
+#include "ch/lava/columns.h"
 
-extern u8 D_80800250_chlavacolumns[];
-extern u8 D_80800258_chlavacolumns[];
-extern f32 time_getDelta(void);
-extern int D_80800260_chlavacolumns[];
-s32 func_80800200_chlavacolumns(s32 param_0, f32 param_1);
-extern void func_800EDCB8(s32, f32);
+s32 func_80800200_chlavacolumns(Actor* arg0, f32 arg1);
 
-void func_80800000_chlavacolumns(u8 *actor)
+void func_8080014C_chlavacolumns(Actor* arg0);
+void func_80800000_chlavacolumns(Actor* arg0);
+s32 func_80800044_chlavacolumns(Actor* arg0, s32 msg, s32 arg2);
+
+u32 D_80800250_chlavacolumns[2] = {0x1304AD, 0x20000};
+s32 D_80800258_chlavacolumns[2] = {0x1304C7, 0x20000};
+ActorData D_80800260_chlavacolumns = {344, 639, 0x95F, 1, NULL, func_8080014C_chlavacolumns, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800000_chlavacolumns, func_80107C2C,
+    {{-32768, 11778}}, func_80800044_chlavacolumns, 0, 0};
+
+void func_80800000_chlavacolumns(Actor* arg0)
 {
-    func_80800200_chlavacolumns(actor, -400.0f);
-    ml_vec3f_clear(actor + 4);
-    *(f32 *) (actor + 8) = -400.0f;
-    func_80103014(actor);
+    func_80800200_chlavacolumns(arg0, -400.0f);
+    ml_vec3f_clear(arg0->position);
+    arg0->position[1] = -400.0f;
+    func_80103014(arg0);
 }
 
-s32 func_80800044_chlavacolumns(Actor *actor, s32 message, s32 data)
+s32 func_80800044_chlavacolumns(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (message == 0x95) {
+    if (msg == 0x95) {
         if (_glcutDll_entrypoint_19(0x4E)) {
-            actor->unk64_16 = 1;
-            actor->position[1] = -400.0f;
-            func_80103110(actor, 1);
-            func_80102FE8(actor, 0);
-            _subaddieDll_entrypoint_0(actor);
-            func_80101FDC(actor, 2);
-            func_80800200_chlavacolumns(actor, -400.0f);
-            _capod_entrypoint_13(actor->unk0, 0, 0x1A, 0x910);
-        } else if (flag_getValue(0x390)) {
-            actor->position[1] = 0.0f;
-            func_80101FDC(actor, 3);
-            func_80800200_chlavacolumns(actor, 0.0f);
+            arg0->position[1] = -400.0f;
+            arg0->unk64_16 = TRUE;
+            func_80103110(arg0, 1);
+            func_80102FE8(arg0, 0);
+            _subaddieDll_entrypoint_0(arg0);
+            func_80101FDC(arg0, 2);
+            func_80800200_chlavacolumns(arg0, -400.0f);
+            _capod_entrypoint_13(arg0->unk0, NULL, 0x1A, 0x910);
+        } else if (flag_getValue(FLAG_390_UNK)) {
+            arg0->position[1] = 0.0f;
+            func_80101FDC(arg0, 3);
+            func_80800200_chlavacolumns(arg0, 0.0f);
         } else {
-            actor->position[1] = -400.0f;
-            func_80800200_chlavacolumns(actor, -400.0f);
+            arg0->position[1] = -400.0f;
+            func_80800200_chlavacolumns(arg0, -400.0f);
         }
-        func_80103014(actor);
-        return 1;
+        func_80103014(arg0);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-// Per-frame: during the cutscene the column rises to y = 0.
-void func_8080014C_chlavacolumns(Actor *actor)
+void func_8080014C_chlavacolumns(Actor* arg0)
 {
-    if (actor->unk70_10 == 2) {
-        _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80800250_chlavacolumns);
-        actor->position[1] += 100.0f * time_getDelta();
-        if (actor->position[1] > 0.0f) {
-            actor->position[1] = 0.0f;
-            func_80101FDC(actor, 3);
-            _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800258_chlavacolumns);
-            func_80103110(actor, 0);
+    if (arg0->unk70_10 == 2) {
+        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800250_chlavacolumns);
+        arg0->position[1] += 100.0f * time_getDelta();
+        if (0.0f < arg0->position[1]) {
+            arg0->position[1] = 0.0f;
+            func_80101FDC(arg0, 3);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800258_chlavacolumns);
+            func_80103110(arg0, 0);
         }
     }
 }
 
-s32 func_80800200_chlavacolumns(s32 actor, f32 offset_y)
+s32 func_80800200_chlavacolumns(Actor* arg0, f32 arg1)
 {
-    s32 mesh;
+    void* obj = _idworld_entrypoint_3(0x190);
 
-    mesh = _idworld_entrypoint_3(0x190);
-    if (mesh) {
-        func_800EDCB8(mesh, offset_y);
-        return 1;
+    if (obj != NULL) {
+        func_800EDCB8(obj, arg1);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-int chlavacolumns_entrypoint_0(void)
+ActorData* chlavacolumns_entrypoint_0()
 {
-    return (int) &D_80800260_chlavacolumns;
+    return &D_80800260_chlavacolumns;
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-u8 D_80800250_chlavacolumns[8] = {0x0, 0x13, 0x4, 0xAD, 0x0, 0x2, 0x0, 0x0};
-u8 D_80800258_chlavacolumns[8] = {0x0, 0x13, 0x4, 0xC7, 0x0, 0x2, 0x0, 0x0};
-int D_80800260_chlavacolumns[20] = {0x158027F,
-                                    0x95F0001,
-                                    0x0,
-                                    (u32) func_8080014C_chlavacolumns,
-                                    (u32) func_80105834,
-                                    (u32) func_80101870,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    (u32) func_80800000_chlavacolumns,
-                                    (u32) func_80107C2C,
-                                    -0x7FFFD1FE,
-                                    (u32) func_80800044_chlavacolumns,
-                                    0x0,
-                                    0x0,
-                                    0x0};

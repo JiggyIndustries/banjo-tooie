@@ -1,0 +1,33 @@
+#ifndef __CH_NASTYCAVEMEN_H__
+#define __CH_NASTYCAVEMEN_H__
+
+#include "common.h"
+#include "core2/1E691A0.h"
+#include "core2/1EB3750.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EBA250.h"
+#include "core2/1EC3810.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ECD170.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDDC40.h"
+#include "core2/1EDED00.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE5DF0.h"
+#include "ca/pod.h"
+#include "ch/bad/shad.h"
+#include "gc/cubesearch.h"
+#include "gc/goto.h"
+#include "gl/cutDll.h"
+#include "gs/propctrl.h"
+#include "pl/su.h"
+#include "su/baddieaudioquick.h"
+#include "su/baddiedialog.h"
+#include "su/deflect.h"
+#include "su/expression.h"
+
+#endif

@@ -1,95 +1,56 @@
-// Probably a breakable door in Glitter Gulch Mine blown open by a linked TNT box: spawns debris,
-// sets flag 0x85 and stays destroyed.
-#include "common.h"
+#include "ch/tnt/minecelldoor.h"
 
-extern int D_80800140_chtntminecelldoor[];
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-void func_808000F4_chtntminecelldoor();
+void func_808000F4_chtntminecelldoor(Actor* arg0);
 
-void *chtntminecelldoor_entrypoint_0()
+void func_8080000C_chtntminecelldoor(Actor* arg0);
+s32 func_80800034_chtntminecelldoor(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800140_chtntminecelldoor = {172, 331, 0x6AB, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
+    0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chtntminecelldoor, func_80107C2C,
+    {{-32760, 11266}}, func_80800034_chtntminecelldoor, 0, 0};
+s32 D_80800188_chtntminecelldoor[18] = {0x310001D, 0x9DD002B, 0x8000A00, 0x220200,
+    0x2800600, 0x8000015, 0x26, 0x190000, 0x7002D, 0x320050, 0x20DEA7, 0x71C0000A,
+    0xFFCE0019, 0xFFCE0032, 0x280032, 0x31A0000, 0, 0};
+
+ActorData* chtntminecelldoor_entrypoint_0()
 {
     return &D_80800140_chtntminecelldoor;
 }
-
-void func_8080000C_chtntminecelldoor(s32 arg)
+void func_8080000C_chtntminecelldoor(Actor* arg0)
 {
-    _subaddiefade_entrypoint_14();
-    func_8010A63C(arg);
+    _subaddiefade_entrypoint_14(arg0);
+    func_8010A63C(arg0);
 }
-
-s32 func_80800034_chtntminecelldoor(Actor *actor, s32 message, s32 unk_2)
+s32 func_80800034_chtntminecelldoor(Actor* arg0, s32 msg, s32 arg2)
 {
     f32 pos[3];
-    switch (message) {
-        case 5:
-            ml_vec3f_copy(pos, actor->position);
-            ml_translateAngleDist(pos, actor->rotation[1], 100.0f);
-            pos[1] += 25.0f;
-            _chexploder_entrypoint_3(actor, pos, 40);
-            break;
-        case 0x90:
-            func_808000F4_chtntminecelldoor(actor);
-            break;
-        case 0x95:
-            _chtntdetonator_entrypoint_1(actor, 0x85);
-            break;
-        default:
-            return 0;
+
+    switch (msg)
+    {
+    case 5:
+        ml_vec3f_copy(pos, arg0->position);
+        ml_translateAngleDist(pos, arg0->rotation[1], 100.0f);
+        pos[1] += 25.0f;
+        _chexploder_entrypoint_3(arg0, pos, 0x28);
+        break;
+    case 0x90:
+        func_808000F4_chtntminecelldoor(arg0);
+        break;
+    case EVENT_95_ACTOR_SPAWNED:
+        _chtntdetonator_entrypoint_1(arg0, FLAG_085_UNK);
+        break;
+    default:
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_808000F4_chtntminecelldoor(actor) s32 actor;
+void func_808000F4_chtntminecelldoor(Actor* arg0)
 {
-    s32 exploder_copy;
-    s32 exploder;
+    Actor* exploder;
 
     exploder = func_80106790(func_80101080());
-    exploder_copy = exploder; // Matching: extra copy needed for the match.
-    _chexploder_entrypoint_13(exploder, 1);
-    _chexploder_entrypoint_12(exploder_copy, 0x3C);
-    flag_setValueTrue(0x85);
+    _chexploder_entrypoint_13((s32)exploder, 1);
+    _chexploder_entrypoint_12(exploder, 0x3C);
+    flag_setValueTrue(FLAG_085_UNK);
 }
-
-// TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file, and IDO schedules them differently otherwise.
-extern void func_80102EC0();
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-int D_80800140_chtntminecelldoor[36] = {0xAC014B,
-                                        0x6AB0001,
-                                        0x0,
-                                        (u32) func_80102EC0,
-                                        (u32) func_80105834,
-                                        (u32) func_80101870,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        (u32) func_8080000C_chtntminecelldoor,
-                                        (u32) func_80107C2C,
-                                        -0x7FF7D3FE,
-                                        (u32) func_80800034_chtntminecelldoor,
-                                        0x0,
-                                        0x310001D,
-                                        0x9DD002B,
-                                        0x8000A00,
-                                        0x220200,
-                                        0x2800600,
-                                        0x8000015,
-                                        0x26,
-                                        0x190000,
-                                        0x7002D,
-                                        0x320050,
-                                        0x20DEA7,
-                                        0x71C0000A,
-                                        -0x31FFE7,
-                                        -0x31FFCE,
-                                        0x280032,
-                                        0x31A0000,
-                                        0x0,
-                                        0x0};

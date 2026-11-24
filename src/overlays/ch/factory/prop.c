@@ -1,13 +1,5 @@
-// Probably the big propeller fans of the Grunty Industries basement and repair depot: the rotor
-// spins up and down, one variant blows the player along +x, with engine and whoosh sound loops.
-// Also a door opened by flag 0x18C and a vertex-alpha callback.
 #include "common.h"
-#include "types.h"
-#include "macros.h"
 
-extern int D_80800C20_chfactoryprop[];
-extern void *D_80800C68_chfactoryprop;
-extern int D_80800CB0_chfactoryprop[];
 extern void _subaddiefade_entrypoint_14(void);
 extern void func_8010A63C(void *param_0);
 typedef struct {
@@ -51,7 +43,6 @@ extern s32 func_801065A4(ChFactoryProp *param_0);
 extern void _chfactoryprop_entrypoint_3(void);
 extern Actor *func_80106790(Unk80132ED0 *);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern u8 D_80800D24_chfactoryprop[];
 extern s32 func_800DB9B0(void);
 extern void activePlayer_getCoords(f32 *);
 extern void func_800E3980(f32 *);
@@ -63,11 +54,8 @@ extern void func_800C3058();
 extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
 extern void _chdoormake_entrypoint_6(Actor *, f32);
 extern void func_800907C0(f32 *);
-extern u8 D_80800CF8_chfactoryprop[];
 extern f32 func_800F15F8(f32, f32, f32);
 extern void ml_translateAngleDist(f32 *, f32, f32);
-extern u8 D_80800D08_chfactoryprop[];
-extern u8 D_80800D14_chfactoryprop[];
 extern f32 rand_fBounded(f32, f32);
 extern void func_800C31DC(s32, f32);
 extern void func_800C4B64(f32);
@@ -75,22 +63,48 @@ extern s32 func_800D9154(f32 *, f32);
 void func_80800988_chfactoryprop();
 void func_80800324_chfactoryprop();
 void func_80800674_chfactoryprop();
+extern void func_80105834();
+extern void func_80101870();
+extern void func_80107C2C();
+extern void _chdoor_entrypoint_0();
+extern void _chdoor_entrypoint_1();
 
-int chfactoryprop_entrypoint_0()
+void func_80800070_chfactoryprop(ChFactoryProp *prop);
+void func_808001D8_chfactoryprop(u8 *prop);
+void func_80800024_chfactoryprop(void *prop);
+s32 func_80800214_chfactoryprop(u8 *prop, s32 msg, s32 param_2);
+void func_80800B44_chfactoryprop(Actor *door);
+
+ActorData D_80800C20_chfactoryprop = {791, 946, 0x744, 1, NULL, func_80800070_chfactoryprop, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 5120}}, func_808001D8_chfactoryprop, NULL, 0, 0, func_80800024_chfactoryprop,
+    func_80107C2C, {{-32760, 9234}}, func_80800214_chfactoryprop, 0, 0};
+ActorData D_80800C68_chfactoryprop = {792, 947, 0x745, 1, NULL, func_80800070_chfactoryprop, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 17408}}, NULL, NULL, 0, 0, func_80800024_chfactoryprop,
+    func_80107C2C, {{-32760, 9234}}, func_80800214_chfactoryprop, 0, 0};
+ActorData D_80800CB0_chfactoryprop = {172, 1278, 0x887, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    0, 0.0f, 0, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_80800B44_chfactoryprop, func_80107C2C,
+    {{-32760, 11282}}, _chdoor_entrypoint_1, 0, 0};
+u8 D_80800CF8_chfactoryprop[16] = {0x0, 0x13, 0x4, 0xA3, 0x0, 0xA, 0x0, 0xCC,
+                                   0x0, 0x2,  0x0, 0x14, 0x0, 0x0, 0x0, 0x0};
+u8 D_80800D08_chfactoryprop[12] = {0x2, 0x6, 0x0, 0x13, 0x6, 0x35, 0x0, 0x2, 0x0, 0x3, 0x0, 0x0};
+u8 D_80800D14_chfactoryprop[16] = {0x3, 0x6,  0x0, 0x13, 0x3, 0xFF, 0x0, 0x1D,
+                                   0x0, 0x1E, 0x0, 0x2,  0x0, 0x11, 0x0, 0x0};
+u8 D_80800D24_chfactoryprop[28] = {0x2, 0x6, 0x0, 0x13, 0x4, 0xBF, 0x0, 0xA, 0x0, 0xB3,
+                                   0x0, 0x2, 0x0, 0x3,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0,
+                                   0x0, 0x0, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0};
+
+ActorData* chfactoryprop_entrypoint_0()
 {
-    return (int) &D_80800C20_chfactoryprop;
+    return &D_80800C20_chfactoryprop;
 }
-
-int chfactoryprop_entrypoint_1()
+ActorData* chfactoryprop_entrypoint_1()
 {
     return &D_80800C68_chfactoryprop;
 }
-
-int *chfactoryprop_entrypoint_2()
+ActorData* chfactoryprop_entrypoint_2()
 {
     return &D_80800CB0_chfactoryprop;
 }
-
 void func_80800024_chfactoryprop(void *prop)
 {
     char *base;
@@ -350,71 +364,3 @@ void func_80800B44_chfactoryprop(Actor *door)
     if (flag_getValue(0x18C) && !_glcutDll_entrypoint_19(0x45))
         actor_mark_delete(door);
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
-int D_80800C20_chfactoryprop[18] = {0x31703B2,
-                                    0x7440001,
-                                    0x0,
-                                    (u32) func_80800070_chfactoryprop,
-                                    (u32) func_80105834,
-                                    (u32) func_80101870,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x1400,
-                                    (u32) func_808001D8_chfactoryprop,
-                                    0x0,
-                                    0x0,
-                                    (u32) func_80800024_chfactoryprop,
-                                    (u32) func_80107C2C,
-                                    -0x7FF7DBEE,
-                                    (u32) func_80800214_chfactoryprop,
-                                    0x0};
-void *D_80800C68_chfactoryprop = (void *) 0x031803B3;
-static u32 D_80800C68_chfactoryprop_rest[17] = {0x7450001,
-                                                0x0,
-                                                (u32) func_80800070_chfactoryprop,
-                                                (u32) func_80105834,
-                                                (u32) func_80101870,
-                                                0x0,
-                                                0x0,
-                                                0x0,
-                                                0x4400,
-                                                0x0,
-                                                0x0,
-                                                0x0,
-                                                (u32) func_80800024_chfactoryprop,
-                                                (u32) func_80107C2C,
-                                                0x80082412,
-                                                (u32) func_80800214_chfactoryprop,
-                                                0x0};
-int D_80800CB0_chfactoryprop[18] = {0xAC04FE,
-                                    0x8870001,
-                                    0x0,
-                                    (u32) _chdoor_entrypoint_0,
-                                    (u32) func_80105834,
-                                    (u32) func_80101870,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x400,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    (u32) func_80800B44_chfactoryprop,
-                                    (u32) func_80107C2C,
-                                    -0x7FF7D3EE,
-                                    (u32) _chdoor_entrypoint_1,
-                                    0x0};
-u8 D_80800CF8_chfactoryprop[16] = {0x0, 0x13, 0x4, 0xA3, 0x0, 0xA, 0x0, 0xCC,
-                                   0x0, 0x2,  0x0, 0x14, 0x0, 0x0, 0x0, 0x0};
-u8 D_80800D08_chfactoryprop[12] = {0x2, 0x6, 0x0, 0x13, 0x6, 0x35, 0x0, 0x2, 0x0, 0x3, 0x0, 0x0};
-u8 D_80800D14_chfactoryprop[16] = {0x3, 0x6,  0x0, 0x13, 0x3, 0xFF, 0x0, 0x1D,
-                                   0x0, 0x1E, 0x0, 0x2,  0x0, 0x11, 0x0, 0x0};
-u8 D_80800D24_chfactoryprop[28] = {0x2, 0x6, 0x0, 0x13, 0x4, 0xBF, 0x0, 0xA, 0x0, 0xB3,
-                                   0x0, 0x2, 0x0, 0x3,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0,
-                                   0x0, 0x0, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0};

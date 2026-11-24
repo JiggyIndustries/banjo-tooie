@@ -1,234 +1,196 @@
-// Probably the drone "bitten" modes: the player is snapped up, launched or thrown to a target,
-// lands with shake and dust, then dies or gets back up.
-#include "common.h"
-#include "overlays/ba/playerstate.h"
+#include "bs/drone/bitten.h"
 
-extern f32 bastick_getZonePosition(s32);
-extern s32 bastick_getZone(s32);
-extern void baphysics_set_target_horizontal_velocity(s32, f32);
-extern f32 ml_mapNormal_f(f32, f32, f32);
-extern void _badata_entrypoint_4(PlayerState *, s32 *, f32 *);
-extern void baanim_playForDuration_loopSmooth(PlayerState *, s32, f32);
-extern void baphysics_set_vertical_velocity(PlayerState *, f32);
-extern void baphysics_set_gravity(PlayerState *, f32);
-extern void bastick_setZoneMax(PlayerState *, s32, f32);
-extern f32 baphysics_get_vertical_velocity(PlayerState *);
-typedef struct {
-    u8 pad_0[0x191];
-    u8 curve_type;
-} DroneBitten1472;
-extern f32 _bamovegoto_entrypoint_3(void *);
-extern f32 func_80013970(f32);
-extern void func_8008E95C();
-extern void func_800961A0();
-extern void _bsdronebitten_entrypoint_4(void);
-extern void _bsdronebitten_entrypoint_5(void);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern void _bamovegoto_entrypoint_8(void *, f32);
-extern void _bamovegoto_entrypoint_7(void *, f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-typedef struct _AnCtrl AnCtrl;
-extern void func_8009DB04(PlayerState *, s32, f32, s32);
-
-// Sets the horizontal velocity from the stick position.
-void func_80800000_bsdronebitten(s32 player)
+void func_80800000_bsdronebitten(PlayerState* self)
 {
-    f32 stick_pos = bastick_getZonePosition(player);
-    if (bastick_getZone(player) == 0) {
-        baphysics_set_target_horizontal_velocity(player, 0.0f);
-    } else {
-        baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(stick_pos, 30.0f, 500.0f));
+    f32 sp1C;
+
+    sp1C = bastick_getZonePosition(self);
+    if (bastick_getZone(self) == BS_STICK_ZONE_ID_0) {
+        baphysics_set_target_horizontal_velocity(self, 0.0f);
+        return;
+    }
+    baphysics_set_target_horizontal_velocity(self, ml_mapNormal_f(sp1C, 30.0f, 500.0f));
+}
+
+
+void bsdronebitten_entrypoint_0(PlayerState* self)
+{
+    func_8008E95C(self);
+    bastick_popZone(self);
+}
+
+void bsdronebitten_entrypoint_1(PlayerState* self) {
+    f32 sp2C;
+    AssetId sp28;
+
+    _badata_entrypoint_4(self, &sp28, &sp2C);
+    baanim_playForDuration_loopSmooth(self, sp28, sp2C);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    baphysics_set_vertical_velocity(self, 900.0f);
+    baphysics_set_gravity(self, -1200.0f);
+    bastick_pushZone(self);
+    bastick_setZoneMax(self, 0, 0.12f);
+    bastick_setZoneMax(self, 1, 1.0f);
+    func_8008E944(self);
+    func_8009D9D4(self);
+}
+
+void bsdronebitten_entrypoint_2(PlayerState* self)
+{
+    func_80099AA8(self);
+}
+
+void bsdronebitten_entrypoint_3(PlayerState* self) {
+    BanjoStateId nextState;
+    s32 temp;
+    s32 var_t7;
+    nextState = BS_STATE_0_INVALID;
+    func_80800000_bsdronebitten(self);
+    if (character_includedInTransformMask(self->unk184, 0x201) && player_canGripGrab(self))
+    {
+        nextState = BS_STATE_A8_GRIP_GRAB_START;
+    }
+
+    var_t7 = baphysics_get_vertical_velocity(self) < 0.0f;
+
+    if ((func_8008DF8C(self, 0x96) != 0) || (var_t7 && player_inWater(self)))
+    {
+        nextState = _badata_entrypoint_24(self);
+    }
+    bs_setState(self, nextState);
+}
+
+f32 bsdronebitten_entrypoint_4(PlayerState* self, f32 arg1) {
+    f32 temp_f2;
+
+    switch (self->unk190.bytes[1])
+    {
+    case 1:
+        return arg1;
+    case 2:
+        temp_f2 = 1.0f - arg1;
+        return 1.0f - SQ(temp_f2);
+    default:
+        return arg1;
     }
 }
 
-void bsdronebitten_entrypoint_0(s32 player)
+void bsdronebitten_entrypoint_5(PlayerState* self, f32* arg1, f32 arg2)
 {
-    func_8008E95C();
-    bastick_popZone(player);
-}
-
-// Mode 1 enter: snapped up in place.
-void bsdronebitten_entrypoint_1(PlayerState *player)
-{
-    f32 duration;
-    s32 anim_id;
-
-    _badata_entrypoint_4(player, &anim_id, &duration);
-    baanim_playForDuration_loopSmooth(player, anim_id, duration);
-    func_8009FFD8(player, 1, 1, 3, 6);
-    baphysics_set_vertical_velocity(player, 900.0f);
-    baphysics_set_gravity(player, -1200.0f);
-    bastick_pushZone(player);
-    bastick_setZoneMax(player, 0, 0.12f);
-    bastick_setZoneMax(player, 1, 1.0f);
-    func_8008E944(player);
-    func_8009D9D4(player);
-}
-
-void bsdronebitten_entrypoint_2()
-{
-    func_80099AA8();
-}
-
-void bsdronebitten_entrypoint_3(PlayerState *player)
-{
-    s32 next_state;
-    // Matching: unused local is needed for the match.
-    s32 unk_0;
-    s32 falling;
-    next_state = 0;
-    func_80800000_bsdronebitten(player);
-    if (character_includedInTransformMask(player->unk184, 0x201) && player_canGripGrab(player))
-        next_state = 0xA8;
-    falling = baphysics_get_vertical_velocity(player) < 0.0f;
-    if (func_8008DF8C(player, 0x96) || (falling && player_inWater(player)))
-        next_state = _badata_entrypoint_24(player);
-    bs_setState(player, next_state);
-}
-
-// Goto height curve callback: reshapes the progress by curve type.
-f32 bsdronebitten_entrypoint_4(u8 *player, f32 progress)
-{
-    f32 remaining;
-    switch (player[0x191]) {
-        case 1:
-            return progress;
-
-        case 2:
-            remaining = 1.0f - progress;
-            return 1.0f - remaining * remaining;
-
-        default:
-            return progress;
+    switch (self->unk190.bytes[1])
+    {
+    case 1:
+        break;
+    case 2:
+        arg1[1] += func_80013970(arg2 * 180.0f) * _bamovegoto_entrypoint_3(self) * 0.5f;
     }
 }
 
-// Goto arc callback: curve type 2 adds an arc to the height.
-void bsdronebitten_entrypoint_5(DroneBitten1472 *player, f32 *pos, f32 progress)
+void bsdronebitten_entrypoint_6(PlayerState* self)
 {
-    f32 arc_height;
-    switch (player->curve_type) {
-        case 1:
-            break;
+    func_800961A0(self, NULL);
+    func_8008E95C(self);
+    _bafpctrl_entrypoint_19(self);
+}
 
-        case 2:
-            arc_height =
-                (_bamovegoto_entrypoint_3(player) * (func_80013970(progress * 180.0f) * 1.0f)) *
-                0.5f;
-            pos[1] += arc_height;
+void bsdronebitten_entrypoint_7(PlayerState* self) {
+    f32 sp3C;
+    f32 sp38;
+    AssetId sp34;
+    f32 sp28[3];
+
+    _badata_entrypoint_4(self, &sp34, &sp38);
+    baanim_playForDuration_loopSmooth(self, sp34, sp38);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
+    player_getCoords(self, sp28);
+    sp3C = ml_vec3f_distance(sp28, self->unk54->unk34);
+    self->unk190.bytes[1] = self->unk54->unk30;
+    _bamovegoto_entrypoint_0(self);
+    if (self->unk190.bytes[1] == 1)
+    {
+        _bamovegoto_entrypoint_8(self, 2400.0f);
     }
-}
-
-s32 bsdronebitten_entrypoint_6(Actor *player)
-{
-    func_800961A0(player, 0);
-    func_8008E95C(player);
-    _bafpctrl_entrypoint_19(player);
-}
-
-// Mode 2 enter: carried along a goto arc to the target point.
-void bsdronebitten_entrypoint_7(u8 *player)
-{
-    f32 distance;
-    f32 unk_0;
-    s32 anim_id;
-    f32 start_pos[3];
-
-    _badata_entrypoint_4(player, &anim_id, &unk_0);
-    baanim_playForDuration_loopSmooth(player, anim_id, unk_0);
-    func_8009FFD8(player, 1, 1, 3, 2);
-    player_getCoords(player, start_pos);
-    distance = ml_vec3f_distance(start_pos, (f32 *) (*(u8 **) (player + 0x54) + 0x34));
-    player[0x191] = (*(u8 **) (player + 0x54))[0x30];
-    _bamovegoto_entrypoint_0(player);
-    if (player[0x191] == 1) {
-        _bamovegoto_entrypoint_8(player, 2400.0f);
-    } else {
-        unk_0 = ml_map_f(distance, 100.0f, 5000.0f, 0.4f, 4.5f);
-        _bamovegoto_entrypoint_7(player, unk_0);
+    else
+    {
+        sp38 = ml_map_f(sp3C, 100.0f, 5000.0f, 0.4f, 4.5f);
+        _bamovegoto_entrypoint_7(self, sp38);
     }
-    _bamovegoto_entrypoint_12(player, *(u8 **) (player + 0x54) + 0x34);
-    _bamovegoto_entrypoint_11(player, _bsdronebitten_entrypoint_4, _bsdronebitten_entrypoint_5);
-    _bamovegoto_entrypoint_13(player);
-    func_800961A0(player, 1);
-    func_8008E944(player);
-    func_8009D9D4(player);
-    player[0x190] = 0;
+    _bamovegoto_entrypoint_12(self, self->unk54->unk34);
+    _bamovegoto_entrypoint_11(self, &_bsdronebitten_entrypoint_4, &_bsdronebitten_entrypoint_5);
+    _bamovegoto_entrypoint_13(self);
+    func_800961A0(self, 1);
+    func_8008E944(self);
+    func_8009D9D4(self);
+    self->unk190.bytes[0] = 0;
 }
 
-void bsdronebitten_entrypoint_8()
+void bsdronebitten_entrypoint_8(PlayerState* self)
 {
-    func_80099AA8();
+    func_80099AA8(self);
 }
 
-int func_80800478_bsdronebitten(int player, s32 unk_0)
-{
-    s32 anim_id;
-    s32 player_copy;
-    player_copy = player;
-    // Matching: the empty if is needed for the match.
-    if (player && player) {
+BanjoStateId func_80800478_bsdronebitten(PlayerState* self, s32 arg1) {
+    BanjoStateId var_v0;
+
+    if (func_8008E124(self) != 0) {
+        var_v0 = _badata_entrypoint_32(self);
     }
-    if (func_8008E124(player_copy)) {
-        anim_id = _badata_entrypoint_32(player_copy);
-    } else {
-        anim_id = _badata_entrypoint_34();
+    else {
+        var_v0 = _badata_entrypoint_34(self);
     }
-    return anim_id;
+    return var_v0;
 }
 
-int func_808004C4_bsdronebitten(Actor *player, s32 anim_id, f32 duration)
-{
-    AnCtrl *anim_ctrl;
-    extern AnCtrl *baanim_getAnimCtrlPtr(Actor *);
-    extern void anctrl_reset(AnCtrl *);
-    extern void anctrl_setIndex(AnCtrl *, s32);
-    extern void anctrl_setDuration(AnCtrl *, f32);
-    extern void anctrl_setPlaybackType(AnCtrl *, s32);
-    extern void anctrl_setSmoothTransition(AnCtrl *, s32);
-    extern void anctrl_start(AnCtrl *);
-    anim_ctrl = baanim_getAnimCtrlPtr(player);
-    anctrl_reset(anim_ctrl);
-    anctrl_setIndex(anim_ctrl, anim_id);
-    anctrl_setDuration(anim_ctrl, duration);
-    anctrl_setPlaybackType(anim_ctrl, 1);
-    anctrl_setSmoothTransition(anim_ctrl, 0);
-    anctrl_start(anim_ctrl);
-    *(s8 *) ((char *) player + 0x190) = 1;
+void func_808004C4_bsdronebitten(PlayerState* self, AssetId arg1, f32 arg2) {
+    AnimCtrl* temp_v0;
+
+    temp_v0 = baanim_getAnimCtrlPtr(self);
+    anctrl_reset(temp_v0);
+    anctrl_setIndex(temp_v0, arg1);
+    anctrl_setDuration(temp_v0, arg2);
+    anctrl_setPlaybackType(temp_v0, 1);
+    anctrl_setSmoothTransition(temp_v0, 0);
+    anctrl_start(temp_v0);
+	self->unk190.bytes[0] = 1;
 }
 
-// Mode 2 update: on landing, shakes, dusts and dies or plays the get-up anim.
-void bsdronebitten_entrypoint_9(PlayerState *player)
-{
-    s32 next_state = 0;
+void bsdronebitten_entrypoint_9(PlayerState* self) {
+    BanjoStateId nextState;
 
-    switch (((u8 *) player)[0x190]) {
-        case 0:
-            if (_bamovegoto_entrypoint_4(player)) {
-                func_8009D9D4(player);
-                func_8009DB04(player, 0x417, 0.8f, 0x4650);
-                _bashake_entrypoint_0(player, 3, 1);
-                _badust_entrypoint_8(player);
-                if (!player_getCurrentHealth(player)) {
-                    next_state = _badata_entrypoint_20(player);
-                } else {
-                    switch (player_getTransformation(player)) {
-                        case 1:
-                        case 10:
-                            func_808004C4_bsdronebitten(player, 0xD2, 2.25f);
-                            break;
-                        case 11:
-                            func_808004C4_bsdronebitten(player, 0x11E, 1.6f);
-                            break;
-                        default:
-                            next_state = func_80800478_bsdronebitten(player, 0);
-                    }
-                }
+    nextState = BS_STATE_0_INVALID;
+    switch (self->unk190.bytes[0])
+    {
+    case 0:
+        if (_bamovegoto_entrypoint_4(self) != 0) {
+            func_8009D9D4(self);
+            func_8009DB04(self, 0x417, 0.8f, 0x4650);
+            _bashake_entrypoint_0(self, 3, 1);
+            _badust_entrypoint_8(self);
+            if (player_getCurrentHealth(self) == 0)
+            {
+                nextState = _badata_entrypoint_20(self);
+                break;
             }
-            break;
-        case 1:
-            if (baanim_isStopped(player))
-                next_state = func_80800478_bsdronebitten(player, 0);
+            switch (player_getTransformation(self))
+            {
+            case TRANSFORM_1_BK:
+            case TRANSFORM_A_BANJO:
+                func_808004C4_bsdronebitten(self, 0xD2, 2.25f);
+                break;
+            case TRANSFORM_B_KAZOOIE:
+                func_808004C4_bsdronebitten(self, ASSET_11E_ANIM_BSKAZFLY_UNKNOWN, 1.6f);
+                break;
+            default:
+                nextState = func_80800478_bsdronebitten(self, 0);
+            }
+        }
+        break;
+    case 1:
+        if (baanim_isStopped(self) != 0)
+        {
+            nextState = func_80800478_bsdronebitten(self, 0);
+        }
+        break;
     }
-    bs_setState(player, next_state);
+    bs_setState(self, nextState);
 }

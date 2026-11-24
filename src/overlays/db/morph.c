@@ -1,236 +1,166 @@
-// Probably the model morph-target section: finds morph records by id, transforms flagged
-// vertices with a bone matrix and applies weighted blend shapes (position, UV, colour).
-#include "common.h"
+#include "db/morph.h"
 
-typedef struct {
-    u8 pad_0[0x16];
-    u16 pad_1 : 15;
-    u16 dirty : 1;
-} DBMorphModel;
-extern Vtx *func_800B2190(void *);
-extern void *func_80100480(s32, s32);
-extern void *func_800ADE2C(void *, s32);
-
-// Finds the morph record with the given id, or returns 0.
-u8 *func_80800000_dbmorph(section, id)
-s16 *section;
-s32 id;
+DbMorphEntry* func_80800000_dbmorph(DbMorph* morph, s32 id)
 {
+    DbMorphEntry* entry;
     s32 i;
-    u8 *record = (u8 *) (section + 2);
-    for (i = 0; i < *section; i++) {
 
-if (record[2] == id) {
-    return record;
-}
-
-record += *(s32 *) (record + 8);
-}
-return 0;
-}
-
-s32 dbmorph_entrypoint_0(s32 section)
-{
-    return *(s16 *) (section + 0x2);
-}
-
-int dbmorph_entrypoint_1(s16 *section)
-{
-    return section[0];
-}
-
-u8 dbmorph_entrypoint_2(void)
-{
-    return *(u8 *) ((u8 *) func_80800000_dbmorph() + 3);
-}
-
-// Applies weighted morph targets to the flagged (0x4000) vertices. When dirty, the vertices
-// are first reset from the base list.
-void dbmorph_entrypoint_3(void *section, DBMorphModel *model, void *base_model, s32 morph_id,
-                          f32 *weights)
-{
-    s16 du;
-    f32 weight;
-    s16 *vert_ids;
-    s32 vert_id;
-    u8 *target;
-    Vtx *cur_verts;
-    Vtx *delta;
-    Vtx *cur;
-    u8 *record;
-    Vtx *base_verts;
-    s32 cb;
-    s16 dv;
-    s32 cg;
-    s32 cr;
-    s32 i;
-    s16 dx;
-    s32 dirty;
-    s16 dz;
-    s16 dy;
-    Vtx *base;
-    s32 ca;
-    s32 k = -1;
-
-    dirty = model->dirty;
-
-    record = func_80800000_dbmorph(section, morph_id);
-
-    base_verts = func_800B2190(base_model);
-    cur_verts = func_800B2190(model);
-
-    base = *(s16 *) (record + 4) + base_verts;
-    cur = *(s16 *) (record + 4) + cur_verts;
-
-    if (dirty != 0) {
-        i = *(s16 *) (record + 6);
-
-if (i != 0) {
-    do {
-        if (base->v.flag & 0x4000) {
-            aligned4_memcpy(cur, base, sizeof(Vtx));
-            i--;
+    entry = morph->entries;
+    for (i = 0; i < morph->count; i++) {
+        if (id == entry->id) {
+            return entry;
         }
-
-        cur++;
-        base++;
-    } while (i != 0);
-}
-
-dirty = 0;
-}
-
-target = record + 0xC;
-
-for (i = 0; i < record[3]; i++) {
-    weight = *weights++;
-
-if (weight != 0.0f) {
-    delta = (Vtx *) (target + 4);
-    vert_ids = (s16 *) (target + *(s16 *) target * 0x10 + 4);
-    vert_id = *vert_ids;
-    dx = (s16) (delta->v.ob[0] * weight);
-    dy = (s16) (delta->v.ob[1] * weight);
-    dz = (s16) (delta->v.ob[2] * weight);
-    cr = delta->v.cn[0];
-    cg = delta->v.cn[1];
-    cb = delta->v.cn[2];
-    ca = delta->v.cn[3];
-    du = (s16) (delta->v.tc[0] * weight);
-    dv = (s16) (delta->v.tc[1] * weight);
-
-    dirty = 1;
-
-    while (vert_id >= -1) {
-        if (k == vert_id) {
-            delta++;
-
-            dx = (s16) (delta->v.ob[0] * weight);
-            dy = (s16) (delta->v.ob[1] * weight);
-            dz = (s16) (delta->v.ob[2] * weight);
-            du = (s16) (delta->v.tc[0] * weight);
-            dv = (s16) (delta->v.tc[1] * weight);
-
-            cr = delta->v.cn[0];
-            cg = delta->v.cn[1];
-            cb = delta->v.cn[2];
-            ca = delta->v.cn[3];
-        } else {
-            cur = cur_verts + vert_id;
-            base = base_verts + vert_id;
-            // Matching: the no-op multiply is needed for the match.
-            vert_id *= 1;
-
-            cur->v.ob[0] += dx;
-            cur->v.ob[1] += dy;
-            cur->v.ob[2] += dz;
-            cur->v.tc[0] += du;
-            cur->v.tc[1] += dv;
-
-            cur->v.cn[0] += (cr - base->v.cn[0]) * weight;
-            cur->v.cn[1] += (cg - base->v.cn[1]) * weight;
-            cur->v.cn[2] += (cb - base->v.cn[2]) * weight;
-            cur->v.cn[3] += (ca - base->v.cn[3]) * weight;
-        }
-
-        vert_id = *++vert_ids;
+        entry = (DbMorphEntry*)((u8*)entry + entry->size);
     }
-
-    vert_ids++;
-} else {
-
-// Matching: the comma expression (0, target) is needed for the match.
-vert_ids = (s16 *) (*(s16 *) target * 0x10 + (0, target) + 4);
-
-while (-2 != *vert_ids++) {
+    return NULL;
 }
 
-}
-
-if ((u32) vert_ids & 3) {
-    vert_ids++;
-
-}
-
-target = (u8 *) vert_ids;
-}
-
-model->dirty = dirty;
-}
-
-// Transforms the flagged (0x4000) vertices of a morph record by its bone matrix.
-void dbmorph_entrypoint_4(void *section, u8 *model, void *base_model, u32 morph_id, void *anim)
+s32 dbmorph_entrypoint_0(DbMorph* morph)
 {
-    s32 remaining;
-    s16 *cursor;
-    s16 *points;
-    s32 count;
-    Vtx *verts;
-    Vtx *vtx;
-    s16 *record;
+    return morph->unk2;
+}
 
-    record = func_80800000_dbmorph(section, morph_id);
-    count = record[3];
-    verts = func_800B2190(model);
+s32 dbmorph_entrypoint_1(DbMorph* morph)
+{
+    return morph->count;
+}
 
-    if (*(u16 *) (model + 0x16) & 1)
-        vtx = verts + record[2];
-    else
-        vtx = record[2] + func_800B2190(base_model);
-    points = func_80100480(4, count);
-    cursor = points;
-    remaining = count;
-    if (count) {
-        do {
-            if (vtx->v.flag & 0x4000) {
-                *cursor++ = vtx->v.ob[0];
-                *cursor++ = vtx->v.ob[1];
-                *cursor++ = vtx->v.ob[2];
-                remaining--;
+s32 dbmorph_entrypoint_2(DbMorph* morph, s32 id)
+{
+    return func_80800000_dbmorph(morph, id)->count;
+}
+
+void dbmorph_entrypoint_3(DbMorph* morph, DbMorphVtxList* vtxList, void* baseList, s32 id, f32* weights)
+{
+    s32 pad[8];
+    DbMorphEntry* entry;
+    DbMorphTarget* target;
+    Vtx* base;
+    Vtx* vtxs;
+    Vtx* dst;
+    Vtx* src;
+    Vtx_t* delta;
+    s16* index;
+    s32 morphed;
+    s32 i;
+    f32 w;
+    s32 r;
+    s32 g;
+    s32 b;
+    s32 a;
+    s16 dx;
+    s16 dy;
+    s16 dz;
+    s16 ds;
+    s16 dt;
+
+    morphed = vtxList->morphed;
+    entry = func_80800000_dbmorph(morph, id);
+    base = func_800B2190(baseList);
+    vtxs = func_800B2190(vtxList);
+    src = &base[entry->vtxStart];
+    dst = &vtxs[entry->vtxStart];
+    if (morphed) {
+        for (i = entry->vtxCount; i != 0; dst++, src++) {
+            if (src->v.flag & 0x4000) {
+                aligned4_memcpy(dst, src, sizeof(Vtx));
+                i--;
             }
-
-vtx++;
-
-}
-while (remaining)
-    ;
-}
-remaining = count;
-func_80116568(func_800ADE2C(anim, record[0]), points, points, count);
-vtx = verts + record[2];
-cursor = points;
-if (count) {
-    do {
-        if (vtx->v.flag & 0x4000) {
-            vtx->v.ob[0] = *cursor++;
-            vtx->v.ob[1] = *cursor++;
-            vtx->v.ob[2] = *cursor++;
-            remaining--;
         }
+        morphed = FALSE;
+    }
+    target = entry->targets;
+    for (i = 0; i < entry->count; i++) {
+        w = *weights++;
+        if (w != 0.0f) {
+            delta = target->vtx;
+            index = (s16*)&delta[target->count];
+            dx = delta->ob[0] * w;
+            dy = delta->ob[1] * w;
+            dz = delta->ob[2] * w;
+            r = delta->cn[0];
+            g = delta->cn[1];
+            b = delta->cn[2];
+            a = delta->cn[3];
+            ds = delta->tc[0] * w;
+            dt = delta->tc[1] * w;
+            morphed = TRUE;
+            for (; *index >= -1; index++) {
+                if (*index == -1) {
+                    delta++;
+                    dx = delta->ob[0] * w;
+                    dy = delta->ob[1] * w;
+                    dz = delta->ob[2] * w;
+                    r = delta->cn[0];
+                    g = delta->cn[1];
+                    b = delta->cn[2];
+                    a = delta->cn[3];
+                    ds = delta->tc[0] * w;
+                    dt = delta->tc[1] * w;
+                } else {
+                    dst = &vtxs[*index];
+                    src = &base[*index];
+                    dst->v.ob[0] += dx;
+                    dst->v.ob[1] += dy;
+                    dst->v.ob[2] += dz;
+                    dst->v.tc[0] += ds;
+                    dst->v.tc[1] += dt;
+                    dst->v.cn[0] += (r - src->v.cn[0]) * w;
+                    dst->v.cn[1] += (g - src->v.cn[1]) * w;
+                    dst->v.cn[2] += (b - src->v.cn[2]) * w;
+                    dst->v.cn[3] += (a - src->v.cn[3]) * w;
+                }
+            }
+            index++;
+        } else {
+            index = (s16*)&target->vtx[target->count];
+            while (*index++ != -2) {}
+        }
+        if ((s32)index & 3) {
+            index++;
+        }
+        target = (DbMorphTarget*)index;
+    }
+    vtxList->morphed = morphed;
+}
 
-vtx++;
-}
-while (remaining)
-    ;
-}
+void dbmorph_entrypoint_4(DbMorph* morph, DbMorphVtxList* vtxList, void* baseList, s32 id, void* mtxs)
+{
+    s32 n;
+    s16* p;
+    s16* pos;
+    s32 count;
+    Vtx* vtxs;
+    Vtx* vtx;
+    DbMorphEntry* entry;
+
+    entry = func_80800000_dbmorph(morph, id);
+    count = entry->vtxCount;
+    vtxs = func_800B2190(vtxList);
+    if (vtxList->morphed) {
+        vtx = &vtxs[entry->vtxStart];
+    } else {
+        vtx = &func_800B2190(baseList)[entry->vtxStart];
+    }
+    pos = func_80100480(4, count);
+    p = pos;
+    for (n = count; n != 0; vtx++) {
+        if (vtx->v.flag & 0x4000) {
+            *p++ = vtx->v.ob[0];
+            *p++ = vtx->v.ob[1];
+            *p++ = vtx->v.ob[2];
+            n--;
+        }
+    }
+    n = count;
+    func_80116568(func_800ADE2C(mtxs, entry->bone), pos, pos, count);
+    p = pos;
+    for (vtx = &vtxs[entry->vtxStart]; n != 0; vtx++) {
+        if (vtx->v.flag & 0x4000) {
+            vtx->v.ob[0] = *p++;
+            vtx->v.ob[1] = *p++;
+            vtx->v.ob[2] = *p++;
+            n--;
+        }
+    }
 }

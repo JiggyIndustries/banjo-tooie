@@ -1,55 +1,59 @@
-// Climb trigger at the foot of a pole, ladder or rope: finds the nearest top marker, picks a
-// climb style, and starts the player's climb when they stand inside its radius.
-#include "common.h"
+#include "ch/climbbase.h"
 
-extern f32 func_800EFB8C(f32 *, f32 *);
-extern void ml_vec3f_copy(f32 *, f32 *);
 typedef struct {
-    s32 style;
-    f32 scale;
-} ClimbBaseScalePreset;
-extern ClimbBaseScalePreset D_808003B0_chclimbbase[];
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern void func_800F7F50(s32, f32 *, f32 *, f32, s32, s32);
-extern void func_800F7F00(s32, f32 *, f32 *, f32, s32, s32, f32);
-extern void *D_808003D0_chclimbbase;
-extern void *D_80800418_chclimbbase;
+    /* 0x00 */ f32 target[3];
+    /* 0x0C */ s32 unkC;
+} ClimbBaseData;
 
-// Finds the nearest top marker (0x1FA/0x1FB) and writes its position to top_pos.
-s32 func_80800000_chclimbbase(Actor *actor, f32 *top_pos)
+#define CLIMBBASE_DATA(a) ((ClimbBaseData*)(a)->actorData)
+
+typedef struct {
+    /* 0x0 */ s32 unk0;
+    /* 0x4 */ f32 scale;
+} ClimbBaseScale;
+
+void func_80800200_chclimbbase(Actor* arg0);
+void func_80800128_chclimbbase(Actor* arg0);
+
+ClimbBaseScale D_808003B0_chclimbbase[4] = {{1, 1.01f}, {2, 1.02f}, {3, 1.03f}, {4, 0.0f}};
+ActorData D_808003D0_chclimbbase = {53, 505, 0, 1, NULL, func_80800200_chclimbbase, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800128_chclimbbase, func_80107C2C,
+    {{-32768, 9730}}, NULL, 0, 0};
+ActorData D_80800418_chclimbbase = {53, 366, 0, 1, NULL, func_80800200_chclimbbase, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_80800128_chclimbbase, func_80107C2C,
+    {{-32768, 9730}}, NULL, 0, 0};
+
+s32 func_80800000_chclimbbase(Actor* arg0, f32 arg1[3])
 {
-    f32 pos_a[3];
-    f32 pos_b[3];
-    f32 dist_a;
-    s32 found_b;
-    s32 found_a;
-    f32 *pos;
-    f32 dist_b;
+    f32 posA[3];
+    f32 posB[3];
+    f32 distA;
+    f32 distB;
+    s32 foundA;
+    s32 foundB;
 
-    pos = actor->position;
-    found_a = _gccubesearch_entrypoint_13(pos_a, 0x1FA, pos);
-    found_b = _gccubesearch_entrypoint_13(pos_b, 0x1FB, pos);
-    if (!found_a && !found_b) {
-        return 0;
+    foundA = _gccubesearch_entrypoint_13(posA, 0x1FA, arg0->position);
+    foundB = _gccubesearch_entrypoint_13(posB, 0x1FB, arg0->position);
+    if (!foundA && !foundB) {
+        return FALSE;
     }
-    if (found_a && found_b) {
-        dist_a = func_800EFB8C(pos, pos_a);
-        dist_b = func_800EFB8C(pos, pos_b);
-        if (dist_b < dist_a) {
-            found_a = 0;
+    if (foundA && foundB) {
+        distA = func_800EFB8C(arg0->position, posA);
+        distB = func_800EFB8C(arg0->position, posB);
+        if (distB < distA) {
+            foundA = FALSE;
         }
     }
-    if (found_a) {
-        ml_vec3f_copy(top_pos, pos_a);
-        actor->unk6C_0 = 1;
+    if (foundA) {
+        ml_vec3f_copy(arg1, posA);
+        arg0->unk6C_0 = 1;
     } else {
-        ml_vec3f_copy(top_pos, pos_b);
-        actor->unk6C_0 = 2;
+        ml_vec3f_copy(arg1, posB);
+        arg0->unk6C_0 = 2;
     }
-    return 1;
+    return TRUE;
 }
 
-// Climb style: 2 if the level ability bit 0x80 is set, else 1.
 s32 func_808000FC_chclimbbase(void)
 {
     if (_gclevel_entrypoint_4(0x80)) {
@@ -58,98 +62,52 @@ s32 func_808000FC_chclimbbase(void)
     return 1;
 }
 
-// Setup: pick the climb style from the actor scale
-void func_80800128_chclimbbase(Actor *actor)
+void func_80800128_chclimbbase(Actor* arg0)
 {
-    ClimbBaseScalePreset *preset;
+    ClimbBaseScale* entry;
 
-    func_80800000_chclimbbase(actor, actor->actorData);
-    preset = D_808003B0_chclimbbase;
-    if (actor->scale == 1.0f) {
-        actor->actorData[3] = func_808000FC_chclimbbase();
+    func_80800000_chclimbbase(arg0, CLIMBBASE_DATA(arg0)->target);
+    entry = D_808003B0_chclimbbase;
+    if (arg0->scale == 1.0f) {
+        CLIMBBASE_DATA(arg0)->unkC = func_808000FC_chclimbbase();
     } else {
-        while (preset->style != 4 && preset->scale != actor->scale)
-            preset++;
-        actor->actorData[3] = preset->style;
+        while ((entry->unk0 != 4) && (entry->scale != arg0->scale)) {
+            entry++;
+        }
+        CLIMBBASE_DATA(arg0)->unkC = entry->unk0;
     }
-    *(s16 *) ((u8 *) actor + 0x7C) =
-        (s32) ml_vec3f_distance(actor->position, (f32 *) actor->actorData) + 500;
+    arg0->unk7C = (s32)ml_vec3f_distance(arg0->position, CLIMBBASE_DATA(arg0)->target) + 500;
 }
 
-// Update: start the climb when the player is inside the radius below the top
-void func_80800200_chclimbbase(Actor *actor)
+void func_80800200_chclimbbase(Actor* arg0)
 {
-    f32 delta[3];
-    f32 radius;
-    f32 player_pos[3];
-    radius = (s32) actor->unk74_7 + 25;
-    func_8010D254(player_pos);
-    ml_getdiff_vec3f(delta, actor->position, player_pos);
-    if (delta[0] * delta[0] + delta[2] * delta[2] < radius * radius &&
-        actor->position[1] < player_pos[1] && player_pos[1] <= ((f32 *) actor->actorData)[1]) {
-        switch (actor->unk6C_9) {
-            case 0x1F9:
-                func_800F7F50(character_getActiveIndex(), actor->position, (f32 *) actor->actorData,
-                              (f32) actor->unk74_7, actor->unk6C_0, actor->actorData[3]);
-                break;
-            case 0x16E:
-                func_800F7F00(character_getActiveIndex(), actor->position, (f32 *) actor->actorData,
-                              (f32) actor->unk74_7, actor->unk6C_0, actor->actorData[3],
-                              actor->rotation[1]);
+    f32 diff[3];
+    f32 range;
+    f32 playerPos[3];
+
+    range = (s32)(arg0->unk74_7 + 0x19);
+    func_8010D254(playerPos);
+    ml_getdiff_vec3f(diff, arg0->position, playerPos);
+    if (diff[0] * diff[0] + diff[2] * diff[2] < range * range) {
+        if (arg0->position[1] < playerPos[1] && playerPos[1] <= CLIMBBASE_DATA(arg0)->target[1]) {
+            switch (arg0->unk6C_9) {
+                case 0x1F9:
+                    func_800F7F50(character_getActiveIndex(), arg0->position, CLIMBBASE_DATA(arg0)->target, arg0->unk74_7, arg0->unk6C_0, CLIMBBASE_DATA(arg0)->unkC);
+                    break;
+
+                case 0x16E:
+                    func_800F7F00(character_getActiveIndex(), arg0->position, CLIMBBASE_DATA(arg0)->target, arg0->unk74_7, arg0->unk6C_0, CLIMBBASE_DATA(arg0)->unkC, arg0->rotation[1]);
+                    break;
+            }
         }
     }
 }
 
-int chclimbbase_entrypoint_0()
+ActorData* chclimbbase_entrypoint_0()
 {
     return &D_808003D0_chclimbbase;
 }
-
-int chclimbbase_entrypoint_1()
+ActorData* chclimbbase_entrypoint_1()
 {
     return &D_80800418_chclimbbase;
 }
-
-// TU-NOTE: the data tables below are defined in this file because they point to its
-// functions; IDO schedules those differently otherwise. Values are from the ROM.
-// D_808003B4_chclimbbase = D_808003B0_chclimbbase + 0x4 (linker symbol).
-extern void func_80105834();
-extern void func_8010A730();
-extern void func_80107C2C();
-ClimbBaseScalePreset D_808003B0_chclimbbase[4] = {0x1, 1.01f, 0x2, 1.02f, 0x3, 1.03f, 0x4, 0.0f};
-void *D_808003D0_chclimbbase = (void *) 0x003501F9;
-static u32 D_808003D0_chclimbbase_rest[17] = {0x1,
-                                              0x0,
-                                              (u32) func_80800200_chclimbbase,
-                                              (u32) func_80105834,
-                                              (u32) func_8010A730,
-                                              0x0,
-                                              0x0,
-                                              0x0,
-                                              0x0,
-                                              0x0,
-                                              0x0,
-                                              0x0,
-                                              (u32) func_80800128_chclimbbase,
-                                              (u32) func_80107C2C,
-                                              0x80002602,
-                                              0x0,
-                                              0x0};
-void *D_80800418_chclimbbase = (void *) 0x0035016E;
-static u32 D_80800418_chclimbbase_rest[17] = {0x1,
-                                              0x0,
-                                              (u32) func_80800200_chclimbbase,
-                                              (u32) func_80105834,
-                                              (u32) func_8010A730,
-                                              0x0,
-                                              0x0,
-                                              0x0,
-                                              0x0,
-                                              0x0,
-                                              0x0,
-                                              0x0,
-                                              (u32) func_80800128_chclimbbase,
-                                              (u32) func_80107C2C,
-                                              0x80002602,
-                                              0x0,
-                                              0x0};

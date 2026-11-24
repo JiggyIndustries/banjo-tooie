@@ -1,52 +1,24 @@
-// Probably a crash mat: plays a sound once when the main player steps onto it (0.5 s cooldown).
-#include "common.h"
+#include "ch/crashmat.h"
 
-extern s32 _plsu_entrypoint_3(void *);
-extern s32 timer_reachedZero_dupe(f32 *);
-extern void func_800C3F48(s32);
-extern int D_808000A0_chcrashmat[];
+void func_80800000_chcrashmat(Actor* arg0);
 
-// Plays a sound when the main player steps on the mat; 0.5 s cooldown
-void func_80800000_chcrashmat(Actor *actor)
+ActorData D_808000A0_chcrashmat = {344, 1291, 0x92B, 1, NULL, func_80800000_chcrashmat, func_80105834, func_80101870,
+    0x3E8, 0, 0.0f, 0, 0, {{2, 7176}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+    {{-32768, 1026}}, NULL, 0, 0};
+
+void func_80800000_chcrashmat(Actor* arg0)
 {
-    s32 standing_player;
+    s32 found;
 
-    standing_player = _plsu_entrypoint_3(actor->unk0);
-    if (!standing_player && timer_reachedZero_dupe(&actor->unk58) && !actor->unk64_20) {
+    found = _plsu_entrypoint_3(arg0->unk0);
+    if (!found && timer_reachedZero_dupe(&arg0->unk58) && !arg0->unk64_20) {
         func_800C3F48(0x599C5699);
-        actor->unk58 = 0.5f;
+        arg0->unk58 = 0.5f;
     }
-    actor->unk64_20 = !standing_player;
+    arg0->unk64_20 = (found == 0);
 }
 
-int chcrashmat_entrypoint_0()
+ActorData* chcrashmat_entrypoint_0()
 {
-    return (int) &D_808000A0_chcrashmat;
+    return &D_808000A0_chcrashmat;
 }
-
-// TU-NOTE: the data table below is defined in this file because it points to its
-// functions; IDO schedules those differently otherwise. Values are from the ROM.
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-int D_808000A0_chcrashmat[20] = {0x158050B,
-                                 0x92B0001,
-                                 0x0,
-                                 (u32) func_80800000_chcrashmat,
-                                 (u32) func_80105834,
-                                 (u32) func_80101870,
-                                 0x3E80000,
-                                 0x0,
-                                 0x0,
-                                 0x21C08,
-                                 0x0,
-                                 (u32) func_80108ED0,
-                                 0x0,
-                                 0x0,
-                                 (u32) func_80107C2C,
-                                 -0x7FFFFBFE,
-                                 0x0,
-                                 0x0,
-                                 0x0,
-                                 0x0};

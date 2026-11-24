@@ -1,521 +1,447 @@
-// Skeleton explode effect: copies another actor's model, splits it into one piece per bone, throws
-// the pieces with random spin, bounce sounds per material, and fades them out. Used by few actors.
-#include "common.h"
-#include "core2/1EC8070.h"
+#include "ch/skeletonexplode.h"
 
 typedef struct {
-    u8 pad_0[0x74];
-    u32 pad_1 : 28, flags : 4;
-    u32 pad_2 : 18, phase : 2, step : 3, pad_3 : 9;
-} SkeletonFlags1436;
-extern s32 func_80103140();
-// One piece (bone) of the exploded skeleton.
-typedef struct {
-    f32 pos[3];
-    f32 pivot[3];
-    f32 rot[3];
-    f32 vel[3];
-    f32 spin[3];
-    u8 state; // 1 = flying, 2 = finished
-    u8 pad_3D[3];
-} CodexSkeletonPiece65;
-extern f32 func_800F1DF4(f32[3], f32[3]);
-extern f32 rand_fBounded(f32, f32);
-extern f32 _dbskeleton_entrypoint_1(s32);
-typedef struct Mass47SkeletonPiece {
-    Vec3f pos;
-    Vec3f pivot;
-    Vec3f rot;
-    Vec3f vel;
-    f32 spin[3];
-    u8 state;
-    u8 pad_3D[3];
-} Mass47SkeletonPiece;
-extern void *func_800B27E0(void *);
-extern void *func_801039E4(Unk80132ED0 *);
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern Actor *func_80106790(Unk80132ED0 *);
-extern Actor *func_801084B0(s32, Actor **);
-extern void _chskeletonexplode_entrypoint_0();
-extern void _chbaddiesetup_entrypoint_6(void (*)(), Unk80132ED0 *, s32, s32, s32, s32, s32);
-extern void func_800ADD80();
-extern void func_800ADEC4();
-extern void func_800DF6BC();
-extern void func_800DF758();
-extern void mlMtxTranslate(f32, f32, f32);
-extern void mlMtxRotatePYR(f32, f32, f32);
-extern int D_80801138_chskeletonexplode[];
-extern u8 D_80801090_chskeletonexplode[];
-extern u8 D_808010C0_chskeletonexplode[];
-extern u8 D_80801120_chskeletonexplode[];
-extern u8 D_808010F0_chskeletonexplode[];
-extern u8 D_808010D8_chskeletonexplode[];
-extern u8 D_808010A8_chskeletonexplode[];
-extern u8 D_80801108_chskeletonexplode[];
-extern f32 time_getDelta(void);
-extern s32 func_800BEF00(f32 *, f32 *, f32 *, u32);
-extern void func_800EFDE8(f32 *, f32 *, f32 *);
-extern void ml_getScaledVec3f(f32 *, f32 *, f32);
-extern void func_801018A4(), func_80105834(), func_80107C2C(), func_80800000_chskeletonexplode(),
-    func_80800034_chskeletonexplode();
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ u8 pad4[0xC];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+} SkeletonExplodeData;
 
-void func_80800000_chskeletonexplode(actor) Actor *actor;
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC[3];
+    /* 0x18 */ f32 unk18[3];
+    /* 0x24 */ f32 unk24[3];
+    /* 0x30 */ f32 unk30[3];
+    /* 0x3C */ u8 unk3C;
+} SkeletonExplodeEntry;
+
+typedef struct {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ s32 unk4[0x3C];
+    /* 0xF4 */ u8 unkF4;
+    /* 0xF5 */ u8 unkF5;
+} SkeletonExplodeMem;
+
+void func_808001BC_chskeletonexplode(Actor* this);
+void func_80800034_chskeletonexplode(Actor* this);
+void func_80800000_chskeletonexplode(Actor* this);
+s32 func_8080100C_chskeletonexplode(Actor* this, s32 msg, s32 arg2);
+
+s32 D_80801090_chskeletonexplode[6] = {0x130415, 0xD00E6, 0x1000016, 0x1F400001, 0x5DC09C4, 0};
+s32 D_808010A8_chskeletonexplode[6] = {0x130416, 0xD00E6, 0x1000016, 0x1F400001, 0x5DC09C4, 0};
+s32 D_808010C0_chskeletonexplode[6] = {0x130417, 0xD00E6, 0x1000016, 0x1F400001, 0x5DC09C4, 0};
+s32 D_808010D8_chskeletonexplode[6] = {0x13045A, 0xD00E6, 0x1000016, 0x1F400001, 0x5DC09C4, 0};
+s32 D_808010F0_chskeletonexplode[6] = {0x13040B, 0xD00F3, 0x10C0016, 0x1F400001, 0x5DC09C4, 0};
+s32 D_80801108_chskeletonexplode[6] = {0x13041F, 0xD00F3, 0x10C0016, 0x1F400001, 0x5DC09C4, 0};
+s32 D_80801120_chskeletonexplode[6] = {0x1304A0, 0xD00F3, 0x10C0016, 0x1F400001, 0x5DC09C4, 0};
+ActorData D_80801138_chskeletonexplode = {708, 772, 0xFFFF, 1, NULL, func_808001BC_chskeletonexplode, func_80105834, func_801018A4,
+    0, 0, 0.0f, 0, 0, {{128, 1060}}, func_80800034_chskeletonexplode, NULL, 0, 0xF8,
+    func_80800000_chskeletonexplode, func_80107C2C, {{-32640, 2}}, func_8080100C_chskeletonexplode,
+    0, 0};
+
+void func_80800000_chskeletonexplode(Actor* this)
 {
-    f32 *state;
+    SkeletonExplodeMem* mem;
 
-    state = actor_getAdditionalMem(actor, 1);
-    actor->unk58 = 0.0f;
-    *state = 0.0f;
+    mem = actor_getAdditionalMem(this, 1);
+    this->unk58 = 0.0f;
+    mem->unk0 = 0.0f;
 }
 
-void func_80800034_chskeletonexplode(actor) u8 **actor;
+void func_80800034_chskeletonexplode(Actor* this)
 {
-    // Matching: the extra temporary is needed for the match.
-    s16 list_id;
-    if (*(s16 *) ((s8 *) *actor + 0x10) != 0) {
-        list_id = *(s16 *) ((s8 *) *actor + 0x10);
-        func_800ADFE0(list_id, *(s16 *) ((s8 *) *actor + 0x10), actor);
-        *(s16 *) ((s8 *) *actor + 0x10) = 0;
+    if (this->unk0->unk10 != 0) {
+        func_800ADFE0(this->unk0->unk10);
+        this->unk0->unk10 = 0;
     }
 }
 
-// Plays the bounce sound of the selected sound set, at most every 0.25 s.
-void func_8080007C_chskeletonexplode(Actor *actor, f32 *pos)
+void func_8080007C_chskeletonexplode(Actor* this, f32 pos[3])
 {
-    u8 *state;
+    SkeletonExplodeMem* mem;
 
-    state = actor_getAdditionalMem(actor, 1);
-    if (*(f32 *) state > 0.0f) {
-        *(f32 *) state -= time_getDelta();
+    mem = actor_getAdditionalMem(this, 1);
+    if (mem->unk0 > 0.0f) {
+        mem->unk0 -= time_getDelta();
     } else {
-        switch (state[0xF4]) {
+        switch (mem->unkF4) {
             case 0:
                 break;
+
             case 1:
-                _subaddieaudioquick_entrypoint_2(actor, pos, D_80801090_chskeletonexplode);
+                _subaddieaudioquick_entrypoint_2(this, pos, D_80801090_chskeletonexplode);
                 break;
+
             case 2:
-                _subaddieaudioquick_entrypoint_2(actor, pos, D_808010A8_chskeletonexplode);
+                _subaddieaudioquick_entrypoint_2(this, pos, D_808010A8_chskeletonexplode);
                 break;
+
             case 3:
-                _subaddieaudioquick_entrypoint_2(actor, pos, D_808010C0_chskeletonexplode);
+                _subaddieaudioquick_entrypoint_2(this, pos, D_808010C0_chskeletonexplode);
                 break;
+
             case 4:
-                _subaddieaudioquick_entrypoint_2(actor, pos, D_808010D8_chskeletonexplode);
+                _subaddieaudioquick_entrypoint_2(this, pos, D_808010D8_chskeletonexplode);
                 break;
+
             case 5:
-                _subaddieaudioquick_entrypoint_2(actor, pos, D_808010F0_chskeletonexplode);
+                _subaddieaudioquick_entrypoint_2(this, pos, D_808010F0_chskeletonexplode);
                 break;
+
             case 6:
-                _subaddieaudioquick_entrypoint_2(actor, pos, D_80801108_chskeletonexplode);
+                _subaddieaudioquick_entrypoint_2(this, pos, D_80801108_chskeletonexplode);
                 break;
+
             case 7:
-                _subaddieaudioquick_entrypoint_2(actor, pos, D_80801120_chskeletonexplode);
+                _subaddieaudioquick_entrypoint_2(this, pos, D_80801120_chskeletonexplode);
                 break;
         }
-        *(f32 *) state = 0.25f;
+        mem->unk0 = 0.25f;
     }
 }
 
-// Per-frame update: moves each flying piece, bounces it off the ground and fades the actor out
-// when all pieces are finished.
-void func_808001BC_chskeletonexplode(Actor *actor)
+void func_808001BC_chskeletonexplode(Actor* this)
 {
-    CodexSkeletonPiece65 *piece;
-    f32 world_pos[3];
+    SkeletonExplodeEntry* entry;
+    f32 point[3];
     f32 step[3];
     f32 normal[3];
-    f32 speed;
-    f32 ray_start[3];
-    f32 ray_end[3];
-    f32 reach;
-    s32 all_done;
-    f32 dt;
-    f32 dist;
     u32 i;
+    f32 from[3];
+    f32 to[3];
+    f32 speed;
+    s32 done;
+    f32 dt;
+    f32 limit;
+    f32 dist;
 
-    piece = actor_getAdditionalMem(actor, 0);
-    all_done = 1;
+    entry = actor_getAdditionalMem(this, 0);
+    done = TRUE;
     dt = time_getDelta();
-    if (actor->unk58 < 5.0f) {
-        actor->unk58 += dt;
+    if (this->unk58 < 5.0f) {
+        this->unk58 += dt;
     } else {
-        _subaddiefade_entrypoint_3(actor);
+        _subaddiefade_entrypoint_3(this);
     }
-    for (i = 0; i < actor->unk6C_0; i++) {
-        if (piece->state != 1) {
-            piece++;
+    for (i = 0; i < this->unk6C_0; i++) {
+        if (entry->unk3C != 1) {
+            entry++;
             continue;
         }
-        ml_getScaledVec3f(step, piece->vel, dt);
-        ml_vec3f_sum(world_pos, piece->pivot, piece->pos);
-        ml_vec3f_add(world_pos, actor->position);
-        all_done = 0;
-        ml_vec3f_copy(ray_start, world_pos);
-        ml_vec3f_copy(ray_end, ray_start);
-        ml_vec3f_add(ray_end, step);
-        ml_vec3f_add(ray_end, step);
-        if (actor->position[1] - ray_end[1] > 2000.0f) {
-            piece->state = 2;
-        } else if (func_800BEF00(ray_start, ray_end, normal, 0x20020)) {
-            speed = ml_vec3f_magnitude(piece->vel);
-            reach = ml_vec3f_magnitude(step) * 2;
-            dist = ml_vec3f_distance(ray_start, ray_end);
-            if (dist < reach) {
-                ml_vec3f_apply_scale(step, dist / reach * 0.9f);
+        ml_getScaledVec3f(step, entry->unk24, dt);
+        ml_vec3f_sum(point, entry->unkC, entry->unk0);
+        ml_vec3f_add(point, this->position);
+        done = FALSE;
+        ml_vec3f_copy(from, point);
+        ml_vec3f_copy(to, from);
+        ml_vec3f_add(to, step);
+        ml_vec3f_add(to, step);
+        if (this->position[1] - to[1] > 2000.0f) {
+            entry->unk3C = 2;
+        } else if (func_800BEF00(from, to, normal, 0x20020)) {
+            speed = ml_vec3f_magnitude(entry->unk24);
+            limit = ml_vec3f_magnitude(step) * 2;
+            dist = ml_vec3f_distance(from, to);
+            if (dist < limit) {
+                ml_vec3f_apply_scale(step, (dist / limit) * 0.9f);
             }
-            func_800EFDE8(piece->vel, piece->vel, normal);
-            ml_vec3f_set_length(piece->vel, speed * 0.35f);
-            ml_vec3f_apply_scale(piece->spin, 0.35f);
+            func_800EFDE8(entry->unk24, entry->unk24, normal);
+            ml_vec3f_set_length(entry->unk24, speed * 0.35f);
+            ml_vec3f_apply_scale(entry->unk30, 0.35f);
             if (speed < 250.0f) {
-                piece->state = 2;
+                entry->unk3C = 2;
             }
-            func_8080007C_chskeletonexplode(actor, ray_end);
+            func_8080007C_chskeletonexplode(this, to);
         } else {
-            piece->vel[0] *= 0.95f;
-            piece->vel[2] *= 0.95f;
-            piece->vel[1] += ((f32 *) actor->actorData)[7] * time_getDelta();
-            ml_vec3f_add(piece->rot, piece->spin);
-            ml_vec3f_apply_scale(piece->spin, 0.99f);
+            entry->unk24[0] *= 0.95f;
+            entry->unk24[2] *= 0.95f;
+            entry->unk24[1] += ((SkeletonExplodeData*)&this->actorData)->unk1C * time_getDelta();
+            ml_vec3f_add(entry->unk18, entry->unk30);
+            ml_vec3f_apply_scale(entry->unk30, 0.99f);
         }
-        ml_vec3f_add(piece->pos, step);
-        piece++;
+        ml_vec3f_add(entry->unk0, step);
+        entry++;
     }
-    if (all_done) {
-        _subaddiefade_entrypoint_3(actor);
+    if (done) {
+        _subaddiefade_entrypoint_3(this);
     }
 }
 
-// Copies rotation, scale and flag fields from src to dst.
-void func_808004DC_chskeletonexplode(Actor *dst, Actor *src, s32 unk_0, s32 unk_1)
+void func_808004DC_chskeletonexplode(Actor* this, Actor* src, s32 arg2, s32 arg3)
 {
-    dst->rotation[0] = src->rotation[0];
-    dst->rotation[2] = src->rotation[2];
-    dst->rotation[1] = src->rotation[1];
-    dst->scale = src->scale;
-    func_80103140(dst, (u16) unk_0, (u16) unk_1);
-    ((SkeletonFlags1436 *) dst)->flags = ((SkeletonFlags1436 *) src)->flags;
-    ((SkeletonFlags1436 *) dst)->step = ((SkeletonFlags1436 *) src)->step;
-    ((SkeletonFlags1436 *) dst)->phase = ((SkeletonFlags1436 *) src)->phase;
+    this->rotation[0] = src->rotation[0];
+    this->rotation[2] = src->rotation[2];
+    this->rotation[1] = src->rotation[1];
+    this->scale = src->scale;
+    func_80103140(this, arg2, arg3);
+    this->unk74_0 = src->unk74_0;
+    this->unk7A_9 = src->unk7A_9;
+    this->unk7A_12 = src->unk7A_12;
 }
 
-// Sets the default speed range, spin range and gravity.
-void func_80800594_chskeletonexplode(u8 *actor)
+void func_80800594_chskeletonexplode(Actor* this)
 {
-    *(f32 *) (actor + 0x30) = 15.0f;
-    *(f32 *) (actor + 0x18) = 15.0f;
-    *(f32 *) (actor + 0x28) = 800.0f;
-    *(f32 *) (actor + 0x2C) = 1000.0f;
-    *(f32 *) (actor + 0x34) = -2000.0f;
+    SkeletonExplodeData* data = (SkeletonExplodeData*)&this->actorData;
+
+    data->unk18 = 15.0f;
+    data->unk0 = 15.0f;
+    data->unk10 = 800.0f;
+    data->unk14 = 1000.0f;
+    data->unk1C = -2000.0f;
 }
 
-void func_808005CC_chskeletonexplode(Actor *actor, s32 src, f32 *origin)
+void func_808005CC_chskeletonexplode(Actor* this, Actor* src, f32 pos[3])
 {
-    s32 skeleton;
-    s32 unk_0;
-    s32 bone_list;
-    s32 pose;
-    CodexSkeletonPiece65 *piece;
+    void* skeleton;
+    AnimCtrl* anctrl;
+    AnimMtxList* mtxList;
+    BoneTransformList* transforms;
+    SkeletonExplodeEntry* entry;
     u32 i;
     s32 bone;
     f32 yaw;
-    f32 rand_offset;
-    f32 world_pos[3];
-    f32 unk_1[4];
+    f32 pitch;
+    f32 point[3];
+    s32 pad[4];
 
-    skeleton = func_800B27E0(func_801039E4(actor->unk0));
-    unk_0 = func_80104248(src);
-    func_8008C200(((s16 *) actor->unk0)[8], skeleton, func_8008AEDC(unk_0));
-    pose = func_8008C27C(func_8008AEDC(unk_0));
-    actor->unk6C_0 = func_800AE124(((s16 *) actor->unk0)[8]);
-    bone_list = func_800AE080(((s16 *) actor->unk0)[8]);
-    func_80100074(actor, 0, actor->unk6C_0 << 6);
-    piece = actor_getAdditionalMem(actor, 0);
-    for (i = 0; i < actor->unk6C_0; i++, piece++) {
+    skeleton = func_800B27E0(func_801039E4(this->unk0));
+    anctrl = func_80104248(src);
+    func_8008C200(this->unk0->unk10, skeleton, func_8008AEDC(anctrl));
+    transforms = func_8008C27C(func_8008AEDC(anctrl));
+    this->unk6C_0 = func_800AE124(this->unk0->unk10);
+    mtxList = func_800AE080(this->unk0->unk10);
+    func_80100074(this, 0, this->unk6C_0 * sizeof(SkeletonExplodeEntry));
+    entry = actor_getAdditionalMem(this, 0);
+    for (i = 0; i < this->unk6C_0; i++) {
         bone = _dbskeleton_entrypoint_4(skeleton, i);
-        func_800F2C1C(func_800ADE50(bone_list, skeleton, bone), piece->rot);
-        func_800AE630(bone_list, skeleton, bone, piece->pos);
-        ml_vec3f_sum(world_pos, actor->position, piece->pos);
-        yaw = func_800F1DF4(world_pos, origin) - actor->rotation[1];
-        _dbskeleton_entrypoint_2(skeleton, bone, piece->pivot);
-        ml_vec3f_subtract(piece->pos, piece->pivot);
-        rand_offset = rand_fBounded(-20.0f, 20.0f);
-        func_800EEC30(piece->vel, rand_offset + 130.0f, rand_fBounded(-65.0f, 65.0f) + yaw,
-                      1000.0f);
-        piece->state = 1;
+        func_800F2C1C(func_800ADE50(mtxList, skeleton, bone), entry->unk18);
+        func_800AE630(mtxList, skeleton, bone, entry->unk0);
+        ml_vec3f_sum(point, this->position, entry->unk0);
+        yaw = func_800F1DF4(point, pos) - this->rotation[1];
+        _dbskeleton_entrypoint_2(skeleton, bone, entry->unkC);
+        ml_vec3f_subtract(entry->unk0, entry->unkC);
+        pitch = rand_fBounded(-20.0f, 20.0f);
+        func_800EEC30(entry->unk24, pitch + 130.0f, rand_fBounded(-65.0f, 65.0f) + yaw, 1000.0f);
+        entry->unk3C = 1;
+        entry++;
     }
-    for (i = 0; i < actor->unk6C_0; i++) {
-        piece = (CodexSkeletonPiece65 *) actor_getAdditionalMem(actor, 0) + i;
-        if (piece->state == 4) {
-            func_800DFC20(pose, _dbskeleton_entrypoint_4(skeleton, i), piece->pos);
-            ml_vec3f_apply_scale(piece->pos, _dbskeleton_entrypoint_1(skeleton));
+    for (i = 0; i < this->unk6C_0; i++) {
+        entry = (SkeletonExplodeEntry*)actor_getAdditionalMem(this, 0) + i;
+        if (entry->unk3C == 4) {
+            func_800DFC20(transforms, _dbskeleton_entrypoint_4(skeleton, i), entry->unk0);
+            ml_vec3f_apply_scale(entry->unk0, _dbskeleton_entrypoint_1(skeleton));
         }
     }
 }
 
-void func_80800894_chskeletonexplode(Actor *actor, u32 src, void *origin)
+void func_80800894_chskeletonexplode(Actor* this, Actor* src, f32 pos[3])
 {
-    f32 yaw;
-    f32 rand_offset;
-    void *skeleton;
-    Mass47SkeletonPiece *piece;
+    void* skeleton;
+    SkeletonExplodeEntry* entry;
     u32 i;
-    f32 *actor_pos;
-    f32 world_pos[3];
-
-    skeleton = func_800B27E0(func_801039E4(actor->unk0));
-    actor->unk6C_0 = _dbskeleton_entrypoint_0(skeleton);
-    func_80100074(actor, 0, actor->unk6C_0 << 6);
-    piece = actor_getAdditionalMem(actor, 0);
-    i = 0;
-    actor_pos = actor->position;
-    if (actor->unk6C_0 != 0) {
-        do {
-            _dbskeleton_entrypoint_2(skeleton, _dbskeleton_entrypoint_4(skeleton, i),
-                                     &piece->pivot);
-            ml_vec3f_clear(&piece->pos);
-            ml_vec3f_sum(world_pos, &piece->pivot, actor_pos);
-            yaw = func_800F1DF4(world_pos, origin);
-            piece->rot.f[0] = 0.0f;
-            piece->rot.f[1] = actor->rotation[1];
-            piece->rot.f[2] = 0.0f;
-            rand_offset = rand_fBounded(-20.0f, 20.0f);
-            func_800EEC30(piece->vel.f, rand_offset + 130.0f,
-                          rand_fBounded(-65.0f, 65.0f) + yaw, 1000.0f);
-            piece->state = 1;
-            i++;
-            piece++;
-        } while (i < actor->unk6C_0);
-    }
-    actor->rotation[1] = 0.0f;
-    actor->rotation[0] = 0.0f;
-    actor->rotation[2] = 0.0f;
-}
-
-// Deferred-spawn init callback: creates the exploder actor from the source actor, then
-// throws the pieces with random speed and spin.
-void chskeletonexplode_entrypoint_0(Unk80132ED0 *spawn, s32 x, s32 y, s32 z,
-                                    s32 unk_0, s32 unk_1)
-{
-    Actor *exploder;
-    Actor *src;
-    u8 *state;
-    u8 *piece_data;
-    u32 i;
-    f32 origin[3];
-    Unk80132ED0 *spawn_ref;
-
-    // Matching: the parameter copy and the empty if on its address are needed for the match.
-    spawn_ref = spawn;
-    if (&spawn) {
-    }
-    origin[0] = x;
-    origin[1] = y;
-    origin[2] = z;
-    src = func_80106790(spawn_ref);
-    exploder = func_801084B0(0x304, &src);
-    src = func_80106790(spawn_ref);
-    state = actor_getAdditionalMem(exploder, 1);
-    func_808004DC_chskeletonexplode(exploder, src, unk_0, unk_1);
-    if (!*(s16 *) ((u8 *) exploder->unk0 + 0x10)) {
-        *(s16 *) ((u8 *) exploder->unk0 + 0x10) = func_800AE020();
-    }
-    src->unk64_16 = 0;
-    func_80800594_chskeletonexplode(exploder);
-    if (func_80104248(src))
-        func_808005CC_chskeletonexplode(exploder, src, origin);
-    else
-        func_80800894_chskeletonexplode(exploder, src, origin);
-    *(s32 *) (state + 4) = 0;
-    state[0xF4] = 0;
-    state[0xF5] = 0;
-    if (*(u16 *) ((u8 *) spawn_ref + 0x18) & 1) {
-        func_80101074(exploder->unk0);
-        func_8010114C(spawn_ref, 0xF, 0);
-    }
-    piece_data = actor_getAdditionalMem(exploder, 0);
-    for (i = 0; i < exploder->unk6C_0; i++, piece_data += 0x40) {
-        ml_vec3f_apply_scale((f32 *) (piece_data + 0x24), rand_fBounded(*(f32 *) &exploder->actorData[4],
-                                                                 *(f32 *) &exploder->actorData[5]) /
-                                                       1000.0f);
-        *(f32 *) (piece_data + 0x30) =
-            rand_fBounded(*(f32 *) &exploder->actorData[6], *(f32 *) &exploder->actorData[0]);
-        *(f32 *) (piece_data + 0x34) =
-            rand_fBounded(*(f32 *) &exploder->actorData[6], *(f32 *) &exploder->actorData[0]);
-        *(f32 *) (piece_data + 0x38) =
-            rand_fBounded(*(f32 *) &exploder->actorData[6], *(f32 *) &exploder->actorData[0]);
-    }
-}
-
-// Sets the speed range of the pieces.
-void chskeletonexplode_entrypoint_1(Actor *actor, f32 speed_min, f32 speed_max)
-{
-    // Matching: the extra pointer temporary is needed for the match.
-    f32 *field;
-    field = (char *) actor;
-    *(f32 *) (field + 10) = speed_min;
-    field = (f32 *) ((char *) actor + 44);
-
-    *field = speed_max;
-}
-
-// Sets the spin range of the pieces.
-void chskeletonexplode_entrypoint_2(Actor *actor, f32 spin_min, f32 spin_max)
-{
-    *(f32 *) ((char *) actor + 0x30) = spin_min;
-    *(f32 *) ((char *) actor + 0x18) = spin_max;
-}
-
-void chskeletonexplode_entrypoint_3(s32 actor, s32 index, s32 value)
-{
-    s32 *state = actor_getAdditionalMem(actor, 1);
-    state[index + 1] = value;
-    if (state[1] < index) {
-        state[1] = index;
-    }
-}
-
-// Selects the bounce sound set (1-7, 0 = none).
-void chskeletonexplode_entrypoint_4(s32 actor, s32 sound_set)
-{
-    void *state;
-    state = actor_getAdditionalMem(actor, 1);
-    *(u8 *) ((char *) state + 0xF4) = sound_set;
-}
-
-void chskeletonexplode_entrypoint_5(s32 actor, s32 light_group)
-{
-    Actor *state;
-    state = actor_getAdditionalMem(actor, 1);
-    *((char *) state + 0xF5) = light_group;
-}
-
-void chskeletonexplode_entrypoint_6(Actor *actor, f32 pos[3], s32 unk_0, s32 unk_1)
-{
-    s32 spawn_pos[3];
-
-    ml_vec3f_to_vec3i(spawn_pos, pos);
-    _chbaddiesetup_entrypoint_6(_chskeletonexplode_entrypoint_0, actor->unk0, spawn_pos[0],
-                                spawn_pos[1], spawn_pos[2], unk_0, unk_1);
-}
-
-void chskeletonexplode_entrypoint_7(Actor *actor, s32 pos)
-{
-    s32 spawn_pos[3];
-    s32 unk_0[2];
-
-    unk_0[1] = *(u16 *) ((u8 *) actor->unk0 + 0x14);
-    unk_0[0] = *(u16 *) ((u8 *) actor->unk0 + 0x16);
-    ml_vec3f_to_vec3i(spawn_pos, pos);
-    _chbaddiesetup_entrypoint_6(_chskeletonexplode_entrypoint_0, actor->unk0, spawn_pos[0],
-                                spawn_pos[1], spawn_pos[2], unk_0[1], unk_0[0]);
-}
-
-void chskeletonexplode_entrypoint_8(u8 **actor, s16 *pos)
-{
-    s32 position[3];
-    s32 unk_0[2];
-
-    unk_0[1] = *(u16 *) (*actor + 0x14);
-    unk_0[0] = *(u16 *) (*actor + 0x16);
-    position[0] = pos[0];
-    position[1] = pos[1];
-    position[2] = pos[2];
-    _chbaddiesetup_entrypoint_6(&_chskeletonexplode_entrypoint_0, *actor, position[0],
-                                position[1], position[2], unk_0[1], unk_0[0]);
-}
-
-// Draws the pieces: builds each bone matrix from the piece transform.
-void func_80800E88_chskeletonexplode(Actor *actor)
-{
-    u8 *state;
-    s32 skeleton;
-    s32 bone_list;
-    f32 mtx[4][4];
     s32 bone;
+    f32 yaw;
+    f32 pitch;
+    f32 point[3];
+    s32 pad;
+
+    skeleton = func_800B27E0(func_801039E4(this->unk0));
+    this->unk6C_0 = _dbskeleton_entrypoint_0(skeleton);
+    func_80100074(this, 0, this->unk6C_0 * sizeof(SkeletonExplodeEntry));
+    entry = actor_getAdditionalMem(this, 0);
+    for (i = 0; i < this->unk6C_0; i++) {
+        bone = _dbskeleton_entrypoint_4(skeleton, i);
+        _dbskeleton_entrypoint_2(skeleton, bone, entry->unkC);
+        ml_vec3f_clear(entry->unk0);
+        ml_vec3f_sum(point, entry->unkC, this->position);
+        yaw = func_800F1DF4(point, pos);
+        entry->unk18[0] = 0.0f;
+        entry->unk18[1] = this->rotation[1];
+        entry->unk18[2] = 0.0f;
+        pitch = rand_fBounded(-20.0f, 20.0f);
+        func_800EEC30(entry->unk24, pitch + 130.0f, rand_fBounded(-65.0f, 65.0f) + yaw, 1000.0f);
+        entry->unk3C = 1;
+        entry++;
+    }
+    this->rotation[1] = 0.0f;
+    this->rotation[0] = 0.0f;
+    this->rotation[2] = 0.0f;
+}
+
+void chskeletonexplode_entrypoint_0(s32 arg0, s32 x, s32 y, s32 z, s32 arg4, s32 arg5)
+{
+    Unk80132ED0* marker;
+    Actor* other;
+    Actor* actor;
+    SkeletonExplodeMem* mem;
+    SkeletonExplodeEntry* entry;
+    f32 pos[3];
     u32 i;
-    u8 *piece;
-    state = actor_getAdditionalMem(actor, 1);
-    skeleton = func_800B27E0(func_801039E4(actor->unk0));
-    piece = actor_getAdditionalMem(actor, 0);
-    func_801015D0(actor);
-    func_800ADD80(*(s16 *) ((u8 *) actor->unk0 + 0x10), skeleton);
-    bone_list = func_800AE080(*(s16 *) ((u8 *) actor->unk0 + 0x10));
-    for (i = 0; i < actor->unk6C_0; i++, piece += 0x40) {
+
+    marker = *(Unk80132ED0**)&arg0;
+    pos[0] = x;
+    pos[1] = y;
+    pos[2] = z;
+    other = func_80106790(marker);
+    actor = func_801084B0(0x304, &other);
+    other = func_80106790(marker);
+    mem = actor_getAdditionalMem(actor, 1);
+    func_808004DC_chskeletonexplode(actor, other, arg4, arg5);
+    if (actor->unk0->unk10 == 0) {
+        actor->unk0->unk10 = func_800AE020();
+    }
+    other->unk64_16 = FALSE;
+    func_80800594_chskeletonexplode(actor);
+    if (func_80104248(other)) {
+        func_808005CC_chskeletonexplode(actor, other, pos);
+    } else {
+        func_80800894_chskeletonexplode(actor, other, pos);
+    }
+    mem->unk4[0] = 0;
+    mem->unkF4 = 0;
+    mem->unkF5 = 0;
+    if (marker->unk18_16) {
+        func_80101074(actor->unk0);
+        func_8010114C(marker, 0xF, 0);
+    }
+    entry = actor_getAdditionalMem(actor, 0);
+    for (i = 0; i < actor->unk6C_0; i++) {
+        ml_vec3f_apply_scale(entry->unk24, rand_fBounded(((SkeletonExplodeData*)&actor->actorData)->unk10, ((SkeletonExplodeData*)&actor->actorData)->unk14) / 1000.0f);
+        entry->unk30[0] = rand_fBounded(((SkeletonExplodeData*)&actor->actorData)->unk18, ((SkeletonExplodeData*)&actor->actorData)->unk0);
+        entry->unk30[1] = rand_fBounded(((SkeletonExplodeData*)&actor->actorData)->unk18, ((SkeletonExplodeData*)&actor->actorData)->unk0);
+        entry->unk30[2] = rand_fBounded(((SkeletonExplodeData*)&actor->actorData)->unk18, ((SkeletonExplodeData*)&actor->actorData)->unk0);
+        entry++;
+    }
+}
+
+void chskeletonexplode_entrypoint_1(Actor* this, f32 min, f32 max)
+{
+    SkeletonExplodeData* data = (SkeletonExplodeData*)&this->actorData;
+
+    data->unk10 = min;
+    data->unk14 = max;
+}
+
+void chskeletonexplode_entrypoint_2(Actor* this, f32 min, f32 max)
+{
+    SkeletonExplodeData* data = (SkeletonExplodeData*)&this->actorData;
+
+    data->unk18 = min;
+    data->unk0 = max;
+}
+
+void chskeletonexplode_entrypoint_3(Actor* this, s32 index, s32 value)
+{
+    SkeletonExplodeMem* mem;
+
+    mem = actor_getAdditionalMem(this, 1);
+    mem->unk4[index] = value;
+    if (mem->unk4[0] < index) {
+        mem->unk4[0] = index;
+    }
+}
+
+void chskeletonexplode_entrypoint_4(Actor* this, s32 arg1)
+{
+    SkeletonExplodeMem* mem;
+
+    mem = actor_getAdditionalMem(this, 1);
+    mem->unkF4 = arg1;
+}
+
+void chskeletonexplode_entrypoint_5(Actor* this, s32 arg1)
+{
+    SkeletonExplodeMem* mem;
+
+    mem = actor_getAdditionalMem(this, 1);
+    mem->unkF5 = arg1;
+}
+
+void chskeletonexplode_entrypoint_6(Actor* this, f32 pos[3], s32 arg2, s32 arg3)
+{
+    s32 vec[3];
+
+    ml_vec3f_to_vec3i(vec, pos);
+    _chbaddiesetup_entrypoint_6(_chskeletonexplode_entrypoint_0, this->unk0, vec[0], vec[1], vec[2], arg2, arg3);
+}
+
+void chskeletonexplode_entrypoint_7(Actor* this, f32 pos[3])
+{
+    s32 vec[3];
+    s32 model[1];
+    s32 unk16[1];
+
+    model[0] = this->unk0->unk14;
+    unk16[0] = this->unk0->unk16;
+    ml_vec3f_to_vec3i(vec, pos);
+    _chbaddiesetup_entrypoint_6(_chskeletonexplode_entrypoint_0, this->unk0, vec[0], vec[1], vec[2], model[0], unk16[0]);
+}
+
+void chskeletonexplode_entrypoint_8(Actor* this, s16 pos[3])
+{
+    s32 vec[3];
+    s32 model[1];
+    s32 unk16[1];
+
+    model[0] = this->unk0->unk14;
+    unk16[0] = this->unk0->unk16;
+    vec[0] = pos[0];
+    vec[1] = pos[1];
+    vec[2] = pos[2];
+    _chbaddiesetup_entrypoint_6(_chskeletonexplode_entrypoint_0, this->unk0, vec[0], vec[1], vec[2], model[0], unk16[0]);
+}
+
+void func_80800E88_chskeletonexplode(Actor* this)
+{
+    SkeletonExplodeMem* mem;
+    void* skeleton;
+    SkeletonExplodeEntry* entry;
+    MtxF mtx;
+    AnimMtxList* mtxList;
+    u32 i;
+    s32 bone;
+
+    mem = actor_getAdditionalMem(this, 1);
+    skeleton = func_800B27E0(func_801039E4(this->unk0));
+    entry = actor_getAdditionalMem(this, 0);
+    func_801015D0(this);
+    func_800ADD80(this->unk0->unk10, skeleton);
+    mtxList = func_800AE080(this->unk0->unk10);
+    for (i = 0; i < this->unk6C_0; i++) {
         bone = _dbskeleton_entrypoint_4(skeleton, i);
         func_80019CD4();
-        mlMtxTranslate(*(f32 *) (piece + 12), *(f32 *) (piece + 16), *(f32 *) (piece + 20));
-        mlMtxTranslate(*(f32 *) piece, *(f32 *) (piece + 4), *(f32 *) (piece + 8));
-        mlMtxRotatePYR(*(f32 *) (piece + 24), *(f32 *) (piece + 28), *(f32 *) (piece + 32));
-        mlMtxTranslate(-*(f32 *) (piece + 12), -*(f32 *) (piece + 16),
-                       -*(f32 *) (piece + 20));
-        mlMtxGet(mtx);
-        func_800ADEC4(bone_list, skeleton, bone, mtx);
+        mlMtxTranslate(entry->unkC[0], entry->unkC[1], entry->unkC[2]);
+        mlMtxTranslate(entry->unk0[0], entry->unk0[1], entry->unk0[2]);
+        mlMtxRotatePYR(entry->unk18[0], entry->unk18[1], entry->unk18[2]);
+        mlMtxTranslate(-entry->unkC[0], -entry->unkC[1], -entry->unkC[2]);
+        mlMtxGet(&mtx);
+        func_800ADEC4(mtxList, skeleton, bone, &mtx);
+        entry++;
     }
-    func_800DF72C(bone_list);
-    func_800DF758(state + 4);
-    if (!state[0xF5])
-        return;
-    func_800DF6BC(state[0xF5], *((u8 *) actor + 0x9B));
+    func_800DF72C(mtxList);
+    func_800DF758(mem->unk4);
+    if (mem->unkF5) {
+        func_800DF6BC(mem->unkF5, this->alpha);
+    }
 }
 
-s32 func_8080100C_chskeletonexplode(actor, unk_0, unk_1)
-s32 actor;
-s32 unk_0;
-s32 unk_1;
+s32 func_8080100C_chskeletonexplode(Actor* this, s32 msg, s32 arg2)
 {
-    if (unk_0 == 0x1F) {
-        func_80800E88_chskeletonexplode(actor);
-    } else {
-        return 0;
+    switch (msg) {
+        case 0x1F:
+            func_80800E88_chskeletonexplode(this);
+            break;
+
+        default:
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-int *chskeletonexplode_entrypoint_9()
+ActorData* chskeletonexplode_entrypoint_9()
 {
     return &D_80801138_chskeletonexplode;
 }
-
-// TU-NOTE: the overlay .data is defined here in C; IDO schedules some functions differently
-// unless these tables (which point to functions of this file) share the unit. The extern of
-// D_80801138_chskeletonexplode is declared int[] to match the object.
-u8 D_80801090_chskeletonexplode[24] = {0x0, 0x13, 0x4, 0x15, 0x0,  0xD,  0x0, 0xE6,
-                                       0x1, 0x0,  0x0, 0x16, 0x1F, 0x40, 0x0, 0x1,
-                                       0x5, 0xDC, 0x9, 0xC4, 0x0,  0x0,  0x0, 0x0};
-u8 D_808010A8_chskeletonexplode[24] = {0x0, 0x13, 0x4, 0x16, 0x0,  0xD,  0x0, 0xE6,
-                                       0x1, 0x0,  0x0, 0x16, 0x1F, 0x40, 0x0, 0x1,
-                                       0x5, 0xDC, 0x9, 0xC4, 0x0,  0x0,  0x0, 0x0};
-u8 D_808010C0_chskeletonexplode[24] = {0x0, 0x13, 0x4, 0x17, 0x0,  0xD,  0x0, 0xE6,
-                                       0x1, 0x0,  0x0, 0x16, 0x1F, 0x40, 0x0, 0x1,
-                                       0x5, 0xDC, 0x9, 0xC4, 0x0,  0x0,  0x0, 0x0};
-u8 D_808010D8_chskeletonexplode[24] = {0x0, 0x13, 0x4, 0x5A, 0x0,  0xD,  0x0, 0xE6,
-                                       0x1, 0x0,  0x0, 0x16, 0x1F, 0x40, 0x0, 0x1,
-                                       0x5, 0xDC, 0x9, 0xC4, 0x0,  0x0,  0x0, 0x0};
-u8 D_808010F0_chskeletonexplode[24] = {0x0, 0x13, 0x4, 0xB,  0x0,  0xD,  0x0, 0xF3,
-                                       0x1, 0xC,  0x0, 0x16, 0x1F, 0x40, 0x0, 0x1,
-                                       0x5, 0xDC, 0x9, 0xC4, 0x0,  0x0,  0x0, 0x0};
-u8 D_80801108_chskeletonexplode[24] = {0x0, 0x13, 0x4, 0x1F, 0x0,  0xD,  0x0, 0xF3,
-                                       0x1, 0xC,  0x0, 0x16, 0x1F, 0x40, 0x0, 0x1,
-                                       0x5, 0xDC, 0x9, 0xC4, 0x0,  0x0,  0x0, 0x0};
-u8 D_80801120_chskeletonexplode[24] = {0x0, 0x13, 0x4, 0xA0, 0x0,  0xD,  0x0, 0xF3,
-                                       0x1, 0xC,  0x0, 0x16, 0x1F, 0x40, 0x0, 0x1,
-                                       0x5, 0xDC, 0x9, 0xC4, 0x0,  0x0,  0x0, 0x0};
-int D_80801138_chskeletonexplode[18] = {0x2C40304,
-                                        -0xFFFF,
-                                        0x0,
-                                        (u32) func_808001BC_chskeletonexplode,
-                                        (u32) func_80105834,
-                                        (u32) func_801018A4,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x800424,
-                                        (u32) func_80800034_chskeletonexplode,
-                                        0x0,
-                                        0xF8,
-                                        (u32) func_80800000_chskeletonexplode,
-                                        (u32) func_80107C2C,
-                                        -0x7F7FFFFE,
-                                        (u32) func_8080100C_chskeletonexplode,
-                                        0x0};

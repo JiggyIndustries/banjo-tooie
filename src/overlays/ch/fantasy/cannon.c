@@ -1,8 +1,5 @@
-// Most likely a Cloud Cuckooland cannon: fires the player along an arc at a target prop, with a
-// follow camera. A small companion actor plays a sound when the player steps off it.
 #include "common.h"
 
-extern s32 D_80800CF8_chfantasycannon[];
 extern s32 func_800B5BE4(s32);
 extern void character_getCoords(u32, f32 *);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
@@ -14,8 +11,6 @@ extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 extern f32 rand_f(void);
 extern void func_800EEC30(f32 *, f32, f32, f32);
 extern void ml_vec3f_apply_scale(f32 *, f32);
-extern int D_80800D30_chfantasycannon[];
-extern void *D_80800D78_chfantasycannon;
 extern s32 _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
 extern s32 func_80101E14(Actor *, f32);
 extern f32 func_80101F24(Actor *);
@@ -25,6 +20,50 @@ extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 func_800F78EC(s32, f32 *, f32, f32);
 int func_808009B8_chfantasycannon();
 void func_80800544_chfantasycannon();
+void func_808008B0_chfantasycannon();
+extern void func_80105834();
+extern int func_80101870();
+extern void func_80108ED0();
+extern void func_80107C2C();
+extern u8 boot_thread_stack[];
+
+int func_80800000_chfantasycannon(Actor *actor);
+int func_80800028_chfantasycannon(Actor *actor);
+int func_80800050_chfantasycannon();
+void func_808000A4_chfantasycannon(void);
+void func_8080010C_chfantasycannon(Actor *actor);
+void func_80800228_chfantasycannon(Actor *actor);
+void func_80800BA4_chfantasycannon(u8 *actor);
+void func_80800BDC_chfantasycannon(Actor *actor);
+void func_80800B84_chfantasycannon();
+
+u32 D_80800CC0_chfantasycannon[14] = {0x0,        0x0,        0x3F6ED917, 0x3910049,  0x3F6ED917,
+                                      0x3910009,  0x402EB852, 0x392004A,  0x402EB852, 0x392000A,
+                                      0x3F6ED917, 0x3910049,  0x3F6ED917, 0x3910049};
+s32 D_80800CF8_chfantasycannon[14] = {0x1D09DF, 0x161200, 0x1BFC18,  -0x257FFF2, 0x19003C,
+                                      0x270000, 0x0,      0x12C0022, 0x400066,   0x190066,
+                                      0x150019, 0x80002B, 0x660080,  0x31A0000};
+int D_80800D30_chfantasycannon[18] = {0x158047D,
+                                      0x8920001,
+                                      (u32) &D_80800CC0_chfantasycannon,
+                                      (u32) func_80800228_chfantasycannon,
+                                      (u32) func_80105834,
+                                      (u32) func_80101870,
+                                      0x1F40000,
+                                      0x0,
+                                      0x0,
+                                      0x9,
+                                      0x0,
+                                      (u32) func_80108ED0,
+                                      0x240000,
+                                      (u32) func_8080010C_chfantasycannon,
+                                      (u32) func_80107C2C,
+                                      (u32) ((u8 *) boot_thread_stack + 0x1F20),
+                                      0x0,
+                                      0x0};
+ActorData D_80800D78_chfantasycannon = {344, 1150, 0x92E, 1, NULL, func_80800BDC_chfantasycannon, func_80105834, func_80800B84_chfantasycannon,
+    0x258, 0, 0.0f, 0, 0, {{2, 6152}}, NULL, func_80108ED0, 0, 0, func_80800BA4_chfantasycannon,
+    func_80107C2C, {{-32768, 1026}}, NULL, 0, 0};
 
 // Per-instance first-use flag 0x55D + id: read.
 int func_80800000_chfantasycannon(Actor *actor)
@@ -92,8 +131,6 @@ void func_8080010C_chfantasycannon(Actor *actor)
     func_808009B8_chfantasycannon(actor);
     actor->unk64_19 = 0;
 }
-
-void func_808008B0_chfantasycannon();
 
 // Cannon state machine: 1 idle, 2 wait, 3 fire anim, 4 flight, 5 landing, 6 reset.
 void func_80800228_chfantasycannon(Actor *actor)
@@ -312,9 +349,9 @@ Actor *actor;
     ml_vec3f_apply_scale((f32 *) out, 0.5f);
 }
 
-int chfantasycannon_entrypoint_0()
+ActorData* chfantasycannon_entrypoint_0()
 {
-    return (int) D_80800D30_chfantasycannon;
+    return &D_80800D30_chfantasycannon;
 }
 
 void func_80800B84_chfantasycannon()
@@ -341,55 +378,7 @@ void func_80800BDC_chfantasycannon(Actor *actor)
     actor->unk64_20 = !standing_on;
 }
 
-int chfantasycannon_entrypoint_1()
+ActorData* chfantasycannon_entrypoint_1()
 {
     return &D_80800D78_chfantasycannon;
 }
-
-extern void func_80105834();
-extern int func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-extern u8 boot_thread_stack[];
-u32 D_80800CC0_chfantasycannon[14] = {0x0,        0x0,        0x3F6ED917, 0x3910049,  0x3F6ED917,
-                                      0x3910009,  0x402EB852, 0x392004A,  0x402EB852, 0x392000A,
-                                      0x3F6ED917, 0x3910049,  0x3F6ED917, 0x3910049};
-s32 D_80800CF8_chfantasycannon[14] = {0x1D09DF, 0x161200, 0x1BFC18,  -0x257FFF2, 0x19003C,
-                                      0x270000, 0x0,      0x12C0022, 0x400066,   0x190066,
-                                      0x150019, 0x80002B, 0x660080,  0x31A0000};
-int D_80800D30_chfantasycannon[18] = {0x158047D,
-                                      0x8920001,
-                                      (u32) &D_80800CC0_chfantasycannon,
-                                      (u32) func_80800228_chfantasycannon,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x1F40000,
-                                      0x0,
-                                      0x0,
-                                      0x9,
-                                      0x0,
-                                      (u32) func_80108ED0,
-                                      0x240000,
-                                      (u32) func_8080010C_chfantasycannon,
-                                      (u32) func_80107C2C,
-                                      (u32) ((u8 *) boot_thread_stack + 0x1F20),
-                                      0x0,
-                                      0x0};
-void *D_80800D78_chfantasycannon = (void *) 0x0158047E;
-static u32 D_80800D78_chfantasycannon_rest[17] = {0x92E0001,
-                                                  0x0,
-                                                  (u32) func_80800BDC_chfantasycannon,
-                                                  (u32) func_80105834,
-                                                  (u32) func_80800B84_chfantasycannon,
-                                                  0x2580000,
-                                                  0x0,
-                                                  0x0,
-                                                  0x21808,
-                                                  0x0,
-                                                  (u32) func_80108ED0,
-                                                  0x0,
-                                                  (u32) func_80800BA4_chfantasycannon,
-                                                  (u32) func_80107C2C,
-                                                  0x80000402,
-                                                  0x0,
-                                                  0x0};

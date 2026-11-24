@@ -1,111 +1,85 @@
-// Swimming camera mode: follows the player underwater with waypoint support, tilting pitch/yaw
-// by swim speed and direction.
-#include "common.h"
-#include "overlays/ba/playerstate.h"
+#include "nc/ba/swim.h"
 
-extern void func_80115870(s32, f32);
-extern f32 _ncbawaypoint_entrypoint_3(void *, f32 *, f32 *);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern f32 func_80113978(void *, s32, s32);
-extern f32 func_80115358(void *, f32);
-extern f32 _baswim_entrypoint_14(PlayerState *);
-extern f32 func_800EEBF0(f32 *, f32 *, f32);
-extern f32 func_8009BFCC(PlayerState *);
-extern f32 func_800F1DCC(f32, f32);
-extern f32 yaw_get(PlayerState *);
-extern f32 ml_absNormalizeAngle_f(f32);
-extern f32 func_80115750(void *, f32);
-extern f32 func_80112C3C(void *, f32);
-extern f32 func_801155E8(void *);
-extern PlayerState *character_getPlayerState(s32);
-
-s32 ncbaswim_entrypoint_0()
+s32 ncbaswim_entrypoint_0() 
 {
     return 0x4;
 }
 
-void ncbaswim_entrypoint_1(s32 cam)
+void ncbaswim_entrypoint_1(s32 arg0) 
 {
 }
-
-s32 ncbaswim_entrypoint_2(s32 cam)
+void ncbaswim_entrypoint_2(PlayerState* self)
 {
-    func_801124D0(cam, 1);
-    func_80115858(cam, 2);
-    func_80115870(cam, 0);
+    func_801124D0(self, 1);
+    func_80115858(self, 2);
+    func_80115870(self, 0.0f);
 }
 
-// Follows the player underwater, tilting pitch/yaw by swim speed and direction.
-void ncbaswim_entrypoint_3(u8 *cam)
+void ncbaswim_entrypoint_3(PlayerState* self)
 {
-    Vec3f focus;
-    Vec3f offset;
-    Vec3f cam_pos;
-    Vec3f new_rot;
+    f32 target[3];
+    f32 diff[3];
+    f32 pos[3];
+    f32 sp68[3];
     f32 dist;
-    f32 waypoint_dist;
-    f32 total_dist;
-    f32 angles[2];
-    PlayerState *player;
-    Vec3f cam_rot;
-    f32 player_pitch;
-    f32 yaw_diff;
+    f32 waypointDist;
+    f32 angles[3];
+    PlayerState* player;
+    Vec3f rot;
+    f32 pitch;
+    f32 yawDelta;
     f32 speed;
-    f32 pitch_diff;
-    f32 tilt;
+    f32 pad;
+    f32 rate;
 
-    func_80112524(cam, focus.f);
-    func_801107F0(cam, cam_pos.f);
-    if (**(s32 **) (cam + 0x5C)) {
-        waypoint_dist = _ncbawaypoint_entrypoint_3(cam, focus.f, cam_pos.f);
+    func_80112524(self, target);
+    func_801107F0(self, pos);
+    if (self->waypoint->unk0) {
+        waypointDist = _ncbawaypoint_entrypoint_3(self, target, pos);
     } else {
-        waypoint_dist = 0.0f;
+        waypointDist = 0.0f;
     }
-    ml_getdiff_vec3f(offset.f, cam_pos.f, focus.f);
-    total_dist = ml_vec3f_magnitude(offset.f) + waypoint_dist;
-    func_800F1A88(offset.f, angles);
-    angles[0] += func_80113978(cam, 1, 1);
-    dist = func_80115358(cam, total_dist);
-    player = character_getPlayerState(func_80110840(cam));
-    func_80110818(cam, cam_rot.f);
+    ml_getdiff_vec3f(diff, pos, target);
+    angles[2] = ml_vec3f_magnitude(diff) + waypointDist;
+    func_800F1A88(diff, angles);
+    angles[0] += func_80113978(self, 1, 1);
+    dist = func_80115358(self, angles[2]);
+    player = character_getPlayerState(func_80110840(self));
+    func_80110818(self, &rot);
     speed = _baswim_entrypoint_14(player);
-    player_pitch = func_800F1DCC(180.0f, func_8009BFCC(player));
-    // Matching: empty block steers IDO's register allocation.
-    if (cam) {
+    pitch = func_800F1DCC(180.0f, func_8009BFCC(player));
+    yawDelta = ml_absNormalizeAngle_f(rot.pos.y - yaw_get(player) - 180.0f);
+    if (90.0f < yawDelta) {
+        yawDelta = 180.0f - yawDelta;
+    } else if (yawDelta < -90.0f) {
+        yawDelta = -180.0f - yawDelta;
     }
-    yaw_diff = ml_absNormalizeAngle_f(cam_rot.pos.y - yaw_get(player) - 180.0f);
-    // Matching: empty block steers IDO's register allocation.
-    if (player_pitch) {
+    pitch = ml_absNormalizeAngle_f(rot.pos.x - pitch);
+    if (90.0f < pitch) {
+        pitch = 180.0f - pitch;
+    } else if (pitch < -90.0f) {
+        pitch = -180.0f - pitch;
     }
-    if (yaw_diff > 90.0f) {
-        yaw_diff = 180.0f - yaw_diff;
-    } else if (yaw_diff < -90.0f) {
-        yaw_diff = -180.0f - yaw_diff;
-    }
-    pitch_diff = ml_absNormalizeAngle_f(cam_rot.pos.x - player_pitch);
-    if (pitch_diff > 90.0f) {
-        pitch_diff = 180.0f - pitch_diff;
-    } else if (pitch_diff < -90.0f) {
-        pitch_diff = -180.0f - pitch_diff;
-    }
-    tilt = (speed / 900.0f) * 0.2f;
-    angles[0] -= tilt * pitch_diff;
-    angles[1] -= tilt * yaw_diff;
-    angles[0] = func_80115750(cam, angles[0]);
-    angles[1] = func_80112C3C(cam, angles[1]);
-    dist -= waypoint_dist;
-    func_800EEBF0(offset.f, angles, dist);
-    ml_vec3f_sum(cam_pos.f, focus.f, offset.f);
-    if (func_80111CC8(cam, cam_pos.f)) {
-        if (func_801138A0(cam)) {
-            if (func_801138F4(cam)) {
-                func_80110F44(cam);
+    rate = speed / 900.0f * 0.2f;
+    angles[0] -= rate * pitch;
+    angles[1] -= rate * yawDelta;
+    angles[0] = func_80115750(self, angles[0]);
+    angles[1] = func_80112C3C(self, angles[1]);
+    dist -= waypointDist;
+    func_800EEBF0(diff, angles, dist);
+    ml_vec3f_sum(pos, target, diff);
+    if (func_80111CC8(self, pos)) {
+        if (func_801138A0(self)) {
+            if (func_801138F4(self)) {
+                func_80110F44(self);
             }
-        } else if (func_80115580(cam, focus.f) && func_801155E8(cam) < total_dist) {
-            func_801138F4(cam);
+        } else if (func_80115580(self, target)) {
+            if (func_801155E8(self) < angles[2]) {
+                func_801138F4(self);
+            }
         }
     }
-    func_80112524(cam, focus.f);
-    func_80110A68(cam, new_rot.f, focus.f);
-    func_80110790(cam, new_rot.f);
+    func_80112524(self, target);
+    func_80110A68(self, sp68, target);
+    func_80110790(self, sp68);
 }

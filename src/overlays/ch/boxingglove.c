@@ -1,287 +1,223 @@
-// Possibly a spring-loaded boxing-glove trap: waits under the floor, rises near the player,
-// punches, then retracts, driving a linked partner actor in step.
-#include "common.h"
+#include "ch/boxingglove.h"
 
-extern int D_80800708_chboxingglove[];
-extern void *D_80800750_chboxingglove;
-extern void *_subaddiefind_entrypoint_2(int, s32 *);
-extern u8 D_80800798_chboxingglove[];
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern Actor *func_80106790(Unk80132ED0 *);
-extern f32 rand_fBounded(f32, f32);
-extern void func_8010D09C(void *, f32 *, f32);
-extern u8 D_808007A0_chboxingglove[];
 typedef struct {
-    f32 center[3];
-    f32 radius;
-} BoxingSphere1559;
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern int func_800F0064(f32 *, f32, f32 *);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern int func_800BEF00(f32 *, f32 *, f32 *, u32);
-typedef struct {
-    f32 position[3];
-    f32 radius;
-} BoxingTarget;
-// State change: picks a spot near the player and syncs the partner actor.
-void func_808002E0_chboxingglove();
-int func_808004F8_chboxingglove();
-int func_80800544_chboxingglove();
-// Records position and radius of nearby 0x34D actors to avoid.
-void func_80800630_chboxingglove();
+    /* 0x00 */ f32 position[3];
+    /* 0x0C */ f32 radius;
+} BoxingGlovePost;
 
-int chboxingglove_entrypoint_0(void)
+void func_808002E0_chboxingglove(Actor* arg0, s32 state);
+s32 func_808004F8_chboxingglove(Actor* arg0);
+s32 func_80800544_chboxingglove(Actor* arg0, f32* pos);
+void func_80800630_chboxingglove(Actor* arg0);
+
+void func_80800018_chboxingglove(Actor* arg0);
+void func_80800168_chboxingglove(Actor* arg0);
+void func_808001CC_chboxingglove(Actor* arg0);
+void func_808002AC_chboxingglove(Actor* arg0);
+
+u32 D_808006E0_chboxingglove[10] = {0x0,       0x0,        0x3FC00000, 0x20B0044,  0x3FC00000,
+                                    0x20B0044, 0x3FC00000, 0x20B0002,  0x3FC00000, 0x20B0044};
+ActorData D_80800708_chboxingglove = {436, 318, 0x776, 1, D_808006E0_chboxingglove, func_80800018_chboxingglove, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{769, 36}}, NULL, NULL, 0x40, 0, func_80800168_chboxingglove,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_80800750_chboxingglove = {429, 878, 0x629, 1, NULL, func_808001CC_chboxingglove, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0, 0, func_808002AC_chboxingglove,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+u32 D_80800798_chboxingglove[2] = {0x1304D2, 0};
+s32 D_808007A0_chboxingglove[4] = {0x130508, 0x180000, 0, 0};
+
+ActorData* chboxingglove_entrypoint_0()
 {
-    return (int) &D_80800708_chboxingglove;
+    return &D_80800708_chboxingglove;
 }
-
-int chboxingglove_entrypoint_1()
+ActorData* chboxingglove_entrypoint_1()
 {
     return &D_80800750_chboxingglove;
 }
 
-void func_80800018_chboxingglove(Actor *glove)
+void func_80800018_chboxingglove(Actor* arg0)
 {
-    f32 player_pos[3];
+    f32 playerPos[3];
 
-    switch (glove->unk70_10) {
+    switch (arg0->unk70_10) {
         case 1:
-            if (!func_808004F8_chboxingglove(glove)) {
-                if ((func_8008FF18() || !func_8010D248()) && glove->unk64_20)
-                    return;
-                if (timer_reachedZero_dupe(&glove->unk58)) {
-                    func_8010D254(player_pos);
-                    if (player_pos[1] < *(f32 *) ((u8 *) glove + 0x28) + 500.0f ||
-                        !glove->unk64_20) {
-                        func_808002E0_chboxingglove(glove, 2);
+            if (!func_808004F8_chboxingglove(arg0)) {
+                if ((!func_8008FF18() && func_8010D248()) || !arg0->unk64_20) {
+                    if (timer_reachedZero_dupe(&arg0->unk58)) {
+                        func_8010D254(playerPos);
+                        if (playerPos[1] < ((f32*)arg0->actorData)[4] + 500.0f || !arg0->unk64_20) {
+                            func_808002E0_chboxingglove(arg0, 2);
+                        }
                     }
                 }
             }
             break;
+
         case 2:
-            if (timer_reachedZero_dupe(&glove->unk58))
-                func_808002E0_chboxingglove(glove, 3);
+            if (timer_reachedZero_dupe(&arg0->unk58)) {
+                func_808002E0_chboxingglove(arg0, 3);
+            }
             break;
+
         case 3:
-            if (func_80101DDC(glove))
-                func_808002E0_chboxingglove(glove, 4);
+            if (func_80101DDC(arg0)) {
+                func_808002E0_chboxingglove(arg0, 4);
+            }
             break;
+
         case 4:
-            if (timer_reachedZero_dupe(&glove->unk58))
-                func_808002E0_chboxingglove(glove, 1);
+            if (timer_reachedZero_dupe(&arg0->unk58)) {
+                func_808002E0_chboxingglove(arg0, 1);
+            }
+            break;
     }
 }
 
-void func_80800168_chboxingglove(void *glove)
+void func_80800168_chboxingglove(Actor* arg0)
 {
-    void *partner;
-    s32 count;
-    *(f32 *) ((u8 *) glove + 88) = 1.0f;
-    *(f32 *) ((u8 *) glove + 0x28) = *(f32 *) ((u8 *) glove + 0x8);
-    *((u8 *) glove + 101) &= ~1;
-    partner = _subaddiefind_entrypoint_2(0x36E, &count);
-    *(u32 *) ((u8 *) glove + 0x3C) = *(u32 *) ((u8 *) partner + 0);
-    *(u32 *) ((u8 *) partner + 60) = *(u32 *) ((u8 *) glove + 0);
-    func_80800630_chboxingglove(glove);
+    Actor* piston;
+    s32 iter;
+
+    arg0->unk64_16 = FALSE;
+    arg0->unk58 = 1.0f;
+    ((f32*)arg0->actorData)[4] = arg0->position[1];
+    piston = _subaddiefind_entrypoint_2(0x36E, (s32)&iter);
+    arg0->unk3C = piston->unk0;
+    piston->unk3C = arg0->unk0;
+    func_80800630_chboxingglove(arg0);
 }
 
-void func_808001CC_chboxingglove(Actor *actor)
+void func_808001CC_chboxingglove(Actor* arg0)
 {
     s32 moving;
 
-    moving = 0;
-    switch (actor->unk70_10) {
+    moving = FALSE;
+    switch (arg0->unk70_10) {
         case 2:
-            timer_reachedZero_dupe(&actor->unk58);
-            actor->position[1] = ((f32 *) actor->actorData)[4] -
-                                   ml_map_f(actor->unk58, 0.0f, 1.5f, 0.0f, 70.0f);
-            moving = 1;
+            timer_reachedZero_dupe(&arg0->unk58);
+            arg0->position[1] = ((f32*)arg0->actorData)[4] - ml_map_f(arg0->unk58, 0.0f, 1.5f, 0.0f, 70.0f);
+            moving = TRUE;
             break;
+
         case 4:
-            timer_reachedZero_dupe(&actor->unk58);
-            actor->position[1] = ((f32 *) actor->actorData)[4] -
-                                   ml_map_f(actor->unk58, 0.0f, 1.5f, 70.0f, 0.0f);
-            moving = 1;
+            timer_reachedZero_dupe(&arg0->unk58);
+            arg0->position[1] = ((f32*)arg0->actorData)[4] - ml_map_f(arg0->unk58, 0.0f, 1.5f, 70.0f, 0.0f);
+            moving = TRUE;
+            break;
     }
-    if (moving || (!moving && ((u8 *) actor)[0x5F])) {
-        _subaddieaudioloop_entrypoint_4(actor, actor->position, moving,
-                                        D_80800798_chboxingglove);
+    if (moving || (!moving && arg0->unk5F)) {
+        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, moving, D_80800798_chboxingglove);
     }
 }
 
-int func_808002AC_chboxingglove(f32 actor[3])
+void func_808002AC_chboxingglove(Actor* arg0)
 {
-    f32 new_y;
-    int flags_offset;
-    int mask;
-    u8 *flags;
-    f32 old_y;
-    old_y = actor[2];
-    flags_offset = 101;
-    flags = &*(u8 *) ((char *) actor + flags_offset);
-    new_y = old_y - 70.0f;
-    actor[2] = new_y;
-    mask = ~1;
-    *flags &= mask;
-    actor[10] = old_y;
-    actor[22] = 1.0f;
+    arg0->unk64_16 = FALSE;
+    ((f32*)arg0->actorData)[4] = arg0->position[1];
+    arg0->position[1] -= 70.0f;
+    arg0->unk58 = 1.0f;
 }
 
-// State change: picks a spot near the player and syncs the partner actor.
-void func_808002E0_chboxingglove(glove, state) Actor *glove;
-s32 state;
+void func_808002E0_chboxingglove(Actor* arg0, s32 state)
 {
-    Actor *partner;
-    f32 target_pos[3];
-    f32 player_pos[3];
+    Actor* piston;
+    f32 target[3];
+    f32 playerPos[3];
 
-    partner = func_80106790(glove->unk3C);
+    piston = func_80106790(arg0->unk3C);
     switch (state) {
         case 1:
-            glove->unk58 = rand_fBounded(2.0f, 3.0f);
-            func_80102424(glove, 1);
-            func_80101FDC(partner, state);
-            partner->unk64_16 = 0;
-            return;
+            arg0->unk58 = rand_fBounded(2.0f, 3.0f);
+            func_80102424(arg0, 1);
+            func_80101FDC(piston, state);
+            piston->unk64_16 = FALSE;
+            break;
+
         case 2:
-            if (glove->unk64_20) {
-                func_8010D09C(character_getActiveIndex(), target_pos, 1.5f);
-                if (!func_80800544_chboxingglove(glove, target_pos)) {
-                    func_8010D254(target_pos);
-                    if (!func_80800544_chboxingglove(glove, target_pos)) {
+            if (arg0->unk64_20) {
+                func_8010D09C(character_getActiveIndex(), target, 1.5f);
+                if (!func_80800544_chboxingglove(arg0, target)) {
+                    func_8010D254(target);
+                    if (!func_80800544_chboxingglove(arg0, target)) {
                         return;
                     }
                 }
-                glove->position[0] = partner->position[0] = target_pos[0];
-                glove->position[2] = partner->position[2] = target_pos[2];
+                arg0->position[0] = piston->position[0] = target[0];
+                arg0->position[2] = piston->position[2] = target[2];
             } else {
-                glove->unk64_20 = 1;
+                arg0->unk64_20 = TRUE;
             }
-            glove->unk58 = 1.5f;
-            partner->unk58 = 1.5f;
-            func_80102424(glove, state);
-            func_80101FDC(partner, state);
-            partner->unk64_16 = 1;
-            return;
+            arg0->unk58 = 1.5f;
+            piston->unk58 = 1.5f;
+            func_80102424(arg0, state);
+            func_80101FDC(piston, state);
+            piston->unk64_16 = TRUE;
+            break;
+
         case 3:
-            _subaddieaudioquick_entrypoint_2(glove, glove->position, D_808007A0_chboxingglove);
-            func_80102424(glove, state);
-            func_80101FDC(partner, state);
-            actor_enableCollision(glove);
-            glove->unk64_16 = 1;
-            func_8010D254(player_pos);
-            func_800F1E6C(player_pos, glove->position, &glove->rotation[1]);
-            return;
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808007A0_chboxingglove);
+            func_80102424(arg0, state);
+            func_80101FDC(piston, state);
+            actor_enableCollision(arg0);
+            arg0->unk64_16 = TRUE;
+            func_8010D254(playerPos);
+            func_800F1E6C(playerPos, arg0->position, &arg0->rotation[1]);
+            break;
+
         case 4:
-            partner->unk58 = glove->unk58 = 1.5f;
-            func_80102424(glove, state);
-            func_80101FDC(partner, state);
-            actor_disableCollision(glove);
-            glove->unk64_16 = 0;
-            func_808004F8_chboxingglove(glove);
+            piston->unk58 = arg0->unk58 = 1.5f;
+            func_80102424(arg0, state);
+            func_80101FDC(piston, state);
+            actor_disableCollision(arg0);
+            arg0->unk64_16 = FALSE;
+            func_808004F8_chboxingglove(arg0);
+            break;
     }
 }
 
-int func_808004F8_chboxingglove(glove)
-Actor *glove;
+s32 func_808004F8_chboxingglove(Actor* arg0)
 {
-    s32 despawn;
-    if (flag_getValue(0)) {
-        actor_mark_delete(glove);
-        func_800FFA88(glove->unk3C);
-        return 1;
+    if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+        actor_mark_delete(arg0);
+        func_800FFA88(arg0->unk3C);
+        return TRUE;
     }
-    despawn = 0;
-    return despawn;
+    return FALSE;
 }
 
-int func_80800544_chboxingglove(glove, pos)
-Actor *glove;
-f32 *pos;
+s32 func_80800544_chboxingglove(Actor* arg0, f32* pos)
 {
-    f32 ray_start[3];
-    f32 ray_end[3];
-    f32 hit_pos[3];
-    s32 offset;
-    BoxingSphere1559 *sphere;
-    f32 *start_ptr;
-    f32 *end_ptr;
-    f32 *hit_ptr;
-    void *spheres;
+    f32 top[3];
+    f32 bottom[3];
+    f32 hit[3];
+    s32 pad[2];
+    BoxingGlovePost* posts;
+    s32 i;
 
-    spheres = actor_getAdditionalMem(glove, 0);
-    offset = 0;
-    sphere = spheres;
-    for (; offset != 64; offset += 16, sphere++) {
-        if (func_800F0064(pos, sphere->radius, sphere->center))
-            return 0;
+    posts = actor_getAdditionalMem(arg0, 0);
+    for (i = 0; i < 4; i++) {
+        if (func_800F0064(pos, posts[i].radius, posts[i].position)) {
+            return FALSE;
+        }
     }
-    start_ptr = ray_start;
-    ml_vec3f_copy(start_ptr, pos);
-    end_ptr = ray_end;
-    ml_vec3f_copy(end_ptr, pos);
-    start_ptr[1] = ((f32 *) glove->actorData)[4] + 200.0f;
-    end_ptr[1] = ((f32 *) glove->actorData)[4] - 50.0f;
-    hit_ptr = hit_pos;
-    return func_800BEF00(start_ptr, end_ptr, hit_ptr, glove->unk14) ? 1 : 0;
+    ml_vec3f_copy(top, pos);
+    ml_vec3f_copy(bottom, pos);
+    top[1] = ((f32*)arg0->actorData)[4] + 200.0f;
+    bottom[1] = ((f32*)arg0->actorData)[4] - 50.0f;
+    return func_800BEF00(top, bottom, hit, arg0->unk14) ? TRUE : FALSE;
 }
 
-// Records position and radius of nearby 0x34D actors to avoid.
-void func_80800630_chboxingglove(glove) Actor *glove;
+void func_80800630_chboxingglove(Actor* arg0)
 {
-    Actor *nearby[4];
+    Actor* found[4];
     s32 count;
     s32 i;
-    BoxingTarget *targets;
-    targets = actor_getAdditionalMem(glove, 0);
-    count = _subaddiefind_entrypoint_4(0x34D, nearby, 4);
+    BoxingGlovePost* posts;
+
+    posts = actor_getAdditionalMem(arg0, 0);
+    count = _subaddiefind_entrypoint_4(0x34D, found, 4);
     for (i = 0; i < count; i++) {
-        ml_vec3f_copy(targets[i].position, nearby[i]->position);
-        targets[i].radius = nearby[i]->scale * 150.0f;
+        ml_vec3f_copy(posts[i].position, found[i]->position);
+        posts[i].radius = found[i]->scale * 150.0f;
     }
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-u32 D_808006E0_chboxingglove[10] = {0x0,       0x0,        0x3FC00000, 0x20B0044,  0x3FC00000,
-                                    0x20B0044, 0x3FC00000, 0x20B0002,  0x3FC00000, 0x20B0044};
-int D_80800708_chboxingglove[18] = {0x1B4013E,
-                                    0x7760001,
-                                    (u32) &D_808006E0_chboxingglove,
-                                    (u32) func_80800018_chboxingglove,
-                                    (u32) func_80105834,
-                                    (u32) func_80101870,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x3010024,
-                                    0x0,
-                                    0x0,
-                                    0x400000,
-                                    (u32) func_80800168_chboxingglove,
-                                    (u32) func_80107C2C,
-                                    -0x7FFFFFFE,
-                                    0x0,
-                                    0x0};
-void *D_80800750_chboxingglove = (void *) 0x01AD036E;
-static u32 D_80800750_chboxingglove_rest[17] = {0x6290001,
-                                                0x0,
-                                                (u32) func_808001CC_chboxingglove,
-                                                (u32) func_80105834,
-                                                (u32) func_80101870,
-                                                0x0,
-                                                0x0,
-                                                0x0,
-                                                0x804,
-                                                0x0,
-                                                0x0,
-                                                0x0,
-                                                (u32) func_808002AC_chboxingglove,
-                                                (u32) func_80107C2C,
-                                                0x80000002,
-                                                0x0,
-                                                0x0};
-u8 D_80800798_chboxingglove[8] = {0x0, 0x13, 0x4, 0xD2, 0x0, 0x0, 0x0, 0x0};
-u8 D_808007A0_chboxingglove[16] = {0x0, 0x13, 0x5, 0x8, 0x0, 0x18, 0x0, 0x0,
-                                   0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0};

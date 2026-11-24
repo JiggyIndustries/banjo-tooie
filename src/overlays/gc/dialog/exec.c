@@ -1,5 +1,3 @@
-// Dialog executor: runs a conversation from a dialog asset as a script of lines and commands,
-// drives up to two zoombox portraits, input, choices, sounds and the dialog camera, then cleans up.
 #include "common.h"
 
 #define DIALOG_UPDATE_CMD(i) (param_0->commands[param_0->status.half.selected] + i)
@@ -309,7 +307,6 @@ typedef struct DlgExec_80802020_gcdialogexec {
 extern s32 _gldialog_entrypoint_1(s32);
 extern void string_IToAPrefix();
 extern s32 _subaddiedialog_entrypoint_14();
-extern u8 D_80802EA0_gcdialogexec[];
 extern void func_800C0890();
 extern void *_gldbstring_entrypoint_0(s32, s32);
 extern void *_gldbstring_entrypoint_1();
@@ -434,6 +431,10 @@ typedef struct {
 } DialogUpdateState;
 extern s32 _gczoombox_entrypoint_37(void *, s16);
 extern void _gczoombox_entrypoint_12(s32);
+
+// TU-NOTE: this overlay's .data is defined here in C; the values are taken from the ROM.
+u8 D_80802EA0_gcdialogexec[16] = {0x3F, 0xA, 0x3D, 0x71, 0x3F, 0x19, 0x99, 0x9A,
+                                  0x3F, 0xC, 0xCC, 0xCD, 0x0,  0x0,  0x0,  0x0};
 
 // Returns 1 if obj's id equals id; -1 never matches.
 int func_80800000_gcdialogexec(u16 *obj, u32 id)
@@ -1193,9 +1194,9 @@ void gcdialogexec_entrypoint_7()
     func_80800164_gcdialogexec();
 }
 
-void gcdialogexec_entrypoint_8(s32 dialog)
+void gcdialogexec_entrypoint_8(void* arg0)
 {
-    func_80800A50_gcdialogexec(dialog, 0x2);
+    func_80800A50_gcdialogexec(arg0,0x2);
 }
 
 void gcdialogexec_entrypoint_9()
@@ -1575,7 +1576,3 @@ void gcdialogexec_entrypoint_10(DialogUpdateState *param_0)
             func_80800A50_gcdialogexec(param_0, 0);
     }
 }
-
-// TU-NOTE: this overlay's .data is defined here in C; the values are taken from the ROM.
-u8 D_80802EA0_gcdialogexec[16] = {0x3F, 0xA, 0x3D, 0x71, 0x3F, 0x19, 0x99, 0x9A,
-                                  0x3F, 0xC, 0xCC, 0xCD, 0x0,  0x0,  0x0,  0x0};

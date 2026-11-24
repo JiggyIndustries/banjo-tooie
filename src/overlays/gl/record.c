@@ -1,83 +1,54 @@
-// Demo input playback for attract mode: loads a recorded input stream, feeds one record per frame.
-#include "common.h"
+#include "gl/record.h"
 
-typedef struct {
-    u8 buttons;
-    u8 stick;
-    u16 held;
-    u8 state;
-    u8 unused;
-} RecordedInput;
-typedef struct {
-    RecordedInput *records;
-    void *unused;
-    s32 cursor;
-    s32 count;
-    RecordedInput fallback;
-} RecordPlaybackState;
-typedef struct {
-    u16 held;
-    u8 buttons;
-    u8 stick;
-} PlaybackInput;
-struct glrecord_entrypoint {
-    s32 unk_0;
-    s32 unk_8;
-    u32 unk_C;
-};
-extern struct glrecord_entrypoint D_8012D5B0;
-int glrecord_entrypoint_4();
+extern GlRecord D_8012D5B0;
 
-// Feeds the next recorded input; the fallback record is used past the end.
-s32 glrecord_entrypoint_0(PlaybackInput *out_input, s32 *out_state)
+s32 glrecord_entrypoint_0(OSContPad* pad, s32* arg1)
 {
-    RecordPlaybackState *playback = (RecordPlaybackState *) (s32 *) &D_8012D5B0;
-    RecordedInput *record;
-    s32 has_more;
+    GlRecordInput* input;
+    s32 playing;
 
-    record = &playback->records[playback->cursor++];
-    has_more = playback->cursor < playback->count;
-    if (!has_more) {
-        record = &playback->fallback;
+    input = &D_8012D5B0.inputs[D_8012D5B0.index++];
+    playing = D_8012D5B0.index < D_8012D5B0.count;
+    if (!playing) {
+        input = &D_8012D5B0.end;
     }
-    out_input->buttons = record->buttons;
-    out_input->stick = record->stick;
-    out_input->held = record->held;
-    *out_state = record->state;
-    return has_more;
+    pad->stick_x = input->stick_x;
+    pad->stick_y = input->stick_y;
+    pad->button = input->button;
+    *arg1 = input->unk4;
+    return playing;
 }
 
-void glrecord_entrypoint_1(s32 records, u32 size, s32 unused)
+void glrecord_entrypoint_1(GlRecordInput* inputs, u32 size, s32 arg2)
 {
-    *(s32 *) ((s8 *) &D_8012D5B0 + 0) = records;
-    *(u32 *) ((s8 *) &D_8012D5B0 + 0xC) = (u32) (size / 6U);
-    *(s32 *) ((s8 *) &D_8012D5B0 + 8) = 0;
+    D_8012D5B0.inputs = inputs;
+    D_8012D5B0.count = size / sizeof(GlRecordInput);
+    D_8012D5B0.index = 0;
 }
 
-int glrecord_entrypoint_2()
+s32 glrecord_entrypoint_2(void)
 {
-    int *cursor_ptr = &((int *) &D_8012D5B0)[2];
-    return *cursor_ptr * 6;
+    return D_8012D5B0.index * sizeof(GlRecordInput);
 }
 
-void glrecord_entrypoint_3(s32 map, s32 demo_index)
+void glrecord_entrypoint_3(s32 arg0, s32 arg1)
 {
-    s32 size;
-    if (*(s32 **) ((s8 *) (s32 *) &D_8012D5B0 + 4) != 0) {
+    u32 size;
+
+    if (D_8012D5B0.file != NULL) {
         glrecord_entrypoint_4();
     }
-    *(s8 *) ((s8 *) (s32 *) &D_8012D5B0 + 0x14) = 2;
+    D_8012D5B0.end.unk4 = 2;
     func_800D5B24();
-    *(s32 **) ((s8 *) (s32 *) &D_8012D5B0 + 4) =
-        func_800D5B34((_gcsectionDll_entrypoint_4(map) + (demo_index * 0xD)) + 0xC57);
-    size = **(s32 **) ((s8 *) (s32 *) &D_8012D5B0 + 4);
-    glrecord_entrypoint_1((u8 *) *(s32 **) ((s8 *) (s32 *) &D_8012D5B0 + 4) + 4, size, 0);
+    D_8012D5B0.file = (GlRecordFile*)func_800D5B34(_gcsectionDll_entrypoint_4(arg0) + arg1 * 13 + 0xC57);
+    size = D_8012D5B0.file->size;
+    glrecord_entrypoint_1(D_8012D5B0.file->inputs, size, 0);
 }
 
-int glrecord_entrypoint_4()
+void glrecord_entrypoint_4(void)
 {
-    if (((s32 *) &D_8012D5B0)[1] != 0) {
-        func_800D56C4(((s32 *) &D_8012D5B0)[1]);
-        ((s32 *) &D_8012D5B0)[1] = 0;
+    if (D_8012D5B0.file != NULL) {
+        func_800D56C4(D_8012D5B0.file);
+        D_8012D5B0.file = NULL;
     }
 }

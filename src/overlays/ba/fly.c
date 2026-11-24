@@ -1,389 +1,323 @@
-// Shared flight helpers (PlayerState+0x8C) for Banjo-Kazooie, Kazooie, bee flight and glide:
-// aiming, height-dependent physics, stick steering, take-off and crash launches, landing,
-// red-feather check and first-person toggle.
+#include "ba/fly.h"
 
-#include "common.h"
-#include "playerstate.h"
-#include "core2/anctrl.h"
-
-extern void _baeggfire_entrypoint_3(PlayerState *, f32 *, f32 *);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern void *func_800A4C48(PlayerState *);
-extern f32 bastick_getX(PlayerState *);
-extern void yaw_setVelocityBounded(PlayerState *, f32, f32);
-extern void baroll_setIdeal(PlayerState *, f32);
-extern f32 yaw_getIdeal(PlayerState *);
-extern void yaw_setIdeal(PlayerState *, f32);
-extern f32 _bafpctrl_entrypoint_3(PlayerState *);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 bastick_getY(PlayerState *);
-extern void func_8009BF5C(PlayerState *, f32);
-extern void _suinv_entrypoint_0(s32 *, s32, s32, s32, s32);
-extern void player_getCoords(PlayerState *, f32 *);
-extern void func_800E1610(s32, f32, f32, f32 *);
-extern void baanim_playForDuration_once(PlayerState *, s32, f32);
-extern void func_800A32C4(PlayerState *, f32 *);
-extern void func_800F1E6C(f32 *, f32 *, f32 *);
-extern f32 ml_normalizeAngle_f(f32);
-extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
-extern void baphysics_set_target_yaw(PlayerState *, f32);
-extern f32 baphysics_get_target_horizontal_velocity(PlayerState *);
-extern void baphysics_set_horizontal_velocity(PlayerState *, f32, f32);
-extern void baphysics_set_vertical_velocity(PlayerState *, f32);
-extern void baphysics_set_gravity(PlayerState *, f32);
-extern void _ncbafly_entrypoint_4(void *, f32, f32, f32);
-extern AnimCtrl *baanim_getAnimCtrlPtr(PlayerState *);
-extern f32 func_8009BFCC(PlayerState *);
-extern f32 yaw_get(PlayerState *);
-extern void baphysics_set_terminal_velocity(PlayerState *, f32);
-extern f32 mlAbsF(f32);
-extern f32 func_800F1DCC(f32, f32);
-extern void func_80110818(void *, f32 *);
-extern void func_800C31DC(u8, f32);
-extern void func_800C3058(u8, s32);
-extern s32 func_800C3D78(u8);
-extern void func_800C301C(u8, s32);
-extern void func_800C330C(u8, s32);
-extern void func_800C3BDC(u8);
-extern void _bamotor_entrypoint_1(PlayerState *, f32, f32, f32);
-extern void func_8009BFE4(PlayerState *, f32, f32);
-
-// Flight data size.
-s32 bafly_entrypoint_0()
+/* .code */
+s32 bafly_entrypoint_0(void)
 {
     return 0x10;
 }
 
-// Aim vector for shooting while flying.
-void bafly_entrypoint_1(PlayerState *state, f32 *aim, s32 *unk_2, f32 unk_3)
-{
-    f32 unk_0[3];
-    if (baflag_isTrue(state, 0x30)) {
-        _baeggfire_entrypoint_3(state, unk_0, aim);
-        ml_vec3f_apply_scale(aim, unk_3);
-        func_800CA9D8(func_800A4C48(state), unk_2);
-    } else {
-        func_800CA740(func_800A4C48(state), aim);
-        ml_vec3f_apply_scale(aim, unk_3);
-        func_800CA9D8(func_800A4C48(state), unk_2);
+void bafly_entrypoint_1(PlayerState* self, f32* arg1, s32* arg2, f32 arg3) {
+    f32 sp24[3];
+
+    if (baflag_isTrue(self, BA_FLAG_30))
+    {
+        _baeggfire_entrypoint_3(self, &sp24, arg1);
+        ml_vec3f_apply_scale(arg1, arg3);
+        func_800CA9D8(func_800A4C48(self), arg2);
+        return;
     }
+    func_800CA740(func_800A4C48(self), arg1);
+    ml_vec3f_apply_scale(arg1, arg3);
+    func_800CA9D8(func_800A4C48(self), arg2);
 }
 
-int bafly_entrypoint_2(Actor *actor)
+s32 bafly_entrypoint_2(PlayerState *self)
 {
-    int status;
-    if (!player_isStable()) {
+    if (!player_isStable(self)) {
         return 0;
     }
-    status = func_80096628(actor);
-    if (!(status << 11 >= 0)) {
+    if (func_80096628(self) & 0x100000) {
         return 0;
     }
     return 1;
 }
 
-s32 bafly_entrypoint_3(s32 state)
+u8 bafly_entrypoint_3(PlayerState* self)
 {
-    return ((u8 *) *(u8 **) (state + 0x8c))[8];
+    return self->unk8C->unk8;
 }
 
-// Stop the looping sfx.
-void bafly_entrypoint_4(u8 *state)
+void bafly_entrypoint_4(PlayerState* self)
 {
-    short sfx_handle;
-    sfx_handle = *(u8 *) ((s8 *) *(u8 **) ((s8 *) state + 0x8C) + 9);
-    if (sfx_handle != 0) {
-        func_800C2FDC(sfx_handle & 0xFF, sfx_handle, state);
-        *(s8 *) ((s8 *) *(u8 **) ((s8 *) state + 0x8C) + 9) = 0;
+    if (self->unk8C->unk9 != 0) {
+        func_800C2FDC(self->unk8C->unk9);
+        self->unk8C->unk9 = 0;
     }
 }
 
-// Init flight data; red feathers are unlimited in the Balloon Burst maps.
-void bafly_entrypoint_5(u8 *state)
-{
-    s32 map;
+void bafly_entrypoint_5(PlayerState* self) {
+    s32 temp_v0;
 
     if (_gcstatusDll_entrypoint_11() >= 2) {
-        *(u8 *) ((s8 *) *(u8 **) ((s8 *) state + 0x8C) + 9) = 0U;
+        self->unk8C->unk9 = 0U;
     } else {
-        *(u8 *) ((s8 *) *(u8 **) ((s8 *) state + 0x8C) + 9) = func_800C2E04();
-        func_800C3418(*(u8 *) ((s8 *) *(u8 **) ((s8 *) state + 0x8C) + 9), 0);
+        self->unk8C->unk9 = func_800C2E04();
+        func_800C3418(self->unk8C->unk9, 0);
     }
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) state + 0x8C) + 4) = 1.0f;
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) state + 0x8C) + 0) = 0.0f;
-    *(s8 *) ((s8 *) *(u8 **) ((s8 *) state + 0x8C) + 8) = 0;
-    map = map_getCurrent();
-    if ((map != 0xE4) && (map != 0x17B)) {
-        *(s8 *) ((s8 *) *(u8 **) ((s8 *) state + 0x8C) + 0xE) = 0;
+    self->unk8C->unk4 = 1.0f;
+    self->unk8C->unk0 = 0.0f;
+    self->unk8C->unk8 = 0;
+    temp_v0 = map_getCurrent();
+    if ((temp_v0 != 0xE4) && (temp_v0 != 0x17B)) {
+        self->unk8C->unkE = 0;
         return;
     }
-    *(s8 *) ((s8 *) *(u8 **) ((s8 *) state + 0x8C) + 0xE) = 1;
+    self->unk8C->unkE = 1;
 }
 
-void bafly_entrypoint_6(s32 state, f32 unk_1)
-{
-    *(f32 *) (*(s32 *) (state + 0x8c) + 0x0) = unk_1;
+void bafly_entrypoint_6(PlayerState* self, f32 arg1) {
+    self->unk8C->unk0 = arg1;
 }
 
-void bafly_entrypoint_7(void *state, s32 flag)
+void bafly_entrypoint_7(PlayerState* self, s32 arg1)
 {
-    ((s8 *) *(void **) ((char *) state + 0x8C))[8] = flag;
+    self->unk8C->unk8 = (u8) arg1;
 }
 
-// Height-dependent gravity, terminal velocity and speed near the flight ceiling.
-void bafly_entrypoint_8(PlayerState *state, f32 hard_ceiling, f32 soft_ceiling, f32 speed, f32 gravity,
-                        f32 terminal_velocity, f32 ceiling_gravity, f32 ceiling_terminal_velocity)
-{
-    f32 unk_0[3];
-    f32 height;
-    f32 target_speed;
-    height = func_8009BFCC(state);
-    baphysics_set_gravity(state, gravity);
-    bafly_entrypoint_6(state, 0.0f);
-    if (baflag_isTrue(state, 9)) {
-        baphysics_set_terminal_velocity(state, 0.0f);
-        func_8009BA9C(state, 0);
-        target_speed = 0.0f;
-    } else if (height <= soft_ceiling) {
-        baphysics_set_terminal_velocity(
-            state, ml_map_f(height, soft_ceiling - 20.0f, soft_ceiling, terminal_velocity, ceiling_terminal_velocity));
-        baphysics_set_gravity(state,
-                              ml_map_f(height, soft_ceiling - 20.0f, soft_ceiling, gravity, ceiling_gravity));
-        target_speed = ml_map_f(height, soft_ceiling - 20.0f, soft_ceiling, speed, speed / 10.0f);
-        bafly_entrypoint_6(state, ml_map_f(height, soft_ceiling - 20.0f, soft_ceiling, 0.0f, 0.35f));
+void bafly_entrypoint_8(PlayerState* self, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
+    f32 sp44[3];
+    f32 temp_f20;
+    f32 sp3C;
+
+    temp_f20 = func_8009BFCC(self);
+    baphysics_set_gravity(self, arg4);
+    bafly_entrypoint_6(self, 0.0f);
+    if (baflag_isTrue(self, BA_FLAG_9) != 0) {
+        baphysics_set_terminal_velocity(self, 0.0f);
+        func_8009BA9C(self, NULL);
+        sp3C = 0.0f;
+    } else if (temp_f20 <= arg2) {
+        baphysics_set_terminal_velocity(self, ml_map_f(temp_f20, arg2 - 20.0f, arg2, arg5, arg7));
+        baphysics_set_gravity(self, ml_map_f(temp_f20, arg2 - 20.0f, arg2, arg4, arg6));
+        sp3C = ml_map_f(temp_f20, arg2 - 20.0f, arg2, arg3, arg3 / 10.0f);
+        bafly_entrypoint_6(self, ml_map_f(temp_f20, arg2 - 20.0f, arg2, 0.0f, 0.35f));
     } else {
-        baphysics_set_terminal_velocity(
-            state, ml_map_f(height, hard_ceiling, hard_ceiling + 10.0f, -399.99f, terminal_velocity));
-        target_speed = ml_map_f(height, hard_ceiling, hard_ceiling + 40.0f, 0.0f, speed);
-        bafly_entrypoint_6(state, ml_map_f(height, hard_ceiling, hard_ceiling + 40.0f, -0.25f, 0.0f));
+        baphysics_set_terminal_velocity(self, ml_map_f(temp_f20, arg1, arg1 + 10.0f, -399.99f, arg5));
+        sp3C = ml_map_f(temp_f20, arg1, arg1 + 40.0f, 0.0f, arg3);
+        bafly_entrypoint_6(self, ml_map_f(temp_f20, arg1, arg1 + 40.0f, -0.25f, 0.0f));
     }
-    func_80096394(state, unk_0);
-    if (func_8009650C(state) && unk_0[1] > -1.0f)
-        target_speed = 0.0f;
-    baphysics_set_target_yaw(state, yaw_get(state));
-    baphysics_set_target_horizontal_velocity(state, target_speed);
+    func_80096394(self, sp44);
+    if ((func_8009650C(self) != 0) && (sp44[1] > -1.0f)) {
+        sp3C = 0.0f;
+    }
+    baphysics_set_target_yaw(self, yaw_get(self));
+    baphysics_set_target_horizontal_velocity(self, sp3C);
 }
 
-// Stick X to roll and yaw.
-void bafly_entrypoint_9(PlayerState *state)
-{
-    f32 yaw_delta;
-    f32 turn_rate;
-    f32 max_roll;
-    f32 stick_x;
-    stick_x = bastick_getX(state);
-    if (bakey_held(state, 3)) {
-        yaw_setVelocityBounded(state, 500.0f, 30.0f);
-        turn_rate = 6.0f;
-        max_roll = 85.0f;
+void bafly_entrypoint_9(PlayerState* self) {
+    f32 sp34;
+    f32 sp30;
+    f32 var_f0;
+    f32 sp28;
+
+    sp28 = bastick_getX(self);
+    if (bakey_held(self, BUTTON_R) != 0) {
+        yaw_setVelocityBounded(self, 500.0f, 30.0f);
+        sp30 = 6.0f;
+        var_f0 = 85.0f;
     } else {
-        yaw_setVelocityBounded(state, 500.0f, 2.0f);
-        turn_rate = 3.0f;
-        max_roll = 75.0f;
+        yaw_setVelocityBounded(self, 500.0f, 2.0f);
+        sp30 = 3.0f;
+        var_f0 = 75.0f;
     }
-    baroll_setIdeal(state, ml_map_f(stick_x, -1.0f, 1.0f, -max_roll, max_roll));
-    yaw_delta = ml_map_f(stick_x, -1.0f, 1.0f, turn_rate, -turn_rate);
-    yaw_delta *= _bafpctrl_entrypoint_3(state);
-    yaw_setIdeal(state, yaw_getIdeal(state) + yaw_delta);
+    baroll_setIdeal(self, ml_map_f(sp28, -1.0f, 1.0f, -var_f0, var_f0));
+    sp34 = ml_map_f(sp28, -1.0f, 1.0f, sp30, -sp30);
+    sp34 *= _bafpctrl_entrypoint_3(self);
+    yaw_setIdeal(self, yaw_getIdeal(self) + sp34);
 }
 
-// Stick Y to pitch.
-void bafly_entrypoint_10(PlayerState *state, f32 pitch_neg, f32 pitch_pos)
-{
-    f32 stick_y;
-    stick_y = bastick_getY(state);
-    if (stick_y < 0.0f) {
-        func_8009BF5C(state, ml_map_f(stick_y, -1.0f, 0.0f, pitch_neg, 360.0f));
+void bafly_entrypoint_10(PlayerState* self, f32 arg1, f32 arg2) {
+    f32 temp_f0;
+
+    temp_f0 = bastick_getY(self);
+    if (temp_f0 < 0.0f) {
+        func_8009BF5C(self, ml_map_f(temp_f0, -1.0f, 0.0f, arg1, 360.0f));
     } else {
-        func_8009BF5C(state, ml_map_f(stick_y, 0.0f, 1.0f, 0.0f, pitch_pos));
+        func_8009BF5C(self, ml_map_f(temp_f0, 0.0f, 1.0f, 0.0f, arg2));
     }
 }
 
-void bafly_entrypoint_11(PlayerState *state)
-{
-    u8 sfx_handle;
-    f32 delta;
-    f32 target;
-    f32 unk_0[3];
-    target = 1.2f;
-    if ((*(u8 **) ((u8 *) state + 0x8C))[8])
-        target += 0.4f;
-    func_80110818((void *) func_800A4CA8(state), unk_0);
-    delta = func_800F1DCC(unk_0[1] + 180.0f, yaw_get(state));
-    target -= ml_map_f(mlAbsF(delta), 0.0f, 50.0f, 0.0f, 0.4f);
-    target += *(f32 *) *(u8 **) ((u8 *) state + 0x8C);
-    delta = target - *(f32 *) (*(u8 **) ((u8 *) state + 0x8C) + 4);
-    if (mlAbsF(delta) > 0.01f) {
-        if (delta > 0.0f)
-            delta = 0.01f;
-        else
-            delta = -0.01f;
+void bafly_entrypoint_11(PlayerState* self) {
+    u8 temp_s0;
+    f32 sp48;
+    f32 sp44;
+    Vec3f sp38;
+    f32 temp_f0;
+
+    sp44 = 1.2f;
+    if (self->unk8C->unk8 != 0) {
+        sp44 += 0.4f;
     }
-    *(f32 *) (*(u8 **) ((u8 *) state + 0x8C) + 4) += delta;
-    sfx_handle = (*(u8 **) ((u8 *) state + 0x8C))[9];
-    if (sfx_handle) {
-        func_800C31DC(sfx_handle, *(f32 *) (*(u8 **) ((u8 *) state + 0x8C) + 4));
-        func_800C31DC(sfx_handle, *(f32 *) (*(u8 **) ((u8 *) state + 0x8C) + 4));
-        func_800C3058(sfx_handle, 6000);
-        if (!func_800C3D78(sfx_handle)) {
-            func_800C301C(sfx_handle, 0x4A3);
-            func_800C330C(sfx_handle, 3);
-            func_800C3BDC(sfx_handle);
+    func_80110818(func_800A4CA8(self), &sp38);
+    temp_f0 = func_800F1DCC(sp38.pos.y + 180.0f, yaw_get(self));
+    temp_f0 = mlAbsF(temp_f0);
+    sp44 -= ml_map_f(temp_f0, 0.0f, 50.0f, 0.0f, 0.4f);
+    sp44 += self->unk8C->unk0;
+    sp48 = sp44 - self->unk8C->unk4;
+    if (mlAbsF(sp48) > 0.01f) {
+        if (sp48 > 0.0f) {
+            sp48 = 0.01f;
+        } else {
+            sp48 = -0.01f;
+        }
+    }
+    self->unk8C->unk4 += sp48;
+    temp_s0 = self->unk8C->unk9;
+    if (temp_s0 != 0) {
+        func_800C31DC(temp_s0, self->unk8C->unk4); // huh? This should load a f32
+        func_800C31DC(temp_s0, self->unk8C->unk4);
+        func_800C3058(temp_s0, 0x1770);
+        if (func_800C3D78(temp_s0) == 0) {
+            func_800C301C(temp_s0, 0x4A3);
+            func_800C330C(temp_s0, 3);
+            func_800C3BDC(temp_s0);
         }
     }
 }
 
-// Has red feathers (always true in the Balloon Burst maps).
-s32 bafly_entrypoint_12(u8 *state)
+s32 bafly_entrypoint_12(PlayerState* self) 
 {
-    s32 count;
-    if ((*(u8 **) (state + 0x8C))[0xE]) {
+    s32 sp24;
+
+    if (self->unk8C->unkE != 0) {
         return 1;
     }
-    _suinv_entrypoint_0(&count, 0, 1, 0x46, 1);
-    return count;
+    _suinv_entrypoint_0(&sp24, 0, 1, 0x46, 1);
+    return sp24;
 }
 
-// Launch with camera shake and fly camera setup.
-void bafly_entrypoint_13(PlayerState *state, s32 mode, s32 anim_id, f32 anim_duration)
-{
-    f32 pos[3];
-    f32 unk_0[3];
-    f32 gravity;
-    f32 yaw;
-    f32 unk_1;
-    f32 speed;
-    f32 unk_2;
+void bafly_entrypoint_13(PlayerState* self, s32 arg1, enum asset_e arg2, f32 arg3) {
+    f32 sp54[3];
+    f32 sp48[3];
+    f32 sp44;
+    f32 sp40;
+    s32 pad;
+    f32 sp38;
+    s32 pad2;
 
-    if (mode == 0) {
-        gravity = -2200.0f;
-        speed = 800.0f;
+    if (arg1 == 0) {
+        sp44 = -2200.0f;
+        sp38 = 800.0f;
     } else {
-        gravity = -1200.0f;
-        speed = 400.0f;
+        sp44 = -1200.0f;
+        sp38 = 400.0f;
     }
-    player_getCoords(state, pos);
-    func_800E1610(2, 100.0f, 0.85f, pos);
-    baanim_playForDuration_once(state, anim_id, anim_duration);
-    func_8009D9D4(state);
-    _bamotor_entrypoint_1(state, 1.0f, 0.5f, 0.5f);
-    func_800A32C4(state, unk_0);
-    func_800F1E6C(unk_0, pos, &yaw);
-    yaw_setIdeal(state, ml_normalizeAngle_f(yaw + 180.0f));
-    yaw_applyIdeal(state);
-    baphysics_set_target_horizontal_velocity(state, speed);
-    baphysics_set_target_yaw(state, yaw);
-    baphysics_set_horizontal_velocity(state, yaw,
-                                      baphysics_get_target_horizontal_velocity(state));
-    func_8009FFD8(state, 1, 1, 2, 3);
-    baphysics_set_vertical_velocity(state, 800.0f);
-    baphysics_set_gravity(state, gravity);
-    baphysics_set_terminal_velocity(state, -4000.0f);
-    func_800A4DA4(state, 3);
-    _ncbafly_entrypoint_4(func_800A4CA8(state), 12.0f, 10000.0f, 800.0f);
-    func_8008E944(state);
+    player_getCoords(self, &sp54);
+    func_800E1610(2, 100.0f, 0.85f, &sp54);
+    baanim_playForDuration_once(self, arg2, arg3);
+    func_8009D9D4(self);
+    _bamotor_entrypoint_1(self, 1.0f, 0.5f, 0.5f);
+    func_800A32C4(self, &sp48);
+    func_800F1E6C(&sp48, &sp54, &sp40);
+    yaw_setIdeal(self, ml_normalizeAngle_f(sp40 + 180.0f));
+    yaw_applyIdeal(self);
+    baphysics_set_target_horizontal_velocity(self, sp38);
+    baphysics_set_target_yaw(self, sp40);
+    baphysics_set_horizontal_velocity(self, sp40, baphysics_get_target_horizontal_velocity(self));
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_3_LOCKED_ROTATION);
+    baphysics_set_vertical_velocity(self, 800.0f);
+    baphysics_set_gravity(self, sp44);
+    baphysics_set_terminal_velocity(self, -4000.0f);
+    func_800A4DA4(self, 3);
+    _ncbafly_entrypoint_4(func_800A4CA8(self), 12.0f, 10000.0f, 800.0f);
+    func_8008E944(self);
 }
 
-int bafly_entrypoint_14(Actor *actor, s32 anim_done_state, s32 stable_state)
+void bafly_entrypoint_14(PlayerState* self, BanjoStateId arg1, BanjoStateId arg2) 
 {
-    s32 next_state = 0;
-    if (anctrl_isStopped(baanim_getAnimCtrlPtr(actor))) {
-        next_state = anim_done_state;
+    BanjoStateId sp1C;
+
+    sp1C = BS_STATE_0_INVALID;
+    if (anctrl_isStopped(baanim_getAnimCtrlPtr(self)) != 0) {
+        sp1C = arg1;
     }
-    if (player_isStable(actor)) {
-        next_state = stable_state;
+    if (player_isStable(self) != 0) {
+        sp1C = arg2;
     }
-    bs_setState(actor, next_state);
+    bs_setState(self, sp1C);
 }
 
-int bafly_entrypoint_15(Actor *actor)
-{
-    func_8009BC34(actor);
-    func_8008E95C(actor);
-    func_8009BD88(actor);
-    func_800A4E30(actor);
+void bafly_entrypoint_15(PlayerState* self) {
+    func_8009BC34(self);
+    func_8008E95C(self);
+    func_8009BD88(self);
+    func_800A4E30(self);
 }
 
-// Launch with camera shake and fly camera setup.
-void bafly_entrypoint_16(PlayerState *state, s32 anim_id, f32 anim_duration)
-{
-    f32 yaw;
-    f32 pos[3];
-    f32 unk_0[3];
+void bafly_entrypoint_16(PlayerState* self, enum asset_e arg1, f32 arg2) {
+    f32 sp4C;
+    f32 sp40[3];
+    f32 sp34[3];
 
-    player_getCoords(state, pos);
-    func_800E1610(2, 100.0f, 0.85f, pos);
-    baanim_playForDuration_once(state, anim_id, anim_duration);
-    func_8009DA40(state);
-    func_800A32C4(state, unk_0);
-    func_800F1E6C(unk_0, pos, &yaw);
-    yaw_setIdeal(state, ml_normalizeAngle_f(yaw + 180.0f));
-    yaw_applyIdeal(state);
-    baphysics_set_target_horizontal_velocity(state, 1300.0f);
-    baphysics_set_target_yaw(state, yaw);
-    baphysics_set_horizontal_velocity(state, yaw,
-                                      baphysics_get_target_horizontal_velocity(state));
-    func_8009FFD8(state, 1, 1, 2, 3);
-    baphysics_set_vertical_velocity(state, 400.0f);
-    baphysics_set_gravity(state, -1800.0f);
-    func_8008E944(state);
-    func_800A4DA4(state, 3);
-    _ncbafly_entrypoint_4(func_800A4CA8(state), 12.0f, 10000.0f, 800.0f);
+    player_getCoords(self, &sp40);
+    func_800E1610(2, 100.0f, 0.85f, &sp40);
+    baanim_playForDuration_once(self, arg1, arg2);
+    func_8009DA40(self);
+    func_800A32C4(self, &sp34);
+    func_800F1E6C(&sp34, &sp40, &sp4C);
+    yaw_setIdeal(self, ml_normalizeAngle_f(sp4C + 180.0f));
+    yaw_applyIdeal(self);
+    baphysics_set_target_horizontal_velocity(self, 1300.0f);
+    baphysics_set_target_yaw(self, sp4C);
+    baphysics_set_horizontal_velocity(self, sp4C, baphysics_get_target_horizontal_velocity(self));
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_3_LOCKED_ROTATION);
+    baphysics_set_vertical_velocity(self, 400.0f);
+    baphysics_set_gravity(self, -1800.0f);
+    func_8008E944(self);
+    func_800A4DA4(self, 3);
+    _ncbafly_entrypoint_4(func_800A4CA8(self), 12.0f, 10000.0f, 800.0f);
 }
 
-void bafly_entrypoint_17(PlayerState *state, s32 done_state, s32 stable_state, s32 *landed)
-{
-    s32 next_state = 0;
-    AnimCtrl *anim_ctrl;
-    anim_ctrl = baanim_getAnimCtrlPtr(state);
-    if (player_isStable(state))
-        next_state = stable_state;
-    if (anctrl_isStopped(anim_ctrl)) {
-        if (func_8008DD04(state) || func_8009650C(state)) {
-            *landed = 1;
-            next_state = done_state;
-        }
+void bafly_entrypoint_17(PlayerState* self, BanjoStateId arg1, BanjoStateId arg2, s32* arg3) {
+    BanjoStateId sp24;
+    AnimCtrl* sp20;
+
+    sp24 = BS_STATE_0_INVALID;
+    sp20 = baanim_getAnimCtrlPtr(self);
+    if (player_isStable(self) != 0) {
+        sp24 = arg2;
     }
-    bs_setState(state, next_state);
+    if ((anctrl_isStopped(sp20) != 0) && ((func_8008DD04(self) != 0) || (func_8009650C(self) != 0))) {
+        *arg3 = 1;
+        sp24 = arg1;
+    }
+    bs_setState(self, sp24);
 }
 
-void bafly_entrypoint_18(s32 state)
+void bafly_entrypoint_18(PlayerState* self)
 {
-    baphysics_reset_gravity();
-    func_8008E95C(state);
+    baphysics_reset_gravity(self);
+    func_8008E95C(self);
 }
 
-void bafly_entrypoint_19(s32 state)
-{
-    if (_bafpctrl_entrypoint_4() != 3) {
-        if (baflag_isTrue(state, 0x2F) != 0) {
-            _bafpctrl_entrypoint_14(state, 3);
+void bafly_entrypoint_19(PlayerState* arg0) {
+    if (_bafpctrl_entrypoint_4(arg0) != 3) {
+        if (baflag_isTrue(arg0, BA_FLAG_2F) != 0) {
+            _bafpctrl_entrypoint_14(arg0, 3);
         } else {
-            _bafpctrl_entrypoint_14(state, 2);
+            _bafpctrl_entrypoint_14(arg0, 2);
         }
-        _bafpctrl_entrypoint_9(state, 1);
+        _bafpctrl_entrypoint_9(arg0, 1);
         if (ability_getValue(0x1B) == 0) {
-            _bafpctrl_entrypoint_11(state, 4, 1);
+            _bafpctrl_entrypoint_11(arg0, 4, 1);
         }
     }
 }
 
-void bafly_entrypoint_20(PlayerState *state)
+void bafly_entrypoint_20(PlayerState* self) 
 {
-    f32 input;
-    f32 scale;
+    f32 temp_f0;
 
-    input = _bafpctrl_entrypoint_3(state);
-    scale = ml_map_f(input, 0.1f, 1.0f, input * input, 1.0f);
-    func_8009BFE4(state, 500.0f * scale, 1.2f);
+    temp_f0 = _bafpctrl_entrypoint_3(self);
+    temp_f0 = ml_map_f(temp_f0, 0.1f, 1.0f, temp_f0 * temp_f0, 1.0f);
+    func_8009BFE4(self, 500.0f * temp_f0, 1.2f);
 }
 
-void bafly_entrypoint_21(PlayerState *state)
+void bafly_entrypoint_21(PlayerState* self) 
 {
-    f32 input;
-    f32 scale;
+    f32 temp_f0;
 
-    input = _bafpctrl_entrypoint_3(state);
-    scale = ml_map_f(input, 0.1f, 1.0f, input * input, 1.0f);
-    func_8009BFE4(state, 1000.0f * scale, 2.2f);
+    temp_f0 = _bafpctrl_entrypoint_3(self);
+    temp_f0 = ml_map_f(temp_f0, 0.1f, 1.0f, temp_f0 * temp_f0, 1.0f);
+    func_8009BFE4(self, 1000.0f*temp_f0, 2.2f);
 }

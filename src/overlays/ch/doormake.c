@@ -1,342 +1,272 @@
-// Door builder for the generic door: allocates and fills the per-actor door block for a motion
-// kind (rotate, slide, fade) and snaps the door to its final pose if its flag is already set.
-#include "common.h"
-#include "memory.h"
+#include "ch/doormake.h"
 
-typedef struct {
-    u8 cutscene_id;
-    u8 pad_1;
-    u8 cutscene_active : 1;
-    u8 pad_2 : 7;
-    u8 pad_3[5];
-} DoorMakeChannel1527;
-typedef struct {
-    s32 flags;
-    s16 flag_id;
-    u8 pad_6[2];
-    u8 motion : 6;
-    u8 pad_8 : 2;
-    u8 pad_9;
-    s16 move_time;
-    s16 open_delay;
-    s16 close_delay;
-    s16 slide_closed[3];
-    s16 slide_open[3];
-    u8 pad_1C[4];
-    DoorMakeChannel1527 channels[2];
-} DoorMakeState1527;
-extern void *func_80100074(Actor *, u32, u32);
-extern void func_80103110(Actor *, s32);
-extern f32 ml_normalizeAngle_f(f32);
-extern void ml_vec3f_to_vec3s();
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
-extern s16 D_808009A0_chdoormake[][3];
-extern s16 D_80800A0C_chdoormake[][5];
-extern s16 D_80800AC0_chdoormake[][5];
-typedef struct {
-    u8 pad_0[0x1C];
-    s16 unk_1C;
-    s16 value;
-    u8 pad_20;
-    u8 type;
-    u16 active : 1;
-    u16 flag_id : 15;
-} DoorMakeEventRecord;
-typedef struct {
-    u8 cutscene_id;
-    u8 unk_1;
-    u16 active : 1;
-    u16 flag_id : 15;
-    u8 pad_4[4];
-} DoorEnt;
-typedef struct {
-    u8 pad_0[0x20];
-    DoorEnt ents[1];
-} DoorData;
-extern DoorData *actor_getAdditionalMem(s32, s32);
-typedef struct {
-    s32 flags;
-    s16 flag_id;
-} DoorMakeFlags60;
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern f32 func_80103EAC(Actor *);
-int func_808008C4_chdoormake();
+int func_808008C4_chdoormake(Actor* arg0);
 
-// Allocates the 0x48-byte door block and fills in the common fields.
-s16 *func_80800000_chdoormake(actor, kind, flags, flag_id)
-Actor *actor;
+u8 D_808009A0_chdoormake[18][6] = {{0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {4, 0xC0, 0x46, 0x50, 1, 0}, {5, 7, 0x55,
+    0xF0, 1, 0}, {5, 0x28, 0x55, 0xF0, 0, 0xC0}, {4, 0xAD, 0x55, 0xF0, 1, 0}, {5,
+    0xB0, 0x55, 0xF0, 1, 0x33}, {4, 0xA9, 0x55, 0xF0, 0, 0x80}, {5, 0xB9, 0x7D, 0,
+    0, 0xCC}, {6, 0x38, 0x3A, 0x98, 0, 0xE6}, {4, 0xAD, 0x55, 0xF0, 1, 0}, {0, 0,
+    0x55, 0xF0, 0, 0}, {6, 0x72, 0x55, 0xF0, 0, 0xCC}, {4, 0xAD, 0x55, 0xF0, 1, 0},
+    {6, 0x95, 0x7D, 0, 1, 0}, {6, 0x95, 0x7D, 0, 0, 0xCC}, {5, 0xB9, 0x7D, 0, 1,
+    0}, {5, 0xB9, 0x7D, 0, 1, 0}};
+u8 D_80800A0C_chdoormake[18][10] = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 0, 1, 4, 0xAB, 0x55, 0xF0, 0, 0xE6}, {0,
+    1, 0, 1, 4, 0xC7, 0x46, 0x50, 1, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 0,
+    1, 4, 0xC7, 0x46, 0x50, 1, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 0, 1, 4,
+    0xC7, 0x46, 0x50, 1, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 0, 0, 0, 0, 0,
+    0, 0, 0}, {0, 1, 0, 0, 5, 0x2B, 0x55, 0xF0, 1, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0}, {0, 1, 0, 1, 4, 0xAF, 0x55, 0xF0, 0, 0xB3}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0}, {0, 1, 0, 1, 4, 0xC7, 0x55, 0xF0, 1, 0}, {0, 1, 0, 1, 4, 0xC7,
+    0x55, 0xF0, 1, 0}};
+u8 D_80800AC0_chdoormake[19][10] = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 0, 1, 4,
+    0xC7, 0x55, 0xF0, 1, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 0, 1, 4, 0xC7,
+    0x55, 0xF0, 1, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0}, {0, 0, 0, 1, 4, 0xCC, 0x46, 0x50, 0, 0xCC}, {0, 0, 0, 1, 4, 0xC7, 0x55, 0xF0,
+    0, 0xCC}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 0, 1, 4, 0xC7, 0x55, 0xF0, 1,
+    0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 0, 1, 4, 0xC7, 0x55, 0xF0, 1, 0},
+    {0, 1, 0, 1, 4, 0xCC, 0x46, 0x50, 0, 0xCC}, {0, 1, 0, 1, 6, 0x96, 0x7D, 0, 1,
+    0}, {0, 1, 0, 1, 4, 0xCC, 0x7D, 0, 0, 0xCC}, {0, 1, 0, 1, 4, 0xC7, 0x55, 0xF0,
+    1, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+
+DoorMakeData* func_80800000_chdoormake(Actor* arg0, s32 type, s32 flags, s32 flagId)
 {
-    DoorMakeState1527 *door;
+    DoorMakeData* d;
     s32 i;
 
-    door = func_80100074(actor, 0, 0x48);
-    door->motion = kind;
-    door->flags = flags;
-    door->flag_id = flag_id;
-    door->move_time = 0x200;
-    door->open_delay = 0;
-    door->close_delay = 0;
-    for (i = 0; i != 2; i++) {
-        door->channels[i].cutscene_active = 0;
-        door->channels[i].cutscene_id = 0;
+    d = (DoorMakeData*)func_80100074(arg0, 0, sizeof(DoorMakeData));
+    d->type = type;
+    d->flags = flags;
+    d->flagId = flagId;
+    d->unkA = 0x200;
+    d->unkC = 0;
+    d->unkE = 0;
+    for (i = 0; i < 2; i++) {
+        d->unk1E[i].unk4_15 = 0;
+        d->unk1E[i].unk2 = 0;
     }
-    if (flags & 4)
-        func_80103110(actor, 1);
-    return (s16 *) door;
+    if (flags & 4) {
+        func_80103110(arg0, 1);
+    }
+    return d;
 }
 
-void func_808000B8_chdoormake(Actor *actor)
+void func_808000B8_chdoormake(Actor* arg0)
 {
-    s32 *door_flags;
+    DoorMakeData* d;
 
-    door_flags = actor_getAdditionalMem(actor, 0);
-    if (actor->unk70_10 != 1) {
-        if (actor->unk70_10 == 4) {
-            if (*door_flags & 0x800)
-                func_8010A624(actor);
-            if (*door_flags & 0x2000)
-                actor->unk64_16 = 0;
-        }
-    } else {
-        if (*door_flags & 0x800)
-            func_8010A63C(actor);
-        if (*door_flags & 0x2000)
-            actor->unk64_16 = 1;
+    d = actor_getAdditionalMem(arg0, 0);
+    switch (arg0->unk70_10) {
+        case 4:
+            if (d->flags & 0x800) {
+                func_8010A624(arg0);
+            }
+            if (d->flags & 0x2000) {
+                arg0->unk64_16 = 0;
+            }
+            break;
+        case 1:
+            if (d->flags & 0x800) {
+                func_8010A63C(arg0);
+            }
+            if (d->flags & 0x2000) {
+                arg0->unk64_16 = 1;
+            }
+            break;
     }
 }
 
-// Yaw-rotating door; angle is added to the current yaw to get the open yaw.
-// Returns 2 if the door starts open, 1 otherwise.
-s32 chdoormake_entrypoint_0(Actor *actor, f32 angle, s32 flags)
+s32 chdoormake_entrypoint_0(Actor* arg0, f32 angle, s32 flags, s32 flagId)
 {
-    s16 *door;
+    DoorMakeData* d;
 
-    door = func_80800000_chdoormake(actor, 1);
-    door[8] = ml_normalizeAngle_f(actor->rotation[1] + angle);
-    door[9] = actor->rotation[1];
-    if (func_808008C4_chdoormake(actor) || actor->unk70_10 == 4) {
+    d = func_80800000_chdoormake(arg0, 1, flags, flagId);
+    d->unk10[0] = ml_normalizeAngle_f(arg0->rotation[1] + angle);
+    d->unk10[1] = arg0->rotation[1];
+    if (func_808008C4_chdoormake(arg0) || (arg0->unk70_10 == 4)) {
         if (flags & 1) {
-            actor_mark_delete(actor);
+            actor_mark_delete(arg0);
             return 0;
         }
-        actor->rotation[1] = door[8];
-        func_80101FDC(actor, 4);
-        func_808000B8_chdoormake(actor);
+        arg0->rotation[1] = d->unk10[0];
+        func_80101FDC(arg0, 4);
+        func_808000B8_chdoormake(arg0);
         return 2;
     }
-    func_808000B8_chdoormake(actor);
+    func_808000B8_chdoormake(arg0);
     return 1;
 }
 
-// Pitch-rotating door; same as chdoormake_entrypoint_0 but on the pitch axis.
-s32 chdoormake_entrypoint_1(Actor *actor, f32 angle, s32 flags)
+s32 chdoormake_entrypoint_1(Actor* arg0, f32 angle, s32 flags, s32 flagId)
 {
-    s16 *door;
+    DoorMakeData* d;
 
-    door = func_80800000_chdoormake(actor, 3);
-    door[8] = ml_normalizeAngle_f(actor->rotation[0] + angle);
-    door[9] = actor->rotation[0];
-    if (func_808008C4_chdoormake(actor) || actor->unk70_10 == 4) {
+    d = func_80800000_chdoormake(arg0, 3, flags, flagId);
+    d->unk10[0] = ml_normalizeAngle_f(arg0->rotation[0] + angle);
+    d->unk10[1] = arg0->rotation[0];
+    if (func_808008C4_chdoormake(arg0) || (arg0->unk70_10 == 4)) {
         if (flags & 1) {
-            actor_mark_delete(actor);
+            actor_mark_delete(arg0);
             return 0;
         }
-        actor->rotation[0] = door[8];
-        func_80101FDC(actor, 4);
-        func_808000B8_chdoormake(actor);
+        arg0->rotation[0] = d->unk10[0];
+        func_80101FDC(arg0, 4);
+        func_808000B8_chdoormake(arg0);
         return 2;
     }
-    func_808000B8_chdoormake(actor);
+    func_808000B8_chdoormake(arg0);
     return 1;
 }
 
-// Slide-and-roll door.
-s32 chdoormake_entrypoint_2(Actor *actor, f32 unk_0, f32 unk_1, f32 unk_2, s32 flags,
-                            s32 flag_id)
+s32 chdoormake_entrypoint_2(Actor* arg0, f32 yaw, f32 pitch, f32 dist, s32 flags, s32 flagId)
 {
-    s16 *door;
-    f32 end_pos[3];
-    f32 dist;
+    DoorMakeData* d;
+    f32 target[3];
+    f32 distance;
 
-    door = func_80800000_chdoormake(actor, 4, flags, flag_id);
-    ml_vec3f_to_vec3s(door + 8, actor->position);
-    ml_vec3f_copy(end_pos, actor->position);
-    ml_translateAngleDist_3D(end_pos, unk_1, unk_0, unk_2);
-    ml_vec3f_to_vec3s(door + 11, end_pos);
-    dist = ml_vec3f_distance(actor->position, end_pos);
-    door[14] = ((dist / (func_80103EAC(actor) * 6.2831855f)) * -360.0f) * 256.0f;
-    if (func_808008C4_chdoormake(actor) || actor->unk70_10 == 4) {
+    d = func_80800000_chdoormake(arg0, 4, flags, flagId);
+    ml_vec3f_to_vec3s(d->unk10, arg0->position);
+    ml_vec3f_copy(target, arg0->position);
+    ml_translateAngleDist_3D(target, pitch, yaw, dist);
+    ml_vec3f_to_vec3s(d->unk16, target);
+    distance = ml_vec3f_distance(arg0->position, target);
+    d->unk1C = (distance / (func_80103EAC(arg0) * 6.2831855f)) * -360.0f * 256.0f;
+    if (func_808008C4_chdoormake(arg0) || (arg0->unk70_10 == 4)) {
         if (flags & 1) {
-            actor_mark_delete(actor);
+            actor_mark_delete(arg0);
             return 0;
         }
-        ml_vec3f_copy(actor->position, end_pos);
-        actor->rotation[2] = door[14] * 0.00390625f;
-        func_80101FDC(actor, 4);
-        func_80103014(actor);
-        func_808000B8_chdoormake(actor);
+        ml_vec3f_copy(arg0->position, target);
+        arg0->rotation[2] = d->unk1C * 0.00390625f;
+        func_80101FDC(arg0, 4);
+        func_80103014(arg0);
+        func_808000B8_chdoormake(arg0);
         return 2;
     }
-    func_808000B8_chdoormake(actor);
+    func_808000B8_chdoormake(arg0);
     return 1;
 }
 
-// Slide door.
-s32 chdoormake_entrypoint_3(Actor *actor, f32 unk_0, f32 unk_1, f32 unk_2, s32 flags,
-                            s32 flag_id)
+s32 chdoormake_entrypoint_3(Actor* arg0, f32 yaw, f32 pitch, f32 dist, s32 flags, s32 flagId)
 {
-    s16 *door;
-    f32 end_pos[3];
+    DoorMakeData* d;
+    f32 target[3];
 
-    door = func_80800000_chdoormake(actor, 2, flags, flag_id);
-    ml_vec3f_to_vec3s(door + 8, actor->position);
-    ml_vec3f_copy(end_pos, actor->position);
-    ml_translateAngleDist_3D(end_pos, unk_1, unk_0, unk_2);
-    ml_vec3f_to_vec3s(door + 11, end_pos);
-    if (func_808008C4_chdoormake(actor) || actor->unk70_10 == 4) {
+    d = func_80800000_chdoormake(arg0, 2, flags, flagId);
+    ml_vec3f_to_vec3s(d->unk10, arg0->position);
+    ml_vec3f_copy(target, arg0->position);
+    ml_translateAngleDist_3D(target, pitch, yaw, dist);
+    ml_vec3f_to_vec3s(d->unk16, target);
+    if (func_808008C4_chdoormake(arg0) || (arg0->unk70_10 == 4)) {
         if (flags & 1) {
-            actor_mark_delete(actor);
+            actor_mark_delete(arg0);
             return 0;
         }
-        ml_vec3f_copy(actor->position, end_pos);
-        func_80101FDC(actor, 4);
-        func_80103014(actor);
-        func_808000B8_chdoormake(actor);
+        ml_vec3f_copy(arg0->position, target);
+        func_80101FDC(arg0, 4);
+        func_80103014(arg0);
+        func_808000B8_chdoormake(arg0);
         return 2;
     }
-    func_808000B8_chdoormake(actor);
+    func_808000B8_chdoormake(arg0);
     return 1;
 }
 
-// Fade door.
-s32 chdoormake_entrypoint_4(u8 *actor, s32 flags, s32 flag_id)
+s32 chdoormake_entrypoint_4(Actor* arg0, s32 flags, s32 flagId)
 {
-    func_80800000_chdoormake(actor, 5, flags, flag_id);
-    if ((func_808008C4_chdoormake(actor) != 0) ||
-        (((u32) *(u16 *) ((s8 *) actor + 0x72) >> 0xA) == 4)) {
+    func_80800000_chdoormake(arg0, 5, flags, flagId);
+    if (func_808008C4_chdoormake(arg0) || (arg0->unk70_10 == 4)) {
         if (flags & 1) {
-            actor_mark_delete(actor);
+            actor_mark_delete(arg0);
             return 0;
         }
-        _subaddiefade_entrypoint_1(actor, 0);
-        func_80101FDC(actor, 4);
-        func_808000B8_chdoormake(actor);
+        _subaddiefade_entrypoint_1(arg0, 0);
+        func_80101FDC(arg0, 4);
+        func_808000B8_chdoormake(arg0);
         return 2;
     }
-    func_808000B8_chdoormake(actor);
+    func_808000B8_chdoormake(arg0);
     return 1;
 }
 
-// Sets the motion time in seconds (8.8 fixed point).
-// Matching: the *& and the extra temporaries in entrypoints 5-7 are needed for the match.
-void chdoormake_entrypoint_5(s32 actor, f32 seconds)
+void chdoormake_entrypoint_5(Actor* arg0, f32 arg1)
 {
-    void *door = actor_getAdditionalMem(actor, 0);
-    int ticks;
-    char *base;
-    ticks = (s16) (256.0f * *&seconds);
-    *(s16 *) ((base = (char *) door) + 0xA) = ticks;
+    DoorMakeData* d;
+
+    d = actor_getAdditionalMem(arg0, 0);
+    d->unkA = 256.0f * arg1;
 }
 
-// Sets the delay before opening in seconds (8.8 fixed point).
-void chdoormake_entrypoint_6(Actor *actor, f32 seconds)
+void chdoormake_entrypoint_6(Actor* arg0, f32 arg1)
 {
-    void *door = actor_getAdditionalMem(actor, 0);
-    int ticks;
-    char *base;
-    ticks = (s16) (256.0f * *&seconds);
-    *(s16 *) ((base = (char *) door) + 12) = ticks;
+    DoorMakeData* d;
+
+    d = actor_getAdditionalMem(arg0, 0);
+    d->unkC = 256.0f * arg1;
 }
 
-// Sets the delay before closing in seconds (8.8 fixed point).
-void chdoormake_entrypoint_7(s32 actor, f32 seconds)
+void chdoormake_entrypoint_7(Actor* arg0, f32 arg1)
 {
-    void *door = actor_getAdditionalMem(actor, 0);
-    int ticks;
-    char *base;
-    ticks = (s16) (256.0f * *&seconds);
-    *(s16 *) ((base = (char *) door) + 0xe) = ticks;
+    DoorMakeData* d;
+
+    d = actor_getAdditionalMem(arg0, 0);
+    d->unkE = 256.0f * arg1;
 }
 
-// Copies the sound records of the given preset into the door block.
-void chdoormake_entrypoint_8(Actor *actor, s32 preset)
+void chdoormake_entrypoint_8(Actor* arg0, u32 arg1)
 {
-    u8 *door;
+    DoorMakeData* d;
 
-    door = actor_getAdditionalMem(actor, 0);
-    rare_memcpy(door + 0x2E, D_808009A0_chdoormake[preset], 6);
-    rare_memcpy(door + 0x34, D_80800A0C_chdoormake[preset], 10);
-    rare_memcpy(door + 0x3E, D_80800AC0_chdoormake[preset], 10);
+    d = actor_getAdditionalMem(arg0, 0);
+    rare_memcpy(d->unk2E, D_808009A0_chdoormake[arg1], 6);
+    rare_memcpy(d->unk34, D_80800A0C_chdoormake[arg1], 10);
+    rare_memcpy(d->unk3E, D_80800AC0_chdoormake[arg1], 10);
 }
 
-// Fills the camera/cutscene record at index.
-void chdoormake_entrypoint_9(Actor *actor, s32 index, s32 type, s32 value)
+void chdoormake_entrypoint_9(Actor* arg0, s32 index, u16 arg2, s32 arg3)
 {
-    DoorMakeEventRecord *record;
+    DoorMakeUnk1E* e;
 
-    record = (DoorMakeEventRecord *) ((u8 *) actor_getAdditionalMem(actor, 0) + index * 8);
-    record->type = (u16) type;
-    record->value = value;
-    record->active = 1;
-    record->flag_id = 0;
+    e = &((DoorMakeData*)actor_getAdditionalMem(arg0, 0))->unk1E[index];
+    e->unk3 = arg2;
+    e->unk0 = arg3;
+    e->unk4_15 = 1;
+    e->unk4_0 = 0;
 }
 
-void chdoormake_entrypoint_10(s32 actor, s32 index, s32 flag_id)
+void chdoormake_entrypoint_10(Actor* arg0, s32 index, s32 arg2)
 {
-    actor_getAdditionalMem(actor, 0)->ents[index].flag_id = flag_id;
+    DoorMakeData* d;
+
+    d = actor_getAdditionalMem(arg0, 0);
+    d->unk1E[index].unk4_0 = arg2;
 }
 
-void chdoormake_entrypoint_11(s32 actor, s32 index, f32 seconds)
+void chdoormake_entrypoint_11(Actor* arg0, s32 index, f32 arg2)
 {
-    u8 *door = actor_getAdditionalMem(actor, 0);
-    *(s16 *) (door + index * 8 + 0x24) = 256.0f * seconds;
+    DoorMakeData* d;
+
+    d = actor_getAdditionalMem(arg0, 0);
+    d->unk1E[index].unk6 = 256.0f * arg2;
 }
 
-// True if the door's game flag is already set (flags bit 0x10 inverts the test;
-// a set flag also needs global flag 0x9CC).
-int func_808008C4_chdoormake(actor)
-Actor *actor;
+int func_808008C4_chdoormake(Actor* arg0)
 {
-    DoorMakeFlags60 *door;
+    DoorMakeData* d;
 
-    door = actor_getAdditionalMem(actor, 0);
-    if (door->flag_id == -1) {
-        return 0;
+    d = actor_getAdditionalMem(arg0, 0);
+    if (d->flagId == -1) {
+        return FALSE;
     }
-    if (door->flags & 0x10) {
-        return flag_getValue(door->flag_id) == 0;
+    if (d->flags & 0x10) {
+        return flag_getValue(d->flagId) == 0;
     }
-    return flag_getValue(door->flag_id) != 0 && flag_getValue(0x9CC) != 0;
+    return flag_getValue(d->flagId) && flag_getValue(FLAG3_9CC_UNK);
 }
 
-void chdoormake_entrypoint_12(actor, index, cutscene_id) s32 actor;
-s32 index;
-u16 cutscene_id;
+void chdoormake_entrypoint_12(Actor* arg0, s32 index, u16 arg2)
 {
-    u8 *door = actor_getAdditionalMem(actor, 0);
-    door[index * 8 + 0x20] = cutscene_id;
-}
+    DoorMakeData* d;
 
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.
-s16 D_808009A0_chdoormake[18][3] = {
-    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x4C0,  0x4650, 0x100,  0x507,  0x55F0,
-    0x100,  0x528,  0x55F0, 0xC0,   0x4AD,  0x55F0, 0x100,  0x5B0,  0x55F0, 0x133,  0x4A9,
-    0x55F0, 0x80,   0x5B9,  0x7D00, 0xCC,   0x638,  0x3A98, 0xE6,   0x4AD,  0x55F0, 0x100,
-    0x0,    0x55F0, 0x0,    0x672,  0x55F0, 0xCC,   0x4AD,  0x55F0, 0x100,  0x695,  0x7D00,
-    0x100,  0x695,  0x7D00, 0xCC,   0x5B9,  0x7D00, 0x100,  0x5B9,  0x7D00, 0x100};
-s16 D_80800A0C_chdoormake[18][5] = {
-    0x0, 0x0, 0x0,   0x0,    0x0,   0x1, 0x1, 0x4AB, 0x55F0, 0xE6,  0x1, 0x1, 0x4C7, 0x4650, 0x100,
-    0x0, 0x0, 0x0,   0x0,    0x0,   0x1, 0x1, 0x4C7, 0x4650, 0x100, 0x0, 0x0, 0x0,   0x0,    0x0,
-    0x1, 0x1, 0x4C7, 0x4650, 0x100, 0x0, 0x0, 0x0,   0x0,    0x0,   0x1, 0x0, 0x0,   0x0,    0x0,
-    0x1, 0x0, 0x52B, 0x55F0, 0x100, 0x0, 0x0, 0x0,   0x0,    0x0,   0x1, 0x1, 0x4AF, 0x55F0, 0xB3,
-    0x0, 0x0, 0x0,   0x0,    0x0,   0x0, 0x0, 0x0,   0x0,    0x0,   0x0, 0x0, 0x0,   0x0,    0x0,
-    0x0, 0x0, 0x0,   0x0,    0x0,   0x1, 0x1, 0x4C7, 0x55F0, 0x100, 0x1, 0x1, 0x4C7, 0x55F0, 0x100};
-s16 D_80800AC0_chdoormake[19][5] = {
-    0x0, 0x0, 0x0,   0x0,    0x0,   0x0, 0x0, 0x0,   0x0,    0x0,   0x1, 0x1, 0x4C7, 0x55F0, 0x100,
-    0x0, 0x0, 0x0,   0x0,    0x0,   0x1, 0x1, 0x4C7, 0x55F0, 0x100, 0x0, 0x0, 0x0,   0x0,    0x0,
-    0x0, 0x0, 0x0,   0x0,    0x0,   0x0, 0x1, 0x4CC, 0x4650, 0xCC,  0x0, 0x1, 0x4C7, 0x55F0, 0xCC,
-    0x0, 0x0, 0x0,   0x0,    0x0,   0x1, 0x1, 0x4C7, 0x55F0, 0x100, 0x0, 0x0, 0x0,   0x0,    0x0,
-    0x1, 0x1, 0x4C7, 0x55F0, 0x100, 0x1, 0x1, 0x4CC, 0x4650, 0xCC,  0x1, 0x1, 0x696, 0x7D00, 0x100,
-    0x1, 0x1, 0x4CC, 0x7D00, 0xCC,  0x1, 0x1, 0x4C7, 0x55F0, 0x100, 0x0, 0x0, 0x0,   0x0,    0x0,
-    0x0, 0x0, 0x0,   0x0,    0x0};
+    d = actor_getAdditionalMem(arg0, 0);
+    d->unk1E[index].unk2 = arg2;
+}

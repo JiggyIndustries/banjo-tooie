@@ -1,92 +1,76 @@
-// Bone queries for actors: world position of a bone (animated pose, else bind pose) scaled and
-// rotated by the actor transform, and bone matrix/position from the actor's skeleton cache.
-#include "common.h"
+#include "su/baddieskeleton.h"
 
-extern void *func_801040A8(Actor *);
-extern void *func_800B27E0(void *);
-extern s32 func_800AE630(void *, void *, s32, f32 *);
-extern s32 _dbskeleton_entrypoint_2(void *, s32, f32 *);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern void func_800EF5A0(f32 *, f32 *, f32, f32, f32);
-extern Actor *func_80106790();
-extern int func_80102F74(Actor *, s32);
-extern void *func_80104130(void);
-void *subaddieskeleton_entrypoint_4();
-
-// World position of a bone: animated pose if present, else bind pose; scaled and rotated by the actor.
-s32 subaddieskeleton_entrypoint_0(Actor *actor, s32 bone, f32 *out_pos)
+s32 subaddieskeleton_entrypoint_0(Actor* arg0, s32 bone, f32 out[3])
 {
-    f32 bone_pos[3];
-    void *anim;
-    anim = func_801040A8(actor);
-    if (func_800AE0D0(anim)) {
-        if (func_800AE630(anim, func_800B27E0(func_801039E4(actor->unk0)), bone, bone_pos)) {
-            ml_vec3f_apply_scale(bone_pos, actor->scale);
-            func_800EF5A0(bone_pos, actor->rotation, bone_pos[0], bone_pos[1], bone_pos[2]);
-            ml_vec3f_sum(out_pos, bone_pos, actor->position);
-            return 1;
+    f32 offset[3];
+    s32 model;
+
+    model = func_801040A8(arg0);
+    if (func_800AE0D0(model)) {
+        if (func_800AE630(model, func_800B27E0(func_801039E4(arg0->unk0)), bone, offset)) {
+            ml_vec3f_apply_scale(offset, arg0->scale);
+            func_800EF5A0(offset, arg0->rotation, offset[0], offset[1], offset[2]);
+            ml_vec3f_sum(out, offset, arg0->position);
+            return TRUE;
         }
-    } else if (_dbskeleton_entrypoint_2(func_800B27E0(func_801039E4(actor->unk0)), bone,
-                                        bone_pos)) {
-        ml_vec3f_apply_scale(bone_pos, actor->scale);
-        func_800EF5A0(bone_pos, actor->rotation, bone_pos[0], bone_pos[1], bone_pos[2]);
-        ml_vec3f_sum(out_pos, bone_pos, actor->position);
-        return 1;
+    } else if (_dbskeleton_entrypoint_2(func_800B27E0(func_801039E4(arg0->unk0)), bone, offset)) {
+        ml_vec3f_apply_scale(offset, arg0->scale);
+        func_800EF5A0(offset, arg0->rotation, offset[0], offset[1], offset[2]);
+        ml_vec3f_sum(out, offset, arg0->position);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void subaddieskeleton_entrypoint_1(u8 **inst)
+void subaddieskeleton_entrypoint_1(Actor* arg0, s32 bone, f32 out[3])
 {
-    func_800DBEFC(*(s32 *) ((s8 *) *inst + 4));
+    func_800DBEFC(arg0->unk0->unk4, bone, out);
 }
 
-// Bone matrix from the actor's bone cache.
-int subaddieskeleton_entrypoint_2(Unk80132ED0 *obj, s32 bone, s32 out)
+s32 subaddieskeleton_entrypoint_2(Unk80132ED0* marker, s32 bone, f32 out[3])
 {
-    Actor *actor;
-    void *bone_cache;
-    actor = func_80106790(obj);
+    Actor* actor;
+    void* bones;
+
+    actor = func_80106790(marker);
     if (actor->unk7C_12) {
-        bone_cache = subaddieskeleton_entrypoint_4(actor);
-        if (bone_cache) {
-            func_800DBEFC(bone_cache, bone, out);
-            return 1;
+        bones = subaddieskeleton_entrypoint_4(actor);
+        if (bones) {
+            func_800DBEFC(bones, bone, out);
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-// Like entrypoint_2, but falls back to the actor position.
-int subaddieskeleton_entrypoint_3(Unk80132ED0 *obj, s32 bone, f32 *out_pos)
+s32 subaddieskeleton_entrypoint_3(Unk80132ED0* marker, s32 bone, f32 out[3])
 {
-    Actor *actor;
-    void *bone_cache;
+    Actor* actor;
+    void* bones;
 
-    actor = func_80106790(obj);
+    actor = func_80106790(marker);
     if (actor->unk7C_12) {
-        bone_cache = subaddieskeleton_entrypoint_4(actor);
-        if (bone_cache) {
-            func_800DBEFC(bone_cache, bone, out_pos);
-            return 1;
+        bones = subaddieskeleton_entrypoint_4(actor);
+        if (bones) {
+            func_800DBEFC(bones, bone, out);
+            return TRUE;
         }
     }
-    ml_vec3f_copy(out_pos, actor->position);
-    return 0;
+    ml_vec3f_copy(out, actor->position);
+    return FALSE;
 }
 
-// Skeleton/bone cache of the actor, or NULL.
-void *subaddieskeleton_entrypoint_4(actor)
-Actor *actor;
+void* subaddieskeleton_entrypoint_4(Actor* arg0)
 {
-    void *cache;
+    void* bones;
 
-    cache = actor->unk0->unk4;
-    if (cache) {
-        return cache;
+    if (arg0->unk0->unk4) {
+        return arg0->unk0->unk4;
     }
-    cache = func_80102F74(actor, 2) ? func_80104130() : NULL;
-    return cache;
+    if (func_80102F74(arg0, 2)) {
+        bones = (void*)func_80104130();
+    } else {
+        bones = NULL;
+    }
+    return bones;
 }
-
-// TU-NOTE: the .data of this overlay is defined in C; values are taken from the ROM.

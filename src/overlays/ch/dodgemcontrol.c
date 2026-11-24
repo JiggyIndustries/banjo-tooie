@@ -1,9 +1,6 @@
-// Witchyworld Dodgems minigame (1v1 to 1v3 and multiplayer): the game controller, the coloured
-// target lights collected by driving into them, and the dodgem cars with physics and AI.
 #include "common.h"
 
 #define OD(n) (((f32 *) param_0->actorData)[n])
-extern int D_80804DB4_chdodgemcontrol[];
 extern void *actor_getAdditionalMem(Actor *, u32);
 extern Actor *func_80106790();
 extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
@@ -12,19 +9,15 @@ extern void ml_vec3f_copy(f32 *, f32 *);
 typedef struct {
     s32 v[4];
 } Quad;
-extern Quad D_80804DFC_chdodgemcontrol;
 extern void func_800904C8(s32);
 extern s32 _sumultiscore_entrypoint_2(s32 *, s32 *, s32 *, s32, s32);
 typedef struct {
     u8 pad_0[0x10];
     s32 local_0[2];
 } DodgemScores;
-extern s32 D_80804D20_chdodgemcontrol[];
-extern s32 D_80804D34_chdodgemcontrol[];
 typedef struct {
     f32 value[3];
 } DodgemVector;
-extern u8 D_80804E0C_chdodgemcontrol[];
 extern s32 func_800F0064(f32 *, f32, f32 *);
 extern f32 rand_fBounded(f32, f32);
 extern f32 ml_vec3f_magnitude(f32 *);
@@ -32,12 +25,9 @@ extern void ml_vec3f_set_length(f32 *, f32);
 typedef struct {
     f32 v[4];
 } DodgemF4;
-extern DodgemF4 D_80804E18_chdodgemcontrol;
 typedef struct {
     f32 local_0[4][3];
 } DodgemPositions;
-extern DodgemPositions D_80804E28_chdodgemcontrol;
-extern s32 D_80804D00_chdodgemcontrol[];
 typedef struct {
     u8 pad[0x64];
     u8 pad_0 : 2;
@@ -58,8 +48,6 @@ typedef struct {
     u8 pad_0[0x10];
     u8 local_2[4];
 } DodgemRacers61;
-extern u8 D_80804E78_chdodgemcontrol[];
-extern u8 D_80804EA4_chdodgemcontrol[];
 typedef struct {
     s16 a, b;
 } S16Pair;
@@ -71,11 +59,6 @@ typedef struct {
 extern void func_80102424();
 extern void _subaddiefade_entrypoint_5(DodgemState *);
 extern f32 time_getDelta(void);
-extern u32 D_80804EB4_chdodgemcontrol[3];
-extern u32 D_80804EC0_chdodgemcontrol[3];
-extern s16 D_80804ECC_chdodgemcontrol[];
-extern int D_80804EDC_chdodgemcontrol[];
-extern s32 D_80804F64_chdodgemcontrol[];
 typedef struct {
     u8 pad_0[0x1C];
     f32 local_0;
@@ -89,7 +72,6 @@ typedef struct {
 extern void func_80018820(s32, f32, f32);
 extern void func_80101CDC(Actor *, f32);
 extern f32 func_800F1DCC(f32, f32);
-extern int D_80804FAC_chdodgemcontrol[];
 typedef struct {
     u8 pad0[0x34];
     f32 unk34[10][3];
@@ -136,7 +118,6 @@ extern s32 func_800D211C(s32);
 extern void _subaddiefade_entrypoint_2();
 extern void func_800C8CB8();
 extern void func_800C8FB0();
-extern u16 D_80804ED4_chdodgemcontrol[];
 extern void func_800C8E54(s32, f32, f32);
 typedef struct {
     f32 vel[3];
@@ -160,15 +141,6 @@ typedef struct {
     u32 b20 : 1;
     u32 rest : 20;
 } DCFlags;
-extern u8 D_80804D10_chdodgemcontrol[];
-extern u8 D_80804D48_chdodgemcontrol[];
-extern u8 D_80804D5C_chdodgemcontrol[];
-extern u8 D_80804D74_chdodgemcontrol[];
-extern u8 D_80804D8C_chdodgemcontrol[];
-extern u8 D_80804DA4_chdodgemcontrol[];
-extern u8 D_80804F74_chdodgemcontrol[];
-extern u8 D_80804F84_chdodgemcontrol[];
-extern u8 D_80804F94_chdodgemcontrol[];
 extern f32 ml_mapRangeUnsafe_f(f32, f32, f32, f32, f32);
 extern void _subaddieaudioloop_entrypoint_4();
 extern void func_800C31DC(s32, f32);
@@ -181,7 +153,6 @@ extern s32 func_80101E4C();
 extern void _subaddieaudioquick_entrypoint_2();
 extern u8 *func_80104248();
 extern s32 anctrl_isStopped();
-extern Vec3f D_80804FA0_chdodgemcontrol;
 extern f32 func_80102D78(Actor *, void *);
 extern int position_isWithinRangeOf(f32 *, f32, f32 *);
 extern f32 func_800F1DF4(f32 *, f32 *);
@@ -199,7 +170,6 @@ extern void func_80101870(), func_80105834(), func_80107C2C(), func_8080010C_chd
     func_808013D0_chdodgemcontrol();
 extern void func_801018A4(), func_80105834(), func_80107C2C(), func_8080440C_chdodgemcontrol(),
     func_8080455C_chdodgemcontrol();
-
 void func_80800CA0_chdodgemcontrol(Actor *param_0);
 void func_80800FC4_chdodgemcontrol(Actor *param_0, s32 param_1, s32 param_2);
 void func_8080160C_chdodgemcontrol(Actor *param_0);
@@ -211,12 +181,81 @@ f32 func_8080458C_chdodgemcontrol(Actor *param_0);
 f32 func_8080460C_chdodgemcontrol(Actor *param_0);
 f32 func_808046EC_chdodgemcontrol(u8 *param_0);
 
-// Game controller: per-map setup, car spawning, countdown, scoring, HUD, result dialogs, exit.
-int *chdodgemcontrol_entrypoint_0()
+void func_8080010C_chdodgemcontrol();
+void func_808015E8_chdodgemcontrol();
+void func_808013D0_chdodgemcontrol();
+s32 func_80800938_chdodgemcontrol();
+void func_80801C60_chdodgemcontrol(Actor *light);
+void func_80801F00_chdodgemcontrol(Actor *light);
+void func_80801F2C_chdodgemcontrol(Actor *light);
+void func_80802D04_chdodgemcontrol(u8 *param_0);
+void func_8080455C_chdodgemcontrol();
+void func_8080440C_chdodgemcontrol();
+int func_8080207C_chdodgemcontrol();
+
+s32 D_80804D00_chdodgemcontrol[4] = {0x2, 0x3, 0x4, 0x4};
+u8 D_80804D10_chdodgemcontrol[16] = {0x0, 0x13, 0x5, 0x16, 0x0,  0x16, 0x1, 0xF4,
+                                     0x0, 0x1,  0xD, 0xAC, 0x13, 0x88, 0x0, 0x0};
+s32 D_80804D20_chdodgemcontrol[5] = {0x13054C, 0xD00F3, 0x10C0018, 0x10DAC, 0x13880000};
+s32 D_80804D34_chdodgemcontrol[5] = {0x13054B, 0xD00F3, 0x10C0018, 0x10DAC, 0x13880000};
+u8 D_80804D48_chdodgemcontrol[20] = {0x0,  0x13, 0x6, 0x61, 0x0, 0xA,  0x0,  0xB8, 0x0, 0x16,
+                                     0x46, 0x50, 0x0, 0x1,  0xD, 0xAC, 0x13, 0x88, 0x0, 0x0};
+u8 D_80804D5C_chdodgemcontrol[24] = {0x0, 0x13, 0x5,  0x19, 0x0,  0xD,  0x0, 0xF3,
+                                     0x1, 0xC,  0x0,  0x16, 0x46, 0x50, 0x0, 0x1,
+                                     0xD, 0xAC, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
+u8 D_80804D74_chdodgemcontrol[24] = {0x0, 0x13, 0x6,  0x2B, 0x0,  0xD,  0x0, 0xCC,
+                                     0x0, 0xE6, 0x0,  0x16, 0x46, 0x50, 0x0, 0x1,
+                                     0xD, 0xAC, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
+u8 D_80804D8C_chdodgemcontrol[24] = {0x0, 0x13, 0x4,  0xB6, 0x0,  0xD,  0x0, 0xCC,
+                                     0x0, 0xE6, 0x0,  0x16, 0x46, 0x50, 0x0, 0x1,
+                                     0xD, 0xAC, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
+u8 D_80804DA4_chdodgemcontrol[16] = {0x0, 0x13, 0x5,  0x15, 0x0, 0x1E, 0x0, 0x1,
+                                     0xD, 0xAC, 0x13, 0x88, 0x0, 0x0,  0x0, 0x0};
+ActorData D_80804DB4_chdodgemcontrol = {715, 774, 0, 1, NULL, func_8080010C_chdodgemcontrol, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, func_808015E8_chdodgemcontrol, NULL, 0xC8, 0, func_808013D0_chdodgemcontrol,
+    func_80107C2C, {{-32768, 1538}}, func_80800938_chdodgemcontrol, 0, 0};
+Quad D_80804DFC_chdodgemcontrol = {0x77, 0x78, 0x7A, 0x79};
+u8 D_80804E0C_chdodgemcontrol[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+DodgemF4 D_80804E18_chdodgemcontrol = {2.7e+02f, 9e+01f, 1.8e+02f, 0.0f};
+DodgemPositions D_80804E28_chdodgemcontrol = {615.0f, 0.0f, 0.0f,   -615.0f, 0.0f, 0.0f,
+                                              0.0f,   0.0f, 615.0f, 0.0f,    0.0f, -615.0f};
+u32 D_80804E58_chdodgemcontrol[8] = {0x0,        0x0,       0x3F0A3D71, 0x3600000,
+                                     0x3F0A3D71, 0x3600000, 0x3F0A3D71, 0x3600000};
+u8 D_80804E78_chdodgemcontrol[44] = {
+    0x0, 0x16, 0x12, 0x0, 0x0,  0x15, 0x0,  0x0,  0x0,  0xCC, 0x0,  0x2B, 0x0,  0xC0, 0x1,
+    0x0, 0x0,  0x22, 0x0, 0x4C, 0x0,  0x59, 0x0,  0x26, 0x0,  0x33, 0x0,  0x2D, 0x1,  0x90,
+    0x2, 0x58, 0x0,  0xD, 0x0,  0x14, 0x0,  0x1B, 0xFC, 0xE0, 0xFD, 0xA8, 0x0,  0x0};
+u8 D_80804EA4_chdodgemcontrol[16] = {0x0, 0x13, 0x4, 0xFC, 0x0, 0x18, 0x0, 0xD,
+                                     0x0, 0xF3, 0x1, 0xC,  0x0, 0x0,  0x0, 0x0};
+u32 D_80804EB4_chdodgemcontrol[3] = {0x0, 0x0, 0x0};
+u32 D_80804EC0_chdodgemcontrol[3] = {0x0, 0x0, 0x0};
+s16 D_80804ECC_chdodgemcontrol[4] = {0x9E4, 0x9E8, 0x9E0, 0x0};
+u16 D_80804ED4_chdodgemcontrol[4] = {0x7C7, 0x7C6, 0x7C5, 0x0};
+ActorData D_80804EDC_chdodgemcontrol = {508, 895, 0x7C5, 1, D_80804E58_chdodgemcontrol, func_80801C60_chdodgemcontrol, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{2, 4}}, func_80801F00_chdodgemcontrol, NULL,
+    0, 0, func_80801F2C_chdodgemcontrol, func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+u8 D_80804F24_chdodgemcontrol[64] = {
+    0x0,  0x0,  0x0,  0x0,  0x0, 0x0, 0x0, 0x0, 0x4B, 0x18, 0x96, 0x80, 0x1, 0x5,  0x0, 0x0,
+    0x4B, 0x18, 0x96, 0x80, 0x1, 0x5, 0x0, 0x0, 0x4B, 0x18, 0x96, 0x80, 0x1, 0x5,  0x0, 0x0,
+    0x4B, 0x18, 0x96, 0x80, 0x1, 0x5, 0x0, 0x0, 0x40, 0x55, 0x1E, 0xB8, 0x1, 0xE,  0x0, 0x1,
+    0x40, 0x80, 0x0,  0x0,  0x1, 0xF, 0x0, 0x1, 0x40, 0x80, 0x0,  0x0,  0x1, 0x10, 0x0, 0x1};
+s32 D_80804F64_chdodgemcontrol[4] = {0x4, 0x1, 0x3, 0x2};
+u8 D_80804F74_chdodgemcontrol[16] = {0x3E, 0x17, 0xDB, 0xF5, 0x3E, 0x99, 0x99, 0x9A,
+                                     0x3E, 0xEF, 0x9D, 0xB2, 0xBF, 0x80, 0x0,  0x0};
+u8 D_80804F84_chdodgemcontrol[16] = {0x3D, 0x8F, 0x5C, 0x29, 0x3E, 0x75, 0xC2, 0x8F,
+                                     0x3E, 0xCC, 0xCC, 0xCD, 0xBF, 0x80, 0x0,  0x0};
+u8 D_80804F94_chdodgemcontrol[12] = {0x3D, 0xA3, 0xD7, 0xA,  0x3F, 0x61,
+                                     0x47, 0xAE, 0xBF, 0x80, 0x0,  0x0};
+Vec3f D_80804FA0_chdodgemcontrol = {0.0f, 0.0f, 0.0f};
+ActorData D_80804FAC_chdodgemcontrol = {714, 773, 0x6BA, 4, D_80804F24_chdodgemcontrol, func_80802D04_chdodgemcontrol, func_80105834,
+    func_801018A4, 0, 0, 1.0f, 0, 0, {{0, 4}}, func_8080455C_chdodgemcontrol, NULL,
+    0x20, 0, func_8080440C_chdodgemcontrol, func_80107C2C, {{-32768, 2}}, func_8080207C_chdodgemcontrol,
+    0, 0};
+
+ActorData* chdodgemcontrol_entrypoint_0()
 {
     return &D_80804DB4_chdodgemcontrol;
 }
-
 Actor *func_8080000C_chdodgemcontrol(Actor *actor, s32 index)
 {
     return func_80106790(((Unk80132ED0 **) actor_getAdditionalMem(actor, 0))[index]);
@@ -483,7 +522,7 @@ case 0x10BD:
     }
     }
 
-    s32 func_808008EC_chdodgemcontrol(u8 *actor)
+s32 func_808008EC_chdodgemcontrol(u8 *actor)
     {
         u32 mode;
         mode = (unsigned short) actor[0x79];
@@ -503,7 +542,7 @@ case 0x10BD:
         }
     }
 
-    s32 func_80800938_chdodgemcontrol(actor, msg, msg_data)
+s32 func_80800938_chdodgemcontrol(actor, msg, msg_data)
     Actor *actor;
     s32 msg;
     s32 msg_data;
@@ -621,7 +660,7 @@ default:
     return 1;
     }
 
-    void func_80800CA0_chdodgemcontrol(Actor *actor)
+void func_80800CA0_chdodgemcontrol(Actor *actor)
     {
         u8 *data;
         s16 dialog_id;
@@ -1149,11 +1188,10 @@ void func_80801F2C_chdodgemcontrol(Actor *light)
     data[0xC6] = 0;
 }
 
-int chdodgemcontrol_entrypoint_1()
+ActorData* chdodgemcontrol_entrypoint_1()
 {
-    return (int) &D_80804EDC_chdodgemcontrol;
+    return &D_80804EDC_chdodgemcontrol;
 }
-
 int func_8080207C_chdodgemcontrol(car, msg, msg_data)
 Actor *car;
 s32 msg;
@@ -2145,113 +2183,7 @@ void func_8080476C_chdodgemcontrol(param_0) Actor *param_0;
     }
 }
 
-int chdodgemcontrol_entrypoint_2()
+ActorData* chdodgemcontrol_entrypoint_2()
 {
-    return (int) &D_80804FAC_chdodgemcontrol;
+    return &D_80804FAC_chdodgemcontrol;
 }
-
-s32 D_80804D00_chdodgemcontrol[4] = {0x2, 0x3, 0x4, 0x4};
-u8 D_80804D10_chdodgemcontrol[16] = {0x0, 0x13, 0x5, 0x16, 0x0,  0x16, 0x1, 0xF4,
-                                     0x0, 0x1,  0xD, 0xAC, 0x13, 0x88, 0x0, 0x0};
-s32 D_80804D20_chdodgemcontrol[5] = {0x13054C, 0xD00F3, 0x10C0018, 0x10DAC, 0x13880000};
-s32 D_80804D34_chdodgemcontrol[5] = {0x13054B, 0xD00F3, 0x10C0018, 0x10DAC, 0x13880000};
-u8 D_80804D48_chdodgemcontrol[20] = {0x0,  0x13, 0x6, 0x61, 0x0, 0xA,  0x0,  0xB8, 0x0, 0x16,
-                                     0x46, 0x50, 0x0, 0x1,  0xD, 0xAC, 0x13, 0x88, 0x0, 0x0};
-u8 D_80804D5C_chdodgemcontrol[24] = {0x0, 0x13, 0x5,  0x19, 0x0,  0xD,  0x0, 0xF3,
-                                     0x1, 0xC,  0x0,  0x16, 0x46, 0x50, 0x0, 0x1,
-                                     0xD, 0xAC, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
-u8 D_80804D74_chdodgemcontrol[24] = {0x0, 0x13, 0x6,  0x2B, 0x0,  0xD,  0x0, 0xCC,
-                                     0x0, 0xE6, 0x0,  0x16, 0x46, 0x50, 0x0, 0x1,
-                                     0xD, 0xAC, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
-u8 D_80804D8C_chdodgemcontrol[24] = {0x0, 0x13, 0x4,  0xB6, 0x0,  0xD,  0x0, 0xCC,
-                                     0x0, 0xE6, 0x0,  0x16, 0x46, 0x50, 0x0, 0x1,
-                                     0xD, 0xAC, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
-u8 D_80804DA4_chdodgemcontrol[16] = {0x0, 0x13, 0x5,  0x15, 0x0, 0x1E, 0x0, 0x1,
-                                     0xD, 0xAC, 0x13, 0x88, 0x0, 0x0,  0x0, 0x0};
-int D_80804DB4_chdodgemcontrol[18] = {0x2CB0306,
-                                      0x1,
-                                      0x0,
-                                      (u32) func_8080010C_chdodgemcontrol,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x4,
-                                      (u32) func_808015E8_chdodgemcontrol,
-                                      0x0,
-                                      0xC80000,
-                                      (u32) func_808013D0_chdodgemcontrol,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFF9FE,
-                                      (u32) func_80800938_chdodgemcontrol,
-                                      0x0};
-Quad D_80804DFC_chdodgemcontrol = {0x77, 0x78, 0x7A, 0x79};
-u8 D_80804E0C_chdodgemcontrol[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-DodgemF4 D_80804E18_chdodgemcontrol = {2.7e+02f, 9e+01f, 1.8e+02f, 0.0f};
-DodgemPositions D_80804E28_chdodgemcontrol = {615.0f, 0.0f, 0.0f,   -615.0f, 0.0f, 0.0f,
-                                              0.0f,   0.0f, 615.0f, 0.0f,    0.0f, -615.0f};
-u32 D_80804E58_chdodgemcontrol[8] = {0x0,        0x0,       0x3F0A3D71, 0x3600000,
-                                     0x3F0A3D71, 0x3600000, 0x3F0A3D71, 0x3600000};
-u8 D_80804E78_chdodgemcontrol[44] = {
-    0x0, 0x16, 0x12, 0x0, 0x0,  0x15, 0x0,  0x0,  0x0,  0xCC, 0x0,  0x2B, 0x0,  0xC0, 0x1,
-    0x0, 0x0,  0x22, 0x0, 0x4C, 0x0,  0x59, 0x0,  0x26, 0x0,  0x33, 0x0,  0x2D, 0x1,  0x90,
-    0x2, 0x58, 0x0,  0xD, 0x0,  0x14, 0x0,  0x1B, 0xFC, 0xE0, 0xFD, 0xA8, 0x0,  0x0};
-u8 D_80804EA4_chdodgemcontrol[16] = {0x0, 0x13, 0x4, 0xFC, 0x0, 0x18, 0x0, 0xD,
-                                     0x0, 0xF3, 0x1, 0xC,  0x0, 0x0,  0x0, 0x0};
-u32 D_80804EB4_chdodgemcontrol[3] = {0x0, 0x0, 0x0};
-u32 D_80804EC0_chdodgemcontrol[3] = {0x0, 0x0, 0x0};
-s16 D_80804ECC_chdodgemcontrol[4] = {0x9E4, 0x9E8, 0x9E0, 0x0};
-u16 D_80804ED4_chdodgemcontrol[4] = {0x7C7, 0x7C6, 0x7C5, 0x0};
-int D_80804EDC_chdodgemcontrol[18] = {0x1FC037F,
-                                      0x7C50001,
-                                      (u32) &D_80804E58_chdodgemcontrol,
-                                      (u32) func_80801C60_chdodgemcontrol,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x20004,
-                                      (u32) func_80801F00_chdodgemcontrol,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80801F2C_chdodgemcontrol,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFFFFE,
-                                      0x0,
-                                      0x0};
-u8 D_80804F24_chdodgemcontrol[64] = {
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x0, 0x0, 0x0, 0x4B, 0x18, 0x96, 0x80, 0x1, 0x5,  0x0, 0x0,
-    0x4B, 0x18, 0x96, 0x80, 0x1, 0x5, 0x0, 0x0, 0x4B, 0x18, 0x96, 0x80, 0x1, 0x5,  0x0, 0x0,
-    0x4B, 0x18, 0x96, 0x80, 0x1, 0x5, 0x0, 0x0, 0x40, 0x55, 0x1E, 0xB8, 0x1, 0xE,  0x0, 0x1,
-    0x40, 0x80, 0x0,  0x0,  0x1, 0xF, 0x0, 0x1, 0x40, 0x80, 0x0,  0x0,  0x1, 0x10, 0x0, 0x1};
-s32 D_80804F64_chdodgemcontrol[4] = {0x4, 0x1, 0x3, 0x2};
-u8 D_80804F74_chdodgemcontrol[16] = {0x3E, 0x17, 0xDB, 0xF5, 0x3E, 0x99, 0x99, 0x9A,
-                                     0x3E, 0xEF, 0x9D, 0xB2, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80804F84_chdodgemcontrol[16] = {0x3D, 0x8F, 0x5C, 0x29, 0x3E, 0x75, 0xC2, 0x8F,
-                                     0x3E, 0xCC, 0xCC, 0xCD, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80804F94_chdodgemcontrol[12] = {0x3D, 0xA3, 0xD7, 0xA,  0x3F, 0x61,
-                                     0x47, 0xAE, 0xBF, 0x80, 0x0,  0x0};
-Vec3f D_80804FA0_chdodgemcontrol = {0.0f, 0.0f, 0.0f};
-int D_80804FAC_chdodgemcontrol[21] = {0x2CA0305,
-                                      0x6BA0004,
-                                      (u32) &D_80804F24_chdodgemcontrol,
-                                      (u32) func_80802D04_chdodgemcontrol,
-                                      (u32) func_80105834,
-                                      (u32) func_801018A4,
-                                      0x0,
-                                      0x3F800000,
-                                      0x0,
-                                      0x4,
-                                      (u32) func_8080455C_chdodgemcontrol,
-                                      0x0,
-                                      0x200000,
-                                      (u32) func_8080440C_chdodgemcontrol,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFFFFE,
-                                      (u32) func_8080207C_chdodgemcontrol,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x0};

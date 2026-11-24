@@ -1,233 +1,181 @@
-// Possibly 'Swappy': an actor that exists only while Banjo and Kazooie are split up. It fades in,
-// keeps solo Banjo out, asks for interaction 0x41 on touch and emits a sparkle trail.
-#include "common.h"
+#include "ch/swappy.h"
 
-typedef struct {
-    u8 pad_0[0x7C];
-    u32 pad_1 : 17;
-    u32 unk_7C : 1;
-    u32 pad_2 : 14;
-} SwappyFlags31;
-extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
-extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
-typedef struct {
-    u8 pad_0[0x1A];
-    u16 unk_1A;
-    u8 pad_1[8];
-    u32 unk_24;
-} SwappyContact;
-typedef union {
-    s32 value;
-    s16 halves[2];
-} SwappyEventValue;
-extern u8 D_808006CC_chswappy[];
-extern u8 D_80800690_chswappy[];
-extern f32 rand_fBounded(f32, f32);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern int D_808006D4_chswappy[];
-extern void func_80102FDC(Actor *, f32);
-typedef struct {
-    u8 pad[0x7E];
-    u8 pad_0 : 1;
-    u8 flag_40 : 1;
-    u8 pad_1 : 1;
-    u8 flag_10 : 1;
-    u8 pad_2 : 4;
-} SwappyFlags;
-extern s32 func_800E3E8C(f32 *, f32);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-int chswappy_entrypoint_0();
+void func_808000B0_chswappy(Actor* this, s32 state);
 
-// Visible only while Banjo and Kazooie are split up (party mode 2).
-void func_80800000_chswappy(Actor *actor)
+void func_80800108_chswappy(Actor* this);
+void func_808003DC_chswappy(Actor* this, s32 arg1);
+void func_80800000_chswappy(Actor* this);
+s32 func_80800300_chswappy(Actor* this, s32 msg, s32 arg2);
+
+s32 D_80800690_chswappy[15] = {0x2B0066, 0x80002C, 50, 0, 0x640000, 0x27FF38, 0xFF3800C8, 0xC80022, 0x4C0066, 0x260033,
+    0x150033, 0xB30016, 0x40033, 0x2011A, 0};
+u16 D_808006CC_chswappy[4] = {0x9E4, 0x9E0, 0x9E2, 0};
+ActorData D_808006D4_chswappy = {618, 344, 0x6FB, 1, NULL, func_80800108_chswappy, func_80105834, func_808003DC_chswappy,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800000_chswappy,
+    func_80107C2C, {{-32768, 17408}}, func_80800300_chswappy, 0, 0};
+
+void func_80800000_chswappy(Actor* this)
 {
-    func_80102FDC(actor, actor->scale * 0.6f);
-    if (bs_getSplitStatus() == 2) {
-        _subaddiefade_entrypoint_1(actor, 255);
-        func_80103110(actor, 1);
-        actor_enableCollision(actor);
-        func_808000B0_chswappy(actor, 1);
+    func_80102FDC(this, this->scale * 0.6f);
+    if (bs_getSplitStatus() == SPLIT_STATE_SPLIT) {
+        _subaddiefade_entrypoint_1(this, 0xFF);
+        func_80103110(this, 1);
+        actor_enableCollision(this);
+        func_808000B0_chswappy(this, 1);
     } else {
-        _subaddiefade_entrypoint_1(actor, 0);
-        func_80103110(actor, 0);
-        actor_disableCollision(actor);
-        func_808000B0_chswappy(actor, 1);
+        _subaddiefade_entrypoint_1(this, 0);
+        func_80103110(this, 0);
+        actor_disableCollision(this);
+        func_808000B0_chswappy(this, 1);
     }
 }
 
-int func_808000B0_chswappy(s32 actor, s32 state)
+void func_808000B0_chswappy(Actor* this, s32 state)
 {
-    func_80101FDC();
+    func_80101FDC(this, state);
     switch (state) {
         case 1:
-            _subaddieDll_entrypoint_4(actor, 0);
+            _subaddieDll_entrypoint_4(this, 0);
+            break;
 
         case 2:
+            break;
 
         case 3:
-
             break;
     }
 }
 
-// Per-frame update; pushes solo Banjo away and finishes the interaction.
-void func_80800108_chswappy(Actor *actor)
+void func_80800108_chswappy(Actor* this)
 {
-    int touched;
-    f32 banjo_pos[3];
-    s32 player;
+    s32 swapped;
+    f32 coords[3];
+    s32 chr;
 
-    touched = (s32) actor->unk70_10 == 2;
-    switch (actor->unk70_10) {
+    swapped = (s32)this->unk70_10 == 2;
+    switch (this->unk70_10) {
         case 1:
-            player = _character_findCharOfTransform(10);
-            if (player != -1) {
-                character_getCoords(player, banjo_pos);
-                if (position_isWithinRangeOf(actor->position, 100.0f, banjo_pos)) {
-                    _sudeflect_entrypoint_1(banjo_pos, 125.0f, 0.0f, 40.0f, 28);
+            chr = _character_findCharOfTransform(TRANSFORM_A_BANJO);
+            if (chr != -1) {
+                character_getCoords(chr, coords);
+                if (position_isWithinRangeOf(this->position, 100.0f, coords)) {
+                    _sudeflect_entrypoint_1(coords, 125.0f, 0.0f, 40.0f, 0x1C);
                 }
             }
             break;
+
         case 2:
-            func_808000B0_chswappy(actor, 3);
+            func_808000B0_chswappy(this, 3);
             break;
+
         case 3:
-            if (!character_existsAtIndex(actor->unk79_4) || func_800F7B9C(actor->unk79_4, 0x41) == 2) {
-                func_808000B0_chswappy(actor, 1);
+            if (!character_existsAtIndex(this->unk79_4) || func_800F7B9C(this->unk79_4, 0x41) == 2) {
+                func_808000B0_chswappy(this, 1);
             }
+            break;
     }
-    if (bs_getSplitStatus() == 2) {
-        chswappy_entrypoint_0(actor, touched);
+    if (bs_getSplitStatus() == SPLIT_STATE_SPLIT) {
+        chswappy_entrypoint_0(this, swapped);
     }
-    ((SwappyFlags31 *) actor)->unk_7C = 0;
+    this->unk7C_14 = FALSE;
 }
 
-// Collision callback: a split-up character touches Swappy.
-void func_80800234_chswappy(Actor *actor, SwappyContact *contact)
+void func_80800234_chswappy(Actor* this, Unk80132ED0* other)
 {
-    u32 player;
+    s32 chr;
 
-    if ((contact->unk_24 >> 22) == 0) {
-        player = (u32) contact->unk_1A >> 5;
-        if (character_includedInTransformMask(player, 0x600) && (actor->unk74_7 != 0x32 || func_800F55D0(player)) &&
-            (actor->unk70_10 == 3 || func_800F7CF4(player, 0x40, actor->position) == 2)) {
-            actor->unk79_4 = player;
-            func_808000B0_chswappy(actor, 2);
+    if (other->unk24_22 == 0) {
+        chr = other->unk18_5;
+        if (character_includedInTransformMask(chr, ALLOW_BANJO | ALLOW_KAZOOIE)) {
+            if (this->unk74_7 != 0x32 || func_800F55D0(chr)) {
+                if (this->unk70_10 == 3 || func_800F7CF4(chr, 0x40, this->position) == 2) {
+                    this->unk79_4 = chr;
+                    func_808000B0_chswappy(this, 2);
+                }
+            }
         }
     }
 }
 
-s32 func_80800300_chswappy(Actor *actor, s32 msg, SwappyEventValue arg)
+s32 func_80800300_chswappy(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x95:
-            func_808000B0_chswappy(actor, 1);
+            func_808000B0_chswappy(this, 1);
             break;
+
         case 0x16:
-            func_808000B0_chswappy(actor, 1);
-            func_80103110(actor, 1);
-            actor_enableCollision(actor);
-            _subaddiefade_entrypoint_2(actor);
+            func_808000B0_chswappy(this, 1);
+            func_80103110(this, 1);
+            actor_enableCollision(this);
+            _subaddiefade_entrypoint_2(this);
             break;
+
         case 0x17:
-            func_808000B0_chswappy(actor, 1);
-            func_80103110(actor, 0);
-            actor_disableCollision(actor);
-            _subaddiefade_entrypoint_5(actor);
+            func_808000B0_chswappy(this, 1);
+            func_80103110(this, 0);
+            actor_disableCollision(this);
+            _subaddiefade_entrypoint_5(this);
             break;
+
         case 0x3E:
-            func_80800234_chswappy(actor, arg.value);
+            func_80800234_chswappy(this, *(Unk80132ED0**)&arg2);
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_808003DC_chswappy(Actor *actor, s32 unk_0)
+void func_808003DC_chswappy(Actor* this, s32 arg1)
 {
-    s32 in_range;
-    f32 player_pos[3];
+    s32 visible;
+    f32 target[3];
 
-    in_range = func_800E3E8C(actor->position, 300.0f);
-    func_8010A73C(actor, unk_0);
-    if (in_range && bs_getSplitStatus() == 2) {
-        func_800E3980(player_pos);
-        if (ml_vec3f_distance_sq(actor->position, player_pos) < 6250000.0f) {
-            ((SwappyFlags *) actor)->flag_10 = 1;
+    visible = func_800E3E8C(this->position, 300.0f);
+    func_8010A73C(this, arg1);
+    if (visible && bs_getSplitStatus() == SPLIT_STATE_SPLIT) {
+        func_800E3980(target);
+        if (ml_vec3f_distance_sq(this->position, target) < 6250000.0f) {
+            this->unk7C_12 = TRUE;
         }
-        ((SwappyFlags *) actor)->flag_40 = 1;
+        this->unk7C_14 = TRUE;
     }
 }
 
-// Sparkle trail toward the player; also used by ch/jamjarsdummy.c.
-int chswappy_entrypoint_0(actor, touched)
-Actor *actor;
-s32 touched;
+void chswappy_entrypoint_0(Actor* this, s32 arg1)
 {
-    f32 player_pos[3];
-    f32 origin[3];
-    f32 offset[3];
-    s32 particle;
+    f32 target[3];
+    f32 end[3];
+    f32 start[3];
     s32 i;
-    f32 angles[2];
+    f32 rotation[3];
+    s32 handle;
 
-    if (!actor->unk7C_12)
-        return;
-    if (touched) {
-        particle = func_800B5BE4(0x1D);
-        func_800BA3FC(particle, 0x9DE);
-    } else {
-        i = rand_iBounded(0, 3);
-        particle = func_800B5BE4(i + 0x1E);
-        func_800BA3FC(particle, ((u16 *) D_808006CC_chswappy)[i]);
-    }
-    func_800E3980(player_pos);
-    func_800F18FC(actor->position, player_pos, angles);
-    ml_vec3f_copy(origin, actor->position);
-    origin[1] -= 200.0f;
-    for (i = 0; i != 2; i++) {
-        ml_vec3f_getVecFromYaw(offset, angles[1] + rand_fBounded(-90.0f, 90.0f), 50.0f);
-        ml_vec3f_add(offset, actor->position);
-        offset[1] += -30.0f + rand_fBounded(0.0f, 100.0f);
-        func_800BABB8(particle, offset, origin, 1.0f, D_80800690_chswappy);
+    if (this->unk7C_12) {
+        if (arg1) {
+            handle = func_800B5BE4(0x1D);
+            func_800BA3FC(handle, 0x9DE);
+        } else {
+            i = rand_iBounded(0, 3);
+            handle = func_800B5BE4(i + 0x1E);
+            func_800BA3FC(handle, D_808006CC_chswappy[i]);
+        }
+        func_800E3980(target);
+        func_800F18FC(this->position, target, rotation);
+        ml_vec3f_copy(end, this->position);
+        end[1] -= 200.0f;
+        for (i = 0; i < 2; i++) {
+            ml_vec3f_getVecFromYaw(start, rotation[1] + rand_fBounded(-90.0f, 90.0f), 50.0f);
+            ml_vec3f_add(start, this->position);
+            start[1] += -30.0f + rand_fBounded(0.0f, 100.0f);
+            func_800BABB8(handle, start, end, 1.0f, D_80800690_chswappy);
+        }
     }
 }
 
-int *chswappy_entrypoint_1()
+ActorData* chswappy_entrypoint_1()
 {
     return &D_808006D4_chswappy;
 }
-
-extern void func_80105834();
-extern void func_80108ED0();
-extern void func_80107C2C();
-// TU-NOTE: the overlay .data is defined here in C. The tables hold pointers to functions of this
-// file, and IDO's assembler schedules some of them differently unless they are in the same unit.
-// Values are taken from the ROM; D_808006D4_chswappy is declared as int[] (same address).
-u8 D_80800690_chswappy[60] = {0x0,  0x2B, 0x0, 0x66, 0x0, 0x80, 0x0, 0x2C, 0x0, 0x0,  0x0,  0x32,
-                              0x0,  0x0,  0x0, 0x0,  0x0, 0x64, 0x0, 0x0,  0x0, 0x27, 0xFF, 0x38,
-                              0xFF, 0x38, 0x0, 0xC8, 0x0, 0xC8, 0x0, 0x22, 0x0, 0x4C, 0x0,  0x66,
-                              0x0,  0x26, 0x0, 0x33, 0x0, 0x15, 0x0, 0x33, 0x0, 0xB3, 0x0,  0x16,
-                              0x0,  0x4,  0x0, 0x33, 0x0, 0x2,  0x1, 0x1A, 0x0, 0x0,  0x0,  0x0};
-u8 D_808006CC_chswappy[8] = {0x9, 0xE4, 0x9, 0xE0, 0x9, 0xE2, 0x0, 0x0};
-int D_808006D4_chswappy[19] = {0x26A0158,
-                               0x6FB0001,
-                               0x0,
-                               (u32) func_80800108_chswappy,
-                               (u32) func_80105834,
-                               (u32) func_808003DC_chswappy,
-                               0x0,
-                               0x0,
-                               0x0,
-                               0x4,
-                               0x0,
-                               (u32) func_80108ED0,
-                               0x0,
-                               (u32) func_80800000_chswappy,
-                               (u32) func_80107C2C,
-                               -0x7FFFBC00,
-                               (u32) func_80800300_chswappy,
-                               0x0,
-                               0x0};

@@ -1,49 +1,42 @@
-// String asset helper for menu and text overlays: load and pin a text asset, find a string,
-// release it.
-#include "common.h"
+#include "gl/dbstring.h"
 
-// Load and pin a text asset; returns a pointer past its first byte.
-s32 gldbstring_entrypoint_0(s32 unk_0, s32 asset_id)
+u8* gldbstring_entrypoint_0(u8* text, s32 assetId)
 {
-    unk_0 = asset_load(asset_id);
+    text = asset_load(assetId);
     func_800D70D0(1);
     func_800D71F4(1);
-    return unk_0 + 1;
+    return text + 1;
 }
 
-// Find string `id` in the current language: entries are {id + 0x80, len, data}.
-u8 *gldbstring_entrypoint_1(u8 *text, s16 id)
+u8* gldbstring_entrypoint_1(u8* text, s16 index)
 {
-    u8 *table;
-    u8 *entry;
+    u8* ptr;
     s32 count;
     s32 i;
-    u8 entry_id;
-    u8 len;
+    s32 id;
+    s32 len;
     s32 offset;
+    s32 slot;
 
-    offset = _gldialog_entrypoint_0() * 2;
-    table = text + offset;
-    offset = table[0];
-    offset += table[1] << 8;
-    entry = text + offset;
-    count = entry[-1];
+    slot = _gldialog_entrypoint_0() * 2;
+    offset = text[slot];
+    offset += text[slot + 1] << 8;
+    ptr = text + offset;
+    count = ptr[-1];
     for (i = 0; i < count; i++) {
-        entry_id = entry[0];
-        len = entry[1];
-        entry += 2;
-        if (id + 0x80 == entry_id) {
-            return entry;
+        id = *ptr++;
+        len = *ptr++;
+        if (id == index + 0x80) {
+            return ptr;
         }
-        entry += len;
+        ptr += len;
     }
     return NULL;
 }
 
-// Unpin and release the text asset.
-s32 gldbstring_entrypoint_2(Actor *asset)
+void gldbstring_entrypoint_2(s32 assetId)
 {
-    func_800D721C(asset, 0);
-    func_800D70F8(asset, 0);
-    func_800D6CEC(asset);
+    func_800D721C(assetId, 0);
+    func_800D70F8(assetId, 0);
+    func_800D6CEC(assetId);
 }

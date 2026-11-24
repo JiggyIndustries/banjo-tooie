@@ -1,259 +1,220 @@
-// Gobi in Hailfire Peaks: walks from the lava side to the fire train station, where the player can
-// ride him so he spits water into Chuffy's boiler and cools the engine. Handles the map cutscenes.
-#include "common.h"
+#include "ch/gobi/hailfire.h"
 
-extern int D_80800788_chgobihailfire[];
-extern int D_808007D0_chgobihailfire[];
-extern void func_80101EE4(Actor *, f32);
-extern u8 D_80800818_chgobihailfire[];
-extern Actor *func_801084B0(s32, Actor **);
-extern void func_80102FDC(Actor *, f32);
-extern void func_801056EC(Actor *, f32);
-extern void func_80102424(Actor *, s32);
-extern s32 timer_reachedZero(f32 *);
-extern void _chbadshad_entrypoint_2(Actor *, s32, f32, s32);
-extern void _glcutDll_entrypoint_24(u32, u32, u32);
-extern void _glcutDll_entrypoint_6(u32, u32);
-int func_80800538_chgobihailfire();
+s32 func_80800538_chgobihailfire(Actor* arg0, s32 arg1);
 
-int chgobihailfire_entrypoint_0()
-{
-    return (int) &D_80800788_chgobihailfire;
-}
+void func_808000C8_chgobihailfire(Actor* arg0);
+void func_80800018_chgobihailfire(Actor* arg0);
+s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2);
 
-int *chgobihailfire_entrypoint_1()
-{
-    return &D_808007D0_chgobihailfire;
-}
-
-void func_80800018_chgobihailfire(u8 *actor)
-{
-    if (_glcutDll_entrypoint_20() != 0) {
-        if (map_getCurrent() != 0x129) {
-            actor_mark_delete(actor);
-        }
-        func_80102424(actor, 4);
-        func_8010573C(actor, 0x3F800000);
-        goto block_6;
-    }
-    if (flag_getValue(0x97) == 0) {
-        actor_mark_delete(actor);
-        return;
-    }
-block_6:
-    func_80105A9C(actor, 0x43FA0000);
-
-    func_80102FDC(actor, 0.25f);
-    *(u8 *) ((char *) actor + 0x95) = (u8) ((*(u8 *) ((char *) actor + 0x95) & 0xFFFFu) | 1);
-}
-
-void func_808000C8_chgobihailfire(Actor *actor)
-{
-    _chgobicommon_entrypoint_0(actor);
-    switch (actor->unk70_10) {
-        case 1:
-            if (timer_reachedZero(&actor->unk58)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x126E, 4, 0, 0x38);
-            }
-            if (actor->unk58 == 0.0f) {
-                func_80105834(actor);
-                if (func_80105A5C(actor)) {
-                    actor_mark_delete(actor);
-                    if (actor->unk64_20)
-                        _glcutDll_entrypoint_24(0x129, 0xEA, 0x47);
-                    else
-                        _glcutDll_entrypoint_6(0x129, 0x47);
-                }
-            }
-            break;
-        case 2:
-            func_80105834(actor);
-            if (func_80105A5C(actor)) {
-                flag_setValueTrue(0x1C6);
-                func_80102424(actor, 3);
-            }
-            break;
-        case 5:
-            if (_plsu_entrypoint_3(actor->unk0) != -1 && actor->unk64_19) {
-                if (!actor->unk74_30) {
-                    actor->unk74_30 = 1;
-                    _subaddiedialog_entrypoint_11(actor->unk0, 0x12C3, 4, actor->position,
-                                                  0x38);
-                }
-                func_80102424(actor, 6);
-                actor->unk58 = 0.6f;
-            }
-            break;
-        case 6:
-            if (_plsu_entrypoint_3(actor->unk0) == -1 || !actor->unk64_19) {
-                if (timer_reachedZero(&actor->unk58))
-                    func_80102424(actor, 5);
-            } else {
-                actor->unk58 = 0.6f;
-            }
-            break;
-        case 7:
-            if (func_80101DDC(actor)) {
-                func_800FFA88(actor->unk3C);
-                actor->unk3C = 0;
-                func_80102424(actor, 5);
-            }
-            break;
-        case 8:
-            if (func_80101DDC(actor))
-                func_80102424(actor, 5);
-    }
-    _chbadshad_entrypoint_2(actor, 1, actor->scale * 2.4f, 0);
-    actor->unk64_19 = 0;
-}
-
-s32 func_8080032C_chgobihailfire(Actor *actor, s32 msg, s32 msg_arg)
-{
-    Actor *spawned;
-
-    switch (msg) {
-        case 0x49:
-            return func_80800538_chgobihailfire(actor, msg_arg);
-        case 0x3E:
-            // Player jumped on Gobi's back: spit water into Chuffy's boiler.
-            actor->unk64_19 = 1;
-            if (func_8008FCC8(actor->unk0) == 1) {
-                if (!flag_getValue(0x171) && flag_getValue(0x4F2)) {
-                    if (actor->unk70_10 != 7) {
-                        func_80090658(1);
-                        _capod_entrypoint_13(actor->unk0, 0, 0x11, 0);
-                        if (func_800C064C() == 0x12C3) {
-                            func_800C067C(0x12C3);
-                        }
-                        _subaddiedialog_entrypoint_11(actor->unk0, 0x12C4, 4, actor->position,
-                                                      0x38);
-                        _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                         D_80800818_chgobihailfire);
-                        func_80102424(actor, 7);
-                        func_80108B04(actor, 0);
-                        actor_disableCollision(actor);
-                        flag_setValueTrue(0x171);
-                    }
-                } else if (actor->unk70_10 != 8) {
-                    func_80102424(actor, 8);
-                    _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                     D_80800818_chgobihailfire);
-                }
-            }
-            break;
-        case 0xB:
-            if (msg_arg == 0x11) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x12C6, 0x44, actor->position, 0x42);
-                func_80090658(0);
-                actor_enableCollision(actor);
-            }
-            return 3;
-        case 0x3D:
-            spawned = func_801084B0(0x500, &actor);
-            func_80102FDC(spawned, actor->scale);
-            actor->unk3C = spawned->unk0;
-            func_80101EE4(actor, 0.0f);
-    }
-    return 0;
-}
-
-int func_80800538_chgobihailfire(actor, unk_1)
-Actor *actor;
-s32 unk_1;
-{
-    s32 cut_active;
-    s32 unk_0;
-    s32 can_appear;
-    unk_0 = flag_getValue(0x1C6);
-    cut_active = _glcutDll_entrypoint_19(0x47);
-    switch (map_getCurrent()) {
-        case 0x127:
-            can_appear = flag_getValue(0x97) && !unk_0 && !func_800DB9B0();
-            if (_glcutDll_entrypoint_20()) {
-                actor_mark_delete(actor);
-                return 0;
-            }
-            func_80102424(actor, 1);
-            if (cut_active)
-                actor->unk64_20 = 1;
-            else
-                actor->unk64_20 = 0;
-            if (cut_active || can_appear) {
-                s32 shot = 0x830;
-                if (cut_active)
-                    shot = 0x2830;
-                actor->unk58 = 5.0f;
-                _capod_entrypoint_13(actor->unk0, 0, 0, shot);
-                return 1;
-            }
-            actor_mark_delete(actor);
-            return 0;
-        case 0x129:
-            if (_glcutDll_entrypoint_20())
-                return 0;
-            if (cut_active) {
-                func_80102424(actor, 2);
-                func_801056EC(actor, 0.0f);
-                _capod_entrypoint_13(actor->unk0, 0, 1, 0x2900);
-                return 1;
-            }
-            if (unk_0) {
-                func_80102424(actor, 5);
-                func_801056EC(actor, 1.0f);
-                func_80104E78(actor);
-            } else
-                actor_mark_delete(actor);
-    }
-    return 0;
-}
-
-// TU-NOTE: the .data of this overlay is defined here in C. Its tables point to functions of
-// this file; IDO schedules some of them differently unless the tables are in the same unit.
-// The extern declarations of D_80800788 and D_808007D0 are adjusted to the object (same addresses).
-extern void func_80102EC0();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
 u32 D_80800730_chgobihailfire[18] = {0x0,        0x0,        0x3F07AE14, 0x2230001,  0x3F07AE14,
                                      0x2230001,  0x40900000, 0x2220001,  0x40900000, 0x2220001,
                                      0x40A3D70A, 0x49A0001,  0x3F19999A, 0x49C0002,  0x4057AE14,
                                      0x49D0002,  0x3F19999A, 0x49C0002};
 u32 D_80800778_chgobihailfire[4] = {0x0, 0x0, 0x4057AE14, 0x4A00002};
-int D_80800788_chgobihailfire[18] = {0x18803E3,
-                                     0x7880001,
-                                     (u32) &D_80800730_chgobihailfire,
-                                     (u32) func_80102EC0,
-                                     (u32) func_808000C8_chgobihailfire,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x4119999A,
-                                     0x0,
-                                     0x4004092C,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0x0,
-                                     (u32) func_80800018_chgobihailfire,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFFBF0,
-                                     (u32) func_8080032C_chgobihailfire,
-                                     0x0};
-int D_808007D0_chgobihailfire[18] = {0x1580500,
-                                     0x9120001,
-                                     (u32) &D_80800778_chgobihailfire,
-                                     (u32) func_80102EC0,
-                                     (u32) func_80102EC0,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0xC,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFF7FE,
-                                     0x0,
-                                     0x0};
-u8 D_80800818_chgobihailfire[24] = {0x0, 0x13, 0x4, 0xCA, 0x0, 0xD, 0x0, 0xD9, 0x0, 0xF3, 0x0, 0x0,
-                                    0x0, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0};
+ActorData D_80800788_chgobihailfire = {392, 995, 0x788, 1, D_80800730_chgobihailfire, func_80102EC0, func_808000C8_chgobihailfire,
+    func_80101870, 0, 0, 9.6f, 0, 0, {{16388, 2348}}, NULL, func_80108ED0, 0, 0,
+    func_80800018_chgobihailfire, func_80107C2C, {{-32768, 1040}}, func_8080032C_chgobihailfire,
+    0, 0};
+ActorData D_808007D0_chgobihailfire = {344, 1280, 0x912, 1, D_80800778_chgobihailfire, func_80102EC0, func_80102EC0, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 12}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+    {{-32768, 2050}}, NULL, 0, 0};
+s32 D_80800818_chgobihailfire[6] = {0x1304CA, 0xD00D9, 0xF30000, 0, 0, 0};
+
+ActorData* chgobihailfire_entrypoint_0()
+{
+    return &D_80800788_chgobihailfire;
+}
+ActorData* chgobihailfire_entrypoint_1()
+{
+    return &D_808007D0_chgobihailfire;
+}
+void func_80800018_chgobihailfire(Actor* arg0)
+{
+    if (_glcutDll_entrypoint_20()) {
+        if (map_getCurrent() != MAP_129_HP_FIRE_TRAIN_STATION) {
+            actor_mark_delete(arg0);
+        }
+        func_80102424(arg0, 4);
+        func_8010573C(arg0, 1.0f);
+    } else if (!flag_getValue(FLAG_097_PROGRESS_WW_GOBI_FREED)) {
+        actor_mark_delete(arg0);
+        return;
+    }
+    func_80105A9C(arg0, 500.0f);
+    func_80102FDC(arg0, 0.25f);
+    arg0->unk94_16 = TRUE;
+}
+
+void func_808000C8_chgobihailfire(Actor* arg0)
+{
+    _chgobicommon_entrypoint_0(arg0);
+    switch (arg0->unk70_10) {
+        case 1:
+            if (timer_reachedZero(&arg0->unk58)) {
+                _subaddiedialog_entrypoint_11(arg0->unk0, 0x126E, 4, NULL, 0x38);
+            }
+            if (arg0->unk58 == 0.0f) {
+                func_80105834(arg0);
+                if (func_80105A5C(arg0)) {
+                    actor_mark_delete(arg0);
+                    if (arg0->unk64_20) {
+                        _glcutDll_entrypoint_24(MAP_129_HP_FIRE_TRAIN_STATION, 0xEA, 0x47);
+                    } else {
+                        _glcutDll_entrypoint_6(MAP_129_HP_FIRE_TRAIN_STATION, 0x47);
+                    }
+                }
+            }
+            break;
+
+        case 2:
+            func_80105834(arg0);
+            if (func_80105A5C(arg0)) {
+                flag_setValueTrue(FLAG_1C6_UNK);
+                func_80102424(arg0, 3);
+            }
+            break;
+
+        case 5:
+            if (_plsu_entrypoint_3(arg0->unk0) != -1 && arg0->unk64_19) {
+                if (!arg0->unk74_30) {
+                    arg0->unk74_30 = TRUE;
+                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x12C3, 4, arg0->position, 0x38);
+                }
+                func_80102424(arg0, 6);
+                arg0->unk58 = 0.6f;
+            }
+            break;
+
+        case 6:
+            if (_plsu_entrypoint_3(arg0->unk0) == -1 || !arg0->unk64_19) {
+                if (timer_reachedZero(&arg0->unk58)) {
+                    func_80102424(arg0, 5);
+                }
+            } else {
+                arg0->unk58 = 0.6f;
+            }
+            break;
+
+        case 7:
+            if (func_80101DDC(arg0)) {
+                func_800FFA88(arg0->unk3C);
+                arg0->unk3C = NULL;
+                func_80102424(arg0, 5);
+            }
+            break;
+
+        case 8:
+            if (func_80101DDC(arg0)) {
+                func_80102424(arg0, 5);
+            }
+            break;
+    }
+    _chbadshad_entrypoint_2(arg0, 1, arg0->scale * 2.4f, NULL);
+    arg0->unk64_19 = FALSE;
+}
+
+s32 func_8080032C_chgobihailfire(Actor* arg0, s32 msg, s32 arg2)
+{
+    Actor* child;
+
+    switch (msg) {
+        case 0x49:
+            return func_80800538_chgobihailfire(arg0, arg2);
+
+        case 0x3E:
+            arg0->unk64_19 = TRUE;
+            if (func_8008FCC8((s32)arg0->unk0) == 1) {
+                if (!flag_getValue(FLAG_171_PHYSICAL_HFP_ChuffysEngineCooled) && flag_getValue(FLAG_4F2_STATION_TRAIN_PARKED_IN_HFPL)) {
+                    if (arg0->unk70_10 != 7) {
+                        func_80090658(1);
+                        _capod_entrypoint_13(arg0->unk0, NULL, 0x11, 0);
+                        if (func_800C064C() == 0x12C3) {
+                            func_800C067C(0x12C3);
+                        }
+                        _subaddiedialog_entrypoint_11(arg0->unk0, 0x12C4, 4, arg0->position, 0x38);
+                        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800818_chgobihailfire);
+                        func_80102424(arg0, 7);
+                        func_80108B04(arg0, 0);
+                        actor_disableCollision(arg0);
+                        flag_setValueTrue(FLAG_171_PHYSICAL_HFP_ChuffysEngineCooled);
+                    }
+                } else if (arg0->unk70_10 != 8) {
+                    func_80102424(arg0, 8);
+                    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800818_chgobihailfire);
+                }
+            }
+            break;
+
+        case 0xB:
+            if (arg2 == 0x11) {
+                _subaddiedialog_entrypoint_11(arg0->unk0, 0x12C6, 0x44, arg0->position, 0x42);
+                func_80090658(0);
+                actor_enableCollision(arg0);
+            }
+            return 3;
+
+        case 0x3D:
+            child = func_801084B0(0x500, &arg0);
+            func_80102FDC(child, arg0->scale);
+            arg0->unk3C = child->unk0;
+            func_80101EE4(arg0, 0.0f);
+            break;
+    }
+    return 0;
+}
+
+s32 func_80800538_chgobihailfire(Actor* arg0, s32 arg1)
+{
+    s32 cutscene;
+    s32 flag1C6;
+    s32 freed;
+    s32 mode;
+
+    flag1C6 = flag_getValue(FLAG_1C6_UNK);
+    cutscene = _glcutDll_entrypoint_19(0x47);
+    switch (map_getCurrent()) {
+        case MAP_127_HP_LAVA_SIDE:
+            freed = flag_getValue(FLAG_097_PROGRESS_WW_GOBI_FREED) && !flag1C6 && !func_800DB9B0();
+            if (_glcutDll_entrypoint_20()) {
+                actor_mark_delete(arg0);
+                return FALSE;
+            }
+            func_80102424(arg0, 1);
+            if (cutscene) {
+                arg0->unk64_20 = TRUE;
+            } else {
+                arg0->unk64_20 = FALSE;
+            }
+            if (cutscene || freed) {
+                mode = 0x830;
+                if (cutscene) {
+                    mode = 0x2830;
+                }
+                arg0->unk58 = 5.0f;
+                _capod_entrypoint_13(arg0->unk0, NULL, 0, mode);
+                return TRUE;
+            }
+            actor_mark_delete(arg0);
+            return FALSE;
+
+        case MAP_129_HP_FIRE_TRAIN_STATION:
+            if (_glcutDll_entrypoint_20()) {
+                return FALSE;
+            }
+            if (cutscene) {
+                func_80102424(arg0, 2);
+                func_801056EC(arg0, 0.0f);
+                _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x2900);
+                return TRUE;
+            }
+            if (flag1C6) {
+                func_80102424(arg0, 5);
+                func_801056EC(arg0, 1.0f);
+                func_80104E78(arg0);
+                return FALSE;
+            }
+            actor_mark_delete(arg0);
+            break;
+    }
+    return FALSE;
+}

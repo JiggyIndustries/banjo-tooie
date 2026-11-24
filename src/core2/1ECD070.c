@@ -1,37 +1,32 @@
-// Piecewise-linear curve lookup: binary search in a sorted (x, y) f32 table, then a clamped
-// linear remap between the bracketing points.
 #include "core2/1ECD070.h"
 
-typedef struct {
-    f32 x, y;
-} LocalEntry;
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-
-// Evaluates a piecewise-linear curve: binary search in a sorted (x, y) table, then a
-// clamped remap between the bracketing points. Outside the table it uses the last and
-// first points, which clamps to the end values.
-f32 func_800F3780(f32 x, LocalEntry *table, s16 count)
-{
+void func_800F3780(f32 arg0, Vec2f* arg1, s16 arg2) {
     s32 lo;
     s32 hi;
     s32 mid;
-    hi = count - 1;
+    Vec2f* new_var;
+    s32 next;
+    s32 temp;
+
+    hi = (temp = (arg2 - 1) ^ 0);
     lo = 0;
-    if (x < table[0].x) {
-        lo = count - 1;
+    if (arg0 < arg1[0].x) {
+        lo = temp;
         hi = 0;
-    } else if ((count + table - 1)->x < x) {
-        lo = count - 1;
+    } else if (((arg1 + arg2) - 1)->x < arg0) {
+        lo = temp;
         hi = 0;
-    } else {
-        while (lo + 1 < hi) {
+    } else if ((hi | 0) >= 2) {
+        do {
             mid = (hi - lo) / 2 + lo;
-            if ((mid + table)->x <= x)
+            if ((new_var = mid + arg1)->x <= arg0) {
                 lo = mid;
-            else
+                next = mid + 1;
+            } else {
                 hi = mid;
-        }
+                next = lo + 1;
+            }
+        } while (next < hi);
     }
-    return ml_map_f(x, (lo + table)->x, (hi + table)->x,
-                         (lo + table)->y, (hi + table)->y);
+    ml_map_f(arg0, (lo + arg1)->x, (hi + arg1)->x, (lo + arg1)->y, (hi + arg1)->y);
 }

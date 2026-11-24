@@ -1,33 +1,26 @@
-// Extra honeycomb health: counts the extra pieces (max 5) and adds more with clamping before
-// refreshing the health maximum. Used by Honey B and the health code.
-#include "common.h"
+#include "gc/extra.h"
 
-// Extra health pieces are stored as a 3-bit field at game flag 0x4EA.
 s32 gcextra_entrypoint_0(void)
 {
-    flag_getMultipleValue(0x4EA, 3);
+    return flag_getMultipleValue(FLAG_4EA_HONEY_B_HONEY_UPGRADES_1, 3);
 }
 
-// Maximum number of extra health pieces.
-s32 gcextra_entrypoint_1()
+s32 gcextra_entrypoint_1() 
 {
     return 0x5;
 }
 
-// Adds extra health pieces, clamped to the maximum, then refreshes health.
-void gcextra_entrypoint_2(s32 amount)
+void gcextra_entrypoint_2(s32 arg0)
 {
-    s32 total;
-    s32 max_pieces;
+    s32 var_a1;
+    s32 temp_v0;
 
-    total = gcextra_entrypoint_0() + amount;
-    max_pieces = gcextra_entrypoint_1();
-    if (max_pieces < total) {
-        total = max_pieces;
+    var_a1 = gcextra_entrypoint_0() + arg0;
+    temp_v0 = gcextra_entrypoint_1();
+    if (temp_v0 < var_a1)
+    {
+        var_a1 = temp_v0;
     }
-    flag_setMultipleValue(0x4EA, total, 3);
+    flag_setMultipleValue(FLAG_4EA_HONEY_B_HONEY_UPGRADES_1, var_a1, 3);
     transformation_setAllMaxHealth();
 }
-
-// TU-NOTE: the .data of this overlay (formerly asm/data/overlays/gc/extra.data.s) is defined
-// here in C. Values are taken from the ROM.

@@ -1,214 +1,4 @@
-// Sky table and set-up: per-map sky layer records, loading and freeing the two sky layer models,
-// reloading their textures, and reporting whether the map has a sky (used by the lens flare).
-#include "common.h"
-
-extern u8 D_80800510_gcskyDll[];
-// One sky layer of a sky table record
-typedef struct {
-    s32 unk_0;
-    s16 model;
-    s16 pad_6;
-    f32 unk_8;
-    f32 unk_C;
-} SkyDef;
-typedef struct {
-    s32 model;
-    s32 unk_4;
-} SkyPair;
-typedef struct {
-    s32 unk_0[2];
-    s32 vtx_inst[2];
-    s32 model_asset[2];
-    s32 texture[2];
-    SkyPair layer[2];
-    u8 pad_30[0xF0];
-    f32 unk_120[2];
-    f32 unk_128[2];
-    f32 far_radius;
-    f32 unk_134;
-    s32 unk_138[2];
-} SkyState;
-extern s32 map_getCurrent(void);
-extern void ml_vec3f_clear(f32 *);
-extern void func_800D70D0(s32);
-extern void func_800D71F4(s32);
-extern s32 func_800B274C(s32);
-extern s32 _glidmake_entrypoint_5(s32, s32);
-extern void _idworldmake_entrypoint_0(s32, s32);
-extern s32 func_800DBFF8(void);
-extern s32 func_800B2840(s32);
-extern void func_800B2198(s32, s32 *, s32 *);
-extern f32 mlAbsF(f32);
-extern void func_800D5B24(void);
-extern s32 func_800B2400(s32, s32);
-extern void func_800BFCD0(s32, s32);
-extern f32 ml_vec3f_magnitude(f32 *);
-typedef struct {
-    u8 pad_0[4];
-    s16 model;
-    u8 pad_6[10];
-} SkyLayerRecord;
-typedef struct {
-    u8 pad_0[0x18];
-    void *texture[2];
-} SkyTextureState;
-extern void *asset_load(s32);
-extern void *func_800B27FC(void *);
-extern void *_dbtex_entrypoint_0(void *);
-
-// Find the sky table record for a map; returns the terminator record if there is none
-int func_80800000_gcskyDll(s32 map_id)
-{
-    u8 *entry = &D_80800510_gcskyDll[0];
-    while (*(s16 *) ((char *) entry + 0x0) != 0) {
-        if (map_id == *(s16 *) ((char *) entry + 0x0)) {
-            return entry;
-        }
-        entry += 0x24;
-    }
-
-    return entry;
-}
-
-// Free the two sky layers: model, vertex instances, textures, assets
-void gcskyDll_entrypoint_0(u8 *state)
-{
-    s32 unk_0;
-    s32 vtx_inst;
-    s32 texture;
-    s32 unk_1;
-    s32 record;
-    unsigned int i;
-    u8 *layer_def;
-    u8 *word_ptr;
-    u8 *pair_ptr;
-    record = func_80800000_gcskyDll(map_getCurrent());
-    i = 0;
-    word_ptr = state;
-    pair_ptr = state;
-    do {
-        unk_0 = *(s32 *) (word_ptr + 0x0);
-        if (unk_0 != 0) {
-            func_800DBFD8(unk_0);
-            *(s32 *) (word_ptr + 0x0) = 0;
-        }
-        vtx_inst = *(s32 *) (word_ptr + 0x8);
-        if (vtx_inst != 0) {
-            _glidmake_entrypoint_4(vtx_inst);
-            *(s32 *) (word_ptr + 0x8) = 0;
-        }
-        texture = *(s32 *) (word_ptr + 0x18);
-        if (texture != 0) {
-            _dbtex_entrypoint_1(texture);
-            *(s32 *) (word_ptr + 0x18) = 0;
-        }
-        unk_1 = *(s32 *) (pair_ptr + 0x24);
-        if (unk_1 != 0) {
-            func_800B23E0(unk_1);
-            *(s32 *) (pair_ptr + 0x24) = 0;
-        }
-        *(s32 *) (pair_ptr + 0x20) = 0;
-        layer_def = record + (i * 0x10);
-        if (*(s32 *) (word_ptr + 0x10) != 0) {
-            func_800D70F8(*(s16 *) (layer_def + 0x4), 0);
-            func_800D721C(*(s16 *) (layer_def + 0x4), 0);
-            func_800D6CEC(*(s16 *) (layer_def + 0x4));
-            *(s32 *) (word_ptr + 0x10) = 0;
-        }
-        i += 1;
-        word_ptr += 4;
-        pair_ptr += 8;
-    } while (i != 2);
-}
-
-// Load the sky layer models of the current map; far_radius comes from the model bounds
-void gcskyDll_entrypoint_1(SkyState *state)
-{
-    SkyDef *defs;
-    f32 extent[3];
-    s32 i;
-    s32 j;
-    s32 bounds_min[3];
-    s32 bounds_max[3];
-
-    defs = func_80800000_gcskyDll(map_getCurrent());
-    ml_vec3f_clear(extent);
-    for (i = 0; i < 2; i++) {
-        state->vtx_inst[i] = 0;
-        state->model_asset[i] = 0;
-        state->unk_0[i] = 0;
-        state->layer[i].model = 0;
-        state->layer[i].unk_4 = 0;
-        state->unk_138[i] = 0;
-        if (defs[i].model == 0) {
-            continue;
-        }
-        state->model_asset[i] = asset_load(defs[i].model);
-        if (state->texture[i] == 0) {
-            state->texture[i] = _dbtex_entrypoint_0(func_800B27FC(state->model_asset[i]));
-        }
-        func_800D70D0(1);
-        func_800D71F4(1);
-        if (func_800B274C(state->model_asset[i])) {
-            state->vtx_inst[i] = _glidmake_entrypoint_5(defs[i].model, 0);
-            _idworldmake_entrypoint_0(state->vtx_inst[i], 3);
-        }
-        state->unk_0[i] = func_800DBFF8();
-        state->layer[i].model = func_800B2840(state->model_asset[i]);
-        func_800B2198(state->layer[i].model, bounds_min, bounds_max);
-        bounds_min[0] = mlAbsF(bounds_min[0]);
-        bounds_min[1] = mlAbsF(bounds_min[1]);
-        bounds_min[2] = mlAbsF(bounds_min[2]);
-        bounds_max[0] = mlAbsF(bounds_max[0]);
-        bounds_max[1] = mlAbsF(bounds_max[1]);
-        bounds_max[2] = mlAbsF(bounds_max[2]);
-        for (j = 0; j < 3; j++) {
-            if (extent[j] < bounds_min[j]) {
-                extent[j] = bounds_min[j];
-            }
-            if (extent[j] < bounds_max[j]) {
-                extent[j] = bounds_max[j];
-            }
-        }
-        state->unk_128[i] = defs[i].unk_8;
-        state->unk_120[i] = defs[i].unk_C;
-        if (defs[i + 1].unk_0) {
-            func_800D5B24();
-            state->layer[i].unk_4 = func_800B2400(state->layer[i].model, 1);
-        }
-    }
-    for (i = 0; i < 60; i++) {
-        ((s32 *) ((u8 *) state + 0x30))[i] = 1;
-    }
-    func_800BFCD0(1, 1);
-    state->far_radius = (s32) ml_vec3f_magnitude(extent) + 100;
-    state->unk_134 = 0.0f;
-}
-
-// Reload the layer textures for a map
-void gcskyDll_entrypoint_2(SkyTextureState *state, s32 map_id)
-{
-    SkyLayerRecord *layers;
-    s32 i;
-    layers = func_80800000_gcskyDll(map_id);
-    for (i = 0; i < 2; i++) {
-        if (layers[i].model) {
-            func_800D5B24();
-            state->texture[i] =
-                _dbtex_entrypoint_0(func_800B27FC(asset_load(layers[i].model)));
-        }
-    }
-}
-
-int gcskyDll_entrypoint_3()
-{
-    s32 map_id;
-    // Matching: do-while(0) wrapper needed for the match.
-    do {
-        map_id = map_getCurrent();
-    } while (0);
-    return func_80800000_gcskyDll(map_id) != 0;
-}
+#include "gc/skyDll.h"
 
 // TU-NOTE: per-map sky table, 0x24-byte records (s16 map id first, two 0x10-byte layer defs), zero id terminates.
 u8 D_80800510_gcskyDll[1552] = {
@@ -309,3 +99,125 @@ u8 D_80800510_gcskyDll[1552] = {
     0x0,  0x0,  0x0, 0x0, 0x0,  0x0,  0x0, 0x0, 0x0,  0x0,  0x0, 0x0, 0x0,  0x0,  0x0, 0x0,
     0x0,  0x0,  0x0, 0x0, 0x0,  0x0,  0x0, 0x0, 0x0,  0x0,  0x0, 0x0, 0x0,  0x0,  0x0, 0x0,
     0x0,  0x0,  0x0, 0x0, 0x0,  0x0,  0x0, 0x0, 0x0,  0x0,  0x0, 0x0, 0x0,  0x0,  0x0, 0x0};
+
+SkyInfo* func_80800000_gcskyDll(MapId map) {
+    SkyInfo* info = D_80800510_gcskyDll;
+
+    while (info->map) {
+        if (map == info->map) {
+            return info;
+        }
+        info++;
+    }
+    return info;
+}
+
+void gcskyDll_entrypoint_0(unkD_80128770* arg0) {
+    SkyInfo* info;
+    s32 i;
+
+    info = func_80800000_gcskyDll(map_getCurrent());
+    for (i = 0; i < 2; i++) {
+        if (arg0->unk0[i] != NULL) {
+            func_800DBFD8(arg0->unk0[i]);
+            arg0->unk0[i] = NULL;
+        }
+        if (arg0->unk8[i] != 0) {
+            _glidmake_entrypoint_4(arg0->unk8[i]);
+            arg0->unk8[i] = 0;
+        }
+        if (arg0->unk18[i] != NULL) {
+            _dbtex_entrypoint_1(arg0->unk18[i]);
+            arg0->unk18[i] = NULL;
+        }
+        if (arg0->unk20[i][1] != NULL) {
+            func_800B23E0(arg0->unk20[i][1]);
+            arg0->unk20[i][1] = NULL;
+        }
+        arg0->unk20[i][0] = NULL;
+        if (arg0->unk10[i] != 0) {
+            func_800D70F8(info->layers[i].assetId, 0);
+            func_800D721C(info->layers[i].assetId, 0);
+            func_800D6CEC(info->layers[i].assetId);
+            arg0->unk10[i] = 0;
+        }
+    }
+}
+
+void gcskyDll_entrypoint_1(unkD_80128770* arg0) {
+    SkyInfo* info;
+    f32 size[3];
+    s32 i;
+    s32 j;
+    s32 min[3];
+    s32 max[3];
+
+    info = func_80800000_gcskyDll(map_getCurrent());
+    ml_vec3f_clear(size);
+    for (i = 0; i < 2; i++) {
+        arg0->unk8[i] = 0;
+        arg0->unk10[i] = 0;
+        arg0->unk0[i] = NULL;
+        arg0->unk20[i][0] = NULL;
+        arg0->unk20[i][1] = NULL;
+        arg0->unk138[i] = 0;
+        if (info->layers[i].assetId != 0) {
+            arg0->unk10[i] = asset_load(info->layers[i].assetId);
+            if (arg0->unk18[i] == NULL) {
+                arg0->unk18[i] = _dbtex_entrypoint_0(func_800B27FC(arg0->unk10[i]));
+            }
+            func_800D70D0(1);
+            func_800D71F4(1);
+            if (func_800B274C(arg0->unk10[i])) {
+                arg0->unk8[i] = _glidmake_entrypoint_5(info->layers[i].assetId, NULL);
+                _idworldmake_entrypoint_0(arg0->unk8[i], 3);
+            }
+            arg0->unk0[i] = func_800DBFF8();
+            arg0->unk20[i][0] = func_800B2840(arg0->unk10[i]);
+            func_800B2198(arg0->unk20[i][0], min, max);
+            min[0] = mlAbsF(min[0]);
+            min[1] = mlAbsF(min[1]);
+            min[2] = mlAbsF(min[2]);
+            max[0] = mlAbsF(max[0]);
+            max[1] = mlAbsF(max[1]);
+            max[2] = mlAbsF(max[2]);
+            for (j = 0; j < 3; j++) {
+                if (size[j] < min[j]) {
+                    size[j] = min[j];
+                }
+                if (size[j] < max[j]) {
+                    size[j] = max[j];
+                }
+            }
+            arg0->unk128[i] = info->layers[i].unk4;
+            arg0->unk120[i] = info->layers[i].unk8;
+            if (info->layers[i].unkC) {
+                func_800D5B24();
+                arg0->unk20[i][1] = func_800B2400(arg0->unk20[i][0], 1);
+            }
+        }
+    }
+    for (i = 0; i < 0x3C; i++) {
+        arg0->unk30[i] = 1;
+    }
+    func_800BFCD0(1, 1);
+    arg0->unk130 = (s32)ml_vec3f_magnitude(size) + 100;
+    arg0->unk134 = 0.0f;
+}
+
+void gcskyDll_entrypoint_2(unkD_80128770* arg0, MapId map) {
+    SkyInfo* info;
+    s32 i;
+
+    info = func_80800000_gcskyDll(map);
+    for (i = 0; i < 2; i++) {
+        if (info->layers[i].assetId != 0) {
+            func_800D5B24();
+            arg0->unk18[i] = _dbtex_entrypoint_0(func_800B27FC(asset_load(info->layers[i].assetId)));
+        }
+    }
+}
+
+s32 gcskyDll_entrypoint_3(void) {
+    return func_80800000_gcskyDll(map_getCurrent()) != NULL;
+}

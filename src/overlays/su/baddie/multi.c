@@ -1,126 +1,118 @@
-// All-players helpers for minigames and set pieces: lock or release every player, place them at
-// markers and snap their cameras, set a fixed camera, find a projectile's owner, push players away.
-#include "common.h"
-// TU-NOTE: the .data of this overlay is defined here in C; values come from the ROM.
+#include "su/baddiemulti.h"
 
-extern u8 *_gccubesearch_entrypoint_14(s32, s32);
-extern f32 func_800EFC7C(f32 *, f32 *);
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-
-// Locks control of every live player; forces state if nonzero.
-int subaddiemulti_entrypoint_0(s32 state)
+void subaddiemulti_entrypoint_0(s32 arg0)
 {
-    s32 player;
-    for (player = 0; player < 8; player++) {
-        if (func_800F6438(player)) {
-            func_800F82D4(player, 2);
-            if (state) {
-                func_800F608C(player, state);
+    s32 i;
+
+    for (i = 0; i < 8; i++)
+    {
+        if (func_800F6438(i))
+        {
+            func_800F82D4(i, 2);
+            if (arg0 != 0)
+            {
+                func_800F608C(i, arg0);
             }
         }
     }
 }
 
-// Like entry 0, passing unk_1 to the lock call.
-int subaddiemulti_entrypoint_1(s32 state, s32 unk_1)
+void subaddiemulti_entrypoint_1(s32 arg0, f32* arg1)
 {
-    s32 player;
-    for (player = 0; player < 8; player++) {
-        if (func_800F6438(player)) {
-            func_800F8300(player, 2, unk_1);
-            if (state != 0) {
-                func_800F608C(player, state);
+    s32 i;
+
+    for (i = 0; i < 8; i++)
+    {
+        if (func_800F6438(i))
+        {
+            func_800F8300(i, 2, arg1);
+            if (arg0 != 0)
+            {
+                func_800F608C(i, arg0);
             }
         }
     }
 }
 
-// Releases control of every live player.
-s32 subaddiemulti_entrypoint_2(void)
+void subaddiemulti_entrypoint_2(void)
 {
-    s32 player;
-    for (player = 0; player < 8; player++) {
-        if (func_800F6438(player)) {
-            func_800F82D4(player, 0);
+    s32 i;
+
+    for (i = 0; i < 8; i++)
+    {
+        if (func_800F6438(i))
+        {
+            func_800F82D4(i, 0);
         }
     }
 }
 
-// Places each live player at successive markers starting at marker_index, with the marker yaw,
-// and snaps their cameras.
-void subaddiemulti_entrypoint_3(s32 marker_index)
+void subaddiemulti_entrypoint_3(s32 arg0)
 {
-    s32 player;
-    u8 *marker;
-    f32 pos[3];
-    f32 rot[3];
+    s32 i;
+    Prop* prop;
+    f32 position[3];
+    f32 rotation[3];
 
-    ml_vec3f_clear(rot);
-    for (player = 0; player < 8; player++) {
-        if (func_800F6438(player)) {
-            marker = _gccubesearch_entrypoint_14(marker_index, 0);
-            ml_vec3s_to_vec3f(pos, marker);
-            rot[1] = (f32) (*(u32 *) (marker + 12) >> 23);
-            func_800F8294(player, pos);
-            func_800F832C(player, rot);
-            _plcamera_entrypoint_8(player);
-        }
-        marker_index++;
-    }
-}
-
-// Sets a fixed camera for every live player.
-int subaddiemulti_entrypoint_4(s32 camera)
-{
-    s32 player;
-    for (player = 0; player < 8; player++) {
-        if (func_800F6438(player)) {
-            _ncfixposrot_entrypoint_8(func_800F5EF8(player), camera);
+    ml_vec3f_clear(rotation);
+    for (i = 0; i < 8; i++, arg0++)
+    {
+        if (func_800F6438(i))
+        {
+            prop = _gccubesearch_entrypoint_14(arg0, NULL);
+            ml_vec3s_to_vec3f(position, prop->position);
+            rotation[1] = prop->FlagOrRotation;
+            func_800F8294(i, position);
+            func_800F832C(i, rotation);
+            _plcamera_entrypoint_8(i);
         }
     }
 }
 
-// Returns the owner player of an egg or projectile.
-u32 subaddiemulti_entrypoint_5(u8 *obj)
+void subaddiemulti_entrypoint_4(s32 arg0)
 {
-    if (_sueggmisc_entrypoint_0() != 0) {
-        return _suegg_entrypoint_7(obj);
+    s32 i;
+
+    for (i = 0; i < 8; i++)
+    {
+        if (func_800F6438(i))
+        {
+            _ncfixposrot_entrypoint_8(func_800F5EF8(i), arg0);
+        }
     }
-    if (((u32) *(u32 *) ((char *) obj + 0x24) >> 0x16) == 0) {
-        // Matching: the repeated masks are needed for the match.
-        return (((((((((((u16) *(u16 *) ((char *) obj + 0x1A) & 0xFFFFFFFFu) & 0xFFFFFFFFu) &
-                       0xFFFFFFFFu) &
-                      0xFFFFFFFFu) &
-                     0xFFFFFFFFu) &
-                    0xFFFFFFFFu) &
-                   0xFFFFFFFFu) &
-                  0xFFFFFFFFu) &
-                 0xFFFFFFFFu) &
-                0xFFFFFFFFu) >>
-               5;
-    }
-    return character_getActiveIndex(obj);
 }
 
-// Pushes every live player out of the radius (given squared) around center.
-void subaddiemulti_entrypoint_6(f32 *center, f32 radius_sq)
+s32 subaddiemulti_entrypoint_5(Unk80132ED0* arg0)
 {
-    s32 player;
-    f32 pos[3];
-    f32 height;
-    f32 angle;
+    if (_sueggmisc_entrypoint_0(arg0))
+    {
+        return _suegg_entrypoint_7(arg0);
+    }
+    if (arg0->unk24_22 == 0)
+    {
+        return arg0->unk18_5;
+    }
+    return character_getActiveIndex();
+}
 
-    for (player = 0; player < 8; player++) {
-        if (func_800F6438(player)) {
-            character_getCoords(player, pos);
-            if (radius_sq < func_800EFC7C(center, pos)) {
-                height = pos[1];
-                angle = func_800F1DF4(center, pos);
-                ml_vec3f_getVecFromYaw(pos, angle, sqrtf(radius_sq));
-                ml_vec3f_add(pos, center);
-                pos[1] = height;
-                func_800F8418(player, pos);
+void subaddiemulti_entrypoint_6(f32* arg0, f32 arg1)
+{
+    s32 i;
+    f32 position[3];
+    f32 y;
+
+    for (i = 0; i < 8; i++)
+    {
+        if (func_800F6438(i))
+        {
+            character_getCoords(i, position);
+            if (arg1 < func_800EFC7C(arg0, position))
+            {
+                y = position[1];
+                ml_vec3f_getVecFromYaw(position, func_800F1DF4(arg0, position), sqrtf(arg1));
+                ml_vec3f_add(position, arg0);
+                position[1] = y;
+                func_800F8418(i, position);
             }
         }
     }

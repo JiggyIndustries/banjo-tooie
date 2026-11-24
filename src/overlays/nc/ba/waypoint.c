@@ -1,106 +1,64 @@
-// Camera waypoint list (up to 4 point+plane entries): waypoints are added, sorted by distance to
-// the player, and when player->camera crosses a plane the look-at is routed through it.
-#include "common.h"
+#include "nc/ba/waypoint.h"
 
-// Waypoint: a point plus a plane (normal and offset).
-typedef struct {
-    f32 point[3];
-    f32 normal[3];
-    f32 offset;
-    s32 pad_1C;
-} CameraWaypoint61;
-typedef struct {
-    s32 count;
-    CameraWaypoint61 entries[4];
-} CameraWaypointList61;
-typedef struct {
-    u8 pad_0[0x5C];
-    CameraWaypointList61 *list;
-} CameraWaypointOwner61;
-typedef struct {
-    f32 point[3];
-    f32 normal[3];
-    f32 offset;
-    f32 key; // distance to the player, sort key
-} CameraWaypoint62;
-typedef struct {
-    s32 count;
-    CameraWaypoint62 entries[4];
-} CameraWaypointList62;
-typedef struct {
-    u8 pad_0[0x5C];
-    CameraWaypointList62 *list;
-} CameraWaypointOwner62;
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern void aligned4_memcpy(void *, void *, s32);
-extern f32 ml_vec3f_dot_product(f32 *, f32 *);
-extern void ml_vec3f_copy(f32 *, f32 *);
-
-s32 ncbawaypoint_entrypoint_0()
+s32 ncbawaypoint_entrypoint_0() 
 {
     return 0x84;
 }
 
-// Clears the waypoint list.
-void ncbawaypoint_entrypoint_1(u8 *owner)
+void ncbawaypoint_entrypoint_1(PlayerState* self)
 {
-    **(s32 **) ((s8 *) owner + 0x5C) = 0;
+    self->waypoint->unk0 = 0;
 }
 
-// Adds a waypoint; returns 0 when the list is full.
-s32 ncbawaypoint_entrypoint_2(CameraWaypointOwner61 *owner, f32 *point, f32 *normal,
-                              f32 offset)
+s32 ncbawaypoint_entrypoint_2(PlayerState* self, f32* position, f32* normal, f32 arg3)
 {
-    CameraWaypoint61 *entry;
+    NcBaWaypointEntry* entry;
 
-    if (owner->list->count >= 4) {
-        return 0;
+    if (self->waypoint->unk0 >= 4) {
+        return FALSE;
     }
-    entry = &owner->list->entries[owner->list->count];
-    ml_vec3f_copy(entry->point, point);
+    entry = &self->waypoint->entries[self->waypoint->unk0];
+    ml_vec3f_copy(entry->position, position);
     ml_vec3f_copy(entry->normal, normal);
-    entry->offset = offset;
-    owner->list->count++;
-    return 1;
+    entry->unk18 = arg3;
+    self->waypoint->unk0++;
+    return TRUE;
 }
 
-// Sorts waypoints by distance to pos and routes pos through those whose plane the
-// line pos->target crosses; returns the added distance.
-f32 ncbawaypoint_entrypoint_3(CameraWaypointOwner62 *owner, f32 *pos, f32 *target)
+f32 ncbawaypoint_entrypoint_3(PlayerState* self, f32* arg1, f32* arg2)
 {
-    CameraWaypoint62 *end;
-    CameraWaypoint62 *p;
-    CameraWaypoint62 *q;
-    CameraWaypoint62 tmp;
+    NcBaWaypointEntry* end;
+    NcBaWaypointEntry* entry;
+    NcBaWaypointEntry* prev;
+    NcBaWaypointEntry tmp;
     f32 d1;
     f32 d2;
-    f32 sum;
+    f32 total;
 
-    sum = 0.0f;
-    if (owner->list->count != 0) {
-        end = &owner->list->entries[owner->list->count];
-        for (p = owner->list->entries; p < end; p++) {
-            p->key = ml_vec3f_distance(p->point, pos);
+    total = 0.0f;
+    if (self->waypoint->unk0 != 0) {
+        end = &self->waypoint->entries[self->waypoint->unk0];
+        for (entry = self->waypoint->entries; entry < end; entry++) {
+            entry->dist = ml_vec3f_distance(entry->position, arg1);
         }
-        // Insertion sort by key.
-        for (p = owner->list->entries + 1; p < end; p++) {
-            q = p - 1;
-            aligned4_memcpy(&tmp, p, sizeof(CameraWaypoint62));
-            while (q >= owner->list->entries && tmp.key < q->key) {
-                aligned4_memcpy(q + 1, q, sizeof(CameraWaypoint62));
-                q--;
+        for (entry = &self->waypoint->entries[1]; entry < end; entry++) {
+            prev = entry - 1;
+            aligned4_memcpy(&tmp, entry, sizeof(NcBaWaypointEntry));
+            while (prev >= self->waypoint->entries && tmp.dist < prev->dist) {
+                aligned4_memcpy(prev + 1, prev, sizeof(NcBaWaypointEntry));
+                prev--;
             }
-            aligned4_memcpy(q + 1, &tmp, sizeof(CameraWaypoint62));
+            aligned4_memcpy(prev + 1, &tmp, sizeof(NcBaWaypointEntry));
         }
-        for (p = owner->list->entries; p < end; p++) {
-            d1 = ml_vec3f_dot_product(target, p->normal) - p->offset;
-            d2 = ml_vec3f_dot_product(pos, p->normal) - p->offset;
+        for (entry = self->waypoint->entries; entry < end; entry++) {
+            d1 = ml_vec3f_dot_product(arg2, entry->normal) - entry->unk18;
+            d2 = ml_vec3f_dot_product(arg1, entry->normal) - entry->unk18;
             if ((d2 <= 0.0f && d1 <= 0.0f) || (0.0f <= d2 && 0.0f <= d1)) {
                 continue;
             }
-            sum += ml_vec3f_distance(pos, p->point);
-            ml_vec3f_copy(pos, p->point);
+            total += ml_vec3f_distance(arg1, entry->position);
+            ml_vec3f_copy(arg1, entry->position);
         }
     }
-    return sum;
+    return total;
 }

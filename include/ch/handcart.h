@@ -4,7 +4,7 @@
 #include "common.h"
 #include "maps.h"
 
-#include "core2/1E2B200.h"
+#include "core1/1E2B200.h"
 
 #include "core1/1E2D890.h"
 
@@ -22,7 +22,7 @@
 #include "core2/1EB2840.h"
 
 #include "core2/1EB3750.h"
-#include "core2/1EB5980.h"
+#include "core2/rand.h"
 #include "core2/1EBA250.h"
 
 #include "core2/1EC3810.h"
@@ -169,5 +169,7 @@ void func_808023B4_chhandcart(Actor* arg0, u32 arg1, u32 arg2);
 void func_80802400_chhandcart(Actor*, s32);
 void func_80802CE8_chhandcart(Actor*, s32);
 void func_808031D0_chhandcart(Actor* arg0, s32 arg1);
+
+f32 _chhandcart_entrypoint_1(Unk80132ED0 *marker);
 
 #endif

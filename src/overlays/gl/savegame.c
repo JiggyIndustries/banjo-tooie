@@ -1,10 +1,8 @@
-// Save-slot manager: caches the three visible save files and maps them onto the EEPROM slots.
-// Loads (with retry), saves crash-safely via a spare slot, copies, erases and frees files.
-#include "common.h"
+#include "gl/savegame.h"
+
+extern SaveGameState D_80127614;
 
 extern s8 D_80127618[];
-extern void aligned4_memcpy(s32, s32, s32);
-extern void heap_free(void *);
 // D_80127614 layout: cached slot images, logical file -> physical slot map
 // (3 files plus the spare slot), cache-enabled flag.
 typedef struct {
@@ -13,57 +11,47 @@ typedef struct {
     s32 slot_map;
     u8 enabled;
 } SaveGameBuffers_glsavegame_entrypoint_1;
-extern u8 D_80127614[];
-extern void _glgamedata_entrypoint_2(s32);
 typedef struct {
     void *buffers[3];
     s32 slot_map;
     u8 enabled;
 } SaveGameBuffers_glsavegame_entrypoint_9;
-extern void _glgamedata_entrypoint_6();
 
-// Allocates a slot buffer.
-int func_80800000_glsavegame()
+void* func_80800000_glsavegame(void)
 {
-    heap_alloc(0x1C0);
+    return heap_alloc(0x1C0);
 }
 
-// Reads and validates a physical slot (up to 3 tries). The buffer is cleared on
-// failure; ret 3 means bad structure or version.
-s32 func_80800020_glsavegame(s32 slot, s32 buf)
+s32 func_80800020_glsavegame(s32 slot, u8* buffer)
 {
-    s32 i;
+    s32 tries = 3;
     s32 ret;
 
-    for (i = 3; i != 0; i--) {
-        ret = _glgamestore_entrypoint_0(slot, buf);
+    do {
+        ret = _glgamestore_entrypoint_0(slot, buffer);
         if (ret == 0) {
             break;
         }
+    } while (--tries != 0);
+    if (ret == 0 && _glgamedata_entrypoint_5(buffer) == 2) {
+        ret = 3;
     }
-    if (ret == 0) {
-        if (_glgamedata_entrypoint_5(buf) == 2) {
-            ret = 3;
-        }
-    }
-    if (ret == 0) {
-        if (_glgamedata_entrypoint_4(buf) == 0) {
-            ret = 3;
-        }
+    if (ret == 0 && !_glgamedata_entrypoint_4(buffer)) {
+        ret = 3;
     }
     if (ret != 0) {
-        _glgamedata_entrypoint_6(buf);
+        _glgamedata_entrypoint_6(buffer);
     }
     return ret;
 }
 
-// File number stored in the image (section 2), or -1.
-int func_808000CC_glsavegame(s32 image)
+s32 func_808000CC_glsavegame(u8* buffer)
 {
     s32 offset;
-    s32 len;
-    if (_glgamedata_entrypoint_3(image, 2, &offset, &len)) {
-        return *(u8 *) (image + offset) - 1;
+    u32 size;
+
+    if (_glgamedata_entrypoint_3(buffer, 2, &offset, &size)) {
+        return buffer[offset] - 1;
     }
     return -1;
 }
@@ -117,47 +105,33 @@ s32 glsavegame_entrypoint_0(void)
     D_80127618[0x11] = 1;
 }
 
-// Writes buf to a physical slot (up to 3 tries) and reads it back.
-s32 func_808002E0_glsavegame(s32 slot, s32 buf)
+s32 func_808002E0_glsavegame(s32 slot, u8* buffer)
 {
-    s32 verify_buf;
-    s32 slot_copy;
+    s32 tries = 3;
+    u8* tmp = func_80800000_glsavegame();
     s32 ret;
-    s32 slot_copy2;
-    s32 tries;
-    tries = 3;
-    verify_buf = func_80800000_glsavegame(slot, buf);
-    // Matching: the extra copies of slot are needed for the match.
-    slot_copy = slot;
-    slot_copy2 = slot_copy;
-loop_1:
-    ret = _glgamestore_entrypoint_2(slot_copy2, buf);
 
-    if (ret == 0) {
-        func_80800020_glsavegame(slot_copy2, verify_buf);
-    }
-    tries -= 1;
-    if ((ret != 0) && (tries != 0)) {
-        // Matching: empty loop needed for the match.
-        do {
-        } while (0);
-        goto loop_1;
-    }
-    heap_free(verify_buf);
+    do {
+        ret = _glgamestore_entrypoint_2(slot, buffer);
+        if (ret == 0) {
+            func_80800020_glsavegame(slot, tmp);
+        }
+    } while (ret != 0 && --tries != 0);
+    heap_free(tmp);
     return ret;
 }
 
-// Erases a physical slot (up to 3 tries).
-int func_8080036C_glsavegame(s32 slot)
+s32 func_8080036C_glsavegame(s32 slot)
 {
+    s32 tries = 3;
     s32 ret;
-    s32 i;
-    for (i = 3; i != 0; i--) {
+
+    do {
         ret = _glgamestore_entrypoint_4(slot);
         if (ret == 0) {
             break;
         }
-    }
+    } while (--tries != 0);
     return ret;
 }
 
@@ -167,27 +141,26 @@ void glsavegame_entrypoint_1(void)
     void **p;
     void **end;
 
-    for (p = (*(SaveGameBuffers_glsavegame_entrypoint_1 *) D_80127614).buffers,
-        end = (*(SaveGameBuffers_glsavegame_entrypoint_1 *) D_80127614).buffers + 3;
+    for (p = (*(SaveGameBuffers_glsavegame_entrypoint_1 *) ((u8 *)&D_80127614)).buffers,
+        end = (*(SaveGameBuffers_glsavegame_entrypoint_1 *) ((u8 *)&D_80127614)).buffers + 3;
          p != end; p++) {
         if (*p != NULL) {
             heap_free(*p);
             *p = NULL;
         }
     }
-    (*(SaveGameBuffers_glsavegame_entrypoint_1 *) D_80127614).enabled = 0;
+    (*(SaveGameBuffers_glsavegame_entrypoint_1 *) ((u8 *)&D_80127614)).enabled = 0;
 }
 
-// Whether the file is non-empty.
 s32 glsavegame_entrypoint_2(s32 file)
 {
-    return **(u8 **) (D_80127614 + 4 + file * 4) != 0;
+    return D_80127614.buffers[file][0] != 0;
 }
 
-// Whether any file is non-empty.
 s32 glsavegame_entrypoint_3(void)
 {
     s32 i;
+
     for (i = 0; i < 3; i++) {
         if (glsavegame_entrypoint_2(i)) {
             return TRUE;
@@ -196,32 +169,29 @@ s32 glsavegame_entrypoint_3(void)
     return FALSE;
 }
 
-// Cached slot image of a file.
-int glsavegame_entrypoint_4(s32 file)
+u8* glsavegame_entrypoint_4(s32 file)
 {
-    return ((s32 *) D_80127614)[file + 1];
+    return D_80127614.buffers[file];
 }
 
-s32 glsavegame_entrypoint_5()
+s32 glsavegame_entrypoint_5() 
 {
     return 0x1;
 }
 
-// Section 2 writer: file number + 1.
-void glsavegame_entrypoint_6(s8 *out)
+void glsavegame_entrypoint_6(s8* arg0)
 {
-    *out = ((s8 *) D_80127614)[0x16] + 1;
+    *arg0 = D_80127614.unk16 + 1;
 }
 
-void func_808004B8_glsavegame(int file)
+void func_808004B8_glsavegame(s32 file)
 {
-    D_80127614[0x16] = file;
+    D_80127614.unk16 = file;
 }
 
-int func_808004C4_glsavegame()
+void func_808004C4_glsavegame(void)
 {
-    s8 *base = (s8 *) D_80127614;
-    base[0x16] = -1;
+    D_80127614.unk16 = -1;
 }
 
 // Saves the current game to a file: writes the spare slot, erases the old slot,
@@ -244,24 +214,25 @@ s32 glsavegame_entrypoint_7(s32 file)
         ret = func_8080036C_glsavegame(old_slot);
     if (!ret) {
         ((s8 *) D_80127618 + file)[0xC] = spare;
-        ((s8 *) D_80127614)[0x13] = old_slot;
+        ((s8 *) ((u8 *)&D_80127614))[0x13] = old_slot;
     }
     heap_free(buf);
     return ret;
 }
 
-// Loads a file into the game.
 s32 glsavegame_entrypoint_8(s32 file)
 {
     s32 ret;
     s32 slot;
-    s32 buf = func_80800000_glsavegame(file);
-    slot = ((s8 *) D_80127614)[file + 0x10];
-    ret = func_80800020_glsavegame(slot, buf);
+    u8* buffer;
+
+    buffer = func_80800000_glsavegame();
+    slot = D_80127614.slot[file];
+    ret = func_80800020_glsavegame(slot, buffer);
     if (ret == 0) {
-        _glgamedata_entrypoint_2(buf);
+        _glgamedata_entrypoint_2(buffer);
     }
-    heap_free(buf);
+    heap_free(buffer);
     return ret;
 }
 

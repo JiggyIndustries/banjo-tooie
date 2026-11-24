@@ -1,229 +1,161 @@
-// Most likely per-actor surface attachments: barycentric points on triangles of a deforming mesh,
-// so a player standing on it can be repositioned next frame. Also a small static table lookup.
-#include "common.h"
+#include "core2/1EB2130.h"
 
-// TU-NOTE: the .data of this file is defined at the end in C, values taken from the ROM.
-// D_8011B961 is a linker symbol (undefined_syms.us.txt) at D_8011B960 + 0x1.
-// Surface attachments: freelist D_8012C020 of 0x70-byte blocks, each holding 4 records of 0x1C bytes.
-extern float D_8011B964[];
-extern u8 D_8011B961[3];
-extern s32 D_8012C020;
-extern void freelist_next();
+extern FreeList* D_8012C020;
+extern s16 D_8012C030[];
+
 typedef struct {
-    s16 x;
-    s16 y;
-} pair16;
-typedef union {
-    s32 val;
-    pair16 pair;
-} local_1_type;
-typedef struct {
-    f32 weight_0, weight_1, point[3];
-    s16 indices[3];
-    u8 active;
-} StateD89C8;
-typedef struct {
-    s16 xyz[3];
-    u8 pad[10];
-} VertexD89C8;
-typedef struct {
-    u8 pad[24];
-    VertexD89C8 vertices[1];
-} MeshD89C8;
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void func_80019CD4(void);
-extern void func_80019750(f32 *, f32 *, f32, f32 *);
-extern void func_80019224(f32 *, f32 *);
-typedef struct {
-    f32 weights[2], point[3];
-    s16 indices[3];
-    u8 active, pad;
-} LocalAttachment;
-typedef struct {
-    s16 xyz[3];
-    u8 pad6[10];
-} LocalVertex;
-typedef struct {
-    u8 pad0[0x18];
-    LocalVertex vertices[1];
-} LocalVertexList;
-extern void func_8001980C(f32 *, f32 *, f32, f32 *);
-extern void ml_vec3f_cross_product(f32 *, f32 *, f32 *);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern f32 mlAbsF(f32);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern s32 D_8012C030;
-s32 func_800D8988();
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8[3];
+    /* 0x14 */ s16 unk14[3];
+    /* 0x1A */ u8 unk1A;
+} Unk8012C020Entry;
+
+Unk8012C020Entry* func_800D8988(s16 arg0, s32 arg1);
+
+u32 D_8011B960[1] = {0x0};
+float D_8011B964[11] = {0.0f,  2.3509887e-38f, 0.07f, 9.477423e-38f, 0.29f, 3.8203566e-37f,
+                        0.15f, 1.5163877e-36f, 0.05f, 0.0f,          0.0f};
 
 // Static per-index default float / flag table lookup.
 // Accessors into a static table with an 8-byte stride.
-float func_800D8840(s32 index)
+f32 func_800D8840(s32 index)
 {
     return *(f32 *) ((char *) D_8011B964 + index * 8);
 }
 
-int func_800D8854(s32 index)
-{
-    return D_8011B961[index * 8] & 1;
+s32 func_800D8854(s32 arg0) {
+    return ((u8 (*)[8])((u8 *)&D_8011B960 + 1))[arg0][0] & 1;
 }
 
-// Attachment block pool and barycentric recording / reconstruction of positions on mesh triangles.
-void func_800D8870()
-{
+void func_800D8870(void) {
     D_8012C020 = freelist_new(0x70, 0);
 }
 
-s32 func_800D8898(void)
-{
+void func_800D8898(void) {
     freelist_free(D_8012C020);
-    D_8012C020 = 0;
+    D_8012C020 = NULL;
 }
 
-int func_800D88C0()
-{
+void func_800D88C0(void) {
     if (D_8012C020 != 0) {
         D_8012C020 = freelist_defrag(D_8012C020);
     }
 }
 
-// Allocates a block of 4 attachment records, all inactive; returns its freelist index.
-int func_800D88F8()
-{
-    local_1_type slot;
+s16 func_800D88F8(void) {
+    s32 index = 0;
     s32 i;
-    slot.val = 0;
-    // freelist_next stores the new index into the union; pair.y is read back below.
-    freelist_next((u8 *) &D_8012C020, &slot);
+
+    freelist_next(&D_8012C020, &index);
     for (i = 0; i < 4; i++) {
-        u8 *record = func_800D8988(slot.pair.y, i);
-        record[0x1a] = 0;
+        func_800D8988(index, i)->unk1A = FALSE;
     }
-    return slot.pair.y;
+    return index;
 }
 
-s32 func_800D8954(index)
-s16 index;
-{
-    s32 block = index;
-    freelist_erase(D_8012C020, block);
+void func_800D8954(s16 arg0) {
+    freelist_erase(D_8012C020, arg0);
 }
 
-// Returns record `slot` (0x1C bytes each) of the block with the given freelist index.
-s32 func_800D8988(index, slot)
-s16 index;
-s32 slot;
-{
-    return freelist_at(((u8 *) D_8012C020), index) + (slot * 0x1C);
+Unk8012C020Entry* func_800D8988(s16 arg0, s32 arg1) {
+    return (Unk8012C020Entry*)freelist_at(D_8012C020, arg0) + arg1;
 }
 
-// Rebuilds the attached point from the current triangle vertices into `point` (world space).
-// Returns 0 if the record is inactive or the old point does not match cur_point.
-s32 func_800D89C8(s16 block, s32 slot, f32 *pos, f32 *rot, f32 scale, f32 *param_5,
-                  MeshD89C8 *mesh, f32 *cur_point, f32 *point)
-{
-    f32 edge1[3];
-    f32 edge2[3];
+s32 func_800D89C8(s16 arg0, s32 arg1, f32 arg2[3], f32 arg3[3], f32 arg4, f32 arg5[3], Unk800D89C8VtxList* arg6, f32 arg7[3], f32 arg8[3]) {
+    f32 sp6C[3];
+    f32 sp60[3];
     s32 i;
     s32 j;
-    f32 tri[3][3];
-    VertexD89C8 *vertex;
-    StateD89C8 *attach;
-    attach = func_800D8988(block, slot);
-    if (!attach->active)
-        return 0;
-    attach->active = 0;
-    if (ml_vec3f_distance(cur_point, attach->point) > 0.1f)
-        return 0;
+    f32 sp34[3][3];
+    Vtx* vtx;
+    Unk8012C020Entry* entry;
+
+    entry = func_800D8988(arg0, arg1);
+    if (!entry->unk1A) {
+        return FALSE;
+    }
+    entry->unk1A = FALSE;
+    if (0.1f < ml_vec3f_distance(arg7, entry->unk8)) {
+        return FALSE;
+    }
     for (i = 0; i < 3; i++) {
-        vertex = attach->indices[i] + mesh->vertices;
+        vtx = arg6->vtx + entry->unk14[i];
         for (j = 0; j < 3; j++) {
-            tri[i][j] = vertex->xyz[j];
+            sp34[i][j] = vtx->v.ob[j];
         }
     }
-    ml_getdiff_vec3f(edge1, tri[1], tri[0]);
-    ml_getdiff_vec3f(edge2, tri[2], tri[0]);
-    ml_vec3f_assign_value(point,
-                  tri[0][0] + attach->weight_0 * edge1[0] + edge2[0] * attach->weight_1,
-                  tri[0][1] + attach->weight_0 * edge1[1] + edge2[1] * attach->weight_1,
-                  tri[0][2] + attach->weight_0 * edge1[2] + edge2[2] * attach->weight_1);
+    ml_getdiff_vec3f(sp6C, sp34[1], sp34[0]);
+    ml_getdiff_vec3f(sp60, sp34[2], sp34[0]);
+    ml_vec3f_assign_value(arg8,
+        sp34[0][0] + entry->unk0 * sp6C[0] + entry->unk4 * sp60[0],
+        sp34[0][1] + entry->unk0 * sp6C[1] + entry->unk4 * sp60[1],
+        sp34[0][2] + entry->unk0 * sp6C[2] + entry->unk4 * sp60[2]);
     func_80019CD4();
-    func_80019750(pos, rot, scale, param_5);
-    func_80019224(point, point);
-    return 1;
+    func_80019750(arg2, arg3, arg4, arg5);
+    func_80019224(arg8, arg8);
+    return TRUE;
 }
 
-// Stores `point` as barycentric weights on the triangle given by the vertex indices `tri_indices`.
-void func_800D8B80(s16 block, s32 slot, f32 *pos, f32 *rot, f32 scale, f32 *param_5,
-                   u16 *tri_indices, LocalVertexList *vertex_list, f32 *point)
-{
-    f32 edge1[3];
-    f32 edge2[3];
-    f32 local_point[3];
-    f32 row_u[3];
-    f32 row_v[3];
-    s32 i;
+void func_800D8B80(s16 arg0, s32 arg1, f32 arg2[3], f32 arg3[3], f32 arg4, f32 arg5[3], u16 arg6[3], Unk800D89C8VtxList* arg7, f32 arg8[3]) {
+    f32 spAC[3];
+    f32 spA0[3];
+    f32 sp94[3];
+    f32 sp88[3];
+    f32 sp7C[3];
     s32 j;
-    LocalVertex *vertex;
+    s32 i;
+    Vtx* vtx;
     s32 axis;
-    s32 axis_u;
-    s32 axis_v;
-    f32 normal[3];
-    f32 tri[3][3];
-    f32 scratch;
-    LocalAttachment *attach;
-    f32 abs_val;
-    attach = func_800D8988(block, slot);
-    ml_vec3f_copy(attach->point, point);
+    s32 temp_hi;
+    s32 temp_hi_2;
+    f32 sp58[3];
+    f32 sp34[3][3];
+    f32 temp_f0;
+    Unk8012C020Entry* entry;
+    f32 var_f12;
+
+    entry = func_800D8988(arg0, arg1);
+    ml_vec3f_copy(entry->unk8, arg8);
     func_80019CD4();
-    func_8001980C(pos, rot, scale, param_5);
-    func_80019224(local_point, point);
-    for (i = 0; i < 3; i++)
-        attach->indices[i] = tri_indices[i];
-    for (i = 0; i < 3; i++) {
-        vertex = vertex_list->vertices + attach->indices[i];
-        for (j = 0; j < 3; j++)
-            tri[i][j] = vertex->xyz[j];
+    func_8001980C(arg2, arg3, arg4, arg5);
+    func_80019224(sp94, arg8);
+    for (j = 0; j < 3; j++) {
+        entry->unk14[j] = arg6[j];
     }
-    ml_getdiff_vec3f(edge1, tri[1], tri[0]);
-    ml_getdiff_vec3f(edge2, tri[2], tri[0]);
-    ml_vec3f_cross_product(normal, edge1, edge2);
-    if (100000.0f < normal[0] || 100000.0f < normal[1] || 100000.0f < normal[2] ||
-        normal[0] < (-100000.0f) || normal[1] < (-100000.0f) || normal[2] < (-100000.0f)) {
-        normal[0] *= 0.00001f;
-        normal[1] *= 0.00001f;
-        normal[2] *= 0.00001f;
+    for (j = 0; j < 3; j++) {
+        vtx = arg7->vtx + entry->unk14[j];
+        for (i = 0; i < 3; i++) {
+            sp34[j][i] = vtx->v.ob[i];
+        }
     }
-    if (ml_vec3f_magnitude(normal) < 0.001f) {
-        attach->active = 0;
+    ml_getdiff_vec3f(spAC, sp34[1], sp34[0]);
+    ml_getdiff_vec3f(spA0, sp34[2], sp34[0]);
+    ml_vec3f_cross_product(sp58, spAC, spA0);
+    if ((100000.0f < sp58[0]) || (100000.0f < sp58[1]) || (100000.0f < sp58[2])
+        || (sp58[0] < -100000.0f) || (sp58[1] < -100000.0f) || (sp58[2] < -100000.0f)) {
+        sp58[0] *= 1e-05f;
+        sp58[1] *= 1e-05f;
+        sp58[2] *= 1e-05f;
+    }
+    if (ml_vec3f_magnitude(sp58) < 0.001f) {
+        entry->unk1A = FALSE;
         return;
     }
-    // Pick the dominant axis of the normal; the weights are solved in the other two.
-    abs_val = mlAbsF(normal[0]);
-    scratch = mlAbsF(normal[1]);
-    axis = scratch < abs_val ? 0 : 1;
-    abs_val = mlAbsF(normal[2]);
-    scratch = mlAbsF(normal[axis]);
-    if (scratch < abs_val)
-        axis = 2;
-    axis_u = (axis + 1) % 3;
-    ml_vec3f_assign_value(row_u, local_point[axis_u] - tri[0][axis_u], edge1[axis_u],
-                  edge2[axis_u]);
-    axis_v = (axis + 2) % 3;
-    ml_vec3f_assign_value(row_v, local_point[axis_v] - tri[0][axis_v], edge1[axis_v],
-                  edge2[axis_v]);
-    scratch = row_u[1] * row_v[2] - row_v[1] * row_u[2];
-    attach->weights[0] = (row_u[0] * row_v[2] - row_v[0] * row_u[2]) / scratch;
-    attach->weights[1] = (row_u[1] * row_v[0] - row_v[1] * row_u[0]) / scratch;
-    attach->active = 1;
+    var_f12 = mlAbsF(sp58[0]);
+    axis = (mlAbsF(sp58[1]) < var_f12) ? 0 : 1;
+    var_f12 = mlAbsF(sp58[2]);
+    axis = (mlAbsF(sp58[axis]) < var_f12) ? 2 : axis;
+    temp_hi = (axis + 1) % 3;
+    ml_vec3f_assign_value(sp88, sp94[temp_hi] - sp34[0][temp_hi], spAC[temp_hi], spA0[temp_hi]);
+    temp_hi_2 = (axis + 2) % 3;
+    ml_vec3f_assign_value(sp7C, sp94[temp_hi_2] - sp34[0][temp_hi_2], spAC[temp_hi_2], spA0[temp_hi_2]);
+    temp_f0 = (sp88[1] * sp7C[2]) - (sp7C[1] * sp88[2]);
+    entry->unk0 = ((sp88[0] * sp7C[2]) - (sp7C[0] * sp88[2])) / temp_f0;
+    entry->unk4 = ((sp88[1] * sp7C[0]) - (sp7C[1] * sp88[0])) / temp_f0;
+    entry->unk1A = TRUE;
 }
 
-int func_800D8F40()
-{
-    return (int) &D_8012C030;
+s16* func_800D8F40(void) {
+    return D_8012C030;
 }
-
-u32 D_8011B960[1] = {0x0};
-float D_8011B964[11] = {0.0f,  2.3509887e-38f, 0.07f, 9.477423e-38f, 0.29f, 3.8203566e-37f,
-                        0.15f, 1.5163877e-36f, 0.05f, 0.0f,          0.0f};

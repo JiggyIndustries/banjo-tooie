@@ -1,132 +1,131 @@
-// First-person egg aiming: moves the cursor toward the stick position with smoothing, turns the
-// camera at the screen edge and fires the selected egg on B (hold for golden/auto eggs).
-#include "common.h"
-#include "overlays/ba/playerstate.h"
+#include "ba/egg/aim.h"
 
-extern f32 bastick_getX(PlayerState *);
-extern f32 bastick_getY(PlayerState *);
-extern void _baeggcursor_entrypoint_10(PlayerState *, f32, f32);
-extern f32 func_800F1344(f32, f32, f32, f32, f32);
-extern PlayerState *func_800A4CA8(PlayerState *);
-extern void _ncba1p_entrypoint_8(PlayerState *, f32 *);
-extern void _ncba1p_entrypoint_7(PlayerState *, f32 *);
-extern f32 _bafpctrl_entrypoint_3(PlayerState *);
-extern f32 time_getDelta(void);
-extern f32 _bsdronelook_entrypoint_2(f32);
-extern u32 func_800D8FEC(void);
-extern f32 func_800F0DC0(f32, f32);
-
-s32 baeggaim_entrypoint_0()
+s32 baeggaim_entrypoint_0() 
 {
     return 0x4;
 }
 
-// Frame-rate independent smoothing of value toward target
-f32 func_80800008_baeggaim(f32 value, f32 target, f32 speed)
+f32 func_80800008_baeggaim(f32 arg0, f32 arg1, f32 arg2)
 {
-    s32 i;
-    for (i = 0; i < (s32) (func_800D8FEC() * 5); i++) {
-        value += func_800F0DC0((target - value) * 0.04f, speed);
+    s32 var_s0;
+    for (var_s0 = 0; var_s0 < func_800D8FEC() * 5; var_s0++)
+    {
+        arg0 += func_800F0DC0((arg1 - arg0) * 0.04f, arg2);
     }
-    return value;
+    return arg0;
 }
 
-// Moves the screen cursor toward the stick position
-void func_808000B4_baeggaim(PlayerState *player, f32 *cursor)
+void func_808000B4_baeggaim(PlayerState* arg0, f32* arg1)
 {
-    f32 target_x;
-    f32 target_y;
-    _baeggcursor_entrypoint_3(player, cursor, cursor + 1);
-    target_x = bastick_getX(player) * 114.0f + 114.0f + 38.0f;
-    target_y = bastick_getY(player) * 85.5f + 85.5f + 28.5f;
-    cursor[0] = func_80800008_baeggaim(cursor[0], target_x, 7.4f);
-    cursor[1] = func_80800008_baeggaim(cursor[1], target_y, 5.5f);
-    _baeggcursor_entrypoint_10(player, cursor[0], cursor[1]);
+    f32 sp24;
+    f32 sp20;
+    f32 temp_f0;
+
+    _baeggcursor_entrypoint_3(arg0, arg1, &arg1[1]);
+    sp24 = (bastick_getX(arg0) * 114.0f) + 114.0f + 38.0f;
+    sp20 = (bastick_getY(arg0) * 85.5f) + 85.5f + 28.5f;
+    arg1[0] = func_80800008_baeggaim(arg1[0], sp24, 7.4f);
+    temp_f0 = func_80800008_baeggaim(arg1[1], sp20, 5.5f);
+    arg1[1] = temp_f0;
+    _baeggcursor_entrypoint_10(arg0, arg1[0], temp_f0);
 }
 
-// Camera turn rate from how far the cursor is inside the screen edge zone
-void func_80800170_baeggaim(f32 *cursor, f32 *turn, f32 scale)
+void func_80800170_baeggaim(f32* arg0, f32* arg1, f32 arg2)
 {
-    f32 dist;
-    f32 edge_x;
-    f32 edge_y;
+    f32 temp_f0;
+    f32 var_f12;
+    f32 var_f18;
 
-    edge_y = 0;
-    edge_x = 0;
-    dist = 78.0f - cursor[0];
-    if (dist > 0.0f)
-        edge_x = dist;
-    dist = 226.0f - cursor[0];
-    if (dist < 0.0f)
-        edge_x = dist;
-    dist = 61.0f - cursor[1];
-    if (dist > 0.0f)
-        edge_y = dist;
-    dist = 167.0f - cursor[1];
-    if (dist < 0.0f)
-        edge_y = dist;
-    turn[0] = func_800F1344(edge_x, 0, 40.0f, 0.0f, scale);
-    turn[1] = func_800F1344(edge_y, 0, 32.5f, 0.0f, scale);
+    temp_f0 = 78.0f - arg0[0];
+    var_f18 = 0.0f;
+    var_f12 = 0.0f;
+    if (temp_f0 > 0)
+    {
+        var_f12 = temp_f0;
+    }
+    temp_f0 = 226.0f - arg0[0];
+    if (temp_f0 < 0)
+    {
+        var_f12 = temp_f0;
+    }
+    temp_f0 = 61.0f - arg0[1];
+    if (temp_f0 > 0)
+    {
+        var_f18 = temp_f0;
+    }
+    temp_f0 = 167.0f - arg0[1];
+    if (temp_f0 < 0)
+    {
+        var_f18 = temp_f0;
+    }
+    arg1[0] = func_800F1344(var_f12, 0.0f, 40.0f, 0, arg2);
+    arg1[1] = func_800F1344(var_f18, 0.0f, 32.5f, 0, arg2);
 }
 
-// Turns the first-person camera when the cursor is in the edge zone
-void func_80800264_baeggaim(PlayerState *player, PlayerState *cursor)
+void func_80800264_baeggaim(PlayerState* arg0, f32* arg1)
 {
-    s32 pad;
-    f32 scale;
-    f32 cam_rot[3];
-    f32 turn[2];
-    PlayerState *camera;
+	f32 temp;
+	f32 gameSpeed;
+	f32 sp24[3];
+	f32 sp1C[2];
+	PlayerState* temp_v0;
 
-    camera = func_800A4CA8(player);
-    _ncba1p_entrypoint_8(camera, cam_rot);
-    scale = _bafpctrl_entrypoint_3(player) * 70.0f;
-    func_80800170_baeggaim(cursor, turn, scale);
-    scale = time_getDelta();
-    cam_rot[1] += turn[0] * scale;
-    if (!baflag_isTrue(player, 0x3A)) {
-        cam_rot[0] += turn[1] * scale;
-        cam_rot[0] = _bsdronelook_entrypoint_2(cam_rot[0]);
-    }
-    cam_rot[2] = 0.0f;
-    _ncba1p_entrypoint_7(camera, cam_rot);
+	temp_v0 = func_800A4CA8(arg0);
+	_ncba1p_entrypoint_8(temp_v0, sp24);
+	temp = _bafpctrl_entrypoint_3(arg0) * 70.0f;
+	func_80800170_baeggaim(arg1, sp1C, temp);
+	gameSpeed = time_getDelta();
+	sp24[1] += sp1C[0] * gameSpeed;
+	if (baflag_isTrue(arg0, 0x3A) == 0)
+	{
+		sp24[0] += sp1C[1] * gameSpeed;
+		sp24[0] = _bsdronelook_entrypoint_2(sp24[0]);
+	}
+	sp24[2] = 0.0f;
+	_ncba1p_entrypoint_7(temp_v0, sp24);
 }
 
-void baeggaim_entrypoint_1(s32 player)
+void baeggaim_entrypoint_1(PlayerState* self)
 {
-    _baeggcursor_entrypoint_7(player, 0x4);
-    _baeggfire_entrypoint_4(player);
+    _baeggcursor_entrypoint_7(self,0x4);
+    _baeggfire_entrypoint_4(self);
 }
 
-void baeggaim_entrypoint_2(s32 player)
+void baeggaim_entrypoint_2(PlayerState* self)
 {
-    _baeggcursor_entrypoint_7(player, 0x3);
-    _baeggfire_entrypoint_5(player);
+    _baeggcursor_entrypoint_7(self,0x3);
+    _baeggfire_entrypoint_5(self);
 }
 
-void baeggaim_entrypoint_3(s32 player)
+void baeggaim_entrypoint_3(PlayerState* self)
 {
-    f32 cursor[2];
-    s32 fire;
+	f32 sp28[2];
+	s32 sp24;
 
-    if (_bafpctrl_entrypoint_2() == 0) {
-        func_80094AB4(player);
-    }
-    func_808000B4_baeggaim(player, cursor);
-    if ((baflag_isTrue(player, 0x2E) == 0) && (_bafpctrl_entrypoint_1(player) == 0)) {
-        func_80800264_baeggaim(player, cursor);
-    }
-    // B press fires; golden/auto eggs fire while held
-    fire = 0;
-    if (func_80094510(player) == 7) {
-        if (bakey_held(player, 1) != 0) {
-            fire = 1;
-        }
-    } else if (bakey_pressed(player, 1) != 0) {
-        fire = 1;
-    }
-    if ((fire != 0) && (_bafpctrl_entrypoint_2(player) == 0) && (func_80094B14(player) != 0)) {
-        _baeggfire_entrypoint_7(player);
-    }
-    _baeggfire_entrypoint_6(player);
+	if (_bafpctrl_entrypoint_2(self) == 0)
+	{
+		func_80094AB4(self);
+	}
+	func_808000B4_baeggaim(self, sp28);
+	if ((baflag_isTrue(self, 0x2E) == 0) && (_bafpctrl_entrypoint_1(self) == 0))
+	{
+		func_80800264_baeggaim(self, sp28);
+	}
+	sp24 = 0;
+	if (func_80094510(self) == 7)
+	{
+		if (bakey_held(self, BUTTON_Z) != 0)
+		{
+			sp24 = 1;
+		}
+	}
+	else if (bakey_pressed(self, BUTTON_Z) != 0)
+	{
+		sp24 = 1;
+	}
+	if ((sp24 != 0) && (_bafpctrl_entrypoint_2(self) == 0) && (func_80094B14(self) != 0))
+	{
+		_baeggfire_entrypoint_7(self);
+	}
+	_baeggfire_entrypoint_6(self);
 }

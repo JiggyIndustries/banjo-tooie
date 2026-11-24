@@ -1,119 +1,70 @@
-// Two player subsystems: footsteps (sounds, shake and splashes per terrain) and the common
-// player state block (transformation, size tables, fall/slide tracking, hurt sounds).
 #include "core2/1E7BFA0.h"
 
-extern s32 D_80119320[];
-extern void func_80095870(s32, f32 *, f32 *);
-extern s32 _fxsplash_entrypoint_2(f32 *, f32);
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
-extern void func_8009FC34(void *, s32);
-extern f32 baphysics_get_horizontal_velocity();
-extern void func_8008FE94();
-extern void func_800BA930(s32, s16, s16, s16, s16, s16, s16);
-extern void func_800BA22C(s32, s32);
-extern PlayerState *character_getPlayerState(s32);
-extern s32 player_inWater(PlayerState *);
-extern s32 activePlayer_getTransformation();
 extern f32 _basnowball_entrypoint_5(PlayerState *);
-extern void _basnowball_entrypoint_10(PlayerState *);
-extern void func_8009DB04(PlayerState *, s32, f32, s32);
-extern void func_8009DBF0(PlayerState *, s32, f32);
 extern void func_8009DC98(PlayerState *, s32, f32, f32);
-extern void _bashake_entrypoint_0(PlayerState *, s32, s32);
 extern void _fxstep_entrypoint_10(s32, s32);
 extern void _fxstep_entrypoint_13(s32, s32);
 extern void _bsvan_entrypoint_2(PlayerState *);
 extern void _bswasher_entrypoint_0(PlayerState *);
-extern s32 func_8009E674(PlayerState *, s32);
-extern s32 _bashoes_entrypoint_1(PlayerState *);
-extern void player_getCoords(void *, f32 *);
-extern void _fxstep_entrypoint_6(void *, f32 *);
-extern f32 player_getWaterHeight();
-extern void _fxstep_entrypoint_5(void *, s32, f32);
-extern void *baanim_getAnimCtrlPtr(void);
-extern s32 anctrl_isAt(void *, f32);
-extern void _fxstep_entrypoint_8(s32, f32, s32);
-extern void _fxstep_entrypoint_9(s32 param_0);
-extern void _fxstep_entrypoint_11(s32 param_0, f32 param_1, s32 param_2);
-extern f32 D_801194D0[];
-extern void ml_vec3f_assign_value(s32 param_0, f32 param_1, f32 param_2, f32 param_3);
-extern u8 D_80119340[];
-extern void _bsfirstp_entrypoint_6();
-extern f32 _basnowball_entrypoint_4(void);
-extern s32 D_80119430[];
-struct AnotherStruct {
-    char pad_0[0x44];
-    int unk_44;
-};
-struct SomeStruct {
-    char pad_0[0xA0];
-    struct AnotherStruct *unk_A0;
-};
-extern s32 func_8008EF3C(s32, s32);
-extern f32 player_getCoordVertical(void);
-extern s32 func_800F3ED0(s32);
-extern s32 player_isStable(s32);
-extern void bastatetimer_set(void *param_0, s32 param_1, f32 param_2);
-extern f32 func_800963E4(void *param_0);
-extern s32 func_80096434(void *param_0);
-extern s32 func_8009650C(void *param_0);
-extern s32 func_80096518(void *param_0);
-extern s32 func_80096628(void *param_0);
-extern f32 time_getDelta(void);
-extern f32 ml_map_f(f32 param_0, f32 param_1, f32 param_2, f32 param_3, f32 param_4);
-extern f32 ml_min_f(f32 param_0, f32 param_1);
-int func_800A2EDC(s32 param_0, f32 param_1);
-void func_800A2EEC();
-void func_800A2FCC();
-void func_800A3148();
 
-// Footsteps (PlayerState+0x124): fxstep effect, per-surface step callbacks, anim-frame steps.
-// Size of the footstep block (PlayerState+0x124).
-s32 func_800A26B0()
+s32 D_80119320[8] = {0x2CFEA2, 0x12CFEA2, 0x15E01F4, 0x15E0A1A, 0, 0, 0, 0};
+f32 D_80119340[20][3] = {{5e+01f, 5e+01f, 5e+01f}, {5e+01f, 65.0f, 1.2e+02f}, {5e+01f, 5e+01f, 1e+02f}, {5e+01f,
+    5e+01f, 5e+01f}, {5e+01f, 5e+01f, 5e+01f}, {5e+01f, 5e+01f, 5e+01f}, {5e+01f,
+    5e+01f, 1e+02f}, {9e+01f, 75.0f, 1.5e+02f}, {5e+01f, 45.0f, 7e+01f}, {5e+01f,
+    5e+01f, 5e+01f}, {5e+01f, 65.0f, 1.2e+02f}, {4e+01f, 65.0f, 1e+02f}, {85.0f,
+    65.0f, 1.3e+02f}, {5e+01f, 74.0f, 1.4e+02f}, {1.5e+02f, 3e+02f, 6e+02f}, {4e+01f,
+    5e+01f, 1e+02f}, {1e+02f, 74.0f, 148.0f}, {25.0f, 3e+01f, 6e+01f}, {9e+01f, 75.0f,
+    1.5e+02f}, {3e+02f, 3e+02f, 6e+02f}};
+f32 D_80119430[20][2] = {{5e+01f, 5e+01f}, {65.0f, 65.0f}, {5e+01f, 5e+01f}, {5e+01f, 5e+01f}, {5e+01f, 5e+01f},
+    {5e+01f, 5e+01f}, {5e+01f, 5e+01f}, {84.0f, 84.0f}, {5e+01f, 5e+01f}, {5e+01f,
+    5e+01f}, {65.0f, 65.0f}, {65.0f, 65.0f}, {9e+01f, 9e+01f}, {7e+01f, 7e+01f},
+    {3e+02f, 3e+02f}, {5e+01f, 5e+01f}, {1.2e+02f, 6e+01f}, {25.0f, 25.0f}, {84.0f,
+    84.0f}, {3e+02f, 3e+02f}};
+f32 D_801194D0[16] = {1.0f, 1.6f, 1.6f, 1.0f, 1.0f, 1.0f, 1.6f, 1.6f, 1.4f, 1.6f, 1.6f, 1.6f, 1.6f, 1.6f, 1.6f, 1.6f};
+
+s32 func_800A26B0() 
 {
-    return 0xC;
+    return sizeof(BaUnknown124);
 }
 
-// Spawns a water splash at the player.
-void func_800A26B8(s32 player)
+void func_800A26B8(PlayerState* self)
 {
-    f32 pos[3];
-    f32 unk_1;
-    f32 unk_2;
-    f32 unk_3;
-    player_getCoords(player, pos);
-    unk_1 = player_getWaterHeight(player);
-    func_80095870(player, &unk_2, &unk_3);
-    if (!(unk_2 + unk_3 < unk_1 - pos[1])) {
-        pos[1] = unk_1;
-        func_8009FC34(player, 1);
-        func_800BABB8(_fxsplash_entrypoint_2(pos, 25.0f), 0, 0, 1.0f, D_80119320);
+    f32 position[3];
+    f32 waterHeight;
+    f32 sp2C;
+    f32 sp28;
+
+    player_getCoords(self, position);
+    waterHeight = player_getWaterHeight(self);
+    func_80095870(self, &sp2C, &sp28);
+    if (!(sp2C + sp28 < waterHeight - position[1]))
+    {
+        position[1] = waterHeight;
+        func_8009FC34(self, 1);
+        func_800BABB8(_fxsplash_entrypoint_2(position, 25.0f), NULL, NULL, 1.0f, D_80119320);
     }
 }
 
-// Spawns a splash at the footstep position.
-void func_800A275C(u8 *player, s32 param_1)
+void func_800A275C(PlayerState* self, s32 arg1)
 {
-    // Matching: unused pad local and volatile are needed for the match.
-    s32 pad0;
-    volatile f32 sp38;
-    s32 pos;
-    f32 extent;
-    s32 splash;
+    f32 position[3];
+    f32 speed;
+    s32 handle;
 
-    func_8009FC34(player, 2);
-    extent = ml_map_f(baphysics_get_horizontal_velocity(player), 0.0f, 500.0f, 70.0f, 250.0f);
-    func_8008FE94(*(u8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x124) + 4), &pos);
-    if (param_1 == 0) {
-        sp38 = player_getWaterHeight(player);
+    func_8009FC34(self, 2);
+    speed = ml_map_f(baphysics_get_horizontal_velocity(self), 0.0f, 500.0f, 70.0f, 250.0f);
+    func_8008FE94(self->unk124->unk4, position);
+    if (arg1 == 0)
+    {
+        position[1] = player_getWaterHeight(self);
     }
-    splash = _fxsplash_entrypoint_2(&pos, 8.0f);
-    func_800BA930(splash, (s16) -extent, 0x12C, (s16) -extent, (s16) extent, 0x15E, (s16) extent);
-    func_800BA22C(splash, 5);
+    handle = _fxsplash_entrypoint_2(position, 8.0f);
+    func_800BA930((unkStruct800BA198*)handle, -speed, 300, -speed, speed, 350, speed);
+    func_800BA22C(handle, 5);
 }
 
 // Footstep callback: per-terrain sfx, screen shake and splashes.
-void func_800A2848(s32 step, s32 event, s32 player_index)
+void func_800A2848(struct FxStep* step, s32 event, s32 player_index)
 {
     s32 unk_1;
     s32 in_water;
@@ -127,29 +78,29 @@ void func_800A2848(s32 step, s32 event, s32 player_index)
     switch (activePlayer_getTransformation(player)) {
         case 15:
             if (is_splash_event || in_water)
-                _fxstep_entrypoint_13(step, 14);
+                _fxstep_entrypoint_13(((s32)step), 14);
             else
                 func_8009DB04(player, 0x448, 1.0f, 5000);
             break;
         case 14:
             _bashake_entrypoint_0(player, 0, 0);
-            _fxstep_entrypoint_13(step, 19);
+            _fxstep_entrypoint_13(((s32)step), 19);
             if (event == 20)
-                _fxstep_entrypoint_13(step, 20);
+                _fxstep_entrypoint_13(((s32)step), 20);
             break;
         case 19:
             _bashake_entrypoint_0(player, 0, 0);
-            _fxstep_entrypoint_13(step, 22);
+            _fxstep_entrypoint_13(((s32)step), 22);
             break;
         case 1:
         case 11:
             if (func_8009E674(player, 0x80)) {
                 switch (_bashoes_entrypoint_1(player)) {
                     case 4:
-                        _fxstep_entrypoint_13(step, 23);
+                        _fxstep_entrypoint_13(((s32)step), 23);
                         break;
                     case 5:
-                        _fxstep_entrypoint_13(step, 26);
+                        _fxstep_entrypoint_13(((s32)step), 26);
                         break;
                 }
             }
@@ -157,7 +108,7 @@ void func_800A2848(s32 step, s32 event, s32 player_index)
 }
 
 // Second footstep callback; same terrain handling with other step effects.
-void func_800A2A00(s32 step, s32 event, s32 player_index)
+void func_800A2A00(struct FxStep* step, s32 event, s32 player_index)
 {
     PlayerState *player;
     s32 terrain;
@@ -190,14 +141,14 @@ void func_800A2A00(s32 step, s32 event, s32 player_index)
             }
             return;
         case 14:
-            _fxstep_entrypoint_10(step, 0x13);
+            _fxstep_entrypoint_10(((s32)step), 0x13);
             if (event == 0x14) {
-                _fxstep_entrypoint_13(step, 0x14);
+                _fxstep_entrypoint_13(((s32)step), 0x14);
             }
             _bashake_entrypoint_0(player, 3, 3);
             return;
         case 19:
-            _fxstep_entrypoint_10(step, 0x16);
+            _fxstep_entrypoint_10(((s32)step), 0x16);
             _bashake_entrypoint_0(player, 3, 3);
             return;
         case 18:
@@ -220,664 +171,523 @@ void func_800A2A00(s32 step, s32 event, s32 player_index)
                 shoe_type = _bashoes_entrypoint_1(player);
                 switch (shoe_type) {
                     case 4:
-                        _fxstep_entrypoint_10(step, 0x17);
+                        _fxstep_entrypoint_10(((s32)step), 0x17);
                         return;
                     case 5:
-                        _fxstep_entrypoint_10(step, 0x1A);
+                        _fxstep_entrypoint_10(((s32)step), 0x1A);
                 }
             }
     }
 }
 
-void func_800A2C84(player) void *player;
+void func_800A2C84(PlayerState* self)
 {
-    f32 pos_buf[4];
-    s32 flags;
-    player_getCoords(player, &pos_buf[1]);
-    _fxstep_entrypoint_6(**(void ***) ((u8 *) player + 0x124), &pos_buf[1]);
-    flags = func_80096628(player);
-    _fxstep_entrypoint_5(**(void ***) ((u8 *) player + 0x124), flags, player_getWaterHeight(player));
+    f32 position[3];
 
+    player_getCoords(self, position);
+    _fxstep_entrypoint_6(self->unk124->step, position);
+    _fxstep_entrypoint_5(self->unk124->step, func_80096628(self), player_getWaterHeight(self));
 }
 
-void func_800A2CE8(PlayerState *player, f32 frame, s32 step_kind)
+void func_800A2CE8(PlayerState* self, f32 arg1, s32 arg2)
 {
-    if (anctrl_isAt(baanim_getAnimCtrlPtr(), frame)) {
-        func_800A2EEC(player, step_kind);
-    }
-
-}
-
-void func_800A2D2C(PlayerState *player, f32 frame, s32 step_kind)
-{
-    void *anim_ctrl = baanim_getAnimCtrlPtr();
-
-if (anctrl_isAt(anim_ctrl, frame)) {
-    func_800A2FCC(player, step_kind);
-}
-
-}
-
-// Frees the footstep effect.
-void func_800A2D70(u8 *player)
-{
-    _fxstep_entrypoint_0(*(*(s32 **) ((s8 *) (player) + (0x124))));
-}
-
-// Creates the footstep effect and registers the two step callbacks.
-void func_800A2D94(u8 *player)
-{
-    *(*(s32 **) ((s8 *) (player) + (0x124))) = _fxstep_entrypoint_1();
-    func_800A2EDC(player, 1.0f);
-    _fxstep_entrypoint_3(*(*(s32 **) ((s8 *) (player) + (0x124))), func_800D3948() == 0);
-    _fxstep_entrypoint_4(*(*(s32 **) ((s8 *) (player) + (0x124))), &func_800A2A00,
-                         (*(s32 *) ((s8 *) (player) + (0x184))));
-    _fxstep_entrypoint_7(*(*(s32 **) ((s8 *) (player) + (0x124))), &func_800A2848,
-                         (*(s32 *) ((s8 *) (player) + (0x184))));
-}
-
-void func_800A2E18(Actor *player)
-{
-    s32 state;
-    void *block;
-
-    state = bs_getCurrentState();
-    func_800A2C84(player);
-
-if ((func_8009CBDC(player, state) == 8) || (func_8009CA70(player, state, 0x40) != 0)) {
-    block = *(void **) ((char *) player + 0x124);
-    _fxstep_entrypoint_8(*(s32 *) ((char *) block + 0), 0.2f, *(s32 *) ((char *) block + 8));
-    return;
-}
-
-block = *(void **) ((char *) player + 0x124);
-_fxstep_entrypoint_8(*(s32 *) ((char *) block + 0), 0, *(s32 *) ((char *) block + 8));
-}
-
-void func_800A2EAC(void *player)
-{
-    char *base;
-    base = (char *) player;
-    func_800A2C84();
-    _fxstep_entrypoint_9(*(*((s32 **) (base + 0x124))));
-}
-
-func_800A2EDC(s32 player, f32 volume)
-{
-    f32 value;
-    value = volume;
-    *(f32 *) (*(s32 *) (player + 0x124) + 0x8) = value;
-}
-
-void func_800A2EEC(player, step_kind) u8 *player;
-s32 step_kind;
-{
-    s32 state;
-    u8 *block_a;
-    u8 *block_b;
-
-    state = bs_getCurrentState();
-    func_800A2C84(player);
-    (*(s8 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0x124)))) + (4))) = (s8) step_kind;
-
-if ((func_8009CBDC(player, state) == 8) || (func_8009CA70(player, state, 0x40) != 0)) {
-    block_a = *(u8 **) ((s8 *) player + 0x124);
-    _fxstep_entrypoint_11(*(s32 *) ((s8 *) block_a + 0), 0.2f, *(s32 *) ((s8 *) block_a + 8));
-    return;
-}
-
-block_b = (*(u8 **) ((s8 *) (player) + (0x124)));
-_fxstep_entrypoint_11((*(s32 *) ((s8 *) (block_b) + (0))), 0.0f,
-                      (*(s32 *) ((s8 *) (block_b) + (8))));
-}
-
-void func_800A2F90(u8 *player, s32 step_kind)
-{
-    _fxstep_entrypoint_2(*(*(s32 **) ((s8 *) (player) + (0x124))), 0);
-    func_800A2EEC(player, step_kind);
-}
-
-void func_800A2FCC(player, step_kind) u8 *player;
-s32 step_kind;
-{
-    func_800A2C84();
-    *((s8 *) (((char *) (*((u8 **) (player + 0x124)))) + 4)) = (s8) step_kind;
+    if (anctrl_isAt(baanim_getAnimCtrlPtr(self), arg1))
     {
-        s32 *temp_var;
-
-// Matching: empty block steers IDO's register allocation.
-if (player) {
+        func_800A2EEC(self, arg2);
+    }
 }
 
-_fxstep_entrypoint_12(*(*((s32 **) (((char *) player) + 0x124))));
-}
-}
-
-void func_800A300C(u8 *player)
+void func_800A2D2C(PlayerState* self, f32 arg1, s32 arg2)
 {
-    *(*(s32 **) ((s8 *) (player) + (0x124))) =
-        func_800BC3F0(*(*(s32 **) ((s8 *) (player) + (0x124))));
+    if (anctrl_isAt(baanim_getAnimCtrlPtr(self), arg1))
+    {
+        func_800A2FCC(self, arg2);
+    }
 }
 
-// Common player state (PlayerState+0xA0): transformation, size tables, fall, slide, hurt sound.
-// Size of the common player state block (PlayerState+0xA0).
-s32 func_800A3040()
+void func_800A2D70(PlayerState* self)
 {
-    return 0x58;
+    _fxstep_entrypoint_0(self->unk124->step);
 }
 
-// Scale for the current transformation (D_801194D0).
-f32 player_getSpeedModifier(u8 *player)
+void func_800A2D94(PlayerState* self)
 {
-    if (cheat_isActive(7) == 0) {
+    self->unk124->step = _fxstep_entrypoint_1();
+    func_800A2EDC(self, 1.0f);
+    _fxstep_entrypoint_3(self->unk124->step, !func_800D3948());
+    _fxstep_entrypoint_4(self->unk124->step, func_800A2A00, self->unk184);
+    _fxstep_entrypoint_7(self->unk124->step, func_800A2848, self->unk184);
+}
+
+void func_800A2E18(PlayerState* self)
+{
+    BanjoStateId state;
+
+    state = bs_getCurrentState(self);
+    func_800A2C84(self);
+    if ((func_8009CBDC(self, state) == 8) || func_8009CA70(self, state, 0x40))
+    {
+        _fxstep_entrypoint_8(self->unk124->step, 0.2f, self->unk124->unk8);
+    }
+    else
+    {
+        _fxstep_entrypoint_8(self->unk124->step, 0.0f, self->unk124->unk8);
+    }
+}
+
+void func_800A2EAC(PlayerState* self)
+{
+    func_800A2C84(self);
+    _fxstep_entrypoint_9(self->unk124->step);
+}
+
+void func_800A2EDC(PlayerState* self, f32 arg1)
+{
+    self->unk124->unk8 = arg1;
+}
+
+void func_800A2EEC(PlayerState* self, s32 arg1)
+{
+    BanjoStateId state;
+
+    state = bs_getCurrentState(self);
+    func_800A2C84(self);
+    self->unk124->unk4 = arg1;
+    if ((func_8009CBDC(self, state) == 8) || func_8009CA70(self, state, 0x40))
+    {
+        _fxstep_entrypoint_11(self->unk124->step, 0.2f, self->unk124->unk8);
+    }
+    else
+    {
+        _fxstep_entrypoint_11(self->unk124->step, 0.0f, self->unk124->unk8);
+    }
+}
+
+void func_800A2F90(PlayerState* self, s32 arg1)
+{
+    _fxstep_entrypoint_2(self->unk124->step, 0);
+    func_800A2EEC(self, arg1);
+}
+
+void func_800A2FCC(PlayerState* self, s32 arg1)
+{
+    func_800A2C84(self);
+    self->unk124->unk4 = arg1;
+    _fxstep_entrypoint_12(self->unk124->step);
+}
+
+void func_800A300C(PlayerState* self)
+{
+    self->unk124->step = func_800BC3F0(self->unk124->step);
+}
+
+s32 func_800A3040() 
+{
+    return sizeof(ba_unkA0_s);
+}
+
+f32 player_getSpeedModifier(PlayerState* self)
+{
+    if (!cheat_isActive(CHEAT_7_SUPERBANJO))
+    {
         return 1.0f;
     }
-    if (player_wearingClawClambers(player) != 0) {
+    if (player_wearingClawClambers(self) != 0)
+    {
         return 1.2f;
-
+    }
+    return D_801194D0[self->unkA0->transformation];
 }
-return *(f32 *) ((u8 *) D_801194D0 + (*(u8 **) (player + 0xA0))[0x29] * 4);
-}
 
-void func_800A30B4(s32 player, s32 box_min, s32 box_max)
+void func_800A30B4(PlayerState* self, f32* arg1, f32* arg2)
 {
-    f32 radius;
-    f32 center_y;
-    f32 height;
-    f32 half_height;
+    f32 sp24;
+    f32 sp20;
+    f32 sp1C;
+    f32 temp_f0;
 
-    func_800A3148(player, &radius, &center_y, &height);
-    half_height = height * 0.5f;
-    ml_vec3f_assign_value(box_min, -radius, center_y - half_height, -radius);
-    ml_vec3f_assign_value(box_max, radius, center_y + half_height, radius);
+    func_800A3148(self, &sp24, &sp20, &sp1C);
+    temp_f0 = sp1C * 0.5f;
+    ml_vec3f_assign_value(arg1, -sp24, sp20 - temp_f0, -sp24);
+    ml_vec3f_assign_value(arg2, sp24, sp20 + temp_f0, sp24);
 }
 
-// Collision size for the transformation (D_80119340).
-void func_800A3148(player, radius, center_y, height) u8 *player;
-f32 *radius;
-f32 *center_y;
-f32 *height;
+void func_800A3148(PlayerState* self, f32* arg1, f32* arg2, f32* arg3)
 {
-    u8 transformation;
-    u8 *entry;
+    f32 temp_f0;
+    u8 temp_v1;
 
-    transformation = *(u8 *) ((char *) *(u8 **) ((char *) player + 0xA0) + 0x29);
-    entry = D_80119340 + (transformation * 12);
-    *radius = *(f32 *) ((char *) entry + 0);
-    *center_y = *(f32 *) ((char *) entry + 4);
-    *height = *(f32 *) ((char *) entry + 8);
+    temp_v1 = self->unkA0->transformation;
+    *arg1 = D_80119340[temp_v1][0];
+    *arg2 = D_80119340[temp_v1][1];
+    *arg3 = D_80119340[temp_v1][2];
+    switch (temp_v1)
+    {
+    case 2:
+        temp_f0 = _basnowball_entrypoint_4(self);
+        *arg1 *= temp_f0;
+        *arg2 *= temp_f0;
+        *arg3 *= temp_f0;
+        return;
+    case 9:
+        _bsfirstp_entrypoint_6();
+        return;
+    }
+}
 
-    switch (transformation) {
-        case 2: {
-            f32 scale = _basnowball_entrypoint_4();
-            *radius *= scale;
-            *center_y *= scale;
-            *height *= scale;
+void func_800A3200(PlayerState* self, f32* arg1, f32* arg2)
+{
+    f32 temp_f0;
+    u8 temp_v0;
+
+    temp_v0 = self->unkA0->transformation;
+    *arg1 = D_80119430[temp_v0][0];
+    *arg2 = D_80119430[temp_v0][1];
+    if (temp_v0 == 2)
+    {
+        temp_f0 = _basnowball_entrypoint_4(self);
+        *arg1 *= temp_f0;
+        *arg2 *= temp_f0;
+    }
+}
+
+TransformationId player_getTransformation(PlayerState* self)
+{
+    return (TransformationId)self->unkA0->transformation;
+}
+
+s32 func_800A3280(PlayerState* self)
+{
+    return (s32)self->unkA0->unk2A;
+}
+
+f32 func_800A328C(PlayerState* self)
+{
+    return self->unkA0->unk48;
+}
+
+f32 func_800A3298(PlayerState* self)
+{
+    return self->unkA0->unk48 - player_getWaterHeight(self);
+}
+
+void func_800A32C4(PlayerState* self, f32* arg1) { ml_vec3f_copy(arg1, self->unkA0->unk0); }
+
+u8 func_800A32EC(PlayerState* self)
+{
+    return self->unkA0->unk2B;
+}
+
+Unk80132ED0* func_800A32F8(PlayerState* self)
+{
+    return self->unkA0->unk44;
+}
+
+s32 bs_isBKTogether(PlayerState* self)
+{
+    return bs_getSplitStatus() == SPLIT_STATE_NOTSPLIT;
+}
+
+void func_800A3328(PlayerState* self, f32* arg1)
+{
+    ml_vec3f_copy(arg1, self->unkA0->unk2C);
+}
+
+u8 func_800A3354(PlayerState* self)
+{
+    return self->unkA0->unk54;
+}
+
+u8 func_800A3360(PlayerState* self)
+{
+    return self->unkA0->unk55;
+}
+
+u8 func_800A336C(PlayerState* self)
+{
+    return self->unkA0->unk3C;
+}
+
+f32 func_800A3378(PlayerState* self)
+{
+    return self->unkA0->unk38 * 1;
+}
+
+f32 func_800A3394(PlayerState* self)
+{
+    return self->unkA0->unk24;
+}
+
+void func_800A33A0(PlayerState* self, f32* arg1) { ml_vec3f_copy(arg1, self->unkA0->unkC); }
+
+void func_800A33CC(PlayerState* self, f32* arg1) { ml_vec3f_copy(arg1, self->unkA0->unk18); }
+
+u8 func_800A33F8(PlayerState* self)
+{
+    return self->unkA0->unk28;
+}
+
+u8 func_800A3404(PlayerState* self)
+{
+    return self->unkA0->unk3F;
+}
+
+void player_setTransformation(PlayerState* self, TransformationId nextTransform)
+{
+    ba_unkA0_s* var_v0;
+
+    var_v0 = self->unkA0;
+    if (var_v0->transformation == TRANSFORM_A_BANJO)
+    {
+        func_800947EC(self, 1, 0);
+        func_800A0D68(self, 0);
+        var_v0 = self->unkA0;
+    }
+    var_v0->transformation = nextTransform;
+    if (self->unkA0->transformation == TRANSFORM_A_BANJO)
+    {
+        func_800947EC(self, 1, 1);
+        func_800A0D68(self, 1);
+    }
+}
+
+void func_800A34A0(PlayerState* self, s32 arg1)
+{
+    self->unkA0->unk2A = arg1;
+}
+
+void func_800A34AC(PlayerState* self, f32* arg1)
+{
+    ml_vec3f_copy(self->unkA0->unk0, arg1);
+}
+
+void func_800A34CC(PlayerState* self, s32 arg1)
+{
+    self->unkA0->unk2B = arg1;
+}
+
+void func_800A34D8(PlayerState* self, s32 arg1)
+{
+    self->unkA0->unk44 = arg1;
+}
+
+void func_800A34E4(PlayerState* self, s32 arg1)
+{
+    self->unkA0->unk3C = arg1;
+}
+
+void func_800A34F0(PlayerState* self, f32* arg1)
+{
+    ml_vec3f_copy(self->unkA0->unkC, arg1);
+}
+
+void func_800A3514(PlayerState* self, f32* arg1)
+{
+    ml_vec3f_copy(self->unkA0->unk18, arg1);
+}
+
+void func_800A3538(PlayerState* self, s32 arg1)
+{
+    self->unkA0->unk28 = arg1;
+}
+
+void func_800A3544(PlayerState* self, s32 arg1)
+{
+    self->unkA0->unk3F = arg1;
+}
+
+void func_800A3550(PlayerState* self, s32 arg1)
+{
+    self->unkA0->unk50 = arg1;
+}
+
+void func_800A355C(PlayerState* self)
+{
+    f32 sp24;
+    s32 sp20;
+    ba_unkA0_s* temp_v0;
+
+    sp24 = player_getCoordVertical(self);
+    sp20 = func_800F3ED0(self);
+    if ((player_isStable(self) != 0) || (player_inWater(self) != 0) || ((sp20 == 0xA) && (func_8008EF3C(self, 0) != 3)) || (sp20 == 5))
+    {
+        func_800A3550(self, 1);
+    }
+    else
+    {
+        func_800A3550(self, 2);
+    }
+    temp_v0 = self->unkA0;
+    if ((temp_v0->unk50 != 2) || !(sp24 <= temp_v0->unk4C))
+    {
+        temp_v0->unk48 = temp_v0->unk4C;
+        self->unkA0->unk4C = sp24;
+    }
+}
+
+void func_800A3644(PlayerState* self)
+{
+    f32 sp3C;
+    f32 sp38;
+    f32 sp34;
+    s32 sp30;
+    s32 sp2C;
+
+    sp34 = time_getDelta();
+    sp38 = func_800963E4(self);
+    sp30 = func_80096628(self);
+    if (self->unkA0->unk3D != 0)
+    {
+        self->unkA0->unk38 = sp38 > 35.0f ? 1.0f : 0.0f;
+    }
+    else
+    {
+        sp3C = ml_map_f(sp38, 20.0f, 60.0f, 0.6f, 1.3f);
+        if ((func_80096518(self) == 0) && !(sp30 & 0x50))
+        {
+            sp2C = func_80096434(self);
+            if ((func_8009650C(self) != 0) && (sp2C & 0x50))
+            {
+                sp30 = sp2C;
+            }
         }
-
-return;
-case 9:
-    _bsfirstp_entrypoint_6();
-    }
-    }
-
-    // Collision size for the transformation (D_80119430).
-    void func_800A3200(u8 *player, f32 *radius, f32 *height)
-    {
-        f32 scale;
-        u32 transformation;
-        u8 *entry;
-
-        transformation = (*(u8 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0xA0)))) + (0x29)));
-        entry = (u8 *) ((transformation * 8) + (u8 *) D_80119430);
-        *radius = (*(f32 *) ((s8 *) (entry) + (0)));
-        *height = (*(f32 *) ((s8 *) (entry) + (4)));
-        if (transformation == 2) {
-            scale = _basnowball_entrypoint_4();
-            *radius *= scale;
-            *height *= scale;
+        if ((sp30 & 0x50) && (player_inWater(self) == 0))
+        {
+            self->unkA0->unk38 = ml_min_f(self->unkA0->unk38 + (sp34 * sp3C), 1.0f);
+        }
+        else
+        {
+            self->unkA0->unk38 = 0.0f;
+        }
+        if (self->unkA0->unk38 == 1.0f)
+        {
+            if (sp30 & 0x10)
+            {
+                bastatetimer_set(self, BA_STATE_TIMER_ID_5_UNKNOWN, 0.18f);
+            }
+            else if (sp30 & 0x40)
+            {
+                bastatetimer_set(self, BA_STATE_TIMER_ID_6_UNKNOWN, 0.18f);
+            }
         }
     }
-
-    // Returns the current transformation id.
-    TransformationId player_getTransformation(PlayerState *player)
-    {
-        return ((u8 *) ((*(s32 *) ((char *) (player) + 160))))[0x29];
-    }
-
-    s32 func_800A3280(s32 player)
-    {
-        return ((u8 *) (*(u8 **) (player + 0xa0)))[0x2A];
-    }
-
-    f32 func_800A328C(u8 *player)
-    {
-        return *(f32 *) ((char *) (*(u8 **) ((char *) player + 0xA0)) + 0x48);
-    }
-
-    f32 func_800A3298(PlayerState *player)
-    {
-        return *(f32 *) (((u8 *) *(void **) ((u8 *) player + 0xA0)) + 0x48) - player_getWaterHeight();
-    }
-
-    void func_800A32C4(PlayerState *player, f32 vec[3])
-    {
-        int new_var;
-        s32 new_var2;
-        int new_var5;
-        s32 new_var4;
-        s32 *new_var3;
-        new_var = 0xA0;
-        new_var3 = (s32 *) (((s32) player) + new_var);
-        // Matching: dead test and temporaries are needed for the match.
-        if (((new_var5 = vec && vec) && vec) != 0) {
-        }
-        new_var4 = *new_var3;
-        new_var2 = new_var4;
-        ml_vec3f_copy((s32) vec, new_var2);
-    }
-
-    s32 func_800A32EC(s32 player)
-    {
-        short new_var;
-        u8 new_var2;
-        new_var = 0x2B;
-        new_var2 = ((u8 *) ((s32 **) (player + 0xA0))[0])[new_var];
-        return new_var2;
-    }
-
-    int func_800A32F8(struct SomeStruct *player)
-    {
-        return player->unk_A0->unk_44;
-    }
-
-    int bs_isBKTogether(s32 player)
-    {
-        s32 *new_var;
-        s32 result;
-        new_var = &player;
-        result = bs_getSplitStatus(*new_var);
-        return result == 1;
-    }
-
-    void func_800A3328(s32 player, s32 vec)
-    {
-        s32 new_var;
-        int new_var2;
-        new_var = vec;
-        new_var2 = 0x2C;
-        ml_vec3f_copy(new_var | 0, ((s32 *) player)[0x28] + new_var2);
-    }
-
-    s32 func_800A3354(s32 player)
-    {
-        return ((u8 *) (*(&(*((u8 **) (player + 160))))))[84];
-    }
-
-    s32 func_800A3360(s32 player)
-    {
-        u8 new_var;
-        new_var = ((u8 **) (player + 0xA0))[0][0x55];
-        return new_var;
-    }
-
-    s32 func_800A336C(void *player)
-    {
-        return ((u8 *) (*(void **) ((char *) player + 0xA0)))[60];
-    }
-
-    f32 func_800A3378(f32 *player)
-    {
-        unsigned int new_var;
-        new_var = 0x28;
-        // Matching: odd casts are needed for the match.
-        return ((f32 **) player)[new_var][0xE] * ((unsigned int) 1.5f);
-    }
-
-    f32 func_800A3394(PlayerState *player)
-    {
-        return *(f32 *) ((char *) (*(struct ba_input_s **) ((char *) player + 0xA0)) + 0x24);
-    }
-
-    void func_800A33A0(PlayerState *player, f32 *vec)
-    {
-        char *new_var;
-        // Matching: if (1) wrapper is needed for the match.
-        if (1) {
-            new_var = vec;
-        }
-        ml_vec3f_copy(
-            new_var,
-            new_var = ((char *) (*((struct ba_unknown_C0_s **) (((char *) player) + 0xA0)))) + 12);
-    }
-
-    void func_800A33CC(PlayerState *player, f32 *vec)
-    {
-        char *new_var;
-        // Matching: if (1) wrapper is needed for the match.
-        if (1) {
-            new_var = vec;
-        }
-        ml_vec3f_copy(
-            new_var,
-            new_var = ((char *) (*((struct ba_unknown_C0_s **) (((char *) player) + 0xA0)))) + 24);
-    }
-
-    u8 func_800A33F8(s32 player)
-    {
-        s32 new_var4;
-        int new_var2;
-        u8 new_var3;
-        s32 new_var;
-        u8 **new_var5;
-        new_var = player;
-
-        new_var5 = (u8 **) (new_var4 = new_var);
-        new_var2 = 0x28;
-        new_var3 = new_var5[new_var2][new_var2];
-        return new_var3;
-    }
-
-    s32 func_800A3404(s32 player)
-    {
-        return ((u8 *) (*(u8 **) (player + 0xa0)))[0x3F];
-    }
-
-    // Sets the transformation id and toggles effects when entering or leaving id 0xA.
-    void player_setTransformation(PlayerState *player, s32 transformation)
-    {
-        if ((*((u8 *) (((char *) (*((s32 *) (((char *) player) + 0xA0)))) + 0x29))) == 0xA) {
-            func_800947EC(player, 1, 0);
-            func_800A0D68(player, 0);
-        }
-        *((u8 *) (((char *) (*((s32 *) (((char *) player) + 0xA0)))) + 0x29)) = transformation;
-        if ((*((u8 *) (((char *) (*((s32 *) (((char *) player) + 0xA0)))) + 0x29))) == 0xA) {
-            func_800947EC(player, 1, 1);
-            func_800A0D68(player, 1);
-        }
-    }
-
-    void func_800A34A0(void *player, s32 value)
-    {
-        ((s8 *) (*(void **) ((char *) player + 0xA0)))[42] = value;
-    }
-
-    void func_800A34AC(PlayerState *player, f32 vec[3])
-    {
-        ml_vec3f_copy(((s32 *) player)[0x28], vec);
-    }
-
-    void func_800A34CC(void *player, s32 value)
-    {
-        ((s8 *) (*(void **) ((char *) player + 0xA0)))[43] = value;
-    }
-
-    func_800A34D8(s32 player, s32 value)
-    {
-        *(s32 *) (*(s32 *) (player + 0xA0) + 0x44) = value;
-    }
-
-    void func_800A34E4(void *player, s32 value)
-    {
-        ((s8 *) (*(void **) ((char *) player + 0xA0)))[60] = value;
-    }
-
-    void func_800A34F0(Actor *player)
-    {
-        char *new_var;
-        // Matching: the new_var temporaries are needed for the match.
-        new_var = new_var + 0x58;
-        ml_vec3f_copy((*((s32 *) ((char *) player + 160))) + 12);
-    }
-
-    void func_800A3514(Actor *player)
-    {
-        char *new_var;
-        s32 *new_var2;
-        new_var = (char *) player;
-        new_var = new_var + 0x58;
-        new_var = new_var + 0x48;
-        new_var2 = &(*((s32 *) new_var));
-        ml_vec3f_copy((*new_var2) + 24);
-    }
-
-    void func_800A3538(void *player, s32 value)
-    {
-        ((s8 *) (*(void **) ((char *) player + 0xA0)))[40] = value;
-    }
-
-    void func_800A3544(u8 *player, int value)
-    {
-        *((s8 *) ((*((u8 **) (player + 0xA0))) + 0x3F)) = value;
-    }
-
-    void func_800A3550(void *player, s32 value)
-    {
-        ((s8 *) (*(void **) ((char *) player + 0xA0)))[80] = value;
-    }
-
-    void func_800A355C(s32 player)
-    {
-        f32 height;
-        s32 unk_1;
-        height = player_getCoordVertical();
-        unk_1 = func_800F3ED0(player);
-        if ((((player_isStable(player) != 0) || (player_inWater(player) != 0)) ||
-             ((unk_1 == 0xA) && (func_8008EF3C(player, 0) != 3))) ||
-            (unk_1 == 5)) {
-            func_800A3550(player, 1);
-        } else {
-            func_800A3550(player, 2);
-        }
-        if (((*((u8 *) (((char *) (*((s32 **) (((char *) player) + 0xA0)))) + 0x50))) != 2) ||
-            (!(height <=
-               (*((f32 *) (((char *) (*((s32 **) (((char *) player) + 0xA0)))) + 0x4C)))))) {
-            *((f32 *) (((char *) (*((s32 **) (((char *) player) + 0xA0)))) + 0x48)) =
-                *((f32 *) (((char *) (*((s32 **) (((char *) player) + 0xA0)))) + 0x4C));
-            *((f32 *) (((char *) (*((s32 **) (((char *) player) + 0xA0)))) + 0x4C)) = height;
-
-}
+    self->unkA0->unk3D = 0;
 }
 
-// Updates the slope-slide accumulator and starts the slide state timers.
-void func_800A3644(void *player)
+void func_800A380C(PlayerState* self)
 {
-    f32 rate;
-    f32 speed;
-    f32 dt;
-    s32 ground_flags;
-    s32 alt_flags;
-    dt = time_getDelta();
-    speed = func_800963E4(player);
-    ground_flags = func_80096628(player);
-    if (*(u8 *) ((s8 *) *(u8 **) ((s8 *) player + 0xA0) + 0x3D) != 0) {
-        if (speed > 35.0f) {
-            *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xA0) + 0x38) = 1.0f;
-        }
+    self->unkA0->unk38 = 0.98f;
+}
 
-else
+void func_800A3820(PlayerState* self)
 {
-    *((f32 *) (((s8 *) (*((u8 **) (((s8 *) player) + 0xA0)))) + 0x38)) = 0.0f;
+    f32 temp_f0;
+
+    ml_vec3f_clear(self->unkA0->unk0);
+    ml_vec3f_clear(self->unkA0->unkC);
+    player_getCoords(self, self->unkA0->unk2C);
+    self->unkA0->unk3D = 0;
+    self->unkA0->unk38 = 0.0f;
+    func_800A380C(self);
+    self->unkA0->unk3C = 1;
+    self->unkA0->unk40 = 0.0f;
+    self->unkA0->unk50 = 0;
+    temp_f0 = player_getCoordVertical(self);
+    self->unkA0->unk48 = temp_f0;
+    self->unkA0->unk4C = temp_f0;
+    self->unkA0->transformation = 0;
+    player_setTransformation(self, func_8009E958());
+    self->unkA0->unk54 = 1;
+    self->unkA0->unk55 = 1;
+    self->unkA0->unk3E = 1;
 }
-}
-else
+
+void func_800A38F0(PlayerState* self, s32 arg1, s32 arg2)
 {
-    rate = ml_map_f(speed, 20.0f, 60.0f, 0.6f, 1.3f);
-
-if ((func_80096518(player) == 0) && !(ground_flags & 0x50)) {
-    alt_flags = func_80096434(player);
-    if ((func_8009650C(player) != 0) && (alt_flags & 0x50)) {
-        ground_flags = alt_flags;
-    }
+    self->unkA0->unk54 = (u8)arg1;
+    self->unkA0->unk55 = (u8)arg2;
 }
 
-if ((ground_flags & 0x50) && (player_inWater(player) == 0)) {
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xA0) + 0x38) = ml_min_f(
-        *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xA0) + 0x38) + (dt * rate), 1.0f);
-}
-
-else
+void func_800A3904(PlayerState* self, s32 arg1)
 {
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xA0) + 0x38) = 0.0f;
-}
-if (*(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xA0) + 0x38) == 1.0f) {
-    if (ground_flags & 0x10) {
-        bastatetimer_set(player, 5, 0.18f);
-    } else if (ground_flags & 0x40) {
-        bastatetimer_set(player, 6, 0.18f);
-    }
+    self->unkA0->unk3E = (u8)arg1;
 }
 
-}
-*((s8 *) (((s8 *) (*((u8 **) (((s8 *) player) + 0xA0)))) + 0x3D)) = 0;
-}
-
-void func_800A380C(Actor *player)
+void func_800A3910(PlayerState* self, s32 arg1)
 {
-    *(f32 *) ((char *) (*(s32 **) ((char *) player + 0xA0)) + 0x38) = 0.98f;
+    self->unkA0->unk3D = arg1;
 }
 
-void func_800A3820(u8 *player)
+void func_800A391C(PlayerState* self, f32 arg1)
 {
-    extern f32 player_getCoordVertical();
-    f32 local_0;
-
-    ml_vec3f_clear((*(u8 **) ((s8 *) (player) + (0xA0))));
-    ml_vec3f_clear((*(u8 **) ((s8 *) (player) + (0xA0))) + 0xC);
-    player_getCoords(player, (*(u8 **) ((s8 *) (player) + (0xA0))) + 0x2C);
-    (*(s8 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0xA0)))) + (0x3D))) = 0;
-    (*(f32 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0xA0)))) + (0x38))) = 0.0f;
-    func_800A380C(player);
-    (*(s8 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0xA0)))) + (0x3C))) = 1;
-    (*(f32 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0xA0)))) + (0x40))) = 0.0f;
-    (*(s8 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0xA0)))) + (0x50))) = 0;
-    local_0 = player_getCoordVertical(player);
-    (*(f32 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0xA0)))) + (0x48))) = local_0;
-    (*(f32 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0xA0)))) + (0x4C))) = local_0;
-    (*(s8 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0xA0)))) + (0x29))) = 0;
-    player_setTransformation(player, func_8009E958());
-    (*(s8 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0xA0)))) + (0x54))) = 1;
-    (*(s8 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0xA0)))) + (0x55))) = 1;
-    (*(s8 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0xA0)))) + (0x3E))) = 1;
+    self->unkA0->unk24 = arg1;
 }
 
-void func_800A38F0(PlayerState *player, s32 param_1, s32 param_2)
+s32 func_800A392C(PlayerState* self, s32 arg1)
 {
-    *(u8 *) ((char *) ((*(s32 *) ((char *) (player) + 160))) + 0x54) = param_1;
-    *(u8 *) ((char *) ((*(s32 *) ((char *) (player) + 160))) + 0x55) = param_2;
+    f32 sp2C[3];
+
+    player_getCoords(self, sp2C);
+    return func_800C05B8(arg1, 2, sp2C, NULL, 0, 0, 0);
 }
 
-void func_800A3904(PlayerState *player, s32 value)
+s32 func_800A3970(PlayerState* self, s32 arg1)
 {
-    *(u8 *) (*(s32 *) ((char *) player + 0xA0) + 0x3E) = value;
-}
-
-void func_800A3910(void *player, s32 value)
-{
-    ((s8 *) (*(void **) ((char *) player + 0xA0)))[61] = value;
-}
-
-int func_800A391C(s32 player, f32 value)
-{
-    int new_var;
-    new_var = player;
+    if (self->unkA0->unk40 != 0.0f)
     {
-        *((f32 *) ((*((s32 *) ((char *) (new_var) + 160))) + 36)) = value;
-    }
-}
-
-int func_800A392C(s32 player, s32 sound_id)
-{
-    f32 local_0[3];
-    player_getCoords(player, local_0);
-    func_800C05B8(sound_id, 2, local_0, 0, 0, 0, 0);
-}
-
-// Plays a hurt sound with a cooldown; the default depends on the transformation.
-s32 func_800A3970(PlayerState *player, s32 sound_id)
-{
-    f32 *state;
-    s32 transformation;
-
-    state = *(f32 **) ((char *) player + 0xA0);
-    if (state[0x10] != 0.0f) {
         return 0;
     }
-    state[0x10] = 10.0f;
-    if (player_getTransformation(player) == 0x11) {
-        func_8009E7C8(player, 0x1F);
+    self->unkA0->unk40 = 10.0f;
+    if (player_getTransformation(self) == TRANSFORM_11_CLOCKWORK)
+    {
+        func_8009E7C8(self, 0x1F);
     }
-    if (sound_id != 0) {
-        return func_800A392C(player, sound_id);
+    if (arg1 != 0)
+    {
+        return func_800A392C(self, arg1);
     }
-    transformation = player_getTransformation(player);
-    switch (transformation) {
-        case 10:
-            return func_800A392C(player, 0x1212);
-        case 11:
-            return func_800A392C(player, 0x1213);
-        case 13:
-            return func_800A392C(player, 0x1214);
-        case 17:
-            return func_800A392C(player, 0x1216);
-        default:
-            return func_800A392C(player, 0x1217);
+    switch (player_getTransformation(self))
+    {
+    case TRANSFORM_A_BANJO:
+        return func_800A392C(self, 0x1212);
+    case TRANSFORM_B_KAZOOIE:
+        return func_800A392C(self, 0x1213);
+    case TRANSFORM_D_MUMBO:
+        return func_800A392C(self, 0x1214);
+    case TRANSFORM_11_CLOCKWORK:
+        return func_800A392C(self, 0x1216);
+    default:
+        return func_800A392C(self, 0x1217);
     }
 }
 
-// Per-frame update of the common player state.
-void func_800A3A80(Actor *player)
+void func_800A3A80(PlayerState* self)
 {
-    u8 **state;
+    ba_unkA0_s* temp_v0;
 
-    state = (*(s32 *) ((char *) (player) + 0xA0));
-    if ((*(f32 *) ((char *) (state) + 0x40)) != 0.0f) {
-        timer_reachedZero(&(*(s32 *) ((char *) (state) + 0x40)));
+    temp_v0 = self->unkA0;
+    if (temp_v0->unk40 != 0.0f)
+    {
+        timer_reachedZero(&temp_v0->unk40);
     }
-    if (player_isStable(player)) {
-        player_getCoords(player, (*(s32 *) ((char *) (player) + 0xA0)) + 0x2C);
+    if (player_isStable(self) != 0)
+    {
+        player_getCoords(self, self->unkA0->unk2C);
     }
-    if ((player_isStable(player) != 0) || (func_8009E71C(player, 0xA) != 0)) {
-        baflag_clear(player, 5);
-        baflag_clear(player, 0x12);
+    if ((player_isStable(self) != 0) || (func_8009E71C(self, 0xA) != 0))
+    {
+        baflag_clear(self, BA_FLAG_5_HAS_PECKED);
+        baflag_clear(self, BA_FLAG_12_HAS_FLAPPED);
     }
-    if (player_inWater(player) != 0) {
-        baflag_clear(player, 5);
-        baflag_clear(player, 0x12);
+    if (player_inWater(self) != 0)
+    {
+        baflag_clear(self, BA_FLAG_5_HAS_PECKED);
+        baflag_clear(self, BA_FLAG_12_HAS_FLAPPED);
     }
-    func_800A3644(player);
-    func_800A355C(player);
-    if (func_80096568(player, 0x600) != 0) {
-        func_8009BD18(player, 0x3F400000);
+    func_800A3644(self);
+    func_800A355C(self);
+    if (func_80096568(self, 0x600) != 0)
+    {
+        func_8009BD18(self, 0.75f);
     }
 }
-
-// TU-NOTE: the .data of this file is defined here in C; values taken from the ROM.
-s32 D_80119320[8] = {0x2CFEA2, 0x12CFEA2, 0x15E01F4, 0x15E0A1A, 0x0, 0x0, 0x0, 0x0};
-// 12 bytes per transformation: collision size.
-u8 D_80119340[240] = {
-    0x42, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0,
-    0x42, 0x82, 0x0, 0x0, 0x42, 0xF0, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0,
-    0x42, 0xC8, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0,
-    0x42, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0,
-    0x42, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0,
-    0x42, 0xC8, 0x0, 0x0, 0x42, 0xB4, 0x0, 0x0, 0x42, 0x96, 0x0, 0x0, 0x43, 0x16, 0x0, 0x0,
-    0x42, 0x48, 0x0, 0x0, 0x42, 0x34, 0x0, 0x0, 0x42, 0x8C, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0,
-    0x42, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0, 0x42, 0x82, 0x0, 0x0,
-    0x42, 0xF0, 0x0, 0x0, 0x42, 0x20, 0x0, 0x0, 0x42, 0x82, 0x0, 0x0, 0x42, 0xC8, 0x0, 0x0,
-    0x42, 0xAA, 0x0, 0x0, 0x42, 0x82, 0x0, 0x0, 0x43, 0x2,  0x0, 0x0, 0x42, 0x48, 0x0, 0x0,
-    0x42, 0x94, 0x0, 0x0, 0x43, 0xC,  0x0, 0x0, 0x43, 0x16, 0x0, 0x0, 0x43, 0x96, 0x0, 0x0,
-    0x44, 0x16, 0x0, 0x0, 0x42, 0x20, 0x0, 0x0, 0x42, 0x48, 0x0, 0x0, 0x42, 0xC8, 0x0, 0x0,
-    0x42, 0xC8, 0x0, 0x0, 0x42, 0x94, 0x0, 0x0, 0x43, 0x14, 0x0, 0x0, 0x41, 0xC8, 0x0, 0x0,
-    0x41, 0xF0, 0x0, 0x0, 0x42, 0x70, 0x0, 0x0, 0x42, 0xB4, 0x0, 0x0, 0x42, 0x96, 0x0, 0x0,
-    0x43, 0x16, 0x0, 0x0, 0x43, 0x96, 0x0, 0x0, 0x43, 0x96, 0x0, 0x0, 0x44, 0x16, 0x0, 0x0};
-// 8 bytes per transformation: collision size.
-s32 D_80119430[40] = {
-    0x42480000, 0x42480000, 0x42820000, 0x42820000, 0x42480000, 0x42480000, 0x42480000, 0x42480000,
-    0x42480000, 0x42480000, 0x42480000, 0x42480000, 0x42480000, 0x42480000, 0x42A80000, 0x42A80000,
-    0x42480000, 0x42480000, 0x42480000, 0x42480000, 0x42820000, 0x42820000, 0x42820000, 0x42820000,
-    0x42B40000, 0x42B40000, 0x428C0000, 0x428C0000, 0x43960000, 0x43960000, 0x42480000, 0x42480000,
-    0x42F00000, 0x42700000, 0x41C80000, 0x41C80000, 0x42A80000, 0x42A80000, 0x43960000, 0x43960000};
-// Scale per transformation.
-f32 D_801194D0[16] = {1.0f, 1.6f, 1.6f, 1.0f, 1.0f, 1.0f, 1.6f, 1.6f,
-                      1.4f, 1.6f, 1.6f, 1.6f, 1.6f, 1.6f, 1.6f, 1.6f};

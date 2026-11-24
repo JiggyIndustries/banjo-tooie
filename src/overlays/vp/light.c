@@ -1,38 +1,5 @@
-// Dynamic light vertex effect: applies core2 world point lights to map-mesh vertex colours
-// with a linear falloff; init bakes the static lights into the base colours.
-#include "common.h"
+#include "vp/light.h"
 
-typedef struct {
-    u8 pad_0[0x10];
-    u16 cell_count;
-    u8 pad_12[2];
-    s32 group_count;
-    u8 pad_18[4];
-    s32 record_offset;
-} LightGridDefinition;
-typedef struct {
-    u16 id;
-    u16 enabled;
-} LightGridSourceState;
-typedef struct {
-    u8 pad_0[0x14];
-    LightGridSourceState groups[1];
-} LightGridSource;
-typedef struct {
-    u8 pad_0[0x10];
-    s32 cell;
-} LightGridRecord;
-typedef struct {
-    u8 used;
-    u8 n;
-    u8 pad_2[14];
-} LightGridState;
-typedef struct {
-    s16 grid_min[3];
-    s16 grid_max[3];
-    u8 pad_C[12];
-    f32 scale;
-} LightGridBounds;
 typedef struct {
     u8 used;
     u8 n;
@@ -52,103 +19,86 @@ typedef struct {
     u8 pad_18[4];
     s32 out_offset;
 } VpGrid;
-extern s32 func_800C8760(s32, s32);
-extern s32 func_800C89D8(s32);
-extern s32 func_800C8800(s32, f32 *);
-extern void func_800C883C(s32, f32 *);
-extern s32 func_800C878C(s32, s32, s32);
-extern void func_800C8898(s32, f32[3]);
-typedef struct {
-    u8 used;
-    u8 n;
-    u8 h[14];
-} VpLightGroup62;
-extern void func_800C8900(s32, s32 *);
 
-// Create: allocates the per-group light state and the grid cell -> group table (-1 = none).
-void *vplight_entrypoint_0(LightGridDefinition *def, LightGridSource *src)
+VpLight* vplight_entrypoint_0(DbVpl* vpl, DbVplEntry* entry)
 {
-    LightGridState *states;
-    LightGridState *state;
-    LightGridRecord *record;
-    LightGridSourceState *src_group;
-    LightGridSourceState *src_end;
-    s16 *cell_table;
-    s16 *entry;
-    s16 *table_end;
-    LightGridSourceState *src_first;
+    VpLight* lights;
+    s32 pad[8];
     s32 size;
+    s16* cells;
+    s16* cell;
+    s16* cellEnd;
+    DbVplBlock* blocks;
+    DbVplRange* begin;
+    DbVplRange* end;
+    DbVplRange* range;
+    VpLight* light;
+    s32 i;
 
-    size = def->cell_count * sizeof(s16) + def->group_count * sizeof(LightGridState);
-    states = heap_alloc(size);
-    rare_memset(states, 0, size);
-    // Matching: empty block steers IDO's register allocation.
-    if (1) {
+    size = vpl->unk10 * 2 + vpl->blockCount * 16;
+    lights = heap_alloc(size);
+    rare_memset(lights, 0, size);
+    cells = (s16*)((s32)lights + vpl->blockCount * sizeof(VpLight));
+    cellEnd = vpl->unk10 + cells;
+    for (cell = cells; cell < cellEnd; cell++) {
+        *cell = -1;
     }
-    cell_table = (s16 *) ((u8 *) states + def->group_count * sizeof(LightGridState));
-    table_end = cell_table + def->cell_count;
-    for (entry = cell_table; entry < table_end;) {
-        *entry++ = -1;
-    }
-    src_end = def->group_count + src->groups;
-    record = (LightGridRecord *) ((u8 *) def + def->record_offset);
-    src_first = src->groups;
-    state = states;
-    src_group = src_first;
-    for (; src_group < src_end; src_group++, state++) {
-        if (src_group->enabled) {
-            state->used = 1;
-            state->n = 0;
-            cell_table[((src_group - src_first) + record)->cell] = src_group - src_first;
+    begin = entry->ranges;
+    end = vpl->blockCount + entry->ranges;
+    blocks = (DbVplBlock*)((s32)vpl + vpl->blockOffset);
+    light = lights;
+    for (range = begin; range < end; range++, light++) {
+        if (range->unk2 != 0) {
+            light->active = TRUE;
+            light->count = 0;
+            i = range - begin;
+            cells[(i + blocks)->unk10] = i;
         }
     }
-    return states;
+    return lights;
 }
 
-void vplight_entrypoint_1(void *state)
+void vplight_entrypoint_1(void* arg0)
 {
-    heap_free(state);
+    heap_free(arg0);
 }
-
-// Converts a sphere (pos, radius) into the min/max grid cell range per axis, clamped to the grid.
-void func_80800134_vplight(LightGridBounds *grid, f32 pos[3], f32 radius, s32 cell_lo[3],
-                           s32 cell_hi[3])
+void func_80800134_vplight(DbVpl* vpl, f32 pos[3], f32 radius, s32 min[3], s32 max[3])
 {
-    s32 axis;
-    s32 lo;
-    s32 hi;
-    f32 pos_lo;
-    f32 pos_hi;
-    s32 grid_lo;
-    s32 grid_hi;
+    s32 i;
+    f32 lo;
+    f32 hi;
+    s32 a;
+    s32 b;
+    s32 vmin;
+    s32 vmax;
 
-    for (axis = 0; axis < 3; axis++) {
-        pos_lo = pos[axis] - radius;
-        pos_hi = pos[axis] + radius;
-        lo = grid->scale * pos_lo;
-        hi = grid->scale * pos_hi;
-        if (pos_lo < 0.0f) {
-            lo--;
+    for (i = 0; i < 3; i++) {
+        lo = pos[i] - radius;
+        hi = pos[i] + radius;
+        a = vpl->scale * lo;
+        b = vpl->scale * hi;
+        if (lo < 0.0f) {
+            a--;
         }
-        if (pos_hi < 0.0f) {
-            hi--;
+        if (hi < 0.0f) {
+            b--;
         }
-        grid_lo = grid->grid_min[axis];
-        grid_hi = grid->grid_max[axis];
-        if (lo < grid_lo) {
-            lo = grid_lo;
+        vmin = vpl->min[i];
+        vmax = vpl->max[i];
+        if (a < vmin) {
+            a = vmin;
         }
-        if (lo > grid_hi) {
-            lo = grid_hi;
+        if (vmax < a) {
+            a = vmax;
         }
-        if (hi < grid_lo) {
-            hi = grid_lo;
+        if (b < vmin) {
+            b = vmin;
         }
-        if (hi > grid_hi) {
-            hi = grid_hi;
+        if (vmax < b) {
+            b = vmax;
         }
-        cell_lo[axis] = lo - grid_lo;
-        cell_hi[axis] = hi - grid_lo;
+        min[i] = a - vmin;
+        max[i] = b - vmin;
     }
 }
 
@@ -231,164 +181,154 @@ void vplight_entrypoint_2(VpCell *list, VpGrid *grid)
     } while (handle != 0);
 }
 
-// Writes the integer light position to out.
-s32 func_808004B0_vplight(s32 light, s32 *out)
+void func_808004B0_vplight(s32 light, s32 pos[3])
 {
-    f32 pos[3];
+    f32 tmp[3];
 
-    func_800C8800(light, pos);
-    out[0] = (s32) pos[0];
-    out[1] = (s32) pos[1];
-    out[2] = (s32) pos[2];
+    func_800C8800(light, tmp);
+    pos[0] = tmp[0];
+    pos[1] = tmp[1];
+    pos[2] = tmp[2];
 }
 
-// Writes inner radius * 256, outer radius squared and the 16384 inverse-range fixed point.
-void func_80800518_vplight(s32 light, s32 *out)
+void func_80800518_vplight(s32 light, s32 radii[3])
 {
-    f32 radii[3];
+    f32 tmp[3];
 
-    func_800C8898(light, radii);
-    out[0] = (s32) (radii[0] * 256.0f);
-    out[1] = (s32) (radii[1] * radii[1]);
-    out[2] = (s32) (radii[2] * 16384.0f);
+    func_800C8898(light, tmp);
+    radii[0] = tmp[0] * 256.0f;
+    radii[1] = tmp[1] * tmp[1];
+    radii[2] = tmp[2] * 16384.0f;
 }
 
-// Apply: adds the colour of each light in the group to the vertex colours, with a linear
-// falloff between the inner and outer radius.
-void vplight_entrypoint_3(VpLightGroup62 *groups, s32 group_idx, Vtx *vtx, s32 count)
+void vplight_entrypoint_3(VpLight* lights, s32 index, Vtx* vtx, s32 count)
 {
-    VpLightGroup62 *group;
-    s32 pos[5];
+    VpLight* entry;
+    Vtx* end;
+    s32 i;
+    s32 pos[3];
     s32 radii[3];
     s32 color[3];
-    Vtx *v;
-    Vtx *end;
-    s32 slot;
+    Vtx* v;
     s32 dx;
     s32 dy;
     s32 dz;
+    s32 distSq;
     s32 dist;
-    // Matching: unused local, needed for the frame layout.
-    s32 unk_0;
-    s32 channel;
+    s32 scale;
+    s32 falloff;
+    s32 c;
 
-    // Matching: the `+ 0` is needed for the match.
-    group = &(groups + 0)[group_idx];
-    if (group->n) {
-        end = vtx + count;
-        slot = 0;
-        do {
-            if (group->h[slot])
-                break;
-            slot++;
-        } while (slot < 14);
-        // Matching: empty test steers IDO's register allocation.
-        if (vtx) {
+    entry = (VpLight*)((s32)lights + index * sizeof(VpLight));
+    if (entry->count == 0) {
+        return;
+    }
+    end = vtx + count;
+    for (i = 0; i < 14; i++) {
+        if (entry->ids[i] != 0) {
+            break;
         }
-        for (; slot < 14; slot++) {
-            if (group->h[slot]) {
-                func_808004B0_vplight(group->h[slot], pos);
-                func_80800518_vplight(group->h[slot], radii);
-                func_800C8900(group->h[slot], color);
-                // Matching: empty test steers IDO's register allocation.
-                if (end) {
+    }
+    for (; i < 14; i++) {
+        if (!entry->ids[i]) {
+            continue;
+        }
+        func_808004B0_vplight(entry->ids[i], pos);
+        func_80800518_vplight(entry->ids[i], radii);
+        func_800C8900(entry->ids[i], color);
+        for (v = vtx; v < end; v++) {
+            dx = pos[0] - v->v.ob[0];
+            dy = pos[1] - v->v.ob[1];
+            dz = pos[2] - v->v.ob[2];
+            distSq = dx * dx + dy * dy + dz * dz;
+            dist = distSq;
+            if (distSq < radii[1]) {
+                if (distSq != 0) {
+                    dist = sqrtf(distSq) * 256.0f;
                 }
-                for (v = vtx; v < end; v++) {
-                    dx = pos[0] - v->v.ob[0];
-                    dy = pos[1] - v->v.ob[1];
-                    dz = pos[2] - v->v.ob[2];
-                    dist = dx * dx + dy * dy + dz * dz;
-                    if (dist < radii[1]) {
-                        if (dist != 0)
-                            dist = sqrtf((f32) dist) * 256.0f;
-                        // dz, dx and dy are reused for the falloff (0x10000 = full strength).
-                        dz = radii[0];
-                        if (dz < dist) {
-                            dx = 0x4000 - (((dist - dz) * radii[2]) >> 8);
-                            dy = dx << 2;
-                        } else {
-                            dy = 0x10000;
-                        }
-                        channel = v->v.cn[0] + ((color[0] * dy) >> 16);
-                        if (channel >= 256)
-                            channel = 255;
-                        v->v.cn[0] = channel;
-                        channel = v->v.cn[1] + ((color[1] * dy) >> 16);
-                        if (channel >= 256)
-                            channel = 255;
-                        v->v.cn[1] = channel;
-                        channel = v->v.cn[2] + ((color[2] * dy) >> 16);
-                        if (channel >= 256)
-                            channel = 255;
-                        v->v.cn[2] = channel;
-                    }
+                if (radii[0] < dist) {
+                    falloff = 0x4000 - (((dist - radii[0]) * radii[2]) >> 8);
+                    scale = falloff * 4;
+                } else {
+                    scale = 0x10000;
                 }
+                c = v->v.cn[0] + ((color[0] * scale) >> 16);
+                if (c > 0xFF) {
+                    c = 0xFF;
+                }
+                v->v.cn[0] = c;
+                c = v->v.cn[1] + ((color[1] * scale) >> 16);
+                if (c > 0xFF) {
+                    c = 0xFF;
+                }
+                v->v.cn[1] = c;
+                c = v->v.cn[2] + ((color[2] * scale) >> 16);
+                if (c > 0xFF) {
+                    c = 0xFF;
+                }
+                v->v.cn[2] = c;
             }
         }
     }
 }
 
-// Init: bakes the static lights into the base vertex colours.
-void vplight_entrypoint_4(Vtx *vtx, s32 count)
+void vplight_entrypoint_4(Vtx* vtx, s32 count)
 {
-    Vtx *end;
-    s32 green;
-    s32 blue;
-    s32 handle;
+    Vtx* end;
+    s32 light;
+    s32 r;
+    s32 g;
+    s32 b;
     s32 dx;
     s32 dy;
     s32 dz;
-    s32 dist_sq;
+    s32 distSq;
     s32 dist;
-    s32 falloff;
     s32 pos[3];
     s32 radii[3];
     s32 color[3];
-    s32 red;
-    // Matching: extra temporary splits the live ranges of dz.
-    s32 dz_tmp;
-    end = vtx + count;
-    for (; vtx < end; vtx++) {
-        red = vtx->v.cn[0];
-        green = vtx->v.cn[1];
-        blue = vtx->v.cn[2];
-        handle = func_800C8760(0, 4);
-        while (handle) {
-            func_808004B0_vplight(handle, pos);
-            func_80800518_vplight(handle, radii);
-            func_800C8900(handle, color);
+    s32 scale;
+    s32 falloff;
+
+    for (end = vtx + count; vtx < end; vtx++) {
+        r = vtx->v.cn[0];
+        g = vtx->v.cn[1];
+        b = vtx->v.cn[2];
+        for (light = func_800C8760(0, 4); light != 0; light = func_800C878C(light, 0, 4)) {
+            func_808004B0_vplight(light, pos);
+            func_80800518_vplight(light, radii);
+            func_800C8900(light, color);
             dx = pos[0] - vtx->v.ob[0];
             dy = pos[1] - vtx->v.ob[1];
-            dz_tmp = pos[2] - vtx->v.ob[2];
-            dz = dz_tmp;
-            dist_sq = dx * dx + dy * dy + dz * dz;
-            dist = dist_sq;
-            if (dist_sq < radii[1]) {
-                // Matching: the repeated expression instead of dist_sq is needed for the match.
-                if (dx * dx + dy * dy + dz * dz)
-                    dist = sqrtf((f32) dist_sq) * 256.0f;
-                // dz and dy are reused for the falloff (0x10000 = full strength).
-                dz = radii[0];
-                if (dz < dist) {
-                    dy = 0x4000 - (((dist - dz) * radii[2]) >> 8);
-                    falloff = dy << 2;
-                } else {
-                    falloff = 0x10000;
+            dz = pos[2] - vtx->v.ob[2];
+            distSq = dx * dx + dy * dy + dz * dz;
+            dist = distSq;
+            if (distSq < radii[1]) {
+                if (distSq != 0) {
+                    dist = sqrtf(distSq) * 256.0f;
                 }
-                red += (color[0] * falloff) >> 16;
-                green += (color[1] * falloff) >> 16;
-                blue += (color[2] * falloff) >> 16;
+                if (radii[0] < dist) {
+                    falloff = 0x4000 - (((dist - radii[0]) * radii[2]) >> 8);
+                    scale = falloff * 4;
+                } else {
+                    scale = 0x10000;
+                }
+                r += (color[0] * scale) >> 16;
+                g += (color[1] * scale) >> 16;
+                b += (color[2] * scale) >> 16;
             }
-            handle = func_800C878C(handle, 0, 4);
         }
-        if (red >= 256)
-            red = 255;
-        if (green >= 256)
-            green = 255;
-        if (blue >= 256)
-            blue = 255;
-        vtx->v.cn[0] = red;
-        vtx->v.cn[1] = green;
-        vtx->v.cn[2] = blue;
+        if (r > 0xFF) {
+            r = 0xFF;
+        }
+        if (g > 0xFF) {
+            g = 0xFF;
+        }
+        if (b > 0xFF) {
+            b = 0xFF;
+        }
+        vtx->v.cn[0] = r;
+        vtx->v.cn[1] = g;
+        vtx->v.cn[2] = b;
     }
 }

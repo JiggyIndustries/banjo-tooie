@@ -1,351 +1,237 @@
-// Humba Wumba's wigwam in Terrydactyland: entering warps to the small or big interior; Mumbo's
-// spell grows or shrinks the wigwam.
-#include "common.h"
+#include "ch/wumbawigwam.h"
 
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void func_800DF500(f32, f32, f32);
-extern u8 B_808011E4_chwumbawigwam[];
-extern int D_8080116C_chwumbawigwam[];
-extern u32 character_getActiveIndex(void);
-extern s32 character_includedInTransformMask(u32, s32);
-extern f32 func_80103EAC(Actor *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void func_80103110(Actor *, s32);
-extern void character_getCoords(u32, f32 *);
-extern f32 func_80103EF4(Actor *);
-extern s32 func_800F00A4(f32 *, f32, f32, f32, f32 *);
-extern f32 func_8010CD28(Actor *);
-extern void _gcgoto_entrypoint_5(s32, s32, f32);
-extern void _sumumbofx_entrypoint_6(void *, f32, f32, s32, s32, f32 *, f32 *, void *);
-extern void _sumumbofx_entrypoint_14(void *);
-extern s32 _sumumbofx_entrypoint_27(void *);
-extern f32 _sumumbofx_entrypoint_21(void *);
-extern void _sumumbofx_entrypoint_5(void *, f32);
-extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 ml_max_f(f32, f32);
-extern f32 func_800138D0(f32);
-extern f32 func_80013970(f32);
-extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
-extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
-extern void func_800C4140(s32, f32 *, s32);
 typedef struct {
-    f32 xyz[3];
-} WigwamPosition;
-extern void _sumumbofx_entrypoint_24(void *, f32);
-extern void _sumumbofx_entrypoint_15(void *, f32);
-extern void _sumumbofx_entrypoint_18(void *, f32);
-extern void _sumumbofx_entrypoint_17(void *, f32);
-extern void _sumumbofx_entrypoint_16(void *, f32);
-void func_80800B9C_chwumbawigwam();
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 scale[3];
+} WumbaWigwamData;
 
-// Picks wigwam scale from flag 0x18A and sets the state by player proximity.
-void func_80800000_chwumbawigwam(Actor *actor)
+#define WUMBAWIGWAM_DATA(a) ((WumbaWigwamData*)(a)->actorData)
+
+void func_80800B9C_chwumbawigwam(Actor* this, s32 state);
+
+extern u8 B_808011E4_chwumbawigwam[];
+
+void func_80800E04_chwumbawigwam(Actor *actor, s32 draw_arg);
+void func_80800158_chwumbawigwam(Actor* this);
+void func_80800000_chwumbawigwam(Actor* this);
+s32 func_80800FEC_chwumbawigwam(Actor* this, s32 msg, s32 arg2);
+
+u8 B_808011C0_chwumbawigwam[48];
+u8 B_808011F0_chwumbawigwam[16];
+Vec3f D_808010E0_chwumbawigwam = {{0.0f, 4e+03f, 1.85e+03f}};
+s32 D_808010EC_chwumbawigwam[5] = {0x13041D, 0xA0059, 0x166D60, 0x10BB8, 0x17700000};
+s32 D_80801100_chwumbawigwam[5] = {0x13041E, 0xA0100, 0x166D60, 0x10BB8, 0x17700000};
+s32 D_80801114_chwumbawigwam[17] = {0x1D06A0, 0x1BFD44, 0xFDA8002C, 0xFD440000, 0xFD4402BC, 700, 0xE003C, 0x3C0016,
+    0x4020027, 0x2BC02BC, 0x3E803E8, 0x2400C0, 0x100002B, 0x5000600, 0x40066, 0x70003,
+    0};
+s32 D_80801158_chwumbawigwam[5] = {0x13041E, 0xA0100, 0x10BB8, 0x17700016, 0x6D600000};
+ActorData D_8080116C_chwumbawigwam = {344, 653, 0x6F2, 1, NULL, func_80800158_chwumbawigwam, func_80105834, func_80800E04_chwumbawigwam,
+    0x7D0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chwumbawigwam,
+    func_80107C2C, {{-32768, 1026}}, func_80800FEC_chwumbawigwam, 0, 0};
+
+void func_80800000_chwumbawigwam(Actor* this)
 {
-    s32 pad0;
-    f32 height;
-    f32 radius_scale;
-    f32 unit_scale;
-    f32 radius;
-
-    if (map_getCurrent() == 0x112) {
-        if (flag_getValue(0x18A) && map_getCurrent() == 0x112)
-            actor->scale = 2.8f;
-        else
-            actor->scale = 1.0f;
-        radius = func_80103EAC(actor);
-        radius_scale = character_includedInTransformMask(character_getActiveIndex(), 0x40000) ? 1.0f : 0.6f;
-        height = character_includedInTransformMask(character_getActiveIndex(), 0x40000) ? 40.0f : actor->scale * 280.0f;
-        if (func_8010C9FC(actor->position, (s32) (radius_scale * radius), (s32) height, 0)) {
-            func_80800B9C_chwumbawigwam(actor, 2);
-        } else {
-            func_80800B9C_chwumbawigwam(actor, 3);
-        }
-        unit_scale = 1.0f;
-        ml_vec3f_assign_value((f32 *) &actor->actorData[4], unit_scale, unit_scale, unit_scale);
+    if (map_getCurrent() != MAP_112_TDL_TERRYDACTYLAND) {
+        return;
     }
+    if (flag_getValue(FLAG_18A_TDL_WIGWAM_ENLARGED) && map_getCurrent() == MAP_112_TDL_TERRYDACTYLAND) {
+        this->scale = 2.8f;
+    } else {
+        this->scale = 1.0f;
+    }
+    if (func_8010C9FC(this->position, func_80103EAC(this) * (character_includedInTransformMask(character_getActiveIndex(), ALLOW_TREXLARGE) ? 1.0f : 0.6f), character_includedInTransformMask(character_getActiveIndex(), ALLOW_TREXLARGE) ? 40.0f : this->scale * 280.0f, 0)) {
+        func_80800B9C_chwumbawigwam(this, 2);
+    } else {
+        func_80800B9C_chwumbawigwam(this, 3);
+    }
+    ml_vec3f_assign_value(WUMBAWIGWAM_DATA(this)->scale, 1.0f, 1.0f, 1.0f);
 }
 
-void func_80800158_chwumbawigwam(Actor *actor)
+void func_80800158_chwumbawigwam(Actor* this)
 {
-    extern WigwamPosition D_808010E0_chwumbawigwam;
-    extern u8 D_808010EC_chwumbawigwam[];
-    extern u8 D_80801100_chwumbawigwam[];
-    extern u8 D_80801114_chwumbawigwam[];
-    extern u8 D_80801158_chwumbawigwam[];
+    f32 coords[3];
+    f32 coords2[3];
+    f32 t;
+    Vec3f pos;
+    f32 t2;
 
-    f32 center_a[3];
-    f32 center_b[3];
-
-    switch (actor->unk70_10) {
+    switch (this->unk70_10) {
         case 1:
-            func_80103110(actor, 0);
+            func_80103110(this, 0);
             break;
 
         case 2:
-            character_getCoords(character_getActiveIndex(), center_a);
-
-            if (!func_800F00A4(actor->position,
-                               func_80103EAC(actor) *
-                                   (character_includedInTransformMask(character_getActiveIndex(), 0x40000) ? 1.0f : 0.6f),
-                               character_includedInTransformMask(character_getActiveIndex(), 0x40000) ? 40.0f
-                                                                       : actor->scale * 280.0f,
-                               0, center_a)) {
-                func_80800B9C_chwumbawigwam(actor, 3);
+            character_getCoords(character_getActiveIndex(), coords);
+            if (!func_800F00A4(this->position, func_80103EAC(this) * (character_includedInTransformMask(character_getActiveIndex(), ALLOW_TREXLARGE) ? 1.0f : 0.6f), character_includedInTransformMask(character_getActiveIndex(), ALLOW_TREXLARGE) ? 40.0f : this->scale * 280.0f, 0.0f, coords)) {
+                func_80800B9C_chwumbawigwam(this, 3);
             }
             break;
 
         case 3:
-            character_getCoords(character_getActiveIndex(), center_b);
-
-            if (func_800F00A4(actor->position,
-                              func_80103EAC(actor) *
-                                  (character_includedInTransformMask(character_getActiveIndex(), 0x40000) ? 1.0f : 0.6f),
-                              character_includedInTransformMask(character_getActiveIndex(), 0x40000) ? 40.0f
-                                                                      : actor->scale * 280.0f,
-                              0, center_b)) {
-                func_8010A624(actor);
-
-                if (flag_getValue(0x18A) && map_getCurrent() == 0x112) {
-                    _gcgoto_entrypoint_5(0x122, 1, func_8010CD28(actor) + 180.0f);
+            character_getCoords(character_getActiveIndex(), coords2);
+            if (func_800F00A4(this->position, func_80103EAC(this) * (character_includedInTransformMask(character_getActiveIndex(), ALLOW_TREXLARGE) ? 1.0f : 0.6f), character_includedInTransformMask(character_getActiveIndex(), ALLOW_TREXLARGE) ? 40.0f : this->scale * 280.0f, 0.0f, coords2)) {
+                func_8010A624(this);
+                if (flag_getValue(FLAG_18A_TDL_WIGWAM_ENLARGED) && map_getCurrent() == MAP_112_TDL_TERRYDACTYLAND) {
+                    _gcgoto_entrypoint_5(MAP_122_TDL_BIG_WUMBA, 1, func_8010CD28(this) + 180.0f);
                 } else {
-                    _gcgoto_entrypoint_5(0x11E, 1, func_8010CD28(actor) + 180.0f);
+                    _gcgoto_entrypoint_5(MAP_11E_TDL_SMALL_WUMBA, 1, func_8010CD28(this) + 180.0f);
                 }
             }
             break;
 
         case 4:
-            if (flag_getValue(0x9DE)) {
-                func_80800B9C_chwumbawigwam(actor, 5);
+            if (flag_getValue(FLAG3_9DE_UNK)) {
+                func_80800B9C_chwumbawigwam(this, 5);
             }
             break;
 
         case 5:
-
-            _sumumbofx_entrypoint_6(actor_getAdditionalMem(actor, 1), func_80103EF4(actor),
-                                    *(f32 *) ((char *) actor + 0x38) * (f32) (u32) *
-                                        (u16 *) ((char *) actor + 0x62),
-                                    0, 0x28, (char *) actor + 4, 0, 0);
-
-            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 1));
-
-            if (_sumumbofx_entrypoint_27(actor_getAdditionalMem(actor, 1))) {
-                func_80800B9C_chwumbawigwam(actor, 6);
+            _sumumbofx_entrypoint_6(actor_getAdditionalMem(this, 1), func_80103EF4(this), this->unk60_0 * this->scale, 0, 0x28, this->position, NULL, NULL);
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(this, 1));
+            if (_sumumbofx_entrypoint_27(actor_getAdditionalMem(this, 1))) {
+                func_80800B9C_chwumbawigwam(this, 6);
             }
             break;
 
         case 6:
-
-            _sumumbofx_entrypoint_6(actor_getAdditionalMem(actor, 1), func_80103EF4(actor),
-                                    *(f32 *) ((char *) actor + 0x38) * (f32) (u32) *
-                                        (u16 *) ((char *) actor + 0x62),
-                                    0, 0x28, (char *) actor + 4, 0, 0);
-
-            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 1));
-
-            _sumumbofx_entrypoint_5(actor_getAdditionalMem(actor, 1), 3.0f);
-
-            if (_sumumbofx_entrypoint_27(actor_getAdditionalMem(actor, 1))) {
-                if (flag_getValue(0x18A)) {
-                    func_80800B9C_chwumbawigwam(actor, 8);
+            _sumumbofx_entrypoint_6(actor_getAdditionalMem(this, 1), func_80103EF4(this), this->unk60_0 * this->scale, 0, 0x28, this->position, NULL, NULL);
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(this, 1));
+            _sumumbofx_entrypoint_5(actor_getAdditionalMem(this, 1), 3.0f);
+            if (_sumumbofx_entrypoint_27(actor_getAdditionalMem(this, 1))) {
+                if (flag_getValue(FLAG_18A_TDL_WIGWAM_ENLARGED)) {
+                    func_80800B9C_chwumbawigwam(this, 8);
                 } else {
-                    func_80800B9C_chwumbawigwam(actor, 7);
+                    func_80800B9C_chwumbawigwam(this, 7);
                 }
             }
             break;
 
-        // Grow
-        case 7: {
-            f32 progress;
-            WigwamPosition spawn_pos;
-            if (_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1)) > 2.5f) {
-                if (!actor->unk64_19) {
-                    _subaddieaudioquick_entrypoint_2(actor, (char *) actor + 4,
-                                                     D_808010EC_chwumbawigwam);
-
-                    actor->unk64_19 = 1;
+        case 7:
+            if (_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)) > 2.5f) {
+                if (!this->unk64_19) {
+                    _subaddieaudioquick_entrypoint_2(this, this->position, D_808010EC_chwumbawigwam);
+                    this->unk64_19 = TRUE;
                 }
-
-                progress = func_800F12D4(_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1)), 4.0f,
-                                        2.5f, 1.0f, 2.0f);
-
-                *(f32 *) ((char *) actor + 0x28) = progress;
-                *(f32 *) ((char *) actor + 0x2C) = progress;
-                *(f32 *) ((char *) actor + 0x30) = progress;
+                WUMBAWIGWAM_DATA(this)->scale[2] = WUMBAWIGWAM_DATA(this)->scale[1] = WUMBAWIGWAM_DATA(this)->scale[0] = func_800F12D4(_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)), 4.0f, 2.5f, 1.0f, 2.0f);
             } else {
-                progress = ml_map_f(_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1)), 2.5f,
-                                        0.0f, 1.0f, 0.0f);
-
-                if (!actor->unk64_20) {
-                    _subaddieaudioquick_entrypoint_2(actor, (char *) actor + 4,
-                                                     D_80801100_chwumbawigwam);
-
-                    actor->unk64_20 = 1;
+                t = ml_map_f(_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)), 2.5f, 0.0f, 1.0f, 0.0f);
+                if (!this->unk64_20) {
+                    _subaddieaudioquick_entrypoint_2(this, this->position, D_80801100_chwumbawigwam);
+                    this->unk64_20 = TRUE;
                 }
-
-                *(f32 *) ((char *) actor + 0x28) =
-                    (func_800138D0(progress * 3.0f * 360.0f) * progress) + 1.0f;
-
-                *(f32 *) ((char *) actor + 0x2C) =
-                    (func_800138D0(progress * 5.0f * 360.0f) * progress) + 1.0f;
-
-                *(f32 *) ((char *) actor + 0x30) = *(f32 *) ((char *) actor + 0x28);
-
-                *(f32 *) ((char *) actor + 0x38) = func_800F12D4(
-                    _sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1)), 2.5f, 0.0f, 1.0f, 2.8f);
+                WUMBAWIGWAM_DATA(this)->scale[0] = func_800138D0(t * 3.0f * 360.0f) * t + 1.0f;
+                WUMBAWIGWAM_DATA(this)->scale[1] = func_800138D0(t * 5.0f * 360.0f) * t + 1.0f;
+                WUMBAWIGWAM_DATA(this)->scale[2] = WUMBAWIGWAM_DATA(this)->scale[0];
+                this->scale = func_800F12D4(_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)), 2.5f, 0.0f, 1.0f, 2.8f);
             }
-
-            _sumumbofx_entrypoint_6(actor_getAdditionalMem(actor, 1),
-                                    func_80103EF4(actor) * *(f32 *) ((char *) actor + 0x2C),
-                                    ((f32) (u32) *(u16 *) ((char *) actor + 0x62) *
-                                     *(f32 *) ((char *) actor + 0x38)) *
-                                        ml_max_f(*(f32 *) ((char *) actor + 0x28),
-                                                      *(f32 *) ((char *) actor + 0x30)),
-                                    0, 0x28, (char *) actor + 4, 0, 0);
-
-            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 1));
-
-            if (_sumumbofx_entrypoint_27(actor_getAdditionalMem(actor, 1))) {
-                func_80800B9C_chwumbawigwam(actor, 9);
+            _sumumbofx_entrypoint_6(actor_getAdditionalMem(this, 1), func_80103EF4(this) * WUMBAWIGWAM_DATA(this)->scale[1], ml_max_f(WUMBAWIGWAM_DATA(this)->scale[0], WUMBAWIGWAM_DATA(this)->scale[2]) * (this->unk60_0 * this->scale), 0, 0x28, this->position, NULL, NULL);
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(this, 1));
+            if (_sumumbofx_entrypoint_27(actor_getAdditionalMem(this, 1))) {
+                func_80800B9C_chwumbawigwam(this, 9);
             }
-
-            if (_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1)) <= 2.0f && !actor->unk74_29) {
-                spawn_pos = D_808010E0_chwumbawigwam;
-
-                func_800BBCB8(spawn_pos.xyz, spawn_pos.xyz, 1.0f, 0xF,
-                              D_80801114_chwumbawigwam);
-
-                func_800C4140(0x7FFB5BF2, spawn_pos.xyz, 0x1F4003E8);
-
-                actor->unk74_29 = 1;
+            if (_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)) <= 2.0f && !this->unk74_29) {
+                pos = D_808010E0_chwumbawigwam;
+                func_800BBCB8(pos.f, pos.f, 1.0f, 0xF, D_80801114_chwumbawigwam);
+                func_800C4140(0x7FFB5BF2, pos.f, 0x1F4003E8);
+                this->unk74_29 = TRUE;
             }
             break;
-        }
-        // Shrink
-        case 8: {
-            f32 progress;
-            progress = ml_map_f(_sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1)), 4.0f, 0.0f,
-                                    1.0f, 0.0f);
 
-            if (!actor->unk64_20) {
-                _subaddieaudioquick_entrypoint_2(actor, (char *) actor + 4,
-                                                 D_80801158_chwumbawigwam);
-
-                actor->unk64_20 = 1;
+        case 8:
+            t2 = ml_map_f(_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)), 4.0f, 0.0f, 1.0f, 0.0f);
+            if (!this->unk64_20) {
+                _subaddieaudioquick_entrypoint_2(this, this->position, D_80801158_chwumbawigwam);
+                this->unk64_20 = TRUE;
             }
-
-            *(f32 *) ((char *) actor + 0x28) =
-                (func_80013970(progress * 6.0f * 360.0f) * (progress * 0.5f)) + 1.0f;
-
-            *(f32 *) ((char *) actor + 0x2C) =
-                (func_80013970(progress * 7.0f * 360.0f) * (progress * 0.5f)) + 1.0f;
-
-            *(f32 *) ((char *) actor + 0x30) = *(f32 *) ((char *) actor + 0x28);
-
-            *(f32 *) ((char *) actor + 0x38) = func_800F12D4(
-                _sumumbofx_entrypoint_21(actor_getAdditionalMem(actor, 1)), 4.0f, 2.5f, 2.8f, 1.0f);
-
-            _sumumbofx_entrypoint_6(actor_getAdditionalMem(actor, 1),
-                                    func_80103EF4(actor) * *(f32 *) ((char *) actor + 0x2C),
-                                    ((f32) (u32) *(u16 *) ((char *) actor + 0x62) *
-                                     *(f32 *) ((char *) actor + 0x38)) *
-                                        ml_max_f(*(f32 *) ((char *) actor + 0x28),
-                                                      *(f32 *) ((char *) actor + 0x30)),
-                                    0, 0x28, (char *) actor + 4, 0, 0);
-
-            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 1));
-
-            if (_sumumbofx_entrypoint_27(actor_getAdditionalMem(actor, 1))) {
-                func_80800B9C_chwumbawigwam(actor, 9);
+            WUMBAWIGWAM_DATA(this)->scale[0] = func_80013970(t2 * 6.0f * 360.0f) * (t2 * 0.5f) + 1.0f;
+            WUMBAWIGWAM_DATA(this)->scale[1] = func_80013970(t2 * 7.0f * 360.0f) * (t2 * 0.5f) + 1.0f;
+            WUMBAWIGWAM_DATA(this)->scale[2] = WUMBAWIGWAM_DATA(this)->scale[0];
+            this->scale = func_800F12D4(_sumumbofx_entrypoint_21(actor_getAdditionalMem(this, 1)), 4.0f, 2.5f, 2.8f, 1.0f);
+            _sumumbofx_entrypoint_6(actor_getAdditionalMem(this, 1), func_80103EF4(this) * WUMBAWIGWAM_DATA(this)->scale[1], ml_max_f(WUMBAWIGWAM_DATA(this)->scale[0], WUMBAWIGWAM_DATA(this)->scale[2]) * (this->unk60_0 * this->scale), 0, 0x28, this->position, NULL, NULL);
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(this, 1));
+            if (_sumumbofx_entrypoint_27(actor_getAdditionalMem(this, 1))) {
+                func_80800B9C_chwumbawigwam(this, 9);
             }
             break;
-        }
+
         case 9:
-
-            _sumumbofx_entrypoint_6(actor_getAdditionalMem(actor, 1), func_80103EF4(actor),
-                                    *(f32 *) ((char *) actor + 0x38) * (f32) (u32) *
-                                        (u16 *) ((char *) actor + 0x62),
-                                    0, 0x28, (char *) actor + 4, 0, 0);
-
-            _sumumbofx_entrypoint_14(actor_getAdditionalMem(actor, 1));
-
-            if (_sumumbofx_entrypoint_27(actor_getAdditionalMem(actor, 1))) {
-                func_80800B9C_chwumbawigwam(actor, 0xA);
+            _sumumbofx_entrypoint_6(actor_getAdditionalMem(this, 1), func_80103EF4(this), this->unk60_0 * this->scale, 0, 0x28, this->position, NULL, NULL);
+            _sumumbofx_entrypoint_14(actor_getAdditionalMem(this, 1));
+            if (_sumumbofx_entrypoint_27(actor_getAdditionalMem(this, 1))) {
+                func_80800B9C_chwumbawigwam(this, 10);
             }
             break;
 
         case 10:
-            func_80800B9C_chwumbawigwam(actor, 3);
+            func_80800B9C_chwumbawigwam(this, 3);
+            break;
     }
 }
 
-// State change; states 4-10 run the Mumbo spell that toggles flag 0x18A (wigwam size).
-void func_80800B9C_chwumbawigwam(actor, state) Actor *actor;
-s32 state;
+void func_80800B9C_chwumbawigwam(Actor* this, s32 state)
 {
-    s32 zero_vec[3];
-    s32 unk_0;
-    s32 unk_1;
-    void *effect;
+    s32 color[3];
+    s32 pad;
 
     switch (state) {
         case 4:
-            _subaddieDll_entrypoint_4(actor, 1);
-            actor->unk64_20 = 0;
-            actor->unk64_19 = 0;
-            actor->unk74_29 = 0;
-            func_8010A800(actor, 2);
+            _subaddieDll_entrypoint_4(this, 1);
+            this->unk64_20 = FALSE;
+            this->unk64_19 = FALSE;
+            this->unk74_29 = FALSE;
+            func_8010A800(this, 2);
             break;
+
         case 5:
-            zero_vec[0] = 0;
-            zero_vec[1] = 0;
-            zero_vec[2] = 0;
-            _sumumbofx_entrypoint_0(actor, 1, 0x28, (s16) _chmumbopad_entrypoint_0(9));
-            _sumumbofx_entrypoint_2(actor_getAdditionalMem(actor, 1));
-            _sumumbofx_entrypoint_25(actor_getAdditionalMem(actor, 1), 0x7D, zero_vec);
-            effect = actor_getAdditionalMem(actor, 1);
-            // Matching: result unused, needed for the match.
-            flag_getValue(0x18A);
-            _sumumbofx_entrypoint_24(effect, 1.5f);
-            _sumumbofx_entrypoint_15(actor_getAdditionalMem(actor, 1), 3.0f);
+            color[0] = 0;
+            color[1] = 0;
+            color[2] = 0;
+            _sumumbofx_entrypoint_0(this, 1, 0x28, _chmumbopad_entrypoint_0(9));
+            _sumumbofx_entrypoint_2(actor_getAdditionalMem(this, 1));
+            _sumumbofx_entrypoint_25(actor_getAdditionalMem(this, 1), 0x7D, color);
+            _sumumbofx_entrypoint_24(actor_getAdditionalMem(this, 1), flag_getValue(FLAG_18A_TDL_WIGWAM_ENLARGED) ? 1.5f : 1.5f);
+            _sumumbofx_entrypoint_15(actor_getAdditionalMem(this, 1), 3.0f);
             event_sendToActorsOfType(0x2B0, 0xBB, 9);
-            _capod_entrypoint_13(*(u32 *) actor, 0, 0xE, 0x210);
-            flag_setValueTrue(0x57D);
+            _capod_entrypoint_13(this->unk0, NULL, 0xE, 0x210);
+            flag_setValueTrue(FLAG_57D_MAGIC_ENLARGE_WUMBAS_WIGWAM);
             break;
+
         case 6:
-            _sumumbofx_entrypoint_18(actor_getAdditionalMem(actor, 1), 3.0f);
+            _sumumbofx_entrypoint_18(actor_getAdditionalMem(this, 1), 3.0f);
             break;
+
         case 7:
-            _sumumbofx_entrypoint_17(actor_getAdditionalMem(actor, 1), 4.0f);
-            flag_setValueTrue(0x18A);
+            _sumumbofx_entrypoint_17(actor_getAdditionalMem(this, 1), 4.0f);
+            flag_setValueTrue(FLAG_18A_TDL_WIGWAM_ENLARGED);
             break;
+
         case 8:
-            _sumumbofx_entrypoint_17(actor_getAdditionalMem(actor, 1), 4.0f);
-            flag_setValueFalse(0x18A);
+            _sumumbofx_entrypoint_17(actor_getAdditionalMem(this, 1), 4.0f);
+            flag_setValueFalse(FLAG_18A_TDL_WIGWAM_ENLARGED);
             break;
+
         case 9:
-            _sumumbofx_entrypoint_16(actor_getAdditionalMem(actor, 1), 3.0f);
-            if (flag_getValue(0x18A))
-                actor->scale = 2.8f;
-            else
-                actor->scale = 1.0f;
-            *(f32 *) ((u8 *) actor + 0x28) = 1.0f;
-            *(f32 *) ((u8 *) actor + 0x2C) = 1.0f;
-            *(f32 *) ((u8 *) actor + 0x30) = 1.0f;
+            _sumumbofx_entrypoint_16(actor_getAdditionalMem(this, 1), 3.0f);
+            if (flag_getValue(FLAG_18A_TDL_WIGWAM_ENLARGED)) {
+                this->scale = 2.8f;
+            } else {
+                this->scale = 1.0f;
+            }
+            WUMBAWIGWAM_DATA(this)->scale[0] = 1.0f;
+            WUMBAWIGWAM_DATA(this)->scale[1] = 1.0f;
+            WUMBAWIGWAM_DATA(this)->scale[2] = 1.0f;
             _chglowbo_entrypoint_6();
             break;
-        case 10:
-            _sumumbofx_entrypoint_1(actor, 1);
-            func_8010A800(actor, 0);
-            flag_setValueTrue(0x9DF);
-            _subaddieDll_entrypoint_4(actor, 0);
-    }
-    func_80101FDC(actor, state);
-}
 
-u8 B_808011C0_chwumbawigwam[48];
-u8 B_808011F0_chwumbawigwam[16];
+        case 10:
+            _sumumbofx_entrypoint_1(this, 1);
+            func_8010A800(this, 0);
+            flag_setValueTrue(FLAG3_9DF_UNK);
+            _subaddieDll_entrypoint_4(this, 0);
+            break;
+    }
+    func_80101FDC(this, state);
+}
 
 void func_80800E04_chwumbawigwam(Actor *actor, s32 draw_arg)
 {
@@ -382,63 +268,27 @@ void func_80800E04_chwumbawigwam(Actor *actor, s32 draw_arg)
     }
 }
 
-s32 func_80800FEC_chwumbawigwam(Actor *actor, s32 msg, s32 spell)
+s32 func_80800FEC_chwumbawigwam(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        // Mumbo spell 9 from the Mumbo pad
         case 0x4B:
-            if (spell == 9 && (s32) actor->unk70_10 < 5) {
-                func_80800B9C_chwumbawigwam(actor, 4);
-                return 1;
+            if (arg2 == 9 && (s32)this->unk70_10 < 5) {
+                func_80800B9C_chwumbawigwam(this, 4);
+                return TRUE;
             }
-            return 0;
+            return FALSE;
+
         case 0x2E:
-            return 1;
+            return TRUE;
+
         case 0xB:
-            flag_setValueFalse(0x9DE);
+            flag_setValueFalse(FLAG3_9DE_UNK);
             return 3;
     }
-    return 0;
+    return FALSE;
 }
 
-int chwumbawigwam_entrypoint_0()
+ActorData* chwumbawigwam_entrypoint_0()
 {
-    return (int) &D_8080116C_chwumbawigwam;
+    return &D_8080116C_chwumbawigwam;
 }
-
-extern void func_80105834();
-extern void func_80107C2C();
-WigwamPosition D_808010E0_chwumbawigwam = {0.0f, 4e+03f, 1.85e+03f};
-u8 D_808010EC_chwumbawigwam[20] = {0x0,  0x13, 0x4, 0x1D, 0x0, 0xA,  0x0,  0x59, 0x0, 0x16,
-                                   0x6D, 0x60, 0x0, 0x1,  0xB, 0xB8, 0x17, 0x70, 0x0, 0x0};
-u8 D_80801100_chwumbawigwam[20] = {0x0,  0x13, 0x4, 0x1E, 0x0, 0xA,  0x1,  0x0,  0x0, 0x16,
-                                   0x6D, 0x60, 0x0, 0x1,  0xB, 0xB8, 0x17, 0x70, 0x0, 0x0};
-u8 D_80801114_chwumbawigwam[68] = {
-    0x0, 0x1D, 0x6,  0xA0, 0x0, 0x1B, 0xFD, 0x44, 0xFD, 0xA8, 0x0, 0x2C, 0xFD, 0x44,
-    0x0, 0x0,  0xFD, 0x44, 0x2, 0xBC, 0x0,  0x0,  0x2,  0xBC, 0x0, 0xE,  0x0,  0x3C,
-    0x0, 0x3C, 0x0,  0x16, 0x4, 0x2,  0x0,  0x27, 0x2,  0xBC, 0x2, 0xBC, 0x3,  0xE8,
-    0x3, 0xE8, 0x0,  0x24, 0x0, 0xC0, 0x1,  0x0,  0x0,  0x2B, 0x5, 0x0,  0x6,  0x0,
-    0x0, 0x4,  0x0,  0x66, 0x0, 0x7,  0x0,  0x3,  0x0,  0x0,  0x0, 0x0};
-u8 D_80801158_chwumbawigwam[20] = {0x0, 0x13, 0x4,  0x1E, 0x0, 0xA,  0x1,  0x0,  0x0, 0x1,
-                                   0xB, 0xB8, 0x17, 0x70, 0x0, 0x16, 0x6D, 0x60, 0x0, 0x0};
-int D_8080116C_chwumbawigwam[21] = {0x158028D,
-                                    0x6F20001,
-                                    0x0,
-                                    (u32) func_80800158_chwumbawigwam,
-                                    (u32) func_80105834,
-                                    (u32) func_80800E04_chwumbawigwam,
-                                    0x7D00000,
-                                    0x0,
-                                    0x0,
-                                    0xC00,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    (u32) func_80800000_chwumbawigwam,
-                                    (u32) func_80107C2C,
-                                    -0x7FFFFBFE,
-                                    (u32) func_80800FEC_chwumbawigwam,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x0};

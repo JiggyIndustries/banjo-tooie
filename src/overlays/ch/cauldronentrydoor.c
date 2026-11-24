@@ -1,113 +1,134 @@
-// Cauldron Keep entrance: an electrified door plus the drawbridge, which lowers once both
-// drawbridge switches have fired and sets the drawbridge-open flag.
 #include "ch/cauldronentrydoor.h"
 
-extern void *actor_getAdditionalMem(Actor *, s32);
-extern int D_80800550_chcauldronentrydoor[];
-extern u8 D_80800520_chcauldronentrydoor[];
-extern s32 timer_reachedZero(f32 *);
-extern s32 rand_percentChance(f32);
-typedef union {
-    s32 word;
-    void *pointer;
-} CauldronEntryDoorPayload;
-extern f32 func_800EC75C(s32, f32 *);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
-extern u8 D_80800534_chcauldronentrydoor[];
-extern u8 D_80800540_chcauldronentrydoor[];
-extern void _chcauldronentrydoor_entrypoint_0(void);
-extern s32 func_800E15CC(s32, f32, f32);
-extern void func_800C9DE4(f32, void (*)(void), s32);
+typedef struct {
+    f32 unk0;   /* 0x18: frames since the drawbridge started opening */
+    f32 angle;  /* 0x1C: 270 closed .. 360 open */
+    f32 speed;  /* 0x20 */
+    f32 unkC;   /* 0x24 */
+    f32 unk10;  /* 0x28: timer (timer_reachedZero) */
+} CauldronEntryDoorData;
 
-// Sets up the door; removes it if the drawbridge is already open.
-void func_80800000_chcauldronentrydoor(s32 actor)
+#define DOOR_DATA(a) ((CauldronEntryDoorData*)((a)->actorData))
+
+void func_808000C8_chcauldronentrydoor(Actor* arg0);
+void func_80800370_chcauldronentrydoor(s32 arg0);
+void func_80800000_chcauldronentrydoor(Actor* arg0);
+s32 func_80800168_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2);
+void func_80800398_chcauldronentrydoor(Actor* arg0);
+void func_808001FC_chcauldronentrydoor(Actor* arg0);
+s32 func_80800274_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2);
+
+u32 D_80800520_chcauldronentrydoor[5] = {0x1305B7, 0xE00F3, 0x10C0019, 0x167FBC, 0};
+s32 D_80800534_chcauldronentrydoor[3] = {0x1304C7, 0x180002, 0};
+u32 D_80800540_chcauldronentrydoor[4] = {0x130507, 0x180002, 0xA008C, 0};
+ActorData D_80800550_chcauldronentrydoor = {817, 917, 0x8ED, 1, NULL, func_808000C8_chcauldronentrydoor, func_80105834, func_80101870,
+    0, 0, 0.0f, 0x58E, 0, {{0, 7168}}, func_80800370_chcauldronentrydoor, func_80108ED0,
+    0, 0x18, func_80800000_chcauldronentrydoor, func_80107C2C, {{-32768, 1024}},
+    func_80800168_chcauldronentrydoor, 0, 0};
+ActorData D_80800598_chcauldronentrydoor = {172, 1183, 0x8EE, 1, NULL, func_80800398_chcauldronentrydoor, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 3072}}, func_80800370_chcauldronentrydoor, NULL, 0, 0,
+    func_808001FC_chcauldronentrydoor, func_80107C2C, {{-32768, 1026}}, func_80800274_chcauldronentrydoor,
+    0, 0};
+
+void func_80800000_chcauldronentrydoor(Actor* arg0)
 {
-    u8 *door_data;
+    f32* temp_s1;
 
-    door_data = actor_getAdditionalMem(actor, 1);
-    if (_chdoormake_entrypoint_4(actor, 1, 0x58E) != 0) {
-        _chdoormake_entrypoint_5(actor, 0x3F800000);
-        _chdoormake_entrypoint_6(actor, 0x40000000);
-        _chdoormake_entrypoint_8(actor, 0xB);
-        _chdoormake_entrypoint_9(actor, 0, 0x56, 0x14);
+    temp_s1 = actor_getAdditionalMem(arg0, 1);
+    if (_chdoormake_entrypoint_4(arg0, 1, 0x58E) != 0)
+    {
+        _chdoormake_entrypoint_5(arg0, 1.0f);
+        _chdoormake_entrypoint_6(arg0, 2.0f);
+        _chdoormake_entrypoint_8(arg0, 0xB);
+        _chdoormake_entrypoint_9(arg0, 0, 0x56, 0x14);
     }
-    func_8010A800(actor, 0);
-    func_80104004(actor, door_data, door_data + 0xC);
-    *(f32 *) ((s8 *) door_data + 0x14) = (f32) (*(f32 *) ((s8 *) door_data + 8) + 40.0f);
-    if (_glcutDll_entrypoint_19(0x5B) != 0) {
-        actor_mark_delete(actor);
-    }
-}
-
-// Shocks the player at the door while flag 0x436 is set.
-void func_808000C8_chcauldronentrydoor(Actor *actor)
-{
-    u8 *door_data;
-    _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_80800520_chcauldronentrydoor);
-    if (timer_reachedZero((f32 *) &actor->actorData[4]))
-        actor_enableCollision(actor);
-    if (actor->unk7C_12 && flag_getValue(0x436) && rand_percentChance(0.2f)) {
-        door_data = actor_getAdditionalMem(actor, 1);
-        _chelectricfence_entrypoint_2(actor, door_data, door_data + 0xC);
-    }
-    _chdoor_entrypoint_0(actor);
-}
-
-s32 func_80800168_chcauldronentrydoor(Actor *actor, s32 msg, CauldronEntryDoorPayload data)
-{
-    s32 raw;
-    f32 shock_pos[3];
-    switch (msg) {
-        case 7:
-            func_800FC6B0(0xE);
-            return _chdoor_entrypoint_1(actor, msg, data.word);
-        case 0x3F:
-            raw = data.word;
-            func_800EC75C(raw, shock_pos);
-            _chelectricfence_entrypoint_1(actor, shock_pos);
-            actor_disableCollision(actor);
-            *(f32 *) (actor->actorData + 4) = 0.2f;
-            return 1;
-        default:
-            return 0;
+    func_8010A800(arg0, 0);
+    func_80104004(arg0, temp_s1, temp_s1 + 3);
+    temp_s1[5] = temp_s1[2] + 40.0f;
+    if (_glcutDll_entrypoint_19(0x5B) != 0)
+    {
+        actor_mark_delete(arg0);
     }
 }
 
-// Drawbridge init: rotation 360 if already open, otherwise 270.
-void func_808001FC_chcauldronentrydoor(Actor *actor)
+void func_808000C8_chcauldronentrydoor(Actor* arg0)
 {
-    *(u16 *) ((char *) actor + 0x6E) = *(u16 *) ((char *) actor + 0x6E) & 0xFE00;
-    *(f32 *) ((char *) actor + 0x18) = 0.0f;
-    if (flag_getValue(0x436, actor) != 0) {
-        *(f32 *) ((char *) actor + 0x1C) = 360.0f;
-    } else {
-        *(f32 *) ((char *) actor + 0x1C) = 270.0f;
+    f32* temp_v0;
+
+    _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800520_chcauldronentrydoor);
+    if (timer_reachedZero(&DOOR_DATA(arg0)->unk10) != 0)
+    {
+        actor_enableCollision(arg0);
     }
-    *(f32 *) ((char *) actor + 0x20) = 0.5f;
-    *(f32 *) ((char *) actor + 0x44) = *(f32 *) ((char *) actor + 0x1C);
+    if (arg0->unk7C_12 && (flag_getValue(FLAG_436_PHYSICAL_CK_DRAWBRIDGE_OPEN) != 0) && (rand_percentChance(0.2f) != 0))
+    {
+        temp_v0 = actor_getAdditionalMem(arg0, 1);
+        _chelectricfence_entrypoint_2(arg0, temp_v0, temp_v0 + 3);
+    }
+    _chdoor_entrypoint_0(arg0);
 }
 
-// Messages 0x68..0x6B carry two 2-bit switch states; when both are set the drawbridge opens.
-s32 func_80800274_chcauldronentrydoor(Actor *actor, s32 msg, s32 data)
+s32 func_80800168_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2)
 {
-    s32 state;
-    s32 mask;
+    f32 pad;
+    f32 sp20[3];
 
-    if (msg == 0x95) {
-        actor->rotation[0] = *(f32 *) &actor->actorData[1];
+    switch (arg1)
+    {
+    case 7:
+        func_800FC6B0(0xE);
+        return _chdoor_entrypoint_1(arg0, arg1, arg2);
+    case 0x3F:
+        /* arg2 is the message payload, a float or an int */
+        func_800EC75C(*(s32*)&arg2, sp20);
+        _chelectricfence_entrypoint_1(arg0, sp20);
+        actor_disableCollision(arg0);
+        DOOR_DATA(arg0)->unk10 = 0.2f;
         return 1;
     }
-    if (flag_getValue(0x436)) {
+    return 0;
+}
+
+void func_808001FC_chcauldronentrydoor(Actor* arg0)
+{
+    arg0->unk6C_0 = 0;
+    DOOR_DATA(arg0)->unk0 = 0.0f;
+    if (flag_getValue(FLAG_436_PHYSICAL_CK_DRAWBRIDGE_OPEN) != 0)
+    {
+        DOOR_DATA(arg0)->angle = 360.0f;
+    }
+    else
+    {
+        DOOR_DATA(arg0)->angle = 270.0f;
+    }
+    DOOR_DATA(arg0)->speed = 0.5f;
+    arg0->rotation[0] = DOOR_DATA(arg0)->angle;
+}
+
+s32 func_80800274_chcauldronentrydoor(Actor* arg0, s32 arg1, s32 arg2)
+{
+    s32 temp_v1;
+    s32 var_v0;
+
+    if (arg1 == 0x95)
+    {
+        arg0->rotation[0] = DOOR_DATA(arg0)->angle;
+        return 1;
+    }
+    if (flag_getValue(FLAG_436_PHYSICAL_CK_DRAWBRIDGE_OPEN) != 0)
+    {
         return 0;
     }
-    if (msg >= 0x68 && msg < 0x6C) {
-        state = msg - 0x68;
-        mask = state & 2 ? 2 : 1;
-        actor->unk6C_0 = (actor->unk6C_0 & (3 - mask)) + ((state & 1) * mask);
-        if (actor->unk6C_0 == 3) {
-            flag_setValueTrue(0x436);
-            _capod_entrypoint_13(actor->unk0, 0, 4, 16);
-            func_800FC6B0(14);
+    if ((arg1 >= 0x68) && (arg1 < 0x6C))
+    {
+        temp_v1 = arg1 - 0x68;
+        var_v0 = (temp_v1 & 2) ? 2 : 1;
+        arg0->unk6C_0 = (arg0->unk6C_0 & (3 - var_v0)) + ((temp_v1 & 1) * var_v0);
+        if (arg0->unk6C_0 == 3)
+        {
+            flag_setValueTrue(FLAG_436_PHYSICAL_CK_DRAWBRIDGE_OPEN);
+            _capod_entrypoint_13(arg0->unk0, NULL, 4, 0x10);
+            func_800FC6B0(0xE);
         }
         return 1;
     }
@@ -117,99 +138,52 @@ s32 func_80800274_chcauldronentrydoor(Actor *actor, s32 msg, s32 data)
 void func_80800370_chcauldronentrydoor(s32 arg0)
 {
 }
-
-void chcauldronentrydoor_entrypoint_0()
+void chcauldronentrydoor_entrypoint_0(s32 arg0)
 {
-    func_800E1720();
+    func_800E1720(arg0);
 }
 
-// Drawbridge: short delay, then lowers with accelerating speed, sound and screen shake.
-void func_80800398_chcauldronentrydoor(Actor *actor)
+void func_80800398_chcauldronentrydoor(Actor* arg0)
 {
-    f32 speed;
-
-    if (actor->unk6C_0 == 3) {
-        switch (actor->unk70_10) {
-            case 1:
-                *(f32 *) &actor->actorData[0] += 1.0f;
-                if (*(f32 *) &actor->actorData[0] > 25.0f)
-                    func_80101FDC(actor, 2);
-                break;
-            case 2:
-                if (*(f32 *) &actor->actorData[1] < 360.0f) {
-                    speed = *(f32 *) &actor->actorData[2];
-                    *(f32 *) &actor->actorData[1] += speed;
-                    *(f32 *) &actor->actorData[2] = speed * 1.16f;
-                    if (*(f32 *) &actor->actorData[1] > 360.0f)
-                        *(f32 *) &actor->actorData[1] = 360.0f;
-                    _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
-                                                    D_80800540_chcauldronentrydoor);
-                } else {
-                    func_80101FDC(actor, 3);
-                    _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                     D_80800534_chcauldronentrydoor);
-                    func_800C9DE4(0.7f, _chcauldronentrydoor_entrypoint_0,
-                                  func_800E15CC(0, 20.0f, 1.0f));
+    if (arg0->unk6C_0 == 3)
+    {
+        switch (arg0->unk70_10)
+        {
+        case 1:
+            DOOR_DATA(arg0)->unk0 += 1.0f;
+            if (DOOR_DATA(arg0)->unk0 > 25.0f)
+            {
+                func_80101FDC(arg0, 2);
+            }
+            break;
+        case 2:
+            if (DOOR_DATA(arg0)->angle < 360.0f)
+            {
+                DOOR_DATA(arg0)->angle += DOOR_DATA(arg0)->speed;
+                DOOR_DATA(arg0)->speed *= 1.16f;
+                if (DOOR_DATA(arg0)->angle > 360.0f)
+                {
+                    DOOR_DATA(arg0)->angle = 360.0f;
                 }
+                _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800540_chcauldronentrydoor);
+            }
+            else
+            {
+                func_80101FDC(arg0, 3);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800534_chcauldronentrydoor);
+                func_800C9DE4(0.7f, (u32*)_chcauldronentrydoor_entrypoint_0, func_800E15CC(0, 20.0f, 1.0f));
+            }
+            break;
         }
     }
-    actor->rotation[0] = *(f32 *) &actor->actorData[1];
+    arg0->rotation[0] = DOOR_DATA(arg0)->angle;
 }
 
-int chcauldronentrydoor_entrypoint_1()
+ActorData* chcauldronentrydoor_entrypoint_1()
 {
-    return (int) &D_80800550_chcauldronentrydoor;
+    return &D_80800550_chcauldronentrydoor;
 }
-
-int chcauldronentrydoor_entrypoint_2(void)
+ActorData* chcauldronentrydoor_entrypoint_2()
 {
-    extern int D_80800598_chcauldronentrydoor[];
     return &D_80800598_chcauldronentrydoor;
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-u8 D_80800520_chcauldronentrydoor[20] = {0x0, 0x13, 0x5, 0xB7, 0x0,  0xE,  0x0, 0xF3, 0x1, 0xC,
-                                         0x0, 0x19, 0x0, 0x16, 0x7F, 0xBC, 0x0, 0x0,  0x0, 0x0};
-u8 D_80800534_chcauldronentrydoor[12] = {0x0, 0x13, 0x4, 0xC7, 0x0, 0x18,
-                                         0x0, 0x2,  0x0, 0x0,  0x0, 0x0};
-u8 D_80800540_chcauldronentrydoor[16] = {0x0, 0x13, 0x5, 0x7,  0x0, 0x18, 0x0, 0x2,
-                                         0x0, 0xA,  0x0, 0x8C, 0x0, 0x0,  0x0, 0x0};
-int D_80800550_chcauldronentrydoor[18] = {0x3310395,
-                                          0x8ED0001,
-                                          0x0,
-                                          (u32) func_808000C8_chcauldronentrydoor,
-                                          (u32) func_80105834,
-                                          (u32) func_80101870,
-                                          0x0,
-                                          0x0,
-                                          0x58E0000,
-                                          0x1C00,
-                                          (u32) func_80800370_chcauldronentrydoor,
-                                          (u32) func_80108ED0,
-                                          0x18,
-                                          (u32) func_80800000_chcauldronentrydoor,
-                                          (u32) func_80107C2C,
-                                          -0x7FFFFC00,
-                                          (u32) func_80800168_chcauldronentrydoor,
-                                          0x0};
-int D_80800598_chcauldronentrydoor[18] = {0xAC049F,
-                                          0x8EE0001,
-                                          0x0,
-                                          (u32) func_80800398_chcauldronentrydoor,
-                                          (u32) func_80105834,
-                                          (u32) func_80101870,
-                                          0x0,
-                                          0x0,
-                                          0x0,
-                                          0xC00,
-                                          (u32) func_80800370_chcauldronentrydoor,
-                                          0x0,
-                                          0x0,
-                                          (u32) func_808001FC_chcauldronentrydoor,
-                                          (u32) func_80107C2C,
-                                          -0x7FFFFBFE,
-                                          (u32) func_80800274_chcauldronentrydoor,
-                                          0x0};

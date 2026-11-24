@@ -1,7 +1,6 @@
-// Radar HUD of the multiplayer first-person shooter: per viewport, a background sprite and
-// blips for the other players, placed relative to the viewer's facing.
 #include "common.h"
-#include "overlays/ba/playerstate.h"
+
+#include "ba/playerstate.h"
 
 #define SCRADAR_SET_CYCLE_TYPE(pkt, type)                                                          \
     {                                                                                              \
@@ -10,10 +9,9 @@
                        _SHIFTL(2 - 1, 0, 8);                                                       \
         _g->words.w1 = (unsigned int) type;                                                        \
     }
-
 #define SCRADAR_FOG_COLOR(pkt, r, g, b, a) \
 gDPSetColor(pkt, G_SETFOGCOLOR, _SHIFTL(r, 24, 8) | _SHIFTL(g, 16, 8) | _SHIFTL(a, 0, 8) | _SHIFTL(b, 8, 8))
-    #define SCRADAR_TEXTURE_RECT(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) \
+#define SCRADAR_TEXTURE_RECT(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) \
 { \
         Gfx *_g = (Gfx *)pkt; \
         _g->words.w0 = _SHIFTL(G_TEXRECT, 24, 8) | _SHIFTL(xh, 12, 12) | _SHIFTL(yh, 0, 12); \
@@ -21,7 +19,6 @@ gDPSetColor(pkt, G_SETFOGCOLOR, _SHIFTL(r, 24, 8) | _SHIFTL(g, 16, 8) | _SHIFTL(
         gImmp1(pkt, 0xE1, _SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16)); \
         gImmp1(pkt, 0xF1, _SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16)); \
 }
-
 extern PlayerState *character_getPlayerState(u32);
 typedef struct {
     u8 pad_0[4];
@@ -43,8 +40,6 @@ typedef struct {
     RadarIcon211 friends[6];
     RadarIcon211 enemies[8];
 } RadarView211;
-extern s16 D_80800E30_scradar[];
-extern u8 D_80800E3C_scradar[][2];
 extern void character_getCoords(s32, f32 *);
 extern f32 func_800F5F24(u32);
 typedef struct {
@@ -62,6 +57,18 @@ extern f32 ml_normalizeAngle_f(f32);
 extern f32 ml_sin2f(f32);
 extern f32 func_80013788();
 extern f32 func_800F0DC0(f32, f32);
+
+void func_80800000_scradar();
+s32 func_8080074C_scradar(u8 *output, u8 r, u8 g, u8 b);
+s32 func_80800768_scradar(u32 player);
+void func_808007D4_scradar(RadarBlip *blip, f32 *viewer_pos, f32 viewer_angle);
+void scradar_entrypoint_0(void);
+void scradar_entrypoint_1(Gfx **gfx);
+
+RadarView211 B_80800E50_scradar[4];
+s16 D_80800E30_scradar[6] = {0xB81, 0xB81, 0xB81, 0xB81, 0xB84, 0xB83};
+u8 D_80800E3C_scradar[10][2] = {0x40, 0x60, 0x40, 0x60, 0x40, 0x60, 0x40, 0x60, 0x60, 0x80,
+                                0x70, 0x90, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0};
 
 // Draws one blip (cross, dot, blinking cross, arrow with height marker) by kind.
 void func_80800000_scradar(gfx, origin, blip) Gfx **gfx;
@@ -211,8 +218,6 @@ void func_808007D4_scradar(RadarBlip *blip, f32 *viewer_pos, f32 viewer_angle)
     blip->height = value;
 }
 
-RadarView211 B_80800E50_scradar[4];
-
 // Builds per-viewport blip lists (friendly up to 6, others up to 8).
 void scradar_entrypoint_0(void)
 {
@@ -332,7 +337,3 @@ void scradar_entrypoint_1(Gfx **gfx)
     gDPPipeSync((*gfx)++);
     SCRADAR_SET_CYCLE_TYPE((*gfx)++, G_CYC_2CYCLE);
 }
-
-s16 D_80800E30_scradar[6] = {0xB81, 0xB81, 0xB81, 0xB81, 0xB84, 0xB83};
-u8 D_80800E3C_scradar[10][2] = {0x40, 0x60, 0x40, 0x60, 0x40, 0x60, 0x40, 0x60, 0x60, 0x80,
-                                0x70, 0x90, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0};

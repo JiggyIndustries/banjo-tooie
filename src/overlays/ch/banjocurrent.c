@@ -1,71 +1,60 @@
-// Probably a water-current actor with two kinds: one moves the player along the texture flow of
-// the floor triangle, the other pushes the player outward from the map origin in waves.
-#include "common.h"
+#include "ch/banjocurrent.h"
 
-extern void *D_808007D0_chbanjocurrent;
-extern void ml_vec3s_to_vec3f(f32 *, void *);
-extern int D_80800818_chbanjocurrent[];
-extern s32 character_getActiveIndex(void);
-extern f32 func_800F5E7C(u32);
-extern f32 func_800F5F7C(u32);
-extern f32 func_80013A7C(f32);
-extern f32 time_getDelta(void);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void ml_vec3f_subtract(f32 *, f32 *);
-extern void ml_vec3f_cross_product(f32 *, f32 *, f32 *);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern void ml_vec3f_translate_scale(f32 *, f32 *, f32);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern f32 func_800136D0(f32);
-extern f32 func_800137D4(f32);
-extern f32 func_80013788(void);
-extern void *func_800F5E50(s32);
-extern void func_80102EC0(), func_80107C2C(), func_8010A730();
+void func_808001D0_chbanjocurrent(Actor *actor);
+void func_808005F4_chbanjocurrent(Actor *actor);
 
-// Whether the active player may be affected by the current.
-// Matching: the missing return leaves the call's result in v0.
-int func_80800000_chbanjocurrent()
+ActorData D_808007D0_chbanjocurrent = {344, 465, 0, 2, NULL, func_808001D0_chbanjocurrent, func_80102EC0, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
+    9730}}, NULL, 0, 0};
+ActorData D_80800818_chbanjocurrent = {344, 470, 0, 1, NULL, func_808005F4_chbanjocurrent, func_80102EC0, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
+    9730}}, NULL, 0, 0};
+
+s32 func_80800000_chbanjocurrent()
 {
-    func_800F4C24(character_getActiveIndex());
+    return func_800F4C24(character_getActiveIndex());
 }
 
-int chbanjocurrent_entrypoint_0()
+ActorData* chbanjocurrent_entrypoint_0()
 {
-    return (int) &D_808007D0_chbanjocurrent;
+    return &D_808007D0_chbanjocurrent;
 }
 
-// Rotates three words left.
-void func_80800034_chbanjocurrent(void *words)
+void func_80800034_chbanjocurrent(s32 order[3])
 {
     s32 temp;
-    temp = *(s32 *) ((char *) words + 4);
-    *(s32 *) ((char *) words + 4) = *(s32 *) ((char *) words + 8);
-    *(s32 *) ((char *) words + 8) = *(s32 *) ((char *) words + 0);
-    *(s32 *) ((char *) words + 0) = temp;
+
+    temp = order[1];
+    order[1] = order[2];
+    order[2] = order[0];
+    order[0] = temp;
 }
 
-// Reads a triangle's vertex positions and UVs from the map model and sorts the vertex order by U.
-void func_80800050_chbanjocurrent(u16 *vert_idx, f32 (*pos)[3], f32 (*uv)[2], s32 *order)
+void func_80800050_chbanjocurrent(BanjoCurrentTri* tri, f32 positions[3][3], f32 uv[3][2], s32 order[3])
 {
-    s32 model;
-    u8 *verts;
-    u8 *vert;
+    void* model;
+    Vtx* verts;
+    Vtx* vtx;
     s32 i;
+
     model = func_800BEB28(1);
-    if (!model)
+    if (model == NULL) {
         model = func_800BEB28(0);
-    verts = (u8 *) func_800B2840(model) + 0x18;
-    for (i = 0; i != 3; i++) {
-        vert = verts + vert_idx[i] * 0x10;
-        ml_vec3s_to_vec3f(pos[i], vert);
-        uv[i][0] = *(s16 *) (vert + 8);
-        uv[i][1] = *(s16 *) (vert + 10);
+    }
+    verts = (Vtx*)(func_800B2840(model) + 0x18);
+    for (i = 0; i < 3; i++) {
+        vtx = &verts[tri->vtxIndex[i]];
+        ml_vec3s_to_vec3f(positions[i], vtx->v.ob);
+        uv[i][0] = vtx->v.tc[0];
+        uv[i][1] = vtx->v.tc[1];
         order[i] = i;
     }
-    if (uv[order[2]][0] <= uv[order[1]][0])
+    if (uv[order[2]][0] <= uv[order[1]][0]) {
         func_80800034_chbanjocurrent(order);
-    if (uv[order[2]][0] <= uv[order[1]][0])
+    }
+    if (uv[order[2]][0] <= uv[order[1]][0]) {
         func_80800034_chbanjocurrent(order);
+    }
 }
 
 // Kind 1: moves the player along the texture flow of its floor triangle.
@@ -137,31 +126,28 @@ void func_808001D0_chbanjocurrent(Actor *actor)
     }
 }
 
-int chbanjocurrent_entrypoint_1()
+ActorData* chbanjocurrent_entrypoint_1()
 {
-    return (int) &D_80800818_chbanjocurrent;
+    return &D_80800818_chbanjocurrent;
 }
 
-// Sine-wave magnitude (returned) and horizontal direction (out_xz) of the radial push.
-f32 func_80800514_chbanjocurrent(f32 *offset, f32 *out_xz, f32 phase)
+f32 func_80800514_chbanjocurrent(f32 vec[3], f32 out[2], f32 offset)
 {
     f32 dist;
-    f32 wave;
-    f32 speed;
+    f32 ret;
     f32 scale;
 
-    dist = ml_vec3f_magnitude(offset);
-    wave = func_800137D4(func_800136D0((dist - phase) * 0.015707964f)) * 20.0f;
-    speed = func_80013788() * 20.0f * 0.015707964f;
+    dist = ml_vec3f_magnitude(vec);
+    ret = func_800137D4(func_800136D0((dist - offset) * 0.015707964f)) * 20.0f;
+    scale = ml_cos2f() * 20.0f * 0.015707964f;
     if (dist != 0.0f) {
-        scale = speed / dist;
-        out_xz[0] = offset[0] * scale;
-        out_xz[1] = offset[2] * scale;
+        out[0] = vec[0] * (scale / dist);
+        out[1] = vec[2] * (scale / dist);
     } else {
-        out_xz[0] = offset[0] * speed;
-        out_xz[1] = offset[2] * speed;
+        out[0] = vec[0] * scale;
+        out[1] = vec[2] * scale;
     }
-    return wave;
+    return ret;
 }
 
 // Kind 2: pushes the player radially from the map origin with a travelling sine wave.
@@ -200,43 +186,3 @@ void func_808005F4_chbanjocurrent(Actor *actor)
         func_800907C0(pos);
     }
 }
-
-// TU-NOTE: .data is defined here in C. The tables hold pointers to functions of this file, and
-// IDO's assembler schedules some of them differently unless the tables are in the same unit.
-// D_80800818_chbanjocurrent is declared as int[] to match the object.
-void *D_808007D0_chbanjocurrent =(void *) 0x015801D1;
-static u32 D_808007D0_chbanjocurrent_rest[17] = {0x2,
-                                                 0x0,
-                                                 (u32) func_808001D0_chbanjocurrent,
-                                                 (u32) func_80102EC0,
-                                                 (u32) func_8010A730,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0,
-                                                 (u32) func_80107C2C,
-                                                 0x80002602,
-                                                 0x0,
-                                                 0x0};
-int D_80800818_chbanjocurrent[18] = {0x15801D6,
-                                     0x1,
-                                     0x0,
-                                     (u32) func_808005F4_chbanjocurrent,
-                                     (u32) func_80102EC0,
-                                     (u32) func_8010A730,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFD9FE,
-                                     0x0,
-                                     0x0};

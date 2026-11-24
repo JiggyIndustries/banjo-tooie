@@ -1,8 +1,6 @@
-// Node/spline cutscene camera of the pod system: builds a camera spline from camera-database
-// nodes, advances it with game or intro time, optionally looks at an actor, reports end events.
 #include "common.h"
-extern void _susplinet_entrypoint_11(void *, f32);
 
+extern void _susplinet_entrypoint_11(void *, f32);
 extern s32 func_8001B754(s16);
 extern void ml_vec3f_apply_scale(f32 *, f32);
 typedef struct {
@@ -712,7 +710,7 @@ case 3:
     return result;
     }
 
-    s32 ncpoducam_entrypoint_8(PodCameraState *cam, s32 arg)
+s32 ncpoducam_entrypoint_8(PodCameraState *cam, s32 arg)
     {
         switch ((*(PodCameraState **) &cam)->kind) { // Matching: the cast through &cam is needed for the match.
             case 8:
@@ -724,7 +722,7 @@ case 3:
         return 0;
     }
 
-    s32 ncpoducam_entrypoint_9(u8 *cam, f32 t)
+s32 ncpoducam_entrypoint_9(u8 *cam, f32 t)
     {
         void *spline;
 
@@ -740,7 +738,7 @@ case 3:
         return 0;
     }
 
-    f32 ncpoducam_entrypoint_10(u8 *cam)
+f32 ncpoducam_entrypoint_10(u8 *cam)
     {
         switch (cam[0x60]) {
             case 8:
@@ -753,7 +751,7 @@ case 3:
         }
     }
 
-    int ncpoducam_entrypoint_11(s32 cam[3])
+int ncpoducam_entrypoint_11(s32 cam[3])
     {
         ml_vec3f_copy(&cam[15]);
     }

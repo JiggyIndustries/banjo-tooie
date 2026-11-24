@@ -1,145 +1,83 @@
-// Probably the camera sway component: smooths a lateral offset from the player's turn relative to
-// the camera heading, and holds a rotation override and a scale factor.
 #include "core2/1EEF790.h"
 
-// Camera sway component. State at camera+0x04, size 0x5C.
-f32 func_800FF060(f32 param_0, f32 *param_1, f32 param_2, f32 param_3, f32 param_4, f32 param_5);
-f32 mlAbsF(f32 param_0);
-extern void func_800F2388();
-extern f32 func_800F22EC(f32 *);
-extern f32 time_getDelta(void);
-typedef struct {
-    u8 pad_0[0x28];
-    f32 ref_yaw;
-    u8 has_ref_yaw;
-    u8 pad_2D;
-    s16 enabled;
-    f32 pad_30;
-    f32 offset;
-    f32 pad_38;
-    f32 offset_vel;
-    f32 target;
-    f32 override_target;
-    u8 override_set;
-    u8 pad_49[3];
-    f32 speed_2d;
-    f32 pos_2d[2];
-    f32 scale;
-} Sway116218;
-typedef struct {
-    s32 pad_0;
-    Sway116218 *sway;
-} State116218;
-extern s32 func_80110840(State116218 *);
-extern f32 func_800F5F50(s32);
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 ml_cosf(f32);
-extern f32 func_800137C4(void);
-void func_80116218();
-
-// Camera sway/offset component.
-// Component size.
-s32 func_80115EA0()
+s32 func_80115EA0() 
 {
     return 0x5C;
 }
 
-// Scalar and 2D damped approach helpers, vec3 zero.
-// Spring *value toward target; snaps and zeroes velocity on overshoot.
-void func_80115EA8(f32 target, f32 *value, f32 *velocity, f32 unk_3, f32 unk_4, f32 unk_5)
+void func_80115EA8(f32 target, f32* cur, f32* arg2, f32 arg3, f32 arg4, f32 arg5)
 {
     f32 diff;
-    f32 dist;
+    f32 absDiff;
     f32 step;
 
-    diff = target - *value;
-    dist = mlAbsF(diff);
-    if (0.001f < dist) {
-        step = func_800FF060(diff, velocity, unk_4, unk_5, unk_3, time_getDelta());
-        if (dist < mlAbsF(step)) {
-            *velocity = 0.0f;
-            *value = target;
-            return;
+    diff = target - *cur;
+    absDiff = mlAbsF(diff);
+    if (absDiff > 0.001f) {
+        step = func_800FF060(diff, arg2, arg4, arg5, arg3, time_getDelta());
+        if (absDiff < mlAbsF(step)) {
+            *arg2 = 0.0f;
+            *cur = target;
+        } else {
+            *cur += step;
         }
-        *value += step;
-        return;
-    }
-    *velocity = 0.0f;
-    *value = target;
-}
-
-// Matching: K&R parameter list, chained store and missing return are needed for the match.
-int func_80115F98(vec)
-f32 vec[3];
-{
-    f32 zero = 0.0;
-    vec[1] = (vec[2] = zero);
-    vec[0] = zero;
-}
-
-void func_80115FB0(u8 *camera)
-{
-    f32 zero;
-    u8 *sway;
-
-    func_80115F98(*(u8 **) ((s8 *) camera + 4), camera);
-    func_80115F98(*(u8 **) ((s8 *) camera + 4) + 0x14, camera);
-    // Matching: reading the zero back through the pointer is needed for the match.
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 4) + 0x4C) = 0.0f;
-    sway = *(u8 **) ((s8 *) camera + 4);
-    zero = *(f32 *) ((s8 *) sway + 0x4C);
-    *(f32 *) ((s8 *) sway + 0x54) = zero;
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 4) + 0x50) = zero;
-    *(s16 *) ((s8 *) *(u8 **) ((s8 *) camera + 4) + 0x2E) = 0;
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 4) + 0x58) = 1.0f;
-}
-
-void func_80116024(u8 *camera)
-{
-    func_80116218();
-    *(u8 *) ((u8 *) *(s8 **) ((char *) camera + 4) + 0x2C) = 0;
-}
-
-void func_80116050(u8 *camera, f32 amount)
-{
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 4) + 4) = amount;
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 4) + 0x18) = (f32) (amount * 0.5f);
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 4) + 0x40) = amount;
-}
-
-void func_8011607C(void *camera, s32 enabled)
-{
-    ((s16 *) *(void **) ((char *) camera + 0x4))[23] = enabled;
-}
-
-void func_80116088(u8 *camera, s32 unk_1)
-{
-    s8 pad[8];
-    s32 unk_0;
-
-    func_801107B0(camera, &unk_0);
-    if (func_800F1E6C(&unk_0, unk_1, *(u8 **) (camera + 4) + 0x28) != 0) {
-        (*(u8 **) (camera + 4))[0x2C] = 1;
+    } else {
+        *arg2 = 0.0f;
+        *cur = target;
     }
 }
 
-// Set the rotation override value.
-void func_801160DC(PlayerState *camera, f32 value)
+void func_80115F98(f32* arg0)
 {
-    u8 *sway;
-    char *flag_ptr;
-    u8 *sway_copy;
-    *(f32 *) (char *) (*(u8 **) ((char *) camera + 4) + 0x20) = value;
-    sway = *(u8 **) ((char *) camera + 4);
-    *(f32 *) ((char *) sway + 0xC) = (f32) *(f32 *) ((char *) sway + 0x20);
-    *(u8 *) (char *) (*(u8 **) ((char *) camera + 4) + 0x24) = 1U;
-    // Matching: `if (1)` block is needed for the match.
-    if (1) {
-        sway_copy = *(u8 **) ((char *) camera + 4);
-        *(u8 *) (flag_ptr = (char *) sway_copy + 0x10) = (u8) *(u8 *) ((char *) sway_copy + 0x24);
-        *(f32 *) (char *) (*(u8 **) ((char *) camera + 4) + 0x44) = value;
-        *(char *) (*(u8 **) ((char *) camera + 4) + 0x48) = 1;
+    arg0[0] = arg0[1] = arg0[2] = 0.0f;
+}
+
+void func_80115FB0(PlayerState* self)
+{
+    func_80115F98(self->ncUnk4->unk0);
+    func_80115F98(self->ncUnk4->unk14);
+    self->ncUnk4->unk4C = 0.0f;
+    self->ncUnk4->unk50[0] = self->ncUnk4->unk50[1] = self->ncUnk4->unk4C;
+    self->ncUnk4->unk2E = 0;
+    self->ncUnk4->unk58 = 1.0f;
+}
+
+void func_80116024(PlayerState* self, f32* arg1)
+{
+    func_80116218(self, arg1);
+    self->ncUnk4->unk2C = FALSE;
+}
+
+void func_80116050(PlayerState* self, f32 arg1)
+{
+    self->ncUnk4->unk0[1] = arg1;
+    self->ncUnk4->unk14[1] = arg1 * 0.5f;
+    self->ncUnk4->unk40 = arg1;
+}
+
+void func_8011607C(PlayerState* self, s32 arg1)
+{
+    self->ncUnk4->unk2E = arg1;
+}
+
+void func_80116088(PlayerState* self, f32* arg1)
+{
+    f32 pos[3];
+
+    func_801107B0(self, pos);
+    if (func_800F1E6C(pos, arg1, &self->ncUnk4->unk28)) {
+        self->ncUnk4->unk2C = TRUE;
     }
+}
+
+void func_801160DC(PlayerState* self, f32 arg1)
+{
+    self->ncUnk4->unk20 = arg1;
+    self->ncUnk4->unkC = self->ncUnk4->unk20;
+    self->ncUnk4->unk24 = TRUE;
+    self->ncUnk4->unk10 = self->ncUnk4->unk24;
+    self->ncUnk4->unk44 = arg1;
+    self->ncUnk4->unk48 = TRUE;
 }
 
 // 2D version of the spring approach.
@@ -167,37 +105,40 @@ void func_80116120(f32 *target, f32 *value, f32 *velocity, f32 unk_3, f32 unk_4,
     *velocity = 0.0f;
 }
 
-// Smooth the sway offset and apply it to the camera rotation.
-void func_80116218(State116218 *camera, f32 *rot)
+void func_80116218(PlayerState* self, f32* arg1)
 {
-    f32 yaw;
-    f32 value;
-    f32 sin_yaw;
-    f32 dir[3];
-    yaw = camera->sway->has_ref_yaw ? camera->sway->ref_yaw
-                                        : func_800F5F50(func_80110840(camera));
-    yaw = ml_normalizeAngle_f(rot[1] - yaw + 180.0f);
-    if (camera->sway->enabled) {
-        if (camera->sway->override_set)
-            value = camera->sway->override_target;
-        else
-            value = camera->sway->target;
-    } else
-        value = 0.0f;
-    func_80115EA8(value, &camera->sway->offset, &camera->sway->offset_vel, 20.0f, 40.0f,
-                  -10.0f);
-    sin_yaw = ml_cosf(yaw);
-    value = func_800137C4();
-    dir[0] = -value * camera->sway->offset;
-    dir[1] = sin_yaw * camera->sway->offset;
-    func_80116120(dir, camera->sway->pos_2d, &camera->sway->speed_2d, 20.0f, 40.0f,
-                  -10.0f);
-    rot[0] += camera->sway->scale * (camera->sway->pos_2d[1] * 0.5f);
-    rot[1] += camera->sway->scale * camera->sway->pos_2d[0];
-    camera->sway->override_set = 0;
+    f32 angle;
+    f32 target;
+    f32 cosine;
+    f32 delta[3];
+
+    if (self->ncUnk4->unk2C) {
+        angle = self->ncUnk4->unk28;
+    } else {
+        angle = func_800F5F50(func_80110840(self));
+    }
+    angle = ml_normalizeAngle_f(arg1[1] - angle + 180.0f);
+    if (self->ncUnk4->unk2E) {
+        if (self->ncUnk4->unk48) {
+            target = self->ncUnk4->unk44;
+        } else {
+            target = self->ncUnk4->unk40;
+        }
+    } else {
+        target = 0.0f;
+    }
+    func_80115EA8(target, &self->ncUnk4->unk34, &self->ncUnk4->unk3C, 20.0f, 40.0f, -10.0f);
+    cosine = ml_cosf(angle);
+    delta[0] = -ml_sinf() * self->ncUnk4->unk34;
+    delta[1] = self->ncUnk4->unk34 * cosine;
+    func_80116120(delta, self->ncUnk4->unk50, &self->ncUnk4->unk4C, 20.0f, 40.0f, -10.0f);
+    arg1[0] += self->ncUnk4->unk58 * (self->ncUnk4->unk50[1] * 0.5f);
+    arg1[1] += self->ncUnk4->unk58 * self->ncUnk4->unk50[0];
+    self->ncUnk4->unk48 = FALSE;
 }
 
-func_801163A0(s32 camera, f32 scale)
+void func_801163A0(PlayerState* self, f32 arg1)
 {
-    *(f32 *) (*(s32 *) (camera + 0x4) + 0x58) = scale;
+    self->ncUnk4->unk58 = arg1;
 }
+

@@ -1,127 +1,140 @@
-// Most likely the heavy sliding door in Grunty Industries leading to the basement: it opens
-// via a cutscene once the electromagnet flag is set and remembers that it is open.
-#include "common.h"
+#include "ch/bosskogsdoor.h"
 
-extern int D_80800918_chbosskogsdoor[];
 typedef struct {
-    u8 pad0[0x74];
-    u8 unk74_7 : 1;
-    u8 unk74_6 : 1;
-    u8 unk74_0 : 6;
-} BossKogsDoor;
-extern int D_808009EC_chbosskogsdoor[];
-extern s32 D_808008B0_chbosskogsdoor[];
-extern u8 D_8080090C_chbosskogsdoor[];
-extern u8 D_80800904_chbosskogsdoor[];
-extern u8 D_808008F8_chbosskogsdoor[];
-extern u8 D_808008E8_chbosskogsdoor[];
-extern f32 time_getDelta(void);
-extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
-extern s32 timer_reachedValueInc(f32 *, f32);
-extern f32 func_80103EF4(Actor *);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern s32 D_80800988_chbosskogsdoor[];
-extern s32 D_80800994_chbosskogsdoor[];
-extern s32 D_808009A0_chbosskogsdoor[];
-extern s32 D_808009B0_chbosskogsdoor[];
-extern s32 func_80101E14(Actor *, f32);
-extern f32 func_80101F24(Actor *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+} BossKogsDoorData;
 
-void func_80800000_chbosskogsdoor(Actor *door)
-{
-    if (flag_getValue(0x1B8)) {
-        door->unk58 = door->unk74_7 / 10.0f;
-        func_80101FDC(door, 9);
-    } else
-        door->unk58 = 0.0f;
-    ((f32 *) door->actorData)[7] = door->position[1];
-}
+#define DOOR_DATA(a) ((BossKogsDoorData*)((a)->actorData))
 
-void func_80800090_chbosskogsdoor(Actor *door)
+void func_80800090_chbosskogsdoor(Actor* arg0);
+void func_80800000_chbosskogsdoor(Actor* arg0);
+s32 func_80800458_chbosskogsdoor(Actor* arg0, s32 arg1, s32 arg2);
+void func_80800544_chbosskogsdoor(Actor* arg0);
+void func_808004F4_chbosskogsdoor(Actor* arg0);
+s32 func_80800714_chbosskogsdoor(Actor* arg0, s32 arg1, s32 arg2);
+
+s32 D_808008B0_chbosskogsdoor[14] = {0x1D09CD, 0x1BFC18, 0xFCE0002D, 0x12C0190, 0x161100, 0x180000, 0x41E00, 0x23000022,
+    0x400059, 0x190033, 0x150000, 0xCC002B, 0x800080, 0};
+u32 D_808008E8_chbosskogsdoor[4] = {0x130528, 0xA00C0, 0x100C8, 0x17700000};
+s32 D_808008F8_chbosskogsdoor[3] = {0x1304A0, 0xA0099, 0};
+s32 D_80800904_chbosskogsdoor[2] = {0x1304CE, 0};
+u32 D_8080090C_chbosskogsdoor[3] = {0x1304E2, 0xA0066, 0};
+ActorData D_80800918_chbosskogsdoor = {280, 1021, 0x880, 1, NULL, func_80800090_chbosskogsdoor, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chbosskogsdoor,
+    func_80107C2C, {{-32760, 1026}}, func_80800458_chbosskogsdoor, 0, 0};
+u32 D_80800960_chbosskogsdoor[10] = {0x0,      0x0,        0x3F000000, 0xD40044,   0x3F800000,
+                                     0xD40042, 0x3F000000, 0xD40084,   0x3F000000, 0xD40084};
+s32 D_80800988_chbosskogsdoor[3] = {0x130456, 0xA00CC, 0};
+s32 D_80800994_chbosskogsdoor[3] = {0x13051B, 0xA0080, 0};
+s32 D_808009A0_chbosskogsdoor[4] = {0x13051C, 0xA0133, 0x100C8, 0x17700000};
+s32 D_808009B0_chbosskogsdoor[15] = {0x1D09C9, 0x2B0200, 0x3000022, 0x1000180, 0x3000400, 0x150000, 0x33000D, 0x640019,
+    7, 0x2CFFEC, 0x140014, 0x140028, 0x140020, 0x826E6080, 0};
+ActorData D_808009EC_chbosskogsdoor = {281, 1020, 0x87E, 1, D_80800960_chbosskogsdoor, func_80800544_chbosskogsdoor, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 3080}}, NULL, func_80108ED0, 0, 0, func_808004F4_chbosskogsdoor,
+    func_80107C2C, {{-32760, 9216}}, func_80800714_chbosskogsdoor, 0, 0};
+
+void func_80800000_chbosskogsdoor(Actor* arg0)
 {
-    switch (door->unk70_10) {
-        case 1:
-            break;
-        case 2:
-            if (timer_reachedZero_dupe(&door->actorData[5])) {
-                func_80101FDC(door, 3);
-                flag_setValueTrue(0x1B8);
-            }
-            break;
-        case 3:
-            _subaddieaudioloop_entrypoint_4(door, door->position, 1,
-                                            D_8080090C_chbosskogsdoor);
-            ((f32 *) door->actorData)[2] += 1200.0f * time_getDelta();
-            if (((f32 *) door->actorData)[2] > -220.0f) {
-                ((f32 *) door->actorData)[2] = -220.0f;
-                func_80101FDC(door, 4);
-            }
-            func_800BBCB8((f32 *) door->actorData, (f32 *) door->actorData, 1.0f, 1,
-                          &D_808008B0_chbosskogsdoor);
-            break;
-        case 4:
-            _subaddieaudioloop_entrypoint_4(door, door->position, 1,
-                                            D_8080090C_chbosskogsdoor);
-            ((f32 *) door->actorData)[1] += 1200.0f * time_getDelta();
-            if (((f32 *) door->actorData)[1] > 2480.0f) {
-                ((f32 *) door->actorData)[1] = 2480.0f;
-                func_80101FDC(door, 5);
-            }
-            func_800BBCB8((f32 *) door->actorData, (f32 *) door->actorData, 1.0f, 1,
-                          &D_808008B0_chbosskogsdoor);
-            break;
-        case 5:
-            _subaddieaudioloop_entrypoint_4(door, door->position, 1,
-                                            D_8080090C_chbosskogsdoor);
-            ((f32 *) door->actorData)[2] += 1200.0f * time_getDelta();
-            if (((f32 *) door->actorData)[2] > 0.0f) {
-                ((f32 *) door->actorData)[2] = 0.0f;
-                func_80101FDC(door, 6);
-            }
-            func_800BBCB8((f32 *) door->actorData, (f32 *) door->actorData, 1.0f, 1,
-                          &D_808008B0_chbosskogsdoor);
-            break;
-        case 6:
-            _subaddieaudioloop_entrypoint_4(door, door->position, 1,
-                                            D_8080090C_chbosskogsdoor);
-            ((f32 *) door->actorData)[1] -= 1200.0f * time_getDelta();
-            if (((f32 *) door->actorData)[1] < 2204.0f) {
-                func_80101FDC(door, 7);
-                _subaddieaudioquick_entrypoint_2(door, door->position,
-                                                 D_80800904_chbosskogsdoor);
-                _subaddieaudioloop_entrypoint_2(door);
-            }
-            func_800BBCB8((f32 *) door->actorData, (f32 *) door->actorData, 1.0f, 4,
-                          &D_808008B0_chbosskogsdoor);
-            break;
-        case 7:
-            if (timer_reachedValueInc(&door->unk58, (f32) door->unk74_7 / 10.0f)) {
-                func_80101FDC(door, 8);
-                _subaddieaudioloop_entrypoint_2(door);
-                _subaddieaudioquick_entrypoint_2(door, door->position,
-                                                 D_808008F8_chbosskogsdoor);
-            } else {
-                _subaddieaudioloop_entrypoint_4(door, door->position, 1,
-                                                D_808008E8_chbosskogsdoor);
-            }
-            break;
-        case 9:
-            func_80103110(door, 0);
+    if (flag_getValue(FLAG_1B8_UNK) != 0)
+    {
+        arg0->unk58 = arg0->unk74_7 / 10.0f;
+        func_80101FDC(arg0, 9);
     }
-    door->position[1] = ((f32 *) door->actorData)[7] +
-                           ml_map_f(door->unk58, 0.0f, (f32) door->unk74_7 / 10.0f, 0.0f,
-                                         func_80103EF4(door));
+    else
+    {
+        arg0->unk58 = 0.0f;
+    }
+    DOOR_DATA(arg0)->unk1C = arg0->position[1];
 }
 
-s32 func_80800458_chbosskogsdoor(u8 *actor, s32 event, s32 arg)
+void func_80800090_chbosskogsdoor(Actor* arg0)
 {
-    if (event == 0x49) {
-        if (arg == 0x40) {
-            _capod_entrypoint_13(*(s32 *) actor, 0, 1, 0x930);
-            func_80101FDC(actor, 2);
-            ml_vec3f_assign_value(actor + 0x18, -7472.0f, 2405.0f, -1.24e+03f);
-            *(f32 *) (actor + 0x2C) = 5.0f;
+    switch (arg0->unk70_10)
+    {
+    case 1:
+        break;
+    case 2:
+        if (timer_reachedZero_dupe(&DOOR_DATA(arg0)->unk14) != 0)
+        {
+            func_80101FDC(arg0, 3);
+            flag_setValueTrue(FLAG_1B8_UNK);
+        }
+        break;
+    case 3:
+        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_8080090C_chbosskogsdoor);
+        DOOR_DATA(arg0)->unk0[2] += 1200.0f * time_getDelta();
+        if (DOOR_DATA(arg0)->unk0[2] > -220.0f)
+        {
+            DOOR_DATA(arg0)->unk0[2] = -220.0f;
+            func_80101FDC(arg0, 4);
+        }
+        func_800BBCB8(DOOR_DATA(arg0)->unk0, DOOR_DATA(arg0)->unk0, 1.0f, 1, D_808008B0_chbosskogsdoor);
+        break;
+    case 4:
+        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_8080090C_chbosskogsdoor);
+        DOOR_DATA(arg0)->unk0[1] += 1200.0f * time_getDelta();
+        if (DOOR_DATA(arg0)->unk0[1] > 2480.0f)
+        {
+            DOOR_DATA(arg0)->unk0[1] = 2480.0f;
+            func_80101FDC(arg0, 5);
+        }
+        func_800BBCB8(DOOR_DATA(arg0)->unk0, DOOR_DATA(arg0)->unk0, 1.0f, 1, D_808008B0_chbosskogsdoor);
+        break;
+    case 5:
+        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_8080090C_chbosskogsdoor);
+        DOOR_DATA(arg0)->unk0[2] += 1200.0f * time_getDelta();
+        if (DOOR_DATA(arg0)->unk0[2] > 0.0f)
+        {
+            DOOR_DATA(arg0)->unk0[2] = 0.0f;
+            func_80101FDC(arg0, 6);
+        }
+        func_800BBCB8(DOOR_DATA(arg0)->unk0, DOOR_DATA(arg0)->unk0, 1.0f, 1, D_808008B0_chbosskogsdoor);
+        break;
+    case 6:
+        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_8080090C_chbosskogsdoor);
+        DOOR_DATA(arg0)->unk0[1] -= 1200.0f * time_getDelta();
+        if (DOOR_DATA(arg0)->unk0[1] < 2204.0f)
+        {
+            func_80101FDC(arg0, 7);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800904_chbosskogsdoor);
+            _subaddieaudioloop_entrypoint_2(arg0);
+        }
+        func_800BBCB8(DOOR_DATA(arg0)->unk0, DOOR_DATA(arg0)->unk0, 1.0f, 4, D_808008B0_chbosskogsdoor);
+        break;
+    case 7:
+        if (timer_reachedValueInc(&arg0->unk58, arg0->unk74_7 / 10.0f) != 0)
+        {
+            func_80101FDC(arg0, 8);
+            _subaddieaudioloop_entrypoint_2(arg0);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808008F8_chbosskogsdoor);
+        }
+        else
+        {
+            _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808008E8_chbosskogsdoor);
+        }
+        break;
+    case 9:
+        func_80103110(arg0, 0);
+        break;
+    }
+    arg0->position[1] = ml_map_f(arg0->unk58, 0.0f, arg0->unk74_7 / 10.0f, 0.0f, func_80103EF4(arg0)) + DOOR_DATA(arg0)->unk1C;
+}
+
+s32 func_80800458_chbosskogsdoor(Actor* arg0, s32 arg1, s32 arg2)
+{
+    if (arg1 == 0x49)
+    {
+        if (arg2 == 0x40)
+        {
+            _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x930);
+            func_80101FDC(arg0, 2);
+            ml_vec3f_assign_value(DOOR_DATA(arg0)->unk0, -7472.0f, 2405.0f, -1240.0f);
+            DOOR_DATA(arg0)->unk14 = 5.0f;
             return 1;
         }
         return 0;
@@ -129,157 +142,109 @@ s32 func_80800458_chbosskogsdoor(u8 *actor, s32 event, s32 arg)
     return 0;
 }
 
-int *chbosskogsdoor_entrypoint_0()
+ActorData* chbosskogsdoor_entrypoint_0()
 {
     return &D_80800918_chbosskogsdoor;
 }
-
-void func_808004F4_chbosskogsdoor(BossKogsDoor *door)
+void func_808004F4_chbosskogsdoor(Actor* arg0)
 {
-    if (flag_getValue(0x1B8)) {
-        func_80102424(door, 4);
-        door->unk74_6 = 1;
-    } else {
-        func_80102424(door, 1);
+    if (flag_getValue(FLAG_1B8_UNK) != 0)
+    {
+        func_80102424(arg0, 4);
+        arg0->unk74_30 = 1;
+    }
+    else
+    {
+        func_80102424(arg0, 1);
     }
 }
 
-void func_80800544_chbosskogsdoor(Actor *door)
+void func_80800544_chbosskogsdoor(Actor* arg0)
 {
-    f32 dust_pos[3];
+    f32 sp34[3];
 
-    switch (door->unk70_10) {
-        case 1:
-            if (door->unk64_20) {
-                func_80102424(door, 2);
-                _subaddieaudioquick_entrypoint_2(door, door->position,
-                                                 &D_80800994_chbosskogsdoor);
-                *(f32 *) &door->actorData[4] = 0.0f;
-            } else {
-                func_80103110(door, 0);
-            }
-            break;
-        case 2:
-            if (func_80101E14(door, 0.35f)) {
-                _subaddieaudioquick_entrypoint_2(door, door->position,
-                                                 &D_80800988_chbosskogsdoor);
-            } else if (func_80101E14(door, 0.4f)) {
-                _subaddieaudioquick_entrypoint_2(door, door->position,
-                                                 &D_808009A0_chbosskogsdoor);
-                func_800BBCB8(door->position, NULL, door->scale, 4,
-                              &D_808009B0_chbosskogsdoor);
-            }
-            if (func_80101F24(door) > 0.4f) {
-                ml_vec3f_assign_value(dust_pos, -247.0f, *(f32 *) &door->actorData[4] + 150.0f, 1720.0f);
-                *(f32 *) &door->actorData[4] += 1200.0f * time_getDelta();
-                func_800BBCB8(dust_pos, dust_pos, 1.0f, 2, &D_808008B0_chbosskogsdoor);
-            }
-            if (func_80101DDC(door)) {
-                door->unk58 = 2.0f;
-                func_80102424(door, 3);
-            }
-        case 3:
-        case 4:
-            break;
+    switch (arg0->unk70_10)
+    {
+    case 1:
+        if (arg0->unk64_20)
+        {
+            func_80102424(arg0, 2);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800994_chbosskogsdoor);
+            DOOR_DATA(arg0)->unk10 = 0.0f;
+        }
+        else
+        {
+            func_80103110(arg0, 0);
+        }
+        break;
+    case 2:
+        if (func_80101E14(arg0, 0.35f) != 0)
+        {
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800988_chbosskogsdoor);
+        }
+        else if (func_80101E14(arg0, 0.4f) != 0)
+        {
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808009A0_chbosskogsdoor);
+            func_800BBCB8(arg0->position, NULL, arg0->scale, 4, D_808009B0_chbosskogsdoor);
+        }
+        if (func_80101F24(arg0) > 0.4f)
+        {
+            ml_vec3f_assign_value(sp34, -247.0f, DOOR_DATA(arg0)->unk10 + 150.0f, 1720.0f);
+            DOOR_DATA(arg0)->unk10 += 1200.0f * time_getDelta();
+            func_800BBCB8(sp34, sp34, 1.0f, 2, D_808008B0_chbosskogsdoor);
+        }
+        if (func_80101DDC(arg0) != 0)
+        {
+            arg0->unk58 = 2.0f;
+            func_80102424(arg0, 3);
+        }
+        break;
+    case 3:
+        break;
+    case 4:
+        break;
     }
 }
 
-s32 func_80800714_chbosskogsdoor(Actor *door, s32 event, s32 arg)
+s32 func_80800714_chbosskogsdoor(Actor* arg0, s32 arg1, s32 arg2)
 {
-    switch (event) {
-        case 0x91:
-            if (character_includedInTransformMask(character_getActiveIndex(), 0x40) != 0) {
-                if ((flag_getValue(0xA06) != 0) && (door->unk70_10 == 1)) {
-                    door->unk64_20 = 1;
-                    func_80103110(door, 1);
-                    _capod_entrypoint_13(door->unk0, 0, 0x18, 0x810);
-                }
-            } else if (!door->unk74_30) {
-                _subaddiedialog_entrypoint_11(door->unk0, 0x1354, 6, (u8 *) door + 4, 0);
-                door->unk74_30 = 1;
+    switch (arg1)
+    {
+    case EVENT_91_ACTOR_STOOD_ON:
+        if (character_includedInTransformMask(character_getActiveIndex(), 0x40) != 0)
+        {
+            if ((flag_getValue(FLAG3_A06_UNK) != 0) && (arg0->unk70_10 == 1))
+            {
+                arg0->unk64_20 = 1;
+                func_80103110(arg0, 1);
+                _capod_entrypoint_13(arg0->unk0, NULL, 0x18, 0x810);
+                return 1;
             }
-            return 1;
-        case 0x95:
-            func_80102424(door, door->unk70_10);
-            func_80102204(door);
-            return 1;
-        case 0xB:
-            if (arg == 0x18) {
-                _capod_entrypoint_14();
-                func_80102424(door, 4);
-                _glcutDll_entrypoint_6(0x10F, 0x40);
-                return 4;
-            }
-            return 3;
-        default:
-            return 0;
+        }
+        else if (!arg0->unk74_30)
+        {
+            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1354, 6, arg0->position, 0);
+            arg0->unk74_30 = 1;
+        }
+        return 1;
+    case EVENT_95_ACTOR_SPAWNED:
+        func_80102424(arg0, arg0->unk70_10);
+        func_80102204(arg0);
+        return 1;
+    case 0xB:
+        if (arg2 == 0x18)
+        {
+            _capod_entrypoint_14();
+            func_80102424(arg0, 4);
+            _glcutDll_entrypoint_6(0x10F, 0x40);
+            return 4;
+        }
+        return 3;
     }
+    return 0;
 }
 
-int chbosskogsdoor_entrypoint_1()
+ActorData* chbosskogsdoor_entrypoint_1()
 {
     return &D_808009EC_chbosskogsdoor;
 }
-
-// TU-NOTE: the overlay .data is defined in C here (values taken from the ROM); IDO schedules some
-// functions differently unless these tables share the unit. The extern declarations at the top
-// were adjusted to the object types (same addresses).
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-extern void func_80108ED0();
-s32 D_808008B0_chbosskogsdoor[14] = {0x1D09CD, 0x1BFC18, -0x31FFFD3, 0x12C0190, 0x161100,
-                                     0x180000, 0x41E00,  0x23000022, 0x400059,  0x190033,
-                                     0x150000, 0xCC002B, 0x800080,   0x0};
-u8 D_808008E8_chbosskogsdoor[16] = {0x0, 0x13, 0x5, 0x28, 0x0,  0xA,  0x0, 0xC0,
-                                    0x0, 0x1,  0x0, 0xC8, 0x17, 0x70, 0x0, 0x0};
-u8 D_808008F8_chbosskogsdoor[12] = {0x0, 0x13, 0x4, 0xA0, 0x0, 0xA, 0x0, 0x99, 0x0, 0x0, 0x0, 0x0};
-u8 D_80800904_chbosskogsdoor[8] = {0x0, 0x13, 0x4, 0xCE, 0x0, 0x0, 0x0, 0x0};
-u8 D_8080090C_chbosskogsdoor[12] = {0x0, 0x13, 0x4, 0xE2, 0x0, 0xA, 0x0, 0x66, 0x0, 0x0, 0x0, 0x0};
-int D_80800918_chbosskogsdoor[18] = {0x11803FD,
-                                     0x8800001,
-                                     0x0,
-                                     (u32) func_80800090_chbosskogsdoor,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0xC00,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80800000_chbosskogsdoor,
-                                     (u32) func_80107C2C,
-                                     -0x7FF7FBFE,
-                                     (u32) func_80800458_chbosskogsdoor,
-                                     0x0};
-u32 D_80800960_chbosskogsdoor[10] = {0x0,      0x0,        0x3F000000, 0xD40044,   0x3F800000,
-                                     0xD40042, 0x3F000000, 0xD40084,   0x3F000000, 0xD40084};
-s32 D_80800988_chbosskogsdoor[3] = {0x130456, 0xA00CC, 0x0};
-s32 D_80800994_chbosskogsdoor[3] = {0x13051B, 0xA0080, 0x0};
-s32 D_808009A0_chbosskogsdoor[4] = {0x13051C, 0xA0133, 0x100C8, 0x17700000};
-s32 D_808009B0_chbosskogsdoor[15] = {0x1D09C9, 0x2B0200, 0x3000022, 0x1000180,   0x3000400,
-                                     0x150000, 0x33000D, 0x640019,  0x7,         0x2CFFEC,
-                                     0x140014, 0x140028, 0x140020,  -0x7D919F80, 0x0};
-int D_808009EC_chbosskogsdoor[21] = {0x11903FC,
-                                     0x87E0001,
-                                     (u32) &D_80800960_chbosskogsdoor,
-                                     (u32) func_80800544_chbosskogsdoor,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0xC08,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0x0,
-                                     (u32) func_808004F4_chbosskogsdoor,
-                                     (u32) func_80107C2C,
-                                     -0x7FF7DC00,
-                                     (u32) func_80800714_chbosskogsdoor,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x0};

@@ -1,20 +1,13 @@
-// State of Grunty's quiz (Tower of Tragedy): quiz block, which contestant or player buzzes in,
-// the answer timer on the HUD, round and progress flags, and the cutscene calls.
 #include "su/quiz.h"
 
-extern f32 D_80801050_suquiz[][3][2];
 extern f32 D_80801054_suquiz[][3][2];
 extern s8 *D_80127614;
 extern s32 rand_percentChance(f32);
 typedef struct {
     s32 ids[4];
 } Broad50QuizList;
-extern Broad50QuizList D_808010E0_suquiz;
 extern f32 func_800D9004(void);
 extern f32 D_80800F94_suquiz[][6][2];
-extern f32 D_80800F74_suquiz[][2];
-extern f32 D_80800F70_suquiz[];
-extern int D_808010F0_suquiz[];
 typedef struct {
     u8 pad_0[0x18];
     f32 buzz_delay;
@@ -33,7 +26,6 @@ typedef struct {
 typedef struct {
     QPair p[6];
 } QRow;
-extern QRow D_80800F90_suquiz[];
 extern s32 func_800D3948();
 extern f32 rand_f();
 extern f32 rand_fBounded(f32, f32);
@@ -42,11 +34,33 @@ typedef struct {
     f32 unk_4;
     s32 unk_8;
 } QuizPackedColor27;
-extern QuizPackedColor27 D_808010FC_suquiz[][4];
 int suquiz_entrypoint_10();
 int suquiz_entrypoint_11();
 void suquiz_entrypoint_21();
 void suquiz_entrypoint_28();
+
+f32 D_80800F70_suquiz[1] = {1.8e+02f};
+f32 D_80800F74_suquiz[3][2] = {0.33f, 1.8e+02f, 0.33f, 1.8e+02f, 0.0f, 0.0f};
+static u32 D_80800F74_suquiz_rest[1] = {0x3EA8F5C3};
+QRow D_80800F90_suquiz[4] = {3.0f,  5.0f, 2.0f,  3.0f, 2.0f,  6.0f, -1.0f, 6.0f, 2.0f,  6.0f,
+                             -1.0f, 6.0f, 3.0f,  5.0f, 2.0f,  3.0f, 2.0f,  6.0f, -1.0f, 6.0f,
+                             1.5f,  6.0f, -1.0f, 6.0f, 2.0f,  5.0f, 2.0f,  3.0f, 2.0f,  6.0f,
+                             -1.0f, 6.0f, 1.0f,  6.0f, -1.0f, 6.0f, 2.0f,  5.0f, 2.0f,  3.0f,
+                             2.0f,  6.0f, -1.0f, 6.0f, 1.0f,  6.0f, -1.0f, 6.0f};
+f32 D_80801050_suquiz[6][3][2] = {0.1f, 0.9f, 0.2f, 0.9f, 0.25f, 0.9f, 0.4f, 0.8f, 0.6f,
+                                  0.8f, 0.7f, 0.8f, 0.4f, 0.8f,  0.6f, 0.8f, 0.7f, 0.8f,
+                                  0.0f, 0.0f, 0.0f, 0.0f, 0.0f,  0.0f, 0.5f, 0.9f, 0.7f,
+                                  0.9f, 0.8f, 0.9f, 0.0f, 0.0f,  0.0f, 0.0f, 0.0f, 0.0f};
+Broad50QuizList D_808010E0_suquiz = {-0x1, -0x1, -0x1, -0x1};
+int D_808010F0_suquiz[3] = {0x0, 0x0, 0x0};
+QuizPackedColor27 D_808010FC_suquiz[7][4] = {
+    0x620, 1.0f, 0x7D00, 0x650, 1.0f, 0x7D00, 0x652, 1.0f, 0x7D00, 0x681, 1.0f, 0x7D00,
+    0x621, 1.0f, 0x7D00, 0x64E, 1.0f, 0x7D00, 0x64F, 1.0f, 0x7D00, 0x680, 1.0f, 0x7D00,
+    0x622, 1.0f, 0x7D00, 0x3EA, 1.0f, 0x7D00, 0x3EB, 1.0f, 0x7D00, 0x427, 1.0f, 0x7D00,
+    0x620, 1.0f, 0x7D00, 0x5A2, 1.0f, 0x7D00, 0x5A4, 1.0f, 0x7D00, 0x50F, 1.0f, 0x7D00,
+    0x621, 1.0f, 0x7D00, 0x68F, 1.0f, 0x7D00, 0x68C, 1.0f, 0x7D00, 0x683, 1.0f, 0x7D00,
+    0x659, 1.0f, 0x7D00, 0x3EA, 1.0f, 0x7D00, 0x3EB, 1.0f, 0x7D00, 0x427, 1.0f, 0x7D00,
+    0x622, 1.0f, 0x7D00, 0x654, 1.0f, 0x7D00, 0x655, 1.0f, 0x7D00, 0x67F, 1.0f, 0x7D00};
 
 s32 func_80800000_suquiz(u32 contestant)
 {
@@ -501,26 +515,3 @@ s32 param_2;
          (((D_808010FC_suquiz[param_1][param_0].unk_8 >> 5) & 0x3FF) << 11)) +
         (u32) ((u16) (u32) (D_808010FC_suquiz[param_1][param_0].unk_4 * 1023.0f) << 21));
 }
-
-f32 D_80800F70_suquiz[1] = {1.8e+02f};
-f32 D_80800F74_suquiz[3][2] = {0.33f, 1.8e+02f, 0.33f, 1.8e+02f, 0.0f, 0.0f};
-static u32 D_80800F74_suquiz_rest[1] = {0x3EA8F5C3};
-QRow D_80800F90_suquiz[4] = {3.0f,  5.0f, 2.0f,  3.0f, 2.0f,  6.0f, -1.0f, 6.0f, 2.0f,  6.0f,
-                             -1.0f, 6.0f, 3.0f,  5.0f, 2.0f,  3.0f, 2.0f,  6.0f, -1.0f, 6.0f,
-                             1.5f,  6.0f, -1.0f, 6.0f, 2.0f,  5.0f, 2.0f,  3.0f, 2.0f,  6.0f,
-                             -1.0f, 6.0f, 1.0f,  6.0f, -1.0f, 6.0f, 2.0f,  5.0f, 2.0f,  3.0f,
-                             2.0f,  6.0f, -1.0f, 6.0f, 1.0f,  6.0f, -1.0f, 6.0f};
-f32 D_80801050_suquiz[6][3][2] = {0.1f, 0.9f, 0.2f, 0.9f, 0.25f, 0.9f, 0.4f, 0.8f, 0.6f,
-                                  0.8f, 0.7f, 0.8f, 0.4f, 0.8f,  0.6f, 0.8f, 0.7f, 0.8f,
-                                  0.0f, 0.0f, 0.0f, 0.0f, 0.0f,  0.0f, 0.5f, 0.9f, 0.7f,
-                                  0.9f, 0.8f, 0.9f, 0.0f, 0.0f,  0.0f, 0.0f, 0.0f, 0.0f};
-Broad50QuizList D_808010E0_suquiz = {-0x1, -0x1, -0x1, -0x1};
-int D_808010F0_suquiz[3] = {0x0, 0x0, 0x0};
-QuizPackedColor27 D_808010FC_suquiz[7][4] = {
-    0x620, 1.0f, 0x7D00, 0x650, 1.0f, 0x7D00, 0x652, 1.0f, 0x7D00, 0x681, 1.0f, 0x7D00,
-    0x621, 1.0f, 0x7D00, 0x64E, 1.0f, 0x7D00, 0x64F, 1.0f, 0x7D00, 0x680, 1.0f, 0x7D00,
-    0x622, 1.0f, 0x7D00, 0x3EA, 1.0f, 0x7D00, 0x3EB, 1.0f, 0x7D00, 0x427, 1.0f, 0x7D00,
-    0x620, 1.0f, 0x7D00, 0x5A2, 1.0f, 0x7D00, 0x5A4, 1.0f, 0x7D00, 0x50F, 1.0f, 0x7D00,
-    0x621, 1.0f, 0x7D00, 0x68F, 1.0f, 0x7D00, 0x68C, 1.0f, 0x7D00, 0x683, 1.0f, 0x7D00,
-    0x659, 1.0f, 0x7D00, 0x3EA, 1.0f, 0x7D00, 0x3EB, 1.0f, 0x7D00, 0x427, 1.0f, 0x7D00,
-    0x622, 1.0f, 0x7D00, 0x654, 1.0f, 0x7D00, 0x655, 1.0f, 0x7D00, 0x67F, 1.0f, 0x7D00};

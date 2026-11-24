@@ -1,6 +1,4 @@
-// Real-time point lighting of the map mesh: builds a cell grid over the map vertices at load,
-// then each frame adds light colour * falloff to baked vertex colours of cells lights touch.
-#include "common.h"
+#include "rt/light.h"
 
 // Map light grid: header followed by cells (32 bytes each, 15 light slots, an AABB padded by 20
 // units, a range of vertex records) and then the vertex records (baked colour per vertex).
@@ -118,11 +116,10 @@ void func_80800000_rtlight(RtLightGrid32_80800000_rtlight *grid, s32 cell_idx, s
     coords[2] += grid->origin[2];
 }
 
-void rtlight_entrypoint_0(void *grid)
+void rtlight_entrypoint_0(void* arg0) 
 {
-    heap_free(grid);
+    heap_free(arg0);
 }
-
 // Builds the cell grid over the map's vertex list; copies baked colours from the model.
 RtOut_rtlight_entrypoint_1 *rtlight_entrypoint_1(RtSrc *src, s32 model, s32 unused)
 {

@@ -1,5 +1,3 @@
-// Score board for multiplayer and score-based minigames: ranks players with tie detection,
-// stores tournament results, and lays out, animates and draws the per-viewport score cards.
 #include "common.h"
 
 typedef struct {
@@ -22,7 +20,6 @@ typedef struct {
     MultiScoreCard cards[9];
     s32 owner;
 } MultiScoreCardRow;
-extern s32 D_808014B0_sumultiscore[];
 extern f32 time_getDelta(void);
 extern s32 ml_min_i(s32 param_0, s32 param_1);
 typedef struct {
@@ -109,6 +106,27 @@ void sumultiscore_entrypoint_4();
 void func_80800BFC_sumultiscore();
 void func_808011E0_sumultiscore();
 void func_80801340_sumultiscore();
+void func_80800DD0_sumultiscore();
+void func_80800D64_sumultiscore();
+
+void func_80800D54_sumultiscore(s32 arg0, s32 arg1, s32 arg2);
+void func_80800E84_sumultiscore(s32 arg0, s32 arg1, s32 arg2);
+void sumultiscore_entrypoint_0(s32 *keys, s32 *values, s32 count);
+void sumultiscore_entrypoint_1(s32 *keys, s32 *values, s32 count);
+void func_80800140_sumultiscore(s32 *scores, s32 *tied, s32 *ranks, s32 count);
+s32 sumultiscore_entrypoint_2(s32 *scores, s32 *ranks, s32 *tied, s32 ascending, s32 count);
+void sumultiscore_entrypoint_3(u8 *board);
+void sumultiscore_entrypoint_5(u8 *board, s32 player, s32 kind, s32 selection);
+void sumultiscore_entrypoint_6(u8 *board);
+int func_80800D24_sumultiscore(s32 board, s32 player, s16 *card);
+void sumultiscore_entrypoint_7(ScorePl *board, s32 player, s32 slot, s32 delta);
+s16 sumultiscore_entrypoint_8(MultiScoreRow *board, s32 player, s32 slot);
+void sumultiscore_entrypoint_10(u8 *board, s32 player);
+void sumultiscore_entrypoint_11(MultiScoreRow *board, s32 player, s32 slot, f32 value);
+void sumultiscore_entrypoint_12(MultiScore *board, s32 gfx, s32 value);
+
+// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.
+s32 D_808014B0_sumultiscore[8] = {0x0, 0xB81, 0xB83, 0xB82, 0xB84, 0xB85, 0x9C5, 0x9C3};
 
 // Insertion sort of keys, descending; values move along.
 void sumultiscore_entrypoint_0(s32 *keys, s32 *values, s32 count)
@@ -337,14 +355,6 @@ void sumultiscore_entrypoint_5(u8 *board, s32 player, s32 kind, s32 selection)
     }
 }
 
-void func_80800E84_sumultiscore();
-
-void func_80800DD0_sumultiscore();
-
-void func_80800D64_sumultiscore();
-
-void func_80800D54_sumultiscore();
-
 // Per-frame update: animates card blinking and runs each card's type handler.
 void sumultiscore_entrypoint_6(u8 *board)
 {
@@ -434,10 +444,8 @@ int func_80800D24_sumultiscore(s32 board, s32 player, s16 *card)
     card[4] = score;
 }
 
-void func_80800D54_sumultiscore(s32 arg0, s32 arg1, s32 arg2)
-{
+void func_80800D54_sumultiscore(s32 arg0, s32 arg1, s32 arg2) {
 }
-
 void func_80800D64_sumultiscore(s32 board, s32 player, u8 *card)
 {
     s32 selection;
@@ -471,10 +479,8 @@ void func_80800DD0_sumultiscore(s32 board, s32 player, u8 *card)
     }
 }
 
-void func_80800E84_sumultiscore(s32 arg0, s32 arg1, s32 arg2)
-{
+void func_80800E84_sumultiscore(s32 arg0, s32 arg1, s32 arg2) {
 }
-
 void sumultiscore_entrypoint_7(ScorePl *board, s32 player, s32 slot, s32 delta)
 {
     s32 card = ((s32 *) ((u8 *) board + 4))[slot];
@@ -628,6 +634,3 @@ void func_80801340_sumultiscore(state, player) MultiScoreState1436 *state; s32 p
         state->adjustment -= 6;
     }
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.
-s32 D_808014B0_sumultiscore[8] = {0x0, 0xB81, 0xB83, 0xB82, 0xB84, 0xB85, 0x9C5, 0x9C3};

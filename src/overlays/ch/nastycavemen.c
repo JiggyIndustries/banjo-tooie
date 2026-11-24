@@ -1,235 +1,238 @@
-// Probably the Unga Bungas, the unfriendly cavemen of Terrydactyland: one kind sleeps and throws
-// the player out of the cave when woken, the other stands at the entrance and steps aside.
-#include "common.h"
+#include "ch/nastycavemen.h"
 
-extern int D_808010E8_chnastycavemen[];
-extern s32 activePlayer_includedInTransformMask(s32);
-extern s32 _character_findCharOfTransform(s32);
-extern s32 func_800F640C(s32, s32);
-extern s32 character_getActiveIndex(void);
-extern s32 func_8008FE14(void);
 typedef struct {
-    f32 start_pos[3];
-    f32 start_rot[3];
-    f32 walk_pos[3];
-    f32 walk_rot[3];
-} CavemanMovementSnapshots;
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern int D_80127194[];
-extern void func_80105A9C(Actor *, f32);
-extern void func_80108A30(s32, f32 *, f32, s32);
-typedef struct {
-    u32 pad : 1;
-    u32 flag : 1;
-    u32 pad2 : 30;
-} BitTest1;
-typedef struct {
-    u32 pad : 2;
-    u32 flag : 1;
-    u32 pad2 : 29;
-} BitTest2;
-typedef struct {
-    u32 pad : 15;
-    u32 flag : 1;
-    u32 pad2 : 16;
-} BitTest15;
-extern int D_808011BC_chnastycavemen[];
-extern u8 D_80801204_chnastycavemen[];
-extern s32 _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
-extern f32 func_80101F24(Actor *);
-extern f32 func_800F3780(f32, void *, s32);
-extern f32 func_800F1DCC(f32, f32);
-extern void _subaddiedialog_entrypoint_11();
-extern void _suexpression_entrypoint_10();
-extern void func_80102424();
-extern void func_80105230();
-extern void func_80105834();
-extern void func_80105BAC();
-extern void func_801017D0(void);
-extern void func_8010573C(Actor *, f32);
-extern void _suexpression_entrypoint_12(void *, f32, f32);
-extern s32 D_80801130_chnastycavemen[];
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern void func_800E0C20(s32, s32, f32, f32, f32, f32);
-extern void func_800E0AFC(s32, s32, f32, f32, f32, f32);
-extern int func_8008FB10(f32[3], f32, f32, f32);
-extern int func_800902E4(f32[3], f32, s32, Actor **);
-extern int _subaddieaudioquick_entrypoint_3(Actor *, f32[3], void *, f32);
-extern int func_80101E14(Actor *, f32);
-extern int _chbadshad_entrypoint_1(Actor *, f32[3], f32);
-extern u8 D_80801138_chnastycavemen[];
-extern u8 D_80801144_chnastycavemen[];
-extern u8 D_80801150_chnastycavemen[];
-extern u8 D_80801158_chnastycavemen[];
-extern u8 D_80801164_chnastycavemen[];
-extern u8 D_80801174_chnastycavemen[];
-extern u8 D_8080117C_chnastycavemen[];
-extern u8 D_8080118C_chnastycavemen[];
+    /* 0x000 */ u8 pad0[0x436];
+    /* 0x436 */ s16 unk436;
+} NastyCavemenShared;
 
-// Sleeping/throwing caveman: wake conditions, exit warp, throw, update, messages, draw
-int chnastycavemen_entrypoint_0()
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+} NastyCavemenData;
+
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC[3];
+    /* 0x18 */ f32 unk18[3];
+    /* 0x24 */ f32 unk24[3];
+} NastyCavemenMem;
+
+extern NastyCavemenShared D_80127194;
+
+#define NASTY_DATA(a) ((NastyCavemenData*)(a)->actorData)
+
+void func_8080067C_chnastycavemen(Actor *actor);
+void func_80800B10_chnastycavemen(Actor* arg0, void* arg1);
+s32 func_808009BC_chnastycavemen(Actor* arg0, s32 msg, s32 arg2);
+void func_80800BE0_chnastycavemen(Actor* arg0);
+void func_80800E68_chnastycavemen(Actor* arg0, void* arg1);
+void func_8080103C_chnastycavemen(Actor* arg0);
+int func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg);
+
+u32 D_808010B0_chnastycavemen[14] = {0x0,        0x0,        0x40466666, 0x2F10001,  0x4019999A,
+                                     0x2F20002,  0x40533333, 0x2F30001,  0x40600000, 0x2F40002,
+                                     0x3F28F5C3, 0x2F00001,  0x40600000, 0x2F40001};
+ActorData D_808010E8_chnastycavemen = {478, 474, 0x7EE, 1, D_808010B0_chnastycavemen, func_80102EC0, func_8080067C_chnastycavemen,
+    func_80800B10_chnastycavemen, 0, 0, 0.0f, 0, 0, {{4, 1056}}, NULL, NULL, 0x58,
+    0, NULL, func_80107C2C, {{-31744, 21522}}, func_808009BC_chnastycavemen, 0, 0};
+s32 D_80801130_chnastycavemen[2] = {0x1305B6, 0};
+u32 D_80801138_chnastycavemen[3] = {0x1305C6, 0xD00CC, 0xD90000};
+u32 D_80801144_chnastycavemen[3] = {0x1305C7, 0xD00CC, 0xD90000};
+s32 D_80801150_chnastycavemen[2] = {0x1304AA, 0};
+u32 D_80801158_chnastycavemen[3] = {0x1305CE, 0xA00E6, 0};
+u32 D_80801164_chnastycavemen[4] = {0x3F19999A, 0x3F3D70A4, 0x3F6147AE, 0xBF800000};
+u32 D_80801174_chnastycavemen[2] = {0x130417, 0};
+u32 D_8080117C_chnastycavemen[4] = {0x3E743958, 0x3EB74BC7, 0x3ECA0903, 0xBF800000};
+u32 D_8080118C_chnastycavemen[2] = {0x130417, 0};
+u32 D_80801194_chnastycavemen[10] = {0x0,       0x0,        0x406CCCCD, 0x2F50000,  0x406CCCCD,
+                                     0x2F50000, 0x3F222222, 0x2F60000,  0x406CCCCD, 0x2F50000};
+ActorData D_808011BC_chnastycavemen = {344, 475, 0x7EE, 1, D_80801194_chnastycavemen, func_80102EC0, func_80800BE0_chnastycavemen,
+    func_80800E68_chnastycavemen, 0xBB8, 0, 1.0f, 0, 0, {{4, 32}}, func_8080103C_chnastycavemen,
+    NULL, 0, 0, NULL, func_80107C2C, {{-32768, 17426}}, func_80800E90_chnastycavemen,
+    0, 0};
+s32 D_80801204_chnastycavemen[11] = {0, 0, 0x3E800000, 0x3F800000, 0x3F000000, 0, 0x3F400000, 0x3F800000, 0x3F800000, 0, 0};
+
+ActorData* chnastycavemen_entrypoint_0()
 {
-    return (int) &D_808010E8_chnastycavemen;
+    return &D_808010E8_chnastycavemen;
 }
 
 int func_8080000C_chnastycavemen(void)
 {
-    return activePlayer_includedInTransformMask(0x10000) != 0 && _character_findCharOfTransform(1) == -1 &&
-           _character_findCharOfTransform(0xB) == -1;
+    return activePlayer_includedInTransformMask(ALLOW_CLOCKWORK) && _character_findCharOfTransform(TRANSFORM_1_BK) == -1 && _character_findCharOfTransform(TRANSFORM_B_KAZOOIE) == -1;
 }
 
 int func_80800060_chnastycavemen(void)
 {
-    return func_8008FE14() == 0x1D9 || func_800F640C(character_getActiveIndex(), 0x1D9) != 0;
+    return func_8008FE14() == 0x1D9 || func_800F640C(character_getActiveIndex(), 0x1D9);
 }
 
-// Maps the stored level byte to the warp target (map id, entry).
-s32 func_808000AC_chnastycavemen(s32 slot, s32 *out_map, s32 *out_entry)
+s32 func_808000AC_chnastycavemen(s32 arg0, s32* map, s32* exit)
 {
-    switch (slot) {
+    switch (arg0)
+    {
         default:
         case 1:
-            *out_map = 0xC5;
-            *out_entry = 3;
+            *map = MAP_C5_MT_TREASURE_CHAMBER;
+            *exit = 3;
             break;
+
         case 2:
-            *out_map = 0x112;
-            *out_entry = 5;
+            *map = MAP_112_TDL_TERRYDACTYLAND;
+            *exit = 5;
             break;
+
         case 5:
-            *out_map = 0x112;
-            *out_entry = 0xD;
+            *map = MAP_112_TDL_TERRYDACTYLAND;
+            *exit = 0xD;
+            break;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_8080010C_chnastycavemen(s32 unk_0)
+s32 func_8080010C_chnastycavemen(Actor* arg0)
 {
-    s32 map_id;
-    s32 entry;
-    s32 temp_v0;
+    s32 map;
+    s32 exit;
 
-    if (func_80800060_chnastycavemen() != 0) {
+    if (func_80800060_chnastycavemen())
+    {
         func_800900D0(0x1D9);
     }
-    temp_v0 = activePlayer_getTransformation();
-    switch (temp_v0) {
-        case 0xA:
-        case 0xB:
+    switch (activePlayer_getTransformation())
+    {
+        case TRANSFORM_A_BANJO:
+        case TRANSFORM_B_KAZOOIE:
             func_800904C8(0x97);
-        case 0x11:
             break;
+
+        case TRANSFORM_11_CLOCKWORK:
+            break;
+
         default:
-            func_808000AC_chnastycavemen(*(s16 *) ((s8 *) (s16 *) D_80127194 + 0x436), &map_id,
-                                         &entry);
-            _gcgoto_entrypoint_1(map_id, entry);
+            func_808000AC_chnastycavemen(D_80127194.unk436, &map, &exit);
+            _gcgoto_entrypoint_1(map, exit);
+            break;
     }
-    return 1;
+    return TRUE;
 }
 
-int func_80800194_chnastycavemen(s32 unk_0, s32 player)
+int func_80800194_chnastycavemen(Actor* arg0, s32 arg1)
 {
-    s32 local_0;
-    s32 local_1;
-    s32 local_2;
-    s32 local_3;
-    s32 local_4;
+    s32 notClockwork;
+    s32 sp30;
+    s32 stable;
+    s32 sp28;
+    s32 sp24;
 
-    local_0 = !character_includedInTransformMask(player, 0x10000);
-    local_1 = func_800F651C(player);
-    local_2 = character_isStable(player);
-    local_3 = func_800F72DC(player);
-    local_4 = func_800F56AC(player) == 0x10;
-    return func_800F6478(player) && local_0 && local_4 && (local_3 || (local_2 && !local_1));
+    notClockwork = !character_includedInTransformMask(arg1, ALLOW_CLOCKWORK);
+    sp30 = func_800F651C(arg1);
+    stable = character_isStable(arg1);
+    sp28 = func_800F72DC(arg1);
+    sp24 = func_800F56AC(arg1) == 0x10;
+    return func_800F6478(arg1) && notClockwork && sp24 && (sp28 || (stable && !sp30));
 }
 
-// Switches the caveman to a new state and starts its sound or dialog.
-void func_80800268_chnastycavemen(actor, state, cutscene) Actor *actor;
-s32 state;
-s32 cutscene;
+void func_80800268_chnastycavemen(Actor* arg0, s32 arg1, s32 arg2)
 {
-    s32 dialog_id;
-    f32 *snapshots;
-    if (state != actor->unk70_10) {
-        switch (state) {
-            case 2:
-                if (cutscene) {
-                    _capod_entrypoint_13(actor->unk0, 0, 5, 0x2830);
-                } else {
-                    _capod_entrypoint_13(actor->unk0, 0, 1, 0x30);
-                }
-                break;
-            case 4:
-                _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                 &D_80801130_chnastycavemen);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x17EE, 8, actor->position, 0x96);
-                break;
-            case 3:
-                if (activePlayer_getTransformation() == 0xB) {
-                    dialog_id = 0x1805;
-                } else {
-                    dialog_id = func_80800060_chnastycavemen() ? 0x17DB : 0x17DA;
-                }
-                _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 0x6C, actor->position,
-                                              0x96);
-                break;
-            case 5:
-                snapshots = actor_getAdditionalMem(actor, 0);
-                ml_vec3f_copy(snapshots, actor->position);
-                ml_vec3f_copy(snapshots + 3, actor->rotation);
-                ml_vec3f_copy(snapshots + 6, snapshots);
-                ml_vec3f_copy(snapshots + 9, snapshots + 3);
-                break;
-            case 6:
-                actor->unk64_20 = 1;
-        }
-        func_80102424(actor, state);
+    s32 textId;
+    NastyCavemenMem* mem;
+
+    if (arg1 == arg0->unk70_10)
+    {
+        return;
     }
+    switch (arg1)
+    {
+        case 2:
+            if (arg2)
+            {
+                _capod_entrypoint_13(arg0->unk0, NULL, 5, 0x2830);
+            }
+            else
+            {
+                _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x30);
+            }
+            break;
+
+        case 4:
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801130_chnastycavemen);
+            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17EE, 8, arg0->position, 0x96);
+            break;
+
+        case 3:
+            if (activePlayer_getTransformation() == TRANSFORM_B_KAZOOIE)
+            {
+                textId = 0x1805;
+            }
+            else if (func_80800060_chnastycavemen())
+            {
+                textId = 0x17DB;
+            }
+            else
+            {
+                textId = 0x17DA;
+            }
+            _subaddiedialog_entrypoint_11(arg0->unk0, textId, 0x6C, arg0->position, 0x96);
+            break;
+
+        case 5:
+            mem = actor_getAdditionalMem(arg0, 0);
+            ml_vec3f_copy(mem->unk0, arg0->position);
+            ml_vec3f_copy(mem->unkC, arg0->rotation);
+            ml_vec3f_copy(mem->unk18, mem->unk0);
+            ml_vec3f_copy(mem->unk24, mem->unkC);
+            break;
+
+        case 6:
+            arg0->unk64_20 = TRUE;
+            break;
+    }
+    func_80102424(arg0, arg1);
 }
 
-void func_808003FC_chnastycavemen(Actor *actor)
+void func_808003FC_chnastycavemen(Actor* arg0)
 {
-    CavemanMovementSnapshots *snapshots;
+    NastyCavemenMem* mem;
 
-    snapshots = actor_getAdditionalMem(actor, 0);
-    ml_vec3f_copy(actor->position, snapshots->walk_pos);
-    ml_vec3f_copy(actor->rotation, snapshots->walk_rot);
-    func_80105BAC(actor);
-    func_80105230(actor, 0);
-    func_80105834(actor);
-    ml_vec3f_copy(snapshots->walk_pos, actor->position);
-    ml_vec3f_copy(snapshots->walk_rot, actor->rotation);
-    ml_vec3f_copy(actor->position, snapshots->start_pos);
-    ml_vec3f_copy(actor->rotation, snapshots->start_rot);
-    if (func_80105A5C(actor)) {
-        func_80800268_chnastycavemen(actor, 6, 1);
+    mem = actor_getAdditionalMem(arg0, 0);
+    ml_vec3f_copy(arg0->position, mem->unk18);
+    ml_vec3f_copy(arg0->rotation, mem->unk24);
+    func_80105BAC(arg0);
+    func_80105230(arg0, NULL);
+    func_80105834(arg0);
+    ml_vec3f_copy(mem->unk18, arg0->position);
+    ml_vec3f_copy(mem->unk24, arg0->rotation);
+    ml_vec3f_copy(arg0->position, mem->unk0);
+    ml_vec3f_copy(arg0->rotation, mem->unkC);
+    if (func_80105A5C(arg0))
+    {
+        func_80800268_chnastycavemen(arg0, 6, 1);
         _glcutDll_entrypoint_17();
     }
 }
 
-void func_808004C4_chnastycavemen(Actor *actor)
+void func_808004C4_chnastycavemen(Actor* arg0)
 {
-    s32 pad0;
-    f32 diff[3];
-    u8 *data;
-    int unk_2;
-    if ((s32) actor->unk70_10 < 5 || *(s16 *) ((u8 *) actor->unk0 + 0x10) == 0) {
-        return;
+    NastyCavemenMem* mem;
+    f32 vec[3];
+    void* model;
+
+    if ((s32)arg0->unk70_10 >= 5 && arg0->unk0->unk10 != 0)
+    {
+        mem = actor_getAdditionalMem(arg0, 0);
+        model = func_8010262C(arg0->unk0, 6);
+        ml_getdiff_vec3f(vec, mem->unk18, arg0->position);
+        ml_vec3f_apply_scale(vec, 0.1f);
+        func_800E0C20(model, 3, 1.0f, vec[0], vec[1], vec[2]);
+        vec[0] = func_800F1DCC(mem->unk24[0], arg0->rotation[0]);
+        vec[1] = func_800F1DCC(mem->unk24[1], arg0->rotation[1]);
+        vec[2] = func_800F1DCC(mem->unk24[2], arg0->rotation[2]);
+        func_800E0AFC(model, 3, 1.0f, vec[0], vec[1], vec[2]);
+        func_800E0C20(model, 0x56, -1.0f, -1.65625f, 20.34375f, -7.125f);
+        func_800E0AFC(model, 0x56, -1.0f, 10.59375f, 91.59375f, 0.0f);
+        func_800E0C20(model, 0x5A, -1.0f, -3.90625f, -13.9375f, 27.56325f);
+        func_800E0AFC(model, 0x5A, -1.0f, -91.203125f, -15.09375f, 13.09375f);
     }
-    data = actor_getAdditionalMem(actor, 0);
-    unk_2 = func_8010262C(actor->unk0, 6);
-    ml_getdiff_vec3f(diff, data + 0x18, actor->position);
-    ml_vec3f_apply_scale(diff, 0.1f);
-    func_800E0C20(unk_2, 3, 1.0f, diff[0], diff[1], diff[2]);
-    diff[0] = func_800F1DCC(*(f32 *) (data + 0x24), actor->rotation[0]);
-    diff[1] = func_800F1DCC(*(f32 *) (data + 0x28), actor->rotation[1]);
-    diff[2] = func_800F1DCC(*(f32 *) (data + 0x2C), actor->rotation[2]);
-    func_800E0AFC(unk_2, 3, 1.0f, diff[0], diff[1], diff[2]);
-    func_800E0C20(unk_2, 0x56, -1.0f, -1.65625f, 20.34375f, -7.125f);
-    func_800E0AFC(unk_2, 0x56, -1.0f, 10.59375f, 91.59375f, 0.0f);
-    func_800E0C20(unk_2, 0x5A, -1.0f, -3.90625f, -13.9375f, 27.56324959f);
-    func_800E0AFC(unk_2, 0x5A, -1.0f, -91.203125f, -15.09375f, 13.09375f);
 }
 
 void func_8080067C_chnastycavemen(Actor *actor)
@@ -301,130 +304,159 @@ void func_8080067C_chnastycavemen(Actor *actor)
 
 void func_80800968_chnastycavemen(void)
 {
-    s32 temp_v0;
+    s32 val;
 
-    temp_v0 = func_800EA090();
-    if ((*(s16 *) ((s8 *) &D_80127194 + 0x436) == 0) ||
-        ((temp_v0 != 0) && (activePlayer_includedInTransformMask(0x10000) == 0))) {
-        *(s16 *) ((s8 *) &D_80127194 + 0x436) = (s16) temp_v0;
+    val = func_800EA090();
+    if (D_80127194.unk436 == 0 || (val != 0 && !activePlayer_includedInTransformMask(ALLOW_CLOCKWORK)))
+    {
+        D_80127194.unk436 = val;
     }
 }
 
-s32 func_808009BC_chnastycavemen(Actor *actor, s32 msg, s32 unk_2)
+s32 func_808009BC_chnastycavemen(Actor* arg0, s32 msg, s32 arg2)
 {
     s32 cutscene;
-    u8 *cube;
+    Prop* prop;
 
-    switch (msg) {
-        case 0x95:
+    switch (msg)
+    {
+        case EVENT_95_ACTOR_SPAWNED:
             cutscene = _glcutDll_entrypoint_19(0x34);
             func_80800968_chnastycavemen();
-            func_80105A9C(actor, 440.0f);
-            ((BitTest15 *) ((u8 *) actor + 0x94))->flag = 1;
-            if (cutscene == 0) {
-                if (flag_getValue(0x5A)) {
-                    func_800FFA88(actor->unk0);
-                } else if (!func_800F640C(character_getActiveIndex(), 0x1D9)) {
-                    cube = (u8 *) _gccubesearch_entrypoint_1(0x1C0, actor->position);
-                    _gspropctrl_entrypoint_11(cube, (f32 *) actor->actorData);
-                    func_80108A30(0x1D9, (f32 *) actor->actorData,
-                                  (f32) (*(u32 *) (cube + 12) >> 23), 0);
+            func_80105A9C(arg0, 440.0f);
+            arg0->unk94_16 = TRUE;
+            if (!cutscene)
+            {
+                if (flag_getValue(FLAG_05A_PHYSICAL_MT_GoldRelicReturned))
+                {
+                    func_800FFA88(arg0->unk0);
+                    return TRUE;
                 }
-            } else {
-                func_80800268_chnastycavemen(actor, 2, cutscene);
+                if (!func_800F640C(character_getActiveIndex(), 0x1D9))
+                {
+                    prop = _gccubesearch_entrypoint_1(0x1C0, arg0->position);
+                    _gspropctrl_entrypoint_11(prop, NASTY_DATA(arg0)->unk0);
+                    func_80108A30(0x1D9, NASTY_DATA(arg0)->unk0, prop->FlagOrRotation, 0);
+                    return TRUE;
+                }
+            }
+            else
+            {
+                func_80800268_chnastycavemen(arg0, 2, cutscene);
+                return TRUE;
             }
             break;
+
         case 0xB:
-            ((BitTest2 *) ((u8 *) actor + 0x74))->flag = 1;
+            arg0->unk74_29 = TRUE;
             return 3;
-        case 0x2E:
-            ((BitTest1 *) ((u8 *) actor + 0x74))->flag = 1;
+
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
+            arg0->unk74_30 = TRUE;
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_80800B10_chnastycavemen(Actor *actor, s32 unk_1)
+void func_80800B10_chnastycavemen(Actor* arg0, void* arg1)
 {
     func_800DF3E0();
     func_800DF744(5, 2);
     func_800DF744(6, 2);
     func_800DF744(8, 1);
-    func_800DF744(4, actor->unk64_20 ? 0 : 2);
-    func_800DF744(7, actor->unk64_20 ? 2 : 0);
-    if (actor->unk70_10 == 5)
+    func_800DF744(4, arg0->unk64_20 ? 0 : 2);
+    func_800DF744(7, arg0->unk64_20 ? 2 : 0);
+    if (arg0->unk70_10 == 5)
+    {
         func_800DF440(0);
-    func_80101870(actor, unk_1);
+    }
+    func_80101870(arg0, arg1);
 }
 
-// Entrance caveman: proximity dialogs, walks aside, draw, messages, expression teardown
-int chnastycavemen_entrypoint_1()
+ActorData* chnastycavemen_entrypoint_1()
 {
-    return (int) &D_808011BC_chnastycavemen;
+    return &D_808011BC_chnastycavemen;
 }
 
-void func_80800BE0_chnastycavemen(Actor *actor)
+void func_80800BE0_chnastycavemen(Actor* arg0)
 {
-    void *expression;
-    f32 anim_t;
-    s32 dialog_id;
-    expression = actor_getAdditionalMem(actor, 1);
-    _sudeflect_entrypoint_1(actor->position, actor->scale * 300.0f, 0.0f,
-                            actor->scale * 150.0f, 14);
-    _suexpression_entrypoint_10(expression, actor->unk0, 0);
-    switch (actor->unk70_10) {
+    void* expression;
+    s32 textId;
+    s32 msgId;
+
+    expression = actor_getAdditionalMem(arg0, 1);
+    _sudeflect_entrypoint_1(arg0->position, arg0->scale * 300.0f, 0.0f, arg0->scale * 150.0f, 0xE);
+    _suexpression_entrypoint_10(expression, arg0->unk0, 0);
+    switch (arg0->unk70_10)
+    {
         case 1:
-            if (func_8010C9FC(actor->position, 400, 400, -200) && !activePlayer_includedInTransformMask(0x10000)) {
-                s32 text_id;
-                if (func_80800060_chnastycavemen()) {
-                    text_id = 0x17EF;
-                } else if (func_8008FF6C() == 0xF) {
-                    text_id = 0x17F0;
-                } else {
-                    text_id = 0x17F1;
+            if (func_8010C9FC(arg0->position, 400, 400, -200) && !activePlayer_includedInTransformMask(ALLOW_CLOCKWORK))
+            {
+                if (func_80800060_chnastycavemen())
+                {
+                    textId = 0x17EF;
                 }
-                _subaddiedialog_entrypoint_11(actor->unk0, text_id, 10, actor->position, 150);
-                func_80102424(actor, 2);
+                else if (func_8008FF6C() == 0xF)
+                {
+                    textId = 0x17F0;
+                }
+                else
+                {
+                    textId = 0x17F1;
+                }
+                _subaddiedialog_entrypoint_11(arg0->unk0, textId, 0xA, arg0->position, 0x96);
+                func_80102424(arg0, 2);
             }
+            break;
+
         case 2:
             break;
+
         case 3:
-            anim_t = func_80101F24(actor);
-            func_80105A9C(actor, func_800F3780(anim_t, D_80801204_chnastycavemen, 5) *
-                                       (150.0f * actor->scale));
-            func_80105BAC(actor);
-            func_80105834(actor);
-            func_80105230(actor, 0);
-            actor->rotation[1] = func_800F1DCC(actor->rotation[1], 180.0f);
-            if (func_80105A5C(actor)) {
+            func_80105A9C(arg0, func_800F3780(func_80101F24(arg0), D_80801204_chnastycavemen, 5) * (150.0f * arg0->scale));
+            func_80105BAC(arg0);
+            func_80105834(arg0);
+            func_80105230(arg0, NULL);
+            arg0->rotation[1] = func_800F1DCC(arg0->rotation[1], 180.0f);
+            if (func_80105A5C(arg0))
+            {
                 func_80090708(0);
-                func_80102424(actor, 4);
+                func_80102424(arg0, 4);
             }
             break;
+
         case 4:
-            if (func_8010C9FC(actor->position, 600, 400, -200) && !activePlayer_includedInTransformMask(0x10000)) {
-                dialog_id = 0;
-                if (func_80800060_chnastycavemen()) {
-                    dialog_id = 0x17EF;
-                } else if (func_8008FF6C() == 0xF) {
-                    dialog_id = 0x17F0;
-                } else if (_subaddiedialog_entrypoint_5(actor->position, 400, 45, 0)) {
-                    dialog_id = 0x1804;
+            if (func_8010C9FC(arg0->position, 600, 400, -200) && !activePlayer_includedInTransformMask(ALLOW_CLOCKWORK))
+            {
+                msgId = 0;
+                if (func_80800060_chnastycavemen())
+                {
+                    msgId = 0x17EF;
                 }
-                if (dialog_id) {
-                    _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 10, actor->position,
-                                                  150);
-                    func_80102424(actor, 2);
+                else if (func_8008FF6C() == 0xF)
+                {
+                    msgId = 0x17F0;
+                }
+                else if (_subaddiedialog_entrypoint_5(arg0->position, 400, 0x2D, 0))
+                {
+                    msgId = 0x1804;
+                }
+                if (msgId)
+                {
+                    _subaddiedialog_entrypoint_11(arg0->unk0, msgId, 0xA, arg0->position, 0x96);
+                    func_80102424(arg0, 2);
                 }
             }
+            break;
     }
 }
 
-void func_80800E68_chnastycavemen(s32 actor, s32 unk_1)
+void func_80800E68_chnastycavemen(Actor* arg0, void* arg1)
 {
-    func_80101808(actor, &func_801017D0);
+    func_80101808(arg0, func_801017D0);
 }
 
 int func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
@@ -475,68 +507,7 @@ int func_80800E90_chnastycavemen(Actor *actor, s32 msg, s32 msg_arg)
     return 1;
 }
 
-s32 func_8080103C_chnastycavemen(s32 expression)
+void func_8080103C_chnastycavemen(Actor* arg0)
 {
-    s32 result;
-
-    result = _suexpression_entrypoint_8(expression, 1);
+    _suexpression_entrypoint_8(arg0, 1);
 }
-
-extern void func_80102EC0();
-extern void func_80107C2C();
-u32 D_808010B0_chnastycavemen[14] = {0x0,        0x0,        0x40466666, 0x2F10001,  0x4019999A,
-                                     0x2F20002,  0x40533333, 0x2F30001,  0x40600000, 0x2F40002,
-                                     0x3F28F5C3, 0x2F00001,  0x40600000, 0x2F40001};
-int D_808010E8_chnastycavemen[18] = {0x1DE01DA,
-                                     0x7EE0001,
-                                     (u32) &D_808010B0_chnastycavemen,
-                                     (u32) func_80102EC0,
-                                     (u32) func_8080067C_chnastycavemen,
-                                     (u32) func_80800B10_chnastycavemen,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x40420,
-                                     0x0,
-                                     0x0,
-                                     0x580000,
-                                     0x0,
-                                     (u32) func_80107C2C,
-                                     -0x7BFFABEE,
-                                     (u32) func_808009BC_chnastycavemen,
-                                     0x0};
-s32 D_80801130_chnastycavemen[2] = {0x1305B6, 0x0};
-u8 D_80801138_chnastycavemen[12] = {0x0, 0x13, 0x5, 0xC6, 0x0, 0xD, 0x0, 0xCC, 0x0, 0xD9, 0x0, 0x0};
-u8 D_80801144_chnastycavemen[12] = {0x0, 0x13, 0x5, 0xC7, 0x0, 0xD, 0x0, 0xCC, 0x0, 0xD9, 0x0, 0x0};
-u8 D_80801150_chnastycavemen[8] = {0x0, 0x13, 0x4, 0xAA, 0x0, 0x0, 0x0, 0x0};
-u8 D_80801158_chnastycavemen[12] = {0x0, 0x13, 0x5, 0xCE, 0x0, 0xA, 0x0, 0xE6, 0x0, 0x0, 0x0, 0x0};
-u8 D_80801164_chnastycavemen[16] = {0x3F, 0x19, 0x99, 0x9A, 0x3F, 0x3D, 0x70, 0xA4,
-                                    0x3F, 0x61, 0x47, 0xAE, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80801174_chnastycavemen[8] = {0x0, 0x13, 0x4, 0x17, 0x0, 0x0, 0x0, 0x0};
-u8 D_8080117C_chnastycavemen[16] = {0x3E, 0x74, 0x39, 0x58, 0x3E, 0xB7, 0x4B, 0xC7,
-                                    0x3E, 0xCA, 0x9,  0x3,  0xBF, 0x80, 0x0,  0x0};
-u8 D_8080118C_chnastycavemen[8] = {0x0, 0x13, 0x4, 0x17, 0x0, 0x0, 0x0, 0x0};
-u32 D_80801194_chnastycavemen[10] = {0x0,       0x0,        0x406CCCCD, 0x2F50000,  0x406CCCCD,
-                                     0x2F50000, 0x3F222222, 0x2F60000,  0x406CCCCD, 0x2F50000};
-int D_808011BC_chnastycavemen[18] = {0x15801DB,
-                                     0x7EE0001,
-                                     (u32) &D_80801194_chnastycavemen,
-                                     (u32) func_80102EC0,
-                                     (u32) func_80800BE0_chnastycavemen,
-                                     (u32) func_80800E68_chnastycavemen,
-                                     0xBB80000,
-                                     0x3F800000,
-                                     0x0,
-                                     0x40020,
-                                     (u32) func_8080103C_chnastycavemen,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFBBEE,
-                                     (u32) func_80800E90_chnastycavemen,
-                                     0x0};
-u8 D_80801204_chnastycavemen[44] = {0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0,  0x0,  0x3E, 0x80, 0x0,
-                                    0x0,  0x3F, 0x80, 0x0,  0x0, 0x3F, 0x0,  0x0,  0x0,  0x0,  0x0,
-                                    0x0,  0x0,  0x3F, 0x40, 0x0, 0x0,  0x3F, 0x80, 0x0,  0x0,  0x3F,
-                                    0x80, 0x0,  0x0,  0x0,  0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0};

@@ -1,5 +1,3 @@
-// Cloud Cuckooland Trash Can minigame (single and multiplayer): hit the garbage creatures that
-// pop up within 60 s; the trash-can host, garbage actor, lid deflector and door live here.
 #include "common.h"
 
 #define TRASH_IMPACT(volume)                                                                       \
@@ -26,32 +24,23 @@ extern int _subaddiefind_entrypoint_5(s32, Actor **, s32, f32 *, f32, f32 (*)(f3
 typedef struct {
     s32 local_0[4];
 } TrashParticleColours27;
-extern TrashParticleColours27 D_80803164_chtrashcangame;
-extern u8 D_80803174_chtrashcangame[];
 extern f32 func_800C6920(f32 *, f32, f32, s32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
 extern f32 rand_fBounded(f32, f32);
-extern int D_808031B4_chtrashcangame[];
 typedef union {
     s32 local_0;
     s16 local_1[2];
 } TrashCanEventValue;
-extern int D_808031FC_chtrashcangame[];
 extern f32 func_800F1DF4(f32 *, f32 *);
-extern int D_808033A0_chtrashcangame[];
 extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern s32 _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
-extern int D_808033E8_chtrashcangame[];
 extern f32 func_80103EF4(Actor *);
 extern void _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
 extern void _chdoormake_entrypoint_5(Actor *, f32);
-extern int D_80803430_chtrashcangame[];
-extern u8 D_80803090_chtrashcangame[];
 extern s16 D_80803096_chtrashcangame;
 extern f32 func_80103EAC(Actor *);
 extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
 extern void func_800CE8D8(s32, f32, s32);
-extern u8 D_808030AC_chtrashcangame[];
 extern s32 _gcdialogcamera_entrypoint_0(s32, s32);
 extern void _gcdialogcamera_entrypoint_3(void *, f32);
 typedef struct {
@@ -61,16 +50,6 @@ typedef struct {
     u16 local_0, local_1;
     f32 local_2;
 } TrashAnimation;
-extern TrashAnimation D_80802FF4_chtrashcangame[];
-extern TrashParticleColours27 D_808030BC_chtrashcangame;
-extern TrashParticleColours27 D_808030CC_chtrashcangame;
-extern TrashParticleColours27 D_808030DC_chtrashcangame;
-extern TrashParticleColours27 D_808030EC_chtrashcangame;
-extern TrashParticleColours27 D_808030FC_chtrashcangame;
-extern TrashParticleColours27 D_8080310C_chtrashcangame;
-extern TrashParticleColours27 D_8080311C_chtrashcangame;
-extern TrashTimes7 D_8080312C_chtrashcangame;
-extern TrashTimes7 D_80803148_chtrashcangame;
 extern void func_800C4140(s32, f32 *, s32);
 extern f32 rand_f(void);
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
@@ -80,11 +59,6 @@ extern s32 func_800BBCB8(f32 *, f32 *, f32, s32, u8 *);
 extern void func_800BA994(s32, s16, s16, s16, s16, s16, s16);
 extern void func_800F4F34(s32, f32 *, f32, f32);
 extern Actor *func_80106790(Unk80132ED0 *);
-extern u8 D_80803398_chtrashcangame[];
-extern u8 D_80803394_chtrashcangame[];
-extern u8 D_80803364_chtrashcangame[];
-extern u8 D_80803324_chtrashcangame[];
-extern u8 D_8080339C_chtrashcangame[];
 extern s32 func_800B53A4(s32);
 extern void _chscorepoints_entrypoint_2(s32, s32, f32 *, s32);
 void func_808017F0_chtrashcangame();
@@ -94,6 +68,110 @@ void func_8080134C_chtrashcangame();
 s32 func_80801558_chtrashcangame();
 void func_808019EC_chtrashcangame();
 void func_80801EE8_chtrashcangame();
+void func_808018E4_chtrashcangame();
+void func_80801740_chtrashcangame();
+void func_8080189C_chtrashcangame();
+void func_808016B4_chtrashcangame();
+extern void func_80105834();
+extern void func_80101870();
+extern void func_80108ED0();
+extern void func_80107C2C();
+extern void _chdoor_entrypoint_0();
+extern void _chdoor_entrypoint_1();
+
+void func_80800180_chtrashcangame(Actor *actor);
+s32 func_8080093C_chtrashcangame(Actor *actor, s32 event, s32 value);
+void func_80801D54_chtrashcangame(u8 *actor);
+void func_80801CF0_chtrashcangame(s32 param_0);
+s32 func_808020D8_chtrashcangame(Actor *actor, s32 event, TrashCanEventValue value);
+void func_8080223C_chtrashcangame(Actor *actor);
+void func_808021BC_chtrashcangame(Actor *actor);
+s32 func_8080292C_chtrashcangame(Actor *actor, s32 event, s32 param_2);
+void func_80802C40_chtrashcangame(f32 *actor_pos);
+void func_80802CC0_chtrashcangame(Actor *actor);
+
+u32 D_80802FF0_chtrashcangame[1] = {0x0};
+TrashAnimation D_80802FF4_chtrashcangame[19] = {
+    0x0,   0x0, 7.21f, 0x369, 0x1, 7.21f, 0x369, 0x1, 7.21f, 0x369, 0x1, 7.21f, 0x369, 0x1, 7.21f,
+    0x369, 0x1, 7.21f, 0x369, 0x1, 7.21f, 0x369, 0x1, 7.21f, 0x369, 0x1, 6.67f, 0x36A, 0x1, 6.67f,
+    0x36A, 0x1, 4.95f, 0x36B, 0x1, 4.95f, 0x36B, 0x1, 4.95f, 0x36B, 0x1, 4.95f, 0x36B, 0x1, 4.95f,
+    0x36B, 0x1, 4.95f, 0x369, 0x1, 4.95f, 0x369, 0x1, 4.95f, 0x36B, 0x1, 4.95f};
+static u32 D_80802FF4_chtrashcangame_rest[1] = {0x36B0001};
+u8 D_80803090_chtrashcangame[28] = {0x3, 0x8E, 0x1,  0x5E, 0x13, 0xEE, 0x13, 0xEF, 0x0, 0x0,
+                                    0x4, 0x0,  0x12, 0x8,  0x0,  0x0,  0x0,  0x6A, 0x0, 0x0,
+                                    0x0, 0x4E, 0x26, 0x3C, 0x3,  0x0,  0x0,  0x0};
+u8 D_808030AC_chtrashcangame[16] = {0x43, 0x96, 0x0, 0x0, 0x42, 0xC8, 0x0, 0x0,
+                                    0x42, 0xC8, 0x0, 0x0, 0x43, 0x48, 0x0, 0x0};
+TrashParticleColours27 D_808030BC_chtrashcangame = {0x3E439581, 0x3F43D70A, 0x3F5851EC,
+                                                    -0x40800000};
+TrashParticleColours27 D_808030CC_chtrashcangame = {0x3E6147AE, 0x3F4D0E56, 0x3F62D0E5,
+                                                    -0x40800000};
+TrashParticleColours27 D_808030DC_chtrashcangame = {0x3E000000, 0x3F41CAC1, 0x3F574BC7,
+                                                    -0x40800000};
+TrashParticleColours27 D_808030EC_chtrashcangame = {0x3E439581, 0x3F43D70A, 0x3F5851EC,
+                                                    -0x40800000};
+TrashParticleColours27 D_808030FC_chtrashcangame = {0x3E6147AE, 0x3F4D0E56, 0x3F62D0E5,
+                                                    -0x40800000};
+TrashParticleColours27 D_8080310C_chtrashcangame = {0x3E000000, 0x3F41CAC1, 0x3F574BC7,
+                                                    -0x40800000};
+TrashParticleColours27 D_8080311C_chtrashcangame = {0x3E147AE1, 0x3E6A7EFA, 0x3EA45A1D,
+                                                    -0x40800000};
+TrashTimes7 D_8080312C_chtrashcangame = {0x3E3A5E35, 0x3E87AE14, 0x3EB7CED9, 0x3ECF5C29,
+                                         0x3F20C49C, 0x3F36872B, -0x40800000};
+TrashTimes7 D_80803148_chtrashcangame = {0x3E0624DD, 0x3E5D2F1B, 0x3E9D2F1B, 0x3EC7AE14,
+                                         0x3F2E5604, 0x3F445A1D, -0x40800000};
+TrashParticleColours27 D_80803164_chtrashcangame = {-0x699BB97E, -0x6969B97E, 0x64964682,
+                                                    0x64644682};
+u8 D_80803174_chtrashcangame[64] = {
+    0x1, 0x10, 0x0, 0x1D, 0x9, 0xDC, 0x0, 0x18, 0x0, 0x0,  0x0, 0x2,  0xC, 0x0,  0xF, 0x0,
+    0x0, 0x1B, 0x0, 0x64, 0x0, 0xC8, 0x0, 0x16, 0x6, 0x0,  0x0, 0x2C, 0x0, 0x0,  0x0, 0x32,
+    0x0, 0x0,  0x0, 0x0,  0x0, 0x64, 0x0, 0x0,  0x0, 0x22, 0x0, 0x33, 0x0, 0x33, 0x4, 0x0,
+    0x5, 0x0,  0x0, 0x15, 0x0, 0x66, 0x0, 0x80, 0x0, 0x2B, 0x3, 0x0,  0x4, 0x0,  0x0, 0x0};
+ActorData D_808031B4_chtrashcangame = {344, 1141, 0x808, 3, D_80802FF0_chtrashcangame, func_80800180_chtrashcangame, func_80105834,
+    func_80101870, 0, 0, 1.0f, 0, 0, {{0, 265}}, NULL, func_80108ED0, 0, 0, NULL,
+    func_80107C2C, {{-32768, 9218}}, func_8080093C_chtrashcangame, 0, 0};
+ActorData D_808031FC_chtrashcangame = {344, 1308, 0, 1, NULL, func_80801D54_chtrashcangame, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, func_80108ED0, 0, 0, func_80801CF0_chtrashcangame,
+    func_80107C2C, {{-32768, 9730}}, func_808020D8_chtrashcangame, 0, 0};
+u32 D_80803244_chtrashcangame[10] = {0x0,       0x0,        0x3F000000, 0x361004A,  0x3F800000,
+                                     0x3610009, 0x40400000, 0x362004A,  0x3F000000, 0x3610092};
+u8 D_8080326C_chtrashcangame[84] = {
+    0x0,  0x1D, 0x9,  0xC8, 0x0,  0x19, 0x0, 0x0,  0x0, 0x3,  0x0, 0x1B, 0xFE, 0x70,
+    0xFE, 0xD4, 0x0,  0x2D, 0x0,  0xC8, 0x1, 0x90, 0x0, 0xE,  0x0, 0x0,  0x0,  0x32,
+    0x0,  0x16, 0x14, 0x0,  0x0,  0x27, 0x0, 0x0,  0x0, 0x96, 0x0, 0x0,  0x1,  0xC2,
+    0x0,  0x23, 0x0,  0x26, 0x0,  0x15, 0x0, 0xC,  0x0, 0xD9, 0x0, 0x2B, 0x1,  0x0,
+    0x2,  0x0,  0x0,  0x31, 0xFF, 0xF6, 0x0, 0x0,  0x0, 0x2F, 0x1, 0x0,  0x1,  0x0,
+    0x0,  0x0,  0x0,  0x33, 0x0,  0x4C, 0x0, 0x0,  0x0, 0x66, 0x0, 0x0,  0x0,  0x0};
+u8 D_808032C0_chtrashcangame[64] = {
+    0x1, 0x10, 0x0, 0x1D, 0x9,  0xDA, 0x0, 0x1B, 0xFC, 0xE0, 0xFD, 0xA8, 0x0, 0xE,  0x0, 0x0,
+    0x0, 0x3C, 0x0, 0x23, 0x0,  0x19, 0x0, 0x15, 0x0,  0xC,  0x0,  0xE6, 0x0, 0x1E, 0x0, 0x32,
+    0x0, 0x32, 0x0, 0x16, 0x10, 0x0,  0x0, 0x2B, 0x0,  0x80, 0x1,  0x0,  0x0, 0x2F, 0x0, 0x19,
+    0x0, 0x33, 0x0, 0x0,  0x0,  0x0,  0x0, 0x0,  0x0,  0x0,  0x0,  0x82, 0x0, 0x0,  0x0, 0x0};
+u8 D_80803300_chtrashcangame[36] = {0x3C, 0xCC, 0xCC, 0xCD, 0x3D, 0x4C, 0xCC, 0xCD, 0x3D,
+                                    0x99, 0x99, 0x9A, 0x3D, 0xCC, 0xCC, 0xCD, 0x3E, 0x19,
+                                    0x99, 0x9A, 0x3E, 0x4C, 0xCC, 0xCD, 0x3E, 0x80, 0x0,
+                                    0x0,  0x3E, 0x99, 0x99, 0x9A, 0xBF, 0x80, 0x0,  0x0};
+u8 D_80803324_chtrashcangame[64] = {
+    0x0, 0x1D, 0x9,  0x20, 0x0, 0x1B, 0xFC, 0x7C, 0xFD, 0xA8, 0x0, 0x2D, 0x1, 0xF4, 0x2, 0xBC,
+    0x0, 0xE,  0x0,  0x0,  0x0, 0x14, 0x0,  0x27, 0x0,  0x0,  0x0, 0x0,  0x1, 0xF4, 0x1, 0xF4,
+    0x0, 0x16, 0x14, 0x2,  0x0, 0x23, 0x0,  0x59, 0x0,  0x2B, 0x1, 0x80, 0x2, 0x0,  0x0, 0x4,
+    0x0, 0x66, 0x0,  0x7,  0x0, 0x3,  0x0,  0x31, 0xFF, 0xEC, 0x0, 0x14, 0x0, 0x0,  0x0, 0x0};
+u8 D_80803364_chtrashcangame[48] = {
+    0x6, 0x10, 0x0, 0x1D, 0x9, 0xDA, 0x0, 0x1B, 0xFC, 0x18, 0xFC, 0x7C, 0x0, 0x2D, 0x1, 0xF4,
+    0x2, 0x58, 0x0, 0xE,  0x0, 0x0,  0x0, 0x14, 0x0,  0x16, 0x10, 0x0,  0x0, 0x23, 0x0, 0x19,
+    0x0, 0x2B, 0x1, 0x80, 0x2, 0x0,  0x0, 0x31, 0xFF, 0xCE, 0x0,  0x32, 0x0, 0x0,  0x0, 0x0};
+u8 D_80803394_chtrashcangame[4] = {0xB4, 0x64, 0x64, 0xFF};
+u8 D_80803398_chtrashcangame[4] = {0x64, 0xB4, 0x64, 0xFF};
+u8 D_8080339C_chtrashcangame[4] = {0x64, 0x64, 0xB4, 0xFF};
+ActorData D_808033A0_chtrashcangame = {290, 1142, 0x806, 1, D_80803244_chtrashcangame, func_8080223C_chtrashcangame, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 13}}, NULL, func_80108ED0, 0, 0, func_808021BC_chtrashcangame,
+    func_80107C2C, {{-32736, 4096}}, func_8080292C_chtrashcangame, 0, 0};
+ActorData D_808033E8_chtrashcangame = {344, 1294, 0x8D2, 1, NULL, func_80802C40_chtrashcangame, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+    {{-32768, 9216}}, NULL, 0, 0};
+ActorData D_80803430_chtrashcangame = {172, 1331, 0x8CC, 4, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80802CC0_chtrashcangame, func_80107C2C,
+    {{-32768, 9218}}, _chdoor_entrypoint_1, 0, 0};
 
 // Clear all player scores.
 void func_80800000_chtrashcangame(Actor *actor)
@@ -163,10 +241,6 @@ void func_80800144_chtrashcangame(Actor *actor, s32 player, s32 points)
     func_80800098_chtrashcangame(actor, player, score + points);
 }
 
-void func_808018E4_chtrashcangame();
-
-void func_80801740_chtrashcangame();
-
 void func_80800180_chtrashcangame(Actor *actor)
 {
     _sudeflect_entrypoint_1(actor->position, func_80103EF4(actor), 0.0f, func_80103EAC(actor),
@@ -218,10 +292,6 @@ void func_80800180_chtrashcangame(Actor *actor)
     func_80800BA8_chtrashcangame(actor);
     func_808018E4_chtrashcangame(actor);
 }
-
-void func_8080189C_chtrashcangame();
-
-void func_808016B4_chtrashcangame();
 
 void func_808003D0_chtrashcangame(Actor *actor, s32 state)
 {
@@ -787,11 +857,10 @@ if (*(s32 *) &actor->unk50 < (s32) actor->actorData[7]) {
 
 }
 
-int chtrashcangame_entrypoint_0()
+ActorData* chtrashcangame_entrypoint_0()
 {
-    return (int) &D_808031B4_chtrashcangame;
+    return &D_808031B4_chtrashcangame;
 }
-
 void func_80801CF0_chtrashcangame(s32 param_0)
 {
     s32 i;
@@ -946,11 +1015,10 @@ s32 func_808020D8_chtrashcangame(Actor *actor, s32 event, TrashCanEventValue val
 
 }
 
-int chtrashcangame_entrypoint_1()
+ActorData* chtrashcangame_entrypoint_1()
 {
-    return (int) &D_808031FC_chtrashcangame;
+    return &D_808031FC_chtrashcangame;
 }
-
 void func_808021BC_chtrashcangame(Actor *actor)
 {
     f32 player_pos[3];
@@ -1116,11 +1184,10 @@ if (event == 0x40) {
 return 0;
 }
 
-int chtrashcangame_entrypoint_2()
+ActorData* chtrashcangame_entrypoint_2()
 {
-    return (int) &D_808033A0_chtrashcangame;
+    return &D_808033A0_chtrashcangame;
 }
-
 void func_80802C40_chtrashcangame(f32 *actor_pos)
 {
     f32 deflect_pos[3];
@@ -1136,11 +1203,10 @@ if (character_includedInTransformMask(unk_0, 0x400)) {
 
 }
 
-int *chtrashcangame_entrypoint_3()
+ActorData* chtrashcangame_entrypoint_3()
 {
     return &D_808033E8_chtrashcangame;
 }
-
 void func_80802CC0_chtrashcangame(Actor *actor)
 {
     _chdoormake_entrypoint_3(actor, actor->rotation[1], 90.0f, func_80103EF4(actor), 0x802,
@@ -1149,173 +1215,7 @@ void func_80802CC0_chtrashcangame(Actor *actor)
     _chdoormake_entrypoint_5(actor, 2.0f);
 }
 
-int chtrashcangame_entrypoint_4()
+ActorData* chtrashcangame_entrypoint_4()
 {
     return &D_80803430_chtrashcangame;
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-extern void _chdoor_entrypoint_0();
-extern void _chdoor_entrypoint_1();
-u32 D_80802FF0_chtrashcangame[1] = {0x0};
-TrashAnimation D_80802FF4_chtrashcangame[19] = {
-    0x0,   0x0, 7.21f, 0x369, 0x1, 7.21f, 0x369, 0x1, 7.21f, 0x369, 0x1, 7.21f, 0x369, 0x1, 7.21f,
-    0x369, 0x1, 7.21f, 0x369, 0x1, 7.21f, 0x369, 0x1, 7.21f, 0x369, 0x1, 6.67f, 0x36A, 0x1, 6.67f,
-    0x36A, 0x1, 4.95f, 0x36B, 0x1, 4.95f, 0x36B, 0x1, 4.95f, 0x36B, 0x1, 4.95f, 0x36B, 0x1, 4.95f,
-    0x36B, 0x1, 4.95f, 0x369, 0x1, 4.95f, 0x369, 0x1, 4.95f, 0x36B, 0x1, 4.95f};
-static u32 D_80802FF4_chtrashcangame_rest[1] = {0x36B0001};
-u8 D_80803090_chtrashcangame[28] = {0x3, 0x8E, 0x1,  0x5E, 0x13, 0xEE, 0x13, 0xEF, 0x0, 0x0,
-                                    0x4, 0x0,  0x12, 0x8,  0x0,  0x0,  0x0,  0x6A, 0x0, 0x0,
-                                    0x0, 0x4E, 0x26, 0x3C, 0x3,  0x0,  0x0,  0x0};
-u8 D_808030AC_chtrashcangame[16] = {0x43, 0x96, 0x0, 0x0, 0x42, 0xC8, 0x0, 0x0,
-                                    0x42, 0xC8, 0x0, 0x0, 0x43, 0x48, 0x0, 0x0};
-TrashParticleColours27 D_808030BC_chtrashcangame = {0x3E439581, 0x3F43D70A, 0x3F5851EC,
-                                                    -0x40800000};
-TrashParticleColours27 D_808030CC_chtrashcangame = {0x3E6147AE, 0x3F4D0E56, 0x3F62D0E5,
-                                                    -0x40800000};
-TrashParticleColours27 D_808030DC_chtrashcangame = {0x3E000000, 0x3F41CAC1, 0x3F574BC7,
-                                                    -0x40800000};
-TrashParticleColours27 D_808030EC_chtrashcangame = {0x3E439581, 0x3F43D70A, 0x3F5851EC,
-                                                    -0x40800000};
-TrashParticleColours27 D_808030FC_chtrashcangame = {0x3E6147AE, 0x3F4D0E56, 0x3F62D0E5,
-                                                    -0x40800000};
-TrashParticleColours27 D_8080310C_chtrashcangame = {0x3E000000, 0x3F41CAC1, 0x3F574BC7,
-                                                    -0x40800000};
-TrashParticleColours27 D_8080311C_chtrashcangame = {0x3E147AE1, 0x3E6A7EFA, 0x3EA45A1D,
-                                                    -0x40800000};
-TrashTimes7 D_8080312C_chtrashcangame = {0x3E3A5E35, 0x3E87AE14, 0x3EB7CED9, 0x3ECF5C29,
-                                         0x3F20C49C, 0x3F36872B, -0x40800000};
-TrashTimes7 D_80803148_chtrashcangame = {0x3E0624DD, 0x3E5D2F1B, 0x3E9D2F1B, 0x3EC7AE14,
-                                         0x3F2E5604, 0x3F445A1D, -0x40800000};
-TrashParticleColours27 D_80803164_chtrashcangame = {-0x699BB97E, -0x6969B97E, 0x64964682,
-                                                    0x64644682};
-u8 D_80803174_chtrashcangame[64] = {
-    0x1, 0x10, 0x0, 0x1D, 0x9, 0xDC, 0x0, 0x18, 0x0, 0x0,  0x0, 0x2,  0xC, 0x0,  0xF, 0x0,
-    0x0, 0x1B, 0x0, 0x64, 0x0, 0xC8, 0x0, 0x16, 0x6, 0x0,  0x0, 0x2C, 0x0, 0x0,  0x0, 0x32,
-    0x0, 0x0,  0x0, 0x0,  0x0, 0x64, 0x0, 0x0,  0x0, 0x22, 0x0, 0x33, 0x0, 0x33, 0x4, 0x0,
-    0x5, 0x0,  0x0, 0x15, 0x0, 0x66, 0x0, 0x80, 0x0, 0x2B, 0x3, 0x0,  0x4, 0x0,  0x0, 0x0};
-int D_808031B4_chtrashcangame[18] = {0x1580475,
-                                     0x8080003,
-                                     (u32) &D_80802FF0_chtrashcangame,
-                                     (u32) func_80800180_chtrashcangame,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x3F800000,
-                                     0x0,
-                                     0x109,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFDBFE,
-                                     (u32) func_8080093C_chtrashcangame,
-                                     0x0};
-int D_808031FC_chtrashcangame[18] = {0x158051C,
-                                     0x1,
-                                     0x0,
-                                     (u32) func_80801D54_chtrashcangame,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x1,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0x0,
-                                     (u32) func_80801CF0_chtrashcangame,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFD9FE,
-                                     (u32) func_808020D8_chtrashcangame,
-                                     0x0};
-u32 D_80803244_chtrashcangame[10] = {0x0,       0x0,        0x3F000000, 0x361004A,  0x3F800000,
-                                     0x3610009, 0x40400000, 0x362004A,  0x3F000000, 0x3610092};
-u8 D_8080326C_chtrashcangame[84] = {
-    0x0,  0x1D, 0x9,  0xC8, 0x0,  0x19, 0x0, 0x0,  0x0, 0x3,  0x0, 0x1B, 0xFE, 0x70,
-    0xFE, 0xD4, 0x0,  0x2D, 0x0,  0xC8, 0x1, 0x90, 0x0, 0xE,  0x0, 0x0,  0x0,  0x32,
-    0x0,  0x16, 0x14, 0x0,  0x0,  0x27, 0x0, 0x0,  0x0, 0x96, 0x0, 0x0,  0x1,  0xC2,
-    0x0,  0x23, 0x0,  0x26, 0x0,  0x15, 0x0, 0xC,  0x0, 0xD9, 0x0, 0x2B, 0x1,  0x0,
-    0x2,  0x0,  0x0,  0x31, 0xFF, 0xF6, 0x0, 0x0,  0x0, 0x2F, 0x1, 0x0,  0x1,  0x0,
-    0x0,  0x0,  0x0,  0x33, 0x0,  0x4C, 0x0, 0x0,  0x0, 0x66, 0x0, 0x0,  0x0,  0x0};
-u8 D_808032C0_chtrashcangame[64] = {
-    0x1, 0x10, 0x0, 0x1D, 0x9,  0xDA, 0x0, 0x1B, 0xFC, 0xE0, 0xFD, 0xA8, 0x0, 0xE,  0x0, 0x0,
-    0x0, 0x3C, 0x0, 0x23, 0x0,  0x19, 0x0, 0x15, 0x0,  0xC,  0x0,  0xE6, 0x0, 0x1E, 0x0, 0x32,
-    0x0, 0x32, 0x0, 0x16, 0x10, 0x0,  0x0, 0x2B, 0x0,  0x80, 0x1,  0x0,  0x0, 0x2F, 0x0, 0x19,
-    0x0, 0x33, 0x0, 0x0,  0x0,  0x0,  0x0, 0x0,  0x0,  0x0,  0x0,  0x82, 0x0, 0x0,  0x0, 0x0};
-u8 D_80803300_chtrashcangame[36] = {0x3C, 0xCC, 0xCC, 0xCD, 0x3D, 0x4C, 0xCC, 0xCD, 0x3D,
-                                    0x99, 0x99, 0x9A, 0x3D, 0xCC, 0xCC, 0xCD, 0x3E, 0x19,
-                                    0x99, 0x9A, 0x3E, 0x4C, 0xCC, 0xCD, 0x3E, 0x80, 0x0,
-                                    0x0,  0x3E, 0x99, 0x99, 0x9A, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80803324_chtrashcangame[64] = {
-    0x0, 0x1D, 0x9,  0x20, 0x0, 0x1B, 0xFC, 0x7C, 0xFD, 0xA8, 0x0, 0x2D, 0x1, 0xF4, 0x2, 0xBC,
-    0x0, 0xE,  0x0,  0x0,  0x0, 0x14, 0x0,  0x27, 0x0,  0x0,  0x0, 0x0,  0x1, 0xF4, 0x1, 0xF4,
-    0x0, 0x16, 0x14, 0x2,  0x0, 0x23, 0x0,  0x59, 0x0,  0x2B, 0x1, 0x80, 0x2, 0x0,  0x0, 0x4,
-    0x0, 0x66, 0x0,  0x7,  0x0, 0x3,  0x0,  0x31, 0xFF, 0xEC, 0x0, 0x14, 0x0, 0x0,  0x0, 0x0};
-u8 D_80803364_chtrashcangame[48] = {
-    0x6, 0x10, 0x0, 0x1D, 0x9, 0xDA, 0x0, 0x1B, 0xFC, 0x18, 0xFC, 0x7C, 0x0, 0x2D, 0x1, 0xF4,
-    0x2, 0x58, 0x0, 0xE,  0x0, 0x0,  0x0, 0x14, 0x0,  0x16, 0x10, 0x0,  0x0, 0x23, 0x0, 0x19,
-    0x0, 0x2B, 0x1, 0x80, 0x2, 0x0,  0x0, 0x31, 0xFF, 0xCE, 0x0,  0x32, 0x0, 0x0,  0x0, 0x0};
-u8 D_80803394_chtrashcangame[4] = {0xB4, 0x64, 0x64, 0xFF};
-u8 D_80803398_chtrashcangame[4] = {0x64, 0xB4, 0x64, 0xFF};
-u8 D_8080339C_chtrashcangame[4] = {0x64, 0x64, 0xB4, 0xFF};
-int D_808033A0_chtrashcangame[18] = {0x1220476,
-                                     0x8060001,
-                                     (u32) &D_80803244_chtrashcangame,
-                                     (u32) func_8080223C_chtrashcangame,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0xD,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0x0,
-                                     (u32) func_808021BC_chtrashcangame,
-                                     (u32) func_80107C2C,
-                                     -0x7FDFF000,
-                                     (u32) func_8080292C_chtrashcangame,
-                                     0x0};
-int D_808033E8_chtrashcangame[18] = {0x158050E,
-                                     0x8D20001,
-                                     0x0,
-                                     (u32) func_80802C40_chtrashcangame,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x20C00,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFDC00,
-                                     0x0,
-                                     0x0};
-int D_80803430_chtrashcangame[20] = {0xAC0533,
-                                     0x8CC0004,
-                                     0x0,
-                                     (u32) _chdoor_entrypoint_0,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x800,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80802CC0_chtrashcangame,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFDBFE,
-                                     (u32) _chdoor_entrypoint_1,
-                                     0x0,
-                                     0x0,
-                                     0x0};

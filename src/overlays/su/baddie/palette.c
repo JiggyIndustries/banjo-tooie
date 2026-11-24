@@ -1,120 +1,96 @@
-// Probably an animated texture-palette swap for an actor: copies a palette asset into a per-actor
-// buffer, cross-fades between two palettes over a duration, and uploads it to the actor's model.
-#include "common.h"
+#include "su/baddiepallette.h"
 
 typedef struct {
-    u16 to_id;
-    u16 from_id;
-    u16 state;
-    u8 pad_6[10];
-    u8 colors[0x800];
-} BaddiePalette;
-extern void *asset_load(s32);
-extern void func_801032B0(Actor *, s32, u16);
-extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern void func_800F3214(s32 *, s32 *, s32 *, f32);
-typedef struct {
-    u16 to_id;
-    u16 from_id;
+    u16 asset;
+    u16 prevAsset;
     s16 state;
-    s16 pad_6;
+    s16 dirty;
     f32 timer;
     f32 duration;
-} PalS;
-extern void func_800B25D8();
-extern void func_80100F0C();
-extern void *func_80103C94(Actor *);
-extern void *func_800B2840(void *);
-void subaddiepalette_entrypoint_4();
+    u8 colors[0x800];
+} BaddiePalette;
 
-// Load palette asset id into the buffer and upload it.
-void subaddiepalette_entrypoint_0(Actor *actor, BaddiePalette *palette, u16 id)
+void subaddiepalette_entrypoint_4(Actor* arg0, BaddiePalette* palette);
+
+void subaddiepalette_entrypoint_0(Actor* arg0, BaddiePalette* palette, u16 asset)
 {
-    rare_memcpy(palette->colors, asset_load(id), 0x800);
-    func_800D6CEC(id);
-    palette->to_id = id;
+    rare_memcpy(palette->colors, asset_load(asset), 0x800);
+    func_800D6CEC(asset);
+    palette->asset = asset;
     palette->state = 0;
-    subaddiepalette_entrypoint_4(actor, palette);
-    func_801032B0(actor, actor->unk0->unk14, id);
+    subaddiepalette_entrypoint_4(arg0, palette);
+    func_801032B0(arg0, arg0->unk0->unk14, asset);
 }
 
-// Per-frame update: cross-fade between two palettes and re-upload.
-void subaddiepalette_entrypoint_1(Actor *actor, BaddiePalette *palette)
+void subaddiepalette_entrypoint_1(Actor* arg0, BaddiePalette* palette)
 {
-    s32 from_color[4];
-    s32 to_color[4];
-    s32 blend[4];
-    f32 factor;
-    int done;
-    void *from_data;
-    void *to_data;
+    s32 from[4];
+    s32 to[4];
+    s32 color[4];
+    f32 t;
+    s32 done;
+    void* prev;
+    void* current;
     s32 i;
-    switch (*(s16 *) &palette->state) {
+
+    switch (palette->state) {
         case 0:
             break;
-        case 1: {
-            done = timer_reachedZero((u8 *) palette + 8);
-            factor = func_800F12D4(*(f32 *) ((u8 *) palette + 8), 0.0f,
-                                    *(f32 *) ((u8 *) palette + 12), 1.0f, 0.0f);
-            from_data = asset_load(palette->from_id);
-            to_data = asset_load(palette->to_id);
-            for (i = 0; i != 512; i++) {
-                _dbpalette_entrypoint_0(from_data, i, from_color);
-                _dbpalette_entrypoint_0(to_data, i, to_color);
-                func_800F3214(blend, from_color, to_color, factor);
-                _dbpalette_entrypoint_1(palette->colors, i, blend);
+        case 1:
+            done = timer_reachedZero(&palette->timer);
+            t = func_800F12D4(palette->timer, 0.0f, palette->duration, 1.0f, 0.0f);
+            prev = asset_load(palette->prevAsset);
+            current = asset_load(palette->asset);
+            for (i = 0; i < 0x200; i++) {
+                _dbpalette_entrypoint_0(prev, i, from);
+                _dbpalette_entrypoint_0(current, i, to);
+                func_800F3214(color, from, to, t);
+                _dbpalette_entrypoint_1(palette->colors, i, color);
             }
-            subaddiepalette_entrypoint_4(actor, palette);
-            if (done)
+            subaddiepalette_entrypoint_4(arg0, palette);
+            if (done) {
                 palette->state = 0;
-        }
+            }
+            break;
     }
 }
 
-// Start a fade to palette id; returns 0 if it is already current.
-s32 subaddiepalette_entrypoint_2(u8 **unk_0, PalS *fade, u16 id, f32 duration)
+s32 subaddiepalette_entrypoint_2(Actor* arg0, BaddiePalette* palette, u16 asset, f32 duration)
 {
-    if (fade->to_id == id) {
-        return 0;
+    if (palette->asset == asset) {
+        return FALSE;
     }
-    fade->state = 1;
-    fade->duration = duration;
-    fade->timer = duration;
-    fade->from_id = fade->to_id;
-    fade->to_id = id;
-    *(u16 *) (*unk_0 + 0x16) = id;
-    return 1;
+    palette->state = 1;
+    palette->timer = palette->duration = duration;
+    palette->prevAsset = palette->asset;
+    palette->asset = asset;
+    arg0->unk0->unk16 = asset;
+    return TRUE;
 }
 
-// Upload the palette to the model or vertex instance and count down the frames.
-void subaddiepalette_entrypoint_3(Actor *actor, u8 *palette, void *model)
+void subaddiepalette_entrypoint_3(Actor* arg0, BaddiePalette* palette, void* arg2)
 {
-    s16 frames;
+    s32 pad[2];
+    s32 sp24;
 
-    frames = *(s16 *) (palette + 6);
-    if (frames != 0) {
-        if (*(s16 *) &actor->pad60 != 0 && (u32) ((u8 *) actor)[0x7B] >> 6) {
-            func_80100F0C(*(s16 *) &actor->pad60, palette + 0x10);
-            func_800DF720(func_80100AC4(*(s16 *) &actor->pad60));
+    if (palette->dirty != 0) {
+        if (arg0->unk60 != 0 && arg0->unk7A_6 != 0) {
+            func_80100F0C(arg0->unk60, palette->colors);
+            func_800DF720(func_80100AC4(arg0->unk60));
         } else {
-            func_800B25D8(func_80103C94(actor), func_800B2840(model), palette + 0x10);
+            sp24 = func_80103C94(arg0);
+            func_800B25D8(sp24, func_800B2840(arg2), palette->colors);
         }
-        frames = *(s16 *) (palette + 6);
     }
-    if (frames)
-        *(s16 *) (palette + 6) = frames - 1;
+    if (palette->dirty != 0) {
+        palette->dirty--;
+    }
 }
 
-// Request a palette upload for one or two frames.
-void subaddiepalette_entrypoint_4(actor, palette) u8 *actor;
-u8 *palette;
+void subaddiepalette_entrypoint_4(Actor* arg0, BaddiePalette* palette)
 {
-    *(s16 *) ((u8 *) palette + 6) = 1;
-    if (((*(s16 *) ((u8 *) actor + 0x60) == 0) ||
-         (((unsigned long) (u8) *(u8 *) ((u8 *) actor + 0x7B) >> 6) == 0)) &&
-        (*(u8 *) ((u8 *) actor + 0x70) & 1)) {
-        *(s16 *) ((u8 *) palette + 6) = (s16) (*(s16 *) ((u8 *) palette + 6) + 1);
+    palette->dirty = 1;
+    if ((arg0->unk60 == 0 || arg0->unk7A_6 == 0) && arg0->unk70_24) {
+        palette->dirty++;
     }
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.

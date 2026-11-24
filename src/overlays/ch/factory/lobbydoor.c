@@ -1,82 +1,55 @@
-// Probably the GI lobby door: stays shut on entry unless conditions hold, triggers a Mr. Tannoy
-// announcement on approach, and opens (message 7) when dialog 0x1370 ends.
-#include "common.h"
+#include "ch/factory/lobbydoor.h"
 
-extern int D_80800160_chfactorylobbydoor[];
-extern int _chdoormake_entrypoint_3(s32, f32, s32, s32, s32, s32);
-extern s32 D_808001A8_chfactorylobbydoor[];
-typedef union {
-    s32 word;
-    s16 half[2];
-} DoorEventData;
-extern void event_sendToActor(Actor *, s32, s32);
-extern s32 _chdoor_entrypoint_1(Actor *, s32, s32);
+void func_808000D0_chfactorylobbydoor(Actor* arg0);
 
-int chfactorylobbydoor_entrypoint_0()
+void func_808000A8_chfactorylobbydoor(Actor* arg0);
+void func_8080000C_chfactorylobbydoor(Actor* arg0);
+s32 func_80800108_chfactorylobbydoor(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800160_chfactorylobbydoor = {172, 706, 0x84F, 4, NULL, func_808000A8_chfactorylobbydoor, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_8080000C_chfactorylobbydoor,
+    func_80107C2C, {{-32760, 9234}}, func_80800108_chfactorylobbydoor, 0, 0};
+s32 D_808001A8_chfactorylobbydoor = 400;
+s32 D_808001AC_chfactorylobbydoor[9] = {0x13701370, 0x100, 0x12230000, 0xA30000,
+    0xA4000, 0, 0, 0, 0};
+
+ActorData* chfactorylobbydoor_entrypoint_0()
 {
-    return (int) &D_80800160_chfactorylobbydoor;
+    return &D_80800160_chfactorylobbydoor;
 }
 
-// Init: keeps the door shut on entry under some conditions, then builds the door.
-void func_8080000C_chfactorylobbydoor(s32 door)
+void func_8080000C_chfactorylobbydoor(Actor* arg0)
 {
-    if ((func_800EA090() == 1) && ((collectable_isSpawned(0x35, 1) == 0) || (func_8009E958() != 1))) {
-        func_80101FDC(door, 1);
+    if (func_800EA090() == 1 && (!collectable_isSpawned(0x35, TYPE_1_JIGGY) || func_8009E958() != 1)) {
+        func_80101FDC(arg0, 1);
     }
-    if (_chdoormake_entrypoint_3(door, 0, 0x42B40000, 0x43480000, 8, -1) != 0) {
-        _chdoormake_entrypoint_5(door, 0x3FC00000);
-        _chdoormake_entrypoint_8(door, 0x5);
+    if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 200.0f, 8, -1)) {
+        _chdoormake_entrypoint_5(arg0, 1.5f);
+        _chdoormake_entrypoint_8(arg0, 5);
     }
 }
 
-void func_808000A8_chfactorylobbydoor(s32 door)
+void func_808000A8_chfactorylobbydoor(Actor* arg0)
 {
-    func_808000D0_chfactorylobbydoor();
-    _chdoor_entrypoint_0(door);
+    func_808000D0_chfactorylobbydoor(arg0);
+    _chdoor_entrypoint_0(arg0);
 }
 
-// Mr. Tannoy announcement when the player approaches.
-int func_808000D0_chfactorylobbydoor(s32 actor)
+void func_808000D0_chfactorylobbydoor(Actor* arg0)
 {
-    s32 started;
-    started = _subaddiedialog_entrypoint_7(actor, actor + 4, &D_808001A8_chfactorylobbydoor);
-    if (started != 0) {
+    if (_subaddiedialog_entrypoint_7(arg0, (s32)arg0->position, &D_808001A8_chfactorylobbydoor)) {
         _chmrtannoy_entrypoint_0();
     }
 }
 
-// Dialog 0x1370 (message 0x2E) opens the door.
-s32 func_80800108_chfactorylobbydoor(Actor *actor, s32 msg, DoorEventData data)
+s32 func_80800108_chfactorylobbydoor(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x2E) {
-        if (data.half[0] == 0x1370) {
-            event_sendToActor(actor, 7, 0);
-        }
-        return 1;
+    switch (msg) {
+        case 0x2E:
+            if (*(s16*)&arg2 == 0x1370) {
+                event_sendToActor(arg0, 7, 0);
+            }
+            return TRUE;
     }
-    return _chdoor_entrypoint_1(actor, msg, data.word);
+    return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-int D_80800160_chfactorylobbydoor[18] = {0xAC02C2,
-                                         0x84F0004,
-                                         0x0,
-                                         (u32) func_808000A8_chfactorylobbydoor,
-                                         (u32) func_80105834,
-                                         (u32) func_80101870,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x40000800,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         (u32) func_8080000C_chfactorylobbydoor,
-                                         (u32) func_80107C2C,
-                                         -0x7FF7DBEE,
-                                         (u32) func_80800108_chfactorylobbydoor,
-                                         0x0};
-s32 D_808001A8_chfactorylobbydoor[10] = {0x190,   0x13701370, 0x100, 0x12230000, 0xA30000,
-                                         0xA4000, 0x0,        0x0,   0x0,        0x0};

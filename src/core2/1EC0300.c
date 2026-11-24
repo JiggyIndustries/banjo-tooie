@@ -1,463 +1,498 @@
-// Rare's string library: strcat/strcpy/strcmp/strlen, case conversion, number-to-string
-// appenders (int, float, hex, binary), a minimal sprintf and delimiter tokenizing helpers.
-#include "common.h"
+#include "core2/1EC0300.h"
 
-#define va_arg(list, mode)                                                                         \
-    ((mode *) (list = (char *) (sizeof(mode) > 4 ? ((int) list + 2 * 8 - 1) & -8                   \
-                                                 : ((int) list + 2 * 4 - 1) & -4)))[-1]
-typedef char *va_list;
-void func_800E6AFC(char *, u8);
-void string_IToA(s32, s32);
-void string_IToAPrefix();
-void func_800E7480(s32 param_0, char *fmt, va_list args);
+#define VA_START(ap, last) (ap = (va_list)(((s32)&last + sizeof(last) + 3) & ~3))
+#define VA_ARG(list, mode) ((mode*)(list = (char*)(sizeof(mode) > 4 ? ((int)list + 2 * 8 - 1) & -8 : ((int)list + 2 * 4 - 1) & -4)))[-1]
 
-// Basic string ops: strcat, strcat-char, strcmp, strcpy, strlen, case conversion, clear.
-// strcat
-void string_concat(u8 *dst, u8 *src)
-{
-    while (*dst != '\0') {
+void string_concatChar_raw(char*, s32);
+
+//strcat
+void string_concat(char* dst, char* src) {
+    while (*(dst) != '\0') {
         dst++;
     }
-
-    while (*src != '\0') {
-        *dst = *src;
-        dst++;
-        src++;
+    while (*(src) != '\0') {
+        *(dst++) = *(src++);
     }
-    *dst = '\0';
+    *(dst) = '\0';
 }
 
-// Appends one character.
-int string_concatChar(dst, c)
-u8 *dst;
-u8 c;
+//strcatc
+void string_concatChar(char* dst, char src) 
 {
-    while (*dst != 0) {
+    while (*(dst) != '\0') 
+	{
         dst++;
     }
-
-    *dst = c;
-    {
-        dst++;
-    }
-    *dst = 0;
+    *(dst++) = src;
+    *(dst) = '\0';
 }
 
-// Number formatting, mini sprintf and delimiter token compare/skip/copy.
-// Appends each byte as hex, followed by a space.
-void func_800E6A90(s32 dst, u8 *bytes)
+void func_800E6A90(char* arg0, char* arg1)
 {
-    while (*bytes != 0) {
-        func_800E6AFC(dst, *bytes++);
-        string_concat(dst, " ");
-    }
+
+	while (*arg1 != '\0')
+	{
+		func_800E6AFC(arg0, *(arg1++));
+		string_concat(arg0, " ");
+	}
 }
 
-// Appends a byte as 0xNN (lowercase hex).
-void func_800E6AFC(char *str, u8 num)
+void func_800E6AFC(char* arg0, char arg1)
 {
-    s32 i;
-    s32 digit;
-    while (*str != '\0') {
-        str++;
-    }
-    *str = '0';
-    str++;
-    *str = 'x';
-    str++;
-    for (i = 1; i >= 0; i--) {
-        digit = (num >> (i * 4)) & 0xF;
-        if ((u8) (digit < 10)) {
-            *str = '0' + digit;
-        } else {
-            *str = 'a' - 10 + digit;
-        }
-        str++;
-    }
-    *str = '\0';
+	s32 temp_t0;
+	s32 var_v1;
+
+	while (*arg0 != '\0')
+	{
+		arg0++;
+	}
+	*arg0 = '0';
+	arg0++;
+	*arg0 = 'x';
+	arg0++;
+	for (var_v1 = 1; var_v1 >= 0; var_v1--)
+	{
+		temp_t0 = (arg1 >> var_v1 * 4) & 0xF;
+		if ((temp_t0 < 0xA) & 0xFF)
+		{
+			*arg0 = temp_t0 + '0';
+		}
+		else
+		{
+			*arg0 = temp_t0 + 'W';
+		}
+		arg0++;
+	}
+	*arg0 = '\0';
 }
 
-// Returns -1 for negative values, 1 otherwise.
-int func_800E6B7C(f32 *unk_0, f32 value)
+s32 func_800E6B7C(s32 arg0, f32 arg1)
 {
-    return (value < 0.0f) ? -1 : 1;
+	s32 returnValue;
+	if (arg1 < 0.0f)
+	{
+		returnValue = -1;
+	}
+	else
+	{
+		returnValue = 1;
+	}
+	return returnValue;
 }
 
-// Appends a float as integer part, '.' and two decimals.
-void func_800E6BAC(char *str, f32 value)
+void func_800E6BAC(char* arg0, f32 arg1)
 {
-    s32 int_part;
-    char *unk_0;
-    switch (func_800E6B7C(&unk_0, value)) {
-        case 0:
-            string_concat(str, unk_0);
-            break;
-        case -1:
-            string_concat(str, "-");
-            value = -value;
-        case 1:
-            int_part = value;
-            string_IToA(str, int_part);
-            string_concat(str, ".");
-            if ((s32) ((value - int_part) * 100.0f) < 10)
-                string_concat(str, "0");
-            string_IToA(str, (value - int_part) * 100.0f);
-    }
+	s32 temp_f4_2;
+	char* sp38;
+	switch (func_800E6B7C(&sp38, arg1))
+	{
+		case 0:
+			string_concat(arg0, sp38);
+			return;
+		case -1:
+			string_concat(arg0, "-");
+			arg1 = -arg1;
+		case 1:
+			string_IToA(arg0, (s32)arg1);
+			string_concat(arg0, ".");
+			temp_f4_2 = ((arg1 - (s32)arg1) * 100.0f);
+			if (temp_f4_2 < 0xA)
+			{
+				string_concat(arg0, "0");
+			}
+			string_IToA(arg0, temp_f4_2);
+			return;
+	}
 }
 
-// Appends a float with the given number of decimals.
-void func_800E6CA8(char *str, f32 value, s32 decimals)
+void func_800E6CA8(char* arg0, f32 arg1, s32 arg2)
 {
-    char *unk_0;
-    switch (func_800E6B7C(&unk_0, value)) {
-        case 0:
-            string_concat(str, unk_0);
-            break;
-        case -1:
-            string_concat(str, "-");
-            value = -value;
-        case 1:
-            string_IToA(str, value);
-            if (decimals) {
-                string_concat(str, ".");
-                while (decimals--) {
-                    value -= (s32) value;
-                    value *= 10.0f;
-                    string_IToA(str, value);
-                }
-            }
-    }
+	char* sp44;
+
+	switch (func_800E6B7C(&sp44, arg1))
+	{
+	case 0:
+		string_concat(arg0, sp44);
+		return;
+	case -1:
+		string_concat(arg0, "-");
+		arg1 = -arg1;
+	case 1:
+		string_IToA(arg0, arg1);
+		if (arg2 != 0)
+		{
+			string_concat(arg0, ".");
+			while (arg2--)
+			{
+				arg1 -= (s32)arg1;
+				arg1 *= 10.0f;
+				string_IToA(arg0, arg1);
+			}
+		}
+	}
 }
 
-// Appends an integer.
-void string_IToA(str, value) s32 str;
-s32 value;
+void string_IToA(char* dst, s32 value)
 {
-    string_IToAPrefix(str, value, 0, 0);
+	string_IToAPrefix(dst, value, 0, 0);
 }
 
-// Appends an integer. With use_glyphs, digits are value + 0x10 (game font glyph indices).
-void string_IToAPrefix(str, value, prefix, use_glyphs) u8 *str;
-s32 value;
-u8 prefix;
-s32 use_glyphs;
+void string_IToAPrefix(char* dst, s32 value, char prefix, s32 arg3)
 {
-    s32 divisor;
-    while (*str)
-        str++;
+	s32 powerOf10;
 
-if (value < 0) {
-    *str++ = '-';
-    value = -value;
-} else if (prefix) {
-
-*str++ = prefix;
+	while (*dst != '\0')
+	{
+		dst++;
+	}
+	if (value < 0)
+	{
+		*dst = '-';
+		dst++;
+		value = -value;
+	}
+	else if (prefix != '\0')
+	{
+		*dst = prefix;
+		dst++;
+	}
+	//Start at a billion
+	powerOf10 = 1000000000;
+	//Divide by 10 until we get a multiple of 10 with the same number of digits as value
+	while (value < powerOf10)
+	{
+		powerOf10 = powerOf10 / 10;
+	}
+	if (powerOf10 == 0)
+	{
+		*dst = '0';
+		dst++;
+	}
+	else
+	{
+		for (powerOf10; powerOf10 > 0; powerOf10 /= 10)
+		{
+			if (arg3 != 0)
+			{
+				*dst = (value / powerOf10) + 0x10;
+				dst++;
+			}
+			else
+			{
+				//convert value to the ascii
+				*dst = (value / powerOf10) + '0';
+				dst++;
+			}
+			//Remove the highest digit
+			value %= powerOf10;
+		}
+	}
+	*dst = '\0';
 }
-divisor = 1000000000;
-while (value < divisor)
-    divisor /= 10;
-if (divisor == 0) {
-    *str++ = '0';
 
-}
-else
+void func_800E6F7C(char* arg0, u32 arg1)
 {
-    while (divisor > 0) {
-        if (use_glyphs)
-            *str++ = value / divisor + 0x10;
-        else
-            *str++ = value / divisor + '0';
-        value %= divisor;
-        divisor /= 10;
-    }
+	s32 temp_t0;
+	s32 var_v1;
 
-}
-*str = 0;
+	while (*arg0 != '\0')
+	{
+		arg0++;
+	}
+	*arg0 = '0';
+	arg0++;
+	*arg0 = 'x';
+	arg0++;
+	for (var_v1 = 7; var_v1 >= 0; var_v1--)
+	{
+		temp_t0 = (arg1 >> var_v1 * 4) & 0xF;
+		if ((temp_t0 < 0xA) & 0xFF)
+		{
+			*arg0 = temp_t0 + '0';
+		}
+		else
+		{
+			*arg0 = temp_t0 + 'W';
+		}
+		arg0++;
+	}
+	*arg0 = '\0';
 }
 
-// Appends a u32 as 0xXXXXXXXX (lowercase hex).
-void func_800E6F7C(char *str, u32 num)
+void func_800E6FEC(char* arg0, u32 arg1)
 {
-    s32 i;
-    s32 digit;
-    while (*str != '\0') {
-        str++;
-    }
-    *str = '0';
-    str++;
-    *str = 'x';
-    str++;
-    for (i = 7; i >= 0; i--) {
-        digit = (num >> (i * 4)) & 0xF;
+	s32 temp_t0;
+	s32 var_v1;
 
-if ((u8) (digit < 10)) {
-    *str = '0' + digit;
-} else {
+	while (*arg0 != '\0')
+	{
+		arg0++;
+	}
+	*arg0 = '0';
+	arg0++;
+	*arg0 = '.';
+	arg0++;
+	for (var_v1 = 7; var_v1 >= 0; var_v1--)
+	{
+		temp_t0 = (arg1 >> var_v1 * 4) & 0xF;
+		if ((temp_t0 < 0xA) & 0xFF)
+		{
+			*arg0 = temp_t0 + '0';
+		}
+		else
+		{
+			*arg0 = temp_t0 + '7';
+		}
+		arg0++;
+	}
+	*arg0 = '\0';
+}
 
-*str = 'a' - 10 + digit;
-}
-str++;
-}
-*str = '\0';
-}
-
-// Like func_800E6F7C, but with a "0." prefix and uppercase digits.
-void func_800E6FEC(char *str, u32 num)
+void func_800E705C(char* arg0, char arg1)
 {
-    s32 i;
-    s32 digit;
-    while (*str != '\0') {
-        str++;
-    }
-    *str = '0';
-    str++;
-    *str = '.';
-    str++;
-    for (i = 7; i >= 0; i--) {
-        digit = (num >> (i * 4)) & 0xF;
-        if ((u8) (digit < 10)) {
-            *str = '0' + digit;
-        } else {
-            *str = 'A' - 10 + digit;
-        }
-        str++;
-    }
-    *str = '\0';
+	s32 temp_t0;
+	s32 var_v1;
+
+	while (*arg0 != '\0')
+	{
+		arg0++;
+	}
+	*arg0 = '0';
+	arg0++;
+	*arg0 = 'x';
+	arg0++;
+	for (var_v1 = 1; var_v1 >= 0; var_v1--)
+	{
+		temp_t0 = (arg1 >> var_v1 * 4) & 0xF;
+		if ((temp_t0 < 0xA) & 0xFF)
+		{
+			*arg0 = temp_t0 + '0';
+		}
+		else
+		{
+			*arg0 = temp_t0 + '7';
+		}
+		arg0++;
+	}
+	*arg0 = '\0';
 }
 
-// Appends a byte as 0xNN (uppercase hex).
-void func_800E705C(char *str, u8 num)
+//string compare
+s32 string_compare(const char* str1, const char* str2) 
 {
-    s32 i;
-    s32 digit;
-    while (*str != '\0') {
-        str++;
+    while (*str1 && *str2 && *str1 == *str2) 
+	{
+        str1++;
+        str2++;
     }
-    *str = '0';
-    str++;
-    *str = 'x';
-    str++;
-    for (i = 1; i >= 0; i--) {
-        digit = (num >> (i * 4)) & 0xF;
-        if ((u8) (digit < 10)) {
-            *str = '0' + digit;
-        } else {
-            *str = 'A' - 10 + digit;
-        }
-        str++;
-    }
-    *str = '\0';
-}
 
-// strcmp
-string_compare(char *a, char *b)
-{
-    while (*a && *b && *a == *b) {
-        a++;
-        b++;
-    }
-    if (*a == *b)
+    if (*str1 == *str2)
         return 0;
-    else if (*a == '\0' || *a < *b)
+    else if (*str1 == '\0' || *str1 < *str2)
         return -1;
-    return 1;
+    else
+        return 1;
 }
 
-// strcpy
-string_copy(u8 *dst, u8 *src)
+//string copy
+void string_copy(char* dst, char* src) 
 {
-    while (*src != '\0') {
-        *dst++ = *src++;
+    while (*(src) != '\0') 
+	{
+        *(dst++) = *(src++);
     }
-    *dst = '\0';
+    *(dst) = 0;
 }
 
-// strlen
-s32 string_length(u8 *str)
+//string length
+s32 string_length(char* str) 
 {
-    u32 len = 0;
-    while (*str++) {
+    char v0;
+    s32 len;
+
+    len = 0;
+    v0 = *(str++);
+    while (v0 != '\0') {
         len++;
+        v0 = *(str++);
     }
     return len;
 }
 
-// Dialog-language variant selection: offsets an index depending on the dialog state.
-// Adds 2 to value when _gldialog_entrypoint_1() is true.
-s32 func_800E71B8(s32 value)
+char* func_800E71B8(char* arg0)
 {
-    if (_gldialog_entrypoint_1()) {
-        // Matching: the redundant empty if is needed for the match.
-        if ((value && value) && value) {
-        }
-        return value + 2;
-    }
-    return value;
+	if (_gldialog_entrypoint_1() != 0)
+	{
+		return arg0 += 2;
+	}
+	return arg0;
 }
 
-// Returns 1 when both strings reach their end or the delimiter at the same position.
-func_800E71EC(char *delim, char *str_a, char *str_b)
+//strcmptok
+s32 func_800E71EC(char *str1, char* str2, char* str3)
 {
-    while (*str_a == *str_b) {
-        str_a++;
-        str_b++;
-        if ((*str_a == '\0' || *str_a == *delim) &&
-            (*str_b == '\0' || *str_b == *delim)) {
+
+    while (*str2 == *str3) 
+	{
+        str2++;
+        str3++;
+        if ((*str2 == '\0' || *str2 == *str1) && (*str3 == '\0' || *str3 == *str1)){
             return 1;
         }
     }
     return 0;
 }
 
-// Returns the position after the next delimiter in str.
-string_afterToken(u8 *delim, u8 *str)
+//strtok
+char* string_afterToken(char* str, const char* delim) 
 {
-    while (*str != '\0' && *str != *delim) {
-        str++;
+    while (*delim != '\0' && *delim != *str) {
+        delim++;
     }
-
-    if (*str == *delim) {
-        str++;
+    if (*delim == *str) {
+        delim++;
     }
-    return str;
+    return delim;
 }
 
-// Copies src up to the delimiter into dst.
-void string_copyToToken(u8 *delim, u8 *dst, u8 *src)
+
+//strcpyToTok
+void string_copyToToken(char* delim, char* target, char* str) 
 {
-    while ((*src != 0) && (*src != *delim)) {
-        *dst = *src;
-        src++;
-        dst++;
+	//Copy str into target until we reach end terminator or the delimiter
+    while ((*str != '\0') && (*str != *delim))
+	{
+        *target = *str;
+		str++;
+		target++;
     }
-    *dst = 0;
+    *target = '\0';
 }
 
-// toupper, in place
-s32 string_toUpper(char *str)
-{
-    u8 *ptr = (u8 *) str;
-    while (*(u8 *) ptr) {
-        if ((*ptr >= 0x61) && (*ptr < 0x7B)) {
-            *ptr -= 0x20;
+//strtoupper
+void string_toUpper(char* str) {
+    char* ret = str;
+    while (*ret != '\0') 
+	{
+        if ((*ret >= 'a') && (*ret <= 'z'))
+		{
+            *ret -= 0x20;
         }
-        ptr++;
+        ret++;
     }
+    str = ret;
 }
-
-// tolower, in place
-string_toLower(u8 *str)
+//strtolower
+void string_toLower(char* str)
 {
-    u8 *ptr;
-    ptr = str;
-    while (*ptr != '\0') {
-        if (0x41 <= *ptr && *ptr < 0x5B) {
-            *ptr += 0x20;
-        }
-        ptr++;
-    }
+	char* ret = str;
+	while (*ret != '\0')
+	{
+		if ((*ret >= 'A') && (*ret <= 'Z'))
+		{
+			*ret += 0x20;
+		}
+		ret++;
+	}
+	str = ret;
 }
 
-// Appends value as 32 binary digits.
-int string_intToBinary(s32 str, u32 value)
+//int to binary string
+void string_intToBinary(char* dst, s32 value)
 {
-    s32 bit;
-    u32 digit;
-    for (bit = 31; bit >= 0; bit--) {
-        if ((1 << bit) & value) {
-            digit = 0x31;
-        } else {
-            digit = 0x30;
+	s32 var_s0;
+	s32 var_v0;
 
-}
-// Matching: the repeated & 0xFFu is needed for the match.
-string_concatChar(str,
-              (((((((((digit & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) &
-                0xFFu) &
-               0xFFu) &
-                  0xFFu);
-}
+	for (var_s0 = 31; var_s0 >= 0; var_s0--)
+	{
+		if ((1 << var_s0) & value)
+		{
+			var_v0 = '1';
+		}
+		else
+		{
+			var_v0 = '0';
+		}
+		string_concatChar(dst, var_v0);
+	}
 }
 
-// Clears the string.
-string_setNull(u8 *str)
+//string set null
+void string_setNull(char* str)
 {
-    str[0] = 0;
+	*str = '\0';
 }
 
-// sprintf; the varargs start at first_arg.
-int func_800E73DC(s32 dst, s32 fmt, short first_arg, s32 param_3)
+void func_800E73DC(char* dst, char* fmt, ...)
 {
-    u8 *args;
-    int align_mask;
-    int mask;
-    // Matching: the empty if and the extra variables are needed for the match.
-    if (!align_mask) {
-    }
-    string_setNull(dst);
-    args = &first_arg;
-    mask = ~3;
-    align_mask = mask;
-    func_800E7480(dst, fmt, (((u32) args + 1) & align_mask) | 0);
+	va_list args;
+
+	string_setNull(dst);
+	VA_START(args, fmt);
+	func_800E7480(dst, fmt, args);
 }
 
-// sprintf that appends to dst.
-void func_800E7428(u8 *dst, u8 *fmt, ...)
+void func_800E7428(char* dst, char* fmt, ...)
 {
-    char *args;
-    args = (char *) (((s32) &fmt + 4 + 3) & ~3);
-    while (*dst != 0) {
-        dst++;
-    }
-    func_800E7480(dst, fmt, args);
+	va_list args;
+
+	while (*dst != '\0')
+	{
+		dst++;
+	}
+	VA_START(args, fmt);
+	func_800E7480(dst, fmt, args);
 }
 
 // Minimal vsprintf: %b %c %d %f %p %s %x.
-void func_800E7480(s32 dst, char *fmt, va_list args)
+void func_800E7480(char* dst, char* fmt, va_list args)
 {
-    s32 i;
-    f64 value;
+	s32 i;
+	f64 value;
 
-    for (i = 0; fmt[i] != 0; i++) {
-        if (fmt[i] != '%') {
-            do {
-                if (fmt[i] >= 0x20) {
-                    string_concatChar((u8 *) dst, fmt[i]);
-                }
-            } while (0);
-
-}
-else
-{
-    i++;
-
-switch (fmt[i]) {
-    case 'b':
-        string_intToBinary(dst, va_arg(args, s32));
-        break;
-    case 'c':
-        string_concatChar((u8 *) dst, va_arg(args, char));
-        break;
-    case 'd':
-        string_IToA(dst, va_arg(args, s32));
-        break;
-    case 'f':
-        value = va_arg(args, f64);
-        func_800E6BAC((char *) dst, value);
-        break;
-    case 'p':
-        func_800E6F7C((char *) dst, va_arg(args, s32));
-        break;
-    case 's':
-        string_concat((u8 *) dst, (u8 *) va_arg(args, s32));
-        break;
-    case 'x':
-        func_800E6F7C((char *) dst, va_arg(args, s32));
-        break;
-    default:
-        string_concatChar((u8 *) dst, fmt[i]);
-}
-
-}
-}
+	for (i = 0; fmt[i] != 0; i++)
+	{
+		if (fmt[i] != '%')
+		{
+			// Matching: the do-while wrapper is needed for the match.
+			do
+			{
+				if (fmt[i] >= 0x20)
+				{
+					string_concatChar_raw(dst, fmt[i]);
+				}
+			} while (0);
+		}
+		else
+		{
+			i++;
+			switch (fmt[i])
+			{
+			case 'b':
+				string_intToBinary(dst, VA_ARG(args, s32));
+				break;
+			case 'c':
+				string_concatChar(dst, VA_ARG(args, char));
+				break;
+			case 'd':
+				string_IToA(dst, VA_ARG(args, s32));
+				break;
+			case 'f':
+				value = VA_ARG(args, f64);
+				func_800E6BAC(dst, value);
+				break;
+			case 'p':
+				func_800E6F7C(dst, VA_ARG(args, s32));
+				break;
+			case 's':
+				string_concat(dst, VA_ARG(args, char*));
+				break;
+			case 'x':
+				func_800E6F7C(dst, VA_ARG(args, s32));
+				break;
+			default:
+				string_concatChar(dst, fmt[i]);
+			}
+		}
+	}
 }

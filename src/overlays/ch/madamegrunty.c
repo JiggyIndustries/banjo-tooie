@@ -1,206 +1,210 @@
-// Most likely Madame Grunty, the Witchyworld fortune teller: takes control of the player and
-// grants a weighted-random fortune (items, a cheat effect, a refill or nothing). Also her tent.
-#include "common.h"
+#include "ch/madamegrunty.h"
 
-extern int D_80800B50_chmadamegrunty[];
-extern int D_80800B98_chmadamegrunty[];
-typedef union {
-    s32 word;
-    s16 halves[2];
-} MadameMessage1417;
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern void func_800F4AC0(s32, f32 *, f32);
-extern s32 rand_percentChance(f32);
-extern void func_8010D5DC();
-extern void _capod_entrypoint_14(void);
-extern void func_800F7C0C(s32, s32, f32);
 typedef struct {
-    s16 reward;
-    s16 flag;
-    s16 count;
-    s16 pad_0;
-    f32 weight;
-} MadameReward;
-extern MadameReward D_80800AF0_chmadamegrunty[8];
-extern f32 rand_fBounded(f32, f32);
-extern s32 ability_getValue(s32);
+    /* 0x00 */ s16 item;
+    /* 0x02 */ s16 ability;
+    /* 0x04 */ s16 amount;
+    /* 0x08 */ f32 weight;
+} MadameGruntyPrize;
+
 typedef struct {
-    s32 sound_id;
-    f32 time;
-    f32 pitch;
-} MadameEntry;
-extern MadameEntry D_80800BE0_chmadamegrunty[9];
-extern s32 timer_reachedZero();
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
-extern void _chdoormake_entrypoint_5(Actor *, f32);
-extern void _chdoormake_entrypoint_7(Actor *, f32);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern u8 D_80800C4C_chmadamegrunty[];
-extern void func_800C31DC(u8, f32);
-extern void func_800C301C(u8, s32);
-extern void func_800C3BDC();
-void func_80800460_chmadamegrunty();
-void func_80800784_chmadamegrunty();
-void func_8080082C_chmadamegrunty();
-void func_808009AC_chmadamegrunty(Actor *actor, s32 pitch_id, f32 pitch);
+    /* 0x00 */ s32 sfx;
+    /* 0x04 */ f32 time;
+    /* 0x08 */ f32 pitch;
+} MadameGruntySound;
 
-// Fortune teller NPC with weighted random rewards.
-int chmadamegrunty_entrypoint_0()
+void func_80800200_chmadamegrunty(Actor* this);
+void func_808002BC_chmadamegrunty(Actor* this);
+void func_808003B0_chmadamegrunty(Actor* this);
+void func_80800460_chmadamegrunty(Actor* this);
+s32 func_80800564_chmadamegrunty(Actor* this);
+void func_80800670_chmadamegrunty(Actor* this);
+void func_80800784_chmadamegrunty(Actor* this, s32 textId, s32 arg2);
+void func_8080082C_chmadamegrunty(Actor* this, s32 state);
+s32 func_80800898_chmadamegrunty(f32 time, f32 prev, f32 mark);
+s32 func_808008D4_chmadamegrunty(Actor* this);
+void func_808009AC_chmadamegrunty(Actor* this, s32 sfx, f32 pitch);
+
+extern void _chdoor_entrypoint_0();
+extern void _chdoor_entrypoint_1();
+
+void func_8080005C_chmadamegrunty(Actor* this);
+void func_80800018_chmadamegrunty(Actor* this);
+s32 func_80800198_chmadamegrunty(Actor* this, s32 msg, s32 arg2);
+void func_80800A30_chmadamegrunty(Actor* this);
+
+MadameGruntyPrize D_80800AF0_chmadamegrunty[8] = {{-1, -1, 0, 0.01f}, {64, 49, 20, 0.11f}, {65, 44, 5, 0.11f}, {67, 45, 5, 0.11f},
+    {70, 9, 10, 0.11f}, {71, 18, 5, 0.11f}, {-1, -1, 1, 0.11f}, {-1, -1, -1, 0.33f}};
+ActorData D_80800B50_chmadamegrunty = {428, 335, 0, 1, NULL, func_8080005C_chmadamegrunty, func_80105834, func_8010A730,
+    0x7D0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0, 0, func_80800018_chmadamegrunty,
+    func_80107C2C, {{-32768, 9730}}, func_80800198_chmadamegrunty, 0, 0};
+ActorData D_80800B98_chmadamegrunty = {172, 980, 0x701, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800A30_chmadamegrunty, func_80107C2C,
+    {{-32768, 11266}}, _chdoor_entrypoint_1, 0, 0};
+MadameGruntySound D_80800BE0_chmadamegrunty[9] = {{1045, 0.1f, 0.9f}, {1047, 0.15f, 0.9f}, {1063, 0.2f, 1.0f}, {1037, 0.35f, 1.0f},
+    {1060, 0.45f, 1.0f}, {1045, 0.6f, 1.0f}, {1047, 0.65f, 1.0f}, {1059, 0.7f, 1.0f},
+    {1170, 0.85f, 1.0f}};
+s16 D_80800C4C_chmadamegrunty[10] = {2, 24, 0, 0, 0, 0, 0, 0, 0, 0};
+
+ActorData* chmadamegrunty_entrypoint_0()
 {
-    return (int) &D_80800B50_chmadamegrunty;
+    return &D_80800B50_chmadamegrunty;
 }
-
-// Tent door (doormake, FLAG3_A02).
-int chmadamegrunty_entrypoint_1()
+ActorData* chmadamegrunty_entrypoint_1()
 {
-    return (int) &D_80800B98_chmadamegrunty;
+    return &D_80800B98_chmadamegrunty;
 }
-
-int func_80800018_chmadamegrunty(Actor *actor)
+void func_80800018_chmadamegrunty(Actor* this)
 {
-    if (flag_getValue(0xA02)) {
-        func_80101FDC(actor, 7);
-        actor->unk58 = 20.0f;
+    if (flag_getValue(FLAG3_A02_UNK)) {
+        func_80101FDC(this, 7);
+        this->unk58 = 20.0f;
     }
 }
 
-s32 func_808008D4_chmadamegrunty();
-
-void func_808003B0_chmadamegrunty();
-
-void func_80800200_chmadamegrunty();
-
-void func_8080005C_chmadamegrunty(Actor *actor)
+void func_8080005C_chmadamegrunty(Actor* this)
 {
-    switch (actor->unk70_10) {
+    switch (this->unk70_10) {
         case 1:
-            func_80800200_chmadamegrunty(actor);
+            func_80800200_chmadamegrunty(this);
+            break;
+
+        case 2:
+        case 3:
         case 4:
             break;
+
         case 5:
-            if (!func_808008D4_chmadamegrunty(actor)) {
+            if (!func_808008D4_chmadamegrunty(this)) {
                 character_affectCurrentHealth(character_getActiveIndex(), -1);
-                func_808003B0_chmadamegrunty(actor);
+                func_808003B0_chmadamegrunty(this);
             }
             break;
+
         case 6:
-            if (timer_reachedZero(&actor->unk58)) {
-                func_8080082C_chmadamegrunty(actor, actor->unk64_20 ? 7 : 1);
-                actor->unk64_20 = 0;
+            if (timer_reachedZero(&this->unk58)) {
+                func_8080082C_chmadamegrunty(this, this->unk64_20 ? 7 : 1);
+                this->unk64_20 = FALSE;
             }
             break;
+
         case 7:
-            if (timer_reachedZero_dupe(&actor->unk58) && _subaddiedialog_entrypoint_16() &&
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x10CB, 0, 0, 0x43)) {
-                func_8080082C_chmadamegrunty(actor, 1);
-                event_sendToActorsOfType(0x3D4, 7, 0);
-                _subaddieDll_entrypoint_4(actor, 0);
+            if (timer_reachedZero_dupe(&this->unk58)) {
+                if (_subaddiedialog_entrypoint_16() && _subaddiedialog_entrypoint_11(this->unk0, 0x10CB, 0, NULL, 0x43)) {
+                    func_8080082C_chmadamegrunty(this, 1);
+                    event_sendToActorsOfType(0x3D4, 7, 0);
+                    _subaddieDll_entrypoint_4(this, 0);
+                }
             }
+            break;
     }
 }
 
-int func_80800198_chmadamegrunty(Actor *actor, s32 msg, MadameMessage1417 arg)
+s32 func_80800198_chmadamegrunty(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
-        case 0x2E:
-            func_80800784_chmadamegrunty(actor, arg.halves[0], arg.halves[1]);
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
+            func_80800784_chmadamegrunty(this, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
+
         case 0x32:
-            func_80800460_chmadamegrunty(actor);
+            func_80800460_chmadamegrunty(this);
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_80800200_chmadamegrunty(s32 *actor)
+void func_80800200_chmadamegrunty(Actor* this)
 {
-    s32 player;
+    s32 index = character_getActiveIndex();
 
-    player = character_getActiveIndex();
-    if ((func_800F6438(player) != 0) && (func_800F6478(player) != 0) &&
-        (func_8010C500(actor) != 0) && (character_includedInTransformMask(player, 0x10000) == 0)) {
-        func_800F497C(player);
-        func_800F49D4(player, &func_8010D5DC, *actor);
-        func_800F4AC0(player, actor + 1, 1.7e+02f);
-        func_8080082C_chmadamegrunty(actor, 2);
-        _capod_entrypoint_13(*actor, 0, 0xAE, 0x20);
+    if (func_800F6438(index) && func_800F6478(index)) {
+        if (func_8010C500(this) && !character_includedInTransformMask(index, ALLOW_CLOCKWORK)) {
+            func_800F497C(index);
+            func_800F49D4(index, func_8010D5DC, (s32)this->unk0);
+            func_800F4AC0(index, this->position, 170.0f);
+            func_8080082C_chmadamegrunty(this, 2);
+            _capod_entrypoint_13(this->unk0, NULL, 0xAE, 0x20);
+        }
     }
 }
 
-void func_808002BC_chmadamegrunty(actor) Actor *actor;
+void func_808002BC_chmadamegrunty(Actor* this)
 {
-    f32 offset[3];
+    f32 position[3];
 
-    ml_vec3f_getVecFromYaw(offset, actor->rotation[1], 400.0f);
-    ml_vec3f_add(offset, actor->position);
+    ml_vec3f_getVecFromYaw(position, this->rotation[1], 400.0f);
+    ml_vec3f_add(position, this->position);
     func_800F82D4(character_getActiveIndex(), 0);
     func_800F497C(character_getActiveIndex());
-    func_800F49D4(character_getActiveIndex(), func_8010D5DC, actor->unk0);
-    func_800F4AC0(character_getActiveIndex(), offset, 170.0f);
-    func_8080082C_chmadamegrunty(actor, 4);
-    actor->unk64_20 = rand_percentChance(0.25f);
-    if (actor->unk64_20) {
+    func_800F49D4(character_getActiveIndex(), func_8010D5DC, (s32)this->unk0);
+    func_800F4AC0(character_getActiveIndex(), position, 170.0f);
+    func_8080082C_chmadamegrunty(this, 4);
+    this->unk64_20 = rand_percentChance(0.25f);
+    if (this->unk64_20) {
         event_sendToActorsOfType(0x3D4, 8, 0);
     }
     _capod_entrypoint_14();
 }
 
-void func_808003B0_chmadamegrunty(Actor *actor)
+void func_808003B0_chmadamegrunty(Actor* this)
 {
     func_800F82D4(character_getActiveIndex(), 0);
-    func_800F7C0C(character_getActiveIndex(), 0x44, actor->rotation[1]);
-    func_8080082C_chmadamegrunty(actor, 6);
-    actor->unk58 = 1.5f;
-    actor->unk64_20 = rand_percentChance(0.25f);
-    if (actor->unk64_20)
+    func_800F7C0C(character_getActiveIndex(), 0x44, this->rotation[1]);
+    func_8080082C_chmadamegrunty(this, 6);
+    this->unk58 = 1.5f;
+    this->unk64_20 = rand_percentChance(0.25f);
+    if (this->unk64_20) {
         event_sendToActorsOfType(0x3D4, 8, 0);
+    }
     _capod_entrypoint_14();
 }
 
-void func_80800460_chmadamegrunty(actor) Actor *actor;
+void func_80800460_chmadamegrunty(Actor* this)
 {
-    switch (actor->unk70_10) {
+    switch (this->unk70_10) {
         case 2:
-            if (!character_includedInTransformMask(character_getActiveIndex(), 0x201)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x10A0, 15, 0, 0x43);
-                func_8080082C_chmadamegrunty(actor, 3);
+            if (!character_includedInTransformMask(character_getActiveIndex(), ALLOW_BANJO | ALLOW_BK)) {
+                _subaddiedialog_entrypoint_11(this->unk0, 0x10A0, 0xF, NULL, 0x43);
+                func_8080082C_chmadamegrunty(this, 3);
             } else {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x109F, 15, 0, 0x43);
-                func_8080082C_chmadamegrunty(actor, 3);
+                _subaddiedialog_entrypoint_11(this->unk0, 0x109F, 0xF, NULL, 0x43);
+                func_8080082C_chmadamegrunty(this, 3);
             }
             func_800F82D4(character_getActiveIndex(), 2);
             break;
+
         case 4:
-            func_8080082C_chmadamegrunty(actor, actor->unk64_20 ? 7 : 1);
-            actor->unk64_20 = 0;
+            func_8080082C_chmadamegrunty(this, this->unk64_20 ? 7 : 1);
+            this->unk64_20 = FALSE;
+            break;
     }
 }
 
-s32 func_80800564_chmadamegrunty(actor)
-Actor *actor;
+s32 func_80800564_chmadamegrunty(Actor* this)
 {
-    f32 roll;
+    MadameGruntyPrize* prize;
+    f32 total;
     f32 sum;
+    f32 pick;
     s32 i;
 
-    roll = 0.0f;
+    total = 0.0f;
     sum = 0.0f;
-    for (i = 0; i < 8; i++) {
-        if (D_80800AF0_chmadamegrunty[i].flag == -1 ||
-            ability_getValue(D_80800AF0_chmadamegrunty[i].flag)) {
-            roll += D_80800AF0_chmadamegrunty[i].weight;
+    for (prize = D_80800AF0_chmadamegrunty; prize < D_80800AF0_chmadamegrunty + 8; prize++) {
+        if (prize->ability == -1 || ability_getValue(prize->ability)) {
+            total += prize->weight;
         }
     }
-    roll = rand_fBounded(0.0f, roll);
+    pick = rand_fBounded(0.0f, total);
     for (i = 0; i < 8; i++) {
-        if (D_80800AF0_chmadamegrunty[i].flag == -1 ||
-            ability_getValue(D_80800AF0_chmadamegrunty[i].flag)) {
+        if (D_80800AF0_chmadamegrunty[i].ability == -1 || ability_getValue(D_80800AF0_chmadamegrunty[i].ability)) {
             sum += D_80800AF0_chmadamegrunty[i].weight;
-            if (roll <= sum) {
-                *(s32 *) &actor->unk50 = i;
+            if (pick <= sum) {
+                *(s32*)&this->unk50 = i;
                 return i + 0x10A1;
             }
         }
@@ -208,182 +212,116 @@ Actor *actor;
     return 0;
 }
 
-void func_80800670_chmadamegrunty(actor) Actor *actor;
+void func_80800670_chmadamegrunty(Actor* this)
 {
-    f32 pos[3];
-    s32 reward_idx;
-    reward_idx = *(s32 *) &actor->unk50;
-    ml_vec3f_copy(pos, actor->position);
-    ml_translateAngleDist(pos, actor->rotation[1], 400.0f);
-    switch (reward_idx) {
+    f32 position[3];
+    s32 prize;
+
+    prize = *(s32*)&this->unk50;
+    ml_vec3f_copy(position, this->position);
+    ml_translateAngleDist(position, this->rotation[1], 400.0f);
+    switch (prize) {
         case 0:
             func_800D3EF4(6);
             func_800FC660(0xE);
-            _subaddiedialog_entrypoint_11(actor->unk0, 0x10A9, 0xE, 0, 0x43);
+            _subaddiedialog_entrypoint_11(this->unk0, 0x10A9, 0xE, NULL, 0x43);
             break;
+
         case 1:
         case 2:
         case 3:
         case 4:
         case 5:
-            inventory_addValue((MadameReward *) D_80800AF0_chmadamegrunty[reward_idx].reward,
-                          (MadameReward *) D_80800AF0_chmadamegrunty[reward_idx].count);
-            func_808002BC_chmadamegrunty(actor);
+            inventory_addValue(D_80800AF0_chmadamegrunty[prize].item, D_80800AF0_chmadamegrunty[prize].amount);
+            func_808002BC_chmadamegrunty(this);
             break;
+
         case 6:
             character_affectCurrentHealth(character_getActiveIndex(), 1);
-            func_808002BC_chmadamegrunty(actor);
+            func_808002BC_chmadamegrunty(this);
             break;
+
         case 7:
-            func_80101FDC(actor, 5);
-            actor->unk58 = 4.0f;
+            func_80101FDC(this, 5);
+            this->unk58 = 4.0f;
+            break;
     }
 }
 
-void func_80800784_chmadamegrunty(actor_ref, dialog_id, unused) s32 *actor_ref;
-s32 dialog_id;
-s32 unused;
+void func_80800784_chmadamegrunty(Actor* this, s32 textId, s32 arg2)
 {
-    switch (dialog_id) {
+    switch (textId) {
         case 0x109F:
-            _subaddiedialog_entrypoint_11(*actor_ref, func_80800564_chmadamegrunty(), 0xE, 0, 0x43);
-            return;
+            _subaddiedialog_entrypoint_11(this->unk0, func_80800564_chmadamegrunty(this), 0xE, NULL, 0x43);
+            break;
 
         case 0x10A9:
-            func_808002BC_chmadamegrunty();
-            return;
+            func_808002BC_chmadamegrunty(this);
+            break;
 
         case 0x10A0:
-            func_808002BC_chmadamegrunty();
-            return;
-
-        default:
-            if (!actor_ref && !actor_ref) {
-            }
-            func_80800670_chmadamegrunty();
+            func_808002BC_chmadamegrunty(this);
+            break;
 
         case 0x10CA:
-
         case 0x10CB:
-            return;
+            break;
+
+        default:
+            func_80800670_chmadamegrunty(this);
+            break;
     }
 }
 
-void func_8080082C_chmadamegrunty(actor, state) u8 *actor;
-s32 state;
+void func_8080082C_chmadamegrunty(Actor* this, s32 state)
 {
-    func_80101FDC();
-
-if (state == 7) {
-    _subaddieDll_entrypoint_4(actor, 1);
-    *(f32 *) ((s8 *) actor + 0x58) = 60.0f;
-    _subaddiedialog_entrypoint_11(*(s32 *) ((s8 *) actor + 0), 0x10CA, 4, 0, 0x43);
+    func_80101FDC(this, state);
+    if (state == 7) {
+        _subaddieDll_entrypoint_4(this, 1);
+        this->unk58 = 60.0f;
+        _subaddiedialog_entrypoint_11(this->unk0, 0x10CA, 4, NULL, 0x43);
+    }
 }
 
-}
-
-int func_80800898_chmadamegrunty(f32 low, f32 high, f32 value)
+s32 func_80800898_chmadamegrunty(f32 time, f32 prev, f32 mark)
 {
-    s32 result;
-    result = 0;
-
-if (low <= value && value < high) {
-    return 1;
+    if (time <= mark && mark < prev) {
+        return TRUE;
+    }
+    return FALSE;
 }
 
-return result;
-}
-
-s32 func_808008D4_chmadamegrunty(Actor *actor)
+s32 func_808008D4_chmadamegrunty(Actor* this)
 {
-    f32 prev_timer;
-    s32 running;
+    f32 prev;
+    s32 done;
     s32 i;
 
-    prev_timer = *(f32 *) ((u8 *) actor + 0x58);
-    running = timer_reachedZero((f32 *) ((u8 *) actor + 0x58));
+    prev = this->unk58;
+    done = timer_reachedZero(&this->unk58);
     for (i = 0; i < 9; i++) {
-
-if (func_80800898_chmadamegrunty(
-        *(f32 *) ((u8 *) actor + 0x58), prev_timer,
-        ml_map_f(D_80800BE0_chmadamegrunty[i].time, 0.0f, 1.0f, 4.0f, 0.0f))) {
-    func_808009AC_chmadamegrunty(actor, D_80800BE0_chmadamegrunty[i].sound_id,
-                                 D_80800BE0_chmadamegrunty[i].pitch);
+        if (func_80800898_chmadamegrunty(this->unk58, prev, ml_map_f(D_80800BE0_chmadamegrunty[i].time, 0.0f, 1.0f, 4.0f, 0.0f))) {
+            func_808009AC_chmadamegrunty(this, D_80800BE0_chmadamegrunty[i].sfx, D_80800BE0_chmadamegrunty[i].pitch);
+        }
+    }
+    return !done;
 }
 
-}
-return running == 0;
-}
-
-void func_808009AC_chmadamegrunty(Actor *actor, s32 pitch_id, f32 pitch)
+void func_808009AC_chmadamegrunty(Actor* this, s32 sfx, f32 pitch)
 {
-    u8 sfx;
+    u8 id;
 
-    sfx = _subaddieaudioquick_entrypoint_1(actor, actor->position);
-    func_800C4350(sfx, actor->position, D_80800C4C_chmadamegrunty);
-    func_800C301C(sfx, pitch_id);
-    func_800C31DC(sfx, rand_fBounded(-0.05f, 0.05f) + pitch);
-    func_800C3BDC(sfx);
+    id = _subaddieaudioquick_entrypoint_1(this, this->position);
+    func_800C4350(id, this->position, D_80800C4C_chmadamegrunty);
+    func_800C301C(id, sfx);
+    func_800C31DC(id, rand_fBounded(-0.05f, 0.05f) + pitch);
+    func_800C3BDC(id);
 }
 
-void func_80800A30_chmadamegrunty(Actor *actor)
+void func_80800A30_chmadamegrunty(Actor* this)
 {
-    if (_chdoormake_entrypoint_3(actor, 0.0f, 90.0f, 200.0f * actor->scale, 0x2812, 0xA02)) {
-        _chdoormake_entrypoint_5(actor, 1.0f);
-        _chdoormake_entrypoint_7(actor, 1.0f);
+    if (_chdoormake_entrypoint_3(this, 0.0f, 90.0f, this->scale * 200.0f, 0x2812, FLAG3_A02_UNK)) {
+        _chdoormake_entrypoint_5(this, 1.0f);
+        _chdoormake_entrypoint_7(this, 1.0f);
     }
 }
-
-extern void func_80105834();
-extern void func_8010A730();
-extern void func_80107C2C();
-extern void _chdoor_entrypoint_0();
-extern void func_80101870();
-extern void _chdoor_entrypoint_1();
-// TU-NOTE: the .data of this overlay is defined in this file; IDO schedules some of the
-// functions differently unless the tables live in the same unit. Values are from the ROM.
-MadameReward D_80800AF0_chmadamegrunty[8] = {
-    -0x1,  -0x1,  0x0,  0x0,  0.01f, 0x40,  0x31,  0x14, 0x0,  0.11f, 0x41,  0x2C, 0x5,  0x0,
-    0.11f, 0x43,  0x2D, 0x5,  0x0,   0.11f, 0x46,  0x9,  0xA,  0x0,   0.11f, 0x47, 0x12, 0x5,
-    0x0,   0.11f, -0x1, -0x1, 0x1,   0x0,   0.11f, -0x1, -0x1, -0x1,  0x0,   0.33f};
-int D_80800B50_chmadamegrunty[18] = {0x1AC014F,
-                                     0x1,
-                                     0x0,
-                                     (u32) func_8080005C_chmadamegrunty,
-                                     (u32) func_80105834,
-                                     (u32) func_8010A730,
-                                     0x7D00000,
-                                     0x0,
-                                     0x0,
-                                     0x1,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80800018_chmadamegrunty,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFD9FE,
-                                     (u32) func_80800198_chmadamegrunty,
-                                     0x0};
-int D_80800B98_chmadamegrunty[18] = {0xAC03D4,
-                                     0x7010001,
-                                     0x0,
-                                     (u32) _chdoor_entrypoint_0,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x800,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80800A30_chmadamegrunty,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFD3FE,
-                                     (u32) _chdoor_entrypoint_1,
-                                     0x0};
-MadameEntry D_80800BE0_chmadamegrunty[9] = {
-    0x415, 0.1f,  0.9f, 0x417, 0.15f, 0.9f,  0x427, 0.2f,  1.0f, 0x40D, 0.35f, 1.0f,  0x424, 0.45f,
-    1.0f,  0x415, 0.6f, 1.0f,  0x417, 0.65f, 1.0f,  0x423, 0.7f, 1.0f,  0x492, 0.85f, 1.0f};
-u8 D_80800C4C_chmadamegrunty[20] = {0x0, 0x2, 0x0, 0x18, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
-                                    0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0};

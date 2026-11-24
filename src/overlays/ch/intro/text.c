@@ -1,85 +1,74 @@
-// Intro text (title card) actor: fetches a string, splits it into up to 9 lines and draws it
-// with the kerned font, fading in, holding and fading out. Spawned by id or for the current map.
 #include "ch/introtext.h"
 
-extern u32 D_808007D0_chintrotext[];
 typedef struct {
-    s16 count;
-    u8 pad_0[0x14];
-    s16 starts[9];
-    s16 styles[9];
-} IntroText30;
-extern void _fxkern_entrypoint_3(f32);
-typedef struct {
-    f32 vals[4];
-} local_struct;
-extern local_struct D_808007A4_chintrotext[];
-extern local_struct D_808007A8_chintrotext[];
-extern void _chbaddiesetup_entrypoint_4(void *param_0, s32 param_1, s32 param_2, s32 param_3,
-                                        s32 param_4);
-extern int func_800A9C98(void);
-extern void *_chintrotext_entrypoint_3;
-typedef struct {
-    u8 pad_0[0x3E];
-    u8 style;
-    u8 timing_idx;
-} IntroTextPlacement;
-extern void ml_vec3f_clear(f32 *);
-extern Actor *func_80108474(u32, f32 *, s32);
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern void *func_80100074(Actor *, u32, u32);
-extern char *_gldbstring_entrypoint_1();
-extern s32 string_length();
-extern void string_copy();
-extern void _gldbstring_entrypoint_2(s32);
-typedef struct {
-    s16 line_count;
-    s16 line_y[30];
-    u8 style;
-    u8 timing_idx;
-} IntroTextState;
-typedef struct {
-    f32 fade_in, hold, fade_out;
-    s32 line_height;
-} IntroTextTiming;
-extern IntroTextTiming D_808007A0_chintrotext[];
-extern void func_80105834(), func_80107C2C(), func_8080000C_chintrotext(),
-    func_80800130_chintrotext(), func_808003EC_chintrotext();
+    /* 0x00 */ s16 numberOfLines;
+    /* 0x02 */ s16 verticalOffset[10];
+    /* 0x16 */ s16 textOffset[10];
+    /* 0x2A */ s16 textFont[10];
+    /* 0x3E */ u8 unk3E;
+    /* 0x3F */ u8 unk3F;
+} introTextMemory;
 
-int chintrotext_entrypoint_0()
-{
-    return (int) &D_808007D0_chintrotext;
+typedef struct {
+    f32 unk0[3];
+    u32 unkC;
+} UNK_D_808007A0;
+
+void func_8080051C_chintrotext(Actor*, u32);
+
+void func_80800154_chintrotext(Actor* arg0);
+void func_808003EC_chintrotext(Actor* arg0, GraphicsBuffers* arg1);
+void func_80800130_chintrotext(s32 arg0);
+void func_8080000C_chintrotext(Actor* arg0);
+
+UNK_D_808007A0 D_808007A0_chintrotext[3] = {{{0.4f, 2.4f, 0.6f}, 0x19}, {{0.4f, 2.4f, 0.6f}, 0x19}, {{2.5f, 3.5f, 2.5f}, 0x14}};
+ActorData D_808007D0_chintrotext = {789, 944, 0xFFFF, 1, NULL, func_80800154_chintrotext, func_80105834, func_808003EC_chintrotext,
+    0, 0, 0.0f, 0, 0, {{2112, 1028}}, func_80800130_chintrotext, NULL, 0, 0x40, func_8080000C_chintrotext,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+
+ActorData* chintrotext_entrypoint_0(void) {
+    return &D_808007D0_chintrotext;
 }
 
-// Splits the string into up to 9 lines at newlines; a hash char marks the small font style.
-void func_8080000C_chintrotext(actor) Actor *actor;
+void func_8080000C_chintrotext(Actor* arg0)
 {
-    IntroText30 *info;
-    u8 *text;
-    s32 i;
-    s32 j;
-    text = actor_getAdditionalMem(actor, 0);
-    info = actor_getAdditionalMem(actor, 1);
-    info->starts[0] = 0;
-    info->count = 1;
-    info->styles[1] = 0xC26;
-    for (i = 0; text[i]; i++) {
-        if (text[i] == '#') {
-            for (j = i + 1; text[j]; j++)
-                text[j - 1] = text[j];
-            text[j - 1] = 0;
-            info->styles[info->count] = 0xC25;
+    s32 charIndex;
+    char* textAddress;
+    s32 charIndex2;
+    introTextMemory* textMemory;
+
+    textAddress = actor_getAdditionalMem(arg0, 0U);
+    textMemory = (introTextMemory*)actor_getAdditionalMem(arg0, 1U);
+    textMemory->textOffset[0] = 0;
+    textMemory->numberOfLines = 1;
+	textMemory->textFont[0] = 0xC26;
+    charIndex = 0;
+    for (charIndex = 0; textAddress[charIndex]; charIndex++)
+    {
+        if (textAddress[charIndex] == '#')
+        {
+            charIndex2 = charIndex + 1;
+            while (textAddress[charIndex2]) {
+                textAddress[charIndex2 - 1] = textAddress[charIndex2];
+                charIndex2++;
+            }
+            textAddress[charIndex2 - 1] = NULL;
+            //Set the font to be the pink
+            textMemory->textFont[textMemory->numberOfLines - 1] = 0xC25;
         }
-        if (text[i] == '\n') {
-            info->starts[info->count] = i + 1;
-            info->styles[info->count + 1] = 0xC26;
-            info->count++;
-            text[i] = 0;
-            if (info->count == 9)
+        if (textAddress[charIndex] == '\n')
+        {
+            textMemory->textOffset[textMemory->numberOfLines] = charIndex + 1;
+            textMemory->textFont[textMemory->numberOfLines] = 0xC26;
+            textMemory->numberOfLines++;
+            textAddress[charIndex] = NULL;
+            if (textMemory->numberOfLines == 0x9)
+            {
                 break;
+            }
         }
     }
-    flag_setValueTrue(0x6AD);
+    flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
 }
 
 void func_80800130_chintrotext(s32 arg0)
@@ -87,194 +76,187 @@ void func_80800130_chintrotext(s32 arg0)
     flag_setValueFalse(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
 }
 
-void func_8080051C_chintrotext();
-
-// Intro text state machine: 1 lays out the lines, 3 fades in, 4 holds, 5 fades out.
-void func_80800154_chintrotext(Actor *actor)
+void func_80800154_chintrotext(Actor* arg0)
 {
-    extern u8 timer_reachedZero(f32 *);
-    extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-    IntroTextState *state;
-    s32 timer_done;
-    s32 line_height;
-    IntroTextState *state2;
-    s32 style;
-    s32 start_y;
-    s32 i;
-    state = (IntroTextState *) actor_getAdditionalMem(actor, 1);
-    timer_done = timer_reachedZero(&actor->unk58);
-    line_height = D_808007A0_chintrotext[state->timing_idx].line_height;
-    switch (actor->unk70_10) {
+    introTextMemory* sp3C;
+    s32 sp38;
+    s32 temp_a2;
+    UNK_D_808007A0* new_var;
+    s32 var_v1;
+    s32 sp28;
+    sp3C = (introTextMemory*)actor_getAdditionalMem(arg0, 1U);
+    sp38 = timer_reachedZero(&arg0->unk58);
+    new_var = &D_808007A0_chintrotext[sp3C->unk3F];
+    temp_a2 = (*new_var).unkC;
+    switch (arg0->unk70_10)
+    {
+    case 1:
+        sp3C = (introTextMemory*)actor_getAdditionalMem(arg0, 1U);
+        switch (sp3C->unk3E)
+        {
+        case 0:
+            sp28 = 0xE4 - (sp3C->numberOfLines * temp_a2);
+            sp28 >>= 1;
+            sp28 += 2.5f * temp_a2;
+            break;
+
         case 1:
-            // Matching: needed for the match.
-            state2 = (IntroTextState *) actor_getAdditionalMem(actor, 1);
-            style = state2->style;
-            switch (style) {
-                case 0:
-                    start_y = (228 - state2->line_count * line_height) >> 1;
-                    start_y += 2.5f * line_height;
-                    break;
-                case 1:
-                    start_y = (114 - state2->line_count * line_height) >> 1;
-                    break;
-                case 2:
-                    start_y = (228 - state2->line_count * line_height) >> 1;
-                    break;
-                default:;
-            }
-            for (i = 0; i < state2->line_count; i++) {
-                state2->line_y[i] = start_y + i * line_height;
-            }
-            func_8080051C_chintrotext(actor, 2);
+            sp28 = 0x72 - (sp3C->numberOfLines * temp_a2);
+            sp28 >>= 1;
             break;
+
         case 2:
-            flag_setValueTrue(0x6AD);
-            if (!func_800C954C()) {
-                func_8080051C_chintrotext(actor, 3);
-            }
+            sp28 = 0xE4 - (sp3C->numberOfLines * temp_a2);
+            sp28 >>= 1;
             break;
-        case 3:
-            flag_setValueTrue(0x6AD);
-            _subaddiefade_entrypoint_1(
-                actor,
-                (s32) func_800F12D4(actor->unk58, 0.0f,
-                                    D_808007A0_chintrotext[state->timing_idx].fade_in, 255.0f, 0));
-            if (timer_done) {
-                func_8080051C_chintrotext(actor, 4);
-            }
-            break;
-        case 4:
-            flag_setValueTrue(0x6AD);
-            if (timer_done) {
-                func_8080051C_chintrotext(actor, 5);
-            }
-            break;
-        case 5:
-            _subaddiefade_entrypoint_1(
-                actor, (s32) func_800F12D4(actor->unk58, 0,
-                                             D_808007A0_chintrotext[state->timing_idx].fade_out, 0.0f,
-                                             255.0f));
-            if (timer_done) {
-                actor_mark_delete(actor);
-            }
+
+        default:
+            sp28 = sp28;
+        }
+
+        for (var_v1 = 0; var_v1 < sp3C->numberOfLines; var_v1++)
+        {
+            sp3C->verticalOffset[var_v1] = (var_v1 * temp_a2) + sp28;
+        }
+
+        func_8080051C_chintrotext(arg0, 2);
+        return;
+
+    case 2:
+        flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
+        if (func_800C954C() == 0)
+        {
+            func_8080051C_chintrotext(arg0, 3);
+            return;
+        }
+    default:
+        return;
+    case 3:
+        flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
+        _subaddiefade_entrypoint_1(arg0, (s32)func_800F12D4(arg0->unk58, 0, D_808007A0_chintrotext[sp3C->unk3F].unk0[0], 255.0f, 0.0f));
+        if (sp38 != 0)
+        {
+            func_8080051C_chintrotext(arg0, 4);
+            return;
+        }
+        break;
+
+    case 4:
+        flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
+        if (sp38 != 0)
+        {
+            func_8080051C_chintrotext(arg0, 5);
+            return;
+        }
+        break;
+
+    case 5:
+        _subaddiefade_entrypoint_1(arg0, (s32)func_800F12D4(arg0->unk58, 0, new_var->unk0[2], 0.0f, 255.0f));
+        if (sp38 != 0)
+        {
+            actor_mark_delete(arg0);
+        }
+        break;
     }
 }
 
-// Draws the lines with the kerned font; small-style lines are scaled to 0.75.
-void func_808003EC_chintrotext(actor, gfx) Actor *actor;
-s32 gfx;
+void func_808003EC_chintrotext(Actor* arg0, GraphicsBuffers* arg1)
 {
-    s16 *state;
-    s16 *line;
-    s32 i;
+    f32 fontScale;
+    introTextMemory* textMemory;
+    s32 var_s1;
 
-    state = actor_getAdditionalMem(actor, 1);
-    if ((s32) actor->unk70_10 >= 3 && func_800A819C()) {
+    textMemory = (introTextMemory*)actor_getAdditionalMem(arg0, 1U);
+    if (((s32)(arg0->unk70_10) >= 3) && (func_800A819C() != 0))
+    {
         _fxkern_entrypoint_2();
-        graphics_setTextAlpha(_subaddiefade_entrypoint_0(actor));
-        for (i = 0, line = state; i < *state; i++, line++) {
-            graphics_setTextPattern(line[21]);
-            _fxkern_entrypoint_3(line[21] == 0xC25 ? 0.75f : 1.0f);
-            _fxkern_entrypoint_1(gfx, line[1],
-                                 func_800E71B8((u8 *) actor_getAdditionalMem(actor, 0) + line[11]));
+        graphics_setTextAlpha(_subaddiefade_entrypoint_0(arg0));
+
+        for (var_s1 = 0; var_s1 < textMemory->numberOfLines; var_s1++)
+        {
+            //Set Font color to be drawn
+            graphics_setTextPattern(textMemory->textFont[var_s1]);
+            //If the text color is a specifically pink
+            if (textMemory->textFont[var_s1] == 0xC25)
+            {
+                fontScale = 0.75f;
+            }
+            else
+            {
+                fontScale = 1.0f;
+            }
+            //Set Font Scale to draw
+            _fxkern_entrypoint_3(fontScale);
+            _fxkern_entrypoint_1(arg1, textMemory->verticalOffset[var_s1], func_800E71B8((char*)actor_getAdditionalMem(arg0, 0U) + textMemory->textOffset[var_s1]));
         }
     }
 }
 
-// Enters a state and loads its timer.
-void func_8080051C_chintrotext(Actor *actor, s32 new_state)
+void func_8080051C_chintrotext(Actor* arg0, u32 arg1)
 {
-    s32 state;
+    introTextMemory* sp24;
 
-    state = actor_getAdditionalMem(actor, 1);
-    func_80101FDC(actor, new_state);
-    switch (new_state) {
-        case 2:
-            _subaddiefade_entrypoint_1(actor, 0, new_state);
-            flag_setValueTrue(0x6AD);
-            return;
-        case 3:
-            actor->unk58 =
-                ((local_struct *) D_808007A0_chintrotext)[*(u8 *) (state + 0x3F)].vals[0];
-            return;
-        case 4:
-            actor->unk58 = D_808007A4_chintrotext[*(u8 *) (state + 0x3F)].vals[0];
-            return;
-        case 5:
-            flag_setValueFalse(0x6AD);
-            actor->unk58 = D_808007A8_chintrotext[*(u8 *) (state + 0x3F)].vals[0];
+    sp24 = (introTextMemory*)actor_getAdditionalMem(arg0, 1U);
+    func_80101FDC(arg0, arg1);
+    switch (arg1)
+    {
+    case 2:
+        _subaddiefade_entrypoint_1(arg0, 0);
+        flag_setValueTrue(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
+        return;
+    case 3:
+        arg0->unk58 = D_808007A0_chintrotext[sp24->unk3F].unk0[0];
+        return;
+    case 4:
+        arg0->unk58 = D_808007A0_chintrotext[sp24->unk3F].unk0[1];
+        return;
+    case 5:
+        flag_setValueFalse(FLAG2_6AD_CURRENTLY_SHOWING_INTROTEXT);
+        arg0->unk58 = D_808007A0_chintrotext[sp24->unk3F].unk0[2];
+        return;
     }
 }
 
-// Spawns the intro text unless a special sequence is active.
-int chintrotext_entrypoint_1(s32 param_0, s32 param_1, s32 param_2, s32 param_3)
+void chintrotext_entrypoint_1(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    if (!func_800A9C98()) {
-        _chbaddiesetup_entrypoint_4(&_chintrotext_entrypoint_3, param_0, param_1, param_3, param_2);
+    if (func_800A9C98() == 0)
+    {
+        _chbaddiesetup_entrypoint_4(&_chintrotext_entrypoint_3, arg0, arg1, arg3, arg2);
     }
 }
 
-// Spawns the intro text of the current map; returns 1 if one was spawned.
-s32 chintrotext_entrypoint_2(s32 param_0)
+s32 chintrotext_entrypoint_2(s32 arg0)
 {
-    s32 text_id;
-    s32 style;
-    s32 result;
+    s32 sp24;
+    s32 sp20;
+    s32 temp_v0;
 
-    result = _gcintrotext_entrypoint_2(-1, &text_id, &style);
-    if ((result != -1) && ((param_0 != 0) || (result > 0))) {
-        chintrotext_entrypoint_1(text_id, style, 0, 0);
+    temp_v0 = _gcintrotext_entrypoint_2(-1, &sp24, &sp20);
+    if ((temp_v0 != -1) && ((arg0 != 0) || (temp_v0 > 0)))
+    {
+        chintrotext_entrypoint_1(sp24, sp20, 0, 0);
         return 1;
     }
     return 0;
 }
 
-void chintrotext_entrypoint_3(param_0, param_1, param_2, param_3) s32 param_0;
-s16 param_1;
-s32 param_2;
-s32 param_3;
+void chintrotext_entrypoint_3(u32 arg0, s16 arg1, s32 arg2, s32 arg3)
 {
-    f32 pos[3];
-    Actor *actor;
-    IntroTextPlacement *placement;
-    char *text;
+    f32 sp2C[3];
+    Actor* temp_v0;
+    introTextMemory* temp_v0_2;
+    char* temp_v0_3;
 
-    ml_vec3f_clear(pos);
-    actor = func_80108474(0x3B0, pos, 0);
-    if (actor) {
-        placement = actor_getAdditionalMem(actor, 1);
-        text = _gldbstring_entrypoint_1(_gldbstring_entrypoint_0(0, param_0), param_1);
-        func_80100074(actor, 0, string_length(text) + 1);
-        string_copy(actor_getAdditionalMem(actor, 0), text);
-        _gldbstring_entrypoint_2(param_0);
-        placement->style = param_2;
-        placement->timing_idx = param_3;
+    ml_vec3f_clear(sp2C);
+    temp_v0 = func_80108474(0x3B0U, sp2C, 0);
+    if (temp_v0 != NULL)
+    {
+        temp_v0_2 = (introTextMemory*)actor_getAdditionalMem(temp_v0, 1U);
+        temp_v0_3 = _gldbstring_entrypoint_1(_gldbstring_entrypoint_0(NULL, arg0), arg1);
+        func_80100074(temp_v0, 0U, string_length(temp_v0_3) + 1);
+        string_copy(actor_getAdditionalMem(temp_v0, 0U), temp_v0_3);
+        _gldbstring_entrypoint_2(arg0);
+        temp_v0_2->unk3E = arg2;
+        temp_v0_2->unk3F = arg3;
     }
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C. Its tables hold pointers to functions
-// of this file; IDO's assembler schedules some of these functions differently unless the tables
-// are in the same unit. Values are taken from the ROM. Linker symbols inside an object:
-// D_808007A4_chintrotext = D_808007A0_chintrotext + 0x4, D_808007A8_chintrotext = D_808007A0_chintrotext + 0x8.
-IntroTextTiming D_808007A0_chintrotext[3] = {0.4f, 2.4f, 0.6f, 0x19, 0.4f, 2.4f,
-                                             0.6f, 0x19, 2.5f, 3.5f, 2.5f, 0x14};
-u32 D_808007D0_chintrotext[20] = {0x31503B0,
-                                  0xFFFF0001,
-                                  0x0,
-                                  (u32) func_80800154_chintrotext,
-                                  (u32) func_80105834,
-                                  (u32) func_808003EC_chintrotext,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0x8400404,
-                                  (u32) func_80800130_chintrotext,
-                                  0x0,
-                                  0x40,
-                                  (u32) func_8080000C_chintrotext,
-                                  (u32) func_80107C2C,
-                                  0x80000002,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0x0};

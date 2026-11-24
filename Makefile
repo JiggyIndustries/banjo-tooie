@@ -9,6 +9,7 @@ BASEROM              := baserom.us.z64
 ULTRALIB_VERSION     := J
 ULTRALIB_TARGET      := libultra_rom
 PYTHON3_BIN          ?= python3
+ANTI_TAMPER          ?= 1
 
 SRC_ROOT     := src
 ASM_ROOT     := asm
@@ -56,7 +57,7 @@ BUILD_DIRS   := $(sort $(C_BUILD_DIRS) $(S_BUILD_DIRS) $(HS_BUILD_DIRS) $(BIN_BU
 # -O2, but with IDO 7.1 and -g. Rare split its build per directory in DK64 in
 # the same way. These objects therefore use their own compiler and opt level;
 # every other flag is unchanged.
-IDO71_SRCS := $(addprefix src/core1/,1E36640.c 1E38970.c 1E389F0.c 1E38AA0.c \
+IDO71_SRCS := $(addprefix src/core1/n_audio/,1E36640.c 1E38970.c 1E389F0.c 1E38AA0.c \
     1E39740.c 1E39CE0.c 1E3C9C0.c 1E3CA10.c 1E3D9B0.c 1E3DAA0.c 1E3DBE0.c \
     1E3DC30.c 1E3DE60.c 1E3DEF0.c 1E3E710.c 1E3E7E0.c 1E3E910.c 1E3ECA0.c \
     1E3ED50.c 1E3EDE0.c 1E41100.c 1E411A0.c 1E42660.c 1E42810.c 1E43D60.c \
@@ -87,7 +88,7 @@ ASM_PROC := $(PYTHON3_BIN) tools/asm-processor/asm_processor.py
 OPT_LEVEL := -O2
 # Deferred, so that a target-specific OPT_LEVEL reaches CFLAGS.
 CFLAGS     = -c -Wab,-r4300_mul -non_shared -G 0 -Xcpluscomm $(OPT_LEVEL) -mips2 -woff 807
-CPPFLAGS  := -I include -I $(ULTRALIB_DIR)/include -I src -DBUILD_VERSION=VERSION_$(ULTRALIB_VERSION) -D_FINALROM -DF3DEX_GBI_2
+CPPFLAGS  := -I include -I $(ULTRALIB_DIR)/include -I src -DBUILD_VERSION=VERSION_$(ULTRALIB_VERSION) -D_FINALROM -DF3DEX_GBI_2 -DANTI_TAMPER='$(ANTI_TAMPER)'
 # The last two flags only matter for bare-metal toolchains (mips64-elf and the
 # like): -Wa,-Iinclude lets gas's own .include "macro.inc" find the file
 # (Debian's mips-linux-gnu-gcc forwards -I to the assembler, they don't), and

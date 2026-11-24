@@ -1,70 +1,38 @@
-// This seems to be a sparkle emitter: each frame it spawns a random-coloured sparkle (one of 5
-// sprites) around the actor on the camera-facing side, falling downwards.
-#include "common.h"
+#include "ch/sparkle.h"
 
-extern s16 D_80800120_chsparkle[];
-extern u8 D_8080012C_chsparkle[];
-extern f32 rand_fBounded(f32, f32);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern int D_80800164_chsparkle[];
+void func_80800000_chsparkle(Actor* arg0);
 
-// Spawns a random sparkle near the actor on the camera-facing side, falling downwards.
-void func_80800000_chsparkle(Actor *actor)
+s16 D_80800120_chsparkle[6] = {2530, 2531, 2534, 2538, 2532, 0};
+s32 D_8080012C_chsparkle = 0x2B0066;
+s32 D_80800130_chsparkle[13] = {0x80002C, 0x32, 0, 0x640000, 0x27FF38, 0xFF3800C8,
+    0xC80022, 0x40004C, 0x190026, 0x150033, 0xB30033, 0x2011A, 0};
+ActorData D_80800164_chsparkle = {344, 1238, 0, 1, NULL, func_80800000_chsparkle, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C, {{-32768,
+    2}}, NULL, 0, 0};
+
+void func_80800000_chsparkle(Actor* arg0)
 {
-    f32 cam_pos[3];
-    f32 end_pos[3];
-    f32 spawn_pos[3];
-    f32 angles[2];
-    s32 sprite_index;
-    s32 particle;
-    sprite_index = rand_iBounded(0, 5);
-    particle = func_800B53A4(1);
-    func_800BA3FC(particle, D_80800120_chsparkle[sprite_index]);
-    func_800E3980(cam_pos);
-    ml_vec3f_copy(end_pos, actor->position);
-    end_pos[1] -= 200.0f;
-    func_800F18FC(actor->position, cam_pos, angles);
-    ml_vec3f_getVecFromYaw(spawn_pos, angles[1] + rand_fBounded(-90.0f, 90.0f), 40.0f);
-    ml_vec3f_add(spawn_pos, actor->position);
-    spawn_pos[1] += rand_fBounded(0.0f, 120.0f);
-    func_800BABB8(particle, spawn_pos, end_pos, 1.0f, D_8080012C_chsparkle);
+    f32 sp54[3];
+    f32 sp48[3];
+    f32 sp3C[3];
+    f32 sp34[2];
+    s32 randInt;
+    s32 temp_v0;
+
+    randInt = rand_iBounded(0, 5);
+    temp_v0 = func_800B53A4(1);
+    func_800BA3FC(temp_v0, (enum asset_e)D_80800120_chsparkle[randInt]);
+    func_800E3980(sp54);
+    ml_vec3f_copy(sp48, arg0->position);
+    sp48[1] -= 200.0f;
+    func_800F18FC(arg0->position, sp54, sp34);
+    ml_vec3f_getVecFromYaw(sp3C, sp34[1] + rand_fBounded(-90.0f, 90.0f), 40.0f);
+    ml_vec3f_add(sp3C, arg0->position);
+    sp3C[1] += rand_fBounded(0.0f, 120.0f);
+    func_800BABB8(temp_v0, sp3C, &sp48, 1.0f, &D_8080012C_chsparkle);
 }
 
-int chsparkle_entrypoint_0()
+ActorData* chsparkle_entrypoint_0()
 {
-    return (int) &D_80800164_chsparkle;
+    return &D_80800164_chsparkle;
 }
-
-// TU-NOTE: .data of this overlay is defined here in C; its tables point to functions of this file.
-// IDO's assembler schedules some of them differently otherwise. Values are taken from the ROM.
-// D_80800164_chsparkle is declared as int[] to match the object.
-extern void func_80105834();
-extern void func_8010A730();
-extern void func_80108ED0();
-extern void func_80107C2C();
-s16 D_80800120_chsparkle[6] = {0x9E2, 0x9E3, 0x9E6, 0x9EA, 0x9E4, 0x0};
-u8 D_8080012C_chsparkle[56] = {0x0,  0x2B, 0x0, 0x66, 0x0, 0x80, 0x0, 0x2C, 0x0, 0x0,  0x0,  0x32,
-                               0x0,  0x0,  0x0, 0x0,  0x0, 0x64, 0x0, 0x0,  0x0, 0x27, 0xFF, 0x38,
-                               0xFF, 0x38, 0x0, 0xC8, 0x0, 0xC8, 0x0, 0x22, 0x0, 0x40, 0x0,  0x4C,
-                               0x0,  0x19, 0x0, 0x26, 0x0, 0x15, 0x0, 0x33, 0x0, 0xB3, 0x0,  0x33,
-                               0x0,  0x2,  0x1, 0x1A, 0x0, 0x0,  0x0, 0x0};
-int D_80800164_chsparkle[19] = {0x15804D6,
-                                0x1,
-                                0x0,
-                                (u32) func_80800000_chsparkle,
-                                (u32) func_80105834,
-                                (u32) func_8010A730,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x4,
-                                0x0,
-                                (u32) func_80108ED0,
-                                0x0,
-                                0x0,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                0x0,
-                                0x0,
-                                0x0};

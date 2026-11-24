@@ -1,99 +1,73 @@
-// Screen-adjust option: lets the player shift the picture with the stick, stores the offset in
-// the global settings and draws two nested sets of corner brackets as guides.
-#include "common.h"
+#include "ch/screenadjust.h"
 
-extern int D_80800430_chscreenadjust[];
-extern f32 time_getDelta(void);
-extern f32 mlAbsF(f32);
+void func_80800000_chscreenadjust(Actor* arg0);
+void func_8080037C_chscreenadjust(Actor* arg0, GraphicsBuffers* gfx);
+s32 func_8080016C_chscreenadjust(Actor* arg0, s32 msg, s32 arg2);
 
-// Moves the screen offset with the stick.
-void func_80800000_chscreenadjust(Actor *actor)
+ActorData D_80800430_chscreenadjust = {344, 488, 0xFFFF, 1, NULL, func_80800000_chscreenadjust, func_80102EC0, func_8080037C_chscreenadjust,
+    0, 0, 0.0f, 0, 0, {{64, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
+    8194}}, func_8080016C_chscreenadjust, 0, 0};
+
+/* actorData[0] and [1] hold the x and y offset */
+void func_80800000_chscreenadjust(Actor* arg0)
 {
     f32 stick[2];
-    f32 frame_time;
+    f32 dt;
 
-    frame_time = time_getDelta();
+    dt = time_getDelta();
     func_80016068(0, stick);
-    if (mlAbsF(stick[0]) > 0.05f) {
-        *(f32 *) &actor->actorData[0] += stick[0] * frame_time * 64.0f;
+    if (0.05f < mlAbsF(stick[0])) {
+        ((f32*)arg0->actorData)[0] += stick[0] * dt * 64.0f;
     }
-    if (*(f32 *) &actor->actorData[0] < -32.0f)
-        *(f32 *) &actor->actorData[0] = -32.0f;
-    else if (*(f32 *) &actor->actorData[0] > 32.0f)
-        *(f32 *) &actor->actorData[0] = 32.0f;
-    if (mlAbsF(stick[1]) > 0.05f) {
-        *(f32 *) &actor->actorData[1] += stick[1] * frame_time * -64.0f;
+    if (((f32*)arg0->actorData)[0] < -32.0f) {
+        ((f32*)arg0->actorData)[0] = -32.0f;
+    } else if (32.0f < ((f32*)arg0->actorData)[0]) {
+        ((f32*)arg0->actorData)[0] = 32.0f;
     }
-    if (*(f32 *) &actor->actorData[1] < -40.0f)
-        *(f32 *) &actor->actorData[1] = -40.0f;
-    else if (*(f32 *) &actor->actorData[1] > 24.0f)
-        *(f32 *) &actor->actorData[1] = 24.0f;
-    _glglobalsettings_entrypoint_6((s32) *(f32 *) &actor->actorData[0],
-                                   (s32) *(f32 *) &actor->actorData[1]);
-}
-
-s32 func_8080016C_chscreenadjust(u8 *actor, s32 param_1, s32 param_2)
-{
-    s32 offset_x;
-    s32 offset_y;
-
-    if (param_1 == 0x95) {
-        _glglobalsettings_entrypoint_5(&offset_x, &offset_y, actor);
-        *(f32 *) ((s8 *) actor + 0x18) = (f32) offset_x;
-        *(f32 *) ((s8 *) actor + 0x1C) = (f32) offset_y;
-        return 1;
+    if (0.05f < mlAbsF(stick[1])) {
+        ((f32*)arg0->actorData)[1] += stick[1] * dt * -64.0f;
     }
-    return 0;
+    if (((f32*)arg0->actorData)[1] < -40.0f) {
+        ((f32*)arg0->actorData)[1] = -40.0f;
+    } else if (24.0f < ((f32*)arg0->actorData)[1]) {
+        ((f32*)arg0->actorData)[1] = 24.0f;
+    }
+    _glglobalsettings_entrypoint_6(((f32*)arg0->actorData)[0], ((f32*)arg0->actorData)[1]);
 }
 
-// Draws four corner brackets around the rectangle.
-void func_808001E0_chscreenadjust(s32 gfx, s32 left, s32 top, s32 right, s32 bottom,
-                                  s32 arm_len, s32 thickness, s32 red, s32 green, s32 blue)
+s32 func_8080016C_chscreenadjust(Actor* arg0, s32 msg, s32 arg2)
 {
-    func_800BC474(gfx, left, top, arm_len, thickness, red, green, blue);
-    func_800BC474(gfx, left, top, thickness, arm_len, red, green, blue);
-    func_800BC474(gfx, right - arm_len, top, arm_len, thickness, red, green, blue);
-    func_800BC474(gfx, right - thickness, top, thickness, arm_len, red, green, blue);
-    func_800BC474(gfx, left, bottom - thickness, arm_len, thickness, red, green, blue);
-    func_800BC474(gfx, left, bottom - arm_len, thickness, arm_len, red, green, blue);
-    func_800BC474(gfx, right - arm_len, bottom - thickness, arm_len, thickness, red, green,
-                  blue);
-    func_800BC474(gfx, right - thickness, bottom - arm_len, thickness, arm_len, red, green,
-                  blue);
+    s32 x;
+    s32 y;
+
+    if (msg == 0x95) {
+        _glglobalsettings_entrypoint_5(&x, &y);
+        ((f32*)arg0->actorData)[0] = x;
+        ((f32*)arg0->actorData)[1] = y;
+        return TRUE;
+    }
+    return FALSE;
 }
 
-// Draws the outer and inner guide brackets.
-void func_8080037C_chscreenadjust(s32 actor, s32 gfx)
+void func_808001E0_chscreenadjust(Gfx** gfx, s32 x, s32 y, s32 right, s32 bottom, s32 len, s32 thick, s32 r, s32 g, s32 b)
 {
-    func_808001E0_chscreenadjust(gfx, 0, 0, 0x130, 0xE4, 0x40, 0xA, 0xFF, 0, 0);
-    func_808001E0_chscreenadjust(gfx, 0x20, 0x20, 0x110, 0xC4, 0x20, 5, 0xFF, 0, 0);
+    func_800BC474(gfx, x, y, len, thick, r, g, b);
+    func_800BC474(gfx, x, y, thick, len, r, g, b);
+    func_800BC474(gfx, right - len, y, len, thick, r, g, b);
+    func_800BC474(gfx, right - thick, y, thick, len, r, g, b);
+    func_800BC474(gfx, x, bottom - thick, len, thick, r, g, b);
+    func_800BC474(gfx, x, bottom - len, thick, len, r, g, b);
+    func_800BC474(gfx, right - len, bottom - thick, len, thick, r, g, b);
+    func_800BC474(gfx, right - thick, bottom - len, thick, len, r, g, b);
 }
 
-int chscreenadjust_entrypoint_0()
+void func_8080037C_chscreenadjust(Actor* arg0, GraphicsBuffers* gfx)
 {
-    return (int) &D_80800430_chscreenadjust;
+    func_808001E0_chscreenadjust(&gfx->gfx, 0, 0, 304, 228, 64, 10, 0xFF, 0, 0);
+    func_808001E0_chscreenadjust(&gfx->gfx, 32, 32, 272, 196, 32, 5, 0xFF, 0, 0);
 }
 
-// TU-NOTE: the data table is defined in this file; IDO schedules some functions differently otherwise.
-extern void func_80102EC0();
-extern void func_80107C2C();
-int D_80800430_chscreenadjust[20] = {0x15801E8,
-                                     -0xFFFF,
-                                     0x0,
-                                     (u32) func_80800000_chscreenadjust,
-                                     (u32) func_80102EC0,
-                                     (u32) func_8080037C_chscreenadjust,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x400004,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFDFFE,
-                                     (u32) func_8080016C_chscreenadjust,
-                                     0x0,
-                                     0x0,
-                                     0x0};
+ActorData* chscreenadjust_entrypoint_0()
+{
+    return &D_80800430_chscreenadjust;
+}

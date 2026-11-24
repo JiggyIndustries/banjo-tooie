@@ -1,75 +1,60 @@
-// Dialog camera: frames conversations with the pod camera from a shot code, the talker's bounds
-// or explicit vectors, and switches shots when the speaker changes. Used by many NPCs and bosses.
-#include "common.h"
+#include "gc/dialogcamera.h"
 
-extern Actor *func_80106790(void);
-extern int _capod_entrypoint_9(u32, f32 *);
-extern f32 D_808007C0_gcdialogcamera[][4];
-extern s32 character_getTransformBit(s32);
-extern s32 func_800F7058(s32);
-extern s32 func_800F5D18(s32);
-extern s32 func_800F6720(s32);
-extern s32 func_800F67EC(s32);
-extern f32 func_800F5C44(s32);
+f32 D_808007C0_gcdialogcamera[21][4] = {{1.3e+02f, 7e+01f, 1e+02f, 75.0f}, {1.3e+02f, 7e+01f, 1e+02f, 75.0f}, {9e+01f, 6e+01f,
+    1.8e+02f, 2e+01f}, {1.9e+02f, 1.5e+02f, 1.8e+02f, 8e+01f}, {1.2e+02f, 6e+01f,
+    6e+01f, 4e+01f}, {9e+01f, 6e+01f, 7e+01f, 4e+01f}, {165.0f, 8e+01f, 1e+02f, 5e+01f},
+    {1e+02f, 7e+01f, 1e+02f, 45.0f}, {1.5e+02f, 1.5e+02f, 1.5e+02f, 0.0f}, {165.0f,
+    165.0f, 165.0f, 25.0f}, {9e+01f, 9e+01f, 9e+01f, 0.0f}, {1.2e+02f, 1.2e+02f,
+    1.6e+02f, 5e+01f}, {1.5e+02f, 1.5e+02f, 1.5e+02f, 0.0f}, {1.8e+02f, 2.2e+02f,
+    2.4e+02f, 0.0f}, {1.8e+02f, 1.5e+02f, 1.5e+02f, 0.0f}, {45.0f, 4e+01f, 4e+01f,
+    1e+01f}, {115.0f, 1e+02f, 1.2e+02f, 5e+01f}, {1.2e+02f, 1e+02f, 7e+01f, 6e+01f},
+    {9e+01f, 9e+01f, 9e+01f, 2e+01f}, {725.0f, 3e+02f, 3e+02f, 3.5e+02f}, {6.5e+02f,
+    6e+02f, 8e+02f, 1.5e+02f}};
 
-typedef struct {
-    u8 pad_0[0x167];
-    u8 unk_167;
-    void *actor;
-    s32 unk_16C;
-} DialogCamera27;
-
-// Splits a shot code (0-49, 50-99, 100+) into shot and variant.
-void func_80800000_gcdialogcamera(s32 code, s32 *out_shot, s32 *out_variant)
+void func_80800000_gcdialogcamera(s32 arg0, s32* arg1, s32* arg2)
 {
-    s32 shot;
-    s32 variant;
+    s32 id;
+    s32 base;
 
-    if (code < 0x32) {
-        shot = code;
-        variant = 0;
-        goto end;
-    }
-
-    if (code >= 0x64) {
-        shot = code - 0x64;
-        variant = 1;
+    if (arg0 < 50) {
+        id = arg0;
+        base = 0;
+    } else if (arg0 >= 100) {
+        id = arg0 - 100;
+        base = 1;
     } else {
-        shot = code - 0x32;
-        variant = 0x32;
+        id = arg0 - 50;
+        base = 50;
     }
-
-end:
-    *out_variant = variant;
-    *out_shot = shot;
+    *arg2 = base;
+    *arg1 = id;
 }
 
-s32 func_8080003C_gcdialogcamera(u8 *obj, s32 id)
+s32 func_8080003C_gcdialogcamera(Unk80132ED0* arg0, s32 arg1)
 {
     s32 ret;
-    if (id == -1) {
-        ret = 0;
+
+    if (arg1 == -1) {
+        ret = FALSE;
     } else {
-        ret = (id == ((u32) *(u16 *) (obj + 0x12) >> 1));
+        ret = arg1 == arg0->unk12_1;
     }
     return ret;
 }
 
-int gcdialogcamera_entrypoint_0(s32 shot, s32 variant)
+s32 gcdialogcamera_entrypoint_0(s32 arg0, s32 arg1)
 {
-    int result;
-    result = _ncpoddialog_entrypoint_11(shot, variant, 0);
-    return 1 - result;
+    return 1 - _ncpoddialog_entrypoint_11(arg0, arg1, 0);
 }
 
-s32 gcdialogcamera_entrypoint_1(s32 mode, s32 code, s32 unk_0)
+s32 gcdialogcamera_entrypoint_1(s32 arg0, s32 arg1, s32 arg2)
 {
-    s32 shot;
-    s32 variant;
+    s32 id;
+    s32 base;
 
-    func_80800000_gcdialogcamera(code, &shot, &variant);
-    if (mode == 0x58) {
-        if (_ncpoddialog_entrypoint_11(shot, variant, 0)) {
+    func_80800000_gcdialogcamera(arg1, &id, &base);
+    if (arg0 == 0x58) {
+        if (_ncpoddialog_entrypoint_11(id, base, 0)) {
             _capod_entrypoint_3(0);
             return 4;
         }
@@ -78,179 +63,186 @@ s32 gcdialogcamera_entrypoint_1(s32 mode, s32 code, s32 unk_0)
     return 0;
 }
 
-void gcdialogcamera_entrypoint_2(u8 *dialog)
+void gcdialogcamera_entrypoint_2(DialogDll* arg0)
 {
-    s32 state;
-
-    state = _capod_entrypoint_4();
-    if ((state != -1) && (state != 1)) {
-        if (state == 6) {
-            _capod_entrypoint_7(0, 0x64);
-            return;
-        }
-        _capod_entrypoint_0(0x57, 0x10000, *(s32 *) ((char *) dialog + 0x168));
+    switch (_capod_entrypoint_4()) {
+        case -1:
+        case 1:
+            break;
+        case 6:
+            _capod_entrypoint_7(0, 100);
+            break;
+        default:
+            _capod_entrypoint_0(0x57, 0x10000, arg0->unk168);
+            break;
     }
 }
 
-// Aims the pod at the current dialog actor, sized by its bounding radius.
-void func_8080015C_gcdialogcamera()
+void func_8080015C_gcdialogcamera(Unk80132ED0* arg0)
 {
-    Actor *actor;
-    f32 radius;
-    f32 size[4];
-    actor = func_80106790();
-    radius = (f32) (u32) *(u16 *) &actor->pad68 * actor->scale;
-    size[0] = radius;
-    size[1] = radius;
-    size[2] = radius;
-    size[3] = radius * 0.5f;
-    _capod_entrypoint_9(0, size);
+    Actor* actor;
+    f32 size;
+    f32 sp18[4];
+
+    actor = func_80106790(arg0);
+    size = actor->unk68_16 * actor->scale;
+    sp18[0] = size;
+    sp18[1] = size;
+    sp18[2] = size;
+    sp18[3] = size * 0.5f;
+    _capod_entrypoint_9(0, sp18);
 }
 
-int gcdialogcamera_entrypoint_3(f32 base[4], f32 scale)
+void gcdialogcamera_entrypoint_3(f32* arg0, f32 arg1)
 {
-    f32 scaled[4];
-    scaled[0] = base[0] * scale;
-    scaled[1] = base[1] * scale;
-    scaled[2] = base[2] * scale;
-    scaled[3] = base[3] * scale;
-    return _capod_entrypoint_9(0, scaled);
+    f32 sp18[4];
+
+    sp18[0] = arg0[0] * arg1;
+    sp18[1] = arg0[1] * arg1;
+    sp18[2] = arg0[2] * arg1;
+    sp18[3] = arg0[3] * arg1;
+    _capod_entrypoint_9(0, sp18);
 }
 
-s32 gcdialogcamera_entrypoint_4(s32 vec)
+void gcdialogcamera_entrypoint_4(f32* arg0)
 {
-    _capod_entrypoint_10(0, vec);
+    _capod_entrypoint_10(0, arg0);
 }
 
-s32 gcdialogcamera_entrypoint_5(s32 vec)
+void gcdialogcamera_entrypoint_5(f32* arg0)
 {
-    _capod_entrypoint_11(0, vec);
+    _capod_entrypoint_11(0, arg0);
 }
 
-int func_8080026C_gcdialogcamera(s32 actor)
+void func_8080026C_gcdialogcamera(Unk80132ED0* arg0)
 {
-    if (func_8010114C(actor, 0x52, 0) <= 0) {
-        func_8080015C_gcdialogcamera(actor);
+    if (func_8010114C(arg0, 0x52, 0) <= 0) {
+        func_8080015C_gcdialogcamera(arg0);
     }
 }
 
-s32 func_808002A4_gcdialogcamera(void)
+void func_808002A4_gcdialogcamera(Unk80132ED0* arg0)
 {
-    s32 actor;
-    actor = func_80106790();
-    _capod_entrypoint_10(0, actor + 4);
-    _capod_entrypoint_11(0, actor + 0x44);
+    Actor* actor;
+
+    actor = func_80106790(arg0);
+    _capod_entrypoint_10(0, actor->position);
+    _capod_entrypoint_11(0, actor->rotation);
 }
 
-void gcdialogcamera_entrypoint_6(s32 actor)
+void gcdialogcamera_entrypoint_6(Unk80132ED0* arg0)
 {
-    func_808002A4_gcdialogcamera();
-    func_8080026C_gcdialogcamera(actor);
+    func_808002A4_gcdialogcamera(arg0);
+    func_8080026C_gcdialogcamera(arg0);
 }
 
-// Positions the pod from the player.
-s32 func_8080030C_gcdialogcamera(void)
+void func_8080030C_gcdialogcamera(void)
 {
-    f32 pos[3];
-    f32 unk_0[3];
-    s32 player;
+    f32 position[3];
+    Vec3f rotation;
+    s32 index;
 
-    player = character_getActiveIndex();
-    character_getCoords(player, pos);
-    func_800F5DC8(player, unk_0);
-    _capod_entrypoint_10(1, pos);
-    _capod_entrypoint_11(1, unk_0);
+    index = character_getActiveIndex();
+    character_getCoords(index, position);
+    func_800F5DC8(index, &rotation);
+    _capod_entrypoint_10(1, position);
+    _capod_entrypoint_11(1, rotation.f);
 }
 
-void gcdialogcamera_entrypoint_7(s32 player, f32 *out)
+void gcdialogcamera_entrypoint_7(s32 arg0, f32* arg1)
 {
-    s32 idx;
+    s32 id;
     s32 i;
     f32 scale;
 
     scale = 1.0f;
-    switch (character_getTransformBit(player)) {
-        case 1:
-            if (func_800F7058(player)) {
-                idx = 0x10;
+    switch (character_getTransformBit(arg0)) {
+        case 0x1:
+            if (func_800F7058(arg0)) {
+                id = 0x10;
                 break;
             }
         case 0x200:
-            switch (func_800F5D18(player)) {
+            switch (func_800F5D18(arg0)) {
                 case 0:
-                    if (func_800F6720(player)) {
-                        idx = 0xC;
+                    if (func_800F6720(arg0)) {
+                        id = 0xC;
                     } else {
-                        idx = 1;
+                        id = 1;
                     }
                     break;
                 case 1:
-                    idx = 7;
+                    id = 7;
                     break;
                 case 2:
-                    idx = 8;
+                    id = 8;
+                    break;
             }
             break;
         case 0x80:
-            idx = 2;
+            id = 2;
             break;
         case 0x8000:
-            idx = 3;
+            id = 3;
             break;
         case 0x4000:
-            idx = 4;
+            id = 4;
             break;
         case 0x400:
-            if (func_800F67EC(player)) {
-                idx = 0x11;
+            if (func_800F67EC(arg0)) {
+                id = 0x11;
             } else {
-                idx = 5;
+                id = 5;
             }
             break;
         case 0x1000:
-            idx = 6;
+            id = 6;
             break;
         case 0x40:
-            idx = 9;
+            id = 9;
             break;
         case 0x20:
-            idx = 0xA;
+            id = 0xA;
             break;
         case 0x100:
-            idx = 0xB;
+            id = 0xB;
             break;
         case 0x20000:
-            idx = 0xD;
+            id = 0xD;
             break;
         case 0x800:
-            idx = 0xE;
+            id = 0xE;
             break;
         case 0x10000:
-            idx = 0xF;
+            id = 0xF;
             break;
-        case 2:
-            idx = 0x12;
-            scale = func_800F5C44(player);
+        case 0x2:
+            id = 0x12;
+            scale = func_800F5C44(arg0);
             break;
         case 0x2000:
-            idx = 0x13;
+            id = 0x13;
             break;
         case 0x40000:
-            idx = 0x14;
+            id = 0x14;
             break;
         default:
-            idx = 0;
+            id = 0;
+            break;
     }
     for (i = 0; i < 4; i++) {
-        out[i] = D_808007C0_gcdialogcamera[idx][i] * scale;
+        arg1[i] = D_808007C0_gcdialogcamera[id][i] * scale;
     }
 }
 
-int func_808005C0_gcdialogcamera()
+void func_808005C0_gcdialogcamera(void)
 {
-    f32 params[4];
-    gcdialogcamera_entrypoint_7(character_getActiveIndex(), params);
-    _capod_entrypoint_9(1, params);
+    f32 sp20[4];
+    s32 index;
+
+    index = character_getActiveIndex();
+    gcdialogcamera_entrypoint_7(index, sp20);
+    _capod_entrypoint_9(1, sp20);
 }
 
 void gcdialogcamera_entrypoint_8()
@@ -259,67 +251,53 @@ void gcdialogcamera_entrypoint_8()
     func_808005C0_gcdialogcamera();
 }
 
-s32 func_80800620_gcdialogcamera(s32 unk_0)
+s32 func_80800620_gcdialogcamera(s32 arg0)
 {
-    if (_capod_entrypoint_2(0, 6, unk_0)) {
+    if (_capod_entrypoint_2(NULL, 6, arg0)) {
         _capod_entrypoint_8(1);
         return TRUE;
     }
     return FALSE;
 }
 
-int gcdialogcamera_entrypoint_9(enum gc_dialog_camera_e actor, enum gc_dialog_camera_e shot,
-                                int variant)
+void gcdialogcamera_entrypoint_9(Unk80132ED0* arg0, s32 arg1, s32 arg2)
 {
-    gcdialogcamera_entrypoint_6(actor);
+    gcdialogcamera_entrypoint_6(arg0);
     gcdialogcamera_entrypoint_8();
-    if (shot == 7) {
+    if (arg1 == 7) {
         _capod_entrypoint_5(0x200);
     }
-    _capod_entrypoint_7(shot, variant);
+    _capod_entrypoint_7(arg1, arg2);
 }
 
-// Switches the camera shot when the current speaker changes.
-void gcdialogcamera_entrypoint_10(DialogCamera27 *dialog, s32 code, s32 unk_0)
+void gcdialogcamera_entrypoint_10(DialogDll* arg0, s32 arg1, s32 arg2)
 {
-    s32 shot;
-    s32 variant;
+    s32 id;
+    s32 base;
 
-    func_80800000_gcdialogcamera(code, &shot, &variant);
-    if (dialog->unk_167) {
-        if (func_8080003C_gcdialogcamera(dialog->actor, dialog->unk_16C)) {
-            switch (_capod_entrypoint_4()) {
-                case -1:
-                    func_80800620_gcdialogcamera(unk_0);
-                case 6:
-                    gcdialogcamera_entrypoint_9(dialog->actor, shot, variant);
-                    break;
-                default:
-                    switch (
-                        _capod_entrypoint_0(0x57, (variant << 16) | shot, dialog->actor)) {
-                        case 0:
-                        case 1:
-                            break;
-                        case 2:
-                            gcdialogcamera_entrypoint_9(dialog->actor, shot, variant);
-                    }
-                    break;
-            }
-        } else if (_capod_entrypoint_4() == 6) {
-            gcdialogcamera_entrypoint_9(dialog->actor, shot, variant);
+    func_80800000_gcdialogcamera(arg1, &id, &base);
+    if (arg0->unk167 == 0) {
+        return;
+    }
+    if (func_8080003C_gcdialogcamera(arg0->unk168, arg0->unk16C)) {
+        switch (_capod_entrypoint_4()) {
+            case -1:
+                func_80800620_gcdialogcamera(arg2);
+            case 6:
+                gcdialogcamera_entrypoint_9(arg0->unk168, id, base);
+                return;
+            default:
+                switch (_capod_entrypoint_0(0x57, (base << 16) | id, arg0->unk168)) {
+                    case 0:
+                    case 1:
+                        break;
+                    case 2:
+                        gcdialogcamera_entrypoint_9(arg0->unk168, id, base);
+                        return;
+                }
+                break;
         }
+    } else if (_capod_entrypoint_4() == 6) {
+        gcdialogcamera_entrypoint_9(arg0->unk168, id, base);
     }
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.
-f32 D_808007C0_gcdialogcamera[21][4] = {
-    1.3e+02f, 7e+01f,   1e+02f,   75.0f,    1.3e+02f, 7e+01f,   1e+02f,   75.0f,    9e+01f,
-    6e+01f,   1.8e+02f, 2e+01f,   1.9e+02f, 1.5e+02f, 1.8e+02f, 8e+01f,   1.2e+02f, 6e+01f,
-    6e+01f,   4e+01f,   9e+01f,   6e+01f,   7e+01f,   4e+01f,   165.0f,   8e+01f,   1e+02f,
-    5e+01f,   1e+02f,   7e+01f,   1e+02f,   45.0f,    1.5e+02f, 1.5e+02f, 1.5e+02f, 0.0f,
-    165.0f,   165.0f,   165.0f,   25.0f,    9e+01f,   9e+01f,   9e+01f,   0.0f,     1.2e+02f,
-    1.2e+02f, 1.6e+02f, 5e+01f,   1.5e+02f, 1.5e+02f, 1.5e+02f, 0.0f,     1.8e+02f, 2.2e+02f,
-    2.4e+02f, 0.0f,     1.8e+02f, 1.5e+02f, 1.5e+02f, 0.0f,     45.0f,    4e+01f,   4e+01f,
-    1e+01f,   115.0f,   1e+02f,   1.2e+02f, 5e+01f,   1.2e+02f, 1e+02f,   7e+01f,   6e+01f,
-    9e+01f,   9e+01f,   9e+01f,   2e+01f,   725.0f,   3e+02f,   3e+02f,   3.5e+02f, 6.5e+02f,
-    6e+02f,   8e+02f,   1.5e+02f};

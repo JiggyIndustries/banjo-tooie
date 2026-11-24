@@ -1,352 +1,330 @@
-// Per-player camera controller (0x40 bytes per viewport): owns the view, the dynamic follow
-// camera and clip-plane state; mode 1 none, 2 follow, 3 fixed pos/rot, 8 pod.
-// Applies queued moves per frame.
-#include "common.h"
+#include "core2/1EE92B0.h"
 
-extern void func_80114CB0(s32, f32);
-extern void func_80114CC0(s32, f32);
-extern s32 D_80137320;
-extern s32 D_80137330;
-extern void func_80114C9C();
-// Camera controller, only the pointer members used here.
 typedef struct {
-    void *view;
-    void *follow_cam;
-    u8 pad8[4];
-    void *helper;
-    void *effect;
-} S_110068;
-extern S_110068 *defrag(S_110068 *);
-extern void *func_80110FCC(void *, S_110068 *);
-extern void *func_80115324(void *, S_110068 *);
-extern void *func_80114CD4(void *);
+    /* 0x00 */ f32* unk0;
+    /* 0x04 */ PlayerState* unk4;
+    /* 0x08 */ NcFixPosRot* unk8;
+    /* 0x0C */ void* unkC;
+    /* 0x10 */ void* unk10;
+    /* 0x14 */ s16 unk14;
+    /* 0x16 */ s16 unk16;
+    /* 0x18 */ u8 unk18;
+    /* 0x19 */ u8 unk19;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ u8 unk20;
+    /* 0x24 */ f32 unk24[3];
+    /* 0x30 */ f32 unk30[3];
+    /* 0x3C */ f32 unk3C;
+} Unk8010FB34;
 
-// Switches the camera mode (1 none, 2 dynamic follow, 3 fixed pos/rot, 8 pod), tearing down the old one.
-void func_8010F9C0(u8 *ctrl, s32 mode)
+extern f32 D_80137320[3];
+extern f32 D_80137330[3];
+
+void func_8010F9C0(s32 arg0, s32 arg1)
 {
-    if (mode != *(s16 *) ((s8 *) ctrl + 0x16)) {
-        switch (*(s16 *) ((s8 *) ctrl + 0x16)) {
-            case 1:
-                break;
-            case 3:
-                _ncfixposrot_entrypoint_1(*(s32 *) ((s8 *) ctrl + 8));
-                *(s32 *) ((s8 *) ctrl + 8) = 0;
-                break;
-            case 8:
-                _ncpod_entrypoint_1(*(s16 *) ((s8 *) ctrl + 0x14));
-                *(s16 *) ((s8 *) ctrl + 0x14) = 0;
-                break;
-            case 2:
-                if (*(s32 *) ((s8 *) ctrl + 4) != 0) {
-                    func_80110B68(*(s32 *) ((s8 *) ctrl + 4), 0);
-                }
-        }
-        *(s16 *) ((s8 *) ctrl + 0x16) = (s16) mode;
-        switch (mode) {
-            case 1:
-                break;
-            case 3:
-                *(s32 *) ((s8 *) ctrl + 8) = _ncfixposrot_entrypoint_0();
-                return;
-            case 2:
-                if (*(s32 *) ((s8 *) ctrl + 4) != 0) {
-                    func_80110B68(*(s32 *) ((s8 *) ctrl + 4), 1);
-                    return;
-                }
-                *(s32 *) ((s8 *) ctrl + 4) =
-                    func_80110424(ctrl, *(s32 *) ((s8 *) ctrl + 0x1C));
-                return;
-            case 8:
-                *(s16 *) ((s8 *) ctrl + 0x14) =
-                    _ncpod_entrypoint_0(*(s32 *) ((s8 *) ctrl + 0x1C));
+    if (arg1 == ((Unk8010FB34*)arg0)->unk16) {
+        return;
+    }
+    switch (((Unk8010FB34*)arg0)->unk16) {
+        case 1:
+            break;
+        case 3:
+            _ncfixposrot_entrypoint_1(((Unk8010FB34*)arg0)->unk8);
+            ((Unk8010FB34*)arg0)->unk8 = NULL;
+            break;
+        case 8:
+            _ncpod_entrypoint_1(((Unk8010FB34*)arg0)->unk14);
+            ((Unk8010FB34*)arg0)->unk14 = 0;
+            break;
+        case 2:
+            if (((Unk8010FB34*)arg0)->unk4 != NULL) {
+                func_80110B68(((Unk8010FB34*)arg0)->unk4, 0);
+            }
+            break;
+    }
+    ((Unk8010FB34*)arg0)->unk16 = arg1;
+    switch (arg1) {
+        case 1:
+            break;
+        case 3:
+            ((Unk8010FB34*)arg0)->unk8 = _ncfixposrot_entrypoint_0();
+            break;
+        case 2:
+            if (((Unk8010FB34*)arg0)->unk4 != NULL) {
+                func_80110B68(((Unk8010FB34*)arg0)->unk4, 1);
+            } else {
+                ((Unk8010FB34*)arg0)->unk4 = func_80110424(arg0, ((Unk8010FB34*)arg0)->unk1C);
+            }
+            break;
+        case 8:
+            ((Unk8010FB34*)arg0)->unk14 = _ncpod_entrypoint_0(((Unk8010FB34*)arg0)->unk1C);
+            break;
+    }
+}
+
+s32 func_8010FAE4(s32 arg0)
+{
+    return ((Unk8010FB34*)arg0)->unk16;
+}
+
+void func_8010FAEC(s32 arg0, s32 arg1)
+{
+    Unk8010FB34* cam = (Unk8010FB34*)arg1;
+
+    if (cam->unkC != NULL) {
+        if (func_800A9420(cam->unk1C)) {
+            func_80114FA4(arg0, cam->unkC);
         }
     }
 }
 
-// Returns the current camera mode.
-int func_8010FAE4(s16 *ctrl)
+s32 func_8010FB34(f32* arg0, s32 arg1)
 {
-    s16 mode;
-    mode = ctrl[11];
-    return mode;
-}
+    Unk8010FB34* cam;
 
-void func_8010FAEC(void *unk_0, void *ctrl)
-{
-    s32 *ctrl_words;
-    ctrl_words = (s32 *) ctrl;
-    if (ctrl_words[3]) {
-        if (func_800A9420(ctrl_words[7]) != 0) {
-            func_80114FA4(unk_0, ctrl_words[3], ctrl);
-        }
-    }
-}
-
-// Allocates a camera controller for one viewport.
-u8 *func_8010FB34(s32 view, s32 player)
-{
-    u8 *ctrl;
-
-    ctrl = heap_alloc(0x40);
-    *(s32 **) ((char *) ctrl + 0) = (s32 *) view;
-    *(s8 *) ((char *) ctrl + 0x18) = 0;
-    *(s8 *) ((char *) ctrl + 0x19) = 0;
-    *(s8 *) ((char *) ctrl + 0x20) = 0;
-    *(s32 **) ((char *) ctrl + 0x10) = (s32 *) func_80114BD4();
-    if (flag_getValue(0x6B5) != 0) {
-        *(s32 **) ((char *) ctrl + 0xC) = (s32 *) func_80115118(ctrl);
+    cam = heap_alloc(sizeof(Unk8010FB34));
+    cam->unk0 = arg0;
+    cam->unk18 = FALSE;
+    cam->unk19 = FALSE;
+    cam->unk20 = 0;
+    cam->unk10 = func_80114BD4();
+    if (flag_getValue(FLAG2_6B5_UNK)) {
+        cam->unkC = func_80115118((s32)cam);
     } else {
-        *(s32 **) ((char *) ctrl + 0xC) = (s32 *) 0;
+        cam->unkC = NULL;
     }
-    *(s32 **) ((char *) ctrl + 0x1C) = (s32 *) player;
-    *(s32 **) ((char *) ctrl + 4) = (s32 *) func_80110424(ctrl, player);
-    *(s32 **) ((char *) ctrl + 8) = (s32 *) 0;
-    *(s16 *) ((char *) ctrl + 0x14) = 0;
-    *(s16 *) ((char *) ctrl + 0x16) = 0;
-    func_8010F9C0(ctrl, 1);
-    return ctrl;
+    cam->unk1C = arg1;
+    cam->unk4 = func_80110424((s32)cam, arg1);
+    cam->unk8 = NULL;
+    cam->unk14 = 0;
+    cam->unk16 = 0;
+    func_8010F9C0((s32)cam, 1);
+    return (s32)cam;
 }
 
-void func_8010FBD4(void *ctrl_arg)
+void func_8010FBD4(s32 arg0)
 {
-    // Matching: local copy of the parameter.
-    void *ctrl = ctrl_arg;
-    func_8010F9C0(ctrl, 1);
-    if (*(void **) ((u8 *) ctrl + 0x4) != 0) {
-        func_801104F4(*(void **) ((u8 *) ctrl + 0x4));
+    Unk8010FB34* cam = (Unk8010FB34*)arg0;
+
+    func_8010F9C0(arg0, 1);
+    if (cam->unk4 != NULL) {
+        func_801104F4(cam->unk4);
     }
-    if (*(void **) ((u8 *) ctrl + 0xC) != 0) {
-        func_801150F8(*&*(void **) ((u8 *) ctrl + 0xC));
+    if (cam->unkC != NULL) {
+        func_801150F8(cam->unkC);
     }
-    func_80114C7C(*(void **) ((u8 *) ctrl + 0x10));
-    heap_free(ctrl);
+    func_80114C7C(cam->unk10);
+    heap_free(cam);
 }
 
-// Per-frame camera update: runs the mode update and writes pos/rot to the view.
-void func_8010FC38(u8 *ctrl)
+void func_8010FC38(s32 arg0)
 {
-    f32 pos[3];
-    f32 rot[3];
-    s16 mode;
+    f32 sp3C[3];
+    f32 sp30[3];
+    Unk8010FB34* cam = (Unk8010FB34*)arg0;
+    s32 mode;
 
-    mode = *(s16 *) (ctrl + 0x16);
-    if ((ctrl[0x18] == 0) && (ctrl[0x19] == 0)) {
+    mode = cam->unk16;
+    if (!cam->unk18 && !cam->unk19) {
         mode = 0;
     }
     switch (mode) {
         case 2:
-            func_80110588(*(s32 *) (ctrl + 4));
+            func_80110588(cam->unk4);
             break;
         case 3:
-            _ncfixposrot_entrypoint_6(*(s32 *) (ctrl + 8), ctrl);
+            _ncfixposrot_entrypoint_6(cam->unk8, arg0);
             break;
         case 8:
-            _ncpod_entrypoint_14(*(s16 *) (ctrl + 0x14), ctrl);
+            _ncpod_entrypoint_14(cam->unk14, arg0);
+            break;
     }
-    func_800CA8B4(*(s32 *) ctrl, &pos, &rot);
-    func_800E1A58(&pos, &rot);
-    func_800CA628(*(s32 *) ctrl, &pos, &rot);
-    if (*(s32 *) (ctrl + 0xC) != 0) {
-        func_801151C4(*(s32 *) (ctrl + 0xC));
+    func_800CA8B4(cam->unk0, sp3C, sp30);
+    func_800E1A58(sp3C, sp30);
+    func_800CA628(cam->unk0, sp3C, sp30);
+    if (cam->unkC != NULL) {
+        func_801151C4(cam->unkC);
     }
 }
 
-void func_8010FD08(ctrl_addr) s32 ctrl_addr;
+void func_8010FD08(s32 arg0)
 {
-    // Matching: local copy of the parameter.
-    s32 ctrl;
-    ctrl = ctrl_addr;
-    *(u8 *) (ctrl + 0x19) = 1;
-    func_8010FC38(ctrl);
-    *(u8 *) (ctrl + 0x19) = 0;
+    ((Unk8010FB34*)arg0)->unk19 = TRUE;
+    func_8010FC38(arg0);
+    ((Unk8010FB34*)arg0)->unk19 = FALSE;
 }
 
-void func_8010FD38(void *ctrl, f32 value)
+void func_8010FD38(s32 arg0, f32 arg1)
 {
-    func_80114CB0(*(s32 *) ((u8 *) ctrl + 0x10), value);
+    func_80114CB0(((Unk8010FB34*)arg0)->unk10, arg1);
 }
 
-void func_8010FD60(void *ctrl, f32 value)
+void func_8010FD60(s32 arg0, f32 arg1)
 {
-    func_80114CC0(*(s32 *) ((u8 *) ctrl + 0x10), value);
+    func_80114CC0(((Unk8010FB34*)arg0)->unk10, arg1);
 }
 
-void func_8010FD88()
+void func_8010FD88(s32 arg0)
 {
-    func_8010FD08();
+    func_8010FD08(arg0);
 }
 
-// Queues a "set position/rotation" request (code 0x28).
-void func_8010FDA8(u8 *ctrl, s32 pos, u8 *rot)
+void func_8010FDA8(s32 arg0, f32 arg1[3], f32 arg2[3])
 {
-    *(u8 *) ((char *) ctrl + 32) = 0x28;
-    ml_vec3f_copy(ctrl + 0x24, pos);
-    ml_vec3f_copy(ctrl + 0x30, rot);
+    ((Unk8010FB34*)arg0)->unk20 = 0x28;
+    ml_vec3f_copy(((Unk8010FB34*)arg0)->unk24, arg1);
+    ml_vec3f_copy(((Unk8010FB34*)arg0)->unk30, arg2);
 }
 
-// Queues a request with code 0x29.
-func_8010FDEC(s32 ctrl, f32 value)
+void func_8010FDEC(s32 arg0, f32 arg1)
 {
-    ((u8 *) ctrl)[0x20] = 0x29;
-    ((f32 *) ((u8 *) ctrl + 0x3C))[0] = value;
+    ((Unk8010FB34*)arg0)->unk20 = 0x29;
+    ((Unk8010FB34*)arg0)->unk3C = arg1;
 }
 
-void func_8010FE00(s32 ctrl, s32 unk_1, unsigned int value)
+void func_8010FE00(s32 arg0, s32 arg1, s32 arg2)
 {
-    u8 *flag = (u8 *) ((s32 *) ctrl + 6);
-    *flag = value == 2;
+    ((Unk8010FB34*)arg0)->unk18 = (arg2 == 2);
 }
 
-int func_8010FE14(ctrl)
-s32 ctrl[3];
+void func_8010FE14(s32 arg0, f32* arg1, f32* arg2)
 {
-    func_800CA628(ctrl[0]);
+    func_800CA628(((Unk8010FB34*)arg0)->unk0, arg1, arg2);
 }
 
-// Applies queued requests, consults the ncstart overlay and writes pos/rot to the view.
-void func_8010FE34(u8 *ctrl, s32 player)
+void func_8010FE34(s32 arg0, s32 arg1)
 {
-    u8 request;
+    Unk8010FB34* cam = (Unk8010FB34*)arg0;
+    s32 cmd;
 
-    request = *(u8 *) ((s8 *) ctrl + 0x20);
-    if (request != 0) {
-        *(u8 *) ((s8 *) ctrl + 0x20) = 0U;
-        if (*(s16 *) ((s8 *) ctrl + 0x16) == 2) {
-            switch (request) {
-                case 40:
-                    func_8010FE14(ctrl, ctrl + 0x24, ctrl + 0x30);
-                    func_801108A0(*(s32 *) ((s8 *) ctrl + 4));
+    cmd = cam->unk20;
+    if (cmd != 0) {
+        cam->unk20 = 0;
+        if (cam->unk16 == 2) {
+            switch (cmd) {
+                case 0x28:
+                    func_8010FE14(arg0, cam->unk24, cam->unk30);
+                    func_801108A0(cam->unk4);
                     break;
-                case 41:
-                    func_80110970(*(s32 *) ((s8 *) ctrl + 4), *(s32 *) ((s8 *) ctrl + 0x3C));
+                case 0x29:
+                    func_80110970(cam->unk4, cam->unk3C);
+                    break;
             }
-            func_8010FD08(ctrl);
+            func_8010FD08(arg0);
             return;
         }
     }
-    if (_ncstart_entrypoint_0(player, &D_80137320, &D_80137330) == 0) {
-        if (*(s16 *) ((s8 *) ctrl + 0x16) == 2) {
-            func_80110928(*(s32 *) ((s8 *) ctrl + 4));
+    if (!_ncstart_entrypoint_0(arg1, D_80137320, D_80137330)) {
+        if (cam->unk16 == 2) {
+            func_80110928(cam->unk4);
         }
-        func_8010FD08(ctrl);
+        func_8010FD08(arg0);
         return;
     }
-    if (*(s16 *) ((s8 *) ctrl + 0x16) == 2) {
-        func_80110A24(*(s32 *) ((s8 *) ctrl + 4), &D_80137330, &D_80137320);
+    if (cam->unk16 == 2) {
+        func_80110A24(cam->unk4, D_80137330, D_80137320);
     }
-    func_800CA5B8(*(s32 *) ((s8 *) ctrl + 0), &D_80137320);
-    func_800CA668(*(s32 *) ((s8 *) ctrl + 0), &D_80137330);
-    func_800CAF34(*(s32 *) ((s8 *) ctrl + 0));
-    if (*(s16 *) ((s8 *) ctrl + 0x16) == 2) {
-        func_801108A0(*(s32 *) ((s8 *) ctrl + 4));
-        func_8010FD08(ctrl);
+    func_800CA5B8(cam->unk0, D_80137320);
+    func_800CA668(cam->unk0, D_80137330);
+    func_800CAF34(cam->unk0);
+    if (cam->unk16 == 2) {
+        func_801108A0(cam->unk4);
+        func_8010FD08(arg0);
     }
 }
 
-func_8010FF80(s32 ctrl)
-{
-    return *(s32 *) ctrl;
+s32 func_8010FF80(s32* arg0) {
+    return *arg0;
 }
 
-void func_8010FF88(Actor *ctrl)
+void func_8010FF88(s32 arg0, f32* arg1, f32* arg2)
 {
-    func_80114C9C(*(int *) ((char *) ctrl + 0x10));
+    func_80114C9C(((Unk8010FB34*)arg0)->unk10, arg1, arg2);
 }
 
-func_8010FFA8(s32 ctrl)
+s32 func_8010FFA8(s32 arg0)
 {
-    s16 mode;
-    mode = *(s16 *) ((char *) ctrl + 0x16);
-    return mode;
+    return ((Unk8010FB34*)arg0)->unk16;
 }
 
-int func_8010FFB0(ctrl)
-s32 ctrl[3];
+void func_8010FFB0(s32 arg0, f32* arg1, f32* arg2)
 {
-    func_800CA8B4(ctrl[0]);
+    func_800CA8B4(((Unk8010FB34*)arg0)->unk0, arg1, arg2);
 }
 
-func_8010FFD0(u8 *ctrl)
+s32 func_8010FFD0(s32 arg0)
 {
-    return ctrl[0x19];
+    return ((Unk8010FB34*)arg0)->unk19;
 }
 
-s32 func_8010FFD8(s32 ctrl)
+s32 func_8010FFD8(s32 arg0)
 {
-    s32 result;
-    s32 helper;
-    helper = *(s32 *) (ctrl + 0xC);
-    if (helper != 0) {
-        result = func_801150F0(helper);
-    } else {
-        result = 0;
+    return (((Unk8010FB34*)arg0)->unkC != NULL) ? func_801150F0(((Unk8010FB34*)arg0)->unkC) : 0;
+}
+
+PlayerState* func_80110014(s32 arg0)
+{
+    return ((Unk8010FB34*)arg0)->unk4;
+}
+
+void* func_8011001C(s32 arg0)
+{
+    return ((Unk8010FB34*)arg0)->unk8;
+}
+
+void* func_80110024(s32 arg0)
+{
+    if (((Unk8010FB34*)arg0)->unk14 != 0) {
+        return _ncpod_entrypoint_2(((Unk8010FB34*)arg0)->unk14);
     }
-    return result;
+    return NULL;
 }
 
-int func_80110014(s32 ctrl[3])
+void* func_80110060(s32 arg0)
 {
-    return ctrl[1];
+    return ((Unk8010FB34*)arg0)->unk10;
 }
 
-func_8011001C(ctrl)
+s32 func_80110068(s32 arg0, f32* arg1)
 {
-    return ((s32 *) ctrl)[2];
-}
+    Unk8010FB34* cam;
 
-int func_80110024(s32 ctrl, s32 pod)
-{
-    pod = *(s16 *) (ctrl + 0x14);
-    if (pod != 0) {
-        return _ncpod_entrypoint_2((s16) pod);
+    cam = defrag((void*)arg0);
+    cam->unk0 = arg1;
+    if (cam->unk4 != NULL) {
+        cam->unk4 = func_80110FCC(cam->unk4, (s32)cam);
     }
-    return 0;
+    if (cam->unkC != NULL) {
+        cam->unkC = func_80115324(cam->unkC, (s32)cam);
+    }
+    if (cam->unk10 != NULL) {
+        cam->unk10 = func_80114CD4(cam->unk10);
+    }
+    return (s32)cam;
 }
 
-func_80110060(Actor *ctrl)
+void func_801100E4(s32 arg0, s32 arg1)
 {
-    return *(s32 *) ((char *) ctrl + 0x10);
-}
+    f32 sp2C[3];
+    f32 sp20[3];
 
-// Relocates the controller and its inner objects after defrag().
-S_110068 *func_80110068(S_110068 *old_ctrl, void *view)
-{
-    S_110068 *ctrl = defrag(old_ctrl);
-    ctrl->view = view;
-    if (ctrl->follow_cam != 0) {
-        ctrl->follow_cam = func_80110FCC(ctrl->follow_cam, ctrl);
-    }
-    if (ctrl->helper != 0) {
-        ctrl->helper = func_80115324(ctrl->helper, ctrl);
-    }
-    if (ctrl->effect != 0) {
-        ctrl->effect = func_80114CD4(ctrl->effect);
-    }
-    return ctrl;
-}
-
-void func_801100E4(s32 *dst, s32 *src)
-{
-    f32 pos[3];
-    f32 rot[3];
-
-    if (dst != src) {
-        func_800CA314((void *) dst[0], (void *) src[0]);
-        if (dst[1] != 0) {
-            func_8010FFB0((void *) src, pos, rot);
-            func_80110770((void *) dst[1], pos);
-            func_80110790((void *) dst[1], rot);
-            func_80111018((void *) dst[1], (void *) src[1]);
+    if (arg0 != arg1) {
+        func_800CA314(((Unk8010FB34*)arg0)->unk0, ((Unk8010FB34*)arg1)->unk0);
+        if (((Unk8010FB34*)arg0)->unk4 != NULL) {
+            func_8010FFB0(arg1, sp2C, sp20);
+            func_80110770(((Unk8010FB34*)arg0)->unk4, sp2C);
+            func_80110790(((Unk8010FB34*)arg0)->unk4, sp20);
+            func_80111018(((Unk8010FB34*)arg0)->unk4, ((Unk8010FB34*)arg1)->unk4);
         }
     }
 }
 
-void func_80110164(u8 *ctrl)
+void func_80110164(s32 arg0)
 {
-    s32 unk_0;
-    s32 unk_1;
+    f32 sp1C;
+    f32 sp18;
 
-    func_8011490C(*(s32 *) ((s8 *) ctrl + 0x10), ctrl, *(s32 *) ((s8 *) ctrl + 0x1C));
-    func_80114C9C(*(s32 *) ((s8 *) ctrl + 0x10), &unk_0, &unk_1, ctrl);
-    func_800CA6C0(*(s32 *) ((s8 *) ctrl + 0), unk_0, unk_1, ctrl);
+    func_8011490C(((Unk8010FB34*)arg0)->unk10, arg0, ((Unk8010FB34*)arg0)->unk1C);
+    func_80114C9C(((Unk8010FB34*)arg0)->unk10, &sp1C, &sp18);
+    func_800CA6C0(((Unk8010FB34*)arg0)->unk0, sp1C, sp18);
 }

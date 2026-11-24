@@ -1,60 +1,41 @@
-// Probably the door to Old King Coal's arena: a doormake door that opens when the boss
-// retry flag is set or in a cutscene, and otherwise messages itself to open.
-#include "common.h"
-
-extern int D_808000F0_chboilerbossdoor[];
-extern void func_80102FDC(Actor *, f32);
-extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
-extern void _chdoormake_entrypoint_5(Actor *, f32);
-
-int chboilerbossdoor_entrypoint_0()
-{
-    return (int) &D_808000F0_chboilerbossdoor;
-}
-
-// Old King Coal's arena door: opens on boss retry (flag 0x179) or in a cutscene, else waits for message 8.
-void func_8080000C_chboilerbossdoor(Actor *actor)
-{
-    s32 unk_0;
-    s32 should_open;
-
-    should_open = flag_getValue(0x179) != 0;
-    if (!should_open)
-        should_open = _glcutDll_entrypoint_20() != 0;
-    if (should_open)
-        func_80101FDC(actor, 1);
-    func_80102FDC(actor, actor->scale * 1.1f);
-    unk_0 = _chdoormake_entrypoint_3(actor, 0.0f, 90.0f, 400.0f, 0x802, -1);
-    if (unk_0) {
-        _chdoormake_entrypoint_5(actor, 4.0f);
-        _chdoormake_entrypoint_8(actor, 12);
-    }
-    if (!should_open)
-        event_sendToActor(actor, 8, 0);
-}
+#include "ch/boiler/bossdoor.h"
 
 extern void _chdoor_entrypoint_0();
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
 extern void _chdoor_entrypoint_1();
-int D_808000F0_chboilerbossdoor[20] = {0xAC046D,
-                                       0x77B0004,
-                                       0x0,
-                                       (u32) _chdoor_entrypoint_0,
-                                       (u32) func_80105834,
-                                       (u32) func_80101870,
-                                       0x0,
-                                       0x0,
-                                       0x860000,
-                                       0x400,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_8080000C_chboilerbossdoor,
-                                       (u32) func_80107C2C,
-                                       -0x7FF7D3FE,
-                                       (u32) _chdoor_entrypoint_1,
-                                       0x0,
-                                       0x0,
-                                       0x0};
+
+void func_8080000C_chboilerbossdoor(Actor* arg0);
+
+ActorData D_808000F0_chboilerbossdoor = {172, 1133, 0x77B, 4, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    0, 0.0f, 0x86, 0, {{0, 1024}}, NULL, NULL, 0, 0, func_8080000C_chboilerbossdoor,
+    func_80107C2C, {{-32760, 11266}}, _chdoor_entrypoint_1, 0, 0};
+
+ActorData* chboilerbossdoor_entrypoint_0()
+{
+    return &D_808000F0_chboilerbossdoor;
+}
+
+void func_8080000C_chboilerbossdoor(Actor* arg0)
+{
+    s32 pad;
+    s32 var_v1;
+
+    var_v1 = flag_getValue(FLAG_179_RETRY_BOSS_OLD_KING_COAL) != 0;
+    if (var_v1 == 0)
+    {
+        var_v1 = _glcutDll_entrypoint_20() != 0;
+    }
+    if (var_v1 != 0)
+    {
+        func_80101FDC(arg0, 1U);
+    }
+    func_80102FDC(arg0, arg0->scale * 1.1f);
+    if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 400.0f, 0x802, -1) != 0)
+    {
+        _chdoormake_entrypoint_5(arg0, 4.0f);
+        _chdoormake_entrypoint_8(arg0, 0xCU);
+    }
+    if (var_v1 == 0)
+    {
+        event_sendToActor(arg0, 8, 0);
+    }
+}

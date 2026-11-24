@@ -2,11 +2,38 @@
 #define __CORE2_1EBB4F0_H__
 
 #include "common.h"
+#include "core2/1E88E90.h"
+#include "core1/mlmtx.h"
+#include "core2/1E80A70.h"
 #include "core2/1EAF950.h"
+#include "core2/1EBCFC0.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECBCC0.h"
 
-void func_800E2588(u32);
+void func_800E22F0(s32, s32);
+void func_800E2434(s32);
+void func_800E2440(s32, s32, s32);
+void func_800E249C(s32);
+void func_800E24B4(s32);
+void func_800E24C0(s32);
+void func_800E24CC(s32);
+void func_800E24D8(s32);
+void func_800E24E4(s32, s32);
+void func_800E24F8(s32, s32, s32);
+void func_800E2530(f32);
+void func_800E253C(f32);
+void func_800E2554(f32, f32);
 void func_800E2568(s32, s32);
-void func_800E2594(u32, ImageStruct *);
-void draw_2D_Image(s32, void*, s32, void*);
+void func_800E257C(s32);
+void func_800E2588(u32);
+void func_800E2594(u32, void*);
+s32 func_800E2720(GraphicsBuffers*, s32, s32, f32[3], f32[3], s32);
+s32 func_800E28A4(GraphicsBuffers*, s32, s32, f32[3], f32[3], f32[3], s32);
+void func_800E2A14(s32);
+void func_800E2AA4(GraphicsBuffers*, ImageStruct*, s32, s32, f32[3], f32[3]);
+void func_800E2C54(GraphicsBuffers*, ImageStruct*, s32, s32, f32[3], f32[3], f32[3]);
+f32 func_800E2DF0();
+void func_800E2E48(GraphicsBuffers*, ImageStruct*, s32, s32*);
+void draw_2D_Image(GraphicsBuffers*, ImageStruct*, s32, s32*);
 
 #endif

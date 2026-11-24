@@ -2,16 +2,35 @@
 #define __CORE2_1E99980_H__
 
 #include "common.h"
+#include "memory.h"
+#include "gc/dialogexec.h"
+#include "gc/newpause.h"
+#include "gc/dialogcamera.h"
 
+void func_800C00BC(void);
+void func_800C00E0(void);
+void func_800C0130(GraphicsBuffers*);
+void func_800C01A8(s16, s32);
 void func_800C0438(void);
+s32 func_800C04C8(s32, s32, s32, s32, void (*)(s32, s32, s32));
 u32 func_800C0534(u32, u32, f32*, Unk80132ED0*, s32, s32, s32, s32);
-s32 func_800C05B8(s16, s32, f32*, Unk80132ED0*, s32, s32, s32);
+s32 func_800C05B8(s32, s32, f32*, Unk80132ED0*, s32, s32, s32);
 s32 func_800C0638();
+s32 func_800C064C();
+void func_800C0658();
+s32 func_800C067C(s32);
 void func_800C06C4();
 void func_800C0710();
-s32 func_800C0638(void);
-s32 func_800C064C();
+s32 func_800C07F4(void);
 void func_800C0850();
+void func_800C08F8(void);
+void func_800C0920(void);
 s32 func_800C0948();
+void func_800C0984(GraphicsBuffers*);
+void func_800C0A2C();
 s32 func_800C0A34();
+void func_800C0BC0(Gfx**, void*, void*);
+void func_800C0F8C(GraphicsBuffers*);
+void func_800C0FD8(GraphicsBuffers*);
+void func_800C1044(GraphicsBuffers*);
 #endif

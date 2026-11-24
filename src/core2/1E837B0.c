@@ -1,81 +1,85 @@
-// Two unrelated parts: the asset cache's free-memory threshold and age cutoff, and the
-// multiplayer minigame tournament state (selected games, rounds, scores, next round).
-#include "common.h"
+#include "core2/1E837B0.h"
 
-extern s32 D_8011A480[];
-extern s32 D_8011A498[];
-extern s32 D_80127770;
-// Multiplayer tournament state: round index, flags, per-player values.
 typedef struct {
-    s16 round;
-    s8 unk_2;
-    s8 unk_3;
-    s16 score[4];
-    s16 round_score[4];
-} Struct_80127780;
-Struct_80127780 D_80127780;
-extern char D_80127783;
-extern s16 D_80127784[];
-extern s16 D_8012778C[];
-extern u8 D_80127782;
+    s16 id;
+    s16 value;
+} Struct_8011A480;
 
-// Memory budget: free-memory threshold and age cutoff used when trimming the asset cache.
-// Looks up the free-memory threshold for an id in D_8011A480 (default 0x3E800).
-// Matching: the line breaks in this function are needed for the match.
-void func_800A9EC0(s32 id)
+typedef struct {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ u8 unk2;
+    /* 0x03 */ u8 unk3;
+    /* 0x04 */ s16 unk4[2];
+    /* 0x08 */ s16 unk8[2];
+    /* 0x0C */ s16 unkC[2];
+    /* 0x10 */ s16 unk10[2];
+} Struct_80127780;
+
+extern s32 D_80127770;
+
+void func_800AA1A0(void);
+
+Struct_80127780 D_80127780;
+Struct_8011A480 D_8011A480[6] = {{423, 350}, {424, 350}, {425, 350}, {274, 350}, {310, 350}, {214, 350}};
+s32 D_8011A498[2] = {0x0, 0x0};
+
+void func_800A9EC0(s32 arg0)
 {
-    s32 *entry;
-    s32 value;
-    value = id; D_80127770 = 0x3E800;
-    do { entry = (s8 *) D_8011A480; loop_1: if (value == *(s16 *) (entry + 0)) { value = 9; value = *(s16 *) ((s8 *) entry + 2) << value; D_80127770 = value << 1; return; } } while (0);
-    entry += 1;
-    if (entry == D_8011A498)
+    s32 i;
+
+    D_80127770 = 0x3E800;
+    for (i = 0; i < 6; i++)
     {
-        return;
+        if (arg0 == D_8011A480[i].id)
+        {
+            D_80127770 = D_8011A480[i].value << 10;
+            break;
+        }
     }
-    goto loop_1;
 }
 
-// Cache age offset for a trim level.
-func_800A9F14(level)
+s32 func_800A9F14(s32 arg0)
 {
-    if (level == 2)
+    if (arg0 == 2)
+    {
         return 3;
+    }
     return 0x12;
 }
 
-// Nonzero when the largest free block exceeds the threshold.
-int func_800A9F30()
+s32 func_800A9F30(void)
 {
-    s32 largest_free;
-    func_8001BDAC(&largest_free, 1);
-    return D_80127770 < largest_free;
+    s32 size;
+
+    func_8001BDAC(&size, 1);
+    return D_80127770 < size;
 }
 
-// Multiplayer minigame tournament: selected games, round counter, scores, starting the next round.
-// Sets the game flag of a minigame.
-int func_800A9F60(minigame)
-s32 minigame;
+void func_800A9F60(s32 arg0, s32 arg1)
 {
-    flag_setValue(minigame + 0xD1B);
+    flag_setValue(arg0 + 0xD1B, arg1);
 }
 
-// Gets the game flag of a minigame.
-int func_800A9F80(minigame)
-s32 minigame;
+s32 func_800A9F80(s32 arg0)
 {
-    flag_getValue(minigame + 0xD1B);
+    return flag_getValue(arg0 + 0xD1B);
 }
 
-// Returns the minigame index of the n-th selected minigame.
-s32 func_800A9FA0(n)
-s32 n;
+s32 func_800A9FA0(s32 arg0)
 {
-    s32 seen = 0;
+    s32 count;
     s32 i;
-    for (i = 0x40; i != 0x4E; i++) {
-        if (func_800A9F80(i) && seen++ == n)
-            break;
+
+    count = 0;
+    for (i = 0x40; i < 0x4E; i++)
+    {
+        if (func_800A9F80(i))
+        {
+            if (count++ == arg0)
+            {
+                break;
+            }
+        }
     }
     return i;
 }
@@ -83,120 +87,111 @@ s32 n;
 void func_800AA00C(void)
 {
     s32 i;
-    D_80127780.round = -1;
-    D_80127780.unk_3 = 0;
-    D_80127780.unk_2 = 0;
+    D_80127780.unk0 = -1;
+    D_80127780.unk3 = 0;
+    D_80127780.unk2 = 0;
     for (i = 0; i < 4; i++) {
-        D_80127780.score[i] = D_80127780.round_score[i] = 0;
+        D_80127780.unk4[i] = D_80127780.unkC[i] = 0;
     }
 }
 
-void func_800AA054(s32 minigame)
+void func_800AA054(s32 arg0)
 {
-    func_800A9F60(minigame, 1);
+    func_800A9F60(arg0,1);
 }
 
-int func_800AA074()
+void func_800AA074(void)
 {
     s32 i;
-    for (i = 0x40; i < 0x4E; i++) {
-        // Matching: the no-op `| 0` is needed for the match.
-        func_800A9F60(i | 0, 0);
+
+    for (i = 0x40; i < 0x4E; i++)
+    {
+        func_800A9F60(i, 0);
     }
 }
 
-u8 func_800AA0B8()
+s32 func_800AA0B8(void)
 {
-    return D_80127783;
+    return D_80127780.unk3;
 }
 
-int func_800AA0C4()
+s32 func_800AA0C4(void)
 {
-    return (*((s16 *) &D_80127780));
+    return D_80127780.unk0;
 }
 
-// Number of selected minigames.
 s32 func_800AA0D0(void)
 {
-    s32 i;
     s32 count;
+    s32 i;
 
     count = 0;
-    for (i = 0x40; i < 0x4E; i++) {
+    for (i = 0x40; i < 0x4E; i++)
+    {
         count += func_800A9F80(i);
     }
     return count;
 }
 
-// Minigame of the next round.
 s32 func_800AA120(void)
 {
-    func_800A9FA0((*((s16 *) &D_80127780)) + 1);
+    return func_800A9FA0(D_80127780.unk0 + 1);
 }
 
-// Minigame of the current round.
-int func_800AA148()
+s32 func_800AA148(void)
 {
-    func_800A9FA0((*((s16 *) &D_80127780)));
+    return func_800A9FA0(D_80127780.unk0);
 }
 
-int func_800AA16C(s32 player)
+s16 func_800AA16C(s32 arg0)
 {
-    return D_80127784[player];
+    return D_80127780.unk4[arg0];
 }
 
-int func_800AA180(s32 player)
+s16 func_800AA180(s32 arg0)
 {
-    return D_8012778C[player];
+    return D_80127780.unkC[arg0];
 }
 
-s32 func_800AA194(void)
+u8 func_800AA194(void)
 {
-    return (*((u8 *) &D_80127782));
+    return D_80127780.unk2;
 }
 
 // Starts the next round through the gcfrontend overlay.
 void func_800AA1A0(void)
 {
     s32 i;
-    D_80127780.unk_3 = 1;
-    D_80127780.round++;
-    D_80127780.unk_2 = 0;
+    D_80127780.unk3 = 1;
+    D_80127780.unk0++;
+    D_80127780.unk2 = 0;
     for (i = 0; i < 4; i++) {
-        D_80127780.round_score[i] = 0;
+        D_80127780.unkC[i] = 0;
     }
     _gcfrontend_entrypoint_7(func_800AA148(), 1);
 }
 
-int func_800AA200(unsigned int value)
+void func_800AA200(s32 arg0)
 {
-    D_80127782 = value;
+    D_80127780.unk2 = arg0;
 }
 
-int func_800AA20C(s32 player, int value)
+void func_800AA20C(s32 arg0, s32 arg1)
 {
-    D_8012778C[player] = value;
+    D_80127780.unkC[arg0] = arg1;
 }
 
-int func_800AA220(s32 player, s32 delta)
+void func_800AA220(s32 arg0, s32 arg1)
 {
-    ((s16 *) &D_80127780)[player + 2] += delta;
+    D_80127780.unk4[arg0] += arg1;
 }
 
-// Nonzero in the last round.
-int func_800AA240()
+s32 func_800AA240(void)
 {
-    s32 round;
-    round = func_800AA0C4();
-    return round >= func_800AA0D0() - 1;
+    return func_800AA0C4() >= func_800AA0D0() - 1;
 }
 
-int func_800AA274()
+s32 func_800AA274(s32 arg0)
 {
-    func_800A9F80();
+    return func_800A9F80(arg0);
 }
-
-// TU-NOTE: the .data of this file is defined here in C (values from the ROM). The externs
-// above declare D_8011A480 and D_8011A498 as s32[] (uses written as NAME[0]).
-s32 D_8011A480[6] = {0x1A7015E, 0x1A8015E, 0x1A9015E, 0x112015E, 0x136015E, 0xD6015E};
-s32 D_8011A498[2] = {0x0, 0x0};

@@ -1,41 +1,52 @@
-// Roysten, Banjo's goldfish, stranded on Isle o' Hags: the player carries him to water, then he
-// rewards a new ability (0x30) and sets FLAG_1BF_PROGRESS_ROYSTEN_RESCUED.
-#include "common.h"
+#include "ch/gold/fish.h"
 
 #define AF(p, i) (*(f32 *) &(p)->actorData[i])
-extern s32 D_80800D3C_chgoldfish[];
-extern void _gcdialogcamera_entrypoint_3(void *, f32);
-extern u8 D_80800D4C_chgoldfish[];
 extern f32 func_800BED50(void);
-extern s32 _fxsplash_entrypoint_2(f32 *, f32);
-extern s32 _fxairbub_entrypoint_1(f32 *, f32, f32, f32);
-extern void func_800BA930(s32, s32, s32, s32, s32, s32, s32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
-extern f32 func_80013970(f32);
-extern f32 func_800F1FF0(f32, f32, f32, f32, f32);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern int D_80800D94_chgoldfish[];
 typedef struct {
     u8 pad_0[0x72];
     u16 st : 6;
     u16 rest : 10;
 } GoldfishState;
-extern u8 D_80800D20_chgoldfish[];
-extern f32 ml_mapNormal_f(f32, f32, f32);
-extern f32 rand_fBounded(f32, f32);
-extern void func_800CD08C(s32, u32 *);
-extern f32 func_80090010(void);
-extern f32 func_80103EF4(Actor *);
-extern f32 func_8010CD28(Actor *);
-extern void func_800EFCD8(f32 *, f32, f32);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_vec3f_add();
-extern void *func_800BEF00(f32 *, f32 *, f32 *, s32);
 s32 func_80800BA8_chgoldfish();
+f32 func_80800AB4_chgoldfish(Actor *actor, f32 *start, f32 *end, f32 *out_pos, f32 duration,
+                             f32 height);
+void func_80800964_chgoldfish();
+void func_80800924_chgoldfish();
+
 void func_808005F0_chgoldfish();
-extern void func_80101870(), func_80105834(), func_80107C2C(), func_80108ED0(),
-    func_80800000_chgoldfish();
+void func_80800000_chgoldfish();
+void func_8080009C_chgoldfish(Actor *actor);
+s32 func_808004AC_chgoldfish(Actor* arg0, s32 arg1, s32 arg2);
+s32 activePlayer_getCoords_raw();
+s32 func_8008FE94_raw();
+void func_800BA930_raw(s32, s32, s32, s32, s32, s32, s32);
+s32 func_800BBCB8_raw();
+s32 func_800F82D4_raw();
+s32 func_800FC6B0_raw();
+s32 func_80102424_raw();
+s32 func_8010C964_raw();
+s32 func_8010CE70_raw();
+
+u8 D_80800CC0_chgoldfish[96] = {
+    0x0,  0x0, 0x0, 0x0, 0x0, 0x0,  0x0, 0x0,  0x40, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49,
+    0x40, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49, 0x3F, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49,
+    0x3F, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49, 0x0,  0x0, 0x0, 0x0, 0x0, 0x0,  0x0, 0x0,
+    0x0,  0x0, 0x0, 0x0, 0x0, 0x0,  0x0, 0x0,  0x40, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49,
+    0x40, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49, 0x40, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49,
+    0x40, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49, 0x40, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49};
+u8 D_80800D20_chgoldfish[28] = {0x3, 0x3F, 0x1,  0x90, 0x15, 0xBE, 0x15, 0xC1, 0x0, 0x0,
+                                0x2, 0x1,  0x12, 0x8,  0x0,  0x0,  0x0,  0x67, 0x0, 0x0,
+                                0x0, 0xE,  0x2,  0x3C, 0x0,  0x0,  0x0,  0x0};
+f32 D_80800D3C_chgoldfish[4] = {5e+01f, 5e+01f, 5e+01f, 0.0f};
+u8 D_80800D4C_chgoldfish[72] = {
+    0x0,  0x1D, 0x9,  0xDE, 0x0,  0x15, 0x0,  0x19, 0x0,  0x1C, 0x0,  0xA,  0xFF, 0xF4, 0x0,
+    0x0,  0xFF, 0xF4, 0x0,  0xC,  0x0,  0x2,  0x0,  0xC,  0x0,  0x1B, 0xFE, 0x70, 0xFC, 0xE0,
+    0x0,  0x22, 0x0,  0x33, 0x0,  0x40, 0x0,  0xC,  0x0,  0xC,  0x0,  0x2C, 0xFF, 0xEC, 0x0,
+    0x32, 0xFF, 0xEC, 0x0,  0x14, 0x0,  0xFA, 0x0,  0x14, 0x0,  0x27, 0x1,  0x90, 0x1,  0x90,
+    0x3,  0x20, 0x3,  0x20, 0x0,  0x2B, 0x0,  0x66, 0x0,  0x80, 0x0,  0x0};
+ActorData D_80800D94_chgoldfish = {268, 1007, 0x6FA, 1, D_80800CC0_chgoldfish, func_8080009C_chgoldfish, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{32, 257}}, NULL, func_80108ED0, 0, 0, func_80800000_chgoldfish,
+    func_80107C2C, {{-32768, 1024}}, func_808004AC_chgoldfish, 0, 0};
 
 void func_80800000_chgoldfish(actor) ALCSPlayer *actor;
 {
@@ -54,13 +65,6 @@ void func_80800000_chgoldfish(actor) ALCSPlayer *actor;
     func_80800BA8_chgoldfish(actor, (char *) actor + 4);
 }
 
-f32 func_80800AB4_chgoldfish(Actor *actor, f32 *start, f32 *end, f32 *out_pos, f32 duration,
-                             f32 height);
-
-void func_80800964_chgoldfish();
-
-void func_80800924_chgoldfish();
-
 // Roysten state machine; state 5 is being carried, 7 is thrown into water, 9 is the reward dialog.
 void func_8080009C_chgoldfish(Actor *actor)
 {
@@ -75,7 +79,7 @@ void func_8080009C_chgoldfish(Actor *actor)
         case 8:
         case 9:
         case 10:
-            func_8010C964(actor);
+            func_8010C964_raw(actor);
             // Matching: empty block steers IDO's codegen.
             if (1) {
             }
@@ -120,7 +124,7 @@ void func_8080009C_chgoldfish(Actor *actor)
 
             return;
         case 5:
-            func_8008FE94(1, actor->actorData);
+            func_8008FE94_raw(1, actor->actorData);
             blend[0] =
                 func_80800AB4_chgoldfish(actor, &actor->actorData[4], actor->actorData,
                                          actor->position, 1.0f, 150.0f);
@@ -134,7 +138,7 @@ void func_8080009C_chgoldfish(Actor *actor)
             func_80800924_chgoldfish(actor);
             return;
         case 6:
-            activePlayer_getCoords(actor->position);
+            activePlayer_getCoords_raw(actor->position);
             actor->position[1] += 200.0f;
 
             if (timer_reachedZero_dupe(&actor->unk58)) {
@@ -168,7 +172,7 @@ void func_8080009C_chgoldfish(Actor *actor)
             break;
 
         case 8:
-            if (func_8010CE70(actor, 6, -1)) {
+            if (func_8010CE70_raw(actor, 6, -1)) {
                 func_808005F0_chgoldfish(actor, 9);
             }
 
@@ -177,38 +181,53 @@ void func_8080009C_chgoldfish(Actor *actor)
     }
 }
 
-s32 func_808004AC_chgoldfish(actor, msg, msg_data)
-Actor *actor;
-s32 msg;
-s32 msg_data;
+s32 func_808004AC_chgoldfish(Actor* arg0, s32 arg1, s32 arg2)
 {
-    switch (msg) {
-        case 0x2E:
-            switch (*(s16 *) &msg_data) {
-                case 0x15BF:
-                    func_808005F0_chgoldfish(actor, 3);
-                    break;
-                case 0x15C0:
-                    func_800C7074(0x30, !flag_getValue(0x648));
-                    func_808005F0_chgoldfish(actor, 10);
-            }
+	s16 split0 = ((s16*)&arg2)[0];
+	s16 split2 = ((s16*)&arg2)[1];
 
-            return 1;
-        case 0x2F:
-            if (*(s16 *) &msg_data == 0x15C0 && ((s16 *) &msg_data)[1] == 1 && flag_getValue(0x649))
-                func_800CF700();
-            return 1;
-        case 0x52:
-            _gcdialogcamera_entrypoint_3(&D_80800D3C_chgoldfish, actor->scale);
-            return 1;
-        case 0x3E:
-            if ((actor->unk70_10 == 3 || actor->unk70_10 == 4) &&
-                character_includedInTransformMask(character_getActiveIndex(), 1))
-                func_808005F0_chgoldfish(actor, 5);
-            return 1;
-        default:
-            return 0;
-    }
+	switch (arg1)
+	{
+		//Dialog End
+		case EVENT_2E_ACTOR_DIALOG_ENDED:
+			switch (split0)
+			{
+			case 0x15BF:
+				func_808005F0_chgoldfish(arg0, 3);
+				break;
+			case 0x15C0:
+				func_800C7074(0x30, !flag_getValue(FLAG2_648_UNK));
+				func_808005F0_chgoldfish(arg0, 0xA);
+				break;
+			default:
+				break;
+			}
+			return 1;
+		case 0x2F:
+
+			switch (split0)
+			{
+			case 0x15C0:
+				if (split2 == 1 && flag_getValue(FLAG2_649_UNK))
+				{
+					func_800CF700();
+				}
+				break;
+			}
+			return 1;
+		case 0x52:
+			_gcdialogcamera_entrypoint_3(D_80800D3C_chgoldfish, arg0->scale);
+			return 1;
+		case EVENT_3E_ACTOR_TOUCHED:
+			if (((arg0->unk70_10 == 3) || (arg0->unk70_10 == 4)) && (character_includedInTransformMask(character_getActiveIndex(), 1) != 0))
+			{
+				func_808005F0_chgoldfish(arg0, 5);
+			}
+			return 1;
+		default:
+			break;
+	}
+	return 0 * split0;
 }
 
 void func_808005F0_chgoldfish(actor, state) Actor *actor;
@@ -229,7 +248,7 @@ s32 state;
             func_80102424(actor, 4);
             return;
         case 5:
-            func_800FC6B0(0xE);
+            func_800FC6B0_raw(0xE);
             func_8008FE94(1, actor->actorData);
             ml_vec3f_copy((f32 *) &actor->actorData[4], actor->position);
             actor->unk58 = 1.0f;
@@ -274,7 +293,7 @@ s32 state;
             }
             return;
         case 8:
-            func_800FC6B0(0xE);
+            func_800FC6B0_raw(0xE);
             actor->unk54 = func_8010CD28(actor);
             func_800F8300(character_getActiveIndex(), 1, actor->position);
             func_80102424(actor, 8);
@@ -284,18 +303,18 @@ s32 state;
             func_80102424(actor, 9);
             return;
         case 10:
-            func_800F82D4(character_getActiveIndex(), 0);
+            func_800F82D4_raw(character_getActiveIndex(), 0);
             _subaddiefade_entrypoint_3(actor);
             func_80102424(actor, 10);
             return;
         default:
-            func_80102424(actor, state);
+            func_80102424_raw(actor, state);
     }
 }
 
 void func_80800924_chgoldfish(u8 *actor)
 {
-    func_800BBCB8(actor + 4, 0, *(s32 *) (actor + 0x38), 1, &D_80800D4C_chgoldfish);
+    func_800BBCB8_raw(actor + 4, 0, *(s32 *) (actor + 0x38), 1, &D_80800D4C_chgoldfish);
 }
 
 // Splash, ripple and bubble effects when he lands in water.
@@ -311,14 +330,14 @@ void func_80800964_chgoldfish(f32 *pos)
     func_800C4140(0x7FFB5C09, pos, 0x4B000FA);
     fx = _fxsplash_entrypoint_2(splash_pos, 35.0f);
     _fxripple_entrypoint_0(3, splash_pos);
-    func_800BA930(fx, -350, 300, -350, 350, 500, 350);
+    func_800BA930_raw(fx, -350, 300, -350, 350, 500, 350);
     func_800BA22C(fx, 10);
-    func_800BA930(fx, -150, 500, -150, 150, 800, 150);
+    func_800BA930_raw(fx, -150, 500, -150, 150, 800, 150);
     func_800BA22C(fx, 10);
     _fxsplash25d_entrypoint_0(splash_pos);
     splash_pos[1] -= 30.0f;
     fx = _fxairbub_entrypoint_1(splash_pos, 20.0f, water_y, 1.0f);
-    func_800BA930(fx, -60, -250, -60, 60, -150, 60);
+    func_800BA930_raw(fx, -60, -250, -60, 60, -150, 60);
     func_800BA22C(fx, 8);
 }
 
@@ -351,44 +370,7 @@ f32 *pos;
     return 0;
 }
 
-int chgoldfish_entrypoint_0()
+ActorData* chgoldfish_entrypoint_0()
 {
-    return (int) &D_80800D94_chgoldfish;
+    return &D_80800D94_chgoldfish;
 }
-
-u8 D_80800CC0_chgoldfish[96] = {
-    0x0,  0x0, 0x0, 0x0, 0x0, 0x0,  0x0, 0x0,  0x40, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49,
-    0x40, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49, 0x3F, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49,
-    0x3F, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49, 0x0,  0x0, 0x0, 0x0, 0x0, 0x0,  0x0, 0x0,
-    0x0,  0x0, 0x0, 0x0, 0x0, 0x0,  0x0, 0x0,  0x40, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49,
-    0x40, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49, 0x40, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49,
-    0x40, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49, 0x40, 0x0, 0x0, 0x0, 0x1, 0xB7, 0x0, 0x49};
-u8 D_80800D20_chgoldfish[28] = {0x3, 0x3F, 0x1,  0x90, 0x15, 0xBE, 0x15, 0xC1, 0x0, 0x0,
-                                0x2, 0x1,  0x12, 0x8,  0x0,  0x0,  0x0,  0x67, 0x0, 0x0,
-                                0x0, 0xE,  0x2,  0x3C, 0x0,  0x0,  0x0,  0x0};
-s32 D_80800D3C_chgoldfish[4] = {0x42480000, 0x42480000, 0x42480000, 0x0};
-u8 D_80800D4C_chgoldfish[72] = {
-    0x0,  0x1D, 0x9,  0xDE, 0x0,  0x15, 0x0,  0x19, 0x0,  0x1C, 0x0,  0xA,  0xFF, 0xF4, 0x0,
-    0x0,  0xFF, 0xF4, 0x0,  0xC,  0x0,  0x2,  0x0,  0xC,  0x0,  0x1B, 0xFE, 0x70, 0xFC, 0xE0,
-    0x0,  0x22, 0x0,  0x33, 0x0,  0x40, 0x0,  0xC,  0x0,  0xC,  0x0,  0x2C, 0xFF, 0xEC, 0x0,
-    0x32, 0xFF, 0xEC, 0x0,  0x14, 0x0,  0xFA, 0x0,  0x14, 0x0,  0x27, 0x1,  0x90, 0x1,  0x90,
-    0x3,  0x20, 0x3,  0x20, 0x0,  0x2B, 0x0,  0x66, 0x0,  0x80, 0x0,  0x0};
-int D_80800D94_chgoldfish[19] = {0x10C03EF,
-                                 0x6FA0001,
-                                 (u32) &D_80800CC0_chgoldfish,
-                                 (u32) func_8080009C_chgoldfish,
-                                 (u32) func_80105834,
-                                 (u32) func_80101870,
-                                 0x0,
-                                 0x0,
-                                 0x0,
-                                 0x200101,
-                                 0x0,
-                                 (u32) func_80108ED0,
-                                 0x0,
-                                 (u32) func_80800000_chgoldfish,
-                                 (u32) func_80107C2C,
-                                 -0x7FFFFC00,
-                                 (u32) func_808004AC_chgoldfish,
-                                 0x0,
-                                 0x0};

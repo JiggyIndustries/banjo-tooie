@@ -1,12 +1,5 @@
-// Chompa's Belly shooting minigame (Terrydactyland) and its multiplayer variant: a controller
-// runs the 60-second game and scoring, and spawns ulcer targets of three sizes to shoot.
 #include "common.h"
 
-extern void *D_80801E80_chmonsterinterior;
-extern void *D_80801EC8_chmonsterinterior;
-extern int D_80801F10_chmonsterinterior[];
-extern s32 D_80801F58_chmonsterinterior[];
-extern int D_80801FA0_chmonsterinterior[];
 extern void *actor_getAdditionalMem(Actor *, u32);
 typedef union {
     s32 value;
@@ -21,18 +14,11 @@ typedef struct {
     u8 unk_70 : 7;
     u8 unk_71 : 1;
 } MonsterFlags61;
-extern u8 D_80801FE8_chmonsterinterior[];
-extern u8 D_80801FF0_chmonsterinterior[];
 extern u32 func_800FDC28(u32);
 extern void func_800FC6B0(u32);
 extern void _subaddiemulti_entrypoint_3();
 extern void _sumultiscore_entrypoint_3();
 extern void _sumultiscore_entrypoint_11(void *, s32, s32, f32);
-extern u8 D_80801E58_chmonsterinterior[];
-extern u8 D_8080208C_chmonsterinterior[];
-extern u8 D_80801E50_chmonsterinterior[];
-extern u8 D_8080207C_chmonsterinterior[];
-extern u8 D_80802044_chmonsterinterior[];
 extern f32 rand_fBounded(f32, f32);
 extern f32 func_800F12D4(f32, f32, f32, f32, f32);
 extern void _susubgame_entrypoint_5();
@@ -50,12 +36,10 @@ extern void func_800F7B9C(s32, s32);
 extern void func_800CE8D8(s32, f32, s32);
 extern void func_800CE88C(s32, s32);
 extern void _sumultiscore_entrypoint_6();
-extern u8 D_8080201C_chmonsterinterior[];
 extern void func_8010A3E8(Actor *, f32);
 extern void func_80102FDC(Actor *, f32);
 extern void func_8010D930(s32, s32, f32 *, void *);
 extern void _subaddiefade_entrypoint_3();
-extern u8 D_80802030_chmonsterinterior[];
 extern f32 time_getDelta(void);
 extern f32 _subaddiejoy_entrypoint_9(Actor *, f32 *, s32);
 extern void func_8010C93C(Actor *, f32 *, f32);
@@ -80,33 +64,95 @@ void func_8080068C_chmonsterinterior();
 void func_8080078C_chmonsterinterior();
 extern void func_80101870(), func_80105834(), func_80107C2C(), func_8080003C_chmonsterinterior(),
     func_808000BC_chmonsterinterior();
+s32 func_80800C38_chmonsterinterior();
+void func_80800A44_chmonsterinterior();
+s32 func_808009C0_chmonsterinterior();
+void func_808011BC_chmonsterinterior();
+f32 func_80801B7C_chmonsterinterior();
+f32 func_80801ADC_chmonsterinterior();
+s32 func_80801C78_chmonsterinterior();
+s32 func_80801C1C_chmonsterinterior();
+// TU-NOTE: the overlay .data is defined here in C. The tables point to functions of this file, and IDO schedules some of them differently unless they are in the same unit.
+extern void func_801018A4();
+extern void func_80108ED0();
 
-// Controller: sub-game set-up, countdown, dialogs, result evaluation, jiggy, ulcer spawning.
-int chmonsterinterior_entrypoint_0()
+void func_808000BC_chmonsterinterior();
+int func_8080060C_chmonsterinterior();
+void func_8080003C_chmonsterinterior();
+s32 func_808002D4_chmonsterinterior(u8 *actor, s32 event, s32 arg);
+void func_80800E0C_chmonsterinterior(Actor *actor);
+int func_8080101C_chmonsterinterior();
+void func_80800DA4_chmonsterinterior();
+s32 func_80801050_chmonsterinterior();
+void func_808014E8_chmonsterinterior(Actor *actor);
+void func_808017E8_chmonsterinterior(s32 arg0);
+void func_808013D0_chmonsterinterior(Actor *actor);
+s32 func_808017F0_chmonsterinterior(Actor *actor, s32 event, MonsterEvent60 arg);
+
+u8 D_80801E50_chmonsterinterior[8] = {0x0, 0x3, 0x0, 0x2, 0x0, 0x1, 0x0, 0x0};
+u8 D_80801E58_chmonsterinterior[40] = {0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x3F, 0x80,
+                                       0x0, 0x0,  0x3,  0x61, 0x0,  0x4A, 0x40, 0x80, 0x0,  0x0,
+                                       0x3, 0x62, 0x0,  0x9,  0x3F, 0x80, 0x0,  0x0,  0x3,  0x61,
+                                       0x0, 0x92, 0x3F, 0x80, 0x0,  0x0,  0x3,  0x61, 0x0,  0x9};
+ActorData D_80801E80_chmonsterinterior = {344, 1105, 0, 1, NULL, func_808000BC_chmonsterinterior, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 1}}, func_8080060C_chmonsterinterior, NULL, 0x544, 0,
+    func_8080003C_chmonsterinterior, func_80107C2C, {{-32768, 1538}}, func_808002D4_chmonsterinterior,
+    0, 0};
+ActorData D_80801EC8_chmonsterinterior = {344, 1109, 0xFFFF, 1, NULL, func_80800E0C_chmonsterinterior, func_80105834, func_8080101C_chmonsterinterior,
+    0, 0, 0.0f, 0, 0, {{64, 1025}}, func_8080060C_chmonsterinterior, NULL, 0x544,
+    0, func_80800DA4_chmonsterinterior, func_80107C2C, {{-32768, 1026}}, func_80801050_chmonsterinterior,
+    0, 0};
+ActorData D_80801F10_chmonsterinterior = {678, 1106, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, func_801018A4,
+    0, 0, 0.0f, 0, 0, {{0, 292}}, func_808017E8_chmonsterinterior, func_80108ED0,
+    0x2C, 0, func_808013D0_chmonsterinterior, func_80107C2C, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
+    0, 0};
+ActorData D_80801F58_chmonsterinterior = {678, 1107, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, func_801018A4,
+    0, 0, 0.0f, 0, 0, {{0, 292}}, func_808017E8_chmonsterinterior, func_80108ED0,
+    0x2C, 0, func_808013D0_chmonsterinterior, func_80107C2C, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
+    0, 0};
+ActorData D_80801FA0_chmonsterinterior = {678, 1108, 0xFFFF, 1, NULL, func_808014E8_chmonsterinterior, func_80105834, func_801018A4,
+    0, 0, 0.0f, 0, 0, {{0, 292}}, func_808017E8_chmonsterinterior, func_80108ED0,
+    0x2C, 0, func_808013D0_chmonsterinterior, func_80107C2C, {{-32732, 4097}}, func_808017F0_chmonsterinterior,
+    0, 0};
+u8 D_80801FE8_chmonsterinterior[8] = {0x8, 0x6, 0x8, 0x4, 0x8, 0x5, 0x0, 0x0};
+u8 D_80801FF0_chmonsterinterior[44] = {0x9, 0x9F, 0x9,  0x9E, 0x9, 0x9D, 0x0, 0x0, 0x0,  0x0, 0x0,
+                                       0x0, 0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0xFF, 0x0, 0x0,
+                                       0x0, 0x0,  0x0,  0x0,  0x0, 0xFF, 0x0, 0x0, 0x0,  0x0, 0x0,
+                                       0x0, 0x0,  0xFF, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0,  0x0, 0x0};
+u8 D_8080201C_chmonsterinterior[20] = {0x0, 0x13, 0x4, 0xB2, 0x0, 0xD,  0x0, 0xA6, 0x0, 0xC0,
+                                       0x0, 0x1,  0x3, 0x20, 0x8, 0x98, 0x0, 0x0,  0x0, 0x0};
+u8 D_80802030_chmonsterinterior[20] = {0x0, 0x13, 0x6, 0xF,  0x0, 0xD,  0x0, 0xF3, 0x1, 0xC,
+                                       0x0, 0x1,  0x3, 0x20, 0x8, 0x98, 0x0, 0x0,  0x0, 0x0};
+u8 D_80802044_chmonsterinterior[56] = {
+    0x0, 0x16, 0x12, 0x0,  0x0, 0x15, 0x0,  0x0,  0x0,  0xCC, 0x0,  0x2B, 0x0, 0xB3,
+    0x0, 0xCC, 0x0,  0x22, 0x0, 0xCC, 0x1,  0x33, 0x0,  0x80, 0x0,  0x99, 0x0, 0x2D,
+    0x2, 0x58, 0x3,  0x20, 0x0, 0x27, 0xFF, 0x38, 0xFF, 0x38, 0x0,  0xC8, 0x0, 0xC8,
+    0x0, 0xE,  0x0,  0x19, 0x0, 0x32, 0x0,  0x1B, 0xFC, 0x18, 0xFC, 0xE0, 0x0, 0x0};
+u8 D_8080207C_chmonsterinterior[16] = {0x0, 0x13, 0x4, 0x1F, 0x0, 0x18, 0x0, 0xD,
+                                       0x0, 0xF3, 0x1, 0xC,  0x0, 0x0,  0x0, 0x0};
+u8 D_8080208C_chmonsterinterior[20] = {0x9, 0x22, 0x9, 0x21, 0x9, 0x20, 0x0, 0x0, 0x0, 0x0,
+                                       0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0};
+
+ActorData* chmonsterinterior_entrypoint_0()
 {
     return &D_80801E80_chmonsterinterior;
 }
-
-int chmonsterinterior_entrypoint_1()
+ActorData* chmonsterinterior_entrypoint_1()
 {
     return &D_80801EC8_chmonsterinterior;
 }
-
-int chmonsterinterior_entrypoint_2()
+ActorData* chmonsterinterior_entrypoint_2()
 {
     return &D_80801F10_chmonsterinterior;
 }
-
-int chmonsterinterior_entrypoint_3()
+ActorData* chmonsterinterior_entrypoint_3()
 {
-    return D_80801F58_chmonsterinterior;
+    return &D_80801F58_chmonsterinterior;
 }
-
-int chmonsterinterior_entrypoint_4()
+ActorData* chmonsterinterior_entrypoint_4()
 {
-    return (int) &D_80801FA0_chmonsterinterior;
+    return &D_80801FA0_chmonsterinterior;
 }
-
 void func_8080003C_chmonsterinterior(actor) Actor *actor;
 {
     u8 *data;
@@ -120,8 +166,6 @@ void func_8080003C_chmonsterinterior(actor) Actor *actor;
         actor->unk6C_0 = 0;
     }
 }
-
-s32 func_80800C38_chmonsterinterior();
 
 void func_808000BC_chmonsterinterior(actor) Actor *actor;
 {
@@ -172,10 +216,6 @@ void func_808000BC_chmonsterinterior(actor) Actor *actor;
             }
     }
 }
-
-void func_80800A44_chmonsterinterior();
-
-s32 func_808009C0_chmonsterinterior();
 
 s32 func_808002D4_chmonsterinterior(u8 *actor, s32 event, s32 arg)
 {
@@ -463,8 +503,6 @@ void func_80800DA4_chmonsterinterior(actor) Actor *actor;
     _sumultiscore_entrypoint_4(data + 0x28, 8, 0, 1);
 }
 
-void func_808011BC_chmonsterinterior();
-
 void func_80800E0C_chmonsterinterior(Actor *actor)
 {
     u8 *data;
@@ -638,10 +676,6 @@ void func_808011BC_chmonsterinterior(Actor *actor)
     *(s32 *) (data + 0xC) = 6;
 }
 
-f32 func_80801B7C_chmonsterinterior();
-
-f32 func_80801ADC_chmonsterinterior();
-
 void func_808013D0_chmonsterinterior(Actor *actor)
 {
     u8 *data;
@@ -666,10 +700,6 @@ void func_808013D0_chmonsterinterior(Actor *actor)
     func_8010D930(4, *(u32 *) ((u8 *) actor + 0x70) & 1, actor->position,
                   D_8080201C_chmonsterinterior);
 }
-
-s32 func_80801C78_chmonsterinterior();
-
-s32 func_80801C1C_chmonsterinterior();
 
 void func_808014E8_chmonsterinterior(Actor *actor)
 {
@@ -740,10 +770,9 @@ void func_808014E8_chmonsterinterior(Actor *actor)
     }
 }
 
-void func_808017E8_chmonsterinterior(s32 arg0)
+void func_808017E8_chmonsterinterior(s32 arg0) 
 {
 }
-
 s32 func_808017F0_chmonsterinterior(Actor *actor, s32 event, MonsterEvent60 arg)
 {
     void *data;
@@ -866,120 +895,3 @@ s32 func_80801C78_chmonsterinterior(u8 *data)
     *(f32 *) (data + 8) = func_800F12D4(*(f32 *) (data + 0x28), 0.0f, 0.6f, -250.0f, 0.0f);
     return done;
 }
-
-// TU-NOTE: the overlay .data is defined here in C. The tables point to functions of this file, and IDO schedules some of them differently unless they are in the same unit.
-extern void func_801018A4();
-extern void func_80108ED0();
-u8 D_80801E50_chmonsterinterior[8] = {0x0, 0x3, 0x0, 0x2, 0x0, 0x1, 0x0, 0x0};
-u8 D_80801E58_chmonsterinterior[40] = {0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x3F, 0x80,
-                                       0x0, 0x0,  0x3,  0x61, 0x0,  0x4A, 0x40, 0x80, 0x0,  0x0,
-                                       0x3, 0x62, 0x0,  0x9,  0x3F, 0x80, 0x0,  0x0,  0x3,  0x61,
-                                       0x0, 0x92, 0x3F, 0x80, 0x0,  0x0,  0x3,  0x61, 0x0,  0x9};
-void *D_80801E80_chmonsterinterior = (void *) 0x01580451;
-static u32 D_80801E80_chmonsterinterior_rest[17] = {0x1,
-                                                    0x0,
-                                                    (u32) func_808000BC_chmonsterinterior,
-                                                    (u32) func_80105834,
-                                                    (u32) func_80101870,
-                                                    0x0,
-                                                    0x0,
-                                                    0x0,
-                                                    0x1,
-                                                    (u32) func_8080060C_chmonsterinterior,
-                                                    0x0,
-                                                    0x5440000,
-                                                    (u32) func_8080003C_chmonsterinterior,
-                                                    (u32) func_80107C2C,
-                                                    0x80000602,
-                                                    (u32) func_808002D4_chmonsterinterior,
-                                                    0x0};
-void *D_80801EC8_chmonsterinterior = (void *) 0x01580455;
-static u32 D_80801EC8_chmonsterinterior_rest[17] = {0xFFFF0001,
-                                                    0x0,
-                                                    (u32) func_80800E0C_chmonsterinterior,
-                                                    (u32) func_80105834,
-                                                    (u32) func_8080101C_chmonsterinterior,
-                                                    0x0,
-                                                    0x0,
-                                                    0x0,
-                                                    0x400401,
-                                                    (u32) func_8080060C_chmonsterinterior,
-                                                    0x0,
-                                                    0x5440000,
-                                                    (u32) func_80800DA4_chmonsterinterior,
-                                                    (u32) func_80107C2C,
-                                                    0x80000402,
-                                                    (u32) func_80801050_chmonsterinterior,
-                                                    0x0};
-int D_80801F10_chmonsterinterior[18] = {0x2A60452,
-                                        -0xFFFF,
-                                        0x0,
-                                        (u32) func_808014E8_chmonsterinterior,
-                                        (u32) func_80105834,
-                                        (u32) func_801018A4,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x124,
-                                        (u32) func_808017E8_chmonsterinterior,
-                                        (u32) func_80108ED0,
-                                        0x2C0000,
-                                        (u32) func_808013D0_chmonsterinterior,
-                                        (u32) func_80107C2C,
-                                        -0x7FDBEFFF,
-                                        (u32) func_808017F0_chmonsterinterior,
-                                        0x0};
-s32 D_80801F58_chmonsterinterior[18] = {0x2A60453,
-                                        -0xFFFF,
-                                        0x0,
-                                        (u32) func_808014E8_chmonsterinterior,
-                                        (u32) func_80105834,
-                                        (u32) func_801018A4,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x124,
-                                        (u32) func_808017E8_chmonsterinterior,
-                                        (u32) func_80108ED0,
-                                        0x2C0000,
-                                        (u32) func_808013D0_chmonsterinterior,
-                                        (u32) func_80107C2C,
-                                        -0x7FDBEFFF,
-                                        (u32) func_808017F0_chmonsterinterior,
-                                        0x0};
-int D_80801FA0_chmonsterinterior[18] = {0x2A60454,
-                                        -0xFFFF,
-                                        0x0,
-                                        (u32) func_808014E8_chmonsterinterior,
-                                        (u32) func_80105834,
-                                        (u32) func_801018A4,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x124,
-                                        (u32) func_808017E8_chmonsterinterior,
-                                        (u32) func_80108ED0,
-                                        0x2C0000,
-                                        (u32) func_808013D0_chmonsterinterior,
-                                        (u32) func_80107C2C,
-                                        -0x7FDBEFFF,
-                                        (u32) func_808017F0_chmonsterinterior,
-                                        0x0};
-u8 D_80801FE8_chmonsterinterior[8] = {0x8, 0x6, 0x8, 0x4, 0x8, 0x5, 0x0, 0x0};
-u8 D_80801FF0_chmonsterinterior[44] = {0x9, 0x9F, 0x9,  0x9E, 0x9, 0x9D, 0x0, 0x0, 0x0,  0x0, 0x0,
-                                       0x0, 0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0xFF, 0x0, 0x0,
-                                       0x0, 0x0,  0x0,  0x0,  0x0, 0xFF, 0x0, 0x0, 0x0,  0x0, 0x0,
-                                       0x0, 0x0,  0xFF, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0,  0x0, 0x0};
-u8 D_8080201C_chmonsterinterior[20] = {0x0, 0x13, 0x4, 0xB2, 0x0, 0xD,  0x0, 0xA6, 0x0, 0xC0,
-                                       0x0, 0x1,  0x3, 0x20, 0x8, 0x98, 0x0, 0x0,  0x0, 0x0};
-u8 D_80802030_chmonsterinterior[20] = {0x0, 0x13, 0x6, 0xF,  0x0, 0xD,  0x0, 0xF3, 0x1, 0xC,
-                                       0x0, 0x1,  0x3, 0x20, 0x8, 0x98, 0x0, 0x0,  0x0, 0x0};
-u8 D_80802044_chmonsterinterior[56] = {
-    0x0, 0x16, 0x12, 0x0,  0x0, 0x15, 0x0,  0x0,  0x0,  0xCC, 0x0,  0x2B, 0x0, 0xB3,
-    0x0, 0xCC, 0x0,  0x22, 0x0, 0xCC, 0x1,  0x33, 0x0,  0x80, 0x0,  0x99, 0x0, 0x2D,
-    0x2, 0x58, 0x3,  0x20, 0x0, 0x27, 0xFF, 0x38, 0xFF, 0x38, 0x0,  0xC8, 0x0, 0xC8,
-    0x0, 0xE,  0x0,  0x19, 0x0, 0x32, 0x0,  0x1B, 0xFC, 0x18, 0xFC, 0xE0, 0x0, 0x0};
-u8 D_8080207C_chmonsterinterior[16] = {0x0, 0x13, 0x4, 0x1F, 0x0, 0x18, 0x0, 0xD,
-                                       0x0, 0xF3, 0x1, 0xC,  0x0, 0x0,  0x0, 0x0};
-u8 D_8080208C_chmonsterinterior[20] = {0x9, 0x22, 0x9, 0x21, 0x9, 0x20, 0x0, 0x0, 0x0, 0x0,
-                                       0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0};

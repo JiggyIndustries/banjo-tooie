@@ -1,298 +1,207 @@
-// Most likely the props of the Quality Control room: a big fan that spins up after a cutscene
-// trigger and clears the gas, a rotor that spins down, and a stamping piston.
-#include "common.h"
+#include "ch/toxicroomprops.h"
 
-#define SPEED (*(f32 *) &this->actorData[3])
-extern int D_808009E8_chtoxicroomprops[];
-extern int D_80800A30_chtoxicroomprops[];
-extern void func_80101FDC();
-struct chtoxicroomprops {
-    void *unk[19];
-};
-extern struct chtoxicroomprops D_80800A84_chtoxicroomprops;
-extern Vec3f D_808009A0_chtoxicroomprops;
-extern u8 D_808009AC_chtoxicroomprops[];
-extern Actor *_subaddiefind_entrypoint_2(s32, s32);
-extern f32 rand_f(void);
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern f32 ml_mapNormal_f(f32, f32, f32);
-extern u8 D_808009E0_chtoxicroomprops[];
-extern f32 time_getDelta(void);
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 ml_remainder_f(f32, f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 rand_fBounded(f32, f32);
-extern void func_800C4140(s32, f32 *, s32);
-extern void _subaddieaudioloop_entrypoint_0(Actor *, f32);
-extern void _subaddieaudioloop_entrypoint_1(Actor *, s32);
-extern void _subaddieaudioloop_entrypoint_4(Actor *, f32 *, s32, void *);
-extern u8 D_80800A78_chtoxicroomprops[];
-extern f32 func_80103EF4(Actor *);
-extern s32 func_800E1610(s32, f32, f32, f32 *);
-extern void func_800E148C(s32, f32, f32);
-void func_80800390_chtoxicroomprops(Actor *this, f32 delta);
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 speed;
+    /* 0x10 */ f32 timer;
+    /* 0x14 */ u8 pad14[4];
+    /* 0x18 */ f32 homeY;
+} ToxicRoomPropsData;
 
-// Fan update: spins up, drives particles and clears the gas cloud.
-void func_80800000_chtoxicroomprops(Actor *fan)
+#define PROPS_DATA(a) ((ToxicRoomPropsData*)(a)->actorData)
+
+void func_80800390_chtoxicroomprops(Actor* this, f32 accel);
+
+void func_80800000_chtoxicroomprops(Actor* this);
+s32 func_8080030C_chtoxicroomprops(Actor* this, s32 msg, s32 arg2);
+void func_80800670_chtoxicroomprops(Actor* this);
+void func_80800650_chtoxicroomprops(Actor* this);
+void func_80800758_chtoxicroomprops(Actor* this);
+void func_80800700_chtoxicroomprops(Actor* this);
+
+Vec3f D_808009A0_chtoxicroomprops = {{1.22e+03f, 4e+02f, 0.0f}};
+s32 D_808009AC_chtoxicroomprops[13] = {0x1D09C9, 0x180000, 0xC0000, 0x2B000E, 0xA0064, 0x1F00FF, 0x4001902, 0x220100, 0x1330000,
+    21, 0x4C004C, 0x2B0080, 0x800000};
+u32 D_808009E0_chtoxicroomprops[2] = {0x1304B4, 0};
+ActorData D_808009E8_chtoxicroomprops = {344, 1004, 0x886, 1, NULL, func_80800000_chtoxicroomprops, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{4224, 11264}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
+    9218}}, func_8080030C_chtoxicroomprops, 0, 0};
+ActorData D_80800A30_chtoxicroomprops = {344, 1148, 0, 0, NULL, func_80800670_chtoxicroomprops, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_80800650_chtoxicroomprops,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+s32 D_80800A78_chtoxicroomprops[3] = {0x1304C7, 0x180002, 0};
+ActorData D_80800A84_chtoxicroomprops = {344, 1046, 0x830, 1, NULL, func_80800758_chtoxicroomprops, func_80105834, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{2, 3072}}, NULL, NULL, 0, 0, func_80800700_chtoxicroomprops,
+    func_80107C2C, {{-32768, 1026}}, NULL, 0, 0};
+
+void func_80800000_chtoxicroomprops(Actor* this)
 {
-    Actor *gas;
+    Actor* other;
     Vec3f pos;
-    s32 emitter;
-    s32 spin_b;
-    s32 spin_a;
+    s32 particle;
+    s32 rotZ;
+    s32 rotX;
 
-    switch (fan->unk70_10) {
+    switch (this->unk70_10) {
         case 1:
-            func_80103110(fan, 0);
+            func_80103110(this, 0);
             break;
+
         case 2:
-            gas = _subaddiefind_entrypoint_2(0x178, 0);
-            if (!fan->unk74_30 && fan->rotation[1] == 193.0f) {
-                fan->unk74_30 = 1;
+            other = _subaddiefind_entrypoint_2(0x178, 0);
+            if (!this->unk74_30 && this->rotation[1] == 193.0f) {
+                this->unk74_30 = TRUE;
                 _chmrtannoy_entrypoint_0();
-                _subaddiedialog_entrypoint_11(fan->unk0, 0x133D, 7, fan->position, 0xA3);
+                _subaddiedialog_entrypoint_11(this->unk0, 0x133D, 7, this->position, 0xA3);
             }
-            if (rand_f() < 0.1f && _subaddiefade_entrypoint_0(gas) >= 0x51) {
+            if (rand_f() < 0.1f && _subaddiefade_entrypoint_0(other) > 0x50) {
                 pos = D_808009A0_chtoxicroomprops;
-                emitter = func_800B53A4(1);
-                func_800BABB8(emitter, pos.f, NULL, 10.0f, D_808009AC_chtoxicroomprops);
-                if (fan->rotation[1] == 193.0f) {
-                    spin_a =
-                        (s32) ml_mapNormal_f(((f32 *) fan->actorData)[3], 0.0f, 450.0f) * 10;
+                particle = func_800B53A4(1);
+                func_800BABB8(particle, pos.f, NULL, 10.0f, D_808009AC_chtoxicroomprops);
+                if (this->rotation[1] == 193.0f) {
+                    rotX = (s32)ml_mapNormal_f(PROPS_DATA(this)->speed, 0.0f, 450.0f) * 10;
                 } else {
-                    spin_a =
-                        -((s32) ml_mapNormal_f(((f32 *) fan->actorData)[3], 0.0f, 450.0f) * 10);
+                    rotX = -((s32)ml_mapNormal_f(PROPS_DATA(this)->speed, 0.0f, 450.0f) * 10);
                 }
-                if (fan->rotation[1] == 193.0f) {
-                    spin_b =
-                        (s32) ml_mapNormal_f(((f32 *) fan->actorData)[3], 0.0f, 450.0f) * 10;
+                if (this->rotation[1] == 193.0f) {
+                    rotZ = (s32)ml_mapNormal_f(PROPS_DATA(this)->speed, 0.0f, 450.0f) * 10;
                 } else {
-                    spin_b =
-                        -((s32) ml_mapNormal_f(((f32 *) fan->actorData)[3], 0.0f, 450.0f) * 10);
+                    rotZ = -((s32)ml_mapNormal_f(PROPS_DATA(this)->speed, 0.0f, 450.0f) * 10);
                 }
-                func_800BA450(emitter, 0, 0, (s16) spin_a, 0, 0, spin_b);
-                func_800BA22C(emitter, 1);
+                func_800BA450(particle, 0, 0, (s16)rotX, 0, 0, rotZ);
+                func_800BA22C(particle, 1);
             }
-            if (!flag_getValue(0x1BC) && fan->rotation[1] == 193.0f) {
-                flag_setValueTrue(0x1BC);
-                _capod_entrypoint_13(fan->unk0, 0, 0, 0x800);
+            if (!flag_getValue(FLAG_1BC_UNK) && this->rotation[1] == 193.0f) {
+                flag_setValueTrue(FLAG_1BC_UNK);
+                _capod_entrypoint_13(this->unk0, NULL, 0, 0x800);
             }
-            func_80800390_chtoxicroomprops(fan, 2.0f);
-            if (((f32 *) fan->actorData)[3] >= 450.0f &&
-                _subaddiefade_entrypoint_0(gas) != 0 && fan->rotation[1] == 193.0f) {
-                _subaddiefade_entrypoint_6(gas, -1);
+            func_80800390_chtoxicroomprops(this, 2.0f);
+            if (PROPS_DATA(this)->speed >= 450.0f && _subaddiefade_entrypoint_0(other) && this->rotation[1] == 193.0f) {
+                _subaddiefade_entrypoint_6(other, -1);
             }
+            break;
     }
 }
 
-int func_8080030C_chtoxicroomprops(Actor *actor, s32 msg, s32 arg)
+s32 func_8080030C_chtoxicroomprops(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0xB:
-            flag_setValueFalse(0xA04);
-            flag_setValueFalse(0x1BD);
-            _subaddieaudioloop_entrypoint_2(actor);
+            flag_setValueFalse(FLAG3_A04_UNK);
+            flag_setValueFalse(FLAG_1BD_UNK);
+            _subaddieaudioloop_entrypoint_2(this);
             _glcutDll_entrypoint_17();
             return 3;
 
         case 0x49:
-            if (arg == 0x41) {
-                func_80101FDC(actor, 2);
-                return 1;
+            if (arg2 == 0x41) {
+                func_80101FDC(this, 2);
+                return TRUE;
             }
-            return 0;
-
-        default:
-            return 0;
+            return FALSE;
     }
+    return FALSE;
 }
 
-void func_80800390_chtoxicroomprops(Actor *this, f32 delta)
+void func_80800390_chtoxicroomprops(Actor* this, f32 accel)
 {
-    SPEED += delta;
-    if (450.0f < SPEED) {
-        SPEED = 450.0f;
+    PROPS_DATA(this)->speed += accel;
+    if (PROPS_DATA(this)->speed > 450.0f) {
+        PROPS_DATA(this)->speed = 450.0f;
     }
     this->unk54 = this->rotation[2];
-    this->rotation[2] = ml_normalizeAngle_f(this->rotation[2] + SPEED * time_getDelta());
-    if (45.0f < SPEED) {
+    this->rotation[2] = ml_normalizeAngle_f(this->rotation[2] + time_getDelta() * PROPS_DATA(this)->speed);
+    if (PROPS_DATA(this)->speed > 45.0f) {
         if (ml_remainder_f(this->unk54, 90.0f) > ml_remainder_f(this->rotation[2], 90.0f)) {
-            func_800C4140(
-                ((((s32) ((s32) ml_map_f(SPEED, 45.0f, 450.0f, 18000.0f, 24000.0f) * 0.5f) >>
-                   5) &
-                  0x3FF)
-                 << 11) +
-                    ((u16) (u32) ((ml_map_f(SPEED, 45.0f, 450.0f, 0.3f, 0.6f) +
-                                   rand_fBounded(-0.02f, 0.02f)) *
-                                  1023.0f)
-                     << 21) +
-                    0x3FF,
-                this->position, 0xBB800C8);
+            func_800C4140(((((s32)((s32)ml_map_f(PROPS_DATA(this)->speed, 45.0f, 450.0f, 18000.0f, 24000.0f) * 0.5f) >> 5) & 0x3FF) << 11) + (((u16)(u32)((ml_map_f(PROPS_DATA(this)->speed, 45.0f, 450.0f, 0.3f, 0.6f) + rand_fBounded(-0.02f, 0.02f)) * 1023.0f)) << 21) + 0x3FF, this->position, 0xBB800C8);
         }
-        _subaddieaudioloop_entrypoint_0(this, ml_map_f(SPEED, 45.0f, 450.0f, 0.2f, 0.5f));
-        _subaddieaudioloop_entrypoint_1(this,
-                                        ml_map_f(SPEED, 45.0f, 450.0f, 18000.0f, 24000.0f));
+        _subaddieaudioloop_entrypoint_0(this, ml_map_f(PROPS_DATA(this)->speed, 45.0f, 450.0f, 0.2f, 0.5f));
+        _subaddieaudioloop_entrypoint_1(this, ml_map_f(PROPS_DATA(this)->speed, 45.0f, 450.0f, 18000.0f, 24000.0f));
         _subaddieaudioloop_entrypoint_4(this, this->position, 1, D_808009E0_chtoxicroomprops);
     }
 }
 
-int chtoxicroomprops_entrypoint_0()
+ActorData* chtoxicroomprops_entrypoint_0()
 {
-    return (int) D_808009E8_chtoxicroomprops;
+    return &D_808009E8_chtoxicroomprops;
+}
+void func_80800650_chtoxicroomprops(Actor* this)
+{
+    PROPS_DATA(this)->speed = 0.0f;
+    this->rotation[2] = 0.0f;
+    this->unk54 = 0.0f;
+    this->unk58 = 10.0f;
 }
 
-void func_80800650_chtoxicroomprops(void *actor)
+void func_80800670_chtoxicroomprops(Actor* this)
 {
-    *(float *) ((char *) actor + 0x24) = 0.0f;
-    *(float *) ((char *) actor + 0x4C) = 0.0f;
-    *(float *) ((char *) actor + 0x54) = 0.0f;
-    *(float *) ((char *) actor + 0x58) = 10.0f;
-}
-
-void func_80800670_chtoxicroomprops(u8 *rotor)
-{
-    if (timer_reachedZero_dupe(rotor + 0x58) != 0) {
-        func_80800390_chtoxicroomprops(rotor, -2.0f);
-        if (*(f32 *) ((s8 *) rotor + 0x24) < 45.0f) {
-            _subaddieaudioloop_entrypoint_2(rotor);
-            *(f32 *) ((s8 *) rotor + 0x24) = 0.0f;
-            func_800FFA88(*(s32 *) ((s8 *) rotor + 0));
+    if (timer_reachedZero_dupe(&this->unk58)) {
+        func_80800390_chtoxicroomprops(this, -2.0f);
+        if (PROPS_DATA(this)->speed < 45.0f) {
+            _subaddieaudioloop_entrypoint_2(this);
+            PROPS_DATA(this)->speed = 0.0f;
+            func_800FFA88(this->unk0);
         }
     } else {
-        func_80800390_chtoxicroomprops(rotor, 4.0f);
+        func_80800390_chtoxicroomprops(this, 4.0f);
     }
 }
 
-void *chtoxicroomprops_entrypoint_1()
+ActorData* chtoxicroomprops_entrypoint_1()
 {
-    return D_80800A30_chtoxicroomprops;
+    return &D_80800A30_chtoxicroomprops;
 }
-
-void func_80800700_chtoxicroomprops(u8 *piston)
+void func_80800700_chtoxicroomprops(Actor* this)
 {
-    *(f32 *) (piston + 0x30) = *(f32 *) (piston + 8);
-    if (flag_getValue(0x1BD) == 0) {
-        func_80101FDC(piston, 3);
+    PROPS_DATA(this)->homeY = this->position[1];
+    if (!flag_getValue(FLAG_1BD_UNK)) {
+        func_80101FDC(this, 3);
     } else {
-        func_80101FDC(piston, 1);
+        func_80101FDC(this, 1);
     }
 }
 
-// Stamping piston update (states 1..4).
-void func_80800758_chtoxicroomprops(Actor *piston)
+void func_80800758_chtoxicroomprops(Actor* this)
 {
-    s32 pad0;
-    switch (piston->unk70_10) {
+    s32 pad;
+
+    switch (this->unk70_10) {
         case 1:
-            if (flag_getValue(0xA04) || !flag_getValue(0x1BD)) {
-                func_80101FDC(piston, 2);
-                ((f32 *) piston->actorData)[4] = 8.0f;
+            if (flag_getValue(FLAG3_A04_UNK) || !flag_getValue(FLAG_1BD_UNK)) {
+                func_80101FDC(this, 2);
+                PROPS_DATA(this)->timer = 8.0f;
             }
-            piston->position[1] = ((f32 *) piston->actorData)[6];
-            return;
+            this->position[1] = PROPS_DATA(this)->homeY;
+            break;
+
         case 2:
-            if (timer_reachedZero_dupe(&piston->actorData[4])) {
-                func_80101FDC(piston, 3);
+            if (timer_reachedZero_dupe(&PROPS_DATA(this)->timer)) {
+                func_80101FDC(this, 3);
             }
-            piston->position[1] = ((f32 *) piston->actorData)[6] +
-                                   ml_map_f(((f32 *) piston->actorData)[4], 8.0f, 0.0f, 0.0f,
-                                                 func_80103EF4(piston) * 0.9f);
-            return;
+            this->position[1] = ml_map_f(PROPS_DATA(this)->timer, 8.0f, 0.0f, 0.0f, func_80103EF4(this) * 0.9f) + PROPS_DATA(this)->homeY;
+            break;
+
         case 3:
-            if (flag_getValue(0x1BD) && !flag_getValue(0xA04)) {
-                func_80101FDC(piston, 4);
-                ((f32 *) piston->actorData)[4] = 0.5f;
-                _subaddieaudioquick_entrypoint_2(piston, piston->position,
-                                                 D_80800A78_chtoxicroomprops);
+            if (flag_getValue(FLAG_1BD_UNK) && !flag_getValue(FLAG3_A04_UNK)) {
+                func_80101FDC(this, 4);
+                PROPS_DATA(this)->timer = 0.5f;
+                _subaddieaudioquick_entrypoint_2(this, this->position, D_80800A78_chtoxicroomprops);
             }
-            piston->position[1] = ((f32 *) piston->actorData)[6] + func_80103EF4(piston) * 0.9f;
-            return;
+            this->position[1] = func_80103EF4(this) * 0.9f + PROPS_DATA(this)->homeY;
+            break;
+
         case 4:
-            if (timer_reachedZero_dupe(&piston->actorData[4])) {
-                func_800E148C(func_800E1610(2, 200.0f, 0.85f, piston->position), 1000.0f, 4000.0f);
-                func_80101FDC(piston, 1);
-                _subaddieaudioquick_entrypoint_2(piston, piston->position,
-                                                 D_80800A78_chtoxicroomprops);
+            if (timer_reachedZero_dupe(&PROPS_DATA(this)->timer)) {
+                func_800E148C(func_800E1610(2, 200.0f, 0.85f, this->position), 1000.0f, 4000.0f);
+                func_80101FDC(this, 1);
+                _subaddieaudioquick_entrypoint_2(this, this->position, D_80800A78_chtoxicroomprops);
             }
-            piston->position[1] = ((f32 *) piston->actorData)[6] +
-                                   ml_map_f(((f32 *) piston->actorData)[4], 0.5f, 0.0f,
-                                                 func_80103EF4(piston) * 0.9f, 0.0f);
+            this->position[1] = ml_map_f(PROPS_DATA(this)->timer, 0.5f, 0.0f, func_80103EF4(this) * 0.9f, 0.0f) + PROPS_DATA(this)->homeY;
+            break;
     }
 }
 
-struct chtoxicroomprops *chtoxicroomprops_entrypoint_2()
+ActorData* chtoxicroomprops_entrypoint_2()
 {
     return &D_80800A84_chtoxicroomprops;
 }
-
-// TU-NOTE: .data is defined in C; its tables point to functions of this file, and IDO schedules
-// them differently unless they share the unit.
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-extern void func_80108ED0();
-extern void func_8010A730();
-Vec3f D_808009A0_chtoxicroomprops = {1.22e+03f, 4e+02f, 0.0f};
-u8 D_808009AC_chtoxicroomprops[52] = {
-    0x0,  0x1D, 0x9,  0xC9, 0x0,  0x18, 0x0,  0x0,  0x0,  0xC, 0x0,  0x0, 0x0,
-    0x2B, 0x0,  0xE,  0x0,  0xA,  0x0,  0x64, 0x0,  0x1F, 0x0, 0xFF, 0x4, 0x0,
-    0x19, 0x2,  0x0,  0x22, 0x1,  0x0,  0x1,  0x33, 0x0,  0x0, 0x0,  0x0, 0x0,
-    0x15, 0x0,  0x4C, 0x0,  0x4C, 0x0,  0x2B, 0x0,  0x80, 0x0, 0x80, 0x0, 0x0};
-u8 D_808009E0_chtoxicroomprops[8] = {0x0, 0x13, 0x4, 0xB4, 0x0, 0x0, 0x0, 0x0};
-int D_808009E8_chtoxicroomprops[18] = {0x15803EC,
-                                       0x8860001,
-                                       0x0,
-                                       (u32) func_80800000_chtoxicroomprops,
-                                       (u32) func_80105834,
-                                       (u32) func_80101870,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x10802C00,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_80107C2C,
-                                       -0x7FFFDBFE,
-                                       (u32) func_8080030C_chtoxicroomprops,
-                                       0x0};
-int D_80800A30_chtoxicroomprops[18] = {0x158047C,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_80800670_chtoxicroomprops,
-                                       (u32) func_80105834,
-                                       (u32) func_80101870,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x4,
-                                       0x0,
-                                       (u32) func_80108ED0,
-                                       0x0,
-                                       (u32) func_80800650_chtoxicroomprops,
-                                       (u32) func_80107C2C,
-                                       -0x7FFFFFFE,
-                                       0x0,
-                                       0x0};
-u8 D_80800A78_chtoxicroomprops[12] = {0x0, 0x13, 0x4, 0xC7, 0x0, 0x18,
-                                      0x0, 0x2,  0x0, 0x0,  0x0, 0x0};
-struct chtoxicroomprops D_80800A84_chtoxicroomprops = {(void *) 0x01580416,
-                                                       (void *) 0x08300001,
-                                                       0,
-                                                       (void *) func_80800758_chtoxicroomprops,
-                                                       (void *) func_80105834,
-                                                       (void *) func_8010A730,
-                                                       0,
-                                                       0,
-                                                       0,
-                                                       (void *) 0x00020C00,
-                                                       0,
-                                                       0,
-                                                       0,
-                                                       (void *) func_80800700_chtoxicroomprops,
-                                                       (void *) func_80107C2C,
-                                                       (void *) 0x80000402,
-                                                       0,
-                                                       0,
-                                                       0};

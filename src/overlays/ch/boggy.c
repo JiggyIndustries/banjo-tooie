@@ -1,314 +1,203 @@
-// Most likely Boggy, the polar bear NPC of Hailfire Peaks: talks, takes the fish the player
-// brings and spawns the Jiggy. A second, init-only prop actor follows.
-#include "common.h"
+#include "ch/boggy.h"
 
-extern s32 _subaddiedialog_entrypoint_9(s32, s32, s32 *, s32);
-extern void func_80101FDC(s32, s32);
-extern void flag_setValueTrue(s32);
-extern void func_800F82D4(s32, s32);
-extern s32 character_getActiveIndex(void);
-typedef union {
-    s32 word;
-    s16 half[2];
-} BoggyMessage32;
-extern s32 D_80800820_chboggy[];
-extern Actor *func_80106790();
-extern s32 _chbounce_entrypoint_9(s32);
-extern void _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
-extern void _subaddieaudioquick_entrypoint_3(Actor *, f32 *, void *, f32);
-extern void func_800902E4(f32 *, f32, s32, Actor **);
-extern s32 func_80101E14(Actor *, f32);
-extern u8 D_80800740_chboggy[];
-extern u8 D_80800704_chboggy[];
-extern u8 D_808006A0_chboggy[];
-extern u8 D_80800710_chboggy[];
-extern u8 D_808006F8_chboggy[];
-extern u8 D_808006C8_chboggy[];
-extern u8 D_8080074C_chboggy[];
-extern u8 D_80800800_chboggy[];
-extern u8 D_80800790_chboggy[];
-extern u8 D_808006B0_chboggy[];
-extern u8 D_808006E8_chboggy[];
-extern u8 D_80800760_chboggy[];
-extern u8 D_808006B8_chboggy[];
-extern u8 D_80800730_chboggy[];
-extern u8 D_808006D8_chboggy[];
-extern u8 D_80800720_chboggy[];
-extern u8 D_80800810_chboggy[];
-extern u8 D_808007C8_chboggy[];
 typedef struct {
-    u8 pad[0x7C];
-    u32 pad7C : 19;
-    u32 flag : 1;
-    u32 rest : 12;
-} BoggyS;
-extern s32 func_80104130(void);
-extern void func_800DBEFC();
-extern void *_idworld_entrypoint_0(s32);
-extern f32 _idglowa_entrypoint_1(void *);
-extern s16 D_80800830_chboggy[];
-extern s32 func_800C4350();
-extern void func_800C3A40(u8, f32, f32, f32);
-extern int D_80800840_chboggy[];
-typedef struct {
-    u8 pad[0x38];
-    f32 f38;
-    u8 pad3C[8];
-    f32 f44;
-    u8 pad48[4];
-    f32 f4C;
-    u8 pad50[0x26];
-    u16 f76 : 9;
-    u16 pad76 : 7;
-} BoggyState;
-extern int D_80800888_chboggy[];
-void func_80800554_chboggy();
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+} BoggyData;
 
-// Boggy NPC: dialogs, fish hand-in, Jiggy spawn, sounds.
-void func_80800000_chboggy(s32 actor)
+#define BOGGY_DATA(a) ((BoggyData*)((a)->actorData))
+
+void func_80800554_chboggy(Actor* arg0);
+
+void func_80800220_chboggy(Actor* arg0);
+void func_80800504_chboggy(Actor* arg0);
+void func_80800000_chboggy(Actor* arg0);
+s32 func_808000EC_chboggy(Actor* arg0, s32 arg1, s32 arg2);
+void func_80800634_chboggy(Actor* arg0);
+
+u32 D_808006A0_chboggy[4] = {0x13049E, 0xA00CC, 0x163A98, 0};
+u32 D_808006B0_chboggy[2] = {0x1304A4, 0x180000};
+u32 D_808006B8_chboggy[4] = {0x130402, 0xD00CC, 0xE60016, 0x3A980000};
+u32 D_808006C8_chboggy[4] = {0x130402, 0xD00CC, 0xE60016, 0x23280000};
+u32 D_808006D8_chboggy[4] = {0x13049F, 0xD00CC, 0xE60016, 0x3A980000};
+u32 D_808006E8_chboggy[4] = {0x130430, 0xA00E6, 0x162710, 0};
+u32 D_808006F8_chboggy[3] = {0x130613, 0x163A98, 0};
+u32 D_80800704_chboggy[3] = {0x1305BB, 0x163A98, 0};
+u32 D_80800710_chboggy[4] = {0x130663, 0xA00CC, 0x162328, 0};
+u32 D_80800720_chboggy[4] = {0x3E4B0F28, 0x3E843FE6, 0x3EA2F838, 0xBF800000};
+u32 D_80800730_chboggy[4] = {0x3E40D1B7, 0x3E69C77A, 0x3E895E9E, 0xBF800000};
+u32 D_80800740_chboggy[3] = {0x3E75C28F, 0x3EB33333, 0xBF800000};
+u32 D_8080074C_chboggy[5] = {0x3F384B5E, 0x3F4A36E3, 0x3F59930C, 0x3F63D07D, 0xBF800000};
+u32 D_80800760_chboggy[4] = {0x3EB33333, 0x3EF0A3D7, 0x3F07AE14, 0xBF800000};
+u32 D_80800770_chboggy[8] = {0x0,        0x0,       0x41100000, 0x4410001,
+                             0x41100000, 0x4420002, 0x40ACCCCD, 0x4430001};
+s32 D_80800790_chboggy[14] = {1, 0x12BF0100, 1, 0x12C00200, 512, 0x12DC0100, 512, 0x12C00200, 1024, 0x12DD0100,
+    1024, 0x12DE0200, 0xFFFEDFFF, 0x120B0300};
+s32 D_808007C8_chboggy[14] = {1, 0x12C10100, 1, 0x12C20200, 512, 0x12C10100, 512, 0x12C20200, 1024, 0x12C10100,
+    1024, 0x12C20200, 0xFFFEDFFF, 0x120B0300};
+s32 D_80800800_chboggy[4] = {0x4370000, 0x1900047, 12, 0x3640000};
+s32 D_80800810_chboggy[4] = {0x4390000, 0x1900047, 12, 0x3640000};
+s32 D_80800820_chboggy[4] = {0x130430, 0xA0133, 0x167FBC, 0};
+s16 D_80800830_chboggy[8] = {774, 19, 1638, 23, 8000, 9000, 15, 0};
+ActorData D_80800840_chboggy = {889, 1189, 0x8F1, 1, D_80800770_chboggy, func_80800220_chboggy, func_80105834, func_80800504_chboggy,
+    0, 0, 0.0f, 0, 0, {{0, 1290}}, NULL, NULL, 0x14, 0, func_80800000_chboggy, func_80107C2C,
+    {{-32768, 13318}}, func_808000EC_chboggy, 0, 0};
+ActorData D_80800888_chboggy = {344, 1328, 0x5EE, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
+    0, 0, {{2, 2048}}, NULL, NULL, 0, 0, func_80800634_chboggy, func_80107C2C, {{-32760,
+    11266}}, NULL, 0, 0};
+
+void func_80800000_chboggy(Actor* arg0)
 {
-    *(f32 *) ((u8 *) actor + 0x38) = 0.18f;
-    if (flag_getValue(0x439) != 0 || _glcutDll_entrypoint_20() != 0) {
-        func_80101FDC(actor, 3);
+    arg0->scale = 0.18f;
+    if (flag_getValue(FLAG_439_UNK) || _glcutDll_entrypoint_20())
+    {
+        func_80101FDC(arg0, 3);
     }
 }
 
-void func_80800054_chboggy(s32 actor, s32 msg_a, s32 msg_b)
+void func_80800054_chboggy(Actor* arg0, s32 arg1, s32 arg2)
 {
-    s32 dialog_a;
-    s32 dialog_b;
-    dialog_a = _subaddiedialog_entrypoint_9(actor, msg_a, (s32 *) D_80800790_chboggy, 7);
-    dialog_b = _subaddiedialog_entrypoint_9(actor, msg_a, (s32 *) D_808007C8_chboggy, 7);
-    if (dialog_a == 1) {
-        func_80101FDC(actor, 1);
-        flag_setValueTrue(0x447);
-    } else if (dialog_b == 1) {
-        func_800F82D4(character_getActiveIndex() | 0, 0 | 0);
+    s32 first;
+    s32 second;
+
+    first = _subaddiedialog_entrypoint_9(arg0, arg1, (s32)D_80800790_chboggy, 7);
+    second = _subaddiedialog_entrypoint_9(arg0, arg1, (s32)D_808007C8_chboggy, 7);
+    if (first == 1)
+    {
+        func_80101FDC(arg0, 1);
+        flag_setValueTrue(FLAG_447_UNK);
+    }
+    else if (second == 1)
+    {
+        func_800F82D4(character_getActiveIndex(), 0);
     }
 }
 
-s32 func_808000EC_chboggy(Actor *actor, s32 msg_type, BoggyMessage32 msg)
+s32 func_808000EC_chboggy(Actor* arg0, s32 arg1, s32 arg2)
 {
-    s32 state;
-
-    switch (msg_type) {
-        case 0x2E:
-            func_80800054_chboggy(actor, msg.half[0], msg.half[1]);
-            break;
-        case 0x1F:
-            func_800DF3E0();
-            func_801015D0(actor);
-            state = actor->unk70_10 == 1 ? 1 : 2;
-            func_800DF744(3, state);
-            break;
-        case 0x7D:
-            func_80101FDC(actor, 2);
-            break;
-        case 0x3D:
-            // Spawn the jiggy (collectible 0x40) via bounce.
-            if (msg.word == 0x22B) {
-                _subaddieaudioquick_entrypoint_2(actor, &actor->actorData[4],
-                                                 D_80800820_chboggy);
-                *(f32 *) &actor->actorData[1] -= 60.0f;
-                ((f32 *) _chbounce_entrypoint_9((s32) func_80106790(
-                    func_800D10D4(0x40, 1, actor->actorData, 0, 0))))[1] = 0.0f;
-            }
-            break;
-        default:
-            return 0;
+    switch (arg1)
+    {
+    case EVENT_2E_ACTOR_DIALOG_ENDED:
+        func_80800054_chboggy(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
+        return 1;
+    case EVENT_1F_ACTOR_ONSCREEN:
+        func_800DF3E0();
+        func_801015D0(arg0);
+        func_800DF744(3, (arg0->unk70_10 == 1) ? 1 : 2);
+        return 1;
+    case 0x7D:
+        func_80101FDC(arg0, 2);
+        return 1;
+    case 0x3D:
+        if (arg2 == 0x22B)
+        {
+            _subaddieaudioquick_entrypoint_2(arg0, &BOGGY_DATA(arg0)->unk10, D_80800820_chboggy);
+            BOGGY_DATA(arg0)->unk0[1] -= 60.0f;
+            _chbounce_entrypoint_9(func_80106790(func_800D10D4(HFP_BOGGY, TYPE_1_JIGGY, BOGGY_DATA(arg0)->unk0, 0, NULL)))[1] = 0.0f;
+        }
+        break;
+    default:
+        return 0;
     }
     return 1;
 }
 
-void func_80800220_chboggy(Actor *actor)
+void func_80800220_chboggy(Actor* arg0)
 {
-    u32 state;
-    _sudeflect_entrypoint_0(actor->position, 175.0f, 175.0f, 0xE);
-    func_80800554_chboggy(actor);
-    state = actor->unk70_10;
-    switch (state) {
-        case 1:
-            _subaddieaudioquick_entrypoint_3(actor, (f32 *) &actor->actorData[4],
-                                             &D_808006A0_chboggy, 0.1298000067f);
-            _subaddieaudioquick_entrypoint_4(actor, (f32 *) &actor->actorData[4],
-                                             &D_80800704_chboggy, &D_80800740_chboggy);
-            _subaddieaudioquick_entrypoint_3(actor, (f32 *) &actor->actorData[4],
-                                             &D_80800710_chboggy, 0.4199999869f);
-            _subaddieaudioquick_entrypoint_3(actor, (f32 *) &actor->actorData[4],
-                                             &D_808006F8_chboggy, 0.5799999833f);
-            _subaddieaudioquick_entrypoint_4(actor, (f32 *) &actor->actorData[4],
-                                             &D_808006C8_chboggy, &D_8080074C_chboggy);
-            // Take the carried fish (actor 0x4D7) when it is brought close.
-            if (((flag_getValue(0x447) != 0) &&
-                 ((func_800902E4(actor->position, 400.0f, 0x4D7, &actor),
-                   func_800F640C(character_getActiveIndex(), 0x4D7) != 0) ||
-                  (func_8008FE14() == 0x4D7))) &&
-                (func_80090818() != 0)) {
-                func_80090768((f32 *) actor->actorData);
+    _sudeflect_entrypoint_0(arg0->position, 175.0f, 175.0f, 0xE);
+    func_80800554_chboggy(arg0);
+    switch (arg0->unk70_10)
+    {
+    case 1:
+        _subaddieaudioquick_entrypoint_3(arg0, &BOGGY_DATA(arg0)->unk10, D_808006A0_chboggy, 0.1298f);
+        _subaddieaudioquick_entrypoint_4(arg0, &BOGGY_DATA(arg0)->unk10, D_80800704_chboggy, D_80800740_chboggy);
+        _subaddieaudioquick_entrypoint_3(arg0, &BOGGY_DATA(arg0)->unk10, D_80800710_chboggy, 0.42f);
+        _subaddieaudioquick_entrypoint_3(arg0, &BOGGY_DATA(arg0)->unk10, D_808006F8_chboggy, 0.58f);
+        _subaddieaudioquick_entrypoint_4(arg0, &BOGGY_DATA(arg0)->unk10, D_808006C8_chboggy, D_8080074C_chboggy);
+        if (flag_getValue(FLAG_447_UNK))
+        {
+            func_800902E4(arg0->position, 400.0f, 0x4D7, &arg0);
+            if ((func_800F640C(character_getActiveIndex(), 0x4D7) || (func_8008FE14() == 0x4D7)) && func_80090818())
+            {
+                func_80090768(arg0->actorData);
                 inventory_showValue(0x51);
-                func_800F8300(character_getActiveIndex(), 2, actor->position);
+                func_800F8300(character_getActiveIndex(), 2, arg0->position);
             }
-            // Flag 0x437 is set along with 0x439.
-            if (flag_getValue(0x439) != 0) {
-                flag_setValueTrue(0x437);
-            }
-            _subaddiedialog_entrypoint_8(actor, actor->position, &D_80800800_chboggy,
-                                         &D_80800790_chboggy, 7);
-            return;
-
-        case 2:
-            _subaddieaudioquick_entrypoint_3(actor, (f32 *) &actor->actorData[4],
-                                             &D_808006B0_chboggy, 0.05000000075f);
-            _subaddieaudioquick_entrypoint_4(actor, (f32 *) &actor->actorData[4],
-                                             &D_808006E8_chboggy, &D_80800760_chboggy);
-            _subaddieaudioquick_entrypoint_4(actor, (f32 *) &actor->actorData[4],
-                                             &D_808006B8_chboggy, &D_80800730_chboggy);
-            if (((func_80101E14(actor, 0.6000000238f) != 0) && (collectable_isCollected(0x40, 1) == 0)) &&
-                (collectable_isSpawned(0x40, 1) == 0)) {
-                func_80108B04(actor, 0x22B);
-            }
-            if (func_80101E14(actor, 0.9900000095f) != 0) {
-                func_80101FDC(actor, 3);
-            }
-            return;
-
-        case 3:
-            _subaddieaudioquick_entrypoint_3(actor, (f32 *) &actor->actorData[4],
-                                             &D_808006D8_chboggy, 0.2199999988f);
-            _subaddieaudioquick_entrypoint_4(actor, (f32 *) &actor->actorData[4],
-                                             &D_808006B8_chboggy, &D_80800720_chboggy);
-            _subaddiedialog_entrypoint_8(actor, actor->position, &D_80800810_chboggy,
-                                         &D_808007C8_chboggy, 7);
+        }
+        if (flag_getValue(FLAG_439_UNK))
+        {
+            flag_setValueTrue(FLAG_437_HFP_BOGGY);
+        }
+        _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)D_80800800_chboggy, (s32)D_80800790_chboggy, 7);
+        break;
+    case 2:
+        _subaddieaudioquick_entrypoint_3(arg0, &BOGGY_DATA(arg0)->unk10, D_808006B0_chboggy, 0.05f);
+        _subaddieaudioquick_entrypoint_4(arg0, &BOGGY_DATA(arg0)->unk10, D_808006E8_chboggy, D_80800760_chboggy);
+        _subaddieaudioquick_entrypoint_4(arg0, &BOGGY_DATA(arg0)->unk10, D_808006B8_chboggy, D_80800730_chboggy);
+        if (func_80101E14(arg0, 0.6f) && !collectable_isCollected(HFP_BOGGY, TYPE_1_JIGGY) && !collectable_isSpawned(HFP_BOGGY, TYPE_1_JIGGY))
+        {
+            func_80108B04(arg0, 0x22B);
+        }
+        if (func_80101E14(arg0, 0.99f))
+        {
+            func_80101FDC(arg0, 3);
+        }
+        break;
+    case 3:
+        _subaddieaudioquick_entrypoint_3(arg0, &BOGGY_DATA(arg0)->unk10, D_808006D8_chboggy, 0.22f);
+        _subaddieaudioquick_entrypoint_4(arg0, &BOGGY_DATA(arg0)->unk10, D_808006B8_chboggy, D_80800720_chboggy);
+        _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)D_80800810_chboggy, (s32)D_808007C8_chboggy, 7);
+        break;
     }
 }
 
-void func_80800504_chboggy(BoggyS *actor)
+void func_80800504_chboggy(Actor* arg0)
 {
-    func_801018A4(actor);
-    if (actor->flag) {
-        func_800DBEFC(func_80104130(), 4, (u8 *) actor + 0x18);
+    func_801018A4(arg0);
+    if (arg0->unk7C_12)
+    {
+        func_800DBEFC((void*)func_80104130(), 4, (f32*)arg0->actorData);
     }
 }
 
-void func_80800554_chboggy(unk_0) s32 unk_0;
+void func_80800554_chboggy(Actor* arg0)
 {
-    s32 glow_step;
-    s32 pad0;
-    u8 glow_id;
-    void *world;
+    s32 frame;
+    IdGlowa* glow;
+    u8 id;
 
-    world = _idworld_entrypoint_0(0x35C);
-    if (world != NULL) {
-        glow_step = (s32) (_idglowa_entrypoint_1(world) * 32.0f);
-        if (glow_step == 0x13)
-            flag_setValueTrue(0xA2E);
-        if (glow_step == 0x12 && flag_getValue(0xA2E)) {
-            glow_id = func_800C4350(0, NULL, D_80800830_chboggy);
-            func_800C36F4(glow_id, 1);
-            func_800C3A40(glow_id, 1.0f, 1.4f, 1.0f);
-            func_800C3BDC(glow_id);
-            flag_setValueFalse(0xA2E);
+    glow = _idworld_entrypoint_0(0x35C);
+    if (glow != NULL)
+    {
+        frame = _idglowa_entrypoint_1(glow) * 32.0f;
+        if (frame == 0x13)
+        {
+            flag_setValueTrue(FLAG3_A2E_UNK);
+        }
+        if ((frame == 0x12) && flag_getValue(FLAG3_A2E_UNK))
+        {
+            id = func_800C4350(0, NULL, D_80800830_chboggy);
+            func_800C36F4(id, 1);
+            func_800C3A40(id, 1.0f, 1.4f, 1.0f);
+            func_800C3BDC(id);
+            flag_setValueFalse(FLAG3_A2E_UNK);
         }
     }
 }
 
-int chboggy_entrypoint_0()
+ActorData* chboggy_entrypoint_0()
 {
-    return (int) &D_80800840_chboggy;
+    return &D_80800840_chboggy;
+}
+void func_80800634_chboggy(Actor* arg0)
+{
+    arg0->rotation[0] = arg0->unk74_7;
+    arg0->rotation[2] = arg0->scale * 100.0f;
+    arg0->scale = 2.0f;
 }
 
-// Secondary prop actor: init only (scale and position from the marker).
-void func_80800634_chboggy(BoggyState *state)
+ActorData* chboggy_entrypoint_1()
 {
-    state->f44 = state->f76;
-    state->f4C = state->f38 * 100.0f;
-    state->f38 = 2.0f;
+    return &D_80800888_chboggy;
 }
-
-int chboggy_entrypoint_1()
-{
-    return (int) &D_80800888_chboggy;
-}
-
-extern void func_80105834();
-extern void func_80107C2C();
-extern void func_80102EC0();
-extern void func_80101870();
-u8 D_808006A0_chboggy[16] = {0x0, 0x13, 0x4,  0x9E, 0x0, 0xA, 0x0, 0xCC,
-                             0x0, 0x16, 0x3A, 0x98, 0x0, 0x0, 0x0, 0x0};
-u8 D_808006B0_chboggy[8] = {0x0, 0x13, 0x4, 0xA4, 0x0, 0x18, 0x0, 0x0};
-u8 D_808006B8_chboggy[16] = {0x0, 0x13, 0x4, 0x2,  0x0,  0xD,  0x0, 0xCC,
-                             0x0, 0xE6, 0x0, 0x16, 0x3A, 0x98, 0x0, 0x0};
-u8 D_808006C8_chboggy[16] = {0x0, 0x13, 0x4, 0x2,  0x0,  0xD,  0x0, 0xCC,
-                             0x0, 0xE6, 0x0, 0x16, 0x23, 0x28, 0x0, 0x0};
-u8 D_808006D8_chboggy[16] = {0x0, 0x13, 0x4, 0x9F, 0x0,  0xD,  0x0, 0xCC,
-                             0x0, 0xE6, 0x0, 0x16, 0x3A, 0x98, 0x0, 0x0};
-u8 D_808006E8_chboggy[16] = {0x0, 0x13, 0x4,  0x30, 0x0, 0xA, 0x0, 0xE6,
-                             0x0, 0x16, 0x27, 0x10, 0x0, 0x0, 0x0, 0x0};
-u8 D_808006F8_chboggy[12] = {0x0, 0x13, 0x6, 0x13, 0x0, 0x16, 0x3A, 0x98, 0x0, 0x0, 0x0, 0x0};
-u8 D_80800704_chboggy[12] = {0x0, 0x13, 0x5, 0xBB, 0x0, 0x16, 0x3A, 0x98, 0x0, 0x0, 0x0, 0x0};
-u8 D_80800710_chboggy[16] = {0x0, 0x13, 0x6,  0x63, 0x0, 0xA, 0x0, 0xCC,
-                             0x0, 0x16, 0x23, 0x28, 0x0, 0x0, 0x0, 0x0};
-u8 D_80800720_chboggy[16] = {0x3E, 0x4B, 0xF,  0x28, 0x3E, 0x84, 0x3F, 0xE6,
-                             0x3E, 0xA2, 0xF8, 0x38, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80800730_chboggy[16] = {0x3E, 0x40, 0xD1, 0xB7, 0x3E, 0x69, 0xC7, 0x7A,
-                             0x3E, 0x89, 0x5E, 0x9E, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80800740_chboggy[12] = {0x3E, 0x75, 0xC2, 0x8F, 0x3E, 0xB3, 0x33, 0x33, 0xBF, 0x80, 0x0, 0x0};
-u8 D_8080074C_chboggy[20] = {0x3F, 0x38, 0x4B, 0x5E, 0x3F, 0x4A, 0x36, 0xE3, 0x3F, 0x59,
-                             0x93, 0xC,  0x3F, 0x63, 0xD0, 0x7D, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80800760_chboggy[16] = {0x3E, 0xB3, 0x33, 0x33, 0x3E, 0xF0, 0xA3, 0xD7,
-                             0x3F, 0x7,  0xAE, 0x14, 0xBF, 0x80, 0x0,  0x0};
-u32 D_80800770_chboggy[8] = {0x0,        0x0,       0x41100000, 0x4410001,
-                             0x41100000, 0x4420002, 0x40ACCCCD, 0x4430001};
-u8 D_80800790_chboggy[56] = {0x0,  0x0,  0x0,  0x1,  0x12, 0xBF, 0x1, 0x0, 0x0,  0x0,  0x0, 0x1,
-                             0x12, 0xC0, 0x2,  0x0,  0x0,  0x0,  0x2, 0x0, 0x12, 0xDC, 0x1, 0x0,
-                             0x0,  0x0,  0x2,  0x0,  0x12, 0xC0, 0x2, 0x0, 0x0,  0x0,  0x4, 0x0,
-                             0x12, 0xDD, 0x1,  0x0,  0x0,  0x0,  0x4, 0x0, 0x12, 0xDE, 0x2, 0x0,
-                             0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB,  0x3, 0x0};
-u8 D_808007C8_chboggy[56] = {0x0,  0x0,  0x0,  0x1,  0x12, 0xC1, 0x1, 0x0, 0x0,  0x0,  0x0, 0x1,
-                             0x12, 0xC2, 0x2,  0x0,  0x0,  0x0,  0x2, 0x0, 0x12, 0xC1, 0x1, 0x0,
-                             0x0,  0x0,  0x2,  0x0,  0x12, 0xC2, 0x2, 0x0, 0x0,  0x0,  0x4, 0x0,
-                             0x12, 0xC1, 0x1,  0x0,  0x0,  0x0,  0x4, 0x0, 0x12, 0xC2, 0x2, 0x0,
-                             0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB,  0x3, 0x0};
-u8 D_80800800_chboggy[16] = {0x4, 0x37, 0x0, 0x0, 0x1, 0x90, 0x0, 0x47,
-                             0x0, 0x0,  0x0, 0xC, 0x3, 0x64, 0x0, 0x0};
-u8 D_80800810_chboggy[16] = {0x4, 0x39, 0x0, 0x0, 0x1, 0x90, 0x0, 0x47,
-                             0x0, 0x0,  0x0, 0xC, 0x3, 0x64, 0x0, 0x0};
-s32 D_80800820_chboggy[4] = {0x130430, 0xA0133, 0x167FBC, 0x0};
-s16 D_80800830_chboggy[8] = {0x306, 0x13, 0x666, 0x17, 0x1F40, 0x2328, 0xF, 0x0};
-int D_80800840_chboggy[18] = {0x37904A5,
-                              0x8F10001,
-                              (u32) &D_80800770_chboggy,
-                              (u32) func_80800220_chboggy,
-                              (u32) func_80105834,
-                              (u32) func_80800504_chboggy,
-                              0x0,
-                              0x0,
-                              0x0,
-                              0x50A,
-                              0x0,
-                              0x0,
-                              0x140000,
-                              (u32) func_80800000_chboggy,
-                              (u32) func_80107C2C,
-                              -0x7FFFCBFA,
-                              (u32) func_808000EC_chboggy,
-                              0x0};
-int D_80800888_chboggy[18] = {0x1580530,
-                              0x5EE0001,
-                              0x0,
-                              (u32) func_80102EC0,
-                              (u32) func_80105834,
-                              (u32) func_80101870,
-                              0x0,
-                              0x0,
-                              0x0,
-                              0x20800,
-                              0x0,
-                              0x0,
-                              0x0,
-                              (u32) func_80800634_chboggy,
-                              (u32) func_80107C2C,
-                              -0x7FF7D3FE,
-                              0x0,
-                              0x0};

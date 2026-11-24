@@ -1,0 +1,15 @@
+#ifndef __FX_SPLASH_H__
+#define __FX_SPLASH_H__
+
+#include "common.h"
+#include "core2/1E8F430.h"
+#include "core2/1E93440.h"
+#include "fx/ripple.h"
+
+s32 fxsplash_entrypoint_2(f32*, f32);
+
+void _fxsplash_entrypoint_0(s32, f32*);
+void _fxsplash_entrypoint_1(f32*);
+s32 _fxsplash_entrypoint_2(f32*, f32);
+
+#endif

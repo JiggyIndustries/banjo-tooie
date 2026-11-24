@@ -1,59 +1,94 @@
-// Level music theme table: maps the current map to a theme entry and provides the theme
-// callbacks (start/stop track, cross-fade between maps, tempo variants, volume ramps).
-#include "common.h"
+#include "co/themedll.h"
 
-// Theme table entry: map id, then (track << 2 | flags) or a replacement map, then a flag/extra value.
-typedef struct {
-    s16 map;
-    s16 unk_2;
-    s16 unk_4;
-} ThemeEntry;
-extern ThemeEntry D_80800D34_cothemedll[];
-extern ThemeEntry D_80800730_cothemedll[];
-extern s32 flag_getValue(s32);
-typedef struct {
-    s16 track_flags;
-    s16 unk_2;
-    s16 unk_4;
-} ThemeEnt;
-extern s32 func_800FE890();
-extern void func_80016DA0(s32, s32);
-extern s16 D_80800734_cothemedll[];
-typedef struct {
-    s16 track_flags; // track << 2 | flags
-    u8 pad_2[4];
-} ThemeOption;
-extern ThemeOption D_80800732_cothemedll[];
-extern void func_800FEDC4(s32, s32, f32, f32);
-extern s16 D_80800CB4_cothemedll[];
+void func_80800524_cothemedll(Unk801359C0* arg0, s32 arg1);
+void cothemedll_entrypoint_5(u8 *state, s32 unk_1, s32 unk_2);
+s32 func_800FC348_4arg();
 
-typedef struct {
-    u8 pad_0[8];
-    s16 track;
-    u8 pad_A[4];
-    u8 keep_track;
-    u8 pad_F[3];
-    u8 unk_12;
-    u8 pad_13[0x2E];
-    u8 unk_41;
-} ThemeTransition;
+Unk80800730 D_80800730_cothemedll[235] = {{161, 0x7B, 1, 0}, {162, 0x7B, 1, 0}, {163, 0x7B, 1, 0}, {164, 0x7B, 1, 0}, {165,
+    0x7B, 1, 0}, {166, 0x7B, 1, 0}, {167, 0x7B, 1, 0}, {395, 0x7D, 0, 0}, {403, -1,
+    0, 0}, {168, 0x7B, 1, 0}, {169, 0x7B, 1, 0}, {170, 0x7B, 1, 0}, {171, 0x7B, 1,
+    0}, {172, 0x7B, 1, 0}, {396, -1, 0, 0}, {397, -1, 0, 0}, {404, -1, 0, 0}, {405,
+    -1, 0, 0}, {398, -1, 0, 0}, {399, -1, 0, 0}, {406, -1, 0, 0}, {407, -1, 0, 0},
+    {400, -1, 0, 0}, {408, -1, 0, 0}, {382, -1, 0, 0}, {409, -1, 0, 0}, {401, -1,
+    0, 0}, {402, -1, 0, 0}, {412, 0x82, 0, 0}, {413, 0x82, 0, 0}, {359, -1, 0, 0},
+    {360, -1, 0, 0}, {361, -1, 0, 0}, {362, -1, 0, 0}, {173, 0x34, 0, 0}, {174, 0x32,
+    1, 2}, {175, 0x32, 1, 1}, {371, 0x33, 0, 0}, {321, 0x32, 1, 2}, {344, 0x67, 0,
+    0}, {184, 0x39, 1, 3}, {185, 0x39, 1, 3}, {186, 0x39, 1, 6}, {187, 0x39, 1, 5},
+    {198, 0x39, 1, 8}, {200, 0x39, 1, 8}, {201, 0x39, 1, 8}, {188, 0x39, 1, 6}, {196,
+    0x39, 1, 3}, {197, 0x39, 1, 6}, {182, 0x37, 0, 0}, {183, 0x1A, 0, 0}, {375, 0x39,
+    1, 6}, {376, 0x39, 1, 6}, {377, 0x39, 1, 6}, {378, 0x39, 1, 6}, {383, 0x39, 1,
+    8}, {199, 0x3E, 1, 11}, {202, 0x3E, 1, 12}, {203, 0x3E, 1, 14}, {204, 0x3E, 1,
+    12}, {205, 0x3E, 1, 12}, {206, 0x3E, 1, 13}, {207, 0x3E, 1, 13}, {208, 0x3E,
+    1, 14}, {209, 0x3E, 1, 13}, {210, 0x3E, 1, 12}, {211, 0x3E, 1, 13}, {212, 0x3E,
+    1, 17}, {215, 0x3E, 1, 12}, {216, 0x3E, 1, 17}, {218, 0x3E, 1, 12}, {219, 0x3E,
+    1, 12}, {220, 0x85, 0, 69}, {355, 0x3E, 1, 12}, {217, 0x1A, 0, 0}, {233, 0x37,
+    0, 0}, {289, 0x3E, 1, 14}, {367, 0x3E, 1, 11}, {368, 0x3E, 1, 11}, {214, 0x40,
+    1, 19}, {292, 0x40, 1, 19}, {213, 0x37, 0, 0}, {221, 0x40, 1, 26}, {222, 0x40,
+    1, 26}, {223, 0x40, 1, 26}, {224, 0x40, 1, 26}, {390, 0x40, 1, 26}, {225, 0x40,
+    1, 20}, {315, 0x40, 1, 20}, {226, 0x40, 1, 28}, {227, 0x40, 1, 28}, {228, 0x40,
+    1, 28}, {379, 0x40, 1, 28}, {229, 0x40, 1, 28}, {380, 0x40, 1, 28}, {230, 0x40,
+    1, 22}, {316, 0x40, 1, 22}, {231, 0x40, 1, 24}, {234, 0x40, 1, 24}, {235, 0x40,
+    1, 24}, {236, 0x40, 1, 24}, {249, 0x40, 1, 23}, {374, 0x1A, 0, 0}, {237, 0x45,
+    1, 31}, {238, 0x45, 1, 31}, {239, 0x1A, 0, 0}, {241, -1, 0, 0}, {244, 0x45, 1,
+    29}, {246, 0x45, 1, 29}, {247, 0x45, 1, 29}, {248, 0x45, 1, 29}, {250, 0x45,
+    1, 29}, {252, 0x45, 1, 29}, {255, 0x45, 1, 31}, {288, 0x37, 0, 0}, {293, 0x45,
+    1, 29}, {294, 0x45, 1, 29}, {385, 0x45, 1, 29}, {386, 0x45, 1, 29}, {423, 0x45,
+    1, 29}, {422, 0x45, 1, 29}, {424, 0x45, 1, 29}, {425, 0x45, 1, 29}, {274, 0x52,
+    1, 38}, {275, 0x4A, 0, 0}, {276, 0x52, 1, 38}, {277, 0x52, 1, 39}, {278, 0x52,
+    1, 39}, {279, 0x52, 1, 39}, {280, 0x52, 1, 39}, {281, 0x52, 1, 39}, {282, 0x52,
+    1, 38}, {283, 0x52, 1, 39}, {286, 0x37, 0, 0}, {290, 0x37, 0, 0}, {291, 0x52,
+    1, 39}, {387, 0x52, 1, 39}, {369, 0x1A, 0, 0}, {256, 0x3F, 1, 41}, {257, 0x3F,
+    1, 42}, {258, 0x3F, 1, 42}, {259, 0x3F, 1, 42}, {260, 0x3F, 1, 43}, {261, 0x3F,
+    1, 43}, {262, 0x3F, 1, 42}, {263, 0x3F, 1, 42}, {264, 0x3F, 1, 42}, {265, 0x3F,
+    1, 42}, {266, 0x3F, 1, 42}, {267, 0x3F, 1, 42}, {268, 0x3F, 1, 43}, {269, 0x3F,
+    1, 43}, {270, 0x3F, 1, 43}, {271, 0x3F, 1, 43}, {272, 0x3F, 1, 43}, {273, 0x3F,
+    1, 43}, {287, 0x37, 0, 0}, {370, 0x1A, 0, 0}, {381, 0x3F, 1, 42}, {354, 0x86,
+    1, 0}, {391, 0x3F, 1, 43}, {295, 0x41, 1, 44}, {296, 0x41, 1, 47}, {297, 0x41,
+    1, 45}, {298, 0x41, 1, 48}, {299, 0x41, 1, 45}, {300, 0x41, 1, 48}, {301, 0x41,
+    1, 45}, {305, 0x4D, 1, 0}, {306, 0x41, 1, 48}, {307, 0x41, 1, 45}, {308, 0x1A,
+    0, 0}, {309, 0x37, 0, 0}, {384, 0x41, 0, 45}, {302, 0x41, 0, 45}, {303, 0x41,
+    0, 45}, {304, 0x41, 0, 45}, {310, 0x57, 1, 50}, {311, 0x57, 1, 53}, {312, 0x57,
+    1, 54}, {313, 0x57, 1, 54}, {314, 0x57, 1, 51}, {317, 0x57, 1, 52}, {318, 0x1A,
+    0, 0}, {319, 0x1A, 0, 0}, {320, 0x37, 0, 0}, {389, 0x57, 1, 53}, {353, 0x57,
+    1, 50}, {392, 0x57, 1, 54}, {349, 0x75, 1, 57}, {350, 0x75, 1, 58}, {351, 0x7E,
+    1, 0}, {352, 0x75, 1, 58}, {393, 0x7E, 1, 0}, {394, 0x75, 1, 57}, {410, 0x75,
+    1, 57}, {322, 0x59, 1, 55}, {323, 0x62, 0, 0}, {324, 0x5C, 1, 0}, {411, 0x5D,
+    1, 0}, {325, 0x5A, 1, 0}, {326, 0x5A, 1, 0}, {327, 0x5A, 1, 0}, {328, 0x5A, 1,
+    0}, {329, 0x5A, 1, 0}, {330, 0x5A, 1, 0}, {331, 0x5A, 1, 0}, {332, 0x5A, 1, 0},
+    {333, 0x5A, 1, 0}, {334, 0x5A, 1, 0}, {335, 0x58, 1, 59}, {338, 0x58, 1, 59},
+    {340, 0x58, 1, 59}, {341, 0x58, 1, 59}, {346, 0x58, 1, 59}, {348, 0x58, 1, 59},
+    {336, 0x7F, 0, 0}, {337, 0x5E, 1, 0}, {339, 0x5F, 1, 0}, {343, 0x37, 0, 0}, {342,
+    0x1A, 0, 0}, {347, 0x32, 1, 2}, {356, 0x86, 1, 0}, {357, 0x85, 0, 69}, {358,
+    0x39, 1, 6}, {389, 0x57, 0, 53}, {-6, 0x40, 1, 24}, {-7, 0x3E, 1, 12}, {-8, 0x3F,
+    1, 42}, {-9, 0x52, 1, 38}, {-10, 0x58, 1, 59}, {-11, 0x41, 1, 45}, {-12, 0x41,
+    1, 48}, {0, 0, 0, 0}};
+Unk80800CB4 D_80800CB4_cothemedll[32] = {{214, 1}, {423, 17}, {422, 22}, {424, 18}, {425, 19}, {244, 5}, {246, 5}, {247,
+    5}, {250, 5}, {252, 5}, {248, 6}, {231, 7}, {241, 8}, {294, 11}, {293, 10}, {385,
+    9}, {386, 9}, {187, 13}, {184, 14}, {198, 12}, {200, 12}, {201, 12}, {302, 12},
+    {303, 12}, {304, 12}, {295, 20}, {384, 12}, {301, 23}, {349, 21}, {322, 15},
+    {341, 16}, {-1, 0}};
+Unk80800D34 D_80800D34_cothemedll[15] = {{208, -6, 1262}, {208, -7, 1261}, {208, -8, 1263}, {208, -9, 1264}, {208, -10, 1267},
+    {208, -11, 1266}, {208, -12, 1265}, {289, -6, 1262}, {289, -7, 1261}, {289, -8,
+    1263}, {289, -9, 1264}, {289, -10, 1267}, {289, -11, 1266}, {289, -12, 1265},
+    {0, 0, 0}};
 
-// Returns the index of the theme entry for a map, after applying flag-based map overrides.
-s32 func_80800000_cothemedll(map)
-s32 map;
+s32 func_80800000_cothemedll(s32 arg0)
 {
     s32 i;
-    s32 resolved_map;
+    s32 map;
 
-    resolved_map = map;
-    for (i = 0; D_80800D34_cothemedll[i].map != 0; i++) {
-        if (resolved_map == D_80800D34_cothemedll[i].map &&
-            flag_getValue(D_80800D34_cothemedll[i].unk_4)) {
-            resolved_map = D_80800D34_cothemedll[i].unk_2;
+    map = arg0;
+    for (i = 0; D_80800D34_cothemedll[i].map != 0; i++)
+    {
+        if (map == D_80800D34_cothemedll[i].map && flag_getValue(D_80800D34_cothemedll[i].flag))
+        {
+            map = D_80800D34_cothemedll[i].newMap;
         }
     }
-    for (i = 0; D_80800730_cothemedll[i].map != 0; i++) {
-        if (resolved_map == D_80800730_cothemedll[i].map) {
+    for (i = 0; D_80800730_cothemedll[i].map != 0; i++)
+    {
+        if (map == D_80800730_cothemedll[i].map)
+        {
             return i;
         }
     }
@@ -62,178 +97,188 @@ s32 map;
 
 void cothemedll_entrypoint_0(s32 map)
 {
-    s32 track;
-    if (!func_800FE890()) {
-        track = ((ThemeEnt *) D_80800732_cothemedll)[func_80800000_cothemedll(map)].track_flags >> 2;
-        if (track != -1) {
-            func_80016DA0(track, 1);
+    s32 id;
+
+    if (func_800FE890() == 0)
+    {
+        id = D_80800730_cothemedll[func_80800000_cothemedll(map)].unk2_15;
+        if (id != -1)
+        {
+            func_80016DA0(id, 1);
         }
     }
 }
 
-int cothemedll_entrypoint_1()
+s16 cothemedll_entrypoint_1(s32 map)
 {
-    int theme_idx;
-    int idx;
-    // Matching: the redundant masks, comma expressions and temporaries are needed for the match.
-    theme_idx =
-        (((((0, func_80800000_cothemedll()) * 3) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) &
-         0xFFFFFFFFFFFFFFFF) &
-        (0, 0xFFFFFFFFFFFFFFFF);
-    idx = (theme_idx & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF;
-    return D_80800734_cothemedll[idx & 0xFFFFFFFFFFFFFFFF];
+    return D_80800730_cothemedll[func_80800000_cothemedll(map)].unk4;
 }
 
-void cothemedll_entrypoint_2(void *state, s32 map)
+void cothemedll_entrypoint_2(Unk801359C0* arg0, s32 map)
 {
-    s32 track;
+    s32 id;
+    s32 i;
 
-    if (!func_800FE890(state)) {
-        track = func_80800000_cothemedll(map);
-        track = D_80800732_cothemedll[track].track_flags >> 2;
-        if (track != -1) {
-            if (func_800FCCD4(track))
-                func_800FC74C(track);
-            func_80016DF8(track);
+    if (func_800FE890() == 0)
+    {
+        id = D_80800730_cothemedll[func_80800000_cothemedll(map)].unk2_15;
+        if (id != -1)
+        {
+            if (func_800FCCD4(id))
+            {
+                func_800FC74C(id);
+            }
+            func_80016DF8(id);
         }
     }
-    if (!func_800DA9E4(0x674, 0))
+    if (func_800DA9E4(FLAG2_674_UNK, 0) == 0)
+    {
         func_800FDC28(0);
-    if (!func_800DA9E4(0x675, 0)) {
-        for (track = 0; track < 2; track++)
-            func_800FEDC4(track, 0, 1.0f, 0.0f);
     }
-    *((u8 *) state + 0x41) = 1;
+    if (func_800DA9E4(FLAG2_675_UNK, 0) == 0)
+    {
+        for (i = 0; i < 2; i++)
+        {
+            func_800FEDC4(i, 0, 1.0f, 0.0f);
+        }
+    }
+    arg0->unk41 = TRUE;
 }
 
-void cothemedll_entrypoint_3(u8 *state)
+void cothemedll_entrypoint_3(Unk801359C0* arg0)
 {
     s32 map;
-    s32 theme_idx;
+    s32 index;
     s32 i;
-    u8 *theme;
 
     map = map_getCurrent();
-    theme_idx = func_80800000_cothemedll(map);
-    state[0x41] = 0;
-    *(s32 *) (state + 0x28) = -1;
-    *(s32 *) (state + 0x2C) = -1;
-    state[0x10] = 0xFF;
-    state[0x11] = 0xFF;
-    if (func_800FE890() != 2) {
-        *(s32 *) (state + 0x1C) = 0;
-        *(s16 *) (state + 0x22) = 0;
-        *(s16 *) (state + 0x20) = 0;
-        state[0x12] = 0;
-        state[0x13] = 0;
-        state[0x14] = 1;
-        state[0x15] = 1;
-        *(f32 *) (state + 4) = 1.0f;
-        if (state[0x16]) {
-            theme = (u8 *) D_80800730_cothemedll + theme_idx * 6;
-            *(s16 *) (state + 0xC) = *(u16 *) (theme + 2) & 3;
-            *(s16 *) (state + 8) = *(s16 *) (theme + 2) >> 2;
-            if (*(s16 *) (state + 8) != -1) {
-                *(s16 *) (state + 0xA) = func_80017764(*(s16 *) (state + 8));
-            } else {
-                *(s16 *) (state + 0xA) = 0x4E20;
+    index = func_80800000_cothemedll(map);
+    arg0->unk41 = FALSE;
+    arg0->unk28 = -1;
+    arg0->unk2C = -1;
+    arg0->unk10 = 0xFF;
+    arg0->unk11 = 0xFF;
+    if (func_800FE890() != 2)
+    {
+        arg0->unk1C = 0;
+        arg0->unk22 = 0;
+        arg0->unk20 = 0;
+        arg0->unk12 = 0;
+        arg0->unk13 = 0;
+        arg0->unk14 = 1;
+        arg0->unk15 = 1;
+        arg0->unk4 = 1.0f;
+        if (arg0->unk16)
+        {
+            arg0->unkC = D_80800730_cothemedll[index].unk2_1;
+            arg0->unk8 = D_80800730_cothemedll[index].unk2_15;
+            if (arg0->unk8 != -1)
+            {
+                arg0->unkA = func_80017764(arg0->unk8);
             }
-            *(s16 *) (state + 0x24) = 0;
-            for (i = 0; ((s16(*)[2]) D_80800CB4_cothemedll)[i][0] != -1; i++) {
-                if (map == ((s16(*)[2]) D_80800CB4_cothemedll)[i][0]) {
-                    *(s16 *) (state + 0x20) = ((s16(*)[2]) D_80800CB4_cothemedll)[i][1];
+            else
+            {
+                arg0->unkA = 20000;
+            }
+            arg0->unk24 = 0;
+            for (i = 0; D_80800CB4_cothemedll[i].map != -1; i++)
+            {
+                if (map == D_80800CB4_cothemedll[i].map)
+                {
+                    arg0->unk20 = D_80800CB4_cothemedll[i].unk2;
                 }
             }
         }
     }
 }
 
-// Keeps the music running when moving between the MT and HFP kickball maps.
-void func_80800388_cothemedll(new_map) s32 new_map;
+void func_80800388_cothemedll(s32 prevMap)
 {
-    s32 cur_map;
-
-    cur_map = map_getCurrent();
-
-switch (cur_map) {
-    case 0xB8:
-    case 0xBB:
-    case 0xC6:
-    case 0xC8:
-    case 0xC9:
-        switch (new_map) {
-            case 0xB8:
-            case 0xBB:
-            case 0xC6:
-            case 0xC8:
-            case 0xC9:
-                func_800FE870();
-        }
-        break;
-    case 0x127:
-    case 0x12D:
-    case 0x12E:
-    case 0x12F:
-    case 0x130:
-        switch (new_map) {
-            case 0x127:
-            case 0x12D:
-            case 0x12E:
-            case 0x12F:
-            case 0x130:
-                func_800FE870();
-        }
+    switch (map_getCurrent())
+    {
+        case MAP_B8_MT_MAYAHEM_TEMPLE:
+        case MAP_BB_MT_KICKBALL_STADIUM:
+        case MAP_C6_MT_KICKBALL_1:
+        case MAP_C8_MT_KICKBALL_2:
+        case MAP_C9_MT_KICKBALL_3:
+            switch (prevMap)
+            {
+                case MAP_B8_MT_MAYAHEM_TEMPLE:
+                case MAP_BB_MT_KICKBALL_STADIUM:
+                case MAP_C6_MT_KICKBALL_1:
+                case MAP_C8_MT_KICKBALL_2:
+                case MAP_C9_MT_KICKBALL_3:
+                    func_800FE870();
+                    break;
+            }
+            break;
+        case MAP_127_HP_LAVA_SIDE:
+        case MAP_12D_HP_KICKBALL_LOBBY:
+        case MAP_12E_HP_KICKBALL_1:
+        case MAP_12F_HP_KICKBALL_2:
+        case MAP_130_HP_KICKBALL_3:
+            switch (prevMap)
+            {
+                case MAP_127_HP_LAVA_SIDE:
+                case MAP_12D_HP_KICKBALL_LOBBY:
+                case MAP_12E_HP_KICKBALL_1:
+                case MAP_12F_HP_KICKBALL_2:
+                case MAP_130_HP_KICKBALL_3:
+                    func_800FE870();
+                    break;
+            }
+            break;
+    }
 }
 
-}
-
-void cothemedll_entrypoint_4(ThemeTransition *state, s32 new_map)
+void cothemedll_entrypoint_4(Unk801359C0* arg0, s32 prevMap)
 {
-    s32 track;
+    s32 id;
 
-    state->unk_12 = 1;
-    if (!flag_getValue(0x674))
+    arg0->unk12 = 1;
+    if (flag_getValue(FLAG2_674_UNK) == 0)
+    {
         func_800FDC28(0);
-    func_80800388_cothemedll(new_map);
-
-if (!func_800FE890()) {
-    track = D_80800732_cothemedll[func_80800000_cothemedll(new_map)].track_flags >> 2;
-    if (track != state->track || state->unk_41) {
-        func_800FC2C4(0, 0x7D0);
-        func_800FE3EC();
-    } else
-        state->keep_track = 1;
+    }
+    func_80800388_cothemedll(prevMap);
+    if (func_800FE890() == 0)
+    {
+        id = D_80800730_cothemedll[func_80800000_cothemedll(prevMap)].unk2_15;
+        if (id != arg0->unk8 || arg0->unk41)
+        {
+            func_800FC2C4(0, 2000);
+            func_800FE3EC();
+        }
+        else
+        {
+            arg0->unkE = TRUE;
+        }
+    }
+    arg0->unk41 = TRUE;
 }
 
-state->unk_41 = 1;
-}
-
-void func_80800524_cothemedll(u8 *state, s32 flag)
+void func_80800524_cothemedll(Unk801359C0* arg0, s32 arg1)
 {
-    s16 track;
-
-if (flag != 0) {
-    func_800FC884();
-}
-
-track = *(s16 *) (state + 8);
-
-if ((track != -1) && (func_800FCCD4(track) == 0)) {
-    func_800FE89C();
-}
-
+    if (arg1)
+    {
+        func_800FC884();
+    }
+    if (arg0->unk8 != -1 && !func_800FCCD4(arg0->unk8))
+    {
+        func_800FE89C();
+    }
 }
 
 void cothemedll_entrypoint_5(u8 *state, s32 unk_1, s32 unk_2)
 {
     if (unk_1 == 1) {
-        func_800FC348(-1, 0xFA0, 4, unk_2);
+        func_800FC348_4arg(-1, 0xFA0, 4, unk_2);
         func_800FECB8(2);
     }
 
 switch (unk_2) {
     case 1:
-        func_800FC348(0, 0xFA0, 4, unk_2);
+        func_800FC348_4arg(0, 0xFA0, 4, unk_2);
         func_800FEC60(2);
         return;
     case 0:;
@@ -250,74 +295,3 @@ switch (unk_2) {
 }
 
 }
-
-// TU-NOTE: the overlay .data is defined here in C (values taken from the ROM). Linker symbols in
-// undefined_syms.us.txt: D_80800732_cothemedll = D_80800730_cothemedll + 0x2,
-// D_80800734_cothemedll = D_80800730_cothemedll + 0x4.
-ThemeEntry D_80800730_cothemedll[235] = {
-    0xA1,  0x1ED, 0x0,   0xA2,  0x1ED, 0x0,   0xA3,  0x1ED, 0x0,   0xA4,  0x1ED, 0x0,   0xA5,
-    0x1ED, 0x0,   0xA6,  0x1ED, 0x0,   0xA7,  0x1ED, 0x0,   0x18B, 0x1F4, 0x0,   0x193, -0x4,
-    0x0,   0xA8,  0x1ED, 0x0,   0xA9,  0x1ED, 0x0,   0xAA,  0x1ED, 0x0,   0xAB,  0x1ED, 0x0,
-    0xAC,  0x1ED, 0x0,   0x18C, -0x4,  0x0,   0x18D, -0x4,  0x0,   0x194, -0x4,  0x0,   0x195,
-    -0x4,  0x0,   0x18E, -0x4,  0x0,   0x18F, -0x4,  0x0,   0x196, -0x4,  0x0,   0x197, -0x4,
-    0x0,   0x190, -0x4,  0x0,   0x198, -0x4,  0x0,   0x17E, -0x4,  0x0,   0x199, -0x4,  0x0,
-    0x191, -0x4,  0x0,   0x192, -0x4,  0x0,   0x19C, 0x208, 0x0,   0x19D, 0x208, 0x0,   0x167,
-    -0x4,  0x0,   0x168, -0x4,  0x0,   0x169, -0x4,  0x0,   0x16A, -0x4,  0x0,   0xAD,  0xD0,
-    0x0,   0xAE,  0xC9,  0x2,   0xAF,  0xC9,  0x1,   0x173, 0xCC,  0x0,   0x141, 0xC9,  0x2,
-    0x158, 0x19C, 0x0,   0xB8,  0xE5,  0x3,   0xB9,  0xE5,  0x3,   0xBA,  0xE5,  0x6,   0xBB,
-    0xE5,  0x5,   0xC6,  0xE5,  0x8,   0xC8,  0xE5,  0x8,   0xC9,  0xE5,  0x8,   0xBC,  0xE5,
-    0x6,   0xC4,  0xE5,  0x3,   0xC5,  0xE5,  0x6,   0xB6,  0xDC,  0x0,   0xB7,  0x68,  0x0,
-    0x177, 0xE5,  0x6,   0x178, 0xE5,  0x6,   0x179, 0xE5,  0x6,   0x17A, 0xE5,  0x6,   0x17F,
-    0xE5,  0x8,   0xC7,  0xF9,  0xB,   0xCA,  0xF9,  0xC,   0xCB,  0xF9,  0xE,   0xCC,  0xF9,
-    0xC,   0xCD,  0xF9,  0xC,   0xCE,  0xF9,  0xD,   0xCF,  0xF9,  0xD,   0xD0,  0xF9,  0xE,
-    0xD1,  0xF9,  0xD,   0xD2,  0xF9,  0xC,   0xD3,  0xF9,  0xD,   0xD4,  0xF9,  0x11,  0xD7,
-    0xF9,  0xC,   0xD8,  0xF9,  0x11,  0xDA,  0xF9,  0xC,   0xDB,  0xF9,  0xC,   0xDC,  0x214,
-    0x45,  0x163, 0xF9,  0xC,   0xD9,  0x68,  0x0,   0xE9,  0xDC,  0x0,   0x121, 0xF9,  0xE,
-    0x16F, 0xF9,  0xB,   0x170, 0xF9,  0xB,   0xD6,  0x101, 0x13,  0x124, 0x101, 0x13,  0xD5,
-    0xDC,  0x0,   0xDD,  0x101, 0x1A,  0xDE,  0x101, 0x1A,  0xDF,  0x101, 0x1A,  0xE0,  0x101,
-    0x1A,  0x186, 0x101, 0x1A,  0xE1,  0x101, 0x14,  0x13B, 0x101, 0x14,  0xE2,  0x101, 0x1C,
-    0xE3,  0x101, 0x1C,  0xE4,  0x101, 0x1C,  0x17B, 0x101, 0x1C,  0xE5,  0x101, 0x1C,  0x17C,
-    0x101, 0x1C,  0xE6,  0x101, 0x16,  0x13C, 0x101, 0x16,  0xE7,  0x101, 0x18,  0xEA,  0x101,
-    0x18,  0xEB,  0x101, 0x18,  0xEC,  0x101, 0x18,  0xF9,  0x101, 0x17,  0x176, 0x68,  0x0,
-    0xED,  0x115, 0x1F,  0xEE,  0x115, 0x1F,  0xEF,  0x68,  0x0,   0xF1,  -0x4,  0x0,   0xF4,
-    0x115, 0x1D,  0xF6,  0x115, 0x1D,  0xF7,  0x115, 0x1D,  0xF8,  0x115, 0x1D,  0xFA,  0x115,
-    0x1D,  0xFC,  0x115, 0x1D,  0xFF,  0x115, 0x1F,  0x120, 0xDC,  0x0,   0x125, 0x115, 0x1D,
-    0x126, 0x115, 0x1D,  0x181, 0x115, 0x1D,  0x182, 0x115, 0x1D,  0x1A7, 0x115, 0x1D,  0x1A6,
-    0x115, 0x1D,  0x1A8, 0x115, 0x1D,  0x1A9, 0x115, 0x1D,  0x112, 0x149, 0x26,  0x113, 0x128,
-    0x0,   0x114, 0x149, 0x26,  0x115, 0x149, 0x27,  0x116, 0x149, 0x27,  0x117, 0x149, 0x27,
-    0x118, 0x149, 0x27,  0x119, 0x149, 0x27,  0x11A, 0x149, 0x26,  0x11B, 0x149, 0x27,  0x11E,
-    0xDC,  0x0,   0x122, 0xDC,  0x0,   0x123, 0x149, 0x27,  0x183, 0x149, 0x27,  0x171, 0x68,
-    0x0,   0x100, 0xFD,  0x29,  0x101, 0xFD,  0x2A,  0x102, 0xFD,  0x2A,  0x103, 0xFD,  0x2A,
-    0x104, 0xFD,  0x2B,  0x105, 0xFD,  0x2B,  0x106, 0xFD,  0x2A,  0x107, 0xFD,  0x2A,  0x108,
-    0xFD,  0x2A,  0x109, 0xFD,  0x2A,  0x10A, 0xFD,  0x2A,  0x10B, 0xFD,  0x2A,  0x10C, 0xFD,
-    0x2B,  0x10D, 0xFD,  0x2B,  0x10E, 0xFD,  0x2B,  0x10F, 0xFD,  0x2B,  0x110, 0xFD,  0x2B,
-    0x111, 0xFD,  0x2B,  0x11F, 0xDC,  0x0,   0x172, 0x68,  0x0,   0x17D, 0xFD,  0x2A,  0x162,
-    0x219, 0x0,   0x187, 0xFD,  0x2B,  0x127, 0x105, 0x2C,  0x128, 0x105, 0x2F,  0x129, 0x105,
-    0x2D,  0x12A, 0x105, 0x30,  0x12B, 0x105, 0x2D,  0x12C, 0x105, 0x30,  0x12D, 0x105, 0x2D,
-    0x131, 0x135, 0x0,   0x132, 0x105, 0x30,  0x133, 0x105, 0x2D,  0x134, 0x68,  0x0,   0x135,
-    0xDC,  0x0,   0x180, 0x104, 0x2D,  0x12E, 0x104, 0x2D,  0x12F, 0x104, 0x2D,  0x130, 0x104,
-    0x2D,  0x136, 0x15D, 0x32,  0x137, 0x15D, 0x35,  0x138, 0x15D, 0x36,  0x139, 0x15D, 0x36,
-    0x13A, 0x15D, 0x33,  0x13D, 0x15D, 0x34,  0x13E, 0x68,  0x0,   0x13F, 0x68,  0x0,   0x140,
-    0xDC,  0x0,   0x185, 0x15D, 0x35,  0x161, 0x15D, 0x32,  0x188, 0x15D, 0x36,  0x15D, 0x1D5,
-    0x39,  0x15E, 0x1D5, 0x3A,  0x15F, 0x1F9, 0x0,   0x160, 0x1D5, 0x3A,  0x189, 0x1F9, 0x0,
-    0x18A, 0x1D5, 0x39,  0x19A, 0x1D5, 0x39,  0x142, 0x165, 0x37,  0x143, 0x188, 0x0,   0x144,
-    0x171, 0x0,   0x19B, 0x175, 0x0,   0x145, 0x169, 0x0,   0x146, 0x169, 0x0,   0x147, 0x169,
-    0x0,   0x148, 0x169, 0x0,   0x149, 0x169, 0x0,   0x14A, 0x169, 0x0,   0x14B, 0x169, 0x0,
-    0x14C, 0x169, 0x0,   0x14D, 0x169, 0x0,   0x14E, 0x169, 0x0,   0x14F, 0x161, 0x3B,  0x152,
-    0x161, 0x3B,  0x154, 0x161, 0x3B,  0x155, 0x161, 0x3B,  0x15A, 0x161, 0x3B,  0x15C, 0x161,
-    0x3B,  0x150, 0x1FC, 0x0,   0x151, 0x179, 0x0,   0x153, 0x17D, 0x0,   0x157, 0xDC,  0x0,
-    0x156, 0x68,  0x0,   0x15B, 0xC9,  0x2,   0x164, 0x219, 0x0,   0x165, 0x214, 0x45,  0x166,
-    0xE5,  0x6,   0x185, 0x15C, 0x35,  -0x6,  0x101, 0x18,  -0x7,  0xF9,  0xC,   -0x8,  0xFD,
-    0x2A,  -0x9,  0x149, 0x26,  -0xA,  0x161, 0x3B,  -0xB,  0x105, 0x2D,  -0xC,  0x105, 0x30,
-    0x0,   0x0,   0x0};
-s16 D_80800CB4_cothemedll[64] = {
-    0xD6,  0x1,  0x1A7, 0x11, 0x1A6, 0x16,  0x1A8, 0x12,  0x1A9, 0x13,  0xF4, 0x5,   0xF6,
-    0x5,   0xF7, 0x5,   0xFA, 0x5,   0xFC,  0x5,   0xF8,  0x6,   0xE7,  0x7,  0xF1,  0x8,
-    0x126, 0xB,  0x125, 0xA,  0x181, 0x9,   0x182, 0x9,   0xBB,  0xD,   0xB8, 0xE,   0xC6,
-    0xC,   0xC8, 0xC,   0xC9, 0xC,   0x12E, 0xC,   0x12F, 0xC,   0x130, 0xC,  0x127, 0x14,
-    0x180, 0xC,  0x12D, 0x17, 0x15D, 0x15,  0x142, 0xF,   0x155, 0x10,  -0x1, 0x0};
-ThemeEntry D_80800D34_cothemedll[15] = {0xD0,  -0x6, 0x4EE, 0xD0,  -0x7, 0x4ED, 0xD0,  -0x8, 0x4EF,
-                                        0xD0,  -0x9, 0x4F0, 0xD0,  -0xA, 0x4F3, 0xD0,  -0xB, 0x4F2,
-                                        0xD0,  -0xC, 0x4F1, 0x121, -0x6, 0x4EE, 0x121, -0x7, 0x4ED,
-                                        0x121, -0x8, 0x4EF, 0x121, -0x9, 0x4F0, 0x121, -0xA, 0x4F3,
-                                        0x121, -0xB, 0x4F2, 0x121, -0xC, 0x4F1, 0x0,   0x0,  0x0};

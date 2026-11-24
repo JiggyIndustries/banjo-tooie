@@ -1,44 +1,37 @@
-// Probably the world-unlock cutscene actor (spawned with message 0x49 and a world index): flies a
-// giant jiggy to the world's entrance with camera, rumble and sound, shrinks it into the door,
-// then sends 'open' (7) to that world's entrance actor and ends the cutscene.
-#include "common.h"
-extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
+#include "ch/worlddoors.h"
 
-extern s32 D_80800990_chworlddoors[];
-extern s32 _sujiggy_entrypoint_22(s32);
-extern s32 _gccubesearch_entrypoint_9(s32, s32 *, s32);
-extern s32 _gspropctrl_entrypoint_8(s32);
-extern void _gspropctrl_entrypoint_11(s32, f32 *);
-extern s32 _gspropctrl_entrypoint_12(s32);
-extern s32 _gspropctrl_entrypoint_13(s32);
-extern void func_800F18FC(f32 *, f32 *, f32 *);
-extern void func_800EEBF0(f32 *, f32 *, f32);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern int D_80800A04_chworlddoors[];
-extern u8 D_808009D8_chworlddoors[];
-extern u8 D_808009E8_chworlddoors[];
-extern f32 _capod_entrypoint_18(void);
-extern s32 func_800E15CC(s32, f32, f32);
-extern void func_800E13F0(s32, f32);
-extern void func_80018820(s32, f32, f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
-extern void ml_vec3f_copy();
-extern u8 D_808009F8_chworlddoors[];
-extern f32 func_80103EAC(Actor *);
-extern void func_800DE498(s32, void *, void *, f32, s32, s32);
+typedef struct {
+    /* 0x18 */ f32 unk0[3];
+    /* 0x24 */ s32 unkC;
+    /* 0x28 */ f32 unk10[3];
+    /* 0x34 */ u8 unk1C;
+} WorldDoorsData;
 
-// TU-NOTE: .data is defined in this C file; IDO schedules the functions differently otherwise.
+#define DOOR_DATA(a) ((WorldDoorsData*)((a)->actorData))
 
-// Draws the flying jiggy trail.
-void func_80800000_chworlddoors(u8 *actor)
+s32 func_80800068_chworlddoors(Actor *actor);
+void func_80800388_chworlddoors(Actor* arg0);
+void func_80800798_chworlddoors(Actor* arg0, GraphicsBuffers* arg1);
+void func_80800750_chworlddoors(Actor* arg0);
+s32 func_808006A8_chworlddoors(Actor* arg0, s32 msg, s32 arg2);
+
+s32 D_80800990_chworlddoors[18] = {0x1D09E5, 0x1BFCE0, 0xFDA8002D, 0x32003E8, 0xE0000, 0x280016, 0x10020022, 0x33004C,
+    0x9900E6, 0x150000, 0xCC002B, 0xC00180, 0x4004C, 0x70002, 0, 0xC3350000, 0xC3100000,
+    0xC30B0000};
+s32 D_808009D8_chworlddoors[4] = {0x130673, 0x200002, 0xA00D9, 0};
+u32 D_808009E8_chworlddoors[4] = {0x1304A9, 0x2001E, 0xA0100, 0};
+s32 D_808009F8_chworlddoors[3] = {255, 255, 255};
+ActorData D_80800A04_chworlddoors = {344, 1307, 0x966, 1, NULL, func_80800388_chworlddoors, func_80105834, func_80800798_chworlddoors,
+    0, 0, 0.0f, 0, 0, {{2, 4096}}, func_80800750_chworlddoors, func_80108ED0, 0,
+    0, NULL, func_80107C2C, {{-32704, 1026}}, func_808006A8_chworlddoors, 0, 0};
+
+void func_80800000_chworlddoors(Actor* arg0)
 {
-    f32 unk_0[3];
+    f32 pos[3];
 
-    ml_vec3f_copy(unk_0, actor + 0x28);
-    ml_translateAngleDist_3D(unk_0, *(f32 *) ((s8 *) actor + 0x44), *(f32 *) ((s8 *) actor + 0x48),
-                  -5e+01f);
-    func_800BBCB8(actor + 0x28, unk_0, 0x3F800000, 6, &D_80800990_chworlddoors);
+    ml_vec3f_copy(pos, DOOR_DATA(arg0)->unk10);
+    ml_translateAngleDist_3D(pos, arg0->rotation[0], arg0->rotation[1], -50.0f);
+    func_800BBCB8(DOOR_DATA(arg0)->unk10, pos, 1.0f, 6, D_80800990_chworlddoors);
 }
 
 // Finds the start/end props of the world entrance.
@@ -89,217 +82,184 @@ s32 func_80800068_chworlddoors(Actor *actor)
     return unk_0;
 }
 
-void func_80800214_chworlddoors(actor, state) void *actor;
-s32 state;
+void func_80800214_chworlddoors(Actor* arg0, s32 state)
 {
-    s32 unk_0;
-    float unk_1;
-    s32 unk_2;
+    s32 sp24;
 
     switch (state) {
         case 1:
-            unk_0 = func_80800068_chworlddoors(actor);
-            ml_vec3f_copy((s32 *) ((char *) actor + 0x4), (s32 *) ((char *) actor + 0x18));
-            unk_2 = *(s32 *) ((char *) actor + 0x0);
-            _capod_entrypoint_13(unk_2, unk_2, unk_0, 0x6830);
-            *(float *) ((char *) actor + 0x58) = 0.0f;
+            sp24 = func_80800068_chworlddoors(arg0);
+            ml_vec3f_copy(arg0->position, DOOR_DATA(arg0)->unk0);
+            _capod_entrypoint_13(arg0->unk0, arg0->unk0, sp24, 0x6830);
+            arg0->unk58 = 0.0f;
             break;
+
         case 2:
-            unk_1 = 1.0f;
-            *(s8 *) ((char *) actor + 0x34) = 0;
-            *(float *) ((char *) actor + 0x58) = unk_1;
+            DOOR_DATA(arg0)->unk1C = 0;
+            arg0->unk58 = 1.0f;
             break;
+
         case 3:
-            *(float *) ((char *) actor + 0x58) = 0.8f;
-            *(s8 *) ((char *) actor + 0x34) = 0;
+            arg0->unk58 = 0.8f;
+            DOOR_DATA(arg0)->unk1C = 0;
             func_800C3F48(0x7FFFFC90);
             break;
+
         case 4:
-            func_800E1720(*(s32 *) ((char *) actor + 0x24) - 1);
-            _subaddieaudioloop_entrypoint_2(actor);
-            *(float *) ((char *) actor + 0x58) = 2.0f;
-            func_8010A800(actor, 3);
+            func_800E1720(DOOR_DATA(arg0)->unkC - 1);
+            _subaddieaudioloop_entrypoint_2(arg0);
+            arg0->unk58 = 2.0f;
+            func_8010A800(arg0, 3);
             break;
+
         case 5:
-            event_sendToActorsOfType(_sujiggy_entrypoint_23((u32) *(u8 *) ((char *) actor + 0x79) >> 4), 7,
-                          (s32) *(float *) ((char *) actor + 0x50));
-            *(float *) ((char *) actor + 0x58) = *(float *) ((char *) actor + 0x50);
+            event_sendToActorsOfType(_sujiggy_entrypoint_23(arg0->unk79_4), 7, arg0->unk50);
+            arg0->unk58 = arg0->unk50;
             break;
+
         case 6:
-            if ((((u32) *(u8 *) ((char *) actor + 0x79) >> 4) == 0)) {
-                *(s32 *) ((char *) actor + 0x24) = func_800E15CC(2, 5e+01f, 0.5f);
+            if (arg0->unk79_4 == 0) {
+                DOOR_DATA(arg0)->unkC = func_800E15CC(2, 50.0f, 0.5f);
                 func_80018820(0, 1.0f, 0.4f);
             }
-            *(float *) ((char *) actor + 0x58) = *(float *) ((char *) actor + 0x54);
+            arg0->unk58 = arg0->unk54;
+            break;
     }
-    func_80101FDC(actor, state);
+    func_80101FDC(arg0, state);
 }
 
-// Update: runs the cutscene phases (fly, shrink, open, end).
-void func_80800388_chworlddoors(Actor *actor)
+void func_80800388_chworlddoors(Actor* arg0)
 {
-    f32 unk_0;
+    f32 t;
 
-    switch (actor->unk70_10) {
+    switch (arg0->unk70_10) {
         case 1:
-            unk_0 = _capod_entrypoint_18();
-            if (unk_0 < 0.1f) {
-                unk_0 = 0.1f;
+            t = _capod_entrypoint_18();
+            if (t < 0.1f) {
+                t = 0.1f;
             }
-            if (actor->actorData[3] == 0) {
-                actor->actorData[3] = func_800E15CC(0, 0.0f, 1.0f) + 1;
+            if (DOOR_DATA(arg0)->unkC == 0) {
+                DOOR_DATA(arg0)->unkC = func_800E15CC(0, 0.0f, 1.0f) + 1;
             }
-            func_800E13F0(actor->actorData[3] - 1, unk_0 * 10.0f);
-            _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_808009E8_chworlddoors);
-            func_800C4B70((s32) (24000.0f * unk_0));
-            func_80018820(0, unk_0, 0.1f);
+            func_800E13F0(DOOR_DATA(arg0)->unkC - 1, t * 10.0f);
+            _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808009E8_chworlddoors);
+            func_800C4B70(24000.0f * t);
+            func_80018820(0, t, 0.1f);
             break;
+
         case 2:
-            _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_808009E8_chworlddoors);
+            _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808009E8_chworlddoors);
             func_800C4B70(24000);
             func_80018820(0, 1.0f, 0.1f);
-            if (timer_reachedZero_dupe(&actor->unk58)) {
-                func_80800214_chworlddoors(actor, 3);
-                ml_vec3f_copy(actor->position, (f32 *) &actor->actorData[4]);
+            if (timer_reachedZero_dupe(&arg0->unk58)) {
+                func_80800214_chworlddoors(arg0, 3);
+                ml_vec3f_copy(arg0->position, DOOR_DATA(arg0)->unk10);
             } else {
-                func_800EFE50(actor->position, (f32 *) actor->actorData,
-                              (f32 *) &actor->actorData[4],
-                              ml_map_f(actor->unk58, 1.0f, 0.0f, 0.0f, 1.0f));
+                func_800EFE50(arg0->position, DOOR_DATA(arg0)->unk0, DOOR_DATA(arg0)->unk10, ml_map_f(arg0->unk58, 1.0f, 0.0f, 0.0f, 1.0f));
             }
-            *(u8 *) &actor->actorData[7] = _subaddieaudioloop_entrypoint_7(
-                *(u8 *) &actor->actorData[7], actor->position, 1, D_808009D8_chworlddoors, 0);
+            DOOR_DATA(arg0)->unk1C = _subaddieaudioloop_entrypoint_7(DOOR_DATA(arg0)->unk1C, arg0->position, 1, D_808009D8_chworlddoors, 0);
             break;
+
         case 3:
-            if (timer_reachedZero_dupe(&actor->unk58)) {
-                func_80800214_chworlddoors(actor, 4);
-                *(u8 *) &actor->actorData[7] =
-                    _subaddieaudioloop_entrypoint_3(*(u8 *) &actor->actorData[7]);
-                _subaddieaudioloop_entrypoint_2(actor);
+            if (timer_reachedZero_dupe(&arg0->unk58)) {
+                func_80800214_chworlddoors(arg0, 4);
+                DOOR_DATA(arg0)->unk1C = _subaddieaudioloop_entrypoint_3(DOOR_DATA(arg0)->unk1C);
+                _subaddieaudioloop_entrypoint_2(arg0);
             } else {
-                _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
-                                                D_808009E8_chworlddoors);
+                _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808009E8_chworlddoors);
                 func_800C4B70(24000);
                 func_80018820(0, 1.0f, 0.1f);
-                func_80800000_chworlddoors(actor);
-                actor->scale = ml_map_f(actor->unk58, 0.8f, 0.0f, 1.0f, 0.001f);
-                *(u8 *) &actor->actorData[7] = _subaddieaudioloop_entrypoint_7(
-                    *(u8 *) &actor->actorData[7], actor->position, 1, D_808009D8_chworlddoors,
-                    0);
-                _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
-                                                D_808009E8_chworlddoors);
+                func_80800000_chworlddoors(arg0);
+                arg0->scale = ml_map_f(arg0->unk58, 0.8f, 0.0f, 1.0f, 0.001f);
+                DOOR_DATA(arg0)->unk1C = _subaddieaudioloop_entrypoint_7(DOOR_DATA(arg0)->unk1C, arg0->position, 1, D_808009D8_chworlddoors, 0);
+                _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808009E8_chworlddoors);
                 func_800C4B70(24000);
             }
             break;
+
         case 4:
-            if (timer_reachedZero_dupe(&actor->unk58)) {
-                func_80800214_chworlddoors(actor, 5);
+            if (timer_reachedZero_dupe(&arg0->unk58)) {
+                func_80800214_chworlddoors(arg0, 5);
             }
             break;
+
         case 5:
-            if (timer_reachedZero_dupe(&actor->unk58)) {
-                func_80800214_chworlddoors(actor, 6);
+            if (timer_reachedZero_dupe(&arg0->unk58)) {
+                func_80800214_chworlddoors(arg0, 6);
             }
             break;
+
         case 6:
-            if (timer_reachedZero_dupe(&actor->unk58)) {
+            if (timer_reachedZero_dupe(&arg0->unk58)) {
                 _glcutDll_entrypoint_17();
             }
+            break;
     }
 }
 
-// Message 0x49 starts the cutscene for world 0x7A..0x83.
-s32 func_808006A8_chworlddoors(Actor *actor, s32 msg, s32 value)
+s32 func_808006A8_chworlddoors(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x49:
-            if (value >= 0x7A && value < 0x84) {
-                actor->unk79_4 = value - 0x7A;
-                func_8010A800(actor, 0);
-                func_80800214_chworlddoors(actor, 1);
-                return 1;
+            if (arg2 >= 0x7A && arg2 < 0x84) {
+                arg0->unk79_4 = arg2 - 0x7A;
+                func_8010A800(arg0, 0);
+                func_80800214_chworlddoors(arg0, 1);
+                return TRUE;
             }
-            actor_mark_delete(actor);
-            return 0;
+            actor_mark_delete(arg0);
+            return FALSE;
+
         case 0xB:
-            if (actor->unk70_10 == 1)
-                func_80800214_chworlddoors(actor, 2);
+            if (arg0->unk70_10 == 1) {
+                func_80800214_chworlddoors(arg0, 2);
+            }
             return 3;
     }
-    return 0;
+    return FALSE;
 }
 
-int func_80800750_chworlddoors(Actor *actor)
+void func_80800750_chworlddoors(Actor* arg0)
 {
-    if (*(s32 *) ((char *) actor + 0x24) != 0) {
-        func_800E1720(*(s32 *) ((char *) actor + 0x24) - 1);
+    if (DOOR_DATA(arg0)->unkC != 0) {
+        func_800E1720(DOOR_DATA(arg0)->unkC - 1);
     }
-    if (*(u8 *) ((char *) actor + 0x5F) != 0) {
-        _subaddieaudioloop_entrypoint_2(actor);
+    if (arg0->unk5F) {
+        _subaddieaudioloop_entrypoint_2(arg0);
     }
 }
 
-void func_80800798_chworlddoors(Actor *actor, s32 gfx)
+void func_80800798_chworlddoors(Actor* arg0, GraphicsBuffers* arg1)
 {
-    f32 prev_pos[3];
-    f32 unk_0;
+    f32 pos[3];
+    f32 scale;
     s32 alpha;
-    f32 unk_1;
-    ml_vec3f_copy(prev_pos, actor->position);
-    ml_translateAngleDist_3D(actor->position, actor->rotation[0], actor->rotation[1],
-                  func_80103EAC(actor));
-    switch (actor->unk70_10) {
+    s32 pad;
+
+    ml_vec3f_copy(pos, arg0->position);
+    ml_translateAngleDist_3D(arg0->position, arg0->rotation[0], arg0->rotation[1], func_80103EAC(arg0));
+    switch (arg0->unk70_10) {
         case 3:
-            unk_0 = ml_map_f(actor->unk58, 0.8f, 0.0f, 0.0001f, 20.0f);
-            alpha = ml_map_f(actor->unk58, 0.8f, 0.0f, 0.0f, 255.0f);
+            scale = ml_map_f(arg0->unk58, 0.8f, 0.0f, 0.0001f, 20.0f);
+            alpha = ml_map_f(arg0->unk58, 0.8f, 0.0f, 0.0f, 255.0f);
             func_800DF830(0);
-            func_800DE498(gfx, (u8 *) actor + 0x28, actor->rotation, unk_0, 0,
-                          asset_load(0x8CB));
-            func_80101870(actor, gfx);
-            func_800B99CC(gfx, alpha, D_808009F8_chworlddoors);
+            func_800DE498(arg1, DOOR_DATA(arg0)->unk10, arg0->rotation, scale, NULL, asset_load(0x8CB));
+            func_80101870(arg0, arg1);
+            func_800B99CC(arg1, alpha, D_808009F8_chworlddoors);
             break;
+
         case 2:
-            func_80101870(actor, gfx);
+            func_80101870(arg0, arg1);
             break;
+
         case 4:
-            func_800B99CC(gfx, (s32) ml_map_f(actor->unk58, 2.0f, 0.0f, 255.0f, 0.0f),
-                          D_808009F8_chworlddoors);
+            func_800B99CC(arg1, ml_map_f(arg0->unk58, 2.0f, 0.0f, 255.0f, 0.0f), D_808009F8_chworlddoors);
+            break;
     }
-    ml_vec3f_copy(actor->position, prev_pos);
+    ml_vec3f_copy(arg0->position, pos);
 }
 
-int chworlddoors_entrypoint_0()
+ActorData* chworlddoors_entrypoint_0()
 {
     return &D_80800A04_chworlddoors;
 }
-
-extern void func_80105834();
-extern void func_80108ED0();
-extern void func_80107C2C();
-s32 D_80800990_chworlddoors[18] = {0x1D09E5,    0x1BFCE0,    -0x257FFD3, 0x32003E8, 0xE0000,
-                                   0x280016,    0x10020022,  0x33004C,   0x9900E6,  0x150000,
-                                   0xCC002B,    0xC00180,    0x4004C,    0x70002,   0x0,
-                                   -0x3CCB0000, -0x3CF00000, -0x3CF50000};
-u8 D_808009D8_chworlddoors[16] = {0x0, 0x13, 0x6, 0x73, 0x0, 0x20, 0x0, 0x2,
-                                  0x0, 0xA,  0x0, 0xD9, 0x0, 0x0,  0x0, 0x0};
-u8 D_808009E8_chworlddoors[16] = {0x0, 0x13, 0x4, 0xA9, 0x0, 0x2, 0x0, 0x1E,
-                                  0x0, 0xA,  0x1, 0x0,  0x0, 0x0, 0x0, 0x0};
-u8 D_808009F8_chworlddoors[12] = {0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0xFF};
-int D_80800A04_chworlddoors[19] = {0x158051B,
-                                   0x9660001,
-                                   0x0,
-                                   (u32) func_80800388_chworlddoors,
-                                   (u32) func_80105834,
-                                   (u32) func_80800798_chworlddoors,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x21000,
-                                   (u32) func_80800750_chworlddoors,
-                                   (u32) func_80108ED0,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_80107C2C,
-                                   -0x7FBFFBFE,
-                                   (u32) func_808006A8_chworlddoors,
-                                   0x0,
-                                   0x0};

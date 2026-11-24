@@ -1,169 +1,145 @@
-// Controller of the Jinjo family return cutscene: in Jinjo Village it frames the family's house,
-// inside a family house it plays the thank-you dialog and spawns the returning Jinjos.
-#include "common.h"
+#include "ch/jinjovillagecamera1.h"
 
-extern u8 D_80800470_chjinjovillagecamera1[];
-extern u8 D_8080047C_chjinjovillagecamera1[];
-extern u8 D_80800488_chjinjovillagecamera1[];
-extern int D_80800494_chjinjovillagecamera1[];
+void func_808003C0_chjinjovillagecamera1(Actor* arg0);
+void func_80800310_chjinjovillagecamera1(Actor* arg0);
+s32 func_80800078_chjinjovillagecamera1(Actor* arg0, s32 msg, s32 arg2);
 
-// Dialog callback: ends the cutscene or switches the camera pod state.
-void func_80800000_chjinjovillagecamera1(Actor *actor, s32 msg, s32 data)
+u8 D_80800470_chjinjovillagecamera1[12] = {0x10, 0x18, 0, 0x16, 0xD, 6, 3, 0xA, 0x13, 0, 0, 0};
+u8 D_8080047C_chjinjovillagecamera1[12] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 D_80800488_chjinjovillagecamera1[12] = {4, 5, 1, 9, 6, 8, 3, 7, 2, 0, 0, 0};
+ActorData D_80800494_chjinjovillagecamera1 = {344, 1166, 0, 1, NULL, func_808003C0_chjinjovillagecamera1, func_80105834, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{8, 1028}}, NULL, NULL, 0, 0, func_80800310_chjinjovillagecamera1,
+    func_80107C2C, {{-32768, 8194}}, func_80800078_chjinjovillagecamera1, 0, 0};
+
+void func_80800000_chjinjovillagecamera1(Actor* arg0, s32 textId, s32 arg2)
 {
-    switch (msg) {
+    switch (textId) {
         case 0x1522:
             _glcutDll_entrypoint_17();
-            return;
+            break;
+
         case 0x1523:
         case 0x1524:
         case 0x1565:
-            func_80101FDC(actor, 2);
-            actor->unk58 = 1.5f;
+            func_80101FDC(arg0, 2);
+            arg0->unk58 = 1.5f;
+            break;
     }
 }
 
-// Message 0xB: start cutscene. 0x49: play thank-you dialog. 0x2E: forward to the dialog handler above.
-int func_80800078_chjinjovillagecamera1(Actor *actor, s32 msg, s32 data)
+s32 func_80800078_chjinjovillagecamera1(Actor* arg0, s32 msg, s32 arg2)
 {
-    s32 family;
-    s32 unk_1;
-    s32 family_id;
-    s32 returned;
-    s32 dialog_id;
-    s32 total;
+    s32 color;
+    s32 jinjo;
+    s32 index;
+    s32 pad;
+    s32 textId;
+    s32 collected;
+
     switch (msg) {
         case 0xB:
-            family = flag_getMultipleValue(0x6D0, 4);
-            if (map_getCurrent() == 0x142) {
-                unk_1 = _chjinjo_entrypoint_3(family);
-                _glcutDll_entrypoint_24(unk_1, _glcutDll_entrypoint_9(), 0x84);
+            color = flag_getMultipleValue(FLAG2_6D0_UNK, 4);
+            if (map_getCurrent() == MAP_142_JV_JINJO_VILLAGE) {
+                jinjo = _chjinjo_entrypoint_3(color);
+                _glcutDll_entrypoint_24(jinjo, _glcutDll_entrypoint_9(), 0x84);
                 return 3;
             }
-            if (data == D_8080047C_chjinjovillagecamera1[family])
-                flag_setValueTrue(0x39E);
+            if (arg2 == D_8080047C_chjinjovillagecamera1[color]) {
+                flag_setValueTrue(FLAG_39E_FTT_COMPLETE_JINJO_FAMILY_UNK);
+            }
             return 3;
+
         case 0x49:
-            family_id = flag_getMultipleValue(0x6D0, 4);
-            if (!_glcutDll_entrypoint_19(0x84))
-                return 0;
-            if (map_getCurrent() == 0x142)
-                _capod_entrypoint_13(actor->unk0, 0, D_80800470_chjinjovillagecamera1[family_id],
-                                     0x810);
-            else {
-                _capod_entrypoint_13(actor->unk0, 0, D_8080047C_chjinjovillagecamera1[family_id],
-                                     0x2830);
-                if (!func_800DA9E4(0x43C, 1)) {
-                    total = collectable_getNumJinjoCollectedColor(family_id);
-                    returned = func_800D129C(family_id);
-                    if (returned == total) {
-                        flag_setValueTrue(0x43D);
-                        _subaddiedialog_entrypoint_11(actor->unk0, 0x1524, 4, 0,
-                                                      _chjinjo_entrypoint_0(family_id));
-                    } else
-                        _subaddiedialog_entrypoint_11(actor->unk0, 0x1522, 4, 0,
-                                                      _chjinjo_entrypoint_0(family_id));
-                } else if (!func_800DA9E4(0x43D, 1)) {
-                    dialog_id = family_id == 0 ? 0x1565 : 0x1523;
-                    _subaddiedialog_entrypoint_11(actor->unk0, dialog_id, 4, 0,
-                                                  _chjinjo_entrypoint_0(family_id));
+            index = flag_getMultipleValue(FLAG2_6D0_UNK, 4);
+            if (!_glcutDll_entrypoint_19(0x84)) {
+                return FALSE;
+            }
+            if (map_getCurrent() == MAP_142_JV_JINJO_VILLAGE) {
+                _capod_entrypoint_13(arg0->unk0, NULL, D_80800470_chjinjovillagecamera1[index], 0x810);
+                return TRUE;
+            }
+            _capod_entrypoint_13(arg0->unk0, NULL, D_8080047C_chjinjovillagecamera1[index], 0x2830);
+            if (!func_800DA9E4(FLAG_43C_UNK, 1)) {
+                collected = collectable_getNumJinjoCollectedColor(index);
+                if (collected == func_800D129C(index)) {
+                    flag_setValueTrue(FLAG_43D_FTT_COMPLETE_JINJO_FAMILY);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x1524, 4, NULL, _chjinjo_entrypoint_0(index));
+                    return TRUE;
                 }
+                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1522, 4, NULL, _chjinjo_entrypoint_0(index));
+                return TRUE;
+            }
+            if (!func_800DA9E4(FLAG_43D_FTT_COMPLETE_JINJO_FAMILY, 1)) {
+                textId = (index == 0) ? 0x1565 : 0x1523;
+                _subaddiedialog_entrypoint_11(arg0->unk0, textId, 4, NULL, _chjinjo_entrypoint_0(index));
+                return TRUE;
             }
             break;
+
         case 0x2E:
-            func_80800000_chjinjovillagecamera1(actor, ((s16 *) &data)[0],
-                                                ((s16 *) &data)[1]);
-            break;
+            func_80800000_chjinjovillagecamera1(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
+            return TRUE;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_808002BC_chjinjovillagecamera1(unused) s32 unused;
+void func_808002BC_chjinjovillagecamera1(Actor* arg0)
 {
-    s32 family;
-    family = _chjinjo_entrypoint_2(-1);
-    if (family != -1) {
+    s32 color;
+
+    color = _chjinjo_entrypoint_2(-1);
+    if (color != -1) {
         func_800BF744(9, 0);
-        func_800BF744(D_80800488_chjinjovillagecamera1[family], 1);
+        func_800BF744(D_80800488_chjinjovillagecamera1[color], 1);
     }
 }
 
-int func_80800310_chjinjovillagecamera1()
+void func_80800310_chjinjovillagecamera1(Actor* arg0)
 {
-    s32 family;
+    s32 color;
+    s32 collected;
     s32 total;
-    s32 returned;
-    s32 all_returned;
+    s32 complete;
 
-    func_808002BC_chjinjovillagecamera1();
-    if (map_getCurrent() != 0x142) {
-        family = _chjinjo_entrypoint_2(-1);
-        total = collectable_getNumJinjoCollectedColor(family);
-        returned = func_800D129C(family);
-        all_returned = total == returned;
-        if (_glcutDll_entrypoint_19(0x84) != 0) {
-            if ((all_returned == 0) || (returned == 1)) {
+    func_808002BC_chjinjovillagecamera1(arg0);
+    if (map_getCurrent() != MAP_142_JV_JINJO_VILLAGE) {
+        color = _chjinjo_entrypoint_2(-1);
+        collected = collectable_getNumJinjoCollectedColor(color);
+        total = func_800D129C(color);
+        complete = (collected == total);
+        if (_glcutDll_entrypoint_19(0x84)) {
+            if (!complete || total == 1) {
                 event_sendToActorsOfType(0x48F, 0x7E, 0);
             }
-        } else if (all_returned != 0) {
+        } else if (complete) {
             func_800FDC28(0x12);
         }
     }
 }
 
-// Frames the family house with a camera pod and ends the cutscene.
-void func_808003C0_chjinjovillagecamera1(u8 *actor)
+void func_808003C0_chjinjovillagecamera1(Actor* arg0)
 {
-    u32 state;
-    state = (u16) *(u16 *) ((s8 *) actor + 0x72);
-    state = state >> 0xA;
-    switch (state) {
+    switch (arg0->unk70_10) {
         case 2:
-            if (timer_reachedZero(actor + 0x58) != 0) {
+            if (timer_reachedZero(&arg0->unk58)) {
                 _chjinjo_entrypoint_1(_chjinjo_entrypoint_2(-1), 0);
-                func_80101FDC(actor, 3);
-                *(f32 *) ((s8 *) actor + 0x58) = 2.5f;
+                func_80101FDC(arg0, 3);
+                arg0->unk58 = 2.5f;
             }
-            return;
+            break;
 
         case 3:
-            if (timer_reachedZero(actor + 0x58) != 0) {
+            if (timer_reachedZero(&arg0->unk58)) {
                 _glcutDll_entrypoint_17();
             }
+            break;
     }
 }
 
-int chjinjovillagecamera1_entrypoint_0()
+ActorData* chjinjovillagecamera1_entrypoint_0()
 {
-    return (int) &D_80800494_chjinjovillagecamera1;
+    return &D_80800494_chjinjovillagecamera1;
 }
-
-extern void func_80105834();
-extern void func_8010A730();
-extern void func_80107C2C();
-u8 D_80800470_chjinjovillagecamera1[12] = {0x10, 0x18, 0x0,  0x16, 0xD, 0x6,
-                                           0x3,  0xA,  0x13, 0x0,  0x0, 0x0};
-u8 D_8080047C_chjinjovillagecamera1[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
-                                           0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-u8 D_80800488_chjinjovillagecamera1[12] = {0x4, 0x5, 0x1, 0x9, 0x6, 0x8,
-                                           0x3, 0x7, 0x2, 0x0, 0x0, 0x0};
-int D_80800494_chjinjovillagecamera1[19] = {0x158048E,
-                                            0x1,
-                                            0x0,
-                                            (u32) func_808003C0_chjinjovillagecamera1,
-                                            (u32) func_80105834,
-                                            (u32) func_8010A730,
-                                            0x0,
-                                            0x0,
-                                            0x0,
-                                            0x80404,
-                                            0x0,
-                                            0x0,
-                                            0x0,
-                                            (u32) func_80800310_chjinjovillagecamera1,
-                                            (u32) func_80107C2C,
-                                            -0x7FFFDFFE,
-                                            (u32) func_80800078_chjinjovillagecamera1,
-                                            0x0,
-                                            0x0};

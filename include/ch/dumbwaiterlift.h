@@ -1,0 +1,30 @@
+#ifndef __CH_DUMBWAITERLIFT_H__
+#define __CH_DUMBWAITERLIFT_H__
+
+#include "common.h"
+#include "core2/1E691A0.h"
+#include "core2/1E9E480.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB3750.h"
+#include "core2/1EC3810.h"
+#include "core2/1EC4CC0.h"
+#include "core2/1EC8070.h"
+#include "core2/1EC9740.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EE4020.h"
+#include "ca/pod.h"
+#include "ch/mrtannoy.h"
+#include "gc/dialogcamera.h"
+#include "gc/goto.h"
+#include "gc/newoption.h"
+#include "su/baddieaudioloop.h"
+#include "su/baddieaudioquick.h"
+#include "su/baddiedialog.h"
+#include "su/baddieDll.h"
+
+#endif

@@ -1,9 +1,10 @@
-// Bee stinger weapon: keeps stinger parameter sets and a cooldown, aims at a lock-on target or
-// along the egg-aim direction, and fires the stinger projectile with a muzzle particle.
 #include "common.h"
-#include "overlays/ba/bee.h"
-#include "overlays/ba/yaw.h"
-#include "overlays/ch/stinger.h"
+
+#include "ba/bee.h"
+#include "ba/yaw.h"
+
+#include "ch/stinger.h"
+
 #include "core2/1E75710.h"
 #include "core2/1E75920.h"
 #include "core2/1E93440.h"
@@ -12,75 +13,68 @@
 #include "core2/1ECE0B0.h"
 #include "core2/1ECD170.h"
 
-extern s32 D_80800390_babee[];
-extern s32 D_808003BC_babee[];
+s32 D_80800390_babee = 0x1D09E2;
+s32 D_80800394_babee[10] = {0x150019, 0x4C0016, 0x10000022, 0xCC00CC, 0x70007, 0x270000,
+    0x1F40000, 0x384002B, 0x260026, 0};
+s32 D_808003BC_babee = 0x13061B;
+s32 D_808003C0_babee[4] = {0x164E20, 0xD0100, 0x1190011, 0};
 
-s32 babee_entrypoint_0(void)
-{
+s32 babee_entrypoint_0(void) {
     return sizeof(BaBee);
 }
 
-// Spawns the muzzle particle, pushed out by offset along dir.
-void func_80800008_babee(f32 muzzle[3], f32 dir[3], f32 offset)
-{
-    f32 pos[3];
-    func_800EFA98(pos, dir, offset);
-    ml_vec3f_add(pos, muzzle);
-    func_800BBCB8(pos, 0, 1.0f, 1, &D_80800390_babee);
+void func_80800008_babee(f32 arg0[3], f32 arg1[3], f32 arg2) {
+    f32 sp24[3];
+    func_800EFA98(sp24, arg1, arg2);
+    ml_vec3f_add(sp24, arg0);
+    func_800BBCB8(sp24, NULL, 1.0f, 1, &D_80800390_babee);
 }
 
-// Fires a stinger, aimed at the lock-on target or along the egg-aim direction.
-void babee_entrypoint_1(s32 player_index)
-{
-    f32 aim_pos[3];
-    f32 muzzle[3];
-    f32 dir[3];
-    s32 unk_0;
-    s32 has_target;
+void babee_entrypoint_1(s32 arg0) {
+    f32 sp5C[3];
+    f32 sp50[3];
+    f32 sp44[3];
+    s32 sp40;
+    s32 sp3C;
     PlayerState *self;
     BaBee *bee;
-    f32 pitch;
-
-    self = character_getPlayerState(player_index);
+    f32 sp30;
+    
+    self = character_getPlayerState(arg0);
     bee = self->bee;
-    has_target = func_80092CDC(self, muzzle, 4);
-    unk_0 = func_80092EB0(self);
-    if (has_target && unk_0) {
-        pitch = player_isStable(self) ? 0.0f : -func_8009BFCC(self);
-        func_800F3BD0(self, 0x5, aim_pos);
-        func_800EEC30(dir, pitch, yaw_get(self), bee->unk0[bee->index].unk0);
-        func_80800008_babee(muzzle, dir, 0.0f);
+    sp3C = func_80092CDC(self, sp50, 4);
+    sp40 = func_80092EB0(self);
+    if (sp3C && sp40) {
+        sp30 = (player_isStable(self)) ? 0.0f : -func_8009BFCC(self);
+        func_800F3BD0(self, 0x5, sp5C);
+        func_800EEC30(sp44, sp30, yaw_get(self), bee->unk0[bee->index].unk0);
+        func_80800008_babee(sp50, sp44, 0.0f);
     } else {
-        _baeggfire_entrypoint_3(self, aim_pos, dir);
-        ml_vec3f_set_length(dir, 100.0f);
-        ml_vec3f_sum(muzzle, aim_pos, dir);
-        ml_vec3f_set_length(dir, bee->unk0[bee->index].unk0);
+        _baeggfire_entrypoint_3(self, sp5C, sp44);
+        ml_vec3f_set_length(sp44, 100.0f);
+        ml_vec3f_sum(sp50, sp5C, sp44);
+        ml_vec3f_set_length(sp44, bee->unk0[bee->index].unk0);
         _baeggcursor_entrypoint_8(self);
-        func_80800008_babee(muzzle, dir, 80.0f);
+        func_80800008_babee(sp50, sp44, 80.0f);
     }
-    _chstinger_entrypoint_0(muzzle, aim_pos, dir, bee->unk0[bee->index].unk8, player_index);
+    _chstinger_entrypoint_0(sp50, sp5C, sp44, bee->unk0[bee->index].unk8, arg0);
 }
 
-// Fires when the cooldown has run out.
-void babee_entrypoint_2(PlayerState *self)
-{
+void babee_entrypoint_2(PlayerState *self) {
     BaBee *bee = self->bee;
-    f32 sfx_pos[3];
+    f32 sp20[3];
 
     if (!(0.0f < bee->cooldown)) {
         bee->cooldown += bee->unk0[bee->index].cooldown_time;
-        player_getCoords(self, sfx_pos);
-        func_8010D930(0xB, -1, sfx_pos, &D_808003BC_babee);
+        player_getCoords(self, sp20);
+        func_8010D930(0xB, -1, sp20, &D_808003BC_babee);
         _chbaddiesetup_entrypoint_1(_babee_entrypoint_1, self->unk184);
     }
 }
 
-void babee_entrypoint_3(PlayerState *self)
-{
-}
+void babee_entrypoint_3(PlayerState *self) {}
 
-void babee_entrypoint_4(PlayerState *self)
-{
+void babee_entrypoint_4(PlayerState *self) {
     BaBee *bee = self->bee;
     bee->index = 0;
     bee->cooldown = 0.0f;
@@ -89,36 +83,25 @@ void babee_entrypoint_4(PlayerState *self)
     bee->unk0[0].unk0 = 1500.0f;
 }
 
-void babee_entrypoint_5(PlayerState *self)
-{
+void babee_entrypoint_5(PlayerState *self) {
     BaBee *bee = self->bee;
     bee->index--;
 }
-
-void babee_entrypoint_6(PlayerState *self)
-{
+void babee_entrypoint_6(PlayerState *self) {
     BaBee *bee = self->bee;
     bee->index++;
 }
 
-void babee_entrypoint_7(PlayerState *self, f32 speed, f32 cooldown, f32 range)
-{
+void babee_entrypoint_7(PlayerState *self, f32 arg1, f32 cooldown, f32 arg3) {
     BaBee *bee = self->bee;
-    bee->unk0[bee->index].unk0 = speed;
+    bee->unk0[bee->index].unk0 = arg1;
     bee->unk0[bee->index].cooldown_time = cooldown;
-    bee->unk0[bee->index].unk8 = range;
+    bee->unk0[bee->index].unk8 = arg3;
 }
 
-void babee_entrypoint_8(PlayerState *self)
-{
+void babee_entrypoint_8(PlayerState *self) {
     BaBee *bee = self->bee;
     if (0.0f < bee->cooldown) {
         bee->cooldown -= time_getDelta();
     }
 }
-
-// TU-NOTE: the overlay's .data is defined here in C; values are from the ROM.
-// TU-NOTE: extern D_80800390_babee and D_808003BC_babee are declared as s32[] to match the objects.
-s32 D_80800390_babee[11] = {0x1D09E2, 0x150019,  0x4C0016,  0x10000022, 0xCC00CC, 0x70007,
-                            0x270000, 0x1F40000, 0x384002B, 0x260026,   0x0};
-s32 D_808003BC_babee[5] = {0x13061B, 0x164E20, 0xD0100, 0x1190011, 0x0};

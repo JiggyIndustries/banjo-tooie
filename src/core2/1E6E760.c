@@ -1,49 +1,44 @@
-// Most likely the player's per-medium traction override (PlayerState+0x74, 5 ground media):
-// func_80094E98 returns the override for the current medium if enabled, else the global default.
-
-#include "common.h"
+#include "core2/1E6E760.h"
 
 s32 func_80094E70(void)
 {
-    return 0x1C;
+	return 0x1C;
 }
 
-s32 func_80094E78()
+s32 func_80094E78(PlayerState* arg0)
 {
-    func_800964D0();
+    return func_800964D0(arg0);
 }
 
-// Returns the traction factor override for the current medium, else the default.
-f32 func_80094E98(Actor *player)
+f32 func_80094E98(PlayerState* arg0)
 {
-    s32 medium;
-    unsigned int overrides; // flags[5] followed by factors[5] (f32)
-    f32 func_800D8840(s32);
-    medium = func_80094E78(player);
+    s32 index;
+
+    index = func_80094E78(arg0);
+    if (arg0->unk74->unk0[index] != 0)
     {
-        overrides = *(s32 *) ((char *) player + 0x74);
-        if (*(u8 *) (overrides + medium) != 0) {
-            return *(f32 *) ((overrides + (medium * 4)) + 8);
-        }
+        return arg0->unk74->unk8[index];
     }
-    return func_800D8840(medium);
+    return func_800D8840(index);
 }
 
-int func_80094EEC(s32 player, s32 medium)
+s32 func_80094EEC(PlayerState* arg0, s32 arg1)
 {
-    return func_800964D0(player) == medium;
+    return func_800964D0(arg0) == arg1;
 }
 
-void func_80094F14(u8 *player, s32 medium, s32 enabled, f32 factor)
+void func_80094F14(PlayerState* arg0, s32 arg1, s32 arg2, f32 arg3)
 {
-    *(u8 *) (*(s32 *) (player + 0x74) + medium) = enabled;
-    *(f32 *) ((*(s32 *) (player + 0x74) + (medium * 4)) + 8) = factor;
+    arg0->unk74->unk0[arg1] = arg2;
+    arg0->unk74->unk8[arg1] = arg3;
 }
 
-void func_80094F38(void *player)
+void func_80094F38(PlayerState* arg0)
 {
     s32 i;
-    for (i = 0; i < 5; i++) {
-        ((u8 **) player)[0x1D][i] = 0;
+
+    for (i = 0; i < 5; i++)
+    {
+        arg0->unk74->unk0[i] = 0;
     }
 }

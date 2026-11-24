@@ -1,12 +1,4 @@
-// AnimCtrl, the animation playback controller (as in Banjo-Kazooie): advances the timer per
-// frame, handles playback types, subranges and transition blending, with start/reset/queries.
 #include "core2/anctrl.h"
-
-// TU-NOTE: AnimCtrl layout (the header struct is unpopulated): +0x00 timer, +0x04 subrange
-// start, +0x08 subrange end, +0x0C duration, +0x10 transition duration, +0x14 start timer,
-// +0x18 u16 anim index, +0x1A playback type (1 once, 2 loop, 3 stopped, 4 subrange loop),
-// +0x1B flag bits (7 direction, 6 smooth transition, 5 default start, 4-3 timing mode),
-// +0x1C embedded Animation.
 
 extern f32 time_getDelta(void);
 extern f32 _glintrosyncDll_entrypoint_5(void);
@@ -99,9 +91,21 @@ extern struct SomeStruct {
 };
 extern void func_8008C124(void *, s32);
 extern s32 func_800E6A00(void);
-s32 func_8008AEDC();
 f32 func_8008B2AC(f32 param_0[3]);
-void func_8008B518();
+
+f32 func_8008A990(u8 *ctrl);
+void func_8008AA0C(u8 *ctrl);
+void func_8008AAC0(AnimCtrl *ctrl);
+void func_8008AB84(AnimCtrl *ctrl);
+void func_8008AC4C(u8 *ctrl);
+int func_8008AEE4(s32 ctrl);
+int func_8008AF04(s32 ctrl);
+void func_8008AFCC(AnimCtrl *ctrl);
+int func_8008B238(f32 ctrl[3], f32 *start, f32 *end);
+u32 func_8008B29C(struct SomeStruct *ctrl);
+f32 func_8008B2D4(f32 ctrl[3]);
+int func_8008B2DC(f32 *ctrl, f32 timer);
+int func_8008B4C4(ctrl);
 
 // Frame delta in seconds for the controller's timing mode (0 normal, 1 fixed 1/30, 2 intro sync).
 f32 func_8008A990(u8 *ctrl)
@@ -126,16 +130,11 @@ void func_8008AA0C(u8 *ctrl)
 {
     s32 animation;
     f32 blend;
-    // Matching: extra copy of the parameter.
-    u8 *ctrl_copy = ctrl;
     if (((local_type_8008AA0C *) (ctrl + 0x18))->smooth) {
-        // Matching: empty block steers IDO's register allocation.
-        if (!ctrl_copy) {
-        }
-        animation = func_8008AEDC();
+        animation = func_8008AEDC((AnimCtrl *) ctrl);
         blend = func_8008C0D0(animation);
         if (blend < 1.0f) {
-            blend += func_8008A990(ctrl_copy) / *(f32 *) ((s8 *) ctrl_copy + 0x10);
+            blend += func_8008A990(ctrl) / *(f32 *) ((s8 *) ctrl + 0x10);
             if (blend >= 1.0f) {
                 func_8008C1F0(animation, 1);
                 blend = 1.0f;
@@ -177,7 +176,7 @@ void func_8008AB84(AnimCtrl *ctrl)
     f32 range;
     f32 phase;
 
-    animation = func_8008AEDC();
+    animation = func_8008AEDC(ctrl);
     func_8008AA0C(ctrl);
     state->timer = func_8008C0C8(animation);
     delta = func_8008A990(ctrl);
@@ -234,14 +233,14 @@ AnimCtrl *func_8008AD80(s32 unk_0)
     return ctrl;
 }
 
-void func_8008ADBC(s32 ctrl)
+void func_8008ADBC(AnimCtrl* arg0)
 {
-    func_8008B5E8();
-    heap_free(ctrl);
+    func_8008B5E8(arg0);
+    heap_free(arg0);
 }
 
 // Per-frame update: dispatches on the playback type.
-void func_8008ADE4(u8 *ctrl)
+void func_8008ADE4(AnimCtrl *ctrl)
 {
     struct {
         u8 pad_0[0x18];
@@ -249,30 +248,30 @@ void func_8008ADE4(u8 *ctrl)
         unsigned int unk_1B_2 : 1;
     } *bits = (void *) ctrl;
 
-    switch (ctrl[0x1A]) {
+    switch (((u8 *) ctrl)[0x1A]) {
         case 1:
             func_8008AC4C(ctrl);
-            func_8008C1CC(&ctrl[0x1C], bits->unk_1B_2);
+            func_8008C1CC((u8 *) ctrl + 0x1C, bits->unk_1B_2);
             break;
         case 2:
             func_8008AAC0(ctrl);
-            func_8008C1CC(&ctrl[0x1C], bits->unk_1B_2);
+            func_8008C1CC((u8 *) ctrl + 0x1C, bits->unk_1B_2);
             break;
         case 4:
             func_8008AB84(ctrl);
-            func_8008C1CC(&ctrl[0x1C], bits->unk_1B_2);
+            func_8008C1CC((u8 *) ctrl + 0x1C, bits->unk_1B_2);
             break;
         case 3:
             func_8008AA0C(ctrl);
-            func_8008C1CC(&ctrl[0x1C], bits->unk_1B_2);
+            func_8008C1CC((u8 *) ctrl + 0x1C, bits->unk_1B_2);
         case 0:
             break;
     }
 }
 
-AnimCtrl *func_8008AEB4(AnimCtrl *ctrl)
+AnimCtrl* func_8008AEB4(AnimCtrl* arg0)
 {
-    return defrag(ctrl);
+    return defrag(arg0);
 }
 
 void anctrl_setIndex(AnimCtrl *ctrl, AssetId anim_id)
@@ -280,10 +279,9 @@ void anctrl_setIndex(AnimCtrl *ctrl, AssetId anim_id)
     *(s16 *) ((u8 *) ctrl + 0x18) = anim_id;
 }
 
-s32 func_8008AEDC(ctrl)
-s32 ctrl;
+s32 func_8008AEDC(AnimCtrl* ctrl)
 {
-    return ctrl + 0x1C;
+    return ((s32)ctrl) + 0x1C;
 }
 
 int func_8008AEE4(s32 ctrl)
@@ -325,6 +323,7 @@ if (state->default_start) {
 
 func_8008C1C0(state->animation, state->start);
 }
+
 state->timer = func_8008C0C8(state->animation);
 }
 
@@ -487,14 +486,15 @@ s32 timing_mode;
         u8 timing_mode : 2;
 
 }
+
 Struct8008B2E8;
 
 ((Struct8008B2E8 *) ctrl)->timing_mode = timing_mode;
 }
 
-int func_8008B304(s32 ctrl)
+void func_8008B304(AnimCtrl *ctrl)
 {
-    func_8008C038(ctrl + 0x1C);
+    func_8008C038((u8 *) ctrl + 0x1C);
 }
 
 s32 anctrl_isStopped(AnimCtrl *ctrl)
@@ -517,6 +517,7 @@ int anctrl_isAt(AnimCtrl *ctrl, f32 target)
 return ((LocalAnimCtrl *) ctrl)->timer <= target || target < anim_timer;
 }
 }
+
 else
 {
     if (anim_timer < ((LocalAnimCtrl *) ctrl)->timer) {
@@ -529,11 +530,11 @@ else
 
 // Sets the flag at bit 2 of byte 0x1B.
 // Matching: the temporaries and the empty block are needed for the match.
-void func_8008B4A8(u8 *ctrl, u32 value)
+void func_8008B4A8(AnimCtrl * ctrl, s32 value)
 {
     int offset;
     char shifted;
-    ctrl[offset = 0x1B] = (u8) ((ctrl[offset] & 0xFFFB) | ((shifted = value * 4) & 4));
+    ((u8 *)ctrl)[offset = 0x1B] = (u8) ((((u8 *)ctrl)[offset] & 0xFFFB) | ((shifted = ((u32)value) * 4) & 4));
     {
     }
 }
@@ -554,10 +555,10 @@ int func_8008B4C4(ctrl)
 
 s32 func_8008B4D4(AnimCtrl *ctrl)
 {
-    func_8008C27C(ctrl + 0x1C);
+    func_8008C27C((u8 *) ctrl + 0x1C);
 }
 
-int func_8008B4F4()
+s32 func_8008B4F4(void)
 {
     return func_8008C0B8() + 0x1C;
 }
@@ -585,7 +586,7 @@ s32 unk_0;
     func_8008B188(ctrl, 1);
 }
 
-int func_8008B5E8(s32 ctrl)
+void func_8008B5E8(AnimCtrl *ctrl)
 {
-    func_8008C0D8(ctrl + 0x1C);
+    func_8008C0D8((u8 *) ctrl + 0x1C);
 }

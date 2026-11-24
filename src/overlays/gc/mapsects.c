@@ -1,6 +1,5 @@
-// Map-sections manager for maps split into streamed sections (Jolly Roger's Lagoon): activates,
-// loads, draws and queries sections by player position and camera frustum.
 #include "common.h"
+
 #include "maps.h"
 
 typedef struct {
@@ -37,7 +36,6 @@ extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 extern void ml_vec3f_copy(f32 *, f32 *);
 extern void ml_vec3f_add(f32 *, f32 *);
 extern void ml_vec3f_subtract(f32 *, f32 *);
-extern f32 D_808029B0_gcmapsects[3];
 extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void ml_vec3f_apply_scale(f32 *, f32);
 typedef struct {
@@ -360,7 +358,6 @@ extern void func_800DF440(s32);
 extern void func_800DF428(f32);
 extern void func_800DF4B0(s32);
 extern s32 func_800DE448(MapSectionRenderItem_gcmapsects_entrypoint_18 *, s32, f32, s32, void *);
-
 typedef struct {
     f32 pos[3];
     u8 padC[0x42 - 0xC];
@@ -377,6 +374,9 @@ typedef struct {
     u8 pad6C[0x77 - 0x6C];
     u8 count;
 } MapSectsData;
+
+// TU-NOTE: the .data of this overlay is defined here in C; values taken from the ROM.
+f32 D_808029B0_gcmapsects[3] = {5e+01f, 5e+01f, 5e+01f};
 
 // Group: section setup, streaming, per-frame activation, draw passes, init/free, accessors.
 // Appends a section record with its AABB and bounding sphere.
@@ -1448,6 +1448,3 @@ if (((u32) *(u32 *) ((s8 *) (*(s32 *) ((s8 *) state + 0x68) + offset) + 0x4C) >>
 }
 return 0;
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; values taken from the ROM.
-f32 D_808029B0_gcmapsects[3] = {5e+01f, 5e+01f, 5e+01f};

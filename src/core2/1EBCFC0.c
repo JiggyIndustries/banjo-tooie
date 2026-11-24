@@ -1,600 +1,469 @@
-// Facade over the current viewport: position, rotation and FOV accessors, frustum tests,
-// world-to-screen projection, and perspective and ortho matrix builders.
-#include <ultra64.h>
-#include <PR/gbi.h>
-#include "core1/mlmtx.h"
-#include "gfx.h"
-
-// Facade over the current viewport object D_8012D500 (implemented in core2/1EA3AA0.c).
-extern void func_800CA3A4(void *, f32);
-extern void func_800CA704();
-extern void func_800CA740(s32, s32);
-extern void func_800CA8B4();
-extern void func_800CA628();
-extern void func_800CA810();
-extern void func_800CA934();
-extern void func_800CAA1C();
-extern void func_800CAA00(void *param_0, s32 param_1, s32 param_2, s32 param_3);
-extern void func_800CA440();
-extern void func_800CA5B8();
-extern void func_800CA5D8();
-extern void func_800CA5F8(void *, f32, f32, f32);
-extern void func_800CA668();
-extern void func_800CA688(void *, f32, f32, f32);
-extern void func_800CA6C0(void *arg0, f32 arg1, f32 arg2);
-extern void func_800CA6D4();
-extern void func_800CAF34();
-extern s32 func_800CAA24(void *, f32 *, f32 *);
-extern s32 func_800BCC58(void);
-extern void func_800BCC28(f32 *, f32 *);
-extern s32 func_800CAB70(void *, s32, s32);
-extern void ml_vec3s_to_vec3f(f32 *, s32);
-extern s32 func_800CAD9C(void *, f32, f32, f32);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern s32 func_800CAEA4(void *, f32, f32, f32);
-extern void func_800CA6FC();
-extern void func_800CA7B4();
-extern void func_800CAF00(void *param_0, f32 param_1);
-extern void func_800CA9D8(s32 *a0, s32 a1);
-extern void func_800C4E58(s32 a0, f32 *a1, s32 a2);
+#include "core2/1EBCFC0.h"
 
 typedef struct {
-    Gfx *gfx;
-    Mtx *mtx;
+    Gfx* unk0;
+    Mtx* unk4;
 } Unkfunc_800E44FC;
 
-extern s32 D_8012D500;
-extern s32 D_8012D504;
+typedef struct {
+    u8 unk0[68];
+} Unkfunc_800E44FC_2;
+
+extern f32* D_8012D500;
+extern f32* D_8012D504;
 extern s32 D_8012D508;
 extern MtxF D_8012D510;
 extern u16 D_8012D550;
-extern Mtx *D_8012D554;
-extern Mtx *D_8012D558;
+extern Mtx* D_8012D554;
+extern Mtx* D_8012D558;
 
-s32 func_80018BC4();
-s32 func_800A89F8();
-s32 func_800C4C34(s32, s32, s32, s32 *);
-void func_800CA314(s32, s32);
-s32 func_800CA334();
-void func_800CA364(s32);
-void func_800CA3F4(s32, s32, f32);
-f32 func_800CA6E8(s32);
-MtxF *func_800CA7AC(s32);
-void func_800CA7E4(s32, f32[3]);
-u16 func_800CB124(s32, MtxF *);
 
-// AABB helpers: corner projection along a direction, floor-division of integer bounds.
-// Largest projection onto `dir` of the vectors from `origin` to the 8 box corners.
-int func_800E36D0(s32 corner_a[3], s32 corner_b[3], f32 origin[3], f32 dir[3])
-{
-    f32 offset[3];
-    f32 dot;
-    f32 best;
-    s32 i;
-    s32 j;
-    s32 k;
 
-    best = 0.0f;
+s32 func_800E36D0(s32 min[3], s32 max[3], f32 position[3], f32 direction[3]) {
+    f32 corner[3];
+    f32 dot_product;
+    f32 result;
+    s32 ix;
+    s32 iy;
+    s32 iz;
 
-    for (i = 0; i < 2; i++) {
-        for (j = 0; j < 2; j++) {
-            for (k = 0; k < 2; k++) {
-                offset[0] = (i ? corner_a[0] : corner_b[0]) - origin[0];
-                offset[1] = (j ? corner_a[1] : corner_b[1]) - origin[1];
-                offset[2] = (k ? corner_a[2] : corner_b[2]) - origin[2];
+    result = 0.0f;
 
-                dot =
-                    dir[0] * offset[0] + dir[1] * offset[1] + dir[2] * offset[2];
+    for (ix = 0; ix < 2; ix++) {
+        for (iy = 0; iy < 2; iy++) {
+            for (iz = 0; iz < 2; iz++) {
+                corner[0] = (ix ? min[0] : max[0]) - position[0];
+                corner[1] = (iy ? min[1] : max[1]) - position[1];
+                corner[2] = (iz ? min[2] : max[2]) - position[2];
 
-                if (best < dot) {
-                    best = dot;
+                dot_product = (direction[0] * corner[0]) + (direction[1] * corner[1]) + (direction[2] * corner[2]);
+
+                if (result < dot_product) {
+                    result = dot_product;
                 }
             }
         }
     }
 
-    return best;
+    return (s32)result;
 }
 
-// Floor-divides the integer AABB bounds by `divisor`.
-func_800E37E8(s32 *lo, s32 *hi, s32 divisor)
-{
-    s32 i;
+void func_800E37E8(s32 min[3], s32 max[3], s32 ratio) {
+    int i;
+
     for (i = 0; i < 3; i++) {
-        if (lo[i] >= 0) {
-            lo[i] /= divisor;
-        } else {
-            lo[i] = lo[i] / divisor - 1;
-        }
-        if (hi[i] >= 0) {
-            hi[i] /= divisor;
-        } else {
-            hi[i] = hi[i] / divisor - 1;
-        }
+        min[i] = (min[i] >= 0) ? min[i] / ratio : min[i] / ratio - 1;
+        max[i] = (max[i] >= 0) ? max[i] / ratio : max[i] / ratio - 1;
     }
 }
 
-// Viewport accessors, frustum culling, world-to-screen, projection and ortho matrix setup.
-void func_800E3900(f32 param_0)
-{
-    func_800CA3A4((void *) D_8012D500, param_0);
+void func_800E3900(f32 arg0) {
+    func_800CA3A4(D_8012D500, arg0);
 }
 
-s32 func_800E3928(s32 param_0, s32 param_1)
-{
-    // Matching: extra local copy needed for the match.
-    s32 unk_0 = param_1;
-
-    func_800CA704(D_8012D500, param_0, unk_0);
+f32 func_800E3928(void* arg0, f32* arg1) {
+    return func_800CA704(D_8012D500, arg0, arg1);
 }
 
-void func_800E3958(s32 param_0)
-{
-    func_800CA740(D_8012D500, param_0);
+void func_800E3958(f32* arg0) {
+    func_800CA740(D_8012D500, arg0);
 }
 
-s32 func_800E3980(s32 param_0)
-{
-    // Matching: extra local copy needed for the match.
-    s32 unk_0 = param_0;
-    func_800CA7E4(D_8012D500, unk_0);
+void func_800E3980(f32* arg0) {
+    func_800CA7E4(D_8012D500, arg0);
 }
 
-s32 func_800E39A8(enum map_e map_id, s32 param_1)
-{
-    // Matching: extra locals needed for the match.
-    s32 unk_0;
-    s32 unk_1;
-    unk_1 = map_id;
-    unk_0 = param_1;
-    func_800CA8B4(D_8012D500, unk_1, unk_0);
+void func_800E39A8(f32 arg0[3], f32 arg1[3]) {
+    func_800CA8B4(D_8012D500, arg0, arg1);
 }
 
-s32 func_800E39D8(enum map_e map_id, s32 param_1)
-{
-    // Matching: extra locals needed for the match.
-    s32 unk_0 = map_id;
-    s32 unk_1 = param_1;
-
-    func_800CA628(D_8012D500, unk_0, unk_1);
+void func_800E39D8(f32 arg0[3], f32 arg1[3]) {
+    func_800CA628(D_8012D500, arg0, arg1);
 }
 
-s32 func_800E3A08(s32 param_0)
+void func_800E3A08(s32 arg0)
 {
-    // Matching: extra local copy needed for the match.
-    s32 unk_0 = param_0;
-    func_800CA810(D_8012D500, unk_0);
+    func_800CA810(D_8012D500, arg0);
 }
 
-s32 func_800E3A30(s32 param_0)
-{
-    // Matching: extra local copy needed for the match.
-    s32 unk_0 = param_0;
-    func_800CA934(D_8012D500, unk_0);
+void func_800E3A30(s16* arg0) {
+    func_800CA934(D_8012D500, arg0);
 }
 
-s32 func_800E3A58(s32 param_0)
-{
-    // Matching: extra local copy needed for the match.
-    s32 unk_0 = param_0;
-    func_800CA9D8(D_8012D500, unk_0);
+void func_800E3A58(Vec3f* arg0) {
+    func_800CA9D8(D_8012D500, arg0);
 }
 
-f32 func_800E3A80()
-{
-    func_800CAA1C((void *) (int) D_8012D500);
+f32 func_800E3A80(void) {
+    return func_800CAA1C(D_8012D500);
 }
 
-// Wraps (func_800E3A80() - angle) into [0, 360).
-s32 func_800E3AA4(f32 angle)
-{
-    f32 diff;
-    diff = (f32) (s32) (func_800E3A80() - angle);
-    if (diff < 0.0f) {
-        do {
-            diff += 360.0f;
-        } while (diff < 0.0f);
-    }
-    if (diff >= 360.0f) {
-        do {
-            diff -= 360.0f;
-        } while (diff >= 360.0f);
-    }
-    return (s32) diff;
+s32 func_800E3AA4(f32 x) {
+    f32 val = (s32)(func_800E3A80() - x);
+
+    while (val < 0)
+        val += 360;
+
+    while (val >= 360)
+        val -= 360;
+
+    return val;
 }
 
-void func_800E3B50(s32 param_0, s32 param_1, s32 param_2)
-{
-    func_800CAA00((void *) D_8012D500, param_0, param_1, param_2);
+void func_800E3B50(f32* arg0, f32* arg1, f32* arg2) {
+    func_800CAA00(D_8012D500, arg0, arg1, arg2);
 }
 
-void func_800E3B88()
-{
-    func_800CA440((void *) (int) D_8012D500);
+void func_800E3B88(void) {
+    func_800CA440(D_8012D500);
 }
 
-s32 func_800E3BAC(s32 param_0)
-{
-    // Matching: extra local copy needed for the match.
-    s32 unk_0 = param_0;
-    func_800CA5B8(D_8012D500, unk_0);
+void func_800E3BAC(f32 arg0[3]) {
+    func_800CA5B8(D_8012D500, arg0);
 }
 
-s32 func_800E3BD4(s32 param_0)
-{
-    // Matching: extra local copy needed for the match.
-    s32 unk_0 = param_0;
-    func_800CA5D8(D_8012D500, unk_0);
+void func_800E3BD4(s32* arg0) {
+    func_800CA5D8(D_8012D500, arg0);
 }
 
-void func_800E3BFC(f32 param_0, f32 param_1, f32 param_2)
-{
-    func_800CA5F8((void *) D_8012D500, param_0, param_1, param_2);
+void func_800E3BFC(f32 arg0, f32 arg1, f32 arg2) {
+    func_800CA5F8(D_8012D500, arg0, arg1, arg2);
 }
 
-s32 func_800E3C30(s32 param_0)
-{
-    // Matching: extra local copy needed for the match.
-    s32 unk_0 = param_0;
-    func_800CA668(D_8012D500, unk_0);
+void func_800E3C30(f32 arg0[3]) {
+    func_800CA668(D_8012D500, arg0);
 }
 
-void func_800E3C58(f32 param_0, f32 param_1, f32 param_2)
-{
-    func_800CA688((void *) D_8012D500, param_0, param_1, param_2);
+void func_800E3C58(f32 arg0, f32 arg1, f32 arg2) {
+    func_800CA688(D_8012D500, arg0, arg1, arg2);
 }
 
-void func_800E3C8C(f32 param_0, f32 param_1)
-{
-    func_800CA6C0((void *) D_8012D500, param_0, param_1);
+void func_800E3C8C(f32 arg0, f32 arg1) {
+    func_800CA6C0(D_8012D500, arg0, arg1);
 }
 
-s32 func_800E3CB8(s32 param_0, s32 param_1)
-{
-    // Matching: `| 0` and the local copies are needed for the match.
-    s32 unk_0 = param_1 | 0;
-    s32 unk_1 = param_0 | 0;
-
-    func_800CA6D4(D_8012D500, unk_1, unk_0);
+void func_800E3CB8(f32* arg0, f32* arg1) {
+    func_800CA6D4(D_8012D500, arg0, arg1);
 }
 
-void func_800E3CE8()
-{
-    func_800CAF34((void *) (int) D_8012D500);
+void func_800E3CE8(void) {
+    func_800CAF34(D_8012D500);
 }
 
-// Frustum test for a float AABB; retried in mirrored space when a mirror is active.
-s32 func_800E3D0C(f32 *box_min, f32 *box_max)
-{
-    s32 result;
+s32 func_800E3D0C(f32 arg0[3], f32 arg1[3]) {
+    s32 ret;
     s32 i;
-    f32 mirror_min[3];
-    f32 mirror_max[3];
+    f32 min[3];
+    f32 max[3];
     f32 tmp;
-    result = func_800CAA24((f32 *) D_8012D500, box_min, box_max);
-    if (func_800BCC58() && !result) {
-        func_800BCC28(mirror_min, box_min);
-        func_800BCC28(mirror_max, box_max);
+
+    ret = func_800CAA24(D_8012D500, arg0, arg1);
+    if (func_800BCC58() && !ret) {
+        func_800BCC28(min, arg0);
+        func_800BCC28(max, arg1);
         for (i = 0; i < 3; i++) {
-            if (mirror_max[i] < mirror_min[i]) {
-                tmp = mirror_min[i];
-                mirror_min[i] = mirror_max[i];
-                mirror_max[i] = tmp;
+            if (max[i] < min[i]) {
+                tmp = min[i];
+                min[i] = max[i];
+                max[i] = tmp;
             }
         }
-        result = func_800CAA24((f32 *) D_8012D500, mirror_min, mirror_max);
+        ret = func_800CAA24(D_8012D500, min, max);
     }
-    return result;
+    return ret;
 }
 
-// Frustum test for an integer AABB; retried in mirrored space when a mirror is active.
-s32 func_800E3DC0(s32 box_min, s32 box_max)
-{
-    s32 result;
+s32 func_800E3DC0(s16 arg0[3], s16 arg1[3]) {
+    s32 ret;
+    s32 i;
+    f32 min[3];
+    f32 max[3];
     f32 tmp;
-    f32 min_vec[3];
-    f32 max_vec[3];
-    f32 *min_ptr;
-    f32 *max_ptr;
-    f32 *end;
-    result = func_800CAB70((void *) D_8012D500, box_min, box_max);
-    if (func_800BCC58() && result == 0) {
-        ml_vec3s_to_vec3f(min_vec, box_min);
-        ml_vec3s_to_vec3f(max_vec, box_max);
-        func_800BCC28(min_vec, min_vec);
-        func_800BCC28(max_vec, max_vec);
-        max_ptr = max_vec;
-        min_ptr = min_vec;
-        end = min_vec + 3;
-        do {
-            if (*max_ptr < *min_ptr) {
-                tmp = *min_ptr;
-                *min_ptr = *max_ptr;
-                *max_ptr = tmp;
+
+    ret = func_800CAB70(D_8012D500, arg0, arg1);
+    if (func_800BCC58() && !ret) {
+        ml_vec3s_to_vec3f(min, arg0);
+        ml_vec3s_to_vec3f(max, arg1);
+        func_800BCC28(min, min);
+        func_800BCC28(max, max);
+        for (i = 0; i < 3; i++) {
+            if (max[i] < min[i]) {
+                tmp = min[i];
+                min[i] = max[i];
+                max[i] = tmp;
             }
-            min_ptr++;
-            max_ptr++;
-        } while (min_ptr != end);
-        result = func_800CAA24((void *) D_8012D500, min_vec, max_vec);
+        }
+        ret = func_800CAA24(D_8012D500, min, max);
     }
-    return result;
+    return ret;
 }
 
-// Frustum test; retried in mirrored space when a mirror is active.
-int func_800E3E8C(s32 pos, s32 param_1)
-{
-    s32 result;
-    f32 mirrored[3];
-    result = func_800CACEC((int) D_8012D500, pos, param_1);
-    if ((func_800BCC58() != 0) && (result == 0)) {
-        func_800BCC28(mirrored, pos);
-        result = func_800CACEC((int) D_8012D500, mirrored, param_1);
+s32 func_800E3E8C(f32 arg0[3], f32 arg1) {
+    s32 ret;
+    f32 dst[3];
+
+    ret = func_800CACEC(D_8012D500, arg0, arg1);
+    if (func_800BCC58() && !ret) {
+        func_800BCC28(dst, arg0);
+        ret = func_800CACEC(D_8012D500, dst, arg1);
     }
-    return result;
+    return ret;
 }
 
-// Frustum test for a point; retried in mirrored space when a mirror is active.
-s32 func_800E3EFC(f32 x, f32 y, f32 z)
-{
-    s32 result;
-    f32 mirrored[3];
-    f32 pos[3];
+s32 func_800E3EFC(f32 x, f32 y, f32 z) {
+    s32 ret;
+    f32 dst[3];
+    f32 src[3];
 
-    result = func_800CAD9C((void *) D_8012D500, x, y, z);
-    if ((func_800BCC58() != 0) && (result == 0)) {
-        ml_vec3f_assign_value(pos, x, y, z);
-        func_800BCC28(mirrored, pos);
-        result = func_800CAD9C((void *) D_8012D500, mirrored[0], mirrored[1], mirrored[2]);
+    ret = func_800CAD9C(D_8012D500, x, y, z);
+    if (func_800BCC58() && !ret) {
+        ml_vec3f_assign_value(src, x, y, z);
+        func_800BCC28(dst, src);
+        ret = func_800CAD9C(D_8012D500, dst[0], dst[1], dst[2]);
     }
-    return result;
+    return ret;
 }
 
-// Same as func_800E3EFC with a different frustum test (func_800CAEA4).
-s32 func_800E3F8C(f32 x, f32 y, f32 z)
-{
-    s32 result;
-    f32 mirrored[3];
-    f32 pos[3];
+s32 func_800E3F8C(f32 x, f32 y, f32 z) {
+    s32 ret;
+    f32 dst[3];
+    f32 src[3];
 
-    result = func_800CAEA4((void *) D_8012D500, x, y, z);
-    if ((func_800BCC58() != 0) && (result == 0)) {
-        ml_vec3f_assign_value(pos, x, y, z);
-        func_800BCC28(mirrored, pos);
-        result = func_800CAEA4((void *) D_8012D500, mirrored[0], mirrored[1], mirrored[2]);
+    ret = func_800CAEA4(D_8012D500, x, y, z);
+    if (func_800BCC58() && !ret) {
+        ml_vec3f_assign_value(src, x, y, z);
+        func_800BCC28(dst, src);
+        ret = func_800CAEA4(D_8012D500, dst[0], dst[1], dst[2]);
     }
-    return result;
+    return ret;
 }
 
-s32 func_800E401C(void)
-{
-    int size;
-    size = func_800CA7A4(D_8012D500);
+MtxF* func_800E401C(void) {
+    return func_800CA7A4(D_8012D500);
 }
 
-void func_800E4040()
-{
-    func_800CA7AC((void *) (int) D_8012D500);
+MtxF* func_800E4040(void) {
+    return func_800CA7AC(D_8012D500);
 }
 
-void func_800E4064()
-{
-    func_800CA6FC((void *) (int) D_8012D500);
+f32 func_800E4064(void) {
+    return func_800CA6FC(D_8012D500);
 }
 
-void func_800E4088()
-{
-    func_800CA7B4((void *) D_8012D500);
+f32 func_800E4088(void) {
+    return func_800CA7B4(D_8012D500);
 }
 
-void func_800E40AC(s32 param_0, f32 param_1)
-{
-    func_800CAF00((void *) D_8012D500, param_1);
+f32 func_800E40AC(s32 arg0, f32 arg1) {
+    return func_800CAF00(D_8012D500, arg1);
 }
 
-f32 func_800E40DC(f32 param_0, f32 param_1, s32 param_2, u32 param_3)
-{
-    f32 pos[3];
-    s32 player;
-    func_800CA9D8(D_8012D500, param_3);
-    ml_vec3f_assign_value(pos, param_0, param_1, 200.0f);
-    player = func_800A89F8();
-    func_800C4E58(player, pos, param_2);
+f32 func_800E40DC(f32 arg0, f32 arg1, f32* arg2, f32* arg3) {
+    f32 sp1C[3];
+
+    func_800CA9D8(D_8012D500, arg3);
+    ml_vec3f_assign_value(sp1C, arg0, arg1, 200.0f);
+    func_800C4E58(func_800A89F8(), sp1C, arg2);
     return 1.0f;
 }
 
-// World-to-screen projection for the current player.
-int func_800E4140(s32 arg0, s32 arg1)
-{
-    int result;
-    s32 unk_0;
+int func_800E4140(s32 arg0, s32 arg1) {
+    int temp_t6;
+    s32 sp20;
+    int var_v0;
 
-    result = func_800C4C34(func_800A89F8(), arg0, arg1, &unk_0);
-    return result && unk_0;
+    temp_t6 = func_800C4C34(func_800A89F8(), arg0, arg1, &sp20);
+    return temp_t6 && sp20;
 }
 
-void func_800E4190(s32 arg0, s32 arg1, s32 *arg2)
-{
+void func_800E4190(s32 arg0, s32 arg1, s32* arg2) {
     func_800C4C34(func_800A89F8(), arg0, arg1, arg2);
 }
 
-// Pushes: saves a copy of the current viewport.
-void func_800E41CC()
-{
+void func_800E41CC() {
     D_8012D504 = func_800CA334();
     func_800CA314(D_8012D504, D_8012D500);
 }
 
-// Pops: restores the saved viewport.
-void func_800E4208()
-{
+void func_800E4208() {
     func_800CA314(D_8012D500, D_8012D504);
     func_800CA364(D_8012D504);
     D_8012D504 = 0;
 }
 
-void func_800E4244(s32 arg0, f32 arg1)
-{
+void func_800E4244(f32* arg0, f32 arg1) {
     func_800CA3F4(D_8012D500, arg0, arg1);
 }
 
-void func_800E4278()
-{
+void func_800E4278() {
     D_8012D500 = D_8012D504 = 0;
 }
 
-void func_800E4290()
-{
+void func_800E4290() {
     D_8012D500 = D_8012D504 = 0;
 }
 
-s32 func_800E42A8()
-{
+f32* func_800E42A8() {
     return D_8012D500;
 }
 
-void func_800E42B4(s32 arg0)
-{
+void func_800E42B4(f32* arg0) {
     D_8012D500 = arg0;
 }
 
-f32 func_800E42C0()
-{
+f32 func_800E42C0() {
     return func_800CA6E8(D_8012D500);
 }
 
-void func_800E42E4(s32 arg0)
-{
+void func_800E42E4(s32 arg0) {
     D_8012D508 = arg0;
 }
 
-// Builds an orthographic projection matrix and an identity model matrix and loads them
-// into the display list; use_widescreen adjusts the projection for anamorphic widescreen.
-void func_800E42F0(Unkfunc_800E44FC *ctx, s32 use_widescreen)
-{
-    Gfx *cur_gfx;
-    Mtx *cur_mtx;
-    cur_gfx = ctx->gfx;
-    cur_mtx = ctx->mtx;
+/**
+ * @brief Builds an orthographic projection matrix and an identity model matrix and loads them.
+ * 
+ * @param arg0 The graphics context to apply the matrices to.
+ * @param use_widescreen Determines whether to adjust the resulting matrix for anamorphic widescreen if widescreen is enabled.
+ */
+void func_800E42F0(Unkfunc_800E44FC* arg0, s32 use_widescreen) {
+    Gfx* cur_gfx;
+    Mtx* cur_mtx;
+    cur_gfx = arg0->unk0;
+    cur_mtx = arg0->unk4;
 
-    // Left/right bounds depend on whether widescreen is requested and enabled.
+    // Build the orthographic matrix.
+    // Determine the matrix's left and right coordinates based on whether widescreen should be used and is enabled.
     if (use_widescreen && widescreen_enabled) {
-        // Approximately 16:9 (truncated to an integer).
-        guOrtho(cur_mtx, -(s32) (SCREEN_WIDTH * 2 * WIDESCREEN_ADJUSTMENT),
-                (s32) (SCREEN_WIDTH * 2 * WIDESCREEN_ADJUSTMENT), -SCREEN_HEIGHT * 2,
-                SCREEN_HEIGHT * 2, -50.0f, 50.0f, 1.0f);
+        // Approximately 16:9 aspect ratio (truncated to an integer).
+        guOrtho(cur_mtx,
+            -(s32)(SCREEN_WIDTH * 2 * WIDESCREEN_ADJUSTMENT), (s32)(SCREEN_WIDTH * 2 * WIDESCREEN_ADJUSTMENT),
+            -SCREEN_HEIGHT * 2, SCREEN_HEIGHT * 2,
+            -50.0f, 50.0f,
+            1.0f);
     } else {
-        // 4:3.
-        guOrtho(cur_mtx, -SCREEN_WIDTH * 2, SCREEN_WIDTH * 2, -SCREEN_HEIGHT * 2, SCREEN_HEIGHT * 2,
-                -50.0f, 50.0f, 1.0f);
+        // 4:3 aspect ratio.
+        guOrtho(cur_mtx,
+            -SCREEN_WIDTH * 2, SCREEN_WIDTH * 2,
+            -SCREEN_HEIGHT * 2, SCREEN_HEIGHT * 2,
+            -50.0f, 50.0f,
+            1.0f);
     }
 
-    // Load the ortho matrix.
-    gSPMatrix(cur_gfx++, OS_K0_TO_PHYSICAL(cur_mtx++),
-              G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    // Load the created ortho matrix.
+    gSPMatrix(cur_gfx++, OS_K0_TO_PHYSICAL(cur_mtx++), G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
 
-    // Remember it.
+    // Record the ortho matrix that was created.
     D_8012D554 = cur_mtx - 1;
 
-    // Identity matrix into the model stack.
+    // Create an identity matrix and load it into the model stack.
     guMtxIdent(cur_mtx);
     gSPMatrix(cur_gfx++, OS_K0_TO_PHYSICAL(cur_mtx++), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
 
-    ctx->gfx = cur_gfx;
-    ctx->mtx = cur_mtx;
+    // Update the graphics context with the final displaylist and matrix pointers.
+    arg0->unk0 = cur_gfx;
+    arg0->unk4 = cur_mtx;
 }
 
-// Loads base_matrix, multiplies in the view rotation matrix, then multiplies in a
-// translation and scale matrix built from the inverse of `translation` and `scale`.
-void func_800E443C(MtxF *base_matrix, f32 *translation, f32 scale)
-{
+/**
+ * @brief Applies an inverse translation and scale to the provided matrix and loads the result into the matrix stack.
+ * 
+ * @param base_matrix The matrix to apply the inverse translation and scale to.
+ * @param translation The translation that will be inverted and applied.
+ * @param scale The scale that will be inveterd and applied.
+ */
+void func_800E443C(MtxF* base_matrix, f32* translation, f32 scale) {
     f32 inv_scale;
     MtxF mat;
 
+    // Load the provided matrix into the matrix stack.
     mlMtxSet(base_matrix);
 
+    // TODO figure out what D_8012D500 is and what the matrix returned by func_800CA7AC is.
+    // Multiplies that matrix into the stack.
     func_80018C50(func_800CA7AC(D_8012D500));
-
+    
+    // Build a translate and scale matrix with the inverse of the provided translation and scale values.
     inv_scale = 1.0f / scale;
-
-    // Diagonal (scale), then zeros.
+    
+    // Fill in matrix diagonals (scale).
     mat.m[0][0] = mat.m[1][1] = mat.m[2][2] = inv_scale;
-    mat.m[0][1] = mat.m[0][2] = mat.m[0][3] = mat.m[1][0] = mat.m[1][2] = mat.m[1][3] =
-        mat.m[2][0] = mat.m[2][1] = mat.m[2][3] = 0.0f;
-    // Bottom row: inverse translation with the inverse scale applied.
+    // Fill in zeroes for the rest of the matrix.
+    mat.m[0][1] = mat.m[0][2] = mat.m[0][3] = mat.m[1][0] = mat.m[1][2] = mat.m[1][3] = mat.m[2][0] = mat.m[2][1] = mat.m[2][3] = 0.0f;
+    // Fill out bottom row (translation) with the inverse scale applied.
     mat.m[3][0] = -translation[0] * inv_scale;
     mat.m[3][1] = -translation[1] * inv_scale;
     mat.m[3][2] = -translation[2] * inv_scale;
     mat.m[3][3] = 1.0f;
-
+    
+    // Multiply the scale and translation matrix into the matrix stack.
     func_80018C50(&mat);
 }
 
-// Builds the perspective view-projection ("viewproj") matrix and an identity model matrix
-// and loads them into the display list. Here "model" and "viewproj" mean G_MTX_MODELVIEW
-// and G_MTX_PROJECTION: the view matrix goes in the PROJECTION stack, which gives
-// world-space lighting independent of the camera.
-void func_800E44FC(Unkfunc_800E44FC *ctx)
-{
+/**
+ * @brief Builds a perspective view-projection (viewproj) matrix and an identity model matrix and loads them.
+ * 
+ * @param arg0 The graphics context to apply the matrices to.
+ */
+void func_800E44FC(Unkfunc_800E44FC* arg0) {
     u16 persp_norm;
     MtxF proj;
     f32 translation[3];
 
-    // Translation for the view matrix.
+    // The terms "model" and "viewproj" are used to refer to the G_MTX_MODELVIEW and G_MTX_PROJECTION matrices respectively,
+    // since that corresponds to how they're actually used here.
+    // While the names don't match the gbi.h names, the original naming used by SGI was a mistake.
+    // Placing the view matrix in the G_MTX_MODELVIEW stack results in lighting being dependent on the camera (as seen in Super Mario 64).
+    // This game (and most others) place the view matrix as part of the G_MTX_PROJECTION matrix, which results in proper world-space lighting.
+
+    // Get the translation to use for the view matrix.
     func_800CA7E4(D_8012D500, translation);
 
-    // Projection matrix and its perspnorm value.
+    // Build the projection matrix and load its perspnorm value.
     persp_norm = func_800CB124(D_8012D500, &proj);
-    gSPPerspNormalize(ctx->gfx++, persp_norm);
+    gSPPerspNormalize(arg0->unk0++, persp_norm);
 
-    // Viewproj from projection, translation and world scale.
+    // Build the viewproj matrix from the projection matrix, translation, and world scale.
     func_800E443C(&proj, translation, func_800CA6E8(D_8012D500));
 
-    // If it does not fit a fixed-point matrix, rebuild with half the scale.
+    // Check if the current matrix is out of the range that can fit in a fixed-point matrix.
     if (func_80018BC4()) {
+        // If so, recreate the matrix but with half the scale.
         func_800E443C(&proj, translation, 2.0f * func_800CA6E8(D_8012D500));
     }
 
-    // Convert to fixed point and load as the viewproj matrix.
-    mlMtxApply(ctx->mtx);
-    gSPMatrix(ctx->gfx++, OS_K0_TO_PHYSICAL(ctx->mtx++),
-              G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    // Convert the matrix stack into fixed point and load it as the viewproj matrix.
+    mlMtxApply(arg0->unk4);
+    gSPMatrix(arg0->unk0++, OS_K0_TO_PHYSICAL(arg0->unk4++), G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
 
-    // Remember it.
-    D_8012D558 = ctx->mtx - 1;
+    // Record the viewproj matrix that was created.
+    D_8012D558 = arg0->unk4 - 1;
 
-    // Identity matrix into the model stack.
-    guMtxIdent(ctx->mtx);
-    gSPMatrix(ctx->gfx++, OS_K0_TO_PHYSICAL(ctx->mtx++),
-              G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    // Create an identity matrix and load it into the model stack.
+    guMtxIdent(arg0->unk4);
+    gSPMatrix(arg0->unk0++, OS_K0_TO_PHYSICAL(arg0->unk4++), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
 }
 
-void func_800E4628()
-{
+void func_800E4628() {
     D_8012D558 = D_8012D554 = NULL;
 }
 
-void func_800E4640(Gfx **gfx)
-{
+void func_800E4640(Gfx** gfx) {
     if (D_8012D508 != 0) {
         gSPDisplayList((*gfx)++, 0x08000000);
         return;
     }
-    gSPMatrix((*gfx)++, OS_K0_TO_PHYSICAL(D_8012D558),
-              G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPMatrix((*gfx)++, OS_K0_TO_PHYSICAL(D_8012D558), G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
 }
 
-void func_800E46A4(f32 out[4], f32 in[4])
-{
+void func_800E46A4(f32 out[4], f32 in[4]) {
     func_800F2D34(&D_8012D510, out, in);
 }
 
-u16 func_800E46D4()
-{
+u16 func_800E46D4() {
     return D_8012D550;
 }
 
-void func_800E46E0(Gfx **gfx, void *addr)
-{
-    // TODO: figure out what segment 8 is.
+void func_800E46E0(Gfx** gfx, void* addr) {
+    // TODO figure out what segment 8 is.
     gSPSegment((*gfx)++, 0x08, osVirtualToPhysical(addr));
 }

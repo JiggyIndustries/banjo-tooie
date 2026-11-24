@@ -1,562 +1,429 @@
-// The view (camera lens) object: position, rotation, FOV, aspect, near/far, matrices and frustum
-// planes, with frustum culling tests and the perspective matrix (a guPerspective equivalent).
 #include "core2/1EA3AA0.h"
-#include <types.h>
 
-extern void func_800EF8BC(void *, void *, f32);
-extern void func_800EF934(void *, void *, f32);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-typedef struct {
-    u8 pad_0[0xE8];
-    f32 aspect;
-    u8 pad_EC[0x24];
-    f32 unk_110;
-    f32 unk_114;
-    f32 unk_118;
-    f32 unk_11C;
-    f32 unk_120;
-    f32 unk_124;
-} S_CA2A8;
-extern f32 ml_sin2f(f32);
-extern f32 func_80013788(void);
-extern void ml_vec3f_normalizeMagnitude(f32 *);
-typedef struct {
-    u8 pad_0[0x18];
-    s32 pitch;
-    s32 yaw;
-} S_CA3A4;
-extern void func_800EF4E4(f32 *, s32, s32, f32, f32, f32);
-extern void ml_vec3f_add(S_CA3A4 *, f32 *);
-typedef struct Actor {
-    char pad_0[0xE4];
-    f32 fov;
-    f32 aspect;
-    char pad_EC[8];
-    f32 cot;
-} Actor;
-extern f32 func_800139F8(float);
-typedef struct {
-    char pad_0[0xEC];
-    f32 near;
-} unk_struct;
-typedef struct {
-    u8 pad_0[0x24];
-    f32 planes[4][4];
-} LocalPlanes;
-typedef struct {
-    u8 pad_0[0x24];
-    f32 planes[4][4];
-} StateCAB70;
-f32 ml_vec3f_dot_product();
-void ml_normalizeAngle_f(f32);
-typedef struct {
-    f32 pos[3], forward[3], rot[3];
-    f32 world_plane_0[4], world_plane_1[4], world_plane_2[4], world_plane_3[4];
-    f32 unk_64[4][4], unk_A4[4][4];
-    u8 pad_E4[0x14];
-    f32 unk_F8[3], unk_104[3], unk_110[3], unk_11C[3];
-    f32 unk_128[3], unk_134[3], unk_140[3], unk_14C[3], unk_158[3];
-} ViewCAF34;
-extern void func_800D93A0(f32 *, f32 *);
-extern void func_800D965C(f32 *, f32 (*)[4]);
-extern void func_800D9624(f32 *, f32 *);
-extern void mlMtxSet(f32 (*)[4]);
-extern void func_80019224(f32 *, f32 *);
-extern void func_80019480(f32 *, f32, f32, f32);
-typedef struct {
-    u8 pad_0[0xE8];
-    f32 aspect;
-    f32 near;
-    f32 far;
-    f32 cot;
-} StateCB124;
-extern void func_800F274C(f32 mf[4][4]);
-void func_800CA440();
-void func_800CA5F8(s32 param_0, f32 param_1, f32 param_2, f32 param_3);
-int func_800CA688(s32 param_0[3], f32 param_1, f32 param_2, f32 param_3);
-int func_800CA6C0(f32 param_0[3], f32 param_1, f32 param_2);
-void func_800CA6F0(f32 *param_0, f32 param_1);
-void func_800CAF34();
-
-void func_800CA1B0(u8 *view)
+void func_800CA1B0(Unk800CA334* arg0)
 {
-    s32 vec;
-    u8 *base;
-    base = view + 0xF8;
-    // Matching: empty block and the `base` reassignment below are needed for the match.
-    if (0) {
-    }
-    vec = base;
-    ml_vec3f_assign_value(vec, -1.0f, 0.0f, 0.0f);
-    func_800EF934(vec, vec,
-                  *(f32 *) (view + 0xE8) * (*(f32 *) ((base = view) + 0xE4) * 0.5f));
+    ml_vec3f_assign_value(arg0->unkF8, -1.0f, 0.0f, 0.0f);
+    func_800EF934(arg0->unkF8, arg0->unkF8, arg0->fovy * 0.5f * arg0->aspect);
 }
 
-void func_800CA218(u8 *view, f32 half_fov)
+void func_800CA218(Unk800CA334* arg0, f32 arg1)
 {
-    ml_vec3f_assign_value((f32 *) (view + 0x104), 0.0f, 1.0f, 0.0f);
-    func_800EF8BC((f32 *) (view + 0x104), (f32 *) (view + 0x104), half_fov);
-    ml_vec3f_assign_value((f32 *) (view + 0xF8), -1.0f, 0.0f, 0.0f);
-    func_800EF934((f32 *) (view + 0xF8), (f32 *) (view + 0xF8),
-                  ((f32 *) view)[0xE8 / 4] * half_fov);
+    ml_vec3f_assign_value(arg0->unk104, 0.0f, 1.0f, 0.0f);
+    func_800EF8BC(arg0->unk104, arg0->unk104, arg1);
+    ml_vec3f_assign_value(arg0->unkF8, -1.0f, 0.0f, 0.0f);
+    func_800EF934(arg0->unkF8, arg0->unkF8, arg0->aspect * arg1);
 }
 
-void func_800CA2A8(S_CA2A8 *view, f32 half_fov)
+void func_800CA2A8(Unk800CA334* arg0, f32 arg1)
 {
-    f32 s;
-    f32 c;
-    view->unk_110 = 0.0f;
-    s = ml_sin2f(half_fov);
-    view->unk_120 = s;
-    view->unk_114 = -s;
-    c = func_80013788();
-    view->unk_124 = -c;
-    view->unk_118 = -c;
-    view->unk_11C = view->unk_120 * view->aspect;
-    ml_vec3f_normalizeMagnitude(&view->unk_11C);
+    arg0->unk110[0] = 0.0f;
+    arg0->unk11C[1] = ml_sin2f(arg1);
+    arg0->unk110[1] = -arg0->unk11C[1];
+    arg0->unk110[2] = arg0->unk11C[2] = -ml_cos2f();
+    arg0->unk11C[0] = arg0->unk11C[1] * arg0->aspect;
+    ml_vec3f_normalizeMagnitude(arg0->unk11C);
 }
 
-void func_800CA314(s32 dst, s32 src)
+void func_800CA314(void* arg0, void* arg1)
 {
-    aligned4_memcpy(dst, src, 0x168);
+    aligned4_memcpy(arg0, arg1, 0x168);
 }
 
-int func_800CA334()
+Unk800CA334* func_800CA334(void)
 {
-    void *view;
-    view = heap_alloc(0x168);
-    // Matching: `| 0` is needed for the match.
-    func_800CA440((s32) view | 0);
-    return (int) view;
+    Unk800CA334* this;
+
+    this = heap_alloc(sizeof(Unk800CA334));
+    func_800CA440(this);
+    return this;
 }
 
-void func_800CA364(void *view)
+void func_800CA364(void* arg0) 
 {
-    heap_free(view);
+    heap_free(arg0);
 }
 
-void *func_800CA384(void *view)
+void* func_800CA384(void* arg0) 
 {
-    return defrag(view);
+    return defrag(arg0);
 }
 
-void func_800CA3A4(S_CA3A4 *view, f32 distance)
+void func_800CA3A4(Unk800CA334* arg0, f32 arg1)
 {
     f32 delta[3];
-    func_800EF4E4(delta, view->pitch, view->yaw, 0.0f, 0.0f, distance);
-    ml_vec3f_add(view, delta);
+
+    func_800EF4E4(delta, arg0->rotation[0], arg0->rotation[1], 0.0f, 0.0f, arg1);
+    ml_vec3f_add(arg0->position, delta);
 }
 
-int func_800CA3F4(s32 param_0, s32 view, f32 param_2[3])
+void func_800CA3F4(Unk800CA334* arg0, f32 arg1[3], f32 arg2)
 {
-    f32 offset[3];
-    // Matching: `| 0` is needed for the match.
-    ml_getdiff_vec3f(offset, param_0 | 0, view);
-    ml_vec3f_set_length(offset, param_2);
-    ml_vec3f_add(view, offset);
+    f32 delta[3];
+
+    ml_getdiff_vec3f(delta, arg0->position, arg1);
+    ml_vec3f_set_length(delta, arg2);
+    ml_vec3f_add(arg1, delta);
 }
 
-// Sets the defaults: FOV 40, aspect 4:3, near 1, far 10000.
-void func_800CA440(view) Actor *view;
+void func_800CA440(Unk800CA334* arg0)
 {
-    f32 half_fov;
-    func_800CA5F8(view, 0.0f, 0.0f, 0.0f);
-    func_800CA688(view, 0.0f, 0.0f, 0.0f);
-    func_800CA6C0(view, 1.0f, 10000.0f);
-    func_800CA6F0(view, 1.0f);
-    view->fov = 40.0f;
-    half_fov = view->fov * 0.5f;
-    view->cot = 1.0f / func_800139F8(half_fov);
-    view->aspect = 1.3333334f;
-    func_800CA218(view, half_fov);
-    func_800CA2A8(view, half_fov);
-    func_800CAF34(view);
+    f32 half;
+
+    func_800CA5F8(arg0, 0.0f, 0.0f, 0.0f);
+    func_800CA688(arg0, 0.0f, 0.0f, 0.0f);
+    func_800CA6C0(arg0, 1.0f, 10000.0f);
+    func_800CA6F0(arg0, 1.0f);
+    arg0->fovy = 40.0f;
+    half = arg0->fovy * 0.5f;
+    arg0->unkF4 = 1.0f / func_800139F8(half);
+    arg0->aspect = 1.3333334f;
+    func_800CA218(arg0, half);
+    func_800CA2A8(arg0, half);
+    func_800CAF34(arg0);
 }
 
-// Sets the aspect ratio.
-int func_800CA510(f32 view[3], f32 aspect)
+void func_800CA510(Unk800CA334* arg0, f32 aspect)
 {
-    *(f32 *) ((s8 *) view + 232) = aspect;
-    func_800CA1B0(view);
-    func_800CA2A8(view, view[57] * 0.5f);
+    arg0->aspect = aspect;
+    func_800CA1B0(arg0);
+    func_800CA2A8(arg0, arg0->fovy * 0.5f);
 }
 
-// Sets the FOV.
-void func_800CA558(void *view, f32 fov)
+void func_800CA558(Unk800CA334* arg0, f32 fovy)
 {
-    f32 half = fov * 0.5f;
-    *(f32 *) ((u8 *) view + 0xE4) = fov;
-    *(f32 *) ((u8 *) view + 0xF4) = 1.0f / func_800139F8(half);
-    func_800CA218(view, half);
-    func_800CA2A8(view, half);
+    f32 half;
+
+    arg0->fovy = fovy;
+    half = fovy * 0.5f;
+    arg0->unkF4 = 1.0f / func_800139F8(half);
+    func_800CA218(arg0, half);
+    func_800CA2A8(arg0, half);
 }
 
-void func_800CA5B8()
+//dupe
+void func_800CA5B8(f32* dst, f32* src)
 {
-    ml_vec3f_copy();
+    ml_vec3f_copy(dst,src);
 }
 
-void func_800CA5D8()
+//dupe
+void func_800CA5D8(f32* dst, s32* src)
 {
-    ml_vec3i_to_vec3f();
+    ml_vec3i_to_vec3f(dst,src);
 }
 
-// Sets the position.
-void func_800CA5F8(s32 view, f32 x, f32 y, f32 z)
+void func_800CA5F8(Unk800CA334* arg0, f32 x, f32 y, f32 z)
 {
-    ml_vec3f_assign_value(view, x, y, z);
+    ml_vec3f_assign_value(arg0->position, x, y, z);
 }
 
-// Sets position and rotation.
-func_800CA628(f32 view[3], f32 pos[3], f32 rot[3])
+void func_800CA628(Unk800CA334* arg0, f32 position[3], f32 rotation[3])
 {
     s32 i;
+
     for (i = 0; i < 3; i++) {
-        view[i] = pos[i];
-        view[i + 6] = rot[i];
+        arg0->position[i] = position[i];
+        arg0->rotation[i] = rotation[i];
     }
 }
 
-int func_800CA668(s32 view)
+void func_800CA668(Unk800CA334* arg0, f32 rotation[3])
 {
-    ml_vec3f_copy(view + 0x18);
+    ml_vec3f_copy(arg0->rotation, rotation);
 }
 
-// Sets the rotation.
-int func_800CA688(s32 view[3], f32 pitch, f32 yaw, f32 roll)
+void func_800CA688(Unk800CA334* arg0, f32 pitch, f32 yaw, f32 roll)
 {
-    ml_vec3f_assign_value(&view[6], pitch, yaw, roll);
+    ml_vec3f_assign_value(arg0->rotation, pitch, yaw, roll);
 }
 
-// Sets near and far.
-int func_800CA6C0(f32 view[3], f32 near_plane, f32 far_plane)
+void func_800CA6C0(Unk800CA334* arg0, f32 near, f32 far)
 {
-    f32 near_tmp;
-    f32 far_tmp;
-    // Matching: the temporaries and `* 1.0f` are needed for the match.
-    *(f32 *) ((s8 *) view + 236) = (near_tmp = near_plane);
-    view[60] = (far_tmp = far_plane) * 1.0f;
+    arg0->near = near;
+    arg0->far = far;
 }
 
-// Gets near and far.
-int func_800CA6D4(f32 *view, f32 *near_out, f32 *far_out)
+void func_800CA6D4(Unk800CA334* arg0, f32* near, f32* far)
 {
-    f32 *far_dst;
-    int near_idx;
-    // Matching: the aliases and index temporary are needed for the match.
-    far_dst = far_out;
-    *near_out = view[near_idx = 59];
-    *far_dst = view[60];
+    *near = arg0->near;
+    *far = arg0->far;
 }
 
-f32 func_800CA6E8(f32 *view)
+f32 func_800CA6E8(Unk800CA334* arg0)
 {
-    return view[89];
+    return arg0->unk164;
 }
 
-void func_800CA6F0(f32 *view, f32 param_1)
+void func_800CA6F0(Unk800CA334* arg0, f32 arg1)
 {
-    view[0x59] = param_1;
+    arg0->unk164 = arg1;
 }
 
-// Returns the aspect ratio.
-f32 func_800CA6FC(f32 *view)
+f32 func_800CA6FC(Unk800CA334* arg0)
 {
-    return view[58];
+    return arg0->aspect;
 }
 
-void func_800CA704(s32 view, s32 point, s32 delta)
+f32 func_800CA704(Unk800CA334* arg0, f32 arg1[3], f32 arg2[3])
 {
-    ml_getdiff_vec3f(delta, point, view);
-    ml_vec3f_dot_product(view + 0xC, delta);
+    ml_getdiff_vec3f(arg2, arg1, arg0->position);
+    return ml_vec3f_dot_product(arg0->unkC, arg2);
 }
 
-int func_800CA740(s32 view, s32 dst)
+void func_800CA740(Unk800CA334* arg0, f32 dst[3])
 {
-    // Matching: `| 0` is needed for the match.
-    ml_vec3f_copy(dst | 0, view + 0xC);
+    ml_vec3f_copy(dst, arg0->unkC);
 }
 
-int func_800CA768(s32 param_0, s32 param_1)
+f32 func_800CA768(Unk800CA334* arg0, f32 arg1[3])
 {
-    // Matching: `| 0` is needed for the match.
-    ml_vec3f_distance(param_1 | 0, param_0 | 0);
+    return ml_vec3f_distance(arg1, arg0->position);
 }
 
-// Returns the FOV.
-f32 func_800CA794(f32 *view)
+f32 func_800CA794(Unk800CA334* arg0)
 {
-    return view[57];
+    return arg0->fovy;
 }
 
-// Returns cot(FOV / 2).
-f32 func_800CA79C(f32 *view)
+f32 func_800CA79C(Unk800CA334* arg0)
 {
-    return view[61];
+    return arg0->unkF4;
 }
 
-int func_800CA7A4(s32 view)
+MtxF* func_800CA7A4(Unk800CA334* arg0)
 {
-    return view + 100;
+    return &arg0->unk64;
 }
 
-int func_800CA7AC(s32 view)
+MtxF* func_800CA7AC(Unk800CA334* arg0)
 {
-    long addr;
-    addr = view;
-    return addr + 0xA4;
+    return &arg0->unkA4;
 }
 
-f32 func_800CA7B4(unk_struct *view)
+f32 func_800CA7B4(Unk800CA334* arg0)
 {
-    return view->near;
+    return arg0->near;
 }
 
-// Gets FOV, aspect, near and far.
-int func_800CA7BC(f32 view[4], f32 *fov, f32 *aspect, f32 *near, f32 *far)
+void func_800CA7BC(Unk800CA334* arg0, f32* fovy, f32* aspect, f32* near, f32* far)
 {
-    *fov = view[57];
-    *aspect = view[58];
-    *near = view[59];
-    *far = view[60];
+    *fovy = arg0->fovy;
+    *aspect = arg0->aspect;
+    *near = arg0->near;
+    *far = arg0->far;
 }
 
-int func_800CA7E4(s32 view, s32 dst)
+void func_800CA7E4(Unk800CA334* arg0, f32 dst[3])
 {
-    // Matching: `| 0` is needed for the match.
-    ml_vec3f_copy(dst | 0, view | 0);
+    ml_vec3f_copy(dst, arg0->position);
 }
 
-// Truncates the position to 1/500 steps.
-void func_800CA810(f32 pos[3], s32 *out)
+void func_800CA810(Unk800CA334* arg0, s32 dst[3])
 {
-    out[0] = (s32) ((f32) (s32) (pos[0] * 500.0f) / 500.0f);
-    out[1] = (s32) ((f32) (s32) (pos[1] * 500.0f) / 500.0f);
-    out[2] = (s32) ((f32) (s32) (pos[2] * 500.0f) / 500.0f);
+    dst[0] = (f32)(s32)(arg0->position[0] * 500.0f) / 500.0f;
+    dst[1] = (f32)(s32)(arg0->position[1] * 500.0f) / 500.0f;
+    dst[2] = (f32)(s32)(arg0->position[2] * 500.0f) / 500.0f;
 }
 
-func_800CA8B4(f32 view[3], f32 pos[3], f32 rot[3])
+void func_800CA8B4(Unk800CA334* arg0, f32 position[3], f32 rotation[3])
 {
     s32 i;
+
     for (i = 0; i < 3; i++) {
-        pos[i] = view[i];
-        rot[i] = view[i + 6];
+        position[i] = arg0->position[i];
+        rotation[i] = arg0->rotation[i];
     }
 }
 
-func_800CA8F4(f32 view[3], f32 pos[3], f32 forward[3])
+void func_800CA8F4(Unk800CA334* arg0, f32 position[3], f32 arg2[3])
 {
     s32 i;
+
     for (i = 0; i < 3; i++) {
-        pos[i] = view[i];
-        forward[i] = view[i + 3];
+        position[i] = arg0->position[i];
+        arg2[i] = arg0->unkC[i];
     }
 }
 
-// Truncates the position to 1/500 steps, stored as s16.
-void func_800CA934(u8 *pos, u8 *out)
+void func_800CA934(Unk800CA334* arg0, s16 dst[3])
 {
-    (*(s16 *) ((s8 *) (out) + (0))) =
-        (s16) (s32) ((f32) (s32) ((*(f32 *) ((s8 *) (pos) + (0))) * 500.0f) / 500.0f);
-    (*(s16 *) ((s8 *) (out) + (2))) =
-        (s16) (s32) ((f32) (s32) ((*(f32 *) ((s8 *) (pos) + (4))) * 500.0f) / 500.0f);
-    (*(s16 *) ((s8 *) (out) + (4))) =
-        (s16) (s32) ((f32) (s32) ((*(f32 *) ((s8 *) (pos) + (8))) * 500.0f) / 500.0f);
+    dst[0] = (f32)(s32)(arg0->position[0] * 500.0f) / 500.0f;
+    dst[1] = (f32)(s32)(arg0->position[1] * 500.0f) / 500.0f;
+    dst[2] = (f32)(s32)(arg0->position[2] * 500.0f) / 500.0f;
 }
 
-void func_800CA9D8(f32 *view, s32 *dst)
+void func_800CA9D8(Unk800CA334* arg0, f32 dst[3])
 {
-    // Matching: the extra copies of the parameters are needed for the match.
-    s32 dst_copy = dst;
-    s32 view_addr = view;
-    ml_vec3f_copy(dst, view_addr + 0x18);
+    ml_vec3f_copy(dst, arg0->rotation);
 }
 
-// Gets the rotation.
-void func_800CAA00(f32 *view, f32 *pitch, f32 *yaw, f32 *roll)
+void func_800CAA00(Unk800CA334* arg0, f32* pitch, f32* yaw, f32* roll)
 {
-    *pitch = view[6];
-    *yaw = view[7];
-    *roll = view[8];
+    *pitch = arg0->rotation[0];
+    *yaw = arg0->rotation[1];
+    *roll = arg0->rotation[2];
 }
 
-// Returns the yaw.
-f32 func_800CAA1C(f32 *view)
+f32 func_800CAA1C(Unk800CA334* arg0)
 {
-    return view[7];
+    return arg0->rotation[1];
 }
 
-// AABB vs the four frustum planes; returns 1 if possibly visible.
-s32 func_800CAA24(LocalPlanes *view, f32 *box_max, f32 *box_min)
+s32 func_800CAA24(Unk800CA334* arg0, f32 arg1[3], f32 arg2[3])
 {
+    f32* plane;
+    f32 x;
+    f32 y;
+    f32 z;
     s32 i;
-    f32 term_x, term_y, term_z;
-    f32 *plane;
+
     for (i = 0; i < 4; i++) {
-        plane = view->planes[i];
-        term_x = plane[0];
-        term_y = plane[1];
-        term_z = plane[2];
-        term_x *= term_x >= 0.0f ? box_max[0] : box_min[0];
-        term_y *= term_y >= 0.0f ? box_max[1] : box_min[1];
-        term_z *= term_z >= 0.0f ? box_max[2] : box_min[2];
-        if (plane[3] + (term_x + term_y + term_z) >= 0.0f)
-            return 0;
+        plane = arg0->unk24[i];
+        x = arg0->unk24[i][0];
+        y = arg0->unk24[i][1];
+        z = arg0->unk24[i][2];
+        x *= (x >= 0.0f) ? arg1[0] : arg2[0];
+        y *= (y >= 0.0f) ? arg1[1] : arg2[1];
+        z *= (z >= 0.0f) ? arg1[2] : arg2[2];
+        if (plane[3] + (x + y + z) >= 0.0f) {
+            return FALSE;
+        }
     }
-    return 1;
+    return TRUE;
 }
 
-// Same as func_800CAA24, with s16 box corners.
-s32 func_800CAB70(StateCAB70 *view, s16 *box_max, s16 *box_min)
+s32 func_800CAB70(Unk800CA334* arg0, s16 arg1[3], s16 arg2[3])
 {
+    f32* plane;
+    f32 x;
+    f32 y;
+    f32 z;
     s32 i;
-    f32 term_x;
-    f32 term_y;
-    f32 term_z;
-    f32 *plane;
+
     for (i = 0; i < 4; i++) {
-        plane = view->planes[i];
-        term_x = view->planes[i][0];
-        term_y = view->planes[i][1];
-        term_z = view->planes[i][2];
-        term_x *= term_x >= 0.0f ? box_max[0] : box_min[0];
-        term_y *= term_y >= 0.0f ? box_max[1] : box_min[1];
-        term_z *= term_z >= 0.0f ? box_max[2] : box_min[2];
-        if (plane[3] + (term_x + term_y + term_z) >= 0.0f)
-            return 0;
+        plane = arg0->unk24[i];
+        x = arg0->unk24[i][0];
+        y = arg0->unk24[i][1];
+        z = arg0->unk24[i][2];
+        x *= (x >= 0.0f) ? arg1[0] : arg2[0];
+        y *= (y >= 0.0f) ? arg1[1] : arg2[1];
+        z *= (z >= 0.0f) ? arg1[2] : arg2[2];
+        if (plane[3] + (x + y + z) >= 0.0f) {
+            return FALSE;
+        }
     }
-    return 1;
+    return TRUE;
 }
 
-// Sphere vs the four frustum planes; returns 1 if possibly visible.
-s32 func_800CACEC(u8 *view, u8 *center, f32 radius)
+s32 func_800CACEC(Unk800CA334* arg0, f32 arg1[3], f32 arg2)
 {
-    // Matching: volatile and the goto loop are needed for the match.
-    volatile f32 delta_z;
-    volatile f32 delta_y;
-    f32 delta_x;
-    s32 offset;
-    u8 *plane;
+    f32 delta[3];
+    s32 i;
 
-    offset = 0;
-    plane = view + 0x24;
-    delta_x = (*(f32 *) ((s8 *) center + 0)) - (*(f32 *) ((s8 *) view + 0));
-    delta_y = (*(f32 *) ((s8 *) center + 4)) - (*(f32 *) ((s8 *) view + 4));
-    delta_z = (*(f32 *) ((s8 *) center + 8)) - (*(f32 *) ((s8 *) view + 8));
-loop_1:
-    if (radius <= ml_vec3f_dot_product(&delta_x, plane)) {
-        return 0;
+    delta[0] = arg1[0] - arg0->position[0];
+    delta[1] = arg1[1] - arg0->position[1];
+    delta[2] = arg1[2] - arg0->position[2];
+    for (i = 0; i < 4; i++) {
+        if (arg2 <= ml_vec3f_dot_product(delta, arg0->unk24[i])) {
+            return FALSE;
+        }
     }
-    offset += 0x10;
-    plane += 0x10;
-    if (offset == 0x40) {
-        return 1;
+    return TRUE;
+}
+
+s32 func_800CAD9C(Unk800CA334* arg0, f32 x, f32 y, f32 z)
+{
+    if ((arg0->unk24[0][0] * x + arg0->unk24[0][1] * y + arg0->unk24[0][2] * z + arg0->unk24[0][3] <= 0.0f)
+        && (arg0->unk24[1][0] * x + arg0->unk24[1][1] * y + arg0->unk24[1][2] * z + arg0->unk24[1][3] <= 0.0f)
+        && (arg0->unk24[2][0] * x + arg0->unk24[2][1] * y + arg0->unk24[2][2] * z + arg0->unk24[2][3] <= 0.0f)
+        && (arg0->unk24[3][0] * x + arg0->unk24[3][1] * y + arg0->unk24[3][2] * z + arg0->unk24[3][3] <= 0.0f)) {
+        return TRUE;
     }
-    goto loop_1;
+    return FALSE;
 }
 
-// Point inside all four frustum planes.
-int func_800CAD9C(f32 *view, f32 x, f32 y, f32 z)
+s32 func_800CAEA4(Unk800CA334* arg0, f32 x, f32 y, f32 z)
 {
-    if ((view[9] * x + view[10] * y + view[11] * z + view[12] <=
-         0.0f) &&
-        (view[13] * x + view[14] * y + view[15] * z + view[16] <=
-         0.0f) &&
-        (view[17] * x + view[18] * y + view[19] * z + view[20] <=
-         0.0f) &&
-        (view[21] * x + view[22] * y + view[23] * z + view[24] <=
-         0.0f))
-        return 1;
-    return 0;
+    return (arg0->unk24[2][0] * x + arg0->unk24[2][1] * y + arg0->unk24[2][2] * z + arg0->unk24[2][3]) <= 0.0f;
 }
 
-// Point against the third frustum plane only.
-int func_800CAEA4(f32 view[3], f32 x, f32 y, f32 z)
+f32 func_800CAF00(Unk800CA334* arg0, f32 angle)
 {
-    return (((view[17] * x) + (view[18] * y)) + (view[19] * z) +
-            view[20]) <= 0.0f;
+    return ml_normalizeAngle_f(arg0->rotation[1] + angle + 90.0f);
 }
 
-f32 func_800CAF00(f32 view[3], f32 offset)
+void func_800CAF34(Unk800CA334* arg0)
 {
-    ml_normalizeAngle_f(view[7] + offset + 90.0f);
+    f32 sp40[4];
+    f32 sp30[4];
+
+    func_800D93A0(sp40, arg0->rotation);
+    func_800D965C(sp40, arg0->unk64.m);
+    func_800D9624(sp30, sp40);
+    func_800D965C(sp30, arg0->unkA4.m);
+    mlMtxSet(&arg0->unk64);
+    ml_vec3f_assign_value(arg0->unkC, 0.0f, 0.0f, -1.0f);
+    func_80019224(arg0->unkC, arg0->unkC);
+    func_80019224(arg0->unk24[0], arg0->unkF8);
+    func_80019480(arg0->unk24[1], -arg0->unkF8[0], arg0->unkF8[1], arg0->unkF8[2]);
+    func_80019224(arg0->unk24[2], arg0->unk104);
+    func_80019480(arg0->unk24[3], arg0->unk104[0], -arg0->unk104[1], arg0->unk104[2]);
+    arg0->unk24[0][3] = -ml_vec3f_dot_product(arg0->position, arg0->unk24[0]);
+    arg0->unk24[1][3] = -ml_vec3f_dot_product(arg0->position, arg0->unk24[1]);
+    arg0->unk24[2][3] = -ml_vec3f_dot_product(arg0->position, arg0->unk24[2]);
+    arg0->unk24[3][3] = -ml_vec3f_dot_product(arg0->position, arg0->unk24[3]);
+    func_80019480(arg0->unk128[0], -arg0->unk11C[0], -arg0->unk11C[1], arg0->unk11C[2]);
+    func_80019224(arg0->unk128[1], arg0->unk11C);
+    func_80019224(arg0->unk128[2], arg0->unk110);
+    func_80019480(arg0->unk128[3], -arg0->unk11C[0], arg0->unk11C[1], arg0->unk11C[2]);
+    func_80019480(arg0->unk128[4], arg0->unk11C[0], -arg0->unk11C[1], arg0->unk11C[2]);
 }
 
-// Rebuilds the matrices and frustum planes from position and rotation.
-void func_800CAF34(view) ViewCAF34 *view;
+void func_800CB0E8(Unk800CA334* arg0, f32 dst[3], s32 index)
 {
-    f32 quat_0[4];
-    f32 quat_1[4];
-    func_800D93A0(quat_0, view->rot);
-    func_800D965C(quat_0, view->unk_64);
-    func_800D9624(quat_1, quat_0);
-    func_800D965C(quat_1, view->unk_A4);
-    mlMtxSet(view->unk_64);
-    ml_vec3f_assign_value(view->forward, 0.0f, 0.0f, -1.0f);
-    func_80019224(view->forward, view->forward);
-    func_80019224(view->world_plane_0, view->unk_F8);
-    func_80019480(view->world_plane_1, -view->unk_F8[0], view->unk_F8[1], view->unk_F8[2]);
-    func_80019224(view->world_plane_2, view->unk_104);
-    func_80019480(view->world_plane_3, view->unk_104[0], -view->unk_104[1],
-                  view->unk_104[2]);
-    view->world_plane_0[3] = -ml_vec3f_dot_product(view->pos, view->world_plane_0);
-    view->world_plane_1[3] = -ml_vec3f_dot_product(view->pos, view->world_plane_1);
-    view->world_plane_2[3] = -ml_vec3f_dot_product(view->pos, view->world_plane_2);
-    view->world_plane_3[3] = -ml_vec3f_dot_product(view->pos, view->world_plane_3);
-    func_80019480(view->unk_128, -view->unk_11C[0], -view->unk_11C[1],
-                  view->unk_11C[2]);
-    func_80019224(view->unk_134, view->unk_11C);
-    func_80019224(view->unk_140, view->unk_110);
-    func_80019480(view->unk_14C, -view->unk_11C[0], view->unk_11C[1],
-                  view->unk_11C[2]);
-    func_80019480(view->unk_158, view->unk_11C[0], -view->unk_11C[1],
-                  view->unk_11C[2]);
+    ml_vec3f_copy(dst, arg0->unk128[index]);
 }
 
-void func_800CB0E8(s32 view, u32 dst, s32 index)
+u16 func_800CB124(Unk800CA334* arg0, MtxF* mf)
 {
-    ml_vec3f_copy(dst, (void *) ((char *) view + 0x128 + index * 0xC));
-}
-
-// guPerspectiveF equivalent; returns perspNorm.
-u16 func_800CB124(StateCB124 *view, f32 mf[4][4])
-{
-    u16 perspNorm;
     f32 tmp;
+    u16 perspNorm;
     f32 near;
     f32 far;
     s32 i;
     s32 j;
-    near = view->near;
-    far = view->far;
-    if (near < 1.0f)
+
+    near = arg0->near;
+    far = arg0->far;
+    if (near < 1.0f) {
         near = 1.0f;
-    if (far < near + 100.0f)
+    }
+    if (far < (near + 100.0f)) {
         far = near + 100.0f;
+    }
     tmp = ((2 * near) * far) / (near - far);
-    if (((tmp * 0.5f) > 32767) || ((tmp * 0.5f) < (-32767))) {
-        tmp = ((tmp * 0.5f) > 32767) ? (32767) : (-32767);
+    if (((tmp * 0.5f) > 32767) || ((tmp * 0.5f) < -32767)) {
+        tmp = ((tmp * 0.5f) > 32767) ? 32767 : -32767;
         near = ((-(tmp / 0.5f)) * far) / ((2 * far) - (tmp / 0.5f));
     }
     func_800F274C(mf);
-    mf[0][0] = view->cot / view->aspect;
-    mf[1][1] = view->cot;
-    mf[2][2] = (near + far) / (near - far);
-    mf[2][3] = -1;
-    mf[3][2] = ((near + near) * far) / (near - far);
-    mf[3][3] = 0;
+    mf->m[0][0] = arg0->unkF4 / arg0->aspect;
+    mf->m[1][1] = arg0->unkF4;
+    mf->m[2][2] = (near + far) / (near - far);
+    mf->m[2][3] = -1.0f;
+    mf->m[3][2] = ((2.0f * near) * far) / (near - far);
+    mf->m[3][3] = 0.0f;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
-            mf[i][j] *= 0.5f;
+            mf->m[i][j] *= 0.5f;
         }
     }
     if ((near + far) <= 2.0f) {
-        perspNorm = (u16) 0xFFFF;
+        perspNorm = 0xFFFF;
     } else {
-        perspNorm = (u16) ((2.0f * 65536.0f) / (near + far));
-
+        perspNorm = (u16)(131072.0f / (near + far));
         if (perspNorm <= 0) {
-            perspNorm = (u16) 0x0001;
+            perspNorm = 1;
         }
     }
     return perspNorm;

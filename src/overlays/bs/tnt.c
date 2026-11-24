@@ -1,1092 +1,1010 @@
-// Player states of the Detonator (TNT) transformation: idle, hop-walk, jump, fall, self and
-// targeted detonation, death, bounces, rest and drone; exports the form hooks used by tntswim.
-#include "common.h"
-#include "overlays/ba/playerstate.h"
-#include "core2/anctrl.h"
-void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
+#include "bs/tnt.h"
 
-extern u8 D_80802230_bstnt[];
-extern s32 func_8009D454();
-extern f32 _batimer_get(PlayerState *, s32);
-extern void _batimer_set(PlayerState *, s32, f32);
-extern void _bapulse_entrypoint_3(PlayerState *, f32, f32);
-extern f32 bastick_getZonePosition(PlayerState *);
-extern s32 bastick_getZone(PlayerState *);
-extern f32 ml_mapNormal_f(f32, f32, f32);
-extern u8 D_8080223C_bstnt[];
-extern u8 D_80802284_bstnt[];
-extern s32 D_808022FC_bstnt[];
-extern void ml_vec3f_copy(f32 *);
-extern s32 func_800A4C48(s32);
-extern void func_800CA3F4(s32, f32 *, f32);
-extern void func_800BBCB8(f32 *, s32, f32, s32, void *);
-extern s32 D_80802328_bstnt[];
-extern s32 D_808023C8_bstnt[];
-extern f32 ml_max_f(f32, f32);
-extern f32 yaw_get(PlayerState *);
-extern f32 func_80092BE8(PlayerState *);
-extern void yaw_setIdeal(PlayerState *, f32);
-extern void func_8009328C(PlayerState *, f32);
-extern s32 D_808023F8_bstnt[];
-extern s32 D_80802408_bstnt[];
-extern void func_80092864(PlayerState *, f32);
-extern void func_8009BFE4(PlayerState *, f32, f32);
-extern void baroll_setAngularVelocity(PlayerState *, f32, f32);
-extern void bastick_setZoneMax(PlayerState *, s32, f32);
-extern void func_800959C8(PlayerState *, f32, f32);
-extern f32 _bapulse_entrypoint_1(PlayerState *);
-extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern s32 D_80802418_bstnt[];
-extern s32 D_8080246C_bstnt[];
-extern s32 D_808024B8_bstnt[];
-extern s32 D_80802504_bstnt[];
-extern s32 D_8080254C_bstnt[];
-extern s32 D_8080255C_bstnt[];
-extern AnimCtrl *baanim_getAnimCtrlPtr(PlayerState *);
-extern void func_8009BB24(PlayerState *, f32 *);
-extern void baanim_setEnd(PlayerState *, f32);
-extern void baanim_setEndAndDuration(PlayerState *, f32, f32);
-extern s32 D_8080256C_bstnt[];
-extern void yaw_setVelocityBounded(PlayerState *, f32, f32);
-extern f32 bastick_distance(PlayerState *);
-extern f32 bastick_getAngleRelativeToBanjo(PlayerState *);
-extern f32 yaw_getIdeal(PlayerState *);
-extern void baphysics_set_target_yaw(PlayerState *, f32);
-extern f32 baphysics_get_target_horizontal_velocity(PlayerState *);
-extern void baphysics_set_horizontal_velocity(PlayerState *, f32, f32);
-extern void baphysics_set_vertical_velocity(PlayerState *, f32);
-extern void baphysics_set_gravity(PlayerState *, f32);
-extern void func_8009D7A4(PlayerState *, f32, f32);
-extern f32 baphysics_get_vertical_velocity(PlayerState *);
-extern f32 baphysics_get_horizontal_velocity(PlayerState *);
-extern s32 D_8080257C_bstnt[];
-typedef struct bstnt_struct {
-    char pad[0x15C];
-    int unk15C;
-} BSTNT;
-extern s32 D_8080258C_bstnt[];
-extern s32 D_8080259C_bstnt[];
-extern s32 D_808025AC_bstnt[];
-extern s32 D_808025BC_bstnt[];
-extern s32 D_808025CC_bstnt[];
-extern u8 D_808022CC_bstnt[];
-extern s32 func_800B5BE4(s32);
-extern void func_800BABB8(s32, void *, s32, f32, void *);
-extern void func_800BA8F8(s32, f32, f32);
-extern void func_800BA5BC(s32, f32, f32);
-extern void func_800BA994();
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern f32 baanim_getTimer(PlayerState *);
-extern int baanim_isAt(PlayerState *, f32);
-extern void baphysics_set_terminal_velocity(PlayerState *, f32);
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 time_getDelta(void);
-void bstnt_entrypoint_4();
-int bstnt_entrypoint_8();
 
-void func_80800000_bstnt(s32 player)
-{
-    func_8009DF94(player, 0x504, 0x3F800000, 0x7FFF);
-}
-
-void func_80800028_bstnt(player) u8 *player;
-{
-    unsigned int handle;
-    handle = *(u8 *) ((u8 *) player + 0x160);
-    if (handle != 0) {
-        func_800C2FDC(handle & 0xFF, handle, player);
-    }
-    *(u8 *) ((u8 *) player + 0x160) = 0U;
-}
-
-void func_80800060_bstnt(player) s32 player;
-{
-}
-
-void func_80800068_bstnt(u8 *player)
-{
-    player[0x160] = func_8009D454(player, 0, D_80802230_bstnt);
-}
-
-void func_8080009C_bstnt(u8 *player)
-{
-    u8 handle;
-    handle = *(u8 *) ((s8 *) player + 0x160);
-    if (handle != 0) {
-        // Matching: empty block steers IDO's register allocation.
-        if ((handle && handle) && handle) {
-        }
-        func_800C2FDC(handle & 0xFF, handle, player);
-    }
-    *(u8 *) ((s8 *) player + 0x160) = 0U;
-}
-
-extern void func_80800164_bstnt(PlayerState *);
-
-void func_808000D4_bstnt(PlayerState *player, f32 timer)
-{
-    if (_batimer_get(player, 2) == 0.0f) {
-        _bapulse_entrypoint_3(player, 0.0f, 0.15f);
-        func_80092744(player, 1);
-        func_80092750(player, 255, 255, 255, 255);
-    }
-    _batimer_set(player, 2, timer);
-}
-
-void func_80800164_bstnt(PlayerState *player)
-{
-    f32 stick_pos;
-
-    stick_pos = bastick_getZonePosition(player);
-    if (bastick_getZone(player) == 0) {
-        baphysics_set_target_horizontal_velocity(player, 0.0f);
-    } else {
-        baphysics_set_target_horizontal_velocity(player, ml_mapNormal_f(stick_pos, 30.0f, 600.0f));
-    }
-}
-
-s32 func_808001C8_bstnt(s32 player, s32 state)
-{
-    if (bakey_pressed(player, 8)) {
-        state = 0x107;
-    }
-    if (bstnt_entrypoint_8(player)) {
-        state = 0x10E;
-    }
-    return state;
-}
-
-s32 func_80800218_bstnt(u8 *player, s32 state)
-{
-    s32 next_state;
-
-    next_state = state;
-    if (bainput_should_enter_first_person() != 0) {
-        next_state = _badrone_entrypoint_24(player);
-    }
-    if (bakey_pressed(player, 8) != 0) {
-        next_state = 0x107;
-    }
-    if (bstnt_entrypoint_8(player) != 0) {
-        next_state = 0x10E;
-    }
-    if ((*(u8 *) ((char *) player + 0x168) != 0) && (player_isStable(player) != 0)) {
-        next_state = 0x10D;
-    }
-    return next_state;
-}
-
-void func_808002AC_bstnt(s32 player, s32 pos)
-{
-    func_800BBCB8(pos | 0, 0, 1.0f, 8, &D_8080223C_bstnt);
-    func_800BBCB8(pos, 0, 1.0f, 0xC, &D_80802284_bstnt);
-}
-
-void func_8080030C_bstnt(player, pos) void *player;
-void *pos;
-{
-    f32 scale;
-    f32 offset[3];
-    f32 size;
-    s32 emitter;
-    s32 angle;
-    s32 unk_0;
-
-    emitter = func_800B5BE4(8);
-    func_800BABB8(emitter, pos, 0, 1.0f, D_808022CC_bstnt);
-    scale = 0.43f;
-    func_800BA8F8(emitter, scale, scale);
-    size = 19.0f / scale;
-    func_800BA5BC(emitter, size, size);
-    for (angle = 0; angle != 360; angle += 45) {
-        ml_vec3f_assign_value(&offset, 0.0f, angle, 480.0f);
-        func_800BA994(emitter, (s16) offset[0], (s16) offset[1], (s16) offset[2],
-                      (s16) offset[0], (s16) offset[1], (s16) offset[2]);
-        func_800BA22C(emitter, 1);
-        ml_vec3f_assign_value(&offset, -45.0f, angle, 430.0f);
-        func_800BA994(emitter, (s16) offset[0], (s16) offset[1], (s16) offset[2],
-                      (s16) offset[0], (s16) offset[1], (s16) offset[2]);
-        func_800BA22C(emitter, 1);
-    }
-}
-
-void func_808004F8_bstnt(player) s32 player;
-{
-    f32 pos[3];
-    ml_vec3f_copy(pos);
-    func_800CA3F4(func_800A4C48(player), pos, 80.0f);
-    func_800BBCB8(pos, 0, 1.0f, 1, &D_808022FC_bstnt);
-}
-
-void func_80800554_bstnt(s32 player)
-{
-    s8 _sfpad[8];
-    s32 pos;
-    s32 emitter_ref;
-    s32 emitter;
-
-    player_getCoords(player, &pos);
-    func_800CA3F4(func_800A4C48(player), &pos, 2e+01f);
-    emitter = func_800B5BE4(8);
-    emitter_ref = emitter;
-    func_800BABB8(emitter, &pos, 0, 1.0f, &D_80802328_bstnt);
-    func_800CA3F4(func_800A4C48(player), &pos, 45.0f);
-    func_800BABB8(emitter_ref, &pos, 0, 1.0f, &D_808023C8_bstnt);
-}
-
-extern void func_8009DB04(PlayerState *, s32, f32, s32);
-
-s32 func_808005F4_bstnt(void *player)
-{
-    s32 pos[3];
-
-    player_getCoords(player, pos);
-    _bashake_entrypoint_0(player, 3, 2);
-    func_8009DB04(player, 0x413, 1.0f, 0x7FFF);
-    func_808004F8_bstnt(player, pos);
-    func_8080030C_bstnt(player, pos);
-    func_808002AC_bstnt(player, pos);
-}
-
-int func_80800668_bstnt(Actor *actor)
-{
-    func_8009E474(actor);
-    baflag_clear(actor, 0x32);
-}
-
-void func_80800694_bstnt()
-{
-    func_8009E4AC();
-}
-
-s32 func_808006B4_bstnt(Actor *player, s32 fuse)
-{
-    *(u8 *) ((char *) player + 0x169) = fuse;
-    baflag_set(player, 0x32);
-    func_8009E55C(player, 1, 0x43480000);
-}
-
-s32 func_808006EC_bstnt(void *player)
-{
-    func_8009E55C(player, 1, 0x41E00000);
-    baflag_clear(player, 0x32);
-}
-
-void func_80800720_bstnt(PlayerState *player)
-{
-    player->unk168.bytes[1] = (u32) ml_max_f((f32) (player->unk168.bytes[1] - 1), 0.0f);
-    if (!player->unk168.bytes[1])
-        func_808006EC_bstnt(player);
-}
-
-extern void baroll_setIdeal(PlayerState *, f32);
-
-extern void func_8009BF5C(PlayerState *, f32);
-
-void func_808007EC_bstnt(PlayerState *player, s32 substate)
-{
-    player->unk15C.word = substate;
-
-switch (substate) {
-    case 1:
-        baanim_playForDuration_onceSmooth(player, 0xE6, 0x3FC00000);
-        func_8009FFD8(player, 1, 1, 3, 2);
-        baphysics_set_target_horizontal_velocity(player, 0.0f);
-        func_808000D4_bstnt(player, 10.0f);
-        break;
-    case 2:
-        func_808006B4_bstnt(player, 10);
-        func_808005F4_bstnt(player);
-        player_affectCurrentHealth(player, -1);
-        func_800931AC(player, 3);
-        player->unk16C = 800.0f;
-        player->unk170 = yaw_get(player);
-        func_8009328C(player, player->unk170);
-        break;
-    case 0:
-        yaw_setIdeal(player, func_80092BE8(player));
-        yaw_applyIdeal(player);
-        func_800931AC(player, 1);
-        func_808000D4_bstnt(player, 0.1f);
-        func_8009BC34(player);
-        func_8009BF5C(player, 0.0f);
-        baroll_setIdeal(player, 0.0f);
-}
-
-}
-
-s32 func_8080092C_bstnt(u8 *player)
-{
-    func_80800668_bstnt(player);
-    func_80800028_bstnt(player);
-    func_808007EC_bstnt(player, 0);
-}
-
-void func_80800960_bstnt(Actor *actor)
-{
-    func_80800694_bstnt(actor);
-    func_80800060_bstnt(actor);
-    *(s32 *) ((char *) actor + 0x15C) = 0;
-    func_808007EC_bstnt(actor, 1);
-}
-
-void func_80800998_bstnt(PlayerState *player)
-{
-    s32 next_state = 0;
-    f32 dt = time_getDelta();
-    func_8009D3A8(player, 0);
-
-if (player_inWater(player)) {
-    baphysics_set_gravity(player, -10.0f);
-    baphysics_set_terminal_velocity(player, -20.0f);
-}
-
-switch (*(s32 *) ((u8 *) player + 0x15C)) {
-    case 1:
-        if (baanim_isAt(player, 0.1587f))
-            func_80800068_bstnt(player);
-        if (baanim_isAt(player, 0.277f))
-            func_80800000_bstnt(player);
-        if (baanim_isAt(player, 0.434f))
-            func_808007EC_bstnt(player, 2);
-        break;
-    case 2:
-        func_8080009C_bstnt(player);
-        player->unk170 = ml_normalizeAngle_f(player->unk170 + player->unk16C * dt);
-        func_8009328C(player, player->unk170);
-        if (baanim_getTimer(player) > 0.78f)
-            player->unk16C = ml_max_f(0.0f, player->unk16C - 750.0f * dt);
-        if (baanim_isAt(player, 0.5f))
-            func_80800554_bstnt(player);
-        if (player->unk16C == 0.0f)
-            next_state = 0x10C;
-}
-
-func_80800720_bstnt(player);
-bstnt_entrypoint_4(player);
-bs_setState(player, next_state);
-}
-
-int bstnt_entrypoint_0(s32 index)
-{
-    return D_808023F8_bstnt[index];
-}
-
-void func_80800B60_bstnt(u8 *player, s32 substate)
-{
-    f32 yaw;
-    f32 player_pos[3];
-    f32 target_pos[3];
-    *((s32 *) (((s8 *) player) + 0x15C)) = substate;
-
-switch (substate) {
-    case 1:
-        baanim_playForDuration_onceSmooth(player, 0xE2, 0x3F333333);
-        func_8009FFD8(player, 1, 1, 3, 0);
-        func_8010114C(*(s32 *) ((s8 *) player + 0x164), 6, 0);
-        func_80101038(target_pos);
-        player_getCoords(player, player_pos);
-        func_800F1E6C(player_pos, target_pos, &yaw);
-        yaw_setIdeal(player, yaw);
-        _bamovegoto_entrypoint_0(player);
-        _bamovegoto_entrypoint_12(player, target_pos);
-        _bamovegoto_entrypoint_7(player, 0x3F333333);
-        _bamovegoto_entrypoint_13(player);
-        return;
-    case 2:
-        baanim_playForDuration_onceSmooth(player, 0xE3, 0x4059999A);
-        func_8009FFD8(player, 1, 1, 3, 6);
-        baphysics_set_target_horizontal_velocity(player, 0.0f);
-        func_8008F880(*(s32 *) ((s8 *) player + 0x164), target_pos);
-        player_getCoords(player, player_pos);
-        func_800F1E6C(target_pos, player_pos, &yaw);
-        yaw_setIdeal(player, yaw);
-}
-
-}
-
-void func_80800CB0_bstnt(s32 player)
-{
-    func_80800028_bstnt();
-    func_800951B4(player);
-}
-void func_80800CD8_bstnt(Actor *actor)
-{
-    func_80800060_bstnt();
-    *(s32 *) ((char *) actor + 0x15c) = 0;
-    func_80800B60_bstnt(actor, 1);
-}
-
-void func_80800D08_bstnt(u8 *player)
-{
-    s32 next_state;
-    s32 substate;
-
-    next_state = 0;
-    substate = (*(s32 *) ((s8 *) (player) + (0x15C)));
-
-switch (substate) {
-    case 1:
-        if (_bamovegoto_entrypoint_4(player) != 0) {
-            func_80800B60_bstnt(player, 2);
-        }
-        break;
-    case 2:
-        if (baanim_isAt(player, 0.1183f) != 0) {
-            func_80800068_bstnt(player);
-        }
-        if (baanim_isAt(player, 0.592f) != 0) {
-            func_80800000_bstnt(player);
-        }
-        if (baanim_isAt(player, 0.65f) != 0) {
-            func_8009514C(player);
-        }
-        if (baanim_isAt(player, 0.665f) != 0) {
-            func_8010114C(*(s32 *) ((s8 *) player + 0x164), 5, *(s32 *) ((s8 *) player + 0x184));
-            func_8080009C_bstnt(player);
-        }
-        if (baanim_isAt(player, 0.85f) != 0) {
-            func_800951B4(player);
-        }
-        if (baanim_isStopped(player) != 0) {
-            next_state = 0x10C;
-        }
-}
-
-bstnt_entrypoint_4(player);
-bs_setState(player, next_state);
-}
-
-int bstnt_entrypoint_1(s32 index)
-{
-    return D_80802408_bstnt[index];
-
-}
-
-void bstnt_entrypoint_2(player) s32 player;
-{
-    if (func_8009E74C(player, 0xC) == 0) {
-        func_800947EC(player, 1, 0);
-        func_80092864(player, 1.0f);
-        func_8009C000(player);
-        baroll_resetAngularVelocity(player);
-        bastick_popZone(player);
-        func_80095A40(player);
-        func_80092744(player, 0);
-    }
-
-}
-
-void bstnt_entrypoint_3(player) PlayerState *player;
-{
-    if (!func_8009E77C(player, 12)) {
-        *(s32 *) ((u8 *) player + 0x164) = 0;
-        *(s8 *) ((u8 *) player + 0x168) = 0;
-        *(s8 *) ((u8 *) player + 0x16A) = 0;
-        _batimer_set(player, 2, 0.0f);
-        func_80092864(player, 0.899993896484375f);
-        func_8009BFE4(player, 1000.0f, 12.0f);
-        baroll_setAngularVelocity(player, 1000.0f, 12.0f);
-        bastick_pushZone(player);
-        bastick_setZoneMax(player, 0, 0.12f);
-        bastick_setZoneMax(player, 1, 1.0f);
-        func_800959C8(player, 85.0f, 38.0f);
-        func_800947EC(player, 1, 1);
-    }
-
-}
-
-void bstnt_entrypoint_4(player) PlayerState *player;
-{
-    s32 tint;
-
-if (_batimer_decrement(player, 2)) {
-    func_80092744(player, 0);
-    _bapulse_entrypoint_2(player);
-} else if (_batimer_get(player, 2) > 0.0f) {
-
-_bapulse_entrypoint_4(player);
-tint = (s32) func_800F12D4(_bapulse_entrypoint_1(player), 0.0f, 1.0f, 0.0f, 255.0f);
-func_80092750(player, 255, tint, tint, 255);
-}
-player->unk168.bytes[0] = 0;
-}
-
-void func_80801058_bstnt(s32 player)
-{
-    _basudie_entrypoint_8();
-    bstnt_entrypoint_2(player);
-}
-void func_80801080_bstnt(s32 player)
-{
-    f32 pos[3];
-
-    bstnt_entrypoint_3();
-    _basudie_entrypoint_9(player, 0x42480000);
-    func_80800554_bstnt(player);
-    player_getCoords(player, pos);
-    func_808004F8_bstnt(player, pos);
-    func_8080030C_bstnt(player, pos);
-    func_808002AC_bstnt(player, pos);
-    func_8009DB04(player, 0x693, 1.0f, 0x7FFF);
-    func_8009D9D4(player);
-    func_800BBCB8(pos, 0, 1.0f, 1, &D_80802418_bstnt);
-    func_800BBCB8(pos, 0, 1.0f, 1, &D_8080246C_bstnt);
-    func_800BBCB8(pos, 0, 1.0f, 1, &D_808024B8_bstnt);
-    func_800BBCB8(pos, 0, 1.0f, 9, &D_80802504_bstnt);
-}
-
-void func_80801190_bstnt(s32 player)
-{
-    _basudie_entrypoint_10();
-    bstnt_entrypoint_4(player);
-}
-int bstnt_entrypoint_5(s32 index)
-{
-    return D_8080254C_bstnt[index];
-}
-
-void func_808011CC_bstnt(s32 player)
-{
-    bstnt_entrypoint_3();
-    _bsdrone_entrypoint_0(player);
-}
-void func_808011F4_bstnt(s32 player)
-{
-    _bsdrone_entrypoint_1();
-    bstnt_entrypoint_4(player);
-}
-void func_8080121C_bstnt(s32 player)
-{
-    bstnt_entrypoint_2();
-    _bsdrone_entrypoint_2(player);
-}
-int bstnt_entrypoint_6(s32 index)
-{
-    return D_8080255C_bstnt[index];
-}
-
-void func_80801258_bstnt(PlayerState *player)
-{
-    AnimCtrl *anim;
-    bstnt_entrypoint_3(player);
-    anim = baanim_getAnimCtrlPtr(player);
-    anctrl_reset(anim);
-    anctrl_setIndex(anim, 0xE5);
-    anctrl_setStart(anim, 0.5036f);
-    anctrl_setDuration(anim, 0.7f);
-    anctrl_setPlaybackType(anim, 3);
-    anctrl_start(anim);
-    func_8009FFD8(player, 1, 1, 3, 6);
-    player->unk15C.word = 0;
-}
-
-void func_808012F8_bstnt(PlayerState *player)
-{
-    s32 next_state;
-    AnimCtrl *anim;
-    f32 unk_0[3];
-
-    next_state = 0;
-    anim = baanim_getAnimCtrlPtr(player);
-    func_8009D3A8(player, 0);
-    func_80800164_bstnt(player);
-    func_8009BB24(player, unk_0);
-    switch (player->unk15C.word) {
-        case 2:
-            break;
-
-case 0:
-    if (func_8008DF8C(player, 0x82)) {
-        baanim_setEnd(player, 0.6538f);
-        player->unk15C.word = 1;
-    }
-
-break;
-
-case 1:
-    if (player_isStable(player)) {
-        func_800A2EAC(player);
-        baphysics_set_target_horizontal_velocity(player, 0);
-        baanim_setEndAndDuration(player, 1.0f, 1);
-        player->unk15C.word = 2;
-    }
-
-}
-if (player_inWater(player))
-    next_state = 0x111;
-if (player_isStable(player) &&
-    (bastick_getZone(player) > 0 || (player->unk15C.word == 2 && anctrl_isStopped(anim)))) {
-    if (baflag_isTrue(player, 0x19))
-        next_state = _badrone_entrypoint_28(player);
-    else
-        next_state = 0x10C;
-}
-bstnt_entrypoint_4(player);
-bs_setState(player, next_state);
-}
-
-s32 func_80801464_bstnt(Actor *actor)
-{
-    func_8009BF5C(actor, 0);
-    baroll_setIdeal(actor, 0);
-    bstnt_entrypoint_2(actor);
-}
-
-int bstnt_entrypoint_7(s32 index)
-{
-    return D_8080256C_bstnt[index];
-}
-
-// B pressed and the detonation counter allows it; otherwise plays the error sound.
-int bstnt_entrypoint_8(player)
-Actor *player;
-{
-    if (!bakey_pressed(player, 9)) {
-        return 0;
-    }
-    if (player_getCurrentHealth(player) >= 2) {
-        return 1;
-    }
-    func_800FC660(0xf);
-    return 0;
-}
-
-void func_8080150C_bstnt(PlayerState *player)
-{
-    AnimCtrl *anim;
-    f32 unk_0;
-    f32 yaw;
-    bstnt_entrypoint_3();
-    anim = baanim_getAnimCtrlPtr(player);
-    anctrl_reset(anim);
-    anctrl_setSmoothTransition(anim, 0);
-    anctrl_setIndex(anim, 0xE2);
-    anctrl_setSubrange(anim, 0.0f, 0.4008f);
-    anctrl_setDuration(anim, 1.0f);
-    anctrl_setPlaybackType(anim, 1);
-    anctrl_start(anim);
-    func_8009FFD8(player, 1, 3, 1, 6);
-    yaw_setVelocityBounded(player, 1200.0f, 10.0f);
-    if (bastick_distance(player) != 0.0f) {
-        yaw_setIdeal(player, bastick_getAngleRelativeToBanjo(player));
-    }
-    baphysics_set_target_yaw(player, yaw_getIdeal(player));
-    func_80800164_bstnt(player);
-    yaw = yaw_getIdeal(player);
-    baphysics_set_horizontal_velocity(player, yaw,
-                                      baphysics_get_target_horizontal_velocity(player));
-    baphysics_set_vertical_velocity(player, 693.5f);
-    baphysics_set_gravity(player, -1200.0f);
-    func_8009D7A4(player, 1.35f, 1.45f);
-    *((s32 *) (((u8 *) player) + 0x15C)) = 0;
-}
-
-void func_8080166C_bstnt(PlayerState *player)
-{
-    s32 next_state;
-    AnimCtrl *anim;
-
-    next_state = 0;
-    anim = baanim_getAnimCtrlPtr(player);
-    func_80800164_bstnt(player);
-    if (bakey_released(player, 8) && baphysics_get_vertical_velocity(player) > 0.0f) {
-        baphysics_reset_gravity(player);
-
-}
-switch (*(s32 *) ((u8 *) player + 0x15C)) {
-    case 0:
-        if (func_8008DF8C(player, 0x82)) {
-            baanim_setEndAndDuration(player, 1, 0.7f);
-            *(s32 *) ((u8 *) player + 0x15C) = 2;
-        } else if (anctrl_isStopped(anim)) {
-
-baanim_setEndAndDuration(player, 0.651f, 3.0f);
-*(s32 *) ((u8 *) player + 0x15C) = 1;
-}
-break;
-case 1:
-    if (func_8008DF8C(player, 0x82)) {
-        baanim_setEndAndDuration(player, 1, 1.0f);
-        *(s32 *) ((u8 *) player + 0x15C) = 2;
-    }
-    break;
-case 2:
-    func_8009D3A8(player, 0);
-    if (player_isStable(player)) {
-        func_800A2EAC(player);
-        baanim_setEndAndDuration(player, 1, 1.0f);
-        *(s32 *) ((u8 *) player + 0x15C) = 3;
-    }
-    break;
-case 3:
-    baphysics_set_target_horizontal_velocity(player, baphysics_get_horizontal_velocity(player) * 0.25f);
-    func_8009D2D8(player, 3);
-    func_8009D3A8(player, 0);
-    if (anctrl_isStopped(anim)) {
-        if (baphysics_get_horizontal_velocity(player) > 0.0f)
-            next_state = 0x108;
-        else
-            next_state = 0x10C;
-    }
-    }
-    if (baphysics_get_vertical_velocity(player) < 0.0f && player_inWater(player))
-        next_state = 0x111;
-    if (bstnt_entrypoint_8(player))
-        next_state = 0x10E;
-    if (player_isStable(player) && bakey_pressed(player, 8))
-        next_state = 0x107;
-    bstnt_entrypoint_4(player);
-    bs_setState(player, next_state);
-    }
-
-    void func_808018D0_bstnt(s32 player)
-    {
-        baphysics_reset_gravity();
-        func_8009BF5C(player, 0);
-        baroll_setIdeal(player, 0);
-        bstnt_entrypoint_2(player);
-    }
-
-    int bstnt_entrypoint_9(s32 index)
-    {
-        return D_8080257C_bstnt[index];
-    }
-
-    // Interrupt 0x42 hands over the actor to detonate at.
-void bstnt_entrypoint_10(u8 *player)
-    {
-        if (func_8009E6EC() == 0x42) {
-            (*(s32 *) ((s8 *) (player) + (0x164))) = func_80099A4C(player);
-            (*(s8 *) ((s8 *) (player) + (0x168))) = 1;
-            func_8009E830(player, 2);
-            return;
-        }
-        func_80099B94(player);
-    }
-
-    void func_80801980_bstnt(PlayerState *player, s32 substate)
-    {
-        extern f32 rand_fBounded(f32, f32);
-        extern f32 ml_map_f(f32, f32, f32, f32, f32);
-        AnimCtrl *anim;
-        f32 speed;
-        f32 anim_duration;
-        f32 jump_velocity;
-        anim = (void *) baanim_getAnimCtrlPtr(player);
-        player->unk15C.word = substate;
-        switch (substate) {
-            case 1: {
-                func_8009DB04(player, 0x3F0, rand_fBounded(0.96f, 1.04f), 10000);
-                func_800A2EEC(player, 4);
-                func_8009FFD8(player, 1, 1, 1, 2);
-
-if (bastick_distance(player) != 0.0f) {
-    yaw_setIdeal(player, bastick_getAngleRelativeToBanjo(player));
-}
-
-baphysics_set_target_yaw(player, yaw_getIdeal(player));
-func_80800164_bstnt(player);
-baphysics_set_horizontal_velocity(player, yaw_getIdeal(player),
-                                  baphysics_get_target_horizontal_velocity(player));
-speed = baphysics_get_target_horizontal_velocity(player);
-anim_duration = ml_map_f(speed, 30.0f, 600.0f, 0.35f, 0.7f);
-jump_velocity = ml_map_f(speed, 30.0f, 600.0f, 346.75f, 693.5f);
-anctrl_reset(anim);
-anctrl_setIndex(anim, 0xE2);
-anctrl_setSubrange(anim, 0.0f, 0.4008f);
-anctrl_setDuration(anim, anim_duration);
-anctrl_setPlaybackType(anim, 1);
-anctrl_start(anim);
-baphysics_set_vertical_velocity(player, jump_velocity);
-break;
-
-}
-case 2:
-    baanim_setEndAndDuration(player, 0.651f, 3.0f);
-    break;
-case 3:
-    baanim_setEndAndDuration(player, 0.93f, 0.7f);
-    break;
-case 4:
-    player->unk16C = baphysics_get_horizontal_velocity(player) * 0.25f;
-    func_8009D2D8(player, 3);
-    baphysics_set_target_horizontal_velocity(player, player->unk16C);
-    func_800A2FCC(player, 0);
-    baanim_setEndAndDuration(player, 0.93f, 0.7f);
-    break;
-case 0:
-    func_8009BF5C(player, 0.0f);
-    baroll_setIdeal(player, 0.0f);
-    }
-    }
-
-    void func_80801C0C_bstnt(BSTNT *player)
-    {
-        BSTNT *tnt;
-        tnt = player;
-        bstnt_entrypoint_3();
-        tnt->unk15C = 0;
-        func_80801980_bstnt(tnt, 1);
-    }
-
-    void func_80801C3C_bstnt(PlayerState *player)
-    {
-        s32 next_state = 0;
-        AnimCtrl *anim;
-        f32 unk_0[3];
-
-        anim = baanim_getAnimCtrlPtr(player);
-        func_80800164_bstnt(player);
-        func_8009BB24(player, unk_0);
-        switch ((u32) player->unk15C.word) {
-            case 1:
-                if (func_8008DF8C(player, 0x82))
-                    func_80801980_bstnt(player, 3);
-                else if (anctrl_isStopped(anim))
-                    func_80801980_bstnt(player, 2);
-                next_state = func_808001C8_bstnt(player, 0);
-                break;
-            case 2:
-                if (func_8008DF8C(player, 0x82))
-                    func_80801980_bstnt(player, 3);
-                next_state = func_808001C8_bstnt(player, 0);
-                break;
-            case 3:
-                func_8009D3A8(player, 0);
-                if (player_isStable(player))
-                    func_80801980_bstnt(player, 4);
-                next_state = func_808001C8_bstnt(player, 0);
-                break;
-            case 4:
-                if (player->unk168.bytes[0] && player_isStable(player))
-                    next_state = 0x10D;
-                func_8009D3A8(player, 0);
-                if (anctrl_isStopped(anim)) {
-                    if (baphysics_get_target_horizontal_velocity(player) > 0.0f) {
-                        func_80801980_bstnt(player, 1);
-                    } else {
-
-next_state = 0x10C;
-}
-}
-else
-{
-    baphysics_set_target_horizontal_velocity(player, player->unk16C);
-}
-next_state = func_80800218_bstnt(player, next_state);
-}
-if (player_inWater(player))
-    next_state = 0x111;
-bstnt_entrypoint_4(player);
-bs_setState(player, next_state);
-}
-
-void func_80801E20_bstnt(s32 player)
-{
-    func_80801980_bstnt(player, 0);
-    bstnt_entrypoint_2(player);
-}
-
-int bstnt_entrypoint_11(s32 index)
-{
-    return D_8080258C_bstnt[index];
-}
-
-s32 func_80801E60_bstnt(void *player)
-{
-    bstnt_entrypoint_3();
-    _babounce_entrypoint_4(player, 1);
-    _babounce_entrypoint_5(player, 0xE9, 0x3ED0FF97);
-}
-
-void func_80801EA0_bstnt(Actor *player)
-{
-    s32 next_state;
-    next_state = 0;
-    if (baanim_isAt(player, 0.5f) != 0) {
-        func_800951B4(player);
-    }
-    if (_babounce_entrypoint_2(player) != 0) {
-        func_80800164_bstnt(player);
-    }
-    if (_babounce_entrypoint_9(player) != 0) {
-        next_state = 0x10C;
-    }
-    bstnt_entrypoint_4(player);
-    bs_setState(player, next_state);
-}
-
-void func_80801F20_bstnt(s32 player)
-{
-    _babounce_entrypoint_3();
-    bstnt_entrypoint_2(player);
-}
-int bstnt_entrypoint_12(s32 index)
-{
-    return D_8080259C_bstnt[index];
-}
-
-s32 func_80801F5C_bstnt(s32 player)
-{
-    bstnt_entrypoint_3(player);
-    _babounce_entrypoint_4(player, 2);
-    _babounce_entrypoint_5(player, 0xE9, 0x3ED0FF97);
-}
-
-int func_80801F9C_bstnt(Actor *player)
-{
-    s32 next_state;
-    next_state = 0;
-    if (_babounce_entrypoint_2(player)) {
-        func_80800164_bstnt(player);
-    }
-    if (_babounce_entrypoint_9(player)) {
-        next_state = 0x10C;
-    }
-    bstnt_entrypoint_4(player);
-    bs_setState(player, next_state);
-}
-
-void func_80802000_bstnt(s32 player)
-{
-    _babounce_entrypoint_3();
-    bstnt_entrypoint_2(player);
-}
-int bstnt_entrypoint_13(s32 index)
-{
-    return D_808025AC_bstnt[index];
-}
-
-void func_8080203C_bstnt(s32 player)
-{
-    _bsrest_entrypoint_14();
-    bstnt_entrypoint_2(player);
-}
-void func_80802064_bstnt(s32 player)
-{
-    bstnt_entrypoint_3();
-    _bsrest_entrypoint_16(player);
-}
-int func_8080208C_bstnt(Actor *player)
-{
-    s32 next_state;
-    next_state = 0;
-    if (_bsrest_entrypoint_20()) {
-        next_state = _bsrest_entrypoint_13(player);
-    }
-    bstnt_entrypoint_4(player);
-    bs_setState(player, next_state);
-}
-
-int bstnt_entrypoint_14(s32 index)
-{
-    return D_808025BC_bstnt[index];
-}
-
-void func_808020EC_bstnt(s32 player)
-{
-    bstnt_entrypoint_2();
-    func_80090A2C(player);
-}
-int func_80802114_bstnt(Actor *player)
-{
-    int anim_id;
-    s32 tnt;
-    tnt = player;
-    bstnt_entrypoint_3(player);
-    anim_id = 0xe5;
-    baanim_playForDuration_loopSmooth(tnt, anim_id, 0x40D00000);
-    func_8009FFD8(tnt, 1, 1, 1, 2);
-    baphysics_set_target_horizontal_velocity(tnt, 0);
-    func_800909CC(tnt);
-}
-
-void func_8080217C_bstnt(PlayerState *player)
-{
-    s32 next_state;
-    next_state = 0;
-    if (bastick_getZone(player) > 0)
-        next_state = 0x108;
-    if (player_inWater(player))
-        next_state = 0x111;
-    next_state = func_80800218_bstnt(player, next_state);
-    bstnt_entrypoint_4(player);
-    bs_setState(player, next_state);
-}
-
-int bstnt_entrypoint_15(s32 index)
-{
-    return D_808025CC_bstnt[index];
-}
+void bstnt_entrypoint_4(PlayerState*);
+s32 bstnt_entrypoint_8(PlayerState*);
 
 // TU-NOTE: this overlay's .data is defined here in C. The tables hold pointers to functions
 // of this file; IDO's assembler schedules some functions differently unless they are in the same unit.
 extern void _bstnt_entrypoint_10();
-extern void _basudie_entrypoint_11();
-extern void _bsdrone_entrypoint_3();
-extern void func_80099AA8();
-u8 D_80802230_bstnt[12] = {0x3, 0x6, 0x0, 0x13, 0x5, 0x7, 0x0, 0x11, 0x0, 0x0, 0x0, 0x0};
-u8 D_8080223C_bstnt[72] = {0x0,  0x1D, 0x9,  0xE2, 0x0,  0x1B, 0xF8, 0x30, 0xFB, 0x50, 0x0, 0x2C,
-                           0xFF, 0x38, 0x1,  0xC2, 0xFF, 0x38, 0x0,  0xC8, 0x3,  0x20, 0x0, 0xC8,
-                           0x0,  0x16, 0x10, 0x0,  0x0,  0x27, 0x0,  0x0,  0x0,  0xC8, 0x0, 0x0,
-                           0x0,  0xF0, 0x0,  0x22, 0x0,  0x26, 0x0,  0x26, 0x0,  0x1C, 0x0, 0x1C,
-                           0x0,  0x15, 0x0,  0x0,  0x0,  0xCC, 0x0,  0x2B, 0x1,  0x4C, 0x1, 0xB3,
-                           0x0,  0x4,  0x0,  0xB3, 0x0,  0x7,  0x0,  0x2,  0x0,  0x0,  0x0, 0x0};
-u8 D_80802284_bstnt[72] = {0x0,  0x1D, 0x9,  0xE2, 0x0,  0x1B, 0xF8, 0x30, 0xFB, 0x50, 0x0, 0x2C,
-                           0xFE, 0x70, 0x0,  0xFA, 0xFE, 0x70, 0x1,  0x90, 0x1,  0x90, 0x1, 0x90,
-                           0x0,  0x16, 0x10, 0x0,  0x0,  0x27, 0x0,  0x0,  0x0,  0xC8, 0x0, 0x0,
-                           0x0,  0xF0, 0x0,  0x22, 0x0,  0x26, 0x0,  0x26, 0x0,  0x1C, 0x0, 0x1C,
-                           0x0,  0x15, 0x0,  0x0,  0x0,  0xCC, 0x0,  0x2B, 0x1,  0x4C, 0x1, 0xB3,
-                           0x0,  0x4,  0x0,  0x99, 0x0,  0x7,  0x0,  0x2,  0x0,  0x0,  0x0, 0x0};
-u8 D_808022CC_bstnt[48] = {0x0,  0x1D, 0x9, 0xDC, 0x0, 0x18, 0x0, 0x0,  0x0,  0x0,  0x1,  0x0,
-                           0x1,  0x0,  0x0, 0x15, 0x0, 0x0,  0x0, 0x19, 0x0,  0x20, 0xDE, 0xA7,
-                           0x71, 0xDC, 0x0, 0x1E, 0x0, 0x28, 0x0, 0x28, 0x0,  0x22, 0x0,  0x80,
-                           0x0,  0x80, 0x1, 0x0,  0x1, 0x0,  0x0, 0x16, 0x10, 0x0,  0x0,  0x0};
-s32 D_808022FC_bstnt[11] = {0x1D09D6, 0x150019,  0x4C0016,  0x1000001E, 0x1E001E, 0x190000,
-                            0x22,     0x1000100, 0x4000400, 0x2B0100,   0x1000000};
-s32 D_80802328_bstnt[40] = {
-    0x1D09DC,  0x2CFFD8,  0x32FFD8, 0x280064,  0x280015, 0x140066, 0x20DEA7,  0x71500022,
-    0x1000180, 0x2000300, 0x161000, 0x180000,  0x30000,  0x2B,     0x2CC03CC, 0x210000,
-    0x0,       0xAFF9C,   0x280000, -0x63FFD8, 0x11A,    0x210000, 0x5A,      0xA0064,
-    0x280000,  0x640028,  0x11A,    0x210000,  0xB4,     0xA0000,  0x28FF9C,  0x28,
-    -0x63FEE6, 0x210000,  0x10E,    0xA0000,   0x280064, 0x28,     0x64011A,  0x0};
-s32 D_808023C8_bstnt[12] = {0x210000, 0x78,    0x2B0480, 0x480002C, -0x27FFE2, -0x27FFD8,
-                            0x3C0028, 0xAFFF6, 0xAFFF6,  0xA0019,   0xA031A,   0x0};
-s32 D_808023F8_bstnt[4] = {(u32) func_8080092C_bstnt, (u32) func_80800960_bstnt,
-                           (u32) func_80800998_bstnt, (u32) _bstnt_entrypoint_10};
-s32 D_80802408_bstnt[4] = {(u32) func_80800CB0_bstnt, (u32) func_80800CD8_bstnt,
-                           (u32) func_80800D08_bstnt, (u32) _bstnt_entrypoint_10};
-s32 D_80802418_bstnt[21] = {0x1D0962, 0x160002,  0x150000,  0xB3001E,   0x1E001E,  0x2EFFA8,
-                            0x2BC,    -0x57FE99, 0x2BC001B, -0x5DB05DC, 0x3040B,   0x36B00008,
-                            0xE60119, 0x40099,   0x70004,   0x2B0266,   0x2660026, 0x38400C8,
-                            0x384,    0xC80000,  0x0};
-s32 D_8080246C_bstnt[19] = {0x1D0963, 0x160002,  0x150000,  0xB3001E,  0x1E001E,
-                            0x2EFFAB, 0x28A,     -0x54FE99, 0x28A001B, -0x5DB05DC,
-                            0x800E6,  0x1190004, 0x990007,  0x4002B,   0x2660266,
-                            0x260384, 0xC80000,  0x38400C8, 0x0};
-s32 D_808024B8_bstnt[19] = {0x1D0964, 0x160002,  0x150000,  0xB3001E,  0x1E001E,
-                            0x2EFFB0, 0x258,     -0x4FFE99, 0x258001B, -0x5DB05DC,
-                            0x800E6,  0x1190004, 0x990007,  0x4002B,   0x2660266,
-                            0x260384, 0xC80000,  0x38400C8, 0x0};
-s32 D_80802504_bstnt[18] = {0x1D0961, 0xB001E,   0x320050,  0x1E0015,   0xB3,     0x2EFFC4,
-                            0xC8,     -0x27FE99, 0x190001B, -0x5DB05DC, 0x40099,  0x70003,
-                            0x2B0200, 0x2800026, -0xC700C8, -0xC7FF38,  0xC800C8, 0x0};
-s32 D_8080254C_bstnt[4] = {(u32) func_80801058_bstnt, (u32) func_80801080_bstnt,
-                           (u32) func_80801190_bstnt, (u32) _basudie_entrypoint_11};
-s32 D_8080255C_bstnt[4] = {(u32) func_8080121C_bstnt, (u32) func_808011CC_bstnt,
-                           (u32) func_808011F4_bstnt, (u32) _bsdrone_entrypoint_3};
-s32 D_8080256C_bstnt[4] = {(u32) func_80801464_bstnt, (u32) func_80801258_bstnt,
-                           (u32) func_808012F8_bstnt, (u32) _bstnt_entrypoint_10};
-s32 D_8080257C_bstnt[4] = {(u32) func_808018D0_bstnt, (u32) func_8080150C_bstnt,
-                           (u32) func_8080166C_bstnt, (u32) _bstnt_entrypoint_10};
-s32 D_8080258C_bstnt[4] = {(u32) func_80801E20_bstnt, (u32) func_80801C0C_bstnt,
-                           (u32) func_80801C3C_bstnt, (u32) _bstnt_entrypoint_10};
-s32 D_8080259C_bstnt[4] = {(u32) func_80801F20_bstnt, (u32) func_80801E60_bstnt,
-                           (u32) func_80801EA0_bstnt, (u32) func_80099AA8};
-s32 D_808025AC_bstnt[4] = {(u32) func_80802000_bstnt, (u32) func_80801F5C_bstnt,
-                           (u32) func_80801F9C_bstnt, (u32) func_80099AA8};
-s32 D_808025BC_bstnt[4] = {(u32) func_8080203C_bstnt, (u32) func_80802064_bstnt,
-                           (u32) func_8080208C_bstnt, (u32) _bstnt_entrypoint_10};
-s32 D_808025CC_bstnt[5] = {(u32) func_808020EC_bstnt, (u32) func_80802114_bstnt,
-                           (u32) func_8080217C_bstnt, (u32) _bstnt_entrypoint_10, 0x0};
+
+void func_8080092C_bstnt(PlayerState* self);
+void func_80800960_bstnt(PlayerState* self);
+void func_80800998_bstnt(PlayerState* self);
+void func_80800CB0_bstnt(PlayerState* self);
+void func_80800CD8_bstnt(PlayerState* self);
+void func_80800D08_bstnt(PlayerState* self);
+void func_80801058_bstnt(PlayerState* self);
+void func_80801080_bstnt(PlayerState* self);
+void func_80801190_bstnt(PlayerState* self);
+void func_8080121C_bstnt(PlayerState* self);
+void func_808011CC_bstnt(PlayerState* self);
+void func_808011F4_bstnt(PlayerState* self);
+void func_80801464_bstnt(PlayerState* self);
+void func_80801258_bstnt(PlayerState* self);
+void func_808012F8_bstnt(PlayerState* self);
+void func_808018D0_bstnt(PlayerState* self);
+void func_8080150C_bstnt(PlayerState* self);
+void func_8080166C_bstnt(PlayerState* self);
+void func_80801E20_bstnt(PlayerState* self);
+void func_80801C0C_bstnt(PlayerState* self);
+void func_80801C3C_bstnt(PlayerState* self);
+void func_80801F20_bstnt(PlayerState* self);
+void func_80801E60_bstnt(PlayerState* self);
+void func_80801EA0_bstnt(PlayerState* self);
+void func_80802000_bstnt(PlayerState* self);
+void func_80801F5C_bstnt(PlayerState* self);
+void func_80801F9C_bstnt(PlayerState* self);
+void func_8080203C_bstnt(PlayerState* self);
+void func_80802064_bstnt(PlayerState* self);
+void func_8080208C_bstnt(PlayerState* self);
+void func_808020EC_bstnt(PlayerState* self);
+void func_80802114_bstnt(PlayerState* self);
+void func_8080217C_bstnt(PlayerState* self);
+
+s32 D_80802230_bstnt = 0x3060013;
+s32 D_80802234_bstnt[2] = {0x5070011, 0};
+s32 D_8080223C_bstnt = 0x1D09E2;
+s32 D_80802240_bstnt[17] = {0x1BF830, 0xFB50002C, 0xFF3801C2, 0xFF3800C8, 0x32000C8,
+    0x161000, 0x270000, 0xC80000, 0xF00022, 0x260026, 0x1C001C, 0x150000, 0xCC002B,
+    0x14C01B3, 0x400B3, 0x70002, 0};
+s32 D_80802284_bstnt = 0x1D09E2;
+s32 D_80802288_bstnt[17] = {0x1BF830, 0xFB50002C, 0xFE7000FA, 0xFE700190, 0x1900190,
+    0x161000, 0x270000, 0xC80000, 0xF00022, 0x260026, 0x1C001C, 0x150000, 0xCC002B,
+    0x14C01B3, 0x40099, 0x70002, 0};
+s32 D_808022CC_bstnt = 0x1D09DC;
+s32 D_808022D0_bstnt[11] = {0x180000, 0x100, 0x1000015, 0x19, 0x20DEA7, 0x71DC001E,
+    0x280028, 0x220080, 0x800100, 0x1000016, 0x10000000};
+s32 D_808022FC_bstnt = 0x1D09D6;
+s32 D_80802300_bstnt[10] = {0x150019, 0x4C0016, 0x1000001E, 0x1E001E, 0x190000, 0x22,
+    0x1000100, 0x4000400, 0x2B0100, 0x1000000};
+s32 D_80802328_bstnt = 0x1D09DC;
+s32 D_8080232C_bstnt[39] = {0x2CFFD8, 0x32FFD8, 0x280064, 0x280015, 0x140066, 0x20DEA7,
+    0x71500022, 0x1000180, 0x2000300, 0x161000, 0x180000, 0x30000, 0x2B, 0x2CC03CC,
+    0x210000, 0, 0xAFF9C, 0x280000, 0xFF9C0028, 0x11A, 0x210000, 0x5A, 0xA0064, 0x280000,
+    0x640028, 0x11A, 0x210000, 0xB4, 0xA0000, 0x28FF9C, 0x28, 0xFF9C011A, 0x210000,
+    0x10E, 0xA0000, 0x280064, 0x28, 0x64011A, 0};
+s32 D_808023C8_bstnt = 0x210000;
+s32 D_808023CC_bstnt[11] = {0x78, 0x2B0480, 0x480002C, 0xFFD8001E, 0xFFD80028, 0x3C0028,
+    0xAFFF6, 0xAFFF6, 0xA0019, 0xA031A, 0};
+s32 D_808023F8_bstnt[4] = {(s32)func_8080092C_bstnt, (s32)func_80800960_bstnt, (s32)func_80800998_bstnt, (s32)_bstnt_entrypoint_10};
+s32 D_80802408_bstnt[4] = {(s32)func_80800CB0_bstnt, (s32)func_80800CD8_bstnt, (s32)func_80800D08_bstnt, (s32)_bstnt_entrypoint_10};
+s32 D_80802418_bstnt = 0x1D0962;
+s32 D_8080241C_bstnt[20] = {0x160002, 0x150000, 0xB3001E, 0x1E001E, 0x2EFFA8, 0x2BC,
+    0xFFA80167, 0x2BC001B, 0xFA24FA24, 0x3040B, 0x36B00008, 0xE60119, 0x40099, 0x70004,
+    0x2B0266, 0x2660026, 0x38400C8, 0x384, 0xC80000, 0};
+s32 D_8080246C_bstnt = 0x1D0963;
+s32 D_80802470_bstnt[18] = {0x160002, 0x150000, 0xB3001E, 0x1E001E, 0x2EFFAB, 0x28A,
+    0xFFAB0167, 0x28A001B, 0xFA24FA24, 0x800E6, 0x1190004, 0x990007, 0x4002B, 0x2660266,
+    0x260384, 0xC80000, 0x38400C8, 0};
+s32 D_808024B8_bstnt = 0x1D0964;
+s32 D_808024BC_bstnt[18] = {0x160002, 0x150000, 0xB3001E, 0x1E001E, 0x2EFFB0, 0x258,
+    0xFFB00167, 0x258001B, 0xFA24FA24, 0x800E6, 0x1190004, 0x990007, 0x4002B, 0x2660266,
+    0x260384, 0xC80000, 0x38400C8, 0};
+s32 D_80802504_bstnt = 0x1D0961;
+s32 D_80802508_bstnt[17] = {0xB001E, 0x320050, 0x1E0015, 0xB3, 0x2EFFC4, 0xC8, 0xFFD80167,
+    0x190001B, 0xFA24FA24, 0x40099, 0x70003, 0x2B0200, 0x2800026, 0xFF38FF38, 0xFF3800C8,
+    0xC800C8, 0};
+s32 D_8080254C_bstnt[4] = {(s32)func_80801058_bstnt, (s32)func_80801080_bstnt, (s32)func_80801190_bstnt, (s32)_basudie_entrypoint_11};
+s32 D_8080255C_bstnt[4] = {(s32)func_8080121C_bstnt, (s32)func_808011CC_bstnt, (s32)func_808011F4_bstnt, (s32)_bsdrone_entrypoint_3};
+s32 D_8080256C_bstnt[4] = {(s32)func_80801464_bstnt, (s32)func_80801258_bstnt, (s32)func_808012F8_bstnt, (s32)_bstnt_entrypoint_10};
+s32 D_8080257C_bstnt[4] = {(s32)func_808018D0_bstnt, (s32)func_8080150C_bstnt, (s32)func_8080166C_bstnt, (s32)_bstnt_entrypoint_10};
+s32 D_8080258C_bstnt[4] = {(s32)func_80801E20_bstnt, (s32)func_80801C0C_bstnt, (s32)func_80801C3C_bstnt, (s32)_bstnt_entrypoint_10};
+s32 D_8080259C_bstnt[4] = {(s32)func_80801F20_bstnt, (s32)func_80801E60_bstnt, (s32)func_80801EA0_bstnt, (s32)func_80099AA8};
+s32 D_808025AC_bstnt[4] = {(s32)func_80802000_bstnt, (s32)func_80801F5C_bstnt, (s32)func_80801F9C_bstnt, (s32)func_80099AA8};
+s32 D_808025BC_bstnt[4] = {(s32)func_8080203C_bstnt, (s32)func_80802064_bstnt, (s32)func_8080208C_bstnt, (s32)_bstnt_entrypoint_10};
+s32 D_808025CC_bstnt[5] = {(s32)func_808020EC_bstnt, (s32)func_80802114_bstnt, (s32)func_8080217C_bstnt, (s32)_bstnt_entrypoint_10,
+    0};
+
+void func_80800000_bstnt(PlayerState* self) {
+	func_8009DF94(self, 0x504, 1.0f, 0x7FFF);
+}
+
+void func_80800028_bstnt(PlayerState* self)
+{
+	if (self->unk160.bytes[0] != 0) {
+		func_800C2FDC(self->unk160.bytes[0]);
+	}
+	self->unk160.bytes[0] = 0U;
+}
+
+void func_80800060_bstnt(PlayerState* self) {}
+
+void func_80800068_bstnt(PlayerState* self) {
+	self->unk160.bytes[0] = func_8009D454(self, 0, &D_80802230_bstnt);
+}
+
+void func_8080009C_bstnt(PlayerState* self)
+{
+	if (self->unk160.bytes[0] != 0) {
+		func_800C2FDC(self->unk160.bytes[0]);
+	}
+	self->unk160.bytes[0] = 0U;
+}
+
+void func_808000D4_bstnt(PlayerState* self, f32 arg1) {
+	if (_batimer_get(self, 2) == 0.0f) {
+		_bapulse_entrypoint_3(self, 0.0f, 0.15f);
+		func_80092744(self, 1);
+		func_80092750(self, 0xFF, 0xFF, 0xFF, 0xFF);
+	}
+	_batimer_set(self, 2, arg1);
+}
+
+void func_80800164_bstnt(PlayerState* self) {
+	f32 sp1C;
+
+	sp1C = bastick_getZonePosition(self);
+	if (bastick_getZone(self) == BS_STICK_ZONE_ID_0) {
+		baphysics_set_target_horizontal_velocity(self, 0.0f);
+		return;
+	}
+	baphysics_set_target_horizontal_velocity(self, ml_mapNormal_f(sp1C, 30.0f, 600.0f));
+}
+
+s32 func_808001C8_bstnt(PlayerState* self, s32 arg1)
+{
+	if (bakey_pressed(self, BUTTON_A) != 0)
+	{
+		arg1 = 0x107;
+	}
+	arg1 = arg1;
+	arg1 = arg1;
+	if (bstnt_entrypoint_8(self) != 0)
+	{
+		arg1 = 0x10E;
+	}
+	return arg1;
+}
+
+BanjoStateId func_80800218_bstnt(PlayerState* self, BanjoStateId arg1) {
+
+	if (bainput_should_enter_first_person(self) != 0)
+	{
+		arg1 = _badrone_entrypoint_24(self);
+	}
+	if (bakey_pressed(self, BUTTON_A) != 0) {
+		arg1 = 0x107;
+	}
+	if (bstnt_entrypoint_8(self) != 0) {
+		arg1 = 0x10E;
+	}
+	if ((self->unk168.bytes[0] != 0) && (player_isStable(self) != 0)) {
+		arg1 = 0x10D;
+	}
+	return arg1;
+}
+
+void func_808002AC_bstnt(PlayerState* self, f32* arg1) {
+	func_800BBCB8(arg1, NULL, 1.0f, 8, &D_8080223C_bstnt);
+	func_800BBCB8(arg1, NULL, 1.0f, 0xC, &D_80802284_bstnt);
+}
+
+void func_8080030C_bstnt(PlayerState* self, f32* arg1)
+{
+	s32 pad;
+
+	f32 sp78[3];
+	f32 temp_f0;
+	s32 temp_v0;
+	s32 var_s0;
+	f32 temp;
+	temp_v0 = func_800B5BE4(8);
+	func_800BABB8(temp_v0, arg1, NULL, 1.0f, &D_808022CC_bstnt);
+	temp = 0.43f;
+	func_800BA8F8((unkStruct800BA198*)temp_v0, temp, temp);
+	temp_f0 = 19.0f / temp;
+	func_800BA5BC((unkStruct800BA198*)temp_v0, temp_f0, temp_f0);
+
+	for (var_s0 = 0; var_s0 != 0x168; var_s0 += 0x2D)
+	{
+		ml_vec3f_assign_value(sp78, 0.0f, var_s0, 480.0f);
+		func_800BA994((unkStruct800BA198*)temp_v0, sp78[0], sp78[1], sp78[2], sp78[0], sp78[1], sp78[2]);
+		func_800BA22C(temp_v0, 1);
+		ml_vec3f_assign_value(sp78, -45.0f, var_s0, 430.0f);
+		func_800BA994((unkStruct800BA198*)temp_v0, sp78[0], sp78[1], sp78[2], sp78[0], sp78[1], sp78[2]);
+		func_800BA22C(temp_v0, 1);
+	}
+}
+
+void func_808004F8_bstnt(PlayerState* self, f32* arg1) {
+	f32 sp24[3];
+
+	ml_vec3f_copy(sp24, arg1);
+	func_800CA3F4(func_800A4C48(self), sp24, 80.0f);
+	func_800BBCB8(sp24, NULL, 1.0f, 1, &D_808022FC_bstnt);
+}
+
+void func_80800554_bstnt(PlayerState* self) {
+	f32 sp2C[3];
+	s32 sp28;
+	s32 temp_v0;
+
+	player_getCoords(self, &sp2C);
+	func_800CA3F4(func_800A4C48(self), sp2C, 20.0f);
+	temp_v0 = func_800B5BE4(8);
+	sp28 = temp_v0;
+	func_800BABB8(temp_v0, sp2C, NULL, 1.0f, &D_80802328_bstnt);
+	func_800CA3F4(func_800A4C48(self), sp2C, 45.0f);
+	func_800BABB8(sp28, sp2C, NULL, 1.0f, &D_808023C8_bstnt);
+}
+
+void func_808005F4_bstnt(PlayerState* self) {
+	f32 sp24[3];
+
+	player_getCoords(self, sp24);
+	_bashake_entrypoint_0(self, 3, 2);
+	func_8009DB04(self, 0x413, 1.0f, 0x7FFF);
+	func_808004F8_bstnt(self, sp24);
+	func_8080030C_bstnt(self, sp24);
+	func_808002AC_bstnt(self, sp24);
+}
+
+void func_80800668_bstnt(PlayerState* self) {
+	func_8009E474(self);
+	baflag_clear(self, 0x32);
+}
+
+void func_80800694_bstnt(PlayerState* self)
+{
+	func_8009E4AC(self);
+}
+
+void func_808006B4_bstnt(PlayerState* self, s32 arg1)
+{
+	self->unk168.bytes[1] = arg1;
+	baflag_set(self, 0x32);
+	func_8009E55C(self, 1, 200.0f);
+}
+
+void func_808006EC_bstnt(PlayerState* self)
+{
+	func_8009E55C(self, 1, 28.0f);
+	baflag_clear(self, 0x32);
+}
+
+void func_80800720_bstnt(PlayerState* self)
+{
+	u32 temp_t9;
+
+	temp_t9 = (u32)ml_max_f((f32)(self->unk168.bytes[1] - 1), 0.0f);
+	self->unk168.bytes[1] = (u8)temp_t9;
+	if (!(self->unk168.bytes[1])) {
+		func_808006EC_bstnt(self);
+	}
+}
+
+void func_808007EC_bstnt(PlayerState* self, s32 arg1) {
+	f32 temp_f0;
+
+	self->unk15C.word = arg1;
+	switch (arg1) {                                 /* irregular */
+	case 1:
+		baanim_playForDuration_onceSmooth(self, 0xE6, 1.5f);
+		func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
+		baphysics_set_target_horizontal_velocity(self, 0.0f);
+		func_808000D4_bstnt(self, 10.0f);
+		return;
+	case 2:
+		func_808006B4_bstnt(self, 0xAU);
+		func_808005F4_bstnt(self);
+		player_affectCurrentHealth(self, -1);
+		func_800931AC(self, 3);
+		self->unk16C = 800.0f;
+		temp_f0 = yaw_get(self);
+		self->unk170 = temp_f0;
+		func_8009328C(self, temp_f0);
+		return;
+	case 0:
+		yaw_setIdeal(self, func_80092BE8(self));
+		yaw_applyIdeal(self);
+		func_800931AC(self, 1);
+		func_808000D4_bstnt(self, 0.1f);
+		func_8009BC34(self);
+		func_8009BF5C(self, 0.0f);
+		baroll_setIdeal(self, 0.0f);
+		return;
+	}
+}
+
+void func_8080092C_bstnt(PlayerState* self) {
+	func_80800668_bstnt(self);
+	func_80800028_bstnt(self);
+	func_808007EC_bstnt(self, 0);
+}
+
+void func_80800960_bstnt(PlayerState* self) {
+	func_80800694_bstnt(self);
+	func_80800060_bstnt(self);
+	self->unk15C.word = 0;
+	func_808007EC_bstnt(self, 1);
+}
+
+void func_80800998_bstnt(PlayerState* self) {
+	BanjoStateId nextState;
+	f32 sp20;
+	f32 temp_f0;
+
+	nextState = BS_STATE_0_INVALID;
+	sp20 = time_getDelta();
+	func_8009D3A8(self, 0);
+	if (player_inWater(self) != 0) {
+		baphysics_set_gravity(self, -10.0f);
+		baphysics_set_terminal_velocity(self, -20.0f);
+	}
+	switch (self->unk15C.word) {
+	case 1:
+		if (baanim_isAt(self, 0.1587f) != 0) {
+			func_80800068_bstnt(self);
+		}
+		if (baanim_isAt(self, 0.277f) != 0) {
+			func_80800000_bstnt(self);
+		}
+		if (baanim_isAt(self, 0.434f) != 0) {
+			func_808007EC_bstnt(self, 2);
+		}
+		break;
+	case 2:
+		func_8080009C_bstnt(self);
+		temp_f0 = ml_normalizeAngle_f(self->unk170 + (self->unk16C * sp20));
+		self->unk170 = temp_f0;
+		func_8009328C(self, temp_f0);
+		if (baanim_getTimer(self) > 0.78f) {
+			self->unk16C = ml_max_f(0.0f, self->unk16C - (750.0f * sp20));
+		}
+		if (baanim_isAt(self, 0.5f) != 0) {
+			func_80800554_bstnt(self);
+		}
+		if (self->unk16C == 0.0f) {
+			nextState = 0x10C;
+		}
+		break;
+	}
+	func_80800720_bstnt(self);
+	bstnt_entrypoint_4(self);
+	bs_setState(self, nextState);
+}
+
+s32 bstnt_entrypoint_0(s32 arg0) {
+	return D_808023F8_bstnt[arg0];
+}
+
+void func_80800B60_bstnt(PlayerState* self, s32 arg1) {
+	f32 sp44;
+	f32 sp38[3];
+	f32 sp2C[3];
+
+	self->unk15C.word = arg1;
+	switch (arg1) {
+	case 1:
+		baanim_playForDuration_onceSmooth(self, 0xE2, 0.7f);
+		func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_0_NONE);
+		func_8010114C(self->unk164.word, 6, 0);
+		func_80101038(sp2C);
+		player_getCoords(self, sp38);
+		func_800F1E6C(sp38, sp2C, &sp44);
+		yaw_setIdeal(self, sp44);
+		_bamovegoto_entrypoint_0(self);
+		_bamovegoto_entrypoint_12(self, sp2C);
+		_bamovegoto_entrypoint_7(self, 0.7f);
+		_bamovegoto_entrypoint_13(self);
+		return;
+	case 2:
+		baanim_playForDuration_onceSmooth(self, 0xE3, 3.4f);
+		func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+		baphysics_set_target_horizontal_velocity(self, 0.0f);
+		func_8008F880(self->unk164.object, sp2C);
+		player_getCoords(self, sp38);
+		func_800F1E6C(sp2C, sp38, &sp44);
+		yaw_setIdeal(self, sp44);
+		return;
+	}
+}
+
+void func_80800CB0_bstnt(PlayerState* self)
+{
+    func_80800028_bstnt(self);
+    func_800951B4(self);
+}
+
+void func_80800CD8_bstnt(PlayerState* self) {
+	func_80800060_bstnt(self);
+	self->unk15C.word = 0;
+	func_80800B60_bstnt(self, 1);
+}
+
+void func_80800D08_bstnt(PlayerState* self) {
+	BanjoStateId nextState;
+	s32 temp_v0;
+
+	nextState = BS_STATE_0_INVALID;
+	switch (self->unk15C.word)
+	{
+	case 1:
+		if (_bamovegoto_entrypoint_4(self) != 0) {
+			func_80800B60_bstnt(self, 2);
+		}
+		break;
+	case 2:
+		if (baanim_isAt(self, 0.1183f) != 0) {
+			func_80800068_bstnt(self);
+		}
+		if (baanim_isAt(self, 0.592f) != 0) {
+			func_80800000_bstnt(self);
+		}
+		if (baanim_isAt(self, 0.65f) != 0) {
+			func_8009514C(self);
+		}
+		if (baanim_isAt(self, 0.665f) != 0) {
+			func_8010114C(self->unk164.word, 5, self->unk184);
+			func_8080009C_bstnt(self);
+		}
+		if (baanim_isAt(self, 0.85f) != 0) {
+			func_800951B4(self);
+		}
+		if (baanim_isStopped(self) != 0) {
+			nextState = 0x10C;
+		}
+		break;
+	}
+	bstnt_entrypoint_4(self);
+	bs_setState(self, nextState);
+}
+
+s32 bstnt_entrypoint_1(s32 arg0) {
+	return D_80802408_bstnt[arg0];
+}
+
+void bstnt_entrypoint_2(PlayerState* self) {
+	if (func_8009E74C(self, 0xC) == 0) {
+		func_800947EC(self, 1, 0);
+		func_80092864(self, 1.0f);
+		func_8009C000(self);
+		baroll_resetAngularVelocity(self);
+		bastick_popZone(self);
+		func_80095A40(self);
+		func_80092744(self, 0);
+	}
+}
+
+void bstnt_entrypoint_3(PlayerState* self) {
+	if (func_8009E77C(self, 0xC) == 0) {
+		self->unk164.word = 0;
+		self->unk168.bytes[0] = 0;
+		self->unk168.bytes[2] = 0;
+		_batimer_set(self, 2, 0.0f);
+		func_80092864(self, 0.8999939f);
+		func_8009BFE4(self, 1000.0f, 12.0f);
+		baroll_setAngularVelocity(self, 1000.0f, 12.0f);
+		bastick_pushZone(self);
+		bastick_setZoneMax(self, 0, 0.12f);
+		bastick_setZoneMax(self, 1, 1.0f);
+		func_800959C8(self, 85.0f, 38.0f);
+		func_800947EC(self, 1, 1);
+	}
+}
+
+void bstnt_entrypoint_4(PlayerState* self) {
+	s32 temp_f8;
+
+	if (_batimer_decrement(self, 2) != 0) {
+		func_80092744(self, 0);
+		_bapulse_entrypoint_2(self);
+	}
+	else if (_batimer_get(self, 2) > 0.0f) {
+		_bapulse_entrypoint_4(self);
+		temp_f8 = (s32)func_800F12D4(_bapulse_entrypoint_1(self), 0.0f, 1.0f, 0.0f, 255.0f);
+		func_80092750(self, 0xFF, temp_f8, temp_f8, 0xFF);
+	}
+	self->unk168.bytes[0] = 0;
+}
+
+void func_80801058_bstnt(PlayerState* self)
+{
+    _basudie_entrypoint_8(self);
+    bstnt_entrypoint_2(self);
+}
+
+void func_80801080_bstnt(PlayerState* self) {
+	f32 sp2C[3];
+
+	bstnt_entrypoint_3(self);
+	_basudie_entrypoint_9(self, 50.0f);
+	func_80800554_bstnt(self);
+	player_getCoords(self, sp2C);
+	func_808004F8_bstnt(self, sp2C);
+	func_8080030C_bstnt(self, sp2C);
+	func_808002AC_bstnt(self, sp2C);
+	func_8009DB04(self, 0x693, 1.0f, 0x7FFF);
+	func_8009D9D4(self);
+	func_800BBCB8(sp2C, NULL, 1.0f, 1, &D_80802418_bstnt);
+	func_800BBCB8(sp2C, NULL, 1.0f, 1, &D_8080246C_bstnt);
+	func_800BBCB8(sp2C, NULL, 1.0f, 1, &D_808024B8_bstnt);
+	func_800BBCB8(sp2C, NULL, 1.0f, 9, &D_80802504_bstnt);
+}
+
+void func_80801190_bstnt(PlayerState* self)
+{
+    _basudie_entrypoint_10(self);
+    bstnt_entrypoint_4(self);
+}
+
+s32 bstnt_entrypoint_5(s32 arg0) {
+	return D_8080254C_bstnt[arg0];
+}
+
+void func_808011CC_bstnt(PlayerState* self)
+{
+    bstnt_entrypoint_3(self);
+    _bsdrone_entrypoint_0(self);
+}
+
+void func_808011F4_bstnt(PlayerState* self)
+{
+    _bsdrone_entrypoint_1(self);
+    bstnt_entrypoint_4(self);
+}
+
+void func_8080121C_bstnt(PlayerState* self)
+{
+    bstnt_entrypoint_2(self);
+    _bsdrone_entrypoint_2(self);
+}
+
+s32 bstnt_entrypoint_6(s32 arg0) {
+	return D_8080255C_bstnt[arg0];
+}
+
+void func_80801258_bstnt(PlayerState* self) {
+	AnimCtrl* temp_v0;
+
+	bstnt_entrypoint_3(self);
+	temp_v0 = baanim_getAnimCtrlPtr(self);
+	anctrl_reset(temp_v0);
+	anctrl_setIndex(temp_v0, 0xE5);
+	anctrl_setStart(temp_v0, 0.5036f);
+	anctrl_setDuration(temp_v0, 0.7f);
+	anctrl_setPlaybackType(temp_v0, 3);
+	anctrl_start(temp_v0);
+	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+	self->unk15C.word = 0;
+}
+
+void func_808012F8_bstnt(PlayerState* self) {
+	BanjoStateId nextState;
+	AnimCtrl* sp30;
+	f32 sp24[3];
+
+	nextState = BS_STATE_0_INVALID;
+	sp30 = baanim_getAnimCtrlPtr(self);
+	func_8009D3A8(self, 0);
+	func_80800164_bstnt(self);
+	func_8009BB24(self, sp24);
+	switch (self->unk15C.word) {
+	case 2:
+		break;
+	case 0:
+		if (func_8008DF8C(self, 0x82) != 0) {
+			baanim_setEnd(self, 0.6538f);
+			self->unk15C.word = 1;
+		}
+		break;
+	case 1:
+		if (player_isStable(self) != 0) {
+			func_800A2EAC(self);
+			baphysics_set_target_horizontal_velocity(self, 0.0f);
+			baanim_setEndAndDuration(self, 1, 1.0f);
+			self->unk15C.word = 2;
+		}
+		break;
+	}
+	if (player_inWater(self) != 0) {
+		nextState = 0x111;
+	}
+	if ((player_isStable(self) != 0) && ((bastick_getZone(self) > 0) || ((self->unk15C.word == 2) && (anctrl_isStopped(sp30) != 0)))) {
+		if (baflag_isTrue(self, BA_FLAG_19) != 0) {
+			nextState = _badrone_entrypoint_28(self);
+		}
+		else {
+			nextState = 0x10C;
+		}
+	}
+	bstnt_entrypoint_4(self);
+	bs_setState(self, nextState);
+}
+
+void func_80801464_bstnt(PlayerState* self)
+{
+	func_8009BF5C(self, 0.0f);
+	baroll_setIdeal(self, 0.0f);
+	bstnt_entrypoint_2(self);
+}
+
+s32 bstnt_entrypoint_7(s32 arg0)
+{
+	return D_8080256C_bstnt[arg0];
+}
+
+s32 bstnt_entrypoint_8(PlayerState* self)
+{
+	if (bakey_pressed(self, BUTTON_B) == 0)
+	{
+		return 0;;
+	}
+	if (player_getCurrentHealth(self) >= 2)
+	{
+		return 1;
+	}
+	func_800FC660(0xF);
+	return 0;
+}
+
+void func_8080150C_bstnt(PlayerState* self) {
+	AnimCtrl* sp34;
+	s32 pad;
+	f32 sp2C;
+
+	bstnt_entrypoint_3(self);
+	sp34 = baanim_getAnimCtrlPtr(self);
+	anctrl_reset(sp34);
+	anctrl_setSmoothTransition(sp34, 0);
+	anctrl_setIndex(sp34, 0xE2);
+	anctrl_setSubrange(sp34, 0.0f, 0.4008f);
+	anctrl_setDuration(sp34, 1.0f);
+	anctrl_setPlaybackType(sp34, 1);
+	anctrl_start(sp34);
+	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORN);
+	yaw_setVelocityBounded(self, 1200.0f, 10.0f);
+	if (bastick_distance(self) != 0.0f) {
+		yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
+	}
+	baphysics_set_target_yaw(self, yaw_getIdeal(self));
+	func_80800164_bstnt(self);
+	sp2C = yaw_getIdeal(self);
+	baphysics_set_horizontal_velocity(self, sp2C, baphysics_get_target_horizontal_velocity(self));
+	baphysics_set_vertical_velocity(self, 693.5f);
+	baphysics_set_gravity(self, -1200.0f);
+	func_8009D7A4(self, 1.35f, 1.45f);
+	self->unk15C.word = 0;
+}
+
+void func_8080166C_bstnt(PlayerState* self) {
+	BanjoStateId sp24;
+	AnimCtrl* sp20;
+
+	sp24 = BS_STATE_0_INVALID;
+	sp20 = baanim_getAnimCtrlPtr(self);
+	func_80800164_bstnt(self);
+	if ((bakey_released(self, BUTTON_A) != 0) && (baphysics_get_vertical_velocity(self) > 0.0f)) {
+		baphysics_reset_gravity(self);
+	}
+	switch (self->unk15C.word)
+	{
+	case 0:
+		if (func_8008DF8C(self, 0x82) != 0)
+		{
+			baanim_setEndAndDuration(self, 1, 0.7f);
+			self->unk15C.word = 2;
+		}
+		else if (anctrl_isStopped(sp20) != 0)
+		{
+			baanim_setEndAndDuration(self, 0.651f, 3.0f);
+			self->unk15C.word = 1;
+		}
+		break;
+	case 1:
+		if (func_8008DF8C(self, 0x82) != 0) {
+			baanim_setEndAndDuration(self, 1, 1.0f);
+			self->unk15C.word = 2;
+		}
+		break;
+	case 2:
+		func_8009D3A8(self, 0);
+		if (player_isStable(self) != 0) {
+			func_800A2EAC(self);
+			baanim_setEndAndDuration(self, 1, 1.0f);
+			self->unk15C.word = 3;
+		}
+		break;
+	case 3:
+		baphysics_set_target_horizontal_velocity(self, baphysics_get_horizontal_velocity(self) * 0.25f);
+		func_8009D2D8(self, 3);
+		func_8009D3A8(self, 0);
+		if (anctrl_isStopped(sp20) != 0) {
+			if (baphysics_get_horizontal_velocity(self) > 0.0f) {
+				sp24 = 0x108;
+			}
+			else {
+				sp24 = 0x10C;
+			}
+		}
+		break;
+	}
+	if ((baphysics_get_vertical_velocity(self) < 0.0f) && (player_inWater(self) != 0)) {
+		sp24 = 0x111;
+	}
+	if (bstnt_entrypoint_8(self) != 0) {
+		sp24 = 0x10E;
+	}
+	if ((player_isStable(self) != 0) && (bakey_pressed(self, BUTTON_A) != 0)) {
+		sp24 = 0x107;
+	}
+	bstnt_entrypoint_4(self);
+	bs_setState(self, sp24);
+}
+
+void func_808018D0_bstnt(PlayerState* self) {
+	baphysics_reset_gravity(self);
+	func_8009BF5C(self, 0.0f);
+	baroll_setIdeal(self, 0.0f);
+	bstnt_entrypoint_2(self);
+}
+
+s32 bstnt_entrypoint_9(s32 arg0) {
+	return D_8080257C_bstnt[arg0];
+}
+
+void bstnt_entrypoint_10(PlayerState* self) {
+	if (func_8009E6EC(self) == 0x42) {
+		self->unk164.object = func_80099A4C(self);
+		self->unk168.bytes[0] = 1;
+		func_8009E830(self, 2);
+		return;
+	}
+	func_80099B94(self);
+}
+
+void func_80801980_bstnt(PlayerState* self, u32 arg1) {
+	AnimCtrl* sp3C;
+	f32 sp38;
+	f32 sp34;
+	f32 sp30;
+	s32 pad;
+	f32 sp28;
+	f32 temp_f0;
+
+	sp3C = baanim_getAnimCtrlPtr(self);
+	self->unk15C.word = (s32)arg1;
+	switch (arg1) {
+	case 1:
+		func_8009DB04(self, 0x3F0, rand_fBounded(0.96f, 1.04f), 0x2710);
+		func_800A2EEC(self, 4);
+		func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
+		if (bastick_distance(self) != 0.0f) {
+			yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
+		}
+		baphysics_set_target_yaw(self, yaw_getIdeal(self));
+		func_80800164_bstnt(self);
+		sp28 = yaw_getIdeal(self);
+		baphysics_set_horizontal_velocity(self, sp28, baphysics_get_target_horizontal_velocity(self));
+		temp_f0 = baphysics_get_target_horizontal_velocity(self);
+		sp38 = temp_f0;
+		sp34 = ml_map_f(temp_f0, 30.0f, 600.0f, 0.35f, 0.7f);
+		sp30 = ml_map_f(sp38, 30.0f, 600.0f, 346.75f, 693.5f);
+		anctrl_reset(sp3C);
+		anctrl_setIndex(sp3C, 0xE2);
+		anctrl_setSubrange(sp3C, 0.0f, 0.4008f);
+		anctrl_setDuration(sp3C, sp34);
+		anctrl_setPlaybackType(sp3C, 1);
+		anctrl_start(sp3C);
+		baphysics_set_vertical_velocity(self, sp30);
+		return;
+	case 2:
+		baanim_setEndAndDuration(self, 0.651f, 3.0f);
+		return;
+	case 3:
+		baanim_setEndAndDuration(self, 0.93f, 0.7f);
+		return;
+	case 4:
+		self->unk16C = baphysics_get_horizontal_velocity(self) * 0.25f;
+		func_8009D2D8(self, 3);
+		baphysics_set_target_horizontal_velocity(self, self->unk16C);
+		func_800A2FCC(self, 0);
+		baanim_setEndAndDuration(self, 0.93f, 0.7f);
+		return;
+	case 0:
+		func_8009BF5C(self, 0.0f);
+		baroll_setIdeal(self, 0.0f);
+
+	default:
+		return;
+	}
+}
+
+void func_80801C0C_bstnt(PlayerState* self) {
+	bstnt_entrypoint_3(self);
+	self->unk15C.word = 0;
+	func_80801980_bstnt(self, 1U);
+}
+
+void func_80801C3C_bstnt(PlayerState* self) {
+	BanjoStateId nextState;
+	AnimCtrl* sp30;
+	f32 sp24[3];
+
+	nextState = BS_STATE_0_INVALID;
+	sp30 = baanim_getAnimCtrlPtr(self);
+	func_80800164_bstnt(self);
+	func_8009BB24(self, sp24);
+	switch (self->unk15C.word)
+	{
+	case 1:
+		if (func_8008DF8C(self, 0x82) != 0) {
+			func_80801980_bstnt(self, 3U);
+		}
+		else if (anctrl_isStopped(sp30) != 0) {
+			func_80801980_bstnt(self, 2U);
+		}
+		nextState = func_808001C8_bstnt(self, 0);
+		break;
+	case 2:
+		if (func_8008DF8C(self, 0x82) != 0) {
+			func_80801980_bstnt(self, 3U);
+		}
+		nextState = func_808001C8_bstnt(self, 0);
+		break;
+	case 3:
+		func_8009D3A8(self, 0);
+		if (player_isStable(self) != 0) {
+			func_80801980_bstnt(self, 4U);
+		}
+		nextState = func_808001C8_bstnt(self, 0);
+		break;
+	case 4:
+		if ((self->unk168.bytes[0] != 0) && (player_isStable(self) != 0)) {
+			nextState = 0x10D;
+		}
+		func_8009D3A8(self, 0);
+		if (anctrl_isStopped(sp30) != 0) {
+			if (baphysics_get_target_horizontal_velocity(self) > 0.0f) {
+				func_80801980_bstnt(self, 1U);
+			}
+			else {
+				nextState = 0x10C;
+			}
+		}
+		else {
+			baphysics_set_target_horizontal_velocity(self, self->unk16C);
+		}
+		nextState = func_80800218_bstnt(self, nextState);
+		break;
+	}
+	if (player_inWater(self) != 0) {
+		nextState = 0x111;
+	}
+	bstnt_entrypoint_4(self);
+	bs_setState(self, nextState);
+}
+
+void func_80801E20_bstnt(PlayerState* self)
+{
+    func_80801980_bstnt(self,0);
+    bstnt_entrypoint_2(self);
+}
+
+s32 bstnt_entrypoint_11(s32 arg0) {
+	return D_8080258C_bstnt[arg0];
+}
+
+void func_80801E60_bstnt(PlayerState* self) {
+	bstnt_entrypoint_3(self);
+	_babounce_entrypoint_4(self, 1);
+	_babounce_entrypoint_5(self, 0xE9, 0.4082f);
+}
+
+void func_80801EA0_bstnt(PlayerState* self) {
+	BanjoStateId nextState;
+
+	nextState = BS_STATE_0_INVALID;
+	if (baanim_isAt(self, 0.5f) != 0) {
+		func_800951B4(self);
+	}
+	if (_babounce_entrypoint_2(self) != 0) {
+		func_80800164_bstnt(self);
+	}
+	if (_babounce_entrypoint_9(self) != 0) {
+		nextState = 0x10C;
+	}
+	bstnt_entrypoint_4(self);
+	bs_setState(self, nextState);
+}
+
+void func_80801F20_bstnt(PlayerState* self)
+{
+    _babounce_entrypoint_3(self);
+    bstnt_entrypoint_2(self);
+}
+
+s32 bstnt_entrypoint_12(s32 arg0) {
+	return D_8080259C_bstnt[arg0];
+}
+
+void func_80801F5C_bstnt(PlayerState* self) {
+	bstnt_entrypoint_3(self);
+	_babounce_entrypoint_4(self, 2);
+	_babounce_entrypoint_5(self, 0xE9, 0.4082f);
+}
+
+void func_80801F9C_bstnt(PlayerState* self) {
+	BanjoStateId nextState;
+
+	nextState = BS_STATE_0_INVALID;
+	if (_babounce_entrypoint_2(self) != 0) {
+		func_80800164_bstnt(self);
+	}
+	if (_babounce_entrypoint_9(self) != 0) {
+		nextState = 0x10C;
+	}
+	bstnt_entrypoint_4(self);
+	bs_setState(self, nextState);
+}
+
+void func_80802000_bstnt(PlayerState* self)
+{
+    _babounce_entrypoint_3(self);
+    bstnt_entrypoint_2(self);
+}
+
+s32 bstnt_entrypoint_13(s32 self) {
+	return D_808025AC_bstnt[self];
+}
+
+void func_8080203C_bstnt(PlayerState* self)
+{
+    _bsrest_entrypoint_14(self);
+    bstnt_entrypoint_2(self);
+}
+
+void func_80802064_bstnt(PlayerState* self)
+{
+    bstnt_entrypoint_3(self);
+    _bsrest_entrypoint_16(self);
+}
+
+void func_8080208C_bstnt(PlayerState* self) {
+	BanjoStateId sp1C;
+
+	sp1C = BS_STATE_0_INVALID;
+	if (_bsrest_entrypoint_20(self) != 0) {
+		sp1C = _bsrest_entrypoint_13(self);
+	}
+	bstnt_entrypoint_4(self);
+	bs_setState(self, sp1C);
+}
+
+s32 bstnt_entrypoint_14(s32 arg0) {
+	return D_808025BC_bstnt[arg0];
+}
+
+void func_808020EC_bstnt(PlayerState* self)
+{
+    bstnt_entrypoint_2(self);
+    func_80090A2C(self);
+}
+
+void func_80802114_bstnt(PlayerState* self) {
+	bstnt_entrypoint_3(self);
+	baanim_playForDuration_loopSmooth(self, 0xE5, 6.5f);
+	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 1, BA_PHYSICS_2_NORMAL);
+	baphysics_set_target_horizontal_velocity(self, 0.0f);
+	func_800909CC(self);
+}
+
+void func_8080217C_bstnt(PlayerState* self) {
+	BanjoStateId nextState;
+
+	nextState = BS_STATE_0_INVALID;
+	if (bastick_getZone(self) > 0) {
+		nextState = 0x108;
+	}
+	if (player_inWater(self) != 0) {
+		nextState = 0x111;
+	}
+	nextState = func_80800218_bstnt(self, nextState);
+	bstnt_entrypoint_4(self);
+	bs_setState(self, nextState);
+}
+
+s32 bstnt_entrypoint_15(s32 arg0) {
+	return D_808025CC_bstnt[arg0];
+}

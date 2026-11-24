@@ -1,55 +1,48 @@
-// Probably the actor-model version of the flash effect: brightens an actor model's vertex colours
-// by the level of the matching flasha entry, e.g. for enemies lit by lightning.
+#include "id/flashbaddie.h"
 
-#include "common.h"
-
-extern int _idflashbaddie_entrypoint_0[];
-
-// Kernel: brightens vertex colours by level * 50, clamped to 255.
-void idflashbaddie_entrypoint_0(s32 param_0, Vtx *src, Vtx *dst, s32 count, f32 *state)
+void idflashbaddie_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdFlashBaddie* flash)
 {
-    s32 boost;
-    s32 value;
-    Vtx *end;
+    Vtx* end;
+    s32 add;
+    s32 c;
 
-    boost = state[0] * 50.0f;
+    add = flash->intensity * 50.0f;
     for (end = src + count; src < end; src++, dst++) {
-        value = src->v.cn[0] + boost;
-        if (value >= 256) {
-            value = 255;
+        c = src->v.cn[0] + add;
+        if (c >= 0x100) {
+            c = 0xFF;
         }
-        dst->v.cn[0] = value;
-        value = src->v.cn[1] + boost;
-        if (value >= 256) {
-            value = 255;
+        dst->v.cn[0] = c;
+        c = src->v.cn[1] + add;
+        if (c >= 0x100) {
+            c = 0xFF;
         }
-        dst->v.cn[1] = value;
-        value = src->v.cn[2] + boost;
-        if (value >= 256) {
-            value = 255;
+        dst->v.cn[1] = c;
+        c = src->v.cn[2] + add;
+        if (c >= 0x100) {
+            c = 0xFF;
         }
-        dst->v.cn[2] = value;
+        dst->v.cn[2] = c;
     }
 }
 
-void idflashbaddie_entrypoint_1(s32 arg0)
+void idflashbaddie_entrypoint_1(s32 arg0) 
 {
 }
-
-s32 idflashbaddie_entrypoint_2(f32 *state, s32 param_1, s32 param_2, s32 param_3)
+void idflashbaddie_entrypoint_2(IdFlashBaddie* flash, s32 arg1, s32 arg2, s32 arg3)
 {
-    *state = 0.0f;
+    flash->intensity = 0.0f;
 }
 
-// Reads the level of the flasha entry 100 ids lower on the same actor.
-void idflashbaddie_entrypoint_3(f32 *state, s32 param_1, s32 param_2)
+void idflashbaddie_entrypoint_3(IdFlashBaddie* flash, s32 arg1, s32 arg2)
 {
-    s32 flasha;
-    flasha = func_80106520(param_2 - 0x64);
-    if (flasha) {
-        *state = _idflasha_entrypoint_1(flasha) * 0.003921568859f;
+    IdFlasha* flasha;
+
+    flasha = func_80106520(arg2 - 100);
+    if (flasha != NULL) {
+        flash->intensity = _idflasha_entrypoint_1(flasha) * 0.003921569f;
     } else {
-        *state = 0.0f;
+        flash->intensity = 0.0f;
     }
-    _glid_entrypoint_0(param_1, param_2, &_idflashbaddie_entrypoint_0, state);
+    _glid_entrypoint_0(arg1, arg2, _idflashbaddie_entrypoint_0, flash);
 }

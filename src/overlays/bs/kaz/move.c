@@ -1,42 +1,47 @@
-// Kazooie-alone walking and running: the shared stick-to-target-speed helper (shoe-dependent), the
-// slow-walk and run states with shoe animations, dust and sounds, and a run-boost flag helper.
 #include "common.h"
-#include "overlays/bs/kaz/move.h"
 
-// Speed range for the current shoe type.
-void func_80800000_bskazmove(PlayerState *self, f32 *out_min, f32 *out_max)
-{
-    switch (_bashoes_entrypoint_1(self)) {
+#include "bs/kaz/move.h"
+
+// TU-NOTE: the overlay .data tables are defined here so IDO schedules the functions above the
+// same way as the original; values are taken from the ROM.
+extern void _bskazshoessuckspline_entrypoint_0();
+
+s32 D_80800C70_bskazmove[4] = {(s32)_bskazmove_entrypoint_1, (s32)_bskazmove_entrypoint_2, (s32)_bskazmove_entrypoint_3,
+    (s32)_bskazshoessuckspline_entrypoint_0};
+s32 D_80800C80_bskazmove[4] = {(s32)_bskazmove_entrypoint_7, (s32)_bskazmove_entrypoint_8, (s32)_bskazmove_entrypoint_9,
+    (s32)_bskazshoessuckspline_entrypoint_0};
+
+void func_80800000_bskazmove(PlayerState *self, f32 *arg1, f32 *arg2) {
+    switch ( _bashoes_entrypoint_1(self)) {
         case 3:
-            *out_min = 250.0f;
-            *out_max = 1200.0f;
+            *arg1 = 250.0f;
+            *arg2 = 1200.0f;
             return;
         case 4:
-            *out_min = 250.0f;
-            *out_max = 800.0f;
+            *arg1 = 250.0f;
+            *arg2 = 800.0f;
             return;
         case 5:
-            *out_min = 250.0f;
-            *out_max = 800.0f;
+            *arg1 = 250.0f;
+            *arg2 = 800.0f;
+            return;
     }
 }
 
-// Maps the stick position to a target horizontal velocity.
-void bskazmove_entrypoint_0(PlayerState *self)
-{
-    s32 has_shoes;
+void bskazmove_entrypoint_0(PlayerState *self) {
+    s32 temp_v0;
     f32 value;
     f32 max;
     f32 min;
     s32 zone;
 
-    // Matching: taking the address of self forces it onto the stack.
+    // Fake match?: Force self onto the stack by taking its address.
     if (&self) {
     }
 
-    value = bastick_getZonePosition(self);
+    value = bastick_getZonePosition(self); 
     zone = bastick_getZone(self);
-    has_shoes = func_8008E39C(self);
+    temp_v0 = func_8008E39C(self);
     switch (zone) {
         case BS_STICK_ZONE_ID_0:
             value = 0;
@@ -45,7 +50,7 @@ void bskazmove_entrypoint_0(PlayerState *self)
             break;
 
         case BS_STICK_ZONE_ID_1:
-            if (has_shoes != 0) {
+            if (temp_v0 != 0) {
                 func_80800000_bskazmove(self, &min, &max);
                 value = value * 0.5f;
             } else {
@@ -55,73 +60,70 @@ void bskazmove_entrypoint_0(PlayerState *self)
             break;
 
         case BS_STICK_ZONE_ID_2:
-            if (has_shoes != 0) {
+            if (temp_v0 != 0) {
                 func_80800000_bskazmove(self, &min, &max);
                 value = (value * 0.5f) + 0.5f;
             } else {
                 min = 250;
                 max = 800;
             }
+            break;
     }
 
     baphysics_set_target_horizontal_velocity(self, ml_mapNormal_f(value, min, max));
 }
 
-BanjoStateId func_808001C4_bskazmove(PlayerState *self, BanjoStateId next_state)
-{
+BanjoStateId func_808001C4_bskazmove(PlayerState *self, BanjoStateId nextState) {
     if (func_8008E39C(self) != 0) {
-        return next_state;
-    }
+        return nextState;
+    } 
 
     if (baphysics_get_target_horizontal_velocity(self) > 80.0f) {
         if (bainput_func_80097FB8(self) != 0) {
-            next_state = BS_STATE_C4;
+            nextState = BS_STATE_C4;
         }
     } else if (bainput_func_80097FB8(self) != 0) {
-        next_state = _bskaz_entrypoint_4(self);
+        nextState = _bskaz_entrypoint_4(self);
     }
-    return next_state;
+    return nextState;
 }
 
-void func_8080025C_bskazmove(PlayerState *self)
-{
+void func_8080025C_bskazmove(PlayerState *self) {
     if (bakey_pressed(self, BUTTON_B) != 0) {
         _bashoes_entrypoint_6(self, 2);
     }
 }
 
-void bskazmove_entrypoint_1(PlayerState *self)
-{
+void bskazmove_entrypoint_1(PlayerState *self) {
     _bskaz_entrypoint_2(self);
 }
 
-void bskazmove_entrypoint_2(PlayerState *self)
-{
-    AnimCtrl *anim_ctrl;
-    f32 anim_timer;
+void bskazmove_entrypoint_2(PlayerState *self) {
+    AnimCtrl *animCtrl;
+    f32 animTimer;
 
-    anim_ctrl = baanim_getAnimCtrlPtr(self);
+    animCtrl = baanim_getAnimCtrlPtr(self);
     _bskaz_entrypoint_1(self);
     if (bs_getPreviousState(self) == 0xC7) {
-        anim_timer = baanim_getTimer(self);
+        animTimer = baanim_getTimer(self);
     } else {
-        anim_timer = 0.0f;
+        animTimer = 0.0f;
     }
-    anctrl_reset(anim_ctrl);
-    anctrl_setIndex(anim_ctrl, ASSET_A7_ANIM_BSKAZMOVE_UNKNOWN);
-    anctrl_setDuration(anim_ctrl, 0.43);
-    anctrl_setStart(anim_ctrl, anim_timer);
-    anctrl_setPlaybackType(anim_ctrl, 2);
-    anctrl_start(anim_ctrl);
+    anctrl_reset(animCtrl);
+    anctrl_setIndex(animCtrl, ASSET_A7_ANIM_BSKAZMOVE_UNKNOWN);
+    anctrl_setDuration(animCtrl, 0.43);
+    anctrl_setStart(animCtrl, animTimer);
+    anctrl_setPlaybackType(animCtrl, 2);
+    anctrl_start(animCtrl);
     func_8009FFD8(self, 2, 1, 1, 2);
     baanim_setDurationRange(self, 0.3, 1.5);
     func_8008C9F0(self, 80, 250, 1.3, 0.45f);
     func_8008CA30(self, 1);
 }
 
-void bskazmove_entrypoint_3(PlayerState *self)
-{
+void bskazmove_entrypoint_3(PlayerState *self) {
     BanjoStateId next_state;
+    s32 temp_v0;
 
     next_state = BS_STATE_0_INVALID;
     if (bastick_distance(self) == 0.0f) {
@@ -138,6 +140,7 @@ void bskazmove_entrypoint_3(PlayerState *self)
             break;
         case BS_STICK_ZONE_ID_2:
             next_state = BS_STATE_C7;
+            break;
     }
 
     if (func_8008E39C(self) != 0) {
@@ -148,7 +151,7 @@ void bskazmove_entrypoint_3(PlayerState *self)
         next_state = BS_STATE_DF;
     }
 
-    if ((bakey_held(self, 1) != 0) && (func_8008E39C(self) == 0)) {
+    if ((bakey_held(self, BUTTON_Z) != 0) && (func_8008E39C(self) == 0)) {
         next_state = BS_STATE_DD;
     }
 
@@ -158,10 +161,9 @@ void bskazmove_entrypoint_3(PlayerState *self)
         next_state = func_808001C4_bskazmove(self, next_state);
     }
 
-    if (bakey_pressed(self, 8) != 0) {
+    if (bakey_pressed(self, BUTTON_A) != 0) {
         next_state = _bskaz_entrypoint_3(self);
-        if ((baphysics_get_target_horizontal_velocity(self) == 0.0f) &&
-            (player_canSwap(self) != 0)) {
+        if ((baphysics_get_target_horizontal_velocity(self) == 0.0f) && (player_canSwap(self) != 0)) {
             _baduo_entrypoint_12(self);
             return;
         }
@@ -178,113 +180,111 @@ void bskazmove_entrypoint_3(PlayerState *self)
     bs_setState(self, func_800A02DC(self, next_state));
 }
 
-s32 bskazmove_entrypoint_4(s32 idx)
-{
+s32 bskazmove_entrypoint_4(s32 idx) {
     return D_80800C70_bskazmove[idx];
 }
 
-void bskazmove_entrypoint_5(PlayerState *self, s32 shoe_type)
-{
-    s32 anim_index;
+void bskazmove_entrypoint_5(PlayerState *self, s32 arg1) {
+    s32 animIndex;
     s32 pad0;
-    f32 anim_timer;
-    AnimCtrl *anim_ctrl;
+    f32 animTimer;
+    s32 pad1;
+    AnimCtrl *animCtrl;
 
-    anim_ctrl = baanim_getAnimCtrlPtr(self);
-    anim_timer = baanim_getTimer(self);
-    switch (shoe_type) {
+    animCtrl = baanim_getAnimCtrlPtr(self);
+    animTimer = baanim_getTimer(self);
+    switch (arg1) {
         case 3:
-            anim_index = ASSET_A6_ANIM_BSKAZMOVE_UNKNOWN;
+            animIndex = ASSET_A6_ANIM_BSKAZMOVE_UNKNOWN;
             func_8008C9F0(self, 250.0f, 1200.0f, 0.54, 0.35f);
             break;
         case 4:
-            anim_index = ASSET_24F_ANIM_BSKAZMOVE_UNKNOWN;
+            animIndex = ASSET_24F_ANIM_BSKAZMOVE_UNKNOWN;
             func_8008C9F0(self, 250.0f, 800.0f, 0.8, 0.4f);
             break;
         case 5:
-            anim_index = ASSET_24D_ANIM_BSKAZMOVE_UNKNOWN;
+            animIndex = ASSET_24D_ANIM_BSKAZMOVE_UNKNOWN;
             func_8008C9F0(self, 250.0f, 800.0f, 1.1, 0.7f);
             break;
         default:
-            anim_index = ASSET_A6_ANIM_BSKAZMOVE_UNKNOWN;
+            animIndex = ASSET_A6_ANIM_BSKAZMOVE_UNKNOWN;
             func_8008C9F0(self, 250.0f, 800.0f, 0.54, 0.35f);
+            break;
     }
 
-    anctrl_reset(anim_ctrl);
-    anctrl_setIndex(anim_ctrl, anim_index);
-    anctrl_setDuration(anim_ctrl, 1);
-    func_8008B1C8(anim_ctrl, 0.1);
-    anctrl_setStart(anim_ctrl, anim_timer);
-    anctrl_setPlaybackType(anim_ctrl, 2);
-    anctrl_start(anim_ctrl);
+    anctrl_reset(animCtrl);
+    anctrl_setIndex(animCtrl, animIndex);
+    anctrl_setDuration(animCtrl, 1);
+    func_8008B1C8(animCtrl, 0.1);
+    anctrl_setStart(animCtrl, animTimer);
+    anctrl_setPlaybackType(animCtrl, 2);
+    anctrl_start(animCtrl);
     func_8008CA30(self, 1);
     baanim_setDurationRange(self, 0.3, 1.5);
 }
 
-void func_80800754_bskazmove(PlayerState *self)
-{
-    s32 shoe_type;
+void func_80800754_bskazmove(PlayerState *self) {
+    s32 temp_v0;
 
-    shoe_type = _bashoes_entrypoint_1(self);
-    if (shoe_type != self->unk15C.word) {
-        self->unk15C.word = shoe_type;
-        bskazmove_entrypoint_5(self, shoe_type);
+    temp_v0 = _bashoes_entrypoint_1(self);
+    if (temp_v0 != self->unk15C.word) {
+        self->unk15C.word = temp_v0;
+        bskazmove_entrypoint_5(self, temp_v0);
     }
 }
 
-void bskazmove_entrypoint_6(PlayerState *self)
-{
-    AnimCtrl *anim_ctrl;
-    f32 footstep_b;
-    f32 footstep_a;
-    s32 unk_0;
+void bskazmove_entrypoint_6(PlayerState *self) {
+    AnimCtrl *animCtrl;
+    f32 sp28;
+    f32 sp24;
+    s32 sp20;
+    s32 temp_v0;
 
-    anim_ctrl = baanim_getAnimCtrlPtr(self);
-    unk_0 = 1;
-    footstep_b = 0.7781f;
-    footstep_a = 0.2781f;
+    animCtrl = baanim_getAnimCtrlPtr(self);
+    sp20 = 1;
+    sp28 = 0.7781f;
+    sp24 = 0.2781f;
     switch (_bashoes_entrypoint_1(self)) {
         case 3:
             _bashoes_entrypoint_20(self);
             break;
         case 4:
-            unk_0 = 0;
+            sp20 = 0;
             break;
         case 5:
-            footstep_b = 0.1;
-            footstep_a = 0.58;
-            if (anctrl_isAt(anim_ctrl, footstep_a) != 0) {
+            sp28 = 0.1;
+            sp24 = 0.58;
+            if (anctrl_isAt(animCtrl, sp24) != 0) {
                 _bashoes_entrypoint_19(self);
             }
-            if (anctrl_isAt(anim_ctrl, footstep_b) != 0) {
+            if (anctrl_isAt(animCtrl, sp28) != 0) {
                 _bashoes_entrypoint_18(self);
             }
             break;
         default:
-            if ((anctrl_isAt(anim_ctrl, 0.2115f) != 0) || (anctrl_isAt(anim_ctrl, 0.7115f) != 0)) {
+            if ((anctrl_isAt(animCtrl, 0.2115f) != 0) || (anctrl_isAt(animCtrl, 0.7115f) != 0)) {
                 _badust_entrypoint_1(self);
             }
+            break;
     }
 
-    if (unk_0 != 0) {
-        func_800A2CE8(self, footstep_a, 4);
-        func_800A2CE8(self, footstep_b, 3);
+    if (sp20 != 0) {
+        func_800A2CE8(self, sp24, 4);
+        func_800A2CE8(self, sp28, 3);
         return;
     }
 
-    func_800A2D2C(self, footstep_a, 4);
-    func_800A2D2C(self, footstep_b, 3);
+    func_800A2D2C(self, sp24, 4);
+    func_800A2D2C(self, sp28, 3);
 }
 
-void bskazmove_entrypoint_7(PlayerState *self)
-{
+void bskazmove_entrypoint_7(PlayerState *self) {
     func_8009BF5C(self, 0);
     baroll_setIdeal(self, 0);
     _bskaz_entrypoint_2(self);
 }
 
-void bskazmove_entrypoint_8(PlayerState *self)
-{
+void bskazmove_entrypoint_8(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     if ((bs_getPreviousState(self) == 0xBC) && (baphysics_get_horizontal_velocity(self) < 200.0f)) {
         _badust_entrypoint_3(self, 0.0f, 0.0f);
@@ -296,13 +296,12 @@ void bskazmove_entrypoint_8(PlayerState *self)
     baroll_setAngularVelocity(self, 1000, 12);
 }
 
-void bskazmove_entrypoint_9(PlayerState *self)
-{
+void bskazmove_entrypoint_9(PlayerState *self) {
     BanjoStateId next_state;
-    s32 has_shoes;
+    s32 sp20;
 
     next_state = BS_STATE_0_INVALID;
-    has_shoes = func_8008E39C(self);
+    sp20 = func_8008E39C(self);
     func_80800754_bskazmove(self);
     bskazmove_entrypoint_6(self);
     func_8009D2F0(self, 0, 0.5);
@@ -314,20 +313,21 @@ void bskazmove_entrypoint_9(PlayerState *self)
             }
             break;
         case BS_STICK_ZONE_ID_1:
-            if ((has_shoes == 0) && (func_8009BCD4(self, 250) != 0)) {
+            if ((sp20 == 0) && (func_8009BCD4(self, 250) != 0)) {
                 next_state = BS_STATE_BC;
             }
+            break;
     }
 
     if (func_8008DD04(self) != 0) {
         next_state = BS_STATE_DF;
     }
 
-    if ((bakey_held(self, 1) != 0) && (func_8008E39C(self) == 0)) {
+    if ((bakey_held(self, BUTTON_Z) != 0) && (func_8008E39C(self) == 0)) {
         next_state = BS_STATE_DD;
     }
 
-    if (has_shoes != 0) {
+    if (sp20 != 0) {
         func_8080025C_bskazmove(self);
     } else {
         next_state = func_808001C4_bskazmove(self, next_state);
@@ -335,8 +335,7 @@ void bskazmove_entrypoint_9(PlayerState *self)
 
     if (bakey_pressed(self, BUTTON_A) != 0) {
         next_state = _bskaz_entrypoint_3(self);
-        if ((baphysics_get_target_horizontal_velocity(self) == 0.0f) &&
-            (player_canSwap(self) != 0)) {
+        if ((baphysics_get_target_horizontal_velocity(self) == 0.0f) && (player_canSwap(self) != 0)) {
             _baduo_entrypoint_12(self);
             return;
         }
@@ -353,27 +352,14 @@ void bskazmove_entrypoint_9(PlayerState *self)
     bs_setState(self, func_800A02DC(self, next_state));
 }
 
-s32 bskazmove_entrypoint_10(s32 idx)
-{
+s32 bskazmove_entrypoint_10(s32 idx) {
     return D_80800C80_bskazmove[idx];
 }
 
-void bskazmove_entrypoint_11(PlayerState *self, s32 shoe_type)
-{
-    if ((shoe_type == 3) && (bastick_getZone(self) == BS_STICK_ZONE_ID_2) &&
-        (bastick_getZonePosition(self) > 0.8f)) {
+void bskazmove_entrypoint_11(PlayerState *self, s32 arg1) {
+    if ((arg1 == 3) && (bastick_getZone(self) == BS_STICK_ZONE_ID_2) && (bastick_getZonePosition(self) > 0.8f)) {
         func_800962B0(self, 1);
         return;
     }
     func_800962B0(self, 0);
 }
-
-// TU-NOTE: the overlay .data tables are defined here so IDO schedules the functions above the
-// same way as the original; values are taken from the ROM.
-extern void _bskazshoessuckspline_entrypoint_0();
-s32 D_80800C70_bskazmove[4] = {(u32) _bskazmove_entrypoint_1, (u32) _bskazmove_entrypoint_2,
-                               (u32) _bskazmove_entrypoint_3,
-                               (u32) _bskazshoessuckspline_entrypoint_0};
-s32 D_80800C80_bskazmove[4] = {(u32) _bskazmove_entrypoint_7, (u32) _bskazmove_entrypoint_8,
-                               (u32) _bskazmove_entrypoint_9,
-                               (u32) _bskazshoessuckspline_entrypoint_0};

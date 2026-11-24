@@ -1,129 +1,106 @@
-// Core 3D vector library (vec3): arithmetic, conversions, dot/cross, length and distance,
-// normalise, reflection, and rotation about axes or by yaw/pitch/roll.
 #include "core2/1EC8070.h"
 
-extern f32 ml_sin2f(f32);
-extern f32 func_80013788(void);
-extern f32 func_800138D0(f32);
-extern f32 mlAbsF(f32);
-extern f32 ml_cosf(f32);
-extern f32 func_800137C4(void);
-extern f32 ml_normalizeAngle_f(f32);
-int ml_getScaledVec3f(f32 *param_0, f32 param_1[3], f32 param_2);
+// TODO rename operations based on whether they output to a new vector or output to an input vector.
+// add vs sum/subtract vs difference? What to do for scalar multiplication? apply_scale vs scale?
 
 // ml_vec3f_sum
-void ml_vec3f_sum(f32 dst[3], f32 a[3], f32 b[3])
-{
+void ml_vec3f_sum(f32 dst[3], f32 a[3], f32 b[3]) {
     dst[0] = a[0] + b[0];
     dst[1] = a[1] + b[1];
     dst[2] = a[2] + b[2];
 }
 
 // ml_vec3f_scaled_sum
-void ml_vec3f_scaled_sum(f32 dst[3], f32 a[3], f32 b[3], f32 scale)
-{
+void ml_vec3f_scaled_sum(f32 dst[3], f32 a[3], f32 b[3], f32 scale) {
     dst[0] = a[0] + b[0] * scale;
     dst[1] = a[1] + b[1] * scale;
     dst[2] = a[2] + b[2] * scale;
 }
 
 // ml_vec3f_copy
-void ml_vec3f_copy(f32 dst[3], f32 src[3])
-{
+void ml_vec3f_copy(f32 dst[3], f32 src[3]) {
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
 }
 
 // ml_vec3s_copy
-void ml_vec3s_copy(s16 dst[3], s16 src[3])
-{
+void ml_vec3s_copy(s16 dst[3], s16 src[3]) {
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
 }
 
 // ml_vec3i_copy
-void ml_vec3i_copy(s32 dst[3], s32 src[3])
-{
+void ml_vec3i_copy(s32 dst[3], s32 src[3]) {
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
 }
 
 // ml_vec3i_to_vec3f
-void ml_vec3i_to_vec3f(f32 dst[3], s32 src[3])
-{
+void ml_vec3i_to_vec3f(f32 dst[3], s32 src[3]) {
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
 }
 
 // ml_vec3s_to_vec3f
-void ml_vec3s_to_vec3f(f32 dst[3], s16 src[3])
-{
+void ml_vec3s_to_vec3f(f32 dst[3], s16 src[3]) {
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
 }
 
 // ml_vec3s_to_vec3i
-void ml_vec3s_to_vec3i(s32 dst[3], s16 src[3])
-{
+void ml_vec3s_to_vec3i(s32 dst[3], s16 src[3]) {
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
 }
 
 // ml_vec2f_to_vec3f
-void ml_vec2f_to_vec3f(f32 dst[3], f32 src[2])
-{
+void ml_vec2f_to_vec3f(f32 dst[3], f32 src[2]) {
     dst[0] = src[0];
     dst[1] = 0;
     dst[2] = src[1];
 }
 
 // ml_vec3f_to_vec3i
-void ml_vec3f_to_vec3i(s32 dst[3], f32 src[3])
-{
+void ml_vec3f_to_vec3i(s32 dst[3], f32 src[3]) {
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
 }
 
 // ml_vec3f_to_vec3s
-void ml_vec3f_to_vec3s(s16 dst[3], f32 src[3])
-{
+void ml_vec3f_to_vec3s(s16 dst[3], f32 src[3]) {
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
 }
 
 // ml_vec3f_cross_product
-void ml_vec3f_cross_product(f32 dst[3], f32 a[3], f32 b[3])
-{
+void ml_vec3f_cross_product(f32 dst[3], f32 a[3], f32 b[3]) {
     dst[0] = a[1] * b[2] - a[2] * b[1];
     dst[1] = a[2] * b[0] - a[0] * b[2];
     dst[2] = a[0] * b[1] - a[1] * b[0];
 }
 
 // ml_vec3i_cross_product
-void ml_vec3i_cross_product(f32 dst[3], s32 a[3], s32 b[3])
-{
+void ml_vec3i_cross_product(f32 dst[3], s32 a[3], s32 b[3]) {
     dst[0] = a[1] * b[2] - a[2] * b[1];
     dst[1] = a[2] * b[0] - a[0] * b[2];
     dst[2] = a[0] * b[1] - a[1] * b[0];
 }
 
 // ml_vec3f_dot_product
-f32 ml_vec3f_dot_product(f32 a[3], f32 b[3])
-{
+f32 ml_vec3f_dot_product(f32 a[3], f32 b[3]) {
     return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
 // ml_vec3f_distance
-f32 ml_vec3f_distance(f32 a[3], f32 b[3])
-{
+f32 ml_vec3f_distance(f32 a[3], f32 b[3]) {
     f32 delta[3];
     delta[0] = a[0] - b[0];
     delta[1] = a[1] - b[1];
@@ -132,8 +109,7 @@ f32 ml_vec3f_distance(f32 a[3], f32 b[3])
 }
 
 // ml_vec3f_distance_sq
-f32 ml_vec3f_distance_sq(f32 a[3], f32 b[3])
-{
+f32 ml_vec3f_distance_sq(f32 a[3], f32 b[3]) {
     f32 delta[3];
     delta[0] = a[0] - b[0];
     delta[1] = a[1] - b[1];
@@ -141,232 +117,171 @@ f32 ml_vec3f_distance_sq(f32 a[3], f32 b[3])
     return SQ(delta[0]) + SQ(delta[1]) + SQ(delta[2]);
 }
 
-// XZ direction from yaw, scaled by length
-void ml_vec3f_getVecFromYaw(f32 dst[3], f32 yaw, f32 length)
+//ml_vec3f_getVecFromYaw
+void ml_vec3f_getVecFromYaw(f32* dst, f32 yaw, f32 dist)
 {
-    dst[0] = ml_sin2f(yaw) * length;
+    f32 temp_f6;
+
+    temp_f6 = ml_sin2f(yaw) * dist;
+    dst[0] = temp_f6;
     dst[1] = 0.0f;
-    dst[2] = func_80013788() * length;
+    dst[2] = ml_cos2f() * dist;
 }
 
-void func_800EEBF0(f32 *dst, f32 *angles, f32 length)
+void func_800EEBF0(f32* dst, f32* arg1, f32 dist)
 {
     ml_vec3f_clear(dst);
-    ml_translateAngleDist_3D(dst, angles[0], angles[1], length);
+    ml_translateAngleDist_3D(dst, arg1[0], arg1[1], dist);
 }
 
-void func_800EEC30(f32 dst[3], f32 pitch, f32 yaw, f32 length)
+void func_800EEC30(f32* dst, f32 pitch, f32 yaw, f32 dist)
 {
     ml_vec3f_clear(dst);
-    ml_translateAngleDist_3D(dst, pitch, yaw, length);
+    ml_translateAngleDist_3D(dst, pitch, yaw, dist);
 }
 
-void func_800EEC70(u8 *dst, f32 pitch, f32 yaw, f32 length)
+void func_800EEC70(f32* arg0, f32 arg1, f32 arg2, f32 arg3)
 {
-    f32 horizontal;
-    horizontal = func_800138D0(pitch) * length;
-    *(f32 *) ((s8 *) dst + 4) = 0.0f;
-    *(f32 *) ((s8 *) dst + 0) = ml_sin2f(yaw) * horizontal;
-    *(f32 *) ((s8 *) dst + 8) = func_80013788() * horizontal;
+    f32 sp1C;
+
+    sp1C = func_800138D0(arg1) * arg3;
+    arg0[1] = 0.0f;
+    arg0[0] = (f32)(ml_sin2f(arg2) * sp1C);
+    arg0[2] = (f32)(ml_cos2f() * sp1C);
+}
+// ml_vec3f_is_equal
+int ml_vec3f_is_equal(f32* a, f32* b)
+{
+    return (a[0] == b[0] && a[1] == b[1] && a[2] == b[2]);
+}
+// ml_vec3i_is_equal
+int ml_vec3i_is_equal(s32* a, s32* b)
+{
+    return (a[0] == b[0] && a[1] == b[1] && a[2] == b[2]);
 }
 
-int ml_vec3f_is_equal(f32 a[3], f32 b[3])
+// ml_vec3s_is_equal
+int ml_vec3s_is_equal(s16* a, s16* b)
 {
-    return (a[0] == b[0]) && (a[1] == b[1]) && (a[2] == b[2]);
+    return (a[0] == b[0] && a[1] == b[1] && a[2] == b[2]);
+
 }
 
-int ml_vec3i_is_equal(s32 *a, s32 *b)
+// ml_vec3f_is_within_range
+int ml_vec3f_is_within_range(f32* arg0, f32* arg1, f32 arg2)
 {
-    int x_equal;
-    int y_equal;
-    x_equal = a[0] == b[0];
-    if (x_equal) {
-        y_equal = a[1] == b[1];
-        if (y_equal) {
-            return a[2] == b[2];
-        }
-    }
+    return (mlAbsF(arg0[0] - arg1[0]) < arg2 && mlAbsF(arg0[1] - arg1[1]) < arg2 && mlAbsF(arg0[2] - arg1[2]) < arg2);
 }
 
-int ml_vec3s_is_equal(s16 *a, s16 *b)
+// ml_vec3f_is_zero
+int ml_vec3f_is_zero(f32* arg0)
 {
-    int y_equal;
-    int x_equal;
-    x_equal = a[0] == b[0];
-    if (x_equal) {
-        y_equal = a[1] == b[1];
-        if (y_equal) {
-            return a[2] == b[2];
-        }
-    }
+    return !(arg0[0] != 0.0f || arg0[1] != 0.0f || arg0[2] != 0.0f);
 }
 
-// near-equality within a tolerance per axis
-int ml_vec3f_is_within_range(f32 *a, f32 *b, f32 tolerance)
+// ml_vec3f_is_not_zero
+int ml_vec3f_is_not_zero(f32* arg0)
 {
-    return mlAbsF(a[0] - b[0]) < tolerance && mlAbsF(a[1] - b[1]) < tolerance &&
-           mlAbsF(a[2] - b[2]) < tolerance;
+    return (arg0[0] != 0.0f || arg0[1] != 0.0f || arg0[2] != 0.0f);
 }
 
-int ml_vec3f_is_zero(f32 *vec)
+f32 ml_vec3f_magnitude(f32* arg0)
 {
-    return !((vec[0] != 0.0f) || (vec[1] != 0.0f) || (vec[2] != 0.0f));
+    return sqrtf(SQ(arg0[0]) + SQ(arg0[1]) + SQ(arg0[2]));
 }
 
-s32 ml_vec3f_is_not_zero(f32 vec[3])
+//ml_distanceSquared_vec3f
+f32 ml_vec3f_magnitude_sq(f32* arg0)
 {
-    unsigned char nonzero;
-    nonzero = 0;
-    if (vec[0] != 0.0f) {
-        nonzero = 1;
-    }
-    if (nonzero == 0) {
-        nonzero = 0;
-        if (vec[1] != 0.0f) {
-            nonzero = 1;
-        }
-        if (nonzero == 0) {
-            nonzero = 0;
-            if (vec[2] != 0.0f) {
-                nonzero = 1;
-            }
-        }
-    }
-    // Matching: empty if on vec is needed for the match.
-    if (vec) {
-    }
-    return nonzero;
+	return (SQ(arg0[0]) + SQ(arg0[1]) + SQ(arg0[2]));
 }
 
-f32 ml_vec3f_magnitude(f32 vec[3])
+f32 ml_vec2f_magnitude(f32* arg0)
 {
-    f32 sum;
-    f32 z;
-    f32 y;
-    f32 x;
-    z = vec[2];
-    x = vec[0];
-    sum = x * x;
-    y = vec[1];
-    sum += y * y;
-    sum = sum + (z * z);
-    return sqrtf(sum);
+    return sqrtf(SQ(arg0[0]) + SQ(arg0[2]));
 }
 
-f32 ml_vec3f_magnitude_sq(f32 vec[3])
+f32 ml_vec2f_magnitude_sq(f32* arg0)
 {
-    return vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2];
+    return (SQ(arg0[0])) + (SQ(arg0[2]));
 }
 
-// length in the XZ plane
-int ml_vec2f_magnitude(f32 vec[3])
+void ml_vec3f_add(f32* target, f32* modifier)
 {
-    f32 z;
-    float z_sq;
-    f32 z_copy;
-    f32 x_copy;
-    f32 sum;
-    f32 x;
-    z = vec[2];
-    sum = (z_copy = z);
-    z_sq = sum * z_copy;
-    x = vec[0];
-    z_copy = z_sq;
-    // Matching: the extra copies, the inner block and the * 1.0f are needed for the match.
+	target[0] += modifier[0];
+	target[1] += modifier[1];
+	target[2] += modifier[2];
+}
+
+void ml_vec3s_add(s16* target, s16* modifier)
+{
+	target[0] += modifier[0];
+	target[1] += modifier[1];
+	target[2] += modifier[2];
+}
+
+void ml_vec3s_add_3f(s16* target, f32* modifier)
+{
+	target[0] += modifier[0];
+	target[1] += modifier[1];
+	target[2] += modifier[2];
+}
+
+void ml_vec3f_add_3s(f32* target, s16* modifier)
+{
+	target[0] += modifier[0];
+	target[1] += modifier[1];
+	target[2] += modifier[2];
+}
+
+//ml_vec3f_translate_scale
+void ml_vec3f_translate_scale(f32* arg0, f32* arg1, f32 arg2)
+{
+    arg0[0] += arg1[0] * arg2;
+    arg0[1] += arg1[1] * arg2;
+    arg0[2] += arg1[2] * arg2;
+}
+
+//ml_translateAngleDist
+void ml_translateAngleDist(f32* arg0, f32 angle, f32 dist)
+{
+    arg0[0] += dist * ml_sin2f(angle);
+    arg0[2] += dist * ml_cos2f();
+}
+
+//ml_translateAngleDist_3D
+void ml_translateAngleDist_3D(f32* arg0, f32 pitchAngle, f32 yawAngle, f32 dist)
+{
+    f32 temp_f6;
+    temp_f6 = ml_cosf(pitchAngle) * dist;
+    arg0[1] += dist * ml_sinf(); //y
+    arg0[0] += temp_f6 * ml_sin2f(yawAngle); //x
+    arg0[2] += temp_f6 * ml_cos2f(); //z
+}
+
+void ml_vec3f_normalizeMagnitude(f32* vec)
+{
+    f32 temp_f14;
+    f32 temp_f2_2;
+    temp_f14 = SQ(vec[0]) + SQ(vec[1]) + SQ(vec[2]);
+    if (temp_f14 != 0.0f)
     {
-        x_copy = x;
-        sum = x_copy;
-        sum = sum * x;
-        sum = sum + (z_copy * 1.0f);
-    }
-    sqrtf(sum);
-}
-
-// squared length in the XZ plane
-f32 ml_vec2f_magnitude_sq(f32 *vec)
-{
-    f32 z;
-    f32 x;
-
-    z = vec[2];
-    x = vec[0];
-    return (z * z) + (x * x);
-}
-
-void ml_vec3f_add(f32 *dst, f32 *src)
-{
-    dst[0] += src[0];
-    dst[1] += src[1];
-    dst[2] += src[2];
-}
-
-ml_vec3s_add(s16 *dst, s16 *src)
-{
-    dst[0] += src[0];
-    dst[1] += src[1];
-    dst[2] += src[2];
-}
-
-ml_vec3s_add_3f(s16 *dst, f32 src[3])
-{
-    dst[0] += src[0];
-    dst[1] += src[1];
-    dst[2] += src[2];
-}
-
-ml_vec3f_add_3s(f32 dst[3], s16 src[3])
-{
-    dst[0] += src[0];
-    dst[1] += src[1];
-    dst[2] += src[2];
-}
-
-ml_vec3f_translate_scale(f32 dst[3], f32 src[3], f32 scale)
-{
-    dst[0] += src[0] * scale;
-    dst[1] += src[1] * scale;
-    dst[2] += src[2] * scale;
-}
-
-void ml_translateAngleDist(f32 *dst, f32 yaw, f32 length)
-{
-    dst[0] += length * ml_sin2f(yaw);
-    dst[2] += length * func_80013788();
-}
-
-void ml_translateAngleDist_3D(f32 dst[3], f32 pitch, f32 yaw, f32 length)
-{
-    f32 horizontal;
-    horizontal = ml_cosf(pitch) * length;
-    dst[1] += length * func_800137C4();
-    dst[0] += horizontal * ml_sin2f(yaw);
-    dst[2] += horizontal * func_80013788();
-}
-
-// normalise in place
-void ml_vec3f_normalizeMagnitude(f32 vec[3])
-{
-    f32 length;
-    if ((length = vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2]) !=
-        0.0f) {
-        length = sqrtf(length);
-        vec[0] *= 1.0f / length;
-        vec[1] *= 1.0f / length;
-        vec[2] *= 1.0f / length;
+        temp_f2_2 = 1.0f / sqrtf(temp_f14);
+        vec[0] *= temp_f2_2;
+        vec[1] *= temp_f2_2;
+        vec[2] *= temp_f2_2;
     }
 }
 
 // ml_vec3f_apply_scale
-void ml_vec3f_apply_scale(f32 vec[3], f32 scale)
-{
+void ml_vec3f_apply_scale(f32 vec[3], f32 scale) {
     vec[0] *= scale;
     vec[1] *= scale;
     vec[2] *= scale;
 }
 
 // ml_vec3f_set_length
-void ml_vec3f_set_length(f32 vec[3], f32 target_length)
-{
+void ml_vec3f_set_length(f32 vec[3], f32 target_length) {
     f32 length_sq;
 
     length_sq = SQ(vec[0]) + SQ(vec[1]) + SQ(vec[2]);
@@ -376,326 +291,311 @@ void ml_vec3f_set_length(f32 vec[3], f32 target_length)
 }
 
 // ml_vec3f_subtract
-void ml_vec3f_subtract(f32 dst[3], f32 src[3])
-{
+void ml_vec3f_subtract(f32 dst[3], f32 src[3]) {
     dst[0] -= src[0];
     dst[1] -= src[1];
     dst[2] -= src[2];
 }
 
-// normalise src into dst
-void ml_vec3f_getNormalized(s32 dst, f32 src[3])
+void ml_vec3f_getNormalized(f32* dst, f32* src)
 {
-    f32 length_sq = ((src[0] * src[0]) + (src[1] * src[1])) + (src[2] * src[2]);
-    if (length_sq != 0.0f) {
-        ml_getScaledVec3f(dst, src, 1.0f / sqrtf(length_sq));
-    } else {
-        ml_vec3f_copy(dst, src);
+    f32 temp_f14;
+
+    temp_f14 = SQ(src[0]) + SQ(src[1]) + SQ(src[2]);
+    if (temp_f14 != 0.0f)
+    {
+        ml_getScaledVec3f(dst, src, 1.0f / sqrtf(temp_f14));
+        return;
     }
-}
-
-void ml_vec3f_normalizeAngles_f(f32 *vec)
-{
-    vec[0] = ml_normalizeAngle_f(vec[0]);
-    vec[1] = ml_normalizeAngle_f(vec[1]);
-    vec[2] = ml_normalizeAngle_f(vec[2]);
-}
-
-void func_800EF4E4(f32 *dst, f32 angle_x, f32 angle_y, f32 x, f32 y, f32 z)
-{
-    f32 sine;
-    f32 cosine;
-    f32 tmp;
-    sine = ml_sin2f(angle_x);
-    cosine = func_80013788();
-    tmp = y * sine + z * cosine;
-    dst[1] = y * cosine - z * sine;
-    sine = ml_sin2f(angle_y);
-    cosine = func_80013788();
-    dst[0] = tmp * sine + x * cosine;
-    dst[2] = tmp * cosine - x * sine;
-}
-
-void func_800EF5A0(f32 *dst, f32 *angles, f32 x, f32 y, f32 z)
-{
-    f32 sine;
-    f32 cosine;
-    f32 tmp;
-    sine = ml_sin2f(angles[0]);
-    cosine = func_80013788();
-    tmp = y * sine + z * cosine;
-    dst[1] = y * cosine - z * sine;
-    sine = ml_sin2f(angles[1]);
-    cosine = func_80013788();
-    dst[0] = tmp * sine + x * cosine;
-    dst[2] = tmp * cosine - x * sine;
-    sine = ml_sin2f(angles[2]);
-    cosine = func_80013788();
-    tmp = dst[0] * cosine - dst[1] * sine;
-    dst[1] = dst[0] * sine + dst[1] * cosine;
-    dst[0] = tmp;
-}
-
-void func_800EF6A8(f32 *dst, f32 *angles, f32 x, f32 y, f32 z)
-{
-    f32 sine;
-    f32 cosine;
-    f32 tmp;
-    f32 old_x;
-    sine = ml_sin2f(angles[2]);
-    cosine = func_80013788();
-    dst[1] = x * sine + y * cosine;
-    dst[0] = x * cosine - y * sine;
-    sine = ml_sin2f(angles[0]);
-    cosine = func_80013788();
-    tmp = dst[1] * sine + z * cosine;
-    dst[1] = dst[1] * cosine - z * sine;
-    sine = ml_sin2f(angles[1]);
-    cosine = func_80013788();
-    old_x = dst[0];
-    dst[2] = tmp * cosine - old_x * sine;
-    dst[0] = old_x * cosine + tmp * sine;
-}
-
-void func_800EF7B0(f32 *dst, f32 *angles, f32 x, f32 y, f32 z)
-{
-    f32 sine;
-    f32 cosine;
-    f32 tmp;
-    sine = ml_cosf(angles[1]);
-    cosine = func_800137C4();
-    tmp = z * cosine + x * sine;
-    dst[1] = y;
-    dst[2] = z * sine - x * cosine;
-    dst[0] = tmp;
-    sine = ml_cosf(angles[0]);
-    cosine = func_800137C4();
-    tmp = dst[1] * sine - dst[2] * cosine;
-    dst[2] = dst[1] * cosine + dst[2] * sine;
-    dst[1] = tmp;
-    sine = ml_cosf(angles[2]);
-    cosine = func_800137C4();
-    tmp = dst[0] * sine - dst[1] * cosine;
-    dst[1] = dst[0] * cosine + dst[1] * sine;
-    dst[0] = tmp;
-}
-
-// rotate about the X axis
-void func_800EF8BC(f32 *dst, f32 *src, f32 angle)
-{
-    f32 sine;
-    f32 cosine;
-    f32 new_y;
-    sine = ml_cosf(angle);
-    cosine = func_800137C4();
-    dst[0] = src[0];
-    new_y = src[1] * sine - src[2] * cosine;
-    dst[2] = src[1] * cosine + src[2] * sine;
-    dst[1] = new_y;
-}
-
-// rotate about the Y axis
-void func_800EF934(f32 dst[3], f32 src[3], f32 angle)
-{
-    f32 s;
-    f32 c;
-    f32 x;
-    s = ml_cosf(angle);
-    c = func_800137C4();
-    x = src[2] * c + src[0] * s;
-    dst[1] = src[1];
-    dst[2] = src[2] * s - src[0] * c;
-    dst[0] = x;
-}
-
-// rotate about the Z axis
-void func_800EF9A8(f32 *dst, f32 *src, f32 angle)
-{
-    f32 sine;
-    f32 cosine;
-    f32 new_x;
-    sine = ml_cosf(angle);
-    cosine = func_800137C4();
-    new_x = src[0] * sine - src[1] * cosine;
-    dst[1] = src[0] * cosine + src[1] * sine;
-    dst[2] = src[2];
-    dst[0] = new_x;
-}
-
-// dst = src * scale
-ml_getScaledVec3f(f32 *dst, f32 src[3], f32 scale)
-{
-    dst[0] = src[0] * scale;
-    dst[1] = src[1] * scale;
-    dst[2] = src[2] * scale;
-}
-
-void ml_vec3f_assign_value(f32 dst[3], f32 x, f32 y, f32 z)
-{
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
-}
-
-ml_vec3s_assign_value(dst_addr, x, y, z) s32 dst_addr;
-s16 x;
-s16 y;
-s16 z;
-{
-    s16 *dst = dst_addr;
-
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
-}
-
-s32 ml_vec3i_assign_value(void *dst, s32 x, s32 y, s32 z)
-{
-    *(s32 *) ((s32) dst + 0) = x;
-    *(s32 *) ((s32) dst + 4) = y;
-    *(s32 *) ((s32) dst + 8) = z;
-}
-
-// set length, copying src when it has zero length
-void func_800EFA98(f32 dst[3], f32 src[3], f32 length)
-{
-    f32 length_sq_copy;
-    f32 length_sq;
-    length_sq = ((src[0] * src[0]) + (src[1] * src[1])) + (src[2] * src[2]);
-    length_sq_copy = length_sq;
-
-if (length_sq_copy != 0.0f) {
-    f32 factor;
-    factor = length / sqrtf(length_sq);
-    ml_getScaledVec3f(dst, src, factor);
-}
-
-else
-{
     ml_vec3f_copy(dst, src);
 }
+
+void ml_vec3f_normalizeAngles_f(f32* arg0)
+{
+    arg0[0] = ml_normalizeAngle_f(arg0[0]);
+    arg0[1] = ml_normalizeAngle_f(arg0[1]);
+    arg0[2] = ml_normalizeAngle_f(arg0[2]);
 }
 
-ml_getdiff_vec3f(f32 dst[3], f32 a[3], f32 b[3])
+
+void func_800EF4E4(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5)
 {
-    dst[0] = a[0] - b[0];
-    dst[1] = a[1] - b[1];
-    dst[2] = a[2] - b[2];
+    f32 cosf;
+    f32 sinf;
+    f32 sp24;
+
+    sinf = ml_sin2f(arg1);
+    cosf = ml_cos2f();
+    sp24 = arg4 * sinf + arg5 * cosf;
+    arg0[1] = (arg4 * cosf) - (arg5 * sinf);
+    sinf = ml_sin2f(arg2);
+    cosf = ml_cos2f();
+    arg0[0] = (sp24 * sinf) + (arg3 * cosf);
+    arg0[2] = (sp24 * cosf) - (arg3 * sinf);
 }
 
-ml_getdiff_vec3i(s32 *dst, s32 *a, s32 *b)
+void func_800EF5A0(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32 arg4)
 {
-    dst[0] = a[0] - b[0];
-    dst[1] = a[1] - b[1];
-    dst[2] = a[2] - b[2];
+    f32 cosf;
+    f32 pad;
+    f32 temp_f14;
+    f32 sinf;
+    f32 temp_f2;
+
+    sinf = ml_sin2f(arg1[0]);
+    cosf = ml_cos2f();
+    temp_f14 = (arg3 * sinf) + (arg4 * cosf);
+    arg0[1] = (arg3 * cosf) - (arg4 * sinf);
+    sinf = ml_sin2f(arg1[1]);
+    cosf = ml_cos2f();
+    arg0[0] = (temp_f14 * sinf) + (arg2 * cosf);
+    arg0[2] = (temp_f14 * cosf) - (arg2 * sinf);
+    sinf = ml_sin2f(arg1[2]);
+    cosf = ml_cos2f();
+    temp_f2 = arg0[0];
+    temp_f14 = (arg0[0] * cosf) - (arg0[1] * sinf);
+    arg0[1] = (arg0[0] * sinf) + (arg0[1] * cosf);
+    arg0[0] = temp_f14;
 }
 
-// distance in the XZ plane
-f32 func_800EFB8C(f32 a[3], f32 b[3])
+void func_800EF6A8(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32 arg4)
 {
-    f32 dx;
-    f32 dz;
-    int x_zero;
-    f32 dist_sq;
-    float zero;
-    f32 dist;
-    dx = a[0] - b[0];
-    dz = a[2] - b[2];
-    // Matching: the empty blocks and the ^ 0 are needed for the match.
+    f32 cosf;
+    f32 sinf;
+    f32 sp2C;
+    f32 temp_f2;
+    f32 temp_f2_2;
+
+    sinf = ml_sin2f(arg1[2]);
+    cosf = ml_cos2f();
+    arg0[1] = (f32)((arg2 * sinf) + (arg3 * cosf));
+    arg0[0] = (f32)((arg2 * cosf) - (arg3 * sinf));
+    sinf = ml_sin2f(arg1[0]);
+    cosf = ml_cos2f();
+    temp_f2 = arg0[1];
+    sp2C = (temp_f2 * sinf) + (arg4 * cosf);
+    arg0[1] = (f32)((temp_f2 * cosf) - (arg4 * sinf));
+    sinf = ml_sin2f(arg1[1]);
+    cosf = ml_cos2f();
+    temp_f2_2 = arg0[0];
+    arg0[2] = (f32)((sp2C * cosf) - (temp_f2_2 * sinf));
+    arg0[0] = (f32)((temp_f2_2 * cosf) + (sp2C * sinf));
+}
+
+void func_800EF7B0(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32 arg4)
+{
+    f32 sinf;
+    f32 cosf;
+    f32 temp_fv1;
+
+
+	cosf = ml_cosf(arg1[1]);
+	sinf = ml_sinf();
+    arg0[1] = arg3;
+    arg0[2] = arg4 * cosf - arg2 * sinf;
+    arg0[0] = arg4 * sinf + arg2 * cosf;
+	cosf = ml_cosf(arg1[0]);
+	sinf = ml_sinf();
+    temp_fv1 = arg0[1] * cosf - arg0[2] * sinf;
+    arg0[2] = arg0[1] * sinf + arg0[2] * cosf;
+    arg0[1] = temp_fv1;
+	cosf = ml_cosf(arg1[2]);
+	sinf = ml_sinf();
+    temp_fv1 = ((arg0[0] * cosf) - (arg0[1] * sinf));
+    arg0[1] = ((arg0[0] * sinf) + (arg0[1] * cosf));
+    arg0[0] = temp_fv1;
+}
+
+void func_800EF8BC(f32* arg0, f32* arg1, f32 arg2)
+{
+    f32 cosf;
+    f32 sinf;
+    f32 temp_fa1;
+
+    cosf = ml_cosf(arg2);
+	sinf = ml_sinf();
+    arg0[0] = arg1[0];
+
+    temp_fa1 = arg1[1] * cosf - arg1[2] * sinf;
+    arg0[2] = arg1[1] * sinf + arg1[2] * cosf;
+    arg0[1] = temp_fa1;
+}
+
+void func_800EF934(f32* arg0, f32* arg1, f32 arg2)
+{
+    f32 cosf;
+    f32 sinf;
+    f32 val;
+	cosf = ml_cosf(arg2);
+	sinf = ml_sinf();
+    val = (arg1[2] * sinf) + (arg1[0] * cosf);
+    arg0[1] = arg1[1];
+    arg0[2] = (arg1[2] * cosf) - (arg1[0] * sinf);
+    arg0[0] = val;
+}
+
+void func_800EF9A8(f32* arg0, f32* arg1, f32 arg2)
+{
+    f32 cosf;
+    f32 sinf;
+    f32 temp_fa1;
+
+	cosf = ml_cosf(arg2);
+	sinf = ml_sinf();
+    temp_fa1 = arg1[0] * cosf - arg1[1] * sinf;
+    arg0[1] = arg1[0] * sinf + arg1[1] * cosf;
+    arg0[2] = arg1[2];
+    arg0[0] = temp_fa1;
+}
+
+
+//ml_getScaledVec3f
+void ml_getScaledVec3f(f32* dst, f32* src, f32 arg2)
+{
+    dst[0] = src[0] * arg2;
+	dst[1] = src[1] * arg2;
+	dst[2] = src[2] * arg2;
+}
+
+//ml_vec3f_assign_value
+void ml_vec3f_assign_value(f32* dst, f32 arg1, f32 arg2, f32 arg3)
+{
+	dst[0] = arg1;
+	dst[1] = arg2;
+	dst[2] = arg3;
+}
+//ml_vec3s_assign_value
+void ml_vec3s_assign_value(s16* dst, s16 arg1, s16 arg2, s16 arg3)
+{
+	dst[0] = arg1;
+	dst[1] = arg2;
+	dst[2] = arg3;
+}
+//ml_vec3i_assign_value
+void ml_vec3i_assign_value(s32* dst, s32 arg1, s32 arg2, s32 arg3)
+{
+	dst[0] = arg1;
+	dst[1] = arg2;
+	dst[2] = arg3;
+}
+
+void func_800EFA98(f32* arg0, f32* arg1, f32 arg2)
+{
+    f32 temp_f14;
+
+    temp_f14 = arg1[0] * arg1[0] + arg1[1] * arg1[1] + arg1[2] * arg1[2];
+    if (temp_f14 != 0.0f)
     {
+        ml_getScaledVec3f(arg0, arg1, arg2 / sqrtf(temp_f14));
+        return;
     }
-    zero = 0.0f;
-    x_zero = dx == zero;
-
-if ((x_zero ^ 0) && (dz == zero)) {
+    ml_vec3f_copy(arg0, arg1);
 }
 
-else
+//ml_getdiff_vec3f
+void ml_getdiff_vec3f(f32* arg0, f32* arg1, f32* arg2)
 {
-    dist_sq = (dx * dx) + (dz * dz);
-    dist = sqrtf(dist_sq);
-    return dist;
-}
-return 0.0f;
+    arg0[0] = arg1[0] - arg2[0];
+    arg0[1] = arg1[1] - arg2[1];
+    arg0[2] = arg1[2] - arg2[2];
 }
 
-// octagonal approximation of the XZ distance
-f32 func_800EFBFC(f32 a[3], f32 b[3])
+//ml_getdiff_vec3i
+void ml_getdiff_vec3i(s32* arg0, s32* arg1, s32* arg2)
 {
-    f32 abs_dx;
-    f32 abs_dz;
-    f32 smaller;
-    abs_dx = mlAbsF(b[0] - a[0]);
-    abs_dz = mlAbsF(b[2] - a[2]);
-    smaller = (abs_dx < abs_dz) ? abs_dx : abs_dz;
-    return abs_dx + abs_dz - smaller * 0.41421357f;
+    arg0[0] = (arg1[0] - arg2[0]);
+    arg0[1] = (arg1[1] - arg2[1]);
+    arg0[2] = (arg1[2] - arg2[2]);
 }
 
-// squared distance in the XZ plane
-f32 func_800EFC7C(f32 a[3], f32 b[3])
+f32 func_800EFB8C(f32* arg0, f32* arg1)
 {
-    f32 dx;
-    f32 dz;
-    f32 dist_sq;
-    dx = a[0] - b[0];
-    dz = a[2] - b[2];
+    f32 temp_f0;
+    f32 temp_f2;
 
-if ((dx != 0.0f) || (dz != 0.0f)) {
-    dist_sq = (dx * dx) + (dz * dz);
-    return dist_sq;
+    temp_f0 = arg0[0] - arg1[0];
+    temp_f2 = arg0[2] - arg1[2];
+    if ((temp_f0 != 0.0f) || (temp_f2 != 0.0f))
+    {
+        return sqrtf((temp_f0 * temp_f0) + (temp_f2 * temp_f2));
+    }
+    return 0.0f;
 }
 
-return 0;
+f32 func_800EFBFC(f32* arg0, f32* arg1) {
+    f32 sp1C;
+    f32 temp_f0;
+    f32 var_f12;
+
+    sp1C = mlAbsF(arg1[0] - arg0[0]);
+    temp_f0 = mlAbsF(arg1[2] - arg0[2]);
+    if (sp1C < temp_f0)
+    {
+        var_f12 = sp1C;
+    }
+    else
+    {
+        var_f12 = temp_f0;
+    }
+    return (sp1C + temp_f0) - (var_f12 * 0.414213568f);
 }
 
-void func_800EFCD8(f32 *dst, f32 yaw, f32 length)
+f32 func_800EFC7C(f32* arg0, f32* arg1)
 {
-    f32 sine = ml_sin2f(yaw);
-    f32 x = sine * length;
-    dst[0] = x;
-    dst[2] = func_80013788() * length;
+    f32 temp_f12;
+    f32 temp_f2;
+
+    temp_f2 = arg0[0] - arg1[0];
+    temp_f12 = arg0[2] - arg1[2];
+    if ((temp_f2 != 0.0f) || (temp_f12 != 0.0f))
+    {
+        return (temp_f2 * temp_f2) + (temp_f12 * temp_f12);
+    }
+    return 0;
+}
+
+void func_800EFCD8(f32* arg0, f32 arg1, f32 arg2)
+{
+    arg0[0] = ml_sin2f(arg1) * arg2;
+    arg0[2] = ml_cos2f() * arg2;
 }
 
 // ml_vec3f_clear
-void ml_vec3f_clear(f32 vec[3])
-{
+void ml_vec3f_clear(f32 vec[3]) {
     vec[0] = vec[1] = vec[2] = 0;
 }
 
 // ml_vec3i_clear
-void ml_vec3i_clear(s32 vec[3])
-{
+void ml_vec3i_clear(s32 vec[3]) {
     vec[0] = vec[1] = vec[2] = 0;
 }
 
 // ml_vec3s_clear
-void ml_vec3s_clear(s16 vec[3])
-{
+void ml_vec3s_clear(s16 vec[3]) {
     vec[0] = vec[1] = vec[2] = 0;
 }
 
-void func_800EFD60(f32 *dst, f32 *src, f32 angle)
+void func_800EFD60(f32* arg0, f32* arg1, f32 arg2)
 {
-    f32 abs_sin;
-    f32 abs_cos;
-    f32 x;
-    f32 z;
-    abs_sin = mlAbsF(ml_cosf(angle));
-    abs_cos = mlAbsF(func_800137C4());
-    x = src[0];
-    z = src[2];
-    dst[0] = x * abs_sin + z * abs_cos;
-    dst[1] = src[1];
-    dst[2] = z * abs_sin + x * abs_cos;
+    f32 sp1C;
+    f32 temp_f0;
+    f32 temp_f12;
+    f32 temp_f2;
+
+    sp1C = mlAbsF(ml_cosf(arg2));
+    temp_f0 = mlAbsF(ml_sinf());
+    temp_f2 = arg1[0];
+    temp_f12 = arg1[2];
+    arg0[0] = (f32)((temp_f2 * sp1C) + (temp_f12 * temp_f0));
+    arg0[1] = (f32)arg1[1];
+    arg0[2] = (f32)((temp_f12 * sp1C) + (temp_f2 * temp_f0));
 }
 
-// reflect incident about normal
-void func_800EFDE8(f32 *dst, f32 *incident, f32 *normal)
+void func_800EFDE8(f32* arg0, f32* arg1, f32* arg2)
 {
-    f32 neg_incident[3];
-    f32 dot;
-    ml_getScaledVec3f(neg_incident, incident, -1.0f);
-    dot = ml_vec3f_dot_product(neg_incident, normal);
-    ml_getScaledVec3f(dst, normal, dot + dot);
-    ml_vec3f_subtract(dst, neg_incident);
+    f32 sp1C[3];
+
+    ml_getScaledVec3f(sp1C, arg1, -1.0f);
+    ml_getScaledVec3f(arg0, arg2, 2.0f * ml_vec3f_dot_product(sp1C, arg2));
+    ml_vec3f_subtract(arg0, sp1C);
 }

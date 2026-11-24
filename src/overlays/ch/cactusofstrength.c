@@ -1,502 +1,395 @@
-// Cactus of Strength attraction in Witchyworld: hitting the pad launches a puck up the cactus; at the
-// top the reward sequence (jiggy) starts. Three actor kinds, probably pad, puck and top.
-#include "common.h"
+#include "ch/cactusofstrength.h"
 
-#define D ((CactusData *) this)
-extern int D_80800D00_chcactusofstrength[];
-extern int D_80800D48_chcactusofstrength[];
-extern int D_80800D90_chcactusofstrength[];
-extern s32 func_800D9058(f32);
-typedef union {
-    s32 strength;
-    void *unk_0;
-} CactusStrengthEvent;
 typedef struct {
-    u8 pad_0[0x24];
-    f32 velocity;
-    f32 min_y;
-    f32 max_y;
-} CactusData;
-extern void ml_vec3f_copy();
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern void _sudeflect_entrypoint_0(f32 *, f32, f32, s32);
-extern s32 timer_reachedZero(f32 *);
-extern void func_80101FDC(Actor *, s32);
-extern Actor *_subaddiefind_entrypoint_0(f32 *, s32, s32, s32);
-extern Actor *func_80106790();
-extern s32 D_80800DD8_chcactusofstrength[];
-extern f32 rand_fBounded(f32, f32);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
-extern u8 D_80800E18_chcactusofstrength[];
-extern f32 _mlwave_entrypoint_5(void *, f32, f32);
-extern s32 _mlwave_entrypoint_8(void *, f32);
-extern void func_800CE88C(int, int);
-extern int func_800CEAA8(int);
-extern void collectable_spawnItem(int, int, int, int, int);
-extern int D_80800E24_chcactusofstrength[];
-extern int D_80800E64_chcactusofstrength[];
-extern void func_800B4470(f32 *, f32 *, s32 *, s32, f32, f32, s32, s32, s32);
-extern void func_800C4104(s32, f32, s32, f32 *, f32, f32);
-extern u8 D_80800E08_chcactusofstrength[];
-extern f32 mlAbsF(f32);
-extern f32 ml_min_f(f32, f32);
-extern f32 ml_max_f(f32, f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_800C31DC(s32, f32);
-void func_808006BC_chcactusofstrength();
-void func_80800718_chcactusofstrength();
-void func_80800824_chcactusofstrength(Actor *param_0, f32 param_1);
-void func_80800C18_chcactusofstrength();
-int func_808004F8_chcactusofstrength();
-void func_80800780_chcactusofstrength();
-void func_8080094C_chcactusofstrength();
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+} CactusOfStrengthData;
 
-int chcactusofstrength_entrypoint_0()
+#define CACTUS_DATA(a) ((CactusOfStrengthData*)(a)->actorData)
+
+void func_80800110_chcactusofstrength(Actor* arg0, s32 arg1);
+void func_808004F8_chcactusofstrength(Actor* arg0, s32 arg1);
+void func_808006BC_chcactusofstrength(Actor* arg0);
+void func_80800718_chcactusofstrength(Actor* arg0);
+void func_80800780_chcactusofstrength(Actor* arg0);
+void func_80800824_chcactusofstrength(Actor* arg0, f32 arg1);
+void func_8080094C_chcactusofstrength(Actor* arg0);
+void func_80800C18_chcactusofstrength(Actor* arg0);
+
+void func_80800024_chcactusofstrength(Actor* arg0);
+void func_80800108_chcactusofstrength(s32 arg0);
+s32 func_808001C4_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2);
+void func_80800200_chcactusofstrength(Actor* arg0);
+void func_808003EC_chcactusofstrength(Actor* arg0);
+s32 func_80800440_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2);
+void func_80800A44_chcactusofstrength(Actor* arg0);
+void func_80800B24_chcactusofstrength(Actor* arg0);
+s32 func_80800B90_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2);
+
+u32 D_80800CE0_chcactusofstrength[8] = {0x0,        0x0,      0x3EB33333, 0xD40044,
+                                        0x3E99999A, 0xD40002, 0x3E800000, 0xD50002};
+ActorData D_80800D00_chcactusofstrength = {395, 313, 0x754, 1, D_80800CE0_chcactusofstrength, func_80800024_chcactusofstrength,
+    func_80105834, func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0,
+    0, 0, func_80800108_chcactusofstrength, func_80107C2C, {{-32768, 11264}}, func_808001C4_chcactusofstrength,
+    0, 0};
+ActorData D_80800D48_chcactusofstrength = {397, 315, 0x78E, 1, NULL, func_80800200_chcactusofstrength, func_80105834, func_80101870,
+    0x1F4, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_808003EC_chcactusofstrength,
+    func_80107C2C, {{-32768, 1026}}, func_80800440_chcactusofstrength, 0, 0};
+ActorData D_80800D90_chcactusofstrength = {396, 314, 0x77C, 1, NULL, func_80800A44_chcactusofstrength, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800B24_chcactusofstrength,
+    func_80107C2C, {{-32768, 11266}}, func_80800B90_chcactusofstrength, 0, 0};
+s32 D_80800DD8_chcactusofstrength[12] = {0x1D09E6, 0x2B0059, 0x730022, 0x4C0066, 0x190026, 0x150000, 0x800027, 0xFF9CFF9C,
+    0x640064, 0x2D00E1, 0x12C011A, 0};
+s16 D_80800E08_chcactusofstrength[8] = {19, 1197, 1, 200, 2500, 3, 0, 0};
+s32 D_80800E18_chcactusofstrength[3] = {0x13051A, 0x166D60, 0};
+s32 D_80800E24_chcactusofstrength[16] = {0x411001D, 0x9DD002B, 0x6000800, 0x220180, 0x2000480, 0x6000015, 38, 0x190000, 0x7002D,
+    0x9600FA, 0x208E75, 0x16C0000A, 0xFF9C0019, 0xFF9C0064, 0x4B0064, 0};
+s32 D_80800E64_chcactusofstrength[3] = {0x130413, 0xA00E6, 0};
+
+ActorData* chcactusofstrength_entrypoint_0()
 {
-    return (int) &D_80800D00_chcactusofstrength;
+    return &D_80800D00_chcactusofstrength;
 }
-
-int chcactusofstrength_entrypoint_1()
+ActorData* chcactusofstrength_entrypoint_1()
 {
-    return (int) &D_80800D48_chcactusofstrength;
+    return &D_80800D48_chcactusofstrength;
 }
-
-int *chcactusofstrength_entrypoint_2()
+ActorData* chcactusofstrength_entrypoint_2()
 {
     return &D_80800D90_chcactusofstrength;
 }
-
-void func_80800024_chcactusofstrength(Actor *actor)
+void func_80800024_chcactusofstrength(Actor* arg0)
 {
-    switch (actor->unk70_10) {
+    switch (arg0->unk70_10) {
         case 2:
-            if (func_80101DDC(actor)) {
-                if (actor->unk6C_0 != 0) {
-                    actor->unk6C_0--;
+            if (func_80101DDC(arg0)) {
+                if (arg0->unk6C_0) {
+                    arg0->unk6C_0--;
                 } else {
-                    func_80102424(actor, 3);
-                    actor->unk6C_0 = func_800D9058(0.5f);
+                    func_80102424(arg0, 3);
+                    arg0->unk6C_0 = func_800D9058(0.5f);
                 }
             }
             break;
         case 3:
-            if (func_80101DDC(actor)) {
-                func_80102424(actor, 1);
+            if (func_80101DDC(arg0)) {
+                func_80102424(arg0, 1);
                 _gcaudiolist_entrypoint_0(0);
-                func_80103110(actor, 0);
+                func_80103110(arg0, 0);
             }
+            break;
     }
 }
 
-void func_80800108_chcactusofstrength(s32 arg0)
+void func_80800108_chcactusofstrength(s32 arg0) 
 {
 }
-
-// Pad hit: strength 1/2/4 depending on the player's move.
-void func_80800110_chcactusofstrength(Actor *actor, s32 param_1)
+void func_80800110_chcactusofstrength(Actor* arg0, s32 arg1)
 {
-    s32 strength;
+    s32 type;
 
-    if (actor->unk70_10 == 1) {
-        switch (func_8008FCC8(actor->unk0)) {
+    if (arg0->unk70_10 == 1) {
+        switch (func_8008FCC8((s32)arg0->unk0)) {
             case 1:
-                strength = 1;
+                type = 1;
                 break;
             case 0xB:
-                strength = 2;
+                type = 2;
                 break;
             default:
-                strength = 4;
+                type = 4;
                 break;
         }
-        if (strength != -1) {
-            func_80102424(actor, 2, strength);
+        if (type != -1) {
+            func_80102424(arg0, 2);
             _gcaudiolist_entrypoint_0(0);
-            func_80103110(actor, 1);
-            actor->unk6C_0 = 8;
-            event_sendToActorsOfType(0x13B, 0xA, strength);
+            func_80103110(arg0, 1);
+            arg0->unk6C_0 = 8;
+            event_sendToActorsOfType(0x13B, 0xA, type);
         }
     }
 }
 
-s32 func_808001C4_chcactusofstrength(Actor *actor, s32 msg, CactusStrengthEvent event)
+s32 func_808001C4_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x40:
-            func_80800110_chcactusofstrength(actor, event.strength);
+            func_80800110_chcactusofstrength(arg0, *(s32*)&arg2);
             break;
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_80800200_chcactusofstrength(Actor *this)
+void func_80800200_chcactusofstrength(Actor* arg0)
 {
-    f32 pos[3];
-    f32 dec;
+    f32 sp34[3];
 
-    ml_vec3f_copy(pos, this->position);
-    ml_translateAngleDist(pos, 135.0f, -55.0f);
-    _sudeflect_entrypoint_0(pos, 60.0f, 75.0f, 2);
-    func_8080094C_chcactusofstrength(this);
-    switch (this->unk70_10) {
+    ml_vec3f_copy(sp34, arg0->position);
+    ml_translateAngleDist(sp34, 135.0f, -55.0f);
+    _sudeflect_entrypoint_0(sp34, 60.0f, 75.0f, 2);
+    func_8080094C_chcactusofstrength(arg0);
+    switch (arg0->unk70_10) {
         case 1:
-            func_808006BC_chcactusofstrength(this);
+            func_808006BC_chcactusofstrength(arg0);
             break;
         case 2:
-            func_80800824_chcactusofstrength(this, 20.0f);
-            if (0.0f < this->unk58) {
-                // Matching: empty block steers IDO's code generation.
-                if (timer_reachedZero(&this->unk58)) {
+            func_80800824_chcactusofstrength(arg0, 20.0f);
+            if (0.0f < arg0->unk58) {
+                if (timer_reachedZero(&arg0->unk58)) {
                 }
             } else {
-                this->position[1] += D->velocity;
-                if (D->max_y <= this->position[1]) {
-                    this->position[1] = D->max_y;
-                    func_80800718_chcactusofstrength(this);
-                    this->unk64_16 = 0;
-                    func_80101FDC(this, 4);
+                arg0->position[1] += CACTUS_DATA(arg0)->unkC;
+                if (CACTUS_DATA(arg0)->unk14 <= arg0->position[1]) {
+                    arg0->position[1] = CACTUS_DATA(arg0)->unk14;
+                    func_80800718_chcactusofstrength(arg0);
+                    arg0->unk64_16 = FALSE;
+                    func_80101FDC(arg0, 4);
                 } else {
-                    D->velocity -= 5.0f;
-                    if (D->velocity <= 0.0f) {
-                        func_80101FDC(this, 1);
+                    CACTUS_DATA(arg0)->unkC -= 5.0f;
+                    if (CACTUS_DATA(arg0)->unkC <= 0.0f) {
+                        func_80101FDC(arg0, 1);
                     }
                 }
             }
             break;
         case 3:
-            func_80800824_chcactusofstrength(this, -20.0f);
-            this->position[1] += D->velocity;
-            if (0 < D->velocity) {
-                dec = 10.0f;
-            } else {
-                dec = 5.0f;
+            func_80800824_chcactusofstrength(arg0, -20.0f);
+            arg0->position[1] += CACTUS_DATA(arg0)->unkC;
+            CACTUS_DATA(arg0)->unkC -= (0 < CACTUS_DATA(arg0)->unkC) ? 10.0f : 5.0f;
+            if (CACTUS_DATA(arg0)->unkC < -50.0f) {
+                CACTUS_DATA(arg0)->unkC = -50.0f;
             }
-            D->velocity -= dec;
-            if (D->velocity < -50.0f) {
-                D->velocity = -50.0f;
+            if (arg0->position[1] <= CACTUS_DATA(arg0)->unk10) {
+                arg0->position[1] = CACTUS_DATA(arg0)->unk10;
+                func_80800780_chcactusofstrength(arg0);
             }
-            if (this->position[1] <= D->min_y) {
-                this->position[1] = D->min_y;
-                func_80800780_chcactusofstrength(this);
-            }
+            break;
     }
 }
 
-int func_808003EC_chcactusofstrength(f32 pos[3])
+void func_808003EC_chcactusofstrength(Actor* arg0)
 {
-    Actor *actor;
-    actor = pos;
-    *(s32 *) ((char *) actor + 0x50) = 0;
-    *(f32 *) ((char *) actor + 0x28) = pos[2];
-    *(f32 *) ((char *) actor + 0x2C) = 1200.0f;
-    if (collectable_isSpawned(0x1E, 1, actor)) {
-        actor_mark_delete(actor);
+    *(s32*)&arg0->unk50 = 0;
+    CACTUS_DATA(arg0)->unk10 = arg0->position[1];
+    CACTUS_DATA(arg0)->unk14 = 1200.0f;
+    if (collectable_isSpawned(WW_CACTUS_OF_STRENGTH, TYPE_1_JIGGY)) {
+        actor_mark_delete(arg0);
     }
 }
 
-int func_80800440_chcactusofstrength(Actor *actor, s32 msg, s32 arg)
+s32 func_80800440_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2)
 {
-    Actor *found;
+    Actor* found;
+
     switch (msg) {
         case 0xA:
-            func_808004F8_chcactusofstrength(actor, arg);
-            return 1;
-
+            func_808004F8_chcactusofstrength(arg0, arg2);
+            break;
         case 0xB:
-            if (arg == 2) {
-                actor_mark_delete(actor);
+            if (arg2 == 2) {
+                actor_mark_delete(arg0);
             }
             func_800F7F98(character_getActiveIndex(), 0);
             return 3;
-
-        case 0x95:
-            found = _subaddiefind_entrypoint_0((u8 *) actor + 4, 0x13A, -1, 0);
-            if (found != 0) {
-                actor->unk3C = found->unk0;
+        case EVENT_95_ACTOR_SPAWNED:
+            found = _subaddiefind_entrypoint_0(arg0->position, 0x13A, -1, 0);
+            if (found != NULL) {
+                arg0->unk3C = found->unk0;
             }
-            goto block_11;
+            break;
         default:
-            return 0;
+            return FALSE;
     }
-block_11:
-    return 1;
+    return TRUE;
 }
 
-int func_808004F8_chcactusofstrength(actor, strength)
-ALSeqPlayer *actor;
-s32 strength;
+void func_808004F8_chcactusofstrength(Actor* arg0, s32 arg1)
 {
     f32 height;
     f32 range;
-    s32 old_flags;
-    s32 *flags_ptr;
+    s32 flags;
 
     height = 0.0f;
-    old_flags = *(s32 *) ((char *) actor + 0x50);
-    flags_ptr = (s32 *) ((char *) actor + 0x50);
-    range = *(f32 *) ((char *) actor + 0x2C) - *(f32 *) ((char *) actor + 0x28);
-    // Matching: the comma expression is needed for the match.
-    if ((old_flags == 0) || (0, 0,(func_800CEAA8(0) != 0))) {
-        if ((*flags_ptr & strength) == 0) {
-            switch (strength) {
-                case 1:
-                    *(s32 *) ((char *) actor + 0x50) = *flags_ptr | 1;
-                    height = range * 0.25f;
-                    break;
-                case 2:
-                    *(s32 *) ((char *) actor + 0x50) = *flags_ptr | 2;
-                    height = range * 0.25f;
-                    break;
-                case 4:
-                    *(s32 *) ((char *) actor + 0x50) = *flags_ptr | 4;
-                    height = range * 0.5000100136f;
-            }
-            if (old_flags == 0) {
-                func_800CE8D8(0, 0x41A00000, 0x14);
-                func_800CE88C(0, 1);
-                _subaddieDll_entrypoint_4(actor, 1);
-            }
-            func_80101FDC(actor, 2);
-            *(f32 *) ((char *) actor + 0x24) = sqrtf(10.0f * height);
-            if ((*(s32 *) ((char *) actor + 0x50) & 7) != 7) {
-                func_800FC618(0xE, -1);
-                *(f32 *) ((char *) actor + 0x58) = 0.200000003f;
-                _capod_entrypoint_13(*(s32 **) actor, 0, 0xAA, 0x800);
-                func_800F7F98(character_getActiveIndex(), 1);
-                return;
-            }
-            func_800FC618(0x10, -1);
-            _capod_entrypoint_13(*(s32 **) actor, 0, 2, 0x800);
-            func_800F7F98(character_getActiveIndex(), 1);
-        }
+    flags = *(s32*)&arg0->unk50;
+    range = CACTUS_DATA(arg0)->unk14 - CACTUS_DATA(arg0)->unk10;
+    if (flags != 0 && !func_800CEAA8(0)) {
+        return;
+    }
+    if (*(s32*)&arg0->unk50 & arg1) {
+        return;
+    }
+    switch (arg1) {
+        case 1:
+            *(s32*)&arg0->unk50 |= 1;
+            height = range * 0.25f;
+            break;
+        case 2:
+            *(s32*)&arg0->unk50 |= 2;
+            height = range * 0.25f;
+            break;
+        case 4:
+            *(s32*)&arg0->unk50 |= 4;
+            height = range * 0.50001f;
+            break;
+    }
+    if (flags == 0) {
+        func_800CE8D8(0, 20.0f, 0x14);
+        func_800CE88C(0, 1);
+        _subaddieDll_entrypoint_4(arg0, 1);
+    }
+    func_80101FDC(arg0, 2);
+    CACTUS_DATA(arg0)->unkC = sqrtf(10.0f * height);
+    if ((*(s32*)&arg0->unk50 & 7) != 7) {
+        func_800FC618(0xE, -1);
+        arg0->unk58 = 0.2f;
+        _capod_entrypoint_13(arg0->unk0, NULL, 0xAA, 0x800);
+        func_800F7F98(character_getActiveIndex(), 1);
+    } else {
+        func_800FC618(0x10, -1);
+        _capod_entrypoint_13(arg0->unk0, NULL, 2, 0x800);
+        func_800F7F98(character_getActiveIndex(), 1);
     }
 }
 
-void func_808006BC_chcactusofstrength(actor) Actor *actor;
+void func_808006BC_chcactusofstrength(Actor* arg0)
 {
-    if (*(s32 *) ((char *) actor + 0x50)) {
-        if (func_800CEAD0(0) != 0) {
-            if (func_800CEAA8(0) != 0) {
-                func_800CE88C(0, 0);
-            }
-            func_80101FDC(actor, 3);
+    if (*(s32*)&arg0->unk50 != 0 && func_800CEAD0(0)) {
+        if (func_800CEAA8(0)) {
+            func_800CE88C(0, 0);
         }
+        func_80101FDC(arg0, 3);
     }
 }
 
-void func_80800718_chcactusofstrength(actor) u8 *actor;
+void func_80800718_chcactusofstrength(Actor* arg0)
 {
-    u8 *target;
-    u8 *found;
+    Actor* child;
 
-    found = func_80106790((*(s32 *) ((s8 *) (actor) + (0x3C))));
-    target = found;
-    func_80101FDC(found, 2);
-    func_80103110(target, 1);
-    (*(f32 *) ((s8 *) (target) + (0x58))) = 2.5f;
-    _mlwave_entrypoint_0(func_80100074(target, 1, 0x1C), 0x42C80000, 0x42A00000);
+    child = func_80106790(arg0->unk3C);
+    func_80101FDC(child, 2);
+    func_80103110(child, 1);
+    child->unk58 = 2.5f;
+    _mlwave_entrypoint_0((MlWave*)func_80100074(child, 1, sizeof(MlWave)), 100.0f, 80.0f);
 }
 
-void func_80800780_chcactusofstrength(actor) Actor *actor;
+void func_80800780_chcactusofstrength(Actor* arg0)
 {
-    func_800B4470(actor->position, NULL, NULL, 1, 0.5f, 0.0f, 125, 250, 0);
-    func_800C4104(0x417, 1.0f, 0x7D00, actor->position, 1250.0f, 2500.0f);
-    func_80101FDC(actor, 1);
-    *(s32 *) &actor->unk50 = 0;
-    _subaddieDll_entrypoint_4(actor, 1);
+    func_800B4470(arg0->position, NULL, NULL, 1, 0.5f, 0.0f, 0x7D, 0xFA, 0);
+    func_800C4104(0x417, 1.0f, 0x7D00, arg0->position, 1250.0f, 2500.0f);
+    func_80101FDC(arg0, 1);
+    *(s32*)&arg0->unk50 = 0;
+    _subaddieDll_entrypoint_4(arg0, 1);
 }
 
-void func_80800824_chcactusofstrength(Actor *actor, f32 y_offset)
+void func_80800824_chcactusofstrength(Actor* arg0, f32 arg1)
 {
-    s32 emitter;
-    f32 jitter[3];
-    f32 origin[3];
-    f32 target[3];
     s32 i;
+    f32 vec[3];
+    f32 pos[3];
+    f32 target[3];
+    s32 id;
 
-    ml_vec3f_copy(origin, actor->position);
-    ml_vec3f_copy(target, origin);
-    target[1] += y_offset;
-    emitter = func_800B53A4(2);
+    ml_vec3f_copy(pos, arg0->position);
+    ml_vec3f_copy(target, pos);
+    target[1] += arg1;
+    id = func_800B53A4(2);
     for (i = 0; i < 2; i++) {
-        ml_vec3f_getVecFromYaw(jitter, rand_fBounded(0.0f, 270.0f), 20.0f);
-        ml_vec3f_add(jitter, origin);
-        func_800BABB8(emitter, jitter, target, 1.0f, &D_80800DD8_chcactusofstrength);
-
+        ml_vec3f_getVecFromYaw(vec, rand_fBounded(0.0f, 270.0f), 20.0f);
+        ml_vec3f_add(vec, pos);
+        func_800BABB8(id, vec, target, 1.0f, D_80800DD8_chcactusofstrength);
+    }
 }
-}
 
-void func_8080094C_chcactusofstrength(actor) Actor *actor;
+void func_8080094C_chcactusofstrength(Actor* arg0)
 {
-    f32 ratio;
-    f32 pitch;
+    f32* pos;
     f32 speed;
 
-    if (actor->unk70_10 == 2 || actor->unk70_10 == 3) {
-        if (actor->unk5F == 0) {
-            _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
-                                            D_80800E08_chcactusofstrength);
+    if (arg0->unk70_10 == 2 || arg0->unk70_10 == 3) {
+        if (arg0->unk5F == 0) {
+            _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800E08_chcactusofstrength);
         }
-
-if (actor->unk5F != 0) {
-    speed = mlAbsF(((f32 *) actor->actorData)[3]);
-    ratio = ml_min_f(speed, 20.0f);
-    ratio = ml_max_f(5.0f, ratio);
-    pitch = ml_map_f(ratio, 5.0f, 20.0f, 1.1f, 1.4f);
-    func_800C4350(actor->unk5F, actor->position, 0);
-    func_800C31DC(actor->unk5F, pitch);
-    func_800C3BDC(actor->unk5F);
-}
-
-}
-else
-{
-    _subaddieaudioloop_entrypoint_2(actor);
-}
-}
-
-void func_80800A44_chcactusofstrength(Actor *actor)
-{
-    f32 sway;
-    void *wave;
-    f32 spawn_pos[3];
-
-    if (actor->unk70_10 == 2) {
-        wave = (void *) actor_getAdditionalMem(actor, 1);
-        _mlwave_entrypoint_1(wave);
-        sway = _mlwave_entrypoint_5(wave, -2e+01f, 20.0f);
-        actor->rotation[2] = sway;
-
-if (_mlwave_entrypoint_8(wave, 0.75f) || _mlwave_entrypoint_8(wave, 0.25f)) {
-    _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800E18_chcactusofstrength);
-}
-
-if (timer_reachedZero(&actor->unk58)) {
-    ml_vec3f_copy(spawn_pos, actor->actorData);
-    ml_translateAngleDist(spawn_pos, actor->rotation[1], -60.0f);
-    spawn_pos[1] -= 40.0f;
-    _chexploder_entrypoint_3(actor, spawn_pos, 3);
-}
-
-}
-}
-
-int func_80800B24_chcactusofstrength(s32 actor)
-{
-    s32 *unk_0 = (s32 *) ((char *) actor + 0x0);
-    if (collectable_isSpawned(0x1E, 1)) {
-        actor_mark_delete(unk_0);
+        if (arg0->unk5F != 0) {
+            pos = arg0->position;
+            speed = mlAbsF(CACTUS_DATA(arg0)->unkC);
+            speed = ml_max_f(5.0f, ml_min_f(speed, 20.0f));
+            speed = ml_map_f(speed, 5.0f, 20.0f, 1.1f, 1.4f);
+            func_800C4350(arg0->unk5F, pos, NULL);
+            func_800C31DC(arg0->unk5F, speed);
+            func_800C3BDC(arg0->unk5F);
+        }
     } else {
-        ml_vec3f_copy((s32 *) ((char *) actor + 0x18), (s32 *) ((char *) actor + 0x4));
-        *(f32 *) ((char *) actor + 8) += 225.0f;
+        _subaddieaudioloop_entrypoint_2(arg0);
     }
 }
 
-int func_80800B90_chcactusofstrength(Actor *actor, s32 msg, s32 arg)
+void func_80800A44_chcactusofstrength(Actor* arg0)
 {
-    Actor *found;
+    s32 pad;
+    MlWave* wave;
+    f32 sp24[3];
+
+    if (arg0->unk70_10 == 2) {
+        wave = actor_getAdditionalMem(arg0, 1);
+        _mlwave_entrypoint_1(wave);
+        arg0->rotation[2] = _mlwave_entrypoint_5(wave, -20.0f, 20.0f);
+        if (_mlwave_entrypoint_8(wave, 0.75f) || _mlwave_entrypoint_8(wave, 0.25f)) {
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800E18_chcactusofstrength);
+        }
+        if (timer_reachedZero(&arg0->unk58)) {
+            ml_vec3f_copy(sp24, CACTUS_DATA(arg0)->unk0);
+            ml_translateAngleDist(sp24, arg0->rotation[1], -60.0f);
+            sp24[1] -= 40.0f;
+            _chexploder_entrypoint_3(arg0, sp24, 3);
+        }
+    }
+}
+
+void func_80800B24_chcactusofstrength(Actor* arg0)
+{
+    if (collectable_isSpawned(WW_CACTUS_OF_STRENGTH, TYPE_1_JIGGY)) {
+        actor_mark_delete(arg0);
+    } else {
+        ml_vec3f_copy(CACTUS_DATA(arg0)->unk0, arg0->position);
+        arg0->position[1] += 225.0f;
+    }
+}
+
+s32 func_80800B90_chcactusofstrength(Actor* arg0, s32 msg, s32 arg2)
+{
+    Actor* found;
+
     switch (msg) {
         case 0x90:
-            func_80800C18_chcactusofstrength(actor);
-            actor_mark_delete(actor);
-            return 1;
-        case 0x95:
-            found = _subaddiefind_entrypoint_0(actor->position, 0x13B, -1, 0);
-            if (found)
-                actor->unk3C = found->unk0;
+            func_80800C18_chcactusofstrength(arg0);
+            actor_mark_delete(arg0);
+            break;
+        case EVENT_95_ACTOR_SPAWNED:
+            found = _subaddiefind_entrypoint_0(arg0->position, 0x13B, -1, 0);
+            if (found != NULL) {
+                arg0->unk3C = found->unk0;
+            }
             break;
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_80800C18_chcactusofstrength(actor) Actor *actor;
+void func_80800C18_chcactusofstrength(Actor* arg0)
 {
-    void *linked;
-    linked = func_80106790(*(int **) ((char *) actor + 0x3C));
-    func_800BABB8(0, (char *) actor + 4, (char *) actor + 4, *(f32 *) ((char *) actor + 0x38),
-                  &D_80800E24_chcactusofstrength);
-    _subaddieaudioquick_entrypoint_2(actor, (char *) actor + 4, &D_80800E64_chcactusofstrength);
-    collectable_spawnItem(0x1E, 1, 0, 1, 0);
-    *((int *) (((char *) linked) + 0x50)) = 0;
-    if (func_800CEAA8(0) != 0) {
+    Actor* child;
+
+    child = func_80106790(arg0->unk3C);
+    func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_80800E24_chcactusofstrength);
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800E64_chcactusofstrength);
+    collectable_spawnItem(WW_CACTUS_OF_STRENGTH, TYPE_1_JIGGY, NULL, 1, NULL);
+    *(s32*)&child->unk50 = 0;
+    if (func_800CEAA8(0)) {
         func_800CE88C(0, 0);
     }
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-u32 D_80800CE0_chcactusofstrength[8] = {0x0,        0x0,      0x3EB33333, 0xD40044,
-                                        0x3E99999A, 0xD40002, 0x3E800000, 0xD50002};
-int D_80800D00_chcactusofstrength[18] = {0x18B0139,
-                                         0x7540001,
-                                         (u32) &D_80800CE0_chcactusofstrength,
-                                         (u32) func_80800024_chcactusofstrength,
-                                         (u32) func_80105834,
-                                         (u32) func_80101870,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x808,
-                                         0x0,
-                                         (u32) func_80108ED0,
-                                         0x0,
-                                         (u32) func_80800108_chcactusofstrength,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFD400,
-                                         (u32) func_808001C4_chcactusofstrength,
-                                         0x0};
-int D_80800D48_chcactusofstrength[18] = {0x18D013B,
-                                         0x78E0001,
-                                         0x0,
-                                         (u32) func_80800200_chcactusofstrength,
-                                         (u32) func_80105834,
-                                         (u32) func_80101870,
-                                         0x1F40000,
-                                         0x0,
-                                         0x0,
-                                         0x800,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         (u32) func_808003EC_chcactusofstrength,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFFBFE,
-                                         (u32) func_80800440_chcactusofstrength,
-                                         0x0};
-int D_80800D90_chcactusofstrength[18] = {0x18C013A,
-                                         0x77C0001,
-                                         0x0,
-                                         (u32) func_80800A44_chcactusofstrength,
-                                         (u32) func_80105834,
-                                         (u32) func_80101870,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x800,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         (u32) func_80800B24_chcactusofstrength,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFD3FE,
-                                         (u32) func_80800B90_chcactusofstrength,
-                                         0x0};
-s32 D_80800DD8_chcactusofstrength[12] = {0x1D09E6, 0x2B0059, 0x730022,  0x4C0066,
-                                         0x190026, 0x150000, 0x800027,  -0x630064,
-                                         0x640064, 0x2D00E1, 0x12C011A, 0x0};
-u8 D_80800E08_chcactusofstrength[16] = {0x0, 0x13, 0x4, 0xAD, 0x0, 0x1, 0x0, 0xC8,
-                                        0x9, 0xC4, 0x0, 0x3,  0x0, 0x0, 0x0, 0x0};
-u8 D_80800E18_chcactusofstrength[12] = {0x0,  0x13, 0x5, 0x1A, 0x0, 0x16,
-                                        0x6D, 0x60, 0x0, 0x0,  0x0, 0x0};
-int D_80800E24_chcactusofstrength[16] = {
-    0x411001D, 0x9DD002B, 0x6000800, 0x220180,   0x2000480, 0x6000015, 0x26,     0x190000,
-    0x7002D,   0x9600FA,  0x208E75,  0x16C0000A, -0x63FFE7, -0x63FF9C, 0x4B0064, 0x0};
-int D_80800E64_chcactusofstrength[3] = {0x130413, 0xA00E6, 0x0};

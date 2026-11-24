@@ -1,55 +1,63 @@
-// Jamjars' move-teacher spot for Cloud Cuckooland: wraps the shared mole logic (su/mole.c) with its
-// message handler, init, update and per-world move table.
 #include "ch/mole.h"
 
-extern MoveData D_808000C0_chmole_cuckoo[];
-extern D_808000D0 D_808000D0_chmole_cuckoo[];
+void func_80800000_chmole_cuckoo(Actor*, s32, s32);
+void func_80800024_chmole_cuckoo(Actor*);
+void func_80800090_chmole_cuckoo(Actor*);
 
-// Message handler; forwards to the shared mole logic.
-void func_80800000_chmole_cuckoo(Actor *actor, u32 event, u32 event_arg)
+
+MoveData D_808000C0_chmole_cuckoo[] =
 {
-    _sumole_entrypoint_3(actor, event, event_arg, D_808000C0_chmole_cuckoo);
+	{ALLOW_BANJO,0xDB5,0xDB3,0xDB4,ABILITY_2A_SACK_PACK,0xFF,765,0x19,0x0}
+};
+ActorData D_808000D0_chmole_cuckoo = 
+{
+	/*0x0*/ 0x02EA,
+	/*0x2*/ 0x0376,
+	/*0x4*/ 0x0,
+	/*0x6*/ 0x1,
+	/*0x8*/ 0,
+	/*0xC*/ func_80800090_chmole_cuckoo,
+	/*0x10*/ 0,
+	/*0x14*/ func_8010A730,
+	/*0x18*/ 0x1F4,
+	/*0x1A*/ 0,
+	/*0x1C*/ 0,
+	/*0x20*/ 0,
+	/*0x22*/ 0,
+	/*0x24*/ 0x8,
+	/*0x26*/ 0x4,
+	/*0x28*/ 0,
+	/*0x2C*/ 0,
+	/*0x30*/ 0,
+	/*0x32*/ 0,
+	/*0x34*/ func_80800024_chmole_cuckoo,
+	/*0x38*/ func_80107C2C,
+	/*0x3C*/ 0x8000,
+	/*0x3E*/ 0x2202,
+	/*0x40*/ func_80800000_chmole_cuckoo,
+	/*0x44*/ 0,
+	/*0x46*/ 0
+};
+
+void func_80800000_chmole_cuckoo(Actor* a0, s32 a1,s32 a2)
+{
+	_sumole_entrypoint_3(a0, a1, a2, D_808000C0_chmole_cuckoo);
 }
 
-// Init: variant - 0x32 selects the move slot.
-void func_80800024_chmole_cuckoo(Actor *actor)
+void func_80800024_chmole_cuckoo(Actor* a0)
 {
-    _sumole_entrypoint_0(actor, 0);
-    actor->unk74_7 = actor->unk74_7 - 0x32;
-    actor->unk54 = actor->unk74_7;
+	_sumole_entrypoint_0(a0, 0);
+	a0->unk74_7 = a0->unk74_7 - 0x32;
+	a0->unk54 = a0->unk74_7;
 }
 
-// Update.
-void func_80800090_chmole_cuckoo(Actor *actor)
+void func_80800090_chmole_cuckoo(Actor* a0)
 {
-    _sumole_entrypoint_4(actor, D_808000C0_chmole_cuckoo);
+	_sumole_entrypoint_4(a0, D_808000C0_chmole_cuckoo);
 }
 
-void *chmole_cuckoo_entrypoint_0()
+ActorData* chmole_cuckoo_entrypoint_0()
 {
-    return D_808000D0_chmole_cuckoo;
+	return &D_808000D0_chmole_cuckoo;
 }
 
-extern void func_8010A730();
-extern void func_80107C2C();
-// Moves taught at this spot.
-MoveData D_808000C0_chmole_cuckoo[1] = {0x200, 0xDB5, 0xDB3, 0xDB4, 0x2A, 0xFF, 0x2FD, 0x19, 0x0};
-D_808000D0 D_808000D0_chmole_cuckoo[1] = {0x2EA0376,
-                                          0x1,
-                                          0x0,
-                                          (void *) func_80800090_chmole_cuckoo,
-                                          0x0,
-                                          (void *) func_8010A730,
-                                          0x1F40000,
-                                          0x0,
-                                          0x0,
-                                          0x80004,
-                                          0x0,
-                                          0x0,
-                                          0x0,
-                                          (void *) func_80800024_chmole_cuckoo,
-                                          (void *) func_80107C2C,
-                                          0x80002202,
-                                          (u32) func_80800000_chmole_cuckoo,
-                                          0x0,
-                                          0x0};

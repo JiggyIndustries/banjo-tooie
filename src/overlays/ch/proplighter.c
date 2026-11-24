@@ -1,80 +1,57 @@
-// Most likely a generic "prop lighter" actor: takes over the nearest static prop (position, yaw,
-// model, scale) and becomes an actor with floor-tint lighting; removes itself if none is found.
-#include "common.h"
-
-extern int D_808001A0_chproplighter[];
-extern void func_80103014();
-extern void func_80108944();
-extern f32 ml_normalizeAngle_f(f32);
-extern void func_80102FDC(Actor *, f32);
+#include "ch/proplighter.h"
 
 typedef struct {
-    u8 pad_0[8];
-    u32 pad_1 : 26;
-    u32 unk_8A : 1;
-    u32 unk_8B : 1;
-    u32 pad_2 : 4;
-} PropLightFlags1001;
+    /* 0x00 */ u16 unk0;
+    /* 0x02 */ u32 unk2 : 8;
+    /* 0x03 */ u32 unk3 : 8;
+    /* 0x04 */ s16 position[3];
+    /* 0x0A */ u32 unkA : 8;
+    /* 0x0B */ u32 unkB_6 : 2;
+    /* 0x0B */ u32 unkB_5 : 1;
+    /* 0x0B */ u32 unkB_4 : 1;
+    /* 0x0B */ u32 unkB_0 : 4;
+} PropLighterRecord;
 
-int chproplighter_entrypoint_0()
+void func_8080017C_chproplighter(Actor* arg0);
+void func_8080000C_chproplighter(Actor* arg0);
+
+ActorData D_808001A0_chproplighter = {344, 1099, 0xFFFF, 1, NULL, func_8080017C_chproplighter, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chproplighter, func_80107C2C,
+    {{-32760, 11282}}, NULL, 0, 0};
+
+ActorData* chproplighter_entrypoint_0()
 {
-    return (int) &D_808001A0_chproplighter;
+    return &D_808001A0_chproplighter;
 }
 
-// Replaces the nearest type-2 cube prop with a lit actor; removes itself if none is found.
-void func_8080000C_chproplighter(Actor *actor)
+void func_8080000C_chproplighter(Actor* arg0)
 {
-    s32 cube;
-    u8 *found;
-    s32 search_pos[3];
-    u8 *prop;
+    s32 sp44;
+    PropLighterRecord* sp40;
+    s32 pos[3];
+    PropLighterRecord* record;
 
-    ml_vec3f_to_vec3i(search_pos, actor->position);
-    if (_gccubesearch_entrypoint_16(search_pos, &cube, &found, 2, 500)) {
-        prop = found;
-        // Mark the prop as replaced.
-        ((PropLightFlags1001 *) prop)->unk_8A = 1;
-        ((PropLightFlags1001 *) prop)->unk_8B = 0;
-        // Take over position, yaw, pitch, model and scale of the prop.
-        ml_vec3s_to_vec3f(actor->position, prop + 4);
-        *(f32 *) ((u8 *) actor + 0x48) = ml_normalizeAngle_f(2.0f * (f32) (u32) prop[2]);
-        *(f32 *) ((u8 *) actor + 0x44) = ml_normalizeAngle_f(2.0f * (f32) (u32) prop[3]);
-        func_80103140(actor, _gsproplookup_entrypoint_0(prop) & 0xFFFF, 0);
-        func_80102FDC(actor, (f32) (u32) prop[0xA] * 0.01f);
-        func_80103014(actor);
-        func_80108944(actor, actor);
-        if (!func_80105010(actor))
-            func_80104E78(actor);
-        func_8010A63C(actor);
-    } else
-        actor_mark_delete(actor);
+    ml_vec3f_to_vec3i(pos, arg0->position);
+    if (_gccubesearch_entrypoint_16(pos, &sp44, &sp40, 2, 500)) {
+        record = sp40;
+        record->unkB_5 = 1;
+        record->unkB_4 = 0;
+        ml_vec3s_to_vec3f(arg0->position, record->position);
+        arg0->rotation[1] = ml_normalizeAngle_f(record->unk2 * 2.0f);
+        arg0->rotation[0] = ml_normalizeAngle_f(record->unk3 * 2.0f);
+        func_80103140(arg0, (u16)_gsproplookup_entrypoint_0(record), 0);
+        func_80102FDC(arg0, record->unkA * 0.01f);
+        func_80103014(arg0);
+        func_80108944(arg0, arg0);
+        if (!func_80105010(arg0)) {
+            func_80104E78(arg0);
+        }
+        func_8010A63C(arg0);
+    } else {
+        actor_mark_delete(arg0);
+    }
 }
 
-s32 func_8080017C_chproplighter(s32 param_0)
+void func_8080017C_chproplighter(Actor* arg0)
 {
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-// TU-NOTE: .data is defined here (values from the ROM) because IDO schedules some functions differently otherwise.
-int D_808001A0_chproplighter[20] = {0x158044B,
-                                    -0xFFFF,
-                                    0x0,
-                                    (u32) func_8080017C_chproplighter,
-                                    (u32) func_80105834,
-                                    (u32) func_80101870,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x4,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    (u32) func_8080000C_chproplighter,
-                                    (u32) func_80107C2C,
-                                    -0x7FF7D3EE,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x0};

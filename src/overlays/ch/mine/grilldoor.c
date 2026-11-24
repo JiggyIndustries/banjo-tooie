@@ -1,69 +1,47 @@
-// Glitter Gulch Mine grill door that needs both switches (messages 0x79..0x7C set/clear two bits).
-// When both are on it sets FLAG_43B, starts camera pod 8 and opens as a doormake door.
 #include "ch/minegrilldoor.h"
 
-extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
+void func_80800144_chminegrilldoor(Actor* arg0);
+void func_80800000_chminegrilldoor(Actor* arg0);
+s32 func_80800068_chminegrilldoor(Actor* arg0, s32 msg, s32 arg2);
 
-extern u32 D_80800190_chminegrilldoor[];
+ActorData D_80800190_chminegrilldoor = {172, 1218, 0x96B, 1, NULL, func_80800144_chminegrilldoor, func_80105834, func_80101870,
+    0x7D0, 0, 0.0f, 0x43B, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chminegrilldoor,
+    func_80107C2C, {{-32768, 9218}}, func_80800068_chminegrilldoor, 0, 0};
 
-void func_80800000_chminegrilldoor(Actor *door)
+void func_80800000_chminegrilldoor(Actor* arg0)
 {
-    door->unk6C_0 = 0;
-    if (_chdoormake_entrypoint_3(door, 0.0f, 90.0f, door->scale * 220.0f, 4, 0x43B)) {
-        _chdoormake_entrypoint_8(door, 2);
+    arg0->unk6C_0 = 0;
+    if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, arg0->scale * 220.0f, 4, FLAG_43B_UNK)) {
+        _chdoormake_entrypoint_8(arg0, 2);
     }
 }
 
-// Messages 0x79..0x7C set/clear one of two bits; both set opens the door.
-s32 func_80800068_chminegrilldoor(Actor *door, s32 msg, s32 arg)
+s32 func_80800068_chminegrilldoor(Actor* arg0, s32 msg, s32 arg2)
 {
-    s32 bits;
-    s32 mask;
-    if (!flag_getValue(0x43B) && msg >= 0x79 && msg < 0x7D) {
-        bits = msg - 0x79;
-        mask = (bits & 2) ? 2 : 1;
-        door->unk6C_0 = (door->unk6C_0 & (3 - mask)) + (bits & 1) * mask;
-        if (door->unk6C_0 == 3) {
-            flag_setValueTrue(0x43B);
-            _capod_entrypoint_13(door->unk0, 0, 8, 0x10);
+    s32 idx;
+    s32 bit;
+
+    if (!flag_getValue(FLAG_43B_UNK) && msg >= 0x79 && msg < 0x7D) {
+        idx = msg - 0x79;
+        bit = (idx & 2) ? 2 : 1;
+        arg0->unk6C_0 = (arg0->unk6C_0 & (3 - bit)) + (idx & 1) * bit;
+        if (arg0->unk6C_0 == 3) {
+            flag_setValueTrue(FLAG_43B_UNK);
+            _capod_entrypoint_13(arg0->unk0, NULL, 8, 0x10);
         }
-        return 1;
+        return TRUE;
     }
-    return _chdoor_entrypoint_1(door, msg, arg);
+    return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
 
-int func_80800144_chminegrilldoor(Actor *door)
+void func_80800144_chminegrilldoor(Actor* arg0)
 {
-    if ((*(s32 *) ((char *) door + 0x6C) & 0x1FF) == 3) {
-        _chdoor_entrypoint_0();
+    if (arg0->unk6C_0 == 3) {
+        _chdoor_entrypoint_0(arg0);
     }
 }
 
-void *chminegrilldoor_entrypoint_0(void)
-{
+ActorData* chminegrilldoor_entrypoint_0(void) {
     return &D_80800190_chminegrilldoor;
 }
 
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-u32 D_80800190_chminegrilldoor[20] = {0xAC04C2,
-                                      0x96B0001,
-                                      0x0,
-                                      (u32) func_80800144_chminegrilldoor,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x7D00000,
-                                      0x0,
-                                      0x43B0000,
-                                      0xC00,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80800000_chminegrilldoor,
-                                      (u32) func_80107C2C,
-                                      0x80002402,
-                                      (u32) func_80800068_chminegrilldoor,
-                                      0x0,
-                                      0x0,
-                                      0x0};

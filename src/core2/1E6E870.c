@@ -1,121 +1,94 @@
-// Probably the player's four-channel eyelid blink animator; channels 0 and 1 drive the
-// Banjo and Kazooie eyelid values.
 #include "core2/1E6E870.h"
-#include "types.h"
 
 #define STATE(p) (*(LocalEntry **) ((u8 *) (p) + 0x78))
-f32 func_800A0C2C(void *param_0);
-f32 func_800A0C38(void *param_0);
-extern void func_800A0D74(s32, f32);
-extern void func_800A0D84(s32, f32);
-typedef struct {
-    f32 duration;
-    u8 state;
-    u8 pad_5[3];
-} Struct8009518CElement;
-typedef struct {
-    u8 pad_0[0x78];
-    Struct8009518CElement *channels;
-} Struct8009518C;
 typedef struct {
     f32 duration;
     u8 state;
     u8 pad[3];
 } LocalEntry;
-extern f32 time_getDelta(void);
 
 s32 func_80094F80(void)
 {
-    return 0x20;
+	return 0x20;
 }
 
-// Returns the current eyelid value of a channel (only 0 and 1 are wired up).
-f32 func_80094F88(void *player, s32 channel)
+f32 func_80094F88(PlayerState* arg0, s32 arg1)
 {
-    switch (channel) {
-        case 0:
-            return func_800A0C2C(player);
-        case 1:
-            return func_800A0C38(player);
-        case 2:
-            return 0.0f;
-        case 3:
-            return 0.0f;
-        default:
-            return 0.0f;
+    switch (arg1)
+    {
+    case 0:
+        return func_800A0C2C(arg0);
+    case 1:
+        return func_800A0C38(arg0);
+    case 2:
+        return 0.0f;
+    case 3:
+        return 0.0f;
+    }
+    return 0.0f;
+}
+
+void func_80095004(PlayerState* arg0, s32 arg1, f32 arg2)
+{
+    switch (arg1)
+    {
+    case 0:
+        func_800A0D74(arg0, arg2);
+        break;
+    case 1:
+        func_800A0D84(arg0, arg2);
+        break;
+    case 2:
+        break;
+    case 3:
+        break;
     }
 }
 
-// Writes the eyelid value of a channel (only 0 and 1 are wired up).
-void func_80095004(s32 player, s32 channel, f32 value)
-{
-    switch (channel) {
-        case 0:
-            func_800A0D74(player, value);
-            break;
-
-        case 1:
-            func_800A0D84(player, value);
-
-        case 2:
-        case 3:
-            break;
-    }
-}
-
-// Resets all four channels to fully open (1.0), idle.
-void func_80095068(u8 *player)
+void func_80095068(PlayerState* arg0)
 {
     s32 i;
 
-    for (i = 0; i != 4; i++) {
-        *(f32 *) (*(u8 **) (player + 0x78) + i * 8) = 1.0f;
-        *(u8 *) (*(u8 **) (player + 0x78) + i * 8 + 4) = 0;
-        func_80095004(player, i, 0.0f);
+    for (i = 0; i < 4; i++)
+    {
+        arg0->unk78[i].unk0 = 1.0f;
+        arg0->unk78[i].unk4 = 0;
+        func_80095004(arg0, i, 0.0f);
     }
 }
 
-// Starts a channel in state 1 (close) with the given duration.
-void func_800950FC(u8 *player, s32 channel, f32 duration)
+void func_800950FC(PlayerState* arg0, s32 arg1, f32 arg2)
 {
-    s32 offset;
-
-    offset = channel * 8;
-    *(u8 *) ((u8 *) *(s32 *) ((u8 *) player + 0x78) + offset + 4) = 1;
-    *(f32 *) ((u8 *) *(s32 *) ((u8 *) player + 0x78) + offset) = duration;
+    arg0->unk78[arg1].unk4 = 1;
+    arg0->unk78[arg1].unk0 = arg2;
 }
 
-// Starts a channel in state 5 (close and stay) with the given duration.
-void func_80095124(u8 *player, s32 channel, f32 duration)
+void func_80095124(PlayerState* arg0, s32 arg1, f32 arg2)
 {
-    s32 offset;
-
-    offset = channel * 8;
-    *(s8 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x78) + offset) + 4) = 5;
-    *(f32 *) (s8 *) (*(s32 *) ((s8 *) player + 0x78) + offset) = duration;
+    arg0->unk78[arg1].unk4 = 5;
+    arg0->unk78[arg1].unk0 = arg2;
 }
 
-void func_8009514C(PlayerState *player)
+void func_8009514C(PlayerState* arg0)
 {
-    func_80095124(player, 0, 0.09f);
-    func_80095124(player, 1, 0.09f);
+    func_80095124(arg0, 0, 0.09f);
+    func_80095124(arg0, 1, 0.09f);
 }
 
-// Starts a channel in state 4 (open) with the given duration.
-int func_8009518C(void *player, s32 channel, f32 duration)
+void func_8009518C(PlayerState* arg0, s32 arg1, f32 arg2)
 {
-    ((Struct8009518C *) player)->channels[channel].state = 4;
-    ((Struct8009518C *) player)->channels[channel].duration = duration;
+    arg0->unk78[arg1].unk4 = 4;
+    arg0->unk78[arg1].unk0 = arg2;
 }
 
-void func_800951B4(PlayerState *player)
+void func_800951B4(PlayerState* arg0)
 {
-    func_8009518C(player, 0, 0.034f);
-    func_8009518C(player, 1, 0.034f);
+    func_8009518C(arg0, 0, 0.034f);
+    func_8009518C(arg0, 1, 0.034f);
 }
 
 // Per-frame update of the four blink channels.
-void func_800951F4(void *player)
+void func_800951F4(PlayerState* player)
 {
     s32 i;
     s32 offset;
@@ -126,8 +99,8 @@ void func_800951F4(void *player)
     i = 0;
     offset = 0;
     do {
-        value = func_80094F88(player, i);
-        entry = (LocalEntry *) ((u8 *) STATE(player) + offset);
+        value = func_80094F88(((void *)player), i);
+        entry = (LocalEntry *) ((u8 *) STATE(((void *)player)) + offset);
         switch (entry->state) {
             case 1:
                 value += delta_time / entry->duration;
@@ -135,7 +108,7 @@ void func_800951F4(void *player)
                     value = 1.0f;
                     entry->state = 2;
                 }
-                func_80095004(player, i, value);
+                func_80095004(((void *)player), i, value);
                 break;
             case 2:
                 entry->state = 3;
@@ -147,7 +120,7 @@ void func_800951F4(void *player)
                     value = 0.0f;
                     entry->state = 0;
                 }
-                func_80095004(player, i, value);
+                func_80095004(((void *)player), i, value);
                 break;
             case 5:
                 value += delta_time / entry->duration;
@@ -155,7 +128,7 @@ void func_800951F4(void *player)
                     value = 1.0f;
                     entry->state = 0;
                 }
-                func_80095004(player, i, value);
+                func_80095004(((void *)player), i, value);
             case 0:
                 break;
         }

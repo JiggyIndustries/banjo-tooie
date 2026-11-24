@@ -1,260 +1,153 @@
-// Probably Boggy's three kids at home in his igloo once returned: idle NPCs with dialog,
-// camera presets, expressions and footstep sounds.
-#include "common.h"
+#include "ch/boggy/kidshome.h"
 
-extern int D_80800468_chboggykidshome[];
-extern int D_808004B0_chboggykidshome[];
-extern int D_808004F8_chboggykidshome[];
-typedef union {
-    s32 word;
-    void *pointer;
-} BoggyHomeMessage29;
-typedef struct {
-    u8 pad_0[0x6C];
-    u32 pad_1 : 11;
-    u32 actor : 12;
-    u32 pad_2 : 9;
-} BoggyHomeKind29;
-extern u8 D_80800540_chboggykidshome[];
-extern u8 D_80800550_chboggykidshome[];
-extern u8 D_80800560_chboggykidshome[];
-extern void *_suexpression_entrypoint_7(Actor *, s32, s32);
-extern void _suexpression_entrypoint_12(void *, f32, f32);
-extern void _gcdialogcamera_entrypoint_3(void *, f32);
-extern u8 D_80800570_chboggykidshome[];
-extern u8 D_808003C0_chboggykidshome[];
-extern u8 D_80800580_chboggykidshome[];
-extern u8 D_808003E8_chboggykidshome[];
-extern u8 D_80800590_chboggykidshome[];
-extern u8 D_80800408_chboggykidshome[];
-extern s32 func_801022E4(Actor *);
-extern s32 func_80101E14(Actor *, f32);
-extern s32 func_80101E4C(Actor *, f32 *);
-extern s32 rand_iBounded(s32, s32);
-extern void func_800C4B7C(s32);
-extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
-extern s16 D_808005A0_chboggykidshome[];
-extern f32 D_808005AC_chboggykidshome[];
-extern u8 D_808005BC_chboggykidshome[];
-extern u8 D_808005CC_chboggykidshome[];
-extern u8 D_808005E8_chboggykidshome[];
-void func_80800214_chboggykidshome();
-int func_808002C0_chboggykidshome();
-void func_80800300_chboggykidshome();
+void func_80800214_chboggykidshome(Actor* arg0);
+s32 func_808002C0_chboggykidshome(Actor* arg0);
+void func_80800300_chboggykidshome(Actor* arg0);
 
-int chboggykidshome_entrypoint_0()
+void func_80800068_chboggykidshome(Actor* arg0);
+void func_808000DC_chboggykidshome(Actor* arg0);
+void func_80800024_chboggykidshome(Actor* arg0);
+s32 func_808000FC_chboggykidshome(Actor* arg0, s32 msg, s32 arg2);
+
+s32 D_808003C0_chboggykidshome[10] = {1537, 0x12B50100, 1, 0x12B60200, 512, 0x12B60200, 1024, 0x12B60200, 0xFFFEDFFF, 0x120B0300};
+s32 D_808003E8_chboggykidshome[8] = {513, 0x12B70100, 1537, 0x12B80200, 1024, 0x12B70100, 0xFFFEDFFF, 0x120B0300};
+s32 D_80800408_chboggykidshome[6] = {1537, 0x12B90100, 1537, 0x12BA0200, 0xFFFEDFFF, 0x120B0300};
+u32 D_80800420_chboggykidshome[6] = {0x0, 0x0, 0x4089999A, 0x2420000, 0x4089999A, 0x2420000};
+u32 D_80800438_chboggykidshome[6] = {0x0, 0x0, 0x40133333, 0x2440000, 0x40133333, 0x2440000};
+u32 D_80800450_chboggykidshome[6] = {0x0, 0x0, 0x409CCCCD, 0x2460000, 0x409CCCCD, 0x2460000};
+ActorData D_80800468_chboggykidshome = {344, 1053, 0x759, 1, D_80800420_chboggykidshome, func_80800068_chboggykidshome,
+    func_80105834, func_80101870, 0, 0, 1.0f, 0, 0, {{0, 288}}, func_808000DC_chboggykidshome,
+    NULL, 0, 0, func_80800024_chboggykidshome, func_80107C2C, {{-32768, 1026}}, func_808000FC_chboggykidshome,
+    0, 0};
+ActorData D_808004B0_chboggykidshome = {344, 996, 0x75A, 1, D_80800438_chboggykidshome, func_80800068_chboggykidshome, func_80105834,
+    func_80101870, 0, 0, 1.0f, 0, 0, {{0, 296}}, func_808000DC_chboggykidshome, NULL,
+    0, 0, func_80800024_chboggykidshome, func_80107C2C, {{-32768, 1026}}, func_808000FC_chboggykidshome,
+    0, 0};
+ActorData D_808004F8_chboggykidshome = {344, 846, 0x75B, 1, D_80800450_chboggykidshome, func_80800068_chboggykidshome, func_80105834,
+    func_80101870, 0, 0, 2.0f, 0, 0, {{0, 288}}, func_808000DC_chboggykidshome, NULL,
+    0, 0, func_80800024_chboggykidshome, func_80107C2C, {{-32768, 1026}}, func_808000FC_chboggykidshome,
+    0, 0};
+f32 D_80800540_chboggykidshome[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};
+f32 D_80800550_chboggykidshome[4] = {1.6e+02f, 1.4e+02f, 1.4e+02f, 7e+01f};
+f32 D_80800560_chboggykidshome[4] = {1.8e+02f, 1.4e+02f, 1.4e+02f, 8e+01f};
+s32 D_80800570_chboggykidshome[4] = {0xB80000, 0x12C003B, 12, 0x63C0200};
+s32 D_80800580_chboggykidshome[4] = {0xB90000, 0x12C003C, 12, 0x63C0200};
+s32 D_80800590_chboggykidshome[4] = {0xBA0000, 0x12C003D, 12, 0x63C0200};
+s16 D_808005A0_chboggykidshome[6] = {1344, 1067, 1368, 1369, 1367, 0};
+f32 D_808005AC_chboggykidshome[4] = {0.6f, 0.72f, 0.86f, -1.0f};
+s32 D_808005BC_chboggykidshome[4] = {0x21000D, 0xD900F3, 0x194E20, 0x5DC00000};
+s32 D_808005CC_chboggykidshome[7] = {0x130486, 0xD00C0, 0xD90019, 0x6D607D00, 0x15000C, 0xCC0033, 0};
+s32 D_808005E8_chboggykidshome[6] = {0x1305CA, 0xD00D9, 0xF30018, 0, 0, 0};
+
+ActorData* chboggykidshome_entrypoint_0()
 {
     return &D_80800468_chboggykidshome;
 }
-
-int chboggykidshome_entrypoint_1()
+ActorData* chboggykidshome_entrypoint_1()
 {
-    return (int) &D_808004B0_chboggykidshome;
+    return &D_808004B0_chboggykidshome;
 }
-
-int chboggykidshome_entrypoint_2()
+ActorData* chboggykidshome_entrypoint_2()
 {
-    return (int) &D_808004F8_chboggykidshome;
+    return &D_808004F8_chboggykidshome;
 }
-
-int func_80800024_chboggykidshome(s32 actor)
+void func_80800024_chboggykidshome(Actor* arg0)
 {
-    // Despawn while flag 0x1CD is clear outside cutscenes.
-    if (!flag_getValue(0x1CD) && !_glcutDll_entrypoint_20() && !actor_mark_delete(actor)) {
+    if (!flag_getValue(FLAG_1CD_UNK) && !_glcutDll_entrypoint_20()) {
+        actor_mark_delete(arg0);
     }
 }
 
-void func_80800068_chboggykidshome(Actor *actor)
+void func_80800068_chboggykidshome(Actor* arg0)
 {
-    s8 *flags_ptr;
-    flags_ptr = (s8 *) actor + 0x72;
-    if ((((u16) *(u16 *) flags_ptr & 0xFFFFFFFF) >> 0xA) == 1) {
-        func_80800214_chboggykidshome();
+    if (arg0->unk70_10 == 1) {
+        func_80800214_chboggykidshome(arg0);
     }
-    _sudeflect_entrypoint_0((u8 *) actor + 4, 0x42C80000, 0x42480000, 0xA);
-    _suexpression_entrypoint_10(_suexpression_entrypoint_20(actor), *(s32 *) ((s8 *) actor + 0),
-                                0);
-    func_80800300_chboggykidshome(actor);
+    _sudeflect_entrypoint_0(arg0->position, 100.0f, 50.0f, 0xA);
+    _suexpression_entrypoint_10((u32*)_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
+    func_80800300_chboggykidshome(arg0);
 }
 
-void func_808000DC_chboggykidshome(Actor *arg0)
+void func_808000DC_chboggykidshome(Actor* arg0) 
 {
     _suexpression_entrypoint_8(arg0, 1);
 }
-
-s32 func_808000FC_chboggykidshome(Actor *actor, s32 msg_type, BoggyHomeMessage29 msg)
+s32 func_808000FC_chboggykidshome(Actor* arg0, s32 msg, s32 arg2)
 {
-    void *expression;
-    switch (msg_type) {
+    s32 expression;
+
+    switch (msg) {
         case 0x2E:
-            func_80102424(actor, 1);
+            func_80102424(arg0, 1);
             break;
-        // Expression id per kid: 0x3B, 0x3C, 0x3D.
+
         case 0x95:
-            expression = _suexpression_entrypoint_7(actor, 1,
-                                                 (s16) func_808002C0_chboggykidshome(actor));
-            _suexpression_entrypoint_12(expression, 60.0f, 20.0f);
-            _suexpression_entrypoint_17(expression, 1000);
+            expression = _suexpression_entrypoint_7(arg0, 1, func_808002C0_chboggykidshome(arg0));
+            _suexpression_entrypoint_12((void*)expression, 60.0f, 20.0f);
+            _suexpression_entrypoint_17(expression, 0x3E8);
             break;
-        // Dialog camera preset per kid.
+
         case 0x52:
-            switch (((BoggyHomeKind29 *) actor)->actor) {
+            switch (arg0->unk6C_9) {
                 case 0x41D:
-                    _gcdialogcamera_entrypoint_3(D_80800540_chboggykidshome, actor->scale);
+                    _gcdialogcamera_entrypoint_3(D_80800540_chboggykidshome, arg0->scale);
                     break;
                 case 0x3E4:
-                    _gcdialogcamera_entrypoint_3(D_80800550_chboggykidshome, actor->scale);
+                    _gcdialogcamera_entrypoint_3(D_80800550_chboggykidshome, arg0->scale);
                     break;
                 case 0x34E:
-                    _gcdialogcamera_entrypoint_3(D_80800560_chboggykidshome, actor->scale);
+                    _gcdialogcamera_entrypoint_3(D_80800560_chboggykidshome, arg0->scale);
+                    break;
             }
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_80800214_chboggykidshome(actor) Actor *actor;
+void func_80800214_chboggykidshome(Actor* arg0)
 {
-    switch (actor->unk6C_9) {
+    switch (arg0->unk6C_9) {
         case 0x41D:
-            // Dialog per kid actor id.
-            _subaddiedialog_entrypoint_8(actor, actor->position, D_80800570_chboggykidshome,
-                                         D_808003C0_chboggykidshome, 5);
+            _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)D_80800570_chboggykidshome, (s32)D_808003C0_chboggykidshome, 5);
             break;
         case 0x3E4:
-            _subaddiedialog_entrypoint_8(actor, actor->position, D_80800580_chboggykidshome,
-                                         D_808003E8_chboggykidshome, 4);
+            _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)D_80800580_chboggykidshome, (s32)D_808003E8_chboggykidshome, 4);
             break;
         case 0x34E:
-            _subaddiedialog_entrypoint_8(actor, actor->position, D_80800590_chboggykidshome,
-                                         D_80800408_chboggykidshome, 3);
+            _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)D_80800590_chboggykidshome, (s32)D_80800408_chboggykidshome, 3);
+            break;
     }
 }
 
-int func_808002C0_chboggykidshome(data)
-s32 *data;
+s32 func_808002C0_chboggykidshome(Actor* arg0)
 {
-    s32 kid_id = data[0x1B];
-    kid_id = ((u32) kid_id << 11) >> 20;
-    if (kid_id == 0x41D) {
+    s32 id;
+
+    id = arg0->unk6C_9;
+    if (id == 0x41D) {
         return 0x3B;
     }
-    if (kid_id == 0x3E4) {
+    if (id == 0x3E4) {
         return 0x3C;
     }
     return 0x3D;
 }
 
-void func_80800300_chboggykidshome(actor) Actor *actor;
+void func_80800300_chboggykidshome(Actor* arg0)
 {
-    if (func_801022E4(actor) == 0x246) {
-        if (func_80101E14(actor, 0.0f)) {
+    if (func_801022E4(arg0) == 0x246) {
+        if (func_80101E14(arg0, 0.0f)) {
             func_800C4B7C(D_808005A0_chboggykidshome[rand_iBounded(0, 5)]);
-            _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                             D_808005BC_chboggykidshome);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808005BC_chboggykidshome);
         }
-        if (func_80101E14(actor, 0.5f)) {
-            _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                             D_808005CC_chboggykidshome);
+        if (func_80101E14(arg0, 0.5f)) {
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808005CC_chboggykidshome);
         }
-        if (func_80101E4C(actor, D_808005AC_chboggykidshome)) {
-            _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                             D_808005E8_chboggykidshome);
+        if (func_80101E4C(arg0, D_808005AC_chboggykidshome)) {
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808005E8_chboggykidshome);
         }
     }
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-u8 D_808003C0_chboggykidshome[40] = {0x0,  0x0,  0x6,  0x1,  0x12, 0xB5, 0x1,  0x0, 0x0,  0x0,
-                                     0x0,  0x1,  0x12, 0xB6, 0x2,  0x0,  0x0,  0x0, 0x2,  0x0,
-                                     0x12, 0xB6, 0x2,  0x0,  0x0,  0x0,  0x4,  0x0, 0x12, 0xB6,
-                                     0x2,  0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3,  0x0};
-u8 D_808003E8_chboggykidshome[32] = {0x0, 0x0,  0x2,  0x1,  0x12, 0xB7, 0x1,  0x0, 0x0, 0x0,  0x6,
-                                     0x1, 0x12, 0xB8, 0x2,  0x0,  0x0,  0x0,  0x4, 0x0, 0x12, 0xB7,
-                                     0x1, 0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3, 0x0};
-u8 D_80800408_chboggykidshome[24] = {0x0,  0x0,  0x6,  0x1,  0x12, 0xB9, 0x1, 0x0,
-                                     0x0,  0x0,  0x6,  0x1,  0x12, 0xBA, 0x2, 0x0,
-                                     0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB,  0x3, 0x0};
-u32 D_80800420_chboggykidshome[6] = {0x0, 0x0, 0x4089999A, 0x2420000, 0x4089999A, 0x2420000};
-u32 D_80800438_chboggykidshome[6] = {0x0, 0x0, 0x40133333, 0x2440000, 0x40133333, 0x2440000};
-u32 D_80800450_chboggykidshome[6] = {0x0, 0x0, 0x409CCCCD, 0x2460000, 0x409CCCCD, 0x2460000};
-int D_80800468_chboggykidshome[18] = {0x158041D,
-                                      0x7590001,
-                                      (u32) &D_80800420_chboggykidshome,
-                                      (u32) func_80800068_chboggykidshome,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x0,
-                                      0x3F800000,
-                                      0x0,
-                                      0x120,
-                                      (u32) func_808000DC_chboggykidshome,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80800024_chboggykidshome,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFFBFE,
-                                      (u32) func_808000FC_chboggykidshome,
-                                      0x0};
-int D_808004B0_chboggykidshome[18] = {0x15803E4,
-                                      0x75A0001,
-                                      (u32) &D_80800438_chboggykidshome,
-                                      (u32) func_80800068_chboggykidshome,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x0,
-                                      0x3F800000,
-                                      0x0,
-                                      0x128,
-                                      (u32) func_808000DC_chboggykidshome,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80800024_chboggykidshome,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFFBFE,
-                                      (u32) func_808000FC_chboggykidshome,
-                                      0x0};
-int D_808004F8_chboggykidshome[18] = {0x158034E,
-                                      0x75B0001,
-                                      (u32) &D_80800450_chboggykidshome,
-                                      (u32) func_80800068_chboggykidshome,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x0,
-                                      0x40000000,
-                                      0x0,
-                                      0x120,
-                                      (u32) func_808000DC_chboggykidshome,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80800024_chboggykidshome,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFFBFE,
-                                      (u32) func_808000FC_chboggykidshome,
-                                      0x0};
-u8 D_80800540_chboggykidshome[16] = {0x43, 0x20, 0x0, 0x0, 0x43, 0xC,  0x0, 0x0,
-                                     0x43, 0xC,  0x0, 0x0, 0x42, 0x8C, 0x0, 0x0};
-u8 D_80800550_chboggykidshome[16] = {0x43, 0x20, 0x0, 0x0, 0x43, 0xC,  0x0, 0x0,
-                                     0x43, 0xC,  0x0, 0x0, 0x42, 0x8C, 0x0, 0x0};
-u8 D_80800560_chboggykidshome[16] = {0x43, 0x34, 0x0, 0x0, 0x43, 0xC,  0x0, 0x0,
-                                     0x43, 0xC,  0x0, 0x0, 0x42, 0xA0, 0x0, 0x0};
-u8 D_80800570_chboggykidshome[16] = {0x0, 0xB8, 0x0, 0x0, 0x1, 0x2C, 0x0, 0x3B,
-                                     0x0, 0x0,  0x0, 0xC, 0x6, 0x3C, 0x2, 0x0};
-u8 D_80800580_chboggykidshome[16] = {0x0, 0xB9, 0x0, 0x0, 0x1, 0x2C, 0x0, 0x3C,
-                                     0x0, 0x0,  0x0, 0xC, 0x6, 0x3C, 0x2, 0x0};
-u8 D_80800590_chboggykidshome[16] = {0x0, 0xBA, 0x0, 0x0, 0x1, 0x2C, 0x0, 0x3D,
-                                     0x0, 0x0,  0x0, 0xC, 0x6, 0x3C, 0x2, 0x0};
-s16 D_808005A0_chboggykidshome[6] = {0x540, 0x42B, 0x558, 0x559, 0x557, 0x0};
-f32 D_808005AC_chboggykidshome[4] = {0.6f, 0.72f, 0.86f, -1.0f};
-u8 D_808005BC_chboggykidshome[16] = {0x0, 0x21, 0x0,  0xD,  0x0,  0xD9, 0x0, 0xF3,
-                                     0x0, 0x19, 0x4E, 0x20, 0x5D, 0xC0, 0x0, 0x0};
-u8 D_808005CC_chboggykidshome[28] = {0x0, 0x13, 0x4,  0x86, 0x0,  0xD, 0x0, 0xC0, 0x0, 0xD9,
-                                     0x0, 0x19, 0x6D, 0x60, 0x7D, 0x0, 0x0, 0x15, 0x0, 0xC,
-                                     0x0, 0xCC, 0x0,  0x33, 0x0,  0x0, 0x0, 0x0};
-u8 D_808005E8_chboggykidshome[24] = {0x0, 0x13, 0x5, 0xCA, 0x0, 0xD, 0x0, 0xD9,
-                                     0x0, 0xF3, 0x0, 0x18, 0x0, 0x0, 0x0, 0x0,
-                                     0x0, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0};

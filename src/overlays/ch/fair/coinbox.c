@@ -1,93 +1,96 @@
-// Probably the Witchyworld coin box: a talking money slot the Van pays with coins. It shows
-// dialogs, then sets its flag and powers an attraction by messaging another actor.
-#include "common.h"
+#include "ch/fair/coinbox.h"
 
 typedef struct {
-    u8 pad[0x76];
-    u16 f76 : 9;
-    u16 pad76 : 7;
-} CoinBoxState;
-extern s16 func_80800424_chfaircoinbox[];
-extern void flag_setValueTrue(s32);
-extern s32 func_808002E4_chfaircoinbox[];
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 unk4;
+} CoinBoxFlags;
+
 typedef struct {
-    s32 a;
-    s32 b;
-} CoinEnt;
-extern CoinEnt D_80800470_chfaircoinbox[];
-extern s32 flag_getValue(s32);
-extern s32 func_8008FB10(f32 *, f32, f32, f32);
-extern u16 D_80800490_chfaircoinbox[];
-extern s16 D_80800494_chfaircoinbox;
-extern s32 func_808003E4_chfaircoinbox[];
+    /* 0x00 */ CoinBoxFlags flags[3];
+    /* 0x18 */ s16 unk18[3];
+} CoinBoxData;
+
 typedef union {
     s32 local_0;
     s16 local_1[2];
 } CoinboxMessage;
-extern s32 D_808004B8_chfaircoinbox[];
-extern int D_808004C8_chfaircoinbox[];
 void func_808002CC_chfaircoinbox();
 
-s16 func_80800000_chfaircoinbox(param_0)
-CoinBoxState *param_0;
+s32 func_80800050_chfaircoinbox(Actor* arg0);
+void func_808000A4_chfaircoinbox(Actor* arg0, s32 arg1);
+void func_808001C8_chfaircoinbox(Actor *param_0);
+s32 func_808003C4_chfaircoinbox(Actor *param_0, s32 param_1, CoinboxMessage param_2);
+void func_8080016C_chfaircoinbox(s32 arg0);
+void func_80800174_chfaircoinbox(Actor* arg0);
+s32 _subaddiedialog_entrypoint_7_4arg();
+
+CoinBoxData D_80800470_chfaircoinbox = {{{1685, 164}, {1686, 165}, {1687, 166}}, {2531, 2532, 2533}};
+subaddiedialog_UnkStruct0 D_80800490_chfaircoinbox = {0, 300, 0, 0, 0x8000, 0x10B4, 0x9E1, 0x8C, 0, 6, 7, 0x32, 0};
+s32 D_808004AC_chfaircoinbox[3] = {0x10B5, 0x10B6, 0x10B7};
+f32 D_808004B8_chfaircoinbox[4] = {4e+01f, 5e+01f, 4e+01f, 0.0f};
+ActorData D_808004C8_chfaircoinbox = {631, 357, 0x7D3, 1, NULL, func_808001C8_chfaircoinbox, NULL, func_80101870, 0x258,
+    0, 0.0f, 0, 0, {{16384, 0}}, func_8080016C_chfaircoinbox, NULL, 0, 0, func_80800174_chfaircoinbox,
+    func_80107C2C, {{-32760, 1042}}, func_808003C4_chfaircoinbox, 0, 0};
+
+s16 func_80800000_chfaircoinbox(Actor* arg0)
 {
-    return func_80800424_chfaircoinbox[param_0->f76];
+    return D_80800470_chfaircoinbox.unk18[arg0->unk74_7 - 0x32];
 }
 
-void func_8080001C_chfaircoinbox(u8 *param_0)
+void func_8080001C_chfaircoinbox(Actor* arg0)
 {
-    flag_setValueTrue(*(s32 *) ((char *) func_808002E4_chfaircoinbox +
-                            ((u32) ((u16) *(u16 *) (param_0 + 0x76)) >> 7) * 8));
+    flag_setValueTrue(D_80800470_chfaircoinbox.flags[arg0->unk74_7 - 0x32].unk4);
 }
 
-s32 func_80800050_chfaircoinbox(CoinBoxState *param_0)
+s32 func_80800050_chfaircoinbox(Actor* arg0)
 {
-    s32 local_1 = param_0->f76 - 0x32;
+    s32 idx;
 
-if (flag_getValue(D_80800470_chfaircoinbox[local_1].b)) {
-    flag_setValueTrue(D_80800470_chfaircoinbox[local_1].a);
+    idx = arg0->unk74_7 - 0x32;
+    if (flag_getValue(D_80800470_chfaircoinbox.flags[idx].unk4)) {
+        flag_setValueTrue(D_80800470_chfaircoinbox.flags[idx].unk0);
+    }
+    return D_80800470_chfaircoinbox.flags[idx].unk0;
 }
 
-return D_80800470_chfaircoinbox[local_1].a;
-}
-
-void func_808000A4_chfaircoinbox(Actor *param_0, s32 param_1)
+void func_808000A4_chfaircoinbox(Actor* arg0, s32 arg1)
 {
-    func_80101FDC(param_0, param_1);
+    func_80101FDC(arg0, arg1);
+    switch (arg0->unk70_10) {
+        case 2:
+            func_800904F4(0x46, arg0->unk0);
+            break;
 
-switch (param_0->unk70_10) {
-    case 2:
-        func_800904F4(0x46, param_0->unk0);
-        break;
-    case 3:
-        func_800C01A8(100, 0);
-        func_8080001C_chfaircoinbox(param_0);
-        func_80090708(0);
-        func_800FC660(0x10);
-        switch (param_0->unk74_7 - 0x32) {
-            case 0:
-                event_sendToActorsOfType(0x340, 10, 0);
-                break;
-            case 1:
-                event_sendToActorsOfType(0x307, 10, 0);
-        }
+        case 3:
+            func_800C01A8(0x64, 0);
+            func_8080001C_chfaircoinbox(arg0);
+            func_80090708(0);
+            func_800FC660(0x10);
+            switch (arg0->unk74_7 - 0x32) {
+                case 0:
+                    event_sendToActorsOfType(0x340, 0xA, 0);
+                    break;
+
+                case 1:
+                    event_sendToActorsOfType(0x307, 0xA, 0);
+                    break;
+            }
+            break;
+    }
 }
 
-}
-
-void func_8080016C_chfaircoinbox(s32 arg0)
+void func_8080016C_chfaircoinbox(s32 arg0) 
 {
 }
-int func_80800174_chfaircoinbox(s32 param_0)
+
+void func_80800174_chfaircoinbox(Actor* arg0)
 {
-    func_8010A63C();
-
-if (flag_getValue(func_80800050_chfaircoinbox(param_0)) != 0) {
-    func_808000A4_chfaircoinbox(param_0, 4);
-    return;
-}
-
-func_808000A4_chfaircoinbox(param_0, 1);
+    func_8010A63C(arg0);
+    if (flag_getValue(func_80800050_chfaircoinbox(arg0))) {
+        func_808000A4_chfaircoinbox(arg0, 4);
+    } else {
+        func_808000A4_chfaircoinbox(arg0, 1);
+    }
 }
 
 void func_808001C8_chfaircoinbox(Actor *param_0)
@@ -109,40 +112,40 @@ switch (param_0->unk70_10) {
 
 }
 
-void func_80800264_chfaircoinbox(param_0, param_1, param_2) Actor *param_0;
-s32 param_1;
-s32 param_2;
+void func_80800264_chfaircoinbox(Actor* arg0, s32 arg1, s32 arg2)
 {
-    switch (param_1) {
+    switch (arg1) {
         case 0x10B4:
             func_80090708(0);
             break;
+
         case 0x10B5:
         case 0x10B6:
         case 0x10B7:
-            func_808000A4_chfaircoinbox(param_0, 2);
+            func_808000A4_chfaircoinbox(arg0, 2);
             break;
-        case 0x10B8:
-            func_808000A4_chfaircoinbox(param_0, 3);
-    }
 
+        case 0x10B8:
+            func_808000A4_chfaircoinbox(arg0, 3);
+            break;
+    }
 }
 
 void func_808002CC_chfaircoinbox(param_0) Actor *param_0;
 {
     s32 dialog_id;
 
-    D_80800494_chfaircoinbox = func_808003E4_chfaircoinbox[param_0->unk74_7];
-    dialog_id = func_80800000_chfaircoinbox();
-    D_80800490_chfaircoinbox[0] = dialog_id;
+    D_80800490_chfaircoinbox.unk4 = D_808004AC_chfaircoinbox[param_0->unk74_7 - 0x32];
+    dialog_id = func_80800000_chfaircoinbox(param_0);
+    D_80800490_chfaircoinbox.unk0 = dialog_id;
 
 if (flag_getValue((u16) dialog_id)) {
     return;
 }
 
 // Matching: `^ 0` makes the first argument a new value so param_0 stays in its own register for a3.
-dialog_id = _subaddiedialog_entrypoint_7((Actor *) ((s32) param_0 ^ 0), param_0->position,
-                                       D_80800490_chfaircoinbox, param_0);
+dialog_id = _subaddiedialog_entrypoint_7_4arg((Actor *) ((s32) param_0 ^ 0), param_0->position,
+                                       &D_80800490_chfaircoinbox, param_0);
 
 if (dialog_id != 0) {
     // Matching: empty else-if chain keeps the beq test for 0x10B5 (probably removed debug code).
@@ -156,18 +159,18 @@ if (dialog_id != 0) {
 
 }
 
-s32 chfaircoinbox_entrypoint_0(s32 param_0, s32 param_1)
+s32 chfaircoinbox_entrypoint_0(Unk80132ED0* arg0, f32* arg1)
 {
-    ml_vec3f_copy(param_1, func_80106790(param_0) + 4);
-    return 1;
+    ml_vec3f_copy(arg1, func_80106790(arg0)->position);
+    return TRUE;
 }
 
-void chfaircoinbox_entrypoint_1()
+void chfaircoinbox_entrypoint_1(Unk80132ED0* arg0)
 {
-    s32 *temp_v0;
-    temp_v0 = func_80106790();
-    _subaddiedialog_entrypoint_11(*temp_v0, 0x10B8, 4, temp_v0 + 1, 0x8C);
+    Actor* actor;
 
+    actor = func_80106790(arg0);
+    _subaddiedialog_entrypoint_11(actor->unk0, 0x10B8, 4, actor->position, 0x8C);
 }
 
 s32 func_808003C4_chfaircoinbox(Actor *param_0, s32 param_1, CoinboxMessage param_2)
@@ -177,8 +180,7 @@ s32 func_808003C4_chfaircoinbox(Actor *param_0, s32 param_1, CoinboxMessage para
             func_80800264_chfaircoinbox(param_0, param_2.local_1[0], param_2.local_1[1]);
             break;
         case 0x52:
-            _gcdialogcamera_entrypoint_3(&D_808004B8_chfaircoinbox,
-                                         *(void **) ((u8 *) param_0 + 0x38));
+            _gcdialogcamera_entrypoint_3(D_808004B8_chfaircoinbox, param_0->scale);
             break;
         default:
             return 0;
@@ -187,36 +189,7 @@ s32 func_808003C4_chfaircoinbox(Actor *param_0, s32 param_1, CoinboxMessage para
 return 1;
 }
 
-int chfaircoinbox_entrypoint_2(void)
+ActorData* chfaircoinbox_entrypoint_2()
 {
-    return (int) &D_808004C8_chfaircoinbox;
+    return &D_808004C8_chfaircoinbox;
 }
-
-// TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file and
-// IDO's assembler schedules them differently otherwise. Values are taken from the ROM.
-extern void func_80101870();
-extern void func_80107C2C();
-CoinEnt D_80800470_chfaircoinbox[4] = {0x695, 0xA4, 0x696, 0xA5, 0x697, 0xA6, 0x9E309E4, 0x9E50000};
-u16 D_80800490_chfaircoinbox[2] = {0x0, 0x12C};
-s16 D_80800494_chfaircoinbox = 0x0;
-static u32 D_80800494_chfaircoinbox_rest[8] = {0x8000, 0x10B409E1, 0x8C0000, 0x60732,
-                                               0x0,    0x10B5,     0x10B6,   0x10B7};
-s32 D_808004B8_chfaircoinbox[4] = {0x42200000, 0x42480000, 0x42200000, 0x0};
-int D_808004C8_chfaircoinbox[18] = {0x2770165,
-                                    0x7D30001,
-                                    0x0,
-                                    (u32) func_808001C8_chfaircoinbox,
-                                    0x0,
-                                    (u32) func_80101870,
-                                    0x2580000,
-                                    0x0,
-                                    0x0,
-                                    0x40000000,
-                                    (u32) func_8080016C_chfaircoinbox,
-                                    0x0,
-                                    0x0,
-                                    (u32) func_80800174_chfaircoinbox,
-                                    (u32) func_80107C2C,
-                                    -0x7FF7FBEE,
-                                    (u32) func_808003C4_chfaircoinbox,
-                                    0x0};

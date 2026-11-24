@@ -1,77 +1,47 @@
-// Accessors for the model skeleton: bone count, scale, joint positions, parent lookup.
-#include "common.h"
+#include "db/skeleton.h"
 
-// Model skeleton section: f32 scale at +0, joint count at +4, 16-byte joints from +8.
-typedef struct {
-    f32 pos[3];
-    s16 bone_id;
-    s16 parent;
-} DbSkeletonJoint;
-typedef struct {
-    u8 pad_0[4];
-    s16 joint_count;
-    s16 unk_6;
-    DbSkeletonJoint joints[1];
-} DbSkeleton;
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_vec3f_clear(f32 *);
-
-typedef struct {
-    u8 pad_0[0xC];
-    s16 id;
-    s16 pad_E;
-} SkEnt;
-typedef struct {
-    u8 pad_0[4];
-    s16 count;
-    s16 pad_6;
-    SkEnt ents[1];
-} SkHdr;
-
-// Bone count.
-int dbskeleton_entrypoint_0(s16 *skeleton)
+s32 dbskeleton_entrypoint_0(DbSkeleton* skeleton)
 {
-    return skeleton[2];
+    return skeleton->count;
 }
 
-// Skeleton scale.
-f32 dbskeleton_entrypoint_1(s32 skeleton)
+f32 dbskeleton_entrypoint_1(DbSkeleton* skeleton)
 {
-    return *(f32 *) skeleton;
+    return skeleton->unk0;
 }
 
-// Copy the position of bone_id to out_pos; zero it and return 0 if the bone does not exist.
-s32 dbskeleton_entrypoint_2(DbSkeleton *skeleton, s32 bone_id, f32 *out_pos)
+s32 dbskeleton_entrypoint_2(DbSkeleton* skeleton, s32 id, f32 dst[3])
 {
-    DbSkeletonJoint *joint;
-    DbSkeletonJoint *end;
-    joint = skeleton->joints;
-    end = (DbSkeletonJoint *) (skeleton->joint_count * sizeof(DbSkeletonJoint) + (u8 *) skeleton + 8);
-    for (; joint < end; joint++) {
-        if (bone_id == joint->bone_id) {
-            ml_vec3f_copy(out_pos, joint->pos);
-            return 1;
+    DbSkeletonBone* bone;
+    DbSkeletonBone* end;
+
+    bone = skeleton->bones;
+    end = bone + skeleton->count;
+    for (; bone < end; bone++) {
+        if (id == bone->id) {
+            ml_vec3f_copy(dst, bone->position);
+            return TRUE;
         }
     }
-    ml_vec3f_clear(out_pos);
-    return 0;
+    ml_vec3f_clear(dst);
+    return FALSE;
 }
 
-// Does bone_id exist?
-s32 dbskeleton_entrypoint_3(SkHdr *skeleton, s32 bone_id)
+s32 dbskeleton_entrypoint_3(DbSkeleton* skeleton, s32 id)
 {
-    SkEnt *first = skeleton->ents;
-    SkEnt *ent;
-    for (ent = first; ent < first + skeleton->count; ent++) {
-        if (bone_id == ent->id) {
-            return 1;
+    DbSkeletonBone* bone;
+    DbSkeletonBone* bones;
+
+    bones = skeleton->bones;
+    for (bone = bones; bone < bones + skeleton->count; bone++) {
+        if (id == bone->id) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-// Parent index of joint n.
-s16 dbskeleton_entrypoint_4(u8 *skeleton, int n)
+s32 dbskeleton_entrypoint_4(DbSkeleton* skeleton, s32 index)
 {
-    return *(s16 *) ((u8 *) skeleton + (n << 4) + 20);
+    return skeleton->bones[index].id;
 }

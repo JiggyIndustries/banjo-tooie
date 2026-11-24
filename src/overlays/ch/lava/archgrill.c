@@ -1,9 +1,13 @@
-// Arch grill gate in Hailfire Peaks (lava side) that rises in stages (3-bit stage counter).
-// Three switches send it messages; each stage slides the grill by half its height with sounds.
-#include "common.h"
+#include "ch/lava/archgrill.h"
 
-extern int timer_reachedZero(void *);
-extern int D_808006A4_chlavaarchgrill[];
+typedef struct {
+    /* 0x00 */ f32 timer;
+    /* 0x04 */ u8 pad4[0x10];
+    /* 0x14 */ f32 baseY;
+} ArchGrillData;
+
+#define ARCHGRILL_DATA(a) ((ArchGrillData*)(a)->actorData)
+
 typedef struct {
     u8 unk0;
     u8 pad1;
@@ -15,22 +19,30 @@ typedef struct {
     u8 unk8;
     u8 unk9;
 } GrillEvent;
-extern GrillEvent D_80800610_chlavaarchgrill[12];
-extern s32 flag_getMultipleValue(s32, s32);
-extern void func_80101FDC(Actor *, s32);
-extern void _capod_entrypoint_14(void);
-extern void _capod_entrypoint_13(Unk80132ED0 *, s32, s32, s32);
-extern void flag_setMultipleValue();
-extern void event_sendToActorsOfType(s32, s32, s32);
-extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern void func_80101870(), func_80105834(), func_80107C2C(), func_80800000_chlavaarchgrill(),
-    func_808002D0_chlavaarchgrill();
 
-void func_80800000_chlavaarchgrill(actor) f32 *actor;
+void func_808002D0_chlavaarchgrill(Actor* arg0);
+void func_80800000_chlavaarchgrill(Actor* arg0);
+s32 func_80800044_chlavaarchgrill(Actor *this, s32 arg1, s32 arg2);
+
+GrillEvent D_80800610_chlavaarchgrill[12] = {
+    0x32, 0x0,  0xB,  0x20, 0x7,  0x7,  0x1E, 0x2,  0x0,  0x32, 0x0,  0xB,  0x3F, 0x7,  0x7,  0x1E,
+    0x2,  0x0,  0x33, 0x0,  0xB,  0x1E, 0x7,  0x7,  0x1C, 0x4,  0x2,  0x32, 0x0,  0x63, 0x0,  0x1,
+    0x2,  0x20, 0x1,  0x0,  0x32, 0x0,  0x64, 0x0,  0x4,  0x8,  0x3F, 0x1,  0x0,  0x32, 0x0,  0x61,
+    0x0,  0x4,  0x5,  0x3F, 0x1,  0x0,  0x33, 0x0,  0x61, 0x0,  0x1,  0x2,  0x0,  0x3,  0x1,  0x33,
+    0x0,  0x61, 0x0,  0x1,  0x2,  0x1E, 0x1,  0x2,  0x33, 0x0,  0x62, 0x0,  0x4,  0x8,  0x40, 0x1,
+    0x2,  0x33, 0x0,  0x5D, 0x0,  0x4,  0x5,  0x40, 0x1,  0x2,  0x33, 0x0,  0xB,  0x40, 0x7,  0x7,
+    0x1C, 0x4,  0x2,  0x34, 0x0,  0x5D, 0x0,  0x1,  0xA,  0x0,  0x5,  0x3};
+u32 D_80800688_chlavaarchgrill[4] = {0x130507, 0x180002, 0xA008C, 0};
+s32 D_80800698_chlavaarchgrill[3] = {0x1304C7, 0x180002, 0};
+ActorData D_808006A4_chlavaarchgrill = {172, 648, 0x8D8, 1, NULL, func_808002D0_chlavaarchgrill, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800000_chlavaarchgrill,
+    func_80107C2C, {{-32768, 2}}, func_80800044_chlavaarchgrill, 0, 0};
+
+void func_80800000_chlavaarchgrill(Actor* arg0)
 {
-    actor[11] = actor[2];
-    flag_setMultipleValue(0xA1A, 0, 3, actor);
-    func_8010A800(actor, 2);
+    ARCHGRILL_DATA(arg0)->baseY = arg0->position[1];
+    flag_setMultipleValue(FLAG3_A1A_UNK, 0, 3);
+    func_8010A800(arg0, 2);
 }
 
 // Message handler: table lookup (D_80800610) for stage transitions; stage counter is FLAG3_A1A (3 bits).
@@ -89,155 +101,82 @@ s32 func_80800044_chlavaarchgrill(Actor *this, s32 arg1, s32 arg2)
     return 0;
 }
 
-// When the timer runs out, go to next_state and start the 2 s slide timer.
-void func_80800288_chlavaarchgrill(s32 *actor, s32 next_state)
+void func_80800288_chlavaarchgrill(Actor* arg0, s32 state)
 {
-    if (timer_reachedZero(actor + 6)) {
-        func_80101FDC(actor, next_state);
-        *(float *) ((char *) actor + 0x58) = 2.0f;
+    if (timer_reachedZero(&ARCHGRILL_DATA(arg0)->timer)) {
+        func_80101FDC(arg0, state);
+        arg0->unk58 = 2.0f;
     }
 }
 
-// Update: each slide moves the grill by half its height (190 * scale / 2).
-void func_808002D0_chlavaarchgrill(actor) Actor *actor;
+void func_808002D0_chlavaarchgrill(Actor* arg0)
 {
-    extern u8 D_80800688_chlavaarchgrill[];
-    extern u8 D_80800698_chlavaarchgrill[];
+    s32 done3;
+    s32 done6;
+    s32 done9;
+    s32 done11;
 
-    switch ((u32) *(u16 *) ((char *) actor + 0x72) >> 10) {
+    switch (arg0->unk70_10) {
         case 2:
-            func_80800288_chlavaarchgrill(actor, 3);
+            func_80800288_chlavaarchgrill(arg0, 3);
             break;
 
-        case 3: {
-            s32 done;
-            done = timer_reachedZero((char *) actor + 0x58);
-
-            *(f32 *) ((char *) actor + 8) =
-                func_800F12D4(*(f32 *) ((char *) actor + 0x58), 0, 2.0f,
-                              (190.0f * *(f32 *) ((char *) actor + 0x38)) / 2 +
-                                  *(f32 *) ((char *) actor + 0x2C),
-                              *(f32 *) ((char *) actor + 0x2C));
-
-            _subaddieaudioloop_entrypoint_4(actor, (char *) actor + 4, 1,
-                                            D_80800688_chlavaarchgrill);
-
-            if (done != 0) {
-                func_80101FDC(actor, 4);
+        case 3:
+            done3 = timer_reachedZero(&arg0->unk58);
+            arg0->position[1] = func_800F12D4(arg0->unk58, 0.0f, 2.0f, ARCHGRILL_DATA(arg0)->baseY + 190.0f * arg0->scale / 2, ARCHGRILL_DATA(arg0)->baseY);
+            _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800688_chlavaarchgrill);
+            if (done3) {
+                func_80101FDC(arg0, 4);
             }
             break;
-        }
 
         case 5:
-            func_80800288_chlavaarchgrill(actor, 6);
+            func_80800288_chlavaarchgrill(arg0, 6);
             break;
 
-        case 6: {
-            s32 done;
-            done = timer_reachedZero((char *) actor + 0x58);
-
-            *(f32 *) ((char *) actor + 8) = func_800F12D4(
-                *(f32 *) ((char *) actor + 0x58), 0.0f, 2.0f,
-                (190.0f * *(f32 *) ((char *) actor + 0x38)) + *(f32 *) ((char *) actor + 0x2C),
-                (190.0f * *(f32 *) ((char *) actor + 0x38)) / 2 +
-                    *(f32 *) ((char *) actor + 0x2C));
-
-            _subaddieaudioloop_entrypoint_4(actor, (char *) actor + 4, 1,
-                                            D_80800688_chlavaarchgrill);
-
-            if (done != 0) {
-                func_80101FDC(actor, 7);
-
-                _subaddieaudioquick_entrypoint_2(actor, (char *) actor + 4,
-                                                 D_80800698_chlavaarchgrill);
+        case 6:
+            done6 = timer_reachedZero(&arg0->unk58);
+            arg0->position[1] = func_800F12D4(arg0->unk58, 0.0f, 2.0f, ARCHGRILL_DATA(arg0)->baseY + 190.0f * arg0->scale, ARCHGRILL_DATA(arg0)->baseY + 190.0f * arg0->scale / 2);
+            _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800688_chlavaarchgrill);
+            if (done6) {
+                func_80101FDC(arg0, 7);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800698_chlavaarchgrill);
             }
             break;
-        }
 
         case 8:
-            func_80800288_chlavaarchgrill(actor, 9);
+            func_80800288_chlavaarchgrill(arg0, 9);
             break;
 
-        case 9: {
-            s32 done;
-            done = timer_reachedZero((char *) actor + 0x58);
-
-            *(f32 *) ((char *) actor + 8) =
-                func_800F12D4(*(f32 *) ((char *) actor + 0x58), 2.0f, 0,
-                              (190.0f * *(f32 *) ((char *) actor + 0x38)) / 2 +
-                                  *(f32 *) ((char *) actor + 0x2C),
-                              *(f32 *) ((char *) actor + 0x2C));
-
-            _subaddieaudioloop_entrypoint_4(actor, (char *) actor + 4, 1,
-                                            D_80800688_chlavaarchgrill);
-
-            if (done != 0) {
-                func_80101FDC(actor, 1);
-
-                _subaddieaudioquick_entrypoint_2(actor, (char *) actor + 4,
-                                                 D_80800698_chlavaarchgrill);
+        case 9:
+            done9 = timer_reachedZero(&arg0->unk58);
+            arg0->position[1] = func_800F12D4(arg0->unk58, 2.0f, 0.0f, ARCHGRILL_DATA(arg0)->baseY + 190.0f * arg0->scale / 2, ARCHGRILL_DATA(arg0)->baseY);
+            _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800688_chlavaarchgrill);
+            if (done9) {
+                func_80101FDC(arg0, 1);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800698_chlavaarchgrill);
             }
             break;
-        }
 
         case 10:
-            if (timer_reachedZero((char *) actor + 0x18)) {
-                func_80101FDC(actor, 0xB);
-                *(f32 *) ((char *) actor + 0x58) = 4.0f;
+            if (timer_reachedZero(&ARCHGRILL_DATA(arg0)->timer)) {
+                func_80101FDC(arg0, 0xB);
+                arg0->unk58 = 4.0f;
             }
             break;
 
-        case 11: {
-            s32 done;
-            done = timer_reachedZero((char *) actor + 0x58);
-
-            *(f32 *) ((char *) actor + 8) = func_800F12D4(
-                *(f32 *) ((char *) actor + 0x58), 0, 4.0f,
-                (190.0f * *(f32 *) ((char *) actor + 0x38)) + *(f32 *) ((char *) actor + 0x2C),
-                *(f32 *) ((char *) actor + 0x2C));
-
-            _subaddieaudioloop_entrypoint_4(actor, (char *) actor + 4, 1,
-                                            D_80800688_chlavaarchgrill);
-
-            if (done != 0) {
-                func_80101FDC(actor, 0xC);
+        case 11:
+            done11 = timer_reachedZero(&arg0->unk58);
+            arg0->position[1] = func_800F12D4(arg0->unk58, 0.0f, 4.0f, ARCHGRILL_DATA(arg0)->baseY + 190.0f * arg0->scale, ARCHGRILL_DATA(arg0)->baseY);
+            _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800688_chlavaarchgrill);
+            if (done11) {
+                func_80101FDC(arg0, 0xC);
             }
-        }
+            break;
     }
 }
 
-int chlavaarchgrill_entrypoint_0()
+ActorData* chlavaarchgrill_entrypoint_0()
 {
     return &D_808006A4_chlavaarchgrill;
 }
-
-GrillEvent D_80800610_chlavaarchgrill[12] = {
-    0x32, 0x0,  0xB,  0x20, 0x7,  0x7,  0x1E, 0x2,  0x0,  0x32, 0x0,  0xB,  0x3F, 0x7,  0x7,  0x1E,
-    0x2,  0x0,  0x33, 0x0,  0xB,  0x1E, 0x7,  0x7,  0x1C, 0x4,  0x2,  0x32, 0x0,  0x63, 0x0,  0x1,
-    0x2,  0x20, 0x1,  0x0,  0x32, 0x0,  0x64, 0x0,  0x4,  0x8,  0x3F, 0x1,  0x0,  0x32, 0x0,  0x61,
-    0x0,  0x4,  0x5,  0x3F, 0x1,  0x0,  0x33, 0x0,  0x61, 0x0,  0x1,  0x2,  0x0,  0x3,  0x1,  0x33,
-    0x0,  0x61, 0x0,  0x1,  0x2,  0x1E, 0x1,  0x2,  0x33, 0x0,  0x62, 0x0,  0x4,  0x8,  0x40, 0x1,
-    0x2,  0x33, 0x0,  0x5D, 0x0,  0x4,  0x5,  0x40, 0x1,  0x2,  0x33, 0x0,  0xB,  0x40, 0x7,  0x7,
-    0x1C, 0x4,  0x2,  0x34, 0x0,  0x5D, 0x0,  0x1,  0xA,  0x0,  0x5,  0x3};
-u8 D_80800688_chlavaarchgrill[16] = {0x0, 0x13, 0x5, 0x7,  0x0, 0x18, 0x0, 0x2,
-                                     0x0, 0xA,  0x0, 0x8C, 0x0, 0x0,  0x0, 0x0};
-u8 D_80800698_chlavaarchgrill[12] = {0x0, 0x13, 0x4, 0xC7, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0, 0x0, 0x0};
-int D_808006A4_chlavaarchgrill[19] = {0xAC0288,
-                                      0x8D80001,
-                                      0x0,
-                                      (u32) func_808002D0_chlavaarchgrill,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x800,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80800000_chlavaarchgrill,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFFFFE,
-                                      (u32) func_80800044_chlavaarchgrill,
-                                      0x0,
-                                      0x0};

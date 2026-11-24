@@ -1,5 +1,3 @@
-// Skeleton-shaped ice block for an Ice-Egg-frozen enemy: one ice chunk per bone, posed with the
-// actor's animation; when hit or melted the chunks scatter and the enemy is released or destroyed.
 #include "common.h"
 
 typedef struct {
@@ -8,7 +6,6 @@ typedef struct {
 } NFSlot;
 extern void *func_800AE080(s32);
 extern void mlMtxRotatePYR(f32, f32, f32);
-extern Vec3f D_80801950_chnewfreezy;
 extern void ml_vec3f_apply_scale(f32 *, f32);
 extern void func_800EF5A0(f32 *, f32 *, f32, f32, f32);
 extern void ml_vec3f_copy(f32 *, f32 *);
@@ -59,7 +56,6 @@ typedef union {
     s32 word;
     void *pointer;
 } FreezyMessage;
-extern int D_80801978_chnewfreezy[];
 typedef struct {
     u8 pad_0[0x18];
     f32 vel[3];
@@ -116,13 +112,26 @@ extern s32 func_800BEF00(f32 *, f32 *, f32 *, s32);
 extern f32 ml_vec3f_magnitude(f32 *);
 extern void func_800EFDE8(f32 *, f32 *, f32 *);
 extern void ml_vec3f_set_length(f32 *, f32);
-extern u8 D_8080195C_chnewfreezy[];
-extern u8 D_8080196C_chnewfreezy[];
 typedef struct {
     f32 q[4];
 } FreezyQuaternion35;
 extern void func_80105834(), func_80107C2C(), func_80108ED0(), func_80800000_chnewfreezy(),
     func_80800020_chnewfreezy(), func_808016B4_chnewfreezy();
+
+void func_808002C0_chnewfreezy(Actor *actor);
+void func_808016B4_chnewfreezy();
+void func_80800020_chnewfreezy();
+void func_80800000_chnewfreezy();
+s32 func_808017FC_chnewfreezy(Actor *actor, s32 msg, FreezyMessage arg);
+
+Vec3f D_80801950_chnewfreezy = {0.577f, 0.577f, 0.577f};
+u8 D_8080195C_chnewfreezy[16] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
+                                 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+u8 D_8080196C_chnewfreezy[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+ActorData D_80801978_chnewfreezy = {758, 767, 0x75D, 1, NULL, func_808002C0_chnewfreezy, func_80105834, func_808016B4_chnewfreezy,
+    0, 0, 0.0f, 0, 0, {{18, 32}}, func_80800020_chnewfreezy, func_80108ED0, 0, 8,
+    func_80800000_chnewfreezy, func_80107C2C, {{-32768, 8192}}, func_808017FC_chnewfreezy,
+    0, 0};
 
 void func_80800000_chnewfreezy()
 {
@@ -146,12 +155,11 @@ void func_80800068_chnewfreezy(u8 *actor)
                   (u32) (u8) *(u8 *) ((s8 *) actor + 0x79) >> 4);
 }
 
-void func_808000AC_chnewfreezy(s32 actor)
+void func_808000AC_chnewfreezy(s32 arg0)
 {
     _sufreezy_entrypoint_2();
-    actor_disableCollision(actor);
+    actor_disableCollision(arg0);
 }
-
 // Shatters the ice: every chunk flies off with random velocity and spin.
 void func_808000D4_chnewfreezy(actor) Actor *actor;
 {
@@ -672,34 +680,7 @@ s32 func_808017FC_chnewfreezy(Actor *actor, s32 msg, FreezyMessage arg)
     return 1;
 }
 
-int chnewfreezy_entrypoint_1()
+ActorData* chnewfreezy_entrypoint_1()
 {
-    return (int) &D_80801978_chnewfreezy;
+    return &D_80801978_chnewfreezy;
 }
-
-// TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file,
-// and IDO schedules some of them differently unless they share the unit. Values come from the ROM.
-// D_80801978_chnewfreezy is declared int[] to match the object.
-
-Vec3f D_80801950_chnewfreezy = {0.577f, 0.577f, 0.577f};
-u8 D_8080195C_chnewfreezy[16] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
-                                 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-u8 D_8080196C_chnewfreezy[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-int D_80801978_chnewfreezy[18] = {0x2F602FF,
-                                  0x75D0001,
-                                  0x0,
-                                  (u32) func_808002C0_chnewfreezy,
-                                  (u32) func_80105834,
-                                  (u32) func_808016B4_chnewfreezy,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0x120020,
-                                  (u32) func_80800020_chnewfreezy,
-                                  (u32) func_80108ED0,
-                                  0x8,
-                                  (u32) func_80800000_chnewfreezy,
-                                  (u32) func_80107C2C,
-                                  -0x7FFFE000,
-                                  (u32) func_808017FC_chnewfreezy,
-                                  0x0};

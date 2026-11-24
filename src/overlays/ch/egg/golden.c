@@ -1,148 +1,167 @@
-// Golden egg projectile (cheat egg): leaves a gold trail when few views are active and plays a
-// bounce sound on ground contact.
-#include "common.h"
+#include "ch/egg/golden.h"
 
-extern void _suegg_entrypoint_16();
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_800C4140(s32, f32 *, u32);
 typedef struct {
-    u8 pad_0[0x38];
-    u32 pad_38 : 8;
-    u32 expired : 1;
-    u32 pad_39 : 23;
-} GoldenEggPendingFlags1041;
-extern int D_808003F0_chegggolden[];
-extern Actor *_suegg_entrypoint_11(s32, s32, s32);
-extern void _suegg_entrypoint_1(Actor *, f32);
-extern void _sueggmove_entrypoint_5(Actor *, s32);
-extern void _sueggmove_entrypoint_6(Actor *, f32, f32);
-extern void _sueggmove_entrypoint_7(Actor *, s32);
-extern void _sueggmove_entrypoint_10();
-extern f32 time_getDelta(void);
-extern void ml_getScaledVec3f(f32 *, f32 *, f32);
-extern void _fxegg_entrypoint_6(f32 *, f32, f32 *);
-
-// Spawns the gold trail particles; skipped with 3+ views active.
-void func_80800000_chegggolden(actor) Actor *actor;
+    s32 unk0[10];
+    f32 unk28;
+    f32 unk2C;
+    f32 unk30;
+    f32 unk34;
+    s8 unk38;
+    u8 unk39_7 : 1;
+    u8 unk39_6 : 1;
+    u8 unk39_5 : 1;
+    u8 unk39_4 : 1;
+    u8 unk39_3 : 1;
+    u8 unk39_2 : 1;
+    u8 unk39_1 : 1;
+    u8 unk39_0 : 1;
+} EggNormalData;
+void func_80800110_chegggolden(Actor* arg0);
+ActorData D_808003F0_chegggolden =
 {
-    f32 *data;
-    f32 interval;
-    f32 trail_dir[3];
-    f32 unk_0[3];
+    /*0x0*/ 0x26C,
+    /*0x2*/ 0x15F,
+    /*0x4*/ 0x9C3,
+    /*0x6*/ 0x1,
+    /*0x8*/ 0,
+    /*0xC*/ func_80800110_chegggolden,
+    /*0x10*/ func_80105834,
+    /*0x14*/ _subaddiedraw25d_entrypoint_2,
+    /*0x18*/ 0x0000,
+    /*0x1A*/ 0x0000,
+    /*0x1C*/ 1.0f,
+    /*0x20*/ 0x0000,
+    /*0x22*/ 0x0000,
+    /*0x24*/ 0x0000,
+    /*0x26*/ 0x4,
+    /*0x28*/ _suegg_entrypoint_2,
+    /*0x2C*/ _suegg_entrypoint_0,
+    /*0x30*/ 0x4C,
+    /*0x32*/ 0,
+    /*0x34*/ _suegg_entrypoint_5,
+    /*0x38*/ func_80107C2C,
+    /*0x3C*/ 0x8800,
+    /*0x3E*/ 0,
+    /*0x40*/ _suegg_entrypoint_17,
+    /*0x44*/ 0x0000,
+    /*0x46*/ 0x0000
+};
 
-    data = (f32 *) actor_getAdditionalMem(actor, 0);
-    if (func_800A946C() < 3) {
-        ml_getScaledVec3f(trail_dir, &((f32 *) actor->actorData)[4], 0.5f);
-        data[10] -= time_getDelta();
-        interval = ml_map_f(data[12], 0, 1.8f, 0.0333f, 0.1f);
-        while (data[10] <= 0.0f) {
-            data[10] += interval;
-            ml_vec3f_copy(unk_0, actor->position);
-            _fxegg_entrypoint_6(actor->position, actor->scale, trail_dir);
+void func_80800000_chegggolden(Actor* arg0)
+{
+    f32 temp2;
+    f32 temp;
+    f32 sp64[3];
+
+    f32 sp58[3];
+    f32 temp_f20;
+
+    EggNormalData* temp_s1;
+
+    temp_s1 = (EggNormalData*)actor_getAdditionalMem(arg0, 0U);
+    if (func_800A946C() < 3)
+    {
+        ml_getScaledVec3f(&sp64, &arg0->actorData[4], 0.5f);
+        temp_s1->unk28 = (f32)(temp_s1->unk28 - time_getDelta());
+        temp_f20 = ml_map_f(temp_s1->unk30, 0, 1.8f, 0.0333f, 0.1f);
+
+        while (temp_s1->unk28 <= 0.0f)
+        {
+            temp_s1->unk28 = (f32)(temp_s1->unk28 + temp_f20);
+            ml_vec3f_copy(sp58, arg0->position);
+            _fxegg_entrypoint_6(arg0->position, arg0->scale, &sp64);
         }
+
     }
 }
 
-void func_80800110_chegggolden(Actor *actor)
+void func_80800110_chegggolden(Actor* arg0)
 {
-    u8 *data;
-    data = (u8 *) actor_getAdditionalMem(actor, 0);
-    switch (actor->unk70_10) {
-        case 1:
-            if (!_suegg_entrypoint_8(actor)) {
-                if (ml_vec3f_is_zero((u8 *) actor + 0x28))
-                    ((GoldenEggPendingFlags1041 *) data)->expired = 1;
-                else {
-                    func_80800000_chegggolden(actor);
-                    _suegg_entrypoint_16(actor);
-                    if (_suegg_entrypoint_14(actor))
-                        ((GoldenEggPendingFlags1041 *) data)->expired = 1;
+    EggNormalData* sp2C;
+
+    sp2C = (EggNormalData*)actor_getAdditionalMem(arg0, 0U);
+    switch (arg0->unk70_10)
+    {
+    case 1:
+        if (_suegg_entrypoint_8(arg0) == 0)
+        {
+            if (ml_vec3f_is_zero(&arg0->actorData[4]) != 0)
+            {
+                sp2C->unk39_7 = 1;
+            }
+            else
+            {
+                func_80800000_chegggolden(arg0);
+                _suegg_entrypoint_16(arg0);
+                if (_suegg_entrypoint_14(arg0) != 0)
+                {
+                    sp2C->unk39_7 = 1;
                 }
             }
-            break;
-        case 2:
-            if (!_suegg_entrypoint_8(actor)) {
-                actor->scale =
-                    ml_map_f(*(f32 *) (data + 0x30), 0.0f, 0.134f, 0.1f, 0.25f);
-                // Bounce sound on ground contact.
-                if (_sueggmove_entrypoint_3(actor))
-                    func_800C4140(0x7FEBBC18, actor->position, 0x04B000FA);
-                if (_suegg_entrypoint_13(actor))
-                    ((GoldenEggPendingFlags1041 *) data)->expired = 1;
-                else if (_suegg_entrypoint_12(actor))
-                    _sueggmisc_entrypoint_1(actor);
-                else {
-                    func_80800000_chegggolden(actor);
-                    _suegg_entrypoint_16(actor);
-                }
+        }
+        break;
+    case 2:
+        if (_suegg_entrypoint_8(arg0) == 0)
+        {
+            arg0->scale = ml_map_f(sp2C->unk30, 0.0f, 0.134f, 0.1f, 0.25f);
+            if (_sueggmove_entrypoint_3(arg0) != 0)
+            {
+                func_800C4140(0x7FEBBC18, arg0->position, 0x04B000FA);
             }
-            break;
+            if (_suegg_entrypoint_13(arg0) != 0)
+            {
+                sp2C->unk39_7 = 1;
+            }
+            else if (_suegg_entrypoint_12(arg0) != 0)
+            {
+                _sueggmisc_entrypoint_1(arg0);
+            }
+            else
+            {
+                func_80800000_chegggolden(arg0);
+                _suegg_entrypoint_16(arg0);
+            }
+        }
+        break;
     }
-    if (((GoldenEggPendingFlags1041 *) data)->expired)
-        _suegg_entrypoint_3(actor);
+    if (sp2C->unk39_7)
+    {
+        _suegg_entrypoint_3(arg0);
+    }
 }
 
-int *chegggolden_entrypoint_0()
+ActorData* chegggolden_entrypoint_0(void)
 {
     return &D_808003F0_chegggolden;
 }
 
-u8 *chegggolden_entrypoint_1(Actor *unk_0, s32 unk_1, f32 unk_2[3], s32 unk_3)
+Actor* chegggolden_entrypoint_1(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
 {
-    Actor *egg;
+    Actor* temp_v0;
 
-    _sueggmove_entrypoint_10(unk_0);
-    egg = _suegg_entrypoint_11(0x15f, unk_1, unk_3);
-    *(f32 *) ((char *) egg + 0x38) = 0.134f;
-    _suegg_entrypoint_1(egg, 3e+01f);
-    _sueggmove_entrypoint_5(egg, 1);
-    _sueggmove_entrypoint_6(egg, -2.2e+03f, -22000.0f);
-    _sueggmove_entrypoint_7(egg, unk_2);
-    *(u8 *) ((char *) egg + 0x72) = (*(u8 *) ((char *) egg + 0x72) & 0xFF03) | 8;
-    return egg;
+    _sueggmove_entrypoint_10(arg0);
+    temp_v0 = _suegg_entrypoint_11(0x15F, arg1, arg3);
+    temp_v0->scale = 0.134f;
+    _suegg_entrypoint_1(temp_v0, 30.0f);
+    _sueggmove_entrypoint_5(temp_v0, 1);
+    _sueggmove_entrypoint_6(temp_v0, -2200.0f, -22000.0f);
+    _sueggmove_entrypoint_7(temp_v0, arg2);
+    temp_v0->unk70_10 = 2;
+    return temp_v0;
 }
 
-Actor *chegggolden_entrypoint_2(s32 unk_0, s32 unk_1, s32 unk_2, s32 unk_3)
+
+Actor* chegggolden_entrypoint_2(f32 arg0[3], f32 arg1[3], f32 arg2[3], s32 arg3)
 {
-    Actor *egg;
+    Actor* temp_v0;
 
-    _sueggmove_entrypoint_10(unk_0, unk_1);
-    egg = _suegg_entrypoint_11(0x15F, unk_1, unk_3);
-    egg->scale = 0.25f;
-    _sueggmove_entrypoint_5(egg, 0);
-    _sueggmove_entrypoint_6(egg, 0.0f, -100000.0f);
-    _suegg_entrypoint_1(egg, 30.0f);
-    _sueggmove_entrypoint_7(egg, unk_2);
-    egg->unk70_10 = 1;
-    return egg;
+    _sueggmove_entrypoint_10(arg0);
+    temp_v0 = _suegg_entrypoint_11(0x15F, arg1, arg3);
+    temp_v0->scale = 0.25f;
+    _sueggmove_entrypoint_5(temp_v0, 0);
+    _sueggmove_entrypoint_6(temp_v0, 0.0f, -100000.0f);
+    _suegg_entrypoint_1(temp_v0, 30.0f);
+    _sueggmove_entrypoint_7(temp_v0, arg2);
+    temp_v0->unk70_10 = 1;
+    return temp_v0;
 }
-
-// TU-NOTE: .data is defined in C (values from the ROM). The table points to functions of this file; IDO's
-// assembler schedules them differently unless it is in the same unit. D_808003F0_chegggolden is int[].
-extern void func_80105834();
-extern void _subaddiedraw25d_entrypoint_2();
-extern void _suegg_entrypoint_2();
-extern void _suegg_entrypoint_0();
-extern void _suegg_entrypoint_5();
-extern void func_80107C2C();
-extern void _suegg_entrypoint_17();
-int D_808003F0_chegggolden[20] = {0x26C015F,
-                                  0x9C30001,
-                                  0x0,
-                                  (u32) func_80800110_chegggolden,
-                                  (u32) func_80105834,
-                                  (u32) _subaddiedraw25d_entrypoint_2,
-                                  0x0,
-                                  0x3F800000,
-                                  0x0,
-                                  0x4,
-                                  (u32) _suegg_entrypoint_2,
-                                  (u32) _suegg_entrypoint_0,
-                                  0x4C0000,
-                                  (u32) _suegg_entrypoint_5,
-                                  (u32) func_80107C2C,
-                                  -0x78000000,
-                                  (u32) _suegg_entrypoint_17,
-                                  0x0,
-                                  0x0,
-                                  0x0};

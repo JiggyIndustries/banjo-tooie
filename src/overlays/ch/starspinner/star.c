@@ -1,209 +1,175 @@
-// The star platforms of the Witchyworld Star Spinner: when powered they rise and spin while touched
-// and sink back otherwise; the egg target slows them down. Each star gets a controller light.
+#include "ch/starspinner/star.h"
 
-#include "common.h"
-
-extern int D_808006B0_chstarspinnerstar[];
-extern Actor *_subaddiefind_entrypoint_0(f32 *, s32, s32, s32);
-extern s32 _chstarspinnerctrl_entrypoint_3(Actor *, f32 *);
-extern void ml_vec3f_copy(f32 *, f32 *);
-typedef union {
-    s32 word;
-    Unk80132ED0 *marker;
-} StarSpinnerEventPayload;
 typedef struct {
-    f32 f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15;
-} ADF_;
-extern u8 D_808006F8_chstarspinnerstar[];
-extern f32 time_getDelta(void);
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_800C4B64(f32);
-extern void _subaddieaudioloop_entrypoint_0(Actor *, f32);
-extern void func_80101FDC();
-extern f32 mlAbsF(f32);
-void func_808005F8_chstarspinnerstar();
-f32 *func_80800660_chstarspinnerstar();
-int func_80800454_chstarspinnerstar(Actor *param_0, f32 param_1);
-extern void func_801018A4(), func_80105834(), func_80107C2C(), func_80800320_chstarspinnerstar();
+    /* 0x00 */ f32 home[3];
+    /* 0x0C */ u8 padC[4];
+    /* 0x10 */ f32 turnDir;
+    /* 0x14 */ f32 moveDir;
+    /* 0x18 */ s32 light;
+    /* 0x1C */ f32 turnSpeed;
+} StarSpinnerStarData;
 
-int chstarspinnerstar_entrypoint_0()
+#define STAR_DATA(a) ((StarSpinnerStarData*)(a)->actorData)
+
+s32 func_80800454_chstarspinnerstar(Actor* this, f32 dt);
+void func_808005F8_chstarspinnerstar(Actor* this, s32 arg1);
+f32* func_80800660_chstarspinnerstar(Actor* this);
+
+void func_8080000C_chstarspinnerstar(Actor* this);
+void func_80800320_chstarspinnerstar(Actor* this);
+s32 func_808003F8_chstarspinnerstar(Actor* this, s32 msg, s32 arg2);
+
+f32 B_80800710_chstarspinnerstar[3];
+ActorData D_808006B0_chstarspinnerstar = {447, 822, 0x779, 1, NULL, func_8080000C_chstarspinnerstar, func_80105834, func_801018A4,
+    0, 0, 0.0f, 0, 0, {{0, 19456}}, NULL, NULL, 0, 0, func_80800320_chstarspinnerstar,
+    func_80107C2C, {{-32768, 1042}}, func_808003F8_chstarspinnerstar, 0, 0};
+u32 D_808006F8_chstarspinnerstar[6] = {0x1304E0, 0xA00CC, 0x161B58, 0, 0, 0};
+
+ActorData* chstarspinnerstar_entrypoint_0()
 {
-    return (int) &D_808006B0_chstarspinnerstar;
+    return &D_808006B0_chstarspinnerstar;
 }
 
-// Per-frame update: rise/spin when touched while powered, sink back otherwise.
-void func_8080000C_chstarspinnerstar(Actor *actor)
+void func_8080000C_chstarspinnerstar(Actor* this)
 {
     f32 dt;
-    s32 powered;
-    s32 active;
+    s32 done;
+    s32 playing;
     f32 pitch;
 
     dt = time_getDelta();
-    powered = flag_getValue(0xEA) || _glcutDll_entrypoint_20();
-    actor->actorData[6] = _chstarspinnerctrl_entrypoint_4(
-        actor, func_80800660_chstarspinnerstar(actor), actor->actorData[6]);
-    switch (actor->unk70_10) {
+    done = flag_getValue(FLAG_0EA_MAGIC_POWER_STAR_SPINNER) || _glcutDll_entrypoint_20();
+    STAR_DATA(this)->light = _chstarspinnerctrl_entrypoint_4(this, func_80800660_chstarspinnerstar(this), STAR_DATA(this)->light);
+    switch (this->unk70_10) {
         case 1:
-            if (powered && actor->unk64_20) {
-                func_80101FDC(actor, 2);
-                actor->unk58 = 1.5f;
+            if (done && this->unk64_20) {
+                func_80101FDC(this, 2);
+                this->unk58 = 1.5f;
             }
             break;
+
         case 2:
-            ((ADF_ *) actor->actorData)->f7 =
-                (flag_getValue(0x679) ? 30 : 80) * ((ADF_ *) actor->actorData)->f4;
-            actor->rotation[1] =
-                ml_normalizeAngle_f(actor->rotation[1] + dt * ((ADF_ *) actor->actorData)->f7);
-            func_80800454_chstarspinnerstar(actor, dt);
-            if (!actor->unk64_20 || !powered) {
-                actor->unk58 -= dt;
-                if (actor->unk58 < 0.0f || !powered) {
-                    if (((ADF_ *) actor->actorData)->f5 > 0) {
-                        ((ADF_ *) actor->actorData)->f5 = -((ADF_ *) actor->actorData)->f5;
+            STAR_DATA(this)->turnSpeed = (flag_getValue(FLAG2_679_UNK) ? 30 : 80) * STAR_DATA(this)->turnDir;
+            this->rotation[1] = ml_normalizeAngle_f(this->rotation[1] + dt * STAR_DATA(this)->turnSpeed);
+            func_80800454_chstarspinnerstar(this, dt);
+            if (!this->unk64_20 || !done) {
+                this->unk58 -= dt;
+                if (this->unk58 < 0.0f || !done) {
+                    if (0.0f < STAR_DATA(this)->moveDir) {
+                        STAR_DATA(this)->moveDir = -STAR_DATA(this)->moveDir;
                     }
-                    func_80101FDC(actor, 3);
+                    func_80101FDC(this, 3);
                 }
             } else {
-                actor->unk58 = 1.5f;
+                this->unk58 = 1.5f;
             }
             break;
+
         case 3:
-            ((ADF_ *) actor->actorData)->f7 =
-                (flag_getValue(0x679) ? 30 : 80) * ((ADF_ *) actor->actorData)->f4;
-            actor->rotation[1] =
-                ml_normalizeAngle_f(actor->rotation[1] + dt * ((ADF_ *) actor->actorData)->f7);
-            if (func_80800454_chstarspinnerstar(actor, dt)) {
-                actor->position[1] = ((ADF_ *) actor->actorData)->f1;
-                func_80101FDC(actor, 1);
+            STAR_DATA(this)->turnSpeed = (flag_getValue(FLAG2_679_UNK) ? 30 : 80) * STAR_DATA(this)->turnDir;
+            this->rotation[1] = ml_normalizeAngle_f(this->rotation[1] + dt * STAR_DATA(this)->turnSpeed);
+            if (func_80800454_chstarspinnerstar(this, dt)) {
+                this->position[1] = STAR_DATA(this)->home[1];
+                func_80101FDC(this, 1);
             }
-            if (actor->unk64_20 && powered) {
-                func_80101FDC(actor, 2);
-                actor->unk58 = 1.5f;
+            if (this->unk64_20 && done) {
+                func_80101FDC(this, 2);
+                this->unk58 = 1.5f;
             }
             break;
     }
-    actor->unk64_20 = 0;
-    active = powered && (s32) actor->unk70_10 >= 2;
-    if (active || (!active && actor->unk5F)) {
-        pitch = ml_map_f(actor->position[1] - ((ADF_ *) actor->actorData)->f1, 0,
-                                1900.0f, 0.8f, 1.2f);
+    this->unk64_20 = FALSE;
+    playing = done && (s32)this->unk70_10 >= 2;
+    if (playing || (!playing && this->unk5F)) {
+        pitch = ml_map_f(this->position[1] - STAR_DATA(this)->home[1], 0.0f, 1900.0f, 0.8f, 1.2f);
         func_800C4B64(pitch);
-        _subaddieaudioloop_entrypoint_4(actor, actor->position, active,
-                                        D_808006F8_chstarspinnerstar);
-        _subaddieaudioloop_entrypoint_0(actor, pitch);
+        _subaddieaudioloop_entrypoint_4(this, this->position, playing, D_808006F8_chstarspinnerstar);
+        _subaddieaudioloop_entrypoint_0(this, pitch);
     }
 }
 
-void func_80800320_chstarspinnerstar(actor) Actor *actor;
+void func_80800320_chstarspinnerstar(Actor* this)
 {
-    actor->unk3C = _subaddiefind_entrypoint_0(actor->position, 0x337, -1, 0)->unk0;
-    actor->actorData[6] =
-        _chstarspinnerctrl_entrypoint_3(actor, func_80800660_chstarspinnerstar(actor));
-    actor->unk54 = actor->rotation[1];
-    ml_vec3f_copy((f32 *) actor->actorData, actor->position);
-    if (actor->rotation[1] == 1.0f) {
-        *(f32 *) ((u8 *) actor + 0x28) = -1.0f;
-    } else {
-        *(f32 *) ((u8 *) actor + 0x28) = 1.0;
-    }
-    actor->rotation[1] = 0.0f;
-    *(f32 *) ((u8 *) actor + 0x2C) = 1.0;
-    if (map_getCurrent() != 0xE6) {
-        func_8010A624(actor);
+    this->unk3C = _subaddiefind_entrypoint_0(this->position, 0x337, -1, 0)->unk0;
+    STAR_DATA(this)->light = _chstarspinnerctrl_entrypoint_3(this, func_80800660_chstarspinnerstar(this));
+    this->unk54 = this->rotation[1];
+    ml_vec3f_copy(STAR_DATA(this)->home, this->position);
+    STAR_DATA(this)->turnDir = (this->rotation[1] == 1) ? -1.0f : 1.0f;
+    this->rotation[1] = 0.0f;
+    STAR_DATA(this)->moveDir = 1.0f;
+    if (map_getCurrent() != MAP_E6_WW_STAR_SPINNER) {
+        func_8010A624(this);
     }
 }
 
-s32 func_808003F8_chstarspinnerstar(Actor *actor, s32 event, StarSpinnerEventPayload payload)
+s32 func_808003F8_chstarspinnerstar(Actor* this, s32 msg, s32 arg2)
 {
-    switch (event) {
+    switch (msg) {
         case 0x91:
-            actor->unk64_20 = 1;
+            this->unk64_20 = TRUE;
             break;
+
         case 0x1F:
-            func_808005F8_chstarspinnerstar(actor, payload.word);
+            func_808005F8_chstarspinnerstar(this, *(s32*)&arg2);
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-// Move vertically toward start or start+1900; returns 1 on reaching the end.
-int func_80800454_chstarspinnerstar(Actor *actor, f32 dt)
+s32 func_80800454_chstarspinnerstar(Actor* this, f32 dt)
 {
-    s32 slow;
-    f32 step;
+    f32 target;
+    f32 delta;
     f32 dist;
-    f32 max_step;
-    step =
-        ((((f32 *) actor->actorData)[5] < 0.0f ? ((f32 *) actor->actorData)[1]
-                                                 : ((f32 *) actor->actorData)[1] + 1900.0f) -
-         actor->position[1]) *
-        0.05f;
-    dist = mlAbsF(step);
-    slow = flag_getValue(0x679);
-    max_step = ((f32 *) actor->actorData)[5] * (slow ? 400 : 1000) * dt;
+    f32 step;
+
+    if (STAR_DATA(this)->moveDir < 0.0f) {
+        target = STAR_DATA(this)->home[1];
+    } else {
+        target = STAR_DATA(this)->home[1] + 1900.0f;
+    }
+    delta = (target - this->position[1]) * 0.05f;
+    dist = mlAbsF(delta);
+    step = (flag_getValue(FLAG2_679_UNK) ? 400 : 1000) * STAR_DATA(this)->moveDir * dt;
     if (dist < 4.0f) {
-        step = step < 0.0f ? -4.0f : 4.0f;
-    } else if (dist > mlAbsF(max_step)) {
-        step = max_step;
-    }
-    actor->position[1] += step;
-    if (((f32 *) actor->actorData)[5] < 0.0f) {
-        if (actor->position[1] < ((f32 *) actor->actorData)[1]) {
-            ((f32 *) actor->actorData)[5] = -((f32 *) actor->actorData)[5];
-            return 1;
+        if (delta < 0.0f) {
+            delta = -4.0f;
+        } else {
+            delta = 4.0f;
         }
-    } else if (((f32 *) actor->actorData)[1] + 1900.0f < actor->position[1]) {
-        ((f32 *) actor->actorData)[5] = -((f32 *) actor->actorData)[5];
-        return 1;
+    } else if (mlAbsF(step) < dist) {
+        delta = step;
     }
-    return 0;
+    this->position[1] += delta;
+    if (STAR_DATA(this)->moveDir < 0.0f) {
+        if (this->position[1] < STAR_DATA(this)->home[1]) {
+            STAR_DATA(this)->moveDir = -STAR_DATA(this)->moveDir;
+            return TRUE;
+        }
+    } else if (STAR_DATA(this)->home[1] + 1900.0f < this->position[1]) {
+        STAR_DATA(this)->moveDir = -STAR_DATA(this)->moveDir;
+        return TRUE;
+    }
+    return FALSE;
 }
 
-void func_808005F8_chstarspinnerstar(param_0, param_1) u8 **param_0;
-s32 param_1;
+void func_808005F8_chstarspinnerstar(Actor* this, s32 arg1)
 {
-    u8 sp1F;
-    int temp_v0;
-    func_801015D0();
-    temp_v0 = func_800D731C(*(u16 *) ((s8 *) *param_0 + 0x14));
-    sp1F = temp_v0;
-    if (((temp_v0 != 0) && (flag_getValue(0xEA) == 0)) && (_glcutDll_entrypoint_20() == 0)) {
-        func_800DBE60(sp1F, 0, 0);
+    u8 sfx;
+
+    func_801015D0(this);
+    sfx = func_800D731C(this->unk0->unk14);
+    if (sfx && !flag_getValue(FLAG_0EA_MAGIC_POWER_STAR_SPINNER) && !_glcutDll_entrypoint_20()) {
+        func_800DBE60(sfx, 0, 0);
     }
 }
 
-u8 B_80800710_chstarspinnerstar[16];
-
-f32 *func_80800660_chstarspinnerstar(actor_addr)
-s32 actor_addr;
+f32* func_80800660_chstarspinnerstar(Actor* this)
 {
-    ml_vec3f_copy(B_80800710_chstarspinnerstar, (f32 *) (actor_addr + 4));
-    ((f32 *) B_80800710_chstarspinnerstar)[1] = ((f32 *) B_80800710_chstarspinnerstar)[1];
-    return (f32 *) B_80800710_chstarspinnerstar;
+    ml_vec3f_copy(B_80800710_chstarspinnerstar, this->position);
+    B_80800710_chstarspinnerstar[1] += 0.0f;
+    return B_80800710_chstarspinnerstar;
 }
-
-int D_808006B0_chstarspinnerstar[18] = {0x1BF0336,
-                                        0x7790001,
-                                        0x0,
-                                        (u32) func_8080000C_chstarspinnerstar,
-                                        (u32) func_80105834,
-                                        (u32) func_801018A4,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x4C00,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        (u32) func_80800320_chstarspinnerstar,
-                                        (u32) func_80107C2C,
-                                        -0x7FFFFBEE,
-                                        (u32) func_808003F8_chstarspinnerstar,
-                                        0x0};
-u8 D_808006F8_chstarspinnerstar[24] = {0x0, 0x13, 0x4,  0xE0, 0x0, 0xA, 0x0, 0xCC,
-                                       0x0, 0x16, 0x1B, 0x58, 0x0, 0x0, 0x0, 0x0,
-                                       0x0, 0x0,  0x0,  0x0,  0x0, 0x0, 0x0, 0x0};

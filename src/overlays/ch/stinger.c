@@ -1,282 +1,246 @@
-// The Bee's stinger projectile (actor 0x16F): flies as a homing missile, spins, hits the level
-// or another player (multiplayer), then plays an effect and removes itself.
-#include "common.h"
+#include "ch/stinger.h"
 
-extern s32 D_808007D0_chstinger[];
-extern s32 D_808007FC_chstinger[];
-extern s32 D_80800844_chstinger[];
-extern f32 rand_fBounded(f32, f32);
-extern void func_800EFA98(f32 *, f32 *, f32);
-extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
-extern void func_800BBCB8(f32 *, s32, f32, s32, void *);
-extern void func_800CB840();
-extern void func_80101FDC();
-typedef struct {
-    u8 pad_0[0x28];
-    u8 skip_update;
-} StingerLife;  // skip_update: set on entering state 2, skips one missile update
-extern void func_80109BEC(f32 *, f32, s32, s32, s32, Unk80132ED0 *);
-extern void func_800F1A88(int, f32 *);
-extern void character_getCoords(s32, f32 *);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern s32 func_800F0734(f32 *, f32 *, f32 *, f32, f32, f32 *, f32 *);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern int D_80800870_chstinger[];
-extern void _sumissilehome_entrypoint_6();
-extern void actor_mark_delete();
-extern void func_80103014();
-extern f32 time_getDelta(void);
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern s32 func_800CD820(Unk80132ED0 *, f32 *, f32 *, f32);
+#define STINGER_DATA(a) ((StingerData*)(a)->actorData)
 
-// Impact effect: sparkle burst plus two particle emitters.
-void func_80800000_chstinger(Actor *actor)
+void func_80800420_chstinger(Actor* this);
+void func_8080025C_chstinger(s32 arg0);
+s32 func_80800774_chstinger(Actor* this, s32 msg, s32 arg2);
+
+s32 D_808007D0_chstinger[11] = {0x1D09E4, 0x22004C, 0x4C0005, 0x50027, 0, 0x3200320, 0x2B004C, 0x4C000E, 0xF0028,
+    0x1BFCE0, 0xFCE00000};
+s32 D_808007FC_chstinger[18] = {0x1D09DC, 0x2CFFD8, 0x32FFD8, 0x280064, 0x280015, 0x140066, 0x20F0F0, 0xF0500022,
+    0x800099, 0x14C0199, 0x161000, 0x180000, 0x30000, 43, 0xE60100, 0x210000, 0,
+    0x11A0000};
+s32 D_80800844_chstinger[11] = {0x1D09E4, 0x150019, 0x4C0016, 0x10000022, 0xCC00CC, 0x70007, 0x270000, 0x3200000,
+    0x320002B, 0x260026, 0};
+ActorData D_80800870_chstinger = {639, 367, 0x837, 1, NULL, func_80800420_chstinger, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, func_8080025C_chstinger, func_80108ED0, 0x2C, 0,
+    NULL, func_80107C2C, {{-32768, 8192}}, func_80800774_chstinger, 0, 0};
+
+void func_80800000_chstinger(Actor* this)
 {
-    s32 emitter;
-    f32 dir[3];
-    f32 pos[3];
+    s32 handle;
+    f32 sp50[3];
+    f32 sp44[3];
 
-    if (actor->unk7C_12) {
-        emitter = func_800B5BE4(0x1B);
-        emitter = func_800BABB8(emitter, actor->position, actor->position, 1.0f,
-                                &D_808007D0_chstinger);
-        func_800EFA98(dir, (f32 *) ((u8 *) actor + 0x28), rand_fBounded(-200.0f, -400.0f));
-        func_800BA930(emitter, (s16) dir[0], (s16) dir[1], (s16) dir[2],
-                      (s16) dir[0], (s16) dir[1], (s16) dir[2]);
-        func_800BA22C(emitter, 3);
-        func_800EFA98(dir, (f32 *) ((u8 *) actor + 0x28), -25.0f);
-        ml_vec3f_sum(pos, actor->position, dir);
-        func_800BBCB8(pos, 0, 1.0f, 1, &D_80800844_chstinger);
-        ml_vec3f_add(pos, dir);
-        emitter = func_800B5BE4(8);
-        func_800BABB8(emitter, pos, NULL, 1.0f, &D_808007FC_chstinger);
+    if (this->unk7C_12)
+    {
+        handle = func_800B5BE4(0x1B);
+        handle = func_800BABB8(handle, this->position, this->position, 1.0f, D_808007D0_chstinger);
+        func_800EFA98(sp50, STINGER_DATA(this)->velocity, rand_fBounded(-200.0f, -400.0f));
+        func_800BA930((unkStruct800BA198*)handle, sp50[0], sp50[1], sp50[2], sp50[0], sp50[1], sp50[2]);
+        func_800BA22C((s32)handle, 3);
+        func_800EFA98(sp50, STINGER_DATA(this)->velocity, -25.0f);
+        ml_vec3f_sum(sp44, this->position, sp50);
+        func_800BBCB8(sp44, NULL, 1.0f, 1, D_80800844_chstinger);
+        ml_vec3f_add(sp44, sp50);
+        handle = func_800B5BE4(8);
+        func_800BABB8(handle, sp44, NULL, 1.0f, D_808007FC_chstinger);
     }
 }
 
-// State change: 2 = flying, 3 = impact (effect, then removed).
-void func_8080015C_chstinger(Actor *actor, s32 new_state)
+void func_8080015C_chstinger(Actor* this, s32 state)
 {
-    StingerLife *life;
-    s32 state;
-    life = actor_getAdditionalMem(actor, 0);
-    if (new_state != actor->unk70_10) {
-        func_80101FDC(actor, new_state);
-        state = actor->unk70_10;
-        switch (state) {
+    StingerMem* local;
+
+    local = actor_getAdditionalMem(this, 0);
+    if (state != this->unk70_10)
+    {
+        func_80101FDC(this, state);
+        switch (this->unk70_10)
+        {
             case 2:
-                life->skip_update = 1;
+                local->unk28 = TRUE;
                 break;
+
             case 3:
-                func_800CB840(4, actor);
-                func_80109BEC(actor->position, 120.0f, 2, 0, 0, actor->unk0);
+                func_800CB840(4, (s32)this);
+                func_80109BEC(this->position, 120.0f, 2, 0, 0, this->unk0);
                 func_800CB870();
-                func_80800000_chstinger(actor);
+                func_80800000_chstinger(this);
+                break;
         }
     }
 }
 
-// Orients the stinger along its flight direction.
-void func_80800218_chstinger(s32 actor)
+void func_80800218_chstinger(Actor* this)
 {
     f32 angles[2];
-    func_800F1A88(actor + 0x28, angles);
-    *(f32 *) (actor + 0x44) = -angles[0];
-    *(f32 *) (actor + 0x48) = angles[1];
+
+    func_800F1A88(STINGER_DATA(this)->velocity, angles);
+    this->rotation[0] = -angles[0];
+    this->rotation[1] = angles[1];
 }
 
-void func_8080025C_chstinger(s32 actor)
-{
-}
+void func_8080025C_chstinger(s32 arg0) {}
 
-// Finds the nearest other player inside the cone in front of the stinger.
-// Returns the player index or -1; out_dir gets the direction to them.
-s32 func_80800264_chstinger(Actor *actor, f32 *out_dir)
+s32 func_80800264_chstinger(Actor* this, f32 target[3])
 {
-    f32 best_dist;
-    f32 dist;
-    s32 i;
-    s32 best_player;
-    f32 dir[3];
-    u8 *life;
-    f32 *origin;
+    StingerMem* local;
+    f32* prev;
     s32 owner;
-    s32 hit;
-    f32 player_pos[3];
-    life = actor_getAdditionalMem(actor, 0);
-    best_dist = 0.0f;
-    origin = (f32 *) (life + 0x18);
-    best_player = -1;
-    owner = *(s8 *) life;
-    for (i = 0; i < character_getMaxCharacters(); i++) {
-        if (func_800F6438(i) && i != owner) {
-            character_getCoords(i, player_pos);
-            dist = ml_vec3f_distance_sq(player_pos, origin);
-            if (best_player < 0 || dist < best_dist) {
-                hit = func_800F0734(origin, actor->position, player_pos, 55.0f, 120.0f, dir,
-                                        dir);
-                if (hit) {
-                    best_player = i;
-                    best_dist = dist;
-                    ml_vec3f_copy(out_dir, dir);
+    s32 best;
+    f32 hit[3];
+    s32 i;
+    f32 bestDist;
+    f32 dist;
+    s32 pad;
+    f32 coords[3];
+
+    local = actor_getAdditionalMem(this, 0);
+    bestDist = 0.0f;
+    prev = local->unk18;
+    best = -1;
+    owner = local->missile.unk0;
+    for (i = 0; i < character_getMaxCharacters(); i++)
+    {
+        if (func_800F6438(i) && i != owner)
+        {
+            character_getCoords(i, coords);
+            dist = ml_vec3f_distance_sq(coords, prev);
+            if (best < 0 || dist < bestDist)
+            {
+                if (func_800F0734(prev, this->position, coords, 55.0f, 120.0f, hit, hit))
+                {
+                    best = i;
+                    bestDist = dist;
+                    ml_vec3f_copy(target, hit);
                 }
             }
         }
     }
-    return best_player;
+    return best;
 }
 
-// Multiplayer hit check: damages the targeted player.
-s32 func_808003B0_chstinger(s32 actor)
+s32 func_808003B0_chstinger(Actor* this)
 {
-    f32 dir[3];
-    s32 target;
-    s32 found;
-    if (func_800EA068(0x4000) != 0) {
-        found = func_80800264_chstinger(actor, dir);
-        target = found;
-        if (found >= 0) {
-            func_800F7A7C(target, *(s8 *) ((char *) actor_getAdditionalMem(actor, 0) + 0x0), 1, 3,
-                          dir);
-            return 1;
+    f32 target[3];
+    s32 player;
+
+    if (func_800EA068(0x4000))
+    {
+        player = func_80800264_chstinger(this, target);
+        if (player >= 0)
+        {
+            func_800F7A7C(player, ((StingerMem*)actor_getAdditionalMem(this, 0))->missile.unk0, 1, 3, target);
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_80800420_chstinger(Actor *actor)
+void func_80800420_chstinger(Actor* this)
 {
-    f32 age;
+    f32 timer;
     f32 dt;
-    s32 hit_level;
-    s32 move_result;
-    s32 hit_player;
-    u8 *life;
+    Unk80132ED0* other;
+    s32 hits;
+    StingerMem* local;
+    s32 hit;
 
-    life = actor_getAdditionalMem(actor, 0);
-    age = *(f32 *) (life + 0x14);
+    local = actor_getAdditionalMem(this, 0);
+    timer = local->unk14;
     dt = time_getDelta();
-    switch (actor->unk70_10) {
+    switch (this->unk70_10)
+    {
         case 2:
-            if (life[0x28]) {
-                life[0x28] = 0;
-                move_result = 0;
-            } else {
-                _sumissilehome_entrypoint_6(actor, life);
-                move_result = func_8010B990(actor, 0x100004);
+            if (local->unk28)
+            {
+                local->unk28 = FALSE;
+                hits = 0;
             }
-            if (move_result == 0x20)
-                func_8010AA78(actor->position);
-            func_80800218_chstinger(actor);
-            actor->rotation[2] = ml_normalizeAngle_f(actor->rotation[2] + dt * 1200.0f);
-            func_80103014(actor);
-            actor_enableCollision(actor);
-            func_800CB840(4, actor);
-            hit_level =
-                func_800CD820(actor->unk0, (f32 *) (life + 0x18), actor->position, 80.0f);
+            else
+            {
+                _sumissilehome_entrypoint_6(this, &local->missile);
+                hits = func_8010B990(this, 0x100004);
+            }
+            if (hits == 0x20)
+            {
+                func_8010AA78(this->position);
+            }
+            func_80800218_chstinger(this);
+            this->rotation[2] = ml_normalizeAngle_f(this->rotation[2] + dt * 1200.0f);
+            func_80103014(this);
+            actor_enableCollision(this);
+            func_800CB840(4, (s32)this);
+            other = func_800CD820(this->unk0, local->unk18, this->position, 80.0f);
             func_800CB870();
-            actor_disableCollision(actor);
-            // Matching: redundant comparison needed for the match.
-            if (move_result == 0x20 || (hit_level != 0) != 0 || *(f32 *) (life + 0x24) > 5000.0f) {
-                func_8080015C_chstinger(actor, 3);
+            actor_disableCollision(this);
+            hit = other != NULL;
+            if (hits == 0x20 || hit || 5000.0f < local->unk24)
+            {
+                func_8080015C_chstinger(this, 3);
             }
-            hit_player = func_808003B0_chstinger(actor);
-            if (hit_player)
-                func_8080015C_chstinger(actor, 3);
+            if (func_808003B0_chstinger(this))
+            {
+                func_8080015C_chstinger(this, 3);
+            }
             break;
+
         case 3:
-            actor_mark_delete(actor);
+            actor_mark_delete(this);
+            break;
     }
-    *(f32 *) (life + 0x14) = age + dt;
-    *(f32 *) (life + 0x24) += ml_vec3f_distance(actor->position, (f32 *) (life + 0x18));
-    ml_vec3f_copy((f32 *) (life + 0x18), actor->position);
+    local->unk14 = timer + dt;
+    local->unk24 += ml_vec3f_distance(this->position, local->unk18);
+    ml_vec3f_copy(local->unk18, this->position);
 }
 
-s32 chstinger_entrypoint_0(s32 spawn_pos, s32 origin, s32 direction, s32 unk_3, s32 unk_4)
+Unk80132ED0* chstinger_entrypoint_0(f32 position[3], f32 arg1[3], f32 velocity[3], f32 arg3, s32 arg4)
 {
-    u8 *actor;
+    Actor* actor;
     f32 offset[3];
-    f32 hit_pos[3];
-    u8 *life;
-    f32 push[3];
+    f32 sp34[3];
+    StingerMem* local;
+    f32 diff[3];
 
-    func_800EFA98(offset, direction, 3e+01f);
-    ml_vec3f_add(spawn_pos, offset);
-    if (func_800C6A7C(origin, spawn_pos, hit_pos, 0x20020) != 0) {
-        ml_getdiff_vec3f(push, origin, spawn_pos);
-        ml_vec3f_set_length(push, 0x3F800000);
-        ml_vec3f_add(spawn_pos, push);
+    func_800EFA98(offset, velocity, 30.0f);
+    ml_vec3f_add(position, offset);
+    if (func_800C6A7C(arg1, position, sp34, 0x20020))
+    {
+        ml_getdiff_vec3f(diff, arg1, position);
+        ml_vec3f_set_length(diff, 1.0f);
+        ml_vec3f_add(position, diff);
     }
-    actor = func_80108474(0x16F, spawn_pos, 0);
-    life = actor_getAdditionalMem(actor, 0);
-    *(f32 *) ((s8 *) actor + 0x34) = 0.0f;
-    ml_vec3f_copy(actor + 0x28, direction);
+    actor = func_80108474(0x16F, position, 0);
+    local = actor_getAdditionalMem(actor, 0);
+    STINGER_DATA(actor)->unk1C = 0.0f;
+    ml_vec3f_copy(STINGER_DATA(actor)->velocity, velocity);
     func_80800218_chstinger(actor);
-    *(f32 *) ((s8 *) life + 0x24) = 0.0f;
-    ml_vec3f_copy(life + 0x18, spawn_pos);
-    *(f32 *) ((s8 *) life + 0x14) = 0.0f;
+    local->unk24 = 0.0f;
+    ml_vec3f_copy(local->unk18, position);
+    local->unk14 = 0.0f;
     actor_disableCollision(actor);
-    _sumissilehome_entrypoint_0(actor, life);
-    _sumissilehome_entrypoint_3(actor, life, unk_4);
-    if (func_800EA068(0x20) != 0) {
-        _sumissilehome_entrypoint_4(actor, life, 1);
-    } else {
-        _sumissilehome_entrypoint_1(actor, life, -1);
+    _sumissilehome_entrypoint_0(actor, &local->missile);
+    _sumissilehome_entrypoint_3(actor, &local->missile, arg4);
+    if (func_800EA068(0x20))
+    {
+        _sumissilehome_entrypoint_4(actor, &local->missile, 1);
     }
-    _sumissilehome_entrypoint_5(actor, life, 0x458CA000, 0x44960000);
+    else
+    {
+        _sumissilehome_entrypoint_1(actor, &local->missile, -1);
+    }
+    _sumissilehome_entrypoint_5(actor, &local->missile, 4500.0f, 1200.0f);
     func_8080015C_chstinger(actor, 2);
-    return *(s32 *) ((s8 *) actor + 0);
+    return actor->unk0;
 }
 
-s32 func_80800774_chstinger(Actor *this, s32 msg, s32 unk_2)
+s32 func_80800774_chstinger(Actor* this, s32 msg, s32 arg2)
 {
-    Actor *target;
-    if (msg == 0x95) {
-        // Matching: extra temporary needed for the match.
-        target = this;
-        func_80109EEC(target, 16);
-    } else {
-        return 0;
+    switch (msg)
+    {
+        case EVENT_95_ACTOR_SPAWNED:
+            func_80109EEC(this, 0x10);
+            break;
+
+        default:
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-int chstinger_entrypoint_1()
+ActorData* chstinger_entrypoint_1()
 {
-    return (int) &D_80800870_chstinger;
+    return &D_80800870_chstinger;
 }
-
-// TU-NOTE: the data tables below are defined in this file so IDO schedules the functions they point to correctly.
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-s32 D_808007D0_chstinger[11] = {0x1D09E4, 0x22004C, 0x4C0005, 0x50027,  0x0,       0x3200320,
-                                0x2B004C, 0x4C000E, 0xF0028,  0x1BFCE0, -0x3200000};
-s32 D_808007FC_chstinger[18] = {0x1D09DC, 0x2CFFD8,   0x32FFD8, 0x280064,  0x280015, 0x140066,
-                                0x20F0F0, -0xFAFFFDE, 0x800099, 0x14C0199, 0x161000, 0x180000,
-                                0x30000,  0x2B,       0xE60100, 0x210000,  0x0,      0x11A0000};
-s32 D_80800844_chstinger[11] = {0x1D09E4, 0x150019,  0x4C0016,  0x10000022, 0xCC00CC, 0x70007,
-                                0x270000, 0x3200000, 0x320002B, 0x260026,   0x0};
-int D_80800870_chstinger[20] = {0x27F016F,
-                                0x8370001,
-                                0x0,
-                                (u32) func_80800420_chstinger,
-                                (u32) func_80105834,
-                                (u32) func_80101870,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x4,
-                                (u32) func_8080025C_chstinger,
-                                (u32) func_80108ED0,
-                                0x2C0000,
-                                0x0,
-                                (u32) func_80107C2C,
-                                -0x7FFFE000,
-                                (u32) func_80800774_chstinger,
-                                0x0,
-                                0x0,
-                                0x0};

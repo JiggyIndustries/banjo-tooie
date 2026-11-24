@@ -1,5 +1,3 @@
-// Level music theme controller: picks a track variation (channel mask, BPM) from the map zone,
-// section and progress flags, runs aux music tracks and ambient loops, and tracks volume ducks.
 #include "core2/1ED68A0.h"
 
 // Per-slot fade time recorded when the aux track started.
@@ -17,18 +15,6 @@ extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern s32 position_isWithinRangeOf(void *, f32, void *);
 extern s32 _gcmapsects_entrypoint_7(void *);
 extern f32 time_getDelta(void);
-extern s32 D_80123F68[];
-extern s32 D_80124004[];
-extern s32 D_8012401C[];
-extern s32 D_80124028[];
-extern s32 D_80124034[];
-extern s32 D_80124040[];
-extern s32 D_801241D8[];
-extern f32 D_801241E4[4];
-extern f32 D_801241F4[3];
-extern f32 D_80124200[3];
-extern f32 D_8012420C[3];
-extern f32 D_80124218[3];
 extern s8 D_801359D1;
 extern u8 D_80135A1E;
 extern f32 D_80135A44;
@@ -37,7 +23,6 @@ typedef struct {
     s32 unk4;
 } E_FDBB8;
 extern u8 D_80135A00;
-extern E_FDBB8 D_80124224[];
 typedef struct {
     u8 pad0[0x18];
     u8 unk18;
@@ -65,13 +50,6 @@ typedef struct {
     s32 local_0[2];
     s16 local_1[2];
 } FDC58Entry;
-extern FDC58Entry D_80123E84[];
-extern FDC58Entry D_80123FC8[];
-extern FDC58Entry D_80124064[];
-extern FDC58Entry D_801241CC;
-extern FDC58Entry D_8012419C[];
-extern FDC58Entry D_80124010;
-extern FDC58Entry D_80124124[];
 // Entry selected this frame, and the entry last applied to the tracks.
 extern FDC58Entry *D_80135A04;
 extern FDC58Entry *D_80135A08;
@@ -102,10 +80,7 @@ typedef struct {
     s16 local_5[2];
     u8 local_6[0x16];
 } local_type;
-// Volume-duck request counters, one per category (defined here).
-u8 D_80135A10[14];
 extern u8 D_801359D6;
-
 extern s16 D_801359E2;
 void _cothemedll_entrypoint_3(void *, s32);
 s16 _cothemedll_entrypoint_1(s32);
@@ -114,9 +89,6 @@ extern s8 D_801359CF;
 extern u8 D_801359D8;
 extern s16 D_801359CA;
 extern s16 D_801359E4;
-extern s32 D_801242DC[];
-extern s32 D_80123E60;
-extern f32 D_80124314[][2];
 extern f32 D_80135A0C[1];
 extern s32 func_80017764(s32);
 extern s32 func_800FC4B0(s32, s32, s32, f32);
@@ -143,7 +115,6 @@ typedef struct {
     f32 field_4;
 } AudioRecord;
 extern s16 D_80123E5E[][4];
-extern AudioRecord D_80123E64[];
 extern s32 map_getCurrent(void);
 extern void func_800C3648(u8, s32);
 extern void func_800C3058(u8, s32);
@@ -158,7 +129,79 @@ extern void func_800C368C(u8, s32);
 extern void func_800C33DC(u8, s32);
 extern void func_800C3BDC(u8);
 void func_800FE914();
-void func_800FEDC4(s32 slot, s32 sound_id, f32 volume, f32 fade_time);
+
+void func_800FED0C(u32 id, u32 delta);
+void func_800FCFB0(s32 slot, s32 track_id, u8 *entry, s32 variant, f32 fade_time);
+void func_800FD2A0(u8 *pos, s32 variant);
+void func_800FDBB8(s32 variant);
+void func_800FDC58(s32 variant);
+void func_800FE614(void);
+void func_800FE6F8(long enable);
+s32 func_800FE7A8(s32 track_id);
+int func_800FE820(f32 speed);
+int func_800FEC28(s32 request);
+
+// Volume-duck request counters, one per category (defined here).
+u8 D_80135A10[14];
+// TU-NOTE: the .data of this file (formerly asm/data/core2/1ED68A0.data.s) is defined here in C; values come from the ROM.
+// TU-NOTE: D_80123E5E is a linker symbol (undefined_syms.us.txt) at D_80123E50 + 0xE.
+// TU-NOTE: the externs D_80123F68, D_80123FC8, D_80124004, D_8012401C, D_80124028, D_80124034, D_80124040, D_80124064,
+// D_80124124, D_8012419C and D_801241D8 are declared as arrays over the objects below (same addresses); uses are written NAME[0].
+u32 D_80123E50[4] = {0x0, 0x0, 0x0, 0x0};
+s32 D_80123E60 = 0x0;
+AudioRecord D_80123E64[4] = {0x486, 0x32C8, 0.6f, 0x66A, 0x2710, 1.0f,
+                             0x669, 0x2710, 1.0f, 0x616, 0x61A8, 0.5f};
+FDC58Entry D_80123E84[19] = {
+    -0x1,        -0x1,  -0x1, -0x1, 0x63FF,      0x1C00, 0x50, 0x50, 0x1FE0000,  0x1C00, 0x50, 0x50,
+    0x73FF,      0xC00, 0x78, 0x69, 0x41C00000,  0x0,    0x78, 0x69, 0x41C00000, 0x0,    0x78, 0x69,
+    -0x41E00000, 0x0,   0x5F, 0x69, 0x401D0000,  0x0,    0x78, 0x69, 0x401F0000, 0x0,    0x78, 0x69,
+    0x73DF,      0x0,   0x78, 0x69, 0xE108,      0x0,    0x78, 0x69, 0x4FF,      0x300,  0x82, 0x64,
+    0x7FF0000,   0x300, 0x64, 0x64, 0x7C610000,  0x300,  0x5A, 0x64, 0x7EF0000,  0x0,    0x64, 0x64,
+    0x113800,    0x0,   0x64, 0x64, -0x7FA00000, 0x0,    0x6E, 0x64, 0xC090,     0x0,    0x75, 0x64,
+    0x0,         0x0,   0x82, 0x64};
+s32 D_80123F68[24] = {0xFF,      0x0,       0xB400B4, 0x1F00,     0x0, 0xA500B4,
+                      0x1FF0000, 0x1FF0000, 0xAA00AA, -0x1F80000, 0x0, 0xB400B4,
+                      0x60FF,    0x0,       0xB400B4, 0x13F0000,  0x0, 0xAA00B4,
+                      0x72,      0x0,       0xB400B4, 0x30098050, 0x0, 0xB400B4};
+FDC58Entry D_80123FC8[5] = {0x0,  0x0,  0xB4,  0xB4,   0xE00, 0x0,  0xA5,     0xB4, 0xCFF, 0x3000,
+                            0x64, 0x5F, 0xFFF, 0x3000, 0x64,  0x5F, 0x3F0000, 0x0,  0x5C,  0x5C};
+s32 D_80124004[3] = {0x3F80000, 0x60000, 0x640064};
+FDC58Entry D_80124010 = {0x0, 0x0, 0x5F, 0x5F};
+s32 D_8012401C[3] = {0x0, 0xFE, 0x5F006E};
+s32 D_80124028[3] = {0x0, 0x1F00, 0x5F0064};
+s32 D_80124034[3] = {0x0, 0xE001, 0x5F0064};
+s32 D_80124040[9] = {-0x1FF0000, 0x70000,  0x640064, 0xC1FF,  0x600,
+                     0x96008F,   0x7F0000, 0x600,    0x8F008F};
+FDC58Entry D_80124064[16] = {0xD000,     0x0,      0x96, 0x8F, 0x3F,      0xF00000, 0x8E, 0x8E,
+                             0x1FD0,     0xF00000, 0x89, 0x89, 0xFE040,   0xF00000, 0x82, 0x82,
+                             0xFFF,      0x40000,  0x66, 0x5F, 0x2FE40,   0x40000,  0x5F, 0x5F,
+                             0x2FE40,    0x40000,  0x5F, 0x5F, 0xFF90000, 0x40000,  0x66, 0x5F,
+                             -0x26E0000, 0x40000,  0x5F, 0x5F, -0x1,      -0x1,     0x50, 0x50,
+                             0x7FE,      0x1800,   0x7D, 0x74, 0xE001,    0x1800,   0x74, 0x74,
+                             0x3F0000,   0x1800,   0x74, 0x74, 0x3C80000, 0x1800,   0x74, 0x74,
+                             0x1C080000, 0x1800,   0x74, 0x74, 0x41FE,    -0x1,     0x69, 0x69};
+FDC58Entry D_80124124[10] = {0x601,    -0x1, 0x66, 0x66, 0x80FE,    -0x1, 0x73, 0x73,
+                             0xF00,    -0x1, 0x73, 0x73, 0x7F,      0x80, 0x66, 0x66,
+                             0x1F00,   0x80, 0x66, 0x66, 0xE000,    0x80, 0x66, 0x66,
+                             0x70000,  0x80, 0x66, 0x66, 0x1C0000,  0x80, 0x66, 0x66,
+                             0xE00000, 0x80, 0x66, 0x66, 0x3000A00, 0x80, 0x66, 0x66};
+FDC58Entry D_8012419C[4] = {0xC040000,   0x80, 0x66, 0x66, 0x30800000, 0x80, 0x66, 0x66,
+                            -0x20000000, 0x80, 0x66, 0x66, -0x1,       -0x1, 0x7D, 0x7D};
+FDC58Entry D_801241CC = {0xB000, -0x1, 0x4B, 0x69};
+s32 D_801241D8[3] = {0xE060, -0x1, 0x5A0069};
+f32 D_801241E4[4] = {3.25e+03f, 6.75e+03f, 7e+02f, 9.3e+03f};
+f32 D_801241F4[3] = {-6326.0f, 7e+02f, -6.1e+03f};
+f32 D_80124200[3] = {0.0f, 5.3e+03f, 2.1e+03f};
+f32 D_8012420C[3] = {5.98e+03f, 1.5e+03f, 1.53e+03f};
+f32 D_80124218[3] = {0.0f, 0.0f, 0.0f};
+E_FDBB8 D_80124224[23] = {-0x1, -0x1, 0x2, 0x54, 0x1, 0x38, 0x1, 0x48, 0x1, 0x4C, 0x1, 0x3B,
+                          0x1,  0x4E, 0x1, 0x63, 0x1, 0x56, 0x1, 0x56, 0x1, 0x61, 0x1, 0x55,
+                          0x1,  0x49, 0x1, 0x3D, 0x2, 0x43, 0x1, 0x84, 0x2, 0x43, 0x1, 0x49,
+                          0x1,  0x5B, 0x1, 0x76, 0x1, 0x7A, 0x1, 0x42, 0x2, 0x7C};
+s32 D_801242DC[14] = {0x2710, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x3A98, 0x0, 0x0, 0x0, 0x0, 0xFA0, 0x0};
+f32 D_80124314[15][2] = {0.5f,  0.5f,  1.75f, 1.75f, 1.75f, 1.75f, 1.75f, 1.75f, 0.0f, 0.25f,
+                         1.75f, 1.75f, 0.5f,  0.5f,  0.5f,  0.5f,  0.5f,  0.5f,  0.5f, 0.5f,
+                         0.5f,  0.5f,  1.75f, 1.75f, 0.0f,  0.05f, 0.0f,  0.05f, 0.0f, 0.0f};
 
 // Theme state: zone/section track variations, aux track slots, ambient loops, duck requests, fades.
 // Applies the entry to track_id in aux slot, starting the track if the slot is empty.
@@ -787,7 +830,7 @@ void func_800FE8AC()
     D_801359D8 = 1;
 }
 
-int func_800FE8BC(unsigned long param_0, s32 param_1)
+int func_800FE8BC_impl(unsigned long param_0, s32 param_1)
 {
     u32 unk_0;
     // Matching: the `| 0` copies are needed for the match.
@@ -795,7 +838,7 @@ int func_800FE8BC(unsigned long param_0, s32 param_1)
     _cothemedll_entrypoint_5(&D_801359C0, unk_0, param_1 | 0);
 }
 
-int func_800FE8EC(s32 param_0)
+int func_800FE8EC_impl(s32 param_0)
 {
     s32 unk_0;
     // Matching: the `| 0` copy is needed for the match.
@@ -956,12 +999,12 @@ void func_800FED0C(u32 id, u32 delta)
     D_80123E60 = 1;
 }
 
-void func_800FED70(s32 id)
+void func_800FED70(s32 arg0)
 {
-    func_800FED0C(id, 1);
+    func_800FED0C(arg0,1);
 }
 
-int func_800FED90(s32 id)
+int func_800FED90_impl(s32 id)
 {
     int i;
     func_800FED0C(id, -1);
@@ -1017,7 +1060,7 @@ void func_800FEF94(s32 unused, s32 index, s32 variant, s32 *mask, s16 *bpm)
     *bpm = *(s16 *) ((s8 *) entry + 8);
 }
 
-func_800FF000(s32 enable)
+func_800FF000_impl(s32 enable)
 {
     *(u8 *) ((char *) (u8 *) &D_801359C0 + 0x13) = enable;
     *(f32 *) ((char *) (u8 *) &D_801359C0 + 0x0) = 0.2f;
@@ -1030,7 +1073,7 @@ void func_800FF01C(f32 volume)
     D_801359C0.f = volume;
 }
 
-int func_800FF038(s32 param_0)
+int func_800FF038_impl(s32 param_0)
 {
     s32 unk_0;
     // Matching: the `| 0` copy is needed for the match.
@@ -1155,63 +1198,3 @@ f32 func_800FF060(f32 distance, f32 *velocity, f32 accel, f32 decel, f32 max_spe
     *velocity = (f32) dir * new_speed;
     return (((brake_dist + accel_dist) + cruise_dist) + decel_dist) * (f32) dir;
 }
-
-// TU-NOTE: the .data of this file (formerly asm/data/core2/1ED68A0.data.s) is defined here in C; values come from the ROM.
-// TU-NOTE: D_80123E5E is a linker symbol (undefined_syms.us.txt) at D_80123E50 + 0xE.
-// TU-NOTE: the externs D_80123F68, D_80123FC8, D_80124004, D_8012401C, D_80124028, D_80124034, D_80124040, D_80124064,
-// D_80124124, D_8012419C and D_801241D8 are declared as arrays over the objects below (same addresses); uses are written NAME[0].
-u32 D_80123E50[4] = {0x0, 0x0, 0x0, 0x0};
-s32 D_80123E60 = 0x0;
-AudioRecord D_80123E64[4] = {0x486, 0x32C8, 0.6f, 0x66A, 0x2710, 1.0f,
-                             0x669, 0x2710, 1.0f, 0x616, 0x61A8, 0.5f};
-FDC58Entry D_80123E84[19] = {
-    -0x1,        -0x1,  -0x1, -0x1, 0x63FF,      0x1C00, 0x50, 0x50, 0x1FE0000,  0x1C00, 0x50, 0x50,
-    0x73FF,      0xC00, 0x78, 0x69, 0x41C00000,  0x0,    0x78, 0x69, 0x41C00000, 0x0,    0x78, 0x69,
-    -0x41E00000, 0x0,   0x5F, 0x69, 0x401D0000,  0x0,    0x78, 0x69, 0x401F0000, 0x0,    0x78, 0x69,
-    0x73DF,      0x0,   0x78, 0x69, 0xE108,      0x0,    0x78, 0x69, 0x4FF,      0x300,  0x82, 0x64,
-    0x7FF0000,   0x300, 0x64, 0x64, 0x7C610000,  0x300,  0x5A, 0x64, 0x7EF0000,  0x0,    0x64, 0x64,
-    0x113800,    0x0,   0x64, 0x64, -0x7FA00000, 0x0,    0x6E, 0x64, 0xC090,     0x0,    0x75, 0x64,
-    0x0,         0x0,   0x82, 0x64};
-s32 D_80123F68[24] = {0xFF,      0x0,       0xB400B4, 0x1F00,     0x0, 0xA500B4,
-                      0x1FF0000, 0x1FF0000, 0xAA00AA, -0x1F80000, 0x0, 0xB400B4,
-                      0x60FF,    0x0,       0xB400B4, 0x13F0000,  0x0, 0xAA00B4,
-                      0x72,      0x0,       0xB400B4, 0x30098050, 0x0, 0xB400B4};
-FDC58Entry D_80123FC8[5] = {0x0,  0x0,  0xB4,  0xB4,   0xE00, 0x0,  0xA5,     0xB4, 0xCFF, 0x3000,
-                            0x64, 0x5F, 0xFFF, 0x3000, 0x64,  0x5F, 0x3F0000, 0x0,  0x5C,  0x5C};
-s32 D_80124004[3] = {0x3F80000, 0x60000, 0x640064};
-FDC58Entry D_80124010 = {0x0, 0x0, 0x5F, 0x5F};
-s32 D_8012401C[3] = {0x0, 0xFE, 0x5F006E};
-s32 D_80124028[3] = {0x0, 0x1F00, 0x5F0064};
-s32 D_80124034[3] = {0x0, 0xE001, 0x5F0064};
-s32 D_80124040[9] = {-0x1FF0000, 0x70000,  0x640064, 0xC1FF,  0x600,
-                     0x96008F,   0x7F0000, 0x600,    0x8F008F};
-FDC58Entry D_80124064[16] = {0xD000,     0x0,      0x96, 0x8F, 0x3F,      0xF00000, 0x8E, 0x8E,
-                             0x1FD0,     0xF00000, 0x89, 0x89, 0xFE040,   0xF00000, 0x82, 0x82,
-                             0xFFF,      0x40000,  0x66, 0x5F, 0x2FE40,   0x40000,  0x5F, 0x5F,
-                             0x2FE40,    0x40000,  0x5F, 0x5F, 0xFF90000, 0x40000,  0x66, 0x5F,
-                             -0x26E0000, 0x40000,  0x5F, 0x5F, -0x1,      -0x1,     0x50, 0x50,
-                             0x7FE,      0x1800,   0x7D, 0x74, 0xE001,    0x1800,   0x74, 0x74,
-                             0x3F0000,   0x1800,   0x74, 0x74, 0x3C80000, 0x1800,   0x74, 0x74,
-                             0x1C080000, 0x1800,   0x74, 0x74, 0x41FE,    -0x1,     0x69, 0x69};
-FDC58Entry D_80124124[10] = {0x601,    -0x1, 0x66, 0x66, 0x80FE,    -0x1, 0x73, 0x73,
-                             0xF00,    -0x1, 0x73, 0x73, 0x7F,      0x80, 0x66, 0x66,
-                             0x1F00,   0x80, 0x66, 0x66, 0xE000,    0x80, 0x66, 0x66,
-                             0x70000,  0x80, 0x66, 0x66, 0x1C0000,  0x80, 0x66, 0x66,
-                             0xE00000, 0x80, 0x66, 0x66, 0x3000A00, 0x80, 0x66, 0x66};
-FDC58Entry D_8012419C[4] = {0xC040000,   0x80, 0x66, 0x66, 0x30800000, 0x80, 0x66, 0x66,
-                            -0x20000000, 0x80, 0x66, 0x66, -0x1,       -0x1, 0x7D, 0x7D};
-FDC58Entry D_801241CC = {0xB000, -0x1, 0x4B, 0x69};
-s32 D_801241D8[3] = {0xE060, -0x1, 0x5A0069};
-f32 D_801241E4[4] = {3.25e+03f, 6.75e+03f, 7e+02f, 9.3e+03f};
-f32 D_801241F4[3] = {-6326.0f, 7e+02f, -6.1e+03f};
-f32 D_80124200[3] = {0.0f, 5.3e+03f, 2.1e+03f};
-f32 D_8012420C[3] = {5.98e+03f, 1.5e+03f, 1.53e+03f};
-f32 D_80124218[3] = {0.0f, 0.0f, 0.0f};
-E_FDBB8 D_80124224[23] = {-0x1, -0x1, 0x2, 0x54, 0x1, 0x38, 0x1, 0x48, 0x1, 0x4C, 0x1, 0x3B,
-                          0x1,  0x4E, 0x1, 0x63, 0x1, 0x56, 0x1, 0x56, 0x1, 0x61, 0x1, 0x55,
-                          0x1,  0x49, 0x1, 0x3D, 0x2, 0x43, 0x1, 0x84, 0x2, 0x43, 0x1, 0x49,
-                          0x1,  0x5B, 0x1, 0x76, 0x1, 0x7A, 0x1, 0x42, 0x2, 0x7C};
-s32 D_801242DC[14] = {0x2710, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x3A98, 0x0, 0x0, 0x0, 0x0, 0xFA0, 0x0};
-f32 D_80124314[15][2] = {0.5f,  0.5f,  1.75f, 1.75f, 1.75f, 1.75f, 1.75f, 1.75f, 0.0f, 0.25f,
-                         1.75f, 1.75f, 0.5f,  0.5f,  0.5f,  0.5f,  0.5f,  0.5f,  0.5f, 0.5f,
-                         0.5f,  0.5f,  1.75f, 1.75f, 0.0f,  0.05f, 0.0f,  0.05f, 0.0f, 0.0f};

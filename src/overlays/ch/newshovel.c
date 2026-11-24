@@ -1,476 +1,38 @@
-// Possibly a hopping "shovel" enemy: waits at home, notices the player and hops toward them in
-// parabolic jumps with dust and thud, then hops back home. Can also be steered in multiplayer.
-#include "common.h"
+#include "ch/newshovel.h"
 
-extern int D_80800FB4_chnewshovel[];
-extern u8 D_80801024_chnewshovel[];
-extern u8 D_80801018_chnewshovel[];
-extern u8 D_80801008_chnewshovel[];
 typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_1 : 2;
-    u32 disabled : 1;
-    u32 pad_2 : 29;
-} ShovelFlags;
+    /* 0x00 */ f32 target[3];
+    /* 0x0C */ f32 speed;
+    /* 0x10 */ f32 velocity[3];
+    /* 0x1C */ f32 gravity;
+} NewShovelData;
+
 typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_1 : 2;
-    u32 joy_controlled : 1;
-    u32 pad_2 : 29;
-} ShovelActorFlags;
-extern f32 _subaddiejoy_entrypoint_9(Actor *, f32 *, s32);
-extern f32 func_80102D78(Actor *, f32 *);
-extern void func_80102BF8(Actor *, f32, f32, f32);
-extern s32 func_8010C3A8(Actor *, s32, f32);
-extern void _subaddierouteDll_entrypoint_7(Actor *, void *, f32, f32, f32, s32);
-typedef struct {
-    u8 pad_0[0x64];
-    u32 : 2;
-    u32 joy_controlled : 1;
-    u32 : 29;
-} ShovelFlags1274;
-typedef struct {
-    u8 pad_0[0x10];
-    s16 unk_10;
-} ShovelState1274;
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern s32 D_80801064_chnewshovel[];
-extern void func_800C4B7C(s32);
-extern void _subaddieaudioquick_entrypoint_2();
-extern s32 rand_percentChance(f32);
-extern u8 D_80801074_chnewshovel[];
-extern void *func_800B53A4(s32);
-extern void *func_800BABB8(void *, f32 *, f32 *, f32, void *);
-extern u32 D_808010B0_chnewshovel[];
-typedef struct {
-    u8 pad_0[0x78];
-    u32 pad_1 : 29;
-    u32 unk_78 : 1;
-    u32 pad_2 : 2;
-} Mass64NewShovelFlags;
-extern u8 D_80800FFC_chnewshovel[];
-extern void _suexpression_entrypoint_14(void *, f32, f32);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern f32 func_80101F24(Actor *);
-extern f32 func_800F3780(f32, void *, s32);
-extern u8 D_80801034_chnewshovel[];
-extern u8 D_8080104C_chnewshovel[];
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-void func_80800CC4_chnewshovel();
-void func_80800D18_chnewshovel();
-int func_808006B0_chnewshovel();
-s32 func_808007F8_chnewshovel();
-s32 func_80800930_chnewshovel();
-s32 func_80800B5C_chnewshovel();
-s32 func_80800C58_chnewshovel();
-extern void func_801018A4(), func_80102EC0(), func_80107C2C(), func_80108ED0(),
-    func_8080004C_chnewshovel(), func_80800310_chnewshovel();
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ s16 unkC;
+    /* 0x0E */ u8 padE[2];
+    /* 0x10 */ s16 unk10;
+} NewShovelMem;
 
-int chnewshovel_entrypoint_0()
-{
-    return (int) &D_80800FB4_chnewshovel;
-}
+#define NEWSHOVEL_DATA(a) ((NewShovelData*)(a)->actorData)
 
-s32 func_8080000C_chnewshovel(actor)
-s32 actor;
-{
-    s32 state = actor_getAdditionalMem(actor, 0);
-    _subaddierouteDll_entrypoint_3(actor, state, actor + 4);
-    func_808007F8_chnewshovel(actor, 0);
-}
+void func_80800570_chnewshovel(Actor* arg0);
+s32 func_80800610_chnewshovel(Actor* arg0);
+s32 func_808006B0_chnewshovel(Actor* arg0, s32 state);
+s32 func_808007F8_chnewshovel(Actor* arg0, s32 arg1);
+s32 func_80800930_chnewshovel(Actor* arg0);
+s32 func_80800A50_chnewshovel(Actor* arg0);
+s32 func_80800B5C_chnewshovel(Actor* arg0);
+s32 func_80800BC0_chnewshovel(Actor* arg0);
+s32 func_80800C58_chnewshovel(Actor* arg0);
+void func_80800CC4_chnewshovel(Actor* arg0);
+void func_80800D18_chnewshovel(Actor* arg0);
+s32 func_80800DC8_chnewshovel(Actor* arg0);
 
-s32 func_80800BC0_chnewshovel();
-
-s32 func_80800610_chnewshovel();
-
-void func_80800570_chnewshovel();
-
-// Main AI. State 6 hops back to the home point.
-void func_8080004C_chnewshovel(actor) Actor *actor;
-{
-    s32 move_flags;
-    u8 *state;
-
-    state = actor_getAdditionalMem(actor, 0);
-
-if (!((Mass64NewShovelFlags *) actor)->unk_78) {
-    _suexpression_entrypoint_10(_suexpression_entrypoint_20(actor), actor->unk0, 0);
-    move_flags = func_80800930_chnewshovel(actor);
-    func_80800570_chnewshovel(actor);
-    switch (actor->unk70_10) {
-        case 1:
-            if (func_80800610_chnewshovel(actor)) {
-                func_808006B0_chnewshovel(actor, 2);
-            }
-            break;
-        case 2:
-            if (func_80101DDC(actor)) {
-                func_808006B0_chnewshovel(actor, func_80800610_chnewshovel(actor) ? 3 : 1);
-            }
-            break;
-        case 3:
-            func_80800BC0_chnewshovel(actor);
-            if (func_80800610_chnewshovel(actor)) {
-                character_getCoords(func_8010D290(0x10000), (f32 *) actor->actorData);
-                if (*(s16 *) (state + 0xC) == 2) {
-                    func_808006B0_chnewshovel(actor, func_80800C58_chnewshovel(actor) ? 4 : 3);
-                }
-            } else if (*(s16 *) (state + 0xC) == 2) {
-                func_808006B0_chnewshovel(actor, 6);
-            }
-            break;
-        case 4:
-            if (func_80800610_chnewshovel(actor)) {
-                character_getCoords(func_8010D290(0x10000), (f32 *) actor->actorData);
-            }
-            if (move_flags & 8) {
-                ((f32 *) actor->actorData)[3] = 0.0f;
-            }
-            if (*(s16 *) (state + 0xC) == 2) {
-                func_808006B0_chnewshovel(actor, 5);
-            }
-            break;
-        case 5:
-            if (func_80101DDC(actor)) {
-                func_808006B0_chnewshovel(actor,
-                                          func_80800610_chnewshovel(actor)
-                                              ? 3
-                                              : (func_80800B5C_chnewshovel(actor) ? 1 : 6));
-            }
-            break;
-        case 6:
-            if (func_80800610_chnewshovel(actor)) {
-                if (*(s16 *) (state + 0xC) == 2) {
-                    func_808006B0_chnewshovel(actor, 3);
-                }
-            } else {
-                if (func_80800B5C_chnewshovel(actor)) {
-                    ((f32 *) actor->actorData)[3] *= 0.9f;
-                }
-                if (*(s16 *) (state + 0xC) == 2) {
-                    func_808006B0_chnewshovel(actor, func_80800B5C_chnewshovel(actor) ? 1 : 6);
-                }
-            }
-    }
-}
-
-}
-
-void func_80800310_chnewshovel(Actor *actor)
-{
-    _suexpression_entrypoint_8(actor, 1);
-}
-int func_80800330_chnewshovel(Actor *actor, s32 msg, s32 *msg_data)
-{
-    void *expression;
-    s32 *unk_0;
-    s32 pad[2];
-    f32 unk_1;
-    f32 unk_2;
-
-switch (msg) {
-    case 0x1F:
-        func_801015D0(actor);
-        func_800DF744(3, 1);
-        break;
-    case 0x95:
-        expression = _suexpression_entrypoint_7(actor, 1, 0x5A);
-        _suexpression_entrypoint_12(expression, 0x428C0000, 0x41200000);
-        _suexpression_entrypoint_14(expression, 1.0f, 1.0f);
-        _subaddierouteDll_entrypoint_1(actor);
-        break;
-    case 0x40:
-        unk_0 = *(s32 **) &msg_data;
-        _chskeletonexplode_entrypoint_8(actor, *unk_0 + 4);
-        actor_disableCollision(actor);
-        _subaddieaudioquick_entrypoint_2(actor, (u8 *) actor + 4, D_80800FFC_chnewshovel);
-        _subaddiejoy_entrypoint_10(actor, 0x3F800000, 0x3E800000);
-        ((u8 *) actor)[0x64] &= ~1;
-        break;
-    case 0xF:
-        _chskeletonexplode_entrypoint_3(func_80106790(func_80101080()), 3, 2);
-        if (!func_80107070(actor, 3)) {
-            actor_mark_delete(actor);
-        }
-        break;
-    case 0x8F:
-        if (*(s32 **) &msg_data == 0) {
-            func_808006B0_chnewshovel(actor, 1);
-        }
-        break;
-    case 2:
-        if (!_subaddieDll_entrypoint_3(actor)) {
-            if (!func_80107070(actor, 1)) {
-                _subaddiefade_entrypoint_3(actor);
-            }
-        } else {
-            func_808006B0_chnewshovel(actor, 6);
-        }
-        break;
-    case 0x38:
-        return func_80800DC8_chnewshovel(actor);
-    case 0x94:
-        actor = _suexpression_entrypoint_20(actor);
-        if (actor == 0) {
-            return 0;
-        }
-        ml_vec3f_clear(&unk_2);
-        _suexpression_entrypoint_13(actor, &unk_1, &unk_2);
-        func_80101010(&unk_2);
-        break;
-    default:
-        return 0;
-    case 1:
-        break;
-}
-
-return 1;
-}
-
-void func_80800570_chnewshovel(Actor *actor)
-{
-    s32 anim_id;
-
-    anim_id = func_801022E4();
-
-if (anim_id != 0x1BA) {
-    if (anim_id == 0x1BB) {
-        _subaddieaudioquick_entrypoint_4(actor, (u8 *) actor + 4, &D_80801008_chnewshovel,
-                                         &D_80801018_chnewshovel);
-        if (func_80101E14(actor, 0x3F333333) != 0) {
-            func_80800CC4_chnewshovel(actor);
-            func_80800D18_chnewshovel(actor);
-        }
-    }
-}
-
-else
-{
-    _subaddieaudioquick_entrypoint_3(actor, (u8 *) actor + 4, &D_80801024_chnewshovel,
-                                     0x3ECCCCCD);
-}
-}
-
-// Chase test: true when the player can be chased.
-s32 func_80800610_chnewshovel(Actor *actor)
-{
-    s32 player;
-    if (((ShovelFlags *) actor)->disabled)
-        return 1;
-    player = func_8010D290(0x10000);
-    if (player == -1)
-        return 0;
-    if (!func_800F6478(player))
-        return 0;
-    if (!func_8010C550(actor, player))
-        return 0;
-    if (!_suchase_entrypoint_1(actor))
-        return 0;
-    return 1;
-}
-
-int func_808006B0_chnewshovel(actor, state)
-Actor *actor;
-s32 state;
-{
-    *(s16 *) ((u8 *) actor_getAdditionalMem(actor, 0) + 0x10) = 0;
-
-switch (state) {
-    case 1:
-        func_80102424(actor, state);
-        func_808007F8_chnewshovel(actor, 0);
-        break;
-    case 2:
-        func_80102424(actor, state);
-        break;
-    case 3:
-        func_80102424(actor, state);
-        func_808007F8_chnewshovel(actor, 1);
-        break;
-    case 4:
-        character_getCoords(func_8010D290(0x10000), (u8 *) actor + 0x18);
-        func_80102424(actor, state);
-        func_808007F8_chnewshovel(actor, 3);
-        break;
-    case 5:
-        func_80102424(actor, state);
-        func_808007F8_chnewshovel(actor, 0);
-        break;
-    case 6:
-        func_80107B70(actor, (u8 *) actor + 0x18);
-        func_80102424(actor, state);
-        func_808007F8_chnewshovel(actor, 1);
-        break;
-    default:
-        func_80102424(actor, state);
-}
-
-return 1;
-}
-
-// Sets the hop phase: 1/3 launch a low/high hop, 2 landing (dust and thud), 0 stand still.
-s32 func_808007F8_chnewshovel(actor, phase)
-Actor *actor;
-s32 phase;
-{
-    u8 *state;
-    f32 speed;
-
-    state = actor_getAdditionalMem(actor, 0);
-
-switch (phase) {
-    case 0:
-        speed = 0;
-        *(f32 *) ((u8 *) actor + 0x24) = speed;
-        *(f32 *) ((u8 *) actor + 0x2C) = speed;
-        break;
-    case 1:
-        speed = actor->scale * 450.0f;
-        ml_vec3f_assign_value((f32 *) ((u8 *) actor + 0x28), 0.0f, speed, 0.0f);
-        *(f32 *) ((u8 *) actor + 0x34) = (-speed - speed) / 0.6f;
-        break;
-    case 2:
-        func_80800D18_chnewshovel(actor);
-        func_80800CC4_chnewshovel(actor);
-        speed = 0;
-        *(f32 *) ((u8 *) actor + 0x24) = speed;
-        *(f32 *) ((u8 *) actor + 0x2C) = speed;
-        break;
-    case 3:
-        speed = actor->scale * 550.0f;
-        ml_vec3f_assign_value((f32 *) ((u8 *) actor + 0x28), 0.0f, speed, 0.0f);
-        *(f32 *) ((u8 *) actor + 0x34) = (-speed - speed) / 0.765f;
-}
-
-*(u16 *) (state + 0xC) = phase;
-return 1;
-}
-
-s32 func_80800A50_chnewshovel();
-
-s32 func_80800930_chnewshovel(actor)
-Actor *actor;
-{
-    u8 *state;
-    s32 move_flags;
-    state = actor_getAdditionalMem(actor, 0);
-    move_flags = 0;
-
-switch (*(s16 *) (state + 0xC)) {
-    case 0:
-    case 2:
-        break;
-    case 1:
-        *(f32 *) ((u8 *) actor + 0x24) =
-            func_800F3780(func_80101F24(actor), D_80801034_chnewshovel, 3) * 550.0f;
-        move_flags = func_80800A50_chnewshovel(actor);
-        if (func_80101DDC(actor) && (move_flags & 8))
-            func_808007F8_chnewshovel(actor, 2);
-        break;
-    case 3:
-        *(f32 *) ((u8 *) actor + 0x24) =
-            func_800F3780(func_80101F24(actor), D_8080104C_chnewshovel, 3) * 600.0f;
-        move_flags = func_80800A50_chnewshovel(actor);
-        if (func_80101DDC(actor) && (move_flags & 8))
-            func_808007F8_chnewshovel(actor, 2);
-}
-
-return move_flags;
-}
-
-s32 func_80800A50_chnewshovel(Actor *actor)
-{
-    s32 move_flags;
-    void *state;
-    f32 speed;
-    state = (void *) actor_getAdditionalMem(actor, 0);
-
-if (((ShovelActorFlags *) actor)->joy_controlled) {
-    speed = _subaddiejoy_entrypoint_9(actor, &actor->unk54, 3);
-    func_80102BF8(actor, 0.12f, 5.0f, 180.0f);
-    move_flags = func_8010C3A8(actor, 0x200025, speed);
-    move_flags |= func_8010B990(actor, 0x4004);
-} else {
-
-actor->unk54 = func_80102D78(actor, (f32 *) actor->actorData);
-_subaddierouteDll_entrypoint_7(actor, state, actor->rotation[1], actor->unk54, 200.0f,
-                               0x5000);
-func_80102BF8(actor, 0.12f, 5.0f, 180.0f);
-move_flags = func_8010B990(actor, 0x325);
-move_flags |= func_8010B990(actor, 0x4004);
-}
-return move_flags;
-}
-
-// True when the actor is close to its home point.
-s32 func_80800B5C_chnewshovel(actor)
-Actor *actor;
-{
-    f32 home[3];
-
-    if (func_80107B70(actor, home)) {
-        return ml_vec3f_distance_sq(actor->position, home) < 10000.0f;
-    }
-    return 0;
-}
-
-s32 func_80800BC0_chnewshovel(Actor *actor)
-{
-    ShovelState1274 *state;
-
-    state = actor_getAdditionalMem(actor, 0);
-    if (!((ShovelFlags1274 *) actor)->joy_controlled)
-        return 0;
-    if (_subaddiejoy_entrypoint_6(actor, 0) == 1 || _subaddiejoy_entrypoint_6(actor, 1) == 1 ||
-        _subaddiejoy_entrypoint_7(actor, 0) == 1)
-        state->unk_10 = 1;
-    return state->unk_10;
-}
-
-s32 func_80800C58_chnewshovel(actor)
-Actor *actor;
-{
-    f32 *target = (f32 *) actor->actorData;
-    if (((ShovelActorFlags *) actor)->joy_controlled) {
-        return func_80800BC0_chnewshovel(actor);
-    } else {
-        if (ml_vec3f_distance_sq(actor->position, target) > 40000.0f)
-            return 0;
-        return 1;
-    }
-}
-
-// Landing thud.
-void func_80800CC4_chnewshovel(actor) u8 *actor;
-{
-    func_800C4B7C(rand_percentChance(0.5f) ? 0x517 : 0x518);
-    _subaddieaudioquick_entrypoint_2(actor, actor + 4, &D_80801064_chnewshovel);
-}
-
-// Landing dust burst.
-void func_80800D18_chnewshovel(actor) Actor *actor;
-{
-    f32 pos[3];
-    u8 color[4];
-    void *emitter;
-
-    if (actor->unk7C_12) {
-        func_800F2EA0(color, &actor->pad98, actor);
-        color[3] = 0xFF;
-        ml_vec3f_copy(pos, actor->position);
-        pos[1] -= 20.0f;
-        emitter = func_800B53A4(3);
-        func_800BABB8(emitter, actor->position, pos, 0.8f, D_80801074_chnewshovel);
-        func_800BAB60(emitter, color);
-        func_800BA22C(emitter, 3);
-    }
-}
-
-int func_80800DC8_chnewshovel(s32 actor)
-{
-    func_80101074(&D_808010B0_chnewshovel);
-    return 2;
-}
+void func_8080004C_chnewshovel(Actor* arg0);
+void func_80800310_chnewshovel(Actor* arg0);
+void func_8080000C_chnewshovel(Actor* arg0);
+s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2);
 
 // TU-NOTE: the overlay's .data is defined in C here, values taken from the ROM. The tables point to
 // functions of this file, and IDO's assembler schedules some of them differently unless the tables
@@ -502,22 +64,410 @@ int D_80800FB4_chnewshovel[18] = {0xA011A,
                                   -0x7FDFEBE3,
                                   (u32) func_80800330_chnewshovel,
                                   (u32) &D_80800FA0_chnewshovel};
-u8 D_80800FFC_chnewshovel[12] = {0x0, 0x13, 0x4, 0x7, 0x0, 0xD, 0x0, 0xF3, 0x1, 0xC, 0x0, 0x0};
-u8 D_80801008_chnewshovel[16] = {0x0, 0x13, 0x4, 0x1D, 0x0,  0xD,  0x1, 0x4C,
-                                 0x1, 0x66, 0x0, 0x16, 0x3A, 0x98, 0x0, 0x0};
-u8 D_80801018_chnewshovel[12] = {0x3E, 0x19, 0x99, 0x9A, 0x3E, 0xCC,
-                                 0xCC, 0xCD, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80801024_chnewshovel[16] = {0x0, 0x13, 0x3, 0xFF, 0x0,  0xD,  0x0, 0xB3,
-                                 0x0, 0xCC, 0x0, 0x16, 0x3E, 0x80, 0x0, 0x0};
-u8 D_80801034_chnewshovel[24] = {0x0,  0x0,  0x0, 0x0, 0x3E, 0x19, 0x99, 0x9A,
-                                 0x3F, 0x0,  0x0, 0x0, 0x3F, 0x80, 0x0,  0x0,
-                                 0x3F, 0x80, 0x0, 0x0, 0x3E, 0x19, 0x99, 0x9A};
-u8 D_8080104C_chnewshovel[24] = {0x0,  0x0,  0x0, 0x0, 0x0,  0x0,  0x0,  0x0,  0x3F, 0x0, 0x0, 0x0,
-                                 0x3F, 0x80, 0x0, 0x0, 0x3F, 0x59, 0x99, 0x9A, 0x0,  0x0, 0x0, 0x0};
-s32 D_80801064_chnewshovel[4] = {0x21000D, 0xF3010C, 0x164650, 0x0};
-u8 D_80801074_chnewshovel[60] = {
-    0x0,  0x1D, 0x6,  0xA4, 0x0,  0x16, 0x10, 0x0, 0x0,  0x1B, 0xFD, 0xA8, 0xFD, 0xA8, 0x0,
-    0x27, 0xFD, 0xA8, 0xFD, 0xA8, 0x2,  0x58, 0x2, 0x58, 0x0,  0x2D, 0x0,  0x96, 0x0,  0xC8,
-    0x0,  0x22, 0x0,  0xC,  0x0,  0x19, 0x0,  0x0, 0x0,  0x0,  0x0,  0x2B, 0x0,  0x99, 0x0,
-    0xCC, 0x0,  0x15, 0x0,  0x0,  0x0,  0xB3, 0x0, 0xE,  0x0,  0xA,  0x0,  0xF,  0x0,  0x0};
-u32 D_808010B0_chnewshovel[8] = {0x3, 0x3F800000, 0x10000, 0x6B, 0x3FB33333, 0x2120000, 0x0, 0x0};
+s32 D_80800FFC_chnewshovel[3] = {0x130407, 0xD00F3, 0x10C0000};
+u32 D_80801008_chnewshovel[4] = {0x13041D, 0xD014C, 0x1660016, 0x3A980000};
+u32 D_80801018_chnewshovel[3] = {0x3E19999A, 0x3ECCCCCD, 0xBF800000};
+u32 D_80801024_chnewshovel[4] = {0x1303FF, 0xD00B3, 0xCC0016, 0x3E800000};
+s32 D_80801034_chnewshovel[6] = {0, 0x3E19999A, 0x3F000000, 0x3F800000, 0x3F800000, 0x3E19999A};
+s32 D_8080104C_chnewshovel[6] = {0, 0, 0x3F000000, 0x3F800000, 0x3F59999A, 0};
+s32 D_80801064_chnewshovel[4] = {0x21000D, 0xF3010C, 0x164650, 0};
+s32 D_80801074_chnewshovel[15] = {0x1D06A4, 0x161000, 0x1BFDA8, 0xFDA80027, 0xFDA8FDA8, 0x2580258, 0x2D0096, 0xC80022,
+    0xC0019, 0, 0x2B0099, 0xCC0015, 179, 0xE000A, 0xF0000};
+s32 D_808010B0_chnewshovel[8] = {3, 0x3F800000, 0x10000, 107, 0x3FB33333, 0x2120000, 0, 0};
+
+ActorData* chnewshovel_entrypoint_0()
+{
+    return &D_80800FB4_chnewshovel;
+}
+void func_8080000C_chnewshovel(Actor* arg0)
+{
+    _subaddierouteDll_entrypoint_3(arg0, actor_getAdditionalMem(arg0, 0), arg0->position);
+    func_808007F8_chnewshovel(arg0, 0);
+}
+
+void func_8080004C_chnewshovel(Actor* arg0)
+{
+    s32 flags;
+    NewShovelMem* mem;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    if (arg0->unk78_2) {
+        return;
+    }
+    _suexpression_entrypoint_10((u32*)_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
+    flags = func_80800930_chnewshovel(arg0);
+    func_80800570_chnewshovel(arg0);
+    switch (arg0->unk70_10) {
+        case 1:
+            if (func_80800610_chnewshovel(arg0)) {
+                func_808006B0_chnewshovel(arg0, 2);
+            }
+            break;
+
+        case 2:
+            if (func_80101DDC(arg0)) {
+                func_808006B0_chnewshovel(arg0, func_80800610_chnewshovel(arg0) ? 3 : 1);
+            }
+            break;
+
+        case 3:
+            func_80800BC0_chnewshovel(arg0);
+            if (func_80800610_chnewshovel(arg0)) {
+                character_getCoords(func_8010D290(0x10000), NEWSHOVEL_DATA(arg0)->target);
+                if (mem->unkC == 2) {
+                    func_808006B0_chnewshovel(arg0, func_80800C58_chnewshovel(arg0) ? 4 : 3);
+                }
+            } else if (mem->unkC == 2) {
+                func_808006B0_chnewshovel(arg0, 6);
+            }
+            break;
+
+        case 4:
+            if (func_80800610_chnewshovel(arg0)) {
+                character_getCoords(func_8010D290(0x10000), NEWSHOVEL_DATA(arg0)->target);
+            }
+            if (flags & 8) {
+                NEWSHOVEL_DATA(arg0)->speed = 0.0f;
+            }
+            if (mem->unkC == 2) {
+                func_808006B0_chnewshovel(arg0, 5);
+            }
+            break;
+
+        case 5:
+            if (func_80101DDC(arg0)) {
+                func_808006B0_chnewshovel(arg0, func_80800610_chnewshovel(arg0) ? 3 : func_80800B5C_chnewshovel(arg0) ? 1 : 6);
+            }
+            break;
+
+        case 6:
+            if (func_80800610_chnewshovel(arg0)) {
+                if (mem->unkC == 2) {
+                    func_808006B0_chnewshovel(arg0, 3);
+                }
+            } else {
+                if (func_80800B5C_chnewshovel(arg0)) {
+                    NEWSHOVEL_DATA(arg0)->speed *= 0.9f;
+                }
+                if (mem->unkC == 2) {
+                    func_808006B0_chnewshovel(arg0, func_80800B5C_chnewshovel(arg0) ? 1 : 6);
+                }
+            }
+            break;
+    }
+}
+
+void func_80800310_chnewshovel(Actor* arg0) 
+{
+    _suexpression_entrypoint_8(arg0, 1);
+}
+s32 func_80800330_chnewshovel(Actor* arg0, s32 msg, s32 arg2)
+{
+    s32 expression;
+    s32 handle;
+    Unk80132ED0* other;
+    f32 pos[3];
+
+    switch (msg) {
+        case EVENT_1F_ACTOR_ONSCREEN:
+            func_801015D0(arg0);
+            func_800DF744(3, 1);
+            break;
+
+        case EVENT_95_ACTOR_SPAWNED:
+            expression = _suexpression_entrypoint_7(arg0, 1, 0x5A);
+            _suexpression_entrypoint_12((void*)expression, 70.0f, 10.0f);
+            _suexpression_entrypoint_14((void*)expression, 1.0f, 1.0f);
+            _subaddierouteDll_entrypoint_1(arg0);
+            break;
+
+        case 0x40:
+            other = *(Unk80132ED0**)&arg2;
+            _chskeletonexplode_entrypoint_8(arg0, &other->unk0->unk4);
+            actor_disableCollision(arg0);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800FFC_chnewshovel);
+            _subaddiejoy_entrypoint_10(arg0, 1.0, 0.25f);
+            arg0->unk64_24 = FALSE;
+            break;
+
+        case 0xF:
+            _chskeletonexplode_entrypoint_3(func_80106790(func_80101080()), 3, 2);
+            if (!func_80107070(arg0, 3)) {
+                actor_mark_delete(arg0);
+            }
+            break;
+
+        case 0x8F:
+            if (!*(s32*)&arg2) {
+                func_808006B0_chnewshovel(arg0, 1);
+            }
+            break;
+
+        case 2:
+            if (!_subaddieDll_entrypoint_3(arg0)) {
+                if (!func_80107070(arg0, 1)) {
+                    _subaddiefade_entrypoint_3(arg0);
+                }
+            } else {
+                func_808006B0_chnewshovel(arg0, 6);
+            }
+            break;
+
+        case 0x38:
+            return func_80800DC8_chnewshovel(arg0);
+
+        case 0x94:
+            handle = _suexpression_entrypoint_20(arg0);
+            if (!handle) {
+                return FALSE;
+            }
+            ml_vec3f_clear(pos);
+            _suexpression_entrypoint_13((void*)handle, &pos[1], pos);
+            func_80101010(pos);
+            break;
+
+        case 1:
+            break;
+
+        default:
+            return FALSE;
+    }
+    return TRUE;
+}
+
+void func_80800570_chnewshovel(Actor* arg0)
+{
+    switch (func_801022E4(arg0)) {
+        case 0x1BB:
+            _subaddieaudioquick_entrypoint_4(arg0, arg0->position, D_80801008_chnewshovel, D_80801018_chnewshovel);
+            if (func_80101E14(arg0, 0.7f)) {
+                func_80800CC4_chnewshovel(arg0);
+                func_80800D18_chnewshovel(arg0);
+            }
+            break;
+
+        case 0x1BA:
+            _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80801024_chnewshovel, 0.4f);
+            break;
+    }
+}
+
+s32 func_80800610_chnewshovel(Actor* arg0)
+{
+    s32 player;
+
+    if (arg0->unk64_29) {
+        return TRUE;
+    }
+    player = func_8010D290(0x10000);
+    if (player == -1) {
+        return FALSE;
+    }
+    if (!func_800F6478(player)) {
+        return FALSE;
+    }
+    if (!func_8010C550(arg0, player)) {
+        return FALSE;
+    }
+    if (!_suchase_entrypoint_1(arg0)) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
+s32 func_808006B0_chnewshovel(Actor* arg0, s32 state)
+{
+    ((NewShovelMem*)actor_getAdditionalMem(arg0, 0))->unk10 = 0;
+    switch (state) {
+        case 1:
+            func_80102424(arg0, state);
+            func_808007F8_chnewshovel(arg0, 0);
+            break;
+
+        case 2:
+            func_80102424(arg0, state);
+            break;
+
+        case 3:
+            func_80102424(arg0, state);
+            func_808007F8_chnewshovel(arg0, 1);
+            break;
+
+        case 4:
+            character_getCoords(func_8010D290(0x10000), NEWSHOVEL_DATA(arg0)->target);
+            func_80102424(arg0, state);
+            func_808007F8_chnewshovel(arg0, 3);
+            break;
+
+        case 5:
+            func_80102424(arg0, state);
+            func_808007F8_chnewshovel(arg0, 0);
+            break;
+
+        case 6:
+            func_80107B70(arg0, NEWSHOVEL_DATA(arg0)->target);
+            func_80102424(arg0, state);
+            func_808007F8_chnewshovel(arg0, 1);
+            break;
+
+        default:
+            func_80102424(arg0, state);
+            break;
+    }
+    return TRUE;
+}
+
+s32 func_808007F8_chnewshovel(Actor* arg0, s32 arg1)
+{
+    NewShovelMem* mem;
+    f32 velocity;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    switch (arg1) {
+        case 0:
+            NEWSHOVEL_DATA(arg0)->speed = 0;
+            NEWSHOVEL_DATA(arg0)->velocity[1] = 0;
+            break;
+
+        case 1:
+            velocity = arg0->scale * 450.0f;
+            ml_vec3f_assign_value(NEWSHOVEL_DATA(arg0)->velocity, 0.0f, velocity, 0.0f);
+            NEWSHOVEL_DATA(arg0)->gravity = (-velocity - velocity) / 0.6f;
+            break;
+
+        case 2:
+            func_80800D18_chnewshovel(arg0);
+            func_80800CC4_chnewshovel(arg0);
+            NEWSHOVEL_DATA(arg0)->speed = 0;
+            NEWSHOVEL_DATA(arg0)->velocity[1] = 0;
+            break;
+
+        case 3:
+            velocity = arg0->scale * 550.0f;
+            ml_vec3f_assign_value(NEWSHOVEL_DATA(arg0)->velocity, 0.0f, velocity, 0.0f);
+            NEWSHOVEL_DATA(arg0)->gravity = (-velocity - velocity) / 0.765f;
+            break;
+    }
+    mem->unkC = arg1;
+    return TRUE;
+}
+
+s32 func_80800930_chnewshovel(Actor* arg0)
+{
+    NewShovelMem* mem;
+    s32 flags;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    flags = 0;
+    switch (mem->unkC) {
+        case 0:
+            break;
+
+        case 1:
+            NEWSHOVEL_DATA(arg0)->speed = func_800F3780(func_80101F24(arg0), D_80801034_chnewshovel, 3) * 550.0f;
+            flags = func_80800A50_chnewshovel(arg0);
+            if (func_80101DDC(arg0) && (flags & 8)) {
+                func_808007F8_chnewshovel(arg0, 2);
+            }
+            break;
+
+        case 2:
+            break;
+
+        case 3:
+            NEWSHOVEL_DATA(arg0)->speed = func_800F3780(func_80101F24(arg0), D_8080104C_chnewshovel, 3) * 600.0f;
+            flags = func_80800A50_chnewshovel(arg0);
+            if (func_80101DDC(arg0) && (flags & 8)) {
+                func_808007F8_chnewshovel(arg0, 2);
+            }
+            break;
+    }
+    return flags;
+}
+
+s32 func_80800A50_chnewshovel(Actor* arg0)
+{
+    s32 result;
+    NewShovelMem* mem;
+    f32 joy;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    if (arg0->unk64_29) {
+        joy = _subaddiejoy_entrypoint_9(arg0, &arg0->unk54, 3);
+        func_80102BF8(arg0, 0.12f, 5.0f, 180.0f);
+        result = func_8010C3A8(arg0, 0x200025, joy);
+        result |= func_8010B990(arg0, 0x4004);
+    } else {
+        arg0->unk54 = func_80102D78(arg0, NEWSHOVEL_DATA(arg0)->target);
+        _subaddierouteDll_entrypoint_7(arg0, mem, arg0->rotation[1], arg0->unk54, 200.0f, 0x5000);
+        func_80102BF8(arg0, 0.12f, 5.0f, 180.0f);
+        result = func_8010B990(arg0, 0x325);
+        result |= func_8010B990(arg0, 0x4004);
+    }
+    return result;
+}
+
+s32 func_80800B5C_chnewshovel(Actor* arg0)
+{
+    f32 pos[3];
+
+    if (func_80107B70(arg0, pos)) {
+        return ml_vec3f_distance_sq(arg0->position, pos) < 10000.0f;
+    }
+    return FALSE;
+}
+
+s32 func_80800BC0_chnewshovel(Actor* arg0)
+{
+    NewShovelMem* mem;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    if (!arg0->unk64_29) {
+        return FALSE;
+    }
+    if (_subaddiejoy_entrypoint_6(arg0, 0) == 1 || _subaddiejoy_entrypoint_6(arg0, 1) == 1 || _subaddiejoy_entrypoint_7(arg0, 0) == 1) {
+        mem->unk10 = 1;
+    }
+    return mem->unk10;
+}
+
+s32 func_80800C58_chnewshovel(Actor* arg0)
+{
+    if (arg0->unk64_29) {
+        return func_80800BC0_chnewshovel(arg0);
+    }
+    if (ml_vec3f_distance_sq(arg0->position, NEWSHOVEL_DATA(arg0)->target) > 40000.0f) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
+void func_80800CC4_chnewshovel(Actor* arg0)
+{
+    func_800C4B7C(rand_percentChance(0.5f) ? 0x517 : 0x518);
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801064_chnewshovel);
+}
+
+void func_80800D18_chnewshovel(Actor* arg0)
+{
+    f32 pos[3];
+    u8 color[4];
+    s32 emitter;
+
+    if (arg0->unk7C_12) {
+        func_800F2EA0(color, &arg0->unk98);
+        color[3] = 0xFF;
+        ml_vec3f_copy(pos, arg0->position);
+        pos[1] -= 20.0f;
+        emitter = func_800B53A4(3);
+        func_800BABB8(emitter, arg0->position, pos, 0.8f, D_80801074_chnewshovel);
+        func_800BAB60(emitter, color);
+        func_800BA22C(emitter, 3);
+    }
+}
+
+s32 func_80800DC8_chnewshovel(Actor* arg0)
+{
+    func_80101074(D_808010B0_chnewshovel);
+    return 2;
+}

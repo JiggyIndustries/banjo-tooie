@@ -1,78 +1,4 @@
-// Sound-cue driver for the story cutscenes: plays all table entries matching an actor and cue id,
-// positionally (actor or bone) or not, optionally only if visible or if a game flag is set.
-#include "common.h"
-
-typedef struct {
-    Actor *actor;
-    void *unk_4;
-} AudioDriverOwner;
-extern s16 D_80801478_indrv_audio[];
-extern s32 func_800C4350();
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern s32 func_800F20BC(f32, f32, f32);
-extern void func_800C3AE0(u8, f32);
-typedef struct {
-    u16 id;
-    u16 pad_2;
-    void *script;
-} DriverAudioEntry31;
-extern DriverAudioEntry31 D_808014A4_indrv_audio[];
-extern Actor *func_80106790();
-
-void func_80800000_indrv_audio(AudioDriverOwner *owner, s32 bone, s16 *script)
-{
-    f32 pos[3];
-    u8 source;
-    f32 cam_pos[3];
-    f32 unk_0[3];
-    if (bone >= 0)
-        func_800DBEFC(owner->unk_4, bone, pos);
-    else
-        ml_vec3s_to_vec3f(pos, owner->actor->position);
-    source = func_800C4350(0, pos, D_80801478_indrv_audio);
-    func_800C4350(source, pos, script);
-    func_8010FFB0(func_8008FFE8(), cam_pos, unk_0);
-    if (!func_800F20BC(unk_0[1], func_800F1DF4(pos, cam_pos), 50.0f))
-        func_800C3AE0(source, 0.25f);
-    func_800C3BDC(source);
-}
-
-void func_808000BC_indrv_audio(s32 unused, s32 script)
-{
-    u8 source = func_800C4350(0, 0, (u8 *) D_80801478_indrv_audio);
-    func_800C4350(source, 0, script);
-    func_800C3BDC(source);
-}
-
-void indrv_audio_entrypoint_0(Unk80132ED0 *actor, s32 cue_id, s32 target)
-{
-    s32 i;
-
-    for (i = 0; i < 181; i++) {
-        if (cue_id == D_808014A4_indrv_audio[i].id) {
-            switch (target) {
-                case -3:
-                    if (func_80106790(actor)->unk7C_12) {
-                        func_80800000_indrv_audio(actor, -2,
-                                                  D_808014A4_indrv_audio[i].script);
-                    }
-                    break;
-                case -2:
-                    func_808000BC_indrv_audio(actor, D_808014A4_indrv_audio[i].script);
-                    break;
-                case -4:
-                    if (flag_getValue(0xE)) {
-                        func_80800000_indrv_audio(actor, -1,
-                                                  D_808014A4_indrv_audio[i].script);
-                    }
-                    break;
-                default:
-                    func_80800000_indrv_audio(actor, target,
-                                              D_808014A4_indrv_audio[i].script);
-            }
-        }
-    }
-}
+#include "in/drv_audio.h"
 
 u32 D_80800230_indrv_audio[6] = {0x130401, 0x191770, 0x2EE0000D, 0x10C0126, 0x105DC, 0x9C40000};
 u32 D_80800248_indrv_audio[6] = {0x130401, 0x191770, 0x2EE0000D, 0xD900F3, 0x105DC, 0x9C40000};
@@ -288,99 +214,126 @@ u32 D_8080142C_indrv_audio[6] = {0x130611, 0x161A8, 0x24F80016, 0x4268000D, 0x99
 u32 D_80801444_indrv_audio[7] = {0x130611, 0x161A8,    0x24F80016, 0x3A98000D,
                                  0x9900CC, 0x5A053F08, 0x0};
 u32 D_80801460_indrv_audio[6] = {0x130611, 0x161A8, 0x24F80016, 0x2EE0001F, 0xD00F3, 0x10C0000};
-s16 D_80801478_indrv_audio[4] = {0x106, 0x7, 0x0, 0x0};
+s16 D_80801478_indrv_audio[4] = {262, 7, 0, 0};
 u32 D_80801480_indrv_audio[9] = {0x3060001,  0x61A824F8, 0x130465,  0x162328, 0x150100,
                                  0x7F000100, 0xE00FD,    0x10C0200, 0x0};
-DriverAudioEntry31 D_808014A4_indrv_audio[181] = {
-    0x1,  0x0, (void *) &D_8080142C_indrv_audio, 0x2,  0x0, (void *) &D_80801444_indrv_audio,
-    0x3,  0x0, (void *) &D_80801460_indrv_audio, 0x4,  0x0, (void *) &D_80800230_indrv_audio,
-    0x5,  0x0, (void *) &D_80800248_indrv_audio, 0x6,  0x0, (void *) &D_80800260_indrv_audio,
-    0x7,  0x0, (void *) &D_80800278_indrv_audio, 0x8,  0x0, (void *) &D_80800290_indrv_audio,
-    0x9,  0x0, (void *) &D_808002A8_indrv_audio, 0xA,  0x0, (void *) &D_808002C0_indrv_audio,
-    0xB,  0x0, (void *) &D_808002D8_indrv_audio, 0xC,  0x0, (void *) &D_808002F0_indrv_audio,
-    0xD,  0x0, (void *) &D_80800308_indrv_audio, 0xE,  0x0, (void *) &D_80800320_indrv_audio,
-    0xF,  0x0, (void *) &D_80800338_indrv_audio, 0x10, 0x0, (void *) &D_80800350_indrv_audio,
-    0x11, 0x0, (void *) &D_80800368_indrv_audio, 0x12, 0x0, (void *) &D_80800380_indrv_audio,
-    0x13, 0x0, (void *) &D_80800398_indrv_audio, 0x14, 0x0, (void *) &D_808003B0_indrv_audio,
-    0x15, 0x0, (void *) &D_808003C8_indrv_audio, 0x16, 0x0, (void *) &D_808003E0_indrv_audio,
-    0x17, 0x0, (void *) &D_808003F8_indrv_audio, 0x18, 0x0, (void *) &D_80800410_indrv_audio,
-    0x19, 0x0, (void *) &D_80800428_indrv_audio, 0x1A, 0x0, (void *) &D_80800440_indrv_audio,
-    0x1B, 0x0, (void *) &D_80800458_indrv_audio, 0x1C, 0x0, (void *) &D_80800470_indrv_audio,
-    0x1D, 0x0, (void *) &D_80800488_indrv_audio, 0x1E, 0x0, (void *) &D_808004A0_indrv_audio,
-    0x1F, 0x0, (void *) &D_808004B8_indrv_audio, 0x20, 0x0, (void *) &D_808004D0_indrv_audio,
-    0x21, 0x0, (void *) &D_808004E8_indrv_audio, 0x22, 0x0, (void *) &D_808013F4_indrv_audio,
-    0x23, 0x0, (void *) &D_80800500_indrv_audio, 0x24, 0x0, (void *) &D_808013B4_indrv_audio,
-    0x25, 0x0, (void *) &D_8080138C_indrv_audio, 0x26, 0x0, (void *) &D_80800518_indrv_audio,
-    0x27, 0x0, (void *) &D_80800530_indrv_audio, 0x28, 0x0, (void *) &D_80801368_indrv_audio,
-    0x29, 0x0, (void *) &D_80800548_indrv_audio, 0x2A, 0x0, (void *) &D_80801344_indrv_audio,
-    0x2B, 0x0, (void *) &D_80800560_indrv_audio, 0x2C, 0x0, (void *) &D_80800578_indrv_audio,
-    0x2D, 0x0, (void *) &D_80800590_indrv_audio, 0x2E, 0x0, (void *) &D_808005A8_indrv_audio,
-    0x2F, 0x0, (void *) &D_80801320_indrv_audio, 0x30, 0x0, (void *) &D_808005C0_indrv_audio,
-    0x31, 0x0, (void *) &D_808012FC_indrv_audio, 0x32, 0x0, (void *) &D_808012D4_indrv_audio,
-    0x33, 0x0, (void *) &D_808005D8_indrv_audio, 0x34, 0x0, (void *) &D_808005F0_indrv_audio,
-    0x35, 0x0, (void *) &D_80800608_indrv_audio, 0x36, 0x0, (void *) &D_80800620_indrv_audio,
-    0x37, 0x0, (void *) &D_80800638_indrv_audio, 0x38, 0x0, (void *) &D_80800650_indrv_audio,
-    0x39, 0x0, (void *) &D_80800668_indrv_audio, 0x3A, 0x0, (void *) &D_80800680_indrv_audio,
-    0x3B, 0x0, (void *) &D_80800698_indrv_audio, 0x3C, 0x0, (void *) &D_808006B0_indrv_audio,
-    0x3D, 0x0, (void *) &D_808006C8_indrv_audio, 0x3E, 0x0, (void *) &D_808006E0_indrv_audio,
-    0x3F, 0x0, (void *) &D_808006F8_indrv_audio, 0x40, 0x0, (void *) &D_80800710_indrv_audio,
-    0x41, 0x0, (void *) &D_80800728_indrv_audio, 0x42, 0x0, (void *) &D_80800740_indrv_audio,
-    0x43, 0x0, (void *) &D_80800758_indrv_audio, 0x44, 0x0, (void *) &D_80800770_indrv_audio,
-    0x45, 0x0, (void *) &D_80800788_indrv_audio, 0x46, 0x0, (void *) &D_808007A0_indrv_audio,
-    0x47, 0x0, (void *) &D_808007B8_indrv_audio, 0x48, 0x0, (void *) &D_808007D0_indrv_audio,
-    0x49, 0x0, (void *) &D_808007E8_indrv_audio, 0x4A, 0x0, (void *) &D_80800800_indrv_audio,
-    0x4B, 0x0, (void *) &D_80800818_indrv_audio, 0x4C, 0x0, (void *) &D_808013D8_indrv_audio,
-    0x4D, 0x0, (void *) &D_80800830_indrv_audio, 0x4E, 0x0, (void *) &D_80800848_indrv_audio,
-    0x4F, 0x0, (void *) &D_80800860_indrv_audio, 0x50, 0x0, (void *) &D_80800878_indrv_audio,
-    0x51, 0x0, (void *) &D_80800890_indrv_audio, 0x52, 0x0, (void *) &D_808008A8_indrv_audio,
-    0x53, 0x0, (void *) &D_808008C0_indrv_audio, 0x54, 0x0, (void *) &D_808008D8_indrv_audio,
-    0x55, 0x0, (void *) &D_808008F0_indrv_audio, 0x56, 0x0, (void *) &D_808012B0_indrv_audio,
-    0x57, 0x0, (void *) &D_80800908_indrv_audio, 0x58, 0x0, (void *) &D_80800920_indrv_audio,
-    0x59, 0x0, (void *) &D_80800938_indrv_audio, 0x5A, 0x0, (void *) &D_80800950_indrv_audio,
-    0x5B, 0x0, (void *) &D_80801410_indrv_audio, 0x5C, 0x0, (void *) &D_80800968_indrv_audio,
-    0x5D, 0x0, (void *) &D_80801480_indrv_audio, 0x5E, 0x0, (void *) &D_80801214_indrv_audio,
-    0x5F, 0x0, (void *) &D_80801288_indrv_audio, 0x60, 0x0, (void *) &D_80801260_indrv_audio,
-    0x61, 0x0, (void *) &D_80801238_indrv_audio, 0x62, 0x0, (void *) &D_808011EC_indrv_audio,
-    0x63, 0x0, (void *) &D_808011C8_indrv_audio, 0x64, 0x0, (void *) &D_80800980_indrv_audio,
-    0x65, 0x0, (void *) &D_808009B0_indrv_audio, 0x66, 0x0, (void *) &D_808009C8_indrv_audio,
-    0x67, 0x0, (void *) &D_80800998_indrv_audio, 0x68, 0x0, (void *) &D_80801154_indrv_audio,
-    0x69, 0x0, (void *) &D_8080117C_indrv_audio, 0x6A, 0x0, (void *) &D_808011A4_indrv_audio,
-    0x6B, 0x0, (void *) &D_80801134_indrv_audio, 0x6C, 0x0, (void *) &D_80801114_indrv_audio,
-    0x6D, 0x0, (void *) &D_808010F4_indrv_audio, 0x6E, 0x0, (void *) &D_808010D4_indrv_audio,
-    0x6F, 0x0, (void *) &D_808010B0_indrv_audio, 0x70, 0x0, (void *) &D_80801090_indrv_audio,
-    0x71, 0x0, (void *) &D_80801070_indrv_audio, 0x72, 0x0, (void *) &D_80801050_indrv_audio,
-    0x73, 0x0, (void *) &D_80801030_indrv_audio, 0x74, 0x0, (void *) &D_80801010_indrv_audio,
-    0x75, 0x0, (void *) &D_80800FF0_indrv_audio, 0x76, 0x0, (void *) &D_80800FD0_indrv_audio,
-    0x77, 0x0, (void *) &D_808009E0_indrv_audio, 0x78, 0x0, (void *) &D_808009F8_indrv_audio,
-    0x79, 0x0, (void *) &D_80800A10_indrv_audio, 0x7A, 0x0, (void *) &D_80800A28_indrv_audio,
-    0x7B, 0x0, (void *) &D_80800A40_indrv_audio, 0x7C, 0x0, (void *) &D_80800A58_indrv_audio,
-    0x7D, 0x0, (void *) &D_80800A70_indrv_audio, 0x7E, 0x0, (void *) &D_80800A88_indrv_audio,
-    0x7F, 0x0, (void *) &D_80800AA0_indrv_audio, 0x80, 0x0, (void *) &D_80800AB8_indrv_audio,
-    0x81, 0x0, (void *) &D_80800AD0_indrv_audio, 0x82, 0x0, (void *) &D_80800AE8_indrv_audio,
-    0x83, 0x0, (void *) &D_80800B00_indrv_audio, 0x84, 0x0, (void *) &D_80800B18_indrv_audio,
-    0x85, 0x0, (void *) &D_80800B30_indrv_audio, 0x86, 0x0, (void *) &D_80800B48_indrv_audio,
-    0x87, 0x0, (void *) &D_80800B60_indrv_audio, 0x88, 0x0, (void *) &D_80800B78_indrv_audio,
-    0x89, 0x0, (void *) &D_80800B90_indrv_audio, 0x8A, 0x0, (void *) &D_80800BA8_indrv_audio,
-    0x8B, 0x0, (void *) &D_80800BC0_indrv_audio, 0x8C, 0x0, (void *) &D_80800BD8_indrv_audio,
-    0x8D, 0x0, (void *) &D_80800BF0_indrv_audio, 0x8E, 0x0, (void *) &D_80800C08_indrv_audio,
-    0x8F, 0x0, (void *) &D_80800C20_indrv_audio, 0x90, 0x0, (void *) &D_80800C38_indrv_audio,
-    0x91, 0x0, (void *) &D_80800C50_indrv_audio, 0x92, 0x0, (void *) &D_80800C68_indrv_audio,
-    0x93, 0x0, (void *) &D_80800C80_indrv_audio, 0x94, 0x0, (void *) &D_80800C98_indrv_audio,
-    0x95, 0x0, (void *) &D_80800CB0_indrv_audio, 0x96, 0x0, (void *) &D_80800CC8_indrv_audio,
-    0x97, 0x0, (void *) &D_80800CE0_indrv_audio, 0x98, 0x0, (void *) &D_80800CF8_indrv_audio,
-    0x99, 0x0, (void *) &D_80800D10_indrv_audio, 0x9A, 0x0, (void *) &D_80800D28_indrv_audio,
-    0x9B, 0x0, (void *) &D_80800D40_indrv_audio, 0x9C, 0x0, (void *) &D_80800D58_indrv_audio,
-    0x9D, 0x0, (void *) &D_80800D70_indrv_audio, 0x9E, 0x0, (void *) &D_80800D88_indrv_audio,
-    0x9F, 0x0, (void *) &D_80800DA0_indrv_audio, 0xA0, 0x0, (void *) &D_80800DB8_indrv_audio,
-    0xA1, 0x0, (void *) &D_80800DD0_indrv_audio, 0xA2, 0x0, (void *) &D_80800DE8_indrv_audio,
-    0xA3, 0x0, (void *) &D_80800E00_indrv_audio, 0xA4, 0x0, (void *) &D_80800E18_indrv_audio,
-    0xA5, 0x0, (void *) &D_80800E30_indrv_audio, 0xA6, 0x0, (void *) &D_80800E48_indrv_audio,
-    0xA7, 0x0, (void *) &D_80800E60_indrv_audio, 0xA8, 0x0, (void *) &D_80800E78_indrv_audio,
-    0xA9, 0x0, (void *) &D_80800E90_indrv_audio, 0xAA, 0x0, (void *) &D_80800EA8_indrv_audio,
-    0xAB, 0x0, (void *) &D_80800EC0_indrv_audio, 0xAC, 0x0, (void *) &D_80800ED8_indrv_audio,
-    0xAD, 0x0, (void *) &D_80800FB0_indrv_audio, 0xAE, 0x0, (void *) &D_80800EF0_indrv_audio,
-    0xAF, 0x0, (void *) &D_80800F08_indrv_audio, 0xB0, 0x0, (void *) &D_80800F20_indrv_audio,
-    0xB1, 0x0, (void *) &D_80800F38_indrv_audio, 0xB2, 0x0, (void *) &D_80800F50_indrv_audio,
-    0xB3, 0x0, (void *) &D_80800F94_indrv_audio, 0xB4, 0x0, (void *) &D_80800F68_indrv_audio,
-    0xB5, 0x0, (void *) &D_80800F80_indrv_audio};
+InDrvAudioEntry D_808014A4_indrv_audio[181] = {{1, D_8080142C_indrv_audio}, {2, D_80801444_indrv_audio}, {3, D_80801460_indrv_audio},
+    {4, D_80800230_indrv_audio}, {5, D_80800248_indrv_audio}, {6, D_80800260_indrv_audio},
+    {7, D_80800278_indrv_audio}, {8, D_80800290_indrv_audio}, {9, D_808002A8_indrv_audio},
+    {0xA, D_808002C0_indrv_audio}, {0xB, D_808002D8_indrv_audio}, {0xC, D_808002F0_indrv_audio},
+    {0xD, D_80800308_indrv_audio}, {0xE, D_80800320_indrv_audio}, {0xF, D_80800338_indrv_audio},
+    {0x10, D_80800350_indrv_audio}, {0x11, D_80800368_indrv_audio}, {0x12, D_80800380_indrv_audio},
+    {0x13, D_80800398_indrv_audio}, {0x14, D_808003B0_indrv_audio}, {0x15, D_808003C8_indrv_audio},
+    {0x16, D_808003E0_indrv_audio}, {0x17, D_808003F8_indrv_audio}, {0x18, D_80800410_indrv_audio},
+    {0x19, D_80800428_indrv_audio}, {0x1A, D_80800440_indrv_audio}, {0x1B, D_80800458_indrv_audio},
+    {0x1C, D_80800470_indrv_audio}, {0x1D, D_80800488_indrv_audio}, {0x1E, D_808004A0_indrv_audio},
+    {0x1F, D_808004B8_indrv_audio}, {0x20, D_808004D0_indrv_audio}, {0x21, D_808004E8_indrv_audio},
+    {0x22, D_808013F4_indrv_audio}, {0x23, D_80800500_indrv_audio}, {0x24, D_808013B4_indrv_audio},
+    {0x25, D_8080138C_indrv_audio}, {0x26, D_80800518_indrv_audio}, {0x27, D_80800530_indrv_audio},
+    {0x28, D_80801368_indrv_audio}, {0x29, D_80800548_indrv_audio}, {0x2A, D_80801344_indrv_audio},
+    {0x2B, D_80800560_indrv_audio}, {0x2C, D_80800578_indrv_audio}, {0x2D, D_80800590_indrv_audio},
+    {0x2E, D_808005A8_indrv_audio}, {0x2F, D_80801320_indrv_audio}, {0x30, D_808005C0_indrv_audio},
+    {0x31, D_808012FC_indrv_audio}, {0x32, D_808012D4_indrv_audio}, {0x33, D_808005D8_indrv_audio},
+    {0x34, D_808005F0_indrv_audio}, {0x35, D_80800608_indrv_audio}, {0x36, D_80800620_indrv_audio},
+    {0x37, D_80800638_indrv_audio}, {0x38, D_80800650_indrv_audio}, {0x39, D_80800668_indrv_audio},
+    {0x3A, D_80800680_indrv_audio}, {0x3B, D_80800698_indrv_audio}, {0x3C, D_808006B0_indrv_audio},
+    {0x3D, D_808006C8_indrv_audio}, {0x3E, D_808006E0_indrv_audio}, {0x3F, D_808006F8_indrv_audio},
+    {0x40, D_80800710_indrv_audio}, {0x41, D_80800728_indrv_audio}, {0x42, D_80800740_indrv_audio},
+    {0x43, D_80800758_indrv_audio}, {0x44, D_80800770_indrv_audio}, {0x45, D_80800788_indrv_audio},
+    {0x46, D_808007A0_indrv_audio}, {0x47, D_808007B8_indrv_audio}, {0x48, D_808007D0_indrv_audio},
+    {0x49, D_808007E8_indrv_audio}, {0x4A, D_80800800_indrv_audio}, {0x4B, D_80800818_indrv_audio},
+    {0x4C, D_808013D8_indrv_audio}, {0x4D, D_80800830_indrv_audio}, {0x4E, D_80800848_indrv_audio},
+    {0x4F, D_80800860_indrv_audio}, {0x50, D_80800878_indrv_audio}, {0x51, D_80800890_indrv_audio},
+    {0x52, D_808008A8_indrv_audio}, {0x53, D_808008C0_indrv_audio}, {0x54, D_808008D8_indrv_audio},
+    {0x55, D_808008F0_indrv_audio}, {0x56, D_808012B0_indrv_audio}, {0x57, D_80800908_indrv_audio},
+    {0x58, D_80800920_indrv_audio}, {0x59, D_80800938_indrv_audio}, {0x5A, D_80800950_indrv_audio},
+    {0x5B, D_80801410_indrv_audio}, {0x5C, D_80800968_indrv_audio}, {0x5D, D_80801480_indrv_audio},
+    {0x5E, D_80801214_indrv_audio}, {0x5F, D_80801288_indrv_audio}, {0x60, D_80801260_indrv_audio},
+    {0x61, D_80801238_indrv_audio}, {0x62, D_808011EC_indrv_audio}, {0x63, D_808011C8_indrv_audio},
+    {0x64, D_80800980_indrv_audio}, {0x65, D_808009B0_indrv_audio}, {0x66, D_808009C8_indrv_audio},
+    {0x67, D_80800998_indrv_audio}, {0x68, D_80801154_indrv_audio}, {0x69, D_8080117C_indrv_audio},
+    {0x6A, D_808011A4_indrv_audio}, {0x6B, D_80801134_indrv_audio}, {0x6C, D_80801114_indrv_audio},
+    {0x6D, D_808010F4_indrv_audio}, {0x6E, D_808010D4_indrv_audio}, {0x6F, D_808010B0_indrv_audio},
+    {0x70, D_80801090_indrv_audio}, {0x71, D_80801070_indrv_audio}, {0x72, D_80801050_indrv_audio},
+    {0x73, D_80801030_indrv_audio}, {0x74, D_80801010_indrv_audio}, {0x75, D_80800FF0_indrv_audio},
+    {0x76, D_80800FD0_indrv_audio}, {0x77, D_808009E0_indrv_audio}, {0x78, D_808009F8_indrv_audio},
+    {0x79, D_80800A10_indrv_audio}, {0x7A, D_80800A28_indrv_audio}, {0x7B, D_80800A40_indrv_audio},
+    {0x7C, D_80800A58_indrv_audio}, {0x7D, D_80800A70_indrv_audio}, {0x7E, D_80800A88_indrv_audio},
+    {0x7F, D_80800AA0_indrv_audio}, {0x80, D_80800AB8_indrv_audio}, {0x81, D_80800AD0_indrv_audio},
+    {0x82, D_80800AE8_indrv_audio}, {0x83, D_80800B00_indrv_audio}, {0x84, D_80800B18_indrv_audio},
+    {0x85, D_80800B30_indrv_audio}, {0x86, D_80800B48_indrv_audio}, {0x87, D_80800B60_indrv_audio},
+    {0x88, D_80800B78_indrv_audio}, {0x89, D_80800B90_indrv_audio}, {0x8A, D_80800BA8_indrv_audio},
+    {0x8B, D_80800BC0_indrv_audio}, {0x8C, D_80800BD8_indrv_audio}, {0x8D, D_80800BF0_indrv_audio},
+    {0x8E, D_80800C08_indrv_audio}, {0x8F, D_80800C20_indrv_audio}, {0x90, D_80800C38_indrv_audio},
+    {0x91, D_80800C50_indrv_audio}, {0x92, D_80800C68_indrv_audio}, {0x93, D_80800C80_indrv_audio},
+    {0x94, D_80800C98_indrv_audio}, {0x95, D_80800CB0_indrv_audio}, {0x96, D_80800CC8_indrv_audio},
+    {0x97, D_80800CE0_indrv_audio}, {0x98, D_80800CF8_indrv_audio}, {0x99, D_80800D10_indrv_audio},
+    {0x9A, D_80800D28_indrv_audio}, {0x9B, D_80800D40_indrv_audio}, {0x9C, D_80800D58_indrv_audio},
+    {0x9D, D_80800D70_indrv_audio}, {0x9E, D_80800D88_indrv_audio}, {0x9F, D_80800DA0_indrv_audio},
+    {0xA0, D_80800DB8_indrv_audio}, {0xA1, D_80800DD0_indrv_audio}, {0xA2, D_80800DE8_indrv_audio},
+    {0xA3, D_80800E00_indrv_audio}, {0xA4, D_80800E18_indrv_audio}, {0xA5, D_80800E30_indrv_audio},
+    {0xA6, D_80800E48_indrv_audio}, {0xA7, D_80800E60_indrv_audio}, {0xA8, D_80800E78_indrv_audio},
+    {0xA9, D_80800E90_indrv_audio}, {0xAA, D_80800EA8_indrv_audio}, {0xAB, D_80800EC0_indrv_audio},
+    {0xAC, D_80800ED8_indrv_audio}, {0xAD, D_80800FB0_indrv_audio}, {0xAE, D_80800EF0_indrv_audio},
+    {0xAF, D_80800F08_indrv_audio}, {0xB0, D_80800F20_indrv_audio}, {0xB1, D_80800F38_indrv_audio},
+    {0xB2, D_80800F50_indrv_audio}, {0xB3, D_80800F94_indrv_audio}, {0xB4, D_80800F68_indrv_audio},
+    {0xB5, D_80800F80_indrv_audio}};
 u32 D_80801A4C_indrv_audio[1] = {0x0};
+
+void func_80800000_indrv_audio(Unk80132ED0* marker, s32 arg1, s16* sfx)
+{
+    f32 pos[3];
+    u8 id;
+    f32 sp2C[3];
+    f32 sp20[3];
+
+    if (arg1 >= 0) {
+        func_800DBEFC(marker->unk4, arg1, pos);
+    } else {
+        ml_vec3s_to_vec3f(pos, &marker->unk0->unk4);
+    }
+    id = func_800C4350(0, pos, D_80801478_indrv_audio);
+    func_800C4350(id, pos, sfx);
+    func_8010FFB0(func_8008FFE8(), sp2C, sp20);
+    if (!func_800F20BC(sp20[1], func_800F1DF4(pos, sp2C), 50.0f)) {
+        func_800C3AE0(id, 0.25f);
+    }
+    func_800C3BDC(id);
+}
+
+void func_808000BC_indrv_audio(Unk80132ED0* marker, s16* sfx)
+{
+    u8 id;
+
+    id = func_800C4350(0, NULL, D_80801478_indrv_audio);
+    func_800C4350(id, NULL, sfx);
+    func_800C3BDC(id);
+}
+
+void indrv_audio_entrypoint_0(Unk80132ED0* marker, s32 arg1, s32 arg2)
+{
+    s32 i;
+
+    for (i = 0; i < 181; i++) {
+        if (arg1 == D_808014A4_indrv_audio[i].id) {
+            switch (arg2) {
+                case -3:
+                    if (func_80106790(marker)->unk7C_12) {
+                        func_80800000_indrv_audio(marker, -2, D_808014A4_indrv_audio[i].sfx);
+                    }
+                    break;
+                case -2:
+                    func_808000BC_indrv_audio(marker, D_808014A4_indrv_audio[i].sfx);
+                    break;
+                case -4:
+                    if (flag_getValue(FLAG0_00E_UNK)) {
+                        func_80800000_indrv_audio(marker, -1, D_808014A4_indrv_audio[i].sfx);
+                    }
+                    break;
+                default:
+                    func_80800000_indrv_audio(marker, arg2, D_808014A4_indrv_audio[i].sfx);
+                    break;
+            }
+        }
+    }
+}

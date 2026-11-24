@@ -1,471 +1,352 @@
-// Most likely the actor-side view of the players: cached main player state, AI perception queries
-// (distance, zone, angle, cone) and pushing players out of an actor's collision cylinder.
-#include "common.h"
+#include "core2/1EE5DF0.h"
 
 typedef struct {
-    u8 pad_0[8];
-    f32 pos_y;
-    u8 pad_C[0x64];
-    unsigned zone : 7;
-    unsigned unk_70_7 : 15;
-    unsigned section : 6;
-    unsigned unk_70_28 : 4;
-} local_type;
-extern f32 D_80136F54;
-extern s32 func_800CC338();
-extern f32 ml_vec3f_dot_product(f32 *, f32 *);
-extern void func_800F4EC8(s32, f32 *, f32, f32, f32);
-extern s32 character_getActiveIndex();
-extern s32 bs_getSplitStatus(void);
-extern s32 _character_findCharOfTransform(s32);
-typedef struct {
-    u8 pad_0[0x38];
-    f32 scale;
-    u8 pad_3C[0x26];
-    u16 radius;
-    u8 pad_64[0x24];
-    s16 unk_88;
-    s16 unk_8A;
-} S_10C878;
-extern f32 func_80103F38(void *, f32 *);
-extern f32 func_8010A40C();
-extern void func_8008FB58(f32 *, f32, f32);
-extern s32 func_800F00A4(f32 *, f32, f32, f32, f32 *);
-typedef struct {
-    f32 pos[3];
-    s16 active;
-    s16 ok;
-} Bounds_80136F50;
-extern Bounds_80136F50 D_80136F50;
-extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
-extern s32 func_800F0064(f32 *, f32, f32 *);
-extern s32 D_80136F68[];
-extern s32 character_getMaxCharacters(void);
-extern s32 func_800F6438(s32);
-extern s32 D_80136F8C;
-extern f32 ml_absNormalizeAngle_f(f32);
-extern f32 mlAbsF(f32);
-extern void func_80102844(s32, f32, s32, void *);
-f32 func_80102D78(Actor *param_0, f32 *param_1);
-extern s32 func_800F57C0(s32 param_0);
-extern f32 func_800F5794(s32, f32 *, s32);
-extern s32 func_800F0008(f32 *, f32, f32 *, f32);
-extern f32 time_getDelta(void);
-extern void ml_vec3f_apply_scale(s32, f32);
-void func_800F5A2C(s32 a, s32 b, s32 *c);
-void ml_vec3f_subtract(s32 *a, s32 *b);
-void ml_vec3f_sum(s32 a, s32 *b, s32 *c);
-void ml_vec3f_add(s32 a, s32 *b);
-extern s16 D_80136F5C;
-extern s16 D_80136F5E;
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void character_getCoords(s32, f32 *);
-extern s32 func_800F0734(f32 *, f32 *, f32 *, f32, f32, f32 *, f32 *);
-extern f32 func_800F0C68(f32 *, f32 *, f32, f32);
-extern void func_800F5BF0(s32, f32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern f32 ml_vec3f_magnitude_sq(f32 *);
-extern s32 func_800F0BD0(f32 *, f32 *, f32, f32);
-extern s32 func_800F682C(s32 param_0);
-extern s32 func_80109EE0(s32 param_0, s32 param_1);
-extern void func_800F4F34(s32 param_0, s32 param_1, f32 param_2, f32 param_3);
-void func_8010CE28();
-int func_8010D600();
-void func_8010D6E0(s32 param_0, s32 param_1, f32 param_2, f32 param_3);
+    /* 0x00 */ f32 position[3];
+    /* 0x0C */ s16 unkC;
+    /* 0x0E */ s16 unkE;
+} Unk80136F50;
 
+typedef struct {
+    /* 0x00 */ s32 list[8];
+    /* 0x20 */ s32 count;
+    /* 0x24 */ s32 index;
+} Unk80136F68;
+
+extern Unk80136F50 D_80136F50;
 extern s32 D_80136F60;
 extern s32 D_80136F64;
+extern Unk80136F68 D_80136F68;
 
-// Cached player state and AI perception queries (distance, zone, angle, cone, segment hit, lead).
-// Cached player vs the actor's zone/section.
-s32 func_8010C500(u8 *actor)
+s32 func_8010C500(Actor* arg0)
 {
-    u32 bits;
-    u32 zone;
-    u32 section;
-
-    bits = *(u32 *) ((s8 *) actor + 0x70);
-    zone = bits >> 25;
-    if (zone == 0) {
-        return 1;
+    if (arg0->unk70_25 == 0) {
+        return TRUE;
     }
-    section = ((bits << 22) >> 26) - 1;
-    return (func_800CC338(D_80136F50.pos, zone - 1, section) + 1) != 0;
+    return func_800CC338(D_80136F50.position, arg0->unk70_25 - 1, arg0->unk70_4 - 1) != -1;
 }
 
-// Same as func_8010C500, for the player in slot `player`.
-int func_8010C550(void *actor, void *player)
+s32 func_8010C550(Actor* arg0, s32 arg1)
 {
-    f32 pos[3];
-    u32 bits;
-    if (!(((u32 *) actor)[0x70 / 4] >> 25)) {
-        return 1;
+    f32 sp1C[3];
+
+    if (arg0->unk70_25 == 0) {
+        return TRUE;
     }
-    character_getCoords(player, &pos);
-    bits = ((u32 *) actor)[0x70 / 4];
-    return (func_800CC338(&pos, (bits >> 0x19) - 1, ((bits << 0x16) >> 0x1A) - 1,
-                          actor) +
-            1) != 0;
+    character_getCoords(arg1, sp1C);
+    return func_800CC338(sp1C, arg0->unk70_25 - 1, arg0->unk70_4 - 1) != -1;
 }
 
-// Cached player within +-range of the actor's height and in its zone/section.
-int func_8010C5C0(local_type *actor, f32 range)
+int func_8010C5C0(Actor* arg0, f32 arg1)
 {
-    if (actor->zone == 0)
-        return 1;
-    return D_80136F54 < actor->pos_y + range && actor->pos_y - range < D_80136F54 &&
-           func_800CC338(D_80136F50.pos, actor->zone - 1, actor->section - 1) != -1;
+    if (arg0->unk70_25 == 0) {
+        return TRUE;
+    }
+    return D_80136F50.position[1] < arg0->position[1] + arg1
+        && arg0->position[1] - arg1 < D_80136F50.position[1]
+        && func_800CC338(D_80136F50.position, arg0->unk70_25 - 1, arg0->unk70_4 - 1) != -1;
 }
 
-int func_8010C668(local_type *actor, f32 *pos, f32 top_offset, f32 bottom_offset)
+int func_8010C668(Actor* arg0, f32* arg1, f32 arg2, f32 arg3)
 {
-    if (actor->zone == 0)
-        return 1;
-    return D_80136F50.pos[1] < pos[1] + top_offset && pos[1] + bottom_offset < D_80136F50.pos[1] &&
-           func_800CC338(D_80136F50.pos, actor->zone - 1, actor->section - 1) != -1;
+    if (arg0->unk70_25 == 0) {
+        return TRUE;
+    }
+    return D_80136F50.position[1] < arg1[1] + arg2
+        && arg1[1] + arg3 < D_80136F50.position[1]
+        && func_800CC338(D_80136F50.position, arg0->unk70_25 - 1, arg0->unk70_4 - 1) != -1;
 }
 
-s32 func_8010C710(actor)
-f32 *actor;
+s32 func_8010C710(Actor* arg0)
 {
     f32 diff[3];
-    ml_getdiff_vec3f(diff, actor + 1, D_80136F50.pos);
-    return (s32) ml_vec3f_dot_product(diff, diff);
+
+    ml_getdiff_vec3f(diff, arg0->position, D_80136F50.position);
+    return ml_vec3f_dot_product(diff, diff);
 }
 
-int func_8010C754()
+s32 func_8010C754(Actor* arg0)
 {
-    f32 dist_sq;
-    dist_sq = func_8010C710();
-    return sqrtf(dist_sq);
+    return sqrtf(func_8010C710(arg0));
 }
 
-// Push players out of an actor's solid cylinder or sphere.
-// Pushes the players out of a collision cylinder at pos.
-void func_8010C788(f32 *pos, f32 unk_0, f32 unk_1, f32 radius)
+void func_8010C788(f32* arg0, f32 arg1, f32 arg2, f32 arg3)
 {
-    s32 player;
-    s32 unk_2;
-    player = character_getActiveIndex();
-    radius -= 30.0f;
+    s32 active;
+    s32 i;
 
-if (bs_getSplitStatus() == 3) {
-    unk_2 = _character_findCharOfTransform(0xA);
-    if (unk_2 >= 0) {
-        func_800F4EC8(unk_2, pos, unk_0, unk_1, radius);
+    active = character_getActiveIndex();
+    arg3 -= 30.0f;
+    if (bs_getSplitStatus() == SPLIT_STATE_TALON_TORPEDO) {
+        i = _character_findCharOfTransform(TRANSFORM_A_BANJO);
+        if (i >= 0) {
+            func_800F4EC8(i, arg0, arg1, arg2, arg3);
+        }
+    }
+    func_800F4EC8(active, arg0, arg1, arg2, arg3);
+}
+
+void func_8010C820(Actor* arg0, s32 arg1, s32 arg2)
+{
+    func_8010C788(arg0->position, arg1, 0.0f, arg2 + 30);
+}
+
+void func_8010C878(Actor* arg0, f32* arg1, f32 arg2)
+{
+    f32 x;
+    f32 y;
+    f32 z;
+
+    x = arg0->unk8A * arg0->scale;
+    y = arg0->unk88 * arg0->scale;
+    z = arg0->scale * arg0->unk60_0 * arg2;
+    if (arg0->unk60_0 != 0) {
+        func_8010C788(arg1, x, y, z);
     }
 }
 
-func_800F4EC8(player, pos, unk_0, unk_1, radius);
-}
-
-void func_8010C820(u8 *actor, s32 unk_0, s32 radius)
+void func_8010C908(Actor* arg0, f32* arg1)
 {
-    func_8010C788((f32 *) (actor + 4), unk_0, 0.0f, radius + 0x1e);
+    func_8010C878(arg0, arg1, func_8010A40C(arg0));
 }
 
-void func_8010C878(S_10C878 *actor, void *pos, f32 size_scale)
+void func_8010C93C(Actor* arg0, f32* arg1, f32 arg2)
 {
-    f32 unk_0 = actor->unk_8A * actor->scale;
-    f32 unk_1 = actor->unk_88 * actor->scale;
-    f32 radius = actor->scale * (f32) (u32) actor->radius * size_scale;
-
-if (actor->radius != 0) {
-    func_8010C788(pos, unk_0, unk_1, radius);
+    func_8010C878(arg0, arg1, arg2);
 }
 
-}
-
-void func_8010C908(s32 actor, s32 pos)
+void func_8010C964(Actor* arg0)
 {
-    func_8010C878(actor, pos, func_8010A40C());
+    f32 sp24[3];
+    s32 pad;
+    f32 sp1C;
+
+    sp1C = func_80103F38(arg0, sp24);
+    func_8008FB58(sp24, 0.0f, func_8010A40C(arg0) * sp1C);
 }
 
-void func_8010C93C(s32 actor, s32 pos, f32 size_scale)
+s32 func_8010C9B0(f32 arg0[3], s32 arg1)
 {
-    func_8010C878(actor, pos, size_scale);
-}
-
-void func_8010C964(void *actor)
-{
-    // Matching: the extra array element is needed for the match.
-    f32 pos[4];
-    f32 radius;
-    radius = func_80103F38(actor, &pos[1]);
-    func_8008FB58(&pos[1], 0.0f, func_8010A40C(actor) * radius);
-
-}
-
-// Matching: the last call has no return statement; needed for the match.
-s32 func_8010C9B0(s32 center, s32 radius)
-{
-    if (D_80136F50.ok == 0) {
-        return 0;
+    if (D_80136F50.unkE == 0) {
+        return FALSE;
     }
-
-position_isWithinRangeOf(center, (f32) radius, D_80136F50.pos);
-
+    return position_isWithinRangeOf(arg0, arg1, D_80136F50.position);
 }
 
-s32 func_8010C9FC(void *center, s32 unk_0, s32 unk_1, s32 unk_2)
+s32 func_8010C9FC(void* arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    if (D_80136F50.ok == 0) {
-        return 0;
+    if (D_80136F50.unkE == 0) {
+        return FALSE;
     }
-
-return func_800F00A4(center, (f32) unk_0, (f32) unk_1, (f32) unk_2, D_80136F50.pos);
-
+    return func_800F00A4(arg0, arg1, arg2, arg3, D_80136F50.position);
 }
 
-// Matching: the last call has no return statement; needed for the match.
-s32 func_8010CA74(s32 center, s32 unk_0)
+s32 func_8010CA74(f32* arg0, s32 arg1)
 {
-    if (D_80136F50.ok == 0) {
-        return 0;
+    if (D_80136F50.unkE == 0) {
+        return FALSE;
     }
-
-func_800F0064(center, (f32) unk_0, D_80136F50.pos);
-
+    return func_800F0064(arg0, arg1, D_80136F50.position);
 }
 
-s32 func_8010CAC0(f32 *center, u32 radius)
+s32 func_8010CAC0(f32* arg0, s32 arg1)
 {
-    if (D_80136F50.active == 0) {
-        return 0;
+    if (D_80136F50.unkC == 0) {
+        return FALSE;
     }
-
-return position_isWithinRangeOf(center, (f32) (s32) radius, D_80136F50.pos);
-
+    return position_isWithinRangeOf(arg0, arg1, D_80136F50.position);
 }
 
-s32 func_8010CB0C(f32 center[3], u32 unk_0, u32 unk_1, u32 unk_2)
+s32 func_8010CB0C(f32 arg0[3], s32 arg1, s32 arg2, s32 arg3)
 {
-    if (D_80136F50.active == 0) {
-        return 0;
+    if (D_80136F50.unkC == 0) {
+        return FALSE;
     }
-
-return func_800F00A4(center, (f32) (s32) unk_0, (f32) (s32) unk_1, (f32) (s32) unk_2,
-                     D_80136F50.pos);
-
+    return func_800F00A4(arg0, arg1, arg2, arg3, D_80136F50.position);
 }
 
-s32 func_8010CB84(f32 *center, u32 unk_0)
+s32 func_8010CB84(f32* arg0, s32 arg1)
 {
-    if (D_80136F50.active == 0) {
-        return 0;
+    if (D_80136F50.unkC == 0) {
+        return FALSE;
     }
-
-return func_800F0064(center, (f32) (s32) unk_0, D_80136F50.pos);
+    return func_800F0064(arg0, arg1, D_80136F50.position);
 }
 
-// Writes the center of the player's body (position + 60 up) and returns its radius.
-f32 func_8010CBD0(s32 player, u8 *pos)
+f32 func_8010CBD0(s32 arg0, f32 arg1[3])
 {
-    character_getCoords(player, pos);
-    *(f32 *) ((char *) pos + 4) = *(f32 *) ((char *) pos + 4) + 60.0f;
+    character_getCoords(arg0, arg1);
+    arg1[1] += 60.0f;
     return 90.0f;
 }
 
-// Collects the players within radius of center into D_80136F68 (count at [8], iterator at [9]).
-// Returns the count.
-s32 func_8010CC10(s32 center, f32 radius)
+s32 func_8010CC10(f32 arg0[3], f32 arg1)
 {
     s32 i;
-    f32 player_radius;
-    f32 player_pos[3];
+    f32 range;
+    f32 sp34[3];
 
-    D_80136F68[8] = 0;
-    D_80136F68[9] = 0;
+    D_80136F68.count = 0;
+    D_80136F68.index = 0;
     for (i = 0; i < character_getMaxCharacters(); i++) {
-
-if (func_800F6438(i)) {
-    player_radius = func_8010CBD0(i, player_pos);
-    if (position_isWithinRangeOf(center, radius + player_radius, player_pos)) {
-        D_80136F68[D_80136F68[8]] = i;
-        D_80136F68[8]++;
-    }
-}
-
-}
-return D_80136F68[8];
-}
-
-// Resets the iterator over the players found by func_8010CC10.
-int func_8010CCE0()
-{
-    D_80136F8C = 0;
-}
-
-// Next player found by func_8010CC10, or -1 when done.
-int func_8010CCEC()
-{
-    int player;
-    if (((int *) D_80136F68)[9] >= ((int *) D_80136F68)[8]) {
-        return -1;
-
-}
-player = ((int *) D_80136F68)[((int *) D_80136F68)[9]];
-(int *) D_80136F68[9]++;
-return player;
-}
-
-void func_8010CD28(s32 actor)
-{
-    func_800F1DF4(actor + 4, D_80136F50.pos);
-}
-
-int func_8010CD50(s32 actor, s32 player)
-{
-    f32 pos[3];
-    character_getCoords(player | 0, pos);
-    func_800F1DF4(actor + 4, pos);
-}
-
-int func_8010CD88(u8 *actor, f32 tolerance_0, f32 tolerance_1)
-{
-    f32 angle[2];
-    func_8010CE28(actor, angle);
-    angle[0] = mlAbsF(ml_absNormalizeAngle_f(*(f32 *) (actor + 0x44) - angle[0]));
-    angle[1] = mlAbsF(ml_absNormalizeAngle_f(*(f32 *) (actor + 0x48) - angle[1]));
-    return angle[1] < tolerance_1 && angle[0] < tolerance_0;
-}
-
-void func_8010CE28(actor, angle) s32 actor;
-f32 *angle;
-{
-    func_800F18FC(actor + 4, D_80136F50.pos, angle);
-    *angle = 360.0f - *angle;
-}
-
-void func_8010CE70(s32 actor, s32 unk_0, s32 unk_1)
-{
-    func_80102844(actor, (f32) unk_0, unk_1, &D_80136F50);
-}
-
-s32 func_8010CEAC(Actor *actor)
-{
-    f32 player_pos[3];
-
-    func_8010D600(player_pos);
-    *(f32 *) ((char *) actor + 0x54) = func_80102D78(actor, player_pos);
-    return func_80102BF8(actor, 0x3DCCCCCD, 0x40800000, 0x43340000);
-}
-
-s32 func_8010CEF8(s32 actor, s32 radius)
-{
-    s32 player;
-    f32 unk_0;
-    f32 point;
-    s32 count;
-    s32 i;
-    s32 unk_1;
-
-    unk_1 = actor + 4;
-    player = character_getActiveIndex();
-    count = func_800F57C0(player);
-    i = 0;
-    if (count > 0) {
-    loop_2:
-        if (func_800F0008(actor + 4, (f32) radius, &point,
-                          func_800F5794(player, &point, i)) != 0) {
-            return 1;
-        }
-
-i += 1;
-
-if (i < count) {
-    goto loop_2;
-}
-
-}
-return 0;
-}
-
-s32 func_8010CFBC(s32 pos, s32 y_offset, s32 radius)
-{
-    s32 count;
-    s32 player;
-    f32 point[3];
-    s32 i;
-    f32 center[3];
-
-    player = character_getActiveIndex();
-    count = func_800F57C0(player);
-    ml_vec3f_copy(center, pos);
-    i = 0;
-    center[1] += (f32) y_offset;
-    if (count > 0) {
-        do {
-            if (func_800F0008(center, (f32) radius, point,
-                              func_800F5794(player, point, i)) != 0) {
-                return 1;
+        if (func_800F6438(i)) {
+            range = func_8010CBD0(i, sp34);
+            if (position_isWithinRangeOf(arg0, arg1 + range, sp34)) {
+                D_80136F68.list[D_80136F68.count] = i;
+                D_80136F68.count++;
             }
-            i++;
-        } while (i != count);
-
-}
-return 0;
+        }
+    }
+    return D_80136F68.count;
 }
 
-// Predicts where the player in slot `player` will be after `seconds`, written to out.
-void func_8010D09C(s32 player, s32 out, f32 seconds)
+void func_8010CCE0(void)
 {
-    s32 prev_pos[3];
-    s32 pos[3];
-    s8 _sfpad[8];
-    s32 velocity;
-    f32 inv_dt;
-    inv_dt = 1.0f / time_getDelta();
-    character_getCoords(player, &pos);
-    func_800F5A2C(player, 8, &prev_pos);
-    ml_getdiff_vec3f(&velocity, &pos, &prev_pos);
-    ml_vec3f_apply_scale(&velocity, seconds * inv_dt);
-    ml_vec3f_sum(out, &pos, &velocity);
+    D_80136F68.index = 0;
 }
 
-void func_8010D12C(s32 player, s32 out, f32 seconds, s32 unk_0)
+s32 func_8010CCEC(void)
 {
-    s32 prev_pos[3];
-    s32 pos[3];
-    s32 velocity[3];
-    s32 unk_1[3];
-    f32 inv_dt;
-
-    inv_dt = 1.0f / time_getDelta();
-    character_getCoords(player, &pos[0]);
-    func_800F5A2C(player, 8, &prev_pos[0]);
-    func_800F5A2C(player, unk_0, &unk_1);
-    ml_vec3f_subtract(&unk_1, &pos[0]);
-    ml_getdiff_vec3f(&velocity[0], &pos[0], &prev_pos[0]);
-    ml_vec3f_apply_scale(&velocity[0], seconds * inv_dt);
-    ml_vec3f_sum(out, &pos[0], &velocity[0]);
-    ml_vec3f_add(out, &unk_1);
+    if (D_80136F68.index >= D_80136F68.count) {
+        return -1;
+    }
+    return D_80136F68.list[D_80136F68.index++];
 }
 
-// Caches the main player's state for this frame.
-int func_8010D1E8()
+f32 func_8010CD28(Actor* arg0)
 {
-    activePlayer_getCoords(D_80136F50.pos);
-    D_80136F5C = func_80090128();
-    D_80136F5E = func_80090150();
+    return func_800F1DF4(arg0->position, D_80136F50.position);
+}
+
+f32 func_8010CD50(Actor* arg0, u32 arg1)
+{
+    f32 sp1C[3];
+
+    character_getCoords(arg1, sp1C);
+    return func_800F1DF4(arg0->position, sp1C);
+}
+
+int func_8010CD88(Actor* arg0, f32 arg1, f32 arg2)
+{
+    f32 sp20[2];
+
+    func_8010CE28(arg0, sp20);
+    sp20[0] = mlAbsF(ml_absNormalizeAngle_f(arg0->rotation[0] - sp20[0]));
+    return mlAbsF(ml_absNormalizeAngle_f(arg0->rotation[1] - sp20[1])) < arg2 && sp20[0] < arg1;
+}
+
+void func_8010CE28(Actor* arg0, f32* arg1)
+{
+    func_800F18FC(arg0->position, D_80136F50.position, arg1);
+    arg1[0] = 360.0f - arg1[0];
+}
+
+void func_8010CE70(Actor* arg0, s32 arg1, s32 arg2)
+{
+    func_80102844(arg0, arg1, arg2, D_80136F50.position);
+}
+
+void func_8010CEAC(Actor* arg0)
+{
+    f32 sp1C[3];
+
+    func_8010D600(sp1C);
+    arg0->unk54 = func_80102D78(arg0, sp1C);
+    func_80102BF8(arg0, 0.1f, 4.0f, 180.0f);
+}
+
+s32 func_8010CEF8(Actor* arg0, s32 arg1)
+{
+    f32 sp54[3];
+    s32 active;
+    s32 count;
+    s32 i;
+
+    active = character_getActiveIndex();
+    count = func_800F57C0(active);
+    for (i = 0; i < count; i++) {
+        if (func_800F0008(arg0->position, arg1, sp54, func_800F5794(active, sp54, i))) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+s32 func_8010CFBC(f32* arg0, s32 arg1, s32 arg2)
+{
+    s32 active;
+    s32 count;
+    f32 sp54[3];
+    s32 i;
+    f32 sp44[3];
+
+    active = character_getActiveIndex();
+    count = func_800F57C0(active);
+    ml_vec3f_copy(sp44, arg0);
+    sp44[1] += arg1;
+    for (i = 0; i < count; i++) {
+        if (func_800F0008(sp44, arg2, sp54, func_800F5794(active, sp54, i))) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+void func_8010D09C(s32 arg0, f32* arg1, f32 arg2)
+{
+    f32 sp34[3];
+    f32 sp28[3];
+    f32 sp1C[3];
+    f32 inv;
+
+    inv = 1.0f / time_getDelta();
+    character_getCoords(arg0, sp28);
+    func_800F5A2C(arg0, 8, sp34);
+    ml_getdiff_vec3f(sp1C, sp28, sp34);
+    ml_vec3f_apply_scale(sp1C, arg2 * inv);
+    ml_vec3f_sum(arg1, sp28, sp1C);
+}
+
+void func_8010D12C(s32 arg0, f32* arg1, f32 arg2, s32 arg3)
+{
+    f32 sp44[3];
+    f32 sp38[3];
+    f32 sp2C[3];
+    f32 sp20[3];
+    f32 inv;
+
+    inv = 1.0f / time_getDelta();
+    character_getCoords(arg0, sp38);
+    func_800F5A2C(arg0, 8, sp44);
+    func_800F5A2C(arg0, arg3, sp20);
+    ml_vec3f_subtract(sp20, sp38);
+    ml_getdiff_vec3f(sp2C, sp38, sp44);
+    ml_vec3f_apply_scale(sp2C, arg2 * inv);
+    ml_vec3f_sum(arg1, sp38, sp2C);
+    ml_vec3f_add(arg1, sp20);
+}
+
+void func_8010D1E8(void)
+{
+    activePlayer_getCoords(D_80136F50.position);
+    D_80136F50.unkC = func_80090128();
+    D_80136F50.unkE = func_80090150();
     D_80136F60 = activePlayer_getTransformation();
     D_80136F64 = func_8008FF6C();
 }
 
-int func_8010D23C()
+s32 func_8010D23C(void)
 {
-    return D_80136F5C;
+    return D_80136F50.unkC;
 }
 
-int func_8010D248()
+s32 func_8010D248(void)
 {
-    return D_80136F5E;
+    return D_80136F50.unkE;
 }
 
-// Copies the cached player position to dest.
-void func_8010D254(s32 dest)
+void func_8010D254(f32* arg0)
 {
-    ml_vec3f_copy(dest, D_80136F50.pos);
+    ml_vec3f_copy(arg0, D_80136F50.position);
 }
 
 s32 func_8010D278()
@@ -478,65 +359,53 @@ s32 func_8010D284()
     return D_80136F64;
 }
 
-s32 func_8010D290(s32 unk_0)
+s32 func_8010D290(s32 arg0)
 {
+    s32 active;
     s32 i;
-    s32 main_player;
-    main_player = character_getActiveIndex(unk_0);
-    if (main_player == (-1)) {
-        return -1;
 
-}
-if (func_800F6438(main_player)) {
-    // Matching: needed for the match.
-    if (1) {
-        if (character_includedInTransformMask(main_player, unk_0) == 0) {
-            return main_player;
+    active = character_getActiveIndex();
+    if (active == -1) {
+        return -1;
+    }
+    if (func_800F6438(active) && !character_includedInTransformMask(active, arg0)) {
+        return active;
+    }
+    for (i = 0; i < 8; i++) {
+        if (i == active) {
+            continue;
+        }
+        if (func_800F6438(i) && !character_includedInTransformMask(i, arg0)) {
+            return i;
         }
     }
-
+    return -1;
 }
-for (i = 0; i < 8; i++) {
-    if (i != main_player) {
-        if (func_800F6438(i)) {
-            if (character_includedInTransformMask(i, unk_0) == 0) {
+
+s32 func_8010D350(f32 arg0[3], f32 arg1[3], f32 arg2, s32 arg3)
+{
+    f32 sp9C[3];
+    f32 sp90[3];
+    f32 sp84[3];
+    f32 sp78[3];
+    s32 pad;
+    f32 var_f24;
+    s32 i;
+
+    ml_vec3f_copy(sp90, arg0);
+    ml_vec3f_copy(sp84, arg1);
+    var_f24 = 120.0f;
+    for (i = 0; i < character_getMaxCharacters(); i++) {
+        if (func_800F6438(i) && i != arg3) {
+            character_getCoords(i, sp9C);
+            var_f24 += arg2 * 2;
+            sp9C[1] -= arg2;
+            if (func_800F0734(sp90, sp84, sp9C, 55.0f + arg2, var_f24, sp78, sp78)) {
                 return i;
             }
         }
     }
-
-}
-
-return -1;
-}
-
-// Index of the player hit by the segment (skipping one player), or -1.
-s32 func_8010D350(f32 *seg_start, f32 *seg_end, f32 unk_0, s32 skip_player)
-{
-    f32 pos[3];
-    f32 start[3];
-    f32 end[3];
-    f32 hit[3];
-    f32 unk_1;
-    f32 unk_2;
-    f32 unk_3;
-    s32 i;
-    ml_vec3f_copy(start, seg_start);
-    ml_vec3f_copy(end, seg_end);
-    unk_1 = 120.0f;
-    for (i = 0; i < character_getMaxCharacters(); i++) {
-        if (func_800F6438(i) && i != skip_player) {
-            unk_2 = unk_0 * 2;
-            unk_3 = 55.0f + unk_0;
-            character_getCoords(i, pos);
-            pos[1] -= unk_0;
-            unk_1 += unk_2;
-            if (func_800F0734(start, end, pos, unk_3, unk_1, hit, hit))
-                return i;
-        }
-
-}
-return -1;
+    return -1;
 }
 
 // Nearest player in the cone from origin, or -1.
@@ -573,56 +442,46 @@ if (best == -1)
 return best;
 }
 
-void func_8010D5DC(s32 arg0, s32 arg1)
+s32 func_8010D5DC(s32 arg0,s32 arg1)
 {
-    func_8010114C(arg0, 0x32, arg1);
+    return func_8010114C(arg0,0x32,arg1);
 }
 
-int func_8010D600(dest)
-s32 dest;
+void func_8010D600(f32* arg0)
 {
-    // Matching: the empty if with the repeated test is needed for the match.
-    if ((dest && dest) && dest) {
-    }
-    if (func_8010D23C(dest)) {
-        activePlayer_getCoords(dest);
+    if (func_8010D23C()) {
+        activePlayer_getCoords(arg0);
     } else {
-        func_800E3980();
+        func_800E3980(arg0);
     }
 }
 
-int func_8010D640(s32 dest)
+void func_8010D640(f32 arg0[3])
 {
-    if ((func_8010D23C() != 0) && (func_800DB9B0() == 0)) {
-        activePlayer_getCoords(dest);
-        return;
-
+    if (func_8010D23C() && !func_800DB9B0()) {
+        activePlayer_getCoords(arg0);
+    } else {
+        func_800E3980(arg0);
+    }
 }
-func_800E3980(dest);
-}
 
-// Pushes the players out of the actor's collision cylinder.
-void func_8010D690(void *actor)
+void func_8010D690(Actor* arg0)
 {
-    // Matching: the extra array element is needed for the match.
-    f32 pos[4];
-    f32 radius;
-    radius = func_80103F38(actor, &pos[1]);
-    func_8010D6E0(actor, &pos[1], 0.0f, func_8010A40C(actor) * radius);
+    f32 sp24[3];
+    s32 pad;
+    f32 sp1C;
+
+    sp1C = func_80103F38(arg0, sp24);
+    func_8010D6E0(arg0, sp24, 0.0f, func_8010A40C(arg0) * sp1C);
 }
 
-void func_8010D6E0(s32 actor, s32 pos, f32 unk_0, f32 radius)
+void func_8010D6E0(Actor* arg0, f32* arg1, f32 arg2, f32 arg3)
 {
     s32 i;
-    for (i = 0; i < 8; i++) {
-        if (func_800F6438(i) != 0) {
-            if (func_800F682C(i) != 0) {
-                if (func_80109EE0(actor, 1) == 0) {
-                    continue;
-                }
-            }
-            func_800F4F34(i, pos, unk_0, radius);
-        }
 
-}
+    for (i = 0; i < 8; i++) {
+        if (func_800F6438(i) && (!func_800F682C(i) || func_80109EE0(arg0, 1))) {
+            func_800F4F34(i, arg1, arg2, arg3);
+        }
+    }
 }

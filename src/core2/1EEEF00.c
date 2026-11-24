@@ -1,313 +1,257 @@
-// Camera pitch component of the dynamic camera: pitch limits (custom, fixed or derived from
-// distance and height), floor-slope lower limit, request clamping and timed pitch rotation.
 #include "core2/1EEEF00.h"
 
-// Camera pitch component. State slot at camera+0x3C, size 0x38.
-#define STATE(p) (*(LocalState **) ((u8 *) (p) + 0x3C))
-extern f32 ml_absNormalizeAngle_f(f32);
-extern f32 func_80013A7C(f32);
-extern f32 ml_vec3f_dot_product(f32 *, f32 *);
-extern void ml_vec3f_normalizeMagnitude(f32 *);
-extern void ml_vec3f_subtract(f32 *, f32 *);
-extern f32 func_800F1DCC(f32, f32);
-extern void func_800F5680(s32, f32 *);
-extern s32 character_isStable(s32);
-extern void func_801107B0();
-extern void func_801107F0();
-extern s32 func_80110840();
-extern f32 time_getDelta(void);
-extern f32 func_800F1344(f32, f32, f32, u32, f32);
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 mlAbsF(f32);
-extern void func_801160DC(void *, f32);
-typedef struct {
-    u8 pad_0[0xC];
-    s32 mode;
-    u8 unk_10, has_min, has_max, pad_13;
-    f32 low, high;
-    u8 unk_1C, active, pad_1E[2];
-    f32 target, current, velocity, elapsed, duration;
-} LocalState;
-extern f32 func_80013B7C(f32, f32);
-
-typedef struct {
-    u8 pad_0[0x1D];
-    u8 active;
-    u8 pad_1E[2];
-    f32 goal, current, velocity, elapsed, duration;
-} LocalTurn;
-typedef struct {
-    u8 pad_0[0x3C];
-    LocalTurn *turn;
-} LocalActor;
-
-// Camera pitch limits and timed pitch rotation.
-// Component size.
-s32 func_80115610()
+s32 func_80115610() 
 {
     return 0x38;
 }
 
-// Lower pitch limit derived from the floor normal under the player.
-void func_80115618(u8 *camera, f32 pitch, f32 offset)
+void func_80115618(PlayerState* self, f32 arg1, f32 arg2)
 {
-    f32 floor_normal[3];
-    f32 unk_0[3];
-    f32 limit;
-    f32 slope_angle;
-    s32 player;
-    f32 slope_diff;
-    f32 unk_1[3];
+    f32 sp54[3];
+    f32 sp48[3];
+    f32 angle;
+    f32 dot;
+    s32 sp3C;
+    f32 sp38;
+    f32 sp2C[3];
 
-    player = func_80110840(camera);
-    if (character_isStable(player) != 0) {
-        func_800F5680(player, floor_normal);
-        if (0.6f < floor_normal[1]) {
-            func_801107B0(camera, unk_0);
-            func_801107F0(camera, unk_1);
-            ml_vec3f_subtract(unk_0, unk_1);
-            ml_vec3f_normalizeMagnitude(unk_0);
-            slope_angle = func_80013A7C(ml_vec3f_dot_product(unk_0, floor_normal));
-            slope_diff = func_800F1DCC(90.0f, slope_angle);
-            limit = ml_absNormalizeAngle_f(pitch + slope_diff + offset);
-            if (*(u8 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0x11) != 0) {
-                if (*(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0) < limit) {
-                    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0) = limit;
+    sp3C = func_80110840(self);
+    if (character_isStable(sp3C)) {
+        func_800F5680(sp3C, sp54);
+        if (sp54[1] > 0.6f) {
+            func_801107B0(self, sp48);
+            func_801107F0(self, sp2C);
+            ml_vec3f_subtract(sp48, sp2C);
+            ml_vec3f_normalizeMagnitude(sp48);
+            dot = ml_vec3f_dot_product(sp48, sp54);
+            sp38 = func_80013A7C(dot);
+            angle = func_800F1DCC(90.0f, sp38);
+            angle = ml_absNormalizeAngle_f(arg1 + angle + arg2);
+            if (self->ncUnk3C->unk11) {
+                if (self->ncUnk3C->unk0 < angle) {
+                    self->ncUnk3C->unk0 = angle;
                 }
             } else {
-                *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0) = limit;
-                *(u8 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0x11) = 1U;
+                self->ncUnk3C->unk0 = angle;
+                self->ncUnk3C->unk11 = TRUE;
             }
-            if (*(u8 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0x12) != 0) {
-                limit = *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0);
-                if (*(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 4) < limit) {
-                    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 4) = limit;
-                }
+            if (self->ncUnk3C->unk12 && self->ncUnk3C->unk4 < self->ncUnk3C->unk0) {
+                self->ncUnk3C->unk4 = self->ncUnk3C->unk0;
             }
         }
     }
 }
 
-// Clamp a requested pitch to the active limits.
-f32 func_80115750(u8 *camera, f32 pitch)
+f32 func_80115750(PlayerState* self, f32 arg1)
 {
-    f32 unk_0;
-    f32 unk_1;
-    f32 min_pitch;
-    f32 max_pitch;
-    if ((*(u8 **) (camera + 0x3C))[0x10] && !(*(u8 **) (camera + 0x3C))[0x1C]) {
-        func_80115618(camera, pitch, *(f32 *) (*(u8 **) (camera + 0x3C) + 8));
-    }
-    min_pitch = *(f32 *) (*(u8 **) (camera + 0x3C) + 0);
-    max_pitch = *(f32 *) (*(u8 **) (camera + 0x3C) + 4);
-    if ((*(u8 **) (camera + 0x3C))[0x11] && func_800F1DCC(pitch, min_pitch) < 0.0f)
-        pitch = min_pitch;
-    if ((*(u8 **) (camera + 0x3C))[0x12] && func_800F1DCC(max_pitch, pitch) < 0.0f)
-        pitch = max_pitch;
-    return pitch;
-}
-
-void func_80115828(u8 *camera, f32 min_pitch, f32 max_pitch)
-{
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0) = min_pitch;
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 4) = max_pitch;
-    *(s8 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0x11) = 1;
-    *(s8 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0x12) = 1;
-}
-
-func_80115858(s32 camera, s32 mode)
-{
-    *(s32 *) (*(s32 *) (camera + 0x3C) + 0xc) = mode;
-}
-
-void func_80115864(void *camera, s32 value)
-{
-    ((s8 *) *(void **) ((char *) camera + 0x3C))[28] = value;
-}
-
-void func_80115870(u8 *camera, f32 offset)
-{
-    if (offset == 0.0f) {
-        *(s8 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0x10) = 0;
-    } else {
-        *(s8 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 0x10) = 1;
-    }
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) camera + 0x3C) + 8) = offset;
-}
-
-void func_801158B0(s32 camera, f32 low, f32 high)
-{
-    // Matching: the temporary and the stray `;` are needed for the match.
-    int byte_offset;
-    byte_offset = 0x14;
-    (*(f32 **) (camera + 0x3C))[byte_offset / 4] = low;
-    ;
-    (*(f32 **) (camera + 0x3C))[0x18 / 4] = high;
-}
-
-void func_801158CC(PlayerState *camera, f32 *out)
-{
-    func_80112550(camera, out);
-}
-
-// Angular approach helper; a byte-for-byte duplicate of func_801128D4 (1EEC090).
-// Move *current toward target with a speed limit, easing out near the target.
-void func_801158EC(f32 target, f32 *current, f32 *velocity, f32 accel, f32 max_speed, f32 slow_range)
-{
-    // Matching: pointer temporaries are needed for the match.
-    f32 *target_ref;
+    NcBaUnknown3C* mem;
     f32 diff;
-    f32 *current_src;
-    f32 dt;
-    f32 step;
-    f32 step_abs;
-    f32 delta;
-    if (target == *current) {
-        *velocity = 0.0f;
+    f32 min;
+    f32 max;
+
+    mem = self->ncUnk3C;
+    if (mem->unk10 && !mem->unk1C) {
+        func_80115618(self, arg1, mem->unk8);
+        mem = self->ncUnk3C;
+    }
+    min = mem->unk0;
+    max = mem->unk4;
+    if (mem->unk11) {
+        diff = func_800F1DCC(arg1, min);
+        if (diff < 0.0f) {
+            arg1 = min;
+        }
+    }
+    if (self->ncUnk3C->unk12) {
+        diff = func_800F1DCC(max, arg1);
+        if (diff < 0.0f) {
+            arg1 = max;
+        }
+    }
+    return arg1;
+}
+
+void func_80115828(PlayerState* self, f32 arg1, f32 arg2)
+{
+    self->ncUnk3C->unk0 = arg1;
+    self->ncUnk3C->unk4 = arg2;
+    self->ncUnk3C->unk11 = TRUE;
+    self->ncUnk3C->unk12 = TRUE;
+}
+
+void func_80115858(PlayerState* self, s32 arg1)
+{
+    self->ncUnk3C->unkC = arg1;
+}
+
+void func_80115864(PlayerState* self, s32 arg1)
+{
+    self->ncUnk3C->unk1C = arg1;
+}
+
+void func_80115870(PlayerState* self, f32 arg1)
+{
+    if (arg1 == 0.0f) {
+        self->ncUnk3C->unk10 = FALSE;
+    } else {
+        self->ncUnk3C->unk10 = TRUE;
+    }
+    self->ncUnk3C->unk8 = arg1;
+}
+
+void func_801158B0(PlayerState* self, f32 arg1, f32 arg2)
+{
+    self->ncUnk3C->unk14 = arg1;
+    self->ncUnk3C->unk18 = arg2;
+}
+
+void func_801158CC(PlayerState* arg0, f32* arg1)
+{
+    func_80112550(arg0, arg1);
+}
+
+void func_801158EC(f32 arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5) {
+    f32 phi_f0;
+    f32 sp38;
+    s32 pad34;
+    f32 sp30;
+    f32 sp2C;
+
+    if (arg0 == *arg1) {
+        *arg2 = 0.0f;
         return;
     }
-    dt = time_getDelta();
-    diff = func_800F1DCC(target, *current);
-    if (mlAbsF(diff) < slow_range) {
-        *velocity = func_800F1344(diff, 0.0f, slow_range, 0x41200000, max_speed);
-    } else {
-        delta = accel * dt;
-        if (diff < 0.0f) {
-            delta = -delta;
+    sp30 = time_getDelta();
+    sp38 = func_800F1DCC(arg0, *arg1);
+    if (mlAbsF(sp38) < arg5) {
+        *arg2 = func_800F1344(sp38, 0.0f, arg5, 10.0f, arg4);
+    }
+    else {
+        phi_f0 = arg3 * sp30;
+        if (sp38 < 0.0f) {
+            phi_f0 = -phi_f0;
         }
-        *velocity += delta;
-        if (*velocity < 0.0f) {
-            if (*velocity < -max_speed) {
-                *velocity = -max_speed;
+        *arg2 += phi_f0;
+        if (*arg2 < 0.0f) {
+            if (*arg2 < -arg4) {
+                *arg2 = -arg4;
             }
-        } else if (max_speed < *velocity) {
-            *velocity = max_speed;
+        }
+        else if (arg4 < *arg2) {
+            *arg2 = arg4;
         }
     }
-    step = *velocity * dt;
-    step_abs = mlAbsF(step);
-    if ((mlAbsF(diff) < step_abs) && ((step * diff) > 0.0f)) {
-        *velocity = 0.0f;
-        current_src = &*(target_ref = &target);
-        step = 0.0f;
-        *current = *current_src;
+    sp2C = *arg2 * sp30;
+    if ((mlAbsF(sp2C) > mlAbsF(sp38)) && ((sp2C * sp38) > 0.0f)) {
+        *arg2 = 0.0f;
+        *arg1 = arg0;
+        sp2C = 0.0f;
     }
-    *current = ml_normalizeAngle_f(*current + step);
+    *arg1 = ml_normalizeAngle_f(*arg1 + sp2C);
 }
 
-void func_80115A9C(void *camera)
+void func_80115A9C(PlayerState* self)
 {
-    f32 unk_0[3];
-    f32 delta[3];
-    f32 unk_1[3];
-    f32 angles[2];
-    s32 reached;
-    STATE(camera)->has_min = STATE(camera)->has_max = 0;
-    switch (STATE(camera)->mode) {
+    f32 sp5C[3];
+    f32 sp50[3];
+    f32 sp44[3];
+    f32 sp3C[2];
+    s32 done;
+
+    self->ncUnk3C->unk11 = self->ncUnk3C->unk12 = FALSE;
+    switch (self->ncUnk3C->unkC) {
         case 1:
-            func_80115828(camera, STATE(camera)->low, STATE(camera)->high);
+            func_80115828(self, self->ncUnk3C->unk14, self->ncUnk3C->unk18);
             break;
         case 2:
-            func_80115828(camera, -80.0f, 80.0f);
+            func_80115828(self, -80.0f, 80.0f);
             break;
     }
-    if (STATE(camera)->active) {
-        STATE(camera)->elapsed += time_getDelta();
-        func_801158CC(camera, unk_0);
-        func_801107F0(camera, unk_1);
-        ml_getdiff_vec3f(delta, unk_1, unk_0);
-        func_800F1A88(delta, angles);
-        if (STATE(camera)->duration < STATE(camera)->elapsed)
-            angles[0] = STATE(camera)->target;
-        reached = mlAbsF(STATE(camera)->target - angles[0]) < 1.0f;
-        func_80115828(camera, STATE(camera)->current, STATE(camera)->target);
-        func_801158EC(STATE(camera)->target, &STATE(camera)->current, &STATE(camera)->velocity,
-                      800.0f, 160.0f, 100.0f);
-        func_801160DC(camera, 0);
-        if (reached)
-            STATE(camera)->active = 0;
-    }
-}
-
-void func_80115C40(void *camera, float min_pitch)
-{
-    float max_pitch;
-    void *state;
-
-    state = *(void **) ((char *) camera + 0x3C);
-    if ((*(u8 *) ((char *) state + 0x11) == 0) ||
-        !(min_pitch < *(float *) ((char *) state + 0))) {
-        if (*(u8 *) ((char *) state + 0x12) != 0) {
-            max_pitch = *(float *) ((char *) state + 4);
-            if (max_pitch < min_pitch) {
-                min_pitch = max_pitch;
-            }
+    if (self->ncUnk3C->unk1D) {
+        self->ncUnk3C->unk2C += time_getDelta();
+        func_801158CC(self, sp5C);
+        func_801107F0(self, sp44);
+        ml_getdiff_vec3f(sp50, sp44, sp5C);
+        func_800F1A88(sp50, sp3C);
+        if (self->ncUnk3C->unk30 < self->ncUnk3C->unk2C) {
+            sp3C[0] = self->ncUnk3C->unk20;
         }
-        *(float *) ((char *) state + 0) = min_pitch;
-        *(u8 *) ((char *) *(void **) ((char *) camera + 0x3C) + 0x11) = 1U;
-    }
-}
-
-void func_80115CA4(u8 *camera, f32 max_pitch)
-{
-    u8 *state;
-    f32 min_pitch;
-    state = *(u8 **) ((s8 *) camera + 0x3C);
-    if (*(u8 *) ((s8 *) state + 0x12) == 0 || !(*(f32 *) ((s8 *) state + 4) < max_pitch)) {
-        if (*(u8 *) ((s8 *) state + 0x11) != 0) {
-            min_pitch = *(f32 *) (s8 *) state;
-            if (max_pitch < min_pitch) {
-                max_pitch = min_pitch;
-            }
+        done = mlAbsF(self->ncUnk3C->unk20 - sp3C[0]) < 1.0f;
+        func_80115828(self, self->ncUnk3C->unk24, self->ncUnk3C->unk20);
+        func_801158EC(self->ncUnk3C->unk20, &self->ncUnk3C->unk24, &self->ncUnk3C->unk28, 800.0f, 160.0f, 100.0f);
+        func_801160DC(self, 0.0f);
+        if (done) {
+            self->ncUnk3C->unk1D = FALSE;
         }
-        *(f32 *) ((s8 *) state + 4) = max_pitch;
-        *(*(u8 **) ((s8 *) camera + 0x3C) + 0x12) = 1;
     }
 }
 
-void func_80115D08(void *camera, s32 unk_1, f32 distance, f32 height, f32 range)
+void func_80115C40(PlayerState* self, f32 arg1)
+{
+    if (self->ncUnk3C->unk11 && arg1 < self->ncUnk3C->unk0) {
+        return;
+    }
+    if (self->ncUnk3C->unk12 && self->ncUnk3C->unk4 < arg1) {
+        arg1 = self->ncUnk3C->unk4;
+    }
+    self->ncUnk3C->unk0 = arg1;
+    self->ncUnk3C->unk11 = TRUE;
+}
+
+void func_80115CA4(PlayerState* self, f32 arg1)
+{
+    if (self->ncUnk3C->unk12 && self->ncUnk3C->unk4 < arg1) {
+        return;
+    }
+    if (self->ncUnk3C->unk11 && arg1 < self->ncUnk3C->unk0) {
+        arg1 = self->ncUnk3C->unk0;
+    }
+    self->ncUnk3C->unk4 = arg1;
+    self->ncUnk3C->unk12 = TRUE;
+}
+
+void func_80115D08(PlayerState* self, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
 {
     f32 angle;
-    f32 low;
-    f32 high;
-    angle = func_80013B7C(height, distance);
-    if (0.0f <= range) {
-        low = angle;
-        high = angle + range;
+    f32 min;
+    f32 max;
+
+    angle = func_80013B7C(arg3, arg2);
+    if (arg4 >= 0.0f) {
+        min = angle;
+        max = angle + arg4;
     } else {
-        low = angle + range;
-        high = angle - range;
+        min = angle + arg4;
+        max = angle - arg4;
     }
-    func_801158B0(camera, ml_normalizeAngle_f(low), ml_normalizeAngle_f(high));
+    func_801158B0(self, ml_normalizeAngle_f(min), ml_normalizeAngle_f(max));
 }
 
-// Matching: no return statement, needed for the match.
-int func_80115D88(Actor *camera)
+void func_80115D88(PlayerState* self)
 {
-    f32 unk_0[3];
-    f32 delta[3];
-    f32 unk_1[3];
+    f32 sp34[3];
+    f32 sp28[3];
+    f32 sp1C[3];
 
-    func_801107F0(camera, unk_0);
-    func_801158CC(camera, unk_1);
-    ml_getdiff_vec3f(delta, unk_0, unk_1);
-    func_800F1884(delta, *(u8 **) ((u8 *) camera + 0x3c) + 0x24);
-    *(f32 *) (*(u8 **) ((u8 *) camera + 0x3c) + 0x28) = 0.0f;
+    func_801107F0(self, sp34);
+    func_801158CC(self, sp1C);
+    ml_getdiff_vec3f(sp28, sp34, sp1C);
+    func_800F1884(sp28, &self->ncUnk3C->unk24);
+    self->ncUnk3C->unk28 = 0.0f;
 }
 
-// Start a timed smooth pitch rotation toward target.
-void func_80115DEC(LocalActor *camera, f32 target, f32 speed)
+void func_80115DEC(PlayerState* self, f32 arg1, f32 arg2)
 {
-    if (!camera->turn->active)
-        func_80115D88(camera);
-    camera->turn->goal = target;
-    camera->turn->elapsed = 0.0f;
-    camera->turn->duration =
-        mlAbsF(func_800F1DCC(camera->turn->goal, camera->turn->current)) * 1.2f / speed;
-    camera->turn->active = 1;
+    if (!self->ncUnk3C->unk1D) {
+        func_80115D88(self);
+    }
+    self->ncUnk3C->unk20 = arg1;
+    self->ncUnk3C->unk2C = 0.0f;
+    self->ncUnk3C->unk30 = mlAbsF(func_800F1DCC(self->ncUnk3C->unk20, self->ncUnk3C->unk24)) * 1.2f / arg2;
+    self->ncUnk3C->unk1D = TRUE;
 }
 
-f32 func_80115E88(u32 camera)
+f32 func_80115E88(PlayerState* self)
 {
-    return *(f32 *) (*(u32 **) (camera + 0x3C) + 6);
+    return self->ncUnk3C->unk18;
 }

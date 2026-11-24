@@ -1,10 +1,12 @@
-// Probably mixed actor-interaction code: damage with knockback and drops, hit-spark particles,
-// radius/cone hit queries over marker cubes, and small actor bitfield accessors.
-#include "common.h"
+#include "core2/1EE27C0.h"
 
-extern s32 D_801245D0[];
-extern s32 D_801245E4[];
-extern s32 D_801245F8[];
+typedef struct {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ u8 pad2[0xE];
+} Unk801245A0Entry;
+
+extern u8 D_8012762C;
+
 typedef struct {
     u8 pad00[0x5C];
     u8 health[3];
@@ -21,140 +23,12 @@ typedef struct {
 } LocalMarker_80108F08;
 extern s32 _glhittableDll_entrypoint_10(s32);
 extern s32 _glhittableDll_entrypoint_7(s32);
-extern s32 _glhittableDll_entrypoint_9(s32);
-extern s32 _glhittableDll_entrypoint_6(s32);
-extern s32 _glhittableDll_entrypoint_8(s32);
-extern void *actor_getActorData(Actor *);
 extern s32 func_800F70EC(s32);
-extern s32 func_800F6C1C(s32);
-extern s32 func_80102FA0(void *, u32);
-extern void func_800EC398(LocalMarker_80108F08 *, f32 *);
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern void _chbounce_entrypoint_3(f32);
-extern void _chbounce_entrypoint_2(f32);
-extern void _chbounce_entrypoint_5(s32, Actor *);
 extern void _chflamer_entrypoint_1(Actor *, LocalMarker_80108F08 *);
 extern void _chfreezy_entrypoint_1();
-extern void func_800EC370();
-extern f32 func_8010CD28(Actor *);
-extern void ml_vec3f_to_vec3i(s32 *, f32 *);
-extern void func_800DBEFC(void *, s32, f32 *);
 extern void func_800EB860();
 extern void func_800EB874(void);
-extern void _chbaddiesetup_entrypoint_10(void);
-extern void _chbaddiesetup_entrypoint_5(void (*)(void), s32, s32, s32, s32, s32);
-extern f32 func_800EC708(LocalMarker_80108F08 *);
-extern s32 _gccubesearch_entrypoint_16(s32 *, void **, s32 **, s32, s32);
-extern void ml_vec3s_to_vec3f(f32 *, s32 *);
-extern void func_800C4B7C(s32);
-extern void func_8010D930(s32, s32, f32 *, void *);
-extern u8 D_8012460C[];
 extern void _subaddiejoy_entrypoint_10(Actor *, f32, f32);
-extern void func_800BBCB8(s32, s32, f32, s32, void *);
-extern u8 D_8012461C[];
-extern s32 D_8012464C[];
-extern u8 D_801245A0[];
-typedef struct {
-    u8 pad[0x24];
-    u32 kind : 10, unused : 22;
-} LocalMarker_80109538;
-extern s32 _subaddiecustomhits_entrypoint_4(void *, f32 *, s32);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern s32 func_800B53A4();
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
-extern f32 D_80124688[];
-extern f32 rand_fBounded(f32, f32);
-extern u8 rand_iBounded(s32, s32);
-extern void func_800B4470(f32 *, f32 *, f32 *, s32, f32, f32, s32, s32, s32);
-typedef struct local_marker local_marker;
-typedef struct {
-    u8 pad_00[12];
-    s32 (*hit_test)(local_marker *, f32 *, f32, f32 *, u32);
-} local_info;
-struct local_marker {
-    u8 pad_00[12];
-    local_info *(*get_info)(void);
-    u8 pad_10[8];
-    u32 unk_18_a : 11;
-    u32 unk_18_b : 4;
-    u32 unk_18_c : 12;
-    u32 unk_18_d : 4;
-    u32 unk_18_e : 1;
-};
-extern f32 func_800EC75C(local_marker *, f32 *);
-extern void ml_vec3f_subtract(f32 *, f32 *);
-extern f32 ml_vec3f_magnitude_sq(f32 *);
-typedef struct Marker1099D0 Marker1099D0;
-struct Marker1099D0 {
-    u8 pad[0x14];
-    u16 id;
-    u8 pad1[2];
-    u16 flags;
-    u8 pad2[10];
-    u32 kind_word;
-    u32 pad3 : 22;
-    u32 enabled : 1;
-    u32 pad4 : 9;
-};
-typedef struct {
-    Marker1099D0 *marker;
-    s32 pad;
-    u32 pad1 : 27;
-    u32 selected : 1;
-    u32 pad2 : 3;
-    u32 valid : 1;
-} Entry1099D0;
-typedef struct {
-    u8 pad[0x64];
-    union {
-        struct {
-            u32 pad : 14;
-            u32 disabled : 1;
-            u32 pad1 : 17;
-        } bits;
-        struct {
-            u16 pad;
-            u16 mask;
-        } halves;
-    } flags;
-    u8 pad1[11];
-    u8 unk_6F;
-} Actor1099D0_801099D0;
-typedef struct {
-    u8 pad[0x10];
-    s32 (*can_hit)(Marker1099D0 *, Marker1099D0 *);
-} Handler1099D0;
-extern void **func_800BE444();
-extern s32 func_800CB854(s32);
-extern Entry1099D0 *func_800E9E88(void *);
-extern Entry1099D0 *func_800E9EB4(void *);
-extern Actor1099D0_801099D0 *func_80106790(Marker1099D0 *);
-extern Handler1099D0 *func_800EC3C4(Marker1099D0 *);
-extern s32 _glhittableDll_entrypoint_1(Marker1099D0 *, Marker1099D0 *);
-extern void func_800EB210(Marker1099D0 *, Marker1099D0 *, s32);
-typedef struct {
-    u8 pad_00[0x24];
-    u32 kind : 10;
-    u32 pad_24 : 22;
-} local_type;
-typedef struct {
-    u8 pad[0x64];
-    union {
-        struct {
-            u32 pad : 14;
-            u32 disabled : 1;
-            u32 pad1 : 17;
-        } bits;
-        struct {
-            u16 pad;
-            u16 mask;
-        } halves;
-    } flags;
-    u8 pad1[11];
-    u8 pad2 : 6;
-    u8 unk_6F : 1;
-    u8 pad3 : 1;
-} Actor1099D0_80109CC4;
 typedef struct LocalMarker_8010A01C {
     u8 pad00[0x14];
     u16 id;
@@ -182,50 +56,46 @@ typedef struct LocalActor {
     u8 pad68[0x2C];
     u32 upper94 : 14, enabled : 1, lower94 : 17;
 } LocalActor;
-extern s32 event_sendToActor(Actor *, s32, s32);
-extern Unk80132ED0 *func_80101080(void);
-extern f32 func_800F0C68(f32 *, f32 *, f32, f32);
-extern void func_80103DFC(Actor *, f32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern s32 func_800F0BD0(f32 *, f32 *, f32, f32);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern u8 D_8012762C;
-int rand_percentChance(f32 param_0);
-int func_80102F74(int param_0, int param_1);
-typedef struct {
-    u8 pad0[8];
-    u32 f0 : 28;
-    u32 bit : 1;
-    u32 f2 : 3;
-} S2_10A654;
-typedef struct {
-    S2_10A654 *unk0;
-} S1_10A654;
-int func_80109600();
-void func_80109748(f32 *param_0, s32 param_1, s32 param_2, s32 param_3, f32 param_4, s32 param_5,
-                   s32 param_6, s32 param_7);
-int func_8010A430();
-int actor_getCollision();
 
-// Hit application: health decrement, knockback, burn/freeze reactions, death drop chance.
-int func_80108ED0()
+void func_80108F08(LocalMarker_80108F08 *victim, LocalMarker_80108F08 *attacker, s32 hit);
+
+Unk801245A0Entry D_801245A0[3] = {{2532, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}, {2533, {0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0}}, {2530, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}};
+s32 D_801245D0 = (s32)func_80109F18;
+s32 D_801245D4[4] = {(s32)func_80109F40, (s32)func_80109F68, (s32)func_80108F08, 0};
+s32 D_801245E4 = (s32)func_80109F18;
+s32 D_801245E8[4] = {(s32)func_80109F40, (s32)func_80109F68, (s32)func_80108F08,
+    (s32)func_80109F90};
+s32 D_801245F8 = (s32)func_80109F18;
+s32 D_801245FC[4] = {(s32)func_80109F40, (s32)func_80109F68, 0, 0};
+u8 D_8012460C[16] = {0x0, 0x21, 0x0,  0x16, 0x65, 0x90, 0x0, 0x1,
+                     0x3, 0x20, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
+s32 D_8012461C = 0x1D09DD;
+s32 D_80124620[11] = {0x2B0066, 0x800022, 0xCC0133, 0x1660199, 0x150019, 0x990019,
+    7, 0x2D0032, 0x508002, 0xE000A, 0x140000};
+s32 D_8012464C = 0x150066;
+s32 D_80124650[14] = {0xCC0027, 0xC8, 0xF0, 0x161000, 0x150019, 0x660022, 0x660080,
+    0x400059, 0x2B0066, 0x80002D, 0x12C0190, 0xE000A, 0x140A1A, 0};
+s32 D_80124688 = 0x878787A0;
+
+void* func_80108ED0(void)
 {
-    return (int) D_801245D0;
+    return &D_801245D0;
 }
 
-int func_80108EDC()
+void* func_80108EDC(void)
 {
-    return (int) D_801245E4;
+    return &D_801245E4;
 }
 
-int func_80108EE8()
+void* func_80108EE8(void) 
 {
-    return (int) D_801245F8;
+    return &D_801245F8;
 }
 
-func_80108EF4(u16 *param_0, u16 param_1)
+s32 func_80108EF4(Prop* arg0, Actor* arg1)
 {
-    return param_0[4] == 0x23A;
+    return arg0->PropID == 0x23A;
 }
 
 // Applies a hit to one of three health counters at actor+0x5C; knockback, reactions, drop on death.
@@ -351,321 +221,326 @@ void func_80108F08(LocalMarker_80108F08 *victim, LocalMarker_80108F08 *attacker,
     }
 }
 
-// Hit-spark and debris particle spawning at an actor's hit point.
-void func_801094E0(s32 pos, f32 unk_0)
+void func_801094E0(f32* arg0, f32 arg1)
 {
-    func_800BBCB8(pos, pos, unk_0, 3, D_8012461C);
+    func_800BBCB8(arg0, arg0, arg1, 3, &D_8012461C);
 }
 
-int func_80109518()
+s32* func_80109518(void)
 {
-    return (int) D_8012464C;
+    return &D_8012464C;
 }
 
-int func_80109524(s32 index)
+s16 func_80109524(s32 arg0)
 {
-    s16 *entry;
-    entry = &D_801245A0[index << 4];
-    return *entry;
+    return D_801245A0[arg0].unk0;
 }
 
-void func_80109538(void *actor, f32 *fallback_pos, LocalMarker_80109538 *attacker, s32 spawn_spark)
-{
-    f32 hit_pos[3];
-    s32 variant;
-    s32 emitter;
-    if (!_subaddiecustomhits_entrypoint_4(actor, hit_pos, 0))
-        ml_vec3f_copy(hit_pos, fallback_pos);
-    if (attacker != NULL) {
-        variant = attacker->kind == 0 ? 0 : 1;
-    } else {
-        variant = 0;
-    }
-    if (spawn_spark) {
-        emitter = func_800B53A4(10, variant);
-        func_800BA3FC(emitter, func_80109524(variant));
-        func_800BABB8(emitter, hit_pos, hit_pos, 1.0f, func_80109518());
-    }
-    func_801094E0(hit_pos, 1.0f);
-}
-
-int func_80109600(actor, attacker)
-s32 actor;
-s32 attacker;
+void func_80109538(Actor* arg0, f32* arg1, Unk80132ED0* arg2, s32 arg3)
 {
     f32 pos[3];
-    func_80103DFC(actor, pos);
-    func_80109538(actor, pos, attacker, 1);
+    s32 asset;
+    s32 id;
+
+    if (_subaddiecustomhits_entrypoint_4(arg0, pos, NULL) == 0)
+    {
+        ml_vec3f_copy(pos, arg1);
+    }
+    if (arg2 != NULL)
+    {
+        if (arg2->unk24_22 == 0)
+        {
+            asset = 0;
+        }
+        else
+        {
+            asset = 1;
+        }
+    }
+    else
+    {
+        asset = 0;
+    }
+    if (arg3)
+    {
+        id = func_800B53A4(0xA);
+        asset = func_80109524(asset);
+        func_800BA3FC(id, asset);
+        func_800BABB8(id, pos, pos, 1.0f, func_80109518());
+    }
+    func_801094E0(pos, 1.0f);
 }
 
-s32 func_8010963C(s32 actor, s32 pos, s32 attacker)
+void func_80109600(Actor* arg0, Unk80132ED0* arg1)
 {
-    func_80109538(actor, pos, attacker, 1);
+    f32 pos[3];
+
+    func_80103DFC(arg0, pos);
+    func_80109538(arg0, pos, arg1, 1);
 }
 
-void func_8010965C(s32 actor)
+void func_8010963C(Actor* arg0, f32* arg1, Unk80132ED0* arg2)
 {
-    f32 hit_pos[3];
-    s32 result;
+    func_80109538(arg0, arg1, arg2, 1);
+}
 
-    result = _subaddiecustomhits_entrypoint_4(actor, hit_pos, 0);
-    if (result != 0) {
-        result = func_800B53A4(0xA);
-        func_800BA3FC(result, func_80109524(2));
-        func_800BABB8(result, hit_pos, hit_pos, 1.0f, func_80109518());
+void func_8010965C(Actor* arg0)
+{
+    f32 pos[3];
+    s32 id;
+
+    if (_subaddiecustomhits_entrypoint_4(arg0, pos, NULL))
+    {
+        id = func_800B53A4(0xA);
+        func_800BA3FC(id, func_80109524(2));
+        func_800BABB8(id, pos, pos, 1.0f, func_80109518());
     }
 }
 
-int func_801096C8(s32 actor, s32 attacker)
+void func_801096C8(Actor* arg0, Unk80132ED0* arg1)
 {
     f32 pos[3];
-    func_80103DFC(actor, pos);
-    func_80109538(actor, pos, attacker, 0);
+
+    func_80103DFC(arg0, pos);
+    func_80109538(arg0, pos, arg1, 0);
 }
 
-void func_80109704(s32 base, s32 count, s32 y_min, s32 y_max, f32 unk_0, s32 unk_1,
-                   s32 rand_min, s32 rand_max)
+void func_80109704(Actor* arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, s32 arg6, s32 arg7)
 {
-    func_80109748(base + 4, count, y_min, y_max, unk_0, unk_1, rand_min, rand_max);
+    func_80109748(arg0->position, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-void func_80109748(f32 *base, s32 count, s32 y_min, s32 y_max, f32 unk_0, s32 unk_1,
-                   s32 rand_min, s32 rand_max)
+void func_80109748(f32 arg0[3], s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, s32 arg6, s32 arg7)
 {
-    f32 velocity[3];
+    f32 dir[3];
     f32 pos[3];
     s32 i;
-    s32 rand_val;
-    pos[0] = base[0];
-    pos[2] = base[2];
-    for (i = 0; i < count; i++) {
-        pos[1] = base[1] + rand_fBounded(y_min, y_max);
-        velocity[1] = rand_fBounded(4.0f, 10.0f);
-        velocity[0] = rand_fBounded(-8.0f, 8.0f);
-        velocity[2] = rand_fBounded(-8.0f, 8.0f);
-        rand_val = rand_iBounded(rand_min, rand_max);
-        func_800B4470(pos, velocity, D_80124688, 1, unk_0, 50.0f, unk_1, rand_val, 0);
+
+    pos[0] = arg0[0];
+    pos[2] = arg0[2];
+    for (i = 0; i < arg1; i++)
+    {
+        pos[1] = arg0[1] + rand_fBounded((f32)arg2, (f32)arg3);
+        dir[1] = rand_fBounded(4.0f, 10.0f);
+        dir[0] = rand_fBounded(-8.0f, 8.0f);
+        dir[2] = rand_fBounded(-8.0f, 8.0f);
+        func_800B4470(pos, dir, &D_80124688, 1, arg4, 50.0f, arg5, rand_iBounded(arg6, arg7), 0);
     }
 }
 
-// Radius/cone hit queries over marker cubes, actor-vs-actor attack, nearest target, line of sight.
-// Tests whether the marker lies within radius of pos (custom hit test if the marker has one).
-s32 func_801098D0(f32 *pos, f32 radius, local_marker *marker)
+s32 func_801098D0(f32 arg0[3], f32 arg1, Unk80132ED0* arg2)
 {
-    f32 marker_pos[3];
-    f32 reach;
-    local_info *info;
-    f32 unk_0[3];
-    s32 result;
-    if (marker->get_info) {
-        info = marker->get_info();
-        if (info->hit_test) {
-            result = info->hit_test(marker, pos, radius, unk_0, marker->unk_18_d);
-            if (result) {
-                marker->unk_18_b = result;
-                return 1;
+    f32 diff[3];
+    f32 r;
+    Unk800CD6B4* funcs;
+    f32 sp38[3];
+    s32 hit;
+
+    if (arg2->unkC != 0 && (funcs = ((Unk800CD6B4* (*)(void))arg2->unkC)())->unkC != NULL)
+    {
+        hit = funcs->unkC(arg2, arg0, arg1, sp38, arg2->unk18_1);
+        if (hit)
+        {
+            arg2->unk18_17 = hit;
+            return TRUE;
+        }
+        return FALSE;
+    }
+    r = func_800EC75C((s32)arg2, diff) + arg1;
+    ml_vec3f_subtract(diff, arg0);
+    return (ml_vec3f_magnitude_sq(diff) < r * r) ? TRUE : FALSE;
+}
+
+s32 func_801099D0(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32 arg4, Unk80132ED0* arg5)
+{
+    s32 found;
+    void** cubes;
+    Unk80132ED0_2* obj;
+    Unk80132ED0_2* end;
+    Unk80132ED0* marker;
+    Actor* actor;
+    CallbackTable* callbacks;
+    s32 mask;
+
+    found = FALSE;
+    cubes = func_800BE444(arg0);
+    if (func_800CB854(NULL) != 0)
+    {
+        mask = 1 << (func_800CB854(NULL) - 1);
+    }
+    else
+    {
+        mask = 0;
+    }
+    for (; *cubes != NULL; cubes++)
+    {
+        obj = func_800E9E88(*cubes);
+        end = func_800E9EB4(*cubes);
+        for (; obj < end; obj++)
+        {
+            if (obj->unkA_4 && obj->unkA_0)
+            {
+                marker = (Unk80132ED0*)obj->unk0;
+                if (marker != arg5 && marker->unk28_9 && marker->unk18_16 && marker->unk14 != 0 && marker->unk14 != 0xFFFF)
+                {
+                    actor = func_80106790(marker);
+                    if (!actor->unk64_17 && !(actor->unk64_0 & mask) && (arg3 == NULL || arg3(actor, arg4)) && func_801098D0(arg0, arg1, marker))
+                    {
+                        callbacks = func_800EC3C4(marker);
+                        if (callbacks->unk10 == NULL || callbacks->unk10(marker, arg5))
+                        {
+                            found = TRUE;
+                            if (!_glhittableDll_entrypoint_1(arg5, marker))
+                            {
+                                func_800EB210(marker, arg5, arg2);
+                            }
+                        }
+                    }
+                }
             }
-            return 0;
         }
     }
-    reach = func_800EC75C(marker, marker_pos) + radius;
-    ml_vec3f_subtract(marker_pos, pos);
-    return ml_vec3f_magnitude_sq(marker_pos) < reach * reach ? 1 : 0;
+    return found;
 }
 
-s32 func_801099D0(f32 *pos, f32 radius, s32 hit_type,
-                  s32 (*filter)(Actor1099D0_801099D0 *, void *), void *filter_arg,
-                  Marker1099D0 *attacker)
+void func_80109BEC(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32 arg4, Unk80132ED0* arg5)
 {
-    // Matching: unused local is needed for the match.
-    s32 unk_0;
-    void **cubes;
-    Entry1099D0 *entry, *end;
-    Marker1099D0 *marker;
-    Actor1099D0_801099D0 *actor;
-    Handler1099D0 *handler;
-    s32 hit_any = 0;
-    u32 mask;
-    cubes = func_800BE444(pos);
-    mask = func_800CB854(0) ? 1 << (func_800CB854(0) - 1) : 0;
-    for (; *cubes; cubes++) {
-        entry = func_800E9E88(*cubes);
+    func_801099D0(arg0, arg1, arg2, arg3, arg4, arg5);
+}
+
+void func_80109C20(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32))
+{
+    func_801099D0(arg0, arg1, arg2, arg3, 0, NULL);
+}
+
+void func_80109C4C(f32 arg0[3], f32 arg1, s32 arg2, int (*arg3)(Actor*, s32), s32 arg4, Unk80132ED0* arg5, s32 arg6)
+{
+    s32 pad;
+    s32 id;
+
+    id = arg5->unk24_22;
+    arg5->unk24_22 = arg6;
+    func_801099D0(arg0, arg1, arg2, arg3, arg4, arg5);
+    arg5->unk24_22 = id;
+}
+
+s32 func_80109CC4(f32* arg0, f32 arg1, Unk80132ED0* arg2)
+{
+    s32 found;
+    void** cubes;
+    Unk80132ED0_2* obj;
+    Unk80132ED0_2* end;
+    Unk80132ED0* marker;
+    Actor* actor;
+    CallbackTable* callbacks;
+    s32 mask;
+
+    found = FALSE;
+    cubes = func_800BE444(arg0);
+    if (func_800CB854(NULL) != 0)
+    {
+        mask = 1 << (func_800CB854(NULL) - 1);
+    }
+    else
+    {
+        mask = 0;
+    }
+    for (; *cubes != NULL; cubes++)
+    {
+        obj = func_800E9E88(*cubes);
         end = func_800E9EB4(*cubes);
-        for (; entry < end; entry++) {
-            if (!entry->selected || !entry->valid)
-                continue;
-            marker = entry->marker;
-            if (marker == attacker || !marker->enabled || !(marker->flags & 1))
-                continue;
-            if (marker->id == 0 || marker->id == 0xFFFF)
-                continue;
-            actor = func_80106790(marker);
-            if (actor->flags.bits.disabled || (actor->flags.halves.mask & mask))
-                continue;
-            if (filter && !filter(actor, filter_arg))
-                continue;
-            if (!func_801098D0(pos, radius, marker))
-                continue;
-            handler = func_800EC3C4(marker);
-            if (handler->can_hit && !handler->can_hit(marker, attacker))
-                continue;
-            hit_any = 1;
-            if (!_glhittableDll_entrypoint_1(attacker, marker))
-                func_800EB210(marker, attacker, hit_type);
+        for (; obj < end; obj++)
+        {
+            if (obj->unkA_4 && obj->unkA_0)
+            {
+                marker = (Unk80132ED0*)obj->unk0;
+                if (marker != arg2 && marker->unk28_9 && marker->unk18_16 && marker->unk14 != 0 && marker->unk14 != 0xFFFF && marker->unk24_22 != arg2->unk24_22)
+                {
+                    actor = func_80106790(marker);
+                    if (!actor->unk64_17 && !(actor->unk64_0 & mask) && func_801098D0(arg0, arg1, marker))
+                    {
+                        callbacks = func_800EC3C4(marker);
+                        if (callbacks->unk10 == NULL || callbacks->unk10(marker, arg2))
+                        {
+                            actor->unk70_1 = TRUE;
+                            found = TRUE;
+                            if (!_glhittableDll_entrypoint_1(arg2, marker))
+                            {
+                                func_800EB210(marker, arg2, 1);
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
-    return hit_any;
+    return found;
 }
 
-void func_80109BEC(s32 pos, f32 radius, s32 hit_type, s32 filter, s32 filter_arg, s32 attacker)
+s32 func_80109EE0(Actor* arg0, s32 arg1)
 {
-    func_801099D0(pos, radius, hit_type, filter, filter_arg, attacker);
+    return arg0->unk64_0 & arg1;
 }
 
-void func_80109C20(s32 pos, f32 radius, s32 hit_type, s32 filter)
+void func_80109EEC(Actor* arg0, s32 arg1)
 {
-    func_801099D0(pos, radius, hit_type, filter, 0, 0);
+    arg0->unk64_0 = arg1;
 }
 
-void func_80109C4C(s32 pos, f32 radius, s32 hit_type, s32 filter, s32 filter_arg,
-                   local_type *attacker, s32 kind)
+void func_80109EF4(Actor* arg0, s32 arg1)
 {
-    // Matching: the copy of the radius is needed for the match.
-    f32 radius_copy = radius;
-    u32 old_kind;
-    old_kind = attacker->kind;
-    attacker->kind = kind;
-    func_801099D0(pos, radius_copy, hit_type, filter, filter_arg, attacker);
-    attacker->kind = old_kind;
+    arg0->unk64_0 &= ~arg1;
 }
 
-s32 func_80109CC4(f32 *pos, f32 radius, Marker1099D0 *attacker)
+void func_80109F08(Actor* arg0, s32 arg1)
 {
-    // Matching: unused local is needed for the match.
-    s32 unk_0;
-    void **cubes;
-    Entry1099D0 *entry, *end;
-    Marker1099D0 *marker;
-    Actor1099D0_80109CC4 *actor;
-    Handler1099D0 *handler;
-    s32 hit_any = 0;
-    u32 mask;
-    cubes = func_800BE444(pos);
-    mask = func_800CB854(0) ? 1 << (func_800CB854(0) - 1) : 0;
-    for (; *cubes; cubes++) {
-        entry = func_800E9E88(*cubes);
-        end = func_800E9EB4(*cubes);
-        for (; entry < end; entry++) {
-            if (!entry->selected || !entry->valid)
-                continue;
-            marker = entry->marker;
-            if (marker == attacker || !marker->enabled || !(marker->flags & 1))
-                continue;
-            if (marker->id == 0 || marker->id == 0xFFFF)
-                continue;
-            if ((marker->kind_word >> 22) == (attacker->kind_word >> 22))
-                continue;
-            actor = func_80106790(marker);
-            if (actor->flags.bits.disabled || (actor->flags.halves.mask & mask))
-                continue;
-            if (!func_801098D0(pos, radius, marker))
-                continue;
-            handler = func_800EC3C4(marker);
-            if (handler->can_hit && !handler->can_hit(marker, attacker))
-                continue;
-            hit_any = 1;
-            actor->unk_6F = 1;
-            if (!_glhittableDll_entrypoint_1(attacker, marker))
-                func_800EB210(marker, attacker, 1);
-        }
+    arg0->unk64_0 |= arg1;
+}
+
+void func_80109F18(s32 arg0, s32 arg1)
+{
+    func_8010114C(arg0, EVENT_3E_ACTOR_TOUCHED, arg1);
+    if (arg1) {}
+}
+
+void func_80109F40(s32 arg0, s32 arg1)
+{
+    func_8010114C(arg0, 0x3F, arg1);
+    if (arg1) {}
+}
+
+void func_80109F68(s32 arg0, s32 arg1)
+{
+    func_8010114C(arg0, 0x40, arg1);
+    if (arg1) {}
+}
+
+void func_80109F90(s32 arg0, s32 arg1)
+{
+    func_8010114C(arg0, 0x41, arg1);
+    if (arg1) {}
+}
+
+void func_80109FB8(Unk80132ED0* arg0, Unk80132ED0* arg1)
+{
+    func_80106790(arg1)->unk3C = arg0;
+    if (arg1) {}
+}
+
+void func_80109FE8(Actor* arg0, s32 arg1)
+{
+    if (arg1)
+    {
+        arg0->unk0->unk18_0 = 0;
     }
-    return hit_any;
-}
-
-// Actor/marker bitfield accessors, collision-size scale and event senders.
-// Actor flags at actor+0x66: read, write, clear and set.
-int func_80109EE0(u16 *actor, unsigned long mask)
-{
-    return *(u16 *) ((s8 *) actor + 102) & mask;
-}
-
-void func_80109EEC(void *actor, unsigned int flags)
-{
-    ((s16 *) actor)[0x33] = flags;
-}
-
-int func_80109EF4(u16 *actor, unsigned long mask)
-{
-    actor[0x33] &= ~mask;
-}
-
-int func_80109F08(u16 *actor, unsigned int mask)
-{
-    actor[0x33] |= mask;
-}
-
-int func_80109F18(s32 actor, s32 *arg)
-{
-    // Matching: the all-ones mask chain and the address-taken parameter are needed for the match.
-    int all_ones;
-    s32 **arg_ptr;
-    arg_ptr = &arg;
-    all_ones = 0xFFFFFFFFFFFFFFFF;
-    func_8010114C(
-        actor,
-        ((((((0x3E & all_ones) & all_ones) & all_ones) & all_ones) & all_ones) & all_ones) &
-            all_ones,
-        *arg_ptr);
-}
-
-int func_80109F40(s32 actor, s32 volatile arg)
-{
-    func_8010114C(actor, 0x3F, arg);
-}
-
-int func_80109F68(s32 actor, s32 volatile arg)
-{
-    func_8010114C(actor, 0x40, arg);
-}
-
-int func_80109F90(s32 actor, s32 volatile arg)
-{
-    func_8010114C(actor, 0x41, arg);
-}
-
-int func_80109FB8(s32 value, s32 marker)
-{
-    typedef struct {
-        char pad[58];
-        s32 unk3A;
-    } Actor;
-    Actor *actor;
-    actor = (Actor *) func_80106790((Marker1099D0 *) marker);
-    // Matching: empty block is needed for the match.
-    if (!marker) {
+    else
+    {
+        arg0->unk0->unk18_0 = 1;
     }
-    actor->unk3A = value;
-}
-
-// Matching: the redundant masks and casts are needed for the match.
-void func_80109FE8(u8 **handle, s32 clear_flag)
-{
-    u8 *flags_ptr;
-    u8 *data_clr;
-    u8 *data_set;
-    if (clear_flag != 0) {
-        data_clr = *handle;
-        flags_ptr = (u8 *) ((s8 *) data_clr + 0x1B);
-        *(u8 *) ((s8 *) data_clr + 0x1B) = (u8) (*flags_ptr & 0xFFFE);
-        return;
-    }
-    data_set = *handle;
-    *(u8 *) ((s8 *) data_set + 0x1B) = (u8) ((*(u8 *) ((s8 *) data_set + 0x1B) & 0xFFFF) | 1);
 }
 
 // Nearest marker of the given kind (-1 = any) whose target point lies inside the cone.
-LocalMarker_8010A01C *func_8010A01C(f32 *origin, f32 *dir, f32 unk_0, f32 unk_1,
-                                    s32 kind)
+Unk80132ED0* func_8010A01C(f32* origin, f32* dir, f32 unk_0, f32 unk_1, s32 kind)
 {
     void **cubes;
     s32 mask;
@@ -685,7 +560,7 @@ LocalMarker_8010A01C *func_8010A01C(f32 *origin, f32 *dir, f32 unk_0, f32 unk_1,
     f32 offset[3];
     u16 id;
 
-    cubes = func_800BE444();
+    cubes = func_800BE444(origin);
     if (func_800CB854(0))
         mask = 1 << (func_800CB854(0) + 0x1F);
     else
@@ -735,202 +610,157 @@ LocalMarker_8010A01C *func_8010A01C(f32 *origin, f32 *dir, f32 unk_0, f32 unk_1,
     return best;
 }
 
-// Finds the actor's point nearest to ref_pos; falls back to the marker position.
-void func_8010A2FC(void **actor, f32 *out_pos, f32 *ref_pos)
+void func_8010A2FC(Actor* arg0, f32* arg1, f32* arg2)
 {
-    s32 count;
-    f32 *point;
-    f32 best_dist_sq;
-    f32 point_pos[3];
-    f32 dist_sq;
-    count = event_sendToActor(actor, 0xA2, 0);
-    if (count > 0) {
-        point = func_80101080();
-        best_dist_sq = 1e+08f;
-        while (count--) {
-            ml_vec3f_copy(point_pos, point);
-            dist_sq = ml_vec3f_distance_sq(point_pos, ref_pos);
-            if (dist_sq < best_dist_sq) {
-                ml_vec3f_copy(out_pos, point_pos);
-                best_dist_sq = dist_sq;
+    f32 (*pts)[3];
+    s32 n;
+    f32 best;
+    f32 pos[3];
+    f32 d;
+
+    n = event_sendToActor(arg0, 0xA2, 0);
+    if (n > 0)
+    {
+        pts = func_80101080();
+        best = 1e8f;
+        while (n--)
+        {
+            ml_vec3f_copy(pos, *pts);
+            d = ml_vec3f_distance_sq(pos, arg2);
+            if (d < best)
+            {
+                ml_vec3f_copy(arg1, pos);
+                best = d;
             }
-            point += 3;
+            pts++;
         }
-    } else
-        func_800EC75C(*actor, out_pos);
+    }
+    else
+    {
+        func_800EC75C((s32)arg0->unk0, arg1);
+    }
 }
 
-// Collision size scale, stored as 8.8 fixed point at actor+0x92.
-void func_8010A3E8(Actor *actor, f32 scale)
+void func_8010A3E8(Actor* arg0, f32 arg1)
 {
-    s16 scale_fixed;
-    scale_fixed = 256.0f * scale;
-    *(s16 *) ((char *) actor + 0x92) = scale_fixed;
+    arg0->unk92 = (s16)(256.0f * arg1);
 }
 
-f32 func_8010A40C(u8 *actor)
+f32 func_8010A40C(Actor* arg0)
 {
-    return (f32) *(s16 *) (actor + 0x92) * 0.00390625f;
+    return (f32)arg0->unk92 * 0.00390625f;
 }
 
-// Whether a drop spawns; the chance depends on the level (D_8012762C).
-int func_8010A430(actor)
-int actor;
+s32 func_8010A430(Actor* arg0)
 {
-    if (func_80102F74(actor, 0x8000) != 0)
-        return 1;
-    switch (D_8012762C - 0xF) {
-        case 4:
+    if (func_80102F74(arg0, 0x8000))
+    {
+        return TRUE;
+    }
+    switch (D_8012762C)
+    {
+        case 0x13:
             return rand_percentChance(1.0f);
-        case 1:
-            return rand_percentChance(0.8999939f);
-        case 0:
-            return rand_percentChance(0.7999878f);
-        case 3:
-            return rand_percentChance(0.69999695f);
-        case 5:
-            return rand_percentChance(0.59999084f);
-        case 6:
+        case 0x10:
+            return rand_percentChance(0.899993896484375f);
+        case 0xF:
+            return rand_percentChance(0.79998779296875f);
+        case 0x12:
+            return rand_percentChance(0.6999969482421875f);
+        case 0x14:
+            return rand_percentChance(0.5999908447265625f);
+        case 0x15:
             return rand_percentChance(0.5f);
-        case 7:
-            return rand_percentChance(0.3999939f);
-        case 8:
-            return rand_percentChance(0.2999878f);
-        case 9:
-            return rand_percentChance(0.19999695f);
-        case 10:
-            return rand_percentChance(0.099990845f);
-        case 11:
-            return rand_percentChance(0.8999939f);
+        case 0x16:
+            return rand_percentChance(0.399993896484375f);
+        case 0x17:
+            return rand_percentChance(0.29998779296875f);
+        case 0x18:
+            return rand_percentChance(0.1999969482421875f);
+        case 0x19:
+            return rand_percentChance(0.0999908447265625f);
+        case 0x1A:
+            return rand_percentChance(0.899993896484375f);
+    }
+    return TRUE;
+}
+
+s32 actor_disableCollision(Actor* arg0)
+{
+    return actor_setCollision(arg0,0);
+}
+
+s32 actor_enableCollision(Actor* arg0)
+{
+    return actor_setCollision(arg0,1);
+}
+
+s32 actor_setCollision(Actor* arg0, s32 arg1)
+{
+    s32 currentState;
+
+    currentState = actor_getCollision(arg0);
+    if (arg1 != 0)
+    {
+        arg0->unk0->unk28_9 = 1;
+    }
+    else
+    {
+        arg0->unk0->unk28_9 = 0;
+    }
+    return currentState;
+}
+
+u32 actor_getCollision(Actor* arg0)
+{
+    return arg0->unk0->unk28_9;
+}
+
+void func_8010A624(Actor* arg0)
+{
+    arg0->unk0->unk0->unkA_3 = 0;
+}
+
+void func_8010A63C(Actor* arg0)
+{
+    arg0->unk0->unk0->unkA_3 = 1;
+}
+
+u32 func_8010A654(Actor* arg0, s32 arg1)
+{
+    s32 returnVal;
+    returnVal = arg0->unk0->unk0->unkA_3;
+    if (arg1 != 0)
+    {
+        arg0->unk0->unk0->unkA_3 = 1;
+    }
+    else
+    {
+        arg0->unk0->unk0->unkA_3 = 0;
+    }
+    return returnVal;
+}
+
+u32 func_8010A698(Actor* arg0)
+{
+    return arg0->unk0->unk0->unkA_3;
+}
+
+s32 func_8010A6B0(Actor* arg0, s32 arg1)
+{
+    f32 sp34[3];
+    f32 sp28[3];
+    f32 sp1C[3];
+
+    if (func_800F4B4C(arg1) == 0)
+    {
+        return 0;
+    }
+    func_800F57F0(arg1, &sp28);
+    func_80103DFC(arg0, &sp34);
+    if (func_800C6A7C(sp28, sp34, sp1C, 0x4A0021) != 0)
+    {
+        return 0;
     }
     return 1;
 }
-
-s32 actor_setCollision();
-
-void actor_disableCollision(s32 handle)
-{
-    actor_setCollision(handle, 0);
-}
-
-void actor_enableCollision(s32 handle)
-{
-    actor_setCollision(handle, 1);
-}
-
-// Sets or clears a flag (bit 1 of byte 0x2A) and returns its previous value.
-// Matching: the redundant masks and casts are needed for the match.
-s32 actor_setCollision(u8 **handle, s32 set)
-{
-    s32 old;
-    u8 *data_set;
-    u8 *data_clr;
-    u8 **handle_alias;
-    old = actor_getCollision();
-    handle_alias = &*handle;
-    if (set != 0) {
-        data_set = *handle_alias;
-        *(u8 *) ((s8 *) data_set + 0x2A) = (u8) (*(u8 *) ((s8 *) *handle + 0x2A) | 2);
-    } else {
-        data_clr = *handle;
-        *(u8 *) ((s8 *) data_clr + 0x2A) = (u8) (*(u8 *) ((s8 *) data_clr + 0x2A) & 0xFFFD);
-    }
-    return old;
-}
-
-int actor_getCollision(handle) void *handle;
-{
-    return ((u32) (*(s32 *) ((char *) ((*(s32 **) ((char *) handle + 0x0))) + 0x28)) << 0x16) >>
-           31;
-}
-
-void func_8010A624(handle) void *handle;
-{
-    // Matching: the copy of the parameter is needed for the match.
-    void *handle_copy;
-    handle_copy = handle;
-    ((u8 *) (*((void **) (*((void **) handle_copy)))))[0xb] &= ~8U;
-}
-
-void func_8010A63C(void *handle)
-{
-    typedef struct {
-        u8 pad_0[0xB];
-        u8 unk_0B : 4;
-        u8 flag : 1;
-    } Struct8010A63C_0;
-    typedef struct {
-        Struct8010A63C_0 *unk_0;
-    } Struct8010A63C_1;
-    typedef struct {
-        Struct8010A63C_1 *unk_0;
-    } Struct8010A63C_2;
-
-    ((Struct8010A63C_2 *) handle)->unk_0->unk_0->flag = 1;
-}
-
-s32 func_8010A654(S1_10A654 **handle, s32 set)
-{
-    S2_10A654 *data = (*handle)->unk0;
-    s32 old = data->bit;
-
-if (set != 0) {
-    data->bit = 1;
-}
-
-else
-{
-    data->bit = 0;
-}
-return old;
-}
-
-u32 func_8010A698(u8 ***handle)
-{
-    return (u32) ((*(s32 *) ((s8 *) (**handle) + (8))) << 0x1C) >> 0x1F;
-}
-
-// Line of sight between the player and the actor.
-int func_8010A6B0(s32 actor, s32 player)
-{
-    f32 actor_pos[3];
-    f32 player_pos[3];
-    f32 hit_pos[3];
-
-if (!func_800F4B4C(player)) {
-    return 0;
-}
-
-func_800F57F0(player, player_pos);
-func_80103DFC(actor, actor_pos);
-
-if (func_800C6A7C(player_pos, actor_pos, hit_pos, 0x4A0021) != 0) {
-    return 0;
-}
-
-return 1;
-}
-
-// TU-NOTE: The .data of this file is defined here in C. The tables hold pointers to functions of
-// this file, and IDO's assembler schedules some of them differently unless the tables are in the
-// same unit. Values are taken from the ROM. The externs for D_801245D0, D_801245E4, D_801245F8 and
-// D_8012464C are declared as s32[] and used as NAME[0].
-u8 D_801245A0[48] = {0x9, 0xE4, 0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0,
-                     0x0, 0x0,  0x0, 0x0, 0x9, 0xE5, 0x0, 0x0, 0x0, 0x0,  0x0, 0x0,
-                     0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x9, 0xE2, 0x0, 0x0,
-                     0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0};
-s32 D_801245D0[5] = {(u32) func_80109F18, (u32) func_80109F40, (u32) func_80109F68,
-                     (u32) func_80108F08, 0x0};
-s32 D_801245E4[5] = {(u32) func_80109F18, (u32) func_80109F40, (u32) func_80109F68,
-                     (u32) func_80108F08, (u32) func_80109F90};
-s32 D_801245F8[5] = {(u32) func_80109F18, (u32) func_80109F40, (u32) func_80109F68, 0x0, 0x0};
-u8 D_8012460C[16] = {0x0, 0x21, 0x0,  0x16, 0x65, 0x90, 0x0, 0x1,
-                     0x3, 0x20, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
-u8 D_8012461C[48] = {0x0, 0x1D, 0x9,  0xDD, 0x0, 0x2B, 0x0, 0x66, 0x0, 0x80, 0x0, 0x22,
-                     0x0, 0xCC, 0x1,  0x33, 0x1, 0x66, 0x1, 0x99, 0x0, 0x15, 0x0, 0x19,
-                     0x0, 0x99, 0x0,  0x19, 0x0, 0x0,  0x0, 0x7,  0x0, 0x2D, 0x0, 0x32,
-                     0x0, 0x50, 0x80, 0x2,  0x0, 0xE,  0x0, 0xA,  0x0, 0x14, 0x0, 0x0};
-s32 D_8012464C[15] = {0x150066, 0xCC0027,  0xC8,     0xF0,     0x161000,
-                      0x150019, 0x660022,  0x660080, 0x400059, 0x2B0066,
-                      0x80002D, 0x12C0190, 0xE000A,  0x140A1A, 0x0};
-f32 D_80124688[2] = {-2.0392256e-34f, 0.0f};

@@ -1,26 +1,23 @@
-// Shared helper for Boggy's three lost kids: randomly picks one of three hiding spots per kid
-// on first call, then tells a kid actor whether it is the instance at the chosen spot.
-#include "common.h"
+#include "ch/boggy/kids.h"
 
-extern u16 D_808000E0_chboggykids[];
+u16 D_808000E0_chboggykids[8] = {0x59D, 0x59F, 0x5A1, 0, 0, 0, 0, 0};
 
-// Returns 1 if this actor is the instance placed at the randomly chosen hiding spot of its kid.
-// First call picks a spot (1..3) for each kid.
-s32 chboggykids_entrypoint_0(Actor *actor)
+s32 chboggykids_entrypoint_0(Actor* arg0)
 {
-    s32 spot;
-    s32 kid;
+    s32 sp1C;
+    s32 temp;
 
-    if (!flag_getMultipleValue(0x59D, 2)) {
-        flag_setMultipleValue(0x59D, rand_iBounded(0, 3) + 1, 2);
-        flag_setMultipleValue(0x59F, rand_iBounded(0, 3) + 1, 2);
-        flag_setMultipleValue(0x5A1, rand_iBounded(0, 3) + 1, 2);
+    if (flag_getMultipleValue(FLAG_59D_RANDOMISER_MOGGY_1, 2) == 0)
+    {
+        flag_setMultipleValue(FLAG_59D_RANDOMISER_MOGGY_1, rand_iBounded(0, 3) + 1, 2);
+        flag_setMultipleValue(FLAG_59F_RANDOMISER_SOGGY_1, rand_iBounded(0, 3) + 1, 2);
+        flag_setMultipleValue(FLAG_5A1_RANDOMISER_GROGGY_1, rand_iBounded(0, 3) + 1, 2);
     }
-    spot = actor->unk74_7 - 0x32;
-    kid = (actor->unk0->unk24 >> 22) - 0x192;
-    if (flag_getMultipleValue(D_808000E0_chboggykids[kid], 2) != spot + 1)
+    sp1C = (arg0->unk74_7) - 0x32;
+    temp = arg0->unk0->unk24_22 - 0x192;
+    if (flag_getMultipleValue((enum flag_e)D_808000E0_chboggykids[temp], 2) != (sp1C + 1))
+    {
         return 0;
+    }
     return 1;
 }
-
-u16 D_808000E0_chboggykids[8] = {0x59D, 0x59F, 0x5A1, 0x0, 0x0, 0x0, 0x0, 0x0};

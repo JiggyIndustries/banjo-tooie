@@ -2,11 +2,22 @@
 #define __GC_DIALOG_CAMERA_H__
 
 #include "common.h"
+#include "core2/1E9A960.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDFED0.h"
+
+#include "ca/pod.h"
+#include "gc/dialogDll.h"
+#include "nc/poddialog.h"
 
 s32 _gcdialogcamera_entrypoint_0(s32, s32);
-void _gcdialogcamera_entrypoint_3(u32*, f32);
+void _gcdialogcamera_entrypoint_3(f32*, f32);
 void _gcdialogcamera_entrypoint_4(f32*);
+void _gcdialogcamera_entrypoint_5(f32*);
 void _gcdialogcamera_entrypoint_6(Unk80132ED0*);
+void _gcdialogcamera_entrypoint_7(s32, f32*);
 void _gcdialogcamera_entrypoint_8(void);
+void _gcdialogcamera_entrypoint_10(DialogDll*, s32, s32);
 
 #endif

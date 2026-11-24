@@ -1,11 +1,10 @@
-// Music track manager: 6 track slots with fades, volume requests per owner, and play/stop APIs.
-// The per-frame update drives the core1 sequence player and marks heard-track progress flags.
 #include "core2/1ED4E30.h"
+#include "core2/1EB3750.h"
+
+extern s32 D_80135960;
+
 #include "freelist.h"
 
-extern s16 D_80123DE0[];
-extern void flag_setValueTrue(s32);
-extern void func_800FED70(s32);
 typedef struct {
     u8 pad_0[0x38];
     void *requests;
@@ -46,7 +45,6 @@ typedef struct {
     FreeList *requests;
     s32 unk_3C[5];
 } local_type_800FB808;
-extern u8 D_80123E40;
 extern void func_800FE614(void);
 extern void func_80017864(void);
 extern void func_80016E7C(void);
@@ -158,36 +156,56 @@ typedef struct {
     u8 pad_3C[0x14];
 } LocalState_800FCED0;
 extern s32 func_80017D74(s32, s32, f32);
-void func_800FB908();
 void func_800FCB00();
 s32 func_800FCB54(s32, s32, s32, f32);
 void func_800FCB9C(s32 param_0, s32 param_1, s32 param_2, f32 param_3, s32 param_4);
 
-extern s32 D_80135960[];
+void func_800FB774(void *track);
+void func_800FB540(unkStruct800FB540* arg0);
+void func_800FB5BC(unkStruct800FB540* arg0);
+void func_800FB6C0(s32 arg0, s32 arg1);
+s32 *func_800FB5F8();
+void func_800FB6E0(LocalState_800FB6E0 *track, s32 param_1);
+void func_800FBEC8(s32 track, u32 *out_volume, u32 *out_step);
+void func_800FBF9C(LocalState_800FBF9C *track, s32 *out_volume, s32 *out_step, s32 *request);
+int func_800FC3D8(s32 track_id, s32 current, s32 target, f32 seconds);
+s32 func_800FC4B0(s32 track_id, s32 current, s32 target, f32 seconds);
+void func_800FC508(s32 track_id, s32 volume, s32 force, s32 base_volume);
+int func_800FC688(s32 track_id, s32 base_volume);
+int func_800FC8EC();
+void func_800FC934(s32 track_id, f32 pair_0, f32 pair_1);
+void func_800FC97C(void *track_id, f32 pair_0, f32 pair_1);
+void func_800FCD14(s32 track_id, s32 param_1);
 
-// Mark the track as heard and set its progress flag.
-int func_800FB540(s32 *track)
-{
-    s32 i;
-    if ((u8) *(u8 *) ((char *) track + 51) == 0) {
-        func_800FED70(*(s16 *) ((char *) track + 0x28));
-        *(u8 *) ((char *) track + 0x33) = 1;
-        for (i = 0; i < 0x30; i++) {
-            if (*(s16 *) ((char *) track + 0x28) == D_80123DE0[i]) {
-                flag_setValueTrue(i + 0x53E);
-                break;
-            }
+s16 D_80123DE0[48] = {50, 51, 85, 57, 56, 62, 66, 72, 64, 73, 71, 76, 69, 75, 79, 80, 83, 59, 82, 78,
+    63, 99, 65, 86, 87, 97, 118, 117, 126, 130, 122, 88, 89, 90, 91, 92, 93, 98,
+    127, 94, 95, 31, 32, 101, 102, 100, 84, 154};
+u8 D_80123E40 = 0x0;
+
+void func_800FB540(unkStruct800FB540* arg0) {
+    s16* var_v1;
+    s32 var_v0;
+
+    if (arg0->unk33 == 0) {
+        func_800FED70(arg0->unk28, arg0);
+        arg0->unk33 = 1U;
+        var_v1 = &D_80123DE0;
+        for (var_v0 = 0;var_v0 != 0x30;var_v0++)
+        {
+        if (arg0->unk28 == D_80123DE0[var_v0]) 
+        {
+            flag_setValueTrue(var_v0 + 0x53E);
+            return;
+        }
+        var_v1 ++;
         }
     }
 }
 
-// Clear the heard flag.
-int func_800FB5BC(Actor *track)
-{
-    s32 *id_field = (s32 *) ((char *) track + 0x28);
-    if (*(u8 *) ((char *) id_field + 0xB) != 0) {
-        func_800FED90(*(s16 *) ((char *) track + 0x28));
-        *(s8 *) ((char *) id_field + 0xB) = 0;
+void func_800FB5BC(unkStruct800FB540* arg0) {
+    if (arg0->unk33 != 0) {
+        func_800FED90(arg0->unk28, arg0);
+        arg0->unk33 = 0U;
     }
 }
 
@@ -217,7 +235,7 @@ return (s32 *) free_slot;
 }
 
 // Reset the volume-request list to a single request.
-void func_800FB650(S_FB650 *track, s32 volume, s32 step) {
+void func_800FB650_impl(S_FB650 *track, s32 volume, s32 step) {
     void *index;
     R_FB650 *entry;
     s32 i;
@@ -230,8 +248,8 @@ void func_800FB650(S_FB650 *track, s32 volume, s32 step) {
     entry->step = step;
 }
 
-s32 func_800FB6C0(s32 track, s32 volume){
-    func_800FB650(track, volume, volume);
+void func_800FB6C0(s32 arg0, s32 arg1) {
+    func_800FB650(arg0, arg1, arg1);
 }
 
 // Reset a track slot to its defaults.
@@ -499,7 +517,7 @@ void func_800FC124(u32 track_id)
     s32 volume;
     if (track_id != (*((s16 *) (((char *) (&D_80135988)) + 0))))
     {
-        func_800FB6E0(&D_80135960, 0);
+        func_800FB6E0(((s32 *)&D_80135960), 0);
         func_800172D4(5, track_id);
         *((s16 *) (((char *) (&D_80135988)) + 0)) = (s16) track_id;
         volume = func_80017764(track_id);
@@ -508,11 +526,10 @@ void func_800FC124(u32 track_id)
         *((s32 *) (((char *) (&D_80135980)) + 0)) = volume;
         *((s16 *) (((char *) (&D_8013598A)) + 0)) = 0;
         *((f32 *) (((char *) (&D_80135964)) + 0)) = 0.0f;
-        func_800FB6C0(&D_80135960, volume);
+        func_800FB6C0(((s32 *)&D_80135960), volume);
     }
 }
 
-// Stop the dedicated track.
 void func_800FC1A8()
 {
     func_800FB774(&D_80135960);
@@ -533,7 +550,7 @@ void func_800FC1CC(s32 volume, s32 step)
 void func_800FC240(s32 volume, s32 step)
 {
     s16 *id_ptr;
-    do { s32 *slot = (s32 *) (((int *) D_801357D0)); do { s16 track_id = *((s16 *) (((char *) slot) + 0x28)); if ((track_id >= 0) && (func_800FE7A8(track_id) == 0)) { id_ptr = &(*((s16 *) (((char *) slot) + 0x28))); func_800FCB00(*id_ptr, volume, step, 1); } slot += 0x50 / (sizeof(s32)); } while (slot != ((s32 *) (((int *) D_80135960)))); } while (0);
+    do { s32 *slot = (s32 *) (((int *) D_801357D0)); do { s16 track_id = *((s16 *) (((char *) slot) + 0x28)); if ((track_id >= 0) && (func_800FE7A8(track_id) == 0)) { id_ptr = &(*((s16 *) (((char *) slot) + 0x28))); func_800FCB00(*id_ptr, volume, step, 1); } slot += 0x50 / (sizeof(s32)); } while (slot != ((s32 *) (((int *) ((s32 *)&D_80135960))))); } while (0);
 }
 
 // Matching: the line breaks in this function are needed for the match.
@@ -541,7 +558,7 @@ void func_800FC2C4(s32 volume, s32 step)
 {
     u8 *end;
     u8 *slot;
-    do { end = ((s32 *) D_80135960); slot = ((s32 *) D_801357D0); } while (0);
+    do { end = ((s32 *) ((s32 *)&D_80135960)); slot = ((s32 *) D_801357D0); } while (0);
     do
     {
         s16 track_id;
@@ -567,7 +584,7 @@ void func_800FC348(u32 volume, u32 step, u32 request)
         }
         slot += 0x50;
     }
-    while (slot != ((u8 *) (&D_80135960)));
+    while (slot != ((u8 *) (((s32 *)&D_80135960))));
 }
 
 // Per-frame volume step for fading from current to target over seconds.
@@ -643,7 +660,7 @@ void func_800FC508(s32 track_id, s32 volume, s32 force, s32 base_volume) {
     }
 }
 
-int func_800FC618(s32 track_id, s32 volume)
+int func_800FC618_impl(s32 track_id, s32 volume)
 {
     func_800FC508(track_id, volume, 0, -1);
 }
@@ -652,8 +669,8 @@ void func_800FC63C(u32 track_id, u32 volume) {
     func_800FC508(track_id, volume, 1, -1);
 }
 
-void func_800FC660(u32 track_id) {
-    func_800FC508(track_id, -1, 1, -1);
+void func_800FC660(s32 track_id) {
+    func_800FC508(((u32)track_id), -1, 1, -1);
 }
 
 int func_800FC688(s32 track_id, s32 base_volume)
@@ -663,7 +680,7 @@ int func_800FC688(s32 track_id, s32 base_volume)
 }
 
 // Start the track in a free slot (if idle) at its default volume.
-void func_800FC6B0(u32 track_id)
+void func_800FC6B0(s32 track_id)
 {
     u32 volume;
     u32 slot;
@@ -674,13 +691,13 @@ void func_800FC6B0(u32 track_id)
         {
             func_800FB6E0(slot, 0);
             *((s16 *) (((char *) slot) + 0x2A)) = 0;
-            *((s16 *) (((char *) slot) + 0x28)) = (s16) track_id;
+            *((s16 *) (((char *) slot) + 0x28)) = (s16) ((u32)track_id);
         // Matching: `if (1)` is needed for the match.
             if (1)
             {
                 *((f32 *) (((char *) slot) + 0x4)) = 0.0f;
-                func_800172D4((((s32) (slot - ((u32) (((u8 *) D_801357D0))))) / 80), track_id);
-                volume = func_80017764(track_id);
+                func_800172D4((((s32) (slot - ((u32) (((u8 *) D_801357D0))))) / 80), ((u32)track_id));
+                volume = func_80017764(((u32)track_id));
             }
         // Matching: the comma expression is needed for the match.
             *((u32 *) (((0, (char *) slot)) + 0x20)) = volume;
@@ -943,7 +960,7 @@ void func_800FCD5C(void)
     }
 }
 
-int func_800FCDB4()
+int func_800FCDB4_impl()
 {
     Actor *slot;
     slot = func_800FB5F8();
@@ -954,7 +971,7 @@ int func_800FCDB4()
     return 0;
 }
 
-s32 func_800FCDE0(s32 param_0, s32 param_1, s32 param_2)
+s32 func_800FCDE0_impl(s32 param_0, s32 param_1, s32 param_2)
 {
     s32 index;
     void *slot;
@@ -982,7 +999,7 @@ s32 func_800FCDE0(s32 param_0, s32 param_1, s32 param_2)
     return 0;
 }
 
-int func_800FCED0(s32 param_0, s32 param_1, f32 param_2)
+s32 func_800FCED0(s32 param_0, s32 param_1, f32 param_2)
 {
     LocalState_800FCED0 *slot;
     slot = func_800FB5F8();
@@ -994,12 +1011,12 @@ int func_800FCED0(s32 param_0, s32 param_1, f32 param_2)
 }
 
 // Return the track's progress flag; 1 if it has none.
-int func_800FCF50(int track_id)
+s32 func_800FCF50(s32 track_id)
 {
     s32 i;
     for (i = 0; i < 0x30; i++)
     {
-        if (track_id == ((s16 *) D_80123DE0)[i])
+        if (((int)track_id) == ((s16 *) ((s16 *)&D_80123DE0))[i])
         {
             return flag_getValue(i + 0x53E);
         }
@@ -1007,7 +1024,3 @@ int func_800FCF50(int track_id)
 
     return 1;
 }
-
-// TU-NOTE: the .data of this file is defined here in C; values taken from the ROM.
-s16 D_80123DE0[48] = { 0x32, 0x33, 0x55, 0x39, 0x38, 0x3E, 0x42, 0x48, 0x40, 0x49, 0x47, 0x4C, 0x45, 0x4B, 0x4F, 0x50, 0x53, 0x3B, 0x52, 0x4E, 0x3F, 0x63, 0x41, 0x56, 0x57, 0x61, 0x76, 0x75, 0x7E, 0x82, 0x7A, 0x58, 0x59, 0x5A, 0x5B, 0x5C, 0x5D, 0x62, 0x7F, 0x5E, 0x5F, 0x1F, 0x20, 0x65, 0x66, 0x64, 0x54, 0x9A };
-u8 D_80123E40 = 0x0;

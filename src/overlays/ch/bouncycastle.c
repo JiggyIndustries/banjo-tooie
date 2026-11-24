@@ -1,390 +1,270 @@
-// Most likely the inflatable bouncy castle of Witchyworld's Crazy Castle: it inflates during the
-// pump cutscene, spawns a jump pad once inflated, and rebuilds its collision mesh.
-#include "common.h"
+#include "ch/bouncycastle.h"
 
-extern int D_80800930_chbouncycastle[];
-extern int D_80800978_chbouncycastle[];
-extern int D_808009C0_chbouncycastle[];
-extern s32 D_80800A08_chbouncycastle[];
-typedef struct {
-    u8 pad_0[0x70];
-    u32 pad_5 : 7;
-    u32 active : 1;
-    u32 pad_6 : 2;
-    u32 triggered : 1;
-    u32 pad_7 : 21;
-    u32 pad_8;
-    u32 pad_1 : 8;
-    u32 kind : 4;
-    u32 pad_2 : 20;
-    u32 pad_3 : 19;
-    u32 done : 1;
-    u32 pad_4 : 12;
-} BounceCastleFlags29;
-extern void *func_801039E4(Unk80132ED0 *);
-extern void *func_80104248(Actor *, void *);
-extern void *actor_getAdditionalMem(Actor *, u32);
-typedef struct {
-    s32 local_0;
-} BounceTransform;
-typedef struct {
-    u8 pad_0[0x28];
-    s32 local_0;
-} BounceRenderTransform;
-extern void _chbouncycastle_entrypoint_4(void);
-extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
-extern void *func_80103AA0(Unk80132ED0 *);
-extern void func_80102424();
-typedef struct {
-    u8 pad_0[0x74];
-    u32 pad_1 : 9;
-    u32 local_0 : 1;
-    u32 pad_2 : 22;
-} BounceCastleUpdateFlags;
-typedef struct {
-    u8 pad[0x76];
-    u16 hi : 9;
-    u16 lo : 7;
-} BccBits;
-extern void func_80101EE4(Actor *, f32);
-extern void _chappearfx_entrypoint_1(Actor *, s32, s32, f32);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-typedef struct {
-    u8 pad_0[4];
-    f32 local_0[3];
-    s32 local_1;
-    s32 local_2;
-} BounceCastleCheckpoint;
-extern s32 func_800BF744(s32, s32);
-extern s32 func_8010D278(s32);
-extern s32 D_80800A5C_chbouncycastle[];
-extern u8 D_80800A50_chbouncycastle[];
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_800C3868(u8, f32, f32, f32, f32);
-void func_8080051C_chbouncycastle();
+void func_80800148_chbouncycastle(Actor* arg0);
+void func_8080051C_chbouncycastle(Actor* arg0);
 
-int chbouncycastle_entrypoint_0()
+void func_80800254_chbouncycastle(Actor* arg0);
+void func_80800198_chbouncycastle(Actor* arg0, GraphicsBuffers* arg1);
+void func_8080045C_chbouncycastle(Actor* arg0);
+s32 func_80800308_chbouncycastle(Actor* arg0, s32 msg, s32 arg2);
+void func_808006C4_chbouncycastle(Actor* arg0);
+void func_80800670_chbouncycastle(Actor* arg0);
+s32 func_80800774_chbouncycastle(Actor* arg0, s32 msg, s32 arg2);
+void func_80800828_chbouncycastle(s32 arg0);
+s32 func_80800830_chbouncycastle(Actor* arg0, s32 msg, s32 arg2);
+
+u32 D_80800910_chbouncycastle[8] = {0x0,        0x0,       0x40E00000, 0x1120044,
+                                    0x40E00000, 0x112000A, 0x40E00000, 0x1120084};
+ActorData D_80800930_chbouncycastle = {686, 844, 0x6BD, 1, D_80800910_chbouncycastle, func_80800254_chbouncycastle, func_80105834,
+    func_80800198_chbouncycastle, 0, 0, 0.0f, 0, 0, {{0, 7176}}, NULL, NULL, 0x1C,
+    0, func_8080045C_chbouncycastle, func_80107C2C, {{-32768, 9218}}, func_80800308_chbouncycastle,
+    0, 0};
+ActorData D_80800978_chbouncycastle = {691, 849, 0, 1, NULL, func_808006C4_chbouncycastle, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800670_chbouncycastle, func_80107C2C,
+    {{-32768, 1538}}, func_80800774_chbouncycastle, 0, 0};
+ActorData D_808009C0_chbouncycastle = {172, 967, 0x7A0, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
+    0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800828_chbouncycastle, func_80107C2C,
+    {{-32768, 3074}}, func_80800830_chbouncycastle, 0, 0};
+ActorData D_80800A08_chbouncycastle = {172, 968, 0x7A0, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
+    0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800828_chbouncycastle, func_80107C2C,
+    {{-32768, 3074}}, func_80800830_chbouncycastle, 0, 0};
+s16 D_80800A50_chbouncycastle[6] = {19, 1274, 24, 2, 17, 0};
+f32 D_80800A5C_chbouncycastle[5] = {0.2159091f, 0.4f, 0.65f, 0.88f, 0.0f};
+
+ActorData* chbouncycastle_entrypoint_0()
 {
-    return (int) &D_80800930_chbouncycastle;
+    return &D_80800930_chbouncycastle;
+}
+ActorData* chbouncycastle_entrypoint_1()
+{
+    return &D_80800978_chbouncycastle;
+}
+ActorData* chbouncycastle_entrypoint_2()
+{
+    return &D_808009C0_chbouncycastle;
+}
+ActorData* chbouncycastle_entrypoint_3()
+{
+    return &D_80800A08_chbouncycastle;
 }
 
-int chbouncycastle_entrypoint_1()
+void chbouncycastle_entrypoint_4(Actor* arg0)
 {
-    return (int) &D_80800978_chbouncycastle;
-}
+    s32 pad;
+    ModelBin* model;
+    BouncyCastleData* data;
+    AnimCtrl* anim;
 
-int chbouncycastle_entrypoint_2(void)
-{
-    return (int) &D_808009C0_chbouncycastle;
-}
-
-int chbouncycastle_entrypoint_3()
-{
-    return (int) D_80800A08_chbouncycastle;
-}
-
-void chbouncycastle_entrypoint_4(Actor *actor)
-{
-    s32 pad0;
-    u8 *model;
-    s32 *saved_ptr;
-    void *mesh;
-    model = func_801039E4(actor->unk0);
-    saved_ptr = actor_getAdditionalMem(actor, 0);
-    func_80103D48(actor);
-    *saved_ptr = *(s32 *) (model + 0x28);
-    if (*(s16 *) ((u8 *) actor + 0x8C) &&
-        (actor->unk70_10 == 2 || ((BounceCastleFlags29 *) actor)->kind)) {
-        mesh = func_80104248(actor, model);
-        func_8008B304(mesh);
-        func_800DF41C(func_8008B4D4(mesh));
+    model = (ModelBin*)func_801039E4(arg0->unk0);
+    data = actor_getAdditionalMem(arg0, 0);
+    func_80103D48(arg0);
+    data->unk0 = model->unk28;
+    if (arg0->unk8C != 0 && (arg0->unk70_10 == 2 || arg0->unk79_4 != 0)) {
+        anim = func_80104248(arg0);
+        func_8008B304(anim);
+        func_800DF41C(func_8008B4D4(anim));
     } else {
-        *(s32 *) (model + 0x28) = 0;
+        model->unk28 = 0;
     }
-    if (((BounceCastleFlags29 *) actor)->kind != 1 &&
-        (((BounceCastleFlags29 *) actor)->active || ((BounceCastleFlags29 *) actor)->triggered))
-        func_800DF818(func_80103CDC(actor, model));
+    if (arg0->unk79_4 != 1 && (arg0->unk70_24 || arg0->unk70_21)) {
+        func_800DF818(func_80103CDC(arg0, model));
+    }
     func_800DF830(1);
-    func_80103D70(actor);
-    ((BounceCastleFlags29 *) actor)->done = 1;
+    func_80103D70(arg0);
+    arg0->unk7C_12 = TRUE;
 }
 
-// Rebuilds the map-collision mesh from the model.
-void func_80800148_chbouncycastle(u8 **actor)
+void func_80800148_chbouncycastle(Actor* arg0)
 {
-    s32 old_mesh;
+    s32 id;
 
-    old_mesh = func_801065A4();
-    if (old_mesh != 0) {
-        _glidmake_entrypoint_4(old_mesh);
+    id = func_801065A4(arg0);
+    if (id) {
+        _glidmake_entrypoint_4(id);
     }
-    func_8010647C(actor, _glidmake_entrypoint_5(*(u16 *) ((char *) *actor + 0x14), 0));
+    func_8010647C(arg0, _glidmake_entrypoint_5(arg0->unk0->unk14, NULL));
 }
 
-void func_80800198_chbouncycastle(Actor *actor, s32 unk_1)
+void func_80800198_chbouncycastle(Actor* arg0, GraphicsBuffers* arg1)
 {
-    BounceTransform *transform;
-    transform = actor_getAdditionalMem(actor, 0);
-    func_800DF47C(_chbouncycastle_entrypoint_4, actor);
-    func_800DE448(0, 0, actor->scale, 0, func_8010347C(actor->unk0));
-    if (actor->unk7C_12) {
-        ((BounceRenderTransform *) func_80103AA0(actor->unk0))->local_0 = transform->local_0;
-        if (actor->unk79_4) {
-            actor->unk79_4--;
-            if (!actor->unk79_4)
-                func_80800148_chbouncycastle(actor);
+    BouncyCastleData* data;
+
+    data = actor_getAdditionalMem(arg0, 0);
+    func_800DF47C(_chbouncycastle_entrypoint_4, arg0);
+    func_800DE448(NULL, NULL, arg0->scale, NULL, func_8010347C(arg0->unk0));
+    if (arg0->unk7C_12) {
+        ((ModelBin*)func_80103AA0(arg0->unk0))->unk28 = data->unk0;
+        if (arg0->unk79_4 != 0) {
+            arg0->unk79_4--;
+            if (arg0->unk79_4 == 0) {
+                func_80800148_chbouncycastle(arg0);
+            }
         }
     }
 }
 
-void func_80800254_chbouncycastle(Actor *actor)
+void func_80800254_chbouncycastle(Actor* arg0)
 {
     s32 state;
 
-    state = actor->unk70_10;
+    state = arg0->unk70_10;
     if (state == 2) {
-        func_8080051C_chbouncycastle();
-        if (func_80101DDC(actor)) {
-            func_80102424(actor, 3);
-            flag_setValueTrue(0xB2);
-            actor->unk79_4 = 3;
+        func_8080051C_chbouncycastle(arg0);
+        if (func_80101DDC(arg0)) {
+            func_80102424(arg0, 3);
+            flag_setValueTrue(FLAG_0B2_UNK);
+            arg0->unk79_4 = 3;
         }
-        state = actor->unk70_10;
+        state = arg0->unk70_10;
     }
-    if (state == 2 || actor->unk79_4) {
-        ((BounceCastleUpdateFlags *) actor)->local_0 = 1;
+    if (state == 2 || arg0->unk79_4 != 0) {
+        arg0->unk74_22 = TRUE;
     } else {
-        ((BounceCastleUpdateFlags *) actor)->local_0 = 0;
+        arg0->unk74_22 = FALSE;
     }
 }
 
-s32 func_80800308_chbouncycastle(Actor *actor, s32 msg, s32 arg)
+s32 func_80800308_chbouncycastle(Actor* arg0, s32 msg, s32 arg2)
 {
-    u8 *checkpoint;
-    Actor *jump_pad;
+    BouncyCastleData* data;
+    Actor* spawned;
 
     switch (msg) {
         case 0xB:
-            if (arg == 1) {
+            if (arg2 == 1) {
                 _capod_entrypoint_14();
-                _capod_entrypoint_13(actor->unk0, 0, 0xA, 0x2910);
-                func_80108B04(actor, 0x210);
+                _capod_entrypoint_13(arg0->unk0, NULL, 0xA, 0x2910);
+                func_80108B04(arg0, 0x210);
                 return 4;
             }
             return 3;
+
         case 0x49:
-            if (arg == 0x20) {
-                func_80102424(actor, 2);
-                func_80101EE4(actor, 0.21590909f);
-                actor->unk79_4 = 0;
-                _capod_entrypoint_13(actor->unk0, 0, 1, 0x2830);
-                break;
+            if (arg2 == 0x20) {
+                func_80102424(arg0, 2);
+                func_80101EE4(arg0, 0.2159091f);
+                arg0->unk79_4 = 0;
+                _capod_entrypoint_13(arg0->unk0, NULL, 1, 0x2830);
+                return TRUE;
             }
-            return 0;
+            return FALSE;
+
         case 0x3D:
-            checkpoint = actor_getAdditionalMem(actor, 0);
-            jump_pad = func_80108528(0x210, (f32 *) (checkpoint + 4), (s32) *(f32 *) (checkpoint + 0x14),
-                                    &actor);
-            ((BccBits *) jump_pad)->hi = *(s32 *) (checkpoint + 0x10);
-            _chappearfx_entrypoint_1(jump_pad, 0x22, 1, 1.0f);
-            return 1;
+            data = actor_getAdditionalMem(arg0, 0);
+            spawned = func_80108528(0x210, data->position, data->rotation, &arg0);
+            spawned->unk74_7 = data->unk10;
+            _chappearfx_entrypoint_1(spawned, 0x22, 1, 1.0f);
+            break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_8080045C_chbouncycastle(Actor *actor)
+void func_8080045C_chbouncycastle(Actor* arg0)
 {
-    BounceCastleCheckpoint *checkpoint;
+    BouncyCastleData* data;
 
-    checkpoint = (BounceCastleCheckpoint *) actor_getAdditionalMem(actor, 0);
-    _subaddiemarker_entrypoint_0(actor, 0x154, checkpoint->local_0, 1);
-    if (!flag_getValue(0xB2)) {
-        func_80102424(actor, 1);
-        func_80101EE4(actor, 0.2159091f);
+    data = actor_getAdditionalMem(arg0, 0);
+    _subaddiemarker_entrypoint_0(arg0, 0x154, data->position, 1);
+    if (!flag_getValue(FLAG_0B2_UNK)) {
+        func_80102424(arg0, 1);
+        func_80101EE4(arg0, 0.2159091f);
     } else {
-        func_80108A30(0x210, checkpoint->local_0, checkpoint->local_2, checkpoint->local_1);
-        func_80102424(actor, 3);
+        func_80108A30(0x210, data->position, data->rotation, data->unk10);
+        func_80102424(arg0, 3);
     }
-    actor->unk79_4 = 3;
-    if (map_getCurrent() != 0xE1)
-        func_8010A624(actor);
+    arg0->unk79_4 = 3;
+    if (map_getCurrent() != MAP_E1_WW_CRAZY_CASTLE_STOCKADE) {
+        func_8010A624(arg0);
+    }
 }
 
-// Plays the inflation sounds, one per step.
-void func_8080051C_chbouncycastle(Actor *actor)
+void func_8080051C_chbouncycastle(Actor* arg0)
 {
     s32 i;
-    s32 *flag_ptr;
+    s32 count;
     f32 pitch;
-    u8 sound;
-    s32 count = 4;
-    for (i = 0, flag_ptr = D_80800A5C_chbouncycastle; i < count;
-         i++, flag_ptr++) {
-        if (func_80101E14(actor, *flag_ptr)) {
-            pitch = ml_map_f((f32) i, 0.0f, (f32) (count - 1), 0.3f, 0.5f);
-            sound = _subaddieaudioquick_entrypoint_1(actor, actor->position);
-            func_800C3868(sound, 0.15f, 0.25f, pitch, pitch + 0.12f);
-            func_800C4350((u8) (s32) sound, actor->position, D_80800A50_chbouncycastle);
+    u8 id;
+
+    count = 4;
+    for (i = 0; i < count; i++) {
+        if (func_80101E14(arg0, D_80800A5C_chbouncycastle[i])) {
+            pitch = ml_map_f(i, 0.0f, count - 1, 0.3f, 0.5f);
+            id = _subaddieaudioquick_entrypoint_1(arg0, arg0->position);
+            func_800C3868(id, 0.15f, 0.25f, pitch, pitch + 0.12f);
+            func_800C4350(id, arg0->position, D_80800A50_chbouncycastle);
         }
     }
 }
 
-void func_80800670_chbouncycastle(s32 data[3])
+void func_80800670_chbouncycastle(Actor* arg0)
 {
-    s32 handle;
-    handle = func_800CBDD4(&data[1], 0x64, 1);
-    data[10] = handle;
-    if (handle != -1) {
-        // Matching: "| 0" is needed for the match.
-        func_800CBB80(data[10], flag_getValue(0xB2) | 0);
+    arg0->actorData[4] = func_800CBDD4(arg0->position, 100, 1);
+    if (arg0->actorData[4] != -1) {
+        func_800CBB80(arg0->actorData[4], flag_getValue(FLAG_0B2_UNK));
     }
 }
 
-int func_808006C4_chbouncycastle(Actor *actor)
+void func_808006C4_chbouncycastle(Actor* arg0)
 {
-    u16 bits;
-    bits = *(u16 *) ((char *) actor + 0x72);
-    switch ((bits & 0xFFFFu) >> 10) {
+    switch (arg0->unk70_10) {
         case 2:
-            if (timer_reachedZero((void *) ((char *) actor + 0x58))) {
-                collectable_spawnItem(0x19, 1, 0, 1, 0);
-                func_80101FDC(actor, 1);
+            if (timer_reachedZero(&arg0->unk58)) {
+                collectable_spawnItem(WW_BALLOON_BURST, TYPE_1_JIGGY, NULL, 1, NULL);
+                func_80101FDC(arg0, 1);
             }
             break;
 
         case 3:
-            if (timer_reachedZero((void *) ((char *) actor + 0x58))) {
-                collectable_spawnItem(0x15, 1, 0, 1, 0);
-                func_80101FDC(actor, 1);
+            if (timer_reachedZero(&arg0->unk58)) {
+                collectable_spawnItem(WW_HOOP_HURRY, TYPE_1_JIGGY, NULL, 1, NULL);
+                func_80101FDC(arg0, 1);
             }
+            break;
     }
 }
 
-// Pump cutscene start.
-int func_80800774_chbouncycastle(s32 param_0, s32 msg, s32 arg)
+s32 func_80800774_chbouncycastle(Actor* arg0, s32 msg, s32 arg2)
 {
-    Actor *actor = param_0;
     if (msg == 0x49) {
         if (_glcutDll_entrypoint_19(0x22)) {
-            _capod_entrypoint_13(actor->unk0, 0, 0xF, 0x2910);
-            func_80101FDC(actor, 2);
-            actor->unk58 = 0.15f;
-            return 1;
+            _capod_entrypoint_13(arg0->unk0, NULL, 0xF, 0x2910);
+            func_80101FDC(arg0, 2);
+            arg0->unk58 = 0.15f;
+            return TRUE;
         }
         if (_glcutDll_entrypoint_19(0x21)) {
-            _capod_entrypoint_13(actor->unk0, 0, 0xC, 0x2910);
-            func_80101FDC(actor, 3);
-            actor->unk58 = 0.15f;
-            return 1;
+            _capod_entrypoint_13(arg0->unk0, NULL, 0xC, 0x2910);
+            func_80101FDC(arg0, 3);
+            arg0->unk58 = 0.15f;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void func_80800828_chbouncycastle(s32 arg0)
 {
 }
 
-s32 func_80800830_chbouncycastle(Actor *param_0, s32 param_1, s32 param_2)
+s32 func_80800830_chbouncycastle(Actor* arg0, s32 msg, s32 arg2)
 {
-    s32 local_0;
-    s32 local_1;
+    s32 state;
+    s32 id;
 
-    if (param_1 == 0x95) {
-        local_0 = param_0->unk6C_9 == 0x3C7 ? 1 : 0xB;
-        local_1 = param_0->unk6C_9 == 0x3C7 ? 2 : 1;
-        if (func_8010D278(local_1) == local_0) {
-            func_800BF744(local_1, 0);
-            func_8010A624(param_0);
-            param_0->unk64_16 = 0;
-            return 1;
+    if (msg == 0x95) {
+        state = (arg0->unk6C_9 == 0x3C7) ? 1 : 0xB;
+        id = (arg0->unk6C_9 == 0x3C7) ? 2 : 1;
+        if (func_8010D278() == state) {
+            func_800BF744(id, 0);
+            func_8010A624(arg0);
+            arg0->unk64_16 = FALSE;
+            return TRUE;
         }
-        func_800BF744(local_1, 1);
-        return 1;
+        func_800BF744(id, 1);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
-
-extern void func_80105834();
-extern void func_80107C2C();
-extern void func_80101870();
-extern void func_80102EC0();
-extern void func_8010A73C();
-u32 D_80800910_chbouncycastle[8] = {0x0,        0x0,       0x40E00000, 0x1120044,
-                                    0x40E00000, 0x112000A, 0x40E00000, 0x1120084};
-int D_80800930_chbouncycastle[18] = {0x2AE034C,
-                                     0x6BD0001,
-                                     (u32) &D_80800910_chbouncycastle,
-                                     (u32) func_80800254_chbouncycastle,
-                                     (u32) func_80105834,
-                                     (u32) func_80800198_chbouncycastle,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x1C08,
-                                     0x0,
-                                     0x0,
-                                     0x1C0000,
-                                     (u32) func_8080045C_chbouncycastle,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFDBFE,
-                                     (u32) func_80800308_chbouncycastle,
-                                     0x0};
-int D_80800978_chbouncycastle[18] = {0x2B30351,
-                                     0x1,
-                                     0x0,
-                                     (u32) func_808006C4_chbouncycastle,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x4,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80800670_chbouncycastle,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFF9FE,
-                                     (u32) func_80800774_chbouncycastle,
-                                     0x0};
-int D_808009C0_chbouncycastle[18] = {0xAC03C7,
-                                     0x7A00001,
-                                     0x0,
-                                     (u32) func_80102EC0,
-                                     (u32) func_80105834,
-                                     (u32) func_8010A73C,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x800,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80800828_chbouncycastle,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFF3FE,
-                                     (u32) func_80800830_chbouncycastle,
-                                     0x0};
-s32 D_80800A08_chbouncycastle[18] = {0xAC03C8,
-                                     0x7A00001,
-                                     0x0,
-                                     (u32) func_80102EC0,
-                                     (u32) func_80105834,
-                                     (u32) func_8010A73C,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x800,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80800828_chbouncycastle,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFF3FE,
-                                     (u32) func_80800830_chbouncycastle,
-                                     0x0};
-u8 D_80800A50_chbouncycastle[12] = {0x0, 0x13, 0x4, 0xFA, 0x0, 0x18, 0x0, 0x2, 0x0, 0x11, 0x0, 0x0};
-s32 D_80800A5C_chbouncycastle[5] = {0x3E5D1746, 0x3ECCCCCD, 0x3F266666, 0x3F6147AE, 0x0};

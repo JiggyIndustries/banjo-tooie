@@ -1,316 +1,245 @@
-// Spline (rail) camera mode: a trigger prop attaches the camera to a level path, and it slides
-// along the rail to stay 500..550 units from the player with eased speed and blend-in.
-#include "common.h"
-
-extern s32 func_800D5424(s32);
-typedef struct {
-    s32 path_id;
-    s32 unk_4;
-    f32 t;
-    f32 start_pos[3];
-    f32 blend;
-    f32 rail_pos[3];
-    s32 trigger_id;
-    u8 unk_2C;
-    u8 unk_2D;
-    u8 unk_2E;
-    u8 unk_2F;
-} SplineState48;
-extern f32 func_800C82CC(s32, f32 *);
-extern f32 func_800FB1EC(s32, f32, f32 *, s32);
-extern void func_800C7A68(s32, f32, f32 *);
-extern void _gspropctrl_entrypoint_11(void *, f32 *);
-extern void *_gccubesearch_entrypoint_14(s32, s32 *);
-extern f32 func_800C7B28(s32, f32, f32, s32);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern void ml_vec3f_set_length(f32 *, f32);
-extern f32 func_800C7FD4(s32, f32, f32);
-extern f32 mlAbsF(f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 time_getDelta(void);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern void ml_vec3f_sum();
-extern void func_80110770();
-extern void func_80110790();
-extern void func_801107F0();
-extern void func_80110A68();
-extern void func_80112524();
-void ncbaspline_entrypoint_7();
+#include "nc/ba/spline.h"
 
 s32 ncbaspline_entrypoint_0()
 {
     return 0x30;
 }
 
-int func_80800008_ncbaspline(u8 *cam)
+Unk800C7A68* func_80800008_ncbaspline(PlayerState* self)
 {
-    func_800D7520(**(s32 **) ((s8 *) cam + 0x44));
+    return func_800D7520(self->spline->unk0);
 }
 
-void func_8080002C_ncbaspline(cam) u8 *cam;
+void func_8080002C_ncbaspline(PlayerState* self)
 {
-    u8 *state;
-
-    (*(s32 *) ((s8 *) ((*(u8 **) ((s8 *) (cam) + (0x44)))) + (0))) = -1;
-    (*(f32 *) ((s8 *) ((*(u8 **) ((s8 *) (cam) + (0x44)))) + (4))) = 0.0f;
-    (*(f32 *) ((s8 *) ((*(u8 **) ((s8 *) (cam) + (0x44)))) + (8))) = 0.0f;
-    (*(s32 *) ((s8 *) ((*(u8 **) ((s8 *) (cam) + (0x44)))) + (0x28))) = 0;
-    (*(s8 *) ((s8 *) ((*(u8 **) ((s8 *) (cam) + (0x44)))) + (0x2C))) = 0;
-    (*(u8 *) ((s8 *) ((*(u8 **) ((s8 *) (cam) + (0x44)))) + (0x2F))) = 0U;
-    state = (*(u8 **) ((s8 *) (cam) + (0x44)));
-    (*(u8 *) ((s8 *) (state) + (0x2E))) = (u8) (*(u8 *) ((s8 *) (state) + (0x2F)));
-    ml_vec3f_clear((*(u8 **) ((s8 *) (cam) + (0x44))) + 0xC, cam);
-    ml_vec3f_clear((*(u8 **) ((s8 *) (cam) + (0x44))) + 0x1C, cam);
-    (*(f32 *) ((s8 *) ((*(u8 **) ((s8 *) (cam) + (0x44)))) + (0x18))) = 0.0f;
+    self->spline->unk0 = -1;
+    self->spline->unk4 = 0.0f;
+    self->spline->unk8 = 0.0f;
+    self->spline->unk28 = 0;
+    self->spline->unk2C = 0;
+    self->spline->unk2E = self->spline->unk2F = 0;
+    ml_vec3f_clear(self->spline->unkC);
+    ml_vec3f_clear(self->spline->unk1C);
+    self->spline->unk18 = 0.0f;
 }
 
-void ncbaspline_entrypoint_1()
+void ncbaspline_entrypoint_1(PlayerState* self)
 {
-    func_8080002C_ncbaspline();
+    func_8080002C_ncbaspline(self);
 }
 
-int ncbaspline_entrypoint_2(Actor *cam)
+void ncbaspline_entrypoint_2(PlayerState* self)
 {
-    func_801124D0(cam, 0x1);
-    func_80111B8C(cam, 0x40400000, 0x41000000);
+    func_801124D0(self, 1);
+    func_80111B8C(self, 3.0f, 8.0f);
 }
 
-void ncbaspline_entrypoint_3()
+void ncbaspline_entrypoint_3(PlayerState* self)
 {
-    func_8080002C_ncbaspline();
+    func_8080002C_ncbaspline(self);
 }
 
-s32 func_80800130_ncbaspline(s32 cam, s32 focus)
+void func_80800130_ncbaspline(PlayerState* self, f32 arg1[3])
 {
-    s32 saved;
+    s32 sp1C;
 
-    saved = func_80112518(cam);
-    func_801124D0(cam, 1);
-    func_80112524(cam, focus);
-    func_801124D0(cam, saved);
+    sp1C = func_80112518(self);
+    func_801124D0(self, 1);
+    func_80112524(self, arg1);
+    func_801124D0(self, sp1C);
 }
 
-f32 func_8080017C_ncbaspline(u8 *cam, s32 path, f32 *focus, f32 *cam_pos)
+f32 func_8080017C_ncbaspline(PlayerState* self, Unk800C7A68* spline, f32 arg2[3], f32 arg3[3])
 {
-    f32 proj_pos[3];
-    f32 near_pos[3];
-    f32 step_pos[3];
-    f32 dir[3];
-    f32 near_t;
-    f32 cur_t;
-    near_t = func_800C82CC(path, focus);
+    f32 sp4C[3];
+    f32 sp40[3];
+    f32 sp34[3];
+    f32 diff[3];
+    f32 t;
 
-if (near_t == 0.0f || near_t == 1.0f) {
-    func_800C7A68(path, near_t, near_pos);
-    if (near_t == 0.0f) {
-        func_800C7A68(path, near_t + 0.001f, step_pos);
-    } else {
-        func_800C7A68(path, near_t - 0.001f, step_pos);
+    t = func_800C82CC(spline, arg2);
+    if (t == 0.0f || t == 1.0f) {
+        func_800C7A68(spline, t, sp40);
+        if (t == 0.0f) {
+            func_800C7A68(spline, t + 0.001f, sp34);
+        } else {
+            func_800C7A68(spline, t - 0.001f, sp34);
+        }
+        ml_getdiff_vec3f(diff, sp34, sp40);
+        ml_vec3f_set_length(diff, 400.0f);
+        ml_vec3f_sum(sp34, diff, sp40);
+        func_800F018C(sp4C, sp40, sp34, arg2);
+        return ml_vec3f_distance(sp4C, arg3);
     }
-    ml_getdiff_vec3f(dir, step_pos, near_pos);
-    ml_vec3f_set_length(dir, 400.0f);
-    ml_vec3f_sum(step_pos, dir, near_pos);
-    func_800F018C(proj_pos, near_pos, step_pos, focus);
-    return ml_vec3f_distance(proj_pos, cam_pos);
+    func_800C7A68(spline, t, sp4C);
+    if (t < self->spline->unk8) {
+        return func_800C7B28(spline, t, self->spline->unk8, 0xF);
+    } else {
+        return func_800C7B28(spline, self->spline->unk8, t, 0xF);
+    }
 }
 
-func_800C7A68(path, near_t, proj_pos);
-cur_t = (*(f32 **) (cam + 0x44))[2];
-
-if (near_t < cur_t) {
-    return func_800C7B28(path, near_t, cur_t, 0xF);
-}
-
-else
+s32 func_80800318_ncbaspline(PlayerState* self, f32 arg1[3])
 {
-    return func_800C7B28(path, cur_t, near_t, 0xF);
-}
-}
-
-// Adjusts the rail speed to keep 500..550 units from the player; returns 0 to release the camera.
-s32 func_80800318_ncbaspline(cam, cam_pos)
-u8 *cam;
-f32 *cam_pos;
-{
-    Vec3f ahead_pos;
-    Vec3f behind_pos;
-    Vec3f focus;
-    f32 ahead_dist;
-    f32 behind_dist;
-    f32 ahead_t;
-    f32 behind_t;
+    f32 sp6C[3];
+    f32 sp60[3];
+    f32 pos[3];
+    f32 dist1;
+    f32 dist2;
+    f32 t1;
+    f32 t2;
     f32 speed;
     f32 dir;
-    f32 rail_dist;
-    s32 path;
+    f32 dist;
+    Unk800C7A68* spline;
 
-    path = func_80800008_ncbaspline(cam);
-    func_80800130_ncbaspline(cam, focus.f);
-    rail_dist = func_8080017C_ncbaspline(cam, path, focus.f, cam_pos);
-    ahead_t = func_800C7FD4(path, (*(f32 **) (cam + 0x44))[2], 1000.0f);
-    behind_t = func_800C7FD4(path, (*(f32 **) (cam + 0x44))[2], -1000.0f);
-    func_800C7A68(path, ahead_t, ahead_pos.f);
-    func_800C7A68(path, behind_t, behind_pos.f);
-    ahead_dist = ml_vec3f_distance(focus.f, ahead_pos.f);
-    behind_dist = ml_vec3f_distance(focus.f, behind_pos.f);
+    spline = func_80800008_ncbaspline(self);
+    func_80800130_ncbaspline(self, pos);
+    dist = func_8080017C_ncbaspline(self, spline, pos, arg1);
+    t1 = func_800C7FD4(spline, self->spline->unk8, 1000.0f);
+    t2 = func_800C7FD4(spline, self->spline->unk8, -1000.0f);
+    func_800C7A68(spline, t1, sp6C);
+    func_800C7A68(spline, t2, sp60);
+    dist1 = ml_vec3f_distance(pos, sp6C);
+    dist2 = ml_vec3f_distance(pos, sp60);
     speed = 0.0f;
-
-if (mlAbsF(ahead_dist - behind_dist) > 3.0f) {
-    dir = ahead_dist < behind_dist ? 1.0f : -1.0f;
-    if (rail_dist > 550.0f) {
-        speed = ml_map_f(rail_dist, 550.0f, 650.0f, 0.0, 1500.0f) * dir;
-    } else if (rail_dist < 500.0f) {
-        speed = ml_map_f(rail_dist, 4e+02f, 500.0f, 1500.0f, 0.0f) * -dir;
-    }
-    if (mlAbsF((*(f32 **) (cam + 0x44))[1]) < mlAbsF(speed)) {
-        (*(f32 **) (cam + 0x44))[1] += (speed - (*(f32 **) (cam + 0x44))[1]) * 0.08f;
+    if (mlAbsF(dist1 - dist2) > 3.0f) {
+        if (dist1 < dist2) {
+            dir = 1.0f;
+        } else {
+            dir = -1.0f;
+        }
+        if (dist > 550.0f) {
+            speed = ml_map_f(dist, 550.0f, 650.0f, 0.0f, 1500.0f) * dir;
+        } else if (dist < 500.0f) {
+            speed = ml_map_f(dist, 400.0f, 500.0f, 1500.0f, 0.0f) * -dir;
+        }
+        if (mlAbsF(self->spline->unk4) < mlAbsF(speed)) {
+            self->spline->unk4 += (speed - self->spline->unk4) * 0.08f;
+        } else {
+            self->spline->unk4 = speed;
+        }
+        self->spline->unk8 = func_800C7FD4(spline, self->spline->unk8, self->spline->unk4);
+        if ((speed > 0.0f && self->spline->unk8 == 1.0f && !self->spline->unk2F) || (speed < 0.0f && self->spline->unk8 == 0.0f && !self->spline->unk2E)) {
+            return 0;
+        }
     } else {
-        (*(f32 **) (cam + 0x44))[1] = speed;
+        return 1;
     }
-    (*(f32 **) (cam + 0x44))[2] =
-        func_800C7FD4(path, (*(f32 **) (cam + 0x44))[2], (*(f32 **) (cam + 0x44))[1]);
-    if ((speed > 0.0f && (*(f32 **) (cam + 0x44))[2] == 1.0f &&
-         (*(u8 **) (cam + 0x44))[0x2F] == 0) ||
-        (speed < 0.0f && (*(f32 **) (cam + 0x44))[2] == 0.0f &&
-         (*(u8 **) (cam + 0x44))[0x2E] == 0)) {
-        return 0;
+    if (speed != 0) {
+        return 1;
     }
-} else {
-
-return 1;
-}
-if (speed) {
-    return 1;
-}
-return 2;
+    return 2;
 }
 
-void ncbaspline_entrypoint_4(u8 *cam)
+void ncbaspline_entrypoint_4(PlayerState* self)
 {
-    f32 focus[3];
-    f32 offset[3];
-    f32 fade;
-    f32 cam_pos[3];
-    f32 cam_rot[3];
-    if (**(s32 **) (cam + 0x44) == -1) {
+    f32 target[3];
+    f32 diff[3];
+    f32 scale;
+    f32 pos[3];
+    f32 sp34[3];
+
+    if (self->spline->unk0 == -1) {
         return;
     }
-
-if ((*(u8 **) (cam + 0x44))[0x2C] == 1) {
-    (*(u8 **) (cam + 0x44))[0x2C] = 2;
-}
-
-func_801107F0(cam, cam_pos);
-
-if (*(s32 *) (*(u8 **) (cam + 0x44) + 0x28) == -1 ||
-    !func_80800318_ncbaspline(cam, cam_pos)) {
-    *(s32 *) (*(u8 **) (cam + 0x44) + 0x28) = 0;
-    return;
-}
-
-func_800C7A68(func_80800008_ncbaspline(cam), *(f32 *) (*(u8 **) (cam + 0x44) + 8), cam_pos);
-
-if (*(f32 *) (*(u8 **) (cam + 0x44) + 0x18) < 1.0f) {
-    fade = ml_map_f(*(f32 *) (*(u8 **) (cam + 0x44) + 0x18), 0.5f, 1.0f, 0.05f, 0.01f);
-    *(f32 *) (*(u8 **) (cam + 0x44) + 0x18) += (30.0f * time_getDelta()) * fade;
-    if (*(f32 *) (*(u8 **) (cam + 0x44) + 0x18) < 1.0f) {
-        ml_getdiff_vec3f(offset, cam_pos, *(u8 **) (cam + 0x44) + 0xC);
-        ml_vec3f_apply_scale(offset, *(f32 *) (*(u8 **) (cam + 0x44) + 0x18));
-        ml_vec3f_sum(cam_pos, *(u8 **) (cam + 0x44) + 0xC, offset);
+    if (self->spline->unk2C == 1) {
+        self->spline->unk2C = 2;
     }
-}
-
-func_80110770(cam, cam_pos);
-func_80112524(cam, focus);
-func_80110A68(cam, cam_rot, focus);
-func_80110790(cam, cam_rot);
-}
-
-void ncbaspline_entrypoint_5(void *cam, int unk_1, int unk_2)
-{
-    int *state;
-
-    state = (int *) *((int *) cam + 0x11);
-
-if (state[0xa] != 0) {
-    state[0xa] = -1;
-}
-
-}
-
-void ncbaspline_entrypoint_6(s32 cam, u8 *prop, s32 unk_2)
-{
-    ncbaspline_entrypoint_7(cam, func_800D5424(*(u16 *) (prop + 8)));
-}
-
-void ncbaspline_entrypoint_7(cam, trigger) u8 *cam;
-s32 trigger;
-{
-    f32 pos[3];
-    s32 cube[3];
-    f32 cam_pos[3];
-    s32 id;
-    s32 player;
-    void *prop;
-
-    player = func_80110840(cam);
-
-if (func_800F5C94(player) != 4) {
-    id = func_800D542C(trigger);
-    if (id != (*(SplineState48 **) (cam + 0x44))->trigger_id &&
-        (*(SplineState48 **) (cam + 0x44))->trigger_id != -1) {
-        func_801107B0(cam, pos);
-        ml_vec3f_to_vec3i(cube, pos);
-        prop = _gccubesearch_entrypoint_14(id, cube);
-        if (prop != NULL) {
-            _gspropctrl_entrypoint_11(prop, pos);
-            switch (_gspropctrl_entrypoint_13(prop)) {
-                case 1:
-                    (*(SplineState48 **) (cam + 0x44))->unk_2E = 1;
-                    (*(SplineState48 **) (cam + 0x44))->unk_2F = 0;
-                    break;
-                case 2:
-                    (*(SplineState48 **) (cam + 0x44))->unk_2E = 0;
-                    (*(SplineState48 **) (cam + 0x44))->unk_2F = 1;
-                    break;
-                case 3:
-                    (*(SplineState48 **) (cam + 0x44))->unk_2E = 1;
-                    (*(SplineState48 **) (cam + 0x44))->unk_2F = 1;
-                    break;
-                default:
-                    (*(SplineState48 **) (cam + 0x44))->unk_2E = 0;
-                    (*(SplineState48 **) (cam + 0x44))->unk_2F = 0;
-                    break;
-            }
-            (*(SplineState48 **) (cam + 0x44))->unk_2D = func_801106A0(cam);
-            func_801107F0(cam, cam_pos);
-            ml_vec3f_copy((*(SplineState48 **) (cam + 0x44))->start_pos, cam_pos);
-            (*(SplineState48 **) (cam + 0x44))->blend = 0.0f;
-            (*(SplineState48 **) (cam + 0x44))->trigger_id = id;
-            (*(SplineState48 **) (cam + 0x44))->path_id = _glsplinefind_entrypoint_3(pos);
-            (*(SplineState48 **) (cam + 0x44))->t =
-                func_800C82CC(func_80800008_ncbaspline(cam), cam_pos);
-            (*(SplineState48 **) (cam + 0x44))->t =
-                func_800FB1EC(func_80800008_ncbaspline(cam),
-                              (*(SplineState48 **) (cam + 0x44))->t, cam_pos, 0x20020);
-            (*(SplineState48 **) (cam + 0x44))->unk_2C = 1;
-            func_800C7A68(func_80800008_ncbaspline(cam),
-                          (*(SplineState48 **) (cam + 0x44))->t,
-                          (*(SplineState48 **) (cam + 0x44))->rail_pos);
-            if (func_80800318_ncbaspline(cam,
-                                         (*(SplineState48 **) (cam + 0x44))->rail_pos) == 1) {
-                func_801106A8(cam, 14);
-                func_800F7E9C(func_80110840(cam), 1);
-            } else {
-                (*(SplineState48 **) (cam + 0x44))->trigger_id = 0;
-            }
+    func_801107F0(self, pos);
+    if (self->spline->unk28 == -1 || !func_80800318_ncbaspline(self, pos)) {
+        self->spline->unk28 = 0;
+        return;
+    }
+    func_800C7A68(func_80800008_ncbaspline(self), self->spline->unk8, pos);
+    if (self->spline->unk18 < 1.0f) {
+        scale = ml_map_f(self->spline->unk18, 0.5f, 1.0f, 0.05f, 0.01f);
+        self->spline->unk18 += 30.0f * time_getDelta() * scale;
+        if (self->spline->unk18 < 1.0f) {
+            ml_getdiff_vec3f(diff, pos, self->spline->unkC);
+            ml_vec3f_apply_scale(diff, self->spline->unk18);
+            ml_vec3f_sum(pos, self->spline->unkC, diff);
         }
     }
+    func_80110770(self, pos);
+    func_80112524(self, target);
+    func_80110A68(self, sp34, target);
+    func_80110790(self, sp34);
 }
 
-}
-
-int ncbaspline_entrypoint_8(void *cam)
+void ncbaspline_entrypoint_5(PlayerState* self, void* arg1, void* arg2)
 {
-    return (*(int **) ((char *) cam + 0x44))[0x28 / 4] < 1;
+    if (self->spline->unk28 != 0) {
+        self->spline->unk28 = -1;
+    }
+}
+
+void ncbaspline_entrypoint_6(PlayerState* self, UNKncbaspline_entrypoint_6_ARG1* arg1, void* arg2)
+{
+    ncbaspline_entrypoint_7(self, func_800D5424(arg1->unk8));
+}
+
+void ncbaspline_entrypoint_7(PlayerState* self, s32 arg1)
+{
+    f32 pos[3];
+    s32 posi[3];
+    f32 sp34[3];
+    s32 id;
+    s32 type;
+    Prop* prop;
+
+    if (func_800F5C94(func_80110840(self)) == 4) {
+        return;
+    }
+    id = func_800D542C(arg1);
+    if (id == self->spline->unk28 || self->spline->unk28 == -1) {
+        return;
+    }
+    func_801107B0(self, pos);
+    ml_vec3f_to_vec3i(posi, pos);
+    prop = _gccubesearch_entrypoint_14(id, posi);
+    if (prop == NULL) {
+        return;
+    }
+    _gspropctrl_entrypoint_11(prop, pos);
+    type = _gspropctrl_entrypoint_13(prop);
+    switch (type) {
+        default:
+            self->spline->unk2E = FALSE;
+            self->spline->unk2F = FALSE;
+            break;
+        case 1:
+            self->spline->unk2E = TRUE;
+            self->spline->unk2F = FALSE;
+            break;
+        case 2:
+            self->spline->unk2E = FALSE;
+            self->spline->unk2F = TRUE;
+            break;
+        case 3:
+            self->spline->unk2E = TRUE;
+            self->spline->unk2F = TRUE;
+            break;
+    }
+    self->spline->unk2D = func_801106A0(self);
+    func_801107F0(self, sp34);
+    ml_vec3f_copy(self->spline->unkC, sp34);
+    self->spline->unk18 = 0.0f;
+    self->spline->unk28 = id;
+    self->spline->unk0 = _glsplinefind_entrypoint_3(pos);
+    self->spline->unk8 = func_800C82CC(func_80800008_ncbaspline(self), sp34);
+    self->spline->unk8 = func_800FB1EC(func_80800008_ncbaspline(self), self->spline->unk8, sp34, 0x20020);
+    self->spline->unk2C = 1;
+    func_800C7A68(func_80800008_ncbaspline(self), self->spline->unk8, self->spline->unk1C);
+    if (func_80800318_ncbaspline(self, self->spline->unk1C) == 1) {
+        func_801106A8(self, 0xE);
+        func_800F7E9C(func_80110840(self), 1);
+    } else {
+        self->spline->unk28 = 0;
+    }
+}
+
+s32 ncbaspline_entrypoint_8(PlayerState* self)
+{
+    return self->spline->unk28 <= 0;
 }

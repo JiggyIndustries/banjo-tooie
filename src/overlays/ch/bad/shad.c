@@ -1,25 +1,11 @@
-// Probably the drop-shadow actor ("badshad") for actors and NPCs: follows its owner, finds the
-// floor below, aligns to it and draws a shadow model that scales and fades with height.
-#include "common.h"
+#include "ch/bad/shad.h"
 
-extern int D_80800A10_chbadshad[];
-typedef struct {
-    u8 pad[0x78];
-    u32 pad1 : 16;
-    u32 mode : 2;
-    u32 pad2 : 14;
-} BadShadFlags97;
-extern void func_8010A800(Actor *, s32);
-extern Actor *func_80106790();
-extern s32 func_80102F74(Actor *, u32);
-typedef struct {
-    u8 pad[0x18];
-    s32 f18;
-    u8 pad1C[0x48];
-    u32 pad64 : 14;
-    u32 flag : 1;
-    u32 rest : 17;
-} BadShadS;
+#define SHAD_DATA(arg0) ((ShadActorData*)(arg0->actorData))
+
+s32 func_8080078C_chbadshad(Actor* arg0, Actor* owner);
+void func_8080082C_chbadshad(Actor* arg0);
+s32 func_8080086C_chbadshad(Actor* arg0, Actor* owner, f32* dist, f32* pos);
+
 typedef struct {
     u8 pad_0[0x70];
     u32 pad_1 : 12;
@@ -35,114 +21,86 @@ typedef struct {
     u16 f : 1;
     u16 pad : 15;
 } SignBf7E_0;
-extern Actor *func_801084B0(s32, void *);
-extern s32 func_8001211C(void);
-extern void _chbaddiesetup_entrypoint_5(s32, s32, f32, s32, s32, s32);
-extern s32 _chbadshad_entrypoint_4;
-typedef struct {
-    u8 pad0[0x7E];
-    u16 unk7E_15 : 1;
-    u16 pad7E_0 : 15;
-} BadShadFlag;
-typedef struct {
-    u8 pad0[0x7A];
-    u16 unk7A_14 : 2;
-    u16 pad7A_0 : 14;
-    u8 pad7C[2];
-    s16 unk7E;
-} BadShadActor;
-typedef struct {
-    u8 pad0[0x1A];
-    u16 unk1A_5 : 11;
-    u16 pad1A_0 : 5;
-} BadShadInfo;
-extern f32 ml_max_f(f32, f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_800DF428(f32);
-extern s32 func_80101918(f32);
-extern s32 func_800DE448(void *, void *, f32, s32, s32);
-typedef struct {
-    u32 pad : 5;
-    u32 flag : 1;
-    u32 pad2 : 26;
-} BitTest5;
-typedef struct {
-    u32 pad : 19;
-    u32 flag : 1;
-    u32 pad2 : 12;
-} BitTest19;
-u8 *func_80800664_chbadshad(u8 *param_0, f32 *param_1, f32 param_2);
-s32 func_8080078C_chbadshad();
-void func_8080082C_chbadshad();
-int func_8080086C_chbadshad();
 
-int chbadshad_entrypoint_0()
+u8 *func_80800664_chbadshad(u8 *owner, f32 *pos, f32 scale);
+void chbadshad_entrypoint_4(s32 id, s32 scale_in, f32 x, f32 y, f32 z);
+f32 func_8080028C_chbadshad(Actor *owner, Actor *shadow, f32 *target_pos);
+void func_80800090_chbadshad(Actor* arg0);
+void func_808000E0_chbadshad(Actor* arg0, GraphicsBuffers* arg1);
+void func_8080000C_chbadshad(Actor* arg0);
+void _chbaddiesetup_entrypoint_5_raw(s32, s32, f32, s32, s32, s32);
+
+ActorData D_80800A10_chbadshad = {155, 579, 0x637, 1, NULL, func_80800090_chbadshad, func_80105834, func_808000E0_chbadshad,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chbadshad, func_80107C2C,
+    {{-32768, 2}}, NULL, 0, 0};
+
+ActorData* chbadshad_entrypoint_0()
 {
-    return (int) &D_80800A10_chbadshad;
+    return &D_80800A10_chbadshad;
 }
 
-void func_8080000C_chbadshad(Actor *actor)
+void func_8080000C_chbadshad(Actor* arg0)
 {
-    Actor *owner;
+    Actor* owner;
 
-    func_8010A800(actor, 5);
-    owner = *(void **) ((u8 *) actor + 0x40) ? func_80106790(*(void **) ((u8 *) actor + 0x40))
-                                                 : NULL;
-    if (owner) {
+    func_8010A800(arg0, 5);
+    owner = (arg0->unk40 != NULL) ? func_80106790(arg0->unk40) : NULL;
+    if (owner != NULL) {
         if (func_80102F74(owner, 0x82000000)) {
-            ((BadShadFlags97 *) actor)->mode = 3;
+            arg0->unk7A_14 = 3;
         } else {
-            ((BadShadFlags97 *) actor)->mode = 2;
+            arg0->unk7A_14 = 2;
         }
     }
 }
 
-// Removes the shadow if it was not updated in the last frame.
-void func_80800090_chbadshad(BadShadS *actor)
+void func_80800090_chbadshad(Actor* arg0)
 {
-    if (!actor->flag && actor->f18 < func_8001211C() - 1) {
-        func_8080082C_chbadshad(actor);
+    if (!arg0->unk64_17) {
+        if (SHAD_DATA(arg0)->time < func_8001211C() - 1) {
+            func_8080082C_chbadshad(arg0);
+        }
     }
 }
 
-// Draws the shadow model.
-void func_808000E0_chbadshad(Actor *actor, s32 unused)
+void func_808000E0_chbadshad(Actor* arg0, GraphicsBuffers* arg1)
 {
     f32 scale;
-    Actor *owner;
+    Actor* owner;
+    s32 pad[2];
+    f32* sp2C;
 
-    owner = 0;
-    if (actor->unk64_17) {
+    owner = NULL;
+    if (arg0->unk64_17) {
         return;
     }
-    scale = actor->scale;
-    if (actor->pad40) {
-        owner = func_80106790(actor->pad40);
+    scale = arg0->scale;
+    if (arg0->unk40 != NULL) {
+        owner = func_80106790(arg0->unk40);
     }
-    if (owner) {
+    if (owner != NULL) {
         func_800DF410(_subaddiefade_entrypoint_0(owner));
     }
-    if (!owner || !((BitTest5 *) ((u8 *) owner + 0x74))->flag) {
-        scale *= ml_map_f(((f32 *) actor->actorData)[3], 0.0f, 800.0f, 0.53f, 0.18f);
+    if (owner == NULL || !owner->unk74_26) {
+        scale *= ml_map_f(SHAD_DATA(arg0)->dist, 0.0f, 800.0f, 0.53f, 0.18f);
     } else {
         scale *= 0.5f;
     }
     func_800DF470(1);
     func_800DF428(4000.0f);
-    func_800DF830((u32) *(u16 *) ((u8 *) actor + 0x7A) >> 14);
-    if (((u32) *(u16 *) ((u8 *) actor + 0x7A) >> 14) == 3) {
-        if (func_800DE448(actor->position, actor->rotation, scale, 0,
-                          func_801039E4(actor->unk0))) {
-            ((BitTest19 *) ((u8 *) actor + 0x7C))->flag = 1;
+    func_800DF830(arg0->unk7A_14);
+    if (arg0->unk7A_14 == 3) {
+        if (func_800DE448(arg0->position, arg0->rotation, scale, NULL, func_801039E4(arg0->unk0))) {
+            arg0->unk7C_12 = TRUE;
         } else {
-            ((BitTest19 *) ((u8 *) actor + 0x7C))->flag = 0;
+            arg0->unk7C_12 = FALSE;
         }
     } else {
-        if (func_800DE448(actor->position, actor->rotation, scale, func_80101918(scale),
-                          func_801039E4(actor->unk0))) {
-            ((BitTest19 *) ((u8 *) actor + 0x7C))->flag = 1;
+        sp2C = func_80101918(scale);
+        if (func_800DE448(arg0->position, arg0->rotation, scale, sp2C, func_801039E4(arg0->unk0))) {
+            arg0->unk7C_12 = TRUE;
         } else {
-            ((BitTest19 *) ((u8 *) actor + 0x7C))->flag = 0;
+            arg0->unk7C_12 = FALSE;
         }
     }
 }
@@ -188,43 +146,43 @@ done:
     return height;
 }
 
-// Places the shadow of an owner at a position.
-void chbadshad_entrypoint_1(s32 owner, s32 pos, f32 scale)
+void chbadshad_entrypoint_1(Actor* arg0, f32* pos, f32 scale)
 {
-    u8 *shadow = func_80800664_chbadshad(owner, pos, scale);
-    if (shadow != NULL) {
-        *(f32 *) (shadow + 0x38) = scale;
+    Actor* shad;
+
+    shad = func_80800664_chbadshad(arg0, pos, scale);
+    if (shad != NULL) {
+        shad->scale = scale;
     }
 }
 
-// Places the shadow at a skeleton bone.
-s32 chbadshad_entrypoint_2(Actor *actor, s32 bone, f32 scale, f32 *out_pos)
+s32 chbadshad_entrypoint_2(Actor* arg0, s32 arg1, f32 scale, f32* arg3)
 {
-    f32 bone_pos[3];
+    f32 sp2C[3];
 
-    if (!out_pos)
-        out_pos = bone_pos;
-    if (_subaddieskeleton_entrypoint_0(actor, bone, out_pos)) {
-        chbadshad_entrypoint_1(actor, out_pos, scale);
-        if (actor->pad40) {
-            ml_vec3f_copy(out_pos, func_80106790(actor->pad40)->position);
+    if (arg3 == NULL) {
+        arg3 = sp2C;
+    }
+    if (_subaddieskeleton_entrypoint_0(arg0, arg1, arg3)) {
+        chbadshad_entrypoint_1(arg0, arg3, scale);
+        if (arg0->unk40 != NULL) {
+            ml_vec3f_copy(arg3, func_80106790(arg0->unk40)->position);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-// Places the shadow at a bone while the actor is in one of the listed states, else at a position.
-void chbadshad_entrypoint_3(Actor *actor, s32 pos, s32 bone, f32 scale, s16 *states)
+void chbadshad_entrypoint_3(Actor* arg0, f32* pos, s32 arg2, f32 scale, s16* states)
 {
     while (*states != -1) {
-        if (actor->unk70_10 == *states) {
-            chbadshad_entrypoint_2(actor, bone, scale, 0);
+        if (arg0->unk70_10 == *states) {
+            chbadshad_entrypoint_2(arg0, arg2, scale, NULL);
             return;
         }
         states++;
     }
-    chbadshad_entrypoint_1(actor, pos, scale);
+    chbadshad_entrypoint_1(arg0, pos, scale);
 }
 
 // Spawns a shadow actor for an owner at a position.
@@ -251,9 +209,9 @@ void chbadshad_entrypoint_4(s32 id, s32 scale_in, f32 x, f32 y, f32 z)
             shadow->unk14 = owner->unk14;
             ((f32 *) shadow->actorData)[3] = func_8080028C_chbadshad(owner, shadow, pos);
             if (!shadow->unk64_17) {
-                owner->pad40 = (s32) shadow->unk0;
+                owner->unk40 = (s32) shadow->unk0;
                 shadow->scale = scale;
-                shadow->pad40 = owner_id;
+                shadow->unk40 = owner_id;
                 shadow->actorData[0] = func_8001211C();
             }
         }
@@ -275,7 +233,7 @@ u8 *func_80800664_chbadshad(u8 *owner, f32 *pos, f32 scale)
     }
     shadow_id = *(u8 **) (owner + 0x40);
     if (shadow_id == 0) {
-        _chbaddiesetup_entrypoint_5((s32) &_chbadshad_entrypoint_4, *(s32 *) owner, scale,
+        _chbaddiesetup_entrypoint_5_raw((s32) &(*(s32 *)&_chbadshad_entrypoint_4), *(s32 *) owner, scale,
                                     *(s32 *) pos, ((s32 *) pos)[1], ((s32 *) pos)[2]);
     } else {
         shadow = func_80106790(shadow_id);
@@ -295,101 +253,65 @@ u8 *func_80800664_chbadshad(u8 *owner, f32 *pos, f32 scale)
     return 0;
 }
 
-// Whether the shadow updates this frame (every 4th frame per actor).
-s32 func_8080078C_chbadshad(shadow, owner)
-Actor *shadow;
-s32 owner;
+s32 func_8080078C_chbadshad(Actor* arg0, Actor* owner)
 {
-    if (!((BadShadFlag *) shadow)->unk7E_15) {
-        return 1;
+    if (!arg0->unk7C_15) {
+        return TRUE;
     }
     if (func_80104544(owner)) {
-        return 1;
+        return TRUE;
     }
     if (func_800DB9B0()) {
-        return 1;
+        return TRUE;
     }
-    if (((BadShadActor *) shadow)->unk7A_14 == 3) {
-        return 1;
+    if (arg0->unk7A_14 == 3) {
+        return TRUE;
     }
-    return ((func_8001211C() ^ ((BadShadInfo *) shadow->unk0)->unk1A_5) & 3) == 0;
+    return ((func_8001211C() ^ arg0->unk0->unk18_5) & 3) == 0;
 }
 
-// Unlinks the shadow from its owner and removes it.
-void func_8080082C_chbadshad(shadow) u8 *shadow;
+void func_8080082C_chbadshad(Actor* arg0)
 {
-    // Matching: the extra temporary for the offset is needed for the match.
-    int offset;
-    s32 owner_id;
-    offset = 0x40;
-    owner_id = *(s32 *) ((s8 *) shadow + 0x40);
-    if (owner_id != 0) {
-        *(s32 *) ((s8 *) func_80106790(owner_id, *(s32 *) ((s8 *) shadow + 0x40), shadow) +
-                  offset) = 0;
+    if (arg0->unk40 != NULL) {
+        func_80106790(arg0->unk40)->unk40 = NULL;
     }
-    actor_mark_delete(shadow);
+    actor_mark_delete(arg0);
 }
 
-// Raycasts the floor below pos; returns 0 if nothing is hit.
-int func_8080086C_chbadshad(shadow, owner, out_height, pos)
-u8 *shadow;
-Actor *owner;
-f32 *out_height;
-f32 *pos;
+s32 func_8080086C_chbadshad(Actor* arg0, Actor* owner, f32* dist, f32* pos)
 {
-    f32 ray_start[3];
-    f32 ray_end[3];
+    f32 from[3];
+    f32 to[3];
     f32 normal[3];
-    f32 angles[3];
-    s32 saved;
-    u8 *hit;
-    saved = func_8010A654(owner, 0);
-    ml_vec3f_copy(ray_start, pos);
-    ml_vec3f_copy(ray_end, pos);
-    ray_start[1] += 80.0f;
-    ray_end[1] -= 100.0f;
-    hit = (u8 *) func_800C6A7C(ray_start, ray_end, normal, *(s32 *) (shadow + 0x14));
-    if (!hit) {
-        ray_end[1] = pos[1] - 2000.0f;
-        hit = (u8 *) func_800C6A7C(ray_start, ray_end, normal, *(s32 *) (shadow + 0x14));
-        if (!hit) {
-            *out_height = 0.0f;
-            func_8010A654(owner, saved);
-            *(s32 *) (shadow + 0x1C) = 0;
-            return 0;
+    f32 rot[3];
+    u32 sp2C;
+    ShadCollisionTri* tri;
+
+    sp2C = func_8010A654(owner, 0);
+    ml_vec3f_copy(from, pos);
+    ml_vec3f_copy(to, pos);
+    from[1] += 80.0f;
+    to[1] -= 100.0f;
+    tri = (ShadCollisionTri*)func_800C6A7C(from, to, normal, arg0->unk14);
+    if (tri == NULL) {
+        to[1] = pos[1] - 2000.0f;
+        tri = (ShadCollisionTri*)func_800C6A7C(from, to, normal, arg0->unk14);
+        if (tri == NULL) {
+            *dist = 0.0f;
+            func_8010A654(owner, sp2C);
+            SHAD_DATA(arg0)->flags = 0;
+            return FALSE;
         }
     }
-    *(s32 *) (shadow + 0x1C) = *(s32 *) (hit + 8);
-    func_8010A654(owner, saved);
-    ml_vec3f_copy((f32 *) (shadow + 4), ray_end);
-    *out_height = ml_max_f(0.0f, pos[1] - *(f32 *) (shadow + 8));
-    func_800F1988(normal, &angles[0], &angles[1]);
-    angles[2] = 0.0f;
-    func_8010279C(shadow, angles);
-    if (*(s16 *) ((u8 *) owner + 0x8E))
-        func_801045AC(owner, normal, (f32 *) (shadow + 4), *(s32 *) (hit + 8));
-    return 1;
+    SHAD_DATA(arg0)->flags = tri->flags;
+    func_8010A654(owner, sp2C);
+    ml_vec3f_copy(arg0->position, to);
+    *dist = ml_max_f(0.0f, pos[1] - arg0->position[1]);
+    func_800F1988(normal, &rot[0], &rot[1]);
+    rot[2] = 0.0f;
+    func_8010279C(arg0, rot);
+    if (owner->unk8E != 0) {
+        func_801045AC(owner, normal, arg0->position, tri->flags);
+    }
+    return TRUE;
 }
-
-extern void func_80105834();
-extern void func_80107C2C();
-int D_80800A10_chbadshad[20] = {0x9B0243,
-                                0x6370001,
-                                0x0,
-                                (u32) func_80800090_chbadshad,
-                                (u32) func_80105834,
-                                (u32) func_808000E0_chbadshad,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x4,
-                                0x0,
-                                0x0,
-                                0x0,
-                                (u32) func_8080000C_chbadshad,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x0};

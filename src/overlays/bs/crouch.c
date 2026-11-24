@@ -1,303 +1,297 @@
-// Crouch for Banjo-Kazooie and solo Banjo: slide, turn, fidgets, and the crouch move table.
-// TU-NOTE: the overlay .data (D_80800990_bscrouch) is defined in this file. It points at
-// functions of this file; IDO schedules some of them differently unless they share the unit.
-#include "common.h"
-#include "overlays/ba/playerstate.h"
-#include "overlays/ba/anim.h"
-#include "core2/physics.h"
-#include "overlays/ba/yaw.h"
-#include "overlays/ba/timer.h"
+#include "bs/crouch.h"
 
-extern f32 mlAbsF(f32);
-extern void baphysics_set_target_horizontal_velocity(Actor *, f32);
-void baphysics_set_target_yaw(PlayerState *, f32 target_yaw);
+BanjoStateId bscrouch_entrypoint_4(PlayerState* self, BanjoStateId arg1);
 
-extern s32 D_80800990_bscrouch[];
-extern void *_bapackctrl_entrypoint_1(PlayerState *);
-extern void player_getCoords(PlayerState *, f32 *);
-extern s32 func_800CB7C4(void *, f32 *, f32 *);
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern s32 bakey_released(PlayerState *, s32);
-extern s32 bakey_pressed(PlayerState *, s32);
-extern s32 bs_getTypeOfGroundedAttack(PlayerState *, s32);
-extern s32 bs_getTypeOfJump(PlayerState *);
-extern s32 player_isSplitUp(PlayerState *);
-extern s32 ability_getValue(s32);
-extern s32 func_8008E0C8(PlayerState *);
-extern s32 bainput_should_wonderwing(PlayerState *);
-extern void _suinv_entrypoint_0(s32 *, s32, s32, s32, s32);
-extern s32 bainput_should_trot(PlayerState *);
-extern s32 bainput_should_poop_egg(PlayerState *);
-extern s32 func_80094B14(PlayerState *);
-extern s32 bainput_should_shoot_egg(PlayerState *);
-extern s32 bainput_should_flap_flip(PlayerState *);
-extern s32 bainput_should_beak_barge(PlayerState *);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern s32 func_800F1EA4(f32 *, f32 *);
-extern void func_8009CFD8(PlayerState *, f32);
-extern void _badust_entrypoint_9(PlayerState *);
-extern void func_8009D658(PlayerState *);
-extern f32 bastick_distance(PlayerState *);
-extern f32 func_800F1DCC(f32, f32);
-extern s32 func_8008E148(PlayerState *);
-extern s32 _badrone_entrypoint_25(PlayerState *);
-extern s32 func_8008DD04(PlayerState *);
-extern s32 player_inWater(PlayerState *);
-extern void bs_setState(PlayerState *, s32);
+s32 D_80800990_bscrouch[4] = {(s32)_bscrouch_entrypoint_2, (s32)_bscrouch_entrypoint_0, (s32)_bscrouch_entrypoint_1,
+    (s32)func_8009AB78};
 
-void func_80800000_bscrouch(void *player)
-{
-    baanim_playForDuration_loopSmooth(player, 0x10C, 0.5f);
-    *(s32 *) ((char *) player + 0x15C) = 4;
+void func_80800000_bscrouch(PlayerState* self) {
+    baanim_playForDuration_loopSmooth(self, 0x10C, 0.5f);
+    self->unk15C.word = 4;
 }
 
-void func_80800034_bscrouch(void *player)
-{
-    baanim_playForDuration_onceSmooth(player, 0x116, 2.0f);
-    *(s32 *) ((char *) player + 0x15c) = 2;
+void func_80800034_bscrouch(PlayerState* self) {
+    baanim_playForDuration_onceSmooth(self, 0x116, 2.0f);
+    self->unk15C.word = 2;
 }
 
-void func_80800068_bscrouch(Actor *player)
-{
-    baanim_playForDuration_onceSmoothStartingAt(player, 0x10C, 0.5f, 0.9999f);
-    _batimer_set(player, 2, 2.0f);
-    *(int *) ((char *) player + 0x15C) = 1;
+void func_80800068_bscrouch(PlayerState* self) {
+    baanim_playForDuration_onceSmoothStartingAt(self, 0x10C, 0.5f, 0.9999f);
+    _batimer_set(self, 2, 2.0f);
+    self->unk15C.word = 1;
 }
 
-// Turn-in-place anim speed from turn rate.
-void func_808000B4_bscrouch(s32 anim_ctrl, f32 turn_rate)
-{
-    anctrl_setDuration(anim_ctrl, ml_map_f(turn_rate, 0.0f, 180.0f, 0.5f, 0.2f));
+void func_808000B4_bscrouch(AnimCtrl* self, f32 arg1) {
+    anctrl_setDuration(self, ml_map_f(arg1, 0.0f, 180.0f, 0.5f, 0.2f));
 }
 
-int func_808000FC_bscrouch(s32 player, s32 anim_ctrl)
-{
-    func_800A2CE8(player, 0x3ED1EB85, 4);
-    func_800A2CE8(player, 0x3F68F5C3, 3);
+void func_808000FC_bscrouch(PlayerState* self, AnimCtrl* arg1) {
+    func_800A2CE8(self, 0.41f, 4);
+    func_800A2CE8(self, 0.91f, 3);
 }
 
-void bscrouch_entrypoint_0(PlayerState *player)
-{
-    AnimCtrl *anim_ctrl;
-    f32 velocity[3];
-    f32 anim_start;
-    f32 yaw;
-    s32 prev_state;
+void bscrouch_entrypoint_0(PlayerState* self) {
+    AnimCtrl* sp3C;
+    f32 sp30[3];
+    f32 sp2C;
+    f32 sp28;
 
-    anim_ctrl = baanim_getAnimCtrlPtr(player);
-    prev_state = bs_getPreviousState(player);
-    if (prev_state != 9 && prev_state != 0xA && prev_state != 0x1A)
-        anim_start = 0.0f;
+    sp3C = baanim_getAnimCtrlPtr(self);
+    switch (bs_getPreviousState(self))
+    {
+    default:
+        sp2C = 0.0f;
+        break;
+    case BS_STATE_9_EGG_SHOOT_FORWARD:
+    case BS_STATE_A_EGG_SHOOT_BACKWARD:
+    case BS_STATE_1A_WONDERWING_START:
+        sp2C = 0.5357f;
+    }
+
+    anctrl_reset(sp3C);
+    anctrl_setIndex(sp3C, 1);
+    anctrl_setDuration(sp3C, 0.5f);
+    anctrl_setPlaybackType(sp3C, 1);
+    anctrl_setStart(sp3C, sp2C);
+    anctrl_start(sp3C);
+    func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
+    yaw_setUpdateType(self, YAW_TYPE_3_BOUNDED);
+    yaw_setVelocityBounded(self, 350.0f, 14.0f);
+    func_8009D2D8(self, 7);
+    func_8009CFD8(self, 8.0f);
+    baphysics_set_type(self, BA_PHYSICS_3_LOCKED_ROTATION);
+    _batimer_set(self, 0, 0.7f);
+    _batimer_set(self, 1, 0.2f);
+    func_8009BB24(self, sp30);
+    self->unk16C = sqrtf((sp30[0] * sp30[0] + (sp30[2] * sp30[2])));
+    if (self->unk16C > 140.0f)
+    {
+        func_8009D658(self);
+    }
+    if (func_800F1EA4(sp30, &sp28) != 0)
+    {
+        baphysics_set_target_yaw(self, sp28);
+    }
+    self->unk15C.word = 0;
+}
+
+void bscrouch_entrypoint_1(PlayerState* self)
+{
+    BanjoStateId nextState;
+    f32 temp_f0;
+    AnimCtrl* sp34;
+    f32 temp_f0_2;
+    s32 pad;
+    f32 sp28;
+
+    nextState = BS_STATE_0_INVALID;
+    sp34 = baanim_getAnimCtrlPtr(self);
+    _batimer_decrement(self, 0);
+    _batimer_decrement(self, 1);
+    temp_f0 = ml_map_f(_batimer_get(self, 0), 0.0f, 0.3f, 0.0f, self->unk16C);
+    baphysics_set_target_horizontal_velocity(self, temp_f0);
+    if (temp_f0 > 220.0f) {
+        _badust_entrypoint_9(self);
+    }
+    if (temp_f0 > 160.0f) {
+        func_8009D658(self);
+    }
+    if (bastick_distance(self) == 0.0f) {
+        yaw_setIdeal(self, yaw_get(self));
+    }
+    sp28 = yaw_getIdeal(self);
+    temp_f0_2 = mlAbsF(func_800F1DCC(sp28, yaw_get(self)));
+    switch (self->unk15C.word)
+    {
+    case 0:
+        if (temp_f0 == 0.0f)
+        {
+            _batimer_set(self, 2, 2.0f);
+            self->unk15C.word = 1;
+        }
+        break;
+    case 1:
+        if (temp_f0_2 != 0.0f)
+        {
+            func_80800000_bscrouch(self);
+        }
+        else
+        {
+            _batimer_decrement(self, 2);
+            if (_batimer_isZero(self, 2) != 0) {
+                func_80800034_bscrouch(self);
+            }
+        }
+        break;
+    case 2:
+        if (temp_f0_2 != 0.0f) {
+            func_80800000_bscrouch(self);
+        }
+        else if (anctrl_isStopped(sp34) != 0)
+        {
+            func_80800068_bscrouch(self);
+        }
+        break;
+    case 4:
+        func_808000B4_bscrouch(sp34, temp_f0_2);
+        func_808000FC_bscrouch(self, sp34);
+        if (temp_f0_2 == 0.0f)
+        {
+            if (anctrl_getAnimTimer(sp34) <= 0.5f)
+            {
+                anctrl_setSubrange(sp34, 0.0f, 0.5f);
+            }
+            else
+            {
+                anctrl_setSubrange(sp34, 0.0f, 1.0f);
+            }
+            anctrl_setPlaybackType(sp34, 1);
+            self->unk15C.word = 3;
+        }
+        break;
+    case 3:
+        func_808000B4_bscrouch(sp34, temp_f0_2);
+        func_808000FC_bscrouch(self, sp34);
+        if (temp_f0_2 != 0.0f)
+        {
+            anctrl_setSubrange(sp34, 0.0f, 1.0f);
+            anctrl_setPlaybackType(sp34, 2);
+            self->unk15C.word = 4;
+        }
+        else if (anctrl_isStopped(sp34) != 0)
+        {
+            yaw_setIdeal(self, yaw_get(self));
+            func_80800068_bscrouch(self);
+        }
+        break;
+    }
+    if (func_8008E148(self) != 0)
+    {
+        nextState = _badrone_entrypoint_25(self);
+    }
+    if (func_8008DD04(self) != 0)
+    {
+        nextState = BS_STATE_2F_FALL;
+    }
+    nextState = bscrouch_entrypoint_4(self, nextState);
+    if ((nextState == BS_STATE_1_IDLE) && (_batimer_isNonzero(self, 1) != 0))
+    {
+        nextState = BS_STATE_0_INVALID;
+    }
+    if (player_inWater(self) != 0)
+    {
+        nextState = BS_STATE_2D_SWIM_IDLE;
+    }
+    bs_setState(self, nextState);
+}
+
+void bscrouch_entrypoint_2(PlayerState* self)
+{
+}
+s32 bscrouch_entrypoint_3(s32 arg0) {
+    return D_80800990_bscrouch[arg0];
+}
+
+s32 func_808006A4_bscrouch(PlayerState* self)
+{
+    f32 sp34[3];
+    f32 sp28[3];
+    s32 sp24;
+    s32 temp_v0;
+
+    sp24 = _bapackctrl_entrypoint_1(self);
+    player_getCoords(self, sp34);
+    temp_v0 = func_800CB7C4(sp24, sp34, sp28);
+    if (temp_v0 == 2)
+    {
+        yaw_setIdeal(self, func_800F1DF4(sp34, sp28));
+    }
+    return temp_v0;
+}
+BanjoStateId bscrouch_entrypoint_4(PlayerState* self, BanjoStateId arg1)
+{
+    if (bakey_released(self, BUTTON_Z))
+    {
+        arg1 = BS_STATE_1_IDLE;
+        if (bakey_pressed(self, BUTTON_B))
+        {
+            arg1 = bs_getTypeOfGroundedAttack(self, arg1);
+        }
+        if (bakey_pressed(self, BUTTON_A))
+        {
+            arg1 = bs_getTypeOfJump(self);
+        }
+        return arg1;
+    }
+    else if (player_isSplitUp(self) != 0)
+    {
+        if ((bakey_pressed(self, BUTTON_C_DOWN) != 0) && (ability_getValue(ABILITY_21_SHACK_PACK)))
+        {
+            arg1 = BS_STATE_16A_SHACK_PACK_ENTER;
+        }
+        else if ((bakey_pressed(self, BUTTON_C_UP) != 0) && (ability_getValue(ABILITY_2A_SACK_PACK)))
+        {
+            arg1 = BS_STATE_163_SACK_ENTER;
+        }
+        else if ((bakey_pressed(self, BUTTON_C_RIGHT) != 0) && (ability_getValue(ABILITY_23_SNOOZE_PACK)))
+        {
+            arg1 = BS_STATE_171_SNOOZE_ENTER;
+        }
+        else if ((bakey_pressed(self, BUTTON_C_LEFT) != 0) && (ability_getValue(ABILITY_27_TAXI_PACK)))
+        {
+            if (func_8008E0C8(self) == 0)
+            {
+                arg1 = 0x122;
+            }
+            else
+            {
+                switch (func_808006A4_bscrouch(self))
+                {
+                case 0:
+                    break;
+                case 1:
+                    arg1 = 0x129;
+                    break;
+                case 2:
+                    arg1 = 0x128;
+                    break;
+                }
+            }
+        }
+        if (bakey_pressed(self, BUTTON_A) != 0)
+        {
+            arg1 = 0x6C;
+
+        }
+        return arg1;
+    }
     else
-        anim_start = 0.5357f;
-    anctrl_reset(anim_ctrl);
-    anctrl_setIndex(anim_ctrl, 1);
-    anctrl_setDuration(anim_ctrl, 0.5f);
-    anctrl_setPlaybackType(anim_ctrl, 1);
-    anctrl_setStart(anim_ctrl, anim_start);
-    anctrl_start(anim_ctrl);
-    func_8008CA4C(player, 1);
-    yaw_setUpdateType(player, 3);
-    yaw_setVelocityBounded(player, 350.0f, 14.0f);
-    func_8009D2D8(player, 7);
-    func_8009CFD8(player, 8.0f);
-    baphysics_set_type(player, 3);
-    _batimer_set(player, 0, 0.7f);
-    _batimer_set(player, 1, 0.2f);
-    func_8009BB24(player, velocity);
-    player->unk16C = sqrtf(velocity[0] * velocity[0] + velocity[2] * velocity[2]);
-    if (player->unk16C > 140.0f)
-        func_8009D658(player);
-    if (func_800F1EA4(velocity, &yaw))
-        baphysics_set_target_yaw(player, yaw);
-    player->unk15C.word = 0;
-}
-
-s32 bscrouch_entrypoint_4();
-
-void bscrouch_entrypoint_1(PlayerState *player)
-{
-    s32 next_state;
-    f32 target_speed;
-    AnimCtrl *anim_ctrl;
-    f32 turn_rate;
-    f32 pad;
-    f32 ideal_yaw;
-
-    next_state = 0;
-    anim_ctrl = baanim_getAnimCtrlPtr(player);
-    _batimer_decrement(player, 0);
-    _batimer_decrement(player, 1);
-    target_speed = ml_map_f(_batimer_get(player, 0), 0.0f, 0.3f, 0.0f, player->unk16C);
-    baphysics_set_target_horizontal_velocity(player, target_speed);
-    if (220.0f < target_speed)
-        _badust_entrypoint_9(player);
-    if (160.0f < target_speed)
-        func_8009D658(player);
-    if (bastick_distance(player) == 0.0f)
-        yaw_setIdeal(player, yaw_get(player));
-    ideal_yaw = yaw_getIdeal(player);
-    turn_rate = mlAbsF(func_800F1DCC(ideal_yaw, yaw_get(player)));
-
-    switch (player->unk15C.word) {
-        case 0:
-            if (target_speed != 0.0f)
-                break;
-            _batimer_set(player, 2, 2.0f);
-            player->unk15C.word = 1;
-            break;
-
-        case 1:
-            if (turn_rate != 0.0f) {
-                func_80800000_bscrouch(player);
-            } else {
-                _batimer_decrement(player, 2);
-                if (_batimer_isZero(player, 2))
-                    func_80800034_bscrouch(player);
-            }
-            break;
-
-        case 2:
-            if (turn_rate != 0.0f) {
-                func_80800000_bscrouch(player);
-            } else {
-                if (anctrl_isStopped(anim_ctrl))
-                    func_80800068_bscrouch(player);
-            }
-            break;
-
-        case 4:
-            func_808000B4_bscrouch(anim_ctrl, turn_rate);
-            func_808000FC_bscrouch(player, anim_ctrl);
-            if (turn_rate != 0.0f)
-                break;
-            if (anctrl_getAnimTimer(anim_ctrl) <= 0.5f) {
-                anctrl_setSubrange(anim_ctrl, 0, 0.5f);
-            } else {
-                anctrl_setSubrange(anim_ctrl, 0, 1.0f);
-            }
-            anctrl_setPlaybackType(anim_ctrl, 1);
-            player->unk15C.word = 3;
-            break;
-
-        case 3:
-            func_808000B4_bscrouch(anim_ctrl, turn_rate);
-            func_808000FC_bscrouch(player, anim_ctrl);
-            if (turn_rate != 0.0f) {
-                anctrl_setSubrange(anim_ctrl, 0, 1.0f);
-                anctrl_setPlaybackType(anim_ctrl, 2);
-                player->unk15C.word = 4;
-            } else {
-                if (anctrl_isStopped(anim_ctrl)) {
-                    yaw_setIdeal(player, yaw_get(player));
-                    func_80800068_bscrouch(player);
-                }
-            }
+    {
+        if (bainput_should_wonderwing(self))
+        {
+            _suinv_entrypoint_0(&arg1, -1, 0x1A, 0x47, 1);
+        }
+        if (bainput_should_trot(self))
+        {
+            arg1 = BS_STATE_14_TTROT_ENTER;
+        }
+        if ((bainput_should_poop_egg(self)) && (func_80094B14(self)))
+        {
+            arg1 = BS_STATE_A_EGG_SHOOT_BACKWARD;
+        }
+        if ((bainput_should_shoot_egg(self)) && (func_80094B14(self)))
+        {
+            arg1 = BS_STATE_9_EGG_SHOOT_FORWARD;
+        }
+        if (bainput_should_flap_flip(self))
+        {
+            arg1 = BS_STATE_12_FLAP_FLIP;
+        }
+        if (bainput_should_beak_barge(self))
+        {
+            arg1 = 0x13;
+        }
+        return arg1;
     }
 
-    if (func_8008E148(player))
-        next_state = _badrone_entrypoint_25(player);
-    if (func_8008DD04(player))
-        next_state = 0x2F;
-    next_state = bscrouch_entrypoint_4(player, next_state);
-    if (next_state == 1 && _batimer_isNonzero(player, 1))
-        next_state = 0;
-    if (player_inWater(player))
-        next_state = 0x2D;
-    bs_setState(player, next_state);
 }
-
-void bscrouch_entrypoint_2(s32 player)
-{
-}
-
-int bscrouch_entrypoint_3(s32 index)
-{
-    return D_80800990_bscrouch[index];
-}
-
-// Picks the taxi/sack target for the pack move; result 2 also turns toward it.
-s32 func_808006A4_bscrouch(PlayerState *player)
-{
-    f32 pos[3];
-    f32 target_pos[3];
-    void *pack_ctrl;
-    s32 result;
-
-    pack_ctrl = _bapackctrl_entrypoint_1(player);
-    player_getCoords(player, pos);
-    result = func_800CB7C4(pack_ctrl, pos, target_pos);
-    if (result == 2) {
-        yaw_setIdeal(player, func_800F1DF4(pos, target_pos));
-    }
-    return result;
-}
-
-// Crouch move table. Solo Banjo: pack moves on C buttons gated by abilities; otherwise duo moves.
-s32 bscrouch_entrypoint_4(PlayerState *player, s32 next_state)
-{
-    if (bakey_released(player, 1)) {
-        next_state = 1;
-        if (bakey_pressed(player, 9)) {
-            next_state = bs_getTypeOfGroundedAttack(player, next_state);
-        }
-        if (bakey_pressed(player, 8)) {
-            next_state = bs_getTypeOfJump(player);
-        }
-        return next_state;
-    }
-    if (player_isSplitUp(player)) {
-        if (bakey_pressed(player, 0xB) && ability_getValue(0x21)) {
-            next_state = 0x16A;
-        } else if (bakey_pressed(player, 0xC) && ability_getValue(0x2A)) {
-            next_state = 0x163;
-        } else if (bakey_pressed(player, 0xD) && ability_getValue(0x23)) {
-            next_state = 0x171;
-        } else if (bakey_pressed(player, 0xA) && ability_getValue(0x27)) {
-            if (!func_8008E0C8(player)) {
-                next_state = 0x122;
-            } else {
-                switch (func_808006A4_bscrouch(player)) {
-                    case 0:
-                        break;
-                    case 1:
-                        next_state = 0x129;
-                        break;
-                    case 2:
-                        next_state = 0x128;
-                }
-            }
-        }
-        if (bakey_pressed(player, 8)) {
-            next_state = 0x6C;
-        }
-        return next_state;
-    } else {
-        if (bainput_should_wonderwing(player)) {
-            _suinv_entrypoint_0(&next_state, -1, 0x1A, 0x47, 1);
-        }
-        if (bainput_should_trot(player)) {
-            next_state = 0x14;
-        }
-        if (bainput_should_poop_egg(player) && func_80094B14(player)) {
-            next_state = 0xA;
-        }
-        if (bainput_should_shoot_egg(player) && func_80094B14(player)) {
-            next_state = 9;
-        }
-        if (bainput_should_flap_flip(player)) {
-            next_state = 0x12;
-        }
-        if (bainput_should_beak_barge(player)) {
-            next_state = 0x13;
-        }
-    }
-    return next_state;
-}
-
-extern void _bscrouch_entrypoint_2();
-extern void _bscrouch_entrypoint_0();
-extern void _bscrouch_entrypoint_1();
-extern void func_8009AB78();
-s32 D_80800990_bscrouch[4] = {(u32) _bscrouch_entrypoint_2, (u32) _bscrouch_entrypoint_0,
-                              (u32) _bscrouch_entrypoint_1, (u32) func_8009AB78};

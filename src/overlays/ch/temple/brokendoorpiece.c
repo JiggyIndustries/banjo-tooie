@@ -1,82 +1,47 @@
-// Most likely a breakable Mayahem Temple door piece: when hit it explodes ahead of itself with
-// debris and a sound, and sets flag 0xC9.
-#include "common.h"
+#include "ch/temple/brokendoorpiece.h"
 
-extern u8 D_80800100_chtemplebrokendoorpiece[];
-extern u8 D_80800114_chtemplebrokendoorpiece[];
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern int D_8080015C_chtemplebrokendoorpiece[];
+void func_80800000_chtemplebrokendoorpiece(s32 arg0);
+s32 func_80800068_chtemplebrokendoorpiece(Actor* arg0, s32 msg, s32 arg2);
 
-void func_80800000_chtemplebrokendoorpiece(s32 arg0)
+s32 D_80800100_chtemplebrokendoorpiece[5] = {0x130413, 0xA00E6, 0x166D60, 0x104E2, 0x9C40000};
+s32 D_80800114_chtemplebrokendoorpiece[18] = {0x510001D, 0x9DD002B, 0x3000400, 0x220200, 0x2800600, 0x8000015, 153, 0x190000,
+    0x7002C, 0xFFEC0014, 0xFFEC0014, 0x280014, 0x2082B4, 0xB4A0000A, 0xFF380019,
+    0xFF3800C8, 0x4B00C8, 0x51A0000};
+ActorData D_8080015C_chtemplebrokendoorpiece = {407, 298, 0x656, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
+    0xC9, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_80800000_chtemplebrokendoorpiece,
+    func_80107C2C, {{-32768, 11264}}, func_80800068_chtemplebrokendoorpiece, 0, 0};
+
+void func_80800000_chtemplebrokendoorpiece(s32 arg0) 
 {
 }
 
-void func_80800008_chtemplebrokendoorpiece(Actor *actor)
+void func_80800008_chtemplebrokendoorpiece(Actor* arg0)
 {
-    func_800BABB8(0, (s32 *) ((char *) actor + 4), (s32 *) ((char *) actor + 4),
-                  *(s32 *) ((char *) actor + 0x38), &D_80800114_chtemplebrokendoorpiece);
-    _subaddieaudioquick_entrypoint_2(actor, (s32 *) ((char *) actor + 4),
-                                     &D_80800100_chtemplebrokendoorpiece);
-    flag_setValueTrue(0xC9);
+    func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_80800114_chtemplebrokendoorpiece);
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800100_chtemplebrokendoorpiece);
+    flag_setValueTrue(FLAG_0C9_UNK);
 }
 
-int func_80800068_chtemplebrokendoorpiece(Actor *actor, s32 msg, s32 param_2)
+s32 func_80800068_chtemplebrokendoorpiece(Actor* arg0, s32 msg, s32 arg2)
 {
     f32 pos[3];
-    // Explode 400 units ahead and 100 lower
+
     switch (msg) {
         case 0x40:
-            ml_vec3f_copy(pos, actor->position);
-            ml_translateAngleDist(pos, actor->rotation[1], 400.0f);
+            ml_vec3f_copy(pos, arg0->position);
+            ml_translateAngleDist(pos, arg0->rotation[1], 400.0f);
             pos[1] -= 100.0f;
-            _chexploder_entrypoint_3(actor, pos, 12);
-            func_80800008_chtemplebrokendoorpiece(actor);
+            _chexploder_entrypoint_3(arg0, pos, 0xC);
+            func_80800008_chtemplebrokendoorpiece(arg0);
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-int chtemplebrokendoorpiece_entrypoint_0()
+ActorData* chtemplebrokendoorpiece_entrypoint_0()
 {
-    return (int) &D_8080015C_chtemplebrokendoorpiece;
+    return &D_8080015C_chtemplebrokendoorpiece;
 }
-
-// TU-NOTE: the overlay .data is defined here in C because its tables point to functions of this file;
-// IDO schedules some of them differently otherwise. Values are taken from the ROM.
-extern void func_80102EC0();
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-u8 D_80800100_chtemplebrokendoorpiece[20] = {0x0,  0x13, 0x4, 0x13, 0x0, 0xA,  0x0, 0xE6, 0x0, 0x16,
-                                             0x6D, 0x60, 0x0, 0x1,  0x4, 0xE2, 0x9, 0xC4, 0x0, 0x0};
-u8 D_80800114_chtemplebrokendoorpiece[72] = {
-    0x5,  0x10, 0x0,  0x1D, 0x9,  0xDD, 0x0,  0x2B, 0x3,  0x0,  0x4,  0x0,  0x0,  0x22, 0x2,
-    0x0,  0x2,  0x80, 0x6,  0x0,  0x8,  0x0,  0x0,  0x15, 0x0,  0x0,  0x0,  0x99, 0x0,  0x19,
-    0x0,  0x0,  0x0,  0x7,  0x0,  0x2C, 0xFF, 0xEC, 0x0,  0x14, 0xFF, 0xEC, 0x0,  0x14, 0x0,
-    0x28, 0x0,  0x14, 0x0,  0x20, 0x82, 0xB4, 0xB4, 0xA0, 0x0,  0xA,  0xFF, 0x38, 0x0,  0x19,
-    0xFF, 0x38, 0x0,  0xC8, 0x0,  0x4B, 0x0,  0xC8, 0x5,  0x1A, 0x0,  0x0};
-int D_8080015C_chtemplebrokendoorpiece[21] = {0x197012A,
-                                              0x6560001,
-                                              0x0,
-                                              (u32) func_80102EC0,
-                                              (u32) func_80105834,
-                                              (u32) func_80101870,
-                                              0x0,
-                                              0x0,
-                                              0xC90000,
-                                              0xC00,
-                                              0x0,
-                                              (u32) func_80108ED0,
-                                              0x0,
-                                              (u32) func_80800000_chtemplebrokendoorpiece,
-                                              (u32) func_80107C2C,
-                                              -0x7FFFD400,
-                                              (u32) func_80800068_chtemplebrokendoorpiece,
-                                              0x0,
-                                              0x0,
-                                              0x0,
-                                              0x0};

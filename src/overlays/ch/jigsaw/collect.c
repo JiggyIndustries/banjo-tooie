@@ -1,167 +1,139 @@
-// The 'jiggy collected' sequence actor: the jiggy circles above the player with rising-pitch sounds
-// and twinkles, spins up and vanishes in sparkles. Plays the jiggy jingle and restores the music.
-#include "common.h"
+#include "ch/jigsawcollect.h"
 
-extern void *D_80800670_chjigsawcollect;
 typedef struct {
-    f32 arc_angle;
-    f32 orbit_angle;
-    f32 spin_speed;
-    s32 jiggy_index;
-    s32 light_slot;
-} JigsawCollectionState;
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-typedef struct {
-    u8 unused[0x73];
-    u8 unusedBit : 7;
-    u8 collect : 1;
-} JiggyCollectFlags;
-typedef struct {
-    u8 pad_0[0x72];
-    u16 st : 6;
-    u16 rest : 10;
-} JigState;
-extern u8 D_808006B8_chjigsawcollect[];
-extern u8 D_808006C4_chjigsawcollect[];
-extern f32 time_getDelta(void);
-extern f32 ml_absNormalizeAngle_f(f32);
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 func_800F15F8(f32, f32, f32);
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern f32 rand_fBounded(f32, f32);
-extern f32 rand_f(void);
-extern void func_800C4B64(f32);
-extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
-extern s32 _chlightfader_entrypoint_1(s32, f32, s32);
-extern void func_80101870(), func_80105834(), func_80107C2C(), func_8080000C_chjigsawcollect(),
-    func_80800524_chjigsawcollect();
+    /* 0x00 */ f32 pitch;
+    /* 0x04 */ f32 yaw;
+    /* 0x08 */ f32 speed;
+    /* 0x0C */ s32 jiggyId;
+    /* 0x10 */ s32 light;
+} JigsawCollectData;
 
-int chjigsawcollect_entrypoint_0()
+void func_808005B8_chjigsawcollect(Actor* arg0, f32* position);
+
+void func_808000CC_chjigsawcollect(Actor* arg0);
+void func_80800524_chjigsawcollect(Actor* arg0);
+void func_8080000C_chjigsawcollect(Actor* arg0);
+s32 func_808005A4_chjigsawcollect(s32 arg0, s32 arg1, s32 arg2);
+
+ActorData D_80800670_chjigsawcollect = {344, 1263, 0x610, 1, NULL, func_808000CC_chjigsawcollect, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, func_80800524_chjigsawcollect, NULL, 0x14, 0, func_8080000C_chjigsawcollect,
+    func_80107C2C, {{-32768, 2}}, func_808005A4_chjigsawcollect, 0, 0};
+s32 D_808006B8_chjigsawcollect[3] = {0x130665, 0x166590, 0x1B0000};
+s32 D_808006C4_chjigsawcollect[3] = {0x130664, 0x1D001B, 0};
+s32 D_808006D0_chjigsawcollect[12] = {0x1D09E2, 0x1BFE70, 0xFED4002B, 0xCC0133, 0x220066, 0x660007, 0x70027, 270, 270, 0, 0, 0};
+
+ActorData* chjigsawcollect_entrypoint_0()
 {
     return &D_80800670_chjigsawcollect;
 }
 
-// Init: claims a collectible light slot, starts the jingle (track 0x1C) and ducks track 5.
-void func_8080000C_chjigsawcollect(actor) Actor *actor;
+void func_8080000C_chjigsawcollect(Actor* arg0)
 {
-    JigsawCollectionState *state;
+    JigsawCollectData* data;
 
-    state = actor_getAdditionalMem(actor, 0);
-    if (collectable_getSpecialColorIdx_DUPE(state->jiggy_index, 1) != -1) {
-        state->light_slot = func_800C8A98();
-        func_800CF9E4(state->jiggy_index, 1, state->light_slot);
-        func_800C8CB8(state->light_slot, actor->position);
+    data = actor_getAdditionalMem(arg0, 0);
+    if (collectable_getSpecialColorIdx_DUPE(data->jiggyId, TYPE_1_JIGGY) != -1) {
+        data->light = func_800C8A98();
+        func_800CF9E4(data->jiggyId, 1, data->light);
+        func_800C8CB8(data->light, arg0->position);
     } else {
-        state->light_slot = 0;
+        data->light = 0;
     }
-    state->orbit_angle = 0.0f;
-    state->arc_angle = -70.0f;
-    state->spin_speed = 500.0f;
+    data->yaw = 0.0f;
+    data->pitch = -70.0f;
+    data->speed = 500.0f;
     func_800FC660(0x1C);
     func_800FC660(5);
-    actor->unk64_20 = 1;
+    arg0->unk64_20 = TRUE;
 }
 
-// Per frame: state 1 circles the jiggy above the player on an arc; state 2 spins it up and sparkles it away.
-void func_808000CC_chjigsawcollect(Actor *actor)
+void func_808000CC_chjigsawcollect(Actor* arg0)
 {
-    f32 prev_orbit;
-    f32 player_pos[3];
-    f32 fx_pos[3];
-    f32 rand_a;
-    f32 rand_b;
-    f32 *state;
+    JigsawCollectData* data;
+    f32 playerPos[3];
+    f32 pos[3];
     f32 dt;
+    f32 prevYaw;
     s32 i;
-    f32 height;
+    f32 dist;
+    s32 pad[2];
 
-    state = actor_getAdditionalMem(actor, 0);
+    data = actor_getAdditionalMem(arg0, 0);
     dt = time_getDelta();
-    character_getCoords(character_getActiveIndex(), player_pos);
-    // Matching: empty block steers IDO's register allocation.
-    if (1) {
-    }
-    player_pos[1] += 120.0f;
-    switch (((JigState *) actor)->st) {
+    character_getCoords(character_getActiveIndex(), playerPos);
+    playerPos[1] += 120.0f;
+    switch (arg0->unk70_10) {
         case 1:
-            prev_orbit = state[1];
-            state[1] += 600.0f * dt;
-            state[0] += 60.0f * dt;
-            if (90.0f <= state[0]) {
-                state[0] = 90.0f;
-                func_80101FDC(actor, 2);
-                if (actor->unk64_20) {
-                    func_800FCAE0(0x1C, 0, 0x1F4);
+            prevYaw = data->yaw;
+            data->yaw += 600.0f * dt;
+            data->pitch += 60.0f * dt;
+            if (90.0f <= data->pitch) {
+                data->pitch = 90.0f;
+                func_80101FDC(arg0, 2);
+                if (arg0->unk64_20) {
+                    func_800FCAE0(0x1C, 0, 500);
                     func_800FCA90(0x1C);
-                    actor->unk64_20 = 0;
+                    arg0->unk64_20 = FALSE;
                 }
-                _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                 D_808006B8_chjigsawcollect);
-            } else if (ml_absNormalizeAngle_f(prev_orbit) <= 0.0f && 0.0f < ml_absNormalizeAngle_f(state[1]) &&
-                       ml_absNormalizeAngle_f(state[0]) < 70.0f) {
-                func_800C4B64(ml_map_f(ml_absNormalizeAngle_f(state[0]), -70.0f, 70.0f, 1.0f, 1.2f));
-                _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                 D_808006C4_chjigsawcollect);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808006B8_chjigsawcollect);
+            } else if (ml_absNormalizeAngle_f(prevYaw) <= 0.0f && 0.0f < ml_absNormalizeAngle_f(data->yaw) && ml_absNormalizeAngle_f(data->pitch) < 70.0f) {
+                func_800C4B64(ml_map_f(ml_absNormalizeAngle_f(data->pitch), -70.0f, 70.0f, 1.0f, 1.2f));
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808006C4_chjigsawcollect);
             }
-            state[0] = ml_absNormalizeAngle_f(state[0]);
-            state[1] = ml_absNormalizeAngle_f(state[1]);
-            actor->rotation[1] = ml_normalizeAngle_f(func_800F1DF4(actor->position, player_pos));
-            func_80103DFC(actor, fx_pos);
-            rand_a = rand_fBounded(0.0f, 360.0f);
-            rand_b = rand_fBounded(0.0f, 360.0f);
-            ml_translateAngleDist_3D(fx_pos, rand_a, rand_b, 20.0f);
-            func_808005B8_chjigsawcollect(actor, fx_pos);
+            data->pitch = ml_absNormalizeAngle_f(data->pitch);
+            data->yaw = ml_absNormalizeAngle_f(data->yaw);
+            arg0->rotation[1] = ml_normalizeAngle_f(func_800F1DF4(arg0->position, playerPos));
+            func_80103DFC(arg0, pos);
+            ml_translateAngleDist_3D(pos, rand_fBounded(0.0f, 360.0f), rand_fBounded(0.0f, 360.0f), 20.0f);
+            func_808005B8_chjigsawcollect(arg0, pos);
             break;
+
         case 2:
-            state[2] = func_800F15F8(state[2], 1600.0f, dt * 1000.0f);
-            actor->rotation[1] += dt * state[2];
+            data->speed = func_800F15F8(data->speed, 1600.0f, dt * 1000.0f);
+            arg0->rotation[1] += dt * data->speed;
             for (i = 0; i != 4; i++) {
                 if (rand_f() < 0.08f) {
-                    func_80103DFC(actor, fx_pos);
-                    ml_translateAngleDist_3D(fx_pos, rand_fBounded(0.0f, 360.0f), rand_fBounded(0.0f, 360.0f),
-                                  20.0f);
-                    _fxtwinkle_entrypoint_0(fx_pos);
+                    func_80103DFC(arg0, pos);
+                    ml_translateAngleDist_3D(pos, rand_fBounded(0.0f, 360.0f), rand_fBounded(0.0f, 360.0f), 20.0f);
+                    _fxtwinkle_entrypoint_0(pos);
                 }
             }
             if (!func_8001210C(3)) {
-                func_80103DFC(actor, fx_pos);
-                func_808005B8_chjigsawcollect(actor, fx_pos);
+                func_80103DFC(arg0, pos);
+                func_808005B8_chjigsawcollect(arg0, pos);
             }
-            if (state[2] == 1600.0f) {
-                _fxsparkle_entrypoint_1(actor->position, 0xA);
-                if (*(s32 *) &state[4]) {
-                    *(s32 *) &state[4] =
-                        _chlightfader_entrypoint_1(*(s32 *) &state[4], 2.2f, 2);
+            if (data->speed == 1600.0f) {
+                _fxsparkle_entrypoint_1(arg0->position, 10);
+                if (data->light) {
+                    data->light = _chlightfader_entrypoint_1(data->light, 2.2f, 2);
                 }
-                actor_mark_delete(actor);
+                actor_mark_delete(arg0);
             }
             break;
     }
-    ml_vec3f_copy(actor->position, player_pos);
-    height = ml_map_f(state[0], -70.0f, 90.0f, 10.0f, 40.0f);
-    ml_translateAngleDist_3D(actor->position, state[0], state[1], 120.0f + height);
-    if (*(s32 *) &state[4]) {
-        ml_vec3f_copy(fx_pos, actor->position);
-        fx_pos[1] += 100.0f;
-        func_800C8CB8(*(s32 *) &state[4], fx_pos);
+    ml_vec3f_copy(arg0->position, playerPos);
+    dist = ml_map_f(data->pitch, -70.0f, 90.0f, 10.0f, 40.0f);
+    ml_translateAngleDist_3D(arg0->position, data->pitch, data->yaw, 120.0f + dist);
+    if (data->light) {
+        ml_vec3f_copy(pos, arg0->position);
+        pos[1] += 100.0f;
+        func_800C8CB8(data->light, pos);
     }
 }
 
-// Free: releases the light slot and restores the music.
-void func_80800524_chjigsawcollect(actor) Actor *actor;
+void func_80800524_chjigsawcollect(Actor* arg0)
 {
-    s32 *data;
-    data = actor_getAdditionalMem(actor, 0);
-    if (data[4] != 0) {
-        func_800C8B84(data[4]);
-        data[4] = 0;
+    JigsawCollectData* data;
+
+    data = actor_getAdditionalMem(arg0, 0);
+    if (data->light) {
+        func_800C8B84(data->light);
+        data->light = 0;
     }
-    if (actor->unk64_20) {
-        func_800FCAE0(0x1C, 0, 0x1F4);
+    if (arg0->unk64_20) {
+        func_800FCAE0(0x1C, 0, 500);
         func_800FCA90(0x1C);
-        actor->unk64_20 = 0;
+        arg0->unk64_20 = FALSE;
     }
 }
 
@@ -170,48 +142,16 @@ s32 func_808005A4_chjigsawcollect(s32 arg0, s32 arg1, s32 arg2)
     return 0;
 }
 
-// Matching: intentionally returns nothing despite the int type.
-int func_808005B8_chjigsawcollect(s32 actor, s32 pos)
+void func_808005B8_chjigsawcollect(Actor* arg0, f32* position)
 {
-    extern f32 D_808006D0_chjigsawcollect[];
-    func_800BBCB8(pos, 0, 0x3F800000, 1, &D_808006D0_chjigsawcollect);
+    func_800BBCB8(position, NULL, 1.0f, 1, D_808006D0_chjigsawcollect);
 }
 
-// Spawns the jiggy-collected sequence actor for the given jiggy index.
-void chjigsawcollect_entrypoint_1(Actor **spawner, s32 jiggy_index, s32 flag)
+void chjigsawcollect_entrypoint_1(Actor** arg0, s32 arg1, s32 arg2)
 {
-    Actor *jiggy;
+    Actor* actor;
 
-    jiggy = func_80108528(0x4EF, (*spawner)->position, 0, spawner);
-    ((JiggyCollectFlags *) jiggy)->collect = flag;
-    ((s32 *) actor_getAdditionalMem(jiggy, 0))[3] = jiggy_index;
+    actor = func_80108528(0x4EF, (*arg0)->position, 0, arg0);
+    actor->unk70_0 = arg2;
+    ((JigsawCollectData*)actor_getAdditionalMem(actor, 0))->jiggyId = arg1;
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; its tables point to functions of this file,
-// and IDO schedules some of them differently unless they are in the same unit. Values come from the ROM.
-// The extern of D_808006D0 is retyped to f32[].
-void *D_80800670_chjigsawcollect = (void *) 0x015804EF;
-static u32 D_80800670_chjigsawcollect_rest[17] = {0x6100001,
-                                                  0x0,
-                                                  (u32) func_808000CC_chjigsawcollect,
-                                                  (u32) func_80105834,
-                                                  (u32) func_80101870,
-                                                  0x0,
-                                                  0x0,
-                                                  0x0,
-                                                  0x4,
-                                                  (u32) func_80800524_chjigsawcollect,
-                                                  0x0,
-                                                  0x140000,
-                                                  (u32) func_8080000C_chjigsawcollect,
-                                                  (u32) func_80107C2C,
-                                                  0x80000002,
-                                                  (u32) func_808005A4_chjigsawcollect,
-                                                  0x0};
-u8 D_808006B8_chjigsawcollect[12] = {0x0,  0x13, 0x6, 0x65, 0x0, 0x16,
-                                     0x65, 0x90, 0x0, 0x1B, 0x0, 0x0};
-u8 D_808006C4_chjigsawcollect[12] = {0x0, 0x13, 0x6, 0x64, 0x0, 0x1D,
-                                     0x0, 0x1B, 0x0, 0x0,  0x0, 0x0};
-f32 D_808006D0_chjigsawcollect[12] = {2.666775e-39f, 2.570833e-39f, -1.408986e+38f, 1.8734871e-38f,
-                                      3.12255e-39f,  9.36723e-39f,  6.42903e-40f,   3.78e-43f,
-                                      3.78e-43f,     0.0f,          0.0f,           0.0f};

@@ -1,140 +1,159 @@
-// Jiggy requirement post in front of a world entrance: shows the jiggy count and the number
-// needed, Jiggywiggy explains, and a Banjo-Kazooie player with enough jiggies can go to his temple.
 #include "ch/jiggypost.h"
 
-extern void *D_80800380_chjiggypost;
-extern void *D_808003C8_chjiggypost;
+void func_80800068_chjiggypost(Actor* arg0);
+void func_8080000C_chjiggypost(s32 arg0);
+s32 func_808002DC_chjiggypost(Actor* arg0, s32 arg1, s32 arg2);
 
-void *chjiggypost_entrypoint_0(void)
+ActorData D_80800380_chjiggypost = {344, 1199, 0x977, 1, NULL, func_80800068_chjiggypost, func_80102EC0, func_80101870,
+    0xFA, 0, 0.0f, 0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_8080000C_chjiggypost,
+    func_80107C2C, {{-32760, 9298}}, func_808002DC_chjiggypost, 0, 0};
+f32 D_808003C8_chjiggypost[1] = {2.6e+02f};
+static u32 D_808003C8_chjiggypost_rest[5] = {0x432F0000, 0x432F0000, 0x42960000, 0x0, 0x0};
+
+ActorData* chjiggypost_entrypoint_0(void)
 {
     return &D_80800380_chjiggypost;
 }
 
-void func_8080000C_chjiggypost(s32 arg0)
+void func_8080000C_chjiggypost(s32 arg0) 
 {
+
 }
 
-// Starts Jiggywiggy dialog (speaker 0x97).
-void func_80800014_chjiggypost(Actor *actor, s32 text_id)
+void func_80800014_chjiggypost(Actor* arg0, s32 arg1)
 {
-    u8 unk_0;
+    u8 var_a2;
 
-    if (text_id == 0x1515) {
-        unk_0 = 0x4E;
-    } else {
-        unk_0 = 0xF;
+    if (arg1 == 0x1515)
+    {
+        var_a2 = 0x4E;
     }
-    _subaddiedialog_entrypoint_11(actor->unk0, text_id, unk_0, actor->position, 0x97);
-    func_80101FDC(actor, 2);
+    else
+    {
+        var_a2 = 0xF;
+    }
+    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, var_a2, arg0->position, 0x97);
+    func_80101FDC(arg0, 2);
 }
 
-// Shows the HUD jiggy counts and starts the requirement dialog when the player is near.
-void func_80800068_chjiggypost(Actor *actor)
+void func_80800068_chjiggypost(Actor* arg0)
 {
-    s32 text_id;
-    s32 missing;
-    s32 required;
 
-    if (!func_800C0638()) {
-        func_800D2498(0x10E, func_800D035C(1), 0);
-        if ((s32) (actor->unk74_7 - 0x33) >= _sujiggy_entrypoint_0()) {
-            required = _sujiggy_entrypoint_2(actor->unk74_7 - 0x33);
-            missing = required - func_800D035C(1);
-            if (missing > 0)
-                func_800D2498(0x106, missing, 0);
+    s32 temp_a0;
+    s32 temp;
+
+    if (func_800C0638() == 0)
+    {
+        func_800D2498(0x10EU, func_800D035C(1), 0U);
+        temp = _sujiggy_entrypoint_0();
+        temp_a0 = (arg0->unk74_7) - 0x33;
+        if (temp <= temp_a0)
+        {
+            temp = _sujiggy_entrypoint_2(temp_a0) - func_800D035C(1);
+            if (temp > 0)
+            {
+                func_800D2498(0x106U, temp, 0U);
+            }
         }
     }
-    if (actor->unk70_10 == 1) {
-        if (!flag_getValue(0x4E8)) {
-            func_80800014_chjiggypost(actor, 0x1512);
+    if ((arg0->unk70_10) == 1)
+    {
+        if (flag_getValue(FLAG_4E8_FTT_ALTAR_OF_KNOWLEDGE) == 0)
+        {
+            func_80800014_chjiggypost(arg0, 0x1512);
             return;
         }
-        if (_subaddiedialog_entrypoint_5(actor->position, 250, 60, 0)) {
-            if ((s32) (actor->unk74_7 - 0x33) < _sujiggy_entrypoint_0())
-                text_id = 0x1517;
-            else if (cheat_isActive(11))
-                text_id = 0x155A;
+        if (_subaddiedialog_entrypoint_5(arg0->position, 0xFAU, 0x3CU, 0U) != 0)
+        {
+            if ((((s32)arg0->unk74_7) - 0x33) < _sujiggy_entrypoint_0())
+            {
+                temp = 0x1517;
+            }
+            else if (cheat_isActive(0xB) != 0)
+            {
+                temp = 0x155A;
+            }
             else
-                text_id = _sujiggy_entrypoint_2(actor->unk74_7 - 0x33) == 1 ? 0x1513 : 0x1514;
-            func_80800014_chjiggypost(actor, text_id);
+            {
+
+                if (_sujiggy_entrypoint_2(arg0->unk74_7 - 0x33) == 1)
+                {
+                    temp = 0x1513;
+                }
+                else
+                {
+                    temp = 0x1514;
+                }
+            }
+            func_80800014_chjiggypost(arg0, temp);
         }
     }
 }
 
-void func_808001C4_chjiggypost(Actor *actor, s32 text_id, s32 response)
+void func_808001C4_chjiggypost(Actor* arg0, s32 arg1, s32 arg2)
 {
-    s32 next_text;
+    s32 var_a1;
 
-    switch (text_id) {
-        case 0x1513:
-        case 0x1514:
-            if (flag_getValue(FLAG_35B_FTT_CS_JIGGYWIGGY) != 0) {
-                if (func_800D035C(1) >= _sujiggy_entrypoint_2(actor->unk74_7 - 0x33)) {
-                    if (activePlayer_getTransformation() == TRANSFORM_1_BK) {
-                        next_text = 0x1515;
-                    } else {
-                        next_text = 0x152E;
-                    }
-                } else {
-                    next_text = 0x1516;
+    switch (arg1)
+    {
+    case 0x1513:
+    case 0x1514:
+        if (flag_getValue(FLAG_35B_FTT_CS_JIGGYWIGGY) != 0)
+        {
+            if (func_800D035C(1) >= _sujiggy_entrypoint_2(arg0->unk74_7 - 0x33))
+            {
+                if (activePlayer_getTransformation() == TRANSFORM_1_BK)
+                {
+                    var_a1 = 0x1515;
                 }
-                func_80800014_chjiggypost(actor, next_text);
-            } else {
-                func_800C0850();
-                func_800C01A8(0x64, 0);
-                func_80101FDC(actor, 1U);
+                else {
+                    var_a1 = 0x152E;
+                }
             }
-            break;
+            else
+            {
+                var_a1 = 0x1516;
+            }
+            func_80800014_chjiggypost(arg0, var_a1);
+        }
+        else
+        {
+            func_800C0850();
+            func_800C01A8(0x64, 0);
+            func_80101FDC(arg0, 1U);
+        }
+        break;
 
-        case 0x1512:
-            flag_setValueTrue(FLAG_4E8_FTT_ALTAR_OF_KNOWLEDGE);
-        default:
-            func_80101FDC(actor, 1U);
+    case 0x1512:
+        flag_setValueTrue(FLAG_4E8_FTT_ALTAR_OF_KNOWLEDGE);
+    default:
+        func_80101FDC(arg0, 1U);
+        break;
     }
-    if ((text_id == 0x1515) && (response == 1)) {
+    if ((arg1 == 0x1515) && (arg2 == 1))
+    {
         _gcgoto_entrypoint_1(MAP_151_IOH_JIGGYWIGGY_TEMPLE, 4);
     }
+
 }
 
-s32 func_808002DC_chjiggypost(Actor *actor, s32 msg, s32 data)
+s32 func_808002DC_chjiggypost(Actor* arg0, s32 arg1, s32 arg2)
 {
-    splitS32 *split = (splitS32 *) &data;
-    switch (msg) {
-        case 0x2E:
-            func_808001C4_chjiggypost(actor, split->upper, split->lower);
-        case 0x95:
+    splitS32* split = (splitS32*)&arg2;
+    switch (arg1)
+    {
+        //Finished a dialog
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
+            func_808001C4_chjiggypost(arg0, split->upper, split->lower);
+        case EVENT_95_ACTOR_SPAWNED:
             break;
         case 0x30:
-            return _sujiggy_entrypoint_2(actor->unk74_7 - 0x33);
+            return _sujiggy_entrypoint_2(arg0->unk74_7 - 0x33);
         case 0x52:
-            _gcdialogcamera_entrypoint_3((u32 *) &D_808003C8_chjiggypost, actor->scale);
+            _gcdialogcamera_entrypoint_3(D_808003C8_chjiggypost, arg0->scale);
             break;
         default:
             return 0;
     }
     return 1;
 }
-
-extern void func_80102EC0();
-extern void func_80101870();
-extern void func_80107C2C();
-void *D_80800380_chjiggypost = (void *) 0x015804AF;
-static u32 D_80800380_chjiggypost_rest[17] = {0x9770001,
-                                              0x0,
-                                              (u32) func_80800068_chjiggypost,
-                                              (u32) func_80102EC0,
-                                              (u32) func_80101870,
-                                              0xFA0000,
-                                              0x0,
-                                              0x0,
-                                              0x40000800,
-                                              0x0,
-                                              0x0,
-                                              0x0,
-                                              (u32) func_8080000C_chjiggypost,
-                                              (u32) func_80107C2C,
-                                              0x80082452,
-                                              (u32) func_808002DC_chjiggypost,
-                                              0x0};
-void *D_808003C8_chjiggypost = (void *) 0x43820000;
-static u32 D_808003C8_chjiggypost_rest[5] = {0x432F0000, 0x432F0000, 0x42960000, 0x0, 0x0};

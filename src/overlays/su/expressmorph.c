@@ -1,308 +1,11 @@
-// Morph part of the expression component: per-model morph presets, expression row selection for
-// the current dialog speaker, hold timers, smooth weight blending and applying it via db/morph.
-#include "common.h"
+#include "su/expressmorph.h"
+
 typedef struct {
     void *rows;
     u8 pad_4[3];
     u8 weight_count;
     u32 unk_8;
 } MorphPreset_suexpressmorph_entrypoint_0;
-extern MorphPreset_suexpressmorph_entrypoint_0 D_80801320_suexpressmorph[];
-
-extern s16 D_80801324_suexpressmorph;
-extern u32 D_8080132C_suexpressmorph[];
-// One expression row: key, target weights (-1 = keep), hold times.
-typedef struct {
-    s16 key;
-    s16 pad_2;
-    f32 target[4];
-    f32 hold[4];
-} Broad51MorphRow;
-// One morph preset.
-typedef struct {
-    Broad51MorphRow *rows;
-    s16 pad_4;
-    u8 row_count;
-    u8 weight_count;
-    s32 pad_8;
-} Broad51MorphPreset;
-typedef struct MorphValues {
-    f32 key;
-    f32 target[4];
-    f32 hold[4];
-} MorphValues;
-typedef struct {
-    s16 id;
-    s16 preset;
-    u8 pad_4[2];
-    u8 unk_6;
-    u8 pad_7;
-    f32 weights[3];
-} MorphParameters1358;
-typedef struct {
-    u8 pad_0 : 7;
-    u8 unk_8 : 1;
-    u8 pad_1[11];
-} MorphEntry1358;
-extern MorphEntry1358 D_80801328_suexpressmorph[];
-typedef struct {
-    u8 pad_0[7];
-    u8 weight_count;
-    u8 pad_8[4];
-} MorphPreset_suexpressmorph_entrypoint_5;
-typedef struct {
-    f32 values[9];
-} MorphRow;
-typedef struct {
-    MorphRow *rows;
-    s16 pad_4;
-    u8 pad_6;
-    u8 count;
-    s32 pad_8;
-} MorphPreset_808000EC_suexpressmorph;
-extern f32 time_getDelta(void);
-
-// Returns the preset index for a preset id, or -1 if unknown.
-s32 func_80800000_suexpressmorph(s32 id)
-{
-    s8 *entry;
-    s32 index;
-
-    entry = (s8 *) &D_8080132C_suexpressmorph;
-    index = 1;
-    if (id == D_80801324_suexpressmorph) {
-        return 0;
-    }
-loop_3:
-    if (id == *(s16 *) ((s8 *) entry + 4)) {
-        return index;
-    }
-    if (id == *(s16 *) ((s8 *) entry + 0x10)) {
-        return index + 1;
-    }
-    if (id == *(s16 *) ((s8 *) entry + 0x1C)) {
-        return index + 2;
-    }
-    if (id == *(s16 *) ((s8 *) entry + 0x28)) {
-        return index + 3;
-    }
-    index += 4;
-    entry += 0x30;
-    if (index == 0x11) {
-        return -1;
-    }
-    goto loop_3;
-}
-
-// Returns the block size for a preset id (weights and hold timers).
-s32 suexpressmorph_entrypoint_0(id)
-s16 id;
-{
-    s32 index;
-    s32 size;
-
-    index = func_80800000_suexpressmorph(id);
-    if (index == -1) {
-        return 0;
-    }
-    size = D_80801320_suexpressmorph[index].weight_count * 4;
-    size += 8;
-    size += D_80801320_suexpressmorph[index].weight_count * 4;
-    return size;
-}
-
-// Updates hold timers and blends the current weights toward the targets.
-void func_808000EC_suexpressmorph(targets, block) f32 *targets;
-u8 *block;
-{
-    f32 *weight;
-    f32 *target;
-    f32 *hold;
-    s32 off;
-    s32 i;
-
-    weight = (f32 *) (block + 8);
-    target = targets;
-    hold =
-        weight +
-        ((MorphPreset_808000EC_suexpressmorph *) D_80801320_suexpressmorph)[*(s16 *) (block + 2)]
-            .count;
-    off = 0;
-    i = 0;
-    for (;
-         i <
-         ((MorphPreset_808000EC_suexpressmorph *) D_80801320_suexpressmorph)[*(s16 *) (block + 2)]
-             .count;
-         i++, off += 4, target++, weight++, hold++) {
-        if (*hold <= 0) {
-            *target = *(f32 *) ((s32) ((MorphPreset_808000EC_suexpressmorph *)
-                                           D_80801320_suexpressmorph)[*(s16 *) (block + 2)]
-                                    .rows[block[5]]
-                                    .values +
-                                off + 4);
-        } else {
-            *hold -= time_getDelta();
-            // Matching: empty block steers register allocation.
-            if (target) {
-            }
-        }
-        if (*target < *weight) {
-            *weight += (*target - *weight) * 0.2f;
-            if (*weight < 0.0f)
-                *weight = 0.0f;
-        } else if (*weight < *target) {
-            *weight += (*target - *weight) * 0.2f;
-            if (*weight > 1.0f)
-                *weight = 1.0f;
-        }
-    }
-}
-
-// While this actor is the dialog speaker, picks the expression row and raises targets.
-void func_808002BC_suexpressmorph(f32 *targets, u8 *block)
-{
-    s32 key;
-    f32 *hold;
-    s32 unk_0;
-    Broad51MorphRow *row;
-    s32 i;
-    s32 match;
-    match = -1;
-    hold = (f32 *) (block + 8) +
-           ((Broad51MorphPreset *) D_80801320_suexpressmorph)[*(s16 *) (block + 2)].weight_count;
-    if (func_800D52F4() == *(s16 *) block) {
-        key = func_800D52A4() + 1;
-        i = 0;
-        if (i < (&((Broad51MorphPreset *) D_80801320_suexpressmorph)[*(s16 *) (block + 2)])
-                    ->row_count) {
-            row = (&((Broad51MorphPreset *) D_80801320_suexpressmorph)[*(s16 *) (block + 2)])
-                      ->rows;
-            do {
-                if (key == row->key) {
-                    match = i;
-                }
-                i++;
-                row++;
-            } while (i <
-                     (&((Broad51MorphPreset *) D_80801320_suexpressmorph)[*(s16 *) (block + 2)])
-                         ->row_count);
-        }
-        if (func_800D5298()) {
-            for (i = 0;
-                 i <
-                 ((Broad51MorphPreset *) D_80801320_suexpressmorph)[*(s16 *) (block + 2)].weight_count;
-                 i++, hold++) {
-                if (((Broad51MorphPreset *) D_80801320_suexpressmorph)[*(s16 *) (block + 2)]
-                        .rows[match]
-                        .target[i] != -1.0f) {
-                    if (*hold <
-                        ((Broad51MorphPreset *) D_80801320_suexpressmorph)[*(s16 *) (block + 2)]
-                            .rows[match]
-                            .hold[i]) {
-                        *hold = ((
-                            Broad51MorphPreset *) D_80801320_suexpressmorph)[*(s16 *) (block + 2)]
-                                    .rows[match]
-                                    .hold[i];
-                        targets[i] = ((
-                            Broad51MorphPreset *) D_80801320_suexpressmorph)[*(s16 *) (block + 2)]
-                                         .rows[match]
-                                         .target[i];
-                    }
-                }
-            }
-        } else {
-            for (i = 0;
-                 i <
-                 ((Broad51MorphPreset *) D_80801320_suexpressmorph)[*(s16 *) (block + 2)].weight_count;
-                 i++) {
-                if (((Broad51MorphPreset *) D_80801320_suexpressmorph)[*(s16 *) (block + 2)]
-                        .rows[match]
-                        .target[i] != -1.0f) {
-                    targets[i] =
-                        ((Broad51MorphPreset *) D_80801320_suexpressmorph)[*(s16 *) (block + 2)]
-                            .rows[match]
-                            .target[i];
-                }
-            }
-        }
-    }
-}
-
-void suexpressmorph_entrypoint_1(u8 *block)
-{
-    f32 targets[4];
-    s32 i;
-
-    for (i = 0; i < D_80801320_suexpressmorph[*(s16 *) (block + 2)].weight_count;
-         i++) {
-        targets[i] =
-            (*(MorphValues **) &D_80801320_suexpressmorph[*(s16 *) (block + 2)])[block[5]]
-                .target[i];
-    }
-    func_808002BC_suexpressmorph(targets, block);
-    func_808000EC_suexpressmorph(targets, block);
-}
-
-// Draw time: applies the weights to the model's vertices via db/morph.
-void suexpressmorph_entrypoint_2(MorphParameters1358 *block, u8 **unk_0)
-{
-    s32 pad0;
-    s32 model;
-    s32 unk_1;
-    u8 *vertices;
-    s32 unk_2;
-    model = func_80103AA0(*unk_0);
-    if (model) {
-        vertices = (u8 *) func_80103CDC(unk_0, model);
-        if (vertices) {
-            unk_1 = func_800B2840(model);
-            unk_2 = func_800B2768(model);
-            _dbmorph_entrypoint_3(unk_2, vertices, unk_1, block->unk_6, block->weights);
-            if (D_80801328_suexpressmorph[block->preset].unk_8) {
-                // Matching: empty block, needed for the match.
-                if (((((!unk_2 && 1) && !unk_2) & 0xFFu) & 0xFFu) & 0xFFu) {
-                }
-                vertices[0x17] |= 1;
-                _dbmorph_entrypoint_4(unk_2, vertices, unk_1, block->unk_6,
-                                      func_800AE080(*(s16 *) (*unk_0 + 0x10)));
-            }
-        }
-    }
-}
-
-void suexpressmorph_entrypoint_3(s16 *block, s16 id)
-{
-    block[0] = id;
-    block[1] = func_80800000_suexpressmorph(block[0]);
-}
-
-void suexpressmorph_entrypoint_4(s32 block, s32 flag)
-{
-    *(u8 *) ((char *) block + 6) = flag;
-}
-
-// Initialises the block: row 0, weights and hold timers cleared.
-void suexpressmorph_entrypoint_5(u8 *block, s16 id)
-{
-    f32 *weight;
-    f32 *hold;
-    s32 i;
-
-    suexpressmorph_entrypoint_3(block, id);
-    block[5] = 0;
-    block[6] = 1;
-    weight = (f32 *) (block + 8);
-    hold = weight + ((MorphPreset_suexpressmorph_entrypoint_5 *)
-                         D_80801320_suexpressmorph)[*(s16 *) (block + 2)]
-                        .weight_count;
-    for (i = 0; i < ((MorphPreset_suexpressmorph_entrypoint_5 *)
-                         D_80801320_suexpressmorph)[*(s16 *) (block + 2)]
-                        .weight_count;
-         i++) {
-        *weight++ = 0.0f;
-        *hold++ = 0.0f;
-    }
-}
 
 // TU-NOTE: the overlay .data is defined here in C, values taken from the ROM.
 // D_80801324 = D_80801320 + 0x4 and D_80801328 = D_80801320 + 0x8 are linker symbols
@@ -416,9 +119,7 @@ u32 D_8080126C_suexpressmorph[45] = {
     0x3E19999A, 0x3E19999A, 0x3EB33333, 0x30000,    0x0,        0x3F800000, 0x0,        0xBF800000,
     0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333, 0x40000,    0x3F800000, 0x0,        0x0,
     0xBF800000, 0x3E19999A, 0x3E19999A, 0x3E19999A, 0x3EB33333};
-// Preset table (0xC bytes per entry); entries 1.. continue at D_8080132C.
-MorphPreset_suexpressmorph_entrypoint_0 D_80801320_suexpressmorph[1] = {
-    (void *) &D_80800990_suexpressmorph, 0x0, 0x2A, 0x4, 0x1, 0x0};
+ExpressMorphInfo D_80801320_suexpressmorph[1] = {{D_80800990_suexpressmorph, 42, 4, 1, 0}};
 u32 D_8080132C_suexpressmorph[49] = {(u32) &D_808007E0_suexpressmorph,
                                      0x360803,
                                      0x0,
@@ -468,3 +169,163 @@ u32 D_8080132C_suexpressmorph[49] = {(u32) &D_808007E0_suexpressmorph,
                                      0xAF0503,
                                      0x0,
                                      0x0};
+
+s32 func_80800000_suexpressmorph(s32 id)
+{
+    s32 i;
+
+    for (i = 0; i < 17; i++) {
+        if (id == D_80801320_suexpressmorph[i].id) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+// Returns the block size for a preset id (weights and hold timers).
+s32 suexpressmorph_entrypoint_0(id)
+s16 id;
+{
+    s32 index;
+    s32 size;
+
+    index = func_80800000_suexpressmorph(id);
+    if (index == -1) {
+        return 0;
+    }
+    size = ((MorphPreset_suexpressmorph_entrypoint_0 *)&D_80801320_suexpressmorph)[index].weight_count * 4;
+    size += 8;
+    size += ((MorphPreset_suexpressmorph_entrypoint_0 *)&D_80801320_suexpressmorph)[index].weight_count * 4;
+    return size;
+}
+
+void func_808000EC_suexpressmorph(f32* target, ExpressMorph* morph)
+{
+    s32 i;
+    f32* values;
+    f32* timers;
+
+    values = morph->values;
+    timers = values + D_80801320_suexpressmorph[morph->index].valueCount;
+    for (i = 0; i < D_80801320_suexpressmorph[morph->index].valueCount; i++) {
+        if (*timers <= 0) {
+            target[i] = D_80801320_suexpressmorph[morph->index].frames[morph->frame].target[i];
+        } else {
+            *timers -= time_getDelta();
+        }
+        if (target[i] < values[i]) {
+            values[i] += (target[i] - values[i]) * 0.2f;
+            if (values[i] < 0.0f) {
+                values[i] = 0.0f;
+            }
+        } else if (values[i] < target[i]) {
+            values[i] += (target[i] - values[i]) * 0.2f;
+            if (1.0f < values[i]) {
+                values[i] = 1.0f;
+            }
+        }
+        timers++;
+    }
+}
+
+void func_808002BC_suexpressmorph(f32* target, ExpressMorph* morph)
+{
+    f32* values;
+    f32* timers;
+    s32 key;
+    s32 pad;
+    s32 i;
+    s32 frame;
+
+    frame = -1;
+    values = morph->values;
+    timers = values + D_80801320_suexpressmorph[morph->index].valueCount;
+    if (func_800D52F4() == morph->id) {
+        key = func_800D52A4() + 1;
+        for (i = 0; i < D_80801320_suexpressmorph[morph->index].frameCount; i++) {
+            if (key == D_80801320_suexpressmorph[morph->index].frames[i].id) {
+                frame = i;
+            }
+        }
+        if (func_800D5298()) {
+            for (i = 0; i < D_80801320_suexpressmorph[morph->index].valueCount; i++) {
+                if (D_80801320_suexpressmorph[morph->index].frames[frame].target[i] != -1.0f) {
+                    if (*timers < D_80801320_suexpressmorph[morph->index].frames[frame].delay[i]) {
+                        *timers = D_80801320_suexpressmorph[morph->index].frames[frame].delay[i];
+                        target[i] = D_80801320_suexpressmorph[morph->index].frames[frame].target[i];
+                    }
+                }
+                timers++;
+            }
+        } else {
+            for (i = 0; i < D_80801320_suexpressmorph[morph->index].valueCount; i++) {
+                if (D_80801320_suexpressmorph[morph->index].frames[frame].target[i] != -1.0f) {
+                    target[i] = D_80801320_suexpressmorph[morph->index].frames[frame].target[i];
+                }
+            }
+        }
+    }
+}
+
+void suexpressmorph_entrypoint_1(ExpressMorph* morph)
+{
+    f32 target[4];
+    s32 i;
+
+    for (i = 0; i < D_80801320_suexpressmorph[morph->index].valueCount; i++) {
+        target[i] = D_80801320_suexpressmorph[morph->index].frames[morph->frame].target[i];
+    }
+    func_808002BC_suexpressmorph(target, morph);
+    func_808000EC_suexpressmorph(target, morph);
+}
+
+void suexpressmorph_entrypoint_2(ExpressMorph* morph, Actor* actor)
+{
+    DbMorphVtxList* vtxList;
+    void* model;
+    void* baseList;
+    s32 pad;
+    DbMorph* morphData;
+
+    model = func_80103AA0(actor->unk0);
+    if (model != NULL) {
+        vtxList = func_80103CDC(actor, model);
+        if (vtxList != NULL) {
+            baseList = (void*)func_800B2840(model);
+            morphData = func_800B2768(model);
+            _dbmorph_entrypoint_3(morphData, vtxList, baseList, morph->unk6, morph->values);
+            if (D_80801320_suexpressmorph[morph->index].flags & 1) {
+                vtxList->morphed = TRUE;
+                _dbmorph_entrypoint_4(morphData, vtxList, baseList, morph->unk6, (void*)func_800AE080(actor->unk0->unk10));
+            }
+        }
+    }
+}
+
+void suexpressmorph_entrypoint_3(ExpressMorph* morph, s16 id)
+{
+    morph->id = id;
+    morph->index = func_80800000_suexpressmorph(morph->id);
+}
+
+void suexpressmorph_entrypoint_4(ExpressMorph* morph, s32 arg1)
+{
+    morph->unk6 = arg1;
+}
+
+void suexpressmorph_entrypoint_5(ExpressMorph* morph, s16 id)
+{
+    s32 i;
+    f32* values;
+    f32* timers;
+
+    suexpressmorph_entrypoint_3(morph, id);
+    morph->frame = 0;
+    morph->unk6 = 1;
+    values = morph->values;
+    timers = values + D_80801320_suexpressmorph[morph->index].valueCount;
+    for (i = 0; i < D_80801320_suexpressmorph[morph->index].valueCount; i++) {
+        *values++ = 0.0f;
+        *timers++ = 0.0f;
+    }
+}

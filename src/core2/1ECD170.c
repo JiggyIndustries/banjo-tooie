@@ -1,660 +1,54 @@
-// PlayerState object: allocates one heap block with 86 lazily sized subsystem blocks, frees and
-// defrags it, and answers queries (movement mode, can-interact, anchor position, rotation).
 #include "core2/1ECD170.h"
 
-extern f32 bastick_distance(s32);
-extern f32 func_8009BFCC(s32);
-extern f32 yaw_get(s32);
-extern f32 baroll_get(s32);
-extern f32 player_getWaterHeight(s32);
-extern f32 player_getGroundHeight(s32);
-extern s32 func_8009E674();
-extern s32 func_8008E124();
-extern s32 func_8008E974();
-extern s32 func_800F8004();
-extern s32 func_8008DAA8();
-extern s32 character_getActiveIndex(void);
-extern s32 character_getTransform(s32);
-extern s32 func_800F6D24(s32);
 typedef struct {
-    s32 cached_size;
-    s32 (*size_fn)(void);
-} SizeF;
-extern SizeF D_801235D0[];
-extern void player_getCoords();
-extern void ml_getdiff_vec3f();
-extern void func_8009C1F8();
-extern void func_80099544(void *);
-extern void *defrag(void *);
-s32 func_800F3ED0();
-s32 func_800F40EC();
-void func_800F44DC();
-
-// PlayerState lifecycle and queries. PlayerState is one heap block: a 0x19C-byte header
-// followed by 0x56 subsystem sub-blocks. Header: +0x17C active flag, +0x180 second flag,
-// +0x184 character index.
-void player_destroy(s32 block)
-{
-    func_80098E64();
-    heap_free(block);
-}
-
-// class_mask bits: 4 and 2 match the airborne/swimming class (2 and 1), 1 matches movement mode 10.
-int func_800F38A8(s32 player, s32 class_mask)
-{
-    return (((class_mask & 4) != 0) && func_800F40EC(player) == 2) ||
-           (((class_mask & 2) != 0) && func_800F40EC(player) == 1) ||
-           (((class_mask & 1) != 0) && func_800F3ED0(player) == 10);
-}
-
-s32 func_800F3930(player, allowed_transform, class_mask)
-u8 *player;
-s32 allowed_transform;
-s32 class_mask;
-{
-    s32 class_match;
-
-    class_match = func_800F38A8(player, class_mask);
-
-if (func_800F9184() != 0) {
-    return 0;
-}
-
-if (func_800F6774(*(s32 *) ((s8 *) player + 0x184)) == 0) {
-    return 0;
-}
-
-if (func_800F6CC8(*(s32 *) ((s8 *) player + 0x184)) != 0) {
-    return 0;
-}
-
-if (func_8008EF3C(player, 0) == 0x13) {
-    return 0;
-}
-
-if ((player_isStable(player) == 0) && (class_match == 0)) {
-    return 0;
-}
-
-if (character_includedInTransformMask(*(s32 *) ((s8 *) player + 0x184), 0x12000) != 0) {
-    return 0;
-}
-
-if (character_includedInTransformMask(*(s32 *) ((s8 *) player + 0x184), allowed_transform) == 0) {
-    return 0;
-}
-
-if (baflag_isTrue(player, 0x3F) != 0) {
-    return 0;
-}
-
-if (func_8009CA70(player, bs_getCurrentState(player), 0x20) != 0) {
-    return 0;
-}
-
-if (func_800A9C98() != 0) {
-    return 0;
-}
-
-return 1;
-}
-
-int func_800F3A78(s32 player, s32 allowed_transform, f32 param_2[3])
-{
-    s32 class_match;
-
-if (func_800F3930(player, allowed_transform) == 0) {
-    return 0;
-}
-
-if (func_8009E674(player, 0x8000) != 0) {
-    return 0;
-}
-
-class_match = func_800F38A8(player, param_2);
-
-if (bastick_distance(player) != 0.0f) {
-    if (class_match == 0) {
-        return 0;
-    }
-}
-
-if (func_800F5FA8(*(s32 **) (player + 0x184)) == 0) {
-    return 0;
-}
-
-if (func_800A9C98() != 0) {
-    return 0;
-}
-
-return 1;
-}
-
-f32 func_800F3B3C(s32 player, s32 param_1, s32 index)
-{
-    s32 values;
-
-    func_8009E154(player, index, param_1);
-    func_8008E9B8(player, &values);
-    return (f32) ((s32 *) values)[index];
-}
-
-void func_800F3B90(s32 player, s32 param_1)
-{
-    func_800F3B3C(player, param_1, 0);
-}
-
-void player_getCoords_Dupe()
-{
-    player_getCoords();
-
-}
-
-// Writes the position of the anchor point anchor_id; case 5 adds a per-transformation head height.
-void func_800F3BD0(s32 player, s32 anchor_id, f32 *out_pos)
-{
-    switch (anchor_id) {
-        case 1:
-            func_80092D44(player, out_pos);
-            break;
-        case 2:
-            func_80092E5C(player, out_pos);
-            break;
-        case 3:
-            func_80092C00(player, out_pos);
-            break;
-        case 4:
-            func_80092C24(player, out_pos);
-            break;
-        case 6:
-            func_80092C48(player, out_pos);
-            break;
-        case 5:
-            player_getCoords(player, out_pos);
-            switch (player_getTransformation(player)) {
-                case 2:
-                    out_pos[1] += 85.0f;
-                    break;
-                case 15:
-                    out_pos[1] += 90.0f;
-                    break;
-                case 6:
-                    out_pos[1] += 85.0f;
-                    break;
-                case 7:
-                    out_pos[1] += 130.0f;
-                    break;
-                case 14:
-                    out_pos[1] += 575.0f;
-                    break;
-                case 16:
-                    out_pos[1] += 130.0f;
-                    break;
-                case 12:
-                    out_pos[1] += 45.0f;
-                    break;
-                case 17:
-                    out_pos[1] += 40.0f;
-                    break;
-                case 18:
-                    out_pos[1] += 130.0f;
-                    break;
-                case 19:
-                    out_pos[1] += 400.0f;
-                    break;
-                case 11:
-                    out_pos[1] += 55.0f;
-                    break;
-                case 1:
-                    if (func_800F40EC(player) == 2 ||
-                        func_800F6720(*(s32 *) ((u8 *) player + 0x184)))
-                        out_pos[1] += 70.0f;
-                    else
-                        out_pos[1] += 100.0f;
-                    break;
-                default:
-                    out_pos[1] += 100.0f;
-                    break;
-            }
-            break;
-        case 7:
-            func_80092DC0(player, out_pos);
-            break;
-        case 8:
-            func_8009C188(player, out_pos);
-            break;
-        case 9:
-            func_80092D9C(player, out_pos);
-            break;
-        case 0:
-        default:
-            player_getCoords_Dupe(player, out_pos);
-            break;
-    }
-
-}
-
-// Reads the rotation as pitch, yaw, roll.
-void func_800F3E84(s32 player, f32 *out_rot)
-{
-    out_rot[0] = func_8009BFCC(player);
-    out_rot[1] = yaw_get(player);
-    out_rot[2] = baroll_get(player);
-}
-
-// Movement-mode classification, 0..0x10, from bs state, flags and shoes.
-s32 func_800F3ED0(player)
-s32 player;
-{
-    s32 bs_state;
-    s32 shoes;
-
-    bs_state = bs_getCurrentState(player);
-
-if (baflag_isTrue(player, 0x1B) != 0) {
-    return 0xD;
-}
-
-if (baflag_isTrue(player, 0x17) != 0) {
-    return 4;
-}
-
-if (func_8009CBDC(player, bs_state) == 9) {
-    return 0xA;
-}
-
-if (func_8009CBDC(player, bs_state) == 0x12) {
-    return 0xC;
-}
-
-if (func_8009CBDC(player, bs_state) == 0x13) {
-    return 0xE;
-}
-
-if (func_8009CBDC(player, bs_state) == 8) {
-    return 9;
-}
-
-if (func_8009CBDC(player, bs_state) == 0xA) {
-    return 5;
-}
-
-if (baflag_isTrue(player, 9) != 0) {
-    return 1;
-}
-
-if (func_8009E674(player, 0x80) != 0) {
-    shoes = _bashoes_entrypoint_1(player);
-    switch (shoes) {
-        case 3:
-            return 6;
-        case 4:
-            return 0x10;
-        case 5:
-            return 0xF;
-    }
-}
-{
-    switch (bs_state) {
-        case 0xE:;
-        case 0x34:
-        case 0x3C:;
-        case 0x3F:
-        case 0x41:;
-        case 0x44:
-        case 0x120:
-            return 1;
-        case 0x1A:;
-        case 0x1B:
-        case 0x1C:;
-        case 0x1D:
-        case 0x1E:;
-        case 0xA4:
-        case 0xA5:
-            return 3;
-        case 0x8:;
-        case 0x15:
-        case 0x16:;
-        case 0x17:
-        case 0x45:
-            if (bastatetimer_isActive(player, 3) != 0) {
-                return 6;
-            }
-            return 8;
-        case 0xB:
-            return 2;
-        default:
-            if (func_8008EF3C(player, 0) != 0) {
-                return 0xB;
-            }
-            return 0;
-    }
-}
-
-}
-
-// Airborne-or-swimming class: 0 none, 1 or 2.
-s32 func_800F40EC(player)
-s32 player;
-{
-    s32 state;
-    f32 val1;
-    f32 val2;
-    state = bs_getCurrentState();
-
-if (player_getTransformation(player) != 0xC) {
-    goto block_5;
-}
-
-if (func_80096544(player) == 0) {
-    return 0;
-}
-
-val1 = player_getWaterHeight(player);
-val2 = player_getGroundHeight(player);
-
-if ((val1 - val2) < 50.0f) {
-    return 0;
-}
-
-goto block_5;
-
-block_5
-    : if ((func_8009CA70(player, state, 1) != 0) || (func_8009CA70(player, state, 0x40000) != 0))
-{
-    return 1;
-}
-
-if (state == 5) {
-    if (_bsjump_entrypoint_16(player) != 0) {
-        return 1;
-    }
-    return 0;
-}
-
-if (func_8009CA70(player, state, 2) != 0) {
-    return 2;
-}
-
-return 0;
-}
-
-int func_800F4200(s32 player, s32 param_1)
-{
-    f32 pos[3];
-    f32 unk_1[3];
-    player_getCoords(player, pos);
-    func_8009C1CC(player, unk_1);
-    ml_vec3f_sum(param_1, pos, unk_1);
-}
-
-s32 func_800F4244(Actor *player)
-{
-    return (*(s32 *) ((s8 *) (player) + (0x17C)));
-}
-
-s32 func_800F424C(u8 *player)
-{
-    s32 unk_0;
-    s32 unk_1;
-    s32 unk_2;
-    s32 unk_3;
-
-if (*(s32 *) ((s8 *) player + 0x17C) == 0) {
-    return 0;
-}
-
-if (func_8009E674(player, 4) != 0) {
-    return 0;
-}
-
-if (func_8009E674(player, 0x2000) != 0) {
-    return 0;
-}
-
-if (func_8008E124(player) != 0) {
-    return 0;
-}
-
-if (func_8008E974(player) == 0) {
-    return 0;
-}
-
-if (func_800F8004(*(s32 *) ((s8 *) player + 0x184)) != 0) {
-    return 0;
-}
-
-if (func_8008DAA8(player) == 0) {
-    unk_0 = character_getActiveIndex();
-    if (unk_0 != -1) {
-        unk_1 = unk_0;
-        unk_2 = character_getTransform(unk_0) == 0x11;
-        unk_3 = func_800F6D24(unk_1);
-        if ((unk_2 != 0) && (unk_3 != 0)) {
-            return 0;
-        }
-    }
-}
-
-return 1;
-}
-
-// Size of sub-block index; computed lazily via the table and cached.
-s32 func_800F4354(s32 index)
-{
-    if (D_801235D0[index].cached_size >= 0)
-        return D_801235D0[index].cached_size;
-    D_801235D0[index].cached_size = D_801235D0[index].size_fn();
-}
-
-// Allocates a PlayerState: header plus 4-aligned sub-blocks, with a pointer table at the start.
-u8 *func_800F43A8(s32 character_index)
-{
-    s32 offset;
-    u8 *block;
-    unsigned int i;
-    s32 size;
-    s32 padding;
-
-    offset = 0x19C;
-    block = heap_alloc(0x19C);
-    for (i = 0; i < 0x56; i++) {
-        size = func_800F4354((s32) i);
-        padding = size % 4;
-
-if (padding != 0) {
-    padding = 4 - padding;
-} else {
-
-padding = 0;
-}
-offset = offset + size + padding;
-block = heap_realloc(block, offset);
-}
-bzero(block, offset);
-offset = 0x19C;
-for (i = 0; i < 0x56; i++) {
-    *(u8 **) (block + (i << 2)) = block + offset;
-    size = func_800F4354((s32) i);
-    padding = size % 4;
-    if (padding != 0) {
-        padding = 4 - padding;
-    } else {
-        padding = 0;
-    }
-    offset = offset + size + padding;
-}
-((s32 *) block)[0x60] = 0;
-((s32 *) block)[0x61] = character_index;
-func_80098C48(block);
-func_800F44DC(block, 1);
-return block;
-}
-
-void func_800F44DC(player, active) s32 player;
-s32 active;
-{
-    s32 unk_0;
-    s32 unk_1;
-    *(s32 *) (player + 0x17c) = active;
-    unk_1 = func_800A4C88(player);
-    if (active != 0) {
-        unk_0 = 2;
-    } else {
-        unk_0 = 1;
-    }
-    func_8010F9C0(unk_1, unk_0);
-}
-
-void func_800F4524(s32 player, s32 value)
-{
-    s32 *flag;
-    flag = (s32 *) (player + 0x17C);
-    flag++;
-    *flag = value;
-}
-
-int func_800F452C(s32 player)
-{
-    s32 player_alias;
-    // Matching: the "| 0" copy is needed for the match.
-    player_alias = player | 0;
-    func_8009C0BC(player_alias);
-    func_80095C94(player_alias);
-    func_800A10A0(player_alias);
-    func_800A4030(player_alias);
-    func_800A4B08(player_alias);
-    func_800A380C(player_alias);
-}
-
-int func_800F457C(s32 player, s32 param_1)
-{
-    if (!param_1) {
-        func_8009CCA4(player);
-    } else {
-        func_8009CCFC(player);
-    }
-}
-
-s32 func_800F45B0(Actor *this, Gfx **dl, Mtx **m)
-{
-    func_8009CCFC(this, dl, m);
-    func_8009CD70(this, m);
-}
-
-void func_800F45E0(s32 player, s32 *rot)
-{
-    func_8009BF5C(player, rot[0]);
-    yaw_setIdeal(player, rot[1]);
-    baroll_setIdeal(player, rot[2]);
-    func_8009BFBC(player);
-    yaw_applyIdeal(player);
-    baroll_applyIdeal(player);
-}
-
-s32 func_800F4648(s32 player, s32 param_1)
-{
-    f32 pos[3];
-    f32 unk_1[3];
-
-    player_getCoords(player, pos);
-    ml_getdiff_vec3f(unk_1, param_1, pos);
-    func_8009C1F8(player, unk_1);
-}
-
-s32 func_800F468C(Actor *this)
-{
-    if (*(s32 *) ((char *) this + 0x17C) != 0 && *(s32 *) ((char *) this + 0x180) == 0 &&
-        func_800EA09C() == 2) {
-        func_800991B0(this);
-    }
-}
-
-// Defrags the block and fixes up the sub-block pointers if it moved.
-u8 *func_800F46D8(u8 *block)
-{
-    u8 unk_0[8];
-    u8 *old_block;
-    s32 delta;
-    int i;
-    func_80099544(block);
-    old_block = block;
-    block = defrag(block);
-    if (old_block == block)
-        return block;
-    delta = block - old_block;
-    for (i = 0; i < 0x56; i++) {
-        *(u8 **) ((u32) block + (i << 2)) += delta;
-    }
-    return block;
-}
+    /* 0x00 */ s32 size;
+    /* 0x04 */ s32 (*getSize)(void);
+} BaModuleEntry;
 
 // TU-NOTE: the data below (formerly asm/data/core2/1ECD170.data.s) is defined in C. The tables point
 // to functions of this file; IDO's assembler schedules some of them differently unless the tables
 // are in the same unit. Values are taken from the ROM.
 extern void _baalarm_get_size();
-extern void baanim_get_size();
 extern void _baattach_entrypoint_0();
 extern void func_8008E4B0();
 extern void _bababykaz_entrypoint_0();
-extern void _babackpack_get_size();
 extern void func_8008ED80();
-extern void _babee_entrypoint_0();
-extern void func_800908A0();
 extern void _baboost_entrypoint_0();
-extern void _babounce_entrypoint_0();
 extern void func_80090B90();
 extern void func_80090E40();
 extern void _babuzz_entrypoint_0();
 extern void func_800A3B70();
-extern void bastatetimerList_getSize();
-extern void bakey_getStructSize();
-extern void _bacough_entrypoint_0();
 extern void func_80091E10();
 extern void func_80091EA0();
 extern void func_80092010();
-extern void _badrone_entrypoint_0();
 extern void _baduo_entrypoint_0();
 extern void _badust_entrypoint_0();
-extern void _baeggaim_entrypoint_0();
 extern void func_80094340();
 extern void _baeggcursor_entrypoint_0();
-extern void _baeggfire_entrypoint_0();
 extern void _baeggsetup_entrypoint_0();
 extern void func_80094E70();
 extern void func_80094F80();
-extern void func_80095380();
-extern void baflag_getStuctSize();
 extern void _baflameline_entrypoint_0();
 extern void _baflamethrower_entrypoint_0();
 extern void _bafly_entrypoint_0();
 extern void _bafpctrl_entrypoint_0();
 extern void func_80095790();
 extern void func_800967C0();
-extern void _bahold_entrypoint_0();
 extern void func_800A3040();
-extern void bainput_getStructSize();
 extern void _bainvisible_entrypoint_0();
 extern void func_80098210();
 extern void _bakaztorpedo_entrypoint_0();
 extern void func_800A21C0();
-extern void func_80098BA0();
-extern void func_80098890();
 extern void func_800995B0();
-extern void func_8009AD70();
-extern void func_8009AE00();
 extern void _bamoveledge_entrypoint_0();
 extern void _bamum_entrypoint_0();
 extern void func_8009BD30();
 extern void _bapackctrl_entrypoint_0();
 extern void func_8009BE20();
 extern void func_80098530();
-extern void func_8009C030();
 extern void _bapulse_entrypoint_0();
 extern void _bareact_entrypoint_0();
 extern void func_8009CC10();
-extern void baroll_getStructSize();
-extern void yaw_size();
 extern void func_8009CF90();
 extern void _basetup_entrypoint_0();
 extern void func_8009D3D0();
@@ -664,103 +58,552 @@ extern void _basnowball_entrypoint_0();
 extern void func_8009E130();
 extern void _baspin_entrypoint_0();
 extern void _basquash_entrypoint_0();
-extern void func_8009E5C0();
 extern void func_800A26B0();
 extern void bastick_getStructSize();
-extern void func_8009F300();
 extern void _basub_entrypoint_0();
 extern void _baswim_entrypoint_0();
-extern void func_800A06E0();
-extern void _batimer_get_size();
 extern void _batranslate_entrypoint_0();
 extern void _bavan_entrypoint_0();
 extern void _bawandglow_entrypoint_0();
 extern void _bawasher_entrypoint_0();
-extern void func_800A0E50();
 extern void _bawobble_entrypoint_0();
-SizeF D_801235D0[86] = {-0x1, (void *) _baalarm_get_size,
-                        -0x1, (void *) baanim_get_size,
-                        -0x1, (void *) _baattach_entrypoint_0,
-                        -0x1, (void *) func_8008E4B0,
-                        -0x1, (void *) _bababykaz_entrypoint_0,
-                        -0x1, (void *) _babackpack_get_size,
-                        -0x1, (void *) func_8008ED80,
-                        -0x1, (void *) _babee_entrypoint_0,
-                        -0x1, (void *) func_800908A0,
-                        -0x1, (void *) _baboost_entrypoint_0,
-                        -0x1, (void *) _babounce_entrypoint_0,
-                        -0x1, (void *) func_80090B90,
-                        -0x1, (void *) func_80090E40,
-                        -0x1, (void *) _babuzz_entrypoint_0,
-                        -0x1, (void *) func_800A3B70,
-                        -0x1, (void *) bastatetimerList_getSize,
-                        -0x1, (void *) bakey_getStructSize,
-                        -0x1, (void *) _bacough_entrypoint_0,
-                        -0x1, (void *) func_80091E10,
-                        -0x1, (void *) func_80091EA0,
-                        -0x1, (void *) func_80092010,
-                        -0x1, (void *) _badrone_entrypoint_0,
-                        -0x1, (void *) _baduo_entrypoint_0,
-                        -0x1, (void *) _badust_entrypoint_0,
-                        -0x1, (void *) _baeggaim_entrypoint_0,
-                        -0x1, (void *) func_80094340,
-                        -0x1, (void *) _baeggcursor_entrypoint_0,
-                        -0x1, (void *) _baeggfire_entrypoint_0,
-                        -0x1, (void *) _baeggsetup_entrypoint_0,
-                        -0x1, (void *) func_80094E70,
-                        -0x1, (void *) func_80094F80,
-                        -0x1, (void *) func_80095380,
-                        -0x1, (void *) baflag_getStuctSize,
-                        -0x1, (void *) _baflameline_entrypoint_0,
-                        -0x1, (void *) _baflamethrower_entrypoint_0,
-                        -0x1, (void *) _bafly_entrypoint_0,
-                        -0x1, (void *) _bafpctrl_entrypoint_0,
-                        -0x1, (void *) func_80095790,
-                        -0x1, (void *) func_800967C0,
-                        -0x1, (void *) _bahold_entrypoint_0,
-                        -0x1, (void *) func_800A3040,
-                        -0x1, (void *) bainput_getStructSize,
-                        -0x1, (void *) _bainvisible_entrypoint_0,
-                        -0x1, (void *) func_80098210,
-                        -0x1, (void *) _bakaztorpedo_entrypoint_0,
-                        -0x1, (void *) func_800A21C0,
-                        -0x1, (void *) func_80098BA0,
-                        -0x1, (void *) func_80098890,
-                        -0x1, (void *) func_800995B0,
-                        -0x1, (void *) func_8009AD70,
-                        -0x1, (void *) func_8009AE00,
-                        -0x1, (void *) _bamoveledge_entrypoint_0,
-                        -0x1, (void *) _bamum_entrypoint_0,
-                        -0x1, (void *) func_8009BD30,
-                        -0x1, (void *) _bapackctrl_entrypoint_0,
-                        -0x1, (void *) func_8009BE20,
-                        -0x1, (void *) func_80098530,
-                        -0x1, (void *) func_8009C030,
-                        -0x1, (void *) _bapulse_entrypoint_0,
-                        -0x1, (void *) _bareact_entrypoint_0,
-                        -0x1, (void *) func_8009CC10,
-                        -0x1, (void *) baroll_getStructSize,
-                        -0x1, (void *) yaw_size,
-                        -0x1, (void *) func_8009CF90,
-                        -0x1, (void *) _basetup_entrypoint_0,
-                        -0x1, (void *) func_8009D3D0,
-                        -0x1, (void *) func_800A1960,
-                        -0x1, (void *) _bashoes_entrypoint_0,
-                        -0x1, (void *) _basnowball_entrypoint_0,
-                        -0x1, (void *) func_8009E130,
-                        -0x1, (void *) _baspin_entrypoint_0,
-                        -0x1, (void *) _basquash_entrypoint_0,
-                        -0x1, (void *) func_8009E5C0,
-                        -0x1, (void *) func_800A26B0,
-                        -0x1, (void *) bastick_getStructSize,
-                        -0x1, (void *) func_8009F300,
-                        -0x1, (void *) _basub_entrypoint_0,
-                        -0x1, (void *) _baswim_entrypoint_0,
-                        -0x1, (void *) func_800A06E0,
-                        -0x1, (void *) _batimer_get_size,
-                        -0x1, (void *) _batranslate_entrypoint_0,
-                        -0x1, (void *) _bavan_entrypoint_0,
-                        -0x1, (void *) _bawandglow_entrypoint_0,
-                        -0x1, (void *) _bawasher_entrypoint_0,
-                        -0x1, (void *) func_800A0E50,
-                        -0x1, (void *) _bawobble_entrypoint_0};
+
+BaModuleEntry D_801235D0[86] = {{-1, _baalarm_get_size}, {-1, baanim_get_size}, {-1, _baattach_entrypoint_0}, {-1,
+    func_8008E4B0}, {-1, _bababykaz_entrypoint_0}, {-1, _babackpack_get_size}, {-1,
+    func_8008ED80}, {-1, _babee_entrypoint_0}, {-1, func_800908A0}, {-1, _baboost_entrypoint_0},
+    {-1, _babounce_entrypoint_0}, {-1, func_80090B90}, {-1, func_80090E40}, {-1,
+    _babuzz_entrypoint_0}, {-1, func_800A3B70}, {-1, bastatetimerList_getSize}, {-1,
+    bakey_getStructSize}, {-1, _bacough_entrypoint_0}, {-1, func_80091E10}, {-1,
+    func_80091EA0}, {-1, func_80092010}, {-1, _badrone_entrypoint_0}, {-1, _baduo_entrypoint_0},
+    {-1, _badust_entrypoint_0}, {-1, _baeggaim_entrypoint_0}, {-1, func_80094340},
+    {-1, _baeggcursor_entrypoint_0}, {-1, _baeggfire_entrypoint_0}, {-1, _baeggsetup_entrypoint_0},
+    {-1, func_80094E70}, {-1, func_80094F80}, {-1, func_80095380}, {-1, baflag_getStuctSize},
+    {-1, _baflameline_entrypoint_0}, {-1, _baflamethrower_entrypoint_0}, {-1, _bafly_entrypoint_0},
+    {-1, _bafpctrl_entrypoint_0}, {-1, func_80095790}, {-1, func_800967C0}, {-1,
+    _bahold_entrypoint_0}, {-1, func_800A3040}, {-1, bainput_getStructSize}, {-1,
+    _bainvisible_entrypoint_0}, {-1, func_80098210}, {-1, _bakaztorpedo_entrypoint_0},
+    {-1, func_800A21C0}, {-1, func_80098BA0}, {-1, func_80098890}, {-1, func_800995B0},
+    {-1, func_8009AD70}, {-1, func_8009AE00}, {-1, _bamoveledge_entrypoint_0}, {-1,
+    _bamum_entrypoint_0}, {-1, func_8009BD30}, {-1, _bapackctrl_entrypoint_0}, {-1,
+    func_8009BE20}, {-1, func_80098530}, {-1, func_8009C030}, {-1, _bapulse_entrypoint_0},
+    {-1, _bareact_entrypoint_0}, {-1, func_8009CC10}, {-1, baroll_getStructSize},
+    {-1, yaw_size}, {-1, func_8009CF90}, {-1, _basetup_entrypoint_0}, {-1, func_8009D3D0},
+    {-1, func_800A1960}, {-1, _bashoes_entrypoint_0}, {-1, _basnowball_entrypoint_0},
+    {-1, func_8009E130}, {-1, _baspin_entrypoint_0}, {-1, _basquash_entrypoint_0},
+    {-1, func_8009E5C0}, {-1, func_800A26B0}, {-1, bastick_getStructSize}, {-1, func_8009F300},
+    {-1, _basub_entrypoint_0}, {-1, _baswim_entrypoint_0}, {-1, func_800A06E0}, {-1,
+    _batimer_get_size}, {-1, _batranslate_entrypoint_0}, {-1, _bavan_entrypoint_0},
+    {-1, _bawandglow_entrypoint_0}, {-1, _bawasher_entrypoint_0}, {-1, func_800A0E50},
+    {-1, _bawobble_entrypoint_0}};
+
+void player_destroy(PlayerState* self)
+{
+    func_80098E64(self);
+    heap_free(self);
+}
+
+int func_800F38A8(PlayerState* self, s32 arg1)
+{
+    return ((arg1 & 4) && func_800F40EC(self) == 2)
+        || ((arg1 & 2) && func_800F40EC(self) == 1)
+        || ((arg1 & 1) && func_800F3ED0(self) == 0xA);
+}
+
+s32 func_800F3930(PlayerState* arg0, s32 arg1, s32 arg2)
+{
+    s32 sp24;
+
+    sp24 = func_800F38A8(arg0, arg2);
+    if (func_800F9184() != 0)
+    {
+        return 0;
+    }
+    if (func_800F6774(arg0->unk184) == 0)
+    {
+        return 0;
+    }
+    if (func_800F6CC8(arg0->unk184) != 0)
+    {
+        return 0;
+    }
+    if (func_8008EF3C(arg0, 0) == 0x13)
+    {
+        return 0;
+    }
+    if ((player_isStable(arg0) == 0) && (sp24 == 0))
+    {
+        return 0;
+    }
+    if (character_includedInTransformMask(arg0->unk184, ALLOW_CLOCKWORK | ALLOW_GOLDENGOLIATH) != 0)
+    {
+        return 0;
+    }
+    if (character_includedInTransformMask(arg0->unk184, arg1) == 0)
+    {
+        return 0;
+    }
+    if (baflag_isTrue(arg0, 0x3F) != 0) {
+        return 0;
+    }
+    if (func_8009CA70(arg0, bs_getCurrentState(arg0), 0x20) != 0)
+    {
+        return 0;
+    }
+    if (func_800A9C98() != 0)
+    {
+        return 0;
+    }
+    return 1;
+}
+
+s32 func_800F3A78(PlayerState* self, s32 arg1, s32 arg2)
+{
+    s32 sp24;
+
+    if (func_800F3930(self, arg1, arg2) == 0)
+    {
+        return 0;
+    }
+    if (func_8009E674(self, 0x8000) != 0)
+    {
+        return 0;
+    }
+    sp24 = func_800F38A8(self, arg2);
+    if ((bastick_distance(self) != 0.0f) && (sp24 == 0))
+    {
+        return 0;
+    }
+    if (func_800F5FA8(self->unk184) == 0)
+    {
+        return 0;
+    }
+    if (func_800A9C98() != 0)
+    {
+        return 0;
+    }
+    return 1;
+}
+
+f32 func_800F3B3C(PlayerState* self, f32* arg1, s32 arg2)
+{
+    s32* sp1C;
+
+    func_8009E154(self, arg2, arg1);
+    func_8008E9B8(self, &sp1C);
+    return (f32)sp1C[arg2];
+}
+
+f32 func_800F3B90(PlayerState* self, f32* arg1)
+{
+    return func_800F3B3C(self, arg1, 0);
+}
+
+void player_getCoords_Dupe(PlayerState* self, f32* arg1)
+{
+    player_getCoords(self,arg1);
+}
+
+void func_800F3BD0(PlayerState* self, s32 arg1, f32 arg2[3])
+{
+    switch (arg1)
+    {
+        case 1:
+            func_80092D44(self, arg2);
+            break;
+        case 2:
+            func_80092E5C(self, (s32)arg2);
+            break;
+        case 3:
+            func_80092C00(self, arg2);
+            break;
+        case 4:
+            func_80092C24(self, arg2);
+            break;
+        case 6:
+            func_80092C48(self, arg2);
+            break;
+        case 5:
+            player_getCoords(self, arg2);
+            switch (player_getTransformation(self))
+            {
+                case TRANSFORM_2_SNOWBALL:
+                    arg2[1] += 85.0f;
+                    break;
+                case TRANSFORM_F_DETONATOR:
+                    arg2[1] += 90.0f;
+                    break;
+                case TRANSFORM_6_BEE:
+                    arg2[1] += 85.0f;
+                    break;
+                case TRANSFORM_7_WASHINGMACHINE:
+                    arg2[1] += 130.0f;
+                    break;
+                case TRANSFORM_E_GOLDENGOLIATH:
+                    arg2[1] += 575.0f;
+                    break;
+                case TRANSFORM_10_VAN:
+                    arg2[1] += 130.0f;
+                    break;
+                case TRANSFORM_C_SUB:
+                    arg2[1] += 45.0f;
+                    break;
+                case TRANSFORM_11_CLOCKWORK:
+                    arg2[1] += 40.0f;
+                    break;
+                case TRANSFORM_12_TREXSMALL:
+                    arg2[1] += 130.0f;
+                    break;
+                case TRANSFORM_13_TREXLARGE:
+                    arg2[1] += 400.0f;
+                    break;
+                case TRANSFORM_B_KAZOOIE:
+                    arg2[1] += 55.0f;
+                    break;
+                case TRANSFORM_1_BK:
+                    if (func_800F40EC(self) == 2 || func_800F6720(self->unk184))
+                    {
+                        arg2[1] += 70.0f;
+                    }
+                    else
+                    {
+                        arg2[1] += 100.0f;
+                    }
+                    break;
+                default:
+                    arg2[1] += 100.0f;
+                    break;
+            }
+            break;
+        case 7:
+            func_80092DC0(self, (s32)arg2);
+            break;
+        case 8:
+            func_8009C188(self, arg2);
+            break;
+        case 9:
+            func_80092D9C(self, (s32)arg2);
+            break;
+        case 0:
+        default:
+            player_getCoords_Dupe(self, arg2);
+            break;
+    }
+}
+
+void func_800F3E84(PlayerState* self, f32 arg1[3])
+{
+    arg1[0] = func_8009BFCC(self);
+    arg1[1] = yaw_get(self);
+    arg1[2] = baroll_get(self);
+}
+
+s32 func_800F3ED0(PlayerState* self)
+{
+    BanjoStateId state;
+
+    state = bs_getCurrentState(self);
+    if (baflag_isTrue(self, BA_FLAG_1B_TRANSFORMING))
+    {
+        return 0xD;
+    }
+    if (baflag_isTrue(self, BA_FLAG_17_FIRST_PERSON_VIEW))
+    {
+        return 4;
+    }
+    if (func_8009CBDC(self, state) == 9)
+    {
+        return 0xA;
+    }
+    if (func_8009CBDC(self, state) == 0x12)
+    {
+        return 0xC;
+    }
+    if (func_8009CBDC(self, state) == 0x13)
+    {
+        return 0xE;
+    }
+    if (func_8009CBDC(self, state) == 8)
+    {
+        return 9;
+    }
+    if (func_8009CBDC(self, state) == 0xA)
+    {
+        return 5;
+    }
+    if (baflag_isTrue(self, BA_FLAG_9))
+    {
+        return 1;
+    }
+    if (func_8009E674(self, 0x80))
+    {
+        switch (_bashoes_entrypoint_1(self))
+        {
+            case SHOETYPE_TURBO_TRAINER:
+                return 6;
+            case SHOETYPE_CLAW_CLAMBER:
+                return 0x10;
+            case SHOETYPE_SPRINGY_STEP:
+                return 0xF;
+        }
+    }
+    switch (state)
+    {
+        case 0xE:
+        case 0x34:
+        case 0x3C:
+        case 0x3F:
+        case BS_STATE_41_FALL_DEATH:
+        case 0x44:
+        case 0x120:
+            return 1;
+        case BS_STATE_1A_WONDERWING_START:
+        case BS_STATE_1B_WONDERWING_IDLE:
+        case BS_STATE_1C_WONDERWING_WALK:
+        case BS_STATE_1D_WONDERWING_JUMP:
+        case BS_STATE_1E_WONDERWING_EXIT:
+        case 0xA4:
+        case 0xA5:
+            return 3;
+        case BS_STATE_8_TTROT_JUMP:
+        case 0x15:
+        case BS_STATE_16_TTROT_WALK:
+        case BS_STATE_17_TTROT_EXIT:
+        case 0x45:
+            if (bastatetimer_isActive(self, BA_STATE_TIMER_ID_3_TURBO_TALON))
+            {
+                return 6;
+            }
+            return 8;
+        case 0xB:
+            return 2;
+        default:
+            if (func_8008EF3C(self, 0))
+            {
+                return 0xB;
+            }
+            return 0;
+    }
+}
+
+s32 func_800F40EC(PlayerState* self)
+{
+    BanjoStateId state;
+    f32 waterHeight;
+
+    state = bs_getCurrentState(self);
+    if (player_getTransformation(self) == TRANSFORM_C_SUB)
+    {
+        if (func_80096544(self) == 0)
+        {
+            return 0;
+        }
+        waterHeight = player_getWaterHeight(self);
+        if (waterHeight - player_getGroundHeight(self) < 50.0f)
+        {
+            return 0;
+        }
+    }
+    if (func_8009CA70(self, state, 1) || func_8009CA70(self, state, 0x40000))
+    {
+        return 1;
+    }
+    if (state == BS_STATE_5_JUMP)
+    {
+        if (_bsjump_entrypoint_16(self))
+        {
+            return 1;
+        }
+        return 0;
+    }
+    if (func_8009CA70(self, state, 2))
+    {
+        return 2;
+    }
+    return 0;
+}
+
+void func_800F4200(PlayerState* self, f32 arg1[3])
+{
+    f32 pos[3];
+    f32 sp18[3];
+
+    player_getCoords(self, pos);
+    func_8009C1CC(self, sp18);
+    ml_vec3f_sum(arg1, pos, sp18);
+}
+
+s32 func_800F4244(PlayerState* self)
+{
+    return self->unk17C;
+}
+
+s32 func_800F424C(PlayerState* self)
+{
+    s32 index;
+    s32 sp20;
+    s32 isClockwork;
+
+    if (self->unk17C == 0)
+    {
+        return 0;
+    }
+    if (func_8009E674(self, 4) != 0)
+    {
+        return 0;
+    }
+    if (func_8009E674(self, 0x2000) != 0)
+    {
+        return 0;
+    }
+    if (func_8008E124(self) != 0)
+    {
+        return 0;
+    }
+    if (func_8008E974(self) == 0)
+    {
+        return 0;
+    }
+    if (func_800F8004(self->unk184) != 0)
+    {
+        return 0;
+    }
+    if (func_8008DAA8(self) == 0)
+    {
+        index = character_getActiveIndex();
+        if (index != -1)
+        {
+            isClockwork = character_getTransform(index) == TRANSFORM_11_CLOCKWORK;
+            sp20 = func_800F6D24(index);
+            if (isClockwork && sp20)
+            {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+
+s32 func_800F4354(s32 arg0)
+{
+    if (D_801235D0[arg0].size >= 0)
+    {
+        return D_801235D0[arg0].size;
+    }
+    D_801235D0[arg0].size = D_801235D0[arg0].getSize();
+    return D_801235D0[arg0].size;
+}
+
+PlayerState* func_800F43A8(s32 arg0)
+{
+    s32 offset;
+    PlayerState* self;
+    u32 i;
+    s32 size;
+
+    offset = sizeof(PlayerState);
+    self = heap_alloc(sizeof(PlayerState));
+    for (i = 0; i < 0x56; i++)
+    {
+        size = func_800F4354(i);
+        offset += size + ((size % 4) ? 4 - (size % 4) : 0);
+        self = heap_realloc(self, offset);
+    }
+    bzero(self, offset);
+    offset = sizeof(PlayerState);
+    for (i = 0; i < 0x56; i++)
+    {
+        *(s32*)((s32)self + (i << 2)) = (s32)self + offset;
+        size = func_800F4354(i);
+        offset += size + ((size % 4) ? 4 - (size % 4) : 0);
+    }
+    self->unk180 = 0;
+    self->unk184 = arg0;
+    func_80098C48(self);
+    func_800F44DC(self, 1);
+    return self;
+}
+
+void func_800F44DC(PlayerState* self, s32 arg1)
+{
+    self->unk17C = arg1;
+    func_8010F9C0(func_800A4C88(self), arg1 ? 2 : 1);
+}
+
+void func_800F4524(PlayerState* self, s32 arg1)
+{
+    self->unk180 = arg1;
+}
+
+void func_800F452C(PlayerState* self, f32* arg1)
+{
+    func_8009C0BC(self, arg1);
+    func_80095C94(self);
+    func_800A10A0(self);
+    func_800A4030(self);
+    func_800A4B08(self);
+    func_800A380C(self);
+}
+
+void func_800F457C(PlayerState* arg0, s32 arg1)
+{
+	if (arg1 == 0) {
+		func_8009CCA4(arg0);
+		return;
+	}
+	func_8009CCFC(arg0,arg1);
+}
+
+void func_800F45B0(PlayerState* self, s32 arg1, f32* arg2)
+{
+    func_8009CCFC(self, arg1);
+    func_8009CD70(self, arg2);
+}
+
+void func_800F45E0(PlayerState* self, f32 arg1[3])
+{
+    func_8009BF5C(self, arg1[0]);
+    yaw_setIdeal(self, arg1[1]);
+    baroll_setIdeal(self, arg1[2]);
+    func_8009BFBC(self);
+    yaw_applyIdeal(self);
+    baroll_applyIdeal(self);
+}
+
+void func_800F4648(PlayerState* self, f32 arg1[3])
+{
+    f32 pos[3];
+    f32 diff[3];
+
+    player_getCoords(self, pos);
+    ml_getdiff_vec3f(diff, arg1, pos);
+    func_8009C1F8(self, diff);
+}
+
+void func_800F468C(PlayerState* self)
+{
+    if ((self->unk17C != 0) && (self->unk180 == 0) && (func_800EA09C() == 2))
+    {
+        func_800991B0(self);
+    }
+}
+
+PlayerState* func_800F46D8(PlayerState* self)
+{
+    s32 i;
+    s32 diff;
+    PlayerState* old;
+
+    func_80099544(self);
+    old = self;
+    self = defrag(self);
+    if (old == self)
+    {
+        return self;
+    }
+    diff = (s32)self - (s32)old;
+    for (i = 0; i < 0x56; i++)
+    {
+        *(s32*)((s32)self + (i << 2)) += diff;
+    }
+    return self;
+}

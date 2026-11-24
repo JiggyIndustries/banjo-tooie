@@ -1,91 +1,62 @@
-// Weak actor links (marker pointer plus marker id): clear, set, validate, re-resolve by id after
-// the marker moved, get the actor, and copy.
-#include "common.h"
-// TU-NOTE: the .data of this overlay is defined here in C; values come from the ROM.
+#include "su/baddielink.h"
 
 typedef struct {
-    Unk80132ED0 *marker;
+    Unk80132ED0* marker;
     s32 id;
-} BaddieLink1425;
-typedef struct {
-    u8 pad_0[0x12];
-    u16 id;
-} BaddieMarker1425;
-extern Actor *func_80106790(Unk80132ED0 *);
-extern int _subaddiefind_entrypoint_8();
+} BaddieLink;
 
-// Clears the link.
-void subaddielink_entrypoint_0(link) void *link;
+void subaddielink_entrypoint_0(BaddieLink* link)
 {
-    s32 *base;
-    *(s32 *) ((u8 *) link + 4) = 0;
-    base = (u8 *) link;
-    *(s32 *) (base + 0) = 0;
+    link->id = 0;
+    link->marker = NULL;
 }
 
-// Links to a marker and stores its id; clears the link if marker is NULL.
-// Matching: the temporaries in this function are needed for the match.
-void subaddielink_entrypoint_1(u8 *link, u8 *marker)
+void subaddielink_entrypoint_1(BaddieLink* link, Unk80132ED0* marker)
 {
-    u16 raw16;
-    u32 id;
-    long raw;
-    if (marker != 0) {
-        raw = *(u16 *) (marker + 0x12);
-        raw16 = raw;
-        *(u8 **) link = marker;
-        id = raw16;
-        id = id >> 1;
-        *(u32 *) (link + 4) = id;
-        return;
+    if (marker != NULL) {
+        link->id = marker->unk12_1;
+        link->marker = marker;
+    } else {
+        subaddielink_entrypoint_0(link);
     }
-    subaddielink_entrypoint_0();
 }
 
-// Returns 1 if the linked marker is still valid and its actor alive; otherwise clears the link.
-int subaddielink_entrypoint_2(BaddieLink1425 *link)
+s32 subaddielink_entrypoint_2(BaddieLink* link)
 {
-    if (link->marker) {
-        if (link->id == ((u32) ((BaddieMarker1425 *) link->marker)->id >> 1) &&
-            !func_80106790(link->marker)->unk64_17) {
-            return 1;
+    if (link->marker != NULL) {
+        if (link->id == link->marker->unk12_1 && !func_80106790(link->marker)->unk64_17) {
+            return TRUE;
         }
         link->marker = NULL;
         link->id = 0;
     }
-    return 0;
+    return FALSE;
 }
 
-// Re-resolves the marker from the stored id. Returns 1 if the link is set.
-int subaddielink_entrypoint_3(void *link)
+s32 subaddielink_entrypoint_3(BaddieLink* link)
 {
-    void *lookup;
-    char *base;
-    base = (char *) link;
-    lookup = *(void **) (base + 4);
-    *(void **) (base + 0) = 0;
-    if (lookup != 0) {
-        lookup = _subaddiefind_entrypoint_8(lookup);
-        if (lookup != 0) {
-            *(void **) base = *(void **) lookup;
+    Actor* actor;
+
+    link->marker = NULL;
+    if (link->id != 0) {
+        actor = _subaddiefind_entrypoint_8(link->id);
+        if (actor != NULL) {
+            link->marker = actor->unk0;
         }
     }
-    return *(void **) base != 0;
+    return link->marker != NULL;
 }
 
-// Returns the linked actor if the link is valid, otherwise 0.
-s32 subaddielink_entrypoint_4(ALLink *link)
+Actor* subaddielink_entrypoint_4(BaddieLink* link)
 {
     if (!subaddielink_entrypoint_2(link)) {
-        return 0;
-    } else {
-        func_80106790(link->next);
+        return NULL;
     }
+    return func_80106790(link->marker);
 }
 
-// Copies a link.
-s32 subaddielink_entrypoint_5(s32 src[2], s32 dst[2])
+void subaddielink_entrypoint_5(BaddieLink* src, BaddieLink* dst)
 {
-    dst[0] = src[0];
-    dst[1] = src[1];
+    dst->marker = src->marker;
+    dst->id = src->id;
 }

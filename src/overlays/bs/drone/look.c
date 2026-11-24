@@ -1,80 +1,64 @@
-// Drone mode "look": forced first-person look with a per-form anim until first-person ends.
-// entrypoint_2 is the shared first-person pitch clamp (also used by egg aiming).
-#include "common.h"
-#include "overlays/ba/playerstate.h"
+#include "bs/drone/look.h"
 
-extern f32 ml_max_f(f32, f32);
-extern f32 ml_min_f(f32, f32);
-extern void baanim_playForDuration_loopSmooth(PlayerState *, s32, f32);
-extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
-
-int bsdronelook_entrypoint_0(int player)
-{
-    if (_bafpctrl_entrypoint_4() == 2) {
-        _bafpctrl_entrypoint_13(player | 0, 1);
-    }
-    // Matching: the | 0 on the arguments and the empty if below are needed for the match.
-    if (_bafpctrl_entrypoint_6(player | 0)) {
-        func_800A4EC8(player | 0);
-        _bafpctrl_entrypoint_17(player | 0);
-    }
-    if (player) {
-    }
+void bsdronelook_entrypoint_0(PlayerState* self) {
+	if (_bafpctrl_entrypoint_4(self) == 2) {
+		_bafpctrl_entrypoint_13(self, 1);
+	}
+	if (_bafpctrl_entrypoint_6(self)) {
+		func_800A4EC8(self);
+		_bafpctrl_entrypoint_17(self);
+	}
 }
 
-// Forced first-person look: play the look anim, stop moving.
-void bsdronelook_entrypoint_1(PlayerState *player)
-{
-    f32 anim_duration;
-    s32 anim_id;
+void bsdronelook_entrypoint_1(PlayerState* self) {
+	f32 duration;
+	enum asset_e anim;
 
-    _badata_entrypoint_3(player, &anim_id, &anim_duration);
-    baanim_playForDuration_loopSmooth(player, anim_id, anim_duration);
-    func_8009FFD8(player, 1, 1, 3, 2);
-    baphysics_set_target_horizontal_velocity(player, 0.0f);
-    func_8009BA9C(player, 0);
-    if (_bafpctrl_entrypoint_4(player) != 3) {
-        func_800A4E94(player);
-        switch (player_getTransformation(player)) {
-            case 2:
-            case 8:
-            case 10:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-                _bafpctrl_entrypoint_11(player, 4, 1);
-        }
-        _bafpctrl_entrypoint_16(player, 3);
-    }
+	_badata_entrypoint_3(self, &anim, &duration);
+	baanim_playForDuration_loopSmooth(self, anim, duration);
+	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
+	baphysics_set_target_horizontal_velocity(self, 0.0f);
+	func_8009BA9C(self, NULL);
+	if (_bafpctrl_entrypoint_4(self) != 3) {
+		func_800A4E94(self);
+		switch (player_getTransformation(self)) {
+		case TRANSFORM_2_SNOWBALL:
+		case TRANSFORM_8_STONY:
+		case TRANSFORM_A_BANJO:
+		case TRANSFORM_D_MUMBO:
+		case TRANSFORM_E_GOLDENGOLIATH:
+		case TRANSFORM_F_DETONATOR:
+		case TRANSFORM_10_VAN:
+		case TRANSFORM_11_CLOCKWORK:
+		case TRANSFORM_12_TREXSMALL:
+		case TRANSFORM_13_TREXLARGE:
+			_bafpctrl_entrypoint_11(self, 4, 1);
+		default:
+			_bafpctrl_entrypoint_16(self, 3);
+			break;
+		}
+	}
 }
 
-// First-person pitch clamp (-65..70 degrees), also used by egg aiming and fpctrl.
-f32 bsdronelook_entrypoint_2(f32 pitch)
-{
-    if (pitch > 180.0f) {
-        return ml_max_f(292.0f, pitch);
-    }
-    if (pitch < -65.0f) {
-        return ml_max_f(-65.0f, pitch);
-    }
-    return ml_min_f(70.0f, pitch);
+f32 bsdronelook_entrypoint_2(f32 pitch) {
+	if (180.0f < pitch) {
+		return ml_max_f(292.0f, pitch);
+	}
+	if (pitch < -65.0f) {
+		return ml_max_f(-65.0f, pitch);
+	}
+	return ml_min_f(70.0f, pitch);
 }
 
-int bsdronelook_entrypoint_3(Actor *player)
-{
-    s32 next_state;
-    next_state = 0;
-    if (_bafpctrl_entrypoint_4() != 3 && !func_800A3404(player)) {
-        next_state = _badata_entrypoint_34(player);
-    }
-    bs_setState(player, next_state);
+void bsdronelook_entrypoint_3(PlayerState* self) {
+	BanjoStateId next = BS_STATE_0_INVALID;
+
+	if (_bafpctrl_entrypoint_4(self) != 3 && !func_800A3404(self)) {
+		next = _badata_entrypoint_34(self);
+	}
+	bs_setState(self, next);
 }
 
-int bsdronelook_entrypoint_4()
-{
-    func_80099B94();
+void bsdronelook_entrypoint_4(PlayerState* self) {
+	func_80099B94(self);
 }

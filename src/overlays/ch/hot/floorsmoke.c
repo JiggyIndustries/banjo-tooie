@@ -1,138 +1,100 @@
-// Most likely a floor smoke/steam emitter: emits rising smoke and sometimes a hiss at a random
-// on-screen point of its zone; interval and variant depend on the map.
-#include "common.h"
+#include "ch/hot/floorsmoke.h"
 
-// TU-NOTE: the overlay .data (tables below) is defined in this file because IDO's assembler
-// schedules some functions differently unless the tables are in the same unit. Values come
-// from the ROM. D_808002D0_chhotfloorsmoke is declared int[] to match the object.
+void func_808000FC_chhotfloorsmoke(Actor* arg0);
+void func_808001E8_chhotfloorsmoke(Actor* arg0, f32 arg1[3]);
 
-extern int D_808002D0_chhotfloorsmoke[];
-extern s32 timer_reachedZero(f32 *);
-extern f32 rand_fBounded(f32, f32);
-extern u8 D_80800388_chhotfloorsmoke[];
-extern u8 D_80800318_chhotfloorsmoke[];
-extern u8 D_80800350_chhotfloorsmoke[];
-extern s32 func_800E3E8C(s32, f32);
-extern void func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
-void func_808000FC_chhotfloorsmoke();
-void func_808001E8_chhotfloorsmoke();
+void func_80800090_chhotfloorsmoke(Actor* arg0);
+void func_8080000C_chhotfloorsmoke(Actor* arg0);
 
-int chhotfloorsmoke_entrypoint_0()
+ActorData D_808002D0_chhotfloorsmoke = {435, 806, 0, 1, NULL, func_80800090_chhotfloorsmoke, func_80105834, func_8010A730,
+    0x7D0, 0, 0.0f, 0, 0, {{0, 1}}, NULL, NULL, 0, 0, func_8080000C_chhotfloorsmoke,
+    func_80107C2C, {{-32768, 1538}}, NULL, 0, 0};
+s32 D_80800318_chhotfloorsmoke[14] = {0xC10001D, 0x9DD002D, 0x3E804B0, 0xB0000, 0x140000, 24578, 0x220099, 0x1000300,
+    0x3800015, 153, 0x2A0000, 0xA0100, 0x180000F, 0};
+s32 D_80800350_chhotfloorsmoke[14] = {0x410001D, 0x9DD002D, 0x6400C8, 0xB0000, 0x140000, 32770, 0x220099, 0x1000300, 0x3800015,
+    153, 0x2A0000, 0xA0100, 0x180000F, 0};
+s32 D_80800388_chhotfloorsmoke[10] = {0x1304DC, 0xD0100, 0x14C0015, 128, 0x660001, 0x1F409C4, 0, 0, 0, 0};
+
+ActorData* chhotfloorsmoke_entrypoint_0()
 {
-    return (int) &D_808002D0_chhotfloorsmoke;
+    return &D_808002D0_chhotfloorsmoke;
 }
 
-// Picks the variant from the current map: 0xD1 = boiler, 0x12B = Chilli Billi arena.
-void func_8080000C_chhotfloorsmoke(Actor *actor)
+void func_8080000C_chhotfloorsmoke(Actor* arg0)
 {
-    s32 map_id;
-    *(u8 *) ((s8 *) actor + 0x65) = (u8) ((*(u8 *) ((s8 *) actor + 0x65) & 0xFFu) | 0x10);
-    map_id = map_getCurrent();
-    if (map_id != 0xD1) {
-        if (map_id != 0x12B) {
-            *(u16 *) ((s8 *) actor + 0x6E) = (u16) (*(u16 *) ((s8 *) actor + 0x6E) & 0xFE00);
-            return;
-        }
-        *(u8 *) ((s8 *) actor + 0x65) = (u8) (*(u8 *) ((s8 *) actor + 0x65) & 0xFFEF);
-        *(u16 *) ((s8 *) actor + 0x6E) = (u16) ((*(u16 *) ((s8 *) actor + 0x6E) & 0xFE00) | 2);
-        return;
-    }
-    *(u16 *) ((s8 *) actor + 0x6E) = (u16) ((*(u16 *) ((s8 *) actor + 0x6E) & 0xFE00) | 1);
-}
-
-void func_80800090_chhotfloorsmoke(Actor *actor)
-{
-    switch (actor->unk70_10) {
-        case 1:
-            func_808000FC_chhotfloorsmoke(actor);
+    arg0->unk64_20 = 1;
+    switch (map_getCurrent()) {
+        case MAP_12B_HP_CHILLI_BILLI:
+            arg0->unk64_20 = 0;
+            arg0->unk6C_0 = 2;
             break;
-        case 2:
-            if (timer_reachedZero(&actor->unk58)) {
-                func_80101FDC(actor, 1);
-            }
+
+        case MAP_D1_GGM_INSIDE_CHUFFY_BOILER:
+            arg0->unk6C_0 = 1;
+            break;
+
+        default:
+            arg0->unk6C_0 = 0;
+            break;
     }
 }
 
-// Chooses the next emit interval and a random zone point, then emits there.
-void func_808000FC_chhotfloorsmoke(actor) Actor *actor;
+void func_80800090_chhotfloorsmoke(Actor* arg0)
 {
-    f32 interval;
-    f32 zone_pos[3];
-
-    switch (*(u32 *) ((u8 *) actor + 0x6C) & 0x1FF) {
+    switch (arg0->unk70_10) {
         case 1:
-            // Boiler variant only runs after flag 0x66F.
-            if (!flag_getValue(0x66F)) {
+            func_808000FC_chhotfloorsmoke(arg0);
+            break;
+
+        case 2:
+            if (timer_reachedZero(&arg0->unk58)) {
+                func_80101FDC(arg0, 1);
+            }
+            break;
+    }
+}
+
+void func_808000FC_chhotfloorsmoke(Actor* arg0)
+{
+    f32 duration;
+    f32 pos[3];
+
+    switch (arg0->unk6C_0) {
+        case 1:
+            if (!flag_getValue(FLAG2_66F_UNK)) {
                 return;
             }
-            interval = rand_fBounded(1.0f, 1.5f);
+            duration = rand_fBounded(1.0f, 1.5f);
             break;
+
         case 2:
-            interval = rand_fBounded(1.0f, 1.5f);
+            duration = rand_fBounded(1.0f, 1.5f);
             break;
+
         default:
-            interval = rand_fBounded(2.0f, 3.0f);
+            duration = rand_fBounded(2.0f, 3.0f);
+            break;
     }
-    func_800CD08C((*(u32 *) ((u8 *) actor + 0x70) >> 25) - 1, zone_pos);
-    zone_pos[1] = actor->position[1];
-    func_808001E8_chhotfloorsmoke(actor, (s32) zone_pos);
-    func_80101FDC(actor, 2);
-    actor->unk58 = interval;
+    func_800CD08C(arg0->unk70_25 - 1, pos);
+    pos[1] = arg0->position[1];
+    func_808001E8_chhotfloorsmoke(arg0, pos);
+    func_80101FDC(arg0, 2);
+    arg0->unk58 = duration;
 }
 
-void func_808001E8_chhotfloorsmoke(actor, pos) Actor *actor;
-s32 pos;
+void func_808001E8_chhotfloorsmoke(Actor* arg0, f32 arg1[3])
 {
-    f32 low_pos[3];
-    f32 high_pos[3];
+    f32 end[3];
+    f32 start[3];
 
-    // Only emit smoke when the point is on screen.
-    if (func_800E3E8C(pos, 500.0f)) {
-        ml_vec3f_copy(low_pos, pos);
-        low_pos[1] -= 400.0f;
-        ml_vec3f_copy(high_pos, pos);
-        high_pos[1] -= 20.0f;
-        func_800BABB8(0, high_pos, low_pos, 1.0f,
-                      actor->unk6C_0 == 2 ? D_80800350_chhotfloorsmoke
-                                          : D_80800318_chhotfloorsmoke);
+    if (func_800E3E8C(arg1, 500.0f)) {
+        ml_vec3f_copy(end, arg1);
+        end[1] -= 400.0f;
+        ml_vec3f_copy(start, arg1);
+        start[1] -= 20.0f;
+        func_800BABB8(0, start, end, 1.0f, (arg0->unk6C_0 == 2) ? D_80800350_chhotfloorsmoke : D_80800318_chhotfloorsmoke);
     }
-    if (actor->unk64_20 && !flag_getValue(0x66F)) {
-        _subaddieaudioquick_entrypoint_2(actor, pos, D_80800388_chhotfloorsmoke);
+    if (arg0->unk64_20 && !flag_getValue(FLAG2_66F_UNK)) {
+        _subaddieaudioquick_entrypoint_2(arg0, arg1, D_80800388_chhotfloorsmoke);
     }
 }
-
-extern void func_80105834();
-extern void func_8010A730();
-extern void func_80107C2C();
-int D_808002D0_chhotfloorsmoke[18] = {0x1B30326,
-                                      0x1,
-                                      0x0,
-                                      (u32) func_80800090_chhotfloorsmoke,
-                                      (u32) func_80105834,
-                                      (u32) func_8010A730,
-                                      0x7D00000,
-                                      0x0,
-                                      0x0,
-                                      0x1,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_8080000C_chhotfloorsmoke,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFF9FE,
-                                      0x0,
-                                      0x0};
-u8 D_80800318_chhotfloorsmoke[56] = {
-    0xC, 0x10, 0x0, 0x1D, 0x9, 0xDD, 0x0, 0x2D, 0x3,  0xE8, 0x4, 0xB0, 0x0, 0xB,
-    0x0, 0x0,  0x0, 0x14, 0x0, 0x0,  0x0, 0x0,  0x60, 0x2,  0x0, 0x22, 0x0, 0x99,
-    0x1, 0x0,  0x3, 0x0,  0x3, 0x80, 0x0, 0x15, 0x0,  0x0,  0x0, 0x99, 0x0, 0x2A,
-    0x0, 0x0,  0x0, 0xA,  0x1, 0x0,  0x1, 0x80, 0x0,  0xF,  0x0, 0x0,  0x0, 0x0};
-u8 D_80800350_chhotfloorsmoke[56] = {
-    0x4, 0x10, 0x0, 0x1D, 0x9, 0xDD, 0x0, 0x2D, 0x0,  0x64, 0x0, 0xC8, 0x0, 0xB,
-    0x0, 0x0,  0x0, 0x14, 0x0, 0x0,  0x0, 0x0,  0x80, 0x2,  0x0, 0x22, 0x0, 0x99,
-    0x1, 0x0,  0x3, 0x0,  0x3, 0x80, 0x0, 0x15, 0x0,  0x0,  0x0, 0x99, 0x0, 0x2A,
-    0x0, 0x0,  0x0, 0xA,  0x1, 0x0,  0x1, 0x80, 0x0,  0xF,  0x0, 0x0,  0x0, 0x0};
-u8 D_80800388_chhotfloorsmoke[40] = {0x0, 0x13, 0x4, 0xDC, 0x0, 0xD,  0x1, 0x0,  0x1, 0x4C,
-                                     0x0, 0x15, 0x0, 0x0,  0x0, 0x80, 0x0, 0x66, 0x0, 0x1,
-                                     0x1, 0xF4, 0x9, 0xC4, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0,
-                                     0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};

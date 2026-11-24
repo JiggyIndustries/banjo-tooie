@@ -1,52 +1,39 @@
-// Glow map-mesh effect: pulses the mesh's vertex brightness between 0.3 and 1.0 at a rate
-// from the mesh id.
-#include "common.h"
+#include "id/glow.h"
 
-extern f32 time_getDelta(void);
-extern void _idglow_entrypoint_0(void);
-
-// Kernel: scales vertex colour RGB by the level.
-void idglow_entrypoint_0(s32 param_0, Vtx *src, Vtx *dst, s32 count, f32 *state)
+void idglow_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdGlow* glow)
 {
-    Vtx *end;
-    f32 level;
-    level = *state;
-    end = src + count;
-    for (; src < end; src++, dst++) {
-        dst->v.cn[0] = src->v.cn[0] * level;
-        dst->v.cn[1] = src->v.cn[1] * level;
-        dst->v.cn[2] = src->v.cn[2] * level;
+    Vtx* end;
+    f32 brightness;
+
+    brightness = glow->brightness;
+    for (end = src + count; src < end; src++, dst++) {
+        dst->v.cn[0] = (u32)src->v.cn[0] * brightness;
+        dst->v.cn[1] = (u32)src->v.cn[1] * brightness;
+        dst->v.cn[2] = (u32)src->v.cn[2] * brightness;
     }
 }
 
-void idglow_entrypoint_1(s32 arg0)
+void idglow_entrypoint_1(s32 arg0) 
 {
 }
-
-// Init: level 0.5, speed (param + 1) * 0.01.
-int idglow_entrypoint_2(f32 *state, s32 mesh_param, s32 param_2, s32 param_3)
+void idglow_entrypoint_2(IdGlow* glow, s32 speed, s32 arg2, s32 arg3)
 {
-    float tmp;
-    f32 speed;
-    // Matching: tmp is reused for two different values.
-    tmp = mesh_param + 1.0f;
-    speed = tmp;
-    tmp = 0.009999999776;
-    speed *= tmp;
-    state[0] = 0.5f;
-    state[1] = speed;
+    glow->brightness = 0.5f;
+    glow->speed = (speed + 1.0f) * 0.01f;
 }
 
-// Bounces the level between 0.3 and 1.0, then runs the kernel.
-void idglow_entrypoint_3(f32 *state, void *param_1, void *param_2)
+void idglow_entrypoint_3(IdGlow* glow, s32 arg1, s32 arg2)
 {
-    state[0] += state[1] * time_getDelta();
-    if (state[0] >= 1.0f) {
-        state[0] = 1.0f;
-        state[1] = -state[1];
-    } else if (state[0] < 0.3000000119f) {
-        state[0] = 0.3000000119f;
-        state[1] = -state[1];
+    f32 dt;
+
+    dt = time_getDelta();
+    glow->brightness += glow->speed * dt;
+    if (glow->brightness >= 1.0f) {
+        glow->brightness = 1.0f;
+        glow->speed = -glow->speed;
+    } else if (glow->brightness < 0.3f) {
+        glow->brightness = 0.3f;
+        glow->speed = -glow->speed;
     }
-    _glid_entrypoint_0(param_1, param_2, _idglow_entrypoint_0, state);
+    _glid_entrypoint_0(arg1, arg2, _idglow_entrypoint_0, glow);
 }

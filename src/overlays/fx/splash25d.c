@@ -1,46 +1,35 @@
-// "2.5D" water splash preset: snaps a position to the water surface, moves it 20 units towards the
-// camera and spawns a camera-facing splash sprite (emitter slot 4).
-#include "common.h"
+#include "fx/splash25d.h"
 
-extern void ml_vec3f_set_length(f32 *, f32);
-extern void func_800BABB8(s32, f32 *, s32, f32, void *);
-extern u8 D_80800110_fxsplash25d[];
-int func_8080002C_fxsplash25d();
+s32 func_8080002C_fxsplash25d(f32*);
 
-s32 fxsplash25d_entrypoint_0(void)
+s32 D_80800110_fxsplash25d[12] = {0x1D0639, 0x20FFFF, 0xFEFF0015, 199, 0x180000, 6582, 0x19B6002B, 0xB300B3, 0x2300CC, 0, 0, 0};
+
+void fxsplash25d_entrypoint_0(f32* arg0)
 {
-    s32 out;
-    out = func_8080002C_fxsplash25d();
-    func_800BA22C(out, 1);
+    func_800BA22C(func_8080002C_fxsplash25d(arg0), 1);
 }
 
-int func_8080002C_fxsplash25d(pos)
-f32 *pos;
+s32 func_8080002C_fxsplash25d(f32* arg0)
 {
-    f32 to_camera[3];
-    f32 cam_pos[3];
-    f32 splash_pos[3];
-    f32 surface_y;
-    s32 emitter;
-    s32 surface;
+    f32 sp44[3];
+    f32 sp38[3];
+    f32 sp2C[3];
+    f32 sp28;
+    s32 temp_v0;
+    s32 sp20;
 
-    ml_vec3f_copy(splash_pos, pos);
-    func_800FB350(splash_pos, &surface, &surface_y);
-    splash_pos[1] = surface_y + 14.0f;
-    func_800E3980(cam_pos);
-    ml_getdiff_vec3f(to_camera, cam_pos, splash_pos);
-    to_camera[1] = 0.0f;
-    // Move the splash 20 units towards the camera.
-    ml_vec3f_set_length(to_camera, 20.0f);
-    ml_vec3f_add(splash_pos, to_camera);
-    emitter = func_800B5BE4(4);
-    if (surface)
-        func_800BA660(emitter, surface, (s16) splash_pos[1]);
-    func_800BABB8(emitter, splash_pos, 0, 1.0f, D_80800110_fxsplash25d);
+    ml_vec3f_copy(sp2C, arg0);
+    func_800FB350(sp2C, &sp20, &sp28);
+    sp2C[1] = sp28 + 14.0f;
+    func_800E3980(sp38);
+    ml_getdiff_vec3f(sp44, sp38, sp2C);
+    sp44[1] = 0.0f;
+    ml_vec3f_set_length(sp44, 20.0f);
+    ml_vec3f_add(sp2C, sp44);
+    temp_v0 = func_800B5BE4(4);
+    if (sp20 != 0)
+    {
+        func_800BA660(temp_v0, sp20, sp2C[1]);
+    }
+    return func_800BABB8(temp_v0, sp2C, NULL, 1.0f, D_80800110_fxsplash25d);
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; values taken from the ROM.
-u8 D_80800110_fxsplash25d[48] = {
-    0x0, 0x1D, 0x6, 0x39, 0x0, 0x20, 0xFF, 0xFF, 0xFE, 0xFF, 0x0, 0x15, 0x0, 0x0,  0x0, 0xC7,
-    0x0, 0x18, 0x0, 0x0,  0x0, 0x0,  0x19, 0xB6, 0x19, 0xB6, 0x0, 0x2B, 0x0, 0xB3, 0x0, 0xB3,
-    0x0, 0x23, 0x0, 0xCC, 0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};

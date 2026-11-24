@@ -1,82 +1,50 @@
-// Jamjars, the silo move teacher on Isle o' Hags: a wrapper around the shared mole logic
-// (su/mole.c). Dialog message 0x2F with answer 3 also refills this silo's ammo item.
-#include "common.h"
+#include "ch/mole.h"
 
-typedef union OverworldMoleEvent {
-    s32 word;
-    s16 half[2];
-} OverworldMoleEvent;
-extern s32 D_808001E0_chmole_overworld[];
-extern u8 D_80800190_chmole_overworld[];
-extern void _sumole_entrypoint_4(s32, void *);
-extern int D_808001F0_chmole_overworld[];
+void func_80800160_chmole_overworld(Actor* arg0);
+void func_808000F4_chmole_overworld(Actor* arg0);
+s32 func_80800000_chmole_overworld(Actor* arg0, s32 eventId, s32 arg2);
 
-// Message 0x2F with answer 3 refills this silo's ammo item to capacity.
-s32 func_80800000_chmole_overworld(Actor *actor, s32 message, OverworldMoleEvent event)
+MoveData D_80800190_chmole_overworld = {1, 0xDB8, 3499, 0xDAC, 44, 0xFF, 0x2D, 1, 0};
+s32 D_808001A0_chmole_overworld[16] = {1, 0xDB90DAD, 0xDAE2DFF, 0x6E0200, 1, 0xDBA0DAF,
+    0xDB02EFF, 0x13B0300, 1, 0xDBB0DB1, 0xDB22FFF, 0xC80400, 1, 0xD4B, 0x18FF, 0x550B00};
+s32 D_808001E0_chmole_overworld[4] = {65, 67, 68, 66};
+ActorData D_808001F0_chmole_overworld = {746, 785, 0, 1, NULL, func_80800160_chmole_overworld, NULL, func_8010A730, 0x1F4,
+    0, 0.0f, 0, 0, {{8, 4}}, NULL, NULL, 0, 0, func_808000F4_chmole_overworld, func_80107C2C,
+    {{-32768, 8706}}, func_80800000_chmole_overworld, 0, 0};
+
+s32 func_80800000_chmole_overworld(Actor* arg0, s32 eventId, s32 arg2)
 {
-    switch (message) {
-        case 0x2F:
-            if (event.half[1] == 3) {
-                inventory_addValue(D_808001E0_chmole_overworld[(s32) actor->unk54],
-                              func_800D1A6C(D_808001E0_chmole_overworld[(s32) actor->unk54]) -
-                                  inventory_getValue(D_808001E0_chmole_overworld[(s32) actor->unk54]));
-                break;
-            }
-            return _sumole_entrypoint_3(actor, message, event.word,
-                                        D_80800190_chmole_overworld);
-        default:
-            return _sumole_entrypoint_3(actor, message, event.word,
-                                        D_80800190_chmole_overworld);
+    switch (eventId)
+    {
+    case 0x2F:
+    {
+        if (((s16*)&arg2)[1] == 3)
+        {
+            inventory_addValue(D_808001E0_chmole_overworld[(s32)arg0->unk54], func_800D1A6C(D_808001E0_chmole_overworld[(s32)arg0->unk54]) - inventory_getValue(D_808001E0_chmole_overworld[(s32)arg0->unk54]));
+            break;
+        }
+        _sumole_entrypoint_3(arg0, eventId, (s32)arg2, &D_80800190_chmole_overworld);
+        return;
+    }
+    default:
+        _sumole_entrypoint_3(arg0, eventId, (s32)arg2, &D_80800190_chmole_overworld);
+        return;
     }
     return 1;
 }
 
-// Init: variant - 0x32 selects the move slot.
-void func_808000F4_chmole_overworld(Actor *actor)
+void func_808000F4_chmole_overworld(Actor* arg0) 
 {
-    _sumole_entrypoint_0(actor, 0);
-    actor->unk74_7 = actor->unk74_7 - 0x32;
-    actor->unk54 = actor->unk74_7;
+    _sumole_entrypoint_0(arg0, 0);
+    arg0->unk74_7 = arg0->unk74_7 - 0x32;
+    arg0->unk54 = arg0->unk74_7;
 }
 
-void func_80800160_chmole_overworld(s32 actor)
-{
-    _sumole_entrypoint_4(actor, (s32 *) D_80800190_chmole_overworld);
+void func_80800160_chmole_overworld(Actor* arg0) {
+    _sumole_entrypoint_4(arg0, &D_80800190_chmole_overworld);
 }
 
-int chmole_overworld_entrypoint_0()
+ActorData* chmole_overworld_entrypoint_0()
 {
-    return (int) &D_808001F0_chmole_overworld;
+    return &D_808001F0_chmole_overworld;
 }
-
-// TU-NOTE: the overlay .data is defined in C; its tables point to functions of this file, and IDO
-// schedules some of them differently unless the tables are in the same unit. Values are from the ROM.
-extern void func_8010A730();
-extern void func_80107C2C();
-u8 D_80800190_chmole_overworld[80] = {
-    0x0, 0x0, 0x0, 0x1, 0xD, 0xB8, 0xD, 0xAB, 0xD, 0xAC, 0x2C, 0xFF, 0x0, 0x2D, 0x1, 0x0,
-    0x0, 0x0, 0x0, 0x1, 0xD, 0xB9, 0xD, 0xAD, 0xD, 0xAE, 0x2D, 0xFF, 0x0, 0x6E, 0x2, 0x0,
-    0x0, 0x0, 0x0, 0x1, 0xD, 0xBA, 0xD, 0xAF, 0xD, 0xB0, 0x2E, 0xFF, 0x1, 0x3B, 0x3, 0x0,
-    0x0, 0x0, 0x0, 0x1, 0xD, 0xBB, 0xD, 0xB1, 0xD, 0xB2, 0x2F, 0xFF, 0x0, 0xC8, 0x4, 0x0,
-    0x0, 0x0, 0x0, 0x1, 0x0, 0x0,  0xD, 0x4B, 0x0, 0x0,  0x18, 0xFF, 0x0, 0x55, 0xB, 0x0};
-s32 D_808001E0_chmole_overworld[4] = {0x41, 0x43, 0x44, 0x42};
-int D_808001F0_chmole_overworld[20] = {0x2EA0311,
-                                       0x1,
-                                       0x0,
-                                       (u32) func_80800160_chmole_overworld,
-                                       0x0,
-                                       (u32) func_8010A730,
-                                       0x1F40000,
-                                       0x0,
-                                       0x0,
-                                       0x80004,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_808000F4_chmole_overworld,
-                                       (u32) func_80107C2C,
-                                       -0x7FFFDDFE,
-                                       (u32) func_80800000_chmole_overworld,
-                                       0x0,
-                                       0x0,
-                                       0x0};

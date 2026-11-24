@@ -1,27 +1,5 @@
-// This seems to be a per-object light set: a distance-sorted heap block of light entries that can
-// gather nearby scene lights with falloff, add the global light, be copied and defragmented.
-#include "common.h"
-void func_800B38C8();
+#include "core2/1E8CC00.h"
 
-extern void *heap_alloc(u32);
-// Light set: a heap block with the ambient color at +0, a cursor and an end pointer,
-// followed by 0x1C-byte entries {f32 dir[3], s32 color[3], f32 distance} sorted by
-// distance. The structs below are views of it.
-struct Actor_800B3310 {
-    u8 pad_0[0xC]; // ambient color
-    s32 capacity;
-    void *cursor;
-    void *end;
-};
-typedef struct {
-    u8 pad_0[0x18];
-    f32 distance;
-} LocalEntry;
-typedef struct {
-    u8 pad_0[0x10];
-    LocalEntry *cursor, *end;
-    LocalEntry entries[1];
-} LocalBuffer;
 typedef struct {
     f32 dir[3];
     s32 color[3];
@@ -33,83 +11,70 @@ typedef struct {
     s32 pad_14;
     LightB3494 entries[1];
 } CollectionB3494;
-extern void *func_800C8760(s32, s32);
-extern void *func_800C878C(void *, s32, s32);
-extern void func_800C8800(void *, f32 *);
-extern void func_800C8898(void *, f32 *);
-extern void func_800C8900(void *, s32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void ml_vec3i_copy();
-extern f32 ml_vec3f_magnitude(f32 *);
-typedef struct {
-    u8 pad_0[0x1C];
-} local_entry;
-typedef struct {
-    u8 pad_0[0x10];
-    local_entry *cursor;
-    local_entry *end;
-    local_entry entries[1];
-} local_type;
-extern void *defrag(void *);
-int func_800B3784();
 
-// Light set alloc/free, sorted insert, gather nearby lights, global light, copy, count, ambient.
-// Allocates a light set with room for capacity entries; ambient starts as the global one.
-struct Actor_800B3310 *func_800B3310(s32 capacity)
+Unk800B3310* func_800B3310(s32 count)
 {
-    struct Actor_800B3310 *set;
+    Unk800B3310* self;
 
-    set = heap_alloc(capacity * 0x1C + 0x18);
-    func_800B38C8(set);
-    set->cursor = (void *) ((u8 *) set + 0x18);
-    set->end = (void *) ((u8 *) set->cursor + capacity * 0x1C);
-    set->capacity = capacity;
-    return set;
+    self = heap_alloc(count * sizeof(Unk800B3310Entry) + sizeof(Unk800B3310));
+    func_800B38C8(self);
+    self->end = self->entries;
+    self->limit = self->end + count;
+    self->unkC = count;
+    return self;
 }
 
-void func_800B3370(void *set)
+void func_800B3370(Unk800B3310* self)
 {
-    heap_free(set);
+    heap_free(self);
 }
 
-// Reserves the slot for an entry at the given distance, keeping the set sorted by
-// distance. Farther entries move up; the farthest is dropped when the set is full.
-// Returns 0 if there is no room.
-LocalEntry *func_800B3390(LocalBuffer *set, f32 distance)
+Unk800B3310Entry* func_800B3390(Unk800B3310* self, f32 arg1)
 {
-    LocalEntry *entry;
-    s32 *dst;
-    s32 *src;
-    s32 bytes;
-    entry = (LocalEntry *) ((u8 *) set + 0x18);
-    for (; entry < set->cursor; entry++) {
-        if (distance < entry->distance)
+    Unk800B3310Entry* entry;
+    s32 size;
+    s32* dst;
+    s32* src;
+
+    for (entry = self->entries; entry < self->end; entry++)
+    {
+        if (arg1 < entry->unk18)
+        {
             break;
+        }
     }
-    if (entry == set->cursor) {
-        if (set->cursor < set->end) {
-            set->cursor = set->cursor + 1;
+    if (entry == self->end)
+    {
+        if (self->end < self->limit)
+        {
+            self->end++;
             return entry;
         }
-        return 0;
+        return NULL;
     }
-    if (set->cursor == set->end)
-        set->cursor--;
-    dst = (s32 *) (set->cursor + 1);
-    bytes = (set->cursor - entry) * sizeof(LocalEntry);
+    if (self->end == self->limit)
+    {
+        self->end--;
+    }
+    dst = (s32*)(self->end + 1);
+    size = (self->end - entry) * sizeof(Unk800B3310Entry);
+    src = (s32*)self->end;
     dst--;
-    src = (s32 *) set->cursor - 1;
-    while (bytes > 0) {
-        *dst-- = *src--;
-        bytes -= 4;
+    src--;
+    while (size > 0)
+    {
+        *dst = *src;
+        dst--;
+        src--;
+        size -= 4;
     }
-    set->cursor++;
+    self->end++;
     return entry;
 }
 
 // Adds the scene lights within range of pos: unit direction, color faded between the
 // inner and outer radius.
-void func_800B3494(CollectionB3494 *set, f32 *pos, f32 range)
+s32 func_800B3494(Unk800B3310* set, f32* pos, f32 range)
 {
     f32 dist, scale;
     void *light;
@@ -119,7 +84,7 @@ void func_800B3494(CollectionB3494 *set, f32 *pos, f32 range)
     f32 radii[3]; // inner radius, outer radius, falloff factor
     s32 light_color[3];
     s32 i;
-    set->cursor = set->entries;
+    ((CollectionB3494 *)set)->cursor = ((CollectionB3494 *)set)->entries;
     for (light = func_800C8760(0, 1); light; light = func_800C878C(light, 0, 1)) {
         func_800C8800(light, light_pos);
         func_800C8898(light, radii);
@@ -127,7 +92,7 @@ void func_800B3494(CollectionB3494 *set, f32 *pos, f32 range)
         dist = ml_vec3f_magnitude(delta);
         if (dist >= radii[1] + range)
             continue;
-        slot = func_800B3390(set, dist);
+        slot = func_800B3390(((CollectionB3494 *)set), dist);
         if (!slot)
             continue;
         slot->distance = dist;
@@ -145,103 +110,89 @@ void func_800B3494(CollectionB3494 *set, f32 *pos, f32 range)
                 slot->color[i] = light_color[i] * scale;
         }
     }
-    func_800B3784(set);
+    func_800B3784(((CollectionB3494 *)set));
 }
 
-// Appends an entry; returns 1 on success, 0 if the set is full.
-int func_800B36C0(s32 *set, s32 dir, s32 *color, f32 distance)
+s32 func_800B36C0(Unk800B3310* self, f32* position, s32* color, f32 arg3)
 {
-    s32 cursor = set[4];
-    if ((u32) cursor < (u32) set[5]) {
-        ml_vec3f_copy((void *) cursor, dir);
-        ml_vec3i_copy((void *) ((u32) set[4] + 0xC), color);
-        *(f32 *) ((u32) set[4] + 0x18) = distance;
-        set[4] += 0x1C;
+    if (self->end < self->limit)
+    {
+        ml_vec3f_copy(self->end->position, position);
+        ml_vec3i_copy(self->end->unkC, color);
+        self->end->unk18 = arg3;
+        self->end++;
         return 1;
     }
     return 0;
 }
 
-// Adds the global directional light with distance 500.0.
-int func_800B3748(s32 set)
+void func_800B3748(Unk800B3310* self)
 {
-    f32 dir[3];
-    f32 color[3];
-    func_800C8960(color, dir);
-    func_800B36C0(set, dir, color, 5e+02f);
+    f32 position[3];
+    s32 color[3];
+
+    func_800C8960(color, position);
+    func_800B36C0(self, position, color, 500.0f);
 }
 
-// Returns the number of entries.
-int func_800B3784(set)
-s32 *set;
+s32 func_800B3784(Unk800B3310* self)
 {
-    return (set[4] - (s32) set - 0x18) / 0x1C;
+    return self->end - self->entries;
 }
 
-// Returns the first entry and the end (cursor) of the entries.
-int func_800B37A4(s32 set[5], s32 *out_first, s32 *out_end)
+void func_800B37A4(Unk800B3310* self, Unk800B3310Entry** begin, Unk800B3310Entry** end)
 {
-    out_first[0] = (s32 *) ((s8 *) set + 0x18);
-    out_end[0] = *(s32 *) ((s8 *) set + 0x10);
+    *begin = self->entries;
+    *end = self->end;
 }
 
-int func_800B37B8(s32 src, s32 dst)
+void func_800B37B8(Unk800B3310* self, s32* arg1)
 {
-    // Matching: the "| 0" operands are needed for the match.
-    ml_vec3i_copy(dst | 0, src | 0);
+    ml_vec3i_copy(arg1, self->unk0);
 }
 
-// Copies the entries of src that fit, and its ambient color, into dst.
-void func_800B37E4(u8 *dst, u8 *src)
+void func_800B37E4(Unk800B3310* self, Unk800B3310* other)
 {
-    u8 *entry;
-    *(u32 *) (dst + 0x10) = (u32) (dst + 0x18);
-    entry = src + 0x18;
-    if ((u32) entry < *(u32 *) (src + 0x10)) {
-        if (*(u32 *) (dst + 0x10) < *(u32 *) (dst + 0x14)) {
-            do {
-                aligned4_memcpy(*(u32 *) (dst + 0x10), (u32) entry, 0x1C);
-                entry += 0x1C;
-                *(u32 *) (dst + 0x10) += 0x1C;
-            } while (((u32) entry < *(u32 *) (src + 0x10)) &&
-                     (*(u32 *) (dst + 0x10) < *(u32 *) (dst + 0x14)));
-        }
+    Unk800B3310Entry* entry;
+
+    self->end = self->entries;
+    for (entry = other->entries; entry < other->end && self->end < self->limit; entry++)
+    {
+        aligned4_memcpy(self->end, entry, sizeof(Unk800B3310Entry));
+        self->end++;
     }
-    ml_vec3i_copy(dst, src);
+    ml_vec3i_copy(self->unk0, other->unk0);
 }
 
-// Limits the set to count entries by moving the end pointer.
-int func_800B388C(s32 *set, s32 count)
+void func_800B388C(Unk800B3310* self, s32 count)
 {
-    set[5] = (s32) ((u8 *) set + (count * 7) * 4) + 0x18;
+    self->limit = self->entries + count;
 }
 
-// Sets the ambient color of a set.
-void func_800B38A8()
+void func_800B38A8(Unk800B3310* self, s32* arg1)
 {
-    ml_vec3i_copy();
+    ml_vec3i_copy(self->unk0, arg1);
 }
 
-// Sets the ambient color of a set to the global ambient light.
-void func_800B38C8()
+void func_800B38C8(Unk800B3310* self)
 {
-    func_800C87B8();
+    func_800C87B8(self->unk0);
 }
 
-// Defrag with pointer re-basing.
-// Defragments the set's heap block and fixes the pointers if it moved.
-local_type *func_800B38E8(local_type *set)
+Unk800B3310* func_800B38E8(Unk800B3310* self)
 {
     s32 used;
     s32 capacity;
-    local_type *moved;
-    used = set->cursor - set->entries;
-    capacity = set->end - set->entries;
-    moved = defrag(set);
-    if (moved != set) {
-        set = moved;
-        set->cursor = used + set->entries;
-        set->end = capacity + set->entries;
+    Unk800B3310* new;
+
+    used = self->end - self->entries;
+    capacity = self->limit - self->entries;
+    new = defrag(self);
+    if (new != self)
+    {
+        self = new;
+        self->end = used + self->entries;
+        self->limit = capacity + self->entries;
     }
-    return set;
+    return self;
 }

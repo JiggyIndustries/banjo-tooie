@@ -1,202 +1,163 @@
-// Actor fade and tint: get/set alpha, request fade-in/out (or out and delete), per-frame fade
-// update (fixed step or timed), and set/get the RGB tint, including from the ambient colour.
 #include "su/baddiefade.h"
 
-// TU-NOTE: the .data of this overlay is defined in C here; values come from the ROM.
-typedef struct {
-    u8 pad_0[0x74];
-    u32 unk_74 : 27;
-    u32 timed : 1; // fade runs over a duration instead of a fixed step
-    u32 unk_74b : 4;
-} FadeFlags49;
-extern f32 time_getDelta(void);
-typedef struct {
-    u8 pad[0x70];
-    u32 pad70 : 29;
-    u32 flag : 1;
-    u32 rest : 2;
-} FadeS;
-extern void func_800F2F20();
-extern void func_800F2F3C();
-extern void ml_vec3i_assign_value();
-extern void func_800C87DC();
-int func_80800450_subaddiefade();
+void func_80800450_subaddiefade(s32* dst, s32* src);
 
-// Returns the actor's alpha.
-subaddiefade_entrypoint_0(u8 *actor)
+s32 subaddiefade_entrypoint_0(Actor* actor)
 {
-    return actor[0x9B];
+    return actor->alpha;
 }
 
-// Sets alpha and cancels any running fade.
-void subaddiefade_entrypoint_1(u8 *actor, unsigned int alpha)
+void subaddiefade_entrypoint_1(Actor* actor, s32 alpha)
 {
-    actor[0x9B] = alpha;
-    actor[0x79] &= ~3U;
+    actor->alpha = alpha;
+    actor->unk79_0 = 0;
 }
 
-// Starts a fade-in from alpha 0.
-void subaddiefade_entrypoint_2(u8 *actor)
+void subaddiefade_entrypoint_2(Actor* actor)
 {
-    actor[0x9B] = 0;
-    actor[0x79] = (actor[0x79] & 0xFFFC) | 1;
+    actor->alpha = 0;
+    actor->unk79_0 = 1;
 }
 
-// Starts a fade-out and deletes the actor at alpha 0.
-void subaddiefade_entrypoint_3(u8 *actor)
+void subaddiefade_entrypoint_3(Actor* actor)
 {
-    actor[0x79] = (actor[0x79] & 0xFFFC) | 2;
+    actor->unk79_0 = 2;
 }
 
-// Starts a fade-in from the current alpha.
-void subaddiefade_entrypoint_4(u8 *actor)
+void subaddiefade_entrypoint_4(Actor* actor)
 {
-    actor[0x79] = (actor[0x79] & 0xFFFC) | 1;
+    actor->unk79_0 = 1;
 }
 
-// Starts a fade-out without deleting the actor.
-void subaddiefade_entrypoint_5(u8 *actor)
+void subaddiefade_entrypoint_5(Actor* actor)
 {
-    // Matching: the 0xFFFFu mask is needed for the match.
-    actor[121] = (actor[121] & 0xFFFFu) | 3;
+    actor->unk79_0 = 3;
 }
 
-// Adds delta to alpha, clamped to 0..255.
-void subaddiefade_entrypoint_6(u8 *actor, s32 delta)
+void subaddiefade_entrypoint_6(Actor* actor, s32 delta)
 {
-    s32 sum = actor[0x9B] + delta;
-    // Matching: the repeated clamp expression is needed for the match.
-    actor[0x9B] =
-        (((sum > 0xFF) ? 0xFF : sum) < 0) ? 0 : ((sum > 0xFF) ? 0xFF : sum);
+    s32 alpha;
+
+    alpha = actor->alpha + delta;
+    actor->alpha = (((alpha > 255) ? 255 : alpha) < 0) ? 0 : ((alpha > 255) ? 255 : alpha);
 }
 
-// Per-frame fade update. Fade mode is in the low 2 bits at +0x78:
-// 1 = in, 2 = out and delete, 3 = out.
-// Timed mode: actorData[0] is the duration, actorData[1] the elapsed time.
-void subaddiefade_entrypoint_7(Actor *actor)
+void subaddiefade_entrypoint_7(Actor* actor)
 {
-    s32 new_alpha;
-    if (((FadeFlags49 *) actor)->timed) {
-        *(f32 *) &actor->actorData[1] += time_getDelta();
-        if (*(f32 *) &actor->actorData[0] < *(f32 *) &actor->actorData[1])
-            *(f32 *) &actor->actorData[1] = *(f32 *) &actor->actorData[0];
-        switch (*(u16 *) ((u8 *) actor + 0x78) & 3) {
+    if (actor->unk74_4) {
+        ((f32*)actor->actorData)[1] += time_getDelta();
+        if (((f32*)actor->actorData)[0] < ((f32*)actor->actorData)[1]) {
+            ((f32*)actor->actorData)[1] = ((f32*)actor->actorData)[0];
+        }
+        switch (actor->unk79_0) {
             case 1:
-                if (*(f32 *) &actor->actorData[0] != 0.0f)
-                    actor->alpha =
-                        (s32) ((*(f32 *) &actor->actorData[1] / *(f32 *) &actor->actorData[0]) *
-                               255.0f);
-                else
+                if (0.0f != ((f32*)actor->actorData)[0]) {
+                    actor->alpha = (s32)((((f32*)actor->actorData)[1] / ((f32*)actor->actorData)[0]) * 255.0f);
+                } else {
                     actor->alpha = 255;
-                if (actor->alpha == 255)
-                    *((u8 *) actor + 0x79) &= ~3;
+                }
+                if (actor->alpha == 255) {
+                    actor->unk79_0 = 0;
+                }
                 break;
             case 2:
-                if (*(f32 *) &actor->actorData[0] != 0.0f)
-                    actor->alpha =
-                        255 -
-                        (s32) ((*(f32 *) &actor->actorData[1] / *(f32 *) &actor->actorData[0]) *
-                               255.0f);
-                else
+                if (0.0f != ((f32*)actor->actorData)[0]) {
+                    actor->alpha = 255 - (s32)((((f32*)actor->actorData)[1] / ((f32*)actor->actorData)[0]) * 255.0f);
+                } else {
                     actor->alpha = 0;
-                if (actor->alpha == 0)
-                    *((u8 *) actor + 0x79) &= ~3;
+                }
+                if (actor->alpha == 0) {
+                    actor->unk79_0 = 0;
+                }
+                break;
         }
     } else {
-        switch (*(u16 *) ((u8 *) actor + 0x78) & 3) {
+        switch (actor->unk79_0) {
             case 1:
-                new_alpha = actor->alpha + 7;
-                if (new_alpha >= 256)
-                    actor->alpha = 255;
-                else
-                    actor->alpha = new_alpha;
-                if (actor->alpha == 255)
-                    *((u8 *) actor + 0x79) &= ~3;
+                actor->alpha = (actor->alpha + 7 > 255) ? 255 : actor->alpha + 7;
+                if (actor->alpha == 255) {
+                    actor->unk79_0 = 0;
+                }
                 break;
             case 2:
-                new_alpha = actor->alpha - 7;
-                if (new_alpha < 0)
-                    actor->alpha = 0;
-                else
-                    actor->alpha = new_alpha;
-                if (actor->alpha == 0 && !func_80107070(actor, 3))
-                    actor_mark_delete(actor);
+                actor->alpha = (actor->alpha - 7 < 0) ? 0 : actor->alpha - 7;
+                if (actor->alpha == 0) {
+                    if (!func_80107070(actor, 3)) {
+                        actor_mark_delete(actor);
+                    }
+                }
                 break;
             case 3:
-                new_alpha = actor->alpha - 7;
-                if (new_alpha < 0)
-                    actor->alpha = 0;
-                else
-                    actor->alpha = new_alpha;
-                if (actor->alpha == 0)
-                    *((u8 *) actor + 0x79) &= ~3;
+                actor->alpha = (actor->alpha - 7 < 0) ? 0 : actor->alpha - 7;
+                if (actor->alpha == 0) {
+                    actor->unk79_0 = 0;
+                }
+                break;
         }
     }
 }
 
-// Sets alpha, clamped to 0..255.
-void subaddiefade_entrypoint_8(u8 *actor, s32 alpha)
+void subaddiefade_entrypoint_8(Actor* actor, s32 alpha)
 {
-    s32 clamped;
-    clamped = ml_clamp_i(alpha, 0, 0xFF);
-    actor[0x9B] = (u8) clamped;
+    actor->alpha = ml_clamp_i(alpha, 0, 255);
 }
 
-s32 subaddiefade_entrypoint_9(s32 actor, s32 tint)
+void subaddiefade_entrypoint_9(Actor* actor, s32* color)
 {
-    // Matching: the extra copy is needed for the match.
-    s32 tint_copy = tint;
-    func_800F2EE0(tint_copy, actor + 0x98);
+    func_800F2EE0(color, &actor->unk98);
 }
 
-void subaddiefade_entrypoint_10(s32 actor, s32 tint)
+void subaddiefade_entrypoint_10(Actor* actor, s32* color)
 {
-    func_800F2EFC(tint, actor + 0x98);
+    func_800F2EFC(color, &actor->unk98);
 }
 
-void subaddiefade_entrypoint_11(FadeS *actor, f32 *color)
+void subaddiefade_entrypoint_11(Actor* actor, s32* color)
 {
-    f32 rgb[3];
-    if (actor->flag) {
-        func_80800450_subaddiefade(rgb);
-        func_800F2F20((u8 *) actor + 0x98, rgb);
+    s32 gray[3];
+
+    if (actor->unk70_2) {
+        func_80800450_subaddiefade(gray, color);
+        func_800F2F20(&actor->unk98, gray);
     } else {
-        func_800F2F20((u8 *) actor + 0x98, color);
+        func_800F2F20(&actor->unk98, color);
     }
 }
 
-s32 subaddiefade_entrypoint_12(Actor *actor)
+void subaddiefade_entrypoint_12(Actor* actor, s32 r, s32 g, s32 b)
 {
-    f32 rgb[3];
+    s32 color[3];
 
-    ml_vec3i_assign_value(rgb);
-    subaddiefade_entrypoint_11(actor, &rgb);
+    ml_vec3i_assign_value(color, r, g, b);
+    subaddiefade_entrypoint_11(actor, color);
 }
 
-void subaddiefade_entrypoint_13(FadeS *actor, f32 *color)
+void subaddiefade_entrypoint_13(Actor* actor, s32* color)
 {
-    f32 rgb[3];
-    if (actor->flag) {
-        func_80800450_subaddiefade(rgb);
-        func_800F2F20((u8 *) actor + 0x98, rgb);
+    s32 gray[3];
+
+    if (actor->unk70_2) {
+        func_80800450_subaddiefade(gray, color);
+        func_800F2F20(&actor->unk98, gray);
     } else {
-        func_800F2F3C((u8 *) actor + 0x98, color);
+        func_800F2F3C(&actor->unk98, color);
     }
 }
 
-// Writes the average of src to all three dst channels.
-int func_80800450_subaddiefade(dst, src)
-s32 dst[3];
-s32 src[3];
+void func_80800450_subaddiefade(s32* dst, s32* src)
 {
-    dst[2] = (dst[1] = (dst[0] = ((src[0] + src[1]) + src[2]) / 3.0f));
+    s32 gray;
+
+    gray = (src[0] + src[1] + src[2]) / 3.0f;
+    dst[0] = gray;
+    dst[1] = gray;
+    dst[2] = gray;
 }
 
-// Tints from the ambient colour.
-s32 subaddiefade_entrypoint_14(Actor *actor)
+void subaddiefade_entrypoint_14(Actor* actor)
 {
-    f32 rgb[3];
+    s32 color[3];
 
-    func_800C87DC(rgb);
-    subaddiefade_entrypoint_11(actor, &rgb);
+    func_800C87DC(color);
+    subaddiefade_entrypoint_11(actor, color);
 }

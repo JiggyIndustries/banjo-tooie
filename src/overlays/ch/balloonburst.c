@@ -1,10 +1,5 @@
-// Witchyworld Balloon Burst minigame: single-player and multiplayer controllers (dialogs, scoring,
-// results) and the balloon actor that rises, pops on egg hit and awards points by colour.
 #include "common.h"
 
-extern int D_80801C40_chballoonburst[];
-extern int D_80801C88_chballoonburst[];
-extern int D_80801CD0_chballoonburst[];
 extern void *actor_getAdditionalMem(Actor *, u32);
 extern s32 _subaddiedialog_entrypoint_11(Unk80132ED0 *, u32, u32, f32 *, u32);
 extern void func_800F82D4(s32, s32);
@@ -38,22 +33,15 @@ extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern f32 ml_normalizeAngle_f(f32);
 extern void func_80102FDC(Actor *, f32);
 extern void func_8010D930(s32, s32, void *, void *);
-extern void *D_80801D18_chballoonburst;
 extern s32 func_800BBCB8(f32 *, s32, f32, s32, s32 *);
-extern s32 D_80801D28_chballoonburst[];
 extern s32 func_800B53A4();
 extern void func_800BA22C();
 extern void func_800BA670();
 extern void func_800BABB8();
-extern s32 D_80801D5C_chballoonburst[];
-extern s32 D_80801D98_chballoonburst[];
-extern u8 D_80801DBC_chballoonburst[];
-extern u8 D_80801DF0_chballoonburst[];
 extern Actor *func_80106790();
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 extern f32 rand_f(void);
 extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern u8 D_80801DFC_chballoonburst[];
 void func_80800970_chballoonburst();
 void func_808011A8_chballoonburst();
 s32 func_80801254_chballoonburst();
@@ -68,24 +56,70 @@ void func_80800BE8_chballoonburst();
 void func_80801B6C_chballoonburst();
 extern void func_80105834(), func_80107C2C(), func_8010A730(), func_80800024_chballoonburst(),
     func_80800098_chballoonburst(), func_808008F0_chballoonburst();
+s32 func_80800A7C_chballoonburst();
+void func_80800790_chballoonburst();
+void func_80800704_chballoonburst();
+u32 func_8080066C_chballoonburst();
+void func_808003C4_chballoonburst();
+extern void func_801018A4();
+extern void func_80108ED0();
 
-// Minigame controllers (single-player and multiplayer): flow, dialogs, scoring, results, rewards.
-int *chballoonburst_entrypoint_0()
+void func_80800098_chballoonburst();
+void func_808008F0_chballoonburst();
+void func_80800024_chballoonburst();
+s32 func_808001FC_chballoonburst(Actor *actor, s32 event, s32 arg);
+void func_80800F4C_chballoonburst(Actor *actor);
+s32 func_808010D8_chballoonburst(s32 actor, s32 player);
+void func_80800EDC_chballoonburst(Actor *actor);
+s32 func_8080110C_chballoonburst(Actor *actor, s32 event, PairEventPayload payload);
+void func_808015D4_chballoonburst(Actor *actor);
+void func_8080154C_chballoonburst(Actor *actor);
+int func_808017A4_chballoonburst(Actor *actor, s32 event, u8 *arg);
+
+ActorData D_80801C40_chballoonburst = {689, 847, 0, 1, NULL, func_80800098_chballoonburst, func_80105834, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{64, 0}}, func_808008F0_chballoonburst, NULL, 0x54C, 0, func_80800024_chballoonburst,
+    func_80107C2C, {{-32768, 1538}}, func_808001FC_chballoonburst, 0, 0};
+ActorData D_80801C88_chballoonburst = {689, 1100, 0xFFFF, 1, NULL, func_80800F4C_chballoonburst, func_80105834, func_808010D8_chballoonburst,
+    0, 0, 0.0f, 0, 0, {{64, 1024}}, func_808008F0_chballoonburst, NULL, 0x54C, 0,
+    func_80800EDC_chballoonburst, func_80107C2C, {{-32768, 1026}}, func_8080110C_chballoonburst,
+    0, 0};
+ActorData D_80801CD0_chballoonburst = {690, 848, 0xFFFF, 1, NULL, func_808015D4_chballoonburst, func_80105834, func_801018A4,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080154C_chballoonburst,
+    func_80107C2C, {{-32736, 128}}, func_808017A4_chballoonburst, 0, 0};
+void *D_80801D18_chballoonburst = (void *) 0x001304FB;
+static u32 D_80801D18_chballoonburst_rest[3] = {0x180001, 0x7D01388, 0x0};
+s32 D_80801D28_chballoonburst[13] = {0x113001D, 0x9E20016, 0x10000015, 0xB3,    0x2B0133,
+                                         0x1990022, 0x4C0059,  0x260033,   0xE000A, 0x14002D,
+                                         0x4B005DC, 0x1BFF9C,  -0xC80000};
+s32 D_80801D5C_chballoonburst[15] = {0x1130016, 0x10000015, 0xCC,     0x2B0133,  0x1990022,
+                                         0x1000100, 0x660099,   0xE000A,  0x14002D,  0x4B005DC,
+                                         0x1BFF9C,  -0xC7FFD9,  0xC800C8, 0x1900190, 0x0};
+s32 D_80801D98_chballoonburst[9] = {0x1D09DD, 0x2B0200, 0x2800022, 0x3000380, 0x8000A00,
+                                        0x150000, 0x260019, 0x7,       0x0};
+u8 D_80801DBC_chballoonburst[52] = {
+        0x1,  0x13, 0x0,  0x1D, 0x9,  0xE5, 0x0,  0x1B, 0x0,  0xC8, 0x3,  0x20, 0x0,
+        0xB,  0x0,  0x78, 0x0,  0x8C, 0x0,  0x64, 0x0,  0x0,  0x0,  0x23, 0x0,  0x99,
+        0x0,  0x2B, 0x1,  0x33, 0x1,  0x66, 0x0,  0x15, 0x0,  0x0,  0x0,  0x8C, 0x0,
+        0x16, 0x12, 0x0,  0x0,  0x1E, 0xFF, 0xB0, 0xFF, 0xB0, 0x0,  0x0,  0x0,  0x0};
+u8 D_80801DF0_chballoonburst[12] = {0x0, 0x13, 0x3, 0xED, 0x0, 0x1,
+                                        0x3, 0xE8, 0x9, 0xC4, 0x0, 0x0};
+u8 D_80801DFC_chballoonburst[36] = {0x0, 0x13, 0x4,  0xFD, 0x0, 0xD,  0x0,  0xF3, 0x1,
+                                        0xC, 0x0,  0x15, 0x0,  0x0, 0x1,  0x33, 0x0,  0x33,
+                                        0x0, 0x1,  0x3,  0xE8, 0x9, 0xC4, 0x0,  0x0,  0x0,
+                                        0x0, 0x0,  0x0,  0x0,  0x0, 0x0,  0x0,  0x0,  0x0};
+
+ActorData* chballoonburst_entrypoint_0()
 {
     return &D_80801C40_chballoonburst;
 }
-
-int chballoonburst_entrypoint_1()
+ActorData* chballoonburst_entrypoint_1()
 {
-    return (int) &D_80801C88_chballoonburst;
+    return &D_80801C88_chballoonburst;
 }
-
-// Balloon actor: rise and spin, colour-dependent lifetime, pop on egg hit, score points and particles.
-int chballoonburst_entrypoint_2(void)
+ActorData* chballoonburst_entrypoint_2()
 {
-    return (int) &D_80801CD0_chballoonburst;
+    return &D_80801CD0_chballoonburst;
 }
-
 void func_80800024_chballoonburst(actor) Actor *actor;
 {
     u8 *state;
@@ -104,8 +138,6 @@ void func_80800024_chballoonburst(actor) Actor *actor;
         _susubgame_entrypoint_11(0);
     }
 }
-
-s32 func_80800A7C_chballoonburst();
 
 // Single-player controller update: waits for the intro, then the end dialogs.
 void func_80800098_chballoonburst(actor) Actor *actor;
@@ -141,14 +173,6 @@ void func_80800098_chballoonburst(actor) Actor *actor;
             break;
     }
 }
-
-void func_80800790_chballoonburst();
-
-void func_80800704_chballoonburst();
-
-u32 func_8080066C_chballoonburst();
-
-void func_808003C4_chballoonburst();
 
 s32 func_808001FC_chballoonburst(Actor *actor, s32 event, s32 arg)
 {
@@ -788,7 +812,7 @@ default:
     return 1;
     }
 
-    void func_80801948_chballoonburst(actor) Actor *actor;
+void func_80801948_chballoonburst(actor) Actor *actor;
     {
         func_8010D930(1, (*(s32 *) ((u8 *) actor + 0x70)) & 1, (u8 *) actor + 4,
                       &D_80801D18_chballoonburst);
@@ -805,7 +829,7 @@ default:
         func_80801A50_chballoonburst(actor, 0x773, 2);
     }
 
-    void func_80801A10_chballoonburst(actor) s32 actor;
+void func_80801A10_chballoonburst(actor) s32 actor;
     {
         int pos;
         // Matching: `^ 0` below only exists to match.
@@ -814,7 +838,7 @@ default:
                       &D_80801D28_chballoonburst);
     }
 
-    void func_80801A50_chballoonburst(actor, unk_1, unk_2) s32 actor;
+void func_80801A50_chballoonburst(actor, unk_1, unk_2) s32 actor;
     s32 unk_1;
     s32 unk_2;
     {
@@ -831,13 +855,13 @@ default:
         func_800BA22C(handle_copy, unk_2);
     }
 
-    void func_80801ABC_chballoonburst(actor) s32 actor;
+void func_80801ABC_chballoonburst(actor) s32 actor;
     {
         func_800BBCB8(actor + 4, 0, *((f32 *) ((actor ^ 0) + 0x38)), 1,
                       &D_80801D98_chballoonburst);
     }
 
-    void func_80801AFC_chballoonburst(actor) Actor *actor;
+void func_80801AFC_chballoonburst(actor) Actor *actor;
     {
         if (actor->unk64_20) {
             func_800BBCB8(actor->position, 0, actor->scale, 0xE, D_80801DBC_chballoonburst);
@@ -846,7 +870,7 @@ default:
                       D_80801DF0_chballoonburst);
     }
 
-    void func_80801B6C_chballoonburst(actor) Actor *actor;
+void func_80801B6C_chballoonburst(actor) Actor *actor;
     {
         if (actor->unk70_10 != 5) {
             actor->unk58 = 1.4f;
@@ -855,81 +879,3 @@ default:
                           D_80801DFC_chballoonburst);
         }
     }
-
-    extern void func_801018A4();
-    extern void func_80108ED0();
-    int D_80801C40_chballoonburst[18] = {0x2B1034F,
-                                         0x1,
-                                         0x0,
-                                         (u32) func_80800098_chballoonburst,
-                                         (u32) func_80105834,
-                                         (u32) func_8010A730,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x400000,
-                                         (u32) func_808008F0_chballoonburst,
-                                         0x0,
-                                         0x54C0000,
-                                         (u32) func_80800024_chballoonburst,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFF9FE,
-                                         (u32) func_808001FC_chballoonburst,
-                                         0x0};
-    int D_80801C88_chballoonburst[18] = {0x2B1044C,
-                                         -0xFFFF,
-                                         0x0,
-                                         (u32) func_80800F4C_chballoonburst,
-                                         (u32) func_80105834,
-                                         (u32) func_808010D8_chballoonburst,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x400400,
-                                         (u32) func_808008F0_chballoonburst,
-                                         0x0,
-                                         0x54C0000,
-                                         (u32) func_80800EDC_chballoonburst,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFFBFE,
-                                         (u32) func_8080110C_chballoonburst,
-                                         0x0};
-    int D_80801CD0_chballoonburst[18] = {0x2B20350,
-                                         -0xFFFF,
-                                         0x0,
-                                         (u32) func_808015D4_chballoonburst,
-                                         (u32) func_80105834,
-                                         (u32) func_801018A4,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x4,
-                                         0x0,
-                                         (u32) func_80108ED0,
-                                         0x0,
-                                         (u32) func_8080154C_chballoonburst,
-                                         (u32) func_80107C2C,
-                                         -0x7FDFFF80,
-                                         (u32) func_808017A4_chballoonburst,
-                                         0x0};
-    void *D_80801D18_chballoonburst = (void *) 0x001304FB;
-    static u32 D_80801D18_chballoonburst_rest[3] = {0x180001, 0x7D01388, 0x0};
-    s32 D_80801D28_chballoonburst[13] = {0x113001D, 0x9E20016, 0x10000015, 0xB3,    0x2B0133,
-                                         0x1990022, 0x4C0059,  0x260033,   0xE000A, 0x14002D,
-                                         0x4B005DC, 0x1BFF9C,  -0xC80000};
-    s32 D_80801D5C_chballoonburst[15] = {0x1130016, 0x10000015, 0xCC,     0x2B0133,  0x1990022,
-                                         0x1000100, 0x660099,   0xE000A,  0x14002D,  0x4B005DC,
-                                         0x1BFF9C,  -0xC7FFD9,  0xC800C8, 0x1900190, 0x0};
-    s32 D_80801D98_chballoonburst[9] = {0x1D09DD, 0x2B0200, 0x2800022, 0x3000380, 0x8000A00,
-                                        0x150000, 0x260019, 0x7,       0x0};
-    u8 D_80801DBC_chballoonburst[52] = {
-        0x1,  0x13, 0x0,  0x1D, 0x9,  0xE5, 0x0,  0x1B, 0x0,  0xC8, 0x3,  0x20, 0x0,
-        0xB,  0x0,  0x78, 0x0,  0x8C, 0x0,  0x64, 0x0,  0x0,  0x0,  0x23, 0x0,  0x99,
-        0x0,  0x2B, 0x1,  0x33, 0x1,  0x66, 0x0,  0x15, 0x0,  0x0,  0x0,  0x8C, 0x0,
-        0x16, 0x12, 0x0,  0x0,  0x1E, 0xFF, 0xB0, 0xFF, 0xB0, 0x0,  0x0,  0x0,  0x0};
-    u8 D_80801DF0_chballoonburst[12] = {0x0, 0x13, 0x3, 0xED, 0x0, 0x1,
-                                        0x3, 0xE8, 0x9, 0xC4, 0x0, 0x0};
-    u8 D_80801DFC_chballoonburst[36] = {0x0, 0x13, 0x4,  0xFD, 0x0, 0xD,  0x0,  0xF3, 0x1,
-                                        0xC, 0x0,  0x15, 0x0,  0x0, 0x1,  0x33, 0x0,  0x33,
-                                        0x0, 0x1,  0x3,  0xE8, 0x9, 0xC4, 0x0,  0x0,  0x0,
-                                        0x0, 0x0,  0x0,  0x0,  0x0, 0x0,  0x0,  0x0,  0x0};

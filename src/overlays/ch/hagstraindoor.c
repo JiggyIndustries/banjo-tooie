@@ -1,70 +1,41 @@
-// Isle o' Hags train-station door: a two-leaf door (second leaf, placement id 50, is mirrored)
-// that opens when FLAG_403_STATION_UNLOCKED_IoH is set.
-#include "common.h"
+#include "ch/hagstraindoor.h"
 
-extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
-extern void _chdoormake_entrypoint_6(Actor *, f32);
-extern void _chdoormake_entrypoint_5(Actor *, f32);
-typedef union {
-    s32 word;
-    void *pointer;
-} HagsTrainDoorEvent;
-extern int D_80800150_chhagstraindoor[];
+void func_80800000_chhagstraindoor(Actor* arg0);
+s32 func_808000D4_chhagstraindoor(Actor* arg0, s32 msg, s32 arg2);
 
-// Isle o' Hags station door: two leaves, opens on FLAG_403_STATION_UNLOCKED_IoH.
-void func_80800000_chhagstraindoor(Actor *actor)
+ActorData D_80800150_chhagstraindoor = {881, 908, 0xFFFF, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chhagstraindoor,
+    func_80107C2C, {{-32768, 11266}}, func_808000D4_chhagstraindoor, 0, 0};
+
+void func_80800000_chhagstraindoor(Actor* arg0)
 {
-    f32 yaw;
+    f32 angle;
 
-    yaw = 0.0f;
-    ml_vec3f_clear(actor->position);
-    func_80103014(actor);
-    if (actor->unk74_7 == 0x32)
-        yaw = 180.0f;
-    if (_chdoormake_entrypoint_3(actor, yaw, 0.0f, 600.0f, 0x21, 0x403)) {
-        _chdoormake_entrypoint_6(actor, 4.4f);
-        _chdoormake_entrypoint_5(actor, 3.0f);
-        if (actor->unk74_7 == 0x32) {
-            _chdoormake_entrypoint_8(actor, 13);
-            _chdoormake_entrypoint_9(actor, 0, 1, 0x10);
+    angle = 0.0f;
+    ml_vec3f_clear(arg0->position);
+    func_80103014(arg0);
+    if (arg0->unk74_7 == 0x32) {
+        angle = 180.0f;
+    }
+    if (_chdoormake_entrypoint_3(arg0, angle, 0.0f, 600.0f, 0x21, FLAG_403_STATION_UNLOCKED_IoH)) {
+        _chdoormake_entrypoint_6(arg0, 4.4f);
+        _chdoormake_entrypoint_5(arg0, 3.0f);
+        if (arg0->unk74_7 == 0x32) {
+            _chdoormake_entrypoint_8(arg0, 0xD);
+            _chdoormake_entrypoint_9(arg0, 0, 1, 0x10);
         }
     }
 }
 
-s32 func_808000D4_chhagstraindoor(Actor *actor, s32 msg, HagsTrainDoorEvent payload)
+s32 func_808000D4_chhagstraindoor(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 0x95) {
-        func_80103140(actor, (u16) (actor->unk74_7 == 0x32 ? 0x94F : 0x950), 0);
+        func_80103140(arg0, (u16)((arg0->unk74_7 == 0x32) ? 0x94F : 0x950), 0);
     }
-    return _chdoor_entrypoint_1(actor, msg, payload.word);
+    return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
 
-int chhagstraindoor_entrypoint_0()
+ActorData* chhagstraindoor_entrypoint_0()
 {
-    return (int) &D_80800150_chhagstraindoor;
+    return &D_80800150_chhagstraindoor;
 }
-
-extern void _chdoor_entrypoint_0();
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-int D_80800150_chhagstraindoor[20] = {0x371038C,
-                                      -0xFFFF,
-                                      0x0,
-                                      (u32) _chdoor_entrypoint_0,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0xC00,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80800000_chhagstraindoor,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFD3FE,
-                                      (u32) func_808000D4_chhagstraindoor,
-                                      0x0,
-                                      0x0,
-                                      0x0};

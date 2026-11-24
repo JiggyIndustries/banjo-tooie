@@ -12,12 +12,21 @@
 #include "gc/sectionDll.h"
 #include "co/sectionstor.h"
 
-void gclevel_entrypoint_1(void);
-s32 gclevel_entrypoint_2(s32);
+typedef struct {
+    /* 0x0 */ s16 level;
+    /* 0x2 */ u16 flag;
+    /* 0x4 */ s16 map;
+    /* 0x6 */ s8 exit[2];
+} LevelEntry;
 
+void _gclevel_entrypoint_0(s32, s32);
+void gclevel_entrypoint_1(void);
+void _gclevel_entrypoint_1(void);
+s32 gclevel_entrypoint_2(s32);
+s32 _gclevel_entrypoint_2(s32);
 
 u32 gclevel_entrypoint_3(u32 a0);
 u32 _gclevel_entrypoint_3(u32 a0);
 s32 gclevel_entrypoint_4(s32);
-
+s32 _gclevel_entrypoint_4(s32);
 #endif

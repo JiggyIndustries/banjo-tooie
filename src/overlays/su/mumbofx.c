@@ -1,5 +1,3 @@
-// Magic-spell effect for Mumbo's spells and Humba's transformations: swirling ring of sparkles,
-// coloured point light, distance-scaled screen tint and the magic music track (0x1C).
 #include "common.h"
 
 extern void *actor_getAdditionalMem(Actor *, u32);
@@ -37,7 +35,6 @@ extern void *character_getActiveIndex(void);
 extern void character_getCoords(void *, f32 *);
 extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern void func_800B99CC(s32, s32, u8 *);
-extern Vec3f D_808014DC_sumumbofx;
 extern void func_800F3214(f32 *, f32 *, f32 *, f32);
 extern void func_800C8E84(s32, f32 *);
 extern f32 rand_fBounded(f32, f32);
@@ -76,7 +73,6 @@ typedef struct {
     u32 mode : 7;
     u32 pad_0 : 25;
 } Broad51MumboFXFlags;
-extern u8 D_808014D0_sumumbofx[];
 extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 typedef struct {
     u8 pad_0[0x60];
@@ -86,6 +82,11 @@ typedef struct {
 } Mass47MumboFX;
 int sumumbofx_entrypoint_13();
 void sumumbofx_entrypoint_20(void *param_0, f32 param_1);
+f32 sumumbofx_entrypoint_26();
+
+// TU-NOTE: .data of this overlay is defined here in C; values are taken from the ROM.
+u8 D_808014D0_sumumbofx[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+Vec3f D_808014DC_sumumbofx = {0.0f, 0.0f, 0.0f};
 
 // The component lives in an actor slot: a 0x64-byte header followed by `count` sparkles of 0x2C bytes.
 void sumumbofx_entrypoint_0(Actor *actor, u32 slot, s32 count, s16 sound)
@@ -273,8 +274,6 @@ void func_8080060C_sumumbofx(void *fx, void *spark, f32 progress)
                 scale;
     }
 }
-
-f32 sumumbofx_entrypoint_26();
 
 // Updates sparkles first..last-1 as a column rising around the center.
 void sumumbofx_entrypoint_6(u8 *fx, f32 max_height, f32 radius, s32 first, s32 last,
@@ -613,7 +612,3 @@ int sumumbofx_entrypoint_28(s32 fx, s32 center, f32 near_dist, f32 far_dist)
     *(f32 *) ((char *) fx + 0x34) = near_dist * near_dist;
     *(f32 *) ((char *) fx + 0x38) = far_dist * far_dist;
 }
-
-// TU-NOTE: .data of this overlay is defined here in C; values are taken from the ROM.
-u8 D_808014D0_sumumbofx[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-Vec3f D_808014DC_sumumbofx = {0.0f, 0.0f, 0.0f};

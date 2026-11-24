@@ -1,742 +1,608 @@
-// Party swap: parked character records (0x3C bytes each, vector at D_801354F0) so a left-behind
-// character respawns on its map, a party mode byte (D_801354F8), and the swap state machine
-// (D_80135520) that switches control between characters through screen transitions.
 #include "core2/1ECE0B0.h"
-#include "types.h"
-
-// TU-NOTE: second half of the former 1ECE0B0 range, from func_800F88A0 on. Functions
-// defined in 1ECE0B0 are declared here exactly as defined there (prototype for ANSI,
-// empty parameter list for K&R) so every call compiles as in the combined file.
-
-extern s32 func_800DB9B0(void);
-extern s32 _character_findCharOfTransform(s32);
-extern s32 D_801354F0;
-typedef struct {
-    u8 transform_id;
-    u8 is_controlled;
-    u8 form;
-    u8 pad_3[0x19];
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 pad_1E[4];
-    s16 map_id;
-    u8 pos[0xC];
-    u8 rot[0xC];
-} EntryF8B94;
-extern u8 D_80135510[];
-extern u8 D_8013551C[];
-extern u8 D_80135500[];
-void ml_vec3f_copy();
-void *vector_begin();
-void *vector_end();
-void ml_vec3f_assign_value(f32 *param_0, f32 param_1, f32 param_2, f32 param_3);
-extern u8 D_801354FA;
-extern void *vector_defrag(void *);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern u8 D_80135520;
-extern u8 D_80135522[];
-extern u8 D_80135521[];
-extern s32 map_getCurrent(void);
-void func_800F8D80();
-int func_800F9214();
-int func_800F9A24();
-int func_800F9A44();
-void func_800F9C6C();
-extern u8 D_801354F8[];
+extern Unk80135490 D_80135490;
+extern u8 D_801354DA;
+extern Vector* D_801354F0;
+extern u32 D_801354DC;
+extern unkStructD_801354F8 D_801354F8;
 extern u8 D_801354F9;
 extern u8 D_801354FC;
 extern u8 D_801354FD;
+extern f32 D_80135500[3];
+extern s8 D_801354B0;
+extern f32 D_80135510[3];
+extern u8 D_801354FA;
+extern s32 D_8013551C;
+extern unkStructD_80135520 D_80135520;
+extern u8 D_8012762C;
 extern f32 D_8013550C;
-s32 character_getTransform();
-int func_800F58F8(s32 arg0);
-int func_800F5924(s32 arg0);
-void func_800F5B38();
-int func_800F6204();
-s32 character_createNew(s32 param_0);
-int func_800F65D0(s32 param_0);
-int func_800F6720();
-void func_800F759C(s32 param_0);
-void func_800F7CF4(s32 param_0, f32 param_1[3], s32 arg2);
-void func_800F7E64(s32 param_0, f32 param_1[3]);
-void func_800F80D8(u32 arg0);
-void func_800F8128(s32 arg0);
-void func_800F8268(s32 arg0, s32 a1, s32 a2);
-void func_800F8358(s32 param_0, s32 param_1);
+extern u8 D_801354B8[];
+extern u8 D_801354D9;
+extern u8 D_80135521;
+extern u8 D_80135522;
+extern u8 D_80135498;
 
-// Group: parked character records (create, free, find, save, respawn) and party mode accessors.
-// Find the parked record with the given transformation id, or NULL.
-u8 *func_800F88A0(id)
-s32 id;
-{
-    u8 *entry;
-    u8 *end;
-    entry = vector_begin((void *) D_801354F0, id);
-    end = vector_end((void *) D_801354F0);
-    if (entry < end) {
-        do {
-            if (id == *entry) {
-                return entry;
-            }
-            entry += 0x3C;
-        } while (entry < end);
+void _basetup_entrypoint_2(PlayerState*);
+
+extern unkStructD_80135520 D_80135520;
+
+s32 func_800F58F8(s32 arg0);
+s32 func_800F5924(s32 arg0);
+s32 func_800F6204(s32 arg0);
+void func_800F8358(s32 arg0, s32 arg1);
+
+unkStruct800F88A0* func_800F88A0(s32 arg0) {
+    unkStruct800F88A0* sp1C;
+    unkStruct800F88A0* temp_v0;
+
+    sp1C = vector_begin(D_801354F0);
+    temp_v0 = vector_end(D_801354F0);
+    while (sp1C < temp_v0) 
+    {
+        if (arg0 == sp1C->unk0) 
+        {
+            return sp1C;
+        }
+
+        sp1C++;
     }
-    return 0;
+
+    return NULL;
 }
 
-// Fill a record from the current state of a character.
-void func_800F8914(u8 *record, s32 character)
+s32 func_800F8914(unkStruct800F88A0* arg0, s32 arg1)
 {
-    character_getCoords(character, record + 0x24);
-    func_800F5B38(character, record + 0x30);
-    _plcamera_entrypoint_14(character, record + 4, record + 0x10);
-    *(s8 *) ((s8 *) record + 2) = func_800F9214(character);
-    *(s8 *) ((s8 *) record + 0) = character_getTransform(character);
-    *(s8 *) ((s8 *) record + 1) = func_800F65D0(character);
-    *(s16 *) ((s8 *) record + 0x22) = map_getCurrent();
-    *(s8 *) ((s8 *) record + 0x21) = func_800EA090();
-    *(s8 *) ((s8 *) record + 0x20) = 2;
-    *(s8 *) ((s8 *) record + 0x1D) = func_800F58F8(character);
-    *(s8 *) ((s8 *) record + 0x1C) = func_800F5924(character);
+    s32 temp;
+    character_getCoords(arg1, arg0->unk24);
+    func_800F5B38(arg1, arg0->unk30);
+    _plcamera_entrypoint_14(arg1, arg0->unk4, arg0->unk10);
+    arg0->unk2 = func_800F9214(arg1);
+    arg0->unk0 = character_getTransform(arg1);
+    arg0->unk1 = func_800F65D0(arg1);
+    arg0->unk22 = map_getCurrent();
+    arg0->unk21 = func_800EA090();
+    arg0->unk20 = 2;
+    arg0->unk1D = func_800F58F8(arg1);
+    temp = func_800F5924(arg1);
+    arg0->unk1C = temp;
+    return temp;
 }
 
-int func_800F89BC()
-{
-    u8 *mode = (u8 *) (s32 *) D_801354F8;
-    if (*mode == 2) {
-        return 0xb;
+s32 func_800F89BC(void) {
+    if (D_801354F8.splitStatus == 2) {
+        return 0xB;
     }
     return 1;
 }
 
-int func_800F89E4(s32 id, s32 out_pos)
-{
-    s32 map_id;
-    if (id == 0xA) {
-        // Matching: the "| 0" operands are needed for the match.
-        ml_vec3f_copy(out_pos | 0, (s32 *) D_80135500);
-        map_id = *(s32 *) D_8013551C;
-    } else if (id == 0xB) {
-        ml_vec3f_copy(out_pos | 0, (s32 *) D_80135510);
-        map_id = *(s32 *) D_8013551C;
+s32 func_800F89E4(s32 arg0, f32* arg1) {
+    s32 sp1C;
+
+    if (arg0 == 0xA) {
+        ml_vec3f_copy(arg1, &D_80135500);
+        sp1C = D_8013551C;
+    } else if (arg0 == 0xB) {
+        ml_vec3f_copy(arg1, &D_80135510);
+        sp1C = D_8013551C;
     }
-    return map_id;
+    return sp1C;
 }
 
 f32 func_800F8A50(void)
 {
-    return D_8013550C;
+	return D_8013550C;
 }
 
-int func_800F8A5C()
-{
-    return *(s16 *) (func_800F88A0() + 0x22);
+MapId func_800F8A5C(s32 arg0) {
+    return func_800F88A0(arg0)->unk22;
 }
 
-int func_800F8A80()
-{
-    u8 *record;
-    record = func_800F88A0();
-    return record[0x21];
+u8 func_800F8A80(s32 arg0) {
+    return *(s16*)&func_800F88A0(arg0)->unk20;
 }
 
-// Transformation id of the first controlled record.
-u8 func_800F8AA4()
-{
-    u8 *entry = vector_begin((void *) D_801354F0);
-    u8 *end = vector_end((void *) D_801354F0);
-    while (entry < end) {
-        // Matching: "^ 0" is needed for the match.
-        u8 controlled = *(u8 *) ((char *) entry + 1) ^ 0;
-        if (controlled != 0) {
-            return *entry;
-        }
-        entry += 0x3C;
+u8 func_800F8AA4(void) {
+    UnkStruct800F8AA4* sp1C;
+    UnkStruct800F8AA4* var_v1;
+    u32 temp_v0;
+
+    sp1C = vector_begin(D_801354F0);
+    temp_v0 = vector_end(D_801354F0);
+    var_v1 = sp1C;
+    if ((u32)var_v1 < temp_v0) {
+        do {
+            if (var_v1->unk1 != 0) {
+                return var_v1->unk0;
+            }
+            var_v1++;
+        } while ((u32)var_v1 < temp_v0);
     }
-
     return 0;
 }
 
-int func_800F8B0C(s32 id, s32 out_pos)
-{
-    s32 record;
-    record = func_800F88A0(id);
-    ml_vec3f_copy(out_pos, record + 0x24);
+void func_800F8B0C(s32 arg0, s32 arg1) {
+    u8* v0;
+
+    v0 = func_800F88A0(arg0);
+    ml_vec3f_copy(arg1, v0 + 0x24);
 }
 
-int func_800F8B38(s32 id, s32 out_rot)
-{
-    s32 record;
-    record = func_800F88A0(id);
-    ml_vec3f_copy(out_rot, record + 0x30);
+void func_800F8B38(s32 arg0, s32 arg1) {
+    u8* v0;
+
+    v0 = func_800F88A0(arg0);
+    ml_vec3f_copy(arg1, v0 + 0x30);
 }
 
-s32 func_800F8B64(void)
-{
-    return (s32) D_801354F9;
+s32 func_800F8B64(void) {
+    return (s32)D_801354F8.unk1;
 }
 
-u8 func_800F8B70(void)
-{
-    return D_801354FC;
+u8 func_800F8B70(void) {
+    return D_801354F8.unk4;
 }
 
-u8 func_800F8B7C(void)
-{
-    return D_801354FD;
+u8 func_800F8B7C(void) {
+    return D_801354F8.unk5;
 }
 
-u8 bs_getSplitStatus(void)
-{
-    return D_801354F8[0];
+SPLITUP_STATUS bs_getSplitStatus(void) {
+    return D_801354F8.splitStatus;
 }
 
-// Respawn every parked character whose record belongs to the current map.
-void func_800F8B94(void)
-{
-    s32 character;
-    EntryF8B94 *begin;
-    EntryF8B94 *end;
-    EntryF8B94 *entry;
-    s32 *saved_pos;
-    s32 tmp;
+void func_800F8B94(void) {
+    unkStruct800F88A0* begin;
+    unkStruct800F88A0* end;
+    unkStruct800F88A0* entry;
+    s32 player;
 
-    begin = (EntryF8B94 *) vector_begin(D_801354F0);
-    end = (EntryF8B94 *) vector_end(D_801354F0);
+    begin = vector_begin(D_801354F0);
+    end = vector_end(D_801354F0);
     for (entry = begin; entry < end; entry++) {
-        if (map_getCurrent() == entry->map_id) {
-            character = func_800F6204(0);
-            func_800F7E64(character, tmp = entry->transform_id);
-            func_800F8268(character, entry->unk_1D, entry->unk_1C);
-            if (D_801354F8[1] != 0 && (entry->transform_id == 0xA || entry->transform_id == 0xB)) {
-                if (entry->transform_id == 0xA) {
-                    saved_pos = (s32 *) D_80135500;
-                } else {
-                    saved_pos = (s32 *) D_80135510;
-                }
-                func_800F8294(character, saved_pos);
+        if (map_getCurrent() == entry->unk22) {
+            player = func_800F6204(0);
+            func_800F7E64(player, entry->unk0);
+            func_800F8268(player, entry->unk1D, entry->unk1C);
+            if (D_801354F8.unk1 && (entry->unk0 == 0xA || entry->unk0 == 0xB)) {
+                func_800F8294(player, (entry->unk0 == 0xA) ? D_80135500 : D_80135510);
             } else {
-                func_800F8294(character, entry->pos);
+                func_800F8294(player, entry->unk24);
             }
-            func_800F832C(character, entry->rot);
-            if (entry->is_controlled != 0) {
-                func_800F80D8(character);
+            func_800F832C(player, entry->unk30);
+            if (entry->unk1) {
+                func_800F80D8(player);
             }
-            if (D_801354F8[0] != 1 && (entry->transform_id == 0xA || entry->transform_id == 0xB)) {
-                func_800F8358(character, 1);
+            if (D_801354F8.splitStatus != SPLIT_STATE_NOTSPLIT && (entry->unk0 == 0xA || entry->unk0 == 0xB)) {
+                func_800F8358(player, 1);
             }
-            tmp = entry->form;
-            switch (tmp) {
+            switch (entry->unk2) {
                 case 1:
                     break;
                 case 2:
-                    func_800F608C(character, 2);
+                    func_800F608C(player, 2);
+                    break;
             }
-            if (entry->is_controlled != 0) {
-                func_800F8D80(character, entry);
+            if (entry->unk1) {
+                func_800F8D80(player, entry);
             }
         }
     }
 }
 
-int func_800F8D50(s32 character, s32 id)
-{
-    s32 record;
-    // Matching: the "| 0" operands are needed for the match.
-    record = func_800F88A0(id | 0);
-    func_800F8D80(character, record | 0);
+void func_800F8D50(s32 arg0, s32 arg1) {
+    func_800F8D80(arg0, func_800F88A0(arg1));
 }
 
-void func_800F8D80(character, record) s32 character;
-s32 record;
-{
-    _plcamera_entrypoint_12(character, record + 4, record + 0x10);
+void func_800F8D80(s32 arg0, unkStruct800F88A0* arg1) {
+    _plcamera_entrypoint_12(arg0, arg1->unk4, arg1->unk10);
 }
 
-int func_800F8DA8()
-{
-    int found;
-    if (func_800F88A0()) {
-        found = 1;
+s32 func_800F8DA8(s32 arg0) {
+    s32 var_v1;
+
+    if (func_800F88A0(arg0) != 0) {
+        var_v1 = 1;
     } else {
-        found = 0;
+        var_v1 = 0;
     }
-    // Matching: the "| 0" is needed for the match.
-    return found | 0;
+    return var_v1;
 }
 
-void func_800F8DD8(void)
-{
+void func_800F8DD8(void) {
     func_800F9A24();
     vector_free(D_801354F0);
-    D_801354F0 = 0;
+    D_801354F0 = NULL;
 }
 
-void func_800F8E08(void)
-{
-    *(s32 **) ((char *) (u8 *) &D_801354F0 + 0) = (s32 *) vector_new(0x3C, 2);
-    *(u8 *) ((char *) &D_801354F8 + 0x1) = 0;
-    *(u8 *) ((char *) &D_801354F8 + 0x4) = 0;
-    *(u8 *) ((char *) &D_801354F8 + 0x5) = 0;
-    *(u8 *) ((char *) &D_801354F8 + 0x0) = 0;
+void func_800F8E08(void) {
+    D_801354F0 = vector_new(0x3C, 2);
+    D_801354F8.unk1 = 0;
+    D_801354F8.unk4 = 0;
+    D_801354F8.unk5 = 0;
+    D_801354F8.splitStatus = 0;
     func_800F911C(1);
     ml_vec3f_clear(&D_80135500);
     ml_vec3f_clear(&D_80135510);
-    *(s32 *) ((char *) &D_8013551C + 0) = 0;
+    D_8013551C = 0;
     func_800F9A44();
 }
 
-// Remove the record of the given transformation id, if present.
-s32 func_800F8E78()
-{
-    s32 record = func_800F88A0();
-    if (record != 0) {
-        vector_erase((void *) D_801354F0, vector_index_of((void *) D_801354F0, record));
+void func_800F8E78(s32 arg0) {
+    void* temp_v0;
+
+    temp_v0 = func_800F88A0(arg0);
+    if (temp_v0 != 0) {
+        vector_erase(D_801354F0, vector_index_of(D_801354F0, temp_v0));
     }
 }
 
-void func_800F8EBC(s32 character)
+void func_800F8EBC(s32 a0)
 {
-    func_800F8E78(character_getTransform(character));
+    func_800F8E78(character_getTransform(a0));
 }
 
-// Park a character: update its record, or add a new one.
-void func_800F8EE4(s32 character)
-{
-    s32 record;
+void func_800F8EE4(s32 arg0) {
+    void* temp_v0;
 
-    record = func_800F88A0(character_getTransform());
-    if (record != 0) {
-        func_800F8914(record, character);
+    temp_v0 = func_800F88A0(character_getTransform(arg0));
+    if (temp_v0 != NULL) {
+        func_800F8914(temp_v0, arg0);
         return;
     }
-    func_800F8914(vector_push_back(&D_801354F0), character);
+    func_800F8914(vector_push_back(&D_801354F0), arg0);
 }
 
-// In split-up mode, move the parked Banjo/Kazooie records to the saved positions.
-void func_800F8F3C(void)
-{
-    u8 *begin;
-    u8 *end;
-    u8 *entry;
-    if ((*(u8 *) ((s8 *) (u8 *) D_801354F8 + 0) == 2) && ((u8 *) D_801354F0 != 0)) {
-        begin = vector_begin((u8 *) D_801354F0);
-        end = vector_end((u8 *) D_801354F0);
-        entry = begin;
-        if (begin < end) {
+void func_800F8F3C(void) {
+    void* temp_v0;
+    unkStruct800F8F3C* temp_s2;
+    unkStruct800F8F3C* s0;
+
+    if (D_801354F8.splitStatus == 2 && D_801354F0 != 0) {
+        temp_s2 = vector_begin(D_801354F0);
+        temp_v0 = vector_end(D_801354F0);
+        s0 = temp_s2;
+        if ((u32)temp_s2 < (u32)temp_v0) {
             do {
-                if (*(u8 *) ((s8 *) entry + 0) == 0xA) {
-                    ml_vec3f_copy(entry + 0x24, (u32 *) D_80135500);
-                    *(s16 *) ((s8 *) entry + 0x22) =
-                        (s16) *(s32 *) ((s8 *) (u8 *) D_801354F8 + 0x24);
-                    ml_vec3f_assign_value(entry + 0x30, 0.0f, *(f32 *) ((s8 *) (u8 *) D_801354F8 + 0x14),
-                                  0.0f);
-                } else if (*(u8 *) ((s8 *) entry + 0) == 0xB) {
-                    ml_vec3f_copy(entry + 0x24, (u32 *) D_80135510);
-                    *(s16 *) ((s8 *) entry + 0x22) =
-                        (s16) *(s32 *) ((s8 *) (u8 *) D_801354F8 + 0x24);
-                    ml_vec3f_assign_value(entry + 0x30, 0.0f, *(f32 *) ((s8 *) (u8 *) D_801354F8 + 0x14),
-                                  0.0f);
+                if (s0->unk0 == 0xA) {
+                    ml_vec3f_copy((u8*)s0 + 0x24, &D_80135500);
+                    s0->unk22 = (s16)D_801354F8.unk24;
+                    ml_vec3f_assign_value((u8*)s0 + 0x30, 0.0f, D_801354F8.unk14, 0.0f);
+                } else if (s0->unk0 == 0xB) {
+                    ml_vec3f_copy((u8*)s0 + 0x24, &D_80135510);
+                    s0->unk22 = (s16)D_801354F8.unk24;
+                    ml_vec3f_assign_value((u8*)s0 + 0x30, 0.0f, D_801354F8.unk14, 0.0f);
                 }
-                entry += 0x3C;
-            } while (entry < end);
+                s0 = (unkStruct800F8F3C*)((u8*)s0 + 0x3C);
+            } while ((u32)s0 < (u32)temp_v0);
         }
     }
 }
 
-// Set the is-controlled flag of a record.
-int func_800F9070(s32 id, s32 controlled)
-{
-    u8 *flag;
-    flag = func_800F88A0(id);
-    flag++;
-    *flag = controlled;
+void func_800F9070(s32 arg0, s32 arg1) {
+    unkStruct800F88A0* result = func_800F88A0(arg0);
+    result->unk1 = arg1;
 }
 
-void func_800F9098(s32 id)
-{
-    if (id == 0xA) {
-        ml_vec3f_copy((int *) D_80135500);
-    } else if (id == 0xB) {
-        ml_vec3f_copy((int *) D_80135510);
+void func_800F9098(s32 arg0, f32* arg1) {
+    if (arg0 == 0xA) {
+        ml_vec3f_copy(&D_80135500, arg1);
+    } else if (arg0 == 0xB) {
+        ml_vec3f_copy(&D_80135510, arg1);
     }
-    *(int *) D_8013551C = map_getCurrent();
+    D_8013551C = map_getCurrent();
 }
 
-void func_800F90EC(f32 value)
-{
-    D_8013550C = value;
+void func_800F90EC(f32 arg0) {
+    D_8013550C = arg0;
 }
 
-void func_800F90F8(s32 value)
-{
-    D_801354F9 = value;
+void func_800F90F8(s32 arg0) {
+    D_801354F8.unk1 = arg0;
 }
 
-void func_800F9104(unsigned int value)
-{
-    D_801354FC = value;
+void func_800F9104(s32 arg0) {
+    D_801354FC = arg0;
 }
 
-int func_800F9110(int value)
-{
-    D_801354FD = value;
+void func_800F9110(s32 arg0) {
+    D_801354FD = arg0;
 }
 
-void func_800F911C(mode) s32 mode;
-{
-    if (*(u8 *) D_801354F8 == 3) {
+void func_800F911C(s32 arg0) {
+    if (D_801354F8.splitStatus == 3) {
         func_800CF840(0);
     }
-
-    (*((u8 *) D_801354F8)) = mode;
-
-    if (*(u8 *) D_801354F8 == 3) {
+    if ((u8) (D_801354F8.splitStatus = arg0) == 3) {
         func_800CF840(1);
     }
 }
 
-int func_800F9178()
-{
+void func_800F9178(void) {
     D_801354FA = 0;
 }
 
-int func_800F9184()
-{
-    return !D_801354FA;
+s32 func_800F9184(void) {
+    return D_801354FA == 0;
 }
 
-void func_800F9198()
-{
-    if (!D_801354FA) {
+void func_800F9198(void) {
+    if (D_801354FA == 0) {
         func_800F90F8(0);
         func_800F9104(0);
         func_800F9110(0);
         D_801354FA = 1;
     }
-
     func_800F9C6C();
 }
 
-void func_800F91EC()
-{
-    D_801354F0 = (s32) vector_defrag((void *) D_801354F0);
+void func_800F91EC(void) {
+    D_801354F0 = vector_defrag(D_801354F0);
 }
 
-int func_800F9214()
-{
-    if (func_800F6720()) {
+s32 func_800F9214(s32 arg0) {
+    if (func_800F6720(arg0) != 0) {
         return 2;
     }
-
     return 1;
 }
 
-// Write a position offset by 200 on X and Z from the character's position.
-void func_800F9240(f32 *out_pos, s32 character)
-{
-    f32 pos[3];
-    character_getCoords(character, pos);
-    pos[0] += 200.0f;
-    ml_vec3f_assign_value(out_pos, pos[0], pos[1], pos[2] + 200.0f);
+void func_800F9240(f32* arg0, s32 arg1) {
+    f32 buf[3];
+    character_getCoords(arg1, buf);
+    buf[0] += 200.0f;
+    ml_vec3f_assign_value(arg0, buf[0], buf[1], buf[2] + 200.0f);
 }
 
-int func_800F929C()
-{
-    if (bs_getSplitStatus() == 2) {
-        return 0xB;
+TransformationId func_800F929C(void) {
+    if (bs_getSplitStatus() == SPLIT_STATE_SPLIT) {
+        return TRANSFORM_B_KAZOOIE;
     }
-
-    return 1;
+    return TRANSFORM_1_BK;
 }
 
-// Group: character-swap state machine (wipe transitions, switch control, spawn partner, regroup).
-// Outputs the current character, its id, the other character (Banjo <-> Kazooie)
-// and the other one's id.
-void func_800F92CC(s32 *out_character, volatile s32 *out_id, s32 *out_other, s32 *out_other_id)
-{
-    s32 character;
-    s32 id;
+void func_800F92CC(u32* arg0, enum transform_e* arg1, s32* arg2, s32* arg3) {
+    enum transform_e temp_v0_2;
+    u32 temp_v0;
 
-    character = character_getActiveIndex();
-    *out_character = character;
-    id = character_getTransform(character);
-    *out_id = id;
-
-    switch (id) {
-        case 10:
-            *out_other_id = 0xB;
-            break;
-        case 11:
-            *out_other_id = 0xA;
+    temp_v0 = character_getActiveIndex();
+    *arg0 = temp_v0;
+    temp_v0_2 = character_getTransform((s32) temp_v0);
+    *arg1 = temp_v0_2;
+    switch (temp_v0_2) {
+    case TRANSFORM_A_BANJO:
+        *arg3 = 0xB;
+        break;
+    case TRANSFORM_B_KAZOOIE:
+        *arg3 = 0xA;
+        break;
     }
-
-    *out_other = _character_findCharOfTransform(*out_other_id);
+    *arg2 = _character_findCharOfTransform(*arg3);
 }
 
-void func_800F9354(s32 *out_character, s32 *out_id, s32 *out_other_id)
-{
-    s32 character;
-    s32 id;
+void func_800F9354(u32* arg0, enum transform_e* arg1, s32* arg2) {
+    enum transform_e temp_v0_2;
+    u32 temp_v0;
 
-    character = character_getActiveIndex();
-    *out_character = character;
-    id = character_getTransform(character);
-    *out_id = id;
-
-    switch (id) {
-        case 10:
-            *out_other_id = 0xB;
-            return;
-        case 11:
-            *out_other_id = 0xA;
+    temp_v0 = character_getActiveIndex();
+    *arg0 = temp_v0;
+    temp_v0_2 = character_getTransform((s32) temp_v0);
+    *arg1 = temp_v0_2;
+    switch (temp_v0_2) {
+    case TRANSFORM_A_BANJO:
+        *arg2 = 0xB;
+        return;
+    case TRANSFORM_B_KAZOOIE:
+        *arg2 = 0xA;
+        return;
     }
 }
 
-int func_800F93C4(s32 *out_character, s32 *out_id)
-{
-    s32 character;
-    character = character_getActiveIndex();
-    *out_character = character;
-    // Matching: the "| 0" is needed for the match.
-    *out_id = character_getTransform(character | 0);
+void func_800F93C4(s32* arg0, s32* arg1) {
+    s32 temp = character_getActiveIndex();
+    *arg0 = temp;
+    *arg1 = character_getTransform(temp);
 }
 
-// Start screen wipe 0xC or 0xE, depending on the character id.
-int func_800F9400(s32 id)
-{
-    if (id == 0xA || id == 1) {
+void func_800F9400(s32 arg0) {
+    if ((arg0 == 0xA) || (arg0 == 1)) {
         func_800C964C(0xC);
+        return;
     }
-
-    else {
-        func_800C964C(0xE);
-    }
+    func_800C964C(0xE);
 }
 
-// Start screen wipe 0xD or 0xF, depending on the character id.
-int func_800F9444(s32 id)
-{
-    if (id == 0xA || id == 1) {
+void func_800F9444(s32 arg0) {
+    if ((arg0 == 0xA) || (arg0 == 1)) {
         func_800C964C(0xD);
+        return;
     }
+    func_800C964C(0xF);
+}
 
-    else {
-        func_800C964C(0xF);
+int func_800F9488(s32 arg0) {
+    enum transform_e sp5C;
+    s32 sp58;
+    enum transform_e sp54;
+    s32 sp50;
+    f32 sp44[3];
+    f32 sp38[3];
+    f32 sp2C[3];
+    f32 sp20[3];
+
+    switch (D_80135520.unk0) 
+    {
+    case 3: 
+        if (arg0 == 1) {
+            func_800F92CC((u32* ) &sp58, &sp5C, &sp50, &sp54);
+            func_800F82D4(sp58, 0);
+            func_800F8268(sp58, 1, 1);
+        }
+        break;
+    case 6: 
+        if (arg0 == 1) {
+            func_800F9354((u32* ) &sp58, &sp5C, &sp54);
+            func_800F8EBC(sp58);
+            func_800F8268(sp58, 1, 1);
+            func_800F82D4(sp58, 0);
+        }
+        break;
+    case 9: 
+        if (arg0 == 1) {
+            func_800F93C4(&sp58, &sp5C);
+            func_800F8EBC(sp58);
+            func_800F8268(sp58, 1, 1);
+            func_800F82D4(sp58, 0);
+        }
+        break;
+    case 15:
+        if (arg0 == 1) {
+            func_800F93C4(&sp58, &sp5C);
+            func_800F8E78(0xA);
+        }
+        break;
+    }
+    D_80135520.unk0 = (u8) arg0;
+    switch (D_80135520.unk0) 
+    {
+    case 2: 
+        func_800F92CC((u32* ) &sp58, &sp5C, &sp50, &sp54);
+        func_800F82D4(sp58, 2);
+        func_800F8268(sp58, 0, 1);
+        func_800F9444(sp5C);
+        return;
+    case 3: 
+        func_800F92CC((u32* ) &sp58, &sp5C, &sp50, &sp54);
+        func_800F8128(sp50);
+        func_800F8EE4(sp58);
+        func_800F8EBC(sp50);
+        func_800F9400(sp54);
+        return;
+    case 4: 
+        func_800F9354((u32* ) &sp58, &sp5C, &sp54);
+        func_800F82D4(sp58, 2);
+        func_800F9444(sp5C);
+        return;
+    case 5: 
+        func_800F9354((u32* ) &sp58, &sp5C, &sp54);
+        func_800F9070(sp54, 1);
+        func_800F8268(sp58, 0, 1);
+        func_800F8EE4(sp58);
+        func_800F9070(sp5C, 0);
+        func_800A7990(func_800F8A5C(sp54), 0, 0);
+        return;
+    case 6: 
+        func_800F9354((u32* ) &sp58, &sp5C, &sp54);
+        func_800F82D4(sp58, 2);
+        func_800F9400(sp5C);
+        return;
+    case 7: 
+        func_800F9444(func_800F929C());
+        return;
+    case 8: 
+        sp54 = func_800F929C();
+        func_800F9070(sp54, 1);
+        if (func_800DB9B0() == 0) {
+            func_800A7990(func_800F8A5C(sp54), 0, 0);
+            return;
+        }
+    default:
+        return;
+    case 9: 
+        func_800F93C4(&sp58, &sp5C);
+        func_800F82D4(sp58, 2);
+        func_800F9400(sp5C);
+        return;
+    case 10:
+        func_800F93C4(&sp58, &sp5C);
+        sp50 = _character_findCharOfTransform(TRANSFORM_11_CLOCKWORK);
+        func_800F8128(sp58);
+        func_800F759C(sp50);
+        func_800F8268(sp58, 1, 1);
+        return;
+    case 11:
+        sp50 = (s32) D_80135522;
+        sp58 = (s32) D_80135521;
+        func_800F8128(sp50);
+        func_800F759C(sp58);
+        func_800F8268(sp50, 1, 1);
+        return;
+    case 13:
+        func_800F93C4(&sp58, &sp5C);
+        func_800F82D4(sp58, 2);
+        func_800F9444(TRANSFORM_B_KAZOOIE);
+        return;
+    case 14:
+        func_800F9070(TRANSFORM_A_BANJO, 1);
+        func_800A7990(func_800F8A5C(TRANSFORM_A_BANJO), 0, 0);
+        return;
+    case 15:
+        func_800F93C4(&sp58, &sp5C);
+        sp50 = character_createNew(sp58);
+        func_800F7E64(sp50, TRANSFORM_B_KAZOOIE);
+        func_800F608C(sp50, 1);
+        func_800F9240(sp44, sp58);
+        func_800F7CF4(sp50, 0x50, sp44);
+        func_800F9400(TRANSFORM_A_BANJO);
+        return;
+    case 16:
+        sp58 = _character_findCharOfTransform(TRANSFORM_B_KAZOOIE);
+        sp50 = _character_findCharOfTransform(TRANSFORM_A_BANJO);
+        character_getCoords(sp58, sp20);
+        character_getCoords(sp50, sp2C);
+        if (ml_vec3f_distance_sq(sp20, sp2C) < 48400.0f) {
+            ml_vec3f_copy(sp38, sp20);
+        } else {
+            func_800F9240(sp38, sp50);
+        }
+        func_800F7CF4(sp58, 0x50, sp38);
+        func_800F8128(sp50);
+        func_800F8EBC(sp50);
+        func_800F8268(sp50, 1, 1);
+        return;
+    case 17:
+        sp58 = _character_findCharOfTransform(TRANSFORM_B_KAZOOIE);
+        sp50 = _character_findCharOfTransform(TRANSFORM_A_BANJO);
+        func_800F759C(sp58);
+        func_800D5234(0);
+        func_800A16BC(0);
+        func_800F8128(sp50);
+        func_800F8EBC(sp50);
+        func_800F7B9C(sp50, 0x60U);
+        func_800F8268(sp50, 1, 1);
+        break;
     }
 }
 
-// Enter swap state `state` (1..19), running the exit actions of the previous state first.
-void func_800F9488(s32 state)
-{
-    s32 id;
-    s32 character;
-    s32 other_id;
-    s32 other;
-    f32 offset_pos[3];
-    f32 spawn_pos[3];
-    f32 other_pos[3];
-    f32 character_pos[3];
-
-    switch (D_80135520) {
-        case 3:
-            if (state == 1) {
-                func_800F92CC(&character, &id, &other, &other_id);
-                func_800F82D4(character, 0);
-                func_800F8268(character, 1, 1);
-            }
-            break;
-
-        case 6:
-            if (state == 1) {
-                func_800F9354(&character, &id, &other_id);
-                func_800F8EBC(character);
-                func_800F8268(character, 1, 1);
-                func_800F82D4(character, 0);
-            }
-            break;
-
-        case 9:
-            if (state == 1) {
-                func_800F93C4(&character, &id);
-                func_800F8EBC(character);
-                func_800F8268(character, 1, 1);
-                func_800F82D4(character, 0);
-            }
-            break;
-
-        case 15:
-            if (state == 1) {
-                func_800F93C4(&character, &id);
-                func_800F8E78(0xA);
-            }
-    }
-
-    switch (D_80135520 = state) {
-        case 2:
-            func_800F92CC(&character, &id, &other, &other_id);
-            func_800F82D4(character, 2);
-            func_800F8268(character, 0, 1);
-            func_800F9444(id);
-            return;
-
-        case 3:
-            func_800F92CC(&character, &id, &other, &other_id);
-            func_800F8128(other);
-            func_800F8EE4(character);
-            func_800F8EBC(other);
-            func_800F9400(other_id);
-            return;
-
-        case 4:
-            func_800F9354(&character, &id, &other_id);
-            func_800F82D4(character, 2);
-            func_800F9444(id);
-            return;
-
-        case 5:
-            func_800F9354(&character, &id, &other_id);
-            func_800F9070(other_id, 1);
-            func_800F8268(character, 0, 1);
-            func_800F8EE4(character);
-            func_800F9070(id, 0);
-            func_800A7990(func_800F8A5C(other_id), 0, 0);
-            return;
-
-        case 6:
-            func_800F9354(&character, &id, &other_id);
-            func_800F82D4(character, 2);
-            func_800F9400(id);
-            return;
-
-        case 7:
-            func_800F9444(func_800F929C());
-            return;
-
-        case 8:
-            other_id = func_800F929C();
-            func_800F9070(other_id, 1);
-            if (func_800DB9B0() == 0) {
-                func_800A7990(func_800F8A5C(other_id), 0, 0);
-            }
-
-            return;
-
-        case 9:
-            func_800F93C4(&character, &id);
-            func_800F82D4(character, 2);
-            func_800F9400(id);
-            return;
-
-        case 10:
-            func_800F93C4(&character, &id);
-            other = _character_findCharOfTransform(0x11);
-            func_800F8128(character);
-            func_800F759C(other);
-            func_800F8268(character, 1, 1);
-            return;
-
-        case 11:
-            other = D_80135522[0];
-            character = D_80135521[0];
-            func_800F8128(other);
-            func_800F759C(character);
-            func_800F8268(other, 1, 1);
-            return;
-
-        case 13:
-            func_800F93C4(&character, &id);
-            func_800F82D4(character, 2);
-            func_800F9444(0xB);
-            return;
-
-        case 14:
-            func_800F9070(0xA, 1);
-            func_800A7990(func_800F8A5C(0xA), 0, 0);
-            return;
-
-        case 15:
-            func_800F93C4(&character, &id);
-            other = character_createNew(character);
-            func_800F7E64(other, 0xB);
-            func_800F608C(other, 1);
-            func_800F9240(offset_pos, character);
-            func_800F7CF4(other, 0x50, offset_pos);
-            func_800F9400(0xA);
-            return;
-
-        case 16:
-            character = _character_findCharOfTransform(0xB);
-            other = _character_findCharOfTransform(0xA);
-            character_getCoords(character, character_pos);
-            character_getCoords(other, other_pos);
-            if (ml_vec3f_distance_sq(character_pos, other_pos) < 4.84e+04f) {
-                ml_vec3f_copy(spawn_pos, character_pos);
-            } else {
-                func_800F9240(spawn_pos, other);
-            }
-            func_800F7CF4(character, 0x50, spawn_pos);
-            func_800F8128(other);
-            func_800F8EBC(other);
-            func_800F8268(other, 1, 1);
-            return;
-
-        case 17:
-            character = _character_findCharOfTransform(0xB);
-            other = _character_findCharOfTransform(0xA);
-            func_800F759C(character);
-            func_800D5234(0);
-            func_800A16BC(0);
-            func_800F8128(other);
-            func_800F8EBC(other);
-            func_800F7B9C(other, 0x60);
-            func_800F8268(other, 1, 1);
-    }
+s32 func_800F99E8(void) {
+    return D_80135520.unk0 != 1;
 }
 
-int func_800F99E8()
-{
-    u8 *state = (u8 *) ((s32 *) &D_80135520);
-    return *state != 1;
-}
-
-int func_800F99FC()
-{
-    u8 *state = &D_80135520;
-
-    if (*state == 0x0E) {
+s32 func_800F99FC(void) {
+    if (D_80135520.unk0 == 0xE) {
         return 1;
     }
-
     return 0;
 }
 
-int func_800F9A24()
-{
+s32 func_800F9A24(void) {
     func_800F9488(0);
 }
 
-int func_800F9A44()
-{
-    D_80135520 = 0;
+void func_800F9A44(void) {
+    D_80135520.unk0 = 0;
     func_800F9488(1);
 }
 
-int func_800F9A6C()
-{
-    if (_character_soloCharactersExist()) {
+void func_800F9A6C(void) {
+    if (_character_soloCharactersExist() != 0) {
         func_800F9488(2);
+        return;
     }
-
-    else {
-        func_800F9488(4);
-    }
+    func_800F9488(4);
 }
 
-// Start the Clockwork Kazooie hand-over (state 11), passing two characters.
-void func_800F9AAC(long first, int second)
-{
-    *((s8 *) (((s8 *) (&D_80135520)) + 1)) = first;
-    *((s8 *) (((s8 *) (&D_80135520)) + 2)) = second;
+void func_800F9AAC(s32 arg0, s32 arg1) {
+    D_80135520.unk1 = arg0;
+    D_80135520.unk2 = arg1;
     func_800F9488(0xB);
 }
 
@@ -745,27 +611,27 @@ void func_800F9ADC()
     func_800F9488(0xC);
 }
 
-void func_800F9AFC()
-{
-    s32 id;
-    s32 character;
-    s32 other;
-    func_800F93C4(&character, &id);
-    other = _character_findCharOfTransform(func_800F929C());
-    func_800F8128(other);
-    func_800F8EBC(other);
-    func_800F8268(other, 1, 1);
+void func_800F9AFC(void) {
+    s32 sp24;
+    s32 sp20;
+    s32 sp1C;
+
+    func_800F93C4(&sp20, &sp24);
+    sp1C = _character_findCharOfTransform(func_800F929C());
+    func_800F8128(sp1C);
+    func_800F8EBC(sp1C);
+    func_800F8268(sp1C, 1, 1);
 }
 
-int func_800F9B54()
-{
-    s32 character;
-    s32 clockwork;
-    character = character_getActiveIndex();
-    clockwork = _character_findCharOfTransform(0x11);
-    func_800F8128(character);
-    func_800F8268(character, 1, 1);
-    func_800F82C0(clockwork);
+void func_800F9B54(void) {
+    u32 sp1C;
+    s32 sp18;
+
+    sp1C = character_getActiveIndex();
+    sp18 = _character_findCharOfTransform(TRANSFORM_11_CLOCKWORK);
+    func_800F8128((s32) sp1C);
+    func_800F8268((s32) sp1C, 1, 1);
+    func_800F82C0(sp18);
 }
 
 void func_800F9BA4()
@@ -773,117 +639,131 @@ void func_800F9BA4()
     func_800D9240(0x11);
 }
 
-void func_800F9BC4()
-{
-    if (bs_getSplitStatus() == 3) {
-        if (!func_800DB9B0()) {
-            switch (D_80135520 - 0xD) {
-                case 0:
-
-                case 1:
-
-                case 2:
-
-                case 3:
-
-                case 4:
-
-                case 5:
-
-                case 6:
-                    break;
-
-                default:
-                    func_800BEAF4();
-                    func_800F9488(0x12);
-            }
-        }
+void func_800F9BC4(void) {
+    if (bs_getSplitStatus() != SPLIT_STATE_TALON_TORPEDO) {
+        return;
+    }
+    if (func_800DB9B0() != 0) {
+        return;
+    }
+    switch (D_80135520.unk0) {
+        case 0xD:
+        case 0xE:
+        case 0xF:
+        case 0x10:
+        case 0x11:
+        case 0x12:
+        case 0x13:
+            break;
+        default:
+            func_800BEAF4();
+            func_800F9488(0x12);
+            break;
     }
 }
 
-int func_800F9C38()
-{
-    if (bs_getSplitStatus() == 3) {
+void func_800F9C38(void) {
+    if (bs_getSplitStatus() == SPLIT_STATE_TALON_TORPEDO) {
         func_800F9488(0x13);
     }
 }
 
-// Per-frame update: advance the swap state machine once a wipe has finished.
-void func_800F9C6C(void)
-{
-    s32 unk_0;
-    s32 map_id;
+void func_800F9C6C(void) {
+    s32 temp;
+    s32 sp18;
 
-    switch (D_80135520) {
-        case 2:
-            if (!func_800C9510())
-                func_800F9488(3);
-            break;
-        case 3:
-            if (func_800C95D4())
-                func_800F9488(1);
-            break;
-        case 4:
-            if (!func_800C9510())
-                func_800F9488(5);
-            break;
-        case 5:
-            func_800F9488(6);
-            break;
-        case 6:
-            if (func_800C95D4())
-                func_800F9488(1);
-            break;
-        case 7:
-            if (!func_800C9510())
-                func_800F9488(8);
-            break;
-        case 8:
-            func_800F9488(9);
-            break;
-        case 9:
-            if (func_800C95D4())
-                func_800F9488(1);
-            break;
-        case 10:
+    switch (D_80135520.unk0) {
+    case 2:
+        if (func_800C9510() == 0) {
+            func_800F9488(3);
+            return;
+        }
+    default:
+        return;
+    case 3:
+        if (func_800C95D4() != 0) {
             func_800F9488(1);
-            break;
-        case 11:
+            return;
+        }
+        break;
+    case 4:
+        if (func_800C9510() == 0) {
+            func_800F9488(5);
+            return;
+        }
+        break;
+    case 5:
+        func_800F9488(6);
+        return;
+    case 6:
+        if (func_800C95D4() != 0) {
             func_800F9488(1);
-            break;
-        case 12:
-            if (_character_findCharOfTransform(func_800F929C()) == -1)
-                func_800F9488(7);
-            else
-                func_800F9488(10);
-            break;
-        case 13:
-            if (!func_800C9510())
-                func_800F9488(14);
-            break;
-        case 14:
-            func_800F9488(15);
-            break;
-        case 15:
-            if (func_800C95D4())
-                func_800F9488(1);
-            break;
-        case 16:
+            return;
+        }
+        break;
+    case 7:
+        if (func_800C9510() == 0) {
+            func_800F9488(8);
+            return;
+        }
+        break;
+    case 8:
+        func_800F9488(9);
+        return;
+    case 9:
+        if (func_800C95D4() != 0) {
             func_800F9488(1);
-            break;
-        case 17:
+            return;
+        }
+        break;
+    case 10:
+        func_800F9488(1);
+        return;
+    case 11:
+        func_800F9488(1);
+        return;
+    case 12:
+        if (_character_findCharOfTransform(func_800F929C()) == -1) {
+            func_800F9488(7);
+            return;
+        }
+        func_800F9488(0xA);
+        return;
+    case 13:
+        if (func_800C9510() == 0) {
+            func_800F9488(0xE);
+            return;
+        }
+        break;
+    case 14:
+        func_800F9488(0xF);
+        return;
+    case 15:
+        if (func_800C95D4() != 0) {
             func_800F9488(1);
-            break;
-        case 18:
-            map_id = func_800F8A5C(10);
-            if (map_id == map_getCurrent())
-                func_800F9488(16);
-            else
-                func_800F9488(13);
-            break;
-        case 19:
-            map_id = func_800F8A5C(10);
-            if (map_id == map_getCurrent())
-                func_800F9488(17);
+            return;
+        }
+        break;
+    case 16:
+        func_800F9488(1);
+        return;
+    case 17:
+        func_800F9488(1);
+        return;
+    case 18:
+        sp18 = func_800F8A5C(0xA);
+        if (map_getCurrent() == sp18) {
+            func_800F9488(0x10);
+            return;
+        }
+        func_800F9488(0xD);
+        return;
+    case 19:
+        sp18 = func_800F8A5C(0xA);
+        if (map_getCurrent() == sp18) 
+        {
+            func_800F9488(0x11);
+        }
+        break;
     }
 }

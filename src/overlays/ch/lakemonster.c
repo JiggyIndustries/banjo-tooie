@@ -1,5 +1,3 @@
-// Most likely Chompa, the Terrydactyland lake monster that swallows the player and warps them
-// into its belly; also holds a platform that rises from the lake and its switch.
 #include "common.h"
 
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
@@ -7,13 +5,10 @@ extern void func_800DBEFC(void *, s32, f32 *);
 extern void ml_vec3f_add(f32 *, f32 *);
 extern s32 func_80101E4C(Actor *, f32 *);
 extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern u8 D_80802108_chlakemonster[];
 extern void *actor_getAdditionalMem(Actor *, u32);
 extern void ml_vec3f_copy(f32 *, f32 *);
 extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
-extern u8 D_8080212C_chlakemonster[];
-extern u8 D_80802150_chlakemonster[];
 extern void func_800BA994();
 typedef struct {
     u8 pad_0[0xC];
@@ -26,7 +21,6 @@ typedef struct {
     s32 local_0;
     s32 local_1;
 } LakeMonsterEffectBones;
-extern LakeMonsterEffectBones D_80802174_chlakemonster[];
 extern void *func_801039E4(Unk80132ED0 *);
 extern u8 *asset_load(s32);
 extern f32 func_80101F24(Actor *);
@@ -42,15 +36,12 @@ typedef struct {
 } LakeMonsterMorph;
 extern void func_801015D0();
 extern f32 time_getDelta(void);
-extern u8 D_80802030_chlakemonster[];
-extern float D_80802044_chlakemonster[];
 extern void func_8008F8B0(void);
 extern void func_8008F8D8(s32);
 extern void func_8008F904(void *, s32);
 extern void func_8008F938(s32);
 extern void func_8008F964(void *);
 extern void func_8008F9C4(void *, f32);
-extern f32 D_808020D4_chlakemonster[];
 extern void *func_8010D5DC;
 typedef struct {
     s32 f0;
@@ -65,14 +56,8 @@ typedef union {
     s32 local_0;
     s16 local_1[2];
 } LakeMonsterEvent;
-extern int D_80802204_chlakemonster[];
-extern u8 D_8080224C_chlakemonster[];
 extern void _chlakemonster_entrypoint_1();
 extern s32 rand_percentChance(f32);
-extern int D_8080229C_chlakemonster[];
-extern int D_808022E0_chlakemonster[];
-extern int D_80802328_chlakemonster[];
-extern u8 D_808020E0_chlakemonster[];
 extern void func_800BA7C4(s32, f32, f32);
 extern void func_800BA7FC(s32, f32, f32);
 typedef struct {
@@ -81,12 +66,6 @@ typedef struct {
 typedef struct {
     s32 local_0[2];
 } LakeMonsterEventPair;
-extern s32 D_808021B4_chlakemonster[];
-extern s32 D_808021C8_chlakemonster[];
-extern s32 D_808021D0_chlakemonster[];
-extern s32 D_808021E4_chlakemonster[];
-extern s32 D_80802058_chlakemonster[];
-extern s32 D_8080207C_chlakemonster[];
 typedef struct {
     f32 local_0[3];
     f32 local_1[3];
@@ -121,9 +100,96 @@ extern void func_800C31DC(s32, f32);
 extern void func_800C3058(s32, s32);
 extern void func_800C2FDC(s32);
 extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern u8 D_808020BC_chlakemonster[];
-extern u8 D_808022C8_chlakemonster[];
 void func_80801494_chlakemonster();
+// TU-NOTE: the overlay .data is defined here in C. Tables holding function pointers must be
+// in the same unit, otherwise IDO's assembler schedules those functions differently.
+// The externs of D_80802044_chlakemonster, D_80802204_chlakemonster, D_808022E0_chlakemonster and
+// D_80802328_chlakemonster are adjusted to the object type (address-neutral).
+extern void func_80105834();
+extern void func_801018A4();
+extern void func_80107C2C();
+extern void func_80101870();
+extern void _chswitch_entrypoint_13();
+extern void _chswitch_entrypoint_0();
+
+void func_80800C88_chlakemonster(Actor *actor);
+int func_80800064_chlakemonster(s32 actor);
+void func_80800000_chlakemonster(Actor *actor);
+s32 func_808016B0_chlakemonster(Actor *actor, s32 event_id, LakeMonsterEvent event_data);
+void func_80801A60_chlakemonster(Actor *actor);
+void func_808018AC_chlakemonster(s32 arg0);
+void func_80801834_chlakemonster(Actor *actor);
+s32 func_80801E60_chlakemonster(Actor *actor, s32 event_id, s32 param_2);
+void func_80801EE4_chlakemonster(s32 arg0);
+s32 func_80801EA8_chlakemonster(s32 actor);
+s32 func_80801EEC_chlakemonster(s32 actor, s32 event_id, s32 param_2);
+
+u32 D_80801FF0_chlakemonster[16] = {
+    0x0,        0x0,       0x424C0000, 0x1690044, 0x41880000, 0x1690042, 0x40F66666, 0x1FD0042,
+    0x4019999A, 0x1FE0042, 0x40F66666, 0x1FD0084, 0x424C0000, 0x1690044, 0x41880000, 0x1690002};
+u8 D_80802030_chlakemonster[20] = {0x0, 0x13, 0x5, 0x4F, 0x0, 0xD,  0x0,  0xF3, 0x1, 0x0,
+                                   0x0, 0x18, 0x0, 0x1,  0x9, 0xC4, 0x13, 0x88, 0x0, 0x0};
+float D_80802044_chlakemonster[5] = {1.746777e-39f, 1.194202e-39f, 2.3509954e-38f, 9.5339e-41f,
+                                     3.4331227e-27f};
+s32 D_80802058_chlakemonster[9] = {0x130551, 0xD00CC,  0xE60018,  0x109C4, 0x13880000,
+                                   0x1304EF, 0x180001, 0x9C41388, 0x0};
+s32 D_8080207C_chlakemonster[4] = {0x130554, 0x180001, 0x9C41388, 0x0};
+u8 D_8080208C_chlakemonster[24] = {0x0, 0x13, 0x5,  0x50, 0x0,  0xD,  0x0, 0xD9,
+                                   0x0, 0xF3, 0x0,  0x16, 0x3E, 0x80, 0x0, 0x1,
+                                   0x9, 0xC4, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
+u8 D_808020A4_chlakemonster[24] = {0x0, 0x13, 0x5,  0x50, 0x0,  0xD,  0x1, 0xF,
+                                   0x1, 0x28, 0x0,  0x16, 0x3E, 0x80, 0x0, 0x1,
+                                   0x9, 0xC4, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
+u8 D_808020BC_chlakemonster[24] = {0x0, 0x13, 0x3,  0xED, 0x0,  0xD,  0x0, 0x66,
+                                   0x0, 0x80, 0x0,  0x16, 0x2E, 0xE0, 0x0, 0x1,
+                                   0x9, 0xC4, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
+f32 D_808020D4_chlakemonster[3] = {0.0f, -1.9e+03f, 0.0f};
+u8 D_808020E0_chlakemonster[40] = {0x0, 0x1D, 0x9,  0xF3, 0x0,  0x20, 0xFF, 0xFF, 0xFE, 0xB4,
+                                   0x0, 0x1B, 0xF2, 0x54, 0xF2, 0x54, 0x0,  0x7,  0x0,  0x1,
+                                   0x0, 0x15, 0x0,  0x0,  0x0,  0xCC, 0x0,  0x2B, 0x0,  0x80,
+                                   0x1, 0x0,  0x0,  0x16, 0x10, 0x0,  0x0,  0x0,  0x0,  0x0};
+u8 D_80802108_chlakemonster[36] = {0x0,  0x1D, 0x9,  0xDD, 0x0,  0x16, 0x2,  0x0,  0x80,
+                                   0x2,  0x0,  0x22, 0x0,  0x80, 0x0,  0x80, 0x5,  0x80,
+                                   0x7,  0x80, 0x0,  0x15, 0x0,  0x33, 0x0,  0x80, 0x0,
+                                   0x2B, 0x0,  0x19, 0x0,  0x40, 0x0,  0x0,  0x0,  0x0};
+u8 D_8080212C_chlakemonster[36] = {0x0,  0x1D, 0x9,  0xDD, 0x0, 0x16, 0x2, 0x0,  0x80,
+                                   0x2,  0x0,  0x22, 0x0,  0x0, 0x0,  0x0, 0x1,  0xCC,
+                                   0x2,  0x80, 0x0,  0x15, 0x0, 0x0,  0x0, 0x80, 0x0,
+                                   0x2B, 0x1,  0x99, 0x2,  0x0, 0x0,  0x0, 0x0,  0x0};
+u8 D_80802150_chlakemonster[36] = {0x0,  0x1D, 0x9,  0xDD, 0x0, 0x16, 0x2, 0x0,  0x80,
+                                   0x2,  0x0,  0x22, 0x0,  0x0, 0x0,  0x0, 0x0,  0xCC,
+                                   0x1,  0x80, 0x0,  0x15, 0x0, 0x0,  0x0, 0x4C, 0x0,
+                                   0x2B, 0x1,  0x99, 0x2,  0x0, 0x0,  0x0, 0x0,  0x0};
+LakeMonsterEffectBones D_80802174_chlakemonster[8] = {0x4, 0x9, 0x9, 0xB, 0xB, 0xA, 0xA, 0x5,
+                                                      0x5, 0x7, 0x7, 0x8, 0x8, 0x6, 0x6, 0x4};
+s32 D_808021B4_chlakemonster[5] = {0x3D71A9FC, 0x3ED1EB85, 0x3F47AE14, 0x3F70A3D7, -0x40800000};
+s32 D_808021C8_chlakemonster[2] = {0x3E75C28F, -0x40800000};
+s32 D_808021D0_chlakemonster[5] = {0x3F1C28F6, 0x3F2B851F, 0x3F326E98, 0x3F400000, -0x40800000};
+s32 D_808021E4_chlakemonster[2] = {0x3CBC6A7F, -0x40800000};
+f32 D_808021EC_chlakemonster[3] = {0.55f, 0.75f, -1.0f};
+u8 D_808021F8_chlakemonster[12] = {0x0, 0x0, 0x0, 0x0, 0xC4, 0xED, 0x80, 0x0, 0x0, 0x0, 0x0, 0x0};
+ActorData D_80802204_chlakemonster = {741, 768, 0x6D5, 1, D_80801FF0_chlakemonster, func_80800C88_chlakemonster, func_80105834,
+    func_801018A4, 0, 0, 0.0f, 0, 0, {{8, 1132}}, func_80800064_chlakemonster, NULL,
+    0, 0, func_80800000_chlakemonster, func_80107C2C, {{-32640, 2}}, func_808016B0_chlakemonster,
+    0, 0};
+u8 D_8080224C_chlakemonster[80] = {
+    0x0,  0x1D, 0x9, 0xD9, 0x0,  0x16, 0x0, 0x4,  0x0, 0x1B, 0x0,  0x96, 0x0,  0x96, 0x0, 0x7,
+    0x0,  0x1,  0x0, 0x15, 0x0,  0x0,  0x0, 0xCC, 0x0, 0x20, 0xFF, 0xFF, 0xFE, 0xFF, 0x0, 0x2F,
+    0x0,  0x40, 0x0, 0x40, 0x0,  0x0,  0x0, 0x0,  0x0, 0x19, 0x0,  0x0,  0x0,  0x33, 0x0, 0x2B,
+    0x0,  0x80, 0x0, 0xC0, 0x0,  0x22, 0x0, 0xC,  0x0, 0x19, 0x0,  0x26, 0x0,  0x59, 0x0, 0x2C,
+    0xFF, 0xD8, 0x1, 0x90, 0xFF, 0xD8, 0x0, 0x28, 0x1, 0xF4, 0x0,  0x28, 0x0,  0x0,  0x0, 0x0};
+int D_8080229C_chlakemonster[11] = {0x1D09DD, 0x2A0000,  0x190180, 0x1800015, 0x3300B3, 0x160200,
+                                    0x20C4C4, -0x9FFFDE, 0x8000C0, 0x1800280, 0x0};
+u8 D_808022C8_chlakemonster[24] = {0x2, 0x6, 0x0, 0x13, 0x3, 0xEC, 0x0,  0xA,  0x0, 0x25, 0x0, 0x16,
+                                   0x0, 0x0, 0x0, 0x1,  0x9, 0xC4, 0x13, 0x88, 0x0, 0x0,  0x0, 0x0};
+ActorData D_808022E0_chlakemonster = {742, 769, 0x74B, 1, NULL, func_80801A60_chlakemonster, func_80105834, func_80101870,
+    0x1770, 0, 0.0f, 0, 0, {{0, 3072}}, func_808018AC_chlakemonster, NULL, 0, 0,
+    func_80801834_chlakemonster, func_80107C2C, {{-32760, 1026}}, func_80801E60_chlakemonster,
+    0, 0};
+ActorData D_80802328_chlakemonster = {743, 880, 0x94B, 1, (void *)0x8011A298, _chswitch_entrypoint_13, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, func_80801EE4_chlakemonster, _chswitch_entrypoint_0,
+    0, 0, func_80801EA8_chlakemonster, func_80107C2C, {{-32760, 3072}}, func_80801EEC_chlakemonster,
+    0, 0};
 
 // Chompa: lurk/leap/swallow state machine, warp into its belly, splash particles.
 void func_80800000_chlakemonster(Actor *actor)
@@ -727,11 +793,10 @@ s32 func_808016B0_chlakemonster(Actor *actor, s32 event_id, LakeMonsterEvent eve
     return 1;
 }
 
-int chlakemonster_entrypoint_0()
+ActorData* chlakemonster_entrypoint_0()
 {
     return &D_80802204_chlakemonster;
 }
-
 // Platform rising from the lake (bubbles, ripples, loop sound) and the switch that raises it.
 void func_80801790_chlakemonster(Actor *actor, s32 new_state)
 {
@@ -766,10 +831,9 @@ void func_80801834_chlakemonster(Actor *actor)
     }
 }
 
-void func_808018AC_chlakemonster(s32 arg0)
+void func_808018AC_chlakemonster(s32 arg0) 
 {
 }
-
 s32 chlakemonster_entrypoint_1(s32 param_0)
 {
     _fxripple_entrypoint_0(0);
@@ -902,11 +966,10 @@ s32 func_80801E60_chlakemonster(Actor *actor, s32 event_id, s32 param_2)
     return 1;
 }
 
-int chlakemonster_entrypoint_4()
+ActorData* chlakemonster_entrypoint_4()
 {
-    return (int) &D_808022E0_chlakemonster;
+    return &D_808022E0_chlakemonster;
 }
-
 s32 func_80801EA8_chlakemonster(s32 actor)
 {
     _chswitch_entrypoint_14(actor, 0x187);
@@ -914,10 +977,9 @@ s32 func_80801EA8_chlakemonster(s32 actor)
         actor_disableCollision(actor);
 }
 
-void func_80801EE4_chlakemonster(s32 arg0)
+void func_80801EE4_chlakemonster(s32 arg0) 
 {
 }
-
 s32 func_80801EEC_chlakemonster(s32 actor, s32 event_id, s32 param_2)
 {
     // Matching: extra temporary needed for the match.
@@ -933,126 +995,7 @@ func_80801EEC_chlakemonster_end:
     return result;
 }
 
-int chlakemonster_entrypoint_5()
+ActorData* chlakemonster_entrypoint_5()
 {
     return &D_80802328_chlakemonster;
 }
-
-// TU-NOTE: the overlay .data is defined here in C. Tables holding function pointers must be
-// in the same unit, otherwise IDO's assembler schedules those functions differently.
-// The externs of D_80802044_chlakemonster, D_80802204_chlakemonster, D_808022E0_chlakemonster and
-// D_80802328_chlakemonster are adjusted to the object type (address-neutral).
-extern void func_80105834();
-extern void func_801018A4();
-extern void func_80107C2C();
-extern void func_80101870();
-extern void _chswitch_entrypoint_13();
-extern void _chswitch_entrypoint_0();
-u32 D_80801FF0_chlakemonster[16] = {
-    0x0,        0x0,       0x424C0000, 0x1690044, 0x41880000, 0x1690042, 0x40F66666, 0x1FD0042,
-    0x4019999A, 0x1FE0042, 0x40F66666, 0x1FD0084, 0x424C0000, 0x1690044, 0x41880000, 0x1690002};
-u8 D_80802030_chlakemonster[20] = {0x0, 0x13, 0x5, 0x4F, 0x0, 0xD,  0x0,  0xF3, 0x1, 0x0,
-                                   0x0, 0x18, 0x0, 0x1,  0x9, 0xC4, 0x13, 0x88, 0x0, 0x0};
-float D_80802044_chlakemonster[5] = {1.746777e-39f, 1.194202e-39f, 2.3509954e-38f, 9.5339e-41f,
-                                     3.4331227e-27f};
-s32 D_80802058_chlakemonster[9] = {0x130551, 0xD00CC,  0xE60018,  0x109C4, 0x13880000,
-                                   0x1304EF, 0x180001, 0x9C41388, 0x0};
-s32 D_8080207C_chlakemonster[4] = {0x130554, 0x180001, 0x9C41388, 0x0};
-u8 D_8080208C_chlakemonster[24] = {0x0, 0x13, 0x5,  0x50, 0x0,  0xD,  0x0, 0xD9,
-                                   0x0, 0xF3, 0x0,  0x16, 0x3E, 0x80, 0x0, 0x1,
-                                   0x9, 0xC4, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
-u8 D_808020A4_chlakemonster[24] = {0x0, 0x13, 0x5,  0x50, 0x0,  0xD,  0x1, 0xF,
-                                   0x1, 0x28, 0x0,  0x16, 0x3E, 0x80, 0x0, 0x1,
-                                   0x9, 0xC4, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
-u8 D_808020BC_chlakemonster[24] = {0x0, 0x13, 0x3,  0xED, 0x0,  0xD,  0x0, 0x66,
-                                   0x0, 0x80, 0x0,  0x16, 0x2E, 0xE0, 0x0, 0x1,
-                                   0x9, 0xC4, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
-f32 D_808020D4_chlakemonster[3] = {0.0f, -1.9e+03f, 0.0f};
-u8 D_808020E0_chlakemonster[40] = {0x0, 0x1D, 0x9,  0xF3, 0x0,  0x20, 0xFF, 0xFF, 0xFE, 0xB4,
-                                   0x0, 0x1B, 0xF2, 0x54, 0xF2, 0x54, 0x0,  0x7,  0x0,  0x1,
-                                   0x0, 0x15, 0x0,  0x0,  0x0,  0xCC, 0x0,  0x2B, 0x0,  0x80,
-                                   0x1, 0x0,  0x0,  0x16, 0x10, 0x0,  0x0,  0x0,  0x0,  0x0};
-u8 D_80802108_chlakemonster[36] = {0x0,  0x1D, 0x9,  0xDD, 0x0,  0x16, 0x2,  0x0,  0x80,
-                                   0x2,  0x0,  0x22, 0x0,  0x80, 0x0,  0x80, 0x5,  0x80,
-                                   0x7,  0x80, 0x0,  0x15, 0x0,  0x33, 0x0,  0x80, 0x0,
-                                   0x2B, 0x0,  0x19, 0x0,  0x40, 0x0,  0x0,  0x0,  0x0};
-u8 D_8080212C_chlakemonster[36] = {0x0,  0x1D, 0x9,  0xDD, 0x0, 0x16, 0x2, 0x0,  0x80,
-                                   0x2,  0x0,  0x22, 0x0,  0x0, 0x0,  0x0, 0x1,  0xCC,
-                                   0x2,  0x80, 0x0,  0x15, 0x0, 0x0,  0x0, 0x80, 0x0,
-                                   0x2B, 0x1,  0x99, 0x2,  0x0, 0x0,  0x0, 0x0,  0x0};
-u8 D_80802150_chlakemonster[36] = {0x0,  0x1D, 0x9,  0xDD, 0x0, 0x16, 0x2, 0x0,  0x80,
-                                   0x2,  0x0,  0x22, 0x0,  0x0, 0x0,  0x0, 0x0,  0xCC,
-                                   0x1,  0x80, 0x0,  0x15, 0x0, 0x0,  0x0, 0x4C, 0x0,
-                                   0x2B, 0x1,  0x99, 0x2,  0x0, 0x0,  0x0, 0x0,  0x0};
-LakeMonsterEffectBones D_80802174_chlakemonster[8] = {0x4, 0x9, 0x9, 0xB, 0xB, 0xA, 0xA, 0x5,
-                                                      0x5, 0x7, 0x7, 0x8, 0x8, 0x6, 0x6, 0x4};
-s32 D_808021B4_chlakemonster[5] = {0x3D71A9FC, 0x3ED1EB85, 0x3F47AE14, 0x3F70A3D7, -0x40800000};
-s32 D_808021C8_chlakemonster[2] = {0x3E75C28F, -0x40800000};
-s32 D_808021D0_chlakemonster[5] = {0x3F1C28F6, 0x3F2B851F, 0x3F326E98, 0x3F400000, -0x40800000};
-s32 D_808021E4_chlakemonster[2] = {0x3CBC6A7F, -0x40800000};
-f32 D_808021EC_chlakemonster[3] = {0.55f, 0.75f, -1.0f};
-u8 D_808021F8_chlakemonster[12] = {0x0, 0x0, 0x0, 0x0, 0xC4, 0xED, 0x80, 0x0, 0x0, 0x0, 0x0, 0x0};
-int D_80802204_chlakemonster[18] = {0x2E50300,
-                                    0x6D50001,
-                                    (u32) &D_80801FF0_chlakemonster,
-                                    (u32) func_80800C88_chlakemonster,
-                                    (u32) func_80105834,
-                                    (u32) func_801018A4,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x8046C,
-                                    (u32) func_80800064_chlakemonster,
-                                    0x0,
-                                    0x0,
-                                    (u32) func_80800000_chlakemonster,
-                                    (u32) func_80107C2C,
-                                    -0x7F7FFFFE,
-                                    (u32) func_808016B0_chlakemonster,
-                                    0x0};
-u8 D_8080224C_chlakemonster[80] = {
-    0x0,  0x1D, 0x9, 0xD9, 0x0,  0x16, 0x0, 0x4,  0x0, 0x1B, 0x0,  0x96, 0x0,  0x96, 0x0, 0x7,
-    0x0,  0x1,  0x0, 0x15, 0x0,  0x0,  0x0, 0xCC, 0x0, 0x20, 0xFF, 0xFF, 0xFE, 0xFF, 0x0, 0x2F,
-    0x0,  0x40, 0x0, 0x40, 0x0,  0x0,  0x0, 0x0,  0x0, 0x19, 0x0,  0x0,  0x0,  0x33, 0x0, 0x2B,
-    0x0,  0x80, 0x0, 0xC0, 0x0,  0x22, 0x0, 0xC,  0x0, 0x19, 0x0,  0x26, 0x0,  0x59, 0x0, 0x2C,
-    0xFF, 0xD8, 0x1, 0x90, 0xFF, 0xD8, 0x0, 0x28, 0x1, 0xF4, 0x0,  0x28, 0x0,  0x0,  0x0, 0x0};
-int D_8080229C_chlakemonster[11] = {0x1D09DD, 0x2A0000,  0x190180, 0x1800015, 0x3300B3, 0x160200,
-                                    0x20C4C4, -0x9FFFDE, 0x8000C0, 0x1800280, 0x0};
-u8 D_808022C8_chlakemonster[24] = {0x2, 0x6, 0x0, 0x13, 0x3, 0xEC, 0x0,  0xA,  0x0, 0x25, 0x0, 0x16,
-                                   0x0, 0x0, 0x0, 0x1,  0x9, 0xC4, 0x13, 0x88, 0x0, 0x0,  0x0, 0x0};
-int D_808022E0_chlakemonster[18] = {0x2E60301,
-                                    0x74B0001,
-                                    0x0,
-                                    (u32) func_80801A60_chlakemonster,
-                                    (u32) func_80105834,
-                                    (u32) func_80101870,
-                                    0x17700000,
-                                    0x0,
-                                    0x0,
-                                    0xC00,
-                                    (u32) func_808018AC_chlakemonster,
-                                    0x0,
-                                    0x0,
-                                    (u32) func_80801834_chlakemonster,
-                                    (u32) func_80107C2C,
-                                    -0x7FF7FBFE,
-                                    (u32) func_80801E60_chlakemonster,
-                                    0x0};
-int D_80802328_chlakemonster[18] = {0x2E70370,
-                                    0x94B0001,
-                                    -0x7FEE5D68,
-                                    (u32) _chswitch_entrypoint_13,
-                                    (u32) func_80105834,
-                                    (u32) func_80101870,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x808,
-                                    (u32) func_80801EE4_chlakemonster,
-                                    (u32) _chswitch_entrypoint_0,
-                                    0x0,
-                                    (u32) func_80801EA8_chlakemonster,
-                                    (u32) func_80107C2C,
-                                    -0x7FF7F400,
-                                    (u32) func_80801EEC_chlakemonster,
-                                    0x0};

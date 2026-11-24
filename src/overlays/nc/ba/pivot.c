@@ -1,90 +1,72 @@
-// Probably the pivot camera mode: orbits the player with an extra yaw offset and routes the
-// view through up to 4 camera waypoints when present.
 #include "nc/ba/pivot.h"
 
-extern f32 _ncbawaypoint_entrypoint_3(void *, Vec3f *, Vec3f *);
-extern f32 ml_vec3f_magnitude(Vec3f *);
-extern f32 func_80115358(void *, f32);
-extern f32 func_80115750(void *, f32);
-extern f32 func_80112C3C(void *, f32);
-extern f32 func_801125E8(void *);
-extern void func_800EEBF0(Vec3f *, f32 *, f32);
-
-s32 ncbapivot_entrypoint_0()
+s32 ncbapivot_entrypoint_0() 
 {
     return 0x4;
 }
 
-void func_80800008_ncbapivot(PlayerState *arg0, f32 *arg1)
+void func_80800008_ncbapivot(PlayerState* arg0, f32* arg1)
 {
-    func_80112524(arg0, arg1);
+    func_80112524(arg0,arg1);
 }
 
-int ncbapivot_entrypoint_1(s32 cam_arg)
+void ncbapivot_entrypoint_1(PlayerState* self)
 {
-    s32 cam;
-    // Matching: `| 0` copies the parameter into a local for the match.
-    cam = cam_arg | 0;
-    func_801120CC(cam, 0x44FA0000, 0x457A0000, 0xC57A0000);
-    func_80111B8C(cam, 0x40800000, 0x41000000);
-    func_801124D0(cam, 1);
-    func_80115858(cam, 1);
-    func_80115870(cam, 0x40A00000);
+    func_801120CC(self, 2000.0f, 4000.0f, -4000.0f);
+    func_80111B8C(self, 4.0f, 8.0f);
+    func_801124D0(self, 1);
+    func_80115858(self, 1);
+    func_80115870(self, 5.0f);
 }
 
-void ncbapivot_entrypoint_2(s32 arg0)
+void ncbapivot_entrypoint_2(s32 arg0) 
 {
 }
-
-// Orbit camera with a yaw offset; routes the view through the waypoints when there are any.
-void ncbapivot_entrypoint_3(u8 *cam)
+void ncbapivot_entrypoint_3(PlayerState* self)
 {
-    Vec3f target;
-    Vec3f rot;
-    Vec3f offset;
-    Vec3f pos;
+    f32 target[3];
+    f32 sp60[3];
+    f32 diff[3];
+    f32 pos[3];
     f32 dist;
-    f32 waypoint_dist;
-    f32 total_dist;
-    f32 angles[2];
-    Vec3f look_at;
+    f32 waypointDist;
+    f32 angles[3];
+    f32 pivot[3];
 
-    func_8011607C(cam, 1);
-    func_80113978(cam, 1, 0);
-    func_80800008_ncbapivot(cam, &target);
-    func_801107F0(cam, &pos);
-    ml_vec3f_copy(&look_at, &target);
-    if (**(s32 **) (cam + 0x5C)) {
-        waypoint_dist = _ncbawaypoint_entrypoint_3(cam, &look_at, &pos);
+    func_8011607C(self, 1);
+    func_80113978(self, 1, 0);
+    func_80800008_ncbapivot(self, target);
+    func_801107F0(self, pos);
+    ml_vec3f_copy(pivot, target);
+    if (self->waypoint->unk0) {
+        waypointDist = _ncbawaypoint_entrypoint_3(self, pivot, pos);
     } else {
-        waypoint_dist = 0.0f;
+        waypointDist = 0.0f;
     }
-    ml_getdiff_vec3f(&offset, &pos, &look_at);
-    total_dist = ml_vec3f_magnitude(&offset) + waypoint_dist;
-    func_800F1A88(&offset, angles);
-    dist = func_80115358(cam, total_dist);
-    angles[0] = func_80115750(cam, angles[0]);
-    angles[1] = func_80112C3C(cam, angles[1]);
-    angles[1] += func_801125E8(cam);
-    dist -= waypoint_dist;
-    func_800EEBF0(&offset, angles, dist);
-    ml_vec3f_sum(&pos, &look_at, &offset);
-    if (func_80111FD4(cam, &pos)) {
-        if (func_801138A0(cam)) {
-            if (func_801138F4(cam)) {
-                func_80110F44(cam);
+    ml_getdiff_vec3f(diff, pos, pivot);
+    angles[2] = ml_vec3f_magnitude(diff) + waypointDist;
+    func_800F1A88(diff, angles);
+    dist = func_80115358(self, angles[2]);
+    angles[0] = func_80115750(self, angles[0]);
+    angles[1] = func_80112C3C(self, angles[1]);
+    angles[1] += func_801125E8(self);
+    dist -= waypointDist;
+    func_800EEBF0(diff, angles, dist);
+    ml_vec3f_sum(pos, pivot, diff);
+    if (func_80111FD4(self, pos)) {
+        if (func_801138A0(self)) {
+            if (func_801138F4(self)) {
+                func_80110F44(self);
             }
-        } else if (func_80115580(cam, &look_at) || func_80115580(cam, &target)) {
-            if (func_801138F4(cam)) {
-                func_80110F44(cam);
+        } else if (func_80115580(self, pivot) || func_80115580(self, target)) {
+            if (func_801138F4(self)) {
+                func_80110F44(self);
             }
         }
     }
-    func_80110A68(cam, &rot, &target);
-    func_80110790(cam, &rot);
-    if (waypoint_dist != 0.0f) {
-        func_80111310(cam);
+    func_80110A68(self, sp60, target);
+    func_80110790(self, sp60);
+    if (waypointDist != 0.0f) {
+        func_80111310(self);
     }
 }
-
-// TU-NOTE: the overlay .data (formerly asm/data/overlays/nc/ba/pivot.data.s) is defined in C; values come from the ROM.

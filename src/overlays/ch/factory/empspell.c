@@ -1,22 +1,7 @@
-// Probably the wall-crusher corridor controller: a long conveyor carries the player towards two
-// crushers, and Mumbo's EMP spell from pad 0xB powers them down for 45 s. One 11-state actor.
 #include "common.h"
 
 extern void _chfactoryempspell_entrypoint_0(void);
-extern int D_808021BC_chfactoryempspell[];
-extern int D_8080221C_chfactoryempspell[];
-extern int D_80802228_chfactoryempspell[];
-extern int D_808021D4_chfactoryempspell[];
-extern int D_808021EC_chfactoryempspell[];
-extern int D_80802234_chfactoryempspell[];
-extern int D_80802204_chfactoryempspell[];
 extern void _sumumbofx_entrypoint_6(s32, f32, f32, s32, s32, void *, void *, void *);
-extern f32 D_808022C8_chfactoryempspell[][3];
-extern f32 D_808022E0_chfactoryempspell[][3];
-extern f32 D_808022F8_chfactoryempspell[][3];
-extern f32 D_80802310_chfactoryempspell[][3];
-extern u8 D_80802240_chfactoryempspell[];
-extern u8 D_8080227C_chfactoryempspell[];
 extern f32 rand_f(void);
 extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
@@ -37,13 +22,6 @@ typedef struct {
     u16 pad_10 : 1;
     u16 pad_12;
 } EmpLightRecord1081;
-extern u8 D_80802390_chfactoryempspell[];
-extern u8 D_80802384_chfactoryempspell[];
-extern u8 D_80802328_chfactoryempspell[];
-extern u8 D_8080239C_chfactoryempspell[];
-extern u8 D_808023B4_chfactoryempspell[];
-extern u8 D_80802374_chfactoryempspell[];
-extern u8 D_808023A8_chfactoryempspell[];
 typedef struct {
     f32 x;
     f32 y;
@@ -71,7 +49,6 @@ typedef struct {
 } FactoryEMPPlayerLights;
 extern void _sumumbofx_entrypoint_24(void *, f32);
 extern void _sumumbofx_entrypoint_28(void *, f32 *, f32, f32);
-extern int D_80802414_chfactoryempspell[];
 extern Actor *_subaddiefind_entrypoint_2(s32, s32 *);
 extern Actor *_subaddiefind_entrypoint_3(s32, s32 *);
 extern void _sumumbofx_entrypoint_5(void *, f32);
@@ -92,14 +69,11 @@ typedef struct {
     s16 handles[15];
 } FactoryEMPHandlerData;
 extern f32 func_800138D0(f32);
-
 extern f32 ml_map_f(f32, f32, f32, f32, f32);
-
 extern void func_80100E18();
 extern void *func_80100A74();
 extern s16 func_80100D24();
 extern void _sumumbofx_entrypoint_3(void *, f32);
-extern s32 D_80802170_chfactoryempspell[];
 typedef struct {
     f32 pos[2];
     u8 unk_8;
@@ -115,44 +89,97 @@ typedef struct {
     s32 lights[4];
     s32 segment;
 } FactoryEMPDrawData;
-extern Vec3f D_80802180_chfactoryempspell;
-extern Vec3f D_8080218C_chfactoryempspell;
-extern Vec3f D_80802198_chfactoryempspell;
-extern Vec3f D_808021A4_chfactoryempspell;
-extern Vec3f D_808021B0_chfactoryempspell;
-
 void func_80801F30_chfactoryempspell();
-
 void func_80801E48_chfactoryempspell();
-
 void func_80801AB4_chfactoryempspell();
-
 void func_80801844_chfactoryempspell();
-
 void func_808016AC_chfactoryempspell();
-
 void func_808012C0_chfactoryempspell(f32 param_0, f32 param_1);
-
 void func_80801130_chfactoryempspell(s32 param_0, s32 param_1, f32 param_2);
-
 extern s32 func_801017D0(s32 *);
 extern int func_800DE498(s32, f32 *, f32 *, f32, s32, s32);
-extern f32 D_808023C0_chfactoryempspell[];
-extern f32 D_808023CC_chfactoryempspell[];
-extern f32 D_808023D8_chfactoryempspell[];
-extern f32 D_808023E4_chfactoryempspell[];
-extern s32 D_808023F0_chfactoryempspell[];
-extern s32 D_808023FC_chfactoryempspell[];
 extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 extern void func_800F3214(s32 *, s32 *, s32 *, f32);
 extern f32 ml_mapNormal_f(f32, f32, f32);
-extern u8 D_80802408_chfactoryempspell[];
 extern void func_800C31DC(s32, f32);
 void func_80800A08_chfactoryempspell();
 void func_80801C00_chfactoryempspell(Actor *param_0, f32 param_1);
 void func_80801E9C_chfactoryempspell(Actor *param_0, f32 param_1);
 extern void func_80105834(), func_80107C2C(), func_80800000_chfactoryempspell(),
     func_80800C7C_chfactoryempspell(), func_80801FE0_chfactoryempspell();
+void func_80801038_chfactoryempspell();
+
+void func_80800000_chfactoryempspell();
+void func_80800C7C_chfactoryempspell();
+void func_80801FE0_chfactoryempspell();
+s32 func_80800630_chfactoryempspell(Actor *actor, s32 msg, s32 arg);
+
+s32 D_80802170_chfactoryempspell[4] = {0x130527, 0x1636B0, 0x100C8, 0x17700000};
+Vec3f D_80802180_chfactoryempspell = {-5.2e+03f, -6.5e+02f, 7e+02f};
+Vec3f D_8080218C_chfactoryempspell = {5.2e+03f, 2.2e+03f, 4.8e+03f};
+Vec3f D_80802198_chfactoryempspell = {-5.95e+03f, -2e+01f, 4e+03f};
+Vec3f D_808021A4_chfactoryempspell = {0.0f, 9e+01f, 0.0f};
+Vec3f D_808021B0_chfactoryempspell = {0.0f, 2.7e+02f, 0.0f};
+int D_808021BC_chfactoryempspell[6] = {-0x3AFA4000, 0x44A8C000, 0x454B2000,
+                                       0x45584000,  0x44A8C000, 0x454B2000};
+int D_808021D4_chfactoryempspell[6] = {-0x3AFA4000, 0x43660000, 0x454B2000,
+                                       0x45584000,  0x43660000, 0x454B2000};
+int D_808021EC_chfactoryempspell[6] = {-0x3AFA4000, 0x44A8C000, 0x45947000,
+                                       0x45584000,  0x44A8C000, 0x45947000};
+int D_80802204_chfactoryempspell[6] = {-0x3AFA4000, 0x43660000, 0x45947000,
+                                       0x45584000,  0x43660000, 0x45947000};
+int D_8080221C_chfactoryempspell[3] = {0x0, 0x0, 0x0};
+int D_80802228_chfactoryempspell[3] = {0x42B40000, 0x0, 0x0};
+int D_80802234_chfactoryempspell[3] = {0x43870000, 0x0, 0x0};
+u8 D_80802240_chfactoryempspell[60] = {
+    0x0,  0x1D, 0x9,  0xC9, 0x0,  0x2B, 0x2,  0x0,  0x3,  0x0,  0x0,  0x22, 0x2, 0x0,  0x2,
+    0x80, 0x6,  0x0,  0x8,  0x0,  0x0,  0x16, 0x10, 0x0,  0x0,  0x15, 0x0,  0x0, 0x0,  0x33,
+    0x0,  0x19, 0x0,  0x0,  0x0,  0x7,  0x0,  0x2C, 0xFF, 0xEC, 0x0,  0x14, 0x0, 0x14, 0x0,
+    0x14, 0x0,  0x28, 0x0,  0x14, 0x0,  0x20, 0x60, 0x60, 0x60, 0x80, 0x0,  0x0, 0x0,  0x0};
+u8 D_8080227C_chfactoryempspell[76] = {
+    0x0, 0x1D, 0x9,  0xCD, 0x0, 0x1B, 0xFC, 0x18, 0xFC, 0xE0, 0x0, 0x2D, 0x1, 0x5E, 0x2, 0xEE,
+    0x0, 0x16, 0x10, 0x0,  0x0, 0x27, 0x0,  0x0,  0x0,  0xC8, 0x0, 0x0,  0x1, 0x90, 0x0, 0x22,
+    0x0, 0x19, 0x0,  0x1E, 0x0, 0x0,  0x0,  0x0,  0x0,  0x15, 0x0, 0x0,  0x0, 0x99, 0x0, 0xE,
+    0x0, 0x0,  0x0,  0x32, 0x0, 0x2B, 0x1,  0x0,  0x1,  0x80, 0x0, 0x2F, 0x0, 0x80, 0x0, 0x80,
+    0x0, 0x0,  0x0,  0x33, 0x0, 0x4C, 0x0,  0x0,  0x0,  0x66, 0x0, 0x0};
+f32 D_808022C8_chfactoryempspell[2][3] = {-2.4e+03f, 1.35e+03f, 3.3e+03f,
+                                          3.6e+03f,  1.35e+03f, 3.3e+03f};
+f32 D_808022E0_chfactoryempspell[2][3] = {-2.4e+03f, 2.3e+02f, 3.3e+03f,
+                                          3.6e+03f,  2.3e+02f, 3.3e+03f};
+f32 D_808022F8_chfactoryempspell[2][3] = {-2.4e+03f, 1.35e+03f, 4.7e+03f,
+                                          3.6e+03f,  1.35e+03f, 4.7e+03f};
+f32 D_80802310_chfactoryempspell[2][3] = {-2.4e+03f, 2.3e+02f, 4.7e+03f,
+                                          3.6e+03f,  2.3e+02f, 4.7e+03f};
+u8 D_80802328_chfactoryempspell[76] = {
+    0x0, 0x1D, 0x9,  0xCD, 0x0, 0x1B, 0xFC, 0x18, 0xFC, 0xE0, 0x0, 0x2D, 0x1, 0x5E, 0x2, 0xEE,
+    0x0, 0x16, 0x10, 0x0,  0x0, 0x27, 0x0,  0x0,  0x0,  0xC8, 0x0, 0x0,  0x1, 0x90, 0x0, 0x22,
+    0x0, 0x19, 0x0,  0x1E, 0x0, 0x0,  0x0,  0x0,  0x0,  0x15, 0x0, 0x0,  0x0, 0x99, 0x0, 0xE,
+    0x0, 0x0,  0x0,  0x32, 0x0, 0x2B, 0x0,  0x80, 0x0,  0xB3, 0x0, 0x2F, 0x0, 0x80, 0x0, 0x80,
+    0x0, 0x0,  0x0,  0x33, 0x0, 0x4C, 0x0,  0x0,  0x0,  0x66, 0x0, 0x0};
+u8 D_80802374_chfactoryempspell[16] = {0x0, 0x13, 0x5,  0x2E, 0x0, 0xA, 0x0, 0xCC,
+                                       0x0, 0x16, 0x7F, 0xFF, 0x0, 0x0, 0x0, 0x0};
+u8 D_80802384_chfactoryempspell[12] = {0x0, 0x0, 0x0,  0x0,  0x0,  0x0,
+                                       0x0, 0x0, 0x45, 0x8C, 0xA0, 0x0};
+u8 D_80802390_chfactoryempspell[12] = {0x0, 0x0, 0x0,  0x0,  0x0,  0x0,
+                                       0x0, 0x0, 0x45, 0x8F, 0xC0, 0x0};
+u8 D_8080239C_chfactoryempspell[12] = {0x0, 0x0, 0x0,  0x0,  0x0,  0x0,
+                                       0x0, 0x0, 0x45, 0x5A, 0xC0, 0x0};
+u8 D_808023A8_chfactoryempspell[12] = {0x0, 0x0, 0x0,  0x0,  0x0,  0x0,
+                                       0x0, 0x0, 0x45, 0x54, 0x80, 0x0};
+u8 D_808023B4_chfactoryempspell[12] = {0x0,  0x0, 0x0,  0x0,  0x44, 0x54,
+                                       0x80, 0x0, 0x45, 0x7A, 0x0,  0x0};
+f32 D_808023C0_chfactoryempspell[3] = {-2.5e+03f, 1.35e+03f, 3.3e+03f};
+f32 D_808023CC_chfactoryempspell[3] = {-2.5e+03f, 2.3e+02f, 3.3e+03f};
+f32 D_808023D8_chfactoryempspell[3] = {-2.5e+03f, 1.35e+03f, 4.7e+03f};
+f32 D_808023E4_chfactoryempspell[3] = {-2.5e+03f, 2.3e+02f, 4.7e+03f};
+s32 D_808023F0_chfactoryempspell[3] = {0xC8, 0xC8, 0xFF};
+s32 D_808023FC_chfactoryempspell[3] = {0x3C, 0x3C, 0x3C};
+u8 D_80802408_chfactoryempspell[12] = {0x0, 0x13, 0x4,  0xC0, 0x0, 0x2,
+                                       0x0, 0x16, 0x59, 0xD8, 0x0, 0x0};
+ActorData D_80802414_chfactoryempspell = {344, 1006, 0x88A, 1, NULL, func_80800000_chfactoryempspell, func_80105834, func_80800C7C_chfactoryempspell,
+    0x1F40, 0, 0.0f, 0, 0, {{2050, 1024}}, func_80801FE0_chfactoryempspell, NULL,
+    0, 0x70, NULL, func_80107C2C, {{-32768, 1026}}, func_80800630_chfactoryempspell,
+    0, 0};
 
 // Wall-crusher EMP controller: update state machine (Mumbo EMP spell powers the crushers down).
 void func_80800000_chfactoryempspell(actor) Actor *actor;
@@ -329,8 +356,6 @@ void func_80800000_chfactoryempspell(actor) Actor *actor;
         }
     }
 }
-
-void func_80801038_chfactoryempspell();
 
 s32 func_80800630_chfactoryempspell(Actor *actor, s32 msg, s32 arg)
 {
@@ -846,89 +871,7 @@ void func_80801FE0_chfactoryempspell(actor) u8 *actor;
     }
 }
 
-int chfactoryempspell_entrypoint_1()
+ActorData* chfactoryempspell_entrypoint_1()
 {
-    return (int) &D_80802414_chfactoryempspell;
+    return &D_80802414_chfactoryempspell;
 }
-
-s32 D_80802170_chfactoryempspell[4] = {0x130527, 0x1636B0, 0x100C8, 0x17700000};
-Vec3f D_80802180_chfactoryempspell = {-5.2e+03f, -6.5e+02f, 7e+02f};
-Vec3f D_8080218C_chfactoryempspell = {5.2e+03f, 2.2e+03f, 4.8e+03f};
-Vec3f D_80802198_chfactoryempspell = {-5.95e+03f, -2e+01f, 4e+03f};
-Vec3f D_808021A4_chfactoryempspell = {0.0f, 9e+01f, 0.0f};
-Vec3f D_808021B0_chfactoryempspell = {0.0f, 2.7e+02f, 0.0f};
-int D_808021BC_chfactoryempspell[6] = {-0x3AFA4000, 0x44A8C000, 0x454B2000,
-                                       0x45584000,  0x44A8C000, 0x454B2000};
-int D_808021D4_chfactoryempspell[6] = {-0x3AFA4000, 0x43660000, 0x454B2000,
-                                       0x45584000,  0x43660000, 0x454B2000};
-int D_808021EC_chfactoryempspell[6] = {-0x3AFA4000, 0x44A8C000, 0x45947000,
-                                       0x45584000,  0x44A8C000, 0x45947000};
-int D_80802204_chfactoryempspell[6] = {-0x3AFA4000, 0x43660000, 0x45947000,
-                                       0x45584000,  0x43660000, 0x45947000};
-int D_8080221C_chfactoryempspell[3] = {0x0, 0x0, 0x0};
-int D_80802228_chfactoryempspell[3] = {0x42B40000, 0x0, 0x0};
-int D_80802234_chfactoryempspell[3] = {0x43870000, 0x0, 0x0};
-u8 D_80802240_chfactoryempspell[60] = {
-    0x0,  0x1D, 0x9,  0xC9, 0x0,  0x2B, 0x2,  0x0,  0x3,  0x0,  0x0,  0x22, 0x2, 0x0,  0x2,
-    0x80, 0x6,  0x0,  0x8,  0x0,  0x0,  0x16, 0x10, 0x0,  0x0,  0x15, 0x0,  0x0, 0x0,  0x33,
-    0x0,  0x19, 0x0,  0x0,  0x0,  0x7,  0x0,  0x2C, 0xFF, 0xEC, 0x0,  0x14, 0x0, 0x14, 0x0,
-    0x14, 0x0,  0x28, 0x0,  0x14, 0x0,  0x20, 0x60, 0x60, 0x60, 0x80, 0x0,  0x0, 0x0,  0x0};
-u8 D_8080227C_chfactoryempspell[76] = {
-    0x0, 0x1D, 0x9,  0xCD, 0x0, 0x1B, 0xFC, 0x18, 0xFC, 0xE0, 0x0, 0x2D, 0x1, 0x5E, 0x2, 0xEE,
-    0x0, 0x16, 0x10, 0x0,  0x0, 0x27, 0x0,  0x0,  0x0,  0xC8, 0x0, 0x0,  0x1, 0x90, 0x0, 0x22,
-    0x0, 0x19, 0x0,  0x1E, 0x0, 0x0,  0x0,  0x0,  0x0,  0x15, 0x0, 0x0,  0x0, 0x99, 0x0, 0xE,
-    0x0, 0x0,  0x0,  0x32, 0x0, 0x2B, 0x1,  0x0,  0x1,  0x80, 0x0, 0x2F, 0x0, 0x80, 0x0, 0x80,
-    0x0, 0x0,  0x0,  0x33, 0x0, 0x4C, 0x0,  0x0,  0x0,  0x66, 0x0, 0x0};
-f32 D_808022C8_chfactoryempspell[2][3] = {-2.4e+03f, 1.35e+03f, 3.3e+03f,
-                                          3.6e+03f,  1.35e+03f, 3.3e+03f};
-f32 D_808022E0_chfactoryempspell[2][3] = {-2.4e+03f, 2.3e+02f, 3.3e+03f,
-                                          3.6e+03f,  2.3e+02f, 3.3e+03f};
-f32 D_808022F8_chfactoryempspell[2][3] = {-2.4e+03f, 1.35e+03f, 4.7e+03f,
-                                          3.6e+03f,  1.35e+03f, 4.7e+03f};
-f32 D_80802310_chfactoryempspell[2][3] = {-2.4e+03f, 2.3e+02f, 4.7e+03f,
-                                          3.6e+03f,  2.3e+02f, 4.7e+03f};
-u8 D_80802328_chfactoryempspell[76] = {
-    0x0, 0x1D, 0x9,  0xCD, 0x0, 0x1B, 0xFC, 0x18, 0xFC, 0xE0, 0x0, 0x2D, 0x1, 0x5E, 0x2, 0xEE,
-    0x0, 0x16, 0x10, 0x0,  0x0, 0x27, 0x0,  0x0,  0x0,  0xC8, 0x0, 0x0,  0x1, 0x90, 0x0, 0x22,
-    0x0, 0x19, 0x0,  0x1E, 0x0, 0x0,  0x0,  0x0,  0x0,  0x15, 0x0, 0x0,  0x0, 0x99, 0x0, 0xE,
-    0x0, 0x0,  0x0,  0x32, 0x0, 0x2B, 0x0,  0x80, 0x0,  0xB3, 0x0, 0x2F, 0x0, 0x80, 0x0, 0x80,
-    0x0, 0x0,  0x0,  0x33, 0x0, 0x4C, 0x0,  0x0,  0x0,  0x66, 0x0, 0x0};
-u8 D_80802374_chfactoryempspell[16] = {0x0, 0x13, 0x5,  0x2E, 0x0, 0xA, 0x0, 0xCC,
-                                       0x0, 0x16, 0x7F, 0xFF, 0x0, 0x0, 0x0, 0x0};
-u8 D_80802384_chfactoryempspell[12] = {0x0, 0x0, 0x0,  0x0,  0x0,  0x0,
-                                       0x0, 0x0, 0x45, 0x8C, 0xA0, 0x0};
-u8 D_80802390_chfactoryempspell[12] = {0x0, 0x0, 0x0,  0x0,  0x0,  0x0,
-                                       0x0, 0x0, 0x45, 0x8F, 0xC0, 0x0};
-u8 D_8080239C_chfactoryempspell[12] = {0x0, 0x0, 0x0,  0x0,  0x0,  0x0,
-                                       0x0, 0x0, 0x45, 0x5A, 0xC0, 0x0};
-u8 D_808023A8_chfactoryempspell[12] = {0x0, 0x0, 0x0,  0x0,  0x0,  0x0,
-                                       0x0, 0x0, 0x45, 0x54, 0x80, 0x0};
-u8 D_808023B4_chfactoryempspell[12] = {0x0,  0x0, 0x0,  0x0,  0x44, 0x54,
-                                       0x80, 0x0, 0x45, 0x7A, 0x0,  0x0};
-f32 D_808023C0_chfactoryempspell[3] = {-2.5e+03f, 1.35e+03f, 3.3e+03f};
-f32 D_808023CC_chfactoryempspell[3] = {-2.5e+03f, 2.3e+02f, 3.3e+03f};
-f32 D_808023D8_chfactoryempspell[3] = {-2.5e+03f, 1.35e+03f, 4.7e+03f};
-f32 D_808023E4_chfactoryempspell[3] = {-2.5e+03f, 2.3e+02f, 4.7e+03f};
-s32 D_808023F0_chfactoryempspell[3] = {0xC8, 0xC8, 0xFF};
-s32 D_808023FC_chfactoryempspell[3] = {0x3C, 0x3C, 0x3C};
-u8 D_80802408_chfactoryempspell[12] = {0x0, 0x13, 0x4,  0xC0, 0x0, 0x2,
-                                       0x0, 0x16, 0x59, 0xD8, 0x0, 0x0};
-int D_80802414_chfactoryempspell[19] = {0x15803EE,
-                                        0x88A0001,
-                                        0x0,
-                                        (u32) func_80800000_chfactoryempspell,
-                                        (u32) func_80105834,
-                                        (u32) func_80800C7C_chfactoryempspell,
-                                        0x1F400000,
-                                        0x0,
-                                        0x0,
-                                        0x8020400,
-                                        (u32) func_80801FE0_chfactoryempspell,
-                                        0x0,
-                                        0x70,
-                                        0x0,
-                                        (u32) func_80107C2C,
-                                        -0x7FFFFBFE,
-                                        (u32) func_80800630_chfactoryempspell,
-                                        0x0,
-                                        0x0};

@@ -1,27 +1,36 @@
-// Prop search over the cube grid: finds node props (markers) by type id near a point or anywhere,
-// returns the nearest one, its position and counts; used by actors and cameras.
-#include "common.h"
+#include "gc/cubesearch.h"
 
-extern void ml_vec3i_to_vec3f();
-extern void **func_800BDD24(s32 *);
-extern s32 ml_vec3f_distance_sq;
-extern s32 func_800EFC7C;
-void func_800BE554();
-void func_800BD64C(s32 *, f32 *);
-extern void *func_800BDAD4(s32 *);
-extern void *func_800E9D68(void *);
-extern void *func_800E9D90(void *);
 typedef struct Mass46CubeCoords {
     s32 x;
     s32 y;
     s32 z;
 } Mass46CubeCoords;
-extern void *func_800E9BF4(void *, s32);
-extern void ml_vec3f_clear(f32 *);
-extern void ml_vec3f_copy(f32 *, f32 *);
 s32 gccubesearch_entrypoint_7();
 s32 gccubesearch_entrypoint_8();
 s32 gccubesearch_entrypoint_14();
+
+s16 *gccubesearch_entrypoint_4(s32 id, f32 *pos, s32 nearby);
+s32 func_80800160_gccubesearch(s32 arg0, s32 arg1, s32 arg2);
+int gccubesearch_entrypoint_0(s32 id, f32 *pos);
+s32 gccubesearch_entrypoint_1(s32 id, f32 pos[3]);
+int gccubesearch_entrypoint_2(OSIoMesg *id, OSIoMesg *out);
+s32 gccubesearch_entrypoint_3(s32 id, f32 out[3]);
+void gccubesearch_entrypoint_5(s32 id, s32 pos);
+int gccubesearch_entrypoint_9();
+int gccubesearch_entrypoint_10(int id, int limit);
+s32 gccubesearch_entrypoint_11(s32 id, Vec3f *out, s32 max);
+s32 func_80800590_gccubesearch();
+void gccubesearch_entrypoint_12(s32 out, s32 id, s32 ref);
+int gccubesearch_entrypoint_13(s32 out, s32 id, s32 ref);
+void *gccubesearch_entrypoint_15(s32 id, s32 unk_0, f32 *pos);
+void gccubesearch_entrypoint_16(s32 param_0, s32 param_1, s32 param_2, s32 param_3, s32 param_4);
+void *gccubesearch_entrypoint_17(s32 key, void **out_cube);
+s32 gccubesearch_entrypoint_18(s32 next, s32 *pos, s32 *param_2, s32 *flag, s32 *cell, s32 *index, u8 **prop);
+void func_800BE554_3arg();
+
+// TU-NOTE: this .bss object is defined before its first use; IDO puts .bss objects used before
+// their definition first, the rest in definition order.
+int B_80800EB0_gccubesearch[40];
 
 int gccubesearch_entrypoint_0(s32 id, f32 *pos)
 {
@@ -68,10 +77,9 @@ s32 gccubesearch_entrypoint_3(s32 id, f32 out[3])
     return 1;
 }
 
-// Squared length.
-s32 func_80800160_gccubesearch(s32 dx, s32 dy, s32 dz)
+s32 func_80800160_gccubesearch(s32 arg0, s32 arg1, s32 arg2)
 {
-    return dx * dx + dy * dy + dz * dz;
+    return (arg0 * arg0) + (arg1 * arg1) + (arg2 * arg2);
 }
 
 // Nearest prop with this id to pos (squared distance); nearby = only the cubes around pos.
@@ -110,9 +118,9 @@ void gccubesearch_entrypoint_5(s32 id, s32 pos)
     gccubesearch_entrypoint_4(id, pos, 0);
 }
 
-void gccubesearch_entrypoint_6(s32 id, s32 pos)
+void gccubesearch_entrypoint_6(s32 arg0,s32 arg1)
 {
-    gccubesearch_entrypoint_4(id, pos, 0x1);
+    gccubesearch_entrypoint_4(arg0,arg1,0x1);
 }
 
 // Collects props with the ids in the -1 terminated list over all cubes; returns the count.
@@ -168,10 +176,6 @@ s32 id;
     ids[1] = -1;
     gccubesearch_entrypoint_7(ids);
 }
-
-// TU-NOTE: this .bss object is defined before its first use; IDO puts .bss objects used before
-// their definition first, the rest in definition order.
-int B_80800EB0_gccubesearch[40];
 
 // Counts props with this id whose value (word at 0x10, top 11 bits) is below limit.
 int gccubesearch_entrypoint_10(int id, int limit)
@@ -243,12 +247,12 @@ return 1;
 
 void gccubesearch_entrypoint_12(s32 out, s32 id, s32 ref)
 {
-    func_80800590_gccubesearch(out, id, ref, &ml_vec3f_distance_sq);
+    func_80800590_gccubesearch(out, id, ref, &(*(s32 *)&ml_vec3f_distance_sq));
 }
 
 int gccubesearch_entrypoint_13(s32 out, s32 id, s32 ref)
 {
-    func_80800590_gccubesearch(out, id, ref, &func_800EFC7C);
+    func_80800590_gccubesearch(out, id, ref, &(*(s32 *)&func_800EFC7C));
 }
 
 // Finds the first prop with this id: first in the cubes around pos (if given), then in all cubes.
@@ -265,7 +269,7 @@ s32 *pos;
     s32 hi[3];
     s32 i;
 
-    func_800BE554(min, max, pos);
+    func_800BE554_3arg(min, max, pos);
     if (pos) {
         fpos[0] = (f32) pos[0];
         fpos[1] = (f32) pos[1];

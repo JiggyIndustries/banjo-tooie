@@ -1,26 +1,22 @@
-// Model vertex-normal array helpers: index into the array, copy it to the heap, free the copy.
-#include "common.h"
+#include "db/vtxnormal.h"
 
-// Address of the normal of vertex `index` (4 bytes each).
-s32 dbvtxnormal_entrypoint_0(s32 normals, s32 index)
+s8* dbvtxnormal_entrypoint_0(void* arg0, s32 arg1)
 {
-    return normals + (index * 4);
+    return arg1 * 4 + (s8*)arg0;
 }
 
-// Free a normal array copy.
-void dbvtxnormal_entrypoint_1(void *normals)
+void dbvtxnormal_entrypoint_1(void* arg0) 
 {
-    heap_free(normals);
+    heap_free(arg0);
 }
 
-// Heap copy of the model's normal array.
-s32 dbvtxnormal_entrypoint_2(void *model)
+void* dbvtxnormal_entrypoint_2(void* arg0)
 {
-    s32 dst;
+    void* normals;
     s32 size;
 
-    size = func_800B2344(func_800B2840()) * 4;
-    dst = heap_alloc(size);
-    aligned4_memcpy(dst, func_800B27A0(model), size);
-    return dst;
+    size = func_800B2344((void*)func_800B2840(arg0)) * 4;
+    normals = heap_alloc(size);
+    aligned4_memcpy(normals, func_800B27A0(arg0), size);
+    return normals;
 }

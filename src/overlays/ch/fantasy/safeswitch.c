@@ -1,107 +1,84 @@
-// The numbered Superstash switches in Cloud Cuckooland: an attack counts only with line of
-// sight to the safe; a press messages the safe or plays the reveal cutscene in map 0x13A.
-#include "common.h"
+#include "ch/fantasy/safeswitch.h"
 
-extern void func_80103110();
-extern Actor *_subaddiefind_entrypoint_2(s32, s32);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern int D_80800288_chfantasysafeswitch[];
+void func_8080002C_chfantasysafeswitch(Actor* arg0);
+void func_80800000_chfantasysafeswitch(Actor* arg0);
+s32 func_80800070_chfantasysafeswitch(Actor* arg0, s32 msg, s32 arg2);
 
-void func_80800000_chfantasysafeswitch(u8 *actor)
+u32 D_80800260_chfantasysafeswitch[10] = {0x0,      0x0,        0x3F800000, 0xD40044,   0x3F800000,
+                                          0xD40002, 0x3F800000, 0xD40084,   0x3F800000, 0xD40084};
+ActorData D_80800288_chfantasysafeswitch = {289, 1048, 0x8DB, 1, D_80800260_chfantasysafeswitch, func_8080002C_chfantasysafeswitch,
+    func_80105834, func_801018A4, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, func_80108ED0,
+    0, 0, func_80800000_chfantasysafeswitch, func_80107C2C, {{-32768, 9216}}, func_80800070_chfantasysafeswitch,
+    0, 0};
+
+void func_80800000_chfantasysafeswitch(Actor* arg0)
 {
-    actor[0x65] &= ~0x10;
-    func_80103110(actor, 0);
+    arg0->unk64_20 = FALSE;
+    func_80103110(arg0, 0);
 }
 
-s32 func_8080002C_chfantasysafeswitch(s32 actor)
+void func_8080002C_chfantasysafeswitch(Actor* arg0)
 {
-    if (((((u16) *(u16 *) (actor + 0x72) & 0xFFFFFFFF) >> 0xA) == 2) && (func_80101DDC() != 0)) {
-        func_80102424(actor, 3);
+    if (arg0->unk70_10 == 2) {
+        if (func_80101DDC(arg0)) {
+            func_80102424(arg0, 3);
+        }
     }
 }
 
-// Attack (0x40) only counts with line of sight to the safe (actor 0x2B2); then the switch
-// notifies the safe or plays the reveal cutscene. Flag 0x357+id keeps it pressed.
-s32 func_80800070_chfantasysafeswitch(Actor *actor, s32 msg, s32 arg)
+s32 func_80800070_chfantasysafeswitch(Actor* arg0, s32 msg, s32 arg2)
 {
-    Actor *safe;
-    f32 safe_pos[3];
-    f32 ray_origin[3];
+    Actor* other;
+    f32 from[3];
+    f32 to[3];
 
     switch (msg) {
         case 0x40:
-            if (actor->unk70_10 == 1) {
-                safe = _subaddiefind_entrypoint_2(0x2B2, 0);
-                if (safe != NULL) {
-                    ml_vec3f_copy(safe_pos, safe->position);
-                    ml_vec3f_assign_value(ray_origin, actor->position[0], actor->position[1] + 40.0f,
-                                  actor->position[2]);
-                    if (func_800C6A7C(safe_pos, ray_origin, &actor->actorData[4], 0)) {
-                        return 0;
+            if (arg0->unk70_10 == 1) {
+                other = _subaddiefind_entrypoint_2(0x2B2, 0);
+                if (other) {
+                    ml_vec3f_copy(from, other->position);
+                    ml_vec3f_assign_value(to, arg0->position[0], arg0->position[1] + 40.0f, arg0->position[2]);
+                    if (func_800C6A7C(from, to, (f32*)&arg0->actorData[4], 0)) {
+                        return FALSE;
                     }
                 }
-                func_80102424(actor, 2);
-                func_80103110(actor, 1);
-                actor->unk64_20 = 1;
+                func_80102424(arg0, 2);
+                func_80103110(arg0, 1);
+                arg0->unk64_20 = TRUE;
             }
-            return 1;
+            return TRUE;
+
         case 0x39:
-            if (actor->unk64_20) {
-                if (map_getCurrent() == 0x13A) {
-                    event_sendToActorsOfType(0x417, 0x49, actor->unk74_7 + 0x1F);
+            if (arg0->unk64_20) {
+                if (map_getCurrent() == MAP_13A_CCL_CENTRAL_CAVERN) {
+                    event_sendToActorsOfType(0x417, 0x49, arg0->unk74_7 + 0x1F);
                 } else {
-                    _glcutDll_entrypoint_6(0x13A, actor->unk74_7 + 0x1F);
+                    _glcutDll_entrypoint_6(MAP_13A_CCL_CENTRAL_CAVERN, arg0->unk74_7 + 0x1F);
                 }
-                actor->unk64_20 = 0;
-                func_80102424(actor, 3);
-                return 1;
+                arg0->unk64_20 = FALSE;
+                func_80102424(arg0, 3);
+                return TRUE;
             }
-            return 0;
+            return FALSE;
+
         case 0x95:
-            if (flag_getValue(actor->unk74_7 + 0x357)) {
-                func_80102424(actor, 3);
-                return 1;
+            if (flag_getValue(arg0->unk74_7 + FLAG_357_UNK)) {
+                func_80102424(arg0, 3);
+                return TRUE;
             }
-            func_80102424(actor, 1);
-            return 1;
+            func_80102424(arg0, 1);
+            return TRUE;
+
         case 0x1F:
-            func_801015D0(actor);
-            func_800DF744(1, actor->unk74_7 - 0x31);
-            return 1;
-        default:
-            return 0;
+            func_801015D0(arg0);
+            func_800DF744(1, arg0->unk74_7 - 0x31);
+            return TRUE;
     }
+    return FALSE;
 }
 
-int *chfantasysafeswitch_entrypoint_0()
+ActorData* chfantasysafeswitch_entrypoint_0()
 {
     return &D_80800288_chfantasysafeswitch;
 }
-
-// TU-NOTE: the overlay .data is defined here in C (from the ROM); its tables point to functions of
-// this file, and IDO's assembler schedules them differently otherwise.
-// D_80800288_chfantasysafeswitch is int[].
-extern void func_80105834();
-extern void func_801018A4();
-extern void func_80108ED0();
-extern void func_80107C2C();
-u32 D_80800260_chfantasysafeswitch[10] = {0x0,      0x0,        0x3F800000, 0xD40044,   0x3F800000,
-                                          0xD40002, 0x3F800000, 0xD40084,   0x3F800000, 0xD40084};
-int D_80800288_chfantasysafeswitch[18] = {0x1210418,
-                                          0x8DB0001,
-                                          (u32) &D_80800260_chfantasysafeswitch,
-                                          (u32) func_8080002C_chfantasysafeswitch,
-                                          (u32) func_80105834,
-                                          (u32) func_801018A4,
-                                          0x0,
-                                          0x0,
-                                          0x0,
-                                          0x808,
-                                          0x0,
-                                          (u32) func_80108ED0,
-                                          0x0,
-                                          (u32) func_80800000_chfantasysafeswitch,
-                                          (u32) func_80107C2C,
-                                          -0x7FFFDC00,
-                                          (u32) func_80800070_chfantasysafeswitch,
-                                          0x0};

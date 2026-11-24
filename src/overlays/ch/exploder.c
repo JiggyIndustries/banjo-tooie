@@ -1,10 +1,7 @@
-// Generic shatter actor (0x1FF): splits a model into one debris piece per bone, throws the pieces
-// with spin, bounces them off the map with dust and sounds, and fades them out. Entrypoints are
-// the API that many actors use to break walls, doors, crates and boss parts.
 #include "common.h"
+
 #include "core1/mlmtx.h"
 
-extern void *D_80801AE0_chexploder;
 typedef struct {
     u8 pad_0[0x14];
     u16 unk_14;
@@ -143,18 +140,11 @@ typedef struct {
     s16 pitch_max;
     s16 pitch_step;
 } ExpE;
-extern ExpE D_80801B28_chexploder[];
-extern s32 D_80801BA0_chexploder[];
 extern void func_800C4B7C(s32);
 extern void func_800C4B64(f32);
 extern void func_800C4B70(s32);
 extern f32 ml_vec3f_magnitude_sq();
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern u8 D_80801BB0_chexploder[];
-extern u8 D_80801BD8_chexploder[];
-extern u8 D_80801BE4_chexploder[];
-extern u8 D_80801BF0_chexploder[];
-extern u8 D_80801C00_chexploder[];
 typedef struct {
     f32 pos[3];
     f32 rest[3];
@@ -183,16 +173,46 @@ void chexploder_entrypoint_9();
 s32 func_808002FC_chexploder();
 void func_8080067C_chexploder();
 void func_80800834_chexploder();
+// TU-NOTE: The overlay's .data is defined in C here. The tables point at functions of this
+// file, and IDO's assembler schedules some of them differently unless the tables are in the
+// same unit. D_80801BA0_chexploder is declared as s32[] to match the object.
+extern void func_80102EC0();
+extern void func_80107C2C();
 
-int chexploder_entrypoint_0()
+void func_80800014_chexploder(Actor *actor);
+void func_80800078_chexploder(u8 **actor);
+void func_8080000C_chexploder(s32 arg0);
+s32 func_808000C0_chexploder(Actor *actor, s32 msg, ExploderMessage1483 data);
+
+ActorData D_80801AE0_chexploder = {344, 511, 0xFFFF, 1, NULL, func_80800014_chexploder, func_80102EC0, func_801018A4,
+    0, 0x752F, 0.0f, 0, 0, {{0, 1056}}, func_80800078_chexploder, NULL, 0x60, 0,
+    func_8080000C_chexploder, func_80107C2C, {{-32640, 9218}}, func_808000C0_chexploder,
+    0, 0};
+ExpE D_80801B28_chexploder[12] = {
+    0x4A0,  0x61A8, 0x100,  0x100,  0x6,    0x415,  0x61A8, 0x100,  0x100, 0x6,    0x416,  0x61A8,
+    0x100,  0x100,  0x6,    0x417,  0x61A8, 0x100,  0x100,  0x6,    0x629, 0x4650, 0xB3,   0xB3,
+    0x6,    0x417,  0x4650, 0x100,  0x100,  0x19,   0x5C1,  0x4650, 0x100, 0x100,  0x6,    0x5C1,
+    0x2EE0, 0x100,  0x100,  0x19,   0x459,  0x61A8, 0x100,  0x100,  0x19,  0x698,  0x61A8, 0xF3,
+    0x10C,  0x0,    0x514,  0x6D60, 0xB3,   0xB3,   0x0,    0x0,    0x0,   0x0,    0x0,    0x0};
+s32 D_80801BA0_chexploder[4] = {0x210001, 0x4E209C4, 0x1D001E, 0x0};
+u8 D_80801BB0_chexploder[40] = {0x0, 0x1D, 0x9, 0xDD, 0x0, 0x16, 0x2, 0x0,  0x0, 0xE,
+                                0x0, 0xA,  0x0, 0x14, 0x0, 0x22, 0x0, 0xF3, 0x1, 0xC,
+                                0x0, 0x73, 0x0, 0x8C, 0x0, 0x15, 0x0, 0x19, 0x0, 0xB3,
+                                0x0, 0x2B, 0x0, 0x80, 0x0, 0x99, 0x0, 0x0,  0x0, 0x0};
+u8 D_80801BD8_chexploder[12] = {0x0, 0x1F, 0xDE, 0xA7, 0x71, 0x0, 0x1, 0x1A, 0x0, 0x0, 0x0, 0x0};
+u8 D_80801BE4_chexploder[12] = {0x0, 0x20, 0xC0, 0xC0, 0xC0, 0xC0, 0x1, 0x1A, 0x0, 0x0, 0x0, 0x0};
+u8 D_80801BF0_chexploder[16] = {0x0, 0x20, 0x40, 0xFF, 0x40, 0xC0, 0x1, 0x1A,
+                                0x0, 0x15, 0x0,  0x19, 0x0,  0x80, 0x0, 0x0};
+u8 D_80801C00_chexploder[16] = {0x0, 0x20, 0x40, 0x40, 0x40, 0xC0, 0x1, 0x1A,
+                                0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0, 0x0};
+
+ActorData* chexploder_entrypoint_0()
 {
     return &D_80801AE0_chexploder;
 }
-
-void func_8080000C_chexploder(s32 arg0)
+void func_8080000C_chexploder(s32 arg0) 
 {
 }
-
 void func_80800014_chexploder(Actor *actor)
 {
     if (actor->unk70_10 == 1 && !func_808002FC_chexploder(actor)) {
@@ -879,44 +899,3 @@ void chexploder_entrypoint_16(Actor *actor, s32 value)
     anim->unk_14 = value;
     func_80103140(actor, anim->unk_14, anim->unk_16);
 }
-
-// TU-NOTE: The overlay's .data is defined in C here. The tables point at functions of this
-// file, and IDO's assembler schedules some of them differently unless the tables are in the
-// same unit. D_80801BA0_chexploder is declared as s32[] to match the object.
-extern void func_80102EC0();
-extern void func_80107C2C();
-void *D_80801AE0_chexploder = (void *) 0x015801FF;
-static u32 D_80801AE0_chexploder_rest[17] = {0xFFFF0001,
-                                             0x0,
-                                             (u32) func_80800014_chexploder,
-                                             (u32) func_80102EC0,
-                                             (u32) func_801018A4,
-                                             0x752F,
-                                             0x0,
-                                             0x0,
-                                             0x420,
-                                             (u32) func_80800078_chexploder,
-                                             0x0,
-                                             0x600000,
-                                             (u32) func_8080000C_chexploder,
-                                             (u32) func_80107C2C,
-                                             0x80802402,
-                                             (u32) func_808000C0_chexploder,
-                                             0x0};
-ExpE D_80801B28_chexploder[12] = {
-    0x4A0,  0x61A8, 0x100,  0x100,  0x6,    0x415,  0x61A8, 0x100,  0x100, 0x6,    0x416,  0x61A8,
-    0x100,  0x100,  0x6,    0x417,  0x61A8, 0x100,  0x100,  0x6,    0x629, 0x4650, 0xB3,   0xB3,
-    0x6,    0x417,  0x4650, 0x100,  0x100,  0x19,   0x5C1,  0x4650, 0x100, 0x100,  0x6,    0x5C1,
-    0x2EE0, 0x100,  0x100,  0x19,   0x459,  0x61A8, 0x100,  0x100,  0x19,  0x698,  0x61A8, 0xF3,
-    0x10C,  0x0,    0x514,  0x6D60, 0xB3,   0xB3,   0x0,    0x0,    0x0,   0x0,    0x0,    0x0};
-s32 D_80801BA0_chexploder[4] = {0x210001, 0x4E209C4, 0x1D001E, 0x0};
-u8 D_80801BB0_chexploder[40] = {0x0, 0x1D, 0x9, 0xDD, 0x0, 0x16, 0x2, 0x0,  0x0, 0xE,
-                                0x0, 0xA,  0x0, 0x14, 0x0, 0x22, 0x0, 0xF3, 0x1, 0xC,
-                                0x0, 0x73, 0x0, 0x8C, 0x0, 0x15, 0x0, 0x19, 0x0, 0xB3,
-                                0x0, 0x2B, 0x0, 0x80, 0x0, 0x99, 0x0, 0x0,  0x0, 0x0};
-u8 D_80801BD8_chexploder[12] = {0x0, 0x1F, 0xDE, 0xA7, 0x71, 0x0, 0x1, 0x1A, 0x0, 0x0, 0x0, 0x0};
-u8 D_80801BE4_chexploder[12] = {0x0, 0x20, 0xC0, 0xC0, 0xC0, 0xC0, 0x1, 0x1A, 0x0, 0x0, 0x0, 0x0};
-u8 D_80801BF0_chexploder[16] = {0x0, 0x20, 0x40, 0xFF, 0x40, 0xC0, 0x1, 0x1A,
-                                0x0, 0x15, 0x0,  0x19, 0x0,  0x80, 0x0, 0x0};
-u8 D_80801C00_chexploder[16] = {0x0, 0x20, 0x40, 0x40, 0x40, 0xC0, 0x1, 0x1A,
-                                0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0, 0x0};

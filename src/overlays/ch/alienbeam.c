@@ -1,84 +1,69 @@
-// Probably the light beam of the Hailfire Peaks aliens: fades in, rises 600 units over 3 s
-// and fades out on message 0x4F.
-#include "common.h"
+#include "ch/alienbeam.h"
 
-extern int D_808001A0_chalienbeam[];
-extern s32 timer_reachedZero(f32 *);
-extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern void func_800EFE50(f32 *, void *, void *, f32);
+typedef struct {
+    /* 0x00 */ f32 start[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 end[3];
+} AlienBeamData;
 
-int chalienbeam_entrypoint_0()
+#define ALIENBEAM_DATA(a) ((AlienBeamData*)(a)->actorData)
+
+void func_80800088_chalienbeam(Actor* arg0);
+void func_8080015C_chalienbeam(Actor* arg0, void* arg1);
+void func_8080000C_chalienbeam(Actor* arg0);
+s32 func_80800110_chalienbeam(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_808001A0_chalienbeam = {344, 1126, 0x81B, 1, NULL, func_80800088_chalienbeam, func_80105834, func_8080015C_chalienbeam,
+    0, 0, 0.0f, 0, 0, {{2, 5124}}, NULL, NULL, 0, 0, func_8080000C_chalienbeam, func_80107C2C,
+    {{-32768, 2}}, func_80800110_chalienbeam, 0, 0};
+
+ActorData* chalienbeam_entrypoint_0()
 {
-    return (int) &D_808001A0_chalienbeam;
+    return &D_808001A0_chalienbeam;
 }
 
-// Init: start/end points (end 600 units higher), 3 s timer, fade in.
-void func_8080000C_chalienbeam(void *actor)
+void func_8080000C_chalienbeam(Actor* arg0)
 {
-    ml_vec3f_copy((char *) actor + 0x18, (char *) actor + 4, actor);
-    *(f32 *) ((char *) actor + 0x8) = *(f32 *) ((char *) actor + 0x8) + 600.0f;
-    ml_vec3f_copy((char *) actor + 0x28, (char *) actor + 4, actor);
-    *(f32 *) ((char *) actor + 0x58) = 3.0f;
-    *(u8 *) ((char *) actor + 0x7A) = (u8) ((*(u8 *) ((char *) actor + 0x7A) & 0xFF3F) | 0x80);
-    _subaddiefade_entrypoint_1(actor, 0xC0);
+    ml_vec3f_copy(ALIENBEAM_DATA(arg0)->start, arg0->position);
+    arg0->position[1] += 600.0f;
+    ml_vec3f_copy(ALIENBEAM_DATA(arg0)->end, arg0->position);
+    arg0->unk58 = 3.0f;
+    arg0->unk7A_14 = 2;
+    _subaddiefade_entrypoint_1(arg0, 0xC0);
 }
 
-// Update: move from start to end over the timer.
-void func_80800088_chalienbeam(Actor *actor)
+void func_80800088_chalienbeam(Actor* arg0)
 {
     s32 done;
-    if (actor->unk70_10 == 1) {
-        done = timer_reachedZero(&actor->unk58);
-        func_800EFE50(actor->position, &actor->actorData[4], actor->actorData,
-                      func_800F12D4(actor->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
-        if (done)
-            func_80102424(actor, 2);
+
+    if (arg0->unk70_10 == 1) {
+        done = timer_reachedZero(&arg0->unk58);
+        func_800EFE50(arg0->position, ALIENBEAM_DATA(arg0)->end, ALIENBEAM_DATA(arg0)->start, func_800F12D4(arg0->unk58, 0.0f, 3.0f, 1.0f, 0.0f));
+        if (done) {
+            func_80102424(arg0, 2);
+        }
     }
 }
 
-// Message 0x4F: fade out.
-int func_80800110_chalienbeam(s32 actor, s32 msg, s32 param_2)
+s32 func_80800110_chalienbeam(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x4F) {
-        _subaddiefade_entrypoint_3();
-        func_80102424(actor, 3);
-    } else {
-        return 0;
+    switch (msg) {
+        case 0x4F:
+            _subaddiefade_entrypoint_3(arg0);
+            func_80102424(arg0, 3);
+            break;
+
+        default:
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-// Draw: set yaw field from the camera position.
-void func_8080015C_chalienbeam(u8 *actor, s32 param_1)
+void func_8080015C_chalienbeam(Actor* arg0, void* arg1)
 {
-    f32 cam_pos[3];
+    Vec3f rotation;
 
-    func_800E3A58(cam_pos);
-    *(f32 *) ((char *) actor + 0x48) = cam_pos[1];
-    func_80101870(actor, param_1);
+    func_800E3A58(&rotation);
+    arg0->rotation[1] = rotation.f[1];
+    func_80101870(arg0, arg1);
 }
-
-// TU-NOTE: the overlay .data is defined here in C; tables holding function pointers must be in
-// the same unit, or IDO's assembler schedules those functions differently. D_808001A0_chalienbeam is int[].
-extern void func_80105834();
-extern void func_80107C2C();
-int D_808001A0_chalienbeam[20] = {0x1580466,
-                                  0x81B0001,
-                                  0x0,
-                                  (u32) func_80800088_chalienbeam,
-                                  (u32) func_80105834,
-                                  (u32) func_8080015C_chalienbeam,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0x21404,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  (u32) func_8080000C_chalienbeam,
-                                  (u32) func_80107C2C,
-                                  -0x7FFFFFFE,
-                                  (u32) func_80800110_chalienbeam,
-                                  0x0,
-                                  0x0,
-                                  0x0};

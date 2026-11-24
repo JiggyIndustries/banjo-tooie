@@ -1,61 +1,48 @@
-// Small 2D (vec2f) helpers: cross product, unit vector from angle, length, octagonal distance
-// approximation, subtraction and perpendicular.
-#include "common.h"
+#include "core2/1ECBB80.h"
 
-extern f32 ml_sin2f(f32);
-extern f32 func_80013788(void);
-f32 mlAbsF(f32);
-
-// 2D cross product (x at +0, y at +4).
-f32 func_800F2290(u8 *a, u8 *b)
+f32 func_800F2290(f32* arg0, f32* arg1)
 {
-    return (*(f32 *) ((s8 *) a + 0) * *(f32 *) ((s8 *) b + 4)) -
-           (*(f32 *) ((s8 *) a + 4) * *(f32 *) ((s8 *) b + 0));
+    return (arg0[0] * arg1[1]) - (arg0[1] * arg1[0]);
 }
 
-// Unit vector from an angle.
-void func_800F22B4(f32 *out, f32 angle)
+void func_800F22B4(f32* arg0, f32 arg1)
 {
-    out[0] = ml_sin2f(angle);
-    out[1] = func_80013788();
+    arg0[0] = ml_sin2f(arg1);
+    arg0[1] = ml_cos2f();
 }
 
-// Length of a 2D vector.
-// Matching: no return statement, the callee's result is passed through.
-void func_800F22EC(u8 *vec)
+f32 func_800F22EC(f32* arg0)
 {
-    f32 y;
-    f32 x;
-
-    y = *(f32 *) ((s8 *) vec + 4);
-    x = *(f32 *) ((s8 *) vec + 0);
-    sqrtf((y * y) + (x * x));
+    return sqrtf((arg0[0] * arg0[0]) + (arg0[1] * arg0[1]));
 }
 
-// Octagonal approximation of the length of a 2D vector.
-f32 func_800F2320(f32 vec[3])
+f32 func_800F2320(f32* arg0)
 {
-    f32 abs_x = mlAbsF(vec[0]);
-    f32 abs_y = mlAbsF(vec[1]);
-    f32 min;
-    if (abs_x < abs_y) {
-        min = abs_x;
-    } else {
-        min = abs_y;
+    f32 sp1C;
+    f32 temp_f0;
+    f32 var_f12;
+
+    sp1C = mlAbsF(arg0[0]);
+    temp_f0 = mlAbsF(arg0[1]);
+    if (sp1C < temp_f0)
+    {
+        var_f12 = sp1C;
     }
-    return abs_x + abs_y - min * 0.41421357f;
+    else
+    {
+        var_f12 = temp_f0;
+    }
+    return (sp1C + temp_f0) - (var_f12 * 0.414213568f);
 }
 
-// out = a - b
-func_800F2388(f32 *out, f32 a[3], f32 b[3])
+void func_800F2388(f32* arg0, f32* arg1, f32* arg2)
 {
-    out[0] = a[0] - b[0];
-    out[1] = a[1] - b[1];
+    arg0[0] = (f32)(arg1[0] - arg2[0]);
+    arg0[1] = (f32)(arg1[1] - arg2[1]);
 }
 
-// Perpendicular vector: (y, -x).
-func_800F23AC(f32 *out, f32 vec[3])
+void func_800F23AC(f32* arg0, f32* arg1)
 {
-    out[0] = vec[1];
-    out[1] = -vec[0];
+    arg0[0] = arg1[1];
+    arg0[1] = -arg1[0];
 }

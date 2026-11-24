@@ -1,163 +1,157 @@
-// A Skivvy's clothing item (spawned by workerdirty.c): flies along a path on its owner's messages,
-// spins in the washer, changes model when clean, and despawns on message 0x2C.
-#include "common.h"
+#include "ch/factory/workerwear.h"
 
-extern void *D_80800438_chfactoryworkerwear;
-extern f32 D_80800480_chfactoryworkerwear[];
-extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
-extern f32 ml_mapNormal_f(f32, f32, f32);
-extern f32 time_getDelta(void);
-extern f32 func_80013970(f32);
-extern void func_800BBCB8(f32 *, s32, f32, s32, void *);
-extern u8 *actor_getAdditionalMem(s32, s32);
-extern void func_80101038();
-extern f32 func_80101068(void);
-extern f32 ml_normalizeAngle_f(f32);
+typedef struct {
+    /* 0x00 */ f32 scale;
+    /* 0x04 */ f32 startPos[3];
+    /* 0x10 */ f32 endPos[3];
+    /* 0x1C */ f32 progress;
+    /* 0x20 */ f32 spinSpeed;
+    /* 0x24 */ u8 state;
+} WorkerWearMem;
 
-void *chfactoryworkerwear_entrypoint_0()
+void func_8080012C_chfactoryworkerwear(Actor* arg0);
+void func_80800124_chfactoryworkerwear(s32 arg0);
+void func_80800100_chfactoryworkerwear(Actor* arg0);
+s32 func_80800350_chfactoryworkerwear(Actor* arg0, s32 msg, s32 arg2);
+
+u32 D_80800410_chfactoryworkerwear[10] = {0x0,       0x0,        0x3ECCCCCD, 0x35D0001,  0x3ECCCCCD,
+                                          0x2A00001, 0x3F19999A, 0x2A10001,  0x3ECCCCCD, 0x2A00001};
+ActorData D_80800438_chfactoryworkerwear = {638, 569, 0x83D, 1, D_80800410_chfactoryworkerwear, func_8080012C_chfactoryworkerwear,
+    func_80105834, func_80101870, 0, 0, 1.0f, 0, 0, {{16384, 288}}, func_80800124_chfactoryworkerwear,
+    NULL, 0x28, 0, func_80800100_chfactoryworkerwear, func_80107C2C, {{-32768, 9234}},
+    func_80800350_chfactoryworkerwear, 0, 0};
+s32 D_80800480_chfactoryworkerwear[12] = {0x1D09EA, 0x150033, 0x80000E, 0x32003C, 0x270000, 0xC80000, 0xFA0024, 0x230023,
+    0x25000A, 0xA002B, 0x4C004C, 0};
+
+ActorData* chfactoryworkerwear_entrypoint_0()
 {
     return &D_80800438_chfactoryworkerwear;
 }
-
-void func_8080000C_chfactoryworkerwear(actor, mode) Actor *actor;
-s32 mode;
+void func_8080000C_chfactoryworkerwear(Actor* arg0, s32 state)
 {
-    u8 *state;
+    WorkerWearMem* mem;
 
-    state = actor_getAdditionalMem(actor, 0);
-    switch (mode) {
+    mem = actor_getAdditionalMem(arg0, 0);
+    switch (state) {
         case 2:
-            *(f32 *) state = actor->scale;
-            ml_vec3f_copy((f32 *) (state + 4), actor->position);
-            func_8010A800(actor, 1);
+            mem->scale = arg0->scale;
+            ml_vec3f_copy(mem->startPos, arg0->position);
+            func_8010A800(arg0, 1);
             break;
+
         case 3:
-            ml_vec3f_copy(actor->position, (f32 *) (state + 0x10));
-            actor->rotation[1] = ml_normalizeAngle_f(actor->rotation[1] + 180.0f);
-            actor->scale = 1.0f;
+            ml_vec3f_copy(arg0->position, mem->endPos);
+            arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] + 180.0f);
+            arg0->scale = 1.0f;
             break;
+
         case 4:
-            actor->rotation[2] = 0.0f;
-            actor->scale = 0.4f;
-            func_801032B0(actor, 0x83C, actor->unk0->unk16);
+            arg0->rotation[2] = 0.0f;
+            arg0->scale = 0.4f;
+            func_801032B0(arg0, 0x83C, arg0->unk0->unk16);
+            break;
     }
-    func_80102424(actor, mode);
+    func_80102424(arg0, state);
 }
 
-// Despawn handler: clears the stage byte.
-void func_80800100_chfactoryworkerwear(s32 actor)
+void func_80800100_chfactoryworkerwear(Actor* arg0)
 {
-    *(u8 *) (actor_getAdditionalMem(actor, 0) + 0x24) = 0;
+    WorkerWearMem* mem;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    mem->state = 0;
 }
 
-void func_80800124_chfactoryworkerwear(s32 arg0)
+void func_80800124_chfactoryworkerwear(s32 arg0) 
 {
 }
-
-void func_8080012C_chfactoryworkerwear(Actor *actor)
+void func_8080012C_chfactoryworkerwear(Actor* arg0)
 {
-    u8 *state;
+    WorkerWearMem* mem;
 
-    state = actor_getAdditionalMem(actor, 0);
-    switch (actor->unk70_10) {
+    mem = actor_getAdditionalMem(arg0, 0);
+    switch (arg0->unk70_10) {
         case 1:
             break;
+
         case 2:
-            func_800EFE50(actor->position, (f32 *) (state + 4), (f32 *) (state + 0x10),
-                          *(f32 *) (state + 0x1C));
-            actor->scale = ml_mapNormal_f(*(f32 *) (state + 0x1C), *(f32 *) state, 0.4f);
+            func_800EFE50(arg0->position, mem->startPos, mem->endPos, mem->progress);
+            arg0->scale = ml_mapNormal_f(mem->progress, mem->scale, 0.4f);
             break;
+
         case 3:
-            actor->rotation[2] += *(f32 *) (state + 0x20) * time_getDelta();
+            arg0->rotation[2] += mem->spinSpeed * time_getDelta();
             break;
+
         case 4:
-            func_800BBCB8(actor->position, 0, 1.0f, 5, D_80800480_chfactoryworkerwear);
-            func_800EFE50(actor->position, (f32 *) (state + 4), (f32 *) (state + 0x10),
-                          *(f32 *) (state + 0x1C));
-            actor->position[1] += func_80013970(*(f32 *) (state + 0x1C) * 180.0f) * 30.0f;
-            actor->scale = ml_mapNormal_f(*(f32 *) (state + 0x1C), *(f32 *) state, 0.4f);
+            func_800BBCB8(arg0->position, NULL, 1.0f, 5, D_80800480_chfactoryworkerwear);
+            func_800EFE50(arg0->position, mem->startPos, mem->endPos, mem->progress);
+            arg0->position[1] += func_80013970(mem->progress * 180.0f) * 30.0f;
+            arg0->scale = ml_mapNormal_f(mem->progress, mem->scale, 0.4f);
+            break;
     }
 }
 
-int func_80800260_chfactoryworkerwear(Actor *actor, s32 sub_cmd)
+void func_80800260_chfactoryworkerwear(Actor* arg0, s32 state)
 {
-    Actor *state;
-    state = actor_getAdditionalMem(actor, 0);
-    *(u8 *) ((char *) state + 0x24) = sub_cmd;
-    switch (sub_cmd) {
+    WorkerWearMem* mem;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    mem->state = state;
+    switch (state) {
         case 1:
-            func_8080000C_chfactoryworkerwear(actor, 2);
-            return;
+            func_8080000C_chfactoryworkerwear(arg0, 2);
+            break;
+
         case 2:
-            func_8080000C_chfactoryworkerwear(actor, 3);
-            return;
+            func_8080000C_chfactoryworkerwear(arg0, 3);
+            break;
+
         case 3:
-            func_8080000C_chfactoryworkerwear(actor, 4);
+            func_8080000C_chfactoryworkerwear(arg0, 4);
+            break;
     }
 }
 
-void func_808002E4_chfactoryworkerwear(s32 actor)
+void func_808002E4_chfactoryworkerwear(Actor* arg0)
 {
-    u8 *state = actor_getAdditionalMem(actor, 0);
-    func_80101038(state + 0x10);
-    *(f32 *) (state + 0x1C) = func_80101068();
+    WorkerWearMem* mem;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    func_80101038(mem->endPos);
+    mem->progress = func_80101068();
 }
 
-void func_80800320_chfactoryworkerwear(s32 actor)
+void func_80800320_chfactoryworkerwear(Actor* arg0)
 {
-    u8 *state = actor_getAdditionalMem(actor, 0);
-    *(f32 *) (state + 0x20) = func_80101068();
+    WorkerWearMem* mem;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    mem->spinSpeed = func_80101068();
 }
 
-// Messages from the owning skivvy: 0x21 steers the clothing, 0x2C despawns it.
-int func_80800350_chfactoryworkerwear(Actor *actor, s32 msg, s32 payload)
+s32 func_80800350_chfactoryworkerwear(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x21:
-            switch (((s16 *) &payload)[0]) {
+            switch (((s16*)&arg2)[0]) {
                 case 1:
-                    func_80800260_chfactoryworkerwear(actor, ((s16 *) &payload)[1]);
+                    func_80800260_chfactoryworkerwear(arg0, ((s16*)&arg2)[1]);
                     break;
+
                 case 2:
-                    func_80800320_chfactoryworkerwear(actor);
+                    func_80800320_chfactoryworkerwear(arg0);
                     break;
+
                 case 3:
-                    func_808002E4_chfactoryworkerwear(actor);
+                    func_808002E4_chfactoryworkerwear(arg0);
                     break;
             }
             break;
-        case 0x2C:
-            func_800FFA88(actor->unk0);
-    }
-    return 0;
-}
 
-// TU-NOTE: the .data of this overlay is defined here in C. Its tables hold pointers to functions
-// of this file; IDO's assembler schedules some of these functions differently unless the tables
-// are defined in the same unit. Values are taken from the ROM.
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-u32 D_80800410_chfactoryworkerwear[10] = {0x0,       0x0,        0x3ECCCCCD, 0x35D0001,  0x3ECCCCCD,
-                                          0x2A00001, 0x3F19999A, 0x2A10001,  0x3ECCCCCD, 0x2A00001};
-void *D_80800438_chfactoryworkerwear = (void *) 0x027E0239;
-static u32 D_80800438_chfactoryworkerwear_rest[17] = {0x83D0001,
-                                                      (u32) &D_80800410_chfactoryworkerwear,
-                                                      (u32) func_8080012C_chfactoryworkerwear,
-                                                      (u32) func_80105834,
-                                                      (u32) func_80101870,
-                                                      0x0,
-                                                      0x3F800000,
-                                                      0x0,
-                                                      0x40000120,
-                                                      (u32) func_80800124_chfactoryworkerwear,
-                                                      0x0,
-                                                      0x280000,
-                                                      (u32) func_80800100_chfactoryworkerwear,
-                                                      (u32) func_80107C2C,
-                                                      0x80002412,
-                                                      (u32) func_80800350_chfactoryworkerwear,
-                                                      0x0};
-f32 D_80800480_chfactoryworkerwear[12] = {
-    2.666786e-39f,  1.928617e-39f, 1.1754963e-38f, 4.591859e-39f, 3.581584e-39f, 1.8367099e-38f,
-    2.2958924e-38f, 3.214291e-39f, 3.397927e-39f,  9.18415e-40f,  6.979604e-39f, 0.0f};
+        case 0x2C:
+            func_800FFA88(arg0->unk0);
+            break;
+    }
+    return FALSE;
+}

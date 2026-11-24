@@ -1,7 +1,5 @@
-// Collision queries against a model's collision list: segment raycast, sphere sweep,
-// sphere overlap. The last hit triangle's vertices and colors are cached in D_80127938.
-// Wrappers transform the query into the local space of a rotated/scaled model.
 #include "common.h"
+
 #include "core2/1EC8070.h"
 #include "core2/1ECB9F0.h"
 

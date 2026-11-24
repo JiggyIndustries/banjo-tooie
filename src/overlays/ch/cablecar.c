@@ -1,542 +1,450 @@
-// Probably the Witchyworld cable car: a switch-powered car moving between two endpoints with
-// a sway, ridden by the player as a sub-game vehicle.
-#include "common.h"
-#include "core2/1EB5980.h"
-#include "core2/1ED8C80.h"
-#include "su/baddieaudioquick.h"
-
-extern void *D_80800EB0_chcablecar;
-extern void *D_80800EF8_chcablecar;
-typedef struct {
-    s16 local_0;
-    s16 local_1;
-} CableCarEvent;
-typedef struct {
-    u8 pad_0[0x2A];
-    u8 pad_1 : 3;
-    u8 local_0 : 1;
-    u8 pad_2 : 4;
-} CableCarMarker;
-extern void _mlwave_entrypoint_1(void *);
-extern f32 _mlwave_entrypoint_5(void *, f32, f32);
-extern u8 D_80800F68_chcablecar[];
-extern void _subaddieaudioloop_entrypoint_4(Actor *, f32 *, s32, void *);
-typedef struct {
-    s16 local_0[3];
-    s16 local_1[3];
-    f32 local_2;
-} CableCarPath;
-extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
-typedef struct {
-    u8 pad[0x2A];
-    u8 b7 : 1;
-    u8 b6 : 1;
-    u8 b5 : 1;
-    u8 rest : 5;
-} CcarS;
-extern void func_80015178(s32);
-typedef struct {
-    u8 pad_0[0x28];
-    u32 pad_1 : 18;
-    u32 local_0 : 1;
-    u32 pad_2 : 13;
-} CableCarMarkerFlags;
-typedef struct {
-    u8 pad0[0x28];
-    u32 pad28_13 : 19;
-    u32 unk28_12 : 1;
-    u32 pad28_0 : 12;
-} CableCarInfo;
-extern s32 func_800F4F34(s32, f32 *, f32, f32);
-extern void _subaddieDll_entrypoint_4(void *, s32);
-extern f32 time_getDelta(void);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern void func_808005E0_chcablecar(Actor *);
-typedef struct {
-    u8 pad_0[0x28];
-    u32 pad_1 : 19;
-    u32 local_0 : 1;
-    u32 pad_2 : 12;
-} Mass63CableMarker;
-extern void _mlwave_entrypoint_0(void *, f32, f32);
-typedef struct {
-    u8 pad[0xC];
-    f32 progress;
-} CableCarProgress;
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-typedef struct Mass45CableFlags {
-    u32 local_0 : 12;
-    u32 local_1 : 1;
-    u32 local_2 : 19;
-} Mass45CableFlags;
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void ml_vec3f_add(f32 *, f32 *);
-void func_80800DC8_chcablecar();
-void func_808004EC_chcablecar();
-void func_80800914_chcablecar();
-
-extern f32 D_80800F40_chcablecar[3];
-extern s16 D_80800F4C_chcablecar[];
-extern s16 D_80800F58_chcablecar[];
+#include "ch/cablecar.h"
 
 typedef struct {
-    u8 pad0[0xC];
-    f32 unkC;
-    u8 unk10;
-} cablecarMemory;
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ s32 unk10;
+} CablecarData;
 
-int chcablecar_entrypoint_0()
+typedef struct {
+    /* 0x00 */ s16 unk0[3];
+    /* 0x06 */ s16 unk6[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ MlWave unk10;
+    /* 0x2C */ SubGame unk2C;
+} CablecarMem;
+
+#define CABLECAR_DATA(a) ((CablecarData*)(a)->actorData)
+
+void func_808004EC_chcablecar(Actor* arg0);
+void func_80800598_chcablecar(Actor* arg0);
+void func_808005E0_chcablecar(Actor* arg0);
+void func_8080069C_chcablecar(Actor* arg0);
+s32 func_8080070C_chcablecar(Actor* arg0, f32 arg1);
+void func_808007C8_chcablecar(Actor* arg0, s32 arg1, s32 arg2);
+void func_80800914_chcablecar(Actor* arg0);
+void func_80800AF4_chcablecar(Actor* arg0, s32 arg1);
+void func_80800B74_chcablecar(Actor* arg0, s32 arg1, s32 arg2);
+s32 func_80800BD0_chcablecar(Actor* arg0);
+void func_80800D14_chcablecar(Actor* arg0, s32 arg1);
+void func_80800DC8_chcablecar(Actor* arg0);
+
+extern u8 D_8011A248[];
+
+void func_80800018_chcablecar(Actor* arg0);
+void func_808002E0_chcablecar(Actor* arg0);
+s32 func_80800424_chcablecar(Actor* arg0, s32 msg, s32 arg2);
+void func_80800E30_chcablecar(Actor* arg0);
+
+ActorData D_80800EB0_chcablecar = {677, 830, 0x77D, 1, NULL, func_80800018_chcablecar, func_80105834, func_801018A4,
+    0x9C4, 0, 0.0f, 0, 0, {{0, 19456}}, NULL, NULL, 0x44, 0, func_808002E0_chcablecar,
+    func_80107C2C, {{-32768, 17410}}, func_80800424_chcablecar, 0, 0};
+ActorData D_80800EF8_chcablecar = {835, 831, 0x77F, 1, D_8011A248, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 18444}}, NULL, NULL, 0, 0, func_80800E30_chcablecar, func_80107C2C,
+    {{-32768, 10242}}, _chswitch_entrypoint_10, 0, 0};
+f32 D_80800F40_chcablecar[3] = {0.35f, 0.85f, -1.0f};
+s16 D_80800F4C_chcablecar[6] = {19, 1307, 13, 217, 294, 0};
+s16 D_80800F58_chcablecar[8] = {19, 1185, 22, 18000, 13, 230, 256, 0};
+s16 D_80800F68_chcablecar[12] = {19, 1215, 10, 230, 1, 1000, 4500, 0, 0, 0, 0, 0};
+
+ActorData* chcablecar_entrypoint_0()
 {
     return &D_80800EB0_chcablecar;
 }
-
-int chcablecar_entrypoint_1()
+ActorData* chcablecar_entrypoint_1()
 {
     return &D_80800EF8_chcablecar;
 }
 
-void func_80800D14_chcablecar();
-
-s32 func_80800BD0_chcablecar();
-
-void func_80800AF4_chcablecar();
-
-void func_808007C8_chcablecar();
-
-s32 func_8080070C_chcablecar(Actor *param_0, f32 param_1);
-
-void func_8080069C_chcablecar();
-
-void func_80800598_chcablecar();
-
-void func_80800018_chcablecar(Actor *actor)
+void func_80800018_chcablecar(Actor* arg0)
 {
-    u8 *car;
-    f32 frame_time;
-    s32 riding;
-    f32 player_pos[3];
-    f32 car_pos[3];
-    car = actor_getAdditionalMem(actor, 0);
-    frame_time = time_getDelta();
-    riding = 0;
-    func_80800598_chcablecar(actor);
-    func_8080069C_chcablecar(actor);
-    switch (actor->unk70_10) {
+    CablecarMem* mem;
+    f32 dt;
+    s32 moving;
+    f32 sp30[3];
+    f32 sp24[3];
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    dt = time_getDelta();
+    moving = FALSE;
+    func_80800598_chcablecar(arg0);
+    func_8080069C_chcablecar(arg0);
+    switch (arg0->unk70_10) {
         case 1:
-            if (flag_getValue(0xD4) != 0) {
-                func_808007C8_chcablecar(actor, 1, 4);
+            if (flag_getValue(FLAG_0D4_UNK)) {
+                func_808007C8_chcablecar(arg0, 1, 4);
             }
-            func_808005E0_chcablecar(actor);
+            func_808005E0_chcablecar(arg0);
             break;
 
         case 2:
-            if (func_80800BD0_chcablecar(actor) != 0) {
-                func_808007C8_chcablecar(actor, 2, 5);
+            if (func_80800BD0_chcablecar(arg0)) {
+                func_808007C8_chcablecar(arg0, 2, 5);
             }
-            func_808005E0_chcablecar(actor);
+            func_808005E0_chcablecar(arg0);
             break;
 
         case 3:
-            if (!((Mass63CableMarker *) actor->unk0)->local_0) {
-                func_8010D254(player_pos);
-                ml_vec3f_copy(car_pos, actor->position);
-                car_pos[1] -= 400.0f;
-                if (ml_vec3f_distance_sq(car_pos, player_pos) > 3062500.0f) {
-                    flag_setValueFalse(0x67E);
-                    func_80101FDC(actor, 6);
+            if (!arg0->unk0->unk28_12) {
+                func_8010D254(sp30);
+                ml_vec3f_copy(sp24, arg0->position);
+                sp24[1] -= 400.0f;
+                if (ml_vec3f_distance_sq(sp24, sp30) > 3062500.0f) {
+                    flag_setValueFalse(FLAG2_67E_UNK);
+                    func_80101FDC(arg0, 6);
                 }
-            } else if (func_80800BD0_chcablecar(actor) != 0) {
-                func_808007C8_chcablecar(actor, 4, 4);
+            } else if (func_80800BD0_chcablecar(arg0)) {
+                func_808007C8_chcablecar(arg0, 4, 4);
             }
-            func_808005E0_chcablecar(actor);
+            func_808005E0_chcablecar(arg0);
             break;
 
         case 4:
-            riding = 1;
-            if (func_8080070C_chcablecar(actor, *(f32 *) ((s8 *) car + 0xC) -
-                                                      (frame_time * 0.045f)) != 0) {
-                _susubgame_entrypoint_4(actor, car + 0x2C);
-                flag_setValueFalse(0x67E);
-                func_80800AF4_chcablecar(actor, 2);
+            moving = TRUE;
+            if (func_8080070C_chcablecar(arg0, mem->unkC - dt * 0.045f)) {
+                _susubgame_entrypoint_4(arg0, &mem->unk2C);
+                flag_setValueFalse(FLAG2_67E_UNK);
+                func_80800AF4_chcablecar(arg0, 2);
             }
             break;
 
         case 5:
-            riding = 1;
-            if (func_8080070C_chcablecar(actor, *(f32 *) (car + 0xC) + (frame_time * 0.045f)) !=
-                0) {
-                _susubgame_entrypoint_4(actor, car + 0x2C);
-                flag_setValueTrue(0x67E);
-                func_80800AF4_chcablecar(actor, 3);
-                _subaddieDll_entrypoint_4(actor, 1);
+            moving = TRUE;
+            if (func_8080070C_chcablecar(arg0, mem->unkC + dt * 0.045f)) {
+                _susubgame_entrypoint_4(arg0, &mem->unk2C);
+                flag_setValueTrue(FLAG2_67E_UNK);
+                func_80800AF4_chcablecar(arg0, 3);
+                _subaddieDll_entrypoint_4(arg0, 1);
             }
             break;
 
         case 6:
-            riding = 1;
-            if (func_8080070C_chcablecar(actor, *(f32 *) ((s8 *) car + 0xC) -
-                                                      (frame_time * 0.045f)) != 0) {
-                _subaddieDll_entrypoint_4(actor, 0);
-                func_80101FDC(actor, 2);
+            moving = TRUE;
+            if (func_8080070C_chcablecar(arg0, mem->unkC - dt * 0.045f)) {
+                _subaddieDll_entrypoint_4(arg0, 0);
+                func_80101FDC(arg0, 2);
             }
             break;
 
         case 7:
-            func_808005E0_chcablecar(actor);
+            func_808005E0_chcablecar(arg0);
+            break;
     }
-
-    func_80800D14_chcablecar(actor, riding);
-    func_80800914_chcablecar(actor);
-    ((u8 *) actor->unk0)[0x2A] &= ~0x10;
+    func_80800D14_chcablecar(arg0, moving);
+    func_80800914_chcablecar(arg0);
+    arg0->unk0->unk28_12 = FALSE;
 }
 
-void func_808002E0_chcablecar(Actor *actor)
+void func_808002E0_chcablecar(Actor* arg0)
 {
-    u8 *car;
-    s32 at_top;
-    s32 powered;
+    CablecarMem* mem;
+    s32 flag67E;
+    s32 flag0D4;
 
-    car = actor_getAdditionalMem(actor, 0);
-    _susubgame_entrypoint_0(actor, car + 0x2C, 0);
-    if (map_getCurrent() == 0x124) {
-        func_8010A624(actor);
-        ((u8 *) actor)[0x7E] &= ~0x40;
+    mem = actor_getAdditionalMem(arg0, 0);
+    _susubgame_entrypoint_0(arg0, &mem->unk2C, 0);
+    if (map_getCurrent() == MAP_124_WW_SAUCER_OF_PERIL) {
+        func_8010A624(arg0);
+        arg0->unk7C_14 = FALSE;
     }
-    ml_vec3f_to_vec3s(car, actor->position);
-    ml_vec3s_assign_value(car + 6, -8300, 2675, 0);
-    *(s32 *) ((u8 *) actor + 0x28) = 0;
-    at_top = flag_getValue(0x67E);
-    powered = flag_getValue(0xD4);
-    if (!at_top && powered) {
-        *(f32 *) (car + 0xC) = 0.0f;
-        func_8080070C_chcablecar(actor, 0.0f);
-        func_80101FDC(actor, 2);
-    } else if (at_top) {
-        *(f32 *) (car + 0xC) = 1.0f;
-        func_8080070C_chcablecar(actor, 1.0f);
-        func_80101FDC(actor, 3);
-        _subaddieDll_entrypoint_4(actor, 1);
+    ml_vec3f_to_vec3s(mem->unk0, arg0->position);
+    ml_vec3s_assign_value(mem->unk6, -0x206C, 0xA73, 0);
+    CABLECAR_DATA(arg0)->unk10 = 0;
+    flag67E = flag_getValue(FLAG2_67E_UNK);
+    flag0D4 = flag_getValue(FLAG_0D4_UNK);
+    if (!flag67E && flag0D4) {
+        mem->unkC = 0.0f;
+        func_8080070C_chcablecar(arg0, 0.0f);
+        func_80101FDC(arg0, 2);
+    } else if (flag67E) {
+        mem->unkC = 1.0f;
+        func_8080070C_chcablecar(arg0, 1.0f);
+        func_80101FDC(arg0, 3);
+        _subaddieDll_entrypoint_4(arg0, 1);
     } else {
-        *(f32 *) (car + 0xC) = 0.1f;
-        func_8080070C_chcablecar(actor, 0.1f);
+        mem->unkC = 0.1f;
+        func_8080070C_chcablecar(arg0, 0.1f);
     }
-    _mlwave_entrypoint_0(car + 0x10, 100.0f, 15.0f);
+    _mlwave_entrypoint_0(&mem->unk10, 100.0f, 15.0f);
 }
 
-s32 func_80800B74_chcablecar();
-
-s32 func_80800424_chcablecar(Actor *actor, s32 msg, CableCarEvent event)
+s32 func_80800424_chcablecar(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x3D:
-            func_80800DC8_chcablecar(actor);
+            func_80800DC8_chcablecar(arg0);
             break;
-        case 0x2E:
-            func_80800B74_chcablecar(actor, event.local_0, event.local_1);
+
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
+            func_80800B74_chcablecar(arg0, *(s16*)&arg2, *((s16*)&arg2 + 1));
             break;
-        case 0x1F:
-            func_808004EC_chcablecar(actor);
+
+        case EVENT_1F_ACTOR_ONSCREEN:
+            func_808004EC_chcablecar(arg0);
             break;
-        case 0x95:
-            if (map_getCurrent() == 0xD6)
-                func_80108B04(actor, 0);
+
+        case EVENT_95_ACTOR_SPAWNED:
+            if (map_getCurrent() == MAP_D6_WW_WITCHYWORLD) {
+                func_80108B04(arg0, 0);
+            }
             break;
-        case 0x91:
-            ((CableCarMarker *) actor->unk0)->local_0 = 1;
+
+        case EVENT_91_ACTOR_STOOD_ON:
+            arg0->unk0->unk28_12 = TRUE;
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_808004EC_chcablecar(actor) Actor *actor;
+void func_808004EC_chcablecar(Actor* arg0)
 {
-    CableCarProgress *local_0;
-    s32 local_1;
+    CablecarMem* mem;
+    s32 value;
 
-    local_0 = actor_getAdditionalMem(actor, 0);
-    if (local_0->progress < 0.4f) {
-        local_1 = 0;
-    } else if (local_0->progress > 0.6f) {
-        local_1 = 255;
+    mem = actor_getAdditionalMem(arg0, 0);
+    if (mem->unkC < 0.4f) {
+        value = 0;
+    } else if (mem->unkC > 0.6f) {
+        value = 0xFF;
     } else {
-        local_1 = (s32) ml_map_f(local_0->progress, 0.4f, 0.6f, 0.0f, 255.0f);
+        value = ml_map_f(mem->unkC, 0.4f, 0.6f, 0.0f, 255.0f);
     }
-    func_801015D0(actor);
-    func_800DF6BC(local_1, 255);
+    func_801015D0(arg0);
+    func_800DF6BC(value, 0xFF);
 }
 
-void func_80800598_chcablecar(Actor *actor)
+void func_80800598_chcablecar(Actor* arg0)
 {
-    u8 *car = (u8 *) actor_getAdditionalMem(actor, 0);
-    u8 *wave = car + 0x10;
+    CablecarMem* mem;
+    MlWave* wave;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    wave = &mem->unk10;
     _mlwave_entrypoint_1(wave);
-    *(f32 *) ((u8 *) actor + 0x44) = _mlwave_entrypoint_5(wave, -5.0f, 5.0f);
+    arg0->rotation[0] = _mlwave_entrypoint_5(wave, -5.0f, 5.0f);
 }
 
-void func_808005E0_chcablecar(Actor *actor)
-{
-    void *wave;
-    cablecarMemory *car;
+void func_808005E0_chcablecar(Actor* arg0) {
+    void* temp_a0;
+    CablecarMem* temp_v0;
 
-    car = actor_getAdditionalMem(actor, 0);
-    wave = &car->unk10;
-    if (car->unkC < 0.5f) {
-        if ((_mlwave_entrypoint_9(wave, D_80800F40_chcablecar) != 0) &&
-            (rand_percentChance(0.8f) != 0)) {
-            _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800F4C_chcablecar);
+    temp_v0 = actor_getAdditionalMem(arg0, 0);
+    temp_a0 = &temp_v0->unk10;
+    if (temp_v0->unkC < 0.5f) {
+        if ((_mlwave_entrypoint_9(temp_a0, D_80800F40_chcablecar) != 0) && (rand_percentChance(0.8f) != 0)) {
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800F4C_chcablecar);
         }
-    } else if ((_mlwave_entrypoint_9(wave, D_80800F40_chcablecar) != 0) &&
-               (rand_percentChance(0.8f) != 0)) {
-        _subaddieaudioquick_entrypoint_2(actor, actor->position, D_80800F58_chcablecar);
+    } else if ((_mlwave_entrypoint_9(temp_a0, D_80800F40_chcablecar) != 0) && (rand_percentChance(0.8f) != 0)) {
+        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800F58_chcablecar);
     }
 }
 
-void func_8080069C_chcablecar(Actor *actor)
+void func_8080069C_chcablecar(Actor* arg0)
 {
     s32 moving;
 
-    switch (actor->unk70_10) {
+    switch (arg0->unk70_10) {
         case 4:
         case 5:
         case 6:
-            moving = 1;
+            moving = TRUE;
             break;
+
         default:
-            moving = 0;
+            moving = FALSE;
             break;
     }
-    if (moving || (!moving && actor->unk5F)) {
-        _subaddieaudioloop_entrypoint_4(actor, actor->position, moving, D_80800F68_chcablecar);
+    if (moving || (!moving && arg0->unk5F)) {
+        _subaddieaudioloop_entrypoint_4(arg0, arg0->position, moving, D_80800F68_chcablecar);
     }
 }
 
-s32 func_8080070C_chcablecar(Actor *actor, f32 progress)
+s32 func_8080070C_chcablecar(Actor* arg0, f32 arg1)
 {
-    CableCarPath *path;
+    CablecarMem* mem;
     s32 clamped;
-    f32 end[3];
-    f32 start[3];
-    path = actor_getAdditionalMem(actor, 0);
-    clamped = 0;
-    if (progress < 0.0f) {
-        progress = 0.0f;
-        clamped = 1;
-    } else if (progress > 1.0f) {
-        progress = 1.0f;
-        clamped = 1;
+    f32 sp2C[3];
+    f32 sp20[3];
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    clamped = FALSE;
+    if (arg1 < 0.0f) {
+        arg1 = 0.0f;
+        clamped = TRUE;
+    } else if (arg1 > 1.0f) {
+        arg1 = 1.0f;
+        clamped = TRUE;
     }
-    ml_vec3s_to_vec3f(end, path->local_1);
-    ml_vec3s_to_vec3f(start, path->local_0);
-    func_800EFE50(actor->position, start, end, progress);
-    path->local_2 = progress;
+    ml_vec3s_to_vec3f(sp2C, mem->unk6);
+    ml_vec3s_to_vec3f(sp20, mem->unk0);
+    func_800EFE50(arg0->position, sp20, sp2C, arg1);
+    mem->unkC = arg1;
     return clamped;
 }
 
-void func_808007C8_chcablecar(Actor *actor, s32 mode, s32 next_state)
+void func_808007C8_chcablecar(Actor* arg0, s32 arg1, s32 arg2)
 {
-    u8 *car;
-    s32 subgame_id;
+    CablecarMem* mem;
+    s32 id;
 
-    car = actor_getAdditionalMem(actor, 0);
-    _subaddieDll_entrypoint_4(actor, 1);
-    func_801039E4(actor->unk0);
-    func_80103D48(actor);
-    if (*(s32 *) &mode == 2 && func_800DA9E4(0xBF, 1)) {
-        mode = 3;
+    mem = actor_getAdditionalMem(arg0, 0);
+    _subaddieDll_entrypoint_4(arg0, 1);
+    func_801039E4(arg0->unk0);
+    func_80103D48(arg0);
+    switch (arg1) {
+        case 2:
+            if (func_800DA9E4(FLAG_0BF_UNK, 1)) {
+                arg1 = 3;
+            }
+            break;
     }
-    switch (mode) {
+    switch (arg1) {
         case 3:
-            _susubgame_entrypoint_8(actor, car + 0x2C, 0x2F, 0x10010, 0);
+            _susubgame_entrypoint_8(arg0, &mem->unk2C, 0x2F, 0x10010, NULL);
             break;
+
         case 4:
-            _susubgame_entrypoint_8(actor, car + 0x2C, 0x2E, 0x10010, 0);
+            _susubgame_entrypoint_8(arg0, &mem->unk2C, 0x2E, 0x10010, NULL);
             break;
+
         default:
-            subgame_id = (mode == 1) ? 0x1D : 0x21;
+            id = (arg1 == 1) ? 0x1D : 0x21;
             func_80015178(3);
-            ((CcarS *) actor->unk0)->b5 = 1;
-            _susubgame_entrypoint_6(actor, car + 0x2C, subgame_id, 0x10070, 0);
+            arg0->unk0->unk28_13 = TRUE;
+            _susubgame_entrypoint_6(arg0, &mem->unk2C, id, 0x10070, NULL);
+            break;
     }
-    *(s32 *) ((u8 *) actor + 0x28) = mode;
-    func_80101FDC(actor, next_state);
+    CABLECAR_DATA(arg0)->unk10 = arg1;
+    func_80101FDC(arg0, arg2);
 }
 
-void func_80800914_chcablecar(actor) Actor *actor;
+void func_80800914_chcablecar(Actor* arg0)
 {
-    u8 *car;
-    s32 subgame_id;
-    f32 local_2[3];
-    f32 local_3[3];
-    f32 local_4[3];
-    f32 local_5[3];
+    CablecarMem* mem;
+    s32 player;
+    f32 sp54[3];
+    f32 sp48[3];
+    f32 sp3C[3];
+    f32 sp30[3];
 
-    car = actor_getAdditionalMem(actor, 0);
-    subgame_id = character_getActiveIndex();
-    switch (actor->actorData[4]) {
+    mem = actor_getAdditionalMem(arg0, 0);
+    player = character_getActiveIndex();
+    switch (CABLECAR_DATA(arg0)->unk10) {
         case 3:
-            if (*(f32 *) (car + 0xC) > 0.15f &&
-                !((Mass45CableFlags *) ((u8 *) actor + 0x64))->local_1) {
-                func_8080070C_chcablecar(actor, 0.85f);
-                actor->unk64_19 = 1;
-                _susubgame_entrypoint_8(actor, car + 0x2C, 0x2E, 0x12010, 0);
-                ml_vec3f_assign_value(local_2, -80.0f, -425.0f, 0.0f);
-                ml_vec3f_add(local_2, actor->position);
-                func_800F8294(subgame_id, local_2);
-                ml_vec3f_assign_value(local_3, 0.0f, 270.0f, 0.0f);
-                func_800F8444(subgame_id, local_3);
+            if (mem->unkC > 0.15f && !arg0->unk64_19) {
+                func_8080070C_chcablecar(arg0, 0.85f);
+                arg0->unk64_19 = TRUE;
+                _susubgame_entrypoint_8(arg0, &mem->unk2C, 0x2E, 0x12010, NULL);
+                ml_vec3f_assign_value(sp54, -80.0f, -425.0f, 0.0f);
+                ml_vec3f_add(sp54, arg0->position);
+                func_800F8294(player, sp54);
+                ml_vec3f_assign_value(sp48, 0.0f, 270.0f, 0.0f);
+                func_800F8444(player, sp48);
             }
             break;
+
         case 4:
-            if (*(f32 *) (car + 0xC) < 0.85f &&
-                !((Mass45CableFlags *) ((u8 *) actor + 0x64))->local_1) {
-                func_8080070C_chcablecar(actor, 0.15f);
-                actor->unk64_19 = 1;
-                _susubgame_entrypoint_8(actor, car + 0x2C, 0x2F, 0x12010, 0);
-                ml_vec3f_assign_value(local_4, 60.0f, -425.0f, 0.0f);
-                ml_vec3f_add(local_4, actor->position);
-                func_800F8294(subgame_id, local_4);
-                ml_vec3f_assign_value(local_5, 0.0f, 90.0f, 0.0f);
-                func_800F8444(subgame_id, local_5);
+            if (mem->unkC < 0.85f && !arg0->unk64_19) {
+                func_8080070C_chcablecar(arg0, 0.15f);
+                arg0->unk64_19 = TRUE;
+                _susubgame_entrypoint_8(arg0, &mem->unk2C, 0x2F, 0x12010, NULL);
+                ml_vec3f_assign_value(sp3C, 60.0f, -425.0f, 0.0f);
+                ml_vec3f_add(sp3C, arg0->position);
+                func_800F8294(player, sp3C);
+                ml_vec3f_assign_value(sp30, 0.0f, 90.0f, 0.0f);
+                func_800F8444(player, sp30);
             }
+            break;
     }
 }
 
-void func_80800AF4_chcablecar(Actor *actor, void *state)
+void func_80800AF4_chcablecar(Actor* arg0, s32 arg1)
 {
-    _subaddieDll_entrypoint_4(actor, 0);
-    func_80103D70(actor);
-    func_80101FDC(actor, state);
-    if (((CableCarMarkerFlags *) actor->unk0)->local_0) {
+    _subaddieDll_entrypoint_4(arg0, 0);
+    func_80103D70(arg0);
+    func_80101FDC(arg0, arg1);
+    if (arg0->unk0->unk28_13) {
         func_80015178(2);
-        ((CableCarMarkerFlags *) actor->unk0)->local_0 = 0;
+        arg0->unk0->unk28_13 = FALSE;
     }
-    actor->actorData[4] = 0;
-    actor->unk64_19 = 0;
+    CABLECAR_DATA(arg0)->unk10 = 0;
+    arg0->unk64_19 = FALSE;
 }
 
-s32 func_80800B74_chcablecar(Actor *this, enum asset_e text_id, s32 param_2)
+void func_80800B74_chcablecar(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (!flag_getValue(0x67E)) {
-        func_80101FDC(this, 2);
+    if (!flag_getValue(FLAG2_67E_UNK)) {
+        func_80101FDC(arg0, 2);
     } else {
-        func_80101FDC(this, 3);
-        _subaddieDll_entrypoint_4(this, 1);
+        func_80101FDC(arg0, 3);
+        _subaddieDll_entrypoint_4(arg0, 1);
     }
 }
 
-s32 func_80800BD0_chcablecar(Actor *actor)
+s32 func_80800BD0_chcablecar(Actor* arg0)
 {
     s32 player;
 
     player = character_getActiveIndex();
-    if (!func_800F6438(player) || !((CableCarInfo *) actor->unk0)->unk28_12 ||
-        !character_isStable(player))
-        return 0;
-    if (!flag_getValue(0x67F)) {
-        _subaddiedialog_entrypoint_11(actor->unk0, 0x10BA, 0xE, 0, 0x22);
-        func_80101FDC(actor, 7);
-        flag_setValueTrue(0x67F);
-        return 0;
+    if (!func_800F6438(player) || !arg0->unk0->unk28_12 || !character_isStable(player)) {
+        return FALSE;
     }
-    if (func_80016B30(0, 1) != 1)
-        return 0;
-    if (func_800F6B40(player))
-        return 0;
-    if (!func_800F4BB8(player, -1, 0))
-        return 0;
-    if (character_getTransform(player) != 1) {
-        _subaddiedialog_entrypoint_11(actor->unk0, 0x10B9, 0xF, 0, 0x22);
-        func_80101FDC(actor, 7);
-        return 0;
+    if (!flag_getValue(FLAG2_67F_UNK)) {
+        _subaddiedialog_entrypoint_11(arg0->unk0, 0x10BA, 0xE, NULL, 0x22);
+        func_80101FDC(arg0, 7);
+        flag_setValueTrue(FLAG2_67F_UNK);
+        return FALSE;
     }
-    return 1;
+    if (func_80016B30(0, 1) != 1) {
+        return FALSE;
+    }
+    if (func_800F6B40(player)) {
+        return FALSE;
+    }
+    if (!func_800F4BB8(player, -1, 0)) {
+        return FALSE;
+    }
+    if (character_getTransform(player) != TRANSFORM_1_BK) {
+        _subaddiedialog_entrypoint_11(arg0->unk0, 0x10B9, 0xF, NULL, 0x22);
+        func_80101FDC(arg0, 7);
+        return FALSE;
+    }
+    return TRUE;
 }
 
-void func_80800D14_chcablecar(Actor *actor, s32 riding)
+void func_80800D14_chcablecar(Actor* arg0, s32 arg1)
 {
-    Actor *passenger;
+    Actor* child;
     s32 player;
 
-    if (actor->unk3C) {
+    if (arg0->unk3C != NULL) {
         player = character_getActiveIndex();
-        passenger = func_80106790(actor->unk3C);
-        passenger->rotation[0] = actor->rotation[0];
-        ml_vec3f_copy(passenger->position, actor->position);
-        func_80103014(passenger);
-        _subaddieDll_entrypoint_4(passenger, *(u16 *) ((u8 *) actor + 0x7C));
-        if (func_800F6C88(player) && func_800F4F34(player, passenger->position, 0.0f, 80.0f) &&
-            riding) {
-            func_800F76B0(player, 0xA, passenger->unk0);
+        child = func_80106790(arg0->unk3C);
+        child->rotation[0] = arg0->rotation[0];
+        ml_vec3f_copy(child->position, arg0->position);
+        func_80103014(child);
+        _subaddieDll_entrypoint_4(child, arg0->unk7C);
+        if (func_800F6C88(player) && func_800F4F34(player, child->position, 0.0f, 80.0f) && arg1) {
+            func_800F76B0(player, 0xA, child->unk0);
         }
     }
 }
 
-void func_80800DC8_chcablecar(actor) Actor *actor;
+void func_80800DC8_chcablecar(Actor* arg0)
 {
-    u8 *player;
+    Actor* child;
 
-    player = func_801084B0(0x33F, &actor);
-    func_80102FDC(player, *(s32 *) ((u8 *) actor + 0x38));
-    _subaddieDll_entrypoint_4(player, *(u16 *) ((u8 *) actor + 0x7C));
-    *(f32 *) (player + 0x44) = *(f32 *) ((u8 *) actor + 0x44);
-    *(s32 *) ((u8 *) actor + 0x3C) = *(s32 *) (player + 0);
+    child = func_801084B0(0x33F, &arg0);
+    func_80102FDC(child, arg0->scale);
+    _subaddieDll_entrypoint_4(child, arg0->unk7C);
+    child->rotation[0] = arg0->rotation[0];
+    arg0->unk3C = child->unk0;
 }
 
-s32 func_80800E30_chcablecar(Actor *this)
+void func_80800E30_chcablecar(Actor* arg0)
 {
-    _chswitch_entrypoint_7(this, 0xD4);
-    _chswitch_entrypoint_9(this);
+    _chswitch_entrypoint_7(arg0, FLAG_0D4_UNK);
+    _chswitch_entrypoint_9(arg0);
 }
-
-// TU-NOTE: the overlay .data is defined in this file. Its tables point to functions here, and
-// IDO's assembler schedules some of them differently unless the tables are in the same unit.
-extern void func_80105834();
-extern void func_801018A4();
-extern void func_80107C2C();
-extern u8 D_8011A248[];
-extern void _chswitch_entrypoint_6();
-extern void func_80101870();
-extern void _chswitch_entrypoint_10();
-void *D_80800EB0_chcablecar = (void *) 0x02A5033E;
-static u32 D_80800EB0_chcablecar_rest[17] = {0x77D0001,
-                                             0x0,
-                                             (u32) func_80800018_chcablecar,
-                                             (u32) func_80105834,
-                                             (u32) func_801018A4,
-                                             0x9C40000,
-                                             0x0,
-                                             0x0,
-                                             0x4C00,
-                                             0x0,
-                                             0x0,
-                                             0x440000,
-                                             (u32) func_808002E0_chcablecar,
-                                             (u32) func_80107C2C,
-                                             0x80004402,
-                                             (u32) func_80800424_chcablecar,
-                                             0x0};
-void *D_80800EF8_chcablecar = (void *) 0x0343033F;
-static u32 D_80800EF8_chcablecar_rest[17] = {0x77F0001,
-                                             (u32) &D_8011A248,
-                                             (u32) _chswitch_entrypoint_6,
-                                             (u32) func_80105834,
-                                             (u32) func_80101870,
-                                             0x0,
-                                             0x0,
-                                             0x0,
-                                             0x480C,
-                                             0x0,
-                                             0x0,
-                                             0x0,
-                                             (u32) func_80800E30_chcablecar,
-                                             (u32) func_80107C2C,
-                                             0x80002802,
-                                             (u32) _chswitch_entrypoint_10,
-                                             0x0};
-f32 D_80800F40_chcablecar[3] = {0.35f, 0.85f, -1.0f};
-s16 D_80800F4C_chcablecar[6] = {0x13, 0x51B, 0xD, 0xD9, 0x126, 0x0};
-s16 D_80800F58_chcablecar[8] = {0x13, 0x4A1, 0x16, 0x4650, 0xD, 0xE6, 0x100, 0x0};
-u8 D_80800F68_chcablecar[24] = {0x0,  0x13, 0x4, 0xBF, 0x0, 0xA, 0x0, 0xE6, 0x0, 0x1, 0x3, 0xE8,
-                                0x11, 0x94, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0};

@@ -1,9 +1,5 @@
-// Rotating warning beacon of Grunty Industries, in 8 colours: the model spins and two point
-// lights orbit it. Snaps to the wall, fades with intensity, switched by message 0xA.
-// In Quality Control it starts on with flag 0x1BD, powers up over 5 s and plays an alarm.
 #include "common.h"
 
-extern int D_80800B90_chfactorylight[];
 extern void *actor_getAdditionalMem(Actor *, u32);
 typedef struct {
     u8 pad_0[15];
@@ -63,11 +59,21 @@ void func_808008E4_chfactorylight();
 extern void func_80105834(), func_80107C2C(), func_80800408_chfactorylight(),
     func_808006B8_chfactorylight();
 
-int *chfactorylight_entrypoint_0()
+void func_80800038_chfactorylight(Actor *actor);
+void func_808006B8_chfactorylight();
+void func_80800408_chfactorylight();
+s32 func_8080000C_chfactorylight();
+s32 func_8080057C_chfactorylight();
+
+ActorData D_80800B90_chfactorylight = {675, 935, 0x743, 1, NULL, func_80800038_chfactorylight, func_80105834, func_808006B8_chfactorylight,
+    0, 0, 0.0f, 0, 0, {{0, 23552}}, func_80800408_chfactorylight, NULL, 0x1C, 0,
+    func_8080000C_chfactorylight, func_80107C2C, {{-32768, 9218}}, func_8080057C_chfactorylight,
+    0, 0};
+
+ActorData* chfactorylight_entrypoint_0()
 {
     return &D_80800B90_chfactorylight;
 }
-
 s32 func_8080000C_chfactorylight(actor)
 s32 actor;
 {
@@ -316,5 +322,3 @@ void func_808008E4_chfactorylight(actor) Actor *actor;
         }
     }
 }
-
-int D_80800B90_chfactorylight[20] = { 0x2A303A7, 0x7430001, 0x0, (u32)func_80800038_chfactorylight, (u32)func_80105834, (u32)func_808006B8_chfactorylight, 0x0, 0x0, 0x0, 0x5C00, (u32)func_80800408_chfactorylight, 0x0, 0x1C0000, (u32)func_8080000C_chfactorylight, (u32)func_80107C2C, -0x7FFFDBFE, (u32)func_8080057C_chfactorylight, 0x0, 0x0, 0x0 };

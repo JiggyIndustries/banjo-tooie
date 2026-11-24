@@ -1,538 +1,445 @@
-// First-person view controller: off/available/active modes, C-up toggle, stick look with pitch
-// clamp, ability-gated zoom, switching to egg aiming and back, and exit conditions.
-#include "common.h"
-#include "playerstate.h"
-extern void func_800C51A4(s32, f32);
+#include "ba/fpctrl.h"
 
-extern void func_800F3E84(PlayerState *, f32 *);
-extern f32 func_8009BFCC(PlayerState *);
-extern f32 yaw_getIdeal(PlayerState *);
-extern f32 baroll_get(PlayerState *);
-extern PlayerState *func_800A4CA8(PlayerState *);
-extern f32 time_getDelta(void);
-extern f32 bastick_getY(PlayerState *);
-extern f32 bastick_getX(PlayerState *);
-extern f32 _bsdronelook_entrypoint_2(f32);
-extern void yaw_setIdeal(PlayerState *, f32);
-extern void _ncba1p_entrypoint_8(PlayerState *, f32 *);
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x10];
-    u8 sub_mode;
-    u8 aim_armed;
-    u8 aim_entered;
-} FpCtrl;
-typedef struct {
-    u8 pad_0[0x90];
-    FpCtrl *ctrl;
-} FpOwner;
-extern u8 D_808010D0_bafpctrl[];
-extern u8 D_808010C0_bafpctrl[];
-extern s32 func_8009E674(FpOwner *, s32);
-extern void func_8010D930(s32, s32, s32, void *);
-extern void _baeggaim_entrypoint_1(FpOwner *);
-extern void _baeggaim_entrypoint_2(FpOwner *);
-extern s32 func_8009E71C(FpOwner *, s32);
-extern s32 ability_getValue(s32);
-extern void func_800F3BD0(s32, s32, f32 *);
-extern f32 yaw_get(s32);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern u8 D_808010B0_bafpctrl[];
-extern s32 D_808010A0_bafpctrl[];
-extern void _ncba1p_entrypoint_12(PlayerState *, f32);
-extern f32 _ncba1p_entrypoint_11(PlayerState *);
-extern void ml_map_f(f32, f32, f32, f32, f32);
-extern s32 baflag_isTrue(PlayerState *, s32);
-extern s32 bakey_held(PlayerState *, s32);
-extern f32 func_800139F8(f32);
-f32 bafpctrl_entrypoint_3();
-s32 bafpctrl_entrypoint_4();
-s32 bafpctrl_entrypoint_6();
-void bafpctrl_entrypoint_9();
-void bafpctrl_entrypoint_10();
-void bafpctrl_entrypoint_13();
-void bafpctrl_entrypoint_14();
+s16 D_808010A0_bafpctrl[8] = {19, 1159, 10, 307, 22, 12000, 0, 0};
+s16 D_808010B0_bafpctrl[8] = {19, 1160, 10, 307, 22, 12000, 0, 0};
+s16 D_808010C0_bafpctrl[8] = {19, 1131, 10, 358, 22, 10000, 0, 0};
+s16 D_808010D0_bafpctrl[8] = {19, 1132, 10, 358, 22, 10000, 0, 0};
 
-s32 bafpctrl_entrypoint_0()
+s32 bafpctrl_entrypoint_0() 
 {
     return 0x1C;
 }
 
-// Exit condition check for the first-person view.
-s32 func_80800008_bafpctrl(PlayerState *player)
+s32 func_80800008_bafpctrl(PlayerState *self)
 {
-    if (bakey_pressed(player, 12) && bafpctrl_entrypoint_6(player) &&
-        !(**(u32 **) ((u8 *) player + 0x90) & 2))
-        return 1;
-    if (player_inWater(player)) {
-        if (activePlayer_getTransformation() == 1 && !func_8008FF94())
-            return 1;
+    if (bakey_pressed(self, BUTTON_C_UP) && bafpctrl_entrypoint_6(self) && !(self->fpctrl->unk0 & 2)) {
+        return TRUE;
+    }
+    if (player_inWater(self)) {
+        if (activePlayer_getTransformation() == TRANSFORM_1_BK && func_8008FF94() == 0) {
+            return TRUE;
+        }
     } else {
-        if (!func_8008DF8C(player, 0x19)) {
-            if (bafpctrl_entrypoint_4(player) != 1)
-                return 0;
-            return 1;
+        if (func_8008DF8C(self, 0x19) == 0) {
+            if (bafpctrl_entrypoint_4(self) != 1) {
+                return FALSE;
+            }
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-// Stores the field of view and applies the zoom.
-void func_808000DC_bafpctrl(s32 player, f32 zoom, f32 fov)
+void func_808000DC_bafpctrl(PlayerState *self, f32 arg1, f32 arg2)
 {
-    *(f32 *) (*(s32 *) (player + 0x90) + 0x18) = fov;
-    func_800C51A4(func_800A4C68(player), zoom);
+    self->fpctrl->unk18 = arg2;
+    func_800C51A4(func_800A4C68(self), arg1);
 }
 
-// Button zoom of the field of view (5.21 to 40 degrees).
-void func_80800114_bafpctrl(player) PlayerState *player;
+void func_80800114_bafpctrl(PlayerState *self)
 {
     f32 fov;
 
-    if (baflag_isTrue(player, 0x3A)) {
-        return;
+    if (!baflag_isTrue(self, 0x3A) && !baflag_isTrue(self, 0x2E) && ability_getValue(ABILITY_2B_AMAZE_O_GAZE_GOGGLES)) {
+        fov = self->fpctrl->unk18;
+        fov = (bakey_held(self, BUTTON_C_LEFT) && fov < 40.0f) ? fov + 1.5f : fov;
+        fov = (bakey_held(self, BUTTON_C_RIGHT) && fov > 5.21f) ? fov - 1.5f : fov;
+        func_808000DC_bafpctrl(self, 0.36397022f / func_800139F8(fov * 0.5f), fov);
     }
-    if (baflag_isTrue(player, 0x2E) || !ability_getValue(0x2B)) {
-        return;
-    }
-    fov = *(f32 *) (*(u8 **) ((u8 *) player + 0x90) + 0x18);
-    if (bakey_held(player, 10) && fov < 40.0f) {
-        fov += 1.5f;
-    }
-    if (bakey_held(player, 13) && 5.21f < fov) {
-        fov -= 1.5f;
-    }
-    func_808000DC_bafpctrl(player, 0.36397022f / func_800139F8(fov * 0.5f), fov);
 }
 
-void func_8080022C_bafpctrl(PlayerState *player)
+void func_8080022C_bafpctrl(PlayerState *self)
 {
     f32 rot[3];
-    func_800F3E84(player, rot);
-    rot[0] = -func_8009BFCC(player);
-    rot[1] = yaw_getIdeal(player) + 180.0f;
-    rot[2] = -baroll_get(player);
-    _ncba1p_entrypoint_7(func_800A4CA8(player), rot);
+
+    func_800F3E84(self, rot);
+    rot[0] = -func_8009BFCC(self);
+    rot[1] = yaw_getIdeal(self) + 180.0f;
+    rot[2] = -baroll_get(self);
+    _ncba1p_entrypoint_7(func_800A4CA8(self), rot);
 }
 
-// Stick look with pitch clamp.
-void func_808002A4_bafpctrl(PlayerState *player)
+void func_808002A4_bafpctrl(PlayerState *self)
 {
     f32 rot[3];
     f32 dt;
-    f32 turn_rate;
-    if (_ncba1p_entrypoint_10(func_800A4CA8(player)) == 2) {
-        _ncba1p_entrypoint_8(func_800A4CA8(player), rot);
-        if (!baflag_isTrue(player, 0x25)) {
+    f32 speed;
+
+    if (_ncba1p_entrypoint_10(func_800A4CA8(self)) == 2) {
+        _ncba1p_entrypoint_8(func_800A4CA8(self), rot);
+        if (!baflag_isTrue(self, 0x25)) {
             dt = time_getDelta();
-            turn_rate = bafpctrl_entrypoint_3(player) * 90.0f;
-            rot[0] -= bastick_getY(player) * turn_rate * dt;
-            rot[1] -= bastick_getX(player) * turn_rate * dt;
+            speed = bafpctrl_entrypoint_3(self) * 90.0f;
+            rot[0] -= bastick_getY(self) * speed * dt;
+            rot[1] -= bastick_getX(self) * speed * dt;
             rot[2] = 0.0f;
             rot[0] = _bsdronelook_entrypoint_2(rot[0]);
         }
-        _ncba1p_entrypoint_7(func_800A4CA8(player), rot);
-        yaw_setIdeal(player, rot[1] + 180.0f);
+        _ncba1p_entrypoint_7(func_800A4CA8(self), rot);
+        yaw_setIdeal(self, rot[1] + 180.0f);
     }
 }
 
-void func_808003BC_bafpctrl(PlayerState *player)
+void func_808003BC_bafpctrl(PlayerState *self)
 {
     f32 rot[3];
 
-    if (_ncba1p_entrypoint_10(func_800A4CA8(player)) == 2) {
-        _ncba1p_entrypoint_8(func_800A4CA8(player), rot);
-        yaw_setIdeal(player, rot[1] + 180.0f);
+    if (_ncba1p_entrypoint_10(func_800A4CA8(self)) == 2) {
+        _ncba1p_entrypoint_8(func_800A4CA8(self), rot);
+        yaw_setIdeal(self, rot[1] + 180.0f);
     }
 }
 
-// Switches the sub-mode (1 = look, 2 = egg aim).
-void func_80800424_bafpctrl(FpOwner *player, s32 state)
+void func_80800424_bafpctrl(PlayerState *self, s32 arg1)
 {
     s32 prev;
-    s32 unk_0;
-    s32 unk_1;
-    s32 neither;
-    s32 ability_1b;
-    s32 ability_1f;
-    s32 ability_16;
-    s32 allowed;
+    s32 sp30;
+    s32 sp2C;
+    s32 sp28;
+    s32 airborneEggAim;
+    s32 subAquaEggAim;
+    s32 eggAim;
+    s32 canAim;
 
-    prev = player->ctrl->sub_mode;
+    prev = self->fpctrl->unk14;
     switch (prev) {
         case 0:
-            player->ctrl->aim_entered = 0;
+            self->fpctrl->unk16 = 0;
             break;
         case 2:
-            if (state == 1) {
-                func_8010D930(0xC, func_8009E674(player, 2), 0, D_808010D0_bafpctrl);
+            if (arg1 == 1) {
+                func_8010D930(0xC, func_8009E674(self, 2), NULL, D_808010D0_bafpctrl);
             }
-            _baeggaim_entrypoint_1(player);
+            _baeggaim_entrypoint_1(self);
+            break;
     }
-    player->ctrl->sub_mode = state;
-    switch (state) {
+    self->fpctrl->unk14 = arg1;
+    switch (arg1) {
         case 2:
-            if (player->ctrl->aim_entered) {
-                func_8010D930(0xC, func_8009E674(player, 2), 0, D_808010C0_bafpctrl);
+            if (self->fpctrl->unk16 != 0) {
+                func_8010D930(0xC, func_8009E674(self, 2), NULL, D_808010C0_bafpctrl);
             } else {
-                player->ctrl->aim_entered++;
+                self->fpctrl->unk16++;
             }
-            _baeggaim_entrypoint_2(player);
+            _baeggaim_entrypoint_2(self);
             break;
         case 1:
-            unk_0 = func_8009E71C(player, 9);
-            unk_1 = func_8009E71C(player, 0xB);
-            neither = (unk_0 == 0) && (unk_1 == 0);
-            ability_1b = ability_getValue(0x1B);
-            ability_1f = ability_getValue(0x1F);
-            ability_16 = ability_getValue(0x16);
-            allowed = (unk_0 && ability_1b) || (unk_1 && ability_1f) || (neither && ability_16);
-            if (prev == 0 && allowed && !(player->ctrl->flags & 4)) {
-                player->ctrl->aim_armed = 1;
+            sp30 = func_8009E71C(self, 9);
+            sp2C = func_8009E71C(self, 0xB);
+            sp28 = !sp30 && !sp2C;
+            airborneEggAim = ability_getValue(ABILITY_1B_AIRBORNE_EGG_AIM);
+            subAquaEggAim = ability_getValue(ABILITY_1F_SUB_AQUA_EGG_AIM);
+            eggAim = ability_getValue(ABILITY_16_EGG_AIM);
+            canAim = (sp30 && airborneEggAim) || (sp2C && subAquaEggAim) || (sp28 && eggAim);
+            if (prev == 0 && canAim && !(self->fpctrl->unk0 & 4)) {
+                self->fpctrl->unk15 = 1;
             } else {
-                player->ctrl->aim_armed = 0;
+                self->fpctrl->unk15 = 0;
             }
+            break;
     }
 }
 
-// Computes the first-person camera position into pos.
-void func_808005FC_bafpctrl(s32 player, f32 *pos)
+void func_808005FC_bafpctrl(PlayerState *self, f32 arg1[3])
 {
-    f32 forward[3];
-    func_800F3BD0(player, 5, pos);
-    ml_vec3f_getVecFromYaw(forward, yaw_get(player), 5.0f);
-    ml_vec3f_add(pos, forward);
+    f32 offset[3];
+
+    func_800F3BD0(self, 5, arg1);
+    ml_vec3f_getVecFromYaw(offset, yaw_get(self), 5.0f);
+    ml_vec3f_add(arg1, offset);
 }
 
-// Leaves the first-person view.
-void func_8080064C_bafpctrl(s32 player)
+void func_8080064C_bafpctrl(PlayerState *self)
 {
-    if (!func_8009CC68(player)) {
-        func_8010D930(0xC, func_8009E674(player, 2), 0, D_808010B0_bafpctrl);
+    if (!func_8009CC68(self)) {
+        func_8010D930(0xC, func_8009E674(self, 2), NULL, D_808010B0_bafpctrl);
     }
-    func_80110C2C(func_800A4CA8(player));
-    baflag_clear(player, 0x24);
-    baflag_clear(player, 0x25);
-    baflag_clear(player, 0x2E);
-    baflag_clear(player, 0x17);
-    baflag_clear(player, 0x3A);
-    func_80800424_bafpctrl(player, 0);
-    func_808000DC_bafpctrl(player, 1.0f, 40.0f);
+    func_80110C2C(func_800A4CA8(self));
+    baflag_clear(self, 0x24);
+    baflag_clear(self, 0x25);
+    baflag_clear(self, 0x2E);
+    baflag_clear(self, BA_FLAG_17_FIRST_PERSON_VIEW);
+    baflag_clear(self, 0x3A);
+    func_80800424_bafpctrl(self, 0);
+    func_808000DC_bafpctrl(self, 1.0f, 40.0f);
 }
 
-// Enters the first-person view.
-void func_80800704_bafpctrl(PlayerState *player)
+void func_80800704_bafpctrl(PlayerState *self)
 {
     f32 pos[3];
     f32 rot[3];
-    f32 target[3];
+    f32 sp24[3];
 
-    if (!(**(s32 **) ((u8 *) player + 0x90) & 8)) {
-        func_8010D930(0xC, func_8009E674(player, 2), 0, &D_808010A0_bafpctrl);
+    if (!(self->fpctrl->unk0 & 8)) {
+        func_8010D930(0xC, func_8009E674(self, 2), NULL, D_808010A0_bafpctrl);
     }
-    func_80110BF0(func_800A4CA8(player));
-    func_808005FC_bafpctrl(player, pos);
-    _ncba1p_entrypoint_6(func_800A4CA8(player), pos);
-    if (baflag_isTrue(player, 0x25)) {
-        func_80099A7C(player, target);
-        _badrone_entrypoint_33(player, target);
-        func_800A516C(rot, target, pos);
+    func_80110BF0(func_800A4CA8(self));
+    func_808005FC_bafpctrl(self, pos);
+    _ncba1p_entrypoint_6(func_800A4CA8(self), pos);
+    if (baflag_isTrue(self, 0x25)) {
+        func_80099A7C(self, sp24);
+        _badrone_entrypoint_33(self, sp24);
+        func_800A516C(rot, sp24, pos);
     } else {
-        func_800F3E84(player, rot);
+        func_800F3E84(self, rot);
+        rot[1] += 180.0f;
         rot[0] = 0.0f;
         rot[2] = 0.0f;
-        rot[1] += 180.0f;
     }
-    _ncba1p_entrypoint_7(func_800A4CA8(player), rot);
-    yaw_setIdeal(player, 180.0f + rot[1]);
-    if (**(s32 **) ((u8 *) player + 0x90) & 8) {
-        yaw_applyIdeal(player);
-        _ncba1p_entrypoint_12(func_800A4CA8(player), 0.01f);
+    _ncba1p_entrypoint_7(func_800A4CA8(self), rot);
+    yaw_setIdeal(self, rot[1] + 180.0f);
+    if (self->fpctrl->unk0 & 8) {
+        yaw_applyIdeal(self);
+        _ncba1p_entrypoint_12(func_800A4CA8(self), 0.01f);
     }
-    baflag_set(player, 0x17);
-    (*(u8 **) ((u8 *) player + 0x90))[0x14] = 0;
-    func_80800424_bafpctrl(player, 1);
+    baflag_set(self, BA_FLAG_17_FIRST_PERSON_VIEW);
+    self->fpctrl->unk14 = 0;
+    func_80800424_bafpctrl(self, 1);
 }
 
-void func_80800880_bafpctrl(u8 *player)
+void func_80800880_bafpctrl(PlayerState *self)
 {
-    if (**(s32 **) ((s8 *) player + 0x90) & 1) {
-        _ncba1p_entrypoint_7(func_800A4CA8(player), *(s32 **) ((s8 *) player + 0x90) + 1,
-                             player);
+    if (self->fpctrl->unk0 & 1) {
+        _ncba1p_entrypoint_7(func_800A4CA8(self), self->fpctrl->unk4);
     }
 }
 
-void func_808008CC_bafpctrl(s32 player)
+void func_808008CC_bafpctrl(PlayerState *self)
 {
-    // Matching: needed for the match.
-    s8 _sfpad[8];
-    s32 pos;
-    func_808005FC_bafpctrl(player, &pos);
-    _ncba1p_entrypoint_6(func_800A4CA8(player), &pos);
+    f32 pos[3];
+
+    func_808005FC_bafpctrl(self, pos);
+    _ncba1p_entrypoint_6(func_800A4CA8(self), pos);
 }
 
-int func_80800904_bafpctrl(PlayerState *player)
+int func_80800904_bafpctrl(PlayerState *self)
 {
-    return bakey_pressed(player, 0xB) && ability_getValue(0x16) && bafpctrl_entrypoint_6(player) &&
-           !(**(u32 **) ((u8 *) player + 0x90) & 4);
+    return bakey_pressed(self, BUTTON_C_DOWN) && ability_getValue(ABILITY_16_EGG_AIM) && bafpctrl_entrypoint_6(self) && !(self->fpctrl->unk0 & 4);
 }
 
-// Per-frame update. Returns 1 when the first-person view should end.
-s32 func_80800970_bafpctrl(player)
-PlayerState *player;
+s32 func_80800970_bafpctrl(PlayerState *self)
 {
-    s32 result;
-    u8 sub_mode;
+    s32 ret;
 
-    result = 0;
-    sub_mode = *(u8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x90) + 0x14);
-    switch (sub_mode) {
+    ret = FALSE;
+    switch (self->fpctrl->unk14) {
         case 1:
-            if ((func_80800904_bafpctrl(player) != 0) || (baflag_isTrue(player, 0x24) != 0)) {
-                *(u8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x90) + 0x15) = 1U;
+            if (func_80800904_bafpctrl(self) || baflag_isTrue(self, 0x24)) {
+                self->fpctrl->unk15 = 1;
             }
-            if ((*(u8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x90) + 0x15) != 0) &&
-                (_baeggcursor_entrypoint_2(player) == 1) &&
-                (_ncba1p_entrypoint_11(func_800A4CA8(player)) < 0.25f)) {
-                func_80800424_bafpctrl(player, 2);
-            } else if ((func_80800008_bafpctrl(player) != 0) &&
-                       (_ncba1p_entrypoint_10(func_800A4CA8(player)) == 2)) {
-                result = 1;
-            } else if (bafpctrl_entrypoint_6(player) != 0) {
-                if (*(u8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x90) + 0x11) != 0) {
-                    func_8080022C_bafpctrl(player);
+            if (self->fpctrl->unk15 && _baeggcursor_entrypoint_2(self) == 1 && _ncba1p_entrypoint_11(func_800A4CA8(self)) < 0.25f) {
+                func_80800424_bafpctrl(self, 2);
+                break;
+            }
+            if (func_80800008_bafpctrl(self) && _ncba1p_entrypoint_10(func_800A4CA8(self)) == 2) {
+                ret = TRUE;
+                break;
+            }
+            if (bafpctrl_entrypoint_6(self)) {
+                if (self->fpctrl->unk11) {
+                    func_8080022C_bafpctrl(self);
                 } else {
-                    func_808002A4_bafpctrl(player);
+                    func_808002A4_bafpctrl(self);
                 }
-                func_80800880_bafpctrl(player);
-                func_808008CC_bafpctrl(player);
+                func_80800880_bafpctrl(self);
+                func_808008CC_bafpctrl(self);
             }
             break;
         case 2:
-            func_80094AB4(player);
-            if ((func_80800904_bafpctrl(player) != 0) &&
-                (_baeggcursor_entrypoint_2(player) == 2)) {
-                if (baflag_isTrue(player, 0x24) != 0) {
-                    result = 1;
+            func_80094AB4(self);
+            if (func_80800904_bafpctrl(self) && _baeggcursor_entrypoint_2(self) == 2) {
+                if (baflag_isTrue(self, 0x24)) {
+                    ret = TRUE;
                 } else {
-                    func_80800424_bafpctrl(player, 1);
+                    func_80800424_bafpctrl(self, 1);
                 }
-            } else if (func_80800008_bafpctrl(player) != 0) {
-                result = 1;
-            } else if (bafpctrl_entrypoint_6(player) != 0) {
-                if (*(u8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x90) + 0x11) != 0) {
-                    func_8080022C_bafpctrl(player);
-                } else {
-                    func_808003BC_bafpctrl(player);
-                }
-                func_808008CC_bafpctrl(player);
-                func_80800880_bafpctrl(player);
-                _baeggaim_entrypoint_3(player);
+                break;
             }
+            if (func_80800008_bafpctrl(self)) {
+                ret = TRUE;
+                break;
+            }
+            if (bafpctrl_entrypoint_6(self)) {
+                if (self->fpctrl->unk11) {
+                    func_8080022C_bafpctrl(self);
+                } else {
+                    func_808003BC_bafpctrl(self);
+                }
+                func_808008CC_bafpctrl(self);
+                func_80800880_bafpctrl(self);
+                _baeggaim_entrypoint_3(self);
+            }
+            break;
     }
-    func_80800114_bafpctrl(player);
-    return result;
+    func_80800114_bafpctrl(self);
+    return ret;
 }
 
-s32 bafpctrl_entrypoint_1(s32 player)
+s32 bafpctrl_entrypoint_1(PlayerState *self)
 {
-    return ((u8 *) *(u8 **) (player + 0x90))[0x11];
+    return self->fpctrl->unk11;
 }
 
-s32 bafpctrl_entrypoint_2(s32 player)
+s32 bafpctrl_entrypoint_2(PlayerState *self)
 {
-    return (*(u8 **) (player + 0x90))[18];
+    return self->fpctrl->unk12;
 }
 
-// Look sensitivity scale from the current field of view.
-f32 bafpctrl_entrypoint_3(player)
-u8 *player;
+f32 bafpctrl_entrypoint_3(PlayerState *self)
 {
-    ml_map_f(*(f32 *) (*(u8 **) (player + 0x90) + 0x18), 10.0f, 40.0f, 0.2f, 1.0f);
+    return ml_map_f(self->fpctrl->unk18, 10.0f, 40.0f, 0.2f, 1.0f);
 }
 
-// Returns the main mode (1 = off, 2 = available, 3 = active).
-s32 bafpctrl_entrypoint_4(player)
-s32 player;
+s32 bafpctrl_entrypoint_4(PlayerState *self)
 {
-    return *(u8 *) (*(s32 *) (player + 0x90) + 0x10);
+    return self->fpctrl->unk10;
 }
 
-int bafpctrl_entrypoint_5(Actor *player)
+s32 bafpctrl_entrypoint_5(PlayerState *self)
 {
-    return (*((u8 *) (((char *) (*((s32 **) (((char *) player) + 0x90)))) + 0x14))) == 2;
+    return self->fpctrl->unk14 == 2;
 }
 
-s32 bafpctrl_entrypoint_6(player)
-s32 player;
+s32 bafpctrl_entrypoint_6(PlayerState *self)
 {
-    return ((u8 *) (*(u8 **) (player + 0x90)))[0x13];
+    return self->fpctrl->unk13;
 }
 
-void bafpctrl_entrypoint_7(s32 arg0)
+void bafpctrl_entrypoint_7(PlayerState *self) 
 {
 }
-void bafpctrl_entrypoint_8(u8 *player)
+
+void bafpctrl_entrypoint_8(PlayerState *self)
 {
-    *(s8 *) ((char *) *(u8 **) ((char *) player + 0x90) + 0x10) = 0;
-    bafpctrl_entrypoint_14(player, 1);
-    ml_vec3f_clear(*(u8 **) ((char *) player + 0x90) + 4);
-    *(s32 *) ((char *) *(u8 **) ((char *) player + 0x90) + 0) = 0;
-    bafpctrl_entrypoint_9(player, 0);
-    bafpctrl_entrypoint_10(player, 0);
-    bafpctrl_entrypoint_13(player, 1);
-    *(f32 *) ((char *) *(u8 **) ((char *) player + 0x90) + 0x18) = 40.0f;
+    self->fpctrl->unk10 = 0;
+    bafpctrl_entrypoint_14(self, 1);
+    ml_vec3f_clear(self->fpctrl->unk4);
+    self->fpctrl->unk0 = 0;
+    bafpctrl_entrypoint_9(self, 0);
+    bafpctrl_entrypoint_10(self, 0);
+    bafpctrl_entrypoint_13(self, 1);
+    self->fpctrl->unk18 = 40.0f;
 }
 
-void bafpctrl_entrypoint_9(player, value) void *player;
-s32 value;
+void bafpctrl_entrypoint_9(PlayerState *self, s32 arg1)
 {
-    ((s8 *) (*(void **) ((char *) player + 0x90)))[17] = value;
+    self->fpctrl->unk11 = arg1;
 }
 
-void bafpctrl_entrypoint_10(player, value) void *player;
-s32 value;
+void bafpctrl_entrypoint_10(PlayerState *self, s32 arg1)
 {
-    ((s8 *) (*(void **) ((char *) player + 0x90)))[18] = value;
+    self->fpctrl->unk12 = arg1;
 }
 
-// Sets or clears the mask bits in the flags word.
-void bafpctrl_entrypoint_11(int player, int mask, int set)
+void bafpctrl_entrypoint_11(PlayerState *self, s32 arg1, s32 arg2)
 {
-    int *flags;
-
-if (set != 0) {
-    flags = *(int **) (player + 0x90);
-    *flags |= mask;
-} else {
-
-flags = *(int **) (player + 0x90);
-*flags &= ~mask;
-}
+    if (arg2 != 0) {
+        self->fpctrl->unk0 |= arg1;
+        return;
+    }
+    self->fpctrl->unk0 &= ~arg1;
 }
 
-int bafpctrl_entrypoint_12(Actor *player)
+void bafpctrl_entrypoint_12(PlayerState *self, f32 arg1[3])
 {
-    ml_vec3f_copy(*(s32 *) ((char *) player + 0x90) + 4);
+    ml_vec3f_copy(self->fpctrl->unk4, arg1);
 }
 
-void bafpctrl_entrypoint_13(player, enabled) void *player;
-s32 enabled;
+void bafpctrl_entrypoint_13(PlayerState *self, s32 arg1)
 {
-    *(s8 *) (*(s32 *) ((char *) player + 0x90) + 0x13) = enabled;
-    _baeggcursor_entrypoint_6(player);
+    self->fpctrl->unk13 = arg1;
+    _baeggcursor_entrypoint_6(self, arg1);
 }
 
-// Sets the main mode (1 = off, 2 = available, 3 = active).
-void bafpctrl_entrypoint_14(player, mode) PlayerState *player;
-s32 mode;
+void bafpctrl_entrypoint_14(PlayerState *self, s32 arg1)
 {
-    switch ((*(u8 **) ((u8 *) player + 0x90))[0x10]) {
+    switch (self->fpctrl->unk10) {
         case 1:
-            if (mode == 1)
+            if (arg1 == 1) {
                 return;
-            break;
-        case 3:
-            func_8080064C_bafpctrl(player);
-    }
-    (*(u8 **) ((u8 *) player + 0x90))[0x10] = mode;
-    switch (mode) {
-        case 1:
-            bafpctrl_entrypoint_9(player, 0);
-            bafpctrl_entrypoint_10(player, 0);
-            **(s32 **) ((u8 *) player + 0x90) = 0;
-            func_8009ADF0(player, 7, 0);
-            break;
-        case 2:
-            func_8009ADF0(player, 7, 1);
-            break;
-        case 3:
-            func_8009ADF0(player, 7, 1);
-            func_80800704_bafpctrl(player);
-
-}
-}
-
-int func_80800E30_bafpctrl(player)
-u8 *player;
-{
-    return bakey_pressed(player, 12) && bafpctrl_entrypoint_6(player) &&
-           func_800F6774(*(void **) (player + 0x184)) &&
-           _ncba1p_entrypoint_10(func_800A4CA8(player)) != 3;
-}
-
-void bafpctrl_entrypoint_15(u8 *player)
-{
-    u8 mode;
-
-    mode = *(u8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x90) + 0x10);
-    switch (mode) {
-        case 2:
-            if (func_80800E30_bafpctrl() != 0) {
-                bafpctrl_entrypoint_14(player, 3);
             }
-
-case 1:
-    return;
-
-case 3:
-    if (func_80800970_bafpctrl() != 0) {
-        bafpctrl_entrypoint_14(player, 2);
+            break;
+        case 3:
+            func_8080064C_bafpctrl(self);
+            break;
     }
-
-}
-}
-
-void bafpctrl_entrypoint_16(u8 *player)
-{
-    u8 *ctrl = *(u8 **) (player + 0x90);
-    if (ctrl[0x13] && ctrl[0x10] != 3) {
-        bafpctrl_entrypoint_14(player);
-    }
-}
-
-void bafpctrl_entrypoint_17(u8 *player)
-{
-    if ((*(u8 **) (player + 0x90))[0x13] != 0) {
-        bafpctrl_entrypoint_14(player, 1);
+    self->fpctrl->unk10 = arg1;
+    switch (arg1) {
+        case 1:
+            bafpctrl_entrypoint_9(self, 0);
+            bafpctrl_entrypoint_10(self, 0);
+            self->fpctrl->unk0 = 0;
+            func_8009ADF0(self, 7, 0);
+            break;
+        case 2:
+            func_8009ADF0(self, 7, 1);
+            break;
+        case 3:
+            func_8009ADF0(self, 7, 1);
+            func_80800704_bafpctrl(self);
+            break;
     }
 }
 
-int bafpctrl_entrypoint_18(s32 player, s32 enable)
+int func_80800E30_bafpctrl(PlayerState *self)
 {
-    // Matching: the `| 0` and the extra copy are needed for the match.
-    u32 player_copy = player | 0;
-    if (enable != 0) {
-        bafpctrl_entrypoint_14((player | 0) | 0, 2);
-        bafpctrl_entrypoint_9(player | 0, 1);
-        bafpctrl_entrypoint_10(player | 0, 1);
-        func_800947EC(player_copy, 1, 1);
-        func_800947EC(player | 0, 2, 1);
+    return bakey_pressed(self, BUTTON_C_UP) && bafpctrl_entrypoint_6(self) && func_800F6774(self->unk184) && _ncba1p_entrypoint_10(func_800A4CA8(self)) != 3;
+}
+
+void bafpctrl_entrypoint_15(PlayerState *self)
+{
+    switch (self->fpctrl->unk10) {
+        case 1:
+            break;
+        case 2:
+            if (func_80800E30_bafpctrl(self)) {
+                bafpctrl_entrypoint_14(self, 3);
+            }
+            break;
+        case 3:
+            if (func_80800970_bafpctrl(self)) {
+                bafpctrl_entrypoint_14(self, 2);
+            }
+            break;
+    }
+}
+
+void bafpctrl_entrypoint_16(PlayerState *self, s32 arg1)
+{
+    if (self->fpctrl->unk13 && self->fpctrl->unk10 != 3) {
+        bafpctrl_entrypoint_14(self, arg1);
+    }
+}
+
+void bafpctrl_entrypoint_17(PlayerState *self)
+{
+    if (self->fpctrl->unk13) {
+        bafpctrl_entrypoint_14(self, 1);
+    }
+}
+
+void bafpctrl_entrypoint_18(PlayerState *self, s32 arg1)
+{
+    if (arg1) {
+        bafpctrl_entrypoint_14(self, 2);
+        bafpctrl_entrypoint_9(self, 1);
+        bafpctrl_entrypoint_10(self, 1);
+        func_800947EC(self, 1, 1);
+        func_800947EC(self, 2, 1);
     } else {
-        bafpctrl_entrypoint_14(player | 0, 1);
-        func_800947EC(player | 0, 1, 0);
-        func_800947EC(player | 0, 2, 0);
+        bafpctrl_entrypoint_14(self, 1);
+        func_800947EC(self, 1, 0);
+        func_800947EC(self, 2, 0);
     }
 }
 
-void bafpctrl_entrypoint_19(void *player)
+void bafpctrl_entrypoint_19(PlayerState *self)
 {
-    if (bafpctrl_entrypoint_4() == 3) {
-        bafpctrl_entrypoint_14(player, 1);
-        func_800A3544(player, 0);
-        func_8009337C(player, 1);
-        func_800A4EC8(player);
-        _plcamera_entrypoint_0(((int *) player)[0x61]);
+    if (bafpctrl_entrypoint_4(self) == 3) {
+        bafpctrl_entrypoint_14(self, 1);
+        func_800A3544(self, 0);
+        func_8009337C(self, 1);
+        func_800A4EC8(self);
+        _plcamera_entrypoint_0(self->unk184);
     }
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C (values taken from the ROM).
-// The extern declarations match the object at the same addresses; D_808010A0_bafpctrl is an s32[].
-s32 D_808010A0_bafpctrl[4] = {0x130487, 0xA0133, 0x162EE0, 0x0};
-u8 D_808010B0_bafpctrl[16] = {0x0, 0x13, 0x4,  0x88, 0x0, 0xA, 0x1, 0x33,
-                              0x0, 0x16, 0x2E, 0xE0, 0x0, 0x0, 0x0, 0x0};
-u8 D_808010C0_bafpctrl[16] = {0x0, 0x13, 0x4,  0x6B, 0x0, 0xA, 0x1, 0x66,
-                              0x0, 0x16, 0x27, 0x10, 0x0, 0x0, 0x0, 0x0};
-u8 D_808010D0_bafpctrl[16] = {0x0, 0x13, 0x4,  0x6C, 0x0, 0xA, 0x1, 0x66,
-                              0x0, 0x16, 0x27, 0x10, 0x0, 0x0, 0x0, 0x0};

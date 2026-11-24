@@ -1,62 +1,40 @@
-// Texture-scroll map-mesh effect: scrolls the mesh's V coordinate (speed from mesh id,
-// wraps at 8192).
-#include "common.h"
+#include "id/scroll.h"
 
-typedef struct {
-    u8 pad_0[0xA];
-    s16 tex_v;
-    u8 pad_1[4];
-} ScrollVertex;
-typedef struct {
-    u8 pad_0[4];
-    s16 scroll;
-} ScrollRenderState;
-typedef struct {
-    f32 offset;
-    s16 wrapped;
-    s16 pad_0;
-    f32 speed;
-} ScrollState;
-extern f32 time_getDelta(void);
-extern void _idscroll_entrypoint_0(void);
-
-// Offsets the V texture coordinate by the scroll value.
-void idscroll_entrypoint_0(void *unk_0, ScrollVertex *src, ScrollVertex *dst, s32 count,
-                           ScrollRenderState *render_state)
+void idscroll_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdScroll* scroll)
 {
-    ScrollVertex *end;
-    s16 scroll;
-    s32 tex_v;
-    scroll = render_state->scroll;
-    end = src + count;
-    for (; src < end; src++, dst++) {
-        tex_v = src->tex_v + scroll;
-        tex_v -= 0x2000;
-        dst->tex_v = tex_v;
+    Vtx* end;
+    s16 scrollT;
+    s32 tc;
+
+    scrollT = scroll->scrollT;
+    for (end = src + count; src < end; src++, dst++) {
+        tc = src->v.tc[1] + scrollT;
+        tc -= 0x2000;
+        dst->v.tc[1] = tc;
     }
 }
 
-void idscroll_entrypoint_1(s32 arg0)
+void idscroll_entrypoint_1(s32 arg0) 
 {
 }
-
-// Init: offset 0, speed from the mesh parameter.
-idscroll_entrypoint_2(f32 *state, s32 speed, s32 unk_2, s32 unk_3)
+void idscroll_entrypoint_2(IdScroll* scroll, s32 speed, s32 arg2, s32 arg3)
 {
-    f32 speed_f;
-    speed_f = speed;
-    state[0] = 0.0f;
-    state[2] = speed_f;
+    scroll->offset = 0.0f;
+    scroll->speed = speed;
 }
 
-// Update: advances the offset by speed and wraps at 8192.
-void idscroll_entrypoint_3(ScrollState *state, void *unk_1, void *unk_2)
+void idscroll_entrypoint_3(IdScroll* scroll, s32 arg1, s32 arg2)
 {
-    state->offset += state->speed * 64.0f * time_getDelta();
-    if ((s32) state->offset > 8192)
-        state->offset -= 8192.0f;
-    state->wrapped = (s32) state->offset;
-    _glid_entrypoint_0(unk_1, unk_2, _idscroll_entrypoint_0, state);
-}
+    f32 dt;
+    s32 scrollT;
 
-// TU-NOTE: this overlay's .data is defined here in C; values are taken from the ROM.
+    dt = time_getDelta();
+    scroll->offset += scroll->speed * 64.0f * dt;
+    scrollT = scroll->offset;
+    if (scrollT > 0x2000) {
+        scroll->offset -= 8192.0f;
+        scrollT = scroll->offset;
+    }
+    scroll->scrollT = scrollT;
+    _glid_entrypoint_0(arg1, arg2, _idscroll_entrypoint_0, scroll);
+}

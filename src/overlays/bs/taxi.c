@@ -1,12 +1,9 @@
-// Probably Banjo's Taxi Pack states: take a passenger in, walk/idle/jump while carrying, drop it,
-// plus a timed hover with HUD countdown that unloads the passenger when it ends.
-#include "common.h"
-#include "overlays/ba/playerstate.h"
+#include "bs/taxi.h"
+
 #include "core2/anctrl.h"
+
 extern void baanim_playForDuration_onceSmooth(PlayerState *, s32, f32);
-
 extern void baphysics_set_target_horizontal_velocity(Actor *a0, f32 a1);
-
 extern f32 bastick_getZonePosition(PlayerState *);
 extern s32 bastick_getZone(PlayerState *);
 extern f32 ml_mapNormal_f(f32, f32, f32);
@@ -15,7 +12,6 @@ extern void bastick_setZoneMax(PlayerState *, s32, f32);
 extern void baanim_playForDuration_loopSmooth(PlayerState *, s32, f32);
 extern void func_8009FFD8(PlayerState *, s32, s32, s32, s32);
 extern void bainput_enable(PlayerState *, s32, s32);
-extern int D_80802130_bstaxi[];
 extern void player_getCoords(PlayerState *, f32 *);
 extern s32 _bapackctrl_entrypoint_1(PlayerState *);
 extern void func_8009DB04(PlayerState *, s32, f32, s32);
@@ -30,13 +26,9 @@ extern AnimCtrl *baanim_getAnimCtrlPtr(PlayerState *);
 extern void _batimer_set(PlayerState *, s32, f32);
 extern void yaw_setVelocityBounded(PlayerState *, f32, f32);
 extern f32 player_getGroundHeight(PlayerState *);
-extern u8 D_80802140_bstaxi[];
 extern f32 _batimer_get(PlayerState *, s32);
 extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
 extern void player_getCoords_Dupe(PlayerState *, f32 *);
-extern s32 D_80802188_bstaxi[];
-extern s32 D_80802198_bstaxi[];
-extern s32 D_808021A8_bstaxi[];
 extern f32 yaw_getIdeal(PlayerState *);
 extern void yaw_setIdeal(PlayerState *, f32);
 extern void baphysics_set_target_yaw(PlayerState *, f32);
@@ -61,15 +53,7 @@ extern s32 player_inWater(PlayerState *);
 extern s32 func_8008E148(PlayerState *);
 extern s32 func_8008E260(PlayerState *);
 extern void bs_setState(PlayerState *, s32);
-extern s32 D_808021B8_bstaxi[];
 extern void func_800A2CE8(PlayerState *, f32, s32);
-extern s32 D_808021C8_bstaxi[];
-extern s32 D_808021D8_bstaxi[];
-extern s32 D_808021E8_bstaxi[];
-extern s32 D_808021F8_bstaxi[];
-extern s32 D_808020D0_bstaxi[];
-extern s32 D_808020F0_bstaxi[];
-extern s32 D_80802110_bstaxi[];
 extern s32 baanim_isAt(PlayerState *, f32);
 extern f32 baanim_getTimer(PlayerState *);
 extern void func_8009DEC0(PlayerState *, s32, f32, f32, s32, s32);
@@ -88,6 +72,72 @@ extern void func_8009DF18(PlayerState *, s32, f32, s32);
 extern void func_8009DFD4(PlayerState *, s32, f32, f32, s32, s32);
 extern void func_8009E55C(PlayerState *, s32, f32);
 extern void _subaddietaxi_entrypoint_8(s32, f32 *, f32, f32, s32);
+extern void _bstaxi_entrypoint_2();
+extern void _bstaxi_entrypoint_3();
+extern void _bstaxi_entrypoint_4();
+extern int func_80099B94();
+extern void _bstaxi_entrypoint_7();
+extern void _bstaxi_entrypoint_8();
+extern void _bstaxi_entrypoint_9();
+extern void _bstaxi_entrypoint_11();
+extern void _bstaxi_entrypoint_12();
+extern void _bstaxi_entrypoint_13();
+extern void _bstaxi_entrypoint_17();
+extern void _bstaxi_entrypoint_15();
+extern void _bstaxi_entrypoint_16();
+extern void _bstaxi_entrypoint_19();
+extern void _bstaxi_entrypoint_20();
+extern void _bstaxi_entrypoint_21();
+extern void _bstaxi_entrypoint_23();
+extern void _bstaxi_entrypoint_24();
+extern void _bstaxi_entrypoint_25();
+extern void _bstaxi_entrypoint_27();
+extern void _bstaxi_entrypoint_28();
+extern void _bstaxi_entrypoint_30();
+extern void _bstaxi_entrypoint_29();
+extern void _bstaxi_entrypoint_32();
+extern void _bstaxi_entrypoint_33();
+extern void _bstaxi_entrypoint_34();
+
+s32 func_808005B8_bstaxi(Actor *player);
+void func_808005F0_bstaxi(PlayerState *player);
+void func_808006F4_bstaxi(PlayerState *player);
+void func_808004A8_bstaxi(s32 player);
+
+s32 D_808020D0_bstaxi[8] = {0x3060013,  0x41D0015, 0x40,     0x190016,
+                            0x5208000C, 0x40,      0xCC0119, 0x110000};
+s32 D_808020F0_bstaxi[8] = {0x3060013,  0x41D0015, 0x40,     0x190016,
+                            0x5DC0000C, 0x40,      0xCC0133, 0x110000};
+s32 D_80802110_bstaxi[8] = {0x3060013,  0x41D0015, 0x40,     0x190016,
+                            0x6978000C, 0x40,      0xE60166, 0x110000};
+int D_80802130_bstaxi[4] = {(u32) _bstaxi_entrypoint_2, (u32) _bstaxi_entrypoint_3,
+                            (u32) _bstaxi_entrypoint_4, (u32) func_80099B94};
+u8 D_80802140_bstaxi[72] = {0x0, 0x1D, 0x9, 0xE6, 0x0, 0x1B, 0xFD, 0x44, 0x1,  0x2C, 0x0,  0x2D,
+                            0x0, 0x64, 0x0, 0xC8, 0x0, 0xD,  0x0,  0x1E, 0x0,  0x16, 0x10, 0x2,
+                            0x0, 0x27, 0x0, 0x0,  0x0, 0x64, 0x0,  0x0,  0x0,  0xC8, 0x0,  0x22,
+                            0x0, 0x0,  0x0, 0x0,  0x0, 0x4C, 0x0,  0x99, 0x0,  0x15, 0x0,  0x33,
+                            0x0, 0xB3, 0x0, 0x2B, 0x0, 0xC0, 0x1,  0x0,  0x0,  0x4,  0x0,  0x99,
+                            0x0, 0x7,  0x0, 0x3,  0x0, 0x31, 0xFF, 0xF6, 0xFF, 0xF6, 0x0,  0x0};
+s32 D_80802188_bstaxi[4] = {(u32) func_808005B8_bstaxi, (u32) func_808005F0_bstaxi,
+                            (u32) func_808006F4_bstaxi, (u32) func_808004A8_bstaxi};
+s32 D_80802198_bstaxi[4] = {(u32) _bstaxi_entrypoint_7, (u32) _bstaxi_entrypoint_8,
+                            (u32) _bstaxi_entrypoint_9, (u32) func_80099B94};
+s32 D_808021A8_bstaxi[4] = {(u32) _bstaxi_entrypoint_11, (u32) _bstaxi_entrypoint_12,
+                            (u32) _bstaxi_entrypoint_13, (u32) func_80099B94};
+s32 D_808021B8_bstaxi[4] = {(u32) _bstaxi_entrypoint_17, (u32) _bstaxi_entrypoint_15,
+                            (u32) _bstaxi_entrypoint_16, (u32) func_80099B94};
+s32 D_808021C8_bstaxi[4] = {(u32) _bstaxi_entrypoint_19, (u32) _bstaxi_entrypoint_20,
+                            (u32) _bstaxi_entrypoint_21, (u32) func_80099B94};
+s32 D_808021D8_bstaxi[4] = {(u32) _bstaxi_entrypoint_23, (u32) _bstaxi_entrypoint_24,
+                            (u32) _bstaxi_entrypoint_25, (u32) func_80099B94};
+s32 D_808021E8_bstaxi[4] = {(u32) _bstaxi_entrypoint_27, (u32) _bstaxi_entrypoint_28,
+                            (u32) _bstaxi_entrypoint_30, (u32) _bstaxi_entrypoint_29};
+s32 D_808021F8_bstaxi[6] = {(u32) _bstaxi_entrypoint_32,
+                            (u32) _bstaxi_entrypoint_33,
+                            (u32) _bstaxi_entrypoint_34,
+                            (u32) func_80099B94,
+                            0x0,
+                            0x0};
 
 void func_80800000_bstaxi(PlayerState *player)
 {
@@ -328,9 +378,9 @@ int bstaxi_entrypoint_6(s32 player)
     return D_80802188_bstaxi[player];
 }
 
-void bstaxi_entrypoint_7()
+void bstaxi_entrypoint_7(PlayerState* self)
 {
-    bstaxi_entrypoint_0();
+    bstaxi_entrypoint_0(self);
 }
 
 int bstaxi_entrypoint_8(Actor *player)
@@ -404,10 +454,10 @@ void func_80800A18_bstaxi(void *player, unsigned int sub_state)
     ((u8 *) player)[0x15c] = sub_state;
 }
 
-void bstaxi_entrypoint_11(s32 player)
+void bstaxi_entrypoint_11(PlayerState* self)
 {
-    func_80800A18_bstaxi(player, 0);
-    bstaxi_entrypoint_0(player);
+    func_80800A18_bstaxi(self,0);
+    bstaxi_entrypoint_0(self);
 }
 
 void bstaxi_entrypoint_12(s32 player)
@@ -604,9 +654,9 @@ int bstaxi_entrypoint_18(s32 player)
     return D_808021B8_bstaxi[player];
 }
 
-void bstaxi_entrypoint_19()
+void bstaxi_entrypoint_19(PlayerState* self)
 {
-    bstaxi_entrypoint_0();
+    bstaxi_entrypoint_0(self);
 }
 
 void bstaxi_entrypoint_20(PlayerState *player)
@@ -645,9 +695,9 @@ int bstaxi_entrypoint_22(s32 player)
     return D_808021C8_bstaxi[player];
 }
 
-void bstaxi_entrypoint_23()
+void bstaxi_entrypoint_23(PlayerState* self)
 {
-    bstaxi_entrypoint_0();
+    bstaxi_entrypoint_0(self);
 }
 
 int bstaxi_entrypoint_24(Actor *player)
@@ -730,10 +780,10 @@ switch (sub_state) {
 (*(s8 *) ((s8 *) (player) + (0x15C))) = (s8) sub_state;
 }
 
-void bstaxi_entrypoint_27(s32 player)
+void bstaxi_entrypoint_27(PlayerState* self)
 {
-    func_80801600_bstaxi(player, 0);
-    bstaxi_entrypoint_0(player);
+    func_80801600_bstaxi(self,0);
+    bstaxi_entrypoint_0(self);
 }
 
 void bstaxi_entrypoint_28(PlayerState *player)
@@ -885,11 +935,12 @@ int bstaxi_entrypoint_31(s32 player)
     return D_808021E8_bstaxi[player];
 }
 
-void bstaxi_entrypoint_32(s32 player)
+void bstaxi_entrypoint_32(PlayerState* self)
 {
-    func_80090A2C();
-    bstaxi_entrypoint_0(player);
+    func_80090A2C(self);
+    bstaxi_entrypoint_0(self);
 }
+
 void bstaxi_entrypoint_33(Actor *player)
 {
     // Matching: the extra temporaries (anim_id, player_copy) are needed for the match.
@@ -934,64 +985,3 @@ int bstaxi_entrypoint_35(s32 player)
 {
     return D_808021F8_bstaxi[player];
 }
-
-extern void _bstaxi_entrypoint_2();
-extern void _bstaxi_entrypoint_3();
-extern void _bstaxi_entrypoint_4();
-extern int func_80099B94();
-extern void _bstaxi_entrypoint_7();
-extern void _bstaxi_entrypoint_8();
-extern void _bstaxi_entrypoint_9();
-extern void _bstaxi_entrypoint_11();
-extern void _bstaxi_entrypoint_12();
-extern void _bstaxi_entrypoint_13();
-extern void _bstaxi_entrypoint_17();
-extern void _bstaxi_entrypoint_15();
-extern void _bstaxi_entrypoint_16();
-extern void _bstaxi_entrypoint_19();
-extern void _bstaxi_entrypoint_20();
-extern void _bstaxi_entrypoint_21();
-extern void _bstaxi_entrypoint_23();
-extern void _bstaxi_entrypoint_24();
-extern void _bstaxi_entrypoint_25();
-extern void _bstaxi_entrypoint_27();
-extern void _bstaxi_entrypoint_28();
-extern void _bstaxi_entrypoint_30();
-extern void _bstaxi_entrypoint_29();
-extern void _bstaxi_entrypoint_32();
-extern void _bstaxi_entrypoint_33();
-extern void _bstaxi_entrypoint_34();
-s32 D_808020D0_bstaxi[8] = {0x3060013,  0x41D0015, 0x40,     0x190016,
-                            0x5208000C, 0x40,      0xCC0119, 0x110000};
-s32 D_808020F0_bstaxi[8] = {0x3060013,  0x41D0015, 0x40,     0x190016,
-                            0x5DC0000C, 0x40,      0xCC0133, 0x110000};
-s32 D_80802110_bstaxi[8] = {0x3060013,  0x41D0015, 0x40,     0x190016,
-                            0x6978000C, 0x40,      0xE60166, 0x110000};
-int D_80802130_bstaxi[4] = {(u32) _bstaxi_entrypoint_2, (u32) _bstaxi_entrypoint_3,
-                            (u32) _bstaxi_entrypoint_4, (u32) func_80099B94};
-u8 D_80802140_bstaxi[72] = {0x0, 0x1D, 0x9, 0xE6, 0x0, 0x1B, 0xFD, 0x44, 0x1,  0x2C, 0x0,  0x2D,
-                            0x0, 0x64, 0x0, 0xC8, 0x0, 0xD,  0x0,  0x1E, 0x0,  0x16, 0x10, 0x2,
-                            0x0, 0x27, 0x0, 0x0,  0x0, 0x64, 0x0,  0x0,  0x0,  0xC8, 0x0,  0x22,
-                            0x0, 0x0,  0x0, 0x0,  0x0, 0x4C, 0x0,  0x99, 0x0,  0x15, 0x0,  0x33,
-                            0x0, 0xB3, 0x0, 0x2B, 0x0, 0xC0, 0x1,  0x0,  0x0,  0x4,  0x0,  0x99,
-                            0x0, 0x7,  0x0, 0x3,  0x0, 0x31, 0xFF, 0xF6, 0xFF, 0xF6, 0x0,  0x0};
-s32 D_80802188_bstaxi[4] = {(u32) func_808005B8_bstaxi, (u32) func_808005F0_bstaxi,
-                            (u32) func_808006F4_bstaxi, (u32) func_808004A8_bstaxi};
-s32 D_80802198_bstaxi[4] = {(u32) _bstaxi_entrypoint_7, (u32) _bstaxi_entrypoint_8,
-                            (u32) _bstaxi_entrypoint_9, (u32) func_80099B94};
-s32 D_808021A8_bstaxi[4] = {(u32) _bstaxi_entrypoint_11, (u32) _bstaxi_entrypoint_12,
-                            (u32) _bstaxi_entrypoint_13, (u32) func_80099B94};
-s32 D_808021B8_bstaxi[4] = {(u32) _bstaxi_entrypoint_17, (u32) _bstaxi_entrypoint_15,
-                            (u32) _bstaxi_entrypoint_16, (u32) func_80099B94};
-s32 D_808021C8_bstaxi[4] = {(u32) _bstaxi_entrypoint_19, (u32) _bstaxi_entrypoint_20,
-                            (u32) _bstaxi_entrypoint_21, (u32) func_80099B94};
-s32 D_808021D8_bstaxi[4] = {(u32) _bstaxi_entrypoint_23, (u32) _bstaxi_entrypoint_24,
-                            (u32) _bstaxi_entrypoint_25, (u32) func_80099B94};
-s32 D_808021E8_bstaxi[4] = {(u32) _bstaxi_entrypoint_27, (u32) _bstaxi_entrypoint_28,
-                            (u32) _bstaxi_entrypoint_30, (u32) _bstaxi_entrypoint_29};
-s32 D_808021F8_bstaxi[6] = {(u32) _bstaxi_entrypoint_32,
-                            (u32) _bstaxi_entrypoint_33,
-                            (u32) _bstaxi_entrypoint_34,
-                            (u32) func_80099B94,
-                            0x0,
-                            0x0};

@@ -1,6 +1,4 @@
-// Static prop rendering: sprite animation frames, prop radius from model or sprite size and scale,
-// and drawing a prop as model or sprite with tint, scale and flags.
-#include "common.h"
+#include "gs/propprop.h"
 
 // Sprite asset header (animation info only)
 typedef struct {
@@ -28,49 +26,34 @@ typedef struct {
     u32 unk_8_5 : 1;
     u32 pad_8_lo : 5;
 } GsSpriteProp2;
-extern GsSprite *func_800EC3E8(s32);
-extern s32 _gsproplookup_entrypoint_1();
-extern GsSprite *func_800BFC94(s32);
-extern s32 func_8001211C();
-typedef struct {
-    u32 pad_0 : 22;
-    u32 sprite_scale : 8; // percent
-    u32 pad_1 : 2;
-    u32 pad_4;
-    u32 pad_8 : 16;
-    u32 model_scale : 8; // percent
-    u32 pad_8b : 6;
-    u32 is_model : 1;
-    u32 pad_8c : 1;
-} PropPropertyScale;
-extern void func_800BFAD0(s32, f32 *, f32 *, f32, void *);
-extern void func_800BFB58(s32, f32 *, f32, void *, s32, s32, s32, s32, s32);
 
-void gspropprop_entrypoint_0(s16 src[3], s32 *out)
+void gspropprop_entrypoint_2(u8 *prop);
+s32 _gsproplookup_entrypoint_1_raw();
+s32 func_8001211C_4arg();
+
+void gspropprop_entrypoint_0(PropPropRecord* prop, s32 pos[3])
 {
-    unsigned char idx;
-    out[0] = *(s16 *) ((s8 *) src + 4);
-    // Matching: index assigned inside the subscript.
-    out[idx = 1] = *(s16 *) ((s8 *) src + 6);
-    out[2] = src[4];
+    pos[0] = prop->position[0];
+    pos[1] = prop->position[1];
+    pos[2] = prop->position[2];
 }
 
-f32 func_8080001C_gspropprop()
+f32 func_8080001C_gspropprop(PropPropRecord* prop)
 {
-    return (f32) func_800B0CFC(func_800BFC94(_gsproplookup_entrypoint_1()));
+    return func_800B0CFC(func_800BFC94(_gsproplookup_entrypoint_1(prop)));
 }
 
-f32 func_80800050_gspropprop()
+f32 func_80800050_gspropprop(PropPropRecord* prop)
 {
-    func_800B2354(func_800B2840(func_800BFC34(_gsproplookup_entrypoint_0())));
+    return func_800B2354((void*)func_800B2840(func_800BFC34(_gsproplookup_entrypoint_0(prop))));
 }
 
-// Prop radius: half the model/sprite extent times the prop's percent scale
-f32 gspropprop_entrypoint_1(PropPropertyScale *prop)
+f32 gspropprop_entrypoint_1(PropPropRecord* prop)
 {
-    if (prop->is_model)
-        return func_80800050_gspropprop(prop) * 0.5f * prop->model_scale * 0.01f;
-    return func_8080001C_gspropprop(prop) * 0.5f * prop->sprite_scale * 0.01f;
+    if (prop->unkA_1) {
+        return func_80800050_gspropprop(prop) * 0.5f * prop->unkA * 0.01f;
+    }
+    return func_8080001C_gspropprop(prop) * 0.5f * prop->unk0_2 * 0.01f;
 }
 
 // Advance the prop's sprite frame from the global timer, per the sprite's animation mode
@@ -89,7 +72,7 @@ void gspropprop_entrypoint_2(u8 *prop)
     s32 frame;
 
     sprite = ((u32) ((u16 *) prop)[5] & 1) ? func_800EC3E8(*(s32 *) prop)
-                                           : func_800BFC94(_gsproplookup_entrypoint_1(prop));
+                                           : func_800BFC94(_gsproplookup_entrypoint_1_raw(prop));
     if ((sprite != NULL) && (sprite->mode != 0)) {
         time_div = sprite->time_div;
         mode = sprite->mode;
@@ -100,7 +83,7 @@ void gspropprop_entrypoint_2(u8 *prop)
         cycle_len = (mode == 3) ? frame_count : (frame_count - unk_2) * 2;
 
         start_offset = (s32) ((((u32) ((u16 *) prop)[5] << 0x15) >> 0x1B) * cycle_len) / 32;
-        frame = (((func_8001211C(unk_2, cycle_len, prop, unk_0) % (cycle_len * time_div)) / time_div) + start_offset) % cycle_len;
+        frame = (((func_8001211C_4arg(unk_2, cycle_len, prop, unk_0) % (cycle_len * time_div)) / time_div) + start_offset) % cycle_len;
         unk_3 = 0;
         switch (unk_0) {
             default:
@@ -160,23 +143,21 @@ void gspropprop_entrypoint_2(u8 *prop)
     }
 }
 
-// Draw a static prop as a model or a sprite
-void gspropprop_entrypoint_3(u8 *prop, s32 arg1)
+void gspropprop_entrypoint_3(PropPropRecord* prop, GraphicsBuffers* gfx)
 {
-    f32 pos[3];
-    f32 rot[3];
-    void *model;
-    ml_vec3s_to_vec3f(pos, prop + 4);
-    if ((*(u32 *) (prop + 8) << 30) >> 31) {
-        model = (void *) _gsproplookup_entrypoint_0(prop);
-        rot[0] = 0.0f;
-        rot[1] = 2.0f * (f32) (u32) prop[2];
-        rot[2] = 2.0f * (f32) (u32) prop[3];
-        func_800BFAD0(arg1, pos, rot, (f32) (u32) prop[10] * 0.01f, model);
+    f32 position[3];
+    f32 rotation[3];
+
+    ml_vec3s_to_vec3f(position, prop->position);
+    if (prop->unkA_1) {
+        s32 model = _gsproplookup_entrypoint_0(prop);
+
+        rotation[0] = 0.0f;
+        rotation[1] = prop->unk2 * 2.0f;
+        rotation[2] = prop->unk3 * 2.0f;
+        func_800BFAD0((s32)gfx, position, rotation, prop->unkA * 0.01f, model);
     } else {
-        func_800BFB58(arg1, pos, (f32) ((*(u32 *) prop << 22) >> 24) * 0.01f,
-                      (void *) _gsproplookup_entrypoint_1(prop), *(u16 *) prop & 7,
-                      (u32) *(u16 *) (prop + 2) >> 13, (*(u32 *) prop << 19) >> 29,
-                      (*(u32 *) prop << 30) >> 31, (u32) *(u16 *) (prop + 10) >> 11);
+        func_800BFB58(gfx, position, prop->unk0_2 * 0.01f, _gsproplookup_entrypoint_1(prop),
+            prop->unk0_16, prop->unk0_13, prop->unk0_10, prop->unk0_1, prop->unkA_11);
     }
 }

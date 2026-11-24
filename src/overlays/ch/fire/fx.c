@@ -1,9 +1,5 @@
-// Generic fire effect actor: a pool of flame sprites, a flickering point light and a fire sound
-// loop. A second descriptor limits fire sounds to the fires nearest the camera.
 #include "common.h"
 
-extern void *D_80801200_chfirefx;
-extern int D_80801248_chfirefx[];
 typedef struct {
     u8 pad_0[0x74];
     u32 pad_1 : 25;
@@ -16,7 +12,6 @@ typedef struct {
     u16 sound_near;
     u16 sound_far;
 } FireFxData_80800AA8_chfirefx;
-extern s16 D_80801290_chfirefx[];
 extern s32 flag_getValue(s32);
 extern void func_8010D640(f32 *);
 extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
@@ -127,7 +122,6 @@ typedef struct {
     FireParticle48 particles[1];
 } FireFxData_80800884_chfirefx;
 extern void ml_vec3f_to_vec3s();
-extern u8 D_808012A8_chfirefx[];
 extern s32 func_800C8A98(void);
 extern void func_800C8E54(s32, f32, f32);
 extern s32 func_800F2F60(s32 *, s32 *, f32);
@@ -143,17 +137,54 @@ void func_8080116C_chfirefx();
 void chfirefx_entrypoint_2(Actor *param_0, f32 param_1, f32 param_2, s32 param_3, s32 param_4);
 s32 func_80800884_chfirefx();
 void func_80800C18_chfirefx();
+void func_80800E9C_chfirefx();
+extern void _chfirefx_entrypoint_3();
+extern void func_80105834();
+extern void _chfirefx_entrypoint_4();
+extern void func_80107C2C();
+extern u8 boot_thread_stack[];
+extern void _chfirefx_entrypoint_5();
+extern void func_80102EC0();
+extern void func_8010A730();
 
-int chfirefx_entrypoint_0()
+void func_80800018_chfirefx(Actor *actor);
+void func_80800F7C_chfirefx(Actor *actor);
+void func_80800F00_chfirefx(Actor *actor);
+
+void *D_80801200_chfirefx = (void *) 0x031403AC;
+static u32 D_80801200_chfirefx_rest[17] = {0xFFFF0002,
+                                           0x0,
+                                           (u32) _chfirefx_entrypoint_3,
+                                           (u32) func_80105834,
+                                           (u32) _chfirefx_entrypoint_4,
+                                           0xED80000,
+                                           0x0,
+                                           0x0,
+                                           0x20000,
+                                           0x0,
+                                           0x0,
+                                           0x0,
+                                           (u32) func_80800018_chfirefx,
+                                           (u32) func_80107C2C,
+                                           (u32) ((u8 *) boot_thread_stack + 0x1F22),
+                                           (u32) _chfirefx_entrypoint_5,
+                                           0x0};
+ActorData D_80801248_chfirefx = {344, 649, 0, 1, NULL, func_80800F7C_chfirefx, func_80102EC0, func_8010A730, 0, 0,
+    0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0x88, 0, func_80800F00_chfirefx, func_80107C2C,
+    {{-32768, 11778}}, NULL, 0, 0};
+s16 D_80801290_chfirefx[12] = {0x13, 0x483, 0x206, 0x7,   0x16, 0x1F40,
+                               0xE,  0x133, 0x170, 0x180, 0x3,  0x0};
+u8 D_808012A8_chfirefx[24] = {0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0xC0, 0x0, 0x0, 0x0, 0x40,
+                              0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0};
+
+ActorData* chfirefx_entrypoint_0()
 {
     return &D_80801200_chfirefx;
 }
-
-int chfirefx_entrypoint_1()
+ActorData* chfirefx_entrypoint_1()
 {
-    return D_80801248_chfirefx;
+    return &D_80801248_chfirefx;
 }
-
 // Spawn entrypoint: reads the spawn parameters off the actor.
 void func_80800018_chfirefx(Actor *actor)
 {
@@ -193,8 +224,6 @@ void chfirefx_entrypoint_2(Actor *actor, f32 scale, f32 size, s32 capacity, s32 
     _subaddielink_entrypoint_1(data->link, limiter != NULL ? limiter->unk0 : NULL);
     actor->unk64_20 = map_getCurrent() == 0xED;
 }
-
-void func_80800E9C_chfirefx();
 
 // Update: ramps the particle limit, spawns/ages/moves particles, updates light and sound.
 void chfirefx_entrypoint_3(Actor *actor)
@@ -563,52 +592,3 @@ Actor *fire;
     _subaddielink_entrypoint_1(data->links[data->count++], fire->unk0);
     func_80103110(limiter, 1);
 }
-
-extern void _chfirefx_entrypoint_3();
-extern void func_80105834();
-extern void _chfirefx_entrypoint_4();
-extern void func_80107C2C();
-extern u8 boot_thread_stack[];
-extern void _chfirefx_entrypoint_5();
-extern void func_80102EC0();
-extern void func_8010A730();
-void *D_80801200_chfirefx = (void *) 0x031403AC;
-static u32 D_80801200_chfirefx_rest[17] = {0xFFFF0002,
-                                           0x0,
-                                           (u32) _chfirefx_entrypoint_3,
-                                           (u32) func_80105834,
-                                           (u32) _chfirefx_entrypoint_4,
-                                           0xED80000,
-                                           0x0,
-                                           0x0,
-                                           0x20000,
-                                           0x0,
-                                           0x0,
-                                           0x0,
-                                           (u32) func_80800018_chfirefx,
-                                           (u32) func_80107C2C,
-                                           (u32) ((u8 *) boot_thread_stack + 0x1F22),
-                                           (u32) _chfirefx_entrypoint_5,
-                                           0x0};
-int D_80801248_chfirefx[18] = {0x1580289,
-                               0x1,
-                               0x0,
-                               (u32) func_80800F7C_chfirefx,
-                               (u32) func_80102EC0,
-                               (u32) func_8010A730,
-                               0x0,
-                               0x0,
-                               0x0,
-                               0x0,
-                               0x0,
-                               0x0,
-                               0x880000,
-                               (u32) func_80800F00_chfirefx,
-                               (u32) func_80107C2C,
-                               -0x7FFFD1FE,
-                               0x0,
-                               0x0};
-s16 D_80801290_chfirefx[12] = {0x13, 0x483, 0x206, 0x7,   0x16, 0x1F40,
-                               0xE,  0x133, 0x170, 0x180, 0x3,  0x0};
-u8 D_808012A8_chfirefx[24] = {0x0, 0x0, 0x0, 0xFF, 0x0, 0x0, 0x0, 0xC0, 0x0, 0x0, 0x0, 0x40,
-                              0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0};

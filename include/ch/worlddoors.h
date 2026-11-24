@@ -1,0 +1,30 @@
+#ifndef __CH_WORLDDOORS_H__
+#define __CH_WORLDDOORS_H__
+
+#include "common.h"
+#include "core1/1E2F380.h"
+#include "core2/1E93280.h"
+#include "core2/1E93440.h"
+#include "core2/1E9A960.h"
+#include "core2/1EAF950.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EBAA10.h"
+#include "core2/1EC8070.h"
+#include "core2/1EC9740.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDAEA0.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EE4020.h"
+#include "ca/pod.h"
+#include "gc/cubesearch.h"
+#include "gl/cutDll.h"
+#include "gs/propctrl.h"
+#include "su/baddieaudioloop.h"
+#include "su/jiggy.h"
+
+#endif

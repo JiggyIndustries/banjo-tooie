@@ -1,74 +1,53 @@
-// Most likely the per-actor buffer of 23 model points that the renderer fills during draw;
-// actors read positions and directions from it.
-#include "common.h"
+#include "core2/1EB57A0.h"
 
-// Zeroes all 23 points of the buffer.
-void func_800DBEB0(s32 buffer)
+void func_800DBEB0(UNKfunc_800DBEB0_ARG0* arg0)
 {
-    unsigned int point;
-    s32 end;
-    point = buffer + 4;
-    end = buffer + 0x118;
-    if (point < end) {
-        do {
-            ml_vec3f_clear(point);
-            point += 0xC;
-        } while (point < end);
+    Vec3f* iter;
+    for (iter = &arg0->unk4[0]; iter < &arg0->unk4[0x17]; iter++)
+    {
+        ml_vec3f_clear(iter->f);
     }
 }
 
-// Copies point `index` into out.
-void func_800DBEFC(s32 buffer, s32 index, s32 out)
+void func_800DBEFC(UNKfunc_800DBEB0_ARG0* arg0, s32 arg1, f32* arg2)
 {
-    s32 base = buffer;
-    s32 offset = index * 12;
-    ml_vec3f_copy(out, base + offset + 4);
+    ml_vec3f_copy(arg2, arg0->unk4[arg1].f);
 }
 
-void func_800DBF38(s32 buffer, s32 index, s32 out)
+void func_800DBF38(UNKfunc_800DBEB0_ARG0* arg0, s32 arg1, s32* arg2)
 {
-    s32 base = buffer;
-    s32 offset = index * 12;
-    ml_vec3f_to_vec3i(out, base + offset + 4);
+    ml_vec3f_to_vec3i(arg2, arg0->unk4[arg1].f);
 }
 
-// Outputs the normalized difference of two points.
-void func_800DBF74(s32 buffer, s32 *index_b, s32 index_a, s32 out)
+void func_800DBF74(UNKfunc_800DBEB0_ARG0* arg0, s32 arg1, s32 arg2, f32* arg3)
 {
-    s32 base = buffer;
-    s32 offset_a = index_a * 12;
-    // Matching: the "^ 0" is needed for the match.
-    s32 offset_b = ((s32) index_b ^ 0) * 12;
-    ml_getdiff_vec3f(out, (base + offset_a) + 4, (base + offset_b) + 4);
-    ml_vec3f_normalizeMagnitude(out);
+    ml_getdiff_vec3f(arg3, arg0->unk4[arg2].f, arg0->unk4[arg1].f);
+    ml_vec3f_normalizeMagnitude(arg3);
 }
 
-void func_800DBFD8(void *arg0)
+void func_800DBFD8(UNKfunc_800DBEB0_ARG0* arg0)
 {
     heap_free(arg0);
 }
 
-// Allocates the 0x118-byte buffer: 23 vec3 points at +4.
-int func_800DBFF8()
+UNKfunc_800DBEB0_ARG0* func_800DBFF8(void)
 {
-    void *buffer;
-    buffer = heap_alloc(0x118);
-    // Matching: the "| 0" is needed for the match.
-    func_800DBEB0((s32) buffer | 0);
-    return (int) buffer;
+    UNKfunc_800DBEB0_ARG0* temp_v0;
+    temp_v0 = heap_alloc(sizeof(UNKfunc_800DBEB0_ARG0));
+    func_800DBEB0(temp_v0);
+    return temp_v0;
 }
 
-// Stores a point at `index`.
-void func_800DC028(s32 buffer, s32 index, s32 point)
+void func_800DC028(UNKfunc_800DBEB0_ARG0* arg0, s32 arg1, f32* arg2)
 {
-    // Matching: needed for the match.
-    ml_vec3f_copy((buffer + (index * (0xC & 0xFFu))) + 4, point);
+    ml_vec3f_copy(arg0->unk4[arg1].f, arg2);
 }
 
-s32 func_800DC060(s32 buffer)
+UNKfunc_800DBEB0_ARG0* func_800DC060(UNKfunc_800DBEB0_ARG0* arg0)
 {
-    if (buffer != 0) {
-        buffer = (s32) defrag((void *) buffer);
+    if (arg0 != 0)
+    {
+        arg0 = defrag(arg0);
     }
-    return buffer;
+    return arg0;
 }

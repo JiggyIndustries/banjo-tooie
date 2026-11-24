@@ -1,5 +1,3 @@
-// Probably the Hailfire Peaks lava hand: rises from the lava near the player, swipes left or right,
-// burns with flame models and sinks or dies when hit by an egg. Also holds the attached flame child.
 #include "common.h"
 
 typedef struct LavaHandContactState {
@@ -9,12 +7,9 @@ typedef struct LavaHandContactState {
 } LavaHandContactState;
 extern f32 func_800F1F0C(f32 *, f32 *, f32);
 extern void func_800C8E54(s32, f32, f32);
-extern s32 D_808013A0_chlavahand[];
-extern s32 D_80801330_chlavahand[];
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
 extern void func_80101870(Actor *, void *);
 extern Actor *func_80106790(Unk80132ED0 *);
-extern int D_808013D0_chlavahand[];
 typedef struct {
     u8 pad[0x7A];
     u16 top : 2;
@@ -23,7 +18,6 @@ typedef struct {
 extern void func_800DF830();
 extern void func_800DE498(f32 *, f32 *, s32, f32, s32, f32 *);
 extern void func_800DF410();
-extern void *D_80801418_chlavahand;
 typedef struct {
     u8 pad_0[0x64];
     u32 pad_1 : 2;
@@ -55,6 +49,53 @@ extern void func_800FFA88(Unk80132ED0 *);
 void func_80800FB4_chlavahand();
 void func_808011BC_chlavahand(s32 skeleton, f32 position[3], f32 rotation[3], s32 bone_index,
                               f32 scale, s32 alpha, s32 unk_6);
+void func_80800A30_chlavahand();
+void func_80800910_chlavahand();
+extern void func_80105834();
+extern void func_80108ED0();
+extern void func_80107C2C();
+extern void func_8010A730();
+
+void func_80800124_chlavahand(Actor *actor);
+void func_80800D8C_chlavahand(Actor *actor, s32 position);
+void func_80800000_chlavahand(Actor *actor);
+s32 func_80800AAC_chlavahand(Actor *actor, s32 event, Mass64LavaHandEvent event_data);
+void func_80800E0C_chlavahand(Actor *this);
+
+u32 D_808012C0_chlavahand[20] = {0x0,        0x0,        0x400CCCCD, 0x4230044,  0x400CCCCD,
+                                 0x4230042,  0x400CCCCD, 0x4B40042,  0x3F99999A, 0x4240042,
+                                 0x3F99999A, 0x4B50042,  0x3F99999A, 0x4240084,  0x3F99999A,
+                                 0x4B50084,  0x3F99999A, 0x4240084,  0x400CCCCD, 0x4230044};
+u32 D_80801310_chlavahand[5] = {0x10000, 0x60000, 0x60003, 0x80000, 0x90000};
+u8 D_80801324_chlavahand[12] = {0x0, 0x13, 0x4, 0x83, 0x0, 0xA, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0};
+s32 D_80801330_chlavahand[28] = {
+    0x110001D,  0x9DC0018, 0x13,      0x6000A00, 0x1B01C2, 0x2580020,  -0x6991A538,
+    0x220033,   0x330200,  0x3000015, 0x660073,  0x2A0100, 0x1000200,  0x2800016,
+    0x1010011A, 0x110001D, 0x927001B, 0x1C20258, 0x20966E, 0x5AFF0022, 0x1000200,
+    0x0,        0x150019,  0x19002B,  0x1000180, 0x70001,  0x161010,   0x11A0000};
+s32 D_808013A0_chlavahand[12] = {0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F,
+                                 0x30, 0x31, 0x32, 0x33, 0x34, 0x35};
+int D_808013D0_chlavahand[18] = {0x10903E9,
+                                 0x9250001,
+                                 (u32) &D_808012C0_chlavahand,
+                                 (u32) func_80800124_chlavahand,
+                                 (u32) func_80105834,
+                                 (u32) func_80800D8C_chlavahand,
+                                 0x5DC0000,
+                                 0x0,
+                                 0x0,
+                                 0x20068,
+                                 0x0,
+                                 (u32) func_80108ED0,
+                                 0x0,
+                                 (u32) func_80800000_chlavahand,
+                                 (u32) func_80107C2C,
+                                 -0x7FDFFBFF,
+                                 (u32) func_80800AAC_chlavahand,
+                                 (u32) &D_80801310_chlavahand};
+ActorData D_80801418_chlavahand = {344, 1024, 0x927, 1, NULL, func_80800E0C_chlavahand, func_80105834, func_8010A730,
+    0x5DC, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+    {{-32768, 2}}, NULL, 0, 0};
 
 // Lava hand (Hailfire Peaks): rises from the lava near the player, swipes, burns, sinks when hit by an egg.
 void func_80800000_chlavahand(Actor *actor)
@@ -81,10 +122,6 @@ void func_80800024_chlavahand(Actor *actor)
     }
     actor_enableCollision(actor);
 }
-
-void func_80800A30_chlavahand();
-
-void func_80800910_chlavahand();
 
 void func_80800124_chlavahand(Actor *actor)
 {
@@ -352,11 +389,10 @@ void func_80800D8C_chlavahand(Actor *actor, s32 position)
     }
 }
 
-int chlavahand_entrypoint_0()
+ActorData* chlavahand_entrypoint_0()
 {
-    return (int) &D_808013D0_chlavahand;
+    return &D_808013D0_chlavahand;
 }
-
 // Flame child: scales and fades with its parent hand.
 void func_80800E0C_chlavahand(Actor *this)
 {
@@ -439,61 +475,7 @@ void func_808011BC_chlavahand(s32 skeleton, f32 position[3], f32 rotation[3], s3
     func_800DE498(position, bone_pos, 0, scale, 0, rotation);
 }
 
-int chlavahand_entrypoint_1()
+ActorData* chlavahand_entrypoint_1()
 {
     return &D_80801418_chlavahand;
 }
-
-extern void func_80105834();
-extern void func_80108ED0();
-extern void func_80107C2C();
-extern void func_8010A730();
-u32 D_808012C0_chlavahand[20] = {0x0,        0x0,        0x400CCCCD, 0x4230044,  0x400CCCCD,
-                                 0x4230042,  0x400CCCCD, 0x4B40042,  0x3F99999A, 0x4240042,
-                                 0x3F99999A, 0x4B50042,  0x3F99999A, 0x4240084,  0x3F99999A,
-                                 0x4B50084,  0x3F99999A, 0x4240084,  0x400CCCCD, 0x4230044};
-u32 D_80801310_chlavahand[5] = {0x10000, 0x60000, 0x60003, 0x80000, 0x90000};
-u8 D_80801324_chlavahand[12] = {0x0, 0x13, 0x4, 0x83, 0x0, 0xA, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0};
-s32 D_80801330_chlavahand[28] = {
-    0x110001D,  0x9DC0018, 0x13,      0x6000A00, 0x1B01C2, 0x2580020,  -0x6991A538,
-    0x220033,   0x330200,  0x3000015, 0x660073,  0x2A0100, 0x1000200,  0x2800016,
-    0x1010011A, 0x110001D, 0x927001B, 0x1C20258, 0x20966E, 0x5AFF0022, 0x1000200,
-    0x0,        0x150019,  0x19002B,  0x1000180, 0x70001,  0x161010,   0x11A0000};
-s32 D_808013A0_chlavahand[12] = {0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F,
-                                 0x30, 0x31, 0x32, 0x33, 0x34, 0x35};
-int D_808013D0_chlavahand[18] = {0x10903E9,
-                                 0x9250001,
-                                 (u32) &D_808012C0_chlavahand,
-                                 (u32) func_80800124_chlavahand,
-                                 (u32) func_80105834,
-                                 (u32) func_80800D8C_chlavahand,
-                                 0x5DC0000,
-                                 0x0,
-                                 0x0,
-                                 0x20068,
-                                 0x0,
-                                 (u32) func_80108ED0,
-                                 0x0,
-                                 (u32) func_80800000_chlavahand,
-                                 (u32) func_80107C2C,
-                                 -0x7FDFFBFF,
-                                 (u32) func_80800AAC_chlavahand,
-                                 (u32) &D_80801310_chlavahand};
-void *D_80801418_chlavahand = (void *) 0x01580400;
-static u32 D_80801418_chlavahand_rest[17] = {0x9270001,
-                                             0x0,
-                                             (u32) func_80800E0C_chlavahand,
-                                             (u32) func_80105834,
-                                             (u32) func_8010A730,
-                                             0x5DC0000,
-                                             0x0,
-                                             0x0,
-                                             0x21004,
-                                             0x0,
-                                             (u32) func_80108ED0,
-                                             0x0,
-                                             0x0,
-                                             (u32) func_80107C2C,
-                                             0x80000002,
-                                             0x0,
-                                             0x0};

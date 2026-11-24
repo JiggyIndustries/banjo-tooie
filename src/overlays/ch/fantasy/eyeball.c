@@ -1,5 +1,3 @@
-// Eyeballus Jiggium plants of Cloud Cuckooland: track the player, spit seeds at them, wilt when
-// hit; the last one releases a jiggy. The second actor is the arcing seed projectile.
 #include "common.h"
 
 extern void _subaddielink_entrypoint_0(void *);
@@ -11,7 +9,6 @@ extern int collectable_isCollected(int, int);
 extern void *actor_getAdditionalMem(Actor *, u32);
 extern int _subaddielink_entrypoint_4(void *);
 extern void func_8010C964(void *);
-extern int D_80801F28_chfantasyeyeball[];
 extern void func_800BA3FC();
 extern void func_800EFDE8();
 extern f32 time_getDelta(void);
@@ -22,16 +19,12 @@ extern void ml_vec3f_translate_scale(f32 *, f32 *, f32);
 extern void ml_vec3f_copy(f32 *, f32 *);
 extern s32 func_800BF340(f32 *, f32 *, f32 *, s32, f32);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
-extern u8 D_80801F70_chfantasyeyeball[];
-extern u8 D_80801FB0_chfantasyeyeball[];
 extern Actor *func_80106790();
 extern f32 rand_fBounded(f32, f32);
 typedef union {
     Unk80132ED0 *local_0;
     s32 local_1;
 } FantasyEyeEvent39;
-extern u8 D_80801FC0_chfantasyeyeball[];
-extern int D_80802008_chfantasyeyeball[];
 typedef struct {
     u8 pad_0[0x78];
     u32 pad_1 : 29;
@@ -43,7 +36,6 @@ extern s32 func_80101E14(Actor *, f32);
 extern s32 timer_reachedZero_dupe(f32 *);
 extern void _subaddiefade_entrypoint_1(s32, s32);
 extern void func_8010C93C(Actor *, f32 *, f32);
-extern s32 D_80801E98_chfantasyeyeball[];
 extern Actor *func_80108528(s32, f32 *, s32, Actor **);
 extern f32 ml_vec3f_distance(f32 *, f32 *);
 extern void func_8010D12C(s32, f32 *, f32, s32);
@@ -62,6 +54,57 @@ void func_808010B0_chfantasyeyeball();
 void func_80801290_chfantasyeyeball(Actor *param_0, f32 param_1, s32 param_2);
 void func_808013F8_chfantasyeyeball();
 s32 func_808017B4_chfantasyeyeball();
+void func_80801378_chfantasyeyeball();
+void func_80801314_chfantasyeyeball();
+void func_808011D0_chfantasyeyeball(Actor *param_0, f32 param_1, f32 param_2, f32 param_3);
+f32 func_808016B4_chfantasyeyeball();
+s32 func_80800FEC_chfantasyeyeball();
+void func_80800F78_chfantasyeyeball();
+extern void func_80105834();
+extern void func_801018A4();
+extern void func_80108ED0();
+extern void func_80107C2C();
+
+void func_808000D8_chfantasyeyeball(Actor *actor);
+void func_80800000_chfantasyeyeball(Actor *actor);
+s32 func_80800B68_chfantasyeyeball(Actor *actor, s32 event, s32 param);
+void func_8080182C_chfantasyeyeball(Actor *actor);
+int func_80801A50_chfantasyeyeball(Actor *actor, s32 event, FantasyEyeEvent39 param);
+
+u32 D_80801E30_chfantasyeyeball[26] = {
+    0x0,        0x0,        0x3F5C28F6, 0x3930049,  0x3F889375, 0x396004A,  0x3F5C28F6,
+    0x3970049,  0x3F666666, 0x39A004A,  0x3F666666, 0x398004A,  0x3F5C28F6, 0x393004A,
+    0x3F9A9FBE, 0x395004A,  0x3F9A9FBE, 0x3950086,  0x3F9A9FBE, 0x3950086,  0x3F9A9FBE,
+    0x399004A,  0x3F9A9FBE, 0x3990086,  0x3F9A9FBE, 0x3990086};
+s32 D_80801E98_chfantasyeyeball[21] = {0x2B, 0x40000000, 0x1120000, 0x12, 0x40000000, 0x1030000,
+                                       0x2C, 0x40733333, 0x2A0000,  0x50, 0x40000000, 0x2520000,
+                                       0x55, 0x40000000, 0x2570000, 0x4B, 0x40000000, 0x24D0000,
+                                       0x46, 0x40000000, 0x2480000};
+u8 D_80801EEC_chfantasyeyeball[60] = {
+    0x0,  0x16, 0x15, 0x86, 0x0,  0xE,  0x0,  0x32, 0x0,  0x64, 0x0,  0x2D, 0x1,  0x90, 0x2,
+    0x58, 0x0,  0x1B, 0xFC, 0xE0, 0xFD, 0xA8, 0x0,  0x24, 0x0,  0x40, 0x0,  0x4C, 0x0,  0x15,
+    0x0,  0x0,  0x0,  0xC0, 0x0,  0x2B, 0x1,  0x0,  0x2,  0x0,  0x0,  0x27, 0x0,  0x0,  0xFE,
+    0x70, 0x0,  0x0,  0x1,  0x90, 0x0,  0x31, 0xFF, 0xCE, 0xFF, 0x9C, 0x3,  0x1A, 0x0,  0x0};
+ActorData D_80801F28_chfantasyeyeball = {271, 1154, 0x893, 1, D_80801E30_chfantasyeyeball, func_808000D8_chfantasyeyeball,
+    func_80105834, func_801018A4, 0x1B58, 0, 0.0f, 0, 0, {{130, 608}}, NULL, func_80108ED0,
+    8, 0, func_80800000_chfantasyeyeball, func_80107C2C, {{-31742, 28676}}, func_80800B68_chfantasyeyeball,
+    0, 0};
+u8 D_80801F70_chfantasyeyeball[64] = {
+    0x0, 0x1B, 0xFD, 0xA8, 0xFE, 0xC,  0x0,  0x16, 0x10, 0x0, 0x0, 0xE,  0x0, 0x1E, 0x0, 0x1E,
+    0x0, 0x24, 0x0,  0x40, 0x0,  0x4C, 0x0,  0x15, 0x0,  0x0, 0x0, 0xC0, 0x0, 0x2B, 0x0, 0x4C,
+    0x0, 0x4C, 0x0,  0x27, 0x0,  0x0,  0xFE, 0x70, 0x0,  0x0, 0x1, 0x90, 0x0, 0x2F, 0x0, 0x4C,
+    0x0, 0x26, 0x0,  0x0,  0x0,  0x0,  0x0,  0x26, 0x0,  0x0, 0x0, 0x28, 0x1, 0x1A, 0x0, 0x0};
+u8 D_80801FB0_chfantasyeyeball[16] = {0x0, 0x13, 0x6, 0x5C, 0x0, 0x16, 0x61, 0xA8,
+                                      0x0, 0xA,  0x1, 0x0,  0x0, 0x0,  0x0,  0x0};
+u8 D_80801FC0_chfantasyeyeball[72] = {
+    0x3,  0x10, 0x0,  0x16, 0x15, 0x86, 0x0,  0xE,  0x0,  0x1E, 0x0,  0x1E, 0x0,  0x2D, 0x1,
+    0x90, 0x2,  0x58, 0x0,  0x1B, 0xFC, 0xE0, 0xFD, 0xA8, 0x0,  0x24, 0x0,  0x40, 0x0,  0x4C,
+    0x0,  0x15, 0x0,  0x0,  0x0,  0xC0, 0x0,  0x2B, 0x0,  0x80, 0x1,  0x0,  0x0,  0x27, 0x0,
+    0x0,  0xFE, 0x70, 0x0,  0x0,  0x1,  0x90, 0x0,  0x2F, 0x0,  0x4C, 0x0,  0x26, 0x0,  0x0,
+    0x0,  0x0,  0x0,  0x26, 0x0,  0x0,  0x0,  0x28, 0x0,  0x0,  0x0,  0x0};
+ActorData D_80802008_chfantasyeyeball = {272, 1155, 0x894, 1, NULL, func_8080182C_chfantasyeyeball, func_80105834, func_801018A4,
+    0, 0, 0.0f, 0, 0, {{128, 4}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+    {{-32736, 0}}, func_80801A50_chfantasyeyeball, 0, 0};
 
 void func_80800000_chfantasyeyeball(Actor *actor)
 {
@@ -82,12 +125,6 @@ void func_80800000_chfantasyeyeball(Actor *actor)
     _subaddielink_entrypoint_0(actor_getAdditionalMem(actor, 0));
     *(f32 *) &actor->actorData[6] = 0.0f;
 }
-
-void func_80801378_chfantasyeyeball();
-
-void func_80801314_chfantasyeyeball();
-
-void func_808011D0_chfantasyeyeball(Actor *param_0, f32 param_1, f32 param_2, f32 param_3);
 
 // Eyeball plant: per-frame state machine.
 void func_808000D8_chfantasyeyeball(Actor *actor)
@@ -318,12 +355,6 @@ void func_808000D8_chfantasyeyeball(Actor *actor)
         func_80801378_chfantasyeyeball(actor);
     }
 }
-
-f32 func_808016B4_chfantasyeyeball();
-
-s32 func_80800FEC_chfantasyeyeball();
-
-void func_80800F78_chfantasyeyeball();
 
 // Enter a new state.
 void func_80800950_chfantasyeyeball(actor, state) Actor *actor;
@@ -672,11 +703,10 @@ if ((dist > 5000.0f) || (dist < 500.0f)) {
 return func_8010D248();
 }
 
-int chfantasyeyeball_entrypoint_0()
+ActorData* chfantasyeyeball_entrypoint_0()
 {
-    return (int) &D_80801F28_chfantasyeyeball;
+    return &D_80801F28_chfantasyeyeball;
 }
-
 // Seed projectile: per-frame update.
 void func_8080182C_chfantasyeyeball(Actor *actor)
 {
@@ -774,75 +804,7 @@ f32 *hit_pos;
     func_800C4140(0x7FFF441F, pos, 0x4B000FA);
 }
 
-int chfantasyeyeball_entrypoint_1()
+ActorData* chfantasyeyeball_entrypoint_1()
 {
     return &D_80802008_chfantasyeyeball;
 }
-
-extern void func_80105834();
-extern void func_801018A4();
-extern void func_80108ED0();
-extern void func_80107C2C();
-u32 D_80801E30_chfantasyeyeball[26] = {
-    0x0,        0x0,        0x3F5C28F6, 0x3930049,  0x3F889375, 0x396004A,  0x3F5C28F6,
-    0x3970049,  0x3F666666, 0x39A004A,  0x3F666666, 0x398004A,  0x3F5C28F6, 0x393004A,
-    0x3F9A9FBE, 0x395004A,  0x3F9A9FBE, 0x3950086,  0x3F9A9FBE, 0x3950086,  0x3F9A9FBE,
-    0x399004A,  0x3F9A9FBE, 0x3990086,  0x3F9A9FBE, 0x3990086};
-s32 D_80801E98_chfantasyeyeball[21] = {0x2B, 0x40000000, 0x1120000, 0x12, 0x40000000, 0x1030000,
-                                       0x2C, 0x40733333, 0x2A0000,  0x50, 0x40000000, 0x2520000,
-                                       0x55, 0x40000000, 0x2570000, 0x4B, 0x40000000, 0x24D0000,
-                                       0x46, 0x40000000, 0x2480000};
-u8 D_80801EEC_chfantasyeyeball[60] = {
-    0x0,  0x16, 0x15, 0x86, 0x0,  0xE,  0x0,  0x32, 0x0,  0x64, 0x0,  0x2D, 0x1,  0x90, 0x2,
-    0x58, 0x0,  0x1B, 0xFC, 0xE0, 0xFD, 0xA8, 0x0,  0x24, 0x0,  0x40, 0x0,  0x4C, 0x0,  0x15,
-    0x0,  0x0,  0x0,  0xC0, 0x0,  0x2B, 0x1,  0x0,  0x2,  0x0,  0x0,  0x27, 0x0,  0x0,  0xFE,
-    0x70, 0x0,  0x0,  0x1,  0x90, 0x0,  0x31, 0xFF, 0xCE, 0xFF, 0x9C, 0x3,  0x1A, 0x0,  0x0};
-int D_80801F28_chfantasyeyeball[18] = {0x10F0482,
-                                       0x8930001,
-                                       (u32) &D_80801E30_chfantasyeyeball,
-                                       (u32) func_808000D8_chfantasyeyeball,
-                                       (u32) func_80105834,
-                                       (u32) func_801018A4,
-                                       0x1B580000,
-                                       0x0,
-                                       0x0,
-                                       0x820260,
-                                       0x0,
-                                       (u32) func_80108ED0,
-                                       0x80000,
-                                       (u32) func_80800000_chfantasyeyeball,
-                                       (u32) func_80107C2C,
-                                       -0x7BFD8FFC,
-                                       (u32) func_80800B68_chfantasyeyeball,
-                                       0x0};
-u8 D_80801F70_chfantasyeyeball[64] = {
-    0x0, 0x1B, 0xFD, 0xA8, 0xFE, 0xC,  0x0,  0x16, 0x10, 0x0, 0x0, 0xE,  0x0, 0x1E, 0x0, 0x1E,
-    0x0, 0x24, 0x0,  0x40, 0x0,  0x4C, 0x0,  0x15, 0x0,  0x0, 0x0, 0xC0, 0x0, 0x2B, 0x0, 0x4C,
-    0x0, 0x4C, 0x0,  0x27, 0x0,  0x0,  0xFE, 0x70, 0x0,  0x0, 0x1, 0x90, 0x0, 0x2F, 0x0, 0x4C,
-    0x0, 0x26, 0x0,  0x0,  0x0,  0x0,  0x0,  0x26, 0x0,  0x0, 0x0, 0x28, 0x1, 0x1A, 0x0, 0x0};
-u8 D_80801FB0_chfantasyeyeball[16] = {0x0, 0x13, 0x6, 0x5C, 0x0, 0x16, 0x61, 0xA8,
-                                      0x0, 0xA,  0x1, 0x0,  0x0, 0x0,  0x0,  0x0};
-u8 D_80801FC0_chfantasyeyeball[72] = {
-    0x3,  0x10, 0x0,  0x16, 0x15, 0x86, 0x0,  0xE,  0x0,  0x1E, 0x0,  0x1E, 0x0,  0x2D, 0x1,
-    0x90, 0x2,  0x58, 0x0,  0x1B, 0xFC, 0xE0, 0xFD, 0xA8, 0x0,  0x24, 0x0,  0x40, 0x0,  0x4C,
-    0x0,  0x15, 0x0,  0x0,  0x0,  0xC0, 0x0,  0x2B, 0x0,  0x80, 0x1,  0x0,  0x0,  0x27, 0x0,
-    0x0,  0xFE, 0x70, 0x0,  0x0,  0x1,  0x90, 0x0,  0x2F, 0x0,  0x4C, 0x0,  0x26, 0x0,  0x0,
-    0x0,  0x0,  0x0,  0x26, 0x0,  0x0,  0x0,  0x28, 0x0,  0x0,  0x0,  0x0};
-int D_80802008_chfantasyeyeball[18] = {0x1100483,
-                                       0x8940001,
-                                       0x0,
-                                       (u32) func_8080182C_chfantasyeyeball,
-                                       (u32) func_80105834,
-                                       (u32) func_801018A4,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x800004,
-                                       0x0,
-                                       (u32) func_80108ED0,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_80107C2C,
-                                       -0x7FE00000,
-                                       (u32) func_80801A50_chfantasyeyeball,
-                                       0x0};

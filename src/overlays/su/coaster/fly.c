@@ -1,10 +1,7 @@
-// Shared flying-baddie AI: patrols a route, chases and swoops at the player, gets knocked down
-// by eggs and fades on death. Per-kind speeds and sounds come from flydata.
 #include "su/coasterfly.h"
 
 // OD(n): float n of the actor data; the macro hardcodes the name param_0.
 #define OD(n) (((f32 *) param_0->actorData)[n])
-extern int D_80802280_sucoasterfly[];
 typedef struct {
     u8 pad_0[0xC];
     f32 local_0;
@@ -28,7 +25,6 @@ extern s32 _subaddieDll_entrypoint_3(Actor *);
 extern s32 func_80107070(Actor *, s32);
 extern void _subaddiefade_entrypoint_3(Actor *);
 extern void _subaddieDll_entrypoint_4(Actor *, s32);
-extern void *actor_getAdditionalMem(Actor *, u32);
 extern void _suexpression_entrypoint_13(void *, f32 *, f32 *);
 extern void func_80101010(f32 *);
 extern void _subaddierouteDll_entrypoint_1(Actor *);
@@ -70,7 +66,6 @@ extern void _chbaddiesetup_entrypoint_5(void *, s32, s32, s32, s32, s32);
 extern void func_800EB874(void);
 extern void func_8010D930(s32, s32, u8 *, u8 *);
 extern void _subaddiejoy_entrypoint_10(u8 *, f32, f32);
-extern u8 D_80802294_sucoasterfly[];
 extern u8 func_80108EF4[];
 extern u8 _chbaddiesetup_entrypoint_10[];
 extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
@@ -189,7 +184,6 @@ typedef struct {
     u32 pad74_4 : 28;
     u32 unk74_0 : 4;
 } FlyBits;
-extern u8 D_808022AC_sucoasterfly[];
 extern FlyInfo *_sucoasterflydata_entrypoint_1(s32);
 extern void func_80102424(Actor *, s32);
 extern s32 _sucoasterflydata_entrypoint_3(s32);
@@ -211,7 +205,6 @@ typedef struct CoasterFlyJoyFlag {
     u32 local_0 : 1;
     u32 pad_2 : 29;
 } CoasterFlyJoyFlag;
-extern u8 D_808022BC_sucoasterfly[];
 extern f32 rand_fBounded(f32, f32);
 extern void func_800C4B64(f32);
 f32 func_80801E5C_sucoasterfly();
@@ -220,6 +213,30 @@ void func_80802080_sucoasterfly();
 extern void func_808014AC_sucoasterfly(Actor *, s32);
 extern void func_8080181C_sucoasterfly(Actor *);
 void func_80801CD0_sucoasterfly();
+extern s32 func_8080215C_sucoasterfly(s32);
+extern void func_80801C44_sucoasterfly(Actor *, s32);
+extern s32 func_80801B90_sucoasterfly(Actor *);
+extern s32 func_80801AB0_sucoasterfly(Actor *);
+extern s32 func_80801A80_sucoasterfly(s32);
+extern void func_808019A0_sucoasterfly(Actor *);
+
+void func_80800F44_sucoasterfly(Actor *handle, u32 hitter);
+void func_80800FA8_sucoasterfly(Unk80132ED0 *handle, Unk80132ED0 *hitter);
+void func_80801108_sucoasterfly(s32 handle, u8 *hitter, u8 *hit);
+
+// TU-NOTE: the .data of this overlay is defined here in C (values from the ROM). The tables point to
+// functions of this file; IDO's assembler schedules some of them differently unless the tables are
+// defined in the same unit. D_80802280_sucoasterfly is declared int[] to match the object.
+int D_80802280_sucoasterfly[5] = {0x0, (u32) func_80800F44_sucoasterfly,
+                                  (u32) func_80800FA8_sucoasterfly,
+                                  (u32) func_80801108_sucoasterfly, 0x0};
+u8 D_80802294_sucoasterfly[24] = {0x0, 0x13, 0x4,  0x17, 0x0,  0xD,  0x1, 0xC,
+                                  0x1, 0x26, 0x0,  0x16, 0x65, 0x90, 0x0, 0x1,
+                                  0x3, 0x20, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
+u8 D_808022AC_sucoasterfly[16] = {0x0, 0x13, 0x4, 0x1F, 0x0,  0xD,  0x0, 0xC0,
+                                  0x0, 0xD9, 0x0, 0x16, 0x6D, 0x60, 0x0, 0x0};
+u8 D_808022BC_sucoasterfly[20] = {0x0, 0x21, 0x0, 0x1D, 0x0, 0x1E, 0x0, 0x1, 0x5, 0xDC,
+                                  0xB, 0xB8, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0};
 
 int sucoasterfly_entrypoint_0()
 {
@@ -242,22 +259,10 @@ s32 sucoasterfly_entrypoint_1(Actor *actor, s32 extra_size)
     return 1;
 }
 
-void sucoasterfly_entrypoint_2(Actor *actor)
+void sucoasterfly_entrypoint_2(Actor* arg0)
 {
-    func_80802128_sucoasterfly(actor);
+    func_80802128_sucoasterfly(arg0);
 }
-
-extern s32 func_8080215C_sucoasterfly(s32);
-
-extern void func_80801C44_sucoasterfly(Actor *, s32);
-
-extern s32 func_80801B90_sucoasterfly(Actor *);
-
-extern s32 func_80801AB0_sucoasterfly(Actor *);
-
-extern s32 func_80801A80_sucoasterfly(s32);
-
-extern void func_808019A0_sucoasterfly(Actor *);
 
 // Update: runs the current state, then smooths the bank toward the turn rate.
 void sucoasterfly_entrypoint_3(Actor *actor)
@@ -1211,12 +1216,12 @@ if ((actor_getAdditionalMem(actor, 1) == NULL) &&
 
 }
 
-void func_80802128_sucoasterfly(Actor *actor)
+void func_80802128_sucoasterfly(Actor* arg0) 
 {
-    if (actor_getAdditionalMem(actor, 1) != 0) {
-        _suexpression_entrypoint_8(actor, 1);
+    if (actor_getAdditionalMem(arg0,1) != 0)
+    {
+        _suexpression_entrypoint_8(arg0, 1);
     }
-
 }
 s32 func_8080215C_sucoasterfly(s32 actor)
 {
@@ -1241,16 +1246,3 @@ void sucoasterfly_entrypoint_6()
     func_80101870();
 }
 
-// TU-NOTE: the .data of this overlay is defined here in C (values from the ROM). The tables point to
-// functions of this file; IDO's assembler schedules some of them differently unless the tables are
-// defined in the same unit. D_80802280_sucoasterfly is declared int[] to match the object.
-int D_80802280_sucoasterfly[5] = {0x0, (u32) func_80800F44_sucoasterfly,
-                                  (u32) func_80800FA8_sucoasterfly,
-                                  (u32) func_80801108_sucoasterfly, 0x0};
-u8 D_80802294_sucoasterfly[24] = {0x0, 0x13, 0x4,  0x17, 0x0,  0xD,  0x1, 0xC,
-                                  0x1, 0x26, 0x0,  0x16, 0x65, 0x90, 0x0, 0x1,
-                                  0x3, 0x20, 0x13, 0x88, 0x0,  0x0,  0x0, 0x0};
-u8 D_808022AC_sucoasterfly[16] = {0x0, 0x13, 0x4, 0x1F, 0x0,  0xD,  0x0, 0xC0,
-                                  0x0, 0xD9, 0x0, 0x16, 0x6D, 0x60, 0x0, 0x0};
-u8 D_808022BC_sucoasterfly[20] = {0x0, 0x21, 0x0, 0x1D, 0x0, 0x1E, 0x0, 0x1, 0x5, 0xDC,
-                                  0xB, 0xB8, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0};

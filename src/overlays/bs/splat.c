@@ -1,94 +1,89 @@
-// Banjo-Kazooie hard landing ("splat") after a long fall: applies fall damage (helper reused by
-// Kazooie flight and Mumbo), dust and camera shake, flop and get-up, then idle, fall, water, death.
-#include "common.h"
-#include "overlays/ba/playerstate.h"
+#include "bs/splat.h"
 
-extern void func_800954E8(PlayerState *, s32 *);
-extern void func_8009DB04(PlayerState *, s32, f32, s32);
-extern void baanim_playForDuration_once(PlayerState *, s32, f32);
-extern void func_8009DF18(PlayerState *, s32, f32, s32);
-extern void *baanim_getAnimCtrlPtr(PlayerState *);
-extern f32 baphysics_get_target_horizontal_velocity(PlayerState *);
-extern f32 ml_max_f(f32, f32);
-extern void baphysics_set_target_horizontal_velocity(PlayerState *, f32);
-extern s32 anctrl_isAt(void *, f32);
-extern void baanim_playForDuration_onceSmooth(PlayerState *, s32, f32);
-extern s32 D_808002B0_bssplat[];
+void func_80800274_bssplat(PlayerState* self);
+void func_8080009C_bssplat(PlayerState* self);
+void func_80800114_bssplat(PlayerState* self);
 
-// Fall damage, dust and camera shake; also used by Kazooie flight and Mumbo.
-void bssplat_entrypoint_0(PlayerState *player)
+s32 D_808002B0_bssplat[4] = {(s32)func_80800274_bssplat, (s32)func_8080009C_bssplat, (s32)func_80800114_bssplat,
+    (s32)func_80099AA8};
+
+void bssplat_entrypoint_0(PlayerState* self)
 {
-    s32 damage;
-    func_800954E8(player, &damage);
-    player_affectCurrentHealth(player, -damage);
-    // Matching: both branches are identical but the branch is needed for the match.
-    if (func_80096694(player) == 3) {
-        func_8009DB04(player, 0x417, 0.8f, 0x7FFF);
-    } else {
-        func_8009DB04(player, 0x417, 0.8f, 0x7FFF);
+    s32 sp24;
+
+    func_800954E8(self, &sp24);
+    player_affectCurrentHealth(self, -sp24);
+    if (func_80096694(self) == 3)
+    {
+        func_8009DB04(self, 0x417, 0.8f, 0x7FFF);
     }
-    _badust_entrypoint_8(player);
-    _bashake_entrypoint_0(player, 3, 2);
-}
-
-// Enter: flop animation.
-void func_8080009C_bssplat(PlayerState *player)
-{
-    baanim_playForDuration_once(player, 0x46, 1.1f);
-    func_8009FFD8(player, 1, 1, 3, 3);
-    bssplat_entrypoint_0(player);
-    func_8009DF18(player, 0x427, 1.0f, 0x6D60);
-    player->unk15C.word = 0;
-    func_8008E944(player);
-}
-
-// Update: slow down, get up, then pick the next state.
-void func_80800114_bssplat(PlayerState *player)
-{
-    s32 next_state = 0;
-    void *anim_ctrl = baanim_getAnimCtrlPtr(player);
-
-    baphysics_set_target_horizontal_velocity(
-        player, ml_max_f(0.0f, baphysics_get_target_horizontal_velocity(player) - 15.0f));
-    switch (*(s32 *) ((u8 *) player + 0x15C)) {
-        case 0:
-            if (baphysics_get_target_horizontal_velocity(player) > 140.0f)
-                _badust_entrypoint_9(player);
-            if (func_8008DD04(player))
-                next_state = 0x2F;
-            if (anctrl_isStopped(anim_ctrl)) {
-                baanim_playForDuration_onceSmooth(player, 0xD2, 2.25f);
-                *(s32 *) ((u8 *) player + 0x15C) = 1;
-            }
-            break;
-        case 1:
-            if (anctrl_isAt(anim_ctrl, 0.63f))
-                next_state = 0x20;
-            if (anctrl_isStopped(anim_ctrl))
-                next_state = 1;
-            if (func_8008DD04(player))
-                next_state = 0x2F;
+    else
+    {
+        func_8009DB04(self, 0x417, 0.8f, 0x7FFF);
     }
-    if (!player_isStable(player) && player_inWater(player))
-        next_state = 0x2D;
-    if (!player_getCurrentHealth(player))
-        next_state = 0x41;
-    bs_setState(player, next_state);
+    _badust_entrypoint_8(self);
+    _bashake_entrypoint_0(self, 3, 2);
 }
 
-// Exit.
-void func_80800274_bssplat(s32 player)
+void func_8080009C_bssplat(PlayerState* self)
 {
-    func_8008E95C();
-    func_8009BD88(player);
+    baanim_playForDuration_once(self, 0x46, 1.1f);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_3_LOCKED_ROTATION);
+    bssplat_entrypoint_0(self);
+    func_8009DF18(self, 0x427, 1.0f, 0x6D60);
+    self->unk15C.word = 0;
+    func_8008E944(self);
 }
 
-int bssplat_entrypoint_1(s32 index)
+void func_80800114_bssplat(PlayerState* self)
 {
-    return D_808002B0_bssplat[index];
+    BanjoStateId nextState;
+    AnimCtrl* sp20;
+
+    nextState = BS_STATE_0_INVALID;
+    sp20 = baanim_getAnimCtrlPtr(self);
+    baphysics_set_target_horizontal_velocity(self, ml_max_f(0.0f, baphysics_get_target_horizontal_velocity(self) - 15.0f));
+    switch (self->unk15C.word) 
+    {
+    case 0:
+        if (baphysics_get_target_horizontal_velocity(self) > 140.0f) {
+            _badust_entrypoint_9(self);
+        }
+        if (func_8008DD04(self) != 0) {
+            nextState = BS_STATE_2F_FALL;
+        }
+        if (anctrl_isStopped(sp20) != 0) {
+            baanim_playForDuration_onceSmooth(self, 0xD2, 2.25f);
+            self->unk15C.word = 1;
+        }
+        break;
+    case 1:
+        if (anctrl_isAt(sp20, 0.63f) != 0) {
+            nextState = BS_STATE_20_LANDING;
+        }
+        if (anctrl_isStopped(sp20) != 0) {
+            nextState = BS_STATE_1_IDLE;
+        }
+        if (func_8008DD04(self) != 0) {
+            nextState = BS_STATE_2F_FALL;
+        }
+        break;
+    }
+    if ((player_isStable(self) == 0) && (player_inWater(self) != 0)) {
+        nextState = BS_STATE_2D_SWIM_IDLE;
+    }
+    if (player_getCurrentHealth(self) == 0) {
+        nextState = BS_STATE_41_FALL_DEATH;
+    }
+    bs_setState(self, nextState);
 }
 
-// TU-NOTE: this table is defined in C; IDO schedules some functions differently unless it is in the same unit.
-extern void func_80099AA8();
-s32 D_808002B0_bssplat[4] = {(u32) func_80800274_bssplat, (u32) func_8080009C_bssplat,
-                             (u32) func_80800114_bssplat, (u32) func_80099AA8};
+
+void func_80800274_bssplat(PlayerState* self)
+{
+    func_8008E95C(self);
+    func_8009BD88(self);
+}
+s32 bssplat_entrypoint_1(s32 arg0) {
+    return D_808002B0_bssplat[arg0];
+}

@@ -1,9 +1,13 @@
-// Cube-grid visibility culling around the camera with draw of visible cubes, and the 4-font table
-// with charset-to-glyph mapping and glyph metrics.
-#include "common.h"
+#include "core2/1EAC810.h"
 
-extern f32 func_800E42C0(void);
-extern s32 func_800E3D0C(f32 *, f32 *);
+typedef struct {
+    /* 0x0 */ s16 assetId;
+    /* 0x2 */ u32 unk2 : 8;
+    /* 0x4 */ unkStruct800B0D58* asset;
+} FontEntry;
+
+extern s8 D_8012B370[];
+
 typedef struct {
     s16 pad_0[4];
 } CellD31;
@@ -16,20 +20,6 @@ typedef struct {
     s32 size[3]; // cell count per axis
     CellD31 unk_34;
 } GridD31;
-extern void func_800EB800(void);
-extern void func_800E3980(f32 *);
-extern void func_800E3958(f32 *);
-extern void func_800BD64C(s32 *, f32 *);
-extern void ml_getdiff_vec3i(s32 *, s32 *, s32 *);
-extern void ml_vec3i_clear(s32 *);
-extern void ml_vec3i_assign_value(s32 *, s32, s32, s32);
-extern s32 func_800BCC58(void);
-extern s32 ml_max_i(s32, s32);
-extern s32 func_800BDC5C(void);
-extern s32 func_800E9DCC();
-extern f32 mlAbsF(f32);
-extern void func_800EB5E0(CellD31 *, void *);
-extern s8 D_8012B370[];
 typedef struct {
     s16 asset_id;
     u8 width; // default glyph width
@@ -37,17 +27,9 @@ typedef struct {
     s32 texture; // loaded on first use
 } Entry_8011B560;
 
-// Font table: asset id and default glyph width of the four fonts.
-Entry_8011B560 D_8011B560[4] = {
-    {0x0C21, 8, 0, 0},
-    {0x0C22, 0x10, 0, 0},
-    {0x0C20, 0x10, 0, 0},
-    {0x0C23, 6, 0, 0},
-};
+FontEntry D_8011B560[4] = {{3105, 8, NULL}, {3106, 0x10, NULL}, {3104, 0x10, NULL}, {3107, 6, NULL}};
 // Charset of the custom encoding; the index is the glyph number.
 u8 D_8011B580[] = "0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZ@%?()<>\".;-!/'";
-extern s32 func_800D6C34(s32);
-
 // TU-NOTE: the .rodata of this file starts with these constants (formerly
 // asm/data/core2/1EAC810.rodata.s); each is a 16-byte object whose zero words belong to it, as
 // the alignment in the ROM shows.
@@ -56,11 +38,9 @@ const struct {
     f32 pad_4[3];
 } D_80125B00 = {1.4142135f};
 
-// Cube visibility culling and draw dispatch of the visible cubes.
-// Far distance: cube size * 4.
-int func_800D2F20()
+s32 func_800D2F20(void)
 {
-    return func_800BDC5C() << 2;
+    return func_800BDC5C() * 4;
 }
 
 // Visibility of one cube: sphere test around the camera, then the frustum box test.
@@ -87,7 +67,7 @@ s32 func_800D2F44(s32 cell, s32 *coord, s32 size, f32 *cam_pos)
 }
 
 // Draws the props of every visible cube of the grid around the camera.
-void func_800D3104(void *unk_0, GridD31 *grid)
+void func_800D3104(s32 unk_0, void* grid)
 {
     f32 cam_pos[3];
     f32 cam_dir[3];
@@ -107,10 +87,10 @@ void func_800D3104(void *unk_0, GridD31 *grid)
     func_800E3980(cam_pos);
     func_800E3958(cam_dir);
     func_800BD64C(cam_cube, cam_pos);
-    ml_getdiff_vec3i(cam_cube, cam_cube, grid->origin);
+    ml_getdiff_vec3i(cam_cube, cam_cube, ((GridD31 *)grid)->origin);
     ml_vec3i_clear(min_cube);
-    ml_vec3i_assign_value(max_cube, grid->size[0] - 1, grid->size[1] - 1,
-                  grid->size[2] - 1);
+    ml_vec3i_assign_value(max_cube, ((GridD31 *)grid)->size[0] - 1, ((GridD31 *)grid)->size[1] - 1,
+                  ((GridD31 *)grid)->size[2] - 1);
     if (!func_800BCC58()) {
         // Along the dominant view axis, trim the range on the side behind the camera.
         axis = 0;
@@ -137,118 +117,89 @@ void func_800D3104(void *unk_0, GridD31 *grid)
         if (func_800E42C0() * 4.0f < max_cube[axis] - cam_cube[axis])
             max_cube[axis] = cam_cube[axis] + func_800E42C0() * 4.0f;
     }
-    func_800EB5E0(&grid->unk_34, unk_0);
+    func_800EB5E0(&((GridD31 *)grid)->unk_34, ((void *)unk_0));
     cube_size = func_800BDC5C();
     for (x = min_cube[0]; x <= max_cube[0]; x++) {
         for (y = min_cube[1]; y <= max_cube[1]; y++) {
             for (z = min_cube[2]; z <= max_cube[2]; z++) {
-                cell = grid->cells + x + y * grid->stride[0] +
-                       grid->stride[1] * z;
-                cube_coord[0] = grid->origin[0] + x;
-                cube_coord[1] = grid->origin[1] + y;
-                cube_coord[2] = grid->origin[2] + z;
+                cell = ((GridD31 *)grid)->cells + x + y * ((GridD31 *)grid)->stride[0] +
+                       ((GridD31 *)grid)->stride[1] * z;
+                cube_coord[0] = ((GridD31 *)grid)->origin[0] + x;
+                cube_coord[1] = ((GridD31 *)grid)->origin[1] + y;
+                cube_coord[2] = ((GridD31 *)grid)->origin[2] + z;
                 if (func_800E9DCC((s16 *) cell) &&
                     func_800D2F44(cell, cube_coord, cube_size, cam_pos))
-                    func_800EB5E0(cell, unk_0);
+                    func_800EB5E0(cell, ((void *)unk_0));
             }
         }
     }
 }
 
-// Font descriptors, charset mapping and glyph metrics.
-// Builds D_8012B370: char to glyph index in the custom charset, -1 if absent.
-void func_800D34A0()
+void func_800D34A0(void)
 {
-    s32 charset_len;
-    s32 ch;
-    int index;
+    s32 len;
+    s32 i;
+    s32 j;
 
-    charset_len = string_length(D_8011B580);
-    for (ch = 0; ch != 0x80; ch += 1) {
-        index = 0;
-        if (charset_len > 0) {
-            do {
-                if (ch == D_8011B580[index]) {
-                    D_8012B370[ch] = index;
-                    break;
-                }
-                index += 1;
-            } while (index != charset_len);
+    len = string_length(D_8011B580);
+    for (i = 0; i < 0x80; i++) {
+        for (j = 0; j < len; j++) {
+            if (i == D_8011B580[j]) {
+                D_8012B370[i] = j;
+                break;
+            }
         }
-        if (index == charset_len) {
-            D_8012B370[ch] = -1;
+        if (j == len) {
+            D_8012B370[i] = -1;
         }
     }
 }
 
-s32 asset_load(s32 a0);
-
-// Returns the font texture, loading it on first use.
-s32 func_800D3524(s32 font)
+unkStruct800B0D58* func_800D3524(s32 arg0)
 {
-    if (D_8011B560[font].texture == 0) {
-        D_8011B560[font].texture = asset_load(D_8011B560[font].asset_id);
+    if (D_8011B560[arg0].asset == NULL) {
+        D_8011B560[arg0].asset = asset_load(D_8011B560[arg0].assetId);
     }
-    return D_8011B560[font].texture;
+    return D_8011B560[arg0].asset;
 }
 
-// Default glyph width of the font, scaled by 0.8.
-int func_800D3574(s32 font)
+s32 func_800D3574(s32 arg0)
 {
-    s32 offset = font * 8;
-    return (int) ((f32) ((u8 *) D_8011B560 + 2)[offset] * 0.8f);
+    return D_8011B560[arg0].unk2 * 0.8f;
 }
 
-// Default glyph width of the font.
-u8 func_800D35BC(s32 font)
+s32 func_800D35BC(s32 arg0)
 {
-    u8 *width_ptr;
-    // Matching: the pointer temporary is needed for the match.
-    width_ptr = &((u8 *) D_8011B560 + 2)[font * 8];
-    return *width_ptr;
+    return D_8011B560[arg0].unk2;
 }
 
-// Maps a character to its glyph index (encoding 0 ASCII range, 1 custom charset, 2 raw byte,
-// 3 digits); -1 if there is none.
-int func_800D35D0(encoding, ch)
-s32 encoding;
-s32 ch;
+s32 func_800D35D0(s32 arg0, s32 arg1)
 {
-    s8 glyph;
-    if ((((encoding != 2) && (encoding != 0)) && (ch >= 0x61)) && (ch < 0x7B)) {
-        ch -= 0x20;
+    if (arg0 != 2 && arg0 != 0 && arg1 >= 'a' && arg1 <= 'z') {
+        arg1 -= 0x20;
     }
-    switch (encoding) {
+    switch (arg0) {
         case 0:
-            if ((ch >= 0x21) && (ch < 0x7B)) {
-                return ch - 0x21;
+            if (arg1 > 0x20 && arg1 < 0x7B) {
+                return arg1 - 0x21;
             }
             break;
-
         case 1:
-            if (ch < 0x80) {
-                glyph = D_8012B370[ch];
-                if (glyph >= 0) {
-                    return glyph;
-                }
+            if (arg1 < 0x80 && D_8012B370[arg1] >= 0) {
+                return D_8012B370[arg1];
             }
             break;
-
         case 2:
-            if ((ch > 0) && (ch < 0xFD)) {
-                return ch;
+            if (arg1 > 0 && arg1 < 0xFD) {
+                return arg1;
             }
             break;
-
         case 3:
-            if ((ch >= 0x30) && (ch < 0x3B)) {
-                return ch - 0x30;
+            if (arg1 >= '0' && arg1 <= ':') {
+                return arg1 - '0';
             }
-            {
-                return 0xb;
-            }
+            return 0xB;
     }
-
     return -1;
 }
 
@@ -258,44 +209,32 @@ void func_800D36A8(void)
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        D_8011B560[i].texture = 0;
+        ((Entry_8011B560 *)&D_8011B560)[i].texture = 0;
     }
 }
 
-// Glyph width of a character, or the font's default width if it has no glyph.
-int func_800D36C4(s32 font)
+s32 func_800D36C4(s32 arg0, s32 arg1)
 {
-    s32 texture;
+    unkStruct800B0D58* font;
     s32 glyph;
 
-    // Matching: the argument-less call is needed for the match.
-    glyph = func_800D35D0();
-    texture = func_800D3524(font);
-    if ((glyph < 0) || (texture == 0)) {
-        return func_800D3574(font);
+    glyph = func_800D35D0(arg0, arg1);
+    font = func_800D3524(arg0);
+    if (glyph < 0 || font == NULL) {
+        return func_800D3574(arg0);
     }
-    return *(u8 *) ((char *) func_800B0D6C(texture, glyph) + 2);
+    return ((u8*)func_800B0D6C(font, glyph))[2];
 }
 
-s32 func_800D3724(s32 font)
+s32 func_800D3724(s32 arg0)
 {
-    s32 *entry;
-    s32 result;
-    entry = (s32 *) D_8011B560 + (font * 2);
-    if (entry[1] != 0) {
-        result = func_800D6C34(*(s16 *) entry);
+    FontEntry* entry = &D_8011B560[arg0];
+    s32 ret;
+
+    if (entry->asset != NULL) {
+        ret = func_800D6C34(entry->assetId);
     } else {
-        // Matching: the empty if blocks are needed for the match.
-        if (1) {
-        }
-        if (1) {
-        }
-        if (1) {
-        }
-        result = 1;
-        // Matching: this empty test is needed for the match.
-        if (!font) {
-        }
+        ret = TRUE;
     }
-    return result;
+    return ret;
 }

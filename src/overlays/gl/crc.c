@@ -1,50 +1,46 @@
-// Save-data checksum: hashes a byte range forward and backward; one entry writes the 8-byte
-// checksum into the end of a save block, the other verifies it.
-#include "common.h"
+#include "gl/crc.h"
 
-extern u32 func_801168AC(u64 *);
-
-// Hashes [start, end) forward, then backward, into two 32-bit halves.
-void func_80800000_glcrc(u8 *start, u8 *end, u32 *out)
+void func_80800000_glcrc(void* start, void* end, u32 checksum[2])
 {
-    u32 hash_fwd;
-    u32 hash_bwd;
-    u64 state;
-    s32 shift;
-    u8 *p;
+    u8* p;
+    u32 shift = 0;
+    u64 seed = 0x8F809F473108B3C1;
+    u32 crc1 = 0;
+    u32 crc2 = 0;
+    s32 tmp;
 
-    shift = 0;
-    // Seed.
-    state = 0x8F809F473108B3C1ULL;
-    hash_fwd = 0;
-    hash_bwd = 0;
-    for (p = start; p < end; p++, shift += 7) {
-        state += *p << (shift & 0xF);
-        hash_fwd ^= func_801168AC(&state);
+    for (p = start; (void*)p < end; p++) {
+        seed += *p << (shift & 15);
+        tmp = func_801168AC(&seed);
+        shift += 7;
+        crc1 ^= tmp;
     }
-    for (p = end - 1; p >= start; p--, shift += 3) {
-        state += *p << (shift & 0xF);
-        hash_bwd ^= func_801168AC(&state);
+
+    for (p = (u8*)end - 1; (void*)p >= start; p--) {
+        seed += *p << (shift & 15);
+        tmp = func_801168AC(&seed);
+        shift += 3;
+        crc2 ^= tmp;
     }
-    out[0] = hash_fwd;
-    out[1] = hash_bwd;
+
+    checksum[0] = crc1;
+    checksum[1] = crc2;
 }
 
-// Writes the checksum into the last 8 bytes of buf.
-s32 glcrc_entrypoint_0(u8 *buf, s32 size)
+u32 glcrc_entrypoint_0(u8* data, s32 size)
 {
-    u8 *crc = buf + size - 8;
-    func_80800000_glcrc(buf, crc, crc);
-    return *(s32 *) crc;
+    u32* stored = (u32*)(data + size - 8);
+
+    func_80800000_glcrc(data, stored, stored);
+    return stored[0];
 }
 
-// Verifies the checksum in the last 8 bytes of buf; 0x6E382 on mismatch.
-s32 glcrc_entrypoint_1(u8 *buf, s32 size)
+s32 glcrc_entrypoint_1(u8* data, s32 size)
 {
-    u32 computed[2];
-    u32 *stored;
+    u32 crc[2];
+    u32* stored;
 
-    stored = (u32 *) (buf + size - 8);
-    func_80800000_glcrc(buf, stored, computed);
-    return (stored[0] != computed[0] || stored[1] != computed[1]) ? 0x6E382 : 0;
+    stored = (u32*)(data + size - 8);
+    func_80800000_glcrc(data, stored, crc);
+    return (stored[0] != crc[0] || stored[1] != crc[1]) ? 0x6E382 : 0;
 }

@@ -1,284 +1,266 @@
-// Player dust and smoke puffs (PlayerState+0x5C): running/skid trails, landing rings, slide
-// dust and generic puffs with configurable velocity, scale and alpha.
-#include "common.h"
-#include "playerstate.h"
-#include "core2/1E93440.h"
+#include "ba/dust.h"
 
-extern f32 func_8009BB18(PlayerState *);
-extern void _batimer_set(PlayerState *, s32, f32);
-extern s32 func_80096544(void);
-extern f32 player_getWaterHeight(void *);
-extern f32 player_getCoordVertical(void *);
-extern f32 baphysics_get_horizontal_velocity(void *);
-extern s32 _fxdlsmoke_entrypoint_0(f32 *);
-extern void func_800BA7C4(s32, f32, f32);
-extern void func_800BA7FC(s32, f32, f32);
-extern void func_800BA8F8(s32, f32, f32);
-extern void func_800BA5BC(s32, f32, f32);
-typedef struct {
-    s32 mode;
-    u8 pad_4[5];
-    u8 unk_9;
-} DustState;
-typedef struct {
-    u8 pad_0[0x5C];
-    DustState *dust;
-} DustPlayer;
-extern void player_getCoords(PlayerState *, f32 *);
-extern void func_800EFCD8(f32 *, f32, f32);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern f32 yaw_get(PlayerState *);
-extern f32 rand_fBounded(f32, f32);
-extern f32 rand_f(void);
-extern f32 ml_normalizeAngle_f(f32);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern int ml_vec3f_add(f32 *, f32 *);
-void badust_entrypoint_12();
-void badust_entrypoint_4(PlayerState *player, f32 yaw, f32 dist);
+void badust_entrypoint_12(PlayerState*, s32);
+void badust_entrypoint_4(PlayerState*, f32, f32);
 
-s32 badust_entrypoint_0()
+// TU-NOTE: the overlay .data is defined here in C; values are taken from the ROM.
+u32 D_80800CB0_badust[4] = {0xFF, 0xFF, 0xFE, 0x0};
+
+s32 badust_entrypoint_0() 
 {
     return 0xC;
 }
 
-void func_80800008_badust(arg0) s32 arg0;
+void func_80800008_badust(s32 arg0) 
 {
 }
-
-void func_80800010_badust(player) PlayerState *player;
+void func_80800010_badust(PlayerState* arg0)
 {
-    if (_batimer_decrement(player, 8)) {
-        func_800A2EEC(player, 0);
-        _batimer_set(player, 8, 0.12f);
+    if (_batimer_decrement(arg0, 8) != 0)
+    {
+        func_800A2EEC(arg0, 0);
+        _batimer_set(arg0, 8, 0.12f);
     }
-    ((u8 *) *(u8 **) ((u8 *) player + 0x5C))[9] =
-        (((u8 *) *(u8 **) ((u8 *) player + 0x5C))[9] + 1) % 2;
-    switch (((u8 *) *(u8 **) ((u8 *) player + 0x5C))[9]) {
-        case 0:
-            badust_entrypoint_4(player, func_8009BB18(player) + 180.0f - 70.0f, 20.0f);
-            return;
-        case 1:
-            badust_entrypoint_4(player, func_8009BB18(player) + 180.0f - 10.0f, 20.0f);
-            return;
-        case 2:
-            badust_entrypoint_4(player, func_8009BB18(player) + 180.0f + 50.0f, 20.0f);
+    arg0->dust->unk9 = (arg0->dust->unk9 + 1) % 2;
+    switch (arg0->dust->unk9)
+    {
+    case 0:
+        badust_entrypoint_4(arg0, (func_8009BB18(arg0) + 180.0f) - 70.0f, 20.0f);
+        return;
+    case 1:
+        badust_entrypoint_4(arg0, (func_8009BB18(arg0) + 180.0f) - 10.0f, 20.0f);
+        return;
+    case 2:
+        badust_entrypoint_4(arg0, func_8009BB18(arg0) + 180.0f + 50.0f, 20.0f);
+        return;
     }
 }
 
-void badust_entrypoint_1(void *player)
+void badust_entrypoint_1(PlayerState* arg0)
 {
-    f32 unk_0;
-    u8 *dust;
-    if ((func_80096544() == 0) ||
-        (unk_0 = player_getWaterHeight(player), !(player_getCoordVertical(player) < unk_0))) {
-        dust = *(u8 **) ((u8 *) player + 0x5C);
-        if (*(s32 *) ((u8 *) dust + 4) != 0) {
-            *(s32 *) ((u8 *) dust + 4) = 0;
-        } else {
-            *(s32 *) ((u8 *) dust + 4) = 1;
+    f32 sp24;
+    if ((func_80096544(arg0) == 0) || (sp24 = player_getWaterHeight(arg0), !(player_getCoordVertical(arg0) < sp24)))
+    {
+        if (arg0->dust->unk4 != 0)
+        {
+            arg0->dust->unk4 = 0;
         }
-        if (baphysics_get_horizontal_velocity(player) > 100.0f) {
-            if (*(s32 *) ((u8 *) *(u8 **) ((u8 *) player + 0x5C) + 4) != 0) {
-                badust_entrypoint_4(player, func_8009BB18(player) - 20.0f, 20.0f);
+        else
+        {
+            arg0->dust->unk4 = 1;
+        }
+        if (baphysics_get_horizontal_velocity(arg0) > 100.0f)
+        {
+            if (arg0->dust->unk4 != 0)
+            {
+                badust_entrypoint_4(arg0, func_8009BB18(arg0) - 20.0f, 20.0f);
                 return;
             }
-            badust_entrypoint_4(player, func_8009BB18(player) + 20.0f, 20.0f);
+            badust_entrypoint_4(arg0, func_8009BB18(arg0) + 20.0f, 20.0f);
         }
     }
 }
 
-// Spawns one smoke puff at pos with the given velocity.
-void badust_entrypoint_2(PlayerState *player, f32 *pos, f32 *velocity, f32 unk_0, f32 unk_1,
-                         f32 unk_2)
+void badust_entrypoint_2(PlayerState* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5)
 {
-    s32 emitter;
-    s16 vx;
-    s16 vy;
-    s16 vz;
-    emitter = _fxdlsmoke_entrypoint_0(pos);
-    vx = (s16) velocity[0];
-    vy = (s16) velocity[1];
-    vz = (s16) velocity[2];
-    func_800BA930(emitter, vx, vy, vz, vx, vy, vz);
-    func_800BA450(emitter, 0, 0, 0, 0, 0, 0);
-    func_800BA7C4(emitter, unk_0, unk_0);
-    func_800BA7FC(emitter, unk_1, unk_1);
-    func_800BA8F8(emitter, unk_2, unk_2);
-    func_800BA5BC(emitter, 19.0f / unk_2, 19.0f / unk_2);
-    func_800BA22C(emitter, 1);
+    f32 temp_f0;
+    unkStruct800BA198* temp_v0;
+    temp_v0 = _fxdlsmoke_entrypoint_0(arg1);
+    func_800BA930(temp_v0, arg2[0], arg2[1], arg2[2], arg2[0], arg2[1], arg2[2]);
+    func_800BA450(temp_v0, 0, 0, 0, 0, 0, 0);
+    func_800BA7C4(temp_v0, arg3, arg3);
+    func_800BA7FC(temp_v0, arg4, arg4);
+    func_800BA8F8(temp_v0, arg5, arg5);
+    temp_f0 = 19.0f / arg5;
+    func_800BA5BC(temp_v0, temp_f0, temp_f0);
+    func_800BA22C(temp_v0, 1);
 }
 
-void badust_entrypoint_3(PlayerState *player, f32 yaw, f32 speed)
+void badust_entrypoint_3(PlayerState* arg0, f32 arg1, f32 arg2)
 {
-    f32 velocity[3];
-    f32 pos[3];
-
-    speed *= 0.51f;
-    player_getCoords(player, pos);
-    pos[1] += 12.0f;
-    func_800EFCD8(velocity, yaw, speed);
-    velocity[1] = 50.0f;
-    badust_entrypoint_2(player, pos, velocity, 0.1f, 0.8f, 1.0f);
+    f32 sp2C[3];
+    f32 sp20[3];
+    arg2 *= 0.51f;
+    player_getCoords(arg0, sp20);
+    sp20[1] += 12.0f;
+    func_800EFCD8(sp2C, arg1, arg2);
+    sp2C[1] = 50.0f;
+    badust_entrypoint_2(arg0, sp20, sp2C, 0.1f, 0.8f, 1.0f);
 }
 
-// Spawns a puff behind the feet: offset from the player by (yaw, dist).
-void badust_entrypoint_4(PlayerState *player, f32 yaw, f32 dist)
+void badust_entrypoint_4(PlayerState* arg0, f32 arg1, f32 arg2)
 {
-    f32 offset[3];
-    f32 pos[3];
-    f32 velocity[3];
-    s32 emitter;
+    f32 sp4C[3];
+    f32 sp40[3];
+    f32 sp34[3];
+    unkStruct800BA198* temp_v0;
 
-    ml_vec3f_assign_value(velocity, 0.0f, 40.0f, 0.0f);
-    player_getCoords(player, pos);
-    func_800EFCD8(offset, yaw, dist);
-    offset[1] = 15.0f;
-    ml_vec3f_add(pos, offset);
-    emitter = _fxdlsmoke_entrypoint_0(pos);
-    func_800BA930(emitter, (s16) velocity[0], (s16) velocity[1], (s16) velocity[2], (s16) velocity[0],
-                  (s16) velocity[1], (s16) velocity[2]);
-    func_800BA450(emitter, 0, 0, 0, 0, 0, 0);
-    func_800BA7C4(emitter, 0.2f, 0.2f);
-    func_800BA7FC(emitter, 0.7f, 0.75f);
-    func_800BA8F8(emitter, 0.6f, 0.7f);
-    func_800BA5BC(emitter, 19.0f, 19.0f);
-    func_800BA22C(emitter, 1);
+    ml_vec3f_assign_value(sp34, 0.0f, 40.0f, 0.0f);
+    player_getCoords(arg0, sp40);
+    func_800EFCD8(sp4C, arg1, arg2);
+    sp4C[1] = 15.0f;
+    ml_vec3f_add(sp40, sp4C);
+    temp_v0 = _fxdlsmoke_entrypoint_0(sp40);
+    func_800BA930(temp_v0, sp34[0], sp34[1], sp34[2], sp34[0], sp34[1], sp34[2]);
+    func_800BA450((s32)temp_v0, 0, 0, 0, 0, 0, 0);
+    func_800BA7C4(temp_v0, 0.2f, 0.2f);
+    func_800BA7FC(temp_v0, 0.7f, 0.75f);
+    func_800BA8F8(temp_v0, 0.6f, 0.7f);
+    func_800BA5BC(temp_v0, 19.0f, 19.0f);
+    func_800BA22C(temp_v0, 1);
 }
 
-void badust_entrypoint_5(PlayerState *player, f32 yaw, f32 speed)
+void badust_entrypoint_5(PlayerState* arg0, f32 arg1, f32 arg2)
 {
-    f32 velocity[3];
-    f32 pos[3];
+    f32 sp2C[3];
+    f32 sp20[3];
 
-    speed *= 0.51f;
-    player_getCoords(player, pos);
-    pos[1] += 2.0f;
-    func_800EFCD8(velocity, yaw, speed);
-    velocity[1] = 50.0f;
-    badust_entrypoint_2(player, pos, velocity, 0.1f, 0.8f, 1.0f);
+    arg2 *= 0.51f;
+    player_getCoords(arg0, sp20);
+    sp20[1] += 2.0f;
+    func_800EFCD8(sp2C, arg1, arg2);
+    sp2C[1] = 50.0f;
+    badust_entrypoint_2(arg0, sp20, sp2C, 0.1f, 0.8f, 1.0f);
 }
 
-void badust_entrypoint_6(PlayerState *player, f32 y_offset, f32 yaw, f32 speed, f32 velocity_y)
+void badust_entrypoint_6(PlayerState* arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
 {
-    f32 velocity[3];
-    f32 pos[3];
-    speed *= 0.51f;
-    player_getCoords(player, pos);
-    pos[1] += 12.0f + y_offset;
-    func_800EFCD8(velocity, yaw, speed);
-    velocity[1] = velocity_y;
-    badust_entrypoint_2(player, pos, velocity, 0.1f, 0.8f, 0.7f);
+    f32 sp2C[3];
+    f32 sp20[3];
+
+    arg3 *= 0.51f;
+    player_getCoords(arg0, sp20);
+    sp20[1] += 12.0f + arg1;
+    func_800EFCD8(&sp2C, arg2, arg3);
+    sp2C[1] = arg4;
+    badust_entrypoint_2(arg0, sp20, sp2C, 0.1f, 0.8f, 0.7f);
 }
 
-void badust_entrypoint_7(PlayerState *player)
+void badust_entrypoint_7(PlayerState* arg0)
 {
-    f32 velocity[3];
-    f32 pos[3];
-    f32 offset[3];
-    f32 side_yaw;
-    player_getCoords(player, pos);
-    pos[1] += 20.0f;
-    ((u8 *) *(void **) ((u8 *) player + 0x5C))[8]++;
-    if (((u8 *) *(void **) ((u8 *) player + 0x5C))[8] > 2)
-        ((u8 *) *(void **) ((u8 *) player + 0x5C))[8] = 0;
-    if (((u8 *) *(void **) ((u8 *) player + 0x5C))[8]) {
-        side_yaw = ml_normalizeAngle_f(yaw_get(player) + rand_fBounded(70.0f, 90.0f));
-        func_800EFCD8(offset, side_yaw, rand_f() * 15.0f + 20.0f);
-        offset[1] = 0.0f;
+    f32 sp5C[3];
+    f32 sp50[3];
+    f32 sp44[3];
+    f32 sp40;
+
+    player_getCoords(arg0, sp50);
+    sp50[1] += 20.0f;
+    arg0->dust->unk8 = (arg0->dust->unk8 + 1);
+    if (arg0->dust->unk8 >= 3)
+    {
+        arg0->dust->unk8 = 0U;
     }
-    switch (((u8 *) *(void **) ((u8 *) player + 0x5C))[8]) {
-        case 0:
-            break;
-        case 1:
-            ml_vec3f_apply_scale(offset, -1.0f);
-            ml_vec3f_add(pos, offset);
-            break;
-        case 2:
-            ml_vec3f_add(pos, offset);
-            break;
+    if (arg0->dust->unk8 != 0)
+    {
+        sp40 = ml_normalizeAngle_f(yaw_get(arg0) + rand_fBounded(70.0f, 90.0f));
+        func_800EFCD8(sp44, sp40, (rand_f() * 15.0f) + 20.0f);
+        sp44[1] = 0.0f;
     }
-    func_800EFCD8(velocity, yaw_get(player), 40.0f);
-    velocity[1] = rand_fBounded(50.0f, 90.0f);
-    badust_entrypoint_2(player, pos, velocity, rand_fBounded(0.4f, 0.5f),
-                        rand_fBounded(0.7f, 0.9f), rand_fBounded(0.8f, 1.3f));
+    switch (arg0->dust->unk8)
+    {
+    case 0:
+        break;
+    case 1:
+        ml_vec3f_apply_scale(sp44, -1.0f);
+        ml_vec3f_add(sp50, sp44);
+        break;
+    case 2:
+        ml_vec3f_add(sp50, sp44);
+        break;
+    }
+    func_800EFCD8(sp5C, yaw_get(arg0), 40.0f);
+    sp5C[1] = rand_fBounded(50.0f, 90.0f);
+    badust_entrypoint_2(arg0, sp50, sp5C, rand_fBounded(0.4f, 0.5f), rand_fBounded(0.7f, 0.9f), rand_fBounded(0.8f, 1.3f));
 }
 
-void badust_entrypoint_8(s32 player)
+void badust_entrypoint_8(PlayerState* arg0)
 {
-    f32 angle;
+    f32 var_f20;
 
-    for (angle = 0.0f; angle < 360.0f; angle += 45.0f) {
-        badust_entrypoint_5(player, angle, 230.0f);
-    }
-}
-
-void badust_entrypoint_9(PlayerState *player)
-{
-    switch (*(s32 *) (*(u8 **) ((u8 *) player + 0x5C) + 4)) {
-        case 0:
-            badust_entrypoint_4(player, func_8009BB18(player) - 20.0f, 40.0f);
-            break;
-        case 1:
-            badust_entrypoint_4(player, func_8009BB18(player) + 20.0f, 40.0f);
-            break;
-        case 2:
-            badust_entrypoint_4(player, func_8009BB18(player), 30.0f);
-    }
-    (*(s32 *) (*(u8 **) ((u8 *) player + 0x5C) + 4))++;
-    if (*(s32 *) (*(u8 **) ((u8 *) player + 0x5C) + 4) >= 3) {
-        *(s32 *) (*(u8 **) ((u8 *) player + 0x5C) + 4) = 0;
+    var_f20 = 0.0f;
+    while (var_f20 < 360.0f)
+    {
+        badust_entrypoint_5(arg0, var_f20, 230.0f);
+        var_f20 += 45.0f;
     }
 }
 
-// Landing ring: two rings of 6 puffs, the second rotated by 30 degrees.
-void badust_entrypoint_10(PlayerState *player, f32 y_offset)
+void badust_entrypoint_9(PlayerState* arg0)
 {
-    f32 angle;
-    for (angle = 0.0f; angle < 359.0f; angle += 60.0f)
-        badust_entrypoint_6(player, y_offset, angle, 730.0f, 100.0f);
-    for (angle = 0.0f; angle < 359.0f; angle += 60.0f)
-        badust_entrypoint_6(player, y_offset, ml_normalizeAngle_f(angle + 30.0f), 430.0f, 40.0f);
-}
-
-void badust_entrypoint_11(u8 *player)
-{
-    *(s32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x5C) + 4) = 0;
-    *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x5C) + 8) = 0;
-    *(s32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x5C) + 0) = 0;
-    badust_entrypoint_12(player, 1);
-}
-
-void badust_entrypoint_12(player, mode) PlayerState *player;
-s32 mode;
-{
-    ((DustPlayer *) player)->dust->mode = mode;
-    switch (mode) {
-        case 2:
-            func_8009ADF0(player, 3, 1);
-            ((DustPlayer *) player)->dust->unk_9 = 0;
-            _batimer_set(player, 8, 0.01f);
-            break;
-        case 3:
-            func_8009ADF0(player, 3, 1);
-            break;
-        case 1:
-            func_8009ADF0(player, 3, 0);
+    switch (arg0->dust->unk4)
+    {
+    case 0:
+        badust_entrypoint_4(arg0, func_8009BB18(arg0) - 20.0f, 40.0f);
+        break;
+    case 1:
+        badust_entrypoint_4(arg0, func_8009BB18(arg0) + 20.0f, 40.0f);
+        break;
+    case 2:
+        badust_entrypoint_4(arg0, func_8009BB18(arg0), 30.0f);
+        break;
+    }
+    arg0->dust->unk4++;
+    if (arg0->dust->unk4 >= 3)
+    {
+        arg0->dust->unk4 = 0;
     }
 }
 
-void badust_entrypoint_13(u8 *player)
+void badust_entrypoint_10(PlayerState* arg0, f32 arg1)
 {
-    s32 mode;
+    f32 var_f20;
 
-    mode = **(s32 **) ((s8 *) player + 0x5C);
-    switch (mode) {
-        case 2:
-            func_80800010_badust();
-            return;
-        case 3:
-            func_80800008_badust();
+    var_f20 = 0.0f;
+    while (var_f20 < 359.0f)
+    {
+        badust_entrypoint_6(arg0, arg1, var_f20, 730.0f, 100.0f);
+        var_f20 += 60.0f;
+    }
+    var_f20 = 0.0f;
+    while (var_f20 < 359.0f)
+    {
+        badust_entrypoint_6(arg0, arg1, ml_normalizeAngle_f(var_f20 + 30.0f), 430.0f, 40.0f);
+        var_f20 += 60.0f;
     }
 }
 
-// TU-NOTE: the overlay .data is defined here in C; values are taken from the ROM.
-u32 D_80800CB0_badust[4] = {0xFF, 0xFF, 0xFE, 0x0};
+void badust_entrypoint_11(PlayerState* arg0)
+{
+    arg0->dust->unk4 = 0;
+    arg0->dust->unk8 = 0;
+    arg0->dust->unk0 = 0;
+    badust_entrypoint_12(arg0, 1);
+}
+
+void badust_entrypoint_12(PlayerState* arg0, s32 arg1)
+{
+    arg0->dust->unk0 = arg1;
+    switch (arg1)
+    {
+    case 2:
+        func_8009ADF0(arg0, 3, 1);
+        arg0->dust->unk9 = 0;
+        _batimer_set(arg0, 8, 0.01f);
+        return;
+    case 3:
+        func_8009ADF0(arg0, 3, 1);
+        return;
+    case 1:
+        func_8009ADF0(arg0, 3, 0);
+        return;
+    }
+}
+
+void badust_entrypoint_13(PlayerState* arg0)
+{
+
+    switch (arg0->dust->unk0)
+    {
+    case 2:
+        func_80800010_badust(arg0);
+        return;
+    case 3:
+        func_80800008_badust((s32)arg0);
+        return;
+    }
+}

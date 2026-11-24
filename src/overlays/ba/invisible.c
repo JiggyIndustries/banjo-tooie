@@ -1,321 +1,298 @@
-// Probably the player invisibility effect: two fade channels with fade in/out states, alpha
-// that rises with movement, a timer and on/off sounds; plus a sort of players by distance.
-#include "common.h"
-#include "playerstate.h"
-#include "yaw.h"
+#include "ba/invisible.h"
 
-typedef struct {
-    u8 pad0[0x30];
-} InvisiblePart;
-typedef struct {
-    u8 pad0[0x1C];
-    InvisiblePart unk1C[2];
-} InvisibleState;
-typedef struct {
-    u8 pad0[0xA8];
-    InvisibleState *unkA8;
-} InvisiblePlayerView;
+void func_808001BC_bainvisible(PlayerState* self);
 
-void bainvisible_entrypoint_1(void *player, f32 max_speed, f32 max_turn_rate);
-
-extern void bastatetimer_clear(InvisiblePlayerView *, s32);
-extern void bastatetimer_set(InvisiblePlayerView *, s32, f32);
-extern f32 time_getDelta(void);
-extern void func_8009BC08(PlayerState *, f32 *);
-extern f32 func_800EFC7C(f32 *, f32 *);
-extern void func_8009DBF0(PlayerState *, s32, f32);
-extern f32 func_800EFB8C(f32 *, f32 *);
-extern f32 ml_absNormalizeAngle_f(f32);
-extern f32 mlAbsF(f32);
-extern f32 func_800F214C(f32, f32);
-void func_808001BC_bainvisible();
-
-// Sets a part's state: 0 visible, 1 fading in, 2 start delay, 3 invisible, 4 forced alpha.
-void func_80800000_bainvisible(player, part, new_state) PlayerState *player;
-u8 *part;
-s32 new_state;
+void func_80800000_bainvisible(PlayerState* self, BaInvisibleFade* fade, s32 state)
 {
-    u8 *main_part;
-    u8 *second_part;
-    part[0] = new_state;
-    second_part = *(u8 **) ((u8 *) player + 0xA8) + 0x4C;
-    main_part = *(u8 **) ((u8 *) player + 0xA8) + 0x1C;
-    switch (new_state) {
-        case 0:
-            if (!main_part[0] && !second_part[0])
-                func_8009ADF0(player, 0xC, 0);
-            break;
-        case 2:
-            if (!func_8009AD78(player, 0xC)) {
-                func_8009ADF0(player, 0xC, 1);
-                bainvisible_entrypoint_1(player, 750.0f, 135.0f);
-                func_8009BC08(player, *(f32 **) ((u8 *) player + 0xA8));
-                *(f32 *) (*(u8 **) ((u8 *) player + 0xA8) + 0xC) = yaw_get(player);
-                second_part[0x1C] = 0;
-                *(f32 *) (second_part + 0xC) = 1.0f;
-                *(f32 *) (second_part + 4) = 0.67f;
-                main_part[0x1C] = 0;
-                *(f32 *) (main_part + 0xC) = 1.0f;
-                *(f32 *) (main_part + 4) = 0.67f;
-                *(f32 *) (*(u8 **) ((u8 *) player + 0xA8) + 0x10) = 0.0f;
-                func_808001BC_bainvisible(player);
-            }
-            break;
-        case 3:
-            if (part == main_part)
-                func_8009DBF0(player, 0x65E, 1.0f);
-            break;
-        case 4:
-            if (!func_8009AD78(player, 0xC)) {
-                func_8009ADF0(player, 0xC, 1);
-                *(f32 *) (second_part + 0xC) = 1.0f;
-                *(f32 *) (main_part + 0xC) = 1.0f;
-            }
-            *(f32 *) (part + 0x24) = *(f32 *) (part + 0xC);
-            *(f32 *) (part + 0x28) = 0.0f;
-            break;
-        case 1:
-            part[0x1C] = 0;
-            *(f32 *) (part + 8) = 1.0f;
+    BaInvisibleFade* fade0;
+    BaInvisibleFade* fade1;
+
+    fade->state = state;
+    fade1 = &self->invisible->fade[1];
+    fade0 = &self->invisible->fade[0];
+    switch (state)
+    {
+    case 0:
+        if (fade0->state == 0 && fade1->state == 0)
+        {
+            func_8009ADF0(self, 0xC, 0);
+        }
+        break;
+    case 2:
+        if (!func_8009AD78(self, 0xC))
+        {
+            func_8009ADF0(self, 0xC, 1);
+            bainvisible_entrypoint_1(self, 750.0f, 135.0f);
+            func_8009BC08(self, self->invisible->unk0);
+            self->invisible->unkC = yaw_get(self);
+            fade1->unk1C = 0;
+            fade1->unkC = 1.0f;
+            fade1->unk4 = 0.67f;
+            fade0->unk1C = 0;
+            fade0->unkC = 1.0f;
+            fade0->unk4 = 0.67f;
+            self->invisible->unk10 = 0.0f;
+            func_808001BC_bainvisible(self);
+        }
+        break;
+    case 3:
+        if (fade == fade0)
+        {
+            func_8009DBF0(self, 0x65E, 1.0f);
+        }
+        break;
+    case 4:
+        if (!func_8009AD78(self, 0xC))
+        {
+            func_8009ADF0(self, 0xC, 1);
+            fade1->unkC = 1.0f;
+            fade0->unkC = 1.0f;
+        }
+        fade->unk24 = fade->unkC;
+        fade->unk28 = 0.0f;
+        break;
+    case 1:
+        fade->unk1C = 0;
+        fade->unk8 = 1.0f;
+        break;
     }
 }
 
-// While invisible, raises the target alpha with movement speed and turn rate.
-void func_808001BC_bainvisible(player) u8 *player;
+void func_808001BC_bainvisible(PlayerState* self)
 {
-    u8 *part;
-    f32 speed_frac;
-    f32 turn_frac;
-    f32 inv_dt;
-    f32 pos[3];
+    BaInvisibleFade* fade;
+    f32 speed;
+    f32 turn;
+    f32 scale;
+    f32 sp44[3];
     f32 yaw;
-    f32 activity;
-    f32 max_turn_rate;
-    s32 offset;
-    u8 *part_iter;
+    f32 alpha;
+    s32 i;
 
-    part = *(u8 **) (player + 0xA8) + 0x1C;
-    inv_dt = 1.0f / time_getDelta();
-    func_8009BC08(player, &pos);
-    speed_frac = func_800EFB8C(&pos, *(f32 **) (player + 0xA8)) * inv_dt;
-    ml_vec3f_copy(*(f32 **) (player + 0xA8), &pos);
-    turn_frac = *(f32 *) (*(u8 **) (player + 0xA8) + 0x14);
-    if (turn_frac < speed_frac) {
-        speed_frac = 1.0f;
-    } else {
-        speed_frac /= turn_frac;
+    fade = self->invisible->fade;
+    scale = 1.0f / time_getDelta();
+    func_8009BC08(self, sp44);
+    speed = func_800EFB8C(sp44, self->invisible->unk0) * scale;
+    ml_vec3f_copy(self->invisible->unk0, sp44);
+    if (self->invisible->unk14 < speed)
+    {
+        speed = 1.0f;
     }
-    yaw = yaw_get(player);
-    turn_frac = mlAbsF(ml_absNormalizeAngle_f(yaw - *(f32 *) (*(u8 **) (player + 0xA8) + 0xC)));
-    *(f32 *) (*(u8 **) (player + 0xA8) + 0xC) = yaw;
-    activity = turn_frac * inv_dt;
-    max_turn_rate = *(f32 *) (*(u8 **) (player + 0xA8) + 0x18);
-    turn_frac = max_turn_rate < activity ? 1.0f : activity / max_turn_rate;
-    *(f32 *) (*(u8 **) (player + 0xA8) + 0x10) = turn_frac < speed_frac ? speed_frac : turn_frac;
-    activity = turn_frac < speed_frac ? speed_frac : turn_frac;
-    if (part[0] == 3) {
-        *(f32 *) (part + 8) = 0.255f * activity + 0.07499999553f;
+    else
+    {
+        speed = speed / self->invisible->unk14;
     }
-    if (part[0x30] == 3) {
-        *(f32 *) (part + 0x38) = 0.1999999881f * activity + 0.3999999762f;
+    yaw = yaw_get(self);
+    turn = mlAbsF(ml_absNormalizeAngle_f(yaw - self->invisible->unkC)) * scale;
+    self->invisible->unkC = yaw;
+    if (self->invisible->unk18 < turn)
+    {
+        turn = 1.0f;
     }
-    part_iter = part;
-    offset = 0;
-    do {
-        if (part_iter[0x1C]) {
-            if (*(f32 *) (part_iter + 8) < *(f32 *) (part_iter + 0x10)) {
-                *(f32 *) (part_iter + 8) = *(f32 *) (part_iter + 0x10);
+    else
+    {
+        turn = turn / self->invisible->unk18;
+    }
+    self->invisible->unk10 = (turn < speed) ? speed : turn;
+    alpha = (turn < speed) ? speed : turn;
+    if (fade[0].state == 3)
+    {
+        fade[0].unk8 = 0.255f * alpha + 0.074999996f;
+    }
+    if (fade[1].state == 3)
+    {
+        fade[1].unk8 = 0.19999999f * alpha + 0.39999998f;
+    }
+    for (i = 0; i < 2; i++)
+    {
+        if (fade[i].unk1C)
+        {
+            if (fade[i].unk8 < fade[i].unk10)
+            {
+                fade[i].unk8 = fade[i].unk10;
             }
-            if (*(f32 *) (part_iter + 0x14) < *(f32 *) (part_iter + 8)) {
-                *(f32 *) (part_iter + 8) = *(f32 *) (part_iter + 0x14);
+            if (fade[i].unk14 < fade[i].unk8)
+            {
+                fade[i].unk8 = fade[i].unk14;
             }
         }
-        offset += 0x30;
-        part_iter += 0x30;
-    } while (offset != 0x60);
-    // Matching: empty block needed for the match.
-    if (part) {
     }
 }
 
-// Eases the alpha toward its target; true once close enough.
-s32 func_808003AC_bainvisible(part)
-f32 *part;
+s32 func_808003AC_bainvisible(BaInvisibleFade* fade)
 {
     f32 diff;
 
-    diff = part[2] - part[3];
-    part[3] += diff * 0.25f;
+    diff = fade->unk8 - fade->unkC;
+    fade->unkC += diff * 0.25f;
     return func_800F214C(diff, 0.01f) == 0.0f;
 }
 
-// State size.
 s32 bainvisible_entrypoint_0()
 {
     return 0x7C;
 }
 
-// Sets the speed and turn rate at which the alpha is fully raised.
-void bainvisible_entrypoint_1(void *player, f32 max_speed, f32 max_turn_rate)
+void bainvisible_entrypoint_1(PlayerState* self, f32 arg1, f32 arg2)
 {
-    *(f32 *) ((u8 *) *(void **) ((u8 *) player + 0xA8) + 0x14) = max_speed;
-    *(f32 *) ((u8 *) *(void **) ((u8 *) player + 0xA8) + 0x18) = max_turn_rate;
+    self->invisible->unk14 = arg1;
+    self->invisible->unk18 = arg2;
 }
 
-// Current alpha of a part.
-f32 bainvisible_entrypoint_2(u8 *player, s32 part_index)
+f32 bainvisible_entrypoint_2(PlayerState* self, s32 index)
 {
-    return *(f32 *) ((s8 *) (*(s32 *) ((s8 *) player + 0xA8) + (part_index * 0x30)) + 0x28);
+    return self->invisible->fade[index].unkC;
 }
 
-// Fades both parts in and clears the timer.
-void bainvisible_entrypoint_3(InvisiblePlayerView *player)
+void bainvisible_entrypoint_3(PlayerState* self)
 {
-    InvisiblePart *part;
+    BaInvisibleFade* fade;
 
-    part = &player->unkA8->unk1C[0];
-    func_80800000_bainvisible(player, part, 1);
-    func_80800000_bainvisible(player, ++part, 1);
-    bastatetimer_clear(player, 9);
+    fade = self->invisible->fade;
+    func_80800000_bainvisible(self, fade, 1);
+    fade++;
+    func_80800000_bainvisible(self, fade, 1);
+    bastatetimer_clear(self, BA_STATE_TIMER_ID_9_UNKNOWN);
 }
 
-// Makes both parts visible and clears the timer.
-void bainvisible_entrypoint_4(InvisiblePlayerView *player)
+void bainvisible_entrypoint_4(PlayerState* self)
 {
-    InvisiblePart *part;
+    BaInvisibleFade* fade;
 
-    part = &player->unkA8->unk1C[0];
-    func_80800000_bainvisible(player, part, 0);
-    func_80800000_bainvisible(player, ++part, 0);
-    bastatetimer_clear(player, 9);
+    fade = self->invisible->fade;
+    func_80800000_bainvisible(self, fade, 0);
+    fade++;
+    func_80800000_bainvisible(self, fade, 0);
+    bastatetimer_clear(self, BA_STATE_TIMER_ID_9_UNKNOWN);
 }
 
-// Turns both parts invisible and starts the timer.
-void bainvisible_entrypoint_5(InvisiblePlayerView *player, f32 duration)
+void bainvisible_entrypoint_5(PlayerState* self, f32 duration)
 {
-    InvisiblePart *part;
+    BaInvisibleFade* fade;
 
-    part = &player->unkA8->unk1C[0];
-    func_80800000_bainvisible(player, part, 2);
-    func_80800000_bainvisible(player, ++part, 2);
-    bastatetimer_set(player, 9, duration);
+    fade = self->invisible->fade;
+    func_80800000_bainvisible(self, fade, 2);
+    fade++;
+    func_80800000_bainvisible(self, fade, 2);
+    bastatetimer_set(self, BA_STATE_TIMER_ID_9_UNKNOWN, duration);
 }
 
-// Per-frame update of both parts.
-void bainvisible_entrypoint_6(void *player)
+void bainvisible_entrypoint_6(PlayerState* self)
 {
-    s32 offset;
-    u8 *part;
-    f32 progress;
+    BaInvisibleFade* fade;
+    s32 i;
+    f32 t;
 
-    if (*(*(u8 **) ((u8 *) player + 0xA8) + 0x1C) == 3) {
-        func_808001BC_bainvisible();
+    if (self->invisible->fade[0].state == 3)
+    {
+        func_808001BC_bainvisible(self);
     }
-    for (offset = 0; offset != 0x60; offset += 0x30) {
-        part = *(u8 **) ((u8 *) player + 0xA8) + offset + 0x1C;
-        switch (*part) {
-            case 2:
-                *(f32 *) (part + 4) -= time_getDelta();
-                if (*(f32 *) (part + 4) < 0.0f) {
-                    func_80800000_bainvisible(player, part, 3);
+    for (i = 0; i < 2; i++)
+    {
+        fade = &self->invisible->fade[i];
+        switch (fade->state)
+        {
+        case 2:
+            fade->unk4 -= time_getDelta();
+            if (fade->unk4 < 0.0f)
+            {
+                func_80800000_bainvisible(self, fade, 3);
+            }
+            break;
+        case 3:
+            func_808003AC_bainvisible(fade);
+            if (bastatetimer_isDone(self, BA_STATE_TIMER_ID_9_UNKNOWN))
+            {
+                func_80800000_bainvisible(self, fade, 1);
+                func_8009DBF0(self, 0x65D, 1.0f);
+            }
+            if (fade->unk1C)
+            {
+                fade->unk18 -= time_getDelta();
+                if (fade->unk18 <= 0.0f)
+                {
+                    fade->unk1C = 0;
                 }
-                break;
-            case 3:
-                func_808003AC_bainvisible(part);
-                if (bastatetimer_isDone(player, 9)) {
-                    func_80800000_bainvisible(player, part, 1);
-                    func_8009DBF0(player, 0x65D, 1.0f);
-                }
-                if (part[0x1C]) {
-                    *(f32 *) (part + 0x18) -= time_getDelta();
-                    if (*(f32 *) (part + 0x18) <= 0.0f) {
-                        part[0x1C] = 0;
-                    }
-                }
-                break;
-            case 4:
-                *(f32 *) (part + 0x28) += time_getDelta();
-                progress = *(f32 *) (part + 0x28) < *(f32 *) (part + 0x2C)
-                              ? *(f32 *) (part + 0x28) / *(f32 *) (part + 0x2C)
-                              : 1.0f;
-                *(f32 *) (part + 0xC) =
-                    (*(f32 *) (part + 0x20) - *(f32 *) (part + 0x24)) * progress +
-                    *(f32 *) (part + 0x24);
-                break;
-            case 1:
-                if (func_808003AC_bainvisible(part)) {
-                    func_80800000_bainvisible(player, part, 0);
-                }
+            }
+            break;
+        case 4:
+            fade->unk28 += time_getDelta();
+            t = (fade->unk28 < fade->unk2C) ? fade->unk28 / fade->unk2C : 1.0f;
+            fade->unkC = fade->unk24 + (fade->unk20 - fade->unk24) * t;
+            break;
+        case 1:
+            if (func_808003AC_bainvisible(fade))
+            {
+                func_80800000_bainvisible(self, fade, 0);
+            }
+            break;
         }
     }
 }
 
-// Sets the alpha limits of the selected parts, with an optional duration.
-void bainvisible_entrypoint_7(u8 *player, s32 part_mask, f32 min_alpha, f32 max_alpha, f32 duration)
+void bainvisible_entrypoint_7(PlayerState* self, s32 mask, f32 min, f32 max, f32 duration)
 {
-    int limit_active;
-    u8 *state;
-    if (duration != 0.0f) {
-        limit_active = 1;
-    } else {
-        limit_active = 0;
+    BaInvisibleFade* fade;
+    s32 active;
+
+    active = (duration != 0.0f) ? TRUE : FALSE;
+    if (mask & 1)
+    {
+        fade = &self->invisible->fade[0];
+        fade->unk1C = active;
+        fade->unk18 = duration;
+        fade->unk10 = min;
+        fade->unk14 = max;
     }
-    if (part_mask & 1) {
-        state = *(u8 **) (player + 0xA8);
-        state[0x38] = limit_active;
-        *(f32 *) (state + 0x34) = duration;
-        *(f32 *) (state + 0x2C) = min_alpha;
-        state += 0x1C;
-        *(f32 *) (state + 0x14) = max_alpha;
-    }
-    if (part_mask & 2) {
-        state = *(u8 **) (player + 0xA8);
-        state[0x68] = limit_active;
-        *(f32 *) (state + 0x64) = duration;
-        *(f32 *) (state + 0x5C) = min_alpha;
-        state += 0x4C;
-        *(f32 *) (state + 0x14) = max_alpha;
+    if (mask & 2)
+    {
+        fade = &self->invisible->fade[1];
+        fade->unk1C = active;
+        fade->unk18 = duration;
+        fade->unk10 = min;
+        fade->unk14 = max;
     }
 }
 
-// Forces a part to an alpha over a duration.
-int func_808007CC_bainvisible(f32 player[3], f32 part[3], f32 alpha, f32 duration)
+void func_808007CC_bainvisible(PlayerState* self, BaInvisibleFade* fade, f32 target, f32 duration)
 {
-    func_80800000_bainvisible(player, part, 4);
-    part[8] = alpha;
-    part[11] = duration;
+    func_80800000_bainvisible(self, fade, 4);
+    fade->unk20 = target;
+    fade->unk2C = duration;
 }
 
-int bainvisible_entrypoint_8(Actor *player, s32 part_mask, f32 alpha, f32 duration)
+void bainvisible_entrypoint_8(PlayerState* self, s32 mask, f32 target, f32 duration)
 {
-    if (part_mask & 1) {
-        func_808007CC_bainvisible(player, *(s32 *) ((char *) player + 0xA8) + 0x1C, alpha,
-                                  duration);
+    if (mask & 1)
+    {
+        func_808007CC_bainvisible(self, &self->invisible->fade[0], target, duration);
     }
-    if (part_mask & 2) {
-        func_808007CC_bainvisible(player, *(s32 *) ((char *) player + 0xA8) + 0x4C, alpha,
-                                  duration);
+    if (mask & 2)
+    {
+        func_808007CC_bainvisible(self, &self->invisible->fade[1], target, duration);
     }
 }
 
-// Sorts the players by distance to a point, farthest first.
-void bainvisible_entrypoint_9(PlayerState **players, s32 count, f32 *point)
+void bainvisible_entrypoint_9(PlayerState** list, s32 count, f32 pos[3])
 {
-    f32 pos[3];
+    f32 sp7C[3];
     f32 dist[8];
-    f32 d;
-    PlayerState *current;
     s32 i;
     s32 j;
-    for (i = 0; i < count; i++) {
-        func_8009BC08(players[i], pos);
-        d = func_800EFC7C(pos, point);
-        current = players[i];
-        for (j = i; j > 0 && dist[j - 1] < d; j--) {
-            players[j] = players[j - 1];
+    PlayerState* player;
+    f32 d;
+
+    for (i = 0; i < count; i++)
+    {
+        func_8009BC08(list[i], sp7C);
+        d = func_800EFC7C(sp7C, pos);
+        player = list[i];
+        for (j = i; j > 0 && dist[j - 1] < d; j--)
+        {
+            list[j] = list[j - 1];
             dist[j] = dist[j - 1];
         }
-        players[j] = current;
+        list[j] = player;
         dist[j] = d;
     }
 }

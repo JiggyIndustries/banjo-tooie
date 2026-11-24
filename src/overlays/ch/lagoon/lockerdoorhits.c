@@ -1,148 +1,93 @@
-// Davy Jones' Locker puzzle in JRL: on spawn it picks a random correct locker and nameplates;
-// hitting the right door sets a flag, hides the door and plays particles and a sound.
-#include "common.h"
+#include "ch/lagoon/lockerdoorhits.h"
 
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
-extern s32 D_808003A0_chlagoonlockerdoorhits[];
-extern u8 D_808003CC_chlagoonlockerdoorhits[];
-extern u8 D_80800430_chlagoonlockerdoorhits[];
-extern u16 D_808003E4_chlagoonlockerdoorhits[];
-extern int D_8080045C_chlagoonlockerdoorhits[];
-extern s16 D_808003F8_chlagoonlockerdoorhits[];
-void func_808001B0_chlagoonlockerdoorhits();
-void func_8080022C_chlagoonlockerdoorhits();
+void func_808001B0_chlagoonlockerdoorhits(void);
+void func_8080022C_chlagoonlockerdoorhits(Actor* arg0);
 
-// Positions the door from a table of offsets around (8500, -8000, -8200); hides it once opened.
-void func_80800000_chlagoonlockerdoorhits(u8 *actor)
+void func_80800000_chlagoonlockerdoorhits(Actor* arg0);
+s32 func_8080010C_chlagoonlockerdoorhits(Actor* arg0, s32 msg, s32 arg2);
+
+s32 D_808003A0_chlagoonlockerdoorhits[11] = {0x1910001D, 0x8FB0014, 0x2D0190, 0x258001B, 0xFCE0FDA8, 0x2201B3, 0x1CC01B3, 0x1B3001E,
+    0x320046, 0xD004B, 0x191A0000};
+u32 D_808003CC_chlagoonlockerdoorhits[6] = {0x130413, 0x1B000A, 0xE60016, 0x7FF80001, 0x4E209C4, 0};
+u16 D_808003E4_chlagoonlockerdoorhits[10] = {0x8E4, 0x8E5, 0x8E6, 0x8E7, 0x8E8, 0x8E9, 0x8EA, 0x8EB, 0x8EC, 0};
+s16 D_808003F8_chlagoonlockerdoorhits[28] = {17, 0, 25, 5, 0, 10, -13, -3, 9, -31, -11, 10, -23, -11, -11, -5, -6, -3, 6, -4,
+    -9, 21, -4, -8, 0, -10, -27, 0};
+u8 D_80800430_chlagoonlockerdoorhits[44] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0xA, 0xB, 0xC, 0xD, 0xE, 4, 1, 7, 3, 8, 2, 0xB, 5, 0xA,
+    6, 0xD, 9, 0xE, 0xC, 2, 8, 0xB, 4, 0xA, 1, 0xD, 6, 0xE, 5, 3, 0xC, 9, 7, 0, 0};
+ActorData D_8080045C_chlagoonlockerdoorhits = {885, 1174, 0xFFFF, 1, NULL, func_80102EC0, func_80105834, func_8010A73C, 0, 0, 0.0f,
+    0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800000_chlagoonlockerdoorhits,
+    func_80107C2C, {{-32768, 11266}}, func_8080010C_chlagoonlockerdoorhits, 0, 0};
+
+void func_80800000_chlagoonlockerdoorhits(Actor* arg0)
 {
-    s32 door_idx;
-    u8 *pos_entry;
+    s32 idx = arg0->unk74_7 - 0x33;
+    s16* pos;
 
-    door_idx = ((u32) (u16) *(u16 *) ((s8 *) actor + 0x76) >> 7) - 0x33;
-    if ((flag_getValue(0x3A8) != 0) && ((flag_getMultipleValue(0x3A4, 4) + 0x32) ==
-                                        ((u32) (u16) *(u16 *) ((s8 *) actor + 0x76) >> 7))) {
-        actor_mark_delete(actor);
+    if (flag_getValue(FLAG_3A8_RANDOMISER_JRL_TO_HIDE_DAVY_JONES_LOCKER_DOOR) && (flag_getMultipleValue(FLAG_3A4_RANDOMISER_JRL_DAVY_LOCKER_1, 4) == arg0->unk74_7 - 0x32)) {
+        actor_mark_delete(arg0);
         return;
     }
-    pos_entry = (u8 *) (D_808003F8_chlagoonlockerdoorhits + door_idx * 3);
-    *(f32 *) ((s8 *) actor + 4) =
-        (f32) (((f32) *(s16 *) ((s8 *) pos_entry + 0) * 100.0f) + 8500.0f);
-    *(f32 *) ((s8 *) actor + 8) =
-        (f32) (((f32) *(s16 *) ((s8 *) pos_entry + 2) * 100.0f) + -8000.0f);
-    *(f32 *) ((s8 *) actor + 0xC) =
-        (f32) (((f32) *(s16 *) ((s8 *) pos_entry + 4) * 100.0f) + -8200.0f);
-    func_80103014(actor);
+    pos = &D_808003F8_chlagoonlockerdoorhits[idx * 3];
+    arg0->position[0] = pos[0] * 100.0f + 8500.0f;
+    arg0->position[1] = pos[1] * 100.0f + -8000.0f;
+    arg0->position[2] = pos[2] * 100.0f + -8200.0f;
+    func_80103014(arg0);
 }
 
-// Message 0x40: the right door was hit.
-s32 func_8080010C_chlagoonlockerdoorhits(Actor *actor, s32 message, s32 param_2)
+s32 func_8080010C_chlagoonlockerdoorhits(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (message == 0x40) {
-        flag_setValue(0x3A8, 1);
-        actor_mark_delete(actor);
-        func_800C4AF0(actor->position, D_808003CC_chlagoonlockerdoorhits);
-        func_800BABB8(0, actor->position, actor->position, actor->scale,
-                      D_808003A0_chlagoonlockerdoorhits);
+    if (msg == 0x40) {
+        flag_setValue(FLAG_3A8_RANDOMISER_JRL_TO_HIDE_DAVY_JONES_LOCKER_DOOR, TRUE);
+        actor_mark_delete(arg0);
+        func_800C4AF0(arg0->position, D_808003CC_chlagoonlockerdoorhits);
+        func_800BABB8(0, arg0->position, arg0->position, arg0->scale, D_808003A0_chlagoonlockerdoorhits);
         func_808001B0_chlagoonlockerdoorhits();
-        return 1;
-    } else if (message == 0x95) {
-        func_8080022C_chlagoonlockerdoorhits(actor);
-        return 1;
+        return TRUE;
     }
-    return 0;
+    if (msg == 0x95) {
+        func_8080022C_chlagoonlockerdoorhits(arg0);
+        return TRUE;
+    }
+    return FALSE;
 }
 
-// Shows or hides the map-model parts for the correct locker.
 void func_808001B0_chlagoonlockerdoorhits(void)
 {
-    s32 correct;
-    s32 visible;
+    s32 locker;
 
-    correct = flag_getMultipleValue(0x3A4, 4);
-    if (flag_getValue(0x3A8))
-        visible = 0;
-    else
-        visible = 1;
-    func_800BF744((correct * 2) + 9, visible);
-    if (flag_getValue(0x3A8))
-        visible = 0;
-    else
-        visible = 0xF;
-    func_800BF744((correct * 2) + 10, visible);
+    locker = flag_getMultipleValue(FLAG_3A4_RANDOMISER_JRL_DAVY_LOCKER_1, 4);
+    func_800BF744(locker * 2 + 9, flag_getValue(FLAG_3A8_RANDOMISER_JRL_TO_HIDE_DAVY_JONES_LOCKER_DOOR) ? 0 : 1);
+    func_800BF744(locker * 2 + 10, flag_getValue(FLAG_3A8_RANDOMISER_JRL_TO_HIDE_DAVY_JONES_LOCKER_DOOR) ? 0 : 0xF);
 }
 
-// Picks the correct locker and nameplates on first spawn, then sets up the map-model parts.
-void func_8080022C_chlagoonlockerdoorhits(actor) Actor *actor;
+void func_8080022C_chlagoonlockerdoorhits(Actor* arg0)
 {
-    s32 door_idx;
-    s32 correct;
+    s32 idx = arg0->unk74_7 - 0x33;
+    s32 locker;
     s32 i;
-    u8 *nameplates;
-    door_idx = actor->unk74_7 - 0x33;
-    correct = flag_getMultipleValue(0x3A4, 4);
-    if (!correct) {
-        while (!correct || correct >= 10) {
-            correct = rand_i() & 15;
-            flag_setMultipleValue(0x39F, rand_i() & 31, 5);
+    s32 offset;
+
+    locker = flag_getMultipleValue(FLAG_3A4_RANDOMISER_JRL_DAVY_LOCKER_1, 4);
+    if (locker == 0) {
+        while (locker == 0 || locker >= 10) {
+            locker = rand_i() & 0xF;
+            flag_setMultipleValue(FLAG_39F_RANDOMISER_JRL_LOCKER_NAMEPLATES_1, rand_i() & 0x1F, 5);
         }
-        flag_setMultipleValue(0x3A4, correct, 4);
+        flag_setMultipleValue(FLAG_3A4_RANDOMISER_JRL_DAVY_LOCKER_1, locker, 4);
     }
-    nameplates = D_80800430_chlagoonlockerdoorhits + flag_getMultipleValue(0x39F, 5);
+    offset = flag_getMultipleValue(FLAG_39F_RANDOMISER_JRL_LOCKER_NAMEPLATES_1, 5);
     for (i = 0; i < 9; i++) {
-        func_800BF744(i * 2 + 11, 1);
-        func_800BF744(i * 2 + 12, nameplates[i]);
+        func_800BF744(i * 2 + 0xB, 1);
+        func_800BF744(i * 2 + 0xC, D_80800430_chlagoonlockerdoorhits[offset + i]);
     }
     func_808001B0_chlagoonlockerdoorhits();
-    if (flag_getMultipleValue(0x3A4, 4) + 0x32 == (s32) actor->unk74_7)
-        actor_enableCollision(actor);
-    func_80103140(actor, D_808003E4_chlagoonlockerdoorhits[door_idx], 0);
+    if (flag_getMultipleValue(FLAG_3A4_RANDOMISER_JRL_DAVY_LOCKER_1, 4) == arg0->unk74_7 - 0x32) {
+        actor_enableCollision(arg0);
+    }
+    func_80103140(arg0, D_808003E4_chlagoonlockerdoorhits[idx], 0);
 }
 
-int chlagoonlockerdoorhits_entrypoint_0()
+ActorData* chlagoonlockerdoorhits_entrypoint_0()
 {
-    return (int) &D_8080045C_chlagoonlockerdoorhits;
+    return &D_8080045C_chlagoonlockerdoorhits;
 }
-
-// TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file and
-// IDO's assembler schedules them differently otherwise. Values are taken from the ROM.
-extern void func_80102EC0();
-extern void func_80105834();
-extern void func_8010A73C();
-extern void func_80108ED0();
-extern void func_80107C2C();
-s32 D_808003A0_chlagoonlockerdoorhits[11] = {0x1910001D, 0x8FB0014, 0x2D0190,  0x258001B,
-                                             -0x31F0258, 0x2201B3,  0x1CC01B3, 0x1B3001E,
-                                             0x320046,   0xD004B,   0x191A0000};
-u8 D_808003CC_chlagoonlockerdoorhits[24] = {0x0, 0x13, 0x4, 0x13, 0x0,  0x1B, 0x0, 0xA,
-                                            0x0, 0xE6, 0x0, 0x16, 0x7F, 0xF8, 0x0, 0x1,
-                                            0x4, 0xE2, 0x9, 0xC4, 0x0,  0x0,  0x0, 0x0};
-u16 D_808003E4_chlagoonlockerdoorhits[10] = {0x8E4, 0x8E5, 0x8E6, 0x8E7, 0x8E8,
-                                             0x8E9, 0x8EA, 0x8EB, 0x8EC, 0x0};
-s16 D_808003F8_chlagoonlockerdoorhits[28] = {
-    0x11, 0x0,  0x19, 0x5,  0x0, 0xA,  -0xD, -0x3, 0x9,  -0x1F, -0xB, 0xA,  -0x17, -0xB,
-    -0xB, -0x5, -0x6, -0x3, 0x6, -0x4, -0x9, 0x15, -0x4, -0x8,  0x0,  -0xA, -0x1B, 0x0};
-u8 D_80800430_chlagoonlockerdoorhits[44] = {0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xA, 0xB,
-                                            0xC, 0xD, 0xE, 0x4, 0x1, 0x7, 0x3, 0x8, 0x2, 0xB, 0x5,
-                                            0xA, 0x6, 0xD, 0x9, 0xE, 0xC, 0x2, 0x8, 0xB, 0x4, 0xA,
-                                            0x1, 0xD, 0x6, 0xE, 0x5, 0x3, 0xC, 0x9, 0x7, 0x0, 0x0};
-int D_8080045C_chlagoonlockerdoorhits[21] = {0x3750496,
-                                             -0xFFFF,
-                                             0x0,
-                                             (u32) func_80102EC0,
-                                             (u32) func_80105834,
-                                             (u32) func_8010A73C,
-                                             0x0,
-                                             0x0,
-                                             0x0,
-                                             0x800,
-                                             0x0,
-                                             (u32) func_80108ED0,
-                                             0x0,
-                                             (u32) func_80800000_chlagoonlockerdoorhits,
-                                             (u32) func_80107C2C,
-                                             -0x7FFFD3FE,
-                                             (u32) func_8080010C_chlagoonlockerdoorhits,
-                                             0x0,
-                                             0x0,
-                                             0x0,
-                                             0x0};

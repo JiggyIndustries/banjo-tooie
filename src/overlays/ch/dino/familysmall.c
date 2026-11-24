@@ -1,5 +1,3 @@
-// Small Styracosaurus child NPC: stays tiny until Mumbo casts the enlarge spell on it (mumbofx
-// charge, wobbling and bouncing growth, camera-shaking landing), then sets its "grown" flags.
 #include "common.h"
 
 extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
@@ -7,8 +5,6 @@ typedef union {
     s32 word;
     void *pointer;
 } DinoMessage30;
-extern u8 D_80800F10_chdinofamilysmall[];
-extern u16 D_80800E94_chdinofamilysmall[][4];
 extern void _gcdialogcamera_entrypoint_3(void *, f32);
 extern s32 _capod_entrypoint_14(void);
 extern f32 B_80800F94_chdinofamilysmall[];
@@ -17,7 +13,6 @@ extern void ml_vec3f_copy(f32 *, f32 *);
 extern void func_800DF500(f32, f32, f32);
 extern void func_800DE498(s32, f32 *, f32 *, f32, s32, void *);
 extern void *asset_load(s32);
-extern void *D_80800F20_chdinofamilysmall;
 extern f32 func_80103EAC(Actor *);
 extern f32 _sumumbofx_entrypoint_21(void *);
 extern f32 _sumumbofx_entrypoint_26(void *);
@@ -38,6 +33,50 @@ extern void _sumumbofx_entrypoint_18(void *, f32);
 extern void _sumumbofx_entrypoint_20(void *, f32);
 extern void _sumumbofx_entrypoint_24(void *, f32);
 void func_808008B4_chdinofamilysmall();
+extern void func_80105834();
+extern void func_80107C2C();
+extern u8 boot_thread_stack[];
+
+void func_80800090_chdinofamilysmall(Actor *actor);
+void func_80800C10_chdinofamilysmall(Actor *actor, s32 gfx);
+void func_80800000_chdinofamilysmall(Actor *actor);
+s32 func_80800AF4_chdinofamilysmall(Actor *actor, s32 msg, DinoMessage30 arg);
+
+f32 B_80800F70_chdinofamilysmall[12];
+f32 B_80800FA0_chdinofamilysmall[4];
+u32 D_80800E90_chdinofamilysmall[1] = {0x0};
+u16 D_80800E94_chdinofamilysmall[10][4] = {0x0,   0x0, 0x40A0, 0x0,    0x14D, 0x1,  0x40A0, 0x0,
+                                           0x14D, 0x1, 0x40A0, 0x0,    0x14D, 0x1,  0x40A0, 0x0,
+                                           0x14D, 0x1, 0x40A0, 0x0,    0x14D, 0x1,  0x40A0, 0x0,
+                                           0x14D, 0x1, 0x400C, 0xCCCD, 0x3F8, 0x41, 0x400C, 0xCCCD,
+                                           0x3F8, 0x1, 0x400C, 0xCCCD, 0x3F8, 0x1,  0x400C, 0xCCCD};
+static u32 D_80800E94_chdinofamilysmall_rest[1] = {0x3F80001};
+u8 D_80800EE8_chdinofamilysmall[20] = {0x0,  0x13, 0x4, 0x1D, 0x0, 0xA,  0x0,  0x80, 0x0, 0x16,
+                                       0x6D, 0x60, 0x0, 0x1,  0xB, 0xB8, 0x17, 0x70, 0x0, 0x0};
+u8 D_80800EFC_chdinofamilysmall[20] = {0x0,  0x13, 0x4, 0x1E, 0x0, 0xA,  0x1,  0x0,  0x0, 0x16,
+                                       0x6D, 0x60, 0x0, 0x1,  0xB, 0xB8, 0x17, 0x70, 0x0, 0x0};
+u8 D_80800F10_chdinofamilysmall[16] = {0x43, 0x48, 0x0, 0x0, 0x42, 0xC8, 0x0, 0x0,
+                                       0x43, 0x48, 0x0, 0x0, 0x42, 0xC8, 0x0, 0x0};
+void *D_80800F20_chdinofamilysmall = (void *) 0x012A0292;
+static u32 D_80800F20_chdinofamilysmall_rest[19] = {0x89A0002,
+                                                    (u32) &D_80800E90_chdinofamilysmall,
+                                                    (u32) func_80800090_chdinofamilysmall,
+                                                    (u32) func_80105834,
+                                                    (u32) func_80800C10_chdinofamilysmall,
+                                                    0x13880000,
+                                                    0x40000000,
+                                                    0x0,
+                                                    0x800100,
+                                                    0x0,
+                                                    0x0,
+                                                    0x0,
+                                                    (u32) func_80800000_chdinofamilysmall,
+                                                    (u32) func_80107C2C,
+                                                    (u32) ((u8 *) boot_thread_stack + 0xF26),
+                                                    (u32) func_80800AF4_chdinofamilysmall,
+                                                    0x0,
+                                                    0x0,
+                                                    0x0};
 
 void func_80800000_chdinofamilysmall(Actor *actor)
 {
@@ -277,9 +316,6 @@ s32 func_80800AF4_chdinofamilysmall(Actor *actor, s32 msg, DinoMessage30 arg)
     }
 }
 
-f32 B_80800F70_chdinofamilysmall[12];
-f32 B_80800FA0_chdinofamilysmall[4];
-
 void func_80800C10_chdinofamilysmall(Actor *actor, s32 gfx)
 {
     f32 *unk_0;
@@ -317,44 +353,7 @@ void func_80800C10_chdinofamilysmall(Actor *actor, s32 gfx)
     }
 }
 
-int chdinofamilysmall_entrypoint_0()
+ActorData* chdinofamilysmall_entrypoint_0()
 {
     return &D_80800F20_chdinofamilysmall;
 }
-
-extern void func_80105834();
-extern void func_80107C2C();
-extern u8 boot_thread_stack[];
-u32 D_80800E90_chdinofamilysmall[1] = {0x0};
-u16 D_80800E94_chdinofamilysmall[10][4] = {0x0,   0x0, 0x40A0, 0x0,    0x14D, 0x1,  0x40A0, 0x0,
-                                           0x14D, 0x1, 0x40A0, 0x0,    0x14D, 0x1,  0x40A0, 0x0,
-                                           0x14D, 0x1, 0x40A0, 0x0,    0x14D, 0x1,  0x40A0, 0x0,
-                                           0x14D, 0x1, 0x400C, 0xCCCD, 0x3F8, 0x41, 0x400C, 0xCCCD,
-                                           0x3F8, 0x1, 0x400C, 0xCCCD, 0x3F8, 0x1,  0x400C, 0xCCCD};
-static u32 D_80800E94_chdinofamilysmall_rest[1] = {0x3F80001};
-u8 D_80800EE8_chdinofamilysmall[20] = {0x0,  0x13, 0x4, 0x1D, 0x0, 0xA,  0x0,  0x80, 0x0, 0x16,
-                                       0x6D, 0x60, 0x0, 0x1,  0xB, 0xB8, 0x17, 0x70, 0x0, 0x0};
-u8 D_80800EFC_chdinofamilysmall[20] = {0x0,  0x13, 0x4, 0x1E, 0x0, 0xA,  0x1,  0x0,  0x0, 0x16,
-                                       0x6D, 0x60, 0x0, 0x1,  0xB, 0xB8, 0x17, 0x70, 0x0, 0x0};
-u8 D_80800F10_chdinofamilysmall[16] = {0x43, 0x48, 0x0, 0x0, 0x42, 0xC8, 0x0, 0x0,
-                                       0x43, 0x48, 0x0, 0x0, 0x42, 0xC8, 0x0, 0x0};
-void *D_80800F20_chdinofamilysmall = (void *) 0x012A0292;
-static u32 D_80800F20_chdinofamilysmall_rest[19] = {0x89A0002,
-                                                    (u32) &D_80800E90_chdinofamilysmall,
-                                                    (u32) func_80800090_chdinofamilysmall,
-                                                    (u32) func_80105834,
-                                                    (u32) func_80800C10_chdinofamilysmall,
-                                                    0x13880000,
-                                                    0x40000000,
-                                                    0x0,
-                                                    0x800100,
-                                                    0x0,
-                                                    0x0,
-                                                    0x0,
-                                                    (u32) func_80800000_chdinofamilysmall,
-                                                    (u32) func_80107C2C,
-                                                    (u32) ((u8 *) boot_thread_stack + 0xF26),
-                                                    (u32) func_80800AF4_chdinofamilysmall,
-                                                    0x0,
-                                                    0x0,
-                                                    0x0};

@@ -1,6 +1,4 @@
-// Draws a refractive bubble: copies the framebuffer area behind it as a texture onto a
-// camera-facing quad with a bubble mask, using raw GBI commands.
-#include "common.h"
+#include "ch/bubble.h"
 
 #define BUBBLE_COMMAND(pkt, first, second)                                                         \
     {                                                                                              \
@@ -19,16 +17,6 @@ typedef struct {
     Mtx *mtx;
     BubbleVertex *verts;
 } BubbleDrawContext;
-extern void func_800E3980(f32 *);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void *func_800E401C(void);
-extern void mlMtxSet(void *);
-extern void mlMtxApply(Mtx *);
-extern void func_800191F8(f32, f32, f32);
-extern void func_800E4140(f32 *, f32 *);
-extern void func_800AF614(Gfx **, void *, s32, s32, s32, s32, s32, s32 *, s32 *);
-extern s32 func_80014F00(void);
 
 // Draws a refractive bubble at world_pos; returns 0 when it is culled.
 s32 chbubble_entrypoint_0(BubbleDrawContext *ctx, f32 *world_pos, f32 *size, f32 scale,

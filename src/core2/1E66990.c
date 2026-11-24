@@ -1,453 +1,418 @@
-// Player move-precondition predicates: about 60 small checks combining learned abilities,
-// player flags, state, ground/water, transformation and shoes.
 #include "core2/1E66990.h"
 
-// Move preconditions: mostly "ability learned" (ability_getValue(ability id)) combined with a
-// player-state check (bs_isBKTogether).
-// TU-NOTE: player_isStable, func_8008E0C8 and a few others have no prototype; some callers
-// omit the argument.
+s32 func_8008E2AC(void);
+s32 bs_getCurrentState_noarg();
 
-extern s32 ability_getValue(s32);
-extern s32 bs_isBKTogether(s32);
-extern f32 player_getWaterHeight(s32);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern void func_800F65D0(int param_0);
-extern f32 func_80090010(void);
-extern f32 mlAbsF(f32);
-extern s32 func_800F20BC(f32, f32, s32);
-f32 player_getCoordVertical(PlayerState *);
-f32 player_getGroundHeight(PlayerState *);
-extern f32 func_800A3378(PlayerState *);
-extern f32 baphysics_get_vertical_velocity(PlayerState *);
-extern void func_800963C0(PlayerState *, f32 *);
-extern s32 func_800954E8(PlayerState *, s32 *);
-extern f32 yaw_getIdeal(PlayerState *);
-extern f32 yaw_get(PlayerState *);
-extern f32 func_800F1DCC(f32, f32);
-int player_isStable();
-
-// Beak barge available.
-int player_canBeakBarge(s32 self)
+//Can Beak Barge
+int player_canBeakBarge(PlayerState* arg0)
 {
-    return ability_getValue(0) && bs_isBKTogether(self);
+	return ability_getValue(ABILITY_00_BK_BEAK_BARGE) && (bs_isBKTogether(arg0) != 0);
 }
 
-int player_canBeakBomb(PlayerState *self)
+//Can Beak Bomb
+int player_canBeakBomb(PlayerState* arg0)
 {
-    return (ability_getValue(1) != 0) && (baflag_isFalse(self, 0x39) != 0) &&
-           ((bs_isBKTogether(self) != 0) || player_getTransformation(self) == 11);
+	return ability_getValue(ABILITY_01_BK_BEAK_BOMB) && baflag_isFalse(arg0, 0x39) && (bs_isBKTogether(arg0) || player_getTransformation(arg0) == TRANSFORM_B_KAZOOIE);
 }
 
-// Beak bust available.
-int player_canBeakBust(s32 self)
-{
-    return ability_getValue(2) && bs_isBKTogether(self);
+//Can Beak Bust
+int player_canBeakBust(PlayerState* arg0) {
+	return ability_getValue(ABILITY_02_BK_BEAK_BUSTER) && (bs_isBKTogether(arg0) != 0);
 }
 
-void func_8008D18C(s32 arg0)
+
+int func_8008D18C(PlayerState* arg0)
 {
-    // The ability check result is discarded.
-    ability_getValue(0x3);
+	return ability_getValue(ABILITY_03_UNK);
 }
 
-int player_canPeck(s32 self)
-{
-    return ability_getValue(0x4) && bs_isBKTogether(self);
+//Can Peck
+int player_canPeck(PlayerState* arg0) {
+	return ability_getValue(ABILITY_04_BK_STANDING_PECK) && (bs_isBKTogether(arg0) != 0);
 }
 
-void player_canClimb(s32 arg0)
+//Can Climb
+int player_canClimb(PlayerState* arg0)
 {
-    // The ability check result is discarded.
-    ability_getValue(0x5);
+	return ability_getValue(ABILITY_05_BK_CLIMB_TREES);
 }
 
-// Dive available: ability learned and height above ground over 100.
-int player_canDive(s32 self)
-{
-    return ability_getValue(0xF) != 0 && 100.0f < player_getWaterHeight(self) - player_getGroundHeight(self);
+//Can Dive
+int player_canDive(PlayerState* arg0) {
+
+	return ability_getValue(ABILITY_0F_BK_DIVING) && player_getWaterHeight(arg0) - player_getGroundHeight(arg0) > 100.0f;
 }
 
-// Egg shoot/poop available.
-s32 player_canEggShoot(s32 self)
+//Can Use Eggs
+s32 player_canEggShoot(PlayerState* arg0)
 {
-    s32 unk_0;
+    enum transform_e temp_v0;
 
-    if (ability_getValue(6) == 0) {
+	if (ability_getValue(ABILITY_06_BK_USE_EGGS) == 0)
+	{
         return 0;
     }
-    if (flag_getValue(0x6B6) != 0) {
-        return 0;
-    }
-    unk_0 = player_getTransformation(self);
-    if (((unk_0 == 1) || (unk_0 == 0xA)) && (bs_isBKTogether(self) == 0)) {
-        return 0;
-    }
-    return 1;
-}
-
-// Feathery flap available: not flapped or pecked yet.
-int player_canFeatheryFlap(PlayerState *self)
-{
-    return (baflag_isFalse(self, 0x12) != 0) && (baflag_isFalse(self, 5) != 0) &&
-           (ability_getValue(7) != 0) && (bs_isBKTogether(self) != 0);
-}
-
-// Flap flip available.
-int player_canFlapFlip(s32 self)
-{
-    return ability_getValue(0x8) && bs_isBKTogether(self);
-}
-
-int player_canFly(PlayerState *self)
-{
-    return baflag_isTrue(self, 1) != 0 && ability_getValue(9) != 0 &&
-           character_includedInTransformMask(*(s32 *) ((u8 *) self + 0x184), 0x401) != 0;
-}
-
-int player_shouldRejoin(s32 self)
-{
-    f32 other_pos[3];
-    s32 unk_0;
-    f32 pos[3];
-    s32 state;
-    if (bs_getSplitStatus() == 2 && _character_soloCharactersExist()) {
-        if (func_8008E0C8(self))
-            return 0;
-        if (func_800F99E8())
-            return 0;
-        state = bs_getCurrentState(self);
-        if (state == 0xB9 || state == 0xBA)
-            return 0;
-        unk_0 = _duo_getOtherCharacter(self);
-        if (!player_isStable(self) || !character_isStable(unk_0))
-            return 0;
-        if (!func_800F6774(character_getActiveIndex()))
-            return 0;
-        player_getCoords(self, pos);
-        character_getCoords(_duo_getOtherCharacter(self), other_pos);
-        // Squared distance under 90 * 90.
-        return ml_vec3f_distance_sq(pos, other_pos) < 8.1e+03f;
-    }
-    return 0;
-}
-
-s32 player_canFullJump(PlayerState *arg0)
-{
-    return ability_getValue(0xA);
-}
-
-int player_canPackWhack(s32 self)
-{
-    return ability_getValue(0x29) && baflag_isFalse(self, 5) && baflag_isFalse(self, 0x12);
-}
-
-int player_canRataTatRap(PlayerState *self)
-{
-    return (baflag_isFalse(self, 5) != 0) && (baflag_isFalse(self, 0x12) != 0) &&
-           (ability_getValue(11) != 0) && (bs_isBKTogether(self) != 0);
-}
-
-s32 func_8008D630(s32 self)
-{
-    if ((baflag_isTrue(self, 0x14) != 0) || (baflag_isTrue(self, 0x19) != 0)) {
-        return 0;
-    }
-    if (bs_getCurrentState(self) == 0x56) {
-        return 0;
-    }
-    return 1;
-}
-
-int player_canRoll(s32 self)
-{
-    return ability_getValue(0xC) && bs_isBKTogether(self);
-}
-
-int player_canShockSpring(s32 self)
-{
-    return ability_getValue(0xd) && bs_isBKTogether(self);
-}
-
-int player_canSplitUp(s32 self)
-{
-    s32 self_copy;
-    s32 tmp;
-    // Matching: the copies and the goto to a dummy label are needed for the match.
-    self_copy = (tmp = self);
-    goto dummy_label_426559;
-dummy_label_426559:;
-    return _baduo_entrypoint_3(tmp) && bs_isBKTogether(self_copy);
-}
-
-int player_canWadingBoots(s32 self)
-{
-    s32 learned;
-    // Matching: the local for the ability check is needed for the match.
-    learned = ability_getValue(0xE);
-    return (learned != 0) && bs_isBKTogether(self);
-}
-
-int player_canSwap(PlayerState *self)
-{
-    return _baduo_entrypoint_4(self) != 0 && !func_8008E39C(self) &&
-           player_isStable(self) != 0 && !func_800C954C() && !func_800DB9B0() &&
-           !func_800F8004(*(s32 *) ((u8 *) self + 0x184)) &&
-           !func_800F6D24(*(s32 *) ((u8 *) self + 0x184)) && baflag_isFalse(self, 0x34) != 0;
-}
-
-int player_canTalonTorpedo(s32 self)
-{
-    f32 pos[3];
-    if (ability_getValue(0x1E)) {
-        if (bs_isBKTogether(self) && !_bafpctrl_entrypoint_5(self)) {
-            player_getCoords(self, pos);
-            // On map 0x117 the move is blocked when z is below -6130.
-            if ((map_getCurrent() == 0x117) && (pos[2] < (-6.13e+03f))) {
-                return 0;
-            }
-            return 1;
-        }
-    }
-    return 0;
-}
-
-// Trot available.
-int player_canTalonTrot(s32 self)
-{
-    return ability_getValue(0x10) && bs_isBKTogether(self);
-}
-
-// Same check as player_canTalonTrot.
-int player_canTalonTrot_dupe(s32 self)
-{
-    return ability_getValue(0x10) && bs_isBKTogether(self);
-}
-
-// Wonderwing available.
-int player_canWonderwing(s32 self)
-{
-    return ability_getValue(0x12) && bs_isBKTogether(self);
-}
-
-s32 player_inWater();
-
-// First-person entry allowed.
-int func_8008D9A4(Actor *self)
-{
-    s32 unk_0;
-    unk_0 = func_800A4CA8();
-    // Matching: the "| 0" is needed for the match.
-    if (_ncba1p_entrypoint_10(unk_0 | 0) == 3) {
-        return 0;
-    }
-    if (!func_800A4D40(self)) {
-        return 0;
-    }
-    if (!player_isStable(self) && !player_inWater(self)) {
-        return 0;
-    }
-    return 1;
-}
-
-int player_canGripGrab(Actor *self)
-{
-    return ability_getValue(0x14) != 0 && baphysics_get_vertical_velocity(self) < 100.0f &&
-           player_isGrounded(self) == 0 && func_800976DC(self) != 0;
-}
-
-void func_8008DAA8(int *self)
-{
-    func_800F65D0(self[97]);
-}
-
-int func_8008DAC8(s32 self)
-{
-    func_800DB9B0(self);
-    // Matching: the empty if is needed for the match.
-    if (self) {
-    }
-}
-
-int func_8008DAE8(s32 self, s32 target, f32 tolerance)
-{
-    f32 pos[3];
-    f32 target_yaw;
-    u16 rel_yaw;
-    f32 yaw;
-    player_getCoords(self, pos);
-    func_800F1E6C(target, pos, &target_yaw);
-    // 182.04445 = 65536 / 360: degrees to 16-bit angle.
-    rel_yaw = (u16) (target_yaw * 182.04445f);
-    yaw = func_80090010();
-    rel_yaw -= (u16) (yaw * 182.04445f);
-    return mlAbsF(0x8000 - rel_yaw) < tolerance * 182.04445f;
-}
-
-int func_8008DC90(s32 self, s32 target, s32 tolerance)
-{
-    f32 unk_0[3];
-    f32 pos[3];
-    f32 unk_1[2];
-    player_getCoords(self, pos);
-    func_8008FF40(unk_0);
-    func_800F18FC(pos, target, unk_1);
-    return (func_800F20BC(unk_0[0], unk_1[0], tolerance) != 0) &&
-           (func_800F20BC(unk_0[1], unk_1[1], tolerance) != 0);
-}
-
-s32 func_8008DD04(PlayerState *self)
-{
-    f32 y = player_getCoordVertical(self);
-    int is_high;
-    is_high = (y - player_getGroundHeight(self)) > 60.0f;
-    if (is_high != 0) {
-        // Matching: the redundant empty if is needed for the match.
-        if (!is_high) {
-        }
-        return player_isStable(self) == 0;
-    }
-}
-
-void func_8008DD70(s32 arg0)
-{
-    func_8009E71C(arg0, 0x5);
-}
-
-int func_8008DD90(s32 self)
-{
-    s32 unk_0;
-    if (func_8009E674(self, 0x10)) {
-        return 1;
-    }
-    if (func_8009E674(self, 8)) {
-        unk_0 = _badrone_entrypoint_1(self);
-        return !unk_0;
-    }
-    return 0;
-}
-
-int func_8008DDEC(s32 self, s32 param_1, s32 param_2)
-{
-    f32 pos[3];
-    player_getCoords(self, pos);
-    func_800F0064(param_1, param_2, pos);
-}
-
-s32 func_8008DE24(PlayerState *arg0)
-{
-    func_80096568(arg0, 0xE00);
-}
-
-func_8008DE44(s32 param_0)
-{
-    return 0;
-}
-
-int func_8008DE50()
-{
-    return func_80096694() == 3;
-}
-
-int func_8008DE74(Actor *self)
-{
-    // Matching: the "| 0" is needed for the match.
-    func_8009CA70(self, bs_getCurrentState() | 0, 0x4000);
-}
-
-// True when the player's height is within tolerance of ref_pos[1].
-int func_8008DEA4(void *self, f32 ref_pos[3], f32 tolerance)
-{
-    f32 pos[3];
-    player_getCoords(self, pos);
-    return ref_pos[1] - tolerance <= pos[1] && pos[1] <= ref_pos[1] + tolerance;
-}
-
-int func_8008DF18(PlayerState *self)
-{
-    return bastatetimer_isActive(self, 6) != 0 ||
-           (func_800A3378(self) == 1.0f && func_8009659C(self, 0x40) != 0);
-}
-
-int func_8008DF8C(PlayerState *self, s32 max_height)
-{
-    f32 unk_0[3];
-    if (player_isStable(self))
-        return 1;
-    func_800963C0(self, unk_0);
-    if (unk_0[1] < 0.35f && unk_0[1] >= 0.0f)
-        return 0;
-    return baphysics_get_vertical_velocity(self) < 0.0f &&
-           player_getCoordVertical(self) - player_getGroundHeight(self) < (f32) max_height;
-}
-
-int player_isStable(self)
-PlayerState *self;
-{
-    return player_isGrounded(self) && (baphysics_get_vertical_velocity(self) < 0.0f);
-}
-
-int func_8008E0C8()
-{
-    _bapackctrl_entrypoint_1();
-}
-
-int func_8008E0E8(PlayerState *self)
-{
-    return player_isSplitUp(self) && (func_8008E0C8(self) == 0);
-}
-
-s32 func_8008E124(PlayerState *self)
-{
-    return func_8009CC68(self) != 0;
-}
-
-int func_8008E148(s32 self)
-{
-    return bastatetimer_isActive(self, 5) != 0 || func_800A3378(self) == 1.0f;
-}
-
-int func_8008E1A0()
-{
-    return func_80096694() == 0x18;
-}
-
-int func_8008E1C4(s32 self)
-{
-    s32 unk_0;
-    s32 unk_1;
-    unk_0 = func_8009659C(self, 0x10) && baflag_isFalse(self, 3);
-    unk_1 = func_8009659C(self, 0x40) && baflag_isFalse(self, 4);
-    if (unk_0 || unk_1) {
-        return 1;
-    }
-    return 0;
-}
-
-s32 player_isSplitUp(self)
-PlayerState *self;
-{
-    s32 *self_addr;
-    s32 unk_0;
-    // Matching: going through the parameter's address is needed for the match.
-    self_addr = &self;
-    unk_0 = bs_getSplitStatus(*self_addr);
-    return unk_0 == 2;
-}
-
-s32 func_8008E260(PlayerState *self)
-{
-    s32 result;
-    if (player_isStable()) {
-        return 0;
-    }
-    // Matching: the bare block and the reuse of result as its own output are needed for the match.
+    if (flag_getValue(FLAG2_6B6_UNK) != 0)
     {
-        result = func_800954E8(self, &result);
-        if (!result) {
-            return 0;
-        }
+        return 0;
+    }
+    temp_v0 = player_getTransformation(arg0);
+    if (((temp_v0 == TRANSFORM_1_BK) || (temp_v0 == TRANSFORM_A_BANJO)) && (bs_isBKTogether(arg0) == 0)) {
+        return 0;
     }
     return 1;
+}
+
+//Can use feathery flap
+int player_canFeatheryFlap(PlayerState* arg0) {
+    return baflag_isFalse(arg0, BA_FLAG_12_HAS_FLAPPED)
+        && baflag_isFalse(arg0, BA_FLAG_5_HAS_PECKED)
+		&& ability_getValue(ABILITY_07_BK_FEATHERY_FLAP)
+		&& bs_isBKTogether(arg0);
+}
+
+//Can use flap flip
+int player_canFlapFlip(s32 arg0) {
+	return ability_getValue(ABILITY_08_BK_FLAP_FLIP) && bs_isBKTogether(arg0);
+}
+
+//Can Fly
+int player_canFly(PlayerState* arg0) {
+	return baflag_isTrue(arg0, BA_FLAG_1_ON_FLIGHT_PAD) && ability_getValue(ABILITY_09_BK_FLYING) && character_includedInTransformMask(arg0->unk184, ALLOW_KAZOOIE | ALLOW_BK);
+}
+
+int player_shouldRejoin(PlayerState* self)
+{
+    f32 sp34[3];
+    s32 sp30;
+    f32 sp24[3];
+    s32 pad;
+    if ((bs_getSplitStatus() == SPLIT_STATE_SPLIT) && (_character_soloCharactersExist()))
+    {
+        if (func_8008E0C8(self))
+        {
+            return 0;
+        }
+        if (func_800F99E8())
+        {
+            return 0;
+        }
+        switch (bs_getCurrentState(self))
+        {
+        case 0xB9:
+        case 0xBA:
+            return 0;
+        }
+        sp30 = _duo_getOtherCharacter(self);
+        if (!player_isStable(self) || !character_isStable(sp30))
+        {
+            return 0;
+        }
+        if (!func_800F6774(character_getActiveIndex()))
+        {
+            return 0;
+        }
+        player_getCoords(self, sp24);
+        character_getCoords(_duo_getOtherCharacter(self), sp34);
+        return ml_vec3f_distance_sq(sp24, sp34) < 8.1e+03f;
+    }
+    return 0;
+}
+
+//Can Full Jump Height
+s32 player_canFullJump(PlayerState* arg0)
+{
+	return ability_getValue(ABILITY_0A_BK_FULL_JUMP_HEIGHT);
+}
+
+//Can Pack Whack
+int player_canPackWhack(PlayerState* arg0) {
+	return ability_getValue(ABILITY_29_PACK_WHACK) != 0 && baflag_isFalse(arg0, BA_FLAG_5_HAS_PECKED) != 0 && baflag_isFalse(arg0, BA_FLAG_12_HAS_FLAPPED) != 0;
+}
+
+//Can Rat a Tat Rap
+int player_canRataTatRap(PlayerState* arg0) {
+    return baflag_isFalse(arg0, BA_FLAG_5_HAS_PECKED)
+        && baflag_isFalse(arg0, BA_FLAG_12_HAS_FLAPPED)
+		&& ability_getValue(ABILITY_0B_BK_RAT_A_TAT_RAP)
+		&& bs_isBKTogether(arg0);
+}
+
+s32 func_8008D630(PlayerState* arg0) {
+    if ((baflag_isTrue(arg0, BA_FLAG_14_LOSE_BOGGY_RACE) != 0) || (baflag_isTrue(arg0, BA_FLAG_19) != 0))
+    {
+        return 0;
+    }
+    if (bs_getCurrentState(arg0) == 0x56)
+    {
+        return 0;
+    }
+    return 1;
+}
+
+//Can Roll
+int player_canRoll(s32 arg0)
+{
+	return ability_getValue(ABILITY_0C_BK_ROLL) && bs_isBKTogether(arg0);
+}
+
+//Can Shock Spring Jump
+int player_canShockSpring(PlayerState* arg0) {
+	return ability_getValue(ABILITY_0D_BK_SHOCK_SPRING_JUMP) && bs_isBKTogether(arg0);
+}
+
+
+int player_canSplitUp(PlayerState* arg0)
+{
+    return _baduo_entrypoint_3(arg0) && bs_isBKTogether(arg0);
+}
+
+//Can Wading Boots
+int player_canWadingBoots(PlayerState* arg0) {
+	return ability_getValue(ABILITY_0E_BK_WADING_BOOTS) && bs_isBKTogether(arg0);
+}
+
+int player_canSwap(PlayerState* arg0) {
+    return _baduo_entrypoint_4(arg0)
+        && func_8008E39C(arg0) == 0
+        && player_isStable(arg0) != 0
+        && func_800C954C() == 0
+        && func_800DB9B0() == 0
+        && func_800F8004(arg0->unk184) == 0
+        && func_800F6D24(arg0->unk184) == 0
+        && baflag_isFalse(arg0, 0x34) != 0;
+}
+
+//Can Talon Torpedo
+s32 player_canTalonTorpedo(PlayerState* arg0)
+{
+    f32 sp1C[3];
+
+	if ((ability_getValue(ABILITY_1E_TALON_TORPEDO) != 0) && (bs_isBKTogether(arg0) != 0) && (_bafpctrl_entrypoint_5(arg0) == 0))
+	{
+        player_getCoords(arg0, sp1C);
+        //Restrict Talon Torpedo when in the waterfall
+        if ((map_getCurrent() == MAP_117_TDL_RIVER_PASSAGE) && (sp1C[2] < -6.13e+03f))
+        {
+            return 0;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+//Can Talon Trot
+int player_canTalonTrot(PlayerState* arg0) {
+	return ability_getValue(ABILITY_10_BK_TALON_TROT) && bs_isBKTogether(arg0);
+}
+
+//Can Talon Trot Duplicate?
+int player_canTalonTrot_dupe(PlayerState* arg0) {
+	return ability_getValue(ABILITY_10_BK_TALON_TROT) && bs_isBKTogether(arg0);
+}
+
+//Can Wonderwing
+int player_canWonderwing(PlayerState* arg0) {
+	return ability_getValue(ABILITY_12_BK_WONDERWING) && bs_isBKTogether(arg0);
+}
+
+s32 func_8008D9A4(PlayerState* arg0) {
+    if (_ncba1p_entrypoint_10(func_800A4CA8(arg0)) == 3) {
+        return 0;
+    }
+    if (func_800A4D40(arg0) == 0) {
+        return 0;
+    }
+    if ((player_isStable(arg0) == 0) && (player_inWater(arg0) == 0)) {
+        return 0;
+    }
+    return 1;
+}
+
+//Can Grip Grab
+int player_canGripGrab(PlayerState* arg0) {
+	return ability_getValue(ABILITY_14_GRIP_GRAB)
+		&& baphysics_get_vertical_velocity(arg0) < 100.0f
+        && player_isGrounded(arg0) == 0
+        && func_800976DC(arg0) != 0;
+}
+
+s32 func_8008DAA8(PlayerState* arg0) {
+    return func_800F65D0(arg0->unk184);
+}
+
+s32 func_8008DAC8(s32 arg0) {
+    return func_800DB9B0();
+}
+
+s32 func_8008DAE8(PlayerState* self, f32* arg1, f32 arg2)
+{
+    f32 sp24[3];
+    f32 sp20;
+    u16 sp1E;
+    f32 yaw;
+
+    player_getCoords(self, sp24);
+    func_800F1E6C(arg1, sp24, &sp20);
+    sp1E = sp20 * 182.04445f;
+    yaw = func_80090010();
+    sp1E -= (u16)(yaw * 182.04445f);
+    return mlAbsF(0x8000 - sp1E) < arg2 * 182.04445f;
+}
+
+int func_8008DC90(PlayerState* self, f32* arg1, f32 arg2)
+{
+    f32 sp2C[3];
+    f32 sp20[3];
+    f32 sp18[2];
+
+    player_getCoords(self, sp20);
+    func_8008FF40(sp2C);
+    func_800F18FC(sp20, arg1, sp18);
+    return func_800F20BC(sp2C[0], sp18[0], arg2) && func_800F20BC(sp2C[1], sp18[1], arg2);
+}
+
+int func_8008DD04(PlayerState* self)
+{
+    return (player_getCoordVertical(self) - player_getGroundHeight(self)) > 60.0f
+        && player_isStable(self) == 0;
+}
+
+s32 func_8008DD70(PlayerState* self)
+{
+    return func_8009E71C(self,0x5);
+}
+
+s32 func_8008DD90(PlayerState* self) {
+    if (func_8009E674(self, 0x10) != 0)
+    {
+        return 1;
+    }
+    if (func_8009E674(self, 8) != 0) {
+        return _badrone_entrypoint_1(self) == 0;
+    }
+    return 0;
+}
+
+s32 func_8008DDEC(PlayerState* arg0, f32* arg1, f32 arg2)
+{
+    f32 sp1C[3];
+
+    player_getCoords(arg0, sp1C);
+    return func_800F0064(arg1, arg2, sp1C);
+}
+
+s32 func_8008DE24(PlayerState* arg0)
+{
+    return func_80096568(arg0,0xE00);
+}
+
+s32 func_8008DE44(s32 arg0) {
+    return 0;
+}
+
+s32 func_8008DE50(PlayerState* arg0) {
+    return func_80096694(arg0) == 3;
+}
+
+s32 func_8008DE74(PlayerState* arg0) {
+    return func_8009CA70(arg0, bs_getCurrentState(arg0), 0x4000);
+}
+
+int func_8008DEA4(PlayerState* arg0, f32* arg1, f32 arg2)
+{
+    f32 sp1C[3];
+
+    player_getCoords(arg0, sp1C);
+    return ((arg1[1] - arg2) <= sp1C[1]) && (sp1C[1] <= (arg1[1] + arg2));
+
+}
+
+int func_8008DF18(PlayerState* self)
+{
+	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_6_UNKNOWN) || func_800A3378(self) == 1.0f && func_8009659C(self, 0x40);
+}
+
+int func_8008DF8C(PlayerState* arg0, s32 arg1)
+{
+	f32 sp24[3];
+
+	if (player_isStable(arg0))
+	{
+		return 1;
+	}
+	func_800963C0(arg0, sp24);
+	if ((sp24[1] < 0.35f) && (sp24[1] >= 0.0f))
+	{
+		return 0;
+	}
+	return baphysics_get_vertical_velocity(arg0) < 0.0f && (player_getCoordVertical(arg0) - player_getGroundHeight(arg0)) < (f32)arg1;
+}
+
+int player_isStable(PlayerState* self)
+{
+	return player_isGrounded(self) && (baphysics_get_vertical_velocity(self) < 0.0f);
+}
+
+s32 func_8008E0C8(PlayerState* self)
+{
+    return _bapackctrl_entrypoint_1(self);
+}
+
+int func_8008E0E8(PlayerState* self)
+{
+	return (player_isSplitUp(self) && !func_8008E0C8(self));
+}
+
+s32 func_8008E124(PlayerState* self) {
+	return func_8009CC68(self) != 0;
+}
+
+int func_8008E148(PlayerState* self)
+{
+	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_5_UNKNOWN) != 0 || func_800A3378(self) == 1.0f;
+}
+
+s32 func_8008E1A0(PlayerState* self) {
+	return func_80096694(self) == 0x18;
+}
+
+int func_8008E1C4(PlayerState* self)
+{
+	s32 var_a2;
+	s32 var_v0;
+	s32 var_v0_2;
+
+	var_a2 = func_8009659C(self, 0x10) && baflag_isFalse(self, BA_FLAG_3);
+	var_v0_2 = func_8009659C(self, 0x40) && baflag_isFalse(self, BA_FLAG_4);
+	if ((var_a2) || (var_v0_2))
+	{
+		return 1;
+	}
+	else
+	{
+		return 0;
+	}
+}
+
+s32 player_isSplitUp(PlayerState* self)
+{
+	return bs_getSplitStatus() == SPLIT_STATE_SPLIT;
+}
+
+s32 func_8008E260(PlayerState* self)
+{
+	s32 sp1C;
+
+	if (player_isStable(self) != 0)
+	{
+		return 0;
+	}
+	if (func_800954E8(self, &sp1C) == 0)
+	{
+		return 0;
+	}
+	return 1;
 }
 
 s32 func_8008E2AC(void)
@@ -455,7 +420,7 @@ s32 func_8008E2AC(void)
     s32 state;
     s32 result;
 
-    state = bs_getCurrentState();
+    state = bs_getCurrentState_noarg();
     // Matching: the empty statements after some case labels are needed for the match.
     switch (state) {
         case 0x2B:;
@@ -473,52 +438,47 @@ s32 func_8008E2AC(void)
     return result;
 }
 
-// Angle between ideal and current yaw is over 135 degrees.
-s32 func_8008E300(PlayerState *self)
-{
-    return mlAbsF(func_800F1DCC(yaw_getIdeal(self), yaw_get(self))) > 135.0f;
+int func_8008E300(PlayerState* self) {
+	return (mlAbsF(func_800F1DCC(yaw_getIdeal(self), yaw_get(self))) > 135.0f);
 }
 
-s32 player_inWater()
+int player_inWater(PlayerState* self)
 {
-    return func_800A0FD8();
+    return func_800A0FD8(self);
 }
 
-void func_8008E37C()
+s32 func_8008E37C(PlayerState* self)
 {
-    func_800A0FE4();
+    return func_800A0FE4(self);
 }
 
-int func_8008E39C(self)
-PlayerState *self;
+int func_8008E39C(PlayerState* self)
 {
-    s32 shoes = _bashoes_entrypoint_1(self);
-    return !(shoes == 1) && !(shoes == 0) && !(shoes == 2);
+	s32 temp_v0;
+	temp_v0 = _bashoes_entrypoint_1(self);
+	return !(temp_v0 == 1) && !(temp_v0 == 0) && !(temp_v0 == SHOETYPE_NO_SHOES);
 }
 
-s32 player_wearingTurboTrainers(PlayerState *self)
-{
-    return _bashoes_entrypoint_1(self) == 3;
+s32 player_wearingTurboTrainers(PlayerState* self) {
+	return _bashoes_entrypoint_1(self) == SHOETYPE_TURBO_TRAINER;
 }
 
-int player_wearingClawClambers()
-{
-    return _bashoes_entrypoint_1() == 4;
+s32 player_wearingClawClambers(PlayerState* self) {
+	return _bashoes_entrypoint_1(self) == SHOETYPE_CLAW_CLAMBER;
 }
 
-s32 player_wearingSpringyStep()
-{
-    return _bashoes_entrypoint_1() == 5;
+s32 player_wearingSpringyStep(PlayerState* self) {
+	return _bashoes_entrypoint_1(self) == SHOETYPE_SPRINGY_STEP;
 }
 
-int func_8008E454(s32 self)
+s32 func_8008E454(PlayerState* self)
 {
-    f32 pos[3];
+	f32 sp1C[3];
 
-if ((func_800DB9B0() != 0) && (func_800BFAA4() != 0)) {
-    player_getCoords(self, pos);
-    return (_gcmapsects_entrypoint_4(pos) + 1) != 0;
-}
-
-return 1;
+	if ((func_800DB9B0() != 0) && (func_800BFAA4() != 0))
+	{
+		player_getCoords(self, sp1C);
+		return (_gcmapsects_entrypoint_4(sp1C) + 1) != 0;
+	}
+	return 1;
 }

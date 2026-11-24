@@ -1,5 +1,3 @@
-// Builder side of the map zone-volume system (core2/1EA5180): sets up and frees three zone lists,
-// adds volumes from the map setup (merging into close groups) and recomputes centres and radii.
 #include "common.h"
 
 typedef struct {
@@ -49,10 +47,6 @@ typedef struct {
     f32 x;
     f32 z;
 } BoundV2;
-extern BoundV2 D_808015B0_gcboundDll;
-extern BoundV2 D_808015B8_gcboundDll;
-extern BoundV2 D_808015C0_gcboundDll;
-extern BoundV2 D_808015C8_gcboundDll;
 typedef struct {
     u8 pad_0[0x18];
     s16 id;
@@ -107,6 +101,36 @@ int func_8080141C_gcboundDll();
 int func_80801450_gcboundDll();
 // Returns 1 if pos, grown by margin, touches one of the group's volumes.
 int func_80801484_gcboundDll();
+
+void gcboundDll_entrypoint_0(BoundS *state);
+int gcboundDll_entrypoint_1(Actor *builder);
+void func_808000AC_gcboundDll(s32 builder, s32 *count, u32 *list);
+void gcboundDll_entrypoint_2(u8 *builder);
+void func_808001A8_gcboundDll(u8 *builder, u8 *group, void *pos, s32 radius, s32 height, s32 type, s32 flag_b, s32 flag_a, s32 kind);
+BoundNewRecord *func_80800280_gcboundDll(s32 *count, BoundNewRecord **list, u32 key);
+void gcboundDll_entrypoint_3(u8 *builder, s32 key, s32 pos, s32 radius, s32 height, s32 type, s32 flag_b, s32 flag_a);
+void gcboundDll_entrypoint_4(u8 *builder, s32 key, s32 pos, s32 radius, s32 kind_id, s32 height);
+void gcboundDll_entrypoint_5(u8 *builder, s32 key, s32 pos, s32 radius, s32 height, s32 kind_id, s32 flag_b);
+int func_80800630_gcboundDll();
+u8 *func_80800654_gcboundDll(builder, group);
+int func_808006A8_gcboundDll();
+void func_80800720_gcboundDll(s32 builder, s32 count, u32 list);
+void gcboundDll_entrypoint_6(u8 *builder);
+void func_808008D8_gcboundDll(void *builder, s32 count, BoundSet *groups);
+s32 gcboundDll_entrypoint_7(void *builder);
+BoundRecord1446 *func_80800CA8_gcboundDll(s32 count, BoundRecord1446 *list, s32 min_id, s32 *best_id);
+void func_80800D40_gcboundDll(Actor *builder);
+s32 gcboundDll_entrypoint_8(s32 *builder);
+BoundRecord *func_80801370_gcboundDll(s32 count, BoundRecord *list, BoundRecord *prev, s32 key, s32 any);
+int func_80800688_gcboundDll();
+int func_80800700_gcboundDll();
+int func_808006E0_gcboundDll();
+
+// TU-NOTE: the .data of this overlay (formerly asm/data/overlays/gc/boundDll.data.s) is defined here in C; values from the ROM.
+BoundV2 D_808015B0_gcboundDll ={0.0f, 0.0f};
+BoundV2 D_808015B8_gcboundDll = {0.0f, 0.0f};
+BoundV2 D_808015C0_gcboundDll = {0.0f, 0.0f};
+BoundV2 D_808015C8_gcboundDll = {0.0f, 0.0f};
 
 // Resets the three group lists.
 void gcboundDll_entrypoint_0(BoundS *state)
@@ -662,9 +686,3 @@ if (dy * dy < 250000.0f) {
 }
 return 0;
 }
-
-// TU-NOTE: the .data of this overlay (formerly asm/data/overlays/gc/boundDll.data.s) is defined here in C; values from the ROM.
-BoundV2 D_808015B0_gcboundDll ={0.0f, 0.0f};
-BoundV2 D_808015B8_gcboundDll = {0.0f, 0.0f};
-BoundV2 D_808015C0_gcboundDll = {0.0f, 0.0f};
-BoundV2 D_808015C8_gcboundDll = {0.0f, 0.0f};

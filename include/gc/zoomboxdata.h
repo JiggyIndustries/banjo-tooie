@@ -1,0 +1,26 @@
+#ifndef __GC_ZOOMBOXDATA_H__
+#define __GC_ZOOMBOXDATA_H__
+
+#include "common.h"
+#include "core2/1E9A960.h"
+#include "core2/1EAED30.h"
+#include "core2/rand.h"
+#include "core2/1ED4E30.h"
+
+typedef struct {
+    /* 0x0 */ s16 id;
+    /* 0x2 */ s16 unk2;
+    /* 0x4 */ f32 unk4;
+} ZoomboxDataSound;
+
+typedef struct {
+    /* 0x0 */ u16 unk0;
+    /* 0x2 */ s8 unk2;
+    /* 0x3 */ s8 unk3;
+    /* 0x4 */ ZoomboxDataSound* sounds;
+    /* 0x8 */ u8 soundCount;
+} ZoomboxDataEntry;
+
+u16 gczoomboxdata_entrypoint_5(s32);
+
+#endif

@@ -1,103 +1,56 @@
-// Probably an ambient emitter that releases bubbles from ten random floor points within a radius
-// given by the actor parameter, with a 10% chance of a burst per frame.
-#include "common.h"
+#include "ch/floorbubbles.h"
 
-// TU-NOTE: the overlay .data (tables below) is defined in this file because IDO's assembler
-// schedules some functions differently unless the tables are in the same unit. Values come
-// from the ROM.
+void func_80800000_chfloorbubbles(Actor* arg0);
+void func_80800244_chfloorbubbles(s32 arg0);
+void func_8080010C_chfloorbubbles(Actor* arg0);
 
-extern void *D_808002CC_chfloorbubbles;
-extern void *actor_getAdditionalMem(Actor *, s32);
-extern f32 rand_f(void);
-extern s32 rand_iBounded(s32, s32);
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
-extern u8 D_80800270_chfloorbubbles[];
-typedef struct {
-    f32 x;
-    f32 yz[2];
-} FloorBubblePoint;
-extern f32 rand_fBounded(f32, f32);
-extern void ml_vec3f_getVecFromYaw(void *, f32, f32);
-extern void _subaddie3d_entrypoint_0(void *, f32, f32, void *);
-extern void _subaddie3d_entrypoint_1(void *, f32, f32, void *);
+s32 D_80800270_chfloorbubbles[23] = {0x1D09D9, 0x161004, 0x2C0000, 0x320000, 70, 27, 0x9600C8, 0x70001, 0x150000, 0xCC002B,
+    0x1800280, 0xAFFF4, 0xFF9CFFF4, 0xC0000, 0xC0020, -257, 0x22001E, 0x260014, 0x19002F,
+    0x400040, 0, 0x190000, 0x330000};
+ActorData D_808002CC_chfloorbubbles = {527, 687, 0x674, 1, NULL, func_80800000_chfloorbubbles, func_80105834, func_8010A730,
+    0x9C4, 0, 0.0f, 0, 0, {{0, 0}}, func_80800244_chfloorbubbles, NULL, 0x78, 0,
+    func_8080010C_chfloorbubbles, func_80107C2C, {{-32768, 1538}}, NULL, 0, 0};
 
-// Per frame: 10% chance to release a bubble burst at the current floor point.
-void func_80800000_chfloorbubbles(Actor *actor)
+/* additional mem 0 holds 10 bubble spawn points on the floor; actorData[1] is the floor height */
+void func_80800000_chfloorbubbles(Actor* arg0)
 {
-    f32(*points)[3];
-    s32 variant;
+    f32 (*points)[3];
+    s32 count;
     s32 emitter;
 
-    points = actor_getAdditionalMem(actor, 0);
+    points = actor_getAdditionalMem(arg0, 0);
     if (rand_f() < 0.1f) {
-        variant = rand_iBounded(0, 5);
-        emitter = func_800B53A4(variant);
-        func_800BABB8(emitter, points[actor->unk6C_0], NULL, 1.0f, D_80800270_chfloorbubbles);
-        func_800BA568(emitter, (s16) ((f32 *) actor->actorData)[1]);
-        func_800BA22C(emitter, variant);
+        count = rand_iBounded(0, 5);
+        emitter = func_800B53A4(count);
+        func_800BABB8(emitter, points[arg0->unk6C_0], NULL, 1.0f, D_80800270_chfloorbubbles);
+        func_800BA568(emitter, ((f32*)arg0->actorData)[1]);
+        func_800BA22C(emitter, count);
         if (rand_f() < 0.75f) {
-            actor->unk6C_0 = rand_iBounded(0, 10);
+            arg0->unk6C_0 = rand_iBounded(0, 10);
         }
     }
 }
 
-// Picks ten random floor points within the radius given by the actor parameter.
-void func_8080010C_chfloorbubbles(Actor *actor)
+void func_8080010C_chfloorbubbles(Actor* arg0)
 {
-    FloorBubblePoint *points;
+    f32 (*points)[3];
     s32 i;
-    f32 angle;
+    f32 yaw;
 
-    points = actor_getAdditionalMem(actor, 0);
+    points = actor_getAdditionalMem(arg0, 0);
     for (i = 0; i < 10; i++) {
-        angle = rand_fBounded(0.0f, 359.0f);
-        ml_vec3f_getVecFromYaw(&points[i], angle,
-                      rand_fBounded(0.0f, (f32) (s32) (actor->unk74_7 * 10)));
-        ml_vec3f_add(&points[i], actor->position);
-        _subaddie3d_entrypoint_0(&points[i], 100.0f, -100.0f, points[i].yz);
+        yaw = rand_fBounded(0.0f, 359.0f);
+        ml_vec3f_getVecFromYaw(points[i], yaw, rand_fBounded(0.0f, (s32)(arg0->unk74_7 * 10)));
+        ml_vec3f_add(points[i], arg0->position);
+        _subaddie3d_entrypoint_0(points[i], 100.0f, -100.0f, &points[i][1]);
     }
-    _subaddie3d_entrypoint_1(actor->position, 500.0f, 0.0f, (u8 *) actor + 0x1C);
+    _subaddie3d_entrypoint_1(arg0->position, 500.0f, 0.0f, &((f32*)arg0->actorData)[1]);
 }
 
-// Empty stub.
-void func_80800244_chfloorbubbles(s32 arg0)
+void func_80800244_chfloorbubbles(s32 arg0) 
 {
 }
-
-int chfloorbubbles_entrypoint_0()
+ActorData* chfloorbubbles_entrypoint_0()
 {
     return &D_808002CC_chfloorbubbles;
 }
-
-extern void func_80105834();
-extern void func_8010A730();
-extern void func_80107C2C();
-u8 D_80800270_chfloorbubbles[92] = {
-    0x0,  0x1D, 0x9,  0xD9, 0x0, 0x16, 0x10, 0x4,  0x0, 0x2C, 0x0, 0x0,  0x0,  0x32, 0x0,  0x0,
-    0x0,  0x0,  0x0,  0x46, 0x0, 0x0,  0x0,  0x1B, 0x0, 0x96, 0x0, 0xC8, 0x0,  0x7,  0x0,  0x1,
-    0x0,  0x15, 0x0,  0x0,  0x0, 0xCC, 0x0,  0x2B, 0x1, 0x80, 0x2, 0x80, 0x0,  0xA,  0xFF, 0xF4,
-    0xFF, 0x9C, 0xFF, 0xF4, 0x0, 0xC,  0x0,  0x0,  0x0, 0xC,  0x0, 0x20, 0xFF, 0xFF, 0xFE, 0xFF,
-    0x0,  0x22, 0x0,  0x1E, 0x0, 0x26, 0x0,  0x14, 0x0, 0x19, 0x0, 0x2F, 0x0,  0x40, 0x0,  0x40,
-    0x0,  0x0,  0x0,  0x0,  0x0, 0x19, 0x0,  0x0,  0x0, 0x33, 0x0, 0x0};
-// TU-NOTE: one table at 0x808002CC: first word here, remaining words in the static array below.
-void *D_808002CC_chfloorbubbles = (void *) 0x020F02AF;
-static u32 D_808002CC_chfloorbubbles_rest[20] = {0x6740001,
-                                                 0x0,
-                                                 (u32) func_80800000_chfloorbubbles,
-                                                 (u32) func_80105834,
-                                                 (u32) func_8010A730,
-                                                 0x9C40000,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0,
-                                                 (u32) func_80800244_chfloorbubbles,
-                                                 0x0,
-                                                 0x780000,
-                                                 (u32) func_8080010C_chfloorbubbles,
-                                                 (u32) func_80107C2C,
-                                                 0x80000602,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0,
-                                                 0x0};

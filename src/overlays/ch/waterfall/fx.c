@@ -1,138 +1,109 @@
-// Probably the generic waterfall effect actor: builds a line segment along its yaw and spawns
-// falling-water particles along it (rate by length) while visible, with a looping water sound.
-#include "common.h"
+#include "ch/waterfallfx.h"
 
-extern void *D_80800410_chwaterfallfx;
-extern u8 D_80800458_chwaterfallfx[];
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern void func_800F22B4(f32 *, f32);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern u8 D_80800478_chwaterfallfx[];
-extern f32 time_getDelta(void);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern f32 rand_fBounded(f32, f32);
-extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-void func_808001F8_chwaterfallfx();
+void func_808001F8_chwaterfallfx(Actor*);
 
-int chwaterfallfx_entrypoint_0()
+void func_80800148_chwaterfallfx(Actor* arg0);
+void func_8080000C_chwaterfallfx(Actor* arg0);
+s32 func_808001E4_chwaterfallfx(s32 arg0, s32 arg1, s32 arg2);
+
+ActorData D_80800410_chwaterfallfx = {344, 443, 0, 1, NULL, func_80800148_chwaterfallfx, func_80102EC0, func_8010A730,
+    0x1770, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080000C_chwaterfallfx,
+    func_80107C2C, {{-32768, 1538}}, func_808001E4_chwaterfallfx, 0, 0};
+s32 D_80800458_chwaterfallfx = 0x1303EC;
+s32 D_8080045C_chwaterfallfx[7] = {0x10190, 0xC80001A, 0x1000080, 0xE00C0, 0xD90026, 0x162AF8, 0};
+s32 D_80800478_chwaterfallfx = 0x1D09DD;
+s32 D_8080047C_chwaterfallfx[17] = {0x1B01C2, 0x226002D, 0xC800FA, 0xE000F, 0x140016,
+    0x6000032, 0x33, 0x20027, 0xFF9CFF9C, 0x640064, 0x220091, 0xAB00F8, 0x10F0015,
+    0xC00A6, 0x2B0099, 0xB38002, 0x11A0000};
+
+ActorData* chwaterfallfx_entrypoint_0()
 {
     return &D_80800410_chwaterfallfx;
 }
 
-// Init: builds the line segment (actorData[0..7]) along the yaw and derives the spawn rate.
-void func_8080000C_chwaterfallfx(Actor *actor)
+void func_8080000C_chwaterfallfx(Actor* arg0)
 {
-    f32 unk_0[2];
-    f32 unk_1[2];
-    f32 dir[3];
-    f32 length;
+    f32 sp48[2];
+    f32 sp40[2];
+    f32 sp34[3];
+    f32 temp_f0;
+    func_800F22B4(sp48, arg0->rotation[1]);
+    func_800F23AC(sp40, sp48);
+    ml_vec2f_to_vec3f(sp34, sp40);
 
-    func_800F22B4(unk_0, actor->rotation[1]);
-    func_800F23AC(unk_1, unk_0);
-    ml_vec2f_to_vec3f(dir, unk_1);
-    ml_vec3f_apply_scale(dir, (f32) actor->unk74_7);
-    ml_vec3f_sum((u8 *) actor + 0x28, actor->position, dir);
-    ml_getdiff_vec3f(actor->actorData, actor->position, dir);
-    length = ml_vec3f_distance((f32 *) ((u8 *) actor + 0x28), (f32 *) actor->actorData);
-    *(f32 *) ((u8 *) actor + 0x34) = 0.6f * length;
-    *(s32 *) ((u8 *) actor + 0x54) = 0;
-    actor->unk64_20 = *(u32 *) ((u8 *) actor + 0x70) & 1;
-    ((u8 *) actor)[0x73] &= ~1;
-    *(s32 *) ((u8 *) actor + 0x24) = (s32) (length / 25.0f + 8.0f);
-    actor->unk58 = 0.0f;
-    actor->unk50 = *(s32 *) ((u8 *) actor + 0x24) * 1.5f;
+    ml_vec3f_apply_scale(sp34, arg0->unk74_7);
+    ml_vec3f_sum((f32*)&arg0->actorData[4], arg0->position, sp34);
+    ml_getdiff_vec3f(arg0->actorData, arg0->position, sp34);
+    temp_f0 = ml_vec3f_distance(&arg0->actorData[4], arg0->actorData);
+    ((f32*)arg0->actorData)[7] = 0.6f * temp_f0;
+    temp_f0 /= 25.0f;
+    temp_f0 += 8.0f;
+    arg0->actorData[3] = (s32)temp_f0;
+    arg0->unk54s = 0;
+    arg0->unk64_20 = arg0->unk70_0;
+    arg0->unk70_0 = 0;
+    arg0->unk58 = 0.0f;
+    arg0->unk50 = (f32)((s32)temp_f0 * 1.5f);
 }
 
-void func_80800148_chwaterfallfx(Actor *actor)
+void func_80800148_chwaterfallfx(Actor* arg0)
 {
-    _subaddieaudioloop_entrypoint_5(actor, (u8 *) actor + 4, 1, 0xC80,
-                                    &D_80800458_chwaterfallfx);
-    if (actor->unk5F != 0) {
-        if (!actor->unk64_19) {
-            func_800C3058(actor->unk5F, 0x2AF8);
-            actor->unk64_19 = 1;
+    _subaddieaudioloop_entrypoint_5(arg0, arg0->position, 1, 0xC80, &D_80800458_chwaterfallfx);
+    if (arg0->unk5F != 0)
+    {
+        if (!(arg0->unk64_19))
+        {
+            func_800C3058(arg0->unk5F, 0x2AF8);
+            arg0->unk64_19 = 1;
         }
-    } else {
-        actor->unk64_19 = 0;
     }
-    if (!actor->unk64_20) {
-        func_808001F8_chwaterfallfx(actor);
+    else
+    {
+        arg0->unk64_19 = 0;
+    }
+    if (!(arg0->unk64_20))
+    {
+        func_808001F8_chwaterfallfx(arg0);
     }
 }
 
-s32 func_808001E4_chwaterfallfx(s32 arg0, s32 arg1, s32 arg2)
+s32 func_808001E4_chwaterfallfx(s32 arg0, s32 arg1, s32 arg2) 
 {
     return 0;
 }
-
-// Spawns falling-water particles along the segment while the camera is near and the actor is visible.
-void func_808001F8_chwaterfallfx(actor) Actor *actor;
+void func_808001F8_chwaterfallfx(Actor* arg0)
 {
-    f32 cam_pos[3];
-    s32 i;
-    s32 count;
-    s32 emitter;
-    f32 velocity[3];
-    f32 spawn_pos[3];
+    f32 spA4[3];
+    s32 temp_fp;
+    s32 var_s3;
+    s32 var_s4;
+    f32 sp8C[3];
+    f32 sp80[3];
 
-    func_800E3980(cam_pos);
-    if (ml_vec3f_distance_sq(actor->position, cam_pos) < 25000000.0f &&
-        func_800E3E8C(actor->position, actor->actorData[7])) {
-        emitter = func_800B5BE4(0x23);
-        count = 0;
-        actor->unk58 += actor->unk50 * time_getDelta();
-        while (actor->unk58 >= 1.0f) {
-            count++;
-            actor->unk58 -= 1.0f;
+
+    func_800E3980(spA4);
+    if ((ml_vec3f_distance_sq(arg0->position, spA4) < 2.5e7f) && (func_800E3E8C(arg0->position, ((f32*)arg0->actorData)[7])))
+    {
+        temp_fp = func_800B5BE4(0x23);
+        var_s4 = 0;
+        arg0->unk58 += arg0->unk50 * time_getDelta();
+        while (arg0->unk58 >= 1.0f)
+        {
+            arg0->unk58 = (f32)(arg0->unk58 - 1.0f);
+            var_s4 += 1;
         }
-        for (i = 0; i < count; i++) {
-            func_800EFE50(spawn_pos, (f32 *) &actor->actorData[4], (f32 *) actor->actorData,
-                          rand_fBounded(0.0f, 1.0f));
-            ml_vec3f_copy(velocity, spawn_pos);
-            ml_translateAngleDist(velocity, actor->rotation[1], -100.0f);
-            velocity[1] += 100.0f;
-            func_800BABB8(emitter, spawn_pos, velocity, actor->scale * 1.15f,
-                          D_80800478_chwaterfallfx);
-            (*(s32 *) &actor->unk54)++;
-            if (*(s32 *) &actor->unk54 >= (s32) actor->actorData[3]) {
-                *(s32 *) &actor->unk54 = 0;
+        for (var_s3 = 0; var_s3 < var_s4; var_s3++)
+        {
+            func_800EFE50(sp80, &arg0->actorData[4], arg0->actorData, rand_fBounded(0.0f, 1.0f));
+            ml_vec3f_copy(sp8C, sp80);
+            ml_translateAngleDist(sp8C, arg0->rotation[1], -100.0f);
+            sp8C[1] += 100.0f;
+            func_800BABB8(temp_fp, sp80, sp8C, arg0->scale * 1.15f, &D_80800478_chwaterfallfx);
+            arg0->unk54s++;
+            if (arg0->unk54s >= (s32)arg0->actorData[3])
+            {
+                arg0->unk54s = 0;
             }
         }
     }
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C. Its tables hold pointers to functions
-// of this file; IDO's assembler schedules some of these functions differently unless the tables
-// are defined in the same unit. Values are taken from the ROM.
-extern void func_80102EC0();
-extern void func_8010A730();
-extern void func_80107C2C();
-void *D_80800410_chwaterfallfx = (void *) 0x015801BB;
-static u32 D_80800410_chwaterfallfx_rest[17] = {0x1,
-                                                0x0,
-                                                (u32) func_80800148_chwaterfallfx,
-                                                (u32) func_80102EC0,
-                                                (u32) func_8010A730,
-                                                0x17700000,
-                                                0x0,
-                                                0x0,
-                                                0x0,
-                                                0x0,
-                                                0x0,
-                                                0x0,
-                                                (u32) func_8080000C_chwaterfallfx,
-                                                (u32) func_80107C2C,
-                                                0x80000602,
-                                                (u32) func_808001E4_chwaterfallfx,
-                                                0x0};
-u8 D_80800458_chwaterfallfx[32] = {0x0,  0x13, 0x3, 0xEC, 0x0,  0x1,  0x1, 0x90, 0xC,  0x80, 0x0,
-                                   0x1A, 0x1,  0x0, 0x0,  0x80, 0x0,  0xE, 0x0,  0xC0, 0x0,  0xD9,
-                                   0x0,  0x26, 0x0, 0x16, 0x2A, 0xF8, 0x0, 0x0,  0x0,  0x0};
-u8 D_80800478_chwaterfallfx[72] = {
-    0x0,  0x1D, 0x9,  0xDD, 0x0,  0x1B, 0x1,  0xC2, 0x2,  0x26, 0x0,  0x2D, 0x0,  0xC8, 0x0,
-    0xFA, 0x0,  0xE,  0x0,  0xF,  0x0,  0x14, 0x0,  0x16, 0x6,  0x0,  0x0,  0x32, 0x0,  0x0,
-    0x0,  0x33, 0x0,  0x2,  0x0,  0x27, 0xFF, 0x9C, 0xFF, 0x9C, 0x0,  0x64, 0x0,  0x64, 0x0,
-    0x22, 0x0,  0x91, 0x0,  0xAB, 0x0,  0xF8, 0x1,  0xF,  0x0,  0x15, 0x0,  0xC,  0x0,  0xA6,
-    0x0,  0x2B, 0x0,  0x99, 0x0,  0xB3, 0x80, 0x2,  0x1,  0x1A, 0x0,  0x0};

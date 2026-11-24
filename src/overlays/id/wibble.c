@@ -1,245 +1,162 @@
-// Wibble map-mesh effect: radial sine ripples move vertex heights and optionally modulate
-// brightness and distort UVs (6-entry table by mesh id hundreds); an external water-level
-// offset raises or lowers pools.
-#include "common.h"
+#include "id/wibble.h"
 
-typedef struct {
-    s16 ob[3];
-    u16 flag;
-    s16 tc[2];
-    u8 cn[4];
-} WibVtx;
-// One settings entry, selected by mesh id hundreds.
-typedef struct {
-    u8 pad_0[0xE];
-    s16 id;
-} WibbleRecord;
-extern WibbleRecord D_80800770_idwibble[];
-// Leading part of the effect state, as seen by the update functions.
-typedef struct {
-    f32 bbox_min[3];
-    f32 bbox_max[3];
-    u8 pad_18[0xC];
-    f32 phase;
-    s32 pad_28;
-    f32 phase_speed;
-    s32 pad_30;
-    s16 y_offset;
-    u8 pad_36;
-    u8 always_on;
-} WibbleState;
-extern f32 time_getDelta(void);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void _glid_entrypoint_0();
-extern void _idwibble_entrypoint_0(void);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern f32 func_800136D0(f32);
-extern f32 func_800137D4(f32);
-extern f32 func_80013788(f32);
+IdWibbleConfig D_80800770_idwibble[1] = {{4e+02f, 2e+01f, 2e+01f, 0xA, 1, 0}};
+u32 D_80800780_idwibble[20] = {0x43C80000, 0x41A00000, 0x40800000, 0x32080064, 0x43C80000,
+                               0x41A00000, 0x40800000, 0x320000C8, 0x43C80000, 0x41A00000,
+                               0x40800000, 0x8012C,    0x43C80000, 0x0,        0x40800000,
+                               0x32080190, 0x43C80000, 0xC3480000, 0xC2200000, 0x32000384};
 
-// Full effect state (0x38 bytes).
-typedef struct {
-    f32 bbox_min[3];
-    f32 bbox_max[3];
-    s16 mid_height;
-    s16 amplitude;
-    f32 uv_scale;
-    f32 bright_scale;
-    f32 phase;
-    f32 wave_k;
-    f32 phase_speed;
-    u8 bright_base;
-    u8 height_mode;
-    u8 bright_mode;
-    u8 uv_enabled;
-    s16 y_offset;
-    u8 unk_36;
-    u8 always_on;
-} WibbleData50;
-// Layout of one D_80800770 table entry.
-typedef struct {
-    f32 wavelength;
-    f32 height;
-    f32 speed;
-    u8 brightness;
-    u8 uv_amount;
-    s16 id;
-} WibbleSettings50;
-
-// Ripple height at a vertex: sine of the distance from the centre minus the phase.
-// Also writes the UV offset when UV distortion is enabled.
-f32 func_80800000_idwibble(wib, vtx, uv_off)
-u8 *wib;
-s16 *vtx;
-f32 *uv_off;
+f32 func_80800000_idwibble(IdWibble* wibble, Vtx* vtx, f32 scroll[2])
 {
     f32 dist;
-    f32 height;
-    f32 uv_len;
+    f32 h;
+    f32 s;
     f32 pos[3];
-    f32 inv_scale;
+    f32 t;
 
-    pos[0] = vtx[0];
-    pos[1] = vtx[1];
-    pos[2] = vtx[2];
+    pos[0] = vtx->v.ob[0];
+    pos[1] = vtx->v.ob[1];
+    pos[2] = vtx->v.ob[2];
     dist = ml_vec3f_magnitude(pos);
-    height = *(s16 *) (wib + 0x1A) *
-             func_800137D4(
-                 func_800136D0((dist - *(f32 *) (wib + 0x24)) * *(f32 *) (wib + 0x28)));
-    if (wib[0x33]) {
-        uv_len = *(f32 *) (wib + 0x28) * (*(s16 *) (wib + 0x1A) * func_80013788(height));
+    h = func_800137D4(func_800136D0(wibble->frequency * (dist - wibble->phase))) * wibble->amplitude;
+    if (wibble->scroll) {
+        s = ml_cos2f() * wibble->amplitude * wibble->frequency;
         if (dist > 0.0001f) {
-            inv_scale = uv_len / dist;
-            uv_off[0] = pos[0] * inv_scale;
-            uv_off[1] = pos[2] * inv_scale;
+            t = s / dist;
+            scroll[0] = pos[0] * t;
+            scroll[1] = pos[2] * t;
         } else {
-            uv_off[0] = pos[0] * uv_len;
-            uv_off[1] = pos[2] * uv_len;
+            scroll[0] = pos[0] * s;
+            scroll[1] = pos[2] * s;
         }
     }
-    return height;
+    return h;
 }
 
-// Vertex kernel: ripple height, optional brightness and UV distortion.
-void idwibble_entrypoint_0(s32 arg0, WibVtx *src, WibVtx *dst, s32 n, u8 *wib)
+void idwibble_entrypoint_0(s32 arg0, Vtx* src, Vtx* dst, s32 count, IdWibble* wibble)
 {
-    f32 height;
-    s32 bright;
-    f32 uv_off[2];
-    WibVtx *end;
+    Vtx* end;
+    f32 h;
+    f32 scroll[2];
+    s32 shade;
 
-    end = src + n;
-    for (; src < end; src++, dst++) {
-        height = func_80800000_idwibble(wib, src->ob, uv_off);
-        if (wib[0x31] == 1) {
-            dst->ob[1] = *(s16 *) (wib + 0x34) + (*(s16 *) (wib + 0x18) + height);
-        } else if (wib[0x31] == 2) {
-            dst->ob[1] = *(s16 *) (wib + 0x34) + (src->ob[1] + height);
+    for (end = src + count; src < end; src++, dst++) {
+        h = func_80800000_idwibble(wibble, src, scroll);
+        if (wibble->mode == 1) {
+            dst->v.ob[1] = wibble->centerY + h + wibble->offsetY;
+        } else if (wibble->mode == 2) {
+            dst->v.ob[1] = src->v.ob[1] + h + wibble->offsetY;
         }
-        if (wib[0x32] == 1) {
-            bright = height * *(f32 *) (wib + 0x20) + (u32) wib[0x30];
-            dst->cn[0] = (src->cn[0] * bright) >> 8;
-            dst->cn[1] = (src->cn[1] * bright) >> 8;
-            dst->cn[2] = (src->cn[2] * bright) >> 8;
+        if (wibble->shade == 1) {
+            shade = wibble->shadeBase + h * wibble->shadeScale;
+            dst->v.cn[0] = (src->v.cn[0] * shade) >> 8;
+            dst->v.cn[1] = (src->v.cn[1] * shade) >> 8;
+            dst->v.cn[2] = (src->v.cn[2] * shade) >> 8;
         }
-        if (wib[0x33]) {
-            dst->tc[0] = src->tc[0] + *(f32 *) (wib + 0x1C) * uv_off[0];
-            dst->tc[1] = src->tc[1] + *(f32 *) (wib + 0x1C) * uv_off[1];
+        if (wibble->scroll) {
+            dst->v.tc[0] = src->v.tc[0] + scroll[0] * wibble->scrollScale;
+            dst->v.tc[1] = src->v.tc[1] + scroll[1] * wibble->scrollScale;
         }
     }
 }
 
-void idwibble_entrypoint_1(s32 arg0)
+void idwibble_entrypoint_1(s32 arg0) 
 {
 }
-
-// Pick the settings entry for a mesh id (hundreds); falls back to the first entry.
-WibbleRecord *func_80800324_idwibble(s32 mesh_id)
+IdWibbleConfig* func_80800324_idwibble(s32 id)
 {
     s32 i;
 
-    mesh_id -= mesh_id % 100;
+    id -= id % 100;
     for (i = 0; i < 6; i++) {
-        if (mesh_id == D_80800770_idwibble[i].id) {
+        if (id == D_80800770_idwibble[i].id) {
             return &D_80800770_idwibble[i];
         }
     }
     return D_80800770_idwibble;
 }
 
-// Init from the mesh bounding box and the settings entry for the mesh id.
-void idwibble_entrypoint_2(WibbleData50 *wib, s32 mesh_id, s32 unk_2, s32 unk_3,
-                           s32 mode)
+void idwibble_entrypoint_2(IdWibble* wibble, s32 id, s32 arg2, s32 arg3, s32 arg4)
 {
-    WibbleSettings50 *settings;
-    s16 bbox_min[3];
-    s16 bbox_max[3];
-    f32 val;
-    f32 amp;
-    f32 zero = 0.0f; // Matching: comparison value kept in a local so the constant is on the left of c.eq.s.
-    settings = (WibbleSettings50 *) func_80800324_idwibble(mesh_id);
-    mesh_id %= 100;
-    _glidmake_entrypoint_2(unk_2, unk_3, bbox_min, bbox_max);
-    wib->mid_height = (bbox_min[1] + bbox_max[1]) / 2;
-    ml_vec3s_to_vec3f(wib->bbox_min, bbox_min);
-    ml_vec3s_to_vec3f(wib->bbox_max, bbox_max);
-    wib->uv_scale = settings->uv_amount << 6;
-    if (settings->uv_amount)
-        wib->uv_enabled = 1;
-    else
-        wib->uv_enabled = 0;
-    val = settings->height;
-    if (val < 0.0f) {
-        wib->amplitude = -val;
-        wib->height_mode = 2;
-    } else if (val > 0.0f) {
-        wib->height_mode = 0;
-        wib->amplitude = val;
+    IdWibbleConfig* config;
+    s16 lo[3];
+    s16 hi[3];
+    f32 amplitude;
+
+    config = func_80800324_idwibble(id);
+    id %= 100;
+    _glidmake_entrypoint_2(arg2, arg3, lo, hi);
+    wibble->centerY = (lo[1] + hi[1]) / 2;
+    ml_vec3s_to_vec3f(wibble->lo, lo);
+    ml_vec3s_to_vec3f(wibble->hi, hi);
+    wibble->scrollScale = config->scroll << 6;
+    if (config->scroll) {
+        wibble->scroll = TRUE;
     } else {
-        wib->height_mode = 1;
-        wib->amplitude = (wib->bbox_max[1] - wib->bbox_min[1]) * 0.5f;
+        wibble->scroll = FALSE;
     }
-    amp = wib->amplitude;
-    if (zero == amp) {
-        wib->amplitude = 1;
-        amp = wib->amplitude;
+    amplitude = config->amplitude;
+    if (amplitude < 0.0f) {
+        wibble->amplitude = -amplitude;
+        wibble->mode = 2;
+    } else if (amplitude > 0.0f) {
+        wibble->mode = 0;
+        wibble->amplitude = amplitude;
+    } else {
+        wibble->mode = 1;
+        wibble->amplitude = (wibble->hi[1] - wibble->lo[1]) * 0.5f;
     }
-    wib->bright_scale = (f32) (u32) settings->brightness / amp;
-    wib->bright_base = 255 - settings->brightness;
-    if (settings->brightness)
-        wib->bright_mode = 1;
-    else
-        wib->bright_mode = 0;
-    wib->phase = 0.0f;
-    wib->wave_k = 6.2831855f / settings->wavelength;
-    val = settings->speed;
-    if (val < 0.0f)
-        wib->phase_speed = -val;
-    else
-        wib->phase_speed = mesh_id * val;
-    wib->y_offset = 0;
-    if (mode != 1 && mode != 2)
-        wib->always_on = 1;
-    else
-        wib->always_on = 0;
-}
-
-// Update gated by the frustum test, unless always_on is set.
-void idwibble_entrypoint_3(WibbleState *wib, s32 unk_1, s32 unk_2)
-{
-    f32 box_min[3];
-    f32 box_max[3];
-
-    wib->phase += time_getDelta() * wib->phase_speed;
-    ml_vec3f_copy(box_min, wib->bbox_min);
-    ml_vec3f_copy(box_max, wib->bbox_max);
-    box_min[1] += wib->y_offset;
-    box_max[1] += wib->y_offset;
-    if (wib->always_on || func_800E3D0C(wib->bbox_min, wib->bbox_max)) {
-        _glid_entrypoint_0(unk_1, unk_2, _idwibble_entrypoint_0, wib);
+    if (wibble->amplitude == 0.0f) {
+        wibble->amplitude = 1;
+    }
+    wibble->shadeScale = config->shade / (f32)wibble->amplitude;
+    wibble->shadeBase = 0xFF - config->shade;
+    if (config->shade) {
+        wibble->shade = TRUE;
+    } else {
+        wibble->shade = FALSE;
+    }
+    wibble->phase = 0.0f;
+    wibble->frequency = 6.2831855f / config->period;
+    if (config->speed < 0.0f) {
+        wibble->speed = -config->speed;
+    } else {
+        wibble->speed = id * config->speed;
+    }
+    wibble->offsetY = 0;
+    switch (arg4) {
+        case 1:
+        case 2:
+            wibble->alwaysDraw = FALSE;
+            break;
+        default:
+            wibble->alwaysDraw = TRUE;
+            break;
     }
 }
 
-// Update without the frustum test.
-void idwibble_entrypoint_4(f32 *wib, s32 unk_1, s32 unk_2)
+void idwibble_entrypoint_3(IdWibble* wibble, s32 arg1, s32 arg2)
 {
-    wib[9] += time_getDelta() * wib[11];
-    _glid_entrypoint_0(unk_1, unk_2, _idwibble_entrypoint_0);
+    f32 lo[3];
+    f32 hi[3];
+
+    wibble->phase += time_getDelta() * wibble->speed;
+    ml_vec3f_copy(lo, wibble->lo);
+    ml_vec3f_copy(hi, wibble->hi);
+    lo[1] += wibble->offsetY;
+    hi[1] += wibble->offsetY;
+    if (wibble->alwaysDraw || func_800E3D0C(wibble->lo, wibble->hi)) {
+        _glid_entrypoint_0(arg1, arg2, _idwibble_entrypoint_0, wibble);
+    }
 }
 
-// Set the water level offset; used by Dippy's pool, the GI toxic pools and the CCL lake.
-void idwibble_entrypoint_5(wib, y_offset) s32 wib;
-s16 y_offset;
+void idwibble_entrypoint_4(IdWibble* wibble, s32 arg1, s32 arg2)
 {
-    *(s16 *) (wib + 0x34) = y_offset;
+    wibble->phase += time_getDelta() * wibble->speed;
+    _glid_entrypoint_0(arg1, arg2, _idwibble_entrypoint_0, wibble);
 }
 
-// TU-NOTE: the .data of this overlay is defined here in C, values taken from the ROM.
-// D_8080077E_idwibble = D_80800770_idwibble + 0xE and D_8080078E_idwibble = D_80800780_idwibble + 0xE
-// are linker symbols in undefined_syms.us.txt.
-WibbleRecord D_80800770_idwibble[1] = {0x43, 0xC8, 0x0, 0x0, 0x41, 0xA0, 0x0, 0x0,
-                                       0x41, 0xA0, 0x0, 0x0, 0xA,  0x1,  0x0};
-u32 D_80800780_idwibble[20] = {0x43C80000, 0x41A00000, 0x40800000, 0x32080064, 0x43C80000,
-                               0x41A00000, 0x40800000, 0x320000C8, 0x43C80000, 0x41A00000,
-                               0x40800000, 0x8012C,    0x43C80000, 0x0,        0x40800000,
-                               0x32080190, 0x43C80000, 0xC3480000, 0xC2200000, 0x32000384};
+void idwibble_entrypoint_5(IdWibble* wibble, s16 offsetY)
+{
+    wibble->offsetY = offsetY;
+}

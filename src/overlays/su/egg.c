@@ -1,8 +1,5 @@
-// Shared egg projectile code for all egg kinds: spawn (with homing cheat), per-frame update, hit
-// detection, message handling, lifetime checks and despawn with the explosion effect.
 #include "common.h"
 
-extern u32 D_80800E40_suegg[];
 typedef struct EggSpriteClock {
     f32 speed;
     f32 time;
@@ -31,7 +28,6 @@ typedef struct {
     u32 unk_39_40 : 1;
     u32 pad_2 : 22;
 } CodexEggFlags;
-extern u8 D_80800E54_suegg[];
 extern void _fxegg_entrypoint_0(s32, f32 *, f32);
 typedef struct {
     u8 pad[0x2A];
@@ -81,12 +77,44 @@ typedef struct {
     f32 last_pos[3];
 } EggSoundPosition61;
 extern int func_800E3E8C(f32 *, f32);
-extern s32 D_80800E64_suegg[];
 extern void func_8010D254(f32 *);
 extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
 s32 suegg_entrypoint_18();
 void suegg_entrypoint_22();
 s32 func_80800DC0_suegg();
+// TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file, and IDO
+// schedules some of them differently unless the tables are in the same unit. Values are from the ROM.
+extern void _suegg_entrypoint_10();
+
+void suegg_entrypoint_4(Actor *actor, s32 explode);
+int suegg_entrypoint_9(Actor *actor, s32 param_1);
+void suegg_entrypoint_3(s32 arg0);
+void suegg_entrypoint_15(s32 arg0);
+void *suegg_entrypoint_0();
+void func_8080000C_suegg(s32 *actor);
+void func_80800064_suegg(Actor *actor);
+void suegg_entrypoint_1(s32 actor, f32 speed);
+void suegg_entrypoint_2(Actor *actor);
+void suegg_entrypoint_5(Actor *actor);
+s16 suegg_entrypoint_6(u8 *hitbox, s32 out_delta, s32 *out_type);
+s16 suegg_entrypoint_7(void);
+s32 func_80800390_suegg(Actor *actor);
+int suegg_entrypoint_10(s32 hitbox, s32 param_1, s32 other);
+u8 *suegg_entrypoint_11(s32 param_0, s32 param_1, s32 owner);
+int suegg_entrypoint_12(Actor *actor);
+int suegg_entrypoint_13(Actor *actor);
+int suegg_entrypoint_14(Actor *actor);
+void suegg_entrypoint_16(Actor *actor);
+s32 suegg_entrypoint_17(Actor *actor, s32 msg, s32 player);
+s32 suegg_entrypoint_19(s32 actor, s32 out);
+s32 suegg_entrypoint_20(s32 actor, s32 out);
+void suegg_entrypoint_21(s32 actor, s32 param_1);
+void suegg_entrypoint_23(s32 actor);
+
+u32 D_80800E40_suegg[5] = {0x0, 0x0, 0x0, (u32) _suegg_entrypoint_10, 0x0};
+u8 D_80800E54_suegg[16] = {0x0, 0x13, 0x4, 0x7,  0x0,  0xD,  0x1, 0x99,
+                           0x1, 0xB3, 0x0, 0x16, 0x32, 0xC8, 0x0, 0x0};
+s32 D_80800E64_suegg[7] = {0x130418, 0xD00F3, 0x10C0016, 0x2EE00000, 0x0, 0x0, 0x0};
 
 void *suegg_entrypoint_0()
 {
@@ -125,8 +153,6 @@ void suegg_entrypoint_1(s32 actor, f32 speed)
     *(f32 *) actor_getAdditionalMem(actor, 0) = speed;
 }
 
-void suegg_entrypoint_15();
-
 void suegg_entrypoint_2(Actor *actor)
 {
     EggLightState *state;
@@ -143,11 +169,9 @@ void suegg_entrypoint_2(Actor *actor)
     suegg_entrypoint_15((s32) actor);
 }
 
-void suegg_entrypoint_4();
-
-void suegg_entrypoint_3(s32 actor)
+void suegg_entrypoint_3(s32 arg0)
 {
-    suegg_entrypoint_4(actor, 1);
+    suegg_entrypoint_4(arg0,1);
 }
 
 // Despawn, optionally with the egg-type explosion effect.
@@ -244,9 +268,9 @@ s32 func_80800390_suegg(Actor *actor)
     return result;
 }
 
-void suegg_entrypoint_8(s32 actor)
+void suegg_entrypoint_8(s32 arg0)
 {
-    suegg_entrypoint_9(actor, 1);
+    suegg_entrypoint_9(arg0,1);
 }
 
 // Hit detection against props and players.
@@ -383,10 +407,9 @@ int suegg_entrypoint_14(Actor *actor)
     return state->timer > limit + limit || !flag_getValue(0x662);
 }
 
-void suegg_entrypoint_15(s32 arg0)
+void suegg_entrypoint_15(s32 arg0) 
 {
 }
-
 // Per-frame update: homing, movement, sprite animation, light.
 void suegg_entrypoint_16(Actor *actor)
 {
@@ -518,11 +541,3 @@ if ((func_800D3948() == 0) && (func_800F6CC8(player) != (0 * 0))) {
 
 return 0;
 }
-
-// TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file, and IDO
-// schedules some of them differently unless the tables are in the same unit. Values are from the ROM.
-extern void _suegg_entrypoint_10();
-u32 D_80800E40_suegg[5] = {0x0, 0x0, 0x0, (u32) _suegg_entrypoint_10, 0x0};
-u8 D_80800E54_suegg[16] = {0x0, 0x13, 0x4, 0x7,  0x0,  0xD,  0x1, 0x99,
-                           0x1, 0xB3, 0x0, 0x16, 0x32, 0xC8, 0x0, 0x0};
-s32 D_80800E64_suegg[7] = {0x130418, 0xD00F3, 0x10C0016, 0x2EE00000, 0x0, 0x0, 0x0};

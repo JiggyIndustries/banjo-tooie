@@ -1,52 +1,42 @@
-// Two hidden mechanisms: a key stream derived from the CIC chip that decrypts type-10 assets,
-// and entry points that copy anti-tamper result bits into game flags.
-#include "common.h"
+#include "gl/dbDll.h"
 
-extern OSMesgQueue *func_80016928(void);
-extern void func_80016934(s32);
-extern void cic_send_challenge();
-extern void cic_read_response(OSMesgQueue *);
-extern void *heap_alloc(s32);
-extern u8 D_80079D70[];
+extern s32 D_80079D70[];
 
-// CIC challenge/response key stream and XOR decryption of type-10 assets.
-// Sends a 14-byte challenge built from the 16-bit seed to the CIC and reads the
-// 16-byte response into response.
-void func_80800000_gldbDll(u8 *response, s32 seed)
+void func_80800000_gldbDll(u8* response, s32 seed)
 {
+    OSMesgQueue* mq = func_80016928();
+    u8 challenge[0x10];
     s32 i;
-    u8 challenge[16];
-    OSMesgQueue *queue;
-    u16 word;
 
-    queue = func_80016928();
     for (i = 0; i < 14; i += 2) {
-        word = (seed >> i) | (seed << (16 - i));
-        challenge[i] = word;
-        challenge[i + 1] = word & 0xFF00;
+        u16 value = (seed >> i) | (seed << (16 - i));
+
+        challenge[i] = value;
+        challenge[i + 1] = value & 0xFF00;
     }
     challenge[14] = 0;
     challenge[15] = 2;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < 0x10; i++) {
         response[i] = 0;
     }
     func_80016934(5);
-    cic_send_challenge(challenge, queue);
-    osRecvMesg(queue, NULL, OS_MESG_BLOCK);
-    cic_read_response(queue);
-    osRecvMesg(queue, NULL, OS_MESG_BLOCK);
+    cic_send_challenge(challenge, mq);
+    osRecvMesg(mq, NULL, OS_MESG_BLOCK);
+    cic_read_response(mq);
+    osRecvMesg(mq, NULL, OS_MESG_BLOCK);
     func_8001E170(response);
     func_80016934(0);
 }
 
-// XORs buf with the 14-byte key stream derived from seed.
-void func_808000E8_gldbDll(u8 *buf, s32 seed, s32 size)
+void func_808000E8_gldbDll(u8* data, s32 seed, s32 size)
 {
-    u8 key[14];
+    u8 key[0x10];
     s32 i;
+
     func_80800000_gldbDll(key, seed);
-    for (i = 0; i < size; i++)
-        buf[i] = buf[i] ^ key[i % 14];
+    for (i = 0; i < size; i++) {
+        data[i] = data[i] ^ key[i % 14];
+    }
 }
 
 // Asset loader for encrypted assets: reads and decrypts the asset, unpacks it into
@@ -74,46 +64,34 @@ void *gldbDll_entrypoint_0(s32 asset_id, s32 *out_size)
     return (void *) size;
 }
 
-// Periodically write anti-tamper result bits into game flags.
-// Passes each byte of the eeprom and reflight tamper values, plus 0x9C4, to flag_setValueTrue.
-int gldbDll_entrypoint_1()
+void gldbDll_entrypoint_1(void)
 {
-    int i;
-    int shift;
-    // Matching: the shift temporary is needed for the match.
-    for (i = 0; i < 4; i++) {
-        shift = i * 8;
-        flag_setValueTrue(((int) (_gleeprom_entrypoint_0() & (0xFF << shift)) >> shift) + 0x9C4);
-    }
+    s32 i;
 
-    for (i = 0; i < 4; i++) {
-        shift = i * 8;
-        flag_setValueTrue(((int) (_glreflight_entrypoint_0() & (0xFF << shift)) >> shift) + 0x9C4);
+    for (i = 0; i < 32; i += 8) {
+        flag_setValueTrue(((_gleeprom_entrypoint_0() & (0xFF << i)) >> i) + 0x9C4);
+    }
+    for (i = 0; i < 32; i += 8) {
+        flag_setValueTrue(((_glreflight_entrypoint_0() & (0xFF << i)) >> i) + 0x9C4);
     }
 }
 
-// Copies the bits of the combined tamper value into game flags 0x648..0x64F,
-// 0x660..0x667, 0x688..0x68F and 0x6A0..0x6A7.
 void gldbDll_entrypoint_2(void)
 {
-    s32 bit;
-    u32 tamper;
-    u32 eeprom;
+    s32 eeprom = _gleeprom_entrypoint_0();
+    u32 bits = D_80079D70[0x7B] | _glreflight_entrypoint_0() | eeprom;
+    s32 i;
 
-    eeprom = _gleeprom_entrypoint_0();
-    tamper = (*(u32 *) (D_80079D70 + 0x1EC) | _glreflight_entrypoint_0()) | eeprom;
-    for (bit = 0; bit < 8; bit++) {
-        flag_setValue(bit + 0x648, ((1 << bit) & tamper) >> bit);
+    for (i = 0; i < 8; i++) {
+        flag_setValue(FLAG2_648_UNK + i, ((1 << i) & bits) >> i);
     }
-    for (bit = 8; bit < 16; bit++) {
-        flag_setValue(bit + 0x658, ((1 << bit) & tamper) >> bit);
+    for (i = 8; i < 16; i++) {
+        flag_setValue(FLAG2_658_UNK + i, ((1 << i) & bits) >> i);
     }
-    for (bit = 16; bit < 24; bit++) {
-        flag_setValue(bit + 0x670, ((1 << bit) & tamper) >> bit);
+    for (i = 16; i < 24; i++) {
+        flag_setValue(FLAG2_670_UNK + i, ((1 << i) & bits) >> i);
     }
-    for (bit = 24; bit < 32; bit++) {
-        flag_setValue(bit + 0x680, ((1 << bit) & tamper) >> bit);
+    for (i = 24; i < 32; i++) {
+        flag_setValue(FLAG2_680_UNK + i, ((1 << i) & bits) >> i);
     }
 }
-
-// TU-NOTE: .data is defined here in C; values are taken from the ROM.

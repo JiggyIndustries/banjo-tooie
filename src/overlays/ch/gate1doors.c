@@ -1,197 +1,150 @@
-// Possibly a pair of linked gate doors that find each other; an attack hit on either one sets a
-// game flag and swings both open with debris and sound. They stay open on later visits.
-#include "common.h"
+#include "ch/gate1doors.h"
 
-extern int D_808004B8_chgate1doors[];
-extern int D_80800500_chgate1doors[];
-extern u8 D_80800480_chgate1doors[];
-extern u8 D_80800494_chgate1doors[];
-extern u8 D_808004A8_chgate1doors[];
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern void func_80109748(f32 *, s32, s32, s32, f32, s32, s32, s32);
-extern s32 func_80102CF4(Actor *, f32);
-extern void func_80102B2C(Actor *, f32);
+void func_80800128_chgate1doors(Actor* arg0);
+void func_808000A4_chgate1doors(Actor* arg0);
+s32 func_80800000_chgate1doors(Actor* arg0, s32 msg, s32 arg2);
+void func_80800334_chgate1doors(Actor* arg0);
+void func_808002B0_chgate1doors(Actor* arg0);
 
-// Message 0x40 on either leaf: set flag 0xB1 and wake both doors.
-s32 func_80800000_chgate1doors(u8 *door, s32 message, s32 param_2)
+s32 D_80800480_chgate1doors[5] = {0x130413, 0xA00E6, 0x166D60, 0x104E2, 0x13880000};
+s32 D_80800494_chgate1doors[5] = {0x1303F1, 0xA0100, 0x166D60, 0x104E2, 0x13880000};
+u32 D_808004A8_chgate1doors[4] = {0x1304AD, 0x1661A8, 0x100FA, 0x13880000};
+ActorData D_808004B8_chgate1doors = {86, 296, 0x654, 1, NULL, func_80800128_chgate1doors, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 3076}}, NULL, func_80108ED0, 0, 0, func_808000A4_chgate1doors,
+    func_80107C2C, {{-32768, 11264}}, func_80800000_chgate1doors, 0, 0};
+ActorData D_80800500_chgate1doors = {87, 297, 0x655, 1, NULL, func_80800334_chgate1doors, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 3076}}, NULL, func_80108ED0, 0, 0, func_808002B0_chgate1doors,
+    func_80107C2C, {{-32768, 11264}}, func_80800000_chgate1doors, 0, 0};
+
+s32 func_80800000_chgate1doors(Actor* arg0, s32 msg, s32 arg2)
 {
-    u8 *other;
+    Actor* other;
 
-    if (message == 0x40) {
-        other = func_80106790(*(s32 *) ((s8 *) door + 0x3C));
-        if ((s32) ((u32) (u16) *(u16 *) ((s8 *) door + 0x72) >> 0xA) < 3) {
-            func_80103110(door, 1);
-        }
-        if ((s32) ((u32) (u16) *(u16 *) ((s8 *) other + 0x72) >> 0xA) < 3) {
-            func_80103110(other, 1);
-        }
-        actor_disableCollision(door);
-        actor_disableCollision(other);
-        flag_setValueTrue(0xB1);
-    } else {
-        return 0;
-    }
-    return 1;
-}
-
-// Door 0x128: finds its partner 0x129 and links them; opens at once if flag 0xB1 is set.
-int func_808000A4_chgate1doors(Actor *door)
-{
-    s32 *base;
-    base = (s32 *) ((char *) door + 0x4);
-    if (flag_getValue(0xB1)) {
-        base = (char *) door;
-        *(f32 *) ((char *) base + 0x48) = 90.0f;
-        actor_disableCollision(door);
-        func_80101FDC(door, 3);
-    } else {
-        Actor *other;
-        other = _subaddiefind_entrypoint_0(base, 0x129, -1, 0);
-        base = (char *) door;
-        if (other != 0) {
-            *(s32 *) (0x3C + (char *) other) = *(s32 *) (base + 0);
-            *(s32 *) (base = (char *) door + 0x3C) = *(s32 *) ((char *) other + 0);
-        }
-    }
-}
-
-// Door 0x128: once opened, spawns debris and sounds and swings open by +90 degrees.
-void func_80800128_chgate1doors(Actor *door)
-{
-    f32 debris_pos[3];
-    switch (door->unk70_10) {
-        case 1:
-            if (flag_getValue(0xB1)) {
-                ml_vec3f_getVecFromYaw(debris_pos, door->rotation[1] - 180.0f, 400.0f);
-                ml_vec3f_add(debris_pos, door->position);
-                func_80109748(debris_pos, 8, -40, 100, 2.15f, 180, 60, 80);
-                _subaddieaudioquick_entrypoint_2(door, door->position,
-                                                 D_80800480_chgate1doors);
-                _subaddieaudioquick_entrypoint_2(door, door->position,
-                                                 D_80800494_chgate1doors);
-                func_80101FDC(door, 2);
-                _subaddieDll_entrypoint_4(door, 1);
-                ((u8 *) door)[0x74] &= ~0x40;
-                *(f32 *) ((u8 *) door + 0x58) = 0.0f;
+    switch (msg) {
+        case 0x40:
+            other = func_80106790(arg0->unk3C);
+            if ((s32)arg0->unk70_10 < 3) {
+                func_80103110(arg0, 1);
             }
-        case 3:
+            if ((s32)other->unk70_10 < 3) {
+                func_80103110(other, 1);
+            }
+            actor_disableCollision(arg0);
+            actor_disableCollision(other);
+            flag_setValueTrue(FLAG_0B1_UNK);
             break;
-        case 2:
-            *(f32 *) ((u8 *) door + 0x54) = 90.0f;
-            _subaddieaudioloop_entrypoint_4(door, door->position, 1, D_808004A8_chgate1doors);
-            if (func_80102CF4(door, 2.0f)) {
-                func_80101FDC(door, 3);
-                func_80103110(door, 0);
-                _subaddieaudioloop_entrypoint_2(door);
-                return;
-            }
-            func_80102B2C(door, 1.0f);
+
+        default:
+            return FALSE;
+    }
+    return TRUE;
+}
+
+void func_808000A4_chgate1doors(Actor* arg0)
+{
+    Actor* other;
+
+    if (flag_getValue(FLAG_0B1_UNK)) {
+        arg0->rotation[1] = 90.0f;
+        actor_disableCollision(arg0);
+        func_80101FDC(arg0, 3);
+        return;
+    }
+    other = _subaddiefind_entrypoint_0(arg0->position, 0x129, -1, 0);
+    if (other != NULL) {
+        other->unk3C = arg0->unk0;
+        arg0->unk3C = other->unk0;
     }
 }
 
-// Door 0x129: finds its partner 0x128 and links them; opens at once if flag 0xB1 is set.
-int func_808002B0_chgate1doors(Actor *door)
+void func_80800128_chgate1doors(Actor* arg0)
 {
-    s32 *base;
-    base = (s32 *) ((char *) door + 0);
-    if (flag_getValue(0xB1)) {
-        *(f32 *) ((char *) base + 0x48) = -90.0f;
-        actor_disableCollision(door);
-        func_80101FDC(door, 3);
-    } else {
-        Actor *other;
-        other = _subaddiefind_entrypoint_0((char *) door + 4, 0x128, -1, 0);
-        if (other != 0) {
-            *(s32 *) ((char *) other + 0x3C) = *(s32 *) ((char *) door + 0);
-            *(s32 *) ((char *) door + 0x3C) = *(s32 *) ((char *) other + 0);
-        }
-    }
-}
+    f32 vec[3];
 
-// Door 0x129: once opened, spawns debris and swings open by -90 degrees.
-void func_80800334_chgate1doors(Actor *door)
-{
-    f32 debris_pos[3];
-    switch (door->unk70_10) {
+    switch (arg0->unk70_10) {
         case 1:
-            if (flag_getValue(0xB1)) {
-                ml_vec3f_getVecFromYaw(debris_pos, door->rotation[1], 400.0f);
-                ml_vec3f_add(debris_pos, door->position);
-                func_80109748(debris_pos, 8, -40, 100, 2.15f, 180, 60, 80);
-                func_80101FDC(door, 2);
-                func_80103110(door, 1);
+            if (flag_getValue(FLAG_0B1_UNK)) {
+                ml_vec3f_getVecFromYaw(vec, arg0->rotation[1] - 180.0f, 400.0f);
+                ml_vec3f_add(vec, arg0->position);
+                func_80109748(vec, 8, -0x28, 0x64, 2.15f, 0xB4, 0x3C, 0x50);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800480_chgate1doors);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800494_chgate1doors);
+                func_80101FDC(arg0, 2);
+                _subaddieDll_entrypoint_4(arg0, 1);
+                arg0->unk74_30 = 0;
+                arg0->unk58 = 0.0f;
             }
             break;
+
         case 2:
-            door->unk54 = -90.0f;
-            if (func_80102CF4(door, 2.0f)) {
-                func_80101FDC(door, 3);
-                func_80103110(door, 0);
+            arg0->unk54 = 90.0f;
+            _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808004A8_chgate1doors);
+            if (func_80102CF4(arg0, 2.0f)) {
+                func_80101FDC(arg0, 3);
+                func_80103110(arg0, 0);
+                _subaddieaudioloop_entrypoint_2(arg0);
             } else {
-                func_80102B2C(door, 1.0f);
+                func_80102B2C(arg0, 1.0f);
             }
+            break;
+
         case 3:
             break;
     }
 }
 
-int chgate1doors_entrypoint_0()
+void func_808002B0_chgate1doors(Actor* arg0)
+{
+    Actor* other;
+
+    if (flag_getValue(FLAG_0B1_UNK)) {
+        arg0->rotation[1] = -90.0f;
+        actor_disableCollision(arg0);
+        func_80101FDC(arg0, 3);
+        return;
+    }
+    other = _subaddiefind_entrypoint_0(arg0->position, 0x128, -1, 0);
+    if (other != NULL) {
+        other->unk3C = arg0->unk0;
+        arg0->unk3C = other->unk0;
+    }
+}
+
+void func_80800334_chgate1doors(Actor* arg0)
+{
+    f32 vec[3];
+
+    switch (arg0->unk70_10) {
+        case 1:
+            if (flag_getValue(FLAG_0B1_UNK)) {
+                ml_vec3f_getVecFromYaw(vec, arg0->rotation[1], 400.0f);
+                ml_vec3f_add(vec, arg0->position);
+                func_80109748(vec, 8, -0x28, 0x64, 2.15f, 0xB4, 0x3C, 0x50);
+                func_80101FDC(arg0, 2);
+                func_80103110(arg0, 1);
+            }
+            break;
+
+        case 2:
+            arg0->unk54 = -90.0f;
+            if (func_80102CF4(arg0, 2.0f)) {
+                func_80101FDC(arg0, 3);
+                func_80103110(arg0, 0);
+            } else {
+                func_80102B2C(arg0, 1.0f);
+            }
+            break;
+
+        case 3:
+            break;
+    }
+}
+
+ActorData* chgate1doors_entrypoint_0()
 {
     return &D_808004B8_chgate1doors;
 }
-
-int chgate1doors_entrypoint_1()
+ActorData* chgate1doors_entrypoint_1()
 {
-    return (int) &D_80800500_chgate1doors;
+    return &D_80800500_chgate1doors;
 }
-
-// TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file and
-// IDO's assembler schedules them differently otherwise. Values are taken from the ROM.
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-u8 D_80800480_chgate1doors[20] = {0x0,  0x13, 0x4, 0x13, 0x0, 0xA,  0x0,  0xE6, 0x0, 0x16,
-                                  0x6D, 0x60, 0x0, 0x1,  0x4, 0xE2, 0x13, 0x88, 0x0, 0x0};
-u8 D_80800494_chgate1doors[20] = {0x0,  0x13, 0x3, 0xF1, 0x0, 0xA,  0x1,  0x0,  0x0, 0x16,
-                                  0x6D, 0x60, 0x0, 0x1,  0x4, 0xE2, 0x13, 0x88, 0x0, 0x0};
-u8 D_808004A8_chgate1doors[16] = {0x0, 0x13, 0x4, 0xAD, 0x0,  0x16, 0x61, 0xA8,
-                                  0x0, 0x1,  0x0, 0xFA, 0x13, 0x88, 0x0,  0x0};
-int D_808004B8_chgate1doors[18] = {0x560128,
-                                   0x6540001,
-                                   0x0,
-                                   (u32) func_80800128_chgate1doors,
-                                   (u32) func_80105834,
-                                   (u32) func_80101870,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0xC04,
-                                   0x0,
-                                   (u32) func_80108ED0,
-                                   0x0,
-                                   (u32) func_808000A4_chgate1doors,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFD400,
-                                   (u32) func_80800000_chgate1doors,
-                                   0x0};
-int D_80800500_chgate1doors[20] = {0x570129,
-                                   0x6550001,
-                                   0x0,
-                                   (u32) func_80800334_chgate1doors,
-                                   (u32) func_80105834,
-                                   (u32) func_80101870,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0xC04,
-                                   0x0,
-                                   (u32) func_80108ED0,
-                                   0x0,
-                                   (u32) func_808002B0_chgate1doors,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFD400,
-                                   (u32) func_80800000_chgate1doors,
-                                   0x0,
-                                   0x0,
-                                   0x0};

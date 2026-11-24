@@ -1,35 +1,28 @@
-// Most likely the Hillbilly baddie on the shared su/coaster walker framework. It hides and pops
-// up (models 0x789/0x78A), chases the player along a route and has the usual hit/death/stun states.
-#include "common.h"
+#include "ch/hillbilly.h"
 
-extern int D_80800C60_chhillbilly[];
 typedef struct {
-    u8 pad[0x28];
-    u32 pad28 : 18;
-    u32 flag : 1;
-    u32 rest : 13;
-} HillSub;
-extern void func_800DF744(s32, s32, HillSub **);
-extern void _sucoaster_entrypoint_20(HillSub **, s32);
-extern void ml_vec3f_copy(void *, void *);
-extern s32 D_80800CB4_chhillbilly[];
+    /* 0x00 */ s16 position[3];
+    /* 0x06 */ s16 unk6[3];
+} HillbillyCoaster;
+
 typedef struct {
-    u8 pad_0[0x64];
-    u32 : 2;
-    u32 joy_control : 1;
-    u32 : 29;
-} HillbillyFlags1262;
-extern s32 _subaddiejoy_entrypoint_6(Actor *, s32);
-extern int _sucoaster_entrypoint_13(Actor *);
-typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_64_30 : 2;
-    u32 joy_control : 1;
-    u32 pad_64_0 : 29;
-} PlantActorFlags;
-extern s32 _subaddieDll_entrypoint_3(Actor *);
-extern void _sucoaster_entrypoint_6();
-extern void _sucoaster_entrypoint_10(Actor *, s32);
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ f32 unkC;
+} HillbillyData;
+
+#define HILLBILLY_DATA(a) ((HillbillyData*)(a)->actorData)
+
+s32 func_808002F0_chhillbilly(Actor* arg0);
+void func_80800348_chhillbilly(Actor* arg0);
+s32 func_808003C8_chhillbilly(Actor* arg0);
+s32 func_8080042C_chhillbilly(Actor* arg0);
+void func_8080046C_chhillbilly(Actor* arg0);
+void func_808004D0_chhillbilly(Actor* arg0);
+s32 func_808006B4_chhillbilly(Actor* arg0, s32 arg1, s32 arg2);
+void func_80800894_chhillbilly(Actor* arg0, s32 state);
+void func_80800944_chhillbilly(Actor* arg0);
+void func_808009D8_chhillbilly(Actor* arg0, s32 model, s32 arg2);
+
 typedef struct {
     u8 pad0[0x64];
     u32 pad64 : 2;
@@ -44,215 +37,202 @@ typedef struct {
     u8 pad0[0x2A];
     u8 unk2A;
 } HillbillyModel;
-extern u8 D_80800B54_chhillbilly[];
-extern s32 _sucoaster_entrypoint_21(Actor *, s32, s32);
-extern void func_80101074();
-extern s32 _sucoaster_entrypoint_3(u8 *);
-extern void ml_vec3s_to_vec3f(f32 *, f32 *);
-extern void func_800BBCB8(void *, s32, s32, s32, void *);
-extern s32 D_80800CF0_chhillbilly[];
-extern void func_80103140();
-extern void func_801032B0();
-extern void func_8010A3E8(Actor *, f32);
-extern void _subaddieskeleton_entrypoint_3(Unk80132ED0 *, s32, f32 *);
-extern f32 func_8010CD28(Actor *);
-extern void func_80102BF8(Actor *, f32, f32, f32);
-extern f32 func_80102D78(Actor *, f32 *);
-extern void _subaddieaudioquick_entrypoint_3(Actor *, f32 *, void *, f32);
-extern void _sucoaster_entrypoint_7(Actor *, s32, f32);
-extern u8 D_80800CA8_chhillbilly[];
-typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_1 : 2;
-    u32 joy_control : 1;
-    u32 pad_2 : 29;
-    u8 pad_3[0x10];
-    u32 pad_4 : 29;
-    u32 disabled : 1;
-    u32 pad_5 : 2;
-} HillbillyFlags62;
-extern f32 func_800EFC7C();
-extern s32 func_800D9058(f32);
-extern void func_8010297C(Actor *, f32, f32, f32);
-typedef struct {
-    u32 pad64_30 : 2;
-    u32 joy_control : 1;
-    u32 pad64_0 : 29;
-} ActorFlags64;
-void func_808009D8_chhillbilly();
-s32 func_808002F0_chhillbilly();
-s32 func_808006B4_chhillbilly();
+extern void _sucoaster_entrypoint_1();
+extern void _sucoasterhit_entrypoint_0();
 
-int *chhillbilly_entrypoint_0()
+void func_80800064_chhillbilly(Actor* arg0);
+void func_80800298_chhillbilly(Actor* arg0, GraphicsBuffers* arg1);
+void func_8080000C_chhillbilly(Actor* arg0);
+s32 func_80800540_chhillbilly(Actor *actor, s32 msg, s32 msg_data);
+
+u32 D_80800B40_chhillbilly[5] = {0x160001, 0xE0001, 0xD0001, 0x100001, 0x160001};
+s32 D_80800B54_chhillbilly = 42;
+s32 D_80800B58_chhillbilly[20] = {0x3FA00000, 0x2B0000, 0x1E, 0x3FA66666, 0x21C0000,
+    0x10, 0x3FA66666, 0x20E0000, 0x1C, 0x3FA66666, 0x10E0000, 0x14, 0x3F99999A, 0x2180000,
+    6, 0x3F99999A, 0x20A0000, 1, 0x3FC00000, 0x1120000};
+u32 D_80800BA8_chhillbilly[46] = {
+    0x0,        0x0,       0x3F19999A, 0x21D0001, 0x3F19999A, 0x21D0001, 0x3FC00000, 0x21A0001,
+    0x3F800000, 0x21A0001, 0x3FC00000, 0x21A0001, 0x3FC00000, 0x21A0001, 0x0,        0x0,
+    0x3FC00000, 0x21A0001, 0x3F99999A, 0x3E10002, 0x3FC00000, 0x21A0001, 0x3F000000, 0x3E20002,
+    0x3FB33333, 0x21B0002, 0x3FB33333, 0x21B0084, 0x3F19999A, 0x21D0001, 0x3FC00000, 0x21A0020,
+    0x0,        0x0,       0x3F8CCCCD, 0x21C0001, 0x3FC00000, 0x21A0001, 0x3F666666, 0x2180002,
+    0x3F8CCCCD, 0x2190002, 0x3F4CCCCD, 0x21A0001, 0x3F8CCCCD, 0x21C0001};
+int D_80800C60_chhillbilly[18] = {0x1A10150,
+                                  0x78A0016,
+                                  (u32) &D_80800BA8_chhillbilly,
+                                  (u32) func_80800064_chhillbilly,
+                                  (u32) func_80105834,
+                                  (u32) func_80800298_chhillbilly,
+                                  0xBB80000,
+                                  0x3F800000,
+                                  0x0,
+                                  0x43050361,
+                                  (u32) _sucoaster_entrypoint_1,
+                                  (u32) _sucoasterhit_entrypoint_0,
+                                  0x0,
+                                  (u32) func_8080000C_chhillbilly,
+                                  (u32) func_80107C2C,
+                                  -0x7BCDABE3,
+                                  (u32) func_80800540_chhillbilly,
+                                  (u32) &D_80800B40_chhillbilly};
+u32 D_80800CA8_chhillbilly[3] = {0x1304CF, 0xD00F3, 0x10C0000};
+s32 D_80800CB4_chhillbilly[15] = {0x1D078A, 0x270064, 0xC800C8, 0x190001B, 0xFCE0FD44, 0x150000, 0x66002B, 0x3000400,
+    0x2CFF6A, 0x12CFF6A, 0x960190, 0x960007, 0x30004, 0x800016, 0x1820000};
+s32 D_80800CF0_chhillbilly[16] = {0x1D06A4, 0x161182, 0x1BFDA8, 0xFDA80027, 0xFDA8FDA8, 0x2580258, 0x2D0096, 0xC80022,
+    0xC0019, 0, 0x2B0099, 0xCC0015, 179, 0xB0032, 0x3CFFF6, 0xFFEC0000};
+
+ActorData* chhillbilly_entrypoint_0()
 {
     return &D_80800C60_chhillbilly;
 }
 
-s32 func_8080000C_chhillbilly(s32 actor)
+void func_8080000C_chhillbilly(Actor* arg0)
 {
-    s32 data;
+    HillbillyCoaster* coaster;
 
-    if (_sucoaster_entrypoint_0(actor, 0xC)) {
-        data = _sucoaster_entrypoint_3(actor);
-        ml_vec3f_to_vec3s(data + 6, actor + 4);
-        ml_vec3f_to_vec3s(data, actor + 4);
+    if (_sucoaster_entrypoint_0(arg0, 0xC)) {
+        coaster = _sucoaster_entrypoint_3(arg0);
+        ml_vec3f_to_vec3s(coaster->unk6, arg0->position);
+        ml_vec3f_to_vec3s(coaster->position, arg0->position);
     }
 }
 
-void func_80800944_chhillbilly();
-
-s32 func_8080042C_chhillbilly();
-
-// Update: hide, pop-up and chase states.
-void func_80800064_chhillbilly(Actor *actor)
+void func_80800064_chhillbilly(Actor* arg0)
 {
-    f32 bone_pos[3];
+    f32 position[3];
     f32 target[3];
 
-    _sucoaster_entrypoint_2(actor);
-    if (((HillbillyFlags62 *) actor)->disabled)
+    _sucoaster_entrypoint_2(arg0);
+    if (arg0->unk7A_2) {
         return;
-    _subaddieskeleton_entrypoint_3(actor->unk0, 4, bone_pos);
-    ml_vec3f_to_vec3s(_sucoaster_entrypoint_3(actor), bone_pos);
-    switch (actor->unk70_10) {
+    }
+    _subaddieskeleton_entrypoint_3(arg0->unk0, 4, position);
+    ml_vec3f_to_vec3s(_sucoaster_entrypoint_3(arg0), position);
+    switch (arg0->unk70_10) {
         case 2:
         case 3:
         case 8:
-            if (func_8080042C_chhillbilly(actor)) {
-                _sucoaster_entrypoint_10(actor, 0x14);
-                ((f32 *) actor->actorData)[3] = 0.0f;
+            if (func_8080042C_chhillbilly(arg0)) {
+                _sucoaster_entrypoint_10(arg0, 0x14);
+                HILLBILLY_DATA(arg0)->unkC = 0.0f;
             }
             break;
-        case 19:
-            func_80800944_chhillbilly(actor);
-            actor->unk54 = func_8010CD28(actor);
-            func_80102BF8(actor, 0.2f, 60.0f, 300.0f);
-            _subaddieaudioquick_entrypoint_3(actor, actor->position, D_80800CA8_chhillbilly,
-                                             0.2f);
-            if (func_80101DDC(actor)) {
-                _sucoaster_entrypoint_10(actor, (((u8 *) actor)[0x74] & 1)              ? 0x12
-                                                  : ((HillbillyFlags62 *) actor)->joy_control ? 2
-                                                                                            : 8);
+
+        case 0x13:
+            func_80800944_chhillbilly(arg0);
+            arg0->unk54 = func_8010CD28(arg0);
+            func_80102BF8(arg0, 0.2f, 60.0f, 300.0f);
+            _subaddieaudioquick_entrypoint_3(arg0, arg0->position, D_80800CA8_chhillbilly, 0.2f);
+            if (func_80101DDC(arg0)) {
+                _sucoaster_entrypoint_10(arg0, arg0->unk74_24 ? 0x12 : arg0->unk64_29 ? 2 : 8);
             }
             break;
-        case 20:
-            _sucoaster_entrypoint_19(actor);
-            if (func_80101DDC(actor)) {
-                func_808009D8_chhillbilly(actor, 0x78A, 0);
-                _sucoaster_entrypoint_10(actor, 0x16);
+
+        case 0x14:
+            _sucoaster_entrypoint_19(arg0);
+            if (func_80101DDC(arg0)) {
+                func_808009D8_chhillbilly(arg0, 0x78A, 0);
+                _sucoaster_entrypoint_10(arg0, 0x16);
             }
             break;
-        case 21:
-            _sucoaster_entrypoint_19(actor);
-            if (!_sucoaster_entrypoint_13(actor)) {
-                if (func_808002F0_chhillbilly(actor)) {
-                    _sucoaster_entrypoint_10(actor, 0x14);
-                    ((f32 *) actor->actorData)[3] = 0.0f;
+
+        case 0x15:
+            _sucoaster_entrypoint_19(arg0);
+            if (!_sucoaster_entrypoint_13(arg0)) {
+                if (func_808002F0_chhillbilly(arg0)) {
+                    _sucoaster_entrypoint_10(arg0, 0x14);
+                    HILLBILLY_DATA(arg0)->unkC = 0.0f;
                     break;
                 }
-                if (_subaddierouteDll_entrypoint_4(actor)) {
-                    ml_vec3s_to_vec3f(target, (f32 *) ((u8 *) _sucoaster_entrypoint_3(actor) + 6));
-                    actor->unk54 = func_80102D78(actor, target);
+                if (_subaddierouteDll_entrypoint_4(arg0)) {
+                    ml_vec3s_to_vec3f(target, ((HillbillyCoaster*)_sucoaster_entrypoint_3(arg0))->unk6);
+                    arg0->unk54 = func_80102D78(arg0, target);
                 }
             }
-            _sucoaster_entrypoint_7(actor, 0x5802, 30.0f);
+            _sucoaster_entrypoint_7(arg0, 0x5802, 30.0f);
             break;
-        case 22:
-            if (func_808003C8_chhillbilly(actor)) {
-                func_808009D8_chhillbilly(actor, 0x789, 0);
-                _sucoaster_entrypoint_10(actor, 0x13);
+
+        case 0x16:
+            if (func_808003C8_chhillbilly(arg0)) {
+                func_808009D8_chhillbilly(arg0, 0x789, 0);
+                _sucoaster_entrypoint_10(arg0, 0x13);
             }
+            break;
     }
 }
 
-void func_80800298_chhillbilly(HillSub **actor, s32 param_1)
+void func_80800298_chhillbilly(Actor* arg0, GraphicsBuffers* arg1)
 {
-    func_800DF744(3, (*actor)->flag ? 0 : 1, actor);
-    _sucoaster_entrypoint_20(actor, param_1);
+    func_800DF744(3, arg0->unk0->unk28_13 ? 0 : 1);
+    _sucoaster_entrypoint_20(arg0, arg1);
 }
 
-s32 func_808002F0_chhillbilly(actor)
-u8 *actor;
+s32 func_808002F0_chhillbilly(Actor* arg0)
 {
-    f32 target[3];
-    ml_vec3s_to_vec3f(target, _sucoaster_entrypoint_3(actor) + 6);
-    return func_800EFC7C(actor + 4, target) < 10000.0f;
+    f32 position[3];
+
+    ml_vec3s_to_vec3f(position, ((HillbillyCoaster*)_sucoaster_entrypoint_3(arg0))->unk6);
+    return func_800EFC7C(arg0->position, position) < 10000.0f;
 }
 
-void func_80800348_chhillbilly(void *actor)
+void func_80800348_chhillbilly(Actor* arg0)
 {
-    f32 pos[3];
+    f32 position[3];
 
-if (((unsigned int) *(u16 *) ((char *) actor + 0x72) >> 10) == 0x16) {
-    ml_vec3f_copy(pos, (void *) ((char *) actor + 0x4));
-}
-
-else
-{
-    ml_vec3s_to_vec3f(pos, _sucoaster_entrypoint_3(actor));
-}
-func_800BBCB8(pos, 0, *((s32 *) (((char *) actor) + 0x38)), 1, &D_80800CB4_chhillbilly);
-
-}
-
-int func_808003C8_chhillbilly(Actor *actor)
-{
-    if (((HillbillyFlags1262 *) actor)->joy_control) {
-        return _subaddiejoy_entrypoint_6(actor, 0) == 1;
-    }
-
-if (*((u8 *) actor + 0x74) & 1) {
-    return 1;
-}
-
-return _sucoaster_entrypoint_13(actor) == 1;
-
-}
-
-s32 func_8080042C_chhillbilly(Actor *actor)
-{
-    if (((PlantActorFlags *) actor)->joy_control) {
-        return _subaddiejoy_entrypoint_6(actor, 0) == 1;
-    }
-
-return 0;
-}
-
-void func_8080046C_chhillbilly(u8 *actor)
-{
-    u32 state;
-    state = (u16) (*((u16 *) (((s8 *) actor) + 0x72)));
-    state = state >> 10;
-
-switch (state) {
-    case 21:
-        _sucoaster_entrypoint_10(actor, 3);
-        return;
-
-    case 22:
-        func_808009D8_chhillbilly(actor, 0x789, 0);
-        _sucoaster_entrypoint_10(actor, 0x13);
-}
-
-}
-
-void func_808004D0_chhillbilly(Actor *actor)
-{
-    s32 next_state;
-    u32 state;
-
-    state = actor->unk70_10;
-
-if (state == 2 || state == 3 || state == 8) {
-    if (_subaddieDll_entrypoint_3(actor)) {
-        next_state = 21;
+    if (arg0->unk70_10 == 0x16) {
+        ml_vec3f_copy(position, arg0->position);
     } else {
-        next_state = 14;
+        ml_vec3s_to_vec3f(position, _sucoaster_entrypoint_3(arg0));
     }
-    _sucoaster_entrypoint_6(actor, 0x43480000, next_state);
-    _sucoaster_entrypoint_10(actor, next_state);
+    func_800BBCB8(position, NULL, arg0->scale, 1, D_80800CB4_chhillbilly);
 }
 
+s32 func_808003C8_chhillbilly(Actor* arg0)
+{
+    if (arg0->unk64_29) {
+        return _subaddiejoy_entrypoint_6(arg0, 0) == 1;
+    }
+    if (arg0->unk74_24) {
+        return TRUE;
+    }
+    return _sucoaster_entrypoint_13(arg0) == 1;
+}
+
+s32 func_8080042C_chhillbilly(Actor* arg0)
+{
+    if (arg0->unk64_29) {
+        return _subaddiejoy_entrypoint_6(arg0, 0) == 1;
+    }
+    return FALSE;
+}
+
+void func_8080046C_chhillbilly(Actor* arg0)
+{
+    switch (arg0->unk70_10) {
+        case 0x15:
+            _sucoaster_entrypoint_10(arg0, 3);
+            break;
+
+        case 0x16:
+            func_808009D8_chhillbilly(arg0, 0x789, 0);
+            _sucoaster_entrypoint_10(arg0, 0x13);
+            break;
+    }
+}
+
+void func_808004D0_chhillbilly(Actor* arg0)
+{
+    s32 state;
+
+    switch (arg0->unk70_10) {
+        case 2:
+        case 3:
+        case 8:
+            state = _subaddieDll_entrypoint_3(arg0) ? 0x15 : 0xE;
+            _sucoaster_entrypoint_6(arg0, 200.0f);
+            _sucoaster_entrypoint_10(arg0, state);
+            break;
+    }
 }
 
 // Message handler.
@@ -291,7 +271,7 @@ switch (msg) {
         result = _sucoaster_entrypoint_21(actor, msg, msg_data);
         break;
     case 0x38:
-        func_80101074(D_80800B54_chhillbilly);
+        func_80101074(((u8 *)&D_80800B54_chhillbilly));
         return 7;
     default:
         result = _sucoaster_entrypoint_21(actor, msg, msg_data);
@@ -301,184 +281,129 @@ return result;
 
 }
 
-void func_80800894_chhillbilly();
-
-s32 func_808006B4_chhillbilly(actor, param_1, param_2)
-Actor *actor;
-s32 param_1;
-u32 param_2;
+s32 func_808006B4_chhillbilly(Actor* arg0, s32 arg1, s32 arg2)
 {
-    switch (param_2) {
+    switch (arg2) {
         case 0:
-            if (actor->unk70_10 == 0x16)
-                return 0;
-            switch (param_1) {
+            if (arg0->unk70_10 == 0x16) {
+                return FALSE;
+            }
+            switch (arg1) {
                 case 2:
                 case 3:
-                    func_80800894_chhillbilly(actor, actor->unk0->unk14 == 0x78A ? 0x16 : 0x15);
-                    return 0;
+                    func_80800894_chhillbilly(arg0, (arg0->unk0->unk14 == 0x78A) ? 0x16 : 0x15);
+                    return FALSE;
+
                 case 4:
-                    func_80800894_chhillbilly(actor, 0x15);
-                    return 0;
+                    func_80800894_chhillbilly(arg0, 0x15);
+                    return FALSE;
+
                 case 5:
                 case 8:
                 case 9:
-                case 18:
-                    return 1;
+                case 0x12:
+                    return TRUE;
+
                 case 7:
-                    _sucoaster_entrypoint_10(actor, 8);
+                    _sucoaster_entrypoint_10(arg0, 8);
+                    return FALSE;
             }
             break;
+
         case 2:
         case 7:
-            func_80800894_chhillbilly(actor, 0x15);
-            return 0;
+            func_80800894_chhillbilly(arg0, 0x15);
+            return FALSE;
+
         case 3:
-            actor->unk6C_0 = func_800D9058(2.0f);
-            func_8010297C(actor, actor->unk54, 70.0f, 120.0f);
-            if (actor->unk70_10 == 8)
-                func_80800894_chhillbilly(actor, 0x15);
-            return 0;
+            arg0->unk6C_0 = func_800D9058(2.0f);
+            func_8010297C(arg0, arg0->unk54, 70.0f, 120.0f);
+            if (arg0->unk70_10 == 8) {
+                func_80800894_chhillbilly(arg0, 0x15);
+            }
+            return FALSE;
+
         case 4:
-            if (actor->unk0->unk14 == 0x789)
-                return 1;
+            if (arg0->unk0->unk14 == 0x789) {
+                return TRUE;
+            }
             break;
+
         case 1:
         case 6:
-            return 1;
+            return TRUE;
+
         case 5:
-            func_80800894_chhillbilly(actor, 0xC);
-            return 0;
+            func_80800894_chhillbilly(arg0, 0xC);
+            return FALSE;
+
         case 8:
-            if (param_1 == 0x11) {
-                func_808009D8_chhillbilly(actor, 0x78A, 0);
-                func_801020DC(actor, 0);
+            if (arg1 == 0x11) {
+                func_808009D8_chhillbilly(arg0, 0x78A, 0);
+                func_801020DC(arg0, 0);
             }
-            ((u8 *) actor->unk0)[0x2A] &= ~0x20;
-            return 1;
+            arg0->unk0->unk28_13 = FALSE;
+            return TRUE;
+
         case 9:
-            if (((ActorFlags64 *) ((u8 *) actor + 0x64))->joy_control) {
-                _sucoaster_entrypoint_10(actor, 2);
-                return 0;
+            if (arg0->unk64_29) {
+                _sucoaster_entrypoint_10(arg0, 2);
+                return FALSE;
             }
-            return 1;
+            return TRUE;
     }
-
-return 0;
+    return FALSE;
 }
 
-void func_80800894_chhillbilly(u8 **actor, s32 state)
+void func_80800894_chhillbilly(Actor* arg0, s32 state)
 {
-    char is_null;
-    u8 **actor_copy;
-    u8 *model;
+    switch (state) {
+        case 0xC:
+            func_80800348_chhillbilly(arg0);
+            func_808009D8_chhillbilly(arg0, 0x789, 0);
+            actor_disableCollision(arg0);
+            _sucoaster_entrypoint_10(arg0, 0xC);
+            arg0->unk0->unk28_13 = TRUE;
+            break;
 
-switch (state) {
-    case 0xC:
-        func_80800348_chhillbilly(actor);
-        // Matching: the extra copy of actor is needed for the match.
-        actor_copy = actor;
-        func_808009D8_chhillbilly(actor, 0x789, 0);
-        actor_disableCollision(actor);
-        _sucoaster_entrypoint_10(actor_copy, 0xC);
-        // Matching: the is_null temporary and its empty test are needed for the match.
-        is_null = !actor;
-        model = *actor;
-        if ((is_null && 1) && is_null) {
-        }
-        *(u8 *) ((s8 *) model + 0x2A) = *(u8 *) ((s8 *) model + 0x2A) | 0x20;
-        return;
+        case 0x15:
+            _sucoaster_entrypoint_10(arg0, 0x15);
+            _sucoaster_entrypoint_6(arg0, 200.0f);
+            break;
 
-    case 0x15:
-        _sucoaster_entrypoint_10(actor, 0x15);
-        _sucoaster_entrypoint_6(actor, 0x43480000);
-        return;
-
-    case 0x16:
-        _sucoaster_entrypoint_10(actor, 0x16);
+        case 0x16:
+            _sucoaster_entrypoint_10(arg0, 0x16);
+            break;
+    }
 }
 
-}
-
-void func_80800944_chhillbilly(Actor *actor)
+void func_80800944_chhillbilly(Actor* arg0)
 {
-    f32 unk_0[3];
-    f32 pos[3];
+    f32 end[3];
+    f32 start[3];
 
-if (actor->unk7C_12 && !func_8001210C(1)) {
-    ml_vec3s_to_vec3f(pos, _sucoaster_entrypoint_3(actor));
-    ml_vec3f_copy(unk_0, pos);
-    unk_0[1] -= 20.0f;
-    func_800BBCB8(pos, unk_0, 0x3F800000, 3, D_80800CF0_chhillbilly);
+    if (arg0->unk7C_12 && !func_8001210C(1)) {
+        ml_vec3s_to_vec3f(start, _sucoaster_entrypoint_3(arg0));
+        ml_vec3f_copy(end, start);
+        end[1] -= 20.0f;
+        func_800BBCB8(start, end, 1.0f, 3, D_80800CF0_chhillbilly);
+    }
 }
 
-}
-
-// Swaps the model (0x789/0x78A) and sets the animation speed (0.75 / 1.0).
-void func_808009D8_chhillbilly(actor, model_id, param_2) Actor *actor;
-s32 model_id;
-s32 param_2;
+void func_808009D8_chhillbilly(Actor* arg0, s32 model, s32 arg2)
 {
-    if (param_2)
-        func_801032B0(actor, (u16) model_id, actor->unk0->unk16);
-    else
-        func_80103140(actor, (u16) model_id, actor->unk0->unk16);
+    if (arg2) {
+        func_801032B0(arg0, model, arg0->unk0->unk16);
+    } else {
+        func_80103140(arg0, model, arg0->unk0->unk16);
+    }
+    switch (model) {
+        case 0x789:
+            func_8010A3E8(arg0, 0.75f);
+            break;
 
-switch (model_id) {
-    case 0x789:
-        func_8010A3E8(actor, 0.75f);
-        break;
-    case 0x78A:
-        func_8010A3E8(actor, 1.0f);
+        case 0x78A:
+            func_8010A3E8(arg0, 1.0f);
+            break;
+    }
 }
-
-}
-
-// TU-NOTE: the overlay .data is defined here in C (values from the ROM). Its tables point to
-// functions of this file, and IDO's assembler schedules some of them differently otherwise.
-// Externs are declared to match the object: D_80800C60_chhillbilly is int[],
-// D_80800CB4_chhillbilly is s32[].
-extern void func_80105834();
-extern void _sucoaster_entrypoint_1();
-extern void _sucoasterhit_entrypoint_0();
-extern void func_80107C2C();
-u32 D_80800B40_chhillbilly[5] = {0x160001, 0xE0001, 0xD0001, 0x100001, 0x160001};
-u8 D_80800B54_chhillbilly[84] = {0x0, 0x0, 0x0, 0x2A, 0x3F, 0xA0, 0x0,  0x0,  0x0, 0x2B, 0x0, 0x0,
-                                 0x0, 0x0, 0x0, 0x1E, 0x3F, 0xA6, 0x66, 0x66, 0x2, 0x1C, 0x0, 0x0,
-                                 0x0, 0x0, 0x0, 0x10, 0x3F, 0xA6, 0x66, 0x66, 0x2, 0xE,  0x0, 0x0,
-                                 0x0, 0x0, 0x0, 0x1C, 0x3F, 0xA6, 0x66, 0x66, 0x1, 0xE,  0x0, 0x0,
-                                 0x0, 0x0, 0x0, 0x14, 0x3F, 0x99, 0x99, 0x9A, 0x2, 0x18, 0x0, 0x0,
-                                 0x0, 0x0, 0x0, 0x6,  0x3F, 0x99, 0x99, 0x9A, 0x2, 0xA,  0x0, 0x0,
-                                 0x0, 0x0, 0x0, 0x1,  0x3F, 0xC0, 0x0,  0x0,  0x1, 0x12, 0x0, 0x0};
-u32 D_80800BA8_chhillbilly[46] = {
-    0x0,        0x0,       0x3F19999A, 0x21D0001, 0x3F19999A, 0x21D0001, 0x3FC00000, 0x21A0001,
-    0x3F800000, 0x21A0001, 0x3FC00000, 0x21A0001, 0x3FC00000, 0x21A0001, 0x0,        0x0,
-    0x3FC00000, 0x21A0001, 0x3F99999A, 0x3E10002, 0x3FC00000, 0x21A0001, 0x3F000000, 0x3E20002,
-    0x3FB33333, 0x21B0002, 0x3FB33333, 0x21B0084, 0x3F19999A, 0x21D0001, 0x3FC00000, 0x21A0020,
-    0x0,        0x0,       0x3F8CCCCD, 0x21C0001, 0x3FC00000, 0x21A0001, 0x3F666666, 0x2180002,
-    0x3F8CCCCD, 0x2190002, 0x3F4CCCCD, 0x21A0001, 0x3F8CCCCD, 0x21C0001};
-int D_80800C60_chhillbilly[18] = {0x1A10150,
-                                  0x78A0016,
-                                  (u32) &D_80800BA8_chhillbilly,
-                                  (u32) func_80800064_chhillbilly,
-                                  (u32) func_80105834,
-                                  (u32) func_80800298_chhillbilly,
-                                  0xBB80000,
-                                  0x3F800000,
-                                  0x0,
-                                  0x43050361,
-                                  (u32) _sucoaster_entrypoint_1,
-                                  (u32) _sucoasterhit_entrypoint_0,
-                                  0x0,
-                                  (u32) func_8080000C_chhillbilly,
-                                  (u32) func_80107C2C,
-                                  -0x7BCDABE3,
-                                  (u32) func_80800540_chhillbilly,
-                                  (u32) &D_80800B40_chhillbilly};
-u8 D_80800CA8_chhillbilly[12] = {0x0, 0x13, 0x4, 0xCF, 0x0, 0xD, 0x0, 0xF3, 0x1, 0xC, 0x0, 0x0};
-s32 D_80800CB4_chhillbilly[15] = {0x1D078A, 0x270064, 0xC800C8,  0x190001B, -0x31F02BC,
-                                  0x150000, 0x66002B, 0x3000400, 0x2CFF6A,  0x12CFF6A,
-                                  0x960190, 0x960007, 0x30004,   0x800016,  0x1820000};
-s32 D_80800CF0_chhillbilly[16] = {0x1D06A4, 0x161182, 0x1BFDA8, -0x257FFD9, -0x2570258, 0x2580258,
-                                  0x2D0096, 0xC80022, 0xC0019,  0x0,        0x2B0099,   0xCC0015,
-                                  0xB3,     0xB0032,  0x3CFFF6, -0x140000};

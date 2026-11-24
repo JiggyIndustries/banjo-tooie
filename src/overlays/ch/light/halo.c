@@ -1,107 +1,102 @@
-// Coloured light halo actor: the spawn variant picks the colour (variants below 60 also create a
-// point light). A z-buffer occlusion probe draws the glow only when its centre is visible.
-#include "common.h"
+#include "ch/light/halo.h"
 
-extern void *D_808006A8_chlighthalo;
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern s32 func_800E8918(s32, s32, s32, f32 *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void func_800E2AA4(void *, s32, s32, s32, f32 *, f32 *);
+typedef struct {
+    /* 0x00 */ f32 range[2];
+} LightHaloRange;
+
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ s32 light;
+    /* 0x10 */ u8 pad10[0xC];
+    /* 0x1C */ u8 probe;
+} LightHaloData;
+
+#define LIGHTHALO_DATA(a) ((LightHaloData*)(a)->actorData)
+
 typedef struct Mass46HaloRange {
     f32 inner;
     f32 outer;
 } Mass46HaloRange;
-extern Mass46HaloRange D_808006A0_chlighthalo;
-extern void func_800E8870(s32, f32);
-extern void func_80105834(), func_80107C2C(), func_80800000_chlighthalo(),
-    func_80800030_chlighthalo(), func_80800630_chlighthalo();
 
-// Updates the occlusion probe position.
-void func_80800000_chlighthalo(actor) u8 *actor;
-{
-    u8 probe;
-    probe = *(u8 *) ((char *) actor + 0x34);
-    // Matching: the multiply by 0 is needed for the match.
-    if (probe != (*(u8 *) ((char *) actor + 0x34) * 0)) {
-        func_800E8830(probe & 0xFF, actor + 4);
+void func_80800000_chlighthalo(Actor* arg0);
+void func_80800068_chlighthalo(Actor* arg0, GraphicsBuffers* arg1);
+void func_80800030_chlighthalo(Actor* arg0);
+void func_80800630_chlighthalo(s32 arg0);
+s32 func_80800448_chlighthalo();
+
+LightHaloRange D_808006A0_chlighthalo = {{2.5e+02f, 4e+02f}};
+ActorData D_808006A8_chlighthalo = {344, 1290, 0x9C7, 1, NULL, func_80800000_chlighthalo, func_80105834, func_80800068_chlighthalo,
+    0, 0, 0.0f, 0, 0, {{2, 0}}, func_80800030_chlighthalo, NULL, 0, 0, func_80800630_chlighthalo,
+    func_80107C2C, {{-32768, 1026}}, func_80800448_chlighthalo, 0, 0};
+
+void func_80800000_chlighthalo(Actor* arg0) {
+    if (LIGHTHALO_DATA(arg0)->probe) {
+        func_800E8830(LIGHTHALO_DATA(arg0)->probe, arg0->position);
     }
 }
 
-// Releases the occlusion probe.
-void func_80800030_chlighthalo(actor) u8 *actor;
-{
-    short probe;
-    probe = *(u8 *) ((s8 *) actor + 0x34);
-    if (probe != 0) {
-        func_800E87E0(probe & 0xFF, probe, actor);
-        *(u8 *) ((s8 *) actor + 0x34) = 0U;
+void func_80800030_chlighthalo(Actor* arg0) {
+    if (LIGHTHALO_DATA(arg0)->probe) {
+        func_800E87E0(LIGHTHALO_DATA(arg0)->probe);
+        LIGHTHALO_DATA(arg0)->probe = 0;
     }
 }
 
-// Draws the halo with its alpha eased towards the probe's visibility; fades near screen edges.
-void func_80800068_chlighthalo(Actor *actor, void *gfx)
-{
+void func_80800068_chlighthalo(Actor* arg0, GraphicsBuffers* arg1) {
     f32 screen[2];
-    s32 target_alpha;
-    s32 result;
-    f32 fade_x;
-    f32 fade_y;
-    f32 scale_vec[3];
+    s32 target = 0;
+    s32 visible;
+    f32 fadeX;
+    f32 fadeY;
+    f32 scale[3];
 
-    target_alpha = 0;
-    result = func_800E8918(*(u8 *) ((u8 *) actor + 0x34), func_800A89F8(), 0, screen);
-    switch (result) {
-        case -1:
-            if (actor->unk64_20) {
-                fade_x = 1.0f;
-                fade_y = 1.0f;
-                if (screen[0] < actor->scale * -30.0f ||
-                    304.0f + actor->scale * 30.0f < screen[0]) {
-                    fade_x = -1.0f;
-                } else if (screen[0] <= 0.0f && actor->scale * -30.0f <= screen[0]) {
-                    fade_x = ml_map_f(screen[0], 0.0f, actor->scale * -30.0f, 1.0f, 0.0f);
-                } else if (304.0f <= screen[0] && screen[0] <= 304.0f + actor->scale * 30.0f) {
-                    fade_x = ml_map_f(screen[0], 304.0f, 304.0f + actor->scale * 30.0f,
-                                           1.0f, 0.0f);
-                }
-                if (screen[1] < actor->scale * -30.0f ||
-                    228.0f + actor->scale * 30.0f < screen[1]) {
-                    fade_y = -1.0f;
-                } else if (screen[1] <= 0.0f && actor->scale * -30.0f <= screen[1]) {
-                    fade_y = ml_map_f(screen[1], 0.0f, actor->scale * -30.0f, 1.0f, 0.0f);
-                } else if (228.0f <= screen[1] && screen[1] <= 228.0f + actor->scale * 30.0f) {
-                    fade_y = ml_map_f(screen[1], 228.0f, 228.0f + actor->scale * 30.0f,
-                                           1.0f, 0.0f);
-                }
-                // Matching: the duplicated comparison is needed for the match.
-                if (fade_y != -1.0f && fade_y != -1.0f) {
-                    target_alpha = (fade_x + fade_y) * 0.5f * 255.0f;
-                    result = 1;
-                    break;
-                }
+    visible = func_800E8918(LIGHTHALO_DATA(arg0)->probe, func_800A89F8(), NULL, screen);
+    switch (visible) {
+    case -1:
+        if (arg0->unk64_20) {
+            fadeX = 1.0f;
+            fadeY = 1.0f;
+            if (screen[0] < arg0->scale * -30.0f || 304.0f + arg0->scale * 30.0f < screen[0]) {
+                fadeX = -1.0f;
+            } else if (screen[0] <= 0.0f && arg0->scale * -30.0f <= screen[0]) {
+                fadeX = ml_map_f(screen[0], 0.0f, arg0->scale * -30.0f, 1.0f, 0.0f);
+            } else if (304.0f <= screen[0] && screen[0] <= 304.0f + arg0->scale * 30.0f) {
+                fadeX = ml_map_f(screen[0], 304.0f, 304.0f + arg0->scale * 30.0f, 1.0f, 0.0f);
             }
-        case 0:
-            target_alpha = (u32) actor->alpha * 0.3f;
-            if (target_alpha != 0) {
-                result = 1;
+            if (screen[1] < arg0->scale * -30.0f || 228.0f + arg0->scale * 30.0f < screen[1]) {
+                fadeY = -1.0f;
+            } else if (screen[1] <= 0.0f && arg0->scale * -30.0f <= screen[1]) {
+                fadeY = ml_map_f(screen[1], 0.0f, arg0->scale * -30.0f, 1.0f, 0.0f);
+            } else if (228.0f <= screen[1] && screen[1] <= 228.0f + arg0->scale * 30.0f) {
+                fadeY = ml_map_f(screen[1], 228.0f, 228.0f + arg0->scale * 30.0f, 1.0f, 0.0f);
             }
-            break;
-        case 1:
-            target_alpha = 0xFF;
+            if (fadeY != -1.0f && fadeY != -1.0f) {
+                target = (fadeX + fadeY) * 0.5f * 255.0f;
+                visible = 1;
+                break;
+            }
+        }
+    case 0:
+        target = arg0->alpha * 0.3f;
+        if (target != 0) {
+            visible = 1;
+        }
+        break;
+    case 1:
+        target = 0xFF;
+        break;
     }
-    actor->alpha = (actor->alpha + target_alpha) >> 1;
-    if (result == 1) {
-        _subaddiedraw25d_entrypoint_0(actor);
-        ml_vec3f_assign_value(scale_vec, actor->scale, actor->scale, actor->scale);
+    arg0->alpha = (arg0->alpha + target) >> 1;
+    if (visible == 1) {
+        _subaddiedraw25d_entrypoint_0(arg0);
+        ml_vec3f_assign_value(scale, arg0->scale, arg0->scale, arg0->scale);
         func_800E2588(0);
-        func_800E24F8(*(u8 *) ((u8 *) actor + 0x98), *(u8 *) ((u8 *) actor + 0x99),
-                      *(u8 *) ((u8 *) actor + 0x9A));
-        func_800E257C(actor->alpha);
-        func_800E2AA4(gfx, asset_load(actor->unk0->unk14), 0, 0, actor->position,
-                      scale_vec);
-        actor->unk64_20 = 1;
+        func_800E24F8(arg0->unk98, arg0->unk99, arg0->unk9A);
+        func_800E257C(arg0->alpha);
+        func_800E2AA4(arg1, asset_load(arg0->unk0->unk14), 0, 0, arg0->position, scale);
+        arg0->unk64_20 = TRUE;
     } else {
-        actor->unk64_20 = 0;
+        arg0->unk64_20 = FALSE;
     }
 }
 
@@ -128,7 +123,7 @@ s32 func_80800448_chlighthalo(actor, msg, unk_2) Actor *actor; s32 msg; s32 unk_
         _subaddiefade_entrypoint_11(actor, rgb);
         if ((s32)actor->unk74_7 < 60) {
             if (func_800BF8E4() > 0) {
-                radius = D_808006A0_chlighthalo;
+                radius = (*(Mass46HaloRange *)&D_808006A0_chlighthalo);
                 radius.inner *= actor->scale;
                 radius.outer *= actor->scale;
                 actor->actorData[3] = func_800C8A98();
@@ -150,33 +145,10 @@ s32 func_80800448_chlighthalo(actor, msg, unk_2) Actor *actor; s32 msg; s32 unk_
     return 0;
 }
 
-void func_80800630_chlighthalo(s32 arg0)
+void func_80800630_chlighthalo(s32 arg0) 
 {
 }
-
-int chlighthalo_entrypoint_0()
+ActorData* chlighthalo_entrypoint_0()
 {
     return &D_808006A8_chlighthalo;
 }
-
-// TU-NOTE: the overlay's .data is defined here in C; its table points to functions of this
-// file, and IDO's assembler schedules them differently otherwise. Values taken from the ROM.
-Mass46HaloRange D_808006A0_chlighthalo = {2.5e+02f, 4e+02f};
-void *D_808006A8_chlighthalo = (void *) 0x0158050A;
-static u32 D_808006A8_chlighthalo_rest[17] = {0x9C70001,
-                                              0x0,
-                                              (u32) func_80800000_chlighthalo,
-                                              (u32) func_80105834,
-                                              (u32) func_80800068_chlighthalo,
-                                              0x0,
-                                              0x0,
-                                              0x0,
-                                              0x20000,
-                                              (u32) func_80800030_chlighthalo,
-                                              0x0,
-                                              0x0,
-                                              (u32) func_80800630_chlighthalo,
-                                              (u32) func_80107C2C,
-                                              0x80000402,
-                                              (u32) func_80800448_chlighthalo,
-                                              0x0};

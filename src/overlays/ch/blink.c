@@ -1,162 +1,123 @@
-// Probably an eye-blink helper for scripted characters: steps a blink sequence table with random
-// delays and writes the interpolated values as eye texture frames before drawing.
-#include "common.h"
+#include "ch/blink.h"
 
-extern f32 rand_fBounded(f32, f32);
-extern u8 rand_iBounded(s32, s32);
 typedef struct {
-    f32 cur[2];
-    f32 target[2];
-    f32 speed[2];
-    u8 pad_18[0xC];
-    s32 eye_set;
-    s32 unk_28;
-} BlinkStorage;
-extern void *func_8001B798();
-typedef struct {
-    f32 duration;
-    u8 kind;
-    u8 pad_5[3];
-    f32 minimum;
-    f32 maximum;
+    /* 0x0 */ f32 delay;
+    /* 0x4 */ u8 index;
+    /* 0x8 */ f32 target;
+    /* 0xC */ f32 time;
 } BlinkStep;
-typedef struct {
-    u8 pad_0[0x18];
-    f32 timer;
-    s32 index;
-} BlinkSequence;
-extern f32 time_getDelta(void);
-extern f32 mlAbsF(f32);
-typedef struct {
-    f32 cur[2];
-    f32 target[2];
-    f32 speed[2];
-} BlinkState;
-extern f32 D_80800430_chblink[];
-extern void func_8001B754();
-extern s32 D_80800580_chblink[][3];
-extern f32 ml_mapNormal_f(f32, f32, f32);
 
-// Reset the blink state: set mode and pick a random initial delay and step.
-void chblink_entrypoint_0(u8 *blink, s32 unk_0)
+typedef struct {
+    /* 0x0 */ s32 unk0[2];
+    /* 0x8 */ s32 unk8;
+} BlinkInfo;
+
+BlinkStep D_80800430_chblink[21] = {{2.0f, 1, 1.0f, 0.1f}, {0.034f, 0, 1.0f, 0.1f}, {0.1f, 1, 0.0f, 0.1f}, {0.034f,
+    0, 0.0f, 0.1f}, {5.0f, 1, 1.0f, 0.06f}, {0.034f, 0, 1.0f, 0.06f}, {0.06f, 1,
+    0.0f, 0.06f}, {0.034f, 0, 0.0f, 0.06f}, {0.2f, 1, 1.0f, 0.09f}, {0.034f, 0, 1.0f,
+    0.09f}, {0.09f, 1, 0.0f, 0.09f}, {0.034f, 0, 0.0f, 0.09f}, {1.0f, 1, 1.0f, 0.1f},
+    {0.034f, 0, 1.0f, 0.1f}, {0.1f, 1, 0.0f, 0.1f}, {0.034f, 0, 0.0f, 0.1f}, {5.0f,
+    1, 1.0f, 0.1f}, {0.034f, 0, 1.0f, 0.1f}, {0.1f, 1, 0.0f, 0.1f}, {0.034f, 0, 0.0f,
+    0.1f}, {0.0f, 2, 0.0f, 0.0f}};
+BlinkInfo D_80800580_chblink[4] = {{{52, 53}, 8}, {{1, -1}, 4}, {{3, 3}, 4}, {{56, 57}, 8}};
+
+void chblink_entrypoint_0(Blink* arg0, s32 arg1)
 {
-    *(s32 *) (blink + 0x28) = unk_0;
-    *(f32 *) (blink + 0x18) = rand_fBounded(0.0f, 5.0f);
-    *(s32 *) (blink + 0x1C) = rand_iBounded(0, 0x14);
+    arg0->unk28 = arg1;
+    arg0->timer = rand_fBounded(0.0f, 5.0f);
+    arg0->step = rand_iBounded(0, 0x14);
 }
 
-// Allocate a blink handle; eye_set selects the texture frame row.
-s16 chblink_entrypoint_1(s32 eye_set)
+s16 chblink_entrypoint_1(s32 type)
 {
-    s16 handle;
-    BlinkStorage *storage;
+    s16 id;
+    Blink* blink;
     s32 i;
-    handle = func_8001B668(0, 0x2C);
-    storage = func_8001B798(handle);
-    storage->eye_set = eye_set;
+
+    id = func_8001B668(0, sizeof(Blink));
+    blink = func_8001B798(id);
+    blink->type = type;
     for (i = 0; i < 2; i++) {
-        storage->speed[i] = 0.0f;
-        storage->target[i] = 0.0f;
-        storage->cur[i] = 0.0f;
+        blink->value[i] = blink->target[i] = blink->speed[i] = 0.0f;
     }
-    chblink_entrypoint_0(storage, 2);
-    return handle;
+    chblink_entrypoint_0(blink, 2);
+    return id;
 }
 
-// Set the target of value slot and the speed to reach it in duration (or jump if 0).
-int func_808000CC_chblink(volatile f32 *values, s32 slot, f32 target, f32 duration)
+void func_808000CC_chblink(Blink* arg0, s32 index, f32 target, f32 time)
 {
-    values[slot + 2] = target;
-    if (duration != 0.0f) {
-        values[slot + 4] = (values[slot + 2] - values[slot]) / duration;
+    arg0->target[index] = target;
+    if (time != 0.0f) {
+        arg0->speed[index] = (arg0->target[index] - arg0->value[index]) / time;
     } else {
-        values[slot] = values[slot + 2];
+        arg0->value[index] = arg0->target[index];
     }
 }
 
-// Advance the step table by the frame time.
-void func_80800118_chblink(BlinkSequence *seq, BlinkStep *steps, s32 loop)
+void func_80800118_chblink(Blink* arg0, BlinkStep* steps, s32 loop)
 {
     f32 dt;
-    BlinkStep *step;
+    BlinkStep* step;
+
     dt = time_getDelta();
     while (dt > 0.0f) {
-        seq->timer -= dt;
-        if (seq->timer > 0.0f)
+        arg0->timer -= dt;
+        if (arg0->timer > 0.0f) {
             break;
-        dt = mlAbsF(seq->timer);
-        step = &steps[seq->index];
-        func_808000CC_chblink(seq, step->kind, step->minimum, step->maximum);
+        }
+        dt = mlAbsF(arg0->timer);
+        step = &steps[arg0->step];
+        func_808000CC_chblink(arg0, step->index, step->target, step->time);
         step++;
-        if (step->kind == 2) {
-            step = steps;
+        if (step->index == 2) {
             if (!loop) {
-                chblink_entrypoint_0(seq, 1);
+                chblink_entrypoint_0(arg0, 1);
                 break;
             }
-            seq->index = 0;
+            step = steps;
+            arg0->step = 0;
         } else {
-            seq->index++;
+            arg0->step++;
         }
-        seq->timer = step->duration;
+        arg0->timer = step->delay;
     }
 }
 
-void chblink_entrypoint_2(handle) s16 handle;
+void chblink_entrypoint_2(s16 arg0)
 {
-    BlinkState *state;
+    Blink* blink;
     f32 dt;
     s32 i;
 
-    state = func_8001B798(handle);
+    blink = func_8001B798(arg0);
     dt = time_getDelta();
-    func_80800118_chblink(state, &D_80800430_chblink, 1);
+    func_80800118_chblink(blink, D_80800430_chblink, TRUE);
     for (i = 0; i < 2; i++) {
-        if (state->target[i] != state->cur[i]) {
-            state->cur[i] += state->speed[i] * dt;
-            if ((0.0f < state->speed[i] && state->target[i] < state->cur[i]) ||
-                (state->speed[i] < 0.0f && state->cur[i] < state->target[i])) {
-                state->cur[i] = state->target[i];
+        if (blink->target[i] != blink->value[i]) {
+            blink->value[i] += blink->speed[i] * dt;
+            if ((blink->speed[i] > 0.0f && blink->value[i] > blink->target[i]) || (blink->speed[i] < 0.0f && blink->value[i] < blink->target[i])) {
+                blink->value[i] = blink->target[i];
             }
         }
     }
 }
 
-void chblink_entrypoint_3(handle) s16 handle;
+void chblink_entrypoint_3(s16 arg0)
 {
-    func_8001B754(handle);
+    func_8001B754(arg0);
 }
 
-// Write the eye texture frames for the current blink value.
-void chblink_entrypoint_4(handle) s16 handle;
+void chblink_entrypoint_4(s16 arg0)
 {
-    u8 *blink;
+    Blink* blink;
     s32 i;
-    s32 model_part;
+    s32 id;
 
-    blink = func_8001B798(handle);
+    blink = func_8001B798(arg0);
     for (i = 0; i < 2; i++) {
-        model_part = D_80800580_chblink[*(s32 *) (blink + 0x24)][i];
-
-if (model_part != -1) {
-    func_800DF744(model_part, (s32) ml_mapNormal_f(*(f32 *) blink, 1.0f,
-                                               D_80800580_chblink[*(s32 *) (blink + 0x24)][2]));
+        id = D_80800580_chblink[blink->type].unk0[i];
+        if (id != -1) {
+            func_800DF744(id, ml_mapNormal_f(blink->value[0], 1.0f, D_80800580_chblink[blink->type].unk8));
+        }
+    }
 }
-
-}
-}
-
-// TU-NOTE: the overlay .data is defined here in C (values from the ROM); the extern of
-// D_80800430_chblink is declared as f32[] to match the object.
-f32 D_80800430_chblink[84] = {2.0f, 2.3509887e-38f, 1.0f, 0.1f,  0.034f, 0.0f, 1.0f, 0.1f,
-                              0.1f,  2.3509887e-38f, 0.0f, 0.1f,  0.034f, 0.0f, 0.0f, 0.1f,
-                              5.0f,  2.3509887e-38f, 1.0f, 0.06f, 0.034f, 0.0f, 1.0f, 0.06f,
-                              0.06f, 2.3509887e-38f, 0.0f, 0.06f, 0.034f, 0.0f, 0.0f, 0.06f,
-                              0.2f,  2.3509887e-38f, 1.0f, 0.09f, 0.034f, 0.0f, 1.0f, 0.09f,
-                              0.09f, 2.3509887e-38f, 0.0f, 0.09f, 0.034f, 0.0f, 0.0f, 0.09f,
-                              1.0f,  2.3509887e-38f, 1.0f, 0.1f,  0.034f, 0.0f, 1.0f, 0.1f,
-                              0.1f,  2.3509887e-38f, 0.0f, 0.1f,  0.034f, 0.0f, 0.0f, 0.1f,
-                              5.0f,  2.3509887e-38f, 1.0f, 0.1f,  0.034f, 0.0f, 1.0f, 0.1f,
-                              0.1f,  2.3509887e-38f, 0.0f, 0.1f,  0.034f, 0.0f, 0.0f, 0.1f,
-                              0.0f,  9.403955e-38f,  0.0f, 0.0f};
-s32 D_80800580_chblink[4][3] = {0x34, 0x35, 0x8, 0x1, -0x1, 0x4, 0x3, 0x3, 0x4, 0x38, 0x39, 0x8};

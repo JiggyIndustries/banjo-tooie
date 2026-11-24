@@ -1,249 +1,250 @@
-// Probably the health (honeycomb energy) of each playable character: base and extra-honeycomb max,
-// clamped damage and heal with a hurt sound, and the refill policy when switching character.
 #include "core2/1EAE6C0.h"
 
 extern s32 D_8012B420;
-extern u8 D_8011B641[];
-extern u8 D_8011B642[];
 typedef struct {
-    u8 unused, current, max;
-} LocalEntry;
-extern LocalEntry D_8011B640[];
-int transformation_getCurrentHealth();
-void transformation_setCurrentHealth();
+	u8 uiIcon;
+	u8 currentHealth;
+	u8 maxHealth;
+}HealthInfo;
 
-// With the shared-health flag set, 10 maps to 1 and 4/11 map to 0.
-s32 func_800D4DD0(s32 character)
+HealthInfo D_8011B640[21] = {{0, 0, 0}, {1, 0, 0}, {0x32, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0x31, 0, 0},
+    {0x36, 0, 0}, {0x2D, 0, 0}, {0, 0, 0}, {0x10, 0, 0}, {0x5F, 0, 0}, {0x2F, 0,
+    0}, {0x11, 0, 0}, {0x35, 0, 0}, {0x2E, 0, 0}, {0x34, 0, 0}, {0x37, 0, 0}, {0x30,
+    0, 0}, {0x30, 0, 0}, {0, 0, 0}};
+
+s32 func_800D4DD0(TransformationId arg0)
 {
-    if (D_8012B420 != 0) {
-        switch (character) {
-            case 10:
-                character = 1;
+    if (D_8012B420 != 0)
+    {
+        switch (arg0)
+        {
+            default:
+                break;
+            case TRANSFORM_A_BANJO:
+                arg0 = 1;
                 break;
             case 4:
-            case 11:
-                character = 0;
+            case TRANSFORM_B_KAZOOIE:
+                arg0 = 0;
                 break;
         }
     }
-    return character;
+    return arg0;
+
 }
 
-void transformation_affectCurrentHealth(s32 character, s32 delta)
+void transformation_affectCurrentHealth(TransformationId arg0, s32 arg1)
 {
-    if (character == 9) {
-        character = 1;
+    if (arg0 == TRANSFORM_9_FIRSTPERSON)
+    {
+        arg0 = TRANSFORM_1_BK;
     }
-    if (delta < 0) {
+    if (arg1 < 0)
+    {
         func_800FC660(0x74);
     }
-    transformation_setCurrentHealth(character, transformation_getCurrentHealth(character) + delta);
+    transformation_setCurrentHealth(arg0, transformation_getCurrentHealth(arg0) + arg1);
 }
 
-// Current health.
-int transformation_getCurrentHealth(character)
-s32 character;
+u8 transformation_getCurrentHealth(TransformationId arg0)
 {
-    s32 idx;
-    if (character == 9) {
-        character = 1;
+    if (arg0 == TRANSFORM_9_FIRSTPERSON)
+    {
+        arg0 = TRANSFORM_1_BK;
     }
-    idx = func_800D4DD0(character);
-    return D_8011B641[idx * 3];
+    return D_8011B640[func_800D4DD0(arg0)].currentHealth;
 }
 
-// Max health.
-u8 transformation_getMaxHealth(s32 character)
+
+u8 transformation_getMaxHealth(TransformationId arg0)
 {
-    s32 idx;
-    if (character == 9) {
-        character = 1;
+    if (arg0 == TRANSFORM_9_FIRSTPERSON)
+    {
+        arg0 = TRANSFORM_1_BK;
     }
-    idx = func_800D4DD0(character);
-    return D_8011B642[idx * 3];
+    return D_8011B640[func_800D4DD0(arg0)].maxHealth;
 }
 
-// Base max health per character.
-int transformation_getStartMaxHealth(s32 character)
+s32 transformation_getStartMaxHealth(s32 arg0)
 {
-    switch (character - 1) {
-        case 0:
+    switch (arg0)
+    {
+        case TRANSFORM_1_BK:
             return 5;
-        case 1:
+        case TRANSFORM_2_SNOWBALL:
             return 5;
-        case 5:
+        case TRANSFORM_6_BEE:
             return 3;
-        case 6:
+        case TRANSFORM_7_WASHINGMACHINE:
             return 6;
-        case 7:
+        case TRANSFORM_8_STONY:
             return 5;
-        case 9:
+        case TRANSFORM_A_BANJO:
             return 3;
-        case 10:
+        case TRANSFORM_B_KAZOOIE:
             return 2;
-        case 11:
+        case TRANSFORM_C_SUB:
             return 5;
-        case 12:
+        case TRANSFORM_D_MUMBO:
             return 4;
-        case 13:
+        case TRANSFORM_E_GOLDENGOLIATH:
             return 0;
-        case 14:
+        case TRANSFORM_F_DETONATOR:
             return 4;
-        case 15:
+        case TRANSFORM_10_VAN:
             return 0;
-        case 16:
+        case TRANSFORM_11_CLOCKWORK:
             return 0;
-        case 17:
+        case TRANSFORM_12_TREXSMALL:
             return 4;
-        case 18:
+        case TRANSFORM_13_TREXLARGE:
             return 0;
     }
     return 0;
 }
 
-transformation_isNotSnowball(character)
+s32 transformation_isNotSnowball(s32 arg0)
 {
-    if (character == 2)
+    if (arg0 == TRANSFORM_2_SNOWBALL)
+    {
         return 0;
+    }
     return 1;
 }
 
-// Sets current health, clamped to 0..max.
-void transformation_setCurrentHealth(character, value) s32 character;
-s32 value;
+void transformation_setCurrentHealth(TransformationId arg0, s32 arg1)
 {
-    s32 idx;
-    u8 *entry;
-    if (character == 9) {
-        character = 1;
+    s32 temp_v0;
+
+    if (arg0 == TRANSFORM_9_FIRSTPERSON)
+    {
+        arg0 = TRANSFORM_1_BK;
     }
-    idx = func_800D4DD0(character);
-    if (value < 0) {
-        entry = (u8 *) D_8011B640 + idx * 3;
-        value = 0;
-    } else {
-        entry = (u8 *) D_8011B640 + idx * 3;
-        if (entry[2] < value) {
-            value = entry[2];
+    temp_v0 = func_800D4DD0(arg0);
+    if (arg1 < 0)
+    {
+        arg1 = 0;
+    }
+    else
+    {
+        if (D_8011B640[temp_v0].maxHealth < arg1)
+        {
+            arg1 = D_8011B640[temp_v0].maxHealth;
         }
     }
-    entry[1] = value;
+    D_8011B640[temp_v0].currentHealth = arg1;
 }
 
-// Refill policy when switching character; entries 10/11 split the health between them.
-void func_800D5034(s32 param_0, s32 character)
+void func_800D5034(TransformationId arg0, TransformationId arg1)
 {
-    s32 new_health;
-    s32 max_health;
-    if (character == 9)
-        character = 1;
-    new_health = D_8011B640[character].current;
-    max_health = D_8011B640[character].max;
-    switch (character) {
-        case 1:
-            switch (param_0) {
+    s32 health;
+    s32 max;
+
+    if (arg1 == TRANSFORM_9_FIRSTPERSON)
+    {
+        arg1 = TRANSFORM_1_BK;
+    }
+    health = D_8011B640[arg1].currentHealth;
+    max = D_8011B640[arg1].maxHealth;
+    switch (arg1)
+    {
+        case TRANSFORM_1_BK:
+            switch (arg0)
+            {
                 case 0:
-                case 2:
-                case 6:
-                case 7:
-                case 8:
-                case 12:
-                case 15:
-                case 16:
-                case 18:
-                case 19:
-                    new_health = max_health;
+                case TRANSFORM_2_SNOWBALL:
+                case TRANSFORM_6_BEE:
+                case TRANSFORM_7_WASHINGMACHINE:
+                case TRANSFORM_8_STONY:
+                case TRANSFORM_C_SUB:
+                case TRANSFORM_F_DETONATOR:
+                case TRANSFORM_10_VAN:
+                case TRANSFORM_12_TREXSMALL:
+                case TRANSFORM_13_TREXLARGE:
+                    health = max;
                     break;
-                case 10:
-                case 11:
-                    new_health = D_8011B640[10].current + D_8011B640[11].current;
+                case TRANSFORM_A_BANJO:
+                case TRANSFORM_B_KAZOOIE:
+                    health = D_8011B640[TRANSFORM_A_BANJO].currentHealth + D_8011B640[TRANSFORM_B_KAZOOIE].currentHealth;
                     break;
             }
             break;
-        case 2:
-            new_health = 1;
+        case TRANSFORM_2_SNOWBALL:
+            health = 1;
             break;
-        case 6:
-        case 7:
-        case 8:
-        case 12:
-        case 13:
-        case 14:
-        case 15:
-        case 16:
-        case 17:
-        case 18:
-        case 19:
-            new_health = max_health;
+        case TRANSFORM_6_BEE:
+        case TRANSFORM_7_WASHINGMACHINE:
+        case TRANSFORM_8_STONY:
+        case TRANSFORM_C_SUB:
+        case TRANSFORM_D_MUMBO:
+        case TRANSFORM_E_GOLDENGOLIATH:
+        case TRANSFORM_F_DETONATOR:
+        case TRANSFORM_10_VAN:
+        case TRANSFORM_11_CLOCKWORK:
+        case TRANSFORM_12_TREXSMALL:
+        case TRANSFORM_13_TREXLARGE:
+            health = max;
             break;
-        case 10:
-        case 11:
-            if ((param_0 == 0) != 0) {
-                new_health = max_health;
-                transformation_setCurrentHealth(character == 10 ? 11 : 10, max_health);
-            } else {
-                new_health = (s32) D_8011B640[param_0].current / 2;
-                if (character == 10)
-                    new_health += (s32) D_8011B640[param_0].current % 2;
-                if (!new_health)
-                    new_health = 1;
+        case TRANSFORM_A_BANJO:
+        case TRANSFORM_B_KAZOOIE:
+            if ((arg0 == 0) != FALSE)
+            {
+                health = max;
+                transformation_setCurrentHealth((arg1 == TRANSFORM_A_BANJO) ? TRANSFORM_B_KAZOOIE : TRANSFORM_A_BANJO, health);
             }
+            else
+            {
+                health = D_8011B640[arg0].currentHealth / 2;
+                if (arg1 == TRANSFORM_A_BANJO)
+                {
+                    health += D_8011B640[arg0].currentHealth % 2;
+                }
+                if (health == 0)
+                {
+                    health = 1;
+                }
+            }
+            break;
     }
-    transformation_setCurrentHealth(character, new_health);
+    transformation_setCurrentHealth(arg1, health);
 }
 
-// Initializes every entry: base health per character plus the extra honeycomb amount.
-void transformation_setAllMaxHealth()
+void transformation_setAllMaxHealth(void)
 {
-    u8 *entry;
-    u32 *shared;
-    s32 i;
-    s32 max_health;
-    s32 base;
-    s32 extra;
+	s32 numUpgrades;
+	s32 transformIdx;
+	s32 maxHealth;
 
-    extra = _gcextra_entrypoint_0();
-    shared = (u32 *) &D_8012B420;
-    *shared = 0;
-    entry = (u8 *) D_8011B640;
-    i = 0;
-    do {
-        base = transformation_getStartMaxHealth(i);
-        max_health = base;
-        if ((base != 0) && (transformation_isNotSnowball(i) != 0)) {
-            max_health += extra;
-        }
-        i += 1;
-        entry += 3;
-        entry[-1] = max_health;
-        entry[-2] = max_health;
-    } while (i != 0x14);
+	numUpgrades = _gcextra_entrypoint_0();
+	D_8012B420 = 0;
+	for (transformIdx = 0; transformIdx < 0x14; transformIdx++)
+	{
+		maxHealth = transformation_getStartMaxHealth(transformIdx);
+		if (maxHealth != 0)
+		{
+			if (transformation_isNotSnowball(transformIdx))
+			{
+				maxHealth += numUpgrades;
+			}
+		}
+		D_8011B640[transformIdx].maxHealth = maxHealth;
+		D_8011B640[transformIdx].currentHealth = maxHealth;
+	}
 }
 
-int transformation_getIcon(character)
+u8 transformation_getIcon(TransformationId arg0)
 {
-    if (character == 9) {
-        character = 1;
+    if (arg0 == TRANSFORM_9_FIRSTPERSON)
+    {
+        arg0 = TRANSFORM_1_BK;
     }
-
-    return ((char *) D_8011B640)[character * 3];
+    return D_8011B640[arg0].uiIcon;
 }
 
-void func_800D5234(s32 enabled)
-{
-    D_8012B420 = enabled;
+void func_800D5234(s32 arg0) {
+    D_8012B420 = arg0;
 }
 
-int func_800D5240()
-{
+s32 func_800D5240(void) {
     return D_8012B420;
 }
-
-// TU-NOTE: the .data of this file (formerly asm/data/core2/1EAE6C0.data.s) is defined here in C.
-// Values are taken from the ROM. D_8011B641 = D_8011B640 + 0x1 and D_8011B642 = D_8011B640 + 0x2
-// are linker symbols in undefined_syms.us.txt.
-LocalEntry D_8011B640[21] = {
-    0x0,  0x0,  0x0,  0x1,  0x0,  0x0,  0x32, 0x0,  0x0,  0x0,  0x0,  0x0, 0x0, 0x0,  0x0,  0x0,
-    0x0,  0x0,  0x31, 0x0,  0x0,  0x36, 0x0,  0x0,  0x2D, 0x0,  0x0,  0x0, 0x0, 0x0,  0x10, 0x0,
-    0x0,  0x5F, 0x0,  0x0,  0x2F, 0x0,  0x0,  0x11, 0x0,  0x0,  0x35, 0x0, 0x0, 0x2E, 0x0,  0x0,
-    0x34, 0x0,  0x0,  0x37, 0x0,  0x0,  0x30, 0x0,  0x0,  0x30, 0x0,  0x0, 0x0, 0x0,  0x0};

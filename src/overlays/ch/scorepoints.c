@@ -1,149 +1,111 @@
-// Floating score popup used by minigames: prints a number at a world position, bobs briefly,
-// then rises and fades while a jingle plays.
-#include "common.h"
+#include "ch/scorepoints.h"
 
-extern int D_808003C0_chscorepoints[];
-extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern f32 func_80013970(f32);
-extern f32 time_getDelta(void);
-extern void *func_800A89F8(void);
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern s32 func_800C4C34(void *, f32 *, f32 *, s32 *);
-extern s32 _subaddiefade_entrypoint_0(Actor *);
 typedef struct {
-    u8 pad_0[0x28];
-    s32 value;
-    s32 flags;
-    u8 pad_30[0x20];
-    s32 color_id;
-    s32 unk_54;
-} ScoreDisplay1581;
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void *func_80108474(s32, f32 *, s32);
-extern int func_800D3DA4(s32);
-extern s32 _chscorepoints_entrypoint_1;
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ s32 value;
+    /* 0x14 */ s32 flags;
+    /* 0x18 */ f32 offsetY;
+} ScorePointsData;
 
-int *chscorepoints_entrypoint_0()
+#define SCOREPOINTS_DATA(a) ((ScorePointsData*)(a)->actorData)
+
+void func_808000BC_chscorepoints(Actor* arg0);
+void func_8080019C_chscorepoints(Actor* arg0, GraphicsBuffers* arg1);
+void func_8080000C_chscorepoints(Actor* arg0);
+
+ActorData D_808003C0_chscorepoints = {829, 334, 0xFFFF, 1, NULL, func_808000BC_chscorepoints, func_80105834, func_8080019C_chscorepoints,
+    0, 0, 0.0f, 0, 0, {{2, 4}}, NULL, NULL, 0, 0, func_8080000C_chscorepoints, func_80107C2C,
+    {{-32768, 2}}, NULL, 0, 0};
+
+ActorData* chscorepoints_entrypoint_0()
 {
     return &D_808003C0_chscorepoints;
 }
 
-// Formats the value as text, sets the bob time and plays a jingle for positive or negative values.
-void func_8080000C_chscorepoints(u8 *popup)
+void func_8080000C_chscorepoints(Actor* arg0)
 {
-    char text[0x20];
+    char str[0x20];
     s32 len;
 
-    string_setNull(text);
-    string_IToA(text, *(s32 **) (popup + 0x28));
-    len = string_length(text);
-    func_80100074(popup, 0, len + 1);
-    rare_memcpy(actor_getAdditionalMem(popup, 0), text, len + 1);
-    *(f32 *) ((s8 *) popup + 0x58) = 0.8f;
-    if (*(s32 *) ((s8 *) popup + 0x2C) & 1) {
-        if (*(s32 *) ((s8 *) popup + 0x28) < 0) {
+    string_setNull(str);
+    string_IToA(str, SCOREPOINTS_DATA(arg0)->value);
+    len = string_length(str);
+    func_80100074(arg0, 0, len + 1);
+    rare_memcpy(actor_getAdditionalMem(arg0, 0), str, len + 1);
+    arg0->unk58 = 0.8f;
+    if (SCOREPOINTS_DATA(arg0)->flags & 1) {
+        if (SCOREPOINTS_DATA(arg0)->value < 0) {
             func_800FC660(0xF);
-            return;
+        } else {
+            func_800FC660(0xE);
         }
-        func_800FC660(0xE);
     }
 }
 
-// Bobs for 0.8 s, then rises.
-void func_808000BC_chscorepoints(Actor *actor)
+void func_808000BC_chscorepoints(Actor* arg0)
 {
-    s32 finished;
+    s32 done;
 
-    switch (actor->unk70_10) {
+    switch (arg0->unk70_10) {
         case 1:
-            finished = timer_reachedZero(&actor->unk58);
-            ((f32 *) actor->actorData)[6] =
-                func_80013970(func_800F12D4(actor->unk58, 0.0f, 0.8f, 0.0f, 720.0f)) * 50.0f;
-            if (finished) {
-                _subaddiefade_entrypoint_3(actor);
-                func_80101FDC(actor, 2);
+            done = timer_reachedZero(&arg0->unk58);
+            SCOREPOINTS_DATA(arg0)->offsetY = func_80013970(func_800F12D4(arg0->unk58, 0.0f, 0.8f, 0.0f, 720.0f)) * 50.0f;
+            if (done) {
+                _subaddiefade_entrypoint_3(arg0);
+                func_80101FDC(arg0, 2);
             }
             break;
+
         case 2:
-            ((f32 *) actor->actorData)[6] = 0.0f;
-            actor->position[1] += time_getDelta() * 120.0f;
+            SCOREPOINTS_DATA(arg0)->offsetY = 0.0f;
+            arg0->position[1] += time_getDelta() * 120.0f;
+            break;
     }
 }
 
-// Prints the number at the projected world position.
-void func_8080019C_chscorepoints(Actor *actor, void *gfx)
+void func_8080019C_chscorepoints(Actor* arg0, GraphicsBuffers* arg1)
 {
-    s32 unk_0;
-    void *unk_1;
+    s32 id;
+    s32 cam;
     f32 screen[2];
-    f32 world[3];
-    void *text;
-    s32 on_screen;
-    s32 projected;
+    f32 pos[3];
+    s32 visible;
+    s32 sp2C;
+    char* str;
 
-    unk_0 = *(s32 *) &actor->unk54;
-    unk_1 = func_800A89F8();
+    id = arg0->unk54s;
+    cam = func_800A89F8();
     graphics_resetTextParams();
-    graphics_setTextAlpha(_subaddiefade_entrypoint_0(actor));
+    graphics_setTextAlpha(_subaddiefade_entrypoint_0(arg0));
     graphics_setTextFont(1);
-    graphics_setTextPattern(*(s32 *) &actor->unk50);
-    func_800B7F14(gfx);
-    if (unk_0 == -1 || (void *) func_800A940C(unk_0) == unk_1) {
-        ml_vec3f_copy(world, actor->position);
-        world[1] += *(f32 *) &actor->actorData[6];
-        projected = func_800C4C34(unk_1, world, screen, &on_screen);
-        if (on_screen && projected) {
-            text = actor_getAdditionalMem(actor, 0);
-            func_800B8E28(gfx, (s32) screen[0], (s32) screen[1], text);
+    graphics_setTextPattern(*(s32*)&arg0->unk50);
+    func_800B7F14(arg1);
+    if (id == -1 || func_800A940C(id) == cam) {
+        ml_vec3f_copy(pos, arg0->position);
+        pos[1] += SCOREPOINTS_DATA(arg0)->offsetY;
+        visible = func_800C4C34(cam, (s32)pos, (s32)screen, &sp2C);
+        if (sp2C && visible) {
+            str = actor_getAdditionalMem(arg0, 0);
+            func_800B8E28(arg1, (s32)screen[0], (s32)screen[1], str);
         }
     }
-    func_800B811C(gfx);
+    func_800B811C(arg1);
 }
 
-// Spawns a score popup at a world position.
-void chscorepoints_entrypoint_1(s32 value, s32 unk_1, s32 x, s32 y, s32 z,
-                                s32 flags)
+void chscorepoints_entrypoint_1(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
     f32 pos[3];
-    ScoreDisplay1581 *popup;
+    Actor* actor;
 
-    ml_vec3f_assign_value(pos, (f32) x, (f32) y, (f32) z);
-    popup = func_80108474(0x14E, pos, 0);
-    popup->value = value;
-    popup->flags = flags;
-    popup->unk_54 = unk_1;
-    popup->color_id = func_800D3DA4(unk_1) + 0xC29;
+    ml_vec3f_assign_value(pos, arg2, arg3, arg4);
+    actor = func_80108474(0x14E, pos, 0);
+    SCOREPOINTS_DATA(actor)->value = arg0;
+    SCOREPOINTS_DATA(actor)->flags = arg5;
+    actor->unk54s = arg1;
+    *(s32*)&actor->unk50 = func_800D3DA4(arg1) + 0xC29;
 }
 
-// Queues the spawn of a score popup.
-void chscorepoints_entrypoint_2(s32 value, s32 unk_1, u8 *pos, s32 flags)
+void chscorepoints_entrypoint_2(s32 arg0, s32 arg1, f32* arg2, s32 arg3)
 {
-    _chbaddiesetup_entrypoint_6(
-        &_chscorepoints_entrypoint_1, value, unk_1, (s32) *(f32 *) ((s8 *) pos + 0),
-        (s32) *(f32 *) ((s8 *) pos + 4), (s32) *(f32 *) ((s8 *) pos + 8), flags);
+    _chbaddiesetup_entrypoint_6(&_chscorepoints_entrypoint_1, arg0, arg1, (s32)arg2[0], (s32)arg2[1], (s32)arg2[2], arg3);
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; its tables point to functions of this file,
-// and IDO's assembler schedules some of them differently otherwise.
-extern void func_80105834();
-extern void func_80107C2C();
-int D_808003C0_chscorepoints[20] = {0x33D014E,
-                                    -0xFFFF,
-                                    0x0,
-                                    (u32) func_808000BC_chscorepoints,
-                                    (u32) func_80105834,
-                                    (u32) func_8080019C_chscorepoints,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x20004,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    (u32) func_8080000C_chscorepoints,
-                                    (u32) func_80107C2C,
-                                    -0x7FFFFFFE,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x0};

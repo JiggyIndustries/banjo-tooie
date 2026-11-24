@@ -1,73 +1,53 @@
-// Klungo walking off after his final defeat: in cutscene 0x5B he speaks, a camera pod follows him
-// along a fixed path. Outside that cutscene the actor deletes itself.
-#include "common.h"
+#include "ch/klungo/leave.h"
 
-extern int D_80800130_chklungoleave[];
-extern s32 D_80800178_chklungoleave[];
+void func_808000F0_chklungoleave(Actor* arg0);
 
-int chklungoleave_entrypoint_0()
+void func_80800038_chklungoleave(Actor* arg0);
+void func_8080000C_chklungoleave(Actor* arg0);
+s32 func_80800060_chklungoleave(Actor* arg0, s32 msg, s32 arg2);
+
+u32 D_80800120_chklungoleave[4] = {0x0, 0x0, 0x3F333333, 0x2640001};
+ActorData D_80800130_chklungoleave = {344, 803, 0x90D, 1, D_80800120_chklungoleave, func_80102EC0, func_80800038_chklungoleave,
+    func_80101870, 0, 0, 2.0f, 0, 0, {{4, 256}}, NULL, NULL, 0, 0, func_8080000C_chklungoleave,
+    func_80107C2C, {{-32768, 1026}}, func_80800060_chklungoleave, 0, 0};
+f32 D_80800178_chklungoleave[6] = {0.0f, 0.5f, -1.0f, 0.0f, 0.0f, 0.0f};
+
+ActorData* chklungoleave_entrypoint_0()
 {
-    return (int) &D_80800130_chklungoleave;
+    return &D_80800130_chklungoleave;
 }
 
-int func_8080000C_chklungoleave(s32 actor)
+void func_8080000C_chklungoleave(Actor* arg0)
 {
-    // Walking speed 300.0f.
-    func_80105A9C(actor, 0x43960000);
-    func_80105BAC(actor);
+    func_80105A9C(arg0, 300.0f);
+    func_80105BAC(arg0);
 }
 
-void func_808000F0_chklungoleave();
-
-void func_80800038_chklungoleave(s32 actor)
+void func_80800038_chklungoleave(Actor* arg0)
 {
-    func_80105834();
-    func_808000F0_chklungoleave(actor);
+    func_80105834(arg0);
+    func_808000F0_chklungoleave(arg0);
 }
 
-s32 func_80800060_chklungoleave(Actor *actor, s32 msg, s32 unused)
+s32 func_80800060_chklungoleave(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x95:
-            // Cutscene 0x5B: Klungo speaks, camera pod follows. Otherwise delete the actor.
             if (_glcutDll_entrypoint_19(0x5B)) {
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x162E, 0x44, actor->position, 0xAB);
-                _capod_entrypoint_13(actor->unk0, 0, 6, 0x2911);
-                break;
+                _subaddiedialog_entrypoint_11(arg0->unk0, 0x162E, 0x44, arg0->position, 0xAB);
+                _capod_entrypoint_13(arg0->unk0, NULL, 6, 0x2911);
+            } else {
+                actor_mark_delete(arg0);
             }
-            actor_mark_delete(actor);
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_808000F0_chklungoleave(s32 actor)
+void func_808000F0_chklungoleave(Actor* arg0)
 {
-    func_80105230(actor, &D_80800178_chklungoleave);
+    func_80105230(arg0, D_80800178_chklungoleave);
 }
-
-extern void func_80102EC0();
-extern void func_80101870();
-extern void func_80107C2C();
-u32 D_80800120_chklungoleave[4] = {0x0, 0x0, 0x3F333333, 0x2640001};
-int D_80800130_chklungoleave[18] = {0x1580323,
-                                    0x90D0001,
-                                    (u32) &D_80800120_chklungoleave,
-                                    (u32) func_80102EC0,
-                                    (u32) func_80800038_chklungoleave,
-                                    (u32) func_80101870,
-                                    0x0,
-                                    0x40000000,
-                                    0x0,
-                                    0x40100,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    (u32) func_8080000C_chklungoleave,
-                                    (u32) func_80107C2C,
-                                    -0x7FFFFBFE,
-                                    (u32) func_80800060_chklungoleave,
-                                    0x0};
-s32 D_80800178_chklungoleave[6] = {0x0, 0x3F000000, -0x40800000, 0x0, 0x0, 0x0};

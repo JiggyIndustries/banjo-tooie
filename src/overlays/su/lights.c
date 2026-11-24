@@ -1,364 +1,242 @@
-// Light animation manager: a pool of tween slots that fade, move or flicker point lights over
-// time. Updated once per frame, cancellable per light, freed on world unload.
-#include "common.h"
+#include "su/lights.h"
 
-// Tween slot, kind 0 = free. Kinds: 1 colour fade, 2 radii fade, 3 colour flicker,
-// 4 colour ping-pong, 5 radii ping-pong.
-typedef struct {
-    u8 kind;
-    u8 light;
-    u8 pad_2[0x32];
-    f32 elapsed;
-    u32 pad_38;
-} LightSlot;
-extern void *D_80127EF0;
-extern void *vector_new(s32, s32);
-extern void *vector_end(void *);
-extern void *vector_begin(void *);
-extern void *vector_push_back(void **);
-extern void func_800C8E84();
-typedef struct {
-    u8 kind;
-    u8 light;
-    u8 pad_2[2];
-    s32 start[3];
-    s32 delta[3];
-    u8 pad_1C[0x18];
-    f32 elapsed;
-    f32 duration;
-} LightColorStep;
-typedef struct {
-    u8 kind;
-    u8 light;
-    u8 pad_2[0x1A];
-    f32 start[3];
-    f32 delta[3];
-    f32 elapsed;
-    f32 duration;
-} LightPositionState;
-extern void func_800C8D4C(s32, f32 *);
-typedef struct {
-    u8 kind;
-    u8 light;
-    u8 pad_2[2];
-    s32 center[3];
-    s32 range[3];
-    u8 pad_1C[0x18];
-    f32 elapsed;
-    f32 speed;
-} LightState30;
-extern f32 rand_f(void);
-typedef struct {
-    u8 pad_0[4];
-    s32 start[3];
-    s32 delta[3];
-    u8 pad_1C[0x18];
-    f32 elapsed;
-} LightS;
-typedef struct {
-    u8 pad_0[0x1C];
-    f32 start[3];
-    f32 delta[3];
-    f32 elapsed;
-} LightMotionState;
-typedef struct {
-    u8 kind;
-    u8 pad_1[0x33];
-    f32 elapsed;
-    f32 duration;
-} LightUpdate27;
-typedef struct {
-    void (*update)(LightUpdate27 *);
-    void (*on_finish)(LightUpdate27 *);
-} LightCallbacks27;
-extern LightCallbacks27 D_80800A00_sulights[];
-extern f32 time_getDelta(void);
-extern void ml_vec3i_copy(s32 *, s32 *);
+extern Vector* D_80127EF0;
 
-typedef struct {
-    u32 header;
-    s32 start[3];
-    s32 delta[3];
-    u8 pad_1C[0x1C];
-    f32 duration;
-} CodexLightTween;
-typedef struct {
-    s32 header;
-    s32 start[3];
-    s32 delta[3];
-    u8 pad_1C[0x1C];
-    f32 duration;
-} LightColorTransition;
+void func_808000D8_sulights(SuLight* light);
+void func_808000D0_sulights(SuLight* light);
+void func_80800194_sulights(SuLight* light);
+void func_8080021C_sulights(SuLight* light);
+void func_80800340_sulights(SuLight* light);
+void func_8080038C_sulights(SuLight* light);
 
-// Returns a free slot (growing the pool if needed), initialised for the given kind and light.
-f32 *func_80800000_sulights(s32 kind, s32 light)
+SuLightFuncs D_80800A00_sulights[6] = {{func_808000D8_sulights, func_808000D0_sulights}, {func_80800194_sulights, func_808000D0_sulights},
+    {func_8080021C_sulights, NULL}, {func_808000D8_sulights, func_80800340_sulights},
+    {func_80800194_sulights, func_8080038C_sulights}, {NULL, NULL}};
+
+SuLight* func_80800000_sulights(s32 type, s32 id)
 {
-    LightSlot *slot;
-    LightSlot *end;
+    SuLight* it;
+    SuLight* end;
 
-    if (!D_80127EF0)
-        D_80127EF0 = vector_new(sizeof(LightSlot), 1);
+    if (D_80127EF0 == NULL) {
+        D_80127EF0 = vector_new(sizeof(SuLight), 1);
+    }
     end = vector_end(D_80127EF0);
-    slot = vector_begin(D_80127EF0);
-    while (slot < end && slot->kind)
-        slot++;
-    if (slot == end)
-        slot = vector_push_back(&D_80127EF0);
-    slot->kind = kind;
-    slot->light = light;
-    slot->elapsed = 0.0f;
-    return (f32 *) slot;
+    for (it = vector_begin(D_80127EF0); it < end && it->type != 0; it++) {
+    }
+    if (it == end) {
+        it = vector_push_back(&D_80127EF0);
+    }
+    it->type = type;
+    it->id = id;
+    it->timer = 0.0f;
+    return it;
 }
 
-// Frees the slot.
-s32 func_808000D0_sulights(u8 *slot)
+void func_808000D0_sulights(SuLight* light)
 {
-    *slot = 0;
+    light->type = 0;
 }
 
-void func_808000D8_sulights(LightColorStep *step)
+void func_808000D8_sulights(SuLight* light)
 {
-    s32 color[4];
     s32 i;
+    s32 color[3];
     f32 t;
-    t = step->elapsed / step->duration;
+
+    t = light->timer / light->duration;
     for (i = 0; i < 3; i++) {
-        color[i] = step->start[i] + step->delta[i] * t;
+        color[i] = light->color[i] + light->colorDelta[i] * t;
     }
-    func_800C8E84(step->light, color);
+    func_800C8E84(light->id, color);
 }
 
-void func_80800194_sulights(LightPositionState *step)
+void func_80800194_sulights(SuLight* light)
 {
     s32 i;
-    f32 radii[2];
+    f32 sp24[2];
     f32 t;
-    t = step->elapsed / step->duration;
+
+    t = light->timer / light->duration;
     for (i = 0; i < 2; i++) {
-        radii[i] = step->start[i] + step->delta[i] * t;
+        sp24[i] = light->unk1C[i] + light->unk28[i] * t;
     }
-    func_800C8D4C(step->light, radii);
+    func_800C8D4C(light->id, sp24);
 }
 
-// Flicker: nudges the colour by a random sign, clamped to center +- range.
-void func_8080021C_sulights(LightState30 *state)
+void func_8080021C_sulights(SuLight* light)
 {
     s32 i;
     s32 color[3];
     f32 sign;
-    sign = rand_f() > 0.5f ? 1.0f : -1.0f;
-    func_800C8900(state->light, color);
+
+    sign = (rand_f() > 0.5f) ? 1.0f : -1.0f;
+    func_800C8900(light->id, color);
     for (i = 0; i < 3; i++) {
-        color[i] += sign * (state->speed * state->range[i] * state->elapsed);
-        if (state->range[i] + state->center[i] < color[i])
-            color[i] = state->range[i] + state->center[i];
-        if (color[i] < state->center[i] - state->range[i])
-            color[i] = state->center[i] - state->range[i];
+        color[i] += sign * (light->duration * light->colorDelta[i] * light->timer);
+        if (light->colorDelta[i] + light->color[i] < color[i]) {
+            color[i] = light->colorDelta[i] + light->color[i];
+        }
+        if (color[i] < light->color[i] - light->colorDelta[i]) {
+            color[i] = light->color[i] - light->colorDelta[i];
+        }
     }
-    func_800C8E84(state->light, color);
-    state->elapsed = 0.0f;
+    func_800C8E84(light->id, color);
+    light->timer = 0.0f;
 }
 
-// Colour ping-pong finish: restarts the cycle in the opposite direction.
-void func_80800340_sulights(LightS *slot)
+void func_80800340_sulights(SuLight* light)
 {
     s32 i;
-    slot->elapsed = 0.0f;
+
+    light->timer = 0.0f;
     for (i = 0; i < 3; i++) {
-        slot->start[i] += slot->delta[i];
-        slot->delta[i] *= -1;
+        light->color[i] += light->colorDelta[i];
+        light->colorDelta[i] = light->colorDelta[i] * -1;
     }
 }
 
-// Radii ping-pong finish: restarts the cycle in the opposite direction.
-void func_8080038C_sulights(LightMotionState *slot)
+void func_8080038C_sulights(SuLight* light)
 {
     s32 i;
 
-    slot->elapsed = 0.0f;
+    light->timer = 0.0f;
     for (i = 0; i < 2; i++) {
-        slot->start[i] += slot->delta[i];
-        slot->delta[i] *= -1.0f;
+        light->unk1C[i] += light->unk28[i];
+        light->unk28[i] = light->unk28[i] * -1.0f;
     }
 }
 
-// Colour fade from `from` to `to`.
-void sulights_entrypoint_0(s32 light, s32 *from, s32 *to, f32 duration)
+void sulights_entrypoint_0(s32 id, s32 color[3], s32 target[3], f32 duration)
 {
     s32 i;
-    CodexLightTween *tween;
+    SuLight* light;
 
-    tween = (CodexLightTween *) func_80800000_sulights(1, light);
-    if (duration < 0.001f) {
-        tween->duration = 0.001f;
-    } else {
-        tween->duration = duration;
-    }
-    ml_vec3i_copy(tween->start, from);
-    for (i = 0; i != 3; i++) {
-        tween->delta[i] = to[i] - from[i];
-    }
-    func_800C8E84(light, from);
-}
-
-// Colour fade from the current colour.
-s32 sulights_entrypoint_1(s32 light, s32 to, f32 duration)
-{
-    f32 current[3];
-
-    func_800C8900(light, current);
-    sulights_entrypoint_0(light, current, to, duration);
-}
-
-// Radii fade from `from` to `to`.
-void sulights_entrypoint_2(s32 light, f32 *from, f32 *to, f32 duration)
-{
-    f32 *tween;
-    s32 i;
-    tween = func_80800000_sulights(2, light);
-    tween[14] = duration < 0.001f ? 0.001f : duration;
-    for (i = 0; i < 2; i++) {
-        tween[7 + i] = from[i];
-        tween[10 + i] = to[i] - from[i];
-    }
-    func_800C8D4C(light, from);
-}
-
-// Radii fade from the current radii.
-s32 sulights_entrypoint_3(s32 light, s32 to, f32 duration)
-{
-    f32 current[2];
-
-    func_800C883C(light, current);
-    sulights_entrypoint_2(light, current, to, duration);
-}
-
-// Colour flicker around `center` by up to `range`.
-void sulights_entrypoint_4(s32 light, s32 *center, s32 *range, f32 duration)
-{
-    LightColorTransition *tween;
-    f32 clamped;
-    tween = (LightColorTransition *) func_80800000_sulights(3, light);
-    if (duration < 0.001f)
-        clamped = 0.001f;
-    else
-        clamped = duration;
-    tween->duration = 4.0f / clamped;
-    tween->start[0] = center[0];
-    tween->start[1] = center[1];
-    tween->start[2] = center[2];
-    tween->delta[0] = range[0];
-    tween->delta[1] = range[1];
-    tween->delta[2] = range[2];
-    func_800C8E84(light, center);
-}
-
-// Colour ping-pong between `from` and `to`.
-void sulights_entrypoint_5(s32 light, s32 *from, s32 *to, f32 duration)
-{
-    LightColorTransition *tween;
-    s32 i;
-
-    tween = (LightColorTransition *) func_80800000_sulights(4, light);
-    if (duration < 0.001f) {
-        tween->duration = 0.001f;
-    } else {
-        tween->duration = duration * 0.5f;
-    }
-    tween->start[0] = from[0];
-    tween->start[1] = from[1];
-    tween->start[2] = from[2];
+    light = func_80800000_sulights(1, id);
+    light->duration = (duration < 0.001f) ? 0.001f : duration;
+    ml_vec3i_copy(light->color, color);
     for (i = 0; i < 3; i++) {
-        tween->delta[i] = to[i] - from[i];
+        light->colorDelta[i] = target[i] - color[i];
     }
-    func_800C8E84(light, from);
+    func_800C8E84(id, color);
 }
 
-// Radii ping-pong between `from` and `to`.
-void sulights_entrypoint_6(s32 light[3], f32 from[3], f32 to[3], f32 duration)
+void sulights_entrypoint_1(s32 id, s32 target[3], f32 duration)
 {
+    s32 color[3];
+
+    func_800C8900(id, color);
+    sulights_entrypoint_0(id, color, target, duration);
+}
+
+void sulights_entrypoint_2(s32 id, f32 arg1[2], f32 arg2[2], f32 duration)
+{
+    SuLight* light;
     s32 i;
-    int delta_idx;
-    f32 *tween = func_80800000_sulights(5, light);
-    if (duration < 0.001f) {
-        tween[14] = 0.001f;
-    } else {
-        tween[14] = duration / 2.0f;
-    }
-    for (i = 0; i < 2; i++) {
-        tween[7 + i] = from[i];
-        delta_idx = 10 + i;
-        tween[delta_idx] = to[i] - from[i];
-    }
 
-    func_800C8D4C(light, from);
+    light = func_80800000_sulights(2, id);
+    light->duration = (duration < 0.001f) ? 0.001f : duration;
+    for (i = 0; i < 2; i++) {
+        light->unk1C[i] = arg1[i];
+        light->unk28[i] = arg2[i] - arg1[i];
+    }
+    func_800C8D4C(id, arg1);
 }
 
-// Cancels all tweens of the light.
-void sulights_entrypoint_7(long light)
+void sulights_entrypoint_3(s32 id, f32 arg1[2], f32 duration)
 {
-    u8 *slot;
-    u8 *begin;
-    u8 *end;
-    if (D_80127EF0 != 0) {
+    f32 sp18[2];
+
+    func_800C883C(id, sp18);
+    sulights_entrypoint_2(id, sp18, arg1, duration);
+}
+
+void sulights_entrypoint_4(s32 id, s32 color[3], s32 range[3], f32 duration)
+{
+    SuLight* light;
+
+    light = func_80800000_sulights(3, id);
+    light->duration = 4.0f / ((duration < 0.001f) ? 0.001f : duration);
+    light->color[0] = color[0];
+    light->color[1] = color[1];
+    light->color[2] = color[2];
+    light->colorDelta[0] = range[0];
+    light->colorDelta[1] = range[1];
+    light->colorDelta[2] = range[2];
+    func_800C8E84(id, color);
+}
+
+void sulights_entrypoint_5(s32 id, s32 color[3], s32 target[3], f32 duration)
+{
+    SuLight* light;
+    s32 i;
+
+    light = func_80800000_sulights(4, id);
+    light->duration = (duration < 0.001f) ? 0.001f : duration * 0.5f;
+    light->color[0] = color[0];
+    light->color[1] = color[1];
+    light->color[2] = color[2];
+    for (i = 0; i < 3; i++) {
+        light->colorDelta[i] = target[i] - color[i];
+    }
+    func_800C8E84(id, color);
+}
+
+void sulights_entrypoint_6(s32 id, f32 arg1[2], f32 arg2[2], f32 duration)
+{
+    SuLight* light;
+    s32 i;
+
+    light = func_80800000_sulights(5, id);
+    light->duration = (duration < 0.001f) ? 0.001f : duration * 0.5f;
+    for (i = 0; i < 2; i++) {
+        light->unk1C[i] = arg1[i];
+        light->unk28[i] = arg2[i] - arg1[i];
+    }
+    func_800C8D4C(id, arg1);
+}
+
+void sulights_entrypoint_7(s32 id)
+{
+    SuLight* end;
+    SuLight* it;
+
+    if (D_80127EF0 != NULL) {
         end = vector_end(D_80127EF0);
-        begin = vector_begin(D_80127EF0);
-        slot = begin;
-        if (begin < end) {
-            do {
-                if ((slot[0] != 0) && (light == slot[1])) {
-                    func_808000D0_sulights(slot);
-                }
-                slot += 0x3C;
-            } while (slot < end);
+        for (it = vector_begin(D_80127EF0); it < end; it++) {
+            if (it->type != 0 && id == it->id) {
+                func_808000D0_sulights(it);
+            }
         }
     }
 }
 
-s32 sulights_entrypoint_8(void)
+void sulights_entrypoint_8(void)
 {
-    if ((s32) D_80127EF0 != 0) {
-        vector_free((s32) D_80127EF0);
-        D_80127EF0 = 0;
+    if (D_80127EF0 != NULL) {
+        vector_free(D_80127EF0);
+        D_80127EF0 = NULL;
     }
 }
 
 void sulights_entrypoint_9(void)
 {
-    LightUpdate27 *slot;
-    LightUpdate27 *end;
     f32 dt;
+    SuLight* end;
+    SuLight* it;
 
     dt = time_getDelta();
     end = vector_end(D_80127EF0);
-    for (slot = vector_begin(D_80127EF0); slot < end; slot++) {
-        if (slot->kind) {
-            slot->elapsed += dt;
-            if (slot->elapsed > slot->duration) {
-                slot->elapsed = slot->duration;
+    for (it = vector_begin(D_80127EF0); it < end; it++) {
+        if (it->type != 0) {
+            it->timer += dt;
+            if (it->duration < it->timer) {
+                it->timer = it->duration;
             }
-            D_80800A00_sulights[slot->kind - 1].update(slot);
-            if (slot->elapsed >= slot->duration) {
-                if (D_80800A00_sulights[slot->kind - 1].on_finish) {
-                    D_80800A00_sulights[slot->kind - 1].on_finish(slot);
-                }
+            D_80800A00_sulights[it->type - 1].update(it);
+            if (it->duration <= it->timer && D_80800A00_sulights[it->type - 1].finish != NULL) {
+                D_80800A00_sulights[it->type - 1].finish(it);
             }
         }
     }
 }
-
-// TU-NOTE: the overlay .data (callback table, update/on_finish per kind) is defined here in C.
-// IDO's assembler schedules some of these functions differently unless the table is in the
-// same unit. Values are taken from the ROM.
-LightCallbacks27 D_80800A00_sulights[6] = {(void *) func_808000D8_sulights,
-                                           (void *) func_808000D0_sulights,
-                                           (void *) func_80800194_sulights,
-                                           (void *) func_808000D0_sulights,
-                                           (void *) func_8080021C_sulights,
-                                           0,
-                                           (void *) func_808000D8_sulights,
-                                           (void *) func_80800340_sulights,
-                                           (void *) func_80800194_sulights,
-                                           (void *) func_8080038C_sulights,
-                                           0,
-                                           0};

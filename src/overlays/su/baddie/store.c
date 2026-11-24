@@ -1,204 +1,51 @@
-// Actor state snapshot for per-map storage: entrypoint_0 serialises the live actors into a blob
-// (full records, or unique ids only); entrypoint_1 restores it at map start, matching actors by
-// unique id, despawning those without an entry and respawning stored ones that no longer exist.
-#include "common.h"
+#include "su/baddiestore.h"
 
-extern Actor *actorList_getLast(int *);
-extern Actor *actorList_getNext(int *);
-extern u8 *func_80108474();
-void typedef struct {
-    u8 pad[0x70];
-    u32 pad_a : 14;
-    u32 f17 : 1;
-    u32 pad_b : 17;
-} Bit70;
-extern s32 func_800DB9B0();
-extern s32 func_80102F74();
-extern s32 map_getCurrent();
-extern s32 _glcutDll_entrypoint_8();
-extern s32 func_8001B7B8();
+// Matching: the bit fields' mixed types are needed for the match.
 typedef struct {
-    u8 pad_0[0x75];
-    u8 p0 : 5;
-    u8 b2 : 1;
-    u8 p1 : 2;
-} SSB75;
+    /* 0x00 */ Actor actor;
+    /* 0x9C */ u32 unk9C_31 : 1;
+    /* 0x9C */ u8 unk9C_30 : 1;
+    /* 0x9C */ u8 unk9C_29 : 1;
+    /* 0x9C */ u32 unk9C_19 : 10;
+    /* 0x9C */ u32 unk9C_16 : 3;
+    /* 0x9C */ u32 unk9C_2 : 14;
+    /* 0x9C */ u32 unk9C_1 : 1;
+    /* 0x9C */ u32 pad9C_0 : 1;
+    /* 0xA0 */ f32 unkA0;
+    /* 0xA4 */ u16 unkA4;
+    /* 0xA6 */ u16 unkA6;
+    /* 0xA8 */ u16 unkA8;
+    /* 0xAA */ u16 unkAA;
+    /* 0xAC */ u32 unkAC_31 : 1;
+    /* 0xAC */ u16 unkAC_16 : 15;
+    /* 0xAC */ u32 unkAC_15 : 1;
+    /* 0xAC */ u32 unkAC_9 : 6;
+    /* 0xAC */ u8 unkAC_8 : 1;
+    /* 0xAC */ u32 unkAC_7 : 1;
+    /* 0xAC */ u32 padAC_0 : 7;
+} StoredActor;
+
 typedef struct {
-    u8 pad_0[0x64];
-    u8 p0 : 5;
-    u8 b2 : 1;
-    u8 p1 : 2;
-} SSB64;
-typedef struct {
-    u8 pad_0[0x73];
-    u8 p0 : 4;
-    u8 b3 : 1;
-    u8 p1 : 3;
-} SSB73;
-typedef struct {
-    u8 pad_0[0x74];
-    u8 b7 : 1;
-    u8 p0 : 7;
-} SSB74;
-typedef struct {
-    u8 pad_0[0xAC];
-    u16 b15 : 1;
-    u16 v : 15;
-} SSHAC;
-typedef struct {
-    u8 pad_0[0x9C];
-    u8 b7 : 1;
-    u8 b6 : 1;
-    u8 b5 : 1;
-    u8 p0 : 5;
-} SSB9C;
-typedef struct {
-    u8 pad_0[0x9F];
-    u8 p0 : 6;
-    u8 b1 : 1;
-    u8 p1 : 1;
-} SSB9F;
-typedef struct {
-    u8 pad_0[0xAE];
-    u8 b7 : 1;
-    u8 f : 6;
-    u8 b0 : 1;
-} SSBAE;
-typedef struct {
-    u8 pad_0[0xAF];
-    u8 b7 : 1;
-    u8 p0 : 7;
-} SSBAF;
-typedef struct {
-    u8 pad_0[0x9E];
-    u16 idx : 14;
-    u16 p0 : 2;
-} SSH9E;
-typedef struct {
-    u8 pad_0[0x9D];
-    u8 p0 : 5;
-    u8 t : 3;
-} SSB9D;
-typedef struct {
-    u8 pad_0[0xAC];
-    u8 b7 : 1;
-    u8 p0 : 7;
-} SSBAC;
-typedef struct {
-    u8 pad_0[0x28];
-    u32 p0 : 21;
-    u32 b10 : 1;
-    u32 b9 : 1;
-    u32 f : 8;
-    u32 b0 : 1;
-} SSU28;
-typedef struct {
-    u8 pad_0[0x12];
-    u16 v : 15;
-    u16 b0 : 1;
-} SSH12;
-typedef struct {
-    u8 pad_0[0x9C];
-    u32 p0 : 3;
-    u32 f : 10;
-    u32 p1 : 19;
-} SSW9C;
-typedef struct {
-    u8 pad_0[0x94];
-    u32 p0 : 2;
-    u32 f : 10;
-    u32 p1 : 20;
-} SSA94;
-extern f32 func_8008B2AC();
-extern f32 func_8008B2D4();
-extern f32 anctrl_getAnimTimer();
-extern void func_80105634();
-extern void func_80106EE0();
-extern u8 *func_8010556C();
-extern u8 *func_80106E88();
-extern void rare_memcpy(void *, void *, s32);
-extern void func_8001B754();
-extern s32 func_8001B668(s32, s32);
-extern u8 *func_8001B798();
-extern u8 *func_80104248();
-extern u8 *func_801042B8();
-extern void anctrl_setPlaybackType();
-extern void anctrl_setIndex();
-extern void func_8008B188();
-extern void anctrl_setSmoothTransition();
-extern void anctrl_setDuration(u8 *, f32);
-extern f32 ml_clamp_f(f32, f32, f32);
-extern void func_8008B10C(u8 *, f32);
-extern void anctrl_setSubrange(u8 *, f32, f32);
-extern void anctrl_start();
-extern void func_8008B2DC(u8 *, f32);
-extern void func_80104328();
-extern void func_8010A654();
-extern void func_80103014();
-typedef struct {
-    u8 p[0x12];
-    u16 hi : 15;
-    u16 lo : 1;
-} SB12;
-typedef struct {
-    u8 p[0x13];
-    u8 pad : 7;
-    u8 b : 1;
-} SB13;
-typedef struct {
-    u8 p[0x1B];
-    u8 pad : 7;
-    u8 b : 1;
-} SB1B;
-typedef struct {
-    u8 p[0x28];
-    u32 q : 16;
-    u32 pad : 5;
-    u32 b2 : 1;
-    u32 b1 : 1;
-    u32 b0 : 1;
-    u32 r : 8;
-} SB2A;
-typedef struct {
-    u8 p[0x28];
-    u32 q : 16;
-    u32 pad : 7;
-    u32 f : 8;
-    u32 lo : 1;
-} SB2AH;
-typedef struct {
-    u8 p[0x7E];
-    u8 b7 : 1;
-    u8 b6 : 1;
-    u8 b5 : 1;
-    u8 b4 : 1;
-    u8 rest : 4;
-} SB7E;
-typedef struct {
-    u8 p[0xAE];
-    u16 neg : 1;
-    u16 rest : 15;
-} SBAE;
-typedef struct {
-    u8 p[0x9C];
-    u16 hi : 13;
-    u16 pb : 3;
-} SB9C;
-typedef struct {
-    u8 p[0xAE];
-    u8 r : 7;
-    u8 b0 : 1;
-    u8 b7 : 1;
-    u8 r2 : 7;
-} SRAEB;
-int func_80800330_subaddiestore();
-s32 func_808003AC_subaddiestore();
-s32 *func_808004FC_subaddiestore();
-int func_80800AD8_subaddiestore();
-void func_80800B24_subaddiestore();
-s32 func_80800F98_subaddiestore();
-u8 *func_80800FD0_subaddiestore();
-int func_80801054_subaddiestore();
+    /* 0x0 */ s16 full_count;
+    /* 0x2 */ s16 id_count;
+} StoreHeader;
+
+s32 _glcutDll_entrypoint_8(void);
+u32 func_8008B29C(AnimCtrl *);
+f32 func_8008B2AC(AnimCtrl *);
+f32 func_8008B2D4(AnimCtrl *);
+void func_8008B238(AnimCtrl *, f32 *, f32 *);
+void func_8008B2DC(AnimCtrl *, f32);
+
+s32 func_80800260_subaddiestore(Actor *actor);
+int func_80800330_subaddiestore(StoredActor *record);
+s32 func_808003AC_subaddiestore(s32 *out_full_count, s32 *out_id_count);
+u8 *func_808004FC_subaddiestore(Actor *actor, StoredActor *out);
+u8 *func_80800AD8_subaddiestore(Actor *actor, u8 *out);
+void func_80800B24_subaddiestore(StoredActor *record, Actor *actor);
+s32 func_80800F98_subaddiestore(Actor *actor);
+StoredActor *func_80800FD0_subaddiestore(StoredActor *record);
+int func_80801054_subaddiestore(StoreHeader *blob, Actor *actor, StoredActor **out_record);
 
 // Group: serialise actors and look up their records for save-and-restore.
 // Serialises the live actors into the blob.
@@ -212,17 +59,17 @@ u8 *subaddiestore_entrypoint_0(u8 *blob, u8 *blob_end)
     s32 pad;
     s32 full_count;
     s32 id_count;
-    int iter;
+    s32 iter;
 
     add_size = func_808003AC_subaddiestore(&full_count, &id_count);
     blob_size = blob_end - blob;
     blob = heap_realloc(blob, blob_size + add_size);
     write = blob + blob_size;
-    *(s16 *) (write + 0) = full_count;
-    *(s16 *) (write + 2) = id_count;
-    write += 4;
+    ((StoreHeader *) write)->full_count = full_count;
+    ((StoreHeader *) write)->id_count = id_count;
+    write += sizeof(StoreHeader);
     for (actor = actorList_getLast(&iter); actor; actor = actorList_getNext(&iter)) {
-        write = func_808004FC_subaddiestore(actor, write);
+        write = func_808004FC_subaddiestore(actor, (StoredActor *) write);
     }
     id_write = write;
     for (actor = actorList_getLast(&iter); actor; actor = actorList_getNext(&iter)) {
@@ -232,36 +79,36 @@ u8 *subaddiestore_entrypoint_0(u8 *blob, u8 *blob_end)
 }
 
 // Restores the blob: matches live actors by unique id, despawns unlisted ones, respawns missing ones.
-subaddiestore_entrypoint_1(s32 unk_0, s16 *blob)
+void subaddiestore_entrypoint_1(void *unk_0, StoreHeader *blob)
 {
-    u8 *actor;
-    u8 *record;
+    Actor *actor;
+    StoredActor *record;
     s32 kind;
     s32 iter;
     s32 i;
-    s16 *counts = blob;
+    StoreHeader *counts = blob;
 
     for (actor = actorList_getLast(&iter); actor != 0; actor = actorList_getNext(&iter)) {
         // Matching: empty block steers IDO's register allocation.
         if (1) {
         }
-        if ((*(u32 *) (actor + 0x6C) >> 21) != 0) {
+        if (actor->unk6C_21 != 0) {
             kind = func_80801054_subaddiestore(blob, actor, &record);
             if (kind != 0) {
-                if (kind == 1 && (!((Bit70 *) record)->f17 || _glcutDll_entrypoint_1())) {
+                if (kind == 1 && (!record->actor.unk70_17 || _glcutDll_entrypoint_1())) {
                     func_80800B24_subaddiestore(record, actor);
                 }
-            } else if (!((Bit70 *) actor)->f17 && func_80102F74(actor, 0x80000) == 0) {
+            } else if (!actor->unk70_17 && func_80102F74(actor, 0x80000) == 0) {
                 actor_mark_delete(actor);
             }
         }
     }
-    record = (u8 *) blob + 4;
-    for (i = 0; i < *counts; i++) {
+    record = (StoredActor *) (blob + 1);
+    for (i = 0; i < counts->full_count; i++) {
         if (func_80800330_subaddiestore(record)) {
             func_80800B24_subaddiestore(
-                record, func_80108474((*(u32 *) (record + 0x6C) << 11) >> 20, record + 4,
-                                       (s32) *(f32 *) (record + 0x48)));
+                record, func_80108474(record->actor.unk6C_9, record->actor.position,
+                                      (s32) record->actor.rotation[1]));
         }
         record = func_80800FD0_subaddiestore(record);
     }
@@ -269,17 +116,16 @@ subaddiestore_entrypoint_1(s32 unk_0, s16 *blob)
 
 // Group: restore a snapshot onto the map (match, apply, despawn, respawn).
 // Classifies an actor: 0 skip, 1 store fully, 2 store id only.
-s32 func_80800260_subaddiestore(actor)
-Actor *actor;
+s32 func_80800260_subaddiestore(Actor *actor)
 {
     s32 active;
-    if (actor->unk0 == 0) {
+    if (actor->unk0 == NULL) {
         return 0;
     }
     if (!actor->unk74_17 || actor->unk64_17) {
         return 0;
     }
-    if (((Bit70 *) actor)->f17) {
+    if (actor->unk70_17) {
         active = func_800DB9B0() && _glcutDll_entrypoint_8() != map_getCurrent();
         return active ? 1 : 0;
     }
@@ -293,19 +139,18 @@ Actor *actor;
 }
 
 // True if the stored actor has no live counterpart.
-int func_80800330_subaddiestore(actor)
-Actor *actor;
+int func_80800330_subaddiestore(StoredActor *record)
 {
     u32 unique_id;
-    int iter;
+    s32 iter;
     Actor *other;
 
-    unique_id = actor->pad6C_21;
+    unique_id = record->actor.unk6C_21;
     if (unique_id == 0) {
         return 1;
     }
     for (other = actorList_getLast(&iter); other; other = actorList_getNext(&iter)) {
-        if (unique_id == other->pad6C_21) {
+        if (unique_id == other->unk6C_21) {
             return 0;
         }
     }
@@ -313,47 +158,45 @@ Actor *actor;
 }
 
 // Computes the blob size and the counts of full and id-only actors.
-s32 func_808003AC_subaddiestore(out_full_count, out_id_count)
-s32 *out_full_count;
-s32 *out_id_count;
+s32 func_808003AC_subaddiestore(s32 *out_full_count, s32 *out_id_count)
 {
     s32 full_count;
     s32 id_count;
     s32 size;
     Actor *actor;
     s32 has_data;
-    int iter;
+    s32 iter;
     s32 j;
 
     full_count = 0;
     id_count = 0;
-    size = 4;
+    size = sizeof(StoreHeader);
     for (actor = actorList_getLast(&iter); actor; actor = actorList_getNext(&iter)) {
         has_data = 0;
         switch (func_80800260_subaddiestore(actor)) {
             case 0:
                 break;
             case 1:
-                size += 0xB0;
+                size += sizeof(StoredActor);
                 if (actor->unk7C_0) {
-                    size += 0x48;
+                    size += sizeof(Unk80105494);
                 }
-                if ((*(u32 *) ((u8 *) actor + 0x94) << 2) >> 22) {
-                    size += 0x18;
+                if (actor->unk94_20) {
+                    size += sizeof(Unk80136F00Entry);
                 }
                 for (j = 0; j < 3; j++) {
-                    if (((s16 *) ((u8 *) actor + 0x82))[j]) {
+                    if (actor->unk82[j]) {
                         has_data = 1;
-                        size += func_8001B7B8(((s16 *) ((u8 *) actor + 0x82))[j]);
+                        size += func_8001B7B8(actor->unk82[j]);
                     }
                 }
                 if (has_data) {
-                    size += 0xC;
+                    size += 3 * sizeof(s32);
                 }
                 full_count++;
                 break;
             case 2:
-                size += 4;
+                size += sizeof(u32);
                 id_count++;
         }
     }
@@ -363,85 +206,83 @@ s32 *out_id_count;
 }
 
 // Serialises a full actor into the blob; returns the new write pointer.
-s32 *func_808004FC_subaddiestore(actor, out)
-Actor *actor;
-u8 *out;
+u8 *func_808004FC_subaddiestore(Actor *actor, StoredActor *out)
 {
     s32 unused; // Matching: unused local reserves a frame slot.
     s32 size;
     f32 range_start;
     f32 range_end;
-    s32 prev; // old write pointer, kept across the copy call
-    s32 *dst;
+    u8 *prev; // old write pointer, kept across the copy call
+    u8 *dst;
     s32 *sizes;
     s32 i;
     s32 tmp;
 
-    if (func_80800260_subaddiestore() != 1) {
-        return (s32 *) out;
+    if (func_80800260_subaddiestore(actor) != 1) {
+        return (u8 *) out;
     }
-    rare_memcpy(out, actor, 0x9C);
-    *(s16 *) (out + 0x60) = 0;
-    ((SSB75 *) out)->b2 = 0;
-    ((SSB64 *) out)->b2 = 0;
-    *(u8 *) (out + 0x5F) = 0;
-    *(s32 *) (out + 0x40) = 0;
-    *(s32 *) (out + 0x3C) = 0;
-    *(s16 *) (out + 0x90) = 0;
-    *(s16 *) (out + 0x80) = 0;
-    *(s16 *) (out + 0x8E) = 0;
-    ((SSB73 *) out)->b3 = 0;
-    ((SSB74 *) out)->b7 = 0;
-    ((SSW9C *) out)->f = actor->unk0->unk24 >> 22;
-    ((SSHAC *) out)->v = ((SSH12 *) actor->unk0)->v;
-    ((SSB9C *) out)->b6 = ((SSU28 *) actor->unk0)->b10;
-    ((SSB9C *) out)->b5 = ((SSU28 *) actor->unk0)->b9;
+    rare_memcpy(out, actor, sizeof(Actor));
+    out->actor.unk60 = 0;
+    out->actor.unk74_18 = 0;
+    out->actor.unk64_26 = 0;
+    out->actor.unk5F = 0;
+    out->actor.unk40 = NULL;
+    out->actor.unk3C = NULL;
+    out->actor.unk90 = 0;
+    out->actor.unk80 = 0;
+    out->actor.unk8E = 0;
+    out->actor.unk70_3 = 0;
+    out->actor.unk74_31 = 0;
+    out->unk9C_19 = actor->unk0->unk24_22;
+    out->unkAC_16 = actor->unk0->unk12_1;
+    out->unk9C_30 = actor->unk0->unk28_10;
+    out->unk9C_29 = actor->unk0->unk28_9;
     tmp = func_8010A698(actor);
-    ((SSB9F *) out)->b1 = tmp;
-    ((SSBAE *) out)->f = ((SSU28 *) actor->unk0)->f;
-    tmp = actor->unk0->unk10 & 1;
-    ((SSBAE *) out)->b0 = tmp;
-    ((SSBAF *) out)->b7 = actor->unk0->unk18;
-    if (*(s16 *) ((u8 *) actor + 0x8C) != 0) {
-        tmp = func_80104248(actor);
-        ((SSH9E *) out)->idx = anctrl_getIndex(tmp);
-        ((SSB9D *) out)->t = anctrl_getPlaybackType(tmp);
-        ((SSBAC *) out)->b7 = func_8008B28C(tmp);
-        ((SSB9C *) out)->b7 = func_8008B29C(tmp);
-        *(f32 *) (out + 0xA0) = func_8008B2AC(tmp);
-        func_8008B238(tmp, &range_start, &range_end);
-        *(s16 *) (out + 0xA8) = (u32) (range_start * 32768);
-        *(s16 *) (out + 0xAA) = (u32) (range_end * 32768);
-        *(s16 *) (out + 0xA4) = (u32) (anctrl_getAnimTimer(tmp) * 32768);
-        *(s16 *) (out + 0xA6) = (u32) (func_8008B2D4(tmp) * 32768);
+    out->unk9C_1 = tmp;
+    out->unkAC_9 = actor->unk0->unk28_1;
+    tmp = actor->unk0->unk12_0;
+    out->unkAC_8 = tmp;
+    out->unkAC_7 = actor->unk0->unk18_0;
+    if (actor->unk8C != 0) {
+        tmp = (s32) func_80104248(actor);
+        out->unk9C_2 = anctrl_getIndex((AnimCtrl *) tmp);
+        out->unk9C_16 = anctrl_getPlaybackType((AnimCtrl *) tmp);
+        out->unkAC_31 = func_8008B28C((AnimCtrl *) tmp);
+        out->unk9C_31 = func_8008B29C((AnimCtrl *) tmp);
+        out->unkA0 = func_8008B2AC((AnimCtrl *) tmp);
+        func_8008B238((AnimCtrl *) tmp, &range_start, &range_end);
+        out->unkA8 = (u32) (range_start * 32768);
+        out->unkAA = (u32) (range_end * 32768);
+        out->unkA4 = (u32) (anctrl_getAnimTimer((AnimCtrl *) tmp) * 32768);
+        out->unkA6 = (u32) (func_8008B2D4((AnimCtrl *) tmp) * 32768);
     }
-    if (*(s16 *) ((u8 *) actor + 0x8C) != 0) {
-        ((SSBAE *) out)->b7 = 1;
+    if (actor->unk8C != 0) {
+        out->unkAC_15 = 1;
     } else {
-        ((SSBAE *) out)->b7 = 0;
+        out->unkAC_15 = 0;
     }
-    *(s16 *) (out + 0x8C) = 0;
-    *(s32 *) out = 0;
-    dst = (s32 *) (out + 0xB0);
+    out->actor.unk8C = 0;
+    out->actor.unk0 = NULL;
+    dst = (u8 *) (out + 1);
     if (actor->unk7C_0) {
-        prev = (s32) dst;
-        rare_memcpy(dst, func_80105494(actor), 0x48);
-        dst = (s32 *) (prev + 0x48);
+        prev = dst;
+        rare_memcpy(dst, func_80105494(actor), sizeof(Unk80105494));
+        dst = prev + sizeof(Unk80105494);
     }
-    prev = (s32) dst;
-    if (((SSA94 *) actor)->f != 0) {
-        rare_memcpy(dst, func_80106F30(actor), 0x18);
-        dst = (s32 *) (prev + 0x18);
+    prev = dst;
+    if (actor->unk94_20 != 0) {
+        rare_memcpy(dst, func_80106F30(actor), sizeof(Unk80136F00Entry));
+        dst = prev + sizeof(Unk80136F00Entry);
     }
     if (func_80800F98_subaddiestore(actor) != 0) {
-        sizes = dst;
-        dst = (s32 *) ((u8 *) dst + 0xC);
+        sizes = (s32 *) dst;
+        dst += 3 * sizeof(s32);
         for (i = 0; i < 3; i++) {
-            if (((s16 *) ((u8 *) actor + 0x82))[i] != 0) {
-                size = func_8001B7B8(((s16 *) ((u8 *) actor + 0x82))[i]);
+            if (actor->unk82[i] != 0) {
+                size = func_8001B7B8(actor->unk82[i]);
                 sizes[i] = size;
-                rare_memcpy(dst, func_8001B798(((s16 *) ((u8 *) actor + 0x82))[i]), size);
-                dst = (s32 *) ((u8 *) dst + size);
+                rare_memcpy(dst, func_8001B798(actor->unk82[i]), size);
+                dst += size;
             } else {
                 sizes[i] = 0;
             }
@@ -451,26 +292,23 @@ u8 *out;
 }
 
 // Writes the unique id of an id-only actor.
-int func_80800AD8_subaddiestore(actor, out)
-Actor *actor;
-u32 *out;
+u8 *func_80800AD8_subaddiestore(Actor *actor, u8 *out)
 {
-    if (func_80800260_subaddiestore() != 2) {
+    if (func_80800260_subaddiestore(actor) != 2) {
         return out;
     }
-    out[0] = *(u32 *) ((char *) actor + 0x6C) >> 21;
-    return out + 1;
+    *(u32 *) out = actor->unk6C_21;
+    return out + sizeof(u32);
 }
 
 // Restores a stored record into the live actor.
-void func_80800B24_subaddiestore(record, actor) u8 *record;
-u8 *actor;
+void func_80800B24_subaddiestore(StoredActor *record, Actor *actor)
 {
-    u8 *tmp;
+    void *tmp;
     u8 *src;
-    u8 *sizes;
+    s32 *sizes;
     u8 *src_prev;
-    u8 *dst;
+    void *dst;
     s32 i;
     s32 unk_0;
     s32 unk_1;
@@ -481,77 +319,77 @@ u8 *actor;
     f32 range_end;
     f32 scale;
 
-    tmp = record + 0xB0;
+    tmp = record + 1;
     src = tmp;
 
-    *(s32 *) (record + 0) = *(s32 *) (actor + 0);
-    *(s16 *) (record + 0x8C) = *(s16 *) (actor + 0x8C);
+    record->actor.unk0 = actor->unk0;
+    record->actor.unk8C = actor->unk8C;
 
-    if ((*(u32 *) (actor + 0x7C) & 0xFFF) != 0) {
+    if (actor->unk7C_0 != 0) {
         func_80105634(actor);
     }
 
-    if ((*(u32 *) (actor + 0x94) << 2) >> 22 != 0) {
+    if (actor->unk94_20 != 0) {
         func_80106EE0(actor);
     }
 
-    if ((*(u32 *) (record + 0x7C) & 0xFFF) != 0) {
+    if (record->actor.unk7C_0 != 0) {
         src_prev = src;
-        *(u16 *) (record + 0x7E) &= 0xF000;
-        dst = func_8010556C(record);
-        rare_memcpy(dst, src, 0x48);
-        src = src_prev + 0x48;
+        record->actor.unk7C_0 = 0;
+        dst = func_8010556C(&record->actor);
+        rare_memcpy(dst, src, sizeof(Unk80105494));
+        src = src_prev + sizeof(Unk80105494);
     }
 
-    if ((*(u32 *) (record + 0x94) << 2) >> 22 != 0) {
+    if (record->actor.unk94_20 != 0) {
         tmp = src;
-        *(u16 *) (record + 0x94) &= 0xC00F;
-        dst = func_80106E88(record);
-        rare_memcpy(dst, src, 0x18);
-        src = tmp + 0x18;
+        record->actor.unk94_20 = 0;
+        dst = func_80106E88(&record->actor);
+        rare_memcpy(dst, src, sizeof(Unk80136F00Entry));
+        src = (u8 *) tmp + sizeof(Unk80136F00Entry);
     }
 
-    if (func_80800F98_subaddiestore(record)) {
-        sizes = src;
-        src += 0xC;
+    if (func_80800F98_subaddiestore(&record->actor)) {
+        sizes = (s32 *) src;
+        src += 3 * sizeof(s32);
         for (i = 0; i < 3; i++) {
-            if (((s16 *) (actor + 0x82))[i] != 0) {
-                func_8001B754(((s16 *) (actor + 0x82))[i]);
-                ((s16 *) (actor + 0x82))[i] = 0;
+            if (actor->unk82[i] != 0) {
+                func_8001B754(actor->unk82[i]);
+                actor->unk82[i] = 0;
             }
-            if (((s32 *) sizes)[i] > 0) {
-                ((s16 *) (record + 0x82))[i] = func_8001B668(0, ((s32 *) sizes)[i]);
-                rare_memcpy(func_8001B798(((s16 *) (record + 0x82))[i]), src, ((s32 *) sizes)[i]);
-                src = ((s32 *) sizes)[i] + src;
+            if (sizes[i] > 0) {
+                record->actor.unk82[i] = func_8001B668(0, sizes[i]);
+                rare_memcpy(func_8001B798(record->actor.unk82[i]), src, sizes[i]);
+                src = sizes[i] + src;
             }
         }
     }
 
-    rare_memcpy(actor, record, 0x9C);
+    rare_memcpy(actor, record, sizeof(Actor));
 
-    if ((*(s16 *) (actor + 0x8C) != 0) || ((SBAE *) record)->neg) {
+    if ((actor->unk8C != 0) || record->unkAC_15) {
         tmp = func_80104248(actor);
 
-        if (((SBAE *) record)->neg) {
-            if (tmp == 0) {
+        if (record->unkAC_15) {
+            if (tmp == NULL) {
                 tmp = func_801042B8(actor);
             }
 
-            if (((SB9C *) record)->pb) {
-                anctrl_setPlaybackType(tmp, ((SB9C *) record)->pb);
+            if (record->unk9C_16) {
+                anctrl_setPlaybackType(tmp, record->unk9C_16);
             }
 
-            anctrl_setIndex(tmp, (u32) *(u16 *) (record + 0x9E) >> 2);
-            func_8008B188(tmp, *(u32 *) (record + 0xAC) >> 31);
-            anctrl_setSmoothTransition(tmp, *(u32 *) (record + 0x9C) >> 31);
-            anctrl_setDuration(tmp, *(f32 *) (record + 0xA0));
+            anctrl_setIndex(tmp, record->unk9C_2);
+            func_8008B188(tmp, record->unkAC_31);
+            anctrl_setSmoothTransition(tmp, record->unk9C_31);
+            anctrl_setDuration(tmp, record->unkA0);
 
             scale = 0.000030517578125f;
-            range_start = (f32) *(u16 *) (record + 0xA8) * scale;
-            range_end = (f32) *(u16 *) (record + 0xAA) * scale;
-            timer = (f32) *(u16 *) (record + 0xA4) * scale;
+            range_start = (f32) record->unkA8 * scale;
+            range_end = (f32) record->unkAA * scale;
+            timer = (f32) record->unkA4 * scale;
             timer = ml_clamp_f(timer, range_start, range_end);
-            unk_3 = (f32) *(u16 *) (record + 0xA6) * scale;
+            unk_3 = (f32) record->unkA6 * scale;
             unk_3 = ml_clamp_f(unk_3, range_start, range_end);
 
             func_8008B10C(tmp, timer);
@@ -564,40 +402,33 @@ u8 *actor;
         }
     }
 
-    tmp = *(u8 **) actor;
-    ((SB12 *) tmp)->hi = *(u16 *) (record + 0xAC);
+    actor->unk0->unk12_1 = record->unkAC_16;
 
-    func_8010A654(actor, (*(u32 *) (record + 0x9C) << 30) >> 31);
+    func_8010A654(actor, record->unk9C_1);
 
-    tmp = *(u8 **) actor;
-    ((SB2A *) tmp)->b2 = (*(u32 *) (record + 0x9C) << 1) >> 31;
+    actor->unk0->unk28_10 = record->unk9C_30;
 
-    tmp = *(u8 **) actor;
-    ((SB2A *) tmp)->b1 = (*(u32 *) (record + 0x9C) << 2) >> 31;
+    actor->unk0->unk28_9 = record->unk9C_29;
 
-    ((SB7E *) actor)->b7 = 0;
-    ((SB7E *) actor)->b4 = 0;
+    actor->unk7C_15 = 0;
+    actor->unk7C_12 = 0;
 
-    tmp = *(u8 **) actor;
-    ((SB2AH *) tmp)->f = (*(u32 *) (record + 0xAC) << 17) >> 26;
+    actor->unk0->unk28_1 = record->unkAC_9;
 
-    tmp = *(u8 **) actor;
-    ((SB13 *) tmp)->b = ((SRAEB *) record)->b0;
+    actor->unk0->unk12_0 = record->unkAC_8;
 
-    tmp = *(u8 **) actor;
-    ((SB1B *) tmp)->b = ((SRAEB *) record)->b7;
+    actor->unk0->unk18_0 = record->unkAC_7;
 
     func_80103014(actor);
 }
 
 // True if any of the three data handles is set.
-s32 func_80800F98_subaddiestore(actor)
-u8 *actor;
+s32 func_80800F98_subaddiestore(Actor *actor)
 {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        if (((s16 *) (actor + 0x82))[i] != 0) {
+        if (actor->unk82[i] != 0) {
             return 1;
         }
     }
@@ -605,77 +436,54 @@ u8 *actor;
 }
 
 // Returns the end of this record, i.e. the start of the next one.
-u8 *func_80800FD0_subaddiestore(record)
-Actor *record;
+StoredActor *func_80800FD0_subaddiestore(StoredActor *record)
 {
     u8 *end;
     s32 i;
     s32 *sizes;
 
-    end = (u8 *) record + 0xB0;
-    if (record->unk7C_0) {
-        end += 0x48;
+    end = (u8 *) (record + 1);
+    if (record->actor.unk7C_0) {
+        end += sizeof(Unk80105494);
     }
-    if ((record->pad94 << 2) >> 22) {
-        end += 0x18;
+    if (record->actor.unk94_20) {
+        end += sizeof(Unk80136F00Entry);
     }
-    if (func_80800F98_subaddiestore(record, end)) {
+    if (func_80800F98_subaddiestore(&record->actor)) {
         sizes = (s32 *) end;
-        end += 0xC;
+        end += 3 * sizeof(s32);
         for (i = 0; i < 3; i++) {
             end = sizes[i] + end;
         }
     }
-    return end;
+    return (StoredActor *) end;
 }
 
 // Finds the full record (returns 1) or id-only entry (returns 2) for the actor's unique id; 0 if none.
-int func_80801054_subaddiestore(blob, actor, out_record)
-OSIoMesgHdr *blob;
-void *actor;
-OSMesg **out_record;
+int func_80801054_subaddiestore(StoreHeader *blob, Actor *actor, StoredActor **out_record)
 {
     s16 id_count;
-    void *record;
-    OSMesg *id_ptr;
+    StoredActor *record;
+    u32 *id_ptr;
     s32 i;
     u32 unique_id;
 
-    unique_id = (*(u32 *) ((char *) actor + 0x6C)) >> 0x15;
-    record = (void *) ((char *) blob + 4);
-    i = 0;
-    if (*(s16 *) blob > 0) {
-    loop_1:
-        if (unique_id == ((*(u32 *) ((char *) record + 0x6C)) >> 0x15)) {
-            *out_record = (OSMesg *) record;
+    unique_id = actor->unk6C_21;
+    record = (StoredActor *) (blob + 1);
+    for (i = 0; i < blob->full_count; i++) {
+        if (unique_id == record->actor.unk6C_21) {
+            *out_record = record;
             return 1;
         }
         record = func_80800FD0_subaddiestore(record);
-        i += 1;
-        if (i >= *(s16 *) blob) {
-            i = 0;
-            goto block_5;
-        }
-        goto loop_1;
     }
-block_5:
-    id_count = *(s16 *) ((char *) blob + 2);
-    id_ptr = (OSMesg *) record;
-    if (id_count > 0) {
-    loop_6:
-        i += 1;
-        if (unique_id == *(u32 *) id_ptr) {
+    id_ptr = (u32 *) record;
+    for (i = 0; i < blob->id_count; i++) {
+        if (unique_id == *id_ptr) {
             *out_record = NULL;
             return 2;
         }
-        id_ptr = (OSMesg *) ((char *) id_ptr + 4);
-        if (i >= id_count) {
-            goto block_9;
-        }
-        goto loop_6;
+        id_ptr++;
     }
-block_9:
     return 0;
 }
-
-// TU-NOTE: the .data of this overlay is defined in C; values are taken from the ROM.

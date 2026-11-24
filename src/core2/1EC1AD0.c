@@ -1,121 +1,77 @@
-// Probably z-buffer occlusion probes: tests whether a projected point is hidden behind geometry.
-#include "common.h"
-#include "freelist.h"
-#include <freelist.h>
+#include "core2/1EC1AD0.h"
+
+
 
 typedef struct {
-    s32 shift, base;
-} LocalExponent;
-extern LocalExponent D_801234C0[];
-extern u16 func_8001A0C0(s32, s32);
-extern f32 mlAbsF(f32);
-typedef struct {
-    s32 vector[3];
-} LocalRecord;
-// TU-NOTE: D_8012D600 is the probe freelist pointer, but it is also accessed as
-// StateE82: the pointer, then the per-frame view table (D_8012D604..), then the
-// frame index (D_8012D67C).
-// Per-viewport depth decode constants, valid when the viewport exists.
-typedef struct {
-    f32 proj_a, proj_b;
-    s32 active;
-} ViewE82;
-typedef struct {
-    void *freelist;
-    ViewE82 views[2][5];
-    s32 frame;
-} StateE82;
-// One probe sample: screen position (x, y, distance) and visibility state
-// (1 visible, 0 occluded, -1 unknown).
-typedef struct {
-    f32 screen_pos[3], depth;
-    f32 unk_10[3], unk_1C[3], unk_28[3];
-    s16 state, pending;
-} SampleE82;
-typedef struct {
-    u8 pad[0xC];
-    f32 tolerance;
-    SampleE82 samples[2][5];
-    s16 mode;
-} EntryE82;
-extern void *func_800A8984(s32);
-extern void func_800CA6D4(void *, f32 *, f32 *);
-extern void _chjiggygamenew_entrypoint_2(void);
-extern s32 flag_getValue(s32);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern u8 *D_8012D600;
-typedef struct {
-    u8 pad_0[0x34];
-    s16 state;
-    u8 pad_36[2];
-} local_entry;
-typedef struct {
-    u8 pad_0[12];
-    f32 tolerance;
-    local_entry samples[2][5];
-    s16 mode;
-    u16 unk_242;
-} local_type;
-extern void ml_vec3f_copy(void *param_0, s32 param_1);
-typedef struct {
-    f32 screen_x;
-    f32 screen_y;
-    f32 dist;
-    u8 unk_C[4];
-    f32 unk_10[3];
-    f32 unk_1C[3];
-    f32 unk_28[3];
-    s16 state;
-    s16 pending;
-} local_inner;
-typedef struct {
-    u8 pad_0[0xC];
-    f32 tolerance;
-    local_inner samples[2][5];
-    s16 mode;
-} local_outer;
-extern s32 D_8012D67C;
-extern s32 func_800C4C34(s32, local_outer *, local_inner *, s32 *);
-extern f32 func_800E3928(local_outer *, f32 *);
-extern void func_800E3980(f32 *);
-s16 func_800E8918();
+    /* 0x00 */ f32 screen[2];
+    /* 0x08 */ f32 depth;
+    /* 0x0C */ f32 zbuffer;
+    /* 0x10 */ f32 unk10[3];
+    /* 0x1C */ f32 unk1C[3];
+    /* 0x28 */ f32 unk28[3];
+    /* 0x34 */ s16 visible;
+    /* 0x36 */ s16 updated;
+} DepthProbe;
 
-// TU-NOTE: the .rodata of this file starts with these constants; each is a
-// 16-byte object whose zero words belong to it (alignment in the ROM).
-const struct {
-    f32 z_scale;
-    f32 epsilon;
-    f32 pad[2];
-} D_80125E40 = {511.0f, 1e-06f};
+typedef struct {
+    /* 0x000 */ f32 position[3];
+    /* 0x00C */ f32 tolerance;
+    /* 0x010 */ DepthProbe probe[2][5];
+    /* 0x240 */ s16 mode;
+} DepthProbeSet;
+
+typedef struct {
+    f32 a;
+    f32 b;
+    s32 valid;
+} DepthCoeffs;
+
+typedef struct {
+    /* 0x00 */ FreeList* list;
+    /* 0x04 */ DepthCoeffs cam[2][5];
+    /* 0x7C */ s32 frame;
+} DepthProbeState;
+
+typedef struct {
+    s32 shift;
+    s32 add;
+} ZDecode;
+
+extern DepthProbeState D_8012D600;
+
+u16 func_8001A0C0_raw(s32, s32);
+
+ZDecode D_801234C0[8] = {{6, 0}, {5, 0x20000}, {4, 0x30000}, {3, 0x38000}, {2, 0x3C000}, {1, 0x3E000}, {0,
+    0x3F000}, {0, 0x3F800}};
 
 // Decodes the N64 compressed z-buffer value into linear depth.
 // Decode the N64 compressed 16-bit z-buffer sample at (x, y) to a linear depth.
-f32 func_800E81E0(s32 x, s32 y, f32 proj_a, f32 proj_b)
+f32 func_800E81E0(s32 x, s32 y, f32 a, f32 b)
 {
-    s32 raw;
+    s32 z;
     s32 decoded;
-    LocalExponent *exp_entry;
-    s32 exp_idx, mantissa, z_scaled;
-    f32 denom;
-    raw = func_8001A0C0(x, y);
-    exp_idx = (raw >> 13) & 7;
-    exp_entry = &D_801234C0[exp_idx];
-    mantissa = (raw >> 2) & 0x7FF;
-    decoded = exp_entry->base + (mantissa << exp_entry->shift);
-    z_scaled = decoded / 256 - 511;
-    denom = z_scaled / D_80125E40.z_scale - proj_a;
-    return mlAbsF(denom) < D_80125E40.epsilon ? 0.0f : proj_b / denom;
+    ZDecode* d;
+    s32 mant;
+    f32 depth;
+
+    z = func_8001A0C0_raw(x, y);
+    d = &D_801234C0[(z >> 13) & 7];
+    mant = (z >> 2) & 0x7FF;
+    decoded = d->add + (mant << d->shift);
+    depth = (decoded / 256 - 511) / 511.0f - a;
+    return mlAbsF(depth) < 1e-06f ? 0.0f : b / depth;
 }
 
-// Probe pool, per-frame visibility evaluation, register/unregister and queries.
 void func_800E829C(void)
 {
-    s32 i, j;
-    for (i = 0; i < 2; i++) {
-        for (j = 0; j < 5; j++) {
-            ((LocalRecord *) &D_8012D600)[i * 5 + j + 1].vector[0] = 0;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 2; i++)
+    {
+        for (j = 0; j < 5; j++)
+        {
+            D_8012D600.cam[i][j].valid = 0;
         }
     }
 }
@@ -132,205 +88,178 @@ void func_800E82EC(void)
     f32 far_z;
     f32 scratch;
     s32 vp;
-    EntryE82 *probe;
-    SampleE82 *sample;
+    DepthProbeSet *probe;
+    DepthProbe *sample;
     diff = 2.0f;
     for (vp = 0; vp < 5; vp++) {
         probe = func_800A8984(vp);
         if (probe) {
             func_800CA6D4(probe, &near_z, &far_z);
             scratch = 1.0f / (near_z - far_z);
-            (*(StateE82 *) &D_8012D600)
-                .views[(*(StateE82 *) &D_8012D600).frame][vp]
-                .proj_a = -((near_z + far_z) * scratch);
-            (*(StateE82 *) &D_8012D600)
-                .views[(*(StateE82 *) &D_8012D600).frame][vp]
-                .proj_b = -(diff * near_z * far_z * scratch);
-            (*(StateE82 *) &D_8012D600)
-                .views[(*(StateE82 *) &D_8012D600).frame][vp]
-                .active = 1;
+            D_8012D600.cam[D_8012D600.frame][vp].a = -((near_z + far_z) * scratch);
+            D_8012D600.cam[D_8012D600.frame][vp].b = -(diff * near_z * far_z * scratch);
+            D_8012D600.cam[D_8012D600.frame][vp].valid = 1;
         } else {
-            (*(StateE82 *) &D_8012D600)
-                .views[(*(StateE82 *) &D_8012D600).frame][vp]
-                .active = 0;
+            D_8012D600.cam[D_8012D600.frame][vp].valid = 0;
         }
     }
-    if (++(*(StateE82 *) &D_8012D600).frame >= 2)
-        (*(StateE82 *) &D_8012D600).frame = 0;
-    if (flag_getValue(0xD4E) || flag_getValue(0xD4F))
+    if (++D_8012D600.frame >= 2)
+        D_8012D600.frame = 0;
+    if (flag_getValue(FLAG5_D4E_UNK) || flag_getValue(FLAG5_D4F_UNK))
         _chjiggygamenew_entrypoint_2();
-    if ((*(StateE82 *) &D_8012D600).freelist) {
-        capacity = freelist_capacity((*(StateE82 *) &D_8012D600).freelist);
+    if (D_8012D600.list) {
+        capacity = freelist_capacity(D_8012D600.list);
         for (idx = 1; idx < capacity; idx++) {
-            if (freelist_is_element_alive((*(StateE82 *) &D_8012D600).freelist, idx)) {
-                probe = freelist_at((*(StateE82 *) &D_8012D600).freelist, idx);
+            if (freelist_is_element_alive(D_8012D600.list, idx)) {
+                probe = freelist_at(D_8012D600.list, idx);
                 for (vp = 0; vp < 5; vp++) {
-                    sample = &probe->samples[(*(StateE82 *) &D_8012D600).frame][vp];
-                    if (sample->pending &&
-                        (*(StateE82 *) &D_8012D600)
-                            .views[(*(StateE82 *) &D_8012D600).frame][vp]
-                            .active) {
-                        if (!(sample->screen_pos[0] < 0.0f) && !(sample->screen_pos[0] >= 304.0f) &&
-                            !(sample->screen_pos[1] < 0.0f) && !(sample->screen_pos[1] >= 228.0f)) {
+                    sample = &probe->probe[D_8012D600.frame][vp];
+                    if (sample->updated &&
+                        D_8012D600.cam[D_8012D600.frame][vp].valid) {
+                        if (!(sample->screen[0] < 0.0f) && !(sample->screen[0] >= 304.0f) &&
+                            !(sample->screen[1] < 0.0f) && !(sample->screen[1] >= 228.0f)) {
                             switch (probe->mode) {
                                 case 1:
                                     scratch = -func_800E81E0(
-                                        sample->screen_pos[0], sample->screen_pos[1],
-                                        (*(StateE82 *) &D_8012D600)
-                                            .views[(*(StateE82 *) &D_8012D600).frame][vp]
-                                            .proj_a,
-                                        (*(StateE82 *) &D_8012D600)
-                                            .views[(*(StateE82 *) &D_8012D600).frame][vp]
-                                            .proj_b);
-                                    diff = sample->screen_pos[2] - scratch;
-                                    sample->depth = scratch;
+                                        sample->screen[0], sample->screen[1],
+                                        D_8012D600.cam[D_8012D600.frame][vp].a,
+                                        D_8012D600.cam[D_8012D600.frame][vp].b);
+                                    diff = sample->depth - scratch;
+                                    sample->zbuffer = scratch;
                                     if (mlAbsF(diff) < probe->tolerance)
-                                        sample->state = 1;
+                                        sample->visible = 1;
                                     else if (diff > 0.0f)
-                                        sample->state = 0;
+                                        sample->visible = 0;
                                     else
-                                        sample->state = 1;
-                                    ml_getdiff_vec3f(sample->unk_28, sample->unk_1C,
-                                                  sample->unk_10);
-                                    ml_vec3f_apply_scale(sample->unk_28,
-                                                  sample->depth / sample->screen_pos[2]);
-                                    ml_vec3f_add(sample->unk_28, sample->unk_10);
+                                        sample->visible = 1;
+                                    ml_getdiff_vec3f(sample->unk28, sample->unk1C,
+                                                  sample->unk10);
+                                    ml_vec3f_apply_scale(sample->unk28,
+                                                  sample->zbuffer / sample->depth);
+                                    ml_vec3f_add(sample->unk28, sample->unk10);
                                     break;
                                 case 0:
-                                    if (func_8001A0C0(sample->screen_pos[0], sample->screen_pos[1]) ==
+                                    if (func_8001A0C0_raw(sample->screen[0], sample->screen[1]) ==
                                         0xFFFC)
-                                        sample->state = 1;
+                                        sample->visible = 1;
                                     else
-                                        sample->state = 0;
+                                        sample->visible = 0;
                             }
                         } else {
-                            sample->state = -1;
+                            sample->visible = -1;
                         }
                     } else {
-                        sample->state = -1;
+                        sample->visible = -1;
                     }
-                    sample->pending = 0;
+                    sample->updated = 0;
                 }
             }
         }
     }
 }
 
-int func_800E86DC()
+void func_800E86DC(void)
 {
-    if (D_8012D600 != 0) {
-        freelist_free(D_8012D600);
-        D_8012D600 = 0;
+    if (D_8012D600.list != NULL)
+    {
+        freelist_free(D_8012D600.list);
+        D_8012D600.list = NULL;
     }
 }
 
-int func_800E8714(s32 mode)
+u8 func_800E8714(s32 arg0)
 {
-    s32 handle;
-    local_type *probe;
+    s32 index;
+    DepthProbeSet* set;
     s32 i;
     s32 j;
-    if (!(FreeList *) D_8012D600)
-        D_8012D600 = freelist_new(sizeof(local_type), 4);
-    probe = freelist_next((FreeList **) &D_8012D600, &handle);
-    bzero(probe, sizeof(local_type));
-    for (i = 0; i < 2; i++) {
-        for (j = 0; j < 5; j++) {
-            probe->samples[i][j].state = -1;
+
+    if (D_8012D600.list == NULL)
+    {
+        D_8012D600.list = freelist_new(sizeof(DepthProbeSet), 4);
+    }
+    set = freelist_next(&D_8012D600.list, &index);
+    bzero(set, sizeof(DepthProbeSet));
+    for (i = 0; i < 2; i++)
+    {
+        for (j = 0; j < 5; j++)
+        {
+            set->probe[i][j].visible = -1;
         }
     }
-    probe->tolerance = 20.0f;
-    probe->mode = mode;
-    return (u8) handle;
+    set->tolerance = 20.0f;
+    set->mode = arg0;
+    return index;
 }
 
-s32 func_800E87E0(handle)
-u8 handle;
+void func_800E87E0(u8 arg0)
 {
-    freelist_erase(D_8012D600, handle);
-
-    if (!freelist_used_count(D_8012D600)) {
-        freelist_free(D_8012D600);
-        D_8012D600 = 0;
+    freelist_erase(D_8012D600.list, arg0);
+    if (freelist_used_count(D_8012D600.list) == 0)
+    {
+        freelist_free(D_8012D600.list);
+        D_8012D600.list = NULL;
     }
 }
 
-void func_800E8830(handle, unk_0) u8 handle;
-s32 unk_0;
+void func_800E8830(u8 arg0, f32* arg1)
 {
-    void *probe;
-    probe = freelist_at(((void *) D_8012D600), handle);
-    ml_vec3f_copy(probe, unk_0);
+    ml_vec3f_copy(((DepthProbeSet*)freelist_at(D_8012D600.list, arg0))->position, arg1);
 }
 
-void func_800E8870(handle, tolerance) u8 handle;
-s32 tolerance;
+void func_800E8870(u8 arg0, f32 arg1)
 {
-    u8 *probe;
-    probe = freelist_at(((FreeList *) D_8012D600), handle);
-    *((float *) (probe + 12)) = *((float *) (&tolerance));
+    ((DepthProbeSet*)freelist_at(D_8012D600.list, arg0))->tolerance = arg1;
 }
 
-int func_800E88AC(handle, screen_out)
-u8 handle;
-s32 screen_out;
+s16 func_800E88AC(u8 arg0, f32* arg1)
 {
-    u32 viewport;
-    viewport = func_800A89F8();
-    // Matching: the "| 0" is needed for the match.
-    func_800E8918(handle, viewport | 0, 0, screen_out);
+    return func_800E8918(arg0, func_800A89F8(), NULL, arg1);
 }
 
-int func_800E88E4(handle)
-u8 handle;
+s16 func_800E88E4(u8 arg0)
 {
-    u32 viewport;
-    viewport = func_800A89F8();
-    // Matching: the "| 0" is needed for the match.
-    func_800E8918(handle, viewport | 0, 0, 0);
+    return func_800E8918(arg0, func_800A89F8(), NULL, NULL);
 }
 
-s16 func_800E8918(handle, viewport, out_vec, out_screen)
-u8 handle;
-s32 viewport;
-f32 *out_vec;
-f32 *out_screen;
+s16 func_800E8918(u8 arg0, s32 cam, f32* arg2, f32* arg3)
 {
-    f32 tmp_vec[3];
-    local_inner *sample;
-    local_outer *probe;
-    s32 projected;
-    s32 unk_0;
-    probe = freelist_at(((FreeList *) D_8012D600), handle);
-    sample = &probe->samples[D_8012D67C][viewport];
-    if (sample->pending)
-        sample->pending = 0;
-    projected = func_800C4C34(viewport, probe, sample, &unk_0);
+    f32 sp34[3];
+    DepthProbe* p;
+    DepthProbeSet* set;
+    s32 temp;
+    s32 sp24;
 
-    if (unk_0 && projected) {
-        sample->dist = func_800E3928(probe, tmp_vec);
-        func_800E3980(sample->unk_10);
-        ml_vec3f_copy(sample->unk_1C, (f32 *) probe);
-        sample->pending = 1;
+    set = freelist_at(D_8012D600.list, arg0);
+    p = &set->probe[D_8012D600.frame][cam];
+    if (p->updated != 0)
+    {
+        p->updated = 0;
     }
-
-    if (out_screen) {
-        out_screen[0] = sample->screen_x;
-        out_screen[1] = sample->screen_y;
+    temp = func_800C4C34(cam, (s32)set->position, (s32)p->screen, &sp24);
+    if ((sp24 != 0) && (temp != 0))
+    {
+        p->depth = func_800E3928(set, sp34);
+        func_800E3980(p->unk10);
+        ml_vec3f_copy(p->unk1C, set->position);
+        p->updated = 1;
     }
-
-    if (out_vec)
-        ml_vec3f_copy(out_vec, sample->unk_28);
-    return sample->state;
+    if (arg3 != NULL)
+    {
+        arg3[0] = p->screen[0];
+        arg3[1] = p->screen[1];
+    }
+    if (arg2 != NULL)
+    {
+        ml_vec3f_copy(arg2, p->unk28);
+    }
+    return p->visible;
 }
 
-void func_800E8A20()
+void func_800E8A20(void)
 {
-    if (D_8012D600 != 0) {
-        D_8012D600 = freelist_defrag(D_8012D600);
+    if (D_8012D600.list != NULL)
+    {
+        D_8012D600.list = freelist_defrag(D_8012D600.list);
     }
 }
-
-// TU-NOTE: the .data of this file is defined here in C; values are taken from the ROM.
-LocalExponent D_801234C0[8] = {0x6, 0x0,     0x5, 0x20000, 0x4, 0x30000, 0x3, 0x38000,
-                               0x2, 0x3C000, 0x1, 0x3E000, 0x0, 0x3F000, 0x0, 0x3F800};

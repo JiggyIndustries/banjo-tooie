@@ -1,38 +1,30 @@
-// Visual effect of Mumbo's juju bag spell: a sumumbofx object follows the player (as Mumbo) or the
-// Mumbo NPC while the spell is cast and fades out on cue flag 0x9F3.
-#include "common.h"
+#include "ch/jujubagfx.h"
 
-extern void *D_80800470_chjujubagfx;
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern void _sumumbofx_entrypoint_24(void *, f32);
-extern void _sumumbofx_entrypoint_3(void *, f32);
-extern void _sumumbofx_entrypoint_15(void *, f32);
-extern void _sumumbofx_entrypoint_16(void *, f32);
-extern void _sumumbofx_entrypoint_23(void *, f32);
-extern void _chbaddiesetup_entrypoint_0(void *);
-extern void *_chjujubagfx_entrypoint_1;
-extern f32 _sumumbofx_entrypoint_21(void *);
-extern f32 _sumumbofx_entrypoint_22(void *);
-extern void _sumumbofx_entrypoint_17(void *, f32);
-extern void _sumumbofx_entrypoint_7(void *, f32, s32, s32, f32 *, f32 *, f32 *);
-extern Vec3f D_808004B8_chjujubagfx;
-extern Vec3f D_808004C4_chjujubagfx;
+void func_808001A8_chjujubagfx(Actor* arg0);
+void func_808003D4_chjujubagfx(Actor* arg0, GraphicsBuffers* arg1);
+void func_80800174_chjujubagfx(Actor* arg0);
+void func_80800100_chjujubagfx(Actor* arg0);
 
-int chjujubagfx_entrypoint_0()
+ActorData D_80800470_chjujubagfx = {702, 761, 0x63F, 1, NULL, func_808001A8_chjujubagfx, func_80105834, func_808003D4_chjujubagfx,
+    0x1388, 0, 0.0f, 0, 0, {{0, 4}}, func_80800174_chjujubagfx, NULL, 0, 0, func_80800100_chjujubagfx,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+Vec3f D_808004B8_chjujubagfx = {{0.0f, 0.0f, 0.0f}};
+Vec3f D_808004C4_chjujubagfx = {{0.0f, -14.0f, 0.0f}};
+
+ActorData* chjujubagfx_entrypoint_0()
 {
     return &D_80800470_chjujubagfx;
 }
 
-// State 2 starts the spell effect, state 4 fades it out.
-void func_8080000C_chjujubagfx(Actor *actor, s32 state)
+void func_8080000C_chjujubagfx(Actor* arg0, s32 arg1)
 {
-    void *fx;
+    void* fx;
 
-    func_80101FDC(actor, state);
-    switch (state) {
+    func_80101FDC(arg0, arg1);
+    switch (arg1) {
         case 2:
-            _sumumbofx_entrypoint_0(actor, 1, 10, 0x9E4);
-            fx = actor_getAdditionalMem(actor, 1);
+            _sumumbofx_entrypoint_0(arg0, 1, 10, 0x9E4);
+            fx = actor_getAdditionalMem(arg0, 1);
             _sumumbofx_entrypoint_2(fx);
             _sumumbofx_entrypoint_24(fx, 0.15f);
             _sumumbofx_entrypoint_4(fx);
@@ -41,125 +33,92 @@ void func_8080000C_chjujubagfx(Actor *actor, s32 state)
             _sumumbofx_entrypoint_23(fx, 0.0f);
             _sumumbofx_entrypoint_19(fx, 0);
             break;
+
         case 4:
-            flag_setValueFalse(0x9F3);
-            _sumumbofx_entrypoint_16(actor_getAdditionalMem(actor, 1), 0.5f);
-            actor->unk64_20 = 1;
+            flag_setValueFalse(FLAG3_9F3_UNK);
+            _sumumbofx_entrypoint_16(actor_getAdditionalMem(arg0, 1), 0.5f);
+            arg0->unk64_20 = TRUE;
+            break;
     }
 }
 
-int func_80800100_chjujubagfx(Actor *actor)
+void func_80800100_chjujubagfx(Actor* arg0)
 {
-    s32 transformation;
-    s32 *mumbo;
-    transformation = func_8010D278();
-    // Not Mumbo: attach to the NPC Mumbo.
-    if (transformation != 0xD) {
-        mumbo = _subaddiefind_entrypoint_0(&actor->position, 0x190, -1, 0);
-        *(s32 *) ((char *) actor + 0x3C) = *(s32 *) ((char *) mumbo + 0x0);
+    if (func_8010D278() != 0xD) {
+        arg0->unk3C = _subaddiefind_entrypoint_0(arg0->position, 0x190, -1, 0)->unk0;
     } else {
-        func_8008FE94(1, &actor->position);
+        func_8008FE94(1, arg0->position);
     }
-    *(u8 *) ((char *) actor + 0x65) &= 0xFFEF;
-    func_8080000C_chjujubagfx(actor, 2);
+    arg0->unk64_20 = FALSE;
+    func_8080000C_chjujubagfx(arg0, 2);
 }
 
-s32 func_80800174_chjujubagfx(Actor *actor)
+void func_80800174_chjujubagfx(Actor* arg0)
 {
-    if (actor_getAdditionalMem(actor, 1) != 0) {
-        _sumumbofx_entrypoint_1(actor, 1);
+    if (actor_getAdditionalMem(arg0, 1) != NULL) {
+        _sumumbofx_entrypoint_1(arg0, 1);
     }
 }
 
-void func_808001A8_chjujubagfx(Actor *actor)
+void func_808001A8_chjujubagfx(Actor* arg0)
 {
-    Vec3f unk_0;
-    Vec3f offset;
-    void *fx;
-    f32 *pos;
+    Vec3f sp4C = D_808004B8_chjujubagfx;
+    Vec3f sp40 = D_808004C4_chjujubagfx;
+    void* fx;
+    s32 pad;
 
-    unk_0 = D_808004B8_chjujubagfx;
-    offset = D_808004C4_chjujubagfx;
-    fx = actor_getAdditionalMem(actor, 1);
-    // Cast cue: start fading out.
-    if (flag_getValue(0x9F3)) {
-        func_8080000C_chjujubagfx(actor, 4);
+    fx = actor_getAdditionalMem(arg0, 1);
+    if (flag_getValue(FLAG3_9F3_UNK)) {
+        func_8080000C_chjujubagfx(arg0, 4);
     }
-    // Follow the player (when Mumbo) or the NPC Mumbo.
-    if (!actor->unk64_20) {
+    if (!arg0->unk64_20) {
         if (func_8010D278() != 0xD) {
-            if (actor->unk3C != NULL) {
-                _chnewmumbo_entrypoint_0(func_80106790(actor->unk3C), actor->position);
+            if (arg0->unk3C != NULL) {
+                _chnewmumbo_entrypoint_0(func_80106790(arg0->unk3C), arg0->position);
             }
         } else {
-            func_8008FE94(1, actor->position);
+            func_8008FE94(1, arg0->position);
         }
     }
-    switch (actor->unk70_10) {
+    switch (arg0->unk70_10) {
         case 2:
-            pos = actor->position;
             _sumumbofx_entrypoint_14(fx);
-            _sumumbofx_entrypoint_7(fx, 28.0f, 0, 10, pos, offset.f, unk_0.f);
+            _sumumbofx_entrypoint_7(fx, 28.0f, 0, 10, arg0->position, sp40.f, sp4C.f);
             if (_sumumbofx_entrypoint_21(fx) == 0.0f) {
                 _sumumbofx_entrypoint_17(fx, 10.0f);
-                func_8080000C_chjujubagfx(actor, 3);
+                func_8080000C_chjujubagfx(arg0, 3);
             }
-            return;
+            break;
+
         case 3:
-            pos = actor->position;
             _sumumbofx_entrypoint_14(fx);
-            _sumumbofx_entrypoint_7(fx, 28.0f, 0, 10, pos, offset.f, unk_0.f);
-            return;
+            _sumumbofx_entrypoint_7(fx, 28.0f, 0, 10, arg0->position, sp40.f, sp4C.f);
+            break;
+
         case 4:
-            pos = actor->position;
             _sumumbofx_entrypoint_14(fx);
-            _sumumbofx_entrypoint_7(fx, 28.0f, 0, 10, pos, offset.f, unk_0.f);
+            _sumumbofx_entrypoint_7(fx, 28.0f, 0, 10, arg0->position, sp40.f, sp4C.f);
             if (_sumumbofx_entrypoint_22(fx) < 0.05f) {
-                actor_mark_delete(actor);
+                actor_mark_delete(arg0);
             }
+            break;
     }
 }
 
-s32 func_808003D4_chjujubagfx(s32 actor, s32 gfx)
+void func_808003D4_chjujubagfx(Actor* arg0, GraphicsBuffers* arg1)
 {
-    _sumumbofx_entrypoint_8(actor_getAdditionalMem(actor, 1), gfx);
+    _sumumbofx_entrypoint_8(actor_getAdditionalMem(arg0, 1), arg1);
 }
 
-// Spawns actor 0x2F9 at the player.
-s32 chjujubagfx_entrypoint_1(void)
+Actor* chjujubagfx_entrypoint_1(void)
 {
-    f32 pos[3];
+    f32 sp1C[3];
 
-    func_8010D254(pos);
-    func_80108474(0x2F9, pos, 0);
+    func_8010D254(sp1C);
+    return func_80108474(0x2F9, sp1C, 0);
 }
 
 void chjujubagfx_entrypoint_2(void)
 {
     _chbaddiesetup_entrypoint_0(&_chjujubagfx_entrypoint_1);
 }
-
-// TU-NOTE: .data of this overlay is defined here in C; its tables point to functions of this file.
-// IDO's assembler schedules some of them differently otherwise. Values are taken from the ROM.
-extern void func_80105834();
-extern void func_80107C2C();
-void *D_80800470_chjujubagfx = (void *) 0x02BE02F9;
-static u32 D_80800470_chjujubagfx_rest[17] = {0x63F0001,
-                                              0x0,
-                                              (u32) func_808001A8_chjujubagfx,
-                                              (u32) func_80105834,
-                                              (u32) func_808003D4_chjujubagfx,
-                                              0x13880000,
-                                              0x0,
-                                              0x0,
-                                              0x4,
-                                              (u32) func_80800174_chjujubagfx,
-                                              0x0,
-                                              0x0,
-                                              (u32) func_80800100_chjujubagfx,
-                                              (u32) func_80107C2C,
-                                              0x80000002,
-                                              0x0,
-                                              0x0};
-Vec3f D_808004B8_chjujubagfx = {0.0f, 0.0f, 0.0f};
-Vec3f D_808004C4_chjujubagfx = {0.0f, -14.0f, 0.0f};

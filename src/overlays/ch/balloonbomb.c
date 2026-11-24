@@ -1,182 +1,131 @@
-// Probably the balloon bomb Mr. Patch throws: lobbed on an arc towards the player's predicted spot,
-// spins and inflates, then bursts on contact or an egg hit (message 0x40) into balloon shreds.
-#include "common.h"
+#include "ch/balloonbomb.h"
 
-extern int D_808004B0_chballoonbomb[];
-extern void *actor_getAdditionalMem(Actor *, s32);
-extern void func_8010D09C(s32, f32 *, f32);
-extern s32 rand_percentChance(f32);
-extern f32 rand_fBounded(f32, f32);
-extern f32 time_getDelta(void);
-extern u8 D_808004F8_chballoonbomb[];
-extern s32 *_fxgenlist_entrypoint_2(void);
-extern void func_800BBCB8(s32, s32, s32, s32, void *);
-extern void func_800E1610(s32, f32, f32, f32 *);
-extern void func_80018820(s32, f32, f32);
-extern s32 D_8080050C_chballoonbomb[];
-extern s32 D_80800540_chballoonbomb[];
-extern s32 D_8080057C_chballoonbomb[];
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 func_800F15F8(f32, f32, f32);
-typedef union {
-    f32 delta;
-    s32 delta_bits;
-} BalloonUpdateTime;
-void func_80800294_chballoonbomb();
-s32 func_80800440_chballoonbomb();
+#define BALLOONBOMB_DATA(arg0) ((BalloonBombActorData*)(arg0->actorData))
 
-int *chballoonbomb_entrypoint_0()
+void func_80800230_chballoonbomb(Actor* arg0, f32 arg1, s32 arg2);
+void func_80800294_chballoonbomb(Actor* arg0);
+void func_80800440_chballoonbomb(Actor* arg0);
+
+void func_80800118_chballoonbomb(Actor* arg0);
+void func_8080000C_chballoonbomb(Actor* arg0);
+s32 func_808001F8_chballoonbomb(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_808004B0_chballoonbomb = {399, 317, 0x93E, 1, NULL, func_80800118_chballoonbomb, func_80105834, func_80101870,
+    0, 0x752F, 0.8f, 0, 0, {{0, 1030}}, NULL, func_80108ED0, 4, 0, func_8080000C_chballoonbomb,
+    func_80107C2C, {{0, 0}}, func_808001F8_chballoonbomb, 0, 0};
+s32 D_808004F8_chballoonbomb[5] = {0x130413, 0xA00E6, 0x180001, 0x1F404E20, 0};
+s32 D_8080050C_chballoonbomb[13] = {0x113001D, 0x9E20016, 0x10000015, 179, 0x2B0133, 0x1990022, 0x4C0059, 0x260033,
+    0xE000A, 0x14002D, 0x4B005DC, 0x1BFF9C, 0xFF380000};
+s32 D_80800540_chballoonbomb[15] = {0x1130016, 0x10000015, 204, 0x2B0133, 0x1990022, 0x1000100, 0x660099, 0xE000A, 0x14002D,
+    0x4B005DC, 0x1BFF9C, 0xFF380027, 0xC800C8, 0x1900190, 0};
+s32 D_8080057C_chballoonbomb[9] = {0x1D09DD, 0x2B0200, 0x2800022, 0x3000380, 0x8000A00, 0x150000, 0x260019, 7, 0};
+
+ActorData* chballoonbomb_entrypoint_0()
 {
     return &D_808004B0_chballoonbomb;
 }
 
-// Aims the bomb at the predicted player position and picks a random spin.
-void func_8080000C_chballoonbomb(Actor *bomb)
+void func_8080000C_chballoonbomb(Actor* arg0)
 {
     s32 i;
     f32 target[3];
-    f32 *spin;
-    f32 speed;
+    f32* spin;
+    s32 pad;
     f32 sign;
 
-    spin = actor_getAdditionalMem(bomb, 0);
-    func_8010D09C(character_getActiveIndex(), target, bomb->unk58);
+    spin = actor_getAdditionalMem(arg0, 0);
+    func_8010D09C(character_getActiveIndex(), target, arg0->unk58);
     for (i = 0; i < 3; i++) {
-        ((f32 *) bomb->actorData)[i + 4] =
-            (target[i] - bomb->position[i]) / bomb->unk58;
+        BALLOONBOMB_DATA(arg0)->velocity[i] = (target[i] - arg0->position[i]) / arg0->unk58;
     }
-    ((f32 *) bomb->actorData)[5] += 250.0f * bomb->unk58;
+    BALLOONBOMB_DATA(arg0)->velocity[1] += 250.0f * arg0->unk58;
     if (rand_percentChance(0.5f)) {
         sign = 1.0f;
     } else {
         sign = -1.0f;
     }
-    speed = rand_fBounded(300.0f, 400.0f);
-    spin[0] = speed * sign;
+    *spin = rand_fBounded(300.0f, 400.0f) * sign;
 }
 
-void func_80800230_chballoonbomb();
-
-void func_80800118_chballoonbomb(Actor *bomb)
+void func_80800118_chballoonbomb(Actor* arg0)
 {
-    f32 *spin;
-    BalloonUpdateTime frame;
+    f32* spin;
+    f32 dt;
 
-    spin = (f32 *) actor_getAdditionalMem(bomb, 0);
-    frame.delta = time_getDelta();
-    if (!bomb->unk64_17) {
-        if (flag_getValue(0))
-            func_80800294_chballoonbomb(bomb);
-        else if (!flag_getValue(0x641) && !func_8008FF18()) {
-            bomb->rotation[1] = ml_normalizeAngle_f(*spin * frame.delta + bomb->rotation[1]);
-            func_80800230_chballoonbomb(bomb, frame.delta_bits, 1);
-            bomb->scale = func_800F15F8(bomb->scale, 1.4f, frame.delta * 1.5f);
-        }
+    spin = actor_getAdditionalMem(arg0, 0);
+    dt = time_getDelta();
+    if (arg0->unk64_17) {
+        return;
+    }
+    if (flag_getValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG)) {
+        func_80800294_chballoonbomb(arg0);
+        return;
+    }
+    if (!flag_getValue(FLAG2_641_CUTSCENE_STORAGE_ACTIVE) && !func_8008FF18()) {
+        arg0->rotation[1] = ml_normalizeAngle_f(*spin * dt + arg0->rotation[1]);
+        func_80800230_chballoonbomb(arg0, dt, 1);
+        arg0->scale = func_800F15F8(arg0->scale, 1.4f, dt * 1.5f);
     }
 }
 
-s32 func_808001F8_chballoonbomb(s32 actor, s32 msg, s32 unk_0)
+s32 func_808001F8_chballoonbomb(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 0x40) {
-        func_80800294_chballoonbomb(actor, msg, unk_0);
-        // Matching: empty block needed for the match.
-        if (unk_0) {
-        }
-        return 1;
+        func_80800294_chballoonbomb(arg0);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_80800230_chballoonbomb(Actor *bomb, s32 unk_0, s32 unk_1)
+void func_80800230_chballoonbomb(Actor* arg0, f32 arg1, s32 arg2)
 {
-    *(f32 *) &bomb->actorData[5] -= 500.0f * time_getDelta();
-    if (func_8010B990(bomb, 0x500007) & 0x20) {
-        func_80800294_chballoonbomb(bomb);
+    BALLOONBOMB_DATA(arg0)->velocity[1] -= 500.0f * time_getDelta();
+    if (func_8010B990(arg0, 0x500007) & 0x20) {
+        func_80800294_chballoonbomb(arg0);
     }
 }
 
-void func_80800294_chballoonbomb(bomb) Actor *bomb;
+void func_80800294_chballoonbomb(Actor* arg0)
 {
-    if (!bomb->unk64_20) {
-        func_80800440_chballoonbomb();
-        func_800BBCB8(bomb->position, 0, 0x3F800000, 1, _fxgenlist_entrypoint_2());
-        func_800C4AF0(bomb->position, D_808004F8_chballoonbomb);
-        if (bomb->unk6C_0 >= 4U) {
-            func_800E1610(0, 30.0f, 0.9f, bomb->position);
-            func_80018820(0, 2.0f, 0.15f);
-        }
-        bomb->unk64_20 = 1;
-        actor_mark_delete(bomb);
+    if (arg0->unk64_20) {
+        return;
     }
-}
-
-void func_80800354_chballoonbomb(s32 actor)
-{
-    int pos;
-    pos = actor + 4;
-    func_800BBCB8(pos, pos, *(s32 *) ((actor ^ 0) + 0x38), 8, &D_8080050C_chballoonbomb);
-}
-
-void func_80800394_chballoonbomb(s32 *actor, s32 particle_id, s32 slot)
-{
-    s32 emitter;
-    s32 pos;
-    s32 handle;
-    // Matching: needed for the match.
-    if (1) {
-        handle = func_800B53A4(slot);
-        emitter = handle;
-        func_800BA670(handle, particle_id);
-        pos = actor + 1;
+    func_80800440_chballoonbomb(arg0);
+    func_800BBCB8(arg0->position, NULL, 1.0f, 1, _fxgenlist_entrypoint_2());
+    func_800C4AF0(arg0->position, D_808004F8_chballoonbomb);
+    if (arg0->unk6C_0 >= 4) {
+        func_800E1610(0, 30.0f, 0.9f, arg0->position);
+        func_80018820(0, 2.0f, 0.15f);
     }
-    func_800BABB8(emitter, pos, pos, *(s32 *) ((u8 *) actor + 0x38), &D_80800540_chballoonbomb);
-    func_800BA22C(emitter, slot);
+    arg0->unk64_20 = TRUE;
+    actor_mark_delete(arg0);
 }
 
-void func_80800400_chballoonbomb(s32 actor)
+void func_80800354_chballoonbomb(Actor* arg0)
 {
-    func_800BBCB8(actor + 4, 0, *(s32 *) ((actor + 0x38) ^ 0), 1, &D_8080057C_chballoonbomb);
+    func_800BBCB8(arg0->position, arg0->position, arg0->scale, 8, D_8080050C_chballoonbomb);
 }
 
-s32 func_80800440_chballoonbomb(actor)
-s32 actor;
+void func_80800394_chballoonbomb(Actor* arg0, s32 arg1, s32 arg2)
 {
-    func_80800394_chballoonbomb(actor, 0x93F, 2);
-    func_80800394_chballoonbomb(actor, 0x940, 3);
-    func_80800394_chballoonbomb(actor, 0x941, 4);
-    func_80800400_chballoonbomb(actor);
-    func_80800354_chballoonbomb(actor);
+    s32 particle;
+
+    particle = func_800B53A4(arg2);
+    func_800BA670(particle, arg1);
+    func_800BABB8(particle, arg0->position, arg0->position, arg0->scale, D_80800540_chballoonbomb);
+    func_800BA22C(particle, arg2);
 }
 
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-int D_808004B0_chballoonbomb[18] = {0x18F013D,
-                                    0x93E0001,
-                                    0x0,
-                                    (u32) func_80800118_chballoonbomb,
-                                    (u32) func_80105834,
-                                    (u32) func_80101870,
-                                    0x752F,
-                                    0x3F4CCCCD,
-                                    0x0,
-                                    0x406,
-                                    0x0,
-                                    (u32) func_80108ED0,
-                                    0x40000,
-                                    (u32) func_8080000C_chballoonbomb,
-                                    (u32) func_80107C2C,
-                                    0x0,
-                                    (u32) func_808001F8_chballoonbomb,
-                                    0x0};
-u8 D_808004F8_chballoonbomb[20] = {0x0, 0x13, 0x4,  0x13, 0x0,  0xA,  0x0, 0xE6, 0x0, 0x18,
-                                   0x0, 0x1,  0x1F, 0x40, 0x4E, 0x20, 0x0, 0x0,  0x0, 0x0};
-s32 D_8080050C_chballoonbomb[13] = {0x113001D, 0x9E20016, 0x10000015, 0xB3,    0x2B0133,
-                                    0x1990022, 0x4C0059,  0x260033,   0xE000A, 0x14002D,
-                                    0x4B005DC, 0x1BFF9C,  -0xC80000};
-s32 D_80800540_chballoonbomb[15] = {0x1130016, 0x10000015, 0xCC,     0x2B0133,  0x1990022,
-                                    0x1000100, 0x660099,   0xE000A,  0x14002D,  0x4B005DC,
-                                    0x1BFF9C,  -0xC7FFD9,  0xC800C8, 0x1900190, 0x0};
-s32 D_8080057C_chballoonbomb[9] = {0x1D09DD, 0x2B0200, 0x2800022, 0x3000380, 0x8000A00,
-                                   0x150000, 0x260019, 0x7,       0x0};
+void func_80800400_chballoonbomb(Actor* arg0)
+{
+    func_800BBCB8(arg0->position, NULL, arg0->scale, 1, D_8080057C_chballoonbomb);
+}
+
+void func_80800440_chballoonbomb(Actor* arg0)
+{
+    func_80800394_chballoonbomb(arg0, 0x93F, 2);
+    func_80800394_chballoonbomb(arg0, 0x940, 3);
+    func_80800394_chballoonbomb(arg0, 0x941, 4);
+    func_80800400_chballoonbomb(arg0);
+    func_80800354_chballoonbomb(arg0);
+}

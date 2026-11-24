@@ -1,186 +1,140 @@
-// Builder for mesh-group instances (see gl/id): creates the per-model group structure from the
-// model's id section, and computes a group's bounding box, centre and vertex count.
-#include "common.h"
+#include "gl/idmake.h"
 
-extern void *asset_load(s32);
-extern void *func_800B274C(void *);
-extern u8 *_dbid_entrypoint_2(void *, s32);
-extern u8 *func_800B2190(s32);
-extern void *heap_alloc(s32);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_vec3f_clear();
-extern void aligned4_memcpy(void *, void *, s32);
-void glidmake_entrypoint_2();
-
-// Returns the instance transform at +8, or 0 for none.
-int func_80800000_glidmake(s32 inst[3])
+f32* func_80800000_glidmake(GlIdMake* make)
 {
-    s32 mtx;
-    if (ml_vec3f_is_zero(inst + 2)) {
-        // Matching: the `0 | 0` is needed for the match.
-        mtx = 0 | 0;
-    } else {
-        mtx = inst + 2;
-    }
-    return mtx;
+    return ml_vec3f_is_zero(make->position) ? NULL : make->position;
 }
 
-// Centre of the group's bounding box.
-int glidmake_entrypoint_0(s16 inst[3], s16 group_id[3], s16 *center)
+void glidmake_entrypoint_0(GlIdMake* make, s32 id, s16 center[3])
 {
     s16 lo[3];
     s16 hi[3];
-    glidmake_entrypoint_2(inst, group_id, lo, hi);
+
+    glidmake_entrypoint_2(make, id, lo, hi);
     center[0] = (lo[0] + hi[0]) / 2;
     center[1] = (lo[1] + hi[1]) / 2;
     center[2] = (lo[2] + hi[2]) / 2;
 }
 
-// Resolves the instance's model to its header sections.
-int glidmake_entrypoint_1(s32 inst[3])
+DbId* glidmake_entrypoint_1(GlIdMake* make)
 {
-    s32 model;
-    model = asset_load(inst[0]);
-    func_800B274C(model | 0);
+    return func_800B274C(asset_load(make->assetId));
 }
 
-// Bounding box of the group's vertices, transformed when the instance has a transform.
-void glidmake_entrypoint_2(inst, group_id, bbox_min, bbox_max) u8 *inst;
-s32 group_id;
-s16 *bbox_min;
-s16 *bbox_max;
+void glidmake_entrypoint_2(GlIdMake* make, s32 id, s16 lo[3], s16 hi[3])
 {
-    s16 *idx;
-    s16 *idx_end;
-    u8 *id_group;
-    u8 *verts;
-    s16 *vtx;
-    s32 axis;
-    void *mtx;
+    s16* p;
+    s16* end;
+    DbIdEntry* entry;
+    Vtx* vtx;
+    Vtx* v;
+    s32 i;
+    f32* position;
 
-    ml_vec3s_clear(bbox_min);
-    ml_vec3s_clear(bbox_max);
-    id_group = _dbid_entrypoint_2(func_800B274C(asset_load(*(s32 *) inst)), group_id);
-    if (id_group != NULL) {
-        verts = func_800B2190(*(s32 *) (inst + 0x14));
-        idx = (s16 *) (id_group + 4);
-        idx_end = (s16 *) (id_group + 4 + *(s16 *) (id_group + 2) * 2);
-        while ((u32) idx < (u32) idx_end) {
-            vtx = (s16 *) (verts + *idx * 16);
-            for (axis = 0; axis < 3; axis++) {
-                if (idx == (s16 *) (id_group + 4)) {
-                    bbox_min[axis] = bbox_max[axis] = vtx[axis];
+    ml_vec3s_clear(lo);
+    ml_vec3s_clear(hi);
+    entry = _dbid_entrypoint_2(func_800B274C(asset_load(make->assetId)), id);
+    if (entry != NULL) {
+        vtx = func_800B2190(make->vtxList);
+        end = entry->count + entry->values;
+        for (p = entry->values; p < end; p++) {
+            v = &vtx[*p];
+            for (i = 0; i < 3; i++) {
+                if (p == entry->values) {
+                    lo[i] = hi[i] = v->v.ob[i];
                 } else {
-                    bbox_min[axis] =
-                        vtx[axis] < bbox_min[axis] ? vtx[axis] : bbox_min[axis];
-                    bbox_max[axis] =
-                        bbox_max[axis] < vtx[axis] ? vtx[axis] : bbox_max[axis];
+                    lo[i] = (v->v.ob[i] < lo[i]) ? v->v.ob[i] : lo[i];
+                    hi[i] = (hi[i] < v->v.ob[i]) ? v->v.ob[i] : hi[i];
                 }
             }
-            idx++;
         }
-        mtx = func_80800000_glidmake(inst);
-        if (mtx) {
-            ml_vec3s_add_3f(bbox_min, mtx);
-            ml_vec3s_add_3f(bbox_max, mtx);
+        position = func_80800000_glidmake(make);
+        if (position != NULL) {
+            ml_vec3s_add_3f(lo, position);
+            ml_vec3s_add_3f(hi, position);
         }
     }
 }
 
-// Vertex count of the group.
-s16 glidmake_entrypoint_3(s32 *inst, s32 group_id)
+s32 glidmake_entrypoint_3(GlIdMake* make, s32 id)
 {
-    s16 count;
-    u8 *id_group;
+    DbIdEntry* entry;
 
-    id_group = _dbid_entrypoint_2(func_800B274C(asset_load(*inst)), group_id);
-    if (id_group != NULL) {
-        count = *(s16 *) ((char *) id_group + 2);
-    } else {
-        count = 0;
-    }
-    return count;
+    entry = _dbid_entrypoint_2(func_800B274C(asset_load(make->assetId)), id);
+    return (entry != NULL) ? entry->count : 0;
 }
 
-void glidmake_entrypoint_4(void *inst)
+void glidmake_entrypoint_4(void* arg0)
 {
-    heap_free(inst);
+    heap_free(arg0);
 }
 
-// Builds the mesh-group instance (see gl/id.c for the layout) from the model's 'id' section.
-u8 *glidmake_entrypoint_5(s32 model_id, f32 *transform)
+GlIdMake* glidmake_entrypoint_5(s32 assetId, f32 position[3])
 {
-    s16 *section;
-    u8 *vtx_list;
-    u8 *inst;
-    s16 *ids;
-    s16 *group;
-    s16 *run;
-    s32 run_len;
-    s32 i;
-    s32 j;
-    s32 run_start;
-    s32 model;
+    DbId* db;
+    void* model;
+    GlIdMake* make;
+    s32 vtxList;
+    DbIdEntry* it;
+    GlIdMakeEntry* entry;
     s32 size;
-    u8 *chunk;
-    u8 *copy;
-    model = asset_load(model_id);
-    section = (s16 *) func_800B274C(model);
-    if (!section) {
+    s32 i;
+    GlIdMakeRun* run;
+    Vtx* dst;
+    s32 j;
+    s32 start;
+    s32 count;
+
+    model = asset_load(assetId);
+    db = func_800B274C(model);
+    if (db == NULL) {
         return NULL;
     }
-    vtx_list = (u8 *) func_800B2840(model);
-    size = *section * 8 + _dbid_entrypoint_1(section) * 0x10 + 0x1C;
-    ids = section + 1;
-    group = ids;
-    for (i = 0; i < *section; i++) {
-        size += _dbid_entrypoint_0(section, group[0]) * 4;
-        group += group[1];
-        group += 2;
+    vtxList = func_800B2840(model);
+    size = _dbid_entrypoint_1(db) * sizeof(Vtx) + db->count * sizeof(GlIdMakeEntry) + sizeof(GlIdMake);
+    it = db->entries;
+    for (i = 0; i < db->count; i++) {
+        size += _dbid_entrypoint_0(db, it->id) * sizeof(GlIdMakeRun);
+        it = (DbIdEntry*)&it->values[it->count];
     }
-    group = ids;
-    i = 0;
-    inst = heap_alloc(size);
-    *(s32 *) inst = model_id;
-    *(s32 *) (inst + 4) = *section;
-    if (transform) {
-        ml_vec3f_copy((f32 *) (inst + 8), transform);
+    it = db->entries;
+    make = heap_alloc(size);
+    make->assetId = assetId;
+    make->count = db->count;
+    if (position != NULL) {
+        ml_vec3f_copy(make->position, position);
     } else {
-        ml_vec3f_clear((f32 *) (inst + 8));
+        ml_vec3f_clear(make->position);
     }
-    *(u8 **) (inst + 0x14) = vtx_list;
-    *(s32 *) (inst + 0x18) = 0;
-    chunk = inst + 0x1C;
-    for (; i < *section; i++) {
-        ((s16 *) chunk)[0] = group[0];
-        ((s16 *) chunk)[1] = _dbid_entrypoint_0(section, group[0]);
-        run_len = 1;
-        j = 1;
-        run_start = group[2];
-        run = (s16 *) (chunk + 8);
-        copy = chunk + ((s16 *) chunk)[1] * 4 + 8;
-        aligned4_memcpy(copy, vtx_list + run_start * 0x10 + 0x18, 0x10);
-        copy += 0x10;
-        ids = group + 1;
-        for (; j < group[1]; j++) {
-            if (ids[2] != ids[1] + 1) {
-                run[0] = run_start;
-                run[1] = run_len;
-                run_len = 0;
-                run += 2;
-                run_start = ids[2];
+    make->vtxList = (void*)vtxList;
+    make->vtxList2 = NULL;
+    entry = (GlIdMakeEntry*)(make + 1);
+    for (i = 0; i < db->count; i++) {
+        entry->id = it->id;
+        entry->runCount = _dbid_entrypoint_0(db, it->id);
+        run = (GlIdMakeRun*)(entry + 1);
+        dst = (Vtx*)(run + entry->runCount);
+        start = it->values[0];
+        count = 1;
+        aligned4_memcpy(dst, &((Vtx*)(vtxList + 0x18))[it->values[0]], sizeof(Vtx));
+        dst++;
+        for (j = 1; j < it->count; j++) {
+            if (it->values[j] != it->values[j - 1] + 1) {
+                run->start = start;
+                run->count = count;
+                count = 0;
+                run++;
+                start = it->values[j];
             }
-            aligned4_memcpy(copy, vtx_list + ids[2] * 0x10 + 0x18, 0x10);
-            ids++;
-            copy += 0x10;
-            run_len++;
+            aligned4_memcpy(dst, &((Vtx*)(vtxList + 0x18))[it->values[j]], sizeof(Vtx));
+            dst++;
+            count++;
         }
-        run[0] = run_start;
-        run[1] = run_len;
-        *(s32 *) (chunk + 4) = copy - chunk;
-        group += group[1];
-        group += 2;
-        chunk = copy;
+        run->start = start;
+        run->count = count;
+        entry->size = (u8*)dst - (u8*)entry;
+        it = (DbIdEntry*)&it->values[it->count];
+        entry = (GlIdMakeEntry*)dst;
     }
-    return inst;
+    return make;
 }

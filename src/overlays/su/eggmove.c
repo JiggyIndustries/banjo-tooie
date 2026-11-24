@@ -1,167 +1,157 @@
-// Egg movement: gravity with a terminal speed, swept-sphere map collision that either sticks the
-// egg to the surface or bounces it, and accessors for owner, surface type, flags and velocity.
-#include "common.h"
+#include "su/eggmove.h"
 
-extern f32 time_getDelta(void);
-extern void ml_getScaledVec3f(f32 *, f32 *, f32);
-extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
-extern void *actor_getAdditionalMem();
-extern void _sueggmove_entrypoint_0();
-extern void *func_800FAB50(f32 *, f32 *, f32 *, u32, f32);
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 ml_max_f(f32, f32);
-extern void ml_vec3f_copy();
-void sueggmove_entrypoint_8();
+typedef struct {
+    u8 pad0[0xC];
+    u8 unkC;
+    u8 unkD;
+    u8 unkE;
+    u8 unkF;
+    f32 unk10;
+    u8 pad14[0x20];
+    s32 unk34;
+} EggMoveData;
 
-// Integrates gravity into the vertical speed and writes the stepped position to new_pos.
-void func_80800000_sueggmove(Actor *actor, f32 *pos, f32 *new_pos)
+void func_80800000_sueggmove(Actor* arg0, f32* position, f32* next)
 {
     f32 dt;
-    f32 step[3];
+    f32 delta[3];
+    f32 min;
 
     dt = time_getDelta();
-    *(f32 *) &actor->actorData[5] += *(f32 *) &actor->actorData[7] * dt;
-    if (*(f32 *) &actor->actorData[5] < actor->unk54 * dt) {
-        *(f32 *) &actor->actorData[5] = actor->unk54 * dt;
+    ((f32*)arg0->actorData)[5] += ((f32*)arg0->actorData)[7] * dt;
+    min = arg0->unk54 * dt;
+    if (((f32*)arg0->actorData)[5] < min) {
+        ((f32*)arg0->actorData)[5] = min;
     }
-    ml_getScaledVec3f(step, (f32 *) &actor->actorData[4], dt);
-    ml_vec3f_sum(new_pos, pos, step);
+    ml_getScaledVec3f(delta, (f32*)&arg0->actorData[4], dt);
+    ml_vec3f_sum(next, position, delta);
 }
 
-// Sets the owner link.
-int sueggmove_entrypoint_0(s32 owner, s32 unk_1)
+void sueggmove_entrypoint_0(Unk80132ED0* arg0, Unk80132ED0* marker)
 {
-    Actor *actor;
-    // Matching: the no-op `| 0` and the empty block are needed for the match.
-    actor = func_80106790(unk_1 | 0);
-    if (unk_1) {
-    }
-    actor->unk3C = owner;
+    func_80106790(marker)->unk3C = arg0;
+    if (marker) {}
 }
 
-// Returns the owner link.
-int sueggmove_entrypoint_1()
+Unk80132ED0* sueggmove_entrypoint_1(Unk80132ED0* marker)
 {
-    Actor *actor = func_80106790();
-    return actor->unk3C;
+    return func_80106790(marker)->unk3C;
 }
 
-// Returns the last surface type.
-s32 sueggmove_entrypoint_2(void)
+s32 sueggmove_entrypoint_2(Unk80132ED0* marker)
 {
-    return *(s32 *) ((s8 *) actor_getAdditionalMem(func_80106790(), 0) + 0x34);
+    EggMoveData* move;
+
+    move = actor_getAdditionalMem(func_80106790(marker), 0);
+    return move->unk34;
 }
 
-// Marks contact and starts the bounce timer.
-func_80800108_sueggmove(u8 *state)
+void func_80800108_sueggmove(EggMoveData* move)
 {
-    if (!state[0xD]) {
-        state[0xC] = 1;
-        state[0xD] = 8;
+    if (!move->unkD) {
+        move->unkC = 1;
+        move->unkD = 8;
     }
 }
 
-// Moves the egg one step; on a hit it aligns to the surface or bounces.
-void func_8080012C_sueggmove(actor) Actor *actor;
+void func_8080012C_sueggmove(Actor* arg0)
 {
-    u8 *state;
+    EggMoveData* move;
     f32 normal[3];
-    f32 new_pos[3];
-    u8 *hit;
-    state = actor_getAdditionalMem(actor, 0);
-    state[0xC] = 0;
-    func_80800000_sueggmove(actor, actor->position, new_pos);
-    func_800EA600(_sueggmove_entrypoint_0, actor->unk0);
-    hit = func_800FAB50(actor->position, new_pos, normal, 0x24200A0, 15.0f);
+    f32 next[3];
+    s32* hit;
+
+    move = actor_getAdditionalMem(arg0, 0);
+    move->unkC = 0;
+    func_80800000_sueggmove(arg0, arg0->position, next);
+    func_800EA600(_sueggmove_entrypoint_0, arg0->unk0);
+    hit = func_800FAB50(arg0->position, next, normal, 0x24200A0, 15.0f);
     func_800EA614();
-    if (hit) {
-        if (!state[0xE]) {
-            ml_vec3f_clear((f32 *) ((u8 *) actor + 0x28));
-            func_800F1988(normal, &actor->rotation[0], &actor->rotation[1]);
-            actor->rotation[0] = ml_normalizeAngle_f(actor->rotation[0] - 90.0f);
+    if (hit != NULL) {
+        if (!move->unkE) {
+            ml_vec3f_clear((f32*)&arg0->actorData[4]);
+            func_800F1988(normal, &arg0->rotation[0], &arg0->rotation[1]);
+            arg0->rotation[0] = ml_normalizeAngle_f(arg0->rotation[0] - 90.0f);
         } else {
-            func_800F059C((f32 *) ((u8 *) actor + 0x28), (f32 *) ((u8 *) actor + 0x28),
-                          normal);
-            *(f32 *) ((u8 *) actor + 0x2C) =
-                ml_max_f(*(f32 *) ((u8 *) actor + 0x2C), 250.0f);
-            func_80800108_sueggmove(state);
+            func_800F059C((f32*)&arg0->actorData[4], (f32*)&arg0->actorData[4], normal);
+            ((f32*)arg0->actorData)[5] = ml_max_f(((f32*)arg0->actorData)[5], 250.0f);
+            func_80800108_sueggmove(move);
         }
-        *(s32 *) (state + 0x34) = *(s32 *) (hit + 8);
+        move->unk34 = hit[2];
     }
-    ml_vec3f_copy(actor->position, new_pos);
-    *(f32 *) (state + 0x10) = -9000.0f;
+    ml_vec3f_copy(arg0->position, next);
+    move->unk10 = -9000.0f;
 }
 
-int sueggmove_entrypoint_3(s32 actor)
+s32 sueggmove_entrypoint_3(Actor* arg0)
 {
-    u8 *state;
+    EggMoveData* move;
 
-    state = actor_getAdditionalMem(actor, 0);
-    return state[12];
+    move = actor_getAdditionalMem(arg0, 0);
+    return move->unkC;
 }
 
-void sueggmove_entrypoint_4(u8 *actor)
+void sueggmove_entrypoint_4(Actor* arg0)
 {
-    u8 *state;
-    u8 *data;
+    EggMoveData* move;
 
-    data = actor_getAdditionalMem(actor, 0);
-    *(f32 *) ((s8 *) actor + 0x54) = 0.0f;
-    *(f32 *) ((s8 *) actor + 0x34) = 0.0f;
-    // Matching: extra temporary needed for the match.
-    state = data;
-    ml_vec3f_clear(actor + 0x18);
-    *(s8 *) ((s8 *) state + 0xC) = 0;
-    *(s8 *) ((s8 *) state + 0xE) = 0;
-    *(s8 *) ((s8 *) state + 0xF) = 0;
-    *(s8 *) ((s8 *) state + 0xD) = 0;
-    sueggmove_entrypoint_8(actor, 1);
+    move = actor_getAdditionalMem(arg0, 0);
+    arg0->unk54 = 0.0f;
+    ((f32*)arg0->actorData)[7] = 0.0f;
+    ml_vec3f_clear((f32*)&arg0->actorData[0]);
+    move->unkC = 0;
+    move->unkE = 0;
+    move->unkF = 0;
+    move->unkD = 0;
+    sueggmove_entrypoint_8(arg0, 1);
 }
 
-void sueggmove_entrypoint_5(s32 actor, s32 bounce)
+void sueggmove_entrypoint_5(Actor* arg0, s32 arg1)
 {
-    *(s8 *) ((s32) actor_getAdditionalMem(actor, 0) + 0xE) = bounce;
+    EggMoveData* move;
+
+    move = actor_getAdditionalMem(arg0, 0);
+    move->unkE = arg1;
 }
 
-void sueggmove_entrypoint_6(Actor *actor, f32 gravity, f32 terminal_speed)
+void sueggmove_entrypoint_6(Actor* arg0, f32 arg1, f32 arg2)
 {
-    *(f32 *) ((char *) actor + 0x34) = gravity;
-    *(f32 *) ((char *) actor + 0x54) = terminal_speed;
+    ((f32*)arg0->actorData)[7] = arg1;
+    arg0->unk54 = arg2;
 }
 
-s32 sueggmove_entrypoint_7(s32 actor)
+void sueggmove_entrypoint_7(Actor* arg0, f32* velocity)
 {
-    ml_vec3f_copy(actor + 0x28);
+    ml_vec3f_copy((f32*)&arg0->actorData[4], velocity);
 }
 
-void sueggmove_entrypoint_8(actor, active) s32 actor;
-s32 active;
+void sueggmove_entrypoint_8(Actor* arg0, s32 arg1)
 {
-    *(s8 *) ((s32) actor_getAdditionalMem(actor, 0) + 0xF) = (s8) active;
+    EggMoveData* move;
+
+    move = actor_getAdditionalMem(arg0, 0);
+    move->unkF = arg1;
 }
 
-int sueggmove_entrypoint_9(Actor *actor)
+void sueggmove_entrypoint_9(Actor* arg0)
 {
-    u8 *state;
-    f32 unk_0[3];
-    state = actor_getAdditionalMem(actor, 0);
+    EggMoveData* move;
+    f32 prev[3];
 
-if (state[0xD] != 0) {
-    state[0xD]--;
+    move = actor_getAdditionalMem(arg0, 0);
+    if (move->unkD) {
+        move->unkD--;
+    }
+    ml_vec3f_copy(prev, arg0->position);
+    if (move->unkF == 1) {
+        func_8080012C_sueggmove(arg0);
+    }
+    ml_getdiff_vec3f((f32*)&arg0->actorData[0], arg0->position, prev);
 }
 
-ml_vec3f_copy(unk_0, (u8 *) actor + 4, state);
-
-if (state[0xF] == 1) {
-    func_8080012C_sueggmove(actor);
-}
-
-ml_getdiff_vec3f((u8 *) actor + 0x18, (u8 *) actor + 4, unk_0);
-}
-
-// Swept-sphere probe from `from` to `to`; the result is discarded.
-void sueggmove_entrypoint_10(s32 from, s32 to)
+s32* sueggmove_entrypoint_10(f32* arg0, f32* arg1)
 {
     f32 normal[3];
-    func_800FAB50(from, to, normal, 0x24200A0, 15.0f);
+
+    return func_800FAB50(arg0, arg1, normal, 0x24200A0, 15.0f);
 }

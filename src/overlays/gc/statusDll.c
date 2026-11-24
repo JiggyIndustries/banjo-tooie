@@ -1,5 +1,3 @@
-// Probably the multiplayer setup block D_8012B3FC: player count, per-player character and team
-// bytes, game type and options, and a map id (default 0x173), with getters, setters and defaults.
 #include "common.h"
 
 typedef struct {
@@ -13,12 +11,13 @@ typedef struct {
     u8 unk11;
 } StatusB400;
 extern StatusB400 D_8012B400;
-// D_8012B3FC: multiplayer setup block (player count, per-player character and team, game type, options, map id).
-extern u8 D_80800230_gcstatusDll[4][2];
 extern u8 D_8012B3FC[];
 extern u8 D_8012762C;
 void gcstatusDll_entrypoint_3();
 void gcstatusDll_entrypoint_6();
+
+// TU-NOTE: the .data table below is defined in C so IDO schedules the functions as in the original.
+u8 D_80800230_gcstatusDll[4][2] = {0x1, 0x0, 0x2, 0x1, 0x4, 0x2, 0x5, 0x3};
 
 // Set the default multiplayer setup.
 void gcstatusDll_entrypoint_0(void)
@@ -185,6 +184,3 @@ int gcstatusDll_entrypoint_20()
     }
     return 0;
 }
-
-// TU-NOTE: the .data table below is defined in C so IDO schedules the functions as in the original.
-u8 D_80800230_gcstatusDll[4][2] = {0x1, 0x0, 0x2, 0x1, 0x4, 0x2, 0x5, 0x3};

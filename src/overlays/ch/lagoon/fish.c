@@ -1,5 +1,3 @@
-// Probably the ambient fish school of Jolly Roger's Lagoon: one actor owns a buffer of fish that
-// steer toward random targets and flee the player, while the actor wanders inside its zone.
 #include "common.h"
 
 extern void func_80102B6C(Actor *, f32);
@@ -30,7 +28,6 @@ typedef struct {
 } S16Pair;
 extern u8 D_8012762C;
 extern void func_80103140();
-extern void *D_80800B70_chlagoonfish;
 typedef struct {
     f32 pos[3];
     f32 unk_C[3];
@@ -61,6 +58,18 @@ extern f32 mlAbsF(f32);
 extern void func_800F18FC(f32 *, f32 *, f32 *);
 extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
 void func_80800A44_chlagoonfish();
+extern void func_80105834();
+extern void func_80107C2C();
+
+void func_8080038C_chlagoonfish(Actor *actor);
+void func_80800908_chlagoonfish(Actor *actor, s32 param_1);
+void func_80800264_chlagoonfish();
+void func_808001A0_chlagoonfish(Actor *actor);
+s32 func_80800AE0_chlagoonfish(u8 **actor, s32 msg, S16Pair arg);
+
+ActorData D_80800B70_chlagoonfish = {740, 799, 0x73F, 1, NULL, func_8080038C_chlagoonfish, func_80105834, func_80800908_chlagoonfish,
+    0x1D4C, 0, 0.0f, 0, 0, {{0, 1025}}, func_80800264_chlagoonfish, NULL, 0, 0, func_808001A0_chlagoonfish,
+    func_80107C2C, {{-32768, 17410}}, func_80800AE0_chlagoonfish, 0, 0};
 
 // Spawns the per-fish buffer with random start positions.
 void func_80800000_chlagoonfish(actor) Actor *actor;
@@ -297,30 +306,7 @@ s32 func_80800AE0_chlagoonfish(u8 **actor, s32 msg, S16Pair arg)
     return 1;
 }
 
-int chlagoonfish_entrypoint_0()
+ActorData* chlagoonfish_entrypoint_0()
 {
     return &D_80800B70_chlagoonfish;
 }
-
-extern void func_80105834();
-extern void func_80107C2C();
-void *D_80800B70_chlagoonfish = (void *) 0x02E4031F;
-static u32 D_80800B70_chlagoonfish_rest[19] = {0x73F0001,
-                                               0x0,
-                                               (u32) func_8080038C_chlagoonfish,
-                                               (u32) func_80105834,
-                                               (u32) func_80800908_chlagoonfish,
-                                               0x1D4C0000,
-                                               0x0,
-                                               0x0,
-                                               0x401,
-                                               (u32) func_80800264_chlagoonfish,
-                                               0x0,
-                                               0x0,
-                                               (u32) func_808001A0_chlagoonfish,
-                                               (u32) func_80107C2C,
-                                               0x80004402,
-                                               (u32) func_80800AE0_chlagoonfish,
-                                               0x0,
-                                               0x0,
-                                               0x0};

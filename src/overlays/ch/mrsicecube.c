@@ -1,175 +1,189 @@
-// Most likely the ice cubes of Hailfire Peaks that encase another actor or prop. A cube holds
-// its captive, absorbs hits and frees it on destruction. Variant 0 is Mildred; breaking her
-// sets flag 0x378.
-#include "common.h"
+#include "ch/mrsicecube.h"
 
-extern int D_8080099C_chmrsicecube[];
-extern int D_808009E4_chmrsicecube[];
-extern s32 D_808008F0_chmrsicecube[];
-extern s32 D_80800A2C_chmrsicecube[];
-typedef union {
-    s32 word;
-    s16 half;
-    s16 halves[2];
-} MrsIceCubeMessage36;
-extern f32 func_80103FB8(Actor *);
-extern s32 func_800E3E8C(f32 *, f32);
-extern void *actor_getAdditionalMem(Actor *, s32);
-extern Actor *_subaddielink_entrypoint_4(void *);
-extern void func_8010A764(Actor *, f32 *);
-extern void func_800DF744(s32, s32);
-extern void func_80101870(Actor *, f32 *);
-extern s32 _subaddiefind_entrypoint_0();
-extern void ml_vec3f_copy(s32, s32);
-extern s32 D_80800A3C_chmrsicecube;
-extern s32 D_80800A44_chmrsicecube[];
-extern int _subaddiedialog_entrypoint_8();
-extern u16 D_80800912_chmrsicecube[];
-extern s32 D_80800A54_chmrsicecube[];
 typedef struct {
-    u8 pad_0[0x74];
-    u32 : 11;
-    u32 unk_74_a : 1;
-    u32 : 20;
-} MrsIceCubeFlags36;
-extern s32 func_800BBCB8(f32 *, f32 *, f32, s32, s32 *);
-extern void func_801094E0(f32 *, f32);
-extern u8 D_80800A74_chmrsicecube[];
-extern u8 D_80800A64_chmrsicecube[];
-extern int D_80800AB8_chmrsicecube[];
-typedef struct {
-    u8 pad_0[0x74];
-    u32 pad_1 : 11;
-    u32 unk_74_a : 1;
-    u32 pad_2 : 14;
-    u32 unk_74_b : 1;
-    u32 pad_3 : 5;
-} IceCubeFlags31;
-extern s32 D_80800910_chmrsicecube[];
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-void func_808006C4_chmrsicecube();
-void func_80800818_chmrsicecube();
-Unk80132ED0 *func_80800508_chmrsicecube();
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+} MRSICECUBEStruct;
 
-int chmrsicecube_entrypoint_0()
+Unk80132ED0* func_80800508_chmrsicecube(Actor*);
+void func_80800634_chmrsicecube(Actor*);
+void func_8080066C_chmrsicecube(Actor*, f32*);
+void func_808006C4_chmrsicecube(Actor*);
+void func_80800818_chmrsicecube(Actor*);
+void func_80800898_chmrsicecube(Actor*);
+
+void func_808000BC_chmrsicecube(Actor* arg0);
+void func_808003BC_chmrsicecube(Actor* arg0, void* arg1);
+void func_80800018_chmrsicecube(Actor* arg0);
+s32 func_80800260_chmrsicecube(Actor* arg0, s32 arg1, s32 arg2);
+
+s32 D_808008F0_chmrsicecube = 1025;
+s32 D_808008F4_chmrsicecube[7] = {0x126C0100, 0x601, 0x126D0200, 0x200, 0x12D80100,
+    0xFFFEDFFF, 0x120B0300};
+u16 D_80800910_chmrsicecube[17][2] = {{0x1F4, 0x1E}, {0x229, 3}, {0x136, 0x1E}, {0x4A6, 6}, {0x1C9, 0x15}, {0x1CA, 0x16},
+    {0x1CB, 0x16}, {0x1CC, 0x17}, {0x1CE, 0x16}, {0x1CF, 0x16}, {0x1D7, 0x1E}, {0x211,
+    6}, {0x19C, 0}, {0x1D8, 0x1E}, {0x1E9, 6}, {0x210, 1}, {0x2B0, 1}};
+u32 D_80800954_chmrsicecube[18] = {0x0,        0x0,        0x3FA66666, 0x4A80044,  0x3FA66666,
+                                   0x4A80044,  0x3FA66666, 0x4A80002,  0x3FA66666, 0x4A90001,
+                                   0x3FA66666, 0x4A80092,  0x3FA66666, 0x4A80044,  0x3FA66666,
+                                   0x4A80002,  0x3FA66666, 0x4A90001};
+ActorData D_8080099C_chmrsicecube = {167, 993, 0x916, 2, D_80800954_chmrsicecube, func_808000BC_chmrsicecube, func_80105834,
+    func_808003BC_chmrsicecube, 0x3E8, 0, 0.0f, 0, 0, {{0, 2336}}, NULL, func_80108ED0,
+    0xC, 0, func_80800018_chmrsicecube, func_80107C2C, {{-32640, 25602}}, func_80800260_chmrsicecube,
+    0, 0};
+ActorData D_808009E4_chmrsicecube = {168, 994, 0x7AC, 1, NULL, func_808000BC_chmrsicecube, func_80105834, func_808003BC_chmrsicecube,
+    0, 0, 0.0f, 0, 0, {{0, 2176}}, NULL, func_80108ED0, 0xC, 0, func_80800018_chmrsicecube,
+    func_80107C2C, {{-32640, 10240}}, func_80800260_chmrsicecube, 0, 0};
+f32 D_80800A2C_chmrsicecube[4] = {4.8e+02f, 3e+02f, 284.0f, 1.2e+02f};
+s32 D_80800A3C_chmrsicecube = -1;
+static u32 D_80800A3C_chmrsicecube_rest[1] = {0xFFFFFFFF};
+s32 D_80800A44_chmrsicecube = 0x1C50000;
+s32 D_80800A48_chmrsicecube[3] = {0x25800A7, 0xC, 0x300};
+s32 D_80800A54_chmrsicecube = 0x130498;
+s32 D_80800A58_chmrsicecube[3] = {0x18000A, 0x1A60020, 0};
+s32 D_80800A64_chmrsicecube = 0x13048D;
+s32 D_80800A68_chmrsicecube[3] = {0x18000D, 0x133014C, 0};
+s32 D_80800A74_chmrsicecube = 0x1D075E;
+s32 D_80800A78_chmrsicecube[16] = {0x161586, 0x2B0280, 0x3000027, 0xC800C8, 0x1900190,
+    0x2D01F4, 0x258001B, 0xFC18FCE0, 0x220280, 0x4000100, 0x1800015, 0xCC, 0xE0050,
+    0x780007, 0x20004, 0x660000};
+u32 D_80800AB8_chmrsicecube = 0x13047F;
+s32 D_80800ABC_chmrsicecube[5] = {0xD00F3, 0x10C0000, 0, 0, 0};
+
+ActorData* chmrsicecube_entrypoint_0()
 {
-    return (int) &D_8080099C_chmrsicecube;
+    return &D_8080099C_chmrsicecube;
+}
+ActorData* chmrsicecube_entrypoint_1()
+{
+    return &D_808009E4_chmrsicecube;
 }
 
-int chmrsicecube_entrypoint_1()
+void func_80800018_chmrsicecube(Actor* arg0)
 {
-    return (int) &D_808009E4_chmrsicecube;
-}
+    s32* sp24;
 
-void func_80800018_chmrsicecube(u8 *actor)
-{
-    s32 link_data;
-    s32 variant;
-    link_data = actor_getAdditionalMem(actor, 0);
-    func_8010A800(actor, 0);
-    _subaddielink_entrypoint_0(link_data);
-    // Matching: empty block is needed for the match.
-    if (0 && 0) {
-    }
-    variant = ((u32) *(u16 *) ((char *) actor + 0x76) >> 7) - 0x32;
-    *(s32 *) ((char *) actor + 0x28) = variant;
-    if (variant == 0) {
-        actor_setCollision(actor, flag_getValue(0x1C5));
-        if (_glcutDll_entrypoint_20() != 0) {
-            func_80102424(actor, 7);
+    sp24 = actor_getAdditionalMem(arg0, 0U);
+    func_8010A800(arg0, 0);
+    _subaddielink_entrypoint_0(sp24);
+    arg0->actorData[4] = (arg0->unk74_7) - 0x32;
+    if (arg0->actorData[4] == 0)
+    {
+        actor_setCollision(arg0, flag_getValue(FLAG_1C5_UNK));
+        if (_glcutDll_entrypoint_20() != 0)
+        {
+            func_80102424(arg0, 7);
             return;
         }
-        if (flag_getValue(0x378) != 0) {
-            actor_mark_delete(actor);
+        if (flag_getValue(FLAG_378_PHYSICAL_HFP_KilledMildred) != 0)
+        {
+            actor_mark_delete(arg0);
         }
     }
 }
 
-void func_80800634_chmrsicecube();
-
-void func_808000BC_chmrsicecube(Actor *actor)
+void func_808000BC_chmrsicecube(Actor* arg0)
 {
-    void *link_data;
-    Actor *trapped;
-    s32 follow;
-    f32 attach_pos[3];
-    f32 bone_pos[3];
-    link_data = actor_getAdditionalMem(actor, 0);
-    follow = 0;
-    switch (actor->unk70_10) {
-        case 2:
-            func_80800634_chmrsicecube(actor);
-            break;
-        case 3:
-            actor->unk64_19 = 1;
-            func_80800898_chmrsicecube(actor);
-            follow = 1;
-            if (func_80101DDC(actor)) {
-                func_80102424(actor, 4);
-            }
-            break;
-        case 5:
-            follow = 1;
-            if (func_80101DDC(actor)) {
-                actor->unk64_19 = 0;
-                func_80102424(actor, 2);
-            }
-            break;
-        case 6:
-            if (_subaddieDll_entrypoint_6(actor, 0xA)) {
-                func_808006C4_chmrsicecube(actor);
-            }
-            break;
-        case 7:
-            func_80800898_chmrsicecube(actor);
-            follow = 1;
-            actor->unk64_19 = 1;
-            if (func_80101DDC(actor)) {
-                func_80102424(actor, 8);
-            }
+    s32* sp44;
+    Actor* temp_v0;
+    s32 sp3C;
+    f32 sp30[3];
+    f32 sp24[3];
+
+    sp44 = actor_getAdditionalMem(arg0, 0U);
+    sp3C = 0;
+    switch (arg0->unk70_10)
+    {
+    case 2:
+        func_80800634_chmrsicecube(arg0);
+        break;
+    case 3:
+        arg0->unk64_19 = 1;
+        func_80800898_chmrsicecube(arg0);
+        sp3C = 1;
+        if (func_80101DDC(arg0) != 0)
+        {
+            func_80102424(arg0, 4);
+        }
+        break;
+    case 5:
+        sp3C = 1;
+        if (func_80101DDC(arg0) != 0)
+        {
+            arg0->unk64_19 = 0;
+            func_80102424(arg0, 2);
+        }
+        break;
+    case 6:
+        if (_subaddieDll_entrypoint_6(arg0, 0xA) != 0)
+        {
+            func_808006C4_chmrsicecube(arg0);
+        }
+        break;
+    case 7:
+        func_80800898_chmrsicecube(arg0);
+        sp3C = 1;
+        arg0->unk64_19 = 1;
+        if (func_80101DDC(arg0) != 0)
+        {
+            func_80102424(arg0, 8);
+        }
+        break;
     }
-    trapped = (Actor *) _subaddielink_entrypoint_4(link_data);
-    if (trapped) {
-        func_8080066C_chmrsicecube(actor, attach_pos);
-        ml_vec3f_copy(trapped->position, attach_pos);
-        if (follow && _subaddieskeleton_entrypoint_0(actor, 3, bone_pos)) {
-            trapped->position[1] += bone_pos[1] - actor->position[1];
+    temp_v0 = _subaddielink_entrypoint_4(sp44);
+    if (temp_v0 != 0)
+    {
+        func_8080066C_chmrsicecube(arg0, sp30);
+        ml_vec3f_copy(temp_v0->position, sp30);
+        if ((sp3C != 0) && (_subaddieskeleton_entrypoint_0(arg0, 3, sp24) != 0))
+        {
+            temp_v0->position[1] += (sp24[1] - arg0->position[1]);
         }
     }
 }
 
-s32 func_80800260_chmrsicecube(Actor *actor, s32 msg, MrsIceCubeMessage36 data)
+s32 func_80800260_chmrsicecube(Actor* arg0, s32 arg1, s32 arg2)
 {
-    s32 found;
-    s32 link_data;
-    s16 dialog_id;
+    s32 temp_v0;
+    s32* sp20;
 
-    switch (msg) {
-        case 0x2E:
-            dialog_id = data.halves[0];
-            if (_subaddiedialog_entrypoint_9(actor, dialog_id, &D_808008F0_chmrsicecube, 4) == 1)
-                actor_enableCollision(actor);
-            func_80102424(actor, 5);
+    switch (arg1)
+    {
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
+            temp_v0 = ((s16*)&arg2)[0];
+            if (_subaddiedialog_entrypoint_9(arg0, temp_v0, &D_808008F0_chmrsicecube, 4) == 1)
+            {
+                actor_enableCollision(arg0);
+            }
+            func_80102424(arg0, 5);
             break;
         case 0x40:
-            if (_subaddieDll_entrypoint_5(actor, data.word)) {
-                func_80103110(actor, 1);
-                _subaddieDll_entrypoint_4(actor, 1);
-                func_80102424(actor, 6);
-            } else {
-                func_808006C4_chmrsicecube(actor);
+            if (_subaddieDll_entrypoint_5(arg0, arg2) != 0)
+            {
+                func_80103110(arg0, 1U);
+                _subaddieDll_entrypoint_4(arg0, 1U);
+                func_80102424(arg0, 6);
+            }
+            else
+            {
+                func_808006C4_chmrsicecube(arg0);
             }
             break;
         case 0x52:
-            _gcdialogcamera_entrypoint_3(&D_80800A2C_chmrsicecube, *(s32 *) &actor->scale);
+            _gcdialogcamera_entrypoint_3(D_80800A2C_chmrsicecube, arg0->scale);
             break;
-        case 0x95:
-            link_data = actor_getAdditionalMem(actor, 0);
-            found = func_80800508_chmrsicecube(actor);
-            if (found)
-                _subaddielink_entrypoint_1(link_data, found);
-            else if (actor->actorData[4] || !_glcutDll_entrypoint_20())
-                actor_mark_delete(actor);
+        case EVENT_95_ACTOR_SPAWNED:
+            sp20 = actor_getAdditionalMem(arg0, 0U);
+            temp_v0 = func_80800508_chmrsicecube(arg0);
+            if (temp_v0 != 0)
+            {
+                _subaddielink_entrypoint_1(sp20, temp_v0);
+            }
+            else if ((arg0->actorData[4] != 0) || (_glcutDll_entrypoint_20() == 0))
+            {
+                actor_mark_delete(arg0);
+            }
             break;
         default:
             return 0;
@@ -177,201 +191,142 @@ s32 func_80800260_chmrsicecube(Actor *actor, s32 msg, MrsIceCubeMessage36 data)
     return 1;
 }
 
-void func_808003BC_chmrsicecube(Actor *actor, f32 *pos)
+void func_808003BC_chmrsicecube(Actor* arg0, void* arg1)
 {
-    Actor *trapped;
+    Actor* temp_v0;
 
-    if (func_800E3E8C(actor->position, func_80103FB8(actor))) {
-        trapped = _subaddielink_entrypoint_4(actor_getAdditionalMem(actor, 0));
-        if (trapped != NULL) {
-            func_8010A764(trapped, pos);
+    if (func_800E3E8C(arg0->position, func_80103FB8(arg0)) != 0)
+    {
+        temp_v0 = _subaddielink_entrypoint_4(actor_getAdditionalMem(arg0, 0U));
+        if (temp_v0 != 0)
+        {
+            func_8010A764(temp_v0, arg1);
         }
-        func_800DF744(3, actor->unk64_19);
-        func_80101870(actor, pos);
+        func_800DF744(3, arg0->unk64_19);
+        func_80101870(arg0, arg1);
     }
 }
 
-s32 func_8080043C_chmrsicecube(u8 *actor, s32 kind, s32 out_pos)
+Actor* func_8080043C_chmrsicecube(Actor* arg0, s32 arg1, f32* arg2)
 {
-    s32 found = _subaddiefind_entrypoint_0(actor + 4, kind, -1, 0);
-    if (found) {
-        ml_vec3f_copy(out_pos, found + 4);
+    Actor* temp_v0;
+
+    temp_v0 = _subaddiefind_entrypoint_0(arg0->position, arg1, -1, 0);
+    if (temp_v0 != NULL)
+    {
+        ml_vec3f_copy(arg2, temp_v0->position);
     }
-    return found;
+    return temp_v0;
 }
 
-s32 func_8080048C_chmrsicecube(s32 actor, s32 kind, s32 out_pos)
+Actor* func_8080048C_chmrsicecube(Actor* arg0, s32 arg1, f32* arg2)
 {
-    s32 search;
-    s32 found;
+    u32* temp_v0;
+    Actor* var_v1;
 
-    D_80800A3C_chmrsicecube = kind;
-    search = _gccubesearch_entrypoint_6(&D_80800A3C_chmrsicecube, actor + 4);
-    if (search == 0) {
-        return 0;
+    D_80800A3C_chmrsicecube = arg1;
+    temp_v0 = _gccubesearch_entrypoint_6(&D_80800A3C_chmrsicecube, arg0->position);
+    if (temp_v0 == NULL)
+    {
+        return NULL;
     }
-    found =
-        _subaddiefind_entrypoint_12((u32) *(s32 *) ((char *) search + 0x10) >> 0x15, search);
-    if (found != 0) {
-        ml_vec3s_to_vec3f(out_pos, search);
+    var_v1 = _subaddiefind_entrypoint_12(temp_v0[4] >> 21);
+    if (var_v1 != NULL)
+    {
+        ml_vec3s_to_vec3f(arg2, temp_v0);
     }
-    return found;
+    return var_v1;
 }
 
-// Finds the actor to encase (by kind or cube search) and links it to the cube.
-Unk80132ED0 *func_80800508_chmrsicecube(actor)
-Actor *actor;
+Unk80132ED0* func_80800508_chmrsicecube(Actor* arg0)
 {
-    s32 variant;
-    Actor *target;
-    f32 target_pos[3];
-    u8 *link_data;
+    u32 temp_s0;
+    Actor* var_v0;
+    f32 sp2C[3];
+    MRSICECUBEStruct* sp28;
 
-    variant = actor->actorData[4];
-    link_data = actor_getAdditionalMem(actor, 0);
-    if (*(u16 *) ((u8 *) &D_80800910_chmrsicecube + variant * 4) == 0x1F4) {
-        target = func_8080043C_chmrsicecube(
-            actor, *(u16 *) ((u8 *) &D_80800910_chmrsicecube + variant * 4), target_pos);
-    } else {
-        target = (Actor *) func_8080048C_chmrsicecube(
-            (s32) actor, *(u16 *) ((u8 *) &D_80800910_chmrsicecube + variant * 4), (s32) target_pos);
+    temp_s0 = arg0->actorData[4];
+    sp28 = actor_getAdditionalMem(arg0, 0U);
+    if (D_80800910_chmrsicecube[temp_s0][0] == PROP_1F4_JINJO_REAL)
+    {
+        var_v0 = func_8080043C_chmrsicecube(arg0, D_80800910_chmrsicecube[temp_s0][0], sp2C);
     }
-    if (target && ml_vec3f_distance_sq(target_pos, actor->position) < 40000.0f) {
-        *(u32 *) (link_data + 8) = ((IceCubeFlags31 *) target)->unk_74_a;
-        actor_disableCollision(target);
-        func_8010A624(target);
-        func_80102190(target, 1);
-        func_80103110(target, 0);
-        target->unk64_24 = 0;
-        target->unk64_16 = 0;
-        ((IceCubeFlags31 *) target)->unk_74_a = 0;
-        func_8080066C_chmrsicecube((f32 *) actor, target->position);
-        if (((IceCubeFlags31 *) target)->unk_74_b) {
-            func_80103014(target);
+    else
+    {
+        var_v0 = func_8080048C_chmrsicecube(arg0, D_80800910_chmrsicecube[temp_s0][0], sp2C);
+    }
+    if ((var_v0 != NULL) && (ml_vec3f_distance_sq(&sp2C, arg0->position) < 40000.0f))
+    {
+        sp28->unk8 = var_v0->unk74_20;
+        actor_disableCollision(var_v0);
+        func_8010A624(var_v0);
+        func_80102190(var_v0, 1);
+        func_80103110(var_v0, 0U);
+        var_v0->unk64_24 = 0;
+        var_v0->unk64_16 = 0;
+        var_v0->unk74_20 = 0;
+        func_8080066C_chmrsicecube(arg0, var_v0->position);
+        if (var_v0->unk74_5)
+        {
+            func_80103014(var_v0);
         }
-        return target->unk0;
+        return var_v0->unk0;
     }
-    return 0;
+    return NULL;
 }
 
-void func_80800634_chmrsicecube(s32 actor)
+void func_80800634_chmrsicecube(Actor* arg0)
 {
-    s32 unk_0;
-    unk_0 = 4;
-    _subaddiedialog_entrypoint_8(actor, actor + 4, &D_80800A44_chmrsicecube,
-                                 &D_808008F0_chmrsicecube, unk_0);
+    _subaddiedialog_entrypoint_8(arg0, arg0->position, &D_80800A44_chmrsicecube, &D_808008F0_chmrsicecube, 4);
 }
 
-int func_8080066C_chmrsicecube(f32 cube[3], f32 out_pos[3])
+void func_8080066C_chmrsicecube(Actor* arg0, f32* arg1)
 {
-    ml_vec3f_copy(out_pos, &cube[1]);
-    out_pos[1] += cube[14] * 100.0f;
+    ml_vec3f_copy(arg1, arg0->position);
+    arg1[1] += arg0->scale * 100.0f;
 }
 
-// Releases the trapped actor; variant 0 (Mildred) sets flag 0x378.
-void func_808006C4_chmrsicecube(actor) Actor *actor;
+void func_808006C4_chmrsicecube(Actor* arg0)
 {
-    u8 *link_data = (u8 *) actor_getAdditionalMem(actor, 0);
-    Actor *trapped = (Actor *) _subaddielink_entrypoint_4(link_data);
-    s32 variant = actor->actorData[4];
+    MRSICECUBEStruct* sp2C;
+    Actor* temp_s0;
+    s32 temp_v1;
 
-    if (variant == 0) {
-        _subaddiedialog_entrypoint_11(actor->unk0, 0x12D3, 0x44, 0, 0xA7);
-        _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80800A54_chmrsicecube);
-        flag_setValueTrue(0x378);
+    sp2C = actor_getAdditionalMem(arg0, 0U);
+    temp_s0 = _subaddielink_entrypoint_4(sp2C);
+    temp_v1 = arg0->actorData[4];
+    if (!temp_v1)
+    {
+        _subaddiedialog_entrypoint_11(arg0->unk0, 0x12D3U, 0x44U, NULL, 0xA7U);
+        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800A54_chmrsicecube);
+        flag_setValueTrue(FLAG_378_PHYSICAL_HFP_KilledMildred);
     }
-    if (trapped != NULL) {
-        _subaddielink_entrypoint_0(link_data);
-        actor_enableCollision(trapped);
-        func_8010A654(trapped, func_80102F74(trapped, 0x800));
-        func_80102190(trapped, 0);
-        func_80103110(trapped, func_80102F74(trapped, 0x80000800) == 0);
-        trapped->unk64_24 = func_80102F74(trapped, 0x80000001);
-        trapped->unk64_16 = 1;
-        ((MrsIceCubeFlags36 *) trapped)->unk_74_a = *(u32 *) (link_data + 8);
-        _chbounce_entrypoint_5(
-            *(u16 *) ((u8 *) D_80800912_chmrsicecube + actor->actorData[4] * 4), trapped);
+    if (temp_s0 != 0)
+    {
+        _subaddielink_entrypoint_0(sp2C);
+        actor_enableCollision(temp_s0);
+        func_8010A654(temp_s0, func_80102F74(temp_s0, 0x800));
+        func_80102190(temp_s0, 0);
+        func_80103110(temp_s0, func_80102F74(temp_s0, 0x80000800) == 0);
+        temp_s0->unk64_24 = func_80102F74(temp_s0, 0x80000001);
+        temp_s0->unk64_16 = 1;
+        temp_s0->unk74_20 = sp2C->unk8;
+        _chbounce_entrypoint_5(D_80800910_chmrsicecube[arg0->actorData[4]][1], temp_s0);
     }
-    func_80800818_chmrsicecube(actor);
-    actor_mark_delete(actor);
+    func_80800818_chmrsicecube(arg0);
+    actor_mark_delete(arg0);
 }
 
-// Shatter effect: particles and sound.
-void func_80800818_chmrsicecube(actor) Actor *actor;
+void func_80800818_chmrsicecube(Actor* arg0)
 {
-    f32 center[3];
-    func_8080066C_chmrsicecube(actor, center);
-    func_800BBCB8(center, actor->position, actor->scale, 0xC, (s32 *) D_80800A74_chmrsicecube);
-    _subaddieaudioquick_entrypoint_2(actor, center, D_80800A64_chmrsicecube);
-    func_801094E0(center, actor->scale * 3.0f);
-}
+    f32 sp2C[3];
 
-int func_80800898_chmrsicecube(s32 actor)
+    func_8080066C_chmrsicecube(arg0, sp2C);
+    func_800BBCB8(sp2C, arg0->position, arg0->scale, 0xC, &D_80800A74_chmrsicecube);
+    _subaddieaudioquick_entrypoint_2(arg0, &sp2C, &D_80800A64_chmrsicecube);
+    func_801094E0(sp2C, arg0->scale * 3.0f);
+}
+void func_80800898_chmrsicecube(Actor* arg0)
 {
-    s32 pos;
-    pos = actor + 4;
-    _subaddieaudioquick_entrypoint_3(actor, pos, &D_80800AB8_chmrsicecube, 0x3DCCCCCD);
+    _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_80800AB8_chmrsicecube, 0.1f);
 }
-
-extern void func_80105834();
-extern void func_80108ED0();
-extern void func_80107C2C();
-s32 D_808008F0_chmrsicecube[8] = {0x401, 0x126C0100, 0x601,    0x126D0200,
-                                  0x200, 0x12D80100, -0x12001, 0x120B0300};
-s32 D_80800910_chmrsicecube[17] = {0x1F4001E, 0x2290003, 0x136001E, 0x4A60006, 0x1C90015, 0x1CA0016,
-                                   0x1CB0016, 0x1CC0017, 0x1CE0016, 0x1CF0016, 0x1D7001E, 0x2110006,
-                                   0x19C0000, 0x1D8001E, 0x1E90006, 0x2100001, 0x2B00001};
-u32 D_80800954_chmrsicecube[18] = {0x0,        0x0,        0x3FA66666, 0x4A80044,  0x3FA66666,
-                                   0x4A80044,  0x3FA66666, 0x4A80002,  0x3FA66666, 0x4A90001,
-                                   0x3FA66666, 0x4A80092,  0x3FA66666, 0x4A80044,  0x3FA66666,
-                                   0x4A80002,  0x3FA66666, 0x4A90001};
-int D_8080099C_chmrsicecube[18] = {0xA703E1,
-                                   0x9160002,
-                                   (u32) &D_80800954_chmrsicecube,
-                                   (u32) func_808000BC_chmrsicecube,
-                                   (u32) func_80105834,
-                                   (u32) func_808003BC_chmrsicecube,
-                                   0x3E80000,
-                                   0x0,
-                                   0x0,
-                                   0x920,
-                                   0x0,
-                                   (u32) func_80108ED0,
-                                   0xC0000,
-                                   (u32) func_80800018_chmrsicecube,
-                                   (u32) func_80107C2C,
-                                   -0x7F7F9BFE,
-                                   (u32) func_80800260_chmrsicecube,
-                                   0x0};
-int D_808009E4_chmrsicecube[18] = {0xA803E2,
-                                   0x7AC0001,
-                                   0x0,
-                                   (u32) func_808000BC_chmrsicecube,
-                                   (u32) func_80105834,
-                                   (u32) func_808003BC_chmrsicecube,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x880,
-                                   0x0,
-                                   (u32) func_80108ED0,
-                                   0xC0000,
-                                   (u32) func_80800018_chmrsicecube,
-                                   (u32) func_80107C2C,
-                                   -0x7F7FD800,
-                                   (u32) func_80800260_chmrsicecube,
-                                   0x0};
-s32 D_80800A2C_chmrsicecube[4] = {0x43F00000, 0x43960000, 0x438E0000, 0x42F00000};
-s32 D_80800A3C_chmrsicecube = -0x1;
-static u32 D_80800A3C_chmrsicecube_rest[1] = {0xFFFFFFFF};
-s32 D_80800A44_chmrsicecube[4] = {0x1C50000, 0x25800A7, 0xC, 0x300};
-s32 D_80800A54_chmrsicecube[4] = {0x130498, 0x18000A, 0x1A60020, 0x0};
-u8 D_80800A64_chmrsicecube[16] = {0x0, 0x13, 0x4, 0x8D, 0x0, 0x18, 0x0, 0xD,
-                                  0x1, 0x33, 0x1, 0x4C, 0x0, 0x0,  0x0, 0x0};
-u8 D_80800A74_chmrsicecube[68] = {
-    0x0, 0x1D, 0x7, 0x5E, 0x0,  0x16, 0x15, 0x86, 0x0, 0x2B, 0x2, 0x80, 0x3, 0x0,
-    0x0, 0x27, 0x0, 0xC8, 0x0,  0xC8, 0x1,  0x90, 0x1, 0x90, 0x0, 0x2D, 0x1, 0xF4,
-    0x2, 0x58, 0x0, 0x1B, 0xFC, 0x18, 0xFC, 0xE0, 0x0, 0x22, 0x2, 0x80, 0x4, 0x0,
-    0x1, 0x0,  0x1, 0x80, 0x0,  0x15, 0x0,  0x0,  0x0, 0xCC, 0x0, 0xE,  0x0, 0x50,
-    0x0, 0x78, 0x0, 0x7,  0x0,  0x2,  0x0,  0x4,  0x0, 0x66, 0x0, 0x0};
-int D_80800AB8_chmrsicecube[6] = {0x13047F, 0xD00F3, 0x10C0000, 0x0, 0x0, 0x0};

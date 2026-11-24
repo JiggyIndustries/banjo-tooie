@@ -1,116 +1,89 @@
-// Probably the electrified gate of Area 51 in Witchyworld's Space Zone: touching it shocks
-// the player unless protected; an explosion blows it up and sets a flag.
-#include "common.h"
+#include "ch/area51gate.h"
 
-extern int D_80800290_charea51gate[];
-extern void func_800EC398(void *, f32 *);
-extern int D_808002D8_charea51gate[];
 typedef struct {
-    u8 pad[0x7C];
-    u32 pad7C : 19;
-    u32 flag : 1;
-    u32 rest : 12;
-} GateState;
-extern void _chelectricfence_entrypoint_2();
-extern int rand_percentChance(f32);
-void func_80800228_charea51gate();
+    /* 0x18 */ f32 unk0[3];
+    /* 0x24 */ f32 padC;
+    /* 0x28 */ f32 unk10[3];
+} Area51GateData;
 
-int *charea51gate_entrypoint_0()
+#define GATE_DATA(a) ((Area51GateData*)((a)->actorData))
+
+void func_80800228_charea51gate(Actor* arg0);
+
+void func_80800054_charea51gate(Actor* arg0);
+void func_8080000C_charea51gate(Actor* arg0);
+s32 func_808000A0_charea51gate(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800290_charea51gate = {679, 834, 0x780, 1, NULL, func_80800054_charea51gate, func_80105834, func_80101870,
+    0x1770, 0, 0.0f, 0xA7, 0, {{0, 3072}}, NULL, func_80108ED0, 0, 0, func_8080000C_charea51gate,
+    func_80107C2C, {{-32768, 9216}}, func_808000A0_charea51gate, 0, 0};
+s32 D_808002D8_charea51gate[6] = {0x1304C8, 0xA00E6, 0x180000, 0, 0, 0};
+
+ActorData* charea51gate_entrypoint_0()
 {
     return &D_80800290_charea51gate;
 }
-
-int func_8080000C_charea51gate(f32 obj[3])
+void func_8080000C_charea51gate(Actor* arg0)
 {
-    f32 *pos;
-    pos = &obj[0];
-    func_80104004(obj, &obj[6], &obj[10]);
-    do {
-        obj[12] = obj[8] + 40.0f;
-        func_8010A800(pos, 2);
-    } while (0);
+    func_80104004(arg0, GATE_DATA(arg0)->unk0, GATE_DATA(arg0)->unk10);
+    GATE_DATA(arg0)->unk10[2] = GATE_DATA(arg0)->unk0[2] + 40.0f;
+    func_8010A800(arg0, 2);
 }
 
-void func_80800054_charea51gate(GateState *gate)
+void func_80800054_charea51gate(Actor* arg0)
 {
-    if (gate->flag && rand_percentChance(0.15f)) {
-        _chelectricfence_entrypoint_2(gate, (u8 *) gate + 0x18, (u8 *) gate + 0x28);
+    if (arg0->unk7C_12 && rand_percentChance(0.15f)) {
+        _chelectricfence_entrypoint_2(arg0, GATE_DATA(arg0)->unk0, GATE_DATA(arg0)->unk10);
     }
 }
 
-// Message 0x3E: touched, shocks the player unless protected. 0x90: explosion.
-s32 func_808000A0_charea51gate(Actor *actor, s32 msg, void *data)
+s32 func_808000A0_charea51gate(Actor* arg0, s32 msg, s32 arg2)
 {
-    u8 *hit;
-    f32 shock_pos[3];
-    s32 do_shock;
-    s32 unk_3;
-    s32 local_4;
-    s32 local_5;
+    Unk80132ED0* other;
+    f32 pos[3];
+    s32 zap;
+    s32 cond;
+
     switch (msg) {
-        case 0x3E:
-            do_shock = 1;
-            hit = *(void **) &data;
-            func_800EC398(hit, shock_pos);
-            if ((*(u32 *) (hit + 0x24) >> 22) == 0) {
-                if (!character_includedInTransformMask((u32) *(u16 *) (hit + 0x1A) >> 5, 0x8000))
-                    func_800F79DC((u32) *(u16 *) (hit + 0x1A) >> 5, 5, actor->unk0, hit);
-                else
-                    do_shock = func_8001210C(3) == 0;
+        case EVENT_3E_ACTOR_TOUCHED:
+            other = *(Unk80132ED0**)&arg2;
+            zap = TRUE;
+            func_800EC398(other, pos);
+            if (other->unk24_22 == 0) {
+                if (!character_includedInTransformMask(other->unk18_5, ALLOW_VAN)) {
+                    func_800F79DC(other->unk18_5, 5, arg0->unk0);
+                } else {
+                    zap = !func_8001210C(3);
+                }
             }
-            if (do_shock)
-                _chelectricfence_entrypoint_1(actor, shock_pos);
-            return 1;
+            if (zap) {
+                _chelectricfence_entrypoint_1(arg0, pos);
+            }
+            return TRUE;
         case 0x40:
-            _chexploder_entrypoint_4(actor, (u8 *) *(void **) *(void **) &data + 4, 2);
+            _chexploder_entrypoint_4(arg0, &((Unk80132ED0*)arg2)->unk0->unk4, 2);
             break;
         case 0x90:
-            func_80800228_charea51gate(actor);
+            func_80800228_charea51gate(arg0);
             break;
-        case 0x95:
-            unk_3 = func_800F6438(character_getActiveIndex()) != 0;
-            if (unk_3)
-                unk_3 = character_includedInTransformMask(character_getActiveIndex(), 0x8000) == 0;
-            if (unk_3)
-                func_80109EF4(actor, 1);
-            else
-                func_80109F08(actor, 1);
+        case EVENT_95_ACTOR_SPAWNED:
+            cond = func_800F6438(character_getActiveIndex()) && !character_includedInTransformMask(character_getActiveIndex(), ALLOW_VAN);
+            if (cond) {
+                func_80109EF4(arg0, 1);
+            } else {
+                func_80109F08(arg0, 1);
+            }
             break;
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-// Explosion: blows up the gate and sets flag 0xA7.
-void func_80800228_charea51gate(actor) s32 actor;
+void func_80800228_charea51gate(Actor* arg0)
 {
     _chexploder_entrypoint_12(func_80106790(func_80101080()), 0x3C);
-    _subaddieaudioquick_entrypoint_2(actor, actor + 4, &D_808002D8_charea51gate);
-    actor_mark_delete(actor);
-    flag_setValueTrue(0xA7);
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808002D8_charea51gate);
+    actor_mark_delete(arg0);
+    flag_setValueTrue(FLAG_0A7_UNK);
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-int D_80800290_charea51gate[18] = {0x2A70342,
-                                   0x7800001,
-                                   0x0,
-                                   (u32) func_80800054_charea51gate,
-                                   (u32) func_80105834,
-                                   (u32) func_80101870,
-                                   0x17700000,
-                                   0x0,
-                                   0xA70000,
-                                   0xC00,
-                                   0x0,
-                                   (u32) func_80108ED0,
-                                   0x0,
-                                   (u32) func_8080000C_charea51gate,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFDC00,
-                                   (u32) func_808000A0_charea51gate,
-                                   0x0};
-int D_808002D8_charea51gate[6] = {0x1304C8, 0xA00E6, 0x180000, 0x0, 0x0, 0x0};

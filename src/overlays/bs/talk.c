@@ -1,70 +1,59 @@
-// Player "talk" state: stop, face the conversation partner, idle until the dialog ends.
-#include "common.h"
+#include "bs/talk.h"
 
-void baphysics_set_target_horizontal_velocity(s32, f32);
-extern void bs_setState();
-extern s32 D_80800170_bstalk[];
+s32 D_80800170_bstalk[4] = {(s32)_bstalk_entrypoint_2, (s32)_bstalk_entrypoint_0, (s32)_bstalk_entrypoint_1,
+    (s32)_bstalk_entrypoint_4};
 
-// Enter: stop, face the conversation partner, play idle animation.
-void bstalk_entrypoint_0(u8 *player)
+void bstalk_entrypoint_0(PlayerState* self)
 {
-    s32 anim_ctrl;
-    s32 yaw;
-    f32 player_pos[3];
-    f32 target_pos[3];
+    AnimCtrl* sp3C;
+    f32 sp38;
+    f32 sp2C[3];
+    f32 sp20[3];
 
-    anim_ctrl = baanim_getAnimCtrlPtr();
-    anctrl_reset(anim_ctrl);
-    func_800A0110(player, anim_ctrl);
-    anctrl_setPlaybackType(anim_ctrl, 2);
-    anctrl_start(anim_ctrl);
-    player_getCoords(player, player_pos);
-    func_800A33A0(player, target_pos);
-    func_800F1E6C(player_pos, target_pos, &yaw);
-    yaw_setIdeal(player, yaw);
-    func_8008CA4C(player, 1);
-    yaw_setUpdateType(player, 1);
-    func_8009D2D8(player, 3);
-    baphysics_set_type(player, 2);
-    baphysics_set_target_horizontal_velocity(player, 0.0f);
-    *(s32 *) ((s8 *) player + 0x15C) = 1;
+    sp3C = baanim_getAnimCtrlPtr(self);
+    anctrl_reset(sp3C);
+    func_800A0110(self, sp3C);
+    anctrl_setPlaybackType(sp3C, 2);
+    anctrl_start(sp3C);
+    player_getCoords(self, sp2C);
+    func_800A33A0(self, sp20);
+    func_800F1E6C(sp2C, sp20, &sp38);
+    yaw_setIdeal(self, sp38);
+    func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
+    yaw_setUpdateType(self, YAW_TYPE_1_DEFAULT);
+    func_8009D2D8(self, 3);
+    baphysics_set_type(self, BA_PHYSICS_2_NORMAL);
+    baphysics_set_target_horizontal_velocity(self, 0.0f);
+    self->unk15C.word = 1;
 }
 
-// Update: return to the default state once the dialog has ended.
-void bstalk_entrypoint_1(u8 *player)
+void bstalk_entrypoint_1(PlayerState* self)
 {
-    s32 done = 0;
-    if (*(s32 *) (player + 0x15C) == 0) {
-        done = 1;
+    BanjoStateId nextState;
+
+    nextState = BS_STATE_0_INVALID;
+    if (self->unk15C.word == 0)
+    {
+        nextState = BS_STATE_1_IDLE;
     }
-    *(s32 *) (player + 0x15C) = 0;
-    bs_setState(player, done);
+    self->unk15C.word = 0;
+    bs_setState(self, nextState);
 }
 
-void bstalk_entrypoint_2(s32 unk_0)
+void bstalk_entrypoint_2(s32 arg0) {}
+
+s32 bstalk_entrypoint_3(s32 arg0) 
 {
+    return D_80800170_bstalk[arg0];
 }
 
-int bstalk_entrypoint_3(s32 player)
+void bstalk_entrypoint_4(PlayerState* self)
 {
-    return D_80800170_bstalk[player];
-}
-
-// Interrupt: 8 = dialog ended.
-void bstalk_entrypoint_4(u8 *player)
-{
-    if (func_8009E6EC() == 8) {
-        *(s32 *) ((s8 *) player + 0x15C) = 1;
-        func_8009E830(player, 2);
+    if (func_8009E6EC(self) == 8)
+    {
+        self->unk15C.word = 1;
+        func_8009E830(self, 2);
         return;
     }
-    func_80099B94(player);
+    func_80099B94(self);
 }
-
-// TU-NOTE: the overlay .data table is defined here so IDO schedules the functions as in the original; values come from the ROM.
-extern void _bstalk_entrypoint_2();
-extern void _bstalk_entrypoint_0();
-extern void _bstalk_entrypoint_1();
-extern void _bstalk_entrypoint_4();
-s32 D_80800170_bstalk[4] = {(u32) _bstalk_entrypoint_2, (u32) _bstalk_entrypoint_0,
-                            (u32) _bstalk_entrypoint_1, (u32) _bstalk_entrypoint_4};

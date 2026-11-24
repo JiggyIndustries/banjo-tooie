@@ -1,161 +1,144 @@
-// Most likely the crate that holds the Saucer of Peril: it is pushed along, waits at a door, flies
-// into Witchyworld and opens at the ride site, which makes the saucer appear. It also talks.
+#include "ch/flysaucercrate.h"
 
-#include "common.h"
+void func_80800904_chflysaucercrate(Actor* arg0);
+void func_80800A2C_chflysaucercrate(Actor* arg0);
 
-// TU-NOTE: data tables below are defined in this TU after the code.
-extern int D_80800D78_chflysaucercrate[];
-typedef struct {
-    s32 f0;
-    s32 f4;
-    u8 pad[0x6C];
-    u8 pad74 : 1;
-    u8 flag : 1;
-    u8 rest : 6;
-} FarmerState;
-extern s32 _subaddiedialog_entrypoint_11(s32, s32, s32, void *, s32);
-extern u8 func_800C4350();
-extern void func_800C31DC(u8, f32);
-extern u8 D_80800DD0_chflysaucercrate[];
-extern u8 D_80800CF0_chflysaucercrate[];
-extern s32 D_80800DC0_chflysaucercrate[];
 typedef struct {
     u8 pad_0[0x72];
     u16 st : 6;
     u16 rest : 10;
 } FSCState;
-extern u8 D_80800D00_chflysaucercrate[];
-extern u8 D_80800DE4_chflysaucercrate[];
-extern u8 D_80800D0C_chflysaucercrate[];
-extern u8 D_80800E04_chflysaucercrate[];
-extern f32 time_getDelta(void);
-extern s32 func_80101E14(Actor *, f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_8008FAC8(f32 *, f32, f32, f32);
-extern s32 _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
-extern f32 rand_f(void);
-extern f32 rand_fBounded(f32, f32);
-extern void func_80102B6C(Actor *, f32);
-extern void func_80102B2C(Actor *, f32);
-void func_80800904_chflysaucercrate();
-void func_80800A2C_chflysaucercrate();
 
-int chflysaucercrate_entrypoint_0()
+void func_80800348_chflysaucercrate(Actor *actor);
+void func_80800A88_chflysaucercrate(Actor* arg0);
+s32 func_808000E4_chflysaucercrate(Actor* arg0, s32 msg, s32 arg2);
+
+s32 D_80800CF0_chflysaucercrate[4] = {0x130448, 0x180001, 0x13882710, 0};
+u32 D_80800D00_chflysaucercrate[3] = {0x130448, 0x191770, 0x1F400000};
+u32 D_80800D0C_chflysaucercrate[5] = {0x130447, 0xD00E6, 0x1190018, 0x11388, 0x27100000};
+u32 D_80800D20_chflysaucercrate[22] = {
+    0x0,        0x0,      0x3FC00000, 0x960009, 0x3FC00000, 0x960004, 0x3FC00000, 0x960004,
+    0x3FC00000, 0x960004, 0x3FC00000, 0x960004, 0x3FC00000, 0x960004, 0x3FC00000, 0x960004,
+    0x3FC00000, 0x94004A, 0x3FC00000, 0x940084, 0x3FC00000, 0x940084};
+ActorData D_80800D78_chflysaucercrate = {515, 675, 0x691, 1, D_80800D20_chflysaucercrate, func_80800348_chflysaucercrate,
+    func_80105834, func_80101870, 0x7D0, 0, 3.0f, 0, 0, {{8, 4}}, NULL, NULL, 0,
+    0, func_80800A88_chflysaucercrate, func_80107C2C, {{-32768, 2}}, func_808000E4_chflysaucercrate,
+    0, 0};
+f32 D_80800DC0_chflysaucercrate[4] = {1.6e+02f, 1.8e+02f, 1.8e+02f, 0.0f};
+s16 D_80800DD0_chflysaucercrate[10] = {518, 19, 1248, 22, 12800, 1, 200, 2000, 0, 0};
+u32 D_80800DE4_chflysaucercrate[8] = {0, 0x3DCCCCCD, 0x3E800000, 0x3EC28F5C, 0x3EEB851F, 0x3F2147AE, 0x3F400000, 0xBF800000};
+u32 D_80800E04_chflysaucercrate[19] = {0x3E800000, 0x3E99999A, 0x3EB33333, 0x3ECCCCCD, 0x3EE147AE, 0x3EF33333, 0x3F028F5C,
+    0x3F0F5C29, 0x3F147AE1, 0x3F1EB852, 0x3F28F5C3, 0x3F35C28F, 0x3F428F5C, 0x3F51EB85,
+    0x3F6147AE, 0x3F7AE148, 0xBF800000, 0, 0};
+
+ActorData* chflysaucercrate_entrypoint_0()
 {
-    return (int) &D_80800D78_chflysaucercrate;
+    return &D_80800D78_chflysaucercrate;
 }
-
-// Switch the crate to a new state (state is stored in bits 10-15 of the halfword at 0x72).
-void func_8080000C_chflysaucercrate(actor) u8 *actor;
+void func_8080000C_chflysaucercrate(Actor* arg0, s32 arg1)
 {
-    u32 state; // crate state
-    func_80102424();
-    state = (u16) (state = *(u16 *) (actor + 0x72));
-    state = state >> 0xA;
-    switch (state) {
+    func_80102424(arg0, arg1);
+    switch (arg0->unk70_10) {
         case 4:
-            _subaddieDll_entrypoint_4(actor, 0);
-            return;
+            _subaddieDll_entrypoint_4(arg0, 0);
+            break;
 
         case 3:
-            flag_setValueTrue(0x91);
-            return;
+            flag_setValueTrue(FLAG_091_UNK);
+            break;
 
         case 5:
-            flag_setValueTrue(0x93);
-            _capod_entrypoint_13(*(s32 *) actor, 0, 4, 0x2810);
-            return;
+            flag_setValueTrue(FLAG_093_UNK);
+            _capod_entrypoint_13(arg0->unk0, NULL, 4, 0x2810);
+            break;
 
         case 7:
-            *(f32 *) (actor + 0x54) = 0.0f;
-            *(f32 *) (actor + 0x50) = 0.0f;
-            return;
+            arg0->unk50 = arg0->unk54 = 0.0f;
+            break;
 
         case 8:
-            _subaddieaudioquick_entrypoint_2(actor, actor + 4, &D_80800CF0_chflysaucercrate);
-            flag_setValueTrue(0x94);
-            func_80108B04(actor, 0);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800CF0_chflysaucercrate);
+            flag_setValueTrue(FLAG_094_UNK);
+            func_80108B04(arg0, 0);
+            break;
     }
 }
 
-// Message handler.
-int func_808000E4_chflysaucercrate(Actor *actor, s32 msg, u32 arg)
+s32 func_808000E4_chflysaucercrate(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0xB:
-            switch (arg) {
+            switch (arg2) {
+                case 0:
+                    break;
+
                 case 6:
-                    if (flag_getValue(0x80)) {
+                    if (flag_getValue(FLAG_080_UNK)) {
                         _capod_entrypoint_14();
-                        func_8080000C_chflysaucercrate(actor, 2);
-                        _subaddieDll_entrypoint_4(actor, 1);
-                        if (flag_getValue(0xB3)) {
-                            _glcutDll_entrypoint_6(0xCA, 0x17);
-                            _capod_entrypoint_13(actor->unk0, 0, 2, 0x2810);
-                            return 4;
+                        func_8080000C_chflysaucercrate(arg0, 2);
+                        _subaddieDll_entrypoint_4(arg0, 1);
+                        if (flag_getValue(FLAG_0B3_UNK)) {
+                            _glcutDll_entrypoint_6(MAP_CA_MT_KICKBALL_3, 0x17);
+                            _capod_entrypoint_13(arg0->unk0, NULL, 2, 0x2810);
+                        } else {
+                            _capod_entrypoint_13(arg0->unk0, NULL, 0, 0x2010);
                         }
-                        _capod_entrypoint_13(actor->unk0, 0, 0, 0x2010);
                         return 4;
                     }
                     return 3;
-                case 12:
+
+                case 0xC:
                     if (_glcutDll_entrypoint_19(0x23)) {
                         _glcutDll_entrypoint_17();
                     }
-                    func_8080000C_chflysaucercrate(actor, 9);
-                    return 3;
+                    func_8080000C_chflysaucercrate(arg0, 9);
+                    break;
+
                 case 4:
                     _glcutDll_entrypoint_17();
-                    return 3;
-                case 2:
-                    _glcutDll_entrypoint_6(0xD6, 0x23);
                     break;
-                case 0:
-                case 1:
-                case 3:
-                case 5:
-                case 7:
-                case 8:
-                case 9:
-                case 10:
-                case 11:
+
+                case 2:
+                    _glcutDll_entrypoint_6(MAP_D6_WW_WITCHYWORLD, 0x23);
                     break;
             }
             return 3;
-        case 0x2E:
-            actor->unk74_30 = 0;
+
+        case EVENT_2E_ACTOR_DIALOG_ENDED:
+            arg0->unk74_30 = FALSE;
             break;
+
         case 0x3D:
-            if (arg == 1) {
-                actor_mark_delete(actor);
+            if (arg2 == 1) {
+                actor_mark_delete(arg0);
             }
-            func_801084B0(0x2A2, &actor);
+            func_801084B0(0x2A2, &arg0);
             break;
+
         case 0x52:
-            _gcdialogcamera_entrypoint_3(&D_80800DC0_chflysaucercrate,
-                                         *(s32 *) ((u8 *) actor + 0x38));
+            _gcdialogcamera_entrypoint_3(D_80800DC0_chflysaucercrate, arg0->scale);
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-// Start a dialog.
-void func_8080028C_chflysaucercrate(FarmerState *actor, s32 dialog_id, s32 flags)
+void func_8080028C_chflysaucercrate(Actor* arg0, s32 arg1, s32 arg2)
 {
-    flags |= 4;
-    _subaddiedialog_entrypoint_11(actor->f0, dialog_id, flags, &actor->f4, 0x41);
-    actor->flag = 1;
+    arg2 |= 4;
+    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x41);
+    arg0->unk74_30 = TRUE;
 }
 
-void func_808002D8_chflysaucercrate(Actor *actor, f32 param_1)
+void func_808002D8_chflysaucercrate(Actor* arg0, f32 arg1)
 {
-    if (actor->unk5F == 0) {
-        actor->unk5F = func_800C4350(0, actor->position, D_80800DD0_chflysaucercrate);
+    if (arg0->unk5F == 0) {
+        arg0->unk5F = func_800C4350(0, arg0->position, D_80800DD0_chflysaucercrate);
     } else {
-        func_800C31DC(actor->unk5F, param_1);
-        func_800C4350(actor->unk5F, actor->position, NULL);
+        func_800C31DC(arg0->unk5F, arg1);
+        func_800C4350(arg0->unk5F, arg0->position, NULL);
     }
 }
 
@@ -268,119 +251,69 @@ void func_80800348_chflysaucercrate(Actor *actor)
     }
 }
 
-void func_80800904_chflysaucercrate(actor) Actor *actor;
+void func_80800904_chflysaucercrate(Actor* arg0)
 {
     if (rand_f() < 0.2f) {
-        actor->unk50 = rand_fBounded(-10.0f, 10.0f);
+        arg0->unk50 = rand_fBounded(-10.0f, 10.0f);
     }
-    func_80102B6C(actor, 1.0f);
+    func_80102B6C(arg0, 1.0f);
     if (rand_f() < 0.2f) {
-        actor->unk54 = rand_fBounded(-10.0f, 10.0f);
+        arg0->unk54 = rand_fBounded(-10.0f, 10.0f);
     }
-    func_80102B2C(actor, 1.0f);
-    if (actor->rotation[2] < 10.0f) {
-        actor->rotation[2] += rand_fBounded(0.0f, 2.0f);
+    func_80102B2C(arg0, 1.0f);
+    if (arg0->rotation[2] < 10.0f) {
+        arg0->rotation[2] += rand_fBounded(0.0f, 2.0f);
     }
-    if (actor->rotation[2] > -10.0f) {
-        actor->rotation[2] += rand_fBounded(-2.0f, 0.0f);
+    if (arg0->rotation[2] > -10.0f) {
+        arg0->rotation[2] += rand_fBounded(-2.0f, 0.0f);
     }
 }
 
-void func_80800A2C_chflysaucercrate(actor) void *actor;
+void func_80800A2C_chflysaucercrate(Actor* arg0)
 {
-    func_80102B2C(actor, 4.0f);
-    func_80102B6C(actor, 4.0f);
-    if (*(float *) ((char *) actor + 0x4c) != 0.0f) {
-        *(float *) ((char *) actor + 0x4c) *= 0.8f;
+    func_80102B2C(arg0, 4.0f);
+    func_80102B6C(arg0, 4.0f);
+    if (arg0->rotation[2] != 0.0f) {
+        arg0->rotation[2] *= 0.8f;
     }
 }
 
-// Init: pick the starting state from the map and story flags.
-void func_80800A88_chflysaucercrate(Actor *actor)
+void func_80800A88_chflysaucercrate(Actor* arg0)
 {
-    s32 map_id;
+    arg0->scale = 1.25f;
+    switch (map_getCurrent()) {
+        case MAP_CA_MT_KICKBALL_3:
+            if (flag_getValue(FLAG_093_UNK)) {
+                actor_mark_delete(arg0);
+            } else if (flag_getValue(FLAG_091_UNK)) {
+                arg0->position[0] = 4750.0f;
+                arg0->position[1] = 525.0f;
+                if (flag_getValue(FLAG_0B3_UNK)) {
+                    func_8080000C_chflysaucercrate(arg0, 5);
+                } else {
+                    func_8080000C_chflysaucercrate(arg0, 4);
+                }
+            }
+            break;
 
-    *(f32 *) ((char *) actor + 0x38) = 1.25f;
-    map_id = map_getCurrent();
-    switch (map_id) {
-        case 0xCA:
-            if (flag_getValue(0x93) != 0) {
-                actor_mark_delete(actor);
-                return;
-            }
-            if (flag_getValue(0x91) != 0) {
-                *(f32 *) ((char *) actor + 4) = 4750.0f;
-                *(f32 *) ((char *) actor + 8) = 525.0f;
-                if (flag_getValue(0xB3) != 0) {
-                    func_8080000C_chflysaucercrate(actor, 5);
-                    return;
+        case MAP_D6_WW_WITCHYWORLD:
+            if (flag_getValue(FLAG_094_UNK)) {
+                actor_mark_delete(arg0);
+                arg0->unk64_16 = FALSE;
+            } else if (_glcutDll_entrypoint_19(0x23) || flag_getValue(FLAG_093_UNK)) {
+                arg0->position[0] = -7800.0f;
+                arg0->position[1] = 1600.0f;
+                arg0->position[2] = -4500.0f;
+                _subaddieDll_entrypoint_4(arg0, 1);
+                func_8080000C_chflysaucercrate(arg0, 6);
+                if (_glcutDll_entrypoint_19(0x23)) {
+                    _capod_entrypoint_13(arg0->unk0, NULL, 0xC, 0x2810);
+                } else {
+                    _capod_entrypoint_13(arg0->unk0, NULL, 0xC, 0x2010);
                 }
-                func_8080000C_chflysaucercrate(actor, 4);
+            } else {
+                actor_mark_delete(arg0);
             }
-            return;
-        case 0xD6:
-            if (flag_getValue(0x94) != 0) {
-                actor_mark_delete(actor);
-                *(u8 *) ((char *) actor + 0x65) &= ~1;
-                return;
-            }
-            if ((_glcutDll_entrypoint_19(0x23) != 0) || (flag_getValue(0x93) != 0)) {
-                *(f32 *) ((char *) actor + 4) = -7800.0f;
-                *(f32 *) ((char *) actor + 8) = 1600.0f;
-                *(f32 *) ((char *) actor + 12) = -4500.0f;
-                _subaddieDll_entrypoint_4(actor, 1);
-                func_8080000C_chflysaucercrate(actor, 6);
-                if (_glcutDll_entrypoint_19(0x23) != 0) {
-                    _capod_entrypoint_13(*(s32 *) ((char *) actor + 0), 0, 0xC, 0x2810);
-                    return;
-                }
-                _capod_entrypoint_13(*(s32 *) ((char *) actor + 0), 0, 0xC, 0x2010);
-                return;
-            }
-            actor_mark_delete(actor);
+            break;
     }
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-u8 D_80800CF0_chflysaucercrate[16] = {0x0,  0x13, 0x4,  0x48, 0x0, 0x18, 0x0, 0x1,
-                                      0x13, 0x88, 0x27, 0x10, 0x0, 0x0,  0x0, 0x0};
-u8 D_80800D00_chflysaucercrate[12] = {0x0,  0x13, 0x4,  0x48, 0x0, 0x19,
-                                      0x17, 0x70, 0x1F, 0x40, 0x0, 0x0};
-u8 D_80800D0C_chflysaucercrate[20] = {0x0, 0x13, 0x4, 0x47, 0x0,  0xD,  0x0,  0xE6, 0x1, 0x19,
-                                      0x0, 0x18, 0x0, 0x1,  0x13, 0x88, 0x27, 0x10, 0x0, 0x0};
-u32 D_80800D20_chflysaucercrate[22] = {
-    0x0,        0x0,      0x3FC00000, 0x960009, 0x3FC00000, 0x960004, 0x3FC00000, 0x960004,
-    0x3FC00000, 0x960004, 0x3FC00000, 0x960004, 0x3FC00000, 0x960004, 0x3FC00000, 0x960004,
-    0x3FC00000, 0x94004A, 0x3FC00000, 0x940084, 0x3FC00000, 0x940084};
-int D_80800D78_chflysaucercrate[18] = {0x20302A3,
-                                       0x6910001,
-                                       (u32) &D_80800D20_chflysaucercrate,
-                                       (u32) func_80800348_chflysaucercrate,
-                                       (u32) func_80105834,
-                                       (u32) func_80101870,
-                                       0x7D00000,
-                                       0x40400000,
-                                       0x0,
-                                       0x80004,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_80800A88_chflysaucercrate,
-                                       (u32) func_80107C2C,
-                                       -0x7FFFFFFE,
-                                       (u32) func_808000E4_chflysaucercrate,
-                                       0x0};
-s32 D_80800DC0_chflysaucercrate[4] = {0x43200000, 0x43340000, 0x43340000, 0x0};
-u8 D_80800DD0_chflysaucercrate[20] = {0x2, 0x6, 0x0, 0x13, 0x4, 0xE0, 0x0, 0x16, 0x32, 0x0,
-                                      0x0, 0x1, 0x0, 0xC8, 0x7, 0xD0, 0x0, 0x0,  0x0,  0x0};
-u8 D_80800DE4_chflysaucercrate[32] = {
-    0x0,  0x0,  0x0,  0x0,  0x3D, 0xCC, 0xCC, 0xCD, 0x3E, 0x80, 0x0, 0x0, 0x3E, 0xC2, 0x8F, 0x5C,
-    0x3E, 0xEB, 0x85, 0x1F, 0x3F, 0x21, 0x47, 0xAE, 0x3F, 0x40, 0x0, 0x0, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80800E04_chflysaucercrate[76] = {
-    0x3E, 0x80, 0x0,  0x0,  0x3E, 0x99, 0x99, 0x9A, 0x3E, 0xB3, 0x33, 0x33, 0x3E, 0xCC, 0xCC, 0xCD,
-    0x3E, 0xE1, 0x47, 0xAE, 0x3E, 0xF3, 0x33, 0x33, 0x3F, 0x2,  0x8F, 0x5C, 0x3F, 0xF,  0x5C, 0x29,
-    0x3F, 0x14, 0x7A, 0xE1, 0x3F, 0x1E, 0xB8, 0x52, 0x3F, 0x28, 0xF5, 0xC3, 0x3F, 0x35, 0xC2, 0x8F,
-    0x3F, 0x42, 0x8F, 0x5C, 0x3F, 0x51, 0xEB, 0x85, 0x3F, 0x61, 0x47, 0xAE, 0x3F, 0x7A, 0xE1, 0x48,
-    0xBF, 0x80, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0};

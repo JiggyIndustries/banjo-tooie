@@ -1,81 +1,7 @@
-// Per-level, per-map default camera settings: caches the current map's entry and offers getters
-// (default zoom, preset index, initial mode, flags) for the player camera controller.
-#include "common.h"
+#include "core2/1E7F3A0.h"
 
-// Default camera settings of one map; terminated by map_id 0.
-typedef struct {
-    s16 map_id;
-    s16 settings[5];
-} local_type;
-// Per-level table entry; terminated by level 0.
-typedef struct {
-    s32 level;
-    local_type *maps;
-} local_table;
-extern local_type D_8011A1B0[];
-extern local_table D_8011A1BC[];
+extern unkD_80127100* D_80127100;
 extern u8 D_8012762C;
-extern s32 map_getCurrent(s32);
-extern u8 *D_80127100;
-
-// Select the current level's table (default D_8011A1B0) and cache the entry for the current map.
-void func_800A5AB0(void)
-{
-    s32 i;
-    s32 unk_0;
-    s32 map_id;
-    local_type *maps;
-    s32 level;
-    level = D_8012762C;
-    maps = D_8011A1B0;
-    for (i = 0; D_8011A1BC[i].level; i++) {
-        if (level == D_8011A1BC[i].level)
-            maps = D_8011A1BC[i].maps;
-    }
-    map_id = map_getCurrent(level);
-    for (i = 0; maps[i].map_id; i++) {
-        if (map_id == maps[i].map_id)
-            break;
-    }
-    D_80127100 = &maps[i];
-}
-
-// Getters for the cached map entry (D_80127100).
-s8 func_800A5B6C(void)
-{
-    return *(s8 *) ((int) D_80127100 + 2);
-}
-
-s32 func_800A5B7C()
-{
-    return ((s8 *) D_80127100)[3];
-}
-
-float func_800A5B8C(void)
-{
-    // Matching: the volatile access is needed for the match.
-    return *(volatile f32 *) ((u8 *) (void *) D_80127100 + 4);
-}
-
-s32 func_800A5B9C()
-{
-    return D_80127100[8];
-}
-
-s32 func_800A5BAC()
-{
-    return D_80127100[9];
-}
-
-s32 func_800A5BBC()
-{
-    return D_80127100[0xA];
-}
-
-s32 func_800A5BCC(void)
-{
-    return D_80127100[0xb];
-}
 
 // TU-NOTE: the .data of this file is defined here in C; values are taken from the ROM.
 u32 D_80119C40[15] = {0x1730505,  0x3D4CCCCD, 0x1000100,  0xAE0505,  0x3D4CCCCD,
@@ -136,24 +62,11 @@ u32 D_8011A0CC[57] = {
     0x3CA3D70A, 0x0,        0x1530707,  0x3CF5C28F, 0x5000001,  0x1570505,  0x3D4CCCCD, 0x1000100,
     0x1560505,  0x3D4CCCCD, 0x1000100,  0x15B0C0A,  0x3CA3D70A, 0x0,        0x120A,     0x0,
     0x0};
-local_type D_8011A1B0[1] = {0x0, 0x120A, 0x0, 0x0, 0x0, 0x0};
-local_table D_8011A1BC[17] = {0x13,     (void *) &D_80119C40,
-                              0x10,     (void *) &D_80119C7C,
-                              0xF,      (void *) &D_80119CD0,
-                              0x12,     (void *) &D_80119D60,
-                              0x14,     (void *) &D_80119DFC,
-                              0x15,     (void *) &D_80119EC8,
-                              0x16,     (void *) &D_80119F7C,
-                              0x17,     (void *) &D_80119FE8,
-                              0x18,     (void *) &D_8011A054,
-                              0x19,     (void *) &D_8011A0A8,
-                              0x1A,     (void *) &D_8011A0CC,
-                              0x0,      0,
-                              0x0,      0,
-                              0x0,      0,
-                              0x0,      (void *) 0x3ECCCCCD,
-                              0xD40002, (void *) 0x3ECCCCCD,
-                              0xD40084, (void *) 0x3ECCCCCD};
+unkD_80127100 D_8011A1B0 = {0, {18, 10}, 0.0f, {0, 0, 0, 0}};
+UNKD_8011A1BC D_8011A1BC[17] = {{19, D_80119C40}, {16, D_80119C7C}, {15, D_80119CD0}, {18, D_80119D60}, {20, D_80119DFC},
+    {21, D_80119EC8}, {22, D_80119F7C}, {23, D_80119FE8}, {24, D_8011A054}, {25,
+    D_8011A0A8}, {26, D_8011A0CC}, {0, NULL}, {0, NULL}, {0, NULL}, {0, (void *)0x3ECCCCCD},
+    {0xD40002, (void *)0x3ECCCCCD}, {0xD40084, (void *)0x3ECCCCCD}};
 static u32 D_8011A1BC_rest[1] = {0xD50002};
 u32 D_8011A248[10] = {0x0,      0x0,        0x0,      0x0,        0x3F000000,
                       0x810002, 0x3F000000, 0x810084, 0x3E800000, 0x820002};
@@ -161,3 +74,54 @@ u32 D_8011A270[28] = {
     0x0, 0x0, 0x0, 0x0, 0x3F000000, 0xD40002, 0x3F000000, 0xD40084, 0x3E800000, 0xD50002,
     0x0, 0x0, 0x0, 0x0, 0x3ECCCCCD, 0x8E004A, 0x3ECCCCCD, 0x8E0004, 0x3ECCCCCD, 0x8E000A,
     0x0, 0x0, 0x0, 0x0, 0x3E99999A, 0x810002, 0x3E99999A, 0x810084};
+
+void func_800A5AB0(void)
+{
+    s32 index;
+    s32 var_a0 = D_8012762C;
+    s32 pad;
+    unkD_80127100* var_a2 = &D_8011A1B0;
+    enum map_e currentMap;
+
+    for (index = 0; D_8011A1BC[index].unk0 != 0; index++)
+    {
+        if (var_a0 == D_8011A1BC[index].unk0)
+        {
+            var_a2 = D_8011A1BC[index].unk4;
+        }
+    }
+    currentMap = map_getCurrent();
+    for (index = 0; var_a2[index].unk0 != 0; index++)
+    {
+        if (currentMap == var_a2[index].unk0)
+        {
+            break;
+        }
+    }
+    D_80127100 = &var_a2[index];
+}
+
+s32 func_800A5B6C(void)
+{
+    return D_80127100->unk2[0];
+}
+s32 func_800A5B7C(void) {
+    return D_80127100->unk2[1];
+}
+
+f32 func_800A5B8C(void) {
+    return D_80127100->unk4;
+}
+
+u8 func_800A5B9C(void) {
+    return D_80127100->unk8[0];
+}
+u8 func_800A5BAC(void) {
+    return D_80127100->unk8[1];
+}
+s32 func_800A5BBC(void) {
+    return D_80127100->unk8[2];
+}
+s32 func_800A5BCC(void) {
+    return D_80127100->unk8[3];
+}

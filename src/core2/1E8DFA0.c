@@ -1,13 +1,12 @@
-// Particle emitter manager and particle simulation: emitter list with new/free/update/draw/defrag,
-// per-particle aging, fading, animation, physics, floor bounce with sound, and particle spawning.
-#include "common.h"
-#include "memory.h"
-#include "core2/1EC8070.h"
-#include "core2/1ECB9F0.h"
-#include "core2/1EB2840.h"
-#include "core2/1EB5980.h"
+#include "core2/1E8DFA0.h"
 
-extern int func_800BEF00(s32, f32 *, f32 *, u32);
+extern unkStruct800BA198** D_80127F10;
+extern f32 D_80127F14;
+extern s16 D_80127F18;
+extern s16 D_80127F1A;
+extern u8 D_80127F1C;
+extern u8 D_80127F1D;
+
 // Particle, 0x3C bytes. Size, lifetime and frame use 8.8 fixed point.
 typedef struct {
     s16 accel[3];        // 0x00
@@ -63,41 +62,25 @@ typedef struct Struct800B4790Emitter {
     f32 damping;         // per-update damping multiplier
 } Struct800B4790Emitter;
 extern s32 _idwater_entrypoint_1(s32);
-extern void func_800C3FC0(s32, f32, s32);
-extern f32 D_80127F14;
-extern u8 D_80127F1C;
-extern s16 D_80127F18;
-extern s32 *D_80127F10;
-extern u8 D_80127F1D;
-extern s16 D_80127F1A;
-void func_800B5450();
 
-// Emitter list lifecycle, per-frame update, draw passes, particle physics and floor bounce.
-// Collision test for a particle moving from probe to pos: raycasts the map, or clamps
-// pos[1] to the emitter's optional height limits. Returns nonzero on a hit.
-int func_800B46B0(s16 *emitter, f32 *particle, f32 *probe, f32 *pos)
+void func_800B4790(Struct800B4790Emitter *emitter);
+
+s32 func_800B46B0(unkStruct800BA198* emitter, unkStruct800BA198Entry* particle, f32 start[3], f32 end[3])
 {
-    f32 hit_pos[3];
+    f32 normal[3];
 
-    // Matching: reassigning this parameter is needed for the match.
-    particle = pos;
-
-    if (emitter[0x56] == -0x8000 && emitter[0x57] == 0x7FFF) {
-        return func_800BEF00(probe, particle, hit_pos,
-                             (*(u16 *) emitter & 0x100) ? 0x420021 : 0x400000);
+    if (emitter->unkAC == -0x8000 && emitter->unkAE == 0x7FFF) {
+        return func_800BEF00(start, end, normal, (emitter->unk0 & 0x100) ? 0x420021 : 0x400000);
     }
-
-    if (emitter[0x57] != 0x7FFF && emitter[0x57] < particle[1]) {
-        particle[1] = emitter[0x57];
-        return 1;
+    if (emitter->unkAE != 0x7FFF && emitter->unkAE < end[1]) {
+        end[1] = emitter->unkAE;
+        return TRUE;
     }
-
-    if (emitter[0x56] != -0x8000 && particle[1] < emitter[0x56]) {
-        particle[1] = emitter[0x56];
-        return 1;
+    if (emitter->unkAC != -0x8000 && end[1] < emitter->unkAC) {
+        end[1] = emitter->unkAC;
+        return TRUE;
     }
-
-    return 0;
+    return FALSE;
 }
 
 // Updates one emitter's particles (age, fade, size, animation, motion, floor bounce)
@@ -277,242 +260,161 @@ void func_800B4790(Struct800B4790Emitter *emitter)
     }
 }
 
-// TU-NOTE: D_80127F10 is the heap array of emitter pointers, D_80127F18 its count.
-// Creates the (empty) emitter array.
-s32 func_800B5028(void)
+void func_800B5028(void)
 {
     D_80127F10 = heap_alloc(0);
     D_80127F18 = 0;
 }
 
-// Frees all emitters and the array.
-// Matching: the line breaks in this function are needed for the match.
 void func_800B5054(void)
 {
     s32 i;
-    s32 offset;
-    i = 0;
-    if (D_80127F18 > 0)
-    {
-        offset = 0; do { func_800BA2C4(*(s32 *) ((char *) D_80127F10 + offset));
-            i += 1;
-            offset += 4;
-        }
-        while (i < D_80127F18);
+
+    for (i = 0; i < D_80127F18; i++) {
+        func_800BA2C4(D_80127F10[i]);
     }
-    heap_free((void *) D_80127F10);
-    D_80127F10 = 0;
+    heap_free(D_80127F10);
+    D_80127F10 = NULL;
     D_80127F18 = 0;
-    D_80127F1D = 0;
+    D_80127F1D = FALSE;
 }
 
-// Per-frame update of all emitters; removes the ones that finished.
 void func_800B50F0(void)
 {
-    s32 offset;
     s32 i;
-    u8 *emitter;
-    u8 *finished;
+    unkStruct800BA198* emitter;
+    unkStruct800BA198* cur;
+
     if (D_80127F14 < time_getDelta()) {
         D_80127F14 = 0.0f;
     } else {
         D_80127F14 -= time_getDelta();
     }
-    if (D_80127F10 != 0) {
-        i = 0;
-        offset = 0;
-        if (D_80127F18 > 0) {
-            do {
-                emitter = *(u8 **) ((u8 *) D_80127F10 + offset);
-                func_800B4790(emitter);
-                if (((*(u8 *) ((char *) emitter + 9) != 0) &&
-                     (*(u8 *) ((char *) emitter + 7) == 2)) &&
-                    (*(s32 *) ((char *) emitter + 0x8C) == *(s32 *) ((char *) emitter + 0x90))) {
-                    *(s8 *) ((char *) emitter + 8) = 1;
-                } else {
-                    *(s8 *) ((char *) emitter + 8) = 0;
-                }
-                i += 1;
-                offset += 4;
-            } while (i < D_80127F18);
+    if (D_80127F10 != NULL) {
+        for (i = 0; i < D_80127F18; i++) {
+            emitter = D_80127F10[i];
+            func_800B4790(emitter);
+            if (emitter->unk9 && emitter->unk7 == 2 && emitter->unk90 == emitter->unk8C) {
+                emitter->unk8 = TRUE;
+            } else {
+                emitter->unk8 = FALSE;
+            }
         }
-        // Matching: this dead load is needed for the match.
-        emitter = *(u8 **) ((u8 *) D_80127F10 + offset);
-        offset = 0;
-        if (D_80127F18 > 0) {
-            do {
-                finished = *(u8 **) ((u8 *) D_80127F10 + offset);
-                if (*(u8 *) ((char *) finished + 8) != 0) {
-                    func_800B5450(finished);
-                } else {
-                    offset += 4;
-                }
-            } while (offset < (D_80127F18 * 4));
+        for (i = 0; i < D_80127F18;) {
+            cur = D_80127F10[i];
+            if (cur->unk8) {
+                func_800B5450((u32)cur);
+            } else {
+                i++;
+            }
         }
     }
 }
 
-void func_800B525C(s32 unk_0)
-{
-    s32 i;
-    s32 emitter;
-    s32 unk_1;
-    s32 unk_2;
-    i = 0;
-    while (i < D_80127F18) {
-        emitter = ((s32 *) D_80127F10)[i];
-        // Matching: `| 0` is needed for the match.
-        unk_1 = unk_0 | 0;
-        unk_2 = 4;
-        func_800BC358(emitter, unk_1, unk_2);
-        i++;
-    }
-}
-
-void func_800B52EC(s32 unk_0)
-{
-    s32 i;
-    s32 emitter;
-    s32 unk_1;
-    i = 0;
-    while (i < D_80127F18) {
-        emitter = ((s32 *) D_80127F10)[i];
-        // Matching: `| 0` is needed for the match.
-        unk_1 = unk_0 | 0;
-        func_800BC358(emitter, unk_1, 0);
-        i++;
-    }
-}
-
-void func_800B537C(s32 unk_0)
-{
-    func_800B525C(unk_0);
-    func_800B52EC(unk_0);
-}
-
-// Adds a new emitter to the array and returns it.
-s32 func_800B53A4(s32 unk_0)
-{
-    s32 *old_array;
-
-    old_array = (s32 *) D_80127F10;
-    D_80127F18 += 1;
-    D_80127F10 = heap_realloc(old_array, D_80127F18 * 4);
-
-    ((s32 *) D_80127F10)[D_80127F18 - 1] = func_800BA2E8(unk_0);
-    *((u8 *) (s32 *) D_80127F10[D_80127F18 - 1] + 9) = 1;
-
-    return ((s32 *) D_80127F10)[D_80127F18 - 1];
-}
-
-// Frees the emitter and removes it from the array.
-void func_800B5450(emitter) int emitter;
+void func_800B525C(GraphicsBuffers* gfx)
 {
     s32 i;
 
-    i = 0;
-    while (((s32 *) D_80127F10)[i] != emitter && i < D_80127F18) {
+    for (i = 0; i < D_80127F18; i++) {
+        func_800BC358(D_80127F10[i], gfx, 4);
+    }
+}
+
+void func_800B52EC(GraphicsBuffers* gfx)
+{
+    s32 i;
+
+    for (i = 0; i < D_80127F18; i++) {
+        func_800BC358(D_80127F10[i], gfx, 0);
+    }
+}
+
+void func_800B537C(GraphicsBuffers* gfx)
+{
+    func_800B525C(gfx);
+    func_800B52EC(gfx);
+}
+
+s32 func_800B53A4(s32 arg0)
+{
+    D_80127F10 = heap_realloc(D_80127F10, ++D_80127F18 * 4);
+    D_80127F10[D_80127F18 - 1] = func_800BA2E8(arg0);
+    D_80127F10[D_80127F18 - 1]->unk9 = TRUE;
+    return (s32)D_80127F10[D_80127F18 - 1];
+}
+
+void func_800B5450(u32 arg0)
+{
+    s32 i = 0;
+
+    while (arg0 != (u32)D_80127F10[i] && i < D_80127F18) {
         i++;
     }
-
     if (i == D_80127F18) {
         return;
     }
-
-    func_800BA2C4(emitter);
-    ((s32 *) D_80127F10)[i] = ((s32 *) D_80127F10)[D_80127F18 - 1];
+    func_800BA2C4((unkStruct800BA198*)arg0);
+    D_80127F10[i] = D_80127F10[D_80127F18 - 1];
     D_80127F18--;
-    D_80127F10 = heap_realloc((s32 *) D_80127F10, D_80127F18 * 4);
+    D_80127F10 = heap_realloc(D_80127F10, D_80127F18 * 4);
 }
 
-// Clears the emitter's flag at +9.
-// Matching: the temporary pointer is needed for the match.
-void func_800B5534(int *emitter)
+void func_800B5534(s32 arg0)
 {
-    unsigned char *flag;
-    flag = emitter;
-    flag = flag + 9;
-    *flag = 0;
+    ((unkStruct800BA198*)arg0)->unk9 = FALSE;
 }
 
-// Sets the emitter's flag at +9.
-// Matching: the temporaries and the bare block are needed for the match.
-void func_800B553C(int *emitter)
+void func_800B553C(s32 arg0)
 {
-    unsigned char *flag_end;
-    unsigned char *flag;
-    int *base;
-    {
-        base = emitter;
-        base = base + 2;
-    }
-    flag = base;
-    flag_end = (unsigned char *) (flag + 2);
-    flag = flag_end;
-    flag--;
-    *flag = 1;
+    ((unkStruct800BA198*)arg0)->unk9 = TRUE;
 }
 
-// Defrag of emitters and of the emitter array.
-// Defrag: moves the emitter and fixes up its pointers at +0x8C/+0x90/+0x94.
-u8 *func_800B5548(u8 *emitter)
+s32 func_800B5548(s32 arg0)
 {
     s32 i;
-    s32 old_addr;
-    // Matching: the repeated assignment to this variable is needed for the match.
-    unsigned long new_addr;
+    s32 old;
 
-    if (emitter) {
-        old_addr = (s32) emitter;
+    if (arg0) {
+        old = arg0;
         i = 0;
-
-        while ((((void **) D_80127F10)[i] != emitter) && (i < D_80127F18)) {
+        while ((s32)D_80127F10[i] != arg0 && i < D_80127F18) {
             i++;
         }
-
-        emitter = (u8 *) defrag(emitter);
-
-        *(u8 **) (emitter + 0x8C) =
-            (u8 *) (((s32) *(u8 **) (emitter + 0x8C) - old_addr) + (new_addr = (s32) emitter));
-
-        *(u8 **) (emitter + 0x90) =
-            (u8 *) (((s32) *(u8 **) (emitter + 0x90) - old_addr) + (new_addr = (s32) emitter));
-
-        *(u8 **) (emitter + 0x94) =
-            (u8 *) (((s32) *(u8 **) (emitter + 0x94) - old_addr) + (new_addr = (s32) emitter));
-
+        arg0 = (s32)defrag((void*)arg0);
+        ((unkStruct800BA198*)arg0)->unk8C = arg0 + (u32)(((unkStruct800BA198*)arg0)->unk8C - old);
+        ((unkStruct800BA198*)arg0)->unk90 = arg0 + (u32)(((unkStruct800BA198*)arg0)->unk90 - old);
+        ((unkStruct800BA198*)arg0)->unk94 = arg0 + (u32)(((unkStruct800BA198*)arg0)->unk94 - old);
         if (i < D_80127F18) {
-            ((void **) D_80127F10)[i] = emitter;
+            D_80127F10[i] = (unkStruct800BA198*)arg0;
         }
     }
-
-    return emitter;
+    return arg0;
 }
 
 void func_800B562C(void)
 {
-    D_80127F10 = defrag((void *) D_80127F10);
+    D_80127F10 = defrag(D_80127F10);
 }
 
-s32 func_800B5654(s32 unk_0, s32 unk_1)
+void func_800B5654(s32 arg0, s32 arg1)
 {
-    if (unk_1 == 0x02) {
+    if (arg1 == 2) {
         D_80127F1C = TRUE;
     } else {
         D_80127F1C = FALSE;
     }
 }
 
-s32 func_800B5680(enum map_e map_id)
+void func_800B5680(s32 arg0)
 {
     D_80127F1D = TRUE;
-    D_80127F1A = map_id;
+    D_80127F1A = arg0;
 }
 
-s32 func_800B5698(s16 *map_id)
+s32 func_800B5698(s16* arg0)
 {
     if (D_80127F1D) {
-        *map_id = D_80127F1A;
+        *arg0 = D_80127F1A;
         return TRUE;
     }
     return FALSE;

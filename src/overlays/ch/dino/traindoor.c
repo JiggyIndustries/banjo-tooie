@@ -1,74 +1,51 @@
-// Sliding door of TDL's Chuffy train station: opens when flag 0x164 is set, with a camera shot
-// and cutscene 0x3C; the variant with marker 50 is mirrored and has extra sounds.
-#include "common.h"
+#include "ch/dino/traindoor.h"
 
-extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
-extern void _chdoormake_entrypoint_5(Actor *, f32);
-extern void _chdoormake_entrypoint_6(Actor *, f32);
-extern void func_80103140(Actor *, u16, u16);
-extern int D_808001D0_chdinotraindoor[];
+void func_80800000_chdinotraindoor(Actor* arg0);
+s32 func_80800120_chdinotraindoor(Actor* arg0, s32 msg, s32 arg2);
 
-// TDL train station door; opens with flag 0x164 and cutscene 0x3C. Marker 50 is mirrored.
-void func_80800000_chdinotraindoor(Actor *actor)
+ActorData D_808001D0_chdinotraindoor = {172, 1179, 0xFFFF, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chdinotraindoor,
+    func_80107C2C, {{-32760, 11266}}, func_80800120_chdinotraindoor, 0, 0};
+
+void func_80800000_chdinotraindoor(Actor* arg0)
 {
-    f32 yaw = actor->rotation[1];
-    if (actor->unk74_7 == 50)
-        yaw += 180.0f;
-    ml_vec3f_clear(actor->position);
-    func_80103014(actor);
-    if (_chdoormake_entrypoint_3(actor, yaw, 0.0f, actor->scale * 600.0f, 0x20, 0x164)) {
-        _chdoormake_entrypoint_5(actor, 3.5f);
-        _chdoormake_entrypoint_6(actor, 4.0f);
-        _chdoormake_entrypoint_12(actor, 0, 0x3C);
-        if (actor->unk74_7 == 50) {
-            _chdoormake_entrypoint_8(actor, 5);
-            _chdoormake_entrypoint_9(actor, 0, 10, 0x910);
+    f32 angle;
+
+    angle = arg0->rotation[1];
+    if (arg0->unk74_7 == 0x32) {
+        angle += 180.0f;
+    }
+    ml_vec3f_clear(arg0->position);
+    func_80103014(arg0);
+    if (_chdoormake_entrypoint_3(arg0, angle, 0.0f, arg0->scale * 600.0f, 0x20, FLAG_164_STATION_UNLOCKED_TDL)) {
+        _chdoormake_entrypoint_5(arg0, 3.5f);
+        _chdoormake_entrypoint_6(arg0, 4.0f);
+        _chdoormake_entrypoint_12(arg0, 0, 0x3C);
+        if (arg0->unk74_7 == 0x32) {
+            _chdoormake_entrypoint_8(arg0, 5);
+            _chdoormake_entrypoint_9(arg0, 0, 0xA, 0x910);
         }
     }
-    if (flag_getValue(0x164) && !_glcutDll_entrypoint_19(0x3C))
-        actor_mark_delete(actor);
+    if (flag_getValue(FLAG_164_STATION_UNLOCKED_TDL) && !_glcutDll_entrypoint_19(0x3C)) {
+        actor_mark_delete(arg0);
+    }
 }
 
-s32 func_80800120_chdinotraindoor(Actor *actor, s32 msg, s32 arg)
+s32 func_80800120_chdinotraindoor(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x95:
-            func_80103140(actor, actor->unk74_7 == 0x32 ? 0x949 : 0x94A, 0);
+            func_80103140(arg0, (u16)((arg0->unk74_7 == 0x32) ? 0x949 : 0x94A), 0);
             break;
+
         case 0x9D:
-            actor_mark_delete(actor);
+            actor_mark_delete(arg0);
+            break;
     }
-    return _chdoor_entrypoint_1(actor, msg, arg);
+    return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
 
-int *chdinotraindoor_entrypoint_0()
+ActorData* chdinotraindoor_entrypoint_0()
 {
     return &D_808001D0_chdinotraindoor;
 }
-
-// TU-NOTE: the overlay .data is defined here in C (from the ROM); its tables point to functions of
-// this file, and IDO's assembler schedules them differently otherwise. D_808001D0_chdinotraindoor is int[].
-extern void _chdoor_entrypoint_0();
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-int D_808001D0_chdinotraindoor[20] = {0xAC049B,
-                                      -0xFFFF,
-                                      0x0,
-                                      (u32) _chdoor_entrypoint_0,
-                                      (u32) func_80105834,
-                                      (u32) func_80101870,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0xC00,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80800000_chdinotraindoor,
-                                      (u32) func_80107C2C,
-                                      -0x7FF7D3FE,
-                                      (u32) func_80800120_chdinotraindoor,
-                                      0x0,
-                                      0x0,
-                                      0x0};

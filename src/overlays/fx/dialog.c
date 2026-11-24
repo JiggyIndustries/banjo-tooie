@@ -1,80 +1,77 @@
-// Probably screen-space drawing helpers for HUD and dialog boxes: a 2D origin and scale, a model
-// drawn at a screen position (90-degree rotations), and a sprite with mirroring.
-#include "common.h"
+#include "fx/dialog.h"
 
-extern f32 B_808002A0_fxdialog;
-extern void func_800E2554(f32, f32);
-extern void func_800E257C(s32);
-extern f32 B_808002A4_fxdialog;
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void *func_800DF944(u32, f32 *, f32, f32, f32 *, s32, s32);
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    s32 unk8;
+    s32 unkC;
+    f32 unk10;
+    f32 unk14;
+}unkB_80800290_fxdialog;
 
-// TU-NOTE: .bss is defined here, ahead of its first use: IDO places .bss objects used
-// before their definition first, the rest in definition order. Labels inside an object
-// (B_808002A0_fxdialog, B_808002A4_fxdialog) are linker symbols in undefined_syms.us.txt.
-f32 B_80800290_fxdialog[8];
+unkB_80800290_fxdialog B_80800290_fxdialog;
 
 void fxdialog_entrypoint_0(void)
 {
-    // Matching: the odd pointer cast chains reproduce the original address arithmetic.
-    *(s32 *) ((s8 *) (s32 *) &B_80800290_fxdialog + 0xC) = 0;
-    *(s32 *) ((s8 *) (s32 *) &B_80800290_fxdialog + 8) = 0;
-    *(f32 *) ((s8 *) (s32 *) &B_80800290_fxdialog + 0x10) = 1.0f;
-    *(f32 *) ((s8 *) (s32 *) &B_80800290_fxdialog + 4) = 0.0f;
-    *(f32 *) ((s8 *) (s32 *) &B_80800290_fxdialog + 0) =
-        (f32) *(f32 *) ((s8 *) (s32 *) &B_80800290_fxdialog + 4);
+    B_80800290_fxdialog.unk10 = 1.0f;
+    B_80800290_fxdialog.unk4 = 0.0f;
+    B_80800290_fxdialog.unkC = 0;
+    B_80800290_fxdialog.unk8 = 0;
+    B_80800290_fxdialog.unk0 = B_80800290_fxdialog.unk4;
+}
+void fxdialog_entrypoint_1(s32 arg0, s32 arg1)
+{
+    B_80800290_fxdialog.unk8 = (s32)(arg0 * 4);
+    B_80800290_fxdialog.unkC = (s32)(arg1 * 4);
+    B_80800290_fxdialog.unk0 = (f32)arg0;
+    B_80800290_fxdialog.unk4 = (f32)arg1;
 }
 
-void fxdialog_entrypoint_1(s32 x, s32 y)
+void fxdialog_entrypoint_2(f32 arg0)
 {
-    // Matching: extra temporary pointer to the base address.
-    char *base;
-    base = (char *) &B_80800290_fxdialog;
-    *(s32 *) ((char *) &B_80800290_fxdialog + 0x8) = x << 2;
-    *(s32 *) ((char *) &B_80800290_fxdialog + 0xC) = y << 2;
-    *(f32 *) (base + 0x0) = (f32) x;
-    *(f32 *) ((char *) &B_80800290_fxdialog + 0x4) = (f32) y;
-}
-
-fxdialog_entrypoint_2(f32 scale)
-{
-    if (scale > 0.0f) {
-        *(f32 *) ((char *) (u8 *) &B_80800290_fxdialog + 0x10) = scale;
-        *(f32 *) ((char *) (u8 *) &B_80800290_fxdialog + 0x14) = 1.0f / scale;
+    if (arg0 > 0.0f)
+    {
+        B_80800290_fxdialog.unk10 = arg0;
+        B_80800290_fxdialog.unk14 = (f32)(1.0f / arg0);
     }
 }
 
-void fxdialog_entrypoint_3(u32 unk_0, f32 unk_1, s32 unk_2, s32 unk_3)
+void fxdialog_entrypoint_3(GraphicsBuffers* arg0, f32 arg1, s32 arg2, s32 arg3)
 {
-    f32 unk_4[2];
-    f32 vec[3];
-    s32 unk_5;
+    f32 sp40[2];
+    f32 sp34[3];
+    s32 temp_v0;
 
-    unk_5 = func_801040D0(unk_0);
-    unk_4[1] = -24.0f;
-    unk_4[0] = 0.0f;
-    ml_vec3f_assign_value(vec, unk_1 * 0.041666667f * B_808002A4_fxdialog - 2.0f, 0.0f, 0.0f);
-    func_800DFFA0(unk_5, 0x2A, vec);
-    func_800DF41C(unk_5);
-    func_800DF410(unk_3);
-    func_800DF944(unk_0, (f32 *) (s32 *) &B_80800290_fxdialog, unk_2 * 90.0f,
-                  ((f32 *) (s32 *) &B_80800290_fxdialog)[4], unk_4, 0, asset_load(0x9F1));
+    temp_v0 = func_801040D0();
+    sp40[1] = -24.0f;
+    sp40[0] = 0.0f;
+    ml_vec3f_assign_value(sp34, (arg1 * 0.041666668f * B_80800290_fxdialog.unk14) - 2.0f, 0.0f, 0.0f);
+    func_800DFFA0(temp_v0, 0x2A, sp34);
+    func_800DF41C(temp_v0);
+    func_800DF410(arg3);
+    // a4 is declared as u8 -> probably needs to be a void * or f32 * / f32[2] more specifically?
+    func_800DF944(arg0, &B_80800290_fxdialog.unk0, arg2 * 90.0f, B_80800290_fxdialog.unk10, sp40, 0U, asset_load(0x9F1));
 }
 
-void fxdialog_entrypoint_4(s32 unk_0, s32 unk_1, s32 unk_2, f32 dx, f32 dy,
-                           s32 unk_3, s32 flip)
+void fxdialog_entrypoint_4(GraphicsBuffers* arg0, s32 icon, s32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6)
 {
-    s32 pos[2];
-    f32 scale_x;
-    f32 scale_y;
+    s32 sp28[2];
+    f32 var_f12;
+    f32 sp20;
+    if (arg6 != 0)
+    {
+        var_f12 = -B_80800290_fxdialog.unk10;
+    }
+    else
+    {
+        var_f12 = B_80800290_fxdialog.unk10;
+    }
+    sp20 = B_80800290_fxdialog.unk10;
 
-    scale_x = flip ? -B_808002A0_fxdialog : B_808002A0_fxdialog;
-    scale_y = B_808002A0_fxdialog;
-    func_800E2554(scale_x, scale_y);
-    func_800E257C(unk_3);
-    pos[0] = ((s32 *) &B_80800290_fxdialog)[2] + dx * 4.0f * scale_x;
-    pos[1] = ((s32 *) &B_80800290_fxdialog)[3] + dy * 4.0f * scale_y;
-    draw_2D_Image(unk_0, asset_load(unk_1), unk_2, pos);
+    func_800E2554(var_f12, sp20);
+    func_800E257C(arg5);
+    sp28[0] = B_80800290_fxdialog.unk8 + (arg3 * 4.0f * var_f12);
+    sp28[1] = B_80800290_fxdialog.unkC + (arg4 * 4.0f * sp20);
+    //Draw the icon
+    draw_2D_Image(arg0, asset_load(icon), arg2, sp28);
 }
-
-// TU-NOTE: the .data of this overlay is defined in C; values are taken from the ROM.

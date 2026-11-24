@@ -1,441 +1,437 @@
-// Probably Honey B in her hive, who trades Empty Honeycombs for health upgrades (upgrade n costs
-// 2n-1 combs). Also holds a companion prop actor and a custom HUD renderer for the health row.
-#include "common.h"
+#include "ch/honeyb.h"
 
-extern int D_80801068_chhoneyb[];
-extern void func_80102424();
-typedef struct {
-    f32 position[3];
-    f32 yaw;
-    f32 scale;
-    s32 flags;
-} HoneyBMarkerPose;
-extern u8 D_808010B0_chhoneyb[];
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
-extern void func_800FA9F4(s32, s32);
-extern void func_800D2498(s32, s32, s32);
-extern f32 time_getDelta(void);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_800C3FC0(s32, f32, s32);
-typedef struct {
-    s16 a, b;
-} S16Pair;
-extern s32 D_808010C0_chhoneyb[];
-extern void func_8010D5DC();
-extern void _suexpression_entrypoint_12(void *, f32, f32);
-extern void func_8008F990(f32 *, f32);
-extern s32 D_808010D0_chhoneyb[];
-extern void _subaddieaudioloop_entrypoint_4();
-extern s32 _glcutDll_entrypoint_20();
-extern void actor_mark_delete(Actor *);
-extern void func_8010DC50(s32);
-extern void func_8010DCB4(s32);
-extern void func_8010DD20(Actor *, s32, s32);
-extern void func_800DF744(s32, s32);
-extern void _subaddiefade_entrypoint_3(Actor *);
-extern f32 _scinfobar_entrypoint_18(s32);
-extern void func_800E253C(f32);
-extern void *_suexpression_entrypoint_20();
-extern void _suexpression_entrypoint_18(void *, s32);
-extern void _suexpression_entrypoint_10(void *, Unk80132ED0 *, s32);
-extern s32 func_801022E4(Actor *);
-extern f32 func_80101F24(Actor *);
-extern s32 func_80102320(Actor *, f32, f32);
-void func_8080062C_chhoneyb();
-void func_80800B2C_chhoneyb();
-int func_80800B98_chhoneyb();
-s32 func_80800BD8_chhoneyb();
-s32 func_80800C0C_chhoneyb();
-void func_80800680_chhoneyb();
-void func_80800744_chhoneyb();
+void func_8080062C_chhoneyb(Actor*);
+void func_80800680_chhoneyb(Actor*);
+void func_80800744_chhoneyb(Actor* arg0, s32 arg1, s32 arg2);
+s32 func_80800B2C_chhoneyb(Actor*);
+s32 func_80800B58_chhoneyb();
+s32 func_80800B78_chhoneyb();
+s32 func_80800B98_chhoneyb(s32);
+s32 func_80800BD8_chhoneyb(void);
+s32 func_80800C0C_chhoneyb(void);
 
-// TU-NOTE: the .data tables at the end of this file are defined in C so IDO schedules the functions that
-// they point to correctly. Values are taken from the ROM.
+void func_808002AC_chhoneyb(Actor* arg0);
+void func_80800240_chhoneyb(Actor* arg0);
+void func_80800194_chhoneyb(Actor* arg0);
+s32 func_80800968_chhoneyb(Actor* arg0, s32 arg1, s32 arg2);
+void func_80800C58_chhoneyb(Actor* arg0);
+void func_80800C34_chhoneyb(Actor* arg0);
+s32 func_80800C78_chhoneyb(Actor* arg0, s32 arg1, s32 arg2);
 
-// Honey B NPC (dialog, health-upgrade trade, HUD animation) and its companion prop actor.
-int chhoneyb_entrypoint_0(void)
+u32 D_80800FF0_chhoneyb[12] = {0x0,        0x0,       0x40D570A4, 0x4AD0000, 0x40D570A4, 0x4AD0000,
+                               0x40D570A4, 0x4AD0000, 0x40D570A4, 0x4AD0000, 0x40D570A4, 0x4AD0000};
+ActorData D_80801020_chhoneyb = {344, 1200, 0x918, 1, D_80800FF0_chhoneyb, func_808002AC_chhoneyb, func_80102EC0,
+    func_80101870, 0, 0, 1.4f, 0, 0, {{0, 288}}, func_80800240_chhoneyb, NULL, 0,
+    0x2C, func_80800194_chhoneyb, func_80107C2C, {{-32768, 9218}}, func_80800968_chhoneyb,
+    0, 0};
+ActorData D_80801068_chhoneyb = {344, 1208, 0x705, 1, NULL, func_80800C58_chhoneyb, func_80102EC0, func_801018A4,
+    0, 0, 1.6f, 0, 0, {{128, 0}}, NULL, NULL, 0, 0, func_80800C34_chhoneyb, func_80107C2C,
+    {{-32768, 9346}}, func_80800C78_chhoneyb, 0, 0};
+s32 D_808010B0_chhoneyb = 0x43E10000;
+s32 D_808010B4_chhoneyb[3] = {0x437A0000, 0x43480000, 0x43480000};
+f32 D_808010C0_chhoneyb[4] = {4.5e+02f, 2.5e+02f, 2e+02f, 2e+02f};
+s32 D_808010D0_chhoneyb = 0x13049B;
+s32 D_808010D4_chhoneyb[7] = {0x161388, 0xE00E6, 0x1190180, 0, 0, 0, 0};
+
+ActorData* chhoneyb_entrypoint_0(void) 
 {
-    extern int D_80801020_chhoneyb[];
-    return (int) &D_80801020_chhoneyb;
+    return &D_80801020_chhoneyb;
 }
 
-int chhoneyb_entrypoint_1()
+ActorData* chhoneyb_entrypoint_1(void) 
 {
-    return (int) &D_80801068_chhoneyb;
+    return &D_80801068_chhoneyb;
 }
 
-void func_80800018_chhoneyb(u8 *param_0, s32 param_1, s32 param_2)
+void func_80800018_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
 {
-    _subaddiedialog_entrypoint_11(*(s32 *) param_0, param_1, param_2, param_0 + 4, 0x9B);
-    func_80102424(param_0, 2);
+    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x9B);
+    func_80102424(arg0, 2);
 }
 
-void func_80800058_chhoneyb(u8 *param_0)
+void func_80800058_chhoneyb(Actor* arg0)
 {
-    s32 combs_owned;
-    s32 upgrade;
-    *(s32 *) ((s8 *) param_0 + 0x28) = 0;
-    *(s32 *) ((s8 *) param_0 + 0x2C) = 0;
-    upgrade = func_80800B78_chhoneyb() + 1;
-    if (_gcextra_entrypoint_1() >= upgrade) {
-        do {
-            combs_owned = func_80800B58_chhoneyb();
-            if ((combs_owned - *(s32 *) ((s8 *) param_0 + 0x2C)) >= func_80800B98_chhoneyb(upgrade)) {
-                *(s32 *) ((s8 *) param_0 + 0x28) = (s32) (*(s32 *) ((s8 *) param_0 + 0x28) + 1);
-                *(s32 *) ((s8 *) param_0 + 0x2C) =
-                    (s32) (func_80800B98_chhoneyb(upgrade) + *(s32 *) ((s8 *) param_0 + 0x2C));
-            }
-            upgrade += 1;
-        } while (_gcextra_entrypoint_1() >= upgrade);
+    s32 var_s0;
+
+    arg0->actorData[4] = 0;
+    arg0->actorData[5] = 0;
+    var_s0 = func_80800B78_chhoneyb() + 1;
+
+    while (_gcextra_entrypoint_1() >= var_s0)
+    {
+        if ((func_80800B58_chhoneyb() - (s32)arg0->actorData[5]) >= func_80800B98_chhoneyb(var_s0))
+        {
+            arg0->actorData[4] = (arg0->actorData[4] + 1);
+            arg0->actorData[5] = (func_80800B98_chhoneyb(var_s0) + arg0->actorData[5]);
+        }
+        var_s0 += 1;
     }
-    _subaddieitem_entrypoint_1((u8 *) actor_getAdditionalMem(param_0, 1) + 0x18,
-                               *(s32 *) ((s8 *) param_0 + 0x2C));
+
+    _subaddieitem_entrypoint_1(&((unkSubGameStruct*)actor_getAdditionalMem(arg0, 1))->unk18, arg0->actorData[5]);
 }
 
-int func_8080011C_chhoneyb(Actor *param_0)
+void func_8080011C_chhoneyb(Actor* arg0)
 {
-    s32 local_0;
+    s32 temp_v0;
 
     func_80090708(2);
-    func_80102424(param_0, 3);
-    *(f32 *) ((char *) param_0 + 0x34) = 1.0f;
-    *(f32 *) ((char *) param_0 + 0x58) = 0.25f;
-    local_0 = activePlayer_getMaxHealth();
-    *(s32 *) ((char *) param_0 + 0x30) = local_0;
-    *(s32 *) ((char *) param_0 + 0x24) = (s32) (*(s32 *) ((char *) param_0 + 0x28) + local_0);
-    *(u8 *) ((char *) param_0 + 0x74) = (u8) (*(u8 *) ((char *) param_0 + 0x74) & 0xFFBF);
+    func_80102424(arg0, 3);
+    *(f32*)&arg0->actorData[7] = 1.0f;
+    arg0->unk58 = 0.25f;
+    temp_v0 = activePlayer_getMaxHealth();
+    arg0->actorData[6] = temp_v0;
+    arg0->actorData[3] = (s32)(arg0->actorData[4] + temp_v0);
+    arg0->unk74_30 = 0;
     func_800FC6B0(0xA);
 }
 
-void func_80800194_chhoneyb(Actor *param_0)
+void func_80800194_chhoneyb(Actor* arg0)
 {
-    HoneyBMarkerPose marker;
+    s32 temp[3];
+    f32 sp28[3];
 
-    if (_subaddiemarker_entrypoint_0(param_0, 0x1C1, &marker, 1)) {
-        ml_vec3f_copy(param_0->actorData, marker.position);
+    if (_subaddiemarker_entrypoint_0(arg0, 0x1C1, sp28, 1) != 0)
+    {
+        ml_vec3f_copy(&arg0->actorData[0], sp28);
     }
-    _subaddieitem_entrypoint_0((u8 *) actor_getAdditionalMem(param_0, 1) + 0x18, 0x4B7, 0x258, 3);
-    func_80800058_chhoneyb(param_0);
-    _susubgame_entrypoint_0(param_0, actor_getAdditionalMem(param_0, 1), 0);
-    _susubgame_entrypoint_12(actor_getAdditionalMem(param_0, 1), D_808010B0_chhoneyb);
+    _subaddieitem_entrypoint_0(&((unkSubGameStruct*)actor_getAdditionalMem(arg0, 1))->unk18, 0x4B7, 0x258, 3);
+    func_80800058_chhoneyb(arg0);
+    _susubgame_entrypoint_0(arg0, (unkSubGameStruct*)actor_getAdditionalMem(arg0, 1), 0);
+    _susubgame_entrypoint_12((unkSubGameStruct*)actor_getAdditionalMem(arg0, 1), &D_808010B0_chhoneyb);
     func_800A16BC(1);
 }
 
-void func_80800240_chhoneyb(Actor *param_0)
+void func_80800240_chhoneyb(Actor* arg0)
 {
-    if (_suexpression_entrypoint_20(param_0)) {
-        _suexpression_entrypoint_8(param_0, 0);
+    if (_suexpression_entrypoint_20() != 0)
+    {
+        _suexpression_entrypoint_8(arg0, 0);
     }
-    if (_susubgame_entrypoint_2(param_0, actor_getAdditionalMem(param_0, 1))) {
-        _susubgame_entrypoint_4(param_0, actor_getAdditionalMem(param_0, 1));
-    }
-}
-
-void func_808002AC_chhoneyb(Actor *param_0)
-{
-    f32 local_0[3];
-
-    func_80800680_chhoneyb(param_0);
-    _sudeflect_entrypoint_1(param_0->position, 400.0f, 0.0f, 80.0f, 14);
-    func_80800B2C_chhoneyb(param_0);
-    func_8008FBE0(param_0->unk70_10 == 1);
-    switch (param_0->unk70_10) {
-        case 1:
-            if (!_glcutDll_entrypoint_20()) {
-                inventory_showValue(0x49);
-                if (!param_0->actorData[4]) {
-                    if (func_80800B78_chhoneyb() < _gcextra_entrypoint_1()) {
-                        func_800D2498(0x107, func_80800C0C_chhoneyb(), 0);
-                    }
-                }
-            }
-            if (_subaddiedialog_entrypoint_5(param_0->position, 600, 60, 0)) {
-                if (func_80800B78_chhoneyb() >= _gcextra_entrypoint_1()) {
-                    _susubgame_entrypoint_5(param_0, actor_getAdditionalMem(param_0, 1), 3, 0, 0);
-                    func_80800018_chhoneyb(param_0, 0x1521, 15);
-                } else if (flag_getValue(0)) {
-                    func_80800744_chhoneyb(param_0, 0x1519, 0);
-                } else {
-                    _susubgame_entrypoint_5(param_0, actor_getAdditionalMem(param_0, 1), 3, 0, 0);
-                    func_80800018_chhoneyb(param_0, 0x1519, 15);
-                }
-            }
-            break;
-        case 4:
-            if (param_0->unk74_29) {
-                _susubgame_entrypoint_5(param_0, actor_getAdditionalMem(param_0, 1), 3, 0, 0);
-                func_80800018_chhoneyb(param_0, 0x1518, 15);
-            }
-            break;
-        case 5:
-            func_80103DFC(param_0, local_0);
-            if (_subaddieitem_entrypoint_3(param_0, local_0,
-                                           (u8 *) actor_getAdditionalMem(param_0, 1) + 0x18)) {
-                func_80800018_chhoneyb(param_0, 0x1553, 15);
-            }
-            break;
-        case 3:
-            func_800FA9F4(0, param_0->actorData[7]);
-            func_800D2498(0x119, param_0->actorData[6], param_0->actorData[3]);
-            if (func_800D27F4(0x119)) {
-                if (*(f32 *) &param_0->actorData[7] < 1.0f) {
-                    *(f32 *) &param_0->actorData[7] += time_getDelta() * 2;
-                    if (*(f32 *) &param_0->actorData[7] > 1.0f) {
-                        *(f32 *) &param_0->actorData[7] = 1.0f;
-                        func_800C3FC0(0x66C,
-                                      ml_map_f((f32) (s32) param_0->actorData[6], 1.0, 10.0f,
-                                                    0.8f, 1.5f),
-                                      0x7D00);
-                    }
-                }
-                if (timer_reachedZero(&param_0->unk58)) {
-                    if ((s32) param_0->actorData[6] >= (s32) param_0->actorData[3]) {
-                        func_8080062C_chhoneyb(param_0);
-                        func_80090708(0);
-                        func_80102424(param_0, 1);
-                    } else {
-                        param_0->actorData[6]++;
-                        *(f32 *) &param_0->actorData[7] = 0.0f;
-                        param_0->unk58 = 0.75f;
-                    }
-                }
-            }
+    if (_susubgame_entrypoint_2(arg0, actor_getAdditionalMem(arg0, 1)) != 0)
+    {
+        _susubgame_entrypoint_4(arg0, actor_getAdditionalMem(arg0, 1));
     }
 }
 
-void func_8080062C_chhoneyb(param_0) u8 *param_0;
+void func_808002AC_chhoneyb(Actor* arg0)
 {
-    _gcextra_entrypoint_2(*(s32 **) (param_0 + 0x28));
+    f32 sp34[3];
+
+    func_80800680_chhoneyb(arg0);
+    _sudeflect_entrypoint_1(arg0->position, 400.0f, 0.0f, 80.0f, 0xE);
+    func_80800B2C_chhoneyb(arg0);
+    func_8008FBE0(arg0->unk70_10 == 1);
+    switch (arg0->unk70_10)
+    {
+    case 1:
+        if (_glcutDll_entrypoint_20() == 0)
+        {
+            inventory_showValue(0x49);
+            if (arg0->actorData[4] == 0)
+            {
+                if (func_80800B78_chhoneyb() < _gcextra_entrypoint_1())
+                {
+                    func_800D2498(0x107, func_80800C0C_chhoneyb(), 0);
+                }
+            }
+        }
+        if (_subaddiedialog_entrypoint_5(arg0->position, 0x258, 0x3C, 0) != 0)
+        {
+            if (func_80800B78_chhoneyb() >= _gcextra_entrypoint_1())
+            {
+                _susubgame_entrypoint_5(arg0, (unkSubGameStruct*)actor_getAdditionalMem(arg0, 1), 3, 0, 0);
+                func_80800018_chhoneyb(arg0, 0x1521, 0xF);
+                return;
+            }
+            if (flag_getValue(0) != 0)
+            {
+                func_80800744_chhoneyb(arg0, 0x1519, 0);
+                return;
+            }
+            _susubgame_entrypoint_5(arg0, actor_getAdditionalMem(arg0, 1), 3, 0, 0);
+            func_80800018_chhoneyb(arg0, 0x1519, 0xF);
+            return;
+        }
+        return;
+    case 4:
+        if (arg0->unk74_29)
+        {
+            _susubgame_entrypoint_5(arg0, actor_getAdditionalMem(arg0, 1), 3, 0, 0);
+            func_80800018_chhoneyb(arg0, 0x1518, 0xF);
+            return;
+        }
+        break;
+    case 5:
+        func_80103DFC(arg0, sp34);
+        if (_subaddieitem_entrypoint_3(arg0, sp34, &((unkSubGameStruct*)actor_getAdditionalMem(arg0, 1))->unk18) != 0)
+        {
+            func_80800018_chhoneyb(arg0, 0x1553, 0xF);
+            return;
+        }
+        break;
+    case 3:
+        func_800FA9F4(0, arg0->actorData[7]);
+        func_800D2498(0x119, arg0->actorData[6], arg0->actorData[3]);
+        if (func_800D27F4(0x119) != 0)
+        {
+            if (*(f32*)&arg0->actorData[7] < 1.0f)
+            {
+                *(f32*)&arg0->actorData[7] += (time_getDelta() * 2/*.0f*/);
+                if (*(f32*)&arg0->actorData[7] > 1.0f)
+                {
+                    *(f32*)&arg0->actorData[7] = 1.0f;
+                    func_800C3FC0(0x66C, ml_map_f(*(s32*)&arg0->actorData[6], 1/*.0f*/, 10.0f, 0.8f, 1.5f), 0x7D00);
+                }
+            }
+            if (timer_reachedZero(&arg0->unk58) != 0)
+            {
+                if ((s32)arg0->actorData[6] >= (s32)arg0->actorData[3])
+                {
+                    func_8080062C_chhoneyb(arg0);
+                    func_80090708(0);
+                    func_80102424(arg0, 1);
+                    return;
+                }
+                arg0->actorData[6]++;
+                *(f32*)&arg0->actorData[7] = 0.0f;
+                arg0->unk58 = 0.75f;
+            }
+        }
+        break;
+    }
+}
+
+void func_8080062C_chhoneyb(Actor* arg0)
+{
+    _gcextra_entrypoint_2(arg0->actorData[4]);
     func_800A1658(activePlayer_getTransformation());
-    func_80800058_chhoneyb(param_0);
+    func_80800058_chhoneyb(arg0);
+
     event_sendToActorsOfType(0x4B8, 0x23, func_80800B78_chhoneyb());
 }
 
-void func_80800680_chhoneyb(param_0) Actor *param_0;
+void func_80800680_chhoneyb(Actor* arg0)
 {
-    void *expression;
-    s32 blink;
-    f32 progress;
+    s32 sp1C;
+    s32 sp18;
+    f32 temp_f0;
+    s32 temp_v0;
 
-    expression = _suexpression_entrypoint_20();
-    blink = 0;
-    if (expression != NULL) {
-        if (func_801022E4(param_0) == 0x4AD &&
-            ((progress = func_80101F24(param_0)) < 0.12f || progress > 0.97f ||
-             func_80102320(param_0, 0.55f, 0.7f))) {
-            blink = 1;
+    temp_v0 = _suexpression_entrypoint_20();
+    sp1C = temp_v0;
+    sp18 = 0;
+    if (temp_v0 != 0)
+    {
+        if ((func_801022E4(arg0) == 0x4AD) && ((temp_f0 = func_80101F24(arg0), (temp_f0 < 0.12f)) || (temp_f0 > 0.97f) || (func_80102320(arg0, 0.55f, 0.7f) != 0)))
+        {
+            sp18 = 1;
         }
-        if (blink) {
-            _suexpression_entrypoint_18(expression, 1);
+        if (sp18 != 0)
+        {
+            _suexpression_entrypoint_18(sp1C, 1);
         }
-        _suexpression_entrypoint_10(expression, param_0->unk0, 0);
+        _suexpression_entrypoint_10(sp1C, arg0->unk0, 0);
     }
 }
 
-void func_80800744_chhoneyb(param_0, param_1, param_2) u8 *param_0;
-s32 param_1;
-s32 param_2;
+
+void func_80800744_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
 {
-    s32 next_dialog;
-    s32 next_arg;
-    s32 upgrades_taken;
-    next_dialog = 0;
-    next_arg = 0xF;
-    switch (param_1) {
-        case 0x1518:
-            flag_setValueTrue(0x4E9);
+    s32 sp2C;
+    s32 sp28;
+    s32 temp_v0;
 
-        case 0x1519:
-            flag_setValueTrue(0);
-            // Matching: empty block steers IDO's register allocation.
-            if (0) {
+    sp2C = 0;
+    sp28 = 0xF;
+    switch (arg1)
+    {
+    case 0x1518:
+        flag_setValueTrue(FLAG_4E9_FTT_HONEY_B);
+    case 0x1519:
+        flag_setValueTrue(0);
+        temp_v0 = arg0->actorData[4];
+        if (temp_v0 == 0)
+        {
+            if (func_80800BD8_chhoneyb() == 1)
+            {
+                sp2C = 0x151F;
             }
-            upgrades_taken = *(s32 *) ((s8 *) param_0 + 0x28);
-            if (upgrades_taken == 0) {
-                if (func_80800BD8_chhoneyb() == 1) {
-                    next_dialog = 0x151F;
-                } else {
-                    next_dialog = 0x1520;
-                }
-            } else if (upgrades_taken == 1) {
-                next_dialog = 0x151A;
-            } else {
-                next_dialog = 0x151B;
+            else
+            {
+                sp2C = 0x1520;
             }
-            _susubgame_entrypoint_5(param_0, actor_getAdditionalMem(param_0, 1), 3, 1, 0);
-            break;
+        }
+        else if (temp_v0 == 1) {
+            sp2C = 0x151A;
+        }
+        else {
+            sp2C = 0x151B;
+        }
+        _susubgame_entrypoint_5(arg0, actor_getAdditionalMem(arg0, 1), 3, 1, 0);
+        break;
+    case 0x151A:
+    case 0x151B:
+        sp2C = 0x151C;
+        break;
+    case 0x151C:
+        if (arg2 == 1) {
+            sp2C = 0x151D;
+        }
+        else {
+            sp2C = 0x151E;
+        }
+        sp28 = 0x4E;
+        break;
+    case 0x151D:
+        _subaddieitem_entrypoint_2(&((unkSubGameStruct*)actor_getAdditionalMem(arg0, 1))->unk18);
+        _susubgame_entrypoint_5(arg0, actor_getAdditionalMem(arg0, 1), 2, 1, 0);
+        func_80102424(arg0, 5);
+        break;
+    case 0x1553:
+        _susubgame_entrypoint_4(arg0, actor_getAdditionalMem(arg0, 1));
+        func_8080011C_chhoneyb(arg0);
+        break;
+    default:
+        _susubgame_entrypoint_4(arg0, actor_getAdditionalMem(arg0, 1));
+        func_80102424(arg0, 1);
+        break;
+    }
+    if (sp2C != 0)
+    {
+        func_80800018_chhoneyb(arg0, sp2C, sp28);
+    }
+}
 
-        case 0x151A:
 
-        case 0x151B:
-            next_dialog = 0x151C;
-            break;
-
-        case 0x151C:
-            if (param_2 == 1) {
-                next_dialog = 0x151D;
-            } else {
-                next_dialog = 0x151E;
-            }
-            next_arg = 0x4E;
-            break;
-
-        case 0x151D:
-            _subaddieitem_entrypoint_2((u8 *) actor_getAdditionalMem(param_0, 1) + 0x18);
-            _susubgame_entrypoint_5(param_0, actor_getAdditionalMem(param_0, 1), 2, 1, 0);
-            func_80102424(param_0, 5);
-            break;
-
-        case 0x1553:
-            _susubgame_entrypoint_4(param_0, actor_getAdditionalMem(param_0, 1));
-            func_8080011C_chhoneyb(param_0);
-            break;
-
-        default:
-            _susubgame_entrypoint_4(param_0, actor_getAdditionalMem(param_0, 1));
-            func_80102424(param_0, 1);
+s32 func_80800920_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
+{
+    if (arg1 == 0x1520) 
+    {
+        return func_80800BD8_chhoneyb();
     }
 
-    if (next_dialog != 0) {
-        func_80800018_chhoneyb(param_0, next_dialog, next_arg);
-    }
-}
-
-s32 func_80800920_chhoneyb(param_0, param_1, param_2)
-u8 *param_0;
-s32 param_1;
-S16Pair param_2;
-{
-
-if (param_1 == 0x1520) {
-    return func_80800BD8_chhoneyb(param_0);
-}
-
-if (param_1 == 0x151B) {
-    return *(s32 *) (param_0 + 0x28);
-}
-
-return -1;
-
-}
-
-int func_80800968_chhoneyb(Actor *param_0, s32 param_1, s32 param_2)
-{
-    switch (param_1) {
-        case 0x2E:
-            func_80800744_chhoneyb(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
-            break;
-        case 0x30:
-            return func_80800920_chhoneyb(param_0, ((s16 *) &param_2)[0], ((s16 *) &param_2)[1]);
-        case 0x32:
-            func_800904C8(0x8D);
-            param_0->unk74_29 = 1;
-            break;
-        case 0x52:
-            _gcdialogcamera_entrypoint_3(&D_808010C0_chhoneyb, *(s32 *) &param_0->scale);
-            break;
-        case 0xB:
-            return 3;
-        case 0x95:
-            _suexpression_entrypoint_12(_suexpression_entrypoint_7(param_0, 0, 0x9B), 60.0f, 20.0f);
-            if (!flag_getValue(0x4E9) && !_glcutDll_entrypoint_20()) {
-                func_8008F8B0();
-                func_8008F904(func_8010D5DC, param_0->unk0);
-                func_8008F8D8(1);
-                func_8008F990((f32 *) param_0->actorData, 300.0f);
-                _susubgame_entrypoint_6(param_0, actor_getAdditionalMem(param_0, 1), 1, 0x60, 0);
-                func_80102424(param_0, 4);
-            }
-            break;
-        case 0x57:
-            return _susubgame_entrypoint_3(param_0, actor_getAdditionalMem(param_0, 1), param_2 & 0xFFFF,
-                                           (u32) (param_2 & 0xFFFF0000) >> 16);
-        default:
-            return 0;
+    if (arg1 == 0x151B) 
+    {
+        return arg0->actorData[4];
     }
 
-return 1;
+    return -1;
 }
 
-void func_80800B2C_chhoneyb(param_0) u8 *param_0;
+s32 func_80800968_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
 {
-    _subaddieaudioloop_entrypoint_4(param_0, param_0 + 4, 1, &D_808010D0_chhoneyb);
+    switch (arg1)
+    {
+    case EVENT_2E_ACTOR_DIALOG_ENDED:
+        func_80800744_chhoneyb(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
+        break;
+    case 0x30:
+        return func_80800920_chhoneyb(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
+    case 0x32:
+        func_800904C8(0x8D);
+        arg0->unk74_29 = 1;
+        break;
+    case 0x52:
+        _gcdialogcamera_entrypoint_3(D_808010C0_chhoneyb, arg0->scale);
+        break;
+    case 0xB:
+        return 3;
+    case EVENT_95_ACTOR_SPAWNED:
+        _suexpression_entrypoint_12(_suexpression_entrypoint_7(arg0, 0, 0x9B), 60.0f, 20.0f);
+        if ((flag_getValue(0x4E9) == 0) && (_glcutDll_entrypoint_20() == 0))
+        {
+            func_8008F8B0();
+            func_8008F904(&func_8010D5DC, arg0->unk0);
+            func_8008F8D8(1);
+            func_8008F990(&arg0->actorData[0], 300.0f);
+            _susubgame_entrypoint_6(arg0, actor_getAdditionalMem(arg0, 1), 1, 0x60, 0);
+            func_80102424(arg0, 4);
+        }
+        break;
+    case 0x57:
+        return _susubgame_entrypoint_3(arg0, actor_getAdditionalMem(arg0, 1), arg2 & 0xFFFF, (u32)(arg2 & 0xFFFF0000) >> 0x10);
+    default:
+        return 0;
+    }
+    return 1;
 }
 
-int func_80800B58_chhoneyb()
+s32 func_80800B2C_chhoneyb(Actor* arg0)
 {
-    inventory_getValue(0x49);
+   return _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, &D_808010D0_chhoneyb);
 }
 
-int func_80800B78_chhoneyb()
+s32 func_80800B58_chhoneyb()
 {
-    _gcextra_entrypoint_0();
-
+    return inventory_getValue(0x49);
 }
 
-int func_80800B98_chhoneyb(param_0)
-s32 param_0;
+s32 func_80800B78_chhoneyb()
 {
-    if ((param_0 <= 0) || (_gcextra_entrypoint_1() < param_0)) {
+    return _gcextra_entrypoint_0();
+}
+
+s32 func_80800B98_chhoneyb(s32 arg0) 
+{
+    if ((arg0 <= 0) || (_gcextra_entrypoint_1() < arg0))
+    {
         return -1;
     }
-
-return (param_0 * 2) - 1;
+    return (arg0 * 2) - 1;
 }
 
-s32 func_80800BD8_chhoneyb(void)
+s32 func_80800BD8_chhoneyb(void) 
 {
-    s32 local_0 = func_80800B78_chhoneyb();
-    local_0 = func_80800B98_chhoneyb(local_0 + 1);
-    return local_0 - func_80800B58_chhoneyb();
+    s32 sp1C;
+    sp1C = func_80800B98_chhoneyb(func_80800B78_chhoneyb() + 1);
+    return sp1C - func_80800B58_chhoneyb();
 }
 
 s32 func_80800C0C_chhoneyb(void)
 {
-    func_80800B98_chhoneyb(func_80800B78_chhoneyb() + 1);
+    return func_80800B98_chhoneyb(func_80800B78_chhoneyb() + 1);
 }
 
-void func_80800C34_chhoneyb(s32 param_0)
+void func_80800C34_chhoneyb(Actor* arg0) 
 {
-    func_8010A3E8(param_0, 0x3F333333);
+    func_8010A3E8(arg0, 0.7f);
 }
 
-void func_80800C58_chhoneyb()
+void func_80800C58_chhoneyb(Actor* arg0)
 {
-    func_8010C964();
-
+    func_8010C964(arg0);
 }
 
-s32 func_80800C78_chhoneyb(Actor *param_0, s32 param_1, s32 param_2)
+s32 func_80800C78_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
 {
-    switch (param_1) {
-        case 0x95:
-            if (func_80800B78_chhoneyb(param_0) >= (s32) param_0->unk74_7 - 0x32 ||
-                _glcutDll_entrypoint_20(param_0)) {
-                actor_mark_delete(param_0);
-            }
-            break;
-        case 0x29:
-            func_8010DC50(2);
-            return 1;
-        case 0x2A:
-            func_8010DCB4(2);
-            return 1;
-        case 0x1F:
-            func_8010DD20(param_0, 2, *(s32 *) &param_2);
-            func_800DF744(3, 0);
-            return 1;
-        case 0x23:
-            if (*(s32 *) &param_2 >= (s32) param_0->unk74_7 - 0x32) {
-                _subaddiefade_entrypoint_3(param_0);
-            }
-            break;
-        default:
-            return 0;
+    switch (arg1)
+    {
+    case EVENT_95_ACTOR_SPAWNED:
+        if ((func_80800B78_chhoneyb() >= (s32)(arg0->unk74_7 - 0x32)) || _glcutDll_entrypoint_20())
+        {
+            actor_mark_delete(arg0);
+        }
+        break;
+    case 0x29:
+        func_8010DC50(2);
+        break;
+    case 0x2A:
+        func_8010DCB4(2);
+        break;
+    case EVENT_1F_ACTOR_ONSCREEN:
+        func_8010DD20(arg0, 2, *(s32*)&arg2);
+        func_800DF744(3, 0);
+        break;
+    case 0x23:
+        if (*(s32*)&arg2 >= (s32)(arg0->unk74_7 - 0x32))
+        {
+            _subaddiefade_entrypoint_3(arg0);
+        }
+        break;
+    default:
+        return 0;
     }
-
-return 1;
+    return 1;
 }
 
 // Custom HUD info-bar renderer, not an ActorInfo getter.
@@ -499,50 +495,3 @@ if (i >= 0) {
 
 }
 }
-
-extern void func_80102EC0();
-extern void func_80101870();
-extern void func_80107C2C();
-extern void func_801018A4();
-u32 D_80800FF0_chhoneyb[12] = {0x0,        0x0,       0x40D570A4, 0x4AD0000, 0x40D570A4, 0x4AD0000,
-                               0x40D570A4, 0x4AD0000, 0x40D570A4, 0x4AD0000, 0x40D570A4, 0x4AD0000};
-int D_80801020_chhoneyb[18] = {0x15804B0,
-                               0x9180001,
-                               (u32) &D_80800FF0_chhoneyb,
-                               (u32) func_808002AC_chhoneyb,
-                               (u32) func_80102EC0,
-                               (u32) func_80101870,
-                               0x0,
-                               0x3FB33333,
-                               0x0,
-                               0x120,
-                               (u32) func_80800240_chhoneyb,
-                               0x0,
-                               0x2C,
-                               (u32) func_80800194_chhoneyb,
-                               (u32) func_80107C2C,
-                               -0x7FFFDBFE,
-                               (u32) func_80800968_chhoneyb,
-                               0x0};
-int D_80801068_chhoneyb[18] = {0x15804B8,
-                               0x7050001,
-                               0x0,
-                               (u32) func_80800C58_chhoneyb,
-                               (u32) func_80102EC0,
-                               (u32) func_801018A4,
-                               0x0,
-                               0x3FCCCCCD,
-                               0x0,
-                               0x800000,
-                               0x0,
-                               0x0,
-                               0x0,
-                               (u32) func_80800C34_chhoneyb,
-                               (u32) func_80107C2C,
-                               -0x7FFFDB7E,
-                               (u32) func_80800C78_chhoneyb,
-                               0x0};
-u8 D_808010B0_chhoneyb[16] = {0x43, 0xE1, 0x0, 0x0, 0x43, 0x7A, 0x0, 0x0,
-                              0x43, 0x48, 0x0, 0x0, 0x43, 0x48, 0x0, 0x0};
-s32 D_808010C0_chhoneyb[4] = {0x43E10000, 0x437A0000, 0x43480000, 0x43480000};
-s32 D_808010D0_chhoneyb[8] = {0x13049B, 0x161388, 0xE00E6, 0x1190180, 0x0, 0x0, 0x0, 0x0};

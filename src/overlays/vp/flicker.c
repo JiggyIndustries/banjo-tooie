@@ -1,88 +1,55 @@
-// Probably the flicker vertex effect (fire or candle light): a brightness factor random-walks
-// by +-0.04 within 0.8..1.0 and scales the vertex RGB of its groups.
-#include "common.h"
+#include "vp/flicker.h"
 
-// Definition entry: one per vertex group.
-typedef struct {
-    u16 unk_0;
-    u16 enabled;
-} FlickerVertex;
-// Effect state: brightness factor and the indices of the enabled groups.
-typedef struct {
-    f32 factor;
-    s32 count;
-    s16 group_idx[1];
-} FlickerIndices;
-extern void *heap_alloc(s32);
-typedef struct {
-    f32 factor;
-    s32 count;
-} VpFlickerState;
-// Vertex group record; only the dirty byte is used here.
-typedef struct {
-    u8 pad_0[3];
-    u8 dirty;
-    u8 pad_1[16];
-} VpFlickerVertex;
-typedef struct {
-    u8 pad_0[0x1C];
-    s32 groups_off;
-} VpFlickerModel;
-extern f32 rand2_fBounded(f32, f32);
-
-FlickerIndices *vpflicker_entrypoint_0(u8 *arg0, u8 *def)
+VpFlicker* vpflicker_entrypoint_0(DbVpl* vpl, DbVplEntry* entry)
 {
-    FlickerIndices *state;
-    FlickerVertex *first;
-    FlickerVertex *end;
-    FlickerVertex *entry;
+    VpFlicker* flicker;
+    DbVplRange* begin;
+    DbVplRange* end;
+    DbVplRange* range;
 
-    state = heap_alloc(*(s32 *) (arg0 + 0x14) * 2 + 8);
-    first = (FlickerVertex *) (def + 0x14);
-    end = (FlickerVertex *) (def + *(s32 *) (arg0 + 0x14) * 4 + 0x14);
-    state->count = 0;
-    state->factor = 1.0f;
-    for (entry = first; entry < end; entry++) {
-        if (entry->enabled) {
-            state->group_idx[state->count] = entry - first;
-            state->count++;
+    flicker = heap_alloc(vpl->blockCount * 2 + 8);
+    begin = entry->ranges;
+    end = vpl->blockCount + entry->ranges;
+    flicker->count = 0;
+    flicker->brightness = 1.0f;
+    for (range = begin; range < end; range++) {
+        if (range->unk2 != 0) {
+            flicker->blockIds[flicker->count] = range - begin;
+            flicker->count++;
         }
     }
-    return state;
+    return flicker;
 }
 
-void vpflicker_entrypoint_1(void *arg0)
+void vpflicker_entrypoint_1(void* arg0) 
 {
     heap_free(arg0);
 }
-
-// Random walk of the brightness factor, clamped to 0.8..1.0; marks all groups dirty.
-void vpflicker_entrypoint_2(VpFlickerState *state, VpFlickerModel *model)
+void vpflicker_entrypoint_2(VpFlicker* flicker, DbVpl* vpl)
 {
-    VpFlickerVertex *groups;
+    DbVplBlock* blocks;
+    s16* ids;
     s32 i;
-    s16 *group_idx;
 
-    state->factor += rand2_fBounded(-0.04f, 0.04f);
-    state->factor = state->factor > 1.0f ? 1.0f : state->factor;
-    state->factor = state->factor < 0.8f ? 0.8f : state->factor;
-    groups = (VpFlickerVertex *) ((u8 *) model + model->groups_off);
-    group_idx = (s16 *) (state + 1);
-    for (i = 0; i < state->count; i++) {
-        groups[group_idx[i]].dirty = 1;
+    flicker->brightness += rand2_fBounded(-0.04f, 0.04f);
+    flicker->brightness = (1.0f < flicker->brightness) ? 1.0f : flicker->brightness;
+    flicker->brightness = (flicker->brightness < 0.8f) ? 0.8f : flicker->brightness;
+    blocks = (DbVplBlock*)((s32)vpl + vpl->blockOffset);
+    ids = flicker->blockIds;
+    for (i = 0; i < flicker->count; i++) {
+        blocks[ids[i]].unk3 = TRUE;
     }
 }
 
-// Scales the vertex colours by the brightness factor.
-void vpflicker_entrypoint_3(f32 *state, s32 arg1, Vtx *vtx, s32 count)
+void vpflicker_entrypoint_3(VpFlicker* flicker, s32 arg1, Vtx* vtx, s32 count)
 {
-    Vtx *end;
-    f32 factor;
-    end = vtx + count;
-    factor = *state;
-    for (; vtx < end; vtx++) {
-        vtx->v.cn[0] *= factor;
-        vtx->v.cn[1] *= factor;
-        vtx->v.cn[2] *= factor;
+    Vtx* end;
+    f32 brightness;
+
+    brightness = flicker->brightness;
+    for (end = vtx + count; vtx < end; vtx++) {
+        vtx->v.cn[0] = (u32)vtx->v.cn[0] * brightness;
+        vtx->v.cn[1] = (u32)vtx->v.cn[1] * brightness;
+        vtx->v.cn[2] = (u32)vtx->v.cn[2] * brightness;
     }
 }

@@ -1,109 +1,58 @@
-// Gold hoard sparkle effect: probably spawns a sparkle at a random vertex of a treasure pile,
-// offset by its normal.
-#include "common.h"
+#include "ch/idgoldhorde.h"
 
-extern int D_808001F0_chidgoldhorde[];
-typedef struct {
-    s16 marker_id;
-    s16 vertex_count;
-    s16 counter;
-    s16 target;
-    f32 chance;
-} GoldHordeState59;
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern f32 rand_f(void);
-extern void _chidgoldhorde_entrypoint_1(void);
-typedef struct {
-    s16 marker_id;
-    s16 vertex_count;
-    u8 pad_0[4];
-    f32 chance;
-} GoldHordeState;
-extern s32 func_800BEA88(s32);
-typedef struct {
-    u32 pad_0;
-    s16 counter;
-    s16 target;
-} GoldHordeSparkles;
-extern Actor *func_80106790(s32);
-extern void ml_vec3s_to_vec3f();
+void func_8080015C_chidgoldhorde(Actor* arg0);
+void func_8080000C_chidgoldhorde(Actor* arg0);
 
-int chidgoldhorde_entrypoint_0()
+ActorData D_808001F0_chidgoldhorde = {344, 445, 0, 1, NULL, func_8080015C_chidgoldhorde, func_80102EC0, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0xC, 0, func_8080000C_chidgoldhorde,
+    func_80107C2C, {{-32768, 8706}}, NULL, 0, 0};
+
+ActorData* chidgoldhorde_entrypoint_0()
 {
     return &D_808001F0_chidgoldhorde;
 }
 
-void func_8080000C_chidgoldhorde(Actor *actor)
+void func_8080000C_chidgoldhorde(Actor* arg0)
 {
-    GoldHordeState *state;
-    s32 model;
-    state = actor_getAdditionalMem(actor, 0);
-    model = func_800BEA88(0);
-    state->marker_id = actor->unk74_7;
-    state->vertex_count = _glidmake_entrypoint_3(model, state->marker_id);
-    state->chance = actor->rotation[1] * (1.0f / 360.0f);
-    actor->unk64_16 = 0;
+    GoldHordeMem* mem;
+    s32 id;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    id = func_800BEA88(0);
+    mem->id = arg0->unk74_7;
+    mem->count = _glidmake_entrypoint_3(id, mem->id);
+    mem->chance = arg0->rotation[1] * 0.0027777778f;
+    arg0->unk64_16 = 0;
 }
 
-// Callback per vertex: counts up and spawns a sparkle at the chosen vertex, offset along its normal.
-void chidgoldhorde_entrypoint_1(vertex, unk_0, actor_ref, normal) s32 vertex;
-s32 unk_0;
-s32 actor_ref;
-s8 normal[3];
+void chidgoldhorde_entrypoint_1(s16 arg0[3], s32 arg1, Unk80132ED0* arg2, s8 arg3[3])
 {
+    GoldHordeMem* mem;
     s32 i;
-    GoldHordeSparkles *state;
     f32 pos[3];
     f32 offset[3];
 
-    state = actor_getAdditionalMem(func_80106790(actor_ref), 0);
-    if (state->counter++ == state->target) {
-        ml_vec3s_to_vec3f(pos, vertex);
+    mem = actor_getAdditionalMem(func_80106790(arg2), 0);
+    if (mem->current++ == mem->target) {
+        ml_vec3s_to_vec3f(pos, arg0);
         for (i = 0; i < 3; i++) {
-            offset[i] = normal[i] * 0.39370078f;
+            offset[i] = arg3[i] * 0.39370078f;
         }
         ml_vec3f_add(pos, offset);
         _fxsparkle_entrypoint_1(pos, 9);
     }
 }
 
-// Randomly picks a vertex of the group and walks the vertices to it.
-void func_8080015C_chidgoldhorde(Actor *actor)
+void func_8080015C_chidgoldhorde(Actor* arg0)
 {
-    GoldHordeState59 *state;
-    s32 model;
+    GoldHordeMem* mem;
+    s32 id;
 
-    state = actor_getAdditionalMem(actor, 0);
-    if (rand_f() < state->chance) {
-        model = func_800BEA88(0);
-        state->counter = 0;
-        state->target = rand_iBounded(0, state->vertex_count);
-        _glid_entrypoint_3(model, state->marker_id, _chidgoldhorde_entrypoint_1, actor->unk0);
+    mem = actor_getAdditionalMem(arg0, 0);
+    if (rand_f() < mem->chance) {
+        id = func_800BEA88(0);
+        mem->current = 0;
+        mem->target = rand_iBounded(0, mem->count);
+        _glid_entrypoint_3(id, mem->id, _chidgoldhorde_entrypoint_1, arg0->unk0);
     }
 }
-
-// TU-NOTE: this overlay data is defined here in C; its tables point to functions of this file,
-// and IDO schedules some of them differently unless the tables are in the same unit.
-extern void func_80102EC0();
-extern void func_8010A730();
-extern void func_80107C2C();
-int D_808001F0_chidgoldhorde[20] = {0x15801BD,
-                                    0x1,
-                                    0x0,
-                                    (u32) func_8080015C_chidgoldhorde,
-                                    (u32) func_80102EC0,
-                                    (u32) func_8010A730,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x4,
-                                    0x0,
-                                    0x0,
-                                    0xC0000,
-                                    (u32) func_8080000C_chidgoldhorde,
-                                    (u32) func_80107C2C,
-                                    -0x7FFFDDFE,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x0};

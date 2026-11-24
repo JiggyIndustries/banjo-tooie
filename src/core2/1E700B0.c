@@ -1,506 +1,423 @@
-// Player ledge grab: finds the nearest wall edge ahead, checks headroom and floor, stores the
-// ledge position, and keeps the player attached to it in collision mode 7.
-// TU-NOTE: second half of the former 1E6F080, from func_800967C0 on.
 #include "core2/1E6F080.h"
-#include "types.h"
-#include "macros.h"
 
-#define STATE(p) (*(LocalState **) ((u8 *) (p) + 0x98))
-extern f32 mlAbsF(f32);
-extern void player_getCoords(PlayerState *, f32 *);
-extern void func_8009C15C(PlayerState *, f32 *);
-extern void player_setCoords(PlayerState *, f32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void baphysics_set_vertical_velocity(PlayerState *, f32);
-// One candidate wall edge: ray distance, edge endpoints, wall normal, hit point.
-typedef struct {
-    f32 local_0;
-    f32 start[3], end[3], normal[3], point[3];
-} Hit967C8;
-typedef struct {
-    s32 local_0;
-    Hit967C8 hits[1];
-} Hits967C8;
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void ml_vec3f_normalizeMagnitude(f32 *);
-extern void ml_vec3f_cross_product(f32 *, f32 *, f32 *);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern f32 ml_vec3f_dot_product(f32 *, f32 *);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern s32 func_800BEE40(f32 *, f32 *, f32 *, f32);
-typedef s16 Triangle96ACC[3][3];
-typedef struct {
-    s32 local_0;
-    Hit967C8 hits[1];
-} Result96ACC;
-extern Triangle96ACC D_80126D20[];
-extern Result96ACC D_80126E30;
-extern s32 func_800BED70(f32 *, f32 *, Triangle96ACC **, s32, f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void ml_getScaledVec3f(f32 *, f32 *, f32);
-extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
-extern void func_800EF934(f32 *, f32 *, f32);
-extern void ml_vec3f_set_length(f32 *, f32);
-extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern s32 ml_vec3f_is_equal(f32 *, f32 *);
-extern void ml_vec3f_scaled_sum(f32 *, f32 *, f32 *, f32);
-typedef struct {
-    u8 pad_0[0x98];
-    f32 *local_0;
-} State97104;
-extern void func_8009BB24(State97104 *, f32 *);
-// Ledge component at PlayerState+0x98 (size 0x28).
-typedef struct {
-    f32 direction[3], position[3], offset[3];
-    u8 active, state;
-} LocalState;
-typedef struct {
-    f32 local_0[3], position[3];
-} Motion97530;
-typedef struct {
-    u8 pad_0[0x98];
-    Motion97530 *local_0;
-} Actor97530;
-extern void ml_vec3f_add(f32 *, f32 *);
-extern void *func_800C6A7C(f32 *, f32 *, f32 *, u32);
-extern void *func_800C6C94(f32 *, f32, f32 *, u32);
-typedef struct {
-    f32 local_0[3];
-    u8 pad_C[0x18];
-    f32 unk_24[3];
-    f32 normal[3];
-    f32 pos[3];
-    f32 height;
-    f32 radius;
-} local_0;
-void func_80095870(u8 *param_0, f32 *param_1, f32 *param_2);
-void func_8009646C(s32 *param_0, s32 param_1);
+extern s16 D_80126D20[][3][3];
+extern Unk80126E30 D_80126E30[];
 
-s32 func_800967C0()
+s32 func_800967C0() 
 {
     return 0x28;
 }
 
-// Tests one wall edge against the ray and keeps the nearest hit in D_80126E30.
-void func_800967C8(f32 *edge_start, f32 *edge_end, f32 *ray_origin, f32 *ray_dir)
-{
-    f32 local_0;
+void func_800967C8(f32* arg0, f32* arg1, f32* arg2, f32* arg3) {
+    f32 sp94;
+    s32 pad2[2];
+    f32 temp_f2;
+    f32 sp7C[3];
+    f32 temp_f0_2;
+    f32 sp6C[3];
+    f32 sp60[3];
+    s32 pad;
+    f32 sp50[3];
+    f32 sp44[3];
+    f32 sp38[3];
+    f32 sp2C[3];
     s32 i;
-    f32 t;
-    f32 along;
-    f32 hit_pos[3];
-    f32 dist;
-    f32 edge_dir[3];
-    f32 normal[3];
-    f32 unk_0;
-    f32 up[3];
-    f32 edge_flat[3];
-    f32 edge[3];
-    f32 to_hit[3];
-    f32 origin_dist;
-    f32 plane_dist;
-    ml_getdiff_vec3f(edge, edge_end, edge_start);
-    ml_vec3f_assign_value(up, 0.0f, 1.0f, 0.0f);
-    ml_vec3f_assign_value(edge_flat, edge[0], 0.0f, edge[2]);
-    ml_vec3f_normalizeMagnitude(edge_flat);
-    ml_vec3f_cross_product(normal, edge_flat, up);
-    local_0 = ml_vec3f_dot_product(ray_dir, normal);
-    if (local_0 > 0.0f || local_0 == 0.0f)
+    f32 sp24;
+
+    ml_getdiff_vec3f(sp38, arg1, arg0);
+    ml_vec3f_assign_value(sp50, 0.0f, 1.0f, 0.0f);
+    ml_vec3f_assign_value(sp44, sp38[0], 0.0f, sp38[2]);
+    ml_vec3f_normalizeMagnitude(sp44);
+    ml_vec3f_cross_product(sp60, sp44, sp50);
+    sp94 = ml_vec3f_dot_product(arg3, sp60);
+    if (sp94 > 0.0f || sp94 == 0.0f) {
         return;
-    plane_dist = ml_vec3f_dot_product(normal, edge_start);
-    origin_dist = ml_vec3f_dot_product(normal, ray_origin);
-    t = (plane_dist - origin_dist) / local_0;
-    if (origin_dist < plane_dist)
-        return;
-    for (i = 0; i != 3; i++) {
-        hit_pos[i] = ray_origin[i] + ray_dir[i] * t;
     }
-    ml_vec3f_assign_value(edge_dir, edge[0], 0.0f, edge[2]);
-    ml_vec3f_normalizeMagnitude(edge_dir);
-    ml_vec3f_assign_value(to_hit, hit_pos[0] - edge_start[0], 0.0f, hit_pos[2] - edge_start[2]);
-    along = ml_vec3f_dot_product(to_hit, edge_dir);
-    if (along < 0.0f)
+
+    sp24 = ml_vec3f_dot_product(sp60, arg0);
+    temp_f0_2 = ml_vec3f_dot_product(sp60, arg2);
+    temp_f2 = (sp24 - temp_f0_2) / sp94;
+    if (temp_f0_2 < sp24) {
         return;
-    if (along > ml_vec3f_magnitude(edge))
-        return;
-    if (func_800BEE40(edge_start, edge_end, normal, 0.028f)) {
-        dist = ml_vec3f_distance(ray_origin, hit_pos);
-        if ((*(Hits967C8 *) &D_80126E30).hits[0].local_0 < dist)
-            return;
-        if (dist < (*(Hits967C8 *) &D_80126E30).hits[0].local_0)
-            (*(Hits967C8 *) &D_80126E30).local_0 = 0;
-        (*(Hits967C8 *) &D_80126E30).hits[(*(Hits967C8 *) &D_80126E30).local_0].local_0 =
-            dist;
-        ml_vec3f_copy(
-            (*(Hits967C8 *) &D_80126E30).hits[(*(Hits967C8 *) &D_80126E30).local_0].start,
-            edge_start);
-        ml_vec3f_copy(
-            (*(Hits967C8 *) &D_80126E30).hits[(*(Hits967C8 *) &D_80126E30).local_0].end,
-            edge_end);
-        ml_vec3f_copy(
-            (*(Hits967C8 *) &D_80126E30).hits[(*(Hits967C8 *) &D_80126E30).local_0].normal,
-            normal);
-        ml_vec3f_copy(
-            (*(Hits967C8 *) &D_80126E30).hits[(*(Hits967C8 *) &D_80126E30).local_0].point,
-            hit_pos);
-        (*(Hits967C8 *) &D_80126E30).local_0++;
     }
+
+    for (i = 0; i < 3; i++) {
+        sp7C[i] = arg2[i] + (arg3[i] * temp_f2);
+    }
+    ml_vec3f_assign_value(sp6C, sp38[0], 0.0f, sp38[2]);
+    ml_vec3f_normalizeMagnitude(sp6C);
+    ml_vec3f_assign_value(sp2C, sp7C[0] - arg0[0], 0.0f, sp7C[2] - arg0[2]);
+    temp_f2 = ml_vec3f_dot_product(sp2C, sp6C);
+    if (temp_f2 < 0.0f) {
+        return;
+    }
+
+    if (ml_vec3f_magnitude(sp38) < temp_f2) {
+        return;
+    }
+
+    if (func_800BEE40(arg0, arg1, sp60, 0.028f) == 0) {
+        return;
+    }
+
+    temp_f0_2 = ml_vec3f_distance(arg2, sp7C);
+    temp_f2 = D_80126E30[0].unk4;
+    if (temp_f2 < temp_f0_2) {
+        return;
+    }
+
+    if (temp_f0_2 < temp_f2) {
+        D_80126E30[0].unk0 = 0;
+    }
+    D_80126E30[D_80126E30[0].unk0].unk4 = temp_f0_2;
+    ml_vec3f_copy(&D_80126E30[D_80126E30[0].unk0].unk8.pos.x, arg0);
+    ml_vec3f_copy(&D_80126E30[D_80126E30[0].unk0].unk14.pos.x, arg1);
+    ml_vec3f_copy(&D_80126E30[D_80126E30[0].unk0].unk20.pos.x, sp60);
+    ml_vec3f_copy(&D_80126E30[D_80126E30[0].unk0].unk2C, sp7C);
+    D_80126E30[0].unk0 = (s32) (D_80126E30[0].unk0 + 1);
 }
 
-// Finds the nearest near-vertical wall edge crossing the segment; returns 1 with hit position and wall normal.
-s32 func_80096ACC(f32 *seg_start, f32 *seg_end, f32 *out_pos, f32 *out_normal)
-{
-    Triangle96ACC *tri;
-    s32 j;
-    Triangle96ACC *tri_end;
-    s32 i;
-    f32 box_min[3];
-    f32 box_max[3];
-    f32 seg_dir[3];
+s32 func_80096ACC(f32 arg0[3], f32 arg1[3], f32 arg2[3], f32 arg3[3]) {
+    s32 pad;
+    s16 (*buf)[3][3];
+    s16 (*end)[3][3];
+    s16 (*tri)[3][3];
+    f32 min[3];
+    f32 max[3];
+    f32 diff[3];
     f32 verts[3][3];
-    s32 unk_0;
-    s32 unk_1;
+    s32 i;
+    s32 j;
     f32 dx;
-    ml_getdiff_vec3f(seg_dir, seg_end, seg_start);
+
+    ml_getdiff_vec3f(diff, arg1, arg0);
     for (i = 0; i < 3; i++) {
-        box_min[i] =
-            seg_start[i] < seg_end[i] ? seg_start[i] : seg_end[i];
+        min[i] = (arg0[i] < arg1[i]) ? arg0[i] : arg1[i];
     }
-    for (i = 0; i != 3; i++) {
-        box_max[i] =
-            seg_start[i] > seg_end[i] ? seg_start[i] : seg_end[i];
+    for (i = 0; i < 3; i++) {
+        max[i] = (arg0[i] > arg1[i]) ? arg0[i] : arg1[i];
     }
-    box_max[1] += 100.0f;
-    // Matching: the end parameter is reused as the triangle buffer pointer.
-    seg_end = (f32 *) D_80126D20;
-    tri_end = (Triangle96ACC *) seg_end;
-    if (!func_800BED70(box_min, box_max, &tri_end, 15, 0.98f))
+    max[1] += 100.0f;
+    buf = D_80126D20;
+    end = buf;
+    if (func_800BED70(min, max, &end, 0xF, 0.98f) == 0) {
         return 0;
-    D_80126E30.local_0 = 0;
-    D_80126E30.hits[0].local_0 = 1e+05f;
-    for (tri = (Triangle96ACC *) seg_end; tri < tri_end; tri++) {
+    }
+    D_80126E30[0].unk0 = 0;
+    D_80126E30[0].unk4 = 1e+05f;
+    for (tri = buf; tri < end; tri++) {
         for (j = 0; j < 3; j++) {
             ml_vec3s_to_vec3f(verts[j], (*tri)[j]);
         }
-        func_800967C8(verts[0], verts[1], seg_start, seg_dir);
-        func_800967C8(verts[1], verts[2], seg_start, seg_dir);
-        func_800967C8(verts[2], verts[0], seg_start, seg_dir);
+        func_800967C8(verts[0], verts[1], arg0, diff);
+        func_800967C8(verts[1], verts[2], arg0, diff);
+        func_800967C8(verts[2], verts[0], arg0, diff);
     }
-    if (D_80126E30.hits[0].local_0 == 1e+05f)
+    if (1e+05f == D_80126E30[0].unk4) {
         return 0;
-    ml_vec3f_copy(out_pos, D_80126E30.hits[0].point);
-    ml_vec3f_copy(out_normal, D_80126E30.hits[0].normal);
-    dx = mlAbsF(D_80126E30.hits[0].start[0] - D_80126E30.hits[0].end[0]);
-    if (mlAbsF(D_80126E30.hits[0].start[2] - D_80126E30.hits[0].end[2]) < dx) {
-        out_pos[1] = ml_map_f(
-            out_pos[0], D_80126E30.hits[0].start[0], D_80126E30.hits[0].end[0],
-            D_80126E30.hits[0].start[1], D_80126E30.hits[0].end[1]);
+    }
+    ml_vec3f_copy(arg2, D_80126E30[0].unk2C);
+    ml_vec3f_copy(arg3, D_80126E30[0].unk20.f);
+    dx = mlAbsF(D_80126E30[0].unk8.pos.x - D_80126E30[0].unk14.pos.x);
+    if (mlAbsF(D_80126E30[0].unk8.pos.z - D_80126E30[0].unk14.pos.z) < dx) {
+        arg2[1] = ml_map_f(arg2[0], D_80126E30[0].unk8.pos.x, D_80126E30[0].unk14.pos.x, D_80126E30[0].unk8.pos.y, D_80126E30[0].unk14.pos.y);
     } else {
-        out_pos[1] = ml_map_f(
-            out_pos[2], D_80126E30.hits[0].start[2], D_80126E30.hits[0].end[2],
-            D_80126E30.hits[0].start[1], D_80126E30.hits[0].end[1]);
+        arg2[1] = ml_map_f(arg2[2], D_80126E30[0].unk8.pos.z, D_80126E30[0].unk14.pos.z, D_80126E30[0].unk8.pos.y, D_80126E30[0].unk14.pos.y);
     }
     return 1;
 }
 
-int func_80096DD4(s32 out_pos, s32 out_normal, s32 seg_start, s32 seg_end)
-{
-    f32 local_0[3];
-    f32 end_pos[3];
-    // Matching: "| 0" is needed for the match.
-    ml_vec3f_copy(local_0, seg_start | 0);
-    ml_vec3f_copy(end_pos, seg_end);
-    if (!func_80096ACC(local_0, end_pos, out_pos, out_normal)) {
+s32 func_80096DD4(f32* arg0, f32* arg1, f32* arg2, f32* arg3) {
+    f32 sp24[3];
+    f32 sp18[3];
+
+    ml_vec3f_copy(sp24, arg2);
+    ml_vec3f_copy(sp18, arg3);
+    if (func_80096ACC(sp24, sp18, arg0, arg1) == 0) {
         return 0;
     }
     return 1;
 }
 
-s32 func_80096E30(f32 *dir, f32 *out_pos, f32 *origin, f32 reach, f32 back_offset, f32 skew)
-{
-    s32 unk_0;
-    f32 local_0[3], left_normal[3], left_hit[3], left_start[3], side_left[3], skew_left[3];
-    f32 right_end[3], right_normal[3], right_hit[3], right_start[3], side_right[3], skew_right[3];
-    f32 fwd[3], base[3];
-    ml_getScaledVec3f(fwd, dir, back_offset);
-    ml_vec3f_sum(base, origin, fwd);
-    ml_getScaledVec3f(fwd, dir, reach);
-    func_800EF934(skew_left, fwd, -skew);
-    func_800EF934(skew_right, fwd, skew);
-    ml_vec3f_assign_value(side_left, fwd[2], fwd[1], -fwd[0]);
-    ml_vec3f_assign_value(side_right, -fwd[2], fwd[1], fwd[0]);
-    ml_vec3f_set_length(side_left, 30.0f);
-    ml_vec3f_set_length(side_right, 30.0f);
-    ml_vec3f_sum(left_start, base, side_left);
-    ml_vec3f_sum(right_start, base, side_right);
-    ml_vec3f_sum(local_0, left_start, skew_left);
-    ml_vec3f_sum(right_end, right_start, skew_right);
-    if (!func_80096DD4(left_hit, left_normal, left_start, local_0))
+s32 func_80096E30(ba_unknown_98_s* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5) {
+    s32 var_v1;
+    f32 spB8[3];
+    f32 spAC[3];
+    f32 spA0[3];
+    f32 sp94[3];
+    f32 sp88[3];
+    f32 sp7C[3];
+    f32 sp70[3];
+    f32 sp64[3];
+    f32 sp58[3];
+    f32 sp4C[3];
+    f32 sp40[3];
+    f32 sp34[3];
+    f32 sp28[3];
+    f32 sp1C[3];
+
+    ml_getScaledVec3f(sp28, arg0->unk0, arg4);
+    ml_vec3f_sum(sp1C, arg2, sp28);
+    ml_getScaledVec3f(sp28, arg0->unk0, arg3);
+    func_800EF934(sp7C, sp28, -arg5);
+    func_800EF934(sp34, sp28, arg5);
+    ml_vec3f_assign_value(sp88, sp28[2], sp28[1], -sp28[0]);
+    ml_vec3f_assign_value(sp40, -sp28[2], sp28[1], sp28[0]);
+    ml_vec3f_set_length(sp88, 30.0f);
+    ml_vec3f_set_length(sp40, 30.0f);
+    ml_vec3f_sum(sp94, sp1C, sp88);
+    ml_vec3f_sum(sp4C, sp1C, sp40);
+    ml_vec3f_sum(spB8, sp94, sp7C);
+    ml_vec3f_sum(sp70, sp4C, sp34);
+    if (func_80096DD4(spA0, spAC, sp94, spB8) == 0) {
         return 0;
-    if (!func_80096DD4(right_hit, right_normal, right_start, right_end))
+    }
+    if (func_80096DD4(sp58, sp64, sp4C, sp70) == 0) {
         return 1;
-    if (ml_vec3f_dot_product(left_normal, right_normal) <= 0.1f)
+    }
+    if (ml_vec3f_dot_product(spAC, sp64) <= 0.1f) {
         return 4;
-    func_800EFE50(out_pos, left_hit, right_hit, 0.5f);
-    ml_vec3f_sum(dir, left_normal, right_normal);
-    ml_vec3f_apply_scale(dir, -0.5f);
-    ml_vec3f_normalizeMagnitude(dir);
-    return ml_vec3f_is_equal(left_normal, right_normal) ? 2 : 3;
+    }
+    func_800EFE50(arg1, spA0, sp58, 0.5f);
+    ml_vec3f_sum(arg0->unk0, spAC, sp64);
+    ml_vec3f_apply_scale(arg0->unk0, -0.5f);
+    ml_vec3f_normalizeMagnitude(arg0->unk0);
+    if (ml_vec3f_is_equal(spAC, sp64) != 0) {
+        var_v1 = 2;
+    } else {
+        var_v1 = 3;
+    }
+    return var_v1;
 }
 
-// Ray test between two heights relative to pos; returns 1 on hit.
-s32 func_8009700C(s32 player, s32 out_hit, u8 *pos, f32 top_offset, f32 bottom_offset)
-{
-    u8 *z_bytes;
-    f32 *z_ptr;
-    s32 end_pt;
-    u8 *y_bytes;
-    f32 *z_ptr2;
-    s32 start_pt;
-    // Matching: the extra pointer temporaries are needed for the match.
-    z_ptr = (f32 *) (pos + 8);
-    y_bytes = pos + 4;
-    z_bytes = pos + 8;
-    z_ptr2 = (f32 *) z_bytes;
-    ml_vec3f_assign_value(&start_pt, *(f32 *) pos, *(f32 *) (pos + 4) + top_offset, *z_ptr2);
-    ml_vec3f_assign_value(&end_pt, *(f32 *) pos, *(f32 *) y_bytes + bottom_offset, *z_ptr);
-    if (func_800C6A7C(&start_pt, &end_pt, out_hit, 0x420025) != 0) {
+s32 func_8009700C(PlayerState* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4) {
+    f32 sp2C[3];
+    f32 sp20[3];
+
+    ml_vec3f_assign_value(sp20, arg2[0], arg2[1] + arg3, arg2[2]);
+    ml_vec3f_assign_value(sp2C, arg2[0], arg2[1] + arg4, arg2[2]);
+    if (func_800C6A7C(sp20, sp2C, arg1, 0x420025) != 0) {
         return 1;
     }
     return 0;
 }
 
-// Ray test from origin along dir for the given range; returns 1 on hit.
-s32 func_800970A4(f32 *origin, f32 *dir, f32 range)
-{
-    s32 pad;
-    f32 end[3];
-    f32 hit[3];
-    s32 blocked;
+s32 func_800970A4(f32* arg0, f32* arg1, f32 arg2) {
+    s32 var_v1;
+    f32 sp28[3];
+    f32 sp1C[3];
 
-    ml_vec3f_scaled_sum(end, origin, dir, range);
-    if (func_800C6A7C(origin, end, hit, 0x420025) != 0) {
-        blocked = 1;
+    ml_vec3f_scaled_sum(sp28, arg0, arg1, arg2);
+    if (func_800C6A7C(arg0, sp28, sp1C, 0x420025) != 0) {
+        var_v1 = 1;
     } else {
-        blocked = 0;
+        var_v1 = 0;
     }
-    return blocked;
+    return var_v1;
 }
 
-// Side ray checks around the ledge point; returns 0 if blocked.
-s32 func_80097104(State97104 *player, f32 *point, f32 radius)
-{
-    f32 local_0[3];
-    f32 probe_top[3];
-    f32 probe_bottom[3];
-    f32 up[3];
-    f32 side[3];
-    f32 neg_side[3];
-    f32 range;
-    f32 side_dot;
-    f32 heading[3];
-    ml_getScaledVec3f(local_0, player->local_0, radius);
-    ml_getdiff_vec3f(probe_top, point, local_0);
-    ml_vec3f_assign_value(up, 0.0f, 1.0f, 0.0f);
-    ml_vec3f_cross_product(side, player->local_0, up);
-    ml_getScaledVec3f(neg_side, side, -1.0f);
-    func_8009BB24(player, heading);
-    heading[1] = 0.0f;
-    ml_vec3f_normalizeMagnitude(heading);
-    side_dot = ml_vec3f_dot_product(side, heading);
-    ml_vec3f_assign_value(probe_bottom, probe_top[0], probe_top[1] - 50.0f, probe_top[2]);
-    if (side_dot > 0.0f) {
-        range = radius + 4.0f;
-        if (func_800970A4(probe_top, side, range))
+s32 func_80097104(PlayerState* arg0, f32* arg1, f32 arg2) {
+    f32 sp6C[3];
+    f32 sp60[3];
+    f32 sp54[3];
+    f32 sp48[3];
+    f32 sp3C[3];
+    f32 sp30[3];
+    f32 sp18;
+    f32 sp28;
+    f32 sp1C[3];
+
+    ml_getScaledVec3f(sp6C, arg0->unk98->unk0, arg2);
+    ml_getdiff_vec3f(sp60, arg1, sp6C);
+    ml_vec3f_assign_value(sp48, 0.0f, 1.0f, 0.0f);
+    ml_vec3f_cross_product(sp3C, arg0->unk98->unk0, sp48);
+    ml_getScaledVec3f(sp30, sp3C, -1.0f);
+    func_8009BB24(arg0, sp1C);
+    sp1C[1] = 0.0f;
+    ml_vec3f_normalizeMagnitude(sp1C);
+    sp28 = ml_vec3f_dot_product(sp3C, sp1C);
+    ml_vec3f_assign_value(sp54, sp60[0], sp60[1] - 50.0f, sp60[2]);
+    if (0.0f < sp28) {
+        sp18 = arg2 + 4.0f;
+        if (func_800970A4(sp60, sp3C, sp18) != 0) {
             return 0;
-        if (func_800970A4(probe_bottom, side, range))
+        }
+        if (func_800970A4(sp54, sp3C, sp18) != 0) {
             return 0;
+        }
     }
-    if (side_dot < 0.0f) {
-        range = -(radius + 4.0f);
-        if (func_800970A4(probe_top, side, range))
+    if (sp28 < 0.0f) {
+        sp18 = -(arg2 + 4.0f);
+        if (func_800970A4(sp60, sp3C, sp18) != 0) {
             return 0;
-        if (func_800970A4(probe_bottom, side, range))
+        }
+        if (func_800970A4(sp54, sp3C, sp18) != 0) {
             return 0;
+        }
     }
     return 1;
 }
 
-// Probes for a ledge near pos and stores the result code in the ledge state; returns 1 when found.
-s32 func_800972BC(void *player, f32 *pos)
-{
-    f32 skew;
-    f32 local_0;
-    f32 height;
-    f32 probe_pos[3];
-    f32 edge_pos[3];
-    f32 hit_normal[3];
-    f32 inset[3];
-    ml_vec3f_copy(probe_pos, pos);
-    func_80095870(player, &height, &local_0);
-    probe_pos[1] += height - local_0;
-    if (STATE(player)->active)
-        skew = 15.0f;
-    else
-        skew = 0.0f;
-    switch (func_80096E30(STATE(player), edge_pos, probe_pos, local_0 + 30.0f, -local_0 * 0.5f,
-                          skew)) {
-        case 0:
-            STATE(player)->state = 2;
-            return 0;
-        case 1:
-            STATE(player)->state = 3;
-            return 0;
-        case 4:
-            STATE(player)->state = 3;
-            return 0;
-        case 2:
-            STATE(player)->active = 1;
-            break;
-        case 3:
-            STATE(player)->active = 0;
-            break;
+s32 func_800972BC(PlayerState* arg0, f32* arg1) {
+    f32 temp_f0;
+    f32 sp60;
+    f32 sp5C;
+    f32 sp50[3];
+    f32 sp44[3];
+    f32 sp38[3];
+    f32 sp2C[3];
+
+    ml_vec3f_copy(sp50, arg1);
+    func_80095870(arg0, &sp5C, &sp60);
+    sp50[1] = sp50[1] + (sp5C - sp60);
+    if (arg0->unk98->unk24 != 0) {
+        temp_f0 = 15.0f;
+    } else {
+        temp_f0 = 0.0f;
     }
-    ml_vec3f_copy(STATE(player)->position, edge_pos);
-    if (!func_80097104(player, edge_pos, local_0))
+    switch (func_80096E30(arg0->unk98, sp44, sp50, sp60 + 30.0f, -sp60 * 0.5f, temp_f0)) {
+    case 0:
+        arg0->unk98->unk25 = 2;
         return 0;
-    ml_getScaledVec3f(inset, STATE(player)->direction, local_0 + -18.0f);
-    ml_getdiff_vec3f(probe_pos, edge_pos, inset);
-    probe_pos[1] = edge_pos[1] - height + -43.0f;
-    if (func_8009700C(player, hit_normal, probe_pos, local_0 * 0.75f + height, -50.0f)) {
-        if (hit_normal[1] > 0.0f) {
-            STATE(player)->state = 4;
+    case 1:
+        arg0->unk98->unk25 = 3;
+        return 0;
+    case 4:
+        arg0->unk98->unk25 = 3;
+        return 0;
+    case 2:
+        arg0->unk98->unk24 = 1;
+        break;
+    case 3:
+        arg0->unk98->unk24 = 0;
+        break;
+    }
+    ml_vec3f_copy(arg0->unk98->unkC, sp44);
+    if (func_80097104(arg0, sp44, sp60) == 0) {
+        return 0;
+    }
+    ml_getScaledVec3f(sp2C, arg0->unk98->unk0, sp60 + -18.0f);
+    ml_getdiff_vec3f(sp50, sp44, sp2C);
+    sp50[1] = (sp44[1] - sp5C) + -43.0f;
+    if (func_8009700C(arg0, sp38, sp50, sp60 * 0.75f + sp5C, -50.0f) != 0) {
+        if (0.0f < sp38[1]) {
+            arg0->unk98->unk25 = 4;
         } else {
-            STATE(player)->state = 5;
+            arg0->unk98->unk25 = 5;
         }
         return 0;
     }
-    ml_vec3f_copy(STATE(player)->offset, probe_pos);
-    STATE(player)->state = 1;
+    ml_vec3f_copy(arg0->unk98->unk18, sp50);
+    arg0->unk98->unk25 = 1;
     return 1;
 }
 
-f32 func_800974FC(PlayerState *player)
-{
-    f32 local_0;
-    func_800F1EA4(*(struct ba_unk_9C **) ((char *) player + 152), &local_0);
-    return local_0;
+f32 func_800974FC(PlayerState* arg0) {
+    f32 sp1C;
+
+    func_800F1EA4((f32*)arg0->unk98, &sp1C);
+    return sp1C;
 }
 
-// Returns the ledge state code.
-s32 func_80097524(PlayerState *player)
-{
-    return (*(u8 **) ((char *) player + 0x98))[0x25];
+u8 func_80097524(PlayerState* arg0) {
+    return arg0->unk98->unk25;
 }
 
-// Headroom check above the ledge: returns 1 when the ray and both spheres are clear.
-s32 func_80097530(PlayerState *player)
-{
-    f32 local_0, height;
-    f32 probe_start[3], probe_end[3], target[3], hit[3];
-    func_80095870(player, &height, &local_0);
-    ml_getScaledVec3f(target, ((Actor97530 *) player)->local_0->local_0, 25.0f);
-    ml_vec3f_add(target, ((Actor97530 *) player)->local_0->position);
-    ml_vec3f_assign_value(probe_start, target[0], target[1] + 6.0f, target[2]);
-    ml_vec3f_assign_value(probe_end, target[0], target[1] + height + local_0 + 5.0f, target[2]);
-    if (func_800C6A7C(probe_start, probe_end, hit, 0x420025))
+s32 func_80097530(PlayerState* arg0) {
+    f32 sp54;
+    f32 sp50;
+    f32 sp44[3];
+    f32 sp38[3];
+    f32 sp2C[3];
+    f32 sp20[3];
+
+    func_80095870(arg0, &sp50, &sp54);
+    ml_getScaledVec3f(sp2C, arg0->unk98->unk0, 25.0f);
+    ml_vec3f_add(sp2C, arg0->unk98->unkC);
+    ml_vec3f_assign_value(sp44, sp2C[0], sp2C[1] + 6.0f, sp2C[2]);
+    ml_vec3f_assign_value(sp38, sp2C[0], sp2C[1] + sp50 + sp54 + 5.0f, sp2C[2]);
+    if (func_800C6A7C(sp44, sp38, sp20, 0x420025) != 0) {
         return 0;
-    ml_vec3f_assign_value(probe_start, target[0], target[1] + height, target[2]);
-    if (func_800C6C94(probe_start, local_0 + 5.0f, hit, 0x420025))
+    }
+    ml_vec3f_assign_value(sp44, sp2C[0], sp2C[1] + sp50, sp2C[2]);
+    if (func_800C6C94(sp44, sp54 + 5.0f, sp20, 0x420025) != 0) {
         return 0;
-    ml_vec3f_assign_value(probe_start, target[0], target[1] + height - local_0 * 0.75f, target[2]);
-    if (func_800C6C94(probe_start, local_0 + 5.0f, hit, 0x420025))
+    }
+    ml_vec3f_assign_value(sp44, sp2C[0], (sp2C[1] + sp50) - (sp54 * 0.75f), sp2C[2]);
+    if (func_800C6C94(sp44, sp54 + 5.0f, sp20, 0x420025) != 0) {
         return 0;
+    }
     return 1;
 }
 
-// Can-grab-ledge check; blocked while state timer 7 (cooldown) is active.
-s32 func_800976DC(u8 *player)
-{
-    local_0 info;
-    u8 *ledge;
+s32 func_800976DC(PlayerState* arg0) {
+    f32 sp74;
+    f32 sp70;
+    f32 sp64[3];
+    f32 sp58[3];
+    f32 sp4C[3];
+    f32 sp28[3][3];
+    ba_unknown_98_s* temp_v0;
 
-    if (bastatetimer_isActive(player, 7) != 0) {
+    if (bastatetimer_isActive(arg0, BA_STATE_TIMER_ID_7_UNKNOWN) != 0) {
         return 0;
     }
-    if (func_8009650C(player) == 0) {
+    if (func_8009650C(arg0) == 0) {
         return 0;
     }
-
-    func_80096440(player, info.normal);
-    if ((0.028f < info.normal[1]) && (0.98f > info.normal[1])) {
+    func_80096440(arg0, sp58);
+    if ((0.028f < sp58[1]) && (sp58[1] < 0.98f)) {
         return 0;
     }
-
-    player_getCoords(player, info.pos);
-    func_80095870(player, &info.height, &info.radius);
-    info.pos[1] += info.height;
-    func_8009646C(player, info.local_0);
-    func_800F0410(info.unk_24, info.local_0, info.pos);
-    ml_getdiff_vec3f(*(u8 **) (player + 0x98), info.unk_24, info.pos);
-    *(f32 *) (*(u8 **) (player + 0x98) + 4) = 0.0f;
-    ml_vec3f_normalizeMagnitude(*(u8 **) (player + 0x98));
-
-    if ((*(f32 *) ((ledge = *(u8 **) (player + 0x98)) + 0) == 0.0f) &&
-        (*(f32 *) (ledge + 8) == 0.0f)) {
+    player_getCoords(arg0, sp64);
+    func_80095870(arg0, &sp70, &sp74);
+    sp64[1] = sp64[1] + sp70;
+    func_8009646C(arg0, sp28);
+    func_800F0410(sp4C, sp28[0], sp64);
+    ml_getdiff_vec3f(arg0->unk98->unk0, sp4C, sp64);
+    arg0->unk98->unk0[1] = 0.0f;
+    ml_vec3f_normalizeMagnitude(arg0->unk98->unk0);
+    temp_v0 = arg0->unk98;
+    if ((temp_v0->unk0[0] == 0.0f) && (temp_v0->unk0[2] == 0.0f)) {
         return 0;
     }
-
-    ledge[0x24] = 1;
-    player_getCoords(player, info.pos);
-    if (func_800972BC(player, info.pos) == 0) {
+    temp_v0->unk24 = 1;
+    player_getCoords(arg0, sp64);
+    if (func_800972BC(arg0, sp64) == 0) {
         return 0;
     }
-    return func_800972BC(player, *(u8 **) (player + 0x98) + 0x18);
+    return func_800972BC(arg0, arg0->unk98->unk18);
 }
 
-// Marks the ledge active and starts the 0.2 s cooldown (state timer 7).
-void func_80097858(player) u8 *player;
-{
-    (*(s8 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0x98)))) + (0x24))) = 1;
-    bastatetimer_set(player, 7, 0x3E4CCCCD);
+void func_80097858(PlayerState* arg0) {
+    arg0->unk98->unk24 = 1;
+    bastatetimer_set(arg0, 7, 0.2f);
 }
 
-void func_8009788C(player) u8 *player;
-{
-    *((u8 *) ((*((u8 **) (player + 0x98))) + 0x24)) = 1 ^ 0; // Matching: "^ 0" is needed for the match.
-    *((u8 *) ((*((u8 **) (player + 0x98))) + 0x26)) = 1;
+void func_8009788C(PlayerState* arg0) {
+    arg0->unk98->unk24 = 1;
+    arg0->unk98->unk26 = 1;
 }
 
-// Collision mode 7 update: keeps the player attached to the ledge.
-void func_800978A4(player) u8 *player;
-{
-    s32 local_0[3];
-    s32 target_pos[3];
-    s32 saved_dir[3];
-    u8 *ledge;
+void func_800978A4(PlayerState* arg0) {
+    f32 sp3C[3];
+    f32 sp30[3];
+    f32 sp24[3];
 
-    func_8009C15C(player, &local_0);
-    // Matching: the bare block is needed for the match.
-    {
-        ledge = *(u8 **) (player + 0x98);
+    func_8009C15C(arg0, sp3C);
+    if (arg0->unk98->unk26 != 0) {
+        arg0->unk98->unk26 = 0;
+        ml_vec3f_copy(sp30, arg0->unk98->unk18);
+    } else {
+        player_getCoords(arg0, sp30);
     }
-
-    if (*(u8 *) (ledge + 0x26) != 0) {
-        *(u8 *) (ledge + 0x26) = 0;
-        ml_vec3f_copy(&target_pos, *(u8 **) (player + 0x98) + 0x18);
+    ml_vec3f_copy(sp24, arg0->unk98->unk0);
+    if (func_800972BC(arg0, sp30) != 0) {
+        ml_vec3f_copy(sp30, arg0->unk98->unk18);
+        baphysics_set_vertical_velocity(arg0, 1.0f);
+    } else {
+        ml_vec3f_copy(sp30, sp3C);
+        ml_vec3f_copy(arg0->unk98->unk0, sp24);
     }
-
-    else {
-        player_getCoords(player, &target_pos);
-    }
-    ml_vec3f_copy(&saved_dir, *((u8 **) (player + 0x98)));
-
-    if (func_800972BC(player, &target_pos) != 0) {
-        ml_vec3f_copy(&target_pos, *(u8 **) (player + 0x98) + 0x18);
-        baphysics_set_vertical_velocity(player, 1.0f);
-    }
-
-    else {
-        ml_vec3f_copy(&target_pos, &local_0);
-        ml_vec3f_copy(*((u8 **) (player + 0x98)), &saved_dir);
-    }
-    player_setCoords(player, &target_pos);
+    player_setCoords(arg0, sp30);
 }

@@ -1,47 +1,40 @@
-// World lifecycle: initialises a map's subsystems in a fixed order, parses its setup file, frees
-// everything in order and handles map changes for music, sfx and environment.
+#include "gs/worldDll.h"
 
-#include "common.h"
-
-typedef struct {
-    s16 unk_0;
-    u16 map_id;
-    s32 section_index;
-    s16 unk_8;
-    s16 pad_A[2];
-    u16 prev_map_id;
-} GSWorldData49;
-
-// Map init/free order, setup-file parse and map-change notification.
-// Parses the map's setup file, dispatching each entry by its tag.
-void gsworldDll_entrypoint_0(s32 map_id, s32 param_1)
+void gsworldDll_entrypoint_0(s32 map, s32 arg1)
 {
-    s32 setup;
+    File* file;
 
     func_8001A2B0();
-    setup = _gsmaker_entrypoint_2(map_id);
-    if (_gsmaker_entrypoint_16(setup, 0) == 0) {
-        do {
-            if (_gsmaker_entrypoint_16(setup, 2) == 0) {
-                if (_gsmaker_entrypoint_16(setup, 1) != 0) {
-                    func_800BDC68(setup);
-                } else if (_gsmaker_entrypoint_16(setup, 4) != 0) {
-                    func_800C90F4(setup);
-                } else if (_gsmaker_entrypoint_16(setup, 5) == 0) {
-                    if (_gsmaker_entrypoint_16(setup, 6) != 0) {
-                        _cadbio_entrypoint_0(setup);
-                    } else if (_gsmaker_entrypoint_16(setup, 7) != 0) {
-                        func_800BDC90(setup);
-                    }
-                }
-            }
-        } while (_gsmaker_entrypoint_16(setup, 0) == 0);
+    file = _gsmaker_entrypoint_2(map);
+    while (!_gsmaker_entrypoint_16(file, 0))
+    {
+        if (_gsmaker_entrypoint_16(file, 2))
+        {
+        }
+        else if (_gsmaker_entrypoint_16(file, 1))
+        {
+            func_800BDC68(file);
+        }
+        else if (_gsmaker_entrypoint_16(file, 4))
+        {
+            func_800C90F4(file);
+        }
+        else if (_gsmaker_entrypoint_16(file, 5))
+        {
+        }
+        else if (_gsmaker_entrypoint_16(file, 6))
+        {
+            _cadbio_entrypoint_0(file);
+        }
+        else if (_gsmaker_entrypoint_16(file, 7))
+        {
+            func_800BDC90(file);
+        }
     }
-    _gsmaker_entrypoint_0(setup);
+    _gsmaker_entrypoint_0(file);
 }
 
-// Frees the map's subsystems in a fixed order.
-void gsworldDll_entrypoint_1(u8 *world)
+void gsworldDll_entrypoint_1(GsWorldState* self)
 {
     _gccollectDll_entrypoint_5();
     func_800EA148(3);
@@ -86,7 +79,7 @@ void gsworldDll_entrypoint_1(u8 *world)
     func_800D2E4C();
     func_800EBC04();
     _gldialog_entrypoint_3();
-    func_800FF038(*(u16 *) ((s8 *) world + 2));
+    func_800FF038(self->map);
     func_800DBB24();
     func_800E8B04();
     func_800D2970();
@@ -94,15 +87,14 @@ void gsworldDll_entrypoint_1(u8 *world)
     func_800BC8A0();
 }
 
-// Initialises a map: runs the subsystem init functions in a fixed order.
-void gsworldDll_entrypoint_2(GSWorldData49 *world, unsigned int map_id, s32 param_2, s32 param_3)
+void gsworldDll_entrypoint_2(GsWorldState* self, s32 map, s32 arg2, s32 arg3)
 {
-    world->prev_map_id = world->map_id;
-    world->unk_0 = 3;
-    world->map_id = map_id;
-    world->section_index = _gcsectionDll_entrypoint_2(map_id);
-    world->unk_8 = param_2;
-    func_800A9EC0((s32) map_id);
+    self->unkE = self->map;
+    self->unk0 = 3;
+    self->map = map;
+    self->unk4 = _gcsectionDll_entrypoint_2(map);
+    self->unk8 = arg2;
+    func_800A9EC0(map);
     func_800D8800();
     func_800BC690();
     func_800E829C();
@@ -139,15 +131,16 @@ void gsworldDll_entrypoint_2(GSWorldData49 *world, unsigned int map_id, s32 para
     func_800CB988();
     func_800BD570();
     func_800FA010();
-    if (param_3 != 0xF) {
-        gsworldDll_entrypoint_0((s32) map_id, param_3);
+    if (arg3 != 0xF)
+    {
+        gsworldDll_entrypoint_0(map, arg3);
     }
     func_800BF68C();
     func_800D2CD0();
     func_800D5250();
     func_800C00BC();
     func_800DA048();
-    _glintrosyncDll_entrypoint_6((s32) map_id);
+    _glintrosyncDll_entrypoint_6(map);
     func_800D7418();
     _glhittableDll_entrypoint_0();
     func_8010D790();
@@ -157,34 +150,27 @@ void gsworldDll_entrypoint_2(GSWorldData49 *world, unsigned int map_id, s32 para
     func_800FE740();
     func_800C73A4();
     _chbounce_entrypoint_0();
-    func_800A5124(world->unk_8);
+    func_800A5124(self->unk8);
     func_800B5DFC();
     func_800A5C94();
     _glcutDll_entrypoint_4();
 }
 
-// Map change: notifies the music/sfx/env subsystems, then stores the new map.
-void gsworldDll_entrypoint_3(s16 *cur_map, long next_map)
+void gsworldDll_entrypoint_3(GsWorldState* self, s32 arg1)
 {
-    func_8001A2B0(cur_map, next_map);
-    func_800A5104(*cur_map, next_map);
-    func_800C2A5C(*cur_map, next_map);
-    func_800FE8BC(*cur_map, next_map);
-    func_800C7574(*cur_map, next_map);
-    func_800B5654(*cur_map, next_map);
-    *cur_map = next_map;
+    func_8001A2B0();
+    func_800A5104(self->unk0, arg1);
+    func_800C2A5C(self->unk0, arg1);
+    func_800FE8BC(self->unk0, arg1);
+    func_800C7574(self->unk0, arg1);
+    func_800B5654(self->unk0, arg1);
+    self->unk0 = arg1;
 }
 
-// Empty debug print stub with the 'world.gs' file name.
-// Stripped debug assert.
-void func_8080054C_gsworldDll(s32 arg0, s32 arg1, s32 arg2)
-{
+void func_8080054C_gsworldDll(s32 arg0, s32 arg1, char* arg2) {
 }
 
-// Matching: no return statement, needed for the match.
-int gsworldDll_entrypoint_4(volatile u16 *param_0)
+void gsworldDll_entrypoint_4(GsWorldState* self)
 {
-    int unk_0;
-    unk_0 = 1;
-    func_8080054C_gsworldDll(unk_0, param_0[unk_0], "world.gs");
+    func_8080054C_gsworldDll(1, self->map, "world.gs");
 }

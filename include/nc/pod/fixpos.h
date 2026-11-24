@@ -1,0 +1,35 @@
+#ifndef __NC_POD_FIXPOS_H__
+#define __NC_POD_FIXPOS_H__
+
+#include "common.h"
+#include "core1/1E2B200.h"
+#include "core1/1E32FE0.h"
+#include "core2/1E7EE40.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ECE0B0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EDFED0.h"
+#include "core2/1EE92B0.h"
+#include "ca/dbfunc.h"
+#include "nc/pod.h"
+
+typedef struct nc_pod_fixpos_s {
+    /* 0x00 */ f32 position[3];
+    /* 0x0C */ f32 rotation[3];
+    /* 0x18 */ Unk80132ED0* unk18;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ f32 target[3];
+    /* 0x2C */ s16 unk2C;
+    /* 0x30 */ f32 unk30;
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ s16 unk38;
+    /* 0x3C */ s32 unk3C;
+    /* 0x40 */ u8 unk40;
+    /* 0x41 */ u8 unk41;
+    /* 0x42 */ u8 unk42;
+} NcPodFixpos;
+
+NcPodFixpos* ncpodfixpos_entrypoint_2(s16);
+
+#endif

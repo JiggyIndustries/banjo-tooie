@@ -1,53 +1,38 @@
-// Probably a map-marker search: collects up to 40 level-setup markers near a position (optionally
-// of one type), returning each one's position, type, yaw and scale/radius.
-#include "common.h"
-// TU-NOTE: the .data of this overlay is defined here in C; values come from the ROM.
+#include "su/baddiemarker.h"
 
-typedef struct MarkerSearchResult {
-    f32 pos[3];
-    s32 type;
-    f32 yaw;
-    f32 scale;
-} MarkerSearchResult;
-extern f32 _gspropmarker_entrypoint_3(void *);
+Prop* B_808001E0_subaddiemarker[40];
 
-// TU-NOTE: this .bss object is defined ahead of its first use because IDO places
-// .bss objects used before their definition first, the rest in definition order.
-u8 *B_808001E0_subaddiemarker[40];
-
-// Collects up to 40 markers near search_pos into out; returns the count.
-s32 subaddiemarker_entrypoint_0(s32 unk_0, void *search_pos, MarkerSearchResult *out,
-                                s32 unk_3)
+s32 subaddiemarker_entrypoint_0(void* arg0, s32 propId, MarkerRecord* record, s32 arg3)
 {
     s32 count;
     s32 i;
-    count = _gccubesearch_entrypoint_9(search_pos, B_808001E0_subaddiemarker, 40);
+
+    count = _gccubesearch_entrypoint_9(propId, B_808001E0_subaddiemarker, 40);
     for (i = 0; i < count; i++) {
-        out->scale = _gspropmarker_entrypoint_3(B_808001E0_subaddiemarker[i]);
-        out->yaw = (f32) (*(u32 *) (B_808001E0_subaddiemarker[i] + 0xC) >> 23);
-        out->type = (u32) *(u16 *) (B_808001E0_subaddiemarker[i] + 6) >> 7;
-        ml_vec3s_to_vec3f(out->pos, B_808001E0_subaddiemarker[i]);
-        out++;
+        record->value = _gspropmarker_entrypoint_3(B_808001E0_subaddiemarker[i]);
+        record->rotation = B_808001E0_subaddiemarker[i]->FlagOrRotation;
+        record->type = B_808001E0_subaddiemarker[i]->unk6_7;
+        ml_vec3s_to_vec3f(record->position, B_808001E0_subaddiemarker[i]->position);
+        record++;
     }
     return count;
 }
 
-// Like entry 0, but only markers of the given type.
-s32 subaddiemarker_entrypoint_1(s32 unk_0, f32 *search_pos, s32 type, MarkerSearchResult *out)
+s32 subaddiemarker_entrypoint_1(void* arg0, s32 propId, s32 type, MarkerRecord* record, s32 arg4)
 {
-    s32 found;
     s32 count;
+    s32 found;
     s32 i;
 
-    count = _gccubesearch_entrypoint_9(search_pos, B_808001E0_subaddiemarker, 40);
+    count = _gccubesearch_entrypoint_9(propId, B_808001E0_subaddiemarker, 40);
     found = 0;
     for (i = 0; i < count; i++) {
-        if (((u32) *(u16 *) (B_808001E0_subaddiemarker[i] + 6) >> 7) == type) {
-            out->scale = _gspropmarker_entrypoint_3(B_808001E0_subaddiemarker[i]);
-            out->yaw = (f32) (*(u32 *) (B_808001E0_subaddiemarker[i] + 0xC) >> 23);
-            out->type = (u32) *(u16 *) (B_808001E0_subaddiemarker[i] + 6) >> 7;
-            ml_vec3s_to_vec3f(out->pos, B_808001E0_subaddiemarker[i]);
-            out++;
+        if (type == B_808001E0_subaddiemarker[i]->unk6_7) {
+            record->value = _gspropmarker_entrypoint_3(B_808001E0_subaddiemarker[i]);
+            record->rotation = B_808001E0_subaddiemarker[i]->FlagOrRotation;
+            record->type = B_808001E0_subaddiemarker[i]->unk6_7;
+            ml_vec3s_to_vec3f(record->position, B_808001E0_subaddiemarker[i]->position);
+            record++;
             found++;
         }
     }

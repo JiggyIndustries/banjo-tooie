@@ -1,79 +1,65 @@
-// Probably map-section awareness for actors: hides, disables or restores an actor depending on
-// whether its map section is loaded, and snaps an actor onto the section mesh below it.
-#include "common.h"
+#include "su/baddiesect.h"
 
-typedef struct {
-    u8 pad_0[0x70];
-    u32 pad_1 : 28;
-    u32 flag_3 : 1;
-    u32 pad_2 : 3;
-} SectFlags30;
-extern void *func_800BF704(void);
-extern void *_gcmapsects_entrypoint_25(void *, s32, f32 *, f32 *, f32 *, s32);
-extern s32 func_800F1B78(f32 *, f32 *, f32, f32);
-
-// If the actor's map section is not loaded, apply the hide/disable options in flags; otherwise undo them.
-// Returns whether the section is loaded.
-s32 subaddiesect_entrypoint_0(Actor *actor, s32 section, u32 flags)
+s32 subaddiesect_entrypoint_0(Actor* arg0, s32 sect, u32 flags)
 {
-    if (!_gcmapsects_entrypoint_5(section)) {
-        if ((flags & 1) && ((SectFlags30 *) actor)->flag_3)
-            func_8010381C(actor);
-        if (flags & 2)
-            actor_disableCollision(actor);
-        if (flags & 4)
-            func_8010A624(actor);
-        if (flags & 8)
-            actor->unk64_16 = 0;
-        return 0;
-    } else {
-        if (flags & 2)
-            actor_enableCollision(actor);
-        if (flags & 4)
-            func_8010A63C(actor);
-        if (flags & 8) {
-            if ((flags & 0x10) && !(*(u16 *) ((u8 *) actor + 0x64) & 1))
-                _subaddiefade_entrypoint_2(actor);
-            actor->unk64_16 = 1;
+    if (!_gcmapsects_entrypoint_5(sect)) {
+        if ((flags & 1) && arg0->unk70_3) {
+            func_8010381C(arg0);
         }
-        return 1;
+        if (flags & 2) {
+            actor_disableCollision(arg0);
+        }
+        if (flags & 4) {
+            func_8010A624(arg0);
+        }
+        if (flags & 8) {
+            arg0->unk64_16 = 0;
+        }
+        return FALSE;
     }
+    if (flags & 2) {
+        actor_enableCollision(arg0);
+    }
+    if (flags & 4) {
+        func_8010A63C(arg0);
+    }
+    if (flags & 8) {
+        if ((flags & 0x10) && !arg0->unk64_16) {
+            _subaddiefade_entrypoint_2(arg0);
+        }
+        arg0->unk64_16 = 1;
+    }
+    return TRUE;
 }
 
-// Matching: the missing return and the temporary are needed for the match.
-s32 subaddiesect_entrypoint_1(s32 actor)
+s32 subaddiesect_entrypoint_1(Actor* arg0)
 {
-    s32 unk_0 = actor + 4;
-    _gcmapsects_entrypoint_4(unk_0);
+    return _gcmapsects_entrypoint_4(arg0->position);
 }
 
-// Probe the section mesh below the actor (+/-100); with snap, move onto it and align pitch/roll.
-s32 subaddiesect_entrypoint_2(Actor *actor, s32 section, s32 snap)
+s32 subaddiesect_entrypoint_2(Actor* arg0, s32 sect, s32 snap)
 {
-    f32 from[3];
-    f32 to[3];
+    f32 top[3];
+    f32 bottom[3];
     f32 normal[3];
-    void *surface;
-    f32 tilt[3];
+    s32* hit;
+    f32 rot[3];
 
-    ml_vec3f_copy(from, actor->position);
-    ml_vec3f_copy(to, actor->position);
-    from[1] += 100.0f;
-    to[1] -= 100.0f;
-    surface = _gcmapsects_entrypoint_25(func_800BF704(), section, from, to, normal,
-                                        actor->unk14);
-    if (surface != NULL) {
+    ml_vec3f_copy(top, arg0->position);
+    ml_vec3f_copy(bottom, arg0->position);
+    top[1] += 100.0f;
+    bottom[1] -= 100.0f;
+    hit = _gcmapsects_entrypoint_25(func_800BF704(), sect, top, bottom, normal, arg0->unk14);
+    if (hit) {
         if (snap) {
-            actor->position[1] = to[1];
-            if (func_800F1B78(tilt, normal, actor->rotation[1], 1.0f)) {
-                actor->rotation[0] = tilt[0];
-                actor->rotation[2] = tilt[2];
+            arg0->position[1] = bottom[1];
+            if (func_800F1B78(rot, normal, arg0->rotation[1], 1.0f)) {
+                arg0->rotation[0] = rot[0];
+                arg0->rotation[2] = rot[2];
             }
         }
-        func_801045AC(actor, normal, to, *(s32 *) ((u8 *) surface + 8));
-        return 1;
+        func_801045AC(arg0, normal, bottom, hit[2]);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.

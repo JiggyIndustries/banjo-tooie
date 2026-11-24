@@ -1,57 +1,42 @@
-// Most likely the story director of the Jingaling plot: picks a script by current map
-// (Jinjo Village, Jinjo houses, Wooded Hollow, temple drain/repair, Cauldron Keep gun chamber).
-// A vertex callback fades map layers by distance during the drain and repair sequences.
-#include "common.h"
+#include "ch/kingjinjobits.h"
 
-extern int D_80800A80_chkingjinjobits[];
-typedef union {
-    s32 local_0;
-    u8 local_1[4];
-} KingJinjoEvent;
-extern s32 _chkingjinjobits_entrypoint_1;
-extern void func_8010D5DC(void);
-extern s32 func_800EA364(void);
-extern void func_80101FDC(Actor *, s32);
-extern void func_800BF744(s32, s32);
-extern s32 func_800EA090(void);
-extern void func_800F4A58(s32, f32 *, f32);
-extern void func_800F49D4(s32, void (*)(void), s32);
-extern f32 D_80800AC8_chkingjinjobits[];
-extern Actor *func_80106790(Unk80132ED0 *);
-extern f32 func_800F12D4(f32, f32, f32, f32, f32);
-extern void ml_vec3s_to_vec3f(f32 *, Vtx *);
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-int func_80800744_chkingjinjobits();
-void func_80800354_chkingjinjobits();
+void func_80800354_chkingjinjobits(Actor* arg0);
+void func_80800744_chkingjinjobits(Actor* arg0, s32 arg1, s32 arg2);
 
-int chkingjinjobits_entrypoint_0()
+void func_80800014_chkingjinjobits(Actor* arg0);
+void func_8080000C_chkingjinjobits(s32 arg0);
+s32 func_8080029C_chkingjinjobits(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800A80_chkingjinjobits = {344, 1259, 0, 1, NULL, func_80800014_chkingjinjobits, func_80105834, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_8080000C_chkingjinjobits,
+    func_80107C2C, {{-32768, 9730}}, func_8080029C_chkingjinjobits, 0, 0};
+f32 D_80800AC8_chkingjinjobits[3] = {0.0f, 1.8e+03f, 0.0f};
+
+ActorData* chkingjinjobits_entrypoint_0()
 {
-    return (int) &D_80800A80_chkingjinjobits;
+    return &D_80800A80_chkingjinjobits;
 }
-
 void func_8080000C_chkingjinjobits(s32 arg0)
 {
 }
 
-// State machine per script: 2/3 Wooded Hollow, 4-7 temple drain and repair.
-void func_80800014_chkingjinjobits(Actor *actor)
+void func_80800014_chkingjinjobits(Actor* arg0)
 {
-    s32 unk_0;
-    s32 unk_1;
-    switch (actor->unk70_10) {
-        case 2:
-            if ((func_8010D23C() != 0) && (func_8010C500(actor) != 0)) {
-                flag_setValueTrue(0x367);
-                _subaddiedialog_entrypoint_11(*(s32 *) ((s8 *) actor + 0), 0x1537, 0x44, 0, 0x97);
-                _capod_entrypoint_13(*(s32 *) ((s8 *) actor + 0), 0, 9, 0x10);
-                func_80101FDC(actor, 1);
-            }
+    s32 sp24;
+    s32 sp20;
 
-            return;
+    switch (arg0->unk70_10) {
+        case 2:
+            if (func_8010D23C() && func_8010C500(arg0)) {
+                flag_setValueTrue(FLAG_367_FTT_CS_JIGGYWIGGY_TEMPLE_OVER_THERE);
+                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1537, 0x44, 0, 0x97);
+                _capod_entrypoint_13(arg0->unk0, 0, 9, 0x10);
+                func_80101FDC(arg0, 1);
+            }
+            break;
 
         case 3:
-            if (actor->unk64_19 && actor->unk64_20) {
+            if (arg0->unk64_19 && arg0->unk64_20) {
                 func_800F82D4(character_getActiveIndex(), 0);
                 _capod_entrypoint_14();
                 _glcutDll_entrypoint_0();
@@ -63,115 +48,116 @@ void func_80800014_chkingjinjobits(Actor *actor)
             break;
 
         case 4:
-            if (flag_getValue(0x67A) != 0) {
+            if (flag_getValue(FLAG2_67A_UNK)) {
                 func_800BF744(3, 1);
-                flag_setValueTrue(0x360);
-                func_80101FDC(actor, 5);
+                flag_setValueTrue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED);
+                func_80101FDC(arg0, 5);
             }
             break;
 
         case 5:
-            unk_0 = timer_reachedZero(&actor->unk58);
-            _glid_entrypoint_0(func_800BEA88(0), 1, &_chkingjinjobits_entrypoint_1,
-                               *(s32 *) ((s8 *) actor + 0));
-            if (unk_0 != 0) {
+            sp24 = timer_reachedZero(&arg0->unk58);
+            _glid_entrypoint_0(func_800BEA88(0), 1, _chkingjinjobits_entrypoint_1, arg0->unk0);
+            if (sp24) {
                 func_800BF744(3, 0);
-                actor_mark_delete(actor);
+                actor_mark_delete(arg0);
             }
             break;
 
         case 6:
-            if (flag_getValue(0x67B) != 0) {
-                func_80101FDC(actor, 7);
+            if (flag_getValue(FLAG2_67B_UNK)) {
+                func_80101FDC(arg0, 7);
                 func_800BF744(3, 1);
             }
-            _glid_entrypoint_0(func_800BEA88(0), 1, &_chkingjinjobits_entrypoint_1,
-                               *(s32 *) ((s8 *) actor + 0));
-            return;
+            _glid_entrypoint_0(func_800BEA88(0), 1, _chkingjinjobits_entrypoint_1, arg0->unk0);
+            break;
 
         case 7:
-            unk_1 = timer_reachedZero(&actor->unk58);
-            _glid_entrypoint_0(func_800BEA88(0), 1, &_chkingjinjobits_entrypoint_1,
-                               *(s32 *) ((s8 *) actor + 0));
-            if (unk_1 != 0) {
+            sp20 = timer_reachedZero(&arg0->unk58);
+            _glid_entrypoint_0(func_800BEA88(0), 1, _chkingjinjobits_entrypoint_1, arg0->unk0);
+            if (sp20) {
                 func_800BF744(1, 1);
                 func_800BF744(2, 0);
                 func_800BF744(3, 0);
-                flag_setValueFalse(0x360);
-                flag_setValueTrue(0x3B);
-                flag_setValueFalse(0x1A5);
-                actor_mark_delete(actor);
+                flag_setValueFalse(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED);
+                flag_setValueTrue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY);
+                flag_setValueFalse(FLAG_1A5_UNK);
+                actor_mark_delete(arg0);
             }
+            break;
     }
 }
 
-int func_8080029C_chkingjinjobits(Actor *actor, s32 msg, s32 msg_data)
+s32 func_8080029C_chkingjinjobits(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x95:
-            func_80800354_chkingjinjobits(actor);
+            func_80800354_chkingjinjobits(arg0);
             break;
+
         case 0x2E:
-            func_80800744_chkingjinjobits(actor, ((s16 *) &msg_data)[0], ((s16 *) &msg_data)[1]);
+            func_80800744_chkingjinjobits(arg0, ((s16*)&arg2)[0], ((s16*)&arg2)[1]);
             break;
+
         case 0x32:
-            actor->unk64_20 = 1;
+            arg0->unk64_20 = TRUE;
             func_800F82D4(character_getActiveIndex(), 1);
             break;
+
         case 0xB:
-            if (map_getCurrent() == 0x14F) {
-                actor_mark_delete(actor);
+            if (map_getCurrent() == MAP_14F_IOH_WOODED_HOLLOW) {
+                actor_mark_delete(arg0);
             }
             return 3;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-// Picks the script for the current map; the actor is removed if none applies.
-void func_80800354_chkingjinjobits(actor) Actor *actor;
+void func_80800354_chkingjinjobits(Actor* arg0)
 {
     s32 keep;
-    s32 life_sapped;
-    s32 unk_2;
-    s32 has_jiggy;
-    s32 unk_4;
-    f32 marker_pos[6];
-    s32 unk_6;
+    s32 lifeSapped;
+    s32 towerFinished;
+    s32 collected;
+    s32 flags;
+    MarkerRecord record;
+    s32 player;
 
-    keep = 0;
-    life_sapped = flag_getValue(0x360);
-    unk_2 = flag_getValue(0x3B);
-    has_jiggy = collectable_isCollected(0x5A, 1);
+    keep = FALSE;
+    lifeSapped = flag_getValue(FLAG_360_PROGRESS_JINGALING_LIFE_SAPPED);
+    towerFinished = flag_getValue(FLAG_03B_PROGRESS_FINISHED_TOWER_OF_TRAGEDY);
+    collected = collectable_isCollected(0x5A, 1);
     switch (map_getCurrent()) {
-        case 0x142:
+        case MAP_142_JV_JINJO_VILLAGE:
             if (_glcutDll_entrypoint_19(0x66)) {
-                unk_4 = 0x900;
-                if (func_800EA364() == 0x143) {
-                    unk_4 = 0x2900;
+                flags = 0x900;
+                if (func_800EA364() == MAP_143_JV_BOTTLES_HOUSE) {
+                    flags = 0x2900;
                 }
-                _capod_entrypoint_13(actor->unk0, 0, 0x4B, unk_4);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x154D, 0x44, 0, 0xAE);
-                keep = 1;
-            } else if (!func_800DB9B0() && !life_sapped && !unk_2 && func_800EA090() == 1 &&
-                       has_jiggy) {
-                unk_6 = character_getActiveIndex();
-                _subaddiemarker_entrypoint_1(actor, 0x154, 0x32, marker_pos, 1);
-                func_800F497C(unk_6);
-                func_800F49A8(unk_6, 1);
-                func_800F49D4(unk_6, func_8010D5DC, actor->unk0);
-                func_800F4A58(unk_6, marker_pos, 200.0f);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x154C, 0x44, 0, 0xAE);
-                func_80101FDC(actor, 3);
-                _capod_entrypoint_13(actor->unk0, 0, 0x4C, 0x2030);
-                keep = 1;
+                _capod_entrypoint_13(arg0->unk0, 0, 0x4B, flags);
+                _subaddiedialog_entrypoint_11(arg0->unk0, 0x154D, 0x44, 0, 0xAE);
+                keep = TRUE;
+            } else if (!func_800DB9B0() && !lifeSapped && !towerFinished && func_800EA090() == 1 && collected) {
+                player = character_getActiveIndex();
+                _subaddiemarker_entrypoint_1(arg0, 0x154, 0x32, &record, 1);
+                func_800F497C(player);
+                func_800F49A8(player, 1);
+                func_800F49D4(player, func_8010D5DC, arg0->unk0);
+                func_800F4A58(player, record.position, 200.0f);
+                _subaddiedialog_entrypoint_11(arg0->unk0, 0x154C, 0x44, 0, 0xAE);
+                func_80101FDC(arg0, 3);
+                _capod_entrypoint_13(arg0->unk0, 0, 0x4C, 0x2030);
+                keep = TRUE;
             }
-            func_800BF744(1, !life_sapped);
-            func_800BF744(2, life_sapped);
+            func_800BF744(1, !lifeSapped);
+            func_800BF744(2, lifeSapped);
             func_800BF744(3, 0);
             break;
-        case 0x145:
+
+        case MAP_145_JV_GREEN_JINJO_HOUSE:
         case 0x146:
         case 0x147:
         case 0x148:
@@ -181,115 +167,98 @@ void func_80800354_chkingjinjobits(actor) Actor *actor;
         case 0x14C:
         case 0x14D:
         case 0x14E:
-            if (!has_jiggy && !func_800DB9B0() && !func_800DA9E4(0x67D, 1)) {
-                keep = 1;
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x1536, 0xE, 0, 0xAE);
+            if (!collected && !func_800DB9B0() && !func_800DA9E4(FLAG2_67D_UNK, 1)) {
+                keep = TRUE;
+                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1536, 0xE, 0, 0xAE);
             }
             break;
-        case 0x14F:
-            keep = !flag_getValue(0x367);
-            func_80101FDC(actor, 2);
-            _subaddieDll_entrypoint_1(actor);
+
+        case MAP_14F_IOH_WOODED_HOLLOW:
+            keep = !flag_getValue(FLAG_367_FTT_CS_JIGGYWIGGY_TEMPLE_OVER_THERE);
+            func_80101FDC(arg0, 2);
+            _subaddieDll_entrypoint_1(arg0);
             break;
-        case 0x190:
-            keep = 1;
-            func_80101FDC(actor, 4);
-            actor->unk6C_0 = 0;
-            actor->unk58 = 12.0f;
+
+        case MAP_190_JINGALING_TEMPLE_DRAIN:
+            keep = TRUE;
+            func_80101FDC(arg0, 4);
+            arg0->unk6C_0 = 0;
+            arg0->unk58 = 12.0f;
             func_800BF744(1, 0);
             func_800BF744(2, 1);
             func_800BF744(3, 1);
             break;
-        case 0x198:
-            keep = 1;
-            func_80101FDC(actor, 6);
-            actor->unk6C_0 = 1;
-            actor->unk58 = 12.0f;
+
+        case MAP_198_CS_JINGALING_TEMPLE_FIX:
+            keep = TRUE;
+            func_80101FDC(arg0, 6);
+            arg0->unk6C_0 = 1;
+            arg0->unk58 = 12.0f;
             func_800BF744(1, 0);
             func_800BF744(2, 1);
             func_800BF744(3, 1);
             break;
-        case 0x160:
+
+        case MAP_160_CK_GUN_CHAMBER:
             if (func_800EA090() == 4) {
-                keep = 1;
-                _capod_entrypoint_2(actor->unk0, 0x15, 0x2000);
+                keep = TRUE;
+                _capod_entrypoint_2(arg0->unk0, 0x15, 0x2000);
                 _capod_entrypoint_8(1);
                 _gcdialogcamera_entrypoint_8();
                 _capod_entrypoint_7(5, 1);
-                _subaddiedialog_entrypoint_11(actor->unk0, 0x14D7, 0xC, 0, 0x22);
-                func_80101FDC(actor, 8);
+                _subaddiedialog_entrypoint_11(arg0->unk0, 0x14D7, 0xC, 0, 0x22);
+                func_80101FDC(arg0, 8);
             }
             break;
     }
     if (!keep) {
-        actor_mark_delete(actor);
+        actor_mark_delete(arg0);
     }
 }
 
-int func_80800744_chkingjinjobits(Actor *actor, s32 msg, KingJinjoEvent event)
+void func_80800744_chkingjinjobits(Actor* arg0, s32 arg1, s32 arg2)
 {
-    switch (msg) {
+    switch (arg1) {
         case 0x1536:
-            _glcutDll_entrypoint_6(0x142, 0x66, actor);
+            _glcutDll_entrypoint_6(MAP_142_JV_JINJO_VILLAGE, 0x66);
             break;
+
         case 0x154C:
-            actor->unk64_19 = 1;
+            arg0->unk64_19 = TRUE;
             break;
+
         case 0x14D7:
             _capod_entrypoint_3(0);
-            actor_mark_delete(actor);
+            actor_mark_delete(arg0);
+            break;
     }
 }
 
-// Glid vertex callback: sets vertex alpha from the distance to a centre point.
-void chkingjinjobits_entrypoint_1(s32 unk_0, Vtx *src, Vtx *dst, s32 count, Unk80132ED0 *marker)
+void chkingjinjobits_entrypoint_1(s32 arg0, Vtx* src, Vtx* dst, s32 count, Unk80132ED0* arg4)
 {
-    Actor *actor;
+    Actor* actor;
+    Vtx* end;
     f32 radius;
+    f32 pos[3];
     f32 dist;
-    f32 vertex_pos[3];
-    s32 pad[2]; // Matching: needed for the match.
-    Vtx *end;
+    f32 alpha;
 
-    actor = func_80106790(marker);
+    actor = func_80106790(arg4);
     if (actor->unk6C_0) {
         radius = func_800F12D4(actor->unk58, 0.0f, 12.0f, 10.0f, 3000.0f);
     } else {
         radius = func_800F12D4(actor->unk58, 0.0f, 12.0f, 3000.0f, 10.0f);
     }
     for (end = src + count; src < end; src++, dst++) {
-        ml_vec3s_to_vec3f(vertex_pos, src);
-        dist = ml_vec3f_distance(vertex_pos, D_80800AC8_chkingjinjobits);
+        ml_vec3s_to_vec3f(pos, src->v.ob);
+        dist = ml_vec3f_distance(pos, D_80800AC8_chkingjinjobits);
         if (dist < radius) {
             dst->v.cn[3] = 0;
         } else if (radius + 200.0f < dist) {
             dst->v.cn[3] = 0xFF;
         } else {
-            dst->v.cn[3] = ml_map_f(dist - radius, 0.0f, 200.0f, 0, 255.0f);
+            alpha = ml_map_f(dist - radius, 0.0f, 200.0f, 0, 255.0f);
+            dst->v.cn[3] = alpha;
         }
     }
 }
-
-extern void func_80105834();
-extern void func_8010A730();
-extern void func_80107C2C();
-// TU-NOTE: the overlay .data is defined here in C.
-int D_80800A80_chkingjinjobits[18] = {0x15804EB,
-                                      0x1,
-                                      0x0,
-                                      (u32) func_80800014_chkingjinjobits,
-                                      (u32) func_80105834,
-                                      (u32) func_8010A730,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x4,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_8080000C_chkingjinjobits,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFD9FE,
-                                      (u32) func_8080029C_chkingjinjobits,
-                                      0x0};
-f32 D_80800AC8_chkingjinjobits[6] = {0.0f, 1.8e+03f, 0.0f, 0.0f, 0.0f, 0.0f};

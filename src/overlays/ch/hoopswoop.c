@@ -1,10 +1,5 @@
-// Hoop Hurry minigame (Witchyworld Space Zone) and its multiplayer variant: the controller runs
-// intro, timer and result; each hoop actor awards points when the player passes through it.
 #include "common.h"
 
-extern int D_80801EC0_chhoopswoop[];
-extern int D_80801F08_chhoopswoop[];
-extern int D_80801F50_chhoopswoop[];
 extern void flag_setValueTrue(int);
 extern void func_80108B04(void *, int);
 typedef struct {
@@ -41,7 +36,6 @@ extern void _sumultiscore_entrypoint_11(void *, s32, s32, f32);
 extern void func_8010A800(Actor *, s32);
 extern f32 time_getDelta(void);
 extern f32 ml_normalizeAngle_f(f32);
-extern int D_80801F98_chhoopswoop[];
 typedef struct {
     s32 arr[16];
 } HsArr;
@@ -50,8 +44,6 @@ extern f32 ml_vec3f_magnitude_sq(f32 *);
 extern f32 ml_vec3f_dot_product(f32 *, f32 *);
 extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
 extern void func_800EF934(f32 *, f32 *, f32);
-extern int D_80801FB0_chhoopswoop[];
-extern u8 D_80801FDC_chhoopswoop[];
 extern void func_800F7ECC(s32, s32, f32);
 typedef struct {
     union {
@@ -94,18 +86,52 @@ int func_80801DCC_chhoopswoop();
 void func_80800D28_chhoopswoop();
 extern void func_80101870(), func_80105834(), func_80107C2C(), func_8080016C_chhoopswoop(),
     func_80800620_chhoopswoop();
+s32 func_808007A4_chhoopswoop();
+void func_80800C9C_chhoopswoop();
+u32 func_80800C04_chhoopswoop();
+void func_80800910_chhoopswoop();
+void func_808004BC_chhoopswoop();
 
-int chhoopswoop_entrypoint_0()
+int func_80800024_chhoopswoop();
+void func_8080016C_chhoopswoop();
+int func_80800320_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2);
+void func_80800620_chhoopswoop();
+void func_808006A0_chhoopswoop();
+void func_80801130_chhoopswoop(u8 *param_0);
+void func_808011DC_chhoopswoop(Actor *param_0);
+s32 func_808013C4_chhoopswoop(s32 param_0, s32 param_1);
+s32 func_808013F8_chhoopswoop(Actor *param_0, s32 param_1, PairEventPayload param_2);
+void func_808017C4_chhoopswoop(Actor *param_0);
+void func_80801838_chhoopswoop(Actor *param_0);
+void func_80801A94_chhoopswoop();
+
+ActorData D_80801EC0_chhoopswoop = {695, 853, 0, 1, NULL, func_8080016C_chhoopswoop, func_80105834, func_80101870, 0,
+    0, 0.0f, 0, 0, {{0, 0}}, func_80800620_chhoopswoop, NULL, 0x9FC, 0, func_80800024_chhoopswoop,
+    func_80107C2C, {{-32768, 1538}}, func_80800320_chhoopswoop, 0, 0};
+ActorData D_80801F08_chhoopswoop = {695, 1098, 0xFFFF, 1, NULL, func_808011DC_chhoopswoop, func_80105834, func_808013C4_chhoopswoop,
+    0, 0, 0.0f, 0, 0, {{64, 1024}}, func_80800620_chhoopswoop, NULL, 0x9FC, 0, func_80801130_chhoopswoop,
+    func_80107C2C, {{-32768, 1026}}, func_808013F8_chhoopswoop, 0, 0};
+ActorData D_80801F50_chhoopswoop = {696, 854, 0, 1, NULL, func_80801838_chhoopswoop, func_80105834, func_80801A94_chhoopswoop,
+    0, 0, 0.0f, 0, 0, {{0, 2052}}, NULL, NULL, 0x44, 0, func_808017C4_chhoopswoop,
+    func_80107C2C, {{-32768, 130}}, func_80801A10_chhoopswoop, 0, 0};
+int D_80801F98_chhoopswoop[6] = {0x1304EE, 0xD0119, 0x1330016, 0x46500001, 0x3200640, 0x0};
+int D_80801FB0_chhoopswoop[11] = {0x161000, 0x150000,  0xCC002B, 0xC00100, 0x22004C,  0x590026,
+                                  0x33002D, 0x1900258, 0xD0014,  0x1BFCE0, -0x2580000};
+u8 D_80801FDC_chhoopswoop[36] = {0x0,  0x13, 0x4, 0xED, 0x0, 0xD,  0x1, 0x19, 0x1, 0x33, 0x0, 0x16,
+                                 0x46, 0x50, 0x0, 0x1,  0x3, 0x20, 0x6, 0x40, 0x0, 0x0,  0x0, 0x0,
+                                 0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};
+
+ActorData* chhoopswoop_entrypoint_0()
 {
     return &D_80801EC0_chhoopswoop;
 }
 
-int *chhoopswoop_entrypoint_1()
+ActorData* chhoopswoop_entrypoint_1()
 {
     return &D_80801F08_chhoopswoop;
 }
 
-int chhoopswoop_entrypoint_2(void)
+ActorData* chhoopswoop_entrypoint_2()
 {
     return &D_80801F50_chhoopswoop;
 }
@@ -147,8 +173,6 @@ void func_80800094_chhoopswoop(param_0) Actor *param_0;
     }
 }
 
-s32 func_808007A4_chhoopswoop();
-
 void func_8080016C_chhoopswoop(param_0) Actor *param_0;
 {
     u8 *local_0;
@@ -189,14 +213,6 @@ void func_8080016C_chhoopswoop(param_0) Actor *param_0;
             break;
     }
 }
-
-void func_80800C9C_chhoopswoop();
-
-u32 func_80800C04_chhoopswoop();
-
-void func_80800910_chhoopswoop();
-
-void func_808004BC_chhoopswoop();
 
 int func_80800320_chhoopswoop(Actor *param_0, s32 param_1, s32 param_2)
 {
@@ -893,66 +909,3 @@ Actor *param_0;
         *(f32 *) (((char *) local_2 + (*(s32 *) ((char *) param_0 + 0x2C) * 0xC)) + 0x1C) = 5.0f;
     }
 }
-
-// TU-NOTE: the overlay .data is defined here in C; the tables point to functions of this file, and
-// IDO's assembler schedules some of them differently unless the tables are in the same unit.
-int D_80801EC0_chhoopswoop[18] = {0x2B70355,
-                                  0x1,
-                                  0x0,
-                                  (u32) func_8080016C_chhoopswoop,
-                                  (u32) func_80105834,
-                                  (u32) func_80101870,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  (u32) func_80800620_chhoopswoop,
-                                  0x0,
-                                  0x9FC0000,
-                                  (u32) func_80800024_chhoopswoop,
-                                  (u32) func_80107C2C,
-                                  -0x7FFFF9FE,
-                                  (u32) func_80800320_chhoopswoop,
-                                  0x0};
-int D_80801F08_chhoopswoop[18] = {0x2B7044A,
-                                  -0xFFFF,
-                                  0x0,
-                                  (u32) func_808011DC_chhoopswoop,
-                                  (u32) func_80105834,
-                                  (u32) func_808013C4_chhoopswoop,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0x400400,
-                                  (u32) func_80800620_chhoopswoop,
-                                  0x0,
-                                  0x9FC0000,
-                                  (u32) func_80801130_chhoopswoop,
-                                  (u32) func_80107C2C,
-                                  -0x7FFFFBFE,
-                                  (u32) func_808013F8_chhoopswoop,
-                                  0x0};
-int D_80801F50_chhoopswoop[18] = {0x2B80356,
-                                  0x1,
-                                  0x0,
-                                  (u32) func_80801838_chhoopswoop,
-                                  (u32) func_80105834,
-                                  (u32) func_80801A94_chhoopswoop,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0x804,
-                                  0x0,
-                                  0x0,
-                                  0x440000,
-                                  (u32) func_808017C4_chhoopswoop,
-                                  (u32) func_80107C2C,
-                                  -0x7FFFFF7E,
-                                  (u32) func_80801A10_chhoopswoop,
-                                  0x0};
-int D_80801F98_chhoopswoop[6] = {0x1304EE, 0xD0119, 0x1330016, 0x46500001, 0x3200640, 0x0};
-int D_80801FB0_chhoopswoop[11] = {0x161000, 0x150000,  0xCC002B, 0xC00100, 0x22004C,  0x590026,
-                                  0x33002D, 0x1900258, 0xD0014,  0x1BFCE0, -0x2580000};
-u8 D_80801FDC_chhoopswoop[36] = {0x0,  0x13, 0x4, 0xED, 0x0, 0xD,  0x1, 0x19, 0x1, 0x33, 0x0, 0x16,
-                                 0x46, 0x50, 0x0, 0x1,  0x3, 0x20, 0x6, 0x40, 0x0, 0x0,  0x0, 0x0,
-                                 0x0,  0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};

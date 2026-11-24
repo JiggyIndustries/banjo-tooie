@@ -1,0 +1,45 @@
+#ifndef __CORE2_1E7F4D0_H__
+#define __CORE2_1E7F4D0_H__
+
+#include "common.h"
+#include "core2/1EE1510.h"
+#include "core2/1EC3810.h"
+#include "core2/1ED8C80.h"
+#include "gc/collectDLL.h"
+#include "memory.h"
+#include "core1/1E35920.h"
+#include "core1/heap.h"
+#include "core2/1E96E60.h"
+#include "core2/1EE5DF0.h"
+#include "co/sectionstor.h"
+#include "su/baddietaxi.h"
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u32 unkC;
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
+    u32 unk1C;
+}UNK_Data;
+
+typedef struct {
+    UNK_Data* unk0;
+    u8 unk4;
+    u8 unk5;
+}D_80127110_Data;
+
+void func_800A5BE0();
+void func_800A5C04(void);
+void func_800A5C28(void);
+void func_800A5C94(void);
+void func_800A5CC4(void);
+void func_800A5CF0(s32);
+void func_800A5CFC();
+void func_800A5D1C();
+D_80127110_Data* func_800A5D60();
+void func_800A5D6C(void);
+
+#endif

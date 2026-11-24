@@ -1,66 +1,43 @@
-// Probably the blinking-fuse pulse of the Detonator (TNT) state: a timer ramping up and down
-// between 0 and a period, plus a normalised 0..1 getter.
-#include "common.h"
+#include "ba/pulse.h"
 
-extern void ml_map_f(f32, f32, s32, f32, f32);
-typedef struct {
-    u8 descending;
-    u8 pad_0[3];
-    f32 period;
-    f32 value;
-} PlayerPulseState;
-typedef struct {
-    u8 pad_0[0xE8];
-    PlayerPulseState *pulse;
-} PlayerPulseOwner;
-extern f32 time_getDelta(void);
-extern f32 ml_remainder_f(f32, f32);
-
-s32 bapulse_entrypoint_0()
+s32 bapulse_entrypoint_0() 
 {
-    return 0xC;
+	return sizeof(ba_unknown_E8_s);
 }
 
-// Normalised pulse value (0..1).
-void bapulse_entrypoint_1(u8 *player)
+f32 bapulse_entrypoint_1(PlayerState* self)
 {
-    u8 *state = *(u8 **) (player + 0xE8);
-    ml_map_f(*(f32 *) (state + 8), 0.0f, *(s32 *) (state + 4), 0.0f, 1.0f);
+	return ml_map_f(self->unkE8->unk8, 0.0f, self->unkE8->unk4, 0.0f, 1.0f);
 }
 
-void bapulse_entrypoint_2(s32 arg0)
-{
+void bapulse_entrypoint_2(PlayerState* self) {}
+
+void bapulse_entrypoint_3(PlayerState* self, f32 arg1, f32 arg2) {
+	self->unkE8->unk0 = 0;
+	self->unkE8->unk8 = arg1;
+	self->unkE8->unk4 = arg2;
 }
 
-// Resets the pulse to ramp up from the given value.
-void bapulse_entrypoint_3(void *player, float value, float period)
-{
-    *(s8 *) ((char *) *(void **) ((char *) player + 0xE8) + 0) = 0;
-    *(float *) ((char *) *(void **) ((char *) player + 0xE8) + 8) = value;
-    *(float *) ((char *) *(void **) ((char *) player + 0xE8) + 4) = period;
-}
+void bapulse_entrypoint_4(PlayerState* self) {
+	f32 temp_f0;
 
-// Ramps the value between 0 and period, flipping direction at each end.
-void bapulse_entrypoint_4(PlayerPulseOwner *player)
-{
-    f32 dt;
-    f32 value;
-
-    dt = time_getDelta();
-    if (!player->pulse->descending) {
-        player->pulse->value += dt;
-        value = player->pulse->value;
-        if (value >= player->pulse->period) {
-            player->pulse->value =
-                player->pulse->period - ml_remainder_f(value, player->pulse->period);
-            player->pulse->descending = 1;
-        }
-    } else {
-        player->pulse->value -= dt;
-        value = player->pulse->value;
-        if (value < 0.0f) {
-            player->pulse->value = ml_remainder_f(-value, player->pulse->period);
-            player->pulse->descending = 0;
-        }
-    }
+	temp_f0 = time_getDelta();
+	if (self->unkE8->unk0 == 0)
+	{
+		self->unkE8->unk8 = (f32)(self->unkE8->unk8 + temp_f0);
+		if (self->unkE8->unk4 <= self->unkE8->unk8)
+		{
+			self->unkE8->unk8 = (f32)(self->unkE8->unk4 - ml_remainder_f(self->unkE8->unk8, self->unkE8->unk4));
+			self->unkE8->unk0 = 1;
+		}
+	}
+	else
+	{
+		self->unkE8->unk8 = (f32)(self->unkE8->unk8 - temp_f0);
+		if (self->unkE8->unk8 < 0.0f)
+		{
+			self->unkE8->unk8 = ml_remainder_f(-self->unkE8->unk8, self->unkE8->unk4);
+			self->unkE8->unk0 = 0;
+		}
+	}
 }

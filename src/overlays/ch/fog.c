@@ -1,314 +1,262 @@
-// Most likely a hazardous gas-fog volume: drains the player's air meter while it exists and
-// draws a slowly drifting, fading fog layer.
-#include "common.h"
+#include "ch/fog.h"
 
-typedef struct {
-    unsigned high : 26;
-    unsigned enabled : 1;
-    unsigned low : 5;
-} FogInitFlags;
-typedef struct {
-    unsigned high : 12;
-    unsigned active : 1;
-    unsigned low : 19;
-} FogActiveFlags;
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
-extern void *D_80800A90_chfog;
-typedef struct {
-    f32 unk_0, offset_x, offset_y;
-    u8 pad_0C[12];
-    f32 direction_x, direction_y;
-    u8 pad_20[8];
-    f32 speed_x, speed_y;
-    u8 pad_30[4];
-    f32 timer;
-    u8 pad_38[12];
-    f32 prev_pos[3];
-    f32 prev_pitch, prev_yaw;
-    u8 pad_58[12];
-    struct {
-        unsigned high : 12;
-        unsigned active : 1;
-        unsigned low : 19;
-    } flags;
-    u8 pad_68[10];
-    struct {
-        unsigned short value : 6;
-        unsigned short low : 10;
-    } state;
-} FogState;
-extern f32 rand_f(void);
-extern void func_800E3B50(f32 *, f32 *, f32 *);
-extern void func_800E3980(f32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern s32 character_getActiveIndex(void);
-extern s32 func_800F690C(s32);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern s32 timer_reachedZero_dupe(f32 *);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void _subaddiefade_entrypoint_1(void *, s32);
+#define FOG_DATA(a) ((FogData*)((a)->actorData))
 
-// Remove handler: pop the air-drain type.
-void func_80800000_chfog(s32 unk_0)
+void func_8080032C_chfog(Actor* this);
+void func_80800174_chfog(Actor* this, void* gfx);
+void func_80800000_chfog(Actor* this);
+void func_80800020_chfog(Actor* this);
+s32 func_808009F0_chfog(Actor* this, s32 msg, s32 arg2);
+
+ActorData D_80800A90_chfog = {604, 376, 0x68C, 1, NULL, func_8080032C_chfog, func_80105834, func_80800174_chfog,
+    0, 0, 0.0f, 0, 0, {{2, 5124}}, func_80800000_chfog, NULL, 0, 0, func_80800020_chfog,
+    func_80107C2C, {{-32768, 1026}}, func_808009F0_chfog, 0, 0};
+
+void func_80800000_chfog(Actor* this)
 {
     func_800CF494();
 }
 
-// Init: push the air-drain type for this map and set up the fog state.
-void func_80800020_chfog(u8 *actor)
+void func_80800020_chfog(Actor* this)
 {
-    // Capture the camera position and reset the fog motion vectors.
-    func_800E3980(actor + 0x44);
-    ml_vec3f_clear(actor + 4);
-    ml_vec3f_clear(actor + 0x28);
-    *(f32 *) (actor + 0x18) = 1.0f;
-    *(f32 *) (actor + 0x1C) = 1.0f;
-
-    // Select map-specific fog resources and fade behavior.
+    func_800E3980(this->rotation);
+    ml_vec3f_clear(this->position);
+    ml_vec3f_clear(FOG_DATA(this)->velocity);
+    FOG_DATA(this)->dirX = 1.0f;
+    FOG_DATA(this)->dirY = 1.0f;
     switch (map_getCurrent()) {
-        case 0x10D:
-            if (flag_getValue(0x1BD) == 0) {
-                actor_mark_delete(actor);
-            } else if (((FogInitFlags *) (actor + 0x78))->enabled &&
-                       func_800F6438(character_getActiveIndex()) != 0) {
-                *(f32 *) (actor + 0x34) = 0.0f;
+        case MAP_10D_GI_FLOOR_4_QUALITY_CONTROL:
+            if (!flag_getValue(FLAG_1BD_UNK)) {
+                actor_mark_delete(this);
+            } else if (this->unk78_5 && func_800F6438(character_getActiveIndex())) {
+                FOG_DATA(this)->timer = 0.0f;
                 func_800CF2D4(4);
             }
-            ((FogActiveFlags *) (actor + 0x64))->active = 1;
-            *(f32 *) (actor + 0x24) = 0.0f;
-            return;
-        case 0x138:
+            this->unk64_19 = TRUE;
+            FOG_DATA(this)->unkC = 0.0f;
+            break;
+
+        case MAP_138_CCL_CHEESEWEDGE:
             func_800CF2D4(6);
-            return;
-        case 0x162:
-            func_80101FDC(actor, 2);
-            _subaddiefade_entrypoint_2(actor);
+            break;
+
+        case MAP_162_GI_FLOOR_4_CLINKERS_CAVERN:
+            func_80101FDC(this, 2);
+            _subaddiefade_entrypoint_2(this);
             func_800CF2D4(7);
-            return;
-        case 0x19A:
-            func_80101FDC(actor, 2);
-            _subaddiefade_entrypoint_2(actor);
+            break;
+
+        case MAP_19A_CK_CAULDRON_KEEP_HAG_1:
+            func_80101FDC(this, 2);
+            _subaddiefade_entrypoint_2(this);
             func_800CF2D4(8);
-            actor[0x75] &= 0xFFFD;
-            return;
+            this->unk74_17 = FALSE;
+            break;
+
         default:
             func_800CF2D4(2);
+            break;
     }
 }
 
-void func_80800174_chfog(s32 *actor, s32 gfx)
+void func_80800174_chfog(Actor* this, void* gfx)
 {
-    f32 view_pos[3];
-    f32 view_rot[3];
-    s32 *actor_416;
-    s32 *actor_176;
+    f32 pos[3];
+    f32 rot[3];
+    Actor* other;
+    Actor* found;
 
-    // Select the fog render mode and update the map-specific companion.
     switch (map_getCurrent()) {
-        case 0x10D:
-            actor_416 = _subaddiefind_entrypoint_2(0x416, 0);
-            if (actor_416) {
-                func_80101870(actor_416, gfx);
+        case MAP_10D_GI_FLOOR_4_QUALITY_CONTROL:
+            other = _subaddiefind_entrypoint_2(0x416, 0);
+            if (other != NULL) {
+                func_80101870(other, gfx);
             }
             func_800DF744(3, 1);
             break;
-        case 0xDB:
-            actor_176 = _subaddiefind_entrypoint_2(0x176, 0);
-            if (actor_176) {
+
+        case MAP_DB_GGM_CANARY_CAVE:
+            found = _subaddiefind_entrypoint_2(0x176, 0);
+            if (found != NULL) {
                 func_80101074(gfx);
-                func_8010114C(*actor_176, 0xAB, 0);
+                func_8010114C(found->unk0, 0xAB, 0);
             }
             func_800DF744(3, 1);
             break;
-        case 0x138:
+
+        case MAP_138_CCL_CHEESEWEDGE:
             func_800DF744(3, 2);
             break;
-        case 0x162:
+
+        case MAP_162_GI_FLOOR_4_CLINKERS_CAVERN:
             func_800DF744(3, 2);
             break;
-        case 0x19A:
+
+        case MAP_19A_CK_CAULDRON_KEEP_HAG_1:
             func_800DF744(3, 3);
             break;
+
         default:
             func_800DF744(3, 1);
+            break;
     }
-
-    // Temporarily use a fixed view to render the moving fog layer.
     func_800E41CC();
-    ml_vec3f_assign_value(view_pos, 0.0f, 0.0f, 300.0f);
-    ml_vec3f_clear(view_rot);
-    func_800E3BAC(view_pos);
-    func_800E3C30(view_rot);
+    ml_vec3f_assign_value(pos, 0.0f, 0.0f, 300.0f);
+    ml_vec3f_clear(rot);
+    func_800E3BAC(pos);
+    func_800E3C30(rot);
     func_800E3CE8();
     func_800E44FC(gfx);
-    view_rot[0] = -90.0f;
-    func_800DF410(_subaddiefade_entrypoint_0(actor));
+    rot[0] = -90.0f;
+    func_800DF410(_subaddiefade_entrypoint_0(this));
     func_800DF830(0);
-    func_800DE448((f32 *) (actor + 1), view_rot, 0.2f, 0, func_8010347C(*actor));
+    func_800DE448(this->position, rot, 0.2f, NULL, func_8010347C(this->unk0));
     func_800E4208();
     func_800E44FC(gfx);
 }
 
-// Per-frame update: drift the fog and compensate for camera movement.
-void func_8080032C_chfog(FogState *fog)
+void func_8080032C_chfog(Actor* this)
 {
-    f32 cam_roll;
-    f32 cam_pitch;
-    f32 cam_yaw;
-    f32 cam_pos[3];
-    f32 cam_delta[3];
-    s16 move_dir;
+    f32 roll;
+    f32 pitch;
+    f32 yaw;
+    f32 cam[3];
+    f32 diff[3];
+    s16 side;
 
-    // Occasionally reverse the independent drift directions.
-    if (rand_f() < 0.01f)
-        fog->direction_x = -fog->direction_x;
-    if (rand_f() < 0.01f)
-        fog->direction_y = -fog->direction_y;
-    if (fog->direction_x == 1.0f) {
-        if (fog->speed_x < 0.15f)
-            fog->speed_x += 0.05f;
-    } else if (fog->speed_x > -0.15f)
-        fog->speed_x -= 0.05f;
-    if (fog->direction_y == 1.0f) {
-        if (fog->speed_y < 0.15f)
-            fog->speed_y += 0.05f;
-    } else if (fog->speed_y > -0.15f)
-        fog->speed_y -= 0.05f;
-    // Reverse at the bounds; do not advance an offset on the reversal tick.
-    if (fog->offset_x < -200.0f && fog->direction_x != 1.0f) {
-        fog->direction_x = 1.0f;
-    } else if (fog->offset_x > 200.0f && fog->direction_x != -1.0f) {
-        fog->direction_x = -1.0f;
-    } else
-        fog->offset_x += fog->speed_x;
-    if (fog->offset_y < -200.0f && fog->direction_y != 1.0f) {
-        fog->direction_y = 1.0f;
-    } else if (fog->offset_y > 200.0f && fog->direction_y != -1.0f) {
-        fog->direction_y = -1.0f;
-    } else
-        fog->offset_y += fog->speed_y;
-
-    move_dir = 0;
-    // Resolve horizontal movement against four yaw sectors. The alternate
-    // camera mode uses angle changes instead of position displacement.
-    func_800E3B50(&cam_pitch, &cam_yaw, &cam_roll);
-    func_800E3980(cam_pos);
-    ml_getdiff_vec3f(cam_delta, cam_pos, fog->prev_pos);
+    if (rand_f() < 0.01f) {
+        FOG_DATA(this)->dirX = -FOG_DATA(this)->dirX;
+    }
+    if (rand_f() < 0.01f) {
+        FOG_DATA(this)->dirY = -FOG_DATA(this)->dirY;
+    }
+    if (FOG_DATA(this)->dirX == 1.0f) {
+        if (FOG_DATA(this)->velocity[0] < 0.15f) {
+            FOG_DATA(this)->velocity[0] += 0.05f;
+        }
+    } else if (-0.15f < FOG_DATA(this)->velocity[0]) {
+        FOG_DATA(this)->velocity[0] -= 0.05f;
+    }
+    if (FOG_DATA(this)->dirY == 1.0f) {
+        if (FOG_DATA(this)->velocity[1] < 0.15f) {
+            FOG_DATA(this)->velocity[1] += 0.05f;
+        }
+    } else if (-0.15f < FOG_DATA(this)->velocity[1]) {
+        FOG_DATA(this)->velocity[1] -= 0.05f;
+    }
+    if (this->position[0] < -200.0f && FOG_DATA(this)->dirX != 1.0f) {
+        FOG_DATA(this)->dirX = 1.0f;
+    } else if (200.0f < this->position[0] && FOG_DATA(this)->dirX != -1.0f) {
+        FOG_DATA(this)->dirX = -1.0f;
+    } else {
+        this->position[0] += FOG_DATA(this)->velocity[0];
+    }
+    if (this->position[1] < -200.0f && FOG_DATA(this)->dirY != 1.0f) {
+        FOG_DATA(this)->dirY = 1.0f;
+    } else if (200.0f < this->position[1] && FOG_DATA(this)->dirY != -1.0f) {
+        FOG_DATA(this)->dirY = -1.0f;
+    } else {
+        this->position[1] += FOG_DATA(this)->velocity[1];
+    }
+    side = 0;
+    func_800E3B50(&pitch, &yaw, &roll);
+    func_800E3980(cam);
+    ml_getdiff_vec3f(diff, cam, this->rotation);
     if (!func_800F690C(character_getActiveIndex())) {
-        if (cam_yaw > 135.0f && cam_yaw < 225.0f) {
-            if (cam_delta[0] < -5.0f)
-                move_dir = 1;
-            if (cam_delta[0] > 5.0f)
-                move_dir = -1;
-        }
-        if (cam_yaw > 315.0f || cam_yaw < 45.0f) {
-            if (cam_delta[0] < -5.0f)
-                move_dir = -1;
-            if (cam_delta[0] > 5.0f)
-                move_dir = 1;
-        }
-        if (cam_yaw > 45.0f && cam_yaw < 135.0f) {
-            if (cam_delta[2] < -5.0f)
-                move_dir = 1;
-            if (cam_delta[2] > 5.0f)
-                move_dir = -1;
-        }
-        if (cam_yaw > 225.0f && cam_yaw < 315.0f) {
-            if (cam_delta[2] < -5.0f)
-                move_dir = -1;
-            if (cam_delta[2] > 5.0f)
-                move_dir = 1;
-        }
-    } else {
-        if (fog->prev_yaw < cam_yaw)
-            move_dir = -1;
-        if (fog->prev_yaw > cam_yaw)
-            move_dir = 1;
-        if (fog->prev_pitch > cam_pitch)
-            cam_delta[1] = -5.0f;
-        if (fog->prev_pitch < cam_pitch)
-            cam_delta[1] = 5.0f;
-        fog->prev_yaw = cam_yaw;
-        fog->prev_pitch = cam_pitch;
-    }
-    ml_vec3f_copy(fog->prev_pos, cam_pos);
-    // Smooth toward the camera-response speeds, otherwise damp the drift.
-    // Both damping tests use +0.15f, as in the original code.
-    if (move_dir == 1) {
-        fog->direction_x = -1.0f;
-        fog->speed_x += (-5.0f - fog->speed_x) * 0.5f;
-    } else if (move_dir == -1) {
-        fog->direction_x = 1.0f;
-        fog->speed_x += (5.0f - fog->speed_x) * 0.5f;
-    } else {
-        if (fog->speed_x > 0.15f || fog->speed_x < 0.15f)
-            fog->speed_x *= 0.8f;
-    }
-    if (cam_delta[1] > 2.5f) {
-        fog->direction_y = -1.0f;
-        fog->speed_y += (-2.0f - fog->speed_y) * 0.5f;
-    } else if (cam_delta[1] < -2.5f) {
-        fog->direction_y = 1.0f;
-        fog->speed_y += (2.0f - fog->speed_y) * 0.5f;
-    } else if (fog->speed_x > 0.15f || fog->speed_x < 0.15f)
-        fog->speed_x *= 0.3f;
-    // The fallback above damps speed_x, not speed_y, as in the original.
-    // State 1 updates the fade only when the active flag is set.
-    switch (fog->state.value) {
-        case 1:
-            if (fog->flags.active) {
-                if (!timer_reachedZero_dupe(&fog->timer)) {
-                    _subaddiefade_entrypoint_1(
-                        fog, (s32) ml_map_f(fog->timer, 0.0f, 8.0f, 255.0f, 0.0f));
-                }
+        if (135.0f < yaw && yaw < 225.0f) {
+            if (diff[0] < -5.0f) {
+                side = 1;
             }
+            if (5.0f < diff[0]) {
+                side = -1;
+            }
+        }
+        if (315.0f < yaw || yaw < 45.0f) {
+            if (diff[0] < -5.0f) {
+                side = -1;
+            }
+            if (5.0f < diff[0]) {
+                side = 1;
+            }
+        }
+        if (45.0f < yaw && yaw < 135.0f) {
+            if (diff[2] < -5.0f) {
+                side = 1;
+            }
+            if (5.0f < diff[2]) {
+                side = -1;
+            }
+        }
+        if (225.0f < yaw && yaw < 315.0f) {
+            if (diff[2] < -5.0f) {
+                side = -1;
+            }
+            if (5.0f < diff[2]) {
+                side = 1;
+            }
+        }
+    } else {
+        if (this->unk54 < yaw) {
+            side = -1;
+        }
+        if (yaw < this->unk54) {
+            side = 1;
+        }
+        if (pitch < this->unk50) {
+            diff[1] = -5.0f;
+        }
+        if (this->unk50 < pitch) {
+            diff[1] = 5.0f;
+        }
+        this->unk54 = yaw;
+        this->unk50 = pitch;
+    }
+    ml_vec3f_copy(this->rotation, cam);
+    if (side == 1) {
+        FOG_DATA(this)->dirX = -1.0f;
+        FOG_DATA(this)->velocity[0] += (-5.0f - FOG_DATA(this)->velocity[0]) * 0.5f;
+    } else if (side == -1) {
+        FOG_DATA(this)->dirX = 1.0f;
+        FOG_DATA(this)->velocity[0] += (5.0f - FOG_DATA(this)->velocity[0]) * 0.5f;
+    } else if (0.15f < FOG_DATA(this)->velocity[0] || FOG_DATA(this)->velocity[0] < 0.15f) {
+        FOG_DATA(this)->velocity[0] *= 0.8f;
+    }
+    if (2.5f < diff[1]) {
+        FOG_DATA(this)->dirY = -1.0f;
+        FOG_DATA(this)->velocity[1] += (-2.0f - FOG_DATA(this)->velocity[1]) * 0.5f;
+    } else if (diff[1] < -2.5f) {
+        FOG_DATA(this)->dirY = 1.0f;
+        FOG_DATA(this)->velocity[1] += (2.0f - FOG_DATA(this)->velocity[1]) * 0.5f;
+    } else if (0.15f < FOG_DATA(this)->velocity[0] || FOG_DATA(this)->velocity[0] < 0.15f) {
+        FOG_DATA(this)->velocity[0] *= 0.3f;
+    }
+    switch ((s32)this->unk70_10) {
+        case 1:
+            if (this->unk64_19 && !timer_reachedZero_dupe(&FOG_DATA(this)->timer)) {
+                _subaddiefade_entrypoint_1(this, ml_map_f(FOG_DATA(this)->timer, 0.0f, 8.0f, 255.0f, 0.0f));
+            }
+            break;
+
         case 2:
             break;
     }
 }
 
-s32 func_808009F0_chfog(void *actor, s32 msg, s32 unk_2)
+s32 func_808009F0_chfog(Actor* this, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x4F:
-            // Release the fade state and fog resources, pop the air-drain type.
-            _subaddiefade_entrypoint_3(actor);
+            _subaddiefade_entrypoint_3(this);
             func_800CF494();
             break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-int chfog_entrypoint_0()
+ActorData* chfog_entrypoint_0()
 {
     return &D_80800A90_chfog;
 }
-
-extern void func_80105834();
-extern void func_80107C2C();
-// TU-NOTE: the overlay .data is defined here in C (values from the ROM). IDO's
-// assembler schedules some functions differently unless the tables that point
-// to them are in the same unit.
-void *D_80800A90_chfog = (void *) 0x025C0178;
-static u32 D_80800A90_chfog_rest[19] = {0x68C0001,
-                                        0x0,
-                                        (u32) func_8080032C_chfog,
-                                        (u32) func_80105834,
-                                        (u32) func_80800174_chfog,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x21404,
-                                        (u32) func_80800000_chfog,
-                                        0x0,
-                                        0x0,
-                                        (u32) func_80800020_chfog,
-                                        (u32) func_80107C2C,
-                                        0x80000402,
-                                        (u32) func_808009F0_chfog,
-                                        0x0,
-                                        0x0,
-                                        0x0};

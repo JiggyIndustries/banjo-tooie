@@ -1,594 +1,541 @@
-// Bill Drill plates in Grunty Industries (three actor kinds): bolts that pop out when drilled,
-// a plate held by four bolts that lifts off once all are drilled, and a cover that explodes.
-#include "common.h"
-#include "types.h"
-#include "macros.h"
+#include "ch/billdrillplate.h"
 
-extern int D_80801124_chbilldrillplate[];
-extern int D_8080116C_chbilldrillplate[];
-extern s32 rand_percentChance(f32);
-typedef union {
-    s32 word;
-    Unk80132ED0 *marker;
-} BillDrillPlateEventPayload;
-extern void _subaddiefade_entrypoint_14(void *arg);
-extern void _subaddielink_entrypoint_0(void *param_0);
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern Actor *_subaddiefind_entrypoint_0();
-extern Actor *_subaddielink_entrypoint_4(void *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern Actor *func_80108528(s32, f32 *, s32, Actor **);
-extern u8 D_80801220_chbilldrillplate[];
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern u32 D_808010DC_chbilldrillplate[];
 typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u8 pad[16];
-} BilldrillPlateEntry;
-extern BilldrillPlateEntry D_808010A0_chbilldrillplate[];
-extern s32 map_getCurrent(void);
+    /* 0x00 */ u16 unk0;
+    /* 0x02 */ u16 unk2;
+    /* 0x04 */ u16 unk4;
+    /* 0x06 */ u16 unk6;
+    /* 0x08 */ u16 unk8;
+    /* 0x0A */ u16 unkA;
+    /* 0x0C */ u16 unkC;
+    /* 0x0E */ u16 unkE;
+    /* 0x10 */ u16 unk10;
+    /* 0x12 */ u8 unk12;
+    /* 0x13 */ u8 unk13;
+} BillDrillPlateConfig;
+
 typedef struct {
-    u8 pad_0[0x78];
-    u32 pad_1 : 28;
-    u32 bit : 1;
-    u32 pad_2 : 3;
-} ChBDP;
-extern void _chbounce_entrypoint_5();
-extern void _subaddiefade_entrypoint_3();
-extern void func_80101FDC();
-extern s32 D_808011B4_chbilldrillplate[];
-extern f32 time_getDelta(void);
-extern f32 ml_normalizeAngle_f(f32);
-extern void _chbounce_entrypoint_3(f32);
-extern u8 D_808011C4_chbilldrillplate[];
-extern u8 D_808011D4_chbilldrillplate[];
-extern u8 D_808011E0_chbilldrillplate[];
-extern u8 D_808011F0_chbilldrillplate[];
-extern f32 rand_fBounded(f32, f32);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern void func_800E15CC(s32, f32, f32);
-extern void func_80018820(s32, f32, f32);
-extern u32 D_80801234_chbilldrillplate[];
-extern u32 D_80801244_chbilldrillplate[];
-extern void *func_80101080(void);
-extern void *func_80106790(void *);
-extern void _chexploder_entrypoint_6(void *, f32, f32);
-Actor *func_80800978_chbilldrillplate();
-u8 *func_80800FCC_chbilldrillplate();
-BilldrillPlateEntry *func_80801020_chbilldrillplate();
+    /* 0x00 */ u8 pad0[0x10];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+} BillDrillPlateData;
 
-int *chbilldrillplate_entrypoint_0()
+typedef struct {
+    /* 0x00 */ s32 link[2];
+    /* 0x08 */ f32 unk8;
+} BillDrillPlateMem;
+
+#define PLATE_DATA(a) ((BillDrillPlateData*)(a)->actorData)
+
+void func_808002A0_chbilldrillplate(Actor* arg0);
+Actor* func_80800978_chbilldrillplate(Actor* arg0);
+void func_80800B9C_chbilldrillplate(Actor* arg0);
+s32 func_80800C98_chbilldrillplate(Actor* arg0, f32* arg1, f32 arg2);
+BillDrillPlateConfig* func_80800FCC_chbilldrillplate(void);
+BillDrillPlateConfig* func_80801020_chbilldrillplate(void);
+
+void func_808000B0_chbilldrillplate(Actor* arg0);
+void func_80800024_chbilldrillplate(Actor* arg0);
+s32 func_80800240_chbilldrillplate(Actor* arg0, s32 msg, s32 arg2);
+void func_80800408_chbilldrillplate(Actor* arg0);
+void func_80800924_chbilldrillplate(Actor* arg0, void* arg1);
+void func_80800358_chbilldrillplate(Actor* arg0);
+s32 func_80800738_chbilldrillplate(Actor* arg0, s32 msg, s32 arg2);
+void func_80800DA4_chbilldrillplate(Actor* arg0);
+void func_80800D5C_chbilldrillplate(Actor* arg0);
+s32 func_80800F24_chbilldrillplate(Actor* arg0, s32 msg, s32 arg2);
+
+BillDrillPlateConfig D_808010A0_chbilldrillplate[3] = {{0x106, 0x101, 0x3E8, 0x7A8, 9, 0x19, 0x1C2, 0x3D, 0, 1, 0}, {0x10E, 0x10B, 0x1A4,
+    0x7A9, 7, 8, 0x1C3, 0x3E, 0x210, 0, 1}, {0x109, 0x107, 0x2BC, 0x7A9, 0xE, 0xC,
+    0x1C4, 0x3F, 0x2B0, 0, 0}};
+ActorData D_808010DC_chbilldrillplate = {162, 988, 0x79F, 1, NULL, func_808000B0_chbilldrillplate, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_80800024_chbilldrillplate,
+    func_80107C2C, {{-32760, 3088}}, func_80800240_chbilldrillplate, 0, 0};
+ActorData D_80801124_chbilldrillplate = {163, 989, 0x7A9, 1, NULL, func_80800408_chbilldrillplate, func_80105834, func_80800924_chbilldrillplate,
+    0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0xC, 0, func_80800358_chbilldrillplate,
+    func_80107C2C, {{-32760, 3090}}, func_80800738_chbilldrillplate, 0, 0};
+ActorData D_8080116C_chbilldrillplate = {164, 990, 0x7AD, 1, NULL, func_80800DA4_chbilldrillplate, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_80800D5C_chbilldrillplate,
+    func_80107C2C, {{-32760, 3090}}, func_80800F24_chbilldrillplate, 0, 0};
+s32 D_808011B4_chbilldrillplate[4] = {0x130632, 0xD00F3, 0x10C0016, 0x61A80000};
+s32 D_808011C4_chbilldrillplate[4] = {0x130633, 0xD00F3, 0x10C0016, 0x61A80000};
+s32 D_808011D4_chbilldrillplate[3] = {0x1304A1, 0xD00F3, 0x10C0000};
+s32 D_808011E0_chbilldrillplate[4] = {0x1304A0, 0xD00C0, 0xD90018, 0x20000};
+s32 D_808011F0_chbilldrillplate[12] = {0x1D09DD, 0x20C0C0, 0xC0800016, 0x80022, 0x1330166, 0x1CC0233, 0x150000, 0x99002B,
+    0x1000133, 0x2D00C8, 0x12C011A, 0};
+s32 D_80801220_chbilldrillplate[5] = {0x130628, 0xD00F3, 0x10C0002, 0x166D60, 0};
+s32 D_80801234_chbilldrillplate[4] = {0x1304C8, 0xD00D9, 0xF30018, 0x20000};
+s32 D_80801244_chbilldrillplate[15] = {0x1D09DD, 0x20C0C0, 0xC0800016, 0x80022, 0x1330166, 0x1CC0233, 0x150000, 0x99002B,
+    0x1000133, 0x2D00C8, 0x12C011A, 0, 0, 0, 0};
+
+ActorData* chbilldrillplate_entrypoint_0()
 {
-    return (int *) D_808010DC_chbilldrillplate;
+    return &D_808010DC_chbilldrillplate;
 }
-
-int chbilldrillplate_entrypoint_1()
+ActorData* chbilldrillplate_entrypoint_1()
 {
-    return (int) &D_80801124_chbilldrillplate;
+    return &D_80801124_chbilldrillplate;
 }
-
-int chbilldrillplate_entrypoint_2()
+ActorData* chbilldrillplate_entrypoint_2()
 {
     return &D_8080116C_chbilldrillplate;
 }
 
-void func_80800024_chbilldrillplate(Actor *actor)
+void func_80800024_chbilldrillplate(Actor* arg0)
 {
-    f32 sign;
-    if (flag_getValue(*(u16 *) ((u8 *) func_80800FCC_chbilldrillplate(actor) + 0xC))) {
-        actor_mark_delete(actor);
-    } else {
-        _subaddiefade_entrypoint_14(actor);
-        sign = rand_percentChance(0.5f) ? -1.0f : 1.0f;
-        ((f32 *) actor->actorData)[4] = sign * 200.0f;
+    if (flag_getValue(func_80800FCC_chbilldrillplate()->unkC))
+    {
+        actor_mark_delete(arg0);
+        return;
     }
+    _subaddiefade_entrypoint_14(arg0);
+    ((f32*)arg0->actorData)[4] = (rand_percentChance(0.5f) ? -1.0f : 1.0f) * 200.0f;
 }
 
-void func_808002A0_chbilldrillplate();
-
-void func_808000B0_chbilldrillplate(Actor *actor)
+void func_808000B0_chbilldrillplate(Actor* arg0)
 {
-    switch (actor->unk70_10) {
-        case 2:
-            if (timer_reachedZero_dupe((f32 *) ((u8 *) actor + 0x2C))) {
-                _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                 &D_808011B4_chbilldrillplate);
-                *(f32 *) ((u8 *) actor + 0x2C) = 0.4f;
-            }
-            actor->rotation[1] = ml_normalizeAngle_f(actor->rotation[1] + time_getDelta() * 600.0f);
-            actor->position[1] += time_getDelta() * 50.0f;
-            if (_subaddieDll_entrypoint_6(actor, 0xB)) {
-                _chbounce_entrypoint_3(actor->rotation[1]);
-                _chbounce_entrypoint_5(0x1B, actor);
-                func_80101FDC(actor, 3);
-                func_8010A624(actor);
-                actor_disableCollision(actor);
-                _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                 &D_808011B4_chbilldrillplate);
-                *(f32 *) ((u8 *) actor + 0x30) = 1.2f;
-            }
+    switch (arg0->unk70_10)
+    {
         case 1:
             break;
-        case 3:
-            actor->rotation[0] = ml_normalizeAngle_f(
-                actor->rotation[0] + time_getDelta() * *(f32 *) ((u8 *) actor + 0x28));
-            if (timer_reachedZero((f32 *) ((u8 *) actor + 0x30))) {
-                func_808002A0_chbilldrillplate(actor);
-            }
-            if (!((ChBDP *) actor)->bit) {
-                _subaddiefade_entrypoint_3(actor);
-                func_80101FDC(actor, 4);
-                func_80103110(actor, 0);
-            }
-    }
-}
 
-s32 func_80800240_chbilldrillplate(Actor *actor, s32 event, BillDrillPlateEventPayload payload)
-{
-    switch (event) {
-        case 0x3F:
-            if (_subaddieDll_entrypoint_5(actor, payload.word)) {
-                func_80103110(actor, 1);
-                func_80101FDC(actor, 2);
+        case 2:
+            if (timer_reachedZero_dupe(&((f32*)arg0->actorData)[5]))
+            {
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808011B4_chbilldrillplate);
+                ((f32*)arg0->actorData)[5] = 0.4f;
+            }
+            arg0->rotation[1] = ml_normalizeAngle_f(arg0->rotation[1] + time_getDelta() * 600.0f);
+            arg0->position[1] += time_getDelta() * 50.0f;
+            if (_subaddieDll_entrypoint_6(arg0, 0xB))
+            {
+                _chbounce_entrypoint_3(arg0->rotation[1]);
+                _chbounce_entrypoint_5(0x1B, arg0);
+                func_80101FDC(arg0, 3);
+                func_8010A624(arg0);
+                actor_disableCollision(arg0);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808011B4_chbilldrillplate);
+                ((f32*)arg0->actorData)[6] = 1.2f;
             }
             break;
-        default:
-            return 0;
+
+        case 3:
+            arg0->rotation[0] = ml_normalizeAngle_f(arg0->rotation[0] + time_getDelta() * ((f32*)arg0->actorData)[4]);
+            if (timer_reachedZero(&((f32*)arg0->actorData)[6]))
+            {
+                func_808002A0_chbilldrillplate(arg0);
+            }
+            if (!arg0->unk78_3)
+            {
+                _subaddiefade_entrypoint_3(arg0);
+                func_80101FDC(arg0, 4);
+                func_80103110(arg0, 0);
+            }
+            break;
     }
-    return 1;
 }
 
-// Counts bolts still in place; at 3 or 0 left plays the cutscene (sets the flag at 0).
-void func_808002A0_chbilldrillplate(Actor *actor)
+s32 func_80800240_chbilldrillplate(Actor* arg0, s32 msg, s32 arg2)
 {
-    Actor *bolts[4];
-    s32 bolt_count;
+    switch (msg)
+    {
+        case 0x3F:
+            if (_subaddieDll_entrypoint_5(arg0, *(Unk80132ED0**)&arg2))
+            {
+                func_80103110(arg0, 1);
+                func_80101FDC(arg0, 2);
+            }
+            break;
+
+        default:
+            return FALSE;
+    }
+    return TRUE;
+}
+
+void func_808002A0_chbilldrillplate(Actor* arg0)
+{
+    Actor* plates[4];
+    s32 count;
     s32 i;
     s32 remaining;
-    u16 *entry;
+    BillDrillPlateConfig* config;
 
-    bolt_count = _subaddiefind_entrypoint_4(0x3DC, bolts, 4);
-    remaining = bolt_count;
-    for (i = 0; i < bolt_count; i++) {
-        if ((s32) bolts[i]->unk70_10 >= 3) {
+    count = _subaddiefind_entrypoint_4(0x3DC, plates, 4);
+    remaining = count;
+    for (i = 0; i < count; i++)
+    {
+        if ((s32)plates[i]->unk70_10 >= 3)
+        {
             remaining--;
         }
     }
-    if (remaining == 3 || remaining == 0) {
-        entry = func_80800FCC_chbilldrillplate();
-        if (remaining == 0) {
-            flag_setValueTrue(entry[6]);
+    if (remaining == 3 || remaining == 0)
+    {
+        config = func_80800FCC_chbilldrillplate();
+        if (remaining == 0)
+        {
+            flag_setValueTrue(config->unkC);
         }
-        _glcutDll_entrypoint_6(entry[1], entry[7]);
+        _glcutDll_entrypoint_6(config->unk2, config->unkE);
     }
 }
 
-void func_80800358_chbilldrillplate(Actor *actor)
+void func_80800358_chbilldrillplate(Actor* arg0)
 {
-    void *entry;
-    void *link;
-    void *data;
-    unsigned short lift_raw;
-    float base_y;
-    float lift;
-    // Matching: the comma expression is needed for the match.
-    entry = (0, func_80801020_chbilldrillplate());
-    data = actor_getAdditionalMem(actor, 0);
-    link = data;
-    *(float *) ((char *) actor + 0x34) = 600.0f;
-    base_y = *(float *) ((char *) actor + 0x8);
-    *(float *) ((char *) actor + 0x28) = base_y;
-    // Matching: the "^ 0" is needed for the match.
-    lift_raw = *(unsigned short *) ((char *) entry + 0x4) ^ 0;
-    lift = (float) lift_raw;
-    *(float *) ((char *) actor + 0x8) = (float) (base_y + lift);
-    _subaddielink_entrypoint_0(data);
-    _subaddiefade_entrypoint_14(actor);
-    if (*(unsigned short *) ((char *) entry + 0x10)) {
-        *(float *) ((char *) link + 0x8) = 25.f;
+    BillDrillPlateConfig* config;
+    BillDrillPlateMem* mem;
+
+    config = func_80801020_chbilldrillplate();
+    mem = actor_getAdditionalMem(arg0, 0);
+    PLATE_DATA(arg0)->unk1C = 600.0f;
+    PLATE_DATA(arg0)->unk10 = arg0->position[1];
+    arg0->position[1] += config->unk4;
+    _subaddielink_entrypoint_0(mem->link);
+    _subaddiefade_entrypoint_14(arg0);
+    if (config->unk10)
+    {
+        mem->unk8 = 25.0f;
     }
 }
 
-s32 func_80800C98_chbilldrillplate(Actor *param_0, f32 *param_1, f32 param_2);
-
-void func_80800B9C_chbilldrillplate();
-
-void func_80800408_chbilldrillplate(Actor *actor)
+void func_80800408_chbilldrillplate(Actor* arg0)
 {
-    u8 *link;
-    f32 floor_y;
+    BillDrillPlateMem* mem;
+    f32 floorY;
+    f32 delta;
+    f32 pos[3];
     s32 i;
-    Vec3f pos;
-    f32 dt;
-    s32 particle_type;
-    Actor *linked;
+    s32 particles;
+    Actor* linked;
 
-    link = actor_getAdditionalMem(actor, 0);
-    switch (actor->unk70_10) {
+    mem = actor_getAdditionalMem(arg0, 0);
+    switch (arg0->unk70_10)
+    {
         case 1:
             break;
+
         case 2:
-            if (!actor->unk64_20) {
-                _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                 D_808011C4_chbilldrillplate);
-                actor->unk64_20 = 1;
+            if (!arg0->unk64_20)
+            {
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808011C4_chbilldrillplate);
+                arg0->unk64_20 = TRUE;
             }
-            _subaddieDll_entrypoint_7(actor, 8);
-            if (_subaddielink_entrypoint_2(link)) {
-                _subaddieDll_entrypoint_7(_subaddielink_entrypoint_4(link), 8);
+            _subaddieDll_entrypoint_7(arg0, 8);
+            if (_subaddielink_entrypoint_2(mem->link))
+            {
+                _subaddieDll_entrypoint_7(_subaddielink_entrypoint_4(mem->link), 8);
             }
-            if (timer_reachedZero(&actor->unk58)) {
-                func_80800B9C_chbilldrillplate(actor);
-                func_80101FDC(actor, 4);
+            if (timer_reachedZero(&arg0->unk58))
+            {
+                func_80800B9C_chbilldrillplate(arg0);
+                func_80101FDC(arg0, 4);
             }
             break;
+
         case 3:
-            if (!actor->unk64_20) {
-                _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                 D_808011C4_chbilldrillplate);
-                actor->unk64_20 = 1;
+            if (!arg0->unk64_20)
+            {
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808011C4_chbilldrillplate);
+                arg0->unk64_20 = TRUE;
             }
-            if (timer_reachedZero((f32 *) &actor->actorData[6])) {
-                _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                 D_808011D4_chbilldrillplate);
+            if (timer_reachedZero(&PLATE_DATA(arg0)->unk18))
+            {
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808011D4_chbilldrillplate);
             }
-            _subaddieDll_entrypoint_7(actor, 8);
-            if (_subaddielink_entrypoint_2(link)) {
-                _subaddieDll_entrypoint_7(_subaddielink_entrypoint_4(link), 8);
+            _subaddieDll_entrypoint_7(arg0, 8);
+            if (_subaddielink_entrypoint_2(mem->link))
+            {
+                _subaddieDll_entrypoint_7(_subaddielink_entrypoint_4(mem->link), 8);
             }
-            if (timer_reachedZero(&actor->unk58)) {
-                func_80101FDC(actor, 1);
-                func_80103110(actor, 0);
+            if (timer_reachedZero(&arg0->unk58))
+            {
+                func_80101FDC(arg0, 1);
+                func_80103110(arg0, 0);
             }
             break;
+
         case 4:
-            dt = time_getDelta();
-            actor->position[1] -= *(f32 *) &actor->actorData[7] * dt;
-            *(f32 *) &actor->actorData[7] += 2500.0f * dt;
-            func_80800C98_chbilldrillplate(actor, &floor_y,
-                                           *(f32 *) &actor->actorData[7] * dt);
-            if (actor->position[1] < floor_y) {
-                actor->position[1] = floor_y;
-                *(f32 *) &actor->actorData[7] = 600.0f;
-                _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                 D_808011E0_chbilldrillplate);
-                particle_type = func_800B53A4(8);
-                for (i = 0; i != 8; i++) {
-                    ml_vec3f_copy(pos.f, actor->position);
-                    ml_translateAngleDist(pos.f, (f32) i * 45.0f, rand_fBounded(100.0f, 120.0f));
-                    func_800BABB8(particle_type, pos.f, actor->position, 1.5f,
-                                  D_808011F0_chbilldrillplate);
+            delta = time_getDelta();
+            arg0->position[1] -= PLATE_DATA(arg0)->unk1C * delta;
+            PLATE_DATA(arg0)->unk1C += 2500.0f * delta;
+            func_80800C98_chbilldrillplate(arg0, &floorY, PLATE_DATA(arg0)->unk1C * delta);
+            if (arg0->position[1] < floorY)
+            {
+                arg0->position[1] = floorY;
+                PLATE_DATA(arg0)->unk1C = 600.0f;
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808011E0_chbilldrillplate);
+                particles = func_800B53A4(8);
+                for (i = 0; i < 8; i++)
+                {
+                    ml_vec3f_copy(pos, arg0->position);
+                    ml_translateAngleDist(pos, i * 45.0f, rand_fBounded(100.0f, 120.0f));
+                    func_800BABB8(particles, pos, arg0->position, 1.5f, D_808011F0_chbilldrillplate);
                 }
                 func_800E15CC(0, 30.0f, 0.9f);
                 func_80018820(0, 2.0f, 0.3f);
-                func_80101FDC(actor, 5);
-                func_80103110(actor, 0);
+                func_80101FDC(arg0, 5);
+                func_80103110(arg0, 0);
             }
-            if (_subaddielink_entrypoint_2(link)) {
-                linked = _subaddielink_entrypoint_4(link);
-                linked->position[1] = *(f32 *) (link + 8) + actor->position[1];
+            if (_subaddielink_entrypoint_2(mem->link))
+            {
+                linked = _subaddielink_entrypoint_4(mem->link);
+                linked->position[1] = arg0->position[1] + mem->unk8;
                 func_80103014(linked);
             }
+            break;
     }
 }
 
-s32 func_80800738_chbilldrillplate(Actor *actor, s32 event, s32 arg)
+s32 func_80800738_chbilldrillplate(Actor* arg0, s32 msg, s32 arg2)
 {
-    u8 *entry;
-    u8 *link;
-    u8 *init_entry;
-    u16 target_id;
-    Actor *other;
+    BillDrillPlateConfig* config;
+    BillDrillPlateMem* mem;
+    BillDrillPlateConfig* entry;
+    Actor* other;
 
-    if (event == 0x49) {
-        entry = func_80801020_chbilldrillplate();
-        if (arg == *(u16 *) (entry + 0xE)) {
-            func_80103110(actor, 1);
-            if (flag_getValue(*(u16 *) (entry + 0xC))) {
-                func_80101FDC(actor, 2);
-                actor->unk58 = 1.0f;
-                func_800FC660(16);
-                other = func_80800978_chbilldrillplate(actor);
-                other->actorData[5] = 0;
-                _capod_entrypoint_13(other->unk0, 0, *(u16 *) (entry + 8), 0x900);
-                return 1;
+    if (msg == 0x49)
+    {
+        config = func_80801020_chbilldrillplate();
+        if (arg2 == config->unkE)
+        {
+            func_80103110(arg0, 1);
+            if (flag_getValue(config->unkC))
+            {
+                func_80101FDC(arg0, 2);
+                arg0->unk58 = 1.0f;
+                func_800FC660(0x10);
+                other = func_80800978_chbilldrillplate(arg0);
+                PLATE_DATA(other)->unk14 = 0;
+                _capod_entrypoint_13(other->unk0, NULL, config->unk8, 0x900);
+                return TRUE;
             }
-            actor->actorData[5] = 1;
-            ((f32 *) actor->actorData)[6] = 0.5f;
-            func_80101FDC(actor, 3);
-            actor->unk58 = 1.0f;
-            _capod_entrypoint_13(actor->unk0, 0, *(u16 *) (entry + 0xA), 0x900);
-            return 1;
+            PLATE_DATA(arg0)->unk14 = 1;
+            PLATE_DATA(arg0)->unk18 = 0.5f;
+            func_80101FDC(arg0, 3);
+            arg0->unk58 = 1.0f;
+            _capod_entrypoint_13(arg0->unk0, NULL, config->unkA, 0x900);
+            return TRUE;
         }
     }
-    if (event == 0x95) {
-        link = actor_getAdditionalMem(actor, 0);
-        init_entry = func_80801020_chbilldrillplate();
-        if (init_entry[0x12]) {
-            _subaddieDll_entrypoint_0(actor);
+    if (msg == EVENT_95_ACTOR_SPAWNED)
+    {
+        mem = actor_getAdditionalMem(arg0, 0);
+        entry = func_80801020_chbilldrillplate();
+        if (entry->unk12)
+        {
+            _subaddieDll_entrypoint_0(arg0);
         }
-        func_80103140(actor, *(u16 *) (init_entry + 6), *(u16 *) ((u8 *) actor->unk0 + 0x16));
-        _subaddielink_entrypoint_0(link);
-        target_id = *(u16 *) (init_entry + 0x10);
-        if (target_id) {
-            other = _subaddiefind_entrypoint_0(actor->position, target_id, -1, 0);
-            if (other != NULL) {
-                _subaddielink_entrypoint_1(link, other->unk0);
+        func_80103140(arg0, entry->unk6, arg0->unk0->unk16);
+        _subaddielink_entrypoint_0(mem->link);
+        if (entry->unk10)
+        {
+            other = _subaddiefind_entrypoint_0(arg0->position, entry->unk10, -1, 0);
+            if (other != NULL)
+            {
+                _subaddielink_entrypoint_1(mem->link, other->unk0);
             }
         }
-        if (!_glcutDll_entrypoint_19(*(u16 *) (init_entry + 0xE))) {
-            if (flag_getValue(*(u16 *) (init_entry + 0xC))) {
-                actor->actorData[5] = 0;
-                actor->position[1] = ((f32 *) actor->actorData)[4];
-            } else {
-                actor->actorData[5] = 1;
+        if (!_glcutDll_entrypoint_19(entry->unkE))
+        {
+            if (flag_getValue(entry->unkC))
+            {
+                PLATE_DATA(arg0)->unk14 = 0;
+                arg0->position[1] = PLATE_DATA(arg0)->unk10;
+            }
+            else
+            {
+                PLATE_DATA(arg0)->unk14 = 1;
             }
         }
-        other = _subaddielink_entrypoint_4(link);
-        if (other != NULL) {
-            other->position[1] = *(f32 *) (link + 8) + actor->position[1];
+        other = _subaddielink_entrypoint_4(mem->link);
+        if (other != NULL)
+        {
+            other->position[1] = arg0->position[1] + mem->unk8;
             func_80103014(other);
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_80800924_chbilldrillplate(s32 actor, s32 arg)
+void func_80800924_chbilldrillplate(Actor* arg0, void* arg1)
 {
-    s32 entry = func_80801020_chbilldrillplate();
-    s32 value;
-    if (*(u8 *) (entry + 0x13) != 0) {
-        value = 0;
-    } else {
-        value = *(s32 *) (actor + 0x2C);
-    }
-    func_800DF744(1, value);
-    func_80101870(actor, arg);
+    func_800DF744(1, func_80801020_chbilldrillplate()->unk13 ? 0 : PLATE_DATA(arg0)->unk14);
+    func_80101870(arg0, arg1);
 }
 
-Actor *func_80800978_chbilldrillplate(actor)
-Actor *actor;
+Actor* func_80800978_chbilldrillplate(Actor* arg0)
 {
-    Vec3f hall_pos;
-    Vec3f chamber_pos;
+    f32 pos[3];
+    f32 pos2[3];
 
-    switch (map_getCurrent()) {
-        case 0x101:
-            ml_vec3f_assign_value(hall_pos.f, 180.0f, 480.0f, 180.0f);
-            ml_vec3f_add(hall_pos.f, actor->position);
-            func_80108528(0x473, hall_pos.f, 0, &actor);
-            ml_vec3f_assign_value(hall_pos.f, -180.0f, 480.0f, 180.0f);
-            ml_vec3f_add(hall_pos.f, actor->position);
-            func_80108528(0x473, hall_pos.f, 0, &actor);
-            ml_vec3f_assign_value(hall_pos.f, 180.0f, 480.0f, -180.0f);
-            ml_vec3f_add(hall_pos.f, actor->position);
-            func_80108528(0x473, hall_pos.f, 0, &actor);
-            ml_vec3f_assign_value(hall_pos.f, -180.0f, 480.0f, -180.0f);
-            ml_vec3f_add(hall_pos.f, actor->position);
-            func_80108528(0x473, hall_pos.f, 0, &actor);
+    switch (map_getCurrent())
+    {
+        case MAP_101_GI_INSIDE:
+            ml_vec3f_assign_value(pos, 180.0f, 480.0f, 180.0f);
+            ml_vec3f_add(pos, arg0->position);
+            func_80108528(0x473, pos, 0, &arg0);
+            ml_vec3f_assign_value(pos, -180.0f, 480.0f, 180.0f);
+            ml_vec3f_add(pos, arg0->position);
+            func_80108528(0x473, pos, 0, &arg0);
+            ml_vec3f_assign_value(pos, 180.0f, 480.0f, -180.0f);
+            ml_vec3f_add(pos, arg0->position);
+            func_80108528(0x473, pos, 0, &arg0);
+            ml_vec3f_assign_value(pos, -180.0f, 480.0f, -180.0f);
+            ml_vec3f_add(pos, arg0->position);
+            func_80108528(0x473, pos, 0, &arg0);
             break;
-        case 0x107:
-            ml_vec3f_assign_value(chamber_pos.f, 130.0f, 20.0f, 130.0f);
-            ml_vec3f_add(chamber_pos.f, actor->position);
-            func_80108528(0x473, chamber_pos.f, 0, &actor);
-            ml_vec3f_assign_value(chamber_pos.f, -130.0f, 20.0f, 130.0f);
-            ml_vec3f_add(chamber_pos.f, actor->position);
-            func_80108528(0x473, chamber_pos.f, 0, &actor);
-            ml_vec3f_assign_value(chamber_pos.f, 130.0f, 20.0f, -130.0f);
-            ml_vec3f_add(chamber_pos.f, actor->position);
-            func_80108528(0x473, chamber_pos.f, 0, &actor);
-            ml_vec3f_assign_value(chamber_pos.f, -130.0f, 20.0f, -130.0f);
-            ml_vec3f_add(chamber_pos.f, actor->position);
-            func_80108528(0x473, chamber_pos.f, 0, &actor);
-    }
-    return actor;
-}
 
-void func_80800B9C_chbilldrillplate(Actor *actor)
-{
-    f32 hall_pos[3];
-    f32 chamber_pos[3];
-
-    switch (map_getCurrent()) {
-        case 0x101:
-            ml_vec3f_assign_value(hall_pos, 180.0f, 680.0f, 180.0f);
-            ml_vec3f_add(hall_pos, actor->position);
-            func_80101010(hall_pos);
-            event_sendToActorsOfType(0x473, 5, 0);
-            _subaddieaudioquick_entrypoint_2(actor, hall_pos, D_80801220_chbilldrillplate);
+        case MAP_107_GI_FLOOR_2_ELECTROMAGNETIC_CHAMBER:
+            ml_vec3f_assign_value(pos2, 130.0f, 20.0f, 130.0f);
+            ml_vec3f_add(pos2, arg0->position);
+            func_80108528(0x473, pos2, 0, &arg0);
+            ml_vec3f_assign_value(pos2, -130.0f, 20.0f, 130.0f);
+            ml_vec3f_add(pos2, arg0->position);
+            func_80108528(0x473, pos2, 0, &arg0);
+            ml_vec3f_assign_value(pos2, 130.0f, 20.0f, -130.0f);
+            ml_vec3f_add(pos2, arg0->position);
+            func_80108528(0x473, pos2, 0, &arg0);
+            ml_vec3f_assign_value(pos2, -130.0f, 20.0f, -130.0f);
+            ml_vec3f_add(pos2, arg0->position);
+            func_80108528(0x473, pos2, 0, &arg0);
             break;
-        case 0x107:
-            ml_vec3f_assign_value(chamber_pos, 130.0f, 220.0f, 130.0f);
-            ml_vec3f_add(chamber_pos, actor->position);
-            func_80101010(chamber_pos);
+    }
+    return arg0;
+}
+
+void func_80800B9C_chbilldrillplate(Actor* arg0)
+{
+    f32 pos[3];
+    f32 pos2[3];
+
+    switch (map_getCurrent())
+    {
+        case MAP_101_GI_INSIDE:
+            ml_vec3f_assign_value(pos, 180.0f, 680.0f, 180.0f);
+            ml_vec3f_add(pos, arg0->position);
+            func_80101010(pos);
             event_sendToActorsOfType(0x473, 5, 0);
-            _subaddieaudioquick_entrypoint_2(actor, chamber_pos, D_80801220_chbilldrillplate);
+            _subaddieaudioquick_entrypoint_2(arg0, pos, D_80801220_chbilldrillplate);
+            break;
+
+        case MAP_107_GI_FLOOR_2_ELECTROMAGNETIC_CHAMBER:
+            ml_vec3f_assign_value(pos2, 130.0f, 220.0f, 130.0f);
+            ml_vec3f_add(pos2, arg0->position);
+            func_80101010(pos2);
+            event_sendToActorsOfType(0x473, 5, 0);
+            _subaddieaudioquick_entrypoint_2(arg0, pos2, D_80801220_chbilldrillplate);
+            break;
     }
 }
 
-s32 func_80800C98_chbilldrillplate(Actor *actor, f32 *out_y, f32 extra_height)
+s32 func_80800C98_chbilldrillplate(Actor* arg0, f32* arg1, f32 arg2)
 {
-    f32 top[3];
-    f32 bottom[3];
-    f32 hit_pos[3];
-    s32 found;
+    f32 start[3];
+    f32 end[3];
+    f32 normal[3];
+    s32 hit;
 
-    ml_vec3f_copy(top, actor->position);
-    ml_vec3f_copy(bottom, actor->position);
-    top[1] += 20.0f + extra_height;
-    bottom[1] -= 20.0f;
-    func_8010A624(actor);
-    if (func_800C6A7C(top, bottom, hit_pos, 0x20020))
-        found = 1;
-    else
-        found = 0;
-    func_8010A63C(actor);
-    if (found)
-        *out_y = bottom[1];
-    return found;
+    ml_vec3f_copy(start, arg0->position);
+    ml_vec3f_copy(end, arg0->position);
+    start[1] += 20.0f + arg2;
+    end[1] -= 20.0f;
+    func_8010A624(arg0);
+    hit = func_800C6A7C(start, end, normal, 0x20020) ? TRUE : FALSE;
+    func_8010A63C(arg0);
+    if (hit)
+    {
+        *arg1 = end[1];
+    }
+    return hit;
 }
 
-int func_80800D5C_chbilldrillplate(s32 actor)
+void func_80800D5C_chbilldrillplate(Actor* arg0)
 {
-    if (flag_getValue(*(u16 *) (func_80800FCC_chbilldrillplate() + 0xC))) {
-        actor_mark_delete(actor);
+    if (flag_getValue(func_80800FCC_chbilldrillplate()->unkC))
+    {
+        actor_mark_delete(arg0);
         return;
     }
-    _subaddiefade_entrypoint_14(actor);
+    _subaddiefade_entrypoint_14(arg0);
 }
 
-void func_80800DA4_chbilldrillplate(Actor *actor)
+void func_80800DA4_chbilldrillplate(Actor* arg0)
 {
-    f32 origin[3];
+    f32 center[3];
     f32 pos[3];
-    s32 particle_type;
+    s32 particles;
     s32 i;
-    if (actor->unk70_10 == 2 && timer_reachedZero((u8 *) actor + 0x58)) {
-        ml_vec3f_copy(origin, actor->position);
-        origin[1] -= 150.0f;
-        _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80801234_chbilldrillplate);
-        particle_type = func_800B53A4(5);
-        for (i = 0; i != 5; i++) {
-            ml_vec3f_copy(pos, actor->position);
+
+    if (arg0->unk70_10 == 2 && timer_reachedZero(&arg0->unk58))
+    {
+        ml_vec3f_copy(center, arg0->position);
+        center[1] -= 150.0f;
+        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80801234_chbilldrillplate);
+        particles = func_800B53A4(5);
+        for (i = 0; i < 5; i++)
+        {
+            ml_vec3f_copy(pos, arg0->position);
             ml_translateAngleDist(pos, i * 72.0f, rand_fBounded(100.0f, 120.0f));
-            func_800BABB8(particle_type, pos, origin, 1.4f, &D_80801244_chbilldrillplate);
+            func_800BABB8(particles, pos, center, 1.4f, D_80801244_chbilldrillplate);
         }
-        _chexploder_entrypoint_3(actor, origin, 8);
+        _chexploder_entrypoint_3(arg0, center, 8);
     }
 }
 
-s32 func_80800F24_chbilldrillplate(Actor *actor, s32 event, s32 arg)
+s32 func_80800F24_chbilldrillplate(Actor* arg0, s32 msg, s32 arg2)
 {
-    switch (event) {
-        case 0x95:
-            if (flag_getValue(*(u16 *) ((u8 *) func_80800FCC_chbilldrillplate() + 0xC))) {
-                func_80101FDC(actor, 2);
-                actor->unk58 = 0.16f;
-                func_80103110(actor, 1);
+    switch (msg)
+    {
+        case EVENT_95_ACTOR_SPAWNED:
+            if (flag_getValue(func_80800FCC_chbilldrillplate()->unkC))
+            {
+                func_80101FDC(arg0, 2);
+                arg0->unk58 = 0.16f;
+                func_80103110(arg0, 1);
             }
             break;
+
         case 0x90:
             _chexploder_entrypoint_6(func_80106790(func_80101080()), 500.0f, 600.0f);
-            return 1;
+            break;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-// Matching: the line breaks in this function are needed for the match.
-u8 *func_80800FCC_chbilldrillplate(void)
+BillDrillPlateConfig* func_80800FCC_chbilldrillplate(void)
 {
-    s32 map_id;
-    u8 *entry;
-    map_id = map_getCurrent();
-    entry = (u8 *) (u8 *) D_808010A0_chbilldrillplate; loop_1: if (map_id == *(u16 *) entry) { return entry;
-    }
-
-    entry += 0x14;
-    if ((u8 *) entry == (u8 *) &D_808010DC_chbilldrillplate)
-    {
-        return 0;
-    }
-    goto loop_1;
-}
-
-BilldrillPlateEntry *func_80801020_chbilldrillplate(void)
-{
-    s32 map_id;
+    s32 map;
     s32 i;
-    map_id = map_getCurrent();
-    for (i = 0; i < 3; i++) {
-        if (D_808010A0_chbilldrillplate[i].unk2 == map_id) {
+
+    map = map_getCurrent();
+    for (i = 0; i < 3; i++)
+    {
+        if (map == D_808010A0_chbilldrillplate[i].unk0)
+        {
             return &D_808010A0_chbilldrillplate[i];
         }
     }
     return NULL;
 }
 
-// TU-NOTE: the overlay .data is defined in C here (values taken from the ROM); IDO schedules some
-// functions differently unless these tables share the unit. The extern declarations at the top
-// were adjusted to the object types (same addresses).
-extern void func_80105834();
-extern int func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-BilldrillPlateEntry D_808010A0_chbilldrillplate[3] = {
-    0x106, 0x101, 0x3, 0xE8, 0x7,   0xA8,  0x0, 0x9,  0x0,   0x19,  0x1, 0xC2, 0x0, 0x3D,
-    0x0,   0x0,   0x1, 0x0,  0x10E, 0x10B, 0x1, 0xA4, 0x7,   0xA9,  0x0, 0x7,  0x0, 0x8,
-    0x1,   0xC3,  0x0, 0x3E, 0x2,   0x10,  0x0, 0x1,  0x109, 0x107, 0x2, 0xBC, 0x7, 0xA9,
-    0x0,   0xE,   0x0, 0xC,  0x1,   0xC4,  0x0, 0x3F, 0x2,   0xB0,  0x0, 0x0};
-u32 D_808010DC_chbilldrillplate[18] = {0xA203DC,
-                                       0x79F0001,
-                                       0x0,
-                                       (u32) func_808000B0_chbilldrillplate,
-                                       (u32) func_80105834,
-                                       (u32) func_80101870,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x800,
-                                       0x0,
-                                       (u32) func_80108ED0,
-                                       0x0,
-                                       (u32) func_80800024_chbilldrillplate,
-                                       (u32) func_80107C2C,
-                                       0x80080C10,
-                                       (u32) func_80800240_chbilldrillplate,
-                                       0x0};
-int D_80801124_chbilldrillplate[18] = {0xA303DD,
-                                       0x7A90001,
-                                       0x0,
-                                       (u32) func_80800408_chbilldrillplate,
-                                       (u32) func_80105834,
-                                       (u32) func_80800924_chbilldrillplate,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x800,
-                                       0x0,
-                                       0x0,
-                                       0xC0000,
-                                       (u32) func_80800358_chbilldrillplate,
-                                       (u32) func_80107C2C,
-                                       -0x7FF7F3EE,
-                                       (u32) func_80800738_chbilldrillplate,
-                                       0x0};
-int D_8080116C_chbilldrillplate[18] = {0xA403DE,
-                                       0x7AD0001,
-                                       0x0,
-                                       (u32) func_80800DA4_chbilldrillplate,
-                                       (u32) func_80105834,
-                                       (u32) func_80101870,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x800,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_80800D5C_chbilldrillplate,
-                                       (u32) func_80107C2C,
-                                       -0x7FF7F3EE,
-                                       (u32) func_80800F24_chbilldrillplate,
-                                       0x0};
-s32 D_808011B4_chbilldrillplate[4] = {0x130632, 0xD00F3, 0x10C0016, 0x61A80000};
-u8 D_808011C4_chbilldrillplate[16] = {0x0, 0x13, 0x6, 0x33, 0x0,  0xD,  0x0, 0xF3,
-                                      0x1, 0xC,  0x0, 0x16, 0x61, 0xA8, 0x0, 0x0};
-u8 D_808011D4_chbilldrillplate[12] = {0x0, 0x13, 0x4, 0xA1, 0x0, 0xD,
-                                      0x0, 0xF3, 0x1, 0xC,  0x0, 0x0};
-u8 D_808011E0_chbilldrillplate[16] = {0x0, 0x13, 0x4, 0xA0, 0x0, 0xD, 0x0, 0xC0,
-                                      0x0, 0xD9, 0x0, 0x18, 0x0, 0x2, 0x0, 0x0};
-u8 D_808011F0_chbilldrillplate[48] = {
-    0x0, 0x1D, 0x9, 0xDD, 0x0, 0x20, 0xC0, 0xC0, 0xC0, 0x80, 0x0, 0x16, 0x0, 0x8,  0x0, 0x22,
-    0x1, 0x33, 0x1, 0x66, 0x1, 0xCC, 0x2,  0x33, 0x0,  0x15, 0x0, 0x0,  0x0, 0x99, 0x0, 0x2B,
-    0x1, 0x0,  0x1, 0x33, 0x0, 0x2D, 0x0,  0xC8, 0x1,  0x2C, 0x1, 0x1A, 0x0, 0x0,  0x0, 0x0};
-u8 D_80801220_chbilldrillplate[20] = {0x0, 0x13, 0x6, 0x28, 0x0,  0xD,  0x0, 0xF3, 0x1, 0xC,
-                                      0x0, 0x2,  0x0, 0x16, 0x6D, 0x60, 0x0, 0x0,  0x0, 0x0};
-u32 D_80801234_chbilldrillplate[4] = {0x1304C8, 0xD00D9, 0xF30018, 0x20000};
-u32 D_80801244_chbilldrillplate[15] = {0x1D09DD,  0x20C0C0, 0xC0800016, 0x80022,   0x1330166,
-                                       0x1CC0233, 0x150000, 0x99002B,   0x1000133, 0x2D00C8,
-                                       0x12C011A, 0x0,      0x0,        0x0,       0x0};
+BillDrillPlateConfig* func_80801020_chbilldrillplate(void)
+{
+    s32 map;
+    s32 i;
+
+    map = map_getCurrent();
+    for (i = 0; i < 3; i++)
+    {
+        if (map == D_808010A0_chbilldrillplate[i].unk2)
+        {
+            return &D_808010A0_chbilldrillplate[i];
+        }
+    }
+    return NULL;
+}

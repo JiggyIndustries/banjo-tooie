@@ -1,120 +1,128 @@
-// Mrs. Boggy in Witchyworld: walks a path, talks, counts her three returned children and then
-// gives the Witchyworld Mrs. Boggy jiggy (0x1B).
 #include "ch/mrsboggy.h"
 
-extern int D_80800AD8_chmrsboggy[];
-extern void func_80105A9C(Actor *, f32);
-extern s32 D_80800B30_chmrsboggy[];
-extern s32 D_80800A20_chmrsboggy[];
-extern s32 _subaddiedialog_entrypoint_8(Actor *, f32[3], void *, void *, s32);
-extern s32 _subaddiedialog_entrypoint_9(Actor *, s32, void *, s32);
-extern s32 _gcdialogcamera_entrypoint_0(s32, s32);
-extern void _capod_entrypoint_3(s32);
-extern f32 D_80800A80_chmrsboggy[];
-extern void _capod_entrypoint_2();
-extern void _gcdialogcamera_entrypoint_3(f32 *, f32);
-extern void _gcdialogcamera_entrypoint_4(f32 *);
-extern void _gcdialogcamera_entrypoint_5(f32 *);
-extern void _capod_entrypoint_6(Unk80132ED0 *, s32, s32);
-extern u8 D_80800A58_chmrsboggy[];
-extern u8 D_80800B20_chmrsboggy[];
-extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
-extern void *_suexpression_entrypoint_20();
-extern Actor *_subaddiefind_entrypoint_2(s32, void *);
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ u8 padC[0x4];
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
+} MrsBoggyData;
+
+#define MRSBOGGY_DATA(a) ((MrsBoggyData*)((a)->actorData))
+
+void func_808004F4_chmrsboggy(Actor* arg0);
+void func_80800568_chmrsboggy(Actor* arg0);
+void func_808005D8_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2);
+s32 func_8080070C_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2);
+s32 func_80800738_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2);
+void func_80800790_chmrsboggy(Actor* arg0);
+void func_808007CC_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2);
+void func_80800878_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2, Unk80132ED0* arg3);
+void func_80800910_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2);
+s32 func_80800990_chmrsboggy(void);
+
 typedef union {
     u32 u;
     s32 s;
 } MBArg;
-void func_80800790_chmrsboggy();
-void func_808007CC_chmrsboggy();
-void func_80800878_chmrsboggy();
-s32 func_80800990_chmrsboggy();
-extern void func_80101870(), func_80102EC0(), func_80107C2C(), func_8080000C_chmrsboggy(),
-    func_80800088_chmrsboggy(), func_80800290_chmrsboggy();
 
-int chmrsboggy_entrypoint_0()
+void func_80800088_chmrsboggy(Actor* arg0);
+void func_80800290_chmrsboggy(Actor* arg0);
+void func_8080000C_chmrsboggy(Actor* arg0);
+int func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg);
+
+s32 D_80800A20_chmrsboggy[14] = {1, 0x109A0100, 1, 0xFFFF0200, 512, 0x110C0100, 512, 0xFFFF0200, 1024, 0x110D0100,
+    1024, 0xFFFF0200, 0xFFFEDFFF, 0x120B0300};
+s32 D_80800A58_chmrsboggy[10] = {513, 0x109E0100, 513, 0x109E0200, 1024, 0x110E0100, 1024, 0x110E0200, 0xFFFEDFFF, 0x120B0300};
+f32 D_80800A80_chmrsboggy[4] = {215.0f, 215.0f, 215.0f, 107.5f};
+u8 D_80800A90_chmrsboggy[72] = {
+    0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x41, 0x20, 0x0,  0x0,  0x0,  0xFF, 0x0,
+    0x1, 0x41, 0x20, 0x0,  0x0,  0x0,  0xFF, 0x0,  0x1,  0x3F, 0xA6, 0x66, 0x66, 0x1,  0x2,
+    0x0, 0x2,  0x3F, 0xA6, 0x66, 0x66, 0x1,  0x3,  0x0,  0x1,  0x40, 0xA0, 0x0,  0x0,  0x1,
+    0x1, 0x0,  0x2,  0x40, 0x6,  0x66, 0x66, 0x3,  0xEE, 0x0,  0x1,  0x40, 0x6,  0x66, 0x66,
+    0x3, 0xEE, 0x0,  0x1,  0x3F, 0x4C, 0xCC, 0xCD, 0x1,  0x4,  0x0,  0x1};
+ActorData D_80800AD8_chmrsboggy = {401, 319, 0x6B7, 1, D_80800A90_chmrsboggy, func_80102EC0, func_80800088_chmrsboggy,
+    func_80101870, 0x5DC, 0, 1.75f, 0, 0, {{16388, 289}}, func_80800290_chmrsboggy,
+    NULL, 0, 0, func_8080000C_chmrsboggy, func_80107C2C, {{-31728, 29718}}, func_808002B0_chmrsboggy,
+    0, 0};
+s32 D_80800B20_chmrsboggy[4] = {0x8B0000, 0x12C003E, 14, 0x63C0700};
+s32 D_80800B30_chmrsboggy[4] = {0x8B0000, 0x12C003E, 14, 0x63C0200};
+
+ActorData* chmrsboggy_entrypoint_0()
 {
-    return (int) &D_80800AD8_chmrsboggy;
+    return &D_80800AD8_chmrsboggy;
 }
 
-void func_8080000C_chmrsboggy(actor) Actor *actor;
+void func_8080000C_chmrsboggy(Actor* arg0)
 {
-    if (func_800DA980(0x8C, 3) == 3) {
-        if (flag_getValue(0x1CD)) {
-            actor_mark_delete(actor);
+    if (func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3) == 3) {
+        if (flag_getValue(FLAG_1CD_UNK)) {
+            actor_mark_delete(arg0);
             return;
         }
-        flag_setValueFalse(0x8B);
-        func_80102424(actor, 6);
+        flag_setValueFalse(FLAG_08B_FTT_WW_MRS_BOGGY);
+        func_80102424(arg0, 6);
     }
-    func_80105A9C(actor, 350.0f);
-    func_80105BAC(actor);
+    func_80105A9C(arg0, 350.0f);
+    func_80105BAC(arg0);
 }
 
-void func_80800568_chmrsboggy();
-
-// Update.
-void func_80800088_chmrsboggy(actor) Actor *actor;
+void func_80800088_chmrsboggy(Actor* arg0)
 {
-    f32 *pos;
+    f32* position = arg0->position;
     s32 dialog;
 
-    pos = actor->position;
-    _sudeflect_entrypoint_1(pos, 200.0f, 0.0f, 100.0f, 10);
-    if (_suexpression_entrypoint_20(actor)) {
-        _suexpression_entrypoint_10(_suexpression_entrypoint_20(actor), actor->unk0, 0);
+    _sudeflect_entrypoint_1(position, 200.0f, 0.0f, 100.0f, 10);
+    if (_suexpression_entrypoint_20(arg0)) {
+        _suexpression_entrypoint_10((u32*)_suexpression_entrypoint_20(arg0), arg0->unk0, 0);
     }
-    switch (actor->unk70_10) {
+    switch (arg0->unk70_10) {
         case 1:
-            func_80800568_chmrsboggy(actor);
-            return;
+            func_80800568_chmrsboggy(arg0);
+            break;
+
         case 6:
-            dialog = _subaddiedialog_entrypoint_8(actor, pos, D_80800B20_chmrsboggy,
-                                                   D_80800A58_chmrsboggy, 5);
-            if (dialog &&
-                _subaddiedialog_entrypoint_9(actor, dialog, D_80800A58_chmrsboggy, 5) != 3) {
-                func_808007CC_chmrsboggy(actor, 3, 0);
-            }
-            return;
-        case 3:
-            if (func_80101DDC(actor)) {
-                func_80102424(actor, 4);
-            }
-            break;
-        case 5:
-            if (func_80101DDC(actor)) {
-                func_800F82D4(character_getActiveIndex(), 0);
-                if (func_800DA980(0x8C, 3) == 3) {
-                    func_80800910_chmrsboggy(actor, 0x4B, 0x10);
-                    _subaddiedialog_entrypoint_11(actor->unk0, 0x109E, 0x4E, pos, 0x3E);
-                    func_80102424(actor, 7);
-                    return;
+            if ((dialog = _subaddiedialog_entrypoint_8(arg0, position, (s32)D_80800B20_chmrsboggy, (s32)D_80800A58_chmrsboggy, 5))) {
+                if (_subaddiedialog_entrypoint_9(arg0, dialog, D_80800A58_chmrsboggy, 5) != 3) {
+                    func_808007CC_chmrsboggy(arg0, 3, 0);
                 }
-                func_80800878_chmrsboggy(actor, 0xE, 0x31,
-                                         _subaddiefind_entrypoint_2(0x142, NULL)->unk0);
-                func_80102424(actor, 1);
             }
             break;
-        case 8:
-            func_80105834(actor);
-            func_80105230(actor, 0);
-            if (func_80105A5C(actor)) {
-                func_80800790_chmrsboggy(actor);
-                actor_mark_delete(actor);
+
+        case 3:
+            if (func_80101DDC(arg0)) {
+                func_80102424(arg0, 4);
             }
+            break;
+
+        case 5:
+            if (func_80101DDC(arg0)) {
+                func_800F82D4(character_getActiveIndex(), 0);
+                if (func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3) == 3) {
+                    func_80800910_chmrsboggy(arg0, 0x4B, 0x10);
+                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x109E, 0x4E, position, 0x3E);
+                    func_80102424(arg0, 7);
+                } else {
+                    func_80800878_chmrsboggy(arg0, 0xE, 0x31, _subaddiefind_entrypoint_2(0x142, 0)->unk0);
+                    func_80102424(arg0, 1);
+                }
+            }
+            break;
+
+        case 8:
+            func_80105834(arg0);
+            func_80105230(arg0, NULL);
+            if (func_80105A5C(arg0)) {
+                func_80800790_chmrsboggy(arg0);
+                actor_mark_delete(arg0);
+            }
+            break;
     }
 }
 
-void func_80800290_chmrsboggy(Actor *actor)
+void func_80800290_chmrsboggy(Actor* arg0)
 {
-    func_80800548_chmrsboggy(actor);
+    func_80800548_chmrsboggy(arg0);
 }
-
-s32 func_80800738_chmrsboggy();
-
-void func_808005D8_chmrsboggy();
-
-s32 func_808004F4_chmrsboggy();
 
 // Message handler.
 int func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
@@ -166,189 +174,138 @@ int func_808002B0_chmrsboggy(Actor *actor, s32 msg, MBArg arg)
     return 1;
 }
 
-s32 func_808004F4_chmrsboggy(void *actor)
+void func_808004F4_chmrsboggy(Actor* arg0)
 {
-    s32 effect;
-    if (_suexpression_entrypoint_20() == 0) {
-        effect = _suexpression_entrypoint_7(actor, 1, 0x3E);
-        _suexpression_entrypoint_12(effect, 0x42700000, 0x41A00000);
-        _suexpression_entrypoint_17(effect, 0x3E8);
+    s32 expression;
+
+    if (!_suexpression_entrypoint_20(arg0)) {
+        expression = _suexpression_entrypoint_7(arg0, 1, 0x3E);
+        _suexpression_entrypoint_12((void*)expression, 60.0f, 20.0f);
+        _suexpression_entrypoint_17(expression, 1000);
     }
 }
 
-void func_80800548_chmrsboggy(Actor *actor)
+void func_80800548_chmrsboggy(Actor* arg0)
 {
-    _suexpression_entrypoint_8(actor, 1);
+    _suexpression_entrypoint_8(arg0, 1);
 }
 
-void func_80800568_chmrsboggy(Actor *actor)
+void func_80800568_chmrsboggy(Actor* arg0)
 {
     s32 dialog;
 
-    dialog = _subaddiedialog_entrypoint_8(actor, actor->position, &D_80800B30_chmrsboggy,
-                                           &D_80800A20_chmrsboggy, 7);
-    if (dialog != 0) {
-        if (_subaddiedialog_entrypoint_9(actor, dialog, &D_80800A20_chmrsboggy, 7) != 3) {
-            func_808007CC_chmrsboggy(actor, 3, 0);
+    if ((dialog = _subaddiedialog_entrypoint_8(arg0, arg0->position, (s32)D_80800B30_chmrsboggy, (s32)D_80800A20_chmrsboggy, 7))) {
+        if (_subaddiedialog_entrypoint_9(arg0, dialog, D_80800A20_chmrsboggy, 7) != 3) {
+            func_808007CC_chmrsboggy(arg0, 3, 0);
         }
     }
 }
 
-void func_808005D8_chmrsboggy(u8 *actor, s32 dialog_id, s32 unk_2)
+void func_808005D8_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2)
 {
     s32 result;
 
-    if (dialog_id == 0x109D) {
+    if (arg1 == 0x109D) {
         func_80102424(_subaddiefind_entrypoint_2(0x142, 0), 0xE);
-        func_80102424(actor, 5);
-        func_80800878_chmrsboggy(actor, 0x99, 0x30, 0);
+        func_80102424(arg0, 5);
+        func_80800878_chmrsboggy(arg0, 0x99, 0x30, NULL);
         return;
     }
-    result = _subaddiedialog_entrypoint_9(actor, dialog_id, (s32 *) D_80800A58_chmrsboggy, 5);
-    if ((result != 3) && (result != 0)) {
-        func_80102FE8(actor, 0);
-        func_80102424(actor, 8);
-        _subaddieDll_entrypoint_4(actor, 1);
-        collectable_spawnItem(0x1B, 1, actor + 4, 0, 0);
-        flag_setValueTrue(0x1CD);
-        flag_setValueFalse(0xB8);
-        flag_setValueFalse(0xB9);
-        flag_setValueFalse(0xBA);
-        flag_setValueFalse(0x8B);
-        func_80800878_chmrsboggy(actor, 0xE, 0x31, 0);
+    result = _subaddiedialog_entrypoint_9(arg0, arg1, D_80800A58_chmrsboggy, 5);
+    if (result != 3 && result != 0) {
+        func_80102FE8(arg0, 0);
+        func_80102424(arg0, 8);
+        _subaddieDll_entrypoint_4(arg0, 1);
+        collectable_spawnItem(WW_MRS_BOGGY, TYPE_1_JIGGY, arg0->position, 0, NULL);
+        flag_setValueTrue(FLAG_1CD_UNK);
+        flag_setValueFalse(FLAG_0B8_FTT_WW_MOGGY);
+        flag_setValueFalse(FLAG_0B9_FTT_WW_SOGGY);
+        flag_setValueFalse(FLAG_0BA_FTT_WW_GROGGY);
+        flag_setValueFalse(FLAG_08B_FTT_WW_MRS_BOGGY);
+        func_80800878_chmrsboggy(arg0, 0xE, 0x31, NULL);
         return;
     }
-    if (*(s32 *) ((s8 *) actor + 0x28) != 0) {
-        func_80800790_chmrsboggy(actor);
+    if (MRSBOGGY_DATA(arg0)->unk10 != 0) {
+        func_80800790_chmrsboggy(arg0);
     }
-    func_80102424(actor, 1);
+    func_80102424(arg0, 1);
 }
 
-int func_8080070C_chmrsboggy(s32 param_0, s32 param_1, s32 param_2)
+s32 func_8080070C_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2)
 {
-    s32 *arg_ref;
-    // Matching: the extra pointer temporary is needed for the match.
-    return 3 - func_80800990_chmrsboggy(param_0 ^ 0, *(arg_ref = &param_1));
+    return 3 - func_80800990_chmrsboggy();
 }
 
-s32 func_80800738_chmrsboggy(s32 actor, s32 unk_1, s32 unk_2)
+s32 func_80800738_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (_gcdialogcamera_entrypoint_0(unk_1, unk_2) != 0) {
-        if (*(s32 *) (actor + 0x28) != 2) {
-            func_808007CC_chmrsboggy(actor, 2, 1);
+    if (_gcdialogcamera_entrypoint_0(arg1, arg2) != 0) {
+        if (MRSBOGGY_DATA(arg0)->unk10 != 2) {
+            func_808007CC_chmrsboggy(arg0, 2, 1);
         }
         return 2;
     }
     return 1;
 }
 
-void func_80800790_chmrsboggy(actor) s32 actor;
+void func_80800790_chmrsboggy(Actor* arg0)
 {
-
-if (*(s32 *) (actor + 0x28) != 0) {
-    _capod_entrypoint_3(0);
-    *(s32 *) (actor + 0x28) = 0;
+    if (MRSBOGGY_DATA(arg0)->unk10 != 0) {
+        _capod_entrypoint_3(0);
+        MRSBOGGY_DATA(arg0)->unk10 = 0;
+    }
 }
 
-}
-
-void func_808007CC_chmrsboggy(actor, unk_1, unk_2) Actor *actor;
-s32 unk_1;
-s32 unk_2;
+void func_808007CC_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2)
 {
-    switch (actor->actorData[4]) {
+    switch (MRSBOGGY_DATA(arg0)->unk10) {
         case 0:
-            _capod_entrypoint_2(actor->unk0, 0x12, 0);
+            _capod_entrypoint_2(arg0->unk0, 0x12, 0);
         case 1:
         case 3:
             _capod_entrypoint_8(1);
-            actor->actorData[4] = 2;
-            _gcdialogcamera_entrypoint_3(D_80800A80_chmrsboggy, actor->scale);
-            _gcdialogcamera_entrypoint_4(actor->position);
-            _gcdialogcamera_entrypoint_5(actor->rotation);
+            MRSBOGGY_DATA(arg0)->unk10 = 2;
+            _gcdialogcamera_entrypoint_3(D_80800A80_chmrsboggy, arg0->scale);
+            _gcdialogcamera_entrypoint_4(arg0->position);
+            _gcdialogcamera_entrypoint_5(arg0->rotation);
             _gcdialogcamera_entrypoint_8();
         case 2:
-            _capod_entrypoint_7(unk_1, unk_2);
+            _capod_entrypoint_7(arg1, arg2);
+            return;
     }
-
 }
 
-void func_80800878_chmrsboggy(actor, unk_1, unk_2, target) Actor *actor;
-s32 unk_1;
-s32 unk_2;
-Unk80132ED0 *target;
+void func_80800878_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2, Unk80132ED0* arg3)
 {
-    if (target == NULL) {
-        target = actor->unk0;
+    if (arg3 == NULL) {
+        arg3 = arg0->unk0;
     }
-
-switch (actor->actorData[4]) {
-    case 0:
-        _capod_entrypoint_2(actor->unk0, 18, unk_2);
-    case 2:
-    case 3:
-        actor->actorData[4] = 1;
-    case 1:
-        _capod_entrypoint_6(target, unk_1, unk_2);
+    switch (MRSBOGGY_DATA(arg0)->unk10) {
+        case 0:
+            _capod_entrypoint_2(arg0->unk0, 0x12, arg2);
+        case 2:
+        case 3:
+            MRSBOGGY_DATA(arg0)->unk10 = 1;
+        case 1:
+            _capod_entrypoint_6(arg3, arg1, arg2);
+            return;
+    }
 }
 
-}
-
-int func_80800910_chmrsboggy(s32 unk_0[2], s32 unk_1, s32 unk_2)
+void func_80800910_chmrsboggy(Actor* arg0, s32 arg1, s32 arg2)
 {
-    int index;
-    // Matching: index temporary is needed for the match.
-    index = 10;
-
-switch (unk_0[index]) {
-    case 0:
-        _capod_entrypoint_2(unk_0[0], 0x12, unk_2, unk_0);
-    case 1:
-    case 2:
-        unk_0[10] = 1;
-    case 3:
-        _capod_entrypoint_20(unk_0[0], unk_1, unk_2, unk_0);
-}
-
+    switch (MRSBOGGY_DATA(arg0)->unk10) {
+        case 0:
+            _capod_entrypoint_2(arg0->unk0, 0x12, arg2);
+        case 1:
+        case 2:
+            MRSBOGGY_DATA(arg0)->unk10 = 1;
+        case 3:
+            _capod_entrypoint_20(arg0->unk0, arg1, arg2);
+            return;
+    }
 }
 
 s32 func_80800990_chmrsboggy(void)
 {
-    func_800DA980(0x8C, 3);
+    return func_800DA980(FLAG_08C_PROGRESS_WW_MOGGY_RETURNED, 3);
 }
-
-s32 D_80800A20_chmrsboggy[14] = {0x1,        0x109A0100, 0x1,      -0xFE00,   0x200,
-                                 0x110C0100, 0x200,      -0xFE00,  0x400,     0x110D0100,
-                                 0x400,      -0xFE00,    -0x12001, 0x120B0300};
-u8 D_80800A58_chmrsboggy[40] = {0x0,  0x0, 0x2,  0x1,  0x10, 0x9E, 0x1,  0x0, 0x0,  0x0,
-                                0x2,  0x1, 0x10, 0x9E, 0x2,  0x0,  0x0,  0x0, 0x4,  0x0,
-                                0x11, 0xE, 0x1,  0x0,  0x0,  0x0,  0x4,  0x0, 0x11, 0xE,
-                                0x2,  0x0, 0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3,  0x0};
-f32 D_80800A80_chmrsboggy[4] = {215.0f, 215.0f, 215.0f, 107.5f};
-u8 D_80800A90_chmrsboggy[72] = {
-    0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x41, 0x20, 0x0,  0x0,  0x0,  0xFF, 0x0,
-    0x1, 0x41, 0x20, 0x0,  0x0,  0x0,  0xFF, 0x0,  0x1,  0x3F, 0xA6, 0x66, 0x66, 0x1,  0x2,
-    0x0, 0x2,  0x3F, 0xA6, 0x66, 0x66, 0x1,  0x3,  0x0,  0x1,  0x40, 0xA0, 0x0,  0x0,  0x1,
-    0x1, 0x0,  0x2,  0x40, 0x6,  0x66, 0x66, 0x3,  0xEE, 0x0,  0x1,  0x40, 0x6,  0x66, 0x66,
-    0x3, 0xEE, 0x0,  0x1,  0x3F, 0x4C, 0xCC, 0xCD, 0x1,  0x4,  0x0,  0x1};
-int D_80800AD8_chmrsboggy[18] = {0x191013F,
-                                 0x6B70001,
-                                 (u32) &D_80800A90_chmrsboggy,
-                                 (u32) func_80102EC0,
-                                 (u32) func_80800088_chmrsboggy,
-                                 (u32) func_80101870,
-                                 0x5DC0000,
-                                 0x3FE00000,
-                                 0x0,
-                                 0x40040121,
-                                 (u32) func_80800290_chmrsboggy,
-                                 0x0,
-                                 0x0,
-                                 (u32) func_8080000C_chmrsboggy,
-                                 (u32) func_80107C2C,
-                                 -0x7BEF8BEA,
-                                 (u32) func_808002B0_chmrsboggy,
-                                 0x0};
-u8 D_80800B20_chmrsboggy[16] = {0x0, 0x8B, 0x0, 0x0, 0x1, 0x2C, 0x0, 0x3E,
-                                0x0, 0x0,  0x0, 0xE, 0x6, 0x3C, 0x7, 0x0};
-s32 D_80800B30_chmrsboggy[4] = {0x8B0000, 0x12C003E, 0xE, 0x63C0200};

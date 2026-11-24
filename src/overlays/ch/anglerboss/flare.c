@@ -1,174 +1,125 @@
-// Homing flare fired by Lord Woo Fak Fak (actor 0x45F): carries a dynamic light, leaves a ring of
-// particles, homes on the player and explodes on contact, message 0x40 or within 1200 units.
-#include "common.h"
+#include "ch/anglerboss/flare.h"
 
-extern int D_80800480_changlerbossflare[];
 typedef struct {
-    u8 pad[0x54];
-    s32 light;
-    u8 pad58[0x1B];
-    u8 pad73 : 7;
-    u8 flag : 1;
-} FlareS;
-extern u8 D_808004C8_changlerbossflare[];
-extern void _subaddieaudioquick_entrypoint_2();
-extern void func_8010A3E8(FlareS *, f32);
-extern s32 func_800C8A98(void);
-extern u8 D_808004DC_changlerbossflare[];
-extern u8 D_808004F4_changlerbossflare[];
-extern f32 time_getDelta(void);
-extern void func_800C8E54(s32, f32, f32);
-extern s32 _chlightfader_entrypoint_1(s32, f32, s32);
-extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
-extern u8 D_80800500_changlerbossflare[];
-extern u8 D_8080053C_changlerbossflare[];
-extern u8 D_80800550_changlerbossflare[];
-extern f32 func_80103EAC(Actor *);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern void func_800EF5A0(f32 *, f32 *, f32, f32, f32);
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern void func_800EEBF0(f32 *, f32 *, f32);
-void func_80800190_changlerbossflare();
-int func_8080021C_changlerbossflare();
-void func_808003A4_changlerbossflare();
+    /* 0x18 */ f32 yaw;
+    /* 0x1C */ f32 pad4[3];
+    /* 0x28 */ f32 velocity[3];
+} AnglerBossFlareData;
 
-int *changlerbossflare_entrypoint_0()
+#define FLARE_DATA(a) ((AnglerBossFlareData*)((a)->actorData))
+
+void func_80800190_changlerbossflare(Actor* arg0);
+void func_8080021C_changlerbossflare(Actor* arg0);
+void func_808003A4_changlerbossflare(Actor* arg0);
+
+void func_80800068_changlerbossflare(Actor* arg0);
+void func_8080000C_changlerbossflare(Actor* arg0);
+s32 func_80800154_changlerbossflare(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800480_changlerbossflare = {680, 1119, 0x7FB, 1, NULL, func_80800068_changlerbossflare, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{2, 4100}}, NULL, func_80108ED0, 0, 0, func_8080000C_changlerbossflare,
+    func_80107C2C, {{0, 0}}, func_80800154_changlerbossflare, 0, 0};
+s32 D_808004C8_changlerbossflare[5] = {0x1305E0, 0x1B0018, 0x2000D, 0x1400159, 0};
+u32 D_808004DC_changlerbossflare[6] = {0x13052E, 0x1B0018, 0x103E8, 0x1F40000E, 0xC000D9, 0x1800000};
+u32 D_808004F4_changlerbossflare[3] = {0xFF, 0xFF, 0x60};
+s32 D_80800500_changlerbossflare[15] = {0x1D09EA, 0x160200, 0x150000, 0x99002B, 0xC00100, 0x2200CC, 0x1000040, 0x59002D,
+    0x6400C8, 0xE0028, 0x3C001B, 0xFF6AFF9C, 0x27FF38, 0xFF3800C8, 0xC80000};
+s32 D_8080053C_changlerbossflare[5] = {0x130413, 0x1B0018, 0x2000D, 0x1260140, 0};
+s32 D_80800550_changlerbossflare[12] = {0x160004, 0x220099, 0xCC0026, 0x330015, 0x190099, 0x2B0099, 0xCC0027, 0x140014,
+    0x3C003C, 0x11A0000, 0, 0};
+
+ActorData* changlerbossflare_entrypoint_0()
 {
     return &D_80800480_changlerbossflare;
 }
-
-void func_8080000C_changlerbossflare(FlareS *actor)
+void func_8080000C_changlerbossflare(Actor* arg0)
 {
-    _subaddieaudioquick_entrypoint_2(actor, (u8 *) actor + 4, D_808004C8_changlerbossflare);
-    func_8010A3E8(actor, 0.3f);
-    actor->light = func_800C8A98();
-    actor->flag = 1;
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_808004C8_changlerbossflare);
+    func_8010A3E8(arg0, 0.3f);
+    arg0->unk54s = func_800C8A98();
+    arg0->unk70_0 = TRUE;
 }
 
-void func_80800068_changlerbossflare(Actor *actor)
+void func_80800068_changlerbossflare(Actor* arg0)
 {
-    _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, D_808004DC_changlerbossflare);
-    *(f32 *) ((u8 *) actor + 0x18) += time_getDelta() * 300.0f;
-    if (actor->unk70_10 == 1) {
-        func_800C8E54(*(s32 *) ((u8 *) actor + 0x54), actor->scale * 400.0f,
-                      actor->scale * 1000.0f);
-        func_800C8E84(*(s32 *) ((u8 *) actor + 0x54), D_808004F4_changlerbossflare);
-        func_800C8CB8(*(s32 *) ((u8 *) actor + 0x54), actor->position);
-        func_8080021C_changlerbossflare(actor);
-        func_808003A4_changlerbossflare(actor);
-        if (func_8010B990(actor, 0x400007) & 0x20) {
-            func_80800190_changlerbossflare(actor);
+    _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_808004DC_changlerbossflare);
+    FLARE_DATA(arg0)->yaw += time_getDelta() * 300.0f;
+    if (arg0->unk70_10 == 1) {
+        func_800C8E54(arg0->unk54s, arg0->scale * 400.0f, arg0->scale * 1000.0f);
+        func_800C8E84(arg0->unk54s, D_808004F4_changlerbossflare);
+        func_800C8CB8(arg0->unk54s, arg0->position);
+        func_8080021C_changlerbossflare(arg0);
+        func_808003A4_changlerbossflare(arg0);
+        if (func_8010B990(arg0, 0x400007) & 0x20) {
+            func_80800190_changlerbossflare(arg0);
         }
     }
 }
 
-s32 func_80800154_changlerbossflare(s32 actor, s32 msg, s32 param_2)
+s32 func_80800154_changlerbossflare(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x40) {
-        func_80800190_changlerbossflare(actor);
-    } else {
-        return 0;
+    switch (msg) {
+        case 0x40:
+            func_80800190_changlerbossflare(arg0);
+            break;
+
+        default:
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_80800190_changlerbossflare(actor) Actor *actor;
+void func_80800190_changlerbossflare(Actor* arg0)
 {
-    if (*(s32 *) ((u8 *) actor + 0x54)) {
-        *(s32 *) ((u8 *) actor + 0x54) =
-            _chlightfader_entrypoint_1(*(s32 *) ((u8 *) actor + 0x54), 1.4f, 2);
+    if (arg0->unk54s != 0) {
+        arg0->unk54s = _chlightfader_entrypoint_1(arg0->unk54s, 1.4f, 2);
     }
-    func_800BBCB8(actor->position, actor->position, 1.0f, 12, D_80800500_changlerbossflare);
-    _subaddieaudioquick_entrypoint_2(actor, actor->position, D_8080053C_changlerbossflare);
-    actor_disableCollision(actor);
-    actor_mark_delete(actor);
+    func_800BBCB8(arg0->position, arg0->position, 1.0f, 0xC, D_80800500_changlerbossflare);
+    _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_8080053C_changlerbossflare);
+    actor_disableCollision(arg0);
+    actor_mark_delete(arg0);
 }
 
-int func_8080021C_changlerbossflare(actor)
-Actor *actor;
+void func_8080021C_changlerbossflare(Actor* arg0)
 {
-    f32 dir_angles[3];
-    f32 spawn_pos[3];
-    f32 ring_offset[3];
-    f32 radius;
-    f32 angle;
-    s32 emitter;
+    f32 angles[3];
+    f32 pos[3];
+    f32 offset[3];
     s32 i;
-    func_800F1A88((u8 *) actor + 0x28, dir_angles);
-    dir_angles[0] += 90;
-    dir_angles[2] = 0.0f;
-    if (!func_8001210C(1)) {
-        radius = func_80103EAC(actor) * 0.35f;
-        emitter = func_800B53A4(4);
-        func_800BA3FC(emitter, 0x9E2);
-        for (i = 0, angle = 0.0f; i != 4; i++) {
-            ml_vec3f_getVecFromYaw(ring_offset, *(f32 *) ((u8 *) actor + 0x18) + angle, radius);
-            func_800EF5A0(ring_offset, dir_angles, ring_offset[0], ring_offset[1], ring_offset[2]);
-            ml_vec3f_sum(spawn_pos, actor->position, ring_offset);
-            func_800BABB8(emitter, spawn_pos, 0, 1.0f, D_80800550_changlerbossflare);
-            angle += 90.0f;
+    f32 yaw;
+    f32 dist;
+    s32 sp6C;
+
+    func_800F1A88(FLARE_DATA(arg0)->velocity, angles);
+    angles[0] += 90;
+    angles[2] = 0.0f;
+    if (func_8001210C(1) == 0) {
+        dist = func_80103EAC(arg0) * 0.35f;
+        sp6C = func_800B53A4(4);
+        func_800BA3FC(sp6C, 0x9E2);
+        for (i = 0, yaw = 0.0f; i < 4; i++, yaw += 90.0f) {
+            ml_vec3f_getVecFromYaw(offset, FLARE_DATA(arg0)->yaw + yaw, dist);
+            func_800EF5A0(offset, angles, offset[0], offset[1], offset[2]);
+            ml_vec3f_sum(pos, arg0->position, offset);
+            func_800BABB8(sp6C, pos, NULL, 1.0f, D_80800550_changlerbossflare);
         }
     }
 }
 
-// Homes on the player until within 1200 units, then flies straight.
-void func_808003A4_changlerbossflare(actor) Actor *actor;
+void func_808003A4_changlerbossflare(Actor* arg0)
 {
-    f32 player_pos[3];
-    f32 steer[2];
+    f32 playerPos[3];
+    f32 angles[2];
 
-    if (actor->unk64_20 && func_800F6438(actor->unk6C_0)) {
-        character_getCoords(actor->unk6C_0, player_pos);
-        if (ml_vec3f_distance_sq(actor->position, player_pos) < 1440000.0f) {
-            actor->unk64_20 = 0;
-        } else {
-            func_800F18FC(actor->position, player_pos, steer);
-            func_800EEBF0((f32 *) &actor->actorData[4], steer,
-                          ml_vec3f_magnitude((f32 *) &actor->actorData[4]));
+    if (arg0->unk64_20) {
+        if (func_800F6438(arg0->unk6C_0)) {
+            character_getCoords(arg0->unk6C_0, playerPos);
+            if (ml_vec3f_distance_sq(arg0->position, playerPos) < 1440000.0f) {
+                arg0->unk64_20 = FALSE;
+            } else {
+                func_800F18FC(arg0->position, playerPos, angles);
+                func_800EEBF0(FLARE_DATA(arg0)->velocity, angles, ml_vec3f_magnitude(FLARE_DATA(arg0)->velocity));
+            }
         }
     }
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-// TU-NOTE: .data of this overlay is defined here in C.
-int D_80800480_changlerbossflare[18] = {0x2A8045F,
-                                        0x7FB0001,
-                                        0x0,
-                                        (u32) func_80800068_changlerbossflare,
-                                        (u32) func_80105834,
-                                        (u32) func_80101870,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x21004,
-                                        0x0,
-                                        (u32) func_80108ED0,
-                                        0x0,
-                                        (u32) func_8080000C_changlerbossflare,
-                                        (u32) func_80107C2C,
-                                        0x0,
-                                        (u32) func_80800154_changlerbossflare,
-                                        0x0};
-u8 D_808004C8_changlerbossflare[20] = {0x0, 0x13, 0x5, 0xE0, 0x0, 0x1B, 0x0, 0x18, 0x0, 0x2,
-                                       0x0, 0xD,  0x1, 0x40, 0x1, 0x59, 0x0, 0x0,  0x0, 0x0};
-u8 D_808004DC_changlerbossflare[24] = {0x0, 0x13, 0x5, 0x2E, 0x0,  0x1B, 0x0, 0x18,
-                                       0x0, 0x1,  0x3, 0xE8, 0x1F, 0x40, 0x0, 0xE,
-                                       0x0, 0xC0, 0x0, 0xD9, 0x1,  0x80, 0x0, 0x0};
-u8 D_808004F4_changlerbossflare[12] = {0x0, 0x0,  0x0, 0xFF, 0x0, 0x0,
-                                       0x0, 0xFF, 0x0, 0x0,  0x0, 0x60};
-u8 D_80800500_changlerbossflare[60] = {
-    0x0,  0x1D, 0x9,  0xEA, 0x0,  0x16, 0x2,  0x0,  0x0,  0x15, 0x0,  0x0,  0x0,  0x99, 0x0,
-    0x2B, 0x0,  0xC0, 0x1,  0x0,  0x0,  0x22, 0x0,  0xCC, 0x1,  0x0,  0x0,  0x40, 0x0,  0x59,
-    0x0,  0x2D, 0x0,  0x64, 0x0,  0xC8, 0x0,  0xE,  0x0,  0x28, 0x0,  0x3C, 0x0,  0x1B, 0xFF,
-    0x6A, 0xFF, 0x9C, 0x0,  0x27, 0xFF, 0x38, 0xFF, 0x38, 0x0,  0xC8, 0x0,  0xC8, 0x0,  0x0};
-u8 D_8080053C_changlerbossflare[20] = {0x0, 0x13, 0x4, 0x13, 0x0, 0x1B, 0x0, 0x18, 0x0, 0x2,
-                                       0x0, 0xD,  0x1, 0x26, 0x1, 0x40, 0x0, 0x0,  0x0, 0x0};
-u8 D_80800550_changlerbossflare[48] = {
-    0x0, 0x16, 0x0, 0x4,  0x0, 0x22, 0x0, 0x99, 0x0, 0xCC, 0x0, 0x26, 0x0, 0x33, 0x0, 0x15,
-    0x0, 0x19, 0x0, 0x99, 0x0, 0x2B, 0x0, 0x99, 0x0, 0xCC, 0x0, 0x27, 0x0, 0x14, 0x0, 0x14,
-    0x0, 0x3C, 0x0, 0x3C, 0x1, 0x1A, 0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0};

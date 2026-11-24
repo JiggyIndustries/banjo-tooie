@@ -1,26 +1,4 @@
-// Probably the stun ("dizzy ring") effect: two counter-rotating rings of 4 particles around an
-// actor, with one shared, reference-counted loop sound that stops when the last user leaves.
-#include "common.h"
-
-extern s32 D_808004E0_subaddiefx[];
-extern s32 D_80800500_subaddiefx[];
-extern f32 func_80103EAC();
-extern f32 func_8010A40C();
-extern f32 func_80103EF4();
-extern s32 _subaddieskeleton_entrypoint_2(s32, s32, s32 *);
-extern void ml_vec3f_copy(void *, void *);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
-extern f32 func_80013970(f32);
-extern s32 func_800B5BE4(s32);
-extern void func_800BA3FC(s32, s32);
-extern void func_800BABB8(s32, f32 *, s32, f32, s32 *);
-extern f32 time_getDelta(void);
-extern f32 ml_normalizeAngle_f(f32);
-extern u8 *func_80104118(void);
-extern void func_800E3980(f32 *);
-extern f32 ml_vec3f_distance_sq(f32 *, s32 *);
-extern s32 _subaddieaudioloop_entrypoint_7();
+#include "su/baddiefx.h"
 
 typedef struct {
     s32 ring_a : 15;
@@ -29,6 +7,9 @@ typedef struct {
     s16 phase_a;
     s16 phase_b;
 } FxState;
+
+s32 D_808004E0_subaddiefx[8] = {0x161100, 0x220040, 0x4C0000, 21, 0, 0x2B0026, 0x26011A, 0};
+u32 D_80800500_subaddiefx[4] = {0x1305C3, 0xD00F3, 0x10C0000, 0};
 
 // Group: per-frame "dizzy ring" effect on a stunned actor, with a shared loop sound.
 // Per-frame stun effect: two counter-rotating rings of 4 particles around the bone (or above the
@@ -107,30 +88,19 @@ void subaddiefx_entrypoint_0(u8 *actor, s32 bone, FxState *state)
     }
 }
 
-// Group: stop of a shared, reference-counted actor effect loop.
-// Stop the effect; the shared loop sound stops when the last user leaves.
-void subaddiefx_entrypoint_1(s32 unk_0, u8 *state)
+void subaddiefx_entrypoint_1(Actor* arg0, SuBaddieFx* fx)
 {
-    u8 *shared;
-    u8 *shared_copy;
+    SuBaddieFxSound* sound;
 
-    if (*(s32 *) state & 3) {
-        shared = func_80104118();
-        *(s16 *) ((s8 *) state + 4) = 0;
-        *(s16 *) ((s8 *) state + 6) = 0;
-        *(u8 *) ((s8 *) state + 3) = (u8) (*(u8 *) ((s8 *) state + 3) & 0xFFFC);
-        *(s8 *) ((s8 *) shared + 0xD) = 0;
-        *(s16 *) ((s8 *) shared + 0xE) = (s16) (*(s16 *) ((s8 *) shared + 0xE) - 1);
-        if (*(s16 *) ((s8 *) shared + 0xE) == 0) {
-            // Matching: the extra copy of the pointer is needed for the match.
-            shared_copy = shared;
-            *(s8 *) ((s8 *) shared_copy + 0xC) =
-                _subaddieaudioloop_entrypoint_3(*(u8 *) ((s8 *) shared + 0xC), state);
+    if (fx->active) {
+        sound = func_80104118();
+        fx->phaseA = 0;
+        fx->phaseB = 0;
+        fx->active = 0;
+        sound->positionSet = FALSE;
+        sound->users--;
+        if (sound->users == 0) {
+            sound->handle = _subaddieaudioloop_entrypoint_3(sound->handle);
         }
     }
 }
-
-// TU-NOTE: the overlay .data is defined here in C (values from the ROM); the externs of
-// D_808004E0_subaddiefx and D_80800500_subaddiefx are declared as s32[] to match the object.
-s32 D_808004E0_subaddiefx[8] = {0x161100, 0x220040, 0x4C0000, 0x15, 0x0, 0x2B0026, 0x26011A, 0x0};
-s32 D_80800500_subaddiefx[4] = {0x1305C3, 0xD00F3, 0x10C0000, 0x0};

@@ -1,26 +1,5 @@
-// Talon Torpedo state: remaining torpedo time (drained per frame, shown on the HUD), mode,
-// body spin, tail bend and motor sound, with setters and getters for the torpedo state.
-#include "common.h"
-#include "playerstate.h"
+#include "ba/kaztorpedo.h"
 
-extern void func_8009EA08(f32);
-extern void func_800C2FDC();
-// Talon Torpedo state at PlayerState+0xB0
-typedef struct {
-    f32 unk_0[3];
-    u8 mode;
-    u8 pad_D[3];
-    f32 time_left;
-    f32 spin_angle;
-    f32 spin_rate;
-    u8 sfx_handle;
-} KazTorpedoState;
-typedef struct {
-    u8 pad_0[0xB0];
-    KazTorpedoState *state;
-} KazTorpedoPlayer;
-extern f32 func_8009EA88(PlayerState *);
-extern u8 D_80800420_bakaztorpedo[];
 typedef struct {
     f32 tail_bend;
     f32 tail_bend_target;
@@ -38,68 +17,55 @@ typedef struct {
     u8 pad_B4[0xD0];
     s32 unk_184;
 } KazTorpedoUpdatePlayer;
-extern f32 time_getDelta(void);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 func_800F15F8(f32, f32, f32);
-extern void ml_timer_update(f32 *, f32);
-extern void *func_80092AD8(void *);
-extern void func_800E0AF0(void *, f32);
-extern void func_800E0AFC(void *, s32, f32, f32, f32, f32);
-extern void func_800C31DC(s32, f32);
 
-s32 bakaztorpedo_entrypoint_0()
+s32 D_80800420_bakaztorpedo[8] = {0x2060013, 0x631001B, 0x1655F0, 0xA0100, 0x110000, 0, 0, 0};
+
+s32 bakaztorpedo_entrypoint_0() 
 {
     return 0x20;
 }
 
-f32 bakaztorpedo_entrypoint_1(s32 player)
+f32 bakaztorpedo_entrypoint_1(PlayerState* self)
 {
-    return *(f32 *) (*(s32 *) (player + 0xB0) + 0x10);
+    return self->kaztorpedo->unk10;
 }
 
-void bakaztorpedo_entrypoint_2(u8 *player)
+void bakaztorpedo_entrypoint_2(PlayerState* self)
 {
-    func_8009EA08(*(f32 *) (*(u8 **) (player + 0xB0) + 0x10));
-    func_800C2FDC(*(*(u8 **) (player + 0xB0) + 0x1C));
+    func_8009EA08(self->kaztorpedo->unk10);
+    func_800C2FDC(self->kaztorpedo->unk1C);
 }
 
-void bakaztorpedo_entrypoint_3(void *player)
+void bakaztorpedo_entrypoint_3(PlayerState* self)
 {
-    *(f32 *) (*(s32 *) ((char *) player + 0xB0) + 0x10) = 20.0f;
+    self->kaztorpedo->unk10 = 20.0f;
 }
 
-void bakaztorpedo_entrypoint_4(PlayerState *player)
+void bakaztorpedo_entrypoint_4(PlayerState* self)
 {
-    ((KazTorpedoPlayer *) player)->state->unk_0[0] =
-        ((KazTorpedoPlayer *) player)->state->unk_0[1] =
-            ((KazTorpedoPlayer *) player)->state->unk_0[2] = 0.0f;
-    ((KazTorpedoPlayer *) player)->state->time_left = func_8009EA88(player);
-    ((KazTorpedoPlayer *) player)->state->mode = 1;
-    ((KazTorpedoPlayer *) player)->state->spin_angle =
-        ((KazTorpedoPlayer *) player)->state->spin_rate = 0.0f;
-    ((KazTorpedoPlayer *) player)->state->sfx_handle =
-        func_8009D454(player, 0, D_80800420_bakaztorpedo);
+    self->kaztorpedo->unk8 = 0.0f;
+    self->kaztorpedo->unk0 = self->kaztorpedo->unk4 = self->kaztorpedo->unk8;
+    self->kaztorpedo->unk10 = func_8009EA88();
+    self->kaztorpedo->unkC = 1;
+    self->kaztorpedo->unk18 = 0.0f;
+    self->kaztorpedo->unk14 = self->kaztorpedo->unk18;
+    self->kaztorpedo->unk1C = func_8009D454(self, 0, D_80800420_bakaztorpedo);
 }
 
-void bakaztorpedo_entrypoint_5(u8 *player, f32 bend_target, f32 unk_8)
+void bakaztorpedo_entrypoint_5(PlayerState* self, f32 arg1, f32 arg2)
 {
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xB0) + 4) = bend_target;
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xB0) + 8) = unk_8;
+    self->kaztorpedo->unk4 = arg1;
+    self->kaztorpedo->unk8 = arg2;
 }
 
-void bakaztorpedo_entrypoint_6(void *player, s32 mode)
+void bakaztorpedo_entrypoint_6(PlayerState* self, s32 arg1)
 {
-    ((s8 *) *(void **) ((char *) player + 0xB0))[12] = mode;
+    self->kaztorpedo->unkC = arg1;
 }
 
-int bakaztorpedo_entrypoint_7(s32 player, f32 spin_rate)
+void bakaztorpedo_entrypoint_7(PlayerState* self, f32 arg1)
 {
-    // Matching: the offset and address temporaries are needed for the match.
-    int state_offset;
-    int state_addr;
-    state_offset = 0xB0;
-    *(f32 *) (*(s32 *) (state_addr = player + state_offset) + (0x18 & 0xFFFFFFFF)) = spin_rate;
+    self->kaztorpedo->unk18 = arg1;
 }
 
 // Per frame: drain the torpedo time, update the HUD counter, spin the body bone and motor sfx
@@ -164,8 +130,3 @@ void bakaztorpedo_entrypoint_8(KazTorpedoUpdatePlayer *player)
     func_800E0AFC(bones, 0x6C, 1.0f, player->state->tail_bend, 0, 0);
     func_800E0AFC(bones, 0x6C, 1.0f, 0, player->state->unk_8, 0);
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C, values taken from the ROM.
-u8 D_80800420_bakaztorpedo[32] = {0x2,  0x6, 0x0, 0x13, 0x6, 0x31, 0x0,  0x1B, 0x0, 0x16, 0x55,
-                                  0xF0, 0x0, 0xA, 0x1,  0x0, 0x0,  0x11, 0x0,  0x0, 0x0,  0x0,
-                                  0x0,  0x0, 0x0, 0x0,  0x0, 0x0,  0x0,  0x0,  0x0, 0x0};

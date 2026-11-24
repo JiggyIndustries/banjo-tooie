@@ -1,103 +1,84 @@
-// Accessors for placed prop records in the cube grid: position, radius, control type, ids, and
-// the per-prop parameter word.
-#include "common.h"
+#include "gs/propctrl.h"
 
-extern s16 D_80800140_gspropctrl[];
+s16 D_80800140_gspropctrl[32] = {0, 50, 100, 200, 350, 500, 650, 800, 950, 1100, 1400, 1700, 2000, 2300, 2600, 2900,
+    3200, 3500, 3800, 4100, 4400, 4700, 5000, 5500, 6000, 6500, 7000, 7500, 8000,
+    8500, 9000, 9500};
 
-int gspropctrl_entrypoint_0(u8 *prop)
+s32 gspropctrl_entrypoint_0(Prop* prop)
 {
-    return prop[10];
+    return prop->unkA_8;
 }
 
-// Position as s32 into out; returns the radius.
-u32 gspropctrl_entrypoint_1(u8 *prop, u8 *out)
+s32 gspropctrl_entrypoint_1(Prop* prop, s32 pos[3])
 {
-    *(s32 *) ((s8 *) out + 0) = (s32) *(s16 *) ((s8 *) prop + 0);
-    *(s32 *) ((s8 *) out + 4) = (s32) *(s16 *) ((s8 *) prop + 2);
-    *(s32 *) ((s8 *) out + 8) = (s32) *(s16 *) ((s8 *) prop + 4);
-    return (u32) *(u16 *) ((s8 *) prop + 6) >> 7;
+    pos[0] = prop->position[0];
+    pos[1] = prop->position[1];
+    pos[2] = prop->position[2];
+    return prop->unk6_7;
 }
 
-// Control type (6-bit field at +4).
-int gspropctrl_entrypoint_2(s32 prop[3])
+s32 gspropctrl_entrypoint_2(Prop* prop)
 {
-    return ((u32) prop[1] << 0x19) >> 26;
+    return prop->unk6_1;
 }
 
-// Returns the parameter word at +0xC.
-int gspropctrl_entrypoint_3(Actor *prop)
+u32 gspropctrl_entrypoint_3(Prop* prop)
 {
-    return *(s32 *) ((char *) prop + 0xC);
+    return prop->unkC;
 }
 
-int gspropctrl_entrypoint_4(int prop)
+s32 gspropctrl_entrypoint_4(Prop* prop)
 {
-    return *(unsigned short *) (prop + 8);
+    return prop->PropID;
 }
 
-// Sets the parameter word at +0xC.
-void gspropctrl_entrypoint_5(void *prop, s32 value)
+void gspropctrl_entrypoint_5(Prop* prop, u32 arg1)
 {
-    *(s32 *) ((char *) prop + 0xC) = value;
+    prop->unkC = arg1;
 }
 
-// Combines a 3-bit field at +0x10 with a 2-bit field at +8.
-int gspropctrl_entrypoint_6(Actor *prop)
+s32 gspropctrl_entrypoint_6(Prop* prop)
 {
-    return ((*(s32 *) ((char *) prop + 0x10) & 7) * 4) +
-           (((u32) *(s32 *) ((char *) prop + 0x8) << 19) >> 30);
+    return prop->unkA_11 + prop->unk12_0_3 * 4;
 }
 
-// Looks up an entry of the small type table.
-s32 gspropctrl_entrypoint_7(s32 type)
+s32 gspropctrl_entrypoint_7(s32 index)
 {
-    return D_80800140_gspropctrl[type];
+    return D_80800140_gspropctrl[index];
 }
 
-// Radius of the prop (u16 at +6, >> 7).
-s32 gspropctrl_entrypoint_8(void *prop)
+s32 gspropctrl_entrypoint_8(Prop* prop)
 {
-    return (u32) *(u16 *) ((char *) prop + 0x6) >> 7 | 0;
+    return prop->unk6_7;
 }
 
-// Copy a position as s16 to s32.
-s32 gspropctrl_entrypoint_9(s16 src[3], s32 dst[3])
+void gspropctrl_entrypoint_9(Prop* prop, s32 pos[3])
 {
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
+    pos[0] = prop->position[0];
+    pos[1] = prop->position[1];
+    pos[2] = prop->position[2];
 }
 
-// Copy a position as s16 to s16.
-s32 gspropctrl_entrypoint_10(s16 src[3], s16 dst[3])
+void gspropctrl_entrypoint_10(Prop* prop, s16 pos[3])
 {
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
+    pos[0] = prop->position[0];
+    pos[1] = prop->position[1];
+    pos[2] = prop->position[2];
 }
 
-// Copy a position as s16 to f32.
-s32 gspropctrl_entrypoint_11(s16 src[3], f32 dst[3])
+void gspropctrl_entrypoint_11(Prop* prop, f32 pos[3])
 {
-    dst[0] = (f32) src[0];
-    dst[1] = (f32) src[1];
-    dst[2] = (f32) src[2];
+    pos[0] = prop->position[0];
+    pos[1] = prop->position[1];
+    pos[2] = prop->position[2];
 }
 
-// High 9 bits of the parameter word at +0xC.
-int gspropctrl_entrypoint_12(Actor *prop)
+s32 gspropctrl_entrypoint_12(Prop* prop)
 {
-    return (*(s32 *) ((char *) prop + 0xC) & 0xFFFFFFFF) >> 23;
+    return prop->FlagOrRotation;
 }
 
-// Low 23 bits of the parameter word at +0xC.
-int gspropctrl_entrypoint_13(Actor *prop)
+s32 gspropctrl_entrypoint_13(Prop* prop)
 {
-    u32 value;
-    value = (value = *(s32 *) ((char *) prop + 0xC) & 0x007FFFFF);
+    return prop->unkC_0;
 }
-
-s16 D_80800140_gspropctrl[32] = {0x0,    0x32,   0x64,   0xC8,   0x15E,  0x1F4,  0x28A,  0x320,
-                                 0x3B6,  0x44C,  0x578,  0x6A4,  0x7D0,  0x8FC,  0xA28,  0xB54,
-                                 0xC80,  0xDAC,  0xED8,  0x1004, 0x1130, 0x125C, 0x1388, 0x157C,
-                                 0x1770, 0x1964, 0x1B58, 0x1D4C, 0x1F40, 0x2134, 0x2328, 0x251C};

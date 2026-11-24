@@ -1,11 +1,6 @@
-// Game init and shutdown: ep0 initializes about 20 subsystems in a fixed order (and sets up a new
-// game), ep1 shuts them down. Called by the in-game core.
 #include "gc/game.h"
 
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.
-
-// Initializes the game subsystems in a fixed order.
-void gcgame_entrypoint_0(s32 arg0)
+void gcgame_entrypoint_0(s32 arg0) 
 {
     func_80016864();
     rand_setInitSeed();
@@ -24,6 +19,7 @@ void gcgame_entrypoint_0(s32 arg0)
     func_800CEF6C();
     func_800C7170();
     if (arg0 != 0) {
+        //Load Save Data
         func_800D37FC();
         _gcgamefix_entrypoint_0();
     }
@@ -32,13 +28,13 @@ void gcgame_entrypoint_0(s32 arg0)
     func_800D162C();
 }
 
-// Shuts the subsystems down again.
 void gcgame_entrypoint_1(void)
 {
     func_800FE4E4();
     func_800CB610();
     _gccollectDll_entrypoint_3();
     inventory_free();
+    //Do Nothing
     func_8009E8B4();
     func_800F8DD8();
     func_800DA188();

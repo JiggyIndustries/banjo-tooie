@@ -1,68 +1,44 @@
-// Probably the exit door of the Tower of Tragedy quiz room: on message 7 it fades out over 2 s,
-// sets a flag and despawns.
-#include "common.h"
+#include "ch/quizexitdoor.h"
 
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_80103110();
-extern void func_80101FDC();
-extern int D_80800190_chquizexitdoor[];
-void func_80800000_chquizexitdoor(Actor *actor)
+void func_80800000_chquizexitdoor(Actor* arg0);
+void func_80800124_chquizexitdoor(s32 arg0);
+s32 func_8080012C_chquizexitdoor(Actor* arg0, s32 arg1, s32 arg2);
+
+ActorData D_80800190_chquizexitdoor = {344, 1229, 0x94E, 1, NULL, func_80800000_chquizexitdoor, func_80105834, func_80101870,
+    0, 0, 0.0f, 0x440, 0, {{0, 0}}, func_80800124_chquizexitdoor, NULL, 0, 0, NULL,
+    func_80107C2C, {{-32768, 1026}}, func_8080012C_chquizexitdoor, 0, 0};
+
+void func_80800000_chquizexitdoor(Actor* arg0)
 {
-    switch (actor->unk70_10) {
+    switch (arg0->unk70_10) {
         case 1:
-            func_80103110(actor, 0);
+            func_80103110(arg0, 0);
             break;
         case 2:
-            if (timer_reachedZero_dupe(&actor->unk58)) {
-                flag_setValueTrue(0x440);
-                actor_mark_delete(actor);
+            if (timer_reachedZero_dupe(&arg0->unk58)) {
+                flag_setValueTrue(FLAG_440_UNK);
+                actor_mark_delete(arg0);
             }
-            *((u8 *) actor + 0x9B) =
-                (u32) ml_map_f(actor->unk58, 2.0f, 0.0f, 255.0f, 0.0f);
+            arg0->alpha = ml_map_f(arg0->unk58, 2.0f, 0.0f, 255.0f, 0.0f);
+            break;
     }
 }
 
-void func_80800124_chquizexitdoor(s32 arg0)
+void func_80800124_chquizexitdoor(s32 arg0) 
 {
 }
-
-// Message 7 starts the fade.
-s32 func_8080012C_chquizexitdoor(Actor *this, enum asset_e text_id, s32 param_2)
+s32 func_8080012C_chquizexitdoor(Actor* arg0, s32 arg1, s32 arg2)
 {
-    if (text_id == 7) {
-        this->unk58 = 2.0f;
-        func_80101FDC(this, 2);
-        func_80103110(this, 1);
-        return 1;
+    if (arg1 == 7) {
+        arg0->unk58 = 2.0f;
+        func_80101FDC(arg0, 2);
+        func_80103110(arg0, 1);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-int *chquizexitdoor_entrypoint_0()
+ActorData* chquizexitdoor_entrypoint_0()
 {
     return &D_80800190_chquizexitdoor;
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-int D_80800190_chquizexitdoor[20] = {0x15804CD,
-                                     0x94E0001,
-                                     0x0,
-                                     (u32) func_80800000_chquizexitdoor,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x4400000,
-                                     0x0,
-                                     (u32) func_80800124_chquizexitdoor,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFFBFE,
-                                     (u32) func_8080012C_chquizexitdoor,
-                                     0x0,
-                                     0x0,
-                                     0x0};

@@ -1,11 +1,6 @@
-// Probably Bullion Bill, the prospector of Glitter Gulch Mine, who talks, hands out a Jiggy and
-// spawns Dilberta, plus Dilberta's own appearance walking to him.
 #include "common.h"
-extern void _subaddieaudioquick_entrypoint_3(Actor *, f32[3], void *, f32);
 
-extern int D_8080102C_chmineprospector[];
-extern int D_80801074_chmineprospector[];
-extern int D_808010BC_chmineprospector[];
+extern void _subaddieaudioquick_entrypoint_3(Actor *, f32[3], void *, f32);
 typedef struct {
     u8 pad[8];
     f32 f8;
@@ -20,24 +15,17 @@ typedef struct {
 extern void func_80101870(MineS *);
 extern s32 func_80104130(void);
 extern void func_800DBEFC();
-extern s32 D_8080110C_chmineprospector[];
 extern s8 D_8080111A_chmineprospector;
-extern s32 D_8080111C_chmineprospector[];
-extern s32 D_80800FB0_chmineprospector[];
-extern u8 D_80800F20_chmineprospector[];
-extern u8 D_80800F90_chmineprospector[];
 typedef union {
     s32 local_0;
     s16 local_1[2];
 } ProspectorMessage37;
-extern s32 D_80800F58_chmineprospector[];
 extern s32 _subaddiedialog_entrypoint_9(s32, s32, s32 *, s32);
 extern s32 _subaddiedialog_entrypoint_10(s32);
 extern void func_80108B04(s32, s32);
 extern void *actor_getAdditionalMem(Actor *, s32);
 extern Actor *func_8010856C(s32, f32 *, f32 *);
 extern void func_80105A9C(Actor *, f32);
-extern s32 D_80800FBC_chmineprospector[];
 extern void _capod_entrypoint_2(Unk80132ED0 *, s32, s32);
 extern void _capod_entrypoint_8(s32);
 extern void _capod_entrypoint_7(s32, s32);
@@ -61,20 +49,10 @@ typedef union {
     Unk80132ED0 *marker;
 } ProspectorEventPayload;
 extern void _suexpression_entrypoint_12(void *, f32, f32);
-extern s32 D_80801184_chmineprospector[];
-extern s32 D_808011AC_chmineprospector[];
-extern s32 D_80801194_chmineprospector[];
-extern s32 D_808011A0_chmineprospector[];
 extern void _subaddieaudioquick_entrypoint_4(Actor *, f32[3], void *, void *);
-extern s32 D_80801104_chmineprospector[];
 extern s32 func_80102320(Actor *, f32, f32);
 extern void _chbadshad_entrypoint_1(Actor *, f32 *, f32);
 extern s32 rand_percentChance(f32);
-extern s32 D_80801128_chmineprospector[];
-extern s32 D_80801144_chmineprospector[];
-extern s32 D_80801134_chmineprospector[];
-extern s32 D_80801168_chmineprospector[];
-extern s32 D_80801178_chmineprospector[];
 extern void _subaddieaudioquick_entrypoint_2();
 void func_80800970_chmineprospector();
 void func_808009B0_chmineprospector();
@@ -85,28 +63,84 @@ void func_8080068C_chmineprospector();
 void func_80800D34_chmineprospector();
 extern void func_80105834(), func_80107C2C(), func_8080029C_chmineprospector(),
     func_80800340_chmineprospector();
+void func_80800638_chmineprospector();
+s32 func_80800540_chmineprospector();
+s32 func_80800910_chmineprospector();
+void func_808008A4_chmineprospector();
+void func_8080084C_chmineprospector();
+void func_808006EC_chmineprospector();
+// TU-NOTE: .data is defined in this file; tables holding function pointers must be in the same unit,
+// otherwise IDO's assembler schedules those functions differently.
+// D_8080111A_chmineprospector is a label inside D_8080110C_chmineprospector (see undefined_syms.us.txt).
+extern void func_80102EC0();
 
-// Bullion Bill NPC: dialogs, Jiggy, dialog camera, spawning Dilberta.
-int chmineprospector_entrypoint_0()
+void func_80800024_chmineprospector(Actor *param_0);
+void func_80800340_chmineprospector();
+s32 func_80800E00_chmineprospector();
+void func_8080029C_chmineprospector();
+int func_80800398_chmineprospector();
+void func_80800DF8_chmineprospector(s32 arg0);
+void func_80800AF0_chmineprospector(Actor *param_0);
+void func_80800BF4_chmineprospector(Actor *param_0);
+s32 func_80800CD4_chmineprospector(Actor *param_0, s32 param_1, ProspectorEventPayload param_2);
+
+u8 D_80800F20_chmineprospector[56] = {
+    0x0, 0x0,  0x0, 0x1,  0xF, 0x8B, 0x1,  0x0,  0x0,  0x0,  0x0,  0x1, 0xF, 0x8D,
+    0x2, 0x0,  0x0, 0x0,  0x2, 0x0,  0xF,  0xB8, 0x1,  0x0,  0x0,  0x0, 0x2, 0x0,
+    0xF, 0xBA, 0x2, 0x0,  0x0, 0x0,  0x4,  0x0,  0xF,  0xB9, 0x1,  0x0, 0x0, 0x0,
+    0x4, 0x0,  0xF, 0x8D, 0x2, 0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3, 0x0};
+s32 D_80800F58_chmineprospector[14] = {0x1,       0xF8C0100, 0x1,       0xF8E0200, 0x200,
+                                       0xFBB0100, 0x200,     0xFBD0200, 0x400,     0xFBC0100,
+                                       0x400,     0xFBE0200, -0x12001,  0x120B0300};
+u8 D_80800F90_chmineprospector[32] = {0x0, 0x0, 0x0,  0x1,  0xF,  0x8F, 0x2,  0x0, 0x0, 0x0, 0x2,
+                                      0x0, 0xF, 0x8F, 0x2,  0x0,  0x0,  0x0,  0x4, 0x0, 0xF, 0x8F,
+                                      0x2, 0x0, 0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3, 0x0};
+s32 D_80800FB0_chmineprospector[3] = {0x1304E4, 0xD00C0, 0xCC0000};
+s32 D_80800FBC_chmineprospector[4] = {0x435C0000, 0x43340000, 0x43340000, 0x43200000};
+u8 D_80800FCC_chmineprospector[72] = {
+    0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x40, 0x0,  0x0,  0x0,  0x2,  0xA5, 0x0,
+    0x9,  0x40, 0x0,  0x0,  0x0,  0x2,  0xA6, 0x0,  0xA,  0x41, 0x28, 0x0,  0x0,  0x2,  0xA2,
+    0x0,  0x9,  0x40, 0x0,  0x0,  0x0,  0x2,  0xA6, 0x0,  0x92, 0x40, 0x26, 0x66, 0x66, 0x2,
+    0xA3, 0x0,  0xA,  0x40, 0x33, 0x33, 0x33, 0x2,  0xA4, 0x0,  0x9,  0x40, 0x33, 0x33, 0x33,
+    0x2,  0xA4, 0x0,  0x9,  0x40, 0x33, 0x33, 0x33, 0x2,  0xA4, 0x0,  0x9};
+u32 D_80801014_chmineprospector[6] = {0x0, 0x0, 0x3E99999A, 0x1DA0001, 0x40066666, 0x1DB0001};
+ActorData D_8080102C_chmineprospector = {405, 323, 0x790, 1, D_80800FCC_chmineprospector, func_80800024_chmineprospector,
+    func_80105834, func_80800340_chmineprospector, 0, 0, 0.0f, 0, 0, {{16384, 290}},
+    func_80800E00_chmineprospector, NULL, 0x14, 0, func_8080029C_chmineprospector,
+    func_80107C2C, {{-32256, 1426}}, func_80800398_chmineprospector, 0, 0};
+ActorData D_80801074_chmineprospector = {422, 337, 0x791, 1, NULL, func_80102EC0, func_80105834, func_80101870, 0, 0, 0.0f,
+    0, 0, {{16384, 2048}}, NULL, NULL, 0, 0, func_80800DF8_chmineprospector, func_80107C2C,
+    {{-32760, 3090}}, NULL, 0, 0};
+ActorData D_808010BC_chmineprospector = {423, 338, 0x66D, 1, D_80801014_chmineprospector, func_80102EC0, func_80800AF0_chmineprospector,
+    func_80101870, 0, 0, 1.0f, 0, 0, {{16388, 288}}, func_80800E00_chmineprospector,
+    NULL, 0, 0, func_80800BF4_chmineprospector, func_80107C2C, {{-32256, 1426}},
+    func_80800CD4_chmineprospector, 0, 0};
+s32 D_80801104_chmineprospector[2] = {0x130451, 0x180000};
+s32 D_8080110C_chmineprospector[4] = {0x820000, 0x12C003F, 0xC, 0x6320200};
+s32 D_8080111C_chmineprospector[3] = {0x1304E3, 0xD00C0, 0xCC0000};
+s32 D_80801128_chmineprospector[3] = {0x130419, 0x162328, 0x0};
+s32 D_80801134_chmineprospector[4] = {0x1304E5, 0x166D60, 0xD00C0, 0xD90000};
+s32 D_80801144_chmineprospector[9] = {0x3E0F5C29, 0x3EA3D70A, 0x3F000000, 0x3F189375, 0x3F2D9168,
+                                      0x3F43126F, 0x3F5AE148, 0x3F770A3D, -0x40800000};
+s32 D_80801168_chmineprospector[4] = {0x130419, 0x161770, 0xD0173, 0x18C0000};
+s32 D_80801178_chmineprospector[3] = {0x130419, 0xD0119, 0x1330000};
+s32 D_80801184_chmineprospector[4] = {0x130419, 0x1636B0, 0xA0119, 0x0};
+s32 D_80801194_chmineprospector[3] = {0x130451, 0x163A98, 0x0};
+s32 D_808011A0_chmineprospector[3] = {0x13043A, 0xD01CC, 0x1FD0000};
+s32 D_808011AC_chmineprospector[5] = {0x3E8A3D71, 0x3F000000, -0x40800000, 0x0, 0x0};
+
+ActorData* chmineprospector_entrypoint_0()
 {
-    return (int) &D_8080102C_chmineprospector;
+    return &D_8080102C_chmineprospector;
 }
-
-// Dilberta's appearance in GGM: walks a path to Bill, dialog 0xF91.
-int chmineprospector_entrypoint_1()
+ActorData* chmineprospector_entrypoint_1()
 {
-    return (int) &D_80801074_chmineprospector;
+    return &D_80801074_chmineprospector;
 }
-
-int chmineprospector_entrypoint_2()
+ActorData* chmineprospector_entrypoint_2()
 {
     return &D_808010BC_chmineprospector;
 }
-
-void func_80800638_chmineprospector();
-
-s32 func_80800540_chmineprospector();
-
 void func_80800024_chmineprospector(Actor *param_0)
 {
     f32 local_0[3];
@@ -202,14 +236,6 @@ if (param_0->flag) {
 }
 
 }
-
-s32 func_80800910_chmineprospector();
-
-void func_808008A4_chmineprospector();
-
-void func_8080084C_chmineprospector();
-
-void func_808006EC_chmineprospector();
 
 int func_80800398_chmineprospector(param_0, param_1, param_2)
 Actor *param_0;
@@ -518,7 +544,7 @@ void func_80800D8C_chmineprospector(param_0) Actor *param_0;
                                      0.6f);
 }
 
-void func_80800DF8_chmineprospector(s32 arg0)
+void func_80800DF8_chmineprospector(s32 arg0) 
 {
 }
 s32 func_80800E00_chmineprospector(this) Actor *this;
@@ -527,95 +553,3 @@ s32 func_80800E00_chmineprospector(this) Actor *this;
         _suexpression_entrypoint_8(this, 1);
     }
 }
-
-// TU-NOTE: .data is defined in this file; tables holding function pointers must be in the same unit,
-// otherwise IDO's assembler schedules those functions differently.
-// D_8080111A_chmineprospector is a label inside D_8080110C_chmineprospector (see undefined_syms.us.txt).
-extern void func_80102EC0();
-u8 D_80800F20_chmineprospector[56] = {
-    0x0, 0x0,  0x0, 0x1,  0xF, 0x8B, 0x1,  0x0,  0x0,  0x0,  0x0,  0x1, 0xF, 0x8D,
-    0x2, 0x0,  0x0, 0x0,  0x2, 0x0,  0xF,  0xB8, 0x1,  0x0,  0x0,  0x0, 0x2, 0x0,
-    0xF, 0xBA, 0x2, 0x0,  0x0, 0x0,  0x4,  0x0,  0xF,  0xB9, 0x1,  0x0, 0x0, 0x0,
-    0x4, 0x0,  0xF, 0x8D, 0x2, 0x0,  0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3, 0x0};
-s32 D_80800F58_chmineprospector[14] = {0x1,       0xF8C0100, 0x1,       0xF8E0200, 0x200,
-                                       0xFBB0100, 0x200,     0xFBD0200, 0x400,     0xFBC0100,
-                                       0x400,     0xFBE0200, -0x12001,  0x120B0300};
-u8 D_80800F90_chmineprospector[32] = {0x0, 0x0, 0x0,  0x1,  0xF,  0x8F, 0x2,  0x0, 0x0, 0x0, 0x2,
-                                      0x0, 0xF, 0x8F, 0x2,  0x0,  0x0,  0x0,  0x4, 0x0, 0xF, 0x8F,
-                                      0x2, 0x0, 0xFF, 0xFE, 0xDF, 0xFF, 0x12, 0xB, 0x3, 0x0};
-s32 D_80800FB0_chmineprospector[3] = {0x1304E4, 0xD00C0, 0xCC0000};
-s32 D_80800FBC_chmineprospector[4] = {0x435C0000, 0x43340000, 0x43340000, 0x43200000};
-u8 D_80800FCC_chmineprospector[72] = {
-    0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x40, 0x0,  0x0,  0x0,  0x2,  0xA5, 0x0,
-    0x9,  0x40, 0x0,  0x0,  0x0,  0x2,  0xA6, 0x0,  0xA,  0x41, 0x28, 0x0,  0x0,  0x2,  0xA2,
-    0x0,  0x9,  0x40, 0x0,  0x0,  0x0,  0x2,  0xA6, 0x0,  0x92, 0x40, 0x26, 0x66, 0x66, 0x2,
-    0xA3, 0x0,  0xA,  0x40, 0x33, 0x33, 0x33, 0x2,  0xA4, 0x0,  0x9,  0x40, 0x33, 0x33, 0x33,
-    0x2,  0xA4, 0x0,  0x9,  0x40, 0x33, 0x33, 0x33, 0x2,  0xA4, 0x0,  0x9};
-u32 D_80801014_chmineprospector[6] = {0x0, 0x0, 0x3E99999A, 0x1DA0001, 0x40066666, 0x1DB0001};
-int D_8080102C_chmineprospector[18] = {0x1950143,
-                                       0x7900001,
-                                       (u32) &D_80800FCC_chmineprospector,
-                                       (u32) func_80800024_chmineprospector,
-                                       (u32) func_80105834,
-                                       (u32) func_80800340_chmineprospector,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x40000122,
-                                       (u32) func_80800E00_chmineprospector,
-                                       0x0,
-                                       0x140000,
-                                       (u32) func_8080029C_chmineprospector,
-                                       (u32) func_80107C2C,
-                                       -0x7DFFFA6E,
-                                       (u32) func_80800398_chmineprospector,
-                                       0x0};
-int D_80801074_chmineprospector[18] = {0x1A60151,
-                                       0x7910001,
-                                       0x0,
-                                       (u32) func_80102EC0,
-                                       (u32) func_80105834,
-                                       (u32) func_80101870,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       0x40000800,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_80800DF8_chmineprospector,
-                                       (u32) func_80107C2C,
-                                       -0x7FF7F3EE,
-                                       0x0,
-                                       0x0};
-int D_808010BC_chmineprospector[18] = {0x1A70152,
-                                       0x66D0001,
-                                       (u32) &D_80801014_chmineprospector,
-                                       (u32) func_80102EC0,
-                                       (u32) func_80800AF0_chmineprospector,
-                                       (u32) func_80101870,
-                                       0x0,
-                                       0x3F800000,
-                                       0x0,
-                                       0x40040120,
-                                       (u32) func_80800E00_chmineprospector,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_80800BF4_chmineprospector,
-                                       (u32) func_80107C2C,
-                                       -0x7DFFFA6E,
-                                       (u32) func_80800CD4_chmineprospector,
-                                       0x0};
-s32 D_80801104_chmineprospector[2] = {0x130451, 0x180000};
-s32 D_8080110C_chmineprospector[4] = {0x820000, 0x12C003F, 0xC, 0x6320200};
-s32 D_8080111C_chmineprospector[3] = {0x1304E3, 0xD00C0, 0xCC0000};
-s32 D_80801128_chmineprospector[3] = {0x130419, 0x162328, 0x0};
-s32 D_80801134_chmineprospector[4] = {0x1304E5, 0x166D60, 0xD00C0, 0xD90000};
-s32 D_80801144_chmineprospector[9] = {0x3E0F5C29, 0x3EA3D70A, 0x3F000000, 0x3F189375, 0x3F2D9168,
-                                      0x3F43126F, 0x3F5AE148, 0x3F770A3D, -0x40800000};
-s32 D_80801168_chmineprospector[4] = {0x130419, 0x161770, 0xD0173, 0x18C0000};
-s32 D_80801178_chmineprospector[3] = {0x130419, 0xD0119, 0x1330000};
-s32 D_80801184_chmineprospector[4] = {0x130419, 0x1636B0, 0xA0119, 0x0};
-s32 D_80801194_chmineprospector[3] = {0x130451, 0x163A98, 0x0};
-s32 D_808011A0_chmineprospector[3] = {0x13043A, 0xD01CC, 0x1FD0000};
-s32 D_808011AC_chmineprospector[5] = {0x3E8A3D71, 0x3F000000, -0x40800000, 0x0, 0x0};

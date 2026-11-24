@@ -1,119 +1,111 @@
-// Searches the node props of one cube for kind-6 props by id, and gives a prop's scale.
-#include "common.h"
+#include "gs/propmarker.h"
 
-// Node prop record in a cube (0x14 bytes); the first three halfwords are the position.
-typedef struct {
-    u8 pad_0[4];
-    u32 pad_4 : 25;
-    u32 kind : 6;
-    u32 enabled : 1;
-    u16 id;
-    u8 pad_A[8];
-    u8 pad_12 : 7;
-    u8 enabled_12 : 1;
-    u8 pad_13;
-} PropMarkerRecord;
-extern PropMarkerRecord *func_800E9D68(s32);
-extern PropMarkerRecord *func_800E9D90(s32);
-
-typedef struct {
-    s32 unk_0;
-    u32 pad_4 : 25;
-    u32 kind : 6;
-    u32 enabled : 1;
-    u16 id;
-    u8 pad_A[8];
-    u8 pad_12 : 7;
-    u8 enabled_12 : 1;
-    u8 pad_13;
-} PropMarkerRecord32;
-
-// Group: find kind-6 node props by id inside a cube.
-// First enabled kind-6 prop with the given id in the cube.
-PropMarkerRecord *gspropmarker_entrypoint_0(s32 cube, s32 id)
+Prop* gspropmarker_entrypoint_0(s16* arg0, s32 arg1)
 {
-    PropMarkerRecord *prop;
-    PropMarkerRecord *end;
+    Prop* var_v1;
+    Prop* temp_v0;
 
-    if (cube && func_800E9DC4(cube)) {
-        prop = func_800E9D68(cube);
-        end = func_800E9D90(cube);
-        for (; prop < end; prop++) {
-            if ((prop->enabled == 1 || (prop->enabled == 0 && prop->enabled_12 == 1)) &&
-                prop->kind == 6 && id == prop->id)
-                return prop;
+    if ((arg0 != NULL) && (func_800E9DC4(arg0) != 0))
+    {
+        var_v1 = func_800E9D68(arg0);
+        temp_v0 = func_800E9D90(arg0);
+        for (var_v1; var_v1 < temp_v0; var_v1++)
+        {
+            if (((u32)var_v1->unk6_0 == 1 || var_v1->unk6_0 == 0 && var_v1->unk12_8 == 1)
+                && var_v1->unk6_1 == 6 && arg1 == var_v1->PropID)
+            {
+                return var_v1;
+            }
         }
     }
-    return 0;
+    return NULL;
 }
 
-// Collects enabled kind-6 props whose id is in the -1 terminated list; returns the count.
-s32 gspropmarker_entrypoint_1(s32 cube, s32 *ids, PropMarkerRecord32 **out, s32 max)
+s32 gspropmarker_entrypoint_1(s16* arg0, s32* arg1, s32* arg2, s32 arg3)
 {
-    s32 count;
-    s32 pad0;
-    PropMarkerRecord32 *prop;
-    PropMarkerRecord32 *end;
-    s32 *id_ptr;
-
-    count = 0;
-    if (!max) {
+    s32 var_t0;
+    s32 temp;
+    Prop* currentProp;
+    Prop* propListEnd;
+    s32 index;
+    s32* temp2;
+    var_t0 = 0;
+    if (arg3 == 0)
+    {
         return 0;
     }
-    if (cube && func_800E9DC4(cube)) {
-        prop = (PropMarkerRecord32 *) func_800E9D68(cube);
-        end = (PropMarkerRecord32 *) func_800E9D90(cube);
-        for (; prop < end && count < max; prop++) {
-            if ((prop->enabled == 1 || prop->enabled == 0 && prop->enabled_12 == 1) &&
-                prop->kind == 6) {
-                for (id_ptr = ids; *id_ptr != -1; id_ptr++) {
-                    if (prop->id == *id_ptr) {
-                        out[count++] = prop;
-                        break;
+    if (arg0 != NULL)
+    {
+        if (func_800E9DC4(arg0) != 0)
+        {
+            currentProp = func_800E9D68(arg0);
+            propListEnd = func_800E9D90(arg0);
+            for (currentProp; currentProp < propListEnd && var_t0 < arg3; currentProp++)
+            {
+                if ((currentProp->unk6_0 == 1U || currentProp->unk6_0 == 0 && currentProp->unk12_8 == 1)
+                    && currentProp->unk6_1 == 6)
+                {
+                    for (temp2 = arg1; *temp2 != -1; temp2++)
+                    {
+                        if (currentProp->PropID == *temp2)
+                        {
+                            arg2[var_t0++] = currentProp;
+                            break;
+                        }
                     }
                 }
             }
         }
     }
-    return count;
+    return var_t0;
 }
 
-// Writes the positions of enabled kind-6 props with the given id; returns the count.
-s32 gspropmarker_entrypoint_2(s32 cube, s32 id, f32 out[][3], s32 max)
+s32 gspropmarker_entrypoint_2(s16* arg0, s32 arg1, f32 arg2[][3], s32 arg3)
 {
-    s32 count;
-    PropMarkerRecord *prop;
-    PropMarkerRecord *end;
+    s32 var_t0;
+    Prop* currentProp;
+    Prop* propListEnd;
 
-    count = 0;
-    if (cube && func_800E9DC4(cube)) {
-        prop = func_800E9D68(cube);
-        end = func_800E9D90(cube);
-        while (prop < end && count < max) {
-            if ((prop->enabled == 1 || (prop->enabled == 0 && prop->enabled_12 == 1)) &&
-                prop->kind == 6 && id == prop->id) {
-                out[count][0] = ((s16 *) prop)[0];
-                out[count][1] = ((s16 *) prop)[1];
-                out[count][2] = ((s16 *) prop)[2];
-                count++;
+    var_t0 = 0;
+    if (arg0 != NULL)
+    {
+        var_t0 = 0;
+        if (func_800E9DC4(arg0) != 0)
+        {
+            currentProp = func_800E9D68(arg0);
+            propListEnd = func_800E9D90(arg0);
+            for (currentProp; currentProp < propListEnd && arg3 > var_t0; currentProp++)
+            {
+                if (((u32)currentProp->unk6_0 == 1 || currentProp->unk6_0 == 0 && currentProp->unk12_8 == 1)
+                    && currentProp->unk6_1 == 6 && arg1 == currentProp->PropID)
+                {
+                    arg2[var_t0][0] = (f32)currentProp->position[0];
+                    arg2[var_t0][1] = (f32)currentProp->position[1];
+                    arg2[var_t0][2] = (f32)currentProp->position[2];
+                    var_t0 += 1;
+                }
             }
-            prop++;
         }
     }
-    return count;
+    return var_t0;
 }
 
-// Group: prop scale from the parameter word.
-// Prop scale from the 23-bit parameter (x0.01, 0 = 1.0).
-f32 gspropmarker_entrypoint_3(u32 *prop)
+f32 gspropmarker_entrypoint_3(s32* arg0)
 {
-    u32 param = prop[3] & 0x7FFFFF;
-    f32 scale;
-
-    if (param != 0) {
-        scale = param * 0.01f;
-    } else {
-        scale = 1.0f;
+    f32 var_f6;
+    u32 temp_t6;
+    temp_t6 = arg0[3] & 0x7FFFFF;
+    if (temp_t6 != 0)
+    {
+        if (temp_t6 < 0)
+        {
+            temp_t6 += 4294967296.0f;
+        }
+        var_f6 = temp_t6 * 0.01f;
     }
-    return scale;
+    else
+    {
+        var_f6 = 1.0f;
+    }
+    return var_f6;
 }

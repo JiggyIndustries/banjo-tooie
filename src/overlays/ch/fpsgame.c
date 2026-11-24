@@ -1,14 +1,12 @@
-// Controller of the multiplayer first-person shooting game: player setup per game type, scores,
-// kills, respawns, team and timed modes, placed eggs, round clock, and end-of-round states.
 #include "common.h"
-#include "overlays/ba/playerstate.h"
+
+#include "ba/playerstate.h"
+
 typedef struct {
     s32 local_0;
     u8 pad_0[0x10];
     u8 local_1[1];
 } FpsGamePlayers;
-
-extern int D_808021A0_chfpsgame[];
 extern unsigned int func_80016BBC(s32, u16);
 extern void *actor_getAdditionalMem(Actor *, u32);
 extern PlayerState *character_getPlayerState(s32);
@@ -172,7 +170,6 @@ void func_808013DC_chfpsgame();
 void func_80801814_chfpsgame();
 void func_808018E0_chfpsgame();
 void func_80801DF0_chfpsgame();
-
 void func_808003D0_chfpsgame(Actor *param_0, s32 param_1);
 void func_808004E0_chfpsgame(Actor *param_0);
 void func_808005B0_chfpsgame(Actor *param_0);
@@ -194,12 +191,31 @@ void func_80801C9C_chfpsgame(Actor *param_0);
 void func_80801D40_chfpsgame(Actor *param_0, s32 param_1, s32 param_2);
 // Unregisters egg `egg_id` of `player`.
 void func_80802020_chfpsgame(Actor *param_0, s32 param_1, s32 param_2);
+// TU-NOTE: the overlay .data table is defined here in C; it holds pointers to functions
+// of this file, and IDO schedules some of them differently unless it is in the same unit.
+// D_808021A0_chfpsgame is declared as int[]. Values taken from the ROM.
+extern void func_80105834();
+extern void func_80107C2C();
 
-int *chfpsgame_entrypoint_0()
+int func_8080000C_chfpsgame(s32 actor, s32 bit, s32 set);
+int func_80800074_chfpsgame(s32 actor, s32 bit);
+int func_808000BC_chfpsgame(u32 mask);
+void func_80800138_chfpsgame(s32 value);
+void func_8080019C_chfpsgame(s32 **actor_slot);
+void func_808002FC_chfpsgame(Actor *actor);
+s32 func_808008D4_chfpsgame(s32 actor);
+s32 func_80800914_chfpsgame(Actor *actor, s32 event, FpsEvent88 data);
+int func_80801780_chfpsgame(s32 actor, s32 player);
+void func_8080090C_chfpsgame(s32 arg0);
+
+ActorData D_808021A0_chfpsgame = {344, 708, 0xFFFF, 1, NULL, func_808008D4_chfpsgame, func_80105834, func_80801780_chfpsgame,
+    0, 0, 0.0f, 0, 0, {{2112, 1024}}, func_8080090C_chfpsgame, NULL, 0x6B8, 0, func_808002FC_chfpsgame,
+    func_80107C2C, {{-32768, -31742}}, func_80800914_chfpsgame, 0, 0};
+
+ActorData* chfpsgame_entrypoint_0()
 {
     return &D_808021A0_chfpsgame;
 }
-
 // Sets or clears bit `bit` in the controller flags.
 int func_8080000C_chfpsgame(s32 actor, s32 bit, s32 set)
 {
@@ -471,10 +487,9 @@ s32 func_808008D4_chfpsgame(s32 actor)
     func_808018E0_chfpsgame(actor);
 }
 
-void func_8080090C_chfpsgame(s32 actor)
+void func_8080090C_chfpsgame(s32 arg0) 
 {
 }
-
 s32 func_80800914_chfpsgame(Actor *actor, s32 event, FpsEvent88 data)
 {
     u8 *ctrl;
@@ -1115,29 +1130,3 @@ void func_80802020_chfpsgame(Actor *actor, s32 player, s32 egg_id)
         }
     }
 }
-
-// TU-NOTE: the overlay .data table is defined here in C; it holds pointers to functions
-// of this file, and IDO schedules some of them differently unless it is in the same unit.
-// D_808021A0_chfpsgame is declared as int[]. Values taken from the ROM.
-extern void func_80105834();
-extern void func_80107C2C();
-int D_808021A0_chfpsgame[20] = {0x15802C4,
-                                -0xFFFF,
-                                0x0,
-                                (u32) func_808008D4_chfpsgame,
-                                (u32) func_80105834,
-                                (u32) func_80801780_chfpsgame,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x8400400,
-                                (u32) func_8080090C_chfpsgame,
-                                0x0,
-                                0x6B80000,
-                                (u32) func_808002FC_chfpsgame,
-                                (u32) func_80107C2C,
-                                -0x7FFF7BFE,
-                                (u32) func_80800914_chfpsgame,
-                                0x0,
-                                0x0,
-                                0x0};

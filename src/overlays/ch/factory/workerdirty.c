@@ -1,52 +1,92 @@
-// Skivvies, the six dirty GI factory workers: friendly talking NPCs with their own clothing item
-// (workerwear.c); Washer Banjo cleans them, and once all are washed one hands out the reward.
 #include "ch/factory/workerdirty.h"
 
-extern int D_80800EF8_chfactoryworkerdirty[];
-extern s32 D_80800F90_chfactoryworkerdirty[];
-extern void _subaddieaudioquick_entrypoint_2(s32, s32, void *);
-extern s32 D_80800FD0_chfactoryworkerdirty;
-extern u16 D_80800FD4_chfactoryworkerdirty[];
 extern u16 D_80800FD6_chfactoryworkerdirty;
-extern s32 D_80800FEC_chfactoryworkerdirty[];
-extern s16 D_8080100C_chfactoryworkerdirty[];
-extern u8 D_80801008_chfactoryworkerdirty[];
-extern void func_80101010(s32);
 extern void func_8010105C(f32);
-extern u8 D_80800F80_chfactoryworkerdirty[];
-extern u8 D_80800FA0_chfactoryworkerdirty[];
-extern u8 D_80800FB0_chfactoryworkerdirty[];
-extern u8 D_80800FC0_chfactoryworkerdirty[];
-extern u8 D_80800F40_chfactoryworkerdirty[];
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
 extern void _sudeflect_entrypoint_1(u8 *, f32, f32, f32, s32);
-extern void _subaddieaudioquick_entrypoint_3();
-extern s32 func_80101E14(Actor *, f32);
-extern void func_800BBCB8(u8 *, u8 *, f32, s32, u8 *);
 typedef union DirtyWorkerEvent {
     u32 local_0;
     s16 local_1[2];
 } DirtyWorkerEvent;
-extern f32 D_80801024_chfactoryworkerdirty[];
-extern f32 D_80801034_chfactoryworkerdirty[];
-extern void _gcdialogcamera_entrypoint_3(f32 *, f32);
 s32 func_808009C0_chfactoryworkerdirty();
 int func_80800A14_chfactoryworkerdirty();
 s32 func_80800A54_chfactoryworkerdirty();
 int func_80800AB4_chfactoryworkerdirty();
 s32 func_80800B40_chfactoryworkerdirty();
-extern void func_80101870(), func_80105834(), func_80107C2C(), func_8080025C_chfactoryworkerdirty(),
-    func_80800340_chfactoryworkerdirty();
+void func_80800C98_chfactoryworkerdirty();
+void func_80800700_chfactoryworkerdirty();
+void func_8080061C_chfactoryworkerdirty();
+s32 func_80800D48_chfactoryworkerdirty();
 
-// Returns the ActorInfo of the skivvy.
-int chfactoryworkerdirty_entrypoint_0()
+void func_8080000C_chfactoryworkerdirty(Actor* arg0);
+s32 func_808009E4_chfactoryworkerdirty();
+void func_8080002C_chfactoryworkerdirty(Actor *actor);
+void func_80800068_chfactoryworkerdirty(s32 *clothing, s32 sub_cmd, s32 value);
+void func_808000AC_chfactoryworkerdirty();
+void func_8080025C_chfactoryworkerdirty();
+void func_8080036C_chfactoryworkerdirty(s32 actor);
+void func_80800394_chfactoryworkerdirty(Actor *actor);
+void func_80800788_chfactoryworkerdirty(s32 *actor, s32 dialog_id, s32 param_2);
+int func_80800828_chfactoryworkerdirty(s32 actor, s32 dialog_id, s32 param_2);
+void func_80800864_chfactoryworkerdirty(Actor *actor);
+s32 func_808008A4_chfactoryworkerdirty(Actor *actor, s32 msg, DirtyWorkerEvent payload);
+int func_80800994_chfactoryworkerdirty(int actor);
+s32 func_80800A04_chfactoryworkerdirty();
+int func_80800AF8_chfactoryworkerdirty();
+void chfactoryworkerdirty_entrypoint_1(s32 handle, s32 cmd);
+void chfactoryworkerdirty_entrypoint_2(Unk80132ED0 *handle, s32 param_1, f32 param_2);
+void chfactoryworkerdirty_entrypoint_3(Unk80132ED0 *handle, f32 param_1);
+void func_80800340_chfactoryworkerdirty(Actor* arg0);
+void _subaddieaudioquick_entrypoint_3_raw();
+void func_800BBCB8_raw(u8 *, u8 *, f32, s32, u8 *);
+s32 func_80102320_raw();
+s32 func_80102BF8_raw();
+s32 func_801032B0_raw();
+s32 ml_vec3f_getVecFromYaw_raw();
+
+// TU-NOTE: the .data of this overlay is defined here in C; tables holding function pointers must be
+// in the same unit, otherwise IDO's assembler schedules those functions differently.
+// D_80800FD6_chfactoryworkerdirty is a label inside D_80800FD4_chfactoryworkerdirty, defined in
+// undefined_syms.us.txt. The extern views of D_80800EF8, D_80800F90, D_80800FD4, D_80800FEC and
+// D_8080100C are arrays (address-neutral).
+u8 D_80800ED0_chfactoryworkerdirty[40] = {
+    0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x40, 0xBC, 0xCC, 0xCD, 0x3,  0x5D,
+    0x0, 0x1,  0x3F, 0xF3, 0x33, 0x33, 0x1,  0x23, 0x0,  0xA,  0x3D, 0xF5, 0xC2, 0x8F,
+    0x1, 0x4B, 0x0,  0x1,  0x40, 0x2C, 0xCC, 0xCD, 0x3,  0x5E, 0x0,  0x1};
+ActorData D_80800EF8_chfactoryworkerdirty = {638, 368, 0x802, 1, D_80800ED0_chfactoryworkerdirty, func_80800394_chfactoryworkerdirty,
+    func_80105834, func_80101870, 0x7D0, 0, 1.0f, 0, 0, {{16384, 288}}, func_80800340_chfactoryworkerdirty,
+    NULL, 0x14, 0, func_8080025C_chfactoryworkerdirty, func_80107C2C, {{-32768, 9234}},
+    func_808008A4_chfactoryworkerdirty, 0, 0};
+u8 D_80800F40_chfactoryworkerdirty[64] = {
+    0x0, 0x1D, 0x9, 0xEA, 0x0, 0x15, 0x0,  0x33, 0x0, 0x80, 0x0,  0xB,  0x0, 0x32, 0x0, 0x3C,
+    0x0, 0x78, 0x0, 0x0,  0x0, 0x2C, 0xFF, 0xD8, 0x0, 0x50, 0xFF, 0xD8, 0x0, 0x28, 0x0, 0x78,
+    0x0, 0x28, 0x0, 0x27, 0x0, 0x0,  0x0,  0xC8, 0x0, 0x0,  0x0,  0xFA, 0x0, 0x24, 0x0, 0x23,
+    0x0, 0x23, 0x0, 0x25, 0x0, 0xA,  0x0,  0xA,  0x0, 0x2B, 0x0,  0x4C, 0x0, 0x4C, 0x0, 0x0};
+u8 D_80800F80_chfactoryworkerdirty[16] = {0x0, 0x13, 0x4, 0xA2, 0x0, 0x16, 0x6D, 0x60,
+                                          0x0, 0xA,  0x1, 0x80, 0x0, 0x0,  0x0,  0x0};
+s32 D_80800F90_chfactoryworkerdirty[4] = {0x1305CA, 0x1655F0, 0xD00D9, 0xF30000};
+u8 D_80800FA0_chfactoryworkerdirty[16] = {0x0, 0x13, 0x5, 0x5E, 0x0,  0xD,  0x1, 0x4C,
+                                          0x1, 0x4C, 0x0, 0x16, 0x46, 0x50, 0x0, 0x0};
+u8 D_80800FB0_chfactoryworkerdirty[16] = {0x0, 0x13, 0x4, 0xE4, 0x0, 0x16, 0x55, 0xF0,
+                                          0x0, 0xD,  0x1, 0x59, 0x1, 0x66, 0x0,  0x0};
+u8 D_80800FC0_chfactoryworkerdirty[16] = {0x0, 0x13, 0x4, 0xE5, 0x0, 0x16, 0x55, 0xF0,
+                                          0x0, 0xD,  0x1, 0x59, 0x1, 0x66, 0x0,  0x0};
+s32 D_80800FD0_chfactoryworkerdirty = 0xE6;
+u16 D_80800FD4_chfactoryworkerdirty[12] = {0x134C, 0x134D, 0x0, 0x40,   0x0, 0x0,
+                                           0x8F,   0x0,    0x6, 0x4732, 0x0, 0x0};
+s32 D_80800FEC_chfactoryworkerdirty[7] = {0x42C00E6, 0x134A134B, -0x1, 0x0, 0x8F0000, 0x60732, 0x0};
+u8 D_80801008_chfactoryworkerdirty[4] = {0x0, 0x0, 0x0, 0xE6};
+s16 D_8080100C_chfactoryworkerdirty[12] = {0x0,  0x1351, 0x0, 0x40,   0x1351, 0x0,
+                                           0x8E, 0x0,    0x6, 0x4732, 0x0,    0x0};
+f32 D_80801024_chfactoryworkerdirty[4] = {1.8e+02f, 1e+02f, 1e+02f, 3e+01f};
+f32 D_80801034_chfactoryworkerdirty[7] = {1.5e+02f, 1e+02f, 1e+02f, 3e+01f, 0.0f, 0.0f, 0.0f};
+
+ActorData* chfactoryworkerdirty_entrypoint_0()
 {
     return &D_80800EF8_chfactoryworkerdirty;
 }
-
-void func_8080000C_chfactoryworkerdirty(Actor *actor)
+void func_8080000C_chfactoryworkerdirty(Actor* arg0)
 {
-    func_80108B04(actor, 1);
+    func_80108B04(arg0,1);
 }
 
 void func_8080002C_chfactoryworkerdirty(Actor *actor)
@@ -77,7 +117,7 @@ s32 new_state;
     switch (new_state) {
         case 3:
             func_8080000C_chfactoryworkerdirty(actor);
-            func_801032B0(actor, 0x83B, actor->unk0->unk16);
+            func_801032B0_raw(actor, 0x83B, actor->unk0->unk16);
             func_80102424(actor, 2);
             _subaddieaudioquick_entrypoint_2(actor, actor->position,
                                              D_80800F80_chfactoryworkerdirty);
@@ -94,7 +134,7 @@ s32 new_state;
         case 7:
         case 8:
             func_80102424(actor, 4);
-            func_801032B0(actor, 0x803, actor->unk0->unk16);
+            func_801032B0_raw(actor, 0x803, actor->unk0->unk16);
             switch (state[0x10]) {
                 case 6:
                     func_8080002C_chfactoryworkerdirty(actor);
@@ -111,13 +151,11 @@ s32 new_state;
                         *(f32 *) (state + 8) = 0.0f;
                     }
                     actor->unk74_30 = 1;
-                    func_801032B0(actor, 0x803, actor->unk0->unk16);
+                    func_801032B0_raw(actor, 0x803, actor->unk0->unk16);
             }
     }
     state[0x10] = new_state;
 }
-
-s32 func_808009E4_chfactoryworkerdirty();
 
 void func_8080025C_chfactoryworkerdirty(actor) Actor *actor;
 {
@@ -128,7 +166,7 @@ void func_8080025C_chfactoryworkerdirty(actor) Actor *actor;
     *(s32 *) state = 0;
     if (func_808009E4_chfactoryworkerdirty() && func_80800A14_chfactoryworkerdirty(actor) &&
         _glcutDll_entrypoint_20() == 0 && collectable_isCollected(0x36, 1) == 0) {
-        ml_vec3f_getVecFromYaw(&pos, *(f32 **) ((char *) actor + 0x48), 0x42C80000);
+        ml_vec3f_getVecFromYaw_raw(&pos, *(f32 **) ((char *) actor + 0x48), 0x42C80000);
         ml_vec3f_add(&pos, (f32 *) ((char *) actor + 4));
         collectable_spawnItem(0x36, 1, &pos, 3, 0);
     }
@@ -142,22 +180,16 @@ void func_8080025C_chfactoryworkerdirty(actor) Actor *actor;
     *(f32 *) ((char *) actor + 0x54) = *(f32 *) ((char *) actor + 0x48);
 }
 
-void func_80800340_chfactoryworkerdirty(Actor *actor)
+void func_80800340_chfactoryworkerdirty(Actor* arg0)
 {
-    actor_getAdditionalMem(actor, 0);
-    func_80800DB4_chfactoryworkerdirty(actor);
+    actor_getAdditionalMem(arg0,0);
+    func_80800DB4_chfactoryworkerdirty(arg0);
 }
 
 void func_8080036C_chfactoryworkerdirty(s32 actor)
 {
     _subaddieaudioquick_entrypoint_2(actor, actor + 4, &D_80800F90_chfactoryworkerdirty);
 }
-
-void func_80800C98_chfactoryworkerdirty();
-
-void func_80800700_chfactoryworkerdirty();
-
-void func_8080061C_chfactoryworkerdirty();
 
 void func_80800394_chfactoryworkerdirty(Actor *actor)
 {
@@ -169,7 +201,7 @@ void func_80800394_chfactoryworkerdirty(Actor *actor)
     state = actor_getAdditionalMem(actor, 0);
     func_80800C98_chfactoryworkerdirty(actor);
     if ((u32) *(u16 *) ((u8 *) actor + 0x72) >> 10 == 2) {
-        _subaddieaudioquick_entrypoint_3(actor, (u8 *) actor + 4,
+        _subaddieaudioquick_entrypoint_3_raw(actor, (u8 *) actor + 4,
                                          D_80800FA0_chfactoryworkerdirty, 0x3F000000);
         if (func_80101DDC(actor) != 0) {
             func_80102424(actor, 3);
@@ -183,7 +215,7 @@ void func_80800394_chfactoryworkerdirty(Actor *actor)
                     func_80101E14(actor, 0.27f) != 0 || func_80101E14(actor, 0.34f) != 0) {
                     func_8080036C_chfactoryworkerdirty(actor);
                 }
-                _subaddieaudioquick_entrypoint_3(actor, pos, D_80800FB0_chfactoryworkerdirty,
+                _subaddieaudioquick_entrypoint_3_raw(actor, pos, D_80800FB0_chfactoryworkerdirty,
                                                  0x3ECCCCCD);
             }
             _sudeflect_entrypoint_1(pos, 120.0f, 0.0f, 70.0f, 0xA);
@@ -210,7 +242,7 @@ void func_80800394_chfactoryworkerdirty(Actor *actor)
             if (*(f32 *) (state + 8) > 0) {
                 *(f32 *) (state + 0xC) += ml_map_f(*(f32 *) (state + 8), 0, 8.0f, 0, 5.0f);
                 whole_steps = (s32) *(f32 *) (state + 0xC);
-                func_800BBCB8(*pos_ref, 0, 1.0f, whole_steps, D_80800F40_chfactoryworkerdirty);
+                func_800BBCB8_raw(*pos_ref, 0, 1.0f, whole_steps, D_80800F40_chfactoryworkerdirty);
                 *(f32 *) (state + 0xC) = *(f32 *) (state + 0xC) - (f32) whole_steps;
                 timer_reachedZero(state + 8);
             }
@@ -296,8 +328,6 @@ void func_80800864_chfactoryworkerdirty(Actor *actor)
     _subaddielink_entrypoint_1(state, func_801084B0(0x239, &actor)->unk0);
 }
 
-s32 func_80800D48_chfactoryworkerdirty();
-
 // Actor message handler.
 s32 func_808008A4_chfactoryworkerdirty(Actor *actor, s32 msg, DirtyWorkerEvent payload)
 {
@@ -330,7 +360,7 @@ s32 func_808008A4_chfactoryworkerdirty(Actor *actor, s32 msg, DirtyWorkerEvent p
 
 int func_80800994_chfactoryworkerdirty(int actor)
 {
-    func_80102BF8(actor, 0x3E99999A, 0x40400000, 0x43960000);
+    func_80102BF8_raw(actor, 0x3E99999A, 0x40400000, 0x43960000);
 }
 
 s32 func_808009C0_chfactoryworkerdirty(void)
@@ -338,7 +368,6 @@ s32 func_808009C0_chfactoryworkerdirty(void)
     flag_getMultipleValue(0x42D, 6);
 }
 
-// True when all six skivvies are washed (flag 0x433).
 s32 func_808009E4_chfactoryworkerdirty()
 {
     return flag_getValue(FLAG_433_UNK);
@@ -450,7 +479,7 @@ void func_80800C98_chfactoryworkerdirty(s32 *actor)
 {
     if (actor_getAdditionalMem(actor, 1) != 0) {
         if (func_801022E4(actor) == 0x35D) {
-            if (func_80102320(actor, 0x3ECCCCCD, 0x3F400000) != 0) {
+            if (func_80102320_raw(actor, 0x3ECCCCCD, 0x3F400000) != 0) {
                 _suexpression_entrypoint_18(actor_getAdditionalMem(actor, 1), 1);
             }
         } else {
@@ -478,54 +507,3 @@ void func_80800DB4_chfactoryworkerdirty(Actor *actor)
     }
 
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; tables holding function pointers must be
-// in the same unit, otherwise IDO's assembler schedules those functions differently.
-// D_80800FD6_chfactoryworkerdirty is a label inside D_80800FD4_chfactoryworkerdirty, defined in
-// undefined_syms.us.txt. The extern views of D_80800EF8, D_80800F90, D_80800FD4, D_80800FEC and
-// D_8080100C are arrays (address-neutral).
-u8 D_80800ED0_chfactoryworkerdirty[40] = {
-    0x0, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x40, 0xBC, 0xCC, 0xCD, 0x3,  0x5D,
-    0x0, 0x1,  0x3F, 0xF3, 0x33, 0x33, 0x1,  0x23, 0x0,  0xA,  0x3D, 0xF5, 0xC2, 0x8F,
-    0x1, 0x4B, 0x0,  0x1,  0x40, 0x2C, 0xCC, 0xCD, 0x3,  0x5E, 0x0,  0x1};
-int D_80800EF8_chfactoryworkerdirty[18] = {0x27E0170,
-                                           0x8020001,
-                                           (u32) &D_80800ED0_chfactoryworkerdirty,
-                                           (u32) func_80800394_chfactoryworkerdirty,
-                                           (u32) func_80105834,
-                                           (u32) func_80101870,
-                                           0x7D00000,
-                                           0x3F800000,
-                                           0x0,
-                                           0x40000120,
-                                           (u32) func_80800340_chfactoryworkerdirty,
-                                           0x0,
-                                           0x140000,
-                                           (u32) func_8080025C_chfactoryworkerdirty,
-                                           (u32) func_80107C2C,
-                                           -0x7FFFDBEE,
-                                           (u32) func_808008A4_chfactoryworkerdirty,
-                                           0x0};
-u8 D_80800F40_chfactoryworkerdirty[64] = {
-    0x0, 0x1D, 0x9, 0xEA, 0x0, 0x15, 0x0,  0x33, 0x0, 0x80, 0x0,  0xB,  0x0, 0x32, 0x0, 0x3C,
-    0x0, 0x78, 0x0, 0x0,  0x0, 0x2C, 0xFF, 0xD8, 0x0, 0x50, 0xFF, 0xD8, 0x0, 0x28, 0x0, 0x78,
-    0x0, 0x28, 0x0, 0x27, 0x0, 0x0,  0x0,  0xC8, 0x0, 0x0,  0x0,  0xFA, 0x0, 0x24, 0x0, 0x23,
-    0x0, 0x23, 0x0, 0x25, 0x0, 0xA,  0x0,  0xA,  0x0, 0x2B, 0x0,  0x4C, 0x0, 0x4C, 0x0, 0x0};
-u8 D_80800F80_chfactoryworkerdirty[16] = {0x0, 0x13, 0x4, 0xA2, 0x0, 0x16, 0x6D, 0x60,
-                                          0x0, 0xA,  0x1, 0x80, 0x0, 0x0,  0x0,  0x0};
-s32 D_80800F90_chfactoryworkerdirty[4] = {0x1305CA, 0x1655F0, 0xD00D9, 0xF30000};
-u8 D_80800FA0_chfactoryworkerdirty[16] = {0x0, 0x13, 0x5, 0x5E, 0x0,  0xD,  0x1, 0x4C,
-                                          0x1, 0x4C, 0x0, 0x16, 0x46, 0x50, 0x0, 0x0};
-u8 D_80800FB0_chfactoryworkerdirty[16] = {0x0, 0x13, 0x4, 0xE4, 0x0, 0x16, 0x55, 0xF0,
-                                          0x0, 0xD,  0x1, 0x59, 0x1, 0x66, 0x0,  0x0};
-u8 D_80800FC0_chfactoryworkerdirty[16] = {0x0, 0x13, 0x4, 0xE5, 0x0, 0x16, 0x55, 0xF0,
-                                          0x0, 0xD,  0x1, 0x59, 0x1, 0x66, 0x0,  0x0};
-s32 D_80800FD0_chfactoryworkerdirty = 0xE6;
-u16 D_80800FD4_chfactoryworkerdirty[12] = {0x134C, 0x134D, 0x0, 0x40,   0x0, 0x0,
-                                           0x8F,   0x0,    0x6, 0x4732, 0x0, 0x0};
-s32 D_80800FEC_chfactoryworkerdirty[7] = {0x42C00E6, 0x134A134B, -0x1, 0x0, 0x8F0000, 0x60732, 0x0};
-u8 D_80801008_chfactoryworkerdirty[4] = {0x0, 0x0, 0x0, 0xE6};
-s16 D_8080100C_chfactoryworkerdirty[12] = {0x0,  0x1351, 0x0, 0x40,   0x1351, 0x0,
-                                           0x8E, 0x0,    0x6, 0x4732, 0x0,    0x0};
-f32 D_80801024_chfactoryworkerdirty[4] = {1.8e+02f, 1e+02f, 1e+02f, 3e+01f};
-f32 D_80801034_chfactoryworkerdirty[7] = {1.5e+02f, 1e+02f, 1e+02f, 3e+01f, 0.0f, 0.0f, 0.0f};

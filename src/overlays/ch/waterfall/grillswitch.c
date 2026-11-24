@@ -1,51 +1,30 @@
-// Most likely the switch for the GGM waterfall grille: a chswitch that opens the grille on press.
-#include "common.h"
-
-extern u32 D_80800090_chwaterfallgrillswitch[];
-
-// Message 7: tell the grille (actor kind 0x11B) to open.
-int func_80800000_chwaterfallgrillswitch(s32 actor, s32 message, s32 unk_2)
-{
-    if (message == 7) {
-        event_sendToActorsOfType(0x11B, 7, 0);
-    }
-    _chswitch_entrypoint_10(actor, message | message, unk_2); // Matching: `| message` needed for the match.
-}
-
-s32 func_80800054_chwaterfallgrillswitch(Actor *this)
-{
-    _chswitch_entrypoint_7(this, 0);
-    _chswitch_entrypoint_8(this, 0x201);
-}
-
-int chwaterfallgrillswitch_entrypoint_0()
-{
-    return (int) &D_80800090_chwaterfallgrillswitch;
-}
+#include "ch/waterfall/grillswitch.h"
 
 // TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file, and IDO schedules them differently otherwise.
 extern u8 D_8011A248[];
-extern void _chswitch_entrypoint_6();
-extern void func_80102EC0();
-extern void func_80101870();
-extern void func_80107C2C();
-u32 D_80800090_chwaterfallgrillswitch[20] = {0xC011C,
-                                             0x6800001,
-                                             (u32) &D_8011A248,
-                                             (u32) _chswitch_entrypoint_6,
-                                             (u32) func_80102EC0,
-                                             (u32) func_80101870,
-                                             0x0,
-                                             0x0,
-                                             0x0,
-                                             0x808,
-                                             0x0,
-                                             0x0,
-                                             0x0,
-                                             (u32) func_80800054_chwaterfallgrillswitch,
-                                             (u32) func_80107C2C,
-                                             0x80002C02,
-                                             (u32) func_80800000_chwaterfallgrillswitch,
-                                             0x0,
-                                             0x0,
-                                             0x0};
+
+void func_80800054_chwaterfallgrillswitch(Actor* arg0);
+s32 func_80800000_chwaterfallgrillswitch(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800090_chwaterfallgrillswitch = {12, 284, 0x680, 1, D_8011A248, _chswitch_entrypoint_6, func_80102EC0, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800054_chwaterfallgrillswitch,
+    func_80107C2C, {{-32768, 11266}}, func_80800000_chwaterfallgrillswitch, 0, 0};
+
+s32 func_80800000_chwaterfallgrillswitch(Actor* arg0, s32 msg, s32 arg2)
+{
+    if (msg == 7) {
+        event_sendToActorsOfType(0x11B, 7, 0);
+    }
+    return _chswitch_entrypoint_10(arg0, msg, arg2);
+}
+
+void func_80800054_chwaterfallgrillswitch(Actor* arg0)
+{
+    _chswitch_entrypoint_7(arg0, 0);
+    _chswitch_entrypoint_8(arg0, 0x201);
+}
+
+ActorData* chwaterfallgrillswitch_entrypoint_0()
+{
+    return &D_80800090_chwaterfallgrillswitch;
+}

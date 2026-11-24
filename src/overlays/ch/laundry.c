@@ -1,160 +1,124 @@
-// Laundry projectile of the Washing Machine (actor 0x162): spawned by ba/washer.c, flies a
-// ballistic arc toward a target, then sparkles and deletes itself on landing.
-#include "common.h"
+#include "ch/laundry.h"
 
-extern int D_80800400_chlaundry[];
-extern f32 func_800C5190(s32);
-extern s32 func_800A940C(s32);
-extern u8 D_80800488_chlaundry[];
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern f32 time_getDelta(void);
-extern f32 ml_remainder_f(f32, f32);
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
-extern int func_800CD820(void *, f32 *, f32 *, f32);
 typedef struct {
-    u8 pad[0xA];
-    u8 f : 5;
-    u8 r : 3;
-} LaundryBits;
-typedef struct {
-    u8 local_0;
-    u8 local_1;
-    u8 pad_0[2];
-    f32 local_2;
-} LaundryData;
-extern u32 D_8080048C_chlaundry[];
-extern Actor *func_80108454(s32, f32 *, s32);
-extern void func_800FAB50(void *, f32 *, f32 *, s32, f32);
-extern u8 D_80800448_chlaundry[];
-int func_808003A0_chlaundry(s32 volatile param_0);
+    /* 0x00 */ u8 playerId;
+    /* 0x01 */ u8 done;
+    /* 0x04 */ f32 timer;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC[3];
+    /* 0x18 */ f32 frame;
+} LaundryMem;
 
-int chlaundry_entrypoint_0()
+void func_808003A0_chlaundry(Actor* arg0);
+
+void func_80800218_chlaundry(Actor* arg0);
+s32 func_80800288_chlaundry(s32 arg0, s32 arg1, s32 arg2);
+
+ActorData D_80800400_chlaundry = {628, 354, 0x9D1, 1, NULL, func_80800218_chlaundry, func_80105834, _subaddiedraw25d_entrypoint_2,
+    0, 0, 1.0f, 0, 0, {{0, 4}}, NULL, NULL, 0x1C, 0, NULL, func_80107C2C, {{-32768,
+    2}}, func_80800288_chlaundry, 0, 0};
+s32 D_80800448_chlaundry[16] = {0x1D09DC, 0x20F0C8, 0xC850002C, 0xFFEC001E, 0xFFEC0014, 0x320014, 0x220033, 0x40014C,
+    0x1800026, 0, 0xFFCE0000, 50, 0x150019, 0x1E002B, 0xB300B3, 0};
+s32 D_80800488_chlaundry[1] = {0x11A0000};
+s32 D_8080048C_chlaundry[9] = {0x13041F, 0x163A98, 0xD00F3, 0x1190001, 0x3E81388, 0, 0, 0, 0};
+
+ActorData* chlaundry_entrypoint_0()
 {
-    return (int) &D_80800400_chlaundry;
+    return &D_80800400_chlaundry;
 }
 
-f32 func_8080000C_chlaundry(Actor *param_0)
+f32 func_8080000C_chlaundry(Actor* arg0)
 {
-    f32 local_0 = func_800C5190(func_800A940C(*(u8 *) actor_getAdditionalMem(param_0, 0)));
-    if (local_0 > 2.0f) {
-        local_0 = 2.0f;
+    LaundryMem* mem = actor_getAdditionalMem(arg0, 0);
+    f32 val = func_800C5190(func_800A940C(mem->playerId));
+
+    if (2.0f < val) {
+        val = 2.0f;
     }
-    return local_0;
+    return val;
 }
 
-// Flies the laundry; on landing sets the delete flag.
-void func_80800058_chlaundry(Actor *param_0, f32 param_1)
+void func_80800058_chlaundry(Actor* arg0, f32 arg1)
 {
-    f32 local_1;
-    u32 local_3;
-    int local_2;
-    s32 local_4;
-    u8 *local_0;
-    local_0 = actor_getAdditionalMem(param_0, 0);
-    if (*(f32 *) (local_0 + 4) < 2.5f)
-        func_800BABB8(func_800B5BE4(0x19), param_0->position, 0, 1.0f, D_80800488_chlaundry);
-    local_1 = *(f32 *) (local_0 + 0x18) + time_getDelta() * 24.0f;
-    local_2 = func_800EC3E8(param_0->unk0);
-    local_1 = ml_remainder_f(local_1, (f32) func_800AF5A0(local_2));
-    *(f32 *) (local_0 + 0x18) = local_1;
-    ((LaundryBits *) param_0->unk0->unk0)->f = (s32) local_1;
-    *(s16 *) &param_0->unk0->unk20 = 0;
-    actor_enableCollision(param_0);
-    local_3 = func_800CD820(param_0->unk0, (f32 *) (local_0 + 0xC), param_0->position, 40.0f);
-    local_2 = local_3 != 0;
-    if (local_3)
-        _glhittableDll_entrypoint_1(param_0->unk0, local_3);
-    actor_disableCollision(param_0);
-    ml_vec3f_copy((f32 *) (local_0 + 0xC), param_0->position);
-    local_4 = func_8010B990(param_0, 0x100004);
-    if (local_4 == 0x20)
-        func_8010AA78(param_0->position);
-    if (local_2 || local_4 == 0x20 ||
-        func_8080000C_chlaundry(param_0) * 4.0f < *(f32 *) (local_0 + 4))
-        local_0[1] = 1;
-}
+    f32 frame;
+    Unk80132ED0* other;
+    s32 hit;
+    s32 move;
+    LaundryMem* mem;
 
-// Update: advance flight, delete on landing with sparkles.
-void func_80800218_chlaundry(Actor *param_0)
-{
-    f32 local_1;
-    f32 local_2;
-    LaundryData *local_0;
-    local_0 = actor_getAdditionalMem(param_0, 0);
-    local_1 = local_0->local_2;
-    local_2 = time_getDelta();
-    func_80800058_chlaundry(param_0, local_2);
-    local_0->local_2 = local_1 + local_2;
-    if (local_0->local_1) {
-        func_808003A0_chlaundry(param_0);
-        actor_mark_delete(param_0);
+    mem = actor_getAdditionalMem(arg0, 0);
+    if (mem->timer < 2.5f) {
+        func_800BABB8(func_800B5BE4(0x19), arg0->position, NULL, 1.0f, D_80800488_chlaundry);
+    }
+    frame = mem->frame + time_getDelta() * 24.0f;
+    mem->frame = ml_remainder_f(frame, func_800AF5A0(func_800EC3E8(arg0->unk0)));
+    arg0->unk0->unk0->unkA_11 = (s32)mem->frame;
+    arg0->unk0->unk20s = 0;
+    actor_enableCollision(arg0);
+    other = func_800CD820(arg0->unk0, mem->unkC, arg0->position, 40.0f);
+    hit = (other != NULL);
+    if (other) {
+        _glhittableDll_entrypoint_1(arg0->unk0, other);
+    }
+    actor_disableCollision(arg0);
+    ml_vec3f_copy(mem->unkC, arg0->position);
+    move = func_8010B990(arg0, 0x100004);
+    if (move == 0x20) {
+        func_8010AA78(arg0->position);
+    }
+    if (hit || move == 0x20 || func_8080000C_chlaundry(arg0) * 4.0f < mem->timer) {
+        mem->done = TRUE;
     }
 }
 
-s32 func_80800288_chlaundry(s32 arg0, s32 arg1, s32 arg2)
+void func_80800218_chlaundry(Actor* arg0)
+{
+    f32 timer;
+    f32 delta;
+    LaundryMem* mem;
+
+    mem = actor_getAdditionalMem(arg0, 0);
+    timer = mem->timer;
+    delta = time_getDelta();
+    func_80800058_chlaundry(arg0, delta);
+    mem->timer = timer + delta;
+    if (mem->done) {
+        func_808003A0_chlaundry(arg0);
+        actor_mark_delete(arg0);
+    }
+}
+
+s32 func_80800288_chlaundry(s32 arg0, s32 arg1, s32 arg2) 
 {
     return 0;
 }
 
-Actor *chlaundry_entrypoint_1(void *param_0, f32 *param_1, f32 *param_2, s32 param_3)
+Actor* chlaundry_entrypoint_1(f32* arg0, f32* arg1, f32* arg2, s32 playerId)
 {
-    Actor *local_3;
-    f32 local_0[3];
-    f32 local_1[3];
-    u8 *local_2;
+    Actor* actor;
+    f32 sp40[3];
+    s32 sp34[3];
+    LaundryMem* mem;
 
-    func_800FAB50(param_0, param_1, local_0, 0x24200A1, 15.0f);
-    ml_vec3f_to_vec3i(local_1, param_1);
-    local_3 = func_80108454(0x162, local_1, 0);
-    local_2 = actor_getAdditionalMem(local_3, 0);
-    ml_vec3f_copy((f32 *) (local_2 + 0xC), local_3->position);
-    local_2[0] = param_3;
-    local_2[1] = 0;
-    *(f32 *) (local_2 + 4) = 0.0f;
-    local_3->scale = 0.5f;
-    *(f32 *) &local_3->actorData[7] = -800.0f;
-    *(f32 *) (local_2 + 8) = -22000.0f;
-    ml_vec3f_copy((f32 *) &local_3->actorData[4], param_2);
-    *(f32 *) (local_2 + 0x18) = 0.0f;
-    func_800BABB8(func_800B5BE4(0x19), local_3->position, NULL, 1.0f, D_80800448_chlaundry);
-    return local_3;
+    func_800FAB50(arg0, arg1, sp40, 0x24200A1, 15.0f);
+    ml_vec3f_to_vec3i(sp34, arg1);
+    actor = func_80108454(0x162, sp34, 0);
+    mem = actor_getAdditionalMem(actor, 0);
+    ml_vec3f_copy(mem->unkC, actor->position);
+    mem->playerId = playerId;
+    mem->done = FALSE;
+    mem->timer = 0.0f;
+    actor->scale = 0.5f;
+    ((f32*)actor->actorData)[7] = -800.0f;
+    mem->unk8 = -22000.0f;
+    ml_vec3f_copy(&((f32*)actor->actorData)[4], arg2);
+    mem->frame = 0.0f;
+    func_800BABB8(func_800B5BE4(0x19), actor->position, NULL, 1.0f, D_80800448_chlaundry);
+    return actor;
 }
 
-int func_808003A0_chlaundry(s32 volatile param_0)
+void func_808003A0_chlaundry(Actor* arg0)
 {
-    s32 local_0;
-    local_0 = param_0 + 4;
-    func_8010D930(0, -1, local_0, &D_8080048C_chlaundry);
-    _fxsparkle_entrypoint_1(local_0, 0xD);
+    func_8010D930(0, -1, arg0->position, D_8080048C_chlaundry);
+    _fxsparkle_entrypoint_1(arg0->position, 0xD);
 }
-
-extern void func_80105834();
-extern void _subaddiedraw25d_entrypoint_2();
-extern void func_80107C2C();
-// TU-NOTE: .data is defined in C so IDO schedules the functions these tables point to as in the original.
-int D_80800400_chlaundry[18] = {0x2740162,
-                                0x9D10001,
-                                0x0,
-                                (u32) func_80800218_chlaundry,
-                                (u32) func_80105834,
-                                (u32) _subaddiedraw25d_entrypoint_2,
-                                0x0,
-                                0x3F800000,
-                                0x0,
-                                0x4,
-                                0x0,
-                                0x0,
-                                0x1C0000,
-                                0x0,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                (u32) func_80800288_chlaundry,
-                                0x0};
-u8 D_80800448_chlaundry[64] = {
-    0x0,  0x1D, 0x9, 0xDC, 0x0, 0x20, 0xF0, 0xC8, 0xC8, 0x50, 0x0, 0x2C, 0xFF, 0xEC, 0x0, 0x1E,
-    0xFF, 0xEC, 0x0, 0x14, 0x0, 0x32, 0x0,  0x14, 0x0,  0x22, 0x0, 0x33, 0x0,  0x40, 0x1, 0x4C,
-    0x1,  0x80, 0x0, 0x26, 0x0, 0x0,  0x0,  0x0,  0xFF, 0xCE, 0x0, 0x0,  0x0,  0x0,  0x0, 0x32,
-    0x0,  0x15, 0x0, 0x19, 0x0, 0x1E, 0x0,  0x2B, 0x0,  0xB3, 0x0, 0xB3, 0x0,  0x0,  0x0, 0x0};
-u8 D_80800488_chlaundry[4] = {0x1, 0x1A, 0x0, 0x0};
-u32 D_8080048C_chlaundry[9] = {0x13041F, 0x163A98, 0xD00F3, 0x1190001, 0x3E81388,
-                               0x0,      0x0,      0x0,     0x0};

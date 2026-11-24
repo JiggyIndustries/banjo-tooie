@@ -1,220 +1,183 @@
-// Probably Gruntilda's big fireball: like the small one but homes in on the target player,
-// can be told to drop and despawn (message 0x9B), and shakes the screen harder.
-#include "common.h"
+#include "ch/grunty/fireballbig.h"
 
-extern int D_80800680_chgruntyfireballbig[];
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern s32 D_808006C8_chgruntyfireballbig[];
-extern s32 D_808006E0_chgruntyfireballbig[];
-extern f32 time_getDelta(void);
-extern void func_80018820(s32, f32, f32);
-extern void func_800E15CC(s32, f32, f32);
-extern u8 D_8080070C_chgruntyfireballbig[];
-extern u8 D_808006F8_chgruntyfireballbig[];
-extern f32 func_80101068(void);
-extern void ml_vec3f_set_length(f32 *, f32);
-extern s32 _chlightfader_entrypoint_1(s32, f32, s32);
-extern s32 D_80800714_chgruntyfireballbig[];
-extern s32 D_80800724_chgruntyfireballbig[];
-extern f32 rand_fBounded(f32, f32);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern void func_800EEBF0(f32 *, f32 *, f32);
-extern s32 func_800BBCB8(f32 *, s32, f32, s32, void *);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern u8 D_80800754_chgruntyfireballbig[];
-extern u8 D_80800788_chgruntyfireballbig[];
-void func_8080034C_chgruntyfireballbig();
-void func_80800590_chgruntyfireballbig();
-void func_808004C4_chgruntyfireballbig();
+void func_8080034C_chgruntyfireballbig(Actor* actor);
+void func_808004C4_chgruntyfireballbig(Actor* actor);
+void func_80800590_chgruntyfireballbig(Actor* actor);
 
-int chgruntyfireballbig_entrypoint_0()
+void func_80800030_chgruntyfireballbig(Actor* actor);
+void func_8080000C_chgruntyfireballbig(Actor* actor);
+s32 func_808001B4_chgruntyfireballbig(Actor* actor, s32 arg1, s32 arg2);
+
+ActorData D_80800680_chgruntyfireballbig = {688, 1270, 0x6FB, 1, NULL, func_80800030_chgruntyfireballbig, func_80102EC0, func_8010A73C,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, func_80108ED0, 0, 0, func_8080000C_chgruntyfireballbig,
+    func_80107C2C, {{-32768, 2}}, func_808001B4_chgruntyfireballbig, 0, 0};
+u32 D_808006C8_chgruntyfireballbig = 0x13052E;
+s32 D_808006CC_chgruntyfireballbig[5] = {0x180001, 0x3E81F40, 0xE00D9, 0xF30166, 0};
+s32 D_808006E0_chgruntyfireballbig[2][3] = {{255, 96, 255}, {255, 255, 255}};
+s32 D_808006F8_chgruntyfireballbig = 0x130490;
+s32 D_808006FC_chgruntyfireballbig[4] = {0xD00F3, 0x10C0018, 0x103E8, 0x1F400000};
+f32 D_8080070C_chgruntyfireballbig = 3.5e+02f;
+s32 D_80800710_chgruntyfireballbig[1] = {0x44098000};
+s32 D_80800714_chgruntyfireballbig = 0x130491;
+s32 D_80800718_chgruntyfireballbig[3] = {0x180001, 0x3E81770, 0};
+s32 D_80800724_chgruntyfireballbig = 0x1D09E9;
+s32 D_80800728_chgruntyfireballbig[11] = {0x15000C, 0x990022, 0x1000100, 0x660066,
+    0x270064, 0x6400C8, 0xC8002B, 0x59008C, 0x2D00C8, 0x12C011A, 0};
+s32 D_80800754_chgruntyfireballbig = 0x1D09E9;
+s32 D_80800758_chgruntyfireballbig[12] = {0xE0032, 0x3C0015, 0x190099, 0x220100,
+    0x1000066, 0x660027, 0x640064, 0xC800C8, 0x2B0040, 0x59002D, 0xC8012C, 0};
+s32 D_80800788_chgruntyfireballbig = 0x1D09BC;
+s32 D_8080078C_chgruntyfireballbig[21] = {0x190001, 0x5001B, 0x1310242, 0x2D0009,
+    0xF000E, 0xA0014, 0x160600, 0x26FEF4, 0xFF26FF27, 0xE300CD, 0xF70022, 0x1CC0200,
+    0x400059, 0x150019, 0x99002B, 0x660080, 0x2F0017, 0x190019, 0, 0xEE, 0};
+
+ActorData* chgruntyfireballbig_entrypoint_0()
 {
-    return (int) &D_80800680_chgruntyfireballbig;
+    return &D_80800680_chgruntyfireballbig;
 }
 
-void func_8080000C_chgruntyfireballbig(s32 actor)
+void func_8080000C_chgruntyfireballbig(Actor* actor)
 {
-    s32 result;
-    *(s32 *) (actor + 0x24) = 0;
-    result = func_80109EEC(actor, 64);
+    actor->actorData[3] = 0;
+    func_80109EEC(actor, 0x40);
 }
 
-void func_80800030_chgruntyfireballbig(Actor *actor)
+void func_80800030_chgruntyfireballbig(Actor* actor)
 {
-    f32 dt;
-    _subaddieaudioloop_entrypoint_4(actor, actor->position, 1, &D_808006C8_chgruntyfireballbig);
-    switch (actor->unk70_10) {
-        case 1:
-            func_808004C4_chgruntyfireballbig(actor);
-            break;
-        case 2:
-            func_80800590_chgruntyfireballbig(actor);
-            if (func_8010B990(actor, 0x400007) & 0x20) {
-                func_80018820(0, 1.2f, 0.22f);
-                func_800E15CC(0, 24.0f, 0.84f);
-                func_8080034C_chgruntyfireballbig(actor);
-            } else
-                func_808004C4_chgruntyfireballbig(actor);
-            break;
-        case 3:
-            // falling: despawn at target height
-            dt =time_getDelta();
-            func_808004C4_chgruntyfireballbig(actor);
-            actor->position[1] -= *(f32 *) ((u8 *) actor + 0x20) * dt;
-            *(f32 *) ((u8 *) actor + 0x20) = 800.0f * dt + *(f32 *) ((u8 *) actor + 0x20);
-            if (actor->position[1] <= *(f32 *) ((u8 *) actor + 0x1C))
-                actor_mark_delete(actor);
-    }
-    if (*(s32 *) ((u8 *) actor + 0x24)) {
-        func_800C8CB8(*(s32 *) ((u8 *) actor + 0x24), actor->position);
-        func_800C8E84(*(s32 *) ((u8 *) actor + 0x24),
-                      (u8 *) &D_808006E0_chgruntyfireballbig + func_8001210C(1) * 12);
-    }
-}
+    f32 sp2C;
 
-int func_808001B4_chgruntyfireballbig(Actor *actor, s32 msg, s32 arg)
-{
-    f32 player_pos[3];
-    s32 light;
-    switch (msg) {
-        case 0xA:
-            actor->unk6C_0 = (arg >> 16) & 0x1FF;
-            *(f32 *) actor->actorData = func_80101068();
-            actor_enableCollision(actor);
-            func_80101FDC(actor, 2);
-            character_getCoords(actor->unk6C_0, player_pos);
-            player_pos[1] += 50.0f;
-            ml_getdiff_vec3f((f32 *) ((u8 *) actor + 0x28), player_pos, actor->position);
-            ml_vec3f_set_length((f32 *) ((u8 *) actor + 0x28), (f32) (arg & 0xFFFF));
-            _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                             D_808006F8_chgruntyfireballbig);
-            return 1;
-        case 0x40:
+    _subaddieaudioloop_entrypoint_4(actor, actor->position, 1U, &D_808006C8_chgruntyfireballbig);
+    switch (actor->unk70_10)
+    {
+    case 1:
+        func_808004C4_chgruntyfireballbig(actor);
+        break;
+    case 2:
+        func_80800590_chgruntyfireballbig(actor);
+        if (func_8010B990(actor, 0x400007) & 0x20)
+        {
+            func_80018820(0, 1.2f, 0.22f);
+            func_800E15CC(0, 24.0f, 0.84f);
             func_8080034C_chgruntyfireballbig(actor);
-            return 1;
-        case 0x95:
-            actor->actorData[3] = func_800C8A98();
-            func_800C8CB8(actor->actorData[3], actor->position);
-            func_800C8D4C(actor->actorData[3], D_8080070C_chgruntyfireballbig);
-            return 1;
-        case 0x9B:
-            // drop to a height and despawn
-            func_80101FDC(actor, 3);
-            ((f32 *) actor->actorData)[1] = arg;
-            ((f32 *) actor->actorData)[2] = -150.0f;
-            light = actor->actorData[3];
-            if (light) {
-                actor->actorData[3] = _chlightfader_entrypoint_1(light, 1.5f, 2);
-            }
-            break;
-        default:
-            return 0;
+        }
+        else
+        {
+            func_808004C4_chgruntyfireballbig(actor);
+        }
+        break;
+    case 3:
+        sp2C = time_getDelta();
+        func_808004C4_chgruntyfireballbig(actor);
+        actor->position[1] -= ((f32*)actor->actorData)[2] * sp2C;
+        ((f32*)actor->actorData)[2] = ((f32*)actor->actorData)[2] + (800.0f * sp2C);
+        if (actor->position[1] <= ((f32*)actor->actorData)[1])
+        {
+            actor_mark_delete(actor);
+        }
+        break;
+    }
+    if (((s32*)actor->actorData)[3] != 0)
+    {
+        func_800C8CB8(((s32*)actor->actorData)[3], actor->position);
+        func_800C8E84(((s32*)actor->actorData)[3], D_808006E0_chgruntyfireballbig[func_8001210C(1)]);
+    }
+}
+
+s32 func_808001B4_chgruntyfireballbig(Actor* actor, s32 arg1, s32 arg2)
+{
+    f32 sp34[3];
+    u32* temp_a0;
+
+    switch (arg1)
+    {
+    case 0xA:
+        actor->unk6C_0 = (arg2 >> 0x10) & 0xFFFF;
+        ((f32*)actor->actorData)[0] = func_80101068();
+        actor_enableCollision(actor);
+        func_80101FDC(actor, 2U);
+        character_getCoords(actor->unk6C_0, sp34);
+        temp_a0 = &actor->actorData[4];
+        sp34[1] += 50.0f;
+        ml_getdiff_vec3f((f32*)temp_a0, sp34, actor->position);
+        ml_vec3f_set_length((f32*)temp_a0, (f32)(arg2 & 0xFFFF));
+        _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_808006F8_chgruntyfireballbig);
+        break;
+    case 0x40:
+        func_8080034C_chgruntyfireballbig(actor);
+        break;
+    case EVENT_95_ACTOR_SPAWNED:
+        actor->actorData[3] = func_800C8A98();
+        func_800C8CB8(actor->actorData[3], actor->position);
+        func_800C8D4C(actor->actorData[3], &D_8080070C_chgruntyfireballbig);
+        break;
+    case 0x9B:
+        func_80101FDC(actor, 3U);
+        ((f32*)actor->actorData)[1] = arg2;
+        ((f32*)actor->actorData)[2] = -150.0f;
+        if (((s32*)actor->actorData)[3] != 0)
+        {
+            actor->actorData[3] = _chlightfader_entrypoint_1(((s32*)actor->actorData)[3], 1.5f, 2);
+        }
+        break;
+    default:
+        return 0;
     }
     return 1;
 }
 
-void func_8080034C_chgruntyfireballbig(actor) Actor *actor;
+void func_8080034C_chgruntyfireballbig(Actor* actor)
 {
-    f32 pos[3];
-    f32 offset[3];
-    s32 emitter;
-    s32 i;
+    f32 sp7C[3];
+    f32 sp70[3];
+    s32 temp_s5;
+    s32 var_s1;
     actor_disableCollision(actor);
     _subaddieaudioquick_entrypoint_2(actor, actor->position, &D_80800714_chgruntyfireballbig);
-    ml_vec3f_copy(pos, actor->position);
-    pos[1] += -10.0f;
-    emitter = func_800B53A4(10);
-    for (i = 0; i < 10; i++) {
-        ml_vec3f_getVecFromYaw(offset, i * 36.0f, rand_fBounded(60.0f, 80.0f));
-        ml_vec3f_add(offset, actor->position);
-        func_800BABB8(emitter, offset, pos, 1.0f, &D_80800724_chgruntyfireballbig);
+    ml_vec3f_copy(sp7C, actor->position);
+    sp7C[1] += -10.0f;
+    temp_s5 = func_800B53A4(0xA);
+    for (var_s1 = 0; var_s1 < 0xA; var_s1++)
+    {
+        ml_vec3f_getVecFromYaw(sp70, (f32)var_s1 * 36.0f, rand_fBounded(60.0f, 80.0f));
+        ml_vec3f_add(sp70, actor->position);
+        func_800BABB8(temp_s5, sp70, sp7C, 1.0f, &D_80800724_chgruntyfireballbig);
     }
-    if (*(s32 *) ((u8 *) actor + 0x24))
-        *(s32 *) ((u8 *) actor + 0x24) =
-            _chlightfader_entrypoint_1(*(s32 *) ((u8 *) actor + 0x24), 1.5f, 2);
+
+    if (((s32*)actor->actorData)[3])
+    {
+        ((s32*)actor->actorData)[3] = _chlightfader_entrypoint_1(((s32*)actor->actorData)[3], 1.5f, 2);
+    }
     actor_mark_delete(actor);
 }
 
-void func_808004C4_chgruntyfireballbig(actor) Actor *actor;
+void func_808004C4_chgruntyfireballbig(Actor* actor)
 {
-    f32 dir[3];
+    f32 sp2C[3];
 
-    func_800BBCB8(actor->position, (s32) actor->position, actor->scale * 1.2f, 1,
-                  D_80800788_chgruntyfireballbig);
-    ml_vec3f_copy(dir, (f32 *) &actor->actorData[4]);
-    ml_vec3f_set_length(dir, 100.0f);
-    ml_vec3f_apply_scale(dir, -1.0f);
-    ml_vec3f_add(dir, actor->position);
-    func_800BBCB8(dir, (s32) actor->position, actor->scale * 0.8f, 1,
-                  D_80800754_chgruntyfireballbig);
+    func_800BBCB8(actor->position, actor->position, actor->scale * 1.2f, 1, &D_80800788_chgruntyfireballbig);
+    ml_vec3f_copy(sp2C, &actor->actorData[4]);
+    ml_vec3f_set_length(sp2C, 100.0f);
+    ml_vec3f_apply_scale(sp2C, -1.0f);
+    ml_vec3f_add(sp2C, actor->position);
+    func_800BBCB8(sp2C, actor->position, actor->scale * 0.8f, 1, &D_80800754_chgruntyfireballbig);
 }
 
-void func_80800590_chgruntyfireballbig(actor) Actor *actor;
+void func_80800590_chgruntyfireballbig(Actor* actor)
 {
-    f32 target[3];
-    f32 steer[2];
-    f32 speed;
+    f32 sp3C[3];
+    f32 sp34[2];
+    s32 pad;
 
-    // home in on the player until within the launch radius
-    if (!actor->unk64_20 &&func_800F6438(actor->unk6C_0)) {
-        character_getCoords(actor->unk6C_0, target);
-        target[1] += 50.0f;
-        if (ml_vec3f_distance_sq(actor->position, target) <
-            ((f32 *) actor->actorData)[0] * ((f32 *) actor->actorData)[0]) {
+    if (!(actor->unk64_20) && (func_800F6438(actor->unk6C_0) != 0))
+    {
+        character_getCoords(actor->unk6C_0, sp3C);
+        sp3C[1] += 50.0f;
+        if (ml_vec3f_distance_sq(actor->position, sp3C) < (((f32*)actor->actorData)[0] * ((f32*)actor->actorData)[0]))
+        {
             actor->unk64_20 = 1;
-        } else {
-            func_800F18FC(actor->position, target, steer);
-            speed = ml_vec3f_magnitude((f32 *) &actor->actorData[4]);
-            func_800EEBF0((f32 *) &actor->actorData[4], steer, speed);
+            return;
         }
+        func_800F18FC(actor->position, sp3C, sp34);
+        func_800EEBF0(&actor->actorData[4], sp34, ml_vec3f_magnitude(&actor->actorData[4]));
     }
 }
-
-// TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file, and IDO schedules them differently otherwise.
-extern void func_80102EC0();
-extern void func_8010A73C();
-extern void func_80108ED0();
-extern void func_80107C2C();
-int D_80800680_chgruntyfireballbig[18] = {0x2B004F6,
-                                          0x6FB0001,
-                                          0x0,
-                                          (u32) func_80800030_chgruntyfireballbig,
-                                          (u32) func_80102EC0,
-                                          (u32) func_8010A73C,
-                                          0x0,
-                                          0x0,
-                                          0x0,
-                                          0x4,
-                                          0x0,
-                                          (u32) func_80108ED0,
-                                          0x0,
-                                          (u32) func_8080000C_chgruntyfireballbig,
-                                          (u32) func_80107C2C,
-                                          -0x7FFFFFFE,
-                                          (u32) func_808001B4_chgruntyfireballbig,
-                                          0x0};
-s32 D_808006C8_chgruntyfireballbig[6] = {0x13052E, 0x180001, 0x3E81F40, 0xE00D9, 0xF30166, 0x0};
-s32 D_808006E0_chgruntyfireballbig[6] = {0xFF, 0x60, 0xFF, 0xFF, 0xFF, 0xFF};
-u8 D_808006F8_chgruntyfireballbig[20] = {0x0, 0x13, 0x4, 0x90, 0x0, 0xD,  0x0,  0xF3, 0x1, 0xC,
-                                         0x0, 0x18, 0x0, 0x1,  0x3, 0xE8, 0x1F, 0x40, 0x0, 0x0};
-u8 D_8080070C_chgruntyfireballbig[8] = {0x43, 0xAF, 0x0, 0x0, 0x44, 0x9, 0x80, 0x0};
-s32 D_80800714_chgruntyfireballbig[4] = {0x130491, 0x180001, 0x3E81770, 0x0};
-s32 D_80800724_chgruntyfireballbig[12] = {0x1D09E9, 0x15000C, 0x990022,  0x1000100,
-                                          0x660066, 0x270064, 0x6400C8,  0xC8002B,
-                                          0x59008C, 0x2D00C8, 0x12C011A, 0x0};
-u8 D_80800754_chgruntyfireballbig[52] = {
-    0x0,  0x1D, 0x9,  0xE9, 0x0,  0xE,  0x0,  0x32, 0x0,  0x3C, 0x0,  0x15, 0x0,
-    0x19, 0x0,  0x99, 0x0,  0x22, 0x1,  0x0,  0x1,  0x0,  0x0,  0x66, 0x0,  0x66,
-    0x0,  0x27, 0x0,  0x64, 0x0,  0x64, 0x0,  0xC8, 0x0,  0xC8, 0x0,  0x2B, 0x0,
-    0x40, 0x0,  0x59, 0x0,  0x2D, 0x0,  0xC8, 0x1,  0x2C, 0x0,  0x0,  0x0,  0x0};
-u8 D_80800788_chgruntyfireballbig[88] = {
-    0x0,  0x1D, 0x9,  0xBC, 0x0,  0x19, 0x0,  0x1,  0x0,  0x5,  0x0,  0x1B, 0x1,  0x31, 0x2,
-    0x42, 0x0,  0x2D, 0x0,  0x9,  0x0,  0xF,  0x0,  0xE,  0x0,  0xA,  0x0,  0x14, 0x0,  0x16,
-    0x6,  0x0,  0x0,  0x26, 0xFE, 0xF4, 0xFF, 0x26, 0xFF, 0x27, 0x0,  0xE3, 0x0,  0xCD, 0x0,
-    0xF7, 0x0,  0x22, 0x1,  0xCC, 0x2,  0x0,  0x0,  0x40, 0x0,  0x59, 0x0,  0x15, 0x0,  0x19,
-    0x0,  0x99, 0x0,  0x2B, 0x0,  0x66, 0x0,  0x80, 0x0,  0x2F, 0x0,  0x17, 0x0,  0x19, 0x0,
-    0x19, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0xEE, 0x0,  0x0,  0x0,  0x0};

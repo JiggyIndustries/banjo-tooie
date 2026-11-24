@@ -1,174 +1,179 @@
-// Probably the outside of the Jolly Roger's Lagoon UFO: once the inside is repaired and the player
-// stands in its trigger in first person, a camera sequence plays and the UFO leaves the lagoon.
-#include "common.h"
+#include "ch/lagoon/ufoext.h"
 
-extern void func_8010D5DC(void);
-extern void func_800F4AC0(s32, f32 *, f32);
-extern int D_80800558_chlagoonufoext[];
-extern u8 D_80800500_chlagoonufoext[];
-extern u8 D_80800510_chlagoonufoext[];
-extern u8 D_80800524_chlagoonufoext[];
-extern u8 D_808005A0_chlagoonufoext[];
-extern void func_800DF428(f32);
-extern void func_801015D0(Actor *, void *);
-void func_808002A4_chlagoonufoext();
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    s32 unkC;
+    s32 unk10;
+    f32 unk14;
+    f32 unk18;
+    u8 unk1C;
+    u8 unk1D;
+    u8 unk1E;
+    u8 unk1F;
+}UFOActorData;
+#define UFO_DATA(arg0) ((UFOActorData*)(arg0->actorData))
+void func_808002A4_chlagoonufoext(Actor*);
 
-// Actor message handler.
-int func_80800000_chlagoonufoext(Actor *actor, s32 msg, s32 arg)
+void func_8080032C_chlagoonufoext(Actor* arg0);
+void func_8080047C_chlagoonufoext(Actor* arg0, s32 arg1);
+void func_80800168_chlagoonufoext(Actor* arg0);
+void func_808001D8_chlagoonufoext(Actor* arg0);
+s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2);
+
+s32 D_80800500_chlagoonufoext = 0x1305F0;
+s32 D_80800504_chlagoonufoext[3] = {0x164650, 0x12710, 0x3A980000};
+u32 D_80800510_chlagoonufoext = 0x1304DF;
+s32 D_80800514_chlagoonufoext[4] = {0x162EE0, 0x1B0102, 0x12710, 0x3A980000};
+u32 D_80800524_chlagoonufoext = 0x1304B5;
+s32 D_80800528_chlagoonufoext[4] = {0xA00D9, 0x1661A8, 0x12710, 0x3A980000};
+u32 D_80800538_chlagoonufoext[8] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x41F00000, 0x1CD0000};
+ActorData D_80800558_chlagoonufoext = {344, 450, 0x6FC, 1, D_80800538_chlagoonufoext, func_8080032C_chlagoonufoext, func_80102EC0,
+    func_8080047C_chlagoonufoext, 0, 0, 0.0f, 0, 0, {{0, 5126}}, func_80800168_chlagoonufoext,
+    NULL, 0x18, 0, func_808001D8_chlagoonufoext, func_80107C2C, {{-32768, 1026}},
+    func_80800000_chlagoonufoext, 0, 0};
+u32 D_808005A0_chlagoonufoext = 0x3F07AE14;
+s32 D_808005A4_chlagoonufoext[7] = {0x3F333333, 0x3F47AE14, 0x3F5EB852, 0xBF800000, 0, 0, 0};
+
+s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2)
 {
-    s32 handle;
+    u32 temp_v0;
 
-    switch (msg) {
-        case 0xB:
-            if (arg == 0x32) {
-                flag_setValueTrue(0xB6);
-                _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));
-                if (_gclevel_entrypoint_3(0x17))
-                    _glcutDll_entrypoint_6(0x128, 0x4A);
-                return 4;
+    switch (arg1)
+    {
+    case 0xB:
+        if (arg2 == 0x32)
+        {
+            flag_setValueTrue(FLAG_0B6_PROGRESS_JRL_UFO_LEFT_JRL);
+            _susubgame_entrypoint_4(arg0, actor_getAdditionalMem(arg0, 0U));
+            if (_gclevel_entrypoint_3(0x17) != 0)
+            {
+                _glcutDll_entrypoint_6(0x128, 0x4A);
             }
-            return 3;
-        case 0x32:
-            func_808002A4_chlagoonufoext(actor);
+            return 4;
+        }
+        return 3;
+    case 0x32:
+        func_808002A4_chlagoonufoext(arg0);
+        return 1;
+    case EVENT_95_ACTOR_SPAWNED:
+        if ((flag_getValue(FLAG3_9F0_UNK) != 0) && (activePlayer_includedInTransformMask(ALLOW_BK) != 0) && (func_800EA090() == 9))
+        {
+            temp_v0 = character_getActiveIndex();
+            func_800F608C(temp_v0, 1);
+            func_800F497C(temp_v0);
+            func_800F49D4(temp_v0, func_8010D5DC, arg0->unk0);
+            func_800F4AC0(temp_v0, &arg0->actorData[4], 300.0f);
+            _susubgame_entrypoint_6(arg0, actor_getAdditionalMem(arg0, 0U), 0x42, 0x60, 0);
+            func_80102424(arg0, 2);
             return 1;
-        case 0x95:
-            if (flag_getValue(0x9F0) && activePlayer_includedInTransformMask(1) && func_800EA090() == 9) {
-                handle = character_getActiveIndex();
-                func_800F608C(handle, 1);
-                func_800F497C(handle);
-                func_800F49D4(handle, func_8010D5DC, actor->unk0);
-                func_800F4AC0(handle, (f32 *) ((u8 *) actor + 0x28), 300.0f);
-                _susubgame_entrypoint_6(actor, actor_getAdditionalMem(actor, 0), 0x42, 0x60, 0);
-                func_80102424(actor, 2);
-            }
-            break;
-        default:
-            return 0;
+        }
+        break;
+    default:
+        return 0;
     }
     return 1;
 }
 
-void func_80800168_chlagoonufoext(u8 *actor)
-{
-    actor[0x34] = _subaddieaudioloop_entrypoint_3(actor[0x34]);
-    if (_susubgame_entrypoint_2(actor, actor_getAdditionalMem(actor, 0)) != 0) {
-        _susubgame_entrypoint_4(actor, actor_getAdditionalMem(actor, 0));
+void func_80800168_chlagoonufoext(Actor* arg0) {
+    UFO_DATA(arg0)->unk1C = _subaddieaudioloop_entrypoint_3(UFO_DATA(arg0)->unk1C);
+    if (_susubgame_entrypoint_2(arg0, actor_getAdditionalMem(arg0, 0U)) != 0)
+    {
+        _susubgame_entrypoint_4(arg0, actor_getAdditionalMem(arg0, 0U));
     }
 }
 
-int chlagoonufoext_entrypoint_0()
+ActorData* chlagoonufoext_entrypoint_0(void)
 {
-    return (int) &D_80800558_chlagoonufoext;
+    return &D_80800558_chlagoonufoext;
 }
 
-void func_808001D8_chlagoonufoext(u8 *actor)
+void func_808001D8_chlagoonufoext(Actor* arg0)
 {
-    s8 _sfpad[16];
-    u8 *new_var;
-    s32 marker;
-    s32 sound;
+    s32 temp3;
+    s32 temp2;
+    s32 temp_a0;
+    f32 sp28[3];
 
-    *(s32 *) (actor + 0x24) = func_800CBDD4(actor + 4, 0x64, 6);
-    if (flag_getValue(0xB6) != 0) {
-        sound = *(s32 *) (actor + 0x24);
-        if (sound != -1) {
-            func_800CBB80(sound, 0);
+    arg0->actorData[3] = func_800CBDD4(arg0->position, 0x64, 6);
+    if (flag_getValue(0xB6) != 0)
+    {
+        temp_a0 = arg0->actorData[3];
+        if (temp_a0 != -1)
+        {
+            func_800CBB80(temp_a0, 0);
         }
-        actor_mark_delete(actor);
-    } else {
-        ((Actor *) actor)->unk6C_0 = _subaddiesect_entrypoint_1(actor);
+        actor_mark_delete(arg0);
     }
-    if (_subaddiemarker_entrypoint_0(actor, 0x1C0, &marker, 1) != 0) {
-        ml_vec3f_copy(actor + 0x28, &marker);
+    else
+    {
+        arg0->unk6C_0 = _subaddiesect_entrypoint_1(arg0);
     }
-    _susubgame_entrypoint_0(actor, actor_getAdditionalMem(actor, 0), 0);
+    if (_subaddiemarker_entrypoint_0(arg0, 0x1C0, sp28, 1) != 0)
+    {
+        ml_vec3f_copy((f32*)&arg0->actorData[4], sp28);
+    }
+    _susubgame_entrypoint_0(arg0, actor_getAdditionalMem(arg0, 0), 0);
 }
 
-void func_808002A4_chlagoonufoext(actor) s32 *actor;
+void func_808002A4_chlagoonufoext(Actor* arg0)
 {
-    func_80101FDC(actor, 3);
-    func_80101D4C(actor);
-    collectable_spawnItem(0x28, 1, 0, 3, 0);
-    _susubgame_entrypoint_6(actor, actor_getAdditionalMem(actor, 0), 0x32, 0x30, 0);
-    _subaddiedialog_entrypoint_11(*actor, 0x1047, 0x40, actor + 1, 0);
+    func_80101FDC(arg0, 3U);
+    func_80101D4C(arg0);
+    collectable_spawnItem(JRL_UFO, 1U, NULL, 3U, NULL);
+    _susubgame_entrypoint_6(arg0, actor_getAdditionalMem(arg0, 0U), 0x32, 0x30, 0);
+    _subaddiedialog_entrypoint_11(arg0->unk0, 0x1047U, 0x40U, arg0->position, 0U);
 }
 
-void func_8080032C_chlagoonufoext(u8 *actor)
+void func_8080032C_chlagoonufoext(Actor* arg0)
 {
-    s32 active;
+    s32 sp34;
 
-switch ((u32) *(u16 *) (actor + 0x72) >> 0xA) {
+    switch (arg0->unk70_10)
+    {
     case 1:
-        if (_subaddiesect_entrypoint_0(actor, *(s32 *) (actor + 0x6C) & 0x1FF, 4) == 0) {
+        if (_subaddiesect_entrypoint_0(arg0, arg0->unk6C_0, 4) == 0)
+        {
         }
         return;
     case 3:
-        active = 0;
-        if (func_80101E14(actor, 0x3EFAE148) != 0) {
-            actor[0x73] &= 0xFFFE;
+        sp34 = 0;
+        if (func_80101E14(arg0, 0.49f) != 0)
+        {
+            arg0->unk70_0 = 0;
         }
-        if (func_80102320(actor, 0x3F07AE14, 0x3F333333) != 0) {
-            active = 1;
-        } else {
-            _subaddieaudioloop_entrypoint_4(actor, actor + 0x18, 1, D_80800510_chlagoonufoext);
+        if (func_80102320(arg0, 0.53f, 0.7f) != 0)
+        {
+            sp34 = 1;
         }
-        actor[0x34] = _subaddieaudioloop_entrypoint_7(actor[0x34], actor + 0x18, active,
-                                                        D_80800500_chlagoonufoext,
-                                                        *(s32 *) (actor + 0x70) & 1);
-        _subaddieaudioquick_entrypoint_4(actor, actor + 0x18, D_80800524_chlagoonufoext,
-                                         D_808005A0_chlagoonufoext);
-        if (flag_getValue(0xB6) != 0) {
-            if (*(s32 *) (actor + 0x24) != -1) {
-                func_800CBB80(*(s32 *) (actor + 0x24), 0);
+        else
+        {
+            _subaddieaudioloop_entrypoint_4(arg0, &UFO_DATA(arg0)->unk0, 1, &D_80800510_chlagoonufoext);
+        }
+        UFO_DATA(arg0)->unk1C = _subaddieaudioloop_entrypoint_7(UFO_DATA(arg0)->unk1C, arg0->actorData, sp34, &D_80800500_chlagoonufoext, arg0->unk70_0);
+        _subaddieaudioquick_entrypoint_4(arg0, &UFO_DATA(arg0)->unk0, &D_80800524_chlagoonufoext, &D_808005A0_chlagoonufoext);
+        if (flag_getValue(FLAG_0B6_PROGRESS_JRL_UFO_LEFT_JRL) != 0)
+        {
+            if (UFO_DATA(arg0)->unkC != -1U)
+            {
+                func_800CBB80(UFO_DATA(arg0)->unkC, 0);
             }
-            actor_mark_delete(actor);
+            actor_mark_delete(arg0);
         }
+        break;
+    }
 }
 
-}
-
-void func_8080047C_chlagoonufoext(Actor *actor, void *param_1)
-{
-    if (actor->unk70_10 != 3) {
+void func_8080047C_chlagoonufoext(Actor* arg0, s32 arg1) {
+    if ((arg0->unk70_10) != 3)
+    {
         func_800DF428(9000.0f);
-    } else {
-
-func_800DF440(0);
+    }
+    else
+    {
+        func_800DF440(0);
+    }
+    func_80101808(arg0, &func_801015D0);
+    _subaddieskeleton_entrypoint_3(arg0->unk0, 4, &arg0->actorData[0]);
 }
-func_80101808(actor, func_801015D0);
-_subaddieskeleton_entrypoint_3(actor->unk0, 4, actor->actorData);
-}
-
-// TU-NOTE: .data of this overlay is defined here in C (values from the ROM). Its tables hold
-// pointers to functions of this file; IDO schedules some of these functions differently unless
-// the tables are in the same unit. D_80800558_chlagoonufoext is declared int[] to match the object.
-extern void func_80102EC0();
-extern void func_80107C2C();
-u8 D_80800500_chlagoonufoext[16] = {0x0, 0x13, 0x5,  0xF0, 0x0,  0x16, 0x46, 0x50,
-                                    0x0, 0x1,  0x27, 0x10, 0x3A, 0x98, 0x0,  0x0};
-u8 D_80800510_chlagoonufoext[20] = {0x0, 0x13, 0x4, 0xDF, 0x0,  0x16, 0x2E, 0xE0, 0x0, 0x1B,
-                                    0x1, 0x2,  0x0, 0x1,  0x27, 0x10, 0x3A, 0x98, 0x0, 0x0};
-u8 D_80800524_chlagoonufoext[20] = {0x0,  0x13, 0x4, 0xB5, 0x0,  0xA,  0x0,  0xD9, 0x0, 0x16,
-                                    0x61, 0xA8, 0x0, 0x1,  0x27, 0x10, 0x3A, 0x98, 0x0, 0x0};
-u32 D_80800538_chlagoonufoext[8] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x41F00000, 0x1CD0000};
-int D_80800558_chlagoonufoext[18] = {0x15801C2,
-                                     0x6FC0001,
-                                     (u32) &D_80800538_chlagoonufoext,
-                                     (u32) func_8080032C_chlagoonufoext,
-                                     (u32) func_80102EC0,
-                                     (u32) func_8080047C_chlagoonufoext,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x1406,
-                                     (u32) func_80800168_chlagoonufoext,
-                                     0x0,
-                                     0x180000,
-                                     (u32) func_808001D8_chlagoonufoext,
-                                     (u32) func_80107C2C,
-                                     -0x7FFFFBFE,
-                                     (u32) func_80800000_chlagoonufoext,
-                                     0x0};
-u8 D_808005A0_chlagoonufoext[32] = {
-    0x3F, 0x7,  0xAE, 0x14, 0x3F, 0x33, 0x33, 0x33, 0x3F, 0x47, 0xAE, 0x14, 0x3F, 0x5E, 0xB8, 0x52,
-    0xBF, 0x80, 0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0};

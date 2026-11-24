@@ -1,5 +1,3 @@
-// Keep-out volume (sphere, cylinder or box) around an NPC: pushes out players and the camera
-// and deflects eggs and projectiles that enter it.
 #include "common.h"
 
 extern s32 func_800F4F34(s32, f32 *, f32, f32);
@@ -286,7 +284,7 @@ int func_80800940_sudeflect(f32 *center, f32 y_offset, f32 radius)
         while (item < item_end) {
             if (item->flags & 1) {
                 marker = item->marker;
-                if ((marker->unk24 >> 22) == 0x27A) {
+                if (((*(u32 *)((u8 *)(marker) + 0x24)) >> 22) == 0x27A) {
                     actor = func_80106790(marker);
                     if (!actor->unk64_17 &&
                         func_800F0008(sphere, radius, actor->position, 40.0f)) {
@@ -319,7 +317,7 @@ int func_80800A98_sudeflect(void *center, f32 y_max, f32 y_min, f32 radius)
         for (; item < item_end; item++) {
             if (item->flags & 1) {
                 marker = item->marker;
-                if (marker->unk24 >> 22 == 0x27A) {
+                if ((*(u32 *)((u8 *)(marker) + 0x24)) >> 22 == 0x27A) {
                     actor = func_80106790(marker);
                     if (!actor->unk64_17 &&
                         func_80800E44_sudeflect(center, y_max, y_min, radius,
@@ -385,7 +383,7 @@ f32 *box_max;
         item = (DeflectRecord32 *) func_800E9E88(*cube);
         item_end = (DeflectRecord32 *) func_800E9EB4(*cube);
         for (; item < item_end; item++) {
-            if ((item->flags & 1) && item->marker->unk24 >> 22 == 0x27A) {
+            if ((item->flags & 1) && (*(u32 *)((u8 *)(item->marker) + 0x24)) >> 22 == 0x27A) {
                 actor = func_80106790(item->marker);
                 if (!actor->unk64_17 &&
                     func_80800ECC_sudeflect(box_min, box_max, actor->position, 40.0f)) {

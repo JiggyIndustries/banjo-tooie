@@ -1,28 +1,46 @@
-// Most likely the Game Select front-end (file select / main menu): a table-driven menu state
-// machine with slot objects, cursor, info panels, options and camera rig, plus the multiplayer
-// tournament scoreboard actor (entrypoint_6).
-#include "common.h"
-#include "types.h"
+#include "ch/gameselect.h"
+
+extern s32 D_8011A3F0;
+
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
+    f32 unk14;
+    f32 unk18;
+    f32 unk1C;
+}GameSelectActorData;
+
+#define GAMESELECT_DATA(arg0) ((GameSelectActorData*)(arg0->actorData))
+
+typedef struct
+{
+    u8 unk0[0xD0];
+} GameSelectStruct;
+
+typedef struct {
+
+    void (*unk0)(void);
+    u8 unk4[0x30];
+}unkD_80807DFC_GAMESELECT;
+
+void func_80803638_chgameselect();
+void func_808036D8_chgameselect();
+void func_80803C80_chgameselect();
+
 #include "macros.h"
 
 #define OD(n) (((f32 *) param_0->actorData)[n])
-extern void ml_vec3f_subtract(f32 *, f32 *);
 extern s32 func_800AA194(void);
 extern void _sumultiscore_entrypoint_1(s32 *, s32 *, s32);
 extern void func_800AA220(s32, s32);
 extern void _gczoombox_entrypoint_27(s32, void *);
-extern int func_80101E4C(Actor *, void *);
-extern s32 timer_reachedZero(f32 *);
-extern s32 func_80016B30(s32, s32);
-extern s32 func_800AA0D0(void);
-extern void func_8010114C(Unk80132ED0 *, s32, s32);
-extern void actor_mark_delete(Actor *);
-extern void func_800E39A8(f32 *, f32 *);
-extern void func_80102EC0(), func_80107C2C(), func_80800D74_chgameselect();
 typedef struct {
     s32 (*local_3)(Actor *);
     void (*local_4)(Actor *);
-    void *unk8;
+    s32 (*unk8)(Actor *, s32, s32 *);
     void *unkC;
     void *unk10;
     void *unk14;
@@ -34,63 +52,25 @@ typedef struct {
     s32 local_1;
     s32 local_2;
 } GameSelectCallback61;
-extern GameSelectCallback61 D_80807DD0_chgameselect[];
 typedef struct {
     s16 sound;
     s16 unused;
 } GameSelectSound;
-extern GameSelectSound D_80807DB0_chgameselect[];
 extern void _gcstatusDll_entrypoint_6();
 extern void _gczoombox_entrypoint_18();
 extern void _gczoombox_entrypoint_16();
 extern void _gczoombox_entrypoint_9();
 extern void _gczoombox_entrypoint_11();
-extern void _cadbfunc_entrypoint_0(f32 *);
-extern void _cadbfunc_entrypoint_2(f32 *);
 extern void _gcfrontend_entrypoint_7(void);
 extern void _gcfrontend_entrypoint_8(void);
-extern void _gcnewoption_entrypoint_10();
 extern s32 _gcnewoption_entrypoint_20(s32, s32);
-extern void _gcnewoption_entrypoint_35(void);
-extern void _gcnewoption_entrypoint_36();
-extern int _gcnewoption_entrypoint_37(int, int);
-extern void _gcnewoption_entrypoint_4();
-extern void _gcnewoption_entrypoint_40(s32, s32, s32, s32, f32, f32);
-extern void _gcnewoption_entrypoint_42(s32, f32);
-extern void _gcnewoption_entrypoint_8();
-extern s32 _gcstatusDll_entrypoint_10(void);
 extern void _gczoombox_entrypoint_26(void *, s32, f32, f32, s32);
 extern void _gczoombox_entrypoint_32(void *);
 extern int _gczoombox_entrypoint_8();
-extern void *_gldbstring_entrypoint_0();
-extern u8 *_gldbstring_entrypoint_1();
-extern void _gldbstring_entrypoint_2();
-extern void func_80016BDC(s32);
-extern void func_800A5800(s32);
 extern void func_800AA16C(void);
 extern void func_800AA1A0(void);
-extern void func_800C9DAC(f32, void (*)(void));
-extern void func_800C9E20(f32, u32 *, u32, u32);
 extern void func_800C9F48(f32, void *, s32);
-extern f32 time_getDelta(void);
-extern void func_800E3980(f32 *);
-extern void func_800E39D8(f32 *, f32 *);
-extern void ml_vec3f_scaled_sum(f32 *, f32 *, f32 *, f32);
-extern f32 ml_vec3f_dot_product(f32 *, f32 *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
 extern void func_800F16AC(f32 *, f32 *, f32 *, f32);
-extern void *func_80100074(Actor *, s32, s32);
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern int event_sendToActorsOfType(s32, s32, s32);
-extern Actor *func_80106790();
-extern void heap_free();
-extern int D_80807FD8_chgameselect[];
-extern s32 D_8011A3F0;
-extern Actor *func_80108528(s32, void *, s32, Actor **);
-typedef struct {
-    void *unk50;
-} ActorLocal_CC_5B90;
 typedef struct {
     u8 pad_0[0x18];
     s32 local_0;
@@ -100,12 +80,6 @@ typedef struct {
     Unk80132ED0 *local_4;
     s32 local_5;
 } GameSelectActor1838;
-typedef struct Mass44MenuCallback {
-    s32 (*local_0)(Actor *, s32, s32 *);
-    u8 pad_0[0x30];
-} Mass44MenuCallback;
-extern Mass44MenuCallback D_80807DD8_chgameselect[];
-extern s16 D_80807DB2_chgameselect[][2];
 typedef struct {
     s32 (*local_0)(Actor *, s32, s32);
     u8 pad_0[0x30];
@@ -126,9 +100,7 @@ typedef struct {
     u8 unused[48];
 } GameSelectUpdateRecord;
 extern GameSelectUpdateRecord D_80807DEC_chgameselect[];
-extern u8 D_80807DFC_chgameselect[];
 extern u8 D_80807E00_chgameselect[];
-extern int D_80808038_chgameselect[];
 typedef struct {
     u8 data[12];
 } GsEntry12;
@@ -143,14 +115,12 @@ typedef struct {
     u16 unk6E_9 : 7;
     u16 unk6E_0 : 9;
 } GsBits6E;
-extern void func_80101038();
 typedef struct {
     u8 pad0[0x65];
     u8 unk65_5 : 3;
     u8 unk65_4 : 1;
     u8 unk65_0 : 4;
 } GameSelectActor;
-extern void *D_808080C8_chgameselect;
 typedef struct {
     u16 unk0;
     s16 unk2;
@@ -159,14 +129,12 @@ typedef struct {
     s16 unk0;
     u16 unk2;
 } GameSelectPair2;
-extern GameSelectPair D_808080A8_chgameselect[];
 extern GameSelectPair2 D_808080AA_chgameselect[];
 typedef struct {
     u8 pad[0x7A];
     u16 top : 2;
     u16 rest : 14;
 } GameSelectTop;
-extern void func_800DF7E8(u8);
 typedef struct {
     u8 pad_0[0x18];
     u16 local_0 : 11;
@@ -179,16 +147,12 @@ typedef union {
         s16 local_2;
     } local_3;
 } GameSelectEvent;
-extern s32 D_80808298_chgameselect[];
-extern int D_808082E0_chgameselect[];
-extern void string_concatChar();
 typedef struct {
     int unk18;
     int unk1C;
     void *unk28;
     int *unk30;
 } ChGameSelectState;
-extern int D_80808328_chgameselect[];
 typedef struct {
     s16 local_0;
     s16 local_1;
@@ -204,10 +168,6 @@ typedef struct {
     u8 pad0[0x2C];
     s32 unk2C;
 } GameSelectActorCount1213;
-extern void _gcnewoption_entrypoint_12(void *, s32, s16);
-extern s32 D_80808370_chgameselect[];
-extern s32 D_808083A0_chgameselect[];
-extern s32 D_808083C8_chgameselect[];
 typedef union {
     s32 local_0;
     struct {
@@ -215,10 +175,6 @@ typedef union {
         s16 local_1;
     } local_1;
 } GameSelectPacked1581;
-extern s32 D_808083D0_chgameselect[];
-extern s32 D_808083D8_chgameselect[];
-extern s16 D_808083E0_chgameselect[];
-extern s16 D_808083E8_chgameselect[][3];
 typedef struct {
     u8 count;
     u8 unk1;
@@ -228,17 +184,11 @@ typedef struct {
     s16 unk6;
     u8 *unk8;
 } GameSelEntry;
-extern GameSelEntry D_80808424_chgameselect[];
-extern u8 D_808083FC_chgameselect[];
-extern u8 D_8080840C_chgameselect[];
-extern u8 D_80808404_chgameselect[];
 extern u8 D_80808405_chgameselect;
 extern u8 D_80808406_chgameselect;
 extern u8 D_80808407_chgameselect;
-extern u8 D_8080841C_chgameselect[];
-extern int D_808084B4_chgameselect[];
 typedef struct {
-    void *local_0[4];
+    s32 local_0[4];
     void *local_1[4];
     void *local_2;
 } GameSelectResources1358;
@@ -253,10 +203,8 @@ typedef struct {
     u8 pad20[4];
     s16 unk24;
 } RankData;
-extern u8 D_808084FC_chgameselect[];
 extern void _sumultiscore_entrypoint_0(s32 *, s32 *, s32);
 extern s32 func_800AA180;
-extern s32 D_80808504_chgameselect[];
 typedef struct {
     s16 a, b;
 } S16Pair;
@@ -269,45 +217,21 @@ typedef struct GameSelectDispatch {
     u8 pad_2[4];
 } GameSelectDispatch;
 extern GameSelectDispatch D_80807DC8_chgameselect[];
-typedef struct {
-    u8 pad_0[0x60];
-    Vec3f local_0[8];
-    u8 local_1[8];
-} GameSelectState521;
-extern f32 mlAbsF(f32);
-extern void func_80016068(s32, f32 *);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern f32 func_800FF060(f32, f32 *, f32, f32, f32, f32);
-extern void ml_vec3f_translate_scale(f32 *, f32 *, f32);
-extern f32 rand_fBounded(f32, f32);
-extern int func_800C3F48();
-extern int func_80101E14(Actor *, f32);
-extern u8 D_80808288_chgameselect[];
-extern u8 D_80808110_chgameselect[];
-extern u8 D_80808270_chgameselect[];
-extern u8 D_80808280_chgameselect[];
-extern void func_80015E80();
 extern void _gcnewoption_entrypoint_43();
 typedef struct {
     u8 local_0[4];
     f32 local_1[4];
 } Mass63GameSelectInput;
-extern void _gczoombox_entrypoint_4();
-extern f32 ml_vec3f_distance(f32 *, f32 *);
-extern void func_80101FDC(Actor *, s32);
 void func_80800478_chgameselect();
 void func_808005D4_chgameselect();
 void func_808006A0_chgameselect();
-void func_808013C8_chgameselect();
 void func_8080145C_chgameselect(f32 *param_0, f32 param_1, f32 *param_2, f32 *param_3);
 int func_808015DC_chgameselect();
-int func_80801658_chgameselect();
 void func_80801714_chgameselect();
 void func_80801D74_chgameselect();
 int func_80802070_chgameselect();
 void func_808020CC_chgameselect();
 void func_8080218C_chgameselect();
-int func_80802620_chgameselect();
 void func_80802640_chgameselect();
 void func_808026C8_chgameselect();
 int func_80802780_chgameselect();
@@ -332,7 +256,6 @@ int func_80805BA0_chgameselect();
 s32 func_80805ECC_chgameselect();
 void func_80806068_chgameselect();
 extern void func_80806218_chgameselect(s32, s32, s32, s32);
-int func_808062A8_chgameselect();
 s32 func_808065C0_chgameselect();
 void func_808065F4_chgameselect();
 s32 func_808066CC_chgameselect();
@@ -343,61 +266,442 @@ int func_80806A30_chgameselect();
 s32 func_80806AA8_chgameselect();
 extern void func_80806AF4_chgameselect(void *, s32, s32);
 void func_8080086C_chgameselect();
-s32 func_808014F0_chgameselect();
 int func_808034BC_chgameselect();
 int func_80803D60_chgameselect();
 void func_808051B4_chgameselect();
 void func_808075D0_chgameselect();
 void func_80807A10_chgameselect();
-extern void func_801018A4(), func_80102EC0(), func_80107C2C(), func_80801AC4_chgameselect();
+s32 func_808016E8_chgameselect();
+void func_80806834_chgameselect();
+void func_80806540_chgameselect();
+void func_80806408_chgameselect();
+void func_808061A8_chgameselect();
+void func_80805FCC_chgameselect();
+s32 func_80805F30_chgameselect();
+void func_80805CD8_chgameselect();
+void func_80806370_chgameselect();
+void func_808073AC_chgameselect();
+void func_80807824_chgameselect();
 
-// Game-select controller, menu states, slot objects, cursor, panels, save handling, camera rig.
-int chgameselect_entrypoint_0()
+s32 func_80800D3C_chgameselect();
+void func_80801338_chgameselect(Actor *actor, s32 step);
+void func_808013C8_chgameselect();
+s32 func_808014F0_chgameselect();
+int func_80801658_chgameselect();
+s32 func_808029D8_chgameselect(s32 actor);
+void func_8080537C_chgameselect(s32 *actor, s32 layout, s32 selected);
+void func_80802BE8_chgameselect();
+void func_80803678_chgameselect();
+void func_808036B8_chgameselect();
+void func_80803C60_chgameselect();
+void func_80803CA0_chgameselect();
+void func_80803CC0_chgameselect();
+void func_80803CE0_chgameselect();
+void func_80805474_chgameselect(s32 arg0,s32 arg1);
+void func_808062CC_chgameselect(s32 arg0, s32 arg1);
+void func_80806A88_chgameselect();
+void func_808008D0_chgameselect(Actor *actor, s32 arg1, s32 arg2);
+void func_80800944_chgameselect(Actor *actor, s32 arg1, s32 arg2);
+void func_80800998_chgameselect(Actor *actor, s32 arg1, s32 arg2);
+void func_808009EC_chgameselect(Actor *actor);
+void func_80800A9C_chgameselect(void *actor, s32 arg1, s32 arg2, s32 arg3);
+void func_80800AEC_chgameselect();
+void func_80800CA0_chgameselect(Unk80132ED0 *handle);
+void func_80800D74_chgameselect();
+s32 func_808011B4_chgameselect();
+int func_808012E4_chgameselect();
+void func_808016A0_chgameselect(s32 handle, s32 enable);
+void func_80801758_chgameselect(s32 handle, s32 blocked_slot);
+int func_8080179C_chgameselect();
+void func_80801AC4_chgameselect();
+s32 func_80801BA8_chgameselect(Actor *actor, s32 msg, s32 arg);
+void func_808021E4_chgameselect(u8 *actor);
+void func_80802248_chgameselect(Actor *actor);
+int func_80802480_chgameselect(Actor *actor);
+void func_808024D4_chgameselect(void *actor);
+void func_80802530_chgameselect(Actor *actor);
+int func_80802588_chgameselect(Actor *actor);
+s32 func_808025EC_chgameselect(Actor *actor, s32 msg, s32 arg);
+void func_80802730_chgameselect();
+void func_808027DC_chgameselect(Actor *actor);
+s32 func_80802994_chgameselect(s32 actor, s32 unk_1);
+s32 func_80802A0C_chgameselect(Actor *actor, s32 msg, GameSelectInputEvent event);
+void func_80802AD4_chgameselect();
+void func_80802C10_chgameselect(Unk80132ED0 *handle);
+int func_80802C48_chgameselect();
+int func_80802C7C_chgameselect();
+void func_80802CC0_chgameselect();
+void func_80802D04_chgameselect(s32 handle, s32 busy);
+void func_80802D40_chgameselect(Unk80132ED0 *handle, s32 count, s32 string_id);
+void func_80802DB4_chgameselect(void *handle, s32 unk_1, s32 unk_2, s32 unk_3, s32 unk_4, s32 unk_5);
+void func_80802E38_chgameselect();
+s32 func_80802F8C_chgameselect();
+void func_80802FE4_chgameselect(Actor *actor);
+void func_80803048_chgameselect(u8 *actor, s32 menu);
+int func_808031F4_chgameselect(s32 handle, s32 count);
+void func_80803248_chgameselect(void *handle, s32 unk_1, s32 unk_2, s32 unk_3, s32 unk_4);
+void func_808032CC_chgameselect();
+void func_80803420_chgameselect(s32 actor, s32 menu);
+void func_80803888_chgameselect(Actor *actor, u32 unk_1, u32 unk_2);
+void func_808038EC_chgameselect(s32 actor, s32 unk_1, s32 unk_2);
+s32 func_80803940_chgameselect(void);
+s32 func_80803988_chgameselect(void);
+s32 func_808039D0_chgameselect(void);
+s32 func_80803A18_chgameselect(void);
+s32 func_80803A58_chgameselect(void);
+s32 func_80803A88_chgameselect(void);
+void func_80803AB0_chgameselect();
+void func_80803B3C_chgameselect(s32 actor);
+void func_80803B84_chgameselect(s32 actor);
+void func_80803BE8_chgameselect(u8 *actor);
+void func_80803F90_chgameselect(s32 unk_0, s32 count, s16 *pairs);
+int func_808041C8_chgameselect(Actor *actor);
+int func_80804220_chgameselect(Actor *actor);
+int func_80804404_chgameselect(s32 actor[1], s32 unk_1);
+int func_8080444C_chgameselect(Actor *actor);
+int func_808044A4_chgameselect(Actor *actor);
+int func_808045E4_chgameselect(Actor *actor, s32 unused);
+s32 func_8080462C_chgameselect(Actor *actor);
+void func_80804694_chgameselect(Actor *actor);
+int func_808046D0_chgameselect(s32 unused, s32 menu);
+s32 func_80804750_chgameselect(s32 *actor, s32 menu, s32 item);
+void func_80804878_chgameselect(s32 *actor, s32 menu, s32 item);
+void func_808048F8_chgameselect(u8 *actor, s32 *next_state);
+void func_80804A8C_chgameselect(Actor *actor, s32 menu, s32 item);
+void func_80804AF0_chgameselect(u8 *actor, s32 menu, s32 item);
+int func_80804B4C_chgameselect(Actor *actor);
+void func_80804BB4_chgameselect(s32 actor, s32 unused, s32 item);
+int func_80804BF4_chgameselect(s32 actor[3], s32 unused, s32 item);
+int func_80804E34_chgameselect(Actor *actor);
+void func_80804F14_chgameselect(void *actor);
+void func_80804F38_chgameselect(Actor *actor, s32 param_1, s32 item);
+void func_80805498_chgameselect(u8 *actor, void *menu);
+void func_8080569C_chgameselect(u8 *actor, u32 menu);
+int func_8080595C_chgameselect(s32 *actor, s32 menu, s32 item);
+void func_80805AC0_chgameselect(u8 *actor, s32 menu, s32 item);
+int func_80805BFC_chgameselect(s32 actor, s32 selected);
+int func_808062EC_chgameselect(s32 menu, s32 row, s32 delta);
+void func_808064E8_chgameselect(s32 unused_0, s32 unused_1, s32 entry, s32 kind);
+int func_80806800_chgameselect(s32 actor[4], s32 param_1);
+int func_808068AC_chgameselect();
+void func_80806C54_chgameselect();
+void func_80806D98_chgameselect(Actor *this);
+void func_80806FAC_chgameselect();
+void func_80807030_chgameselect();
+int func_808070C0_chgameselect();
+void func_8080714C_chgameselect(Actor *actor, s32 (*get_score)(s32), s32 param_2, s32 param_3, s32 param_4, s32 param_5, s32 param_6);
+void func_808074C8_chgameselect(Actor *actor);
+int func_80807790_chgameselect(s32 actor, s32 state);
+void func_80807900_chgameselect(Actor *actor);
+s32 func_808079D0_chgameselect(s32 actor, s32 msg, S16Pair args);
+void func_8080015C_chgameselect(Actor *actor);
+int func_8080413C_chgameselect(Actor *actor);
+s32 func_808042A8_chgameselect(Actor *actor, s32 slot, s32 *out_state);
+s32 func_8080450C_chgameselect(Actor *actor, s32 slot, s32 *next_state);
+int func_80806B5C_chgameselect(s32 param_0, s32 param_1, s32 param_2);
+int func_80806BD4_chgameselect(s32 param_0, s32 param_1, s32 param_2);
+void func_80804B90_chgameselect(Actor* arg0);
+void func_80800440_chgameselect(Actor* arg0);
+void func_8080000C_chgameselect(Actor* arg0);
+s32 func_80800228_chgameselect(Actor *this, s32 msg, s32 arg);
+void func_80800E24_chgameselect(Actor* arg0);
+void func_808025CC_chgameselect(Actor* arg0, GraphicsBuffers* gfx);
+void func_80802620_chgameselect(Actor* arg0);
+s32 func_808036F8_chgameselect(s32 slot);
+s32 func_80803718_chgameselect();
+s32 func_80806AD4_chgameselect();
+void func_808027D4_chgameselect(s32 arg0);
+void func_808079C8_chgameselect(s32 arg0);
+void func_808078F0_chgameselect(Actor* arg0);
+s32 func_80103D70_raw(Actor *);
+void * _gldbstring_entrypoint_0_1arg();
+s32 func_808062A8_chgameselect();
+
+// TU-NOTE: this .bss is defined in C ahead of its first use: IDO places .bss objects used before
+// their definition first, the rest in definition order. The _pad objects fill bytes no code names.
+s32 B_80808550_chgameselect;
+u8 B_80808550_chgameselect_pad[4];
+s32 B_80808558_chgameselect;
+RankEntry B_80808560_chgameselect;
+u8 B_80808560_chgameselect_pad[4];
+s32 B_80808570_chgameselect;
+f32 B_80808578_chgameselect[3];
+s32 B_80808588_chgameselect[2];
+u8 B_80808590_chgameselect[16];
+GameSelectSound D_80807DB0_chgameselect[8] = {0x18DE, 0x2, 0x18DE, 0x2, 0x18DE, 0x2, 0x18DF, 0x3,
+                                              0x18E0, 0x4, 0x18E1, 0x5, 0x18E2, 0x6, 0x18E3, 0x7};
+GameSelectCallback61 D_80807DD0_chgameselect[10] = {0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0x0,
+                                                    0x0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0x0,
+                                                    0x0,
+                                                    (void *) func_8080413C_chgameselect,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0x0,
+                                                    0x0,
+                                                    (void *) func_808041C8_chgameselect,
+                                                    (void *) func_80804220_chgameselect,
+                                                    (void *) func_808042A8_chgameselect,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    (void *) func_80804404_chgameselect,
+                                                    0x0,
+                                                    0x0,
+                                                    (void *) func_8080444C_chgameselect,
+                                                    (void *) func_808044A4_chgameselect,
+                                                    (void *) func_8080450C_chgameselect,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    (void *) func_808045E4_chgameselect,
+                                                    0x0,
+                                                    0x0,
+                                                    (void *) func_80804E34_chgameselect,
+                                                    (void *) func_80804F14_chgameselect,
+                                                    0,
+                                                    (void *) func_80805498_chgameselect,
+                                                    (void *) func_8080595C_chgameselect,
+                                                    (void *) func_80805AC0_chgameselect,
+                                                    (void *) func_80804F38_chgameselect,
+                                                    (void *) func_808051B4_chgameselect,
+                                                    (void *) func_8080569C_chgameselect,
+                                                    (void *) func_808064E8_chgameselect,
+                                                    (void *) func_80806800_chgameselect,
+                                                    (u32) func_80806B5C_chgameselect,
+                                                    (u32) func_80806BD4_chgameselect,
+                                                    (void *) func_8080462C_chgameselect,
+                                                    (void *) func_80804694_chgameselect,
+                                                    0,
+                                                    (void *) func_808046D0_chgameselect,
+                                                    (void *) func_80804750_chgameselect,
+                                                    (void *) func_80804878_chgameselect,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    (void *) func_808048F8_chgameselect,
+                                                    (u32) func_80804A8C_chgameselect,
+                                                    (u32) func_80804AF0_chgameselect,
+                                                    (void *) func_80804B4C_chgameselect,
+                                                    (void *) func_80804B90_chgameselect,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    (void *) func_80804BB4_chgameselect,
+                                                    (void *) func_80804BF4_chgameselect,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0x0,
+                                                    0x0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0x0,
+                                                    0x0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0,
+                                                    0x0,
+                                                    0x0};
+ActorData D_80807FD8_chgameselect = {344, 1191, 0, 9, NULL, func_8080015C_chgameselect, func_80102EC0, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, func_80800440_chgameselect, NULL, 0, 0, func_8080000C_chgameselect,
+    func_80107C2C, {{-32768, 9218}}, func_80800228_chgameselect, 0, 0};
+u8 D_80808020_chgameselect[24] = {0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,
+                                  0x3F, 0x80, 0x0,  0x0,  0x3, 0xD0, 0x0, 0x9,
+                                  0x40, 0x26, 0x66, 0x66, 0x3, 0xD4, 0x0, 0x4A};
+ActorData D_80808038_chgameselect = {344, 1195, 0x862, 1, D_80808020_chgameselect, func_80800E24_chgameselect, func_80102EC0,
+    func_808012E4_chgameselect, 0, 0, 0.0f, 0, 0, {{0, 1092}}, NULL, NULL, 0xD8,
+    0, func_80800D74_chgameselect, func_80107C2C, {{-32640, 18}}, func_808011B4_chgameselect,
+    0, 0};
+u8 D_80808080_chgameselect[40] = {0x0, 0x0, 0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,
+                                  0x0, 0x0, 0x3,  0x5B, 0x0,  0x44, 0x0, 0x0,  0x0, 0x0,
+                                  0x0, 0x0, 0x0,  0x0,  0x40, 0x70, 0x0, 0x0,  0x3, 0x5B,
+                                  0x0, 0x9, 0x40, 0x70, 0x0,  0x0,  0x3, 0x5B, 0x0, 0xA};
+GameSelectPair D_808080A8_chgameselect[8] = {0x80C, 0x8, 0x80D, 0x9, 0x80E, 0xA, 0x80F, 0x2,
+                                             0x813, 0x3, 0x812, 0x4, 0x811, 0x5, 0x810, 0x6};
+ActorData D_808080C8_chgameselect = {344, 1192, 0, 1, D_80808080_chgameselect, func_80801AC4_chgameselect, func_80102EC0,
+    func_801018A4, 0, 0, 0.0f, 0, 0, {{0, 1060}}, NULL, NULL, 0, 0, NULL, func_80107C2C,
+    {{-32640, 8194}}, func_80801BA8_chgameselect, 0, 0};
+u8 D_80808110_chgameselect[352] = {
+    0x3F, 0x2,  0x8F, 0x5C, 0x3F, 0x19, 0x99, 0x9A, 0x3F, 0x2B, 0x85, 0x1F, 0x3F, 0x38, 0x51, 0xEC,
+    0x3F, 0x45, 0x1E, 0xB8, 0x3F, 0x4A, 0x3D, 0x71, 0x3F, 0x54, 0x7A, 0xE1, 0x3F, 0x5E, 0xB8, 0x52,
+    0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0x3D, 0xA3, 0xD7, 0xA,
+    0x3E, 0xF,  0x5C, 0x29, 0x3E, 0x6B, 0x85, 0x1F, 0x3E, 0x8F, 0x5C, 0x29, 0x3E, 0xA6, 0x66, 0x66,
+    0x3E, 0xB8, 0x51, 0xEC, 0x3E, 0xC7, 0xAE, 0x14, 0x3E, 0xDC, 0x28, 0xF6, 0xBF, 0x80, 0x0,  0x0,
+    0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0x3E, 0x9E, 0xB8, 0x52, 0x3E, 0xC2, 0x8F, 0x5C,
+    0x3E, 0xE1, 0x47, 0xAE, 0x3F, 0x0,  0x0,  0x0,  0x3F, 0xC,  0xCC, 0xCD, 0x3F, 0x14, 0x7A, 0xE1,
+    0x3F, 0x1E, 0xB8, 0x52, 0x3F, 0x28, 0xF5, 0xC3, 0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,
+    0xBF, 0x80, 0x0,  0x0,  0x3E, 0xF,  0x5C, 0x29, 0x3E, 0x61, 0x47, 0xAE, 0x3E, 0xA1, 0x47, 0xAE,
+    0x3E, 0xC2, 0x8F, 0x5C, 0x3E, 0xEB, 0x85, 0x1F, 0x3F, 0x5,  0x1E, 0xB8, 0xBF, 0x80, 0x0,  0x0,
+    0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,
+    0x3E, 0x38, 0x51, 0xEC, 0x3F, 0x11, 0xEB, 0x85, 0x3F, 0x3A, 0xE1, 0x48, 0xBF, 0x80, 0x0,  0x0,
+    0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,
+    0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0x3E, 0x85, 0x1E, 0xB8,
+    0x3E, 0x9F, 0xBE, 0x77, 0x3E, 0xB9, 0xDB, 0x23, 0x3E, 0xD7, 0xA,  0x3D, 0x3E, 0xF7, 0xCE, 0xD9,
+    0x3F, 0x8,  0xF5, 0xC3, 0x3F, 0x17, 0xA,  0x3D, 0x3F, 0x26, 0x66, 0x66, 0x3F, 0x28, 0xF5, 0xC3,
+    0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0x3E, 0x8F, 0x5C, 0x29, 0x3E, 0xBD, 0x70, 0xA4,
+    0x3E, 0xEB, 0x85, 0x1F, 0x3F, 0x5,  0x1E, 0xB8, 0x3F, 0x1E, 0xB8, 0x52, 0x3F, 0x28, 0xF5, 0xC3,
+    0x3F, 0x59, 0x99, 0x9A, 0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,
+    0xBF, 0x80, 0x0,  0x0,  0x3E, 0x42, 0x8F, 0x5C, 0x3E, 0x57, 0xA,  0x3D, 0x3E, 0x6B, 0x85, 0x1F,
+    0x3E, 0x82, 0x8F, 0x5C, 0x3E, 0x8F, 0x5C, 0x29, 0x3E, 0x99, 0x99, 0x9A, 0x3E, 0xD1, 0xEB, 0x85,
+    0x3E, 0xE6, 0x66, 0x66, 0x3F, 0x1C, 0x28, 0xF6, 0x3F, 0x26, 0x66, 0x66, 0xBF, 0x80, 0x0,  0x0};
+u8 D_80808270_chgameselect[16] = {0x4, 0x11, 0x4, 0x11, 0x4, 0x11, 0x5, 0x64,
+                                  0x6, 0x27, 0x5, 0x64, 0x5, 0x64, 0x5, 0x64};
+u8 D_80808280_chgameselect[8] = {0x9, 0x9, 0x9, 0x12, 0x14, 0x12, 0x12, 0x12};
+u8 D_80808288_chgameselect[16] = {0x3D, 0xA3, 0xD7, 0xA, 0x3E, 0xF0, 0xA3, 0xD7,
+                                  0x3F, 0x23, 0xD7, 0xA, 0xBF, 0x80, 0x0,  0x0};
+ActorData D_80808298_chgameselect = {344, 1193, 0xFFFF, 1, NULL, func_80802248_chgameselect, func_80102EC0, func_808025CC_chgameselect,
+    0, 0, 0.0f, 0, 0, {{2, 1028}}, func_80802480_chgameselect, NULL, 0, 0, func_808021E4_chgameselect,
+    func_80107C2C, {{-32768, 8194}}, func_808025EC_chgameselect, 0, 0};
+ActorData D_808082E0_chgameselect = {344, 1194, 0xFFFF, 1, NULL, func_80802530_chgameselect, func_80102EC0, func_808025CC_chgameselect,
+    0, 0, 0.0f, 0, 0, {{2, 1028}}, func_80802588_chgameselect, NULL, 0, 0, func_808024D4_chgameselect,
+    func_80107C2C, {{-32768, 8194}}, func_808025EC_chgameselect, 0, 0};
+ActorData D_80808328_chgameselect = {344, 1196, 0xFFFF, 1, NULL, func_808027DC_chgameselect, func_80102EC0, func_80802994_chgameselect,
+    0, 0, 0.0f, 0, 0, {{2, 1028}}, func_808029D8_chgameselect, NULL, 0, 0, func_808027D4_chgameselect,
+    func_80107C2C, {{-32768, 8194}}, func_80802A0C_chgameselect, 0, 0};
+s32 D_80808370_chgameselect[12] = {
+    0x40, (u32) func_808039D0_chgameselect, 0x42, (u32) func_808039D0_chgameselect,
+    0x48, (u32) func_808039D0_chgameselect, 0x46, (u32) func_80803A18_chgameselect,
+    0x4C, (u32) func_80803A18_chgameselect, 0x4D, (u32) func_80803A88_chgameselect};
+s32 D_808083A0_chgameselect[10] = {
+    0x40, (u32) func_80803AB0_chgameselect, 0x42, (u32) func_80803AB0_chgameselect,
+    0x48, (u32) func_80803AB0_chgameselect, 0x46, (u32) func_80803A58_chgameselect,
+    0x4C, (u32) func_80803A58_chgameselect};
+s32 D_808083C8_chgameselect[2] = {0xFF, 0xFF0000};
+s32 D_808083D0_chgameselect[2] = {0xFF00FF, 0xFF0000};
+s32 D_808083D8_chgameselect[2] = {0xFF00FF, 0x0};
+s16 D_808083E0_chgameselect[4] = {0xAF, 0x47, 0xA3, 0x0};
+s16 D_808083E8_chgameselect[3][3] = {0x18E5, 0x0, 0x41, 0x18E6, 0x1, 0x42, 0x18E8, 0x2, 0x22};
+u8 D_808083FC_chgameselect[4] = {0x10, 0x6F, 0x22, 0x0};
+u32 D_80808400_chgameselect[1] = {0xC0D1000};
+u8 D_80808404_chgameselect[4] = {0xC, 0x9F, 0x6F, 0x5};
+u32 D_80808408_chgameselect[1] = {0x366B46AC};
+u8 D_8080840C_chgameselect[8] = {0xD, 0x7E, 0x40, 0xA2, 0xCB, 0x0, 0x0, 0x0};
+u32 D_80808414_chgameselect[2] = {0x5060708, 0x9000000};
+u8 D_8080841C_chgameselect[8] = {0xC, 0x10, 0x13, 0x6F, 0x22, 0x0, 0x0, 0x0};
+GameSelEntry D_80808424_chgameselect[12] = {
+    0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
+    0x3, 0xF,  0x3, -0x1, 0x18E1, 0x0,    (void *) &D_80808400_chgameselect,
+    0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
+    0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
+    0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
+    0x4, 0x14, 0x8, -0x1, 0x18F5, 0x0,    (void *) &D_80808408_chgameselect,
+    0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
+    0x5, 0x0,  0xA, 0xA,  0x18F1, 0x18F1, (void *) &D_80808414_chgameselect,
+    0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
+    0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
+    0x4, 0x0,  0x8, -0x1, 0x18F5, 0x0,    (void *) &D_80808408_chgameselect,
+    0x4, 0xA,  0x8, -0x1, 0x18F5, 0x0,    (void *) &D_80808408_chgameselect};
+ActorData D_808084B4_chgameselect = {344, 1206, 0xFFFF, 1, NULL, func_80806D98_chgameselect, func_80102EC0, func_80806FAC_chgameselect,
+    0, 0, 0.0f, 0, 0, {{2, 1028}}, func_80807030_chgameselect, NULL, 0x28, 0, func_80806C54_chgameselect,
+    func_80107C2C, {{-32768, 8194}}, func_808070C0_chgameselect, 0, 0};
+u8 D_808084FC_chgameselect[8] = {0x0, 0xFF, 0x0, 0xFF, 0x0, 0xFF, 0x0, 0x0};
+ActorData D_80808504_chgameselect = {344, 1209, 0, 1, NULL, func_80807900_chgameselect, func_80102EC0, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, func_808079C8_chgameselect, NULL, 0, 0, func_808078F0_chgameselect,
+    func_80107C2C, {{-32768, 8194}}, func_808079D0_chgameselect, 0, 0};
+
+ActorData* chgameselect_entrypoint_0(void)
 {
-    return (int) &D_80807FD8_chgameselect;
+    return &D_80807FD8_chgameselect;
 }
 
-void func_80803638_chgameselect();
-
-void func_8080000C_chgameselect(u8 *actor)
-{
-    s32 unk_0;
-    s32 i;
+void func_8080000C_chgameselect(Actor* arg0) {
+    s32 temp_s0;
+    u32 var_s0;
 
     func_80016BDC(4);
-    unk_0 = func_800D395C();
+    temp_s0 = func_800D395C();
     _gcfrontend_entrypoint_0();
-    if (func_800AA0B8() != 0) {
-        *(u8 *) ((s8 *) actor + 0x79) = (u8) ((*(u8 *) ((s8 *) actor + 0x79) & 0xFF0F) | 0x50);
-        *(u16 *) ((s8 *) actor + 0x6E) = (u16) ((*(u16 *) ((s8 *) actor + 0x6E) & 0xFE00) | 5);
-    } else if (unk_0 != 0) {
-        *(u8 *) ((s8 *) actor + 0x79) = (u8) ((*(u8 *) ((s8 *) actor + 0x79) & 0xFF0F) | 0x70);
-        *(u16 *) ((s8 *) actor + 0x6E) = (u16) ((*(u16 *) ((s8 *) actor + 0x6E) & 0xFE00) | 7);
+    if (func_800AA0B8() != 0)
+    {
+        arg0->unk79_4 = 5;
+        arg0->unk6C_0 = 5;
+    }
+    else if (temp_s0 != 0)
+    {
+        arg0->unk79_4 = 7;
+        arg0->unk6C_0 = 7;
         func_800AA00C();
-    } else {
-        *(u8 *) ((s8 *) actor + 0x79) = (u8) (*(u8 *) ((s8 *) actor + 0x79) & 0xFF0F);
-        *(u16 *) ((s8 *) actor + 0x6E) = (u16) ((*(u16 *) ((s8 *) actor + 0x6E) & 0xFE00) | 1);
+    }
+    else
+    {
+        arg0->unk79_4 = 0;
+        arg0->unk6C_0 = 1;
         func_800AA00C();
     }
     func_80803638_chgameselect();
-    func_80108B04(actor, 0x4AB);
-    i = 0;
+    func_80108B04(arg0, 0x4ABU);
+    var_s0 = 0;
     do {
-        func_80108B04(actor, i);
-        i += 1;
-    } while (i != 8);
-    func_80108B04(actor, 0x4AA);
-    func_80108B04(actor, 0x4A9);
-    func_80108B04(actor, 0x4AC);
-    func_80108B04(actor, 0x4B9);
-    *(s32 *) ((s8 *) actor + 0x34) = 0;
-    *(f32 *) ((s8 *) actor + 0x58) = 0.1f;
-    (*(s32 *) ((s8 *) (actor) + (0x50))) = heap_alloc(0x100);
+        func_80108B04(arg0, var_s0);
+        var_s0 += 1;
+    } while (var_s0 != 8);
+    func_80108B04(arg0, 0x4AAU);
+    func_80108B04(arg0, 0x4A9U);
+    func_80108B04(arg0, 0x4ACU);
+    func_80108B04(arg0, 0x4B9U);
+    arg0->actorData[7] = 0;
+    arg0->unk58 = 0.1f;
+    //I didn't want to mess with the actor data until I saw this happening multiple times
+    *(f32**)&arg0->unk50 = (f32*)heap_alloc(0x100);
 }
-
-void func_80803C80_chgameselect();
-
-s32 func_808016E8_chgameselect();
 
 void func_8080015C_chgameselect(Actor *actor)
 {
@@ -411,7 +715,7 @@ void func_8080015C_chgameselect(Actor *actor)
             break;
         case 9:
             if (timer_reachedZero(&actor->unk58)) {
-                if (D_8011A3F0)
+                if ((*(s32 *)&D_8011A3F0))
                     func_80803C80_chgameselect();
                 func_808016E8_chgameselect(actor->actorData[4], actor->unk79_4);
                 func_80800478_chgameselect(actor, actor->unk6C_0);
@@ -420,89 +724,86 @@ void func_8080015C_chgameselect(Actor *actor)
     }
 }
 
-// TU-NOTE: this .bss is defined in C ahead of its first use: IDO places .bss objects used before
-// their definition first, the rest in definition order. The _pad objects fill bytes no code names.
-s32 B_80808550_chgameselect;
-u8 B_80808550_chgameselect_pad[4];
-s32 B_80808558_chgameselect;
-RankEntry B_80808560_chgameselect;
-u8 B_80808560_chgameselect_pad[4];
-s32 B_80808570_chgameselect;
-u8 B_80808578_chgameselect[16];
-s32 B_80808588_chgameselect[2];
-u8 B_80808590_chgameselect[16];
-
-// Controller actor message handler; message 0x3D spawns the menu children.
-s32 func_80800228_chgameselect(Actor *this, s32 msg, s32 arg)
+s32 func_80800228_chgameselect(Actor* arg0, s32 arg1, s32 arg2)
 {
-    Actor *child;
+    Actor* temp_v0;
+    switch (arg1)
+    {
+    case EVENT_95_ACTOR_SPAWNED:
+        func_80803D00_chgameselect(0, 0);
+        break;
 
-    switch (msg) {
-        case 0x95:
-            func_80803D00_chgameselect(0, 0);
-            break;
-        case 0x3D:
-            if (arg >= 9) {
-                child = func_80108528(arg, B_80808578_chgameselect, 0, &this);
-                child->unk79_4 = this->unk79_4;
-                switch (arg) {
-                    default:
-                        this->unk3C = child->unk0;
-                        break;
-                    case 0x4AB:
-                        *(Unk80132ED0 **) &this->actorData[4] = child->unk0;
-                        child->scale = this->scale;
-                        break;
-                    case 0x4AA:
-                        *(Unk80132ED0 **) &this->actorData[5] = child->unk0;
-                        break;
-                    case 0x4A9:
-                        *(Unk80132ED0 **) &this->actorData[3] = child->unk0;
-                        child->unk64_20 = 1;
-                        break;
-                    case 0x4AC:
-                        *(Unk80132ED0 **) &this->actorData[6] = child->unk0;
-                        break;
-                    case 0x1E8:
-                        *(Unk80132ED0 **) &this->actorData[7] = child->unk0;
-                        break;
-                }
-            } else {
-                child = func_80108528(0x4A8, B_80808578_chgameselect, 0, &this);
-                child->unk79_4 = arg;
-                func_808020CC_chgameselect(child, func_80803D60_chgameselect(arg));
+    case 0x3D:
+    {
+        if (arg2 >= 9)
+        {
+            temp_v0 = func_80108528(arg2, B_80808578_chgameselect, 0, &arg0);
+            temp_v0->unk79_4 = arg0->unk79_4;
+            switch (arg2)
+            {
+            default:
+                arg0->unk3C = temp_v0->unk0;
+                break;
+            case 0x4AB:
+                arg0->actorData[4] = (u32)temp_v0->unk0;
+                temp_v0->scale = arg0->scale;
+                break;
+            case 0x4AA:
+                arg0->actorData[5] = (u32)temp_v0->unk0;
+                break;
+            case 0x4A9:
+                arg0->actorData[3] = (u32)temp_v0->unk0;
+                temp_v0->unk64_20 = 1;
+                break;
+            case 0x4AC:
+                arg0->actorData[6] = (u32)temp_v0->unk0;
+                break;
+            case 0x1E8:
+                arg0->actorData[7] = (u32)temp_v0->unk0;
+                break;
             }
-            child->unk3C = this->unk0;
-            break;
-        case 0xA:
-            func_808005D4_chgameselect(this, arg);
-            break;
-        case 7:
-            func_808006A0_chgameselect(this, arg);
-            break;
-        case 8:
-            func_8080086C_chgameselect(this, arg);
-            break;
-        case 0x23:
-            if (this->unk70_10 == 5) {
-                func_808065F4_chgameselect(this);
-            }
-            break;
-        default:
-            return 0;
+        }
+        else
+        {
+            temp_v0 = func_80108528(0x4A8, B_80808578_chgameselect, 0, &arg0);
+            temp_v0->unk79_4 = arg2;
+            func_808020CC_chgameselect(temp_v0, func_80803D60_chgameselect(arg2));
+        }
+        temp_v0->unk3C = arg0->unk0;
+        break;
     }
+    case 0xA:
+        func_808005D4_chgameselect(arg0, arg2);
+        break;
+    case 0x7:
+        func_808006A0_chgameselect(arg0, arg2);
+        break;
+    case 0x8:
+        func_8080086C_chgameselect(arg0, arg2);
+        break;
+    case 0x23:
+    {
+        if ((arg0->unk70_10) == 5)
+        {
+            func_808065F4_chgameselect(arg0);
+        }
+        break;
+    }
+    default:
+        return 0;
+    }
+
     return 1;
 }
 
-void func_808036D8_chgameselect();
+void func_80800440_chgameselect(Actor* arg0) {
+    s32 temp_a0;
 
-void func_80800440_chgameselect(Actor *actor)
-{
-    ActorLocal_CC_5B90 *state;
-    state = (ActorLocal_CC_5B90 *) &actor->unk50;
     func_808036D8_chgameselect();
-    if (state->unk50 != 0) {
-        heap_free(state->unk50);
+    temp_a0 = *(f32**)&arg0->unk50;
+    if (temp_a0 != 0)
+    {
+        heap_free(temp_a0);
     }
 }
 
@@ -545,10 +846,6 @@ s32 new_state;
     }
 }
 
-void func_808036B8_chgameselect();
-
-void func_80803678_chgameselect();
-
 // Matching: the line breaks in this function are needed for the match.
 void func_808005D4_chgameselect(actor, slot) Actor *actor; s32 slot;
 {
@@ -572,20 +869,13 @@ void func_808005D4_chgameselect(actor, slot) Actor *actor; s32 slot;
     }
 }
 
-void func_80803C60_chgameselect();
-
-s32 func_80803718_chgameselect();
-
-s32 func_808036F8_chgameselect();
-
-// Matching: the line breaks in this function are needed for the match.
 void func_808006A0_chgameselect(actor, item) Actor *actor; s32 item;
 {
     s32 text_id;
     s32 handled;
     text_id = -1;
     handled = 0;
-    if (D_80807DD8_chgameselect[actor->unk70_10].local_0) handled = D_80807DD8_chgameselect[actor->unk70_10].local_0(actor, item, &text_id);
+    if (D_80807DD0_chgameselect[actor->unk70_10].unk8) handled = D_80807DD0_chgameselect[actor->unk70_10].unk8(actor, item, &text_id);
     if (actor->unk70_10 == 1) {
         switch (item) {
             case 3:
@@ -604,7 +894,7 @@ void func_808006A0_chgameselect(actor, item) Actor *actor; s32 item;
             break;
         }
         if (text_id != -1) handled = 1;
-        else func_80800478_chgameselect(actor, D_80807DB2_chgameselect[actor->unk79_4][0]);
+        else func_80800478_chgameselect(actor, D_80807DB0_chgameselect[actor->unk79_4].unused);
     }
     if (handled) func_80803C60_chgameselect();
     if (text_id != -1) func_808026C8_chgameselect(actor->actorData[5], text_id);
@@ -684,14 +974,14 @@ void func_808009EC_chgameselect(Actor *actor)
     }
 }
 
-void func_80800A4C_chgameselect(void *actor, s32 arg1, s32 arg2, s32 arg3)
+void func_80800A4C_chgameselect(Actor* arg0)
 {
-    void (*callback)(void *, s32, s32, s32);
-    callback = *(void (**)(void *, s32, s32, s32))(
-        (char *) D_80807DFC_chgameselect +
-        (((u32) *(u16 *) ((char *) actor + 0x72) >> 10) * 52));
-    if (callback != 0) {
-        callback(actor, arg1, arg2, arg3);
+    void (*temp_v0)();
+
+    temp_v0 = ((unkD_80807DFC_GAMESELECT *)((u8 *)&D_80807DD0_chgameselect + 44))[arg0->unk70_10].unk0;
+    if (temp_v0 != NULL)
+    {
+        temp_v0();
     }
 }
 
@@ -733,7 +1023,7 @@ s32 event;
             func_80800A9C_chgameselect(actor, arg1, arg2, event);
             break;
         case 7:
-            func_80800A4C_chgameselect(actor, arg1, arg2, event);
+            func_80800A4C_chgameselect(actor);
             break;
         case 0xFF:
             D_80807DC8_chgameselect[actor->unk70_10].local_1(actor, arg1, arg2, event);
@@ -761,16 +1051,15 @@ void func_80800CA0_chgameselect(Unk80132ED0 *handle)
     }
 }
 
-s32 func_80800D3C_chgameselect()
+s32 func_80800D3C_chgameselect(handle) Unk80132ED0 *handle;
 {
-    return ((u32) *(u16 *) ((char *) func_80106790() + 0x72) >> 10) != 9;
+    return ((u32) *(u16 *) ((char *) func_80106790(handle) + 0x72) >> 10) != 9;
 }
 
-int chgameselect_entrypoint_1()
+ActorData* chgameselect_entrypoint_1()
 {
-    return (int) &D_80808038_chgameselect;
+    return &D_80808038_chgameselect;
 }
-
 void func_80800D74_chgameselect(actor) Actor *actor;
 {
     u8 *data;
@@ -788,69 +1077,88 @@ void func_80800D74_chgameselect(actor) Actor *actor;
     *(f32 *) (data + 0xD4) = 200.0f;
 }
 
-void func_80801338_chgameselect();
-
-void func_80800E24_chgameselect(Actor *actor)
+void func_80800E24_chgameselect(Actor* arg0)
 {
-    GameSelectState521 *state;
-    f32 dt;
-    f32 stick[2];
-    f32 scratch;
+    GameSelectStruct* sp34;
+    f32 sp30;
+    f32 sp2C;
+    f32 sp28;
 
-    state = actor_getAdditionalMem(actor, 0);
-    dt = time_getDelta();
-    if (func_80800D3C_chgameselect(actor->unk3C)) {
-        if (actor->unk58 >= 0.0f) {
-            actor->unk58 -= dt;
+
+    sp34 = (GameSelectStruct*)actor_getAdditionalMem(arg0, 0U);
+    sp30 = time_getDelta();
+    if (func_80800D3C_chgameselect(arg0->unk3C) != 0)
+    {
+        if (arg0->unk58 >= 0.0f)
+        {
+            arg0->unk58 = arg0->unk58 - sp30;
         }
-        if (!actor->unk64_19 && actor->unk58 <= 0.0f) {
-            func_80016068(0, stick);
-            scratch = mlAbsF(stick[0]);
-            if (mlAbsF(stick[1]) < scratch) {
-                stick[1] = 0.0f;
-            } else {
-                stick[0] = 0.0f;
+        if (!(arg0->unk64_19) && (arg0->unk58 <= 0.0f))
+        {
+            func_80016068(0U, &sp28);
+            if (mlAbsF(sp28) > mlAbsF(sp2C))
+            {
+                sp2C = 0.0f;
             }
-            if (stick[0] < -0.1f && (actor->unk79_4 & 3)) {
-                func_80801338_chgameselect(actor, -1);
-            } else if (stick[0] > 0.1f && (actor->unk79_4 & 3) != 3) {
-                func_80801338_chgameselect(actor, 1);
+            else
+            {
+                sp28 = 0.0f;
             }
-            if (stick[1] < -0.1f && (actor->unk79_4 & 4) != 4) {
-                func_808013C8_chgameselect(actor, actor->unk79_4 + 4);
-            } else if (stick[1] > 0.1f && (actor->unk79_4 & 4)) {
-                func_808013C8_chgameselect(actor, actor->unk79_4 - 4);
+            if ((sp28 < -0.1f) && (((u8)arg0->unk79_4) & 3))
+            {
+                func_80801338_chgameselect(arg0, -1);
             }
-        }
-        if (flag_getValue(0x64A)) {
-            if (func_80016B30(0, 1) == 1) {
-                func_8010114C(actor->unk3C, 8, actor->unk79_4);
-            } else if (func_80016B30(0, 0) == 1) {
-                func_8010114C(actor->unk3C, 7, actor->unk79_4);
+            else if ((sp28 > 0.1f) && ((((u8)arg0->unk79_4) & 3) != 3))
+            {
+                func_80801338_chgameselect(arg0, 1);
             }
-        }
-        if (actor->unk6C_0 == 1 && actor->unk7C_12) {
-            if (state->local_1[actor->unk79_4] &&
-                func_808014F0_chgameselect(actor, state->local_0[actor->unk79_4].f)) {
-                actor->unk58 = 0.0f;
+            if ((sp2C < -0.1f) && ((arg0->unk79_4 & 4) != 4))
+            {
+                func_808013C8_chgameselect(arg0, arg0->unk79_4 + 4);
             }
-        }
-        if (actor->unk64_19 && !actor->unk64_20) {
-            if (((f32 *) actor->actorData)[7] > 0.0f) {
-                dt = 1;
-                scratch = time_getDelta();
-                ((f32 *) actor->actorData)[7] =
-                    ((f32 *) actor->actorData)[7] - dt * scratch;
-                if (((f32 *) actor->actorData)[7] < 0.0f) {
-                    ((f32 *) actor->actorData)[7] = 0.0f;
+            else if (sp2C > 0.1f)
+            {
+                if (arg0->unk79_4 & 4)
+                {
+                    func_808013C8_chgameselect(arg0, arg0->unk79_4 - 4);
                 }
             }
-        } else if (((f32 *) actor->actorData)[7] < 1.0f) {
-            dt = 1;
-            scratch = time_getDelta();
-            ((f32 *) actor->actorData)[7] = ((f32 *) actor->actorData)[7] + dt * scratch;
-            if (((f32 *) actor->actorData)[7] > 1.0f) {
-                ((f32 *) actor->actorData)[7] = 1.0f;
+        }
+        if (flag_getValue(FLAG2_64A_UNK) != 0)
+        {
+            if (func_80016B30(0U, 1U) == 1)
+            {
+                func_8010114C(arg0->unk3C, 8, arg0->unk79_4);
+            }
+            else if (func_80016B30(0U, 0U) == 1)
+            {
+                func_8010114C(arg0->unk3C, 7, arg0->unk79_4);
+            }
+        }
+        if (((arg0->unk6C_0) == 1) && (arg0->unk7C_12))
+        {
+            if ((sp34->unk0[arg0->unk79_4 + 0xC0] != 0) && (func_808014F0_chgameselect(arg0, &sp34->unk0[arg0->unk79_4 * 0xC + 0x60])))
+            {
+                arg0->unk58 = 0.0f;
+            }
+        }
+        if ((arg0->unk64_19) && !(arg0->unk64_20))
+        {
+            if (GAMESELECT_DATA(arg0)->unk1C > 0.0f)
+            {
+                GAMESELECT_DATA(arg0)->unk1C -= ((1 * time_getDelta()));
+                if (GAMESELECT_DATA(arg0)->unk1C < 0.0f)
+                {
+                    GAMESELECT_DATA(arg0)->unk1C = 0;
+                }
+            }
+        }
+        else if (GAMESELECT_DATA(arg0)->unk1C < 1.0f)
+        {
+            GAMESELECT_DATA(arg0)->unk1C += ((1 * time_getDelta()));
+            if (GAMESELECT_DATA(arg0)->unk1C > 1.0f)
+            {
+                GAMESELECT_DATA(arg0)->unk1C = 1.0f;
             }
         }
     }
@@ -1034,11 +1342,10 @@ void func_80801758_chgameselect(s32 handle, s32 blocked_slot)
     func_80801338_chgameselect(actor, 0);
 }
 
-int chgameselect_entrypoint_2()
+ActorData* chgameselect_entrypoint_2()
 {
     return &D_808080C8_chgameselect;
 }
-
 // Matching: the line breaks in this function are needed for the match.
 int func_8080179C_chgameselect(actor) Actor *actor;
 {
@@ -1066,7 +1373,7 @@ void func_80801AC4_chgameselect(actor) Actor *actor;
     f32 unk_1;
 
     if (!actor->unk64_20) {
-        if ((unk_0 = func_80103C94()) != 0) {
+        if ((unk_0 = func_80103C94(actor)) != 0) {
             func_800B237C(unk_0, pos, &unk_1);
             func_80101010(pos);
             if (event_sendToActorsOfType(0x4AB, 0x31, actor->unk79_4)) {
@@ -1142,49 +1449,48 @@ s32 func_80801BA8_chgameselect(Actor *actor, s32 msg, s32 arg)
     return 1;
 }
 
-void func_80801D74_chgameselect(Actor *actor, s32 arg)
+void func_80801D74_chgameselect(Actor *actor, ModelBin *model)
 {
-    s32 unk_0;
+    AnimCtrl *anctrl;
     Unk80132ED0 *handle;
-    s32 unk_2;
+    void *unk_2;
     f32 pos[3];
     f32 unk_4;
-    s32 unk_5;
+    u8 unk_5;
     s32 i;
     s32 controllers;
-    u8 unk_7;
 
     func_80103D48(actor);
-    unk_0 = func_80104248(actor);
+    anctrl = func_80104248(actor);
     handle = actor->unk0;
-    if (unk_0 && !actor->unk7C_12) {
-        func_8008B304(unk_0);
+    if (anctrl && !actor->unk7C_12) {
+        func_8008B304(anctrl);
     }
-    if (*(s16 *) ((u8 *) handle + 0x10)) {
-        unk_2 = func_800B27E0(arg, unk_0);
-        if (unk_0 && unk_2 && !actor->unk7C_12) {
-            func_8008C200(*(s16 *) ((u8 *) handle + 0x10), unk_2, func_8008AEDC(unk_0));
+    if (handle->unk10) {
+        unk_2 = func_800B27E0(model);
+        if (anctrl && unk_2 && !actor->unk7C_12) {
+            func_8008C200(handle->unk10, unk_2, func_8008AEDC(anctrl));
         }
-        func_800DF72C(func_800AE080(*(s16 *) ((u8 *) handle + 0x10)));
+        func_800DF72C(func_800AE080(handle->unk10));
     }
     if (_subaddiefade_entrypoint_0(actor) < 255) {
         func_800DF410(_subaddiefade_entrypoint_0(actor));
     }
-    func_800DF830(((GameSelectTop *) actor)->top);
+    func_800DF830(actor->unk7A_14);
     func_800DF738(_subaddieskeleton_entrypoint_4(actor));
     if (!actor->unk7C_12) {
-        func_800B237C(func_800B2840(arg), pos, &unk_4);
+        func_800B237C(func_800B2840(model), pos, &unk_4);
         *(s16 *) ((u8 *) handle + 0x1E) = pos[0] * actor->scale;
         *(s16 *) ((u8 *) handle + 0x20) = pos[1] * actor->scale;
         *(s16 *) ((u8 *) handle + 0x22) = pos[2] * actor->scale;
         ((Mass63GameSelectMarker *) handle)->local_0 = (u32) unk_4;
     }
     unk_5 = func_800D731C(actor->unk0->unk14);
-    unk_7 = unk_5;
-    if (unk_5)
-        func_800DF7E8(unk_7);
-    func_80103D70(actor);
-    actor->unk7C_12 = 1;
+    if (unk_5) {
+        func_800DF7E8(unk_5);
+    }
+    func_80103D70_raw(actor);
+    actor->unk7C_12 = TRUE;
     switch (actor->unk79_4) {
         case 0:
         case 1:
@@ -1253,16 +1559,14 @@ s32 flag;
     event_sendToActorsOfType(0x4A8, 0x21, event.local_0);
 }
 
-int chgameselect_entrypoint_3()
+ActorData* chgameselect_entrypoint_3()
 {
-    return (int) D_80808298_chgameselect;
+    return &D_80808298_chgameselect;
 }
-
-int chgameselect_entrypoint_4()
+ActorData* chgameselect_entrypoint_4()
 {
-    return (int) &D_808082E0_chgameselect;
+    return &D_808082E0_chgameselect;
 }
-
 void func_808021E4_chgameselect(u8 *actor)
 {
     s32 zoombox;
@@ -1362,7 +1666,7 @@ void func_80802530_chgameselect(Actor *actor)
 {
     s32 zoom_state;
 
-    _gczoombox_entrypoint_4(*(s32 **) ((char *) actor + 0x28), actor);
+    _gczoombox_entrypoint_4(*(s32 **) ((char *) actor + 0x28));
     zoom_state = _gczoombox_entrypoint_3(*(s32 **) ((char *) actor + 0x28), actor);
     if (zoom_state != *(s32 *) ((char *) actor + 0x20)) {
         *(s32 *) ((char *) actor + 0x20) = zoom_state;
@@ -1381,9 +1685,9 @@ int func_80802588_chgameselect(Actor *actor)
     func_80802620_chgameselect(actor);
 }
 
-int func_808025CC_chgameselect(Actor *actor)
+void func_808025CC_chgameselect(Actor* arg0, GraphicsBuffers* gfx)
 {
-    _gczoombox_entrypoint_2((*(s32 *) ((char *) (actor) + 0x28)));
+    _gczoombox_entrypoint_2((ZoomboxStruct*)arg0->actorData[4], gfx);
 }
 
 s32 func_808025EC_chgameselect(Actor *actor, s32 msg, s32 arg)
@@ -1398,32 +1702,28 @@ s32 func_808025EC_chgameselect(Actor *actor, s32 msg, s32 arg)
     return 1;
 }
 
-int func_80802620_chgameselect(actor)
-Actor *actor;
+void func_80802620_chgameselect(Actor* arg0)
 {
-    _gczoombox_entrypoint_0((*(s32 *) ((char *) (actor) + 0x28)));
+    _gczoombox_entrypoint_0(arg0->actorData[4]);
 }
 
 void func_80802640_chgameselect(handle, string_id, unk_2) s32 handle;
 s32 string_id;
 s32 unk_2;
 {
-    ChGameSelectState *state;
-    // Matching: extra temporary needed for the match.
-    int *text;
-    state = (ChGameSelectState *) func_80106790(handle);
-    if (string_id != *(s32 *) ((char *) state + 24)) {
-        if (*(s32 *) ((char *) state + 48)) {
-            _gldbstring_entrypoint_2((*(s32 *) ((char *) (state) + 24)));
-            *(s32 *) ((char *) state + 48) = 0;
+    Actor *actor;
+    actor = func_80106790(handle);
+    if (string_id != actor->actorData[0]) {
+        if (actor->actorData[6]) {
+            _gldbstring_entrypoint_2(actor->actorData[0]);
+            actor->actorData[6] = 0;
         }
-        *(s32 *) ((char *) state + 24) = string_id;
-        if (string_id) {
-            text = (*(s32 *) ((char *) (state) + 48));
-            (*(s32 *) ((char *) (state) + 48)) = _gldbstring_entrypoint_0(text);
+        actor->actorData[0] = string_id;
+        if (actor->actorData[0]) {
+            actor->actorData[6] = _gldbstring_entrypoint_0(actor->actorData[6], actor->actorData[0]);
         }
-        *(s32 *) ((char *) state + 28) = -1;
-        _gczoombox_entrypoint_32(*(void **) ((char *) state + 40));
+        actor->actorData[1] = -1;
+        _gczoombox_entrypoint_32(actor->actorData[4]);
     }
 }
 
@@ -1466,17 +1766,13 @@ s32 enable;
     }
 }
 
-int chgameselect_entrypoint_5()
+ActorData* chgameselect_entrypoint_5()
 {
-    return (int) &D_80808328_chgameselect;
+    return &D_80808328_chgameselect;
 }
-
-void func_808027D4_chgameselect(s32 arg0)
+void func_808027D4_chgameselect(s32 arg0) 
 {
 }
-
-void func_80803CE0_chgameselect();
-
 void func_808027DC_chgameselect(Actor *actor)
 {
     // Matching: needed for the match.
@@ -1578,9 +1874,9 @@ s32 max_rows;
     func_80101FDC(actor, 1);
 }
 
-void func_80802BE8_chgameselect()
+void func_80802BE8_chgameselect(arg0) Unk80132ED0* arg0;
 {
-    func_808029D8_chgameselect(func_80106790());
+    func_808029D8_chgameselect(func_80106790(arg0));
 }
 
 void func_80802C10_chgameselect(Unk80132ED0 *handle)
@@ -1590,26 +1886,26 @@ void func_80802C10_chgameselect(Unk80132ED0 *handle)
     _gcnewoption_entrypoint_38(actor_getAdditionalMem(actor, 0), 1);
 }
 
-int func_80802C48_chgameselect()
+int func_80802C48_chgameselect(handle) Unk80132ED0 *handle;
 {
     s32 actor;
-    actor = func_80106790();
+    actor = func_80106790(handle);
     _gcnewoption_entrypoint_39(actor_getAdditionalMem(actor, 0));
 }
 
-int func_80802C7C_chgameselect()
+int func_80802C7C_chgameselect(handle) Unk80132ED0 *handle;
 {
     u8 *actor;
-    actor = func_80106790();
+    actor = func_80106790(handle);
     actor[0x65] &= 0xFFEF;
     _gcnewoption_entrypoint_37(actor_getAdditionalMem(actor, 0), 1);
 }
 
-void func_80802CC0_chgameselect()
+void func_80802CC0_chgameselect(handle) Unk80132ED0 *handle;
 {
     u8 *actor;
 
-    actor = func_80106790();
+    actor = func_80106790(handle);
     actor[0x65] &= 0xFFEF;
     _gcnewoption_entrypoint_37(actor_getAdditionalMem(actor, 0), 0);
 }
@@ -1680,12 +1976,12 @@ s32 max_rows;
     _gcnewoption_entrypoint_11(menu);
 }
 
-s32 func_80802F8C_chgameselect()
+s32 func_80802F8C_chgameselect(handle) Unk80132ED0 *handle;
 {
     u8 *actor;
     s32 result;
 
-    actor = (u8 *) func_80106790();
+    actor = (u8 *) func_80106790(handle);
     result = _gcnewoption_entrypoint_37(actor_getAdditionalMem((int) actor, 0), 1);
     if (result != 0) {
         actor[0x65] &= 0xFFEF;
@@ -1829,8 +2125,6 @@ void func_80803420_chgameselect(s32 actor, s32 menu)
     _gcnewoption_entrypoint_41(menu, *(s32 *) ((char *) actor + 0x30));
 }
 
-
-
 int func_808034BC_chgameselect(actor, menu, index, action) s32 actor; s32 menu; u32 index; s32 action;
 {
   switch (action)
@@ -1883,6 +2177,7 @@ int func_808034BC_chgameselect(actor, menu, index, action) s32 actor; s32 menu; 
 
   }
 }
+
 void func_80803604_chgameselect(menu, index, unk_2, play_sound) s32 menu;
 s32 index;
 s32 unk_2;
@@ -1935,7 +2230,6 @@ s32 func_80803718_chgameselect()
 {
     return _glsavegame_entrypoint_3();
 }
-
 
 int func_80803738_chgameselect(slot, out_time, out_count) s32 slot; s32 *out_time; s32 *out_count;
 {
@@ -2203,7 +2497,7 @@ s32 *args;
     u8 *src;
     s32 arg_index;
 
-    src = _gldbstring_entrypoint_1(_gldbstring_entrypoint_0(0), (s16) text_index);
+    src = _gldbstring_entrypoint_1(_gldbstring_entrypoint_0(0, string_id), (s16) text_index);
     out = buffer;
     arg_index = 0;
     for (; *src; src++) {
@@ -2228,7 +2522,7 @@ void func_80803F90_chgameselect(s32 unk_0, s32 count, s16 *pairs)
     s32 strings;
     s32 i;
     s16 *pair;
-    string_setNull();
+    string_setNull(unk_0);
     // Matching: empty condition is needed for the match.
     if ((unk_0 && unk_0) && unk_0) {
     }
@@ -2255,7 +2549,7 @@ s32 menu;
 s32 index;
 s32 play_sound;
 {
-    if (!_gcnewoption_entrypoint_19()) {
+    if (!_gcnewoption_entrypoint_19(menu, index)) {
         _gcnewoption_entrypoint_23(menu, index);
         _gcnewoption_entrypoint_13(menu, index, D_808083C8_chgameselect);
         if (play_sound != 0) {
@@ -2283,7 +2577,7 @@ s32 menu;
 s32 index;
 s32 play_sound;
 {
-    if (!_gcnewoption_entrypoint_18()) {
+    if (!_gcnewoption_entrypoint_18(menu, index)) {
         _gcnewoption_entrypoint_22(menu, index);
         _gcnewoption_entrypoint_13(menu, index, &D_808083D8_chgameselect);
         if (play_sound != 0) {
@@ -2588,9 +2882,9 @@ Actor *actor;
     func_80802C48_chgameselect(*(s32 *) ((char *) actor + 0x30));
     func_808026C8_chgameselect(*(s32 *) ((char *) actor + 0x2C), 1);
     *(s32 *) ((char *) actor + 0x18) = 0;
-    if (*(s32 *) ((char *) actor + 0x34) != 0) {
-        func_800FFA88(*(s32 *) ((char *) actor + 0x34));
-        *(s32 *) ((char *) actor + 0x34) = 0;
+    if (*(Unk80132ED0 **) ((char *) actor + 0x34) != 0) {
+        func_800FFA88(*(Unk80132ED0 **) ((char *) actor + 0x34));
+        *(Unk80132ED0 **) ((char *) actor + 0x34) = 0;
     }
 }
 
@@ -2629,9 +2923,9 @@ int func_80804B4C_chgameselect(Actor *actor)
     return -1;
 }
 
-void func_80804B90_chgameselect(u8 *actor)
+void func_80804B90_chgameselect(Actor* arg0)
 {
-    func_80801658_chgameselect(*(s32 **) (actor + 0x28), 0);
+    func_80801658_chgameselect(arg0->actorData[4], 0);
 }
 
 void func_80804BB4_chgameselect(s32 actor, s32 unused, s32 item)
@@ -2736,26 +3030,6 @@ void func_80804F14_chgameselect(void *actor)
     func_80801658_chgameselect((*(void **) ((char *) actor + 0x28)), 0);
 }
 
-void func_80806A88_chgameselect();
-
-void func_80806834_chgameselect();
-
-void func_80806540_chgameselect();
-
-void func_80806408_chgameselect();
-
-void func_808061A8_chgameselect();
-
-void func_80805FCC_chgameselect();
-
-s32 func_80805F30_chgameselect();
-
-void func_80805CD8_chgameselect();
-
-void func_80805474_chgameselect();
-
-void func_8080537C_chgameselect();
-
 void func_80804F38_chgameselect(Actor *actor, s32 param_1, s32 item)
 {
     switch (actor->actorData[0]) {
@@ -2831,8 +3105,6 @@ void func_80804F38_chgameselect(Actor *actor, s32 param_1, s32 item)
             func_80800478_chgameselect(actor, 1);
     }
 }
-
-void func_80806370_chgameselect();
 
 void func_808051B4_chgameselect(actor, param_1, unused) Actor *actor;
 s32 param_1;
@@ -2926,9 +3198,9 @@ void func_8080537C_chgameselect(s32 *actor, s32 layout, s32 selected)
     actor[0x18 / 4] = layout;
 }
 
-void func_80805474_chgameselect(s32 actor, s32 selected)
+void func_80805474_chgameselect(s32 arg0,s32 arg1)
 {
-    func_8080537C_chgameselect(actor, 0x1, selected);
+    func_8080537C_chgameselect(arg0,0x1,arg1);
 }
 
 void func_80805498_chgameselect(u8 *actor, void *menu)
@@ -3053,7 +3325,6 @@ void func_8080569C_chgameselect(u8 *actor, u32 menu)
     }
 }
 
-
 int func_8080595C_chgameselect(s32 *actor, s32 menu, s32 item)
 {
     s32 choice;
@@ -3091,6 +3362,7 @@ func_80803C80_chgameselect();
 }
 return -1;
 }
+
 void func_80805AC0_chgameselect(u8 *actor, s32 menu, s32 item)
 {
     s32 state;
@@ -3326,14 +3598,14 @@ s32 refresh;
         _gczoomboxdata_entrypoint_0(D_8080841C_chgameselect[choice]);
 }
 
-int func_808062A8_chgameselect()
+s32 func_808062A8_chgameselect()
 {
     return _gcstatusDll_entrypoint_13() - 1;
 }
 
-s32 func_808062CC_chgameselect(s32 player, s32 choice)
+void func_808062CC_chgameselect(s32 arg0, s32 arg1)
 {
-    _gcstatusDll_entrypoint_3(player, choice + 1);
+    _gcstatusDll_entrypoint_3(arg0, arg1 + 1);
 }
 
 // Steps a row's choice by delta within 0..4, skipping choice 2 while it is locked.
@@ -3413,7 +3685,7 @@ void func_808064E8_chgameselect(s32 unused_0, s32 unused_1, s32 entry, s32 kind)
             func_800AA054(entry);
         }
     } else {
-        func_800AA074(entry);
+        func_800AA074();
     }
 }
 
@@ -3669,14 +3941,10 @@ int func_80806BD4_chgameselect(s32 param_0, s32 param_1, s32 param_2)
     func_80806AF4_chgameselect(param_1, param_2, prev);
 }
 
-// Multiplayer tournament scoreboard actor: one panel per player, sorted scores, winner highlight.
-int *chgameselect_entrypoint_6()
+ActorData* chgameselect_entrypoint_6()
 {
     return &D_808084B4_chgameselect;
 }
-
-void func_808073AC_chgameselect();
-
 // Creates one zoombox per player for the multiplayer scoreboard.
 void func_80806C54_chgameselect(actor) Actor *actor;
 {
@@ -3702,8 +3970,6 @@ void func_80806C54_chgameselect(actor) Actor *actor;
     *(s16 *) (data + 0x24) = *(s16 *) (data + 0x26);
     func_808073AC_chgameselect(actor);
 }
-
-void func_80807824_chgameselect();
 
 void func_80806D98_chgameselect(Actor *this)
 {
@@ -3987,15 +4253,17 @@ void func_80807824_chgameselect(s32 actor)
     }
 }
 
-int chgameselect_entrypoint_7()
+
+ActorData* chgameselect_entrypoint_7()
 {
-    return D_80808504_chgameselect;
+    return &D_80808504_chgameselect;
 }
 
-void func_808078F0_chgameselect(void *actor)
+void func_808078F0_chgameselect(Actor* arg0)
 {
-    *(u16 *) ((u8 *) actor + 0x6E) &= 0xFE00;
+    arg0->unk6C_0 = 0;
 }
+
 
 // Interpolates the camera between the stored start and target poses.
 void func_80807900_chgameselect(Actor *actor)
@@ -4018,10 +4286,9 @@ void func_80807900_chgameselect(Actor *actor)
     }
 }
 
-void func_808079C8_chgameselect(s32 arg0)
+void func_808079C8_chgameselect(s32 arg0) 
 {
 }
-
 s32 func_808079D0_chgameselect(s32 actor, s32 msg, S16Pair args)
 {
     if (msg == 0x21) {
@@ -4087,353 +4354,3 @@ s32 mode;
         func_80101FDC(param_0, 2);
     }
 }
-
-extern void func_8010A730();
-GameSelectSound D_80807DB0_chgameselect[8] = {0x18DE, 0x2, 0x18DE, 0x2, 0x18DE, 0x2, 0x18DF, 0x3,
-                                              0x18E0, 0x4, 0x18E1, 0x5, 0x18E2, 0x6, 0x18E3, 0x7};
-GameSelectCallback61 D_80807DD0_chgameselect[10] = {0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0x0,
-                                                    0x0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0x0,
-                                                    0x0,
-                                                    (void *) func_8080413C_chgameselect,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0x0,
-                                                    0x0,
-                                                    (void *) func_808041C8_chgameselect,
-                                                    (void *) func_80804220_chgameselect,
-                                                    (void *) func_808042A8_chgameselect,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    (void *) func_80804404_chgameselect,
-                                                    0x0,
-                                                    0x0,
-                                                    (void *) func_8080444C_chgameselect,
-                                                    (void *) func_808044A4_chgameselect,
-                                                    (void *) func_8080450C_chgameselect,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    (void *) func_808045E4_chgameselect,
-                                                    0x0,
-                                                    0x0,
-                                                    (void *) func_80804E34_chgameselect,
-                                                    (void *) func_80804F14_chgameselect,
-                                                    0,
-                                                    (void *) func_80805498_chgameselect,
-                                                    (void *) func_8080595C_chgameselect,
-                                                    (void *) func_80805AC0_chgameselect,
-                                                    (void *) func_80804F38_chgameselect,
-                                                    (void *) func_808051B4_chgameselect,
-                                                    (void *) func_8080569C_chgameselect,
-                                                    (void *) func_808064E8_chgameselect,
-                                                    (void *) func_80806800_chgameselect,
-                                                    (u32) func_80806B5C_chgameselect,
-                                                    (u32) func_80806BD4_chgameselect,
-                                                    (void *) func_8080462C_chgameselect,
-                                                    (void *) func_80804694_chgameselect,
-                                                    0,
-                                                    (void *) func_808046D0_chgameselect,
-                                                    (void *) func_80804750_chgameselect,
-                                                    (void *) func_80804878_chgameselect,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    (void *) func_808048F8_chgameselect,
-                                                    (u32) func_80804A8C_chgameselect,
-                                                    (u32) func_80804AF0_chgameselect,
-                                                    (void *) func_80804B4C_chgameselect,
-                                                    (void *) func_80804B90_chgameselect,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    (void *) func_80804BB4_chgameselect,
-                                                    (void *) func_80804BF4_chgameselect,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0x0,
-                                                    0x0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0x0,
-                                                    0x0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0,
-                                                    0x0,
-                                                    0x0};
-int D_80807FD8_chgameselect[18] = {0x15804A7,
-                                   0x9,
-                                   0x0,
-                                   (u32) func_8080015C_chgameselect,
-                                   (u32) func_80102EC0,
-                                   (u32) func_8010A730,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_80800440_chgameselect,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_8080000C_chgameselect,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFDBFE,
-                                   (u32) func_80800228_chgameselect,
-                                   0x0};
-u8 D_80808020_chgameselect[24] = {0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,
-                                  0x3F, 0x80, 0x0,  0x0,  0x3, 0xD0, 0x0, 0x9,
-                                  0x40, 0x26, 0x66, 0x66, 0x3, 0xD4, 0x0, 0x4A};
-int D_80808038_chgameselect[18] = {0x15804AB,
-                                   0x8620001,
-                                   (u32) &D_80808020_chgameselect,
-                                   (u32) func_80800E24_chgameselect,
-                                   (u32) func_80102EC0,
-                                   (u32) func_808012E4_chgameselect,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x444,
-                                   0x0,
-                                   0x0,
-                                   0xD80000,
-                                   (u32) func_80800D74_chgameselect,
-                                   (u32) func_80107C2C,
-                                   -0x7F7FFFEE,
-                                   (u32) func_808011B4_chgameselect,
-                                   0x0};
-u8 D_80808080_chgameselect[40] = {0x0, 0x0, 0x0,  0x0,  0x0,  0x0,  0x0, 0x0,  0x0, 0x0,
-                                  0x0, 0x0, 0x3,  0x5B, 0x0,  0x44, 0x0, 0x0,  0x0, 0x0,
-                                  0x0, 0x0, 0x0,  0x0,  0x40, 0x70, 0x0, 0x0,  0x3, 0x5B,
-                                  0x0, 0x9, 0x40, 0x70, 0x0,  0x0,  0x3, 0x5B, 0x0, 0xA};
-GameSelectPair D_808080A8_chgameselect[8] = {0x80C, 0x8, 0x80D, 0x9, 0x80E, 0xA, 0x80F, 0x2,
-                                             0x813, 0x3, 0x812, 0x4, 0x811, 0x5, 0x810, 0x6};
-void *D_808080C8_chgameselect = (void *) 0x015804A8;
-static u32 D_808080C8_chgameselect_rest[17] = {0x1,
-                                               (u32) &D_80808080_chgameselect,
-                                               (u32) func_80801AC4_chgameselect,
-                                               (u32) func_80102EC0,
-                                               (u32) func_801018A4,
-                                               0x0,
-                                               0x0,
-                                               0x0,
-                                               0x424,
-                                               0x0,
-                                               0x0,
-                                               0x0,
-                                               0x0,
-                                               (u32) func_80107C2C,
-                                               0x80802002,
-                                               (u32) func_80801BA8_chgameselect,
-                                               0x0};
-u8 D_80808110_chgameselect[352] = {
-    0x3F, 0x2,  0x8F, 0x5C, 0x3F, 0x19, 0x99, 0x9A, 0x3F, 0x2B, 0x85, 0x1F, 0x3F, 0x38, 0x51, 0xEC,
-    0x3F, 0x45, 0x1E, 0xB8, 0x3F, 0x4A, 0x3D, 0x71, 0x3F, 0x54, 0x7A, 0xE1, 0x3F, 0x5E, 0xB8, 0x52,
-    0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0x3D, 0xA3, 0xD7, 0xA,
-    0x3E, 0xF,  0x5C, 0x29, 0x3E, 0x6B, 0x85, 0x1F, 0x3E, 0x8F, 0x5C, 0x29, 0x3E, 0xA6, 0x66, 0x66,
-    0x3E, 0xB8, 0x51, 0xEC, 0x3E, 0xC7, 0xAE, 0x14, 0x3E, 0xDC, 0x28, 0xF6, 0xBF, 0x80, 0x0,  0x0,
-    0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0x3E, 0x9E, 0xB8, 0x52, 0x3E, 0xC2, 0x8F, 0x5C,
-    0x3E, 0xE1, 0x47, 0xAE, 0x3F, 0x0,  0x0,  0x0,  0x3F, 0xC,  0xCC, 0xCD, 0x3F, 0x14, 0x7A, 0xE1,
-    0x3F, 0x1E, 0xB8, 0x52, 0x3F, 0x28, 0xF5, 0xC3, 0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,
-    0xBF, 0x80, 0x0,  0x0,  0x3E, 0xF,  0x5C, 0x29, 0x3E, 0x61, 0x47, 0xAE, 0x3E, 0xA1, 0x47, 0xAE,
-    0x3E, 0xC2, 0x8F, 0x5C, 0x3E, 0xEB, 0x85, 0x1F, 0x3F, 0x5,  0x1E, 0xB8, 0xBF, 0x80, 0x0,  0x0,
-    0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,
-    0x3E, 0x38, 0x51, 0xEC, 0x3F, 0x11, 0xEB, 0x85, 0x3F, 0x3A, 0xE1, 0x48, 0xBF, 0x80, 0x0,  0x0,
-    0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,
-    0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0x3E, 0x85, 0x1E, 0xB8,
-    0x3E, 0x9F, 0xBE, 0x77, 0x3E, 0xB9, 0xDB, 0x23, 0x3E, 0xD7, 0xA,  0x3D, 0x3E, 0xF7, 0xCE, 0xD9,
-    0x3F, 0x8,  0xF5, 0xC3, 0x3F, 0x17, 0xA,  0x3D, 0x3F, 0x26, 0x66, 0x66, 0x3F, 0x28, 0xF5, 0xC3,
-    0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0x3E, 0x8F, 0x5C, 0x29, 0x3E, 0xBD, 0x70, 0xA4,
-    0x3E, 0xEB, 0x85, 0x1F, 0x3F, 0x5,  0x1E, 0xB8, 0x3F, 0x1E, 0xB8, 0x52, 0x3F, 0x28, 0xF5, 0xC3,
-    0x3F, 0x59, 0x99, 0x9A, 0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,  0xBF, 0x80, 0x0,  0x0,
-    0xBF, 0x80, 0x0,  0x0,  0x3E, 0x42, 0x8F, 0x5C, 0x3E, 0x57, 0xA,  0x3D, 0x3E, 0x6B, 0x85, 0x1F,
-    0x3E, 0x82, 0x8F, 0x5C, 0x3E, 0x8F, 0x5C, 0x29, 0x3E, 0x99, 0x99, 0x9A, 0x3E, 0xD1, 0xEB, 0x85,
-    0x3E, 0xE6, 0x66, 0x66, 0x3F, 0x1C, 0x28, 0xF6, 0x3F, 0x26, 0x66, 0x66, 0xBF, 0x80, 0x0,  0x0};
-u8 D_80808270_chgameselect[16] = {0x4, 0x11, 0x4, 0x11, 0x4, 0x11, 0x5, 0x64,
-                                  0x6, 0x27, 0x5, 0x64, 0x5, 0x64, 0x5, 0x64};
-u8 D_80808280_chgameselect[8] = {0x9, 0x9, 0x9, 0x12, 0x14, 0x12, 0x12, 0x12};
-u8 D_80808288_chgameselect[16] = {0x3D, 0xA3, 0xD7, 0xA, 0x3E, 0xF0, 0xA3, 0xD7,
-                                  0x3F, 0x23, 0xD7, 0xA, 0xBF, 0x80, 0x0,  0x0};
-s32 D_80808298_chgameselect[18] = {0x15804A9,
-                                   -0xFFFF,
-                                   0x0,
-                                   (u32) func_80802248_chgameselect,
-                                   (u32) func_80102EC0,
-                                   (u32) func_808025CC_chgameselect,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x20404,
-                                   (u32) func_80802480_chgameselect,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_808021E4_chgameselect,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFDFFE,
-                                   (u32) func_808025EC_chgameselect,
-                                   0x0};
-int D_808082E0_chgameselect[18] = {0x15804AA,
-                                   -0xFFFF,
-                                   0x0,
-                                   (u32) func_80802530_chgameselect,
-                                   (u32) func_80102EC0,
-                                   (u32) func_808025CC_chgameselect,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x20404,
-                                   (u32) func_80802588_chgameselect,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_808024D4_chgameselect,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFDFFE,
-                                   (u32) func_808025EC_chgameselect,
-                                   0x0};
-int D_80808328_chgameselect[18] = {0x15804AC,
-                                   -0xFFFF,
-                                   0x0,
-                                   (u32) func_808027DC_chgameselect,
-                                   (u32) func_80102EC0,
-                                   (u32) func_80802994_chgameselect,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x20404,
-                                   (u32) func_808029D8_chgameselect,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_808027D4_chgameselect,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFDFFE,
-                                   (u32) func_80802A0C_chgameselect,
-                                   0x0};
-s32 D_80808370_chgameselect[12] = {
-    0x40, (u32) func_808039D0_chgameselect, 0x42, (u32) func_808039D0_chgameselect,
-    0x48, (u32) func_808039D0_chgameselect, 0x46, (u32) func_80803A18_chgameselect,
-    0x4C, (u32) func_80803A18_chgameselect, 0x4D, (u32) func_80803A88_chgameselect};
-s32 D_808083A0_chgameselect[10] = {
-    0x40, (u32) func_80803AB0_chgameselect, 0x42, (u32) func_80803AB0_chgameselect,
-    0x48, (u32) func_80803AB0_chgameselect, 0x46, (u32) func_80803A58_chgameselect,
-    0x4C, (u32) func_80803A58_chgameselect};
-s32 D_808083C8_chgameselect[2] = {0xFF, 0xFF0000};
-s32 D_808083D0_chgameselect[2] = {0xFF00FF, 0xFF0000};
-s32 D_808083D8_chgameselect[2] = {0xFF00FF, 0x0};
-s16 D_808083E0_chgameselect[4] = {0xAF, 0x47, 0xA3, 0x0};
-s16 D_808083E8_chgameselect[3][3] = {0x18E5, 0x0, 0x41, 0x18E6, 0x1, 0x42, 0x18E8, 0x2, 0x22};
-u8 D_808083FC_chgameselect[4] = {0x10, 0x6F, 0x22, 0x0};
-u32 D_80808400_chgameselect[1] = {0xC0D1000};
-u8 D_80808404_chgameselect[4] = {0xC, 0x9F, 0x6F, 0x5};
-u32 D_80808408_chgameselect[1] = {0x366B46AC};
-u8 D_8080840C_chgameselect[8] = {0xD, 0x7E, 0x40, 0xA2, 0xCB, 0x0, 0x0, 0x0};
-u32 D_80808414_chgameselect[2] = {0x5060708, 0x9000000};
-u8 D_8080841C_chgameselect[8] = {0xC, 0x10, 0x13, 0x6F, 0x22, 0x0, 0x0, 0x0};
-GameSelEntry D_80808424_chgameselect[12] = {
-    0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
-    0x3, 0xF,  0x3, -0x1, 0x18E1, 0x0,    (void *) &D_80808400_chgameselect,
-    0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
-    0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
-    0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
-    0x4, 0x14, 0x8, -0x1, 0x18F5, 0x0,    (void *) &D_80808408_chgameselect,
-    0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
-    0x5, 0x0,  0xA, 0xA,  0x18F1, 0x18F1, (void *) &D_80808414_chgameselect,
-    0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
-    0x0, 0x0,  0x0, 0x0,  0x0,    0x0,    0,
-    0x4, 0x0,  0x8, -0x1, 0x18F5, 0x0,    (void *) &D_80808408_chgameselect,
-    0x4, 0xA,  0x8, -0x1, 0x18F5, 0x0,    (void *) &D_80808408_chgameselect};
-int D_808084B4_chgameselect[18] = {0x15804B6,
-                                   -0xFFFF,
-                                   0x0,
-                                   (u32) func_80806D98_chgameselect,
-                                   (u32) func_80102EC0,
-                                   (u32) func_80806FAC_chgameselect,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x20404,
-                                   (u32) func_80807030_chgameselect,
-                                   0x0,
-                                   0x280000,
-                                   (u32) func_80806C54_chgameselect,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFDFFE,
-                                   (u32) func_808070C0_chgameselect,
-                                   0x0};
-u8 D_808084FC_chgameselect[8] = {0x0, 0xFF, 0x0, 0xFF, 0x0, 0xFF, 0x0, 0x0};
-s32 D_80808504_chgameselect[19] = {0x15804B9,
-                                   0x1,
-                                   0x0,
-                                   (u32) func_80807900_chgameselect,
-                                   (u32) func_80102EC0,
-                                   (u32) func_8010A730,
-                                   0x0,
-                                   0x0,
-                                   0x0,
-                                   0x4,
-                                   (u32) func_808079C8_chgameselect,
-                                   0x0,
-                                   0x0,
-                                   (u32) func_808078F0_chgameselect,
-                                   (u32) func_80107C2C,
-                                   -0x7FFFDFFE,
-                                   (u32) func_808079D0_chgameselect,
-                                   0x0,
-                                   0x0};

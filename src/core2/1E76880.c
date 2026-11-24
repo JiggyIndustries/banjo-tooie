@@ -1,54 +1,35 @@
-// Player turn control (PlayerState+0xFC): maps the camera-relative stick direction to the
-// ideal yaw per mode (follow, reversed, snap, threshold, keep, stick-X steer), then updates yaw.
-// Also helpers that align pitch and roll to the floor normal.
-
 #include "core2/1E76880.h"
 
-extern f32 bastick_getX(PlayerState *);
-extern f32 mlAbsF(f32);
-extern f32 func_800F1344(f32, f32, f32, f32, f32);
-extern f32 yaw_getIdeal(PlayerState *);
-extern void yaw_setIdeal(PlayerState *, f32);
-f32 bastick_distance();
-f32 bastick_getAngleRelativeToBanjo();
-void yaw_update();
-void yaw_set(void *, f32);
-f32 func_800F1DCC(f32 a, f32 b);
-extern f32 yaw_get(PlayerState *);
-extern f32 ml_normalizeAngle_f(f32);
-extern void func_800F1B78(f32 *, f32 *, f32, f32);
-extern void func_8009BF5C(PlayerState *, f32);
-extern void baroll_setIdeal(PlayerState *, f32);
-
-s32 func_8009CF90()
+s32 func_8009CF90() 
 {
     return 0x8;
 }
 
-// TU-NOTE: PlayerState+0xFC points to the turn-control state: +0 mode, +4 angle threshold.
-void func_8009CF98(PlayerState *self)
+void func_8009CF98(PlayerState* self)
 {
-    yaw_init();
-    // Matching: raw pointer casts needed for the match.
-    *(f32 *) ((u8 *) *(u8 **) ((u8 *) self + 0xFC) + 4) = 0.0f;
-    *(s32 *) ((u8 *) *(u8 **) ((u8 *) self + 0xFC) + 0) = 0;
+    yaw_init(self);
+    self->unkFC->unk4 = 0.0f;
+    self->unkFC->unk0 = 0;
     func_8009D2D8(self, 1);
 }
 
-// Sets the angle threshold used by mode 7.
-void func_8009CFD8(PlayerState *self, f32 threshold)
+void func_8009CFD8(PlayerState* self, f32 arg1)
 {
-    *(f32 *) (*(s32 *) ((s8 *) self + 252) + 4) = threshold;
+    self->unkFC->unk4 = arg1;
 }
 
-// Steers ideal yaw by stick X.
-void func_8009CFE8(PlayerState *self)
+void func_8009CFE8(PlayerState* self)
 {
-    f32 x = bastick_getX(self);
+    f32 x;
     f32 delta;
-    if (0.03f < mlAbsF(x)) {
+
+    x = bastick_getX(self);
+    if (mlAbsF(x) > 0.03f)
+    {
         delta = func_800F1344(x, 0.0f, 1.0f, 1.0f, 6.0f);
-    } else {
+    }
+    else
+    {
         delta = 0.0f;
     }
     yaw_setIdeal(self, yaw_getIdeal(self) + delta);
@@ -56,89 +37,93 @@ void func_8009CFE8(PlayerState *self)
 
 // Per-frame yaw control, by mode: 1 follow stick, 5 reversed, 3 keep ideal,
 // 6 stick-X steering, 4 snap, 7 follow stick past threshold, 8 follow or keep current.
-void func_8009D088(u8 *self)
+void func_8009D088(PlayerState* self)
 {
-    switch (**(u32 **) ((s8 *) self + 0xFC)) {
+    switch (**(u32 **) ((s8 *) ((u8 *)self) + 0xFC)) {
         case 0:
             break;
         case 1:
-            if (bastick_distance(self) != 0.0f) {
-                yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
+            if (bastick_distance(((u8 *)self)) != 0.0f) {
+                yaw_setIdeal(((u8 *)self), bastick_getAngleRelativeToBanjo(((u8 *)self)));
             }
-            yaw_update(self);
+            yaw_update(((u8 *)self));
             return;
         case 5:
-            if (bastick_distance(self) != 0.0f) {
-                yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self) + 180.0f);
+            if (bastick_distance(((u8 *)self)) != 0.0f) {
+                yaw_setIdeal(((u8 *)self), bastick_getAngleRelativeToBanjo(((u8 *)self)) + 180.0f);
             }
-            yaw_update(self);
+            yaw_update(((u8 *)self));
             return;
         case 3:
-            yaw_update(self);
+            yaw_update(((u8 *)self));
             return;
         case 6:
-            func_8009CFE8(self);
-            yaw_update(self);
+            func_8009CFE8(((u8 *)self));
+            yaw_update(((u8 *)self));
             return;
         case 4:
-            if (bastick_distance(self) != 0.0f) {
-                yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
-                yaw_set(self, yaw_getIdeal(self));
+            if (bastick_distance(((u8 *)self)) != 0.0f) {
+                yaw_setIdeal(((u8 *)self), bastick_getAngleRelativeToBanjo(((u8 *)self)));
+                yaw_set(((u8 *)self), yaw_getIdeal(((u8 *)self)));
             }
-            yaw_update(self);
+            yaw_update(((u8 *)self));
             return;
         case 7:
-            if (bastick_distance(self) != 0.0f) {
-                f32 stick_angle = bastick_getAngleRelativeToBanjo(self);
-                if (*(f32 *) ((s8 *) *(u32 **) ((s8 *) self + 0xFC) + 4) <=
-                    mlAbsF(func_800F1DCC(yaw_getIdeal(self), stick_angle))) {
-                    yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
+            if (bastick_distance(((u8 *)self)) != 0.0f) {
+                f32 stick_angle = bastick_getAngleRelativeToBanjo(((u8 *)self));
+                if (*(f32 *) ((s8 *) *(u32 **) ((s8 *) ((u8 *)self) + 0xFC) + 4) <=
+                    mlAbsF(func_800F1DCC(yaw_getIdeal(((u8 *)self)), stick_angle))) {
+                    yaw_setIdeal(((u8 *)self), bastick_getAngleRelativeToBanjo(((u8 *)self)));
                 }
             }
-            yaw_update(self);
+            yaw_update(((u8 *)self));
             return;
         case 8:
-            if (bastick_distance(self) != 0.0f) {
-                yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
+            if (bastick_distance(((u8 *)self)) != 0.0f) {
+                yaw_setIdeal(((u8 *)self), bastick_getAngleRelativeToBanjo(((u8 *)self)));
             } else {
-                yaw_setIdeal(self, yaw_get(self));
+                yaw_setIdeal(((u8 *)self), yaw_get(((u8 *)self)));
             }
-            yaw_update(self);
+            yaw_update(((u8 *)self));
             return;
         case 9:
-            yaw_update(self);
+            yaw_update(((u8 *)self));
     }
 }
 
-void func_8009D2D8(self, mode) PlayerState *self;
-s32 mode;
+void func_8009D2D8(PlayerState* self, s32 arg1)
 {
-    **(s32 **) ((u8 *) self + 0xFC) = mode;
+    self->unkFC->unk0 = arg1;
 }
 
-u32 func_8009D2E4(u8 *self)
+s32 func_8009D2E4(PlayerState* self)
 {
-    return **(s32 ***) (self + 0xFC);
+    return self->unkFC->unk0;
 }
 
-// Aligns pitch and roll to the floor normal, relative to yaw (or yaw + 180 if reversed).
-void func_8009D2F0(PlayerState *self, s32 reversed, f32 unk_0)
+void func_8009D2F0(PlayerState* self, s32 arg1, f32 arg2)
 {
-    f32 normal[3];
-    f32 angles[3];
-    if ((func_80096628(self) & 2) == 0) {
-        func_800963C0(self, normal);
-        if (reversed != 0) {
-            func_800F1B78(angles, normal, ml_normalizeAngle_f(yaw_get(self) + 180.0f), unk_0);
-        } else {
-            func_800F1B78(angles, normal, yaw_get(self), unk_0);
-        }
-        func_8009BF5C(self, angles[0]);
-        baroll_setIdeal(self, angles[2]);
+    f32 sp34[3];
+    f32 sp28[3];
+
+    if (func_80096628(self) & 2)
+    {
+        return;
     }
+    func_800963C0(self, sp34);
+    if (arg1)
+    {
+        func_800F1B78(sp28, sp34, ml_normalizeAngle_f(yaw_get(self) + 180.0f), arg2);
+    }
+    else
+    {
+        func_800F1B78(sp28, sp34, yaw_get(self), arg2);
+    }
+    func_8009BF5C(self, sp28[0]);
+    baroll_setIdeal(self, sp28[2]);
 }
 
-void func_8009D3A8(PlayerState *self, s32 reversed)
+void func_8009D3A8(PlayerState* self, s32 arg1)
 {
-    func_8009D2F0(self, reversed, 1.0f);
+    func_8009D2F0(self, arg1, 1.0f);
 }

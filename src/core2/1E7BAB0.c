@@ -1,237 +1,167 @@
-// Most likely the player's dynamic lighting: collects nearby point lights plus the floor-tinted
-// ambient light each frame, smooths the colors and hands them to the model renderer.
-#include "common.h"
+#include "core2/1E7BAB0.h"
 
-#define STATE(p) (*(LocalState **) ((u8 *) (p) + 0xB4))
-extern u8 D_80119270[];
-// Light entry of the light set (see 1E8CC00.c).
 typedef struct {
-    u8 pad_0[0xC]; // direction
-    s32 color[3];
-    f32 distance;
-} LocalHit;
-// Player lighting state, found at PlayerState+0xB4.
-typedef struct {
-    s8 limit; // max number of lights
-    u8 enabled;
-    u8 pad_2[2]; // +2: active flag, +3: once-per-frame guard
-    void *light_set;
-    s32 color[3]; // smoothed light color
-} LocalState;
-extern f32 func_80092B8C(void *, f32 *);
-extern s32 func_800B3494(void *, f32 *, f32);
-extern s32 func_800B36C0(void *, s32 *, s32 *, f32);
-extern void func_800B37A4(void *, LocalHit **, LocalHit **);
-extern s32 func_800B38E8();
-s32 func_800A25D0();
-void func_800A25DC();
+    /* 0x00 */ s16 map;
+    /* 0x02 */ u8 unk2;
+    /* 0x03 */ u8 unk3;
+} BaUnknownB4Entry;
 
-s32 func_800A21C0()
+BaUnknownB4Entry D_80119270[44] = {{292, 1, 1}, {185, 1, 1}, {196, 1, 1}, {241, 2, 1}, {231, 1, 1}, {392, 0, 0}, {386,
+    0, 0}, {356, 0, 0}, {357, 0, 0}, {358, 0, 0}, {253, 0, 0}, {254, 0, 0}, {284,
+    0, 0}, {285, 0, 0}, {228, 0, 0}, {379, 0, 0}, {229, 0, 0}, {380, 0, 0}, {381,
+    0, 0}, {387, 0, 0}, {291, 0, 0}, {272, 1, 1}, {252, 1, 1}, {9, 0, 0}, {8, 0,
+    0}, {25, 0, 0}, {176, 0, 0}, {389, 0, 0}, {336, 2, 1}, {184, 1, 1}, {199, 1,
+    1}, {214, 1, 1}, {423, 1, 1}, {424, 1, 1}, {425, 1, 1}, {274, 1, 1}, {256, 1,
+    1}, {295, 1, 1}, {296, 1, 1}, {310, 1, 1}, {-1, 2, 1}, {0, 0, 0}, {0, 0, 0},
+    {0, 0, 0}};
+
+s32 func_800A21C0() 
 {
     return 0x14;
 }
 
-// Looks the current map up in D_80119270 (entries {s16 map, u8 limit, u8 enabled},
-// terminated by -1) and stores limit/enabled in the player's lighting state.
-void func_800A21C8(u8 *player)
+void func_800A21C8(PlayerState* self)
 {
-    s32 map_id;
-    s32 index;
-    s8 limit;
-    u8 *state;
-    u8 *entry;
+    s32 map;
+    s32 i;
+    BaUnknownB4Entry* entry;
 
-    map_id = map_getCurrent();
-    index = 0;
-    if (*(s16 *) D_80119270 != -1) {
-        while (1) {
-            if (map_id == *(s16 *) ((char *) D_80119270 + index * 4))
-                break;
-            index++;
-            if (*(s16 *) ((char *) D_80119270 + index * 4) == -1)
-                break;
+    map = map_getCurrent();
+    for (i = 0; D_80119270[i].map != -1; i++) {
+        if (map == D_80119270[i].map) {
+            break;
         }
     }
-    entry = (u8 *) ((char *) D_80119270 + (index * 4));
-    *(u8 *) ((char *) *(u8 **) ((char *) player + 0xB4) + 0) = entry[2];
-    *(u8 *) ((char *) *(u8 **) ((char *) player + 0xB4) + 1) = entry[3];
-    if (*(s16 *) entry == -1 && func_800C8C18() > 0) {
-        *(u8 *) ((char *) *(u8 **) ((char *) player + 0xB4) + 0) = 2;
-        *(u8 *) ((char *) *(u8 **) ((char *) player + 0xB4) + 1) = 0;
+    entry = &D_80119270[i];
+    self->unkB4->unk0 = entry->unk2;
+    self->unkB4->unk1 = entry->unk3;
+    if (entry->map == -1) {
+        if (func_800C8C18() > 0) {
+            self->unkB4->unk0 = 2;
+            self->unkB4->unk1 = 0;
+        }
     }
-    state = *(u8 **) ((char *) player + 0xB4);
-    limit = (s8) state[0];
-    if (limit >= 3) {
-        state[0] = 2U;
-        limit = (s8) **(u8 **) ((char *) player + 0xB4);
+    if (self->unkB4->unk0 >= 3) {
+        self->unkB4->unk0 = 2;
     }
-    func_800A25DC(player, limit);
+    func_800A25DC(self, self->unkB4->unk0);
 }
 
-void func_800A22A8(s32 player)
+void func_800A22A8(PlayerState* arg0)
 {
-    func_800A25DC(player, 0);
+    func_800A25DC(arg0,0);
 }
 
-// Scales each channel of color by tint / 256.
-int func_800A22C8(s32 *color, s32 *tint)
+void func_800A22C8(s32 arg0[3], s32 arg1[3])
 {
     s32 i;
+
     for (i = 0; i < 3; i++) {
-        color[i] = (color[i] * tint[i]) / 256;
+        arg0[i] = (arg0[i] * arg1[i]) / 256;
     }
 }
 
-// Sets the light set's ambient color to the global ambient light times tint.
-void func_800A2314(s32 player, s32 tint)
+void func_800A2314(PlayerState* self, s32 arg1[3])
 {
-    f32 ambient[3];
-    func_800C87B8(ambient);
-    func_800A22C8(ambient, tint);
-    func_800B38A8(((s32 *) *(s32 **) (player + 0xB4))[1], ambient);
+    s32 color[3];
+
+    func_800C87B8(color);
+    func_800A22C8(color, arg1);
+    func_800B38A8(self->unkB4->unk4, color);
 }
 
-// Per-frame update: gathers lights near the player, adds the ambient/directional
-// light tinted by the floor, and smooths the nearest light's color.
-void func_800A235C(void *player)
+void func_800A235C(PlayerState* self)
 {
-    f32 unk_0[3];
     f32 pos[3];
-    f32 range;
-    s32 light_count;
-    s32 floor_tint[3];
-    LocalHit *first;
-    LocalHit *end;
-    s32 dir[3];
+    f32 sp80[3];
+    f32 sp7C;
+    s32 count;
     s32 color[3];
+    Unk800B3310Entry* sp68;
+    Unk800B3310Entry* sp64;
+    f32 sp58[3];
+    s32 sp4C[3];
     s32 i;
     s32 target[3];
-    func_800A1F0C(player, floor_tint);
-    func_800A2314(player, floor_tint);
-    range = func_80092B8C(player, pos);
-    player_getCoords(player, unk_0);
-    ml_vec3f_add(pos, unk_0);
-    light_count = func_800B3494(STATE(player)->light_set, pos, range);
-    func_800B37A4(STATE(player)->light_set, &first, &end);
-    if (light_count < STATE(player)->limit && STATE(player)->enabled) {
-        func_800C8960(color, dir);
-        func_800A22C8(color, floor_tint);
-        light_count += func_800B36C0(STATE(player)->light_set, dir, color,
-                                     light_count ? first->distance : 500.0f);
+
+    func_800A1F0C(self, color);
+    func_800A2314(self, color);
+    sp7C = func_80092B8C(self, sp80);
+    player_getCoords(self, pos);
+    ml_vec3f_add(sp80, pos);
+    count = func_800B3494(self->unkB4->unk4, sp80, sp7C);
+    func_800B37A4(self->unkB4->unk4, &sp68, &sp64);
+    if (count < self->unkB4->unk0 && self->unkB4->unk1) {
+        func_800C8960(sp4C, sp58);
+        func_800A22C8(sp4C, color);
+        count += func_800B36C0(self->unkB4->unk4, sp58, sp4C, (count != 0) ? sp68->unk18 : 500.0f);
     }
-    if (light_count) {
-        ml_vec3i_copy(target, first->color);
-        ml_vec3i_copy(first->color, STATE(player)->color);
-        // Step the stored color toward the target by 40 per frame.
+    if (count != 0) {
+        ml_vec3i_copy(target, sp68->unkC);
+        ml_vec3i_copy(sp68->unkC, self->unkB4->unk8);
         for (i = 0; i < 3; i++) {
-            if (first->color[i] < target[i]) {
-                first->color[i] += 40;
-                if (target[i] < first->color[i])
-                    first->color[i] = target[i];
-            } else if (target[i] < first->color[i]) {
-                first->color[i] -= 40;
-                if (first->color[i] < target[i])
-                    first->color[i] = target[i];
+            if (sp68->unkC[i] < target[i]) {
+                sp68->unkC[i] += 40;
+                if (target[i] < sp68->unkC[i]) {
+                    sp68->unkC[i] = target[i];
+                }
+            } else if (target[i] < sp68->unkC[i]) {
+                sp68->unkC[i] -= 40;
+                if (sp68->unkC[i] < target[i]) {
+                    sp68->unkC[i] = target[i];
+                }
             }
         }
-        ml_vec3i_copy(STATE(player)->color, first->color);
+        ml_vec3i_copy(self->unkB4->unk8, sp68->unkC);
     }
 }
 
-// Clears the once-per-frame guard byte.
-void func_800A2534(void *player)
+void func_800A2534(PlayerState* self)
 {
-    ((s8 *) *(void **) ((char *) player + 0xB4))[3] = 0;
+    self->unkB4->unk3 = 0;
 }
 
-// Draws with the floor tint when dynamic lighting is inactive, otherwise updates the
-// lights once per frame and draws with the light set.
-void func_800A2540(u8 *player, s32 param_1)
+void func_800A2540(PlayerState* self, s32 arg1)
 {
-    s32 tint_b;
-    s32 tint_g;
-    s32 tint_r;
-    u8 *state;
-    if (func_800A25D0() == 0) {
-        func_800A1F0C(player, &tint_r);
-        func_800DF5D8(tint_r, tint_g, tint_b, param_1);
+    s32 color[3];
+
+    if (!func_800A25D0(self)) {
+        func_800A1F0C(self, color);
+        func_800DF5D8(color[0], color[1], color[2], arg1);
         return;
     }
-    state = *(u8 **) ((s8 *) player + 0xB4);
-    if (*(u8 *) ((s8 *) state + 3) == 0) {
-        func_800A235C(player);
-        *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0xB4) + 3) = 1;
-        // Matching: the bare block is needed for the match.
-        {
-            state = *(u8 **) ((s8 *) player + 0xB4);
+    if (!self->unkB4->unk3) {
+        func_800A235C(self);
+        self->unkB4->unk3 = 1;
+    }
+    func_800DF660(1, 0, self->unkB4->unk4, arg1);
+}
+
+s32 func_800A25D0(PlayerState* self)
+{
+    return self->unkB4->unk2;
+}
+
+void func_800A25DC(PlayerState* self, s32 arg1)
+{
+    if (arg1) {
+        self->unkB4->unk2 = 1;
+    } else {
+        self->unkB4->unk2 = 0;
+    }
+    if (self->unkB4->unk2) {
+        if (self->unkB4->unk4 == NULL) {
+            self->unkB4->unk4 = func_800B3310(self->unkB4->unk0);
         }
-    }
-    func_800DF660(1, 0, *(s32 *) ((s8 *) state + 4), param_1);
-}
-
-// Returns the active flag.
-s32 func_800A25D0(player)
-s32 player;
-{
-    return ((u8 *) *(u8 **) (player + 0xb4))[2];
-}
-
-// Sets the active flag and allocates or frees the light set to match.
-void func_800A25DC(player, enable) u8 *player;
-s32 enable;
-{
-    u8 *state;
-    s32 new_set;
-
-if (enable != 0) {
-    (*(u8 **) (player + 0xB4))[2] = 1;
-} else {
-
-(*(u8 **) (player + 0xB4))[2] = 0;
-
-}
-
-state = *(u8 **) (player + 0xB4);
-if (state[2] != 0) {
-    if (*(s32 *) (state + 4) == 0) {
-        new_set = func_800B3310((s8) state[0], enable);
-        *(s32 *) (*(u8 **) (player + 0xB4) + 4) = new_set;
-    }
-
-}
-else
-{
-    if (*(s32 *) (state + 4) != 0) {
-        func_800B3370(*(s32 *) (state + 4), enable);
-        *(s32 *) (*(u8 **) (player + 0xB4) + 4) = 0;
-    }
-
-}
-}
-
-// Defragments the light set.
-void func_800A266C(u8 *player)
-{
-    s32 light_set = *((s32 *) ((*((u8 **) (player + 0xB4))) + 4));
-    s32 new_set;
-    if (light_set) {
-        // Matching: the "^ 0" is needed for the match.
-        new_set = func_800B38E8(light_set ^ 0, light_set, player);
-        *((s32 *) ((*((u8 **) (player + 0xB4))) + 4)) = new_set;
+    } else if (self->unkB4->unk4 != NULL) {
+        func_800B3370(self->unkB4->unk4);
+        self->unkB4->unk4 = NULL;
     }
 }
 
-// TU-NOTE: the .data of this file (formerly asm/data/core2/1E7BAB0.data.s) is
-// defined here in C; the values are taken from the ROM.
-u8 D_80119270[176] = {
-    0x1,  0x24, 0x1, 0x1, 0x0, 0xB9, 0x1, 0x1, 0x0, 0xC4, 0x1, 0x1, 0x0, 0xF1, 0x2, 0x1,
-    0x0,  0xE7, 0x1, 0x1, 0x1, 0x88, 0x0, 0x0, 0x1, 0x82, 0x0, 0x0, 0x1, 0x64, 0x0, 0x0,
-    0x1,  0x65, 0x0, 0x0, 0x1, 0x66, 0x0, 0x0, 0x0, 0xFD, 0x0, 0x0, 0x0, 0xFE, 0x0, 0x0,
-    0x1,  0x1C, 0x0, 0x0, 0x1, 0x1D, 0x0, 0x0, 0x0, 0xE4, 0x0, 0x0, 0x1, 0x7B, 0x0, 0x0,
-    0x0,  0xE5, 0x0, 0x0, 0x1, 0x7C, 0x0, 0x0, 0x1, 0x7D, 0x0, 0x0, 0x1, 0x83, 0x0, 0x0,
-    0x1,  0x23, 0x0, 0x0, 0x1, 0x10, 0x1, 0x1, 0x0, 0xFC, 0x1, 0x1, 0x0, 0x9,  0x0, 0x0,
-    0x0,  0x8,  0x0, 0x0, 0x0, 0x19, 0x0, 0x0, 0x0, 0xB0, 0x0, 0x0, 0x1, 0x85, 0x0, 0x0,
-    0x1,  0x50, 0x2, 0x1, 0x0, 0xB8, 0x1, 0x1, 0x0, 0xC7, 0x1, 0x1, 0x0, 0xD6, 0x1, 0x1,
-    0x1,  0xA7, 0x1, 0x1, 0x1, 0xA8, 0x1, 0x1, 0x1, 0xA9, 0x1, 0x1, 0x1, 0x12, 0x1, 0x1,
-    0x1,  0x0,  0x1, 0x1, 0x1, 0x27, 0x1, 0x1, 0x1, 0x28, 0x1, 0x1, 0x1, 0x36, 0x1, 0x1,
-    0xFF, 0xFF, 0x2, 0x1, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0,  0x0, 0x0};
+void func_800A266C(PlayerState* self)
+{
+    if (self->unkB4->unk4 != NULL) {
+        self->unkB4->unk4 = func_800B38E8(self->unkB4->unk4);
+    }
+}

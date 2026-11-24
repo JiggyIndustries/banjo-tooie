@@ -1,5 +1,3 @@
-// Bottles' evil spirit, player 2 in the cut "Bottles' Revenge" mode (game mode 1). It takes over
-// enemies near player 1 (message 1 take over, 2 release) and keeps a radar of nearby enemies.
 #include "common.h"
 
 #define TEXTURE_RECT48(pkt, xl, yl, xh, yh)                                                        \
@@ -10,10 +8,8 @@
         gImmp1(pkt, 0xE1, 0);                                                                      \
         gImmp1(pkt, 0xF1, 0x01000100);                                                             \
     }
-extern void *D_80802270_chevilspirit;
 extern void *actor_getAdditionalMem(Actor *, u32);
 extern f32 rand_fBounded(f32, f32);
-extern u8 D_808021D0_chevilspirit[];
 extern void _gcdialogcamera_entrypoint_3(void *, f32);
 extern int _susubgame_entrypoint_3(Actor *, void *, s32, s32);
 typedef struct {
@@ -25,25 +21,19 @@ typedef struct {
     local_marker *unk_0;
 } local_actor;
 extern s32 func_801017D0;
-extern u8 D_808022D4_chevilspirit[];
-extern u8 D_808022D8_chevilspirit[];
-extern u8 D_808022DC_chevilspirit[];
 extern Actor *_subaddielink_entrypoint_4(void *);
 extern Actor *func_80106790();
 typedef struct {
     u32 w0, w1;
 } GfxW;
-extern u16 D_808022E0_chevilspirit[];
 extern s32 map_getCurrent(void);
 extern s32 func_800D3934(void);
-extern u16 D_808022E4_chevilspirit[];
 extern void func_8008FE94();
 extern f32 func_80090010(void);
 extern f32 func_8010CD28(Actor *);
 extern void func_8010105C(f32);
 extern f32 func_80101068(void);
 extern void ml_vec3f_apply_scale(f32 *, f32);
-extern u8 D_808022E8_chevilspirit[];
 extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 extern void func_800F18FC(f32 *, f32 *, f32 *);
 extern void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
@@ -62,17 +52,12 @@ typedef struct {
     u8 controller : 2;
     u8 pad_2 : 3;
 } EvilSpiritActorFlags;
-extern s16 D_808021E0_chevilspirit[];
 extern int event_sendToActor(void *, int, int);
 extern void _subaddielink_entrypoint_0(void *);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
-extern u8 D_808022F4_chevilspirit[];
 extern int ml_vec3f_copy(f32 *, f32 *);
 extern void func_800C8E54(s32, f32, f32);
 extern void _subaddiemarker_entrypoint_1(Actor *, s32, s32, f32 *, s32);
-extern f32 D_80802320_chevilspirit[];
-extern f32 D_8080232C_chevilspirit[];
-extern f32 D_80802338_chevilspirit[];
 extern f32 func_800F0F9C(f32, f32);
 extern f32 func_800F3780(f32, f32 *, s32);
 extern void func_800F3214(f32 *, f32 *, f32 *, f32);
@@ -83,9 +68,6 @@ extern void func_800C330C(u8, s32);
 extern void func_800C31DC(u8, f32);
 extern s32 func_800C4350(u8, f32 *, s16 *);
 extern void func_800C3BDC(u8);
-extern s16 D_808022C8_chevilspirit[];
-extern s16 D_808021EC_chevilspirit[];
-extern s16 D_808022B8_chevilspirit[];
 extern s32 _chlightfader_entrypoint_1(s32, f32, s32);
 extern void func_8010297C(Actor *, f32, f32, f32);
 extern f32 func_80013B70(f32, f32, f32);
@@ -104,7 +86,6 @@ typedef struct {
     s32 unk_4;
     u32 flags;
 } EvilSpiritCubeEntry;
-extern u8 D_80802350_chevilspirit[];
 void func_808007B4_chevilspirit();
 void func_80800E20_chevilspirit();
 s32 func_80800F8C_chevilspirit();
@@ -123,12 +104,59 @@ void func_80800A4C_chevilspirit(s32 param_0, s32 param_1, f32 *param_2, f32 *par
                                 Actor *param_4, f32 param_5, u8 *param_6);
 void func_808013DC_chevilspirit();
 void func_80801F1C_chevilspirit();
+void func_80802118_chevilspirit();
+s32 func_80801684_chevilspirit();
+void func_808015A4_chevilspirit();
+void func_80801398_chevilspirit();
+void func_80800BFC_chevilspirit();
+// TU-NOTE: the overlay's .data is defined here in C (values from the ROM). Its tables point to
+// functions of this file, and IDO's assembler schedules some of them differently unless the
+// tables are in the same unit. D_808022E2_chevilspirit = D_808022E0_chevilspirit + 0x2
+// (linker symbol in undefined_syms.us.txt).
+extern void func_80105834();
+extern void func_80107C2C();
 
-void *chevilspirit_entrypoint_0()
+void func_80800104_chevilspirit(Actor *actor);
+void func_80800718_chevilspirit(Actor *actor, s32 gfx);
+int func_808005B4_chevilspirit(Actor *actor);
+void func_8080000C_chevilspirit(Actor *actor);
+int func_808005EC_chevilspirit(Actor *actor, s32 msg, s32 data);
+
+u8 D_808021D0_chevilspirit[16] = {0x43, 0x7, 0x0, 0x0, 0x42, 0xF0, 0x0, 0x0,
+                                  0x43, 0x7, 0x0, 0x0, 0x42, 0x20, 0x0, 0x0};
+s16 D_808021E0_chevilspirit[6] = {0x13, 0x4EA, 0xD, 0xF3, 0x10C, 0x0};
+s16 D_808021EC_chevilspirit[6] = {0x13, 0x4EB, 0xD, 0xF3, 0x10C, 0x0};
+u32 D_808021F8_chevilspirit[30] = {
+    0x0,        0x0,       0x40A00000, 0x49B0001, 0x40A00000, 0x49B0001, 0x40A00000, 0x49B0001,
+    0x40A00000, 0x49B0001, 0x40A00000, 0x49B0001, 0x40A00000, 0x49B0001, 0x40A00000, 0x49B0001,
+    0x40A00000, 0x49B0001, 0x40A00000, 0x3EF0001, 0x40A00000, 0x3EF0001, 0x40A00000, 0x49B0001,
+    0x40A00000, 0x49B0001, 0x40A00000, 0x3EF0001, 0x40A00000, 0x3EF0001};
+ActorData D_80802270_chevilspirit = {394, 339, 0x90F, 1, D_808021F8_chevilspirit, func_80800104_chevilspirit, func_80105834,
+    func_80800718_chevilspirit, 0, 0, 0.0f, 0, 0, {{2048, 4352}}, func_808005B4_chevilspirit,
+    NULL, 0x58, 0, func_8080000C_chevilspirit, func_80107C2C, {{-32768, 1026}}, func_808005EC_chevilspirit,
+    0, 0};
+s16 D_808022B8_chevilspirit[8] = {0x13, 0x4EE, 0x1B, 0xD, 0xF3, 0x10C, 0x0, 0x0};
+s16 D_808022C8_chevilspirit[6] = {0x13, 0x4ED, 0xD, 0xF3, 0x10C, 0x0};
+u8 D_808022D4_chevilspirit[4] = {0xFF, 0x0, 0x0, 0xFF};
+u8 D_808022D8_chevilspirit[4] = {0xFF, 0xFF, 0x0, 0xFF};
+u8 D_808022DC_chevilspirit[4] = {0xFF, 0xFF, 0xFF, 0xFF};
+u16 D_808022E0_chevilspirit[2] = {0x15F, 0x0};
+u16 D_808022E4_chevilspirit[2] = {0x15F, 0xAF};
+u8 D_808022E8_chevilspirit[12] = {0x0, 0x13, 0x4, 0xEC, 0x0, 0xD, 0x1, 0x26, 0x1, 0x40, 0x0, 0x0};
+u8 D_808022F4_chevilspirit[44] = {0x0,  0x15, 0x0, 0x19, 0x0,  0x99, 0x0,  0x22, 0x0, 0x28, 0x0,
+                                  0x33, 0x0,  0xF, 0x0,  0x14, 0x0,  0x16, 0x10, 0x0, 0x0,  0x2B,
+                                  0x0,  0x33, 0x0, 0x66, 0x0,  0x2C, 0x0,  0x0,  0x0, 0x46, 0x0,
+                                  0x0,  0x0,  0x0, 0x0,  0x5A, 0x0,  0x0,  0x0,  0x0, 0x0,  0x0};
+f32 D_80802320_chevilspirit[3] = {3.57e-43f, 1.35e-43f, 4.5e-44f};
+f32 D_8080232C_chevilspirit[3] = {3.57e-43f, 1.8e-43f, 4.5e-44f};
+f32 D_80802338_chevilspirit[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
+u8 D_80802350_chevilspirit[16] = {0x0, 0x13, 0x4, 0xEE, 0x0, 0xD, 0x0, 0xF3,
+                                  0x1, 0xC,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0};
+
+ActorData* chevilspirit_entrypoint_0()
 {
     return &D_80802270_chevilspirit;
 }
-
 void func_8080000C_chevilspirit(Actor *actor)
 {
     void *state;
@@ -154,14 +182,6 @@ void func_8080000C_chevilspirit(Actor *actor)
         }
     }
 }
-
-void func_80802118_chevilspirit();
-
-s32 func_80801684_chevilspirit();
-
-void func_808015A4_chevilspirit();
-
-void func_80801398_chevilspirit();
 
 void func_80800104_chevilspirit(Actor *actor)
 {
@@ -399,8 +419,6 @@ Gfx **gfx;
         gDPSetCycleType((*gfx)++, G_CYC_2CYCLE);
     }
 }
-
-void func_80800BFC_chevilspirit();
 
 // Draws one radar blip if the actor is in range.
 void func_80800A4C_chevilspirit(s32 actor, s32 gfx, f32 *center, f32 *player_pos,
@@ -958,54 +976,3 @@ void func_80802118_chevilspirit(u8 *actor)
         ((u8 *) actor)[0x5F] = 0U;
     }
 }
-
-// TU-NOTE: the overlay's .data is defined here in C (values from the ROM). Its tables point to
-// functions of this file, and IDO's assembler schedules some of them differently unless the
-// tables are in the same unit. D_808022E2_chevilspirit = D_808022E0_chevilspirit + 0x2
-// (linker symbol in undefined_syms.us.txt).
-extern void func_80105834();
-extern void func_80107C2C();
-u8 D_808021D0_chevilspirit[16] = {0x43, 0x7, 0x0, 0x0, 0x42, 0xF0, 0x0, 0x0,
-                                  0x43, 0x7, 0x0, 0x0, 0x42, 0x20, 0x0, 0x0};
-s16 D_808021E0_chevilspirit[6] = {0x13, 0x4EA, 0xD, 0xF3, 0x10C, 0x0};
-s16 D_808021EC_chevilspirit[6] = {0x13, 0x4EB, 0xD, 0xF3, 0x10C, 0x0};
-u32 D_808021F8_chevilspirit[30] = {
-    0x0,        0x0,       0x40A00000, 0x49B0001, 0x40A00000, 0x49B0001, 0x40A00000, 0x49B0001,
-    0x40A00000, 0x49B0001, 0x40A00000, 0x49B0001, 0x40A00000, 0x49B0001, 0x40A00000, 0x49B0001,
-    0x40A00000, 0x49B0001, 0x40A00000, 0x3EF0001, 0x40A00000, 0x3EF0001, 0x40A00000, 0x49B0001,
-    0x40A00000, 0x49B0001, 0x40A00000, 0x3EF0001, 0x40A00000, 0x3EF0001};
-void *D_80802270_chevilspirit = (void *) 0x018A0153;
-static u32 D_80802270_chevilspirit_rest[17] = {0x90F0001,
-                                               (u32) &D_808021F8_chevilspirit,
-                                               (u32) func_80800104_chevilspirit,
-                                               (u32) func_80105834,
-                                               (u32) func_80800718_chevilspirit,
-                                               0x0,
-                                               0x0,
-                                               0x0,
-                                               0x8001100,
-                                               (u32) func_808005B4_chevilspirit,
-                                               0x0,
-                                               0x580000,
-                                               (u32) func_8080000C_chevilspirit,
-                                               (u32) func_80107C2C,
-                                               0x80000402,
-                                               (u32) func_808005EC_chevilspirit,
-                                               0x0};
-s16 D_808022B8_chevilspirit[8] = {0x13, 0x4EE, 0x1B, 0xD, 0xF3, 0x10C, 0x0, 0x0};
-s16 D_808022C8_chevilspirit[6] = {0x13, 0x4ED, 0xD, 0xF3, 0x10C, 0x0};
-u8 D_808022D4_chevilspirit[4] = {0xFF, 0x0, 0x0, 0xFF};
-u8 D_808022D8_chevilspirit[4] = {0xFF, 0xFF, 0x0, 0xFF};
-u8 D_808022DC_chevilspirit[4] = {0xFF, 0xFF, 0xFF, 0xFF};
-u16 D_808022E0_chevilspirit[2] = {0x15F, 0x0};
-u16 D_808022E4_chevilspirit[2] = {0x15F, 0xAF};
-u8 D_808022E8_chevilspirit[12] = {0x0, 0x13, 0x4, 0xEC, 0x0, 0xD, 0x1, 0x26, 0x1, 0x40, 0x0, 0x0};
-u8 D_808022F4_chevilspirit[44] = {0x0,  0x15, 0x0, 0x19, 0x0,  0x99, 0x0,  0x22, 0x0, 0x28, 0x0,
-                                  0x33, 0x0,  0xF, 0x0,  0x14, 0x0,  0x16, 0x10, 0x0, 0x0,  0x2B,
-                                  0x0,  0x33, 0x0, 0x66, 0x0,  0x2C, 0x0,  0x0,  0x0, 0x46, 0x0,
-                                  0x0,  0x0,  0x0, 0x0,  0x5A, 0x0,  0x0,  0x0,  0x0, 0x0,  0x0};
-f32 D_80802320_chevilspirit[3] = {3.57e-43f, 1.35e-43f, 4.5e-44f};
-f32 D_8080232C_chevilspirit[3] = {3.57e-43f, 1.8e-43f, 4.5e-44f};
-f32 D_80802338_chevilspirit[6] = {0.0f, 0.0f, 0.5f, 1.0f, 1.0f, 0.0f};
-u8 D_80802350_chevilspirit[16] = {0x0, 0x13, 0x4, 0xEE, 0x0, 0xD, 0x0, 0xF3,
-                                  0x1, 0xC,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0};

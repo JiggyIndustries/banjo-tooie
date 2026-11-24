@@ -1,75 +1,56 @@
-// Gliding camera mode: the same chase-behind-player logic as the fly camera,
-// with its own setup values.
 #include "nc/ba/glide.h"
 
-extern void func_80111590(void *, f32, f32, f32, f32);
-extern void func_80111B8C(void *, f32, f32);
-extern void func_80115858(void *, s32);
-extern void func_80115870(void *, f32);
-extern void func_801124D0(void *, s32);
-extern f32 func_800F5AE0(s32);
-extern f32 ml_absNormalizeAngle_f(f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_80115828(void *, f32, f32);
-extern f32 func_80115750(void *, f32);
-extern f32 func_801112B0(void *);
-extern f32 ml_normalizeAngle_f(f32);
-extern void func_800EEBF0(f32 *, f32 *, f32);
-
-void ncbaglide_entrypoint_0(void *cam)
+void ncbaglide_entrypoint_0(PlayerState* self)
 {
-    func_80111590(cam, 10.0f, 20.0f, 120.0f, 200.0f);
-    func_80111B8C(cam, 4.0f, 8.0f);
-    func_80115858(cam, 0);
-    func_80115870(cam, 0.0f);
-    func_801124D0(cam, 1);
+    func_80111590(self, 10.0f, 20.0f, 120.0f, 200.0f);
+    func_80111B8C(self, 4.0f, 8.0f);
+    func_80115858(self, 0);
+    func_80115870(self, 0.0f);
+    func_801124D0(self, 1);
 }
 
 void ncbaglide_entrypoint_1(s32 arg0)
 {
 }
-
-void func_8080007C_ncbaglide(PlayerState *arg0, f32 *arg1)
+void func_8080007C_ncbaglide(PlayerState* arg0, f32* arg1)
 {
     func_80112550(arg0, arg1);
 }
 
-// Chase camera behind the player; the pitch follows the player pitch and is compressed downwards.
-void ncbaglide_entrypoint_2(void *cam)
+void ncbaglide_entrypoint_2(PlayerState* self)
 {
-    f32 target[3];
-    f32 pos[3];
-    f32 rot[3];
-    f32 dist;
-    f32 angles[3];
-    f32 unk_0;
-    f32 offset[3];
-    s32 player;
-    f32 pitch;
+    f32 sp6C[3];
+    f32 sp60[3];
+    f32 sp54[3];
+    f32 sp50;
+    f32 sp44[3];
+    f32 sp40;
+    f32 sp34[3];
+    s32 sp30;
+    f32 angle;
 
-    player = func_80110840(cam);
-    func_8011607C(cam, 1);
-    func_801107F0(cam, pos);
-    func_8080007C_ncbaglide(cam, target);
-    func_80115444(cam, &dist, &unk_0);
-    pitch = ml_absNormalizeAngle_f(func_800F5AE0(player));
-    if (pitch < 0.0f) {
-        pitch = ml_map_f(pitch, -30.0f, -60.0f, 0.0f, 84.0f);
-        func_80115828(cam, pitch, pitch);
+    sp30 = func_80110840(self);
+    func_8011607C(self, 1);
+    func_801107F0(self, sp60);
+    func_8080007C_ncbaglide(self, sp6C);
+    func_80115444(self, &sp50, &sp40);
+    angle = ml_absNormalizeAngle_f(func_800F5AE0(sp30));
+    if (angle < 0.0f) {
+        angle = ml_map_f(angle, -30.0f, -60.0f, 0.0f, 84.0f);
+        func_80115828(self, angle, angle);
     } else {
-        func_80115828(cam, pitch, pitch);
+        func_80115828(self, angle, angle);
     }
-    ml_getdiff_vec3f(offset, pos, target);
-    func_800F1A88(offset, angles);
-    angles[0] = func_80115750(cam, angles[0]);
-    angles[1] = ml_normalizeAngle_f(func_801112B0(cam) + 180.0f);
-    func_800EEBF0(offset, angles, dist);
-    ml_vec3f_sum(pos, target, offset);
-    if (func_80111CC8(cam, pos))
-        func_801138F4(cam);
-    func_80112524(cam, target);
-    func_80110A68(cam, rot, target);
-    func_80110790(cam, rot);
+    ml_getdiff_vec3f(sp34, sp60, sp6C);
+    func_800F1A88(sp34, sp44);
+    sp44[0] = func_80115750(self, sp44[0]);
+    sp44[1] = ml_normalizeAngle_f(func_801112B0(self) + 180.0f);
+    func_800EEBF0(sp34, sp44, sp50);
+    ml_vec3f_sum(sp60, sp6C, sp34);
+    if (func_80111CC8(self, sp60)) {
+        func_801138F4(self);
+    }
+    func_80112524(self, sp6C);
+    func_80110A68(self, sp54, sp6C);
+    func_80110790(self, sp54);
 }
-
-// TU-NOTE: the overlay .data (formerly asm/data/overlays/nc/ba/glide.data.s) is defined in C; values come from the ROM.

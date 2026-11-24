@@ -1,92 +1,74 @@
-// Probably the camera mode for the Submarine transformation: follows the sub and tilts pitch/yaw
-// by thrust speed and swim direction; near the surface (under 200 units) it stops the pitch tilt.
-#include "common.h"
+#include "nc/ba/sub.h"
 
-extern void func_80115870(s32, f32);
-extern void *func_80110840(void *);
-extern void *character_getPlayerState(void *);
-extern f32 func_800F5E7C(void *);
-extern f32 func_800F5F7C(void *);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern f32 func_80115358(void *, f32);
-extern f32 _bamovethrust_entrypoint_6(void *);
-extern f32 func_8009BFCC(void *);
-extern f32 func_800F1DCC(f32, f32);
-extern f32 yaw_get(void *);
-extern f32 ml_absNormalizeAngle_f(f32);
-extern f32 func_80115750(void *, f32);
-extern f32 func_80112C3C(void *, f32);
-extern void func_800EEBF0(f32 *, f32 *, f32);
-
-void ncbasub_entrypoint_0(s32 camera)
+void ncbasub_entrypoint_0(s32 arg0) 
 {
 }
-
-void ncbasub_entrypoint_1(s32 camera)
+void ncbasub_entrypoint_1(PlayerState* self)
 {
-    func_801124D0(camera, 1);
-    func_80115858(camera, 2);
-    func_80115870(camera, 0);
+    func_801124D0(self, 1);
+    func_80115858(self, 2);
+    func_80115870(self, 0.0f);
 }
 
-// Per-frame update: tilts pitch/yaw by thrust and swim direction; no pitch tilt near the surface.
-void ncbasub_entrypoint_2(void *camera)
+void ncbasub_entrypoint_2(PlayerState* self)
 {
-    Vec3f unk_0;
-    Vec3f unk_1;
-    Vec3f unk_2;
-    Vec3f unk_3;
-    Vec3f unk_4;
-    void *unk_5;
-    s32 near_surface;
-    void *player;
-    Vec3f unk_6;
-    f32 unk_9;
-    f32 unk_8;
+    f32 target[3];
+    f32 diff[3];
+    f32 pos[3];
+    f32 sp68[3];
+    f32 angles[3];
+    s32 chr;
+    s32 nearSurface;
+    PlayerState* player;
+    Vec3f rot;
+    f32 pitch;
+    f32 yawDelta;
     f32 thrust;
-    f32 unk_7;
-    f32 tilt_scale;
+    f32 pad;
+    f32 rate;
+    f32 height;
 
-    unk_5 = func_80110840(camera);
-    near_surface = func_800F5E7C(unk_5) - func_800F5F7C(unk_5) < 200.0f;
-    func_80112524(camera, unk_0.f);
-    func_801107F0(camera, unk_2.f);
-    ml_getdiff_vec3f(unk_1.f, unk_2.f, unk_0.f);
-    unk_4.pos.z = ml_vec3f_magnitude(unk_1.f);
-    func_800F1A88(unk_1.f, unk_4.f);
-    func_80113978(camera, 1, 1);
-    unk_4.pos.z = func_80115358(camera, unk_4.pos.z);
-    player = character_getPlayerState(func_80110840(camera));
-    func_80110818(camera, unk_6.f);
+    chr = func_80110840(self);
+    height = func_800F5E7C(chr);
+    nearSurface = (height - func_800F5F7C(chr)) < 200.0f;
+    func_80112524(self, target);
+    func_801107F0(self, pos);
+    ml_getdiff_vec3f(diff, pos, target);
+    angles[2] = ml_vec3f_magnitude(diff);
+    func_800F1A88(diff, angles);
+    func_80113978(self, 1, 1);
+    angles[2] = func_80115358(self, angles[2]);
+    player = character_getPlayerState(func_80110840(self));
+    func_80110818(self, &rot);
     thrust = _bamovethrust_entrypoint_6(player);
-    unk_9 = func_800F1DCC(180.0f, func_8009BFCC(player));
-    unk_8 = ml_absNormalizeAngle_f(unk_6.pos.y - yaw_get(player) - 180.0f);
-    if (unk_8 > 90.0f) {
-        unk_8 = 180.0f - unk_8;
-    } else if (unk_8 < -90.0f) {
-        unk_8 = -180.0f - unk_8;
+    pitch = func_800F1DCC(180.0f, func_8009BFCC(player));
+    yawDelta = ml_absNormalizeAngle_f(rot.pos.y - yaw_get(player) - 180.0f);
+    if (90.0f < yawDelta) {
+        yawDelta = 180.0f - yawDelta;
+    } else if (yawDelta < -90.0f) {
+        yawDelta = -180.0f - yawDelta;
     }
-    unk_7 = unk_6.pos.x - unk_9;
-    unk_9 = ml_absNormalizeAngle_f(unk_7);
-    if (unk_9 > 90.0f) {
-        unk_9 = 180.0f - unk_9;
-    } else if (unk_9 < -90.0f) {
-        unk_9 = -180.0f - unk_9;
+    pitch = ml_absNormalizeAngle_f(rot.pos.x - pitch);
+    if (90.0f < pitch) {
+        pitch = 180.0f - pitch;
+    } else if (pitch < -90.0f) {
+        pitch = -180.0f - pitch;
     }
-    tilt_scale = (thrust / 90.0f) * 0.3f;
-    unk_4.pos.x -= tilt_scale * unk_9;
-    if (!near_surface) {
-        unk_4.pos.y -= tilt_scale * unk_8;
+    rate = thrust / 90.0f * 0.3f;
+    angles[0] -= rate * pitch;
+    if (!nearSurface) {
+        angles[1] -= rate * yawDelta;
     }
-    unk_4.pos.x = func_80115750(camera, unk_4.pos.x);
-    unk_4.pos.y = func_80112C3C(camera, unk_4.pos.y);
-    func_800EEBF0(unk_1.f, unk_4.f, unk_4.pos.z);
-    ml_vec3f_sum(unk_2.f, unk_0.f, unk_1.f);
-    if (func_80111CC8(camera, unk_2.f) &&
-        (func_801138A0(camera) || func_80115580(camera, unk_0.f))) {
-        func_801138F4(camera);
+    angles[0] = func_80115750(self, angles[0]);
+    angles[1] = func_80112C3C(self, angles[1]);
+    func_800EEBF0(diff, angles, angles[2]);
+    ml_vec3f_sum(pos, target, diff);
+    if (func_80111CC8(self, pos)) {
+        if (func_801138A0(self) || func_80115580(self, target)) {
+            func_801138F4(self);
+        }
     }
-    func_80110A68(camera, unk_3.f, unk_0.f);
-    func_80110790(camera, unk_3.f);
-    func_80115858(camera, near_surface ? 1 : 2);
+    func_80110A68(self, sp68, target);
+    func_80110790(self, sp68);
+    func_80115858(self, nearSurface ? 1 : 2);
 }

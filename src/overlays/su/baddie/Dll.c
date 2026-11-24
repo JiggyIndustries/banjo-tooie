@@ -1,206 +1,147 @@
-// Probably a grab-bag of baddie utilities: one-time actor freeze, zone route/node choice, a
-// "player is standing on this actor" test, despawn helpers, and random points in a rectangle.
-#include "common.h"
+#include "su/baddieDll.h"
 
-typedef struct {
-    u8 pad_0[0x70];
-    u32 route : 7;
-    u32 pad_1 : 15;
-    u32 node : 6;
-    u32 pad_2 : 4;
-} SubaddieRoute;
-typedef struct {
-    u8 pad_0[0x70];
-    u32 route : 7;
-    u32 : 15;
-    u32 node : 6;
-    u32 : 4;
-} SubaddieSelectors1269;
-extern int func_800CC338(f32 *, s32, s32);
-extern s32 func_8001210C(s32);
-extern void _gccubesearch_entrypoint_7();
-extern void ml_translateAngleDist(f32 *, f32, f32);
-s32 subaddieDll_entrypoint_2();
-
-// One-time freeze: marks the actor collidable and syncs its marker.
-void subaddieDll_entrypoint_0(u8 **actor)
+void subaddieDll_entrypoint_0(Actor* actor)
 {
-    s32 saved;
-    u8 *actor_data;
-    if (!(*(s32 *) ((s8 *) *actor + 0x10) & 1)) {
-        saved = func_8010A698();
-        actor_data = *actor;
-        // Matching: the redundant `& 0xFFFFu` is needed for the match.
-        *(u8 *) ((s8 *) actor_data + 0x13) = (u8) ((*(u8 *) ((s8 *) actor_data + 0x13) & 0xFFFFu) | 1);
+    u32 sp1C;
+
+    if (!actor->unk0->unk12_0) {
+        sp1C = func_8010A698(actor);
+        actor->unk0->unk12_0 = TRUE;
         func_80103014(actor);
-        func_8010A654(actor, saved);
+        func_8010A654(actor, sp1C);
     }
 }
 
-s32 subaddieDll_entrypoint_1(Actor *actor)
+s32 subaddieDll_entrypoint_1(Actor* actor)
 {
-    Actor *pos = (Actor *) ((s32) actor + 4);
-    subaddieDll_entrypoint_2(actor, pos);
+    return subaddieDll_entrypoint_2(actor, actor->position);
 }
 
-// Picks the zone route and node for pos; returns 0 if outside every zone.
-s32 subaddieDll_entrypoint_2(actor, pos)
-SubaddieRoute *actor;
-f32 *pos;
+s32 subaddieDll_entrypoint_2(Actor* actor, f32 position[3])
 {
-    actor->route = func_800CBC3C(pos) + 1;
-    if (actor->route == 0)
-        return 0;
-    actor->node = func_800CC338(pos, actor->route - 1, 0) + 1;
-    return 1;
+    actor->unk70_25 = func_800CBC3C(position) + 1;
+    if (actor->unk70_25 == 0) {
+        return FALSE;
+    }
+    actor->unk70_4 = func_800CC338(position, actor->unk70_25 - 1, 0) + 1;
+    return TRUE;
 }
 
-// Re-validates the actor zone node at its position; returns 1 and updates the node on success.
-s32 subaddieDll_entrypoint_3(Actor *actor)
+s32 subaddieDll_entrypoint_3(Actor* actor)
 {
-    u32 bits;
-    u32 route;
-    u32 node;
-    int new_node;
+    s32 index;
 
-    bits = *(u32 *) ((u8 *) actor + 0x70);
-    route = bits >> 25;
-    if (route == 0 || (node = (bits << 22) >> 26) == 0)
-        return 0;
-    new_node = func_800CC338(actor->position, route - 1, node - 1);
-    if (new_node != -1) {
-        ((SubaddieSelectors1269 *) actor)->node = new_node + 1;
-        return 1;
+    if (actor->unk70_25 == 0 || actor->unk70_4 == 0) {
+        return FALSE;
     }
-    return 0;
+    index = func_800CC338(actor->position, actor->unk70_25 - 1, actor->unk70_4 - 1);
+    if (index != -1) {
+        actor->unk70_4 = index + 1;
+        return TRUE;
+    }
+    return FALSE;
 }
 
-// Sets the actor sound timer from its ActorInfo, or clears it.
-void subaddieDll_entrypoint_4(u8 *actor, s32 clear)
+void subaddieDll_entrypoint_4(Actor* actor, u32 clear)
 {
-    if (clear != 0) {
-        *(u16 *) ((char *) actor + 0x7C) = 0;
-        return;
-    }
-    *(u16 *) ((char *) actor + 0x7C) = *(u16 *) ((char *) actor_getActorData() + 0x18);
-}
-
-// Returns 1 if the player is riding (state 0xB) on the target of the actor.
-s32 subaddieDll_entrypoint_5(s32 *target, u8 *actor)
-{
-    u32 player_index;
-    u32 player;
-
-    if (((u32) *(u32 *) ((s8 *) actor + 0x24) >> 0x16) != 0) {
-        return 0;
-    }
-    player_index = (u32) (u16) *(u16 *) ((s8 *) actor + 0x1A) >> 5;
-    player = player_index;
-    if (func_800F52B8(player_index, *target, actor) != 0xB) {
-        return 0;
-    }
-    if (func_800F55D0(player) != *target) {
-        return 0;
-    }
-    return 1;
-}
-
-// Shifts rect[1] and rect[3] by +/- amount, sign chosen at random.
-void func_80800260_subaddieDll(rect, amount) f32 *rect;
-{
-    s32 offset;
-    f32 offset_f;
-
-    if (func_8001210C(1)) {
-        offset = amount;
+    if (clear) {
+        actor->unk7C = 0;
     } else {
-        offset = -amount;
-    }
-    offset_f = (f32) offset;
-    rect[1] += offset_f;
-    rect[3] += offset_f;
-}
-
-// Returns 1 unless the player is riding on rect[0]; in that case wobbles the rectangle and returns 0.
-int subaddieDll_entrypoint_6(s32 rect[3], s32 amount)
-{
-    s32 player;
-    player = character_getActiveIndex();
-    // Matching: `| 0` is needed for the match.
-    if (func_800F52B8(player | 0, rect[0]) != 0xB) {
-        return 1;
-    }
-    {
-        func_80800260_subaddieDll(rect, amount);
-        return 0;
+        actor->unk7C = actor_getActorData(actor)->unk18;
     }
 }
 
-void subaddieDll_entrypoint_7()
+s32 subaddieDll_entrypoint_5(Actor* actor, Unk80132ED0* marker)
 {
-    func_80800260_subaddieDll();
+    s32 index;
+
+    if (marker->unk24_22) {
+        return FALSE;
+    }
+    index = marker->unk18_5;
+    if (func_800F52B8(index, actor->unk0) != 0xB) {
+        return FALSE;
+    }
+    if (func_800F55D0(index) != actor->unk0) {
+        return FALSE;
+    }
+    return TRUE;
 }
 
-// Despawns the actor of the current marker and returns it.
-s32 subaddieDll_entrypoint_8()
+void func_80800260_subaddieDll(Actor* actor, s32 offset)
 {
-    s32 actor;
+    s32 delta;
 
-    actor = func_80106790();
-    // Matching: `| 0` is needed for the match.
-    actor_disableCollision(actor | 0);
+    delta = func_8001210C(1) ? offset : -offset;
+    actor->position[0] += delta;
+    actor->position[2] += delta;
+}
+
+s32 subaddieDll_entrypoint_6(Actor* actor, s32 offset)
+{
+    if (func_800F52B8(character_getActiveIndex(), actor->unk0) != 0xB) {
+        return TRUE;
+    }
+    func_80800260_subaddieDll(actor, offset);
+    return FALSE;
+}
+
+void subaddieDll_entrypoint_7(Actor* actor, s32 offset)
+{
+    func_80800260_subaddieDll(actor, offset);
+}
+
+Actor* subaddieDll_entrypoint_8(Unk80132ED0* marker)
+{
+    Actor* actor;
+
+    actor = func_80106790(marker);
+    actor_disableCollision(actor);
     return actor;
 }
 
-// Sets the flag, then despawns the actor of the current marker.
-s32 subaddieDll_entrypoint_9(Actor *actor, s32 flag)
+void subaddieDll_entrypoint_9(Unk80132ED0* marker, s32 flag)
 {
     flag_setValueTrue(flag);
-    subaddieDll_entrypoint_8(actor);
+    subaddieDll_entrypoint_8(marker);
 }
 
-// Writes the min/max cube-search bounds of a marker id into bounds[0..3].
-void subaddieDll_entrypoint_10(s32 marker_id, s16 *bounds)
+void subaddieDll_entrypoint_10(s32 propId, s16 bounds[4])
 {
-    s32 query[2];
-    s32 pad0;
-    s16 *coords[2];
+    s32 ids[2];
     s32 i;
-    s16 a;
-    s16 b;
+    Prop* props[2];
+    s32 a;
+    s32 b;
 
-    query[0] = marker_id;
-    query[1] = -1;
-    _gccubesearch_entrypoint_7(query, coords, 2);
+    ids[0] = propId;
+    ids[1] = -1;
+    _gccubesearch_entrypoint_7(ids, props, 2);
     for (i = 0; i < 2; i++) {
-        a = coords[0][i * 2];
-        b = coords[1][i * 2];
-        bounds[i] = a < b ? a : b;
-        bounds[i + 2] = b < a ? a : b;
+        a = props[0]->position[i * 2];
+        b = props[1]->position[i * 2];
+        bounds[i] = (a < b) ? a : b;
+        bounds[i + 2] = (b < a) ? a : b;
     }
 }
 
-// Returns 0 if the actor is in a zone and its position, shifted by the offsets, lies outside it.
-int subaddieDll_entrypoint_11(Actor *actor, s32 offset_a, s32 offset_b)
+s32 subaddieDll_entrypoint_11(Actor* actor, s32 angle, s32 distance)
 {
-    f32 point[3];
-    u32 bits;
+    f32 position[3];
 
-    if ((*(u32 *) ((u8 *) actor + 0x70) >> 25) == 0)
-        return 1;
-    ml_vec3f_copy(point, actor->position);
-    ml_translateAngleDist(point, (f32) offset_a, (f32) offset_b);
-    bits = *(u32 *) ((u8 *) actor + 0x70);
-    if (func_800CC338(point, (bits >> 25) - 1, ((bits << 22) >> 26) - 1) == -1)
-        return 0;
-    return 1;
+    if (actor->unk70_25 == 0) {
+        return TRUE;
+    }
+    ml_vec3f_copy(position, actor->position);
+    ml_translateAngleDist(position, angle, distance);
+    if (func_800CC338(position, actor->unk70_25 - 1, actor->unk70_4 - 1) == -1) {
+        return FALSE;
+    }
+    return TRUE;
 }
 
-// Random point inside a rectangle: out[0] in x range, out[1] in y range.
-int subaddieDll_entrypoint_12(s16 rect[3], s16 *out)
+void subaddieDll_entrypoint_12(s16 bounds[4], s16 out[2])
 {
-    out[0] = rand_iBounded(rect[0], rect[2]);
-    out[1] = rand_iBounded(rect[1], rect[3]);
+    out[0] = rand_iBounded(bounds[0], bounds[2]);
+    out[1] = rand_iBounded(bounds[1], bounds[3]);
 }
-
-// TU-NOTE: the .data of this overlay (formerly asm/data/overlays/su/baddie/Dll.data.s) is defined in C, with values taken from the ROM.

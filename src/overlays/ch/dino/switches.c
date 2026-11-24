@@ -1,36 +1,29 @@
-// Probably TDL's switch-and-door set: a table configures several switch kinds built on the
-// generic switch, and the doors they open. One switch runs a 35 s countdown before re-closing.
-#include "common.h"
+#include "ch/dino/switches.h"
 
-extern int D_80800C30_chdinoswitches[];
-extern int D_80800C78_chdinoswitches[];
-extern int D_80800CC0_chdinoswitches[];
-extern s32 D_80800D08_chdinoswitches[];
-extern u8 D_80800B20_chdinoswitches[];
-extern u8 D_80800B48_chdinoswitches[];
-extern u8 D_80800B5C_chdinoswitches[];
-extern u8 D_80800B34_chdinoswitches[];
-extern u8 D_80800B6C_chdinoswitches[];
-extern u8 D_80800B70_chdinoswitches[];
-extern u8 D_80800B44_chdinoswitches[];
-extern u8 D_80800B58_chdinoswitches[];
-extern u16 D_80800B28_chdinoswitches[];
-extern unsigned int func_801032B0();
+typedef struct {
+    /* 0x00 */ u16 unk0;
+    /* 0x02 */ u16 unk2;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ u16 unk8;
+    /* 0x0A */ s16 unkA;
+    /* 0x0C */ u16 unkC;
+    /* 0x0E */ u16 unkE;
+    /* 0x10 */ u16 unk10;
+    /* 0x12 */ u16 unk12;
+} DinoSwitchesConfig;
+
+extern s32 D_8011A248[];
+extern s32 D_8011A270[];
+
 typedef struct {
     u16 f[10];
 } E20;
-extern u8 D_8011A270[];
-extern u8 D_8011A248[];
 typedef struct {
     u8 pad_0[0x74];
     u32 pad_1 : 10;
     u32 local_0 : 1;
     u32 pad_2 : 21;
 } DinoSwitchFlags;
-extern void _chdinoswitches_entrypoint_4(void);
-extern void (*func_800CE95C(s32))(void);
-extern void func_800CE928(s32, void (*)(void), s32);
-extern void func_800CE8D8(s32, f32, s32);
 extern struct {
     u16 field;
     u16 pad[9];
@@ -39,33 +32,88 @@ typedef struct {
     u16 flag;
     u8 pad_0[0x12];
 } DinoSwitchFlag;
-extern s32 func_80101E14(Actor *, f32);
-extern void func_80101EE4(Actor *, f32);
-extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
-extern void _chdoormake_entrypoint_5(Actor *, f32);
-extern u16 D_80800B2C_chdinoswitches[];
 s32 func_80800108_chdinoswitches();
+extern void _bsbtrot_entrypoint_8();
 
-int chdinoswitches_entrypoint_0()
+void func_80800270_chdinoswitches(Actor *actor);
+void func_80800A48_chdinoswitches();
+void func_80800030_chdinoswitches(u8 *actor);
+void func_80800714_chdinoswitches(Actor *actor);
+void func_808008F0_chdinoswitches(Actor *actor);
+void func_808007A0_chdinoswitches(Actor *actor);
+s32 func_808002B0_chdinoswitches(Actor *actor, s32 msg, s32 arg);
+s32 func_808003E8_chdinoswitches(Actor *actor, s32 msg, s32 arg);
+s32 func_80800848_chdinoswitches(Actor* arg0, s32 msg, s32 arg2);
+s32 func_80800A88_chdinoswitches(Actor* arg0, s32 msg, s32 arg2);
+
+u8 D_80800B20_chdinoswitches[8] = {0x0, 0x32, 0x0, 0xC6, 0x0, 0x0, 0x4, 0x0};
+u16 D_80800B28_chdinoswitches[2] = {0x7B9, 0x5};
+u16 D_80800B2C_chdinoswitches[4] = {0x7C4, 0x821, 0x11A, 0xC6};
+u8 D_80800B34_chdinoswitches[16] = {0x0, 0x33, 0x0, 0xC7, 0x0, 0x0,  0x2, 0x0,
+                                    0x7, 0xB8, 0x0, 0x7,  0x7, 0xC4, 0x8, 0x21};
+u8 D_80800B44_chdinoswitches[4] = {0x1, 0x1A, 0x0, 0xC7};
+u8 D_80800B48_chdinoswitches[16] = {0x0, 0x34, 0x0, 0xC8, 0x0, 0x0,  0x0, 0x1,
+                                    0x9, 0x42, 0x0, 0x9,  0x7, 0xC4, 0x8, 0x21};
+u8 D_80800B58_chdinoswitches[4] = {0x1, 0x1A, 0x0, 0xC8};
+u8 D_80800B5C_chdinoswitches[16] = {0x0, 0x34, 0x1, 0x80, 0x0, 0x0,  0x0, 0x0,
+                                    0x9, 0x48, 0x0, 0x4,  0x7, 0xC4, 0x8, 0x21};
+u8 D_80800B6C_chdinoswitches[4] = {0x1, 0x12, 0x1, 0x80};
+u8 D_80800B70_chdinoswitches[160] = {
+    0x0,  0x35, 0xA,  0x10, 0x0,  0x4,  0x0,  0x0,  0x7,  0x84, 0x0,  0x20, 0x7,  0xC4, 0x18, 0x82,
+    0x1,  0x12, 0x6,  0x76, 0x0,  0x37, 0x3,  0x2A, 0x0,  0x0,  0x0,  0x0,  0x7,  0xCE, 0x0,  0x3F,
+    0x7,  0xC4, 0x8,  0x21, 0x1,  0x12, 0x3,  0x2A, 0x0,  0x32, 0x1,  0x6A, 0xFF, 0xFF, 0xFF, 0xFF,
+    0x7,  0xCD, 0xFF, 0xFF, 0x7,  0xC4, 0x8,  0x21, 0x1,  0x15, 0x1,  0x6A, 0x0,  0x32, 0x1,  0x84,
+    0xFF, 0xFF, 0xFF, 0xFF, 0x7,  0xCD, 0xFF, 0xFF, 0x7,  0xC4, 0x8,  0x21, 0x1,  0x19, 0x1,  0x84,
+    0x0,  0x33, 0x1,  0x85, 0xFF, 0xFF, 0xFF, 0xFF, 0x7,  0xCD, 0xFF, 0xFF, 0x7,  0xC4, 0x8,  0x21,
+    0x1,  0x19, 0x1,  0x85, 0x0,  0x32, 0x1,  0x83, 0xFF, 0xFF, 0xFF, 0xFF, 0x7,  0xCD, 0x0,  0x17,
+    0x7,  0xC4, 0x8,  0x21, 0x1,  0x16, 0x1,  0x83, 0x0,  0x32, 0x1,  0x82, 0xFF, 0xFF, 0xFF, 0xFF,
+    0x7,  0xCD, 0xFF, 0xFF, 0x7,  0xC4, 0x8,  0x21, 0x0,  0xBB, 0x1,  0x82, 0x0,  0x32, 0x0,  0xE3,
+    0xFF, 0xFF, 0xFF, 0xFF, 0x7,  0xCD, 0x0,  0x8,  0x7,  0xC4, 0x8,  0x21, 0x0,  0xC5, 0x0,  0xE3};
+u32 D_80800C10_chdinoswitches[8] = {0x0, 0x0, 0x0, 0x0, 0x3FA00000, 0x8E0002, 0x3FA00000, 0x8E0004};
+ActorData D_80800C30_chdinoswitches = {835, 304, 0xFFFF, 1, NULL, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800030_chdinoswitches,
+    func_80107C2C, {{-32756, 11282}}, func_808002B0_chdinoswitches, 0, 0};
+ActorData D_80800C78_chdinoswitches = {835, 1075, 0x784, 1, NULL, _chswitch_entrypoint_6, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800030_chdinoswitches,
+    func_80107C2C, {{-32756, 11282}}, func_808003E8_chdinoswitches, 0, 0};
+int D_80800CC0_chdinoswitches[18] = {0x9C0434,
+                                     0x7490001,
+                                     (u32) &D_80800C10_chdinoswitches,
+                                     (u32) func_808007A0_chdinoswitches,
+                                     (u32) func_80105834,
+                                     (u32) func_80101870,
+                                     0x0,
+                                     0x0,
+                                     0x0,
+                                     0x808,
+                                     0x0,
+                                     (u32) func_80108ED0,
+                                     0x0,
+                                     (u32) func_80800714_chdinoswitches,
+                                     (u32) func_80107C2C,
+                                     (u32) _bsbtrot_entrypoint_8,
+                                     (u32) func_80800848_chdinoswitches,
+                                     0x0};
+ActorData D_80800D08_chdinoswitches = {172, 868, 0x7C4, 1, NULL, _chdoor_entrypoint_0, func_80105834, func_80101870, 0,
+    0, 0.0f, 0, 0, {{16386, 2048}}, NULL, NULL, 0, 0, func_808008F0_chdinoswitches,
+    func_80107C2C, {{-32760, 11282}}, func_80800A88_chdinoswitches, 0, 0};
+
+ActorData* chdinoswitches_entrypoint_0()
 {
-    return (int) &D_80800C30_chdinoswitches;
+    return &D_80800C30_chdinoswitches;
 }
-
-int chdinoswitches_entrypoint_1()
+ActorData* chdinoswitches_entrypoint_1()
 {
-    return (int) &D_80800C78_chdinoswitches;
+    return &D_80800C78_chdinoswitches;
 }
-
-int chdinoswitches_entrypoint_2(void)
+ActorData* chdinoswitches_entrypoint_2()
 {
-    return (int) &D_80800CC0_chdinoswitches;
+    return &D_80800CC0_chdinoswitches;
 }
-
-int chdinoswitches_entrypoint_3()
+ActorData* chdinoswitches_entrypoint_3()
 {
-    return (int) D_80800D08_chdinoswitches;
+    return &D_80800D08_chdinoswitches;
 }
-
 void func_80800030_chdinoswitches(u8 *actor)
 {
     s32 row;
@@ -177,10 +225,10 @@ s32 func_808002B0_chdinoswitches(Actor *actor, s32 msg, s32 arg)
                 case 0x7B8:
                 case 0x7B9:
                 case 0x942:
-                    func_80101074(D_8011A270);
+                    func_80101074(((u8 *)&D_8011A270));
                     return 1;
                 default:
-                    func_80101074(D_8011A248);
+                    func_80101074(((u8 *)&D_8011A248));
                     return 1;
             }
         default:
@@ -215,7 +263,7 @@ s32 func_808003E8_chdinoswitches(Actor *actor, s32 msg, s32 arg)
             func_80103110(actor, 1);
             break;
         case 0x99:
-            func_80101074(D_8011A248);
+            func_80101074(((u8 *)&D_8011A248));
             break;
         case 0xB7:
             if (!(arg & 0xFFFF)) {
@@ -242,24 +290,23 @@ s32 func_808003E8_chdinoswitches(Actor *actor, s32 msg, s32 arg)
     return 1;
 }
 
-int chdinoswitches_entrypoint_4(s32 param_0, s32 param_1)
+void chdinoswitches_entrypoint_4(s32 arg0, s32 arg1)
 {
-    s32 actor_364;
-    s32 actor_433;
-    if (map_getCurrent() == 0x112) {
-        actor_364 = _subaddiefind_entrypoint_11(0x364, 0x35);
-        actor_433 = _subaddiefind_entrypoint_11(0x433, 0x35);
+    Actor* door;
+    Actor* button;
+
+    if (map_getCurrent() == MAP_112_TDL_TERRYDACTYLAND) {
+        door = _subaddiefind_entrypoint_11(0x364, 0x35);
+        button = _subaddiefind_entrypoint_11(0x433, 0x35);
         event_sendToActorsOfType(0x433, 8, 0);
-        event_sendToActor(actor_364, 8, 0);
-        func_80103110(actor_433, 1);
-        return;
+        event_sendToActor(door, 8, 0);
+        func_80103110(button, 1);
+    } else if (!flag_getValue(FLAG3_A3A_UNK)) {
+        _glcutDll_entrypoint_6(MAP_112_TDL_TERRYDACTYLAND, 0x37);
+    } else {
+        flag_setValueFalse(FLAG3_A10_UNK);
+        flag_setValueFalse(FLAG2_676_UNK);
     }
-    if (flag_getValue(0xA3A) == 0) {
-        _glcutDll_entrypoint_6(0x112, 0x37);
-        return;
-    }
-    flag_setValueFalse(0xA10);
-    flag_setValueFalse(0x676);
 }
 
 void func_80800714_chdinoswitches(Actor *actor)
@@ -288,25 +335,25 @@ void func_808007A0_chdinoswitches(Actor *actor)
     }
 }
 
-int func_80800848_chdinoswitches(Actor *actor, s32 msg, u8 arg)
+s32 func_80800848_chdinoswitches(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x40:
             _gcaudiolist_entrypoint_0(0);
-            func_80102424(actor, 2);
-            actor_disableCollision(actor);
-            func_80103110(actor, 1);
-            goto block_6;
-        case 0x95:
-            _subaddiefind_entrypoint_10(actor, 0x364,
-                                        (u32) (u16) *(u16 *) ((char *) actor + 0x76) >> 7);
-            func_80800270_chdinoswitches(actor);
-            goto block_6;
+            func_80102424(arg0, 2);
+            actor_disableCollision(arg0);
+            func_80103110(arg0, 1);
+            break;
+
+        case EVENT_95_ACTOR_SPAWNED:
+            _subaddiefind_entrypoint_10(arg0, 0x364, arg0->unk74_7);
+            func_80800270_chdinoswitches(arg0);
+            break;
+
         default:
-            return 0;
+            return FALSE;
     }
-block_6:
-    return 1;
+    return TRUE;
 }
 
 void func_808008F0_chdinoswitches(Actor *actor)
@@ -348,123 +395,18 @@ void func_80800A48_chdinoswitches(actor) Actor *actor;
                   *(u16 *) ((u8 *) actor->unk0 + 0x16));
 }
 
-s32 func_80800A88_chdinoswitches(u8 *actor, s32 msg, s32 arg)
+s32 func_80800A88_chdinoswitches(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0xB:
-            if ((*(s32 *) ((s8 *) actor + 0x18) == 4) && (arg == 0x23) &&
-                (_glcutDll_entrypoint_19(0x37) != 0)) {
+            if (arg0->actorData[0] == 4 && arg2 == 0x23 && _glcutDll_entrypoint_19(0x37)) {
                 _glcutDll_entrypoint_17();
             }
             return 3;
-        case 0x95:
-            func_80800A48_chdinoswitches();
 
-        default:
-            return _chdoor_entrypoint_1(actor, msg, arg);
+        case EVENT_95_ACTOR_SPAWNED:
+            func_80800A48_chdinoswitches(arg0);
+            break;
     }
+    return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
-
-extern void _chswitch_entrypoint_6();
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-extern void func_80108ED0();
-extern void _bsbtrot_entrypoint_8();
-extern void _chdoor_entrypoint_0();
-u8 D_80800B20_chdinoswitches[8] = {0x0, 0x32, 0x0, 0xC6, 0x0, 0x0, 0x4, 0x0};
-u16 D_80800B28_chdinoswitches[2] = {0x7B9, 0x5};
-u16 D_80800B2C_chdinoswitches[4] = {0x7C4, 0x821, 0x11A, 0xC6};
-u8 D_80800B34_chdinoswitches[16] = {0x0, 0x33, 0x0, 0xC7, 0x0, 0x0,  0x2, 0x0,
-                                    0x7, 0xB8, 0x0, 0x7,  0x7, 0xC4, 0x8, 0x21};
-u8 D_80800B44_chdinoswitches[4] = {0x1, 0x1A, 0x0, 0xC7};
-u8 D_80800B48_chdinoswitches[16] = {0x0, 0x34, 0x0, 0xC8, 0x0, 0x0,  0x0, 0x1,
-                                    0x9, 0x42, 0x0, 0x9,  0x7, 0xC4, 0x8, 0x21};
-u8 D_80800B58_chdinoswitches[4] = {0x1, 0x1A, 0x0, 0xC8};
-u8 D_80800B5C_chdinoswitches[16] = {0x0, 0x34, 0x1, 0x80, 0x0, 0x0,  0x0, 0x0,
-                                    0x9, 0x48, 0x0, 0x4,  0x7, 0xC4, 0x8, 0x21};
-u8 D_80800B6C_chdinoswitches[4] = {0x1, 0x12, 0x1, 0x80};
-u8 D_80800B70_chdinoswitches[160] = {
-    0x0,  0x35, 0xA,  0x10, 0x0,  0x4,  0x0,  0x0,  0x7,  0x84, 0x0,  0x20, 0x7,  0xC4, 0x18, 0x82,
-    0x1,  0x12, 0x6,  0x76, 0x0,  0x37, 0x3,  0x2A, 0x0,  0x0,  0x0,  0x0,  0x7,  0xCE, 0x0,  0x3F,
-    0x7,  0xC4, 0x8,  0x21, 0x1,  0x12, 0x3,  0x2A, 0x0,  0x32, 0x1,  0x6A, 0xFF, 0xFF, 0xFF, 0xFF,
-    0x7,  0xCD, 0xFF, 0xFF, 0x7,  0xC4, 0x8,  0x21, 0x1,  0x15, 0x1,  0x6A, 0x0,  0x32, 0x1,  0x84,
-    0xFF, 0xFF, 0xFF, 0xFF, 0x7,  0xCD, 0xFF, 0xFF, 0x7,  0xC4, 0x8,  0x21, 0x1,  0x19, 0x1,  0x84,
-    0x0,  0x33, 0x1,  0x85, 0xFF, 0xFF, 0xFF, 0xFF, 0x7,  0xCD, 0xFF, 0xFF, 0x7,  0xC4, 0x8,  0x21,
-    0x1,  0x19, 0x1,  0x85, 0x0,  0x32, 0x1,  0x83, 0xFF, 0xFF, 0xFF, 0xFF, 0x7,  0xCD, 0x0,  0x17,
-    0x7,  0xC4, 0x8,  0x21, 0x1,  0x16, 0x1,  0x83, 0x0,  0x32, 0x1,  0x82, 0xFF, 0xFF, 0xFF, 0xFF,
-    0x7,  0xCD, 0xFF, 0xFF, 0x7,  0xC4, 0x8,  0x21, 0x0,  0xBB, 0x1,  0x82, 0x0,  0x32, 0x0,  0xE3,
-    0xFF, 0xFF, 0xFF, 0xFF, 0x7,  0xCD, 0x0,  0x8,  0x7,  0xC4, 0x8,  0x21, 0x0,  0xC5, 0x0,  0xE3};
-u32 D_80800C10_chdinoswitches[8] = {0x0, 0x0, 0x0, 0x0, 0x3FA00000, 0x8E0002, 0x3FA00000, 0x8E0004};
-int D_80800C30_chdinoswitches[18] = {0x3430130,
-                                     -0xFFFF,
-                                     0x0,
-                                     (u32) _chswitch_entrypoint_6,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x40000808,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80800030_chdinoswitches,
-                                     (u32) func_80107C2C,
-                                     -0x7FF3D3EE,
-                                     (u32) func_808002B0_chdinoswitches,
-                                     0x0};
-int D_80800C78_chdinoswitches[18] = {0x3430433,
-                                     0x7840001,
-                                     0x0,
-                                     (u32) _chswitch_entrypoint_6,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x40000808,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_80800030_chdinoswitches,
-                                     (u32) func_80107C2C,
-                                     -0x7FF3D3EE,
-                                     (u32) func_808003E8_chdinoswitches,
-                                     0x0};
-int D_80800CC0_chdinoswitches[18] = {0x9C0434,
-                                     0x7490001,
-                                     (u32) &D_80800C10_chdinoswitches,
-                                     (u32) func_808007A0_chdinoswitches,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x808,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0x0,
-                                     (u32) func_80800714_chdinoswitches,
-                                     (u32) func_80107C2C,
-                                     (u32) _bsbtrot_entrypoint_8,
-                                     (u32) func_80800848_chdinoswitches,
-                                     0x0};
-s32 D_80800D08_chdinoswitches[18] = {0xAC0364,
-                                     0x7C40001,
-                                     0x0,
-                                     (u32) _chdoor_entrypoint_0,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x40020800,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     (u32) func_808008F0_chdinoswitches,
-                                     (u32) func_80107C2C,
-                                     -0x7FF7D3EE,
-                                     (u32) func_80800A88_chdinoswitches,
-                                     0x0};

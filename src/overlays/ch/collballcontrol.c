@@ -1,13 +1,8 @@
-// Hailfire Peaks Colosseum kickball, built on su/kickball: the match controller, the kickball
-// actors, and the AI kickers that chase and kick balls toward a goal.
 #include "common.h"
 
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
 extern void func_800BBCB8(Actor *, int, float, int, void (*)(void));
-extern f32 D_80804CB4_chcollballcontrol[];
 extern void *actor_getAdditionalMem(Actor *, u32);
-extern s32 D_80804CF0_chcollballcontrol[][6];
-extern s32 D_80804D68_chcollballcontrol[];
 typedef struct {
     u8 pad_0[0x20];
     s32 local_0[4];
@@ -23,7 +18,6 @@ extern Actor *func_80106790();
 extern Unk80132ED0 *_sukickball_entrypoint_8(Actor *, s32);
 extern s32 func_800F0064(f32 *, f32, f32 *);
 extern s32 _sukickball_entrypoint_6(Actor *, s32);
-extern s32 D_80804D7C_chcollballcontrol[];
 extern u8 _sukickball_entrypoint_3(void);
 extern u8 _gcstatusDll_entrypoint_11(void);
 extern f32 _sukickball_entrypoint_15(s32);
@@ -36,7 +30,6 @@ typedef struct {
 typedef struct {
     s32 local_0[6];
 } CollballCountRecord;
-extern CollballCountRecord D_80804D90_chcollballcontrol;
 typedef struct {
     u8 pad0[0x24];
     u32 unk24_22 : 10;
@@ -52,9 +45,6 @@ extern void *func_800E9E88(s32);
 extern void *func_800E9EB4(s32);
 extern f32 rand_f(void);
 extern s32 rand_percentChance(f32);
-extern f32 D_80804CC8_chcollballcontrol[][2];
-extern void *D_80804DA8_chcollballcontrol;
-extern s32 D_80804DF0_chcollballcontrol;
 extern void func_800B4470(f32 *, f32 *, void *, s32, f32, f32, s32, s32, s32);
 extern void _sukickball_entrypoint_11(Actor *, s32);
 extern void func_800F4F98();
@@ -64,15 +54,9 @@ typedef struct {
     f32 local_1;
 } CollisionBallLaunchState;
 extern f32 rand_fBounded(f32, f32);
-extern s32 D_80804C64_chcollballcontrol[];
-extern s32 D_80804E08_chcollballcontrol[];
-extern u8 D_80804C74_chcollballcontrol[];
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
 extern void func_800BA670(s32, s32);
 extern void func_800BA22C(s32, s32);
-extern s32 D_80804E4C_chcollballcontrol[];
-extern u32 D_80804E94_chcollballcontrol[];
-extern u32 D_80804EE4_chcollballcontrol[];
 typedef struct {
     Unk80132ED0 *local_0;
     s32 local_1;
@@ -89,15 +73,9 @@ typedef struct {
     f32 local_0;
 } CollballContact1472;
 extern s32 _sukickball_entrypoint_13(f32 *, f32 *, f32);
-extern u8 D_80804C84_chcollballcontrol[];
-extern void *D_80804F2C_chcollballcontrol[];
 extern f32 time_getDelta(void);
-extern u8 D_80804C98_chcollballcontrol[];
 extern f32 func_800F5F24(s32);
 extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern int D_80804F58_chcollballcontrol[];
-extern s32 D_80804FA0_chcollballcontrol[];
-extern int D_80804FE8_chcollballcontrol[];
 typedef struct {
     u8 local_0[0x64];
     u32 local_1 : 2;
@@ -107,7 +85,6 @@ typedef struct {
 typedef struct BallMotionVector_808032CC_chcollballcontrol {
     f32 local_0[3];
 } BallMotionVector_808032CC_chcollballcontrol;
-extern BallMotionVector_808032CC_chcollballcontrol D_80805098_chcollballcontrol;
 extern f32 func_80102D78(Actor *, f32 *);
 extern void func_800EFCD8(f32 *, f32, f32);
 extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
@@ -128,7 +105,6 @@ typedef struct {
     u8 b1 : 1;
     u8 b0 : 1;
 } BitS101;
-extern s32 D_808050B4_chcollballcontrol[];
 extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
 extern f32 ml_vec3f_magnitude();
 extern f32 func_800F1DF4(f32 *, f32 *);
@@ -153,7 +129,6 @@ typedef struct {
 typedef struct BallMotionVector_8080486C_chcollballcontrol {
     f32 local_0[3];
 } BallMotionVector_8080486C_chcollballcontrol;
-extern u8 D_808050C0_chcollballcontrol[];
 extern f32 ml_normalizeAngle_f(f32);
 extern Actor *func_801084B0(s32, Actor **);
 extern s32 func_800D211C();
@@ -161,7 +136,6 @@ extern void func_800CE8D8(s32, f32, s32);
 extern void func_800FDC28(s32);
 extern s32 _capod_entrypoint_17(f32);
 extern s32 func_800CEB54(s32, f32);
-extern u8 D_80804DF4_chcollballcontrol[];
 extern f32 func_800EFBFC(f32 *, f32 *);
 extern f32 ml_cosf(f32);
 extern f32 func_800137C4(void);
@@ -187,8 +161,6 @@ typedef struct {
     u8 pad_0[0x3A];
     u8 local_0;
 } CollballPlayersC010;
-extern CollballDistancesC010 D_80804F3C_chcollballcontrol;
-extern BallMotionVector_80802CE0_chcollballcontrol D_80804F4C_chcollballcontrol;
 extern u8 _chcollballcontrol_entrypoint_1[];
 extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
 typedef struct {
@@ -231,6 +203,121 @@ void func_80802CE0_chcollballcontrol();
 Actor *func_8080451C_chcollballcontrol();
 extern void func_80105834(), func_80107C2C(), func_8010A730(), func_808006FC_chcollballcontrol(),
     func_80800DD8_chcollballcontrol();
+void func_808011E8_chcollballcontrol();
+void func_808008FC_chcollballcontrol();
+void func_80802764_chcollballcontrol();
+void func_808022F0_chcollballcontrol();
+void func_808020B0_chcollballcontrol();
+void func_80802AF8_chcollballcontrol();
+void func_8080486C_chcollballcontrol();
+void func_8080405C_chcollballcontrol();
+void func_80803F70_chcollballcontrol();
+void func_80803E18_chcollballcontrol();
+// TU-NOTE: the overlay .data is defined here in C. Tables that hold function pointers must live in
+// this unit, otherwise IDO's assembler schedules those functions differently. Some extern views
+// (D_80804C64, D_80804E4C, D_80804F58, D_80804FE8, D_808050B4) are adjusted to the object type;
+// addresses are unchanged.
+extern void _sukickball_entrypoint_0();
+extern void _sukickball_entrypoint_1();
+
+void func_80801764_chcollballcontrol(Actor *actor, s32 new_state);
+void func_80800000_chcollballcontrol(s32 *actor, s32 text_id, s32 flags);
+f32 func_80800040_chcollballcontrol(Actor *actor);
+f32 func_80800070_chcollballcontrol(Actor *actor);
+f32 func_8080009C_chcollballcontrol();
+f32 func_808000C8_chcollballcontrol();
+s32 func_80800114_chcollballcontrol(s32 mode, s32 kind);
+int func_80800138_chcollballcontrol(s32 mode);
+void func_8080014C_chcollballcontrol(s32 actor);
+void func_808001B8_chcollballcontrol(Actor *controller, s32 kind);
+s32 func_808002B8_chcollballcontrol(Actor *actor, s32 msg, s32 arg);
+void func_808006FC_chcollballcontrol();
+void func_80800B5C_chcollballcontrol();
+void func_80800BF0_chcollballcontrol(Actor *actor, f32 *pos);
+int func_80800CF8_chcollballcontrol(s32 player, s32 mode);
+void func_80800D60_chcollballcontrol(Actor *actor, s32 show_intro, s32 mode);
+void func_80800DD8_chcollballcontrol();
+int func_80801038_chcollballcontrol();
+void func_808010B8_chcollballcontrol(Actor *actor, s32 player);
+int func_808010F8_chcollballcontrol(s32 actor[3]);
+void func_80801578_chcollballcontrol(Unk80132ED0 *info, s32 action);
+void func_80801920_chcollballcontrol(Actor *actor);
+void func_80801964_chcollballcontrol(Actor *actor);
+void func_80801A20_chcollballcontrol(Actor *actor);
+void chcollballcontrol_entrypoint_1(Unk80132ED0 *handle, s32 msg, u32 value, s32 unk_3);
+void func_808032CC_chcollballcontrol(Actor *kicker, f32 *other_pos);
+s32 func_80803420_chcollballcontrol(Actor *actor, s32 msg, CollballControlEvent data);
+void func_80803484_chcollballcontrol(Actor *kicker);
+s32 func_80803D54_chcollballcontrol();
+void func_80804420_chcollballcontrol(Actor *actor);
+void func_808044F4_chcollballcontrol(s32 actor);
+f32 func_808000F4_chcollballcontrol(Actor *actor);
+void func_80803208_chcollballcontrol(s32 arg0);
+
+u32 D_80804C50_chcollballcontrol[5] = {0x1304B1, 0xA00A6, 0x164E20, 0x101F4, 0x13880000};
+s32 D_80804C64_chcollballcontrol[4] = {0x130413, 0x180001, 0x1F41388, 0x0};
+u8 D_80804C74_chcollballcontrol[16] = {0x0, 0x13, 0x4, 0xF4, 0x0,  0x16, 0x4E, 0x20,
+                                       0x0, 0x1,  0x1, 0xF4, 0x13, 0x88, 0x0,  0x0};
+u8 D_80804C84_chcollballcontrol[20] = {0x0,  0x13, 0x4, 0x82, 0x0, 0xA,  0x1,  0x0,  0x0, 0x16,
+                                       0x7D, 0x0,  0x0, 0x1,  0x1, 0xF4, 0x13, 0x88, 0x0, 0x0};
+u8 D_80804C98_chcollballcontrol[28] = {0x0,  0x13, 0x5,  0x3C, 0x0, 0xA, 0x1, 0x0, 0x0, 0x16,
+                                       0x7D, 0x0,  0x0,  0x1,  0x0, 0x0, 0x0, 0x2, 0x0, 0x1,
+                                       0x1,  0xF4, 0x13, 0x88, 0x0, 0x0, 0x0, 0x0};
+f32 D_80804CB4_chcollballcontrol[5] = {1.5e+02f, 225.0f, 3e+02f, 0.0f, 4e+02f};
+f32 D_80804CC8_chcollballcontrol[5][2] = {1.0f,  0.0f,    0.75f,   1.0f,    0.75f,
+                                          0.75f, 0.3333f, 0.6666f, 0.3333f, 0.6666f};
+s32 D_80804CF0_chcollballcontrol[5][6] = {0x3, 0x0, 0x0, 0x0, 0x0, 0x0, 0x4, 0x0, 0x1, 0x0,
+                                          0x1, 0x0, 0x5, 0x1, 0x1, 0x0, 0x1, 0x1, 0x4, 0x0,
+                                          0x0, 0x2, 0x0, 0x0, 0x5, 0x1, 0x0, 0x1, 0x0, 0x1};
+s32 D_80804D68_chcollballcontrol[5] = {0x2D, 0x2D, 0x2D, 0x0, 0x3C};
+s32 D_80804D7C_chcollballcontrol[5] = {0x4, 0x4, 0x4, 0x1, 0x4};
+CollballCountRecord D_80804D90_chcollballcontrol = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+ActorData D_80804DA8_chcollballcontrol = {63, 414, 0x637, 1, NULL, func_808006FC_chcollballcontrol, func_80105834, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{8, 4}}, func_80801038_chcollballcontrol, NULL, 0x40, 0, func_80800DD8_chcollballcontrol,
+    func_80107C2C, {{-32768, 514}}, func_808002B8_chcollballcontrol, 0, 0};
+s32 D_80804DF0_chcollballcontrol = -0x38;
+u8 D_80804DF4_chcollballcontrol[20] = {0xFF, 0xFF, 0xFF, 0xC8, 0x0, 0x0,  0x0, 0xFF, 0x0, 0x0,
+                                       0x0,  0xFF, 0x0,  0x0,  0x0, 0xFF, 0x0, 0x0,  0x0, 0xC8};
+s32 D_80804E08_chcollballcontrol[17] = {
+    0xA10000A, -0x320000,  -0x31FFCE, 0x320032,  0x2CFF83, 0x4BFF83, 0x7D0096,  0x7D001B, -0xF9015E,
+    0x27FD30,  -0x2CFFD30, 0x2D00022, 0x1000180, 0x800100, 0x2A0080, 0x1000300, 0x4000000};
+s32 D_80804E4C_chcollballcontrol[18] = {
+    0x1D09E2, 0x1BFF06, -0xF9FFEB, 0x6600CC, 0x220040, 0x4C0007, 0x70027,  0xC8,      0xF0,
+    0x161000, 0xC000F,  0x2C0000,  0x640000, 0xFA,     0x2A,     0x800100, 0x3000400, 0x0};
+u32 D_80804E94_chcollballcontrol[20] = {0x1D0678,   0x150066, 0xCC000A, 0xFFFB0000, 0xFFFB0005,
+                                        0x5,        0x2CFF06, 0x64FF06, 0x12C00FA,  0x12C001B,
+                                        0xFF6AFED4, 0x220080, 0x800100, 0x3000027,  0xFD30FD30,
+                                        0x2D002D0,  0x161000, 0x2A0080, 0x1000300,  0x4000000};
+u32 D_80804EE4_chcollballcontrol[18] = {
+    0x1D09DC, 0x190001, 0x62302,   0xAFFFB,   0x19FFF1, 0x50032,   0xF002C,  0x60,     0x0,
+    0xD80000, 0x22010A, 0x3000200, 0x500002A, 0x2,      0x4000700, 0x15004C, 0xB30016, 0x40000};
+void *D_80804F2C_chcollballcontrol[4] = {0, (void *) 0x00000002, (void *) 0x00000001,
+                                         (void *) 0x00000003};
+CollballDistancesC010 D_80804F3C_chcollballcontrol = {1e+07f, 1e+07f, 1e+07f, 1e+07f};
+BallMotionVector_80802CE0_chcollballcontrol D_80804F4C_chcollballcontrol = {0.0f, 0.0f, 0.0f};
+ActorData D_80804F58_chcollballcontrol = {68, 417, 0x670, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, func_80803208_chcollballcontrol, NULL, 0x24, 0, func_80801964_chcollballcontrol,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_80804FA0_chcollballcontrol = {66, 419, 0x677, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
+    0, 0, 0.0f, 0, 0, {{0, 6}}, func_80803208_chcollballcontrol, NULL, 0x24, 0, func_80801964_chcollballcontrol,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_80804FE8_chcollballcontrol = {67, 418, 0x672, 5, NULL, func_80801A20_chcollballcontrol, func_80105834, _sukickball_entrypoint_0,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, func_80803208_chcollballcontrol, NULL, 0x24, 0, func_80801964_chcollballcontrol,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+u32 D_80805030_chcollballcontrol[26] = {
+    0x0,        0x0,        0x3F800000, 0x1D70001,  0x3F800000, 0x1D70001,  0x3F99999A,
+    0x1D70001,  0x3F800000, 0x1D70001,  0x3F800000, 0x1D70001,  0x3F800000, 0x1D70001,
+    0x3F800000, 0x1D70001,  0x3F800000, 0x1EB0002,  0x4B189680, 0x1D70001,  0x3F800000,
+    0x1D70001,  0x40000000, 0x1D70001,  0x4B189680, 0x1D70001};
+BallMotionVector_808032CC_chcollballcontrol D_80805098_chcollballcontrol = {0.0f, 0.0f, 0.0f};
+Vec3f D_808050A4_chcollballcontrol = {0.0f, 0.0f, 0.0f};
+u8 D_808050B0_chcollballcontrol[4] = {0xFF, 0xFF, 0xFF, 0xC8};
+s32 D_808050B4_chcollballcontrol[3] = {0x0, 0x0, 0x0};
+u8 D_808050C0_chcollballcontrol[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+ActorData D_808050CC_chcollballcontrol = {64, 415, 0x66A, 11, D_80805030_chcollballcontrol, func_80803484_chcollballcontrol,
+    func_80105834, _sukickball_entrypoint_1, 0, 0, 0.0f, 0, 0, {{0, 4}}, func_808044F4_chcollballcontrol,
+    NULL, 0x18, 0, func_80804420_chcollballcontrol, func_80107C2C, {{-32768, 3}},
+    func_80803420_chcollballcontrol, 0, 0};
 
 // Match controller: difficulty tables, ball spawning, round flow, scores, end-of-round warp.
 void func_80800000_chcollballcontrol(s32 *actor, s32 text_id, s32 flags)
@@ -443,10 +530,6 @@ switch (msg) {
 
 return 1;
 }
-
-void func_808011E8_chcollballcontrol();
-
-void func_808008FC_chcollballcontrol();
 
 void func_808006FC_chcollballcontrol(actor) Actor *actor;
 {
@@ -918,11 +1001,10 @@ void func_80801650_chcollballcontrol(actor) Actor *actor;
     func_80108B04(actor, kind);
 }
 
-int chcollballcontrol_entrypoint_0()
+ActorData* chcollballcontrol_entrypoint_0()
 {
     return &D_80804DA8_chcollballcontrol;
 }
-
 // Kickball actor: rises in, is carried and kicked, bursts in goal particles.
 void func_80801764_chcollballcontrol(Actor *actor, s32 new_state)
 {
@@ -935,7 +1017,7 @@ void func_80801764_chcollballcontrol(Actor *actor, s32 new_state)
             _sukickball_entrypoint_11(func_80106790(actor->unk3C), data[0x20]);
         }
     }
-    if (actor->unk70_10 == 3 && new_state == 2 && (actor->unk0->unk24 >> 22) == 0x42) {
+    if (actor->unk70_10 == 3 && new_state == 2 && ((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) == 0x42) {
         *(f32 *) (data + 0x14) = 20.0f;
         *(f32 *) (data + 0x18) = 2.0f;
         _subaddiefade_entrypoint_3(actor);
@@ -948,7 +1030,7 @@ void func_80801764_chcollballcontrol(Actor *actor, s32 new_state)
         _subaddiefade_entrypoint_3(actor);
         func_800B4470(actor->position, 0, &D_80804DF0_chcollballcontrol, 1, 0.75f, 0.0f, 125, 250,
                       0);
-        switch (actor->unk0->unk24 >> 22) {
+        switch ((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) {
             case 0x44:
                 func_80802264_chcollballcontrol(actor, 1);
                 break;
@@ -988,12 +1070,6 @@ void func_80801964_chcollballcontrol(Actor *actor)
     actor->alpha = 0;
     actor->position[1] = -75.0f;
 }
-
-void func_80802764_chcollballcontrol();
-
-void func_808022F0_chcollballcontrol();
-
-void func_808020B0_chcollballcontrol();
 
 void func_80801A20_chcollballcontrol(Actor *actor)
 {
@@ -1072,7 +1148,7 @@ case 3:
     ml_translateAngleDist(actor->position, actor->rotation[1],
                   *(f32 *) &actor->actorData[3] * time_getDelta());
     *(f32 *) &actor->actorData[3] -= 6.0f;
-    if ((actor->unk0->unk24 >> 22) == 0x42) {
+    if (((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) == 0x42) {
         if (*(f32 *) &actor->actorData[3] < 600.0f) {
             *(f32 *) (data + 0x14) += *(f32 *) (data + 0x18);
             *(f32 *) (data + 0x18) += 0.5f;
@@ -1107,7 +1183,7 @@ case 6:
                                  (tilt_z * *(f32 *) &actor->actorData[3])) /
                                 30.0f;
     }
-    if ((actor->unk0->unk24 >> 22) == 0x42) {
+    if (((*(u32 *)((u8 *)(actor->unk0) + 0x24)) >> 22) == 0x42) {
         if (actor->unk70_10 != 4 && actor->unk70_10 != 6 && actor->unk7C_12) {
             if (rand_f() < 0.1f)
                 func_808022F0_chcollballcontrol((s32) (data + 8));
@@ -1200,8 +1276,6 @@ f32 pos[3];
     }
     return -1;
 }
-
-void func_80802AF8_chcollballcontrol();
 
 void func_808023FC_chcollballcontrol(ball, side) Actor *ball;
 s32 side;
@@ -1548,26 +1622,23 @@ void func_808030D0_chcollballcontrol(ball) Actor *ball;
     _subaddieaudioquick_entrypoint_2(ball, ball->position, D_80804C98_chcollballcontrol);
 }
 
-void func_80803208_chcollballcontrol(s32 ball)
+void func_80803208_chcollballcontrol(s32 arg0)
 {
-    func_80801764_chcollballcontrol(ball, 0);
+    func_80801764_chcollballcontrol(arg0,0);
 }
 
-int *chcollballcontrol_entrypoint_2()
+ActorData* chcollballcontrol_entrypoint_2()
 {
     return &D_80804F58_chcollballcontrol;
 }
-
-int chcollballcontrol_entrypoint_3()
+ActorData* chcollballcontrol_entrypoint_3()
 {
-    return D_80804FA0_chcollballcontrol;
+    return &D_80804FA0_chcollballcontrol;
 }
-
-int chcollballcontrol_entrypoint_4()
+ActorData* chcollballcontrol_entrypoint_4()
 {
-    return (int) &D_80804FE8_chcollballcontrol;
+    return &D_80804FE8_chcollballcontrol;
 }
-
 // AI kicker: wanders the arena, finds the nearest ball, chases it and kicks it toward a goal.
 void func_8080324C_chcollballcontrol(actor, new_state) Actor *actor;
 s32 new_state;
@@ -1632,14 +1703,6 @@ s32 func_80803420_chcollballcontrol(Actor *actor, s32 msg, CollballControlEvent 
     }
     return 1;
 }
-
-void func_8080486C_chcollballcontrol();
-
-void func_8080405C_chcollballcontrol();
-
-void func_80803F70_chcollballcontrol();
-
-void func_80803E18_chcollballcontrol();
 
 void func_80803484_chcollballcontrol(Actor *kicker)
 {
@@ -1892,7 +1955,7 @@ case 9:
     }
     }
 
-    s32 func_80803D54_chcollballcontrol(current, mode)
+s32 func_80803D54_chcollballcontrol(current, mode)
     s32 current;
     s32 mode;
     {
@@ -1917,7 +1980,7 @@ case 9:
         return choice;
     }
 
-    void func_80803E18_chcollballcontrol(u8 *kicker)
+void func_80803E18_chcollballcontrol(u8 *kicker)
     {
         u8 *state;
         s32 status;
@@ -1946,7 +2009,7 @@ case 9:
         }
     }
 
-    void func_80803EF4_chcollballcontrol(kicker, slot) s32 *kicker;
+void func_80803EF4_chcollballcontrol(kicker, slot) s32 *kicker;
     s32 slot;
     {
         s32 controller;
@@ -1960,7 +2023,7 @@ case 9:
                       func_80106790(_sukickball_entrypoint_8(controller, slot))->position);
     }
 
-    void func_80803F70_chcollballcontrol(Actor *kicker)
+void func_80803F70_chcollballcontrol(Actor *kicker)
     {
         if (_sukickball_entrypoint_12(func_80106790(kicker->unk3C), kicker->unk6C_0) == 2) {
             _sukickball_entrypoint_4(kicker->unk6C_0, (f32 *) ((u8 *) kicker + 0x18));
@@ -1977,7 +2040,7 @@ case 9:
         }
     }
 
-    void func_8080405C_chcollballcontrol(u8 *kicker)
+void func_8080405C_chcollballcontrol(u8 *kicker)
     {
         u8 *controller;
         u8 *other;
@@ -2219,156 +2282,7 @@ void func_80804AA8_chcollballcontrol(ball) u8 *ball;
     }
 }
 
-int chcollballcontrol_entrypoint_5()
+ActorData* chcollballcontrol_entrypoint_5()
 {
-    extern void *D_808050CC_chcollballcontrol;
-    return (int) &D_808050CC_chcollballcontrol;
+    return &D_808050CC_chcollballcontrol;
 }
-
-// TU-NOTE: the overlay .data is defined here in C. Tables that hold function pointers must live in
-// this unit, otherwise IDO's assembler schedules those functions differently. Some extern views
-// (D_80804C64, D_80804E4C, D_80804F58, D_80804FE8, D_808050B4) are adjusted to the object type;
-// addresses are unchanged.
-extern void _sukickball_entrypoint_0();
-extern void _sukickball_entrypoint_1();
-u32 D_80804C50_chcollballcontrol[5] = {0x1304B1, 0xA00A6, 0x164E20, 0x101F4, 0x13880000};
-s32 D_80804C64_chcollballcontrol[4] = {0x130413, 0x180001, 0x1F41388, 0x0};
-u8 D_80804C74_chcollballcontrol[16] = {0x0, 0x13, 0x4, 0xF4, 0x0,  0x16, 0x4E, 0x20,
-                                       0x0, 0x1,  0x1, 0xF4, 0x13, 0x88, 0x0,  0x0};
-u8 D_80804C84_chcollballcontrol[20] = {0x0,  0x13, 0x4, 0x82, 0x0, 0xA,  0x1,  0x0,  0x0, 0x16,
-                                       0x7D, 0x0,  0x0, 0x1,  0x1, 0xF4, 0x13, 0x88, 0x0, 0x0};
-u8 D_80804C98_chcollballcontrol[28] = {0x0,  0x13, 0x5,  0x3C, 0x0, 0xA, 0x1, 0x0, 0x0, 0x16,
-                                       0x7D, 0x0,  0x0,  0x1,  0x0, 0x0, 0x0, 0x2, 0x0, 0x1,
-                                       0x1,  0xF4, 0x13, 0x88, 0x0, 0x0, 0x0, 0x0};
-f32 D_80804CB4_chcollballcontrol[5] = {1.5e+02f, 225.0f, 3e+02f, 0.0f, 4e+02f};
-f32 D_80804CC8_chcollballcontrol[5][2] = {1.0f,  0.0f,    0.75f,   1.0f,    0.75f,
-                                          0.75f, 0.3333f, 0.6666f, 0.3333f, 0.6666f};
-s32 D_80804CF0_chcollballcontrol[5][6] = {0x3, 0x0, 0x0, 0x0, 0x0, 0x0, 0x4, 0x0, 0x1, 0x0,
-                                          0x1, 0x0, 0x5, 0x1, 0x1, 0x0, 0x1, 0x1, 0x4, 0x0,
-                                          0x0, 0x2, 0x0, 0x0, 0x5, 0x1, 0x0, 0x1, 0x0, 0x1};
-s32 D_80804D68_chcollballcontrol[5] = {0x2D, 0x2D, 0x2D, 0x0, 0x3C};
-s32 D_80804D7C_chcollballcontrol[5] = {0x4, 0x4, 0x4, 0x1, 0x4};
-CollballCountRecord D_80804D90_chcollballcontrol = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-void *D_80804DA8_chcollballcontrol = (void *) 0x003F019E;
-static u32 D_80804DA8_chcollballcontrol_rest[17] = {0x6370001,
-                                                    0x0,
-                                                    (u32) func_808006FC_chcollballcontrol,
-                                                    (u32) func_80105834,
-                                                    (u32) func_8010A730,
-                                                    0x0,
-                                                    0x0,
-                                                    0x0,
-                                                    0x80004,
-                                                    (u32) func_80801038_chcollballcontrol,
-                                                    0x0,
-                                                    0x400000,
-                                                    (u32) func_80800DD8_chcollballcontrol,
-                                                    (u32) func_80107C2C,
-                                                    0x80000202,
-                                                    (u32) func_808002B8_chcollballcontrol,
-                                                    0x0};
-s32 D_80804DF0_chcollballcontrol = -0x38;
-u8 D_80804DF4_chcollballcontrol[20] = {0xFF, 0xFF, 0xFF, 0xC8, 0x0, 0x0,  0x0, 0xFF, 0x0, 0x0,
-                                       0x0,  0xFF, 0x0,  0x0,  0x0, 0xFF, 0x0, 0x0,  0x0, 0xC8};
-s32 D_80804E08_chcollballcontrol[17] = {
-    0xA10000A, -0x320000,  -0x31FFCE, 0x320032,  0x2CFF83, 0x4BFF83, 0x7D0096,  0x7D001B, -0xF9015E,
-    0x27FD30,  -0x2CFFD30, 0x2D00022, 0x1000180, 0x800100, 0x2A0080, 0x1000300, 0x4000000};
-s32 D_80804E4C_chcollballcontrol[18] = {
-    0x1D09E2, 0x1BFF06, -0xF9FFEB, 0x6600CC, 0x220040, 0x4C0007, 0x70027,  0xC8,      0xF0,
-    0x161000, 0xC000F,  0x2C0000,  0x640000, 0xFA,     0x2A,     0x800100, 0x3000400, 0x0};
-u32 D_80804E94_chcollballcontrol[20] = {0x1D0678,   0x150066, 0xCC000A, 0xFFFB0000, 0xFFFB0005,
-                                        0x5,        0x2CFF06, 0x64FF06, 0x12C00FA,  0x12C001B,
-                                        0xFF6AFED4, 0x220080, 0x800100, 0x3000027,  0xFD30FD30,
-                                        0x2D002D0,  0x161000, 0x2A0080, 0x1000300,  0x4000000};
-u32 D_80804EE4_chcollballcontrol[18] = {
-    0x1D09DC, 0x190001, 0x62302,   0xAFFFB,   0x19FFF1, 0x50032,   0xF002C,  0x60,     0x0,
-    0xD80000, 0x22010A, 0x3000200, 0x500002A, 0x2,      0x4000700, 0x15004C, 0xB30016, 0x40000};
-void *D_80804F2C_chcollballcontrol[4] = {0, (void *) 0x00000002, (void *) 0x00000001,
-                                         (void *) 0x00000003};
-CollballDistancesC010 D_80804F3C_chcollballcontrol = {1e+07f, 1e+07f, 1e+07f, 1e+07f};
-BallMotionVector_80802CE0_chcollballcontrol D_80804F4C_chcollballcontrol = {0.0f, 0.0f, 0.0f};
-int D_80804F58_chcollballcontrol[18] = {0x4401A1,
-                                        0x6700005,
-                                        0x0,
-                                        (u32) func_80801A20_chcollballcontrol,
-                                        (u32) func_80105834,
-                                        (u32) _sukickball_entrypoint_0,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x4,
-                                        (u32) func_80803208_chcollballcontrol,
-                                        0x0,
-                                        0x240000,
-                                        (u32) func_80801964_chcollballcontrol,
-                                        (u32) func_80107C2C,
-                                        -0x7FFFFFFE,
-                                        0x0,
-                                        0x0};
-s32 D_80804FA0_chcollballcontrol[18] = {0x4201A3,
-                                        0x6770005,
-                                        0x0,
-                                        (u32) func_80801A20_chcollballcontrol,
-                                        (u32) func_80105834,
-                                        (u32) _sukickball_entrypoint_0,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x6,
-                                        (u32) func_80803208_chcollballcontrol,
-                                        0x0,
-                                        0x240000,
-                                        (u32) func_80801964_chcollballcontrol,
-                                        (u32) func_80107C2C,
-                                        -0x7FFFFFFE,
-                                        0x0,
-                                        0x0};
-int D_80804FE8_chcollballcontrol[18] = {0x4301A2,
-                                        0x6720005,
-                                        0x0,
-                                        (u32) func_80801A20_chcollballcontrol,
-                                        (u32) func_80105834,
-                                        (u32) _sukickball_entrypoint_0,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x4,
-                                        (u32) func_80803208_chcollballcontrol,
-                                        0x0,
-                                        0x240000,
-                                        (u32) func_80801964_chcollballcontrol,
-                                        (u32) func_80107C2C,
-                                        -0x7FFFFFFE,
-                                        0x0,
-                                        0x0};
-u32 D_80805030_chcollballcontrol[26] = {
-    0x0,        0x0,        0x3F800000, 0x1D70001,  0x3F800000, 0x1D70001,  0x3F99999A,
-    0x1D70001,  0x3F800000, 0x1D70001,  0x3F800000, 0x1D70001,  0x3F800000, 0x1D70001,
-    0x3F800000, 0x1D70001,  0x3F800000, 0x1EB0002,  0x4B189680, 0x1D70001,  0x3F800000,
-    0x1D70001,  0x40000000, 0x1D70001,  0x4B189680, 0x1D70001};
-BallMotionVector_808032CC_chcollballcontrol D_80805098_chcollballcontrol = {0.0f, 0.0f, 0.0f};
-Vec3f D_808050A4_chcollballcontrol = {0.0f, 0.0f, 0.0f};
-u8 D_808050B0_chcollballcontrol[4] = {0xFF, 0xFF, 0xFF, 0xC8};
-s32 D_808050B4_chcollballcontrol[3] = {0x0, 0x0, 0x0};
-u8 D_808050C0_chcollballcontrol[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-void *D_808050CC_chcollballcontrol = (void *) 0x0040019F;
-static u32 D_808050CC_chcollballcontrol_rest[20] = {0x66A000B,
-                                                    (u32) &D_80805030_chcollballcontrol,
-                                                    (u32) func_80803484_chcollballcontrol,
-                                                    (u32) func_80105834,
-                                                    (u32) _sukickball_entrypoint_1,
-                                                    0x0,
-                                                    0x0,
-                                                    0x0,
-                                                    0x4,
-                                                    (u32) func_808044F4_chcollballcontrol,
-                                                    0x0,
-                                                    0x180000,
-                                                    (u32) func_80804420_chcollballcontrol,
-                                                    (u32) func_80107C2C,
-                                                    0x80000003,
-                                                    (u32) func_80803420_chcollballcontrol,
-                                                    0x0,
-                                                    0x0,
-                                                    0x0,
-                                                    0x0};

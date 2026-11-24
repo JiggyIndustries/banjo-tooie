@@ -1,96 +1,21 @@
-// Most likely three GI actors: a breakable grille (flag 0x1C0+index) that explodes on a hit,
-// a floor switch for flag 0x1D9 that messages actor 0x3FA, and a grate opening with flag 0x1D9.
 #include "ch/factory/linkgrill.h"
 
-extern u8 D_80800244_chfactorylinkgrill[];
-extern u8 D_80800200_chfactorylinkgrill[];
-extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
-extern int D_80800250_chfactorylinkgrill[];
-extern int D_80800298_chfactorylinkgrill[];
-extern int D_808002E0_chfactorylinkgrill[];
-
-// Breakable grille: index from cubesearch, flag 0x1C0 + index marks it destroyed.
-void func_80800000_chfactorylinkgrill(Actor *actor)
-{
-    actor->unk79_4 = _gccubesearch_entrypoint_10(1000, actor->pad6C_21);
-    if (flag_getValue(actor->unk79_4 + 0x1C0)) {
-        actor_mark_delete(actor);
-    }
-}
-
-// Message 0x40 breaks the grille into skeleton debris.
-s32 func_8080006C_chfactorylinkgrill(Actor *actor, s32 msg, s32 param_2)
-{
-    f32 *pos;
-    switch (msg) {
-        case 0x40:
-            flag_setValueTrue(actor->unk79_4 + 0x1C0);
-            pos = actor->position;
-            _chskeletonexplode_entrypoint_7(actor, pos);
-            _subaddieaudioquick_entrypoint_2(actor, pos, D_80800244_chfactorylinkgrill);
-            func_800BBCB8(pos, pos, 1.0f, 5, D_80800200_chfactorylinkgrill);
-            return 1;
-        case 0xF:
-            actor_mark_delete(actor);
-            return 1;
-    }
-    return 0;
-}
-
-int chfactorylinkgrill_entrypoint_0()
-{
-    return &D_80800250_chfactorylinkgrill;
-}
-
-// Floor switch for flag 0x1D9.
-void func_80800124_chfactorylinkgrill(s32 actor)
-{
-    _chswitch_entrypoint_7(actor, FLAG_1D9_UNK);
-    _chswitch_entrypoint_9(actor);
-}
-
-// Message 7 is forwarded to actor 0x3FA (the grate).
-int func_80800150_chfactorylinkgrill(Actor *actor, s32 msg, s32 param_2)
-{
-    if (msg == 7) {
-        event_sendToActorsOfType(0x3FA, 7, 0);
-    }
-    _chswitch_entrypoint_10(actor, msg, param_2);
-}
-
-int chfactorylinkgrill_entrypoint_1()
-{
-    return &D_80800298_chfactorylinkgrill;
-}
-
-s32 func_808001B0_chfactorylinkgrill(Actor *this)
-{
-    _chdoormake_entrypoint_0(this, 0xC2B40000, 0, 0x1D9);
-    _chdoormake_entrypoint_5(this, 0x3FC00000);
-    _chdoormake_entrypoint_8(this, 2);
-}
-
-int *chfactorylinkgrill_entrypoint_2()
-{
-    return &D_808002E0_chfactorylinkgrill;
-}
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
 extern void _bsbtrot_entrypoint_10();
-extern void _chswitch_entrypoint_6();
 extern void _chdoor_entrypoint_0();
 extern void _chdoor_entrypoint_1();
-u8 D_80800200_chfactorylinkgrill[68] = {
-    0x0,  0x1D, 0x9,  0xDD, 0x0, 0x2B, 0x6,  0x0,  0x8,  0x0,  0x0,  0x22, 0x2,  0x0,
-    0x2,  0x80, 0x6,  0x0,  0x8, 0x0,  0x0,  0x15, 0x0,  0x0,  0x0,  0x26, 0x0,  0x19,
-    0x0,  0x0,  0x0,  0x7,  0x0, 0x2C, 0xFF, 0xEC, 0x0,  0x14, 0xFF, 0xEC, 0x0,  0x14,
-    0x0,  0x28, 0x0,  0x14, 0x0, 0x20, 0x60, 0x60, 0x60, 0x80, 0x0,  0xA,  0xFF, 0xEC,
-    0xFF, 0xCE, 0xFF, 0xEC, 0x0, 0x14, 0x0,  0x32, 0x0,  0x14, 0x0,  0x0};
-u8 D_80800244_chfactorylinkgrill[12] = {0x0,  0x13, 0x4, 0xA0, 0x0, 0x16,
-                                        0x6D, 0x60, 0x0, 0x0,  0x0, 0x0};
+
+void func_80800000_chfactorylinkgrill(Actor* arg0);
+s32 func_8080006C_chfactorylinkgrill(Actor* arg0, s32 msg, s32 arg2);
+void func_80800124_chfactorylinkgrill(Actor* arg0);
+s32 func_80800150_chfactorylinkgrill(Actor* arg0, s32 msg, s32 arg2);
+void func_808001B0_chfactorylinkgrill(Actor* arg0);
+
+s32 D_80800200_chfactorylinkgrill = 0x1D09DD;
+s32 D_80800204_chfactorylinkgrill[16] = {0x2B0600, 0x8000022, 0x2000280, 0x6000800,
+    0x150000, 0x260019, 7, 0x2CFFEC, 0x14FFEC, 0x140028, 0x140020, 0x60606080, 0xAFFEC,
+    0xFFCEFFEC, 0x140032, 0x140000};
+s32 D_80800244_chfactorylinkgrill = 0x1304A0;
+s32 D_80800248_chfactorylinkgrill[2] = {0x166D60, 0};
 int D_80800250_chfactorylinkgrill[18] = {0x11C03E8,
                                          0x8810001,
                                          0x0,
@@ -109,41 +34,70 @@ int D_80800250_chfactorylinkgrill[18] = {0x11C03E8,
                                          (u32) _bsbtrot_entrypoint_10,
                                          (u32) func_8080006C_chfactorylinkgrill,
                                          0x0};
-int D_80800298_chfactorylinkgrill[18] = {0x34303F1,
-                                         0x8890001,
-                                         -0x7FEE5DE0,
-                                         (u32) _chswitch_entrypoint_6,
-                                         (u32) func_80105834,
-                                         (u32) func_80101870,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x40000808,
-                                         0x0,
-                                         (u32) func_80108ED0,
-                                         0x0,
-                                         (u32) func_80800124_chfactorylinkgrill,
-                                         (u32) func_80107C2C,
-                                         -0x7FF7D3EE,
-                                         (u32) func_80800150_chfactorylinkgrill,
-                                         0x0};
-int D_808002E0_chfactorylinkgrill[20] = {0xAC03FA,
-                                         0x8870001,
-                                         -0x7FEE5DE0,
-                                         (u32) _chdoor_entrypoint_0,
-                                         (u32) func_80105834,
-                                         (u32) func_80101870,
-                                         0x9C40000,
-                                         0x0,
-                                         0x0,
-                                         0x40000C00,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         (u32) func_808001B0_chfactorylinkgrill,
-                                         (u32) func_80107C2C,
-                                         -0x7FF7DBEE,
-                                         (u32) _chdoor_entrypoint_1,
-                                         0x0,
-                                         0x0,
-                                         0x0};
+ActorData D_80800298_chfactorylinkgrill = {835, 1009, 0x889, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, func_80108ED0, 0, 0,
+    func_80800124_chfactorylinkgrill, func_80107C2C, {{-32760, 11282}}, func_80800150_chfactorylinkgrill,
+    0, 0};
+ActorData D_808002E0_chfactorylinkgrill = {172, 1018, 0x887, 1, (void *)0x8011A220, _chdoor_entrypoint_0, func_80105834, func_80101870,
+    0x9C4, 0, 0.0f, 0, 0, {{16384, 3072}}, NULL, NULL, 0, 0, func_808001B0_chfactorylinkgrill,
+    func_80107C2C, {{-32760, 9234}}, _chdoor_entrypoint_1, 0, 0};
+
+void func_80800000_chfactorylinkgrill(Actor* arg0)
+{
+    arg0->unk79_4 = _gccubesearch_entrypoint_10(0x3E8, arg0->unk6C_21);
+    if (flag_getValue(arg0->unk79_4 + FLAG_1C0_UNK)) {
+        actor_mark_delete(arg0);
+    }
+}
+
+s32 func_8080006C_chfactorylinkgrill(Actor* arg0, s32 msg, s32 arg2)
+{
+    switch (msg) {
+        case 0x40:
+            flag_setValueTrue(arg0->unk79_4 + FLAG_1C0_UNK);
+            _chskeletonexplode_entrypoint_7(arg0, arg0->position);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800244_chfactorylinkgrill);
+            func_800BBCB8(arg0->position, arg0->position, 1.0f, 5, &D_80800200_chfactorylinkgrill);
+            return TRUE;
+
+        case 0xF:
+            actor_mark_delete(arg0);
+            return TRUE;
+    }
+    return FALSE;
+}
+
+ActorData* chfactorylinkgrill_entrypoint_0()
+{
+    return &D_80800250_chfactorylinkgrill;
+}
+void func_80800124_chfactorylinkgrill(Actor* arg0)
+{
+    _chswitch_entrypoint_7(arg0,FLAG_1D9_UNK);
+    _chswitch_entrypoint_9(arg0);
+}
+
+s32 func_80800150_chfactorylinkgrill(Actor* arg0, s32 msg, s32 arg2)
+{
+    if (msg == 7) {
+        event_sendToActorsOfType(0x3FA, 7, 0);
+    }
+    return _chswitch_entrypoint_10(arg0, msg, arg2);
+}
+
+ActorData* chfactorylinkgrill_entrypoint_1()
+{
+    return &D_80800298_chfactorylinkgrill;
+}
+
+void func_808001B0_chfactorylinkgrill(Actor* arg0)
+{
+    _chdoormake_entrypoint_0(arg0, -90.0f, 0, FLAG_1D9_UNK);
+    _chdoormake_entrypoint_5(arg0, 1.5f);
+    _chdoormake_entrypoint_8(arg0, 2);
+}
+
+ActorData* chfactorylinkgrill_entrypoint_2()
+{
+    return &D_808002E0_chfactorylinkgrill;
+}

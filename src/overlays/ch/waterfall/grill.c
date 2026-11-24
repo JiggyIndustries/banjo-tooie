@@ -1,116 +1,85 @@
-// Probably the timed grille in Glitter Gulch Mine's waterfall area: opens when its switch is shot,
-// closes after 35 s, unless the player reached the area behind it (flag 0x503).
-#include "common.h"
+#include "ch/waterfall/grill.h"
 
-extern void _chwaterfallgrill_entrypoint_0(void);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern s32 _chdoormake_entrypoint_3(Actor *, f32, f32, f32, s32, s32);
-extern void _chdoormake_entrypoint_5(Actor *, f32);
-extern void _chdoormake_entrypoint_11(Actor *, s32, f32);
-extern void func_800CE8D8(s32, f32, s32);
-extern void *D_80800330_chwaterfallgrill;
+void func_80800000_chwaterfallgrill(Actor* arg0);
+void func_8080008C_chwaterfallgrill(Actor* arg0);
+s32 func_808001E0_chwaterfallgrill(Actor* arg0, s32 msg, s32 arg2);
 
-int func_80800000_chwaterfallgrill(Actor *actor)
+ActorData D_80800330_chwaterfallgrill = {172, 283, 0x681, 1, NULL, func_80800000_chwaterfallgrill, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 2048}}, NULL, NULL, 0, 0, func_8080008C_chwaterfallgrill,
+    func_80107C2C, {{-32760, 9218}}, func_808001E0_chwaterfallgrill, 0, 0};
+
+void func_80800000_chwaterfallgrill(Actor* arg0)
 {
-    _chdoor_entrypoint_0();
-    do { // Matching: empty loop needed for the match.
-    } while (0);
-    if (((u32) *(u16 *) ((char *) actor + 0x72) >> 10) == 4) {
-        if (func_8010CB0C((char *) actor + 0x18, 0xB4, 0xC8, -350)) {
-            flag_setValueTrue(0x503);
-            func_800CE928(0, 0, 0);
-            func_800CE88C(0, 0);
-            func_800FC660(0x10);
-            func_80103110(actor, 0);
-        }
+    _chdoor_entrypoint_0(arg0);
+    if (arg0->unk70_10 == 4 && func_8010CB0C((f32*)arg0->actorData, 0xB4, 0xC8, -0x15E)) {
+        flag_setValueTrue(FLAG_503_UNK);
+        func_800CE928(0, NULL, 0);
+        func_800CE88C(0, 0);
+        func_800FC660(0x10);
+        func_80103110(arg0, 0);
     }
 }
 
-void func_8080008C_chwaterfallgrill(Actor *actor)
+void func_8080008C_chwaterfallgrill(Actor* arg0)
 {
-    if (flag_getValue(0x503))
-        flag_setValueTrue(0x9F2);
-    else if (!func_800CEAA8(0) ||
-             (void *) func_800CE95C(0) != (void *) _chwaterfallgrill_entrypoint_0)
-        flag_setValueFalse(0x9F2);
-    ml_vec3f_copy((f32 *) actor->actorData, actor->position);
-    if (_chdoormake_entrypoint_3(actor, 0.0f, 90.0f, 440.0f, 0x408A, 0x9F2)) {
-        _chdoormake_entrypoint_8(actor, 2);
-        _chdoormake_entrypoint_5(actor, 2.5f);
-        _chdoormake_entrypoint_9(actor, 0, 0, 16);
-        _chdoormake_entrypoint_10(actor, 0, 0x501);
-        _chdoormake_entrypoint_11(actor, 0, 0.9499969482421875f);
-        _chdoormake_entrypoint_9(actor, 1, 2, 16);
-        _chdoormake_entrypoint_10(actor, 1, 0x502);
-        _chdoormake_entrypoint_11(actor, 1, 0.25f);
+    if (flag_getValue(FLAG_503_UNK)) {
+        flag_setValueTrue(FLAG3_9F2_UNK);
+    } else if (!func_800CEAA8(0) || func_800CE95C(0) != _chwaterfallgrill_entrypoint_0) {
+        flag_setValueFalse(FLAG3_9F2_UNK);
     }
-    if (flag_getValue(0x503) || !flag_getValue(0x9F2))
-        func_80103110(actor, 0);
+    ml_vec3f_copy((f32*)arg0->actorData, arg0->position);
+    if (_chdoormake_entrypoint_3(arg0, 0.0f, 90.0f, 440.0f, 0x408A, FLAG3_9F2_UNK)) {
+        _chdoormake_entrypoint_8(arg0, 2);
+        _chdoormake_entrypoint_5(arg0, 2.5f);
+        _chdoormake_entrypoint_9(arg0, 0, 0, 0x10);
+        _chdoormake_entrypoint_10(arg0, 0, 0x501);
+        _chdoormake_entrypoint_11(arg0, 0, 0.94999695f);
+        _chdoormake_entrypoint_9(arg0, 1, 2, 0x10);
+        _chdoormake_entrypoint_10(arg0, 1, 0x502);
+        _chdoormake_entrypoint_11(arg0, 1, 0.25f);
+    }
+    if (flag_getValue(FLAG_503_UNK) || !flag_getValue(FLAG3_9F2_UNK)) {
+        func_80103110(arg0, 0);
+    }
 }
 
-// Message 7: switch shot, open and start the 35 s timer.
-s32 func_808001E0_chwaterfallgrill(Actor *actor, s32 message, s32 unk_2)
+s32 func_808001E0_chwaterfallgrill(Actor* arg0, s32 msg, s32 arg2)
 {
-    switch (message) {
+    switch (msg) {
         case 7:
-            if (flag_getValue(0x503)) {
-                return 0;
+            if (flag_getValue(FLAG_503_UNK)) {
+                return FALSE;
             }
             if (func_800CEAA8(0)) {
                 func_800CE8D8(0, 35.0f, 0x23);
                 func_800CE928(0, _chwaterfallgrill_entrypoint_0, 0);
             }
-            func_80103110(actor, 1);
+            func_80103110(arg0, 1);
             break;
+
         case 0x9D:
             func_800CE8D8(0, 35.0f, 0x23);
             func_800CE928(0, _chwaterfallgrill_entrypoint_0, 0);
             func_800CE88C(0, 1);
             break;
+
         case 0x9E:
-            func_80103110(actor, 0);
+            func_80103110(arg0, 0);
+            break;
     }
-    return _chdoor_entrypoint_1(actor, message, unk_2);
+    return _chdoor_entrypoint_1(arg0, msg, arg2);
 }
 
-// Timer callback: closes the grille (message 8) in the mine, otherwise clears flag 0x9F2.
-s32 chwaterfallgrill_entrypoint_0(Actor *this, u32 unk_1)
+void chwaterfallgrill_entrypoint_0(s32 arg0, s32 arg1)
 {
-    if (map_getCurrent(this) == 0xC7) {
+    if (map_getCurrent() == MAP_C7_GGM_GLITTER_GULCH_MINE) {
         event_sendToActorsOfType(0x11B, 8, 0);
     } else {
-        flag_setValueFalse(0x9F2);
-        if (this) { // Matching: empty block needed for the match.
-        }
+        flag_setValueFalse(FLAG3_9F2_UNK);
     }
 }
 
-int chwaterfallgrill_entrypoint_1()
+ActorData* chwaterfallgrill_entrypoint_1()
 {
     return &D_80800330_chwaterfallgrill;
 }
-
-// TU-NOTE: the overlay .data is defined here in C; its tables point to functions of this file, and IDO schedules them differently otherwise.
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-void *D_80800330_chwaterfallgrill = (void *) 0x00AC011B;
-static u32 D_80800330_chwaterfallgrill_rest[19] = {0x6810001,
-                                                   0x0,
-                                                   (u32) func_80800000_chwaterfallgrill,
-                                                   (u32) func_80105834,
-                                                   (u32) func_80101870,
-                                                   0x0,
-                                                   0x0,
-                                                   0x0,
-                                                   0x800,
-                                                   0x0,
-                                                   0x0,
-                                                   0x0,
-                                                   (u32) func_8080008C_chwaterfallgrill,
-                                                   (u32) func_80107C2C,
-                                                   0x80082402,
-                                                   (u32) func_808001E0_chwaterfallgrill,
-                                                   0x0,
-                                                   0x0,
-                                                   0x0};

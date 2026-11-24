@@ -1,39 +1,49 @@
-// Probably the Cloud Cuckooland lake parts: a vertex callback tinting the liquid yellow, a
-// controller that drains the lake (flag 0x327), and a stopper that starts the draining.
-#include "common.h"
+#include "ch/fantasy/lakebits.h"
 
-extern Actor *func_80106790();
-extern s32 D_80800920_chfantasylakebits[];
-extern s32 D_80800928_chfantasylakebits[];
-extern s32 D_80800934_chfantasylakebits[];
-extern s32 D_80800940_chfantasylakebits[];
-extern s32 D_80800980_chfantasylakebits[];
-extern s32 D_808009B8_chfantasylakebits[];
-extern s32 D_808009C4_chfantasylakebits[];
-extern s32 D_808009D0_chfantasylakebits[];
-extern s32 D_808009DC_chfantasylakebits[];
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_800EFE50(f32 *, void *, void *, f32);
-extern s32 func_800BBCB8(f32 *, s32, f32, s32, s32 *);
-extern void timer_reachedValueInc(f32 *, f32);
-extern void timer_reachedZero_dupe();
-extern void _subaddieaudioloop_entrypoint_0(Actor *, f32);
-extern void _subaddieaudioloop_entrypoint_4(Actor *, void *, s32, void *);
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern void func_800DF500(f32, f32, f32);
-extern int D_80800A30_chfantasylakebits[];
-extern s32 D_80800A78_chfantasylakebits[];
-extern s32 D_80800AB4_chfantasylakebits[];
-extern s32 D_80800ADC_chfantasylakebits[];
-extern s32 _fxairbub_entrypoint_1(f32 *, f32, f32, f32);
-extern int D_80800AF0_chfantasylakebits[];
-extern f32 character_getGroundHeight(void *);
-extern void _chfantasylakebits_entrypoint_0(void);
-void func_80800300_chfantasylakebits();
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ s32 offsetY;
+    /* 0x10 */ f32 playerPos[3];
+    /* 0x1C */ f32 timer;
+} LakeBitsData;
+
+#define LAKEBITS_DATA(a) ((LakeBitsData*)(a)->actorData)
+
+void func_80800300_chfantasylakebits(Actor* arg0, s16 offset);
+void func_80800344_chfantasylakebits(Actor* arg0, s32 state);
+
+void func_8080007C_chfantasylakebits(Actor* arg0);
+s32 func_80800570_chfantasylakebits(Actor* arg0, s32 msg, s32 arg2);
+void func_808006F4_chfantasylakebits(Actor* arg0);
+s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg);
+
+u32 D_80800920_chfantasylakebits[2] = {0x20013, 0x56A0000};
+u32 D_80800928_chfantasylakebits[3] = {0x20013, 0x3EC0016, 0x7D000000};
+f32 D_80800934_chfantasylakebits[3] = {-1.25e+04f, -4e+03f, 6e+03f};
+s32 D_80800940_chfantasylakebits[16] = {0x1D09CB, 0x161210, 0x1B012C, 0x258002C, 0xFF6A0000, 0xFF6A0096, 150, 0xE0064, 0x640022,
+    0x190033, 0x26004C, 0x1500B3, 0xE6002B, 0x330066, 0x70001, 0};
+s32 D_80800980_chfantasylakebits[14] = {0x1D09F3, 0x20FFFF, 0xFEB40022, 0x660080, 0x33004C, 0x1BF254, 0xF2540007, 0x1002B,
+    0xA000A00, 0x160200, 0xE004B, 0x4B001E, 0xC800C8, 0};
+f32 D_808009B8_chfantasylakebits[3] = {-1.252e+04f, -4.5e+03f, 6.08e+03f};
+f32 D_808009C4_chfantasylakebits[3] = {-1.252e+04f, -3e+03f, 6.08e+03f};
+f32 D_808009D0_chfantasylakebits[3] = {-1.252e+04f, -5e+03f, 6.08e+03f};
+s32 D_808009DC_chfantasylakebits[21] = {0x1D09DD, 0x161210, 0x180000, 0x70F00, 0x1E00001B, 0xFDA8FE70, 0x2CFF6A, 65386,
+    0x960000, 0x96000E, 0x640064, 0x220080, 0x800180, 0x3000015, 0x330080, 0x2B00CC,
+    0x133002F, 0x350066, 0x350000, 0, 0xCC0000};
+ActorData D_80800A30_chfantasylakebits = {344, 1045, 0, 1, NULL, func_8080007C_chfantasylakebits, func_80105834, func_801018A4,
+    0, 0x3A98, 0.0f, 0, 0, {{0, 4096}}, NULL, func_80108ED0, 0, 0, NULL, func_80107C2C,
+    {{-32768, 9218}}, func_80800570_chfantasylakebits, 0, 0};
+s32 D_80800A78_chfantasylakebits[15] = {0x1D09DD, 0x2B0800, 0xA000022, 0x1800200, 0x4800600, 0x150000, 0x260019, 7, 0x2D0032,
+    0x640020, 0xDEA771C0, 0xAFF9C, 0x19FF9C, 0x64004B, 0x640000};
+s32 D_80800AB4_chfantasylakebits[10] = {0x1D092F, 0x14002D, 0x1900258, 0x1BFCE0, 0xFDA80022, 0xB300CC, 0xB300B3, 0x1E0032,
+    0x32000D, 0x4B0000};
+s32 D_80800ADC_chfantasylakebits[5] = {0x130413, 0xA00E6, 0x166D60, 0x2001B, 0};
+ActorData D_80800AF0_chfantasylakebits = {267, 1044, 0x92A, 1, NULL, NULL, func_80105834, func_801018A4, 0, 0, 0.0f, 0, 0,
+    {{0, 2048}}, NULL, func_80108ED0, 0, 0, func_808006F4_chfantasylakebits, func_80107C2C,
+    {{-32768, 11264}}, func_8080073C_chfantasylakebits, 0, 0};
 
 // Vertex callback: tints the lake mesh yellow and offsets its height.
-void chfantasylakebits_entrypoint_0(void *unk_0, Vtx *src_vtx, Vtx *dst_vtx, s32 count,
-                                    Unk80132ED0 *handle)
+void chfantasylakebits_entrypoint_0(s32 unk_0, Vtx* src_vtx, Vtx* dst_vtx, s32 count, Unk80132ED0* handle)
 {
     Actor *lake;
     Vtx *end;
@@ -47,174 +57,173 @@ void chfantasylakebits_entrypoint_0(void *unk_0, Vtx *src_vtx, Vtx *dst_vtx, s32
     }
 }
 
-// Update: lowers the lake by up to 3200 units while draining (cases 2 and 3).
-void func_8080007C_chfantasylakebits(Actor *actor)
+void func_8080007C_chfantasylakebits(Actor* arg0)
 {
-    s16 height;
+    s16 offset;
 
-    switch ((u32) *(u16 *) ((u8 *) actor + 0x72) >> 10) {
+    switch (arg0->unk70_10) {
         case 2:
             if (!func_800DB9B0()) {
-                _capod_entrypoint_13(actor->unk0, 0, 0x23, 0x30);
+                _capod_entrypoint_13(arg0->unk0, NULL, 0x23, 0x30);
             }
-            timer_reachedValueInc(&actor->unk58, 12.0f);
-            func_80800300_chfantasylakebits(
-                actor, (s16) ml_map_f(actor->unk58, 0.0f, 12.0f, 0, -3200.0f));
-            _subaddieaudioloop_entrypoint_4(actor, &D_80800934_chfantasylakebits, 1,
-                                            &D_80800920_chfantasylakebits);
+            timer_reachedValueInc(&arg0->unk58, 12.0f);
+            func_80800300_chfantasylakebits(arg0, ml_map_f(arg0->unk58, 0.0f, 12.0f, 0, -3200.0f));
+            _subaddieaudioloop_entrypoint_4(arg0, D_80800934_chfantasylakebits, 1, D_80800920_chfantasylakebits);
             break;
+
         case 3:
-            if (actor->unk58 < 6.0f) {
-                func_800BBCB8(&D_80800934_chfantasylakebits, &D_80800934_chfantasylakebits, 1.0f, 2,
-                              &D_80800940_chfantasylakebits);
+            if (arg0->unk58 < 6.0f) {
+                func_800BBCB8(D_80800934_chfantasylakebits, D_80800934_chfantasylakebits, 1.0f, 2, D_80800940_chfantasylakebits);
             }
-            timer_reachedValueInc(&actor->unk58, 12.0f);
-            height = ml_map_f(actor->unk58, 0.0f, 12.0f, 0, -3200.0f);
-            _subaddieaudioloop_entrypoint_4(actor, &D_80800934_chfantasylakebits, 1,
-                                            &D_80800920_chfantasylakebits);
-            func_80800300_chfantasylakebits(actor, height);
+            timer_reachedValueInc(&arg0->unk58, 12.0f);
+            offset = ml_map_f(arg0->unk58, 0.0f, 12.0f, 0, -3200.0f);
+            _subaddieaudioloop_entrypoint_4(arg0, D_80800934_chfantasylakebits, 1, D_80800920_chfantasylakebits);
+            func_80800300_chfantasylakebits(arg0, offset);
             break;
+
         case 4:
-            func_800BBCB8(&D_808009B8_chfantasylakebits, 0, 1.0f, 2, &D_80800980_chfantasylakebits);
-            timer_reachedZero_dupe((f32 *) ((u8 *) actor + 0x34));
-            func_800EFE50(actor->position, &D_808009C4_chfantasylakebits,
-                          &D_808009D0_chfantasylakebits,
-                          ml_map_f(*(f32 *) ((u8 *) actor + 0x34), 5.0f, 0.0f, 0.0f, 1.0f));
-            actor->unk54 =
-                ml_map_f(*(f32 *) ((u8 *) actor + 0x34), 5.0f, 0.0f, 1.0f, 2.0f);
-            _subaddieaudioloop_entrypoint_4(actor, &D_80800934_chfantasylakebits, 1,
-                                            &D_80800928_chfantasylakebits);
-            _subaddieaudioloop_entrypoint_0(actor, 1.0f);
-            if (*(f32 *) ((u8 *) actor + 0x34) > 2.0f) {
-                func_800BBCB8(&D_808009B8_chfantasylakebits, 0, 1.0f, 1,
-                              &D_808009DC_chfantasylakebits);
+            func_800BBCB8(D_808009B8_chfantasylakebits, NULL, 1.0f, 2, D_80800980_chfantasylakebits);
+            timer_reachedZero_dupe(&LAKEBITS_DATA(arg0)->timer);
+            func_800EFE50(arg0->position, D_808009C4_chfantasylakebits, D_808009D0_chfantasylakebits, ml_map_f(LAKEBITS_DATA(arg0)->timer, 5.0f, 0.0f, 0.0f, 1.0f));
+            arg0->unk54 = ml_map_f(LAKEBITS_DATA(arg0)->timer, 5.0f, 0.0f, 1.0f, 2.0f);
+            _subaddieaudioloop_entrypoint_4(arg0, D_80800934_chfantasylakebits, 1, D_80800928_chfantasylakebits);
+            _subaddieaudioloop_entrypoint_0(arg0, 1.0f);
+            if (LAKEBITS_DATA(arg0)->timer > 2.0f) {
+                func_800BBCB8(D_808009B8_chfantasylakebits, NULL, 1.0f, 1, D_808009DC_chfantasylakebits);
             }
-            func_800F8418(character_getActiveIndex(), (f32 *) ((u8 *) actor + 0x28));
+            func_800F8418(character_getActiveIndex(), LAKEBITS_DATA(arg0)->playerPos);
+            break;
     }
 }
 
-// Sets the lake surface height offset through the map-mesh wibble effect.
-void func_80800300_chfantasylakebits(unk_0, height) s32 unk_0;
-s16 height;
+void func_80800300_chfantasylakebits(Actor* arg0, s16 offset)
 {
-    s32 mesh;
-    mesh = func_800BEA88(1);
-    mesh = _idworld_entrypoint_4(mesh, 1);
-    if (mesh != 0) {
-        _idwibble_entrypoint_5(mesh, height);
+    s32 wibble;
+
+    wibble = _idworld_entrypoint_4(func_800BEA88(1), 1);
+    if (wibble) {
+        _idwibble_entrypoint_5(wibble, offset);
     }
 }
 
-// Lake controller state change; state 5 is the already-drained lake (flag 0x327).
-void func_80800344_chfantasylakebits(actor, state) Actor *actor;
-s32 state;
+void func_80800344_chfantasylakebits(Actor* arg0, s32 state)
 {
-    s32 mesh;
-    s32 second_mesh;
-    s32 drained_mesh;
+    s32 id;
+    s32 pad;
+    s32 id2;
 
     switch (state) {
         case 1:
-            mesh = func_800BEA88(1);
-            actor->unk58 = 0.0f;
+            id = func_800BEA88(1);
+            arg0->unk58 = 0.0f;
             func_800BF744(1, 1);
-            *(s32 *) ((u8 *) actor + 0x24) = 0;
-            _idworldmake_entrypoint_1(mesh, 0x654, 1, 1);
-            _glid_entrypoint_0(mesh, 1, _chfantasylakebits_entrypoint_0, actor->unk0);
-            if (map_getCurrent() == 0x13A) {
-                second_mesh = func_800BEA88(0);
-                *(s32 *) ((u8 *) actor + 0x24) = 0;
-                _idworldmake_entrypoint_1(second_mesh, 0x59B, 2, 1);
+            LAKEBITS_DATA(arg0)->offsetY = 0;
+            _idworldmake_entrypoint_1(id, 0x654, 1, 1);
+            _glid_entrypoint_0(id, 1, _chfantasylakebits_entrypoint_0, arg0->unk0);
+            if (map_getCurrent() == MAP_13A_CCL_CENTRAL_CAVERN) {
+                id = func_800BEA88(0);
+                LAKEBITS_DATA(arg0)->offsetY = 0;
+                _idworldmake_entrypoint_1(id, 0x59B, 2, 1);
             }
-            actor->unk64_16 = 0;
-            func_80103110(actor, 0);
+            arg0->unk64_16 = FALSE;
+            func_80103110(arg0, 0);
             break;
+
         case 2:
             func_800F9C38();
-            func_80103110(actor, 1);
-            actor->unk58 = 0.0f;
-            _subaddieDll_entrypoint_0(actor);
-            actor->unk54 = 1.0f;
-            func_80103140(actor, 0x8DE, actor->unk0->unk16);
+            func_80103110(arg0, 1);
+            arg0->unk58 = 0.0f;
+            _subaddieDll_entrypoint_0(arg0);
+            arg0->unk54 = 1.0f;
+            func_80103140(arg0, 0x8DE, arg0->unk0->unk16);
             break;
+
         case 3:
-            func_8010A800(actor, 2);
-            character_getCoords(character_getActiveIndex(), (f32 *) ((u8 *) actor + 0x28));
-            *(f32 *) ((u8 *) actor + 0x2C) = character_getGroundHeight(character_getActiveIndex());
+            func_8010A800(arg0, 2);
+            character_getCoords(character_getActiveIndex(), LAKEBITS_DATA(arg0)->playerPos);
+            LAKEBITS_DATA(arg0)->playerPos[1] = character_getGroundHeight(character_getActiveIndex());
             break;
+
         case 4:
             func_800BF744(1, 0);
-            actor->unk64_16 = 1;
-            *(f32 *) ((u8 *) actor + 0x34) = 5.0f;
-            _subaddieaudioloop_entrypoint_2(actor);
+            arg0->unk64_16 = TRUE;
+            LAKEBITS_DATA(arg0)->timer = 5.0f;
+            _subaddieaudioloop_entrypoint_2(arg0);
             break;
+
         case 5:
-            drained_mesh = func_800BEA88(1);
+            id2 = func_800BEA88(1);
             func_800BF744(1, 0);
-            *(s32 *) ((u8 *) actor + 0x24) = -3200;
-            _glid_entrypoint_0(drained_mesh, 1, _chfantasylakebits_entrypoint_0, actor->unk0);
-            _idworldmake_entrypoint_1(drained_mesh, 0x654, 1, 1);
-            flag_setValueTrue(0x327);
-            flag_setValueFalse(0x9FC);
-            actor->unk64_16 = 0;
-            _subaddieaudioloop_entrypoint_2(actor);
-            actor_mark_delete(actor);
+            LAKEBITS_DATA(arg0)->offsetY = -0xC80;
+            _glid_entrypoint_0(id2, 1, _chfantasylakebits_entrypoint_0, arg0->unk0);
+            _idworldmake_entrypoint_1(id2, 0x654, 1, 1);
+            flag_setValueTrue(FLAG_327_UNK);
+            flag_setValueFalse(FLAG3_9FC_UNK);
+            arg0->unk64_16 = FALSE;
+            _subaddieaudioloop_entrypoint_2(arg0);
+            actor_mark_delete(arg0);
+            break;
     }
-    func_80101FDC(actor, state);
+    func_80101FDC(arg0, state);
 }
 
-int func_80800570_chfantasylakebits(Actor *actor, s32 message, s32 arg)
+s32 func_80800570_chfantasylakebits(Actor* arg0, s32 msg, s32 arg2)
 {
-    f32 target_pos[3];
-    switch (message) {
+    f32 sp24[3];
+
+    switch (msg) {
         case 0xB:
-            if (arg == 0x23) {
+            if (arg2 == 0x23) {
                 _capod_entrypoint_14();
-                func_80800344_chfantasylakebits(actor, 5);
+                func_80800344_chfantasylakebits(arg0, 5);
                 _glcutDll_entrypoint_6(0x112, 0x36);
                 return 4;
             }
             return 3;
+
         case 0xC:
-            if (actor->unk70_10 == 2)
-                func_80800344_chfantasylakebits(actor, 3);
-            else if (actor->unk70_10 == 3)
-                func_80800344_chfantasylakebits(actor, 4);
+            if (arg0->unk70_10 == 2) {
+                func_80800344_chfantasylakebits(arg0, 3);
+                return 3;
+            }
+            if (arg0->unk70_10 == 3) {
+                func_80800344_chfantasylakebits(arg0, 4);
+            }
             return 3;
+
         case 0x36:
-            func_80800344_chfantasylakebits(actor, 2);
+            func_80800344_chfantasylakebits(arg0, 2);
             return 1;
+
         case 0x1F:
-            if (*(u16 *) ((u8 *) actor + 0x64) & 1) {
-                func_801015D0(actor);
-                func_800E3980(target_pos);
-                actor->rotation[1] = func_800F1DF4(actor->position, target_pos);
-                func_800DF500(*(f32 *) ((u8 *) actor + 0x54), 4.0f,
-                              *(f32 *) ((u8 *) actor + 0x54));
+            if (arg0->unk64_16) {
+                func_801015D0(arg0);
+                func_800E3980(sp24);
+                arg0->rotation[1] = func_800F1DF4(arg0->position, sp24);
+                func_800DF500(arg0->unk54, 4.0f, arg0->unk54);
             }
             return 1;
+
         case 0x95:
-            if (flag_getValue(0x327))
-                func_80800344_chfantasylakebits(actor, 5);
-            else
-                func_80800344_chfantasylakebits(actor, 1);
+            if (flag_getValue(FLAG_327_UNK)) {
+                func_80800344_chfantasylakebits(arg0, 5);
+                return 1;
+            }
+            func_80800344_chfantasylakebits(arg0, 1);
             return 1;
-        default:
-            return 0;
     }
+    return 0;
 }
 
-int chfantasylakebits_entrypoint_1()
+ActorData* chfantasylakebits_entrypoint_1()
 {
-    return (int) &D_80800A30_chfantasylakebits;
+    return &D_80800A30_chfantasylakebits;
 }
-
-int func_808006F4_chfantasylakebits(s32 marker[3])
+void func_808006F4_chfantasylakebits(Actor* arg0)
 {
-    if (!flag_getValue(0x327) && !flag_getValue(0x9FC)) {
-        return;
+    if (flag_getValue(FLAG_327_UNK) || flag_getValue(FLAG3_9FC_UNK)) {
+        func_800FFA88(arg0->unk0);
     }
-    func_800FFA88(marker[0]);
 }
 
 // Stopper: when hit by the right attack it explodes, releases bubbles and starts the draining.
@@ -259,72 +268,7 @@ s32 func_8080073C_chfantasylakebits(Actor *actor, s32 message, s32 arg)
     }
 }
 
-int chfantasylakebits_entrypoint_2()
+ActorData* chfantasylakebits_entrypoint_2()
 {
-    return (int) &D_80800AF0_chfantasylakebits;
+    return &D_80800AF0_chfantasylakebits;
 }
-
-extern void func_80105834();
-extern void func_801018A4();
-extern void func_80108ED0();
-extern void func_80107C2C();
-s32 D_80800920_chfantasylakebits[2] = {0x20013, 0x56A0000};
-s32 D_80800928_chfantasylakebits[3] = {0x20013, 0x3EC0016, 0x7D000000};
-s32 D_80800934_chfantasylakebits[3] = {-0x39BCB000, -0x3A860000, 0x45BB8000};
-s32 D_80800940_chfantasylakebits[16] = {
-    0x1D09CB, 0x161210, 0x1B012C, 0x258002C, -0x960000, -0x95FF6A, 0x96,    0xE0064,
-    0x640022, 0x190033, 0x26004C, 0x1500B3,  0xE6002B,  0x330066,  0x70001, 0x0};
-s32 D_80800980_chfantasylakebits[14] = {0x1D09F3, 0x20FFFF,   -0x14BFFDE, 0x660080,  0x33004C,
-                                        0x1BF254, -0xDABFFF9, 0x1002B,    0xA000A00, 0x160200,
-                                        0xE004B,  0x4B001E,   0xC800C8,   0x0};
-s32 D_808009B8_chfantasylakebits[3] = {-0x39BC6000, -0x3A736000, 0x45BE0000};
-s32 D_808009C4_chfantasylakebits[3] = {-0x39BC6000, -0x3AC48000, 0x45BE0000};
-s32 D_808009D0_chfantasylakebits[3] = {-0x39BC6000, -0x3A63C000, 0x45BE0000};
-s32 D_808009DC_chfantasylakebits[21] = {
-    0x1D09DD, 0x161210, 0x180000,  0x70F00,  0x1E00001B, -0x2570190, 0x2CFF6A,
-    0xFF6A,   0x960000, 0x96000E,  0x640064, 0x220080,   0x800180,   0x3000015,
-    0x330080, 0x2B00CC, 0x133002F, 0x350066, 0x350000,   0x0,        0xCC0000};
-int D_80800A30_chfantasylakebits[18] = {0x1580415,
-                                        0x1,
-                                        0x0,
-                                        (u32) func_8080007C_chfantasylakebits,
-                                        (u32) func_80105834,
-                                        (u32) func_801018A4,
-                                        0x3A98,
-                                        0x0,
-                                        0x0,
-                                        0x1000,
-                                        0x0,
-                                        (u32) func_80108ED0,
-                                        0x0,
-                                        0x0,
-                                        (u32) func_80107C2C,
-                                        -0x7FFFDBFE,
-                                        (u32) func_80800570_chfantasylakebits,
-                                        0x0};
-s32 D_80800A78_chfantasylakebits[15] = {0x1D09DD,    0x2B0800, 0xA000022, 0x1800200, 0x4800600,
-                                        0x150000,    0x260019, 0x7,       0x2D0032,  0x640020,
-                                        -0x21588E40, 0xAFF9C,  0x19FF9C,  0x64004B,  0x640000};
-s32 D_80800AB4_chfantasylakebits[10] = {0x1D092F, 0x14002D, 0x1900258, 0x1BFCE0, -0x257FFDE,
-                                        0xB300CC, 0xB300B3, 0x1E0032,  0x32000D, 0x4B0000};
-s32 D_80800ADC_chfantasylakebits[5] = {0x130413, 0xA00E6, 0x166D60, 0x2001B, 0x0};
-int D_80800AF0_chfantasylakebits[20] = {0x10B0414,
-                                        0x92A0001,
-                                        0x0,
-                                        0x0,
-                                        (u32) func_80105834,
-                                        (u32) func_801018A4,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x800,
-                                        0x0,
-                                        (u32) func_80108ED0,
-                                        0x0,
-                                        (u32) func_808006F4_chfantasylakebits,
-                                        (u32) func_80107C2C,
-                                        -0x7FFFD400,
-                                        (u32) func_8080073C_chfantasylakebits,
-                                        0x0,
-                                        0x0,
-                                        0x0};

@@ -1,2038 +1,321 @@
-// Model renderer: culls models, sets up segments, colours, render modes, bones and zones, then
-// interprets the geometry command list. Also holds the per-draw render setting setters.
 #include "core2/1EB5E70.h"
-#include "types.h"
 
-// Model renderer: geometry node handlers, dispatched through the table at D_8012CF8C.
+typedef void (*GeoCmdFunc)(GraphicsBuffers*, GeoCmd*);
+
 typedef struct {
-    s32 pad[2];
-    s16 unk8;
-} GeoNode_800DC634;
-extern f32 D_8012CEAC;
-extern f32 D_8012CEA8;
-void func_800193C4(void *param_0, void *param_1);
-void mlMtx_push_translation(f32 param_0, f32 param_1, f32 param_2);
-void mlMtxRotYaw(f32 param_0);
-void mlMtxRotPitch(f32 param_0);
-void mlMtxTranslate(f32 param_0, f32 param_1, f32 param_2);
-void mlMtxScale(f32 param_0);
-void mlMtxPop(void);
-typedef struct {
-    s32 pad[2];
-    s16 unk8;
-} GeoNode_800DC740;
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s16 unk8;
-} GeoNode_800DC84C;
-extern s32 D_8012CE58;
-extern s32 D_8012CE98;
-extern f32 D_8012CEC8;
-extern s32 D_8012CED0;
-extern s32 D_8012CEE0;
-extern s32 D_8012CEF0;
-extern f32 D_8012CEFC;
-extern s32 D_8012CF00;
-extern s32 D_8012CF10;
-extern s32 D_8012CF20;
-extern f32 D_8012CF2C;
-extern f32 D_8012CF30;
-extern f32 D_8012CF40;
-extern f32 D_8012CF50;
-extern s32 D_8012C820;
-typedef struct {
-    s32 cmd_0;
-    s32 size_4;
-    u8 unk8;
-    s8 unk9;
-} GeoCmd2;
-extern void *D_8012C968;
-void *func_800ADE2C(void *, s32);
-void func_80019AA0(void *, void *);
-void mlMtxApply();
-typedef struct {
-    s32 w0;
-    s32 w1;
-} Gfx2;
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    Gfx2 list[1];
+    /* 0x00 */ u8 pad0[0x8];
+    /* 0x08 */ Gfx list[];
 } GfxList;
-extern GfxList *D_8012C960;
+
 typedef struct {
-    f32 scale;
-    s32 pad04[5];
-    GfxList *dlist;
-    s32 pad1C;
-    void *animList;
-} RenderCtx_800DD07C;
+    /* 0x00 */ u8 pad0[0x4];
+    /* 0x04 */ s16 count;
+    /* 0x06 */ u8 pad6[0x2];
+    /* 0x08 */ u8 entries[][8];
+} ModelRenderTexList;
+
 typedef struct {
-    s32 cmd_0;
-    s32 size_4;
-    s16 unk8[1];
-} GeoCmd5;
+    /* 0x00 */ u8 pad0[0x12];
+    /* 0x12 */ u16 unk12;
+    /* 0x14 */ u16 unk14;
+    /* 0x16 */ u8 pad16[0x2];
+    /* 0x18 */ Vtx vtx[];
+} ModelRenderVtxList;
+
 typedef struct {
-    s32 pad[7];
-    s32 unk1C;
-} GeoNode_800DD214;
-extern s16 D_8012CA38;
-extern s32 D_8012CF60;
-extern u8 D_8012CF70[];
-extern s32 D_8012CF80;
-extern f32 ml_vec3f_distance_sq(s32 *, s32 *);
-extern s32 D_8012C844;
-void func_800DC028();
-void ml_getScaledVec3f(f32 *, f32 *, f32);
-extern f32 *D_8012C94C;
-void ml_vec3f_add(f32 *, f32 *);
+    /* 0x00 */ f32 scale;
+    /* 0x04 */ f32* unk4;
+    /* 0x08 */ f32* unk8;
+    /* 0x0C */ f32* unkC;
+    /* 0x10 */ f32* unk10;
+    /* 0x14 */ ModelRenderTexList* unk14;
+    /* 0x18 */ GfxList* gfx_list;
+    /* 0x1C */ ModelRenderVtxList* unk1C;
+    /* 0x20 */ AnimMtxList* anim_mtx_list;
+    /* 0x24 */ u8 unk24;
+    /* 0x28 */ DbZone* unk28;
+    /* 0x2C */ s32 unk2C;
+    /* 0x30 */ void* unk30;
+    /* 0x34 */ void* unk34;
+    /* 0x38 */ void* unk38;
+} ModelRenderState;
+
 typedef struct {
-    s32 cmd_0;
-    s32 size_4;
-    s16 unk8;
-    s16 unkA;
-    s32 unkC[];
-} GeoCmdC;
+    /* 0x00 */ s32 (*pre_draw)(Actor*);
+    /* 0x04 */ Actor* pre_draw_arg;
+    /* 0x08 */ s32 (*post_draw)(Actor*);
+    /* 0x0C */ Actor* post_draw_arg;
+} ModelRenderCallbacks;
+
 typedef struct {
-    s32 cmd_0;
-    s32 size_4;
-    s16 unk8[6];
-    s16 unk14[6];
-    s16 unk20[6];
-    s16 unk2C;
-    s16 unk2E;
-} GeoCmdX;
-typedef void (*D_8012CEC4_func_t)(void *, void *, s16);
-extern D_8012CEC4_func_t D_8012CEC4;
-void *mlMtx_get_stack_pointer(void);
-void *func_80018BB4(void);
-void func_8010F070();
+    /* 0x00 */ s32 unk0[4];
+    /* 0x10 */ s32 unk10[4];
+} ModelRenderColors;
+
 typedef struct {
-    f32 scale;
-    s32 pad04[5];
-    GfxList *dlist;
-    s32 pad1C;
-    void *animList;
-} RenderCtx_800DDB38;
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ f32 unk4[3];
+    /* 0x10 */ MtxF unk10;
+} ModelRenderTransform;
+
 typedef struct {
-    s32 pad[5];
-    s16 unk14;
-} GeoNode_800DDC28;
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ void* unk4;
+    /* 0x08 */ u8 pad8[1];
+    /* 0x09 */ u8 unk9;
+} ModelRenderVtxMode;
+
 typedef struct {
-    s32 cmd_0;
-    s32 size_4;
-    s16 unk8[3];
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+} ModelRenderSecondary;
+
+typedef struct {
+    /* 0x000 */ LookAt lookat_buffer[32];
+    /* 0x400 */ LookAt* cur_lookat;
+    /* 0x404 */ LookAt* lookat_buffer_end;
+    /* 0x408 */ f32 unk408[3];
+} ModelRenderLookAt;
+
+typedef struct {
+    /* 0x00 */ void (*unk0)(ModelRenderState*, s32, void*, f32[3]);
+    /* 0x04 */ void (*unk4)(MtxF*, s32*, s32);
+    /* 0x08 */ void (*unk8)(void);
+} VtxModeEntry;
+
+typedef struct {
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s16 branch_offset;
+    /* 0x0A */ s16 do_pitch_rotate;
+    /* 0x0C */ f32 position[3];
+} GeoCmd0;
+
+typedef struct {
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ f32 point_1[3];
+    /* 0x14 */ f32 point_2[3];
+    /* 0x20 */ s8 anim_mtx_id;
+    /* 0x21 */ u8 flags;
+    /* 0x22 */ s16 branch_offset_1;
+    /* 0x24 */ s32 branch_offset_2;
+} GeoCmdSort;
+
+typedef struct {
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ u8 branch_offset;
+    /* 0x09 */ s8 anim_mtx_id;
+} GeoCmdBone;
+
+typedef struct {
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s16 gfx_index;
+} GeoCmdLoadDL;
+
+typedef struct {
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s16 gfx_index[];
+} GeoCmdSkinning;
+
+typedef struct {
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s32 branch_offset;
+} GeoCmdCall;
+
+typedef struct {
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s16 pad8;
+    /* 0x0A */ s16 gfx_index;
+} GeoCmdLoadDL2;
+
+typedef struct {
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ f32 max;
+    /* 0x0C */ f32 min;
+    /* 0x10 */ f32 position[3];
+    /* 0x1C */ s32 branch_offset;
+} GeoCmdLod;
+
+typedef struct {
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s16 index;
+    /* 0x0A */ s16 anim_mtx_id;
+    /* 0x0C */ f32 point[3];
+} GeoCmdRefPoint;
+
+typedef struct {
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s16 branch_offset_count;
+    /* 0x0A */ s16 index;
+    /* 0x0C */ s32 branch_offsets[];
+} GeoCmdSelector;
+
+typedef struct {
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s16 min[3];
+    /* 0x0E */ s16 max[3];
+    /* 0x14 */ s16 branch_offset;
+} GeoCmdDrawDist;
+
+typedef struct {
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s16 position[3];
+    /* 0x0E */ s16 distance;
+    /* 0x10 */ s16 branch_offset;
+    /* 0x12 */ s16 anim_mtx_id;
 } GeoCmdE;
+
 typedef struct {
-    f32 scale;
-    s32 pad04[7];
-    void *animList;
-} RenderCtx_800DDDC4;
-void ml_vec3s_to_vec3f();
-void ml_vec3f_apply_scale(f32 *, f32);
-s32 func_800E3E8C(f32 *, f32);
-void func_80019224(f32 *, f32 *);
-extern int D_8012C970;
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s16 branch_offset;
+    /* 0x0A */ u8 count;
+    /* 0x0B */ u8 flags;
+    /* 0x0C */ u8 unkC;
+    /* 0x0D */ u8 id_list[];
+} GeoCmdCamera;
+
 typedef struct {
-    f32 scale;
-    s32 pad04[5];
-    GfxList *dlist;
-    s32 pad1C;
-    void *animList;
-} RenderCtx_800DE0D8;
-typedef union {
-    RenderCtx_800DD07C RenderCtx_800DD07C;
-    RenderCtx_800DDB38 RenderCtx_800DDB38;
-    RenderCtx_800DDDC4 RenderCtx_800DDDC4;
-    RenderCtx_800DE0D8 RenderCtx_800DE0D8;
-    f32 raw;
-} Union_D_8012C948;
-extern Union_D_8012C948 D_8012C948;
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s32 mode;
+} GeoCmdTexWrap;
+
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-} NodeEntry;
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s16 gfx_index;
+    /* 0x0A */ s16 unkA;
+    /* 0x0C */ s16 unkC;
+    /* 0x0E */ s16 unkE;
+} GeoCmd11;
+
 typedef struct {
-    s32 cmd_0;
-    s32 size_4;
-    s16 unk8;
-    s16 unkA;
-    NodeEntry unkC[1];
-} GeoCmdB;
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s16 gfx_index[6];
+    /* 0x14 */ s16 unk14[6];
+    /* 0x20 */ s16 unk20[6];
+    /* 0x2C */ s16 unk2C;
+    /* 0x2E */ s16 unk2E;
+} GeoCmd12;
+
 typedef struct {
-    s32 cmd_0;
-    s32 size_4;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-} GeoCmdY;
-struct SomeStruct {
-    s32 unk0;
-    s32 unk4;
-};
+    /* 0x00 */ s16 anim_mtx_id;
+    /* 0x02 */ s16 unk2;
+} GeoCmd15Entry;
+
+typedef struct {
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s16 count;
+    /* 0x0A */ s16 unkA;
+    /* 0x0C */ GeoCmd15Entry entries[];
+} GeoCmd15;
+
+typedef struct {
+    /* 0x00 */ u32 cmd;
+    /* 0x04 */ s32 next_offset;
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ s16 unkA;
+    /* 0x0C */ s16 unkC;
+    /* 0x0E */ s16 unkE;
+} GeoCmd17;
+
+extern Gfx* D_8012C820;
+extern s32 D_8012C824;
 extern s32 D_8012C828;
+extern f32 D_8012C82C;
+extern f32 D_8012C830;
 extern s32 D_8012C834;
 extern s32 D_8012C838;
 extern s32 D_8012C83C;
-extern s32 D_8012C848;
-extern s32 (*D_8012C9A8)(s32);
-extern s32 D_8012C9B8;
-extern s32 D_8012CA18;
-extern s32 D_8012CA28;
-extern void (**D_8012CF8C)(s32, void *);
-extern void func_80018C50(void *);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern f32 mlAbsF(f32);
-extern void mlMtxGet(void *);
-extern void mlMtxRotatePYR(f32, f32, f32);
-extern void mlMtxScale_xyz(f32, f32, f32);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern f32 func_800E42C0(void);
-extern void func_80013C80(void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_80019750(f32 *, f32 *, f32, f32 *);
-extern void _dbzone_entrypoint_1(void *, void *, f32, f32 *);
-extern s32 D_80122DB0[];
-extern s32 D_80122DC8;
-extern s32 D_80122DCC[];
-extern s32 D_80122DF0[];
-extern s32 D_80122EB0[];
-extern s32 D_80122F70[];
-extern s32 D_80123030[];
-extern s32 D_80123038[];
-extern s32 D_8012C840;
-extern s32 D_8012C9A4;
-extern s32 D_8012C9AC;
-extern s32 (*D_8012C9B0)(s32);
-extern s32 D_8012C9B4;
-extern s32 D_8012C9BC;
-extern s32 D_8012C9C8;
-extern s32 D_8012CA0C;
-extern u8 D_8012CA11;
-extern f32 D_8012CA1C;
-extern f32 D_8012CA20;
-extern s32 D_8012CA40[];
-extern u8 *D_8012CE40;
-extern f32 D_8012CEB8[3];
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s16 texture_list_offset_8;
-    s16 geo_typ_A;
-    s32 gfx_list_offset_C;
-    s32 vtx_list_offset_10;
-    s32 unk14;
-    s32 animation_list_offset_18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-} ModelBinHeader;
-typedef struct {
-    s32 m[16];
-} FixedMatrixWords;
-typedef struct {
-    Gfx2 *gfx;
-    FixedMatrixWords *mtx;
-} RenderBuffers;
-extern int D_8012CE48;
-extern float D_8012C82C;
-extern float D_8012C830;
-extern s32 D_80123198[];
-extern void ml_vec3f_assign_value(void *, f32, f32, f32);
-extern u8 D_8012CA08[];
-struct __OSBlockInfo {
-    u32 field_0x0;
-    void *field_0x4;
-    void *field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14[4];
-};
-extern struct __OSBlockInfo D_8012C988;
-extern s32 D_8012C980;
-extern s32 D_8012C974;
-s32 D_8012C850[60];
-extern s32 D_8012C95C;
-extern u8 D_8012C96C;
-extern s32 D_8012C964;
-extern s32 D_8012C978;
-extern void func_8001980C(s32 a, s32 b, s32 c, s32 d);
-extern s16 widescreen_enabled;
-void func_800E42F0(u32, s32);
-void ml_vec3f_clear(f32 *);
-void func_800E4640(u32);
-void *func_800A89F8(void);
-f32 func_800A8AF0(void *);
-void func_800DE2A4();
-
-extern s32 D_8012C824;
+extern AnimMtxList* D_8012C840;
+extern UNKfunc_800DBEB0_ARG0* D_8012C844;
+extern u8* D_8012C848;
 extern s32 D_8012C940;
+extern ModelRenderState D_8012C948;
+extern ModelRenderColors D_8012C988;
+extern ModelRenderCallbacks D_8012C9A8;
+extern ModelRenderTransform D_8012C9B8;
+extern ModelRenderVtxMode D_8012CA08;
+extern ModelRenderSecondary D_8012CA18;
+extern s32 D_8012CA28;
+extern s16 D_8012CA38[2];
+extern ModelRenderLookAt D_8012CA40;
+extern MtxF D_8012CE58;
+extern f32 D_8012CE98[3];
+extern f32 D_8012CEA8[3];
+extern f32 D_8012CEB8[3];
+extern void (*D_8012CEC4)(MtxF*, s32*, s32);
+extern f32 D_8012CEC8;
+extern f32 D_8012CED0[3];
+extern f32 D_8012CEE0[3];
+extern f32 D_8012CEF0[3];
+extern f32 D_8012CEFC;
+extern f32 D_8012CF00[3];
+extern f32 D_8012CF10[3];
+extern f32 D_8012CF20[3];
+extern f32 D_8012CF2C;
+extern f32 D_8012CF30[3];
+extern f32 D_8012CF40[3];
+extern f32 D_8012CF50[3];
+extern f32 D_8012CF60[3];
+extern f32 D_8012CF70[3];
+extern f32 D_8012CF80[3];
+extern GeoCmdFunc* D_8012CF8C;
 
-void func_800DC580(f32 *dst, f32 *src)
-{
-    dst[0] = src[0] * D_8012C948.raw;
-    dst[1] = src[1] * D_8012C948.raw;
-    dst[2] = src[2] * D_8012C948.raw;
-}
-
-void func_800DC5BC(u8 *dst, u8 *src)
-{
-    *(f32 *) ((s8 *) dst + 0) =
-        (f32) ((*(f32 *) ((s8 *) src + 0) * *(f32 *) ((s8 *) (s32 *) &D_8012C948.raw + 0)) +
-               *(f32 *) ((s8 *) *(u8 **) ((s8 *) (s32 *) &D_8012C948.raw + 4) + 0));
-    *(f32 *) ((s8 *) dst + 4) =
-        (f32) ((*(f32 *) ((s8 *) src + 4) * *(f32 *) ((s8 *) (s32 *) &D_8012C948.raw + 0)) +
-               *(f32 *) ((s8 *) *(u8 **) ((s8 *) (s32 *) &D_8012C948.raw + 4) + 4));
-    *(f32 *) ((s8 *) dst + 8) =
-        (f32) ((*(f32 *) ((s8 *) src + 8) * *(f32 *) ((s8 *) (s32 *) &D_8012C948.raw + 0)) +
-               *(f32 *) ((s8 *) *(u8 **) ((s8 *) (s32 *) &D_8012C948.raw + 4) + 8));
-}
-
-void func_800DC61C(s32 buffers, s32 node)
-{
-}
-
-void func_800DC628(s32 buffers, s32 node)
-{
-}
-
-// Billboard node: faces the camera.
-// Matching: the line breaks in this function are needed for the match.
-void func_800DC634(void *buffers, void *node)
-{
-    s16 *node_s16 = (s16 *) node;
-    f32 pos[3];
-    u32 *buf_words = (u32 *) buffers;
-    u32 *gfx_cmd;
-    if (node_s16[4] != 0)
-    {
-        func_800193C4(pos, &node_s16[6]);
-        mlMtx_push_translation(pos[0], pos[1], pos[2]);
-        mlMtxRotYaw(D_8012CEAC);
-        if (node_s16[5] == 0)
-        {
-            mlMtxRotPitch(D_8012CEA8);
-        }
-        mlMtxScale(D_8012C948.raw);
-        mlMtxTranslate(-((f32 *) node)[3], -((f32 *) node)[4], -((f32 *) node)[5]);
-        mlMtxApply(buf_words[1]);
-        gfx_cmd = (u32 *) buf_words[0];
-        buf_words[0] += 8;
-        *gfx_cmd = 0xDA380002;
-        gfx_cmd[1] = buf_words[1];
-        buf_words[1] += 0x40;
-        func_800DE2A4(buffers, (char *) ((s32) node + (s32) ((GeoNode_800DC634 *) node)->unk8));
-        mlMtxPop();
-        gfx_cmd = (u32 *) buf_words[0];
-        buf_words[0] += 8;
-        *gfx_cmd = 0xD8380002; gfx_cmd[1] = 0x40;
-    }
-}
-
-// Billboard node: faces the camera.
-// Matching: the line breaks in this function are needed for the match.
-void func_800DC740(void *buffers, void *node)
-{
-    s16 *node_s16 = (s16 *) node;
-    f32 pos[3];
-    u32 *buf_words = (u32 *) buffers;
-    u32 *gfx_cmd;
-    if (node_s16[4] != 0)
-    {
-        func_800DC580(pos, &node_s16[6]);
-        mlMtx_push_translation(pos[0], pos[1], pos[2]);
-        mlMtxRotYaw(D_8012CEAC);
-        if (node_s16[5] == 0)
-        {
-            mlMtxRotPitch(D_8012CEA8);
-        }
-        mlMtxScale(D_8012C948.raw);
-        mlMtxTranslate(-((f32 *) node)[3], -((f32 *) node)[4], -((f32 *) node)[5]);
-        mlMtxApply(buf_words[1]);
-        gfx_cmd = (u32 *) buf_words[0];
-        buf_words[0] += 8;
-        *gfx_cmd = 0xDA380002;
-        gfx_cmd[1] = buf_words[1];
-        buf_words[1] += 0x40;
-        func_800DE2A4(buffers, (char *) ((s32) node + (s32) ((GeoNode_800DC740 *) node)->unk8));
-        mlMtxPop();
-        gfx_cmd = (u32 *) buf_words[0];
-        buf_words[0] += 8;
-        *gfx_cmd = 0xD8380002; gfx_cmd[1] = 0x40;
-    }
-}
-
-// Billboard node: faces the camera.
-// Matching: the line breaks in this function are needed for the match.
-void func_800DC84C(u8 *buffers, u8 *node)
-{
-    volatile s32 unk_0;  // Matching: unused volatile local.
-    f32 pos[3];
-    u64 *push_cmd;
-    if (*(s16 *) (node + 8) != 0)
-    {
-        u64 *pop_cmd;
-        func_800DC5BC(pos, node + 0xC);
-        mlMtx_push_translation(pos[0], pos[1], pos[2]);
-        mlMtxRotYaw(D_8012CEAC);
-        if (*(s16 *) (node + 0xA) == 0)
-        {
-            mlMtxRotPitch(D_8012CEA8);
-        }
-        mlMtxScale(D_8012C948.raw);
-        mlMtxTranslate(-*(f32 *) (node + 0xC), -*(f32 *) (node + 0x10), -*(f32 *) (node + 0x14));
-        mlMtxApply(*(s32 *) (buffers + 4));
-        push_cmd = (*(u64 **) buffers)++;
-        ((s32 *) push_cmd)[0] = 0xDA380002;
-        ((s32 *) push_cmd)[1] = *(s32 *) (buffers + 4);
-        *(s32 *) (buffers + 4) = *(s32 *) (buffers + 4) + 0x40;
-        func_800DE2A4(buffers, (u8 *) ((s32) node + (s32) ((GeoNode_800DC84C *) node)->unk8));
-        mlMtxPop();
-        pop_cmd = (*(u64 **) buffers)++;
-        ((s32 *) pop_cmd)[0] = 0xD8380002; ((s32 *) pop_cmd)[1] = 0x40;
-    }
-}
-
-// Sort node: draws its two children in an order that depends on the camera direction.
-void func_800DC958(s32 buffers, u8 *node)
-{
-    f32 facing;
-    s16 offset_a;
-    s16 offset_a2;
-    s16 offset_a3;
-    s32 offset_b;
-    s8 *flags_ptr;
-    s32 offset_b2;
-    s32 offset_b3;
-    if (*(u8 *) ((s8 *) node + 0x21) & 2) {
-        func_80019AA0(&D_8012CE58,
-                      func_800ADE2C((s32) D_8012C968, *(s8 *) ((s8 *) node + 0x20)));
-    }
-    func_800193C4(&D_8012CEE0, node + 8);
-    func_800193C4(&D_8012CEF0, node + 0x14);
-    if (*(u8 *) ((s8 *) node + 0x21) & 2) {
-        mlMtxPop();
-    }
-    ml_getdiff_vec3f(&D_8012CED0, &D_8012CEF0, &D_8012CEE0);
-    ml_vec3f_subtract(&D_8012CEE0, &D_8012CE98);
-    // Matching: empty loop needed for the match.
-    do {
-    } while (0);
-    facing = -((*(f32 *) ((s8 *) &D_8012CED0 + 0) * *(f32 *) ((s8 *) &D_8012CEE0 + 0)) +
-                (*(f32 *) ((s8 *) &D_8012CED0 + 4) * *(f32 *) ((s8 *) &D_8012CEE0 + 4)) +
-                (*(f32 *) ((s8 *) &D_8012CED0 + 8) * *(f32 *) ((s8 *) &D_8012CEE0 + 8)));
-    flags_ptr = (s8 *) node + 0x21;
-    if (*(u8 *) flags_ptr & 1) {
-        if (facing >= 0.0f) {
-            offset_b = *(s32 *) ((s8 *) node + 0x24);
-            if (offset_b != 0) {
-                D_8012CEC8 = facing;
-                func_800DE2A4(buffers, (s32) node + offset_b);
-                return;
-            }
-        }
-        D_8012CEC8 = facing;
-        if (facing < 0.0f) {
-            offset_a = *(s16 *) ((s8 *) node + 0x22);
-            if (offset_a != 0) {
-                func_800DE2A4(buffers, (s32) node + offset_a);
-            }
-        }
-    } else {
-        D_8012CEC8 = facing;
-        if (facing >= 0.0f) {
-            offset_a2 = *(s16 *) ((s8 *) node + 0x22);
-            if (offset_a2 != 0) {
-                func_800DE2A4(buffers, (s32) node + offset_a2);
-            }
-            offset_b2 = *(s32 *) ((s8 *) node + 0x24);
-            if (offset_b2 != 0) {
-                func_800DE2A4(buffers, (s32) node + offset_b2);
-            }
-        } else {
-            offset_b3 = *(s32 *) ((s8 *) node + 0x24);
-            if (offset_b3 != 0) {
-                func_800DE2A4(buffers, (s32) node + offset_b3);
-            }
-            // Matching: comma expression needed for the match.
-            offset_a3 = *(s16 *) ((s8 *) (0, node) + 0x22);
-            if (offset_a3 != 0) {
-                func_800DE2A4(buffers, (s32) node + offset_a3);
-            }
-        }
-    }
-}
-
-// Sort node: draws its two children in an order that depends on the camera direction.
-void func_800DCB58(s32 buffers, u8 *node)
-{
-    f32 facing;
-    s16 offset_a;
-    s16 offset_a2;
-    s16 offset_a3;
-    s32 offset_b;
-    s32 offset_b2;
-    s32 offset_b3;
-
-    func_800DC580(&D_8012CF10, node + 8);
-    func_800DC580(&D_8012CF20, node + 0x14);
-    ml_getdiff_vec3f(&D_8012CF00, &D_8012CF20, &D_8012CF10);
-    ml_vec3f_subtract(&D_8012CF10, &D_8012CE98);
-
-    facing = -(((*(f32 *) ((s8 *) &D_8012CF00 + 0) * *(f32 *) ((s8 *) &D_8012CF10 + 0)) +
-                 (*(f32 *) ((s8 *) &D_8012CF00 + 4) * *(f32 *) ((s8 *) &D_8012CF10 + 4))) +
-                (*(f32 *) ((s8 *) &D_8012CF00 + 8) * *(f32 *) ((s8 *) &D_8012CF10 + 8)));
-
-    if (*(u8 *) ((s8 *) node + 0x21) & 1) {
-        if (facing >= 0.0f) {
-            offset_b = *(s32 *) ((s8 *) node + 0x24);
-            if (offset_b != 0) {
-                D_8012CEFC = facing;
-                func_800DE2A4(buffers, node + offset_b);
-                return;
-            }
-        }
-        D_8012CEFC = facing;
-        if (facing < 0.0f) {
-            offset_a = *(s16 *) ((s8 *) node + 0x22);
-            if (offset_a != 0) {
-                func_800DE2A4(buffers, (s32) node + offset_a);
-            }
-        }
-    } else {
-        D_8012CEFC = facing;
-        if (facing >= 0.0f) {
-            offset_a2 = *(s16 *) ((s8 *) node + 0x22);
-            if (offset_a2 != 0) {
-                func_800DE2A4(buffers, (s32) node + offset_a2);
-            }
-            offset_b2 = *(s32 *) ((s8 *) node + 0x24);
-            if (offset_b2 != 0) {
-                func_800DE2A4(buffers, node + offset_b2);
-            }
-        } else {
-            offset_b3 = *(s32 *) ((s8 *) node + 0x24);
-            if (offset_b3 != 0) {
-                func_800DE2A4(buffers, node + offset_b3);
-            }
-            offset_a3 = *(s16 *) ((s8 *) node + 0x22);
-            if (offset_a3 != 0) {
-                func_800DE2A4(buffers, (s32) node + offset_a3);
-            }
-        }
-    }
-}
-
-// Sort node: draws its two children in an order that depends on the camera direction.
-void func_800DCD10(s32 buffers, u8 *node)
-{
-    f32 facing;
-    s16 offset_a;
-    s16 offset_a2;
-    s16 offset_a3;
-    s32 offset_b;
-    s32 offset_b2;
-    s32 offset_b3;
-    func_800DC5BC(&D_8012CF40, node + 8);
-    func_800DC5BC(&D_8012CF50, node + 0x14);
-    ml_getdiff_vec3f(&D_8012CF30, &D_8012CF50, &D_8012CF40);
-    ml_vec3f_subtract(&D_8012CF40, (f32 *) &D_8012CE98);
-    facing = -(((*(f32 *) ((char *) &D_8012CF30 + 0) * *(f32 *) ((char *) &D_8012CF40 + 0)) +
-                 (*(f32 *) ((char *) &D_8012CF30 + 4) * *(f32 *) ((char *) &D_8012CF40 + 4))) +
-                (*(f32 *) ((char *) &D_8012CF30 + 8) * *(f32 *) ((char *) &D_8012CF40 + 8)));
-    if (*(u8 *) ((char *) node + 0x21) & 1) {
-        if (facing >= 0.0f) {
-            offset_b = *(s32 *) ((char *) node + 0x24);
-            if (offset_b != 0) {
-                D_8012CF2C = facing;
-                func_800DE2A4(buffers, node + offset_b);
-                return;
-            }
-        }
-        D_8012CF2C = facing;
-        if (facing < 0.0f) {
-            // Matching: the `^ 0` is needed for the match.
-            offset_a = *(s16 *) ((char *) node + (0x22 ^ 0));
-            if (offset_a != 0) {
-                func_800DE2A4(buffers, (s32) node + offset_a);
-            }
-        }
-    } else {
-        D_8012CF2C = facing;
-        if (facing >= 0.0f) {
-            offset_a2 = *(s16 *) ((char *) node + 0x22);
-            if (offset_a2 != 0) {
-                func_800DE2A4(buffers, (s32) node + offset_a2);
-            }
-            offset_b2 = *(s32 *) ((char *) node + 0x24);
-            if (offset_b2 != 0) {
-                func_800DE2A4(buffers, node + offset_b2);
-            }
-        } else {
-            offset_b3 = *(s32 *) ((char *) node + 0x24);
-            if (offset_b3 != 0) {
-                func_800DE2A4(buffers, node + offset_b3);
-            }
-            offset_a3 = *(s16 *) ((char *) node + 0x22);
-            if (offset_a3 != 0) {
-                func_800DE2A4(buffers, (s32) node + offset_a3);
-            }
-        }
-    }
-}
-
-void func_800DCEC8(u8 **buffers, u8 *node)
-{
-    switch (*(s32 *) ((char *) node + 8)) {
-        s32 gfx_cmd;
-        case 1:
-            gfx_cmd = *(s32 *) buffers;
-            *(s32 *) buffers = *(s32 *) buffers + 8;
-            *(s32 *) (gfx_cmd + 0) = 0xDE000000;
-            *(s32 *) (gfx_cmd + 4) = (s32) (D_8012C820 + 0x80000068);
-            return;
-
-        case 2:
-            gfx_cmd = *(s32 *) buffers;
-            *(s32 *) buffers = *(s32 *) buffers + 8;
-            *(s32 *) (gfx_cmd + 0) = 0xDE000000;
-            *(s32 *) (gfx_cmd + 4) = (s32) (D_8012C820 + 0x80000000);
-    }
-}
-
-// Bone node: pushes the bone's animation matrix around its child.
-// Matching: the line breaks in this function are needed for the match.
-void func_800DCF48(void *buffers, void *node)
-{
-    GeoCmd2 *cmd = (GeoCmd2 *) node;
-    u32 *buf_words = (u32 *) buffers;
-    u32 *gfx_cmd;
-
-    if (D_8012C968) {
-        func_80019AA0(&D_8012CE58, func_800ADE2C(D_8012C968, cmd->unk9));
-        mlMtxApply(buf_words[1]);
-        gfx_cmd = (u32 *) buf_words[0];
-        buf_words[0] += 8;
-        *gfx_cmd = 0xDA380002;
-        gfx_cmd[1] = buf_words[1];
-        buf_words[1] += 0x40;
-    }
-    if (cmd->unk8) {
-        func_800DE2A4(buffers, (u8 *) cmd + cmd->unk8);
-    }
-    if (D_8012C968) {
-        mlMtxPop();
-        gfx_cmd = (u32 *) buf_words[0];
-        buf_words[0] += 8;
-        *gfx_cmd = 0xD8380002; gfx_cmd[1] = 0x40;
-    }
-}
-
-void func_800DD024(Gfx2 **gfx, u8 *node)
-{
-    Gfx2 *gfx_cmd;
-    Gfx2 *dl;
-    dl = &D_8012C960->list[*(s16 *) (node + 8)];
-    {
-        Gfx2 *slot = (*gfx)++;
-        gfx_cmd = slot;
-    }
-    gfx_cmd->w0 = 0xDE000000;
-    gfx_cmd->w1 = osVirtualToPhysical(dl);
-}
-
-void func_800DD07C(void *buffers, void *node)
-{
-    GeoCmd5 *cmd = (GeoCmd5 *) node;
-    u32 *buf_words = (u32 *) buffers;
-    Gfx2 *gfx = (Gfx2 *) buf_words[0];
-    s32 i;
-
-    {
-        Gfx2 *gfx_cmd = gfx++;
-        gfx_cmd->w0 = 0xDE000000;
-        gfx_cmd->w1 = osVirtualToPhysical(D_8012C948.RenderCtx_800DD07C.dlist->list + cmd->unk8[0]);
-    }
-    mlMtxApply(buf_words[1]);
-    for (i = 1; cmd->unk8[i] != 0; i++) {
-        {
-            Gfx2 *gfx_cmd = gfx++;
-            gfx_cmd->w0 = 0xDA380002;
-            gfx_cmd->w1 = buf_words[1];
-        }
-        {
-            Gfx2 *gfx_cmd = gfx++;
-            gfx_cmd->w0 = 0xDE000000;
-            gfx_cmd->w1 = osVirtualToPhysical(D_8012C948.RenderCtx_800DD07C.dlist->list + cmd->unk8[i]);
-        }
-    }
-    buf_words[0] = (u32) gfx;
-    buf_words[1] = buf_words[1] + 0x40;
-}
-
-void func_800DD19C(s32 buffers, u8 *node)
-{
-    s32 offset;
-    // Matching: the 64-bit cast is needed for the match.
-    offset = (unsigned long long) *(s32 *) ((char *) node + 8);
-    func_800DE2A4(buffers, node + offset);
-}
-
-void func_800DD1C0(s32 **buffers, s16 *node)
-{
-    u8 *gfx_cmd;
-    int header_size;
-    u8 *cmd_copy;
-    // Matching: the extra temporaries are needed for the match.
-    gfx_cmd = (u8 *) *buffers;
-    *buffers = (s32 *) ((u8 *) *buffers + 8);
-    *(s32 *) gfx_cmd = 0xDE000000;
-    cmd_copy = gfx_cmd;
-    *(s32 **) (cmd_copy + 4) =
-        osVirtualToPhysical(((s32) D_8012C960 + (node[5] * 8)) + (header_size = 8));
-}
-
-// LOD node: draws the child while min_dist < distance <= max_dist.
-void func_800DD214(u8 *buffers, u8 *node)
-{
-    f32 dist_sq;
-    f32 min_dist;
-    f32 max_dist;
-
-    if (*(s32 *) ((s8 *) node + 0x1C) != 0) {
-        if (*(s16 *) ((s8 *) &D_8012CA38 + 0) != 0) {
-            *(s16 *) ((s8 *) &D_8012CA38 + 2) = (s16) (*(s16 *) ((s8 *) &D_8012CA38 + 2) + 1);
-            if (*(s16 *) ((s8 *) &D_8012CA38 + 0) == *(s16 *) ((s8 *) &D_8012CA38 + 2)) {
-                func_800DE2A4(buffers,
-                              (u8 *) ((s32) node + (s32) ((GeoNode_800DD214 *) node)->unk1C),
-                              node);
-            }
-        } else {
-            func_800193C4(&D_8012CF60, node + 0x10);
-            dist_sq = ml_vec3f_distance_sq(&D_8012CF60, &D_8012CE98);
-            min_dist = *(f32 *) ((s8 *) node + 0xC);
-            if ((min_dist * min_dist) < dist_sq) {
-                max_dist = *(f32 *) ((s8 *) node + 8);
-                if (dist_sq <= (max_dist * max_dist)) {
-                    func_800DE2A4(
-                        buffers,
-                        (u8 *) ((s32) node + (s32) ((GeoNode_800DD214 *) node)->unk1C),
-                        node);
-                }
-            }
-        }
-    }
-}
-
-// LOD node: draws the child while min_dist < distance <= max_dist.
-void func_800DD2E8(s32 buffers, u8 *node)
-{
-    f32 dist_sq;
-    f32 min_dist;
-    f32 max_dist;
-    if (*(s32 *) ((s8 *) node + 0x1C) != 0) {
-        func_800DC580(&D_8012CF70, node + 0x10);
-        dist_sq = ml_vec3f_distance_sq(&D_8012CF70, (u8 *) &D_8012CE98);
-        min_dist = *(f32 *) ((s8 *) node + 0xC);
-        if ((min_dist * min_dist) < dist_sq) {
-            max_dist = *(f32 *) ((s8 *) node + 8);
-            if (dist_sq <= (max_dist * max_dist)) {
-                // Matching: comma expression needed for the match.
-                func_800DE2A4(buffers, *(s32 *) ((s8 *) node + 0x1C) + (0, node), node);
-            }
-        }
-    }
-}
-
-// LOD node: draws the child while min_dist < distance <= max_dist.
-void func_800DD37C(s32 buffers, u8 *node)
-{
-    f32 dist_sq;
-    f32 min_dist;
-    f32 max_dist;
-    u8 *child;
-
-    if (*(s32 *) (node + 0x1C) != 0) {
-        func_800DC5BC(&D_8012CF80, node + 0x10);
-        dist_sq = ml_vec3f_distance_sq(&D_8012CF80, &D_8012CE98);
-        min_dist = *(f32 *) (node + 0xC);
-        if ((min_dist * min_dist) < dist_sq) {
-            max_dist = *(f32 *) (node + 8);
-            if (dist_sq <= (max_dist * max_dist)) {
-                child = node;
-                child += *(s32 *) (node + 0x1C);
-                func_800DE2A4(buffers, child, node);
-            }
-        }
-    }
-}
-
-// Model-point store node.
-void func_800DD410(void *buffers, s16 *node)
-{
-    s32 unk_0;
-    f32 pos[3];
-
-    if (D_8012C844 != 0) {
-        if (D_8012C968 != 0) {
-            func_80019AA0(&D_8012CE58, func_800ADE2C(D_8012C968, node[5]));
-            func_800193C4(pos, node + 6);
-            mlMtxPop();
-        } else {
-            func_800193C4(pos, node + 6);
-        }
-        func_800DC028(D_8012C844, node[4], pos);
-    }
-}
-
-// Model-point store node.
-void func_800DD4AC(void *buffers, s16 *node)
-{
-    s32 unk_0;
-    f32 pos[3];
-
-    if (D_8012C844 != 0) {
-        ml_getScaledVec3f(pos, node + 6, D_8012C948.raw);
-        func_800DC028(D_8012C844, node[4], pos);
-    }
-}
-
-// Model-point store node.
-void func_800DD504(void *buffers, s16 *node)
-{
-    s32 unk_0;
-    f32 pos[3];
-
-    if (D_8012C844 != 0) {
-        ml_getScaledVec3f(pos, node + 6, D_8012C948.raw);
-        ml_vec3f_add(pos, D_8012C94C);
-        func_800DC028(D_8012C844, node[4], pos);
-    }
-}
-
-// Select node: a positive selector picks one child, a negative one is a bit mask of children.
-void func_800DD56C(void *buffers, void *node)
-{
-    GeoCmdC *cmd = (GeoCmdC *) node;
-    s32 sub_cmd;
-    s32 selector;
-    s32 i;
-    s32 mask;
-    s32 *offsets;
-
-    selector = ((s32 *) D_8012C850)[cmd->unkA];
-
-    if (cmd->unkA == 0)
-        return;
-
-    if (selector == 0)
-        return;
-
-    if (0 < selector) {
-        if (selector <= cmd->unk8) {
-            offsets = cmd->unkC;
-            sub_cmd = (s32) cmd;
-            sub_cmd += *(s32 *) (offsets + (selector - 1));
-            func_800DE2A4(buffers, (void *) sub_cmd);
-        }
-    } else {
-        mask = selector * -1;
-        offsets = cmd->unkC;
-        for (i = 0; i < cmd->unk8; i++) {
-            if (mask & 1) {
-                sub_cmd = (s32) cmd;
-                sub_cmd += offsets[0];
-                func_800DE2A4(buffers, (void *) sub_cmd);
-            }
-            mask >>= 1;
-            offsets++;
-        }
-    }
-}
-
-void func_800DD65C(Gfx2 **gfx, s16 *node)
-{
-    Gfx2 *gfx_cmd;
-    s32 value;
-    s32 mtx;
-    Gfx2 *dl;
-    s32 value_copy;
-    value = node[5];
-    mtx = mlMtx_get_stack_pointer();
-    if (node[7] != 0) {
-        value_copy = value;
-        if (node[7] & 1) {
-            func_8010F070(mtx, &value_copy, node[6]);
-        }
-    }
-    if (D_8012CEC4 != 0) {
-        D_8012CEC4(mtx, &value, node[6]);
-    }
-    dl = &D_8012C960->list[node[4]];
-    {
-        Gfx2 *slot = (*gfx)++;
-        gfx_cmd = slot;
-    }
-    gfx_cmd->w0 = 0xDE000000;
-    gfx_cmd->w1 = osVirtualToPhysical(dl);
-}
-
-void func_800DD728(void *buffers, void *node)
-{
-    GeoCmdX *cmd = (GeoCmdX *) node;
-    s32 i;
-    s32 value;
-    s32 value_copy;
-    void *mtx_stack;
-    void *mtx_second;
-
-    value_copy = value = cmd->unk2C;
-    mtx_stack = mlMtx_get_stack_pointer();
-    mtx_second = func_80018BB4();
-    mlMtxApply(((u32 *) buffers)[1]);
-
-    if (cmd->unk2E != 0) {
-        if (cmd->unk2E & 1) {
-            if (cmd->unk20[0] != 0) {
-                func_8010F070(mtx_stack, &value_copy, cmd->unk20[0]);
-            }
-            if (cmd->unk14[0] != 0) {
-                func_8010F070(mtx_second, &value_copy, cmd->unk14[0]);
-            }
-        }
-    }
-    if (D_8012CEC4 != 0) {
-        if (cmd->unk20[0] != 0) {
-            D_8012CEC4(mtx_stack, &value, cmd->unk20[0]);
-        }
-        if (cmd->unk14[0] != 0) {
-            D_8012CEC4(mtx_second, &value, cmd->unk14[0]);
-        }
-    }
-    {
-        Gfx2 *gfx_cmd = (Gfx2 *) ((u32 *) buffers)[0];
-        ((u32 *) buffers)[0] += 8;
-        gfx_cmd->w0 = 0xDE000000;
-        gfx_cmd->w1 = osVirtualToPhysical(D_8012C960->list + cmd->unk8[0]);
-    }
-    for (i = 1; cmd->unk8[i] != 0; i++) {
-        if (cmd->unk2E != 0) {
-            if (cmd->unk2E & 1) {
-                if (cmd->unk20[i] != 0) {
-                    func_8010F070(mtx_stack, &value_copy, cmd->unk20[i]);
-                }
-                if (cmd->unk14[i] != 0) {
-                    func_8010F070(mtx_second, &value_copy, cmd->unk14[i]);
-                }
-            }
-        }
-        if (D_8012CEC4 != 0) {
-            if (cmd->unk20[i] != 0) {
-                D_8012CEC4(mtx_stack, &value, cmd->unk20[i]);
-            }
-            if (cmd->unk14[i] != 0) {
-                D_8012CEC4(mtx_second, &value, cmd->unk14[i]);
-            }
-        }
-        {
-            Gfx2 *gfx_cmd = (Gfx2 *) ((u32 *) buffers)[0];
-            ((u32 *) buffers)[0] += 8;
-            gfx_cmd->w0 = 0xDA380002;
-            gfx_cmd->w1 = ((u32 *) buffers)[1];
-        }
-        {
-            Gfx2 *gfx_cmd = (Gfx2 *) ((u32 *) buffers)[0];
-            ((u32 *) buffers)[0] += 8;
-            gfx_cmd->w0 = 0xDE000000;
-            gfx_cmd->w1 = osVirtualToPhysical(D_8012C960->list + cmd->unk8[i]);
-        }
-    }
-    ((u32 *) buffers)[1] = ((u32 *) buffers)[1] + 0x40;
-}
-
-void func_800DD998(void *buffers, void *node)
-{
-    GeoCmdX *cmd = (GeoCmdX *) node;
-    s32 i;
-    s32 value;
-    s32 value_copy;
-    void *mtx_stack;
-    void *mtx_second;
-
-    value_copy = value = cmd->unk2C;
-    mtx_stack = mlMtx_get_stack_pointer();
-    mtx_second = func_80018BB4();
-    mlMtxApply(((u32 *) buffers)[1]);
-    i = 0;
-    do {
-        if (cmd->unk2E != 0) {
-            if (cmd->unk2E & 1) {
-                if (cmd->unk20[i] != 0) {
-                    func_8010F070(mtx_stack, &value_copy, cmd->unk20[i]);
-                }
-                if (cmd->unk14[i] != 0) {
-                    func_8010F070(mtx_second, &value_copy, cmd->unk14[i]);
-                }
-            }
-        }
-        if (D_8012CEC4 != 0) {
-            if (cmd->unk20[i] != 0) {
-                D_8012CEC4(mtx_stack, &value, cmd->unk20[i]);
-            }
-            if (cmd->unk14[i] != 0) {
-                D_8012CEC4(mtx_second, &value, cmd->unk14[i]);
-            }
-        }
-        {
-            Gfx2 *gfx_cmd = (Gfx2 *) ((u32 *) buffers)[0];
-            ((u32 *) buffers)[0] += 8;
-            gfx_cmd->w0 = 0xDE000000;
-            gfx_cmd->w1 = osVirtualToPhysical(D_8012C960->list + cmd->unk8[i]);
-        }
-        {
-            Gfx2 *gfx_cmd = (Gfx2 *) ((u32 *) buffers)[0];
-            ((u32 *) buffers)[0] += 8;
-            gfx_cmd->w0 = 0xDA380002;
-            gfx_cmd->w1 = ((u32 *) buffers)[1];
-        }
-        i++;
-    } while (cmd->unk8[i] != 0);
-    ((u32 *) buffers)[1] = ((u32 *) buffers)[1] + 0x40;
-}
-
-void func_800DDB38(void *buffers, void *node)
-{
-    GeoCmd5 *cmd = (GeoCmd5 *) node;
-    u32 *buf_words = (u32 *) buffers;
-    s32 i;
-
-    mlMtxApply(buf_words[1]);
-    i = 0;
-    do {
-        {
-            Gfx2 *gfx_cmd = (Gfx2 *) buf_words[0];
-            buf_words[0] += 8;
-            gfx_cmd->w0 = 0xDE000000;
-            gfx_cmd->w1 = osVirtualToPhysical(D_8012C948.RenderCtx_800DDB38.dlist->list + cmd->unk8[i]);
-        }
-        {
-            Gfx2 *gfx_cmd = (Gfx2 *) buf_words[0];
-            buf_words[0] += 8;
-            gfx_cmd->w0 = 0xDA380002;
-            gfx_cmd->w1 = buf_words[1];
-        }
-        i++;
-    } while (cmd->unk8[i] != 0);
-    buf_words[1] = buf_words[1] + 0x40;
-}
-
-void func_800DDC28(int buffers, s16 *node)
-{
-    f32 box_min[3];
-    f32 box_max[3];
-    if (node[10]) {
-        s16 *node_s16 = node;
-        int i;
-        for (i = 0; i < 3; i++) {
-            box_min[i] = (f32) node_s16[i + 4] * D_8012C948.raw;
-            box_max[i] = (f32) node_s16[i + 7] * D_8012C948.raw;
-        }
-        if (func_800E3D0C(box_min, box_max)) {
-            func_800DE2A4(buffers, (s16 *) ((u8 *) node + ((GeoNode_800DDC28 *) node)->unk14));
-        }
-    }
-}
-
-void func_800DDD14(s32 buffers, u8 *node)
-{
-    s32 unk_0, unk_1;
-    s32 box_min;
-    s32 unk_2, unk_3;
-    s32 box_max;
-
-    if (*(s16 *) ((u8 *) node + 0x14) != 0) {
-        ml_vec3s_to_vec3f(&box_min, node + 8);
-        ml_vec3s_to_vec3f(&box_max, node + 0xE);
-        ml_vec3f_apply_scale(&box_min, D_8012C948.raw);
-        ml_vec3f_apply_scale(&box_max, D_8012C948.raw);
-        ml_vec3f_add(&box_min, D_8012C94C);
-        ml_vec3f_add(&box_max, D_8012C94C);
-        if (func_800E3D0C(&box_min, &box_max) != 0) {
-            u8 *child = node;
-            child += *(s16 *) (node + 0x14);
-            func_800DE2A4(buffers, child);
-        }
-    }
-}
-
-// Sphere cull node: draws the child if the sphere is in the frustum.
-void func_800DDDC4(void *buffers, void *node)
-{
-    f32 pos[3];
-    f32 radius;
-    GeoCmdE *cmd = (GeoCmdE *) node;
-
-    if (cmd->unk12 == -1) {
-        ml_vec3s_to_vec3f(pos, cmd->unk8);
-        ml_vec3f_apply_scale(pos, D_8012C948.RenderCtx_800DDDC4.scale);
-        radius = (f32) cmd->unkE * D_8012C948.RenderCtx_800DDDC4.scale;
-        if (func_800E3E8C(pos, radius) && cmd->unk10) {
-            func_800DE2A4(buffers, (void *) ((s32) cmd + cmd->unk10));
-        }
-    } else {
-        ml_vec3s_to_vec3f(pos, cmd->unk8);
-        radius = (f32) cmd->unkE * D_8012C948.RenderCtx_800DDDC4.scale;
-        if (D_8012C948.RenderCtx_800DDDC4.animList) {
-            func_80019AA0(&D_8012CE58,
-                          func_800ADE2C(D_8012C948.RenderCtx_800DDDC4.animList, cmd->unk12));
-            func_80019224(pos, pos);
-            mlMtxPop();
-        } else {
-            func_80019224(pos, pos);
-        }
-        if (func_800E3E8C(pos, radius) && cmd->unk10) {
-            func_800DE2A4(buffers, (void *) ((s32) cmd + cmd->unk10));
-        }
-    }
-}
-
-// Sphere cull node: draws the child if the sphere is in the frustum.
-void func_800DDF14(void *buffers, void *node)
-{
-    f32 pos[3];
-    f32 radius;
-    GeoCmdE *cmd = (GeoCmdE *) node;
-
-    ml_vec3s_to_vec3f(pos, cmd->unk8);
-    ml_vec3f_apply_scale(pos, D_8012C948.raw);
-    radius = (f32) cmd->unkE * D_8012C948.raw;
-    if (func_800E3E8C(pos, radius) && cmd->unk10) {
-        func_800DE2A4(buffers, (void *) ((s32) cmd + cmd->unk10));
-    }
-}
-
-// Sphere cull node: draws the child if the sphere is in the frustum.
-void func_800DDFA0(void *buffers, void *node)
-{
-    f32 pos[3];
-    f32 radius;
-    GeoCmdE *cmd = (GeoCmdE *) node;
-
-    ml_vec3s_to_vec3f(pos, cmd->unk8);
-    ml_vec3f_apply_scale(pos, D_8012C948.raw);
-    ml_vec3f_add(pos, D_8012C94C);
-    radius = (f32) cmd->unkE * D_8012C948.raw;
-    if (func_800E3E8C(pos, radius) && cmd->unk10) {
-        func_800DE2A4(buffers, (void *) ((s32) cmd + cmd->unk10));
-    }
-}
-
-void func_800DE03C(s32 buffers, s32 node)
-{
-    int child_offset;
-    u8 *node_u8 = node;
-    s32 in_zone;
-    // Matching: comma index needed for the match.
-    in_zone = _dbzone_entrypoint_0(D_8012C970, node_u8 + 0xD, node_u8[0, 0xA]);
-    if (((in_zone == 0) && (node_u8[0xB] & 1)) || ((in_zone != 0) && (node_u8[0xB] & 2))) {
-        if ((int) D_8012C848 != 0) {
-            if (node_u8[0xC]) {
-                _glzone_entrypoint_3((int) D_8012C848, node_u8[0xC]);
-            }
-        }
-        // Matching: the 64-bit mask is needed for the match.
-        child_offset = *(s16 *) (node_u8 + 0x8) & 0xFFFFFFFFFFFFFFFFu;
-        func_800DE2A4(buffers, node_u8 + child_offset);
-    }
-}
-
-void func_800DE0D8(void *buffers, void *node)
-{
-    GeoCmdB *cmd = (GeoCmdB *) node;
-    s32 value;
-    s32 i;
-
-    value = cmd->unkA;
-    if (D_8012CEC4 != 0) {
-        for (i = 0; i < cmd->unk8; i++) {
-            func_80019AA0(&D_8012CE58,
-                          func_800ADE2C(D_8012C948.RenderCtx_800DE0D8.animList, cmd->unkC[i].unk0));
-            D_8012CEC4(mlMtx_get_stack_pointer(), &value, cmd->unkC[i].unk2);
-            mlMtxPop();
-        }
-    }
-}
-
-void func_800DE1C4(void *buffers, void *node)
-{
-    GeoCmdY *cmd = (GeoCmdY *) node;
-    s32 value;
-    void *mtx_stack;
-    void *mtx_second;
-    s32 value_copy;
-
-    value = cmd->unk8;
-    mtx_stack = mlMtx_get_stack_pointer();
-    mtx_second = func_80018BB4();
-    if (cmd->unkE != 0) {
-        value_copy = value;
-        if (cmd->unkE & 1) {
-            if (cmd->unkA != 0) {
-                func_8010F070(mtx_stack, &value_copy, cmd->unkA);
-            }
-            if (cmd->unkC != 0) {
-                func_8010F070(mtx_second, &value_copy, cmd->unkC);
-            }
-        }
-    }
-    if (D_8012CEC4 != 0) {
-        if (cmd->unkA != 0) {
-            D_8012CEC4(mtx_stack, &value, cmd->unkA);
-        }
-        if (cmd->unkC != 0) {
-            D_8012CEC4(mtx_second, &value, cmd->unkC);
-        }
-    }
-}
-
-// Walks a node chain, calling the handler from the table at D_8012CF8C for each node.
-void func_800DE2A4(buffers, node) s32 buffers;
-struct SomeStruct *node;
-{
-    while (1) {
-        D_8012CF8C[node->unk0](buffers, node);
-        if (node->unk4 == 0) {
-            break;
-        }
-        node = (struct SomeStruct *) ((u8 *) node + node->unk4);
-    }
-}
-
-void func_800DE318(void)
-{
-    D_8012C824 = 0;
-    D_8012C82C = 3e+04f;
-    D_8012C828 = 1;
-    D_8012C830 = 1.0f;
-    D_8012C834 = 0;
-    D_8012C838 = 0;
-    D_8012C83C = 0;
-    D_8012C844 = 0;
-    D_8012C848 = 0;
-    *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x18) = 0;
-    *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x20) = 0;
-    *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x14) = 0;
-    *(s8 *) ((char *) (s32 *) &D_8012C948.raw + 0x24) = 0;
-    *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x1C) = 0;
-    *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x28) = 0;
-    *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x30) = 0;
-    *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x34) = 0;
-    *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x2C) = 0;
-    *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x38) = 0;
-    *(s32 *) ((char *) &D_8012C9A8 + 0) = 0;
-    *(s32 *) ((char *) &D_8012C9A8 + 8) = 0;
-    D_8012C9B8 = 0;
-    D_8012CA18 = 0;
-    D_8012CA28 = 0;
-    *(s16 *) ((char *) (s32 *) &D_8012CA38 + 2) = 0;
-    *(s16 *) ((char *) (s32 *) &D_8012CA38 + 0) = *(s16 *) ((char *) (s32 *) &D_8012CA38 + 2);
-    D_8012CF8C = (void (**)(s32, void *)) D_80123198[0];
-    func_800DF744(1, 1);
-    func_800DF744(2, 0);
-    *(s32 *) ((char *) (s32 *) &D_8012C988 + 0xC) = 0;
-    *(s32 *) ((char *) (s32 *) &D_8012C988 + 8) = 0;
-    *(s32 *) ((char *) (s32 *) &D_8012C988 + 4) = 0;
-    *(s32 *) ((char *) (s32 *) &D_8012C988 + 0) = 0;
-    *(s32 *) ((char *) (s32 *) &D_8012C988 + 0x10) =
-        (*(s32 *) ((char *) (s32 *) &D_8012C988 + 0x14) =
-             (*(s32 *) ((char *) (s32 *) &D_8012C988 + 0x18) =
-                  (*(s32 *) ((char *) (s32 *) &D_8012C988 + 0x1C) = 0xFF)));
-}
-
-typedef struct {
-    Gfx *gfx;
-} GraphicsBuffers;
-
-GraphicsBuffers *graphics_getGraphicsBuffer();
-
-int func_800DE498(RenderBuffers *, f32 *, f32 *, f32, f32 *, u8 *);
-
-// Public draw entry: draws the model with the current graphics buffers.
-void *func_800DE448(f32 *position, f32 *rotation, f32 scale, f32 *transform_arg5, s32 model_bin)
-{
-    return (void *) func_800DE498((RenderBuffers *) graphics_getGraphicsBuffer(), position, rotation, scale, transform_arg5,
-                                  (u8 *) model_bin);
-}
-
-// Draws a model: culls it, writes the render setup into the display list, then runs its geometry commands.
-// Matching: the line breaks in this function are needed for the match.
-// Matching: the carrier locals (cmd_or_*, color_cmd_or_callback) are shared across disjoint lifetimes, keep order and padding.
-int func_800DE498(RenderBuffers *render_buffers, f32 *position, f32 *rotation, f32 scale, f32 *extra_transform, u8 *model_bin)
-{
-    f32 view_pos[3];
-    f32 object_position[3];
-    f32 view_distance;
-    f32 local_norm;
-    f32 global_norm;
-    s32 lookat_cmd_or_anim_matrices;
-    s32 gfx_cursor;
-    void (**render_callback_entry)(s32 *, s32, s32, s32 *);
-    s32 (*render_end_callback)();
-    void (*render_begin_callback)(s32 *, s32, s32, s32 *);
-    u8 *unused_ptr_20;
-    s32 vertex_segment_cmd;
-    s32 texture_cmd_or_callback_arg;
-    s32 segment_index_or_cmd;
-    s32 texture_offset;
-    s32 segment_cmd_or_anim_matrices;
-    f32 tmp_f0;
-    f32 pad_22;
-    f32 scaled_draw_distance;
-    f32 pad_4;
-    u8 **lookat_cursor_pair = &D_8012CE40;
-    f32 pad_5;
-    s16 geometry_flags;
-    s8 *unused_ptr;
-    s32 opaque_segment_cmd;
-    s32 translucent_segment_cmd;
-    s32 pad_75;
-    f32 unused_float;
-    s32 pad_52;
-    s32 cmd_or_animation_offset;
-    s32 saved_matrix_cursor;
-    s32 matrix_segment_cmd;
-    s32 setup_segment_cmd;
-    s32 cmd_or_model_offset;
-    s32 pad_55;
-    u8 *unused_ptr_60;
-    u8 *verts;
-    s32 color_cmd_or_callback;
-    D_8012C940 = 0;
-    func_800E39A8(&D_8012CE98, (s32 *) &D_8012CEA8);
-    if (position)
-        ml_vec3f_copy(object_position, position);
-    else
-        ml_vec3f_clear(object_position);
-    ml_getdiff_vec3f(view_pos, object_position, &D_8012CE98);
-    if (3e+04f < mlAbsF(view_pos[0]) || 3e+04f < mlAbsF(view_pos[1]) || 3e+04f < mlAbsF(view_pos[2])) // reject far-away models
-    {
-        func_800DE318();
-        return 0;
-    }
-    if (model_bin)
-    {
-        if (*(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x1C))
-            verts = *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x1C);
-        else
-        {
-            verts = model_bin;
-            verts += *(s32 *) (model_bin + 16);
-        }
-        global_norm = *(u16 *) (verts + 20);
-        local_norm = *(u16 *) (verts + 18);
-    }
-    else
-    {
-        global_norm = D_8012CA20;
-        local_norm = D_8012CA1C;
-    }
-    tmp_f0 = ml_vec3f_magnitude(view_pos);
-    view_distance = tmp_f0;
-    if (tmp_f0 >= 4000.0f && D_8012C82C == 3e+04f)
-    {
-        scaled_draw_distance = local_norm * scale * D_8012C830 * 50.0f;
-        if (scaled_draw_distance < D_8012C82C)
-            D_8012C82C = scaled_draw_distance;
-    }
-    tmp_f0 = func_800E42C0();
-    D_8012C82C *= tmp_f0;
-    if (D_8012C82C <= view_distance)
-    {
-        func_800DE318();
-        return 0;
-    }
-    D_8012C940 = D_8012C828 ? func_800E3E8C(object_position, global_norm * scale) : 1; // sphere-in-frustum test
-    if (D_8012C940 == 0)
-    {
-        func_800DE318();
-        return 0;
-    }
-    if (D_8012C9A8)
-        D_8012C9A8(D_8012C9AC);
-    if (model_bin == 0)
-    {
-        model_bin = asset_load(D_8012CA18);
-        if (model_bin == 0)
-        {
-            func_800DE318();
-            return 0;
-        }
-    }
-    if (*(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x18) == 0)
-        *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x18) = (u8 *) ((s32) model_bin + ((ModelBinHeader *) model_bin)->gfx_list_offset_C);
-    if (*(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x14) == 0)
-        *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x14) = (u8 *) ((s32) model_bin + ((ModelBinHeader *) model_bin)->texture_list_offset_8);
-    if (*(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x1C) == 0)
-        *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x1C) = (u8 *) ((s32) model_bin + ((ModelBinHeader *) model_bin)->vtx_list_offset_10);
-    cmd_or_model_offset = *(s32 *) (model_bin + 32);
-    if (cmd_or_model_offset == 0)
-        *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x28) = 0;
-    else
-        *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x28) = model_bin + cmd_or_model_offset;
-    if (*(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x30) == 0)
-    {
-        cmd_or_model_offset = *(s32 *) (model_bin + 56);
-        if (cmd_or_model_offset == 0)
-            *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x30) = 0;
-        else
-            *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x30) = model_bin + cmd_or_model_offset;
-    }
-    if (D_8012C834) // fade out over the last 700 units of draw distance
-    {
-        tmp_f0 = D_8012C82C - 700.0f;
-        if (tmp_f0 < view_distance)
-        {
-            cmd_or_model_offset = (s32) ((1 - ((view_distance - tmp_f0) / 700.0f)) * 256.0f);
-            *(s32 *) ((u8 *) &D_8012C9A8 - 4) = (D_8012C9A4 * cmd_or_model_offset) / 256;
-        }
-    }
-    gfx_cursor = (s32) render_buffers->gfx;
-    vertex_segment_cmd = gfx_cursor;
-    gfx_cursor = gfx_cursor + 8;
-    *(s32 *) vertex_segment_cmd = 0xDB060004; // gSPSegment: vertices in segment 1
-    *(s32 *) (vertex_segment_cmd + 4) = osVirtualToPhysical(*(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x1C) + 24);
-    texture_cmd_or_callback_arg = gfx_cursor;
-    gfx_cursor = texture_cmd_or_callback_arg + 8;
-    *(s32 *) texture_cmd_or_callback_arg = 0xDB060008; // gSPSegment: textures in segment 2
-    *(s32 *) (texture_cmd_or_callback_arg + 4) = osVirtualToPhysical(*(s16 *) (*(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x14) + 4) * 8 + *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x14) + 8);
-    if (*(u8 *) ((char *) (s32 *) &D_8012C948.raw + 0x24)) // animated textures: 7 slots
-    {
-        segment_index_or_cmd = 0;
-        do
-        {
-            if (func_800DB9FC(*(u8 *) ((char *) (s32 *) &D_8012C948.raw + 0x24), segment_index_or_cmd, &texture_offset))
-            {
-                segment_cmd_or_anim_matrices = gfx_cursor;
-                gfx_cursor = segment_cmd_or_anim_matrices + 8;
-                *(s32 *) segment_cmd_or_anim_matrices = (((-segment_index_or_cmd * 4) + 60) & 65535) | 0xDB060000;
-                *(s32 *) (segment_cmd_or_anim_matrices + 4) = osVirtualToPhysical(*(s16 *) (*(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x14) + 4) * 8 + *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x14) + texture_offset + 8);
-            }
-            segment_index_or_cmd = segment_index_or_cmd + 1;
-        }
-        while (segment_index_or_cmd != 7);
-    }
-    color_cmd_or_callback = ((s32 *) &D_8012C988)[3];
-    if (((s32 *) &D_8012C988)[3] && D_8012C83C != 3)
-    {
-        ((s32 *) &D_8012C988)[3] = 0;
-        ((s32 *) &D_8012C988)[7] = ((s32 *) &D_8012C988)[7] + (((255 - ((s32 *) &D_8012C988)[7]) * color_cmd_or_callback) / 255);
-    }
-    cmd_or_model_offset = gfx_cursor;
-    gfx_cursor = cmd_or_model_offset + 8;
-    *(s32 *) (cmd_or_model_offset + 4) = 0;
-    *(s32 *) cmd_or_model_offset = 0xE7000000; // gDPPipeSync
-    color_cmd_or_callback = gfx_cursor;
-    gfx_cursor = color_cmd_or_callback + 8;
-    *(s32 *) color_cmd_or_callback = 0xE3000800; *(s32 *) (color_cmd_or_callback + 4) = 8388608;
-    cmd_or_model_offset = gfx_cursor;
-    segment_index_or_cmd = gfx_cursor;
-    gfx_cursor = segment_index_or_cmd + 8;
-    *(s32 *) segment_index_or_cmd = 0xE3000A01; *(s32 *) (segment_index_or_cmd + 4) = 1048576;
-    cmd_or_animation_offset = gfx_cursor;
-    gfx_cursor = cmd_or_animation_offset + 8;
-    *(s32 *) cmd_or_animation_offset = 0xF9000000; *(s32 *) (cmd_or_animation_offset + 4) = 128;
-    cmd_or_model_offset = gfx_cursor;
-    texture_cmd_or_callback_arg = gfx_cursor;
-    gfx_cursor = texture_cmd_or_callback_arg + 8;
-    *(s32 *) texture_cmd_or_callback_arg = 0xFA000000; // gDPSetPrimColor
-    *(s32 *) (texture_cmd_or_callback_arg + 4) = (((((s32 *) &D_8012C988)[1] & 255) << 16) | ((((s32 *) &D_8012C988)[2] & 255) << 8)) | (((((s32 *) &D_8012C988)[0] << 12) << 12) | (((s32 *) &D_8012C988)[3] & 255));
-    cmd_or_animation_offset = gfx_cursor;
-    gfx_cursor = cmd_or_animation_offset + 8;
-    *(s32 *) cmd_or_animation_offset = 0xFB000000; // gDPSetEnvColor
-    *(s32 *) (cmd_or_animation_offset + 4) = (((((s32 *) &D_8012C988)[5] & 255) << 16) | ((((s32 *) &D_8012C988)[6] & 255) << 8)) | (((((s32 *) &D_8012C988)[4] << 18) << 6) | (((s32 *) &D_8012C988)[7] & 255));
-    if (D_8012CA28)
-    {
-        cmd_or_model_offset = gfx_cursor;
-        gfx_cursor = cmd_or_model_offset + 8;
-        *(s32 *) cmd_or_model_offset = 0xD9FFFFFF; *(s32 *) (cmd_or_model_offset + 4) = 1;
-    }
-    else
-    {
-        cmd_or_model_offset = gfx_cursor;
-        color_cmd_or_callback = cmd_or_model_offset;
-        gfx_cursor = color_cmd_or_callback + 8;
-        *(s32 *) (cmd_or_model_offset + 4) = 0;
-        *(s32 *) color_cmd_or_callback = 0xD9FFFFFE;
-    }
-    if (((s32 *) &D_8012C988)[7] == 255)
-    {
-        opaque_segment_cmd = gfx_cursor;
-        gfx_cursor = opaque_segment_cmd + 8;
-        *(s32 *) opaque_segment_cmd = 0xDB06000C;
-        *(s32 *) (opaque_segment_cmd + 4) = osVirtualToPhysical(*(&D_80122DC8 + D_8012CA28 * 2));
-    }
-    else
-    {
-        translucent_segment_cmd = gfx_cursor;
-        gfx_cursor = translucent_segment_cmd + 8;
-        *(s32 *) translucent_segment_cmd = 0xDB06000C;
-        *(s32 *) (translucent_segment_cmd + 4) = osVirtualToPhysical(*(D_80122DCC + D_8012CA28 * 2));
-    }
-    geometry_flags = *(s16 *) (model_bin + 10);
-    if (geometry_flags & 2)
-        D_8012C820 = D_80122DF0;
-    else
-        if (geometry_flags & 128)
-        D_8012C820 = D_80122EB0;
-    else
-        if (geometry_flags & 256)
-        D_8012C820 = D_80122F70;
-    else
-        D_8012C820 = 0;
-    if ((u8 *) D_8012C820)
-    {
-        cmd_or_animation_offset = gfx_cursor;
-        gfx_cursor = cmd_or_animation_offset + 8;
-        *(s32 *) cmd_or_animation_offset = 0xDE000000;
-        *(u8 **) (cmd_or_animation_offset + 4) = (u8 *) D_8012C820 + 2147483648;
-    }
-    if (*(s16 *) (model_bin + 10) & 4) // environment mapping: build and emit lookat
-    {
-        if (view_pos[2] == 0.0f)
-            view_pos[2] = -0.1f;
-        func_80013C80((s32) render_buffers->mtx, D_8012CA40[0x100], *(f32 *) &D_8012CA40[0x102], *(f32 *) &D_8012CA40[0x103], *(f32 *) &D_8012CA40[0x104], view_pos[0], view_pos[1], view_pos[2], 0.0f, 1, 0.0f);
-        cmd_or_model_offset = gfx_cursor;
-        color_cmd_or_callback = cmd_or_model_offset;
-        gfx_cursor = cmd_or_model_offset + 8;
-        *(s32 *) color_cmd_or_callback = 0xDC08000A;
-        *(s32 *) (cmd_or_model_offset + 4) = D_8012CA40[0x100];
-        lookat_cmd_or_anim_matrices = gfx_cursor;
-        gfx_cursor = lookat_cmd_or_anim_matrices + 8;
-        *(s32 *) lookat_cmd_or_anim_matrices = 0xDC08030A;
-        *(s32 *) (lookat_cmd_or_anim_matrices + 4) = D_8012CA40[0x100] + 16;
-        osWritebackDCache(D_8012CA40[0x100], 32);
-        D_8012CE40 += 32;
-        if (lookat_cursor_pair[1] == *lookat_cursor_pair)
-            *lookat_cursor_pair = (u8 *) &D_8012CA40;
-    }
-    if (*(s16 *) (model_bin + 10) & 32)
-        func_800D2C54((u8 **) &gfx_cursor);
-    if ((segment_cmd_or_anim_matrices = *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x20)) && *(s32 *) (model_bin + 24) == 0)
-        *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x20) = 0;
-    else
-        if (segment_cmd_or_anim_matrices == 0 && *(s32 *) (model_bin + 24))
-    {
-        if (D_8012C824 == 0)
-            func_800ADCD0(&D_8012C840, func_800B27E0(model_bin));
-        else
-            func_800AE160(&D_8012C840, func_800B27E0(model_bin), D_8012C824);
-        *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x20) = D_8012C840;
-    }
-    if (*(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x28))
-    {
-        _dbzone_entrypoint_1(*(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x28), &D_8012CE98, scale, object_position);
-        if (D_8012C848)
-            _glzone_entrypoint_2(D_8012C848);
-    }
-    cmd_or_animation_offset = *(s32 *) (model_bin + 40);
-    if (cmd_or_animation_offset && (segment_cmd_or_anim_matrices = *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x20)))
-    {
-        *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x34) = model_bin + cmd_or_animation_offset;
-        if (*(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x30) && D_8012C838 == 1 && D_8012CA11 != 2 && D_8012CA11 != 3)
-            _dbanim_entrypoint_1((s32) *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x34), *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x1C), segment_cmd_or_anim_matrices, *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x30));
-        else
-        {
-            cmd_or_model_offset = *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x34);
-            _dbanim_entrypoint_0(cmd_or_model_offset, *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x1C), segment_cmd_or_anim_matrices, *(u8 **) ((char *) (s32 *) &D_8012C948.raw + 0x30));
-        }
-    }
-    func_80019CD4();
-    func_80019750(object_position, rotation, scale, extra_transform);
-    switch (D_8012C9B8)
-    {
-        case 1:
-        mlMtxRotatePYR(*(f32 *) ((char *) &D_8012C9B8 + 0x4), *(f32 *) ((char *) &D_8012C9B8 + 0x8), *(f32 *) ((char *) &D_8012C9B8 + 0xC));
-        break;
-        case 2:
-        mlMtxScale_xyz(*(f32 *) ((char *) &D_8012C9B8 + 0x4), *(f32 *) ((char *) &D_8012C9B8 + 0x8), *(f32 *) ((char *) &D_8012C9B8 + 0xC));
-        break;
-        case 3:
-        func_80018C50(&D_8012C9C8);
-    }
-    mlMtxGet(&D_8012CE58);
-    mlMtxApply((s32) render_buffers->mtx);
-    if (*(s16 *) (model_bin + 10) & 64) // skinned model
-    {
-        cmd_or_model_offset = gfx_cursor;
-        color_cmd_or_callback = cmd_or_model_offset;
-        gfx_cursor = cmd_or_model_offset + 8;
-        *(s32 *)color_cmd_or_callback = 0xDA380005; // gSPMatrix (push)
-        *(s32 *)(cmd_or_model_offset + 4) = (s32)render_buffers->mtx + 2147483648;
-        render_buffers->mtx++;
-        if (*(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x38) == 0)
-        {
-            saved_matrix_cursor = (s32)render_buffers->mtx;
-            lookat_cmd_or_anim_matrices = *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x20);
-            func_800AE598(lookat_cmd_or_anim_matrices, (s32) &render_buffers->mtx, render_buffers);
-            *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x38) = saved_matrix_cursor + 64;
-        }
-        matrix_segment_cmd = gfx_cursor;
-        gfx_cursor = matrix_segment_cmd + 8;
-        *(s32 *) matrix_segment_cmd = 0xDB060014;
-        *(s32 *) (matrix_segment_cmd + 4) = osVirtualToPhysical(*(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x38));
-
-        if ((u8 *) D_8012C820)
-        {
-            setup_segment_cmd = gfx_cursor;
-            gfx_cursor = setup_segment_cmd + 8;
-            *(s32 *) setup_segment_cmd = 0xDB060018;
-            *(s32 *) (setup_segment_cmd + 4) = osVirtualToPhysical((u8 *) D_8012C820);
-        }
-    }
-    else
-    {
-        cmd_or_model_offset = gfx_cursor;
-        gfx_cursor = cmd_or_model_offset + 8;
-        *(s32 *) cmd_or_model_offset = 0xDA380002;
-        *(s32 *) (cmd_or_model_offset + 4) = (s32) render_buffers->mtx++;
-    }
-    *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x4) = object_position;
-    *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x8) = rotation;
-    *(f32 *) (s32 *) &D_8012C948.raw = scale;
-    *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0xC) = extra_transform;
-    if (D_8012C9B8 == 1)
-        *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x10) = &D_8012C9BC;
-    else
-        *(s32 *) ((char *) (s32 *) &D_8012C948.raw + 0x10) = 0;
-    if (rotation)
-        ml_vec3f_copy(D_8012CEB8, rotation);
-    else
-        ml_vec3f_clear(D_8012CEB8);
-    render_buffers->gfx = (Gfx2 *) gfx_cursor;
-    if (*(s16 *) (model_bin + 10) & 16)
-        func_8010EF70((s32 *) &D_8012C948.raw, 0, 0, &D_8012CE98);
-    if (D_8012C838 == 1) // callback records are 12 bytes: begin, geometry callback, end
-    {
-        render_callback_entry =(void *)((u8 *)D_80123030 + (12 * D_8012CA11));
-        render_begin_callback = (void (*)(s32 *, s32, s32, s32 *))(color_cmd_or_callback = (s32)*render_callback_entry);
-        if (render_begin_callback)
-            render_begin_callback((s32 *) &D_8012C948.raw, *(s32 *) D_8012CA08, texture_cmd_or_callback_arg = D_8012CA0C, &D_8012CE98);
-        render_callback_entry = (void *)((u8 *)D_80123030 + (12 * D_8012CA11));
-        *(D_8012CEC4_func_t *) &D_8012CEC4 = *(D_8012CEC4_func_t *) ((s8 *) render_callback_entry + 4);
-    }
-    texture_cmd_or_callback_arg = *(s32 *) (model_bin + 4);
-    color_cmd_or_callback = *(s32 *) (model_bin + 4);
-    func_800DE2A4(render_buffers, model_bin + color_cmd_or_callback);
-    if (*(s16 *) (model_bin + 10) & 64)
-        func_800E4640(render_buffers);
-    else
-    {
-        cmd_or_model_offset = (s32) render_buffers->gfx++;
-        *(s32 *) cmd_or_model_offset = 0xD8380002; *(s32 *) (cmd_or_model_offset + 4) = 64; // gSPPopMatrix
-    }
-    if (386 & *(s16 *) (model_bin + 10))
-    {
-        cmd_or_model_offset = (s32) render_buffers->gfx++;
-        *(s32 *) cmd_or_model_offset = 0xDE000000; *(u8 **) (cmd_or_model_offset + 4) = (u8 *)D_80122DB0 - 0x80000000;
-    }
-    if (D_8012C838 == 1)
-    {
-        render_end_callback = *(s32 (**)())((u8 *)D_80123038 + 12 * D_8012CA11);
-        if (render_end_callback)
-            render_end_callback();
-        *(D_8012CEC4_func_t *) &D_8012CEC4 = 0;
-    }
-    if (*(s16 *) (model_bin + 10) & 16)
-        func_8010F270();
-    if (D_8012C9B0)
-        D_8012C9B0(D_8012C9B4);
-    if (*(s16 *) (model_bin + 10) & 4)
-        if (D_8012CE40 >= (u8 *)&D_8012CA40 && D_8012CE40 < lookat_cursor_pair[1]) // Matching: empty guard, needed for the match.
-        ;
-    func_800DE318();
-    return model_bin;
-}
-
-s32 func_800DF324()
-{
-    return D_8012C824;
-}
-
-int func_800DF330()
-{
-    return (int) &D_8012C840;
-}
-
-int func_800DF33C(s32 index)
-{
-    return ((s32 *) D_8012C850)[index];
-}
-
-s32 func_800DF350()
-{
-    return D_8012C940;
-}
-
-int func_800DF35C()
-{
-    func_800ADF5C((int) D_8012C840);
-    D_8012C840 = 0;
-    func_8010E390();
-}
-
-void func_800DF38C(void)
-{
-    func_800DE318();
-    ((int *) D_8012CA40)[0x100] = (int) (int *) D_8012CA40;
-    ((int *) D_8012CA40)[0x101] = ((int *) D_8012CA40)[0x100] + 0x400;
-    ml_vec3f_clear(&D_8012CE48);
-    D_8012C840 = func_800ADF98();
-    func_8010E334();
-}
-
-void func_800DF3E0(void)
-{
-    s32 i;
-    for (i = 0; i < 60; i++)
-        ((s32 *) D_8012C850)[i] = 0;
-}
-
-void func_800DF410(s32 param_0)
-{
-    D_8012C9A4 = param_0;
-}
-
-void func_800DF41C(s32 param_0)
-{
-    D_8012C824 = param_0;
-}
-
-// Sets the draw distance and returns the previous one.
-f32 func_800DF428(f32 distance)
-{
-    f32 old_distance = D_8012C82C;
-    D_8012C82C = distance;
-    return old_distance;
-}
-
-// Enables or disables the frustum test in func_800DE498.
-int func_800DF440(s32 enable)
-{
-    if (enable != 0) {
-        D_8012C828 = 1;
-    } else {
-        D_8012C828 = 0;
-    }
-}
-
-void func_800DF464(f32 scale)
-{
-    D_8012C830 = scale;
-}
-
-int func_800DF470(s32 param_0)
-{
-    D_8012C834 = param_0;
-}
-
-// Sets the pre-draw hook and its argument.
-void func_800DF47C(s32 callback, s32 arg)
-{
-    *(s32 *) &D_8012C9A8 = callback;
-    *(s32 *) ((char *) &D_8012C9A8 + 4) = arg;
-}
-
-// Sets the post-draw hook and its argument.
-void func_800DF490(s32 callback, s32 arg)
-{
-    *(s32 *) ((s8 *) &D_8012C9A8 + 8) = callback;
-    *(s32 *) ((s8 *) &D_8012C9A8 + 12) = arg;
-}
-
-int func_800DF4A4(s32 param_0)
-{
-    D_8012C960 = param_0;
-}
-
-void func_800DF4B0(s32 table_index)
-{
-    D_8012CF8C = (void (**)(s32, void *)) D_80123198[table_index];
-}
-
-// Extra model transform, mode 1: rotation.
-void func_800DF4CC(s32 rotation)
-{
-    D_8012C9B8 = 1;
-    ml_vec3f_copy(&D_8012C9BC, rotation | 0); // Matching: needed for the match.
-}
-
-// Extra model transform, mode 2: scale.
-void func_800DF500(f32 x, f32 y, f32 z)
-{
-    D_8012C9B8 = 2;
-    ml_vec3f_assign_value((f32 *) &D_8012C9BC, x, y, z);
-}
-
-// Extra model transform, mode 3: matrix.
-void func_800DF540(s32 matrix)
-{
-    D_8012C9B8 = 3;
-    func_800F293C(&D_8012C9C8, matrix | 0); // Matching: needed for the match.
-}
-
-void func_800DF574(s32 param_0)
-{
-    D_8012CA38 = param_0;
-}
-
-// Color mode 1: copies the 4 prim and 4 env color words.
-int func_800DF580(OSViCommonRegs *env_color, OSViCommonRegs *prim_color)
-{
-    D_8012C83C = 1;
-    *(s32 *) ((char *) (u8 *) &D_8012C988 + 0x10) = *(s32 *) ((char *) env_color + 0x0);
-    *(s32 *) ((char *) (u8 *) &D_8012C988 + 0x14) = *(s32 *) ((char *) env_color + 0x4);
-    *(s32 *) ((char *) (u8 *) &D_8012C988 + 0x18) = *(s32 *) ((char *) env_color + 0x8);
-    *(s32 *) ((char *) (u8 *) &D_8012C988 + 0x1C) = *(s32 *) ((char *) env_color + 0xC);
-    *(s32 *) ((char *) (u8 *) &D_8012C988 + 0x0) = *(s32 *) ((char *) prim_color + 0x0);
-    *(s32 *) ((char *) (u8 *) &D_8012C988 + 0x4) = *(s32 *) ((char *) prim_color + 0x4);
-    *(s32 *) ((char *) (u8 *) &D_8012C988 + 0x8) = *(s32 *) ((char *) prim_color + 0x8);
-    *(s32 *) ((char *) (u8 *) &D_8012C988 + 0xC) = *(s32 *) ((char *) prim_color + 0xC);
-}
-
-// Color mode 2: sets the env color from r, g, b clamped to 255.
-void func_800DF5D8(u32 red, u32 green, u32 blue, s32 param_3)
-{
-    D_8012C83C = 2;
-    if ((s32) red >= 0x100) {
-        ((int *) &D_8012C988)[4] = 0xFF;
-    } else {
-        ((int *) &D_8012C988)[4] = red;
-    }
-    if ((s32) green >= 0x100) {
-        ((int *) &D_8012C988)[5] = 0xFF;
-    } else {
-        ((int *) &D_8012C988)[5] = green;
-    }
-    if ((s32) blue >= 0x100) {
-        ((int *) &D_8012C988)[6] = 0xFF;
-    } else {
-        ((int *) &D_8012C988)[6] = blue;
-    }
-    func_800DF410(param_3);
-}
-
-void func_800DF660(s32 param_0, s32 param_1, s32 param_2, s32 param_3)
-{
-    if (param_1 == 0 && param_2 == 0) {
-        D_8012C838 = 0;
-        return;
-    }
-    D_8012C838 = 1;
-    *(s32 *) ((char *) D_8012CA08 + 0) = param_1;
-    *(s32 *) ((char *) D_8012CA08 + 4) = param_2;
-    *(u8 *) ((char *) D_8012CA08 + 9) = (u8) param_0;
-    func_800DF410(param_3);
-}
-
-void func_800DF6BC(s32 param_0, s32 param_1)
-{
-    s32 clamped;
-
-    D_8012C83C = 3;
-    if (param_0 >= 0x100) {
-        clamped = 0xff;
-    } else {
-        clamped = param_0;
-    }
-    D_8012C988.field_0xc = clamped;
-    D_8012C988.field_0x8 = clamped;
-    D_8012C988.field_0x4 = clamped;
-    D_8012C988.field_0x0 = clamped;
-    func_800DF410(param_1);
-}
-
-int func_800DF714(s32 param_0)
-{
-    D_8012C980 = param_0;
-}
-
-int func_800DF720(s32 param_0)
-{
-    D_8012C974 = param_0;
-}
-
-int func_800DF72C(s32 param_0)
-{
-    D_8012C968 = param_0;
-}
-
-int func_800DF738(s32 param_0)
-{
-    D_8012C844 = param_0;
-}
-
-void func_800DF744(index, value) s32 index;
-s32 value;
-{
-    ((s32 *) D_8012C850)[index] = value;
-}
-
-void func_800DF758(s32 *src)
-{
-    s32 i;
-    for (i = 1; i < 60; i++)
-        D_8012C850[i] = src[i];
-}
-
-int func_800DF7C4(s32 index, s32 value)
-{
-    ((s32 *) D_8012C850)[index] = -value;
-}
-
-int func_800DF7DC(s32 param_0)
-{
-    D_8012C95C = param_0;
-}
-
-int func_800DF7E8(param_0)
-u8 param_0;
-{
-    D_8012C96C = param_0;
-}
-
-int func_800DF7F8(s32 model_id, f32 param_1, f32 param_2)
-{
-    D_8012CA18 = model_id;
-    *(f32 *) ((char *) &D_8012CA18 + 4) = param_1;
-    *(f32 *) ((char *) &D_8012CA18 + 8) = param_2;
-}
-
-int func_800DF818(s32 param_0)
-{
-    D_8012C964 = param_0;
-}
-
-int func_800DF824(s32 param_0)
-{
-    D_8012C978 = param_0;
-}
-
-int func_800DF830(s32 param_0)
-{
-    D_8012CA28 = param_0;
-}
-
-int func_800DF83C(s32 param_0)
-{
-    D_8012C848 = param_0;
-}
-
-// Installs custom opaque/translucent render-mode entries in slot 4.
-void func_800DF848(s32 opaque_mode, s32 translucent_mode)
-{
-    D_8012CA28 = 4;
-    (&D_80122DC8)[D_8012CA28 * 2] = opaque_mode;
-    (&D_80122DC8)[D_8012CA28 * 2 + 1] = translucent_mode;
-}
-
-int func_800DF874()
-{
-    if (D_8012C840 != 0) {
-        D_8012C840 = func_800AE5F0(D_8012C840);
-    }
-    func_8010E358();
-}
-
-int func_800DF8B4(void *param_0)
-{
-    return ((int *) param_0)[0x1C / 4];
-}
-
-s32 func_800DF8BC(s32 *arg0)
-{
-    return arg0[11];
-}
-
-f32 func_800DF8C4(f32 *arg0)
-{
-    return arg0[0];
-}
-
-func_800DF8CC(param_0)
-{
-    return *(s32 *) ((char *) param_0 + 48);
-}
-
-s32 func_800DF8D4(char *model)
-{
-    s32 has_zones;
-    has_zones = *(s32 *) (model + 32) != 0;
-    if (has_zones) {
-        return *(s32 *) (model + 52) == 0;
-    }
-}
-
-int func_800DF8F8(s32 param_0[1])
-{
-    return param_0[1];
-}
-
-int func_800DF900(s32 param_0[4])
-{
-    mlMtx_push_translation(0.0f, 0.0f, 0.0f);
-    func_8001980C(param_0[1], param_0[2], param_0[0], param_0[3]);
-}
-
-// Draws a HUD 3D model at screen coords, scaling x for widescreen.
-ImageStruct *func_800DF944(u32 render_buffers, f32 *coords, f32 rot_z, f32 scale, f32 *offset_xy,
-                           s32 param_5, ImageStruct *model)
-{
-    f32 position[3];
-    f32 rotation[3];
-    f32 extra_transform[3];
-
-    func_800E42F0(render_buffers, param_5);
-    if (coords != 0) {
-        ml_vec3f_assign_value(position, coords[0] * 4.0f - 608.0f, 456.0f - coords[1] * 4.0f, -10.0f);
-    } else {
-        ml_vec3f_assign_value(position, 0.0f, 0.0f, -10.0f);
-    }
-    if (param_5 != 0) {
-        if (widescreen_enabled != 0) {
-            position[0] = (func_800A8AF0(func_800A89F8()) / 1.3333334f) * position[0];
-        }
-    }
-    ml_vec3f_assign_value(rotation, 0.0f, 0.0f, rot_z);
-    if (offset_xy != 0) {
-        ml_vec3f_assign_value(extra_transform, offset_xy[0], offset_xy[1], 0.0f);
-    } else {
-        ml_vec3f_clear(extra_transform);
-    }
-    func_800DF830(0);
-    func_800DF440(0);
-    model = (ImageStruct *) func_800DE498((u8 *) render_buffers, position, rotation, 4.0f * scale, extra_transform,
-                                            (u8 *) model);
-    func_800E4640(render_buffers);
-    return model;
-}
-
-extern int func_8010EF70();
-extern int func_8010F270();
-extern void func_8010E2C4();
-extern void func_8010E4C4();
-extern void func_8010E7F4();
 extern void func_8010EECC();
 extern void func_8010F950();
 extern void _trangler_entrypoint_0();
+
+void func_800DE03C(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DC634(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DC958(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DCF48(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DD024(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DC61C(s32 arg0, s32 arg1);
+void func_800DD07C(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DD19C(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DD1C0(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DD214(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DD410(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DD56C(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DDC28(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DDDC4(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DCEC8(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DD65C(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DD728(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DC628(s32 arg0, s32 arg1);
+void func_800DE0D8(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DDB38(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DE1C4(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DD998(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DC740(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DCB58(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DD2E8(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DD4AC(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DDF14(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DC84C(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DCD10(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DD37C(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DD504(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DDD14(GraphicsBuffers* gfx, GeoCmd* data);
+void func_800DDFA0(GraphicsBuffers* gfx, GeoCmd* data);
+
+s32 D_8012C850[60];
 u32 D_8011B9B0[928] = {
     0xE200001C, 0xF0A4000,  0xDF000000, 0x0, 0xE200001C, 0xC192048,  0xDF000000, 0x0,
     0xE200001C, 0xC184240,  0xDF000000, 0x0, 0xE200001C, 0xC1841C8,  0xDF000000, 0x0,
@@ -2969,68 +1252,1324 @@ u32 D_80121F30[928] = {
     0x0,        0x0,        0x0,        0x0, 0x0,        0x0,        0x0,        0x0,
     0x0,        0x0,        0x0,        0x0, 0x0,        0x0,        0x0,        0x0,
     0x0,        0x0,        0x0,        0x0, 0x0,        0x0,        0x0,        0x0};
-s32 D_80122DB0[6] = {-0x19000000, 0x0, -0x1CFFF100, 0x0, -0x21000000, 0x0};
-s32 D_80122DC8 = (u32) &D_8011B9B0;
-s32 D_80122DCC[9] = {(u32) &D_8011E530, (u32) &D_8011C830, (u32) &D_8011F3B0,
-                     (u32) &D_8011D6B0, (u32) &D_80120230, (u32) &D_801210B0,
-                     (u32) &D_80121F30, (u32) &D_8011B9B0, (u32) &D_8011E530};
-s32 D_80122DF0[48] = {
-    -0xAEFF000,  0x2014050, -0xE000000, 0x207C07C, -0xAEFEF00,  0x3010441, -0xE000000,  0x303C03C,
-    -0xAEFEEFC,  0x400C832, -0xE000000, 0x401C01C, -0xAEFEEFA,  0x5008C23, -0xE000000,  0x500C00C,
-    -0xAEFEEF9,  0x6005014, -0xE000000, 0x6004004, -0x1CFFF2FF, 0x0,       -0x1CFFF100, 0x10000,
-    -0x21000000, 0x0,       -0xAEFF000, 0x2000000, -0xE000000,  0x207C07C, -0xAEFEF00,  0x3000401,
-    -0xE000000,  0x303C03C, -0xAEFEEFC, 0x4000802, -0xE000000,  0x401C01C, -0xAEFEEFA,  0x5000C03,
-    -0xE000000,  0x500C00C, -0xAEFEEF9, 0x6001004, -0xE000000,  0x6004004, -0x21000000, 0x0};
-s32 D_80122EB0[48] = {
-    -0xAB7F800,  0x2014050, -0xE000000, 0x207C07C, -0xAB7F780,  0x3010441, -0xE000000,  0x303C03C,
-    -0xAB7F77E,  0x400C832, -0xE000000, 0x401C01C, -0xAB7F75E,  0x5008C23, -0xE000000,  0x500C00C,
-    -0xAB7F74E,  0x6005014, -0xE000000, 0x6004004, -0x1CFFF2FF, 0x0,       -0x1CFFF100, 0x10000,
-    -0x21000000, 0x0,       -0xAB7F800, 0x2000000, -0xE000000,  0x207C07C, -0xAB7F780,  0x3000401,
-    -0xE000000,  0x303C03C, -0xAB7F77E, 0x4000802, -0xE000000,  0x401C01C, -0xAB7F75E,  0x5000C03,
-    -0xE000000,  0x500C00C, -0xAB7F74E, 0x6001004, -0xE000000,  0x6004004, -0x21000000, 0x0};
-s32 D_80122F70[48] = {
-    -0xABFFC00,  0x2014050, -0xE000000, 0x207C07C, -0xABFFBC0,  0x3010441, -0xE000000,  0x303C03C,
-    -0xABFFBBF,  0x400C832, -0xE000000, 0x401C01C, -0xABFFBAF,  0x5008C23, -0xE000000,  0x500C00C,
-    -0xABFFBA7,  0x6005014, -0xE000000, 0x6004004, -0x1CFFF2FF, 0x0,       -0x1CFFF100, 0x10000,
-    -0x21000000, 0x0,       -0xABFFC00, 0x2000000, -0xE000000,  0x207C07C, -0xABFFBC0,  0x3000401,
-    -0xE000000,  0x303C03C, -0xABFFBBF, 0x4000802, -0xE000000,  0x401C01C, -0xABFFBAF,  0x5000C03,
-    -0xE000000,  0x500C00C, -0xABFFBA7, 0x6001004, -0xE000000,  0x6004004, -0x21000000, 0x0};
-s32 D_80123030[2] = {(u32) func_8010EF70, (u32) func_8010F070};
-s32 D_80123038[13] = {(u32) func_8010F270,
-                      (u32) func_8010E2C4,
-                      (u32) func_8010E4C4,
-                      (u32) func_8010E7F4,
-                      (u32) func_8010EECC,
-                      0x0,
-                      0x0,
-                      (u32) func_8010F950,
-                      0x0,
-                      0x0,
-                      (u32) _trangler_entrypoint_0,
-                      0x0,
-                      0x0};
-u32 D_8012306C[25] = {
-    (u32) func_800DC634, (u32) func_800DC958, (u32) func_800DCF48, (u32) func_800DD024,
-    (u32) func_800DC61C, (u32) func_800DD07C, (u32) func_800DD19C, (u32) func_800DD1C0,
-    (u32) func_800DD214, (u32) func_800DC61C, (u32) func_800DD410, (u32) func_800DC61C,
-    (u32) func_800DD56C, (u32) func_800DDC28, (u32) func_800DDDC4, (u32) func_800DE03C,
-    (u32) func_800DCEC8, (u32) func_800DD65C, (u32) func_800DD728, (u32) func_800DC628,
-    (u32) func_800DC628, (u32) func_800DE0D8, (u32) func_800DDB38, (u32) func_800DE1C4,
-    (u32) func_800DD998};
-u32 D_801230D0[25] = {
-    (u32) func_800DC740, (u32) func_800DCB58, (u32) func_800DC628, (u32) func_800DD024,
-    (u32) func_800DC61C, (u32) func_800DC628, (u32) func_800DD19C, (u32) func_800DD1C0,
-    (u32) func_800DD2E8, (u32) func_800DC61C, (u32) func_800DD4AC, (u32) func_800DC61C,
-    (u32) func_800DD56C, (u32) func_800DDC28, (u32) func_800DDF14, (u32) func_800DE03C,
-    (u32) func_800DCEC8, (u32) func_800DD65C, (u32) func_800DC628, (u32) func_800DC628,
-    (u32) func_800DC628, (u32) func_800DC628, (u32) func_800DC628, (u32) func_800DC628,
-    (u32) func_800DC628};
-u32 D_80123134[25] = {
-    (u32) func_800DC84C, (u32) func_800DCD10, (u32) func_800DC628, (u32) func_800DD024,
-    (u32) func_800DC61C, (u32) func_800DC628, (u32) func_800DD19C, (u32) func_800DD1C0,
-    (u32) func_800DD37C, (u32) func_800DC61C, (u32) func_800DD504, (u32) func_800DC61C,
-    (u32) func_800DD56C, (u32) func_800DDD14, (u32) func_800DDFA0, (u32) func_800DC628,
-    (u32) func_800DCEC8, (u32) func_800DD65C, (u32) func_800DC628, (u32) func_800DC628,
-    (u32) func_800DC628, (u32) func_800DC628, (u32) func_800DC628, (u32) func_800DC628,
-    (u32) func_800DC628};
-s32 D_80123198[6] = {(u32) &D_8012306C, (u32) &D_801230D0, (u32) &D_80123134, 0x0, 0x0, 0x0};
+Gfx D_80122DB0[3] = {{{0xE7000000, 0}}, {{0xE3000F00, 0}}, {{0xDF000000, 0}}};
+void* D_80122DC8[10] = {D_8011B9B0, D_8011E530, D_8011C830, D_8011F3B0, D_8011D6B0,
+    D_80120230, D_801210B0, D_80121F30, D_8011B9B0, D_8011E530};
+Gfx D_80122DF0[24] = {{{0xF5101000, 0x2014050}}, {{0xF2000000, 0x207C07C}}, {{0xF5101100, 0x3010441}},
+    {{0xF2000000, 0x303C03C}}, {{0xF5101104, 0x400C832}}, {{0xF2000000, 0x401C01C}},
+    {{0xF5101106, 0x5008C23}}, {{0xF2000000, 0x500C00C}}, {{0xF5101107, 0x6005014}},
+    {{0xF2000000, 0x6004004}}, {{0xE3000D01, 0}}, {{0xE3000F00, 0x10000}}, {{0xDF000000,
+    0}}, {{0xF5101000, 0x2000000}}, {{0xF2000000, 0x207C07C}}, {{0xF5101100, 0x3000401}},
+    {{0xF2000000, 0x303C03C}}, {{0xF5101104, 0x4000802}}, {{0xF2000000, 0x401C01C}},
+    {{0xF5101106, 0x5000C03}}, {{0xF2000000, 0x500C00C}}, {{0xF5101107, 0x6001004}},
+    {{0xF2000000, 0x6004004}}, {{0xDF000000, 0}}};
+Gfx D_80122EB0[24] = {{{0xF5480800, 0x2014050}}, {{0xF2000000, 0x207C07C}}, {{0xF5480880, 0x3010441}},
+    {{0xF2000000, 0x303C03C}}, {{0xF5480882, 0x400C832}}, {{0xF2000000, 0x401C01C}},
+    {{0xF54808A2, 0x5008C23}}, {{0xF2000000, 0x500C00C}}, {{0xF54808B2, 0x6005014}},
+    {{0xF2000000, 0x6004004}}, {{0xE3000D01, 0}}, {{0xE3000F00, 0x10000}}, {{0xDF000000,
+    0}}, {{0xF5480800, 0x2000000}}, {{0xF2000000, 0x207C07C}}, {{0xF5480880, 0x3000401}},
+    {{0xF2000000, 0x303C03C}}, {{0xF5480882, 0x4000802}}, {{0xF2000000, 0x401C01C}},
+    {{0xF54808A2, 0x5000C03}}, {{0xF2000000, 0x500C00C}}, {{0xF54808B2, 0x6001004}},
+    {{0xF2000000, 0x6004004}}, {{0xDF000000, 0}}};
+Gfx D_80122F70[24] = {{{0xF5400400, 0x2014050}}, {{0xF2000000, 0x207C07C}}, {{0xF5400440, 0x3010441}},
+    {{0xF2000000, 0x303C03C}}, {{0xF5400441, 0x400C832}}, {{0xF2000000, 0x401C01C}},
+    {{0xF5400451, 0x5008C23}}, {{0xF2000000, 0x500C00C}}, {{0xF5400459, 0x6005014}},
+    {{0xF2000000, 0x6004004}}, {{0xE3000D01, 0}}, {{0xE3000F00, 0x10000}}, {{0xDF000000,
+    0}}, {{0xF5400400, 0x2000000}}, {{0xF2000000, 0x207C07C}}, {{0xF5400440, 0x3000401}},
+    {{0xF2000000, 0x303C03C}}, {{0xF5400441, 0x4000802}}, {{0xF2000000, 0x401C01C}},
+    {{0xF5400451, 0x5000C03}}, {{0xF2000000, 0x500C00C}}, {{0xF5400459, 0x6001004}},
+    {{0xF2000000, 0x6004004}}, {{0xDF000000, 0}}};
+VtxModeEntry D_80123030[5] = {
+    {func_8010EF70, func_8010F070, func_8010F270},
+    {func_8010E2C4, func_8010E4C4, func_8010E7F4},
+    {func_8010EECC, NULL, NULL},
+    {func_8010F950, NULL, NULL},
+    {_trangler_entrypoint_0, NULL, NULL},
+};
+GeoCmdFunc D_8012306C[25] = {
+    func_800DC634, func_800DC958, func_800DCF48, func_800DD024,
+    func_800DC61C, func_800DD07C, func_800DD19C, func_800DD1C0,
+    func_800DD214, func_800DC61C, func_800DD410, func_800DC61C,
+    func_800DD56C, func_800DDC28, func_800DDDC4, func_800DE03C,
+    func_800DCEC8, func_800DD65C, func_800DD728, func_800DC628,
+    func_800DC628, func_800DE0D8, func_800DDB38, func_800DE1C4,
+    func_800DD998};
+GeoCmdFunc D_801230D0[25] = {
+    func_800DC740, func_800DCB58, func_800DC628, func_800DD024,
+    func_800DC61C, func_800DC628, func_800DD19C, func_800DD1C0,
+    func_800DD2E8, func_800DC61C, func_800DD4AC, func_800DC61C,
+    func_800DD56C, func_800DDC28, func_800DDF14, func_800DE03C,
+    func_800DCEC8, func_800DD65C, func_800DC628, func_800DC628,
+    func_800DC628, func_800DC628, func_800DC628, func_800DC628,
+    func_800DC628};
+GeoCmdFunc D_80123134[25] = {
+    func_800DC84C, func_800DCD10, func_800DC628, func_800DD024,
+    func_800DC61C, func_800DC628, func_800DD19C, func_800DD1C0,
+    func_800DD37C, func_800DC61C, func_800DD504, func_800DC61C,
+    func_800DD56C, func_800DDD14, func_800DDFA0, func_800DC628,
+    func_800DCEC8, func_800DD65C, func_800DC628, func_800DC628,
+    func_800DC628, func_800DC628, func_800DC628, func_800DC628,
+    func_800DC628};
+GeoCmdFunc* D_80123198[3] = {D_8012306C, D_801230D0, D_80123134};
+
+void func_800DC580(f32 dst[3], f32 src[3]) {
+    dst[0] = src[0] * D_8012C948.scale;
+    dst[1] = src[1] * D_8012C948.scale;
+    dst[2] = src[2] * D_8012C948.scale;
+}
+
+void func_800DC5BC(f32 dst[3], f32 src[3]) {
+    dst[0] = src[0] * D_8012C948.scale + D_8012C948.unk4[0];
+    dst[1] = src[1] * D_8012C948.scale + D_8012C948.unk4[1];
+    dst[2] = src[2] * D_8012C948.scale + D_8012C948.unk4[2];
+}
+
+void func_800DC61C(s32 arg0, s32 arg1) {
+}
+void func_800DC628(s32 arg0, s32 arg1) {
+}
+
+void func_800DC634(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmd0* cmd = (GeoCmd0*)data;
+    f32 transformed_pos[3];
+
+    if (cmd->branch_offset) {
+        func_800193C4(transformed_pos, cmd->position);
+        mlMtx_push_translation(transformed_pos[0], transformed_pos[1], transformed_pos[2]);
+        mlMtxRotYaw(D_8012CEA8[1]);
+        if (!cmd->do_pitch_rotate) {
+            mlMtxRotPitch(D_8012CEA8[0]);
+        }
+        mlMtxScale(D_8012C948.scale);
+        mlMtxTranslate(-cmd->position[0], -cmd->position[1], -cmd->position[2]);
+        mlMtxApply(gfx->mtx);
+        gSPMatrix(gfx->gfx++, gfx->mtx++, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        mlMtxPop();
+        gSPPopMatrix(gfx->gfx++, G_MTX_MODELVIEW);
+    }
+}
+
+void func_800DC740(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmd0* cmd = (GeoCmd0*)data;
+    f32 transformed_pos[3];
+
+    if (cmd->branch_offset) {
+        func_800DC580(transformed_pos, cmd->position);
+        mlMtx_push_translation(transformed_pos[0], transformed_pos[1], transformed_pos[2]);
+        mlMtxRotYaw(D_8012CEA8[1]);
+        if (!cmd->do_pitch_rotate) {
+            mlMtxRotPitch(D_8012CEA8[0]);
+        }
+        mlMtxScale(D_8012C948.scale);
+        mlMtxTranslate(-cmd->position[0], -cmd->position[1], -cmd->position[2]);
+        mlMtxApply(gfx->mtx);
+        gSPMatrix(gfx->gfx++, gfx->mtx++, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        mlMtxPop();
+        gSPPopMatrix(gfx->gfx++, G_MTX_MODELVIEW);
+    }
+}
+
+void func_800DC84C(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmd0* cmd = (GeoCmd0*)data;
+    f32 transformed_pos[3];
+
+    if (cmd->branch_offset) {
+        func_800DC5BC(transformed_pos, cmd->position);
+        mlMtx_push_translation(transformed_pos[0], transformed_pos[1], transformed_pos[2]);
+        mlMtxRotYaw(D_8012CEA8[1]);
+        if (!cmd->do_pitch_rotate) {
+            mlMtxRotPitch(D_8012CEA8[0]);
+        }
+        mlMtxScale(D_8012C948.scale);
+        mlMtxTranslate(-cmd->position[0], -cmd->position[1], -cmd->position[2]);
+        mlMtxApply(gfx->mtx);
+        gSPMatrix(gfx->gfx++, gfx->mtx++, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        mlMtxPop();
+        gSPPopMatrix(gfx->gfx++, G_MTX_MODELVIEW);
+    }
+}
+
+void func_800DC958(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdSort* cmd = (GeoCmdSort*)data;
+    f32 dot_prod;
+    GeoCmd* sub;
+
+    if (cmd->flags & 2) {
+        func_80019AA0(&D_8012CE58, func_800ADE2C(D_8012C948.anim_mtx_list, cmd->anim_mtx_id));
+    }
+    func_800193C4(D_8012CEE0, cmd->point_1);
+    func_800193C4(D_8012CEF0, cmd->point_2);
+    if (cmd->flags & 2) {
+        mlMtxPop();
+    }
+    ml_getdiff_vec3f(D_8012CED0, D_8012CEF0, D_8012CEE0);
+    ml_vec3f_subtract(D_8012CEE0, D_8012CE98);
+    dot_prod = D_8012CED0[0] * D_8012CEE0[0] + D_8012CED0[1] * D_8012CEE0[1] + D_8012CED0[2] * D_8012CEE0[2];
+    dot_prod = -dot_prod;
+    if (cmd->flags & 1) {
+        if ((dot_prod >= 0.0f) && cmd->branch_offset_2) {
+            sub = (GeoCmd*)((u8*)cmd + cmd->branch_offset_2);
+            D_8012CEC8 = dot_prod;
+            func_800DE2A4(gfx, sub);
+        } else {
+            D_8012CEC8 = dot_prod;
+            if ((dot_prod < 0.0f) && cmd->branch_offset_1) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+            }
+        }
+    } else {
+        D_8012CEC8 = dot_prod;
+        if (dot_prod >= 0.0f) {
+            if (cmd->branch_offset_1) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+            }
+            if (cmd->branch_offset_2) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
+            }
+        } else {
+            if (cmd->branch_offset_2) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
+            }
+            if (cmd->branch_offset_1) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+            }
+        }
+    }
+}
+
+void func_800DCB58(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdSort* cmd = (GeoCmdSort*)data;
+    f32 dot_prod;
+    GeoCmd* sub;
+
+    func_800DC580(D_8012CF10, cmd->point_1);
+    func_800DC580(D_8012CF20, cmd->point_2);
+    ml_getdiff_vec3f(D_8012CF00, D_8012CF20, D_8012CF10);
+    ml_vec3f_subtract(D_8012CF10, D_8012CE98);
+    dot_prod = D_8012CF00[0] * D_8012CF10[0] + D_8012CF00[1] * D_8012CF10[1] + D_8012CF00[2] * D_8012CF10[2];
+    dot_prod = -dot_prod;
+    if (cmd->flags & 1) {
+        if ((dot_prod >= 0.0f) && cmd->branch_offset_2) {
+            sub = (GeoCmd*)((u8*)cmd + cmd->branch_offset_2);
+            D_8012CEFC = dot_prod;
+            func_800DE2A4(gfx, sub);
+        } else {
+            D_8012CEFC = dot_prod;
+            if ((dot_prod < 0.0f) && cmd->branch_offset_1) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+            }
+        }
+    } else {
+        D_8012CEFC = dot_prod;
+        if (dot_prod >= 0.0f) {
+            if (cmd->branch_offset_1) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+            }
+            if (cmd->branch_offset_2) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
+            }
+        } else {
+            if (cmd->branch_offset_2) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
+            }
+            if (cmd->branch_offset_1) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+            }
+        }
+    }
+}
+
+void func_800DCD10(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdSort* cmd = (GeoCmdSort*)data;
+    f32 dot_prod;
+    GeoCmd* sub;
+
+    func_800DC5BC(D_8012CF40, cmd->point_1);
+    func_800DC5BC(D_8012CF50, cmd->point_2);
+    ml_getdiff_vec3f(D_8012CF30, D_8012CF50, D_8012CF40);
+    ml_vec3f_subtract(D_8012CF40, D_8012CE98);
+    dot_prod = D_8012CF30[0] * D_8012CF40[0] + D_8012CF30[1] * D_8012CF40[1] + D_8012CF30[2] * D_8012CF40[2];
+    dot_prod = -dot_prod;
+    if (cmd->flags & 1) {
+        if ((dot_prod >= 0.0f) && cmd->branch_offset_2) {
+            sub = (GeoCmd*)((u8*)cmd + cmd->branch_offset_2);
+            D_8012CF2C = dot_prod;
+            func_800DE2A4(gfx, sub);
+        } else {
+            D_8012CF2C = dot_prod;
+            if ((dot_prod < 0.0f) && cmd->branch_offset_1) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+            }
+        }
+    } else {
+        D_8012CF2C = dot_prod;
+        if (dot_prod >= 0.0f) {
+            if (cmd->branch_offset_1) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+            }
+            if (cmd->branch_offset_2) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
+            }
+        } else {
+            if (cmd->branch_offset_2) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_2));
+            }
+            if (cmd->branch_offset_1) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset_1));
+            }
+        }
+    }
+}
+
+void func_800DCEC8(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdTexWrap* cmd = (GeoCmdTexWrap*)data;
+
+    switch (cmd->mode) {
+        case 1:
+            gSPDisplayList(gfx->gfx++, OS_K0_TO_PHYSICAL(D_8012C820 + 13));
+            break;
+        case 2:
+            gSPDisplayList(gfx->gfx++, OS_K0_TO_PHYSICAL(D_8012C820));
+            break;
+    }
+}
+
+void func_800DCF48(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdBone* cmd = (GeoCmdBone*)data;
+    if (D_8012C948.anim_mtx_list) {
+        func_80019AA0(&D_8012CE58, func_800ADE2C(D_8012C948.anim_mtx_list, cmd->anim_mtx_id));
+        mlMtxApply(gfx->mtx);
+        gSPMatrix(gfx->gfx++, gfx->mtx++, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    }
+    if (cmd->branch_offset) {
+        func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+    }
+    if (D_8012C948.anim_mtx_list) {
+        mlMtxPop();
+        gSPPopMatrix(gfx->gfx++, G_MTX_MODELVIEW);
+    }
+}
+
+void func_800DD024(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdLoadDL* cmd = (GeoCmdLoadDL*)data;
+    Gfx* gfx_sub_list;
+
+    gfx_sub_list = &D_8012C948.gfx_list->list[cmd->gfx_index];
+    gSPDisplayList(gfx->gfx++, osVirtualToPhysical(gfx_sub_list));
+}
+
+void func_800DD07C(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdSkinning* cmd = (GeoCmdSkinning*)data;
+    s32 i;
+    Gfx* g;
+
+    g = gfx->gfx;
+    gSPDisplayList(g++, osVirtualToPhysical(D_8012C948.gfx_list->list + cmd->gfx_index[0]));
+    mlMtxApply(gfx->mtx);
+    for (i = 1; cmd->gfx_index[i] != 0; i++) {
+        gSPMatrix(g++, gfx->mtx, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        gSPDisplayList(g++, osVirtualToPhysical(D_8012C948.gfx_list->list + cmd->gfx_index[i]));
+    }
+    gfx->gfx = g;
+    gfx->mtx++;
+}
+
+void func_800DD19C(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdCall* cmd = (GeoCmdCall*)data;
+
+    func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+}
+
+void func_800DD1C0(GraphicsBuffers* gfx, GeoCmd* data) {
+    gSPDisplayList(gfx->gfx++, osVirtualToPhysical(&D_8012C948.gfx_list->list[((GeoCmdLoadDL2*)data)->gfx_index]));
+}
+
+void func_800DD214(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdLod* cmd = (GeoCmdLod*)data;
+    f32 dist;
+
+    if (cmd->branch_offset) {
+        if (D_8012CA38[0] != 0) {
+            D_8012CA38[1]++;
+            if (D_8012CA38[0] == D_8012CA38[1]) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+            }
+        } else {
+            func_800193C4(D_8012CF60, cmd->position);
+            dist = ml_vec3f_distance_sq(D_8012CF60, D_8012CE98);
+            if ((cmd->min * cmd->min < dist) && (dist <= cmd->max * cmd->max)) {
+                func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+            }
+        }
+    }
+}
+
+void func_800DD2E8(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdLod* cmd = (GeoCmdLod*)data;
+    f32 dist;
+
+    if (cmd->branch_offset) {
+        func_800DC580(D_8012CF70, cmd->position);
+        dist = ml_vec3f_distance_sq(D_8012CF70, D_8012CE98);
+        if ((cmd->min * cmd->min < dist) && (dist <= cmd->max * cmd->max)) {
+            func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        }
+    }
+}
+
+void func_800DD37C(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdLod* cmd = (GeoCmdLod*)data;
+    f32 dist;
+
+    if (cmd->branch_offset) {
+        func_800DC5BC(D_8012CF80, cmd->position);
+        dist = ml_vec3f_distance_sq(D_8012CF80, D_8012CE98);
+        if ((cmd->min * cmd->min < dist) && (dist <= cmd->max * cmd->max)) {
+            func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        }
+    }
+}
+
+void func_800DD410(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdRefPoint* cmd = (GeoCmdRefPoint*)data;
+    f32 transformed_point[3];
+
+    if (D_8012C844) {
+        if (D_8012C948.anim_mtx_list) {
+            func_80019AA0(&D_8012CE58, func_800ADE2C(D_8012C948.anim_mtx_list, cmd->anim_mtx_id));
+            func_800193C4(transformed_point, cmd->point);
+            mlMtxPop();
+        } else {
+            func_800193C4(transformed_point, cmd->point);
+        }
+        func_800DC028(D_8012C844, cmd->index, transformed_point);
+    }
+}
+
+void func_800DD4AC(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdRefPoint* cmd = (GeoCmdRefPoint*)data;
+    f32 scaled_point[3];
+
+    if (D_8012C844) {
+        ml_getScaledVec3f(scaled_point, cmd->point, D_8012C948.scale);
+        func_800DC028(D_8012C844, cmd->index, scaled_point);
+    }
+}
+
+void func_800DD504(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdRefPoint* cmd = (GeoCmdRefPoint*)data;
+    f32 scaled_point[3];
+
+    if (D_8012C844) {
+        ml_getScaledVec3f(scaled_point, cmd->point, D_8012C948.scale);
+        ml_vec3f_add(scaled_point, D_8012C948.unk4);
+        func_800DC028(D_8012C844, cmd->index, scaled_point);
+    }
+}
+
+void func_800DD56C(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdSelector* cmd = (GeoCmdSelector*)data;
+    s32 sub_cmd_addr;
+    s32 selection;
+    s32 i;
+    s32 mask;
+    s32* offset;
+
+    selection = D_8012C850[cmd->index];
+
+    if (cmd->index == 0)
+        return;
+
+    if (selection == 0)
+        return;
+
+    if (selection > 0) {
+        if (selection <= cmd->branch_offset_count) {
+            offset = cmd->branch_offsets;
+            sub_cmd_addr = (s32)cmd;
+            sub_cmd_addr += *(s32*)(offset + (selection - 1));
+            func_800DE2A4(gfx, (GeoCmd*)sub_cmd_addr);
+        }
+    } else {
+        mask = -selection;
+        offset = cmd->branch_offsets;
+        for (i = 0; i < cmd->branch_offset_count; i++) {
+            if (mask & 1) {
+                sub_cmd_addr = (s32)cmd;
+                sub_cmd_addr += *offset;
+                func_800DE2A4(gfx, (GeoCmd*)sub_cmd_addr);
+            }
+            mask >>= 1;
+            offset++;
+        }
+    }
+}
+
+void func_800DD65C(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmd11* cmd = (GeoCmd11*)data;
+    s32 vtx_index;
+    MtxF* mtx;
+    Gfx* gfx_sub_list;
+    s32 index;
+
+    vtx_index = cmd->unkA;
+    mtx = mlMtx_get_stack_pointer();
+    if (cmd->unkE != 0) {
+        index = vtx_index;
+        if (cmd->unkE & 1) {
+            func_8010F070(mtx, &index, cmd->unkC);
+        }
+    }
+    if (D_8012CEC4 != NULL) {
+        D_8012CEC4(mtx, &vtx_index, cmd->unkC);
+    }
+    gfx_sub_list = &D_8012C948.gfx_list->list[cmd->gfx_index];
+    gSPDisplayList(gfx->gfx++, osVirtualToPhysical(gfx_sub_list));
+}
+
+void func_800DD728(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmd12* cmd = (GeoCmd12*)data;
+    s32 i;
+    s32 vtx_index;
+    s32 index;
+    MtxF* mtx;
+    MtxF* prev_mtx;
+
+    index = vtx_index = cmd->unk2C;
+    mtx = mlMtx_get_stack_pointer();
+    prev_mtx = func_80018BB4();
+    mlMtxApply(gfx->mtx);
+    if (cmd->unk2E != 0 && (cmd->unk2E & 1)) {
+        if (cmd->unk20[0] != 0) {
+            func_8010F070(mtx, &index, cmd->unk20[0]);
+        }
+        if (cmd->unk14[0] != 0) {
+            func_8010F070(prev_mtx, &index, cmd->unk14[0]);
+        }
+    }
+    if (D_8012CEC4 != NULL) {
+        if (cmd->unk20[0] != 0) {
+            D_8012CEC4(mtx, &vtx_index, cmd->unk20[0]);
+        }
+        if (cmd->unk14[0] != 0) {
+            D_8012CEC4(prev_mtx, &vtx_index, cmd->unk14[0]);
+        }
+    }
+    gSPDisplayList(gfx->gfx++, osVirtualToPhysical(D_8012C948.gfx_list->list + cmd->gfx_index[0]));
+    for (i = 1; cmd->gfx_index[i] != 0; i++) {
+        if (cmd->unk2E != 0 && (cmd->unk2E & 1)) {
+            if (cmd->unk20[i] != 0) {
+                func_8010F070(mtx, &index, cmd->unk20[i]);
+            }
+            if (cmd->unk14[i] != 0) {
+                func_8010F070(prev_mtx, &index, cmd->unk14[i]);
+            }
+        }
+        if (D_8012CEC4 != NULL) {
+            if (cmd->unk20[i] != 0) {
+                D_8012CEC4(mtx, &vtx_index, cmd->unk20[i]);
+            }
+            if (cmd->unk14[i] != 0) {
+                D_8012CEC4(prev_mtx, &vtx_index, cmd->unk14[i]);
+            }
+        }
+        gSPMatrix(gfx->gfx++, gfx->mtx, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        gSPDisplayList(gfx->gfx++, osVirtualToPhysical(D_8012C948.gfx_list->list + cmd->gfx_index[i]));
+    }
+    gfx->mtx++;
+}
+
+void func_800DD998(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmd12* cmd = (GeoCmd12*)data;
+    s32 i;
+    s32 vtx_index;
+    s32 index;
+    MtxF* mtx;
+    MtxF* prev_mtx;
+
+    index = vtx_index = cmd->unk2C;
+    mtx = mlMtx_get_stack_pointer();
+    prev_mtx = func_80018BB4();
+    mlMtxApply(gfx->mtx);
+    i = 0;
+    do {
+        if (cmd->unk2E != 0 && (cmd->unk2E & 1)) {
+            if (cmd->unk20[i] != 0) {
+                func_8010F070(mtx, &index, cmd->unk20[i]);
+            }
+            if (cmd->unk14[i] != 0) {
+                func_8010F070(prev_mtx, &index, cmd->unk14[i]);
+            }
+        }
+        if (D_8012CEC4 != NULL) {
+            if (cmd->unk20[i] != 0) {
+                D_8012CEC4(mtx, &vtx_index, cmd->unk20[i]);
+            }
+            if (cmd->unk14[i] != 0) {
+                D_8012CEC4(prev_mtx, &vtx_index, cmd->unk14[i]);
+            }
+        }
+        gSPDisplayList(gfx->gfx++, osVirtualToPhysical(D_8012C948.gfx_list->list + cmd->gfx_index[i]));
+        gSPMatrix(gfx->gfx++, gfx->mtx, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        i++;
+    } while (cmd->gfx_index[i] != 0);
+    gfx->mtx++;
+}
+
+void func_800DDB38(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdSkinning* cmd = (GeoCmdSkinning*)data;
+    s32 i;
+
+    mlMtxApply(gfx->mtx);
+    i = 0;
+    do {
+        gSPDisplayList(gfx->gfx++, osVirtualToPhysical(D_8012C948.gfx_list->list + cmd->gfx_index[i]));
+        gSPMatrix(gfx->gfx++, gfx->mtx, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        i++;
+    } while (cmd->gfx_index[i] != 0);
+    gfx->mtx++;
+}
+
+void func_800DDC28(GraphicsBuffers* gfx, GeoCmd* data) {
+    f32 scaled_min[3], scaled_max[3];
+    s32 i;
+    GeoCmdDrawDist* cmd = (GeoCmdDrawDist*)data;
+
+    if (cmd->branch_offset) {
+        for (i = 0; i < 3; i++) {
+            scaled_min[i] = cmd->min[i] * D_8012C948.scale;
+            scaled_max[i] = cmd->max[i] * D_8012C948.scale;
+        }
+        if (func_800E3D0C(scaled_min, scaled_max)) {
+            func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        }
+    }
+}
+
+void func_800DDD14(GraphicsBuffers* gfx, GeoCmd* data) {
+    f32 scaled_min[3], scaled_max[3];
+    GeoCmdDrawDist* cmd = (GeoCmdDrawDist*)data;
+
+    if (cmd->branch_offset) {
+        ml_vec3s_to_vec3f(scaled_min, cmd->min);
+        ml_vec3s_to_vec3f(scaled_max, cmd->max);
+        ml_vec3f_apply_scale(scaled_min, D_8012C948.scale);
+        ml_vec3f_apply_scale(scaled_max, D_8012C948.scale);
+        ml_vec3f_add(scaled_min, D_8012C948.unk4);
+        ml_vec3f_add(scaled_max, D_8012C948.unk4);
+        if (func_800E3D0C(scaled_min, scaled_max)) {
+            func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        }
+    }
+}
+
+void func_800DDDC4(GraphicsBuffers* gfx, GeoCmd* data) {
+    f32 pos_scaled[3];
+    f32 dist_scaled;
+    GeoCmdE* cmd = (GeoCmdE*)data;
+
+    if (cmd->anim_mtx_id == -1) {
+        ml_vec3s_to_vec3f(pos_scaled, cmd->position);
+        ml_vec3f_apply_scale(pos_scaled, D_8012C948.scale);
+        dist_scaled = cmd->distance * D_8012C948.scale;
+        if (func_800E3E8C(pos_scaled, dist_scaled) && cmd->branch_offset) {
+            func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        }
+    } else {
+        ml_vec3s_to_vec3f(pos_scaled, cmd->position);
+        dist_scaled = cmd->distance * D_8012C948.scale;
+        if (D_8012C948.anim_mtx_list) {
+            func_80019AA0(&D_8012CE58, func_800ADE2C(D_8012C948.anim_mtx_list, cmd->anim_mtx_id));
+            func_80019224(pos_scaled, pos_scaled);
+            mlMtxPop();
+        } else {
+            func_80019224(pos_scaled, pos_scaled);
+        }
+        if (func_800E3E8C(pos_scaled, dist_scaled) && cmd->branch_offset) {
+            func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+        }
+    }
+}
+
+void func_800DDF14(GraphicsBuffers* gfx, GeoCmd* data) {
+    f32 pos_scaled[3];
+    f32 dist_scaled;
+    GeoCmdE* cmd = (GeoCmdE*)data;
+
+    ml_vec3s_to_vec3f(pos_scaled, cmd->position);
+    ml_vec3f_apply_scale(pos_scaled, D_8012C948.scale);
+    dist_scaled = cmd->distance * D_8012C948.scale;
+    if (func_800E3E8C(pos_scaled, dist_scaled) && cmd->branch_offset) {
+        func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+    }
+}
+
+void func_800DDFA0(GraphicsBuffers* gfx, GeoCmd* data) {
+    f32 pos_scaled[3];
+    f32 dist_scaled;
+    GeoCmdE* cmd = (GeoCmdE*)data;
+
+    ml_vec3s_to_vec3f(pos_scaled, cmd->position);
+    ml_vec3f_apply_scale(pos_scaled, D_8012C948.scale);
+    ml_vec3f_add(pos_scaled, D_8012C948.unk4);
+    dist_scaled = cmd->distance * D_8012C948.scale;
+    if (func_800E3E8C(pos_scaled, dist_scaled) && cmd->branch_offset) {
+        func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+    }
+}
+
+void func_800DE03C(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmdCamera* cmd = (GeoCmdCamera*)data;
+    s32 found;
+
+    found = _dbzone_entrypoint_0(D_8012C948.unk28, cmd->id_list, cmd->count);
+    if ((!found && (cmd->flags & 1)) || (found && (cmd->flags & 2))) {
+        if (D_8012C848 != NULL && cmd->unkC) {
+            _glzone_entrypoint_3(D_8012C848, cmd->unkC);
+        }
+        func_800DE2A4(gfx, (GeoCmd*)((u8*)cmd + cmd->branch_offset));
+    }
+}
+
+void func_800DE0D8(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmd15* cmd = (GeoCmd15*)data;
+    s32 vtx_index;
+    s32 i;
+
+    vtx_index = cmd->unkA;
+    if (D_8012CEC4 != NULL) {
+        for (i = 0; i < cmd->count; i++) {
+            func_80019AA0(&D_8012CE58, func_800ADE2C(D_8012C948.anim_mtx_list, cmd->entries[i].anim_mtx_id));
+            D_8012CEC4(mlMtx_get_stack_pointer(), &vtx_index, cmd->entries[i].unk2);
+            mlMtxPop();
+        }
+    }
+}
+
+void func_800DE1C4(GraphicsBuffers* gfx, GeoCmd* data) {
+    GeoCmd17* cmd = (GeoCmd17*)data;
+    s32 vtx_index;
+    MtxF* mtx;
+    MtxF* prev_mtx;
+    s32 index;
+
+    vtx_index = cmd->unk8;
+    mtx = mlMtx_get_stack_pointer();
+    prev_mtx = func_80018BB4();
+    if (cmd->unkE != 0) {
+        index = vtx_index;
+        if (cmd->unkE & 1) {
+            if (cmd->unkA != 0) {
+                func_8010F070(mtx, &index, cmd->unkA);
+            }
+            if (cmd->unkC != 0) {
+                func_8010F070(prev_mtx, &index, cmd->unkC);
+            }
+        }
+    }
+    if (D_8012CEC4 != NULL) {
+        if (cmd->unkA != 0) {
+            D_8012CEC4(mtx, &vtx_index, cmd->unkA);
+        }
+        if (cmd->unkC != 0) {
+            D_8012CEC4(prev_mtx, &vtx_index, cmd->unkC);
+        }
+    }
+}
+
+void func_800DE2A4(GraphicsBuffers* gfx, GeoCmd* cmd) {
+    while (TRUE) {
+        D_8012CF8C[cmd->cmd](gfx, cmd);
+        if (cmd->next_offset == 0)
+            return;
+        cmd = (GeoCmd*)((u8*)cmd + cmd->next_offset);
+    }
+}
+
+void func_800DE318(void) {
+    D_8012C824 = 0;
+    D_8012C82C = 30000.0f;
+    D_8012C828 = TRUE;
+    D_8012C830 = 1.0f;
+    D_8012C834 = FALSE;
+    D_8012C838 = 0;
+    D_8012C83C = 0;
+    D_8012C844 = NULL;
+    D_8012C848 = NULL;
+    D_8012C948.gfx_list = NULL;
+    D_8012C948.anim_mtx_list = NULL;
+    D_8012C948.unk14 = NULL;
+    D_8012C948.unk24 = 0;
+    D_8012C948.unk1C = NULL;
+    D_8012C948.unk28 = NULL;
+    D_8012C948.unk30 = NULL;
+    D_8012C948.unk34 = NULL;
+    D_8012C948.unk2C = 0;
+    D_8012C948.unk38 = NULL;
+    D_8012C9A8.pre_draw = NULL;
+    D_8012C9A8.post_draw = NULL;
+    D_8012C9B8.unk0 = 0;
+    D_8012CA18.unk0 = 0;
+    D_8012CA28 = 0;
+    D_8012CA38[0] = D_8012CA38[1] = 0;
+    D_8012CF8C = D_80123198[0];
+    func_800DF744(1, 1);
+    func_800DF744(2, 0);
+    D_8012C988.unk0[0] = D_8012C988.unk0[1] = D_8012C988.unk0[2] = D_8012C988.unk0[3] = 0;
+    D_8012C988.unk10[0] = D_8012C988.unk10[1] = D_8012C988.unk10[2] = D_8012C988.unk10[3] = 0xFF;
+}
+
+// modelRender_draw?
+void* func_800DE448(f32* position, f32* arg1, f32 scale, f32* arg3, s32 arg4) {
+    return func_800DE498(graphics_getGraphicsBuffer(), position, arg1, scale, arg3, arg4);
+}
+
+// the real modelRender_draw?
+void* func_800DE498(GraphicsBuffers* gfx, f32* position, f32* rotation, f32 scale, f32* arg4, ModelBin* model) {
+    f32 camera_focus[3];
+    f32 object_position[3];
+    f32 distance;
+    f32 local_norm;
+    f32 global_norm;
+    ModelRenderVtxList* verts;
+    Gfx* g;
+    f32 fade_start;
+    s32 alpha;
+    s32 pad[2];
+
+    D_8012C940 = 0;
+    func_800E39A8(D_8012CE98, D_8012CEA8);
+    if (position != NULL) {
+        ml_vec3f_copy(object_position, position);
+    } else {
+        ml_vec3f_clear(object_position);
+    }
+    ml_getdiff_vec3f(camera_focus, object_position, D_8012CE98);
+    if ((mlAbsF(camera_focus[0]) > 30000.0f) || (mlAbsF(camera_focus[1]) > 30000.0f) || (mlAbsF(camera_focus[2]) > 30000.0f)) {
+        func_800DE318();
+        return NULL;
+    }
+
+    if (model != NULL) {
+        verts = (D_8012C948.unk1C != NULL) ? D_8012C948.unk1C : (ModelRenderVtxList*)((u8*)model + model->unk10);
+        global_norm = verts->unk14;
+        local_norm = verts->unk12;
+    } else {
+        global_norm = D_8012CA18.unk8;
+        local_norm = D_8012CA18.unk4;
+    }
+    distance = ml_vec3f_magnitude(camera_focus);
+    if ((4000.0f <= distance) && (D_8012C82C == 30000.0f) && (local_norm * scale * D_8012C830 * 50.0f < D_8012C82C)) {
+        D_8012C82C = local_norm * scale * D_8012C830 * 50.0f;
+    }
+    D_8012C82C *= func_800E42C0();
+    if (D_8012C82C <= distance) {
+        func_800DE318();
+        return NULL;
+    }
+
+    D_8012C940 = (D_8012C828) ? func_800E3E8C(object_position, global_norm * scale) : TRUE;
+    if (!D_8012C940) {
+        func_800DE318();
+        return NULL;
+    }
+
+    if (D_8012C9A8.pre_draw != NULL) {
+        D_8012C9A8.pre_draw(D_8012C9A8.pre_draw_arg);
+    }
+    if (model == NULL) {
+        model = asset_load(D_8012CA18.unk0);
+        if (model == NULL) {
+            func_800DE318();
+            return NULL;
+        }
+    }
+    if (D_8012C948.gfx_list == NULL) {
+        D_8012C948.gfx_list = (GfxList*)((u8*)model + model->unkC);
+    }
+    if (D_8012C948.unk14 == NULL) {
+        D_8012C948.unk14 = (ModelRenderTexList*)((u8*)model + model->unk8);
+    }
+    if (D_8012C948.unk1C == NULL) {
+        D_8012C948.unk1C = (ModelRenderVtxList*)((u8*)model + model->unk10);
+    }
+    D_8012C948.unk28 = (model->unk20 == 0) ? NULL : (DbZone*)((u8*)model + model->unk20);
+    if (D_8012C948.unk30 == NULL) {
+        D_8012C948.unk30 = (model->unk38 == 0) ? NULL : (u8*)model + model->unk38;
+    }
+
+    if (D_8012C834) {
+        fade_start = D_8012C82C - 700.0f;
+        if (fade_start < distance) {
+            alpha = (s32)((1.0f - (distance - fade_start) / 700.0f) * 256.0f);
+            D_8012C988.unk10[3] = (D_8012C988.unk10[3] * alpha) / 256;
+        }
+    }
+
+    g = gfx->gfx;
+    gSPSegment(g++, 0x01, osVirtualToPhysical(&D_8012C948.unk1C->vtx));
+    gSPSegment(g++, 0x02, osVirtualToPhysical(&D_8012C948.unk14->entries[D_8012C948.unk14->count]));
+
+    if (D_8012C948.unk24 != 0) {
+        s32 i;
+        s32 texture_offset;
+
+        for (i = 0; i < 7; i++) {
+            if (func_800DB9FC(D_8012C948.unk24, i, &texture_offset)) {
+                gSPSegment(g++, 15 - i, osVirtualToPhysical((u8*)&D_8012C948.unk14->entries[D_8012C948.unk14->count] + texture_offset));
+            }
+        }
+    }
+
+    if (D_8012C988.unk0[3] != 0 && D_8012C83C != 3) {
+        D_8012C988.unk10[3] = D_8012C988.unk10[3] + (D_8012C988.unk0[3] * (0xFF - D_8012C988.unk10[3])) / 0xFF;
+        D_8012C988.unk0[3] = 0;
+    }
+    gDPPipeSync(g++);
+    gDPPipelineMode(g++, G_PM_1PRIMITIVE);
+    gDPSetCycleType(g++, G_CYC_2CYCLE);
+    gDPSetBlendColor(g++, 0x00, 0x00, 0x00, 0x80);
+    gDPSetPrimColor(g++, 0, 0, D_8012C988.unk0[0], D_8012C988.unk0[1], D_8012C988.unk0[2], D_8012C988.unk0[3]);
+    gDPSetEnvColor(g++, D_8012C988.unk10[0], D_8012C988.unk10[1], D_8012C988.unk10[2], D_8012C988.unk10[3]);
+
+    if (D_8012CA28 != 0) {
+        gSPSetGeometryMode(g++, G_ZBUFFER);
+    } else {
+        gSPClearGeometryMode(g++, G_ZBUFFER);
+    }
+
+    if (D_8012C988.unk10[3] == 0xFF) {
+        gSPSegment(g++, 0x03, osVirtualToPhysical(D_80122DC8[D_8012CA28 * 2]));
+    } else {
+        gSPSegment(g++, 0x03, osVirtualToPhysical(D_80122DC8[D_8012CA28 * 2 + 1]));
+    }
+
+    if (model->unkA & 2) {
+        D_8012C820 = D_80122DF0;
+    } else if (model->unkA & 0x80) {
+        D_8012C820 = D_80122EB0;
+    } else if (model->unkA & 0x100) {
+        D_8012C820 = D_80122F70;
+    } else {
+        D_8012C820 = NULL;
+    }
+    if (D_8012C820 != NULL) {
+        gSPDisplayList(g++, OS_K0_TO_PHYSICAL(D_8012C820));
+    }
+
+    if (model->unkA & 4) {
+        if (0.0f == camera_focus[2]) {
+            camera_focus[2] = -0.1f;
+        }
+        func_80013C80(gfx->mtx, D_8012CA40.cur_lookat,
+            D_8012CA40.unk408[0], D_8012CA40.unk408[1], D_8012CA40.unk408[2],
+            camera_focus[0], camera_focus[1], camera_focus[2],
+            0.0f, 1.0f, 0.0f);
+        gSPLookAt(g++, D_8012CA40.cur_lookat);
+        osWritebackDCache(D_8012CA40.cur_lookat, sizeof(LookAt));
+        if (++D_8012CA40.cur_lookat == D_8012CA40.lookat_buffer_end) {
+            D_8012CA40.cur_lookat = D_8012CA40.lookat_buffer;
+        }
+    }
+
+    if (model->unkA & 0x20) {
+        func_800D2C54(&g);
+    }
+
+    if (D_8012C948.anim_mtx_list != NULL && model->unk18 == 0) {
+        D_8012C948.anim_mtx_list = NULL;
+    } else if (D_8012C948.anim_mtx_list == NULL && model->unk18 != 0) {
+        if (D_8012C824 == 0) {
+            func_800ADCD0(&D_8012C840, func_800B27E0(model));
+        } else {
+            func_800AE160(&D_8012C840, func_800B27E0(model), (BoneTransformList*)D_8012C824);
+        }
+        D_8012C948.anim_mtx_list = D_8012C840;
+    }
+
+    if (D_8012C948.unk28 != NULL) {
+        _dbzone_entrypoint_1(D_8012C948.unk28, D_8012CE98, scale, object_position);
+        if (D_8012C848 != NULL) {
+            _glzone_entrypoint_2(D_8012C848);
+        }
+    }
+
+    if (model->unk28 != 0 && D_8012C948.anim_mtx_list != NULL) {
+        D_8012C948.unk34 = (u8*)model + model->unk28;
+        if (D_8012C948.unk30 != NULL && D_8012C838 == 1 && D_8012CA08.unk9 != 2 && D_8012CA08.unk9 != 3) {
+            _dbanim_entrypoint_1(D_8012C948.unk34, D_8012C948.unk1C, D_8012C948.anim_mtx_list, D_8012C948.unk30);
+        } else {
+            _dbanim_entrypoint_0(D_8012C948.unk34, D_8012C948.unk1C, D_8012C948.anim_mtx_list);
+        }
+    }
+
+    func_80019CD4();
+    func_80019750(object_position, rotation, scale, arg4);
+    switch (D_8012C9B8.unk0) {
+        case 1:
+            mlMtxRotatePYR(D_8012C9B8.unk4[0], D_8012C9B8.unk4[1], D_8012C9B8.unk4[2]);
+            break;
+        case 2:
+            mlMtxScale_xyz(D_8012C9B8.unk4[0], D_8012C9B8.unk4[1], D_8012C9B8.unk4[2]);
+            break;
+        case 3:
+            func_80018C50(&D_8012C9B8.unk10);
+            break;
+    }
+    mlMtxGet(&D_8012CE58);
+    mlMtxApply(gfx->mtx);
+
+    if (model->unkA & 0x40) {
+        gSPMatrix(g++, OS_K0_TO_PHYSICAL(gfx->mtx++), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
+        if (D_8012C948.unk38 == NULL) {
+            Mtx* mtx = gfx->mtx;
+
+            func_800AE598(D_8012C948.anim_mtx_list, &gfx->mtx);
+            D_8012C948.unk38 = mtx + 1;
+        }
+        gSPSegment(g++, 0x05, osVirtualToPhysical(D_8012C948.unk38));
+        if (D_8012C820 != NULL) {
+            gSPSegment(g++, 0x06, osVirtualToPhysical(D_8012C820));
+        }
+    } else {
+        gSPMatrix(g++, gfx->mtx++, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    }
+
+    D_8012C948.unk4 = object_position;
+    D_8012C948.unk8 = rotation;
+    D_8012C948.scale = scale;
+    D_8012C948.unkC = arg4;
+    if (D_8012C9B8.unk0 == 1) {
+        D_8012C948.unk10 = D_8012C9B8.unk4;
+    } else {
+        D_8012C948.unk10 = NULL;
+    }
+    if (rotation != NULL) {
+        ml_vec3f_copy(D_8012CEB8, rotation);
+    } else {
+        ml_vec3f_clear(D_8012CEB8);
+    }
+    gfx->gfx = g;
+
+    if (model->unkA & 0x10) {
+        func_8010EF70(&D_8012C948, 0, 0, D_8012CE98);
+    }
+    if (D_8012C838 == 1) {
+        if (D_80123030[D_8012CA08.unk9].unk0 != NULL) {
+            D_80123030[D_8012CA08.unk9].unk0(&D_8012C948, D_8012CA08.unk0, D_8012CA08.unk4, D_8012CE98);
+        }
+        D_8012CEC4 = D_80123030[D_8012CA08.unk9].unk4;
+    }
+
+    func_800DE2A4(gfx, (GeoCmd*)((u8*)model + model->unk4));
+
+    if (model->unkA & 0x40) {
+        func_800E4640(&gfx->gfx);
+    } else {
+        gSPPopMatrix(gfx->gfx++, G_MTX_MODELVIEW);
+    }
+    if (model->unkA & 0x182) {
+        gSPDisplayList(gfx->gfx++, OS_K0_TO_PHYSICAL(D_80122DB0));
+    }
+    if (D_8012C838 == 1) {
+        if (D_80123030[D_8012CA08.unk9].unk8 != NULL) {
+            D_80123030[D_8012CA08.unk9].unk8();
+        }
+        D_8012CEC4 = NULL;
+    }
+    if (model->unkA & 0x10) {
+        func_8010F270();
+    }
+    if (D_8012C9A8.post_draw != NULL) {
+        D_8012C9A8.post_draw(D_8012C9A8.post_draw_arg);
+    }
+    if (model->unkA & 4) {
+        if (D_8012CA40.cur_lookat >= D_8012CA40.lookat_buffer && D_8012CA40.cur_lookat < D_8012CA40.lookat_buffer_end) {} // Matching: empty guard, needed for the match.
+    }
+    func_800DE318();
+    return model;
+}
+
+s32 func_800DF324()
+{
+    return D_8012C824;
+}
+
+AnimMtxList** func_800DF330(void) {
+    return &D_8012C840;
+}
+
+s32 func_800DF33C(s32 arg0) {
+    return D_8012C850[arg0];
+}
+
+s32 func_800DF350()
+{
+    return D_8012C940;
+}
+
+void func_800DF35C(void) {
+    func_800ADF5C(D_8012C840);
+    D_8012C840 = NULL;
+    func_8010E390();
+}
+
+void func_800DF38C(void) {
+    func_800DE318();
+    D_8012CA40.cur_lookat = D_8012CA40.lookat_buffer;
+    D_8012CA40.lookat_buffer_end = D_8012CA40.cur_lookat + 32;
+    ml_vec3f_clear(D_8012CA40.unk408);
+    D_8012C840 = func_800ADF98();
+    func_8010E334();
+}
+
+void func_800DF3E0(void) {
+    s32 i;
+
+    for (i = 0; i < 0x3C; i++) {
+        D_8012C850[i] = 0;
+    }
+}
+
+void func_800DF410(s32 arg0) {
+    D_8012C988.unk10[3] = arg0;
+}
+
+void func_800DF41C(s32 arg0) {
+    D_8012C824 = arg0;
+}
+
+f32 func_800DF428(f32 arg0) {
+    f32 prev = D_8012C82C;
+
+    D_8012C82C = arg0;
+    return prev;
+}
+
+void func_800DF440(s32 arg0) {
+    D_8012C828 = (arg0 != 0) ? TRUE : FALSE;
+}
+
+void func_800DF464(f32 arg0) {
+    D_8012C830 = arg0;
+}
+
+void func_800DF470(s32 arg0) {
+    D_8012C834 = arg0;
+}
+
+void func_800DF47C(s32 (*func)(Actor*), Actor* arg) {
+    D_8012C9A8.pre_draw = func;
+    D_8012C9A8.pre_draw_arg = arg;
+}
+
+void func_800DF490(s32 (*func)(Actor*), Actor* arg) {
+    D_8012C9A8.post_draw = func;
+    D_8012C9A8.post_draw_arg = arg;
+}
+
+void func_800DF4A4(GfxList* arg0) {
+    D_8012C948.gfx_list = arg0;
+}
+
+void func_800DF4B0(s32 arg0) {
+    D_8012CF8C = D_80123198[arg0];
+}
+
+void func_800DF4CC(f32* arg0) {
+    D_8012C9B8.unk0 = 1;
+    ml_vec3f_copy(D_8012C9B8.unk4, arg0);
+}
+
+void func_800DF500(f32 x, f32 y, f32 z) {
+    D_8012C9B8.unk0 = 2;
+    ml_vec3f_assign_value(D_8012C9B8.unk4, x, y, z);
+}
+
+void func_800DF540(MtxF* arg0) {
+    D_8012C9B8.unk0 = 3;
+    func_800F293C(&D_8012C9B8.unk10, arg0);
+}
+
+void func_800DF574(s32 arg0) {
+    D_8012CA38[0] = arg0;
+}
+
+void func_800DF580(s32 arg0[4], s32 arg1[4]) {
+    D_8012C83C = 1;
+
+    D_8012C988.unk10[0] = arg0[0];
+    D_8012C988.unk10[1] = arg0[1];
+    D_8012C988.unk10[2] = arg0[2];
+    D_8012C988.unk10[3] = arg0[3];
+
+    D_8012C988.unk0[0] = arg1[0];
+    D_8012C988.unk0[1] = arg1[1];
+    D_8012C988.unk0[2] = arg1[2];
+    D_8012C988.unk0[3] = arg1[3];
+}
+
+void func_800DF5D8(s32 r, s32 g, s32 b, s32 a) {
+    D_8012C83C = 2;
+
+    D_8012C988.unk10[0] = (0xFF < r) ? 0xFF : r;
+    D_8012C988.unk10[1] = (0xFF < g) ? 0xFF : g;
+    D_8012C988.unk10[2] = (0xFF < b) ? 0xFF : b;
+    func_800DF410(a);
+}
+
+void func_800DF660(s32 arg0, s32 arg1, void* arg2, s32 arg3) {
+    if (arg1 == 0 && arg2 == NULL) {
+        D_8012C838 = 0;
+        return;
+    }
+    D_8012C838 = 1;
+    D_8012CA08.unk0 = arg1;
+    D_8012CA08.unk4 = arg2;
+    D_8012CA08.unk9 = arg0;
+    func_800DF410(arg3);
+}
+
+void func_800DF6BC(s32 arg0, s32 arg1) {
+    D_8012C83C = 3;
+    D_8012C988.unk0[0] = D_8012C988.unk0[1] = D_8012C988.unk0[2] = D_8012C988.unk0[3] = (0xFF < arg0) ? 0xFF : arg0;
+    func_800DF410(arg1);
+}
+
+void func_800DF714(void* arg0) {
+    D_8012C948.unk38 = arg0;
+}
+
+void func_800DF720(s32 arg0) {
+    D_8012C948.unk2C = arg0;
+}
+
+void func_800DF72C(s32 arg0) {
+    D_8012C948.anim_mtx_list = (AnimMtxList*)arg0;
+}
+
+void func_800DF738(void* arg0) {
+    D_8012C844 = arg0;
+}
+
+void func_800DF744(s32 arg0, s32 arg1) {
+    D_8012C850[arg0] = arg1;
+}
+
+void func_800DF758(s32* arg0) {
+    s32 i;
+
+    for (i = 1; i < 0x3C; i++) {
+        D_8012C850[i] = arg0[i];
+    }
+}
+
+void func_800DF7C4(s32 arg0, s32 arg1) {
+    D_8012C850[arg0] = -arg1;
+}
+
+void func_800DF7DC(s32 arg0) {
+    D_8012C948.unk14 = (ModelRenderTexList*)arg0;
+}
+
+void func_800DF7E8(u8 arg0) {
+    D_8012C948.unk24 = arg0;
+}
+
+void func_800DF7F8(s32 arg0, f32 arg1, f32 arg2) {
+    D_8012CA18.unk0 = arg0;
+    D_8012CA18.unk4 = arg1;
+    D_8012CA18.unk8 = arg2;
+}
+
+void func_800DF818(s32 arg0) {
+    D_8012C948.unk1C = (ModelRenderVtxList*)arg0;
+}
+
+void func_800DF824(void* arg0) {
+    D_8012C948.unk30 = arg0;
+}
+
+void func_800DF830(s32 arg0) {
+    D_8012CA28 = arg0;
+}
+
+void func_800DF83C(void* arg0) {
+    D_8012C848 = arg0;
+}
+
+void func_800DF848(void* arg0, void* arg1) {
+    D_8012CA28 = 4;
+    D_80122DC8[D_8012CA28 * 2] = arg0;
+    D_80122DC8[D_8012CA28 * 2 + 1] = arg1;
+}
+
+void func_800DF874(void) {
+    if (D_8012C840 != NULL) {
+        D_8012C840 = func_800AE5F0(D_8012C840);
+    }
+    func_8010E358();
+}
+
+void* func_800DF8B4(void* arg0) {
+    return ((ModelRenderState*)arg0)->unk1C;
+}
+
+s32 func_800DF8BC(void* arg0) {
+    return ((ModelRenderState*)arg0)->unk2C;
+}
+
+f32 func_800DF8C4(void* arg0) {
+    return ((ModelRenderState*)arg0)->scale;
+}
+
+s32 func_800DF8CC(void* arg0) {
+    return (s32)((ModelRenderState*)arg0)->unk30;
+}
+
+int func_800DF8D4(void* arg0) {
+    ModelRenderState* state = arg0;
+
+    return state->anim_mtx_list != NULL && state->unk34 == NULL;
+}
+
+f32* func_800DF8F8(void* arg0) {
+    return ((ModelRenderState*)arg0)->unk4;
+}
+
+void func_800DF900(void* arg0) {
+    ModelRenderState* state = arg0;
+
+    mlMtx_push_translation(0.0f, 0.0f, 0.0f);
+    func_8001980C(state->unk4, state->unk8, state->scale, state->unkC);
+}
+
+void* func_800DF944(GraphicsBuffers* gfx, f32* coords, f32 arg2, f32 scale, f32* arg4, s32 arg5, void* model) {
+    f32 position[3];
+    f32 rotation[3];
+    f32 sp2C[3];
+
+    func_800E42F0(gfx, arg5);
+    if (coords != NULL) {
+        ml_vec3f_assign_value(position, coords[0] * 4.0f - 608.0f, 456.0f - coords[1] * 4.0f, -10.0f);
+    } else {
+        ml_vec3f_assign_value(position, 0.0f, 0.0f, -10.0f);
+    }
+    if (arg5 && widescreen_enabled) {
+        position[0] *= func_800A8AF0(func_800A89F8()) / 1.3333334f;
+    }
+    ml_vec3f_assign_value(rotation, 0.0f, 0.0f, arg2);
+    if (arg4 != NULL) {
+        ml_vec3f_assign_value(sp2C, arg4[0], arg4[1], 0.0f);
+    } else {
+        ml_vec3f_clear(sp2C);
+    }
+    func_800DF830(0);
+    func_800DF440(0);
+    model = func_800DE498(gfx, position, rotation, 4.0f * scale, sp2C, model);
+    func_800E4640(&gfx->gfx);
+    return model;
+}

@@ -1,51 +1,31 @@
-// Two unrelated parts: a looping curve-driven sprite frame animator (used for pause menu icons)
-// and an audio instrument/wave cache loaded from ROM on demand with LRU eviction.
 #include "core2/1EC2350.h"
 
-extern f32 time_getDelta(void);
-extern s32 freelist_capacity();
-extern u8 freelist_is_element_alive(void *param_0, s32 param_1);
-extern s32 D_8012D680;
-extern void *freelist_new(int, int);
-extern void *freelist_next(void **, s32 *);
-extern void *asset_load(u32);
-extern int D_80123500[];
-float func_800F3780(float arg0, s32 arg1, s32 arg2);
+typedef struct {
+    /* 0x0000 */ u8 unk0[0x50];
+    /* 0x0050 */ s32 unk50[0x50];
+    /* 0x0190 */ s16 unk190[0x50];
+    /* 0x0230 */ s16 unk230[0x50];
+    /* 0x02D0 */ unkStruct800E9320 unk2D0;
+    /* 0x03A8 */ unkStruct800E9320 unk3A8[0x4F];
+    /* 0x4650 */ s16 unk4650;
+    /* 0x4652 */ u8 pad4652[0x4658 - 0x4652];
+    /* 0x4658 */ InstrumentEntry unk4658[0x78];
+    /* 0x4EC8 */ s32 unk4EC8[2];
+} unkD_8012D690;
+
+extern FreeList* D_8012D680;
+extern unkD_8012D690 D_8012D690;
 extern u16 D_80132560[];
-extern u8 *D_80123524;
-extern u8 D_8012D960[];
-extern u8 D_8012D690[];
-extern void *rare_memcpy(void *, const void *, size_t);
-extern u8 unknown3_ROM_START[];
-extern s16 D_80131CE0;
-extern struct struct_func_80131CFC {
-    s16 unk_0;
-} D_80131CF6[];
-typedef struct {
-    u8 refcount[0x50];
-    s32 last_used[80];
-    s16 bank_id[80], item_id[80];
-    u8 pad_2D0[0xD8];
-    u8 waves[80][0xD8];
-    u8 pad_4728[0x7A0];
-    s32 used_count[2];
-} CacheE90D8;
-extern s32 D_80123514[];
-extern s32 D_8012351C[];
-extern s32 func_8001211C(void);
+extern u8 D_80132650[][2];
 extern u8 unknown2_ROM_START[];
-typedef struct {
-    u8 pad_0[0x4650];
-    s16 inst_count;
-} Struct800E9438;
+extern u8 unknown3_ROM_START[];
+
 typedef struct {
     u8 refcount[80];
     s32 last_used[80];
     s16 bank_id[80];
     s16 item_id[80];
 } local_type;
-extern u8 D_80132650[940][2];
-extern s32 D_80123510;
 typedef struct {
     u8 refcount[80];
     s32 last_used[80];
@@ -53,336 +33,275 @@ typedef struct {
     u8 pad_2D0[0x4EC8 - 0x2D0];
     s32 used_count[2];
 } CacheState;
-int func_800E8CB0(u8);
-int func_800E8CDC(u8 volatile param_0);
-int func_800E8DE4(f32 param_0[3], f32 param_1);
-void func_800E8E3C();
-void func_800E95AC();
 
-// Looping curve-driven sprite frame animators: create, set keys and speed, tick, get frame index.
-void func_800E8A60(void)
-{
+// TU-NOTE: the bss of this unit starts before the static in func_800E94E4; D_80132550
+// stands in for the 8 bytes at 0x80132550 that belong to it as well.
+static s32 D_80132550[2];
+f32 D_80123500[4] = {0.0f, 0.0f, 1.0f, 1.0f};
+s32 D_80123510 = 0;
+s32 D_80123514[2] = {79, 47};
+s32 D_8012351C[2] = {47, 0};
+s32 D_80123524 = 0;
+static u32 D_80123524_rest[6] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+
+void func_800E8A60(void) {
 }
 
-// Advances every live sprite animator by the frame delta.
 void func_800E8A68(void)
 {
-    s32 id;
-    f32 dt = time_getDelta();
-    if ((void *) D_8012D680 != 0) {
-        id = 1;
-        if (freelist_capacity((void *) D_8012D680) >= 2) {
-            while (1) {
-                if (freelist_is_element_alive((void *) D_8012D680, id)) {
-                    func_800E8DE4(func_800E8CB0(id), dt);
-                }
-                id++;
-                if (id >= freelist_capacity((void *) D_8012D680)) {
-                    break;
-                }
+    f32 dt;
+    s32 i;
+
+    dt = time_getDelta();
+    if (D_8012D680 != NULL) {
+        for (i = 1; i < freelist_capacity(D_8012D680); i++) {
+            if (freelist_is_element_alive(D_8012D680, i)) {
+                func_800E8DE4(func_800E8CB0(i), dt);
             }
         }
     }
 }
 
-int func_800E8B04()
+void func_800E8B04(void)
 {
-    if (D_8012D680 != 0) {
+    if (D_8012D680 != NULL) {
         freelist_free(D_8012D680);
-        D_8012D680 = 0;
+        D_8012D680 = NULL;
     }
 }
 
-int func_800E8B3C()
+void func_800E8B3C()
 {
-    if (D_8012D680 != 0) {
-        D_8012D680 = freelist_defrag(D_8012D680);
+    if(D_8012D680)
+    {
+       D_8012D680 = freelist_defrag(D_8012D680);
     }
 }
-
-// Creates an animator; the frame count comes from the sprite asset.
-u8 func_800E8B74(u32 sprite_id)
+u8 func_800E8B74(u32 asset)
 {
-    void *anim;
-    s32 id;
-    void *asset;
-    if (!(void *) D_8012D680) {
-        D_8012D680 = freelist_new(0x50, 2);
+    unkStruct800E8CB0* entry;
+    s32 index;
+    s16* data;
+    s32 pad;
+
+    if (D_8012D680 == NULL) {
+        D_8012D680 = freelist_new(sizeof(unkStruct800E8CB0), 2);
     }
-    anim = freelist_next((void **) &D_8012D680, &id);
-    if (sprite_id != 0) {
-        asset = asset_load(sprite_id);
-        *(s16 *) anim = *(s16 *) asset;
+    entry = freelist_next(&D_8012D680, &index);
+    if (asset) {
+        data = asset_load(asset);
+        entry->unk0 = *data;
     } else {
-        bzero(anim, 0x50);
+        bzero(entry, sizeof(unkStruct800E8CB0));
     }
-    func_800E8CDC(id);
-    return id;
+    func_800E8CDC(index);
+    return index;
 }
 
-void func_800E8C08(id) u8 id;
+void func_800E8C08(u8 id)
 {
     freelist_erase(D_8012D680, id);
-
-if (!freelist_used_count(D_8012D680)) {
-    freelist_free(D_8012D680);
-    D_8012D680 = 0;
+    if (freelist_used_count(D_8012D680) == 0) {
+        freelist_free(D_8012D680);
+        D_8012D680 = NULL;
+    }
 }
 
-}
-
-// Returns the current frame index from the animator's evaluated curve value.
-s32 func_800E8C58(id)
-u8 id;
+s32 func_800E8C58(u8 id)
 {
-    s32 frame_count_copy;
-    s32 anim = func_800E8CB0(id);
-    s32 frame_count = *((s16 *) anim);
-    s32 frame = (s32) ((*((f32 *) (anim + 12))) * ((f32) frame_count));
+    unkStruct800E8CB0* entry;
+    s32 frame;
 
-// Matching: the extra temporary and the empty if below are needed for the match.
-if (frame >= frame_count) {
-    frame = (frame_count_copy = frame_count) - 1;
-}
-if (frame) {
-}
-
-return frame;
+    entry = func_800E8CB0(id);
+    frame = entry->unkC * entry->unk0;
+    if (frame >= entry->unk0) {
+        frame = entry->unk0 - 1;
+    }
+    return frame;
 }
 
-int func_800E8CB0(u8 id)
+unkStruct800E8CB0* func_800E8CB0(u8 id)
 {
-    freelist_at(D_8012D680, id);
+    return freelist_at(D_8012D680, id);
 }
 
-int func_800E8CDC(u8 volatile id)
+void func_800E8CDC(u8 id)
 {
-    f32 *anim;
-    anim = func_800E8CB0(id);
-    anim[1] = 0.0f;
+    func_800E8CB0(id)->unk4 = 0.0f;
     func_800E8D28(id, 1.0f);
     func_800E8D5C(id, D_80123500, 2);
 }
 
-void func_800E8D28(u8 id, f32 duration)
+void func_800E8D28(u8 id, f32 arg1)
 {
-    *(f32 *) ((char *) func_800E8CB0(id) + 8) = duration;
+    func_800E8CB0(id)->unk8 = arg1;
 }
 
-void func_800E8D5C(id, keys, key_count) u8 id;
-void *keys;
-s16 key_count;
+void func_800E8D5C(u8 id, void* keys, s16 count)
 {
-    u8 *anim;
-    anim = func_800E8CB0(id);
-    *(s16 *) (anim + 2) = key_count;
-    rare_memcpy(anim + 0x10, keys, key_count * 8);
-    func_800E8E3C(anim);
+    unkStruct800E8CB0* entry;
+
+    entry = func_800E8CB0(id);
+    entry->unk2 = count;
+    rare_memcpy(entry->unk10, keys, count * 8);
+    func_800E8E3C(entry);
 }
 
-void func_800E8DB0(id, frame_count) u8 id;
-s32 frame_count;
+void func_800E8DB0(u8 id, s32 arg1)
 {
-    *(s16 *) func_800E8CB0(id) = frame_count;
+    func_800E8CB0(id)->unk0 = arg1;
 }
 
-int func_800E8DE4(f32 anim[3], f32 dt)
+void func_800E8DE4(unkStruct800E8CB0* entry, f32 dt)
 {
-    f32 step;
-    step = dt / anim[2];
-    anim[1] += step;
-    anim[1] -= (f32) (s32) anim[1];
-    func_800E8E3C(anim);
+    f32 step = dt / entry->unk8;
+
+    entry->unk4 += step;
+    entry->unk4 -= (s32)entry->unk4;
+    func_800E8E3C(entry);
 }
 
-void func_800E8E3C(anim) s32 anim;
+void func_800E8E3C(unkStruct800E8CB0* entry)
 {
-    *(f32 *) (anim + 0xc) = func_800F3780(*(float *) (anim + 4), anim + 0x10, *(s16 *) (anim + 2));
+    entry->unkC = func_800F3780(entry->unk4, entry->unk10, entry->unk2);
 }
 
-// Blocking PI DMA from ROM into RAM on one of two channels, with cache writeback and invalidate.
-// Blocking PI DMA from ROM into RAM; pool selects the PI handle.
-void func_800E8E70(void *dst, s32 rom_addr, void *size, s32 pool)
+void func_800E8E70(void* dst, s32 rom_addr, s32 size, s32 arg3)
 {
-    s32 unk_0;
-    s32 pi_handle;
-
-if (pool == 0) {
-    osWritebackDCache(dst, size);
-    pi_handle = func_80012F6C();
-    osPiStartDma(pi_handle, 1, 0, rom_addr, dst, size, func_80012F60());
-    osRecvMesg(func_80012F60(), 0, 1);
-    osInvalDCache(dst, size);
-    return;
-}
-
-osWritebackDCache(dst, size);
-pi_handle = func_80012EF4();
-osPiStartDma(pi_handle, 1, 0, rom_addr, dst, size, func_80012EE8());
-osRecvMesg(func_80012EE8(), 0, 1);
-osInvalDCache(dst, size);
-}
-
-// Instrument table load, on-demand wave-record cache in two pools with LRU eviction.
-func_800E8F68(addr)
-{
-    s32 *words = (s32 *) addr;
-
-if (words[9] != words[8]) {
-    return &words[8];
-} else {
-
-return 0;
-}
-}
-
-// Loads a wave record into cache slot and relocates its sample pointer.
-void func_800E8F8C(s32 slot, s32 bank_id, s32 item_id, s32 pool)
-{
-    s32 *unk_0;
-    u8 *record;
-    s32 index;
-    index = D_80132560[bank_id] + item_id;
-    func_800E8E70(D_8012D960, (void *) ((u32) D_80123524 + (u32) index * 0xD8), 0xD8, pool);
-    record = D_8012D690 + (slot * 0xD8 + 0x3A8);
-    rare_memcpy(record, D_8012D960, 0xD8);
-    *(u8 **) (record + 0x18) += (u32) unknown3_ROM_START;
-}
-
-int func_800E9048()
-{
-    return D_80131CE0;
-}
-
-s16 func_800E9054(s32 param_0)
-{
-    int index;
-    long scaled;
-    // Matching: the redundant masks and the do/while (0) are needed for the match.
-    do {
-        index = (scaled = ((((((param_0 * 9) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) &
-                                 0xFFFFFFFFFFFFFFFFu) &
-                                0xFFFFFFFFFFFFFFFFu) &
-                               0xFFFFFFFFFFFFFFFFu) &
-                              0xFFFFFFFFFFFFFFFFu) &
-                  0xFFFFFFFFFFFFFFFFu;
-        return D_80131CF6[(((index & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) &
-                           0xFFFFFFFFFFFFFFFFu) &
-                          0xFFFFFFFFFFFFFFFFu]
-            .unk_0;
-    } while (0);
-}
-
-// Increments the refcount of a cached wave record.
-void func_800E9070(s32 wave, u8 *unk_0)
-{
-    s32 offset;
-    u8 *refcount;
-
-    offset = wave - (s32) &D_8012D690;
-    refcount = &D_8012D690[(offset - 0x3A8) / 0xD8];
-    *refcount += 1;
-}
-
-// Decrements the refcount of a cached wave record.
-void func_800E90A4(s32 wave, u8 *unk_0)
-{
-    s32 index;
-    u8 *refcount;
-    index = (wave - (s32) &D_8012D690) - 0x3A8;
-    index /= 0xD8;
-    refcount = &D_8012D690[index];
-    --*refcount;
-}
-
-// Returns the cached wave record, loading it (and evicting if full) when missing.
-u8 *func_800E90D8(s32 bank_id, s32 item_id, s32 pool)
-{
-    s32 slot;
-    s32 cached;
-    s32 key;
-    key = D_80132560[bank_id] + item_id;
-    cached = ((u8 *) D_80132650)[key * 2 + pool];
-
-if (cached != 0xFF) {
-    (*(CacheE90D8 *) D_8012D690).last_used[cached] = func_8001211C();
-    return (*(CacheE90D8 *) D_8012D690).waves[cached];
-}
-
-if ((*(CacheE90D8 *) D_8012D690).used_count[pool] >= D_80123514[pool] - D_8012351C[pool]) {
-    func_800E95AC(0, pool);
-    if ((*(CacheE90D8 *) D_8012D690).used_count[pool] >=
-        D_80123514[pool] - D_8012351C[pool]) {
-        (*(CacheE90D8 *) D_8012D690).last_used[D_8012351C[pool]] = func_8001211C();
-        return (*(CacheE90D8 *) D_8012D690).waves[D_8012351C[pool]];
+    if (arg3 == 0) {
+        osWritebackDCache(dst, size);
+        osPiStartDma((OSIoMesg*)func_80012F6C(), OS_MESG_PRI_HIGH, OS_READ, rom_addr, dst, size, (OSMesgQueue*)func_80012F60());
+        osRecvMesg((OSMesgQueue*)func_80012F60(), NULL, OS_MESG_BLOCK);
+        osInvalDCache(dst, size);
+    } else {
+        osWritebackDCache(dst, size);
+        osPiStartDma((OSIoMesg*)func_80012EF4(), OS_MESG_PRI_HIGH, OS_READ, rom_addr, dst, size, (OSMesgQueue*)func_80012EE8());
+        osRecvMesg((OSMesgQueue*)func_80012EE8(), NULL, OS_MESG_BLOCK);
+        osInvalDCache(dst, size);
     }
 }
 
-for (slot = D_8012351C[pool]; slot < D_80123514[pool]; slot++) {
-    if ((*((CacheE90D8 *) D_8012D690)).bank_id[slot] == -1)
-        break;
-}
-func_800E8F8C(slot, bank_id, item_id, pool);
-(*((CacheE90D8 *) D_8012D690)).bank_id[slot] = bank_id;
-(*((CacheE90D8 *) D_8012D690)).item_id[slot] = item_id;
-(*((CacheE90D8 *) D_8012D690)).last_used[slot] = func_8001211C();
-(*((CacheE90D8 *) D_8012D690)).used_count[pool]++;
-((u8 *) D_80132650)[key * 2 + pool] = slot;
-return (*((CacheE90D8 *) D_8012D690)).waves[slot];
+ALADPCMloop* func_800E8F68(unkStruct800E9320* sound)
+{
+    if (sound->unk18.loop.start != sound->unk18.loop.end) {
+        return &sound->unk18.loop;
+    }
+    return NULL;
 }
 
-void func_800E9300(s32 bank_id, s32 item_id)
+void func_800E8F8C(s32 slot, s32 program, s32 index, s32 arg3)
 {
-    func_800E90D8(bank_id, item_id, 0x1);
+    s32 rom_addr;
+    s32 n;
+    unkStruct800E9320* sound;
+
+    n = D_80132560[program] + index;
+    rom_addr = D_80123524 + n * sizeof(unkStruct800E9320);
+    func_800E8E70(&D_8012D690.unk2D0, rom_addr, sizeof(unkStruct800E9320), arg3);
+    sound = &D_8012D690.unk3A8[slot];
+    rare_memcpy(sound, &D_8012D690.unk2D0, sizeof(unkStruct800E9320));
+    sound->unk18.base += (s32)unknown3_ROM_START;
 }
 
-void func_800E9320(s32 bank_id, s32 item_id)
+s16 func_800E9048(void)
 {
-    func_800E90D8(bank_id, item_id, 0);
+    return D_8012D690.unk4650;
 }
 
-// Loads one 18-byte instrument entry from ROM into the cache.
-void func_800E9340(s32 buf, s32 index, u32 pool)
+s16 func_800E9054(s32 program)
 {
-    s32 offset = index * 18;
-    func_800E8E70(buf, &unknown2_ROM_START[offset + 8], 0x12, pool);
-    rare_memcpy(&D_8012D690[offset + 0x4658], buf, 0x12);
+    return D_8012D690.unk4658[program].unkE;
 }
 
-u8 *func_800E93AC(s32 index)
+void func_800E9070(unkStruct800E9320* sound, s32 arg1)
 {
-    return (u8 *) &D_8012D690 + (index * 18) + 0x4658;
+    D_8012D690.unk0[sound - D_8012D690.unk3A8]++;
 }
 
-// Reads the ROM table header and sets the ROM address of the wave records.
-void func_800E93CC(s32 pool)
+void func_800E90A4(unkStruct800E9320* sound, s32 arg1)
 {
-    u32 rom_base;
-    // Matching: the self-referencing multiply by 0 is needed for the match.
-    rom_base = ((u32) unknown2_ROM_START) ^ (rom_base * 0);
-    func_800E8E70(&D_80131CE0, (u8 *) rom_base, 8, pool);
-    ((u32) D_80123524) = ((D_80131CE0 * 18) + 11) & (-4);
-    ((u32) D_80123524) += rom_base;
+    D_8012D690.unk0[sound - D_8012D690.unk3A8]--;
 }
 
-// Loads all instrument entries and builds the first-wave index per instrument.
-void func_800E9438(s32 pool)
+unkStruct800E9320* func_800E90D8(s32 program, s32 index, s32 arg2)
 {
-    u8 *entry;
     s32 i;
-    s32 total = 0;
-    entry = heap_alloc(0x12);
-    for (i = 0; i < (*((Struct800E9438 *) D_8012D690)).inst_count; i++) {
-        func_800E9340(entry, i, pool);
-        ((s16 *) D_80132560)[i] = total;
-        total += *(s16 *) (entry + 0xE);
+    s32 slot;
+    s32 n;
+
+    n = D_80132560[program] + index;
+    slot = D_80132650[n][arg2];
+    if (slot != 0xFF) {
+        D_8012D690.unk50[slot] = func_8001211C();
+        return &D_8012D690.unk3A8[slot];
     }
-    heap_free(entry);
+    if (D_8012D690.unk4EC8[arg2] >= D_80123514[arg2] - D_8012351C[arg2]) {
+        func_800E95AC(0, arg2);
+        if (D_8012D690.unk4EC8[arg2] >= D_80123514[arg2] - D_8012351C[arg2]) {
+            D_8012D690.unk50[D_8012351C[arg2]] = func_8001211C();
+            return &D_8012D690.unk3A8[D_8012351C[arg2]];
+        }
+    }
+    for (i = D_8012351C[arg2]; i < D_80123514[arg2]; i++) {
+        if (D_8012D690.unk190[i] == -1) {
+            break;
+        }
+    }
+    func_800E8F8C(i, program, index, arg2);
+    D_8012D690.unk190[i] = program;
+    D_8012D690.unk230[i] = index;
+    D_8012D690.unk50[i] = func_8001211C();
+    D_8012D690.unk4EC8[arg2]++;
+    D_80132650[n][arg2] = i;
+    return &D_8012D690.unk3A8[i];
 }
 
-// TU-NOTE: the bss of this unit starts before the static in func_800E94E4; D_80132550
-// stands in for the 8 bytes at 0x80132550 that belong to it as well.
-static s32 D_80132550[2];
+unkStruct800E9320* func_800E9300(s32 arg0,s32 arg1)
+{
+    return func_800E90D8(arg0,arg1,0x1);
+}
+
+unkStruct800E9320* func_800E9320(s32 arg0, s32 arg1)
+{
+    return func_800E90D8(arg0, arg1, 0);
+}
+
+void func_800E9340(InstrumentEntry* dst, s32 program, s32 arg2)
+{
+    s32 rom_addr = (s32)unknown2_ROM_START + 8 + program * sizeof(InstrumentEntry);
+
+    func_800E8E70(dst, rom_addr, sizeof(InstrumentEntry), arg2);
+    rare_memcpy(&D_8012D690.unk4658[program], dst, sizeof(InstrumentEntry));
+}
+
+InstrumentEntry* func_800E93AC(s32 program)
+{
+    return &D_8012D690.unk4658[program];
+}
+
+void func_800E93CC(s32 arg0)
+{
+    func_800E8E70(&D_8012D690.unk4650, (s32)unknown2_ROM_START, 8, arg0);
+    D_80123524 = (D_8012D690.unk4650 * sizeof(InstrumentEntry) + 8 + 3) & ~3;
+    D_80123524 += (s32)unknown2_ROM_START;
+}
+
+void func_800E9438(s32 arg0)
+{
+    InstrumentEntry* inst;
+    s32 i;
+    s32 total;
+
+    total = 0;
+    inst = heap_alloc(sizeof(InstrumentEntry));
+    for (i = 0; i < D_8012D690.unk4650; i++) {
+        func_800E9340(inst, i, arg0);
+        D_80132560[i] = total;
+        total += inst->unkE;
+    }
+    heap_free(inst);
+}
+
 // Resets both wave caches and the lookup table.
 void func_800E94E4(void)
 {
@@ -392,18 +311,18 @@ void func_800E94E4(void)
     } D_80132558;
     s32 i;
     for (i = 0; i < 79; i++) {
-        (*((local_type *) D_8012D690)).refcount[i] = 0;
-        (*((local_type *) D_8012D690)).last_used[i] = 0;
-        (*((local_type *) D_8012D690)).bank_id[i] = -1;
-        (*((local_type *) D_8012D690)).item_id[i] = -1;
+        (*((local_type *) ((u8 *)&D_8012D690))).refcount[i] = 0;
+        (*((local_type *) ((u8 *)&D_8012D690))).last_used[i] = 0;
+        (*((local_type *) ((u8 *)&D_8012D690))).bank_id[i] = -1;
+        (*((local_type *) ((u8 *)&D_8012D690))).item_id[i] = -1;
     }
     for (D_80132558.unk_0 = 0, D_80132558.unk_4 = 0, i = 0; i < 940; i++) {
-        D_80132650[i][0] = 255;
-        D_80132650[i][1] = 255;
+        ((u8 (*)[2])&D_80132650)[i][0] = 255;
+        ((u8 (*)[2])&D_80132650)[i][1] = 255;
     }
 }
 
-int func_800E9574()
+void func_800E9574(void)
 {
     func_800E94E4();
     func_800E93CC(0);
@@ -422,35 +341,24 @@ s32 pool;
     s16 empty_id;
     now = func_8001211C();
     empty_id = -1;
-    first = D_8012351C[pool];
-    end = D_80123514[pool];
+    first = ((s32 *)&D_8012351C)[pool];
+    end = ((s32 *)&D_80123514)[pool];
     for (i = first; i < end; i++) {
-        bank_id = (*((CacheState *) D_8012D690)).bank_id[i];
+        bank_id = (*((CacheState *) ((u8 *)&D_8012D690))).bank_id[i];
         if (empty_id == bank_id)
             continue;
-        if ((*((CacheState *) D_8012D690)).refcount[i] != 0)
+        if ((*((CacheState *) ((u8 *)&D_8012D690))).refcount[i] != 0)
             continue;
-        if (min_age >= (u32) (now - (*((CacheState *) D_8012D690)).last_used[i]))
+        if (min_age >= (u32) (now - (*((CacheState *) ((u8 *)&D_8012D690))).last_used[i]))
             continue;
-        key = D_80132560[bank_id] + (*((CacheState *) D_8012D690)).item_id[i];
-        ((u8(*)[2]) D_80132650)[key][pool] = 255;
-        (*((CacheState *) D_8012D690)).bank_id[i] = empty_id;
-        (*((CacheState *) D_8012D690)).used_count[pool]--;
+        key = ((u16 *)&D_80132560)[bank_id] + (*((CacheState *) ((u8 *)&D_8012D690))).item_id[i];
+        ((u8(*)[2]) ((u8 (*)[2])&D_80132650))[key][pool] = 255;
+        (*((CacheState *) ((u8 *)&D_8012D690))).bank_id[i] = empty_id;
+        (*((CacheState *) ((u8 *)&D_8012D690))).used_count[pool]--;
     }
 }
 
-// Evicts entries not used for more than 200 frames.
-func_800E96B0(s32 pool)
+void func_800E96B0(s32 arg0)
 {
-    // Matching: the no-op OR is needed for the match.
-    func_800E95AC(0xC8, pool | 0);
+    func_800E95AC(200, arg0);
 }
-
-// TU-NOTE: the .data of this file is defined here in C, with values taken from the ROM.
-// D_80123500 is declared as int[] (uses written as NAME[0]).
-int D_80123500[4] = {0x0, 0x0, 0x3F800000, 0x3F800000};
-s32 D_80123510 = 0x0;
-s32 D_80123514[2] = {0x4F, 0x2F};
-s32 D_8012351C[2] = {0x2F, 0x0};
-u8 *D_80123524 = 0;
-static u32 D_80123524_rest[6] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0};

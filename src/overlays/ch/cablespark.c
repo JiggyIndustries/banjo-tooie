@@ -1,338 +1,36 @@
-// Most likely electric sparks on Witchyworld's power cables: active only when their zone is
-// powered, flickering with a coloured point light, and shocking the player on contact.
-#include "common.h"
+#include "ch/cablespark.h"
 
-extern int D_80800B88_chcablespark[];
-extern f32 rand_fBounded(f32, f32);
-typedef union {
-    s32 word;
-    f32 value;
-} CableEvent30;
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern void func_801015D0(void *);
-extern s32 func_800DE448(f32 *, f32 *, f32, s32, void *);
-extern void func_800EEC30(f32 *, f32, f32, f32);
-extern f32 ml_normalizeAngle_f(f32);
-extern void func_800E3980(f32 *);
-extern void func_800F18FC(f32 *, f32 *, f32 *);
-extern f32 func_800F1DCC(f32, f32);
-extern f32 mlAbsF(f32);
-extern s32 func_800BEF00(void *, void *, void *, s32);
-extern void ml_vec3f_copy(void *, s32);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern void func_80103014(void *);
-extern s32 character_getActiveIndex(void);
-extern f32 func_800F57F0(s32, f32 *);
-extern s32 func_800F0008(f32 *, f32, f32 *, f32);
 typedef struct {
-    f32 local_0;
-    f32 local_1;
-} CableSparkRange26;
-extern CableSparkRange26 D_80800BDC_chcablespark;
-extern u32 D_80800B70_chcablespark[3];
+    /* 0x00 */ u8 unk0;
+    /* 0x01 */ u8 pad1[0xF];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ s32 unk18;
+} CableSparkData;
+
 typedef struct {
-    u8 local_0[0x64];
-    u32 local_1 : 2;
-    u32 local_2 : 1;
-    u32 local_3 : 29;
-} CableFlags49;
-extern u8 D_80800BD0_chcablespark[];
-extern int rand_percentChance(f32);
-extern void func_8010D254(f32 *);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-void func_80800590_chcablespark();
-int func_80800828_chcablespark();
-void func_808008BC_chcablespark();
-void func_80800A48_chcablespark();
-s32 func_808007B8_chcablespark();
+    /* 0x00 */ f32 f[2];
+} CableSparkRange;
 
-int chcablespark_entrypoint_0()
-{
-    return (int) D_80800B88_chcablespark;
-}
+#define CABLESPARK_DATA(a) ((CableSparkData*)(a)->actorData)
 
-s32 func_80800970_chcablespark();
+void func_80800590_chcablespark(Actor* arg0, f32 rotation[3]);
+void func_80800668_chcablespark(Actor* arg0);
+s32 func_808007B8_chcablespark(Actor* arg0);
+s32 func_80800828_chcablespark(Actor* arg0);
+void func_808008BC_chcablespark(Actor* arg0);
+s32 func_80800970_chcablespark(Actor* arg0);
+void func_80800A48_chcablespark(Actor* arg0);
 
-void func_80800668_chcablespark();
-
-void func_8080000C_chcablespark(Actor *actor)
-{
-    s32 timer_done;
-    s32 out_of_range;
-    s32 shocked;
-    actor->unk64_24 = 0;
-    if (func_80800828_chcablespark()) {
-        actor->unk64_24 = 1;
-        _subaddieaudioloop_entrypoint_4(actor, actor->position, actor->unk70_10 == 3,
-                                        D_80800BD0_chcablespark);
-        timer_done = timer_reachedZero_dupe(&actor->unk58);
-        switch (actor->unk70_10) {
-            case 1:
-                if (((CableFlags49 *) actor)->local_2) {
-                    if (timer_done && _subaddiejoy_entrypoint_6(actor, 1) == 1) {
-                        func_80101FDC(actor, 2);
-                        actor->unk58 = 0.25f;
-                    }
-                } else if (timer_done && !func_808007B8_chcablespark(actor)) {
-                    func_80101FDC(actor, 3);
-                    actor->unk58 = rand_fBounded(0.8f, 1.2f);
-                    func_80800668_chcablespark(actor);
-                    func_800C8FE0(actor->actorData[6], 1);
-                }
-                break;
-            case 2:
-                if (timer_done) {
-                    func_80101FDC(actor, 3);
-                    actor->unk58 = 1.0f;
-                    func_80800668_chcablespark(actor);
-                    func_800C8FE0(actor->actorData[6], 1);
-                }
-                break;
-            case 3:
-                if (((CableFlags49 *) actor)->local_2)
-                    out_of_range = 0;
-                else
-                    out_of_range = func_808007B8_chcablespark(actor);
-                shocked = func_80800970_chcablespark(actor);
-                func_800C8E84(actor->actorData[6],
-                              ((u32(*)[3]) D_80800B70_chcablespark)[rand_percentChance(0.35f)]);
-                if (timer_done || out_of_range || shocked) {
-                    func_80101FDC(actor, 1);
-                    if (((CableFlags49 *) actor)->local_2)
-                        actor->unk58 = rand_fBounded(1.2f, 1.4f);
-                    else
-                        actor->unk58 = 2.0f;
-                    func_800C8FE0(actor->actorData[6], 0);
-                }
-        }
-    }
-}
-
-void func_8080024C_chcablespark(Actor *actor)
-{
-    *(u8 *) actor->actorData = 0;
-    actor->unk58 = rand_fBounded(0.0f, 2.0f);
-    if (actor->unk74_7 == 0x35 && func_80800828_chcablespark(actor)) {
-        _subaddieDll_entrypoint_4(actor, 1);
-    }
-    func_808008BC_chcablespark(actor);
-}
-
-void func_808002BC_chcablespark(u8 *actor)
-{
-    // Matching: the redundant mask chain is needed for the match.
-    int mask;
-    int probe_id;
-    mask = 0xFFFFFFFF;
-    if (actor[24] != 0) {
-        probe_id = (((actor[24] & mask) & mask) & mask) & 0xFFFFFFFF;
-        func_800E87E0(((((probe_id & mask) & 0xFF) & 0xFF) & 0xFF) & 0xFF);
-    }
-}
-
-s32 func_808002E8_chcablespark(Actor *actor, s32 msg, CableEvent30 event)
-{
-    f32 offset[3];
-    f32 inv_scale;
-    switch (msg) {
-        case 0xA:
-            actor->unk64_24 = func_80800828_chcablespark(actor);
-            if (actor->unk74_7 == 0x35) {
-                actor->unk64_24 = 0;
-                if (func_80800828_chcablespark(actor))
-                    _subaddieDll_entrypoint_4(actor, 1);
-            }
-            break;
-        case 0x95:
-            func_80800A48_chcablespark(actor);
-            break;
-        case 0x97:
-            inv_scale = 1.0f / actor->scale;
-            ml_vec3f_getVecFromYaw(offset, actor->rotation[1], 150.0f * inv_scale);
-            offset[1] += 175.0f * inv_scale;
-            func_80101010(offset);
-            break;
-        default:
-            return 0;
-    }
-    return 1;
-}
-
-void func_8080040C_chcablespark(Actor *actor, s32 unk_1)
-{
-    f32 aim_rot[3];
-    actor->unk64_20 = (s32) actor->unk64_20 ^ 1;
-    func_800DF830(1);
-    func_800DF744(4, func_80800828_chcablespark(actor) ? 1 : 2);
-    func_800DE448(actor->position, actor->rotation, actor->scale, 0,
-                  (void *) asset_load(0x6BC));
-    actor->unk7C_12 = func_800DF350();
-    if (actor->unk70_10 == 3) {
-        func_80800590_chcablespark(actor, aim_rot);
-        func_800DF744(1, rand_iBounded(0, 4));
-        func_800DF47C(func_801015D0, actor);
-        func_800DE448(actor->position, aim_rot, actor->scale, 0,
-                      (void *) func_8010347C(actor->unk0));
-        if (func_800E88E4(((u8 *) actor)[0x18]) == 1 && actor->unk64_20 && actor->unk7C_12) {
-            func_800E3A58(aim_rot);
-            func_800DF830(0);
-            func_800DE448(actor->position, aim_rot, actor->scale, 0,
-                          (void *) asset_load(0x6BB));
-        }
-    }
-}
-
-// Computes the rotation that aims the spark.
-void func_80800590_chcablespark(actor, out_rot) Actor *actor;
-f32 *out_rot;
-{
-    f32 unk_0[3];
-    f32 unk_1[3];
-    f32 unk_2[3];
-    f32 unk_3[3];
-    f32 yaw;
-
-    yaw = 0.0f;
-    func_800E3980(unk_0);
-    ml_getdiff_vec3f(unk_1, actor->position, unk_0);
-    func_800EEC30(unk_2, ((f32 *) actor->actorData)[5], ((f32 *) actor->actorData)[4],
-                  100.0f);
-    if (actor->position[1] < unk_0[1])
-        ml_vec3f_cross_product(unk_3, unk_2, unk_1);
-    else
-        ml_vec3f_cross_product(unk_3, unk_1, unk_2);
-    func_800F1884(unk_3, &yaw);
-    out_rot[0] = ((f32 *) actor->actorData)[5];
-    out_rot[1] = ((f32 *) actor->actorData)[4];
-    out_rot[2] = ml_normalizeAngle_f(yaw - 90.0f);
-}
-
-void func_80800668_chcablespark(Actor *actor)
-{
-    f32 unk_0[3];
-    f32 unk_1[2];
-    f32 unk_2;
-    f32 unk_3;
-
-    func_800E3980(unk_0);
-    func_800F18FC((*(Actor **) &actor)->position, unk_0, unk_1);
-    unk_1[1] = func_800F1DCC((*(Actor **) &actor)->rotation[1], unk_1[1]);
-    unk_1[0] = -unk_1[0];
-    unk_3 = (mlAbsF(unk_1[1]) > 45.0f) ? 0.0f : ((unk_1[1] > 0.0f) ? 15.0f : -15.0f);
-    unk_2 = (mlAbsF(unk_1[0]) > 45.0f) ? 0 : ((unk_1[0] < 0.0f) ? 15.0f : -15.0f);
-    *(f32 *) &*(Actor **) &actor->actorData[4] =
-        ml_normalizeAngle_f((*(Actor **) &actor)->rotation[1] + unk_3);
-    *(f32 *) &*(Actor **) &actor->actorData[5] = ml_normalizeAngle_f(unk_2);
-}
-
-// Returns 1 when the player is more than 1000 units away.
-s32 func_808007B8_chcablespark(actor)
-Actor *actor;
-{
-    f32 player_pos[3];
-    if (actor->unk74_7 == 0x35)
-        return 0;
-    func_8010D254(player_pos);
-    return ml_vec3f_distance_sq(actor->position, player_pos) > 1000000.0f;
-}
-
-// Returns 1 when the spark zone is powered.
-int func_80800828_chcablespark(actor)
-Actor *actor;
-{
-    s32 zone;
-    zone = (u32) *(u16 *) ((char *) actor + 0x76) >> 7;
-    zone -= 0x32;
-    switch (zone) {
-        case 1:
-            if (!flag_getValue(0xEB)) {
-                return 0;
-            }
-            break;
-        case 2:
-            if (!flag_getValue(0xEC)) {
-                return 0;
-            }
-            break;
-        case 3:
-            if (!flag_getValue(0x18C)) {
-                return 0;
-            }
-    }
-    return 1;
-}
-
-// Snaps the spark onto the surface found by the probe ray.
-void func_808008BC_chcablespark(actor) u8 *actor;
-{
-    f32 ray_start[3];
-    f32 ray_end[3];
-    f32 hit_pos[3];
-
-    ml_vec3f_copy(ray_start, actor + 4);
-    ml_translateAngleDist(ray_start, *(f32 *) (actor + 0x48), 100.0f);
-    ml_vec3f_copy(ray_end, actor + 4);
-    ml_translateAngleDist(ray_end, *(f32 *) (actor + 0x48), -50.0f);
-
-if (func_800BEF00(ray_start, ray_end, hit_pos, *(s32 *) (actor + 0x14)) != 0) {
-    ml_vec3f_copy(actor + 4, ray_end);
-    ml_translateAngleDist(actor + 4, *(f32 *) (actor + 0x48), *(f32 *) (actor + 0x38) * 5.0f);
-    func_80103014(actor);
-}
-
-}
-
-// Shocks the player on contact; returns 1 when hit.
-s32 func_80800970_chcablespark(Actor *actor)
-{
-    f32 spark_pos[3];
-    f32 radius;
-    f32 player_pos[3];
-    f32 player_radius;
-    s32 player;
-
-    player = character_getActiveIndex();
-    if (!func_800F6478(player))
-        return 0;
-    player_radius = func_800F57F0(player, player_pos);
-    ml_vec3f_copy(spark_pos, actor->position);
-    ml_translateAngleDist(spark_pos, actor->rotation[1], actor->scale * 40.0f);
-    radius = actor->scale * 50.0f;
-
-if (func_800F0008(spark_pos, radius, player_pos, player_radius) && func_800F7B9C(player, 0x51) == 2) {
-    _chelectricfence_entrypoint_1(actor, player_pos);
-    return 1;
-}
-
-return 0;
-}
-
-void func_80800A48_chcablespark(actor) Actor *actor;
-{
-    CableSparkRange26 range = D_80800BDC_chcablespark;
-
-    range.local_0 *= actor->scale;
-    range.local_1 *= actor->scale;
-    actor->actorData[6] = func_800C8A98();
-    func_800C8E84(actor->actorData[6], D_80800B70_chcablespark);
-    func_800C8CB8(actor->actorData[6], actor->position);
-    func_800C8F64(actor->actorData[6], 11);
-    func_800C8D4C(actor->actorData[6], &range.local_0);
-    func_800C8FE0(actor->actorData[6], actor->unk70_10 == 3);
-    *(u8 *) &actor->actorData[0] = func_800E8714(1);
-    func_800E8830(*(u8 *) &actor->actorData[0], actor->position);
-    actor->unk64_24 = func_80800828_chcablespark(actor);
-
-if (actor->unk74_7 == 0x35) {
-    actor->unk64_24 = 0;
-}
-
-}
-
-extern void func_80105834();
-extern void func_80107C2C();
 extern u8 boot_thread_stack[];
-u32 D_80800B70_chcablespark[3] = {0xC0, 0xC0, 0xFF};
+
+void func_8080000C_chcablespark(Actor* arg0);
+void func_8080040C_chcablespark(Actor* arg0, GraphicsBuffers* arg1);
+void func_808002BC_chcablespark(Actor* arg0);
+void func_8080024C_chcablespark(Actor* arg0);
+s32 func_808002E8_chcablespark(Actor* arg0, s32 msg, s32 arg2);
+
+u32 D_80800B70_chcablespark[1][3] = {{0xC0, 0xC0, 0xFF}};
 static u32 D_80800B70_chcablespark_rest[3] = {0x80, 0x80, 0xA0};
 int D_80800B88_chcablespark[18] = {0x2A4033D,
                                    0x6B90001,
@@ -352,5 +50,273 @@ int D_80800B88_chcablespark[18] = {0x2A4033D,
                                    (u32) ((u8 *) boot_thread_stack + 0x1F23),
                                    (u32) func_808002E8_chcablespark,
                                    0x0};
-u8 D_80800BD0_chcablespark[12] = {0x0, 0x13, 0x5, 0xC, 0x0, 0xD, 0x1, 0xC, 0x1, 0x19, 0x0, 0x0};
-CableSparkRange26 D_80800BDC_chcablespark = {2.5e+02f, 4e+02f};
+s16 D_80800BD0_chcablespark[6] = {19, 1292, 13, 268, 281, 0};
+CableSparkRange D_80800BDC_chcablespark = {{2.5e+02f, 4e+02f}};
+
+ActorData* chcablespark_entrypoint_0()
+{
+    return &D_80800B88_chcablespark;
+}
+
+void func_8080000C_chcablespark(Actor* arg0)
+{
+    s32 done;
+    s32 far;
+    s32 hit;
+
+    arg0->unk64_24 = FALSE;
+    if (!func_80800828_chcablespark(arg0)) {
+        return;
+    }
+    arg0->unk64_24 = TRUE;
+    _subaddieaudioloop_entrypoint_4(arg0, arg0->position, arg0->unk70_10 == 3, D_80800BD0_chcablespark);
+    done = timer_reachedZero_dupe(&arg0->unk58);
+    switch (arg0->unk70_10) {
+        case 1:
+            if (arg0->unk64_29) {
+                if (done && _subaddiejoy_entrypoint_6(arg0, 1) == 1) {
+                    func_80101FDC(arg0, 2);
+                    arg0->unk58 = 0.25f;
+                }
+            } else if (done && !func_808007B8_chcablespark(arg0)) {
+                func_80101FDC(arg0, 3);
+                arg0->unk58 = rand_fBounded(0.8f, 1.2f);
+                func_80800668_chcablespark(arg0);
+                func_800C8FE0(CABLESPARK_DATA(arg0)->unk18, 1);
+            }
+            break;
+
+        case 2:
+            if (done) {
+                func_80101FDC(arg0, 3);
+                arg0->unk58 = 1.0f;
+                func_80800668_chcablespark(arg0);
+                func_800C8FE0(CABLESPARK_DATA(arg0)->unk18, 1);
+            }
+            break;
+
+        case 3:
+            far = arg0->unk64_29 ? FALSE : func_808007B8_chcablespark(arg0);
+            hit = func_80800970_chcablespark(arg0);
+            func_800C8E84(CABLESPARK_DATA(arg0)->unk18, D_80800B70_chcablespark[rand_percentChance(0.35f)]);
+            if (done || far || hit) {
+                func_80101FDC(arg0, 1);
+                if (arg0->unk64_29) {
+                    arg0->unk58 = rand_fBounded(1.2f, 1.4f);
+                } else {
+                    arg0->unk58 = 2.0f;
+                }
+                func_800C8FE0(CABLESPARK_DATA(arg0)->unk18, 0);
+            }
+            break;
+    }
+}
+
+void func_8080024C_chcablespark(Actor* arg0)
+{
+    CABLESPARK_DATA(arg0)->unk0 = 0;
+    arg0->unk58 = rand_fBounded(0.0f, 2.0f);
+    if (arg0->unk74_7 == 0x35 && func_80800828_chcablespark(arg0)) {
+        _subaddieDll_entrypoint_4(arg0, 1);
+    }
+    func_808008BC_chcablespark(arg0);
+}
+
+void func_808002BC_chcablespark(Actor* arg0)
+{
+    if (CABLESPARK_DATA(arg0)->unk0) {
+        func_800E87E0(CABLESPARK_DATA(arg0)->unk0);
+    }
+}
+
+s32 func_808002E8_chcablespark(Actor* arg0, s32 msg, s32 arg2)
+{
+    f32 vec[3];
+    f32 inv;
+
+    switch (msg) {
+        case 0xA:
+            arg0->unk64_24 = func_80800828_chcablespark(arg0);
+            if (arg0->unk74_7 == 0x35) {
+                arg0->unk64_24 = FALSE;
+                if (func_80800828_chcablespark(arg0)) {
+                    _subaddieDll_entrypoint_4(arg0, 1);
+                    return TRUE;
+                }
+            }
+            break;
+
+        case 0x95:
+            func_80800A48_chcablespark(arg0);
+            return TRUE;
+
+        case 0x97:
+            inv = 1.0f / arg0->scale;
+            ml_vec3f_getVecFromYaw(vec, arg0->rotation[1], 150.0f * inv);
+            vec[1] += 175.0f * inv;
+            func_80101010(vec);
+            return TRUE;
+
+        default:
+            return FALSE;
+    }
+    return TRUE;
+}
+
+void func_8080040C_chcablespark(Actor* arg0, GraphicsBuffers* arg1)
+{
+    f32 rotation[3];
+
+    arg0->unk64_20 = (s32)arg0->unk64_20 ^ 1;
+    func_800DF830(1);
+    func_800DF744(4, func_80800828_chcablespark(arg0) ? 1 : 2);
+    func_800DE448(arg0->position, arg0->rotation, arg0->scale, NULL, (s32)asset_load(0x6BC));
+    arg0->unk7C_12 = func_800DF350();
+    if (arg0->unk70_10 == 3) {
+        func_80800590_chcablespark(arg0, rotation);
+        func_800DF744(1, rand_iBounded(0, 4));
+        func_800DF47C(func_801015D0, arg0);
+        func_800DE448(arg0->position, rotation, arg0->scale, NULL, func_8010347C(arg0->unk0));
+        if (func_800E88E4(CABLESPARK_DATA(arg0)->unk0) == 1 && arg0->unk64_20 && arg0->unk7C_12) {
+            func_800E3A58((Vec3f*)rotation);
+            func_800DF830(0);
+            func_800DE448(arg0->position, rotation, arg0->scale, NULL, (s32)asset_load(0x6BB));
+        }
+    }
+}
+
+void func_80800590_chcablespark(Actor* arg0, f32 rotation[3])
+{
+    f32 target[3];
+    f32 diff[3];
+    f32 dir[3];
+    f32 normal[3];
+    f32 yaw;
+
+    yaw = 0.0f;
+    func_800E3980(target);
+    ml_getdiff_vec3f(diff, arg0->position, target);
+    func_800EEC30(dir, CABLESPARK_DATA(arg0)->unk14, CABLESPARK_DATA(arg0)->unk10, 100.0f);
+    if (arg0->position[1] < target[1]) {
+        ml_vec3f_cross_product(normal, dir, diff);
+    } else {
+        ml_vec3f_cross_product(normal, diff, dir);
+    }
+    func_800F1884(normal, &yaw);
+    rotation[0] = CABLESPARK_DATA(arg0)->unk14;
+    rotation[1] = CABLESPARK_DATA(arg0)->unk10;
+    rotation[2] = ml_normalizeAngle_f(yaw - 90.0f);
+}
+
+void func_80800668_chcablespark(Actor* arg0)
+{
+    f32 target[3];
+    f32 angles[2];
+    f32 pitch;
+    f32 yaw;
+
+    func_800E3980(target);
+    func_800F18FC(arg0->position, target, angles);
+    angles[1] = func_800F1DCC(arg0->rotation[1], angles[1]);
+    angles[0] = -angles[0];
+    yaw = (mlAbsF(angles[1]) > 45.0f) ? 0.0f : (angles[1] > 0.0f) ? 15.0f : -15.0f;
+    pitch = (mlAbsF(angles[0]) > 45.0f) ? 0.0f : (angles[0] < 0) ? 15.0f : -15.0f;
+    CABLESPARK_DATA(arg0)->unk10 = ml_normalizeAngle_f(arg0->rotation[1] + yaw);
+    CABLESPARK_DATA(arg0)->unk14 = ml_normalizeAngle_f(pitch);
+}
+
+s32 func_808007B8_chcablespark(Actor* arg0)
+{
+    f32 position[3];
+
+    if (arg0->unk74_7 == 0x35) {
+        return FALSE;
+    }
+    func_8010D254(position);
+    return ml_vec3f_distance_sq(arg0->position, position) > 1000000.0f;
+}
+
+s32 func_80800828_chcablespark(Actor* arg0)
+{
+    switch (arg0->unk74_7 - 0x32) {
+        case 1:
+            if (!flag_getValue(FLAG_0EB_MAGIC_POWER_SAUCER_OF_PERIL)) {
+                return FALSE;
+            }
+            break;
+
+        case 2:
+            if (!flag_getValue(FLAG_0EC_MAGIC_POWER_DODGEM_DOME)) {
+                return FALSE;
+            }
+            break;
+
+        case 3:
+            if (!flag_getValue(FLAG_18C_UNK)) {
+                return FALSE;
+            }
+            break;
+    }
+    return TRUE;
+}
+
+void func_808008BC_chcablespark(Actor* arg0)
+{
+    f32 front[3];
+    f32 back[3];
+    f32 hit[3];
+
+    ml_vec3f_copy(front, arg0->position);
+    ml_translateAngleDist(front, arg0->rotation[1], 100.0f);
+    ml_vec3f_copy(back, arg0->position);
+    ml_translateAngleDist(back, arg0->rotation[1], -50.0f);
+    if (func_800BEF00(front, back, hit, arg0->unk14)) {
+        ml_vec3f_copy(arg0->position, back);
+        ml_translateAngleDist(arg0->position, arg0->rotation[1], arg0->scale * 5.0f);
+        func_80103014(arg0);
+    }
+}
+
+s32 func_80800970_chcablespark(Actor* arg0)
+{
+    f32 position[3];
+    f32 range;
+    f32 playerPos[3];
+    f32 radius;
+    s32 player;
+
+    player = character_getActiveIndex();
+    if (!func_800F6478(player)) {
+        return FALSE;
+    }
+    radius = func_800F57F0(player, playerPos);
+    ml_vec3f_copy(position, arg0->position);
+    ml_translateAngleDist(position, arg0->rotation[1], arg0->scale * 40.0f);
+    range = arg0->scale * 50.0f;
+    if (func_800F0008(position, range, playerPos, radius) && func_800F7B9C(player, 0x51) == 2) {
+        _chelectricfence_entrypoint_1(arg0, playerPos);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void func_80800A48_chcablespark(Actor* arg0)
+{
+    CableSparkRange range;
+
+    range = D_80800BDC_chcablespark;
+    range.f[0] *= arg0->scale;
+    range.f[1] *= arg0->scale;
+    CABLESPARK_DATA(arg0)->unk18 = func_800C8A98();
+    func_800C8E84(CABLESPARK_DATA(arg0)->unk18, D_80800B70_chcablespark[0]);
+    func_800C8CB8(CABLESPARK_DATA(arg0)->unk18, arg0->position);
+    func_800C8F64(CABLESPARK_DATA(arg0)->unk18, 0xB);
+    func_800C8D4C(CABLESPARK_DATA(arg0)->unk18, range.f);
+    func_800C8FE0(CABLESPARK_DATA(arg0)->unk18, arg0->unk70_10 == 3);
+    CABLESPARK_DATA(arg0)->unk0 = func_800E8714(1);
+    func_800E8830(CABLESPARK_DATA(arg0)->unk0, arg0->position);
+    arg0->unk64_24 = func_80800828_chcablespark(arg0);
+    if (arg0->unk74_7 == 0x35) {
+        arg0->unk64_24 = FALSE;
+    }
+}

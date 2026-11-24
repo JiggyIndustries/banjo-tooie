@@ -1,23 +1,38 @@
-// Most likely the quicksand/sludge baddie: lurks submerged, grabs the player and spits them out
-// toward a landing point (or swallows them at 1 health), then relocates inside its zone.
-#include "common.h"
+#include "ch/quicksandbaddy.h"
 
-extern f32 func_800C6920(f32[3], f32, f32, s32);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern f32 rand_f(void);
-extern s32 func_800B53A4(s32);
-extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
-extern s32 D_80801370_chquicksandbaddy[];
-extern s32 D_80801390_chquicksandbaddy[];
-extern u8 D_80801394_chquicksandbaddy[];
-extern u8 _chquicksandbaddy_entrypoint_0[];
-extern u8 D_808013D4_chquicksandbaddy[];
-extern void *actor_getAdditionalMem(Actor *, u32);
-extern int ml_vec3f_is_not_zero(f32 *);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern int D_808013D8_chquicksandbaddy[];
-extern void *func_80100074(Actor *, s32, s32);
-extern f32 rand_fBounded(f32, f32);
+#define QUICKSANDBADDY_DATA(a) ((QuicksandBaddyData*)(a)->actorData)
+
+typedef struct {
+    /* 0x00 */ f32 unk0[3];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ u8 pad18[4];
+    /* 0x1C */ f32 unk1C;
+} QuicksandBaddyData;
+
+typedef struct {
+    /* 0x00 */ f32 unk0[3][3];
+} QuicksandBaddyMem;
+
+typedef struct {
+    /* 0x00 */ u16 unk0;
+    /* 0x02 */ u8 pad2[6];
+} QuicksandBaddyEntry;
+
+typedef struct {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+} QuicksandBaddyConfig;
+
+extern QuicksandBaddyEntry D_808012A4_chquicksandbaddy[];
+
+f32 func_80800CC0_chquicksandbaddy(Actor* arg0);
+s32 func_80800CFC_chquicksandbaddy(Actor* arg0, f32 arg1[3], f32 arg2[3]);
+s32 func_80800DBC_chquicksandbaddy(Actor* arg0);
+void func_80800FC8_chquicksandbaddy(f32 arg0[3], f32 arg1, s32 arg2);
+s32 func_808010A0_chquicksandbaddy(u8 arg0[4]);
+
 typedef struct {
     f32 unk_0;
     u16 unk_4;
@@ -27,80 +42,86 @@ typedef struct {
     f32 time;
     f32 unk_4;
 } QuicksandSoundEvent;
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern void func_800C4140(s32, f32 *, s32);
-extern void func_800F7C58(s32, s32, s32);
-extern f32 character_getGroundHeight(s32);
-extern f32 func_80103EAC(Actor *);
-extern f32 *func_800CC63C(s32, s32);
-extern void ml_vec3f_getVecFromYaw(f32 *, f32, f32);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern void func_800F4F34(s32, f32 *, f32, f32);
-extern s32 func_80101E14(Actor *, f32);
-extern void func_80101EE4(Actor *, f32);
-extern f32 func_80101F24(Actor *);
-extern void *func_800C6A7C(f32 *, f32 *, f32 *, u32);
-extern s32 func_800CC338(f32 *, s32, s32);
-extern s32 timer_reachedZero_dupe(f32 *);
-extern f32 timer_countUp(f32 *);
-extern s32 func_800E3980(s32);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern int func_800F6AA4(s32);
-extern void func_800F7D90(s32, s32, s32, s32);
-extern void func_800FC660(u32);
-extern s32 func_80101DDC(void *);
-extern void func_80102424(void *, s32);
-extern void func_80103014(s32);
-extern void func_8010D254(s32);
 typedef struct {
     u8 pad_0[0x78];
     u32 p78 : 8;
     u32 attempt : 4;
     u32 rest : 20;
 } QS78;
-f32 func_80800CC0_chquicksandbaddy();
+extern u8 boot_thread_stack[];
 
-extern f32 mlAbsF(f32);
-int func_808010A0_chquicksandbaddy();
-s32 func_80800CFC_chquicksandbaddy();
+int func_80801154_chquicksandbaddy(Actor *actor, f32 *out_pos);
+void func_80800140_chquicksandbaddy(Actor *actor);
+void func_80800000_chquicksandbaddy(Actor* arg0);
 
-// Init: stores the positions of up to 3 marker props (0x510) as landing points.
-void func_80800000_chquicksandbaddy(Actor *actor)
+QuicksandAnimation D_808012A0_chquicksandbaddy[8] = {
+    0.0f, 0x0,   0x0,  0.0f, 0x0, 0x0, 0.0f, 0x0,   0x0,  0.0f, 0x0,   0x0,
+    4.5f, 0x1E4, 0x4A, 0.0f, 0x0, 0x0, 4.5f, 0x1E4, 0x4A, 4.5f, 0x1E4, 0xA};
+u8 D_808012E0_chquicksandbaddy[16] = {0x0, 0x13, 0x4,  0x9C, 0x0, 0xA, 0x1, 0x0,
+                                      0x0, 0x16, 0x75, 0x30, 0x0, 0x0, 0x0, 0x0};
+u8 D_808012F0_chquicksandbaddy[16] = {0x0, 0x13, 0x5,  0xD1, 0x0, 0xA, 0x1, 0x66,
+                                      0x0, 0x16, 0x7D, 0x0,  0x0, 0x0, 0x0, 0x0};
+u8 D_80801300_chquicksandbaddy[16] = {0x0, 0x13, 0x4,  0x9E, 0x0, 0xA, 0x0, 0x99,
+                                      0x0, 0x16, 0x61, 0xA8, 0x0, 0x0, 0x0, 0x0};
+u8 D_80801310_chquicksandbaddy[16] = {0x3E, 0x2E, 0x14, 0x7B, 0x3E, 0x94, 0x7A, 0xE1,
+                                      0x3E, 0xE1, 0x47, 0xAE, 0xBF, 0x80, 0x0,  0x0};
+QuicksandSoundEvent D_80801320_chquicksandbaddy[10] = {0.0f,  1.0f,  0.4f, 0.95f, 0.8f,  0.9f, 1.2f,
+                                                       0.85f, 1.6f,  0.8f, 2.0f,  0.75f, 2.4f, 0.7f,
+                                                       2.5f,  -2.0f, 2.8f, 0.65f, 5.5f,  -1.0f};
+s32 D_80801370_chquicksandbaddy[8] = {0x1D09DB, 0x161001, 0x2B0280, 0x3000015,
+                                      0x4000C0, 0x220080, 0x800180, 0x2000000};
+u8 D_80801390_chquicksandbaddy[4] = {0, 0, 0, 0x8C};
+s32 D_80801394_chquicksandbaddy[16] = {0x1D09D9, 0x1BFC18, 0xFC7C002D, 0x12C0190, 0x161000, 0x23001E, 0x15000C, 0xE6002B,
+    0x4000400, 0x2F0080, 0x800000, 0x330059, 153, 0x31FFF6, 7, 0x10000};
+u8 D_808013D4_chquicksandbaddy[4] = {0, 0, 0, 0xFF};
+int D_808013D8_chquicksandbaddy[18] = {0x15801EF,
+                                       0x66E0001,
+                                       (u32) &D_808012A0_chquicksandbaddy,
+                                       (u32) func_80800140_chquicksandbaddy,
+                                       (u32) func_80105834,
+                                       (u32) func_80101870,
+                                       0x1F400000,
+                                       0x0,
+                                       0x0,
+                                       0x21,
+                                       0x0,
+                                       0x0,
+                                       0x0,
+                                       (u32) func_80800000_chquicksandbaddy,
+                                       (u32) func_80107C2C,
+                                       (u32) ((u8 *) boot_thread_stack + 0x1F22),
+                                       0x0,
+                                       0x0};
+
+void func_80800000_chquicksandbaddy(Actor* arg0)
 {
-    s32 prop_ids[3];
+    Prop* props[3];
     s32 count;
     s32 i;
-    f32(*spawn_points)[3];
+    QuicksandBaddyMem* mem;
 
-    count = _gccubesearch_entrypoint_9(0x510, prop_ids, 3);
-    if (count) {
-        spawn_points = func_80100074(actor, 1, 0x24);
-        i = 0;
-        for (; i < count; i++) {
-            _gspropctrl_entrypoint_11(prop_ids[i], spawn_points[i]);
+    count = _gccubesearch_entrypoint_9(0x510, props, 3);
+    if (count != 0) {
+        mem = (QuicksandBaddyMem*)func_80100074(arg0, 1, sizeof(QuicksandBaddyMem));
+        for (i = 0; i < count; i++) {
+            _gspropctrl_entrypoint_11(props[i], mem->unk0[i]);
         }
         for (; i < 3; i++) {
-            ml_vec3f_clear(spawn_points[i]);
+            ml_vec3f_clear(mem->unk0[i]);
         }
     }
-    if (!_subaddieDll_entrypoint_1(actor)) {
-        func_800FFA88(actor->unk0);
+    if (!_subaddieDll_entrypoint_1(arg0)) {
+        func_800FFA88(arg0->unk0);
         return;
     }
-    *(f32 *) ((u8 *) actor + 0x34) = actor->position[1];
-    actor->unk58 = 0.2f;
-    *(f32 *) ((u8 *) actor + 0x24) = 0.0f;
-    actor->unk54 = 0.0f;
-    actor->unk54 = actor->position[1] - func_80800CC0_chquicksandbaddy(actor);
-    *(f32 *) ((u8 *) actor + 0x28) = rand_fBounded(20.0f, 30.0f);
-    ((u8 *) actor)[0x65] &= ~1;
+    QUICKSANDBADDY_DATA(arg0)->unk1C = arg0->position[1];
+    arg0->unk58 = 0.2f;
+    QUICKSANDBADDY_DATA(arg0)->unkC = 0.0f;
+    arg0->unk54 = 0.0f;
+    arg0->unk54 = arg0->position[1] - func_80800CC0_chquicksandbaddy(arg0);
+    QUICKSANDBADDY_DATA(arg0)->unk10 = rand_fBounded(20.0f, 30.0f);
+    arg0->unk64_16 = FALSE;
 }
-
-void func_80800FC8_chquicksandbaddy(s32 param_0, f32 param_1, s32 param_2);
-
-void chquicksandbaddy_entrypoint_0();
-
-s32 func_80800DBC_chquicksandbaddy();
 
 // Matching: the line breaks in this function are needed for the match.
 void func_80800140_chquicksandbaddy(Actor *actor)
@@ -330,132 +351,120 @@ void func_80800140_chquicksandbaddy(Actor *actor)
     }
 }
 
-// Ground height below the actor plus its height offset.
-f32 func_80800CC0_chquicksandbaddy(Actor *actor)
+f32 func_80800CC0_chquicksandbaddy(Actor* arg0)
 {
-    f32 ground_y;
+    f32 y;
 
-    ground_y = func_800C6920(actor->position, 500.0f, -500.0f, 0) + actor->unk54;
-    return ground_y;
+    y = func_800C6920(arg0->position, 500.0f, -500.0f, 0) + arg0->unk54;
+    return y;
 }
 
-// True if the target point is in reach: close, similar height, clear line of sight.
-s32 func_80800CFC_chquicksandbaddy(actor, pos, target)
-Actor *actor;
-f32 *pos;
-f32 *target;
+s32 func_80800CFC_chquicksandbaddy(Actor* arg0, f32 arg1[3], f32 arg2[3])
 {
-    f32 hit_pos[3];
+    f32 sp1C[3];
 
-    if (!actor->unk64_20)
-        return 0;
-    if (ml_vec3f_distance_sq(pos, target) > 4000000.0f)
-        return 0;
-    if (mlAbsF(target[1] - pos[1]) > 500.0f)
-        return 0;
-    if (func_800C6A7C(pos, target, hit_pos, 0))
-        return 0;
-    return 1;
+    if (!arg0->unk64_20) {
+        return FALSE;
+    }
+    if (ml_vec3f_distance_sq(arg1, arg2) > 4000000.0f) {
+        return FALSE;
+    }
+    if (mlAbsF(arg2[1] - arg1[1]) > 500.0f) {
+        return FALSE;
+    }
+    if (func_800C6A7C(arg1, arg2, sp1C, 0)) {
+        return FALSE;
+    }
+    return TRUE;
 }
 
-// True if the player is in a state to be attacked and this actor is the nearest of its group.
-s32 func_80800DBC_chquicksandbaddy(Actor *actor)
+s32 func_80800DBC_chquicksandbaddy(Actor* arg0)
 {
-    f32 player_pos[3];
-    Actor *group[20];
-    s32 group_count;
+    f32 playerPos[3];
+    Actor* actors[20];
+    s32 count;
     s32 i;
-    Actor **other;
-    f32 own_dist;
+    f32 dist;
 
-    if (!func_8010C500())
-        return 0;
-    if (func_800F55D0(character_getActiveIndex()))
-        return 0;
-    if (!func_800F6E00(character_getActiveIndex()))
-        return 0;
-    if (!character_isStable(character_getActiveIndex()))
-        return 0;
-    group_count = _subaddiefind_entrypoint_4(0x1EF, group, 20);
-    character_getCoords(character_getActiveIndex(), player_pos);
-    i = 0;
-    if (group_count > 0) {
-        other = group;
-        do {
-            if (actor != *other && (*(u32 *) ((u8 *) actor + 0x70) >> 25) ==
-                                           (*(u32 *) ((u8 *) *other + 0x70) >> 25)) {
-                own_dist = ml_vec3f_distance_sq(player_pos, actor->position);
-                if (ml_vec3f_distance_sq(player_pos, (*other)->position) < own_dist)
-                    return 0;
+    if (!func_8010C500(arg0)) {
+        return FALSE;
+    }
+    if (func_800F55D0(character_getActiveIndex())) {
+        return FALSE;
+    }
+    if (!func_800F6E00(character_getActiveIndex())) {
+        return FALSE;
+    }
+    if (!character_isStable(character_getActiveIndex())) {
+        return FALSE;
+    }
+    count = _subaddiefind_entrypoint_4(0x1EF, actors, 20);
+    character_getCoords(character_getActiveIndex(), playerPos);
+    for (i = 0; i < count; i++) {
+        if (arg0 != actors[i] && arg0->unk70_25 == actors[i]->unk70_25) {
+            dist = ml_vec3f_distance_sq(playerPos, arg0->position);
+            if (ml_vec3f_distance_sq(playerPos, actors[i]->position) < dist) {
+                return FALSE;
             }
-            i++;
-            other++;
-        } while (i != group_count);
-    }
-    return timer_reachedZero_dupe(&actor->unk58) == 0;
-}
-
-// Spawns particles at pos (75% chance).
-void chquicksandbaddy_entrypoint_0(s32 unk_0, f32 *pos)
-{
-    s32 emitter;
-    if (rand_f() < 0.75f && func_808010A0_chquicksandbaddy(D_80801390_chquicksandbaddy) &&
-        func_8001210C(3)) {
-        emitter = func_800B53A4(1);
-        func_800BABB8(emitter, pos, NULL, 2.0f, D_80801370_chquicksandbaddy);
-        func_800BAB80(emitter, D_80801390_chquicksandbaddy);
-        func_800BA22C(emitter, 1);
-    }
-}
-
-// Spawns sand or sludge particles at pos.
-void func_80800FC8_chquicksandbaddy(s32 pos, f32 ground_y, s32 count)
-{
-    s32 emitter;
-
-    if (func_808010A0_chquicksandbaddy(&D_808013D4_chquicksandbaddy) != 0) {
-        emitter = func_800B53A4(count);
-        func_800BABB8(emitter, pos, pos, 1.0f, &D_80801394_chquicksandbaddy);
-        if (count >= 2) {
-            func_800BA714(emitter, 0x32, 0x64);
         }
-        func_800BAB80(emitter, &D_808013D4_chquicksandbaddy);
-        func_800BA4D0(emitter, (s16) (s32) ground_y);
-        func_800BA544(emitter, &_chquicksandbaddy_entrypoint_0);
-        func_800BA22C(emitter, count);
+    }
+    return !timer_reachedZero_dupe(&arg0->unk58);
+}
+
+void chquicksandbaddy_entrypoint_0(s32 arg0, f32* arg1)
+{
+    s32 particle;
+
+    if (rand_f() < 0.75f && func_808010A0_chquicksandbaddy(D_80801390_chquicksandbaddy) && func_8001210C(3)) {
+        particle = func_800B53A4(1);
+        func_800BABB8(particle, arg1, NULL, 2.0f, D_80801370_chquicksandbaddy);
+        func_800BAB80(particle, D_80801390_chquicksandbaddy);
+        func_800BA22C(particle, 1);
     }
 }
 
-// Sets the particle colour by map; returns 0 on maps without these particles.
-int func_808010A0_chquicksandbaddy(rgb)
-Gtexture *rgb;
+void func_80800FC8_chquicksandbaddy(f32 arg0[3], f32 arg1, s32 arg2)
 {
-    u8 grey = 0xB4;
-    switch (map_getCurrent()) {
-        case 0xB9:
-        case 0xC4:
-            *(u8 *) ((char *) rgb + 0x0) = 0xC8;
-            *(u8 *) ((char *) rgb + 0x1) = 0xA0;
-            *(u8 *) ((char *) rgb + 0x2) = 0x32;
-            return 1;
+    s32 particle;
 
-        case 0x100:
-        case 0x10F:
-        case 0x15C:
-            *(u8 *) ((char *) rgb + 0x0) = grey;
-            *(u8 *) ((char *) rgb + 0x1) = grey;
-            *(u8 *) ((char *) rgb + 0x2) = grey;
-            return 1;
-
-        case 0x106:
-            *(u8 *) ((char *) rgb + 0x0) = 0x32;
-            *(u8 *) ((char *) rgb + 0x1) = 0xA0;
-            *(u8 *) ((char *) rgb + 0x2) = 0x32;
-            return 1;
-
-        default:
-            return 0;
+    if (func_808010A0_chquicksandbaddy(D_808013D4_chquicksandbaddy)) {
+        particle = func_800B53A4(arg2);
+        func_800BABB8(particle, arg0, arg0, 1.0f, D_80801394_chquicksandbaddy);
+        if (arg2 >= 2) {
+            func_800BA714(particle, 0x32, 0x64);
+        }
+        func_800BAB80(particle, D_808013D4_chquicksandbaddy);
+        func_800BA4D0(particle, (s32)arg1);
+        func_800BA544(particle, _chquicksandbaddy_entrypoint_0);
+        func_800BA22C(particle, arg2);
     }
+}
+
+s32 func_808010A0_chquicksandbaddy(u8 arg0[4])
+{
+    switch (map_getCurrent()) {
+        case MAP_B9_MT_PRISON_COMPOUND:
+        case MAP_C4_MT_JADE_SNAKE_GROVE:
+            arg0[0] = 200;
+            arg0[1] = 160;
+            arg0[2] = 50;
+            return TRUE;
+
+        case MAP_100_GI_OUTSIDE:
+        case MAP_10F_GI_BASEMENT:
+        case MAP_15C_IOH_QUAGMIRE:
+            arg0[0] = 180;
+            arg0[1] = 180;
+            arg0[2] = 180;
+            return TRUE;
+
+        case MAP_106_GI_FLOOR_2:
+            arg0[0] = 50;
+            arg0[1] = 160;
+            arg0[2] = 50;
+            return TRUE;
+    }
+    return FALSE;
 }
 
 // Finds the landing point nearest to the actor, copies it to out_pos and returns its index (-1 if none).
@@ -503,57 +512,7 @@ int func_80801154_chquicksandbaddy(Actor *actor, f32 *out_pos)
     return -1;
 }
 
-int *chquicksandbaddy_entrypoint_1()
+ActorData* chquicksandbaddy_entrypoint_1()
 {
-    return D_808013D8_chquicksandbaddy;
+    return &D_808013D8_chquicksandbaddy;
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C, from ROM values. Some tables point to
-// functions of this file; IDO schedules those differently unless the tables are in the same unit.
-// D_808012A4_chquicksandbaddy = D_808012A0_chquicksandbaddy + 0x4 (linker symbol in undefined_syms.us.txt).
-// D_808013D8_chquicksandbaddy is declared as int[] (uses written as NAME[0]).
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-extern u8 boot_thread_stack[];
-QuicksandAnimation D_808012A0_chquicksandbaddy[8] = {
-    0.0f, 0x0,   0x0,  0.0f, 0x0, 0x0, 0.0f, 0x0,   0x0,  0.0f, 0x0,   0x0,
-    4.5f, 0x1E4, 0x4A, 0.0f, 0x0, 0x0, 4.5f, 0x1E4, 0x4A, 4.5f, 0x1E4, 0xA};
-u8 D_808012E0_chquicksandbaddy[16] = {0x0, 0x13, 0x4,  0x9C, 0x0, 0xA, 0x1, 0x0,
-                                      0x0, 0x16, 0x75, 0x30, 0x0, 0x0, 0x0, 0x0};
-u8 D_808012F0_chquicksandbaddy[16] = {0x0, 0x13, 0x5,  0xD1, 0x0, 0xA, 0x1, 0x66,
-                                      0x0, 0x16, 0x7D, 0x0,  0x0, 0x0, 0x0, 0x0};
-u8 D_80801300_chquicksandbaddy[16] = {0x0, 0x13, 0x4,  0x9E, 0x0, 0xA, 0x0, 0x99,
-                                      0x0, 0x16, 0x61, 0xA8, 0x0, 0x0, 0x0, 0x0};
-u8 D_80801310_chquicksandbaddy[16] = {0x3E, 0x2E, 0x14, 0x7B, 0x3E, 0x94, 0x7A, 0xE1,
-                                      0x3E, 0xE1, 0x47, 0xAE, 0xBF, 0x80, 0x0,  0x0};
-QuicksandSoundEvent D_80801320_chquicksandbaddy[10] = {0.0f,  1.0f,  0.4f, 0.95f, 0.8f,  0.9f, 1.2f,
-                                                       0.85f, 1.6f,  0.8f, 2.0f,  0.75f, 2.4f, 0.7f,
-                                                       2.5f,  -2.0f, 2.8f, 0.65f, 5.5f,  -1.0f};
-s32 D_80801370_chquicksandbaddy[8] = {0x1D09DB, 0x161001, 0x2B0280, 0x3000015,
-                                      0x4000C0, 0x220080, 0x800180, 0x2000000};
-s32 D_80801390_chquicksandbaddy[1] = {0x8C};
-u8 D_80801394_chquicksandbaddy[64] = {
-    0x0, 0x1D, 0x9,  0xD9, 0x0, 0x1B, 0xFC, 0x18, 0xFC, 0x7C, 0x0, 0x2D, 0x1, 0x2C, 0x1, 0x90,
-    0x0, 0x16, 0x10, 0x0,  0x0, 0x23, 0x0,  0x1E, 0x0,  0x15, 0x0, 0xC,  0x0, 0xE6, 0x0, 0x2B,
-    0x4, 0x0,  0x4,  0x0,  0x0, 0x2F, 0x0,  0x80, 0x0,  0x80, 0x0, 0x0,  0x0, 0x33, 0x0, 0x59,
-    0x0, 0x0,  0x0,  0x99, 0x0, 0x31, 0xFF, 0xF6, 0x0,  0x0,  0x0, 0x7,  0x0, 0x1,  0x0, 0x0};
-u8 D_808013D4_chquicksandbaddy[4] = {0x0, 0x0, 0x0, 0xFF};
-int D_808013D8_chquicksandbaddy[18] = {0x15801EF,
-                                       0x66E0001,
-                                       (u32) &D_808012A0_chquicksandbaddy,
-                                       (u32) func_80800140_chquicksandbaddy,
-                                       (u32) func_80105834,
-                                       (u32) func_80101870,
-                                       0x1F400000,
-                                       0x0,
-                                       0x0,
-                                       0x21,
-                                       0x0,
-                                       0x0,
-                                       0x0,
-                                       (u32) func_80800000_chquicksandbaddy,
-                                       (u32) func_80107C2C,
-                                       (u32) ((u8 *) boot_thread_stack + 0x1F22),
-                                       0x0,
-                                       0x0};

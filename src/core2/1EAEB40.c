@@ -1,111 +1,12 @@
-// Prop-control trigger dispatcher: probably routes trigger-prop activations to handler tables or
-// section-skip warps, plus the current dialog speaker/expression and a pending-trigger state.
-#include "common.h"
+#include "core2/1EAEB40.h"
 
-extern s8 D_8012B431;
-extern unsigned char D_8012B430;
-extern s16 D_8012B432;
-typedef void (*D_8011B680Entry)(s32, s32);
-extern D_8011B680Entry D_8011B680[];
-typedef void (*D_8011B7C0Entry)(s32, s32);
-extern D_8011B7C0Entry D_8011B7C0[];
+typedef struct {
+    /* 0x0 */ u8 unk0;
+    /* 0x1 */ u8 unk1;
+    /* 0x2 */ s16 unk2;
+} Struct_8012B430;
 
-void func_800D52B0(void);
-
-// Current dialog speaker and facial expression: set by the dialog boxes, cleared every frame.
-void func_800D5250()
-{
-    func_800D52B0();
-}
-
-int func_800D5270()
-{
-    D_8012B431 = 0;
-}
-
-// Pending-trigger state in D_8012B430: id + 1 (u8), active flag (u8), value (s16).
-void func_800D527C(s32 id)
-{
-    int one;
-    // Matching: the temporaries `one` and `value` are needed for the match.
-    short value;
-    value = 0xFFFFu;
-    ((s8 *) &D_8012B430)[0] = (id & value) + 1;
-    one = 1;
-    value = one;
-    ((s8 *) &D_8012B430)[one] = value;
-}
-
-u8 func_800D5298()
-{
-    return D_8012B431;
-}
-
-s32 func_800D52A4(void)
-{
-    return *(u8 *) &D_8012B430;
-}
-
-void func_800D52B0(void)
-{
-    *(unsigned char *) ((char *) &D_8012B430 + 1) = 0;
-    *(short *) ((char *) &D_8012B430 + 2) = -1;
-    *(unsigned char *) ((char *) &D_8012B430 + 0) = 0;
-}
-
-int func_800D52CC(volatile int value)
-{
-    func_800D52B0();
-    D_8012B432 = value & 0xFFFFFFFFu;
-}
-
-s32 func_800D52F4()
-{
-    return D_8012B432;
-}
-
-// Dispatch of trigger-prop activations to handler tables or section-skip warps; pending trigger.
-void func_800D5300(s32 prop, s32 actor)
-{
-}
-
-void func_800D530C(s32 prop, s32 actor)
-{
-}
-
-// Called when an actor enters a trigger prop; dispatches on the prop control type.
-void func_800D5318(s32 prop, s32 actor)
-{
-    s32 frame;
-    switch (_gspropctrl_entrypoint_2(prop)) {
-        case 3:
-            frame = func_8001211C();
-            if ((_gspropctrl_entrypoint_3(prop) + 1) != frame) {
-                D_8011B680[_gspropctrl_entrypoint_4(prop)](prop, actor);
-            }
-            _gspropctrl_entrypoint_5(prop, frame);
-            return;
-        case 5:
-            _gcsectionskip_entrypoint_1(prop, *(u16 *) (prop + 8) + 0xA0,
-                                        *(s32 *) (prop + 12) & 0x7FFFFF, *(u8 *) (prop + 11),
-                                        actor);
-            return;
-        case 4:
-            D_8011B7C0[_gspropctrl_entrypoint_4(prop)](prop, actor);
-    }
-}
-
-func_800D5424(s32 id)
-{
-    s32 result;
-    result = id - 0x16;
-    return result;
-}
-
-func_800D542C(id)
-{
-    return id + 0x9A;
-}
+extern Struct_8012B430 D_8012B430;
 
 // TU-NOTE: the .data of this file is defined here in C. Its tables hold pointers to functions of
 // this file; IDO's assembler schedules some of these functions differently unless the tables are
@@ -117,166 +18,118 @@ extern void _chcoderoombits_entrypoint_1();
 extern void _chpotogoldgame_entrypoint_2();
 extern void _chprisonbits_entrypoint_5();
 extern void _gcgoto_entrypoint_7();
-extern void func_800A5598();
-extern void func_800A5550();
-extern void func_80090038();
-D_8011B680Entry D_8011B680[80] = {(void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) _gcgoto_entrypoint_9,
-                                  (void *) _gcgoto_entrypoint_10,
-                                  (void *) _gcgoto_entrypoint_11,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) _chcoderoombits_entrypoint_1,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) _chpotogoldgame_entrypoint_2,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) _chprisonbits_entrypoint_5,
-                                  (void *) _gcgoto_entrypoint_7,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300,
-                                  (void *) func_800D5300};
-D_8011B7C0Entry D_8011B7C0[80] = {(void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5598,
-                                  (void *) func_800A5550,
-                                  (void *) func_80090038,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  (void *) func_800D530C,
-                                  0,
-                                  0};
+
+void func_800D5300(s32 arg0, s32 arg1);
+void func_800D530C(s32 arg0, s32 arg1);
+
+void (*D_8011B680[80])(Prop*, void*) = {func_800D5300, func_800D5300, _gcgoto_entrypoint_9, _gcgoto_entrypoint_10, _gcgoto_entrypoint_11,
+    func_800D5300, func_800D5300, func_800D5300, _chcoderoombits_entrypoint_1, func_800D5300,
+    func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
+    func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
+    func_800D5300, _chpotogoldgame_entrypoint_2, func_800D5300, func_800D5300, func_800D5300,
+    func_800D5300, _chprisonbits_entrypoint_5, _gcgoto_entrypoint_7, func_800D5300,
+    func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
+    func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
+    func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
+    func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
+    func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
+    func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
+    func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
+    func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300, func_800D5300,
+    func_800D5300};
+void (*D_8011B7C0[80])(Prop*, void*) = {func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
+    func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
+    func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
+    func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800A5598, func_800A5598,
+    func_800A5598, func_800A5598, func_800A5598, func_800A5598, func_800A5598, func_800A5598,
+    func_800A5598, func_800A5598, func_800A5598, func_800A5598, func_800A5598, func_800A5598,
+    func_800A5598, func_800A5598, func_800A5598, func_800A5598, func_800A5598, func_800A5598,
+    func_800A5550, func_80090038, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
+    func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
+    func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
+    func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
+    func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
+    func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C, func_800D530C,
+    NULL, NULL};
+
+void func_800D5250()
+{
+    func_800D52B0();
+}
+
+void func_800D5270(void)
+{
+    D_8012B430.unk1 = 0;
+}
+
+void func_800D527C(s32 arg0)
+{
+    D_8012B430.unk0 = arg0 + 1;
+    D_8012B430.unk1 = 1;
+}
+
+u8 func_800D5298(void)
+{
+    return D_8012B430.unk1;
+}
+
+u8 func_800D52A4(void)
+{
+    return D_8012B430.unk0;
+}
+
+void func_800D52B0()
+{
+    D_8012B430.unk1 = 0;
+    D_8012B430.unk2 = -1;
+    D_8012B430.unk0 = 0;
+}
+
+void func_800D52CC(s32 arg0)
+{
+    func_800D52B0();
+    D_8012B430.unk2 = arg0;
+}
+
+s16 func_800D52F4(void)
+{
+    return D_8012B430.unk2;
+}
+
+void func_800D5300(s32 arg0, s32 arg1) {
+}
+void func_800D530C(s32 arg0, s32 arg1) {
+}
+
+void func_800D5318(Prop* prop, void* arg1)
+{
+    s32 time;
+
+    switch (_gspropctrl_entrypoint_2(prop))
+    {
+    case 3:
+        time = func_8001211C();
+        if ((s32)(_gspropctrl_entrypoint_3(prop) + 1) != time)
+        {
+            D_8011B680[_gspropctrl_entrypoint_4(prop)](prop, arg1);
+        }
+        _gspropctrl_entrypoint_5(prop, time);
+        break;
+    case 5:
+        _gcsectionskip_entrypoint_1(prop, prop->PropID + 0xA0, prop->unkC_0, prop->unkA_0, arg1);
+        break;
+    case 4:
+        D_8011B7C0[_gspropctrl_entrypoint_4(prop)](prop, arg1);
+        break;
+    }
+}
+
+s32 func_800D5424(s32 arg0)
+{
+    return arg0 - 0x16;
+}
+
+s32 func_800D542C(s32 arg0)
+{
+    return arg0 + 0x9A;
+}

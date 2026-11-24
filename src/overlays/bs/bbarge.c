@@ -1,30 +1,8 @@
-// Banjo-Kazooie Beak Barge: charge up, dash forward as an attack with a dust trail, recover.
-#include "common.h"
-#include "core2/anctrl.h"
-#include "overlays/ba/anim.h"
-#include "overlays/ba/assets.h"
-#include "overlays/ba/physics.h"
-#include "overlays/ba/timer.h"
-#include "overlays/bs/state.h"
-#include "core2/1E72EA0.h"
-#include "core2/1E68670.h"
-#include "core2/1E76880.h"
-#include "core2/1E76CC0.h"
-#include "core2/1E77A20.h"
-#include "core2/1E78BF0.h"
-#include "core2/1E79FD0.h"
-#include "core2/1EA0690.h"
-#include "buttons.h"
-#include "bs.h"
+#include "bs/bbarge.h"
 
-// TU-NOTE: the .data of this overlay (the BsScript table at the end) is defined in this file;
-// it holds function pointers, and IDO's assembler schedules those functions differently unless
-// the table is in the same unit.
-extern BsScript D_80800630_bsbbarge[4];
+extern BsScript D_80800630_bsbbarge[4]; //= {bsbbarge_end, bsbbarge_init, bsbbarge_update, func_8009AB78};
 
-// Substates: 1 charge-up, 2 wait before dash, 3 dash, 4 slow down, 5 recovery.
-void bsbbarge_setSubstate(PlayerState *self, int substate)
-{
+void bsbbarge_setSubstate(PlayerState *self, int substate) {
     switch (substate) {
         case 1:
             break;
@@ -42,8 +20,7 @@ void bsbbarge_setSubstate(PlayerState *self, int substate)
             func_8009D2D8(self, 1);
             baanim_setEndAndDuration(self, 0.565f, 1.0f);
             baphysics_set_target_horizontal_velocity(self, self->unk16C);
-            baphysics_set_horizontal_velocity(self, yaw_getIdeal(self),
-                                              baphysics_get_target_horizontal_velocity(self));
+            baphysics_set_horizontal_velocity(self, yaw_getIdeal(self), baphysics_get_target_horizontal_velocity(self));
             func_8009DF18(self, 0x3FF, 0.558f, 0x55F0);
             _badust_entrypoint_12(self, 2);
             baflag_set(self, 0x20);
@@ -57,12 +34,12 @@ void bsbbarge_setSubstate(PlayerState *self, int substate)
         case 5:
             baanim_setEndAndDuration(self, 1.0f, 1.5f);
             _badust_entrypoint_12(self, 1);
+            break;
     }
     self->unk160.word = substate;
 }
 
-void bsbbarge_end(PlayerState *self)
-{
+void bsbbarge_end(PlayerState *self) {
     func_8009E474(self);
     func_800C6DA0(0x41);
     func_800A0CF4(self, 0);
@@ -70,9 +47,8 @@ void bsbbarge_end(PlayerState *self)
     _badust_entrypoint_12(self, 0x1);
 }
 
-void bsbbarge_init(PlayerState *self)
-{
-    AnimCtrl *anctrl = baanim_getAnimCtrlPtr(self);
+void bsbbarge_init(PlayerState *self) {
+    AnimCtrl *anctrl =  baanim_getAnimCtrlPtr(self);
     anctrl_reset(anctrl);
     anctrl_setSmoothTransition(anctrl, 0);
     anctrl_setIndex(anctrl, ASSET_1C_ANIM_BSBBARGE);
@@ -83,10 +59,8 @@ void bsbbarge_init(PlayerState *self)
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, 14);
     yaw_setVelocityBounded(self, 300.0f, 6.5f);
     baphysics_set_target_yaw(self, yaw_getIdeal(self));
-    baphysics_set_target_horizontal_velocity(self,
-                                             baphysics_get_target_horizontal_velocity(self) * 0.3f);
-    baphysics_set_horizontal_velocity(self, yaw_getIdeal(self),
-                                      baphysics_get_target_horizontal_velocity(self));
+    baphysics_set_target_horizontal_velocity(self, baphysics_get_target_horizontal_velocity(self)*0.3f);
+    baphysics_set_horizontal_velocity(self, yaw_getIdeal(self), baphysics_get_target_horizontal_velocity(self));
     func_800A0CF4(self, 1);
     baflag_clear(self, 0x20);
     baflag_clear(self, 0xA);
@@ -99,55 +73,51 @@ void bsbbarge_init(PlayerState *self)
     bsbbarge_setSubstate(self, 1);
 }
 
-#ifndef NONMATCHING
-
-void bsbbarge_update(PlayerState *self)
-{
-    BanjoStateId next_state;
-    AnimCtrl *anctrl;
-    next_state = 0;
-    anctrl = baanim_getAnimCtrlPtr(self);
-    if (bakey_released(self, 9)) {
-        // Button released: dash at the shorter speed (see substate 2).
-        baflag_set(self, 0xA);
+void bsbbarge_update(PlayerState *self) {
+    BanjoStateId next_state = BS_STATE_0_INVALID;
+    AnimCtrl *anctrl =  baanim_getAnimCtrlPtr(self);
+    if (bakey_released(self, BUTTON_B)) {
+        baflag_set(self, 0xA); //miscFlag_set
     }
-    switch (self->unk160.word) {
+    switch(self->unk160.word) {
         case 1:
-            if (anctrl_isAt(anctrl, 0.139200002f) != 0) {
-                func_8009D874(self); // BK: func_80299BD4
+            if(anctrl_isAt(anctrl, 0.1392f)) {
+                func_8009D874(self); // BK:func_80299BD4();
             }
-            if (anctrl_isStopped(anctrl) != 0) {
+
+            if(anctrl_isStopped(anctrl)) {
                 bsbbarge_setSubstate(self, 2);
             }
             break;
 
         case 2:
             _batimer_decrement(self, 1);
-            if ((baflag_isFalse(self, 0xB) != 0) &&
-                (_batimer_isLessThan(self, 1, 0.100000001f) != 0)) {
-                if (baflag_isTrue(self, 0xC) != 0) {
+            if (baflag_isFalse(self, 0xB) && _batimer_isLessThan(self, 1, 0.1f)) {
+                if (baflag_isTrue(self, 0xC)) {
                     func_8009DF94(self, 0x4400, 1.0f, 0x7530);
                 } else {
                     func_8009DF94(self, 0x442D, 1.0f, 0x7530);
                 }
                 baflag_set(self, 0xB);
             }
-            if (_batimer_isZero(self, 1) != 0) {
+
+            if (_batimer_isZero(self, 1)){
                 bsbbarge_setSubstate(self, 3);
             }
+
             break;
 
         case 3:
             baphysics_set_target_horizontal_velocity(self, self->unk16C);
-            if (anctrl_isStopped(anctrl) != 0) {
+            if (anctrl_isStopped(anctrl)) {
                 bsbbarge_setSubstate(self, 4);
             }
             break;
 
         case 4:
             _batimer_decrement(self, 0);
-            if ((baflag_isFalse(self, 0xC) != 0) || (_batimer_isZero(self, 0) != 0)) {
-                self->unk16C = self->unk16C - 80.0f;
+            if (baflag_isFalse(self, 0xC) || _batimer_isZero(self, 0)) {
+                self->unk16C -= 80.0f;
             }
             baphysics_set_target_horizontal_velocity(self, self->unk16C);
             if (self->unk16C < 200.0f) {
@@ -156,36 +126,36 @@ void bsbbarge_update(PlayerState *self)
             break;
 
         case 5:
-            if (player_isStable(self) == 0) {
-                next_state = 0x2F;
+            if (!player_isStable(self)) {
+                next_state = BS_STATE_2F_FALL;
             }
-            if (anctrl_isAt(anctrl, 0.699999988f) != 0) {
+
+            if (anctrl_isAt(anctrl, 0.7f)) {
                 self->unk16C = 0.0f;
                 baflag_clear(self, 0x20);
             }
+
             baphysics_set_target_horizontal_velocity(self, self->unk16C);
-            if (anctrl_isAt(anctrl, 0.91930002f) != 0) {
-                next_state = 0x20;
+
+            if (anctrl_isAt(anctrl, 0.9193f)) {
+                next_state = BS_STATE_20_LANDING;
             }
+            break;
     }
 
-    if (baflag_isTrue(self, 0x20) != 0) {
+    if (baflag_isTrue(self, 0x20)) {
         func_8008EE88(self, 50.0f);
     }
-    if (player_inWater(self) != 0) {
-        next_state = 0x4C;
+
+    if (player_inWater(self)) {
+        next_state = BS_STATE_4C_LANDING_IN_WATER;
     }
+
     bs_setState(self, next_state);
 }
 
-#else
-void bsbbarge_update(0)
-{
-#endif
+BsScript bsbbarge_entrypoint_0(BsScriptType type) {
+    return D_80800630_bsbbarge[type];
+}
 
-    BsScript bsbbarge_entrypoint_0(BsScriptType type)
-    {
-        return D_80800630_bsbbarge[type];
-    }
-    BsScript D_80800630_bsbbarge[4] = {(void *) bsbbarge_end, (void *) bsbbarge_init,
-                                       (void *) bsbbarge_update, (void *) func_80099B94};
+BsScript D_80800630_bsbbarge[4] = {bsbbarge_end, bsbbarge_init, bsbbarge_update, func_80099B94};

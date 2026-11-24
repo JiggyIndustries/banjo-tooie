@@ -1,37 +1,17 @@
-// Clockwork Kazooie egg fuse: a 20 s countdown shown on the HUD, music/zone switch, and the
-// explode flag on timeout or when too deep underwater; also locks input while the egg launches.
-#include "common.h"
-#include "overlays/ba/babykaz.h"
-#include "overlays/ba/flag.h"
-#include "overlays/ba/key.h"
-#include "overlays/ba/stick.h"
-#include "overlays/ba/timer.h"
-#include "core2/1E66990.h"
-#include "core2/1E6F080.h"
-#include "core2/1E75920.h"
-#include "core2/1E78170.h"
-#include "core2/1E7BFA0.h"
-#include "core2/1EA0AA0.h"
-#include "core2/1ECA640.h"
-#include "core2/1ED4E30.h"
-#include "core2/1E99980.h"
+#include "ba/bykaz.h"
 
-// Clockwork Kazooie egg fuse: 20 s countdown shown on the HUD.
-s32 bababykaz_entrypoint_0(void)
-{
+s32 bababykaz_entrypoint_0(void) {
     return sizeof(BaBabyKaz);
 }
 
-void bababykaz_entrypoint_1(PlayerState *self)
-{
+void bababykaz_entrypoint_1(PlayerState *self) {
     if ((player_getTransformation(self) == TRANSFORM_11_CLOCKWORK) && !func_800EA068(0x20)) {
         func_8009EA94(self->babykaz->unk4);
     }
 }
 
-void bababykaz_entrypoint_2(PlayerState *self)
-{
-    if (!func_800EA068(0x20)) {
+void bababykaz_entrypoint_2(PlayerState *self) {
+    if(!func_800EA068(0x20)) {
         self->babykaz->unk4 = func_8009EA14();
     } else {
         self->babykaz->unk4 = 0.0f;
@@ -40,42 +20,35 @@ void bababykaz_entrypoint_2(PlayerState *self)
     self->babykaz->unk1 = 0;
 }
 
-s32 bababykaz_entrypoint_3(PlayerState *self)
-{
+s32 bababykaz_entrypoint_3(PlayerState *self) {
     return self->babykaz->unk1;
 }
 
-s32 bababykaz_entrypoint_4(PlayerState *self)
-{
+s32 bababykaz_entrypoint_4(PlayerState *self) {
     return self->babykaz->unk0;
 }
 
-s32 bababykaz_entrypoint_5(PlayerState *self)
-{
-    s32 slot = (bs_getSplitStatus() == 2) ? 0xB : 0x1;
+s32 bababykaz_entrypoint_5(PlayerState *self) {
+    TransformationId sp24 = (bs_getSplitStatus() == SPLIT_STATE_SPLIT) ? TRANSFORM_B_KAZOOIE : TRANSFORM_1_BK;
     s32 pad0;
 
-    if (func_800F8A5C(slot) != map_getCurrent()) {
+    if(func_800F8A5C(sp24) != map_getCurrent()) {
         return -1;
     } else {
-        return _character_findCharOfTransform(slot);
+        return _character_findCharOfTransform(sp24);
     }
 }
 
-// Restores the timer from the saved fuse value.
-void bababykaz_entrypoint_6(PlayerState *self)
-{
+void bababykaz_entrypoint_6(PlayerState *self){
     _batimer_set(self, 0xC, ml_map_f(self->babykaz->unk4, 0.0f, 20.0f, 0.0f, 20.0f));
+
 }
 
-void bababykaz_entrypoint_7(PlayerState *self, s32 value)
-{
-    self->babykaz->unk1 = value;
+void bababykaz_entrypoint_7(PlayerState *self, s32 arg1) {
+    self->babykaz->unk1 = arg1;
 }
 
-void bababykaz_entrypoint_8(PlayerState *self)
-{
-    // Fuse starts at 20 s.
+void bababykaz_entrypoint_8(PlayerState *self) {
     self->babykaz->unk4 = 20.0f;
     if (func_800EA068(0x800)) {
         func_800FC660(0x68);
@@ -84,41 +57,39 @@ void bababykaz_entrypoint_8(PlayerState *self)
     }
 }
 
-void bababykaz_entrypoint_9(PlayerState *self)
-{
+void bababykaz_entrypoint_9(PlayerState *self) {
     if (!func_800EA068(0x800)) {
         func_800C77DC(1);
     }
 }
 
-void bababykaz_entrypoint_10(PlayerState *self, s32 value)
-{
-    self->babykaz->unk0 = value;
+void bababykaz_entrypoint_10(PlayerState *self, s32 arg1) {
+    self->babykaz->unk0 = arg1;
 }
 
-void bababykaz_entrypoint_11(PlayerState *self)
-{
-    f32 time_left;
-    s32 hud_count;
-    s32 pad;
-    s32 can_tick;
-    s32 show_hud;
 
-    can_tick = !(func_8008E124(self) || func_800C954C() || func_800F8004(self->unk184) ||
-             func_800F99E8() || func_800F68B8(self->unk184));
-    show_hud = (can_tick && !(func_800C0638() || func_800D3948()));
-    if (can_tick && _batimer_decrement(self, 0xC)) {
+void bababykaz_entrypoint_11(PlayerState *self) {
+    f32 tmp_f0;
+    s32 tmp0;
+    s32 pad;
+    s32 sp38;
+    s32 sp28;
+
+    sp38 = !(func_8008E124(self) || func_800C954C()  || func_800F8004(self->unk184) || func_800F99E8() || func_800F68B8(self->unk184));
+    sp28 = (sp38 && !(func_800C0638() || func_800D3948())
+    );
+    if (sp38 && _batimer_decrement(self, 0xC)) {
         self->babykaz->unk1 = 1;
     }
-    time_left = _batimer_get(self, 0xC);
-    hud_count = ml_map_f(time_left, 0.0f, 20.0f, 1.0f, 21.0f) - 0.0001f;
-    self->babykaz->unk4 = ml_max_f(0.0f, (f32) hud_count);
+    tmp_f0 = _batimer_get(self, 0xC);
+    tmp0 = ml_map_f(tmp_f0, 0.0f, 20.0f, 1.0f, 21.0f) - 0.0001f;
+    self->babykaz->unk4 = ml_max_f(0.0f, (f32)tmp0);
 
-    if (show_hud) {
-        func_800D2498(0xC9, (s32) self->babykaz->unk4, 0);
+    if (sp28) {
+        func_800D2498(0xC9, (s32)self->babykaz->unk4, 0);
     }
 
-    // Explode when too deep under water.
+
     if (player_inWater(self)) {
         if (40.0f < (player_getWaterHeight(self) - player_getCoordVertical(self))) {
             self->babykaz->unk1 = 1;
@@ -126,21 +97,17 @@ void bababykaz_entrypoint_11(PlayerState *self)
     }
 }
 
-s32 bababykaz_entrypoint_12(PlayerState *self)
-{
-    return (s32) self->babykaz->unk4;
+s32 bababykaz_entrypoint_12(PlayerState *self) {
+    return (s32)self->babykaz->unk4;
 }
 
-// Locks stick and key input while the egg is launched.
-void bababykaz_entrypoint_13(PlayerState *self)
-{
+void bababykaz_entrypoint_13(PlayerState *self) {
     baflag_set(self, 0x34);
     bastick_func_8009F198(self, 1);
     bakey_func_80091C74(self, 1);
 }
 
-void bababykaz_entrypoint_14(PlayerState *self)
-{
+void bababykaz_entrypoint_14(PlayerState *self) {
     baflag_clear(self, 0x34);
     bastick_func_8009F198(self, 0);
     bakey_func_80091C74(self, 0);

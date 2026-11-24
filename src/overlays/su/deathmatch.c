@@ -1,74 +1,64 @@
-// Multiplayer respawn-point picker: finds spawn props and randomly picks one that is far from
-// all other players and was not the last one used.
-#include "common.h"
+#include "su/deathmatch.h"
 
-extern f32 rand_f(void);
-extern f32 rand_fBounded(f32, f32);
-extern f32 func_800EFC7C(f32 *, f32 *);
-
-void *B_80800300_sudeathmatch[40];
+Prop* B_80800300_sudeathmatch[40];
 u8 B_808003A0_sudeathmatch[40];
 s32 B_808003C8_sudeathmatch;
 
-// Picks a spawn prop (id 0x2B7) at least 400 units from other players and not the last one used.
-s32 sudeathmatch_entrypoint_0(s32 player, f32 *out_pos, f32 *out_rot)
+s32 sudeathmatch_entrypoint_0(s32 player, f32 position[3], f32 rotation[3])
 {
     s32 i;
-    s32 other_count;
-    Vec3f other_pos[8];
-    s32 spawn_count;
-    s32 pick;
-    s32 spawn_idx;
-    Vec3f spawn_pos;
-    s32 alive;
-    s32 yaw;
-    void *prop;
+    s32 count;
+    f32 others[8][3];
+    s32 numProps;
+    s32 slot;
+    s32 index;
+    f32 pos[3];
+    Prop* prop;
     s32 radius;
-    Vec3f offset;
+    s32 angle;
+    s32 pad;
+    f32 offset[3];
 
-    i = 0;
-    other_count = 0;
-    for (; i < character_getMaxCharacters(); i++) {
-        if (i != player && (alive = func_800F6438(i))) {
-            character_getCoords(i, other_pos[other_count++].f);
+    for (i = 0, count = 0; i < character_getMaxCharacters(); i++) {
+        if (i != player && func_800F6438(i)) {
+            character_getCoords(i, others[count++]);
         }
     }
-    spawn_count = _gccubesearch_entrypoint_9(0x2B7, B_80800300_sudeathmatch, 40);
-    if (spawn_count == 0) {
-        return 0;
+    numProps = _gccubesearch_entrypoint_9(0x2B7, B_80800300_sudeathmatch, 40);
+    if (numProps == 0) {
+        return FALSE;
     }
-    for (i = 0; i < spawn_count; i++) {
+    for (i = 0; i < numProps; i++) {
         B_808003A0_sudeathmatch[i] = i;
     }
-    spawn_count--;
-    B_808003A0_sudeathmatch[B_808003C8_sudeathmatch] = B_808003A0_sudeathmatch[spawn_count];
-    while (spawn_count > 0) {
-        pick = rand_f() * (spawn_count - 0.5f);
-        spawn_idx = B_808003A0_sudeathmatch[pick];
-        prop = B_80800300_sudeathmatch[spawn_idx];
-        _gspropctrl_entrypoint_11(prop, spawn_pos.f);
-        for (i = 0; i < other_count; i++) {
-            if (func_800EFC7C(spawn_pos.f, other_pos[i].f) < 160000.0f) {
-                if (spawn_count >= 2) {
-                    B_808003A0_sudeathmatch[pick] = B_808003A0_sudeathmatch[--spawn_count];
+    B_808003A0_sudeathmatch[B_808003C8_sudeathmatch] = B_808003A0_sudeathmatch[--numProps];
+    while (numProps > 0) {
+        slot = rand_f() * (numProps - 0.5f);
+        index = B_808003A0_sudeathmatch[slot];
+        prop = B_80800300_sudeathmatch[index];
+        _gspropctrl_entrypoint_11(prop, pos);
+        for (i = 0; i < count; i++) {
+            if (func_800EFC7C(pos, others[i]) < 160000.0f) {
+                if (numProps >= 2) {
+                    B_808003A0_sudeathmatch[slot] = B_808003A0_sudeathmatch[--numProps];
                 } else {
-                    i = other_count;
+                    i = count;
                 }
                 break;
             }
         }
-        if (i == other_count) {
+        if (i == count) {
             radius = _gspropctrl_entrypoint_8(prop);
-            yaw = _gspropctrl_entrypoint_12(prop);
-            offset.pos.x = rand_fBounded(-1.0f, 1.0f) * radius;
-            offset.pos.y = 0.0f;
-            offset.pos.z = rand_fBounded(-1.0f, 1.0f) * radius;
-            ml_vec3f_sum(out_pos, spawn_pos.f, offset.f);
-            out_rot[0] = out_rot[2] = 0.0f;
-            out_rot[1] = yaw;
-            B_808003C8_sudeathmatch = spawn_idx;
-            return 1;
+            angle = _gspropctrl_entrypoint_12(prop);
+            offset[0] = rand_fBounded(-1.0f, 1.0f) * radius;
+            offset[1] = 0.0f;
+            offset[2] = rand_fBounded(-1.0f, 1.0f) * radius;
+            ml_vec3f_sum(position, pos, offset);
+            rotation[0] = rotation[2] = 0.0f;
+            rotation[1] = angle;
+            B_808003C8_sudeathmatch = index;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

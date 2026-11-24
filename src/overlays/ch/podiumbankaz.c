@@ -1,210 +1,173 @@
-// The Split-Up pads (one podium for Banjo, one for Kazooie): once the Split Up ability is known
-// they light up and stepping on one starts the split-up state; first visit shows dialog 0xD82.
-#include "common.h"
+#include "ch/podiumbankaz.h"
 
-extern s32 _subaddiedialog_entrypoint_1(f32 *, s32, s32);
-extern s32 _subaddiedialog_entrypoint_11(Unk80132ED0 *, s32, s32, f32 *, void *);
-extern void func_80101FDC(Actor *, u32);
-extern s32 character_existsAtIndex(s32);
-extern s32 func_800F7B9C(s32, u32);
-extern Actor *func_80106790(Unk80132ED0 *);
-extern s32 func_800F7D38(s32, s32, f32 *, f32);
-extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
-extern void *D_80800500_chpodiumbankaz;
-extern int D_80800548_chpodiumbankaz[];
+void func_80800044_chpodiumbankaz(Actor* arg0);
+void func_80800228_chpodiumbankaz(Unk80132ED0* arg0, s32 arg1);
+void func_80800318_chpodiumbankaz(Unk80132ED0* arg0, s32 arg1);
+void func_808003C4_chpodiumbankaz(Actor* arg0, s32 arg1);
 
-// Pad is fully opaque once the Split Up ability is known.
-s32 func_80800000_chpodiumbankaz(s32 actor)
+void func_808000B8_chpodiumbankaz(Actor* arg0);
+void func_80800000_chpodiumbankaz(Actor* arg0);
+s32 func_808003EC_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2);
+void func_80800170_chpodiumbankaz(Actor* arg0);
+s32 func_80800464_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2);
+
+ActorData D_80800500_chpodiumbankaz = {617, 343, 0x7E2, 1, NULL, func_808000B8_chpodiumbankaz, func_80105834, func_80101870,
+    0x1F4, 0, 0.0f, 0, 0, {{16384, 2068}}, NULL, func_80108ED0, 0, 0, func_80800000_chpodiumbankaz,
+    func_80107C2C, {{-32760, 9234}}, func_808003EC_chpodiumbankaz, 0, 0};
+ActorData D_80800548_chpodiumbankaz = {616, 342, 0x7E1, 1, NULL, func_80800170_chpodiumbankaz, func_80105834, func_80101870,
+    0x1F4, 0, 0.0f, 0, 0, {{16384, 2068}}, NULL, func_80108ED0, 0, 0, func_80800000_chpodiumbankaz,
+    func_80107C2C, {{-32760, 9234}}, func_80800464_chpodiumbankaz, 0, 0};
+
+void func_80800000_chpodiumbankaz(Actor* arg0)
 {
-    if (ability_getValue(0x1C)) {
-        _subaddiefade_entrypoint_1(actor, 0xFF);
-    } else {
-        _subaddiefade_entrypoint_1(actor, 0x87);
+    if (ability_getValue(ABILITY_1C_SPLIT_UP))
+    {
+        _subaddiefade_entrypoint_1(arg0, 0xFF);
+    }
+    else
+    {
+        _subaddiefade_entrypoint_1(arg0, 0x87);
     }
 }
 
-// Shows the first-time Split Up dialog when the player is near.
-void func_80800044_chpodiumbankaz(Actor *actor)
+void func_80800044_chpodiumbankaz(Actor* arg0)
 {
-    if (!flag_getValue(0x4F4)) {
-        if (_subaddiedialog_entrypoint_1(actor->position, 250, 0)) {
-            if (_subaddiedialog_entrypoint_11(actor->unk0, 0xD82, 0xE, actor->position, 0)) {
-                flag_setValueTrue(0x4F4);
-            }
+    if (!flag_getValue(FLAG_4F4_FTT_SPLIT_UP_PAD)
+        && _subaddiedialog_entrypoint_1(arg0->position, 0xFA, 0)
+        && _subaddiedialog_entrypoint_11(arg0->unk0, 0xD82, 0xE, arg0->position, 0))
+    {
+        flag_setValueTrue(FLAG_4F4_FTT_SPLIT_UP_PAD);
+    }
+}
+
+void func_808000B8_chpodiumbankaz(Actor* arg0)
+{
+    switch (arg0->unk70_10)
+    {
+    case 1:
+        func_80800044_chpodiumbankaz(arg0);
+        break;
+    case 2:
+        func_80101FDC(arg0, 3);
+        break;
+    case 3:
+        if (!character_existsAtIndex(arg0->unk79_4) || func_800F7B9C(arg0->unk79_4, 4) == 2)
+        {
+            func_80101FDC(arg0, 1);
         }
+        break;
     }
 }
 
-// Banjo pad update.
-void func_808000B8_chpodiumbankaz(Actor *actor)
+void func_80800170_chpodiumbankaz(Actor* arg0)
 {
-    switch (actor->unk70_10) {
-        case 1:
-            func_80800044_chpodiumbankaz(actor);
-            break;
-        case 2:
-            func_80101FDC(actor, 3);
-            break;
-        case 3:
-            if (!character_existsAtIndex(actor->unk79_4) || func_800F7B9C(actor->unk79_4, 4) == 2) {
-                func_80101FDC(actor, 1);
-            }
-    }
-}
-
-// Kazooie pad update.
-void func_80800170_chpodiumbankaz(Actor *actor)
-{
-    switch (actor->unk70_10) {
-        case 1:
-            func_80800044_chpodiumbankaz(actor);
-            break;
-        case 2:
-            func_80101FDC(actor, 3);
-            break;
-        case 3:
-            if (!character_existsAtIndex(actor->unk79_4) || func_800F7B9C(actor->unk79_4, 5) == 2) {
-                func_80101FDC(actor, 1);
-            }
-    }
-}
-
-// Player steps on the Banjo pad: Banjo-Kazooie or Banjo starts split-up state 0x3A.
-void func_80800228_chpodiumbankaz(Unk80132ED0 *handle, s32 player)
-{
-    Actor *actor;
-    s32 transformation;
-    f32 player_pos[3];
-
-    if (ability_getValue(0x1C)) {
-        transformation = character_getTransform(player);
-        actor = func_80106790(handle);
-        if (transformation == 1 || transformation == 10) {
-            if (actor->unk70_10 == 3 ||
-                func_800F7D38(player, 0x3A, actor->position, actor->rotation[1]) == 2) {
-                if (transformation == 10) {
-                    character_getCoords(player, player_pos);
-                    _sudeflect_entrypoint_1(player_pos, 125.0f, 0.0f, 40.0f, 0x1C);
-                }
-                actor->unk79_4 = player;
-                func_80101FDC(actor, 2);
-            }
+    switch (arg0->unk70_10)
+    {
+    case 1:
+        func_80800044_chpodiumbankaz(arg0);
+        break;
+    case 2:
+        func_80101FDC(arg0, 3);
+        break;
+    case 3:
+        if (!character_existsAtIndex(arg0->unk79_4) || func_800F7B9C(arg0->unk79_4, 5) == 2)
+        {
+            func_80101FDC(arg0, 1);
         }
+        break;
     }
 }
 
-// Player steps on the Kazooie pad: Kazooie triggers split-up state 0x3B.
-void func_80800318_chpodiumbankaz(Unk80132ED0 *handle, s32 player)
+void func_80800228_chpodiumbankaz(Unk80132ED0* arg0, s32 arg1)
 {
-    Actor *actor;
-    s32 transformation;
+    s32 pad;
+    s32 transform;
+    f32 coords[3];
+    Actor* actor;
 
-    if (ability_getValue(0x1C)) {
-        transformation = character_getTransform(player);
-        actor = func_80106790(handle);
-        if (transformation == 0xB &&
-            (actor->unk70_10 == 3 || func_800F7CF4(player, 0x3B, actor->position) == 2)) {
-            actor->unk79_4 = player;
+    if (ability_getValue(ABILITY_1C_SPLIT_UP))
+    {
+        transform = character_getTransform(arg1);
+        actor = func_80106790(arg0);
+        if ((transform == 1 || transform == TRANSFORM_A_BANJO)
+            && (actor->unk70_10 == 3 || func_800F7D38(arg1, 0x3A, actor->position, actor->rotation[1]) == 2))
+        {
+            if (transform == TRANSFORM_A_BANJO)
+            {
+                character_getCoords(arg1, coords);
+                _sudeflect_entrypoint_1(coords, 125.0f, 0.0f, 40.0f, 0x1C);
+            }
+            actor->unk79_4 = arg1;
             func_80101FDC(actor, 2);
         }
     }
 }
 
-s32 func_808003C4_chpodiumbankaz(s32 actor, s32 ability)
+void func_80800318_chpodiumbankaz(Unk80132ED0* arg0, s32 arg1)
 {
-    if (ability == 0x1C) {
-        _subaddiefade_entrypoint_1(actor, 0xFF);
+    Actor* actor;
+    s32 transform;
+
+    if (ability_getValue(ABILITY_1C_SPLIT_UP))
+    {
+        transform = character_getTransform(arg1);
+        actor = func_80106790(arg0);
+        if (transform == TRANSFORM_B_KAZOOIE
+            && (actor->unk70_10 == 3 || func_800F7CF4(arg1, 0x3B, actor->position) == 2))
+        {
+            actor->unk79_4 = arg1;
+            func_80101FDC(actor, 2);
+        }
     }
 }
 
-// Banjo pad message handler.
-int func_808003EC_chpodiumbankaz(s32 actor, s32 msg, s32 arg)
+void func_808003C4_chpodiumbankaz(Actor* arg0, s32 arg1)
 {
-    s32 result;
-    switch (msg) {
-        case 0x1A:
-            // Matching: the self-OR casts are needed for the match.
-            func_808003C4_chpodiumbankaz(actor | actor, arg | arg);
-            return 1;
-        case 0x91:
-            if (flag_getValue(0xa84)) {
-                func_80800228_chpodiumbankaz(*(void **) actor, arg | arg);
-            }
-            return 1;
+    if (arg1 == ABILITY_1C_SPLIT_UP)
+    {
+        _subaddiefade_entrypoint_1(arg0, 0xFF);
     }
-    result = 0;
-    return result;
 }
 
-// Kazooie pad message handler.
-int func_80800464_chpodiumbankaz(s32 actor, s32 msg, s32 arg)
+s32 func_808003EC_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2)
 {
-    s32 result;
-    switch (msg) {
-        case 0x1A:
-            // Matching: the self-OR casts are needed for the match.
-            func_808003C4_chpodiumbankaz(actor | actor, arg | arg);
-            return 1;
-        case 0x91:
-            if (flag_getValue(0xAC2)) {
-                func_80800318_chpodiumbankaz(*(void **) actor, arg | arg);
-            }
-            return 1;
+    switch (arg1)
+    {
+    case 0x1A:
+        func_808003C4_chpodiumbankaz(arg0, arg2);
+        return 1;
+    case EVENT_91_ACTOR_STOOD_ON:
+        if (flag_getValue(FLAG3_A84_UNK))
+        {
+            func_80800228_chpodiumbankaz(arg0->unk0, arg2);
+        }
+        return 1;
     }
-    result = 0;
-    return result;
+    return 0;
 }
 
-int chpodiumbankaz_entrypoint_0()
+s32 func_80800464_chpodiumbankaz(Actor* arg0, s32 arg1, s32 arg2)
+{
+    switch (arg1)
+    {
+    case 0x1A:
+        func_808003C4_chpodiumbankaz(arg0, arg2);
+        return 1;
+    case EVENT_91_ACTOR_STOOD_ON:
+        if (flag_getValue(FLAG3_AC2_UNK))
+        {
+            func_80800318_chpodiumbankaz(arg0->unk0, arg2);
+        }
+        return 1;
+    }
+    return 0;
+}
+
+ActorData* chpodiumbankaz_entrypoint_0()
 {
     return &D_80800500_chpodiumbankaz;
 }
-
-int chpodiumbankaz_entrypoint_1()
+ActorData* chpodiumbankaz_entrypoint_1()
 {
     return &D_80800548_chpodiumbankaz;
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80108ED0();
-extern void func_80107C2C();
-// TU-NOTE: the overlay .data is defined here in C. The tables hold pointers to functions of this
-// file, and IDO's assembler schedules some of them differently unless they are in the same unit.
-// Values are taken from the ROM; D_80800548_chpodiumbankaz is declared as int[] (same address).
-void *D_80800500_chpodiumbankaz = (void *) 0x02690157;
-static u32 D_80800500_chpodiumbankaz_rest[17] = {0x7E20001,
-                                                 0x0,
-                                                 (u32) func_808000B8_chpodiumbankaz,
-                                                 (u32) func_80105834,
-                                                 (u32) func_80101870,
-                                                 0x1F40000,
-                                                 0x0,
-                                                 0x0,
-                                                 0x40000814,
-                                                 0x0,
-                                                 (u32) func_80108ED0,
-                                                 0x0,
-                                                 (u32) func_80800000_chpodiumbankaz,
-                                                 (u32) func_80107C2C,
-                                                 0x80082412,
-                                                 (u32) func_808003EC_chpodiumbankaz,
-                                                 0x0};
-int D_80800548_chpodiumbankaz[18] = {0x2680156,
-                                     0x7E10001,
-                                     0x0,
-                                     (u32) func_80800170_chpodiumbankaz,
-                                     (u32) func_80105834,
-                                     (u32) func_80101870,
-                                     0x1F40000,
-                                     0x0,
-                                     0x0,
-                                     0x40000814,
-                                     0x0,
-                                     (u32) func_80108ED0,
-                                     0x0,
-                                     (u32) func_80800000_chpodiumbankaz,
-                                     (u32) func_80107C2C,
-                                     -0x7FF7DBEE,
-                                     (u32) func_80800464_chpodiumbankaz,
-                                     0x0};

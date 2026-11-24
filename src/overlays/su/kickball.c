@@ -1,16 +1,11 @@
-// Shared Kickball minigame logic: arena setup per map, goals, wall clamping, ball separation,
-// team scores with HUD, player placement, and ball model drawing.
 #include "common.h"
 
-extern Vec3f D_80801200_sukickball;
 extern s32 func_801039E4(Actor *);
 extern void *func_800DE448(f32 *, f32 *, f32, f32 *, s32);
-extern Vec3f D_8080120C_sukickball;
 extern void func_801015D0(void);
 extern void func_800DF47C(void (*)(void), Actor *);
 extern f32 func_800138D0(f32);
 extern void *actor_getAdditionalMem(Actor *, u32);
-extern s32 D_80801218_sukickball[];
 extern void *func_80104248(Actor *);
 extern void anctrl_setIndex(void *, s32);
 extern void anctrl_start(void *);
@@ -28,7 +23,6 @@ typedef struct {
 extern f32 func_80102D78(Actor *, void *);
 extern s32 func_80102CF4(Actor *, f32);
 extern void func_80102B2C(Actor *, f32);
-extern f32 D_80801234_sukickball[];
 typedef struct {
     u8 pad_0[0x20];
     s32 scores[4];
@@ -41,10 +35,16 @@ extern s32 func_800EFA98(f32 *, f32 *, f32);
 typedef struct {
     f32 value[3];
 } KickBallVector;
-extern u8 D_80801228_sukickball[];
 extern s32 func_800F0064(f32 *, f32, f32 *);
 extern void ml_vec3f_set_length(f32 *, f32);
 float sukickball_entrypoint_15();
+
+// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.
+Vec3f D_80801200_sukickball = {0.0f, 0.0f, 0.0f};
+Vec3f D_8080120C_sukickball = {0.0f, 0.0f, 0.0f};
+s32 D_80801218_sukickball[4] = {0x4, 0x2, 0x1, 0x3};
+u8 D_80801228_sukickball[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+f32 D_80801234_sukickball[7] = {2.7e+02f, 9e+01f, 1.8e+02f, 0.0f, 0.0f, 0.0f, 0.0f};
 
 void func_80800000_sukickball(Actor *actor, void *unused, f32 *position, f32 scale)
 {
@@ -491,10 +491,3 @@ void sukickball_entrypoint_19(Actor *actor, s32 unk_1, s32 count)
     }
     data->unk_38 = 1;
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.
-Vec3f D_80801200_sukickball = {0.0f, 0.0f, 0.0f};
-Vec3f D_8080120C_sukickball = {0.0f, 0.0f, 0.0f};
-s32 D_80801218_sukickball[4] = {0x4, 0x2, 0x1, 0x3};
-u8 D_80801228_sukickball[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-f32 D_80801234_sukickball[7] = {2.7e+02f, 9e+01f, 1.8e+02f, 0.0f, 0.0f, 0.0f, 0.0f};

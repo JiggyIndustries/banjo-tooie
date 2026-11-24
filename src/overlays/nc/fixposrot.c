@@ -1,123 +1,104 @@
-// Fixed position and rotation camera (controller mode 3): set from explicit values, a look-at
-// target or a camera-database node; on exit it restores the dynamic camera and the letterbox.
-#include "common.h"
+#include "nc/fixposrot.h"
 
-extern void ml_vec3f_clear(void *);
-extern void *heap_alloc(int);
-extern void func_800F18FC();
-extern f32 ml_normalizeAngle_f(f32);
-extern void func_800C53EC(int, int);
-extern void func_8010F9C0(s32, int);
-extern void *func_8011001C();
-
-// State: position at 0x0, rotation at 0xC (roll at 0x14), letterbox flag at 0x18.
-void *ncfixposrot_entrypoint_0()
+NcFixPosRot* ncfixposrot_entrypoint_0(void)
 {
-    void *state;
-    state = heap_alloc(0x1C);
-    ml_vec3f_clear(state);
-    ml_vec3f_clear((char *) state + 0xC);
-    *(s16 *) ((char *) state + 0x18) = 0;
-    return state;
+    NcFixPosRot* self;
+
+    self = heap_alloc(sizeof(NcFixPosRot));
+    ml_vec3f_clear(self->position);
+    ml_vec3f_clear(self->rotation);
+    self->unk18 = 0;
+    return self;
 }
 
-void ncfixposrot_entrypoint_1(void *state)
+void ncfixposrot_entrypoint_1(NcFixPosRot* self) 
 {
-    heap_free(state);
+    heap_free(self);
+}
+void ncfixposrot_entrypoint_2(NcFixPosRot* self, f32* target)
+{
+    func_800F18FC(target, self->position, self->rotation);
+    self->rotation[0] = ml_normalizeAngle_f(-self->rotation[0]);
+    self->rotation[2] = 0.0f;
 }
 
-// Sets the rotation to look at the target and clears the roll.
-void ncfixposrot_entrypoint_2(u8 *state, s32 target)
+void ncfixposrot_entrypoint_3(NcFixPosRot* self, f32 roll)
 {
-    func_800F18FC(target, state, state + 0xC, target);
-    *(f32 *) (state + 0xC) = ml_normalizeAngle_f(-*(f32 *) (state + 0xC));
-    *(f32 *) (state + 0x14) = 0.0f;
+    self->rotation[2] = ml_normalizeAngle_f(roll);
 }
 
-void ncfixposrot_entrypoint_3(void *state, f32 roll)
+void ncfixposrot_entrypoint_4(NcFixPosRot* self, f32* rotation)
 {
-    *(f32 *) ((u8 *) state + 0x14) = ml_normalizeAngle_f(roll);
+    ml_vec3f_copy(self->rotation, rotation);
 }
 
-int ncfixposrot_entrypoint_4(s32 state[3])
+void ncfixposrot_entrypoint_5(NcFixPosRot* self, f32* position)
 {
-    ml_vec3f_copy(&state[3]);
+    ml_vec3f_copy(self->position, position);
 }
 
-void ncfixposrot_entrypoint_5()
+void ncfixposrot_entrypoint_6(NcFixPosRot* self, s32 arg1)
 {
-    ml_vec3f_copy();
+    func_8010FE14(arg1, self->position, self->rotation);
 }
 
-s32 ncfixposrot_entrypoint_6(s32 state, s32 camera)
+void ncfixposrot_entrypoint_7(NcFixPosRot* self, s32 arg1)
 {
-    func_8010FE14(camera, state, state + 0xC);
+    func_800A5800(arg1);
+    _cadbfunc_entrypoint_0((s32*)self->position);
+    _cadbfunc_entrypoint_2((s32*)self->rotation);
 }
 
-// Reads position and rotation from a camera-database node.
-s32 ncfixposrot_entrypoint_7(s32 state, s32 node)
+void ncfixposrot_entrypoint_8(s32 arg0, s32 arg1)
 {
-    // Matching: `| 0` is needed for the match.
-    func_800A5800(node | 0);
-    _cadbfunc_entrypoint_0(state);
-    _cadbfunc_entrypoint_2(state + 0xC);
+    func_8010F9C0(arg0, 3);
+    ncfixposrot_entrypoint_7(func_8011001C(arg0), arg1);
 }
 
-int ncfixposrot_entrypoint_8(s32 camera, s32 node)
+void ncfixposrot_entrypoint_9(s32 arg0)
 {
-    func_8010F9C0(camera, 3);
-    return ncfixposrot_entrypoint_7(func_8011001C(camera), node);
-}
+    NcFixPosRot* self;
 
-// Leaves controller mode 3: removes the letterbox and restores the dynamic camera (mode 2).
-void ncfixposrot_entrypoint_9(s32 camera)
-{
-    void *state;
-    state = func_8011001C();
-    if (*(s16 *) ((char *) state + 0x18) != 0) {
+    self = func_8011001C(arg0);
+    if (self->unk18) {
         func_800C53EC(0, 0);
-        *(s16 *) ((char *) state + 0x18) = 0;
+        self->unk18 = 0;
     }
-    func_8010F9C0(camera, 2);
+    func_8010F9C0(arg0, 2);
 }
 
-s32 ncfixposrot_entrypoint_10(s32 camera, s32 pos, s32 rot)
+void ncfixposrot_entrypoint_10(s32 arg0, f32* position, f32* rotation)
 {
-    s32 state;
+    NcFixPosRot* self;
 
-    func_8010F9C0(camera, 3);
-    state = func_8011001C(camera);
-    ml_vec3f_copy(state, pos);
-    ml_vec3f_copy(state + 0xC, rot);
+    func_8010F9C0(arg0, 3);
+    self = func_8011001C(arg0);
+    ml_vec3f_copy(self->position, position);
+    ml_vec3f_copy(self->rotation, rotation);
 }
 
-s32 ncfixposrot_entrypoint_11(s32 camera, s32 pos, s32 target)
+void ncfixposrot_entrypoint_11(s32 arg0, f32* position, f32* target)
 {
-    s32 state;
+    NcFixPosRot* self;
 
-    func_8010F9C0(camera, 3);
-    state = func_8011001C(camera);
-    ml_vec3f_copy(state, pos);
-    ncfixposrot_entrypoint_2(state, target);
+    func_8010F9C0(arg0, 3);
+    self = func_8011001C(arg0);
+    ml_vec3f_copy(self->position, position);
+    ncfixposrot_entrypoint_2(self, target);
 }
 
-s32 ncfixposrot_entrypoint_12(s32 state, s32 out_pos)
+void ncfixposrot_entrypoint_12(NcFixPosRot* self, f32* position)
 {
-    // Matching: `| 0` is needed for the match.
-    ml_vec3f_copy(out_pos | 0, state | 0);
+    ml_vec3f_copy(position, self->position);
 }
 
-int ncfixposrot_entrypoint_13(s32 state, s32 out_rot)
+void ncfixposrot_entrypoint_13(NcFixPosRot* self, f32* rotation)
 {
-    // Matching: `| 0` is needed for the match.
-    ml_vec3f_copy(out_rot | 0, state + 0xC);
+    ml_vec3f_copy(rotation, self->rotation);
 }
 
-// Starts the letterbox.
-void ncfixposrot_entrypoint_14(Actor *state)
+void ncfixposrot_entrypoint_14(NcFixPosRot* self)
 {
     func_800C52F4(0, 0);
-    *(s16 *) ((char *) state + 0x18) = 1;
+    self->unk18 = 1;
 }
-
-// TU-NOTE: the overlay .data (formerly asm/data/overlays/nc/fixposrot.data.s) is defined in C; values come from the ROM.

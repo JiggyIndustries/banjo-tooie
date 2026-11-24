@@ -1,401 +1,305 @@
-// Player-side component of the Submarine transformation: torpedo burst sequencer and aim,
-// sonar ping, engine sound loop and propeller spin.
-#include "common.h"
-#include "playerstate.h"
+#include "ba/sub.h"
 
-typedef struct {
-    u8 pad_0[0x54];
-    f32 timer;
-    u8 pad_1[4];
-    u8 remaining;
-    u8 state;
-    u8 queued;
-    u8 burst_size;
-    f32 burst_delay;
-    f32 shot_interval;
-} SubmarineSequence;
-typedef struct {
-    u8 pad_0[0x130];
-    SubmarineSequence *seq;
-} SubmarinePlayerView;
-extern f32 time_getDelta(void);
-typedef struct {
-    u8 pad[0x28];
-    s32 f28;
-    s32 arr[10];
-} SubS;
-extern void _basub_entrypoint_4(void);
-extern void func_8009DB04(PlayerState *, s32, f32, s32);
-extern s32 D_80800C10_basub[];
-extern PlayerState *character_getPlayerState(s32);
-extern s32 func_80092CDC(PlayerState *, f32 *, s32);
-extern s32 func_80092EB0(PlayerState *);
-extern void func_800F3BD0(PlayerState *, s32, f32 *);
-extern f32 func_8009BFCC(PlayerState *);
-extern f32 yaw_get(PlayerState *);
-extern void func_800EEC30(f32 *, f32, f32, f32);
-extern void _baeggfire_entrypoint_3(PlayerState *, f32 *, f32 *);
-extern void ml_vec3f_set_length(f32 *, f32);
-extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
-extern f32 player_getWaterHeight(PlayerState *);
-extern s32 _basub_entrypoint_6(s32, s32, s32);
-extern s32 _chtorpedo_entrypoint_0(f32 *, f32 *, f32 *, s32 (*)(s32, s32, s32), s32, f32);
-extern u8 D_80800C24_basub[];
-extern void _basub_entrypoint_7(void);
-extern void player_getCoords();
-extern void func_8010D930(s32, s32, f32 *, void *);
-extern void _chbaddiesetup_entrypoint_2(void (*)(void), s32, f32);
-extern s32 D_80800C30_basub[];
-extern void func_800E0AF0(s32, f32);
-extern void ml_timer_update(f32 *, f32);
-extern void func_800E0AFC(s32, s32, f32, f32, f32, f32);
-extern f32 func_800F15F8(f32, f32, f32);
-void func_80800834_basub();
-int basub_entrypoint_15();
+s16 D_80800C10_basub[10] = {19, 1043, 22, 32767, 1, 300, 5500, 17, 0, 0};
+s16 D_80800C24_basub[6] = {19, 1321, 22, 32767, 17, 0};
+s32 D_80800C30_basub[8] = {0x2060013, 0x528001B, 0x1655F0, 0xA0100, 0x110000, 0, 0, 0};
 
-s32 basub_entrypoint_0()
+s32 basub_entrypoint_0() 
 {
     return 0x6C;
 }
 
-void func_80800008_basub(PlayerState *player, s32 new_state)
+void func_80800008_basub(PlayerState *self, s32 arg1)
 {
-    switch (new_state) {
+    switch (arg1) {
         case 1:
-            if (((SubmarinePlayerView *) player)->seq->state == 2) {
-                ((SubmarinePlayerView *) player)->seq->queued = 0;
-                ((SubmarinePlayerView *) player)->seq->timer =
-                    ((SubmarinePlayerView *) player)->seq->burst_delay -
-                    ((SubmarinePlayerView *) player)->seq->shot_interval;
+            if (self->sub->unk5D == 2) {
+                self->sub->unk5E = 0;
+                self->sub->unk54 = self->sub->unk60 - self->sub->unk64;
             }
             break;
         case 2:
-            if (((SubmarinePlayerView *) player)->seq->state == 1) {
-                ((SubmarinePlayerView *) player)->seq->remaining =
-                    ((SubmarinePlayerView *) player)->seq->burst_size - 1;
+            if (self->sub->unk5D == 1) {
+                self->sub->unk5C = self->sub->unk5F - 1;
             } else {
-                ((SubmarinePlayerView *) player)->seq->remaining--;
+                self->sub->unk5C--;
             }
-            ((SubmarinePlayerView *) player)->seq->timer +=
-                ((SubmarinePlayerView *) player)->seq->shot_interval;
-            func_80800834_basub(player);
+            self->sub->unk54 += self->sub->unk64;
+            func_80800834_basub(self);
+            break;
     }
-    ((SubmarinePlayerView *) player)->seq->state = new_state;
+    self->sub->unk5D = arg1;
 }
 
-void func_808000CC_basub(u8 *player)
+void func_808000CC_basub(PlayerState *self)
 {
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x130) + 0x58) = 0.0f;
-    *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x130) + 0x5E) = 0;
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x130) + 0x54) = 0.0f;
-    *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x130) + 0x5D) = 0;
-    func_80800008_basub(player, 1);
+    self->sub->unk58 = 0.0f;
+    self->sub->unk5E = 0;
+    self->sub->unk54 = 0.0f;
+    self->sub->unk5D = 0;
+    func_80800008_basub(self, 1);
 }
 
-void func_80800110_basub(PlayerState *player)
+void func_80800110_basub(PlayerState *self)
 {
     f32 dt;
 
     dt = time_getDelta();
-    if (*(f32 *) ((SubmarinePlayerView *) player)->seq->pad_1 > 0.0f) {
-        *(f32 *) ((SubmarinePlayerView *) player)->seq->pad_1 -= dt;
-        if (*(f32 *) ((SubmarinePlayerView *) player)->seq->pad_1 <= 0.0f)
-            ((SubmarinePlayerView *) player)->seq->queued = 0;
+    if (self->sub->unk58 > 0.0f) {
+        self->sub->unk58 -= dt;
+        if (self->sub->unk58 <= 0.0f) {
+            self->sub->unk5E = 0;
+        }
     }
-    switch (((SubmarinePlayerView *) player)->seq->state) {
+    switch (self->sub->unk5D) {
         case 1:
-            if (((SubmarinePlayerView *) player)->seq->timer > 0.0f)
-                ((SubmarinePlayerView *) player)->seq->timer -= dt;
-            if (((SubmarinePlayerView *) player)->seq->timer <= 0 &&
-                ((SubmarinePlayerView *) player)->seq->queued)
-                func_80800008_basub(player, 2);
+            if (self->sub->unk54 > 0.0f) {
+                self->sub->unk54 -= dt;
+            }
+            if (self->sub->unk54 <= 0 && self->sub->unk5E) {
+                func_80800008_basub(self, 2);
+            }
             break;
         case 2:
-            ((SubmarinePlayerView *) player)->seq->timer -= dt;
-            if (((SubmarinePlayerView *) player)->seq->timer <= 0) {
-                if (((SubmarinePlayerView *) player)->seq->remaining) {
-                    if (((SubmarinePlayerView *) player)->seq->queued)
-                        func_80800008_basub(player, 2);
-                    else
-                        func_80800008_basub(player, 1);
-                } else
-                    func_80800008_basub(player, 1);
+            self->sub->unk54 -= dt;
+            if (self->sub->unk54 <= 0) {
+                if (self->sub->unk5C) {
+                    if (self->sub->unk5E) {
+                        func_80800008_basub(self, 2);
+                    } else {
+                        func_80800008_basub(self, 1);
+                    }
+                } else {
+                    func_80800008_basub(self, 1);
+                }
             }
+            break;
     }
 }
 
-// Add a torpedo to the list of tracked torpedoes (max 10).
-void func_80800254_basub(PlayerState *player, s32 torpedo)
+void func_80800254_basub(PlayerState *self, Unk80132ED0 *torpedo)
 {
     s32 i;
 
     for (i = 0; i < 10; i++) {
-        if (((s32 *) *(void **) ((u8 *) player + 0x130))[11 + i] == 0) {
-            ((s32 *) *(void **) ((u8 *) player + 0x130))[11 + i] = torpedo;
-            ((s32 *) *(void **) ((u8 *) player + 0x130))[10]++;
+        if (self->sub->unk2C[i] == NULL) {
+            self->sub->unk2C[i] = torpedo;
+            self->sub->unk28++;
             return;
         }
     }
 }
 
-// Remove a torpedo from the tracked list.
-void func_80800358_basub(PlayerState *player, s32 torpedo)
+void func_80800358_basub(PlayerState *self, Unk80132ED0 *torpedo)
 {
     s32 i;
 
     for (i = 0; i < 10; i++) {
-        if (((s32 *) *(void **) ((u8 *) player + 0x130))[11 + i] == torpedo) {
-            ((s32 *) *(void **) ((u8 *) player + 0x130))[11 + i] = 0;
-            ((s32 *) *(void **) ((u8 *) player + 0x130))[10]--;
+        if (torpedo == self->sub->unk2C[i]) {
+            self->sub->unk2C[i] = NULL;
+            self->sub->unk28--;
             return;
         }
     }
 }
 
-// Send a message to all tracked torpedoes.
-void func_80800458_basub(u8 *player, s32 msg)
-{
-    s32 torpedo;
-    s32 offset;
-
-    offset = 0;
-    do {
-        torpedo = *(s32 *) ((s8 *) (*(s32 *) ((s8 *) player + 0x130) + offset) + 0x2C);
-        if (torpedo != 0) {
-            func_8010114C(torpedo, msg, *(s32 *) ((s8 *) player + 0x184));
-        }
-        offset += 4;
-    } while (offset != 0x28);
-}
-
-void func_808004C8_basub(u8 *player)
+void func_80800458_basub(PlayerState *self, s32 arg1)
 {
     s32 i;
+
     for (i = 0; i < 10; i++) {
-        (*(SubS **) (player + 0x130))->arr[i] = 0;
+        if (self->sub->unk2C[i] != NULL) {
+            func_8010114C(self->sub->unk2C[i], arg1, self->unk184);
+        }
     }
-    (*(SubS **) (player + 0x130))->f28 = 0;
 }
 
-void basub_entrypoint_1(s32 player)
+void func_808004C8_basub(PlayerState *self)
 {
-    func_80800458_basub(player, 0x5);
+    s32 i;
+
+    for (i = 0; i < 10; i++) {
+        self->sub->unk2C[i] = NULL;
+    }
+    self->sub->unk28 = 0;
 }
 
-f32 basub_entrypoint_2(u8 *player)
+void basub_entrypoint_1(s32 arg0)
 {
-    u8 *comp;
+    func_80800458_basub(arg0, 0x5);
+}
 
-    comp = *(u8 **) ((s8 *) player + 0x130);
-    if (*(f32 *) ((s8 *) comp + 4) > 0.0f) {
-        return *(f32 *) ((s8 *) comp + 0);
+f32 basub_entrypoint_2(PlayerState *self)
+{
+    if (self->sub->unk4 > 0.0f) {
+        return self->sub->unk0;
     }
     return 0.0f;
 }
 
-void basub_entrypoint_3(u8 *player, f32 param_1, f32 param_2)
+void basub_entrypoint_3(PlayerState *self, f32 arg1, f32 arg2)
 {
-    u8 *comp;
-    u8 *comp_again;
-    comp = *(u8 **) ((s8 *) player + 0x130);
-    if (!(*(f32 *) ((s8 *) comp + 4) > 0.0f)) {
-        *(f32 *) ((s8 *) comp + 0) = param_1;
-        *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x130) + 4) = param_2;
-        // Matching: dummy do-while(0) block needed for the match.
-        do {
-            comp_again = *(u8 **) ((s8 *) player + 0x130);
-            *(f32 *) ((s8 *) comp_again + 8) = (f32) *(f32 *) ((s8 *) comp_again + 4);
-        } while (0);
+    if (self->sub->unk4 > 0.0f) {
+        return;
+    }
+    self->sub->unk0 = arg1;
+    self->sub->unk4 = arg2;
+    self->sub->unk8 = self->sub->unk4;
+}
+
+void basub_entrypoint_4(s32 arg0)
+{
+    _chping_entrypoint_0(character_getPlayerState(arg0)->unk184);
+}
+
+void basub_entrypoint_5(PlayerState *self)
+{
+    if (self->sub->unk1C == 0.0f) {
+        self->sub->unk1C = 3.0f;
+        func_8009DB04(self, 0x52A, 1.0f, 0x7FFF);
+        _chbaddiesetup_entrypoint_1(_basub_entrypoint_4, self->unk184);
     }
 }
 
-// Spawn the sonar ping.
-void basub_entrypoint_4(s32 player_id)
-{
-    int player;
-    player = character_getPlayerState(player_id);
-    _chping_entrypoint_0(*(int *) (player + 0x184));
-}
-
-// Start a sonar ping unless the cooldown (3 s) is running.
-void basub_entrypoint_5(PlayerState *player)
-{
-    f32 *comp = *(f32 **) ((u8 *) player + 0x130);
-
-    if (comp[7] == 0.0f) {
-        comp[7] = 3.0f;
-        func_8009DB04(player, 0x52A, 1.0f, 0x7FFF);
-        _chbaddiesetup_entrypoint_1(_basub_entrypoint_4, player->unk184);
-    }
-}
-
-// Torpedo callback: message 5 (explode) plays the hit sound.
-int basub_entrypoint_6(s32 torpedo, s32 msg, s32 player_id)
+void basub_entrypoint_6(Unk80132ED0 *marker, s32 msg, s32 arg2)
 {
     f32 pos[3];
-    s32 player;
+    PlayerState *self;
 
-    player = character_getPlayerState(player_id);
+    self = character_getPlayerState(arg2);
     switch (msg) {
         case 5:
-            func_8008F880(torpedo, pos);
-            func_8010D930(6, -1, pos, &D_80800C10_basub);
+            func_8008F880(marker, pos);
+            func_8010D930(6, -1, pos, D_80800C10_basub);
+            break;
         case 0x78:
             break;
     }
-    func_80800358_basub(player, torpedo);
+    func_80800358_basub(self, marker);
 }
 
-// Spawn one torpedo, aimed by the egg cursor or by pitch/yaw.
-void basub_entrypoint_7(s32 player_id, s32 param_1)
+void basub_entrypoint_7(s32 arg0, s32 arg1)
 {
-    f32 unk_0[3];
-    f32 pos[3];
-    f32 velocity[3];
-    s32 unk_1;
-    s32 unk_2;
-    PlayerState *player;
+    f32 sp5C[3];
+    f32 sp50[3];
+    f32 sp44[3];
+    s32 sp40;
+    s32 sp3C;
+    PlayerState *self;
 
-    player = character_getPlayerState(player_id);
-    unk_1 = func_80092CDC(player, pos, 5);
-    unk_2 = func_80092EB0(player);
-    if (unk_1 && unk_2) {
-        func_800F3BD0(player, 5, unk_0);
-        func_800EEC30(velocity, -func_8009BFCC(player), yaw_get(player),
-                      *(f32 *) ((u8 *) *(void **) ((u8 *) player + 0x130) + 0x68));
+    self = character_getPlayerState(arg0);
+    sp40 = func_80092CDC(self, sp50, 5);
+    sp3C = func_80092EB0(self);
+    if (sp40 && sp3C) {
+        func_800F3BD0(self, 5, sp5C);
+        func_800EEC30(sp44, -func_8009BFCC(self), yaw_get(self), self->sub->unk68);
     } else {
-        _baeggfire_entrypoint_3(player, unk_0, velocity);
-        ml_vec3f_set_length(velocity, 100.0f);
-        ml_vec3f_sum(pos, unk_0, velocity);
-        ml_vec3f_set_length(velocity, *(f32 *) ((u8 *) *(void **) ((u8 *) player + 0x130) + 0x68));
-        _baeggcursor_entrypoint_8(player);
+        _baeggfire_entrypoint_3(self, sp5C, sp44);
+        ml_vec3f_set_length(sp44, 100.0f);
+        ml_vec3f_sum(sp50, sp5C, sp44);
+        ml_vec3f_set_length(sp44, self->sub->unk68);
+        _baeggcursor_entrypoint_8(self);
     }
-    (*(u8 *) ((u8 *) *(void **) ((u8 *) player + 0x130) + 0x5E))--;
-    func_80800254_basub(player,
-                        _chtorpedo_entrypoint_0(pos, unk_0, velocity, _basub_entrypoint_6,
-                                                player->unk184, player_getWaterHeight(player)));
+    self->sub->unk5E--;
+    func_80800254_basub(self, _chtorpedo_entrypoint_0(sp50, sp5C, sp44, _basub_entrypoint_6, self->unk184, player_getWaterHeight(self)));
 }
 
-// Queue one more torpedo of the burst (max 10 live or queued).
-void basub_entrypoint_8(u8 *player, s32 param_1)
+void basub_entrypoint_8(PlayerState *self, f32 arg1)
 {
-    u8 queued;
-    u8 *comp;
-
-    comp = *(u8 **) ((s8 *) player + 0x130);
-    queued = *(u8 *) ((s8 *) comp + 0x5E);
-    if ((*(s32 *) ((s8 *) comp + 0x28) + queued) < 0xA) {
-        *(u8 *) ((s8 *) comp + 0x5E) = (u8) (queued + 1);
-        *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x130) + 0x58) = 0.35f;
+    if (self->sub->unk28 + self->sub->unk5E < 10) {
+        self->sub->unk5E++;
+        self->sub->unk58 = 0.35f;
     }
 }
 
-void func_80800834_basub(player) u8 *player;
+void func_80800834_basub(PlayerState *self)
 {
-    f32 pos[4];
-    pos[3] = 0.0f;
-    player_getCoords(player, pos);
+    f32 sp24;
+    f32 pos[3];
+
+    sp24 = 0.0f;
+    player_getCoords(self, pos);
     func_8010D930(0xB, -1, pos, D_80800C24_basub);
-    _chbaddiesetup_entrypoint_2(_basub_entrypoint_7, *(s32 *) (player + 0x184), pos[3]);
+    _chbaddiesetup_entrypoint_2(_basub_entrypoint_7, self->unk184, *(s32*)&sp24);
 }
 
-void basub_entrypoint_9(u8 *player)
+void basub_entrypoint_9(PlayerState *self)
 {
-    func_80800458_basub(player, 0x2C);
-    func_800C2FDC((*(u8 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0x130)))) + (0xC))));
-    (*(s8 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0x130)))) + (0xC))) = 0;
-    _bawobble_entrypoint_2(player);
+    func_80800458_basub(self, 0x2C);
+    func_800C2FDC(self->sub->unkC);
+    self->sub->unkC = 0;
+    _bawobble_entrypoint_2(self);
 }
 
-void basub_entrypoint_10(u8 *player)
+void basub_entrypoint_10(PlayerState *self)
 {
-    u8 *comp;
-    _bawobble_entrypoint_3();
-    func_808000CC_basub(player);
-    *((f32 *) (((s8 *) (*((u8 **) (((s8 *) player) + 0x130)))) + 0)) = 0.0f;
-    *((f32 *) (((s8 *) (*((u8 **) (((s8 *) player) + 0x130)))) + 8)) = 0.0f;
-    comp = *((u8 **) (((s8 *) player) + 0x130));
-    *((f32 *) (((s8 *) comp) + 4)) = (f32) (*((f32 *) (((s8 *) comp) + 8)));
-    *((s8 *) (((s8 *) (*((u8 **) (((s8 *) player) + 0x130)))) + 0xC)) =
-        func_8009D454(player, 0, &D_80800C30_basub);
-    *((f32 *) (((s8 *) (*((u8 **) (((s8 *) player) + 0x130)))) + 0x10)) = 1.0f;
-    // Matching: "* 1.0f" is needed for the match.
-    *((f32 *) (((s8 *) (*((u8 **) (((s8 *) player) + 0x130)))) + 0x18)) = 0.0f * 1.0f;
-    comp = *((u8 **) (((s8 *) player) + 0x130));
-    *((f32 *) (((s8 *) comp) + 0x14)) = (f32) (*((f32 *) (((s8 *) comp) + 0x18)));
-    *((f32 *) (((s8 *) (*((u8 **) (((s8 *) player) + 0x130)))) + 0x1C)) = 0.0f;
-    *((f32 *) (((s8 *) (*((u8 **) (((s8 *) player) + 0x130)))) + 0x20)) = 0.0f;
-    *((f32 *) (((s8 *) (*((u8 **) (((s8 *) player) + 0x130)))) + 0x24)) = 0.0f;
-    func_808004C8_basub(player);
-    basub_entrypoint_15(player, 0);
+    _bawobble_entrypoint_3(self);
+    func_808000CC_basub(self);
+    self->sub->unk0 = 0.0f;
+    self->sub->unk4 = self->sub->unk8 = 0.0f;
+    self->sub->unkC = func_8009D454(self, 0, D_80800C30_basub);
+    self->sub->unk10 = 1.0f;
+    self->sub->unk14 = self->sub->unk18 = 0;
+    self->sub->unk1C = 0.0f;
+    self->sub->unk20 = 0.0f;
+    self->sub->unk24 = 0.0f;
+    func_808004C8_basub(self);
+    basub_entrypoint_15(self, 0);
 }
 
-void basub_entrypoint_11(s32 player, f32 volume)
+void basub_entrypoint_11(PlayerState *self, f32 arg1)
 {
-    *(f32 *) (*(s32 *) (player + 0x130) + 0x10) = volume;
+    self->sub->unk10 = arg1;
 }
 
-int basub_entrypoint_12(s32 player, f32 target_pitch)
+void basub_entrypoint_12(PlayerState *self, f32 arg1)
 {
-    *((f32 *) ((*((s32 *) (player + 0x130))) + 0x18)) = target_pitch;
+    self->sub->unk18 = arg1;
 }
 
-void basub_entrypoint_13(void *player, f32 spin_speed)
+void basub_entrypoint_13(PlayerState *self, f32 arg1)
 {
-    *((f32 *) (((char *) (*((void **) (((char *) player) + 0x130)))) + 0x24)) = spin_speed;
+    self->sub->unk24 = arg1;
 }
 
-void basub_entrypoint_14(u8 *player)
+void basub_entrypoint_14(PlayerState *self)
 {
     f32 dt;
     f32 step;
     f32 pos[3];
-    s32 model;
+    Unkfunc_800E0960_1 *sp40;
+
     dt = time_getDelta();
-    model = func_80092AD8(player);
-    func_800E0AF0(model, 1.0f);
-    ml_timer_update((f32 *) (*(u8 **) (player + 0x130) + 4), dt);
-    step = dt < *(f32 *) ((*(u8 **) (player + 0x130)) + 0x1C)
-                  ? dt
-                  : *(f32 *) ((*(u8 **) (player + 0x130)) + 0x1C);
-    *(f32 *) ((*(u8 **) (player + 0x130)) + 0x1C) -= step;
-    *(f32 *) ((*(u8 **) (player + 0x130)) + 0x20) +=
-        *(f32 *) ((*(u8 **) (player + 0x130)) + 0x24) * dt;
-    func_800E0AFC(model, 0x2A, 1.0f, 0.0f, 0.0f, *(f32 *) (*(u8 **) (player + 0x130) + 0x20));
-    *(f32 *) (*(u8 **) (player + 0x130) + 0x14) =
-        func_800F15F8(*(f32 *) ((*(u8 **) (player + 0x130)) + 0x14),
-                      *(f32 *) ((*(u8 **) (player + 0x130)) + 0x18), 450.0f * dt);
-    func_800E0AFC(model, 0x41, 1.0f, *(f32 *) (*(u8 **) (player + 0x130) + 0x14), 0.0f, 0.0f);
-    func_800E0AFC(model, 0x43, 1.0f, *(f32 *) (*(u8 **) (player + 0x130) + 0x14), 0.0f, 0.0f);
-    player_getCoords(player, pos);
-    func_800C35E8((*(u8 **) (player + 0x130))[0xC], pos);
-    func_800C33DC((*(u8 **) (player + 0x130))[0xC], 0);
-    func_800C368C((*(u8 **) (player + 0x130))[0xC], 0);
-    func_800C31DC((*(u8 **) (player + 0x130))[0xC],
-                  *(s32 *) ((*(u8 **) (player + 0x130)) + 0x10));
-    func_800C3BDC((*(u8 **) (player + 0x130))[0xC]);
-    func_80800110_basub(player);
+    sp40 = func_80092AD8(self);
+    func_800E0AF0(sp40, 1.0f);
+    ml_timer_update(&self->sub->unk4, dt);
+    step = (dt < self->sub->unk1C) ? dt : self->sub->unk1C;
+    self->sub->unk1C -= step;
+    self->sub->unk20 += self->sub->unk24 * dt;
+    func_800E0AFC(sp40, 0x2A, 1.0f, 0.0f, 0.0f, self->sub->unk20);
+    self->sub->unk14 = func_800F15F8(self->sub->unk14, self->sub->unk18, 450.0f * dt);
+    func_800E0AFC(sp40, 0x41, 1.0f, self->sub->unk14, 0.0f, 0.0f);
+    func_800E0AFC(sp40, 0x43, 1.0f, self->sub->unk14, 0.0f, 0.0f);
+    player_getCoords(self, pos);
+    func_800C35E8(self->sub->unkC, pos);
+    func_800C33DC(self->sub->unkC, 0);
+    func_800C368C(self->sub->unkC, 0);
+    func_800C31DC(self->sub->unkC, self->sub->unk10);
+    func_800C3BDC(self->sub->unkC);
+    func_80800110_basub(self);
 }
 
-int basub_entrypoint_15(player, fast)
-u8 *player;
-s32 fast;
+void basub_entrypoint_15(PlayerState *self, s32 arg1)
 {
-    if (fast != 0) {
-        *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x130) + 0x68) = 3000.0f;
-        *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0x130) + 0x5F) = 6;
-        *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x130) + 0x60) = 0.8f;
-        *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0x130) + 0x64) = 0.28f;
-        return;
+    if (arg1) {
+        self->sub->unk68 = 3000.0f;
+        self->sub->unk5F = 6;
+        self->sub->unk60 = 0.8f;
+        self->sub->unk64 = 0.28f;
+    } else {
+        self->sub->unk68 = 1500.0f;
+        self->sub->unk5F = 3;
+        self->sub->unk60 = 0.8f;
+        self->sub->unk64 = 0.28f;
     }
-
-    (*(f32 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0x130)))) + (0x68))) = 1500.0f;
-    (*(s8 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0x130)))) + (0x5F))) = 3;
-    (*(f32 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0x130)))) + (0x60))) = 0.8f;
-    (*(f32 *) ((s8 *) ((*(u8 **) ((s8 *) (player) + (0x130)))) + (0x64))) = 0.28f;
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.
-s32 D_80800C10_basub[5] = {0x130413, 0x167FFF, 0x1012C, 0x157C0011, 0x0};
-u8 D_80800C24_basub[12] = {0x0, 0x13, 0x5, 0x29, 0x0, 0x16, 0x7F, 0xFF, 0x0, 0x11, 0x0, 0x0};
-s32 D_80800C30_basub[8] = {0x2060013, 0x528001B, 0x1655F0, 0xA0100, 0x110000, 0x0, 0x0, 0x0};

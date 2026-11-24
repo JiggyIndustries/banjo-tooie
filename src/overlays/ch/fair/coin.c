@@ -1,69 +1,43 @@
-// Witchyworld van coin (actor 0x166), spawned by bs/van.c: flies in an arc from the van to a
-// target, plays a jingle on arrival and despawns.
-#include "common.h"
+#include "ch/fair/coin.h"
 
-extern s32 D_80800150_chfaircoin[];
-extern int D_8080015C_chfaircoin[];
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 func_8001395C(f32);
-extern void func_800EFE50(f32 *, f32 *, f32 *, f32);
+void func_80800000_chfaircoin(Actor* arg0);
 
-// Flies the coin in a sine arc, plays a jingle on arrival.
-void func_80800000_chfaircoin(Actor *coin)
+s32 D_80800150_chfaircoin = 0x1303F0;
+s32 D_80800154_chfaircoin[2] = {0x166D60, 0};
+ActorData D_8080015C_chfaircoin = {632, 358, 0x7D2, 1, NULL, func_80800000_chfaircoin, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768,
+    2}}, NULL, 0, 0};
+
+void func_80800000_chfaircoin(Actor* arg0)
 {
-    f32 t;
+    f32 sp2C;
+    f32 temp_f0;
 
-    timer_reachedZero((f32 *) &coin->actorData[3]);
-    t = ml_map_f(*(f32 *) &coin->actorData[3], coin->unk58, 0.0f, 0.0f, 1.0f);
-    func_800EFE50(coin->position, (f32 *) &coin->actorData[4], (f32 *) &coin->actorData[0],
-                  t);
-    coin->position[1] += func_8001395C(t * 3.1415927f) * 200.0f;
-    if (*(f32 *) &coin->actorData[3] == 0.0f) {
-        actor_mark_delete(coin);
+    timer_reachedZero((f32*)&arg0->actorData[3]);
+    temp_f0 = ml_map_f(*(f32*)&arg0->actorData[3], arg0->unk58, 0.0f, 0.0f, 1.0f);
+    sp2C = temp_f0;
+    func_800EFE50(arg0->position, (f32*)&arg0->actorData[4], (f32*)&arg0->actorData[0], temp_f0);
+    arg0->position[1] += func_8001395C(sp2C * 3.1415927f) * 200.0f;
+    if (*(f32*)&arg0->actorData[3] == 0.0f) {
+        actor_mark_delete(arg0);
         func_800FC660(0xE);
     }
 }
 
-u8 *chfaircoin_entrypoint_0(s32 from_pos, s32 to_pos, f32 duration)
+Actor* chfaircoin_entrypoint_0(f32* arg0, f32* arg1, f32 arg2)
 {
-    u8 *coin;
+    Actor* temp_v0;
 
-    coin = func_80108474(0x166, from_pos, 0);
-    ml_vec3f_copy(coin + 0x18, to_pos);
-    ml_vec3f_copy(coin + 0x28, from_pos);
-    *(f32 *) ((s8 *) coin + 0x24) = duration;
-    *(f32 *) ((s8 *) coin + 0x58) = duration;
-    func_800C4AF0(0, &D_80800150_chfaircoin);
-    return coin;
+    temp_v0 = func_80108474(0x166U, arg0, 0);
+    ml_vec3f_copy(&temp_v0->actorData[0], arg1);
+    ml_vec3f_copy((f32*)&temp_v0->actorData[4], arg0);
+    (f32)temp_v0->actorData[3] = arg2;
+    temp_v0->unk58 = arg2;
+    func_800C4AF0(NULL, &D_80800150_chfaircoin);
+    return temp_v0;
 }
 
-int chfaircoin_entrypoint_1()
+ActorData* chfaircoin_entrypoint_1()
 {
-    return (int) &D_8080015C_chfaircoin;
+    return &D_8080015C_chfaircoin;
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-s32 D_80800150_chfaircoin[3] = {0x1303F0, 0x166D60, 0x0};
-int D_8080015C_chfaircoin[21] = {0x2780166,
-                                 0x7D20001,
-                                 0x0,
-                                 (u32) func_80800000_chfaircoin,
-                                 (u32) func_80105834,
-                                 (u32) func_80101870,
-                                 0x0,
-                                 0x0,
-                                 0x0,
-                                 0x4,
-                                 0x0,
-                                 0x0,
-                                 0x0,
-                                 0x0,
-                                 (u32) func_80107C2C,
-                                 -0x7FFFFFFE,
-                                 0x0,
-                                 0x0,
-                                 0x0,
-                                 0x0,
-                                 0x0};

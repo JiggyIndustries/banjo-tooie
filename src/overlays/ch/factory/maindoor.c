@@ -1,209 +1,151 @@
-// GI main entrance: the big door rises once both entrance switches (flags 0xA00/0xA01) are
-// pressed, with camera and sounds, setting FLAG_1AB. A third switch (flag 0x188) starts
-// cutscene 0x86 on MAP_100.
 #include "ch/factory/maindoor.h"
 
-extern int D_808004D4_chfactorymaindoor[];
-typedef union {
-    s32 word;
-    void *pointer;
-} FactoryMainDoorEvent;
-extern int D_8080051C_chfactorymaindoor[];
-extern int D_80800564_chfactorymaindoor[];
-extern f32 func_80103EF4(Actor *);
-extern u8 D_808004CC_chfactorymaindoor[];
-extern u8 D_808004C0_chfactorymaindoor[];
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
+typedef struct {
+    u8 pad0[0x1C];
+    f32 baseY;
+} MainDoorData;
 
-// Main door init: starts raised if flag 0x1AB (entrance open) is set.
-void func_80800000_chfactorymaindoor(Actor *actor)
+#define MAINDOOR_DATA(a) ((MainDoorData*)(a)->actorData)
+
+void func_80800078_chfactorymaindoor(Actor* arg0);
+void func_80800000_chfactorymaindoor(Actor* arg0);
+s32 func_808001F0_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2);
+void func_80800344_chfactorymaindoor(Actor* arg0);
+s32 func_808003A8_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2);
+void func_8080041C_chfactorymaindoor(Actor* arg0);
+s32 func_8080043C_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2);
+
+u32 D_808004C0_chfactorymaindoor = 0x1305B0;
+s32 D_808004C4_chfactorymaindoor[2] = {0x18000A, 0x1330000};
+s32 D_808004CC_chfactorymaindoor = 0x1304C7;
+s32 D_808004D0_chfactorymaindoor[1] = {0x180000};
+ActorData D_808004D4_chfactorymaindoor = {285, 1016, 0x87C, 1, NULL, func_80800078_chfactorymaindoor, func_80105834, func_80101870,
+    0x1388, 0, 0.0f, 0, 0, {{0, 3072}}, NULL, NULL, 0, 0, func_80800000_chfactorymaindoor,
+    func_80107C2C, {{-32760, 9218}}, func_808001F0_chfactorymaindoor, 0, 0};
+ActorData D_8080051C_chfactorymaindoor = {283, 1017, 0x7B9, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_80800344_chfactorymaindoor,
+    func_80107C2C, {{-32760, 11282}}, func_808003A8_chfactorymaindoor, 0, 0};
+ActorData D_80800564_chfactorymaindoor = {835, 1242, 0x889, 1, (void *)0x8011A220, _chswitch_entrypoint_4, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{16384, 2056}}, NULL, NULL, 0, 0, func_8080041C_chfactorymaindoor,
+    func_80107C2C, {{-32760, 11282}}, func_8080043C_chfactorymaindoor, 0, 0};
+
+void func_80800000_chfactorymaindoor(Actor* arg0)
 {
-    if (flag_getValue(0x1AB)) {
-        func_80101FDC(actor, 3);
-        actor->position[1] += func_80103EF4(actor) * 0.8f;
+    if (flag_getValue(FLAG_1AB_PHYSICAL_GI_MainEntranceOpen)) {
+        func_80101FDC(arg0, 3);
+        arg0->position[1] += func_80103EF4(arg0) * 0.8f;
     } else {
-        actor->unk58 = 8.0f;
+        arg0->unk58 = 8.0f;
     }
-    *(f32 *) &actor->actorData[7] = actor->position[1];
+    MAINDOOR_DATA(arg0)->baseY = arg0->position[1];
 }
 
-// Main door: rises once both entrance switches (0xA00, 0xA01) are pressed.
-void func_80800078_chfactorymaindoor(Actor *actor)
+void func_80800078_chfactorymaindoor(Actor* arg0)
 {
-    f32 unk_0;
-    f32 height_scale;
-    switch (actor->unk70_10) {
+    switch (arg0->unk70_10) {
         case 1:
-            if (flag_getValue(0xA00) && flag_getValue(0xA01)) {
-                func_8009EC88(0x102, 2, 0x100, 9);
-                func_80101FDC(actor, 2);
-                _capod_entrypoint_13(actor->unk0, actor->unk0, 4, 0x830);
+            if (flag_getValue(FLAG3_A00_UNK) && flag_getValue(FLAG3_A01_UNK)) {
+                func_8009EC88(MAP_102_GI_TRAIN_STATION, 2, MAP_100_GI_OUTSIDE, 9);
+                func_80101FDC(arg0, 2);
+                _capod_entrypoint_13(arg0->unk0, arg0->unk0, 4, 0x830);
             }
-            return;
+            break;
+
         case 2:
-            if (timer_reachedZero_dupe((u8 *) actor + 0x58)) {
-                func_80101FDC(actor, 3);
-                _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                 &D_808004CC_chfactorymaindoor);
-                _subaddieaudioloop_entrypoint_2(actor);
-                actor->position[1] =
-                    *(f32 *) ((u8 *) actor + 0x34) + func_80103EF4(actor) * 0.8f;
+            if (timer_reachedZero_dupe(&arg0->unk58)) {
+                func_80101FDC(arg0, 3);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_808004CC_chfactorymaindoor);
+                _subaddieaudioloop_entrypoint_2(arg0);
+                arg0->position[1] = func_80103EF4(arg0) * 0.8f + MAINDOOR_DATA(arg0)->baseY;
             } else {
-                _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
-                                                &D_808004C0_chfactorymaindoor);
-                height_scale = func_80103EF4(actor);
-                actor->position[1] =
-                    *(f32 *) ((u8 *) actor + 0x34) +
-                    ml_map_f(*(f32 *) ((u8 *) actor + 0x58), 8.0f, 0.0f, 0.0f, 0.8f) *
-                        height_scale;
+                _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, &D_808004C0_chfactorymaindoor);
+                arg0->position[1] = func_80103EF4(arg0) * ml_map_f(arg0->unk58, 8.0f, 0.0f, 0.0f, 0.8f) + MAINDOOR_DATA(arg0)->baseY;
             }
-            return;
+            break;
+
         case 3:
-            flag_setValueTrue(0x1AB);
-            func_80103110(actor, 0);
+            flag_setValueTrue(FLAG_1AB_PHYSICAL_GI_MainEntranceOpen);
+            func_80103110(arg0, 0);
+            break;
     }
 }
 
-// Cutscene camera and door-lift triggers.
-s32 func_808001F0_chfactorymaindoor(Actor *actor, s32 msg, s32 arg)
+s32 func_808001F0_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x49:
-            if (arg == 0x43) {
-                func_80101FDC(actor, 2);
-                actor->unk58 = ml_map_f(0.4f, 0.0f, 1.0f, 8.0f, 0.0f);
-                _capod_entrypoint_13(actor->unk0, actor->unk0, 3, 0x2910);
-                return 1;
+            if (arg2 == 0x43) {
+                func_80101FDC(arg0, 2);
+                arg0->unk58 = ml_map_f(0.4f, 0.0f, 1.0f, 8.0f, 0.0f);
+                _capod_entrypoint_13(arg0->unk0, arg0->unk0, 3, 0x2910);
+                return TRUE;
             }
-            return 0;
+            return FALSE;
+
         case 0x95:
-            if (map_getCurrent() == 0x101 && actor->unk70_10 == 2) {
-                func_80101FDC(actor, 2);
-                actor->unk58 = ml_map_f(0.66f, 0.0f, 1.0f, 8.0f, 0.0f);
-                _capod_entrypoint_13(actor->unk0, actor->unk0, 29, 0x2810);
+            if (map_getCurrent() == MAP_101_GI_INSIDE && arg0->unk70_10 == 2) {
+                func_80101FDC(arg0, 2);
+                arg0->unk58 = ml_map_f(0.66f, 0.0f, 1.0f, 8.0f, 0.0f);
+                _capod_entrypoint_13(arg0->unk0, arg0->unk0, 0x1D, 0x2810);
             }
-            return 1;
-        case 11:
-            if (arg == 4 && map_getCurrent() == 0x101) {
-                _glcutDll_entrypoint_6(0x100, 0x43);
+            return TRUE;
+
+        case 0xB:
+            if (arg2 == 4 && map_getCurrent() == MAP_101_GI_INSIDE) {
+                _glcutDll_entrypoint_6(MAP_100_GI_OUTSIDE, 0x43);
                 return 3;
             }
             return 3;
-        default:
-            return 0;
     }
+    return FALSE;
 }
 
-int chfactorymaindoor_entrypoint_0()
+ActorData* chfactorymaindoor_entrypoint_0()
 {
-    return (int) &D_808004D4_chfactorymaindoor;
+    return &D_808004D4_chfactorymaindoor;
 }
 
-// Entrance switches (variant 0x32 uses flag 0xA01, the other 0xA00).
-void func_80800344_chfactorymaindoor(Actor *actor)
+void func_80800344_chfactorymaindoor(Actor* arg0)
 {
-    if (actor->unk74_7 == 0x32) {
-        _chswitch_entrypoint_7(actor, 0xA01);
-        _chswitch_entrypoint_8(actor, 0x200);
+    s32 flag;
+
+    flag = FLAG3_A00_UNK;
+    if (arg0->unk74_7 == 0x32) {
+        flag = FLAG3_A01_UNK;
+        _chswitch_entrypoint_7(arg0, flag);
+        _chswitch_entrypoint_8(arg0, 0x200);
     } else {
-        _chswitch_entrypoint_7(actor, 0xA00);
-        _chswitch_entrypoint_8(actor, 0x400);
+        _chswitch_entrypoint_7(arg0, flag);
+        _chswitch_entrypoint_8(arg0, 0x400);
     }
 }
 
-s32 func_808003A8_chfactorymaindoor(Actor *actor, s32 msg, FactoryMainDoorEvent arg)
+s32 func_808003A8_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)
 {
-    if (msg == 0x95 && actor->unk74_7 == 0x32) {
-        func_80103140(actor, 0x7B8, actor->unk0->unk16);
+    if (msg == 0x95 && arg0->unk74_7 == 0x32) {
+        func_80103140(arg0, 0x7B8, arg0->unk0->unk16);
     }
-    return _chswitch_entrypoint_10(actor, msg, arg.word);
+    return _chswitch_entrypoint_10(arg0, msg, arg2);
 }
 
-int chfactorymaindoor_entrypoint_1()
+ActorData* chfactorymaindoor_entrypoint_1()
 {
-    return (int) &D_8080051C_chfactorymaindoor;
+    return &D_8080051C_chfactorymaindoor;
 }
-
-// Third switch (flag 0x188).
-void func_8080041C_chfactorymaindoor(s32 actor)
+void func_8080041C_chfactorymaindoor(Actor* arg0)
 {
-    _chswitch_entrypoint_3(actor, FLAG_188_UNK);
+    _chswitch_entrypoint_3(arg0,FLAG_188_UNK);
 }
 
-// Message 7 starts cutscene 0x86.
-int func_8080043C_chfactorymaindoor(s32 actor, s32 msg, s32 arg)
+s32 func_8080043C_chfactorymaindoor(Actor* arg0, s32 msg, s32 arg2)
 {
     if (msg == 7) {
-        _glcutDll_entrypoint_6(0x100, 0x86);
+        _glcutDll_entrypoint_6(MAP_100_GI_OUTSIDE, 0x86);
     }
-    _chswitch_entrypoint_5(actor, msg | msg, arg);
+    return _chswitch_entrypoint_5(arg0, msg, arg2);
 }
 
-int *chfactorymaindoor_entrypoint_2()
+ActorData* chfactorymaindoor_entrypoint_2()
 {
     return &D_80800564_chfactorymaindoor;
 }
-
-extern void func_80105834();
-extern void func_80101870();
-extern void func_80107C2C();
-extern void _chswitch_entrypoint_6();
-extern void _chswitch_entrypoint_4();
-u8 D_808004C0_chfactorymaindoor[12] = {0x0, 0x13, 0x5, 0xB0, 0x0, 0x18,
-                                       0x0, 0xA,  0x1, 0x33, 0x0, 0x0};
-u8 D_808004CC_chfactorymaindoor[8] = {0x0, 0x13, 0x4, 0xC7, 0x0, 0x18, 0x0, 0x0};
-int D_808004D4_chfactorymaindoor[18] = {0x11D03F8,
-                                        0x87C0001,
-                                        0x0,
-                                        (u32) func_80800078_chfactorymaindoor,
-                                        (u32) func_80105834,
-                                        (u32) func_80101870,
-                                        0x13880000,
-                                        0x0,
-                                        0x0,
-                                        0xC00,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        (u32) func_80800000_chfactorymaindoor,
-                                        (u32) func_80107C2C,
-                                        -0x7FF7DBFE,
-                                        (u32) func_808001F0_chfactorymaindoor,
-                                        0x0};
-int D_8080051C_chfactorymaindoor[18] = {0x11B03F9,
-                                        0x7B90001,
-                                        -0x7FEE5DE0,
-                                        (u32) _chswitch_entrypoint_6,
-                                        (u32) func_80105834,
-                                        (u32) func_80101870,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x40000808,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        (u32) func_80800344_chfactorymaindoor,
-                                        (u32) func_80107C2C,
-                                        -0x7FF7D3EE,
-                                        (u32) func_808003A8_chfactorymaindoor,
-                                        0x0};
-int D_80800564_chfactorymaindoor[19] = {0x34304DA,
-                                        0x8890001,
-                                        -0x7FEE5DE0,
-                                        (u32) _chswitch_entrypoint_4,
-                                        (u32) func_80105834,
-                                        (u32) func_80101870,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        0x40000808,
-                                        0x0,
-                                        0x0,
-                                        0x0,
-                                        (u32) func_8080041C_chfactorymaindoor,
-                                        (u32) func_80107C2C,
-                                        -0x7FF7D3EE,
-                                        (u32) func_8080043C_chfactorymaindoor,
-                                        0x0,
-                                        0x0};

@@ -1,8 +1,7 @@
-// Most likely actor model lighting at draw time: picks the render lighting mode, gathers nearby
-// map point lights, mixes in ambient or floor colour and hands the vertex buffer to the renderer.
-#include "common.h"
+#include "core2/1EE0310.h"
 
-extern s32 D_80136EF0;
+extern void* D_80136EF0;
+
 typedef struct {
     u8 pad0[0x60];
     s16 id;
@@ -13,134 +12,105 @@ typedef struct {
     s16 mode;
     u8 red, green, blue, alpha;
 } LocalActor_80106A98;
-extern void func_800DF660(s32, s32, s32, u8);
-extern void func_800DF720(s32);
-extern s32 func_80100AC4(s16);
-extern s32 func_800B27A0(s32);
-extern void func_800DF5D8(u8, u8, u8, u8);
-typedef struct {
-    u8 pad[0x74];
-    u32 unused : 25, special : 1, rest : 6;
-    u32 unused1 : 24, count : 2, unused2 : 4, active : 1, rest1 : 1;
-} LocalActor_80106C4C;
-typedef struct {
-    u8 pad[0x18];
-    f32 radius;
-} LocalLight;
-extern void _subaddiefade_entrypoint_9(LocalActor_80106C4C *, s32 *);
-extern f32 func_80103F38(LocalActor_80106C4C *, f32 *);
-extern s32 func_800B3494(s32, f32 *, f32);
-extern void func_800B37A4(s32, LocalLight **, s32 *);
-extern void func_800C8960(s32 *, s32 *);
-extern void func_800B36C0(s32, s32 *, s32 *, f32);
-s32 func_80106C4C();
-int func_80106D60(s32 param_0, s32 param_1, f32 param_2[3]);
-int func_80106DA4();
 
-void func_80106A20(void)
-{
+void func_80106A20(void) {
 }
 
-int func_80106A28()
-{
-    if (D_80136EF0 != 0) {
+void func_80106A28(void) {
+    if (D_80136EF0 != NULL) {
         func_800B3370(D_80136EF0);
-        D_80136EF0 = 0;
+        D_80136EF0 = NULL;
     }
 }
 
 void func_80106A60()
 {
-    if (D_80136EF0 != 0) {
-        D_80136EF0 = func_800B38E8(D_80136EF0);
+    if(D_80136EF0)
+    {
+       D_80136EF0 = func_800B38E8(D_80136EF0);
     }
 }
 
 // Chooses the model lighting mode for the actor at draw time and sets its vertex buffer.
-void func_80106A98(LocalActor_80106A98 *actor, s32 unk_1)
+void func_80106A98(Actor* actor, void* unk_1)
 {
     s32 lights;
-    if (actor->count) {
-        if (((s32) actor->mode >> 15) != 0) {
-            func_800DF660(3, actor->count, 0, actor->alpha);
-            func_800DF720(func_80100AC4(actor->id));
+    if (((LocalActor_80106A98 *)actor)->count) {
+        if (((s32) ((LocalActor_80106A98 *)actor)->mode >> 15) != 0) {
+            func_800DF660(3, ((LocalActor_80106A98 *)actor)->count, 0, ((LocalActor_80106A98 *)actor)->alpha);
+            func_800DF720(func_80100AC4(((LocalActor_80106A98 *)actor)->id));
             return;
         }
-        if (actor->flat) {
-            func_800DF660(2, actor->count, 0, actor->alpha);
-            func_800DF720(func_80100AC4(actor->id));
+        if (((LocalActor_80106A98 *)actor)->flat) {
+            func_800DF660(2, ((LocalActor_80106A98 *)actor)->count, 0, ((LocalActor_80106A98 *)actor)->alpha);
+            func_800DF720(func_80100AC4(((LocalActor_80106A98 *)actor)->id));
             return;
         }
-        lights = func_80106C4C(actor);
-        if (!func_800B27A0(unk_1)) {
-            actor->count = 0;
-            actor->negative = 0;
+        lights = func_80106C4C(((LocalActor_80106A98 *)actor));
+        if (!func_800B27A0(((s32)unk_1))) {
+            ((LocalActor_80106A98 *)actor)->count = 0;
+            ((LocalActor_80106A98 *)actor)->negative = 0;
             return;
         }
         if (lights)
-            func_800DF660(1, 0, lights, actor->alpha);
+            func_800DF660(1, 0, lights, ((LocalActor_80106A98 *)actor)->alpha);
         else
-            func_800DF660(1, actor->negative ? -(s32) actor->count : (s32) actor->count, 0,
-                          actor->alpha);
-        func_800DF720(func_80100AC4(actor->id));
+            func_800DF660(1, ((LocalActor_80106A98 *)actor)->negative ? -(s32) ((LocalActor_80106A98 *)actor)->count : (s32) ((LocalActor_80106A98 *)actor)->count, 0,
+                          ((LocalActor_80106A98 *)actor)->alpha);
+        func_800DF720(func_80100AC4(((LocalActor_80106A98 *)actor)->id));
         return;
     }
-    if (actor->active)
-        func_800DF5D8(actor->red, actor->green, actor->blue, actor->alpha);
+    if (((LocalActor_80106A98 *)actor)->active)
+        func_800DF5D8(((LocalActor_80106A98 *)actor)->red, ((LocalActor_80106A98 *)actor)->green, ((LocalActor_80106A98 *)actor)->blue, ((LocalActor_80106A98 *)actor)->alpha);
 }
 
-// Returns the light collector (6 lights), creating it on first use.
-int func_80106C08()
-{
-    if (!D_80136EF0) {
+void* func_80106C08(void) {
+    if (D_80136EF0 == NULL) {
         D_80136EF0 = func_800B3310(6);
     }
     return D_80136EF0;
 }
 
-// Gathers the lights around the actor's model centre into the collector and returns it.
-s32 func_80106C4C(actor)
-LocalActor_80106C4C *actor;
-{
-    f32 center[3];
-    s32 collector;
-    s32 light_count;
-    s32 color[3];
-    LocalLight *light;
-    s32 unk_0;
-    s32 unk_1; // Matching: unused local, needed for the match.
-    s32 unk_2[3];
-    s32 ambient[3];
-    s32 unk_3; // Matching: unused local, needed for the match.
-    if (!actor->active)
-        return 0;
-    _subaddiefade_entrypoint_9(actor, color);
-    collector = func_80106C08();
-    func_80106D60(actor, collector, color);
-    light_count = func_800B3494(collector, center, func_80103F38(actor, center));
-    func_800B37A4(collector, &light, &unk_0);
-    if (light_count < (s32) actor->count && actor->special) {
-        func_800C8960(ambient, unk_2);
-        func_80106DA4(ambient, color);
-        func_800B36C0(collector, unk_2, ambient, light_count ? light->radius : 500.0f);
+void* func_80106C4C(Actor* arg0) {
+    f32 sp64[3];
+    s32 pad1;
+    s32 count;
+    s32 sp50[3];
+    Unk800B3310Entry* first;
+    Unk800B3310Entry* cur;
+    s32 pad2;
+    f32 sp38[3];
+    s32 sp2C[3];
+    void* handle;
+
+    if (!arg0->unk78_1) {
+        return NULL;
     }
-    return collector;
+    _subaddiefade_entrypoint_9(arg0, sp50);
+    handle = func_80106C08();
+    func_80106D60(arg0, handle, sp50);
+    count = func_800B3494(handle, sp64, func_80103F38(arg0, sp64));
+    func_800B37A4(handle, &first, &cur);
+    if (count < arg0->unk7A_6 && arg0->unk74_6) {
+        func_800C8960(sp2C, sp38);
+        func_80106DA4(sp2C, sp50);
+        func_800B36C0(handle, sp38, sp2C, count ? first->unk18 : 500.0f);
+    }
+    return handle;
 }
 
-int func_80106D60(s32 actor, s32 collector, f32 color[3])
-{
-    f32 ambient[3];
-    func_800C87B8(ambient);
-    func_80106DA4(ambient, color);
-    func_800B38A8(collector, ambient);
+void func_80106D60(Actor* arg0, void* arg1, s32* arg2) {
+    s32 sp1C[3];
+
+    func_800C87B8(sp1C);
+    func_80106DA4(sp1C, arg2);
+    func_800B38A8(arg1, sp1C);
 }
 
-// Scales each channel of color by (scale / 256).
-func_80106DA4(color, scale) s32 *color;
-s32 *scale;
-{
+void func_80106DA4(s32* arg0, s32* arg1) {
     s32 i;
+
     for (i = 0; i < 3; i++) {
-        color[i] = color[i] * scale[i] >> 8;
+        arg0[i] = (arg0[i] * arg1[i]) >> 8;
     }
 }

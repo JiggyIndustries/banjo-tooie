@@ -1,12 +1,5 @@
-// Twinkly Packing minigame (GI packing room and its multiplayer map), single and multiplayer.
-// Twinklies come in three colours (0..2); delivering one to its box scores 3 - colour points.
 #include "common.h"
 
-extern int D_80802218_chfactorytwinklies[];
-extern int D_80802260_chfactorytwinklies[];
-extern int D_808022A8_chfactorytwinklies[];
-extern int D_80802338_chfactorytwinklies[];
-extern int D_80802380_chfactorytwinklies[];
 extern void *actor_getAdditionalMem(Actor *, u32);
 extern u32 func_800FDC28(u32);
 extern Actor *_subaddiefind_entrypoint_2(s32, s32);
@@ -57,9 +50,6 @@ typedef union {
     s32 local_0;
     Unk80132ED0 *local_1;
 } TemplateEventValue1161;
-extern u8 D_8080243C_chfactorytwinklies[];
-extern s16 D_80802478_chfactorytwinklies[];
-extern u8 D_80802468_chfactorytwinklies[];
 extern Actor *func_80106790(Unk80132ED0 *);
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, u8 *);
 extern void func_800BA22C(s32, s32);
@@ -95,9 +85,6 @@ typedef struct {
 } TW28;
 extern void func_8010A3E8(Actor *, f32);
 extern void func_800C8E54(s32, f32, f32);
-extern u8 D_808023C8_chfactorytwinklies[];
-extern u8 D_808023EC_chfactorytwinklies[];
-extern u8 D_80802400_chfactorytwinklies[];
 typedef struct {
     u8 pad[0x64];
     u8 p64 : 7;
@@ -125,9 +112,6 @@ typedef struct {
     u32 b19 : 1;
     u32 rest : 19;
 } TwB;
-extern u8 D_808021C0_chfactorytwinklies[];
-extern u8 D_80802414_chfactorytwinklies[];
-extern u8 D_80802428_chfactorytwinklies[];
 extern f32 time_getDelta(void);
 extern s32 func_800CEAD0(s32);
 extern void *_chlightfader_entrypoint_1();
@@ -156,38 +140,108 @@ int func_80801174_chfactorytwinklies();
 void func_80801DD8_chfactorytwinklies();
 void func_80800D00_chfactorytwinklies();
 extern void func_80101870(), func_80105834(), func_80107C2C(), func_8080145C_chfactorytwinklies();
-extern void *D_808022F0_chfactorytwinklies[];
+s32 func_80800B80_chfactorytwinklies();
+void func_80800A84_chfactorytwinklies();
+s32 func_808009EC_chfactorytwinklies();
+void func_80800748_chfactorytwinklies();
+void func_808013BC_chfactorytwinklies();
+void func_808011B0_chfactorytwinklies();
+f32 func_80801FAC_chfactorytwinklies();
+f32 func_80801ED0_chfactorytwinklies();
+s32 func_8080207C_chfactorytwinklies();
+s32 func_80802020_chfactorytwinklies();
+f32 func_80801F5C_chfactorytwinklies();
+extern void func_80108ED0();
 
-int chfactorytwinklies_entrypoint_0()
+void func_808001A0_chfactorytwinklies(Actor *actor);
+void func_8080064C_chfactorytwinklies();
+void func_80800048_chfactorytwinklies(Actor *actor);
+s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg);
+void func_80800E9C_chfactorytwinklies(Actor *actor);
+void func_80800DE0_chfactorytwinklies();
+s32 func_8080105C_chfactorytwinklies(Actor *actor, s32 event, TwinklyEventArg arg);
+void func_808014B0_chfactorytwinklies(Actor *actor);
+void func_8080145C_chfactorytwinklies();
+s32 func_80801608_chfactorytwinklies();
+void func_808018A0_chfactorytwinklies(u8 *twinkly);
+void func_80801D58_chfactorytwinklies();
+void func_8080171C_chfactorytwinklies();
+s32 func_80801D94_chfactorytwinklies(Actor *actor, s32 event, TemplateEventValue1161 arg);
+
+u8 D_808021C0_chfactorytwinklies[40] = {0x0,  0x0, 0x0,  0x0,  0x3F, 0x0,  0x0,  0x0, 0x3E, 0x80,
+                                        0x0,  0x0, 0x0,  0x0,  0x0,  0x0,  0x3F, 0x0, 0x0,  0x0,
+                                        0x3F, 0x0, 0x0,  0x0,  0x3F, 0x40, 0x0,  0x0, 0x3F, 0x80,
+                                        0x0,  0x0, 0x3F, 0x80, 0x0,  0x0,  0x3F, 0x0, 0x0,  0x0};
+u8 D_808021E8_chfactorytwinklies[48] = {
+    0x0,  0x0, 0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0x3F, 0xA, 0x3D, 0x71, 0x3, 0x60, 0x0, 0x0,
+    0x3F, 0xA, 0x3D, 0x71, 0x3, 0x60, 0x0, 0x0, 0x3F, 0xA, 0x3D, 0x71, 0x3, 0x60, 0x0, 0x0,
+    0x3F, 0xA, 0x3D, 0x71, 0x3, 0x60, 0x0, 0x0, 0x3F, 0xA, 0x3D, 0x71, 0x3, 0x60, 0x0, 0x0};
+ActorData D_80802218_chfactorytwinklies = {344, 1090, 0, 1, NULL, func_808001A0_chfactorytwinklies, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 1}}, func_8080064C_chfactorytwinklies, NULL, 0xC4, 0,
+    func_80800048_chfactorytwinklies, func_80107C2C, {{-32768, 1538}}, func_8080040C_chfactorytwinklies,
+    0, 0};
+ActorData D_80802260_chfactorytwinklies = {344, 1101, 0, 1, NULL, func_80800E9C_chfactorytwinklies, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 1}}, func_8080064C_chfactorytwinklies, NULL, 0xC4, 0,
+    func_80800DE0_chfactorytwinklies, func_80107C2C, {{-32768, 1538}}, func_8080105C_chfactorytwinklies,
+    0, 0};
+ActorData D_808022A8_chfactorytwinklies = {344, 1094, 0, 1, NULL, func_808014B0_chfactorytwinklies, func_80105834, func_80101870,
+    0, 0, 0.0f, 0, 0, {{0, 0}}, NULL, NULL, 0, 0, func_8080145C_chfactorytwinklies,
+    func_80107C2C, {{-32768, 1026}}, func_80801608_chfactorytwinklies, 0, 0};
+ActorData D_808022F0_chfactorytwinklies = {427, 1091, 0x7C5, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
+    func_80105834, func_80101870, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
+    func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, func_80107C2C, {{-32768,
+    4097}}, func_80801D94_chfactorytwinklies, 0, 0};
+ActorData D_80802338_chfactorytwinklies = {427, 1092, 0x7C6, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
+    func_80105834, func_80101870, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
+    func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, func_80107C2C, {{-32768,
+    4097}}, func_80801D94_chfactorytwinklies, 0, 0};
+ActorData D_80802380_chfactorytwinklies = {427, 1093, 0x7C7, 1, D_808021E8_chfactorytwinklies, func_808018A0_chfactorytwinklies,
+    func_80105834, func_80101870, 0, 0, 1.0f, 0, 0, {{6, 300}}, func_80801D58_chfactorytwinklies,
+    func_80108ED0, 0x28, 0, func_8080171C_chfactorytwinklies, func_80107C2C, {{-32768,
+    4097}}, func_80801D94_chfactorytwinklies, 0, 0};
+u8 D_808023C8_chfactorytwinklies[36] = {
+    0x0, 0x0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,  0x0, 0xFF, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
+    0x0, 0xFF, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xFF, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+u8 D_808023EC_chfactorytwinklies[20] = {0x0, 0x13, 0x6, 0x1D, 0x0, 0xD,  0x1, 0x66, 0x1, 0x80,
+                                        0x0, 0x1,  0x1, 0xF4, 0x7, 0xD0, 0x0, 0x0,  0x0, 0x0};
+u8 D_80802400_chfactorytwinklies[20] = {0x0, 0x13, 0x4, 0x3A, 0x0, 0xD,  0x0, 0xF3, 0x1, 0xC,
+                                        0x0, 0x1,  0x1, 0xF4, 0x7, 0xD0, 0x0, 0x0,  0x0, 0x0};
+u8 D_80802414_chfactorytwinklies[20] = {0x0, 0x13, 0x3, 0xF0, 0x0, 0xD,  0x1, 0x33, 0x1, 0x4C,
+                                        0x0, 0x1,  0x1, 0xF4, 0x7, 0xD0, 0x0, 0x0,  0x0, 0x0};
+u8 D_80802428_chfactorytwinklies[20] = {0x0, 0x13, 0x6, 0x1E, 0x0, 0xD,  0x0, 0xF3, 0x1, 0xC,
+                                        0x0, 0x1,  0x1, 0xF4, 0x7, 0xD0, 0x0, 0x0,  0x0, 0x0};
+u8 D_8080243C_chfactorytwinklies[44] = {
+    0x0, 0x16, 0x12, 0x0, 0x0,  0x15, 0x0,  0x0,  0x0,  0xCC, 0x0,  0x2B, 0x0,  0xC0, 0x1,
+    0x0, 0x0,  0x22, 0x0, 0x4C, 0x0,  0x59, 0x0,  0x26, 0x0,  0x33, 0x0,  0x2D, 0x1,  0x90,
+    0x2, 0x58, 0x0,  0xD, 0x0,  0x14, 0x0,  0x1B, 0xFC, 0xE0, 0xFD, 0xA8, 0x0,  0x0};
+u8 D_80802468_chfactorytwinklies[16] = {0x0, 0x13, 0x4, 0xFC, 0x0, 0x2, 0x0, 0x18,
+                                        0x0, 0xD,  0x0, 0xF3, 0x1, 0xC, 0x0, 0x0};
+s16 D_80802478_chfactorytwinklies[4] = {0x9E0, 0x9E8, 0x9E4, 0x0};
+
+ActorData* chfactorytwinklies_entrypoint_0()
 {
-    return (int) &D_80802218_chfactorytwinklies;
+    return &D_80802218_chfactorytwinklies;
 }
-
-int chfactorytwinklies_entrypoint_1()
+ActorData* chfactorytwinklies_entrypoint_1()
 {
     return &D_80802260_chfactorytwinklies;
 }
-
-int chfactorytwinklies_entrypoint_2()
+ActorData* chfactorytwinklies_entrypoint_2()
 {
     return &D_808022A8_chfactorytwinklies;
 }
-
-s32 chfactorytwinklies_entrypoint_3()
+ActorData* chfactorytwinklies_entrypoint_3()
 {
-    return (s32) &D_808022F0_chfactorytwinklies;
+    return &D_808022F0_chfactorytwinklies;
 }
-
-int chfactorytwinklies_entrypoint_4()
+ActorData* chfactorytwinklies_entrypoint_4()
 {
-    return (int) &D_80802338_chfactorytwinklies;
+    return &D_80802338_chfactorytwinklies;
 }
-
-int chfactorytwinklies_entrypoint_5()
+ActorData* chfactorytwinklies_entrypoint_5()
 {
-    return (int) &D_80802380_chfactorytwinklies;
+    return &D_80802380_chfactorytwinklies;
 }
-
 void func_80800048_chfactorytwinklies(Actor *actor)
 {
     u8 *state = (u8 *) actor_getAdditionalMem(actor, 0);
@@ -222,8 +276,6 @@ void func_80800048_chfactorytwinklies(Actor *actor)
             break;
     }
 }
-
-s32 func_80800B80_chfactorytwinklies();
 
 void func_808001A0_chfactorytwinklies(Actor *actor)
 {
@@ -286,12 +338,6 @@ void func_808001A0_chfactorytwinklies(Actor *actor)
             }
     }
 }
-
-void func_80800A84_chfactorytwinklies();
-
-s32 func_808009EC_chfactorytwinklies();
-
-void func_80800748_chfactorytwinklies();
 
 s32 func_8080040C_chfactorytwinklies(Actor *actor, s32 event, s32 arg)
 {
@@ -549,10 +595,6 @@ void func_80800DE0_chfactorytwinklies(actor) Actor *actor;
     _subaddiemulti_entrypoint_3(10);
 }
 
-void func_808013BC_chfactorytwinklies();
-
-void func_808011B0_chfactorytwinklies();
-
 void func_80800E9C_chfactorytwinklies(Actor *actor)
 {
     s32 unk_0;
@@ -793,10 +835,6 @@ s32 arg;
     return 1;
 }
 
-f32 func_80801FAC_chfactorytwinklies();
-
-f32 func_80801ED0_chfactorytwinklies();
-
 void func_8080171C_chfactorytwinklies(actor) Actor *actor;
 {
     u8 *route;
@@ -830,12 +868,6 @@ void func_8080171C_chfactorytwinklies(actor) Actor *actor;
         ((u8 *) actor)[0x64] &= ~1;
     }
 }
-
-s32 func_8080207C_chfactorytwinklies();
-
-s32 func_80802020_chfactorytwinklies();
-
-f32 func_80801F5C_chfactorytwinklies();
 
 void func_808018A0_chfactorytwinklies(u8 *twinkly)
 {
@@ -1054,139 +1086,3 @@ s32 func_8080207C_chfactorytwinklies(u8 *twinkly)
     *(f32 *) (twinkly + 8) = func_800F12D4(*(f32 *) (twinkly + 0x28), 0.0f, 0.6f, -250.0f, 0.0f);
     return done;
 }
-
-extern void func_80108ED0();
-u8 D_808021C0_chfactorytwinklies[40] = {0x0,  0x0, 0x0,  0x0,  0x3F, 0x0,  0x0,  0x0, 0x3E, 0x80,
-                                        0x0,  0x0, 0x0,  0x0,  0x0,  0x0,  0x3F, 0x0, 0x0,  0x0,
-                                        0x3F, 0x0, 0x0,  0x0,  0x3F, 0x40, 0x0,  0x0, 0x3F, 0x80,
-                                        0x0,  0x0, 0x3F, 0x80, 0x0,  0x0,  0x3F, 0x0, 0x0,  0x0};
-u8 D_808021E8_chfactorytwinklies[48] = {
-    0x0,  0x0, 0x0,  0x0,  0x0, 0x0,  0x0, 0x0, 0x3F, 0xA, 0x3D, 0x71, 0x3, 0x60, 0x0, 0x0,
-    0x3F, 0xA, 0x3D, 0x71, 0x3, 0x60, 0x0, 0x0, 0x3F, 0xA, 0x3D, 0x71, 0x3, 0x60, 0x0, 0x0,
-    0x3F, 0xA, 0x3D, 0x71, 0x3, 0x60, 0x0, 0x0, 0x3F, 0xA, 0x3D, 0x71, 0x3, 0x60, 0x0, 0x0};
-int D_80802218_chfactorytwinklies[18] = {0x1580442,
-                                         0x1,
-                                         0x0,
-                                         (u32) func_808001A0_chfactorytwinklies,
-                                         (u32) func_80105834,
-                                         (u32) func_80101870,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x1,
-                                         (u32) func_8080064C_chfactorytwinklies,
-                                         0x0,
-                                         0xC40000,
-                                         (u32) func_80800048_chfactorytwinklies,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFF9FE,
-                                         (u32) func_8080040C_chfactorytwinklies,
-                                         0x0};
-int D_80802260_chfactorytwinklies[18] = {0x158044D,
-                                         0x1,
-                                         0x0,
-                                         (u32) func_80800E9C_chfactorytwinklies,
-                                         (u32) func_80105834,
-                                         (u32) func_80101870,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x1,
-                                         (u32) func_8080064C_chfactorytwinklies,
-                                         0x0,
-                                         0xC40000,
-                                         (u32) func_80800DE0_chfactorytwinklies,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFF9FE,
-                                         (u32) func_8080105C_chfactorytwinklies,
-                                         0x0};
-int D_808022A8_chfactorytwinklies[18] = {0x1580446,
-                                         0x1,
-                                         0x0,
-                                         (u32) func_808014B0_chfactorytwinklies,
-                                         (u32) func_80105834,
-                                         (u32) func_80101870,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         (u32) func_8080145C_chfactorytwinklies,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFFBFE,
-                                         (u32) func_80801608_chfactorytwinklies,
-                                         0x0};
-void *D_808022F0_chfactorytwinklies[18] = {(void *) 0x01AB0443,
-                                           (void *) 0x07C50001,
-                                           (void *) &D_808021E8_chfactorytwinklies,
-                                           (void *) func_808018A0_chfactorytwinklies,
-                                           (void *) func_80105834,
-                                           (void *) func_80101870,
-                                           0,
-                                           (void *) 0x3F800000,
-                                           0,
-                                           (void *) 0x0006012C,
-                                           (void *) func_80801D58_chfactorytwinklies,
-                                           (void *) func_80108ED0,
-                                           (void *) 0x00280000,
-                                           (void *) func_8080171C_chfactorytwinklies,
-                                           (void *) func_80107C2C,
-                                           (void *) 0x80001001,
-                                           (void *) func_80801D94_chfactorytwinklies,
-                                           0};
-int D_80802338_chfactorytwinklies[18] = {0x1AB0444,
-                                         0x7C60001,
-                                         (u32) &D_808021E8_chfactorytwinklies,
-                                         (u32) func_808018A0_chfactorytwinklies,
-                                         (u32) func_80105834,
-                                         (u32) func_80101870,
-                                         0x0,
-                                         0x3F800000,
-                                         0x0,
-                                         0x6012C,
-                                         (u32) func_80801D58_chfactorytwinklies,
-                                         (u32) func_80108ED0,
-                                         0x280000,
-                                         (u32) func_8080171C_chfactorytwinklies,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFEFFF,
-                                         (u32) func_80801D94_chfactorytwinklies,
-                                         0x0};
-int D_80802380_chfactorytwinklies[18] = {0x1AB0445,
-                                         0x7C70001,
-                                         (u32) &D_808021E8_chfactorytwinklies,
-                                         (u32) func_808018A0_chfactorytwinklies,
-                                         (u32) func_80105834,
-                                         (u32) func_80101870,
-                                         0x0,
-                                         0x3F800000,
-                                         0x0,
-                                         0x6012C,
-                                         (u32) func_80801D58_chfactorytwinklies,
-                                         (u32) func_80108ED0,
-                                         0x280000,
-                                         (u32) func_8080171C_chfactorytwinklies,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFEFFF,
-                                         (u32) func_80801D94_chfactorytwinklies,
-                                         0x0};
-u8 D_808023C8_chfactorytwinklies[36] = {
-    0x0, 0x0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,  0x0, 0xFF, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
-    0x0, 0xFF, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xFF, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-u8 D_808023EC_chfactorytwinklies[20] = {0x0, 0x13, 0x6, 0x1D, 0x0, 0xD,  0x1, 0x66, 0x1, 0x80,
-                                        0x0, 0x1,  0x1, 0xF4, 0x7, 0xD0, 0x0, 0x0,  0x0, 0x0};
-u8 D_80802400_chfactorytwinklies[20] = {0x0, 0x13, 0x4, 0x3A, 0x0, 0xD,  0x0, 0xF3, 0x1, 0xC,
-                                        0x0, 0x1,  0x1, 0xF4, 0x7, 0xD0, 0x0, 0x0,  0x0, 0x0};
-u8 D_80802414_chfactorytwinklies[20] = {0x0, 0x13, 0x3, 0xF0, 0x0, 0xD,  0x1, 0x33, 0x1, 0x4C,
-                                        0x0, 0x1,  0x1, 0xF4, 0x7, 0xD0, 0x0, 0x0,  0x0, 0x0};
-u8 D_80802428_chfactorytwinklies[20] = {0x0, 0x13, 0x6, 0x1E, 0x0, 0xD,  0x0, 0xF3, 0x1, 0xC,
-                                        0x0, 0x1,  0x1, 0xF4, 0x7, 0xD0, 0x0, 0x0,  0x0, 0x0};
-u8 D_8080243C_chfactorytwinklies[44] = {
-    0x0, 0x16, 0x12, 0x0, 0x0,  0x15, 0x0,  0x0,  0x0,  0xCC, 0x0,  0x2B, 0x0,  0xC0, 0x1,
-    0x0, 0x0,  0x22, 0x0, 0x4C, 0x0,  0x59, 0x0,  0x26, 0x0,  0x33, 0x0,  0x2D, 0x1,  0x90,
-    0x2, 0x58, 0x0,  0xD, 0x0,  0x14, 0x0,  0x1B, 0xFC, 0xE0, 0xFD, 0xA8, 0x0,  0x0};
-u8 D_80802468_chfactorytwinklies[16] = {0x0, 0x13, 0x4, 0xFC, 0x0, 0x2, 0x0, 0x18,
-                                        0x0, 0xD,  0x0, 0xF3, 0x1, 0xC, 0x0, 0x0};
-s16 D_80802478_chfactorytwinklies[4] = {0x9E0, 0x9E8, 0x9E4, 0x0};

@@ -1,67 +1,30 @@
 // Actor animation API on top of anctrl: plays entries of the actor's animation table, with
 // getters/setters, a sound-on-frame helper and skeleton bone transform helpers.
 #include "core2/1EDB4D0.h"
-#include "core2/anctrl.h"
+#include "core1/1E29B60.h"
+#include "core2/1E875C0.h"
+#include "core2/1EAD6C0.h"
 #include "core2/1EBA250.h"
-void func_8008B2DC(AnimCtrl *, f32);
 
-extern s32 anctrl_getPlaybackType(s32);
+f32 func_8008B2AC(AnimCtrl *);
+void func_8008B2DC(AnimCtrl *, f32);
+AnimMtxList **func_800DF330(void);
+
 typedef struct {
     f32 duration;
     u16 anim_index;
     u16 flags;
 } local_entry_80101BE0;
-typedef struct {
-    u8 entry_index : 6;
-    u8 pad_0_6 : 2;
-} bits_80101BE0;
-extern f32 func_8008B2AC(s32);
-typedef struct _AnCtrl AnCtrl;
-typedef struct {
-    f32 duration;
-    u16 anim_index;
-    u16 flags;
-} local_entry_80101F64;
-typedef struct {
-    f32 duration;
-    u16 anim_index;
-    u16 flags;
-} local_entry_801021BC;
-extern void *func_80104248();
-typedef struct {
-    u8 pad0[0x78];
-    u32 pad78_0 : 12;
-    u32 uses_message : 1;
-    u32 pad78_13 : 19;
-} S_102394;
-typedef struct {
-    u8 pad0[8];
-    void *anim_table;
-} R_102394;
-extern s32 event_sendToActor(S_102394 *, s32, s32);
-extern void *func_80101080(void);
-extern R_102394 *actor_getActorData(S_102394 *);
-typedef struct {
-    s16 unk_0, unk_2, unk_4;
-    u16 flags;
-} LocalConfig;
-extern void func_8008B4A8(AnimCtrl *, s32);
-extern s32 rand_percentChance(f32);
-extern f32 rand_f(void);
-extern void *func_800AE080(s16);
-extern Unkfunc_800E0960_1 *func_800AE6BC(void *);
-extern s32 func_800E09B8(s32);
-extern void func_800AE6FC();
-extern s32 cheat_isActive(u32);
-void *func_80102394();
 
-int func_80101BE0(void *actor, u32 index)
+Unk80132ED0* func_80102394(Actor* arg0);
+
+s32 func_80101BE0(Actor *actor, u32 index)
 {
     local_entry_80101BE0 *table;
-    s32 anim_ctrl;
+    AnimCtrl *anim_ctrl;
     table = (local_entry_80101BE0 *) func_80102394(actor);
 
-    ((bits_80101BE0 *) ((u8 *) actor + 0x72))->entry_index = index;
+    actor->unk70_10 = index;
     if (table == 0) {
         return 0;
     }
@@ -85,41 +48,41 @@ int func_80101BE0(void *actor, u32 index)
 
 void func_80101CDC(Actor *actor, f32 duration)
 {
-    Actor *anim_ctrl = func_80104248(actor);
+    AnimCtrl *anim_ctrl = func_80104248(actor);
     if (anim_ctrl)
         anctrl_setDuration(anim_ctrl, duration);
 }
 
-f32 func_80101D0C()
+f32 func_80101D0C(Actor *actor)
 {
-    s32 anim_ctrl;
-    anim_ctrl = func_80104248();
+    AnimCtrl *anim_ctrl;
+    anim_ctrl = func_80104248(actor);
     if (anim_ctrl) {
         return func_8008B2AC(anim_ctrl);
     }
     return 0.0f;
 }
 
-int func_80101D4C()
+void func_80101D4C(Actor *actor)
 {
-    AnCtrl *anim_ctrl;
-    anim_ctrl = func_80104248();
+    AnimCtrl *anim_ctrl;
+    anim_ctrl = func_80104248(actor);
     if (anim_ctrl != 0) {
         anctrl_setPlaybackType(anim_ctrl, 1);
     }
 }
 
-void func_80101D7C()
+void func_80101D7C(Actor *actor)
 {
-    void *anim_ctrl = func_80104248();
+    AnimCtrl *anim_ctrl = func_80104248(actor);
     if (anim_ctrl != NULL) {
         anctrl_setPlaybackType(anim_ctrl, 2);
     }
 }
 
-int func_80101DAC(s32 actor, s32 value)
+void func_80101DAC(Actor *actor, s32 value)
 {
-    s32 anim_ctrl;
+    AnimCtrl *anim_ctrl;
     anim_ctrl = func_80104248(actor);
     if (anim_ctrl != 0) {
         func_8008B4A8(anim_ctrl, value);
@@ -128,7 +91,7 @@ int func_80101DAC(s32 actor, s32 value)
 
 s32 func_80101DDC(Actor *actor)
 {
-    s32 anim_ctrl = func_80104248(actor);
+    AnimCtrl *anim_ctrl = func_80104248(actor);
     if (anim_ctrl == 0) {
         return 0;
     }
@@ -137,7 +100,7 @@ s32 func_80101DDC(Actor *actor)
 
 s32 func_80101E14(Actor *actor, f32 frame)
 {
-    void *anim_ctrl;
+    AnimCtrl *anim_ctrl;
     anim_ctrl = func_80104248(actor);
     if (!anim_ctrl) {
         return 0;
@@ -169,9 +132,9 @@ s32 func_80101E4C(Actor *actor, f32 *frames)
     return 0;
 }
 
-void func_80101EE4(s32 actor, f32 timer)
+void func_80101EE4(Actor *actor, f32 timer)
 {
-    Actor *anim_ctrl;
+    AnimCtrl *anim_ctrl;
     anim_ctrl = func_80104248(actor);
     if (anim_ctrl != 0) {
         func_8008B10C(anim_ctrl, timer);
@@ -181,20 +144,20 @@ void func_80101EE4(s32 actor, f32 timer)
 
 f32 func_80101F24(Actor *actor)
 {
-    void *anim_ctrl = func_80104248(actor);
+    AnimCtrl *anim_ctrl = func_80104248(actor);
     if (anim_ctrl != 0) {
         return anctrl_getAnimTimer(anim_ctrl);
     }
     return 0.0f;
 }
 
-int func_80101F64(actor, index)
-s32 actor;
+s32 func_80101F64(actor, index)
+Actor *actor;
 s32 index;
 {
-    local_entry_80101F64 *table;
-    s32 anim_ctrl;
-    table = func_80102394(actor);
+    local_entry_80101BE0 *table;
+    AnimCtrl *anim_ctrl;
+    table = (local_entry_80101BE0 *) func_80102394(actor);
     anim_ctrl = func_80104248(actor);
     if (anim_ctrl == 0)
         return 1;
@@ -203,38 +166,38 @@ s32 index;
     return 1;
 }
 
-void func_80101FDC(Actor *actor, u32 index)
+void func_80101FDC(Actor* arg0, u32 arg1)
 {
-    void *unk_0;
-    s32 anim_ctrl;
+    s32 sp1C;
+    AnimCtrl* temp_v0;
 
-    unk_0 = func_80101F64();
-
-if (func_80101BE0(actor, index) != 0) {
-    anim_ctrl = func_80104248(actor);
-    if ((anim_ctrl != 0) && (unk_0 != 0)) {
-        anctrl_start(anim_ctrl);
+    sp1C = func_80101F64();
+    if (func_80101BE0(arg0, arg1) != 0)
+    {
+        temp_v0 = func_80104248(arg0);
+        if ((temp_v0 != NULL) && (sp1C != 0))
+        {
+            anctrl_start(temp_v0);
+        }
     }
 }
 
-}
-
-f32 func_8010203C(s32 actor, s32 index)
+f32 func_8010203C(Actor *actor, s32 index)
 {
-    void *table;
+    local_entry_80101BE0 *table;
 
-    table = func_80102394(actor);
+    table = (local_entry_80101BE0 *) func_80102394(actor);
 
 if (table == 0) {
     return 0.0f;
 }
 
-return *((f32 *) ((double *) table + index));
+return table[index].duration;
 }
 
-int func_80102078(s32 actor, f32 value)
+void func_80102078(Actor *actor, f32 value)
 {
-    s32 anim_ctrl;
+    AnimCtrl *anim_ctrl;
     anim_ctrl = func_80104248(actor);
 
 if (anim_ctrl != 0) {
@@ -243,10 +206,10 @@ if (anim_ctrl != 0) {
 
 }
 
-int func_801020A8()
+void func_801020A8(Actor *actor)
 {
-    s32 anim_ctrl;
-    anim_ctrl = func_80104248();
+    AnimCtrl *anim_ctrl;
+    anim_ctrl = func_80104248(actor);
 
 if (anim_ctrl != 0) {
     func_8008B1C8(anim_ctrl, 0.2f);
@@ -254,9 +217,9 @@ if (anim_ctrl != 0) {
 
 }
 
-int func_801020DC(s32 actor, s32 smooth)
+void func_801020DC(Actor *actor, s32 smooth)
 {
-    Actor *anim_ctrl;
+    AnimCtrl *anim_ctrl;
     anim_ctrl = func_80104248(actor);
 
 if (anim_ctrl != NULL) {
@@ -265,7 +228,7 @@ if (anim_ctrl != NULL) {
 
 }
 
-s32 func_80102128(s32 actor, s32 param_1, s32 param_2, f32 chance, s32 index)
+s32 func_80102128(Actor *actor, s32 param_1, s32 param_2, f32 chance, s32 index)
 {
     if ((func_8001210C(param_1) == param_2) && (rand_percentChance(chance) != 0)) {
         if (index != -1) {
@@ -277,61 +240,44 @@ s32 func_80102128(s32 actor, s32 param_1, s32 param_2, f32 chance, s32 index)
 return 0;
 }
 
-int func_80102190(u8 *actor, s32 clear)
+void func_80102190(Actor *actor, s32 clear)
 {
-    short mask;
-    mask = 0xFFFFFFFFFFFFFFFFu;
-
-if (clear != 0) {
-    actor[0x74] &=
-        ((((((((((((~0x8 & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) &
-                 0xFFFFFFFFFFFFFFFFu) &
-                0xFFFFFFFFFFFFFFFFu) &
-               0xFFFFFFFFFFFFFFFFu) &
-              0xFFFFFFFFFFFFFFFFu) &
-             mask) &
-            0xFFFFFFFFFFFFFFFFu) &
-           0xFFFFFFFFFFFFFFFFu) &
-          0xFFFF) &
-         0xFFFF) &
-        0xFFFF;
+    if (clear != 0) {
+        actor->unk74_27 = 0;
+    } else {
+        actor->unk74_27 = 1;
+    }
 }
 
-else
+int func_801021BC(Actor *actor, s32 index)
 {
-    actor[0x74] |= 0x8;
-}
-}
-
-int func_801021BC(s32 actor, u32 index)
-{
-    local_entry_801021BC *table = func_80102394(actor);
+    local_entry_80101BE0 *table = (local_entry_80101BE0 *) func_80102394(actor);
     return table != 0 && table[index].anim_index != 0;
 }
 
-void func_80102204(u8 *actor)
+void func_80102204(Actor *actor)
 {
-    s32 unk_0;
-    s32 unk_1;
-    s32 unk_2;
-    s32 *unk_3;
-    s32 unk_4;
-    s32 anim_ctrl_copy;
-    s32 anim_ctrl;
+    ModelBin *unk_0;
+    DbAnim *unk_1;
+    BoneTransformList *unk_2;
+    AnimMtxList **unk_3;
+    void *unk_4;
+    AnimCtrl *anim_ctrl_copy;
+    AnimCtrl *anim_ctrl;
 
-    anim_ctrl = func_80104248();
+    anim_ctrl = func_80104248(actor);
     anim_ctrl_copy = anim_ctrl;
 
 if (anim_ctrl != 0) {
-    unk_0 = func_801039E4(*(s32 *) ((s8 *) actor + 0));
+    unk_0 = (ModelBin *) func_801039E4(actor->unk0);
     func_8008B304(anim_ctrl_copy);
-    unk_2 = func_8008B4D4(anim_ctrl_copy);
+    unk_2 = (BoneTransformList *) func_8008B4D4(anim_ctrl_copy);
     unk_3 = func_800DF330();
     unk_4 = func_80103CDC(actor, unk_0);
     unk_1 = func_800B26F0(unk_0);
     func_800AE160(unk_3, func_800B27E0(unk_0), unk_2);
     _dbanim_entrypoint_0(unk_1, unk_4, *unk_3);
-    if (*(u8 *) ((s8 *) actor + 0x70) & 1) {
+    if (actor->unk70_24) {
         _dbanim_entrypoint_0(unk_1, func_80103D00(actor, unk_0), *unk_3);
     }
     func_800DF41C(0);
@@ -342,7 +288,7 @@ if (anim_ctrl != 0) {
 
 s32 func_801022E4(Actor *actor)
 {
-    s32 anim_ctrl;
+    AnimCtrl *anim_ctrl;
     anim_ctrl = func_80104248(actor);
 
 if (anim_ctrl != 0) {
@@ -352,9 +298,9 @@ if (anim_ctrl != 0) {
 return 0;
 }
 
-s32 func_80102320(void *actor, f32 start, f32 end)
+s32 func_80102320(Actor *actor, f32 start, f32 end)
 {
-    void *anim_ctrl;
+    AnimCtrl *anim_ctrl;
     f32 timer;
     // Matching: extra temporary needed for the match.
     s32 result = 0;
@@ -369,37 +315,35 @@ return 0;
 
 }
 
-void *func_80102394(actor)
-S_102394 *actor;
+Unk80132ED0* func_80102394(Actor* arg0)
 {
-    if (actor->uses_message) {
-        event_sendToActor(actor, 0x99, 0);
+    if (arg0->unk79_3)
+    {
+        event_sendToActor(arg0, 0x99, 0);
         return func_80101080();
     }
-
-return actor_getActorData(actor)->anim_table;
+    return actor_getActorData(arg0)->unk8;
 }
 
-int func_801023E4(s32 actor, s32 index)
+s32 func_801023E4(Actor *actor, s32 index)
 {
-    u16 *table;
-    table = func_80102394(actor);
+    local_entry_80101BE0 *table;
+    table = (local_entry_80101BE0 *) func_80102394(actor);
 
 if (!table) {
     return 0;
 }
 
-return ((u16 *) ((u8 *) table + index * 8 + 6))[0];
+return table[index].flags;
 }
 
-void func_80102424(actor, index) Actor *actor;
-s32 index;
+void func_80102424(Actor *actor, s32 index)
 {
-    LocalConfig *table;
+    local_entry_80101BE0 *table;
     AnimCtrl *anim_ctrl;
     s32 pre_flags;
     s32 flags;
-    table = func_80102394();
+    table = (local_entry_80101BE0 *) func_80102394(actor);
     anim_ctrl = func_80104248(actor);
 
 if (anim_ctrl && table) {
@@ -437,13 +381,13 @@ if (anim_ctrl) {
 
 }
 
-s32 func_8010262C(Unk80132ED0 *desc, u32 param_1)
+void *func_8010262C(Unk80132ED0 *desc, u32 param_1)
 {
     Unkfunc_800E0960_1 *result;
-    void *unk_0;
+    AnimMtxList *unk_0;
     s16 unk_1;
     s16 id;
-    id = *(s16 *) ((u8 *) desc + 0x10);
+    id = desc->unk10;
     result = NULL;
 
 if (id && param_1) {
@@ -458,7 +402,7 @@ if (id && param_1) {
     func_800E0AF0(result, 1.0f);
 }
 
-return (s32) result;
+return result;
 }
 
 void func_801026CC(Actor *actor, Vec3f params, f32 value)

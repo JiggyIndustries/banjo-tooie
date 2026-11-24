@@ -1,121 +1,62 @@
-// Probably the scroll vertex effect (water, lava): an offset advances at an id-derived speed,
-// wraps at 8192 and is added to each vertex's T coordinate.
-#include "common.h"
+#include "vp/scroll.h"
 
-typedef struct {
-    f32 value;
-    s16 offset;
-    u8 pad_0[2];
-    f32 speed;
-    s32 count;
-    s16 indices[1];
-} ScrollState1446;
-typedef struct {
-    u8 pad_0[0x14];
-    s32 count;
-} ScrollModel1446;
-typedef struct {
-    u16 id, enabled;
-} ScrollItem1446;
-typedef struct {
-    s32 seed;
-    u8 pad_0[0x10];
-    ScrollItem1446 items[1];
-} ScrollItems1446;
-extern void *heap_alloc(s32);
-typedef struct {
-    u8 pad_0[0x1C];
-    s32 offset;
-} ScrollMesh1446;
-typedef struct {
-    u8 pad_0[3];
-    u8 dirty;
-    u8 pad_1[16];
-} ScrollDirty1446;
-extern f32 time_getDelta(void);
-
-typedef struct {
-    s16 pos[3];
-    u16 flag;
-    s16 tc[2];
-    u8 color[4];
-} ScrollVertex1255;
-typedef struct {
-    u8 pad_0[4];
-    s16 offset;
-} ScrollOffset1255;
-
-// Allocates the scroll state; speed comes from the definition id (id % 100).
-ScrollState1446 *vpscroll_entrypoint_0(ScrollModel1446 *model, ScrollItems1446 *def)
+VpScroll* vpscroll_entrypoint_0(DbVpl* vpl, DbVplEntry* entry)
 {
-    ScrollState1446 *state;
-    ScrollItem1446 *item;
-    ScrollItem1446 *end;
-    ScrollItem1446 *first;
+    VpScroll* scroll;
+    DbVplRange* begin;
+    DbVplRange* end;
+    DbVplRange* range;
 
-    state = heap_alloc(model->count * 2 + 0x10);
-    end = (ScrollItem1446 *) (model->count * sizeof(ScrollItem1446) + (u32) def + 0x14);
-    first = def->items;
-    state->count = 0;
-    state->offset = 0;
-    state->value = 0.0f;
-    state->speed = def->seed % 100;
-    item = first;
-    while (item < end) {
-        if (item->enabled) {
-            state->indices[state->count] = item - first;
-            state->count++;
+    scroll = heap_alloc(vpl->blockCount * 2 + 0x10);
+    begin = entry->ranges;
+    end = vpl->blockCount + entry->ranges;
+    scroll->count = 0;
+    scroll->scrollT = 0;
+    scroll->offset = 0.0f;
+    scroll->speed = entry->id % 100;
+    for (range = begin; range < end; range++) {
+        if (range->unk2 != 0) {
+            scroll->blockIds[scroll->count] = range - begin;
+            scroll->count++;
         }
-        item++;
     }
-    return state;
+    return scroll;
 }
 
-void vpscroll_entrypoint_1(void *arg0)
+void vpscroll_entrypoint_1(void* arg0) 
 {
     heap_free(arg0);
 }
-
-// Advances the scroll offset (wraps at 8192) and marks the affected groups dirty.
-void vpscroll_entrypoint_2(ScrollState1446 *state, ScrollMesh1446 *mesh)
+void vpscroll_entrypoint_2(VpScroll* scroll, DbVpl* vpl)
 {
-    s32 offset;
+    f32 dt;
+    s32 scrollT;
+    DbVplBlock* blocks;
+    s16* ids;
     s32 i;
-    ScrollDirty1446 *dirty;
-    s16 *index;
 
-    state->value += state->speed * 64.0f * time_getDelta();
-    offset = (s32) state->value;
-    if (offset >= 0x2001) {
-        state->value -= 8192.0f;
-        offset = (s32) state->value;
+    dt = time_getDelta();
+    scroll->offset += scroll->speed * 64.0f * dt;
+    scrollT = scroll->offset;
+    if (scrollT > 0x2000) {
+        scroll->offset -= 8192.0f;
+        scrollT = scroll->offset;
     }
-    state->offset = offset;
-    dirty = (ScrollDirty1446 *) ((u8 *) mesh + mesh->offset);
-    i = 0;
-    if (state->count > 0) {
-        index = state->indices;
-        do {
-            dirty[*index].dirty = 1;
-            i++;
-            index++;
-        } while (i < state->count);
+    scroll->scrollT = scrollT;
+    blocks = (DbVplBlock*)((s32)vpl + vpl->blockOffset);
+    ids = scroll->blockIds;
+    for (i = 0; i < scroll->count; i++) {
+        blocks[ids[i]].unk3 = TRUE;
     }
 }
 
-// Adds the scroll offset to the T texture coordinate of each vertex.
-void vpscroll_entrypoint_3(ScrollOffset1255 *scroll, s32 unk_0, ScrollVertex1255 *vtx,
-                           s32 count)
+void vpscroll_entrypoint_3(VpScroll* scroll, s32 arg1, Vtx* vtx, s32 count)
 {
-    s16 offset;
-    ScrollVertex1255 *end;
+    Vtx* end;
+    s16 scrollT;
 
-    offset = scroll->offset;
-    end = vtx + count;
-    if (vtx < end) {
-        do {
-            vtx->tc[1] += offset;
-            vtx++;
-        } while (vtx < end);
+    scrollT = scroll->scrollT;
+    for (end = vtx + count; vtx < end; vtx++) {
+        vtx->v.tc[1] += scrollT;
     }
 }

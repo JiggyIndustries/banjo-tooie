@@ -1,5 +1,3 @@
-// Probably the toxic gas cloud baddie (actor 0x3FF) of the GI waste areas: drifts in its zone and
-// the nearest cloud chases the player on entry. Attacks destroy it; drawn as nine billboard puffs.
 #include "common.h"
 
 typedef struct ToxicCloudFlags {
@@ -31,9 +29,6 @@ typedef struct ToxicCloudRoute {
     u32 local_1 : 6;
     u32 pad_1 : 4;
 } ToxicCloudRoute;
-extern u8 D_80801434_chfactorytoxiccloud[];
-extern u8 D_80801518_chfactorytoxiccloud[];
-extern u8 D_8080155C_chfactorytoxiccloud[];
 extern void func_800BBCB8(f32 *, f32 *, f32, s32, void *);
 typedef struct {
     u8 pad_0[0x78];
@@ -41,7 +36,6 @@ typedef struct {
     u32 local_0 : 1;
     u32 pad_2 : 2;
 } ToxicCloudFlags26;
-extern int D_80801568_chfactorytoxiccloud[];
 typedef struct {
     u8 pad_0[0x64];
     u32 pad_1 : 2;
@@ -97,7 +91,6 @@ typedef struct {
     u32 local_2 : 1;
     u32 pad_7 : 12;
 } CloudActorFlags301;
-extern CloudOffsets301 D_808014D0_chfactorytoxiccloud;
 extern void _subaddiedraw25d_entrypoint_0(void);
 extern void *asset_load(s32);
 extern void func_800E3980(f32 *);
@@ -114,6 +107,62 @@ s32 func_80800BF8_chfactorytoxiccloud();
 void func_80800FCC_chfactorytoxiccloud();
 void func_80800A34_chfactorytoxiccloud();
 void func_808010B8_chfactorytoxiccloud();
+s32 func_808012C4_chfactorytoxiccloud();
+int func_80801164_chfactorytoxiccloud();
+void func_80800AD8_chfactorytoxiccloud();
+// TU-NOTE: the overlay .data is defined here in C; tables holding function pointers must be in
+// the same unit, or IDO's assembler schedules those functions differently. D_80801568_chfactorytoxiccloud is int[].
+extern void func_80105834();
+extern void func_80108ED0();
+extern void func_80107C2C();
+
+void func_808001B8_chfactorytoxiccloud(Actor *actor);
+void func_80800C7C_chfactorytoxiccloud(Actor *actor, void *param_1);
+void func_80800000_chfactorytoxiccloud(Actor *actor);
+int func_808011A0_chfactorytoxiccloud(Actor *actor, unsigned int msg, s32 param_2);
+
+u32 D_80801420_chfactorytoxiccloud[5] = {0x20000, 0x60000, 0x60000, 0x0, 0x70000};
+u8 D_80801434_chfactorytoxiccloud[24] = {0x0,  0x0,  0x0,  0x3,  0x3F, 0xC0, 0x0, 0x0,
+                                         0x0,  0x1,  0x0,  0x0,  0x0,  0x0,  0x0, 0x1,
+                                         0x3F, 0x99, 0x99, 0x9A, 0x2,  0x3,  0x0, 0x0};
+u32 D_8080144C_chfactorytoxiccloud[16] = {
+    0x0,        0x0,       0x3F800000, 0x2690001, 0x40000000, 0x2690001, 0x3F800000, 0x2690001,
+    0x3F800000, 0x2690001, 0x3F800000, 0x2690021, 0x3F800000, 0x2690001, 0x3F800000, 0x2690001};
+u8 D_8080148C_chfactorytoxiccloud[68] = {
+    0x0,  0x1D, 0x9,  0xD0, 0x0, 0x16, 0x0, 0x8,  0x0, 0x18, 0x0, 0x0,  0x0,  0xF,
+    0x0,  0x0,  0x0,  0x23, 0x0, 0xE,  0x0, 0x0,  0x0, 0x32, 0x0, 0x2B, 0x0,  0xC0,
+    0x1,  0x0,  0x0,  0x22, 0x0, 0x66, 0x0, 0x80, 0x1, 0x80, 0x2, 0x0,  0x0,  0x15,
+    0x0,  0x73, 0x0,  0x99, 0x0, 0x20, 0xA, 0xFF, 0x3, 0x3C, 0x0, 0x2C, 0xFF, 0xCE,
+    0xFF, 0xCE, 0xFF, 0xCE, 0x0, 0x32, 0x0, 0x0,  0x0, 0x32, 0x0, 0x0};
+CloudOffsets301 D_808014D0_chfactorytoxiccloud = {0.0f,   -9e+01f, 0.0f,    0.0f, 0.0f,   9e+01f,
+                                                  45.0f,  -45.0f,  9e+01f,  0.0f, 45.0f,  45.0f,
+                                                  -45.0f, -45.0f,  -9e+01f, 0.0f, -45.0f, 45.0f};
+u8 D_80801518_chfactorytoxiccloud[68] = {
+    0x0, 0x1D, 0x9,  0xD0, 0x0, 0x16, 0x0, 0x8,  0x0, 0x18, 0x0, 0x0,  0x0,  0xF,
+    0x0, 0x0,  0x0,  0x23, 0x0, 0xE,  0x0, 0x0,  0x0, 0x32, 0x0, 0x2B, 0x0,  0xF5,
+    0x1, 0x8C, 0x0,  0x22, 0x0, 0x33, 0x0, 0xC0, 0x2, 0x33, 0x2, 0x80, 0x0,  0x15,
+    0x0, 0x59, 0x0,  0x99, 0x0, 0x20, 0xA, 0xFF, 0x3, 0x50, 0x0, 0x2C, 0xFF, 0x9C,
+    0x0, 0x64, 0xFF, 0x9C, 0x0, 0x64, 0x0, 0xC8, 0x0, 0x64, 0x0, 0x0};
+u8 D_8080155C_chfactorytoxiccloud[12] = {0x0, 0x0, 0x0, 0x0, 0x42, 0xC8,
+                                         0x0, 0x0, 0x0, 0x0, 0x0,  0x0};
+int D_80801568_chfactorytoxiccloud[18] = {0x11603FF,
+                                          0x7090002,
+                                          (u32) &D_8080144C_chfactorytoxiccloud,
+                                          (u32) func_808001B8_chfactorytoxiccloud,
+                                          (u32) func_80105834,
+                                          (u32) func_80800C7C_chfactorytoxiccloud,
+                                          0xFA00000,
+                                          0x0,
+                                          0x0,
+                                          0xA20261,
+                                          0x0,
+                                          (u32) func_80108ED0,
+                                          0x1440000,
+                                          (u32) func_80800000_chfactorytoxiccloud,
+                                          (u32) func_80107C2C,
+                                          -0x7FDFABF3,
+                                          (u32) func_808011A0_chfactorytoxiccloud,
+                                          (u32) &D_80801420_chfactorytoxiccloud};
 
 // Init: fully visible if flagged, otherwise fade in from nothing; reset the nine puffs.
 void func_80800000_chfactorytoxiccloud(Actor *actor)
@@ -167,12 +216,6 @@ s32 func_808000F0_chfactorytoxiccloud(u8 *actor, s32 pos)
     }
     return 1;
 }
-
-s32 func_808012C4_chfactorytoxiccloud();
-
-int func_80801164_chfactorytoxiccloud();
-
-void func_80800AD8_chfactorytoxiccloud();
 
 // Update: fade in (state 1), drift in the zone (2), chase the player (3, 4).
 void func_808001B8_chfactorytoxiccloud(Actor *actor)
@@ -613,55 +656,7 @@ s32 func_808012C4_chfactorytoxiccloud(Actor *actor)
     return 1;
 }
 
-int chfactorytoxiccloud_entrypoint_0()
+ActorData* chfactorytoxiccloud_entrypoint_0()
 {
-    return (int) &D_80801568_chfactorytoxiccloud;
+    return &D_80801568_chfactorytoxiccloud;
 }
-
-// TU-NOTE: the overlay .data is defined here in C; tables holding function pointers must be in
-// the same unit, or IDO's assembler schedules those functions differently. D_80801568_chfactorytoxiccloud is int[].
-extern void func_80105834();
-extern void func_80108ED0();
-extern void func_80107C2C();
-u32 D_80801420_chfactorytoxiccloud[5] = {0x20000, 0x60000, 0x60000, 0x0, 0x70000};
-u8 D_80801434_chfactorytoxiccloud[24] = {0x0,  0x0,  0x0,  0x3,  0x3F, 0xC0, 0x0, 0x0,
-                                         0x0,  0x1,  0x0,  0x0,  0x0,  0x0,  0x0, 0x1,
-                                         0x3F, 0x99, 0x99, 0x9A, 0x2,  0x3,  0x0, 0x0};
-u32 D_8080144C_chfactorytoxiccloud[16] = {
-    0x0,        0x0,       0x3F800000, 0x2690001, 0x40000000, 0x2690001, 0x3F800000, 0x2690001,
-    0x3F800000, 0x2690001, 0x3F800000, 0x2690021, 0x3F800000, 0x2690001, 0x3F800000, 0x2690001};
-u8 D_8080148C_chfactorytoxiccloud[68] = {
-    0x0,  0x1D, 0x9,  0xD0, 0x0, 0x16, 0x0, 0x8,  0x0, 0x18, 0x0, 0x0,  0x0,  0xF,
-    0x0,  0x0,  0x0,  0x23, 0x0, 0xE,  0x0, 0x0,  0x0, 0x32, 0x0, 0x2B, 0x0,  0xC0,
-    0x1,  0x0,  0x0,  0x22, 0x0, 0x66, 0x0, 0x80, 0x1, 0x80, 0x2, 0x0,  0x0,  0x15,
-    0x0,  0x73, 0x0,  0x99, 0x0, 0x20, 0xA, 0xFF, 0x3, 0x3C, 0x0, 0x2C, 0xFF, 0xCE,
-    0xFF, 0xCE, 0xFF, 0xCE, 0x0, 0x32, 0x0, 0x0,  0x0, 0x32, 0x0, 0x0};
-CloudOffsets301 D_808014D0_chfactorytoxiccloud = {0.0f,   -9e+01f, 0.0f,    0.0f, 0.0f,   9e+01f,
-                                                  45.0f,  -45.0f,  9e+01f,  0.0f, 45.0f,  45.0f,
-                                                  -45.0f, -45.0f,  -9e+01f, 0.0f, -45.0f, 45.0f};
-u8 D_80801518_chfactorytoxiccloud[68] = {
-    0x0, 0x1D, 0x9,  0xD0, 0x0, 0x16, 0x0, 0x8,  0x0, 0x18, 0x0, 0x0,  0x0,  0xF,
-    0x0, 0x0,  0x0,  0x23, 0x0, 0xE,  0x0, 0x0,  0x0, 0x32, 0x0, 0x2B, 0x0,  0xF5,
-    0x1, 0x8C, 0x0,  0x22, 0x0, 0x33, 0x0, 0xC0, 0x2, 0x33, 0x2, 0x80, 0x0,  0x15,
-    0x0, 0x59, 0x0,  0x99, 0x0, 0x20, 0xA, 0xFF, 0x3, 0x50, 0x0, 0x2C, 0xFF, 0x9C,
-    0x0, 0x64, 0xFF, 0x9C, 0x0, 0x64, 0x0, 0xC8, 0x0, 0x64, 0x0, 0x0};
-u8 D_8080155C_chfactorytoxiccloud[12] = {0x0, 0x0, 0x0, 0x0, 0x42, 0xC8,
-                                         0x0, 0x0, 0x0, 0x0, 0x0,  0x0};
-int D_80801568_chfactorytoxiccloud[18] = {0x11603FF,
-                                          0x7090002,
-                                          (u32) &D_8080144C_chfactorytoxiccloud,
-                                          (u32) func_808001B8_chfactorytoxiccloud,
-                                          (u32) func_80105834,
-                                          (u32) func_80800C7C_chfactorytoxiccloud,
-                                          0xFA00000,
-                                          0x0,
-                                          0x0,
-                                          0xA20261,
-                                          0x0,
-                                          (u32) func_80108ED0,
-                                          0x1440000,
-                                          (u32) func_80800000_chfactorytoxiccloud,
-                                          (u32) func_80107C2C,
-                                          -0x7FDFABF3,
-                                          (u32) func_808011A0_chfactorytoxiccloud,
-                                          (u32) &D_80801420_chfactorytoxiccloud};

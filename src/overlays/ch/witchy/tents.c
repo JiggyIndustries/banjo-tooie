@@ -1,65 +1,27 @@
-// Probably Witchyworld tent scenery props: static, except on the Saucer of Peril map where the
-// marker's collision bit is cleared.
+#include "ch/witchy/tents.h"
 
-#include "common.h"
+void func_80800000_chwitchytents(Actor* arg0);
 
-extern int D_80800050_chwitchytents[];
-extern int D_80800098_chwitchytents[];
+ActorData D_80800050_chwitchytents = {344, 1220, 0x85D, 1, NULL, func_80102EC0, func_80102EC0, func_80101870, 0, 0, 0.0f,
+    0, 0, {{0, 7180}}, NULL, NULL, 0, 0, func_80800000_chwitchytents, func_80107C2C,
+    {{-32768, 11266}}, NULL, 0, 0};
+ActorData D_80800098_chwitchytents = {344, 1221, 0x85D, 1, NULL, func_80102EC0, func_80102EC0, func_80101870, 0, 0, 0.0f,
+    0, 0, {{0, 7180}}, NULL, NULL, 0, 0, func_80800000_chwitchytents, func_80107C2C,
+    {{-32768, 11266}}, NULL, 0, 0};
 
-// Saucer of Peril: clear the marker collidable bit.
-s32 func_80800000_chwitchytents(s32 actor)
+void func_80800000_chwitchytents(Actor* arg0)
 {
-    if (map_getCurrent() == 0x124) {
-        func_8010A624(actor);
+    if (map_getCurrent() == MAP_124_WW_SAUCER_OF_PERIL)
+    {
+        func_8010A624(arg0);
     }
 }
 
-int chwitchytents_entrypoint_0()
+ActorData* chwitchytents_entrypoint_0()
 {
     return &D_80800050_chwitchytents;
 }
-
-int chwitchytents_entrypoint_1()
+ActorData* chwitchytents_entrypoint_1()
 {
-    return (int) &D_80800098_chwitchytents;
+    return &D_80800098_chwitchytents;
 }
-
-extern void func_80102EC0();
-extern void func_80101870();
-extern void func_80107C2C();
-int D_80800050_chwitchytents[18] = {0x15804C4,
-                                    0x85D0001,
-                                    0x0,
-                                    (u32) func_80102EC0,
-                                    (u32) func_80102EC0,
-                                    (u32) func_80101870,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x1C0C,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    (u32) func_80800000_chwitchytents,
-                                    (u32) func_80107C2C,
-                                    -0x7FFFD3FE,
-                                    0x0,
-                                    0x0};
-int D_80800098_chwitchytents[18] = {0x15804C5,
-                                    0x85D0001,
-                                    0x0,
-                                    (u32) func_80102EC0,
-                                    (u32) func_80102EC0,
-                                    (u32) func_80101870,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    0x1C0C,
-                                    0x0,
-                                    0x0,
-                                    0x0,
-                                    (u32) func_80800000_chwitchytents,
-                                    (u32) func_80107C2C,
-                                    -0x7FFFD3FE,
-                                    0x0,
-                                    0x0};

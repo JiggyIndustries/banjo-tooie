@@ -1,136 +1,87 @@
-// Backpack pose control: sets the backpack bone swing mode for walking, swimming, climbing and
-// other states, and enlarges the backpack while something rides in it (Taxi Pack).
-#include "common.h"
-#include "playerstate.h"
+#include "ba/packctrl.h"
 
-extern void func_8009EA58(s32);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void func_800984F0(PlayerState *, f32 *);
-typedef struct {
-    f32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 offset[3];
-    u8 mode;
-} PackState48;
-extern void func_80098494(void *, f32, f32, f32, f32);
-extern void func_800984CC(void *, f32 *);
-int bapackctrl_entrypoint_5();
-
-s32 bapackctrl_entrypoint_0()
+s32 bapackctrl_entrypoint_0() 
 {
     return 0x20;
 }
 
-int bapackctrl_entrypoint_1();
-
-// Scale the backpack up to (1.7, 1.7, 2.6) while something rides in it.
-void func_80800008_bapackctrl(player) PlayerState *player;
+void func_80800008_bapackctrl(PlayerState* self)
 {
     f32 scale[3];
-    if (bapackctrl_entrypoint_1(player)) {
+
+    if (bapackctrl_entrypoint_1(self)) {
         ml_vec3f_assign_value(scale, 1.7f, 1.7f, 2.6f);
     } else {
         ml_vec3f_assign_value(scale, 1.0f, 1.0f, 1.0f);
     }
-    func_800984F0(player, scale);
+    func_800984F0(self, scale);
 }
 
-int bapackctrl_entrypoint_1(s32 player)
+s32 bapackctrl_entrypoint_1(PlayerState* self)
 {
-    s32 value;
-    s32 *player_ptr;
-    s32 copy;
-    s32 *player_addr;
-    // Matching: the pointer round trip, comma operator, label and extra copy are needed for the match.
-    player_ptr = (0, player_addr = &player);
-    value = *player_ptr;
-dummy_label_706621:;
-    func_8009EA58(copy = value);
+    return func_8009EA58();
 }
 
-void bapackctrl_entrypoint_2(s32 arg0)
+void bapackctrl_entrypoint_2(PlayerState* self)
 {
-    bapackctrl_entrypoint_5(arg0, 0);
+    bapackctrl_entrypoint_5(self,0);
 }
 
-void bapackctrl_entrypoint_3(u8 *player)
+void bapackctrl_entrypoint_3(PlayerState* self)
 {
-    f32 value;
-    u8 *pack;
-
-    pack = *(u8 **) ((s8 *) player + 0xD8);
-    value = *(f32 *) ((s8 *) pack + 0xC);
-    *(f32 *) ((s8 *) pack + 8) = value;
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xD8) + 4) = value;
-    *(f32 *) ((s8 *) *(u8 **) ((s8 *) player + 0xD8) + 0) = value;
-    ml_vec3f_clear(*(u8 **) ((s8 *) player + 0xD8) + 0x10);
-    func_80800008_bapackctrl(player);
-    *(s8 *) ((s8 *) *(u8 **) ((s8 *) player + 0xD8) + 0x1C) = 0;
-    bapackctrl_entrypoint_5(player, 1);
+    self->packctrl->unk0 = self->packctrl->unk4 = self->packctrl->unk8 = self->packctrl->unkC;
+    ml_vec3f_clear(self->packctrl->unk10);
+    func_80800008_bapackctrl(self);
+    self->packctrl->unk1C = 0;
+    bapackctrl_entrypoint_5(self, 1);
 }
 
-// Set the taxi-pack occupied flag and refresh the backpack scale.
-int bapackctrl_entrypoint_4(s32 player, s32 occupied)
+void bapackctrl_entrypoint_4(PlayerState* self, s32 arg1)
 {
-    // Matching: `| 0` needed for the match.
-    func_8009EADC(occupied | 0);
-    func_80800008_bapackctrl(player);
+    func_8009EADC(arg1);
+    func_80800008_bapackctrl(self);
 }
 
-// Select the backpack bone override mode (0-5) and apply spring constants and offset.
-int bapackctrl_entrypoint_5(player, mode)
-u8 *player;
-u32 mode;
+void bapackctrl_entrypoint_5(PlayerState* self, s32 arg1)
 {
-    f32 value;
-
-    (*(PackState48 **) (player + 0xD8))->mode = mode;
-    switch (mode) {
-        case 0:
-            func_80098480(player, 0, 0);
-            break;
-        case 1:
-            func_80098480(player, 0, 0);
-            break;
-        case 2:
-            func_80098480(player, 1, 0);
-            (*(PackState48 **) (player + 0xD8))->unk_0 = 80.0f;
-            (*(PackState48 **) (player + 0xD8))->unk_4 = 13.0f;
-            (*(PackState48 **) (player + 0xD8))->unk_8 = 50.0f;
-            (*(PackState48 **) (player + 0xD8))->unk_C = 40.0f;
-            break;
-        case 3:
-            func_80098480(player, 1, 1);
-            (*(PackState48 **) (player + 0xD8))->unk_0 = 80.0f;
-            (*(PackState48 **) (player + 0xD8))->unk_4 = 13.0f;
-            (*(PackState48 **) (player + 0xD8))->unk_8 = 50.0f;
-            (*(PackState48 **) (player + 0xD8))->unk_C = 40.0f;
-            ml_vec3f_assign_value((*(PackState48 **) (player + 0xD8))->offset, 0.0f, -0.2f, -0.4f);
-            break;
-        case 4:
-            func_80098480(player, 1, 1);
-            (*(PackState48 **) (player + 0xD8))->unk_0 = 50.0f;
-            (*(PackState48 **) (player + 0xD8))->unk_4 = 13.0f;
-            (*(PackState48 **) (player + 0xD8))->unk_8 = 50.0f;
-            (*(PackState48 **) (player + 0xD8))->unk_C = 40.0f;
-            ml_vec3f_assign_value((*(PackState48 **) (player + 0xD8))->offset, 0.0f, -0.2f, -0.4f);
-            break;
-        case 5:
-            func_80098480(player, 1, 1);
-            (*(PackState48 **) (player + 0xD8))->unk_C = 0.0f;
-            value = (*(PackState48 **) (player + 0xD8))->unk_C;
-            (*(PackState48 **) (player + 0xD8))->unk_8 = value;
-            (*(PackState48 **) (player + 0xD8))->unk_4 = value;
-            (*(PackState48 **) (player + 0xD8))->unk_0 = value;
-            ml_vec3f_clear((*(PackState48 **) (player + 0xD8))->offset);
+    self->packctrl->unk1C = arg1;
+    switch (arg1) {
+    case 0:
+        func_80098480(self, 0, 0);
+        break;
+    case 1:
+        func_80098480(self, 0, 0);
+        break;
+    case 2:
+        func_80098480(self, 1, 0);
+        self->packctrl->unk0 = 80.0f;
+        self->packctrl->unk4 = 13.0f;
+        self->packctrl->unk8 = 50.0f;
+        self->packctrl->unkC = 40.0f;
+        break;
+    case 3:
+        func_80098480(self, 1, 1);
+        self->packctrl->unk0 = 80.0f;
+        self->packctrl->unk4 = 13.0f;
+        self->packctrl->unk8 = 50.0f;
+        self->packctrl->unkC = 40.0f;
+        ml_vec3f_assign_value(self->packctrl->unk10, 0.0f, -0.2f, -0.4f);
+        break;
+    case 4:
+        func_80098480(self, 1, 1);
+        self->packctrl->unk0 = 50.0f;
+        self->packctrl->unk4 = 13.0f;
+        self->packctrl->unk8 = 50.0f;
+        self->packctrl->unkC = 40.0f;
+        ml_vec3f_assign_value(self->packctrl->unk10, 0.0f, -0.2f, -0.4f);
+        break;
+    case 5:
+        func_80098480(self, 1, 1);
+        self->packctrl->unkC = 0.0f;
+        self->packctrl->unk0 = self->packctrl->unk4 = self->packctrl->unk8 = self->packctrl->unkC;
+        ml_vec3f_clear(self->packctrl->unk10);
+        break;
     }
-    func_80098494(player, (*(PackState48 **) (player + 0xD8))->unk_0,
-                  (*(PackState48 **) (player + 0xD8))->unk_4,
-                  (*(PackState48 **) (player + 0xD8))->unk_8,
-                  (*(PackState48 **) (player + 0xD8))->unk_C);
-    func_800984CC(player, (*(PackState48 **) (player + 0xD8))->offset);
+    func_80098494(self, self->packctrl->unk0, self->packctrl->unk4, self->packctrl->unk8, self->packctrl->unkC);
+    func_800984CC(self, self->packctrl->unk10);
 }
-
-// TU-NOTE: the overlay .data is defined here in C (values from the ROM).

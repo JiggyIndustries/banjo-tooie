@@ -1,231 +1,181 @@
-// Most likely the floating onion platforms of Cloud Cuckooland. They move along a spline, carry and
-// turn the player, bob when landed on, change VI pacing while ridden and draw a z-probed shadow.
-#include "common.h"
+#include "ch/fantasy/onion.h"
 
-// Actor data slots: 3 move timer, 4 ground height, 5 rider, 6 bob timer, 7 spline index.
-#define OD(n) (((f32 *) param_0->actorData)[n])
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern s32 func_800BEF00(f32 *, f32 *, f32 *, s32);
-extern int func_800E8714(s32);
-extern void func_800E8870(u8, f32);
-extern void func_800E8830();
-extern f32 ml_remainder_f(f32, f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern void func_800C7A68(s32, f32, f32 *);
-extern s32 ml_vec3f_is_within_range(f32 *, f32 *, f32);
-extern f32 rand_f(void);
-extern void func_80101EE4(Actor *, f32);
 typedef struct {
-    u32 pad : 12;
-    u32 flag : 1;
-    u32 pad2 : 19;
-} BitTest12;
-typedef struct {
-    u32 pad : 27;
-    u32 flag : 1;
-    u32 pad2 : 4;
-} BitTest27;
-extern s32 _plsu_entrypoint_3(Unk80132ED0 *);
-extern s32 func_80015184(void);
-extern void func_80015178(s32);
-extern s32 func_800F5C94(s32);
-extern void func_800F79DC(s32, s32, Unk80132ED0 *);
-extern s32 character_getActiveIndex(void);
-extern void character_getCoords(s32, f32 *);
-extern void ml_vec3f_subtract(f32 *, f32 *);
-extern s32 timer_reachedZero_dupe(f32 *);
-extern s32 func_800D7520(s32);
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern void func_80102BAC(Actor *, f32, f32, f32);
-extern f32 func_80013970(f32);
-extern void func_800F5B38(s32, f32 *);
-extern void func_800F832C(s32, f32 *);
-extern void func_800EF934(f32 *, f32 *, f32);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern void func_800F8418(s32, f32 *);
-extern u8 D_80800748_chfantasyonion[];
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern void func_800DE498(s32, f32 *, void *, f32, s32, s32);
-extern int D_80800754_chfantasyonion[];
+    /* 0x00 */ u32 unk0;
+    /* 0x04 */ u8 pad4[0x8];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+} OnionData;
 
-// Z-buffer probe below the platform; returns the ground height.
-f32 func_80800000_chfantasyonion(Actor *actor)
+#define ONION_DATA(a) ((OnionData*)(a)->actorData)
+
+void func_80800254_chfantasyonion(Actor* arg0);
+void func_80800624_chfantasyonion(Actor* arg0, GraphicsBuffers* arg1);
+void func_808006E0_chfantasyonion(Actor* arg0);
+void func_808000BC_chfantasyonion(Actor* arg0);
+
+u32 D_80800730_chfantasyonion[6] = {0x0, 0x0, 0x3FA66666, 0x40A0001, 0x3FA66666, 0x40A0001};
+f32 D_80800748_chfantasyonion[3] = {0.0f, 0.0f, 0.0f};
+ActorData D_80800754_chfantasyonion = {344, 1151, 0x89F, 1, D_80800730_chfantasyonion, func_80800254_chfantasyonion, func_80105834,
+    func_80800624_chfantasyonion, 0, 0, 0.0f, 0, 0, {{128, 2080}}, func_808006E0_chfantasyonion,
+    func_80108ED0, 0, 0, func_808000BC_chfantasyonion, func_80107C2C, {{-32736, 17410}},
+    NULL, 0, 0};
+
+f32 func_80800000_chfantasyonion(Actor* arg0)
 {
-    Vec3f probe_start;
-    Vec3f ground;
-    Vec3f unk_0;
+    f32 top[3];
+    f32 bottom[3];
+    f32 normal[3];
 
-    ml_vec3f_copy(ground.f, actor->position);
-    ml_vec3f_copy(probe_start.f, actor->position);
-    probe_start.f[1] += 250.0f;
-    ground.f[1] -= 1400.0f;
-    func_800BEF00(probe_start.f, ground.f, unk_0.f, 0);
-    if (actor->actorData[0] == 0) {
-        actor->actorData[0] = func_800E8714(1);
-        func_800E8870((u8) actor->actorData[0], 300.0f);
+    ml_vec3f_copy(bottom, arg0->position);
+    ml_vec3f_copy(top, arg0->position);
+    top[1] += 250.0f;
+    bottom[1] -= 1400.0f;
+    func_800BEF00(top, bottom, normal, 0);
+    if (ONION_DATA(arg0)->unk0 == 0) {
+        ONION_DATA(arg0)->unk0 = func_800E8714(1);
+        func_800E8870(ONION_DATA(arg0)->unk0, 300.0f);
     }
-    func_800E8830((u8) actor->actorData[0], ground.f);
-    return ground.f[1];
+    func_800E8830(ONION_DATA(arg0)->unk0, bottom);
+    return bottom[1];
 }
 
-// Setup: looks up the spline and the movement direction.
-void func_808000BC_chfantasyonion(Actor *actor)
+void func_808000BC_chfantasyonion(Actor* arg0)
 {
-    f32 spline_start[3];
-    f32 spline_end[3];
-    if (func_8010568C(actor, 0)) {
-        func_80105634(actor);
-        ((BitTest27 *) ((u8 *) actor + 0x74))->flag = 0;
-        if (actor->rotation[1] > 99.0f) {
-            actor->unk64_20 = 1;
+    f32 start[3];
+    f32 end[3];
+
+    if (func_8010568C(arg0, 0)) {
+        func_80105634(arg0);
+        arg0->unk74_4 = FALSE;
+        if (arg0->rotation[1] > 99.0f) {
+            arg0->unk64_20 = TRUE;
         } else {
-            actor->unk64_20 = 0;
+            arg0->unk64_20 = FALSE;
         }
-        *(f32 *) ((u8 *) actor + 0x24) =
-            ml_map_f(ml_remainder_f(actor->rotation[1], 100.0f), 0.0f, 99.0f, 0.0f,
-                          (f32) ((s32) actor->unk74_7 / 10));
-        *(f32 *) ((u8 *) actor + 0x34) = _glsplinefind_entrypoint_3(actor->position);
-        func_800C7A68(func_800D7520((s32) *(f32 *) ((u8 *) actor + 0x34)), 0.0f, spline_start);
-        func_800C7A68(func_800D7520((s32) *(f32 *) ((u8 *) actor + 0x34)), 1.0f, spline_end);
-        if (ml_vec3f_is_within_range(spline_start, spline_end, 200.0f)) {
-            ((BitTest12 *) ((u8 *) actor + 0x64))->flag = 1;
-            func_800D8648((s32) *(f32 *) ((u8 *) actor + 0x34), spline_end);
+        ONION_DATA(arg0)->unkC = ml_map_f(ml_remainder_f(arg0->rotation[1], 100.0f), 0.0f, 99.0f, 0.0f, (s32)arg0->unk74_7 / 10);
+        ONION_DATA(arg0)->unk1C = _glsplinefind_entrypoint_3(arg0->position);
+        func_800C7A68(func_800D7520(ONION_DATA(arg0)->unk1C), 0.0f, (s32)start);
+        func_800C7A68(func_800D7520(ONION_DATA(arg0)->unk1C), 1.0f, (s32)end);
+        if (ml_vec3f_is_within_range(start, end, 200.0f)) {
+            arg0->unk64_19 = TRUE;
+            func_800D8648(ONION_DATA(arg0)->unk1C, end);
         } else {
-            ((BitTest12 *) ((u8 *) actor + 0x64))->flag = 0;
+            arg0->unk64_19 = FALSE;
         }
-        func_80101FDC(actor, 2);
+        func_80101FDC(arg0, 2);
     }
-    *(f32 *) ((u8 *) actor + 0x28) = func_80800000_chfantasyonion(actor);
-    func_80101EE4(actor, rand_f());
+    ONION_DATA(arg0)->unk10 = func_80800000_chfantasyonion(arg0);
+    func_80101EE4(arg0, rand_f());
 }
 
-// Moves along the spline, carries the player, bobs when landed on.
-void func_80800254_chfantasyonion(Actor *param_0)
+void func_80800254_chfantasyonion(Actor* arg0)
 {
-    s32 rider;
-    f32 rider_pos[3];
+    s32 handle;
+    f32 playerPos[3];
     f32 yaw;
-    f32 spline_t;
-    f32 prev_pos[3];
-    s32 prev_dir;
-    f32 bob_t;
-    f32 rider_rot[3];
+    f32 t;
+    f32 prevPos[3];
+    s32 forward;
+    f32 bob;
+    f32 playerRot[3];
 
-    rider = _plsu_entrypoint_3(param_0->unk0);
-    if (rider != -1) {
-        if (OD(5) == -1.0f && OD(6) == 0.0f) {
-            param_0->unk79_4 = func_80015184();
+    handle = _plsu_entrypoint_3(arg0->unk0);
+    if (handle != -1) {
+        if (ONION_DATA(arg0)->unk14 == -1.0f && ONION_DATA(arg0)->unk18 == 0.0f) {
+            arg0->unk79_4 = func_80015184();
             func_80015178(4);
-            OD(6) = 3.0f;
+            ONION_DATA(arg0)->unk18 = 3.0f;
         }
-        if (func_800F5C94(rider) != 0xC) {
-            func_800F79DC(rider, 4, param_0->unk0);
-            rider = -1;
+        if (func_800F5C94(handle) != 0xC) {
+            func_800F79DC(handle, 4, arg0->unk0);
+            handle = -1;
         }
-        if (rider != -1) {
-            character_getCoords(character_getActiveIndex(), rider_pos);
-            ml_vec3f_subtract(rider_pos, param_0->position);
-            yaw = param_0->rotation[1];
+        if (handle != -1) {
+            character_getCoords(character_getActiveIndex(), playerPos);
+            ml_vec3f_subtract(playerPos, arg0->position);
+            yaw = arg0->rotation[1];
         }
-    } else if (OD(5) != -1.0f) {
-        func_80015178(param_0->unk79_4);
+    } else if (ONION_DATA(arg0)->unk14 != -1.0f) {
+        func_80015178(arg0->unk79_4);
     }
-    switch (param_0->unk70_10) {
+
+    switch (arg0->unk70_10) {
         case 1:
             break;
+
         case 2:
-            prev_dir = param_0->unk64_20;
-            ml_vec3f_copy(prev_pos, param_0->position);
-            if (timer_reachedZero_dupe(&OD(3))) {
-                if (!param_0->unk64_19) {
-                    param_0->unk64_20 = !param_0->unk64_20;
+            forward = arg0->unk64_20;
+            ml_vec3f_copy(prevPos, arg0->position);
+            if (timer_reachedZero_dupe(&ONION_DATA(arg0)->unkC)) {
+                if (!arg0->unk64_19) {
+                    arg0->unk64_20 = !arg0->unk64_20;
                 }
-                OD(3) = (s32) param_0->unk74_7 / 10;
+                ONION_DATA(arg0)->unkC = (s32)arg0->unk74_7 / 10;
             }
-            if (param_0->unk64_20) {
-                spline_t = ml_map_f(OD(3), 0.0f, (s32) param_0->unk74_7 / 10, 0.0f, 1.0f);
+            if (arg0->unk64_20) {
+                t = ml_map_f(ONION_DATA(arg0)->unkC, 0.0f, (s32)arg0->unk74_7 / 10, 0.0f, 1.0f);
             } else {
-                spline_t = ml_map_f(OD(3), 0.0f, (s32) param_0->unk74_7 / 10, 1.0f, 0.0f);
+                t = ml_map_f(ONION_DATA(arg0)->unkC, 0.0f, (s32)arg0->unk74_7 / 10, 1.0f, 0.0f);
             }
-            func_800C7A68(func_800D7520(OD(7)), spline_t, param_0->position);
-            if (prev_dir) {
-                param_0->unk54 = func_800F1DF4(prev_pos, param_0->position);
+            func_800C7A68(func_800D7520(ONION_DATA(arg0)->unk1C), t, (s32)arg0->position);
+            if (forward) {
+                arg0->unk54 = func_800F1DF4(prevPos, arg0->position);
             } else {
-                param_0->unk54 = func_800F1DF4(param_0->position, prev_pos);
+                arg0->unk54 = func_800F1DF4(arg0->position, prevPos);
             }
-            func_80102BAC(param_0, 0.05f, 0.01f, 4.0f);
+            func_80102BAC(arg0, 0.05f, 0.01f, 4.0f);
+            break;
     }
-    if (!timer_reachedZero_dupe(&OD(6))) {
-        bob_t = ml_map_f(OD(6), 3.0f, 0.0f, 1.0f, 0.0f);
-        param_0->position[1] += func_80013970(bob_t * 2160.0f) * (20.0f * bob_t);
+
+    if (!timer_reachedZero_dupe(&ONION_DATA(arg0)->unk18)) {
+        bob = ml_map_f(ONION_DATA(arg0)->unk18, 3.0f, 0.0f, 1.0f, 0.0f);
+        arg0->position[1] += func_80013970(bob * 2160.0f) * (20.0f * bob);
     }
-    if (rider != -1) {
-        yaw -= param_0->rotation[1];
-        func_800F5B38(character_getActiveIndex(), rider_rot);
-        rider_rot[1] -= yaw;
-        func_800F832C(character_getActiveIndex(), rider_rot);
-        func_800EF934(rider_pos, rider_pos, -yaw);
-        ml_vec3f_add(rider_pos, param_0->position);
-        func_800F8418(character_getActiveIndex(), rider_pos);
+
+    if (handle != -1) {
+        yaw -= arg0->rotation[1];
+        func_800F5B38(character_getActiveIndex(), playerRot);
+        playerRot[1] -= yaw;
+        func_800F832C(character_getActiveIndex(), playerRot);
+        func_800EF934(playerPos, playerPos, -yaw);
+        ml_vec3f_add(playerPos, arg0->position);
+        func_800F8418(character_getActiveIndex(), playerPos);
     }
-    OD(5) = rider;
-    OD(4) = func_80800000_chfantasyonion(param_0);
+    ONION_DATA(arg0)->unk14 = handle;
+    ONION_DATA(arg0)->unk10 = func_80800000_chfantasyonion(arg0);
 }
 
-// Draws the ground shadow when the z-buffer probe says it is visible.
-void func_80800624_chfantasyonion(Actor *actor, s32 gfx)
+void func_80800624_chfantasyonion(Actor* arg0, GraphicsBuffers* arg1)
 {
-    f32 shadow_pos[3];
-    f32 ground_y;
-    if (func_800E88E4((u8) actor->actorData[0])) {
-        ground_y = *(f32 *) &actor->actorData[4];
-        ml_vec3f_assign_value(shadow_pos, actor->position[0], ground_y, actor->position[2]);
+    f32 position[3];
+    f32 y;
+    void* model;
+    f32 scale;
+
+    if (func_800E88E4(ONION_DATA(arg0)->unk0)) {
+        y = ONION_DATA(arg0)->unk10;
+        ml_vec3f_assign_value(position, arg0->position[0], y, arg0->position[2]);
         func_800DF830(0);
-        func_800DE498(gfx, shadow_pos, D_80800748_chfantasyonion,
-                      ml_map_f(actor->position[1] - ground_y, 1400.0f, 0.0f, 0.25f, 1.0f), 0,
-                      asset_load(0x637));
+        scale = ml_map_f(arg0->position[1] - y, 1400.0f, 0.0f, 0.25f, 1.0f);
+        model = asset_load(0x637);
+        func_800DE498(arg1, position, D_80800748_chfantasyonion, scale, NULL, (s32)model);
     }
-    func_80101870(actor, gfx);
+    func_80101870(arg0, arg1);
 }
 
-// Cleanup: releases the z-buffer probe.
-void func_808006E0_chfantasyonion(u8 *actor)
+void func_808006E0_chfantasyonion(Actor* arg0)
 {
-    s32 probe_id;
-
-    probe_id = *(s32 *) ((char *) actor + 0x18);
-    if (probe_id != 0) {
-        func_800E87E0(probe_id & 0xFF, actor);
-        *(s32 *) ((char *) actor + 0x18) = 0;
+    if (ONION_DATA(arg0)->unk0) {
+        func_800E87E0(ONION_DATA(arg0)->unk0);
+        ONION_DATA(arg0)->unk0 = 0;
     }
 }
 
-int chfantasyonion_entrypoint_0()
+ActorData* chfantasyonion_entrypoint_0()
 {
-    return (int) &D_80800754_chfantasyonion;
+    return &D_80800754_chfantasyonion;
 }
-
-extern void func_80105834();
-extern void func_80108ED0();
-extern void func_80107C2C();
-u32 D_80800730_chfantasyonion[6] = {0x0, 0x0, 0x3FA66666, 0x40A0001, 0x3FA66666, 0x40A0001};
-u8 D_80800748_chfantasyonion[12] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-int D_80800754_chfantasyonion[19] = {0x158047F,
-                                     0x89F0001,
-                                     (u32) &D_80800730_chfantasyonion,
-                                     (u32) func_80800254_chfantasyonion,
-                                     (u32) func_80105834,
-                                     (u32) func_80800624_chfantasyonion,
-                                     0x0,
-                                     0x0,
-                                     0x0,
-                                     0x800820,
-                                     (u32) func_808006E0_chfantasyonion,
-                                     (u32) func_80108ED0,
-                                     0x0,
-                                     (u32) func_808000BC_chfantasyonion,
-                                     (u32) func_80107C2C,
-                                     -0x7FDFBBFE,
-                                     0x0,
-                                     0x0,
-                                     0x0};

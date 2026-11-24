@@ -1,59 +1,40 @@
-// Small egg helpers: an "is this an egg" predicate, egg collection that refunds one egg with
-// sparkle and jingle, and a setter that turns homing eggs off.
-#include "common.h"
+#include "su/eggmisc.h"
 
-extern Actor *func_80106790(Unk80132ED0 *);
-extern s16 *actor_getActorData(Actor *);
-void sueggmisc_entrypoint_2();
-
-// Is this prop/marker an egg, or an actor of the egg's own id?
-s32 sueggmisc_entrypoint_0(Unk80132ED0 *prop)
+s32 sueggmisc_entrypoint_0(Unk80132ED0* marker)
 {
-    s32 id;
-
-    if (!(*(u16 *) &prop->unk18 & 1)) {
-        return 0;
+    if (!marker->unk18_16) {
+        return FALSE;
     }
-    id = prop->unk24 >> 22;
-    switch (id) {
+    switch ((s32)marker->unk24_22) {
         case 0x16D:
         case 0x26C:
         case 0x26D:
         case 0x26E:
-            return 1;
+            return TRUE;
         case 0x26F:
         case 0x270:
-            return (prop->unk24 >> 22) == *actor_getActorData(func_80106790(prop));
+            return marker->unk24_22 == actor_getActorData(func_80106790(marker))->unk0;
     }
-    return 0;
+    return FALSE;
 }
 
-// Collect the egg: refund one egg of its type to the current player.
-void sueggmisc_entrypoint_1(u8 *actor)
+void sueggmisc_entrypoint_1(Actor* arg0)
 {
-    s32 egg_type_copy;
-    s32 egg_type;
-    s32 player;
+    s32 egg;
 
-    egg_type = _gcegg_entrypoint_1((u32) (*(s32 *) ((char *) actor + 0x6C) << 0xB) >> 0x14);
-    // Matching: the extra copy of the egg type is needed for the match.
-    egg_type_copy = egg_type;
-    sueggmisc_entrypoint_2(actor + 4, egg_type);
-    player = character_getActiveIndex();
-    func_800F7664(player, _gcegg_entrypoint_5(egg_type_copy), 1);
-    actor_mark_delete(actor);
+    egg = _gcegg_entrypoint_1(arg0->unk6C_9);
+    sueggmisc_entrypoint_2(arg0->position, egg);
+    func_800F7664(character_getActiveIndex(), _gcegg_entrypoint_5(egg), 1);
+    actor_mark_delete(arg0);
 }
 
-// Sparkle and jingle for the egg type.
-void sueggmisc_entrypoint_2(pos, egg_type) s32 pos;
-s32 egg_type;
+void sueggmisc_entrypoint_2(f32* position, s32 egg)
 {
-    _fxsparkle_entrypoint_1(pos, _gcegg_entrypoint_4(egg_type));
-    func_800FC660(_gcegg_entrypoint_3(egg_type));
+    _fxsparkle_entrypoint_1(position, _gcegg_entrypoint_4(egg));
+    func_800FC660(_gcegg_entrypoint_3(egg));
 }
 
-// Turn off homing eggs (sets flag 0xA31).
-s32 sueggmisc_entrypoint_3(void)
+void sueggmisc_entrypoint_3(void)
 {
-    flag_setValueTrue(0xA31);
+    flag_setValueTrue(FLAG3_A31_UNK);
 }

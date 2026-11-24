@@ -1,98 +1,76 @@
-// Bridge to the Hailfire Peaks entrance: on message 0x60 from its switch it slides out with
-// sound, camera shake and rumble. Starts extended when FLAG_391 is set.
-#include "common.h"
+#include "ch/lava/entrancebridge.h"
 
-extern int D_80800230_chlavaentrancebridge[];
-extern s32 D_80800220_chlavaentrancebridge[];
-extern s32 D_80800228_chlavaentrancebridge[];
-extern f32 time_getDelta(void);
-extern void func_800EDCEC(s32, f32);
-extern void func_800E15CC(s32, f32, f32);
-extern void func_80018820(s32, f32, f32);
+void func_8080008C_chlavaentrancebridge(Actor* arg0);
+void func_80800000_chlavaentrancebridge(Actor* arg0);
+s32 func_80800010_chlavaentrancebridge(Actor* arg0, s32 msg, s32 arg2);
 
-void func_80800000_chlavaentrancebridge(void *actor)
+u32 D_80800220_chlavaentrancebridge[2] = {0x1304AD, 0x20000};
+s32 D_80800228_chlavaentrancebridge[2] = {0x1304CC, 0x20000};
+ActorData D_80800230_chlavaentrancebridge = {344, 910, 0, 1, NULL, func_8080008C_chlavaentrancebridge, func_80105834, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{0, 4}}, NULL, NULL, 0, 0, func_80800000_chlavaentrancebridge,
+    func_80107C2C, {{-32768, 9218}}, func_80800010_chlavaentrancebridge, 0, 0};
+
+void func_80800000_chlavaentrancebridge(Actor* arg0)
 {
-    *(float *) ((char *) actor + 0x58) = -2750.0f;
+    arg0->unk58 = -2750.0f;
 }
 
-s32 func_80800010_chlavaentrancebridge(Actor *actor, s32 msg, s32 param_2)
+s32 func_80800010_chlavaentrancebridge(Actor* arg0, s32 msg, s32 arg2)
 {
     switch (msg) {
         case 0x95:
-            if (flag_getValue(0x391))
-                func_80101FDC(actor, 4);
+            if (flag_getValue(FLAG_391_PROGRESS_IoH_HFP_BRIDGE_EXTENDED)) {
+                func_80101FDC(arg0, 4);
+                return TRUE;
+            }
             break;
+
         case 0x60:
-            func_80101FDC(actor, 2);
-            break;
+            func_80101FDC(arg0, 2);
+            return TRUE;
+
         default:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-// Slides the bridge parts along the offset; starts at -2750 and ends extended at 0.
-void func_8080008C_chlavaentrancebridge(Actor *actor)
+void func_8080008C_chlavaentrancebridge(Actor* arg0)
 {
-    s32 part_190;
-    s32 part_191;
-    f32 offset;
+    void* bridge;
+    void* bridge2;
+    f32 height;
 
-    part_190 = _idworld_entrypoint_3(0x190);
-    part_191 = _idworld_entrypoint_3(0x191);
-    offset = -2750.0f;
-    switch (actor->unk70_10) {
+    bridge = _idworld_entrypoint_3(0x190);
+    bridge2 = _idworld_entrypoint_3(0x191);
+    height = -2750.0f;
+    switch (arg0->unk70_10) {
         case 2:
-            _subaddieaudioloop_entrypoint_4(actor, actor->position, 1,
-                                            &D_80800220_chlavaentrancebridge);
-            *(f32 *) ((u8 *) actor + 0x58) += 450.0f * time_getDelta();
-            if (*(f32 *) ((u8 *) actor + 0x58) >= 0.0f) {
-                *(f32 *) ((u8 *) actor + 0x58) = 0.0f;
-                func_80101FDC(actor, 4);
-                _subaddieaudioquick_entrypoint_2(actor, actor->position,
-                                                 &D_80800228_chlavaentrancebridge);
+            _subaddieaudioloop_entrypoint_4(arg0, arg0->position, 1, D_80800220_chlavaentrancebridge);
+            arg0->unk58 += 450.0f * time_getDelta();
+            if (0.0f <= arg0->unk58) {
+                arg0->unk58 = 0.0f;
+                func_80101FDC(arg0, 4);
+                _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_80800228_chlavaentrancebridge);
                 func_800E15CC(0, 20.0f, 0.85f);
                 func_80018820(0, 1.0f, 0.4f);
             }
-            offset = *(f32 *) ((u8 *) actor + 0x58);
+            height = arg0->unk58;
             break;
+
         case 4:
-            offset = 0.0f;
+            height = 0.0f;
             break;
     }
-    if (part_190)
-        func_800EDCEC(part_190, offset);
-    if (part_191)
-        func_800EDCEC(part_191, offset >= -1350.0f ? offset : -1350.0f);
+    if (bridge != NULL) {
+        func_800EDCEC(bridge, height);
+    }
+    if (bridge2 != NULL) {
+        func_800EDCEC(bridge2, (-1350.0f <= height) ? height : -1350.0f);
+    }
 }
 
-int *chlavaentrancebridge_entrypoint_0()
+ActorData* chlavaentrancebridge_entrypoint_0()
 {
     return &D_80800230_chlavaentrancebridge;
 }
-
-extern void func_80105834();
-extern void func_8010A730();
-extern void func_80107C2C();
-s32 D_80800220_chlavaentrancebridge[2] = {0x1304AD, 0x20000};
-s32 D_80800228_chlavaentrancebridge[2] = {0x1304CC, 0x20000};
-int D_80800230_chlavaentrancebridge[20] = {0x158038E,
-                                           0x1,
-                                           0x0,
-                                           (u32) func_8080008C_chlavaentrancebridge,
-                                           (u32) func_80105834,
-                                           (u32) func_8010A730,
-                                           0x0,
-                                           0x0,
-                                           0x0,
-                                           0x4,
-                                           0x0,
-                                           0x0,
-                                           0x0,
-                                           (u32) func_80800000_chlavaentrancebridge,
-                                           (u32) func_80107C2C,
-                                           -0x7FFFDBFE,
-                                           (u32) func_80800010_chlavaentrancebridge,
-                                           0x0,
-                                           0x0,
-                                           0x0};

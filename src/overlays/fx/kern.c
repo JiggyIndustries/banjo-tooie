@@ -1,126 +1,126 @@
-// Kerned text printing: computes per-character offsets from glyph widths and a kerning-pair table,
-// and prints at a position or centered on screen; also sets and resets the text scale.
-#include "common.h"
+#include "fx/kern.h"
 
-typedef struct {
-    u8 prev;
-    u8 cur;
-    s8 dx;
-    s8 dy;
-} FxKernPair59;
-extern FxKernPair59 D_kern_charPairAdjust[];
-typedef struct {
-    f32 x;
-    f32 y;
-} KernPos;
-extern s32 func_800D36C4(s32, s32);
-extern void graphics_setTextFont(s32);
-extern void func_800B7F14(s32);
-extern void graphics_drawChar(s32, s32, s32, s32);
-extern void func_800B811C(s32);
-typedef struct {
-    f32 x;
-    f32 y;
-} FxKernMetrics;
-extern void graphics_setTextScale(f32);
+typedef struct FxKernEntry {
+    char startChar;
+    char endChar;
+    s8 adjustX;
+    s8 adjustY;
+} FxKernEntry;
 
-// Looks up the kerning offset (dx, dy) for the pair (prev, cur); '*' matches any prev.
-void fxkern_GetManualKernAdjustments(u8 cur, u8 prev, s32 *out_dx, s32 *out_dy)
+FxKernEntry D_kern_charPairAdjust[] = 
 {
-    s32 i;
+    {'A','V',0xFD,0x00},
+    {'W','A',0xFD,0x00},
+    {'V','A',0xFD,0x00},
+    {'Y','A',0xFE,0x00},
+    {'M','O',0xFF,0x00},
+    {'D','A',0xFF,0x00},
+    {'R','O',0xFE,0x00},
+    {'T','A',0xFE,0x00},
+    {'S','T',0xFF,0x00},
+    {'A','M',0xFF,0x00},
+    {'C','O',0xFF,0x00},
+    {'O','V',0xFF,0x00},
+    {'L','O',0xFF,0x00},
+    {'M','U',0xFF,0x00},
+    {'U','M',0xFF,0x00},
+    {'M','A',0xFE,0x00},
+    {'M','0',0xFF,0x00},
+    {'H','I',0x01,0x00},
+    {'I','P',0x01,0x00},
+    {'E','E',0x00,0x01},
+    {'Z','E',0x00,0xFF},
+    {'*','S',0x01,0x00},
+    {'*','\'',0x03,0x00}
+};
 
-    *out_dx = *out_dy = 0;
-    for (i = 0; D_kern_charPairAdjust[i].prev; i++) {
-        if (D_kern_charPairAdjust[i].cur == cur &&
-            (D_kern_charPairAdjust[i].prev == prev ||
-             D_kern_charPairAdjust[i].prev == '*')) {
-            *out_dx = D_kern_charPairAdjust[i].dx;
-            *out_dy = D_kern_charPairAdjust[i].dy;
+f32 B_textScale;
+f32 B_textPosBuffer[0x41][2];
+
+s32 fxkern_populateTextPosBuffer(char*);
+void fxkern_drawChars(GraphicsBuffers*, s32, s32, char*, s32);
+
+void fxkern_GetManualKernAdjustments(char start, char end, s32* arg2, s32* arg3)
+{
+    s32 index = 0;
+    *arg3 = 0;
+    *arg2 = 0;
+
+    //Look through the array for character pairs that have a manual kerning adjustment
+    while (D_kern_charPairAdjust[index].startChar != 0)
+    {
+        if (start == D_kern_charPairAdjust[index].endChar && (end == D_kern_charPairAdjust[index].startChar || D_kern_charPairAdjust[index].startChar == '*'))
+        {
+            *arg2 = D_kern_charPairAdjust[index].adjustX;
+            *arg3 = D_kern_charPairAdjust[index].adjustY;
             return;
         }
+        index++;
     }
 }
 
-// TU-NOTE: .bss is defined here in C, ahead of its first use: IDO places .bss objects
-// used before their definition first, the rest in definition order.
-float B_textScale;
-KernPos B_textPosBuffer[65];
-
-// Fills B_textPosBuffer with per-character offsets for str; returns the last index.
-s32 fxkern_populateTextPosBuffer(u8 *str)
+//Returns the index of the end of the string after filling out the textPosBuffer
+s32 fxkern_populateTextPosBuffer(char* textToShow)
 {
-    s32 i;
-    s32 dx;
-    s32 dy;
 
-    B_textPosBuffer[0].x = 0.0f;
-    B_textPosBuffer[0].y = 0.0f;
-    // Matching: the casts on the scale global are needed for the match.
-    for (i = 1; str[i] != 0 && i != 0x40; i++) {
-        B_textPosBuffer[i].x = B_textPosBuffer[i - 1].x;
-        B_textPosBuffer[i].x +=
-            ((f32 *) &B_textScale)[0] * (func_800D36C4(1, str[i - 1]) / 2);
-        B_textPosBuffer[i].x +=
-            ((f32 *) &B_textScale)[0] * (func_800D36C4(1, str[i]) / 2);
-        B_textPosBuffer[i].x += ((f32 *) &B_textScale)[0] * -4.0f;
-        fxkern_GetManualKernAdjustments(str[i], str[i - 1], &dx, &dy);
-        B_textPosBuffer[i].x += ((f32 *) &B_textScale)[0] * dx;
-        B_textPosBuffer[i].y = dy;
-        B_textPosBuffer[i].y *= ((f32 *) &B_textScale)[0];
+    s32 index;
+    s32 kernAdjustX;
+    s32 kernAdjustY;
+    B_textPosBuffer[0][0] = 0.0f;
+    B_textPosBuffer[0][1] = 0.0f;
+
+    index = 1;
+    //Cycle through char in string
+    while (textToShow[index] != '\0' && index < 0x40)
+    {
+        //Set the current character to the X of the previous character
+        B_textPosBuffer[index][0] = B_textPosBuffer[index - 1][0];
+        //Shift the character over by half the width of the previous character
+        B_textPosBuffer[index][0] += B_textScale * (f32)(func_800D36C4(1, textToShow[index - 1]) / 2);
+        //Shift the character over by half the width of the current character
+        B_textPosBuffer[index][0] += B_textScale * (f32)(func_800D36C4(1, textToShow[index]) / 2);
+        //Remove some position from text
+        B_textPosBuffer[index][0] += B_textScale * -4.0f;
+        fxkern_GetManualKernAdjustments(textToShow[index], textToShow[index - 1], &kernAdjustX, &kernAdjustY);
+        B_textPosBuffer[index][0] = (B_textPosBuffer[index][0] + (B_textScale * kernAdjustX));
+        B_textPosBuffer[index][1] = (kernAdjustY * B_textScale);
+        index++;
     }
-    return i - 1;
+
+    return index - 1;
 }
 
-// Prints characters last..0 of str at (x, y) plus their kerning offsets.
-int fxkern_drawChars(s32 unk_0, s32 x, s32 y, u8 *str, s32 last)
+void fxkern_drawChars(GraphicsBuffers* arg0, s32 leftOffset, s32 verticalOffset, char* TextToShow, s32 arg4)
 {
     graphics_setTextFont(1);
-    func_800B7F14(unk_0);
-    // Matching: the f32 pair cast is needed for the match.
-    for (; last >= 0; last--) {
-        graphics_drawChar(unk_0, ((f32(*)[2]) B_textPosBuffer)[last][0] + x,
-                      ((f32(*)[2]) B_textPosBuffer)[last][1] + y, str[last]);
+    func_800B7F14(arg0);
+    for (; 0 <= arg4; arg4--)
+    {
+        graphics_drawChar(arg0, (B_textPosBuffer[arg4][0] + leftOffset), B_textPosBuffer[arg4][1] + verticalOffset, TextToShow[arg4]);
     }
-    func_800B811C(unk_0);
+    func_800B811C(arg0);
 }
 
-s32 fxkern_entrypoint_0(s32 unk_0, s32 x, s32 y, s32 str)
+void fxkern_entrypoint_0(GraphicsBuffers* arg0, u32 leftOffset, u32 offsetFromBottom, char* textToShow)
 {
-    s32 last = fxkern_populateTextPosBuffer(str);
-
-    return fxkern_drawChars(unk_0, x, y, str, last);
+    fxkern_drawChars(arg0, leftOffset, offsetFromBottom, textToShow, fxkern_populateTextPosBuffer(textToShow));
 }
 
-// Prints str horizontally centred on the 304-pixel screen.
-void fxkern_entrypoint_1(s32 unk_0, s32 y, s32 str)
-{
-    s32 last;
-    FxKernMetrics *positions;
+void fxkern_entrypoint_1(GraphicsBuffers* arg0, u32 offsetFromTop, char* TextToShow) {
+    s32 temp_v0;
 
-    last = fxkern_populateTextPosBuffer(str);
-    // Matching: the double cast is needed for the match.
-    positions = (FxKernMetrics *) (f32 *) B_textPosBuffer;
-    fxkern_drawChars(unk_0, (s32) ((304.0f - positions[last].x) / 2), y, str,
-                         last);
+    temp_v0 = fxkern_populateTextPosBuffer(TextToShow);
+    fxkern_drawChars(arg0, ((304.0f - B_textPosBuffer[temp_v0][0]) / 2), offsetFromTop, TextToShow, temp_v0);
 }
 
-int fxkern_entrypoint_2()
+void fxkern_entrypoint_2(void)
 {
     graphics_resetTextParams();
     B_textScale = 1.0f;
 }
 
-void fxkern_entrypoint_3(f32 scale)
+void fxkern_entrypoint_3(f32 arg0) 
 {
-    graphics_setTextScale(scale);
-    B_textScale = scale;
+    graphics_setTextScale(arg0);
+    B_textScale = arg0;
 }
-
-// TU-NOTE: .data is defined here in C; values are taken from the ROM.
-FxKernPair59 D_kern_charPairAdjust[24] = {
-    0x41, 0x56, -0x3, 0x0,  0x57, 0x41, -0x3, 0x0, 0x56, 0x41, -0x3, 0x0, 0x59, 0x41, -0x2, 0x0,
-    0x4D, 0x4F, -0x1, 0x0,  0x44, 0x41, -0x1, 0x0, 0x52, 0x4F, -0x2, 0x0, 0x54, 0x41, -0x2, 0x0,
-    0x53, 0x54, -0x1, 0x0,  0x41, 0x4D, -0x1, 0x0, 0x43, 0x4F, -0x1, 0x0, 0x4F, 0x56, -0x1, 0x0,
-    0x4C, 0x4F, -0x1, 0x0,  0x4D, 0x55, -0x1, 0x0, 0x55, 0x4D, -0x1, 0x0, 0x4D, 0x41, -0x2, 0x0,
-    0x4D, 0x30, -0x1, 0x0,  0x48, 0x49, 0x1,  0x0, 0x49, 0x50, 0x1,  0x0, 0x45, 0x45, 0x0,  0x1,
-    0x5A, 0x45, 0x0,  -0x1, 0x2A, 0x53, 0x1,  0x0, 0x2A, 0x27, 0x3,  0x0, 0x0,  0x0,  0x0,  0x0};

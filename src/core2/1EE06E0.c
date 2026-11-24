@@ -1,9 +1,9 @@
-// Actor respawn system: a freelist of home-position records and a per-frame state machine
-// (fade out, countdown, wait for players to leave, restore home pose, particle burst, fade in).
-#include "common.h"
+#include "core2/1EE06E0.h"
 
-extern s32 D_80136F00;
-extern u8 D_801244F0[];
+extern FreeList* D_80136F00;
+extern f32 D_80136F10;
+extern u8 D_8012762C;
+
 typedef struct {
     u8 pad_0[0x94];
     u16 unk_94_0 : 2;
@@ -38,575 +38,376 @@ typedef struct {
     u32 unk_7C_19 : 1;
     u32 unk_7C_20 : 12;
 } local_type_80107448;
-extern void actor_disableCollision(local_type_80107448 *);
-extern void func_8010A624(local_type_80107448 *);
-extern void func_80104580(local_type_80107448 *);
-typedef struct {
-    u8 pad_0[0xC];
-    u32 kind : 12, variant : 12, pad_18 : 8;
-    s16 pad_10, rotation;
-} LocalProp;
-typedef struct {
-    u8 pad_0[4];
-    f32 position[3];
-    u8 pad_10[0x38];
-    f32 rotation;
-    u8 pad_4C[0x24];
-    u32 kind : 7, pad_77 : 9, pad_80 : 6, variant : 6, pad_90 : 4;
-} LocalActor_8010754C;
-extern void ml_vec3s_to_vec3f(f32 *, void *);
-extern void func_80103014(LocalActor_8010754C *);
-typedef struct {
-    u8 pad0[4];
-    f32 position[3];
-    u32 pad10, flags;
-    u8 pad18[0x4C];
-    u32 flag0 : 1, flag1 : 1, unused0 : 13, flag2 : 1, unused1 : 16;
-    u8 pad68[8];
-    u32 unused2 : 15, flag3 : 1, unused3 : 16;
-    u32 unused4 : 11, flag4 : 1, unused5 : 20;
-} LocalActor_801075E4;
-typedef struct {
-    u8 pad0[0x1C];
-    f32 value;
-} LocalDesc;
-typedef struct {
-    f32 value;
-    u8 pad4[0x10];
-    s16 value14;
-} LocalState;
-extern LocalDesc *actor_getActorData();
-extern s32 func_80102FA0(LocalDesc *, u32);
-extern f32 D_801244FC[];
-typedef struct {
-    u32 unk_0_0 : 7;
-    u32 unk_0_7 : 1;
-    u32 local_2 : 24;
-} local_type_80107784;
-extern s32 _subaddiefade_entrypoint_0(s32);
-extern s32 timer_reachedZero_dupe();
-extern s32 func_80102F74(s32, s32);
-extern void actor_enableCollision(s32);
-extern void func_8010A63C(s32);
-extern s32 _subaddievolume_entrypoint_0(void *, f32 (*)[3], s32, s32, s32 *);
-extern s32 func_800B5BE4(s32);
-extern void func_800BABB8(s32, f32 *, f32 *, f32, void *);
-extern void ml_vec3f_set_length(f32 *, f32);
-extern void ml_vec3f_apply_scale(f32 *, f32);
-extern u8 D_80124508[];
-extern u8 D_80124538[];
-extern u8 D_8012762C;
-extern f32 D_80136F10;
-extern f32 _gspropmarker_entrypoint_3(s32);
-int func_80107070();
-s32 func_80107320();
-int func_801073AC();
-s32 func_801073F8();
-void func_80107448();
-void func_8010754C();
-void func_801075E4();
-int func_80107750();
-s32 func_80107784();
-s32 func_80107858();
-int func_801078AC();
-s32 func_801078DC();
-float func_80107A80();
 
-void func_80106DF0()
-{
-    D_80136F00 = freelist_new(0x18, 0xC);
+s32 D_801244F0[3] = {0x1304EE, 0xD00F3, 0x10C0000};
+s32 D_801244FC[3] = {0x1304ED, 0xD00F3, 0x10C0000};
+s32 D_80124508[12] = {0x1D09EA, 0x150000, 0x660022, 0x19001E, 0x40004C, 0x270000, 0x1900000, 0x1B80016,
+    0x3000002B, 0x400059, 0x3000E6, 0};
+s32 D_80124538[18] = {0x2D012C, 0x190011A, 0, 0, 0, 0, 0x20001, 0xE0001, 0xD0001, 0x100001, 0xE0001, 0x10001,
+    0xF0001, 0xD0001, 0xE0001, 0xF0001, 0, 0};
+
+void func_80106DF0(void) {
+	D_80136F00 = freelist_new(0x18, 0xC);
 }
 
-int func_80106E18()
-{
-    if (D_80136F00 != 0) {
+void func_80106E18(void) {
+    if (D_80136F00 != NULL) {
         freelist_free(D_80136F00);
-        D_80136F00 = 0;
+        D_80136F00 = NULL;
     }
 }
 
 void func_80106E50()
 {
-    if (D_80136F00 != 0) {
-        D_80136F00 = freelist_defrag(D_80136F00);
+    if(D_80136F00)
+    {
+       D_80136F00 = freelist_defrag(D_80136F00);
     }
 }
 
-// Creates the respawn record for an actor whose ActorInfo has a respawn table.
-int func_80106E88(Actor *actor)
-{
-    s32 result = 0;
-    void *info;
-    // Matching: empty block, needed for the match.
-    if (0) {
+Unk80136F00Entry* func_80106E88(Actor* arg0) {
+    Unk80136F00Entry* entry = NULL;
+
+    if (*(Unk80107388Entry**)&actor_getActorData(arg0)->unk44 != NULL && arg0->unk6C_21) {
+        entry = func_80107320(arg0);
     }
-    info = actor_getActorData();
-    if ((*(s32 *) ((char *) info + 0x44) != 0) &&
-        (((u32) *(s32 *) ((char *) actor + 0x6C) >> 21) != 0)) {
-        result |= func_80107320(actor);
-    }
-    return result;
+    return entry;
 }
 
-// Releases the actor's respawn record.
-void func_80106EE0(u8 *actor)
-{
-    register u32 bits;
-    register u32 shifted;
-    u8 *field_ptr;
-    register u32 slot;
-    int field_bits;
-    u8 *field_ptr2;
-    bits = *(u32 *) (actor + 0x94);
-    shifted = bits << 2;
-    bits = shifted >> 0x16;
-    slot = bits;
-    if (slot != 0) {
-        // Matching: comma expression and copies are needed for the match.
-        field_ptr = (0, actor + 0x94);
-        // Matching: `^ 0` is needed for the match.
-        freelist_erase((u8 *) D_80136F00, slot ^ 0, actor);
-        field_ptr2 = field_ptr;
-        field_bits = *(u16 *) field_ptr2 & 0xFFFF;
-        *(u16 *) (actor + 0x94) = field_bits & 0xC00F;
+void func_80106EE0(Actor* arg0) {
+    if (arg0->unk94_20) {
+        freelist_erase(D_80136F00, arg0->unk94_20);
+        arg0->unk94_20 = 0;
     }
 }
 
-// Returns the actor's respawn record, or 0 if it has none.
-s32 func_80106F30(actor)
-u8 *actor;
-{
-    u32 slot;
-    s32 *word_ptr;
-    char *actor_bytes;
-    word_ptr = (s32 *) ((actor_bytes = (char *) actor) + 0x94);
-    slot = *word_ptr;
-    slot = (slot * 4) >> 22;
-    if (slot == 0) {
-        return 0;
+Unk80136F00Entry* func_80106F30(Actor* arg0) {
+    if (arg0->unk94_20 == 0) {
+        return NULL;
     }
-    // Matching: `^ 0` is needed for the match.
-    return freelist_at((int) D_80136F00, slot ^ 0);
+    return freelist_at(D_80136F00, arg0->unk94_20);
 }
 
-// Per-frame respawn state machine.
-void func_80106F70(s32 actor)
-{
-    s32 record;
-    s32 pos[3];
-    record = func_80106F30(actor);
-    switch (*(s16 *) ((u8 *) record + 10)) {
+void func_80106F70(Actor* arg0) {
+    Unk80136F00Entry* entry;
+    f32 position[3];
+
+    entry = func_80106F30(arg0);
+    switch (entry->unkA) {
         case 1:
-            if (func_80107858(actor, record) == 0)
-                return;
-            func_80107070(actor, 4);
-            return;
+            if (func_80107858(arg0, entry)) {
+                func_80107070(arg0, 4);
+            }
+            break;
         case 2:
-            if (_subaddiefade_entrypoint_0(actor) != 0)
-                return;
-            func_80107070(actor, 3);
-            return;
+            if (!_subaddiefade_entrypoint_0(arg0)) {
+                func_80107070(arg0, 3);
+            }
+            break;
         case 3:
-            if (func_801078AC(actor, record) == 0)
-                return;
-            ml_vec3s_to_vec3f(&pos, record + 4);
-            // Wait while a player is within 200 units of the home position.
-            if (func_8010CAC0(&pos, 0xc8) != 0)
-                return;
-            func_80107070(actor, 4);
-            return;
+            if (func_801078AC(arg0, entry)) {
+                ml_vec3s_to_vec3f(position, entry->unk4);
+                if (!func_8010CAC0(position, 200)) {
+                    func_80107070(arg0, 4);
+                }
+            }
+            break;
         case 4:
-            if (func_80107784(actor, record) == 0)
-                return;
-            func_80107070(actor, 0);
+            if (func_80107784(arg0, entry)) {
+                func_80107070(arg0, 0);
+            }
+            break;
     }
 }
 
-// Switches the actor to a new respawn state.
-int func_80107070(actor, state)
-s32 actor;
-unsigned int state;
-{
-    u8 *record = func_80106F30(actor);
-    if (!record) {
-        return 0;
+s32 func_80107070(Actor* arg0, s32 state) {
+    Unk80136F00Entry* entry;
+
+    entry = func_80106F30(arg0);
+    if (entry == NULL) {
+        return FALSE;
     }
-    if (*(s16 *) (record + 0xA) == state) {
-        return 1;
+    if (state == entry->unkA) {
+        return TRUE;
     }
     switch (state) {
         case 0:
-            func_80103110(actor, 1);
+            func_80103110(arg0, 1);
             break;
         case 1:
-            _subaddieaudioquick_entrypoint_2(actor, actor + 4, D_801244F0);
-            if (!func_801073F8(actor, 1, 1)) {
-                func_80103110(actor, 0);
+            _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_801244F0);
+            if (!func_801073F8(arg0, 1, 1)) {
+                func_80103110(arg0, 0);
             }
-            func_80107750(actor, record);
+            func_80107750(arg0, entry);
             break;
         case 2:
-            if (!func_801073F8(actor, 2, 1)) {
-                func_80103110(actor, 0);
+            if (!func_801073F8(arg0, 2, 1)) {
+                func_80103110(arg0, 0);
             }
-            func_80107750(actor, record);
+            func_80107750(arg0, entry);
             break;
         case 3:
-            if (!func_801073F8(actor, 3, 1)) {
-                func_80103110(actor, 0);
+            if (!func_801073F8(arg0, 3, 1)) {
+                func_80103110(arg0, 0);
             }
-            func_80107448(actor, record);
+            func_80107448(arg0, entry);
             break;
         case 4:
-            if (!func_801073F8(actor, 4, 1)) {
-                func_80103110(actor, 0);
+            if (!func_801073F8(arg0, 4, 1)) {
+                func_80103110(arg0, 0);
             }
-            func_8010754C(actor, record);
-            func_801075E4(actor, record);
+            func_8010754C(arg0, entry);
+            func_801075E4(arg0, entry);
+            break;
     }
-    func_801073AC(actor, state);
-    *(s16 *) (record + 0xA) = state;
-    return 1;
+    func_801073AC(arg0, state);
+    entry->unkA = state;
+    return TRUE;
 }
 
-// Stores the actor's home position, kind/variant and yaw in its record.
-void func_80107200(u8 *actor)
-{
-    u8 *record;
-    u32 word;
-    s16 *yaw_ptr;
-    long offset;
-    record = func_80106F30();
-    if (record != 0) {
-        yaw_ptr = (s16 *) ((s8 *) record + 0x12);
-        ml_vec3f_to_vec3s(record + 4, actor + 4, actor);
-        // Matching: empty block, needed for the match.
-        if (1) {
-        }
-        offset = 0x70;
-        word = *(u32 *) ((s8 *) record + 0xC);
-        *(u32 *) ((s8 *) record + 0xC) =
-            (u32) (((u32) ((((u32) (*(u32 *) ((s8 *) actor + offset) << 0x16) >> 0x1A) ^
-                            (word >> 8))
-                           << 0x14) >>
-                    0xC) ^
-                   word);
-        *(u16 *) ((s8 *) record + 0xC) =
-            (s16) ((*(u16 *) ((s8 *) record + 0xC) & 0xF) |
-                   ((((u32) *(u32 *) ((s8 *) actor + offset) >> 0x19) * 0x10) & 0xFFFF));
-        *yaw_ptr = (s16) (s32) *(f32 *) ((s8 *) actor + 0x48);
-        *(s16 *) ((s8 *) record + 0xA) = 0;
-        // Matching: `offset * 0` is needed for the match.
-        *(f32 *) ((s8 *) record + (offset * 0)) = 0.0f;
+void func_80107200(Actor* arg0) {
+    Unk80136F00Entry* entry;
+
+    entry = func_80106F30(arg0);
+    if (entry != NULL) {
+        ml_vec3f_to_vec3s(entry->unk4, arg0->position);
+        entry->unkC_8 = arg0->unk70_4;
+        entry->unkC_20 = arg0->unk70_25;
+        entry->unk12 = arg0->rotation[1];
+        entry->unkA = 0;
+        entry->unk0 = 0.0f;
     }
 }
 
-// Returns whether the actor's respawn state is nonzero.
-int func_801072A8()
-{
-    s32 *record = func_80106F30();
-    if (record == 0) {
-        return 0;
+s32 func_801072A8(Actor* arg0) {
+    Unk80136F00Entry* entry;
+
+    entry = func_80106F30(arg0);
+    if (entry == NULL) {
+        return FALSE;
     }
-    return ((s16 *) record)[5] != 0;
+    return entry->unkA != 0;
 }
 
-// Returns whether the actor's respawn state is 4 (respawning).
-s32 func_801072E4(void)
-{
-    u8 *record = func_80106F30();
-    if (record == NULL) {
-        return 0;
+s32 func_801072E4(Actor* arg0) {
+    Unk80136F00Entry* entry;
+
+    entry = func_80106F30(arg0);
+    if (entry == NULL) {
+        return FALSE;
     }
-    return *(s16 *) ((u8 *) record + 0xA) == 4;
+    return entry->unkA == 4;
 }
 
-// Allocates and fills a respawn record, links it to the actor.
-s32 func_80107320(actor)
-local_2 *actor;
-{
-    s32 slot = 0;
-    s32 record;
-    record = freelist_next((int *) &D_80136F00, &slot);
-    bzero(record, 0x18);
-    actor->record_index = slot;
-    func_80107200(actor);
-    return record;
+Unk80136F00Entry* func_80107320(Actor* arg0) {
+    s32 index = 0;
+    Unk80136F00Entry* entry;
+
+    entry = freelist_next(&D_80136F00, &index);
+    bzero(entry, sizeof(Unk80136F00Entry));
+    arg0->unk94_20 = index;
+    func_80107200(arg0);
+    return entry;
 }
 
-s32 func_80107388()
-{
-    return *(s32 *) ((s8 *) actor_getActorData() + 0x44);
+Unk80107388Entry* func_80107388(Actor* arg0) {
+    return *(Unk80107388Entry**)&actor_getActorData(arg0)->unk44;
 }
 
-// Plays the animation of the given state and sends event 0x8F.
-int func_801073AC(actor, state)
-s32 actor;
-s32 state;
-{
-    s16 *entry;
-    entry = func_80107388(actor) + (state << 2);
-    func_80102424(actor, *entry);
-    event_sendToActor(actor, 0x8F, state);
+void func_801073AC(Actor* arg0, s32 state) {
+    func_80102424(arg0, func_80107388(arg0)[state].unk0);
+    event_sendToActor(arg0, 0x8F, state);
 }
 
-// Tests flags of the respawn table entry for a state.
-s32 func_801073F8(actor, state, mask)
-s32 actor;
-s32 state;
-u32 mask;
-{
-    s16 *table = func_80107388(actor);
-    return (*(s16 *) ((u8 *) table + state * 4 + 2) & mask) ? 1 : 0;
+s32 func_801073F8(Actor* arg0, s32 state, s32 mask) {
+    return (func_80107388(arg0)[state].unk2 & mask) ? TRUE : FALSE;
 }
 
-void func_80107448(actor, record) local_type_80107448 *actor;
-f32 *record;
+void func_80107448(Actor* actor, Unk80136F00Entry* record)
 {
     s32 i;
 
-if (!func_801073F8(actor, 3, 4)) {
-    actor->unk_74_11 = 0;
-    actor->unk_64_15 = actor->unk_74_11;
-    actor->unk_7C_19 = 0;
+if (!func_801073F8(((local_type_80107448 *)actor), 3, 4)) {
+    ((local_type_80107448 *)actor)->unk_74_11 = 0;
+    ((local_type_80107448 *)actor)->unk_64_15 = ((local_type_80107448 *)actor)->unk_74_11;
+    ((local_type_80107448 *)actor)->unk_7C_19 = 0;
 }
 
-actor->unk_74_7 = 0;
-actor->unk_64_7 = 0;
-actor->unk_78_14 = 0;
-actor->unk_64_0 = 0;
-actor->unk_64_1 = 0;
-actor->unk_70_15 = 0;
-actor_disableCollision(actor);
-func_8010A624(actor);
-func_80104580(actor);
-func_8010754C(actor, record);
+((local_type_80107448 *)actor)->unk_74_7 = 0;
+((local_type_80107448 *)actor)->unk_64_7 = 0;
+((local_type_80107448 *)actor)->unk_78_14 = 0;
+((local_type_80107448 *)actor)->unk_64_0 = 0;
+((local_type_80107448 *)actor)->unk_64_1 = 0;
+((local_type_80107448 *)actor)->unk_70_15 = 0;
+actor_disableCollision(((local_type_80107448 *)actor));
+func_8010A624(((local_type_80107448 *)actor));
+func_80104580(((local_type_80107448 *)actor));
+func_8010754C(((local_type_80107448 *)actor), ((f32 *)record));
 i = 0;
 do {
     ++i;
-    actor->unk_5C[i - 1] = 99;
+    ((local_type_80107448 *)actor)->unk_5C[i - 1] = 99;
 } while (i != 3);
 // Starts the countdown.
-*record = func_80107A80();
+*((f32 *)record) = func_80107A80();
 }
 
-// Restores the home transform from the record.
-void func_8010754C(actor, record) LocalActor_8010754C *actor;
-LocalProp *record;
-{
-    ml_vec3s_to_vec3f(actor->position, (u8 *) record + 4);
-    actor->variant = record->variant;
-    actor->kind = record->kind;
-    actor->rotation = record->rotation;
-    func_80103014(actor);
+void func_8010754C(Actor* arg0, Unk80136F00Entry* arg1) {
+    ml_vec3s_to_vec3f(arg0->position, arg1->unk4);
+    arg0->unk70_4 = arg1->unkC_8;
+    arg0->unk70_25 = arg1->unkC_20;
+    arg0->rotation[1] = arg1->unk12;
+    func_80103014(arg0);
 }
 
-void func_801075E4(actor, record) LocalActor_801075E4 *actor;
-LocalState *record;
-{
-    LocalDesc *info = actor_getActorData(actor);
-    func_8010754C(actor, record);
+void func_801075E4(Actor* arg0, Unk80136F00Entry* arg1) {
+    ActorData* data;
 
-if (!func_801073F8(actor, 3, 4)) {
-    _subaddiefade_entrypoint_2(actor);
-    actor->flag2 = 1;
-    if (info->value != 0.0f)
-        actor->flag4 = 1;
-    else
-        actor->flag4 = 0;
-    record->value = 0;
-} else
-    record->value = 1.8f;
-
-actor->flag0 = func_80102FA0(info, 0x80000004);
-actor->flag1 = func_80102FA0(info, 0x80000008);
-actor->flags |= 0x80000;
-actor->flag3 = func_80102FA0(info, 0x80001000);
-record->value14 = 0;
-
-if (!func_801073F8(actor, 4, 2)) {
-    _subaddieaudioquick_entrypoint_2(actor, actor->position, D_801244FC);
-}
-
-}
-
-int func_80107750(actor, record)
-s32 actor;
-s32 record;
-{
-    _subaddiefade_entrypoint_5(actor);
-    actor_disableCollision(actor);
-    func_8010A624(actor);
-
-}
-
-s32 func_80107784(actor, record)
-u8 *actor;
-u8 *record;
-{
-    if (func_801073F8(actor, *(s16 *) ((u8 *) record + 0xA), 2) == 0) {
-        func_801078DC(actor, record + 0x14);
-    }
-
-if ((_subaddiefade_entrypoint_0(actor) == 0xFF) && (timer_reachedZero_dupe(record) != 0)) {
-    ((local_type_80107784 *) (actor + 0x64))->unk_0_7 = func_80102F74(actor, 0x80000001);
-    if (func_80102F74(actor, 0x80000002) == 0) {
-        actor_enableCollision(actor);
-    }
-    if (func_80102F74(actor, 0x800) != 0) {
-        func_8010A63C(actor);
-    }
-    return 1;
-}
-
-return 0;
-
-}
-
-s32 func_80107858(actor, record)
-s32 actor;
-s32 *record;
-{
-    if (!func_801073F8(actor, (s32) ((s16 *) record)[5], 2)) {
-        func_801078DC(actor, &record[5]);
-    }
-
-if (_subaddiefade_entrypoint_0(actor) == 0) {
-    return 1;
-}
-
-return 0;
-
-}
-
-int func_801078AC(actor, record)
-s32 actor;
-s32 record;
-{
-    // Matching: `| 0` is needed for the match.
-    if (timer_reachedZero_dupe(record | 0)) {
-        return 1;
-    }
-
-return 0;
-}
-
-// Emits a particle burst over the actor's volume points.
-s32 func_801078DC(actor, cursor) void *actor;
-s16 *cursor;
-{
-    f32 points[20][3];
-    f32 center[3];
-    s32 local_2;
-    s32 i;
-    s32 emitter;
-    s32 cursor_val;
-    f32 offset[3];
-    f32 target[3];
-    cursor_val = *cursor;
-    local_2 = _subaddievolume_entrypoint_0(actor, points, 3, 20, &cursor_val);
-    *cursor = cursor_val;
-
-if (local_2 > 0) {
-    func_80103F38(actor, center);
-    emitter = func_800B5BE4(0x11);
-    func_800BABB8(emitter, 0, 0, 1.0f, D_80124508);
-}
-
-for (i = 0; i < local_2; i++) {
-    ml_getdiff_vec3f(offset, points[i], center);
-    ml_vec3f_set_length(offset, 40.0f);
-    ml_vec3f_add(points[i], offset);
-    ml_getdiff_vec3f(offset, center, points[i]);
-    ml_vec3f_apply_scale(offset, -1.0f);
-    ml_vec3f_sum(target, points[i], offset);
-    func_800BABB8(emitter, points[i], target, 1.0f, D_80124538);
-}
-return local_2 >= 0;
-}
-
-// Returns the respawn countdown length for the current level.
-float func_80107A80(void)
-{
-    switch (D_8012762C - 0xF) {
-        case 4:
-            return 40.0f;
-        case 1:
-            return 30.0f;
-        case 0:
-            return 28.0f;
-        case 3:
-            return 26.0f;
-        case 5:
-            return 24.0f;
-        case 6:
-            return 22.0f;
-        case 7:
-            return 20.0f;
-        case 8:
-            return 18.0f;
-        case 9:
-            return 16.5f;
-        case 10:
-            return 14.0f;
-        case 11:
-            return 30.0f;
-        default:
-            return 30.0f;
-    }
-}
-
-// Copies the stored home position into out_pos; returns 0 if there is no record.
-int func_80107B70(s32 actor, s32 out_pos)
-{
-    s32 record;
-    s32 record_copy;
-    record = func_80106F30(actor);
-    if (record == 0) {
-        return 0;
-    }
-    {
-        // Matching: `| 0` is needed for the match.
-        record_copy = record | 0;
-        ml_vec3s_to_vec3f(out_pos, record_copy + 4);
-        return 1;
-    }
-}
-
-// Reads the per-map respawn multiplier from prop 0x4F0.
-void func_80107BB0(void)
-{
-    s32 val_3;
-    int unk_0;
-    s32 val_2;
-    s32 prop_value;
-    s32 val_1;
-    s32 val_0;
-    if (_gccubesearch_entrypoint_9(0x4F0, &prop_value, 4) > 0) {
-        // Matching: chain of copies is needed for the match.
-        val_0 = (unk_0, prop_value);
-        val_2 = (val_1 = val_0);
-        val_3 = val_2;
-        D_80136F10 = _gspropmarker_entrypoint_3(val_3);
+    data = actor_getActorData(arg0);
+    func_8010754C(arg0, arg1);
+    if (!func_801073F8(arg0, 3, 4)) {
+        _subaddiefade_entrypoint_2(arg0);
+        arg0->unk64_16 = TRUE;
+        if (data->unk1C != 0) {
+            arg0->unk74_20 = TRUE;
+        } else {
+            arg0->unk74_20 = FALSE;
+        }
+        arg1->unk0 = 0.0f;
     } else {
-        D_80136F10 = 1.0;
+        arg1->unk0 = 1.8f;
+    }
+    arg0->unk64_31 = func_80102FA0(data, 0x80000004);
+    arg0->unk64_30 = func_80102FA0(data, 0x80000008);
+    arg0->unk14 |= 0x80000;
+    arg0->unk70_16 = func_80102FA0(data, 0x80001000);
+    arg1->unk14 = 0;
+    if (!func_801073F8(arg0, 4, 2)) {
+        _subaddieaudioquick_entrypoint_2(arg0, arg0->position, D_801244FC);
     }
 }
 
-float func_80107C00()
-{
+void func_80107750(Actor* arg0, Unk80136F00Entry* arg1) {
+    _subaddiefade_entrypoint_5(arg0);
+    actor_disableCollision(arg0);
+    func_8010A624(arg0);
+}
+
+s32 func_80107784(Actor* arg0, Unk80136F00Entry* arg1) {
+    if (!func_801073F8(arg0, arg1->unkA, 2)) {
+        func_801078DC(arg0, &arg1->unk14);
+    }
+    if (_subaddiefade_entrypoint_0(arg0) == 0xFF && timer_reachedZero_dupe(&arg1->unk0)) {
+        arg0->unk64_24 = func_80102F74(arg0, 0x80000001);
+        if (!func_80102F74(arg0, 0x80000002)) {
+            actor_enableCollision(arg0);
+        }
+        if (func_80102F74(arg0, 0x800)) {
+            func_8010A63C(arg0);
+        }
+        return TRUE;
+    }
+    return FALSE;
+}
+
+s32 func_80107858(Actor* arg0, Unk80136F00Entry* arg1) {
+    if (!func_801073F8(arg0, arg1->unkA, 2)) {
+        func_801078DC(arg0, &arg1->unk14);
+    }
+    if (!_subaddiefade_entrypoint_0(arg0)) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+s32 func_801078AC(Actor* arg0, Unk80136F00Entry* arg1) {
+    if (timer_reachedZero_dupe(&arg1->unk0)) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+s32 func_801078DC(Actor* arg0, s16* arg1) {
+    f32 points[20][3];
+    f32 sp84[3];
+    s32 count;
+    s32 i;
+    s32 sp78;
+    s32 sp74;
+    f32 sp68[3];
+    f32 sp5C[3];
+
+    sp74 = *arg1;
+    count = _subaddievolume_entrypoint_0(arg0, points, 3, 0x14, &sp74);
+    *arg1 = sp74;
+    if (count > 0) {
+        func_80103F38(arg0, sp84);
+        sp78 = func_800B5BE4(0x11);
+        func_800BABB8(sp78, NULL, NULL, 1.0f, D_80124508);
+    }
+    for (i = 0; i < count; i++) {
+        ml_getdiff_vec3f(sp68, points[i], sp84);
+        ml_vec3f_set_length(sp68, 40.0f);
+        ml_vec3f_add(points[i], sp68);
+        ml_getdiff_vec3f(sp68, sp84, points[i]);
+        ml_vec3f_apply_scale(sp68, -1.0f);
+        ml_vec3f_sum(sp5C, points[i], sp68);
+        func_800BABB8(sp78, points[i], sp5C, 1.0f, D_80124538);
+    }
+    return count >= 0;
+}
+
+f32 func_80107A80(void) {
+    switch (D_8012762C) {
+        case 0x13:
+            return 40.0f;
+        case 0x10:
+            return 30.0f;
+        case 0xF:
+            return 28.0f;
+        case 0x12:
+            return 26.0f;
+        case 0x14:
+            return 24.0f;
+        case 0x15:
+            return 22.0f;
+        case 0x16:
+            return 20.0f;
+        case 0x17:
+            return 18.0f;
+        case 0x18:
+            return 16.5f;
+        case 0x19:
+            return 14.0f;
+        case 0x1A:
+            return 30.0f;
+    }
+    return 30.0f;
+}
+
+s32 func_80107B70(Actor* arg0, f32 arg1[3]) {
+    Unk80136F00Entry* entry;
+
+    entry = func_80106F30(arg0);
+    if (entry == NULL) {
+        return FALSE;
+    }
+    ml_vec3s_to_vec3f(arg1, entry->unk4);
+    return TRUE;
+}
+
+void func_80107BB0(void) {
+    Prop* props[4];
+    s32 pad[2];
+
+    if (_gccubesearch_entrypoint_9(0x4F0, props, 4) > 0) {
+        D_80136F10 = _gspropmarker_entrypoint_3(props[0]);
+    } else {
+        D_80136F10 = 1.0f;
+    }
+}
+
+f32 func_80107C00(void) {
     return D_80136F10;
 }
-
-// TU-NOTE: the .data of this file is defined here in C; values are taken from the ROM.
-u8 D_801244F0[12] = {0x0, 0x13, 0x4, 0xEE, 0x0, 0xD, 0x0, 0xF3, 0x1, 0xC, 0x0, 0x0};
-f32 D_801244FC[3] = {1.746641e-39f, 1.194202e-39f, 2.571394e-38f};
-u8 D_80124508[48] = {0x0, 0x1D, 0x9, 0xEA, 0x0, 0x15, 0x0, 0x0,  0x0,  0x66, 0x0, 0x22,
-                     0x0, 0x19, 0x0, 0x1E, 0x0, 0x40, 0x0, 0x4C, 0x0,  0x27, 0x0, 0x0,
-                     0x1, 0x90, 0x0, 0x0,  0x1, 0xB8, 0x0, 0x16, 0x30, 0x0,  0x0, 0x2B,
-                     0x0, 0x40, 0x0, 0x59, 0x0, 0x30, 0x0, 0xE6, 0x0,  0x0,  0x0, 0x0};
-u8 D_80124538[72] = {0x0, 0x2D, 0x1, 0x2C, 0x1, 0x90, 0x1, 0x1A, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
-                     0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0, 0x2, 0x0, 0x1, 0x0, 0xE,
-                     0x0, 0x1,  0x0, 0xD,  0x0, 0x1,  0x0, 0x10, 0x0, 0x1, 0x0, 0xE, 0x0, 0x1, 0x0,
-                     0x1, 0x0,  0x1, 0x0,  0xF, 0x0,  0x1, 0x0,  0xD, 0x0, 0x1, 0x0, 0xE, 0x0, 0x1,
-                     0x0, 0xF,  0x0, 0x1,  0x0, 0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0};

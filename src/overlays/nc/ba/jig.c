@@ -1,80 +1,64 @@
-// Probably the camera for the jiggy celebration dance: orbit around the player at a fixed
-// maximum distance and pitch.
 #include "nc/ba/jig.h"
 
-typedef struct {
-    u8 pad_0[0x2C];
-    f32 *limits;
-} JigCameraState;
-extern void func_80111B8C(void *, f32, f32);
-extern void func_80115870(void *, f32);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern void func_800F1A88(f32 *, f32 *);
-extern f32 func_80115358(void *, f32);
-extern void func_80115828(void *, f32, f32);
-extern f32 func_80115750(void *, f32);
-extern f32 func_80112C3C(void *, f32);
-extern void func_800EEBF0(f32 *, f32 *, f32);
-extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
-
-s32 ncbajig_entrypoint_0()
+s32 ncbajig_entrypoint_0() 
 {
     return 0xC;
 }
 
-void func_80800008_ncbajig(PlayerState *arg0, f32 *arg1)
+void func_80800008_ncbajig(PlayerState* arg0, f32* arg1)
 {
-    func_80112524(arg0, arg1);
+    func_80112524(arg0,arg1);
 }
 
-void func_80800028_ncbajig(PlayerState *arg0, f32 *arg1)
+void func_80800028_ncbajig(PlayerState* arg0, f32* arg1)
 {
-    func_80112524(arg0, arg1);
+    func_80112524(arg0,arg1);
 }
 
-// limits[0] is the maximum distance (290), limits[1] the pitch (12).
-void ncbajig_entrypoint_1(JigCameraState *cam)
+void ncbajig_entrypoint_1(PlayerState* self)
 {
-    func_80111B8C(cam, 1.8f, 14.0f);
-    cam->limits[0] = 290.0f;
-    cam->limits[1] = 12.0f;
-    func_80115858(cam, 0);
-    func_80115870(cam, 5.0f);
-    func_801124D0(cam, 5);
+    func_80111B8C(self, 1.8f, 14.0f);
+    self->jig->maxDist = 290.0f;
+    self->jig->pitch = 12.0f;
+    func_80115858(self, 0);
+    func_80115870(self, 5.0f);
+    func_801124D0(self, 5);
 }
 
-void ncbajig_entrypoint_2(s32 arg0)
+void ncbajig_entrypoint_2(s32 arg0) 
 {
 }
-
-void ncbajig_entrypoint_3(u8 *cam)
+void ncbajig_entrypoint_3(PlayerState* self)
 {
     f32 target[3];
-    f32 offset[3];
+    f32 diff[3];
     f32 pos[3];
-    f32 rot[3];
+    f32 sp38[3];
     f32 dist;
     f32 angles[2];
-    func_80800028_ncbajig(cam, target);
-    func_801107F0(cam, pos);
-    ml_getdiff_vec3f(offset, pos, target);
-    dist = ml_vec3f_magnitude(offset);
-    func_800F1A88(offset, angles);
-    dist = func_80115358(cam, dist);
-    if (((f32 *) *(u8 **) (cam + 0x2C))[0] < dist)
-        dist = ((f32 *) *(u8 **) (cam + 0x2C))[0];
-    func_80115828(cam, ((f32 *) *(u8 **) (cam + 0x2C))[1],
-                  ((f32 *) *(u8 **) (cam + 0x2C))[1]);
-    angles[0] = func_80115750(cam, angles[0]);
-    angles[1] = func_80112C3C(cam, angles[1]);
-    func_800EEBF0(offset, angles, dist);
-    ml_vec3f_sum(pos, target, offset);
-    if (func_80111CC8(cam, pos) && func_801138A0(cam) && func_801138F4(cam))
-        func_80110F44(cam);
-    func_80800008_ncbajig(cam, target);
-    func_80110A68(cam, rot, target);
-    func_80110790(cam, rot);
-}
+    f32 maxDist;
+    f32 pitch;
 
-// TU-NOTE: the overlay .data (formerly asm/data/overlays/nc/ba/jig.data.s) is defined in C; values come from the ROM.
+    func_80800028_ncbajig(self, target);
+    func_801107F0(self, pos);
+    ml_getdiff_vec3f(diff, pos, target);
+    dist = ml_vec3f_magnitude(diff);
+    func_800F1A88(diff, angles);
+    dist = func_80115358(self, dist);
+    maxDist = self->jig->maxDist;
+    if (maxDist < dist) {
+        dist = maxDist;
+    }
+    pitch = self->jig->pitch;
+    func_80115828(self, pitch, pitch);
+    angles[0] = func_80115750(self, angles[0]);
+    angles[1] = func_80112C3C(self, angles[1]);
+    func_800EEBF0(diff, angles, dist);
+    ml_vec3f_sum(pos, target, diff);
+    if (func_80111CC8(self, pos) && func_801138A0(self) && func_801138F4(self)) {
+        func_80110F44(self);
+    }
+    func_80800008_ncbajig(self, target);
+    func_80110A68(self, sp38, target);
+    func_80110790(self, sp38);
+}

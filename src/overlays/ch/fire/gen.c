@@ -1,14 +1,6 @@
-// Probably fire torches lit by a specific projectile that burn for a limited time, with flare-ups,
-// smoke and sound. Paired light and mesh-glow actors fade with each torch's flag.
 #include "common.h"
 
 extern void func_800DBE60(u8, s32, s32);
-extern int D_808015B4_chfiregen[];
-extern int D_808015FC_chfiregen[];
-extern int D_80801644_chfiregen[];
-extern s32 D_8080168C_chfiregen[];
-extern int D_808016D4_chfiregen[];
-extern int D_8080171C_chfiregen[];
 typedef struct {
     u8 pad_0[0x72];
     u8 local_0 : 6;
@@ -16,18 +8,6 @@ typedef struct {
 } FireGeneratorMode;
 extern f32 rand_fBounded(f32, f32);
 extern s32 rand_percentChance(f32);
-extern int D_808017BC_chfiregen[];
-extern s32 D_80801804_chfiregen[];
-extern int D_8080184C_chfiregen[];
-extern int D_80801894_chfiregen[];
-extern int D_808018DC_chfiregen[];
-extern s32 D_80801924_chfiregen[];
-extern int D_8080196C_chfiregen[];
-extern int D_808019B4_chfiregen[];
-extern int D_808019FC_chfiregen[];
-extern int D_80801A44_chfiregen[];
-extern s32 D_80801A8C_chfiregen[];
-extern void *D_80801AD4_chfiregen;
 extern void *_idworld_entrypoint_3(s32);
 extern void _sudeflect_entrypoint_1(f32 *, f32, f32, f32, s32);
 extern f32 ml_map_f(f32, f32, f32, f32, f32);
@@ -38,13 +18,97 @@ extern void func_800C31DC(u8, f32);
 extern s32 func_800C4350();
 extern f32 func_800D9004(void);
 extern f32 func_80101D0C(Actor *);
-extern u8 D_80801784_chfiregen[];
 extern void *func_800B53A4(s32);
 extern void *func_800BABB8(void *, f32 *, f32 *, f32, void *);
 extern f32 time_getDelta(void);
 extern void func_800EDDDC(void *, f32 *, f32 *, f32);
 void func_80800978_chfiregen();
 void func_80800B4C_chfiregen();
+void func_808008F4_chfiregen();
+// TU-NOTE: the overlay .data is defined here in C. Its tables point to functions of this file,
+// and IDO's assembler schedules some of them differently unless defined in the same unit.
+// Values are from the ROM. The D_8080... table externs at the top are declared as arrays to match the object.
+extern void func_80105834();
+extern void func_801018A4();
+extern void func_80108ED0();
+extern void func_80107C2C();
+extern void func_8010A730();
+
+void func_808000EC_chfiregen(Actor *actor);
+void func_80800A78_chfiregen(Actor *actor);
+s32 func_80800000_chfiregen(Actor *actor, s32 message, void *data);
+void func_80800C44_chfiregen(Actor *actor);
+void func_80800E54_chfiregen(Actor *actor);
+void func_80800EB8_chfiregen(Actor *actor);
+void func_8080110C_chfiregen(Actor *actor);
+void func_808012F8_chfiregen(s32 arg0);
+void func_80801300_chfiregen(Actor *actor);
+
+u8 D_80801570_chfiregen[16] = {0x0, 0x13, 0x4, 0xB5, 0x0, 0xD, 0x0, 0xE6,
+                               0x1, 0x19, 0x0, 0x18, 0x0, 0x0, 0x0, 0x0};
+s16 D_80801580_chfiregen[10] = {0x206, 0x13, 0x4B4, 0x16, 0x61A8, 0x1, 0x1F4, 0x1388, 0x0, 0x0};
+u32 D_80801594_chfiregen[8] = {0x0,        0x0,       0x4B189680, 0x1D80000,
+                               0x3ECCCCCD, 0x1D80000, 0x3F19999A, 0x1D80000};
+ActorData D_808015B4_chfiregen = {580, 426, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+    func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
+    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, 0, 0};
+ActorData D_808015FC_chfiregen = {580, 428, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+    func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
+    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, 0, 0};
+ActorData D_80801644_chfiregen = {580, 430, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+    func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
+    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, 0, 0};
+ActorData D_8080168C_chfiregen = {580, 432, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+    func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
+    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, 0, 0};
+ActorData D_808016D4_chfiregen = {580, 434, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+    func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
+    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, 0, 0};
+ActorData D_8080171C_chfiregen = {580, 436, 0x66C, 1, D_80801594_chfiregen, func_808000EC_chfiregen, func_80105834,
+    func_801018A4, 0, 0, 0.0f, 0, 0, {{136, 68}}, NULL, func_80108ED0, 0, 0, func_80800A78_chfiregen,
+    func_80107C2C, {{0, 0}}, func_80800000_chfiregen, 0, 0};
+s32 D_80801764_chfiregen[8] = {0xFF, 0xFF, 0xFF, 0x64, 0x28, 0, 0x42C80000, 0x43960000};
+u8 D_80801784_chfiregen[56] = {0x0, 0x19, 0x0, 0x1,  0x0, 0x6, 0x23, 0x2,  0x0, 0x2C, 0x0, 0x0,
+                               0x0, 0x60, 0x0, 0x0,  0x0, 0x0, 0x0,  0xD8, 0x0, 0x0,  0x0, 0x22,
+                               0x1, 0xA,  0x1, 0xEB, 0x2, 0x0, 0x3,  0x99, 0x0, 0x2A, 0x0, 0x0,
+                               0x0, 0x2,  0x4, 0x0,  0x7, 0x0, 0x0,  0x15, 0x0, 0x4C, 0x0, 0xB3,
+                               0x0, 0x16, 0x0, 0x4,  0x0, 0x0, 0x0,  0x0};
+ActorData D_808017BC_chfiregen = {581, 427, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_80801804_chfiregen = {581, 429, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_8080184C_chfiregen = {581, 431, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_80801894_chfiregen = {581, 433, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_808018DC_chfiregen = {581, 435, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_80801924_chfiregen = {581, 437, 0, 4, NULL, func_80800C44_chfiregen, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{8, 4}}, func_80800E54_chfiregen, NULL, 0, 0, func_80800EB8_chfiregen,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_8080196C_chfiregen = {519, 679, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_808019B4_chfiregen = {519, 680, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_808019FC_chfiregen = {519, 681, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_80801A44_chfiregen = {519, 682, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_80801A8C_chfiregen = {519, 683, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_80801AD4_chfiregen = {519, 684, 0, 4, NULL, func_8080110C_chfiregen, func_80105834, func_8010A730, 0,
+    0, 0.0f, 0, 0, {{8, 4}}, func_808012F8_chfiregen, NULL, 0, 0, func_80801300_chfiregen,
+    func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
 
 // Message handler; 0x40 is a hit by an attacker.
 s32 func_80800000_chfiregen(Actor *actor, s32 message, void *data)
@@ -66,38 +130,30 @@ s32 func_80800000_chfiregen(Actor *actor, s32 message, void *data)
     return 1;
 }
 
-int chfiregen_entrypoint_0()
+ActorData* chfiregen_entrypoint_0()
 {
     return &D_808015B4_chfiregen;
 }
-
-int chfiregen_entrypoint_1()
+ActorData* chfiregen_entrypoint_1()
 {
-    return (int) &D_808015FC_chfiregen;
+    return &D_808015FC_chfiregen;
 }
-
-int chfiregen_entrypoint_2()
+ActorData* chfiregen_entrypoint_2()
 {
     return &D_80801644_chfiregen;
 }
-
-int chfiregen_entrypoint_3()
+ActorData* chfiregen_entrypoint_3()
 {
-    return (int) D_8080168C_chfiregen;
+    return &D_8080168C_chfiregen;
 }
-
-int chfiregen_entrypoint_4()
+ActorData* chfiregen_entrypoint_4()
 {
-    return (int) &D_808016D4_chfiregen;
+    return &D_808016D4_chfiregen;
 }
-
-int *chfiregen_entrypoint_5()
+ActorData* chfiregen_entrypoint_5()
 {
     return &D_8080171C_chfiregen;
 }
-
-void func_808008F4_chfiregen();
-
 // Torch update: burn timer, flare-ups, smoke and fire sound.
 void func_808000EC_chfiregen(Actor *actor)
 {
@@ -402,36 +458,30 @@ s32 param_1;
     }
 }
 
-void *chfiregen_entrypoint_6(void)
+ActorData* chfiregen_entrypoint_6()
 {
     return &D_808017BC_chfiregen;
 }
-
-s32 chfiregen_entrypoint_7()
+ActorData* chfiregen_entrypoint_7()
 {
-    return D_80801804_chfiregen;
+    return &D_80801804_chfiregen;
 }
-
-int chfiregen_entrypoint_8()
+ActorData* chfiregen_entrypoint_8()
 {
-    return (int) &D_8080184C_chfiregen;
+    return &D_8080184C_chfiregen;
 }
-
-int *chfiregen_entrypoint_9()
+ActorData* chfiregen_entrypoint_9()
 {
     return &D_80801894_chfiregen;
 }
-
-int chfiregen_entrypoint_10()
+ActorData* chfiregen_entrypoint_10()
 {
-    return (int) &D_808018DC_chfiregen;
+    return &D_808018DC_chfiregen;
 }
-
-s32 chfiregen_entrypoint_11()
+ActorData* chfiregen_entrypoint_11()
 {
-    return D_80801924_chfiregen;
+    return &D_80801924_chfiregen;
 }
-
 // Light actor update: fades the dynamic light in or out from the torch flag.
 void func_80800C44_chfiregen(Actor *actor)
 {
@@ -527,36 +577,30 @@ void func_80800EB8_chfiregen(Actor *actor)
     func_800C8E84((s32) actor->unk50, color);
 }
 
-int chfiregen_entrypoint_12()
+ActorData* chfiregen_entrypoint_12()
 {
     return &D_8080196C_chfiregen;
 }
-
-int chfiregen_entrypoint_13()
+ActorData* chfiregen_entrypoint_13()
 {
-    return (int) &D_808019B4_chfiregen;
+    return &D_808019B4_chfiregen;
 }
-
-int chfiregen_entrypoint_14()
+ActorData* chfiregen_entrypoint_14()
 {
-    return (int) &D_808019FC_chfiregen;
+    return &D_808019FC_chfiregen;
 }
-
-int chfiregen_entrypoint_15()
+ActorData* chfiregen_entrypoint_15()
 {
-    return (int) D_80801A44_chfiregen;
+    return &D_80801A44_chfiregen;
 }
-
-int chfiregen_entrypoint_16()
+ActorData* chfiregen_entrypoint_16()
 {
-    return (int) D_80801A8C_chfiregen;
+    return &D_80801A8C_chfiregen;
 }
-
-int chfiregen_entrypoint_17()
+ActorData* chfiregen_entrypoint_17()
 {
     return &D_80801AD4_chfiregen;
 }
-
 // Mesh group animator for this mesh-glow variant.
 void *func_8080105C_chfiregen(u8 *actor)
 {
@@ -643,10 +687,9 @@ void func_8080110C_chfiregen(Actor *actor)
     }
 }
 
-void func_808012F8_chfiregen(s32 actor)
+void func_808012F8_chfiregen(s32 arg0) 
 {
 }
-
 void func_80801300_chfiregen(Actor *actor)
 {
     void *mesh;
@@ -684,355 +727,3 @@ void func_80801300_chfiregen(Actor *actor)
     if (mesh)
         func_800EDDDC(mesh, glow, glow, 5.0f);
 }
-
-// TU-NOTE: the overlay .data is defined here in C. Its tables point to functions of this file,
-// and IDO's assembler schedules some of them differently unless defined in the same unit.
-// Values are from the ROM. The D_8080... table externs at the top are declared as arrays to match the object.
-extern void func_80105834();
-extern void func_801018A4();
-extern void func_80108ED0();
-extern void func_80107C2C();
-extern void func_8010A730();
-u8 D_80801570_chfiregen[16] = {0x0, 0x13, 0x4, 0xB5, 0x0, 0xD, 0x0, 0xE6,
-                               0x1, 0x19, 0x0, 0x18, 0x0, 0x0, 0x0, 0x0};
-s16 D_80801580_chfiregen[10] = {0x206, 0x13, 0x4B4, 0x16, 0x61A8, 0x1, 0x1F4, 0x1388, 0x0, 0x0};
-u32 D_80801594_chfiregen[8] = {0x0,        0x0,       0x4B189680, 0x1D80000,
-                               0x3ECCCCCD, 0x1D80000, 0x3F19999A, 0x1D80000};
-int D_808015B4_chfiregen[18] = {0x24401AA,
-                                0x66C0001,
-                                (u32) &D_80801594_chfiregen,
-                                (u32) func_808000EC_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_801018A4,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x880044,
-                                0x0,
-                                (u32) func_80108ED0,
-                                0x0,
-                                (u32) func_80800A78_chfiregen,
-                                (u32) func_80107C2C,
-                                0x0,
-                                (u32) func_80800000_chfiregen,
-                                0x0};
-int D_808015FC_chfiregen[18] = {0x24401AC,
-                                0x66C0001,
-                                (u32) &D_80801594_chfiregen,
-                                (u32) func_808000EC_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_801018A4,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x880044,
-                                0x0,
-                                (u32) func_80108ED0,
-                                0x0,
-                                (u32) func_80800A78_chfiregen,
-                                (u32) func_80107C2C,
-                                0x0,
-                                (u32) func_80800000_chfiregen,
-                                0x0};
-int D_80801644_chfiregen[18] = {0x24401AE,
-                                0x66C0001,
-                                (u32) &D_80801594_chfiregen,
-                                (u32) func_808000EC_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_801018A4,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x880044,
-                                0x0,
-                                (u32) func_80108ED0,
-                                0x0,
-                                (u32) func_80800A78_chfiregen,
-                                (u32) func_80107C2C,
-                                0x0,
-                                (u32) func_80800000_chfiregen,
-                                0x0};
-s32 D_8080168C_chfiregen[18] = {0x24401B0,
-                                0x66C0001,
-                                (u32) &D_80801594_chfiregen,
-                                (u32) func_808000EC_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_801018A4,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x880044,
-                                0x0,
-                                (u32) func_80108ED0,
-                                0x0,
-                                (u32) func_80800A78_chfiregen,
-                                (u32) func_80107C2C,
-                                0x0,
-                                (u32) func_80800000_chfiregen,
-                                0x0};
-int D_808016D4_chfiregen[18] = {0x24401B2,
-                                0x66C0001,
-                                (u32) &D_80801594_chfiregen,
-                                (u32) func_808000EC_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_801018A4,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x880044,
-                                0x0,
-                                (u32) func_80108ED0,
-                                0x0,
-                                (u32) func_80800A78_chfiregen,
-                                (u32) func_80107C2C,
-                                0x0,
-                                (u32) func_80800000_chfiregen,
-                                0x0};
-int D_8080171C_chfiregen[26] = {0x24401B4,
-                                0x66C0001,
-                                (u32) &D_80801594_chfiregen,
-                                (u32) func_808000EC_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_801018A4,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x880044,
-                                0x0,
-                                (u32) func_80108ED0,
-                                0x0,
-                                (u32) func_80800A78_chfiregen,
-                                (u32) func_80107C2C,
-                                0x0,
-                                (u32) func_80800000_chfiregen,
-                                0x0,
-                                0xFF,
-                                0xFF,
-                                0xFF,
-                                0x64,
-                                0x28,
-                                0x0,
-                                0x42C80000,
-                                0x43960000};
-u8 D_80801784_chfiregen[56] = {0x0, 0x19, 0x0, 0x1,  0x0, 0x6, 0x23, 0x2,  0x0, 0x2C, 0x0, 0x0,
-                               0x0, 0x60, 0x0, 0x0,  0x0, 0x0, 0x0,  0xD8, 0x0, 0x0,  0x0, 0x22,
-                               0x1, 0xA,  0x1, 0xEB, 0x2, 0x0, 0x3,  0x99, 0x0, 0x2A, 0x0, 0x0,
-                               0x0, 0x2,  0x4, 0x0,  0x7, 0x0, 0x0,  0x15, 0x0, 0x4C, 0x0, 0xB3,
-                               0x0, 0x16, 0x0, 0x4,  0x0, 0x0, 0x0,  0x0};
-int D_808017BC_chfiregen[18] = {0x24501AB,
-                                0x4,
-                                0x0,
-                                (u32) func_80800C44_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_8010A730,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x80004,
-                                (u32) func_80800E54_chfiregen,
-                                0x0,
-                                0x0,
-                                (u32) func_80800EB8_chfiregen,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                0x0,
-                                0x0};
-s32 D_80801804_chfiregen[18] = {0x24501AD,
-                                0x4,
-                                0x0,
-                                (u32) func_80800C44_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_8010A730,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x80004,
-                                (u32) func_80800E54_chfiregen,
-                                0x0,
-                                0x0,
-                                (u32) func_80800EB8_chfiregen,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                0x0,
-                                0x0};
-int D_8080184C_chfiregen[18] = {0x24501AF,
-                                0x4,
-                                0x0,
-                                (u32) func_80800C44_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_8010A730,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x80004,
-                                (u32) func_80800E54_chfiregen,
-                                0x0,
-                                0x0,
-                                (u32) func_80800EB8_chfiregen,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                0x0,
-                                0x0};
-int D_80801894_chfiregen[18] = {0x24501B1,
-                                0x4,
-                                0x0,
-                                (u32) func_80800C44_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_8010A730,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x80004,
-                                (u32) func_80800E54_chfiregen,
-                                0x0,
-                                0x0,
-                                (u32) func_80800EB8_chfiregen,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                0x0,
-                                0x0};
-int D_808018DC_chfiregen[18] = {0x24501B3,
-                                0x4,
-                                0x0,
-                                (u32) func_80800C44_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_8010A730,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x80004,
-                                (u32) func_80800E54_chfiregen,
-                                0x0,
-                                0x0,
-                                (u32) func_80800EB8_chfiregen,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                0x0,
-                                0x0};
-s32 D_80801924_chfiregen[18] = {0x24501B5,
-                                0x4,
-                                0x0,
-                                (u32) func_80800C44_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_8010A730,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x80004,
-                                (u32) func_80800E54_chfiregen,
-                                0x0,
-                                0x0,
-                                (u32) func_80800EB8_chfiregen,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                0x0,
-                                0x0};
-int D_8080196C_chfiregen[18] = {0x20702A7,
-                                0x4,
-                                0x0,
-                                (u32) func_8080110C_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_8010A730,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x80004,
-                                (u32) func_808012F8_chfiregen,
-                                0x0,
-                                0x0,
-                                (u32) func_80801300_chfiregen,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                0x0,
-                                0x0};
-int D_808019B4_chfiregen[18] = {0x20702A8,
-                                0x4,
-                                0x0,
-                                (u32) func_8080110C_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_8010A730,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x80004,
-                                (u32) func_808012F8_chfiregen,
-                                0x0,
-                                0x0,
-                                (u32) func_80801300_chfiregen,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                0x0,
-                                0x0};
-int D_808019FC_chfiregen[18] = {0x20702A9,
-                                0x4,
-                                0x0,
-                                (u32) func_8080110C_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_8010A730,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x80004,
-                                (u32) func_808012F8_chfiregen,
-                                0x0,
-                                0x0,
-                                (u32) func_80801300_chfiregen,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                0x0,
-                                0x0};
-int D_80801A44_chfiregen[18] = {0x20702AA,
-                                0x4,
-                                0x0,
-                                (u32) func_8080110C_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_8010A730,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x80004,
-                                (u32) func_808012F8_chfiregen,
-                                0x0,
-                                0x0,
-                                (u32) func_80801300_chfiregen,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                0x0,
-                                0x0};
-s32 D_80801A8C_chfiregen[18] = {0x20702AB,
-                                0x4,
-                                0x0,
-                                (u32) func_8080110C_chfiregen,
-                                (u32) func_80105834,
-                                (u32) func_8010A730,
-                                0x0,
-                                0x0,
-                                0x0,
-                                0x80004,
-                                (u32) func_808012F8_chfiregen,
-                                0x0,
-                                0x0,
-                                (u32) func_80801300_chfiregen,
-                                (u32) func_80107C2C,
-                                -0x7FFFFFFE,
-                                0x0,
-                                0x0};
-void *D_80801AD4_chfiregen = (void *) 0x020702AC;
-static u32 D_80801AD4_chfiregen_rest[18] = {0x4,
-                                            0x0,
-                                            (u32) func_8080110C_chfiregen,
-                                            (u32) func_80105834,
-                                            (u32) func_8010A730,
-                                            0x0,
-                                            0x0,
-                                            0x0,
-                                            0x80004,
-                                            (u32) func_808012F8_chfiregen,
-                                            0x0,
-                                            0x0,
-                                            (u32) func_80801300_chfiregen,
-                                            (u32) func_80107C2C,
-                                            0x80000002,
-                                            0x0,
-                                            0x0,
-                                            0x0};

@@ -1,25 +1,4 @@
-// Possibly a bouncy object in Cloud Cuckooland: only two ActorInfo descriptors and a callback that
-// places the actor at a fixed world position; the real behaviour is likely in generic core code.
-#include "common.h"
-
-extern int D_80800060_chfantasybounce[];
-extern int D_808000A8_chfantasybounce[];
-
-// Sets the actor position to a fixed world position.
-s32 func_80800000_chfantasybounce(f32 pos_out[4])
-{
-    ml_vec3f_assign_value(pos_out + 1, 0xC62C8A36, 0x4604CA00, 0xC6149236);
-}
-
-int *chfantasybounce_entrypoint_0()
-{
-    return &D_80800060_chfantasybounce;
-}
-
-int chfantasybounce_entrypoint_1()
-{
-    return (int) &D_808000A8_chfantasybounce;
-}
+#include "ch/fantasy/bounce.h"
 
 // TU-NOTE: the overlay .data is defined in C here (values taken from the ROM); IDO schedules some
 // functions differently unless these tables share the unit. The extern declarations at the top
@@ -27,39 +6,26 @@ int chfantasybounce_entrypoint_1()
 extern void func_80102EC0();
 extern void func_80101870();
 extern void func_80107C2C();
-int D_80800060_chfantasybounce[18] = {0x15804C6,
-                                      0x62C0001,
-                                      0x0,
-                                      (u32) func_80102EC0,
-                                      (u32) func_80102EC0,
-                                      (u32) func_80101870,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x1C0C,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80800000_chfantasybounce,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFD3FE,
-                                      0x0,
-                                      0x0};
-int D_808000A8_chfantasybounce[18] = {0x15804C7,
-                                      0x62D0001,
-                                      0x0,
-                                      (u32) func_80102EC0,
-                                      (u32) func_80102EC0,
-                                      (u32) func_80101870,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x1C0C,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      0x0,
-                                      (u32) func_80107C2C,
-                                      -0x7FFFD3FE,
-                                      0x0,
-                                      0x0};
+
+void func_80800000_chfantasybounce(Actor* arg0);
+
+ActorData D_80800060_chfantasybounce = {344, 1222, 0x62C, 1, NULL, func_80102EC0, func_80102EC0, func_80101870, 0, 0, 0.0f,
+    0, 0, {{0, 7180}}, NULL, NULL, 0, 0, func_80800000_chfantasybounce, func_80107C2C,
+    {{-32768, 11266}}, NULL, 0, 0};
+ActorData D_808000A8_chfantasybounce = {344, 1223, 0x62D, 1, NULL, func_80102EC0, func_80102EC0, func_80101870, 0, 0, 0.0f,
+    0, 0, {{0, 7180}}, NULL, NULL, 0, 0, NULL, func_80107C2C, {{-32768, 11266}},
+    NULL, 0, 0};
+
+void func_80800000_chfantasybounce(Actor* arg0)
+{
+    ml_vec3f_assign_value(arg0->position, -11042.553f, 8498.5f, -9508.553f);
+}
+
+ActorData* chfantasybounce_entrypoint_0()
+{
+    return &D_80800060_chfantasybounce;
+}
+ActorData* chfantasybounce_entrypoint_1()
+{
+    return &D_808000A8_chfantasybounce;
+}

@@ -1,51 +1,38 @@
-// Player-started dialog helper: opens a dialog at the player whose close callback sends interrupt
-// 0x81 to the player, plus a variant that sets a game flag once the dialog actually started.
-#include "common.h"
+#include "ba/dialog.h"
 
-extern s32 _badialog_entrypoint_0;
-extern s32 _badialog_entrypoint_1;
-extern s32 _badialog_entrypoint_2;
-
-// Dialog close callback: sends interrupt 0x81 to the player.
-int badialog_entrypoint_0(void *dialog, s32 unk_1, s32 unk_2)
+void badialog_entrypoint_0(UNKBADIALOGARG0* arg0, s32 arg1, s32 arg2)
 {
-    s32 player;
-    player = character_getPlayerState((*(u16 *) ((char *) dialog + 0x1A) & 0xFFFFFFFFu) >> 5);
-    func_8009AD20(player, unk_1);
-    func_8009AD2C(player, unk_2);
-    func_8009E7C8(player, 0x81);
-}
+    PlayerState* sp1C;
 
-void badialog_entrypoint_1(s32 unk_0, s32 unk_1, s32 unk_2)
-{
+    sp1C = character_getPlayerState(arg0->unk1A_5);
+    func_8009AD20(sp1C, arg1);
+    func_8009AD2C(sp1C, arg2);
+    func_8009E7C8(sp1C, 0x81);
 }
+void badialog_entrypoint_1(s32 arg0, s32 arg1, s32 arg2) {}
 
-s32 badialog_entrypoint_2(s32 unk_0, s32 unk_1, s32 unk_2)
+s32 badialog_entrypoint_2(s32 arg0, s32 arg1, s32 arg2) 
 {
     return 0;
 }
 
-// Starts a dialog at the player's position.
-int badialog_entrypoint_3(s32 player, s32 unk_1, s32 unk_2)
+s32 badialog_entrypoint_3(PlayerState* arg0, u32 arg1, u32 arg2)
 {
-    s32 pos[3];
-    s32 unk_0;
-    player_getCoords(player, pos);
-    // Matching: the "| 0" is needed for the match.
-    unk_0 = func_8008E938(player) | 0;
-    func_800C0534(unk_1, unk_2, pos, unk_0, &_badialog_entrypoint_0,
-                  &_badialog_entrypoint_1, &_badialog_entrypoint_2, 0);
+    f32 sp2C[3];
+
+    player_getCoords(arg0, sp2C);
+    return func_800C0534(arg1, arg2, sp2C, func_8008E938(arg0), _badialog_entrypoint_0, _badialog_entrypoint_1, _badialog_entrypoint_2, 0);
 }
 
-// Like entrypoint_3, but only once per game flag; the flag is set when the dialog started.
-int badialog_entrypoint_4(s32 player, s32 unk_1, s32 unk_2, s32 flag)
+s32 badialog_entrypoint_4(PlayerState* arg0, u32 arg1, u32 arg2, GameFlag arg3)
 {
-    // Matching: needed for the match.
-    if (flag_getValue(flag | 0) != 0) {
+    if (flag_getValue(arg3) != 0)
+    {
         return 0;
     }
-    if (badialog_entrypoint_3(player, unk_1, unk_2)) {
-        flag_setValue(flag, 1);
+    if (badialog_entrypoint_3(arg0, arg1, arg2) != 0)
+    {
+        flag_setValue(arg3, 1);
     }
-    return flag_getValue(flag);
+    return flag_getValue(arg3);
 }

@@ -1,14 +1,9 @@
-// Probably Mayan Kickball in Mayahem Temple, built on su/kickball: the match controller, the
-// three kinds of ball actors, and the stony kickers that chase and kick balls into goals.
 #include "common.h"
 
 extern s32 map_getCurrent(void);
 extern void _subaddieaudioquick_entrypoint_2(Actor *, f32 *, void *);
 extern void func_800BBCB8(Actor *, int, float, int, void (*)(void));
-extern f32 D_80804FFC_chstoneballcontrol[];
 extern void *actor_getAdditionalMem(Actor *, u32);
-extern int D_80805038_chstoneballcontrol[][4];
-extern s32 D_80805088_chstoneballcontrol[];
 typedef struct {
     u8 pad_0[0x39];
     u8 local_0;
@@ -36,7 +31,6 @@ typedef struct {
     u32 local_3 : 29;
 } local_struct;
 extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
-extern Vec3f D_808050B0_chstoneballcontrol;
 extern f32 rand_fBounded(f32, f32);
 extern f32 func_80102D78(Actor *, f32 *);
 extern void func_800EFCD8(f32 *, f32, f32);
@@ -64,33 +58,22 @@ extern void ml_vec3f_copy(f32 *, f32 *);
 typedef struct Mass45StoneCounts {
     s32 local_0[4];
 } Mass45StoneCounts;
-extern s32 D_808050BC_chstoneballcontrol[];
 typedef struct StoneBallTypes {
     s32 local_0[2];
 } StoneBallTypes;
-extern StoneBallTypes D_808050CC_chstoneballcontrol;
 typedef struct {
     u8 pad_0[0xA];
     u8 local_0[4];
     u8 pad_1[2];
     Unk80132ED0 *local_1[4];
 } StoneBallPlayers1472;
-extern f32 D_80805010_chstoneballcontrol[][2];
 extern f32 rand_f(void);
-extern void *D_808050D4_chstoneballcontrol;
-extern s32 D_8080511C_chstoneballcontrol;
 extern void func_800B4470(f32 *, f32 *, void *, s32, f32, f32, s32, s32, s32);
 extern void _sukickball_entrypoint_11(Actor *, s32);
 extern void func_800F4F98();
-extern s32 D_80804FD4_chstoneballcontrol[];
-extern s32 D_80805134_chstoneballcontrol[];
-extern u8 D_80804FE8_chstoneballcontrol[];
 extern s32 func_800BABB8(s32, f32 *, f32 *, f32, s32 *);
 extern void func_800BA670(s32, s32);
 extern void func_800BA22C(s32, s32);
-extern s32 D_80805178_chstoneballcontrol[];
-extern u8 D_808051C0_chstoneballcontrol[];
-extern u8 D_80805210_chstoneballcontrol[];
 typedef struct {
     Unk80132ED0 *local_0;
     s32 local_1;
@@ -110,13 +93,9 @@ typedef struct {
 } StoneBallContact1472;
 extern s32 _sukickball_entrypoint_13(f32 *, f32 *, f32);
 extern void func_800C4140(s32, f32 *, s32);
-extern s32 D_808052A0_chstoneballcontrol[];
 extern f32 time_getDelta(void);
 extern f32 func_800F5F24(s32);
 extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern int D_808052CC_chstoneballcontrol[];
-extern s32 D_80805314_chstoneballcontrol[];
-extern int D_8080535C_chstoneballcontrol[];
 typedef union {
     s32 local_0;
     void *local_1;
@@ -137,7 +116,6 @@ typedef struct {
 typedef struct {
     s32 a, b, c;
 } W3;
-extern u32 D_8080541C_chstoneballcontrol[3];
 extern f32 ml_vec3f_magnitude(void *);
 extern void func_800F5D70(s32, f32 *);
 extern void func_800F8294(s32, f32 *);
@@ -157,15 +135,12 @@ typedef struct {
 typedef struct Mass45StoneVector_80804B60_chstoneballcontrol {
     f32 local_0[3];
 } Mass45StoneVector_80804B60_chstoneballcontrol;
-extern s32 D_80805428_chstoneballcontrol[3];
 extern f32 ml_normalizeAngle_f(f32);
-extern int D_80805434_chstoneballcontrol[];
 extern s32 func_800D211C();
 extern void func_800CE8D8(s32, f32, s32);
 extern void func_800FDC28(s32);
 extern s32 _capod_entrypoint_17(f32);
 extern s32 func_800CEB54(s32, f32);
-extern u8 D_8080509C_chstoneballcontrol[];
 extern Actor *func_801084B0(s32, Actor **);
 extern void func_8008FB58(f32 *, f32, f32);
 extern void ml_vec3f_add(f32 *, f32 *);
@@ -174,7 +149,6 @@ extern void timer_reachedZero(f32 *);
 extern f32 ml_cosf(f32);
 extern f32 func_800137C4(void);
 extern s32 _sukickball_entrypoint_7(Actor *, s32);
-extern f32 D_80805258_chstoneballcontrol[][3];
 typedef struct {
     f32 unk0;
     u8 pad_4[0x1C];
@@ -195,8 +169,6 @@ typedef struct {
     u8 pad_0[0x3A];
     u8 local_0;
 } StoneballPlayersC010;
-extern StoneballDistancesC010 D_808052B0_chstoneballcontrol;
-extern Mass45StoneVector_80803148_chstoneballcontrol D_808052C0_chstoneballcontrol;
 extern u8 _chstoneballcontrol_entrypoint_1[];
 extern s32 position_isWithinRangeOf(f32 *, f32, f32 *);
 extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
@@ -240,6 +212,124 @@ void func_80803148_chstoneballcontrol();
 Actor *func_80804810_chstoneballcontrol();
 extern void func_80105834(), func_80107C2C(), func_8010A730(), func_8080079C_chstoneballcontrol(),
     func_80800F9C_chstoneballcontrol();
+f32 func_808000C8_chstoneballcontrol(Actor *);
+void func_80800908_chstoneballcontrol();
+void func_80801330_chstoneballcontrol();
+void func_8080128C_chstoneballcontrol();
+void func_80802C30_chstoneballcontrol();
+void func_80802614_chstoneballcontrol();
+void func_808023AC_chstoneballcontrol();
+void func_80802FBC_chstoneballcontrol();
+void func_80804B60_chstoneballcontrol();
+void func_80804304_chstoneballcontrol();
+void func_80804218_chstoneballcontrol();
+extern void _sukickball_entrypoint_0();
+extern void _sukickball_entrypoint_1();
+
+void func_80801944_chstoneballcontrol(Actor *param_0, s32 param_1);
+int func_80800000_chstoneballcontrol(s32 param_0[4], s32 param_1, s32 param_2);
+f32 func_80800040_chstoneballcontrol(Actor *param_0);
+f32 func_80800070_chstoneballcontrol(Actor *param_0);
+f32 func_8080009C_chstoneballcontrol();
+int func_80800114_chstoneballcontrol(s32 param_0, s32 param_1);
+int func_80800130_chstoneballcontrol(s32 param_0);
+void func_80800144_chstoneballcontrol(Actor *param_0);
+void func_80800210_chstoneballcontrol(s32 *param_0, s32 ball_kind);
+s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2);
+void func_8080079C_chstoneballcontrol();
+void func_80800B4C_chstoneballcontrol(Actor *param_0, s32 param_1);
+void func_80800BCC_chstoneballcontrol(Actor *param_0, f32 *target);
+void func_80800D20_chstoneballcontrol();
+void func_80800DB4_chstoneballcontrol(Actor *param_0, f32 *center);
+int func_80800EBC_chstoneballcontrol(Actor *param_0, s32 param_1);
+void func_80800F24_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2);
+void func_80800F9C_chstoneballcontrol();
+int func_8080120C_chstoneballcontrol();
+void func_808012E0_chstoneballcontrol(Actor *param_0, s32 param_1);
+int func_80801320_chstoneballcontrol(Actor *param_0);
+int func_8080145C_chstoneballcontrol(Actor *param_0);
+void func_808017AC_chstoneballcontrol(Unk80132ED0 *param_0, s32 param_1);
+int func_80801B00_chstoneballcontrol(Actor *param_0);
+void func_80801B44_chstoneballcontrol(Actor *param_0);
+void func_80801BE0_chstoneballcontrol(Actor *param_0);
+void chstoneballcontrol_entrypoint_1(Unk80132ED0 *actor_ref, s32 event, u32 value, s32 extra);
+s32 func_808036C0_chstoneballcontrol(Actor *kicker, s32 event, StoneballControlEvent data);
+void func_80803724_chstoneballcontrol(Actor *kicker);
+s32 func_80803FF4_chstoneballcontrol();
+int func_808040B8_chstoneballcontrol(Actor *kicker);
+void func_808046C4_chstoneballcontrol(Actor *kicker);
+void func_808047E8_chstoneballcontrol(s32 kicker);
+f32 func_808000F4_chstoneballcontrol(Actor *param_0);
+void func_8080367C_chstoneballcontrol(s32 arg0);
+
+u32 D_80804FC0_chstoneballcontrol[5] = {0x1304B1, 0xA00A6, 0x164E20, 0x101F4, 0x13880000};
+s32 D_80804FD4_chstoneballcontrol[5] = {0x130413, 0xA0100, 0x167D00, 0x101F4, 0x13880000};
+u8 D_80804FE8_chstoneballcontrol[20] = {0x0,  0x13, 0x4, 0xF4, 0x0, 0xA,  0x1,  0x0,  0x0, 0x16,
+                                        0x4E, 0x20, 0x0, 0x1,  0x1, 0xF4, 0x13, 0x88, 0x0, 0x0};
+f32 D_80804FFC_chstoneballcontrol[5] = {1e+02f, 1.5e+02f, 2e+02f, 0.0f, 4e+02f};
+f32 D_80805010_chstoneballcontrol[5][2] = {1.0f, 0.0f,    0.75f,   1.0f,    0.75f,
+                                           1.0f, 0.3333f, 0.6666f, 0.3333f, 0.6666f};
+int D_80805038_chstoneballcontrol[5][4] = {0x2, 0x0, 0x0, 0x0, 0x3, 0x1, 0x1, 0x0, 0x4, 0x1,
+                                           0x0, 0x1, 0x4, 0x0, 0x0, 0x2, 0x5, 0x2, 0x1, 0x1};
+s32 D_80805088_chstoneballcontrol[5] = {0x2D, 0x2D, 0x2D, 0x0, 0x3C};
+u8 D_8080509C_chstoneballcontrol[20] = {0x0, 0x0, 0x0, 0x4, 0x0, 0x0, 0x0, 0x4, 0x0, 0x0,
+                                        0x0, 0x4, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x0, 0x4};
+Vec3f D_808050B0_chstoneballcontrol = {0.0f, 0.0f, 0.0f};
+s32 D_808050BC_chstoneballcontrol[4] = {0x0, 0x0, 0x0, 0x0};
+StoneBallTypes D_808050CC_chstoneballcontrol = {0x15501B8, 0x29EFFFF};
+ActorData D_808050D4_chstoneballcontrol = {569, 439, 0x637, 1, NULL, func_8080079C_chstoneballcontrol, func_80105834, func_8010A730,
+    0, 0, 0.0f, 0, 0, {{8, 4}}, func_8080120C_chstoneballcontrol, NULL, 0x40, 0,
+    func_80800F9C_chstoneballcontrol, func_80107C2C, {{-32768, 514}}, func_80800360_chstoneballcontrol,
+    0, 0};
+s32 D_8080511C_chstoneballcontrol = -0x38;
+u8 D_80805120_chstoneballcontrol[20] = {0xFF, 0xFF, 0xFF, 0xC8, 0x0, 0x0,  0x0, 0xFF, 0x0, 0x0,
+                                        0x0,  0xFF, 0x0,  0x0,  0x0, 0xFF, 0x0, 0x0,  0x0, 0xC8};
+s32 D_80805134_chstoneballcontrol[17] = {
+    0xA10000A, -0x320000,  -0x31FFCE, 0x320032,  0x2CFF83, 0x4BFF83, 0x7D0096,  0x7D001B, -0xF9015E,
+    0x27FD30,  -0x2CFFD30, 0x2D00022, 0x1000180, 0x800100, 0x2A0080, 0x1000300, 0x4000000};
+s32 D_80805178_chstoneballcontrol[18] = {
+    0x1D09E2, 0x1BFF06, -0xF9FFEB, 0x6600CC, 0x220040, 0x4C0007, 0x70027,  0xC8,      0xF0,
+    0x161000, 0xC000F,  0x2C0000,  0x640000, 0xFA,     0x2A,     0x800100, 0x3000400, 0x0};
+u8 D_808051C0_chstoneballcontrol[80] = {
+    0x0,  0x1D, 0x6,  0x78, 0x0, 0x15, 0x0, 0x66, 0x0,  0xCC, 0x0,  0xA,  0xFF, 0xFB, 0x0,  0x0,
+    0xFF, 0xFB, 0x0,  0x5,  0x0, 0x0,  0x0, 0x5,  0x0,  0x2C, 0xFF, 0x6,  0x0,  0x64, 0xFF, 0x6,
+    0x1,  0x2C, 0x0,  0xFA, 0x1, 0x2C, 0x0, 0x1B, 0xFF, 0x6A, 0xFE, 0xD4, 0x0,  0x22, 0x0,  0x80,
+    0x0,  0x80, 0x1,  0x0,  0x3, 0x0,  0x0, 0x27, 0xFD, 0x30, 0xFD, 0x30, 0x2,  0xD0, 0x2,  0xD0,
+    0x0,  0x16, 0x10, 0x0,  0x0, 0x2A, 0x0, 0x80, 0x1,  0x0,  0x3,  0x0,  0x4,  0x0,  0x0,  0x0};
+u8 D_80805210_chstoneballcontrol[72] = {
+    0x0,  0x1D, 0x9,  0xDC, 0x0,  0x19, 0x0,  0x1,  0x0,  0x6, 0x23, 0x2,  0x0,  0xA, 0xFF,
+    0xFB, 0x0,  0x19, 0xFF, 0xF1, 0x0,  0x5,  0x0,  0x32, 0x0, 0xF,  0x0,  0x2C, 0x0, 0x0,
+    0x0,  0x60, 0x0,  0x0,  0x0,  0x0,  0x0,  0xD8, 0x0,  0x0, 0x0,  0x22, 0x1,  0xA, 0x3,
+    0x0,  0x2,  0x0,  0x5,  0x0,  0x0,  0x2A, 0x0,  0x0,  0x0, 0x2,  0x4,  0x0,  0x7, 0x0,
+    0x0,  0x15, 0x0,  0x4C, 0x0,  0xB3, 0x0,  0x16, 0x0,  0x4, 0x0,  0x0};
+f32 D_80805258_chstoneballcontrol[6][3] = {
+    -1.15e+03f, -3e+02f, -1e+03f, -1.55e+03f, -3e+02f, -4e+02f,   -2.1e+03f,  -3e+02f, -4e+02f,
+    -2.65e+03f, -3e+02f, -4e+02f, -1.55e+03f, -3e+02f, -1.6e+03f, -2.65e+03f, -3e+02f, -1.6e+03f};
+s32 D_808052A0_chstoneballcontrol[4] = {0x0, 0x2, 0x1, 0x3};
+StoneballDistancesC010 D_808052B0_chstoneballcontrol = {1e+07f, 1e+07f, 1e+07f, 1e+07f};
+Mass45StoneVector_80803148_chstoneballcontrol D_808052C0_chstoneballcontrol = {0.0f, 0.0f, 0.0f};
+ActorData D_808052CC_chstoneballcontrol = {615, 341, 0x670, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
+    0, 0, 0.0f, 0, 0, {{128, 4}}, func_8080367C_chstoneballcontrol, NULL, 0x24, 0,
+    func_80801B44_chstoneballcontrol, func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_80805314_chstoneballcontrol = {595, 440, 0x677, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
+    0, 0, 0.0f, 0, 0, {{128, 6}}, func_8080367C_chstoneballcontrol, NULL, 0x24, 0,
+    func_80801B44_chstoneballcontrol, func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+ActorData D_8080535C_chstoneballcontrol = {596, 670, 0x672, 5, NULL, func_80801BE0_chstoneballcontrol, func_80105834, _sukickball_entrypoint_0,
+    0, 0, 0.0f, 0, 0, {{128, 4}}, func_8080367C_chstoneballcontrol, NULL, 0x24, 0,
+    func_80801B44_chstoneballcontrol, func_80107C2C, {{-32768, 2}}, NULL, 0, 0};
+u32 D_808053A4_chstoneballcontrol[26] = {
+    0x0,        0x0,        0x3F800000, 0x1D70001,  0x3F800000, 0x1D70001,  0x3F99999A,
+    0x1D70001,  0x3F800000, 0x1D70001,  0x3F800000, 0x1D70001,  0x3F800000, 0x1D70001,
+    0x3F800000, 0x1D70001,  0x3F800000, 0x1EB0002,  0x4B189680, 0x1D70001,  0x3F800000,
+    0x1D70001,  0x40000000, 0x1D70001,  0x4B189680, 0x1D70001};
+Vec3f D_8080540C_chstoneballcontrol = {0.0f, 0.0f, 0.0f};
+u8 D_80805418_chstoneballcontrol[4] = {0xFF, 0xFF, 0xFF, 0xC8};
+u32 D_8080541C_chstoneballcontrol[3] = {0x0, 0x0, 0x0};
+s32 D_80805428_chstoneballcontrol[3] = {0x0, 0x0, 0x0};
+ActorData D_80805434_chstoneballcontrol = {567, 438, 0x66A, 11, D_808053A4_chstoneballcontrol, func_80803724_chstoneballcontrol,
+    func_80105834, _sukickball_entrypoint_1, 0, 0, 0.0f, 0, 0, {{0, 4}}, func_808047E8_chstoneballcontrol,
+    NULL, 0x18, 0, func_808046C4_chstoneballcontrol, func_80107C2C, {{-32768, 3}},
+    func_808036C0_chstoneballcontrol, 0, 0};
 
 // Match controller: round tables, ball spawning, team setup, intro text, scoring, round end.
 int func_80800000_chstoneballcontrol(s32 param_0[4], s32 param_1, s32 param_2)
@@ -267,8 +357,6 @@ Actor *param_0;
 {
     return func_80800040_chstoneballcontrol(param_0) * 0.33f;
 }
-
-f32 func_808000C8_chstoneballcontrol(Actor *);
 
 f32 func_808000C8_chstoneballcontrol(param_0)
 Actor *param_0;
@@ -467,8 +555,6 @@ s32 func_80800360_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
     }
     return 1;
 }
-
-void func_80800908_chstoneballcontrol();
 
 void func_8080079C_chstoneballcontrol(param_0) Actor *param_0;
 {
@@ -685,10 +771,6 @@ void func_80800F24_chstoneballcontrol(Actor *param_0, s32 param_1, s32 param_2)
         _chintrotext_entrypoint_2(1);
     }
 }
-
-void func_80801330_chstoneballcontrol();
-
-void func_8080128C_chstoneballcontrol();
 
 void func_80800F9C_chstoneballcontrol(param_0) Actor *param_0;
 {
@@ -969,11 +1051,10 @@ void func_80801884_chstoneballcontrol(param_0) Actor *param_0;
     }
 }
 
-int chstoneballcontrol_entrypoint_0()
+ActorData* chstoneballcontrol_entrypoint_0()
 {
     return &D_808050D4_chstoneballcontrol;
 }
-
 void func_80801944_chstoneballcontrol(Actor *param_0, s32 param_1)
 {
     u8 *local_0;
@@ -985,7 +1066,7 @@ void func_80801944_chstoneballcontrol(Actor *param_0, s32 param_1)
             _sukickball_entrypoint_11(func_80106790(param_0->unk3C), local_0[0x20]);
         }
     }
-    if (param_0->unk70_10 == 3 && param_1 == 2 && (param_0->unk0->unk24 >> 22) == 0x253) {
+    if (param_0->unk70_10 == 3 && param_1 == 2 && ((*(u32 *)((u8 *)(param_0->unk0) + 0x24)) >> 22) == 0x253) {
         *(f32 *) (local_0 + 0x14) = 20.0f;
         *(f32 *) (local_0 + 0x18) = 2.0f;
         _subaddiefade_entrypoint_3(param_0);
@@ -998,7 +1079,7 @@ void func_80801944_chstoneballcontrol(Actor *param_0, s32 param_1)
         _subaddiefade_entrypoint_3(param_0);
         func_800B4470(param_0->position, 0, &D_8080511C_chstoneballcontrol, 1, 0.75f, 0.0f, 125,
                       250, 0);
-        switch (param_0->unk0->unk24 >> 22) {
+        switch ((*(u32 *)((u8 *)(param_0->unk0) + 0x24)) >> 22) {
             case 0x267:
                 func_80802588_chstoneballcontrol(param_0, 1);
                 break;
@@ -1033,12 +1114,6 @@ void func_80801B44_chstoneballcontrol(Actor *param_0)
         param_0->position[1] = -425.0f;
     }
 }
-
-void func_80802C30_chstoneballcontrol();
-
-void func_80802614_chstoneballcontrol();
-
-void func_808023AC_chstoneballcontrol();
 
 void func_80801BE0_chstoneballcontrol(Actor *param_0)
 {
@@ -1173,7 +1248,7 @@ void func_80801BE0_chstoneballcontrol(Actor *param_0)
 
             *(f32 *) ((char *) param_0 + 0x24) -= 6.0f;
 
-            if ((param_0->unk0->unk24 >> 22) == 0x253) {
+            if (((*(u32 *)((u8 *)(param_0->unk0) + 0x24)) >> 22) == 0x253) {
                 if (*(f32 *) ((char *) param_0 + 0x24) < 600.0f) {
                     *(f32 *) (local_0 + 0x14) += *(f32 *) (local_0 + 0x18);
 
@@ -1220,7 +1295,7 @@ void func_80801BE0_chstoneballcontrol(Actor *param_0)
                                               30.0f;
     }
 
-    if ((param_0->unk0->unk24 >> 22) == 0x253) {
+    if (((*(u32 *)((u8 *)(param_0->unk0) + 0x24)) >> 22) == 0x253) {
         if (param_0->unk70_10 != 4 && param_0->unk70_10 != 6 && param_0->unk7C_12) {
             if (rand_f() < 0.1f) {
                 func_80802614_chstoneballcontrol(local_0 + 8);
@@ -1334,8 +1409,6 @@ Actor *ball;
     }
     return -1;
 }
-
-void func_80802FBC_chstoneballcontrol();
 
 void func_8080282C_chstoneballcontrol(ball, side) u8 *ball;
 s32 side;
@@ -1543,7 +1616,7 @@ void func_80802FBC_chstoneballcontrol(Actor *ball, s32 side)
 
     controller = func_80106790(ball->unk3C);
     func_80802F14_chstoneballcontrol(ball);
-    switch (ball->unk0->unk24 >> 22) {
+    switch ((*(u32 *)((u8 *)(ball->unk0) + 0x24)) >> 22) {
         case 0x267:
             _sukickball_entrypoint_9(controller, D_808052A0_chstoneballcontrol[side], 1);
             break;
@@ -1689,26 +1762,23 @@ Actor *ball;
     func_800C4140(0x7FFF453C, ball->position, 0x3E800640);
 }
 
-void func_8080367C_chstoneballcontrol(s32 ball)
+void func_8080367C_chstoneballcontrol(s32 arg0)
 {
-    func_80801944_chstoneballcontrol(ball, 0);
+    func_80801944_chstoneballcontrol(arg0,0);
 }
 
-int chstoneballcontrol_entrypoint_2()
+ActorData* chstoneballcontrol_entrypoint_2()
 {
-    return (int) &D_808052CC_chstoneballcontrol;
+    return &D_808052CC_chstoneballcontrol;
 }
-
-int chstoneballcontrol_entrypoint_3()
+ActorData* chstoneballcontrol_entrypoint_3()
 {
-    return D_80805314_chstoneballcontrol;
+    return &D_80805314_chstoneballcontrol;
 }
-
-int chstoneballcontrol_entrypoint_4()
+ActorData* chstoneballcontrol_entrypoint_4()
 {
-    return (int) &D_8080535C_chstoneballcontrol;
+    return &D_8080535C_chstoneballcontrol;
 }
-
 s32 func_808036C0_chstoneballcontrol(Actor *kicker, s32 event, StoneballControlEvent data)
 {
     s32 *reader;
@@ -1723,12 +1793,6 @@ s32 func_808036C0_chstoneballcontrol(Actor *kicker, s32 event, StoneballControlE
     }
     return 1;
 }
-
-void func_80804B60_chstoneballcontrol();
-
-void func_80804304_chstoneballcontrol();
-
-void func_80804218_chstoneballcontrol();
 
 void func_80803724_chstoneballcontrol(Actor *kicker)
 {
@@ -2318,152 +2382,7 @@ void func_80804DA0_chstoneballcontrol(actor) u8 *actor;
     }
 }
 
-int *chstoneballcontrol_entrypoint_5()
+ActorData* chstoneballcontrol_entrypoint_5()
 {
     return &D_80805434_chstoneballcontrol;
 }
-
-extern void _sukickball_entrypoint_0();
-extern void _sukickball_entrypoint_1();
-u32 D_80804FC0_chstoneballcontrol[5] = {0x1304B1, 0xA00A6, 0x164E20, 0x101F4, 0x13880000};
-s32 D_80804FD4_chstoneballcontrol[5] = {0x130413, 0xA0100, 0x167D00, 0x101F4, 0x13880000};
-u8 D_80804FE8_chstoneballcontrol[20] = {0x0,  0x13, 0x4, 0xF4, 0x0, 0xA,  0x1,  0x0,  0x0, 0x16,
-                                        0x4E, 0x20, 0x0, 0x1,  0x1, 0xF4, 0x13, 0x88, 0x0, 0x0};
-f32 D_80804FFC_chstoneballcontrol[5] = {1e+02f, 1.5e+02f, 2e+02f, 0.0f, 4e+02f};
-f32 D_80805010_chstoneballcontrol[5][2] = {1.0f, 0.0f,    0.75f,   1.0f,    0.75f,
-                                           1.0f, 0.3333f, 0.6666f, 0.3333f, 0.6666f};
-int D_80805038_chstoneballcontrol[5][4] = {0x2, 0x0, 0x0, 0x0, 0x3, 0x1, 0x1, 0x0, 0x4, 0x1,
-                                           0x0, 0x1, 0x4, 0x0, 0x0, 0x2, 0x5, 0x2, 0x1, 0x1};
-s32 D_80805088_chstoneballcontrol[5] = {0x2D, 0x2D, 0x2D, 0x0, 0x3C};
-u8 D_8080509C_chstoneballcontrol[20] = {0x0, 0x0, 0x0, 0x4, 0x0, 0x0, 0x0, 0x4, 0x0, 0x0,
-                                        0x0, 0x4, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x0, 0x4};
-Vec3f D_808050B0_chstoneballcontrol = {0.0f, 0.0f, 0.0f};
-s32 D_808050BC_chstoneballcontrol[4] = {0x0, 0x0, 0x0, 0x0};
-StoneBallTypes D_808050CC_chstoneballcontrol = {0x15501B8, 0x29EFFFF};
-void *D_808050D4_chstoneballcontrol = (void *) 0x023901B7;
-static u32 D_808050D4_chstoneballcontrol_rest[17] = {0x6370001,
-                                                     0x0,
-                                                     (u32) func_8080079C_chstoneballcontrol,
-                                                     (u32) func_80105834,
-                                                     (u32) func_8010A730,
-                                                     0x0,
-                                                     0x0,
-                                                     0x0,
-                                                     0x80004,
-                                                     (u32) func_8080120C_chstoneballcontrol,
-                                                     0x0,
-                                                     0x400000,
-                                                     (u32) func_80800F9C_chstoneballcontrol,
-                                                     (u32) func_80107C2C,
-                                                     0x80000202,
-                                                     (u32) func_80800360_chstoneballcontrol,
-                                                     0x0};
-s32 D_8080511C_chstoneballcontrol = -0x38;
-u8 D_80805120_chstoneballcontrol[20] = {0xFF, 0xFF, 0xFF, 0xC8, 0x0, 0x0,  0x0, 0xFF, 0x0, 0x0,
-                                        0x0,  0xFF, 0x0,  0x0,  0x0, 0xFF, 0x0, 0x0,  0x0, 0xC8};
-s32 D_80805134_chstoneballcontrol[17] = {
-    0xA10000A, -0x320000,  -0x31FFCE, 0x320032,  0x2CFF83, 0x4BFF83, 0x7D0096,  0x7D001B, -0xF9015E,
-    0x27FD30,  -0x2CFFD30, 0x2D00022, 0x1000180, 0x800100, 0x2A0080, 0x1000300, 0x4000000};
-s32 D_80805178_chstoneballcontrol[18] = {
-    0x1D09E2, 0x1BFF06, -0xF9FFEB, 0x6600CC, 0x220040, 0x4C0007, 0x70027,  0xC8,      0xF0,
-    0x161000, 0xC000F,  0x2C0000,  0x640000, 0xFA,     0x2A,     0x800100, 0x3000400, 0x0};
-u8 D_808051C0_chstoneballcontrol[80] = {
-    0x0,  0x1D, 0x6,  0x78, 0x0, 0x15, 0x0, 0x66, 0x0,  0xCC, 0x0,  0xA,  0xFF, 0xFB, 0x0,  0x0,
-    0xFF, 0xFB, 0x0,  0x5,  0x0, 0x0,  0x0, 0x5,  0x0,  0x2C, 0xFF, 0x6,  0x0,  0x64, 0xFF, 0x6,
-    0x1,  0x2C, 0x0,  0xFA, 0x1, 0x2C, 0x0, 0x1B, 0xFF, 0x6A, 0xFE, 0xD4, 0x0,  0x22, 0x0,  0x80,
-    0x0,  0x80, 0x1,  0x0,  0x3, 0x0,  0x0, 0x27, 0xFD, 0x30, 0xFD, 0x30, 0x2,  0xD0, 0x2,  0xD0,
-    0x0,  0x16, 0x10, 0x0,  0x0, 0x2A, 0x0, 0x80, 0x1,  0x0,  0x3,  0x0,  0x4,  0x0,  0x0,  0x0};
-u8 D_80805210_chstoneballcontrol[72] = {
-    0x0,  0x1D, 0x9,  0xDC, 0x0,  0x19, 0x0,  0x1,  0x0,  0x6, 0x23, 0x2,  0x0,  0xA, 0xFF,
-    0xFB, 0x0,  0x19, 0xFF, 0xF1, 0x0,  0x5,  0x0,  0x32, 0x0, 0xF,  0x0,  0x2C, 0x0, 0x0,
-    0x0,  0x60, 0x0,  0x0,  0x0,  0x0,  0x0,  0xD8, 0x0,  0x0, 0x0,  0x22, 0x1,  0xA, 0x3,
-    0x0,  0x2,  0x0,  0x5,  0x0,  0x0,  0x2A, 0x0,  0x0,  0x0, 0x2,  0x4,  0x0,  0x7, 0x0,
-    0x0,  0x15, 0x0,  0x4C, 0x0,  0xB3, 0x0,  0x16, 0x0,  0x4, 0x0,  0x0};
-f32 D_80805258_chstoneballcontrol[6][3] = {
-    -1.15e+03f, -3e+02f, -1e+03f, -1.55e+03f, -3e+02f, -4e+02f,   -2.1e+03f,  -3e+02f, -4e+02f,
-    -2.65e+03f, -3e+02f, -4e+02f, -1.55e+03f, -3e+02f, -1.6e+03f, -2.65e+03f, -3e+02f, -1.6e+03f};
-s32 D_808052A0_chstoneballcontrol[4] = {0x0, 0x2, 0x1, 0x3};
-StoneballDistancesC010 D_808052B0_chstoneballcontrol = {1e+07f, 1e+07f, 1e+07f, 1e+07f};
-Mass45StoneVector_80803148_chstoneballcontrol D_808052C0_chstoneballcontrol = {0.0f, 0.0f, 0.0f};
-int D_808052CC_chstoneballcontrol[18] = {0x2670155,
-                                         0x6700005,
-                                         0x0,
-                                         (u32) func_80801BE0_chstoneballcontrol,
-                                         (u32) func_80105834,
-                                         (u32) _sukickball_entrypoint_0,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x800004,
-                                         (u32) func_8080367C_chstoneballcontrol,
-                                         0x0,
-                                         0x240000,
-                                         (u32) func_80801B44_chstoneballcontrol,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFFFFE,
-                                         0x0,
-                                         0x0};
-s32 D_80805314_chstoneballcontrol[18] = {0x25301B8,
-                                         0x6770005,
-                                         0x0,
-                                         (u32) func_80801BE0_chstoneballcontrol,
-                                         (u32) func_80105834,
-                                         (u32) _sukickball_entrypoint_0,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x800006,
-                                         (u32) func_8080367C_chstoneballcontrol,
-                                         0x0,
-                                         0x240000,
-                                         (u32) func_80801B44_chstoneballcontrol,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFFFFE,
-                                         0x0,
-                                         0x0};
-int D_8080535C_chstoneballcontrol[18] = {0x254029E,
-                                         0x6720005,
-                                         0x0,
-                                         (u32) func_80801BE0_chstoneballcontrol,
-                                         (u32) func_80105834,
-                                         (u32) _sukickball_entrypoint_0,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x800004,
-                                         (u32) func_8080367C_chstoneballcontrol,
-                                         0x0,
-                                         0x240000,
-                                         (u32) func_80801B44_chstoneballcontrol,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFFFFE,
-                                         0x0,
-                                         0x0};
-u32 D_808053A4_chstoneballcontrol[26] = {
-    0x0,        0x0,        0x3F800000, 0x1D70001,  0x3F800000, 0x1D70001,  0x3F99999A,
-    0x1D70001,  0x3F800000, 0x1D70001,  0x3F800000, 0x1D70001,  0x3F800000, 0x1D70001,
-    0x3F800000, 0x1D70001,  0x3F800000, 0x1EB0002,  0x4B189680, 0x1D70001,  0x3F800000,
-    0x1D70001,  0x40000000, 0x1D70001,  0x4B189680, 0x1D70001};
-Vec3f D_8080540C_chstoneballcontrol = {0.0f, 0.0f, 0.0f};
-u8 D_80805418_chstoneballcontrol[4] = {0xFF, 0xFF, 0xFF, 0xC8};
-u32 D_8080541C_chstoneballcontrol[3] = {0x0, 0x0, 0x0};
-s32 D_80805428_chstoneballcontrol[3] = {0x0, 0x0, 0x0};
-int D_80805434_chstoneballcontrol[19] = {0x23701B6,
-                                         0x66A000B,
-                                         (u32) &D_808053A4_chstoneballcontrol,
-                                         (u32) func_80803724_chstoneballcontrol,
-                                         (u32) func_80105834,
-                                         (u32) _sukickball_entrypoint_1,
-                                         0x0,
-                                         0x0,
-                                         0x0,
-                                         0x4,
-                                         (u32) func_808047E8_chstoneballcontrol,
-                                         0x0,
-                                         0x180000,
-                                         (u32) func_808046C4_chstoneballcontrol,
-                                         (u32) func_80107C2C,
-                                         -0x7FFFFFFD,
-                                         (u32) func_808036C0_chstoneballcontrol,
-                                         0x0,
-                                         0x0};

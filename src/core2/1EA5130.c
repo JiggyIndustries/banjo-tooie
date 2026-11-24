@@ -1,32 +1,25 @@
-// Most likely the global "current collision querier" token, set by player physics around sweeps.
-// Prop and actor collision code reads it to decide whether to fire touch callbacks.
-#include "common.h"
+#include "core2/1EA5130.h"
 
-extern s32 D_8012AE74;
-extern int D_8012AE70[];
+typedef struct {
+    s16 unk0;
+    s32 unk4;
+} Struct_8012AE70;
 
-// TU-NOTE: D_8012AE70 is the current collision querier token: an s16 mode (1 = player)
-// followed by a pointer, which D_8012AE74 aliases.
+extern Struct_8012AE70 D_8012AE70;
 
-// Sets the current collision querier.
-void func_800CB840(s32 mode, s32 querier)
-{
-    *(s16 *) (s32 *) D_8012AE70 = (s16) mode;
-    *(s32 *) ((char *) (s32 *) D_8012AE70 + 4) = querier;
+void func_800CB840(s32 arg0, s32 arg1) {
+    D_8012AE70.unk0 = arg0;
+    D_8012AE70.unk4 = arg1;
 }
 
-// Returns the mode and stores the querier pointer in *querier_out if it is not NULL.
-int func_800CB854(s32 *querier_out)
-{
-    if (querier_out != 0) {
-        *querier_out = D_8012AE74;
+s16 func_800CB854(s32* arg0) {
+    if (arg0 != NULL) {
+        *arg0 = D_8012AE70.unk4;
     }
-    return *(s16 *) D_8012AE70;
+    return D_8012AE70.unk0;
 }
 
-// Clears the current collision querier.
-int func_800CB870()
-{
-    *(s16 *) D_8012AE70 = 0;
-    D_8012AE70[1] = 0;
+void func_800CB870(void) {
+    D_8012AE70.unk0 = 0;
+    D_8012AE70.unk4 = 0;
 }

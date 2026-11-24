@@ -1,579 +1,448 @@
-// Probably per-actor floor info: a freelist of 0x2C-byte records (handle in the s16 at actor+0x8E)
-// with the floor triangle, vertex colours, packed normal and collision flags. Used to
-// tint actors by the floor colour and to play footsteps.
-#include "common.h"
+#include "core2/1EDDC40.h"
 
-extern s32 D_80136E80;
-extern s32 D_80136EB0;
-extern u8 D_80136E88[];
+extern FreeList* D_80136E80;
+extern Unk801043D8 D_80136E88;
+extern u8 D_80136E8B;
 extern s32 D_80136EAC;
-extern s32 D_80136E8B;
-// Floor-info record (0x2C bytes) from the freelist at D_80136E80.
-typedef struct {
-    u8 normal[3];
-    u8 valid;
-    s16 verts[3][3];
-    u16 height;
-    u8 colors[3][4];
-    s32 flags;
-    u8 tinted;
-} local_type;
-extern local_type *freelist_next(void *, s32 *);
-extern void ml_vec3s_clear();
-extern f32 ml_max_f(f32, f32);
-typedef struct {
-    u8 pad[0x70];
-    u32 pad0 : 29;
-    u32 unk_70 : 1;
-    u32 pad1 : 2;
-    u32 pad2 : 26;
-    u32 unk_74 : 1;
-    u32 pad3 : 5;
-    u32 pad4 : 30;
-    u32 unk_78 : 1;
-    u32 pad5 : 1;
-} Flags104780;
-extern void func_800AAD28(f32 *);
-extern void ml_vec3f_to_vec3s();
-typedef struct {
-    u8 pad_0[4];
-    s16 verts[3][3];
-    u8 pad_16[2];
-    u8 colors[3][4];
-    u32 flags;
-} LocalRecord;
-extern void ml_vec3i_assign_value(s32 *, s32, s32, s32);
-extern void ml_vec3i_copy(s32 *, s32 *);
-extern void ml_vec3f_copy(f32 *, f32 *);
-extern void ml_vec3s_to_vec3f();
-extern s32 func_800F36D4(s32 *, s32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void ml_vec3f_cross_product(f32 *, f32 *, f32 *);
-extern f32 ml_vec3f_dot_product(f32 *, f32 *);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern u8 *func_800BEF00(f32 *, f32 *, f32 *, s32);
-extern s32 func_800F1B78(f32 *, f32 *, f32, f32);
-extern void ml_translateAngleDist(f32 *, f32, f32);
-extern void func_800C696C(s32, f32, f32, s32, s32);
-extern void ml_vec3f_assign_value(s32, float, float, float);
-typedef struct {
-    s32 pad;
-    f32 pos[3];
-    u8 pad2[0x60];
-    u32 pad3 : 31;
-    u32 unk_70 : 1;
-} Actor105230;
-extern f32 D_80124420[];
-extern f32 D_8012442C[];
-extern s32 func_800D3948(void);
-extern void func_8010D640(f32 *);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-extern s32 func_80101E14(Actor105230 *, f32);
-extern s32 _fxstep_entrypoint_15(s32, s32, s32 *, s32 *, f32 *);
-extern void func_800C4B64(f32);
-extern void func_800C4B70(s32);
-extern void func_800C4B7C(s32);
-extern void func_8010D930(s32, s32, f32 *, f32 *);
-void func_8010486C();
-void func_801048E4();
-void func_80104958();
-void func_801049B4();
-void func_80104D80();
-int func_80104E24();
-int func_80105390(s32 param_0[3], s32 param_1[3]);
-int func_801053D4();
+extern u8 D_80136EB0;
 
-// Floor record pool, floor raycast, ground vertex-colour tint and floor normal/height getters.
-void func_80104350()
-{
-    D_80136E80 = freelist_new(0x2C, 8);
+f32 D_80124420[3] = {0.0f, 0.5f, -1.0f};
+s16 D_8012442C[10] = {33, 29, 30, 1, 200, 1500, 0, 0, 0, 0};
+
+void func_80104350(void) {
+	D_80136E80 = freelist_new(0x2C, 8);
 }
 
-s32 func_80104378(void)
+void func_80104378(void)
 {
     freelist_free(D_80136E80);
-    D_80136E80 = 0;
+    D_80136E80 = NULL;
 }
 
 void func_801043A0()
 {
-    if (D_80136E80 != 0) {
-        D_80136E80 = freelist_defrag(D_80136E80);
+    if(D_80136E80)
+    {
+       D_80136E80 = freelist_defrag(D_80136E80);
     }
 }
 
-// Returns the actor's floor-info record, or 0 if it has none.
-s32 func_801043D8(param_0)
-u8 *param_0;
+Unk801043D8* func_801043D8(Actor* actor)
 {
-    s16 handle;
-
-    handle = *(s16 *) (param_0 + 0x8E);
-    if (handle == 0) {
-        return 0;
+    if (actor->unk8E == 0) {
+        return NULL;
     }
-    return freelist_at((int) D_80136E80, handle);
+    return freelist_at(D_80136E80, actor->unk8E);
 }
 
-// Like func_801043D8, but returns a zeroed dummy record when the actor has none.
-int func_80104410(param_0)
-Actor *param_0;
+Unk801043D8* func_80104410(Actor* actor)
 {
-    s16 handle = *(s16 *) ((char *) param_0 + 0x8E);
-    if (handle == 0) {
-        *(u8 *) &D_80136E8B = 0;
+    if (actor->unk8E == 0) {
+        D_80136E8B = 0;
         D_80136EAC = 0;
-        *(u8 *) &D_80136EB0 = 0;
-        return (int) &D_80136E88;
+        D_80136EB0 = 0;
+        return &D_80136E88;
     }
-    return freelist_at((u8 *) D_80136E80, handle);
+    return freelist_at(D_80136E80, actor->unk8E);
 }
 
-// Allocates and initialises a floor-info record for the actor.
-void func_80104460(u8 *param_0)
+void func_80104460(Actor* actor)
 {
-    s32 handle = 0;
-    local_type *record;
+    s32 index;
+    Unk801043D8* entry;
     s32 i;
     s32 j;
 
-    record = freelist_next((u8 *) &D_80136E80, &handle);
-    *(u16 *) (param_0 + 0x8E) = handle;
-    record->valid = 0;
-    record->flags = 0;
-    record->tinted = 0;
+    index = 0;
+    entry = freelist_next(&D_80136E80, &index);
+    actor->unk8E = index;
+    entry->unk3 = 0;
+    entry->unk24 = 0;
+    entry->unk28 = 0;
     for (i = 0; i < 3; i++) {
-        ml_vec3s_clear(record->verts[i]);
+        ml_vec3s_clear(entry->unk4[i]);
         for (j = 0; j < 4; j++) {
-            record->colors[i][j] = 0xFF;
+            entry->unk18[i][j] = 0xFF;
         }
     }
 }
 
-void func_80104504(u8 *param_0)
+void func_80104504(Actor* actor)
 {
-    s16 handle;
-
-    handle = *(s16 *) ((s8 *) param_0 + 0x8E);
-    if (handle != 0) {
-        freelist_erase(D_80136E80, handle, param_0);
-        *(s16 *) ((s8 *) param_0 + 0x8E) = 0;
+    if (actor->unk8E != 0) {
+        freelist_erase(D_80136E80, actor->unk8E);
+        actor->unk8E = 0;
     }
 }
 
-// Returns whether the actor has a valid floor-info record.
-int func_80104544()
+int func_80104544(Actor* actor)
 {
-    s32 record;
-    record = func_801043D8();
-    return record && ((u8 *) record)[3] != 0;
+    Unk801043D8* entry;
+
+    entry = func_801043D8(actor);
+    return entry != NULL && entry->unk3 != 0;
 }
 
-// Marks the actor's floor-info record invalid.
-void func_80104580()
+void func_80104580(Actor* actor)
 {
-    s32 record;
-    record = func_801043D8();
-    if (record != 0) {
-        *(u8 *) (record + 3) = 0;
+    Unk801043D8* entry;
+
+    entry = func_801043D8(actor);
+    if (entry != NULL) {
+        entry->unk3 = 0;
     }
 }
 
-// Stores the hit triangle in the actor's record and sets the actor colour once.
-void func_801045AC(s32 param_0, s32 param_1, u8 *param_2, s32 param_3)
+void func_801045AC(Actor* actor, f32* normal, f32* pos, s32 flags)
 {
-    s32 _pad;
+    Unk801043D8* entry;
+    s32 color[3];
+    s32 clamped[3];
 
-    f32 raw_tint[3];
-    f32 tint[3];
-    u8 *record;
-
-    record = func_80104410();
-    func_80104958(record);
-    func_800AAAE0(record + 0x18);
-    func_8010486C(record, param_1);
-    *(s16 *) ((s8 *) record + 0x16) = (s16) (s32) *(f32 *) ((s8 *) param_2 + 4);
-    *(s8 *) ((s8 *) record + 3) = 1;
-    *(s32 *) ((s8 *) record + 0x24) = param_3;
-    if (*(u8 *) ((s8 *) record + 0x28) == 0) {
-        func_801049B4(record, param_2, raw_tint);
-        func_80104D80(raw_tint, 0x28);
-        func_80104E24(raw_tint, tint);
-        _subaddiefade_entrypoint_11(param_0, tint);
-        *(u8 *) ((s8 *) record + 0x28) = 1U;
+    entry = func_80104410(actor);
+    func_80104958(entry);
+    func_800AAAE0(entry->unk18);
+    func_8010486C(entry, normal);
+    entry->unk16 = pos[1];
+    entry->unk3 = 1;
+    entry->unk24 = flags;
+    if (entry->unk28 == 0) {
+        func_801049B4(entry, pos, color);
+        func_80104D80(color, 0x28);
+        func_80104E24(color, clamped);
+        _subaddiefade_entrypoint_11(actor, clamped);
+        entry->unk28 = 1;
     }
 }
 
-// Outputs floor position, height above it and tilt; returns 0 if there is no usable floor.
-s32 func_80104668(s32 param_0, u8 *param_1, u8 *param_2, u8 *param_3, f32 *param_4)
+s32 func_80104668(Actor* actor, f32* pos, f32* dst, f32* rot, f32* dist)
 {
-    u8 *record;
+    Unk801043D8* entry;
     f32 normal[3];
 
-    if (func_80104544() == 0) {
-        return 0;
+    if (!func_80104544(actor)) {
+        return FALSE;
     }
-    record = func_801043D8(param_0);
-    if (*(s32 *) ((s8 *) record + 0x24) & 0x8000) {
-        return 0;
+    entry = func_801043D8(actor);
+    if (entry->unk24 & 0x8000) {
+        return FALSE;
     }
-    ml_vec3f_copy(param_2, param_1);
-    *(f32 *) ((s8 *) param_2 + 4) = (f32) *(s16 *) ((s8 *) record + 0x16);
-    *param_4 = ml_max_f(0.0f, *(f32 *) ((s8 *) param_1 + 4) - *(f32 *) ((s8 *) param_2 + 4));
-    func_801048E4(record, normal);
-    func_800F1988(normal, param_3, param_3 + 4);
-    *(f32 *) ((s8 *) param_3 + 8) = 0.0f;
-    return 1;
+    ml_vec3f_copy(dst, pos);
+    dst[1] = entry->unk16;
+    *dist = ml_max_f(0.0f, pos[1] - dst[1]);
+    func_801048E4(entry, normal);
+    func_800F1988(normal, rot, rot + 1);
+    rot[2] = 0.0f;
+    return TRUE;
 }
 
-// Returns the floor height; optionally outputs the floor normal.
-f32 func_8010473C(s32 param_0, s32 param_1)
+f32 func_8010473C(Actor* actor, f32* normal)
 {
-    s16 *record;
+    Unk801043D8* entry;
 
-    record = func_801043D8(param_0);
-    if (param_1 != 0) {
-        func_801048E4(record, param_1);
+    entry = func_801043D8(actor);
+    if (normal != NULL) {
+        func_801048E4(entry, normal);
     }
-    return (f32) record[0x16 / sizeof(s16)];
+    return entry->unk16;
 }
 
-// Smooths the actor colour at +0x98 towards the current floor tint: (3 * old + new) / 4.
-void func_80104780(u8 *param_0)
+void func_80104780(Actor* actor)
 {
-    u8 *record;
-    s32 raw_tint[3];
-    s32 tint[3];
+    Unk801043D8* entry;
+    s32 color[3];
+    s32 clamped[3];
     s32 i;
-    record = func_801043D8();
-    if (((Flags104780 *) param_0)->unk_78 && !((Flags104780 *) param_0)->unk_74 && record[3]) {
-        func_801049B4(record, (f32 *) (param_0 + 4), raw_tint);
-        func_80104D80(raw_tint, 40);
-        func_80104E24(raw_tint, tint);
-        if (((Flags104780 *) param_0)->unk_70 && !(*(u32 *) (record + 0x24) & 0x04200000)) {
-            func_80105390(tint, tint);
+
+    entry = func_801043D8(actor);
+    if (actor->unk78_1 && !actor->unk74_5 && entry->unk3) {
+        func_801049B4(entry, actor->position, color);
+        func_80104D80(color, 0x28);
+        func_80104E24(color, clamped);
+        if (actor->unk70_2 && !(entry->unk24 & 0x4200000)) {
+            func_80105390(clamped, clamped);
         }
         for (i = 0; i < 3; i++) {
-            param_0[0x98 + i] = (param_0[0x98 + i] * 3 + tint[i]) >> 2;
+            (&actor->unk98)[i] = ((&actor->unk98)[i] * 3 + clamped[i]) >> 2;
         }
     }
 }
 
-// Packs a unit normal into the record as signed bytes (x127).
-void func_8010486C(record, normal) u8 *record;
-f32 *normal;
+void func_8010486C(Unk801043D8* entry, f32* normal)
 {
     s32 i;
+
     for (i = 0; i < 3; i++) {
-        record[i] = (s8) (normal[i] * 127.0f);
+        entry->unk0[i] = normal[i] * 127.0f;
     }
 }
 
-// Unpacks the record's normal back to floats (/127).
-void func_801048E4(record, normal) s8 *record;
-f32 *normal;
+void func_801048E4(Unk801043D8* entry, f32* normal)
 {
     s32 i;
-    f32 scale = 0.007874015f;
+
     for (i = 0; i < 3; i++) {
-        normal[i] = (f32) record[i] * scale;
+        normal[i] = entry->unk0[i] * 0.007874015f;
     }
 }
 
-// Stores the three floor vertices from func_800AAD28 in the record.
-void func_80104958(record) void *record;
+void func_80104958(Unk801043D8* entry)
 {
-    f32 verts[3][3];
-    s16 *dst;
+    f32 mtx[3][3];
     s32 i;
-    func_800AAD28(&verts[0][0]);
-    dst = (s16 *) ((u8 *) record + 4);
+
+    func_800AAD28(mtx);
     for (i = 0; i < 3; i++) {
-        ml_vec3f_to_vec3s(dst, verts[i]);
-        dst += 3;
+        ml_vec3f_to_vec3s(entry->unk4[i], mtx[i]);
     }
 }
 
-// Interpolates the triangle's vertex colours at pos (written to out_color).
-// Returns white if flag 0x200000 is set; greys the result if 0x4000000 is set.
-void func_801049B4(record, pos, out_color) LocalRecord *record;
-f32 *pos;
-s32 *out_color;
+void func_801049B4(Unk801043D8* entry, f32* pos, s32* color)
 {
-    f32 pos_copy[3];
-    f32 v0_to_pos[3];
-    f32 seg[3];
+    f32 point[3];
+    f32 diff[3];
+    f32 spFC[3];
     f32 denom;
-    s32 i;
     f32 t;
-    s32 j;
-    f32 perp[3];
-    f32 v1_to_v0[3];
-    f32 edge_pt[3];
-    s32 vert_col[3][3];
     f32 ratio;
-    f32 vert[3][3];
-    f32 normal[3];
-    f32 v0_to_v1[3];
-    f32 v0_to_v2[3];
-    f32 v1_to_v2[3];
-    // Matching: unused local needed for the match.
-    s32 unk_0;
-    if ((record->flags & 0x200000)) {
-        ml_vec3i_assign_value(out_color, 255, 255, 255);
-        return;
-    }
-    ml_vec3f_copy(pos_copy, pos);
-    for (i = 0; i < 3; i++) {
-        ml_vec3s_to_vec3f(vert[i], record->verts[i]);
-        for (j = 0; j < 3; j++) {
-            vert_col[i][j] = record->colors[i][j];
-        }
-    }
-    // All three vertex colours equal: no interpolation needed.
-    if (func_800F36D4(vert_col[0], vert_col[1]) && func_800F36D4(vert_col[0], vert_col[2])) {
-        ml_vec3i_copy(out_color, vert_col[0]);
-        return;
-    }
-    ml_getdiff_vec3f(v0_to_pos, pos_copy, vert[0]);
-    ml_getdiff_vec3f(v1_to_v0, vert[0], vert[1]);
-    ml_getdiff_vec3f(v0_to_v1, vert[1], vert[0]);
-    ml_getdiff_vec3f(v0_to_v2, vert[2], vert[0]);
-    ml_getdiff_vec3f(v1_to_v2, vert[2], vert[1]);
-    ml_vec3f_cross_product(normal, v0_to_v1, v0_to_v2);
-    ml_vec3f_cross_product(perp, v1_to_v2, normal);
-    denom = ml_vec3f_dot_product(v0_to_pos, perp);
-    if (denom == 0.0f)
-        denom = 0.1f;
-    t = -ml_vec3f_dot_product(v1_to_v0, perp) / denom;
-    ml_vec3f_assign_value(edge_pt, vert[0][0] + v0_to_pos[0] * t, 0,
-                  vert[0][2] + v0_to_pos[2] * t);
-    ml_getdiff_vec3f(seg, edge_pt, vert[1]);
-    t = ml_vec3f_magnitude(seg);
-    ratio = t / (ml_vec3f_magnitude(perp) + 0.01f);
-    for (i = 0; i < 3; i++)
-        out_color[i] =
-            vert_col[1][i] + (vert_col[2][i] - vert_col[1][i]) * ratio;
-    ml_getdiff_vec3f(seg, edge_pt, vert[0]);
-    t = ml_vec3f_magnitude(v0_to_pos);
-    ratio = 1.0f - t / (ml_vec3f_magnitude(seg) + 0.01f);
-    for (i = 0; i != 3; i++)
-        out_color[i] =
-            out_color[i] + (vert_col[0][i] - out_color[i]) * ratio;
-    if (record->flags & 0x4000000)
-        func_80105390(out_color, out_color);
-}
-
-// Brightens the colour towards white by amount/256.
-void func_80104D80(colors, amount) s32 *colors;
-s32 amount;
-{
-    f32 scale = 1.0f - amount * 0.00390625f;
+    s32 j;
+    f32 spE0[3];
+    f32 spD4[3];
+    f32 spC8[3];
+    s32 colors[3][3];
     s32 i;
+    f32 verts[3][3];
+    f32 n[3];
+    f32 e1[3];
+    f32 e2[3];
+    f32 e3[3];
+
+    if (entry->unk24 & 0x200000) {
+        ml_vec3i_assign_value(color, 0xFF, 0xFF, 0xFF);
+        return;
+    }
+    ml_vec3f_copy(point, pos);
     for (i = 0; i < 3; i++) {
-        colors[i] = colors[i] * scale + amount;
+        ml_vec3s_to_vec3f(verts[i], entry->unk4[i]);
+        for (j = 0; j < 3; j++) {
+            colors[i][j] = entry->unk18[i][j];
+        }
+    }
+    if (func_800F36D4(colors[0], colors[1]) && func_800F36D4(colors[0], colors[2])) {
+        ml_vec3i_copy(color, colors[0]);
+        return;
+    }
+    ml_getdiff_vec3f(diff, point, verts[0]);
+    ml_getdiff_vec3f(spD4, verts[0], verts[1]);
+    ml_getdiff_vec3f(e1, verts[1], verts[0]);
+    ml_getdiff_vec3f(e2, verts[2], verts[0]);
+    ml_getdiff_vec3f(e3, verts[2], verts[1]);
+    ml_vec3f_cross_product(n, e1, e2);
+    ml_vec3f_cross_product(spE0, e3, n);
+    denom = ml_vec3f_dot_product(diff, spE0);
+    if (denom == 0.0f) {
+        denom = 0.1f;
+    }
+    t = -ml_vec3f_dot_product(spD4, spE0) / denom;
+    ml_vec3f_assign_value(spC8, verts[0][0] + diff[0] * t, 0, verts[0][2] + diff[2] * t);
+    ml_getdiff_vec3f(spFC, spC8, verts[1]);
+    ratio = ml_vec3f_magnitude(spFC) / (ml_vec3f_magnitude(spE0) + 0.01f);
+    for (i = 0; i < 3; i++) {
+        color[i] = colors[1][i] + (colors[2][i] - colors[1][i]) * ratio;
+    }
+    ml_getdiff_vec3f(spFC, spC8, verts[0]);
+    ratio = 1.0f - ml_vec3f_magnitude(diff) / (ml_vec3f_magnitude(spFC) + 0.01f);
+    for (i = 0; i < 3; i++) {
+        color[i] = color[i] + (colors[0][i] - color[i]) * ratio;
+    }
+    if (entry->unk24 & 0x4000000) {
+        func_80105390(color, color);
     }
 }
 
-// Clamps three colour components to 0..255.
-int func_80104E24(src, dst)
-s32 *src;
-s32 *dst;
+void func_80104D80(s32* color, s32 amount)
 {
-    s32 loaded;
-    // Matching: the odd loop setup and the extra temporary are needed for the match.
-    s32 offset;
-    s32 value;
-    value = 0;
-    for (offset = value; offset < 0xC; offset = offset - -4) {
-        loaded = (value = *((s32 *) (((u8 *) src) + offset)));
-        if (loaded < 0) {
-            *((s32 *) (((u8 *) dst) + offset)) = 0;
-        } else if (0x100 <= value) {
-            *((s32 *) (((u8 *) dst) + offset)) = 0xFF;
+    f32 scale;
+    s32 i;
+
+    scale = 1.0f - amount * 0.00390625f;
+    for (i = 0; i < 3; i++) {
+        color[i] = color[i] * scale + amount;
+    }
+}
+
+void func_80104E24(s32* src, s32* dst)
+{
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        if (src[i] < 0) {
+            dst[i] = 0;
+        } else if (src[i] > 0xFF) {
+            dst[i] = 0xFF;
         } else {
-            *((s32 *) (((u8 *) dst) + offset)) = value;
+            dst[i] = src[i];
         }
     }
 }
 
-// Raycasts down to the floor and tints the actor from it; white on a miss.
-// hit_pos starts as the ray end point and receives the hit position.
-s32 func_80104E78(u8 *param_0)
+s32 func_80104E78(Actor* actor)
 {
-    f32 hit_pos[3];
-    f32 ray_start[3];
+    f32 to[3];
+    f32 from[3];
     f32 normal[3];
-    u8 *hit;
-    ml_vec3f_copy(hit_pos, (f32 *) (param_0 + 4));
-    ml_vec3f_copy(ray_start, (f32 *) (param_0 + 4));
-    hit_pos[1] -= 300.0f;
-    ray_start[1] += 100.0f;
-    hit = func_800BEF00(ray_start, hit_pos, normal, *(s32 *) (param_0 + 0x14));
+    s32* hit;
+
+    ml_vec3f_copy(to, actor->position);
+    ml_vec3f_copy(from, actor->position);
+    to[1] -= 300.0f;
+    from[1] += 100.0f;
+    hit = (s32*)func_800BEF00(from, to, normal, actor->unk14);
     if (hit) {
-        func_801045AC(param_0, normal, hit_pos, *(s32 *) (hit + 8));
-        return 1;
+        func_801045AC(actor, normal, to, hit[2]);
+        return TRUE;
     }
-    _subaddiefade_entrypoint_12(param_0, 255, 255, 255);
-    return 0;
+    _subaddiefade_entrypoint_12(actor, 0xFF, 0xFF, 0xFF);
+    return FALSE;
 }
 
-// Like func_80104E78, but only when update_tint is set; with snap_to_floor it also
-// moves the actor to the floor height.
-void func_80104F2C(u8 *param_0, s32 update_tint, s32 snap_to_floor)
+void func_80104F2C(Actor* actor, s32 color, s32 snap)
 {
-    f32 hit_pos[3];
-    f32 ray_start[3];
+    f32 to[3];
+    f32 from[3];
     f32 normal[3];
-    u8 *hit;
-    f32 unk_0[3];
-    if (update_tint || snap_to_floor) {
-        ml_vec3f_copy(hit_pos, (f32 *) (param_0 + 4));
-        ml_vec3f_copy(ray_start, (f32 *) (param_0 + 4));
-        hit_pos[1] -= 300.0f;
-        ray_start[1] += 100.0f;
-        hit = func_800BEF00(ray_start, hit_pos, normal, *(s32 *) (param_0 + 0x14));
-        if (hit) {
-            if (update_tint)
-                func_801045AC(param_0, normal, hit_pos, *(s32 *) (hit + 8));
+    s32* hit;
+    f32 rot[3];
 
-if (snap_to_floor) {
-    *(f32 *) (param_0 + 8) = hit_pos[1];
-    if (func_800F1B78(unk_0, normal, *(f32 *) (param_0 + 0x48), 1.0f)) {
-        *(f32 *) (param_0 + 0x44) = unk_0[0];
-        *(f32 *) (param_0 + 0x4C) = unk_0[2];
+    if (color || snap) {
+        ml_vec3f_copy(to, actor->position);
+        ml_vec3f_copy(from, actor->position);
+        to[1] -= 300.0f;
+        from[1] += 100.0f;
+        hit = (s32*)func_800BEF00(from, to, normal, actor->unk14);
+        if (hit) {
+            if (color) {
+                func_801045AC(actor, normal, to, hit[2]);
+            }
+            if (snap) {
+                actor->position[1] = to[1];
+                if (func_800F1B78(rot, normal, actor->rotation[1], 1.0f)) {
+                    actor->rotation[0] = rot[0];
+                    actor->rotation[2] = rot[2];
+                }
+            }
+        }
     }
 }
 
-}
-}
-}
-
-// Variant that probes along the actor's heading (+-80 units) instead of straight down.
-s32 func_80105010(u8 *param_0)
+s32 func_80105010(Actor* actor)
 {
-    u8 *record;
+    Unk801043D8* entry;
     f32 front[3];
     f32 back[3];
     f32 normal[3];
-    u8 *hit;
-    s32 raw_tint[3];
-    s32 tint[3];
-    record = func_80104410();
-    ml_vec3f_copy(front, (f32 *) (param_0 + 4));
-    ml_vec3f_copy(back, (f32 *) (param_0 + 4));
-    ml_translateAngleDist(front, *(f32 *) (param_0 + 0x48), 80.0f);
-    ml_translateAngleDist(back, *(f32 *) (param_0 + 0x48), -80.0f);
-    hit = func_800BEF00(front, back, normal, *(s32 *) (param_0 + 0x14));
+    s32* hit;
+    s32 color[3];
+    s32 clamped[3];
+
+    entry = func_80104410(actor);
+    ml_vec3f_copy(front, actor->position);
+    ml_vec3f_copy(back, actor->position);
+    ml_translateAngleDist(front, actor->rotation[1], 80.0f);
+    ml_translateAngleDist(back, actor->rotation[1], -80.0f);
+    hit = (s32*)func_800BEF00(front, back, normal, actor->unk14);
     if (hit) {
-        func_80104958(record);
-        func_800AAAE0(record + 0x18);
-        func_8010486C(record, normal);
-        *(s16 *) (record + 0x16) = back[1];
-        record[3] = 1;
-        *(s32 *) (record + 0x24) = *(s32 *) (hit + 8);
-        func_801049B4(record, back, raw_tint);
-        func_80104D80(raw_tint, 40);
-        func_80104E24(raw_tint, tint);
-        _subaddiefade_entrypoint_11(param_0, tint);
-        record[0x28] = 1;
-        return 1;
+        func_80104958(entry);
+        func_800AAAE0(entry->unk18);
+        func_8010486C(entry, normal);
+        entry->unk16 = back[1];
+        entry->unk3 = 1;
+        entry->unk24 = hit[2];
+        func_801049B4(entry, back, color);
+        func_80104D80(color, 0x28);
+        func_80104E24(color, clamped);
+        _subaddiefade_entrypoint_11(actor, clamped);
+        entry->unk28 = 1;
+        return TRUE;
     }
-    _subaddiefade_entrypoint_12(param_0, 255, 255, 255);
-    return 0;
+    _subaddiefade_entrypoint_12(actor, 0xFF, 0xFF, 0xFF);
+    return FALSE;
 }
 
-void func_80105138(s32 param_0, s32 param_1, f32 param_2, f32 param_3, s32 param_4)
+s32 func_80105138(Actor* actor, f32* pos, f32 arg2, f32 arg3, f32* arg4)
 {
-    s32 pos;
-    if (param_1 != 0) {
-        // Matching: `| 0` needed for the match.
-        pos = param_1 | 0;
-    } else {
-        pos = param_0 + 4;
-    }
-    func_800C696C(pos, param_2, param_3, *(s32 *) (param_0 + 0x14), param_4);
+    return func_800C696C((pos != NULL) ? pos : actor->position, arg2, arg3, actor->unk14, arg4);
 }
 
-// Returns the floor collision flags, or 0 if the actor has no floor record.
-s32 func_8010518C(actor)
-ALLink *actor;
+s32 func_8010518C(Actor* actor)
 {
     if (!func_80104544(actor)) {
         return 0;
     }
-    return *(s32 *) ((char *) func_801043D8(actor) + 0x24);
+    return func_801043D8(actor)->unk24;
 }
 
-// Outputs the floor normal; (0, 1, 0) and 0 if there is no record.
-int func_801051C8(s32 param_0, s32 param_1)
+s32 func_801051C8(Actor* actor, f32* normal)
 {
-    if (!func_80104544()) {
-        ml_vec3f_assign_value(param_1, 0.0f, 1.0f, 0.0f);
-        return 0;
+    if (!func_80104544(actor)) {
+        ml_vec3f_assign_value(normal, 0.0f, 1.0f, 0.0f);
+        return FALSE;
     }
-    func_801048E4(func_801043D8(param_0), param_1);
-    return 1;
+    func_801048E4(func_801043D8(actor), normal);
+    return TRUE;
 }
 
-// Anim-frame-triggered footstep sfx chosen by floor material.
-// Plays a footstep sfx when the animation is at a frame of the -1.0 terminated list
-// (default D_80124420). Only within 1500 units of the player.
-s32 func_80105230(Actor105230 *actor, f32 *frames)
+s32 func_80105230(Actor* actor, f32* heights)
 {
-    // Matching: unused local needed for the match.
-    s32 unk_0;
-    f32 player_pos[3];
-    s32 index;
-    s32 unk_1, unk_2;
-    f32 unk_3;
-    f32 *frame;
-    // Matching: the one-element array is needed for the match.
-    f32 *actor_pos[1];
-    index = 0;
-    if (func_800D3948())
-        return 0;
-    func_8010D640(player_pos);
-    actor_pos[0] = actor->pos;
-    if (2.25e+06f <= ml_vec3f_distance_sq(player_pos, actor_pos[0]))
-        return 0;
-    frame = frames ? frames : D_80124420;
-    for (; *frame != -1.0f; frame++, index++) {
-        if (func_80101E14(actor, *frame)) {
-            if (_fxstep_entrypoint_15(func_801053D4(actor), index & 1, &unk_1, &unk_2,
-                                      &unk_3)) {
-                func_800C4B64(unk_3);
-                func_800C4B70(unk_2);
-                func_800C4B7C(unk_1);
-                func_8010D930(2, actor->unk_70, actor_pos[0], D_8012442C);
+    s32 i;
+    f32 playerPos[3];
+    f32* height;
+    s32 sp50;
+    s32 sp4C;
+    f32 sp48;
+
+    i = 0;
+    if (func_800D3948()) {
+        return FALSE;
+    }
+    func_8010D640(playerPos);
+    if (ml_vec3f_distance_sq(playerPos, actor->position) >= 2250000.0f) {
+        return FALSE;
+    }
+    height = (heights != NULL) ? heights : D_80124420;
+    while (*height != -1.0f) {
+        if (func_80101E14(actor, *height)) {
+            if (_fxstep_entrypoint_15(func_801053D4(actor), i & 1, &sp50, &sp4C, &sp48)) {
+                func_800C4B64(sp48);
+                func_800C4B70(sp4C);
+                func_800C4B7C(sp50);
+                func_8010D930(2, actor->unk70_0, actor->position, D_8012442C);
             }
-
-return 1;
-}
-}
-return 0;
-}
-
-// Sets all three components of dst to the average of src (grey).
-int func_80105390(s32 dst[3], s32 src[3])
-{
-    dst[2] = (dst[1] = (dst[0] = ((src[0] + src[1]) + src[2]) / 3.0f));
-}
-
-// Returns the material of the floor under the actor (1 if unknown).
-int func_801053D4()
-{
-    s32 flags;
-    s32 material;
-    flags = func_8010518C();
-    // Matching: `| 0` needed for the match.
-    material = func_800C84B0(flags | 0);
-    if (material == 0) {
-        material = 1;
+            return TRUE;
+        }
+        height++;
+        i++;
     }
-    return material;
+    return FALSE;
 }
 
-// TU-NOTE: the .data of this file is defined here in C; values come from the ROM.
-f32 D_80124420[3] ={0.0f, 0.5f, -1.0f};
-f32 D_8012442C[5] = {3.030612e-39f, 2.755066e-39f, 1.8369201e-38f, 0.0f, 0.0f};
+void func_80105390(s32* dst, s32* src)
+{
+    s32 gray;
+
+    gray = (src[0] + src[1] + src[2]) / 3.0f;
+    dst[0] = gray;
+    dst[1] = gray;
+    dst[2] = gray;
+}
+
+s32 func_801053D4(Actor* actor)
+{
+    s32 id;
+
+    id = func_800C84B0(func_8010518C(actor));
+    if (id == 0) {
+        id = 1;
+    }
+    return id;
+}

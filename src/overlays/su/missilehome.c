@@ -1,144 +1,107 @@
-// Homing-missile steering: tracks a linked actor or a searched player and turns the velocity
-// toward it each frame, instantly or limited by a turn rate.
-#include "common.h"
+#include "su/missilehome.h"
 
-extern f32 ml_vec3f_magnitude();
-extern void ml_vec3f_set_length(f32 *, f32);
-extern f32 time_getDelta(void);
-extern void ml_vec3f_add(f32 *, f32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-// Homing state of a projectile. The layout is shared with MissileS.
-typedef struct {
-    u8 pad_0;
-    s8 target_player;
-    u8 pad_2[2];
-    f32 turn_rate;
-    u8 track_actor;
-    u8 track_player;
-    u8 turn_mode;
-    u8 pad_B;
-    u8 link[1];
-} MissileHomeTarget;
-extern Actor *_subaddielink_entrypoint_4(void *);
-typedef struct {
-    s8 player_index;
-    s8 target_player;
-    s8 pad_2[2];
-    f32 turn_rate;
-    s8 track_actor;
-    s8 track_player;
-    s8 turn_mode;
-    s8 pad_B;
-    u8 link[4];
-} MissileS;
-extern void _subaddielink_entrypoint_0();
-
-void sumissilehome_entrypoint_0(s32 projectile, MissileS *homing)
+void sumissilehome_entrypoint_0(Actor* arg0, MissileHome* arg1)
 {
-    homing->track_actor = 0;
-    homing->track_player = 0;
-    homing->player_index = -1;
-    homing->target_player = -1;
-    homing->turn_rate = 6000.0f;
-    homing->turn_mode = 2;
-    _subaddielink_entrypoint_0(homing->link, homing);
+    arg1->unk8 = FALSE;
+    arg1->unk9 = FALSE;
+    arg1->unk0 = -1;
+    arg1->unk1 = -1;
+    arg1->unk4 = 6000.0f;
+    arg1->unkA = 2;
+    _subaddielink_entrypoint_0(arg1->unkC);
 }
 
-// Starts tracking an actor.
-void sumissilehome_entrypoint_1(s32 projectile, u8 *homing, unsigned long unk_2)
+void sumissilehome_entrypoint_1(Actor* arg0, MissileHome* arg1, s32 arg2)
 {
-    *(u8 *) (homing + 8) = 1;
-    *(s16 *) (homing + 2) = unk_2;
+    arg1->unk8 = TRUE;
+    arg1->unk2 = arg2;
 }
 
-// Limits the turn per frame to turn_rate.
-void sumissilehome_entrypoint_2(void *projectile, void *homing, float turn_rate)
+void sumissilehome_entrypoint_2(Actor* arg0, MissileHome* arg1, f32 arg2)
 {
-    *(u8 *) ((char *) homing + 0xA) = 1;
-    *(f32 *) ((char *) homing + 4) = turn_rate;
+    arg1->unkA = 1;
+    arg1->unk4 = arg2;
 }
 
-// Sets the player index used for the target search.
-s32 sumissilehome_entrypoint_3(s32 projectile, u8 *homing, s32 player_index)
+void sumissilehome_entrypoint_3(Actor* arg0, MissileHome* arg1, s32 arg2)
 {
-    homing[0] = player_index;
+    arg1->unk0 = arg2;
 }
 
-// Enables or disables tracking a player.
-void sumissilehome_entrypoint_4(s32 projectile, s32 *homing, unsigned long enable)
+void sumissilehome_entrypoint_4(Actor* arg0, MissileHome* arg1, s32 arg2)
 {
-    *(u8 *) ((s8 *) homing + 9) = enable;
+    arg1->unk9 = arg2;
 }
 
-// Per-frame target search (actor via link, or player in range).
-void sumissilehome_entrypoint_5(s32 projectile, u8 *homing, s32 unk_2, s32 unk_3)
+void sumissilehome_entrypoint_5(Actor* arg0, MissileHome* arg1, f32 arg2, f32 arg3)
 {
-    s32 found_player;
-    s32 found_actor;
+    s32 player = -1;
+    Unk80132ED0* marker;
 
-    found_player = -1;
-    if ((homing[8] != 0) || (homing[9] != 0)) {
-        if (homing[8] != 0) {
-            found_actor = func_8010A01C(projectile + 4, projectile + 0x28, unk_2, unk_3,
-                                        *(s16 *) ((char *) homing + 2));
-            _subaddielink_entrypoint_1(&homing[0xc], found_actor);
-            if (_subaddielink_entrypoint_4(&homing[0xc]) == 0) {
-                homing[8] = 0;
+    if (arg1->unk8 || arg1->unk9) {
+        if (arg1->unk8) {
+            marker = func_8010A01C(arg0->position, (f32*)&arg0->actorData[4], arg2, arg3, arg1->unk2);
+            _subaddielink_entrypoint_1(arg1->unkC, (s32)marker);
+            if (!_subaddielink_entrypoint_4(arg1->unkC)) {
+                arg1->unk8 = FALSE;
             }
         }
-        if (homing[9] != 0) {
-            if ((homing[8] == 0) && (func_800EA068(0x4000) != 0)) {
-                found_player =
-                    func_8010D490(projectile + 4, projectile + 0x28, unk_2, unk_3, (s8) homing[0]);
+        if (arg1->unk9) {
+            if (!arg1->unk8) {
+                if (func_800EA068(0x4000)) {
+                    player = func_8010D490(arg0->position, (f32*)&arg0->actorData[4], arg2, arg3, arg1->unk0);
+                }
             }
-            homing[1] = found_player;
+            arg1->unk1 = player;
         }
     }
 }
 
-// Turns the velocity toward the target at once, keeping its speed.
-void func_80800178_sumissilehome(u8 *projectile, s32 target_pos)
+void func_80800178_sumissilehome(Actor* arg0, f32* target)
 {
-    f32 speed = ml_vec3f_magnitude((f32 *) (projectile + 0x28));
-    ml_getdiff_vec3f((f32 *) (projectile + 0x28), target_pos, projectile + 4);
-    ml_vec3f_set_length((f32 *) (projectile + 0x28), speed);
-}
-
-// Turns the velocity toward the target by at most turn_rate per frame, keeping its speed.
-void func_808001C8_sumissilehome(Actor *projectile, f32 *target_pos, f32 turn_rate)
-{
-    f32 steer[3];
     f32 speed;
-    speed = ml_vec3f_magnitude((f32 *) &projectile->actorData[4]);
-    ml_getdiff_vec3f(steer, target_pos, projectile->position);
-    ml_vec3f_set_length(steer, time_getDelta() * turn_rate);
-    ml_vec3f_add((f32 *) &projectile->actorData[4], steer);
-    ml_vec3f_set_length((f32 *) &projectile->actorData[4], speed);
+
+    speed = ml_vec3f_magnitude((f32*)&arg0->actorData[4]);
+    ml_getdiff_vec3f((f32*)&arg0->actorData[4], target, arg0->position);
+    ml_vec3f_set_length((f32*)&arg0->actorData[4], speed);
 }
 
-// Steers the projectile toward its target, instantly or turn-rate limited.
-void sumissilehome_entrypoint_6(Actor *projectile, MissileHomeTarget *homing)
+void func_808001C8_sumissilehome(Actor* arg0, f32* target, f32 arg2)
 {
-    f32 target_pos[3];
-    Actor *target;
+    f32 diff[3];
+    f32 speed;
 
-    if (homing->track_actor) {
-        target = _subaddielink_entrypoint_4(homing->link);
-        if (target == NULL) {
-            homing->track_actor = 0;
+    speed = ml_vec3f_magnitude((f32*)&arg0->actorData[4]);
+    ml_getdiff_vec3f(diff, target, arg0->position);
+    ml_vec3f_set_length(diff, time_getDelta() * arg2);
+    ml_vec3f_add((f32*)&arg0->actorData[4], diff);
+    ml_vec3f_set_length((f32*)&arg0->actorData[4], speed);
+}
+
+void sumissilehome_entrypoint_6(Actor* arg0, MissileHome* arg1)
+{
+    f32 target[3];
+    Actor* linked;
+
+    if (arg1->unk8) {
+        linked = (Actor*)_subaddielink_entrypoint_4(arg1->unkC);
+        if (linked == NULL) {
+            arg1->unk8 = FALSE;
             return;
         }
-        func_8010A2FC(target, target_pos, projectile->position);
-    } else {
-        if (!homing->track_player || homing->target_player < 0)
+        func_8010A2FC(linked, target, arg0->position);
+    } else if (arg1->unk9) {
+        if (arg1->unk1 < 0) {
             return;
-        character_getCoords(homing->target_player, target_pos);
-        target_pos[1] += 60.0f;
+        }
+        character_getCoords(arg1->unk1, target);
+        target[1] += 60.0f;
+    } else {
+        return;
     }
-    if (homing->turn_mode == 1)
-        func_808001C8_sumissilehome(projectile, target_pos, homing->turn_rate);
-    else
-        func_80800178_sumissilehome(projectile, target_pos);
+    if (arg1->unkA == 1) {
+        func_808001C8_sumissilehome(arg0, target, arg1->unk4);
+    } else {
+        func_80800178_sumissilehome(arg0, target);
+    }
 }
-
-// TU-NOTE: the .data of this overlay is defined in C (values taken from the ROM).

@@ -1,66 +1,57 @@
-// Hover mover (baphysics): springs the player toward a hover anchor with clamped per-axis
-// acceleration and integrates position; also setters for the anchor used by the taxi state.
+#include "ba/move/hover.h"
 
-#include "common.h"
-#include "overlays/ba/playerstate.h"
+void bamovehover_entrypoint_0(s32 arg0) {}
 
-extern f32 time_getDelta(void);
-extern f32 mlAbsF(f32);
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 func_800F15F8(f32, f32, f32);
-extern void ml_vec3f_translate_scale(f32 *, f32 *, f32);
-extern void ml_vec3f_copy(int);
-
-void bamovehover_entrypoint_0(s32 actor)
-{
+void bamovehover_entrypoint_1(PlayerState* self) {
+    ml_vec3f_clear(self->unkC8->unkAC);
+    ml_vec3f_clear(self->unkC8->unkB8);
+    ml_vec3f_assign_value(self->unkC8->unk10, 16.666668f, 33.333336f, 50.0f);
 }
 
-void bamovehover_entrypoint_1(u8 *actor)
+void bamovehover_entrypoint_2(PlayerState* self)
 {
-    ml_vec3f_clear(*(s32 *) ((s8 *) actor + 0xC8) + 0xAC);
-    ml_vec3f_clear(*(s32 *) ((s8 *) actor + 0xC8) + 0xB8);
-    ml_vec3f_assign_value(*(s32 *) ((s8 *) actor + 0xC8) + 0x10, 0x41855556, 0x42055556, 0x42480000);
-}
+    f32 gameSpeed;
+    f32 sp80[3];
+    f32 temp_f0_2;
+    f32 temp_f20;
+    s32 var_s1;
+    s32 pad;
 
-// Springs the player toward the hover anchor, clamping acceleration per axis.
-void bamovehover_entrypoint_2(PlayerState *player)
-{
-    f32 dt;
-    f32 target_vel[3];
-    s32 i;
-    f32 offset;
-    f32 dist;
-    f32 max_step;
+    gameSpeed = time_getDelta();
+    ml_vec3f_translate_scale(self->unkC8->unkAC, self->unkC8->unkB8, gameSpeed);
 
-    dt = time_getDelta();
-    ml_vec3f_translate_scale(*(f32 **) ((u8 *) player + 0xC8) + 0xAC / 4,
-                  *(f32 **) ((u8 *) player + 0xC8) + 0xB8 / 4, dt);
-    for (i = 0; i < 3; i++) {
-        offset = (*(f32 **) ((u8 *) player + 0xC8))[0xAC / 4 + i] -
-                  (*(f32 **) ((u8 *) player + 0xC8))[1 + i];
-        dist = mlAbsF(offset);
-        if (dist > 5.0f) {
-            max_step = 220.0f * dt;
-            dist = ml_map_f(dist, 5.0f, 40.0f, 50.0f, 150.0f);
-            target_vel[i] = offset > 0.0f ? dist : -dist;
-            (*(f32 **) ((u8 *) player + 0xC8))[4 + i] = func_800F15F8(
-                (*(f32 **) ((u8 *) player + 0xC8))[4 + i], target_vel[i], max_step);
+    for (var_s1 = 0; var_s1 < 3; var_s1++)
+    {
+        temp_f20 = self->unkC8->unkAC[var_s1] - self->unkC8->unk4[var_s1];
+        temp_f0_2 = mlAbsF(temp_f20);
+        if (temp_f0_2 > 5.0f)
+        {
+            temp_f0_2 = ml_map_f(temp_f0_2, 5.0f, 40.0f, 50.0f, 150.0f);
+            if (temp_f20 > 0.0f)
+            {
+                sp80[var_s1] = temp_f0_2;
+            }
+            else
+            {
+                sp80[var_s1] = -temp_f0_2;
+            }
+            self->unkC8->unk10[var_s1] = func_800F15F8(self->unkC8->unk10[var_s1], sp80[var_s1], 220.0f * gameSpeed);
         }
     }
-    ml_vec3f_translate_scale(*(f32 **) ((u8 *) player + 0xC8) + 1, *(f32 **) ((u8 *) player + 0xC8) + 4,
-                  dt);
+    ml_vec3f_translate_scale(self->unkC8->unk4, self->unkC8->unk10, gameSpeed);
 }
 
-void bamovehover_entrypoint_3(Actor *actor)
+void bamovehover_entrypoint_3(PlayerState* self, f32* arg1)
 {
-    ml_vec3f_copy(*(int *) ((char *) actor + 0xC8) + 0xAC);
+    ml_vec3f_copy(self->unkC8->unkAC, arg1);
 }
 
-void bamovehover_entrypoint_4(Actor *actor, s32 unk_0)
+void bamovehover_entrypoint_4(PlayerState* self, f32* arg1)
 {
-    if (!unk_0) {
-        ml_vec3f_clear(*(s32 *) ((char *) actor + 0xC8) + 0xB8);
-    } else {
-        ml_vec3f_copy(*(s32 *) ((char *) actor + 0xC8) + 0xB8);
+    if (arg1 == NULL)
+    {
+        ml_vec3f_clear(self->unkC8->unkB8);
+        return;
     }
+    ml_vec3f_copy(self->unkC8->unkB8, arg1);
 }

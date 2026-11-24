@@ -1,0 +1,89 @@
+#include "ch/drawbridgeswitches.h"
+
+void func_808000D0_chdrawbridgeswitches(Actor* arg0);
+s32 func_808000F4_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2);
+void func_80800128_chdrawbridgeswitches(Actor* arg0);
+s32 func_8080014C_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2);
+void func_80800180_chdrawbridgeswitches(Actor* arg0);
+s32 func_808001B0_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2);
+
+ActorData D_80800210_chdrawbridgeswitches = {835, 1184, 0x7B8, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_2, 0,
+    0, func_808000D0_chdrawbridgeswitches, func_80107C2C, {{-32768, 11266}}, func_808000F4_chdrawbridgeswitches,
+    0, 0};
+ActorData D_80800258_chdrawbridgeswitches = {835, 1185, 0x7B9, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, _chswitch_entrypoint_2, 0,
+    0, func_80800128_chdrawbridgeswitches, func_80107C2C, {{-32768, 11266}}, func_8080014C_chdrawbridgeswitches,
+    0, 0};
+ActorData D_808002A0_chdrawbridgeswitches = {835, 1341, 0x942, 1, (void *)0x8011A220, _chswitch_entrypoint_6, func_80105834,
+    func_80101870, 0, 0, 0.0f, 0, 0, {{0, 2056}}, NULL, NULL, 0, 0, func_80800180_chdrawbridgeswitches,
+    func_80107C2C, {{-32768, 11266}}, func_808001B0_chdrawbridgeswitches, 0, 0};
+
+void func_80800000_chdrawbridgeswitches(Actor* arg0, s32 flag, s32 arg2)
+{
+    _chswitch_entrypoint_7(arg0, flag);
+    _chswitch_entrypoint_8(arg0, arg2);
+}
+
+s32 func_80800030_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2, s32 onMsg, s32 offMsg)
+{
+    switch (msg) {
+        case 7:
+            event_sendToActorsOfType(0x49F, onMsg, 0);
+            return _chswitch_entrypoint_10(arg0, msg, arg2);
+
+        case 8:
+            event_sendToActorsOfType(0x49F, offMsg, 0);
+            return _chswitch_entrypoint_10(arg0, msg, arg2);
+    }
+    return _chswitch_entrypoint_10(arg0, msg, arg2);
+}
+
+void func_808000D0_chdrawbridgeswitches(Actor* arg0)
+{
+    func_80800000_chdrawbridgeswitches(arg0, FLAG3_A20_UNK, 0x200);
+}
+
+s32 func_808000F4_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2)
+{
+    return func_80800030_chdrawbridgeswitches(arg0, msg, arg2, 0x69, 0x68);
+}
+
+ActorData* chdrawbridgeswitches_entrypoint_0()
+{
+    return &D_80800210_chdrawbridgeswitches;
+}
+
+void func_80800128_chdrawbridgeswitches(Actor* arg0)
+{
+    func_80800000_chdrawbridgeswitches(arg0, FLAG3_A21_UNK, 0x400);
+}
+
+s32 func_8080014C_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2)
+{
+    return func_80800030_chdrawbridgeswitches(arg0, msg, arg2, 0x6B, 0x6A);
+}
+
+ActorData* chdrawbridgeswitches_entrypoint_1()
+{
+    return &D_80800258_chdrawbridgeswitches;
+}
+
+void func_80800180_chdrawbridgeswitches(Actor* arg0)
+{
+    func_80800000_chdrawbridgeswitches(arg0, FLAG_58E_PHYSICAL_CK_LaserGridDeactivated, 1);
+    _chswitch_entrypoint_9(arg0);
+}
+
+s32 func_808001B0_chdrawbridgeswitches(Actor* arg0, s32 msg, s32 arg2)
+{
+    if (msg == 7) {
+        event_sendToActorsOfType(0x395, 7, 0);
+    }
+    return _chswitch_entrypoint_10(arg0, msg, arg2);
+}
+
+ActorData* chdrawbridgeswitches_entrypoint_2()
+{
+    return &D_808002A0_chdrawbridgeswitches;
+}

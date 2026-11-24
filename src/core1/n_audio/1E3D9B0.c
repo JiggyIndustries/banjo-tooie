@@ -1,0 +1,24 @@
+#include "core1/1E3DEF0.h"
+
+void func_80025E80(SeqPlayer* seqp, void* seq) {
+    SeqEvent evt;
+
+    evt.type = 13;
+    evt.msg.seq = seq;
+    func_80026500(&seqp->evtq, &evt, 0, 0);
+}
+
+void func_80025ED0(SeqPlayer* seqp, s16 vol) {
+    SeqEvent evt;
+
+    evt.type = 10;
+    evt.msg.vol = vol;
+    func_80026500(&seqp->evtq, &evt, 0, 0);
+}
+
+void func_80025F20(SeqPlayer* seqp) {
+    SeqEvent evt;
+
+    evt.type = 15;
+    func_80026500(&seqp->evtq, &evt, 0, 0);
+}

@@ -1,108 +1,118 @@
-// Possibly a small Boggy fish prop: it animates its textures and, on message 0x3E, gives the
-// player an item with a jingle and sets flag 0x438. Despawns at init once that flag is set.
-#include "common.h"
+#include "ch/boggy/fish.h"
 
-extern u8 func_800D731C(s32);
-extern void func_800DBE60(u8, s32, s32);
-typedef union {
-    s32 word;
-    s16 half;
-} BoggyFishPayload31;
+#define BOGGYFISH_DATA(arg0) ((BoggyFishActorData*)(arg0->actorData))
+
 typedef struct {
-    u8 pad_0[0x28];
-    f32 value;
-    f32 velocity;
-} BoggyFishFloatState1408;
-extern int D_80800220_chboggyfish[];
+	u16 pad0[0x12];
+	u32 unk24;
+} unkStructBoggyFish;
 
-void func_80800000_chboggyfish(s32 *handle, u8 *msg_data)
+void func_8080018C_chboggyfish(Actor*);
+s32 func_80800064_chboggyfish(Actor*, s32, s32);
+void func_80800000_chboggyfish(Actor*, unkStructBoggyFish*);
+s32 D_80800210_chboggyfish[4] = { 0,0,0x3F99999A,0x04440049 };
+ActorData D_80800220_chboggyfish =
 {
-    if ((*(u32 *) ((u8 *) msg_data + 0x24) >> 22) == 0) {
-        func_800F6388(character_getActiveIndex(), 0x4BA);
-        inventory_incrementValue(0x51);
-        func_800FC6B0(0xE);
-        flag_setValueTrue(0x438);
-        func_800FFA88(*handle);
-    }
+	/*0x0*/ 0x037A,
+	/*0x2*/ PROP_4BA_BOGGYFISH,
+	/*0x4*/ 0x08FA,
+	/*0x6*/ 0x0001,
+	/*0x8*/ D_80800210_chboggyfish,
+	/*0xC*/ func_8080018C_chboggyfish,
+	/*0x10*/ func_80105834,
+	/*0x14*/ func_801018A4,
+	/*0x18*/ 0x0000,
+	/*0x1A*/ 0x0000,
+	/*0x1C*/ 0.0f,
+	/*0x20*/ 0x0000,
+	/*0x22*/ 0x0000,
+	/*0x24*/ 0x0000,
+	/*0x26*/ 0x0000,
+	/*0x28*/ 0x00000000,
+	/*0x2C*/ func_80108ED0,
+	/*0x30*/ 0x0000,
+	/*0x32*/ 0x0014,
+	/*0x34*/ 0x00000000,
+	/*0x38*/ func_80107C2C,
+	/*0x3C*/ 0x8040,
+	/*0x3E*/ 0x5404,
+	/*0x40*/ func_80800064_chboggyfish,
+	/*0x44*/ 0x0000,
+	/*0x46*/ 0x0000
+};
+
+
+
+void func_80800000_chboggyfish(Actor* arg0, unkStructBoggyFish* arg1)
+{
+	if ((arg1->unk24 >> 0x16) == 0)
+	{
+		func_800F6388(character_getActiveIndex(), 0x4BA);
+		inventory_incrementValue(0x51);
+		func_800FC6B0(0xEU);
+		flag_setValueTrue(FLAG_438_UNK);
+		func_800FFA88(arg0->unk0);
+	}
 }
 
-// Message 0x3E gives the item and sets flag 0x438; init despawns the fish once it is set.
-s32 func_80800064_chboggyfish(Actor *actor, s32 msg, BoggyFishPayload31 payload)
+s32 func_80800064_chboggyfish(Actor* arg0, s32 arg1, s32 arg2)
 {
-    u8 anim_tex;
-    s32 frame;
+	u8 temp_v0;
+	s32 temp_f6;
 
-    switch (msg) {
-        case 0x3E:
-            func_80800000_chboggyfish(actor, payload.word);
-            return 1;
-        case 0x1F:
-            func_801015D0(actor);
-            anim_tex = func_800D731C(actor->unk0->unk14);
-            if (anim_tex) {
-                frame = (s32) *(f32 *) ((u8 *) actor + 0x28);
-                func_800DBE60(anim_tex, 0, frame);
-                func_800DBE60(anim_tex, 1, frame);
-                func_800DBE60(anim_tex, 2, frame);
-                func_800DBE60(anim_tex, 3, frame);
-            }
-            break;
-        case 0x95:
-            if (flag_getValue(0x438) && !_glcutDll_entrypoint_20()) {
-                actor_mark_delete(actor);
-                return 0;
-            } else {
-                *(f32 *) ((u8 *) actor + 0x28) = 0.0f;
-                *(f32 *) ((u8 *) actor + 0x2C) = 0.5f;
-            }
-            break;
-        default:
-            return 0;
-    }
-    return 1;
+	switch (arg1)
+	{
+		case EVENT_3E_ACTOR_TOUCHED:
+			func_80800000_chboggyfish(arg0, (unkStructBoggyFish*)arg2);
+			break;
+			//On Screen
+		case EVENT_1F_ACTOR_ONSCREEN:
+			func_801015D0(arg0);
+			temp_v0 = func_800D731C(arg0->unk0->unk14);
+			if (temp_v0 != 0)
+			{
+				temp_f6 = BOGGYFISH_DATA(arg0)->unk10;
+				func_800DBE60(temp_v0, 0, temp_f6);
+				func_800DBE60(temp_v0, 1, temp_f6);
+				func_800DBE60(temp_v0, 2, temp_f6);
+				func_800DBE60(temp_v0, 3, temp_f6);
+			}
+			break;
+			//Start
+		case EVENT_95_ACTOR_SPAWNED:
+			if ((flag_getValue(FLAG_438_UNK) != 0) && (_glcutDll_entrypoint_20() == 0))
+			{
+				actor_mark_delete(arg0);
+				return 0;
+			}
+			BOGGYFISH_DATA(arg0)->unk10 = 0;
+			BOGGYFISH_DATA(arg0)->unk14 = 0.5f;
+			break;
+		default:
+			return 0;
+	}
+	if (arg2)
+	{
+	}
+	return 1;
 }
 
-// Oscillates the animated-texture value between 0 and 4.
-void func_8080018C_chboggyfish(BoggyFishFloatState1408 *state)
+void func_8080018C_chboggyfish(Actor* arg0)
 {
-    state->value += state->velocity;
-    if (state->value <= 0.0f) {
-        state->value = 0.0f;
-        state->velocity = 0.0f - state->velocity;
-    }
-    if (state->value >= 4.0f) {
-        state->value = 4.0f;
-        state->velocity = 0.0f - state->velocity;
-    }
+	BOGGYFISH_DATA(arg0)->unk10 = (BOGGYFISH_DATA(arg0)->unk10 + BOGGYFISH_DATA(arg0)->unk14);
+	if (BOGGYFISH_DATA(arg0)->unk10 <= 0.0f)
+	{
+		BOGGYFISH_DATA(arg0)->unk10 = 0.0f;
+		BOGGYFISH_DATA(arg0)->unk14 = (0.0f - BOGGYFISH_DATA(arg0)->unk14);
+	}
+	if (BOGGYFISH_DATA(arg0)->unk10 >= 4.0f)
+	{
+		BOGGYFISH_DATA(arg0)->unk10 = 4.0f;
+		BOGGYFISH_DATA(arg0)->unk14 = (f32)(0.0f - BOGGYFISH_DATA(arg0)->unk14);
+	}
 }
 
-int chboggyfish_entrypoint_0()
+ActorData* chboggyfish_entrypoint_0()
 {
-    return (int) &D_80800220_chboggyfish;
+    return &D_80800220_chboggyfish;
 }
-
-extern void func_80105834();
-extern void func_801018A4();
-extern void func_80108ED0();
-extern void func_80107C2C();
-u32 D_80800210_chboggyfish[4] = {0x0, 0x0, 0x3F99999A, 0x4440049};
-int D_80800220_chboggyfish[20] = {0x37A04BA,
-                                  0x8FA0001,
-                                  (u32) &D_80800210_chboggyfish,
-                                  (u32) func_8080018C_chboggyfish,
-                                  (u32) func_80105834,
-                                  (u32) func_801018A4,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  0x0,
-                                  (u32) func_80108ED0,
-                                  0x14,
-                                  0x0,
-                                  (u32) func_80107C2C,
-                                  -0x7FBFABFC,
-                                  (u32) func_80800064_chboggyfish,
-                                  0x0,
-                                  0x0,
-                                  0x0};

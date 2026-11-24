@@ -1,66 +1,7 @@
-// Per-level, per-map camera zoom presets: picks the table for the current level and returns the
-// nine zoom values (three zoom levels x three parameters) for the current map and preset index.
-#include "common.h"
+#include "core2/1E7F220.h"
 
-// One zoom preset entry for (map, preset index).
-typedef struct {
-    s16 map_id;
-    s16 preset_idx;
-    s16 values[9]; // three zoom levels x three parameters
-} local_type_800A5930;
-extern local_type_800A5930 *D_801270F0;
-// Per-level table entry; terminated by level 0.
-typedef struct {
-    s32 level;
-    void *presets;
-} local_type_800A5A4C;
+extern Struct_1E7F220_0* D_801270F0;
 extern u8 D_8012762C;
-extern u8 D_80119BC0[];
-extern local_type_800A5A4C D_80119BD8[];
-
-// Find the entry for the current map and `preset_idx`; returns the terminator if none.
-local_type_800A5930 *func_800A5930(s32 preset_idx)
-{
-    s32 map_id;
-    s32 i;
-    map_id = map_getCurrent();
-    for (i = 0; D_801270F0[i].map_id != 0; i++) {
-        if (map_id == D_801270F0[i].map_id && preset_idx == D_801270F0[i].preset_idx)
-            return &D_801270F0[i];
-    }
-    return &D_801270F0[i];
-}
-
-// Copy the nine preset values out.
-void func_800A59B8(s32 preset_idx, s32 *out_0, s32 *out_1, s32 *out_2, s32 *out_3,
-                   s32 *out_4, s32 *out_5, s32 *out_6, s32 *out_7, s32 *out_8)
-{
-    u8 *entry;
-
-    entry = func_800A5930(preset_idx);
-    *out_0 = (s32) *(s16 *) ((s8 *) entry + 4);
-    *out_1 = (s32) *(s16 *) ((s8 *) entry + 6);
-    *out_2 = (s32) *(s16 *) ((s8 *) entry + 8);
-    *out_3 = (s32) *(s16 *) ((s8 *) entry + 0xA);
-    *out_4 = (s32) *(s16 *) ((s8 *) entry + 0xC);
-    *out_5 = (s32) *(s16 *) ((s8 *) entry + 0xE);
-    *out_6 = (s32) *(s16 *) ((s8 *) entry + 0x10);
-    *out_7 = (s32) *(s16 *) ((s8 *) entry + 0x12);
-    *out_8 = (s32) *(s16 *) ((s8 *) entry + 0x14);
-}
-
-// Select the preset table for the current level (default D_80119BC0).
-void func_800A5A4C(void)
-{
-    s32 i;
-    s32 level;
-    level = D_8012762C;
-    D_801270F0 = D_80119BC0;
-    for (i = 0; D_80119BD8[i].level; i++) {
-        if (level == D_80119BD8[i].level)
-            D_801270F0 = D_80119BD8[i].presets;
-    }
-}
 
 // TU-NOTE: the .data of this file is defined here in C; values are taken from the ROM.
 u32 D_80119550[17] = {0x1410000, 0x2260258, 0x640352,  0x38400C8, 0x47E04B0, 0x12C00AF,
@@ -129,16 +70,44 @@ u32 D_80119B64[17] = {0x15B0000, 0x2260258, 0x640352,  0x38400C8, 0x47E04B0, 0x1
 u32 D_80119BA8[6] = {0x0, 0x2260258, 0x960352, 0x384012C, 0x47E04B0, 0x1C20000};
 u8 D_80119BC0[24] = {0x0, 0x0,  0x0, 0x0,  0x2, 0x26, 0x2, 0x58, 0x0, 0x96, 0x3, 0x52,
                      0x3, 0x84, 0x1, 0x2C, 0x4, 0x7E, 0x4, 0xB0, 0x1, 0xC2, 0x0, 0x0};
-local_type_800A5A4C D_80119BD8[13] = {0x13, (void *) &D_80119550,
-                                      0x10, (void *) &D_80119594,
-                                      0xF,  (void *) &D_8011969C,
-                                      0x12, (void *) &D_8011970C,
-                                      0x14, (void *) &D_801197A8,
-                                      0x15, (void *) &D_801197EC,
-                                      0x16, (void *) &D_8011989C,
-                                      0x17, (void *) &D_801199E8,
-                                      0x18, (void *) &D_80119AB0,
-                                      0x19, (void *) &D_80119B20,
-                                      0x1A, (void *) &D_80119B64,
-                                      0x11, (void *) &D_80119BA8,
-                                      0x0,  0};
+Struct_1E7F220_1 D_80119BD8[13] = {{19, D_80119550}, {16, D_80119594}, {15, D_8011969C}, {18, D_8011970C}, {20, D_801197A8},
+    {21, D_801197EC}, {22, D_8011989C}, {23, D_801199E8}, {24, D_80119AB0}, {25,
+    D_80119B20}, {26, D_80119B64}, {17, D_80119BA8}, {0, NULL}};
+
+Struct_1E7F220_0* func_800A5930(s32 arg0) {
+    s32 map = map_getCurrent();
+    s32 i;
+
+    for (i = 0; D_801270F0[i].map != 0; i++) {
+        if (map == D_801270F0[i].map && arg0 == D_801270F0[i].unk2) {
+            return &D_801270F0[i];
+        }
+    }
+    return &D_801270F0[i];
+}
+
+void func_800A59B8(s32 arg0, s32* arg1, s32* arg2, s32* arg3, s32* arg4, s32* arg5, s32* arg6, s32* arg7, s32* arg8, s32* arg9) {
+    Struct_1E7F220_0* entry = func_800A5930(arg0);
+
+    *arg1 = entry->unk4[0];
+    *arg2 = entry->unk4[1];
+    *arg3 = entry->unk4[2];
+    *arg4 = entry->unk4[3];
+    *arg5 = entry->unk4[4];
+    *arg6 = entry->unk4[5];
+    *arg7 = entry->unk4[6];
+    *arg8 = entry->unk4[7];
+    *arg9 = entry->unk4[8];
+}
+
+void func_800A5A4C(void) {
+    s32 i;
+    s32 level = D_8012762C;
+
+    D_801270F0 = D_80119BC0;
+    for (i = 0; D_80119BD8[i].level != 0; i++) {
+        if (level == D_80119BD8[i].level) {
+            D_801270F0 = D_80119BD8[i].unk4;
+        }
+    }
+}

@@ -1,95 +1,77 @@
-// Target camera mode: frames the player together with a target point (state: point + blend,
-// default 0.5); the look-at moves toward the target and the yaw locks onto its direction.
 #include "nc/ba/target.h"
 
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern void func_800F1A88(f32 *, f32 *);
-extern f32 func_80115358(void *, f32);
-extern f32 func_80115750(void *, f32);
-extern f32 func_80112C3C(void *, f32);
-extern void func_800F1E6C(f32 *, f32 *, f32 *);
-extern void func_80112D08(void *, s32, f32, f32);
-extern void func_800EEBF0(f32 *, f32 *, f32);
-extern void ml_vec3f_sum(f32 *, f32 *, f32 *);
-
-s32 ncbatarget_entrypoint_0()
+s32 ncbatarget_entrypoint_0() 
 {
     return 0x10;
 }
 
-// Moves the focus point toward the target point by the blend factor.
-void func_80800008_ncbatarget(PlayerState *cam, s32 focus)
+void func_80800008_ncbatarget(PlayerState* arg0, f32* arg1)
 {
-    f32 delta[3];
+    f32 diff[3];
 
-    func_80112524(cam, focus);
-    ml_getdiff_vec3f(delta, *(u8 **) ((s8 *) cam + 0x58), focus);
-    ml_vec3f_translate_scale(focus, delta, *(s32 *) ((s8 *) *(u8 **) ((s8 *) cam + 0x58) + 0xC));
+    func_80112524(arg0, arg1);
+    ml_getdiff_vec3f(diff, arg0->target->position, arg1);
+    ml_vec3f_translate_scale(arg1, diff, arg0->target->unkC);
 }
 
-void func_80800058_ncbatarget(PlayerState *cam, f32 *focus)
+void func_80800058_ncbatarget(PlayerState* arg0, f32* arg1)
 {
-    func_80112524(cam, focus);
+    func_80112524(arg0,arg1);
 }
 
-s32 ncbatarget_entrypoint_1(s32 cam)
+void ncbatarget_entrypoint_1(PlayerState* self)
 {
-    func_801120CC(cam, 0x44FA0000, 0x457A0000, 0xC57A0000);
-    func_80111B8C(cam, 0x40800000, 0x41000000);
-    func_801124D0(cam, 1);
-    func_80115858(cam, 1);
-    func_80115870(cam, 0x40A00000);
-    ml_vec3f_clear(*(u8 **) (cam + 0x58));
-    *(f32 *) ((char *) *(u8 **) (cam + 0x58) + 0xC) = 0.5f;
-    func_8011607C(cam, 1);
+    func_801120CC(self, 2000.0f, 4000.0f, -4000.0f);
+    func_80111B8C(self, 4.0f, 8.0f);
+    func_801124D0(self, 1);
+    func_80115858(self, 1);
+    func_80115870(self, 5.0f);
+    ml_vec3f_clear(self->target->position);
+    self->target->unkC = 0.5f;
+    func_8011607C(self, 1);
 }
 
-void ncbatarget_entrypoint_2(s32 cam)
+void ncbatarget_entrypoint_2(s32 arg0) 
 {
 }
-
-// Frames the player together with the target point and locks the yaw onto the target direction.
-void ncbatarget_entrypoint_3(u8 *cam)
+void ncbatarget_entrypoint_3(PlayerState* self)
 {
-    f32 look_at[3];
-    f32 focus[3];
-    f32 offset[3];
-    f32 cam_pos[3];
-    f32 cam_rot[3];
+    f32 lookAt[3];
+    f32 target[3];
+    f32 diff[3];
+    f32 pos[3];
+    f32 sp34[3];
     f32 dist;
     f32 angles[2];
-    f32 target_yaw;
-    func_8011607C(cam, 1);
-    func_80800058_ncbatarget(cam, focus);
-    func_80800008_ncbatarget(cam, look_at);
-    func_801107F0(cam, cam_pos);
-    ml_getdiff_vec3f(offset, cam_pos, focus);
-    dist = ml_vec3f_magnitude(offset);
-    func_800F1A88(offset, angles);
-    dist = func_80115358(cam, dist);
-    angles[0] = func_80115750(cam, angles[0]);
-    func_800F1E6C(*(f32 **) (cam + 0x58), focus, &target_yaw);
-    func_80112D08(cam, 5, target_yaw, target_yaw);
-    angles[1] = func_80112C3C(cam, angles[1]);
-    func_800EEBF0(offset, angles, dist);
-    ml_vec3f_sum(cam_pos, focus, offset);
-    if (func_80111FD4(cam, cam_pos) && func_801138A0(cam) && func_801138F4(cam))
-        func_80110F44(cam);
-    func_80110A68(cam, cam_rot, look_at);
-    func_80110790(cam, cam_rot);
+    f32 yaw;
+
+    func_8011607C(self, 1);
+    func_80800058_ncbatarget(self, target);
+    func_80800008_ncbatarget(self, lookAt);
+    func_801107F0(self, pos);
+    ml_getdiff_vec3f(diff, pos, target);
+    dist = ml_vec3f_magnitude(diff);
+    func_800F1A88(diff, angles);
+    dist = func_80115358(self, dist);
+    angles[0] = func_80115750(self, angles[0]);
+    func_800F1E6C(self->target->position, target, &yaw);
+    func_80112D08(self, 5, yaw, yaw);
+    angles[1] = func_80112C3C(self, angles[1]);
+    func_800EEBF0(diff, angles, dist);
+    ml_vec3f_sum(pos, target, diff);
+    if (func_80111FD4(self, pos) && func_801138A0(self) && func_801138F4(self)) {
+        func_80110F44(self);
+    }
+    func_80110A68(self, sp34, lookAt);
+    func_80110790(self, sp34);
 }
 
-// Sets the blend factor (+0xC of the target state).
-int ncbatarget_entrypoint_4(s32 cam, f32 blend)
+void ncbatarget_entrypoint_4(PlayerState* self, f32 arg1)
 {
-    // Matching: extra temporary needed for the match.
-    int cam_copy;
-    cam_copy = cam;
-    *(f32 *) (*(s32 *) ((char *) cam_copy + 88) + 12) = blend;
+    self->target->unkC = arg1;
 }
 
-void ncbatarget_entrypoint_5(Actor *cam)
+void ncbatarget_entrypoint_5(PlayerState* self, f32* arg1)
 {
-    ml_vec3f_copy(*(s32 *) ((s8 *) cam + 0x58));
+    ml_vec3f_copy(self->target->position, arg1);
 }

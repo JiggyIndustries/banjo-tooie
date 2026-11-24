@@ -1,259 +1,135 @@
-// Particle drawing (model and sprite particles) plus emitter defrag, followed by screen
-// fill-rectangle helpers (colored fill, black fill, depth buffer clear).
-#include "common.h"
-#include <PR/gbi.h>
+#include "core2/1E95650.h"
 
-#define LOCAL_MAX(a, b) ((a) > (b) ? (a) : (b))
-typedef struct {
-    u8 pad_0[6];
-    s16 pos[3];
-    f32 alpha;
-    f32 rot[8];
-    s16 size;
-    u8 pad_32[7];
-    u8 active : 1;
-    u8 pad_39 : 7;
-    u8 pad_3A[2];
-} EntryBBD60;
-typedef struct {
-    s16 pad_0;
-    u16 asset_id;
-    u8 pad_4[8];
-    s16 origin[3];
-    u8 pad_12[0x41];
-    u8 unk_53;
-    u8 pad_54[0x2C];
-    u8 color[4];
-    u8 pad_84[8];
-    EntryBBD60 *particle_begin;
-    EntryBBD60 *particle_end;
-} StateBBD60;
-extern void func_800DF5D8(u32, u32, u32, s32);
-extern void func_800DF830(s32);
-extern s32 func_800DE448(f32 *, f32 *, f32, s32, s32);
-typedef struct {
-    u8 pad_0[0x5C];
-    f32 period, phase[3], amplitude[3];
-} LocalPulse;
-extern f32 ml_map_f(f32, f32, f32, f32, f32);
-extern f32 ml_remainder_f(f32, f32);
-extern f32 mlAbsF(f32);
-typedef struct {
-    u8 pad_0[6];
-    s16 pos[3];
-    f32 alpha;
-    f32 pad_10[2];
-    f32 rot_z;
-    f32 age;
-    u8 pad_20[12];
-    s16 frame;
-    u16 pad_2E;
-    s16 size;
-    u8 pad_32[7];
-    u8 active : 1;
-    u8 pad_39 : 7;
-    u8 pad_3A[2];
-} EntryBF;
-typedef struct {
-    u16 flags;
-    u16 asset_id;
-    u8 pad_4[8];
-    s16 origin[3];
-    u8 pad_12[0x41];
-    u8 unk_53;
-    u8 pad_54[8];
-    f32 pulse_period;
-    u8 pad_60[0x20];
-    u8 color[4];
-    u8 pad_84[8];
-    EntryBF *particle_begin, *particle_end;
-} StateBF;
-extern void *asset_load(s32);
-extern void func_800E2588(u32);
-extern void func_800E24F8(s32, s32, s32);
-extern void func_800E2440(s32, s32, s32);
-extern void func_800E24B4(s32);
-extern void func_800E24D8(s32);
-extern void func_800E2594(s32, void *);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern s32 func_800E28A4(s32, s32, s32, f32 *, f32 *, f32 *, s32);
-extern s32 func_800E2720(s32, s32, s32, f32 *, f32 *, s32);
-extern void func_800E2530(f32);
-extern void func_800E2A14(s32);
-extern Gfx D_8011A730[];
-void func_800BC474();
+Gfx D_8011A730[6] = {{{0xE7000000, 0}}, {{0xE3000800, 0}}, {{0xE3000A01, 0x300000}}, {{0xE200001C, 0}},
+    {{0xDF000000, 0}}, {{0, 0}}};
 
-// Particle rendering: model and sprite particles, pulse scale, draw dispatch by asset type, defrag.
-// Draws the emitter's model particles.
-void func_800BBD60(emitter, gfx) StateBBD60 *emitter;
-s32 gfx;
+void func_800BBD60(unkStruct800BA198* emitter, GraphicsBuffers* gfx)
 {
-    s32 model;
-    f32 world_pos[3];
-    EntryBBD60 *particle;
-    model = asset_load(emitter->asset_id);
-    for (particle = emitter->particle_begin; particle < emitter->particle_end; particle++) {
-        world_pos[0] = particle->pos[0] + emitter->origin[0];
-        world_pos[1] = particle->pos[1] + emitter->origin[1];
-        world_pos[2] = particle->pos[2] + emitter->origin[2];
-        func_800DF5D8(emitter->color[0], emitter->color[1], emitter->color[2],
-                      (s32) ((f32) (u32) emitter->color[3] * particle->alpha));
-        func_800DF830(emitter->unk_53);
-        particle->active |=
-            func_800DE448(world_pos, particle->rot, particle->size * 0.00390625f, 0, model)
-                ? 1
-                : 0;
+    unkStruct800BA198Entry* p;
+    f32 position[3];
+    void* model;
+
+    model = asset_load(emitter->unk2);
+    for (p = (unkStruct800BA198Entry*)emitter->unk8C; p < (unkStruct800BA198Entry*)emitter->unk90; p++) {
+        position[0] = p->unk6[0] + emitter->unkC[0];
+        position[1] = p->unk6[1] + emitter->unkC[1];
+        position[2] = p->unk6[2] + emitter->unkC[2];
+        func_800DF5D8(emitter->unk80, emitter->unk81, emitter->unk82, emitter->unk83 * p->unkC);
+        func_800DF830(emitter->unk53);
+        p->unk38_7 |= (func_800DE448(position, p->unk10, p->unk30 * 0.00390625f, NULL, (s32)model) != NULL) ? TRUE : FALSE;
     }
 }
 
-// Pulses the per-axis scale with a triangle wave.
-void func_800BBED8(LocalPulse *emitter, f32 time, f32 *scale)
+void func_800BBED8(unkStruct800BA198* emitter, f32 arg1, f32 scale[3])
 {
     s32 i;
-    f32 half_period;
-    f32 factor;
-    half_period = emitter->period * 0.5f;
+    f32 half;
+    f32 tmp;
+
+    half = emitter->unk5C * 0.5f;
     for (i = 0; i < 3; i++) {
-        if (emitter->amplitude[i] != 0.0f) {
-            factor = ml_remainder_f(emitter->phase[i] + time, emitter->period);
-            factor = mlAbsF(factor - half_period);
-            factor = ml_map_f(factor, 0.0f, half_period, 1.0f - emitter->amplitude[i],
-                                    emitter->amplitude[i] + 1.0f);
-            scale[i] *= factor;
+        if (0.0f != emitter->unk6C[i]) {
+            tmp = ml_remainder_f(emitter->unk60[i] + arg1, emitter->unk5C);
+            tmp = mlAbsF(tmp - half);
+            tmp = ml_map_f(tmp, 0.0f, half, 1.0f - emitter->unk6C[i], emitter->unk6C[i] + 1.0f);
+            scale[i] *= tmp;
         }
     }
 }
 
-// Draws the emitter's sprite particles.
-void func_800BBFDC(emitter, gfx) StateBF *emitter;
-s32 gfx;
+void func_800BBFDC(unkStruct800BA198* emitter, GraphicsBuffers* gfx)
 {
-    void *sprite;
-    f32 world_pos[3];
-    f32 rot[3];
+    unkStruct800BA198Entry* p;
+    f32 position[3];
+    f32 rotation[3];
     f32 scale[3];
-    EntryBF *particle;
-    s32 unk_0;
-    sprite = asset_load(emitter->asset_id);
-    unk_0 = (emitter->flags & 0x800) ? 1 : 0;
-    if (!(emitter->flags & 0x20) && (emitter->color[0] != 255 || emitter->color[1] != 255 ||
-                                       emitter->color[2] != 255 || emitter->color[3] != 255)) {
-        func_800E2588(emitter->unk_53);
-        func_800E24F8(emitter->color[0], emitter->color[1], emitter->color[2]);
-        func_800E2440(emitter->color[0] < 8 ? 0 : emitter->color[0] - 8,
-                      emitter->color[1] < 8 ? 0 : emitter->color[1] - 8,
-                      emitter->color[2] < 8 ? 0 : emitter->color[2] - 8);
+    void* sprite;
+    s32 flag;
+
+    sprite = asset_load(emitter->unk2);
+    flag = (emitter->unk0 & 0x800) ? TRUE : FALSE;
+    if (!(emitter->unk0 & 0x20) && (emitter->unk80 != 0xFF || emitter->unk81 != 0xFF || emitter->unk82 != 0xFF || emitter->unk83 != 0xFF)) {
+        func_800E2588(emitter->unk53);
+        func_800E24F8(emitter->unk80, emitter->unk81, emitter->unk82);
+        func_800E2440((emitter->unk80 < 8) ? 0 : emitter->unk80 - 8,
+                      (emitter->unk81 < 8) ? 0 : emitter->unk81 - 8,
+                      (emitter->unk82 < 8) ? 0 : emitter->unk82 - 8);
         func_800E24B4(0);
     } else {
-        func_800E2588(emitter->unk_53 ? 2 : 0);
+        func_800E2588(emitter->unk53 ? 2 : 0);
     }
-    func_800E24D8(emitter->flags & 0x200 ? 1 : 0);
+    func_800E24D8((emitter->unk0 & 0x200) ? TRUE : FALSE);
     func_800E2594(gfx, sprite);
-    if (emitter->flags & 1)
-        ml_vec3f_assign_value(rot, 90.0f, 0.0f, 0.0f);
-    for (particle = emitter->particle_begin; particle < emitter->particle_end; particle++) {
-        world_pos[0] = particle->pos[0] + emitter->origin[0];
-        world_pos[1] = particle->pos[1] + emitter->origin[1];
-        world_pos[2] = particle->pos[2] + emitter->origin[2];
-        scale[0] = scale[1] = scale[2] = particle->size * 0.00390625f;
-        if (emitter->pulse_period != 0.0f)
-            func_800BBED8(emitter, particle->age, scale);
-
-        if (emitter->flags & 1) {
-            particle->active |=
-                func_800E28A4(gfx, particle->frame >> 8, unk_0, world_pos, rot, scale,
-                              (s32) ((u32) emitter->color[3] * particle->alpha));
+    if (emitter->unk0 & 1) {
+        ml_vec3f_assign_value(rotation, 90.0f, 0.0f, 0.0f);
+    }
+    for (p = (unkStruct800BA198Entry*)emitter->unk8C; p < (unkStruct800BA198Entry*)emitter->unk90; p++) {
+        position[0] = p->unk6[0] + emitter->unkC[0];
+        position[1] = p->unk6[1] + emitter->unkC[1];
+        position[2] = p->unk6[2] + emitter->unkC[2];
+        scale[0] = scale[1] = scale[2] = p->unk30 * 0.00390625f;
+        if (0.0f != emitter->unk5C) {
+            func_800BBED8(emitter, p->unk1C, scale);
+        }
+        if (emitter->unk0 & 1) {
+            p->unk38_7 |= func_800E28A4(gfx, p->unk2C >> 8, flag, position, rotation, scale, emitter->unk83 * p->unkC);
         } else {
-            func_800E2530(particle->rot_z);
-            particle->active |=
-                func_800E2720(gfx, particle->frame >> 8, unk_0, world_pos, scale,
-                              (s32) ((u32) emitter->color[3] * particle->alpha));
+            func_800E2530(p->unk10[2]);
+            p->unk38_7 |= func_800E2720(gfx, p->unk2C >> 8, flag, position, scale, emitter->unk83 * p->unkC);
         }
     }
     func_800E2A14(gfx);
 }
 
-// Draws the emitter if its pass bit (flag 4) equals pass.
-void func_800BC358(void *emitter, s32 gfx, s32 pass)
+void func_800BC358(unkStruct800BA198* emitter, GraphicsBuffers* gfx, s32 arg2)
 {
-    int pass_bit;
-    void *base;
-    u16 flags;
-    char *type_field;
-    u8 asset_type;
-    // Matching: the empty block and the extra temporaries are needed for the match.
-    if (!gfx) {
+    if ((emitter->unk0 & 4) ^ arg2) {
+        return;
     }
-    flags = (pass_bit = *((u16 *) emitter));
-    base = emitter;
-    pass_bit = flags & 4;
-    if (pass_bit == pass) {
-        asset_type = *((u8 *) (type_field = ((char *) base) + 0xA));
-        switch (asset_type) {
-            case 0:
-                func_800BBD60();
-                return;
-
-            case 7:
-                func_800BBFDC();
-        }
+    switch (emitter->unkA) {
+        case 0:
+            func_800BBD60(emitter, gfx);
+            break;
+        case 7:
+            func_800BBFDC(emitter, gfx);
+            break;
     }
 }
 
-// Draws the emitter in both passes.
-int func_800BC3B8(s32 emitter, s32 gfx)
+void func_800BC3B8(unkStruct800BA198* emitter, GraphicsBuffers* gfx)
 {
     func_800BC358(emitter, gfx, 4);
     func_800BC358(emitter, gfx, 0);
 }
 
-void *func_800BC3F0(void *emitter)
+void* func_800BC3F0(void* arg0)
 {
-    return defrag(emitter);
+    return defrag(arg0);
 }
 
-// Fill-rectangle helpers: colored fill, clear to black, clear the depth buffer.
-void func_800BC410(s32 gfx, s32 r, s32 g, s32 b)
+void func_800BC410(Gfx** gfx, s32 r, s32 g, s32 b)
 {
-    s32 rect[4];
-    func_800E7FCC(rect);
-    func_800BC474(gfx, rect[0], rect[1], rect[2], rect[3], r, g,
-                  b);
+    s32 scissor[4];
+
+    func_800E7FCC(scissor);
+    func_800BC474(gfx, scissor[0], scissor[1], scissor[2], scissor[3], r, g, b);
 }
 
-// Fills a rectangle with the given RGB color.
-void func_800BC474(gfx, x, y, width, height, r, g,
-                   b) Gfx **gfx;
-s32 x;
-s32 y;
-s32 width;
-s32 height;
-s32 r;
-s32 g;
-s32 b;
+void func_800BC474(Gfx** gfx, s32 x, s32 y, s32 w, s32 h, s32 r, s32 g, s32 b)
 {
-    gDma1p((*gfx)++, 0xDE, (u8 *) D_8011A730 - 0x80000000, 0, G_DL_PUSH);
-    gDPSetFillColor((*gfx)++, (GPACK_RGBA5551(r, g, b, 1) << 16) |
-                                      GPACK_RGBA5551(r, g, b, 1));
-    gDPFillRectangle((*gfx)++, LOCAL_MAX(x, 0), LOCAL_MAX(y, 0),
-                     LOCAL_MAX(x + width - 1, 0), LOCAL_MAX(y + height - 1, 0));
+    gSPDisplayList((*gfx)++, OS_K0_TO_PHYSICAL(D_8011A730));
+    gDPSetFillColor((*gfx)++, GPACK_RGBA5551(r, g, b, 1) << 16 | GPACK_RGBA5551(r, g, b, 1));
+    gDPFillRectangle((*gfx)++, (x > 0) ? x : 0, (y > 0) ? y : 0, (x + w - 1 > 0) ? x + w - 1 : 0, (y + h - 1 > 0) ? y + h - 1 : 0);
 }
 
-// Fills a rectangle with black.
-void func_800BC580(s32 gfx, s32 x, s32 y, s32 width, s32 height)
+void func_800BC580(Gfx** gfx, s32 x, s32 y, s32 w, s32 h)
 {
-    func_800BC474(gfx, x, y, width, height, 0, 0, 0);
+    func_800BC474(gfx, x, y, w, h, 0, 0, 0);
 }
 
-// Fills a rectangle with 0xFFFC, used to clear the depth buffer.
-void func_800BC5B0(Gfx **gfx, s32 x, s32 y, s32 width, s32 height)
+void func_800BC5B0(Gfx** gfx, s32 x, s32 y, s32 w, s32 h)
 {
-    gDma1p((*gfx)++, 0xDE, (u8 *) D_8011A730 - 0x80000000, 0, G_DL_PUSH);
+    gSPDisplayList((*gfx)++, OS_K0_TO_PHYSICAL(D_8011A730));
     gDPSetFillColor((*gfx)++, 0xFFFCFFFC);
-    gDPFillRectangle((*gfx)++, LOCAL_MAX(x, 0), LOCAL_MAX(y, 0),
-                     LOCAL_MAX(x + width - 1, 0), LOCAL_MAX(y + height - 1, 0));
+    gDPFillRectangle((*gfx)++, (x > 0) ? x : 0, (y > 0) ? y : 0, (x + w - 1 > 0) ? x + w - 1 : 0, (y + h - 1 > 0) ? y + h - 1 : 0);
 }
-
-// RDP setup for fill-mode rectangles.
-Gfx D_8011A730[6] = {0xE7000000, 0x0, 0xE3000800, 0x0, 0xE3000A01, 0x300000,
-                     0xE200001C, 0x0, 0xDF000000, 0x0, 0x0,        0x0};

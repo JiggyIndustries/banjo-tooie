@@ -1,10 +1,9 @@
-// Generic actor locomotion and physics step: packed sub-steps (motion, gravity, floor, ceiling,
-// walls), pushing overlapping actors apart, obstacle steering, killing actors that fall too far.
-#include "common.h"
+#include "core2/1EE4270.h"
 
-extern u32 func_8010A698();
-extern s32 func_8010A654(void *, s32);
-extern u8 D_80136F20[];
+extern f32 D_80136F20[3];
+extern f32 D_80136F30[3];
+extern f32 D_80136F40[3];
+
 typedef struct {
     s32 unk_0;
     f32 unk_4, unk_8;
@@ -27,20 +26,9 @@ typedef struct {
     s32 pad_10;
     s32 flags;
 } ActorAAC0;
-extern f32 D_80136F30[3];
-extern void func_8010A624(Actor *);
-extern f32 ml_vec3f_dot_product(f32 *, f32 *);
 extern void func_800D4584(CollisionAAC0 *, f32 *, f32 *, f32 *);
-extern void ml_getdiff_vec3f(f32 *, f32 *, f32 *);
-extern void ml_vec3f_copy();
-extern void ml_vec3f_getNormalized(f32 *, f32 *);
-extern f32 func_800EC708(s32);
-extern f32 func_8010A40C();
 extern s32 func_800BF340(void *, void *, void *, s32, f32);
-extern s32 func_800BF0E0(f32 *, f32 *, f32, f32 *, s32, s32);
 extern s32 func_800CC6CC(s32, s32);
-void ml_translateAngleDist_3D(f32 *, f32, f32, f32);
-void ml_translateAngleDist(f32 *, f32, f32, ...);
 f32 func_8010C4AC();
 typedef struct {
     s32 pad_0;
@@ -56,10 +44,6 @@ typedef struct {
     s32 pad_0[2];
     s32 unk_8;
 } Hit10B1F4;
-extern f32 D_80136F40[3];
-extern f32 time_getDelta(void);
-extern f32 ml_min_f(f32, f32);
-extern Hit10B1F4 *func_800BEF00(f32 *, f32 *, f32 *, s32);
 typedef struct {
     void *marker;
     f32 position[3];
@@ -70,8 +54,6 @@ typedef struct {
     u8 pad_38[0x56];
     s16 collision;
 } LocalActor_8010B330;
-extern s32 *func_800C6A7C(f32 *, f32 *, f32 *, s32);
-extern void func_801045AC(void *, f32 *, f32 *, s32);
 typedef struct {
     void *marker;
     f32 position[3];
@@ -102,7 +84,6 @@ typedef struct {
     u32 spline_node : 6;
     u32 unk_70_28 : 4;
 } local_type;
-extern s32 func_800CC338(f32 *, s32, s32);
 typedef struct {
     u8 pad_0[4];
     f32 position[3];
@@ -110,15 +91,7 @@ typedef struct {
     f32 velocity[3];
     f32 accel_y;
 } S_10B8A4;
-extern void ml_getScaledVec3f(f32 *, f32 *, f32);
-extern void ml_vec3f_add(f32 *, f32 *);
-void ml_vec3f_translate_scale(s32, s32, f32);
 typedef s32 (*LocalCallback)(Actor *, f32 *, s32, s32);
-extern LocalCallback *D_80124714[6];
-extern void func_80104580(void);
-extern void ml_vec3f_assign_value(f32 *, f32, f32, f32);
-extern f32 rand_f(void);
-extern void ml_vec3f_set_length(f32 *, f32);
 typedef struct {
     u8 pad_0[4];
     f32 position[3];
@@ -146,16 +119,7 @@ typedef struct {
     s32 pad_4;
     u32 flags;
 } LocalEntry;
-extern LocalActor_8010BDB0 *func_80106790(LocalMarker *);
-extern s32 func_80102F74(LocalActor_8010BDB0 *, u32);
 extern void _chflamer_entrypoint_1(LocalActor_8010BDB0 *, LocalMarker *);
-void func_80102844(f32 *param_0, f32 param_1, s32 param_2, s32 param_3);
-extern s32 func_800F1EA4(f32 *, f32 *);
-extern f32 func_800F1DF4(f32 *, f32 *);
-extern f32 func_800F1DCC(f32, f32);
-extern f32 ml_normalizeAngle_f(f32);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern f32 func_800138D0(f32);
 typedef struct {
     u8 pad_0[0x18];
     u16 flags;
@@ -173,17 +137,81 @@ typedef struct {
     s32 pad_4;
     u32 flags;
 } Entry10C100;
-extern f32 func_80103F38(Actor10C100 *, f32 *);
-extern void **func_800BE3F8(f32 *);
-extern Entry10C100 *func_800E9E88(void *);
-extern Entry10C100 *func_800E9EB4(void *);
-extern f32 ml_vec3f_magnitude_sq(s32 *);
-f32 func_800BECCC(void);
-s32 event_sendToActor();
-void actor_mark_delete();
 s32 func_8010C2D8(s32 param_0, s32 param_1, f32 param_2, Actor10C100 *param_3);
 s32 func_8010C3E8();
 f32 func_8010C460();
+// TU-NOTE: the .data of this file (formerly asm/data/core2/1EE4270.data.s) is defined here in C.
+// Its tables hold pointers to functions of this file; IDO's assembler schedules some of these
+// functions differently unless the tables are defined in the same unit. Values come from the ROM.
+// D_80124714 is the step table used by func_8010B990: six groups, indexed by a 4-bit selector.
+extern void _subaddierouteDll_entrypoint_8();
+extern void _subaddierouteDll_entrypoint_9();
+
+int func_8010A980(void *actor, f32 *prev_pos, u32 move_word, s32 result_mask);
+s32 func_8010AAC0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
+int func_8010ACE0(s32 actor[3], s32 prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010AD4C(u8 *actor, u8 *prev_pos, s32 move_word, s32 result_mask);
+int func_8010AE30(s32 actor[3], f32 *prev_pos, f32 *move_word, f32 *result_mask);
+s32 func_8010AE9C(u8 *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
+int func_8010AF8C(s32 *actor, s32 prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010AFF8(u8 *actor, s32 prev_pos, s32 move_word, f32 speed);
+s32 func_8010B040(u8 *actor, s32 prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010B088(u8 *actor, s32 prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010B0E0(u8 *actor, s32 prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010B13C(f32 *actor, f32 prev_pos, f32 move_word, f32 result_mask);
+s32 func_8010B190(void *actor, s32 prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010B1F4(Actor10B1F4 *actor, s32 prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010B330(LocalActor_8010B330 *actor, s32 prev_pos, f32 *move_word, s32 result_mask);
+s32 func_8010B410(LocalActor_8010B410 *actor, s32 prev_pos, f32 *move_word, s32 result_mask);
+s32 func_8010B514(State10B514 *actor, s32 prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010B69C(s32 actor, s32 prev_pos, s32 move_word, s32 result_mask);
+int func_8010B71C(u8 *actor, s32 prev_pos, s32 move_word, s32 result_mask);
+int func_8010B800(local_type *actor, f32 *prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010B8A4(S_10B8A4 *actor, s32 prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010BAEC(s32 actor, s32 move_word, s32 mask);
+s32 func_8010BB5C(s32 actor, f32 *pos, f32 *base, f32 height, f32 margin, f32 radius);
+s32 func_8010BCC8(LocalBoundsActor *actor, f32 *pos, LocalBoundsActor *other);
+s32 func_8010BDB0(LocalActor_8010BDB0 *actor, s32 prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010BFA4(f32 *pos, f32 *prev_pos, f32 *obstacle, f32 radius);
+s32 func_8010C100(Actor10C100 *actor, s32 prev_pos, s32 move_word, s32 result_mask);
+s32 func_8010B910(Actor* arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_8010B94C(Actor* arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_80102844_raw(f32 *param_0, f32 param_1, s32 param_2, s32 param_3);
+f32 func_8010A40C_raw();
+u32 func_8010A698_noarg();
+void ml_translateAngleDist_4arg(f32 *, f32, f32, ...);
+
+u32 D_80124690[10] = {0x0,
+                      (u32) func_8010B040,
+                      (u32) func_8010AFF8,
+                      (u32) func_8010B910,
+                      (u32) func_8010B8A4,
+                      (u32) func_8010B088,
+                      (u32) func_8010B0E0,
+                      (u32) func_8010B94C,
+                      (u32) func_8010B13C,
+                      (u32) func_8010B190};
+u32 D_801246B8[5] = {0x0, (u32) func_8010B800, 0x0, (u32) _subaddierouteDll_entrypoint_8,
+                     (u32) _subaddierouteDll_entrypoint_9};
+u32 D_801246CC[3] = {0x0, (u32) func_8010BDB0, (u32) func_8010C100};
+u32 D_801246D8[7] = {0x0,
+                     (u32) func_8010B1F4,
+                     (u32) func_8010B69C,
+                     (u32) func_8010B71C,
+                     (u32) func_8010B410,
+                     (u32) func_8010B514,
+                     (u32) func_8010B330};
+u32 D_801246F4[8] = {0x0,
+                     (u32) func_8010A980,
+                     (u32) func_8010AAC0,
+                     (u32) func_8010ACE0,
+                     (u32) func_8010AD4C,
+                     (u32) func_8010AE30,
+                     (u32) func_8010AE9C,
+                     (u32) func_8010AF8C};
+LocalCallback *D_80124714[6] = {
+    (void *) &D_80124690, (void *) &D_801246CC, (void *) &D_801246B8, (void *) &D_801246D8, 0,
+    (void *) &D_801246F4};
 
 // Wall sweep: ray from the previous to the current position, both raised by 4.
 int func_8010A980(void *actor, f32 *prev_pos, u32 move_word, s32 result_mask)
@@ -201,26 +229,22 @@ int func_8010A980(void *actor, f32 *prev_pos, u32 move_word, s32 result_mask)
     to_pos[1] = *(f32 *) ((char *) actor + 8) + 4.0f;
     to_pos[2] = *(f32 *) ((char *) actor + 12);
     hit =
-        func_800C6A7C(from_pos, to_pos, (u8 *) D_80136F30, *(u32 *) ((char *) actor + 0x14));
-    ml_vec3f_copy(&D_80136F20, to_pos);
+        func_800C6A7C(from_pos, to_pos, (u8 *) ((f32 *)&D_80136F30), *(u32 *) ((char *) actor + 0x14));
+    ml_vec3f_copy(((u8 *)&D_80136F20), to_pos);
     func_8010A654(actor, saved_state);
     return (hit != 0) ? 1 : 0;
 }
 
-// Copy the last collision results (D_80136F30, D_80136F20, D_80136F40) to dst.
-void func_8010AA54(s32 dst)
-{
-    ml_vec3f_copy(dst, (u8 *) D_80136F30);
+void func_8010AA54(f32* arg0) {
+    ml_vec3f_copy(arg0, D_80136F30);
 }
 
-void func_8010AA78(s32 dst)
-{
-    ml_vec3f_copy(dst, &D_80136F20);
+void func_8010AA78(f32* arg0) {
+    ml_vec3f_copy(arg0, D_80136F20);
 }
 
-void func_8010AA9C(s32 dst)
-{
-    ml_vec3f_copy(dst, (u8 *) D_80136F40);
+void func_8010AA9C(f32* arg0) {
+    ml_vec3f_copy(arg0, D_80136F40);
 }
 
 // Sphere sweep from the previous to the current position against level geometry.
@@ -234,7 +258,7 @@ s32 func_8010AAC0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     s32 unk_1;
     f32 move_dir[3];
     s32 unk_2;
-    saved_state = func_8010A698();
+    saved_state = func_8010A698_noarg();
     func_8010A624(actor);
     query.unk_8 = func_800EC708(((ActorAAC0 *) actor)->marker);
     unk_0 = 0;
@@ -247,12 +271,12 @@ s32 func_8010AAC0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
             break;
     }
     if (unk_0) {
-        query.unk_8 *= 0.6f * func_8010A40C(actor);
+        query.unk_8 *= 0.6f * func_8010A40C_raw(actor);
         query.unk_4 = query.unk_8 * 1.25f < ((ActorAAC0 *) actor)->marker->unk_20
                               ? ((ActorAAC0 *) actor)->marker->unk_20
                               : query.unk_8 * 1.25f;
     } else {
-        query.unk_8 *= 0.5f * func_8010A40C(actor);
+        query.unk_8 *= 0.5f * func_8010A40C_raw(actor);
         query.unk_4 = query.unk_8 * 1.25f < ((ActorAAC0 *) actor)->marker->unk_20
                               ? ((ActorAAC0 *) actor)->marker->unk_20
                               : query.unk_8 * 1.25f;
@@ -271,7 +295,7 @@ s32 func_8010AAC0(Actor *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     func_800D4584(&query, prev_pos, ((ActorAAC0 *) actor)->position, move_delta);
     hit = query.collided;
     if (hit) {
-        ml_vec3f_copy(D_80136F30, query.normal);
+        ml_vec3f_copy(((f32 *)&D_80136F30), query.normal);
         if (!query.unk_54) {
             ml_vec3f_getNormalized(move_dir, move_delta);
             // Ignore hits whose normal does not face against the movement (cos 20 deg).
@@ -309,12 +333,12 @@ s32 func_8010AD4C(u8 *actor, u8 *prev_pos, s32 move_word, s32 result_mask)
     s32 hit;
     f32 marker_size;
     marker_size = func_800EC708(*(s32 *) actor);
-    lift = func_8010A40C(actor) * (marker_size * 0.666f);
+    lift = func_8010A40C_raw(actor) * (marker_size * 0.666f);
     *(f32 *) (prev_pos + 4) += lift;
     *(f32 *) (actor + 8) += lift;
     hit =
-        func_800BF340(prev_pos, actor + 4, (s32 *) D_80136F30, *(s32 *) (actor + 0x14), lift);
-    ml_vec3f_copy((s32 *) D_80136F20, actor + 4);
+        func_800BF340(prev_pos, actor + 4, (s32 *) ((f32 *)&D_80136F30), *(s32 *) (actor + 0x14), lift);
+    ml_vec3f_copy((s32 *) ((u8 *)&D_80136F20), actor + 4);
     *(f32 *) (prev_pos + 4) -= lift;
     *(f32 *) (actor + 8) -= lift;
     return hit ? 1 : 0;
@@ -343,12 +367,12 @@ s32 func_8010AE9C(u8 *actor, f32 *prev_pos, s32 move_word, s32 result_mask)
     s32 hit;
     f32 marker_size;
     marker_size = func_800EC708(*(s32 *) actor);
-    lift = func_8010A40C(actor) * (marker_size * 0.666f);
+    lift = func_8010A40C_raw(actor) * (marker_size * 0.666f);
     prev_pos[1] += lift;
     *(f32 *) (actor + 8) += lift;
-    hit = func_800BF0E0(prev_pos, (f32 *) (actor + 4), lift, D_80136F30, 3,
+    hit = func_800BF0E0(prev_pos, (f32 *) (actor + 4), lift, ((f32 *)&D_80136F30), 3,
                             *(s32 *) (actor + 0x14));
-    ml_vec3f_copy((f32 *) D_80136F20, (f32 *) (actor + 4));
+    ml_vec3f_copy((f32 *) ((u8 *)&D_80136F20), (f32 *) (actor + 4));
     prev_pos[1] -= lift;
     *(f32 *) (actor + 8) -= lift;
     return hit ? 1 : 0;
@@ -385,7 +409,7 @@ s32 func_8010AFF8(u8 *actor, s32 prev_pos, s32 move_word, f32 speed)
 
 s32 func_8010B040(u8 *actor, s32 prev_pos, s32 move_word, s32 result_mask)
 {
-    ml_translateAngleDist((f32 *) (actor + 4), *(f32 *) (actor + 0x48), func_8010C4AC(), actor);
+    ml_translateAngleDist_4arg((f32 *) (actor + 4), *(f32 *) (actor + 0x48), func_8010C4AC(), actor);
     return 0;
 }
 
@@ -441,12 +465,12 @@ s32 func_8010B1F4(Actor10B1F4 *actor, s32 prev_pos, s32 move_word, s32 result_ma
     ray_start[1] += probe_height;
     ml_vec3f_copy(ray_end, actor->position);
     ray_end[1] += ml_min_f(actor->vertical * delta_time, -200.0f);
-    hit = func_800BEF00(ray_start, ray_end, D_80136F40, actor->flags);
+    hit = func_800BEF00(ray_start, ray_end, ((f32 *)&D_80136F40), actor->flags);
     if (hit) {
         actor->vertical = 0.0f;
         ml_vec3f_copy(actor->position, ray_end);
         if (actor->collision)
-            func_801045AC(actor, D_80136F40, ray_end, hit->unk_8);
+            func_801045AC(actor, ((f32 *)&D_80136F40), ray_end, hit->unk_8);
         return 1;
     } else {
         actor->vertical -= 1200.0f * delta_time;
@@ -469,12 +493,12 @@ s32 func_8010B330(LocalActor_8010B330 *actor, s32 prev_pos, f32 *move_word, s32 
     ray_start[1] += probe_height;
     ml_vec3f_copy(ray_end, actor->position);
     ray_end[1] -= 100.0f;
-    hit = func_800C6A7C(ray_start, ray_end, D_80136F40, actor->flags);
+    hit = func_800C6A7C(ray_start, ray_end, ((f32 *)&D_80136F40), actor->flags);
     if (hit) {
         actor->vertical = 0.0f;
         ml_vec3f_copy(actor->position, ray_end);
         if (actor->collision)
-            func_801045AC(actor, D_80136F40, ray_end, hit[2]);
+            func_801045AC(actor, ((f32 *)&D_80136F40), ray_end, hit[2]);
         return 1;
     }
     return 0;
@@ -492,10 +516,10 @@ s32 func_8010B410(LocalActor_8010B410 *actor, s32 prev_pos, f32 *move_word, s32 
     ray_start[1] += probe_height;
     ml_vec3f_copy(ray_end, actor->position);
     ray_end[1] -= 200.0f;
-    hit = (s32 *) func_800BEF00(ray_start, ray_end, D_80136F40, actor->flags);
+    hit = (s32 *) func_800BEF00(ray_start, ray_end, ((f32 *)&D_80136F40), actor->flags);
     if (hit) {
         if (actor->collision)
-            func_801045AC(actor, D_80136F40, ray_end, hit[2]);
+            func_801045AC(actor, ((f32 *)&D_80136F40), ray_end, hit[2]);
         if (actor->position[1] < ray_end[1]) {
             actor->position[1] = ray_end[1] + 1.0f;
             return 1;
@@ -521,7 +545,7 @@ s32 func_8010B514(State10B514 *actor, s32 prev_pos, s32 move_word, s32 result_ma
     ml_vec3f_copy(ray_end, actor->position);
     ray_end[1] += ml_min_f(actor->vertical * delta_time, -200.0f);
     actor->vertical -= 300.0f * delta_time;
-    hit = func_800BEF00(ray_start, ray_end, D_80136F40, actor->flags);
+    hit = func_800BEF00(ray_start, ray_end, ((f32 *)&D_80136F40), actor->flags);
     if (hit) {
         actor->position[1] += actor->vertical;
         if (func_8010C3E8(actor))
@@ -532,7 +556,7 @@ s32 func_8010B514(State10B514 *actor, s32 prev_pos, s32 move_word, s32 result_ma
             actor->position[1] = ray_end[1];
         }
         if (actor->collision)
-            func_801045AC(actor, D_80136F40, ray_end, *(s32 *) (hit + 8));
+            func_801045AC(actor, ((f32 *)&D_80136F40), ray_end, *(s32 *) (hit + 8));
         return 1;
     } else {
         actor->position[1] += actor->vertical;
@@ -569,12 +593,12 @@ int func_8010B71C(u8 *actor, s32 prev_pos, s32 move_word, s32 result_mask)
     ray_start[1] = *(f32 *) (actor + 8) + probe_height;
     ray_start[2] = *(f32 *) (actor + 12);
     *(f32 *) (actor + 8) += *(f32 *) (actor + 0x2C) * delta_time;
-    hit = func_800BEF00(ray_start, (f32 *) (actor + 4), D_80136F40, *(s32 *) (actor + 0x14));
+    hit = func_800BEF00(ray_start, (f32 *) (actor + 4), ((f32 *)&D_80136F40), *(s32 *) (actor + 0x14));
     if (hit) {
         *(f32 *) (actor + 0x2C) = 0.0f;
         *(f32 *) (actor + 0x34) = 0.0f;
         if (*(s16 *) (actor + 0x8E))
-            func_801045AC(actor, D_80136F40, (f32 *) (actor + 4), *(s32 *) (hit + 8));
+            func_801045AC(actor, ((f32 *)&D_80136F40), (f32 *) (actor + 4), *(s32 *) (hit + 8));
         return 1;
     }
     *(f32 *) (actor + 0x2C) -= *(f32 *) (actor + 0x34) * delta_time;
@@ -609,28 +633,12 @@ s32 func_8010B8A4(S_10B8A4 *actor, s32 prev_pos, s32 move_word, s32 result_mask)
     return 0;
 }
 
-// Adds the velocity at +0x28 to the position, without delta time.
-// Matching: the redundant temporaries and constant masking are needed for the match.
-int func_8010B910(s32 actor, s32 prev_pos, s32 move_word, s32 result_mask)
-{
-    int offset;
-    int scratch;
-    u8 *pos;
-    u8 *pos_copy;
-    offset = 4;
-    scratch = 0x28;
-    pos = offset + actor;
-    pos_copy = pos;
-    offset = scratch;
-    scratch = 0 & 0xFFFFFFFFFFFFFFFFu;
-    ml_vec3f_add(pos_copy, (actor + offset) + scratch);
-    return (((scratch & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & (0xFFFFFFFFFFFFFFFFu ^ 0)) &
-           0xFFFFFFFFFFFFFFFFu;
+s32 func_8010B910(Actor* arg0, s32 arg1, s32 arg2, s32 arg3) {
+	ml_vec3f_add(arg0->position, &((f32*)arg0->actorData)[4]);
+	return 0;
 }
-
-s32 func_8010B94C(s32 actor, s32 prev_pos, s32 move_word, s32 result_mask)
-{
-    ml_vec3f_translate_scale(actor + 4, actor + 0x28, time_getDelta());
+s32 func_8010B94C(Actor* arg0, s32 arg1, s32 arg2, s32 arg3) {
+    ml_vec3f_translate_scale(arg0->position, &((f32*)arg0->actorData)[4], time_getDelta());
     return 0;
 }
 
@@ -645,7 +653,7 @@ s32 func_8010B990(Actor *actor, s32 move_word)
     f32 start_pos[3];
     s32 result;
     result_mask = 0;
-    func_80104580();
+    func_80104580(actor);
     ml_vec3f_copy(start_pos, actor->position);
     for (i = 0; i < 6; i++) {
         selector = ((u32) move_word >> (i << 2)) & 0xF;
@@ -661,20 +669,20 @@ s32 func_8010B990(Actor *actor, s32 move_word)
 }
 
 // Runs the steps; restores the position if any bit of mask is set in the result.
-s32 func_8010BA80(s32 actor, s32 move_word, s32 mask)
+s32 func_8010BA80(Actor* actor, s32 move_word, s32 mask)
 {
     s32 result;
     s32 ret;
     s32 result_copy;
     s32 saved_pos;
 
-    ml_vec3f_copy(&saved_pos, actor + 4);
-    result = func_8010B990(actor, move_word);
+    ml_vec3f_copy(&saved_pos, ((s32)actor) + 4);
+    result = func_8010B990(((s32)actor), move_word);
     ret = result;
     if (result & mask) {
         // Matching: the extra copy of the result is needed for the match.
         result_copy = result;
-        ml_vec3f_copy(actor + 4, &saved_pos);
+        ml_vec3f_copy(((s32)actor) + 4, &saved_pos);
         ret = result_copy;
     }
     return ret;
@@ -739,7 +747,7 @@ s32 func_8010BCC8(LocalBoundsActor *actor, f32 *pos, LocalBoundsActor *other)
     ml_vec3f_copy(base, other->position);
     base[1] += other->scale * actor->bottom;
     height = (actor->top - actor->bottom) * other->scale;
-    radius = func_8010A40C(actor);
+    radius = func_8010A40C_raw(actor);
     radius *= other->radius * other->scale;
     return func_8010BB5C(actor, pos, base, height, -30.0f, radius);
 }
@@ -783,11 +791,11 @@ s32 func_8010BDB0(LocalActor_8010BDB0 *actor, s32 prev_pos, s32 move_word, s32 r
 }
 
 // Sets the actor speed, then runs the movement steps.
-void func_8010BF4C(f32 *actor, s32 unk_0, f32 speed, s32 unk_1, s32 move_word)
+s32 func_8010BF4C(Actor* actor, f32* unk_0, f32 speed, s32 unk_1, s32 move_word)
 {
-    *(f32 *) ((char *) actor + 0x24) = speed;
-    func_80102844(actor, (f32) unk_1, -1, unk_0);
-    func_8010B990(actor, move_word);
+    *(f32 *) ((char *) ((f32 *)actor) + 0x24) = speed;
+    func_80102844_raw(((f32 *)actor), (f32) unk_1, -1, ((s32)unk_0));
+    func_8010B990(((f32 *)actor), move_word);
 }
 
 // Obstacle avoidance: places pos beside the obstacle (radius), sliding along it
@@ -833,7 +841,7 @@ s32 func_8010C100(Actor10C100 *actor, s32 prev_pos, s32 move_word, s32 result_ma
     void **cube;
     f32 base_radius;
     base_radius = func_80103F38(actor, center);
-    radius = func_8010A40C(actor) * (0.7f * base_radius);
+    radius = func_8010A40C_raw(actor) * (0.7f * base_radius);
     for (cube = func_800BE3F8(actor->position); *cube; cube++) {
         entry = func_800E9E88(*cube);
         entry_end = func_800E9EB4(*cube);
@@ -868,7 +876,7 @@ s32 func_8010C2D8(s32 actor, s32 center, f32 radius, Actor10C100 *other)
     f32 other_radius;
     f32 dist_sq;
 
-    other_radius = func_80103F38(other, other_center) * func_8010A40C(other);
+    other_radius = func_80103F38(other, other_center) * func_8010A40C_raw(other);
     ml_getdiff_vec3f(offset, (f32 *) center, other_center);
     dist_sq = ml_vec3f_magnitude_sq((s32 *) offset);
     if (dist_sq < ((other_radius + radius) * (other_radius + radius))) {
@@ -879,15 +887,16 @@ s32 func_8010C2D8(s32 actor, s32 center, f32 radius, Actor10C100 *other)
     return 0;
 }
 
-// Runs the movement steps with the actor speed (+0x24) temporarily scaled.
-int func_8010C3A8(f32 actor[3], f32 move_word[3], f32 speed_scale)
+s32 func_8010C3A8(Actor* arg0, u32 arg1, f32 arg2)
 {
-    f32 unk_0;
-    f32 saved_speed;
-    saved_speed = actor[9];
-    actor[9] *= speed_scale;
-    func_8010B990(actor, move_word);
-    actor[9] = saved_speed;
+    s32 result;
+    f32 temp_f0;
+
+    temp_f0 = ((f32*)arg0->actorData)[3];
+    ((f32*)arg0->actorData)[3] *= arg2;
+    result = func_8010B990(arg0, arg1);
+    ((f32*)arg0->actorData)[3] = temp_f0;
+    return result;
 }
 
 // Despawns the actor when it falls 1000 units below the floor (func_800BECCC), unless event
@@ -936,41 +945,3 @@ u8 *actor;
 
 return (*(f32 *) ((s8 *) (actor) + (0x24)));
 }
-
-// TU-NOTE: the .data of this file (formerly asm/data/core2/1EE4270.data.s) is defined here in C.
-// Its tables hold pointers to functions of this file; IDO's assembler schedules some of these
-// functions differently unless the tables are defined in the same unit. Values come from the ROM.
-// D_80124714 is the step table used by func_8010B990: six groups, indexed by a 4-bit selector.
-extern void _subaddierouteDll_entrypoint_8();
-extern void _subaddierouteDll_entrypoint_9();
-u32 D_80124690[10] = {0x0,
-                      (u32) func_8010B040,
-                      (u32) func_8010AFF8,
-                      (u32) func_8010B910,
-                      (u32) func_8010B8A4,
-                      (u32) func_8010B088,
-                      (u32) func_8010B0E0,
-                      (u32) func_8010B94C,
-                      (u32) func_8010B13C,
-                      (u32) func_8010B190};
-u32 D_801246B8[5] = {0x0, (u32) func_8010B800, 0x0, (u32) _subaddierouteDll_entrypoint_8,
-                     (u32) _subaddierouteDll_entrypoint_9};
-u32 D_801246CC[3] = {0x0, (u32) func_8010BDB0, (u32) func_8010C100};
-u32 D_801246D8[7] = {0x0,
-                     (u32) func_8010B1F4,
-                     (u32) func_8010B69C,
-                     (u32) func_8010B71C,
-                     (u32) func_8010B410,
-                     (u32) func_8010B514,
-                     (u32) func_8010B330};
-u32 D_801246F4[8] = {0x0,
-                     (u32) func_8010A980,
-                     (u32) func_8010AAC0,
-                     (u32) func_8010ACE0,
-                     (u32) func_8010AD4C,
-                     (u32) func_8010AE30,
-                     (u32) func_8010AE9C,
-                     (u32) func_8010AF8C};
-LocalCallback *D_80124714[6] = {
-    (void *) &D_80124690, (void *) &D_801246CC, (void *) &D_801246B8, (void *) &D_801246D8, 0,
-    (void *) &D_801246F4};

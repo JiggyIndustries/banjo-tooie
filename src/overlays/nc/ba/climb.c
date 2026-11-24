@@ -1,84 +1,68 @@
-// Camera mode while climbing poles and walls: orbit with limited pitch and, for climb type 2,
-// a yaw window of +-45 degrees around the player facing.
 #include "nc/ba/climb.h"
-
-void func_80115870(s32, f32);
-extern f32 ml_vec3f_magnitude(f32 *);
-extern f32 func_80115358(void *, f32);
-extern f32 func_80115750(void *, f32);
-extern f32 func_80112C3C(void *, f32);
-extern f32 func_801112B0(void *);
-extern f32 func_800F1DCC(f32, f32);
-extern void func_80115828(void *, f32, f32);
-extern void func_80112D08(void *, s32, f32, f32);
-extern void func_800EEBF0(f32 *, f32 *, f32);
 
 s32 ncbaclimb_entrypoint_0()
 {
     return 0x4;
 }
 
-void func_80800008_ncbaclimb(PlayerState *camera, f32 *target)
+void func_80800008_ncbaclimb(PlayerState* arg0, f32* arg1)
 {
-    func_80112524(camera, target);
+    func_80112524(arg0,arg1);
 }
 
-void func_80800028_ncbaclimb(PlayerState *camera, f32 *target)
+void func_80800028_ncbaclimb(PlayerState* arg0, f32* arg1)
 {
-    func_80112524(camera, target);
+    func_80112524(arg0,arg1);
 }
 
-int ncbaclimb_entrypoint_1(Actor *camera)
+void ncbaclimb_entrypoint_1(PlayerState* self)
 {
-    func_80111B8C(camera, 0x40800000, 0x41000000);
-    func_801124D0(camera, 2);
-    func_80115858(camera, 0);
-    func_80115870(camera, 0);
+    func_80111B8C(self, 4.0f, 8.0f);
+    func_801124D0(self, 2);
+    func_80115858(self, 0);
+    func_80115870(self, 0.0f);
 }
 
 void ncbaclimb_entrypoint_2(s32 arg0)
 {
 }
 
-// Per-frame update: orbit around the target with limited pitch.
-void ncbaclimb_entrypoint_3(void *camera)
+void ncbaclimb_entrypoint_3(PlayerState* self)
 {
-    f32 target[3];
-    f32 offset[3];
-    f32 cam_pos[3];
-    f32 rotation[3];
-    f32 orbit[3];
-    f32 player_yaw;
-    s32 is_type_2;
+    f32 sp6C[3];
+    f32 sp60[3];
+    f32 sp54[3];
+    f32 sp48[3];
+    f32 sp44;
+    f32 sp3C[2];
+    f32 yaw;
+    s32 sp34;
 
-    is_type_2 = func_8009861C(character_getPlayerState(func_80110840(camera))) == 2;
-    if (!is_type_2)
-        func_80113978(camera, 1, 0);
-    func_80800028_ncbaclimb(camera, target);
-    func_801107F0(camera, cam_pos);
-    ml_getdiff_vec3f(offset, cam_pos, target);
-    orbit[2] = ml_vec3f_magnitude(offset);
-    func_800F1A88(offset, orbit);
-    orbit[2] = func_80115358(camera, orbit[2]);
-    orbit[0] = func_80115750(camera, orbit[0]);
-    orbit[1] = func_80112C3C(camera, orbit[1]);
-    func_80115828(camera, -60.0f, 60.0f);
-    orbit[0] = func_80115750(camera, orbit[0]);
-    if (is_type_2) {
-        player_yaw = func_800F1DCC(func_801112B0(camera), 180.0f);
-        func_80112D08(camera, 5, player_yaw - 45.0f, player_yaw + 45.0f);
-        orbit[1] = func_80112C3C(camera, orbit[1]);
+    sp34 = func_8009861C(character_getPlayerState(func_80110840(self))) == 2;
+    if (!sp34) {
+        func_80113978(self, 1, 0);
     }
-    func_800EEBF0(offset, orbit, orbit[2]);
-    ml_vec3f_sum(cam_pos, target, offset);
-    if (func_80111CC8(camera, cam_pos) &&
-        (func_801138A0(camera) || func_80115580(camera, target))) {
-        if (func_801138F4(camera))
-            func_80110F44(camera);
+    func_80800028_ncbaclimb(self, sp6C);
+    func_801107F0(self, sp54);
+    ml_getdiff_vec3f(sp60, sp54, sp6C);
+    sp44 = ml_vec3f_magnitude(sp60);
+    func_800F1A88(sp60, sp3C);
+    sp44 = func_80115358(self, sp44);
+    sp3C[0] = func_80115750(self, sp3C[0]);
+    sp3C[1] = func_80112C3C(self, sp3C[1]);
+    func_80115828(self, -60.0f, 60.0f);
+    sp3C[0] = func_80115750(self, sp3C[0]);
+    if (sp34) {
+        yaw = func_800F1DCC(func_801112B0(self), 180.0f);
+        func_80112D08(self, 5, yaw - 45.0f, yaw + 45.0f);
+        sp3C[1] = func_80112C3C(self, sp3C[1]);
     }
-    func_80800008_ncbaclimb(camera, target);
-    func_80110A68(camera, rotation, target);
-    func_80110790(camera, rotation);
+    func_800EEBF0(sp60, sp3C, sp44);
+    ml_vec3f_sum(sp54, sp6C, sp60);
+    if (func_80111CC8(self, sp54) && (func_801138A0(self) || func_80115580(self, sp6C)) && func_801138F4(self)) {
+        func_80110F44(self);
+    }
+    func_80800008_ncbaclimb(self, sp6C);
+    func_80110A68(self, sp48, sp6C);
+    func_80110790(self, sp48);
 }
-
-// TU-NOTE: the .data of this overlay is defined here in C; values are taken from the ROM.

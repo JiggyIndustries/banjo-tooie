@@ -1,91 +1,72 @@
-// Chase token: each frame finds the chasing actor nearest the player, so only one baddie at a
-// time (the nearest chaser, or anyone if nobody is chasing) is allowed to hunt the player.
-#include "common.h"
+#include "su/chase.h"
 
 typedef struct {
     s32 frame;
-    s32 marker;
-} ChaseCache;
-extern ChaseCache D_808001D0_suchase;
-extern void func_8010D254(f32 *);
-typedef struct {
-    u8 pad_0[0x64];
-    u32 pad_1 : 1;
-    u32 chasing : 1;
-    u32 dead : 1;
-    u32 pad_2 : 29;
-} ChaseActorFlags;
-typedef struct {
-    Unk80132ED0 *obj;
-    u32 pad_4;
-    u32 flags;
-} ChaseActorEntry;
-extern s32 *func_800BE444(f32 *);
-extern ChaseActorEntry *func_800E9E88(s32);
-extern ChaseActorEntry *func_800E9EB4(s32);
-extern Actor *func_80106790(Unk80132ED0 *);
-extern f32 ml_vec3f_distance_sq(f32 *, f32 *);
-void func_808000A8_suchase();
+    Unk80132ED0* marker;
+} ChaseTarget;
 
-// Returns the nearest chaser (0 if none); refreshed once per frame.
-s32 suchase_entrypoint_0(void)
+typedef struct {
+    Unk80132ED0* marker;
+    s32 unk4;
+    u32 unk8_1 : 31;
+    u32 unk8_0 : 1;
+} ChaseProp;
+
+void func_808000A8_suchase(ChaseTarget* target, f32 position[3]);
+
+ChaseTarget D_808001D0_suchase = {-1, NULL};
+
+Unk80132ED0* suchase_entrypoint_0(void)
 {
     s32 frame;
-    f32 player_pos[3];
+    f32 position[3];
 
     frame = func_8001211C();
     if (frame != D_808001D0_suchase.frame) {
-        func_8010D254(player_pos);
+        func_8010D254(position);
+        D_808001D0_suchase.marker = NULL;
         D_808001D0_suchase.frame = frame;
-        D_808001D0_suchase.marker = 0;
-        func_808000A8_suchase(&D_808001D0_suchase, player_pos);
+        func_808000A8_suchase(&D_808001D0_suchase, position);
     }
     return D_808001D0_suchase.marker;
 }
 
-// An actor may chase only if nobody chases or it is the nearest chaser.
-int suchase_entrypoint_1(s32 *self)
+int suchase_entrypoint_1(Actor* arg0)
 {
-    s32 nearest = suchase_entrypoint_0();
-    return nearest == 0 || nearest == *self;
+    Unk80132ED0* marker;
+
+    marker = suchase_entrypoint_0();
+    return marker == NULL || marker == arg0->unk0;
 }
 
-// Find the chasing actor nearest to pos in the cube cells around it.
-void func_808000A8_suchase(cache, pos) ChaseCache *cache;
-f32 *pos;
+void func_808000A8_suchase(ChaseTarget* target, f32 position[3])
 {
-    f32 best_dist;
-    s32 *cell;
-    ChaseActorEntry *entry;
-    ChaseActorEntry *end;
-    Unk80132ED0 *obj;
-    Actor *actor;
+    f32 best;
+    void** cube;
+    ChaseProp* prop;
+    ChaseProp* end;
+    Unk80132ED0* marker;
+    Actor* actor;
     f32 dist;
 
-    best_dist = 1e10f;
-    cell = func_800BE444(pos);
-    while (*cell) {
-        entry = func_800E9E88(*cell);
-        end = func_800E9EB4(*cell);
-        for (; entry < end; entry++) {
-            if (entry->flags & 1) {
-                obj = entry->obj;
-                if (*(u16 *) ((u8 *) obj + 0x18) & 1) {
-                    actor = func_80106790(obj);
-                    if (!((ChaseActorFlags *) actor)->dead &&
-                        ((ChaseActorFlags *) actor)->chasing) {
-                        dist = ml_vec3f_distance_sq(actor->position, pos);
-                        if (dist < best_dist) {
-                            cache->marker = (s32) obj;
-                            best_dist = dist;
+    best = 1e10f;
+    for (cube = func_800BE444(position); *cube != NULL; cube++) {
+        prop = func_800E9E88(*cube);
+        end = func_800E9EB4(*cube);
+        for (; prop < end; prop++) {
+            if (prop->unk8_0) {
+                marker = prop->marker;
+                if (marker->unk18_16) {
+                    actor = func_80106790(marker);
+                    if (!actor->unk64_29 && actor->unk64_30) {
+                        dist = ml_vec3f_distance_sq(actor->position, position);
+                        if (dist < best) {
+                            target->marker = marker;
+                            best = dist;
                         }
                     }
                 }
             }
         }
-        cell++;
     }
 }
-
-// TU-NOTE: the overlay .data is defined here in C (values from the ROM).
-ChaseCache D_808001D0_suchase = {-0x1, 0x0};
